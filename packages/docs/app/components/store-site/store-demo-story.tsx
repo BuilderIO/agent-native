@@ -43,7 +43,6 @@ const narrow = ([cx, cy, z, zn]: Look): Look => [
 export function StoryShell({
   app,
   label,
-  caption,
   durations,
   look,
   ratio = "16 / 10",
@@ -51,7 +50,6 @@ export function StoryShell({
 }: {
   app: string;
   label: string;
-  caption?: (step: number) => string;
   durations: readonly number[];
   look: (step: number) => Look;
   ratio?: string;
@@ -68,11 +66,6 @@ export function StoryShell({
   return (
     <figure className="m-0 w-full min-w-0">
       <div className="st-frame" ref={frameRef}>
-        {caption && (
-          <div className="st-narration">
-            <span key={caption(step)}>{caption(step)}</span>
-          </div>
-        )}
         <div
           className="st-stage"
           role="img"

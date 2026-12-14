@@ -156,7 +156,7 @@ function Library({ step }: { step: number }) {
                   <small>{sample[id].tagline}</small>
                 </div>
                 <span className="wt-get">
-                  {id === "figcraft" && step === 5 ? (
+                  {id === "figcraft" && step >= 5 ? (
                     c.open
                   ) : id === "figcraft" && step === 4 ? (
                     <IconLoader2 />
@@ -303,7 +303,7 @@ function Fig({ edited, installed }: { edited: boolean; installed: boolean }) {
     </div>
   );
 }
-function Mail({ edited, installed }: { edited: boolean; installed: boolean }) {
+function Mail({ edited, installed, second }: AppState) {
   return (
     <div className="wt-mail" data-split={installed}>
       <div className="wt-mailbar">
@@ -340,10 +340,12 @@ function Mail({ edited, installed }: { edited: boolean; installed: boolean }) {
           <p>{sample.greeting}</p>
           <p>{sample.message}</p>
           <span>{sample.reply}</span>
-          <div className="wt-compose">
-            {sample.draft}
-            <IconX />
-          </div>
+          {second && (
+            <div className="wt-compose">
+              {sample.draft}
+              <IconX />
+            </div>
+          )}
         </div>
       )}
     </div>
@@ -352,42 +354,35 @@ function Mail({ edited, installed }: { edited: boolean; installed: boolean }) {
 export function CodeLight({
   edited = false,
   installed = false,
+  second = installed,
 }: {
   edited?: boolean;
   installed?: boolean;
+  second?: boolean;
 }) {
   return (
     <div className="wt-code">
-      <div className="wt-projects">
-        {installed ? (
-          <>
-            <div className="wt-selected">
-              <IconInbox />
-              Inbox <b>2</b>
+      <div className="wt-projects" data-simple={installed}>
+        <div className="wt-selected wt-inbox" data-visible={second}>
+          <IconInbox /> Inbox <b>2</b>
+        </div>
+        <small>{sample.pinned}</small>
+        {sample.projects.map((name, i) => (
+          <div className="wt-group" key={name}>
+            <div>
+              <IconFolder />
+              {name}
+              <IconPlus />
             </div>
-            <small>{sample.pinned}</small>
-            {sample.threads.map((name, i) => (
-              <div key={name}>
+            {sample.threads.slice(i * 2, i * 2 + 2).map((t, j) => (
+              <div key={t}>
                 <i />
-                {name}
-                <small>{i + 2}m</small>
+                {t}
+                <small>{2 + i * 2 + j}m</small>
               </div>
             ))}
-          </>
-        ) : (
-          sample.projects.map((name, i) => (
-            <div className="wt-group" key={name}>
-              <div>
-                <IconFolder />
-                {name}
-                <IconPlus />
-              </div>
-              {sample.threads.slice(i * 2, i * 2 + 2).map((t) => (
-                <div key={t}>{t}</div>
-              ))}
-            </div>
-          ))
-        )}
+          </div>
+        ))}
       </div>
       <div className="wt-thread">
         <div>
@@ -437,7 +432,8 @@ function Mods({ id, phase }: { id: AppId; phase: number }) {
               : i
                 ? IconInbox
                 : IconLayoutSidebar;
-        const added = phase >= 5 + i;
+        const getting = phase === 7 + i * 3;
+        const added = phase >= 8 + i * 3;
         return (
           <div className="wt-modrow" key={name}>
             <span data-style={id + i}>
@@ -448,39 +444,15 @@ function Mods({ id, phase }: { id: AppId; phase: number }) {
               <small>{description}</small>
             </div>
             <b data-added={added}>
-              {added ? <IconCheck /> : sample.add}
-              <Cursor
-                x={82}
-                y={79}
-                on={
-                  phase === 4 + i ||
-                  (phase === 5 + i && i === app.mods.length - 1)
-                }
-                click={phase === 5 + i}
-              />
+              {added ? <IconCheck /> : getting ? <IconLoader2 /> : c.get}
             </b>
           </div>
         );
       })}
-      {phase >= 5 && (
-        <div className="wt-primary">
-          <Cursor x={72} y={77} on={phase >= 6} click={phase === 7} />
-          {phase === 7 ? (
-            <>
-              <IconLoader2 />
-              {c.installing}
-            </>
-          ) : (
-            c.install +
-            " (" +
-            Math.min(app.mods.length, Math.max(0, phase - 4)) +
-            ")"
-          )}
-        </div>
-      )}
     </aside>
   );
 }
+type AppState = { edited: boolean; installed: boolean; second: boolean };
 function Workspace({
   id,
   phase,
@@ -491,13 +463,13 @@ function Workspace({
   live: boolean;
 }) {
   const c = useSceneCopy(),
-    state = { edited: phase >= 3, installed: phase >= 8 };
+    state = { edited: phase >= 3, installed: phase >= 8, second: phase >= 11 };
   return (
     <>
       <div className="wt-bar">
         <Lights />
         <IconLayoutSidebar />
-        {sequence.slice(0, sequence.indexOf(id) + 1).map((key) => (
+        {sequence.map((key) => (
           <span key={key} data-active={key === id}>
             <Mark id={key} />
             {sample[key].name}
@@ -511,8 +483,8 @@ function Workspace({
         </b>
         <IconX />
       </div>
-      <div className="wt-body">
-        {phase < 4 && <Agent id={id} phase={phase} live={live} />}
+      <div className="wt-body" data-mods={phase >= 5}>
+        <Agent id={id} phase={phase} live={live} />
         <div className="wt-app">
           {id === "figcraft" ? (
             <Fig {...state} />
@@ -522,75 +494,104 @@ function Workspace({
             <CodeLight {...state} />
           )}
         </div>
-        {phase >= 4 && phase < 8 && <Mods id={id} phase={phase} />}
+        <Mods id={id} phase={phase} />
       </div>
     </>
   );
 }
-const intro = [1550, 750, 350, 1950, 900, 700];
-const flow = [750, 2700, 1850, 2900, 1650, 950, 950, 1400, 3300];
-const promptSteps = flow.slice(0, 4);
-const installSteps = flow.slice(4);
-const durations = [...intro, ...flow, ...flow, ...flow];
-const focus = (id: AppId, p: number): Look => {
-  if (p === 1) return [17, 80, 1.35, 2.5];
-  if (p === 2) return [17, 22, 1.35, 2.45];
-  if (p === 3)
-    return id === "figcraft"
-      ? [93, 10, 1.35, 2.05]
-      : id === "mail"
-        ? [66, 10, 1.25, 1.8]
-        : [60, 81, 1.2, 1.6];
-  if (p >= 4 && p < 8) return [82, 43, 1, 1.67];
-  if (p === 8)
-    return id === "t3"
-      ? [18, 21, 1, 2]
-      : id === "figcraft"
-        ? [50, 18, 1, 1.48]
-        : [64, 50, 1, 1.14];
-  return [50, 50, 1];
-};
-function caption(step: number) {
-  if (step < 3) return sample.connectCaption;
-  if (step < 6) return sample.chooseCaption;
-  const { id, phase } = scene(step);
-  return (
-    sample[id].captions.at(
-      phase < 3 ? 0 : phase === 3 ? 1 : phase < 8 ? 2 : 3,
-    ) ?? ""
-  );
+const intro = [1500, 850, 350, 1900, 950, 850, 350];
+// Type, send, settle at full width, reveal the edit, then click Mods.
+// Each Get has its own approach, progress and visible result.
+const promptSteps = [900, 2700, 1750, 2400];
+const openMods = [1200, 950];
+const getMod = [1150, 950, 2350];
+const installSteps = [...openMods, ...getMod, ...getMod];
+const chapters = sequence.map((id) => ({
+  id,
+  steps: [
+    ...promptSteps,
+    ...openMods,
+    ...sample[id].mods.flatMap(() => getMod),
+  ],
+  switchTab: id === "t3" ? [] : [1250, 350],
+}));
+const durations = [
+  ...intro,
+  ...chapters.flatMap(({ steps, switchTab }) => [...steps, ...switchTab]),
+];
+const wide: Look = [50, 50, 1];
+function focus(phase: number): Look {
+  return phase === 1 ? [17, 80, 1.12, 1.45] : wide;
 }
 function scene(step: number) {
-  const index = step - intro.length;
-  return {
-    id: sequence.at(Math.floor(index / flow.length)) ?? "figcraft",
-    phase: index % flow.length,
-  };
+  let index = step - intro.length;
+  for (const { id, steps, switchTab } of chapters) {
+    if (index < steps.length + switchTab.length) {
+      return {
+        id,
+        phase: Math.min(index, steps.length - 1),
+        switching: index - steps.length,
+      };
+    }
+    index -= steps.length + switchTab.length;
+  }
+  return { id: "t3" as const, phase: 11, switching: -1 };
 }
 function look(step: number): Look {
-  if (step < 3) return [50, 50, 1.25, 1.9];
-  if (step < 6) return step === 3 ? [50, 50, 1] : [35, 41, 1.3, 1.75];
-  const { id, phase } = scene(step);
-  return focus(id, phase);
+  if (step < 3) return [50, 50, 1.1, 1.4];
+  return step < intro.length ? wide : focus(scene(step).phase);
+}
+function Pointer({
+  phase,
+  switching = -1,
+  id,
+}: {
+  phase: number;
+  switching?: number;
+  id?: AppId;
+}) {
+  const [x, y] =
+    switching >= 0
+      ? [id === "figcraft" ? 25 : 34, 4]
+      : phase === 0
+        ? [10, 83]
+        : phase < 4
+          ? [26.5, 94]
+          : phase < 6
+            ? [92, 3.5]
+            : phase < 9
+              ? [96, 35]
+              : [96, 48];
+  return (
+    <Cursor
+      x={x}
+      y={y}
+      on={switching >= 0 || ![3, 8, 11].includes(phase)}
+      click={switching === 1 || [2, 5, 7, 10].includes(phase)}
+    />
+  );
 }
 function Walkthrough({ step, live }: { step: number; live: boolean }) {
-  const { id, phase } = scene(step);
-  const point = step < 3 ? [63, 64] : step < 6 ? [45, 53] : [95, 4];
+  const { id, phase, switching } = scene(step);
   return (
     <div className="wt-window" aria-hidden>
       {step < 3 ? (
         <Welcome step={step} />
-      ) : step < 6 ? (
+      ) : step < intro.length ? (
         <Library step={step} />
       ) : (
-        <Workspace key={id} id={id} phase={phase} live={live} />
+        <Workspace id={id} phase={phase} live={live} />
       )}
-      <Cursor
-        x={point.at(0) ?? 50}
-        y={point.at(1) ?? 50}
-        on={step < 2 || step === 3 || step === 4 || (step >= 6 && phase === 3)}
-        click={step === 1 || step === 4}
-      />
+      {step < intro.length ? (
+        <Cursor
+          x={step < 3 ? 57 : 45}
+          y={step < 3 ? 62 : 53}
+          on={step !== 2}
+          click={step === 1 || step === 4 || step === 6}
+        />
+      ) : (
+        <Pointer phase={phase} id={id} switching={switching} />
+      )}
     </div>
   );
 }
@@ -601,7 +602,6 @@ export function HeroDemo() {
       app="Agent-Native"
       label={c.heroLabel}
       durations={durations}
-      caption={caption}
       look={look}
     >
       {(state) => <Walkthrough {...state} />}
@@ -615,11 +615,12 @@ export function PromptDemo() {
       app="FigCraft"
       label={c.promptLabel}
       durations={promptSteps}
-      look={(step) => focus("figcraft", step)}
+      look={focus}
     >
       {({ step, live }) => (
         <div className="wt-window" aria-hidden>
           <Workspace id="figcraft" phase={step} live={live} />
+          <Pointer phase={step} />
         </div>
       )}
     </StoryShell>
@@ -632,11 +633,12 @@ export function InstallDemo() {
       app="T3 Code"
       label={c.installLabel}
       durations={installSteps}
-      look={(step) => focus("t3", step + 4)}
+      look={() => wide}
     >
       {({ step, live }) => (
         <div className="wt-window" aria-hidden>
           <Workspace id="t3" phase={step + 4} live={live} />
+          <Pointer phase={step + 4} />
         </div>
       )}
     </StoryShell>

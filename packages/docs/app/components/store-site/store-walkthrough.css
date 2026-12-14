@@ -101,7 +101,6 @@
   margin-top: 1.4em;
 }
 .wt-plan,
-.wt-primary,
 .wt-tools span,
 .wt-bar,
 .wt-bar span,
@@ -320,9 +319,14 @@
 .wt-agent {
   position: relative;
   width: 30%;
+  flex: none;
+  transition: margin-left 0.75s ease-in-out;
   border-right: 1px solid #ddd;
   padding: 0 1.1em;
   background: #fbfbfb;
+}
+.wt-body[data-mods="true"] .wt-agent {
+  margin-left: -30%;
 }
 .wt-chatbar {
   height: 3.4em;
@@ -388,20 +392,6 @@
   container-type: inline-size;
 }
 
-.st-narration {
-  display: grid;
-  place-items: center;
-  text-align: center;
-  height: 3.2em;
-  font-size: clamp(15px, 2.3cqw, 25px);
-  line-height: 1.16;
-  letter-spacing: -0.03em;
-  font-weight: 500;
-  text-wrap: balance;
-}
-.st-narration span {
-  animation: st-fade 0.32s ease-out;
-}
 .wt-fig,
 .wt-mail {
   height: 100%;
@@ -446,7 +436,7 @@
 .wt-properties div .wt-export {
   background: #18212b;
   color: white;
-  animation: st-fade 0.32s;
+  animation: wt-reveal 0.65s ease-out;
 }
 .wt-properties i {
   height: 1em;
@@ -470,7 +460,16 @@
 }
 .wt-tools {
   position: absolute;
-  bottom: 1.3em;
+  top: calc(100% - 4.8em);
+  width: 23em;
+  justify-content: center;
+  transition:
+    top 0.85s ease-in-out,
+    width 0.85s ease,
+    background 0.55s,
+    color 0.55s,
+    border-radius 0.55s;
+  white-space: nowrap;
   display: flex;
   align-items: center;
   padding: 0.52em;
@@ -488,10 +487,19 @@
   border-radius: 0.34em;
 }
 .wt-tools[data-classic="true"] {
-  top: 1.25em;
-  bottom: auto;
-  font-size: 0.8em;
-  animation: st-fade 0.5s;
+  top: 0;
+  width: 100%;
+  border-radius: 0;
+  background: #29292d;
+  color: white;
+  gap: 0.24em;
+}
+.wt-tools[data-classic="true"] span {
+  font-size: 2.55cqw;
+  animation: wt-reveal 0.6s ease;
+}
+.wt-tools[data-classic="true"] span:first-child {
+  background: #1677ec;
 }
 .wt-tools span svg:nth-child(2) {
   width: 0.82em;
@@ -517,9 +525,16 @@
   border-radius: 0.4em;
   background: #dfeaff;
   color: #134881;
-  animation: st-fade 0.3s;
+  animation: wt-reveal 0.65s ease-out;
+}
+.wt-messages {
+  width: 100%;
+  transition: width 0.8s ease-in-out;
 }
 .wt-messages > div {
+  transition:
+    height 0.8s ease-in-out,
+    background 0.5s;
   display: grid;
   grid-template-columns: 24% 1fr auto;
   align-items: center;
@@ -558,7 +573,7 @@
   border-left: 1px solid #ddd;
   padding: 1.5em 2em;
   font-size: 1.13em;
-  animation: st-fade 0.5s;
+  animation: wt-reader-in 0.8s ease-in-out;
 }
 .wt-reader > div:first-child {
   justify-content: flex-end;
@@ -584,6 +599,7 @@
   padding: 0.5em 1.5em;
 }
 .wt-compose {
+  animation: wt-dock 0.65s ease-out;
   position: absolute;
   bottom: 0;
   right: 1em;
@@ -633,9 +649,43 @@
   font-weight: 550;
   color: #666;
 }
-.wt-group > div:not(:first-child) {
-  padding-left: 2.45em;
+
+.wt-projects .wt-inbox,
+.wt-projects > small,
+.wt-group > div:first-child {
+  overflow: hidden;
+  max-height: 3em;
 }
+.wt-projects > *,
+.wt-group > div,
+.wt-group i,
+.wt-group small {
+  transition:
+    max-height 0.7s ease,
+    padding 0.7s ease,
+    opacity 0.5s ease,
+    gap 0.7s ease,
+    width 0.7s ease;
+}
+.wt-projects .wt-inbox[data-visible="false"],
+.wt-projects[data-simple="false"] > small,
+.wt-projects[data-simple="true"] .wt-group > div:first-child {
+  max-height: 0;
+  padding-block: 0;
+  opacity: 0;
+}
+.wt-projects[data-simple="true"] .wt-group {
+  padding: 0;
+}
+.wt-projects[data-simple="false"] .wt-group > div:not(:first-child) {
+  padding-left: 2.45em;
+  gap: 0;
+}
+.wt-projects[data-simple="false"] .wt-group :is(i, small) {
+  opacity: 0;
+  width: 0;
+}
+
 .wt-thread {
   position: relative;
   flex: 1;
@@ -665,18 +715,33 @@
   border-left: 1px solid #ddd;
   position: relative;
   padding: 0 1.25em;
-  animation: wt-slide 0.35s ease-out;
+  flex: none;
+  margin-right: -35%;
+  transition: margin-right 0.75s ease-in-out;
 }
-@keyframes wt-slide {
+.wt-body[data-mods="true"] .wt-mods {
+  margin-right: 0;
+}
+
+@keyframes wt-reader-in {
   from {
-    transform: translateX(12%);
+    transform: translateX(100%);
+  }
+}
+@keyframes wt-dock {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes wt-reveal {
+  from {
+    transform: translateY(0.65em);
     opacity: 0.4;
   }
 }
 .wt-modbar,
 .wt-modname,
-.wt-modrow,
-.wt-mods .wt-primary {
+.wt-modrow {
   display: flex;
   align-items: center;
   gap: 0.65em;
@@ -730,7 +795,11 @@
   line-height: 1.25;
   margin-top: 0.28em;
 }
-.wt-modrow > b {
+.wt-window .wt-modrow > b {
+  display: grid;
+  place-items: center;
+  width: 4em;
+  height: 2.2em;
   position: relative;
   background: #edf3ff;
   color: #1260c5;
@@ -738,19 +807,9 @@
   padding: 0.33em 0.75em;
   font-size: 0.94em;
 }
-.wt-modrow > b[data-added="true"] {
+.wt-window .wt-modrow > b[data-added="true"] {
   background: #e2f6ed;
   color: #08795e;
-}
-.wt-mods .wt-primary {
-  position: relative;
-  margin-top: 1em;
-  justify-content: center;
-  background: #171718;
-  color: white;
-  border-radius: 0.7em;
-  padding: 0.8em;
-  font-weight: 550;
 }
 @keyframes wt-spin {
   to {
@@ -762,7 +821,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .wt-window *,
-  .st-narration span,
   .st-cam,
   .st-in {
     animation: none !important;
@@ -786,9 +844,9 @@
   width: 28%;
   padding: 0.6em;
 }
-.wt-pin .wt-projects > div {
+.wt-pin .wt-projects > div:not(.wt-group) {
   padding: 0.42em;
 }
-.wt-pin .wt-projects small {
+.wt-pin .wt-projects > small {
   padding: 0.42em;
 }

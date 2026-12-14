@@ -4,12 +4,8 @@
     "tagline": "Design and prototype",
     "prompt": "Add a one-click PNG export button next to Share.",
     "reply": "Export PNG is now beside Share. It exports your selection at 2×.",
-    "mods": [["Classic Tools", "Put labeled tools above the canvas."]],
-    "captions": [
-      "Ask Claude to change how FigCraft works.",
-      "Now you can export a PNG in one click.",
-      "Mods are features other people built.",
-      "Classic Tools puts labeled controls above the canvas."
+    "mods": [
+      ["Classic Layout", "Move the tools to a fixed bar above the canvas."]
     ]
   },
   "mail": {
@@ -20,12 +16,6 @@
     "mods": [
       ["Split Reading Pane", "Read a message alongside your inbox."],
       ["Docked Compose", "Keep drafts open while you browse."]
-    ],
-    "captions": [
-      "Make Mail show who needs a reply.",
-      "Your new tab collects unanswered email.",
-      "Add two Mail mods together.",
-      "Read and reply without leaving your inbox."
     ]
   },
   "t3": {
@@ -36,12 +26,6 @@
     "mods": [
       ["Simple Sidebar", "Keep pinned threads and recent chats together."],
       ["Inbox", "Collect questions and approvals in one place."]
-    ],
-    "captions": [
-      "Tell Claude which shortcut you want.",
-      "⌘N opens a chat in the same project.",
-      "Add a simpler sidebar and an inbox.",
-      "See which chats need your attention."
     ]
   },
   "threads": [
@@ -64,11 +48,7 @@
   "reply": "Reply",
   "export": "Export PNG",
   "input": "Ask anything, @mention files, or run /commands",
-  "connectCaption": "Connect the AI you already use.",
-  "chooseCaption": "Pick a free app from the Store.",
   "modsHint": "Add features other people built.",
-  "add": "Add",
-  "added": "Added",
   "share": "Share",
   "layers": "Layers",
   "design": "Design",

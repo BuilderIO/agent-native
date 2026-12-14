@@ -23,7 +23,7 @@ const names: Record<string, string> = {
   "tasks-meeting-follow-ups": "Meeting Follow-ups",
   "merge-review-draft-tray": "Review Draft Tray",
   "content-promise-checklist": "Reviewed Promise Checklist",
-  "figcraft-classic-tools": "Classic Tools",
+  "figcraft-classic-tools": "Classic Layout",
   "photocraft-history-wipe": "History Wipe",
   "pdfcraft-compare-ocr": "Compare OCR",
   "hyperframes-linked-narration": "Linked Narration",
