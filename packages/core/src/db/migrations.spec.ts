@@ -411,6 +411,111 @@ describe("runMigrations – serverless request runtime", () => {
   });
 });
 
+describe("runMigrations – release-owned long-running server", () => {
+  beforeEach(() => {
+    for (const key of [
+      "NETLIFY",
+      "NETLIFY_FUNCTION_NAME",
+      "NETLIFY_LOCAL",
+      "AWS_LAMBDA_FUNCTION_NAME",
+      "LAMBDA_TASK_ROOT",
+      "AWS_EXECUTION_ENV",
+      "VERCEL",
+      "VERCEL_FUNCTION_ID",
+      "VERCEL_REGION",
+    ]) {
+      vi.stubEnv(key, "");
+    }
+    // `node .output/server/index.mjs` from a release-migrating app's build.
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("AGENT_NATIVE_BUILD_PRODUCTION_SERVER", "true");
+    vi.stubEnv("AGENT_NATIVE_RELEASE_MIGRATIONS", "1");
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.restoreAllMocks();
+    vi.clearAllMocks();
+  });
+
+  const migrations = [
+    { version: 1, sql: "CREATE TABLE t1 (id INTEGER PRIMARY KEY)" },
+    {
+      version: 2,
+      name: "t1-label",
+      sql: "ALTER TABLE t1 ADD COLUMN label TEXT",
+    },
+  ];
+  const writes = (exec: ReturnType<typeof makeNamedExec>) =>
+    exec.execute.mock.calls
+      .map(([statement]) =>
+        typeof statement === "string" ? statement : statement.sql,
+      )
+      .filter((sql) => !/^\s*SELECT\b/i.test(sql));
+
+  it("fails boot instead of creating schema the release has not applied", async () => {
+    const exec = makeNamedExec({ version: 1, appliedNames: [] });
+    vi.mocked(getDbExec).mockReturnValue(exec);
+    const exit = vi
+      .spyOn(process, "exit")
+      .mockImplementation((() => undefined) as never);
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    await runMigrations(migrations, { table: "node_migrations" })(null);
+
+    expect(writes(exec)).toEqual([]);
+    expect(createDbExec).not.toHaveBeenCalled();
+    expect(exit).toHaveBeenCalledWith(1);
+    expect(error).toHaveBeenCalledWith(
+      "[db] Migration failed:",
+      expect.stringContaining('"t1-label" (v2)'),
+    );
+  });
+
+  it("leaves a pending data migration to the release step", async () => {
+    const exec = makeNamedExec({ version: 0, appliedNames: [] });
+    vi.mocked(getDbExec).mockReturnValue(exec);
+    const run = vi.fn(async () => {});
+    const exit = vi
+      .spyOn(process, "exit")
+      .mockImplementation((() => undefined) as never);
+    vi.spyOn(console, "info").mockImplementation(() => {});
+
+    await runMigrations([{ version: 1, name: "repair", sql: {}, run }], {
+      table: "node_data_migrations",
+    })(null);
+
+    expect(run).not.toHaveBeenCalled();
+    expect(writes(exec)).toEqual([]);
+    expect(exit).not.toHaveBeenCalled();
+  });
+
+  it("still applies migrations in the release step", async () => {
+    const exec = makeNamedExec({ version: 1, appliedNames: [] });
+    vi.mocked(getDbExec).mockReturnValue(exec);
+    vi.mocked(createDbExec).mockResolvedValue(exec);
+    vi.mocked(getMigrationDatabaseUrl).mockReturnValue("postgres://direct");
+
+    const plugin = runMigrations(migrations, { table: "node_migrations" });
+    await withMigrationRuntime(() => plugin(null));
+
+    expect(writes(exec)).toContain("ALTER TABLE t1 ADD COLUMN label TEXT");
+  });
+
+  it("migrates as before under a local platform emulator", async () => {
+    // `netlify serve` runs the production bundle locally.
+    vi.stubEnv("NETLIFY_LOCAL", "true");
+    const exec = makeNamedExec({ version: 1, appliedNames: [] });
+    vi.mocked(getDbExec).mockReturnValue(exec);
+    vi.mocked(createDbExec).mockResolvedValue(exec);
+    vi.mocked(getMigrationDatabaseUrl).mockReturnValue("postgres://direct");
+
+    await runMigrations(migrations, { table: "node_migrations" })(null);
+
+    expect(writes(exec)).toContain("ALTER TABLE t1 ADD COLUMN label TEXT");
+  });
+});
+
 describe("runMigrations – deployed server without a hosted database", () => {
   afterEach(() => {
     vi.unstubAllEnvs();

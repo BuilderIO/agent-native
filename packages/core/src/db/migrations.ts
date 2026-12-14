@@ -7,10 +7,9 @@ import {
   retryOnDdlRace,
   type DbExec,
 } from "./client.js";
-import { appMigratesAtRelease } from "./migration-policy.js";
+import { releaseOwnedSchemaRuntime } from "./migration-policy.js";
 import {
   isMigrationAuthorizedRuntime,
-  isProductionServerlessFunctionRuntime,
   withMigrationExecutionRuntime,
 } from "./migration-runtime.js";
 
@@ -234,8 +233,33 @@ function resolveMigrationSql(sql: MigrationSql): string | null {
   return sql.postgres ?? null;
 }
 
-function isServerlessRequestRuntime(): boolean {
-  return isProductionServerlessFunctionRuntime();
+/**
+ * A long-running server of an app that migrates at release never applies a
+ * pending migration: it fails boot when the release has not applied one that
+ * changes schema. A pending data migration is the release's to run, so it only
+ * notes it.
+ */
+export class ReleaseSchemaNotAppliedError extends Error {
+  readonly table: string;
+  readonly pending: readonly string[];
+
+  constructor(table: string, pending: readonly string[]) {
+    super(
+      `"${table}" has ${pending.length} schema migration(s) the release step has not applied: ` +
+        `${pending.join(", ")}. This server's schema is owned by the release step ` +
+        "(AGENT_NATIVE_RELEASE_MIGRATIONS), so it will not create it; deploy the " +
+        "release that applies these first.",
+    );
+    this.name = "ReleaseSchemaNotAppliedError";
+    this.table = table;
+    this.pending = pending;
+  }
+}
+
+function migrationLabel(migration: MigrationEntry): string {
+  return migration.name
+    ? `"${migration.name}" (v${migration.version})`
+    : `v${migration.version}`;
 }
 
 export {
@@ -280,12 +304,11 @@ export function runMigrations(
   }
 
   const namedTable = `${table}_named`;
-  const skipServerlessRequest = () =>
-    options?.runInServerlessRequest !== true &&
-    isServerlessRequestRuntime() &&
-    appMigratesAtRelease() &&
-    !isMigrationAuthorizedRuntime();
-  const migrate = async () => {
+  const releaseOwned = () =>
+    options.runInServerlessRequest === true || isMigrationAuthorizedRuntime()
+      ? null
+      : releaseOwnedSchemaRuntime();
+  const migrate = async (verifyOnly: boolean) => {
     try {
       const migrations =
         typeof migrationSource === "function"
@@ -342,6 +365,23 @@ export function runMigrations(
           : migration.version > current,
       );
       if (pendingFast.length === 0) return;
+      if (verifyOnly) {
+        const schemaPending = pendingFast.filter(
+          (migration) =>
+            resolveMigrationSql(migration.sql) !== null ||
+            migration.changesSchema === true,
+        );
+        if (schemaPending.length > 0) {
+          throw new ReleaseSchemaNotAppliedError(
+            table,
+            schemaPending.map(migrationLabel),
+          );
+        }
+        console.info(
+          `[migrations] Leaving ${pendingFast.length} pending "${table}" data migration(s) to the release step`,
+        );
+        return;
+      }
 
       const runOnlyPending =
         current >= 0 &&
@@ -400,9 +440,7 @@ export function runMigrations(
 
         for (const migration of pending) {
           const raw = resolveMigrationSql(migration.sql);
-          const label = migration.name
-            ? `"${migration.name}" (v${migration.version})`
-            : `v${migration.version}`;
+          const label = migrationLabel(migration);
           const advancesLegacyVersion = migration.version > current;
           const recordSql: Array<{ sql: string; args: unknown[] }> = [];
           if (migration.name) {
@@ -507,14 +545,16 @@ export function runMigrations(
     }
   };
   return async () => {
-    if (skipServerlessRequest()) {
+    const owner = releaseOwned();
+    if (owner === "serverless") {
       console.info(
         `[migrations] Skipping "${table}" migrations in a serverless request runtime`,
       );
       return;
     }
+    if (owner === "server") return migrate(true);
     return withMigrationLock(getMigrationDatabaseUrl(), () =>
-      withMigrationExecutionRuntime(migrate),
+      withMigrationExecutionRuntime(() => migrate(false)),
     );
   };
 }
