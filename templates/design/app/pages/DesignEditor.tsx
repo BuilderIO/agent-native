@@ -53,7 +53,6 @@ import { useEditorSourceAndSync } from "./design-editor/domains/use-editor-sourc
 import { useEditorToolsAndVectors } from "./design-editor/domains/use-editor-tools-and-vectors";
 import { useSelectionSourceChip } from "./design-editor/effects/selection-source-chip";
 import { useAppEvents } from "./design-editor/use-app-events";
-import { useBackgroundBuild } from "./design-editor/use-background-build";
 import { useEditorPreviewCache } from "./design-editor/use-editor-preview-cache";
 import { useLivePatches } from "./design-editor/use-live-patches";
 import { usePendingChanges } from "./design-editor/use-pending-changes";
@@ -361,13 +360,6 @@ function DesignEditor() {
     return (surface) =>
       trackAppEventRelay("app_review_commented", { role, surface });
   }, [designRole?.role, editorLiveEditsAndPresence.anStudioEnabled]);
-  useBackgroundBuild({
-    designId: editorCore.id ?? "",
-    enabled:
-      editorLiveEditsAndPresence.anStudioEnabled && Boolean(editorCore.id),
-    agentBusy: editorGenerationAndAccess.generating,
-    changes: pendingChanges.changes,
-  });
   const boot = useDesignEditorBoot({
     designLoading: editorGenerationAndAccess.designLoading,
     canvasImagesReady,

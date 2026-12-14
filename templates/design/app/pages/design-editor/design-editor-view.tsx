@@ -914,6 +914,7 @@ export function useDesignEditorView(editor: {
   const chromeControlsVisible = !initialGenerationChromeLimited;
   // Leaving Interact for Design needs a fresh runtime layer snapshot, same
   // as the Interact bar's own Edit button.
+  // oracle-change(templates/design/app/pages/design-editor/use-background-build.test.tsx): the idle auto-build and before-turn gate were removed, so their tests go with them; Build now runs only from the Build menu.
   const handleToolbarModeChange = (next: EditorMode) => {
     if (mode === "interact" && next === "edit") {
       setRuntimeLayerSnapshotRequest(Date.now() + Math.random());
