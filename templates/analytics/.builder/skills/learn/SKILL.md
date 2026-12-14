@@ -25,7 +25,7 @@ Learnings are stored as personal memory: an index at `memory/MEMORY.md` plus one
 
 ## Save Rules
 
-- **Save without another prompt** only when the user explicitly asks you to save or remember that specific item, when the user gives a direct correction and you save it as they stated it (do not generalize beyond it), or a metric definition that the user already confirmed in this conversation. Typing `/learn` by itself does not approve inferred facts.
+- **Save without another prompt** only when the user explicitly asks you to save or remember that specific item, when the user gives a direct correction and you save it as they stated it (do not generalize beyond it), when `/learn` is requested and the user directly states a personal preference or fact that you save as stated (do not generalize it or add detail), or a metric definition that the user already confirmed in this conversation. Typing `/learn` by itself does not approve inferred facts.
 - **Confirm first** when you inferred a new fact the user did not state, including any inferred detail you would add to an existing entry, even during `/learn`. Show the exact proposed name, description, and content, state that the destination is the user's personal memory, and wait for an affirmative reply before calling `save-memory`. A silent turn or a change of topic is not confirmation.
 - **Never save organization-chat content to personal memory.** If the current thread belongs to an organization, do not save its content as personal memory, even when the user asks. Say that it stays out of personal memory.
 
@@ -69,22 +69,21 @@ When reviewing a thread, focus on:
 User types `/learn`. Agent responds:
 
 1. Reads `memory/MEMORY.md` and scans the thread for corrections and insights.
-2. Saves the explicit corrections directly with `save-memory --scope personal`.
-3. Proposes the inferred fact and waits:
-   > I inferred this fact from the thread, so I need your confirmation before saving. Proposed entry:
+2. Finds no explicit corrections or directly stated preferences in this thread, so it saves nothing without confirmation.
+3. Proposes the inferred entry and waits:
+   > I inferred this from your repeated requests for a short summary before detailed analysis, so I need your confirmation before saving. Proposed entry:
    >
-   > - **Name:** `stacked-bar-per-user-breakdowns`
+   > - **Name:** `concise-summary-before-detail`
    > - **Type:** user
-   > - **Description:** Preferred chart type for per-user breakdowns
-   > - **Content:** I prefer stacked bar charts for per-user breakdowns.
+   > - **Description:** Preferred response order for analysis
+   > - **Content:** You prefer a concise summary before detailed analysis.
    > - **Destination:** your personal memory
    >
    > Reply yes to save it to your personal memory.
-4. After confirmation, summarizes what was saved:
-   > Saved 2 entries to your personal memory:
+4. After an affirmative reply, calls `save-memory --scope personal` and summarizes what was saved:
+   > Saved 1 entry to your personal memory:
    >
-   > - **stacked-bar-per-user-breakdowns** (user): I prefer stacked bar charts for per-user breakdowns
-   > - **dark-theme-charts** (user): Use dark theme for all exported charts
+   > - **concise-summary-before-detail** (user): You prefer a concise summary before detailed analysis.
 
 ## Gotchas
 
