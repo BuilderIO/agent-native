@@ -31,6 +31,8 @@ import type { ContentLinkTarget } from "@shared/api";
 import { appStateKeyForBrowserTab } from "@shared/app-state-tabs";
 import type { EditorBlockIds } from "@shared/block-identity-ids";
 import { isContentClipUploadMimeType } from "@shared/clips-peer-contract";
+import { hasSemanticCollaborationContent } from "@shared/collab-seed";
+import { COMMENT_TABLE_ID_BLOCK_TYPES } from "@shared/comment-block-anchor";
 import { bodyHoldsChanges } from "@shared/document-intent-merge";
 import type { EditorMountMode } from "@shared/editor-mount-outcomes";
 import { CLIP_EMBED_FLAG } from "@shared/feature-flags";
@@ -193,7 +195,10 @@ import {
   runPersistableHistoryCommand,
 } from "./editor-transaction-meta";
 import { AudioNode } from "./extensions/AudioNode";
-import { BlockIdentityIds } from "./extensions/BlockIdentityIds";
+import {
+  BlockIdentityIds,
+  withHeldBlockIdentityIds,
+} from "./extensions/BlockIdentityIds";
 import { BodyElementTiming } from "./extensions/BodyElementTiming";
 import {
   DrawingCodeBlock,
@@ -2122,6 +2127,7 @@ export interface VisualEditorHistoryController {
     content: string;
     contentUpdatedAt: string;
     contentRevision: string | null;
+    collabContentRevision?: string | null;
   }) => boolean;
 }
 
@@ -2330,16 +2336,6 @@ export function suggestionReplacementIntentForTransaction(
   };
 }
 
-function hasSemanticCollaborationContent(value: string): boolean {
-  return (
-    value
-      .split(/\r?\n/)
-      .filter((line) => !/^<empty-block\b[^>]*\/>$/.test(line.trim()))
-      .join("\n")
-      .trim().length > 0
-  );
-}
-
 export function shouldSeedCollaborativeContent({
   content,
   currentMarkdown,
@@ -2377,6 +2373,14 @@ export function parseNfmForCollabReconcile(
   } catch {
     return null;
   }
+}
+
+export function parseNfmForCollabMerge(
+  editor: CoreEditor,
+  value: string,
+): ProseMirrorNode | null {
+  const parsed = parseNfmForCollabReconcile(editor, value);
+  return parsed && withHeldBlockIdentityIds(parsed, editor.state.doc);
 }
 
 export function shouldApplyExternalContentSync({
@@ -4408,8 +4412,6 @@ export function VisualEditor({
         : undefined,
     [canCommentOnBlocks, savesVideoIds],
   );
-  // An image or audio clip goes by an id derived from its file, which nothing
-  // writes down, so any tab that comments can start a thread on one.
   const onMediaComment = useMemo<ContentImageOptions["onImageComment"]>(
     () =>
       canCommentOnBlocks
@@ -4886,6 +4888,7 @@ export function VisualEditor({
     content: string;
     contentUpdatedAt: string;
     contentRevision: string | null;
+    collabContentRevision?: string | null;
   } | null>(null);
   const selectionSyncTimerRef = useRef<
     ReturnType<typeof setTimeout> | undefined
@@ -5363,10 +5366,12 @@ export function VisualEditor({
     return () => onPersistenceControllerChange?.(null);
   }, [editable, editor, onPersistenceControllerChange, persistEditorContent]);
 
+  const savesBlockIds = editable && !suggesting;
   useBlockIdentityStamps({
     editor,
     documentId,
-    enabled: blockLinks && editable && !suggesting,
+    enabled: blockLinks && (savesBlockIds || !ydoc),
+    kinds: savesBlockIds ? undefined : COMMENT_TABLE_ID_BLOCK_TYPES,
   });
   usePublicBlockIds(editor, publicInteractiveHtml?.blockIds);
   const linkDocumentId = blockLinks
@@ -5497,12 +5502,18 @@ export function VisualEditor({
       undoMarker: () => editorUndoMarker(editor),
       currentUndoMarker: () => currentEditorUndoMarker(editor),
       replaceWithAuthoritativeContent: (snapshot) => {
+        const liveDocumentHoldsSnapshot = Boolean(
+          ydoc &&
+          snapshot.collabContentRevision &&
+          snapshot.collabContentRevision === snapshot.contentRevision,
+        );
         const parsed = parseNfmForCollabReconcile(editor, snapshot.content);
         if (!parsed) return false;
-        applyDocSurgically(editor, parsed);
+        if (!liveDocumentHoldsSnapshot) applyDocSurgically(editor, parsed);
         let applied =
+          liveDocumentHoldsSnapshot ||
           canonicalizeNfm(docToNfm(editor.getJSON() as any)) ===
-          canonicalizeNfm(snapshot.content);
+            canonicalizeNfm(snapshot.content);
         if (!applied) {
           editor
             .chain()
@@ -5542,6 +5553,7 @@ export function VisualEditor({
     notifyHistoryStateChange,
     onHistoryControllerChange,
     onHistoryStateChange,
+    ydoc,
   ]);
 
   useEffect(() => {
@@ -5954,7 +5966,7 @@ export function VisualEditor({
     acknowledgedLocalSnapshot,
     mergedLocalSave,
     collabContentRevision: propsPredateAcknowledgedRestore
-      ? null
+      ? (acknowledgedRestore?.collabContentRevision ?? null)
       : collabContentRevision,
     requestCollabSync,
     onBaseAwareReconcile,
@@ -5978,7 +5990,7 @@ export function VisualEditor({
     getMarkdown: getCollabMarkdown,
     setContent: setCollabContent,
     normalizeValue: canonicalizeNfm,
-    parseValue: parseNfmForCollabReconcile,
+    parseValue: parseNfmForCollabMerge,
     shouldSeed: shouldSeedCollabContent,
     initialAppliedUpdatedAt: null,
   });

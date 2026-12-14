@@ -31,6 +31,16 @@ If your deployment uses a transaction pooler for `DATABASE_URL`, keep a direct
 or session URL available to the migration step rather than running migrations
 through the transaction pooler.
 
+<!-- i18n-copy-ignore: localized Supabase pages are pointers to this English guide. -->
+
+The session pooler caps how many clients can connect at once (its pool size,
+set in the Supabase dashboard). A long-running Node.js server opens up to 20
+connections per pool by default, which can exceed that cap and fail requests
+with `max clients reached`. Set `AGENT_NATIVE_DB_POOL_MAX` below the pooler's
+limit, or raise the pool size in Supabase. See
+[connection limits](/docs/server-database#production) for how the defaults add
+up across processes.
+
 ## Migrations
 
 Run production migrations in the release or deployment step. Follow the

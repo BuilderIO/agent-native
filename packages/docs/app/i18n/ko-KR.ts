@@ -1,6 +1,106 @@
 import type { PluralLocaleMessages } from "./en-US";
 
 const koKR = {
+  guides: {
+    mods: "모드",
+    appTitle: "첫 데스크톱 앱 사용하기",
+    appIntro:
+      "Apple Silicon Mac에서 FigCraft를 사용해 보세요. AI 제공업체에 연결하지 않고도 그림을 그리고 저장할 수 있습니다.",
+    install: "Agent-Native 설치",
+    installBody:
+      "다운로드한 DMG를 열고 Agent-Native를 응용 프로그램 폴더로 드래그한 다음 실행하세요. 설정을 건너뛰려면 Set up later와 Start without an agent를 차례로 선택하세요.",
+    open: "FigCraft 열기",
+    openBody:
+      "App Store에서 FigCraft를 찾아 Get을 선택하세요. My Apps에서 열고 새 파일에 사각형을 그리세요.",
+    save: "저장 후 다시 열기",
+    saveBody:
+      "⌘S를 누르고 폴더를 선택한 다음 저장하세요. 취소했다면 ⌘S를 다시 누르세요. 파일을 닫고 File → Open으로 그림을 확인하세요.",
+    modTitle: "모드 사용 후 되돌리기",
+    modIntro:
+      "모드는 앱 자체를 변경합니다. 로그인 없이 T3 Code에서 Squarer controls를 사용해 보세요.",
+    review: "변경 사항 확인",
+    reviewBody:
+      "Mod Store에서 Refresh를 누르고 Squarer controls 옆의 Get을 선택하세요. View code로 변경될 스타일을 확인하세요.",
+    preview: "미리보기 빌드",
+    previewBody:
+      "Build preview를 선택하세요. 처음에는 pnpm과 약 6 GB의 여유 공간이 필요할 수 있습니다. 취소한 경우 검토 화면에서 다시 시도하세요. New thread 버튼의 모서리가 덜 둥글어집니다.",
+    keep: "유지 또는 복원",
+    keepBody:
+      "Keep을 선택하고 My Apps에서 T3 Code를 다시 여세요. 원래 모양으로 복원하려면 Mods에서 Roll back을 선택하고 확인하세요.",
+    custom: "나만의 모드 만들기",
+    customBody:
+      "지원되는 앱에서 Make your own mod를 선택하고 원하는 변경 사항을 설명하세요. 보내기 전에 Connect AI로 연결하세요. 도구가 없으면 제공업체의 안내에 따라 설치한 후 Retry를 선택하세요. 유지하기 전에 변경 사항을 확인하세요.",
+  },
+  store: {
+    title: "한 사람 한 사람에게 맞춰지는 앱",
+    tagline: "에이전트와 함께 앱을 다운로드하고 수정하세요.",
+    start: "이미 써 보고 싶었던 오픈 소스 앱으로 시작하세요.",
+    browseAll: "모든 앱 보기",
+    photoTitle: "PhotoCraft 편집 과정 보기",
+    photoEdit:
+      "PhotoCraft에 내장된 색조·채도 조정 레이어로 파란색을 청록색으로 바꿔 보세요. 레이어를 켜고 끄며 비교할 수 있습니다.",
+    create: "나만의 앱을 만드세요.",
+    framework:
+      "Agent-Native 프레임워크로 사람과 에이전트가 같은 도구와 데이터를 사용해 함께 앱을 맞춤 설정합니다.",
+    build: "만들기 시작",
+    download: "macOS용 다운로드",
+    browse: "앱 둘러보기",
+    apps: "앱",
+    intro:
+      "오픈 소스 앱 {{total}}개를 만나보세요. 데스크톱 지원은 앱마다 다릅니다.",
+    search: "앱 검색",
+    results: "검색 결과",
+    more: "다른 앱",
+    clear: "검색 지우기",
+    make: "프레임워크로 앱 만들기",
+    templates: "작동하는 템플릿으로 시작",
+    begin: "시작하기",
+    all: "모든 앱",
+    get: "Agent-Native 다운로드",
+    source: "소스 보기",
+    explore: "더 둘러보기",
+    open: "{{app}} 열기",
+    desktop: "데스크톱 미리보기",
+    web: "웹 앱",
+    project: "원본 프로젝트",
+    pause: "{{app}} 데모 일시 정지",
+    play: "{{app}} 데모 재생",
+    summaries: {
+      figcraft: "인터페이스와 인터랙티브 프로토타입 설계.",
+      photocraft: "사진과 마스크, PSD 레이어 편집.",
+      vectorcraft: "벡터 그리기와 경로 조정.",
+      filmcraft: "영상 편집과 색상 및 음향 조정.",
+      lightcraft: "RAW 사진 현상과 빛 및 색상 조정.",
+      pdfcraft: "PDF 읽기, 정리 및 보호.",
+      effectcraft: "모션 그래픽과 시각 효과 제작.",
+      designcraft: "인쇄용 페이지 구성.",
+      wordcraft: "문서 작성 및 서식 지정.",
+      soundcraft: "오디오 트랙 녹음 및 편집.",
+      deckcraft: "발표 자료 제작.",
+      cadcraft: "기술 도면 작성.",
+      gridcraft: "스프레드시트 데이터와 수식 관리.",
+      texturecraft: "3D 모델에 텍스처 그리기.",
+      materialcraft: "절차적 3D 재질 제작.",
+      solidcraft: "파라메트릭 3D 부품 설계.",
+      notecraft: "OneNote 가져오기. 탭을 닫으면 변경 사항이 사라집니다.",
+      mailcraft: "오프라인에서 예제 메일과 일정 및 연락처 탐색.",
+      artcraft: "AI로 이미지와 동영상 생성.",
+      "craft-launcher": "ArtCraft 카탈로그 사본을 오프라인으로 탐색.",
+      anicraft: "2D 벡터 애니메이션 제작.",
+      fontcraft: "글꼴 비교 및 관리.",
+      loopcraft: "비트 제작과 편곡.",
+      stencilcraft: "절단용 도안 제작.",
+      t3: "코딩 에이전트와 프로젝트 관리.",
+      excalidraw: "공유 화이트보드에 그리기.",
+      mermaid: "텍스트로 순서도와 시퀀스 다이어그램 만들기.",
+      squoosh: "이미지 압축과 화질 비교.",
+      jsoncrack: "대화형 그래프로 JSON 탐색.",
+      stackedit: "실시간 미리보기로 Markdown 작성.",
+      svgedit: "아이콘 그리기와 SVG 편집.",
+      jspaint: "클래식 픽셀 브러시로 그리기.",
+      graphviz: "DOT 그래프 렌더링 및 내보내기.",
+    },
+  },
   siteContent: {
     recipeWhen: "언제",
     howOften: "빈도",
@@ -71,6 +171,7 @@ const koKR = {
   header: {
     docs: "문서",
     templates: "앱",
+    download: "다운로드",
     skills: "스킬",
     searchAria: "문서 검색",
     searchPlaceholder: "문서 검색...",
@@ -610,11 +711,35 @@ const koKR = {
     },
   },
   templatesPage: {
+    launchApps: {
+      mail: { name: "메일", description: "이메일을 읽고 정리하고 답장하세요." },
+      calendar: {
+        name: "캘린더",
+        description: "한 주를 계획하고 회의 일정을 잡으세요.",
+      },
+      content: {
+        name: "문서",
+        description: "공유 문서를 작성하고 정리하세요.",
+      },
+      "team-chat": {
+        name: "팀 채팅",
+        description: "채널과 스레드에서 팀 대화를 이어가세요.",
+      },
+      design: {
+        name: "디자인",
+        description: "아이디어를 인터랙티브 프로토타입으로 만들어 보세요.",
+      },
+      clips: {
+        name: "클립",
+        description: "화면을 녹화하고 사용 방법을 공유하세요.",
+      },
+    },
     title: "귀하가 소유한 오픈 소스 에이전트 기반 앱",
     eyebrow: "작동하는 app에서 시작하고 agent가 발전시키게 하세요.",
     body: "모든 것을 맞춤 설정할 수 있습니다.",
     firstPartyTitle: "Agent-Native가 만든 앱",
-    viewLegacyApps: "이전 앱 보기",
+    downloadDesktopApp: "데스크톱 앱 다운로드",
+    legacyApps: "이전 앱",
     community:
       "빈 앱에서 시작하고 싶다면 프레임워크 가이드로 처음부터 시작하세요.",
     createYourOwn: "처음부터 시작",
@@ -2209,6 +2334,8 @@ const koKR = {
     openDesktop: "Agent-Native 열기",
     downloadInstaller: "설치 프로그램 다운로드",
     downloadStarted: "다운로드가 시작되었습니다",
+    installMac:
+      "다운로드한 .dmg 파일을 열고 Agent-Native를 응용 프로그램 폴더로 드래그한 다음 그곳에서 실행하세요.",
     downloadAgain: "작동하지 않았나요? 다시 다운로드해 보세요",
     loadError: "최신 데스크톱 설치 프로그램을 불러올 수 없습니다.",
     mountError:
@@ -2222,28 +2349,12 @@ const koKR = {
     runFromSource: "직접 만들기",
     runFromSourceBody:
       "명령줄에서 Agent-Native 앱을 생성하고 macOS, Windows, Linux에서 로컬로 실행하세요.",
+    comingSoon: "곧 공개",
     platforms: {
       mac: {
         primary: "Apple Silicon용 다운로드",
-        alternative: "Intel Mac용",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
-      },
-      windows: {
-        primary: "Windows용 다운로드",
-        alternative: "ARM64",
-        gridPrimary: "x64 설치 프로그램",
-        gridAlternative: "Arm64 설치 프로그램",
-        note: "Windows 10 이상.",
-      },
-      linux: {
-        primary: "Linux 아카이브 다운로드",
-        appImage: "AppImage 다운로드",
-        deb: ".deb 다운로드",
-        gridPrimary: "x86_64",
-        gridAppImage: "범용",
-        gridDeb: "Debian / Ubuntu",
-        note: "아카이브는 FUSE 없이 동작합니다. 일부 배포판에서는 AppImage에 FUSE 2가 필요할 수 있습니다.",
       },
     },
   },
@@ -2635,6 +2746,7 @@ const koKR = {
     databaseProviders: "데이터베이스 프로바이더",
     databaseNeon: "Neon Postgres",
     databaseSupabase: "Supabase Postgres",
+    databasePrismaPostgres: "Prisma Postgres",
     databaseAwsRds: "Amazon RDS for PostgreSQL",
     databaseCloudSql: "Cloud SQL for PostgreSQL",
     databaseAzurePostgres: "Azure Database for PostgreSQL",

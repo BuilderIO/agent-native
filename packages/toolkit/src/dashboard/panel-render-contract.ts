@@ -8,6 +8,13 @@ import {
   type DashboardFunnelRows,
 } from "./dashboard-funnel.js";
 import {
+  buildExtendedChartData,
+  describeSkippedRows,
+  isExtendedChartEmpty,
+  toNumber,
+  type ExtendedChartData,
+} from "./extended-charts.js";
+import {
   isValidPanelDrilldown,
   panelDrilldownSqlProblem,
 } from "./panel-drilldown.js";
@@ -15,8 +22,13 @@ import { isValidPanelEvent, panelEventProblem } from "./panel-events.js";
 import { pivotRows } from "./pivot.js";
 import { isValidPanelBreakdowns } from "./row-breakdown.js";
 import {
+  BAR_ORIENTATIONS,
   CHART_VALUE_FORMATTERS,
+  EXTENDED_CHART_TYPES,
+  isExtendedChartType,
+  LINE_CURVES,
   PANEL_CHART_TYPES,
+  STACK_MODES,
   type ChartType,
   type SqlPanel,
   type SqlPanelConfig,
@@ -84,9 +96,31 @@ export const PANEL_CONFIG_KEYS = {
   columns: {},
   breakdowns: { onlyFor: ["table"] },
   drilldown: {
-    onlyFor: ["line", "area", "bar", "combo", "pie", "funnel"],
+    onlyFor: [
+      "line",
+      "area",
+      "bar",
+      "combo",
+      "pie",
+      "funnel",
+      "scatter",
+      "radial-bar",
+      "waterfall",
+    ],
   },
   limit: {},
+  orientation: { onlyFor: ["bar"] },
+  stackMode: { onlyFor: ["bar", "area"] },
+  curve: { onlyFor: ["line", "area"] },
+  donut: { onlyFor: ["pie"] },
+  brush: { onlyFor: ["line", "area", "bar"] },
+  errorKeys: { onlyFor: ["line", "bar"] },
+  sizeKey: { onlyFor: ["scatter"] },
+  seriesKey: { onlyFor: ["scatter"] },
+  pathKeys: { onlyFor: ["treemap", "sunburst"] },
+  sourceKey: { onlyFor: ["sankey"] },
+  targetKey: { onlyFor: ["sankey"] },
+  maxValue: { onlyFor: ["radial-bar"] },
   extensionId: {},
   extensionSlotId: {},
   customBlock: {},
@@ -108,6 +142,23 @@ const CONFIG_KEY_ALIASES: Record<string, string> = {
   rightAxis: "rightYKeys",
   stack: "stacked",
   showLegend: "legend",
+  layout: "orientation",
+  horizontal: "orientation",
+  percent: "stackMode",
+  normalize: "stackMode",
+  lineType: "curve",
+  interpolation: "curve",
+  innerRadius: "donut",
+  zoom: "brush",
+  errorBars: "errorKeys",
+  size: "sizeKey",
+  bubbleKey: "sizeKey",
+  groupKey: "seriesKey",
+  levels: "pathKeys",
+  hierarchy: "pathKeys",
+  from: "sourceKey",
+  to: "targetKey",
+  max: "maxValue",
 };
 
 const ROLLING_WINDOW = "ORDER BY week ROWS BETWEEN 3 PRECEDING AND CURRENT ROW";
@@ -272,6 +323,23 @@ const STRING_ARRAY_SHAPE: ConfigValueShape = {
   expected: "an array of result column names",
 };
 
+function oneOfShape(values: readonly string[]): ConfigValueShape {
+  return {
+    valid: (value) => values.includes(value as string),
+    expected: `one of ${values.map((name) => `"${name}"`).join(", ")}`,
+  };
+}
+
+const BOOLEAN_SHAPE: ConfigValueShape = {
+  valid: (value) => typeof value === "boolean",
+  expected: "true or false",
+};
+
+const COLUMN_SHAPE: ConfigValueShape = {
+  valid: (value) => typeof value === "string" && value.trim() !== "",
+  expected: "a result column name",
+};
+
 const CHART_VALUE_FORMATTER_SHAPE: ConfigValueShape = {
   valid: (value) =>
     (CHART_VALUE_FORMATTERS as readonly unknown[]).includes(value),
@@ -310,6 +378,30 @@ const CONFIG_VALUE_SHAPES: Record<string, ConfigValueShape> = {
   yFormatter: CHART_VALUE_FORMATTER_SHAPE,
   rightYFormatter: CHART_VALUE_FORMATTER_SHAPE,
   barKeys: STRING_ARRAY_SHAPE,
+  orientation: oneOfShape(BAR_ORIENTATIONS),
+  stackMode: oneOfShape(STACK_MODES),
+  curve: oneOfShape(LINE_CURVES),
+  donut: BOOLEAN_SHAPE,
+  brush: BOOLEAN_SHAPE,
+  errorKeys: {
+    valid: (value) =>
+      isRecord(value) &&
+      Object.values(value).every(
+        (item) => typeof item === "string" && item.trim() !== "",
+      ),
+    expected:
+      "an object mapping a plotted series (a yKeys entry) to the result column holding its ± error",
+  },
+  sizeKey: COLUMN_SHAPE,
+  seriesKey: COLUMN_SHAPE,
+  pathKeys: STRING_ARRAY_SHAPE,
+  sourceKey: COLUMN_SHAPE,
+  targetKey: COLUMN_SHAPE,
+  maxValue: {
+    valid: (value) =>
+      typeof value === "number" && Number.isFinite(value) && value > 0,
+    expected: "a positive number",
+  },
   events: {
     valid: (value) => Array.isArray(value) && value.every(isValidPanelEvent),
     expected:
@@ -660,6 +752,22 @@ function collectMissingKeys(
     check(col?.linkKey, bound);
   }
   if (panel.chartType === "heatmap") check(config?.color, bound);
+  if (panel.chartType === "scatter") {
+    check(config?.sizeKey, bound);
+    check(config?.seriesKey, bound);
+  }
+  if (panel.chartType === "treemap" || panel.chartType === "sunburst") {
+    for (const key of keyList(config?.pathKeys)) check(key, bound);
+  }
+  if (panel.chartType === "sankey") {
+    check(config?.sourceKey, bound);
+    check(config?.targetKey, bound);
+  }
+  if (isRecord(config?.errorKeys)) {
+    for (const key of Object.values(config.errorKeys)) {
+      if (typeof key === "string") check(key, bound);
+    }
+  }
   const outcomes =
     panel.chartType === "funnel"
       ? funnelOutcomeKeys(config?.funnelOutcomes)
@@ -719,9 +827,49 @@ function collectIgnoredConfig(
       reason: `${notPlotted.join(", ")} ${notPlotted.length === 1 ? "is" : "are"} not among the plotted series, so the right axis ignores ${notPlotted.length === 1 ? "it" : "them"}.`,
     });
   }
-  const usesDualAxis = ["line", "area", "bar", "combo"].includes(
-    LEGACY_CHART_TYPE_ALIASES[panel.chartType] ?? panel.chartType,
-  );
+  const resolvedType =
+    LEGACY_CHART_TYPE_ALIASES[panel.chartType] ?? panel.chartType;
+  const horizontal =
+    resolvedType === "bar" && config?.orientation === "horizontal";
+  const percentStack =
+    (resolvedType === "bar" || resolvedType === "area") &&
+    config?.stackMode === "percent";
+  const usesDualAxis =
+    ["line", "area", "bar", "combo"].includes(resolvedType) &&
+    !horizontal &&
+    !percentStack;
+  if (rightYKeys.length > 0 && (horizontal || percentStack)) {
+    ignored.push({
+      key: "rightYKeys",
+      reason: horizontal
+        ? "a horizontal bar chart has one value axis, so rightYKeys is ignored."
+        : 'stackMode "percent" plots every series as a share of 100%, so rightYKeys is ignored.',
+    });
+  }
+  if (horizontal && keyList(config.events).length > 0) {
+    ignored.push({
+      key: "events",
+      reason:
+        "a horizontal bar chart has no date axis to mark, so events are not drawn.",
+    });
+  }
+  if (isRecord(config?.errorKeys) && percentStack) {
+    ignored.push({
+      key: "errorKeys",
+      reason:
+        'stackMode "percent" plots shares of 100%, and error columns are in the series\' own units, so error bars are not drawn.',
+    });
+  } else if (isRecord(config?.errorKeys)) {
+    const notSeries = Object.keys(config.errorKeys).filter(
+      (key) => !plotted.has(key),
+    );
+    if (notSeries.length > 0) {
+      ignored.push({
+        key: "errorKeys",
+        reason: `${notSeries.join(", ")} ${notSeries.length === 1 ? "is" : "are"} not among the plotted series (yKeys), so ${notSeries.length === 1 ? "its" : "their"} error bars are not drawn.`,
+      });
+    }
+  }
   const right = new Set(rightYKeys);
   if (
     usesDualAxis &&
@@ -766,6 +914,7 @@ const POINT_LIMITED_CHART_TYPES: readonly string[] = [
   "heatmap",
   "funnel",
   "callout",
+  ...EXTENDED_CHART_TYPES,
 ];
 const LAST_POINT_CHART_TYPES: readonly string[] = [
   "line",
@@ -834,6 +983,39 @@ export function limitChartRows<T extends Record<string, unknown>>(
 }
 
 const STACKABLE_CHART_TYPES: readonly string[] = ["bar", "area"];
+
+/**
+ * `stacked: true`, or `stackMode: "percent"` on a bar or area chart: a percent
+ * stack is a stack, and no other chart type reads stackMode.
+ */
+export function isStackedConfig(
+  config: SqlPanelConfig | undefined,
+  chartType: string,
+): boolean {
+  const type = LEGACY_CHART_TYPE_ALIASES[chartType] ?? chartType;
+  return (
+    config?.stacked === true ||
+    (config?.stackMode === "percent" && STACKABLE_CHART_TYPES.includes(type))
+  );
+}
+
+/**
+ * Whether a bar or area chart draws its stack as shares of 100%. A negative
+ * value has no share of a 0–100% axis, so those rows draw as a normal stack.
+ */
+export function percentStackApplies(
+  chartType: string,
+  config: SqlPanelConfig | undefined,
+  rows: Record<string, unknown>[],
+  yKeys: string[],
+): boolean {
+  const type = LEGACY_CHART_TYPE_ALIASES[chartType] ?? chartType;
+  return (
+    config?.stackMode === "percent" &&
+    STACKABLE_CHART_TYPES.includes(type) &&
+    !rows.some((row) => yKeys.some((key) => (toNumber(row[key]) ?? 0) < 0))
+  );
+}
 
 // "Other" and "unknown" buckets go on top of a stack, whatever their size.
 const CATCH_ALL_SERIES = /^(other|others|unknown|not set|none|n\/a)$/;
@@ -945,7 +1127,7 @@ export function orderPanelSeries(
   const chartType =
     LEGACY_CHART_TYPE_ALIASES[panel.chartType] ?? panel.chartType;
   if (
-    config?.stacked !== true ||
+    !isStackedConfig(config, chartType) ||
     !STACKABLE_CHART_TYPES.includes(chartType) ||
     rest.length < 2
   ) {
@@ -964,6 +1146,15 @@ export function orderPanelSeries(
     })
     .map(({ key }) => key);
   return [...listed, ...ranked];
+}
+
+function renderedExtendedCount(
+  extended: ExtendedChartData | null,
+  rowCount: number,
+): number {
+  if (!extended) return rowCount;
+  const skipped = extended.skipped.reduce((sum, item) => sum + item.count, 0);
+  return Math.max(0, Math.min(rowCount, MAX_CHART_POINTS) - skipped);
 }
 
 export interface HeatmapKeys {
@@ -1014,6 +1205,8 @@ export interface PanelRenderPlan {
   funnel: DashboardFunnelRows | null;
   /** Set for a heatmap panel; the renderer reads exactly these columns. */
   heatmap: HeatmapKeys | null;
+  /** Set for scatter, treemap, sunburst, sankey and waterfall panels: exactly what the renderer draws. */
+  extended: ExtendedChartData | null;
   missingKeys: string[];
   ignoredConfig: { key: string; reason: string }[];
 }
@@ -1055,10 +1248,27 @@ export function planPanelRender(
     panel.chartType === "heatmap"
       ? resolveHeatmapKeys(limitChartRows(rows, panel.chartType), config)
       : null;
+  const extendedRows = isExtendedChartType(panel.chartType)
+    ? limitChartRows(rows, panel.chartType)
+    : rows;
+  const extended =
+    isExtendedChartType(panel.chartType) && !noRows
+      ? buildExtendedChartData(
+          panel.chartType,
+          extendedRows,
+          config,
+          xKey,
+          extendedRows.length < rows.length,
+        )
+      : null;
   const empty =
     noRows ||
     (funnel !== null && funnel.items.length === 0) ||
-    (heatmap !== null && !heatmap.valueKey);
+    (heatmap !== null && !heatmap.valueKey) ||
+    (extended !== null && isExtendedChartEmpty(extended)) ||
+    // Radar and radial-bar draw their rows as they are: no number, nothing drawn.
+    ((panel.chartType === "radar" || panel.chartType === "radial-bar") &&
+      !rows.some((row) => yKeys.some((key) => toNumber(row[key]) !== null)));
 
   // No raw rows means no columns to bind against: unknown, not missing.
   const missingKeys =
@@ -1072,6 +1282,20 @@ export function planPanelRender(
   const ignoredConfig = noRows
     ? []
     : collectIgnoredConfig(panel, yKeys, pivoted?.seriesKeys, missingKeys);
+  const stackType =
+    LEGACY_CHART_TYPE_ALIASES[panel.chartType] ?? panel.chartType;
+  if (
+    !noRows &&
+    config?.stackMode === "percent" &&
+    STACKABLE_CHART_TYPES.includes(stackType) &&
+    !percentStackApplies(panel.chartType, config, rows, yKeys)
+  ) {
+    ignoredConfig.push({
+      key: "stackMode",
+      reason:
+        'a negative value has no share of 100%, so stackMode "percent" draws as a normal stack.',
+    });
+  }
   // A missing outcome column is already in missingKeys.
   const outcomeProblems =
     funnel?.outcomes && funnel.outcomes.missingColumns.length === 0
@@ -1079,6 +1303,19 @@ export function planPanelRender(
       : null;
   if (outcomeProblems) {
     ignoredConfig.push({ key: "funnelOutcomes", reason: outcomeProblems });
+  }
+  const skippedRows = extended ? describeSkippedRows(extended.skipped) : null;
+  if (skippedRows) {
+    const linkProblem = extended?.skipped.some(
+      (item) =>
+        item.reason === "self-link" ||
+        item.reason === "cycle-link" ||
+        item.reason === "missing-endpoint",
+    );
+    ignoredConfig.push({
+      key: linkProblem ? "targetKey" : "yKey",
+      reason: skippedRows,
+    });
   }
 
   return {
@@ -1088,10 +1325,13 @@ export function planPanelRender(
     yKeys,
     colorSlots: seriesColorSlots(yKeys, detected.yKeys, panel),
     empty,
-    renderedRowCount: empty ? 0 : (funnel?.items.length ?? rows.length),
+    renderedRowCount: empty
+      ? 0
+      : (funnel?.items.length ?? renderedExtendedCount(extended, rows.length)),
     pointLimit: empty ? null : chartPointLimit(rows, panel.chartType, xKey),
     funnel,
     heatmap,
+    extended,
     missingKeys,
     ignoredConfig,
   };

@@ -23,6 +23,7 @@ import {
 } from "@agent-native/core/client/hooks";
 import { isEmbedMcpChatBridgeActive } from "@agent-native/core/client/host";
 import { useT } from "@agent-native/core/client/i18n";
+import { useLab } from "@agent-native/core/client/labs";
 import {
   useCreateResourceSuggestionProposal,
   useDecideResourceSuggestion,
@@ -56,10 +57,8 @@ import {
   editorSaveState,
   publishesEditorSaveState,
 } from "@shared/editor-save-state";
-import {
-  LIVE_BODY_BACKFILL_FLAG,
-  LIVE_BODY_SHADOW_FLAG,
-} from "@shared/feature-flags";
+import { LIVE_BODY_BACKFILL_FLAG } from "@shared/feature-flags";
+import { CONTENT_SAVE_CHECK } from "@shared/labs";
 import { isLocalSourceDirectoryId } from "@shared/local-source-directory";
 import { canonicalizeNfm, docToNfm } from "@shared/nfm";
 import { sameSourceMarkdown } from "@shared/source-markdown";
@@ -583,7 +582,10 @@ const TAB_ID = generateTabId();
 export function applyHistoryToDocumentBody(
   hasDatabase: boolean,
   controller: VisualEditorHistoryController | null,
-  restored: Pick<Document, "content" | "updatedAt" | "revision">,
+  restored: Pick<
+    Document,
+    "content" | "updatedAt" | "revision" | "collabContentRevision"
+  >,
 ) {
   if (hasDatabase) return true;
   return (
@@ -591,6 +593,9 @@ export function applyHistoryToDocumentBody(
       content: restored.content,
       contentUpdatedAt: restored.updatedAt,
       contentRevision: restored.revision ?? null,
+      ...(restored.collabContentRevision !== undefined
+        ? { collabContentRevision: restored.collabContentRevision }
+        : {}),
     }) ?? false
   );
 }
@@ -3463,7 +3468,7 @@ function PageEditorSessionBody({
     t,
   ]);
   const updateDocument = useUpdateDocument();
-  const observeLiveBody = useFeatureFlag(LIVE_BODY_SHADOW_FLAG.key);
+  const observeLiveBody = useLab(CONTENT_SAVE_CHECK);
   const backfillLiveCopy = useFeatureFlag(LIVE_BODY_BACKFILL_FLAG.key);
   const resolvePreviewDocumentDraft = useResolvePreviewDocumentDraft();
   const updatePreviewDocumentDraft = useUpdatePreviewDocumentDraft();
@@ -3553,10 +3558,7 @@ function PageEditorSessionBody({
   const privateImageUploads = !isLocalFileDocument && !isGitHubSourceDocument;
   useConvertPageToLiveCopyOnOpen(
     documentId,
-    backfillLiveCopy &&
-      canEdit &&
-      !isLocalFileDocument &&
-      !isGitHubSourceDocument,
+    backfillLiveCopy && canEdit && !isLocalFileDocument,
   );
   const canComment =
     !mcpDirectoryWidgetReadOnly &&
@@ -5656,6 +5658,7 @@ function PageEditorSessionBody({
       }
 
       let saved: Document | DocumentUpdateResult;
+      let adoptedDisplacedWinner = false;
       if (
         updates.content !== undefined &&
         !isLinkedLocalSourceDocument &&
@@ -5831,6 +5834,7 @@ function PageEditorSessionBody({
           if (!adopted) {
             return { contentPersisted: false, outcome: "superseded" };
           }
+          adoptedDisplacedWinner = true;
           saved = result.document;
           content = result.document.content;
           updates.content = content;
@@ -5904,6 +5908,9 @@ function PageEditorSessionBody({
         });
       }
       settleConfirmedEdit();
+
+      if (adoptedDisplacedWinner)
+        return { contentPersisted: false, outcome: "displaced" };
 
       if (autoSync) {
         const status = queryClient.getQueryData<DocumentSyncStatus>(

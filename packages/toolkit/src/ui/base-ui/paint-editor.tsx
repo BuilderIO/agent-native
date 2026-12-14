@@ -2,16 +2,15 @@ import { useDirection } from "@base-ui/react/direction-provider";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import {
-  IconEye,
-  IconEyeOff,
-  IconDots,
-  IconPlus,
-  IconMinus,
-} from "@tabler/icons-react";
+  DotsHorizontalIcon,
+  EyeClosedIcon,
+  EyeOpenIcon,
+  MinusIcon,
+  PlusIcon,
+} from "@radix-ui/react-icons";
 import * as React from "react";
 
 import { isComposingKey } from "../is-composing-key.js";
-import { Badge } from "./badge.js";
 import { Button, IconButton } from "./button.js";
 import { Heading } from "./heading.js";
 import { indexedItem, requireItem } from "./indexed-item.js";
@@ -53,6 +52,7 @@ import {
   SelectValue,
 } from "./select.js";
 import { Slider, SliderControl, SliderTrack, SliderThumb } from "./slider.js";
+import { TokenChip } from "./token-chip.js";
 
 export { equalPaintStacks, createPaintStackEdit } from "./paint-model.js";
 export {
@@ -565,7 +565,7 @@ export function PaintGradientStops({
             title={copy.addStop}
             onClick={add}
           >
-            <IconPlus />
+            <PlusIcon />
           </IconButton>
           <IconButton
             type="button"
@@ -583,7 +583,7 @@ export function PaintGradientStops({
               setCurrent(requireItem(stops, at === 0 ? 1 : at - 1).id);
             }}
           >
-            <IconMinus />
+            <MinusIcon />
           </IconButton>
         </div>
       </div>
@@ -738,7 +738,7 @@ export function PaintEditor({
           />
         }
       >
-        <IconPlus />
+        <PlusIcon />
       </MenuTrigger>
       <MenuPopup container={container} align="end">
         <MenuItem onClick={() => add("solid")}>{copy.solid}</MenuItem>
@@ -900,14 +900,7 @@ export function PaintEditor({
                     />
                     {paint.kind === "solid" &&
                     paint.color.token !== undefined ? (
-                      <Badge
-                        className="property-token-badge"
-                        variant="surface"
-                        color="gray"
-                        title={display}
-                      >
-                        <span>{display}</span>
-                      </Badge>
+                      <TokenChip title={display}>{display}</TokenChip>
                     ) : (
                       display
                     )}
@@ -935,7 +928,7 @@ export function PaintEditor({
                     change({ ...paint, visible: !paint.visible }, "commit")
                   }
                 >
-                  {paint.visible ? <IconEye /> : <IconEyeOff />}
+                  {paint.visible ? <EyeOpenIcon /> : <EyeClosedIcon />}
                 </IconButton>
                 {singleFillRemove && value.length === 1 ? (
                   <IconButton
@@ -945,7 +938,7 @@ export function PaintEditor({
                     aria-label={copy.remove + " " + name}
                     onClick={remove}
                   >
-                    <IconMinus />
+                    <MinusIcon />
                   </IconButton>
                 ) : (
                   <Menu key={`menu-${overlayRevision}`}>
@@ -959,7 +952,7 @@ export function PaintEditor({
                         />
                       }
                     >
-                      <IconDots />
+                      <DotsHorizontalIcon />
                     </MenuTrigger>
                     <MenuPopup container={container} align="end">
                       <MenuItem

@@ -1012,11 +1012,13 @@ describe("last4 preview", () => {
 
 describe("per-request read memo", () => {
   let mod: typeof import("./storage.js");
+  let pglite: Awaited<ReturnType<typeof createPgliteExec>>["pglite"];
   let selects: string[];
   let runWithRequestContext: typeof import("../server/request-context.js").runWithRequestContext;
+  let createRequestMemo: typeof import("../server/request-memo.js").createRequestMemo;
 
   beforeEach(async () => {
-    const { pglite } = await createPgliteExec();
+    ({ pglite } = await createPgliteExec());
     selects = [];
     vi.doMock("../db/client.js", () => ({
       getEnclosingTransactionDbExec: () => undefined,
@@ -1044,11 +1046,133 @@ describe("per-request read memo", () => {
     }));
     mod = await import("./storage.js");
     ({ runWithRequestContext } = await import("../server/request-context.js"));
+    ({ createRequestMemo } = await import("../server/request-memo.js"));
   });
 
   afterEach(async () => {
+    vi.useRealTimers();
     vi.resetModules();
     vi.doUnmock("../db/client.js");
+  });
+
+  const orgId = "org-memo";
+  const scopes = [
+    { scope: "user" as const, scopeId: "alice@example.test" },
+    { scope: "org" as const, scopeId: orgId },
+    { scope: "workspace" as const, scopeId: orgId },
+    { scope: "workspace" as const, scopeId: "solo:alice@example.test" },
+  ];
+
+  function resolveEveryScope(keys: readonly string[]) {
+    const identity = { userEmail: "alice@example.test", orgId };
+    return Promise.all(
+      keys.flatMap((key) =>
+        scopes.map((scope) =>
+          runWithRequestContext(identity, () =>
+            mod.readAppSecret({ key, ...scope }),
+          ),
+        ),
+      ),
+    );
+  }
+
+  it("answers a dozen keys at four scopes with one statement per request", async () => {
+    const keys = Array.from({ length: 12 }, (_, i) => `STATUS_KEY_${i}`);
+    await mod.writeAppSecret({
+      key: keys[0],
+      ...scopes[0],
+      value: "mine-1111",
+    });
+    await mod.writeAppSecret({ key: keys[1], ...scopes[1], value: "org-2222" });
+    await mod.writeAppSecret({
+      key: keys[2],
+      ...scopes[3],
+      value: "solo-3333",
+    });
+
+    const request = () =>
+      runWithRequestContext({ requestMemo: createRequestMemo() }, async () => {
+        selects.length = 0;
+        await runWithRequestContext(
+          { userEmail: "alice@example.test", orgId },
+          () => mod.prefetchAppSecrets({ keys, scopes }),
+        );
+        const values = (await resolveEveryScope(keys)).map((r) => r?.value);
+        return { values, statements: selects.length };
+      });
+
+    const first = await request();
+    expect(first.statements).toBe(1);
+    expect(first.values.filter(Boolean)).toEqual([
+      "mine-1111",
+      "org-2222",
+      "solo-3333",
+    ]);
+    expect(first.values[0]).toBe("mine-1111");
+    expect(first.values[1 * 4 + 1]).toBe("org-2222");
+    expect(first.values[2 * 4 + 3]).toBe("solo-3333");
+
+    await mod.writeAppSecret({ key: keys[3], ...scopes[2], value: "ws-4444" });
+    const next = await request();
+    expect(next.statements).toBe(1);
+    expect(next.values[3 * 4 + 2]).toBe("ws-4444");
+  });
+
+  it("re-reads within one long request once its memo has aged out", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    await mod.writeAppSecret({
+      key: "LONG_RUN",
+      ...scopes[0],
+      value: "v1-aaaa",
+    });
+    await runWithRequestContext(
+      { requestMemo: createRequestMemo() },
+      async () => {
+        const read = () =>
+          runWithRequestContext({ userEmail: "alice@example.test" }, () =>
+            mod.readAppSecret({ key: "LONG_RUN", ...scopes[0] }),
+          );
+        expect((await read())?.value).toBe("v1-aaaa");
+        await runWithRequestContext({ requestMemo: createRequestMemo() }, () =>
+          mod.writeAppSecret({
+            key: "LONG_RUN",
+            ...scopes[0],
+            value: "v2-bbbb",
+          }),
+        );
+        expect((await read())?.value).toBe("v1-aaaa");
+        vi.advanceTimersByTime(6_000);
+        expect((await read())?.value).toBe("v2-bbbb");
+      },
+    );
+  });
+
+  it("leaves an undecryptable row out of a batched read so it still reports unreadable", async () => {
+    await mod.writeAppSecret({
+      key: "BROKEN",
+      ...scopes[0],
+      value: "tamper-me",
+    });
+    await pglite
+      .prepare(
+        `UPDATE app_secrets SET encrypted_value = ?, shared_encrypted_value = ?`,
+      )
+      .run("v1:dead:beef:cafe", "v1:dead:beef:cafe");
+
+    await runWithRequestContext(
+      { requestMemo: createRequestMemo() },
+      async () => {
+        await mod.prefetchAppSecrets({ keys: ["BROKEN", "MISSING"], scopes });
+        selects.length = 0;
+        await expect(
+          mod.readAppSecret({ key: "BROKEN", ...scopes[0] }),
+        ).rejects.toMatchObject({ errorCode: "app_secret_unreadable" });
+        await expect(
+          mod.readAppSecret({ key: "MISSING", ...scopes[0] }),
+        ).resolves.toBeNull();
+        expect(selects).toHaveLength(1);
+      },
+    );
   });
 
   it("reads a secret once per request and re-reads in the next request", async () => {

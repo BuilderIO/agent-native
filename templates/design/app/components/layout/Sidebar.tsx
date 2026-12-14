@@ -1,11 +1,9 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { buildSettingsRoute } from "@agent-native/core/navigation";
 import { DevDatabaseLink } from "@agent-native/toolkit/app/db-admin";
 import {
   AgentNativeIcon,
   EnvironmentBadge,
 } from "@agent-native/toolkit/app/shared";
-import { ButtonLink } from "@agent-native/toolkit/ui/base-ui/button";
 import { Inline, Stack } from "@agent-native/toolkit/ui/base-ui/layout";
 import {
   NavigationMenu,
@@ -21,7 +19,7 @@ import {
   SidebarFooter,
   SidebarHeader,
 } from "@agent-native/toolkit/ui/base-ui/sidebar";
-import { IconHome, IconTemplate } from "@tabler/icons-react";
+import { HomeIcon, LayoutIcon } from "@radix-ui/react-icons";
 import type { CSSProperties } from "react";
 import { Link, useLocation } from "react-router";
 
@@ -71,7 +69,7 @@ export function Sidebar() {
           <NavigationMenuList>
             <NavigationMenuItem>
               <NavigationMenuLink
-                leading={<IconHome />}
+                leading={<HomeIcon />}
                 active={
                   location.pathname === "/home" ||
                   location.pathname.startsWith("/design/") ||
@@ -84,7 +82,7 @@ export function Sidebar() {
             </NavigationMenuItem>
             <NavigationMenuItem>
               <NavigationMenuLink
-                leading={<IconTemplate />}
+                leading={<LayoutIcon />}
                 active={location.pathname.startsWith("/templates")}
                 render={<Link to="/templates" />}
               >
@@ -103,13 +101,6 @@ export function Sidebar() {
       <SidebarFooter>
         <Stack gap={2} className="flex-1">
           <Inline wrap gap={0}>
-            <ButtonLink
-              variant="ghost"
-              color="gray"
-              render={<Link to={buildSettingsRoute("whats-new")} />}
-            >
-              {t("navigation.whatsNew")}
-            </ButtonLink>
             <DesignFeedbackButton variant="text" side="top" align="start" />
           </Inline>
           <DevDatabaseLink />

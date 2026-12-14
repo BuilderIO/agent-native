@@ -94,6 +94,10 @@
       "dist/markdown-block-split.d.ts",
       "dist/markdown-block-split.js"
     ],
+    "./markdown-splice": [
+      "dist/markdown-splice/index.d.ts",
+      "dist/markdown-splice/index.js"
+    ],
     "./agent-native.eject.json": ["agent-native.eject.json"],
     "./migration-manifest.json": ["migration-manifest.json"],
     "./styles.css": ["dist/styles.css"],

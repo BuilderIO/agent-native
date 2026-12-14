@@ -6,9 +6,11 @@ import {
   duplicatePanelIds,
   editDistance,
   isNumericLikeValue,
+  isStackedConfig,
   limitChartRows,
   missingKeysFromColumns,
   orderPanelSeries,
+  percentStackApplies,
   planPanelRender,
   resolveSeriesColors,
   stableStringify,
@@ -1425,6 +1427,145 @@ describe("funnelOutcomes", () => {
           (issue) => issue.kind,
         ),
       ).toEqual(["invalid-value"]);
+    }
+  });
+});
+
+describe("chart types beyond line, bar and pie", () => {
+  const panel = (chartType: string, config: Record<string, unknown>) => ({
+    id: "p",
+    title: "P",
+    chartType,
+    config,
+  });
+
+  it("checks display settings by chart type and value", () => {
+    expect(
+      unknownPanelConfigKeys(
+        panel("bar", { orientation: "horizontal", stackMode: "percent" }),
+      ),
+    ).toEqual([]);
+    expect(
+      unknownPanelConfigKeys(panel("bar", { donut: true })).map(
+        ({ kind, key }) => [kind, key],
+      ),
+    ).toEqual([["wrong-chart-type", "donut"]]);
+    expect(
+      unknownPanelConfigKeys(panel("line", { curve: "wavy" })).map(
+        ({ kind, key }) => [kind, key],
+      ),
+    ).toEqual([["invalid-value", "curve"]]);
+    expect(
+      unknownPanelConfigKeys(panel("line", { layout: "horizontal" }))[0]
+        ?.didYouMean,
+    ).toBe("orientation");
+  });
+
+  it("is empty when every Sankey flow would close a loop, and tells the agent why", () => {
+    const plan = planPanelRender(
+      [
+        { from: "a", to: "b", n: 3 },
+        { from: "b", to: "a", n: 2 },
+        { from: "c", to: "c", n: 1 },
+      ],
+      { chartType: "sankey", config: { sourceKey: "from", targetKey: "to" } },
+    );
+    expect(plan.empty).toBe(false);
+    expect(plan.extended).toMatchObject({ kind: "sankey" });
+    expect(plan.ignoredConfig).toEqual([
+      {
+        key: "targetKey",
+        reason:
+          "1 row not drawn (flow from a node to itself); 1 row not drawn (flow that would close a loop, which a Sankey chart cannot draw)",
+      },
+    ]);
+    expect(plan.renderedRowCount).toBe(1);
+
+    const loopOnly = planPanelRender([{ from: "c", to: "c", n: 1 }], {
+      chartType: "sankey",
+      config: { sourceKey: "from", targetKey: "to" },
+    });
+    expect(loopOnly).toMatchObject({ empty: true, renderedRowCount: 0 });
+  });
+
+  it("reports a missing pathKeys column like any other missing key", () => {
+    const plan = planPanelRender([{ region: "EU", revenue: 4 }], {
+      chartType: "treemap",
+      config: { pathKeys: ["region", "country"], yKey: "revenue" },
+    });
+    expect(plan.missingKeys).toEqual(["country"]);
+    expect(plan.empty).toBe(false);
+  });
+
+  it("orders a percent stack like a stack, and ignores its right axis", () => {
+    const rows = [
+      { day: "2026-09-01", small: 1, big: 9 },
+      { day: "2026-09-02", small: 2, big: 8 },
+    ];
+    const config = {
+      stackMode: "percent" as const,
+      rightYKeys: ["small"],
+      errorKeys: { big: "small" },
+    };
+    expect(
+      orderPanelSeries(rows, ["small", "big"], { chartType: "bar", config }),
+    ).toEqual(["big", "small"]);
+    expect(
+      planPanelRender(rows, { chartType: "bar", config }).ignoredConfig.map(
+        ({ key }) => key,
+      ),
+    ).toEqual(expect.arrayContaining(["rightYKeys", "errorKeys"]));
+  });
+
+  it("draws a percent stack with a negative value as a normal stack, and says so", () => {
+    const rows = [
+      { day: "2026-09-01", gain: 4, loss: -2 },
+      { day: "2026-09-02", gain: 5, loss: 1 },
+    ];
+    const config = { stackMode: "percent" as const };
+    expect(percentStackApplies("bar", config, rows, ["gain", "loss"])).toBe(
+      false,
+    );
+    expect(isStackedConfig(config, "bar")).toBe(true);
+    expect(
+      planPanelRender(rows, { chartType: "bar", config }).ignoredConfig,
+    ).toEqual([expect.objectContaining({ key: "stackMode" })]);
+  });
+
+  it("leaves a line chart unstacked whatever its stackMode", () => {
+    expect(isStackedConfig({ stackMode: "percent" }, "line")).toBe(false);
+    expect(percentStackApplies("line", { stackMode: "percent" }, [], [])).toBe(
+      false,
+    );
+  });
+
+  it("is empty when a radar has no number to draw", () => {
+    const plan = planPanelRender(
+      [
+        { axis: "Speed", score: "n/a" },
+        { axis: "Docs", score: null },
+      ],
+      { chartType: "radar", config: { xKey: "axis", yKeys: ["score"] } },
+    );
+    expect(plan).toMatchObject({ empty: true, renderedRowCount: 0 });
+  });
+
+  it("leaves the plan of an existing chart type unchanged", () => {
+    const rows = [
+      { week: "2026-09-01", a: 3, b: 4 },
+      { week: "2026-09-08", a: 5, b: 6 },
+    ];
+    for (const chartType of ["line", "area", "bar", "combo", "pie"] as const) {
+      const plan = planPanelRender(rows, { chartType, config: {} });
+      expect(plan).toMatchObject({
+        xKey: "week",
+        yKeys: ["a", "b"],
+        extended: null,
+        ignoredConfig: [],
+        missingKeys: [],
+        empty: false,
+        renderedRowCount: 2,
+      });
     }
   });
 });

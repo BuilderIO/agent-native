@@ -524,6 +524,7 @@ export interface TextEditIntent {
 
 export interface AttributeEditIntent {
   kind: "attribute";
+  operation?: "remove";
   target: EditIntentTarget;
   name: string;
   value: string;
@@ -5429,6 +5430,7 @@ export function migrateMaxWidthClassBoundsInHtml(
 }
 
 const OLD_DRAG_TEXT_NORMAL_LINE_HEIGHT = 1.2;
+const HEIGHT_ROUNDING_SLACK_PX = 1;
 const OLD_DRAG_TEXT_DEFAULT_FONT_SIZE = 16;
 
 function declaredPx(value: string | undefined): number | null {
@@ -5495,7 +5497,9 @@ export function migrateOverflowingFixedTextHeightsInHtml(html: string): string {
       });
     if (clips) continue;
     const lines = 1 + (content.match(/<br\b/gi)?.length ?? 0);
-    if (height >= lines * oneLineHeightPx(parsed)) continue;
+    if (height + HEIGHT_ROUNDING_SLACK_PX >= lines * oneLineHeightPx(parsed)) {
+      continue;
+    }
     setStyleDeclaration(parsed, "height", "auto");
     if (lastDeclarationValue(parsed, "min-height") === undefined) {
       setStyleDeclaration(parsed, "min-height", "1lh");
@@ -8547,9 +8551,14 @@ function applyAttributeEdit(
   if (!intent.name || !SAFE_ATTRIBUTE_NAME.test(intent.name)) {
     return "unsupported";
   }
-  if (!isSafeAttributeValue(intent.name, intent.value)) return "unsupported";
+  if (
+    intent.operation !== "remove" &&
+    !isSafeAttributeValue(intent.name, intent.value)
+  ) {
+    return "unsupported";
+  }
   const attributes: Record<string, string | null> = {
-    [intent.name]: intent.value,
+    [intent.name]: intent.operation === "remove" ? null : intent.value,
   };
   if (intent.name.toLowerCase() === "fill-opacity") {
     const marker = updateOpenPenPathFillOpacityAttribute(element, intent.value);
@@ -12994,8 +13003,11 @@ export function applyOrdinaryVisualStyleBatch(
   };
 }
 
+export const JUST_THIS_ONE_ATTRIBUTE = "data-agent-native-just-this-one";
+
 const EDITOR_ONLY_ATTRIBUTES: readonly string[] = [
   "data-agent-native-node-id",
+  JUST_THIS_ONE_ATTRIBUTE,
   GENERATED_FLEX_ALIGNMENT_ATTRIBUTE,
 ];
 

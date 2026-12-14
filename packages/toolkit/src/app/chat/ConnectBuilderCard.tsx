@@ -253,7 +253,7 @@ export function ConnectBuilderCard({
       <button
         type="button"
         onClick={openBackgroundAgentSettings}
-        className="ml-1 inline-flex items-center gap-1 font-medium text-foreground underline decoration-border underline-offset-2 hover:decoration-foreground"
+        className="ml-1 inline-flex items-center gap-1 font-medium text-fg underline decoration-border underline-offset-2 hover:decoration-foreground"
       >
         {t("onboarding.openBackgroundAgentSettings")}
         <IconExternalLink className="h-3 w-3" />
@@ -269,10 +269,8 @@ export function ConnectBuilderCard({
     subtitle = (
       <>
         Working on branch{" "}
-        <span className="font-mono text-foreground">
-          {runResult.branchName}
-        </span>
-        . Click through to watch progress in the Visual Editor.
+        <span className="font-mono text-fg">{runResult.branchName}</span>. Click
+        through to watch progress in the Visual Editor.
       </>
     );
   } else if (showExternalAgentHandoff) {
@@ -311,7 +309,7 @@ export function ConnectBuilderCard({
     ) : connectedToName ? (
       <>
         Connected to{" "}
-        <span className="font-medium text-foreground">{connectedToName}</span>.{" "}
+        <span className="font-medium text-fg">{connectedToName}</span>.{" "}
         {connectedCapabilityText} {connectedCapabilityAction}
       </>
     ) : (
@@ -325,12 +323,12 @@ export function ConnectBuilderCard({
   }
 
   return (
-    <div className={cn("my-2 rounded-lg border border-border overflow-hidden")}>
+    <div className={cn("my-2 rounded-lg border border-line overflow-hidden")}>
       <div className="flex items-start gap-3 px-4 py-3.5 bg-gradient-to-br from-teal-500/5 via-transparent to-transparent">
         <div
           className={cn(
             "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg",
-            "bg-foreground text-background",
+            "bg-fg text-surface-canvas",
           )}
         >
           {runResult ? (
@@ -343,11 +341,9 @@ export function ConnectBuilderCard({
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-sm font-semibold text-foreground">
-              {title}
-            </span>
+            <span className="text-sm font-semibold text-fg">{title}</span>
           </div>
-          <div className="mt-0.5 text-xs text-muted-foreground leading-relaxed">
+          <div className="mt-0.5 text-xs text-fg-muted leading-relaxed">
             {subtitle}
           </div>
 
@@ -356,14 +352,16 @@ export function ConnectBuilderCard({
               href={DESKTOP_DOWNLOAD_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground no-underline hover:text-foreground"
+              className="mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-fg-muted no-underline hover:text-fg"
             >
               Download desktop app
               <IconExternalLink className="h-3 w-3" />
             </a>
           )}
 
-          {err && <div className="mt-2 text-xs text-destructive">{err}</div>}
+          {err && (
+            <div className="mt-2 text-xs text-status-danger-fg">{err}</div>
+          )}
 
           <div className="mt-3">
             {runResult ? (
@@ -376,7 +374,7 @@ export function ConnectBuilderCard({
                 rel="noopener noreferrer"
                 className={cn(
                   "inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
-                  "bg-foreground text-background hover:bg-foreground/90",
+                  "bg-fg text-surface-canvas hover:bg-fg/90",
                 )}
               >
                 Open branch in Builder
@@ -391,7 +389,7 @@ export function ConnectBuilderCard({
                     onClick={handleDoLocally}
                     disabled={localCodeChangeRequested}
                     className={cn(
-                      "inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-accent",
+                      "inline-flex items-center gap-1.5 rounded-md border border-line bg-surface-canvas px-3 py-1.5 text-xs font-medium text-fg transition-colors hover:bg-fill-hover",
                       localCodeChangeRequested && "cursor-wait opacity-70",
                     )}
                   >
@@ -411,7 +409,7 @@ export function ConnectBuilderCard({
                   disabled={sending}
                   className={cn(
                     "inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
-                    "bg-foreground text-background hover:bg-foreground/90",
+                    "bg-fg text-surface-canvas hover:bg-fg/90",
                     sending && "opacity-70 cursor-wait",
                   )}
                 >
@@ -435,7 +433,7 @@ export function ConnectBuilderCard({
                     disabled={localCodeChangeRequested}
                     className={cn(
                       "inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
-                      "bg-foreground text-background hover:bg-foreground/90",
+                      "bg-fg text-surface-canvas hover:bg-fg/90",
                       localCodeChangeRequested && "cursor-wait opacity-70",
                     )}
                   >
@@ -453,7 +451,7 @@ export function ConnectBuilderCard({
                   type="button"
                   onClick={() => void handleCopyPrompt()}
                   className={cn(
-                    "inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-accent",
+                    "inline-flex items-center gap-1.5 rounded-md border border-line bg-surface-canvas px-3 py-1.5 text-xs font-medium text-fg transition-colors hover:bg-fill-hover",
                   )}
                 >
                   {promptCopied ? (
@@ -479,7 +477,7 @@ export function ConnectBuilderCard({
                     disabled={localCodeChangeRequested}
                     className={cn(
                       "inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
-                      "bg-foreground text-background hover:bg-foreground/90",
+                      "bg-fg text-surface-canvas hover:bg-fg/90",
                       localCodeChangeRequested && "cursor-wait opacity-70",
                     )}
                   >
@@ -498,7 +496,7 @@ export function ConnectBuilderCard({
                   onClick={handleJoinWaitlist}
                   disabled={joiningWaitlist}
                   className={cn(
-                    "inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-accent",
+                    "inline-flex items-center gap-1.5 rounded-md border border-line bg-surface-canvas px-3 py-1.5 text-xs font-medium text-fg transition-colors hover:bg-fill-hover",
                     joiningWaitlist && "opacity-70 cursor-wait",
                   )}
                 >
@@ -522,7 +520,7 @@ export function ConnectBuilderCard({
                     disabled={localCodeChangeRequested}
                     className={cn(
                       "inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
-                      "bg-foreground text-background hover:bg-foreground/90",
+                      "bg-fg text-surface-canvas hover:bg-fg/90",
                       localCodeChangeRequested && "cursor-wait opacity-70",
                     )}
                   >
@@ -541,7 +539,7 @@ export function ConnectBuilderCard({
                     type="button"
                     disabled={connecting}
                     className={cn(
-                      "inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-accent",
+                      "inline-flex items-center gap-1.5 rounded-md border border-line bg-surface-canvas px-3 py-1.5 text-xs font-medium text-fg transition-colors hover:bg-fill-hover",
                       connecting && "opacity-70 cursor-wait",
                     )}
                   >
@@ -563,7 +561,7 @@ export function ConnectBuilderCard({
                 onClick={handleDoLocally}
                 disabled={localCodeChangeRequested}
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-accent",
+                  "inline-flex items-center gap-1.5 rounded-md border border-line bg-surface-canvas px-3 py-1.5 text-xs font-medium text-fg transition-colors hover:bg-fill-hover",
                   localCodeChangeRequested && "cursor-wait opacity-70",
                 )}
               >

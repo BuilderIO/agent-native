@@ -1667,6 +1667,12 @@ const comments = {
   suggestionRemoveText: "„{{text}}“ entfernen",
   suggestionAddParagraph: "Absatz „{{text}}“ hinzufügen",
   suggestionRemoveParagraph: "Absatz „{{text}}“ entfernen",
+  suggestionFormat: "„{{text}}“ formatieren: {{formats}}",
+  suggestionRemoveFormat: "Formatierung von „{{text}}“ entfernen: {{formats}}",
+  suggestionAddLineBreak: "Zeilenumbruch nach „{{text}}“ einfügen",
+  suggestionRemoveLineBreak: "Zeilenumbruch nach „{{text}}“ entfernen",
+  suggestionAddParagraphBreak: "Absatzumbruch nach „{{text}}“ einfügen",
+  suggestionRemoveParagraphBreak: "Absatzumbruch nach „{{text}}“ entfernen",
   suggestionDetails: "Vorschlagsdetails",
   proposalEditCount_one: "{{count}} Änderung",
   proposalEditCount_other: "{{count}} Änderungen",
@@ -2170,6 +2176,9 @@ const overrides = {
     labDependencies: "Abhängigkeiten",
     labDependenciesDescription:
       "Gibt einer Sammlung die Spalten „Blockiert durch“ und „Blockiert“, damit eine Zeile angeben kann, auf welche Zeilen sie wartet.",
+    labSaveCheck: "Prüfung des Speicherns",
+    labSaveCheckDescription:
+      "Vergleicht beim Schreiben, was Content speichert, mit dem, was die neue Art zu speichern speichern würde. Deine Seiten werden wie gewohnt gespeichert, und die Ergebnisse enthalten nie deine Texte.",
     labSlashAdvancedCode: "Erweiterte Codeblöcke",
     labSlashAdvancedCodeDescription:
       "Fügt Code- und Code-Tab-Blöcke zum Slash-Menü hinzu.",
@@ -2344,6 +2353,7 @@ const overrides = {
     t3NewThread: "Neuer Thread",
     t3PickedThread: "Gewählter Thread",
     t3LastAnsweredHere: "Hat zuletzt auf dieser Seite geantwortet",
+    t3AnsweringThisDiscussion: "Antwortet in dieser Diskussion",
     t3OtherThreads: "Letzte Threads",
     t3NoThreads: "Keine passenden Threads.",
     t3ThreadsLoadFailed:

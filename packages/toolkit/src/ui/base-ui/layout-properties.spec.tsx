@@ -397,6 +397,7 @@ it("hands typed text to onTextCommit instead of parsing it, and shows what it ac
 it("drops a typed draft on Escape and through its api", () => {
   const apiRef = { current: null } as React.MutableRefObject<null | {
     resetDraft: () => void;
+    commitText: (text: string) => void;
     focus: () => void;
     blur: () => void;
   }>;
@@ -419,6 +420,29 @@ it("drops a typed draft on Escape and through its api", () => {
   expect(
     screen.getByRole<HTMLInputElement>("textbox", { name: "Width" }).value,
   ).toBe("40");
+});
+
+it("commits text handed to its api as if it were typed", () => {
+  const apiRef = { current: null } as React.MutableRefObject<null | {
+    resetDraft: () => void;
+    commitText: (text: string) => void;
+    focus: () => void;
+    blur: () => void;
+  }>;
+  const onEdit = vi.fn();
+  render(
+    <PropertyNumber
+      label="Width"
+      value={40}
+      onEdit={onEdit}
+      expressions={{}}
+      apiRef={apiRef}
+    />,
+  );
+  act(() => apiRef.current?.commitText("45"));
+  expect(onEdit).toHaveBeenCalledWith(
+    expect.objectContaining({ phase: "commit", value: 45 }),
+  );
 });
 
 it("renders its field alone when bare", () => {

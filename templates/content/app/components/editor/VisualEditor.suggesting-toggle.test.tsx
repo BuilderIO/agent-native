@@ -9,7 +9,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { TooltipProvider } from "@/components/ui/tooltip";
 
-const captured = vi.hoisted(() => ({ editor: null as Editor | null }));
+const captured = vi.hoisted(() => ({
+  editor: null as Editor | null,
+  toast: vi.fn(),
+}));
+vi.mock("sonner", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("sonner")>();
+  return { ...actual, toast: Object.assign(captured.toast, actual.toast) };
+});
 vi.mock("@tiptap/react", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@tiptap/react")>();
   return {
@@ -234,6 +241,60 @@ describe("Toggles while suggesting", () => {
     });
 
     expect(editor.state.selection.$from.parent.textContent).toBe("Hidden text");
+  });
+
+  it("says why typing stops after a click on a Toggle's title", async () => {
+    const editor = await mount(true);
+    await act(async () => {
+      editor.commands.setTextSelection(3);
+    });
+    const title = container.querySelector(".content-toggle__summary");
+    expect(title?.getAttribute("data-suggesting-read-only")).toBe("true");
+    Object.defineProperty(document, "elementFromPoint", {
+      configurable: true,
+      value: () => null,
+    });
+    try {
+      title?.dispatchEvent(
+        new MouseEvent("mousedown", {
+          bubbles: true,
+          cancelable: true,
+          clientX: -1000,
+          clientY: -1000,
+        }),
+      );
+    } finally {
+      Reflect.deleteProperty(document, "elementFromPoint");
+    }
+    const typing = new InputEvent("beforeinput", {
+      inputType: "insertText",
+      data: "x",
+      bubbles: true,
+      cancelable: true,
+    });
+    editor.view.dom.dispatchEvent(typing);
+    expect(typing.defaultPrevented).toBe(true);
+    expect(captured.toast).toHaveBeenCalledWith(
+      "editor.blockMenu.lockedSuggesting",
+      { id: "suggesting-refused-block" },
+    );
+    const toasts = captured.toast.mock.calls.length;
+    const paste = new Event("paste", { bubbles: true, cancelable: true });
+    Object.defineProperty(paste, "clipboardData", {
+      value: {
+        getData: (type: string) =>
+          type === "text/plain" ? "Pasted words" : "",
+        types: ["text/plain"],
+        files: [],
+        items: [],
+      },
+    });
+    await act(async () => {
+      editor.view.dom.dispatchEvent(paste);
+    });
+    expect(paste.defaultPrevented).toBe(true);
+    expect(editor.state.doc.textContent).not.toContain("Pasted words");
+    expect(captured.toast).toHaveBeenCalledTimes(toasts + 1);
   });
 
   it("stores the open state outside suggesting", async () => {

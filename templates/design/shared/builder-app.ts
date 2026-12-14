@@ -3,7 +3,10 @@ import {
   resolveBuilderBranchProjectId,
   resolveIsBuilderBranchingEnabled,
 } from "@agent-native/core/server";
-import { getRequestUserEmail } from "@agent-native/core/server/request-context";
+import {
+  getRequestContext,
+  getRequestUserEmail,
+} from "@agent-native/core/server/request-context";
 
 export interface BuilderConnectionStatus {
   connected: boolean;
@@ -25,6 +28,7 @@ const MAX_HTML_BYTES_PER_FILE = 80_000;
 // The scope `runBuilderAgent` authorizes with, so "connected" means "the
 // Builder call these actions make next will be accepted".
 const BUILDER_RUN_SCOPE = "builder:agents:run";
+const AN_STUDIO_FUSION_SCOPE = "builder:projects:write";
 
 /**
  * Return the Builder connection status for the current request context.
@@ -45,7 +49,11 @@ const BUILDER_RUN_SCOPE = "builder:agents:run";
  */
 export async function resolveBuilderStatus(): Promise<BuilderConnectionStatus> {
   const [connected, builderEnabled, branchProjectId] = await Promise.all([
-    canAuthorizeBuilderApiRequest(BUILDER_RUN_SCOPE),
+    canAuthorizeBuilderApiRequest(
+      getRequestContext()?.anStudio
+        ? AN_STUDIO_FUSION_SCOPE
+        : BUILDER_RUN_SCOPE,
+    ),
     resolveIsBuilderBranchingEnabled(),
     resolveBuilderBranchProjectId(),
   ]);

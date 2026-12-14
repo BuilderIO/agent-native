@@ -78,7 +78,9 @@ function runOperation<T>(
 
 async function insertRoot(id: string, content: string) {
   const now = new Date().toISOString();
-  await getDb().insert(schema.documentComments).values({
+  const { seedDocumentComments } =
+    await import("../server/lib/document-comment-mirror.test-fixture.js");
+  await seedDocumentComments({
     id,
     ownerEmail: OWNER,
     documentId: DOCUMENT_ID,
@@ -320,10 +322,11 @@ describe("comment AI operation isolation", () => {
     const started = await asUser(() =>
       commentAi.startCommentAiRequest(startArgs(OP_A, ROOT_A)),
     );
-    await getDb()
-      .update(schema.documentComments)
-      .set({ content: "Please change a different sentence" })
-      .where(eq(schema.documentComments.id, ROOT_A));
+    const { changeDocumentComment } =
+      await import("../server/lib/document-comment-mirror.test-fixture.js");
+    await changeDocumentComment(ROOT_A, {
+      content: "Please change a different sentence",
+    });
 
     await expect(
       runOperation(OP_A, started.agentThreadId, async () => {
@@ -347,7 +350,9 @@ describe("comment AI operation isolation", () => {
       commentAi.startCommentAiRequest(startArgs(OP_A, ROOT_A)),
     );
     const now = new Date().toISOString();
-    await getDb().insert(schema.documentComments).values({
+    const { seedDocumentComments } =
+      await import("../server/lib/document-comment-mirror.test-fixture.js");
+    await seedDocumentComments({
       id: "comment-ai-human-reply",
       ownerEmail: OWNER,
       documentId: DOCUMENT_ID,

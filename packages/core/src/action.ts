@@ -24,6 +24,9 @@ import {
 } from "./action-call-classification.js";
 import {
   ACTION_EXECUTION_KEY,
+  actionEntryNotLoaded,
+  actionExecutionKey,
+  pendingActionEntryLoad,
   actionExecutionStorage,
   currentActionApproval,
   currentActionApprovalAskedAt,
@@ -32,6 +35,8 @@ import {
   endInvocationEvidence,
   holdInvocationEvidence,
   noteObservedWrite,
+  resolvedActionSchema,
+  rethrowLazyActionNotLoaded,
   currentInvocationEvidence,
   runOutsideActionInvocation,
   takeVouchedEvidence,
@@ -175,11 +180,16 @@ export async function recordInvalidActionCall(
   ctx: ActionRunContext,
   error: unknown,
 ): Promise<boolean> {
-  const key = (entry as Record<symbol, unknown>)[ACTION_EXECUTION_KEY];
-  const record =
-    key !== null && typeof key === "object"
-      ? (key as Record<symbol, unknown>)[ACTION_INVALID_CALL_RECORDER]
-      : undefined;
+  if (actionEntryNotLoaded(entry)) {
+    console.error(
+      `[action] ${ctx.actionName ?? "An action"} refused invalid arguments before its run, but its action has not loaded: its audit and tracking have no record of the call.`,
+    );
+    return false;
+  }
+  const key = actionExecutionKey(entry);
+  const record = key
+    ? (key as Record<symbol, unknown>)[ACTION_INVALID_CALL_RECORDER]
+    : undefined;
   if (typeof record !== "function") {
     console.error(
       `[action] ${ctx.actionName ?? "An action"} refused invalid arguments before its run, but its entry carries no action identity: its audit and tracking have no record of the call.`,
@@ -3118,7 +3128,8 @@ export function semanticInputSchema(schema: unknown): unknown {
       return plainJsonSnapshot(zodDefToJsonSchema(zod.def));
     }
     return undefined;
-  } catch {
+  } catch (error) {
+    rethrowLazyActionNotLoaded(error);
     // coercion-ok: a schema that cannot be emitted leaves the declaration to
     // the parameters every caller already sees.
     return undefined;
@@ -3577,19 +3588,24 @@ export async function runActionWithExecutionOutcome(
   delete outcome.evidence;
   delete outcome.keyed;
   const vouched = takeVouchedEvidence(outcome);
+  const loading = entry ? pendingActionEntryLoad(entry) : undefined;
+  if (loading) {
+    try {
+      await loading;
+    } catch (error) {
+      outcome.refused = true;
+      throw error;
+    }
+  }
   // A mutable async stack cannot safely attribute overlapping invocations,
   // so without one no row records the evidence vouched for this one.
   if (!actionExecutionStorage) return run(args, ctx);
   const fetchStatus = observeOutboundWrites();
   const parent = actionExecutionStorage.getStore();
-  const entryKey = entry
-    ? (entry as Record<symbol, unknown>)[ACTION_EXECUTION_KEY]
-    : undefined;
-  const keyed = entryKey !== null && typeof entryKey === "object";
+  const entryKey = entry ? actionExecutionKey(entry) : undefined;
+  const keyed = entryKey !== undefined;
   const frame: ActionExecutionFrame = {
-    // The entry's own key lets its boundary adopt this frame when an app has
-    // wrapped `run`; an unkeyed entry gets a placeholder nothing can match.
-    key: keyed ? entryKey : {},
+    key: entryKey ?? {},
     run,
     parent: parent?.frame,
     handlerEntered: true,
@@ -3879,12 +3895,13 @@ export async function actionCallIntent(
   },
   input: unknown,
 ): Promise<ActionCallIntent> {
+  const loading = pendingActionEntryLoad(entry);
+  if (loading) await loading;
   let args = input;
+  const entrySchema = resolvedActionSchema(entry.schema);
   const schema =
-    entry.schema &&
-    typeof entry.schema === "object" &&
-    "~standard" in entry.schema
-      ? (entry.schema as StandardSchemaV1)
+    entrySchema && typeof entrySchema === "object" && "~standard" in entrySchema
+      ? (entrySchema as StandardSchemaV1)
       : undefined;
   const rawNavigationIntent = extractNavigationIntent(input);
   let snapshot: ReturnType<typeof snapshotActionArguments>;
@@ -3919,10 +3936,10 @@ export async function actionCallIntent(
     argumentsHash: snapshot.hash,
     ...classifyActionCall(entry, copyActionArguments(snapshot.value)),
   } as PreparedActionCall;
-  const key = (entry as Record<symbol, unknown>)[ACTION_EXECUTION_KEY];
+  const key = actionExecutionKey(entry);
   preparedIntents.set(intent, {
     schema,
-    ...(key !== null && typeof key === "object" ? { key } : {}),
+    ...(key ? { key } : {}),
     snapshot: snapshot.value,
     ...(rawNavigationIntent !== undefined
       ? { navigationIntent: rawNavigationIntent }
@@ -3941,8 +3958,8 @@ export function preparedCallIsFor(
 ): boolean {
   const prepared = preparedIntents.get(call);
   if (!prepared) return false;
-  const key = (entry as Record<symbol, unknown>)[ACTION_EXECUTION_KEY];
-  return key !== null && typeof key === "object" ? prepared.key === key : true;
+  const key = actionExecutionKey(entry);
+  return key ? prepared.key === key : true;
 }
 
 /**
@@ -4064,7 +4081,8 @@ export function preparedCallApprovalLabel(
     );
     // coercion-ok: anything but text, a promise included, keeps the generic question.
     return typeof label === "string" ? label.trim() || undefined : undefined;
-  } catch {
+  } catch (error) {
+    rethrowLazyActionNotLoaded(error);
     // coercion-ok: the approval still runs, with the generic question.
     return undefined;
   }

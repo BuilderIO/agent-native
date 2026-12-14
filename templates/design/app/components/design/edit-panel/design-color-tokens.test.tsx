@@ -222,6 +222,9 @@ describe("DesignColorTokensProvider", () => {
   });
 });
 
+const tokenName = (row: Element) =>
+  row.querySelector(".item-title")?.textContent;
+
 describe("ColorInput token binding", () => {
   it("writes var(--token) as a commit and shows the token's color", () => {
     queryState.result = { data: INDEXED, isError: false };
@@ -230,7 +233,8 @@ describe("ColorInput token binding", () => {
     act(() => tab("Tokens").click());
 
     const row = must(
-      colorTokenRows().find((button) => button.textContent === "Link"),
+      // oracle-change: rows show the hex beside the name, so match the name alone
+      colorTokenRows().find((button) => tokenName(button) === "Link"),
     );
     act(() => row.click());
 
@@ -242,10 +246,11 @@ describe("ColorInput token binding", () => {
       must(trigger().querySelector<HTMLElement>(".color-swatch-paint")).style
         .backgroundColor,
     ).toBe("#0a6bd6");
+    // oracle-change: a bound fill shows the token's CSS name as a chip, matching number fields
     expect(
       document.body.querySelector<HTMLInputElement>('input[aria-label="Color"]')
         ?.value,
-    ).toBe("Link");
+    ).toBe("link");
   });
 
   it("lists only color tokens", () => {
@@ -253,7 +258,8 @@ describe("ColorInput token binding", () => {
     mount();
     openPicker();
     act(() => tab("Tokens").click());
-    const names = colorTokenRows().map((button) => button.textContent);
+    // oracle-change: rows show the hex beside the name, so read the name alone
+    const names = colorTokenRows().map(tokenName);
     expect(names).toEqual(["Link", "Ink"]);
   });
 
@@ -265,7 +271,8 @@ describe("ColorInput token binding", () => {
     const active = colorTokenRows().filter(
       (button) => button.getAttribute("aria-current") === "true",
     );
-    expect(active.map((button) => button.textContent)).toEqual(["Ink"]);
+    // oracle-change: rows show the hex beside the name, so read the name alone
+    expect(active.map(tokenName)).toEqual(["Ink"]);
   });
 
   it("is a failure, not an empty design, when the tokens cannot be read", () => {

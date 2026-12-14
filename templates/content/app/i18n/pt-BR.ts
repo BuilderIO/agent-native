@@ -1648,6 +1648,14 @@ const comments = {
   suggestionRemoveText: "Remover “{{text}}”",
   suggestionAddParagraph: "Adicionar parágrafo “{{text}}”",
   suggestionRemoveParagraph: "Remover parágrafo “{{text}}”",
+  suggestionFormat: "Formatar “{{text}}”: {{formats}}",
+  suggestionRemoveFormat: "Remover formatação de “{{text}}”: {{formats}}",
+  suggestionAddLineBreak: "Adicionar quebra de linha depois de “{{text}}”",
+  suggestionRemoveLineBreak: "Remover a quebra de linha depois de “{{text}}”",
+  suggestionAddParagraphBreak:
+    "Adicionar quebra de parágrafo depois de “{{text}}”",
+  suggestionRemoveParagraphBreak:
+    "Remover a quebra de parágrafo depois de “{{text}}”",
   suggestionDetails: "Detalhes da sugestão",
   proposalEditCount_one: "{{count}} edição",
   proposalEditCount_many: "{{count}} edições",
@@ -2148,6 +2156,9 @@ const overrides = {
     labDependencies: "Dependências",
     labDependenciesDescription:
       "Dá a uma coleção as colunas “Bloqueado por” e “Bloqueando”, para que uma linha possa dizer por quais linhas ela espera.",
+    labSaveCheck: "Verificação do salvamento",
+    labSaveCheckDescription:
+      "Compara o que o Content salva enquanto você escreve com o que a nova forma de salvar salvaria. Suas páginas são salvas normalmente, e os resultados nunca incluem o que você escreve.",
     labSlashAdvancedCode: "Blocos de código avançados",
     labSlashAdvancedCodeDescription:
       "Adiciona blocos de código e abas de código ao menu de comandos.",
@@ -2322,6 +2333,7 @@ const overrides = {
     t3NewThread: "Nova conversa",
     t3PickedThread: "Conversa escolhida",
     t3LastAnsweredHere: "Respondeu por último nesta página",
+    t3AnsweringThisDiscussion: "Respondendo nesta discussão",
     t3OtherThreads: "Conversas recentes",
     t3NoThreads: "Nenhuma conversa corresponde.",
     t3ThreadsLoadFailed:

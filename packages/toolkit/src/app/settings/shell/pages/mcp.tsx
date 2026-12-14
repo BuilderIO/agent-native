@@ -6,7 +6,6 @@ import {
 } from "@agent-native/core/shared/mcp-connect-content";
 import { useEffect, useMemo } from "react";
 
-import { ConnectToYourAgentPill } from "../../../chat/ConnectToYourAgent.js";
 import { BreadcrumbTitle } from "../../../integrations/IntegrationDetailParts.js";
 import {
   McpAccessSettings,
@@ -51,16 +50,13 @@ export default function McpServerSettingsPage({
   const appName =
     bridge.appName ?? t("agentChat.settingsShell.appFallbackName");
   return (
-    <>
-      {!guide ? <ConnectToYourAgentPill currentPath="/" /> : null}
-      <McpAccessSettings
-        appName={appName}
-        hideHeader
-        {...(bridge.mcpAbout != null ? { helpText: bridge.mcpAbout } : {})}
-        guideId={guide?.id ?? null}
-        onSelectGuide={(id) => navigate("mcp", id)}
-        guideHref={(id) => settingsPageHref("mcp", id)}
-      />
-    </>
+    <McpAccessSettings
+      appName={appName}
+      hideHeader
+      {...(bridge.mcpAbout != null ? { helpText: bridge.mcpAbout } : {})}
+      guideId={guide?.id ?? null}
+      onSelectGuide={(id) => navigate("mcp", id)}
+      guideHref={(id) => settingsPageHref("mcp", id)}
+    />
   );
 }

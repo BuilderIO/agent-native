@@ -130,6 +130,13 @@
         0px,
         calc(var(--design-file-panel-inset, var(--space-4)) - var(--space-1))
       );
+    padding-inline-start: calc(
+      max(
+          0px,
+          calc(var(--design-file-panel-inset, var(--space-4)) - var(--space-1))
+        ) +
+        var(--control-height-1) + var(--space-2)
+    );
     border: 0;
     font: inherit;
     text-align: start;
@@ -138,14 +145,30 @@
   .design-file-panel-page:hover {
     background: var(--fill-hover);
   }
+  .design-file-panel-page[data-drop] {
+    position: relative;
+  }
+  .design-file-panel-page[data-drop="inside"] {
+    outline: var(--focus-ring-width) solid var(--line-focus);
+    outline-offset: calc(-1 * var(--focus-ring-width));
+  }
+  .design-file-panel-page[data-drop]:not([data-drop="inside"])::after {
+    content: "";
+    position: absolute;
+    inset-inline: var(--space-1);
+    border-block-start: var(--focus-ring-width) solid var(--line-focus);
+    pointer-events: none;
+  }
+  .design-file-panel-page[data-drop="before"]::after {
+    inset-block-start: 0;
+  }
+  .design-file-panel-page[data-drop="after"]::after {
+    inset-block-end: 0;
+  }
   .design-file-panel-page[aria-current]:not([aria-current="false"]) {
     color: var(--fg-default);
     font-weight: var(--font-weight-strong);
     background: var(--brand-a3);
-  }
-  .design-file-panel-page[aria-current]:not([aria-current="false"])
-    .design-file-panel-page-icon {
-    color: var(--fg-brand);
   }
   .design-file-panel-page-icon {
     flex: none;
@@ -160,8 +183,10 @@
     white-space: nowrap;
   }
   .design-file-panel-page-rename {
+    --_padding: var(--space-1);
     flex: 1;
     min-inline-size: 0;
+    margin-inline-start: calc(var(--_padding) * -1);
   }
   .design-file-panel-page-icon svg {
     width: var(--control-icon-size-3);
@@ -196,6 +221,9 @@
     outline-offset: calc(-1 * var(--focus-ring-width));
   }
   @media (forced-colors: active) {
+    .design-file-panel-page[data-drop]::after {
+      border-color: Highlight;
+    }
     .design-file-panel-page[aria-current]:not([aria-current="false"]) {
       outline: 1px solid Highlight;
       outline-offset: -1px;

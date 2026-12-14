@@ -1902,6 +1902,14 @@ const comments = {
   suggestionRemoveText: "Eliminar «{{text}}»",
   suggestionAddParagraph: "Añadir párrafo «{{text}}»",
   suggestionRemoveParagraph: "Eliminar párrafo «{{text}}»",
+  suggestionFormat: "Dar formato a «{{text}}»: {{formats}}",
+  suggestionRemoveFormat: "Quitar formato de «{{text}}»: {{formats}}",
+  suggestionAddLineBreak: "Añadir un salto de línea después de «{{text}}»",
+  suggestionRemoveLineBreak: "Quitar el salto de línea después de «{{text}}»",
+  suggestionAddParagraphBreak:
+    "Añadir un salto de párrafo después de «{{text}}»",
+  suggestionRemoveParagraphBreak:
+    "Quitar el salto de párrafo después de «{{text}}»",
   suggestionDetails: "Detalles de la sugerencia",
   proposalEditCount_one: "{{count}} cambio",
   proposalEditCount_many: "{{count}} cambios",
@@ -2399,6 +2407,9 @@ const overrides = {
     labDependencies: "Dependencias",
     labDependenciesDescription:
       "Añade a una colección las columnas «Bloqueado por» y «Bloquea a», para que una fila pueda indicar qué filas espera.",
+    labSaveCheck: "Comprobación del guardado",
+    labSaveCheckDescription:
+      "Compara lo que Content guarda mientras escribes con lo que guardaría su nueva forma de guardar. Tus páginas se guardan como siempre y los resultados nunca incluyen lo que escribes.",
     labSlashAdvancedCode: "Bloques de código avanzados",
     labSlashAdvancedCodeDescription:
       "Añade bloques de código y pestañas de código al menú de comandos.",
@@ -2572,6 +2583,7 @@ const overrides = {
     t3NewThread: "Hilo nuevo",
     t3PickedThread: "Hilo elegido",
     t3LastAnsweredHere: "Respondió por última vez en esta página",
+    t3AnsweringThisDiscussion: "Responde en esta conversación",
     t3OtherThreads: "Hilos recientes",
     t3NoThreads: "Ningún hilo coincide.",
     t3ThreadsLoadFailed: "No se pudo conectar con T3 Code para ver los hilos.",

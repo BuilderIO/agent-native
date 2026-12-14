@@ -80,6 +80,18 @@ describe("document editor history", () => {
         contentRevision: restored.revision,
       },
     );
+    applyHistoryToDocumentBody(false, controller, {
+      ...restored,
+      collabContentRevision: restored.revision,
+    });
+    expect(controller.replaceWithAuthoritativeContent).toHaveBeenLastCalledWith(
+      {
+        content: restored.content,
+        contentUpdatedAt: restored.updatedAt,
+        contentRevision: restored.revision,
+        collabContentRevision: restored.revision,
+      },
+    );
   });
 
   it("keeps the whole acknowledged document monotonic across stale query replays", () => {

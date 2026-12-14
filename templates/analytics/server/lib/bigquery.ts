@@ -455,6 +455,53 @@ export async function listBigQueryTablesPage(
   };
 }
 
+export interface BigQueryDatasetSummary {
+  projectId: string | undefined;
+  datasetId: string | undefined;
+  friendlyName: string | undefined;
+  labels: Record<string, string> | undefined;
+  location: string | undefined;
+}
+
+export async function listBigQueryDatasetsPage(
+  projectId: string,
+  limit: number,
+  { pageToken, signal }: { pageToken?: string; signal?: AbortSignal } = {},
+): Promise<{
+  datasets: BigQueryDatasetSummary[];
+  nextPageToken?: string;
+  totalItems?: number;
+}> {
+  const url = new URL(
+    `https://bigquery.googleapis.com/bigquery/v2/projects/${encodeURIComponent(projectId)}/datasets`,
+  );
+  url.searchParams.set("maxResults", String(Math.min(limit, 1000)));
+  if (pageToken) url.searchParams.set("pageToken", pageToken);
+  const result = await bigQueryGet<{
+    datasets?: Array<{
+      datasetReference?: { projectId?: string; datasetId?: string };
+      friendlyName?: string;
+      labels?: Record<string, string>;
+      location?: string;
+    }>;
+    nextPageToken?: string;
+    totalItems?: number;
+  }>(url.toString(), signal);
+  return {
+    datasets: (result.datasets ?? []).map((dataset) => ({
+      projectId: dataset.datasetReference?.projectId,
+      datasetId: dataset.datasetReference?.datasetId,
+      friendlyName: dataset.friendlyName,
+      labels: dataset.labels,
+      location: dataset.location,
+    })),
+    ...(result.nextPageToken ? { nextPageToken: result.nextPageToken } : {}),
+    ...(typeof result.totalItems === "number"
+      ? { totalItems: result.totalItems }
+      : {}),
+  };
+}
+
 const TABLE_METADATA_TTL_MS = 10 * 60_000;
 const MAX_TABLE_METADATA_ENTRIES = 300;
 const tableMetadataCache = new Map<

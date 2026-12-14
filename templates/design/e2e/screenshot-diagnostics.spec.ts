@@ -1,0 +1,107 @@
+import { expect, test } from "@playwright/test";
+
+import { collectPageDiagnostics } from "../server/lib/screenshot-diagnostics";
+
+test("measures clipped text and selected layers before and after a local repair", async ({
+  page,
+}) => {
+  await page.setContent(`<!doctype html>
+    <style>
+      body { margin: 0; font: 16px/24px monospace }
+      #row { overflow: hidden; width: 150px; height: 24px }
+      #time { height: 24px; width: 80px; position: relative; top: 16px }
+      #narrow { width: 20px; white-space: nowrap; overflow: hidden }
+      #scroll { width: 20px; white-space: nowrap; overflow: auto }
+    </style>
+    <div id="row"><div><div id="time" data-agent-native-node-id="vale">09:35</div></div></div>
+    <div id="narrow">North Pier</div>
+    <div id="scroll">Cove</div>
+    <span id="duplicate">X</span><span data-agent-native-node-id="duplicate">Y</span>`);
+
+  const before = await page.evaluate(collectPageDiagnostics, [
+    "vale",
+    "narrow",
+    "absent",
+    "duplicate",
+  ]);
+  expect(before.targets).toEqual([
+    {
+      nodeId: "vale",
+      status: "resolved",
+      bounds: { x: 0, y: 16, width: 80, height: 24 },
+    },
+    {
+      nodeId: "narrow",
+      status: "resolved",
+      bounds: { x: 0, y: 24, width: 20, height: 24 },
+    },
+    { nodeId: "absent", status: "missing", bounds: null },
+    { nodeId: "duplicate", status: "ambiguous", bounds: null },
+  ]);
+  expect(before.clippedText.map(({ nodeId }) => nodeId)).toEqual([
+    "vale",
+    "narrow",
+  ]);
+  const vale = before.clippedText.find((item) => item.nodeId === "vale");
+  const narrow = before.clippedText.find((item) => item.nodeId === "narrow");
+  expect(vale?.clippedBy).toBe("#row");
+  expect(vale?.clippedPx.bottom).toBeGreaterThan(0);
+  expect(narrow?.clippedPx.right).toBeGreaterThan(0);
+
+  await page.addStyleTag({
+    content: "#time { top: 0 } #narrow { width: 150px }",
+  });
+  const after = await page.evaluate(collectPageDiagnostics, ["vale"]);
+  expect(after.clippedText).toEqual([]);
+  expect(
+    after.targets.find((target) => target.nodeId === "vale")?.bounds,
+  ).toEqual({
+    x: 0,
+    y: 0,
+    width: 80,
+    height: 24,
+  });
+});
+
+test("distinguishes hidden panels, artwork and scrolling from lost content", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setContent(`
+    <style>
+      body {margin:0}
+      #schedule {overflow-x:auto;width:320px}
+      #lanes {width:1100px}
+      #export {color:navy;background:navy}
+      #missing {display:block;width:0;height:0}
+      #lost {position:absolute;left:400px;top:350px}
+    </style>
+    <dialog><button id="close">Close</button></dialog>
+    <div hidden><span>Desktop controls</span></div>
+    <svg width="28" height="18" viewBox="0 0 28 18">
+      <defs><rect id="shape" width="80" height="8"/></defs>
+      <use href="#shape"/>
+    </svg>
+    <div id="schedule"><div id="lanes"><span>Technicians</span></div></div>
+    <button id="export"><i aria-hidden="true"></i>Export</button>
+    <span id="missing">Unreachable</span>
+    <button id="lost">Save</button>
+  `);
+  const report = await page.evaluate(collectPageDiagnostics, [
+    "close",
+    "export",
+  ]);
+  expect(report.lowContrastText).toContainEqual(
+    expect.objectContaining({ selector: "#export", text: "Export", ratio: 1 }),
+  );
+  expect(report.zeroSizeOrOffscreen).toEqual([
+    { selector: "#missing", reason: "zero-size" },
+  ]);
+  expect(report.overflowingElements.map((issue) => issue.selector)).toEqual([
+    "#lost",
+  ]);
+  expect(report.targets.map((target) => target.status)).toEqual([
+    "resolved",
+    "resolved",
+  ]);
+});

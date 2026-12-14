@@ -39,6 +39,7 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 
 import { getDesignHostMenuItems } from "@/host/host-menu-items";
+import { getZipSavePicker } from "@/lib/design-zip-save";
 
 import type { EditorActiveScreenAndGeometry } from "../domains/use-editor-active-screen-and-geometry";
 import type { EditorClipboard } from "../domains/use-editor-clipboard";
@@ -146,6 +147,7 @@ function ProjectMenu({
     handleShowKeyboardShortcutsFromMenu,
     handleShowNudgeAmountFromMenu,
   } = editorModes;
+  const zipSavePicker = getZipSavePicker();
   const { handleDownloadZip, handleCopyCodingHandoff, codingHandoffLoading } =
     editorExportAndHandoff;
   const { openImportFilePicker, skipPendingEditNavigationBlockRef } =
@@ -323,10 +325,11 @@ function ProjectMenu({
               ) : null}
               <MenuSeparator />
               <MenuItem
-                onClick={() => void handleDownloadZip()}
+                onClick={() => void handleDownloadZip(zipSavePicker)}
                 disabled={!activeFile || exportZipMutation.isPending}
               >
                 {t("designEditor.appMenu.saveLocalCopy")}
+                {zipSavePicker ? "…" : null}
               </MenuItem>
               {showFullMenu ? (
                 <MenuItem
@@ -515,7 +518,7 @@ function ProjectMenu({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {t("designEditor.appMenu.documentation")}
+                {t("designEditor.appMenu.documentation")}…
               </MenuLinkItem>
               <MenuItem
                 onClick={handleShowKeyboardShortcutsFromMenu}
@@ -523,7 +526,7 @@ function ProjectMenu({
                   <MenuShortcut>{shortcut("ctrl+shift+?")}</MenuShortcut>
                 }
               >
-                {t("designEditor.keyboardShortcuts.title")}
+                {t("designEditor.keyboardShortcuts.title")}…
               </MenuItem>
               <MenuLinkItem render={<Link to="/settings/whats-new" />}>
                 {t("designEditor.columnHead.whatsNew")}

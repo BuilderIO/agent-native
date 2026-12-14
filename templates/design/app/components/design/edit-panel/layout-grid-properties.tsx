@@ -1,17 +1,17 @@
 import { useT } from "@agent-native/core/client/i18n";
 import {
+  Cross2Icon,
+  EyeClosedIcon,
+  EyeOpenIcon,
+  GridIcon,
+  PlusIcon,
+} from "@radix-ui/react-icons";
+import {
   DEFAULT_LAYOUT_GRID,
   MAX_LAYOUT_GRID_SIZE,
   MIN_LAYOUT_GRID_SIZE,
   type LayoutGrid,
 } from "@shared/layout-grid";
-import {
-  IconEye,
-  IconEyeOff,
-  IconGrid4x4,
-  IconPlus,
-  IconX,
-} from "@tabler/icons-react";
 
 import { ScrubStyleInput } from "./field-primitives";
 import { SectionIconButton, SectionIconToggle } from "./inspector-controls";
@@ -44,16 +44,16 @@ export function LayoutGridProperties({
               onClick={() => onChange({ ...grid, visible: !grid.visible })}
             >
               {grid.visible ? (
-                <IconEye className="size-3.5" />
+                <EyeOpenIcon className="size-3.5" />
               ) : (
-                <IconEyeOff className="size-3.5" />
+                <EyeClosedIcon className="size-3.5" />
               )}
             </SectionIconToggle>
             <SectionIconButton
               label={t("editPanel.labels.removeGrid")}
               onClick={() => onChange(null)}
             >
-              <IconX className="size-3.5" />
+              <Cross2Icon className="size-3.5" />
             </SectionIconButton>
           </>
         ) : (
@@ -61,7 +61,7 @@ export function LayoutGridProperties({
             label={t("editPanel.labels.addGrid")}
             onClick={() => onChange(DEFAULT_LAYOUT_GRID)}
           >
-            <IconPlus className="size-3.5" />
+            <PlusIcon className="size-3.5" />
           </SectionIconButton>
         )
       }
@@ -71,7 +71,7 @@ export function LayoutGridProperties({
           <ScrubStyleInput
             label={t("editPanel.labels.size")}
             ariaLabel={t("editPanel.sections.layoutGrid")}
-            icon={IconGrid4x4}
+            icon={GridIcon}
             hideIcon={false}
             value={`${grid.size}px`}
             onChange={(size) => onChange({ ...grid, size })}

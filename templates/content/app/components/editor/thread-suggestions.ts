@@ -275,9 +275,16 @@ const REVIEW_UNIT_DIFF_TYPE = {
   added: "insert",
 } as const;
 
-/** A unit's change by whole words: by characters, a rewrite reads as noise. */
-export function reviewUnitDiffParts(before: string, after: string) {
-  return wordDiff(before, after).map(({ kind, text }) => ({
+/**
+ * A unit's change by whole words: by characters, a rewrite reads as noise.
+ * `code` diffs by names instead, for a change inside a code block.
+ */
+export function reviewUnitDiffParts(
+  before: string,
+  after: string,
+  code = false,
+) {
+  return wordDiff(before, after, { code }).map(({ kind, text }) => ({
     type: REVIEW_UNIT_DIFF_TYPE[kind],
     text,
   }));

@@ -48,7 +48,7 @@ let sharedClient: FrameworkClient = {
 };
 
 beforeAll(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   sharedClient = frameworkClientFor(pglite.db);
 });
 

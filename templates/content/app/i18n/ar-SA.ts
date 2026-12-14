@@ -1590,6 +1590,12 @@ const comments = {
   suggestionRemoveText: "إزالة «{{text}}»",
   suggestionAddParagraph: "إضافة فقرة «{{text}}»",
   suggestionRemoveParagraph: "إزالة فقرة «{{text}}»",
+  suggestionFormat: "تنسيق «{{text}}»: {{formats}}",
+  suggestionRemoveFormat: "إزالة التنسيق من «{{text}}»: {{formats}}",
+  suggestionAddLineBreak: "إضافة فاصل أسطر بعد «{{text}}»",
+  suggestionRemoveLineBreak: "إزالة فاصل الأسطر بعد «{{text}}»",
+  suggestionAddParagraphBreak: "إضافة فاصل فقرة بعد «{{text}}»",
+  suggestionRemoveParagraphBreak: "إزالة فاصل الفقرة بعد «{{text}}»",
   suggestionDetails: "تفاصيل الاقتراح",
   proposalEditCount_zero: "{{count}} تعديلات",
   proposalEditCount_one: "{{count}} تعديل",
@@ -2073,6 +2079,9 @@ const overrides = {
     labDependencies: "التبعيات",
     labDependenciesDescription:
       "يضيف إلى المجموعة عمودي «محجوب بواسطة» و«يحجب»، ليتمكن كل صف من تحديد الصفوف التي ينتظرها.",
+    labSaveCheck: "فحص حفظ الصفحات",
+    labSaveCheckDescription:
+      "يقارن ما يحفظه Content أثناء الكتابة بما ستحفظه طريقة الحفظ الجديدة. تُحفظ صفحاتك كالمعتاد، ولا تتضمن النتائج كتاباتك أبدًا.",
     labSlashAdvancedCode: "كتل التعليمات البرمجية المتقدمة",
     labSlashAdvancedCodeDescription:
       "أضف كتل التعليمات البرمجية وعلامات تبويبها إلى قائمة الشرطة المائلة.",
@@ -2242,6 +2251,7 @@ const overrides = {
     t3NewThread: "محادثة جديدة",
     t3PickedThread: "المحادثة المختارة",
     t3LastAnsweredHere: "آخر من أجاب في هذه الصفحة",
+    t3AnsweringThisDiscussion: "يجيب في هذه المناقشة",
     t3OtherThreads: "المحادثات الأخيرة",
     t3NoThreads: "لا توجد محادثات مطابقة.",
     t3ThreadsLoadFailed: "تعذّر الوصول إلى T3 Code لعرض المحادثات.",

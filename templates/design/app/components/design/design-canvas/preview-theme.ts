@@ -19,6 +19,7 @@ export type PreviewThemeStatus =
   | {
       kind: "ready";
       scheme: PreviewColorScheme | null;
+      authored: PreviewColorScheme;
       darkStyles: DarkStyleSupport;
     };
 
@@ -87,6 +88,7 @@ export function usePreviewThemeChannel({
       const data = event.data as {
         type?: unknown;
         scheme?: unknown;
+        authored?: unknown;
         darkStyles?: unknown;
       } | null;
       if (data?.type !== PREVIEW_THEME_STATE_MESSAGE) return;
@@ -98,6 +100,7 @@ export function usePreviewThemeChannel({
       onStatusRef.current?.(screenId, {
         kind: "ready",
         scheme: applied,
+        authored: data.authored === "dark" ? "dark" : "light",
         darkStyles: readDarkStyles(data.darkStyles),
       });
     };

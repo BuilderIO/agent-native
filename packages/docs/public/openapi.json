@@ -61,13 +61,13 @@
       "get": {
         "tags": ["Desktop"],
         "summary": "Resolve a desktop updater asset",
-        "description": "Resolves a supported updater metadata asset to the signed release URL. Prefix the asset with nightly/ to use the nightly release channel.",
+        "description": "Resolves a supported updater asset to the signed release URL. Prefix the asset with nightly/ to use the nightly release channel.",
         "operationId": "resolveDesktopUpdaterAsset",
         "parameters": [
           {
             "name": "asset",
             "in": "path",
-            "description": "Supported updater or release asset filename, such as latest-mac.yml, nightly/latest-mac.yml, or Agent-Native-1.0.0-mac.zip.",
+            "description": "Supported updater or release asset filename, such as latest-mac.yml, nightly/latest-mac.yml, a macOS ZIP listed in the update metadata, or its blockmap.",
             "required": true,
             "schema": {
               "type": "string",
@@ -75,7 +75,8 @@
               "examples": [
                 "latest-mac.yml",
                 "nightly/latest-mac.yml",
-                "Agent-Native-1.0.0-mac.zip"
+                "Agent-Native-0.2.786-arm64.zip",
+                "Agent-Native-0.2.786-arm64.zip.blockmap"
               ]
             }
           }

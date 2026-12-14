@@ -58,6 +58,7 @@ export interface BuilderCmsEntryLiveState {
   id: string | null;
   /** The entry's source values, normalized as a refresh stores them. */
   values?: Record<string, DocumentPropertyValue> | null;
+  data?: Record<string, unknown> | null;
   hasAutosaves?: boolean | null;
 }
 
@@ -1615,7 +1616,14 @@ export async function readBuilderCmsEntryLiveState(args: {
       statusCode: 424,
     });
   }
-  return liveStateFromBuilderEntry(entry.rawEntry, args.model);
+  const raw = results[0] as Record<string, unknown>;
+  return {
+    ...liveStateFromBuilderEntry(entry.rawEntry, args.model),
+    data:
+      raw.data && typeof raw.data === "object" && !Array.isArray(raw.data)
+        ? (raw.data as Record<string, unknown>)
+        : null,
+  };
 }
 
 export async function readBuilderCmsContentEntry(args: {

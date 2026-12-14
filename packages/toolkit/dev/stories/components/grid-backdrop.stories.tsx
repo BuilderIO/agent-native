@@ -15,8 +15,12 @@ const meta = {
   argTypes: controls.argTypes,
   decorators: [
     (Story) => (
-      <div className="relative isolate h-96 overflow-hidden rounded-lg bg-surface-canvas">
+      <div className="relative isolate grid place-items-center h-96 overflow-hidden rounded-lg bg-surface-canvas">
         <Story />
+        <div className="grid gap-1 text-xs text-fg-muted">
+          Artboard
+          <div className="h-24 w-40 rounded-control border border-line bg-surface-raised shadow-sm" />
+        </div>
       </div>
     ),
   ],

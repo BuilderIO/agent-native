@@ -1,4 +1,104 @@
 const enUS = {
+  guides: {
+    mods: "Mods",
+    appTitle: "Use your first desktop app",
+    appIntro:
+      "Start with FigCraft on an Apple silicon Mac. You can draw and save a file without connecting an AI provider.",
+    install: "Install Agent-Native",
+    installBody:
+      "Open the downloaded DMG, drag Agent-Native to Applications and open it there. To skip setup, choose Set up later, then Start without an agent.",
+    open: "Open FigCraft",
+    openBody:
+      "In App Store, find FigCraft and choose Get. Open it from My Apps, create a file and draw a rectangle.",
+    save: "Save and reopen",
+    saveBody:
+      "Press ⌘S, choose a folder and confirm Save. If you cancel, press ⌘S again. Close the file and use File → Open to check your drawing.",
+    modTitle: "Try a mod and roll it back",
+    modIntro:
+      "A mod changes the app itself. Try Squarer controls in T3 Code without signing in.",
+    review: "Review the change",
+    reviewBody:
+      "In Mod Store, choose Refresh, then Get beside Squarer controls. Open View code to see which styles will change.",
+    preview: "Build a preview",
+    previewBody:
+      "Choose Build preview. The first build may need pnpm and about 6 GB of free space. If you cancel, return to the review and try again. Look for tighter corners on New thread.",
+    keep: "Keep or undo",
+    keepBody:
+      "Choose Keep and reopen T3 Code from My Apps. To restore the previous look, open Mods, select Roll back and confirm.",
+    custom: "Make your own mod",
+    customBody:
+      "In a supported app, choose Make your own mod and describe a change. Connect AI before sending. If a tool is missing, follow the provider’s installation instructions and choose Retry. Review the changes before you keep them.",
+  },
+  store: {
+    title: "Apps that adapt to every person",
+    tagline: "Download and modify apps with agents.",
+    start: "Start with an open-source app you already want to use.",
+    browseAll: "Browse all apps",
+    photoTitle: "Watch PhotoCraft in action.",
+    photoEdit:
+      "Use PhotoCraft’s built-in Hue/Saturation adjustment layer to turn the blues teal. Toggle the layer to compare the two versions.",
+    create: "Create your own app.",
+    framework:
+      "Build with the Agent-Native framework so people and agents can use the same tools, work on the same data, and customize the app together.",
+    build: "Start building",
+    download: "Download for macOS",
+    browse: "Browse apps",
+    apps: "Apps",
+    intro: "Explore {{total}} open-source apps. Desktop support varies by app.",
+    search: "Search apps",
+    results: "Results",
+    more: "More apps",
+    clear: "Clear search",
+    make: "Build an app with the framework",
+    templates: "Start with a working template",
+    begin: "Get started",
+    all: "All apps",
+    get: "Download Agent-Native",
+    source: "View source",
+    explore: "More to explore",
+    open: "Open {{app}}",
+    desktop: "Desktop preview",
+    web: "Web app",
+    project: "Source project",
+    pause: "Pause {{app}} demo",
+    play: "Play {{app}} demo",
+    summaries: {
+      figcraft: "Design interfaces and interactive prototypes.",
+      photocraft: "Edit photos, masks and layered PSD files.",
+      vectorcraft: "Draw vector illustrations and refine paths.",
+      filmcraft: "Cut video and adjust color and sound.",
+      lightcraft: "Develop raw photos and adjust light and color.",
+      pdfcraft: "Read, organize and protect PDFs.",
+      effectcraft: "Compose motion graphics and visual effects.",
+      designcraft: "Lay out pages for print and publishing.",
+      wordcraft: "Write and format documents.",
+      soundcraft: "Record and edit audio tracks.",
+      deckcraft: "Build slide decks and presentations.",
+      cadcraft: "Draft technical drawings.",
+      gridcraft: "Organize data and calculate formulas in spreadsheets.",
+      texturecraft: "Paint textures directly onto 3D models.",
+      materialcraft: "Build procedural materials for 3D surfaces.",
+      solidcraft: "Model 3D parts with parametric constraints.",
+      notecraft:
+        "Import OneNote files. Edits last only while this tab stays open.",
+      mailcraft: "Explore a sample inbox, calendars and contacts offline.",
+      artcraft: "Create images and video with AI.",
+      "craft-launcher": "Browse an offline snapshot of the ArtCraft catalog.",
+      anicraft: "Animate 2D vector artwork.",
+      fontcraft: "Browse, compare and organize fonts.",
+      loopcraft: "Sequence beats and arrange songs.",
+      stencilcraft: "Design stencils and prepare cuts.",
+      t3: "Manage coding agents and projects in one workspace.",
+      excalidraw: "Sketch ideas and diagrams on a shared whiteboard.",
+      mermaid: "Turn text into flowcharts and sequence diagrams.",
+      squoosh: "Compress images and compare quality side by side.",
+      jsoncrack: "Explore JSON as an interactive graph.",
+      stackedit: "Write Markdown with a live preview.",
+      svgedit: "Draw vector icons and edit SVG files.",
+      jspaint: "Paint with pixel brushes and a classic toolbox.",
+      graphviz: "Render DOT graphs and export diagrams.",
+    },
+  },
   siteContent: {
     recipeWhen: "When",
     howOften: "How often",
@@ -72,6 +172,7 @@ const enUS = {
   header: {
     docs: "Docs",
     templates: "Apps",
+    download: "Download",
     skills: "Skills",
     searchAria: "Search docs",
     searchPlaceholder: "Search docs...",
@@ -613,11 +714,38 @@ const enUS = {
     },
   },
   templatesPage: {
+    launchApps: {
+      mail: {
+        name: "Mail",
+        description: "Read, organize, and reply to email.",
+      },
+      calendar: {
+        name: "Calendar",
+        description: "Plan your week and schedule meetings.",
+      },
+      content: {
+        name: "Docs",
+        description: "Write and organize shared documents.",
+      },
+      "team-chat": {
+        name: "Team Chat",
+        description: "Keep team conversations in channels and threads.",
+      },
+      design: {
+        name: "Design",
+        description: "Turn an idea into an interactive prototype.",
+      },
+      clips: {
+        name: "Clips",
+        description: "Record your screen and share the walkthrough.",
+      },
+    },
     title: "Open-source agentic apps you own",
     eyebrow: "Start from a working app and let the agent evolve it.",
     body: "You can customize everything.",
     firstPartyTitle: "Built by Agent-Native",
-    viewLegacyApps: "View legacy apps",
+    downloadDesktopApp: "Download the desktop app",
+    legacyApps: "Legacy apps",
     community:
       "Want a blank app instead? Start from scratch with the framework guide.",
     createYourOwn: "Start from scratch",
@@ -2222,6 +2350,8 @@ const enUS = {
     openDesktop: "Open Agent-Native",
     downloadInstaller: "Download installer",
     downloadStarted: "Download started",
+    installMac:
+      "Open the downloaded .dmg file, drag Agent-Native to Applications, then open it from there.",
     downloadAgain: "Didn't work? Try downloading again",
     loadError: "Could not load the latest desktop installer.",
     mountError:
@@ -2235,28 +2365,12 @@ const enUS = {
     runFromSource: "Build your own",
     runFromSourceBody:
       "Create an Agent-Native app from the command line and run it locally on macOS, Windows, or Linux.",
+    comingSoon: "Coming soon",
     platforms: {
       mac: {
         primary: "Download for Apple Silicon",
-        alternative: "Intel Mac",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
-      },
-      windows: {
-        primary: "Download for Windows",
-        alternative: "ARM64",
-        gridPrimary: "x64 installer",
-        gridAlternative: "Arm64 installer",
-        note: "Windows 10 or later.",
-      },
-      linux: {
-        primary: "Download Linux archive",
-        appImage: "Download AppImage",
-        deb: "Download .deb",
-        gridPrimary: "x86_64",
-        gridAppImage: "Universal",
-        gridDeb: "Debian / Ubuntu",
-        note: "The archive works without FUSE. AppImage may require FUSE 2 on some distributions.",
       },
     },
   },
@@ -2648,6 +2762,7 @@ const enUS = {
     databaseProviders: "Database providers",
     databaseNeon: "Neon Postgres",
     databaseSupabase: "Supabase Postgres",
+    databasePrismaPostgres: "Prisma Postgres",
     databaseAwsRds: "Amazon RDS for PostgreSQL",
     databaseCloudSql: "Cloud SQL for PostgreSQL",
     databaseAzurePostgres: "Azure Database for PostgreSQL",

@@ -60,17 +60,17 @@ vi.mock("./external-agent-host.js", () => ({
   useExternalAgentHost: () => useExternalAgentHostMock(),
 }));
 
-vi.mock("@agent-native/toolkit/ui/dropdown-menu", () => ({
-  DropdownMenuItem: ({
+vi.mock("@agent-native/toolkit/ui/base-ui/menu", () => ({
+  MenuItem: ({
     children,
-    onSelect,
+    onClick,
     ...rest
   }: {
     children: ReactNode;
-    onSelect?: () => void;
+    onClick?: () => void;
     [key: string]: unknown;
   }) => (
-    <button type="button" role="menuitem" onClick={onSelect} {...rest}>
+    <button type="button" role="menuitem" onClick={onClick} {...rest}>
       {children}
     </button>
   ),
@@ -118,14 +118,19 @@ describe("ConnectToYourAgent", () => {
 
     const button = container.querySelector("button");
     expect(button).not.toBeNull();
-    expect(button?.textContent).toContain("Connect to your agent");
+    // oracle-change: the pill now reads "Connect all your agents"; the menu item keeps its own label
+    expect(button?.textContent).toContain("Connect all your agents");
     expect(button?.getAttribute("data-copy-status")).toBe("idle");
+    const status = container.querySelector('[role="status"]');
+    expect(status?.textContent).toBe("");
 
     await act(async () => {
       button?.click();
       await Promise.resolve();
     });
 
+    expect(status?.textContent).toBe("Copied prompt");
+    expect(button?.textContent).toContain("Connect all your agents");
     expect(writeClipboardTextMock).toHaveBeenCalledTimes(1);
     const copiedPrompt = writeClipboardTextMock.mock.calls[0]?.[0];
     expect(copiedPrompt).toContain("Community");

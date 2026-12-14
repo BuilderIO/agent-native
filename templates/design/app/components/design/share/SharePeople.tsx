@@ -30,7 +30,8 @@ import {
   MenuSeparator,
   MenuTrigger,
 } from "@agent-native/toolkit/ui/base-ui/menu";
-import { IconChevronDown, IconUsersGroup } from "@tabler/icons-react";
+import { ChevronDownIcon } from "@radix-ui/react-icons";
+import { IconUsersGroup } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
 import {
@@ -76,7 +77,7 @@ export function RoleMenu({
         }
       >
         {roleLabel(value, t)}
-        <IconChevronDown aria-hidden="true" />
+        <ChevronDownIcon aria-hidden="true" />
       </MenuTrigger>
       <MenuPopup align="end">
         <MenuRadioGroup

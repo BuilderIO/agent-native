@@ -123,17 +123,20 @@ export function isDesktopUpdateMetadataAsset(name: string): boolean {
   return DESKTOP_UPDATE_METADATA.has(name);
 }
 
-function isDesktopMacUpdateZipAsset(name: string): boolean {
-  const n = name.toLowerCase();
-  return isAgentNativeAsset(name) && n.endsWith("-mac.zip");
-}
-
 export function isDesktopUpdaterAsset(name: string): boolean {
+  const n = name.toLowerCase();
+  const archiveName = n.replace(/\.blockmap$/, "");
+  if (archiveName.endsWith(".zip")) {
+    return (
+      isAgentNativeAsset(name) &&
+      /-(?:arm64|x64|universal|mac)\.zip$/.test(archiveName)
+    );
+  }
+
   return (
     classifyDesktopAsset(name) !== "unknown" ||
     isDesktopUpdateMetadataAsset(name) ||
-    isDesktopMacUpdateZipAsset(name) ||
-    (isAgentNativeAsset(name) && name.toLowerCase().endsWith(".blockmap"))
+    (isAgentNativeAsset(name) && n.endsWith(".blockmap"))
   );
 }
 

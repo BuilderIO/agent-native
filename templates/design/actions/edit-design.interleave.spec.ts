@@ -118,6 +118,67 @@ describe("edit-design conflict retry", () => {
     mocks.snapshotDesignBeforeAgentEdit.mockReset().mockResolvedValue(null);
   });
 
+  const departures =
+    '<main><span id="cove">09:15</span><span data-agent-native-node-id="vale">09:30</span><span id="platform">4</span></main>';
+
+  it("preserves source outside multiple selected layers on a concurrent retry", async () => {
+    const concurrent = departures.replace("09:15", "09:16");
+    mocks.readLiveSourceFile
+      .mockResolvedValueOnce({ content: departures, versionHash: "h0" })
+      .mockResolvedValueOnce({ content: concurrent, versionHash: "h1" });
+    mocks.writeInlineSourceFile
+      .mockRejectedValueOnce(new SourceWorkspaceEditConflictError())
+      .mockResolvedValueOnce({ changed: true });
+
+    const result = await action.run({
+      designId: "design_1",
+      fileId: "file_1",
+      targetNodeIds: ["platform", "vale"],
+      edits: [
+        { search: "09:30", replace: "09:35" },
+        { search: ">4<", replace: ">7<" },
+      ],
+    });
+
+    expect(mocks.writeInlineSourceFile.mock.calls[1][0].content).toBe(
+      '<main><span id="cove">09:16</span><span data-agent-native-node-id="vale">09:35</span><span id="platform">7</span></main>',
+    );
+    expect(result.scope).toEqual({
+      targetNodeIds: ["platform", "vale"],
+      outsideSourcePreserved: true,
+    });
+  });
+
+  it.each([
+    ["sibling edit", departures.replace("09:15", "09:16")],
+    ["parent edit", departures.replace("<main>", '<main class="new">')],
+    [
+      "lost target",
+      departures.replace(' data-agent-native-node-id="vale"', ""),
+    ],
+    ["ambiguous target", departures.replace('id="cove"', 'id="vale"')],
+  ])(
+    "rejects a scoped %s before checkpointing",
+    async (_, replacementContent) => {
+      mocks.readLiveSourceFile.mockResolvedValue({
+        content: departures,
+        versionHash: "h0",
+      });
+      await expect(
+        action.run({
+          designId: "design_1",
+          targetNodeIds: ["vale"],
+          replacementContent,
+        }),
+      ).rejects.toMatchObject({
+        noWrite: true,
+        errorCode: "design_edit_out_of_scope",
+      });
+      expect(mocks.snapshotDesignBeforeAgentEdit).not.toHaveBeenCalled();
+      expect(mocks.writeInlineSourceFile).not.toHaveBeenCalled();
+    },
+  );
+
   it("does not persist any edit when a later batch edit is ambiguous", async () => {
     mocks.readLiveSourceFile.mockResolvedValueOnce({
       content: "<main>first repeated repeated</main>",

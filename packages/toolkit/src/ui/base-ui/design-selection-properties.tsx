@@ -1,33 +1,35 @@
 import { Toolbar as BaseToolbar } from "@base-ui/react/toolbar";
 import {
-  IconAngle,
-  IconChevronDown,
-  IconArrowBackUp,
+  AlignBottomIcon,
+  AlignCenterHorizontallyIcon,
+  AlignCenterVerticallyIcon,
+  AlignLeftIcon,
+  AlignRightIcon,
+  AlignTopIcon,
+  AngleIcon,
+  BoxModelIcon,
+  ChevronDownIcon,
+  CodeIcon,
+  Component1Icon,
+  CornerTopLeftIcon,
+  CornersIcon,
+  DotsHorizontalIcon,
+  EyeClosedIcon,
+  EyeOpenIcon,
+  FrameIcon,
+  GridIcon,
+  LockClosedIcon,
+  MinusIcon,
+  OpacityIcon,
+  PlusIcon,
+  ResetIcon,
+  SpaceEvenlyHorizontallyIcon,
+  ViewGridIcon,
+} from "@radix-ui/react-icons";
+import {
   IconArrowForwardUp,
-  IconBorderCorners,
-  IconBoxModel2,
-  IconCode,
-  IconComponents,
-  IconDots,
-  IconDroplet,
-  IconEye,
-  IconEyeOff,
   IconFlipHorizontal,
   IconFlipVertical,
-  IconFrame,
-  IconGridDots,
-  IconLayoutAlignBottom,
-  IconLayoutAlignCenter,
-  IconLayoutAlignLeft,
-  IconLayoutAlignMiddle,
-  IconLayoutAlignRight,
-  IconLayoutAlignTop,
-  IconLayoutDistributeHorizontal,
-  IconLayoutGrid,
-  IconMinus,
-  IconLock,
-  IconPlus,
-  IconRadiusTopLeft,
   IconRotateClockwise,
 } from "@tabler/icons-react";
 import * as React from "react";
@@ -148,9 +150,9 @@ function setNumber(key: NumericProperty) {
 const numberPrefixes = {
   x: "X",
   y: "Y",
-  rotation: <IconAngle />,
-  opacity: <IconGridDots />,
-  radius: <IconRadiusTopLeft />,
+  rotation: <AngleIcon />,
+  opacity: <GridIcon />,
+  radius: <CornerTopLeftIcon />,
   stroke: "px",
   shadow: "px",
 } satisfies Record<NumericProperty, React.ReactNode>;
@@ -223,7 +225,7 @@ function RadiusField<G extends LayerGeometry>({
   return (
     <PropertyTokenField
       binding={binding}
-      prefix={<IconRadiusTopLeft />}
+      prefix={<CornerTopLeftIcon />}
       {...(id === null ? { mixed: { label: copy.mixed, detach } } : {})}
       label={copy.tokenLabel(label)}
       missingLabel={copy.missingToken}
@@ -482,7 +484,7 @@ function HistoryMenu({
       <MenuTrigger
         render={
           <Action label={copy.selectionActions}>
-            <IconDots />
+            <DotsHorizontalIcon />
           </Action>
         }
       />
@@ -622,7 +624,7 @@ export function DesignSelectionProperties<
               size="sm"
               label={axis === "width" ? copy.widthPresets : copy.heightPresets}
             >
-              <IconChevronDown />
+              <ChevronDownIcon />
             </Action>
           }
         />
@@ -692,8 +694,7 @@ export function DesignSelectionProperties<
     : title;
   const history = (
     <>
-      {(canUndo || !single) &&
-        action(copy.undo, <IconArrowBackUp />, undo, !canUndo)}
+      {(canUndo || !single) && action(copy.undo, <ResetIcon />, undo, !canUndo)}
       {(canRedo || !single) &&
         action(copy.redo, <IconArrowForwardUp />, redo, !canRedo)}
     </>
@@ -708,7 +709,7 @@ export function DesignSelectionProperties<
               label={copy.component}
               trigger={
                 <Action label={copy.componentDetails}>
-                  <IconComponents />
+                  <Component1Icon />
                 </Action>
               }
             >
@@ -720,7 +721,7 @@ export function DesignSelectionProperties<
             label={copy.viewCode}
             trigger={
               <Action label={copy.viewCode}>
-                <IconCode />
+                <CodeIcon />
               </Action>
             }
           >
@@ -730,7 +731,7 @@ export function DesignSelectionProperties<
       }
     >
       <Text render={<strong />} textStyle="label-large">
-        <IconFrame />
+        <FrameIcon />
         {inspection}
         {lockedCount > 0 && (
           <span
@@ -738,7 +739,7 @@ export function DesignSelectionProperties<
             title={copy.locked(lockedCount)}
             aria-label={copy.locked(lockedCount)}
           >
-            <IconLock aria-hidden />
+            <LockClosedIcon aria-hidden />
           </span>
         )}
       </Text>
@@ -748,7 +749,7 @@ export function DesignSelectionProperties<
     <div className="design-property-inspector-instance">
       <div className="design-property-inspector-instance-heading">
         <Text textStyle="label">
-          <IconComponents />
+          <Component1Icon />
           {title}
         </Text>
         <HistoryMenu copy={copy} {...{ undo, redo, canUndo, canRedo }} />
@@ -838,8 +839,8 @@ export function DesignSelectionProperties<
       </div>
     );
     const groups = [
-      [IconLayoutAlignLeft, IconLayoutAlignCenter, IconLayoutAlignRight],
-      [IconLayoutAlignTop, IconLayoutAlignMiddle, IconLayoutAlignBottom],
+      [AlignLeftIcon, AlignCenterHorizontallyIcon, AlignRightIcon],
+      [AlignTopIcon, AlignCenterVerticallyIcon, AlignBottomIcon],
     ];
     const positionAction = renderPositionAction?.({
       layers,
@@ -854,7 +855,7 @@ export function DesignSelectionProperties<
             {frame &&
               tool(
                 copy.autoLayout,
-                <IconLayoutDistributeHorizontal />,
+                <SpaceEvenlyHorizontallyIcon />,
                 !!g.auto,
                 (v) => apply((o) => ({ ...o, auto: v ? automatic : null })),
               )}
@@ -897,7 +898,7 @@ export function DesignSelectionProperties<
               label={copy.position}
               trigger={
                 <Action label={copy.positionDetails}>
-                  <IconBoxModel2 />
+                  <BoxModelIcon />
                 </Action>
               }
             >
@@ -994,7 +995,7 @@ export function DesignSelectionProperties<
         <div className="design-property-inspector-property-actions">
           {tool(
             copy.visible,
-            visible ? <IconEye /> : <IconEyeOff />,
+            visible ? <EyeOpenIcon /> : <EyeClosedIcon />,
             visible,
             setVisible,
           )}
@@ -1002,7 +1003,7 @@ export function DesignSelectionProperties<
             label={copy.blendMode}
             trigger={
               <Action label={copy.blendMode}>
-                <IconDroplet />
+                <OpacityIcon />
               </Action>
             }
           >
@@ -1029,7 +1030,7 @@ export function DesignSelectionProperties<
           label={copy.corners}
           trigger={
             <Action label={copy.radiusSettings}>
-              <IconBorderCorners />
+              <CornersIcon />
             </Action>
           }
         >
@@ -1057,7 +1058,7 @@ export function DesignSelectionProperties<
               <MenuTrigger
                 render={
                   <Action label={copy.fillStyles}>
-                    <IconLayoutGrid />
+                    <ViewGridIcon />
                   </Action>
                 }
               />
@@ -1184,7 +1185,7 @@ export function DesignSelectionProperties<
                       key === "stroke" ? copy.strokeStyles : copy.effectStyles
                     }
                   >
-                    <IconLayoutGrid />
+                    <ViewGridIcon />
                   </Action>
                 }
               />
@@ -1207,7 +1208,7 @@ export function DesignSelectionProperties<
                 : enabled
                   ? copy.removeEffects
                   : copy.addEffects,
-              enabled ? <IconMinus /> : <IconPlus />,
+              enabled ? <MinusIcon /> : <PlusIcon />,
               () => apply((o) => ({ ...o, [key]: enabled ? 0 : presets[0] })),
             )}
           </div>

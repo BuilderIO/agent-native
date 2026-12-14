@@ -2,6 +2,8 @@ import { chromium } from "@playwright/test";
 import { describe, expect, it } from "vitest";
 
 import { editorChromeBridgeScript } from "../../../../.generated/bridge/editor-chrome.generated";
+import * as provenance from "./debug-provenance";
+import type { FrameworkDebugProvenance } from "./debug-provenance";
 
 type BridgeMessage = {
   type?: string;
@@ -11,82 +13,15 @@ type BridgeMessage = {
   };
 };
 
-interface FrameworkDebugProvenance {
-  framework?: "html" | "react" | "vue" | "svelte" | "angular" | "lwc";
-  sourceFile?: string;
-  line?: number;
-  column?: number;
-  component?: string;
-  ownerSourceFile?: string;
-  ownerLine?: number;
-  ownerColumn?: number;
-  ownerComponentName?: string;
-  ownerKey?: string;
-  method?:
-    | "data-attribute"
-    | "debug-source"
-    | "debug-stack"
-    | "debug-stack-remapped"
-    | "vue-inspector"
-    | "svelte-meta";
-  ownerMethod?: "debug-source" | "debug-stack" | "debug-stack-remapped";
-  unavailableReason?: "not-framework" | "no-debug-info";
-}
-
-function loadProvenanceFunctions(): {
-  frameworkDebugProvenance: (el: object) => FrameworkDebugProvenance;
-  elementDebugProvenance: (el: object) => FrameworkDebugProvenance;
-  sourceFileFromSourceMap: (
-    source: unknown,
-    mapUrl: string,
-    sourceRoot: unknown,
-  ) => string | null;
-} {
-  const source = editorChromeBridgeScript;
-  const start = source.indexOf("var PROVENANCE_NOISE_SEGMENTS");
-  const fnStart = source.indexOf("function elementDebugProvenance(", start);
-  if (start === -1 || fnStart === -1) {
-    throw new Error(
-      "provenance block not found in compiled editor-chrome bridge",
-    );
-  }
-  let depth = 0;
-  let end = -1;
-  for (
-    let index = source.indexOf("{", fnStart);
-    index < source.length;
-    index += 1
-  ) {
-    if (source[index] === "{") depth += 1;
-    else if (source[index] === "}") {
-      depth -= 1;
-      if (depth === 0) {
-        end = index + 1;
-        break;
-      }
-    }
-  }
-  if (end === -1) throw new Error("unbalanced frameworkDebugProvenance body");
-  return new Function(
-    `${source.slice(start, end)}; return { frameworkDebugProvenance, elementDebugProvenance, sourceFileFromSourceMap };`,
-  )() as {
-    frameworkDebugProvenance: (el: object) => FrameworkDebugProvenance;
-    elementDebugProvenance: (el: object) => FrameworkDebugProvenance;
-    sourceFileFromSourceMap: (
-      source: unknown,
-      mapUrl: string,
-      sourceRoot: unknown,
-    ) => string | null;
-  };
-}
-
-const {
-  frameworkDebugProvenance,
-  elementDebugProvenance,
-  sourceFileFromSourceMap,
-} = loadProvenanceFunctions();
-
 function Card() {}
+
+const frameworkDebugProvenance = provenance.frameworkDebugProvenance as (
+  el: object,
+) => FrameworkDebugProvenance;
+const elementDebugProvenance = provenance.elementDebugProvenance as (
+  el: object,
+) => FrameworkDebugProvenance;
+const { sourceFileFromSourceMap } = provenance;
 
 function elementWithFiber(fiber: unknown): object {
   return { __reactFiber$abc123: fiber };

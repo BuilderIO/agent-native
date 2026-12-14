@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44">
+  <defs>
+    <linearGradient id="tile" x1="8" y1="3" x2="40" y2="43" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffe0c7"/>
+      <stop offset="1" stop-color="#ed9b93"/>
+    </linearGradient>
+  </defs>
+  <rect width="44" height="44" rx="11" fill="url(#tile)"/>
+  <rect x=".5" y=".5" width="43" height="43" rx="10.5" fill="none" stroke="#963e59" stroke-opacity=".2"/>
+  <path d="M7 22h30v12a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4Z" fill="#a85369" opacity=".65"/>
+  <rect x="10" y="10" width="10" height="11" rx="2.3" fill="#7653a0" transform="rotate(-13 15 15)"/>
+  <rect x="23" y="7" width="11" height="12" rx="2.5" fill="#328e81" transform="rotate(12 29 13)"/>
+  <rect x="17" y="17" width="12" height="11" rx="2.7" fill="#f5bf59" transform="rotate(-8 23 22)"/>
+  <path d="m13 12 4-.9m9-1.6 4 .8m-10 9 5-.5" stroke="#fff9e4" stroke-opacity=".65" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M7 23a2 2 0 0 1 2-2h7l3.5 4h5l3.5-4h7a2 2 0 0 1 2 2v9a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4Z" fill="#fff3dd"/>
+  <path d="M7 30v2a4 4 0 0 0 4 4h22a4 4 0 0 0 4-4v-2Z" fill="#dfa195"/>
+  <path d="M18 31h8" stroke="#9b596b" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

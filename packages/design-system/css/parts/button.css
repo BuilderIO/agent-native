@@ -142,7 +142,8 @@
 
   :is(.button, .icon-button)[data-variant="outline"] {
     background-color: transparent;
-    box-shadow: inset 0 0 0 1px var(--accent-a8);
+    box-shadow: inset 0 0 0 var(--button-outline-width, 1px)
+      var(--button-outline-color, var(--accent-a8));
     color: var(--accent-text);
   }
 
@@ -190,6 +191,13 @@
   :is(.button, .icon-button)[data-variant="soft"]:active,
   :is(.button, .icon-button)[data-variant="soft"][data-popup-open] {
     background-color: var(--accent-a5);
+  }
+
+  :is(.button, .icon-button)[data-variant="soft"]:where(
+      :active,
+      [data-popup-open]
+    ) {
+    color: var(--accent-12);
   }
 
   :is(.button, .icon-button)[data-variant="surface"]:active,
@@ -262,6 +270,7 @@
 
   /* Keep text in the accessibility tree, and every child in its original layout position. */
   :is(.button, .icon-button)[data-loading] {
+    color: var(--fg-muted);
     -webkit-text-fill-color: transparent;
     text-shadow: none;
   }

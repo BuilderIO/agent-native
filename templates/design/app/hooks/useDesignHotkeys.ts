@@ -90,13 +90,18 @@ export type DesignHotkeyDistributeHandler = (
   details: DesignHotkeyDistributeDetails,
 ) => void;
 
-export interface UseDesignHotkeysProps {
+interface DesignHotkeyOptions {
   enabled?: boolean;
   capture?: boolean;
   target?: DesignHotkeyTarget | null;
   preventDefault?: boolean;
   ignoreEditableTargets?: boolean;
   shouldHandleEvent?: (event: KeyboardEvent) => boolean;
+  opacitySelectionKey?: string | null;
+  canClaimBoundChords?: boolean;
+}
+
+interface DesignHotkeyHandlers {
   onToolChange?: DesignHotkeyToolHandler;
   onMoveTool?: DesignHotkeyHandler;
   onFrameTool?: DesignHotkeyHandler;
@@ -148,7 +153,6 @@ export interface UseDesignHotkeysProps {
   onCreateComponent?: DesignHotkeyHandler;
   onDetachInstance?: DesignHotkeyHandler;
   onOpacityChange?: DesignHotkeyOpacityHandler;
-  opacitySelectionKey?: string | null;
   onToggleHidden?: DesignHotkeyHandler;
   onToggleLocked?: DesignHotkeyHandler;
   onToggleUnderline?: DesignHotkeyHandler;
@@ -165,7 +169,6 @@ export interface UseDesignHotkeysProps {
   onTidyUp?: DesignHotkeyHandler;
   onAddAutoLayout?: DesignHotkeyHandler;
   onRemoveAutoLayout?: DesignHotkeyHandler;
-  canClaimBoundChords?: boolean;
   onToggleUi?: DesignHotkeyHandler;
   onToggleMinimalUi?: DesignHotkeyHandler;
   onToggleLayoutGrids?: DesignHotkeyHandler;
@@ -173,6 +176,10 @@ export interface UseDesignHotkeysProps {
   onToggleComments?: DesignHotkeyHandler;
   onShowKeyboardShortcuts?: DesignHotkeyHandler;
 }
+
+export type UseDesignHotkeysProps = DesignHotkeyOptions & {
+  [Key in keyof DesignHotkeyHandlers]: DesignHotkeyHandlers[Key] | undefined;
+};
 
 const OPACITY_SEQUENCE_WINDOW_MS = 1000;
 

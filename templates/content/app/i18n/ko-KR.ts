@@ -1606,6 +1606,12 @@ const comments = {
   suggestionRemoveText: "“{{text}}” 삭제",
   suggestionAddParagraph: "단락 “{{text}}” 추가",
   suggestionRemoveParagraph: "단락 “{{text}}” 삭제",
+  suggestionFormat: "“{{text}}” 서식 지정: {{formats}}",
+  suggestionRemoveFormat: "“{{text}}” 서식 제거: {{formats}}",
+  suggestionAddLineBreak: "“{{text}}” 뒤에 줄바꿈 추가",
+  suggestionRemoveLineBreak: "“{{text}}” 뒤의 줄바꿈 제거",
+  suggestionAddParagraphBreak: "“{{text}}” 뒤에 단락 나누기 추가",
+  suggestionRemoveParagraphBreak: "“{{text}}” 뒤의 단락 나누기 제거",
   suggestionDetails: "제안 세부정보",
   proposalEditCount_other: "편집 {{count}}개",
   acceptRemaining: "나머지 수락",
@@ -2089,6 +2095,9 @@ const overrides = {
     labDependencies: "종속성",
     labDependenciesDescription:
       "컬렉션에 ‘차단 원인’과 ‘차단 대상’ 열을 추가해 각 행이 어떤 행을 기다리는지 표시할 수 있게 합니다.",
+    labSaveCheck: "페이지 저장 확인",
+    labSaveCheckDescription:
+      "입력하는 동안 Content가 저장하는 내용을 새로운 저장 방식이 저장할 내용과 비교합니다. 페이지는 평소대로 저장되며 결과에는 작성한 내용이 포함되지 않습니다.",
     labSlashAdvancedCode: "고급 코드 블록",
     labSlashAdvancedCodeDescription:
       "슬래시 메뉴에 코드 및 코드 탭 블록을 추가합니다.",
@@ -2257,6 +2266,7 @@ const overrides = {
     t3NewThread: "새 스레드",
     t3PickedThread: "선택한 스레드",
     t3LastAnsweredHere: "이 페이지에서 마지막으로 답한 스레드",
+    t3AnsweringThisDiscussion: "이 토론에 답하고 있는 스레드",
     t3OtherThreads: "최근 스레드",
     t3NoThreads: "일치하는 스레드가 없습니다.",
     t3ThreadsLoadFailed:

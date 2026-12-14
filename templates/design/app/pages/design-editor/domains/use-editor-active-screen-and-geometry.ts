@@ -111,6 +111,7 @@ import {
   DEFAULT_INTERACT_FORMAT,
   findInteractDevicePreset,
   resolveInteractFixedSize,
+  rotateInteractDevice,
   type InteractFormat,
 } from "../responsive-interact";
 import { classifyDesignSaveFailure } from "../save-failure";
@@ -1614,6 +1615,7 @@ export function useEditorActiveScreenAndGeometry({
           setInteractDeviceName,
           setInteractDeviceSize,
           setInteractTheme,
+          setInteractFormat,
           setMode,
           setOverviewSelectedScreenIds,
           setOverviewInteractScreenId,
@@ -1698,11 +1700,20 @@ export function useEditorActiveScreenAndGeometry({
   }, [setZoom]);
   const handleInteractDeviceChange = useCallback((name: string) => {
     setInteractDeviceName(name);
+    setInteractFormat("fixed");
     const preset = findInteractDevicePreset(name);
     if (preset) {
       setInteractDeviceSize({ width: preset.width, height: preset.height });
     }
   }, []);
+  const handleInteractRotate = useCallback(() => {
+    const next = rotateInteractDevice({
+      name: interactDeviceName,
+      ...interactDeviceSize,
+    });
+    setInteractDeviceName(next.name);
+    setInteractDeviceSize({ width: next.width, height: next.height });
+  }, [interactDeviceName, interactDeviceSize]);
   const handleInteractFixedSizeChange = useCallback(
     (size: { width?: number; height?: number }) => {
       const next = resolveInteractFixedSize(interactDeviceSize, size);
@@ -1806,6 +1817,7 @@ export function useEditorActiveScreenAndGeometry({
     handleZoomIn,
     handleZoomOut,
     handleInteractDeviceChange,
+    handleInteractRotate,
     handleInteractFixedSizeChange,
     handleCycleFile,
   };

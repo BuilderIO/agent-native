@@ -1,6 +1,6 @@
 import { defineAction, fail } from "@agent-native/core/action";
 import { assertAccess } from "@agent-native/core/sharing";
-import { and, eq } from "drizzle-orm";
+import { and, eq, isNull, notInArray, or } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
@@ -36,17 +36,34 @@ export default defineAction({
       });
     }
     const now = new Date().toISOString();
-    for (const [position, id] of pageIds.entries()) {
-      await getDb()
-        .update(schema.designPages)
-        .set({ position, updatedAt: now })
-        .where(
-          and(
-            eq(schema.designPages.id, id),
-            eq(schema.designPages.designId, designId),
-          ),
-        );
-    }
+    await getDb().transaction(async (tx) => {
+      const first = pages.length ? pages[0] : undefined;
+      if (first && first.id !== pageIds[0]) {
+        await tx
+          .update(schema.designFiles)
+          .set({ pageId: first.id })
+          .where(
+            and(
+              eq(schema.designFiles.designId, designId),
+              or(
+                isNull(schema.designFiles.pageId),
+                notInArray(schema.designFiles.pageId, pageIds),
+              ),
+            ),
+          );
+      }
+      for (const [position, id] of pageIds.entries()) {
+        await tx
+          .update(schema.designPages)
+          .set({ position, updatedAt: now })
+          .where(
+            and(
+              eq(schema.designPages.id, id),
+              eq(schema.designPages.designId, designId),
+            ),
+          );
+      }
+    });
     return { pageIds };
   },
 });

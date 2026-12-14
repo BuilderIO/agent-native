@@ -4,10 +4,12 @@ import { creativeContextMessagesByLocale } from "@agent-native/creative-context/
 import { commentAttributionMessagesByLocale } from "../shared/comment-attribution-messages";
 import { agentContextMessagesByLocale } from "./agent-context-messages";
 import { analyticsChartMessagesByLocale } from "./analytics-chart-messages";
+import { analyticsSourceMessagesByLocale } from "./analytics-source-messages";
 import { backlinkMessagesByLocale } from "./backlink-messages";
 import { builderAutosaveMessagesByLocale } from "./builder-autosave-messages";
 import { clipEmbedMessagesByLocale } from "./clip-embed-messages";
 import { contentRulesMessagesByLocale } from "./content-rules-messages";
+import { databaseWebhookMessagesByLocale } from "./database-webhook-messages";
 import { designScreenMessagesByLocale } from "./design-screen-messages";
 import {
   discussionMessages,
@@ -1728,6 +1730,9 @@ const enUS = {
     labDependencies: "Dependencies",
     labDependenciesDescription:
       "Give a collection Blocked by and Blocking columns, so a row can say which rows it waits on.",
+    labSaveCheck: "Page saving check",
+    labSaveCheckDescription:
+      "Compare what Content saves as you type with what its new way of saving would save. Your pages save as usual, and the results never include your writing.",
     labSlashAdvancedCode: "Advanced code blocks",
     labSlashAdvancedCodeDescription:
       "Add structured code and code-tabs blocks to the slash menu.",
@@ -2283,6 +2288,7 @@ const enUS = {
     t3NewThread: "New thread",
     t3PickedThread: "Picked thread",
     t3LastAnsweredHere: "Last answered on this page",
+    t3AnsweringThisDiscussion: "Answering this discussion",
     t3OtherThreads: "Recent threads",
     t3NoThreads: "No threads match.",
     t3ThreadsLoadFailed: "Couldn't reach T3 Code to list threads.",
@@ -2456,6 +2462,13 @@ const enUS = {
     suggestionRemoveText: "Remove “{{text}}”",
     suggestionAddParagraph: "Add paragraph “{{text}}”",
     suggestionRemoveParagraph: "Remove paragraph “{{text}}”",
+    suggestionFormat: "Format “{{text}}”: {{formats}}",
+    suggestionRemoveFormat: "Remove formatting from “{{text}}”: {{formats}}",
+    suggestionAddLineBreak: "Add a line break after “{{text}}”",
+    suggestionRemoveLineBreak: "Remove the line break after “{{text}}”",
+    suggestionAddParagraphBreak: "Add a paragraph break after “{{text}}”",
+    suggestionRemoveParagraphBreak:
+      "Remove the paragraph break after “{{text}}”",
     suggestionDetails: "Suggestion details",
     moreActions: "More actions",
     addReaction: "Add reaction",
@@ -2703,6 +2716,7 @@ const enUS = {
   contentImport: importMessagesByLocale["en-US"],
   clipEmbed: clipEmbedMessagesByLocale["en-US"],
   analyticsChart: analyticsChartMessagesByLocale["en-US"],
+  analyticsSource: analyticsSourceMessagesByLocale["en-US"],
   linkCard: linkCardMessagesByLocale["en-US"],
   formCanvas: formCanvasMessagesByLocale["en-US"],
   formShare: formShareMessagesByLocale["en-US"],
@@ -2713,6 +2727,7 @@ const enUS = {
   designScreen: designScreenMessagesByLocale["en-US"],
   builderAutosave: builderAutosaveMessagesByLocale["en-US"],
   agentContext: agentContextMessagesByLocale["en-US"],
+  databaseWebhooks: databaseWebhookMessagesByLocale["en-US"],
 };
 
 type Messages = typeof enUS;
@@ -2779,6 +2794,7 @@ function mergeMessages(overrides: PartialMessages): Messages {
     contentImport: enUS.contentImport,
     clipEmbed: enUS.clipEmbed,
     analyticsChart: enUS.analyticsChart,
+    analyticsSource: enUS.analyticsSource,
     linkCard: enUS.linkCard,
     formCanvas: enUS.formCanvas,
     formShare: enUS.formShare,
@@ -2789,6 +2805,7 @@ function mergeMessages(overrides: PartialMessages): Messages {
     designScreen: enUS.designScreen,
     builderAutosave: enUS.builderAutosave,
     agentContext: enUS.agentContext,
+    databaseWebhooks: enUS.databaseWebhooks,
     creativeContext: {
       ...enUS.creativeContext,
       ...overrides.creativeContext,
@@ -3313,6 +3330,7 @@ function mergeMessagesForLocale(
     contentImport: importMessagesByLocale[locale],
     clipEmbed: clipEmbedMessagesByLocale[locale],
     analyticsChart: analyticsChartMessagesByLocale[locale],
+    analyticsSource: analyticsSourceMessagesByLocale[locale],
     linkCard: linkCardMessagesByLocale[locale],
     formCanvas: formCanvasMessagesByLocale[locale],
     formShare: formShareMessagesByLocale[locale],
@@ -3323,6 +3341,7 @@ function mergeMessagesForLocale(
     designScreen: designScreenMessagesByLocale[locale],
     builderAutosave: builderAutosaveMessagesByLocale[locale],
     agentContext: agentContextMessagesByLocale[locale],
+    databaseWebhooks: databaseWebhookMessagesByLocale[locale],
   };
 }
 

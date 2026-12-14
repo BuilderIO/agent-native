@@ -114,9 +114,8 @@ test("editor renders the toolbar and the design iframe content", async ({
   await openFixture(app);
   const page = app.page;
   const toolbar = page.locator("[data-design-bottom-toolbar]");
-  // oracle-change: Rectangle left the toolbar for the Frame options menu, so it is no longer a standalone button.
-  // oracle-change: Ask agent is a toolbar button between Pen and Comment (ENG-14611), so it is listed instead of asserted absent.
-  for (const tool of ["Move", "Frame", "Text", "Pen", "Ask agent", "Comment"]) {
+  // oracle-change: the toolbar holds Move, Pan, Frame, Text, Pen and Comment; Ask agent and shapes are reached by shortcut.
+  for (const tool of ["Move", "Pan", "Frame", "Text", "Pen", "Comment"]) {
     await expect(
       toolbar.getByRole("button", { name: tool, exact: true }),
     ).toBeVisible();
@@ -161,7 +160,14 @@ test("agent rail keeps the shared chat header and chat switcher", async ({
   ).toBeVisible();
   await expect(
     agentPanel.getByRole("button", { name: "Collapse sidebar", exact: true }),
+  ).toHaveCount(0);
+  await agentPanel
+    .getByRole("button", { name: "Agent panel options", exact: true })
+    .click();
+  await expect(
+    page.getByRole("menuitem", { name: "Collapse sidebar" }),
   ).toBeVisible();
+  await page.keyboard.press("Escape");
   for (const removed of ["Chat", "Workspace", "Workspace mode", "Share"]) {
     await expect(
       agentPanel.getByRole("button", { name: removed, exact: true }),

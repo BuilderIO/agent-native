@@ -734,6 +734,9 @@ export function useConfigureDocumentProperty(
           contentDatabaseQueryFilter(databaseDocumentId),
           (current) => applyDocumentPropertiesToDatabaseResponse(current, data),
         );
+        void queryClient.invalidateQueries(
+          contentDatabaseQueryFilter(databaseDocumentId),
+        );
       }
       void queryClient.invalidateQueries({
         queryKey: documentPropertiesQueryKey(documentId, databaseId),

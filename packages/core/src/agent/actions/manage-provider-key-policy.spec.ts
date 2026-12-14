@@ -88,7 +88,7 @@ function ctx(userEmail: string) {
 }
 
 beforeAll(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   await pglite.exec(`CREATE TABLE org_members (
     org_id TEXT NOT NULL,
     email TEXT NOT NULL,

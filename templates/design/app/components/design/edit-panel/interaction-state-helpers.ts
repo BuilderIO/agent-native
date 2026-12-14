@@ -14,6 +14,8 @@ export const AUTHORED_INLINE_STYLE_PROPERTIES = [
   "lineHeight",
   "letterSpacing",
   "fontSize",
+  "fontFamily",
+  "fontWeight",
   "opacity",
   "gridTemplateColumns",
   "gridTemplateRows",
@@ -48,6 +50,7 @@ export const AUTHORED_INLINE_STYLE_PROPERTIES = [
   "--an-vector-stroke-gradient",
   "--an-css-border-gradient",
   "--an-css-border-solid-color",
+  "--an-layout-guides",
   "border",
   "borderWidth",
   "borderStyle",
@@ -114,6 +117,23 @@ export function authoredStyleValue(
   const inline = element.inlineStyles?.[property];
   if (inline !== undefined) return inline === "auto" ? "" : inline;
   return element.computedStyles[property];
+}
+
+const CORNER_RADIUS_PROPERTIES = [
+  "borderTopLeftRadius",
+  "borderTopRightRadius",
+  "borderBottomRightRadius",
+  "borderBottomLeftRadius",
+] as const;
+
+export function authoredBorderRadiusValue(
+  element: ElementInfo,
+): string | undefined {
+  const [first, ...rest] = CORNER_RADIUS_PROPERTIES.map(
+    (property) => element.inlineStyles?.[property],
+  );
+  if (first && rest.every((value) => value === first)) return first;
+  return authoredStyleValue(element, "borderRadius");
 }
 
 export function resolveInteractionStateValue(

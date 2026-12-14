@@ -31,6 +31,9 @@ import type { CanvasLayerHitCandidate } from "./types";
 
 export type CanvasContextMenuAction =
   | "paste-here"
+  | "cut"
+  | "duplicate"
+  | "delete"
   | "copy"
   | "paste"
   | "paste-over"
@@ -101,7 +104,6 @@ export interface CanvasContextMenuLabels {
   selectLayer: string;
   layerKinds: Record<VisualLayerKind, string>;
   editWithAgent: string;
-  arrange: string;
   transform: string;
   group: string;
   booleanOperations: string;
@@ -117,6 +119,9 @@ export interface CanvasContextMenuLabels {
   responsive: string;
   responsiveDescription: string;
   pasteHere: string;
+  cut: string;
+  duplicate: string;
+  delete: string;
   copy: string;
   paste: string;
   pasteOver: string;
@@ -160,6 +165,9 @@ export interface CanvasContextMenuLabels {
 
 export interface CanvasContextMenuShortcuts {
   pasteHere: string;
+  cut: string;
+  duplicate: string;
+  delete: string;
   copy: string;
   paste: string;
   pasteOver: string;
@@ -252,6 +260,9 @@ export interface CanvasContextMenuProps {
     details: CanvasContextMenuActionDetails,
   ) => void;
   onPasteHere?: CanvasContextMenuActionHandler;
+  onCut?: CanvasContextMenuActionHandler;
+  onDuplicate?: CanvasContextMenuActionHandler;
+  onDelete?: CanvasContextMenuActionHandler;
   onCopy?: CanvasContextMenuActionHandler;
   onPaste?: CanvasContextMenuActionHandler;
   onPasteOver?: CanvasContextMenuActionHandler;
@@ -299,7 +310,6 @@ const DEFAULT_LABELS: CanvasContextMenuLabels = {
     effect: "Effect",
   },
   editWithAgent: "Edit with Agent",
-  arrange: "Arrange",
   transform: "Transform",
   group: "Group selection",
   booleanOperations: "Boolean operations",
@@ -315,6 +325,9 @@ const DEFAULT_LABELS: CanvasContextMenuLabels = {
   responsive: "Make responsive",
   responsiveDescription: "Adapt to narrow widths",
   pasteHere: "Paste here",
+  cut: "Cut",
+  duplicate: "Duplicate",
+  delete: "Delete",
   copy: "Copy",
   paste: "Paste",
   pasteOver: "Paste over",
@@ -361,6 +374,9 @@ const DEFAULT_SHORTCUT_BINDINGS: Record<
   string
 > = {
   pasteHere: "$mod+v",
+  cut: "$mod+x",
+  duplicate: "$mod+d",
+  delete: "backspace",
   copy: "$mod+c",
   paste: "$mod+v",
   pasteOver: "$mod+shift+v",
@@ -401,7 +417,9 @@ function defaultShortcutLabels(
     DEFAULT_SHORTCUT_BINDINGS,
   ) as (keyof CanvasContextMenuShortcuts)[]) {
     labels[action] = formatShortcutLabel(
-      DEFAULT_SHORTCUT_BINDINGS[action],
+      action === "delete" && !applePlatform
+        ? "delete"
+        : DEFAULT_SHORTCUT_BINDINGS[action],
       applePlatform,
     );
   }
@@ -501,6 +519,9 @@ export const CanvasContextMenu = forwardRef<
     onOpenChange,
     onAction,
     onPasteHere,
+    onCut,
+    onDuplicate,
+    onDelete,
     onCopy,
     onPaste,
     onPasteOver,
@@ -589,6 +610,9 @@ export const CanvasContextMenu = forwardRef<
   const callbacks = useMemo<ActionCallbackMap>(
     () => ({
       "paste-here": onPasteHere,
+      cut: onCut,
+      duplicate: onDuplicate,
+      delete: onDelete,
       copy: onCopy,
       paste: onPaste,
       "paste-over": onPasteOver,
@@ -627,6 +651,9 @@ export const CanvasContextMenu = forwardRef<
       onSuggestAutoLayout,
       onBringForward,
       onBringToFront,
+      onCut,
+      onDuplicate,
+      onDelete,
       onCopy,
       onCopyAsPng,
       onCopyLink,
@@ -689,6 +716,23 @@ export const CanvasContextMenu = forwardRef<
     return <>{children}</>;
   }
 
+  const arrangeCommands = [
+    ["bring-to-front", "bringToFront"],
+    ["bring-forward", "bringForward"],
+    ["send-backward", "sendBackward"],
+    ["send-to-back", "sendToBack"],
+  ] as const;
+  const arrangeItems = arrangeCommands.map(([action, key]) => (
+    <CanvasMenuItem
+      key={action}
+      hidden={isHiddenAction(action)}
+      disabled={!canRun(action, canReorder)}
+      disabledReason={labels.arrangeUnavailable}
+      label={labels[key]}
+      shortcut={shortcuts[key]}
+      onSelect={(event) => runAction(action, event)}
+    />
+  ));
   const hasSelection =
     (selectedCount > 0 || selectedLayerCount > 0) && !emptyCanvasTarget;
   const multipleLayers = selectedLayerCount > 1;
@@ -734,6 +778,7 @@ export const CanvasContextMenu = forwardRef<
       </ContextMenuTrigger>
       <ContextMenuPopup
         size="sm"
+        style={{ maxHeight: "var(--available-height)" }}
         finalFocus={() => {
           if (!preventContextMenuFocusRestoreRef.current) return true;
           preventContextMenuFocusRestoreRef.current = false;
@@ -834,6 +879,7 @@ export const CanvasContextMenu = forwardRef<
                 hidden={isHiddenAction("copy-link")}
                 disabled={!canRun("copy-link", true)}
                 label={labels.copyLink}
+                shortcut={shortcuts.copyLink}
                 onSelect={(event) => runAction("copy-link", event)}
               />
             </ContextMenuGroup>
@@ -842,11 +888,32 @@ export const CanvasContextMenu = forwardRef<
 
             <ContextMenuGroup>
               <CanvasMenuItem
+                hidden={isHiddenAction("cut")}
+                disabled={!canRun("cut", canCopy)}
+                label={labels.cut}
+                shortcut={shortcuts.cut}
+                onSelect={(event) => runAction("cut", event)}
+              />
+              <CanvasMenuItem
                 hidden={isHiddenAction("copy")}
                 disabled={!canRun("copy", canCopy)}
                 label={labels.copy}
                 shortcut={shortcuts.copy}
                 onSelect={(event) => runAction("copy", event)}
+              />
+              <CanvasMenuItem
+                hidden={isHiddenAction("paste")}
+                disabled={!canRun("paste", canPaste)}
+                label={labels.paste}
+                shortcut={shortcuts.paste}
+                onSelect={(event) => runAction("paste", event)}
+              />
+              <CanvasMenuItem
+                hidden={isHiddenAction("duplicate")}
+                disabled={!canRun("duplicate", true)}
+                label={labels.duplicate}
+                shortcut={shortcuts.duplicate}
+                onSelect={(event) => runAction("duplicate", event)}
               />
               <CanvasMenuItem
                 hidden={isHiddenAction("paste-to-replace")}
@@ -926,7 +993,7 @@ export const CanvasContextMenu = forwardRef<
                   <CanvasMenuItem
                     hidden={isHiddenAction("swap-instance")}
                     disabled={!canRun("swap-instance", canSwapInstance)}
-                    label={labels.swapInstance}
+                    label={`${labels.swapInstance}…`}
                     shortcut={shortcuts.swapInstance}
                     onSelect={(event) => runAction("swap-instance", event)}
                   />
@@ -1046,54 +1113,7 @@ export const CanvasContextMenu = forwardRef<
             <CanvasMenuSeparator />
 
             <ContextMenuGroup>
-              <ContextMenuSubmenuRoot>
-                <ContextMenuSubmenuTrigger
-                  disabled={
-                    !(
-                      canRun("bring-to-front", canReorder) ||
-                      canRun("bring-forward", canReorder) ||
-                      canRun("send-backward", canReorder) ||
-                      canRun("send-to-back", canReorder)
-                    )
-                  }
-                >
-                  {labels.arrange}
-                </ContextMenuSubmenuTrigger>
-                <ContextMenuSubmenuPopup>
-                  <CanvasMenuItem
-                    hidden={isHiddenAction("bring-to-front")}
-                    disabled={!canRun("bring-to-front", canReorder)}
-                    disabledReason={labels.arrangeUnavailable}
-                    label={labels.bringToFront}
-                    shortcut={shortcuts.bringToFront}
-                    onSelect={(event) => runAction("bring-to-front", event)}
-                  />
-                  <CanvasMenuItem
-                    hidden={isHiddenAction("bring-forward")}
-                    disabled={!canRun("bring-forward", canReorder)}
-                    disabledReason={labels.arrangeUnavailable}
-                    label={labels.bringForward}
-                    shortcut={shortcuts.bringForward}
-                    onSelect={(event) => runAction("bring-forward", event)}
-                  />
-                  <CanvasMenuItem
-                    hidden={isHiddenAction("send-backward")}
-                    disabled={!canRun("send-backward", canReorder)}
-                    disabledReason={labels.arrangeUnavailable}
-                    label={labels.sendBackward}
-                    shortcut={shortcuts.sendBackward}
-                    onSelect={(event) => runAction("send-backward", event)}
-                  />
-                  <CanvasMenuItem
-                    hidden={isHiddenAction("send-to-back")}
-                    disabled={!canRun("send-to-back", canReorder)}
-                    disabledReason={labels.arrangeUnavailable}
-                    label={labels.sendToBack}
-                    shortcut={shortcuts.sendToBack}
-                    onSelect={(event) => runAction("send-to-back", event)}
-                  />
-                </ContextMenuSubmenuPopup>
-              </ContextMenuSubmenuRoot>
+              {arrangeItems}
               <ContextMenuSubmenuRoot>
                 <ContextMenuSubmenuTrigger
                   disabled={
@@ -1138,6 +1158,18 @@ export const CanvasContextMenu = forwardRef<
                 {appendedItems}
               </>
             ) : null}
+            {!isHiddenAction("delete") && (
+              <>
+                <CanvasMenuSeparator />
+                <CanvasMenuItem
+                  destructive
+                  disabled={!canRun("delete", true)}
+                  label={labels.delete}
+                  shortcut={shortcuts.delete}
+                  onSelect={(event) => runAction("delete", event)}
+                />
+              </>
+            )}
           </>
         ) : (
           <>

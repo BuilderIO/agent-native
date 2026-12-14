@@ -51,7 +51,7 @@ const meta = {
   argTypes: controls.argTypes,
   decorators: [
     (Story) => (
-      <div className="w-140">
+      <div className="w-full max-w-sm">
         <Story />
       </div>
     ),
@@ -112,9 +112,15 @@ export const Sizes: Story = {
     <ItemGroup>
       {itemProps.size.values.map((size) => (
         <Item key={size} size={size}>
+          <ItemMedia>
+            <IconMail />
+          </ItemMedia>
           <ItemContent>
-            <ItemTitle>{size}</ItemTitle>
+            <ItemTitle>Error emails</ItemTitle>
           </ItemContent>
+          <ItemActions>
+            <Badge color="gray">{size}</Badge>
+          </ItemActions>
         </Item>
       ))}
     </ItemGroup>

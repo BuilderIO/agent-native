@@ -1,4 +1,8 @@
 import { agentNativePath } from "@agent-native/core/client/api-path";
+import {
+  deselectAgentSelectable,
+  selectAgentSelectable,
+} from "@agent-native/toolkit/app/agent-select";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { type CodeLayerNode, type CodeLayerTreeNode } from "@shared/code-layer";
 import type { InteractionState } from "@shared/interaction-states";
@@ -28,6 +32,7 @@ import type {
   ElementSelectionIntent,
 } from "@/components/design/types";
 
+import { useAnStudioEnabled } from "../../../lib/an-studio";
 import {
   bridgeSourceIdForCodeLayerNode,
   canonicalElementInfoForCodeLayerNode,
@@ -39,12 +44,17 @@ import {
 import { runCanMoveLayer } from "../commands/can-move-layer";
 import { runLayerMarqueeSelectionChange } from "../commands/layer-marquee-selection-change";
 import { runLayerMove } from "../commands/layer-move";
+import {
+  canMoveLayersToPage,
+  moveLayersToPage,
+} from "../commands/layer-move-to-page";
 import { runLayerMoveToScreen } from "../commands/layer-move-to-screen";
 import { runLayerRename } from "../commands/layer-rename";
 import { runLayerSelectionChange } from "../commands/layer-selection-change";
 import { runSendRuntimeLayerStateSemanticHandoff } from "../commands/send-runtime-layer-state-semantic-handoff";
 import { runToggleLayerHidden } from "../commands/toggle-layer-hidden";
 import { runToggleLayerLocked } from "../commands/toggle-layer-locked";
+import { liveElementSelectable } from "../design-agent-select";
 import {
   cloneCanvasFrameGeometry,
   getCanvasFrameGeometry,
@@ -56,6 +66,7 @@ import {
 } from "../editor-helpers";
 import { getLocalhostRouteSourceFile } from "../editor-state";
 import { getBodyInlineStyles } from "../html-layer-positioning";
+import { isRunningAppScreen } from "../interact-capture-frames";
 import { hasScopedLayerState } from "../layer-state-scope";
 import {
   deriveStatePreviewTarget,
@@ -83,9 +94,12 @@ import type { EditorHistory } from "./use-editor-history";
 import type { EditorLayerModels } from "./use-editor-layer-models";
 import type { EditorLayoutAndStructure } from "./use-editor-layout-and-structure";
 import type { EditorLiveEditsAndPresence } from "./use-editor-live-edits-and-presence";
+import type { EditorModes } from "./use-editor-modes";
 import type { EditorSelectionAndStyles } from "./use-editor-selection-and-styles";
 import type { EditorToolsAndVectors } from "./use-editor-tools-and-vectors";
-import { useInteractCapture } from "./use-interact-capture";
+import { useInteractBatch } from "./use-interact-batch";
+import { useInteractCapture, type InteractPick } from "./use-interact-capture";
+import { usePickedSourceAnchor } from "./use-picked-source-anchor";
 
 function readRenderedLayerInfo(
   owner: {
@@ -185,7 +199,9 @@ export function useEditorLayerActions({
   editorLayoutAndStructure,
   editorEditCommands,
   editorLayerModels,
+  editorModes,
 }: {
+  editorModes: EditorModes;
   editorCore: EditorCore;
   editorHistory: EditorHistory;
   editorGenerationAndAccess: EditorGenerationAndAccess;
@@ -1526,7 +1542,71 @@ export function useEditorLayerActions({
     [codeLayerOwnerByNodeId, files, t],
   );
 
+  const pageMoveArgs = {
+    canEditDesign,
+    designSourceType,
+    boardFileId,
+    codeLayerOwnerByNodeId,
+    effectiveCodeLayerState,
+    liveScreenIds,
+    lockedLayerIds,
+    visualScreenFileIds,
+  };
+  const movingToPage = useRef(false);
+  const { currentPageId, selectPage } = editorGenerationAndAccess;
+  const canDropLayers = (ids: string[]) =>
+    Boolean(
+      id &&
+      currentPageId &&
+      !movingToPage.current &&
+      canMoveLayersToPage(pageMoveArgs, ids),
+    );
+  const handleMoveLayersToPage = async (ids: string[], pageId: string) => {
+    if (
+      !id ||
+      !currentPageId ||
+      pageId === currentPageId ||
+      !canDropLayers(ids)
+    )
+      return;
+    movingToPage.current = true;
+    try {
+      await moveLayersToPage(
+        {
+          ...pageMoveArgs,
+          designId: id,
+          sourcePageId: currentPageId,
+          pageId,
+          getScreenContent,
+          activeBreakpointWidthState,
+          ...(activeFileId ? { activeFileId } : {}),
+          overviewScreens,
+          flush: editorFilesAndSaving.flushPendingFileContentSavesForBackground,
+        },
+        ids,
+      );
+      await queryClient.invalidateQueries({
+        queryKey: ["action", "get-design"],
+      });
+      if (layerPanelHandlersRef.current.currentPageId === currentPageId) {
+        setSelectedLayerIdsState([]);
+        setOverviewSelectedScreenIds([]);
+        selectPage(pageId);
+      }
+    } catch (error) {
+      console.error("Moving layers to a page failed", error);
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+      });
+    } finally {
+      movingToPage.current = false;
+    }
+  };
   const layerPanelHandlers = {
+    currentPageId,
+    canMoveLayersToPage: canDropLayers,
+    onMoveLayersToPage: handleMoveLayersToPage,
     onRename: handleLayerRename,
     onToggleLocked: handleToggleLayerLocked,
     onToggleHidden: handleToggleLayerHidden,
@@ -1540,6 +1620,9 @@ export function useEditorLayerActions({
   const layerPanelCallbacks = useMemo(() => {
     const latest = () => layerPanelHandlersRef.current;
     return {
+      canMoveLayersToPage: (ids: string[]) => latest().canMoveLayersToPage(ids),
+      onMoveLayersToPage: (ids: string[], pageId: string) =>
+        void latest().onMoveLayersToPage(ids, pageId),
       onRename: (...args: Parameters<typeof handleLayerRename>) =>
         latest().onRename(...args),
       onToggleLocked: (...args: Parameters<typeof handleToggleLayerLocked>) =>
@@ -1626,10 +1709,87 @@ export function useEditorLayerActions({
       }),
     setActiveFileId,
     onRuntimeLayerSnapshot: handleScreenRuntimeLayerSnapshot,
+    showOnCanvas: editorModes.showScreenOnCanvas,
+    refreshFrame: editorModes.appFrameRefresh,
+    pendingRefreshId: editorModes.pendingRefreshFrameId,
+    onPendingRefreshStarted: editorModes.clearPendingRefreshFrame,
   });
+  const interactBatchScreens = useMemo(
+    () =>
+      overviewScreens.map((screen) => ({
+        id: screen.id,
+        name: screen.title || screen.filename,
+        runningApp: isRunningAppScreen({
+          sourceType: resolveOverviewScreenSourceType(screen, designSourceType),
+        }),
+      })),
+    [designSourceType, overviewScreens],
+  );
+  const interactBatch = useInteractBatch({
+    t,
+    designId: id,
+    designTitle: design?.title,
+    interactActive: mode === "interact",
+    activeScreenId: activeOverviewScreen?.id ?? null,
+    pick: interactCapture.pick,
+    screens: interactBatchScreens,
+    startSelect: interactCapture.startSelecting,
+  });
+
+  const interactPick = interactCapture.pick;
+  const anStudioEnabled = useAnStudioEnabled();
+  const interactPickAnchor = usePickedSourceAnchor({
+    enabled: editorModes.interactLocationEnabled,
+    screenId: interactPick?.fileId ?? null,
+    pickRect: interactPick?.anchor ?? null,
+  });
+  const interactPickSource = interactPickAnchor
+    ? `${interactPickAnchor.file.split("/").pop() ?? interactPickAnchor.file}:${interactPickAnchor.line}`
+    : null;
+  const liveChipRef = useRef<{
+    steps: InteractPick["steps"];
+    layerId: string;
+    chip: ReturnType<typeof liveElementSelectable>;
+  } | null>(null);
+  useEffect(() => {
+    const previous = liveChipRef.current;
+    const samePick =
+      previous !== null &&
+      interactPick !== null &&
+      previous.steps === interactPick.steps &&
+      previous.layerId === interactPick.activeLayerId;
+    if (samePick) return;
+    if (previous) {
+      deselectAgentSelectable(previous.chip.kind, previous.chip.id);
+      liveChipRef.current = null;
+    }
+    if (!anStudioEnabled || !interactPick || interactPickAnchor === undefined) {
+      return;
+    }
+    const label =
+      interactPick.steps.find(
+        (step) => step.layerId === interactPick.activeLayerId,
+      )?.label ?? interactPick.selector;
+    const chip = liveElementSelectable({
+      screenId: interactPick.fileId,
+      route: interactPick.route,
+      tag: interactPick.tag,
+      label,
+      layerId: interactPick.activeLayerId,
+      sourceAnchor: interactPickAnchor,
+    });
+    selectAgentSelectable(chip);
+    liveChipRef.current = {
+      steps: interactPick.steps,
+      layerId: interactPick.activeLayerId,
+      chip,
+    };
+  }, [interactPick, interactPickAnchor]);
 
   return {
     interactCapture,
+    interactBatch,
+    interactPickSource,
     publishWaitlistJoined,
     joiningPublishWaitlist,
     publishWaitlistError,

@@ -3,6 +3,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
+import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type {
@@ -199,9 +200,11 @@ describe("SemanticLayer", () => {
   async function renderPage() {
     await act(async () => {
       root.render(
-        <QueryClientProvider client={queryClient}>
-          <SemanticLayer />
-        </QueryClientProvider>,
+        <MemoryRouter>
+          <QueryClientProvider client={queryClient}>
+            <SemanticLayer />
+          </QueryClientProvider>
+        </MemoryRouter>,
       );
     });
     for (let attempt = 0; attempt < 50; attempt += 1) {
@@ -267,7 +270,7 @@ describe("SemanticLayer", () => {
     expect(container.textContent).toContain("2");
   });
 
-  it("labels the dbt status toggle when its connection state is unknown", async () => {
+  it("sends the dbt row to its Settings › Integrations page, labelled Manage while its state is unknown", async () => {
     mocks.sources = [{ id: "dbt", label: "dbt Cloud", status: "unknown" }];
     await renderPage();
 
@@ -279,18 +282,12 @@ describe("SemanticLayer", () => {
         ?.click();
     });
 
-    const manageDbtButton = container.querySelector<HTMLButtonElement>(
-      'button[aria-expanded="false"]',
+    // oracle-change: the dbt row no longer expands a form in place; it links to Settings › Integrations.
+    const manageDbt = container.querySelector<HTMLAnchorElement>(
+      'a[href="/settings/integrations/dbt"]',
     );
-    expect(manageDbtButton).toBeDefined();
-    expect(manageDbtButton?.textContent?.trim()).toBe("dataSources.manage");
-    expect(manageDbtButton?.getAttribute("aria-expanded")).toBe("false");
-
-    await act(async () => {
-      manageDbtButton?.click();
-    });
-
-    expect(manageDbtButton?.getAttribute("aria-expanded")).toBe("true");
+    if (!manageDbt) throw new Error("No dbt Manage link");
+    expect(manageDbt.textContent.trim()).toBe("dataSources.manage");
   });
 
   it("shows legacy unresolved tracking coverage as unavailable", async () => {

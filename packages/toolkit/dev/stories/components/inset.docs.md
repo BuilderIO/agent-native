@@ -6,12 +6,16 @@ Choose the edge with `side`. Use the Clip story to inspect how media meets round
 import { Card } from "@agent-native/toolkit/ui/base-ui/card";
 import { Inset } from "@agent-native/toolkit/ui/base-ui/inset";
 
-<Card>
-  <Inset side="top">
-    <img src="/cover.webp" alt="" />
-  </Inset>
-  <p>Paper studies</p>
-</Card>;
+export function Example() {
+  return (
+    <Card>
+      <Inset side="top">
+        <img src="/cover.webp" alt="" />
+      </Inset>
+      <p>Paper studies</p>
+    </Card>
+  );
+}
 ```
 
 [Radix Themes · Inset](https://www.radix-ui.com/themes/docs/components/inset)

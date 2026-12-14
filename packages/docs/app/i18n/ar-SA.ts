@@ -1,6 +1,106 @@
 import type { PluralLocaleMessages } from "./en-US";
 
 const arSA = {
+  guides: {
+    mods: "التعديلات",
+    appTitle: "استخدم أول تطبيق لسطح المكتب",
+    appIntro:
+      "جرّب FigCraft على جهاز Mac مزوّد بشريحة Apple. يمكنك الرسم والحفظ دون الاتصال بمزوّد ذكاء اصطناعي.",
+    install: "تثبيت Agent-Native",
+    installBody:
+      "افتح ملف DMG الذي نزّلته واسحب Agent-Native إلى مجلد التطبيقات ثم افتحه من هناك. لتخطي الإعداد اختر Set up later ثم Start without an agent.",
+    open: "فتح FigCraft",
+    openBody:
+      "ابحث عن FigCraft في App Store واختر Get. افتحه من My Apps وأنشئ ملفًا وارسم مستطيلًا.",
+    save: "الحفظ وإعادة الفتح",
+    saveBody:
+      "اضغط ⌘S واختر مجلدًا وأكّد الحفظ. إذا ألغيت العملية فاضغط ⌘S مجددًا. أغلق الملف وافتحه من File → Open للتحقق من الرسم.",
+    modTitle: "جرّب تعديلًا وتراجع عنه",
+    modIntro:
+      "يغيّر التعديل التطبيق نفسه. جرّب Squarer controls في T3 Code دون تسجيل الدخول.",
+    review: "مراجعة التغيير",
+    reviewBody:
+      "اختر Refresh في Mod Store ثم Get بجوار Squarer controls. افتح View code لمعاينة الأنماط التي ستتغير.",
+    preview: "إنشاء معاينة",
+    previewBody:
+      "اختر Build preview. قد تحتاج في المرة الأولى إلى pnpm ومساحة خالية تبلغ نحو 6 غيغابايت. إذا ألغيت العملية فعُد إلى المراجعة وحاول مجددًا. لاحظ أن زوايا New thread أصبحت أقل استدارة.",
+    keep: "الاحتفاظ أو التراجع",
+    keepBody:
+      "اختر Keep وأعد فتح T3 Code من My Apps. لاستعادة المظهر السابق افتح Mods واختر Roll back ثم أكّد القرار.",
+    custom: "إنشاء تعديل خاص بك",
+    customBody:
+      "في تطبيق مدعوم اختر Make your own mod وصِف التغيير. اتصل عبر Connect AI قبل الإرسال. إذا كانت هناك أداة مفقودة فاتبع تعليمات المزوّد لتثبيتها ثم اختر Retry. راجع التغييرات قبل الاحتفاظ بها.",
+  },
+  store: {
+    title: "تطبيقات تتكيف مع كل شخص",
+    tagline: "نزّل التطبيقات وعدّلها بمساعدة الوكلاء.",
+    start: "ابدأ بتطبيق مفتوح المصدر ترغب في استخدامه.",
+    browseAll: "تصفّح كل التطبيقات",
+    photoTitle: "شاهد التحرير في PhotoCraft.",
+    photoEdit:
+      "استخدم طبقة ضبط تدرّج اللون والتشبّع المدمجة في PhotoCraft لتحويل الأزرق إلى فيروزي. أخفِ الطبقة وأظهرها للمقارنة.",
+    create: "أنشئ تطبيقك الخاص.",
+    framework:
+      "يتيح إطار Agent-Native للأشخاص والوكلاء استخدام الأدوات والبيانات نفسها لتخصيص التطبيق معًا.",
+    build: "ابدأ البناء",
+    download: "تنزيل لنظام macOS",
+    browse: "تصفّح التطبيقات",
+    apps: "التطبيقات",
+    intro:
+      "استكشف {{total}} تطبيقًا مفتوح المصدر. يختلف دعم سطح المكتب حسب التطبيق.",
+    search: "البحث في التطبيقات",
+    results: "النتائج",
+    more: "تطبيقات أخرى",
+    clear: "مسح البحث",
+    make: "أنشئ تطبيقًا باستخدام إطار العمل",
+    templates: "ابدأ بقالب جاهز",
+    begin: "البدء",
+    all: "كل التطبيقات",
+    get: "تنزيل Agent-Native",
+    source: "عرض المصدر",
+    explore: "استكشف المزيد",
+    open: "فتح {{app}}",
+    desktop: "معاينة سطح المكتب",
+    web: "تطبيق ويب",
+    project: "المشروع الأصلي",
+    pause: "إيقاف عرض {{app}} مؤقتًا",
+    play: "تشغيل عرض {{app}}",
+    summaries: {
+      figcraft: "صمّم واجهات ونماذج تفاعلية.",
+      photocraft: "حرّر الصور والأقنعة وطبقات PSD.",
+      vectorcraft: "ارسم رسومًا متجهة وعدّل المسارات.",
+      filmcraft: "قص الفيديو واضبط اللون والصوت.",
+      lightcraft: "عالج صور RAW واضبط الضوء واللون.",
+      pdfcraft: "اقرأ ملفات PDF ونظّمها واحمها.",
+      effectcraft: "أنشئ رسومًا متحركة ومؤثرات بصرية.",
+      designcraft: "نسّق الصفحات للطباعة.",
+      wordcraft: "اكتب المستندات ونسّقها.",
+      soundcraft: "سجّل الصوت وحرّره.",
+      deckcraft: "أنشئ العروض التقديمية.",
+      cadcraft: "ارسم المخططات الهندسية.",
+      gridcraft: "نظّم البيانات والصيغ في جداول البيانات.",
+      texturecraft: "ارسم الخامات على نماذج ثلاثية الأبعاد.",
+      materialcraft: "أنشئ خامات إجرائية ثلاثية الأبعاد.",
+      solidcraft: "صمّم قطعًا ثلاثية الأبعاد بمعلمات.",
+      notecraft: "استورد ملفات OneNote. تضيع التغييرات عند إغلاق علامة التبويب.",
+      mailcraft: "استكشف بريدًا وتقويمًا وجهات اتصال تجريبية دون اتصال.",
+      artcraft: "أنشئ الصور والفيديو بالذكاء الاصطناعي.",
+      "craft-launcher": "تصفّح نسخة محلية من كتالوج ArtCraft.",
+      anicraft: "حرّك رسومًا متجهة ثنائية الأبعاد.",
+      fontcraft: "قارن الخطوط ونظّمها.",
+      loopcraft: "رتّب الإيقاعات والأغاني.",
+      stencilcraft: "صمّم قوالب للقص.",
+      t3: "أدر وكلاء البرمجة والمشاريع.",
+      excalidraw: "ارسم على سبورة مشتركة.",
+      mermaid: "حوّل النص إلى مخططات تدفق وتسلسل.",
+      squoosh: "اضغط الصور وقارن الجودة.",
+      jsoncrack: "استكشف JSON كرسم تفاعلي.",
+      stackedit: "اكتب Markdown بمعاينة مباشرة.",
+      svgedit: "ارسم الأيقونات وحرّر SVG.",
+      jspaint: "ارسم بفرش البكسل التقليدية.",
+      graphviz: "اعرض رسوم DOT وصدّر المخططات.",
+    },
+  },
   siteContent: {
     recipeWhen: "متى",
     howOften: "معدل التكرار",
@@ -83,6 +183,7 @@ const arSA = {
   header: {
     docs: "الوثائق",
     templates: "التطبيقات",
+    download: "تنزيل",
     skills: "المهارات",
     searchAria: "ابحث في الوثائق",
     searchPlaceholder: "ابحث في الوثائق...",
@@ -619,11 +720,38 @@ const arSA = {
     },
   },
   templatesPage: {
+    launchApps: {
+      mail: {
+        name: "البريد",
+        description: "اقرأ رسائل البريد ونظّمها وردّ عليها.",
+      },
+      calendar: {
+        name: "التقويم",
+        description: "خطّط لأسبوعك وجدول اجتماعاتك.",
+      },
+      content: {
+        name: "المستندات",
+        description: "اكتب المستندات المشتركة ونظّمها.",
+      },
+      "team-chat": {
+        name: "محادثة الفريق",
+        description: "تواصل مع فريقك في القنوات وسلاسل المحادثات.",
+      },
+      design: {
+        name: "التصميم",
+        description: "حوّل فكرتك إلى نموذج أولي تفاعلي.",
+      },
+      clips: {
+        name: "المقاطع",
+        description: "سجّل شاشتك وشارك الشرح المصوّر.",
+      },
+    },
     title: "تطبيقات الوكيل الأصلية مفتوحة المصدر التي تمتلكها",
     eyebrow: "ابدأ من app جاهز ودع الوكيل يطوره.",
     body: "يمكنك تخصيص كل شيء.",
     firstPartyTitle: "من إنشاء Agent-Native",
-    viewLegacyApps: "عرض التطبيقات القديمة",
+    downloadDesktopApp: "تنزيل تطبيق سطح المكتب",
+    legacyApps: "التطبيقات القديمة",
     community: "تريد تطبيقا فارغا؟ ابدأ من الصفر مع دليل إطار العمل.",
     createYourOwn: "ابدأ من الصفر",
     communityTitle: "تطبيقات المجتمع",
@@ -2218,6 +2346,8 @@ const arSA = {
     openDesktop: "افتح Agent-Native",
     downloadInstaller: "تنزيل المثبّت",
     downloadStarted: "بدأ التنزيل",
+    installMac:
+      "افتح ملف ‎.dmg الذي نزّلته، واسحب Agent-Native إلى مجلد التطبيقات ثم افتحه من هناك.",
     downloadAgain: "ألم ينجح؟ حاول التنزيل مرة أخرى",
     loadError: "تعذر تحميل أحدث مثبّت لسطح المكتب.",
     mountError:
@@ -2231,28 +2361,12 @@ const arSA = {
     runFromSource: "أنشئ تطبيقك الخاص",
     runFromSourceBody:
       "أنشئ تطبيق Agent-Native من سطر الأوامر وشغّله محليًا على macOS أو Windows أو Linux.",
+    comingSoon: "قريبًا",
     platforms: {
       mac: {
         primary: "تنزيل لإصدار Apple Silicon",
-        alternative: "Mac بمعالج Intel",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
-      },
-      windows: {
-        primary: "تنزيل لإصدار Windows",
-        alternative: "ARM64",
-        gridPrimary: "مثبّت x64",
-        gridAlternative: "مثبّت Arm64",
-        note: "Windows 10 أو أحدث.",
-      },
-      linux: {
-        primary: "تنزيل أرشيف Linux",
-        appImage: "تنزيل AppImage",
-        deb: "تنزيل .deb",
-        gridPrimary: "x86_64",
-        gridAppImage: "عام",
-        gridDeb: "Debian / Ubuntu",
-        note: "يعمل الأرشيف بدون FUSE. قد يتطلب AppImage إصدار FUSE 2 في بعض التوزيعات.",
       },
     },
   },
@@ -2643,6 +2757,7 @@ const arSA = {
     databaseProviders: "موفرو قواعد البيانات",
     databaseNeon: "Neon Postgres",
     databaseSupabase: "Supabase Postgres",
+    databasePrismaPostgres: "Prisma Postgres",
     databaseAwsRds: "Amazon RDS for PostgreSQL",
     databaseCloudSql: "Cloud SQL for PostgreSQL",
     databaseAzurePostgres: "Azure Database for PostgreSQL",

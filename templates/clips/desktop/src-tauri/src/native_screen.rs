@@ -5,7 +5,7 @@ use std::fs::File;
 use std::io::{ErrorKind, Read, Seek, SeekFrom};
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
-use std::sync::{Arc, Condvar, Mutex, OnceLock, PoisonError};
+use std::sync::{Arc, Condvar, Mutex, MutexGuard, OnceLock, PoisonError};
 use std::time::{Duration, Instant};
 use tauri::{AppHandle, Emitter, Manager, State};
 
@@ -137,7 +137,6 @@ mod fragment_fence_backend_tests {
             .is_err());
     }
 }
-const NATIVE_CAPTURE_MAX_LONG_EDGE: u32 = 1280;
 const NATIVE_CAPTURE_FPS: u32 = 24;
 const NATIVE_MOTION_CAPTURE_FPS: u32 = 60;
 
@@ -481,8 +480,9 @@ mod screen_track;
 mod track_upload;
 mod upload_sizing;
 use upload_sizing::{
-    avconvert_presets, encode_is_worth_uploading, kept_original_expired, transcode_dimensions,
-    transcode_scale_filter, transcode_video_rate_kbps, TRANSCODE_AUDIO_BITRATE_KBPS, TRANSCODE_CRF,
+    avconvert_presets, encode_is_worth_uploading, kept_original_expired, max_long_edge,
+    transcode_dimensions, transcode_h264_level, transcode_scale_filter, transcode_video_rate_kbps,
+    TRANSCODE_AUDIO_BITRATE_KBPS, TRANSCODE_CRF,
 };
 const AVCONVERT_PATH: &str = "/usr/bin/avconvert";
 const AVCONVERT_TIMEOUT: Duration = Duration::from_secs(5 * 60);
@@ -895,6 +895,7 @@ struct NativeFullscreenSession {
     lost_segment_count: u32,
     paused_at: Option<Instant>,
     pause_failure: Option<String>,
+    finalizing: Option<Arc<SegmentFinalize>>,
     restart: RestartInfo,
     pending_recording_output: bool,
     custom_pipeline: bool,
@@ -906,6 +907,45 @@ struct NativeFullscreenSession {
     #[cfg(target_os = "macos")]
     rich_recording: Option<RichRecording>,
     disk_monitor_stop: Option<Arc<AtomicBool>>,
+}
+
+struct SegmentFinalize {
+    stopped_at: Instant,
+    stops_child: bool,
+    outcome: Mutex<Option<Result<(), String>>>,
+    done: Condvar,
+}
+
+impl SegmentFinalize {
+    fn new(stops_child: bool) -> Self {
+        Self {
+            stopped_at: Instant::now(),
+            stops_child,
+            outcome: Mutex::new(None),
+            done: Condvar::new(),
+        }
+    }
+
+    fn finish(&self, outcome: Result<(), String>) {
+        self.outcome
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .get_or_insert(outcome);
+        self.done.notify_all();
+    }
+
+    fn wait(&self) -> Result<(), String> {
+        let mut outcome = self.outcome.lock().unwrap_or_else(PoisonError::into_inner);
+        loop {
+            if let Some(outcome) = outcome.as_ref() {
+                return outcome.clone();
+            }
+            outcome = self
+                .done
+                .wait(outcome)
+                .unwrap_or_else(PoisonError::into_inner);
+        }
+    }
 }
 
 #[derive(Clone)]
@@ -926,6 +966,7 @@ struct RestartInfo {
     target_window_id: Option<u32>,
     target_window_dimensions: Option<(u32, u32)>,
     capture_region: Option<NativeCaptureRegion>,
+    own_storage: bool,
     frame_rate: u32,
 }
 
@@ -1343,6 +1384,9 @@ pub(crate) fn start_segmented_custom_screencapturekit_backend_at(
         target_window_id,
         target_window_dimensions,
         capture_region,
+        // Rewind's byte budget is sized for the smaller picture, whatever
+        // storage uploads go to.
+        upload_sizing::HOSTED_MAX_LONG_EDGE,
         defer_recording_output,
         true,
         false,
@@ -1812,6 +1856,8 @@ struct SavedNativeRecording {
     audio_cleanup_applied: bool,
     #[serde(default)]
     corrupt: bool,
+    #[serde(default)]
+    own_storage: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -1836,6 +1882,8 @@ struct NativeRecordingIntent {
     #[serde(default)]
     audio_cleanup_applied: bool,
     saved_at: String,
+    #[serde(default)]
+    own_storage: bool,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -2520,6 +2568,7 @@ pub(crate) struct FinalizedNativeArtifact {
     pub capture_frame_rate: u32,
     pub started_at_ms: Option<i64>,
     pub start_uncertainty_ms: Option<u64>,
+    pub own_storage: bool,
 }
 
 impl FinalizedNativeArtifact {
@@ -2538,6 +2587,7 @@ impl FinalizedNativeArtifact {
             capture_frame_rate: session.restart.frame_rate,
             started_at_ms: Some(session.started_at_ms),
             start_uncertainty_ms: Some(session.start_uncertainty_ms),
+            own_storage: session.restart.own_storage,
         }
     }
 
@@ -2563,6 +2613,7 @@ impl FinalizedNativeArtifact {
             capture_frame_rate: NATIVE_CAPTURE_FPS,
             started_at_ms: None,
             start_uncertainty_ms: None,
+            own_storage: false,
         }
     }
 }
@@ -3431,6 +3482,7 @@ fn start_native_session_locked(
     mic_device_id: Option<String>,
     mic_device_label: Option<String>,
     capture_region: Option<NativeCaptureRegion>,
+    own_storage: bool,
     frame_rate: u32,
     defer_recording_output: bool,
     expected_generation: Option<u64>,
@@ -3476,6 +3528,7 @@ fn start_native_session_locked(
         target_window_id,
         target_window_dimensions,
         capture_region,
+        own_storage,
         defer_recording_output,
         frame_rate,
         required_display_id,
@@ -3524,6 +3577,7 @@ fn start_native_session_locked(
                     include_audio,
                     capture_system_audio,
                     capture_region,
+                    own_storage,
                 )
                 .map_err(|fallback_err| {
                     format!(
@@ -3613,6 +3667,7 @@ fn persist_active_recording_intent(
         Some(session.start_uncertainty_ms),
         session.custom_pipeline,
         session.audio_cleanup_applied,
+        session.restart.own_storage,
     ) {
         eprintln!("[clips-tray] native recording recovery intent unavailable: {error}");
     }
@@ -3629,6 +3684,7 @@ pub async fn native_fullscreen_recording_warm(
     mic_device_label: Option<String>,
     capture_region: Option<NativeCaptureRegion>,
     capture_frame_rate: Option<u32>,
+    own_storage: bool,
 ) -> Result<(), String> {
     let capture_frame_rate = validated_capture_frame_rate(capture_frame_rate)?;
     #[cfg(not(target_os = "macos"))]
@@ -3643,6 +3699,7 @@ pub async fn native_fullscreen_recording_warm(
             mic_device_label,
             capture_region,
             capture_frame_rate,
+            own_storage,
         );
         Ok(())
     }
@@ -3672,6 +3729,7 @@ pub async fn native_fullscreen_recording_warm(
                 mic_device_id,
                 mic_device_label,
                 capture_region,
+                own_storage,
                 capture_frame_rate,
                 true,
                 Some(generation_before_warm),
@@ -3714,6 +3772,7 @@ pub async fn native_fullscreen_recording_begin(
     max_duration_ms: Option<u64>,
     upload_mode: Option<String>,
     display_id: Option<u32>,
+    own_storage: bool,
 ) -> Result<NativeFullscreenStartInfo, String> {
     let capture_frame_rate = validated_capture_frame_rate(capture_frame_rate)?;
     if max_duration_ms.is_some_and(|value| !(1_000..=120_000).contains(&value)) {
@@ -3739,6 +3798,7 @@ pub async fn native_fullscreen_recording_begin(
             max_duration_ms,
             upload_mode,
             display_id,
+            own_storage,
         );
         return Err("Native full-screen recording is currently macOS-only.".into());
     }
@@ -3833,6 +3893,7 @@ pub async fn native_fullscreen_recording_begin(
                 mic_device_id,
                 mic_device_label,
                 capture_region,
+                own_storage,
                 capture_frame_rate,
                 false,
                 Some(generation),
@@ -4942,7 +5003,7 @@ async fn stop_and_save_take(
 }
 
 pub(crate) fn kill_active_screencapture_child(state: &NativeFullscreenRecordingState) {
-    let Ok(mut guard) = state.inner.lock() else {
+    let Ok(mut guard) = lock_settled_session(state) else {
         return;
     };
     if let Some(session) = guard.as_mut() {
@@ -4998,10 +5059,14 @@ pub(crate) fn remove_leftover_rich_tracks(app: &AppHandle) {
 }
 
 fn terminate_screencapture_child_before_detach(session: &mut NativeFullscreenSession) {
-    if !matches!(
-        session.backend.as_ref(),
-        Some(NativeFullscreenBackend::Screencapture { .. })
-    ) {
+    let stops_child = match session.finalizing.as_ref() {
+        Some(pending) => pending.stops_child,
+        None => matches!(
+            session.backend.as_ref(),
+            Some(NativeFullscreenBackend::Screencapture { .. })
+        ),
+    };
+    if !stops_child {
         return;
     }
     if let Err(err) = finalize_active_backend(session, false) {
@@ -5153,7 +5218,7 @@ pub async fn native_fullscreen_recording_pause(
     app: AppHandle,
     state: State<'_, NativeFullscreenRecordingState>,
 ) -> Result<(), String> {
-    let mut guard = state.inner.lock().map_err(|e| e.to_string())?;
+    let mut guard = lock_settled_session(&state)?;
     let session = guard
         .as_mut()
         .ok_or_else(|| "No native full-screen recording is active.".to_string())?;
@@ -5216,7 +5281,13 @@ pub async fn native_fullscreen_recording_pause(
             "Unable to pause recording safely: the capture backend is unavailable; the local recording was retained for recovery.",
         ));
     }
-    let stop_outcome = finalize_active_backend(session, true);
+    let pause_started = Instant::now();
+    let Some((mut guard, stop_outcome)) = finalize_segment_unlocked(&state, guard) else {
+        return Err("No native full-screen recording is active.".to_string());
+    };
+    let session = guard
+        .as_mut()
+        .ok_or_else(|| "No native full-screen recording is active.".to_string())?;
     #[cfg(target_os = "macos")]
     {
         restore_camera_bubble_after_restart_failure(&app, &state, &session.restart);
@@ -5256,7 +5327,7 @@ pub async fn native_fullscreen_recording_pause(
             "Unable to pause recording safely: no usable local segment was finalized; the recording was retained for recovery.",
         ));
     }
-    session.paused_at = Some(Instant::now());
+    session.paused_at = Some(pause_started);
     let current_segment_bytes = session
         .segments
         .last()
@@ -5276,7 +5347,7 @@ pub async fn native_fullscreen_recording_resume(
     app: AppHandle,
     state: State<'_, NativeFullscreenRecordingState>,
 ) -> Result<(), String> {
-    let mut guard = state.inner.lock().map_err(|e| e.to_string())?;
+    let mut guard = lock_settled_session(&state)?;
     let session = guard
         .as_mut()
         .ok_or_else(|| "No native full-screen recording is active.".to_string())?;
@@ -5408,6 +5479,7 @@ pub async fn native_fullscreen_recording_resume(
         restart.target_window_id,
         restart.target_window_dimensions,
         restart.capture_region,
+        max_long_edge(restart.own_storage),
         restart.frame_rate,
         restart.require_target_display,
     );
@@ -5451,8 +5523,8 @@ pub async fn native_fullscreen_recording_rotate_segment(
 
     #[cfg(target_os = "macos")]
     {
-        let mut guard = state.inner.lock().map_err(|e| e.to_string())?;
-        let Some(session) = guard.as_mut() else {
+        let guard = state.inner.lock().map_err(|e| e.to_string())?;
+        let Some(session) = guard.as_ref() else {
             return Ok(());
         };
         if session.pending_recording_output || session.paused_at.is_some() {
@@ -5465,16 +5537,19 @@ pub async fn native_fullscreen_recording_rotate_segment(
             return Ok(());
         }
 
-        rotate_screencapturekit_segment(&app, &state, session)
+        rotate_screencapturekit_segment(&app, &state, guard)
     }
 }
 
 #[cfg(target_os = "macos")]
-fn rotate_screencapturekit_segment(
+fn rotate_screencapturekit_segment<'a>(
     app: &AppHandle,
-    state: &NativeFullscreenRecordingState,
-    session: &mut NativeFullscreenSession,
+    state: &'a NativeFullscreenRecordingState,
+    guard: MutexGuard<'a, Option<NativeFullscreenSession>>,
 ) -> Result<(), String> {
+    let Some(session) = guard.as_ref() else {
+        return Ok(());
+    };
     let restart = session.restart.clone();
     let next_counter = restart.segment_counter.saturating_add(1);
     let extension = native_extension_for_mime_type(session.mime_type);
@@ -5496,7 +5571,12 @@ fn rotate_screencapturekit_segment(
         segment_path.display()
     );
     let rotation_started = Instant::now();
-    let stop_outcome = finalize_active_backend(session, true);
+    let Some((mut guard, stop_outcome)) = finalize_segment_unlocked(state, guard) else {
+        return Ok(());
+    };
+    let Some(session) = guard.as_mut() else {
+        return Ok(());
+    };
     if let Err(err) = &stop_outcome {
         eprintln!("[clips-tray] segment rotation finalize reported an error: {err}");
     }
@@ -5529,6 +5609,7 @@ fn rotate_screencapturekit_segment(
             restart.target_window_id,
             restart.target_window_dimensions,
             restart.capture_region,
+            max_long_edge(restart.own_storage),
             false,
             None,
             restart.frame_rate,
@@ -5595,7 +5676,16 @@ fn take_and_finalize_active_session(
     if let Some(rich) = session.rich_recording.as_mut() {
         rich.stop_capture();
     }
-    let ended_at = session.backend.as_ref().and_then(stream_ended_at);
+    let ended_at = session
+        .backend
+        .as_ref()
+        .and_then(stream_ended_at)
+        .or_else(|| {
+            session
+                .finalizing
+                .as_ref()
+                .map(|pending| pending.stopped_at)
+        });
     let stop_outcome = finalize_active_backend(&mut session, true);
     recover_from_unusable_current_segment(&mut session, "final stop", false);
     println!(
@@ -5658,10 +5748,323 @@ fn finalize_active_backend(
     session: &mut NativeFullscreenSession,
     wait_for_finalize: bool,
 ) -> Result<(), String> {
+    if let Some(pending) = session.finalizing.take() {
+        return pending.wait();
+    }
     let Some(mut backend) = session.backend.take() else {
         return Ok(());
     };
     stop_native_recording(&mut backend, wait_for_finalize)
+}
+
+fn finalize_segment_unlocked<'a>(
+    state: &'a NativeFullscreenRecordingState,
+    mut guard: MutexGuard<'a, Option<NativeFullscreenSession>>,
+) -> Option<(
+    MutexGuard<'a, Option<NativeFullscreenSession>>,
+    Result<(), String>,
+)> {
+    let session = guard.as_mut()?;
+    let Some(mut backend) = session.backend.take() else {
+        return Some((guard, Ok(())));
+    };
+    let pending = Arc::new(SegmentFinalize::new(matches!(
+        backend,
+        NativeFullscreenBackend::Screencapture { .. }
+    )));
+    session.finalizing = Some(Arc::clone(&pending));
+    drop(guard);
+    let outcome = stop_native_recording(&mut backend, true);
+    drop(backend);
+    let mut guard = state.inner.lock().unwrap_or_else(PoisonError::into_inner);
+    pending.finish(outcome.clone());
+    let session = guard.as_mut().filter(|session| {
+        session
+            .finalizing
+            .as_ref()
+            .is_some_and(|current| Arc::ptr_eq(current, &pending))
+    })?;
+    session.finalizing = None;
+    Some((guard, outcome))
+}
+
+fn lock_settled_session(
+    state: &NativeFullscreenRecordingState,
+) -> Result<MutexGuard<'_, Option<NativeFullscreenSession>>, String> {
+    let mut waited_on_take: Option<(String, Instant)> = None;
+    loop {
+        let guard = state.inner.lock().map_err(|e| e.to_string())?;
+        if let Some((safe_id, started_at)) = &waited_on_take {
+            if !guard.as_ref().is_some_and(|session| {
+                session.restart.safe_id == *safe_id && session.started_at == *started_at
+            }) {
+                return Err("No native full-screen recording is active.".to_string());
+            }
+        }
+        let in_flight = guard.as_ref().and_then(|session| {
+            session
+                .finalizing
+                .clone()
+                .map(|pending| (pending, session.restart.safe_id.clone(), session.started_at))
+        });
+        let Some((pending, safe_id, started_at)) = in_flight else {
+            return Ok(guard);
+        };
+        waited_on_take = Some((safe_id, started_at));
+        drop(guard);
+        let _ = pending.wait();
+    }
+}
+
+#[cfg(test)]
+mod segment_finalize_tests {
+    use super::detached_discard_tests::hardware_free_session;
+    use super::*;
+
+    #[test]
+    fn a_finalize_slower_than_the_first_wait_is_still_saved() {
+        let mut waited = Duration::ZERO;
+        let outcome = wait_for_slow_finalize(|timeout| {
+            waited += timeout;
+            (waited >= Duration::from_secs(45)).then_some("saved")
+        });
+
+        assert_eq!(outcome, Some("saved"));
+    }
+
+    #[test]
+    fn a_finalize_that_never_lands_is_given_up_after_two_minutes() {
+        let mut waited = Duration::ZERO;
+        let outcome = wait_for_slow_finalize(|timeout| {
+            waited += timeout;
+            None::<()>
+        });
+
+        assert_eq!(outcome, None);
+        assert_eq!(waited, Duration::from_secs(120));
+    }
+
+    #[cfg(unix)]
+    fn session_saving_until_released(
+        name: &str,
+        exit_code: u8,
+    ) -> (
+        NativeFullscreenRecordingState,
+        std::process::ChildStdin,
+        PathBuf,
+    ) {
+        use std::io::{BufRead, BufReader};
+
+        let output_path =
+            std::env::temp_dir().join(format!("clips-{name}-{}.mov", std::process::id()));
+        std::fs::write(&output_path, b"segment").unwrap();
+        let mut child = Command::new("sh")
+            .args([
+                "-c",
+                &format!("trap '' INT; echo ready; read _; exit {exit_code}"),
+            ])
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::null())
+            .spawn()
+            .unwrap();
+        let save_gate = child.stdin.take().unwrap();
+        let mut ready = String::new();
+        BufReader::new(child.stdout.take().unwrap())
+            .read_line(&mut ready)
+            .unwrap();
+        assert_eq!(ready, "ready\n");
+        let mut session = hardware_free_session(output_path.clone(), vec![output_path.clone()]);
+        session.backend = Some(NativeFullscreenBackend::Screencapture {
+            child,
+            output_path: output_path.clone(),
+        });
+        let state = NativeFullscreenRecordingState::default();
+        *state.inner.lock().unwrap() = Some(session);
+        (state, save_gate, output_path)
+    }
+
+    #[cfg(unix)]
+    fn lock_when<'a>(
+        state: &'a NativeFullscreenRecordingState,
+        save_gate: &mut std::process::ChildStdin,
+        failure: &str,
+        ready: impl Fn(&NativeFullscreenSession) -> bool,
+    ) -> MutexGuard<'a, Option<NativeFullscreenSession>> {
+        use std::io::Write;
+
+        let deadline = Instant::now() + Duration::from_secs(10);
+        loop {
+            if let Ok(guard) = state.inner.try_lock() {
+                if guard.as_ref().is_some_and(&ready) {
+                    return guard;
+                }
+            }
+            if Instant::now() >= deadline {
+                let _ = save_gate.write_all(b"\n");
+                panic!("{failure}");
+            }
+            std::thread::yield_now();
+        }
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn a_slow_save_leaves_the_recording_lock_free_and_resume_waits_for_it() {
+        let (state, mut save_gate, output_path) = session_saving_until_released("slow-save", 0);
+
+        std::thread::scope(|scope| {
+            let save = scope.spawn(|| {
+                finalize_segment_unlocked(&state, state.inner.lock().unwrap()).map(
+                    |(guard, outcome)| {
+                        let settled = guard
+                            .as_ref()
+                            .is_some_and(|session| session.finalizing.is_none());
+                        (settled, outcome)
+                    },
+                )
+            });
+            let guard = lock_when(
+                &state,
+                &mut save_gate,
+                "the recording lock stayed held while the segment saved",
+                |session| session.finalizing.is_some(),
+            );
+            assert!(guard
+                .as_ref()
+                .is_some_and(|session| session.backend.is_none()));
+            drop(guard);
+            let resume = scope.spawn(|| {
+                lock_settled_session(&state)
+                    .unwrap()
+                    .as_ref()
+                    .is_some_and(|session| session.finalizing.is_none())
+            });
+            drop(lock_when(
+                &state,
+                &mut save_gate,
+                "resume went ahead without waiting for the save",
+                |session| {
+                    session
+                        .finalizing
+                        .as_ref()
+                        .is_some_and(|pending| Arc::strong_count(pending) == 3)
+                },
+            ));
+            drop(save_gate);
+
+            assert!(resume.join().unwrap());
+            assert_eq!(save.join().unwrap(), Some((true, Ok(()))));
+        });
+        let _ = std::fs::remove_file(&output_path);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn a_pause_waiting_on_a_save_does_not_land_on_the_next_take() {
+        let (state, mut save_gate, output_path) = session_saving_until_released("next-take", 0);
+
+        std::thread::scope(|scope| {
+            let save = scope
+                .spawn(|| finalize_segment_unlocked(&state, state.inner.lock().unwrap()).is_some());
+            drop(lock_when(
+                &state,
+                &mut save_gate,
+                "the recording lock stayed held while the segment saved",
+                |session| session.finalizing.is_some(),
+            ));
+            let pause = scope.spawn(|| lock_settled_session(&state).map(|guard| guard.is_some()));
+            let mut guard = lock_when(
+                &state,
+                &mut save_gate,
+                "pause went ahead without waiting for the save",
+                |session| {
+                    session
+                        .finalizing
+                        .as_ref()
+                        .is_some_and(|pending| Arc::strong_count(pending) == 3)
+                },
+            );
+            let cancelled = guard.take();
+            *guard = Some(hardware_free_session(
+                PathBuf::from("next-take.mp4"),
+                Vec::new(),
+            ));
+            drop(guard);
+            drop(save_gate);
+
+            assert_eq!(
+                pause.join().unwrap(),
+                Err("No native full-screen recording is active.".to_string())
+            );
+            assert!(!save.join().unwrap());
+            drop(cancelled);
+        });
+        let _ = std::fs::remove_file(&output_path);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn stop_takes_over_a_save_in_flight_and_reports_its_outcome() {
+        let (state, mut save_gate, output_path) = session_saving_until_released("stop-takeover", 3);
+
+        std::thread::scope(|scope| {
+            let save = scope
+                .spawn(|| finalize_segment_unlocked(&state, state.inner.lock().unwrap()).is_some());
+            let mut taken = lock_when(
+                &state,
+                &mut save_gate,
+                "the recording lock stayed held while the segment saved",
+                |session| session.finalizing.is_some(),
+            )
+            .take()
+            .unwrap();
+            let stop = scope.spawn(move || {
+                let outcome = finalize_active_backend(&mut taken, true);
+                (outcome, taken.finalizing.is_none())
+            });
+            drop(save_gate);
+
+            let (outcome, settled) = stop.join().unwrap();
+            assert!(outcome.is_err_and(|error| error.contains("exited unsuccessfully")));
+            assert!(settled);
+            assert!(!save.join().unwrap());
+            assert!(state.inner.lock().unwrap().is_none());
+        });
+        let _ = std::fs::remove_file(&output_path);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn cancel_waits_for_a_screencapture_child_still_saving_before_it_detaches() {
+        let (state, mut save_gate, output_path) = session_saving_until_released("cancel-child", 0);
+
+        std::thread::scope(|scope| {
+            let save = scope
+                .spawn(|| finalize_segment_unlocked(&state, state.inner.lock().unwrap()).is_some());
+            let mut taken = lock_when(
+                &state,
+                &mut save_gate,
+                "the recording lock stayed held while the segment saved",
+                |session| session.finalizing.is_some(),
+            )
+            .take()
+            .unwrap();
+            let pending = Arc::clone(taken.finalizing.as_ref().unwrap());
+            let cancel = scope.spawn(move || {
+                terminate_screencapture_child_before_detach(&mut taken);
+                (
+                    taken.finalizing.is_none(),
+                    pending.outcome.lock().unwrap().is_some(),
+                )
+            });
+            drop(save_gate);
+
+            assert_eq!(cancel.join().unwrap(), (true, true));
+            assert!(!save.join().unwrap());
+        });
+        let _ = std::fs::remove_file(&output_path);
+    }
 }
 
 /// The capture pipeline has just soft-paused. Its tracks pause with it before
@@ -5815,6 +6218,7 @@ mod detached_discard_tests {
             lost_segment_count: 0,
             paused_at: None,
             pause_failure: None,
+            finalizing: None,
             restart: RestartInfo {
                 safe_id: "test".to_string(),
                 live_upload_enabled: false,
@@ -5831,6 +6235,7 @@ mod detached_discard_tests {
                 target_window_id: None,
                 target_window_dimensions: None,
                 capture_region: None,
+                own_storage: false,
                 frame_rate: 24,
             },
             pending_recording_output: false,
@@ -6153,6 +6558,7 @@ fn start_segment_backend(
     target_window_id: Option<u32>,
     target_window_dimensions: Option<(u32, u32)>,
     capture_region: Option<NativeCaptureRegion>,
+    max_long_edge: u32,
     frame_rate: u32,
     require_target_display: bool,
 ) -> Result<(NativeFullscreenBackend, Option<u32>, Option<u32>), String> {
@@ -6175,6 +6581,7 @@ fn start_segment_backend(
                     target_window_id,
                     target_window_dimensions,
                     capture_region,
+                    max_long_edge,
                     false,
                     false,
                     true,
@@ -6198,6 +6605,7 @@ fn start_segment_backend(
                     target_window_id,
                     target_window_dimensions,
                     capture_region,
+                    max_long_edge,
                     false,
                     None,
                     frame_rate,
@@ -6278,6 +6686,7 @@ fn start_segment_backend(
             target_window_id,
             target_window_dimensions,
             capture_region,
+            max_long_edge,
             require_target_display,
         );
         Err("Native full-screen recording is currently macOS-only.".into())
@@ -6384,6 +6793,7 @@ pub(crate) fn start_screencapturekit_backend_at(
     target_window_id: Option<u32>,
     target_window_dimensions: Option<(u32, u32)>,
     capture_region: Option<NativeCaptureRegion>,
+    max_long_edge: u32,
     defer_recording_output: bool,
     prefetched_content: Option<SCShareableContent>,
     frame_rate: u32,
@@ -6435,7 +6845,12 @@ pub(crate) fn start_screencapturekit_backend_at(
         .as_ref()
         .map(|(_, width, height)| (*width, *height))
         .unwrap_or((source_width, source_height));
-    let (width, height) = native_capture_dimensions(capture_width, capture_height);
+    let (width, height) = capture_dimensions(
+        capture_width,
+        capture_height,
+        capture_pixels_per_point(display),
+        max_long_edge,
+    );
     let (filter, window_source_rect) = if let Some(window) = window.as_ref() {
         selected_window_capture_filter(&content, window, include_camera_overlay)?
     } else {
@@ -6920,6 +7335,7 @@ fn orphan_recording_intent(
                 custom_pipeline: is_rewind,
                 audio_cleanup_applied: false,
                 saved_at: now_iso(),
+                own_storage: false,
             }
         }
     };
@@ -7026,6 +7442,7 @@ fn recover_orphaned_recording(
         custom_pipeline: intent.custom_pipeline,
         audio_cleanup_applied: intent.audio_cleanup_applied,
         corrupt: false,
+        own_storage: intent.own_storage,
     };
     write_saved_recording_metadata(app, &saved)?;
     Ok(true)
@@ -7169,6 +7586,7 @@ mod orphan_recovery_tests {
             None,
             None,
             true,
+            false,
             false,
         )
         .unwrap();
@@ -7605,6 +8023,7 @@ pub(crate) fn persist_recording_intent(
     start_uncertainty_ms: Option<u64>,
     custom_pipeline: bool,
     audio_cleanup_applied: bool,
+    own_storage: bool,
 ) -> Result<(), String> {
     if recording_id.trim().is_empty() || server_url.trim().is_empty() {
         return Err("recording recovery intent requires a recording ID and server URL".into());
@@ -7630,6 +8049,7 @@ pub(crate) fn persist_recording_intent(
         custom_pipeline,
         audio_cleanup_applied,
         saved_at: now_iso(),
+        own_storage,
     };
     let data = serde_json::to_vec_pretty(&intent)
         .map_err(|error| format!("recording recovery intent encode failed: {error}"))?;
@@ -8138,6 +8558,7 @@ fn saved_recording_from_path(
         custom_pipeline: session.custom_pipeline,
         audio_cleanup_applied: session.audio_cleanup_applied,
         corrupt: false,
+        own_storage: session.restart.own_storage,
     })
 }
 
@@ -8358,6 +8779,7 @@ pub(crate) fn persist_shared_clip_recording(
         custom_pipeline: true,
         audio_cleanup_applied,
         corrupt: false,
+        own_storage: false,
     };
     write_saved_recording_metadata(app, &saved)?;
     let _ = app.emit("clips:pending-uploads-changed", ());
@@ -8526,6 +8948,7 @@ fn start_screencapturekit_recording(
     target_window_id: Option<u32>,
     target_window_dimensions: Option<(u32, u32)>,
     capture_region: Option<NativeCaptureRegion>,
+    own_storage: bool,
     defer_recording_output: bool,
     frame_rate: u32,
     required_display_id: Option<u32>,
@@ -8568,6 +8991,7 @@ fn start_screencapturekit_recording(
         Some(display_id) => Some(require_capture_display(prefetched_content, display_id)?),
         None => prefetched_content,
     };
+    let max_long_edge = max_long_edge(own_storage);
     let (backend, width, height) = if use_custom_sck_pipeline {
         start_custom_screencapturekit_backend_at(
             app,
@@ -8583,6 +9007,7 @@ fn start_screencapturekit_recording(
             target_window_id,
             target_window_dimensions,
             capture_region,
+            max_long_edge,
             defer_recording_output,
             false,
             true,
@@ -8606,6 +9031,7 @@ fn start_screencapturekit_recording(
             target_window_id,
             target_window_dimensions,
             capture_region,
+            max_long_edge,
             defer_recording_output,
             prefetched_content,
             frame_rate,
@@ -8635,6 +9061,7 @@ fn start_screencapturekit_recording(
             target_window_id,
             target_window_dimensions,
             capture_region,
+            own_storage,
             frame_rate,
         },
     );
@@ -8653,6 +9080,7 @@ fn start_screencapture_recording(
     include_audio: bool,
     capture_system_audio: bool,
     capture_region: Option<NativeCaptureRegion>,
+    own_storage: bool,
 ) -> Result<NativeFullscreenSession, String> {
     let target_display_id = tray_display_id(app);
     let path = pending_recording_path(app, safe_id, "mov")?;
@@ -8705,6 +9133,7 @@ fn start_screencapture_recording(
             target_window_id: None,
             target_window_dimensions: None,
             capture_region,
+            own_storage,
             frame_rate: NATIVE_CAPTURE_FPS,
         },
     );
@@ -8746,6 +9175,7 @@ fn new_fullscreen_session(
         lost_segment_count: 0,
         paused_at: None,
         pause_failure: None,
+        finalizing: None,
         restart,
         pending_recording_output: false,
         custom_pipeline,
@@ -8771,23 +9201,176 @@ pub(crate) fn primary_monitor_size(app: &AppHandle) -> (Option<u32>, Option<u32>
     )
 }
 
+/// How many pixels a display draws per point: 2 on a Retina display. Both
+/// sides come from the display's mode, so a rotated display reads the same.
+/// Falls back to 1, the size in points, when the mode can't be read.
 #[cfg(target_os = "macos")]
-fn even_dimension(value: u32) -> u32 {
-    ((value.max(2)) / 2) * 2
+fn display_pixels_per_point(display_id: u32) -> f64 {
+    let Some(mode) = CGDisplay::new(display_id).display_mode() else {
+        eprintln!(
+            "[clips-tray] display {display_id} has no readable mode; capturing at point size"
+        );
+        return 1.0;
+    };
+    let (width_px, width_pt) = (mode.pixel_width() as f64, mode.width() as f64);
+    if width_px > 0.0 && width_pt > 0.0 {
+        (width_px / width_pt).max(1.0)
+    } else {
+        eprintln!(
+            "[clips-tray] display {display_id} reports an empty mode; capturing at point size"
+        );
+        1.0
+    }
 }
 
+/// Pixels per point for what is being captured. A display's size is in
+/// points; a window's already arrives in pixels from the picker
+/// (`SCPickerResult::pixel_size`), so it is not scaled again.
 #[cfg(target_os = "macos")]
-fn native_capture_dimensions(width: u32, height: u32) -> (u32, u32) {
-    let long_side = width.max(height).max(1);
-    let scale = if long_side > NATIVE_CAPTURE_MAX_LONG_EDGE {
-        NATIVE_CAPTURE_MAX_LONG_EDGE as f64 / long_side as f64
+fn capture_pixels_per_point(display: Option<&SCDisplay>) -> f64 {
+    display.map_or(1.0, |display| display_pixels_per_point(display.display_id()))
+}
+
+/// The capture's output size: the source, given in points, at the pixels the
+/// display draws it with, scaled down until its long edge fits `max_long_edge`
+/// and never scaled up past those pixels, with even sides for H.264.
+#[cfg(any(target_os = "macos", test))]
+fn capture_dimensions(
+    width_pt: u32,
+    height_pt: u32,
+    pixels_per_point: f64,
+    max_long_edge: u32,
+) -> (u32, u32) {
+    let pixels_per_point = if pixels_per_point.is_finite() {
+        pixels_per_point.max(1.0)
     } else {
         1.0
     };
-    (
-        even_dimension((width as f64 * scale).floor() as u32),
-        even_dimension((height as f64 * scale).floor() as u32),
-    )
+    let width = (f64::from(width_pt.max(1)) * pixels_per_point).round() as u32;
+    let height = (f64::from(height_pt.max(1)) * pixels_per_point).round() as u32;
+    upload_sizing::fit_long_edge(width, height, max_long_edge)
+}
+
+#[cfg(test)]
+mod capture_dimensions_tests {
+    use super::capture_dimensions;
+
+    #[test]
+    fn a_retina_display_is_captured_at_its_pixels_up_to_the_cap() {
+        assert_eq!(capture_dimensions(2560, 1440, 2.0, 1920), (1920, 1080));
+        assert_eq!(capture_dimensions(2560, 1440, 2.0, 1280), (1280, 720));
+        assert_eq!(capture_dimensions(1147, 745, 2.0, 1920), (1920, 1246));
+        assert_eq!(capture_dimensions(1147, 745, 2.0, 1280), (1280, 830));
+    }
+
+    #[test]
+    fn a_small_window_keeps_its_own_pixels() {
+        assert_eq!(capture_dimensions(600, 400, 2.0, 1920), (1200, 800));
+        assert_eq!(capture_dimensions(600, 400, 1.0, 1920), (600, 400));
+        assert_eq!(capture_dimensions(1080, 1920, 1.0, 1920), (1080, 1920));
+    }
+
+    #[test]
+    fn an_unreadable_scale_falls_back_to_points() {
+        assert_eq!(capture_dimensions(1470, 956, 0.0, 1920), (1470, 956));
+        assert_eq!(capture_dimensions(1470, 956, f64::NAN, 1280), (1280, 832));
+    }
+}
+
+#[cfg(test)]
+mod take_storage_tests {
+    use super::detached_discard_tests::hardware_free_session;
+    use super::*;
+
+    #[test]
+    fn each_take_is_sized_for_its_own_storage_on_upload_retry_and_recovery() {
+        let root = std::env::temp_dir().join(format!(
+            "clips-take-storage-test-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        std::fs::create_dir_all(&root).unwrap();
+        for (own_storage, long_edge) in [(true, 1920), (false, 1280)] {
+            let path = root.join(format!("take-{own_storage}.mp4"));
+            std::fs::write(&path, b"take").unwrap();
+            let mut session = hardware_free_session(path.clone(), Vec::new());
+            session.restart.own_storage = own_storage;
+
+            let artifact = FinalizedNativeArtifact::from_session(&session, 1_000);
+            assert_eq!(max_long_edge(artifact.own_storage), long_edge);
+
+            let saved = saved_recording_from_path(
+                &session,
+                &path,
+                Vec::new(),
+                "https://clips.example.test",
+                "recording-1",
+                1_000,
+                false,
+                false,
+            )
+            .unwrap();
+            let saved: SavedNativeRecording =
+                serde_json::from_slice(&serde_json::to_vec(&saved).unwrap()).unwrap();
+            assert_eq!(max_long_edge(saved.own_storage), long_edge);
+
+            persist_recording_intent(
+                &path,
+                "recording-1",
+                "https://clips.example.test",
+                MP4_RECORDING_MIME_TYPE,
+                Some(long_edge),
+                Some(1080),
+                false,
+                false,
+                false,
+                false,
+                NATIVE_CAPTURE_FPS,
+                None,
+                None,
+                true,
+                false,
+                own_storage,
+            )
+            .unwrap();
+            let intent = read_recording_intent(&path).unwrap().unwrap();
+            assert_eq!(max_long_edge(intent.own_storage), long_edge);
+            remove_recording_intent(&path);
+        }
+        let _ = std::fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn a_take_saved_before_storage_was_recorded_keeps_the_hosted_size() {
+        let saved: SavedNativeRecording = serde_json::from_value(serde_json::json!({
+            "recordingId": "recording-1",
+            "serverUrl": "https://clips.example.test",
+            "filePath": "/tmp/take.mp4",
+            "mimeType": MP4_RECORDING_MIME_TYPE,
+            "durationMs": 1000,
+            "width": 1280,
+            "height": 832,
+            "bytes": 4,
+            "hasAudio": false,
+            "hasCamera": false,
+            "savedAt": "2026-12-08T00:00:00Z",
+            "retryCount": 0
+        }))
+        .unwrap();
+        assert_eq!(max_long_edge(saved.own_storage), 1280);
+        let rewind = FinalizedNativeArtifact::rewind_mp4(
+            PathBuf::from("/tmp/rewind.mp4"),
+            1_000,
+            Some(1280),
+            Some(832),
+            false,
+            false,
+        );
+        assert_eq!(max_long_edge(rewind.own_storage), 1280);
+    }
 }
 
 /// ScreenCaptureKit skips a screen update that comes even slightly sooner than
@@ -8881,8 +9464,39 @@ fn region_source_rect(
     )))
 }
 
-#[cfg(target_os = "macos")]
+#[cfg(any(target_os = "macos", test))]
 const SCK_FINALIZE_TIMEOUT: Duration = Duration::from_secs(10);
+
+// Finalize time grows with segment length and load; a segment saved without
+// its moov is dropped, so keep waiting rather than lose the media.
+#[cfg(any(target_os = "macos", test))]
+const SCK_FINALIZE_SLOW_GRACE: Duration = Duration::from_secs(110);
+
+#[cfg(any(target_os = "macos", test))]
+fn wait_for_slow_finalize<T>(mut wait: impl FnMut(Duration) -> Option<T>) -> Option<T> {
+    let finalize_started = Instant::now();
+    let outcome = wait(SCK_FINALIZE_TIMEOUT);
+    if outcome.is_some() {
+        return outcome;
+    }
+    eprintln!(
+        "[clips-tray] SCRecordingOutput finalize is slow (>{}s); waiting up to {}s more",
+        SCK_FINALIZE_TIMEOUT.as_secs(),
+        SCK_FINALIZE_SLOW_GRACE.as_secs()
+    );
+    let outcome = wait(SCK_FINALIZE_SLOW_GRACE);
+    match &outcome {
+        Some(_) => eprintln!(
+            "[clips-tray] SCRecordingOutput finalize completed after {}ms",
+            finalize_started.elapsed().as_millis()
+        ),
+        None => eprintln!(
+            "[clips-tray] SCRecordingOutput finalize callback did not fire within {}s after stop_capture; saving file as-is — if its moov is missing this segment is dropped and that part of the clip is lost",
+            (SCK_FINALIZE_TIMEOUT + SCK_FINALIZE_SLOW_GRACE).as_secs()
+        ),
+    }
+    outcome
+}
 
 #[cfg(target_os = "macos")]
 const SCK_STOP_TIMEOUT: Duration = Duration::from_secs(3);
@@ -9146,14 +9760,7 @@ pub(crate) fn stop_native_recording(
             let mut waited_for_finalize = false;
             let finalize_outcome = if wait_for_finalize {
                 waited_for_finalize = true;
-                let outcome = finish.wait(SCK_FINALIZE_TIMEOUT);
-                if outcome.is_none() {
-                    eprintln!(
-                        "[clips-tray] SCRecordingOutput finalize callback did not fire within {}s after stop_capture; saving file as-is",
-                        SCK_FINALIZE_TIMEOUT.as_secs()
-                    );
-                }
-                outcome
+                wait_for_slow_finalize(|timeout| finish.wait(timeout))
             } else {
                 None
             };
@@ -9168,7 +9775,7 @@ pub(crate) fn stop_native_recording(
             if waited_for_finalize && finalize_outcome.is_none() {
                 eprintln!(
                     "[clips-tray] SCK finalize timed out after {}s — moov atom may be missing",
-                    SCK_FINALIZE_TIMEOUT.as_secs()
+                    (SCK_FINALIZE_TIMEOUT + SCK_FINALIZE_SLOW_GRACE).as_secs()
                 );
             }
 
@@ -9330,6 +9937,7 @@ pub(crate) async fn upload_finalized_native_artifact(
         artifact.capture_frame_rate,
         artifact.custom_pipeline,
         artifact.audio_cleanup_applied,
+        artifact.own_storage,
     )?;
     let upload_result = upload_prepared_recording_file(
         app,
@@ -9402,6 +10010,7 @@ fn prepare_saved_recording_file(
         saved.capture_frame_rate,
         saved.custom_pipeline,
         saved.audio_cleanup_applied,
+        saved.own_storage,
     )?;
     Ok((prepared, retry_combined_path))
 }
@@ -11100,6 +11709,7 @@ fn prepare_recording_file(
     capture_frame_rate: u32,
     audio_premixed: bool,
     audio_cleanup_applied: bool,
+    own_storage: bool,
 ) -> Result<PreparedRecordingFile, String> {
     let downmix_audio = mic_captured_audio && system_audio_captured && !audio_premixed;
     let voice_cleanup_enabled = crate::config::feature_config(app).voice_cleanup_enabled;
@@ -11236,7 +11846,8 @@ fn prepare_recording_file(
         return Ok(original);
     }
 
-    let dimensions = transcode_dimensions(width, height);
+    let max_long_edge = max_long_edge(own_storage);
+    let dimensions = transcode_dimensions(width, height, max_long_edge);
     if let Some(ffmpeg_path) = ffmpeg_path.as_deref() {
         emit_native_upload_progress(
             app,
@@ -11253,6 +11864,7 @@ fn prepare_recording_file(
             path,
             &compressed_path,
             dimensions,
+            max_long_edge,
             duration_ms,
             has_audio,
             downmix_audio,
@@ -11283,7 +11895,7 @@ fn prepare_recording_file(
     }
 
     if std::path::Path::new(AVCONVERT_PATH).exists() {
-        let presets = avconvert_presets(source_bytes, max_upload_bytes());
+        let presets = avconvert_presets(source_bytes, max_upload_bytes(), max_long_edge);
         for (index, preset) in presets.iter().enumerate() {
             emit_native_upload_progress(
                 app,
@@ -11602,6 +12214,7 @@ fn transcode_with_ffmpeg(
     source: &Path,
     output: &Path,
     dimensions: Option<(u32, u32)>,
+    max_long_edge: u32,
     duration_ms: Option<u128>,
     normalize_audio: bool,
     downmix_audio: bool,
@@ -11623,7 +12236,9 @@ fn transcode_with_ffmpeg(
 
     command.arg("-map").arg("0:a?");
 
-    command.arg("-vf").arg(transcode_scale_filter(dimensions));
+    command
+        .arg("-vf")
+        .arg(transcode_scale_filter(dimensions, max_long_edge));
 
     if normalize_audio {
         command.arg("-af").arg(audio_filter_chain(
@@ -11636,7 +12251,8 @@ fn transcode_with_ffmpeg(
     // Sized by the picture. Only a clip too long to fit under the upload limit
     // at that rate gets a lower bitrate, never a smaller picture (see
     // `upload_sizing`).
-    let video_rate_kbps = transcode_video_rate_kbps(dimensions, duration_ms, max_upload_bytes());
+    let video_rate_kbps =
+        transcode_video_rate_kbps(dimensions, duration_ms, max_upload_bytes(), max_long_edge);
     let maxrate = format!("{video_rate_kbps}k");
     let bufsize = format!("{}k", video_rate_kbps * 2);
     let audio_bitrate = format!("{TRANSCODE_AUDIO_BITRATE_KBPS}k");
@@ -11663,7 +12279,7 @@ fn transcode_with_ffmpeg(
         .arg("-profile:v")
         .arg("main")
         .arg("-level:v")
-        .arg("4.0")
+        .arg(transcode_h264_level(dimensions, max_long_edge))
         .arg("-pix_fmt")
         .arg("yuv420p")
         .arg("-maxrate")
@@ -13021,6 +13637,7 @@ mod segment_recovery_tests {
             lost_segment_count: 0,
             paused_at: None,
             pause_failure: None,
+            finalizing: None,
             restart: RestartInfo {
                 safe_id: "test".to_string(),
                 live_upload_enabled: false,
@@ -13037,6 +13654,7 @@ mod segment_recovery_tests {
                 target_window_id: None,
                 target_window_dimensions: None,
                 capture_region: None,
+                own_storage: false,
                 frame_rate: 24,
             },
             pending_recording_output: false,

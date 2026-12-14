@@ -4,15 +4,25 @@ Each avatar goes in a `CommentPinAvatar`, which rings it in the pin's fill so ov
 
 ```tsx
 import {
+  Avatar,
+  AvatarFallback,
+} from "@agent-native/toolkit/ui/base-ui/avatar";
+import {
   CommentPin,
   CommentPinAvatar,
   CommentPinCount,
 } from "@agent-native/toolkit/ui/base-ui/comment-pin";
 
-<CommentPin unread aria-label="Comment by Vee, 3 messages">
-  <CommentPinAvatar>
-    <Avatar />
-  </CommentPinAvatar>
-  <CommentPinCount>3</CommentPinCount>
-</CommentPin>;
+export function CommentPinExample() {
+  return (
+    <CommentPin unread aria-label="Comment by Vee, 3 messages">
+      <CommentPinAvatar>
+        <Avatar>
+          <AvatarFallback>V</AvatarFallback>
+        </Avatar>
+      </CommentPinAvatar>
+      <CommentPinCount>3</CommentPinCount>
+    </CommentPin>
+  );
+}
 ```

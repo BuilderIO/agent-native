@@ -168,7 +168,7 @@ export function VoiceChatSettings() {
       {saveFailed ? (
         <p
           role="alert"
-          className="px-5 py-3 text-sm text-[hsl(var(--agent-kit-warning))] sm:px-6"
+          className="px-5 py-3 text-sm text-status-warning-fg sm:px-6"
         >
           {t(key("voiceChatSaveError"))}
         </p>

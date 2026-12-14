@@ -25,6 +25,13 @@ const designGenerationSkill = readFileSync(
   new URL("../../.agents/skills/design-generation/SKILL.md", import.meta.url),
   "utf8",
 );
+const designAuthoringReference = readFileSync(
+  new URL(
+    "../../.agents/skills/design-generation/references/authoring.md",
+    import.meta.url,
+  ),
+  "utf8",
+);
 
 describe("design review agent instructions", () => {
   it.each([
@@ -59,9 +66,15 @@ describe("external design authoring catalog", () => {
     expect(agentChatSource).toContain(
       "connectorCatalog: EXTERNAL_CONNECTOR_TOOL_NAMES",
     );
-    expect(agentChatSource).toContain(
-      'keyToolNames: ["get-visual-edit-pending", "clear-edits"]',
-    );
+    // oracle-change: planning joins the advertised MCP tools alongside the visual handoff.
+    const keyTools = agentChatSource.match(/keyToolNames: \[([^\]]+)\]/)?.[1];
+    for (const key of [
+      "start-design-task",
+      "get-visual-edit-pending",
+      "clear-edits",
+    ]) {
+      expect(keyTools).toContain(key);
+    }
     const connectorCatalog = agentChatSource.slice(
       agentChatSource.indexOf("const EXTERNAL_CONNECTOR_TOOL_NAMES = ["),
       agentChatSource.indexOf("const INITIAL_TOOL_NAMES = ["),
@@ -218,8 +231,8 @@ describe("design image generation instructions", () => {
 });
 
 describe("design image generation discovery and placement", () => {
-  const skillImagery = designGenerationSkill.slice(
-    designGenerationSkill.indexOf("## Imagery"),
+  const skillImagery = designAuthoringReference.slice(
+    designAuthoringReference.indexOf("## Imagery"),
   );
   const promptText = agentChatSource.replace(/\s+/g, " ");
   const skillText = skillImagery.replace(/\s+/g, " ");
@@ -272,7 +285,7 @@ describe("design image generation discovery and placement", () => {
     expect(agentChatSource).toContain("commission as raster art");
     expect(agentChatSource).toContain("simple vector illustrations as SVG/CSS");
     expect(agentChatSource).toMatch(/do not force imagery onto every screen/i);
-    expect(skillImagery).toContain("commission as raster art");
+    expect(skillImagery).toContain("commission as art");
     expect(skillImagery).toContain("simple vector illustrations");
     expect(skillImagery).toMatch(/do not force imagery onto every screen/i);
     expect(skillText).toMatch(

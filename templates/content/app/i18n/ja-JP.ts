@@ -1621,6 +1621,12 @@ const comments = {
   suggestionRemoveText: "「{{text}}」を削除",
   suggestionAddParagraph: "段落「{{text}}」を追加",
   suggestionRemoveParagraph: "段落「{{text}}」を削除",
+  suggestionFormat: "「{{text}}」の書式を設定: {{formats}}",
+  suggestionRemoveFormat: "「{{text}}」の書式を解除: {{formats}}",
+  suggestionAddLineBreak: "「{{text}}」の後に改行を追加",
+  suggestionRemoveLineBreak: "「{{text}}」の後の改行を削除",
+  suggestionAddParagraphBreak: "「{{text}}」の後で段落を分割",
+  suggestionRemoveParagraphBreak: "「{{text}}」と次の段落を結合",
   suggestionDetails: "提案の詳細",
   proposalEditCount_other: "{{count}} 件の編集",
   acceptRemaining: "残りを承認",
@@ -2112,6 +2118,9 @@ const overrides = {
     labDependencies: "依存関係",
     labDependenciesDescription:
       "コレクションに「ブロック元」と「ブロック先」の列を追加し、各行がどの行を待っているかを示せるようにします。",
+    labSaveCheck: "ページ保存のチェック",
+    labSaveCheckDescription:
+      "入力中に Content が保存する内容を、新しい保存方法で保存される内容と比較します。ページは通常どおり保存され、結果に書いた内容が含まれることはありません。",
     labSlashAdvancedCode: "高度なコードブロック",
     labSlashAdvancedCodeDescription:
       "スラッシュメニューにコードとコードタブのブロックを追加します。",
@@ -2285,6 +2294,7 @@ const overrides = {
     t3NewThread: "新しいスレッド",
     t3PickedThread: "選択したスレッド",
     t3LastAnsweredHere: "このページで最後に回答したスレッド",
+    t3AnsweringThisDiscussion: "このディスカッションに回答中のスレッド",
     t3OtherThreads: "最近のスレッド",
     t3NoThreads: "一致するスレッドはありません。",
     t3ThreadsLoadFailed:

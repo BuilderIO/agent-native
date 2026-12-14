@@ -38,7 +38,7 @@ vi.mock("../db/client.js", () => ({
 const awaitingInputs = await import("./awaiting-input-store.js");
 
 beforeAll(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
 });
 
 beforeEach(async () => {

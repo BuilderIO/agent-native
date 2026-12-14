@@ -131,6 +131,9 @@ describe("createServer", () => {
     expect(res.headers.get("Access-Control-Allow-Headers")).toContain(
       "X-User-Timezone",
     );
+    expect(res.headers.get("Access-Control-Allow-Headers")).toContain(
+      "X-User-Locale",
+    );
   });
 
   it.each([
@@ -346,6 +349,23 @@ describe("createServer", () => {
     const body = await configured.json();
     expect(body.configuration.issues).toEqual([]);
     expect(JSON.stringify(body)).not.toContain("secret-notion-value");
+  });
+
+  it("keeps secret strength out of the public configuration probe", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("DATABASE_URL", "postgres://deploy.example/db");
+    vi.stubEnv("BETTER_AUTH_SECRET", "short");
+    vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
+    vi.stubEnv("A2A_SECRET", "also-short");
+    const { app } = createServer();
+
+    const res = await app.request(
+      "http://localhost/_agent-native/ping?configuration=1",
+    );
+
+    const { configuration } = await res.json();
+    expect(configuration.issues).toEqual([]);
+    expect(JSON.stringify(configuration)).not.toContain("too short");
   });
 
   describe("missing-settings line of the configuration probe", () => {

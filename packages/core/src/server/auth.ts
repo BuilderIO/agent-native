@@ -48,6 +48,7 @@ import {
   EMBED_TRANSPLANT_HEADER,
   isExplicitCorsAllowedOrigin,
   isMcpEmbedCorsOrigin,
+  AGENT_NATIVE_CORS_EXPOSE_HEADERS,
   MCP_EMBED_CORS_ALLOW_HEADERS,
   shouldAllowMcpEmbedCredentials,
 } from "../shared/mcp-embed-headers.js";
@@ -78,8 +79,6 @@ import {
   emailAuthLinkLandingPage,
   emailAuthVerificationPath,
   emailAuthVerificationUrl,
-  renderBuilderSignupDisclosureHtml,
-  type EmailAuthLinkBuilderDisclosure,
 } from "./email-auth-links.js";
 import {
   isEmbedCapabilityScope,
@@ -280,7 +279,9 @@ import {
   getOrigin,
   encodeOAuthState,
   decodeOAuthState,
+  DESKTOP_OAUTH_HANDOFF_HEADER,
   desktopOAuthHandoffPage,
+  desktopOAuthHandoffScheme,
   workspaceOAuthFlowCookieName,
   logOAuthStateDecodeFailure,
   createOAuthSession,
@@ -1897,6 +1898,8 @@ async function resolveBetterAuthSessionToken(
   return null;
 }
 
+const UNSAFE_DECODED_COOKIE_VALUE = /[^\u0000-\u00ff]|[\0\r\n]/;
+
 function decodeCookieHeader(raw: string): string {
   return raw
     .split(";")
@@ -1905,8 +1908,9 @@ function decodeCookieHeader(raw: string): string {
       const eq = trimmed.indexOf("=");
       if (eq <= 0) return trimmed;
       const name = trimmed.slice(0, eq).trim();
-      const value = decodeSessionCookieValue(trimmed.slice(eq + 1).trim());
-      return `${name}=${value}`;
+      const raw = trimmed.slice(eq + 1).trim();
+      const value = decodeSessionCookieValue(raw);
+      return `${name}=${UNSAFE_DECODED_COOKIE_VALUE.test(value) ? raw : value}`;
     })
     .filter(Boolean)
     .join("; ");
@@ -1996,6 +2000,8 @@ const AUTH_EMAIL_NOT_VERIFIED_MESSAGE =
 const AUTH_ACCOUNT_EXISTS_MESSAGE =
   "An account with this email already exists. Sign in instead or reset your password.";
 const AUTH_PASSWORD_REQUIRED_MESSAGE = "Enter a password.";
+const CUSTOM_AUTH_LOGIN_UNSUPPORTED_MESSAGE =
+  "This app uses a custom auth provider. Sign in through that provider instead of the built-in email and password login.";
 const AUTH_LOGIN_FALLBACK =
   "We couldn't sign you in right now. Please try again.";
 const AUTH_MAGIC_LINK_FALLBACK =
@@ -3621,11 +3627,17 @@ function applyCorsHeaders(
             "X-Content-Save-Origin",
             "X-Agent-Native-CSRF",
             "X-User-Timezone",
+            "X-User-Locale",
             "X-Agent-Native-Desktop-Verifier",
             "X-Agent-Native-Test-Traffic",
             EMBED_TARGET_HEADER,
           ].join(","),
     ),
+  );
+  setResponseHeader(
+    event,
+    "Access-Control-Expose-Headers",
+    AGENT_NATIVE_CORS_EXPOSE_HEADERS,
   );
   return { hasOrigin: true, allowed: true };
 }
@@ -3737,12 +3749,24 @@ export function desktopOAuthHandoffResponse(
     new URLSearchParams(query).get("state") ?? undefined,
     "",
   );
-  if (
-    !state.ok ||
-    !state.handoffScheme ||
-    !state.flowId ||
-    !isWorkspaceGoogleOAuthProvider(state.provider) ||
-    getCookie(event, workspaceOAuthFlowCookieName(state.provider, state.flowId))
+  if (!state.ok || !state.handoffScheme || !state.flowId) return undefined;
+
+  if (isWorkspaceGoogleOAuthProvider(state.provider)) {
+    if (
+      getCookie(
+        event,
+        workspaceOAuthFlowCookieName(state.provider, state.flowId),
+      )
+    ) {
+      return undefined;
+    }
+  } else if (
+    state.provider !== undefined ||
+    !state.desktop ||
+    state.mobile ||
+    !isValidDesktopFlowVerifierHash(state.desktopVerifierHash) ||
+    !isValidDesktopFlowVerifierHash(state.desktopBrowserBindingHash) ||
+    matchesDesktopOAuthBrowserBinding(event, state.desktopBrowserBindingHash)
   ) {
     return undefined;
   }
@@ -4251,32 +4275,6 @@ function desktopMagicLinkVerificationUrl(
   } catch {
     return undefined;
   }
-}
-
-function desktopMagicLinkLandingPage(
-  actionUrl: string,
-  fields: Record<string, string>,
-  builderDisclosure?: EmailAuthLinkBuilderDisclosure,
-): Response {
-  const safeActionUrl = escapeHtmlAttr(actionUrl);
-  const hiddenInputs = Object.entries(fields)
-    .map(
-      ([name, value]) =>
-        `<input type="hidden" name="${escapeHtmlAttr(name)}" value="${escapeHtmlAttr(value)}">`,
-    )
-    .join("");
-  const builderLegalHtml = builderDisclosure
-    ? renderBuilderSignupDisclosureHtml(builderDisclosure)
-    : "";
-  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">${documentBuildIdMetaTag()}<meta name="viewport" content="width=device-width,initial-scale=1"><title>Continue sign-in</title></head><body><main><h1>Continue signing in</h1><p>Click continue to finish signing in to the Agent-Native desktop app.</p><form method="post" action="${safeActionUrl}" autocomplete="off">${hiddenInputs}<button type="submit">Continue</button>${builderLegalHtml}</form></main></body></html>`;
-  return new Response(html, {
-    status: 200,
-    headers: {
-      "cache-control": "no-store",
-      "content-type": "text/html; charset=utf-8",
-      "referrer-policy": "no-referrer",
-    },
-  });
 }
 
 function injectLoginSocialImageMeta(
@@ -6198,6 +6196,12 @@ async function mountBetterAuthRoutes(
           flowId: flowId ?? undefined,
           desktopVerifierHash,
           desktopBrowserBindingHash,
+          handoffScheme:
+            !mobile && desktopVerifierHash && desktopBrowserBindingHash
+              ? desktopOAuthHandoffScheme(
+                  getHeader(event, DESKTOP_OAUTH_HANDOFF_HEADER),
+                )
+              : undefined,
           builderSignupAttemptId:
             typeof q.builder_signup_attempt === "string" &&
             q.builder_signup_attempt.length <= 128
@@ -6519,6 +6523,13 @@ async function mountBetterAuthRoutes(
             });
           }
 
+          if (state.handoffScheme) {
+            return oauthCallbackResponse(
+              event,
+              email,
+              returnUrl ? { returnUrl } : {},
+            );
+          }
           return oauthCallbackResponse(event, email, {
             sessionToken,
             desktop,
@@ -6969,24 +6980,33 @@ async function mountBetterAuthRoutes(
         }
       }
       const desktopAcceptLanguage = getHeader(event, "accept-language");
-      const { locale } = resolveLocaleFromRequest(
+      const { locale, dir } = resolveLocaleFromRequest(
         desktopAcceptLanguage ? { acceptLanguage: desktopAcceptLanguage } : {},
       );
       const copy = resolveNativeAuthCopy(locale);
       return mergeStagedCookies(
         event,
-        desktopMagicLinkLandingPage(
+        emailAuthLinkLandingPage(
           getAppUrl(event, DESKTOP_MAGIC_LINK_LANDING_PATH),
           fields,
-          showBuilderDisclosure
-            ? {
-                prefix: copy.builderSignupDisclosure,
-                termsLabel: copy.legalTerms,
-                connector: copy.legalConnector,
-                privacyLabel: copy.legalPrivacy,
-                suffix: copy.legalSuffix,
-              }
-            : undefined,
+          {
+            title: copy.emailLinkContinueTitle,
+            message: copy.emailLinkContinueMessage,
+            action: copy.emailLinkContinueAction,
+            ...(showBuilderDisclosure
+              ? {
+                  builderDisclosure: {
+                    prefix: copy.builderSignupDisclosure,
+                    termsLabel: copy.legalTerms,
+                    connector: copy.legalConnector,
+                    privacyLabel: copy.legalPrivacy,
+                    suffix: copy.legalSuffix,
+                  },
+                }
+              : {}),
+          },
+          locale,
+          dir,
         ),
       );
     }),
@@ -8555,7 +8575,10 @@ export async function autoMountAuth(
     app.use(UI_RETURN_PATH, uiReturnHandler);
     app.use(
       "/_agent-native/auth/login",
-      defineEventHandler(() => ({ ok: true })),
+      defineEventHandler((event) => {
+        setResponseStatus(event, 501);
+        return { error: CUSTOM_AUTH_LOGIN_UNSUPPORTED_MESSAGE };
+      }),
     );
     app.use(
       "/_agent-native/auth/logout",

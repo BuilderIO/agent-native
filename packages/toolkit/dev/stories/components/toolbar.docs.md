@@ -5,12 +5,12 @@ Compose `ToolbarButton` for commands, `ToolbarLink` for destinations, and `Toolb
 The root's `size` controls its buttons. Arrow keys navigate its controls along the toolbar orientation. Connect each command to editor state so the toolbar reflects changes made from menus or shortcuts.
 
 ```tsx
+import { Toggle } from "@agent-native/toolkit/ui/base-ui/toggle";
 import {
   Toolbar,
   ToolbarButton,
   ToolbarSeparator,
 } from "@agent-native/toolkit/ui/base-ui/toolbar";
-import { Toggle } from "@agent-native/toolkit/ui/base-ui/toggle";
 
 export function TextCommands({
   bold,

@@ -23,6 +23,9 @@
     min-block-size: var(--design-selection-height, var(--control-height-4));
     box-shadow: inset 0 -1px var(--line-subtle);
   }
+  .design-property-inspector-selection:has(+ .inspector-section) {
+    box-shadow: none;
+  }
   .design-property-inspector-locked {
     margin: 0;
     padding: 0;
@@ -190,7 +193,7 @@
       .number-field-scrub-area:has(
         + .input-slot[data-side="right"] > .icon-button
       ) {
-      padding-inline: var(--space-1) calc(var(--space-1) / 2);
+      padding-inline: var(--space-2) var(--space-1);
     }
   }
   .design-property-inspector-transform {

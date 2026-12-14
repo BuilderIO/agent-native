@@ -86,6 +86,7 @@ jobs:
           pnpm --filter @agent-native/design-system build
           node packages/design-system/scripts/check-editor.ts
           pnpm --filter @agent-native/design-system-react test
+          node packages/toolkit/dev/visual-regression/check-interface.ts
 
       - name: Test the visual report
         run: pnpm --filter @agent-native/toolkit exec vitest run --dir dev/visual-regression

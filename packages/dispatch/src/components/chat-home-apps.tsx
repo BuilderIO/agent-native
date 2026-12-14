@@ -1,4 +1,5 @@
 import { useT } from "@agent-native/core/client/i18n";
+import { AppStageBadge } from "@agent-native/toolkit/app/shared";
 import { IconButtonLink } from "@agent-native/toolkit/ui/base-ui/button";
 import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
 import {
@@ -214,7 +215,10 @@ function HomeAppTile({
       >
         <AppMark id={row.id} name={row.name} icon={row.icon} size="lg" />
         <span className="dispatch-home-app__text">
-          <span className="dispatch-home-app__name">{row.name}</span>
+          <span className="flex min-w-0 items-center gap-1.5">
+            <span className="dispatch-home-app__name">{row.name}</span>
+            <AppStageBadge appId={row.id} />
+          </span>
           {row.description ? (
             <span className="dispatch-home-app__description">
               {row.description}

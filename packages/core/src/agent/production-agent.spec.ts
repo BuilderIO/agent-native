@@ -347,6 +347,7 @@ vi.mock("./run-manager.js", async () => {
 vi.mock("./run-store.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./run-store.js")>()),
   insertRun: (...args: any[]) => mockInsertRun(...args),
+  publishPreparedBackgroundRun: vi.fn(async () => true),
 }));
 
 vi.mock("../server/self-dispatch.js", async (importOriginal) => ({
@@ -1995,7 +1996,7 @@ describe("buildUserContentWithAttachments", () => {
           .map((part) => part.text)
           .join("\n"),
       ).not.toContain("<chat-attachment-processing-error");
-      expect(findProvider).toHaveBeenCalledWith(url);
+      expect(findProvider).toHaveBeenCalledWith(url, expect.any(AbortSignal));
       expect(fetchMock).toHaveBeenCalledOnce();
     } finally {
       findProvider.mockRestore();
@@ -3209,7 +3210,7 @@ describe("buildUserContentWithAttachments", () => {
           ],
         },
       ]);
-      expect(findProvider).toHaveBeenCalledWith(url);
+      expect(findProvider).toHaveBeenCalledWith(url, expect.any(AbortSignal));
       expect(fetchMock).toHaveBeenCalledOnce();
       expect(JSON.stringify(history)).not.toContain(PNG_BASE64);
     } finally {
@@ -9582,6 +9583,8 @@ describe("createProductionAgentHandler", () => {
           userEmail: "alice@example.com",
           browserSessionId: "origin-session",
           requestOrigin: "http://127.0.0.1:8080",
+          timezone: "America/Los_Angeles",
+          locale: "de-DE",
           isLoopbackRequest: true,
           isDirectLoopbackRequest: true,
           run: {},
@@ -9608,6 +9611,8 @@ describe("createProductionAgentHandler", () => {
         JSON.parse(dispatchPayload)[AGENT_CHAT_REQUEST_CONTEXT_FIELD],
       ).toEqual({
         requestOrigin: "http://127.0.0.1:8080",
+        timezone: "America/Los_Angeles",
+        locale: "de-DE",
         isLoopbackRequest: false,
         isDirectLoopbackRequest: false,
       });
@@ -10081,7 +10086,7 @@ describe("createProductionAgentHandler", () => {
       );
       expect(queuedMessage).not.toHaveProperty("promotionClaim");
       const slotOptions = (mockTryClaimRunSlot.mock.calls[0] as any)[3];
-      expect(slotOptions.dispatchMode).toBe("background");
+      expect(slotOptions.dispatchMode).toBe("background-preparing");
       const dispatchPayload = JSON.parse(slotOptions.dispatchPayload);
       expect(dispatchPayload.queuedMessageId).toBe("queued-background-replay");
       expect(dispatchPayload).not.toHaveProperty("queuedMessageClaimId");
@@ -13054,6 +13059,48 @@ describe("createProductionAgentHandler", () => {
         turnId: expect.any(String),
       }),
     );
+  });
+
+  it("returns a nonretryable conflict when run preparation rejects a terminal message ID", async () => {
+    const messageId = "queued-terminal";
+    const onRunPrepared = vi.fn(async () => {
+      throw new chatThreadStore.QueuedSubmissionAdmissionError(
+        "queued_message_id_terminal",
+        messageId,
+      );
+    });
+    const engine = engineWithUncalledStream();
+    const handler = createProductionAgentHandler({
+      systemPrompt: "Test",
+      engine,
+      onRunPrepared,
+    });
+    const event = mockEvent(
+      new Request("http://app.example.com/_agent-native/agent-chat", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          message: "Run the queued prompt",
+          queuedMessageId: messageId,
+        }),
+      }),
+    );
+
+    const result = await runWithRequestContext(
+      { userEmail: "owner@example.com", run: {} },
+      () => handler(event),
+    );
+
+    expect(onRunPrepared).toHaveBeenCalledWith(
+      expect.objectContaining({ queuedMessageId: messageId }),
+    );
+    expect(result).toEqual({
+      error: "This message ID is no longer available for submission",
+      code: "queued_message_id_terminal",
+      retryable: false,
+    });
+    expect(event.res.status).toBe(409);
+    expect(engine.stream).not.toHaveBeenCalled();
   });
 
   it("replays the accepted run when onRunPrepared finds an existing submission receipt", async () => {
@@ -19650,6 +19697,71 @@ describe("runAgentLoop", () => {
     expect((stop as { error: string }).error).toContain(
       "needs to be fixed outside this chat",
     );
+  });
+
+  it("stops blocked peer calls without repeating their diagnostics or suggesting credentials", async () => {
+    let streamCalls = 0;
+    const diagnostic = "Peer call failed (SSRF blocked: private address)";
+    const run = vi.fn(async () => {
+      throw new Error(diagnostic);
+    });
+    const engine: AgentEngine = {
+      name: "test",
+      label: "Test",
+      defaultModel: "test-model",
+      supportedModels: ["test-model"],
+      capabilities: {
+        thinking: false,
+        promptCaching: false,
+        vision: false,
+        computerUse: false,
+        parallelToolCalls: false,
+      },
+      async *stream(): AsyncIterable<EngineEvent> {
+        streamCalls += 1;
+        yield {
+          type: "assistant-content",
+          parts: [
+            {
+              type: "tool-call" as const,
+              id: `peer-${streamCalls}`,
+              name: "call-agent",
+              input: { agent: "example" },
+            },
+          ],
+        };
+        yield { type: "stop", reason: "tool_use" };
+      },
+    };
+    const events: AgentChatEvent[] = [];
+
+    await runAgentLoop({
+      engine,
+      model: "test-model",
+      systemPrompt: "system",
+      tools: [],
+      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+      actions: {
+        "call-agent": { ...actionEntry({}), run },
+      },
+      send: (event) => events.push(event),
+      signal: new AbortController().signal,
+    });
+
+    expect(run).toHaveBeenCalledTimes(1);
+    expect(streamCalls).toBe(1);
+    expect(events).toContainEqual(
+      expect.objectContaining({
+        type: "error",
+        errorCode: "peer_endpoint_blocked",
+        recoverable: false,
+        error:
+          "The configured peer address was blocked by the server's network policy.",
+        details: expect.stringContaining(diagnostic),
+      }),
+    );
+    const done = events.find((event) => event.type === "tool_done");
+    expect(done?.result.split(diagnostic)).toHaveLength(2);
   });
 
   it.each([
@@ -28611,7 +28723,9 @@ describe("runAgentLoop model fallback", () => {
 });
 
 describe("runAgentLoop endsTurn", () => {
-  const yieldEngine = (): {
+  const yieldEngine = (
+    options = "[]",
+  ): {
     engine: AgentEngine;
     streamCalls: () => number;
   } => {
@@ -28638,13 +28752,13 @@ describe("runAgentLoop endsTurn", () => {
                 type: "tool-call" as const,
                 id: "ask-1",
                 name: "ask-question",
-                input: { question: "Which range?", options: "[]" },
+                input: { question: "Which range?", options },
               },
               {
                 type: "tool-call" as const,
                 id: "ask-2",
                 name: "ask-question",
-                input: { question: "Which grain?", options: "[]" },
+                input: { question: "Which grain?", options },
               },
             ],
           };
@@ -28778,7 +28892,7 @@ describe("runAgentLoop endsTurn", () => {
   });
 
   it("keeps the turn running when the endsTurn action fails", async () => {
-    const { engine, streamCalls } = yieldEngine();
+    const { engine, streamCalls } = yieldEngine("{}");
     const ask = createUrlTools()["ask-question"]!;
     const events: AgentChatEvent[] = [];
     const outcomes: AgentLoopOutcome[] = [];
@@ -28804,7 +28918,7 @@ describe("runAgentLoop endsTurn", () => {
         (event) =>
           event.isError &&
           !event.outcomeUnknown &&
-          event.result.includes("non-empty JSON array"),
+          event.result.includes("'options' must be a JSON array"),
       ),
     ).toBe(true);
     expect(streamCalls()).toBe(2);

@@ -3,8 +3,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { bindActionBatch, runActionBatch } from "./action-batch.js";
 import batchAction from "./get-actions-batch.js";
-import { isLoopbackRequest } from "./loopback.js";
+import { isDirectLoopbackRequest, isLoopbackRequest } from "./loopback.js";
 import { runWithRequestContext } from "./request-context.js";
+import { getForwardedRequestOrigin } from "./request-origin.js";
 
 function jsonResponse(body: unknown, init: ResponseInit = {}): Response {
   return new Response(JSON.stringify(body), {
@@ -27,6 +28,33 @@ function withOrigin<T>(run: () => Promise<T>): Promise<T> {
   );
 }
 
+function loopbackBatchEvent(
+  extraHeaders: Record<string, string> = {},
+): H3Event {
+  const headers = { host: "127.0.0.1:3107", ...extraHeaders };
+  const request = new Request(
+    "http://127.0.0.1:3107/_agent-native/actions/get-actions-batch",
+    { method: "POST", headers },
+  );
+  Object.assign(request, {
+    ip: "127.0.0.1",
+    runtime: {
+      node: {
+        req: {
+          headers,
+          socket: {
+            encrypted: false,
+            localAddress: "127.0.0.1",
+            localPort: 3107,
+            remoteAddress: "127.0.0.1",
+          },
+        },
+      },
+    },
+  });
+  return new H3Event(request);
+}
+
 function callerHeaders(): Headers {
   return new Headers({
     cookie: "session=abc",
@@ -40,6 +68,7 @@ function callerHeaders(): Headers {
 
 afterEach(() => {
   vi.restoreAllMocks();
+  vi.unstubAllEnvs();
 });
 
 describe("get-actions-batch dispatch", () => {
@@ -99,7 +128,96 @@ describe("get-actions-batch dispatch", () => {
 
     expect(isLoopbackRequest(new H3Event(seen[0]))).toBe(true);
     expect(isLoopbackRequest(new H3Event(seen[1]))).toBe(false);
+    expect(isDirectLoopbackRequest(new H3Event(seen[0]))).toBe(false);
+    expect(isDirectLoopbackRequest(new H3Event(seen[1]))).toBe(false);
   });
+
+  it("propagates direct loopback to items only when the batch request is direct loopback on 127.0.0.1", async () => {
+    const seen: Request[] = [];
+    bindActionBatch({
+      fetch: async (request) => {
+        seen.push(request);
+        return jsonResponse({ ok: true });
+      },
+      actions,
+    });
+    const run = (
+      requestOrigin: string,
+      isLoopback: boolean,
+      isDirectLoopback: boolean,
+      headers: Headers = callerHeaders(),
+    ) =>
+      runWithRequestContext(
+        {
+          requestOrigin,
+          isLoopbackRequest: isLoopback,
+          isDirectLoopbackRequest: isDirectLoopback,
+        },
+        () =>
+          runActionBatch(
+            { requests: [{ action: "list-designs", query: "" }] },
+            { caller: "http", requestHeaders: headers },
+          ),
+      );
+
+    await run("http://127.0.0.1:3107", true, true);
+    await run("http://127.0.0.1:3107", true, false);
+    await run("http://localhost:3107", true, true);
+    const forwardedHeaders = callerHeaders();
+    forwardedHeaders.set("x-forwarded-for", "203.0.113.10");
+    await run("http://127.0.0.1:3107", true, true, forwardedHeaders);
+
+    expect(isDirectLoopbackRequest(new H3Event(seen[0]))).toBe(true);
+    expect(isDirectLoopbackRequest(new H3Event(seen[1]))).toBe(false);
+    expect(isDirectLoopbackRequest(new H3Event(seen[2]))).toBe(false);
+    expect(isDirectLoopbackRequest(new H3Event(seen[3]))).toBe(false);
+  });
+
+  it.each([
+    ["production", {}, "https://127.0.0.1:3107", true],
+    ["development", {}, "http://127.0.0.1:3107", true],
+    [
+      "production",
+      { "x-forwarded-proto": "https" },
+      "https://127.0.0.1:3107",
+      false,
+    ],
+  ] as const)(
+    "gives items the batch request's direct loopback and origin in %s with headers %j",
+    async (nodeEnv, extraHeaders, expectedOrigin, direct) => {
+      vi.stubEnv("NODE_ENV", nodeEnv);
+      const seen: Request[] = [];
+      bindActionBatch({
+        fetch: async (request) => {
+          seen.push(request);
+          return jsonResponse({ ok: true });
+        },
+        actions,
+      });
+      const batch = loopbackBatchEvent(extraHeaders);
+      const requestOrigin = getForwardedRequestOrigin(batch);
+      expect(requestOrigin).toBe(expectedOrigin);
+      expect(isDirectLoopbackRequest(batch)).toBe(direct);
+
+      await runWithRequestContext(
+        {
+          requestOrigin,
+          isLoopbackRequest: isLoopbackRequest(batch),
+          isDirectLoopbackRequest: isDirectLoopbackRequest(batch),
+        },
+        () =>
+          runActionBatch(
+            { requests: [{ action: "list-designs", query: "" }] },
+            { caller: "http", requestHeaders: batch.req.headers },
+          ),
+      );
+
+      expect(new URL(seen[0].url).origin).toBe(requestOrigin);
+      const item = new H3Event(seen[0]);
+      expect(isDirectLoopbackRequest(item)).toBe(direct);
+      expect(getForwardedRequestOrigin(item)).toBe(requestOrigin);
+    },
+  );
 
   it("keeps one item's 403 from failing the other items", async () => {
     bindActionBatch({

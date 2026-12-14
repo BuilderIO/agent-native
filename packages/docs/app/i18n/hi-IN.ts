@@ -1,6 +1,105 @@
 import enUS from "./en-US";
 
 const hiIN = {
+  guides: {
+    mods: "मॉड",
+    appTitle: "पहला डेस्कटॉप ऐप इस्तेमाल करें",
+    appIntro:
+      "Apple सिलिकॉन वाले Mac पर FigCraft आज़माएँ। आप AI प्रदाता को जोड़े बिना चित्र बना और सहेज सकते हैं।",
+    install: "Agent-Native इंस्टॉल करें",
+    installBody:
+      "डाउनलोड की गई DMG खोलें। Agent-Native को Applications फ़ोल्डर में खींचें और वहीं से खोलें। सेटअप छोड़ने के लिए Set up later और फिर Start without an agent चुनें।",
+    open: "FigCraft खोलें",
+    openBody:
+      "App Store में FigCraft खोजें और Get चुनें। My Apps से इसे खोलें, नई फ़ाइल बनाएँ और एक आयत बनाएँ।",
+    save: "सहेजें और फिर खोलें",
+    saveBody:
+      "⌘S दबाएँ, फ़ोल्डर चुनें और Save दबाएँ। रद्द करने पर फिर से ⌘S दबाएँ। फ़ाइल बंद करें और File → Open से अपना चित्र जाँचें।",
+    modTitle: "मॉड आज़माएँ और बदलाव वापस लें",
+    modIntro:
+      "मॉड ऐप को ही बदलता है। बिना साइन इन किए T3 Code में Squarer controls आज़माएँ।",
+    review: "बदलाव जाँचें",
+    reviewBody:
+      "Mod Store में Refresh चुनें और फिर Squarer controls के पास Get चुनें। View code से देखें कि किन शैलियों में बदलाव होगा।",
+    preview: "पूर्वावलोकन बनाएँ",
+    previewBody:
+      "Build preview चुनें। पहली बार pnpm और लगभग 6 GB खाली जगह की ज़रूरत हो सकती है। रद्द करने पर समीक्षा में लौटकर फिर कोशिश करें। New thread के कोने अब कम गोल हैं।",
+    keep: "रखें या वापस लें",
+    keepBody:
+      "Keep चुनें और My Apps से T3 Code फिर खोलें। पहले जैसा रूप पाने के लिए Mods में Roll back चुनकर पुष्टि करें।",
+    custom: "अपना मॉड बनाएँ",
+    customBody:
+      "समर्थित ऐप में Make your own mod चुनें और बदलाव बताएँ। भेजने से पहले Connect AI से जुड़ें। कोई टूल न मिले तो प्रदाता के निर्देशों से इंस्टॉल करें और Retry चुनें। बदलाव रखने से पहले उन्हें जाँचें।",
+  },
+  store: {
+    title: "हर व्यक्ति के हिसाब से ढलने वाले ऐप",
+    tagline: "एजेंट की मदद से ऐप डाउनलोड करें और बदलें।",
+    start: "उस ओपन सोर्स ऐप से शुरू करें जिसे आप इस्तेमाल करना चाहते हैं।",
+    browseAll: "सभी ऐप देखें",
+    photoTitle: "PhotoCraft में बदलाव देखें।",
+    photoEdit:
+      "PhotoCraft की ह्यू और सैचुरेशन एडजस्टमेंट लेयर से नीले रंग को फ़िरोज़ी बनाएँ। दोनों रूप देखने के लिए लेयर बंद और चालू करें।",
+    create: "अपना ऐप बनाएँ।",
+    framework:
+      "Agent-Native फ़्रेमवर्क में लोग और एजेंट एक ही डेटा और टूल का इस्तेमाल करके साथ मिलकर ऐप बदल सकते हैं।",
+    build: "बनाना शुरू करें",
+    download: "macOS के लिए डाउनलोड करें",
+    browse: "ऐप खोजें",
+    apps: "ऐप",
+    intro: "{{total}} ओपन सोर्स ऐप देखें। डेस्कटॉप समर्थन हर ऐप के लिए अलग है।",
+    search: "ऐप तलाशें",
+    results: "नतीजे",
+    more: "और ऐप",
+    clear: "खोज मिटाएँ",
+    make: "फ़्रेमवर्क से ऐप बनाएँ",
+    templates: "तैयार टेम्पलेट से शुरू करें",
+    begin: "शुरू करें",
+    all: "सभी ऐप",
+    get: "Agent-Native डाउनलोड करें",
+    source: "सोर्स देखें",
+    explore: "और देखें",
+    open: "{{app}} खोलें",
+    desktop: "डेस्कटॉप झलक",
+    web: "वेब ऐप",
+    project: "मूल प्रोजेक्ट",
+    pause: "{{app}} डेमो रोकें",
+    play: "{{app}} डेमो चलाएँ",
+    summaries: {
+      figcraft: "इंटरफ़ेस और इंटरैक्टिव प्रोटोटाइप बनाएँ।",
+      photocraft: "फ़ोटो, मास्क और PSD लेयर बदलें।",
+      vectorcraft: "वेक्टर बनाएँ और पाथ बदलें।",
+      filmcraft: "वीडियो काटें और रंग व आवाज़ बदलें।",
+      lightcraft: "RAW फ़ोटो में रोशनी और रंग बदलें।",
+      pdfcraft: "PDF पढ़ें, व्यवस्थित करें और सुरक्षित रखें।",
+      effectcraft: "मोशन ग्राफ़िक्स और विज़ुअल इफ़ेक्ट बनाएँ।",
+      designcraft: "प्रिंट के लिए पेज तैयार करें।",
+      wordcraft: "दस्तावेज़ लिखें और फ़ॉर्मैट करें।",
+      soundcraft: "ऑडियो रिकॉर्ड और संपादित करें।",
+      deckcraft: "प्रेज़ेंटेशन बनाएँ।",
+      cadcraft: "तकनीकी चित्र बनाएँ।",
+      gridcraft: "स्प्रेडशीट में डेटा और फ़ॉर्मूले सँभालें।",
+      texturecraft: "3D मॉडल पर टेक्सचर बनाएँ।",
+      materialcraft: "प्रक्रियात्मक 3D सामग्री बनाएँ।",
+      solidcraft: "पैरामीटर से 3D पुर्ज़े बनाएँ।",
+      notecraft: "OneNote फ़ाइलें इंपोर्ट करें। टैब बंद करने पर बदलाव मिट जाते हैं।",
+      mailcraft: "नमूना ईमेल, कैलेंडर और संपर्क ऑफ़लाइन देखें।",
+      artcraft: "AI से चित्र और वीडियो बनाएँ।",
+      "craft-launcher": "ArtCraft कैटलॉग की ऑफ़लाइन कॉपी देखें।",
+      anicraft: "2D वेक्टर एनिमेट करें।",
+      fontcraft: "फ़ॉन्ट की तुलना और व्यवस्था करें।",
+      loopcraft: "बीट और गाने तैयार करें।",
+      stencilcraft: "कटाई के लिए स्टेंसिल बनाएँ।",
+      t3: "कोडिंग एजेंट और प्रोजेक्ट सँभालें।",
+      excalidraw: "साझा बोर्ड पर चित्र बनाएँ।",
+      mermaid: "टेक्स्ट से फ़्लोचार्ट और क्रम आरेख बनाएँ।",
+      squoosh: "चित्र कंप्रेस करें और गुणवत्ता की तुलना करें।",
+      jsoncrack: "JSON को इंटरैक्टिव ग्राफ़ में देखें।",
+      stackedit: "लाइव झलक के साथ Markdown लिखें।",
+      svgedit: "आइकन बनाएँ और SVG बदलें।",
+      jspaint: "पिक्सेल ब्रश से पेंट करें।",
+      graphviz: "DOT ग्राफ़ दिखाएँ और आरेख एक्सपोर्ट करें।",
+    },
+  },
   siteContent: {
     recipeWhen: "कब",
     howOften: "कितनी बार",
@@ -74,6 +173,7 @@ const hiIN = {
   header: {
     docs: "दस्तावेज़",
     templates: "ऐप्स",
+    download: "डाउनलोड",
     skills: "स्किल्स",
     searchAria: "दस्तावेज़ खोजें",
     searchPlaceholder: "दस्तावेज़ खोजें...",
@@ -611,11 +711,38 @@ const hiIN = {
     },
   },
   templatesPage: {
+    launchApps: {
+      mail: {
+        name: "मेल",
+        description: "ईमेल पढ़ें, व्यवस्थित करें और जवाब दें।",
+      },
+      calendar: {
+        name: "कैलेंडर",
+        description: "अपने हफ़्ते की योजना बनाएँ और मीटिंग तय करें।",
+      },
+      content: {
+        name: "दस्तावेज़",
+        description: "साझा दस्तावेज़ लिखें और व्यवस्थित करें।",
+      },
+      "team-chat": {
+        name: "टीम चैट",
+        description: "चैनलों और थ्रेड में टीम से बातचीत करें।",
+      },
+      design: {
+        name: "डिज़ाइन",
+        description: "किसी विचार को इंटरैक्टिव प्रोटोटाइप में बदलें।",
+      },
+      clips: {
+        name: "क्लिप्स",
+        description: "अपनी स्क्रीन रिकॉर्ड करें और तरीका साझा करें।",
+      },
+    },
     title: "ओपन-सोर्स, एजेंट-नेटिव ऐप्स आपके स्वामित्व में हैं",
     eyebrow: "एक working app से शुरू करें और agent को इसे evolve करने दें।",
     body: "आप हर चीज़ customize कर सकते हैं।",
     firstPartyTitle: "Agent-Native द्वारा बनाए गए",
-    viewLegacyApps: "पुराने ऐप देखें",
+    downloadDesktopApp: "डेस्कटॉप ऐप डाउनलोड करें",
+    legacyApps: "पुराने ऐप",
     community: "Blank app चाहिए? Framework guide से scratch से शुरू करें।",
     createYourOwn: "Scratch से शुरू करें",
     communityTitle: "कम्युनिटी ऐप्स",
@@ -2212,6 +2339,8 @@ const hiIN = {
     openDesktop: "Agent-Native खोलें",
     downloadInstaller: "Installer डाउनलोड करें",
     downloadStarted: "डाउनलोड शुरू हो गया",
+    installMac:
+      "डाउनलोड की गई .dmg फ़ाइल खोलें, Agent-Native को Applications में खींचें और वहीं से खोलें।",
     downloadAgain: "काम नहीं किया? फिर से डाउनलोड करें",
     loadError: "नवीनतम desktop installer लोड नहीं हो सका।",
     mountError:
@@ -2225,28 +2354,12 @@ const hiIN = {
     runFromSource: "अपना खुद का बनाएं",
     runFromSourceBody:
       "command line से एक Agent-Native ऐप बनाएं और इसे macOS, Windows या Linux पर स्थानीय रूप से चलाएं।",
+    comingSoon: "जल्द आ रहा है",
     platforms: {
       mac: {
         primary: "Apple Silicon के लिए डाउनलोड करें",
-        alternative: "Intel Mac संस्करण",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
-      },
-      windows: {
-        primary: "Windows के लिए डाउनलोड करें",
-        alternative: "ARM64",
-        gridPrimary: "x64 इंस्टॉलर",
-        gridAlternative: "Arm64 इंस्टॉलर",
-        note: "Windows 10 या उसके बाद।",
-      },
-      linux: {
-        primary: "Linux archive डाउनलोड करें",
-        appImage: "AppImage डाउनलोड करें",
-        deb: ".deb डाउनलोड करें",
-        gridPrimary: "x86_64",
-        gridAppImage: "Universal",
-        gridDeb: "Debian / Ubuntu",
-        note: "Archive FUSE के बिना काम करता है। कुछ distributions पर AppImage को FUSE 2 चाहिए हो सकता है।",
       },
     },
   },
@@ -2638,6 +2751,7 @@ const hiIN = {
     databaseProviders: "डेटाबेस प्रदाता",
     databaseNeon: "Neon Postgres",
     databaseSupabase: "Supabase Postgres",
+    databasePrismaPostgres: "Prisma Postgres",
     databaseAwsRds: "Amazon RDS for PostgreSQL",
     databaseCloudSql: "Cloud SQL for PostgreSQL",
     databaseAzurePostgres: "Azure Database for PostgreSQL",

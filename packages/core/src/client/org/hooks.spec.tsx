@@ -13,6 +13,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setAgentNativeApiDisabled } from "../api-surface.js";
 import { notifySessionInvalidated } from "../use-session.js";
 import {
+  useAcceptInvitation,
+  useCreateOrg,
+  useDeleteOrg,
+  useJoinByDomain,
   useOrg,
   useOrgInvitations,
   useOrgMembers,
@@ -303,6 +307,58 @@ describe("useOrgMembers", () => {
     });
     expect(invalidate).toHaveBeenCalledTimes(1);
   });
+
+  it.each([
+    ["useCreateOrg", () => useCreateOrg().mutateAsync, "New team"],
+    ["useAcceptInvitation", () => useAcceptInvitation().mutateAsync, "inv-1"],
+    ["useJoinByDomain", () => useJoinByDomain().mutateAsync, "org-2"],
+    ["useDeleteOrg", () => useDeleteOrg().mutateAsync, "Example team"],
+  ] as const)(
+    "%s re-reads the session before refetching, since the server changed the active org",
+    async (_name, useMutate, arg) => {
+      vi.mocked(notifySessionInvalidated).mockClear();
+      let finishSessionRead!: () => void;
+      vi.mocked(notifySessionInvalidated).mockReturnValueOnce(
+        new Promise<void>((resolve) => {
+          finishSessionRead = resolve;
+        }),
+      );
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async () => Response.json({ success: true })),
+      );
+      const invalidate = vi.spyOn(queryClient, "invalidateQueries");
+      let mutate!: (value: string) => Promise<unknown>;
+
+      function Probe() {
+        mutate = useMutate();
+        return null;
+      }
+
+      await act(async () => {
+        root.render(
+          <QueryClientProvider client={queryClient}>
+            <Probe />
+          </QueryClientProvider>,
+        );
+      });
+
+      let running!: Promise<unknown>;
+      await act(async () => {
+        running = mutate(arg);
+        await vi.waitFor(() =>
+          expect(notifySessionInvalidated).toHaveBeenCalledTimes(1),
+        );
+      });
+      expect(invalidate).not.toHaveBeenCalled();
+
+      await act(async () => {
+        finishSessionRead();
+        await running;
+      });
+      expect(invalidate).toHaveBeenCalledTimes(1);
+    },
+  );
 
   it("runs the persisted callback before ordered refresh without skipping refresh on callback errors", async () => {
     const order: string[] = [];

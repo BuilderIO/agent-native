@@ -3,7 +3,7 @@ import {
   SESSION_REPLAY_IFRAME_ATTRIBUTE,
 } from "@agent-native/core/client/host";
 import { useT } from "@agent-native/core/client/i18n";
-import { IconCode } from "@tabler/icons-react";
+import { CodeIcon } from "@radix-ui/react-icons";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import {
@@ -124,7 +124,7 @@ export function DesignThumbnailContent({
           className,
         )}
       >
-        <IconCode className="w-8 h-8 text-fg-subtle" />
+        <CodeIcon className="w-8 h-8 text-fg-subtle" />
       </div>
     );
   }
@@ -139,7 +139,7 @@ export function DesignThumbnailContent({
     >
       {!loaded ? (
         <div className="absolute inset-0 flex items-center justify-center bg-surface-sunken">
-          <IconCode className="h-8 w-8 text-fg-subtle" />
+          <CodeIcon className="h-8 w-8 text-fg-subtle" />
         </div>
       ) : null}
       <iframe

@@ -331,7 +331,7 @@ function Canvas({
   currentSelection,
   onSelect,
   onAll,
-  zoom,
+  zoom: requestedZoom,
   setZoom,
 }: {
   layers: WorkspaceLayer[];
@@ -340,12 +340,12 @@ function Canvas({
   currentSelection: readonly LayerGeometry[];
   onSelect: (id: string, extend: boolean) => void;
   onAll: () => void;
-  zoom: number;
+  zoom: number | null;
   setZoom: (n: number) => void;
 }) {
   const root = layers[0];
   const [pan, setPan] = React.useState(false);
-  const scroller = React.useRef<HTMLDivElement>(null);
+
   const drag = React.useRef<{
     x: number;
     y: number;
@@ -366,6 +366,28 @@ function Canvas({
   const paper = byLayer(root);
   const artWidth = Math.max(1, paper.width),
     artHeight = Math.max(1, paper.height);
+  const [available, setAvailable] = React.useState<number | null>(null);
+  const scroller = React.useCallback((node: HTMLDivElement | null) => {
+    if (!node) return;
+    const style = getComputedStyle(node);
+    setAvailable(
+      node.clientWidth -
+        parseFloat(style.paddingInlineStart) -
+        parseFloat(style.paddingInlineEnd),
+    );
+    const observer = new ResizeObserver(([entry]) => {
+      setAvailable(entry.contentRect.width);
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+  const zoom =
+    requestedZoom ??
+    (available === null
+      ? 35
+      : (steps
+          .filter((step) => step <= 35 && (artWidth * step) / 100 <= available)
+          .at(-1) ?? steps[0]));
   const factor = zoom / 100;
   const children = React.useMemo(() => {
     const map = new Map<string, WorkspaceLayer[]>();
@@ -801,7 +823,7 @@ export function EditorWorkspace({
     () => matchMedia(viewport).matches,
     () => false,
   );
-  const zoom = requestedZoom ?? (narrow ? 25 : 35);
+
   const { byId, groups, owners, locked, children } = React.useMemo(() => {
     const { byId, order, children } = indexLayers(doc.layers);
     const locked = new Set<string>();
@@ -1034,7 +1056,7 @@ export function EditorWorkspace({
       doc={doc}
       selectionIndex={selectionIndex}
       currentSelection={currentSelection}
-      zoom={zoom}
+      zoom={requestedZoom}
       setZoom={setZoom}
       onAll={selectPage}
       onSelect={selectLayer}

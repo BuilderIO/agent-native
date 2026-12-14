@@ -25,6 +25,11 @@ import {
 import { ensureDocumentsFilesMembership } from "./_content-files.js";
 import { assertNotWorkspaceCatalogDocuments } from "./_content-space-catalog-guards.js";
 import {
+  contentChangeActor,
+  enqueueRowCreatedWebhooks,
+  sendQueuedContentWebhooks,
+} from "./_content-webhooks.js";
+import {
   databaseRowBatchSchema,
   resolveDatabaseRowsForBatch,
 } from "./_database-row-batch.js";
@@ -82,6 +87,7 @@ export default defineAction({
       duplicatedDocumentId: nanoid(),
     }));
 
+    let rowCreatedEvents = 0;
     await db.transaction(async (tx) => {
       await lockContentDatabaseMutation(
         tx as unknown as ReturnType<typeof getDb>,
@@ -315,7 +321,18 @@ export default defineAction({
         lockedDuplicates.map((duplicate) => duplicate.duplicatedDocumentId),
         now,
       );
+      rowCreatedEvents = await enqueueRowCreatedWebhooks(
+        tx as unknown as ReturnType<typeof getDb>,
+        lockedDuplicates.map((duplicate) => ({
+          database,
+          itemId: duplicate.duplicatedItemId,
+          documentId: duplicate.duplicatedDocumentId,
+        })),
+        contentRecordOrigin(ctx, "duplicate"),
+        { actor: contentChangeActor(ctx) },
+      );
     });
+    sendQueuedContentWebhooks(rowCreatedEvents);
     await announceContentRecordsCreated(
       duplicates.map((duplicate) => ({
         database,

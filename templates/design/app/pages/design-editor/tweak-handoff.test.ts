@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   formatTweakHandoffPrompt,
+  getTokenHandoffChanges,
   getTweakHandoffChanges,
 } from "./tweak-handoff";
 
@@ -57,12 +58,28 @@ describe("remix tweak handoff", () => {
     ).toEqual([]);
   });
 
-  it("includes direct CSS variable selections in the handoff delta", () => {
+  // oracle-change: direct --var selections left tweaks; tokens hand off from the token record
+  it("ignores CSS-variable keys: design tokens are handed off from the token record", () => {
     expect(
       getTweakHandoffChanges({
-        tweaks: [],
-        before: { "--brand-color": "red" },
-        after: { "--brand-color": "blue" },
+        tweaks,
+        before: { "hero-gap": 24 },
+        after: { "hero-gap": 24, "--hero-gap": "40px" },
+      }),
+    ).toEqual([]);
+  });
+
+  it("reports token values the source has not confirmed", () => {
+    expect(
+      getTokenHandoffChanges({
+        items: {
+          "--brand-color": { value: "blue" },
+          "--radius-card": { value: "8px" },
+          "--space-4": { value: "16px" },
+        },
+        order: [],
+        imports: [],
+        baseline: { "--brand-color": "red", "--radius-card": "8px" },
       }),
     ).toEqual([
       {
@@ -72,52 +89,13 @@ describe("remix tweak handoff", () => {
         newValue: "blue",
         cssVar: "--brand-color",
       },
-    ]);
-  });
-
-  it("includes a direct CSS variable change when its source baseline is unknown", () => {
-    expect(
-      getTweakHandoffChanges({
-        tweaks: [],
-        before: {},
-        after: { "--brand-color": "blue" },
-      }),
-    ).toEqual([
       {
-        id: "--brand-color",
-        label: "--brand-color",
+        id: "--space-4",
+        label: "--space-4",
         oldValue: "(source default)",
-        newValue: "blue",
-        cssVar: "--brand-color",
+        newValue: "16px",
+        cssVar: "--space-4",
       },
     ]);
-  });
-
-  it("reports a direct selection that overrides a declared tweak's CSS variable", () => {
-    expect(
-      getTweakHandoffChanges({
-        tweaks,
-        before: { "hero-gap": 24 },
-        after: { "hero-gap": 24, "--hero-gap": "40px" },
-      }),
-    ).toEqual([
-      {
-        id: "--hero-gap",
-        label: "--hero-gap",
-        oldValue: "24",
-        newValue: "40px",
-        cssVar: "--hero-gap",
-      },
-    ]);
-  });
-
-  it("reports a shadowed declared tweak only through its effective variable", () => {
-    expect(
-      getTweakHandoffChanges({
-        tweaks,
-        before: { "hero-gap": 24, "--hero-gap": "40px" },
-        after: { "hero-gap": 32, "--hero-gap": "40px" },
-      }),
-    ).toEqual([]);
   });
 });

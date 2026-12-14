@@ -1666,6 +1666,17 @@ const comments = {
   suggestionRemoveText: "Supprimer «\u00a0{{text}}\u00a0»",
   suggestionAddParagraph: "Ajouter le paragraphe «\u00a0{{text}}\u00a0»",
   suggestionRemoveParagraph: "Supprimer le paragraphe «\u00a0{{text}}\u00a0»",
+  suggestionFormat: "Mettre en forme «\u00a0{{text}}\u00a0»\u00a0: {{formats}}",
+  suggestionRemoveFormat:
+    "Supprimer la mise en forme de «\u00a0{{text}}\u00a0»\u00a0: {{formats}}",
+  suggestionAddLineBreak:
+    "Ajouter un saut de ligne après «\u00a0{{text}}\u00a0»",
+  suggestionRemoveLineBreak:
+    "Supprimer le saut de ligne après «\u00a0{{text}}\u00a0»",
+  suggestionAddParagraphBreak:
+    "Ajouter un saut de paragraphe après «\u00a0{{text}}\u00a0»",
+  suggestionRemoveParagraphBreak:
+    "Supprimer le saut de paragraphe après «\u00a0{{text}}\u00a0»",
   suggestionDetails: "Détails de la suggestion",
   proposalEditCount_one: "{{count}} modification",
   proposalEditCount_many: "{{count}} modifications",
@@ -2169,6 +2180,9 @@ const overrides = {
     labDependencies: "Dépendances",
     labDependenciesDescription:
       "Ajoute à une collection les colonnes « Bloqué par » et « Bloque », pour qu’une ligne puisse indiquer les lignes qu’elle attend.",
+    labSaveCheck: "Vérification de l’enregistrement",
+    labSaveCheckDescription:
+      "Compare ce que Content enregistre pendant que vous écrivez avec ce que sa nouvelle méthode enregistrerait. Vos pages s’enregistrent comme d’habitude, et les résultats ne contiennent jamais vos textes.",
     labSlashAdvancedCode: "Blocs de code avancés",
     labSlashAdvancedCodeDescription:
       "Ajoutez des blocs de code et d’onglets de code au menu slash.",
@@ -2343,6 +2357,7 @@ const overrides = {
     t3NewThread: "Nouveau fil",
     t3PickedThread: "Fil choisi",
     t3LastAnsweredHere: "A répondu en dernier sur cette page",
+    t3AnsweringThisDiscussion: "Répond dans cette discussion",
     t3OtherThreads: "Fils récents",
     t3NoThreads: "Aucun fil ne correspond.",
     t3ThreadsLoadFailed: "Impossible de joindre T3 Code pour lister les fils.",
