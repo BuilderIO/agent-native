@@ -1054,15 +1054,9 @@ export function validateMcpDirectoryProfile(
     config,
     withoutToolSearch(sourceActions),
   );
-  const reserved = new Set([
-    ...COMPACT_MCP_APP_CATALOG_BUILTINS,
-    "ask-agent",
-    "ask-app",
-    "ask_app",
-  ]);
   for (const name of names) {
     if (
-      reserved.has(name) ||
+      RESERVED_MCP_TOOL_NAMES.has(name) ||
       /^(?:provider-api-|db-(?:schema|query|exec|patch)$|seed-)/i.test(name)
     ) {
       throw new McpDirectoryProfileValidationError(
@@ -1416,6 +1410,14 @@ const COMPACT_MCP_APP_CATALOG_BUILTINS = new Set([
   // Compact/connector catalogs use tool-search for on-demand discovery.
   // The reviewed directory profile is intentionally a closed allowlist.
   TOOL_SEARCH_TOOL_NAME,
+]);
+
+/** The framework's own tools, whatever action an app registers by that name. */
+const RESERVED_MCP_TOOL_NAMES = new Set([
+  ...COMPACT_MCP_APP_CATALOG_BUILTINS,
+  "ask-agent",
+  "ask-app",
+  "ask_app",
 ]);
 
 function isActionAdvertisedInCompactMcpAppCatalog(
@@ -2674,7 +2676,7 @@ const MCP_DIRECTORY_APP_RESOURCE_SHELL_VERSION = "shell-v69";
 // A host may keep a resource's HTML by its URI, so an action that moves from
 // the app view to a result view gets a URI of its own.
 const MCP_RESULT_VIEW_SHELL_VERSION = "result-v1";
-const MCP_RESULT_VIEW_VERSION_SEGMENT = /\/result-v\d+\/*$/;
+const MCP_RESULT_VIEW_VERSIONED_PATH = /^([^?#]*)\/result-v\d+\/*(?=[?#]|$)/;
 
 export function getMcpDirectoryWidgetResourceUri(
   appId: string | undefined,
@@ -2753,7 +2755,7 @@ function matchesMcpAppResourceUri(
   const baseOf = (value: string) =>
     normalizeMcpAppResourceUriForMatch(
       resourceUri.resultView
-        ? value.replace(MCP_RESULT_VIEW_VERSION_SEGMENT, "")
+        ? value.replace(MCP_RESULT_VIEW_VERSIONED_PATH, "$1")
         : value,
     );
   const requestedBase = baseOf(requested);
@@ -3136,30 +3138,64 @@ async function getMcpAppResources(
 }
 
 /**
+ * Whether `tools/call` runs this entry for this name, and no call of it can
+ * write.
+ */
+function isResultViewReadTool(name: string, entry: ActionEntry): boolean {
+  return (
+    !RESERVED_MCP_TOOL_NAMES.has(name) &&
+    name !== CALL_TOOL_NAME &&
+    !MCP_SCRIPT_TOOL_NAMES.has(name) &&
+    !isFrameworkMcpTool(entry) &&
+    isMcpReadOnlyTool(entry)
+  );
+}
+
+/**
+ * Throws for a result view whose read tool no caller could use. It reads only
+ * what the app registered: an operator's `denyActions` or a caller's grant
+ * takes the tool from a view without making the app wrong.
+ */
+function validateResultViewReads(config: MCPConfig): void {
+  const actions = withoutExternalOptOuts(
+    config,
+    config.productionActions ?? config.actions,
+    new Set(),
+  );
+  for (const [name, entry] of Object.entries(actions)) {
+    const readTool = entry.mcpApp?.resource?.resultView?.read?.tool;
+    if (readTool === undefined) continue;
+    const target = actionNamed(actions, readTool);
+    if (target && isResultViewReadTool(readTool, target)) continue;
+    throw new Error(
+      `${name}'s result view reads with "${readTool}", which is not an action of this app that external agents can call and that never writes.`,
+    );
+  }
+}
+
+/**
  * Whether a result view may call its declared read tool. `served` holds the
- * actions this request's `tools/call` resolves.
+ * actions this request's `tools/call` resolves, and `surface` the ones the app
+ * registered for it.
  */
 function canReadResultView(
   actionName: string,
-  config: MCPConfig,
   served: Record<string, ActionEntry>,
+  surface: Record<string, ActionEntry>,
 ): boolean {
   const readTool = actionNamed(served, actionName)?.mcpApp?.resource?.resultView
     ?.read?.tool;
-  if (!readTool) return false;
+  if (readTool === undefined) return false;
   const target = actionNamed(served, readTool);
-  const declared =
-    target ??
-    actionNamed(config.actions, readTool) ??
-    actionNamed(config.productionActions ?? {}, readTool);
-  if (declared?.readOnly !== true) {
-    throw new Error(
-      `${actionName}'s result view reads with "${readTool}", which is not an action of this app marked readOnly.`,
-    );
+  if (
+    target &&
+    target === actionNamed(surface, readTool) &&
+    isResultViewReadTool(readTool, target)
+  ) {
+    return true;
   }
-  if (target) return true;
   console.warn(
-    `[mcp] ${actionName}'s result view cannot read its item again here: this caller is not served "${readTool}".`,
+    `[mcp] ${actionName}'s result view cannot read its item again here: this caller is not served a read-only "${readTool}".`,
   );
   return false;
 }
@@ -3169,6 +3205,7 @@ function renderMcpAppHtml(
   actionName: string,
   config: MCPConfig,
   served: Record<string, ActionEntry>,
+  surface: Record<string, ActionEntry>,
   basePath?: string,
 ): string {
   if (typeof resource.html === "function") {
@@ -3181,7 +3218,7 @@ function renderMcpAppHtml(
         openPath: publicFrameworkPath(AGENT_NATIVE_OPEN_PATH),
         canRead:
           config.catalogMode !== "directory" &&
-          canReadResultView(actionName, config, served),
+          canReadResultView(actionName, served, surface),
       },
       catalogMode: config.catalogMode,
       startToolName:
@@ -3741,6 +3778,8 @@ export async function createMCPServerForRequest(
   if (directoryCatalog) {
     validateMcpDirectoryProfile(config, baseActions);
     validateMcpDirectoryWidgetDomain(config.widgetDomain);
+  } else {
+    validateResultViewReads(config);
   }
   const fullCatalogRequested =
     !appCatalog &&
@@ -5669,6 +5708,7 @@ export async function createMCPServerForRequest(
                     found.actionName,
                     config,
                     advertisable(servedActions),
+                    baseActions,
                     requestMeta.basePath,
                   ),
                   ...(found.resource._meta

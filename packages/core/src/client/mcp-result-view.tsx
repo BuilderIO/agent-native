@@ -31,7 +31,8 @@ export interface McpResultViewResult<T> {
   openLabel: string;
   /**
    * Opens the item in the user's browser, or `null` when there is no link.
-   * Hosts accept it only from a click.
+   * Call it while handling the user's click: from anywhere else, a script's
+   * `.click()` included, it opens nothing.
    */
   open: (() => void) | null;
 }
@@ -51,13 +52,24 @@ const EMPTY: McpResultViewState = { ...LOADING, status: "empty" };
 let state = LOADING;
 let port: MessagePort | null = null;
 let lastHeight = 0;
-/** Kept because a followed `#heading` link replaces the fragment. */
-let frameNonce = "";
 const listeners = new Set<() => void>();
 
 function setState(next: McpResultViewState): void {
   state = next;
   for (const listener of listeners) listener();
+}
+
+/**
+ * The nonce the shell put in this page's URL. The frame's name keeps it through
+ * a followed `#heading` link, which replaces the fragment, and a reload after
+ * that. A sandboxed frame has no session storage.
+ */
+function frameNonce(): string {
+  const fragment = new URLSearchParams(window.location.hash.slice(1));
+  const nonce = fragment.get(MCP_RESULT_VIEW_NONCE_PARAM);
+  if (nonce) window.name = `${MCP_RESULT_VIEW_NONCE_PARAM}=${nonce}`;
+  const kept = new URLSearchParams(window.name);
+  return kept.get(MCP_RESULT_VIEW_NONCE_PARAM) ?? "";
 }
 
 /**
@@ -69,9 +81,7 @@ function shellWindow(): Window | null {
   if ((window as unknown as Record<string, unknown>)[EXTERNAL_EMBED_WINDOW_KEY])
     return window;
   if (window.parent === window) return null;
-  const fragment = new URLSearchParams(window.location.hash.slice(1));
-  frameNonce = fragment.get(MCP_RESULT_VIEW_NONCE_PARAM) ?? frameNonce;
-  return frameNonce ? window.parent : null;
+  return frameNonce() ? window.parent : null;
 }
 
 function isShellMessage(message: unknown): message is McpResultViewState {
@@ -115,6 +125,13 @@ function postToShell(request: McpResultViewRequest): void {
   port?.postMessage(request);
 }
 
+/** Opens nothing unless the browser is handling the user's own click. */
+function openFromClick(url: string): void {
+  const event = window.event;
+  if (event?.type !== "click" || !event.isTrusted) return;
+  postToShell({ kind: "open", url });
+}
+
 function reportHeight(height: number): void {
   lastHeight = height;
   postToShell({ kind: "height", height });
@@ -130,7 +147,7 @@ function openPort(shell: Window): void {
   };
   const ready: McpResultViewReady = {
     type: MCP_RESULT_VIEW_READY_TYPE,
-    nonce: frameNonce,
+    nonce: frameNonce(),
   };
   shell.postMessage(ready, "*", [channel.port2]);
   if (lastHeight > 0) reportHeight(lastHeight);
@@ -198,7 +215,7 @@ export function useMcpResultView<T>(
     data,
     truncated: current.truncated,
     openLabel: current.openLabel,
-    open: openUrl ? () => postToShell({ kind: "open", url: openUrl }) : null,
+    open: openUrl ? () => openFromClick(openUrl) : null,
   };
 }
 
@@ -283,5 +300,5 @@ function openLinkInBrowser(event: MouseEvent<HTMLDivElement>): void {
   if (link.protocol !== "https:" && link.protocol !== "http:") return;
   if (!port) return;
   event.preventDefault();
-  postToShell({ kind: "open", url: link.href });
+  openFromClick(link.href);
 }

@@ -29,6 +29,11 @@ export function resultViewShellScript(view: {
   src: string;
   /** The app's open route, whose query a desktop link carries. */
   openUrl: string;
+  /**
+   * Held here because a page in this window can hydrate the whole document,
+   * and React then strips the shell's attributes from it.
+   */
+  openLabel: string;
   read: ActionMcpAppResultViewRead | undefined;
 }): string {
   return String.raw`
@@ -46,6 +51,7 @@ export function resultViewShellScript(view: {
     let resultViewResult = {};
     let resultViewStatus = "loading";
     let resultViewAnswer = null;
+    let resultViewLink = "";
     let resultViewOpenUrl = "";
     let resultViewReadTimer = null;
     let resultViewReadStarted = false;
@@ -70,8 +76,23 @@ export function resultViewShellScript(view: {
       return answer && typeof answer === "object" && "data" in answer ? answer : null;
     }
 
+    // ChatGPT can set {} before the real metadata.
+    function hasResultViewMetadata(bridge) {
+      return Object.keys(objectValue(bridge.toolResponseMetadata)).length > 0;
+    }
+
     function resultViewArrived(bridge) {
-      return (bridge.toolOutput ?? bridge.toolResponseMetadata ?? null) !== null;
+      return (bridge.toolOutput ?? null) !== null || hasResultViewMetadata(bridge);
+    }
+
+    function resultViewSignature(bridge) {
+      return [
+        resultViewArrived(bridge),
+        hasResultViewMetadata(bridge),
+        !!resultViewAnswerFrom(resultViewParams),
+        resultViewParams.isError === true,
+        resultViewLinkFrom(resultViewParams)
+      ];
     }
 
     // A host that keeps _meta from the view still passes the link the server
@@ -89,6 +110,18 @@ export function resultViewShellScript(view: {
       return webUrl(desktop ? resultView.openUrl + (desktop[1] || "") : link[1]);
     }
 
+    // The link the server made from the action's own link.
+    function resultViewLinkFrom(params) {
+      const openLink = toolResultMeta(params)["agent-native/openLink"];
+      return firstNonEmbedStartUrl([openLinkWebUrlFrom(openLink), openLinkFromText(params)]);
+    }
+
+    function resultViewOpenUrlFrom(data) {
+      return resultViewLinkFrom(resultViewParams) ||
+        resultViewLink ||
+        openLinkFrom(resultViewParams, data);
+    }
+
     function isResultViewArgument(value) {
       if (typeof value === "string") {
         return value !== "" && value.length <= resultViewArgumentMaxChars;
@@ -98,8 +131,8 @@ export function resultViewShellScript(view: {
 
     function resultViewReadArguments() {
       if (!resultView.read || resultViewParams.isError === true) return null;
-      const link = resultViewOpenUrl
-        ? new URL(resultViewOpenUrl, window.location.href).searchParams
+      const link = resultViewLink
+        ? new URL(resultViewLink, window.location.href).searchParams
         : new URLSearchParams();
       const args = {};
       for (const [name, sources] of Object.entries(resultView.read.args)) {
@@ -139,7 +172,7 @@ export function resultViewShellScript(view: {
         } catch (err) {
           console.warn("[agent-native] the result view could not read its answer again", err);
         }
-        if (resultViewStatus === "ready") return;
+        if (resultViewStatus === "ready" || resultViewParams.isError === true) return;
       }
       resultViewAnswer = answer;
       resultViewStatus = answer ? "ready" : "empty";
@@ -150,12 +183,10 @@ export function resultViewShellScript(view: {
     // holds the answer.
     function readResultViewSoon() {
       const metadataMayFollow = openAiBridge
-        ? !openAiBridge.toolResponseMetadata
+        ? !hasResultViewMetadata(openAiBridge)
         : isChatGptHostHint();
-      if (resultViewReadTimer !== null) {
-        if (metadataMayFollow) return;
-        clearTimeout(resultViewReadTimer);
-      }
+      if (resultViewReadTimer !== null && metadataMayFollow) return;
+      clearTimeout(resultViewReadTimer);
       resultViewReadTimer = setTimeout(
         () => void readResultView(),
         metadataMayFollow ? resultViewMetadataWaitMs : 0
@@ -169,7 +200,7 @@ export function resultViewShellScript(view: {
         ...(resultViewAnswer ? { data: resultViewAnswer.data } : {}),
         truncated: !!resultViewAnswer && resultViewAnswer.truncated === true,
         openUrl: resultViewOpenUrl,
-        openLabel: body.dataset.openLabel
+        openLabel: resultView.openLabel
       });
     }
 
@@ -177,6 +208,13 @@ export function resultViewShellScript(view: {
       if (resultViewPort) resultViewPort.close();
       resultViewPort = null;
       appFrameReady = false;
+    }
+
+    function closeResultView() {
+      clearFrameReadyTimer();
+      clearFrameLoadTimer();
+      clearTimeout(resultViewReadTimer);
+      disconnectResultViewPage();
     }
 
     function waitForResultViewPage(timeoutMs) {
@@ -205,14 +243,36 @@ export function resultViewShellScript(view: {
       waitForResultViewPage(frameReadyTimeoutMs);
     }
 
-    // Hosts sandbox the frame, so its origin is usually "null" and names no
-    // site. The nonce does: it was only ever in the URL this shell loaded.
+    // Lets this shell's frame load only the app's origin. Browsers check every
+    // redirect against it, where the URL's nonce would follow to the new site.
+    function pinResultViewFrame() {
+      const policy = document.createElement("meta");
+      policy.setAttribute("http-equiv", "Content-Security-Policy");
+      policy.setAttribute("content", "frame-src " + resultViewOrigin);
+      document.head.append(policy);
+    }
+
+    // The frame only looks empty when the browser stops it; this event says why.
+    document.addEventListener("securitypolicyviolation", (event) => {
+      if (!appFrame || event.disposition !== "enforce") return;
+      if (event.effectiveDirective === "frame-src") renderFrameFallback();
+    });
+
+    // A host that sandboxes this shell leaves the frame no origin either, so
+    // "null" means the app only there, and only because the frame is pinned.
     function isResultViewPage(event, nonce) {
       if (!appFrame) return resultViewTransplanted && event.source === window;
       if (event.source !== appFrame.contentWindow || nonce !== resultViewNonce) return false;
-      if (event.origin === "null" || event.origin === resultViewOrigin) return true;
+      if (event.origin === resultViewOrigin) return true;
+      if (event.origin === "null" && window.origin === "null") return true;
       renderAppLaunchError("The result view's page loaded from another origin.");
       return false;
+    }
+
+    function openResultViewLink(url) {
+      const activation = navigator.userActivation;
+      if (activation && !activation.isActive) return;
+      void openHostLink({ url });
     }
 
     function takeResultViewRequest(request) {
@@ -220,9 +280,7 @@ export function resultViewShellScript(view: {
         reportedContentHeight = finiteNumber(request.height) || reportedContentHeight;
         notifyHostHeightSoon();
       } else if (request.kind === "open") {
-        const activation = navigator.userActivation;
-        if (activation && !activation.isActive) return;
-        void openHostLink({ url: request.url });
+        openResultViewLink(request.url);
       }
     }
 
@@ -232,7 +290,10 @@ export function resultViewShellScript(view: {
       const message = objectValue(event.data);
       const port = event.ports && event.ports[0];
       if (message.type !== ${scriptJson(MCP_RESULT_VIEW_READY_TYPE)} || !port) return;
-      if (!isResultViewPage(event, message.nonce)) return;
+      if (!isResultViewPage(event, message.nonce)) {
+        port.close();
+        return;
+      }
       disconnectResultViewPage();
       resultViewPort = port;
       resultViewConnectedOnce = true;
@@ -248,13 +309,14 @@ export function resultViewShellScript(view: {
     async function launchEmbed() {
       const data = parseToolResult(resultViewParams);
       resultViewResult = objectValue(data);
-      resultViewOpenUrl = openLinkFrom(resultViewParams, data) ||
-        openLinkFromText(resultViewParams) ||
-        resultViewOpenUrl;
+      resultViewLink = resultViewLinkFrom(resultViewParams) || resultViewLink;
+      resultViewOpenUrl = openUrl || resultViewOpenUrl;
       const answer = resultViewAnswerFrom(resultViewParams);
-      if (answer) {
+      if (answer || resultViewParams.isError === true) {
+        clearTimeout(resultViewReadTimer);
+        resultViewReadTimer = null;
         resultViewAnswer = answer;
-        resultViewStatus = "ready";
+        resultViewStatus = answer ? "ready" : "empty";
       } else if (resultViewStatus !== "ready" && !resultViewReadStarted) {
         readResultViewSoon();
       }
@@ -264,6 +326,7 @@ export function resultViewShellScript(view: {
       if (!shouldTransplantAppDocument()) {
         const src = new URL(resultView.src);
         src.hash = ${scriptJson(`${MCP_RESULT_VIEW_NONCE_PARAM}=`)} + resultViewNonce;
+        pinResultViewFrame();
         renderFrame(src.href);
         return;
       }
@@ -289,12 +352,16 @@ export function resultViewShellScript(view: {
         '<div class="fallback">' +
           '<div class="fallback-copy">This preview could not load here.</div>' +
           (resultViewOpenUrl
-            ? '<button type="button" class="primary" data-result-view-open>' + esc(body.dataset.openLabel) + '</button>'
+            ? '<button type="button" class="primary" data-result-view-open>' + esc(resultView.openLabel) + '</button>'
             : '') +
         '</div>';
       if (!stage.isConnected) document.body.replaceChildren(stage);
       const open = stage.querySelector("[data-result-view-open]");
-      if (open) open.onclick = () => void openHostLink({ url: resultViewOpenUrl });
+      if (open) {
+        open.onclick = (event) => {
+          if (event.isTrusted) openResultViewLink(resultViewOpenUrl);
+        };
+      }
       reportedContentHeight = ${RESULT_VIEW_INITIAL_HEIGHT};
       notifyHostHeightSoon();
     }

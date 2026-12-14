@@ -29,6 +29,18 @@ vi.mock("../server/embed-session.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../server/embed-session.js")>()),
   createEmbedSessionTicket: mint,
 }));
+vi.mock("../org/service-principal-policy.js", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("../org/service-principal-policy.js")
+  >()),
+  evaluateServicePrincipal: async (email: string) =>
+    email === service.userEmail
+      ? {
+          status: "active",
+          policy: { lifecycle: "active", allowedActions: ["create-page"] },
+        }
+      : { status: "not-service" },
+}));
 vi.mock("../audit/record.js", () => ({
   recordActionAudit: vi.fn(async () => {}),
 }));
@@ -56,6 +68,13 @@ const owner: MCPCallerIdentity = {
   orgId: null,
   orgDomain: undefined,
   mcpCredentialIssuedAtMs: 1_790_000_000_000,
+};
+
+const service: MCPCallerIdentity = {
+  userEmail: "svc-ci@service.org_1",
+  identityAssurance: "service",
+  orgId: "org_1",
+  orgDomain: undefined,
 };
 
 const pageView: EmbedResultViewOptions = {
@@ -170,14 +189,18 @@ const notesWith = (resource?: Resource) =>
 
 async function connect(
   config: MCPConfig,
-  request: {
+  {
+    identity = owner,
+    ...request
+  }: {
+    identity?: MCPCallerIdentity;
     inlineMcpApps?: boolean;
     fullSurface?: boolean;
     origin?: string;
     basePath?: string;
   } = {},
 ) {
-  const server = await createMCPServerForRequest(config, owner, {
+  const server = await createMCPServerForRequest(config, identity, {
     origin: ORIGIN,
     transport: "http",
     fullCatalog: true,
@@ -518,6 +541,19 @@ describe("a result view's resource", () => {
     }
   });
 
+  it("answers an older address that has a query after its version", async () => {
+    const client = await connect(
+      notesWith({
+        ...embedApp(pageView),
+        uri: "ui://notes/create-page?variant=wide",
+      }),
+    );
+    const uri = await viewUri(client);
+    expect(uri).toMatch(/\/result-v\d+\?variant=wide$/);
+    const kept = uri.replace(/result-v\d+/, "result-v0");
+    expect(await readHtml(client, kept)).toContain("/view/page");
+  });
+
   it("leaves an app view's own address alone, even one that ends like its", async () => {
     const own = "ui://notes/view/result-v1";
     const client = await connect(
@@ -532,17 +568,41 @@ describe("a result view's resource", () => {
     ).rejects.toThrow("not found");
   });
 
-  it("refuses a read tool that is not a read-only action", async () => {
-    const entry = createPage(embedApp(pageView));
-    for (const actions of [
-      { "create-page": entry },
-      { "create-page": entry, "get-page": { ...getPage, readOnly: false } },
-    ]) {
-      const client = await connect(notes(actions));
-      await expect(readHtml(client, await viewUri(client))).rejects.toThrow(
-        'reads with "get-page"',
-      );
-    }
+  const readTool = '"tool":"get-page"';
+  const viewReading = (tool: string) =>
+    createPage(embedApp({ ...pageView, read: { tool, args: {} } }));
+
+  it.each([
+    ["is missing", "get-page", undefined],
+    ["can write", "get-page", { readOnly: false }],
+    [
+      "writes on some calls",
+      "get-page",
+      {
+        planMode: {
+          effect: ({ apply }: { apply?: boolean }) =>
+            apply ? "write" : "read",
+        },
+      },
+    ],
+    [
+      "tells hosts it can write",
+      "get-page",
+      { mcpAnnotations: { readOnlyHint: false } },
+    ],
+    ["is kept from external agents", "get-page", { agentTool: false }],
+    ["has the name of the app's agent", "ask-agent", {}],
+    ["has the name of a framework tool", "open_app", {}],
+    ["has the name that calls other tools", "call-tool", {}],
+    ["has the name of a script tool", "run-script", {}],
+  ])("serves no one a view whose read tool %s", async (_name, tool, entry) => {
+    const actions = {
+      "create-page": viewReading(tool),
+      ...(entry ? { [tool]: { ...getPage, ...entry } as ActionEntry } : {}),
+    };
+    await expect(
+      connect({ ...notes(actions), askAgent: async () => "Done." }),
+    ).rejects.toThrow(`create-page's result view reads with "${tool}"`);
   });
 
   it("offers the read tool only to a caller whose calls reach it", async () => {
@@ -552,7 +612,6 @@ describe("a result view's resource", () => {
       ...notes(served),
       productionActions: { ...served, "get-page": getPage },
     };
-    const readTool = '"tool":"get-page"';
 
     const sparse = await connect(config);
     expect(await readHtml(sparse, await viewUri(sparse))).not.toContain(
@@ -561,24 +620,40 @@ describe("a result view's resource", () => {
     const read = await sparse.callTool({ name: "get-page", arguments: {} });
     expect(read.isError).toBe(true);
     expect(warn).toHaveBeenCalledWith(
-      expect.stringContaining('this caller is not served "get-page"'),
+      expect.stringContaining('is not served a read-only "get-page"'),
     );
 
     const full = await connect(config, { fullSurface: true });
     expect(await readHtml(full, await viewUri(full))).toContain(readTool);
   });
 
-  it("judges the read tool by the entry its calls reach", async () => {
-    const served = {
-      "create-page": createPage(embedApp(pageView)),
-      "get-page": { ...getPage, readOnly: false },
+  describe("with a read tool the sparse surface lets write", () => {
+    const view = createPage(embedApp(pageView));
+    const config: MCPConfig = {
+      ...notes({
+        "create-page": view,
+        "get-page": { ...getPage, readOnly: false },
+      }),
+      productionActions: { "create-page": view, "get-page": getPage },
     };
-    const client = await connect({
-      ...notes(served),
-      productionActions: { ...served, "get-page": getPage },
-    });
-    await expect(readHtml(client, await viewUri(client))).rejects.toThrow(
-      'reads with "get-page"',
+    const denied = { ...config, externalAgents: { denyActions: ["get-page"] } };
+    const full = { fullSurface: true };
+
+    it.each([
+      ["reaches that entry", config, {}],
+      ["has no grant for the tool", config, { ...full, identity: service }],
+      ["reaches an app whose operator denies it", denied, full],
+    ])(
+      "draws the answer, and reads nothing, for a caller who %s",
+      async (_name, served, request) => {
+        vi.spyOn(console, "warn").mockImplementation(() => {});
+        const client = await connect(served, request);
+        const result = await createPlan(client);
+        expect(result._meta).toHaveProperty([MCP_RESULT_VIEW_META_KEY]);
+        const html = await readHtml(client, await viewUri(client));
+        expect(html).toContain("/view/page");
+        expect(html).not.toContain(readTool);
+      },
     );
   });
 

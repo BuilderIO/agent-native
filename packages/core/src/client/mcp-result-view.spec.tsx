@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { parseHTML } from "linkedom";
-import { act, type ReactNode } from "react";
+import { act, type ComponentType, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import {
@@ -21,10 +21,13 @@ import {
   MCP_RESULT_VIEW_READY_TYPE,
   type McpResultViewState,
 } from "../shared/mcp-result-view.js";
+import { clickAsUser } from "./mcp-result-view.harness.js";
 import { McpResultView } from "./mcp-result-view.js";
 
 const APP = "https://notes.example.test";
 const PAGE_LINK = `${APP}/_agent-native/open?app=notes&view=page&pageId=page-1`;
+const ELSEWHERE = "https://elsewhere.example.test";
+const VIEW_HOST = "https://view-host.example.test";
 const PAGE = { title: "Plan", body: "Ship the first version." };
 
 const pageView = embedApp({
@@ -56,9 +59,14 @@ const parsePage = (data: unknown): typeof PAGE | null => {
     : null;
 };
 
-function PageView() {
+/** `View` is the component as a newly loaded document has it. */
+interface PageProps {
+  View?: typeof McpResultView;
+}
+
+function PageView({ View = McpResultView }: PageProps) {
   return (
-    <McpResultView
+    <View
       parse={parsePage}
       openButton={AppButton}
       loading={<p>Loading the page</p>}
@@ -73,7 +81,7 @@ function PageView() {
           {truncated ? <p>The rest is in Notes.</p> : null}
         </article>
       )}
-    </McpResultView>
+    </View>
   );
 }
 
@@ -86,9 +94,9 @@ const parseSignups = (data: unknown): Signups | null => {
   return Array.isArray(weeks) ? { weeks } : null;
 };
 
-function SignupsView() {
+function SignupsView({ View = McpResultView }: PageProps) {
   return (
-    <McpResultView
+    <View
       parse={parseSignups}
       openButton={AppButton}
       empty={<p>No signups to show.</p>}
@@ -100,7 +108,7 @@ function SignupsView() {
           ))}
         </ul>
       )}
-    </McpResultView>
+    </View>
   );
 }
 
@@ -127,6 +135,11 @@ const PAGE_READ: ToolResult = {
   content: [{ type: "text", text: JSON.stringify(PAGE) }],
 };
 
+const FAILED_RESULT: ToolResult = {
+  isError: true,
+  content: [{ type: "text", text: "The page was not saved." }],
+};
+
 /** The requests a view sends its host that this host answers or records. */
 type ViewRequest =
   | { method?: undefined; id: number; result?: unknown; error?: unknown }
@@ -151,7 +164,18 @@ interface HostOptions {
   callTool?: (name: string) => Promise<ToolResult>;
   /** ChatGPT's metadata, set this long after the tool's output. */
   lateMetadata?: { afterMs: number; value: unknown };
+  /** The origins the browser gives the shell and the page in its frame. */
+  shellOrigin?: string;
   pageOrigin?: string;
+  /** Where the app's view route redirects, which keeps the URL's fragment. */
+  redirect?: string;
+}
+
+interface ClickOptions {
+  /** `false` for a script's own `.click()`. */
+  trusted?: boolean;
+  /** Whether the user clicked or typed here a moment ago. */
+  active?: boolean;
 }
 
 const resizes = new Set<() => void>();
@@ -164,12 +188,19 @@ const settle = (ms = 1_200) =>
     }
   });
 
+/** The origins a document's own policy lets its frames load. */
+const frameSources = (page: Document) =>
+  [...page.querySelectorAll('meta[http-equiv="Content-Security-Policy"]')]
+    .map((policy) => policy.getAttribute("content") ?? "")
+    .flatMap((policy) => /^frame-src (.+)$/.exec(policy)?.[1]?.split(" ") ?? [])
+    .map((source) => new URL(source).origin);
+
 /**
  * Runs the real shell in a fake host. Its frame's window is this spec's own,
  * so a page rendered here talks to the shell as it would from the frame.
  */
 async function showView(
-  page: ReactNode,
+  Page: ComponentType<PageProps>,
   {
     host = "mcp-apps",
     view = pageView,
@@ -179,7 +210,9 @@ async function showView(
       throw new Error("This thread's agent is stopped.");
     },
     lateMetadata,
+    shellOrigin = "null",
     pageOrigin = "null",
+    redirect,
   }: HostOptions = {},
 ) {
   if (typeof view.html !== "function") throw new Error("No shell.");
@@ -200,6 +233,7 @@ async function showView(
 
   const toolCalls: Array<{ name: string; arguments: unknown }> = [];
   const opened: string[] = [];
+  const inAppUrls: string[] = [];
   const heights: number[] = [];
   const called = (name: string, args: unknown) => {
     toolCalls.push({ name, arguments: args });
@@ -233,10 +267,12 @@ async function showView(
       toShell("message", { data, source: frameWindow, origin, ports });
     },
   };
+  let allowedInFrame: string[] = [];
   const createElement = shell.createElement.bind(shell);
   shell.createElement = ((tag: string) => {
     const element = createElement(tag);
     if (tag === "iframe") {
+      allowedInFrame = frameSources(shell);
       Object.defineProperty(element, "contentWindow", { value: frameWindow });
     }
     return element;
@@ -288,6 +324,9 @@ async function showView(
     openExternal: async ({ href }: { href: string }) => {
       opened.push(href);
     },
+    setOpenInAppUrl: ({ href }: { href: string }) => {
+      inAppUrls.push(href);
+    },
     notifyIntrinsicHeight: ({ height }: { height: number }) => {
       heights.push(height);
     },
@@ -295,8 +334,9 @@ async function showView(
   const shellGlobal = {
     ...(host === "chatgpt" ? { openai } : {}),
     parent: hostWindow,
+    origin: shellOrigin,
     location: {
-      href: "https://view-host.example.test/",
+      href: `${VIEW_HOST}/`,
       hostname: "view-host.example.test",
       search: "",
     },
@@ -353,21 +393,34 @@ async function showView(
     configurable: true,
     value: shellWindow,
   });
-  const root = createRoot(container);
+  let root = createRoot(container);
   const loaded = async () => {
     frame()?.dispatchEvent(new ShellEvent("load"));
     await settle();
   };
   const src = frame()?.getAttribute("src");
   if (src) {
-    window.location.hash = new URL(src).hash;
-    await act(async () => root.render(page));
+    pageInFrame =
+      allowedInFrame.length === 0 ||
+      allowedInFrame.includes(new URL(redirect ?? src).origin);
+    if (pageInFrame) {
+      window.location.hash = new URL(src).hash;
+      await act(async () => root.render(<Page />));
+    } else {
+      shell.dispatchEvent(
+        Object.assign(new ShellEvent("securitypolicyviolation"), {
+          effectiveDirective: "frame-src",
+          disposition: "enforce",
+        }),
+      );
+    }
     await loaded();
   }
   onTestFinished(async () => {
     await act(async () => root.unmount());
     container.remove();
     window.location.hash = "";
+    window.name = "";
     Object.defineProperty(window, "parent", {
       configurable: true,
       value: parent,
@@ -378,6 +431,7 @@ async function showView(
   return {
     toolCalls,
     opened,
+    inAppUrls,
     heights,
     request,
     replies,
@@ -387,22 +441,56 @@ async function showView(
     src: () => frame()?.getAttribute("src")?.split("#")[0],
     text: () => container.textContent,
     buttons: () => buttons().map((button) => button.textContent),
-    click: async (selector: string, { asUser = true } = {}) => {
+    click: async (
+      selector: string,
+      { trusted = true, active = true }: ClickOptions = {},
+    ) => {
       const target = container.querySelector<HTMLElement>(selector);
       if (!target) throw new Error(`The view has no ${selector}.`);
-      const click = new MouseEvent("click", {
-        bubbles: true,
-        cancelable: true,
+      let prevented = false;
+      userIsActive = active;
+      await act(async () => {
+        if (trusted) {
+          prevented = clickAsUser(target).defaultPrevented;
+        } else {
+          prevented = !target.dispatchEvent(
+            new MouseEvent("click", { bubbles: true, cancelable: true }),
+          );
+        }
       });
-      userIsActive = asUser;
-      await act(async () => target.dispatchEvent(click));
       await settle();
       userIsActive = false;
-      return click;
+      return { prevented };
     },
-    /** The frame loads again, with this page or with one the shell never sent. */
+    /** Clicks the button the shell draws when its page could not load. */
+    clickFallback: async ({
+      trusted = true,
+      active = true,
+    }: ClickOptions = {}) => {
+      const buttons = [...stage.querySelectorAll("button")];
+      expect(buttons).toHaveLength(1);
+      userIsActive = active;
+      for (const button of buttons) {
+        const click = new ShellEvent("click", { bubbles: true });
+        Object.defineProperty(click, "isTrusted", { value: trusted });
+        button.dispatchEvent(click);
+      }
+      await settle();
+      userIsActive = false;
+    },
+    /**
+     * The frame loads a new document: this page at the address it is on now,
+     * or a page the shell never sent.
+     */
     reloadFrame: async (page: "same" | "other") => {
       pageInFrame = page === "same";
+      if (pageInFrame) {
+        await act(async () => root.unmount());
+        vi.resetModules();
+        const fresh = await import("./mcp-result-view.js");
+        root = createRoot(container);
+        await act(async () => root.render(<Page View={fresh.McpResultView} />));
+      }
       await loaded();
     },
     askView: async (method: string) => {
@@ -460,7 +548,7 @@ describe("a view that draws the tool's answer", () => {
   ] as const)(
     "draws a stored result in %s with no call and no sign-in",
     async (_name, host, result) => {
-      const view = await showView(<PageView />, { host, result });
+      const view = await showView(PageView, { host, result });
 
       expect(view.text()).toContain("Ship the first version.");
       expect(view.text()).not.toContain("The rest is in Notes.");
@@ -478,7 +566,7 @@ describe("a view that draws the tool's answer", () => {
   );
 
   it("says when the answer was cut", async () => {
-    const view = await showView(<PageView />, {
+    const view = await showView(PageView, {
       result: {
         ...STORED_RESULT,
         _meta: {
@@ -496,7 +584,7 @@ describe("a view that draws the tool's answer", () => {
       { week: "Dec 7", count: 19 },
     ];
     const reportLink = `${APP}/reports/signups`;
-    const view = await showView(<SignupsView />, {
+    const view = await showView(SignupsView, {
       view: signupsView,
       result: {
         content: [],
@@ -518,7 +606,7 @@ describe("a view that draws the tool's answer", () => {
     vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockImplementation(
       () => height,
     );
-    const view = await showView(<PageView />);
+    const view = await showView(PageView);
     await view.resize();
     expect(view.heights.at(-1)).toBe(180);
 
@@ -528,13 +616,13 @@ describe("a view that draws the tool's answer", () => {
   });
 
   it("opens a link in the piece in the browser, not in the view", async () => {
-    const view = await showView(<PageView />);
+    const view = await showView(PageView);
     const outside = await view.click('a[href^="https://docs"]');
-    expect(outside.defaultPrevented).toBe(true);
+    expect(outside.prevented).toBe(true);
     expect(view.opened).toEqual(["https://docs.example.test/guide"]);
 
     const anchor = await view.click('a[href="#goals"]');
-    expect(anchor.defaultPrevented).toBe(false);
+    expect(anchor.prevented).toBe(false);
     expect(view.opened).toHaveLength(1);
   });
 });
@@ -546,7 +634,7 @@ describe("a view whose host kept the answer from it", () => {
   ])(
     "reads the page again with an id from %s",
     async (_source, input, expectedId) => {
-      const view = await showView(<PageView />, {
+      const view = await showView(PageView, {
         result: CONTENT_ONLY_RESULT,
         input,
         callTool: async () => PAGE_READ,
@@ -561,8 +649,35 @@ describe("a view whose host kept the answer from it", () => {
     },
   );
 
+  it("goes by the server's link, not a more general one in the result", async () => {
+    const view = await showView(PageView, {
+      result: {
+        ...CONTENT_ONLY_RESULT,
+        structuredContent: { title: "Plan", url: `${APP}/home?pageId=home` },
+      },
+      callTool: async () => PAGE_READ,
+    });
+    expect(view.toolCalls).toEqual([
+      { name: "get-page", arguments: { id: "page-1" } },
+    ]);
+    await view.click("button");
+    expect(view.opened).toEqual([PAGE_LINK]);
+  });
+
+  it("reads no id from a link only the result names", async () => {
+    const home = `${APP}/home?pageId=home`;
+    const view = await showView(PageView, {
+      result: { structuredContent: { title: "Plan", url: home } },
+      callTool: async () => PAGE_READ,
+    });
+    expect(view.toolCalls).toEqual([]);
+    expect(view.text()).toContain("Open the page to read it.");
+    await view.click("button");
+    expect(view.opened).toEqual([home]);
+  });
+
   it("draws the read tool's own result view answer, cut flag and all", async () => {
-    const view = await showView(<PageView />, {
+    const view = await showView(PageView, {
       result: CONTENT_ONLY_RESULT,
       callTool: async () => ({
         content: [{ type: "text", text: "Read Plan." }],
@@ -578,7 +693,7 @@ describe("a view whose host kept the answer from it", () => {
   it("cuts an answer read again as the server cuts the first one", async () => {
     const line = "A line of a very long page. ";
     const body = line.repeat(7_200);
-    const view = await showView(<PageView />, {
+    const view = await showView(PageView, {
       result: CONTENT_ONLY_RESULT,
       callTool: async () => ({
         content: [{ type: "text", text: JSON.stringify({ ...PAGE, body }) }],
@@ -596,7 +711,7 @@ describe("a view whose host kept the answer from it", () => {
     ["a number that is not finite", { id: Number.POSITIVE_INFINITY }],
     ["an object", { id: { $ne: null } }],
   ])("never sends %s to the read tool", async (_name, input) => {
-    const view = await showView(<PageView />, {
+    const view = await showView(PageView, {
       result: CONTENT_ONLY_RESULT,
       input,
       callTool: async () => PAGE_READ,
@@ -607,7 +722,7 @@ describe("a view whose host kept the answer from it", () => {
   });
 
   it("finds the web page behind a link made for the desktop app", async () => {
-    const view = await showView(<PageView />, {
+    const view = await showView(PageView, {
       result: {
         content: [
           { type: "text", text: "Plan (page-1) is ready." },
@@ -648,7 +763,7 @@ describe("a view whose host kept the answer from it", () => {
     "shows the empty state and the button when the host %s",
     async (_name, callTool) => {
       vi.spyOn(console, "warn").mockImplementation(() => {});
-      const view = await showView(<PageView />, {
+      const view = await showView(PageView, {
         result: CONTENT_ONLY_RESULT,
         callTool,
       });
@@ -661,7 +776,7 @@ describe("a view whose host kept the answer from it", () => {
   );
 
   it("calls nothing for a tool that declared no read tool", async () => {
-    const view = await showView(<SignupsView />, {
+    const view = await showView(SignupsView, {
       view: signupsView,
       result: CONTENT_ONLY_RESULT,
     });
@@ -671,11 +786,8 @@ describe("a view whose host kept the answer from it", () => {
   });
 
   it("calls nothing after a call that failed", async () => {
-    const view = await showView(<PageView />, {
-      result: {
-        isError: true,
-        content: [{ type: "text", text: "The page was not saved." }],
-      },
+    const view = await showView(PageView, {
+      result: FAILED_RESULT,
       input: { id: "page-7" },
     });
     expect(view.toolCalls).toEqual([]);
@@ -683,22 +795,113 @@ describe("a view whose host kept the answer from it", () => {
     expect(view.buttons()).toEqual([]);
   });
 
-  it("waits for ChatGPT's metadata before it reads anything", async () => {
-    const view = await showView(<PageView />, {
-      host: "chatgpt",
-      result: { structuredContent: { id: "page-1", url: PAGE_LINK } },
-      input: { id: "page-1" },
-      lateMetadata: { afterMs: 600, value: STORED_RESULT._meta },
+  it.each([
+    ["unset", {}],
+    ["an empty object", { _meta: {} }],
+  ])(
+    "waits for ChatGPT's metadata while it is %s before it reads anything",
+    async (_name, early) => {
+      const view = await showView(PageView, {
+        host: "chatgpt",
+        result: {
+          structuredContent: { id: "page-1", url: PAGE_LINK },
+          ...early,
+        },
+        input: { id: "page-1" },
+        lateMetadata: { afterMs: 600, value: STORED_RESULT._meta },
+      });
+      expect(view.text()).toContain("Ship the first version.");
+      expect(view.toolCalls).toEqual([]);
+    },
+  );
+
+  describe("when ChatGPT adds to metadata it already set", () => {
+    const early: ToolResult = {
+      structuredContent: { title: "Plan", url: `${APP}/home` },
+      _meta: { note: "saved" },
+    };
+    const OLDER = { title: "Plan", body: "An older draft." };
+    /** Answers the reread 1.5 seconds after the view asks. */
+    const slowRead = () =>
+      new Promise<ToolResult>((resolve) => {
+        setTimeout(
+          () =>
+            resolve({
+              content: [{ type: "text", text: JSON.stringify(OLDER) }],
+            }),
+          1_500,
+        );
+      });
+
+    it("reads and opens the item its link then names", async () => {
+      const view = await showView(PageView, {
+        host: "chatgpt",
+        result: early,
+        callTool: async () => PAGE_READ,
+        lateMetadata: {
+          afterMs: 2_000,
+          value: { note: "saved", mcp_tool_result: CONTENT_ONLY_RESULT },
+        },
+      });
+      await settle(2_000);
+      expect(view.toolCalls).toEqual([
+        { name: "get-page", arguments: { id: "page-1" } },
+      ]);
+      expect(view.text()).toContain("Ship the first version.");
+      expect(view.inAppUrls.at(-1)).toBe(PAGE_LINK);
+      await view.click("button");
+      expect(view.opened).toEqual([PAGE_LINK]);
     });
-    expect(view.text()).toContain("Ship the first version.");
-    expect(view.toolCalls).toEqual([]);
+
+    it.each([
+      ["before the reread answers", 1_000],
+      ["after it", 4_000],
+    ])(
+      "shows no item once the call turns out to have failed, %s",
+      async (_name, afterMs) => {
+        const view = await showView(PageView, {
+          host: "chatgpt",
+          result: early,
+          input: { id: "page-7" },
+          callTool: slowRead,
+          lateMetadata: {
+            afterMs,
+            value: { note: "saved", mcp_tool_result: FAILED_RESULT },
+          },
+        });
+        await settle(4_000);
+        expect(view.toolCalls).toHaveLength(1);
+        expect(view.text()).toContain("Open the page to read it.");
+        expect(view.text()).not.toContain(OLDER.body);
+      },
+    );
+
+    it.each([
+      ["before the reread answers", 1_000],
+      ["after it", 4_000],
+    ])(
+      "draws the call's own answer when it comes %s",
+      async (_name, afterMs) => {
+        const view = await showView(PageView, {
+          host: "chatgpt",
+          result: early,
+          input: { id: "page-1" },
+          callTool: slowRead,
+          lateMetadata: { afterMs, value: STORED_RESULT._meta },
+        });
+        await settle(4_000);
+        expect(view.toolCalls).toHaveLength(1);
+        expect(view.text()).toContain("Ship the first version.");
+        expect(view.text()).not.toContain(OLDER.body);
+      },
+    );
   });
 
   it.each([
     ["never comes", undefined],
     ["comes with no answer", { afterMs: 600, value: {} }],
   ])("reads once when ChatGPT's metadata %s", async (_name, lateMetadata) => {
-    const view = await showView(<PageView />, {
+    const view = await showView(PageView, {
       host: "chatgpt",
       result: { structuredContent: { id: "page-1", url: PAGE_LINK } },
       input: { id: "page-1" },
@@ -711,7 +914,7 @@ describe("a view whose host kept the answer from it", () => {
   });
 
   it("finds the link ChatGPT passes only in its whole-result metadata", async () => {
-    const view = await showView(<PageView />, {
+    const view = await showView(PageView, {
       host: "chatgpt",
       result: { _meta: { mcp_tool_result: CONTENT_ONLY_RESULT } },
       callTool: async () => PAGE_READ,
@@ -724,16 +927,9 @@ describe("a view whose host kept the answer from it", () => {
   });
 
   it("sees a failed call ChatGPT reports only in that metadata", async () => {
-    const view = await showView(<PageView />, {
+    const view = await showView(PageView, {
       host: "chatgpt",
-      result: {
-        _meta: {
-          mcp_tool_result: {
-            isError: true,
-            content: [{ type: "text", text: "The page was not saved." }],
-          },
-        },
-      },
+      result: { _meta: { mcp_tool_result: FAILED_RESULT } },
       input: { id: "page-7" },
     });
     expect(view.toolCalls).toEqual([]);
@@ -743,7 +939,7 @@ describe("a view whose host kept the answer from it", () => {
 
 describe("what a result view trusts", () => {
   it("shows the empty state for an answer its component does not know", async () => {
-    const view = await showView(<PageView />, {
+    const view = await showView(PageView, {
       result: {
         ...STORED_RESULT,
         _meta: {
@@ -756,21 +952,45 @@ describe("what a result view trusts", () => {
     expect(view.buttons()).toEqual(["Open in Notes"]);
   });
 
-  it("gives the answer to no other site its frame ends up on", async () => {
-    const view = await showView(<PageView />, {
-      pageOrigin: "https://elsewhere.example.test",
-    });
+  it.each([
+    ["another site's page", ELSEWHERE, VIEW_HOST],
+    ["a page with no origin, where the shell has one", "null", VIEW_HOST],
+  ])("gives the answer to no %s", async (_name, pageOrigin, shellOrigin) => {
+    const view = await showView(PageView, { pageOrigin, shellOrigin });
     expect(view.text()).not.toContain("Ship the first version.");
-    const fallback = [...view.stage.querySelectorAll("button")];
     expect(view.stage.textContent).toContain("could not load here");
-    expect(fallback).toHaveLength(1);
-    fallback.forEach((button) => button.click());
-    await settle();
+    await view.clickFallback();
     expect(view.opened).toEqual([PAGE_LINK]);
   });
 
-  it("connects again when its own page reloads in the frame", async () => {
-    const view = await showView(<PageView />);
+  it("draws the answer in the app's own page where the host names origins", async () => {
+    const view = await showView(PageView, {
+      pageOrigin: APP,
+      shellOrigin: VIEW_HOST,
+    });
+    expect(view.text()).toContain("Ship the first version.");
+  });
+
+  it("loads no other site its view route redirects to", async () => {
+    const moved = await showView(PageView, { redirect: `${ELSEWHERE}/view` });
+    expect(moved.text()).toBe("");
+    expect(moved.stage.textContent).toContain("could not load here");
+    await moved.clickFallback();
+    expect(moved.opened).toEqual([PAGE_LINK]);
+  });
+
+  it("follows a redirect within the app", async () => {
+    const view = await showView(PageView, { redirect: `${APP}/view/page-2` });
+    expect(view.text()).toContain("Ship the first version.");
+  });
+
+  it.each([
+    ["as it was", "", /^#agent-native-result-view=\w+$/],
+    ["at a heading the user followed", 'a[href="#goals"]', /^#goals$/],
+  ])("connects again when its own page reloads %s", async (_name, link, at) => {
+    const view = await showView(PageView);
+    if (link) await view.click(link);
+    expect(window.location.hash).toMatch(at);
     await view.reloadFrame("same");
     await settle(12_000);
     expect(view.text()).toContain("Ship the first version.");
@@ -778,20 +998,31 @@ describe("what a result view trusts", () => {
     expect(view.opened).toEqual([PAGE_LINK]);
   });
 
+  it("stops when the host takes the view down", async () => {
+    const view = await showView(PageView);
+    expect(await view.askView("ui/resource-teardown")).toMatchObject({
+      result: {},
+    });
+    await view.click("button");
+    expect(view.opened).toEqual([]);
+  });
+
   it("drops a frame that moved to a page it did not load", async () => {
-    const view = await showView(<PageView />);
+    const view = await showView(PageView);
     await view.reloadFrame("other");
 
     const { port1, port2 } = new MessageChannel();
     const heard = vi.fn();
     port1.onmessage = heard;
+    const closed = vi.spyOn(port2, "close");
     await view.postToShell({
       data: { type: MCP_RESULT_VIEW_READY_TYPE, nonce: "" },
       source: view.frameWindow,
       origin: "null",
       ports: [port2],
     });
-    port1.postMessage({ kind: "open", url: "https://elsewhere.example.test/" });
+    expect(closed).toHaveBeenCalled();
+    port1.postMessage({ kind: "open", url: `${ELSEWHERE}/` });
     await view.click("button");
     expect(heard).not.toHaveBeenCalled();
     expect(view.opened).toEqual([]);
@@ -802,19 +1033,35 @@ describe("what a result view trusts", () => {
     expect(view.stage.textContent).toContain("could not load here");
   });
 
-  it("opens nothing for a page the user did not click", async () => {
-    const view = await showView(<PageView />);
-    await view.click("button", { asUser: false });
-    await view.click('a[href^="https://docs"]', { asUser: false });
+  it.each([
+    ["a script's click after the user's", { trusted: false }],
+    ["a click its host saw no user make", { active: false }],
+  ])("opens nothing for %s", async (_name, options) => {
+    const view = await showView(PageView);
+    await view.click("button", options);
+    const link = await view.click('a[href^="https://docs"]', options);
+    expect(link.prevented).toBe(true);
     expect(view.opened).toEqual([]);
     await view.click("button");
     expect(view.opened).toEqual([PAGE_LINK]);
   });
 
+  it.each([
+    ["a script's click after the user's", { trusted: false }],
+    ["a click its host saw no user make", { active: false }],
+  ])("opens nothing from its fallback for %s", async (_name, options) => {
+    const view = await showView(PageView, {
+      pageOrigin: ELSEWHERE,
+      shellOrigin: VIEW_HOST,
+    });
+    await view.clickFallback(options);
+    expect(view.opened).toEqual([]);
+  });
+
   it.each(["tools/list", "tools/call"])(
     "offers its host no tools to call: %s",
     async (method) => {
-      const view = await showView(<PageView />);
+      const view = await showView(PageView);
       expect(await view.askView(method)).toMatchObject({
         error: { code: -32601 },
       });
@@ -837,6 +1084,7 @@ describe("what a result view trusts", () => {
     onTestFinished(async () => {
       await act(async () => root.unmount());
       window.location.hash = "";
+      window.name = "";
       Object.defineProperty(window, "parent", {
         configurable: true,
         value: parent,

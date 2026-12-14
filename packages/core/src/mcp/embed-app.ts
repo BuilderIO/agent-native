@@ -137,6 +137,9 @@ function embedShell(
     minHeight,
     Math.min(900, options.height ?? DEFAULT_MCP_APP_SHELL_HEIGHT),
   );
+  const openUrlFromResult = resultView
+    ? "resultViewOpenUrlFrom(data)"
+    : "openLinkFrom(params, data)";
   const chromeHeight = resultView ? 0 : MCP_APP_WRAPPER_CHROME_HEIGHT;
   const viewportHeight = height - chromeHeight;
   const frameDomains = [
@@ -167,6 +170,7 @@ function embedShell(
         resultViewScript = resultViewShellScript({
           src: `${ctx.requestOrigin}${ctx.basePath ?? ""}${resultView.route}`,
           openUrl: `${ctx.requestOrigin}${ctx.basePath ?? ""}${ctx.resultView?.openPath ?? AGENT_NATIVE_OPEN_PATH}`,
+          openLabel,
           read: ctx.resultView?.canRead === false ? undefined : resultView.read,
         });
       }
@@ -2775,7 +2779,7 @@ ${inAppView(`
     function updateOpenButton() {
       const buttonUrl = openUrl;
       openButton.disabled = !buttonUrl;
-      openButton.textContent = body.dataset.openLabel || "Open in app";
+      openButton.textContent = body.dataset.openLabel || "Open in app";${inAppView(`
       openButton.onclick = () => {
         if (!buttonUrl) return;
         if (fillsPane) {
@@ -2783,7 +2787,7 @@ ${inAppView(`
         } else {
           void openHostLink({ url: buttonUrl });
         }
-      };
+      };`)}
       updateHostOpenInAppUrl();
     }
 
@@ -2905,7 +2909,7 @@ ${inAppView(`
       toolResponseMetadata = toolResultMeta(params);
       const data = parseToolResult(params);
       toolResultData = objectValue(data);
-      openUrl = openLinkFrom(params, data);
+      openUrl = ${openUrlFromResult};
       openStartUrl = embedStartUrlFrom(params, data);
       const openLinkLabel = objectValue(
         toolResponseMetadata["agent-native/openLink"],
@@ -2926,9 +2930,7 @@ ${inAppView(`
           bridge.displayMode,
           bridge.theme,
           bridge.locale${inResultView(`,
-          resultViewArrived(bridge),
-          !!bridge.toolResponseMetadata,
-          !!resultViewAnswerFrom(params)`)}
+          ...resultViewSignature(bridge)`)}
         ]);
       } catch {
         signature = null;
@@ -3403,7 +3405,9 @@ ${inAppView(`
 
       async function answerHostRequest(message) {
         let reply;
-        try {${inAppView(`
+        try {${inResultView(`
+          if (message.method === "ui/resource-teardown") closeResultView();
+          `)}${inAppView(`
           if (message.method === "tools/list") {
             reply = { result: { tools: await listViewTools() } };
           } else if (message.method === "tools/call") {
@@ -3472,7 +3476,7 @@ ${inAppView(`
         const data = parseToolResult(params);
         toolResponseMetadata = objectValue(metadataRecord(params));
         toolResultData = objectValue(data);
-        openUrl = openLinkFrom(params, data);
+        openUrl = ${openUrlFromResult};
         openStartUrl = embedStartUrlFrom(params, data);
         updateTitle(data);
         updateDirectoryWidgetLayout();
@@ -3514,7 +3518,11 @@ ${inAppView(`
         { autoResize: false }
       );${inAppView(`
       app.onlisttools = async () => ({ tools: await listViewTools() });
-      app.oncalltool = async (params) => await callViewTool(params);`)}
+      app.oncalltool = async (params) => await callViewTool(params);`)}${inResultView(`
+      app.onteardown = async () => {
+        closeResultView();
+        return {};
+      };`)}
       appConnectPromise = null;
       app.ontoolinput = (params) => {
         toolInput = params.arguments || {};
@@ -3524,7 +3532,7 @@ ${inAppView(`
         const data = parseToolResult(params);
         toolResponseMetadata = objectValue(metadataRecord(params));
         toolResultData = objectValue(data);
-        openUrl = openLinkFrom(params, data);
+        openUrl = ${openUrlFromResult};
         openStartUrl = embedStartUrlFrom(params, data);
         updateTitle(data);
         updateDirectoryWidgetLayout();

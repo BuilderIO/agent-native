@@ -1,11 +1,12 @@
 // @vitest-environment jsdom
 // @vitest-environment-options {"url":"https://notes.claudemcpcontent.com/"}
 import { act } from "react";
-import { createRoot, type Root } from "react-dom/client";
+import { createRoot, hydrateRoot, type Root } from "react-dom/client";
 import { expect, it, onTestFinished, vi } from "vitest";
 
 import { embedApp } from "../mcp/embed-app.js";
 import { MCP_RESULT_VIEW_META_KEY } from "../shared/mcp-result-view.js";
+import { clickAsUser } from "./mcp-result-view.harness.js";
 import { McpResultView } from "./mcp-result-view.js";
 
 const APP = "https://notes.example.test";
@@ -14,12 +15,22 @@ const PAGE_LINK = `${APP}/pages/page-1`;
 const parseTitle = (data: unknown) =>
   (data as { title?: string } | undefined)?.title ?? null;
 
+const title = (
+  <McpResultView
+    parse={parseTitle}
+    openButton="button"
+    empty={<p>Open the page to read it.</p>}
+  >
+    {({ data }) => <h1>{data}</h1>}
+  </McpResultView>
+);
+
 /**
  * Claude blocks nested frames, so the shell mounts the page in its own window.
  * Runs the real shell in this spec's window; the page's script draws the
  * component, so nothing is drawn unless the shell ran that script.
  */
-async function showInClaude(pageUrl: string) {
+async function showInClaude(pageUrl: string, draw: (app: HTMLElement) => Root) {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   vi.stubGlobal(
     "ResizeObserver",
@@ -47,17 +58,7 @@ async function showInClaude(pageUrl: string) {
   let root: Root | undefined;
   const runPage = ({ target }: Event) => {
     pageScriptRan();
-    if (!(target instanceof HTMLElement)) return;
-    root = createRoot(target);
-    root.render(
-      <McpResultView
-        parse={parseTitle}
-        openButton="button"
-        empty={<p>Open the page to read it.</p>}
-      >
-        {({ data }) => <h1>{data}</h1>}
-      </McpResultView>,
-    );
+    if (target instanceof HTMLElement) root = draw(target);
   };
   document.addEventListener("page-script", runPage);
 
@@ -125,10 +126,7 @@ async function showInClaude(pageUrl: string) {
   const script = shell.querySelector("script");
   if (!script) throw new Error("The shell has no script.");
   script.remove();
-  document.replaceChild(
-    document.importNode(shell.documentElement, true),
-    document.documentElement,
-  );
+  document.replaceChildren(document.importNode(shell.documentElement, true));
   new Function(script.text)();
   onTestFinished(async () => {
     await act(async () => root?.unmount());
@@ -145,6 +143,25 @@ async function showInClaude(pageUrl: string) {
   return { requests, methods, opened, pageScriptRan };
 }
 
+const drawInElement = (app: HTMLElement) => {
+  const root = createRoot(app);
+  root.render(title);
+  return root;
+};
+
+/** As a framework's page does: React owns `<html>` and everything in it. */
+const hydrateDocument = () =>
+  hydrateRoot(
+    document,
+    <html>
+      <head />
+      <body>
+        <main>{title}</main>
+      </body>
+    </html>,
+    { onRecoverableError: () => {} },
+  );
+
 const eventually = (check: () => void) =>
   vi.waitFor(async () => {
     await act(() => new Promise<void>((done) => setTimeout(done, 5)));
@@ -155,31 +172,52 @@ it("runs no page from another origin in the shell's window", async () => {
   vi.spyOn(console, "warn").mockImplementation(() => {});
   const { pageScriptRan, opened } = await showInClaude(
     "https://elsewhere.example.test/view/page",
+    drawInElement,
   );
   await eventually(() =>
     expect(document.body.textContent).toContain("could not load here"),
   );
   expect(pageScriptRan).not.toHaveBeenCalled();
-  document.querySelector<HTMLElement>("[data-result-view-open]")?.click();
+  const open = document.querySelector<HTMLElement>("[data-result-view-open]");
+  if (!open) throw new Error("The fallback has no button.");
+  open.click();
+  clickAsUser(open);
   await eventually(() => expect(opened).toEqual([PAGE_LINK]));
 });
 
-// The page takes over this spec's document, so this stays the last test.
-it("draws the answer in Claude, where the page shares the shell's window", async () => {
-  const { requests, methods, opened } = await showInClaude(`${APP}/view/page`);
-  await eventually(() =>
-    expect(document.querySelector("h1")?.textContent).toBe("Plan"),
-  );
+// The page takes over this spec's document, so these stay the last tests. The
+// whole document goes first: React never listens on a document that an earlier
+// root in it has marked.
+it.each([
+  ["the whole document", hydrateDocument, undefined],
+  ["one element", drawInElement, "Open in Notes"],
+])(
+  "draws the answer in Claude in a page that owns %s",
+  async (_name, draw, labelOnBody) => {
+    const { requests, methods, opened } = await showInClaude(
+      `${APP}/view/page`,
+      draw,
+    );
+    await eventually(() =>
+      expect(document.querySelector("h1")?.textContent).toBe("Plan"),
+    );
+    expect(document.body.dataset["openLabel"]).toBe(labelOnBody);
 
-  expect(requests).toEqual([`${APP}/view/page`]);
-  expect(document.querySelector("iframe")).toBeNull();
-  expect(methods).not.toContain("tools/call");
+    expect(requests).toEqual([`${APP}/view/page`]);
+    expect(document.querySelector("iframe")).toBeNull();
+    expect(methods).not.toContain("tools/call");
 
-  const buttons = [...document.querySelectorAll("button")];
-  expect(buttons.map((button) => button.textContent)).toEqual([
-    "Open in Notes",
-  ]);
-  expect(opened).toEqual([]);
-  await act(async () => buttons.forEach((button) => button.click()));
-  await eventually(() => expect(opened).toEqual([PAGE_LINK]));
-});
+    const buttons = [...document.querySelectorAll("button")];
+    expect(buttons.map((button) => button.textContent)).toEqual([
+      "Open in Notes",
+    ]);
+    expect(opened).toEqual([]);
+    await act(async () => {
+      for (const button of buttons) {
+        button.click();
+        clickAsUser(button);
+      }
+    });
+    await eventually(() => expect(opened).toEqual([PAGE_LINK]));
+  },
+);
