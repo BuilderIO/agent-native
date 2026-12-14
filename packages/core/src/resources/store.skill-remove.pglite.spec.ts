@@ -207,6 +207,7 @@ describe("removing a skill", () => {
   it("deletes only the file when it isn't a skill's SKILL.md", async () => {
     await seedArtSkill();
     const flat = await put(OWNER, "skills/review.md");
+    await put(OWNER, "skills/research.md");
     const { resourceGetByPath } = await import("./store.js");
     const license = await resourceGetByPath(OWNER, "skills/art/LICENSE.txt");
     if (!license) throw new Error("LICENSE.txt was not seeded");
@@ -217,6 +218,7 @@ describe("removing a skill", () => {
     expect(await paths()).toEqual([
       "skills/art/SKILL.md",
       "skills/art/templates/viewer.html",
+      "skills/research.md",
     ]);
   });
 
@@ -312,6 +314,33 @@ describe("moving a skill to Trash", () => {
 
     await restore(skill.id);
     expect(status).toBe(200);
+    expect(await paths()).toEqual(before);
+  });
+
+  it("moves a skill kept as one file by itself", async () => {
+    const flat = await put(OWNER, "skills/review.md");
+    await put(OWNER, "skills/research.md");
+
+    await remove(flat.id, { trashSkill: "true" });
+
+    expect(await paths()).toEqual([
+      "skills/research.md",
+      `trash/skills/${flat.id}/skills/review.md`,
+    ]);
+  });
+
+  it("moves nothing when the skill changed after it was read", async () => {
+    const skill = await seedArtSkill();
+    await put(OWNER, skill.path, { edited: true });
+    const before = await paths();
+    const { resourceMoveSkillIfCurrent } = await import("./store.js");
+
+    await expect(
+      resourceMoveSkillIfCurrent(
+        skill,
+        `trash/skills/${skill.id}/${skill.path}`,
+      ),
+    ).resolves.toBeNull();
     expect(await paths()).toEqual(before);
   });
 

@@ -329,7 +329,7 @@ describe("resource metadata", () => {
     expect(
       skillFolderFromPath("agents/researcher/skills/interviews/SKILL.md"),
     ).toBe("agents/researcher/skills/interviews/");
-    for (const path of [
+    const withoutFolder = [
       "skills/review.md",
       "skills/SKILL.md",
       "skills/review/SKILL.md.bak",
@@ -337,9 +337,10 @@ describe("resource metadata", () => {
       "trash/skills/id-1/skills/review/SKILL.md",
       "agents/skills/review/SKILL.md",
       "agents/a/b/skills/review/SKILL.md",
-    ]) {
-      expect(skillFolderFromPath(path), path).toBeNull();
-    }
+    ];
+    expect(
+      withoutFolder.filter((path) => skillFolderFromPath(path) !== null),
+    ).toEqual([]);
   });
 });
 
