@@ -1,6 +1,36 @@
 import enUS from "./en-US";
 
 const hiIN = {
+  guides: {
+    mods: "मॉड",
+    appTitle: "पहला डेस्कटॉप ऐप इस्तेमाल करें",
+    appIntro:
+      "Apple सिलिकॉन वाले Mac पर FigCraft आज़माएँ। आप AI प्रदाता को जोड़े बिना चित्र बना और सहेज सकते हैं।",
+    install: "Agent-Native इंस्टॉल करें",
+    installBody:
+      "डाउनलोड की गई DMG खोलें। Agent-Native को Applications फ़ोल्डर में खींचें और वहीं से खोलें। सेटअप छोड़ने के लिए Set up later और फिर Start without an agent चुनें।",
+    open: "FigCraft खोलें",
+    openBody:
+      "App Store में FigCraft खोजें और Get चुनें। My Apps से इसे खोलें, नई फ़ाइल बनाएँ और एक आयत बनाएँ।",
+    save: "सहेजें और फिर खोलें",
+    saveBody:
+      "⌘S दबाएँ, फ़ोल्डर चुनें और Save दबाएँ। रद्द करने पर फिर से ⌘S दबाएँ। फ़ाइल बंद करें और File → Open से अपना चित्र जाँचें।",
+    modTitle: "मॉड आज़माएँ और बदलाव वापस लें",
+    modIntro:
+      "मॉड ऐप को ही बदलता है। बिना साइन इन किए T3 Code में Squarer controls आज़माएँ।",
+    review: "बदलाव जाँचें",
+    reviewBody:
+      "Mod Store में Refresh चुनें और फिर Squarer controls के पास Get चुनें। View code से देखें कि किन शैलियों में बदलाव होगा।",
+    preview: "पूर्वावलोकन बनाएँ",
+    previewBody:
+      "Build preview चुनें। पहली बार pnpm और लगभग 6 GB खाली जगह की ज़रूरत हो सकती है। रद्द करने पर समीक्षा में लौटकर फिर कोशिश करें। New thread के कोने अब कम गोल हैं।",
+    keep: "रखें या वापस लें",
+    keepBody:
+      "Keep चुनें और My Apps से T3 Code फिर खोलें। पहले जैसा रूप पाने के लिए Mods में Roll back चुनकर पुष्टि करें।",
+    custom: "अपना मॉड बनाएँ",
+    customBody:
+      "समर्थित ऐप में Make your own mod चुनें और बदलाव बताएँ। भेजने से पहले Connect AI से जुड़ें। कोई टूल न मिले तो प्रदाता के निर्देशों से इंस्टॉल करें और Retry चुनें। बदलाव रखने से पहले उन्हें जाँचें।",
+  },
   store: {
     title: "हर व्यक्ति के हिसाब से ढलने वाले ऐप",
     tagline: "एजेंट की मदद से ऐप डाउनलोड करें और बदलें।",

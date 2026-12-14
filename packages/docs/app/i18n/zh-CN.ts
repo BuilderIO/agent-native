@@ -1,6 +1,36 @@
 import type { PluralLocaleMessages } from "./en-US";
 
 const zhCN = {
+  guides: {
+    mods: "模组",
+    appTitle: "使用你的第一款桌面应用",
+    appIntro:
+      "在搭载 Apple 芯片的 Mac 上试用 FigCraft。无需连接 AI 服务商即可绘图和保存。",
+    install: "安装 Agent-Native",
+    installBody:
+      "打开下载的 DMG，将 Agent-Native 拖入“应用程序”并从那里启动。依次选择 Set up later 和 Start without an agent 可跳过设置。",
+    open: "打开 FigCraft",
+    openBody:
+      "在 App Store 中找到 FigCraft，选择 Get。从 My Apps 打开它，新建文件并画一个矩形。",
+    save: "保存并重新打开",
+    saveBody:
+      "按 ⌘S，选择文件夹并确认保存。若取消，请再按 ⌘S。关闭文件，通过 File → Open 查看刚才的图形。",
+    modTitle: "试用并回滚模组",
+    modIntro:
+      "模组能改变应用本身。无需登录即可在 T3 Code 中试用 Squarer controls。",
+    review: "检查改动",
+    reviewBody:
+      "在 Mod Store 中选择 Refresh，再选择 Squarer controls 旁的 Get。打开 View code 查看哪些样式会改变。",
+    preview: "构建预览",
+    previewBody:
+      "选择 Build preview。首次构建可能需要 pnpm 和约 6 GB 可用空间。若取消，可返回审核页面重试。留意 New thread 按钮的圆角变小了。",
+    keep: "保留或撤销",
+    keepBody:
+      "选择 Keep，从 My Apps 重新打开 T3 Code。要恢复原来的外观，请打开 Mods，选择 Roll back 并确认。",
+    custom: "制作自己的模组",
+    customBody:
+      "在支持的应用中选择 Make your own mod 并描述改动。发送前通过 Connect AI 连接服务。若缺少工具，请按服务商的说明安装并选择 Retry。保留前请检查改动。",
+  },
   store: {
     title: "适合每个人的应用",
     tagline: "用智能体下载和修改应用。",

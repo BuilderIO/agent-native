@@ -115,6 +115,33 @@ describe("DownloadPage", () => {
     vi.clearAllMocks();
   });
 
+  it("resolves both stable Mac links at click time even with an older cached release", async () => {
+    const releases =
+      "https://github.com/BuilderIO/agent-native-desktop-releases/releases";
+    const base = releases + "/download/" + productionManifest.tag + "/";
+    const assets = [
+      "Agent-Native-1.2.3-arm64.dmg",
+      "Agent-Native-arm64.dmg",
+    ].map((name) => ({
+      ...productionManifest.assets[0],
+      name,
+      url: base + name,
+    }));
+    window.localStorage.setItem(
+      "agent-native-desktop-download-manifest-v2-production",
+      JSON.stringify({ ...productionManifest, assets }),
+    );
+    fetchMock.mockRejectedValueOnce(new Error("offline"));
+    const { container } = render(<DownloadPage />);
+    await waitFor(() =>
+      expect(
+        container.querySelectorAll(
+          'a[href="' + releases + '/latest/download/Agent-Native-arm64.dmg"]',
+        ),
+      ).toHaveLength(2),
+    );
+  });
+
   it("switches the title and direct installer links between stable and Nightly", async () => {
     appBasePathMock.mockReturnValue("/docs");
     render(<DownloadPage />);

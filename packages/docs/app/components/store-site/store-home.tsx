@@ -1,6 +1,7 @@
-import { useT } from "@agent-native/core/client/i18n";
+import { useLocale, useT } from "@agent-native/core/client/i18n";
 import { IconArrowRight } from "@tabler/icons-react";
 
+import { sitePathForLocale } from "../docs-locale";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { AppGrid } from "./store-apps";
 import { PhotoCraftDemo } from "./store-before-after";
@@ -14,9 +15,9 @@ const body =
   "m-0 max-w-[52ch] text-pretty text-[length:var(--b-hero-body-size)] leading-[1.5] text-[var(--b-text-secondary)]";
 const link =
   "inline-flex items-center gap-2 text-[length:var(--b-t-paragraph-2)] font-medium text-[var(--b-text-primary)] underline-offset-4 hover:underline";
-const appsUrl = "/apps";
 
 export function StoreHome() {
+  const { locale } = useLocale();
   const t = useT();
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)]">
@@ -38,7 +39,7 @@ export function StoreHome() {
               </h2>
               <p className={body}>{t("store.start")}</p>
             </div>
-            <a className={link} href={appsUrl}>
+            <a className={link} href={sitePathForLocale("/apps", locale)}>
               {t("store.browseAll")} <IconArrowRight size={18} aria-hidden />
             </a>
           </div>
@@ -63,7 +64,7 @@ export function StoreHome() {
         <GridInner className="flex flex-col items-center gap-[var(--spacing-6)] px-[var(--b-hero-px)] py-[var(--spacing-20)] text-center">
           <h2 className={heading}>{t("store.create")}</h2>
           <p className={body}>{t("store.framework")}</p>
-          <a className={link} href="/docs/getting-started">
+          <a className={link} href={sitePathForLocale("/framework", locale)}>
             {t("store.build")} <IconArrowRight size={18} aria-hidden />
           </a>
         </GridInner>

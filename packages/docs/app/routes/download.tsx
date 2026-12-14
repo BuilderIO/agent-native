@@ -128,7 +128,19 @@ function writeCachedManifest(
   }
 }
 
-function pickAsset(manifest: Manifest | null) {
+function pickAsset(manifest: Manifest | null, channel: DesktopReleaseChannel) {
+  // Cached manifests can predate a release. Resolve stable downloads at click time.
+  const releases =
+    "https://github.com/BuilderIO/agent-native-desktop-releases/releases";
+  const name = "Agent-Native-arm64.dmg";
+  const alias = manifest?.assets.find(
+    (asset) =>
+      asset.kind === "mac-arm64" &&
+      asset.url === `${releases}/download/${manifest.tag}/${name}`,
+  );
+  if (channel === "production" && alias) {
+    return { ...alias, url: `${releases}/latest/download/${name}` };
+  }
   return manifest?.assets.find((a) => a.kind === "mac-arm64") ?? null;
 }
 
@@ -275,7 +287,7 @@ export default function DownloadPage() {
   }, [channel, manifestRequest]);
 
   const isNightly = channel === "nightly";
-  const primaryAsset = pickAsset(manifest);
+  const primaryAsset = pickAsset(manifest, channel);
   const releaseStatus = mountResolutionError
     ? null
     : manifestError

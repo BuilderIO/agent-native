@@ -1,4 +1,34 @@
 const messages = {
+  guides: {
+    mods: "模組",
+    appTitle: "使用你的第一個桌面應用程式",
+    appIntro:
+      "在配備 Apple 晶片的 Mac 上試用 FigCraft。不必連接 AI 服務商就能繪圖並儲存。",
+    install: "安裝 Agent-Native",
+    installBody:
+      "打開下載的 DMG，將 Agent-Native 拖到「應用程式」並從那裡啟動。依序選擇 Set up later 和 Start without an agent 可略過設定。",
+    open: "打開 FigCraft",
+    openBody:
+      "在 App Store 找到 FigCraft，選擇 Get。從 My Apps 打開它，建立檔案並畫一個矩形。",
+    save: "儲存並重新開啟",
+    saveBody:
+      "按 ⌘S，選擇檔案夾並確認儲存。若取消，請再按 ⌘S。關閉檔案，透過 File → Open 查看剛才的圖形。",
+    modTitle: "試用並還原模組",
+    modIntro:
+      "模組能改變應用程式本身。不必登入即可在 T3 Code 試用 Squarer controls。",
+    review: "檢查變更",
+    reviewBody:
+      "在 Mod Store 選擇 Refresh，再選擇 Squarer controls 旁的 Get。打開 View code 查看哪些樣式會改變。",
+    preview: "建置預覽",
+    previewBody:
+      "選擇 Build preview。首次建置可能需要 pnpm 和約 6 GB 可用空間。若取消，可回到審查頁面重試。注意 New thread 按鈕的圓角變小了。",
+    keep: "保留或復原",
+    keepBody:
+      "選擇 Keep，從 My Apps 重新打開 T3 Code。要恢復原本的外觀，請打開 Mods，選擇 Roll back 並確認。",
+    custom: "製作自己的模組",
+    customBody:
+      "在支援的應用程式中選擇 Make your own mod 並描述變更。送出前透過 Connect AI 連接服務。若缺少工具，請依服務商的說明安裝並選擇 Retry。保留前請檢查變更。",
+  },
   store: {
     title: "適合每個人的應用程式",
     tagline: "用代理下載及修改應用程式。",

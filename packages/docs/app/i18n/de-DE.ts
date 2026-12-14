@@ -1,6 +1,36 @@
 import enUS from "./en-US";
 
 const deDE = {
+  guides: {
+    mods: "Mods",
+    appTitle: "Deine erste Desktop-App",
+    appIntro:
+      "Probiere FigCraft auf einem Mac mit Apple-Chip aus. Du kannst ohne KI-Anbieter zeichnen und speichern.",
+    install: "Agent-Native installieren",
+    installBody:
+      "Öffne die DMG-Datei, ziehe Agent-Native in den Programme-Ordner und starte es dort. Mit Set up later und Start without an agent überspringst du die Einrichtung.",
+    open: "FigCraft öffnen",
+    openBody:
+      "Suche im App Store nach FigCraft und wähle Get. Öffne es über My Apps, erstelle eine Datei und zeichne ein Rechteck.",
+    save: "Speichern und erneut öffnen",
+    saveBody:
+      "Drücke ⌘S, wähle einen Ordner und bestätige mit Speichern. Nach einem Abbruch drücke erneut ⌘S. Schließe die Datei und prüfe deine Zeichnung über File → Open.",
+    modTitle: "Einen Mod testen und zurücknehmen",
+    modIntro:
+      "Ein Mod verändert die App selbst. Teste Squarer controls in T3 Code ohne Anmeldung.",
+    review: "Änderung prüfen",
+    reviewBody:
+      "Wähle im Mod Store zuerst Refresh und dann Get neben Squarer controls. Unter View code siehst du die betroffenen Stile.",
+    preview: "Vorschau erstellen",
+    previewBody:
+      "Wähle Build preview. Der erste Build benötigt eventuell pnpm und etwa 6 GB freien Speicher. Nach einem Abbruch kannst du es in der Prüfung erneut versuchen. Die Ecken von New thread sind jetzt weniger rund.",
+    keep: "Behalten oder zurücksetzen",
+    keepBody:
+      "Wähle Keep und öffne T3 Code erneut über My Apps. Um das frühere Aussehen wiederherzustellen, wähle unter Mods die Option Roll back und bestätige.",
+    custom: "Eigenen Mod erstellen",
+    customBody:
+      "Wähle in einer unterstützten App Make your own mod und beschreibe die Änderung. Verbinde vor dem Senden die KI über Connect AI. Fehlt ein Werkzeug, folge der Installationsanleitung des Anbieters und wähle Retry. Prüfe die Änderungen vor dem Übernehmen.",
+  },
   store: {
     title: "Apps, die sich jedem Menschen anpassen",
     tagline: "Apps mit Agenten herunterladen und anpassen.",

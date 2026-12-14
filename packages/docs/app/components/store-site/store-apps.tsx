@@ -1,4 +1,4 @@
-import { useT } from "@agent-native/core/client/i18n";
+import { useLocale, useT } from "@agent-native/core/client/i18n";
 import {
   IconArrowLeft,
   IconArrowUpRight,
@@ -6,6 +6,7 @@ import {
 } from "@tabler/icons-react";
 import { useState } from "react";
 
+import { sitePathForLocale } from "../docs-locale";
 import { Button } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { type App, apps } from "./store-content";
@@ -87,6 +88,7 @@ export function AppGrid() {
 }
 
 export function StoreApps() {
+  const { locale } = useLocale();
   const t = useT();
   const [query, setQuery] = useState("");
   const term = query.trim().toLowerCase();
@@ -160,7 +162,10 @@ export function StoreApps() {
             <a href="/apps/content">Content</a>,{" "}
             <a href="/apps/design">Design</a>.
           </p>
-          <a href="/docs/getting-started" className="self-start underline">
+          <a
+            href={sitePathForLocale("/framework", locale)}
+            className="self-start underline"
+          >
             {t("store.begin")}
           </a>
         </GridInner>
