@@ -149,14 +149,14 @@ Native Google Calendar status events are supported:
 ```bash
 # Full-day out of office. Start and end are inclusive human dates; Calendar
 # writes Google-compatible local-midnight timed bounds in this timezone.
+# autoDeclineMode defaults to declineNone (nothing is declined).
 pnpm action create-event \
   --start 2026-04-03 \
   --end 2026-04-07 \
   --startTimeZone America/New_York \
   --fullDay true \
   --eventType outOfOffice \
-  --autoDeclineMode declineAllConflictingInvitations \
-  --declineMessage "Declined because I am out of office"
+  --autoDeclineMode declineNone
 
 # Partial-day out of office
 pnpm action create-event \
@@ -181,6 +181,32 @@ pnpm action create-event \
   --eventType workingLocation \
   --workingLocationType homeOffice
 ```
+
+### Out of office and auto-decline
+
+Out of office defaults to `autoDeclineMode: declineNone`. Auto-decline sends
+real declines to other people, so never enable it silently. Before creating an
+out-of-office event:
+
+1. Read the event's exact date/time range on the destination account with
+   `list-events` in inventory mode (`--format inventory --sources google
+   --accountEmails <destination>`), following `cursor` until the response says
+   `complete: true`.
+2. Show the user the overlapping invitations (title, organizer if available,
+   date and time).
+3. Ask whether they explicitly want those invitations declined. Only after a
+   yes, call `create-event` with `declineAllConflictingInvitations` (or
+   `declineOnlyNewConflictingInvitations`). The generic approval prompt does not
+   list conflicts, so it is not a substitute for this step.
+4. If they say no, create normally with `--autoDeclineMode declineNone`.
+
+If coverage is incomplete (the read did not reach `complete: true`, or the
+Google source reports an error), do not claim there are no conflicts and never
+enable auto-decline. Tell the user what is covered, then retry the read or offer
+to create the event with `declineNone`.
+
+Explain that auto-decline may also apply to new conflicting invitations that
+arrive during the out-of-office interval.
 
 Working-location events sync from Google with `workingLocationProperties` and
 render as native working locations in the UI instead of generic all-day events.
