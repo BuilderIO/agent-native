@@ -223,7 +223,7 @@ test("measures viewport overflow against the width left beside a scrollbar", asy
 }) => {
   // Playwright hides scrollbars by default, which removes the gutter.
   const browser = await playwright[browserName].launch({
-    channel,
+    ...(channel ? { channel } : {}),
     ignoreDefaultArgs: ["--hide-scrollbars"],
   });
   try {
