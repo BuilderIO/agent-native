@@ -661,6 +661,7 @@ async function currentRound(
       continues: false,
     };
   }
+  // guard:allow-bare-error — invariant: the sweep logs it; a later send tries the next names.
   throw new Error("Content's bot found no free branch name for its edits.");
 }
 
@@ -742,6 +743,31 @@ async function planPage(
     message: string | null,
     line?: number,
   ) => note(page, from.blobSha, reason, message, line);
+  if (matches(context.columns, page, sent)) {
+    return { kind: "matched", page, onFile: !sent };
+  }
+  if (
+    noteCovers(
+      page,
+      state.sendNote,
+      from.blobSha,
+      context.state.syncedCommitSha,
+      nowMs,
+    )
+  ) {
+    return { kind: "checked", page };
+  }
+  // The round's edits went from the folder's file as the sync had read it;
+  // when that file changed on main since, the page waits for the pull request.
+  if (sent && sent.mainBlobSha !== state.blobSha) {
+    return noteFor("waiting", MAIN_CHANGED);
+  }
+  if (entry?.mode === SYMLINK_MODE) {
+    return noteFor(
+      "refused",
+      "This file is a symbolic link on GitHub, so Content can't write to it.",
+    );
+  }
   if (sent && matchesFile(context.columns, page)) {
     // The page went back to the folder's version: so does the branch.
     if (onBranch !== state.blobSha && onBranch !== sent.blobSha) {
@@ -760,32 +786,13 @@ async function planPage(
         valuesHash: page.valuesHash,
         values: fileValues,
         fileHash: state.contentHash,
+        mainBlobSha: state.blobSha,
       },
       fromHash: sent.contentHash,
       onBranch: onBranch === state.blobSha,
       executable,
       since,
     };
-  }
-  if (matches(context.columns, page, sent)) {
-    return { kind: "matched", page, onFile: !sent };
-  }
-  if (
-    noteCovers(
-      page,
-      state.sendNote,
-      from.blobSha,
-      context.state.syncedCommitSha,
-      nowMs,
-    )
-  ) {
-    return { kind: "checked", page };
-  }
-  if (entry?.mode === SYMLINK_MODE) {
-    return noteFor(
-      "refused",
-      "This file is a symbolic link on GitHub, so Content can't write to it.",
-    );
   }
 
   const read = await readFile(context, from.blobSha);
@@ -801,8 +808,11 @@ async function planPage(
       Object.entries(state.assets).map(([path, asset]) => [path, asset.url]),
     ),
     // Rows synced before the link was for review kept no links; the sync
-    // read them against the folder's pages, as this does.
-    links: state.links ?? Object.fromEntries(context.pages),
+    // read them against the folder's pages, as this does. The bot's own file
+    // is read the way the writer checked it, with links to the pages too.
+    links: sent
+      ? { ...state.links, ...Object.fromEntries(context.pages) }
+      : (state.links ?? Object.fromEntries(context.pages)),
     pages: context.pages,
   };
   const written = writePageToMarkdownFile({
@@ -868,6 +878,7 @@ async function planPage(
       valuesHash: page.valuesHash,
       values,
       fileHash: hash(written.readBack.content),
+      mainBlobSha: state.blobSha,
     },
     fromHash: from.pageHash,
     onBranch: onBranch === blobSha,
@@ -1032,6 +1043,7 @@ async function saveRound(
     return { ...current, outgoing };
   });
   if (!saved.done) {
+    // guard:allow-bare-error — invariant: the send stops and the sync holding the lease carries on.
     throw new Error("Another sync took the collection over from this send.");
   }
 }
@@ -1279,7 +1291,12 @@ export async function sendGitHubSourceEdits(options: {
 
     const plans: PagePlan[] = [];
     for (const page of ready) {
-      if (budget.signal.aborted || Date.now() > planUntil) break;
+      if (
+        budget.signal.aborted ||
+        (plans.length > 0 && Date.now() > planUntil)
+      ) {
+        break;
+      }
       plans.push(
         await planPage(context, round, page, branchFiles, nowMs).catch(
           (error: unknown) => {

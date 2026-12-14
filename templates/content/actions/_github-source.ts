@@ -908,6 +908,8 @@ export interface RowSent {
   values: Record<string, unknown>;
   /** Hash of the page the file makes, read the way the next sync reads it. */
   fileHash: string;
+  /** The file on the folder's branch, as the sync had read it, when the round wrote it. */
+  mainBlobSha: string;
   round: number;
   at: string;
 }
@@ -1058,16 +1060,26 @@ export function readRowSent(value: unknown): RowSent | null {
   const sent = value as Record<string, unknown>;
   const text = (key: string) =>
     typeof sent[key] === "string" ? (sent[key] as string) : null;
-  const [blobSha, contentHash, metaHash, valuesHash, fileHash, at] = [
+  const [
+    blobSha,
+    contentHash,
+    metaHash,
+    valuesHash,
+    fileHash,
+    mainBlobSha,
+    at,
+  ] = [
     text("blobSha"),
     text("contentHash"),
     text("metaHash"),
     text("valuesHash"),
     text("fileHash"),
+    text("mainBlobSha"),
     text("at"),
   ];
   if (
     !blobSha ||
+    !mainBlobSha ||
     !contentHash ||
     !metaHash ||
     !valuesHash ||
@@ -1087,6 +1099,7 @@ export function readRowSent(value: unknown): RowSent | null {
     valuesHash,
     values: sent.values as Record<string, unknown>,
     fileHash,
+    mainBlobSha,
     round: sent.round,
     at,
   };
@@ -2160,7 +2173,21 @@ async function buildFile(
   const values = frontmatterValues(draft);
   const previous = linkedRow ? rowState(linkedRow) : null;
   const sent = previous?.sent;
-  const sentFile = sent?.blobSha === file.entry.sha ? sent : undefined;
+  // A commit a send made but didn't settle counts too, when its file is this one.
+  const pending = linkedRow
+    ? readRowSent(run.state.outgoing?.pending?.rows[linkedRow.id])
+    : null;
+  const sentFile =
+    sent?.blobSha === file.entry.sha
+      ? sent
+      : pending?.blobSha === file.entry.sha
+        ? pending
+        : undefined;
+  // Editors up to the bot's commit are in the file; later ones are still to send.
+  const matchedAt =
+    sentFile && (!previous?.matchedAt || sentFile.at > previous.matchedAt)
+      ? sentFile.at
+      : previous?.matchedAt;
   return {
     file,
     page,
@@ -2187,7 +2214,7 @@ async function buildFile(
       // The bot's version stays on the row until the file on the branch
       // the folder follows is that version.
       ...(sent && !sentFile ? { sent } : {}),
-      ...(previous?.matchedAt ? { matchedAt: previous.matchedAt } : {}),
+      ...(matchedAt ? { matchedAt } : {}),
     },
   };
 }

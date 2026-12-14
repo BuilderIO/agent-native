@@ -1303,6 +1303,152 @@ describe("Content's bot sending a review link's edits to GitHub", () => {
     });
   });
 
+  it("holds back a page it already sent when its file changes on main", async () => {
+    const { database, sourceId, guide } = await linkForReview();
+    await edit(guide.documentId, "Second paragraph.", "Second, edited.");
+    tick(QUIET);
+    await send(sourceId);
+    const pull = onlyPull();
+    const sentFile = github.fileOn(pull.head, "docs/guide.md");
+
+    github.commitMain({
+      ...FILES,
+      "docs/guide.md": GUIDE.replace("First paragraph.", "First, on main."),
+    });
+    tick(1_000);
+    await sync(database.id);
+    await edit(guide.documentId, "Third paragraph.", "Third, edited.");
+    tick(QUIET);
+    expect(await send(sourceId)).toMatchObject({
+      state: "sent",
+      committed: 0,
+      waiting: 1,
+    });
+    expect(github.fileOn(pull.head, "docs/guide.md")).toBe(sentFile);
+    expect(await rowState(guide.documentId)).toMatchObject({
+      sendNote: { reason: "waiting" },
+    });
+  });
+
+  it("keeps sending a page after an edit links it to another page", async () => {
+    const { sourceId, guide, faq } = await linkForReview();
+    await edit(
+      guide.documentId,
+      "Second paragraph.",
+      `Second, see [the questions](/page/${faq.documentId}).`,
+    );
+    tick(QUIET);
+    expect(await send(sourceId)).toMatchObject({ state: "sent", committed: 1 });
+    const pull = onlyPull();
+    expect(github.fileOn(pull.head, "docs/guide.md")).toMatch(
+      /\[the questions\]\((\.\/)?faq\.md\)/,
+    );
+
+    tick(1_000);
+    await edit(guide.documentId, "Third paragraph.", "Third, edited.");
+    tick(QUIET);
+    expect(await send(sourceId)).toMatchObject({ state: "sent", committed: 1 });
+    const lines = changedLines(
+      GUIDE,
+      github.fileOn(pull.head, "docs/guide.md"),
+    );
+    expect(lines).toHaveLength(2);
+    expect(lines).toContainEqual(["Third paragraph.", "Third, edited."]);
+  });
+
+  it("keeps the page when its pull request merges a commit a send didn't settle", async () => {
+    const { database, sourceId, guide } = await linkForReview();
+    await edit(guide.documentId, "Second paragraph.", "Second, edited.");
+    tick(QUIET);
+    await send(sourceId);
+    const pull = onlyPull();
+
+    tick(1_000);
+    await edit(guide.documentId, "Third paragraph.", "Third, edited.");
+    tick(QUIET);
+    github.state.faults.push({
+      method: "PATCH",
+      path: `/git/refs/heads/${pull.head}`,
+      mode: "lose",
+    });
+    expect(await send(sourceId)).toMatchObject({ state: "error" });
+    expect((await outgoing(sourceId)).pending).toBeTruthy();
+
+    tick(1_000);
+    await edit(guide.documentId, "Third, edited.", "Third, edited again.");
+    github.mergePull(pull.number);
+    tick(1_000);
+    await sync(database.id);
+    const page = await pageAt(database.id, "docs/guide.md");
+    expect(page.content).toContain("Second, edited.");
+    expect(page.content).toContain("Third, edited again.");
+    const state = await rowState(guide.documentId);
+    expect(state).not.toHaveProperty("conflict");
+    expect(state).not.toHaveProperty("sent");
+  });
+
+  it("credits no one again whose edit merged before the next commit", async () => {
+    const FIRST_EDITOR = "first.editor@example.com";
+    const { database, sourceId, guide } = await linkForReview();
+    tick(1_000);
+    expect(await send(sourceId)).toMatchObject({ state: "idle" });
+    const before = new Date().toISOString();
+    tick(1_000);
+    await edit(guide.documentId, "Second paragraph.", "Second, edited.");
+    await getDb()
+      .update(schema.documentVersions)
+      .set({ actorEmail: FIRST_EDITOR })
+      .where(
+        and(
+          eq(schema.documentVersions.documentId, guide.documentId),
+          gt(schema.documentVersions.createdAt, before),
+        ),
+      );
+    tick(QUIET);
+    await send(sourceId);
+    const first = onlyPull();
+    expect(github.headCommit(first.head).message).toContain(
+      `<${FIRST_EDITOR}>`,
+    );
+
+    tick(1_000);
+    await edit(guide.documentId, "Third paragraph.", "Third, edited.");
+    github.mergePull(first.number);
+    tick(1_000);
+    await sync(database.id);
+    tick(QUIET);
+    expect(await send(sourceId)).toMatchObject({
+      state: "sent",
+      committed: 1,
+      pullRequest: { number: 2 },
+    });
+    const second = github.state.pulls[1];
+    assert(second);
+    const message = github.headCommit(second.head).message;
+    expect(message).toContain(`<${owner}>`);
+    expect(message).not.toContain(FIRST_EDITOR);
+  });
+
+  it("won't write through a symbolic link, even to undo an edit", async () => {
+    const { sourceId, guide } = await linkForReview();
+    await edit(guide.documentId, "Second paragraph.", "Second, edited.");
+    tick(QUIET);
+    await send(sourceId);
+    const pull = onlyPull();
+    const head = github.headCommit(pull.head).sha;
+
+    github.state.modes.set("docs/guide.md", "120000");
+    tick(1_000);
+    await edit(guide.documentId, "Second, edited.", "Second paragraph.");
+    tick(QUIET);
+    expect(await send(sourceId)).toMatchObject({
+      state: "sent",
+      committed: 0,
+      refused: 1,
+    });
+    expect(github.headCommit(pull.head).sha).toBe(head);
+  });
+
   it("sends edits from the background sync while reads keep the link checked", async () => {
     const { database, sourceId, guide } = await linkForReview();
     // Only this test's collection is left for the background sync.
