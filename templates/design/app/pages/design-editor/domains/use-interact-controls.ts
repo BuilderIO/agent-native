@@ -157,8 +157,7 @@ export function useInteractControls({
   useEffect(() => {
     if (!active || !activeScreenUrlBacked) return;
     const onChatRunning = (event: Event) => {
-      const detail = (event as CustomEvent<{ isRunning?: boolean } | null>)
-        .detail;
+      const detail = (event as CustomEvent<{ isRunning?: boolean }>).detail;
       if (detail?.isRunning === false) handleScreenReload();
     };
     window.addEventListener("agentNative.chatRunning", onChatRunning);
