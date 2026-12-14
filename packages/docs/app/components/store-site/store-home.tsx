@@ -4,9 +4,8 @@ import { Link } from "react-router";
 
 import { sitePathForLocale } from "../docs-locale";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
-import { AppGrid } from "./store-apps";
+import { AppCarousel } from "./store-apps";
 import { StoreDemo } from "./store-before-after";
-import { apps } from "./store-content";
 import { StoreMods } from "./store-mods";
 import { StoreCtas } from "./store-parts";
 
@@ -42,7 +41,7 @@ export function StoreHome() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex flex-col gap-3">
               <h2 className={heading} id="store-apps">
-                {t("store.steps", { total: apps.length })}
+                {t("store.steps")}
               </h2>
               <p className={body}>{t("store.start")}</p>
             </div>
@@ -50,7 +49,7 @@ export function StoreHome() {
               {t("store.browseAll")} <IconArrowRight size={18} aria-hidden />
             </Link>
           </div>
-          <AppGrid />
+          <AppCarousel />
         </GridInner>
       </PageSection>
 
@@ -63,7 +62,7 @@ export function StoreHome() {
               </h2>
               <p className={body}>{t("store.installBody")}</p>
             </div>
-            <StoreDemo scene="install" />
+            <StoreDemo scene="bundle" />
           </div>
           <StoreMods />
         </GridInner>
@@ -76,7 +75,7 @@ export function StoreHome() {
             </h2>
             <p className={body}>{t("store.selectionBody")}</p>
           </div>
-          <StoreDemo scene="selection" />
+          <StoreDemo scene="connected" />
         </GridInner>
       </PageSection>
       <PageSection gridLines="edges">

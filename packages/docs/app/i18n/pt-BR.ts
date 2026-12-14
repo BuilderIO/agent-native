@@ -32,13 +32,13 @@ const ptBR = {
       "Em um aplicativo compatível, escolha Make your own mod e descreva a alteração. Use Connect AI antes de enviar. Se faltar uma ferramenta, siga as instruções de instalação do provedor e selecione Retry. Confira as alterações antes de mantê-las.",
   },
   store: {
-    title: "Descreva uma mudança. Veja o resultado no app.",
+    title: "Apps que se adaptam a você.",
     tagline:
-      "Baixe apps gratuitos de código aberto. Personalize com um prompt ou instale mods da comunidade.",
-    demo: "Mova a barra de ferramentas do FigCraft para cima e veja mais camadas na lateral.",
-    steps: "Explore {{total}} apps de código aberto.",
+      "Comece com apps gratuitos de código aberto. Instale mods da comunidade ou diga ao agente o que mudar.",
+    demo: "Instale dois mods no FigCraft e peça ao Claude uma ferramenta para editar só o texto.",
+    steps: "Uma loja cheia de apps gratuitos.",
     start:
-      "Desenhe fluxos no Excalidraw, edite fotos no PhotoCraft ou programe com o T3 Code.",
+      "Do primeiro esboço ao corte final, encontre ferramentas que você pode personalizar.",
     browseAll: "Ver todos os aplicativos",
     mods: "Prévia da loja de mods",
     create: "Crie seu próprio aplicativo.",
@@ -69,12 +69,12 @@ const ptBR = {
     pause: "Pausar demonstração do {{app}}",
     play: "Reproduzir demonstração do {{app}}",
     view: "Ver app",
-    selectionTitle: "Edite com um comentário.",
+    selectionTitle: "Um agente para seus apps.",
     selectionBody:
-      "Selecione o sol no FigCraft e peça ao @Claude para deixá-lo violeta. O resto do pôster fica intacto.",
-    installTitle: "Instale mods da comunidade.",
+      "Marque @Claude no FigCraft para alterar o pôster e adicioná-lo à apresentação sem exportar arquivos.",
+    installTitle: "Escolha seus mods e instale todos de uma vez.",
     installBody:
-      "Com o Simple Sidebar no T3 Code, fixe conversas e veja quais precisam de resposta.",
+      "Adicione ao T3 Code uma barra lateral simples e uma caixa de entrada para conversas pendentes em uma única instalação.",
     sidebarMod: "Fixe conversas e veja respostas rapidamente.",
     pickerMod: "Mostre ao agente qual elemento da página alterar.",
     cornersMod: "Deixe os cantos de botões e campos mais retos.",
