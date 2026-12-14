@@ -3954,6 +3954,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.columnShow": '"{{name}}" दिखाएँ',
   "sqlDashboard.columnShowHidden": "छिपे हुए कॉलम दिखाएँ",
   "sqlDashboard.drilldownChartPoints": "चार्ट के बिंदु",
+  "sqlDashboard.metricShowRows": "इस संख्या के पीछे की पंक्तियाँ दिखाएँ",
   "sqlDashboard.drilldownNextPage": "चार्ट बिंदुओं का अगला पृष्ठ",
   "sqlDashboard.drilldownPageRange":
     "कुल {{total}} में से {{start}}–{{end}} दिखाए जा रहे हैं",

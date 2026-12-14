@@ -97,6 +97,7 @@ export const PANEL_CONFIG_KEYS = {
   breakdowns: { onlyFor: ["table"] },
   drilldown: {
     onlyFor: [
+      "metric",
       "line",
       "area",
       "bar",

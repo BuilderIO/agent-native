@@ -984,18 +984,14 @@ export function SqlChartCard({
                         </DropdownMenuItem>
                       ))
                     : null}
-                  {editable || panel.chartType === "table" ? (
-                    <DropdownMenuSeparator />
-                  ) : null}
-                  {panel.chartType === "table" && (
-                    <DropdownMenuItem
-                      disabled={!exportCsv}
-                      onSelect={() => exportCsv?.()}
-                    >
-                      <IconDownload className="h-4 w-4 mr-2" />
-                      {t("sqlDashboard.downloadCsv")}
-                    </DropdownMenuItem>
-                  )}
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem
+                    disabled={!exportCsv}
+                    onSelect={() => exportCsv?.()}
+                  >
+                    <IconDownload className="h-4 w-4 mr-2" />
+                    {t("sqlDashboard.downloadCsv")}
+                  </DropdownMenuItem>
                   {panel.chartType === "table" && (
                     <DropdownMenuItem
                       disabled={!copyTable}
@@ -1016,9 +1012,7 @@ export function SqlChartCard({
                         : t("sqlDashboard.exportToGoogleSheets")}
                     </DropdownMenuItem>
                   ) : null}
-                  {editable && panel.chartType === "table" ? (
-                    <DropdownMenuSeparator />
-                  ) : null}
+                  {editable ? <DropdownMenuSeparator /> : null}
                   {editable && onEdit && (
                     <DropdownMenuItem onSelect={() => onEdit()}>
                       <IconPencil className="h-4 w-4 mr-2" />

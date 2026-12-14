@@ -963,6 +963,10 @@ export default {
     collapseDescription: "Collapse description",
     expandDescription: "Expand description",
     drilldownChartPoints: "Chart points",
+    drilldownMetricAggregateOnly:
+      "This tile has no record query, so these are the rows its number comes from.",
+    chartCsvIncomplete:
+      "Incomplete export: the query returned only part of its rows.",
     drilldownPreviousPage: "Previous page of chart points",
     drilldownNextPage: "Next page of chart points",
     drilldownPageRange: "Showing {{start}}–{{end}} of {{total}}",

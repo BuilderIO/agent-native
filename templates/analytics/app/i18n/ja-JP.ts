@@ -1388,6 +1388,10 @@ export default {
     collapseDescription: "説明を折りたたむ",
     expandDescription: "説明を展開する",
     drilldownChartPoints: "グラフのデータポイント",
+    drilldownMetricAggregateOnly:
+      "このタイルにはレコードクエリがないため、数値の元になった行を表示しています。",
+    chartCsvIncomplete:
+      "不完全なエクスポート: クエリは行の一部のみを返しました。",
     drilldownPreviousPage: "グラフのデータポイントの前のページ",
     drilldownNextPage: "グラフのデータポイントの次のページ",
     drilldownPageRange: "全{{total}}件中{{start}}～{{end}}件を表示",

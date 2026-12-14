@@ -1418,6 +1418,10 @@ export default {
     collapseDescription: "Beschreibung einklappen",
     expandDescription: "Beschreibung erweitern",
     drilldownChartPoints: "Diagrammpunkte",
+    drilldownMetricAggregateOnly:
+      "Diese Kachel hat keine Datensatzabfrage, daher sind dies die Zeilen, aus denen ihre Zahl berechnet wird.",
+    chartCsvIncomplete:
+      "Unvollständiger Export: Die Abfrage hat nur einen Teil ihrer Zeilen zurückgegeben.",
     drilldownPreviousPage: "Vorherige Seite der Diagrammpunkte",
     drilldownNextPage: "Nächste Seite der Diagrammpunkte",
     drilldownPageRange: "{{start}}–{{end}} von {{total}} werden angezeigt",

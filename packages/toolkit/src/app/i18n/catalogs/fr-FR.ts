@@ -4315,6 +4315,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.columnShow": "Afficher « {{name}} »",
   "sqlDashboard.columnShowHidden": "Afficher les colonnes masquées",
   "sqlDashboard.drilldownChartPoints": "Points du graphique",
+  "sqlDashboard.metricShowRows": "Afficher les lignes derrière ce nombre",
   "sqlDashboard.drilldownNextPage": "Page suivante des points du graphique",
   "sqlDashboard.drilldownPageRange":
     "Affichage de {{start}} à {{end}} sur {{total}}",

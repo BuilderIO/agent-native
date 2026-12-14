@@ -3973,6 +3973,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.columnShow": '"{{name}}" 표시',
   "sqlDashboard.columnShowHidden": "숨긴 열 표시",
   "sqlDashboard.drilldownChartPoints": "차트 데이터 포인트",
+  "sqlDashboard.metricShowRows": "이 숫자의 기반이 되는 행 보기",
   "sqlDashboard.drilldownNextPage": "차트 데이터 포인트 다음 페이지",
   "sqlDashboard.drilldownPageRange":
     "총 {{total}}개 중 {{start}}–{{end}}개 표시",

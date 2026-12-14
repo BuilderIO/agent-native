@@ -669,9 +669,13 @@ groups, so make it a count such as people, not an average or a rate.
 Breakdowns don't work on a pivoted table (`config.pivot`). The
 open breakdown is in `view-screen` as `rowBreakdown`.
 
-BigQuery and first-party line, area, bar, combo, pie and funnel charts can
-declare `config.drilldown: { sql: "…" }`
-to open records for a clicked point instead of aggregate rows. The template
+BigQuery and first-party metric tiles and line, area, bar, combo, pie and
+funnel charts can declare `config.drilldown: { sql: "…" }`
+to open records for a clicked point instead of aggregate rows. A metric tile
+is one number, so its click sends an empty `{{drillX}}` and `{{drillSeries}}`:
+write its template to return the records the number counts, filtered only by
+the dashboard filters. Without a template, a tile click shows the rows its
+number is computed from. The template
 receives the dashboard filters plus `{{drillX}}` (raw x-axis value) and
 `{{drillSeries}}` (raw series key, or empty when absent), escaped for the source.
 In declared BigQuery templates, variables must be inside ordinary quoted strings.

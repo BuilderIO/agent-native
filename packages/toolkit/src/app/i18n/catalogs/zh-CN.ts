@@ -3687,6 +3687,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.columnShow": '显示"{{name}}"',
   "sqlDashboard.columnShowHidden": "显示隐藏的列",
   "sqlDashboard.drilldownChartPoints": "图表数据点",
+  "sqlDashboard.metricShowRows": "显示此数字背后的行",
   "sqlDashboard.drilldownNextPage": "下一页图表数据点",
   "sqlDashboard.drilldownPageRange":
     "显示第 {{start}}–{{end}} 项，共 {{total}} 项",

@@ -4278,6 +4278,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.columnShow": 'Mostrar "{{name}}"',
   "sqlDashboard.columnShowHidden": "Mostrar columnas ocultas",
   "sqlDashboard.drilldownChartPoints": "Puntos del gráfico",
+  "sqlDashboard.metricShowRows": "Mostrar las filas detrás de este número",
   "sqlDashboard.drilldownNextPage": "Página siguiente de puntos del gráfico",
   "sqlDashboard.drilldownPageRange": "Mostrando {{start}}–{{end}} de {{total}}",
   "sqlDashboard.drilldownPreviousPage": "Página anterior de puntos del gráfico",

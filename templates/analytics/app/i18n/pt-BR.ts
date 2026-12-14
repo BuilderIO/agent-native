@@ -1403,6 +1403,10 @@ export default {
     collapseDescription: "Recolher descrição",
     expandDescription: "Expandir descrição",
     drilldownChartPoints: "Pontos do gráfico",
+    drilldownMetricAggregateOnly:
+      "Este bloco não tem consulta de registros, então estas são as linhas de onde vem o número.",
+    chartCsvIncomplete:
+      "Exportação incompleta: a consulta retornou apenas parte das linhas.",
     drilldownPreviousPage: "Página anterior dos pontos do gráfico",
     drilldownNextPage: "Página seguinte dos pontos do gráfico",
     drilldownPageRange: "Exibindo {{start}}–{{end}} de {{total}}",
