@@ -210,7 +210,7 @@ describe("design image generation instructions", () => {
     expect(agentChatSource).toMatch(/photograph/i);
     expect(agentChatSource).toMatch(/do not force imagery/i);
     expect(agentChatSource).toMatch(
-      /For raster imagery, pass a raster-output model to Design's generate-image action; Arrow models return editable SVG and are for requests that explicitly call for editable vector art, not substitutes for raster imagery\./,
+      /For raster imagery, select a Nano Banana or OpenAI Image raster model in Design's generate-image action\. Arrow models return editable SVG and are for requests that explicitly call for editable vector art, not raster imagery\./,
     );
   });
 
@@ -289,7 +289,7 @@ describe("design image generation discovery and placement", () => {
     expect(skillImagery).toContain("simple vector illustrations");
     expect(skillImagery).toMatch(/do not force imagery onto every screen/i);
     expect(skillText).toMatch(
-      /When using Design `generate-image` for raster imagery, choose a raster-output model\. Arrow models return editable SVG and are for requests that explicitly call for editable vector art, not substitutes for raster imagery\./,
+      /When using Design `generate-image` for raster imagery, choose a Nano Banana or OpenAI Image raster model\. Arrow models return editable SVG and are for requests that explicitly call for editable vector art, not raster imagery\./,
     );
     expect(skillImagery).toContain('callerAppId: "design"');
     expect(skillImagery).not.toContain("do not try to reach");
