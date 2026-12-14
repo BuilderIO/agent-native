@@ -169,6 +169,10 @@ export async function exportDashboardPanelToGoogleSheet(
       ? firstProperties.title
       : "Sheet1";
   let updatedCells: number | null = null;
+  const spreadsheetUrl =
+    typeof created.spreadsheetUrl === "string" && created.spreadsheetUrl
+      ? created.spreadsheetUrl
+      : `https://docs.google.com/spreadsheets/d/${encodeURIComponent(spreadsheetId)}/edit`;
 
   if (columns.length > 0) {
     const values: SheetRow[] = [
@@ -189,10 +193,17 @@ export async function exportDashboardPanelToGoogleSheet(
         query: { valueInputOption: "RAW" },
         body: { range, majorDimension: "ROWS", values: batch },
       });
-      const updateResponse = providerResponse(
-        updateResult,
-        `Google Sheet values update at row ${startRow}`,
-      );
+      let updateResponse: ProviderResponse;
+      try {
+        updateResponse = providerResponse(
+          updateResult,
+          `Google Sheet values update at row ${startRow}`,
+        );
+      } catch (error) {
+        throw new Error(
+          `${error instanceof Error ? error.message : String(error)} The incomplete sheet stays at ${spreadsheetUrl}; delete it before retrying.`,
+        );
+      }
       const updated = asRecord(updateResponse.json);
       if (typeof updated.updatedCells === "number") {
         totalCells += updated.updatedCells;
@@ -203,11 +214,6 @@ export async function exportDashboardPanelToGoogleSheet(
     }
     updatedCells = countedEveryBatch ? totalCells : null;
   }
-
-  const spreadsheetUrl =
-    typeof created.spreadsheetUrl === "string" && created.spreadsheetUrl
-      ? created.spreadsheetUrl
-      : `https://docs.google.com/spreadsheets/d/${encodeURIComponent(spreadsheetId)}/edit`;
 
   return {
     spreadsheetUrl,

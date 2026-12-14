@@ -261,6 +261,8 @@ describe("google-sheets-export", () => {
         })),
         schema: [{ name: "note", type: "string" }],
       }),
-    ).rejects.toThrow(/values update at row \d+ failed HTTP 429/);
+    ).rejects.toThrow(
+      /values update at row \d+ failed HTTP 429.*incomplete sheet stays at https:\/\/docs\.google\.com\/spreadsheets\/d\/big-sheet\/edit/,
+    );
   });
 });
