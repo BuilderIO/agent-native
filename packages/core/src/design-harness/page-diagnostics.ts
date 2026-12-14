@@ -330,7 +330,7 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
         getComputedStyle(el).backgroundImage !== "none",
     )
     .map((el) => ({ el, rect: el.getBoundingClientRect() }));
-  function overImagery(el: Element, rect: DOMRect): boolean {
+  function overImagery(el: Element): boolean {
     // Imagery outside the text's nearest opaque background (a hero image
     // under a white card) is covered by it.
     let backdrop: Element | null = el;
@@ -339,17 +339,31 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
       resolveColor(getComputedStyle(backdrop).backgroundColor)?.[3] !== 1
     )
       backdrop = backdrop.parentElement;
+    // Imagery beside the glyphs, under the empty rest of a wide block, leaves
+    // the text measurable.
+    const range = document.createRange();
+    const glyphs = Array.from(el.childNodes)
+      .filter(
+        (node): node is Text => node instanceof Text && !!node.data.trim(),
+      )
+      .map((node) => {
+        range.selectNodeContents(node);
+        return range.getBoundingClientRect();
+      });
     return paintedImagery.some(
       (image) =>
         (!backdrop || backdrop.contains(image.el)) &&
         !image.el.contains(el) &&
         !el.contains(image.el) &&
-        Math.min(rect.right, image.rect.right) -
-          Math.max(rect.left, image.rect.left) >
-          1 &&
-        Math.min(rect.bottom, image.rect.bottom) -
-          Math.max(rect.top, image.rect.top) >
-          1,
+        glyphs.some(
+          (rect) =>
+            Math.min(rect.right, image.rect.right) -
+              Math.max(rect.left, image.rect.left) >
+              1 &&
+            Math.min(rect.bottom, image.rect.bottom) -
+              Math.max(rect.top, image.rect.top) >
+              1,
+        ),
     );
   }
   let overflowCount = 0;
@@ -458,7 +472,7 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
         const text = resolveColor(style.color);
         const measured = !text
           ? "unresolved-color"
-          : overImagery(el, rect)
+          : overImagery(el)
             ? "background-image"
             : composite(el, text);
         // Transparent text is painted another way (background-clip: text),

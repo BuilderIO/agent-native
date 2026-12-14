@@ -75,9 +75,10 @@ function useRenderedPage() {
     );
     vi.spyOn(Range.prototype, "getBoundingClientRect").mockImplementation(
       function (this: Range) {
+        const el = this.startContainer.parentElement;
         return rectAttribute(
-          this.startContainer.parentElement,
-          "data-text-rect",
+          el,
+          el?.hasAttribute("data-text-rect") ? "data-text-rect" : "data-rect",
         );
       },
     );
@@ -313,6 +314,8 @@ describe("page diagnostics text over imagery", () => {
       <div style="background-color:#ffffff" data-rect="0 900 200 40">
         <p id="card-text" style="color:#eeeeee" data-rect="10 905 180 20">On a white card</p>
       </div>
+      <canvas data-rect="300 1000 100 40"></canvas>
+      <h1 id="wide" style="color:#eeeeee" data-rect="0 1000 400 40" data-text-rect="0 1000 200 40">Beside a cutout</h1>
     `;
     const { lowContrastText, unmeasuredContrastText } = collectPageDiagnostics(
       [],
@@ -337,6 +340,7 @@ describe("page diagnostics text over imagery", () => {
     expect(lowContrastText.map(({ selector }) => selector)).toEqual([
       "#beside",
       "#card-text",
+      "#wide",
     ]);
   });
 });
