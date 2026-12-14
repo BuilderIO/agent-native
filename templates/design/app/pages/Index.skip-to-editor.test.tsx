@@ -484,6 +484,31 @@ describe("Index skip to editor", () => {
     });
   });
 
+  it("lists every accessible design on a fresh profile", async () => {
+    await act(async () => root.unmount());
+    mocks.listParams = null;
+    mocks.ownCount = 1;
+    mocks.ownedCount = 1;
+    root = createRoot(container);
+
+    await act(async () => root.render(<Index />));
+
+    expect(mocks.listParams).toMatchObject({ createdBy: "all" });
+  });
+
+  it("keeps an explicitly saved Mine filter", async () => {
+    await act(async () => root.unmount());
+    window.localStorage.setItem("design:design-filter", "mine");
+    mocks.listParams = null;
+    mocks.ownCount = 1;
+    mocks.ownedCount = 1;
+    root = createRoot(container);
+
+    await act(async () => root.render(<Index />));
+
+    expect(mocks.listParams).toMatchObject({ createdBy: "me" });
+  });
+
   // oracle-change(templates/design/app/pages/Index.skip-to-editor.test.tsx): the library row's search moved to the sidebar, so the home page no longer renders or writes a search input.
   it("leaves file search to the sidebar", async () => {
     await act(async () => root.unmount());
