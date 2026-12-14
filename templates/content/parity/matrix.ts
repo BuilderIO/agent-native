@@ -859,6 +859,28 @@ export const parityMatrix: ParityRow[] = [
     coverageRefs: ["actions/read-link-summary.db.test.ts"],
   },
   {
+    id: "sharing.page-in-a-chat",
+    surface: "sharing",
+    label: "Show a page an agent made in the chat that asked for it",
+    uiEntrypoints: ["app/routes/view.page.tsx"],
+    durableEffect:
+      "None. The chat's view draws the page create-document returned and stores nothing.",
+    uiImplementation:
+      "create-document's result view draws the new page read-only at /view/page inside the chat. When the host kept the page from the view, the view reads it again through the host with get-page-view, which returns the same fields cut to the same size, records no view and refreshes no linked source.",
+    status: "action-backed",
+    actions: ["get-page-view"],
+    exception:
+      "get-page-view serves only that view (agentTool: false, mcpTool: \"search\", visible to the app alone), under the caller's own access. Content's own UI never calls it, and agents read pages with get-document.",
+    reliabilityRisk: "none",
+    spinePriority: "P2",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/create-document-view.db.test.ts",
+      "app/__tests__/page-view.test.tsx",
+    ],
+  },
+  {
     id: "sharing.mail-notes",
     surface: "sharing",
     label: "Keep notes about people from Mail",

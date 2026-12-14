@@ -5,12 +5,14 @@ import { join } from "node:path";
 
 import { embedApp } from "@agent-native/core";
 import { registerLabs } from "@agent-native/core/labs/registry";
+import { createMCPServerForRequest as createBuiltMCPServer } from "@agent-native/core/mcp";
 import {
   loadActionsFromStaticRegistry,
   loadAllLazyActions,
   runWithRequestContext,
 } from "@agent-native/core/server";
 import { setupCreativeContext } from "@agent-native/creative-context/server";
+import { sql } from "drizzle-orm";
 import {
   afterAll,
   beforeAll,
@@ -22,6 +24,7 @@ import {
   vi,
 } from "vitest";
 
+import { attachToolSearch } from "../../../packages/core/src/agent/tool-search.js";
 import {
   createMCPServerForRequest,
   type MCPConfig,
@@ -31,7 +34,11 @@ import { CHATGPT_DIRECTORY_PROFILE } from "../server/lib/chatgpt-directory-tools
 import { CONTENT_CREATIVE_CONTEXT, CONTENT_LABS } from "../shared/labs.js";
 import { parsePageView } from "../shared/page-view.js";
 
-const mint = vi.hoisted(() => vi.fn());
+const { mint, tracked, refreshed } = vi.hoisted(() => ({
+  mint: vi.fn(),
+  tracked: vi.fn(),
+  refreshed: vi.fn(),
+}));
 
 vi.mock(
   "../../../packages/core/src/server/embed-session.js",
@@ -42,6 +49,34 @@ vi.mock(
     createEmbedSessionTicket: mint,
   }),
 );
+
+// get-document records a view and can refresh a page from its linked
+// source. These spies see both and pass each call on.
+vi.mock("@agent-native/core/tracking", async (importOriginal) => {
+  const original =
+    await importOriginal<typeof import("@agent-native/core/tracking")>();
+  return {
+    ...original,
+    track: (...args: Parameters<typeof original.track>) => {
+      tracked(...args);
+      return original.track(...args);
+    },
+  };
+});
+
+vi.mock("./_github-source-freshness.js", async (importOriginal) => {
+  const original =
+    await importOriginal<typeof import("./_github-source-freshness.js")>();
+  return {
+    ...original,
+    refreshGitHubPageBeforeRead: (
+      ...args: Parameters<typeof original.refreshGitHubPageBeforeRead>
+    ) => {
+      refreshed(...args);
+      return original.refreshGitHubPageBeforeRead(...args);
+    },
+  };
+});
 
 const requireFromCore = createRequire(
   new URL("../../../packages/core/package.json", import.meta.url),
@@ -62,11 +97,15 @@ const VIEW_KEY = "agent-native/resultView";
 const BODY = "## Goals\n\nShip the first version.";
 let actions: MCPConfig["actions"];
 
+// The server comes from core's source, so the embed-session mock above
+// reaches it. Content's actions load core's built package, as they do
+// in the app, so `build` can put the server on that copy too.
 async function connect(
   inlineMcpApps = true,
   served: MCPConfig["actions"] = actions,
+  build: typeof createMCPServerForRequest = createMCPServerForRequest,
 ): Promise<MCPClient> {
-  const server = await createMCPServerForRequest(
+  const server = await build(
     {
       name: "Content",
       appId: "content",
@@ -108,6 +147,59 @@ async function createPage(client: MCPClient, args: Record<string, unknown>) {
   });
   if (result.isError) throw new Error(JSON.stringify(result.content));
   return result;
+}
+
+// The read the view makes when the host kept the page from it, as the
+// shell makes it: the tool the view names, then its structured result.
+async function readAgain(client: MCPClient, id: string): Promise<unknown> {
+  const read = actions["create-document"]?.mcpApp?.resource?.resultView?.read;
+  if (!read) throw new Error("create-document's view reads nothing again.");
+  const result = await client.callTool({ name: read.tool, arguments: { id } });
+  if (result.isError) throw new Error(JSON.stringify(result.content));
+  return result.structuredContent ?? JSON.parse(result.content[0].text);
+}
+
+function rowsOf(result: unknown): Array<Record<string, unknown>> {
+  return Array.isArray(result)
+    ? result
+    : (result as { rows: Array<Record<string, unknown>> }).rows;
+}
+
+// Each table's row count and a hash of its rows, so a read that writes
+// anything, a new row or a changed one, shows.
+async function everyRow(): Promise<Record<string, unknown>> {
+  const { getDb } = await import("../server/db/index.js");
+  const db = getDb();
+  const tables = rowsOf(
+    await db.execute(
+      sql`select table_schema, table_name from information_schema.tables where table_type = 'BASE TABLE' and table_schema not in ('pg_catalog', 'information_schema') order by table_schema, table_name`,
+    ),
+  );
+  const seen: Record<string, unknown> = {};
+  for (const table of tables) {
+    const name = `"${String(table.table_schema)}"."${String(table.table_name)}"`;
+    [seen[name]] = rowsOf(
+      await db.execute(
+        sql.raw(
+          `select count(*)::int as count, md5(coalesce(string_agg(r::text, ',' order by r::text), '')) as hash from ${name} as r`,
+        ),
+      ),
+    );
+  }
+  return seen;
+}
+
+// Creating a page lets search and other change-feed work finish after it
+// answers, so the rows are read once they stop changing.
+async function settledRows(): Promise<Record<string, unknown>> {
+  let last = JSON.stringify(await everyRow());
+  for (let round = 0; round < 50; round += 1) {
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    const next = JSON.stringify(await everyRow());
+    if (next === last) return JSON.parse(next) as Record<string, unknown>;
+    last = next;
+  }
+  throw new Error("The database kept changing for five seconds.");
 }
 
 beforeAll(async () => {
@@ -177,7 +269,8 @@ describe("create-document's view", () => {
 
   it("cuts a long page for the view and leaves the model's copy alone", async () => {
     const content = "A line of a very long page.\n\n".repeat(8_000).trimEnd();
-    const result = await createPage(await connect(), {
+    const client = await connect();
+    const result = await createPage(client, {
       id: "page-view-3",
       content,
     });
@@ -192,15 +285,26 @@ describe("create-document's view", () => {
     expect(page?.content.length).toBeGreaterThan(80_000);
     expect(content.startsWith(page?.content ?? "cut")).toBe(true);
     expect(result.structuredContent?.content).toBe(content);
+
+    // Read again, the page is cut to the same size and says where it stops.
+    const read = await readAgain(client, "page-view-3");
+    const again = parsePageView(read);
+    expect(JSON.stringify(read).length).toBeLessThanOrEqual(100_000);
+    expect(again?.title).toBe("Plan");
+    expect(again?.contentPage?.nextOffset).toBe(again?.content.length);
+    expect(page?.content.startsWith(again?.content ?? "cut")).toBe(true);
+    expect(again?.content.length).toBeGreaterThan(
+      (page?.content.length ?? 0) - 64,
+    );
   });
 
-  it("reads again through get-document, whose answer the view accepts", async () => {
+  it("reads again with get-page-view, which answers what the view first drew", async () => {
     const client = await connect();
-    await createPage(client, { id: "page-view-4" });
+    const created = await createPage(client, { id: "page-view-4" });
     const { read } = actions["create-document"]?.mcpApp?.resource
       ?.resultView ?? { read: undefined };
     expect(read).toEqual({
-      tool: "get-document",
+      tool: "get-page-view",
       args: { id: ["input.id", "result.id", "link.documentId"] },
     });
     const { tools } = await client.listTools();
@@ -208,32 +312,58 @@ describe("create-document's view", () => {
       (tool: { name: string }) => tool.name === "create-document",
     )?._meta?.ui?.resourceUri;
     const { contents } = await client.readResource({ uri });
-    expect(contents[0].text).toContain('"read":{"tool":"get-document"');
+    expect(contents[0].text).toContain('"read":{"tool":"get-page-view"');
 
-    const result = await client.callTool({
-      name: "get-document",
-      arguments: { id: "page-view-4" },
-    });
-    expect(parsePageView(JSON.parse(result.content[0].text))).toMatchObject({
-      id: "page-view-4",
-      title: "Plan",
-      content: BODY,
-    });
+    const first = created._meta?.[VIEW_KEY] as { data: unknown } | undefined;
+    expect(await readAgain(client, "page-view-4")).toEqual(first?.data);
   });
 
-  it("builds Content's MCP server only while get-document never writes", async () => {
-    const { tools } = await (await connect()).listTools();
-    expect(tools.map((tool: { name: string }) => tool.name)).toEqual(
+  it("reads again without recording a view, refreshing a source or writing a row", async () => {
+    const client = await connect();
+    await createPage(client, { id: "page-view-6" });
+    // A page under a parent is one get-document refreshes from its source.
+    await createPage(client, { id: "page-view-7", parentId: "page-view-6" });
+    // On the copy of core the actions run on, as in the app. Across two
+    // copies core cannot see the read's own record, so it takes the call
+    // for a possible write and leaves a change marker.
+    const reader = await connect(true, actions, createBuiltMCPServer);
+    const before = await settledRows();
+    tracked.mockClear();
+    refreshed.mockClear();
+
+    const again = parsePageView(await readAgain(reader, "page-view-7"));
+
+    expect(again).toMatchObject({ id: "page-view-7", content: BODY });
+    expect(tracked.mock.calls.map(([name]) => name)).not.toContain(
+      "document_viewed",
+    );
+    expect(refreshed).not.toHaveBeenCalled();
+    expect(await everyRow()).toEqual(before);
+  });
+
+  it("keeps get-page-view out of the tool list and builds the server only while it never writes", async () => {
+    // Content's own server has tool-search, so an action served for
+    // search stays out of tools/list there.
+    const client = await connect(true, attachToolSearch({ ...actions }));
+    const { tools } = await client.listTools();
+    const names = tools.map((tool: { name: string }) => tool.name);
+    expect(names).toEqual(
       expect.arrayContaining(["create-document", "get-document"]),
     );
+    expect(names).not.toContain("get-page-view");
+    // The view still reads with it through the host.
+    await createPage(client, { id: "page-view-8" });
+    expect(parsePageView(await readAgain(client, "page-view-8"))).toMatchObject(
+      { id: "page-view-8", content: BODY },
+    );
 
-    const { "get-document": getDocument, ...others } = actions;
-    const refused = `create-document's result view reads with "get-document"`;
+    const { "get-page-view": getPageView, ...others } = actions;
+    const refused = `create-document's result view reads with "get-page-view"`;
     await expect(connect(true, others)).rejects.toThrow(refused);
     await expect(
       connect(true, {
         ...others,
-        "get-document": { ...getDocument, readOnly: false },
+        "get-page-view": { ...getPageView, readOnly: false },
       }),
     ).rejects.toThrow(refused);
   });

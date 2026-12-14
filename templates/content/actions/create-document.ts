@@ -51,16 +51,15 @@ import {
   parseDocumentHideFromSearch,
 } from "../server/lib/documents.js";
 import { assertInteractiveHtmlBlocks } from "../server/lib/interactive-html-blocks.js";
+import { pageViewWithMediaLinks } from "../server/lib/page-view.js";
 import {
   syncPrivateBodyReferences,
   syncPrivateIconReference,
   verifyPrivateIconAssignment,
 } from "../server/lib/private-icon-references.js";
-import { boundPrivateMediaAgentLinks } from "../server/lib/private-media-agent-links.js";
 import { givenPageNames } from "../server/lib/wiki-link-targets.js";
 import { isLocalSourceDirectoryId } from "../shared/local-source-directory.js";
 import { requirePageView } from "../shared/page-view.js";
-import { privateMediaIdsInContent } from "../shared/private-media.js";
 import { ensureDocumentFilesMembership } from "./_content-files.js";
 import { observeRecoveryDocumentCreate } from "./_content-save-outcomes.js";
 import { resolveContentSpaceAccess } from "./_content-space-access.js";
@@ -523,24 +522,9 @@ export default defineAction({
       openLabel: "Open in Content",
       height: 900,
       route: "/view/page",
-      data: async ({ result }) => {
-        const page = requirePageView(result);
-        const links = await boundPrivateMediaAgentLinks({
-          documentId: page.id,
-          mediaIds: privateMediaIdsInContent(page.content),
-        });
-        return links
-          ? {
-              ...page,
-              privateMediaLinks: {
-                expiresAt: links.expiresAt,
-                links: links.links,
-              },
-            }
-          : page;
-      },
+      data: ({ result }) => pageViewWithMediaLinks(requirePageView(result)),
       read: {
-        tool: "get-document",
+        tool: "get-page-view",
         args: { id: ["input.id", "result.id", "link.documentId"] },
       },
     }),
