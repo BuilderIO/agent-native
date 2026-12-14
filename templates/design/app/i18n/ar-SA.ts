@@ -1416,6 +1416,10 @@ export default {
       refreshKeep: "الاحتفاظ بتعديلاتي",
       refreshReplace: "الاستبدال بالالتقاط الجديد",
       refreshNew: "التقاط كإطار جديد",
+      replaceConfirmTitle: "إزالة تعديلاتك على هذا الإطار؟",
+      replaceConfirmDescription:
+        "سيؤدي الاستبدال بالالتقاط الجديد إلى تجاهل التعديلات التي أجريتها هنا. لا يمكن التراجع عن ذلك.",
+      refreshReplaceAction: "استبدال",
       refreshUnplaced: "تعذّر نقل بعض تعديلات {{name}}. يقوم الوكيل بتطبيقها.",
       refreshUnplacedPrompt:
         "تعذّر تطبيق هذه التعديلات على الالتقاط الجديد عند تحديث {{name}}. طبّق كل تعديل على ذلك الإطار باستخدام edit-design، ثم أخبرني بما فعلته:\n{{edits}}",

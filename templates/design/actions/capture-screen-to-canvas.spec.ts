@@ -456,6 +456,7 @@ describe("capture-screen-to-canvas", () => {
           reapply: [
             expect.objectContaining({ nodeId: "title", after: "edited" }),
           ],
+          keepMissed: true,
         },
       );
     });
@@ -504,6 +505,28 @@ describe("capture-screen-to-canvas", () => {
       });
       expect(result.placement).toBe("refreshed");
       expect(mocks.settleBuildBatch).not.toHaveBeenCalled();
+      stageRefresh(
+        annotateScreenHtmlForPersist(baseline.replace("old", "edited"), "html"),
+        true,
+        null,
+      );
+      await action.run({
+        designId: "design-1",
+        sourceFileId: "home",
+        mode: "page",
+        html,
+        app,
+        refreshFrameId: "about",
+        discardEdits: true,
+        buildBatchId: "batch-1",
+      });
+      expect(mocks.settleBuildBatch).toHaveBeenCalledWith(
+        "design-1",
+        "batch-1",
+        "about",
+        undefined,
+        { reapply: [], keepMissed: false },
+      );
       await expect(
         action.run({
           designId: "design-1",
@@ -549,7 +572,7 @@ describe("capture-screen-to-canvas", () => {
         "batch-1",
         "about",
         undefined,
-        { reapply: [] },
+        { reapply: [], keepMissed: true },
       );
     });
 
@@ -581,6 +604,7 @@ describe("capture-screen-to-canvas", () => {
         undefined,
         {
           reapply: [expect.objectContaining({ nodeId: "title", after: "old" })],
+          keepMissed: true,
         },
       );
     });

@@ -1573,6 +1573,10 @@ export default {
       refreshKeep: "保留我的編輯",
       refreshReplace: "以新擷取內容取代",
       refreshNew: "擷取為新畫面",
+      replaceConfirmTitle: "移除此畫面上的編輯？",
+      replaceConfirmDescription:
+        "用新擷圖取代會捨棄你在此處所做的編輯，且無法復原。",
+      refreshReplaceAction: "取代",
       refreshUnplaced: "{{name}} 的部分編輯無法沿用，代理程式正在套用。",
       refreshUnplacedPrompt:
         "重新整理 {{name}} 時，下列編輯無法套用到新擷取內容。請用 edit-design 將每項編輯套用到該畫面，並告訴我你做了什麼：\n{{edits}}",

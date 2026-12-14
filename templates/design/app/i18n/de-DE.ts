@@ -1431,6 +1431,10 @@ export default {
       refreshKeep: "Meine Änderungen behalten",
       refreshReplace: "Durch die neue Aufnahme ersetzen",
       refreshNew: "Als neuen Frame aufnehmen",
+      replaceConfirmTitle: "Deine Änderungen an diesem Frame entfernen?",
+      replaceConfirmDescription:
+        "Beim Ersetzen durch die neue Aufnahme werden deine Änderungen hier verworfen. Das lässt sich nicht rückgängig machen.",
+      refreshReplaceAction: "Ersetzen",
       refreshUnplaced:
         "Einige Änderungen an {{name}} konnten nicht übernommen werden. Der Agent wendet sie an.",
       refreshUnplacedPrompt:

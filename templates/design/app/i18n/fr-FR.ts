@@ -1433,6 +1433,10 @@ export default {
       refreshKeep: "Conserver mes modifications",
       refreshReplace: "Remplacer par la nouvelle capture",
       refreshNew: "Capturer comme nouveau cadre",
+      replaceConfirmTitle: "Supprimer vos modifications sur ce cadre ?",
+      replaceConfirmDescription:
+        "Le remplacer par la nouvelle capture supprime les modifications faites ici. Cette action est irréversible.",
+      refreshReplaceAction: "Remplacer",
       refreshUnplaced:
         "Certaines modifications de {{name}} n'ont pas pu être conservées. L'agent les applique.",
       refreshUnplacedPrompt:

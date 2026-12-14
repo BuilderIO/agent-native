@@ -1337,6 +1337,10 @@ export default {
       refreshKeep: "Keep my edits",
       refreshReplace: "Replace with the new capture",
       refreshNew: "Capture as a new frame",
+      replaceConfirmTitle: "Remove your edits on this frame?",
+      replaceConfirmDescription:
+        "Replacing it with the new capture discards the edits you made here. This can't be undone.",
+      refreshReplaceAction: "Replace",
       refreshUnplaced:
         "Some edits on {{name}} couldn't be carried over. The agent is placing them.",
       refreshUnplacedPrompt:

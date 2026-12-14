@@ -1413,6 +1413,10 @@ export default {
       refreshKeep: "自分の編集を残す",
       refreshReplace: "新しいキャプチャで置き換える",
       refreshNew: "新しいフレームとしてキャプチャ",
+      replaceConfirmTitle: "このフレームの編集を削除しますか？",
+      replaceConfirmDescription:
+        "新しいキャプチャに置き換えると、ここでの編集は破棄されます。元に戻せません。",
+      refreshReplaceAction: "置き換える",
       refreshUnplaced:
         "{{name}}の一部の編集を引き継げませんでした。エージェントが適用しています。",
       refreshUnplacedPrompt:

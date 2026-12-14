@@ -111,7 +111,10 @@ export async function settleBuildBatch(
   batchId: string | undefined,
   frameId: string,
   context: Parameters<typeof updateFile.run>[1] | undefined,
-  { reapply }: { reapply: readonly PendingChange[] },
+  {
+    reapply,
+    keepMissed = true,
+  }: { reapply: readonly PendingChange[]; keepMissed?: boolean },
 ): Promise<SettledBatch> {
   await assertAccess("design", designId, "editor");
   const db = getDb();
@@ -155,6 +158,7 @@ export async function settleBuildBatch(
       continue;
     }
     missedIds.push(row.id);
+    if (!keepMissed) continue;
     const next = reapplyChange(content, change, elements);
     if (next === null) {
       unplaced.push(change);

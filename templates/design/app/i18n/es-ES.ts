@@ -1428,6 +1428,10 @@ export default {
       refreshKeep: "Conservar mis ediciones",
       refreshReplace: "Reemplazar con la nueva captura",
       refreshNew: "Capturar como marco nuevo",
+      replaceConfirmTitle: "¿Quitar tus ediciones de este marco?",
+      replaceConfirmDescription:
+        "Al reemplazarlo con la nueva captura se descartan las ediciones que hiciste aquí. No se puede deshacer.",
+      refreshReplaceAction: "Reemplazar",
       refreshUnplaced:
         "Algunas ediciones de {{name}} no se pudieron conservar. El agente las está aplicando.",
       refreshUnplacedPrompt:

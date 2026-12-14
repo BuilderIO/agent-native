@@ -404,7 +404,7 @@ export default defineAction({
       .boolean()
       .optional()
       .describe(
-        "Refresh: drop the frame's unbuilt edits and show the new capture as is. Without it, those edits are re-applied and any that cannot be placed come back in build.unplaced.",
+        "Refresh: drop the frame's unbuilt edits, and the edits of the Build being settled that missed, and show the new capture as is. Without it, those edits are re-applied and any that cannot be placed come back in build.unplaced.",
       ),
     size: z
       .object({ width: dimension, height: dimension })
@@ -469,9 +469,9 @@ export default defineAction({
     const studio =
       (app ?? refreshFrameId ?? buildBatchId) !== undefined &&
       (await isAnStudioEnabled(designId));
-    if (studio && discardEdits && (!refreshFrameId || buildBatchId)) {
+    if (studio && discardEdits && !refreshFrameId) {
       errors.fail(
-        "discardEdits only goes with a refresh that is not settling a Build.",
+        "discardEdits only goes with a refresh.",
         "capture_app_invalid",
         { statusCode: 400 },
       );
@@ -772,7 +772,7 @@ export default defineAction({
             buildBatchId,
             refreshed.frame.id,
             context,
-            { reapply: refreshed.unbuilt },
+            { reapply: refreshed.unbuilt, keepMissed: discardEdits !== true },
           )
         : null;
 

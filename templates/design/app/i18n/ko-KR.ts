@@ -1396,6 +1396,10 @@ export default {
       refreshKeep: "내 편집 유지",
       refreshReplace: "새 캡처로 바꾸기",
       refreshNew: "새 프레임으로 캡처",
+      replaceConfirmTitle: "이 프레임의 편집 내용을 삭제할까요?",
+      replaceConfirmDescription:
+        "새 캡처로 바꾸면 여기서 한 편집이 삭제됩니다. 되돌릴 수 없습니다.",
+      refreshReplaceAction: "바꾸기",
       refreshUnplaced:
         "{{name}}의 일부 편집을 옮기지 못했습니다. 에이전트가 적용하고 있습니다.",
       refreshUnplacedPrompt:

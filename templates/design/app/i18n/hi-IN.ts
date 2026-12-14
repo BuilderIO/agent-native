@@ -1396,6 +1396,10 @@ export default {
       refreshKeep: "मेरे संपादन रखें",
       refreshReplace: "नए कैप्चर से बदलें",
       refreshNew: "नए फ़्रेम के रूप में कैप्चर करें",
+      replaceConfirmTitle: "इस फ़्रेम पर आपके संपादन हटाएँ?",
+      replaceConfirmDescription:
+        "नए कैप्चर से बदलने पर यहाँ किए गए संपादन हट जाएँगे। इसे पूर्ववत नहीं किया जा सकता।",
+      refreshReplaceAction: "बदलें",
       refreshUnplaced:
         "{{name}} के कुछ संपादन आगे नहीं लाए जा सके। एजेंट उन्हें लगा रहा है।",
       refreshUnplacedPrompt:

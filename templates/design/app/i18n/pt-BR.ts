@@ -1421,6 +1421,10 @@ export default {
       refreshKeep: "Manter minhas edições",
       refreshReplace: "Substituir pela nova captura",
       refreshNew: "Capturar como novo frame",
+      replaceConfirmTitle: "Remover suas edições neste frame?",
+      replaceConfirmDescription:
+        "Substituir pela nova captura descarta as edições feitas aqui. Não é possível desfazer.",
+      refreshReplaceAction: "Substituir",
       refreshUnplaced:
         "Algumas edições em {{name}} não puderam ser mantidas. O agente está colocando-as.",
       refreshUnplacedPrompt:
