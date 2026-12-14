@@ -99,11 +99,11 @@ o mesmo resultado independentemente da ordem.
 ### 2. Conteúdo canônico SQL (fonte durável de verdade)
 
 O estado Yjs é persistido em uma tabela `_collab_docs` como binário codificado em base64.
-A tabela é gerenciada pela estrutura e independente do provedor (uso de PGlite e Postgres
-esquemas idênticos). Cada linha carrega uma coluna de versão com simultaneidade otimista
-para evitar corridas de gravação simultâneas. A compactação Tombstone é executada de forma oportunista
-quando o blob armazenado excede 4× o estado recém-codificado — sem trabalho em segundo plano
-obrigatório.
+A tabela é gerenciada pelo framework e usa PostgreSQL. Cada linha carrega uma
+coluna de versão. As edições do servidor bloqueiam a linha, carregam-na, aplicam
+sua alteração e salvam uma cópia recém-codificada do documento inteiro antes do
+commit, então gravações simultâneas se revezam e o estado armazenado nunca
+precisa de um trabalho de compactação separado.
 
 ### 3. Reconciliação controlada por `updatedAt` (propagação de edição de agente)
 
@@ -601,8 +601,7 @@ plug-in:
 | Frequência de busca do vetor de estado  | Na reconexão, lacuna no buffer de anel ou a cada 15 ciclos de pesquisa          |
 | Recuo em caso de erro                   | Exonencial com jitter, limite de ~15 s                                          |
 | Carga útil máxima (gravações)           | 2 MB padrão, configurável via `maxPayloadBytes`                                 |
-| Limite de compactação                   | Blob armazenado > 4× codificação nova aciona compactação de marca para exclusão |
-| Leituras de banco de dados por gravação | 1 (versão CAS lida apenas dentro de `persistMergedState`)                       |
+| Trabalho no banco de dados por gravação | Uma transação: bloquear a linha, carregá-la, salvá-la                           |
 
 ## Gateway de sincronização em tempo real hospedado {#hosted-gateway}
 
@@ -895,11 +894,19 @@ Propriedades principais:
   o instantâneo do cliente principal pode substituir as alterações em andamento do ser humano. Edições em
   diferentes regiões se fundem corretamente através do CRDT. Mesclagem granular do lado do servidor
   (veja acima) evita isso para documentos estruturados.
-- **Bloqueios de gravação em processo sem servidor** — O mapa `_writeLocks` é
-  processo local. Solicitações simultâneas chegando em diferentes servidores sem servidor
-  as invocações são serializadas na camada SQL CAS (simultaneidade otimista)
-  do que o bloqueio na memória. Isso é seguro, mas significa cenários de alto rendimento em
-  sem servidor pode haver mais tentativas CAS.
+- **Bloqueios de gravação em processo em ambientes sem servidor** — O mapa
+  `_writeLocks` é local ao processo, então edições do servidor vindas de
+  invocações sem servidor diferentes se revezam na linha do documento no banco
+  de dados. `applyText`, `applyJson`, `applyPatchOps`, `searchAndReplace` e
+  `applyUpdate` bloqueiam a linha (`SELECT … FOR UPDATE`), carregam-na,
+  aplicam sua alteração e salvam antes do commit; leituras nunca esperam. Uma
+  edição espera no máximo cinco segundos por outra edição no mesmo documento e
+  então lança `CollabWriteBusyError` sem salvar nada; tente novamente em
+  instantes (as rotas HTTP de colaboração respondem 503). Essas edições se
+  recusam a rodar dentro de uma transação de banco de dados do chamador e lançam
+  `CollabWriteInTransactionError`; chame-as depois do commit da transação. A
+  semeadura, a adoção de snapshots e `withPreparedYDocMutation` mantêm seus
+  próprios salvamentos com verificação de versão.
 - **A conscientização é por processo** — O armazenamento na memória da consciência é
   processo local. Implantações sem servidor/multiprocessos apresentam reconhecimento parcial
   estado por invocação. Os clientes ainda recebem instantâneos completos de reconhecimento de cada um
