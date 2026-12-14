@@ -30,7 +30,7 @@
   inset: 0;
   transform: var(--cam);
   transform-origin: 0 0;
-  transition: transform 1.5s cubic-bezier(0.65, 0, 0.35, 1);
+  transition: transform 0.75s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 @container (max-width: 640px) {
@@ -61,8 +61,8 @@
 
 .st-pause {
   position: absolute;
-  right: 0.25rem;
-  bottom: 0.25rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
   display: grid;
   place-items: center;
   width: 2rem;
@@ -71,9 +71,9 @@
   cursor: pointer;
   border-radius: 999px;
   border: 1px solid var(--b-border-default);
-  background: var(--b-bg-base, transparent);
-  color: var(--b-text-primary);
-  opacity: 0.32;
+  background: #171717;
+  color: white;
+  opacity: 0.78;
   transition: opacity 0.2s ease;
 }
 

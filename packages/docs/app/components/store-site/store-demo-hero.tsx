@@ -41,6 +41,8 @@ const sequence: readonly AppId[] = ["figcraft", "mail", "t3"];
 function Mark({ id }: { id: string }) {
   return (
     <img
+      loading="lazy"
+      decoding="async"
       className="wt-icon"
       width={48}
       height={48}
@@ -64,7 +66,14 @@ function Welcome({ step }: { step: number }) {
     <div className="wt-welcome">
       <Lights />
       <div className="wt-account">
-        <img src="/agent-native-icon-dark.svg" width={48} height={48} alt="" />
+        <img
+          loading="lazy"
+          decoding="async"
+          src="/agent-native-icon-dark.svg"
+          width={48}
+          height={48}
+          alt=""
+        />
         {step === 2 ? (
           <>
             <strong>{c.ready}</strong>
@@ -140,6 +149,8 @@ function Library({ step }: { step: number }) {
                   <CodeLight />
                 ) : (
                   <img
+                    loading="lazy"
+                    decoding="async"
                     alt=""
                     src={"/store-preview/apps/" + id + ".webp"}
                     width={960}
@@ -250,6 +261,8 @@ function Fig({ edited, installed }: { edited: boolean; installed: boolean }) {
   return (
     <div className="wt-fig">
       <img
+        loading="lazy"
+        decoding="async"
         className="wt-shot"
         src="/store-preview/apps/figcraft.webp"
         alt=""
@@ -278,6 +291,8 @@ function Mail({ edited, installed }: { edited: boolean; installed: boolean }) {
   return (
     <div className="wt-mail">
       <img
+        loading="lazy"
+        decoding="async"
         className="wt-shot"
         src="/store-preview/apps/mail.webp"
         alt=""
