@@ -3,6 +3,19 @@
 All notable user-facing changes to Clips are documented here. Open it any time
 from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-11
+
+### Fixed
+
+- A clip opened from a share link stays on screen after a brief server error, and retrying a comment no longer posts it twice.
+- Recording saved notifications fit their text and Copy link button again.
+
+## 2026-12-10
+
+### Fixed
+
+- The meeting pill in Clips desktop stays where you drag it and stays closed when you collapse it, and its chat answers questions instead of always saying it couldn't confirm AI is ready.
+
 ## 2026-12-08
 
 ### Improved
@@ -188,6 +201,7 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Fixed
 
+- Dictation falls back to the default microphone when the saved microphone is unplugged
 - Recording thumbnails show hours for longer clips.
 
 ## 2026-11-04
@@ -1294,26 +1308,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 ### Fixed
 
 - The desktop app now opens directly beneath its tray icon on first launch.
-
-## 2026-08-01
-
-### Fixed
-
-- Email notifications for comments and reactions now actually send, and General settings is one Preferences card instead of five
-- Recordings stored in private S3-compatible buckets finalize and play correctly.
-
-## 2026-07-31
-
-### Added
-
-- Editor timeline now shows video frames behind the waveform, generated server-side as a single sprite image
-- Email notifications now go out when someone comments on or reacts to your recording, following your Settings preference.
-- You can now set a default visibility for new recordings in Settings, so clips no longer default to public unless you choose that.
-
-### Improved
-
-- Agent views now show the agent's name from the link it was given, and unidentified agents are labeled Unknown agent with their user-agent on hover.
-- Clip cards and the watch/share page header now show agent views next to human views without opening view details.
-- The Agent-Native logo stays visible when the sidebar is collapsed and toggles the sidebar when clicked.
 
 For the full list of updates, see the [changelog folder](./changelog/).
