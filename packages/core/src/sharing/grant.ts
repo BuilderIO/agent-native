@@ -470,7 +470,7 @@ async function recordGrantAsDirect(
     .from(reg.sharesTable)
     .where(eq(reg.sharesTable.id, write.id));
   const row = current.at(0);
-  if (row &&ROLE_RANK[row.role] >= ROLE_RANK[recorded.directRole]) {
+  if (row && ROLE_RANK[row.role] >= ROLE_RANK[recorded.directRole]) {
     return recorded;
   }
   if (row) {
