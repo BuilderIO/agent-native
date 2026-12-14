@@ -87,6 +87,19 @@ describe("DesignOrgAutoSwitch", () => {
     expect(mocks.mutateAsync).toHaveBeenCalledTimes(1);
   });
 
+  it("retries a failed switch on the next visit, not on re-render", async () => {
+    mocks.mutateAsync.mockRejectedValueOnce(new Error("network"));
+    await render("design_retry");
+    await render("design_retry");
+    expect(mocks.mutateAsync).toHaveBeenCalledTimes(1);
+
+    await act(async () => root.unmount());
+    root = createRoot(container);
+    await render("design_retry");
+
+    expect(mocks.mutateAsync).toHaveBeenCalledTimes(2);
+  });
+
   it("toasts the translated failure title, not the server message", async () => {
     mocks.mutateAsync.mockRejectedValue(
       new Error("You are not a member of that organization"),
