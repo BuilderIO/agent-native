@@ -17,6 +17,11 @@ import {
 const WEBSITE_STYLE_REFERENCE_DIRECTIVE =
   "When the user asks to use or match a website's styling or branding and provides a URL, call `import-from-url` for each URL before generating or editing. Treat the returned design.md-style visual system as the source of truth for colors, typography, spacing, components, and imagery. If no URL is provided, ask for one instead of guessing the site's style from its name.";
 
+// Scoped to `generate-design` so a variant pick (get-design-snapshot once, then
+// one edit-design) is never told to repair a generated design.
+export const GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE =
+  "When this turn uses `generate-design` rather than `present-design-variants`: after `generate-design` succeeds, call `get-design-snapshot` for each `fileId` returned by `generate-design` before any screenshot-driven repair. The saved markup is normalized on save, so build every `edit-design` search from that snapshot's content, not the original generated payload.";
+
 export {
   agentChatContentFromImages,
   imageAttachmentsFromUploadedFiles,
@@ -266,9 +271,7 @@ export function designGenerationDirectives(
         ]),
     ...(shouldExploreVariants
       ? []
-      : [
-          "After `generate-design` succeeds, call `get-design-snapshot` for each `fileId` returned by `generate-design` before any screenshot-driven repair. The saved markup is normalized on save, so build every `edit-design` search from that snapshot's content, not the original generated payload.",
-        ]),
+      : [GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE]),
     ...designCanvasIntentDirectives(
       prompt,
       shouldExploreVariants ? "variants" : "generation",

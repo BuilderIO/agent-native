@@ -16,6 +16,7 @@ import {
   designIntakeQuestionDirectives,
   designTemplateRefinementDirectives,
   designVariantGenerationDirectives,
+  GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
   structuralReferenceDirectives,
   variantContentDirective,
 } from "./generation-prompt-directives";
@@ -220,7 +221,11 @@ describe("designCanvasIntentDirectives", () => {
   ])(
     "snapshots each generated screen before screenshot-driven repairs for %s",
     (_label, prompt, canvasMarker) => {
-      const text = designGenerationDirectives("design-1", 0, prompt).join("\n");
+      const directives = designGenerationDirectives("design-1", 0, prompt);
+      expect(directives).toContain(
+        GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
+      );
+      const text = directives.join("\n");
       const snapshot = text.indexOf("get-design-snapshot");
       const screenshot = text.indexOf("take-design-screenshot");
 
@@ -241,6 +246,9 @@ describe("designCanvasIntentDirectives", () => {
     ).join("\n");
 
     expect(text).toContain("call `get-design-snapshot` exactly once");
+    expect(text).not.toContain(
+      GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
+    );
     expect(text).not.toContain("each `fileId` returned by `generate-design`");
     expect(
       designVariantGenerationDirectives("design-1").join("\n"),
