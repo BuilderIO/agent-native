@@ -20,18 +20,18 @@ default output cap is small now that thinking is always on, effort is left to
 the provider default, and unattended runs can't say "something is broken here".
 The prompt also carries dev-repo rules a production agent can't act on.
 
-| # | Change | Anti-pattern | Priority |
-|---|--------|--------------|----------|
-| 1 | Show the model its time, step and token limits | 7, 8 | P0 |
-| 2 | Raise the default output cap from 8,192 | 7 | P0 |
-| 3 | Add a `report-problem` tool for unattended runs | extra | P0 |
-| 4 | Set effort on purpose per surface | effort | P1 |
-| 5 | Cut stale and dev-only text from the runtime prompt | 4 | P1 |
-| 6 | Collapse overlapping narrow tools | 5 | P1 |
-| 7 | Drop boosters from tool descriptions | 9 | P2 |
-| 8 | One completion check, not repeated read-back rules | 1, 2 | P2 |
-| 9 | Loosen the dev `delegating-work` skill | 6 | P2 |
-| — | Reasoning scaffolds: nothing to remove | 3 | — |
+| #   | Change                                              | Anti-pattern | Priority |
+| --- | --------------------------------------------------- | ------------ | -------- |
+| 1   | Show the model its time, step and token limits      | 7, 8         | P0       |
+| 2   | Raise the default output cap from 8,192             | 7            | P0       |
+| 3   | Add a `report-problem` tool for unattended runs     | extra        | P0       |
+| 4   | Set effort on purpose per surface                   | effort       | P1       |
+| 5   | Cut stale and dev-only text from the runtime prompt | 4            | P1       |
+| 6   | Collapse overlapping narrow tools                   | 5            | P1       |
+| 7   | Drop boosters from tool descriptions                | 9            | P2       |
+| 8   | One completion check, not repeated read-back rules  | 1, 2         | P2       |
+| 9   | Loosen the dev `delegating-work` skill              | 6            | P2       |
+| —   | Reasoning scaffolds: nothing to remove              | 3            | —        |
 
 ## How we measure
 
