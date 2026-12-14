@@ -66,6 +66,12 @@ import {
   trimToWidth,
   type CategoryAxisPlan,
 } from "../../dashboard/chart-axis-labels.js";
+import {
+  type ColumnRange,
+  type ConditionalCellTint,
+  conditionalCellTint,
+  conditionalColumnRange,
+} from "../../dashboard/conditional-format.js";
 import { csvCell } from "../../dashboard/csv.js";
 import {
   funnelOutcomeShare,
@@ -2058,6 +2064,32 @@ export function buildTableClipboardText(
   return tableRows.map((row) => row.map(clipboardCell).join("\t")).join("\n");
 }
 
+// Full class names so Tailwind finds them. The pinned column scrolls over the
+// others, so it keeps its opaque background and takes the text color only.
+const CONDITIONAL_TINT_CLASS = {
+  positive: { 1: "bg-success/10", 2: "bg-success/20 text-success" },
+  negative: { 1: "bg-destructive/10", 2: "bg-destructive/20 text-destructive" },
+  warning: { 1: "bg-warning/10", 2: "bg-warning/20 text-warning" },
+} as const;
+const CONDITIONAL_PINNED_TINT_CLASS = {
+  positive: "text-success",
+  negative: "text-destructive",
+  warning: "text-warning",
+} as const;
+
+function conditionalTintClass(
+  tint: ConditionalCellTint | null,
+  pinned: boolean,
+): string | undefined {
+  if (!tint) return undefined;
+  if (pinned) {
+    return tint.strength === 2
+      ? CONDITIONAL_PINNED_TINT_CLASS[tint.tone]
+      : undefined;
+  }
+  return CONDITIONAL_TINT_CLASS[tint.tone]?.[tint.strength];
+}
+
 function renderDeltaCell(value: unknown): ReactNode {
   const numeric = numericTableValue(value);
   if (numeric === null) {
@@ -2538,6 +2570,62 @@ export function TableRenderer({
               </ContextMenuRadioGroup>
             </ContextMenuSubContent>
           </ContextMenuSub>
+          <ContextMenuSub>
+            <ContextMenuSubTrigger>
+              {t("sqlDashboard.columnConditionalFormat")}
+            </ContextMenuSubTrigger>
+            <ContextMenuSubContent>
+              {/* Rules are written by the agent; picking a scale keeps them,
+                  and Off clears both. */}
+              <ContextMenuRadioGroup
+                value={
+                  col.conditionalFormat?.scale ??
+                  (col.conditionalFormat?.rules?.length ? "rules" : "off")
+                }
+                onValueChange={(value) => {
+                  if (value === "off") {
+                    updateColumn(col.key, { conditionalFormat: undefined });
+                  } else if (value === "rules") {
+                    updateColumn(col.key, {
+                      conditionalFormat: {
+                        rules: col.conditionalFormat?.rules ?? [],
+                      },
+                    });
+                  } else if (
+                    value === "higher-is-better" ||
+                    value === "lower-is-better"
+                  ) {
+                    updateColumn(col.key, {
+                      conditionalFormat: {
+                        ...col.conditionalFormat,
+                        scale: value,
+                      },
+                    });
+                  }
+                }}
+              >
+                <ContextMenuRadioItem value="off">
+                  {t("sqlDashboard.columnConditionalFormatOff")}
+                </ContextMenuRadioItem>
+                {/* A scale needs a number column; see conditionalRanges. */}
+                {numberColumns.has(col.key) ? (
+                  <>
+                    <ContextMenuRadioItem value="higher-is-better">
+                      {t("sqlDashboard.columnConditionalFormatHigherBetter")}
+                    </ContextMenuRadioItem>
+                    <ContextMenuRadioItem value="lower-is-better">
+                      {t("sqlDashboard.columnConditionalFormatLowerBetter")}
+                    </ContextMenuRadioItem>
+                  </>
+                ) : null}
+                {col.conditionalFormat?.rules?.length ? (
+                  <ContextMenuRadioItem value="rules">
+                    {t("sqlDashboard.columnConditionalFormatRules")}
+                  </ContextMenuRadioItem>
+                ) : null}
+              </ContextMenuRadioGroup>
+            </ContextMenuSubContent>
+          </ContextMenuSub>
           <ContextMenuSeparator />
           <ContextMenuItem
             disabled={columns.length <= 1}
@@ -2564,6 +2652,19 @@ export function TableRenderer({
     () => numberTableColumns(savedColumns, limitedRows),
     [savedColumns, limitedRows],
   );
+
+  // Scales read every row, not just the page, so a band means the same thing
+  // on every page. Only number columns get one: numberColumns rejects mixed
+  // units such as "3 PRs" beside "2 days", which no single range can order.
+  const conditionalRanges = useMemo(() => {
+    const ranges = new Map<string, ColumnRange | null>();
+    for (const col of savedColumns) {
+      if (col.conditionalFormat?.scale && numberColumns.has(col.key)) {
+        ranges.set(col.key, conditionalColumnRange(limitedRows, col.key));
+      }
+    }
+    return ranges;
+  }, [savedColumns, limitedRows, numberColumns]);
 
   const sortedRows = useMemo(() => {
     return sortable
@@ -2604,11 +2705,19 @@ export function TableRenderer({
   };
   const bodyCellStyle = (col: TableColumnConfig) =>
     columnStyle(col.key, col.width, "body");
-  const bodyCellClass = (col: TableColumnConfig) =>
+  const bodyCellClass = (col: TableColumnConfig, raw: unknown) =>
     cn(
       TABLE_BODY_CELL_CLASS,
       sizedColumnClass(col),
       col.key === pinnedKey && PINNED_BODY_CELL_CLASS,
+      conditionalTintClass(
+        conditionalCellTint(
+          raw,
+          col.conditionalFormat,
+          conditionalRanges.get(col.key) ?? null,
+        ),
+        col.key === pinnedKey,
+      ),
     );
   const textSpanClass = (col: TableColumnConfig) =>
     cn(
@@ -2805,7 +2914,7 @@ export function TableRenderer({
                     return (
                       <td
                         key={col.key}
-                        className={bodyCellClass(col)}
+                        className={bodyCellClass(col, raw)}
                         style={bodyCellStyle(col)}
                         data-table-pinned={col.key === pinnedKey || undefined}
                       >
@@ -2858,7 +2967,7 @@ export function TableRenderer({
                     <td
                       key={col.key}
                       className={cn(
-                        bodyCellClass(col),
+                        bodyCellClass(col, raw),
                         numeric && "text-right tabular-nums",
                       )}
                       style={bodyCellStyle(col)}

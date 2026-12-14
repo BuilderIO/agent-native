@@ -3942,6 +3942,11 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.rowsNotDrawnMissingEndpoint":
     "पंक्तियाँ नहीं बनाई गईं (स्रोत और लक्ष्य कॉलम नहीं): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "विवरण संक्षिप्त करें",
+  "sqlDashboard.columnConditionalFormat": "मान के अनुसार रंग",
+  "sqlDashboard.columnConditionalFormatOff": "बंद",
+  "sqlDashboard.columnConditionalFormatHigherBetter": "अधिक बेहतर है",
+  "sqlDashboard.columnConditionalFormatLowerBetter": "कम बेहतर है",
+  "sqlDashboard.columnConditionalFormatRules": "कस्टम नियम",
   "sqlDashboard.columnFormat": "प्रारूप",
   "sqlDashboard.columnFormatCurrency": "मुद्रा",
   "sqlDashboard.columnFormatDate": "तारीख",

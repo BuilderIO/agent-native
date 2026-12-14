@@ -4252,6 +4252,11 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.rowsNotDrawnMissingEndpoint":
     "Linhas não desenhadas (sem colunas de origem e destino): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "Recolher descrição",
+  "sqlDashboard.columnConditionalFormat": "Colorir pelo valor",
+  "sqlDashboard.columnConditionalFormatOff": "Desativado",
+  "sqlDashboard.columnConditionalFormatHigherBetter": "Maior é melhor",
+  "sqlDashboard.columnConditionalFormatLowerBetter": "Menor é melhor",
+  "sqlDashboard.columnConditionalFormatRules": "Regras personalizadas",
   "sqlDashboard.columnFormat": "Formato",
   "sqlDashboard.columnFormatCurrency": "Moeda",
   "sqlDashboard.columnFormatDate": "Data",
