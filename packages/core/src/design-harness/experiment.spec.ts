@@ -17,11 +17,12 @@ describe("Diverge direction", () => {
 
   it("puts the host's planning call before the sentence that fills direction and outline", () => {
     const paragraphs = experimentDirection(
-      "Call plan-screen with experiment true. ",
+      "  Call plan-screen with experiment true.\n",
     ).split("\n\n");
     expect(paragraphs[3]).toMatch(
       /^Call plan-screen with experiment true\. Put the invention/,
     );
     expect(paragraphs.filter((p) => p.includes("plan-screen"))).toHaveLength(1);
+    expect(experimentDirection("  ")).toBe(experimentDirection());
   });
 });

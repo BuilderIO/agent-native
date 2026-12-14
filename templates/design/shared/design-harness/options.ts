@@ -5,7 +5,7 @@ export interface DesignHarnessOptions {
 }
 
 export const EXPERIMENT_DIRECTION = `\n\n${experimentDirection(
-  "Call start-design-task with experiment true. ",
+  "Call start-design-task with experiment true.",
 )}`;
 
 export function designHarnessContext(options?: DesignHarnessOptions): string {
