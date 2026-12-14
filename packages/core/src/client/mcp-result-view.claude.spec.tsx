@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 // @vitest-environment-options {"url":"https://notes.claudemcpcontent.com/"}
 import { act } from "react";
-import { createRoot } from "react-dom/client";
-import { expect, it, vi } from "vitest";
+import { createRoot, type Root } from "react-dom/client";
+import { expect, it, onTestFinished, vi } from "vitest";
 
 import { embedApp } from "../mcp/embed-app.js";
 import { MCP_RESULT_VIEW_META_KEY } from "../shared/mcp-result-view.js";
@@ -14,9 +14,12 @@ const PAGE_LINK = `${APP}/pages/page-1`;
 const parseTitle = (data: unknown) =>
   (data as { title?: string } | undefined)?.title ?? null;
 
-// Claude blocks nested frames, so the shell mounts the page in its own window
-// and that window stays this spec's for good. One test only.
-it("draws the answer in Claude, where the page shares the shell's window", async () => {
+/**
+ * Claude blocks nested frames, so the shell mounts the page in its own window.
+ * Runs the real shell in this spec's window; the page's script draws the
+ * component, so nothing is drawn unless the shell ran that script.
+ */
+async function showInClaude(pageUrl: string) {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   vi.stubGlobal(
     "ResizeObserver",
@@ -27,26 +30,52 @@ it("draws the answer in Claude, where the page shares the shell's window", async
   );
   const requests: string[] = [];
   vi.stubGlobal("fetch", async (input: RequestInfo | URL) => {
-    const url = input instanceof Request ? input.url : String(input);
-    requests.push(url);
+    requests.push(input instanceof Request ? input.url : String(input));
     const response = new Response(
-      "<!doctype html><html><head></head><body><div id='app'></div></body></html>",
+      `<!doctype html><html><head></head><body><div id="app"></div><script>
+        document.querySelector("#app").dispatchEvent(
+          new Event("page-script", { bubbles: true }),
+        );
+      </script></body></html>`,
       { headers: { "content-type": "text/html" } },
     );
-    Object.defineProperty(response, "url", { value: url });
+    Object.defineProperty(response, "url", { value: pageUrl });
     return response;
   });
 
-  const deliver = (data: unknown, source: unknown) =>
+  const pageScriptRan = vi.fn();
+  let root: Root | undefined;
+  const runPage = ({ target }: Event) => {
+    pageScriptRan();
+    if (!(target instanceof HTMLElement)) return;
+    root = createRoot(target);
+    root.render(
+      <McpResultView
+        parse={parseTitle}
+        openButton="button"
+        empty={<p>Open the page to read it.</p>}
+      >
+        {({ data }) => <h1>{data}</h1>}
+      </McpResultView>,
+    );
+  };
+  document.addEventListener("page-script", runPage);
+
+  const deliver = (data: unknown, source: unknown, ports: unknown[] = []) =>
     setTimeout(() => {
       const event = new MessageEvent("message", {
         data,
         origin: window.location.origin,
       });
       Object.defineProperty(event, "source", { value: source });
+      Object.defineProperty(event, "ports", { value: ports });
       window.dispatchEvent(event);
     }, 0);
-  vi.stubGlobal("postMessage", (data: unknown) => deliver(data, window));
+  vi.stubGlobal(
+    "postMessage",
+    (data: unknown, _origin: string, ports: MessagePort[]) =>
+      deliver(data, window, ports),
+  );
 
   const methods: string[] = [];
   const opened: string[] = [];
@@ -79,6 +108,8 @@ it("draws the answer in Claude, where the page shares the shell's window", async
     },
   };
   Object.defineProperty(window, "parent", { configurable: true, value: host });
+  const listen = vi.spyOn(window, "addEventListener");
+  const timers = vi.spyOn(window, "setTimeout");
 
   const { html } = embedApp({
     source: "result",
@@ -99,28 +130,46 @@ it("draws the answer in Claude, where the page shares the shell's window", async
     document.documentElement,
   );
   new Function(script.text)();
+  onTestFinished(async () => {
+    await act(async () => root?.unmount());
+    document.removeEventListener("page-script", runPage);
+    for (const [type, listener, options] of listen.mock.calls) {
+      window.removeEventListener(type, listener, options);
+    }
+    for (const timer of timers.mock.results) {
+      if (timer.type === "return") clearTimeout(timer.value);
+    }
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+  return { requests, methods, opened, pageScriptRan };
+}
 
-  const mount = await vi.waitFor(() => {
-    const element = document.querySelector("#app");
-    if (!element) throw new Error("The page is not mounted.");
-    return element;
-  });
-  const root = createRoot(mount);
-  await act(async () =>
-    root.render(
-      <McpResultView
-        parse={parseTitle}
-        openButton="button"
-        empty={<p>Open the page to read it.</p>}
-      >
-        {({ data }) => <h1>{data}</h1>}
-      </McpResultView>,
-    ),
-  );
-  await vi.waitFor(async () => {
+const eventually = (check: () => void) =>
+  vi.waitFor(async () => {
     await act(() => new Promise<void>((done) => setTimeout(done, 5)));
-    expect(document.querySelector("h1")?.textContent).toBe("Plan");
+    check();
   });
+
+it("runs no page from another origin in the shell's window", async () => {
+  vi.spyOn(console, "warn").mockImplementation(() => {});
+  const { pageScriptRan, opened } = await showInClaude(
+    "https://elsewhere.example.test/view/page",
+  );
+  await eventually(() =>
+    expect(document.body.textContent).toContain("could not load here"),
+  );
+  expect(pageScriptRan).not.toHaveBeenCalled();
+  document.querySelector<HTMLElement>("[data-result-view-open]")?.click();
+  await eventually(() => expect(opened).toEqual([PAGE_LINK]));
+});
+
+// The page takes over this spec's document, so this stays the last test.
+it("draws the answer in Claude, where the page shares the shell's window", async () => {
+  const { requests, methods, opened } = await showInClaude(`${APP}/view/page`);
+  await eventually(() =>
+    expect(document.querySelector("h1")?.textContent).toBe("Plan"),
+  );
 
   expect(requests).toEqual([`${APP}/view/page`]);
   expect(document.querySelector("iframe")).toBeNull();
@@ -132,6 +181,5 @@ it("draws the answer in Claude, where the page shares the shell's window", async
   ]);
   expect(opened).toEqual([]);
   await act(async () => buttons.forEach((button) => button.click()));
-  await vi.waitFor(() => expect(opened).toEqual([PAGE_LINK]));
-  await act(async () => root.unmount());
+  await eventually(() => expect(opened).toEqual([PAGE_LINK]));
 });

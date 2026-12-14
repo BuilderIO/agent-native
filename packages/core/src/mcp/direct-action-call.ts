@@ -746,9 +746,10 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
       const rawResultForClient = fullAppEmbed
         ? fullAppEmbedResult
         : entry.mcpApp?.resource !== undefined &&
+            !resultView &&
             (!directoryWidget || suppressDirectoryWidget)
           ? withoutMcpAppEmbedTicket(projectedRawResult)
-          : mcpAppResourceCandidate
+          : mcpAppResourceCandidate && !resultView
             ? await withServerMintedMcpAppEmbedStart(
                 projectedRawResult,
                 requestMeta,
@@ -795,13 +796,14 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
         (noWidgetOpened && fullAppOrigin !== "none" && !mcpAppResource);
       const fullAppOptedOut =
         metadataObject(projectedRawResult).embed === false;
-      const mcpAppOpenLinkMeta = mcpAppResource
-        ? mcpAppEmbedOpenLinkMeta(
-            actionResultForClient,
-            mcpAppResource,
-            requestMeta,
-          )
-        : {};
+      const mcpAppOpenLinkMeta =
+        mcpAppResource && !resultView
+          ? mcpAppEmbedOpenLinkMeta(
+              actionResultForClient,
+              mcpAppResource,
+              requestMeta,
+            )
+          : {};
       const toolUiMeta = metadataObject((entry.tool as any)._meta?.ui);
       const toolVisibility = entry.mcpApp?.visibility ?? toolUiMeta.visibility;
       const isAppOnlyVisibility =

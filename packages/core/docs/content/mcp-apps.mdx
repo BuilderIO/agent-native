@@ -202,7 +202,7 @@ export default function PageView() {
 }
 ```
 
-- **Make the route public.** Add `/view` to your auth plugin's `publicPaths`, and render the route without the app shell. Opened on its own, it shows `empty`. Any site can frame a public page, so `parse` must return `null` for a shape it does not know.
+- **Make the route public.** Add `/view` to your auth plugin's `publicPaths`, and render the route without the app shell. Opened on its own, it shows `empty`. Its loader must not return an item's data, even when the query string or a cookie names one. Any site can frame a public page, so `parse` must return `null` for a shape it does not know.
 - **The model reads nothing more.** What `data` returns travels in the result's `_meta`, which hosts give to the view. The tool's text and structured content stay as they would be without the view. The host keeps the result with the chat, so send only what the view draws.
 - **Long answers are cut.** The view gets at most 100,000 characters of JSON. Past that, long text keeps its start, lists keep their first items, and `truncated` is `true`, so your component can say the rest is in the app.
 - **Some hosts drop `_meta`.** Claude Desktop gives a view only the result's text. `read` names a `readOnly: true` action the view can then call through the host; each argument lists the places to look for its value, in order. `parse` must accept that action's result too. With no `read`, or when the call fails, the view shows `empty` and the button.

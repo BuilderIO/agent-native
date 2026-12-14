@@ -13,6 +13,7 @@ import { z } from "zod";
 
 import { defineAction } from "../action.js";
 import type { ActionEntry } from "../agent/production-agent.js";
+import { RESULT_VIEW_DATA_MAX_CHARS } from "../shared/mcp-result-view-fit.js";
 import { MCP_RESULT_VIEW_META_KEY } from "../shared/mcp-result-view.js";
 import {
   createMCPServerForRequest,
@@ -21,10 +22,6 @@ import {
   resolveMcpAppResourceSafely,
 } from "./build-server.js";
 import { embedApp, type EmbedResultViewOptions } from "./embed-app.js";
-import {
-  fitResultViewData,
-  RESULT_VIEW_DATA_MAX_CHARS,
-} from "./result-view.js";
 
 const mint = vi.hoisted(() => vi.fn());
 
@@ -110,6 +107,30 @@ const getPage = {
   run: async () => ({ title: "Plan", body: BODY }),
 } as unknown as ActionEntry;
 
+/** Declares the JSON its model reads beside the text. */
+const createPageStructured = (resource?: Resource): ActionEntry => {
+  const entry = createPage(resource);
+  return {
+    ...entry,
+    mcpApp: { ...entry.mcpApp, structuredContent: true },
+  } as ActionEntry;
+};
+
+/** Links to the path its result names for an embed, which no reader is shown. */
+const createPageLinkedByTarget = (resource?: Resource): ActionEntry =>
+  ({
+    ...createPageStructured(resource),
+    run: async (args: { title: string }) => ({
+      id: "page-1",
+      title: args.title,
+      embedTargetPath: "/pages/page-1",
+    }),
+    link: ({ result }: { result: { embedTargetPath?: string } }) =>
+      result.embedTargetPath
+        ? { label: "Open page", url: result.embedTargetPath }
+        : null,
+  }) as unknown as ActionEntry;
+
 /** A second app piece that shares nothing with the page but the helper. */
 const listSignups = (resource?: Resource): ActionEntry =>
   ({
@@ -149,7 +170,12 @@ const notesWith = (resource?: Resource) =>
 
 async function connect(
   config: MCPConfig,
-  request: { inlineMcpApps?: boolean; origin?: string; basePath?: string } = {},
+  request: {
+    inlineMcpApps?: boolean;
+    fullSurface?: boolean;
+    origin?: string;
+    basePath?: string;
+  } = {},
 ) {
   const server = await createMCPServerForRequest(config, owner, {
     origin: ORIGIN,
@@ -212,49 +238,47 @@ describe("a tool whose view draws its answer", () => {
     expect(mint).toHaveBeenCalledOnce();
   });
 
-  it("tells the model exactly what the tool tells it without a view", async () => {
-    const before = await connect(notesWith());
-    const after = await connect(notesWith(embedApp(pageView)));
+  it.each([
+    ["text", createPage],
+    ["structured content", createPageStructured],
+    ["a link made from a hidden field", createPageLinkedByTarget],
+  ])(
+    "tells the model exactly what the tool tells it without a view: %s",
+    async (_name, entry) => {
+      const answers = async (resource?: Resource) => {
+        const config = notes({
+          "create-page": entry(resource),
+          "get-page": getPage,
+        });
+        const inline = await connect(config);
+        const plain = await connect(config, { inlineMcpApps: false });
+        return {
+          inline: await createPlan(inline),
+          plain: await createPlan(plain),
+          tools: (await inline.listTools()).tools.map(
+            ({ _meta, ...tool }) => tool,
+          ),
+        };
+      };
+      const before = await answers();
+      const after = await answers(embedApp(pageView));
 
-    const result = await createPlan(after);
-    expect(toldToModel(result)).toEqual(toldToModel(await createPlan(before)));
-    expect(JSON.stringify(toldToModel(result))).not.toContain(
-      "Ship the first version.",
-    );
-
-    const described = async (client: Client) =>
-      (await client.listTools()).tools.map(({ _meta, ...tool }) => tool);
-    expect(await described(after)).toEqual(await described(before));
-  });
-
-  it("keeps the structured content an action asks for", async () => {
-    const structured = (resource?: Resource) => {
-      const entry = createPage(resource);
-      return notes({
-        "create-page": {
-          ...entry,
-          mcpApp: { ...entry.mcpApp, structuredContent: true },
-        } as ActionEntry,
-        "get-page": getPage,
+      expect(after.inline._meta?.[MCP_RESULT_VIEW_META_KEY]).toEqual({
+        data: { title: "Plan", body: BODY },
       });
-    };
-    const before = await connect(structured());
-    const after = await connect(structured(embedApp(pageView)));
-    const result = await createPlan(after);
-    expect(result.structuredContent).toMatchObject({ id: "page-1" });
-    expect(toldToModel(result)).toEqual(toldToModel(await createPlan(before)));
-  });
+      expect(toldToModel(after.inline)).toEqual(toldToModel(before.inline));
+      expect(JSON.stringify(toldToModel(after.inline))).not.toContain(
+        "Ship the first version.",
+      );
+      expect(after.inline._meta?.["agent-native/openLink"]).toEqual(
+        before.inline._meta?.["agent-native/openLink"],
+      );
+      expect(after.tools).toEqual(before.tools);
 
-  it("gives a host without MCP Apps today's text and link", async () => {
-    const before = await connect(notesWith(), { inlineMcpApps: false });
-    const after = await connect(notesWith(embedApp(pageView)), {
-      inlineMcpApps: false,
-    });
-    const result = await createPlan(after);
-    expect(result).toEqual(await createPlan(before));
-    expect(JSON.stringify(result.content)).toContain("Open page →");
-    expect(result._meta).not.toHaveProperty(MCP_RESULT_VIEW_META_KEY);
-  });
+      expect(after.plain).toEqual(before.plain);
+      expect(JSON.stringify(after.plain.content)).toContain("Open page →");
+    },
+  );
 
   it("cuts a long answer and says so", async () => {
     const client = await connect(notesWith(embedApp(pageView)));
@@ -330,6 +354,106 @@ describe("a tool whose view draws its answer", () => {
     expect(JSON.stringify(result)).not.toContain("fake-ticket");
   });
 
+  it("hides a credential that only a field past the cut names", async () => {
+    const client = await connect(
+      notesWith(
+        embedApp({
+          ...pageView,
+          data: () => ({
+            rows: [
+              `Copied fake-ticket here. ${"word ".repeat(40_000)}`,
+              `${ORIGIN}/_agent-native/embed/start?ticket=fake-ticket`,
+            ],
+          }),
+        }),
+      ),
+    );
+    const result = await createPlan(client);
+    expect(result._meta?.[MCP_RESULT_VIEW_META_KEY]).toMatchObject({
+      data: { rows: ["[hidden embed ticket]", expect.any(String)] },
+    });
+    expect(JSON.stringify(result)).not.toContain("fake-ticket");
+  });
+
+  it("holds the limit after hiding credentials makes the answer longer", async () => {
+    const client = await connect(
+      notesWith(
+        embedApp({
+          ...pageView,
+          data: () => ({
+            preview: `${ORIGIN}/_agent-native/embed/start?ticket=fake-ticket`,
+            rows: Array.from({ length: 6_000 }, () => "fake-ticket"),
+          }),
+        }),
+      ),
+    );
+    const result = await createPlan(client);
+    const answer = result._meta?.[MCP_RESULT_VIEW_META_KEY] as {
+      data: { rows: string[] };
+      truncated?: boolean;
+    };
+    expect(answer.truncated).toBe(true);
+    expect(answer.data.rows.length).toBeGreaterThan(1_000);
+    expect(JSON.stringify(answer.data).length).toBeLessThanOrEqual(
+      RESULT_VIEW_DATA_MAX_CHARS,
+    );
+    expect(JSON.stringify(result)).not.toContain("fake-ticket");
+  });
+
+  it.each([
+    [
+      "a cycle",
+      () => {
+        const cycle: Record<string, unknown> = { title: "Plan" };
+        cycle.self = cycle;
+        return cycle;
+      },
+    ],
+    ["a BigInt", () => ({ title: "Plan", count: 1n })],
+    [
+      "endless nesting",
+      () => {
+        let nested: unknown = "Plan";
+        for (let depth = 0; depth < 50_000; depth += 1) nested = [nested];
+        return nested;
+      },
+    ],
+  ])(
+    "answers the call as usual when its data holds %s",
+    async (_name, data) => {
+      vi.spyOn(console, "warn").mockImplementation(() => {});
+      const before = await connect(notesWith());
+      const client = await connect(notesWith(embedApp({ ...pageView, data })));
+      const result = await createPlan(client);
+      expect(result.isError).not.toBe(true);
+      expect(toldToModel(result)).toEqual(
+        toldToModel(await createPlan(before)),
+      );
+    },
+  );
+
+  it("hides credentials from a view that reads its item again", async () => {
+    const client = await connect(
+      notes({
+        "create-page": createPage(embedApp(pageView)),
+        "get-page": {
+          ...getPage,
+          run: async () => ({
+            title: "Plan",
+            body: "Copied fake-ticket here.",
+            preview: `${ORIGIN}/_agent-native/embed/start?ticket=fake-ticket`,
+          }),
+        } as unknown as ActionEntry,
+      }),
+    );
+    const read = await client.callTool({
+      name: "get-page",
+      arguments: { id: "page-1" },
+    });
+    expect(JSON.stringify(read.content)).toContain("Plan");
+    expect(JSON.stringify(read)).not.toContain("fake-ticket");
+  });
+
   it("draws a second, unrelated piece through the same helper", async () => {
     const before = await connect(notes({ "list-signups": listSignups() }));
     const after = await connect(
@@ -372,12 +496,40 @@ describe("a result view's resource", () => {
     expect(html).not.toContain("Ship the first version.");
   });
 
-  it("still answers a host that kept the app view's address", async () => {
+  it("has no way to ask for an embed session", async () => {
+    const client = await connect(notesWith(embedApp(pageView)));
+    const appView = await connect(notesWith(embedApp({ title: "Page" })));
+    expect(await readHtml(appView, await viewUri(appView))).toContain(
+      "create_embed_session",
+    );
+    const html = await readHtml(client, await viewUri(client));
+    expect(html).toContain("agent-native/resultView");
+    expect(html).not.toContain("create_embed_session");
+  });
+
+  it("still answers a host that kept an older address", async () => {
     const appView = await connect(notesWith(embedApp({ title: "Page" })));
     const oldUri = await viewUri(appView);
     const client = await connect(notesWith(embedApp(pageView)));
-    expect(await viewUri(client)).not.toBe(oldUri);
-    expect(await readHtml(client, oldUri)).toContain("/view/page");
+    const uri = await viewUri(client);
+    expect(uri).not.toBe(oldUri);
+    for (const kept of [oldUri, uri.replace(/result-v\d+$/, "result-v0")]) {
+      expect(await readHtml(client, kept)).toContain("/view/page");
+    }
+  });
+
+  it("leaves an app view's own address alone, even one that ends like its", async () => {
+    const own = "ui://notes/view/result-v1";
+    const client = await connect(
+      notesWith({ ...embedApp({ title: "Page" }), uri: own }),
+    );
+    const uri = await viewUri(client);
+    expect(uri).toMatch(/^ui:\/\/notes\/view\/result-v1\/shell-v\d+$/);
+    expect(await readHtml(client, uri)).toContain("create_embed_session");
+    expect(await readHtml(client, own)).toContain("create_embed_session");
+    await expect(
+      readHtml(client, uri.replace("/result-v1", "")),
+    ).rejects.toThrow("not found");
   });
 
   it("refuses a read tool that is not a read-only action", async () => {
@@ -393,14 +545,40 @@ describe("a result view's resource", () => {
     }
   });
 
-  it("finds the read tool on the full surface when dev serves a sparse one", async () => {
+  it("offers the read tool only to a caller whose calls reach it", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const served = { "create-page": createPage(embedApp(pageView)) };
+    const config = {
+      ...notes(served),
+      productionActions: { ...served, "get-page": getPage },
+    };
+    const readTool = '"tool":"get-page"';
+
+    const sparse = await connect(config);
+    expect(await readHtml(sparse, await viewUri(sparse))).not.toContain(
+      readTool,
+    );
+    const read = await sparse.callTool({ name: "get-page", arguments: {} });
+    expect(read.isError).toBe(true);
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringContaining('this caller is not served "get-page"'),
+    );
+
+    const full = await connect(config, { fullSurface: true });
+    expect(await readHtml(full, await viewUri(full))).toContain(readTool);
+  });
+
+  it("judges the read tool by the entry its calls reach", async () => {
+    const served = {
+      "create-page": createPage(embedApp(pageView)),
+      "get-page": { ...getPage, readOnly: false },
+    };
     const client = await connect({
       ...notes(served),
       productionActions: { ...served, "get-page": getPage },
     });
-    expect(await readHtml(client, await viewUri(client))).toContain(
-      '"tool":"get-page"',
+    await expect(readHtml(client, await viewUri(client))).rejects.toThrow(
+      'reads with "get-page"',
     );
   });
 
@@ -471,45 +649,4 @@ describe("a result view's resource", () => {
       expect(() => embedApp({ ...pageView, route })).toThrow("app route");
     },
   );
-});
-
-describe("fitResultViewData", () => {
-  it("passes a short answer through without a flag", () => {
-    expect(fitResultViewData({ title: "Plan", at: new Date(0) })).toEqual({
-      data: { title: "Plan", at: "1970-01-01T00:00:00.000Z" },
-    });
-  });
-
-  it.each([undefined, null])("has nothing to send for %s", (data) => {
-    expect(fitResultViewData(data)).toBeUndefined();
-  });
-
-  it("keeps a list's first items and the small fields around it", () => {
-    const rows = Array.from({ length: 100 }, (_, id) => ({ id, name: "row" }));
-    const answer = fitResultViewData({ rows, total: 100 }, 500);
-    const data = answer?.data as { rows: typeof rows; total: number };
-    expect(answer?.truncated).toBe(true);
-    expect(data.total).toBe(100);
-    expect(data.rows.length).toBeGreaterThan(5);
-    expect(data.rows).toEqual(rows.slice(0, data.rows.length));
-    expect(JSON.stringify(data).length).toBeLessThanOrEqual(500);
-  });
-
-  it("cuts text between characters and counts what JSON escapes", () => {
-    for (const body of ["🟢".repeat(400), '"'.repeat(800), "\n".repeat(800)]) {
-      const answer = fitResultViewData({ body }, 300);
-      const cut = (answer?.data as { body: string }).body;
-      expect(cut.length).toBeGreaterThan(0);
-      expect(body.startsWith(cut)).toBe(true);
-      expect(cut.isWellFormed()).toBe(true);
-      expect(JSON.stringify(answer?.data).length).toBeLessThanOrEqual(300);
-    }
-  });
-
-  it("refuses data no cut can fit", () => {
-    const keys = Object.fromEntries(
-      Array.from({ length: 200 }, (_, id) => [`field-${id}`, id]),
-    );
-    expect(() => fitResultViewData(keys, 300)).toThrow("after cutting");
-  });
 });

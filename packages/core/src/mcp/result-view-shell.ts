@@ -1,8 +1,9 @@
 import type { ActionMcpAppResultViewRead } from "../action.js";
 import {
-  MCP_RESULT_VIEW_MESSAGE_TYPE,
+  MCP_RESULT_VIEW_HELLO_TYPE,
   MCP_RESULT_VIEW_META_KEY,
-  MCP_RESULT_VIEW_PAGE_MESSAGE_TYPE,
+  MCP_RESULT_VIEW_NONCE_PARAM,
+  MCP_RESULT_VIEW_READY_TYPE,
 } from "../shared/mcp-result-view.js";
 
 /** Shown until the app page reports the height of what it drew. */
@@ -20,28 +21,48 @@ function scriptJson(value: unknown): string {
 
 /**
  * The part of the `embedApp()` shell that runs a result view. It shares the
- * shell's host bridges and its two document loaders. It never asks for an
- * embed session: `callEmbedSessionTool` throws in this shell.
+ * shell's host bridges and its two document loaders, and brings its own
+ * `launchEmbed` and fallbacks: the code that asks for an embed session is left
+ * out of this shell.
  */
 export function resultViewShellScript(view: {
   src: string;
+  /** The app's open route, whose query a desktop link carries. */
+  openUrl: string;
   read: ActionMcpAppResultViewRead | undefined;
 }): string {
   return String.raw`
     const resultView = ${scriptJson(view)};
+    const resultViewOrigin = new URL(resultView.src).origin;
     const resultViewMetaKey = ${scriptJson(MCP_RESULT_VIEW_META_KEY)};
+    const resultViewNonce = Array.from(
+      crypto.getRandomValues(new Uint8Array(16)),
+      (byte) => byte.toString(16).padStart(2, "0")
+    ).join("");
+    const resultViewReconnectTimeoutMs = 10000;
+    const resultViewMetadataWaitMs = 1000;
+    const resultViewArgumentMaxChars = 2000;
     let resultViewParams = {};
+    let resultViewResult = {};
     let resultViewStatus = "loading";
     let resultViewAnswer = null;
     let resultViewOpenUrl = "";
+    let resultViewReadTimer = null;
     let resultViewReadStarted = false;
-    let resultViewTarget = null;
+    let resultViewPort = null;
+    let resultViewConnectedOnce = false;
+    let resultViewTransplanted = false;
 
     function noteResultViewParams(params) {
       const record = objectValue(params);
       const nested = record.result || record.toolResult;
-      if (nested && typeof nested === "object") noteResultViewParams(nested);
-      else resultViewParams = record;
+      if (nested && typeof nested === "object") {
+        noteResultViewParams(nested);
+        return;
+      }
+      // ChatGPT passes the whole tool result inside the view's metadata.
+      const whole = objectValue(objectValue(record._meta).mcp_tool_result);
+      resultViewParams = { ...record, ...whole };
     }
 
     function resultViewAnswerFrom(params) {
@@ -54,18 +75,29 @@ export function resultViewShellScript(view: {
     }
 
     // A host that keeps _meta from the view still passes the link the server
-    // adds as the result's last text block: "[Open page →](https://...)".
+    // adds as the result's last text block: "[Open page →](https://...)". For
+    // the desktop app that link is agentnative://open with the same query.
     function openLinkFromText(params) {
       const content = Array.isArray(params.content) ? params.content : [];
       const last = content.length > 1 ? content[content.length - 1] : null;
       const text = last && last.type === "text" && typeof last.text === "string"
         ? last.text.trim()
         : "";
-      const match = /^\[[^\n]*→\]\((https?:\/\/[^\s()]+)\)$/.exec(text);
-      return match ? webUrl(match[1]) : "";
+      const link = /^\[[^\n]*→\]\(([a-z-]+:\/\/[^\s()]+)\)$/.exec(text);
+      if (!link) return "";
+      const desktop = /^agentnative(?:-nightly)?:\/\/open(\?.*)?$/.exec(link[1]);
+      return webUrl(desktop ? resultView.openUrl + (desktop[1] || "") : link[1]);
+    }
+
+    function isResultViewArgument(value) {
+      if (typeof value === "string") {
+        return value !== "" && value.length <= resultViewArgumentMaxChars;
+      }
+      return typeof value === "boolean" || Number.isFinite(value);
     }
 
     function resultViewReadArguments() {
+      if (!resultView.read || resultViewParams.isError === true) return null;
       const link = resultViewOpenUrl
         ? new URL(resultViewOpenUrl, window.location.href).searchParams
         : new URLSearchParams();
@@ -75,23 +107,16 @@ export function resultViewShellScript(view: {
           .map((source) => {
             const field = source.slice(source.indexOf(".") + 1);
             if (source.startsWith("link.")) return link.get(field);
-            return objectValue(source.startsWith("input.") ? toolInput : toolResultData)[field];
+            return objectValue(source.startsWith("input.") ? toolInput : resultViewResult)[field];
           })
-          .find((candidate) =>
-            typeof candidate === "string"
-              ? candidate !== ""
-              : typeof candidate === "number" || typeof candidate === "boolean"
-          );
+          .find(isResultViewArgument);
         if (value === undefined) return null;
         args[name] = value;
       }
       return args;
     }
 
-    async function readResultViewAnswer() {
-      if (!resultView.read || resultViewParams.isError === true) return null;
-      const args = resultViewReadArguments();
-      if (!args) return null;
+    async function readResultViewAnswer(args) {
       const name = resultView.read.tool;
       const result = openAiBridge && typeof openAiBridge.callTool === "function"
         ? await openAiBridge.callTool(name, args)
@@ -103,96 +128,163 @@ export function resultViewShellScript(view: {
     }
 
     async function readResultView() {
-      if (resultViewReadStarted) return;
-      resultViewReadStarted = true;
+      resultViewReadTimer = null;
+      if (resultViewStatus === "ready" || resultViewReadStarted) return;
       let answer = null;
-      try {
-        answer = await readResultViewAnswer();
-      } catch (err) {
-        console.warn("[agent-native] the result view could not read its answer again", err);
+      const args = resultViewReadArguments();
+      if (args) {
+        resultViewReadStarted = true;
+        try {
+          answer = await readResultViewAnswer(args);
+        } catch (err) {
+          console.warn("[agent-native] the result view could not read its answer again", err);
+        }
+        if (resultViewStatus === "ready") return;
       }
-      if (resultViewStatus === "ready") return;
       resultViewAnswer = answer;
       resultViewStatus = answer ? "ready" : "empty";
       sendResultView();
     }
 
+    // ChatGPT can set the tool's output a moment before the metadata that
+    // holds the answer.
+    function readResultViewSoon() {
+      const metadataMayFollow = openAiBridge
+        ? !openAiBridge.toolResponseMetadata
+        : isChatGptHostHint();
+      if (resultViewReadTimer !== null) {
+        if (metadataMayFollow) return;
+        clearTimeout(resultViewReadTimer);
+      }
+      resultViewReadTimer = setTimeout(
+        () => void readResultView(),
+        metadataMayFollow ? resultViewMetadataWaitMs : 0
+      );
+    }
+
     function sendResultView() {
-      if (!resultViewTarget) return;
-      resultViewTarget.window.postMessage({
-        type: ${scriptJson(MCP_RESULT_VIEW_MESSAGE_TYPE)},
-        data: {
-          status: resultViewStatus,
-          ...(resultViewAnswer ? { data: resultViewAnswer.data } : {}),
-          truncated: !!resultViewAnswer && resultViewAnswer.truncated === true,
-          openUrl: resultViewOpenUrl,
-          openLabel: body.dataset.openLabel
-        }
-      }, resultViewTarget.origin);
+      if (!resultViewPort) return;
+      resultViewPort.postMessage({
+        status: resultViewStatus,
+        ...(resultViewAnswer ? { data: resultViewAnswer.data } : {}),
+        truncated: !!resultViewAnswer && resultViewAnswer.truncated === true,
+        openUrl: resultViewOpenUrl,
+        openLabel: body.dataset.openLabel
+      });
     }
 
-    // The answer goes only to the app page this shell loaded. A sandboxed
-    // frame's opaque origin cannot be named as a target.
-    function answerResultView(event) {
-      const opaque = event.source === window || event.origin === "null";
-      if (!opaque && event.origin !== new URL(resultView.src).origin) {
-        renderResultViewFallback("The result view loaded from another origin.");
-        return;
+    function disconnectResultViewPage() {
+      if (resultViewPort) resultViewPort.close();
+      resultViewPort = null;
+      appFrameReady = false;
+    }
+
+    function waitForResultViewPage(timeoutMs) {
+      clearFrameReadyTimer();
+      appFrameReadyTimer = setTimeout(() => {
+        if (!resultViewPort) renderFrameFallback();
+      }, timeoutMs);
+    }
+
+    // A load means the frame may hold another document, so the page in it has
+    // to connect again.
+    function resultViewFrameLoaded(frame) {
+      disconnectResultViewPage();
+      frame.contentWindow.postMessage({ type: ${scriptJson(MCP_RESULT_VIEW_HELLO_TYPE)} }, "*");
+      waitForResultViewPage(
+        resultViewConnectedOnce ? resultViewReconnectTimeoutMs : frameReadyTimeoutMs
+      );
+    }
+
+    // Runs before any script of a page that will share this window.
+    function admitTransplantedResultView(response) {
+      if (new URL(response.url).origin !== resultViewOrigin) {
+        throw new Error("The result view's page loaded from another origin.");
       }
-      resultViewTarget = { window: event.source, origin: opaque ? "*" : event.origin };
-      sendResultView();
+      resultViewTransplanted = true;
+      waitForResultViewPage(frameReadyTimeoutMs);
     }
 
-    // The only messages this view takes from the app page. A transplanted page
-    // shares this window, so it posts to itself.
-    window.addEventListener("message", (event) => {
-      if (event.source !== (appFrame ? appFrame.contentWindow : window)) return;
-      const message = objectValue(event.data);
-      if (message.type !== ${scriptJson(MCP_RESULT_VIEW_PAGE_MESSAGE_TYPE)}) return;
-      const data = objectValue(message.data);
-      if (data.kind === "ready") {
-        appFrameReady = true;
-        clearFrameLoadTimer();
-        clearFrameReadyTimer();
-        answerResultView(event);
-      } else if (data.kind === "height") {
-        reportedContentHeight = finiteNumber(data.height) || reportedContentHeight;
+    // Hosts sandbox the frame, so its origin is usually "null" and names no
+    // site. The nonce does: it was only ever in the URL this shell loaded.
+    function isResultViewPage(event, nonce) {
+      if (!appFrame) return resultViewTransplanted && event.source === window;
+      if (event.source !== appFrame.contentWindow || nonce !== resultViewNonce) return false;
+      if (event.origin === "null" || event.origin === resultViewOrigin) return true;
+      renderAppLaunchError("The result view's page loaded from another origin.");
+      return false;
+    }
+
+    function takeResultViewRequest(request) {
+      if (request.kind === "height") {
+        reportedContentHeight = finiteNumber(request.height) || reportedContentHeight;
         notifyHostHeightSoon();
-      } else if (data.kind === "open") {
-        void openHostLink({ url: data.url });
+      } else if (request.kind === "open") {
+        const activation = navigator.userActivation;
+        if (activation && !activation.isActive) return;
+        void openHostLink({ url: request.url });
       }
+    }
+
+    // The page's one window message. The answer and every later request go over
+    // the port it brings, which no other document can read or write.
+    window.addEventListener("message", (event) => {
+      const message = objectValue(event.data);
+      const port = event.ports && event.ports[0];
+      if (message.type !== ${scriptJson(MCP_RESULT_VIEW_READY_TYPE)} || !port) return;
+      if (!isResultViewPage(event, message.nonce)) return;
+      disconnectResultViewPage();
+      resultViewPort = port;
+      resultViewConnectedOnce = true;
+      appFrameReady = true;
+      clearFrameLoadTimer();
+      clearFrameReadyTimer();
+      port.onmessage = ({ data }) => {
+        if (port === resultViewPort) takeResultViewRequest(objectValue(data));
+      };
+      sendResultView();
     });
 
-    async function launchResultView() {
-      resultViewOpenUrl = openUrl || openLinkFromText(resultViewParams) || resultViewOpenUrl;
+    async function launchEmbed() {
+      const data = parseToolResult(resultViewParams);
+      resultViewResult = objectValue(data);
+      resultViewOpenUrl = openLinkFrom(resultViewParams, data) ||
+        openLinkFromText(resultViewParams) ||
+        resultViewOpenUrl;
       const answer = resultViewAnswerFrom(resultViewParams);
       if (answer) {
         resultViewAnswer = answer;
         resultViewStatus = "ready";
-      } else if (resultViewStatus === "loading") {
-        void readResultView();
+      } else if (resultViewStatus !== "ready" && !resultViewReadStarted) {
+        readResultViewSoon();
       }
       sendResultView();
       if (startedFor) return;
       startedFor = resultView.src;
       if (!shouldTransplantAppDocument()) {
-        renderFrame(resultView.src);
+        const src = new URL(resultView.src);
+        src.hash = ${scriptJson(`${MCP_RESULT_VIEW_NONCE_PARAM}=`)} + resultViewNonce;
+        renderFrame(src.href);
         return;
       }
       try {
         await transplantAppDocument(resultView.src);
       } catch (err) {
-        renderResultViewFallback(err && err.message ? err.message : String(err));
+        renderAppLaunchError(err && err.message ? err.message : String(err));
       }
     }
 
-    function renderResultViewFallback(message) {
+    function renderFrameFallback() {
+      renderAppLaunchError("The result view's page did not load.");
+    }
+
+    function renderAppLaunchError(message) {
       clearFrameReadyTimer();
       clearFrameLoadTimer();
+      disconnectResultViewPage();
+      resultViewTransplanted = false;
       appFrame = null;
-      appFrameReady = false;
-      resultViewTarget = null;
-      reportEmbedError("result-view", message || "The result view page did not load.");
+      reportEmbedError("result-view", message);
       stage.innerHTML =
         '<div class="fallback">' +
           '<div class="fallback-copy">This preview could not load here.</div>' +

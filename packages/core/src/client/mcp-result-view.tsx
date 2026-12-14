@@ -5,15 +5,16 @@ import {
   useEffect,
   useMemo,
   useRef,
-  useState,
   useSyncExternalStore,
 } from "react";
 
+import { fitResultViewData } from "../shared/mcp-result-view-fit.js";
 import {
-  MCP_RESULT_VIEW_MESSAGE_TYPE,
-  MCP_RESULT_VIEW_PAGE_MESSAGE_TYPE,
-  type McpResultViewMessage,
-  type McpResultViewPageMessage,
+  MCP_RESULT_VIEW_HELLO_TYPE,
+  MCP_RESULT_VIEW_NONCE_PARAM,
+  MCP_RESULT_VIEW_READY_TYPE,
+  type McpResultViewReady,
+  type McpResultViewRequest,
   type McpResultViewState,
 } from "../shared/mcp-result-view.js";
 import { EXTERNAL_EMBED_WINDOW_KEY } from "../shared/route-chunk-recovery-bootstrap.js";
@@ -41,46 +42,135 @@ const LOADING: McpResultViewState = {
   openUrl: "",
   openLabel: "",
 };
+const EMPTY: McpResultViewState = { ...LOADING, status: "empty" };
 
 /**
- * The window of the `embedApp()` shell around this page: this window itself
- * when the shell mounted the page in its own document, else the parent frame.
- * `null` when the page is open on its own.
+ * The page's one connection to the `embedApp()` shell around it. Every
+ * component on the page reads the same answer from it.
+ */
+let state = LOADING;
+let port: MessagePort | null = null;
+let lastHeight = 0;
+/** Kept because a followed `#heading` link replaces the fragment. */
+let frameNonce = "";
+const listeners = new Set<() => void>();
+
+function setState(next: McpResultViewState): void {
+  state = next;
+  for (const listener of listeners) listener();
+}
+
+/**
+ * The window of the shell: this window itself when the shell mounted the page
+ * in its own document, else the parent frame that put its nonce in this page's
+ * URL. `null` when the page is open on its own or another site frames it.
  */
 function shellWindow(): Window | null {
   if ((window as unknown as Record<string, unknown>)[EXTERNAL_EMBED_WINDOW_KEY])
     return window;
-  return window.parent === window ? null : window.parent;
+  if (window.parent === window) return null;
+  const fragment = new URLSearchParams(window.location.hash.slice(1));
+  frameNonce = fragment.get(MCP_RESULT_VIEW_NONCE_PARAM) ?? frameNonce;
+  return frameNonce ? window.parent : null;
 }
 
-const subscribeToNothing = () => () => {};
-
-/** `true` on the server, so a page renders its loading state first. */
-function useHasShell(): boolean {
-  return useSyncExternalStore(
-    subscribeToNothing,
-    () => shellWindow() !== null,
-    () => true,
-  );
-}
-
-function isResultViewMessage(
-  message: unknown,
-): message is McpResultViewMessage {
+function isShellMessage(message: unknown): message is McpResultViewState {
   return (
     typeof message === "object" &&
     message !== null &&
-    "type" in message &&
-    message.type === MCP_RESULT_VIEW_MESSAGE_TYPE
+    "status" in message &&
+    (message.status === "loading" ||
+      message.status === "empty" ||
+      (message.status === "ready" && "data" in message)) &&
+    "truncated" in message &&
+    typeof message.truncated === "boolean" &&
+    "openUrl" in message &&
+    typeof message.openUrl === "string" &&
+    "openLabel" in message &&
+    typeof message.openLabel === "string"
   );
 }
 
-function postToShell(data: McpResultViewPageMessage["data"]): void {
-  const message: McpResultViewPageMessage = {
-    type: MCP_RESULT_VIEW_PAGE_MESSAGE_TYPE,
-    data,
+/**
+ * The read tool answers with its whole result, so the page cuts what it draws
+ * to the size the server cuts the first answer to.
+ */
+function fitted(message: McpResultViewState): McpResultViewState {
+  if (message.status !== "ready") return message;
+  try {
+    const answer = fitResultViewData(message.data);
+    if (!answer) return { ...message, status: "empty" };
+    return {
+      ...message,
+      data: answer.data,
+      truncated: message.truncated || answer.truncated === true,
+    };
+  } catch (error) {
+    console.warn("[agent-native] the result view's answer is unusable", error);
+    return { ...message, status: "empty" };
+  }
+}
+
+function postToShell(request: McpResultViewRequest): void {
+  port?.postMessage(request);
+}
+
+function reportHeight(height: number): void {
+  lastHeight = height;
+  postToShell({ kind: "height", height });
+}
+
+/** Sends the shell one end of a new channel, the only way it answers. */
+function openPort(shell: Window): void {
+  port?.close();
+  const channel = new MessageChannel();
+  port = channel.port1;
+  port.onmessage = ({ data }: MessageEvent<unknown>) => {
+    if (isShellMessage(data)) setState(fitted(data));
   };
-  shellWindow()?.postMessage(message, "*");
+  const ready: McpResultViewReady = {
+    type: MCP_RESULT_VIEW_READY_TYPE,
+    nonce: frameNonce,
+  };
+  shell.postMessage(ready, "*", [channel.port2]);
+  if (lastHeight > 0) reportHeight(lastHeight);
+}
+
+function onWindowMessage(event: MessageEvent<unknown>): void {
+  const shell = shellWindow();
+  const message = event.data;
+  if (
+    shell &&
+    event.source === shell &&
+    typeof message === "object" &&
+    message !== null &&
+    "type" in message &&
+    message.type === MCP_RESULT_VIEW_HELLO_TYPE
+  ) {
+    openPort(shell);
+  }
+}
+
+function subscribe(listener: () => void): () => void {
+  listeners.add(listener);
+  if (listeners.size === 1) {
+    const shell = shellWindow();
+    if (shell) {
+      window.addEventListener("message", onWindowMessage);
+      openPort(shell);
+    } else {
+      setState(EMPTY);
+    }
+  }
+  return () => {
+    listeners.delete(listener);
+    if (listeners.size > 0) return;
+    window.removeEventListener("message", onWindowMessage);
+    port?.close();
+    port = null;
+    state = LOADING;
+    lastHeight = 0;
+  };
 }
 
 /**
@@ -92,32 +182,22 @@ function postToShell(data: McpResultViewPageMessage["data"]): void {
 export function useMcpResultView<T>(
   parse: (data: unknown) => T | null,
 ): McpResultViewResult<T> {
-  const [state, setState] = useState(LOADING);
-  const hasShell = useHasShell();
-
-  useEffect(() => {
-    const shell = shellWindow();
-    if (!shell) return;
-    const onMessage = (event: MessageEvent<unknown>) => {
-      if (event.source !== shell || !isResultViewMessage(event.data)) return;
-      setState(event.data.data);
-    };
-    window.addEventListener("message", onMessage);
-    postToShell({ kind: "ready" });
-    return () => window.removeEventListener("message", onMessage);
-  }, []);
-
-  const data = useMemo(
-    () => (state.status === "ready" ? parse(state.data) : null),
-    [state, parse],
+  const current = useSyncExternalStore(
+    subscribe,
+    () => state,
+    () => LOADING,
   );
-  const { openUrl } = state;
-  const hasNothing = !hasShell || (state.status === "ready" && data === null);
+  const data = useMemo(
+    () => (current.status === "ready" ? parse(current.data) : null),
+    [current, parse],
+  );
+  const { openUrl } = current;
   return {
-    status: hasNothing ? "empty" : state.status,
+    status:
+      current.status === "ready" && data === null ? "empty" : current.status,
     data,
-    truncated: state.truncated,
-    openLabel: state.openLabel,
+    truncated: current.truncated,
+    openLabel: current.openLabel,
     open: openUrl ? () => postToShell({ kind: "open", url: openUrl }) : null,
   };
 }
@@ -155,7 +235,7 @@ export function McpResultView<T>({
     );
     const observer = new ResizeObserver(() => {
       const height = parts.reduce((sum, part) => sum + part.offsetHeight, 0);
-      if (height > 0) postToShell({ kind: "height", height });
+      if (height > 0) reportHeight(height);
     });
     for (const part of parts) observer.observe(part);
     return () => observer.disconnect();
@@ -201,7 +281,7 @@ function openLinkInBrowser(event: MouseEvent<HTMLDivElement>): void {
   if (!(link instanceof HTMLAnchorElement)) return;
   if (link.getAttribute("href")?.startsWith("#")) return;
   if (link.protocol !== "https:" && link.protocol !== "http:") return;
-  if (!shellWindow()) return;
+  if (!port) return;
   event.preventDefault();
   postToShell({ kind: "open", url: link.href });
 }

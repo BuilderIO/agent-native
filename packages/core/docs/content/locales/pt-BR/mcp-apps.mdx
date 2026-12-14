@@ -217,7 +217,7 @@ export default function PageView() {
 }
 ```
 
-- **Torne a rota pública.** Adicione `/view` aos `publicPaths` do seu plugin de autenticação e renderize a rota sem a estrutura do aplicativo. Aberta sozinha, ela mostra `empty`. Qualquer site pode colocar uma página pública em um frame, então `parse` deve retornar `null` para um formato que não conhece.
+- **Torne a rota pública.** Adicione `/view` aos `publicPaths` do seu plugin de autenticação e renderize a rota sem a estrutura do aplicativo. Aberta sozinha, ela mostra `empty`. O loader dela não deve retornar os dados de nenhum item, mesmo quando a query string ou um cookie indicar um. Qualquer site pode colocar uma página pública em um frame, então `parse` deve retornar `null` para um formato que não conhece.
 - **O modelo não lê nada a mais.** O que `data` retorna viaja no `_meta` do resultado, que os hosts entregam à visualização. O texto e o conteúdo estruturado da ferramenta ficam como seriam sem a visualização. O host guarda o resultado com o chat, então envie apenas o que a visualização desenha.
 - **Respostas longas são cortadas.** A visualização recebe no máximo 100.000 caracteres de JSON. Acima disso, textos longos mantêm o começo, listas mantêm os primeiros itens e `truncated` é `true`, para que seu componente possa dizer que o restante está no aplicativo.
 - **Alguns hosts descartam o `_meta`.** O Claude Desktop entrega à visualização apenas o texto do resultado. `read` indica uma ação `readOnly: true` que a visualização pode então chamar pelo host; cada argumento lista, em ordem, os lugares onde procurar seu valor. `parse` também deve aceitar o resultado dessa ação. Sem `read`, ou quando a chamada falha, a visualização mostra `empty` e o botão.

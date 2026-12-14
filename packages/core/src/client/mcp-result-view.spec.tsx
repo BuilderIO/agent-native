@@ -15,7 +15,12 @@ import {
 
 import type { ActionMcpAppResourceConfig } from "../action.js";
 import { embedApp } from "../mcp/embed-app.js";
-import { MCP_RESULT_VIEW_META_KEY } from "../shared/mcp-result-view.js";
+import { RESULT_VIEW_DATA_MAX_CHARS } from "../shared/mcp-result-view-fit.js";
+import {
+  MCP_RESULT_VIEW_META_KEY,
+  MCP_RESULT_VIEW_READY_TYPE,
+  type McpResultViewState,
+} from "../shared/mcp-result-view.js";
 import { McpResultView } from "./mcp-result-view.js";
 
 const APP = "https://notes.example.test";
@@ -124,6 +129,7 @@ const PAGE_READ: ToolResult = {
 
 /** The requests a view sends its host that this host answers or records. */
 type ViewRequest =
+  | { method?: undefined; id: number; result?: unknown; error?: unknown }
   | { method: "ui/initialize"; id: number }
   | {
       method: "tools/call";
@@ -143,10 +149,20 @@ interface HostOptions {
   result?: ToolResult;
   input?: Record<string, unknown>;
   callTool?: (name: string) => Promise<ToolResult>;
+  /** ChatGPT's metadata, set this long after the tool's output. */
+  lateMetadata?: { afterMs: number; value: unknown };
   pageOrigin?: string;
 }
 
 const resizes = new Set<() => void>();
+
+/** Runs timers and message ports for a while, 1.2 seconds unless told. */
+const settle = (ms = 1_200) =>
+  act(async () => {
+    for (let passed = 0; passed < ms; passed += 100) {
+      await vi.advanceTimersByTimeAsync(100);
+    }
+  });
 
 /**
  * Runs the real shell in a fake host. Its frame's window is this spec's own,
@@ -162,11 +178,12 @@ async function showView(
     callTool = async () => {
       throw new Error("This thread's agent is stopped.");
     },
+    lateMetadata,
     pageOrigin = "null",
   }: HostOptions = {},
 ) {
   if (typeof view.html !== "function") throw new Error("No shell.");
-  const { document: shell } = parseHTML(
+  const { document: shell, Event: ShellEvent } = parseHTML(
     view.html({
       actionName: "create-page",
       appId: "notes",
@@ -189,17 +206,32 @@ async function showView(
     return callTool(name);
   };
 
+  const replies: unknown[] = [];
+  let pageInFrame = true;
+  let userIsActive = false;
+  const framePosts: unknown[] = [];
   const frameWindow = {
-    postMessage: (data: unknown) =>
+    postMessage: (data: unknown, targetOrigin: string) => {
+      if (targetOrigin !== "*" && targetOrigin !== pageOrigin) return;
+      framePosts.push(data);
+      if (!pageInFrame) return;
       setTimeout(() => {
         const event = new MessageEvent("message", { data });
         Object.defineProperty(event, "source", { value: shellWindow });
         window.dispatchEvent(event);
-      }, 0),
+      }, 0);
+    },
   };
   const shellWindow = {
-    postMessage: (data: unknown) =>
-      toShell("message", { data, source: frameWindow, origin: pageOrigin }),
+    postMessage: (
+      data: unknown,
+      targetOrigin: string,
+      ports: MessagePort[] = [],
+    ) => {
+      if (targetOrigin !== "*") return;
+      const origin = pageOrigin;
+      toShell("message", { data, source: frameWindow, origin, ports });
+    },
   };
   const createElement = shell.createElement.bind(shell);
   shell.createElement = ((tag: string) => {
@@ -240,6 +272,8 @@ async function showView(
         reply({ id: message.id, result: {} });
       } else if (message.method === "ui/notifications/size-changed") {
         heights.push(message.params.height);
+      } else if (message.method === undefined) {
+        replies.push(message);
       }
     },
   };
@@ -277,6 +311,17 @@ async function showView(
     clearTimeout,
     visualViewport: null,
   };
+  if (lateMetadata) {
+    setTimeout(() => {
+      openai.toolResponseMetadata = lateMetadata.value;
+      toShell("openai:set_globals");
+    }, lateMetadata.afterMs);
+  }
+  const userActivation = {
+    get isActive() {
+      return userIsActive;
+    },
+  };
   const request = vi.fn();
   new Function(
     "window",
@@ -290,18 +335,12 @@ async function showView(
   )(
     shellGlobal,
     shell,
-    { userAgent: "Fake host" },
+    { userAgent: "Fake host", userActivation },
     request,
     setTimeout,
     clearTimeout,
     (run: () => void) => setTimeout(run, 0),
   );
-  const settle = () =>
-    act(async () => {
-      for (let round = 0; round < 10; round += 1) {
-        await vi.advanceTimersByTimeAsync(100);
-      }
-    });
   await settle();
 
   const stage = shell.querySelector("[data-stage]");
@@ -315,11 +354,20 @@ async function showView(
     value: shellWindow,
   });
   const root = createRoot(container);
-  if (frame()) await act(async () => root.render(page));
-  await settle();
+  const loaded = async () => {
+    frame()?.dispatchEvent(new ShellEvent("load"));
+    await settle();
+  };
+  const src = frame()?.getAttribute("src");
+  if (src) {
+    window.location.hash = new URL(src).hash;
+    await act(async () => root.render(page));
+    await loaded();
+  }
   onTestFinished(async () => {
     await act(async () => root.unmount());
     container.remove();
+    window.location.hash = "";
     Object.defineProperty(window, "parent", {
       configurable: true,
       value: parent,
@@ -332,29 +380,42 @@ async function showView(
     opened,
     heights,
     request,
-    openai,
-    settle,
+    replies,
+    framePosts,
+    frameWindow,
     stage,
-    frame,
+    src: () => frame()?.getAttribute("src")?.split("#")[0],
     text: () => container.textContent,
     buttons: () => buttons().map((button) => button.textContent),
-    click: async (selector: string) => {
+    click: async (selector: string, { asUser = true } = {}) => {
       const target = container.querySelector<HTMLElement>(selector);
       if (!target) throw new Error(`The view has no ${selector}.`);
       const click = new MouseEvent("click", {
         bubbles: true,
         cancelable: true,
       });
+      userIsActive = asUser;
       await act(async () => target.dispatchEvent(click));
       await settle();
+      userIsActive = false;
       return click;
+    },
+    /** The frame loads again, with this page or with one the shell never sent. */
+    reloadFrame: async (page: "same" | "other") => {
+      pageInFrame = page === "same";
+      await loaded();
+    },
+    askView: async (method: string) => {
+      const id = 900 + replies.length;
+      toShell("message", {
+        source: hostWindow,
+        data: { jsonrpc: "2.0", id, method, params: {} },
+      });
+      await settle();
+      return replies.at(-1);
     },
     postToShell: async (event: Record<string, unknown>) => {
       toShell("message", event);
-      await settle();
-    },
-    fireGlobals: async () => {
-      toShell("openai:set_globals");
       await settle();
     },
     resize: async () => {
@@ -403,9 +464,11 @@ describe("a view that draws the tool's answer", () => {
 
       expect(view.text()).toContain("Ship the first version.");
       expect(view.text()).not.toContain("The rest is in Notes.");
-      expect(view.frame()?.getAttribute("src")).toBe(`${APP}/notes/view/page`);
+      expect(view.src()).toBe(`${APP}/notes/view/page`);
       expect(view.toolCalls).toEqual([]);
       expect(view.request).not.toHaveBeenCalled();
+      expect(view.framePosts).not.toEqual([]);
+      expect(JSON.stringify(view.framePosts)).not.toContain("first version");
 
       expect(view.buttons()).toEqual(["Open in Notes"]);
       expect(view.opened).toEqual([]);
@@ -443,7 +506,7 @@ describe("a view that draws the tool's answer", () => {
         },
       },
     });
-    expect(view.frame()?.getAttribute("src")).toBe(`${APP}/notes/view/signups`);
+    expect(view.src()).toBe(`${APP}/notes/view/signups`);
     expect(view.text()).toContain("Dec 7: 19");
     expect(view.buttons()).toEqual(["Open in Reports"]);
     await view.click("button");
@@ -512,6 +575,60 @@ describe("a view whose host kept the answer from it", () => {
     expect(view.text()).toContain("The rest is in Notes.");
   });
 
+  it("cuts an answer read again as the server cuts the first one", async () => {
+    const line = "A line of a very long page. ";
+    const body = line.repeat(7_200);
+    const view = await showView(<PageView />, {
+      result: CONTENT_ONLY_RESULT,
+      callTool: async () => ({
+        content: [{ type: "text", text: JSON.stringify({ ...PAGE, body }) }],
+      }),
+    });
+    const drawn = (view.text().split(line).length - 1) * line.length;
+    expect(drawn).toBeLessThan(RESULT_VIEW_DATA_MAX_CHARS);
+    expect(drawn).toBeGreaterThan(RESULT_VIEW_DATA_MAX_CHARS - 1_000);
+    expect(view.text()).toContain("The rest is in Notes.");
+  });
+
+  it.each([
+    ["text longer than an id", { id: "x".repeat(2_001) }],
+    ["empty text", { id: "" }],
+    ["a number that is not finite", { id: Number.POSITIVE_INFINITY }],
+    ["an object", { id: { $ne: null } }],
+  ])("never sends %s to the read tool", async (_name, input) => {
+    const view = await showView(<PageView />, {
+      result: CONTENT_ONLY_RESULT,
+      input,
+      callTool: async () => PAGE_READ,
+    });
+    expect(view.toolCalls).toEqual([
+      { name: "get-page", arguments: { id: "page-1" } },
+    ]);
+  });
+
+  it("finds the web page behind a link made for the desktop app", async () => {
+    const view = await showView(<PageView />, {
+      result: {
+        content: [
+          { type: "text", text: "Plan (page-1) is ready." },
+          {
+            type: "text",
+            text: "\n\n[Open page →](agentnative://open?app=notes&view=page&pageId=page-1)",
+          },
+        ],
+      },
+      callTool: async () => PAGE_READ,
+    });
+    expect(view.toolCalls).toEqual([
+      { name: "get-page", arguments: { id: "page-1" } },
+    ]);
+    expect(view.buttons()).toEqual(["Open in Notes"]);
+    await view.click("button");
+    expect(view.opened).toEqual([
+      `${APP}/notes/_agent-native/open?app=notes&view=page&pageId=page-1`,
+    ]);
+  });
+
   it.each([
     [
       "rejects the call",
@@ -566,18 +683,61 @@ describe("a view whose host kept the answer from it", () => {
     expect(view.buttons()).toEqual([]);
   });
 
-  it("draws ChatGPT's answer when its metadata comes after its output", async () => {
-    vi.spyOn(console, "warn").mockImplementation(() => {});
+  it("waits for ChatGPT's metadata before it reads anything", async () => {
     const view = await showView(<PageView />, {
       host: "chatgpt",
       result: { structuredContent: { id: "page-1", url: PAGE_LINK } },
+      input: { id: "page-1" },
+      lateMetadata: { afterMs: 600, value: STORED_RESULT._meta },
     });
-    expect(view.text()).toContain("Open the page to read it.");
-
-    view.openai.toolResponseMetadata = STORED_RESULT._meta;
-    await view.fireGlobals();
     expect(view.text()).toContain("Ship the first version.");
+    expect(view.toolCalls).toEqual([]);
+  });
+
+  it.each([
+    ["never comes", undefined],
+    ["comes with no answer", { afterMs: 600, value: {} }],
+  ])("reads once when ChatGPT's metadata %s", async (_name, lateMetadata) => {
+    const view = await showView(<PageView />, {
+      host: "chatgpt",
+      result: { structuredContent: { id: "page-1", url: PAGE_LINK } },
+      input: { id: "page-1" },
+      callTool: async () => PAGE_READ,
+      ...(lateMetadata ? { lateMetadata } : {}),
+    });
+    await settle(3_000);
     expect(view.toolCalls).toHaveLength(1);
+    expect(view.text()).toContain("Ship the first version.");
+  });
+
+  it("finds the link ChatGPT passes only in its whole-result metadata", async () => {
+    const view = await showView(<PageView />, {
+      host: "chatgpt",
+      result: { _meta: { mcp_tool_result: CONTENT_ONLY_RESULT } },
+      callTool: async () => PAGE_READ,
+    });
+    expect(view.toolCalls).toEqual([
+      { name: "get-page", arguments: { id: "page-1" } },
+    ]);
+    await view.click("button");
+    expect(view.opened).toEqual([PAGE_LINK]);
+  });
+
+  it("sees a failed call ChatGPT reports only in that metadata", async () => {
+    const view = await showView(<PageView />, {
+      host: "chatgpt",
+      result: {
+        _meta: {
+          mcp_tool_result: {
+            isError: true,
+            content: [{ type: "text", text: "The page was not saved." }],
+          },
+        },
+      },
+      input: { id: "page-7" },
+    });
+    expect(view.toolCalls).toEqual([]);
+    expect(view.text()).toBe("Open the page to read it.");
   });
 });
 
@@ -605,18 +765,144 @@ describe("what a result view trusts", () => {
     expect(view.stage.textContent).toContain("could not load here");
     expect(fallback).toHaveLength(1);
     fallback.forEach((button) => button.click());
-    await view.settle();
+    await settle();
     expect(view.opened).toEqual([PAGE_LINK]);
   });
 
-  it("opens nothing for a message that is not from its page", async () => {
+  it("connects again when its own page reloads in the frame", async () => {
     const view = await showView(<PageView />);
-    const open = {
-      type: "agentNative.resultViewPage",
-      data: { kind: "open", url: "https://elsewhere.example.test/" },
-    };
-    await view.postToShell({ data: open, source: {}, origin: APP });
+    await view.reloadFrame("same");
+    await settle(12_000);
+    expect(view.text()).toContain("Ship the first version.");
+    await view.click("button");
+    expect(view.opened).toEqual([PAGE_LINK]);
+  });
+
+  it("drops a frame that moved to a page it did not load", async () => {
+    const view = await showView(<PageView />);
+    await view.reloadFrame("other");
+
+    const { port1, port2 } = new MessageChannel();
+    const heard = vi.fn();
+    port1.onmessage = heard;
+    await view.postToShell({
+      data: { type: MCP_RESULT_VIEW_READY_TYPE, nonce: "" },
+      source: view.frameWindow,
+      origin: "null",
+      ports: [port2],
+    });
+    port1.postMessage({ kind: "open", url: "https://elsewhere.example.test/" });
+    await view.click("button");
+    expect(heard).not.toHaveBeenCalled();
     expect(view.opened).toEqual([]);
+    port1.close();
+
+    await settle(10_000);
+    expect(view.stage.querySelector("iframe")).toBeNull();
+    expect(view.stage.textContent).toContain("could not load here");
+  });
+
+  it("opens nothing for a page the user did not click", async () => {
+    const view = await showView(<PageView />);
+    await view.click("button", { asUser: false });
+    await view.click('a[href^="https://docs"]', { asUser: false });
+    expect(view.opened).toEqual([]);
+    await view.click("button");
+    expect(view.opened).toEqual([PAGE_LINK]);
+  });
+
+  it.each(["tools/list", "tools/call"])(
+    "offers its host no tools to call: %s",
+    async (method) => {
+      const view = await showView(<PageView />);
+      expect(await view.askView(method)).toMatchObject({
+        error: { code: -32601 },
+      });
+    },
+  );
+
+  it("ignores a message that is not a whole answer", async () => {
+    const ports: MessagePort[] = [];
+    const { parent } = window;
+    Object.defineProperty(window, "parent", {
+      configurable: true,
+      value: {
+        postMessage: (_ready: unknown, _origin: string, sent: MessagePort[]) =>
+          ports.push(...sent),
+      },
+    });
+    window.location.hash = "agent-native-result-view=nonce";
+    const container = document.createElement("div");
+    const root = createRoot(container);
+    onTestFinished(async () => {
+      await act(async () => root.unmount());
+      window.location.hash = "";
+      Object.defineProperty(window, "parent", {
+        configurable: true,
+        value: parent,
+      });
+    });
+    await act(async () => root.render(<PageView />));
+    expect(ports).toHaveLength(1);
+
+    const whole: McpResultViewState = {
+      status: "ready",
+      data: PAGE,
+      truncated: false,
+      openUrl: PAGE_LINK,
+      openLabel: "Open in Notes",
+    };
+    const { data: _data, ...withoutData } = whole;
+    for (const message of [
+      undefined,
+      null,
+      "ready",
+      {},
+      withoutData,
+      { ...whole, status: "done" },
+      { ...whole, truncated: "no" },
+      { ...whole, openUrl: undefined },
+      { ...whole, openLabel: 7 },
+    ]) {
+      for (const port of ports) port.postMessage(message);
+    }
+    await settle();
+    expect(container.textContent).toBe("Loading the page");
+
+    for (const port of ports) port.postMessage(whole);
+    await settle();
+    expect(container.textContent).toContain("Ship the first version.");
+  });
+
+  it("holds no answer in a frame of another site", async () => {
+    vi.resetModules();
+    const fresh = await import("./mcp-result-view.js");
+    const posted = vi.fn();
+    const { parent } = window;
+    Object.defineProperty(window, "parent", {
+      configurable: true,
+      value: { postMessage: posted },
+    });
+    const container = document.createElement("div");
+    const root = createRoot(container);
+    await act(async () =>
+      root.render(
+        <fresh.McpResultView
+          parse={parsePage}
+          openButton={AppButton}
+          empty={<p>Open the page to read it.</p>}
+        >
+          {({ data }) => <h1>{data.title}</h1>}
+        </fresh.McpResultView>,
+      ),
+    );
+    expect(container.textContent).toBe("Open the page to read it.");
+    expect(posted).not.toHaveBeenCalled();
+    await act(async () => root.unmount());
+    Object.defineProperty(window, "parent", {
+      configurable: true,
+      value: parent,
+    });
   });
 
   it("holds no answer when its page is opened on its own", async () => {

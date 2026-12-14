@@ -4,12 +4,23 @@
  */
 export const MCP_RESULT_VIEW_META_KEY = "agent-native/resultView" as const;
 
-/** What the widget shell posts to the app page that draws the answer. */
-export const MCP_RESULT_VIEW_MESSAGE_TYPE = "agentNative.resultView" as const;
+/**
+ * The URL fragment parameter the widget shell gives the page in its frame. The
+ * page sends the value back, so a frame that moved to another site can't pass
+ * for it.
+ */
+export const MCP_RESULT_VIEW_NONCE_PARAM = "agent-native-result-view" as const;
 
-/** What that page posts back to the shell. */
-export const MCP_RESULT_VIEW_PAGE_MESSAGE_TYPE =
-  "agentNative.resultViewPage" as const;
+/** The shell's one window message to its frame: say ready. Holds no answer. */
+export const MCP_RESULT_VIEW_HELLO_TYPE =
+  "agentNative.resultViewHello" as const;
+
+/**
+ * The page's one window message to the shell. It carries a `MessagePort`, and
+ * everything else travels over that port.
+ */
+export const MCP_RESULT_VIEW_READY_TYPE =
+  "agentNative.resultViewReady" as const;
 
 /** The value of `_meta[MCP_RESULT_VIEW_META_KEY]`. */
 export interface McpResultViewAnswer {
@@ -18,6 +29,7 @@ export interface McpResultViewAnswer {
   truncated?: boolean;
 }
 
+/** What the shell sends the page over the port. */
 export interface McpResultViewState {
   /** `"empty"` when neither the result nor the read tool had an answer. */
   status: "loading" | "ready" | "empty";
@@ -28,15 +40,12 @@ export interface McpResultViewState {
   openLabel: string;
 }
 
-export interface McpResultViewMessage {
-  type: typeof MCP_RESULT_VIEW_MESSAGE_TYPE;
-  data: McpResultViewState;
+export interface McpResultViewReady {
+  type: typeof MCP_RESULT_VIEW_READY_TYPE;
+  nonce: string;
 }
 
-export interface McpResultViewPageMessage {
-  type: typeof MCP_RESULT_VIEW_PAGE_MESSAGE_TYPE;
-  data:
-    | { kind: "ready" }
-    | { kind: "height"; height: number }
-    | { kind: "open"; url: string };
-}
+/** What the page sends the shell over the port. */
+export type McpResultViewRequest =
+  | { kind: "height"; height: number }
+  | { kind: "open"; url: string };

@@ -217,7 +217,7 @@ export default function PageView() {
 }
 ```
 
-- **Rendez la route publique.** Ajoutez `/view` aux `publicPaths` de votre plugin d'authentification et affichez la route sans l'habillage de l'application. Ouverte seule, elle montre `empty`. N'importe quel site peut encadrer une page publique : `parse` doit donc renvoyer `null` pour une forme qu'il ne connaît pas.
+- **Rendez la route publique.** Ajoutez `/view` aux `publicPaths` de votre plugin d'authentification et affichez la route sans l'habillage de l'application. Ouverte seule, elle montre `empty`. Son loader ne doit renvoyer les données d'aucun élément, même quand la chaîne de requête ou un cookie en désigne un. N'importe quel site peut encadrer une page publique : `parse` doit donc renvoyer `null` pour une forme qu'il ne connaît pas.
 - **Le modèle ne lit rien de plus.** Ce que renvoie `data` voyage dans le `_meta` du résultat, que les hôtes remettent à la vue. Le texte et le contenu structuré de l'outil restent ceux qu'ils seraient sans la vue. L'hôte conserve le résultat avec la discussion : n'envoyez donc que ce que la vue dessine.
 - **Les longues réponses sont coupées.** La vue reçoit au plus 100 000 caractères de JSON. Au-delà, un long texte garde son début, les listes gardent leurs premiers éléments et `truncated` vaut `true`, pour que votre composant puisse dire que la suite est dans l'application.
 - **Certains hôtes retirent `_meta`.** Claude Desktop ne donne à une vue que le texte du résultat. `read` nomme une action `readOnly: true` que la vue peut alors appeler par l'hôte ; chaque argument liste, dans l'ordre, les endroits où chercher sa valeur. `parse` doit aussi accepter le résultat de cette action. Sans `read`, ou quand l'appel échoue, la vue montre `empty` et le bouton.

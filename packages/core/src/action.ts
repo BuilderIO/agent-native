@@ -1066,6 +1066,13 @@ export type ActionMcpAppHtmlBuilder = (ctx: {
   appId?: string;
   requestOrigin?: string;
   basePath?: string;
+  /** What the MCP server tells a result view. */
+  resultView?: {
+    /** The app's public open route, which a desktop link stands for. */
+    openPath: string;
+    /** Whether the caller is served the view's declared read tool. */
+    canRead: boolean;
+  };
   catalogMode?: "app" | "directory";
   startToolName?: string;
 }) => string;

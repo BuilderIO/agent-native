@@ -74,6 +74,7 @@ import {
   getEmbedSessionOrigin,
   validateEmbedRequestOrigin,
 } from "../server/embed-request-origin.js";
+import { publicFrameworkPath } from "../server/framework-route-prefix.js";
 import { refusesLocalDevCredential } from "../server/local-dev-identity.js";
 import {
   getRequestContext,
@@ -86,7 +87,10 @@ import {
   agentNativeMcpInstructions,
   agentNativeToolTitle,
 } from "../shared/agent-mcp-metadata.js";
-import { withCollapsedAgentSidebarParam } from "../shared/agent-sidebar-url.js";
+import {
+  AGENT_NATIVE_OPEN_PATH,
+  withCollapsedAgentSidebarParam,
+} from "../shared/agent-sidebar-url.js";
 import {
   createMcpDirectoryWidgetReadCapability,
   createMcpDirectoryWidgetWriteCapability,
@@ -1537,6 +1541,7 @@ interface McpAppResourceContext {
 interface VersionedMcpAppResourceUri {
   uri: string;
   legacyUris?: string[];
+  resultView?: true;
 }
 
 export function metadataObject(value: unknown): Record<string, unknown> {
@@ -2669,7 +2674,7 @@ const MCP_DIRECTORY_APP_RESOURCE_SHELL_VERSION = "shell-v69";
 // A host may keep a resource's HTML by its URI, so an action that moves from
 // the app view to a result view gets a URI of its own.
 const MCP_RESULT_VIEW_SHELL_VERSION = "result-v1";
-const MCP_APP_RESOURCE_VERSION_SEGMENT = /\/(?:shell|result)-v\d+$/;
+const MCP_RESULT_VIEW_VERSION_SEGMENT = /\/result-v\d+\/*$/;
 
 export function getMcpDirectoryWidgetResourceUri(
   appId: string | undefined,
@@ -2701,8 +2706,8 @@ function versionMcpAppResourceUri(
   try {
     const parsed = new URL(uri);
     const path = parsed.pathname.replace(/\/+$/g, "");
-    parsed.pathname = MCP_APP_RESOURCE_VERSION_SEGMENT.test(path)
-      ? path.replace(MCP_APP_RESOURCE_VERSION_SEGMENT, versionSuffix)
+    parsed.pathname = /\/shell-v\d+$/.test(path)
+      ? path.replace(/\/shell-v\d+$/, versionSuffix)
       : `${path}${versionSuffix}`;
     versionedUri = parsed.toString();
   } catch {
@@ -2720,7 +2725,7 @@ function unversionMcpAppResourceUri(uri: string): string | null {
     const parsed = new URL(uri);
     parsed.pathname = parsed.pathname
       .replace(/\/+$/g, "")
-      .replace(MCP_APP_RESOURCE_VERSION_SEGMENT, "");
+      .replace(/\/shell-v\d+$/g, "");
     return parsed.toString();
   } catch {
     return null;
@@ -2733,9 +2738,7 @@ function normalizeMcpAppResourceUriForMatch(uri: unknown): string | null {
   if (!trimmed.startsWith("ui://")) return null;
   return (
     unversionMcpAppResourceUri(trimmed) ??
-    trimmed
-      .replace(/\/+$/g, "")
-      .replace(/\/(?:shell|result)-v\d+(?=([?#]|$))/g, "")
+    trimmed.replace(/\/+$/g, "").replace(/\/shell-v\d+(?=([?#]|$))/g, "")
   );
 }
 
@@ -2747,8 +2750,14 @@ function matchesMcpAppResourceUri(
   const requested = requestedUri.trim();
   if (resourceUri.uri === requested) return true;
   if (resourceUri.legacyUris?.includes(requested)) return true;
-  const requestedBase = normalizeMcpAppResourceUriForMatch(requested);
-  const currentBase = normalizeMcpAppResourceUriForMatch(resourceUri.uri);
+  const baseOf = (value: string) =>
+    normalizeMcpAppResourceUriForMatch(
+      resourceUri.resultView
+        ? value.replace(MCP_RESULT_VIEW_VERSION_SEGMENT, "")
+        : value,
+    );
+  const requestedBase = baseOf(requested);
+  const currentBase = baseOf(resourceUri.uri);
   return Boolean(requestedBase && currentBase && requestedBase === currentBase);
 }
 
@@ -2761,12 +2770,14 @@ function getMcpAppResourceUri(
   if (!resource) return null;
   const baseUri =
     resource.uri?.trim() || legacyDefaultMcpAppUri(config, actionName);
-  const actionResource = versionMcpAppResourceUri(
-    baseUri,
-    resource.resultView && config.catalogMode !== "directory"
-      ? MCP_RESULT_VIEW_SHELL_VERSION
-      : MCP_APP_RESOURCE_SHELL_VERSION,
-  );
+  if (resource.resultView && config.catalogMode !== "directory") {
+    const viewUri = versionMcpAppResourceUri(
+      baseUri,
+      MCP_RESULT_VIEW_SHELL_VERSION,
+    );
+    return viewUri && { ...viewUri, resultView: true };
+  }
+  const actionResource = versionMcpAppResourceUri(baseUri);
   if (
     !actionResource ||
     config.catalogMode !== "directory" ||
@@ -3124,29 +3135,54 @@ async function getMcpAppResources(
   });
 }
 
+/**
+ * Whether a result view may call its declared read tool. `served` holds the
+ * actions this request's `tools/call` resolves.
+ */
+function canReadResultView(
+  actionName: string,
+  config: MCPConfig,
+  served: Record<string, ActionEntry>,
+): boolean {
+  const readTool = actionNamed(served, actionName)?.mcpApp?.resource?.resultView
+    ?.read?.tool;
+  if (!readTool) return false;
+  const target = actionNamed(served, readTool);
+  const declared =
+    target ??
+    actionNamed(config.actions, readTool) ??
+    actionNamed(config.productionActions ?? {}, readTool);
+  if (declared?.readOnly !== true) {
+    throw new Error(
+      `${actionName}'s result view reads with "${readTool}", which is not an action of this app marked readOnly.`,
+    );
+  }
+  if (target) return true;
+  console.warn(
+    `[mcp] ${actionName}'s result view cannot read its item again here: this caller is not served "${readTool}".`,
+  );
+  return false;
+}
+
 function renderMcpAppHtml(
   resource: ResolvedMcpAppResource,
   actionName: string,
   config: MCPConfig,
+  served: Record<string, ActionEntry>,
   basePath?: string,
 ): string {
   if (typeof resource.html === "function") {
-    const servedAction = (name: string): ActionEntry | undefined =>
-      config.productionActions?.[name] ?? config.actions[name];
-    const readTool =
-      config.catalogMode === "directory"
-        ? undefined
-        : servedAction(actionName)?.mcpApp?.resource?.resultView?.read?.tool;
-    if (readTool && servedAction(readTool)?.readOnly !== true) {
-      throw new Error(
-        `${actionName}'s result view reads with "${readTool}", which is not an action of this app marked readOnly.`,
-      );
-    }
     return resource.html({
       actionName,
       appId: config.appId,
       requestOrigin: resource.requestOrigin,
       basePath: basePath ?? getConfiguredAppBasePath(),
+      resultView: {
+        openPath: publicFrameworkPath(AGENT_NATIVE_OPEN_PATH),
+        canRead:
+          config.catalogMode !== "directory" &&
+          canReadResultView(actionName, config, served),
+      },
       catalogMode: config.catalogMode,
       startToolName:
         config.catalogMode === "directory" &&
@@ -4457,14 +4493,19 @@ export async function createMCPServerForRequest(
         );
   }
 
-  async function grantedResourceActions(
-    actionName: string,
-  ): Promise<typeof advertisedActions> {
-    return Object.fromEntries(
-      Object.entries(await grantedServedActions(actionName)).filter(
+  const withMcpAppResource = (
+    served: typeof advertisedActions,
+  ): typeof advertisedActions =>
+    Object.fromEntries(
+      Object.entries(served).filter(
         ([name, entry]) => entry.mcpApp?.resource && isAdvertisable(name),
       ),
     );
+
+  async function grantedResourceActions(
+    actionName: string,
+  ): Promise<typeof advertisedActions> {
+    return withMcpAppResource(await grantedServedActions(actionName));
   }
 
   server.setRequestHandler("tools/list", async (request: any, ctx: any) => {
@@ -5573,8 +5614,9 @@ export async function createMCPServerForRequest(
             emitRead({ resourceName: uri });
             return skillFile;
           }
-          const grantedActions =
-            await grantedResourceActions("mcp:resources/read");
+          const servedActions =
+            await grantedServedActions("mcp:resources/read");
+          const grantedActions = withMcpAppResource(servedActions);
           return await withCallerContext(async () => {
             let found: {
               actionName: string;
@@ -5626,6 +5668,7 @@ export async function createMCPServerForRequest(
                     found.resource,
                     found.actionName,
                     config,
+                    advertisable(servedActions),
                     requestMeta.basePath,
                   ),
                   ...(found.resource._meta
