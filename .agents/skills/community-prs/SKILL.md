@@ -237,8 +237,10 @@ author's membership the same way.
    The agent drafts it; the dev posts it or approves that exact draft. Bots
    never decline an outside issue or close one as unwanted.
 4. **Build through the factory.** Once a maintainer says yes, endorse the
-   issue so the factory builds it on its own budget. Build it ourselves only
-   when the factory can't or hands it back. If a maintainer already invited
+   issue so the factory builds it on its own budget. Don't assign yourself or
+   say you're fixing it until the factory hands it back: it stands down once a
+   member has it. Build it ourselves only when the factory can't or hands it
+   back. If a maintainer already invited
    the reporter to send the PR, ask them once whether they still plan to;
    after a week with no answer, it's ours. Every fix meets the review bar,
    including a test that fails with the fix reverted.
