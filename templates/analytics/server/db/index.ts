@@ -52,6 +52,21 @@ registerIdentityColumns([
     reason:
       "Records who added an organization's data note; the note stays with the organization when that person leaves.",
   },
+  ...[
+    ["analysis_revisions", "created_by"],
+    ["analytics_db_admin_connections", "created_by"],
+    ["dashboard_revisions", "created_by"],
+    ["dashboard_views", "created_by"],
+    ["dashboards", "created_by"],
+    ["dashboards", "updated_by"],
+  ].map(([table, column]) => ({
+    table,
+    column,
+    emailChange: "rekey" as const,
+    offboard: "retain" as const,
+    reason:
+      "Author attribution only; access follows owner_email and shares, so it stays with the record when its author leaves.",
+  })),
   {
     table: "session_recordings",
     column: "session_id",
@@ -67,6 +82,28 @@ registerIdentityColumns([
     offboard: "retain",
     reason: "Observed session ids preserve replay association history.",
   },
+  ...[
+    ["analytics_events", "session_id"],
+    ["analytics_events", "user_id"],
+    ["analytics_performance_gaps", "session_id"],
+    ["analytics_session_event_gaps", "session_id"],
+    ["analytics_session_events", "session_id"],
+    ["analytics_session_friction", "session_id"],
+    ["analytics_session_friction_gaps", "session_id"],
+    ["analytics_session_performance", "session_id"],
+    ["analytics_session_trouble", "session_id"],
+    ["error_events", "session_id"],
+    ["error_events", "user_id"],
+    ["session_recording_friction", "session_id"],
+    ["session_recordings", "user_id"],
+  ].map(([table, column]) => ({
+    table,
+    column,
+    emailChange: "retain" as const,
+    offboard: "retain" as const,
+    reason:
+      "Ids of the tracked site's own visitors, sent by the tracking SDK; they never name a workspace member.",
+  })),
 ]);
 
 registerShareableResource({
