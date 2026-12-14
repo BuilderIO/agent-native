@@ -27855,6 +27855,11 @@ describe("runAgentLoop", () => {
       );
       expect(approval?.label).toContain("active organization");
       expect(approval?.label).toContain("Every member");
+      if (name === "save-memory") {
+        expect(approval?.label).toContain(
+          "Only this entry is added or replaced; other existing index entries are preserved.",
+        );
+      }
       for (const part of stored) expect(approval?.label).toContain(part);
     }
   });

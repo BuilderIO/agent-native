@@ -468,6 +468,7 @@ function sharedMemoryApprovalLabel(
     "",
     "It is also listed in the organization memory index (memory/MEMORY.md) as:",
     memory.memoryIndexLine(entry),
+    "Only this entry is added or replaced; other existing index entries are preserved.",
   ].join("\n");
 }
 
