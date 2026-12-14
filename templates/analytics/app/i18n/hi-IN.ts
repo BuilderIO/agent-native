@@ -2181,6 +2181,12 @@ export default {
   semanticLayer: {
     addDefinition: "परिभाषा जोड़ें",
     adminOnlyNote: "केवल संगठन के एडमिन परिभाषाएँ बदल सकते हैं।",
+    dbtEmpty: "अभी कोई dbt मेट्रिक नहीं है।",
+    dbtLoadFailed: "dbt मेट्रिक्स लोड नहीं हो सके। फिर से कोशिश करें।",
+    dbtNotConnected:
+      "यहाँ इसके मेट्रिक्स देखने के लिए सेटिंग्स › इंटीग्रेशन में dbt Cloud कनेक्ट करें।",
+    dbtPartial: "कुछ dbt मेट्रिक्स पढ़े नहीं जा सके।",
+    dbtSection: "dbt Semantic Layer",
     definitionsSection: "परिभाषाएँ",
     edit: "संपादित करें",
     editNamed: "{{name}} संपादित करें",

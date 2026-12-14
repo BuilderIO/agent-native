@@ -37,6 +37,11 @@ import type {
 
 type TablerIcon = ComponentType<Record<string, unknown>>;
 
+interface DbtMetricList {
+  status: "not-connected" | "available" | "partial" | "failed";
+  metrics: Array<{ name: string; description?: string; type?: string }>;
+}
+
 interface BrainOverview {
   index: {
     state: "not-built" | "current" | "stale" | "running" | "failed";
@@ -146,12 +151,16 @@ export default function SemanticLayer() {
   const overview = useActionQuery("get-brain-overview", undefined, {
     staleTime: 30_000,
   });
+  const dbtMetrics = useActionQuery("list-dbt-semantic-metrics", undefined, {
+    staleTime: 60_000,
+  });
   // Keyed by the debounced query, so each new search pages from the start.
+  // dbt entries from the GitHub source index are left out: the live dbt list replaces them.
   const dictionary = useInfiniteQuery({
     queryKey: [
       "action",
       "list-data-dictionary",
-      { paged: true, search: query },
+      { paged: true, search: query, excludeSourceKind: "dbt" },
     ],
     initialPageParam: null as string | null,
     queryFn: ({ pageParam, signal }) =>
@@ -160,6 +169,7 @@ export default function SemanticLayer() {
         {
           search: query || undefined,
           limit: DEFINITIONS_PAGE_SIZE,
+          excludeSourceKind: "dbt",
           ...(pageParam ? { nextPage: pageParam } : {}),
         },
         { method: "GET", signal },
@@ -237,6 +247,58 @@ export default function SemanticLayer() {
     actionAriaLabel: t("semanticLayer.editNamed", { name: entry.metric }),
     onAction: () => openTarget({ kind: "definition", entry }),
   });
+
+  const dbtData = dbtMetrics.data as DbtMetricList | undefined;
+  const needle = query.toLowerCase();
+  const dbtItems: IntegrationGridItem[] = (dbtData?.metrics ?? [])
+    .filter(
+      (metric) =>
+        !needle ||
+        metric.name.toLowerCase().includes(needle) ||
+        (metric.description ?? "").toLowerCase().includes(needle),
+    )
+    .map((metric) => ({
+      id: `dbt-metric-${metric.name}`,
+      name: metric.name,
+      description: metric.description,
+      logo: (
+        <SourceLogo id="dbt" name="dbt Cloud" fallbackIcon={IconDatabase} />
+      ),
+      actionLabel: metric.name,
+    }));
+  let dbtContent: ReactNode;
+  if (dbtMetrics.isLoading) {
+    dbtContent = <RowsSkeleton count={2} label={t("semanticLayer.loading")} />;
+  } else if (dbtMetrics.isError || !dbtData || dbtData.status === "failed") {
+    dbtContent = (
+      <p role="alert" className="text-sm text-destructive">
+        {t("semanticLayer.dbtLoadFailed")}
+      </p>
+    );
+  } else if (dbtData.status === "not-connected") {
+    dbtContent = (
+      <p className="text-sm text-muted-foreground">
+        {t("semanticLayer.dbtNotConnected")}
+      </p>
+    );
+  } else {
+    dbtContent = (
+      <>
+        {dbtData.status === "partial" ? (
+          <p className="text-sm text-amber-700 dark:text-amber-400">
+            {t("semanticLayer.dbtPartial")}
+          </p>
+        ) : null}
+        <IntegrationGrid
+          variant="rows"
+          items={dbtItems}
+          emptyLabel={
+            query ? t("semanticLayer.noMatches") : t("semanticLayer.dbtEmpty")
+          }
+        />
+      </>
+    );
+  }
 
   let definitionsContent: ReactNode;
   if (dictionary.isLoading) {
@@ -367,6 +429,13 @@ export default function SemanticLayer() {
         ) : (
           <IntegrationGrid variant="rows" items={[indexItem]} />
         )}
+      </section>
+
+      <section className="flex flex-col gap-2">
+        <h2 className="text-sm font-semibold text-foreground">
+          {t("semanticLayer.dbtSection")}
+        </h2>
+        {dbtContent}
       </section>
 
       <section className="flex flex-col gap-2">

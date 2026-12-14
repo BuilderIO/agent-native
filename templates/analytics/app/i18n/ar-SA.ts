@@ -2202,6 +2202,12 @@ export default {
   semanticLayer: {
     addDefinition: "إضافة تعريف",
     adminOnlyNote: "يمكن لمسؤولي المؤسسة فقط تغيير التعريفات.",
+    dbtEmpty: "لا توجد مقاييس dbt بعد.",
+    dbtLoadFailed: "تعذّر تحميل مقاييس dbt. حاول مرة أخرى.",
+    dbtNotConnected:
+      "اربط dbt Cloud من الإعدادات › عمليات التكامل لعرض مقاييسه هنا.",
+    dbtPartial: "تعذّرت قراءة بعض مقاييس dbt.",
+    dbtSection: "dbt Semantic Layer",
     definitionsSection: "التعريفات",
     edit: "تعديل",
     editNamed: "تعديل {{name}}",

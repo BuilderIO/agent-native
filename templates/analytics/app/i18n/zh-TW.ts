@@ -2114,6 +2114,11 @@ export default {
   semanticLayer: {
     addDefinition: "新增定義",
     adminOnlyNote: "只有組織管理員可以修改定義。",
+    dbtEmpty: "尚無 dbt 指標。",
+    dbtLoadFailed: "無法載入 dbt 指標。請再試一次。",
+    dbtNotConnected: "在 設定 › 整合 中連接 dbt Cloud，即可在此列出其指標。",
+    dbtPartial: "部分 dbt 指標無法讀取。",
+    dbtSection: "dbt Semantic Layer",
     definitionsSection: "定義",
     edit: "編輯",
     editNamed: "編輯 {{name}}",
