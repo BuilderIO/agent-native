@@ -1665,6 +1665,7 @@ const messages = {
   spaceDialog: {
     deleteSpace: "Eliminar espacio",
     renameSpace: "Renombrar espacio",
+    nameTaken: "Ya existe un espacio con ese nombre en esta organización.",
     deleteTitle: "¿Eliminar «{{name}}»?",
     deleteDescription:
       "Esto eliminará el espacio y lo quitará de todas las grabaciones. Esta acción no se puede deshacer.",

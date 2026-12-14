@@ -1620,6 +1620,7 @@ const messages = {
   spaceDialog: {
     deleteSpace: "حذف المساحة",
     renameSpace: "إعادة تسمية المساحة",
+    nameTaken: "توجد مساحة بهذا الاسم في هذه المؤسسة بالفعل.",
     deleteTitle: 'حذف "{{name}}"؟',
     deleteDescription:
       "سيؤدي ذلك إلى حذف المساحة وإزالتها من جميع التسجيلات. لا يمكن التراجع عن هذا الإجراء.",

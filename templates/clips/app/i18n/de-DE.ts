@@ -1666,6 +1666,8 @@ const messages = {
   spaceDialog: {
     deleteSpace: "Bereich löschen",
     renameSpace: "Bereich umbenennen",
+    nameTaken:
+      "In dieser Organisation gibt es bereits einen Bereich mit diesem Namen.",
     deleteTitle: "„{{name}}“ löschen?",
     deleteDescription:
       "Dadurch wird der Bereich gelöscht und aus allen Aufnahmen entfernt. Diese Aktion kann nicht rückgängig gemacht werden.",
