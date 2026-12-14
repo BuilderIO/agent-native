@@ -374,18 +374,18 @@ describe("present-design-variants", () => {
       "Expand the kept direction",
     );
     expect(skipPayload.skipMessage).toBe("None of these directions are right.");
-    expect(
-      guidedQuestionsPayload<{ submitMessage: string }>().submitMessage,
-    ).toContain(
-      "Expand the kept direction into that, not into a generic version of it.",
-    );
-
     const guidedQuestions = guidedQuestionsPayload<{
       submitMessage: string;
       questions: Array<{
         options: Array<{ label: string; value: string }>;
       }>;
     }>();
+    expect(guidedQuestions.questions[0]!.options[0]!.value).toContain(
+      "Expand the kept direction into that, not into a generic version of it.",
+    );
+    expect(guidedQuestions.submitMessage).not.toContain(
+      "Expand the kept direction",
+    );
     expect(guidedQuestions.submitMessage).toContain("selected screen");
     expect(guidedQuestions.submitMessage).toContain("same screen");
     expect(guidedQuestions.submitMessage).toContain(
