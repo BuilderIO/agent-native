@@ -853,9 +853,7 @@ function renderTableHtml(
   );
   const columns: TableColumnConfig[] = configured.length
     ? configured
-    : [...rowKeys]
-        .filter((key) => key !== subtotalKey)
-        .map((key) => ({ key }));
+    : [...rowKeys].filter((key) => key !== subtotalKey).map((key) => ({ key }));
 
   const configLimit = panel.config?.limit;
   const limit = Math.min(
