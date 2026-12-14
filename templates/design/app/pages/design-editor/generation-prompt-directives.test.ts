@@ -205,21 +205,46 @@ describe("designCanvasIntentDirectives", () => {
     expect(text).not.toContain("model-suggested");
   });
 
-  it("snapshots each generated responsive screen before screenshot-driven repairs", () => {
-    const directives = designGenerationDirectives(
+  it.each([
+    [
+      "a responsive prompt",
+      "Create a simple card for family get together invite",
+      "Responsive behavior is required",
+    ],
+    ["a fixed-artwork prompt", "Create a LinkedIn ad", "Fixed canvas:"],
+    [
+      "separate exact-size outputs",
+      "Create a 1080x1080 poster and a 1200x628 banner",
+      "separate exact-size outputs",
+    ],
+  ])(
+    "snapshots each generated screen before screenshot-driven repairs for %s",
+    (_label, prompt, canvasMarker) => {
+      const text = designGenerationDirectives("design-1", 0, prompt).join("\n");
+      const snapshot = text.indexOf("get-design-snapshot");
+      const screenshot = text.indexOf("take-design-screenshot");
+
+      expect(text).toContain(canvasMarker);
+      expect(snapshot).toBeGreaterThan(-1);
+      expect(screenshot).toBeGreaterThan(-1);
+      expect(snapshot).toBeLessThan(screenshot);
+      expect(text).toContain("each `fileId` returned by `generate-design`");
+      expect(text).toContain("not the original generated payload");
+    },
+  );
+
+  it("leaves variant exploration on its wait-for-pick snapshot flow", () => {
+    const text = designGenerationDirectives(
       "design-1",
       0,
-      "Create a simple card for family get together invite",
-    );
-    const text = directives.join("\n");
-    const screenshot = text.indexOf("take-design-screenshot");
-    const snapshot = text.indexOf("get-design-snapshot");
+      "Explore 3 directions for a LinkedIn ad",
+    ).join("\n");
 
-    expect(text).toContain("Responsive behavior is required");
-    expect(snapshot).toBeGreaterThan(-1);
-    expect(text).toContain("each `fileId` returned by `generate-design`");
-    expect(text).toContain("not the original generated payload");
-    expect(snapshot).toBeLessThan(screenshot);
+    expect(text).toContain("call `get-design-snapshot` exactly once");
+    expect(text).not.toContain("each `fileId` returned by `generate-design`");
+    expect(
+      designVariantGenerationDirectives("design-1").join("\n"),
+    ).not.toContain("each `fileId` returned by `generate-design`");
   });
 
   it("keeps responsive screenshots for app UI even when it mentions advertising", () => {

@@ -121,7 +121,7 @@ export function designCanvasIntentDirectives(
 
   return [
     'Responsive behavior is required for app and website UI unless the user gives exact pixel dimensions. Use mobile-first CSS, include a viewport meta tag, and reflow at narrow widths. For a Desktop or Both/responsive intake answer, pass `primaryViewport: "desktop"` and a 1440×1024 canvas frame; use `primaryViewport: "mobile"` only for an explicitly mobile-primary choice.',
-    "After generate-design succeeds for responsive app UI, call `get-design-snapshot` for each `fileId` returned by `generate-design` before any screenshot-driven repair: the saved markup is normalized on save, so build every `edit-design` search from that snapshot's content, not the original generated payload. Then run `take-design-screenshot` at desktop and mobile viewports and fix any overflow or layout breakage before reporting completion.",
+    "After generate-design succeeds for responsive app UI, run `take-design-screenshot` at desktop and mobile viewports, then fix any overflow or layout breakage before reporting completion.",
   ];
 }
 
@@ -263,6 +263,11 @@ export function designGenerationDirectives(
       : [
           `If the user asked to explore variations, call \`present-design-variants\` with 2-5 concise directions. ${variantContentDirective(prompt, referenceImageCount)}` +
             ' Wait for their chat pick, delete each unchosen variant screen at most once, call `get-design-snapshot` exactly once with `fileId` for the kept screen, then call `edit-design` exactly once on that same `fileId` in a bounded pass. Use `mode: "replace-file"` when expanding the representative placeholder into a complete but compact product UI in the chosen direction. Prioritize the primary workflow and render secondary details as visible controls, states, or affordances if the feature list is too large for one reliable edit. Do not repeat delete/snapshot cycles. Do not call `generate-design` after a variant pick. Stop after the first successful `edit-design` save. Otherwise generate one polished first direction.',
+        ]),
+    ...(shouldExploreVariants
+      ? []
+      : [
+          "After `generate-design` succeeds, call `get-design-snapshot` for each `fileId` returned by `generate-design` before any screenshot-driven repair. The saved markup is normalized on save, so build every `edit-design` search from that snapshot's content, not the original generated payload.",
         ]),
     ...designCanvasIntentDirectives(
       prompt,
