@@ -2726,6 +2726,15 @@ export function TableRenderer({
       : labeledRows;
   }, [labeledRows, sortColumns, sortable, savedColumns, numberColumns]);
 
+  // The breakdown sheet steps through these; a subtotal has no record to open.
+  const navigableRows = useMemo(
+    () =>
+      subtotalKey
+        ? sortedRows.filter((row) => subtotalLevel(row, subtotalKey) === 0)
+        : sortedRows,
+    [sortedRows, subtotalKey],
+  );
+
   const pageCount = Math.ceil(sortedRows.length / pageSize);
   // A refresh can return fewer rows than the page a viewer was on; show the
   // last page that still has rows.
@@ -2933,14 +2942,14 @@ export function TableRenderer({
                         ) {
                           return;
                         }
-                        onRowClick(row, sortedRows, rows);
+                        onRowClick(row, navigableRows, rows);
                       },
                       onKeyDown: (event: KeyboardEvent<HTMLElement>) => {
                         // Keys on a link or button inside the row are theirs.
                         if (event.target !== event.currentTarget) return;
                         if (event.key === "Enter" || event.key === " ") {
                           event.preventDefault();
-                          onRowClick(row, sortedRows, rows);
+                          onRowClick(row, navigableRows, rows);
                           return;
                         }
                         if (
@@ -2949,16 +2958,23 @@ export function TableRenderer({
                         )
                           return;
                         const offset = event.key === "ArrowDown" ? 1 : -1;
-                        const next = displayRows[i + offset];
+                        // Subtotal rows take no focus; step over them.
+                        let target = i + offset;
+                        while (
+                          target >= 0 &&
+                          target < displayRows.length &&
+                          rowLevel(displayRows[target]) > 0
+                        )
+                          target += offset;
+                        if (target < 0 || target >= displayRows.length) return;
+                        const next = displayRows[target];
                         const sibling =
-                          offset === 1
-                            ? event.currentTarget.nextElementSibling
-                            : event.currentTarget.previousElementSibling;
-                        if (!next || !(sibling instanceof HTMLElement)) return;
+                          event.currentTarget.parentElement?.children[target];
+                        if (!(sibling instanceof HTMLElement)) return;
                         event.preventDefault();
                         sibling.focus();
-                        if (isRowActive?.(row) && rowLevel(next) === 0)
-                          onRowClick(next, sortedRows, rows);
+                        if (isRowActive?.(row))
+                          onRowClick(next, navigableRows, rows);
                       },
                     }
                   : {})}

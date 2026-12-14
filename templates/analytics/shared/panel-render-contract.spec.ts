@@ -59,7 +59,10 @@ describe("planPanelRender", () => {
   });
 
   it("checks a table's subtotalKey against the rows a rollup query returns", () => {
-    const table = { chartType: "table", config: { subtotalKey: "level" } };
+    const table = {
+      chartType: "table" as const,
+      config: { subtotalKey: "level" },
+    };
     const detail = { region: "EMEA", revenue: 10, level: 0 };
 
     expect(

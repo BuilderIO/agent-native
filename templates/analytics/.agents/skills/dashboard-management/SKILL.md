@@ -918,9 +918,13 @@ GROUP BY ROLLUP(region, product)
 ORDER BY region NULLS LAST, subtotal_level, product NULLS LAST
 ```
 
-with `config: { "subtotalKey": "subtotal_level" }`. Totals only make sense for
-measures that add up: roll up `SUM` and `COUNT`, and recompute a ratio from
-summed parts rather than averaging rows. Sources without SQL, such as GA4 and
+with `config: { "subtotalKey": "subtotal_level" }`. The table takes a
+subtotal's first empty cell for its label, so give a rolled-up column that
+can hold a real NULL a stand-in: use `COALESCE(region, '(none)')` in the
+select list, `ROLLUP(...)`, and `GROUPING(...)` alike. Coalescing only in the
+select list would turn the rollup's own NULLs into `(none)` too. Totals only
+make sense for measures that add up: roll up `SUM` and `COUNT`, and
+recompute a ratio from summed parts rather than averaging rows. Sources without SQL, such as GA4 and
 dbt metrics, have no rollup; say so rather than summing rows by hand.
 
 For a time span (time to merge, CI run time, session length), return a number
