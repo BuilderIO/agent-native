@@ -17,7 +17,7 @@ import {
   type McpResultViewState,
 } from "../../../../packages/core/src/shared/mcp-result-view.js";
 import { messagesByLocale } from "../i18n-data";
-import { turnOffApiOnPageView } from "../lib/page-view-api";
+import { syncPageViewApi } from "../lib/page-view-api";
 import PageViewRoute, * as route from "../routes/view.page";
 
 const IMAGE = "/api/private-media/0b7d8f1e-2c3a-4d5b-8e6f-7a8b9c0d1e2f";
@@ -78,7 +78,7 @@ describe("the page view", () => {
       },
     );
     window.history.replaceState(null, "", "/view/page");
-    turnOffApiOnPageView();
+    syncPageViewApi(true);
     requests = [];
     vi.stubGlobal("fetch", async (input: RequestInfo | URL) => {
       requests.push(input instanceof Request ? input.url : String(input));

@@ -9,7 +9,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 
 import createDocument from "../../actions/create-document";
 import { messagesByLocale } from "../i18n-data";
-import { turnOffApiOnPageView } from "../lib/page-view-api";
+import { syncPageViewApi } from "../lib/page-view-api";
 import PageViewRoute from "../routes/view.page";
 
 export const CONTENT_ORIGIN = "https://content.example.test";
@@ -119,7 +119,7 @@ export async function openPageViewInClaude(
     if (!element) throw new Error("The page is not mounted.");
     return element;
   });
-  turnOffApiOnPageView();
+  syncPageViewApi(true);
   const root = createRoot(mount);
   await act(async () =>
     root.render(

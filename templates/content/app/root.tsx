@@ -1,4 +1,3 @@
-import { configureTracking } from "@agent-native/core/client/analytics";
 import {
   agentNativePath,
   appBasePath,
@@ -7,6 +6,7 @@ import {
 import { createAgentNativeQueryClient } from "@agent-native/core/client/create-query-client";
 import { getEmbedAuthToken } from "@agent-native/core/client/host";
 import {
+  AgentNativeI18nProvider,
   getLocaleInitScript,
   type LocaleCode,
   type LocaleMessages,
@@ -20,6 +20,7 @@ import { AppProviders } from "@agent-native/toolkit/app/providers";
 import { useCommandMenuShortcut } from "@agent-native/toolkit/app/shared";
 import { RouteTransitionIndicator } from "@agent-native/toolkit/app/shared";
 import { buildContentPublicDocumentPath } from "@shared/agent-readable";
+import { QueryClientProvider } from "@tanstack/react-query";
 import {
   lazy,
   Suspense,
@@ -47,6 +48,7 @@ import type {
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { AppToolkitProvider } from "@/components/ui/toolkit-provider";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 import {
   BUILDER_SIGNUP_EXPERIMENT_ID,
@@ -63,24 +65,25 @@ import { i18nCatalog } from "./i18n";
 import { CONTENT_COMMAND_MENU_OPEN_EVENT } from "./lib/content-command-menu";
 import { registerContentDatabaseQueryDefaults } from "./lib/content-database-query-cache";
 import { startLoadReads } from "./lib/content-landing";
-import { shouldCaptureContentPath } from "./lib/content-tracking";
+import { startContentTracking } from "./lib/content-tracking";
 import { CONTENT_STARTUP_PAGE_ICON_ROW_SCRIPT } from "./lib/page-icon-row-hint";
 import { startupPageReadScript } from "./lib/page-open-reads";
 import { CONTENT_STARTUP_PAGE_HINTS_SCRIPT } from "./lib/page-startup-hints";
-import { turnOffApiOnPageView } from "./lib/page-view-api";
+import {
+  isPageViewRoute,
+  loadsPageView,
+  syncPageViewApi,
+} from "./lib/page-view-api";
 import { installWorkingCopyOpenRequests } from "./lib/working-copies";
 
 import stylesheet from "./global.css?url";
 import katexStylesheet from "katex/dist/katex.min.css?url";
 installWorkingCopyOpenRequests();
-turnOffApiOnPageView();
-configureTracking({
-  getDefaultProps: (_name, properties) => ({
-    ...properties,
-    app: "agent-native-content",
-  }),
-  contentCaptureForPath: shouldCaptureContentPath,
-});
+if (loadsPageView()) {
+  syncPageViewApi(true);
+} else {
+  startContentTracking();
+}
 
 export const links: LinksFunction = () => [
   { rel: "stylesheet", href: stylesheet },
@@ -319,6 +322,14 @@ export default function Root() {
   const commandTrigger = useRef<HTMLElement | null>(null);
   const location = useLocation();
   const loaderData = useLoaderData<typeof loader>();
+  const onPageView = isPageViewRoute(location.pathname);
+  // Set while rendering, before the routes below, so no request of theirs
+  // reaches the API on a page view and all of them can once the window
+  // leaves one.
+  syncPageViewApi(onPageView);
+  useEffect(() => {
+    if (!onPageView) startContentTracking();
+  }, [onPageView]);
   useEffect(() => {
     startLoadReads(queryClient, location);
     // Only the load itself; later navigations start their own reads.
@@ -359,12 +370,35 @@ export default function Root() {
     target.focus();
   }, []);
 
-  const hasNoChat =
-    location.pathname.startsWith("/form/") ||
-    location.pathname.startsWith("/view/");
+  const hasNoChat = location.pathname.startsWith("/form/");
   const isPublicPath = location.pathname.startsWith("/p/") || hasNoChat;
 
   const contentToaster = <Sonner closeButton position="bottom-left" />;
+
+  // A page shown in a chat belongs to the chat, not to a visit to Content:
+  // it mounts no session, consent, runtime notice or WebMCP, and the API
+  // and analytics stay off while it shows.
+  if (onPageView) {
+    return (
+      <AppToolkitProvider>
+        <QueryClientProvider client={queryClient}>
+          <AgentNativeI18nProvider
+            catalog={i18nCatalog}
+            initialLocale={loaderData.locale}
+            initialPreference={loaderData.preference}
+            initialMessages={loaderData.messages}
+            persistPreference={false}
+          >
+            <TooltipProvider>
+              <Outlet />
+              <Toaster />
+              {contentToaster}
+            </TooltipProvider>
+          </AgentNativeI18nProvider>
+        </QueryClientProvider>
+      </AppToolkitProvider>
+    );
+  }
 
   if (isPublicPath) {
     return (
