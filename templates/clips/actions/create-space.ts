@@ -42,13 +42,15 @@ export default defineAction({
     );
 
     const name = args.name.trim();
+    // guard:allow-raw-color — persisted space default matches the database column default.
+    const color = args.color ?? "#18181B";
     const id = nanoid();
     const now = new Date().toISOString();
     await db.transaction(async (tx) => {
       await tx.execute(
         sql`SELECT pg_advisory_xact_lock(hashtextextended(${`clips:space-name:${organizationId}`}, 0::bigint))`,
       );
-      const [duplicate] = await tx
+      const duplicates = await tx
         .select({ id: schema.spaces.id })
         .from(schema.spaces)
         .where(
@@ -58,7 +60,7 @@ export default defineAction({
           ),
         )
         .limit(1);
-      if (duplicate) {
+      if (duplicates.length > 0) {
         errors.noWrite(
           "A space with that name already exists in this organization.",
           "space_name_taken",
@@ -70,7 +72,7 @@ export default defineAction({
         id,
         organizationId,
         name,
-        color: args.color ?? "#18181B",
+        color,
         iconEmoji: args.iconEmoji ?? null,
         createdAt: now,
       });
@@ -82,7 +84,7 @@ export default defineAction({
       id,
       organizationId,
       name,
-      color: args.color ?? "#18181B",
+      color,
       iconEmoji: args.iconEmoji ?? null,
       createdAt: now,
     };

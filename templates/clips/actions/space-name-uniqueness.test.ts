@@ -82,7 +82,7 @@ function selectBuilder(rows: unknown[]) {
 }
 
 function createDb() {
-  const transaction = vi.fn(async (run: (tx: any) => Promise<unknown>) => {
+  const transaction = vi.fn(async (run: (tx: unknown) => Promise<unknown>) => {
     const tx = {
       execute: mocks.execute,
       select: vi.fn(() =>
