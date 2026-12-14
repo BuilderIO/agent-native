@@ -1,6 +1,36 @@
 import type { PluralLocaleMessages } from "./en-US";
 
 const jaJP = {
+  guides: {
+    mods: "Mod",
+    appTitle: "デスクトップアプリを使ってみる",
+    appIntro:
+      "Apple シリコン搭載の Mac で FigCraft を試しましょう。AI プロバイダーに接続せずに描画と保存ができます。",
+    install: "Agent-Native をインストール",
+    installBody:
+      "ダウンロードした DMG を開き、Agent-Native を「アプリケーション」にドラッグして起動します。設定を省くには Set up later、Start without an agent の順に選びます。",
+    open: "FigCraft を開く",
+    openBody:
+      "App Store で FigCraft を探して Get を選びます。My Apps から開き、新規ファイルに長方形を描きます。",
+    save: "保存して開き直す",
+    saveBody:
+      "⌘S を押し、フォルダを選んで保存します。キャンセルしたら再度 ⌘S を押します。ファイルを閉じ、File → Open で図形を確認します。",
+    modTitle: "Mod を試して元に戻す",
+    modIntro:
+      "Mod はアプリ自体を変更します。T3 Code でログインせずに Squarer controls を試しましょう。",
+    review: "変更を確認",
+    reviewBody:
+      "Mod Store で Refresh を選び、Squarer controls の横の Get を選びます。View code で変更されるスタイルを確認します。",
+    preview: "プレビューをビルド",
+    previewBody:
+      "Build preview を選びます。初回は pnpm と約 6 GB の空き容量が必要な場合があります。キャンセルした場合は確認画面から再試行できます。New thread の角が少し四角くなります。",
+    keep: "保持または取り消し",
+    keepBody:
+      "Keep を選び、My Apps から T3 Code を開き直します。元の表示に戻すには Mods で Roll back を選んで確定します。",
+    custom: "自分の Mod を作る",
+    customBody:
+      "対応アプリで Make your own mod を選び、変更内容を入力します。送信前に Connect AI で接続します。ツールが不足している場合はプロバイダーの手順でインストールし、Retry を選びます。保持する前に変更を確認してください。",
+  },
   store: {
     title: "一人ひとりに合わせて変わるアプリ",
     tagline: "エージェントとアプリをダウンロードしてカスタマイズ。",

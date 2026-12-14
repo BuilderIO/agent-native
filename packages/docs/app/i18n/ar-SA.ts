@@ -1,6 +1,36 @@
 import type { PluralLocaleMessages } from "./en-US";
 
 const arSA = {
+  guides: {
+    mods: "التعديلات",
+    appTitle: "استخدم أول تطبيق لسطح المكتب",
+    appIntro:
+      "جرّب FigCraft على جهاز Mac مزوّد بشريحة Apple. يمكنك الرسم والحفظ دون الاتصال بمزوّد ذكاء اصطناعي.",
+    install: "تثبيت Agent-Native",
+    installBody:
+      "افتح ملف DMG الذي نزّلته واسحب Agent-Native إلى مجلد التطبيقات ثم افتحه من هناك. لتخطي الإعداد اختر Set up later ثم Start without an agent.",
+    open: "فتح FigCraft",
+    openBody:
+      "ابحث عن FigCraft في App Store واختر Get. افتحه من My Apps وأنشئ ملفًا وارسم مستطيلًا.",
+    save: "الحفظ وإعادة الفتح",
+    saveBody:
+      "اضغط ⌘S واختر مجلدًا وأكّد الحفظ. إذا ألغيت العملية فاضغط ⌘S مجددًا. أغلق الملف وافتحه من File → Open للتحقق من الرسم.",
+    modTitle: "جرّب تعديلًا وتراجع عنه",
+    modIntro:
+      "يغيّر التعديل التطبيق نفسه. جرّب Squarer controls في T3 Code دون تسجيل الدخول.",
+    review: "مراجعة التغيير",
+    reviewBody:
+      "اختر Refresh في Mod Store ثم Get بجوار Squarer controls. افتح View code لمعاينة الأنماط التي ستتغير.",
+    preview: "إنشاء معاينة",
+    previewBody:
+      "اختر Build preview. قد تحتاج في المرة الأولى إلى pnpm ومساحة خالية تبلغ نحو 6 غيغابايت. إذا ألغيت العملية فعُد إلى المراجعة وحاول مجددًا. لاحظ أن زوايا New thread أصبحت أقل استدارة.",
+    keep: "الاحتفاظ أو التراجع",
+    keepBody:
+      "اختر Keep وأعد فتح T3 Code من My Apps. لاستعادة المظهر السابق افتح Mods واختر Roll back ثم أكّد القرار.",
+    custom: "إنشاء تعديل خاص بك",
+    customBody:
+      "في تطبيق مدعوم اختر Make your own mod وصِف التغيير. اتصل عبر Connect AI قبل الإرسال. إذا كانت هناك أداة مفقودة فاتبع تعليمات المزوّد لتثبيتها ثم اختر Retry. راجع التغييرات قبل الاحتفاظ بها.",
+  },
   store: {
     title: "تطبيقات تتكيف مع كل شخص",
     tagline: "نزّل التطبيقات وعدّلها بمساعدة الوكلاء.",

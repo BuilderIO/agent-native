@@ -16,8 +16,13 @@ import {
   appsDomainCutoverPreviewQuery,
   useAppsDomainCutover,
 } from "../apps-domain-cutover";
-import { isDocsPath, sitePathForLocale } from "../docs-locale";
+import {
+  isDocsPath,
+  docsSlugFromPathname,
+  sitePathForLocale,
+} from "../docs-locale";
 import MobileDocsNav from "../MobileDocsNav";
+import { STORE_SITE_ENABLED } from "../store-site/store-site-flag";
 import { useSearchModal } from "../use-search-modal";
 import { Button } from "./ds/button";
 import { IconButton, ThemeIconButton } from "./ds/icon-button";
@@ -108,13 +113,21 @@ function SearchTrigger({
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="inline-flex h-10 w-[280px] shrink-0 cursor-pointer items-center justify-between gap-[var(--spacing-2)] rounded-[var(--b-radius)] border border-solid border-[var(--b-action-secondary-border-dim)] bg-[var(--b-bg-raised)] px-[var(--spacing-3)] py-0 font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-1)] text-[var(--b-text-secondary)] outline-none transition-[background,border-color] duration-150 ease-[ease] hover:bg-[var(--b-action-secondary-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--b-text-primary)]"
+      className={`${STORE_SITE_ENABLED ? "w-10 xl:w-[280px]" : "w-[280px]"} inline-flex h-10 shrink-0 cursor-pointer items-center justify-between gap-[var(--spacing-2)] rounded-[var(--b-radius)] border border-solid border-[var(--b-action-secondary-border-dim)] bg-[var(--b-bg-raised)] px-[var(--spacing-3)] py-0 font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-1)] text-[var(--b-text-secondary)] outline-none transition-[background,border-color] duration-150 ease-[ease] hover:bg-[var(--b-action-secondary-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--b-text-primary)]`}
     >
       <span className="inline-flex items-center gap-[var(--spacing-2)]">
         <IconSearch size={16} stroke={1.75} />
-        <span className="hidden sm:inline">{label}</span>
+        <span
+          className={
+            STORE_SITE_ENABLED ? "hidden xl:inline" : "hidden sm:inline"
+          }
+        >
+          {label}
+        </span>
       </span>
-      <span className="hidden sm:inline">
+      <span
+        className={STORE_SITE_ENABLED ? "hidden xl:inline" : "hidden sm:inline"}
+      >
         <Kbd>⌘K</Kbd>
       </span>
     </button>
@@ -156,28 +169,38 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
 
   const localizedPath = (path: string) => sitePathForLocale(path, locale);
 
-  const navLinks = [
-    {
-      label: t("header.docs"),
-      href: localizedPath("/docs"),
-      analyticsEvent: "nav_docs_click",
-    },
-    {
-      label: t("header.templates"),
-      href: localizedPath("/apps"),
-      analyticsEvent: "nav_apps_click",
-    },
-    ...(appsCutover
+  const apps = {
+    label: STORE_SITE_ENABLED ? t("store.apps") : t("header.templates"),
+    href: localizedPath("/apps"),
+    analyticsEvent: "nav_apps_click",
+  };
+  const download = {
+    label: t("header.download"),
+    href:
+      localizedPath("/download") + appsDomainCutoverPreviewQuery(searchParams),
+    analyticsEvent: "nav_download_click",
+  };
+  const docs = {
+    label: t("header.docs"),
+    href: localizedPath(STORE_SITE_ENABLED ? "/docs/desktop" : "/docs"),
+    analyticsEvent: "nav_docs_click",
+  };
+  const navLinks: (typeof apps & {
+    external?: boolean;
+    showArrow?: boolean;
+  })[] = [
+    ...(STORE_SITE_ENABLED
       ? [
+          apps,
+          download,
           {
-            label: t("header.download"),
-            href:
-              localizedPath("/download") +
-              appsDomainCutoverPreviewQuery(searchParams),
-            analyticsEvent: "nav_download_click",
+            label: t("homepage.footer.framework"),
+            href: localizedPath("/framework"),
+            analyticsEvent: "nav_framework_click",
           },
+          docs,
         ]
-      : []),
+      : [docs, apps, ...(appsCutover ? [download] : [])]),
     {
       label: "Discord",
       href: DISCORD_URL,
@@ -186,6 +209,10 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
       analyticsEvent: "nav_discord_click",
     },
   ];
+  const slug = docsSlugFromPathname(location.pathname);
+  const showFrameworkMenu =
+    isDocsPath(location.pathname) &&
+    !(STORE_SITE_ENABLED && (slug === "desktop" || slug === "mods"));
 
   const searchLabel = t("header.searchAria");
 
@@ -284,7 +311,7 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
           </Suspense>
         )}
       </header>
-      {isDocsPath(location.pathname) ? <MobileDocsNav /> : null}
+      {showFrameworkMenu ? <MobileDocsNav /> : null}
     </div>
   );
 }
