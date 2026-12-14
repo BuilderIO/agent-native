@@ -76,6 +76,7 @@ import {
   clearIntegrationAwaitingInput,
   setIntegrationAwaitingInput,
 } from "./awaiting-input-store.js";
+import { integrationConnectionRequiredReply } from "./connection-required-reply.js";
 import { continuesFromSavedHistory } from "./integration-campaign-continuation.js";
 import {
   claimIntegrationCampaignDeliveryForTask,
@@ -1544,6 +1545,16 @@ async function runIncomingMessage(
               (event): event is Extract<AgentChatEvent, { type: "error" }> =>
                 event !== null,
             );
+          const connectionRequest = completedRun.events
+            .map((runEvent) => runEvent.event)
+            .find(
+              (
+                event,
+              ): event is Extract<
+                AgentChatEvent,
+                { type: "connection_required" }
+              > => event.type === "connection_required",
+            );
           if (
             isLlmCredentialError(responseText) ||
             runErrors.some((event) =>
@@ -1551,6 +1562,21 @@ async function runIncomingMessage(
             )
           ) {
             responseText = formatLlmCredentialErrorMessage();
+          } else if (
+            connectionRequest &&
+            !runErrored &&
+            !suppressPlatformReply
+          ) {
+            // The run stopped on a connect card, which only the app's own chat
+            // can show. Any text here is narration from before the call that
+            // asked for the connection, not an answer.
+            const connectionReply = integrationConnectionRequiredReply({
+              event: connectionRequest,
+              principalType: opts.principalType ?? "user",
+            });
+            responseText = verifiedMutationReceipt
+              ? `${verifiedMutationReceipt}\n\n${connectionReply}`
+              : connectionReply;
           } else if (
             !suppressPlatformReply &&
             (!responseText.trim() || runErrored)
