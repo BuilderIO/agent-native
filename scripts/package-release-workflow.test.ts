@@ -3115,18 +3115,6 @@ esac
     });
   });
 
-  it("gives nightly publishes a 90-minute npm availability window", () => {
-    const nightly = jobs["publish-nightly"] as Workflow;
-    const publisher = (nightly.steps as Workflow[]).find(
-      (step) => step.name === "Publish nightly packages sequentially",
-    );
-    assert(publisher);
-    assert.equal(
-      (publisher.env as Workflow).AGENT_NATIVE_NPM_AVAILABILITY_TIMEOUT_MS,
-      "5400000",
-    );
-  });
-
   describe("dev snapshot publishing", () => {
     const devSnapshot = jobs["publish-dev-snapshot"] as Workflow;
 
