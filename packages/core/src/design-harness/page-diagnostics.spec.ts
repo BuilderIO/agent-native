@@ -209,6 +209,9 @@ describe("page diagnostics clipping", () => {
       <div style="overflow-y:hidden" data-rect="0 300 200 20">
         <div id="raised" data-rect="0 270 200 20" data-text-rect="0 270 200 20">Panel body</div>
       </div>
+      <div id="card" style="overflow-y:hidden" data-rect="0 330 200 20">
+        <div id="card-title" style="overflow-x:hidden;overflow-y:hidden;text-overflow:ellipsis" data-rect="0 340 200 20" data-text-rect="0 340 200 20">Card title</div>
+      </div>
     `;
     const { clippedText, lowContrastText } = collectPageDiagnostics([]);
     expect(clippedText).toEqual([
@@ -218,6 +221,13 @@ describe("page diagnostics clipping", () => {
         bounds: { x: 0, y: 0, width: 200, height: 20 },
         clippedBy: "#cut",
         clippedPx: { left: 0, right: 140, top: 0, bottom: 0 },
+      },
+      {
+        nodeId: "card-title",
+        selector: "#card-title",
+        bounds: { x: 0, y: 340, width: 200, height: 20 },
+        clippedBy: "#card",
+        clippedPx: { left: 0, right: 0, top: 0, bottom: 10 },
       },
     ]);
     // A pixel-wide box is never read, so its color is not judged either.
@@ -297,6 +307,12 @@ describe("page diagnostics text over imagery", () => {
       <p id="banner" style="color:#eeeeee" data-rect="10 410 200 20">Over a gradient</p>
       <img data-rect="0 600 400 120">
       <p id="beside" style="color:#eeeeee" data-rect="0 721 200 20">Beside a photo</p>
+      <div data-rect="0 800 400 120">
+        <canvas data-rect="0 800 400 120"></canvas>
+      </div>
+      <div style="background-color:#ffffff" data-rect="0 900 200 40">
+        <p id="card-text" style="color:#eeeeee" data-rect="10 905 180 20">On a white card</p>
+      </div>
     `;
     const { lowContrastText, unmeasuredContrastText } = collectPageDiagnostics(
       [],
@@ -320,6 +336,7 @@ describe("page diagnostics text over imagery", () => {
     ]);
     expect(lowContrastText.map(({ selector }) => selector)).toEqual([
       "#beside",
+      "#card-text",
     ]);
   });
 });

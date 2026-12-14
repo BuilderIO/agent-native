@@ -220,18 +220,19 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
       if (/^(auto|scroll)$/.test(style.overflowX)) checkX = false;
       if (/^(auto|scroll)$/.test(style.overflowY)) checkY = false;
       if (!checkX && !checkY) return;
-      const x = checkX && /^(hidden|clip)$/.test(style.overflowX);
-      const y = checkY && /^(hidden|clip)$/.test(style.overflowY);
-      if (!x && !y) continue;
-
-      // Ellipsis and line-clamp truncation are deliberate, not lost text. An
-      // engine without line-clamp reports it as empty.
+      // Ellipsis truncates the inline axis and line-clamp the block axis on
+      // purpose; either still lets an ancestor cut the other axis. An engine
+      // without line-clamp reports it as empty.
       const lineClamp = style.getPropertyValue("-webkit-line-clamp");
-      if (
-        style.textOverflow === "ellipsis" ||
-        (lineClamp && lineClamp !== "none")
-      )
-        return;
+      const x =
+        checkX &&
+        /^(hidden|clip)$/.test(style.overflowX) &&
+        style.textOverflow !== "ellipsis";
+      const y =
+        checkY &&
+        /^(hidden|clip)$/.test(style.overflowY) &&
+        !(lineClamp && lineClamp !== "none");
+      if (!x && !y) continue;
       const box = parent.getBoundingClientRect();
       // Screen-reader-only text is clipped to a pixel on purpose.
       if (box.width <= 1 || box.height <= 1 || style.clip !== "auto") return;
@@ -330,8 +331,17 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
     )
     .map((el) => ({ el, rect: el.getBoundingClientRect() }));
   function overImagery(el: Element, rect: DOMRect): boolean {
+    // Imagery outside the text's nearest opaque background (a hero image
+    // under a white card) is covered by it.
+    let backdrop: Element | null = el;
+    while (
+      backdrop &&
+      resolveColor(getComputedStyle(backdrop).backgroundColor)?.[3] !== 1
+    )
+      backdrop = backdrop.parentElement;
     return paintedImagery.some(
       (image) =>
+        (!backdrop || backdrop.contains(image.el)) &&
         !image.el.contains(el) &&
         !el.contains(image.el) &&
         Math.min(rect.right, image.rect.right) -

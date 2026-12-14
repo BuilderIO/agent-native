@@ -178,15 +178,22 @@ test("reports only text cut partway, not deliberate truncation, screen-reader te
       #sr {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;color:#ccc}
       #drawer {position:relative;width:200px;height:20px;overflow:hidden}
       #drawer-panel {position:absolute;left:220px;width:150px}
+      #card {width:200px;height:20px;overflow:hidden}
+      #card-title {position:relative;top:10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
     </style>
     <div class="box" id="ellipsis">Quarterly revenue summary</div>
-    <div class="box" id="clamp">Quarterly revenue summary for the region</div>
+    <div class="box" id="clamp">One two six ten one two six ten</div>
     <span id="sr">Skip to content</span>
     <div id="drawer"><div id="drawer-panel">Drawer link</div></div>
     <div class="box" id="cut">Quarterly revenue summary</div>
+    <div id="card"><div id="card-title">Quarterly revenue</div></div>
   `);
   const report = await page.evaluate(collectPageDiagnostics, []);
-  expect(report.clippedText.map(({ selector }) => selector)).toEqual(["#cut"]);
+  // The title's ellipsis is deliberate, but the card still cuts it vertically.
+  expect(report.clippedText.map(({ selector }) => selector)).toEqual([
+    "#cut",
+    "#card-title",
+  ]);
   // A pixel-wide box is never read, so its color is not judged either.
   expect(report.lowContrastText).toEqual([]);
   expect(report.overflowingElements).toEqual([]);
@@ -283,10 +290,17 @@ test("does not measure text laid over imagery outside its ancestors", async ({
       #art {position:absolute;left:0;top:0;width:400px;height:120px}
       #headline {position:relative;margin:0;color:#eee}
       #caption {color:#eee}
+      #card-hero {position:relative;width:400px;height:120px;margin-top:8px}
+      #card {position:relative;width:200px;background:white}
+      #card-text {margin:0;color:#eee}
     </style>
     <div id="hero">
       <canvas id="art" width="400" height="120"></canvas>
       <p id="headline">Hero headline</p>
+    </div>
+    <div id="card-hero">
+      <canvas style="position:absolute;left:0;top:0" width="400" height="120"></canvas>
+      <div id="card"><p id="card-text">On a white card</p></div>
     </div>
     <p id="caption">Plain caption</p>
   `);
@@ -298,7 +312,9 @@ test("does not measure text laid over imagery outside its ancestors", async ({
       reason: "background-image",
     },
   ]);
+  // The white card covers the canvas, so its text is measured.
   expect(report.lowContrastText.map(({ selector }) => selector)).toEqual([
+    "#card-text",
     "#caption",
   ]);
 });
