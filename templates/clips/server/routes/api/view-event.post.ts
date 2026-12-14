@@ -210,7 +210,7 @@ export default defineEventHandler(async (event) => {
     return { error: "Rate limit exceeded" };
   }
 
-  const session = await getSession(event).catch(() => null);
+  const session = await getSession(event);
   const sessionEmail = session?.email;
   const viewerEmail = sessionEmail ?? null;
   const resolvedViewerName = sessionEmail

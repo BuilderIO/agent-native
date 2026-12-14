@@ -24,6 +24,7 @@ import {
   runWithDbAdminEventContext,
   withDbAdminConnectionRuntime,
 } from "../../../lib/db-admin-connections";
+import { retryAfterHeader } from "../../../lib/request-errors";
 
 function decodeSegment(value: string | undefined): string | undefined {
   if (!value) return undefined;
@@ -152,6 +153,13 @@ export default defineEventHandler(async (event) => {
   } catch (err) {
     if (err instanceof DbAdminConnectionError) {
       setResponseStatus(event, err.statusCode);
+      return { ok: false, error: err.message };
+    }
+    const statusCode = (err as { statusCode?: unknown } | null)?.statusCode;
+    if (err instanceof Error && typeof statusCode === "number") {
+      const retryAfter = retryAfterHeader(err);
+      if (retryAfter) setResponseHeader(event, "Retry-After", retryAfter);
+      setResponseStatus(event, statusCode);
       return { ok: false, error: err.message };
     }
     setResponseStatus(event, 500);

@@ -265,10 +265,12 @@ export default defineEventHandler(async (event: H3Event) => {
     return refused.body;
   }
 
-  const session = await getSession(event).catch(() => null);
-  const orgCtx = await getOrgContext(event).catch(() => null);
-  // A Content grant names the reader in place of the browser's own session.
   const granted = contentGrant.status === "granted";
+  const readsBrowserSession =
+    !granted &&
+    !firstQueryValue(getQuery(event)[RECORDING_DOWNLOAD_ACCESS_PARAM]);
+  const session = readsBrowserSession ? await getSession(event) : null;
+  const orgCtx = readsBrowserSession ? await getOrgContext(event) : null;
   const orgId = granted
     ? contentGrant.orgId
     : (orgCtx?.orgId ?? session?.orgId ?? undefined);

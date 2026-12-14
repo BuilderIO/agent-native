@@ -14,7 +14,7 @@ export default defineEventHandler(async (event: H3Event) => {
   const organizationId =
     typeof query.organizationId === "string" ? query.organizationId : undefined;
 
-  const session = await getSession(event).catch(() => null);
+  const session = await getSession(event);
   if (!session?.email) {
     throw createError({ statusCode: 401, message: "Unauthorized" });
   }

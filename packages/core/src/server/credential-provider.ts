@@ -1668,13 +1668,40 @@ export interface BuilderGatewayAuth {
   userId: string | null;
 }
 
-export class BuilderCredentialLookupError extends Error {
+/**
+ * A Builder credential lookup that could not be read, which is never the same
+ * as "not connected". An outage the store recovers from answers 503 with
+ * `Retry-After`, like `CredentialStoreUnavailableError`; any other failure
+ * answers a redacted 500, like `CredentialStoreLookupError`.
+ */
+export class BuilderCredentialLookupError extends PublicServerError {
   override readonly cause: unknown;
+  readonly statusCode: 503 | 500;
+  readonly headers?: { "Retry-After": string };
+  readonly retryable: boolean;
+  readonly errorCode: string;
+  readonly data: { code: string };
 
   constructor(cause?: unknown) {
-    super("Builder credential lookup is temporarily unavailable.");
+    const retryable =
+      cause instanceof CredentialStoreUnavailableError ||
+      (!(cause instanceof CredentialStoreLookupError) &&
+        isTransientDatabaseError(cause, { source: "database" }));
+    super(
+      retryable
+        ? "Builder credential lookup is temporarily unavailable."
+        : "Internal server error",
+      { cause },
+    );
     this.name = "BuilderCredentialLookupError";
     this.cause = cause;
+    this.retryable = retryable;
+    this.statusCode = retryable ? 503 : 500;
+    if (retryable) this.headers = { "Retry-After": "5" };
+    this.errorCode = retryable
+      ? CREDENTIAL_STORE_UNAVAILABLE_ERROR_CODE
+      : "credential_store_lookup_failed";
+    this.data = { code: this.errorCode };
   }
 }
 
@@ -1752,7 +1779,14 @@ export async function resolveBuilderGatewayAuth(
     // Single-key deployments predate the space id and still authenticate on a
     // `bpk-` private key alone. A gateway token never reaches this branch — its
     // pair is required above.
-    const legacyKey = (await resolveBuilderPrivateKey(identity))?.trim();
+    let legacyKey: string | undefined;
+    try {
+      legacyKey = (await resolveBuilderPrivateKey(identity))?.trim();
+    } catch (error) {
+      if (error instanceof CredentialStoreUnavailableError)
+        throw new BuilderCredentialLookupError(error.cause ?? error);
+      throw error;
+    }
     return legacyKey
       ? { authorization: `Bearer ${legacyKey}`, spaceId: null, userId: null }
       : null;

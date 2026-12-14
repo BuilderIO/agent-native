@@ -3204,10 +3204,50 @@ describe("Builder gateway credential lane", () => {
       new Error("connection terminated unexpectedly"),
     );
 
-    await expect(resolveBuilderGatewayAuth()).rejects.toBeInstanceOf(
-      BuilderCredentialLookupError,
-    );
+    const failure = await resolveBuilderGatewayAuth().catch((error) => error);
+    expect(failure).toBeInstanceOf(BuilderCredentialLookupError);
+    expect(failure).toMatchObject({
+      statusCode: 503,
+      headers: { "Retry-After": "5" },
+      retryable: true,
+    });
   });
+
+  it.each([
+    ["an outage", Object.assign(new Error("canceled"), { code: "57014" }), 503],
+    [
+      "a store outage",
+      new CredentialStoreUnavailableError(new Error("down")),
+      503,
+    ],
+    [
+      "a permission failure",
+      Object.assign(new Error("Fake private lookup diagnostics"), {
+        code: "42501",
+      }),
+      500,
+    ],
+    [
+      "a permanent store failure",
+      new CredentialStoreLookupError(
+        new Error("Fake private lookup diagnostics"),
+      ),
+      500,
+    ],
+  ] as const)(
+    "answers a Builder credential lookup that hit %s with %i",
+    (_label, cause, status) => {
+      const failure = new BuilderCredentialLookupError(cause);
+      expect(failure.cause).toBe(cause);
+      expect(failure.statusCode).toBe(status);
+      expect(failure.retryable).toBe(status === 503);
+      expect(failure.headers?.["Retry-After"]).toBe(
+        status === 503 ? "5" : undefined,
+      );
+      expect(failure.publicMessage).not.toContain("Fake private");
+      expect(failure.data.code).toBe(failure.errorCode);
+    },
+  );
 
   it("reports transient OAuth session reads while preserving revoked scopes as absent", async () => {
     mockGetRequestUserEmail.mockReturnValue("owner@example.com");

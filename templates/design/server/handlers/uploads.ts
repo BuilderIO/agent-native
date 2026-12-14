@@ -172,7 +172,7 @@ type InternalUploadedFileResult = UploadedFileResult & {
 };
 
 export const uploadFiles = defineEventHandler(async (event) => {
-  const session = await getSession(event).catch(() => null);
+  const session = await getSession(event);
   if (!session?.email) {
     setResponseStatus(event, 401);
     return { error: "Unauthorized" };
@@ -268,8 +268,7 @@ export const uploadFiles = defineEventHandler(async (event) => {
 });
 
 export const deleteUploadedFile = defineEventHandler(async (event) => {
-  // coercion-ok: an unreadable session is intentionally treated as unauthenticated.
-  const session = await getSession(event).catch(() => null);
+  const session = await getSession(event);
   if (!session?.email) {
     setResponseStatus(event, 401);
     return { error: "Unauthorized" };

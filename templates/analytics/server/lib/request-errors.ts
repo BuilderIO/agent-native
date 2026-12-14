@@ -60,6 +60,15 @@ function postgresSafeString(value: string): string {
   return value.replace(NUL, "").replace(LONE_SURROGATE, "�");
 }
 
+export function retryAfterHeader(error: unknown): string | null {
+  const headers = (error as { headers?: unknown } | null)?.headers;
+  const value =
+    headers instanceof Headers
+      ? headers.get("Retry-After")
+      : (headers as Record<string, unknown> | undefined)?.["Retry-After"];
+  return typeof value === "string" && value ? value : null;
+}
+
 export function errorReply(
   error: unknown,
   logPrefix: string,
