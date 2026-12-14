@@ -37,6 +37,11 @@ const REST = "This is the start of the page. The rest is in Content.";
 const OPEN_TO_READ = "Open this page in Content to read it.";
 const FORM_TOKEN = "7lOaJGZs4hsYDuOMNjAYfh97PhpROTntF1LCJBPgwY0";
 
+function defined<T>(value: T | null | undefined): T {
+  if (value === null || value === undefined) throw new Error("Missing value");
+  return value;
+}
+
 const page = (over: Partial<PageView> = {}): PageView => ({
   id: "page-1",
   title: "Plan",
@@ -326,9 +331,8 @@ describe("the page view", () => {
       ),
     ];
     expect(buttons).toHaveLength(2);
-    const notes = buttons.at(0);
-    const trap = buttons.at(1);
-    if (!notes || !trap) throw new Error("The page drew no two page blocks.");
+    const notes = defined(buttons[0]);
+    const trap = defined(buttons[1]);
 
     await act(async () => notes.click());
     expect(open).toHaveBeenCalledExactlyOnceWith(
