@@ -86,12 +86,7 @@ import { uploadFile } from "@agent-native/core/file-upload";
 import { readLiveSourceFile } from "../server/source-workspace.js";
 import action, {
   chromiumUnavailableReason,
-  contrastRatio,
   isMissingBrowserError,
-  isUnreadableOpaqueColor,
-  parseRgbColor,
-  relativeLuminance,
-  requiredContrastRatio,
   getScreenshotPngData,
   resolveViewports,
 } from "./take-design-screenshot.js";
@@ -316,6 +311,26 @@ describe("screenshot image handoff", () => {
       "https://files.example.test/screen.png",
     );
   });
+
+  it("counts text it could not measure for contrast as an issue to check by eye", async () => {
+    const { page } = mockBrowser(vi.fn().mockResolvedValue(Buffer.from("png")));
+    page.evaluate.mockResolvedValue({
+      ...diagnostics,
+      unmeasuredContrastText: [
+        { selector: "#hero", text: "Launch", reason: "background-image" },
+      ],
+    });
+
+    const result = await action.run(
+      { fileId: "file_1", widths: [600] },
+      { caller: "tool", actionName: "take-design-screenshot" },
+    );
+
+    expect(result.summary.totalDiagnosticIssues).toBe(1);
+    expect(result.summary.repairHints).toEqual([
+      expect.stringContaining("unmeasuredContrastText"),
+    ]);
+  });
 });
 
 describe("resolveViewports", () => {
@@ -402,82 +417,4 @@ describe("chromiumUnavailableReason", () => {
     expect(reason.toLowerCase()).not.toContain("stack trace");
   });
 });
-
-describe("parseRgbColor", () => {
-  it("parses an rgb() string", () => {
-    expect(parseRgbColor("rgb(17, 24, 39)")).toEqual([17, 24, 39]);
-  });
-
-  it("parses an opaque rgba() string", () => {
-    expect(parseRgbColor("rgba(255, 255, 255, 1)")).toEqual([255, 255, 255]);
-  });
-
-  it("returns null for a fully transparent color", () => {
-    expect(parseRgbColor("rgba(0, 0, 0, 0)")).toBeNull();
-  });
-
-  it("returns null for an unparseable string", () => {
-    expect(parseRgbColor("transparent")).toBeNull();
-    expect(parseRgbColor("currentcolor")).toBeNull();
-  });
-});
-
-describe("relativeLuminance + contrastRatio", () => {
-  it("gives black-on-white the maximum ~21:1 ratio", () => {
-    const ratio = contrastRatio([0, 0, 0], [255, 255, 255]);
-    expect(ratio).toBeCloseTo(21, 0);
-  });
-
-  it("gives identical colors a 1:1 ratio", () => {
-    expect(contrastRatio([128, 128, 128], [128, 128, 128])).toBeCloseTo(1, 5);
-  });
-
-  it("is symmetric regardless of fg/bg order", () => {
-    const a = contrastRatio([17, 24, 39], [255, 255, 255]);
-    const b = contrastRatio([255, 255, 255], [17, 24, 39]);
-    expect(a).toBeCloseTo(b, 10);
-  });
-
-  it("flags light-gray-on-white as failing normal-text AA (< 4.5)", () => {
-    const ratio = contrastRatio([209, 213, 219], [255, 255, 255]);
-    expect(ratio).toBeLessThan(4.5);
-  });
-});
-
-describe("isUnreadableOpaqueColor", () => {
-  it("flags wide-gamut backgrounds, which the contrast check cannot read", () => {
-    expect(isUnreadableOpaqueColor("oklch(0.2 0.05 250)")).toBe(true);
-    expect(isUnreadableOpaqueColor("color(display-p3 0.1 0.1 0.3)")).toBe(true);
-  });
-
-  it("does not flag backgrounds it reads or that are transparent", () => {
-    expect(isUnreadableOpaqueColor("rgb(10, 20, 30)")).toBe(false);
-    expect(isUnreadableOpaqueColor("rgba(10, 20, 30, 0.5)")).toBe(false);
-    expect(isUnreadableOpaqueColor("rgba(0, 0, 0, 0)")).toBe(false);
-    expect(isUnreadableOpaqueColor("transparent")).toBe(false);
-    expect(isUnreadableOpaqueColor("")).toBe(false);
-  });
-
-  it("treats a fully transparent wide color as transparent", () => {
-    expect(isUnreadableOpaqueColor("oklch(0.2 0.05 250 / 0)")).toBe(false);
-    expect(isUnreadableOpaqueColor("color(display-p3 0 0 0 / 0%)")).toBe(false);
-  });
-});
-
-describe("requiredContrastRatio", () => {
-  it("requires 4.5:1 for normal body text", () => {
-    expect(requiredContrastRatio(16, 400)).toBe(4.5);
-  });
-
-  it("requires 3:1 for large text (>=24px)", () => {
-    expect(requiredContrastRatio(24, 400)).toBe(3);
-  });
-
-  it("requires 3:1 for bold text >=18.66px", () => {
-    expect(requiredContrastRatio(19, 700)).toBe(3);
-  });
-
-  it("requires 4.5:1 for bold text below the large-bold threshold", () => {
-    expect(requiredContrastRatio(16, 700)).toBe(4.5);
-  });
-});
+// oracle-change: the module-scope contrast helpers and their tests are deleted; collectPageDiagnostics in core owns contrast, covered by page-diagnostics.spec.ts and the screenshot-diagnostics e2e

@@ -104,7 +104,7 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
   // Computed colors keep the author's color space (oklch, color(), lab), so
   // let a canvas convert them to sRGB rather than parsing each syntax.
   let colorContext: CanvasRenderingContext2D | null | undefined;
-  function resolveColor(color: string): Rgba | null {
+  function readColor(color: string): Rgba | null {
     if (colorContext === undefined) {
       const canvas = document.createElement("canvas");
       canvas.width = canvas.height = 1;
@@ -133,6 +133,14 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
     )
       return null;
     return [r, g, b, a / 255];
+  }
+
+  // Text and ancestor backgrounds repeat a few theme colors across the page;
+  // each canvas readback is synchronous.
+  const resolvedColors = new Map<string, Rgba | null>();
+  function resolveColor(color: string): Rgba | null {
+    if (!resolvedColors.has(color)) resolvedColors.set(color, readColor(color));
+    return resolvedColors.get(color) ?? null;
   }
 
   // Straight-alpha source-over.
