@@ -3926,6 +3926,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.chartPointLimitNewest":
     "{{total}} में से नवीनतम {{shown}} बिंदु दिखाए जा रहे हैं",
   "sqlDashboard.waterfallTotal": "कुल",
+  "sqlDashboard.subtotalLabel": "कुल",
   "sqlDashboard.waterfallSubtotal": "उप-योग",
   "sqlDashboard.waterfallIncrease": "वृद्धि",
   "sqlDashboard.waterfallDecrease": "कमी",

@@ -33,6 +33,7 @@ import {
   type SqlPanel,
   type SqlPanelConfig,
 } from "./sql-dashboard-types.js";
+import { subtotalLevel } from "./table-subtotals.js";
 import {
   NON_APP_SERIES_COLORS,
   UNKNOWN_APP_COLOR,
@@ -110,6 +111,7 @@ export const PANEL_CONFIG_KEYS = {
     ],
   },
   limit: {},
+  subtotalKey: { onlyFor: ["table"] },
   orientation: { onlyFor: ["bar"] },
   stackMode: { onlyFor: ["bar", "area"] },
   curve: { onlyFor: ["line", "area"] },
@@ -160,6 +162,9 @@ const CONFIG_KEY_ALIASES: Record<string, string> = {
   from: "sourceKey",
   to: "targetKey",
   max: "maxValue",
+  rollupKey: "subtotalKey",
+  groupingKey: "subtotalKey",
+  totalsKey: "subtotalKey",
 };
 
 const ROLLING_WINDOW = "ORDER BY week ROWS BETWEEN 3 PRECEDING AND CURRENT ROW";
@@ -752,6 +757,7 @@ function collectMissingKeys(
     check(col?.key, bound);
     check(col?.linkKey, bound);
   }
+  if (panel.chartType === "table") check(config?.subtotalKey, raw);
   if (panel.chartType === "heatmap") check(config?.color, bound);
   if (panel.chartType === "scatter") {
     check(config?.sizeKey, bound);
@@ -1283,6 +1289,18 @@ export function planPanelRender(
   const ignoredConfig = noRows
     ? []
     : collectIgnoredConfig(panel, yKeys, pivoted?.seriesKeys, missingKeys);
+  const subtotalKey =
+    panel.chartType === "table" ? config?.subtotalKey : undefined;
+  if (
+    subtotalKey &&
+    !missingKeys.includes(subtotalKey) &&
+    !rawRows.some((row) => subtotalLevel(row, subtotalKey) > 0)
+  ) {
+    ignoredConfig.push({
+      key: "subtotalKey",
+      reason: `no row has a ${subtotalKey} above 0, so the table draws no subtotals. Select GROUPING() of each rolled-up column, summed, from a GROUP BY ROLLUP query.`,
+    });
+  }
   const stackType =
     LEGACY_CHART_TYPE_ALIASES[panel.chartType] ?? panel.chartType;
   if (

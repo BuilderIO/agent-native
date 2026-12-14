@@ -58,6 +58,21 @@ describe("planPanelRender", () => {
     expect(plan.missingKeys).toEqual(["app", "sharing_actions"]);
   });
 
+  it("checks a table's subtotalKey against the rows a rollup query returns", () => {
+    const table = { chartType: "table", config: { subtotalKey: "level" } };
+    const detail = { region: "EMEA", revenue: 10, level: 0 };
+
+    expect(
+      planPanelRender([detail, { region: null, revenue: 10, level: 1 }], table),
+    ).toMatchObject({ missingKeys: [], ignoredConfig: [] });
+    expect(
+      planPanelRender([{ region: "EMEA", revenue: 10 }], table).missingKeys,
+    ).toEqual(["level"]);
+    expect(planPanelRender([detail], table).ignoredConfig).toEqual([
+      expect.objectContaining({ key: "subtotalKey" }),
+    ]);
+  });
+
   it("does not call a query that returned no rows missing anything", () => {
     const plan = planPanelRender([], {
       chartType: "line",
