@@ -104,6 +104,24 @@ registerIdentityColumns([
     reason:
       "Ids of the tracked site's own visitors, sent by the tracking SDK; they never name a workspace member.",
   })),
+  ...[
+    ["ask_sessions", "user_email"],
+    ["dashboard_favorites", "user_email"],
+    ["org_group_members", "email"],
+    ["org_groups", "created_by"],
+    ["product_experiments", "created_by"],
+    ["product_experiments", "updated_by"],
+    ["strategic_account_contacts", "email"],
+    ["workflow_runtime_controls", "scope_id"],
+    ["workspace_files", "scope_id"],
+  ].map(([table, column]) => ({
+    table,
+    column,
+    emailChange: "retain" as const,
+    offboard: "retain" as const,
+    reason:
+      "Left in deployed databases by a removed feature; no code reads the table, so its rows grant nothing.",
+  })),
 ]);
 
 registerShareableResource({

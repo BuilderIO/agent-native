@@ -1,4 +1,5 @@
 import { runMigrations } from "@agent-native/core/db";
+import { registerIdentityColumns } from "@agent-native/core/org";
 import {
   isInBackgroundFunctionRuntime,
   registerPackageActions,
@@ -41,6 +42,20 @@ export interface CreativeContextSetupOptions extends Partial<
   continuationDispatcher?: CreativeContextImportContinuationDispatcher;
 }
 
+registerIdentityColumns(
+  [
+    "creative_context_audit",
+    "creative_context_brand_profile_audit",
+    "creative_context_source_audit",
+  ].map((table) => ({
+    table,
+    column: "actor_email",
+    emailChange: "retain" as const,
+    offboard: "retain" as const,
+    reason:
+      "Audit record of who made a change, kept as written; ownership is owner_email.",
+  })),
+);
 registerPackageActions(gateCreativeContextActions(creativeContextActions));
 registerWorkspaceConnectionLifecycleListener(async (event) => {
   await handleWorkspaceConnectionLifecycle(event);
