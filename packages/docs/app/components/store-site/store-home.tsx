@@ -58,16 +58,9 @@ export function StoreHome() {
         <GridInner className="grid items-center gap-[var(--spacing-10)] px-[var(--b-hero-px)] py-[var(--spacing-16)] md:grid-cols-[1.2fr_0.8fr]">
           <div className="flex flex-col gap-4 md:order-2">
             <h2 className={heading} id="store-prompt">
-              {t("store.scene.promptTitle", {
-                defaultValue: "Describe a change. See it happen.",
-              })}
+              {t("store.promptTitle")}
             </h2>
-            <p className={body}>
-              {t("store.scene.promptBody", {
-                defaultValue:
-                  "Tell the agent what you want in plain words. The app edits itself while you watch.",
-              })}
-            </p>
+            <p className={body}>{t("store.promptBody")}</p>
           </div>
           <PromptDemo />
         </GridInner>

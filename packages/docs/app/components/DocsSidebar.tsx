@@ -126,7 +126,7 @@ export default function DocsSidebar() {
             ) : (
               <Link
                 data-an-prefetch={tabbable ? "viewport" : undefined}
-                to={item.to!}
+                to={item.to ?? "/docs/"}
                 className={`${linkClass}${active ? " is-active" : ""}`}
                 tabIndex={tabbable ? undefined : -1}
                 style={style}

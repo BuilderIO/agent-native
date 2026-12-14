@@ -77,7 +77,7 @@ export function getActiveDocsNavSectionId(
     sectionContainsActive(section, pathname),
   );
 
-  if (activeSectionIndex < 0 || sections[activeSectionIndex].open) {
+  if (activeSectionIndex < 0 || sections.at(activeSectionIndex)?.open) {
     return null;
   }
 

@@ -45,7 +45,7 @@ const THUMBS: Record<string, [string, number, number]> = {
   ],
 };
 
-const AUTHORS: Record<string, string> = {
+const AUTHORS: Partial<Record<string, string>> = {
   "simple-sidebar": "@maya",
   "browser-element-picker": "@devon",
   "merge-review-draft-tray": "@priya",
@@ -131,8 +131,7 @@ export function InstallDemo() {
               title={c.modStore}
               search={c.modsSearch}
               tab={c.modsTab}
-              cards={Object.keys(THUMBS).map((id) => {
-                const [src, w, h] = THUMBS[id];
+              cards={Object.entries(THUMBS).map(([id, [src, w, h]]) => {
                 const first = id === "simple-sidebar";
                 const state = first
                   ? step === 3
@@ -144,7 +143,7 @@ export function InstallDemo() {
                 return {
                   id,
                   name: m.name(id),
-                  author: AUTHORS[id],
+                  author: AUTHORS[id] ?? "",
                   summary: m.summary(id),
                   picked: state === "done",
                   thumb: (

@@ -78,6 +78,9 @@ const ptBR = {
     pause: "Pausar demonstração do {{app}}",
     play: "Reproduzir demonstração do {{app}}",
     view: "Ver app",
+    promptTitle: "Descreva uma mudança e veja o resultado.",
+    promptBody:
+      "Diga ao agente o que você quer com suas próprias palavras e veja como ele modifica o app.",
     selectionTitle: "Um agente para seus apps.",
     selectionBody:
       "Marque @Claude no FigCraft para alterar o pôster e adicioná-lo à apresentação sem exportar arquivos.",

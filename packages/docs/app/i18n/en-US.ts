@@ -76,6 +76,9 @@ const enUS = {
     pause: "Pause {{app}} demo",
     play: "Play {{app}} demo",
     view: "View app",
+    promptTitle: "Describe a change. See it happen.",
+    promptBody:
+      "Tell your agent what you want in plain words. Watch it change the app.",
     selectionTitle: "One agent across your apps.",
     selectionBody:
       "Tag @Claude in a FigCraft comment to change the poster and add it to your slide deck. No exporting or uploading.",

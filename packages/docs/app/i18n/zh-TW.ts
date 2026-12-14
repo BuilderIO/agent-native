@@ -74,6 +74,8 @@ const messages = {
     pause: "暫停 {{app}} 示範",
     play: "播放 {{app}} 示範",
     view: "查看應用程式",
+    promptTitle: "說出你的想法，看見改變。",
+    promptBody: "用自己的話告訴代理程式你的需求，看看它如何修改應用程式。",
     selectionTitle: "一個代理，串連你的應用程式。",
     selectionBody:
       "在 FigCraft 留言中標記 @Claude，修改海報並直接加入簡報，不必匯出檔案。",

@@ -76,6 +76,8 @@ const zhCN = {
     pause: "暂停 {{app}} 演示",
     play: "播放 {{app}} 演示",
     view: "查看应用",
+    promptTitle: "说出你的想法，看到改变。",
+    promptBody: "用自己的话告诉智能体你的需求，看看它如何修改应用。",
     selectionTitle: "一个智能体，串联你的应用。",
     selectionBody:
       "在 FigCraft 评论中提及 @Claude，修改海报并直接添加到演示文稿，无需导出。",

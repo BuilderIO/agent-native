@@ -78,6 +78,9 @@ const koKR = {
     pause: "{{app}} 데모 일시 정지",
     play: "{{app}} 데모 재생",
     view: "앱 보기",
+    promptTitle: "원하는 변경 사항을 말하고 결과를 확인하세요.",
+    promptBody:
+      "원하는 내용을 편하게 설명하고 에이전트가 앱을 바꾸는 모습을 지켜보세요.",
     selectionTitle: "앱을 연결하는 하나의 에이전트.",
     selectionBody:
       "FigCraft 댓글에서 @Claude를 태그하면 포스터를 수정해 바로 슬라이드에 추가할 수 있어요.",

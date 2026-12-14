@@ -10,8 +10,8 @@ export const GUIDE_COPY = {
 export const GUIDE_DOCS = {
   app: {
     nav: "Desktop guide",
-    title: "Get started with desktop apps",
-    description:
+    title: "Get started with desktop apps", // i18n-ignore: metadata for the English Markdown guide
+    description: // i18n-ignore: metadata for the English Markdown guide
       "Install Agent-Native on your Mac, open the apps in your workspace and add local apps from the Store.",
     head: `# Get started with desktop apps
 
@@ -45,8 +45,8 @@ The original public templates Chat, Plans, Slides and Analytics, and the earlier
   },
   mods: {
     nav: "Install mods",
-    title: "Customize an app with mods",
-    description:
+    title: "Customize an app with mods", // i18n-ignore: metadata for the English Markdown guide
+    description: // i18n-ignore: metadata for the English Markdown guide
       "Add a mod to change how an app looks or works, preview it first and keep it when it feels right.",
     head: `# Customize an app with mods
 

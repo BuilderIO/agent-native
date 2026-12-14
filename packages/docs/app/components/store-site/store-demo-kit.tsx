@@ -58,7 +58,7 @@ export function useDemoSteps(durations: readonly number[]) {
     const el = frameRef.current;
     if (!el) return;
     const observer = new IntersectionObserver(
-      ([entry]) => setVisible(!!entry?.isIntersecting),
+      (entries) => setVisible(entries.some((entry) => entry.isIntersecting)),
       { threshold: 0.25 },
     );
     observer.observe(el);
@@ -249,8 +249,8 @@ export function Poster({
   sub: string;
   swapped: boolean;
   edit: boolean;
-  pulse?: boolean;
-  width?: string;
+  pulse?: boolean | undefined;
+  width?: string | undefined;
 }) {
   return (
     <div
@@ -356,7 +356,7 @@ export function FigScene({
   edit: boolean;
   lock: boolean;
   lite?: boolean;
-  pulse?: boolean;
+  pulse?: boolean | undefined;
   posterWidth?: string;
   style?: CSSProperties;
   canvasStyle?: CSSProperties;

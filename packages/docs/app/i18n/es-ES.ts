@@ -78,6 +78,9 @@ const esES = {
     pause: "Pausar demo de {{app}}",
     play: "Reproducir demo de {{app}}",
     view: "Ver app",
+    promptTitle: "Describe un cambio y mira el resultado.",
+    promptBody:
+      "Dile a tu agente lo que quieres con tus propias palabras y observa cómo modifica la app.",
     selectionTitle: "Un agente para todas tus apps.",
     selectionBody:
       "Menciona a @Claude en FigCraft para cambiar el cartel y añadirlo a tu presentación sin exportar archivos.",

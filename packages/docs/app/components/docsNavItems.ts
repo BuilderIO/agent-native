@@ -1307,7 +1307,7 @@ export function getDocsNavSections(
   return NAV_SECTION_CONFIG_IN_DISPLAY_ORDER.map((section, index) => ({
     id: section.id,
     title: navLabel(t, section.titleKey),
-    open: index === 0 || undefined,
+    ...(index === 0 ? { open: true } : {}),
     items: section.items
       .map((item) => toNavItem(item, docsLocale, t))
       .filter((item): item is NavItem => item !== null),
@@ -1350,7 +1350,9 @@ export function getStoreDocsNavSections(
   const docsLocale = docsLocaleFromSegment(locale) ?? DEFAULT_DOCS_LOCALE;
   const base = getDocsNavSections(docsLocale, t);
   const apps = base.find((section) => section.id === "apps");
-  const [overview, ...others] = base.filter((section) => section.id !== "apps");
+  const sectionsWithoutApps = base.filter((section) => section.id !== "apps");
+  const overview = sectionsWithoutApps.at(0);
+  const others = sectionsWithoutApps.slice(1);
   const isTemplateGuide = (item: NavItem) =>
     TEMPLATE_GUIDE_IDS.includes(item.id);
   const templateItems = (apps?.items ?? [])
@@ -1393,7 +1395,7 @@ export function getStoreDocsNavSections(
       id: "store-framework",
       title: t("homepage.footer.framework"),
       items: [
-        ...overview.items,
+        ...(overview?.items ?? []),
         ...sections.map((section) => ({
           id: `framework-${section.id}`,
           label: section.title,

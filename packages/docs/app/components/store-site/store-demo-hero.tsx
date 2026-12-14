@@ -229,7 +229,7 @@ export function HeroDemo() {
         const inStore = step < 5;
         const connected = step >= 2;
         const typing = phaseOf(step, 6);
-        const picked = [step >= 11, step >= 12, step >= 13];
+        const picked = [step >= 11, step >= 12, step >= 13] as const;
         const modded = step >= 15;
         const cursor =
           step === 0

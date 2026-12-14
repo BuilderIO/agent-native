@@ -16,7 +16,7 @@ export const tints = [
   "from-[#e3f1ff] to-[#b7d6f7]",
   "from-[#eaf6d6] to-[#c5e39b]",
 ];
-export const tint = (index: number) => tints[index % tints.length];
+export const tint = (index: number) => tints.at(index % tints.length) ?? "";
 
 const asset = "/store-preview/icons/";
 const pill =
@@ -93,7 +93,7 @@ export function TileFrame({
 export function PromoTile({ app, tintClass }: { app: App; tintClass: string }) {
   const t = useT();
   const { locale } = useLocale();
-  const shot = appScreenshots(app)[0];
+  const shot = appScreenshots(app).at(0);
   return (
     <TileFrame
       to={appPath(app, locale)}

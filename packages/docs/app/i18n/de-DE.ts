@@ -78,6 +78,9 @@ const deDE = {
     pause: "{{app}}-Demo pausieren",
     play: "{{app}}-Demo abspielen",
     view: "App ansehen",
+    promptTitle: "Beschreibe eine Änderung und sieh das Ergebnis.",
+    promptBody:
+      "Sag deinem Agenten in einfachen Worten, was du möchtest. Sieh zu, wie er die App anpasst.",
     selectionTitle: "Ein Agent für deine Apps.",
     selectionBody:
       "Markiere @Claude in FigCraft, um das Poster zu ändern und direkt in deine Präsentation einzufügen.",

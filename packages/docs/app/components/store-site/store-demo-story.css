@@ -31,7 +31,6 @@
   transform: var(--cam);
   transform-origin: 0 0;
   transition: transform 1.5s cubic-bezier(0.65, 0, 0.35, 1);
-  will-change: transform;
 }
 
 @container (max-width: 640px) {

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import sample from "./store-mod-samples.json";
 import type { Mod } from "./store-mods-data";
 
 // Miniature CSS UI for each mod that has no feature crop. Everything is sized
@@ -148,15 +149,15 @@ function InboxPreview() {
       project: "agent-native",
       color: "#6d5efc",
       label: "Answer",
-      title: "Which base branch?",
-      summary: "Pick main or release before I open the PR.",
+      title: sample.branch,
+      summary: sample.branchQuestion,
     },
     {
       project: "builder-home",
       color: "#0ea5a4",
       label: "Review",
-      title: "Approve edit to store-mods.tsx",
-      summary: "1 file changed, 42 additions.",
+      title: sample.approval,
+      summary: sample.changeCount,
     },
   ];
   return (
@@ -239,11 +240,11 @@ function MailSplitPreview() {
           ))}
         </div>
         <div className="flex flex-1 flex-col gap-[0.7em] p-[1em]">
-          <div className="text-[1.15em] font-semibold">Q3 launch plan</div>
+          <div className="text-[1.15em] font-semibold">{sample.launchPlan}</div>
           <div className="flex items-center gap-[0.6em]">
             <Avatar letter="M" color="#e0622f" />
             <div className="flex flex-col">
-              <span className="font-medium">Maya Chen</span>
+              <span className="font-medium">{sample.sender}</span>
               <span className={muted}>to me</span>
             </div>
           </div>
@@ -254,7 +255,7 @@ function MailSplitPreview() {
             <Skel w={55} />
           </div>
           <div className="mt-auto">
-            <Btn>↩ Reply</Btn>
+            <Btn>{sample.reply}</Btn>
           </div>
         </div>
       </div>
@@ -275,7 +276,7 @@ function FocusBlocksPreview() {
     <Window>
       <Bar
         app="calendar"
-        title="Dec 14 - 18"
+        title={sample.dates}
         right={<Pill tone="green">2 focus blocks</Pill>}
       />
       <div className="grid min-h-0 flex-1 grid-cols-5">
@@ -324,16 +325,16 @@ function MeetingBriefPreview() {
       <div className="flex flex-1 flex-col gap-[0.8em] bg-[#f6f7fb] p-[1em]">
         <div className="flex items-center gap-[0.7em] rounded-[0.5em] border-0 border-l-[0.35em] border-solid border-[#1a56db] bg-[#dbe7ff] px-[0.8em] py-[0.5em]">
           <div className="flex flex-col">
-            <span className="font-semibold">Design review</span>
+            <span className="font-semibold">{sample.designReview}</span>
             <span className={muted}>2:00 - 2:45 PM</span>
           </div>
           <span className="ml-auto">
-            <Btn primary>✦ Brief</Btn>
+            <Btn primary>{sample.brief}</Btn>
           </span>
         </div>
         <div className="flex flex-col gap-[0.5em] rounded-[0.6em] border border-solid border-black/10 bg-white p-[0.9em] shadow-md">
           <div className="flex items-center gap-[0.5em] font-semibold">
-            Pre-meeting brief
+            {sample.meetingBrief}
             <Pill tone="gray">Private</Pill>
           </div>
           <div className="flex flex-col gap-[0.4em]">
@@ -358,10 +359,10 @@ function MeetingsToTasksPreview() {
   const tasks = ["Send pricing deck to Rosa", "Book Q1 planning offsite"];
   return (
     <Window>
-      <Bar app="meetings" title="Weekly sync" />
+      <Bar app="meetings" title={sample.sync} />
       <div className="flex min-h-0 flex-1 gap-[0.9em] p-[1em]">
         <div className="flex min-w-0 flex-1 flex-col gap-[0.6em] rounded-[0.6em] border border-solid border-black/10 bg-[#fafafc] p-[0.8em]">
-          <span className="font-semibold">Action items</span>
+          <span className="font-semibold">{sample.actionItems}</span>
           {["Rosa: send pricing deck", "Sam: book offsite", "Maya: review"].map(
             (line) => (
               <div key={line} className="flex items-center gap-[0.5em]">
@@ -373,7 +374,7 @@ function MeetingsToTasksPreview() {
         </div>
         <span className={`${muted} self-center text-[1.4em]`}>→</span>
         <div className="flex min-w-0 flex-1 flex-col gap-[0.6em]">
-          <span className="font-semibold">Task proposals</span>
+          <span className="font-semibold">{sample.proposals}</span>
           {tasks.map((task) => (
             <div
               key={task}
@@ -413,7 +414,7 @@ function PriorityFeedPreview() {
   ];
   return (
     <Window>
-      <Bar app="team-chat" title="Priority feed" />
+      <Bar app="team-chat" title={sample.feed} />
       <div className="flex flex-1 flex-col gap-[0.7em] p-[1em]">
         {groups.map((group) => (
           <div key={group.name} className="flex flex-col gap-[0.35em]">
@@ -453,18 +454,18 @@ function NewRepliesPreview() {
           <Avatar letter="R" color="#7c5cff" />
           <div className="flex flex-col">
             <span className="font-semibold">Rosa</span>
-            <span>Can we move launch to Thursday?</span>
+            <span>{sample.moveLaunch}</span>
           </div>
         </div>
         <div className="mt-auto flex flex-col gap-[0.5em] rounded-[0.6em] border border-solid border-black/15 p-[0.8em]">
           <span>
-            Thursday works for me.{" "}
+            {sample.worksForMe}{" "}
             <mark className="rounded-[0.2em] bg-[#d7f5df] px-[0.2em] text-inherit">
-              I will update the checklist.
+              {sample.updateChecklist}
             </mark>
           </span>
           <span className="flex gap-[0.4em]">
-            <Btn primary>Add sentence</Btn>
+            <Btn primary>{sample.addSentence}</Btn>
             <Btn>Undo</Btn>
           </span>
         </div>
@@ -488,7 +489,7 @@ function FollowUpsPreview() {
             2 suggested changes
           </span>
           <span className="ml-auto">
-            <Btn primary>Accept all</Btn>
+            <Btn primary>{sample.acceptAll}</Btn>
           </span>
         </div>
         {rows.map(([title, badge, tone]) => (
@@ -511,19 +512,19 @@ function FollowUpsPreview() {
 function PromiseChecklistPreview() {
   return (
     <Window>
-      <Bar app="docs" title="Partner call notes" />
+      <Bar app="docs" title={sample.notes} />
       <div className="flex flex-1 flex-col gap-[0.6em] p-[1em]">
-        <div className="text-[1.15em] font-semibold">Follow-ups</div>
+        <div className="text-[1.15em] font-semibold">{sample.followUps}</div>
         <div className="flex flex-col gap-[0.35em]">
           <span>
-            Thanks for the time today.{" "}
+            {sample.thanks}{" "}
             <mark className="rounded-[0.2em] bg-[#fff1a8] px-[0.2em] text-inherit">
-              I will send the pricing deck by Friday.
+              {sample.pricingPromise}
             </mark>
           </span>
           <span>
             <mark className="rounded-[0.2em] bg-[#fff1a8] px-[0.2em] text-inherit">
-              We will share the API docs next week.
+              {sample.docsPromise}
             </mark>
           </span>
         </div>
@@ -531,11 +532,11 @@ function PromiseChecklistPreview() {
           <span className="font-semibold">Promises</span>
           <div className="flex items-center gap-[0.5em]">
             <Check done />
-            <span>Send pricing deck</span>
+            <span>{sample.sendDeck}</span>
           </div>
           <div className="flex items-center gap-[0.5em]">
             <Check />
-            <span>Share API docs</span>
+            <span>{sample.shareDocs}</span>
           </div>
         </div>
       </div>
@@ -554,7 +555,7 @@ function MentionsPreview() {
             <span className="font-semibold">Maya</span>
             <span>
               <span className="rounded-[0.3em] bg-[#e8f0fe] px-[0.3em] font-medium text-[#1a56db]">
-                @Claude
+                {sample.mention}
               </span>{" "}
               can you summarize the open questions?
             </span>
@@ -639,7 +640,7 @@ function HistoryWipePreview() {
           ⇄
         </span>
         <span className="absolute top-[0.8em] left-[0.8em] rounded-full bg-black/55 px-[0.7em] py-[0.2em] font-medium text-white">
-          Pinned: Original
+          {sample.pinned}
         </span>
         <span className="absolute top-[0.8em] right-[0.8em] rounded-full bg-black/55 px-[0.7em] py-[0.2em] font-medium text-white">
           Current
@@ -653,7 +654,7 @@ function HistoryWipePreview() {
 function CompareOcrPreview() {
   const cols = [
     {
-      label: "Embedded text",
+      label: sample.embedded,
       lines: [
         ["Total due: ", "$1,2O0", "red"],
         ["Net 30 days", "", ""],
@@ -661,7 +662,7 @@ function CompareOcrPreview() {
       action: "Keep",
     },
     {
-      label: "New scan",
+      label: sample.scan,
       lines: [
         ["Total due: ", "$1,200", "green"],
         ["Net 30 days", "", ""],
@@ -711,14 +712,14 @@ function LinkedNarrationPreview() {
     <Window dark>
       <div className="flex shrink-0 items-center justify-center bg-[linear-gradient(135deg,#2d2a6e,#6d3b8f)] py-[1.4em]">
         <span className="rounded-[0.4em] bg-black/45 px-[0.9em] py-[0.3em] font-medium">
-          Welcome to the tour
+          {sample.tour}
         </span>
       </div>
       <div className="flex flex-1 flex-col gap-[0.5em] p-[0.9em]">
         <div className="flex items-center gap-[0.6em]">
           <span className={`${mutedDark} w-[3.6em]`}>Caption</span>
           <span className="rounded-[0.35em] bg-[#6d5efc] px-[0.7em] py-[0.25em] font-medium">
-            Welcome to the tour
+            {sample.tour}
           </span>
         </div>
         <div className="flex items-center gap-[0.6em]">
@@ -737,9 +738,9 @@ function LinkedNarrationPreview() {
           <span className="grid size-[1.9em] place-items-center rounded-full bg-white text-[#17171d]">
             ▶
           </span>
-          <span className={mutedDark}>Take 2</span>
+          <span className={mutedDark}>{sample.take}</span>
           <span className="ml-auto rounded-[0.5em] bg-[#3b82f6] px-[0.8em] py-[0.3em] font-medium text-white">
-            Replace both
+            {sample.replace}
           </span>
         </div>
       </div>
@@ -782,7 +783,7 @@ function BatchCompressionPreview() {
         ))}
       </div>
       <div className="flex shrink-0 justify-end border-0 border-t border-solid border-black/5 px-[0.9em] py-[0.5em]">
-        <Btn primary>Download JPEGs</Btn>
+        <Btn primary>{sample.download}</Btn>
       </div>
     </Window>
   );
@@ -805,7 +806,7 @@ function CodeWindowPreview() {
           </div>
           <pre className="m-0 px-[1em] pb-[0.9em] font-mono leading-[1.5] whitespace-pre text-[0.95em]">
             <span className={k}>const</span> name ={" "}
-            <span className={s}>"web"</span>
+            <span className={s}>{sample.web}</span>
             {"\n"}
             <span className={f}>console</span>.<span className={f}>log</span>
             (name)
@@ -819,7 +820,7 @@ function CodeWindowPreview() {
   );
 }
 
-const previews: Record<string, () => ReactNode> = {
+const previews: Partial<Record<string, () => ReactNode>> = {
   inbox: InboxPreview,
   "mail-split-pane": MailSplitPreview,
   "calendar-focus-blocks": FocusBlocksPreview,

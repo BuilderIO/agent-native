@@ -350,13 +350,13 @@ describe("DocsSidebar", () => {
       "Framework",
     ]);
     expect(sections.some((section) => section.open)).toBe(false);
-    expect(sections[0].items.map((item) => item.to)).toEqual([
+    expect(sections.at(0)?.items.map((item) => item.to)).toEqual([
       "/docs/desktop/",
       "/docs/mods/",
     ]);
 
     // Forms, Analytics and Dispatch are not separate Apps entries.
-    const appLabels = sections[0].items.map((item) => item.label);
+    const appLabels = sections.at(0)?.items.map((item) => item.label);
     expect(appLabels).toEqual(["Desktop guide", "Install mods"]);
   });
 
@@ -366,7 +366,8 @@ describe("DocsSidebar", () => {
         ...(item.to ? [item.to] : []),
         ...collect(item.children ?? []),
       ]);
-    const framework = getStoreDocsNavSections("en-US")[1];
+    const framework = getStoreDocsNavSections("en-US").at(1);
+    if (!framework) throw new Error("Missing Framework section");
     const previewPaths = new Set(collect(framework.items));
     const oldPaths = getDocsNavItems("en-US")
       .map((item) => item.to)
@@ -405,8 +406,8 @@ describe("DocsSidebar", () => {
   it("leaves the regular docs sections unchanged outside the preview", () => {
     const sections = getDocsNavSections("en-US");
     expect(sections.filter((section) => section.open)).toHaveLength(1);
-    expect(sections[0].open).toBe(true);
-    expect(sections[0].title).toBe("Overview");
+    expect(sections.at(0)?.open).toBe(true);
+    expect(sections.at(0)?.title).toBe("Overview");
     expect(getDocsNavItems("en-US").map((i) => i.to)).not.toContain(
       "/docs/desktop/",
     );

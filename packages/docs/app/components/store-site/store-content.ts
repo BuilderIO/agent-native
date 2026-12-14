@@ -279,7 +279,7 @@ export const apps: App[] = [
 // Pixel size of each app's screenshots under /store-preview/apps, so every
 // image can reserve its space before it loads. Apps without an entry have no
 // screenshot. Apps listed in `extraShots` also ship an `{id}-2.webp`.
-const shotSizes: Record<string, readonly [number, number]> = {
+const shotSizes: Partial<Record<string, readonly [number, number]>> = {
   figcraft: [1280, 800],
   photocraft: [2400, 1500],
   vectorcraft: [2240, 1400],
@@ -350,8 +350,8 @@ export function mixApps(matching: readonly App[]) {
   const others = matching.filter((app) => !app.id.endsWith("craft"));
   const mixed: App[] = [];
   for (let i = 0; i < Math.max(craft.length, others.length); i++) {
-    const first = craft[i];
-    const second = others[i];
+    const first = craft.at(i);
+    const second = others.at(i);
     if (first) mixed.push(first);
     if (second) mixed.push(second);
   }

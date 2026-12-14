@@ -78,6 +78,9 @@ const frFR = {
     pause: "Suspendre la démo {{app}}",
     play: "Lire la démo {{app}}",
     view: "Voir l’app",
+    promptTitle: "Décrivez un changement et voyez le résultat.",
+    promptBody:
+      "Dites à votre agent ce que vous voulez avec vos propres mots et regardez-le modifier l’application.",
     selectionTitle: "Un agent pour toutes vos applis.",
     selectionBody:
       "Mentionnez @Claude dans FigCraft pour modifier l’affiche et l’ajouter à votre présentation sans exporter de fichier.",

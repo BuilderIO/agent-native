@@ -55,7 +55,7 @@ export function guideToc(id: GuideId) {
     .split("\n")
     .map((line) => /^(#{2,3})\s+(.+?)\s*$/.exec(line))
     .filter((match): match is RegExpExecArray => match !== null)
-    .map(([, hashes, text]) => ({
+    .map(([, hashes = "", text = ""]) => ({
       id: slugifyHeading(text),
       label: text,
       level: hashes.length,
@@ -78,7 +78,7 @@ export function DesktopGuide({ id }: { id: GuideId }) {
         <div className="my-8 flex flex-wrap items-center gap-x-5 gap-y-3">
           <MacDownload />
           <span className="text-sm text-[var(--fg-secondary)]">
-            {t("downloadPage.platforms.mac.gridPrimary")} · .dmg
+            {t("downloadPage.platforms.mac.gridPrimary")}
           </span>
         </div>
       )}

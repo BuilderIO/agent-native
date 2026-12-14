@@ -305,7 +305,7 @@ export function StoreApps() {
   function onKeyDown(event: React.KeyboardEvent, index: number) {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
     if (!step) return;
-    const next = tabs[(index + step + tabs.length) % tabs.length];
+    const next = tabs.at((index + step + tabs.length) % tabs.length);
     if (!next) return;
     setTab(next);
     document.getElementById("store-tab-" + next)?.focus();
@@ -387,7 +387,7 @@ export function StoreApps() {
             ) : tab === "discover" ? (
               <>
                 <Shelf title={t("store.featured")}>
-                  <PromoRow ids={promoRows[0] ?? []} />
+                  <PromoRow ids={promoRows.at(0) ?? []} />
                 </Shelf>
                 <Shelf
                   title={t("store.creative")}
@@ -403,7 +403,7 @@ export function StoreApps() {
                 >
                   <ModTiles />
                 </Shelf>
-                <PromoRow ids={promoRows[1] ?? []} />
+                <PromoRow ids={promoRows.at(1) ?? []} />
                 {groupIds.slice(1).map((id) => (
                   <Shelf
                     key={id}

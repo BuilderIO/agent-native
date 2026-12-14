@@ -78,6 +78,9 @@ const jaJP = {
     pause: "{{app}} デモを一時停止",
     play: "{{app}} デモを再生",
     view: "アプリを見る",
+    promptTitle: "変えたいところを伝えて、結果を確認。",
+    promptBody:
+      "自分の言葉で希望を伝えると、エージェントがアプリを変更する様子を確認できます。",
     selectionTitle: "アプリをつなぐエージェント。",
     selectionBody:
       "FigCraft のコメントで @Claude に頼めば、ポスターを修正してそのままスライドに追加できます。",
