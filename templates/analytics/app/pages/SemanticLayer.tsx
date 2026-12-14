@@ -260,7 +260,7 @@ export default function SemanticLayer() {
     .map((metric) => ({
       id: `dbt-metric-${metric.name}`,
       name: metric.name,
-      description: metric.description,
+      ...(metric.description ? { description: metric.description } : {}),
       logo: (
         <SourceLogo id="dbt" name="dbt Cloud" fallbackIcon={IconDatabase} />
       ),
