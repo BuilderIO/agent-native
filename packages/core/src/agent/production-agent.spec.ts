@@ -27879,7 +27879,7 @@ describe("runAgentLoop", () => {
 
     expect(label).toContain("deployment-wide shared scope");
     expect(label).toContain("agent contexts across this deployment");
-    expect(label).toContain("Visibility: default.");
+    expect(label).toContain("Visibility: workspace-visible with no expiry.");
     expect(label).not.toContain("active organization");
   });
 
@@ -27904,6 +27904,38 @@ describe("runAgentLoop", () => {
     );
     expect(label).not.toContain(
       "Every member of the active organization can see this.",
+    );
+  });
+
+  it("resolves shared-write visibility defaults from the target path", async () => {
+    const entry = (await createResourceScriptEntries()).resources;
+    const labels = await runWithRequestContext(
+      { orgId: "test-org" },
+      async () => ({
+        scratch: await entry.approvalLabel?.({
+          action: "write",
+          path: "context/notes.md",
+          content: "Temporary working note",
+          scope: "shared",
+        }),
+        durable: await entry.approvalLabel?.({
+          action: "write",
+          path: "LEARNINGS.md",
+          content: "Durable organization learning",
+          scope: "shared",
+        }),
+      }),
+    );
+
+    expect(labels.scratch).toContain(
+      "active organization's shared resource scope",
+    );
+    expect(labels.scratch).toContain("hidden from normal workspace listings");
+    expect(labels.scratch).toContain("expire after 24 hours");
+    expect(labels.durable).toContain("every organization member");
+    expect(labels.durable).toContain("workspace-visible with no expiry");
+    expect(labels.durable).toContain(
+      "Replacing an existing hidden scratch file makes it workspace-visible and clears its expiry.",
     );
   });
 
