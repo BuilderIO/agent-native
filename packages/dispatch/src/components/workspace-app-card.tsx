@@ -80,16 +80,12 @@ const APP_PREVIEW_HEIGHT = 800;
 function appPreviewUrl(app: WorkspaceAppSummary): string | null {
   if (app.status === "pending") return null;
   const rawUrl = app.url?.trim();
-  if (!rawUrl) return null;
-  try {
-    const url = new URL(rawUrl);
-    if (url.protocol !== "http:" && url.protocol !== "https:") return null;
-    // Same-origin apps would get dispatch's origin with allow-same-origin, so they stay out.
-    if (url.origin === window.location.origin) return null;
-    return url.href;
-  } catch {
-    return null;
-  }
+  if (!rawUrl || !URL.canParse(rawUrl)) return null;
+  const url = new URL(rawUrl);
+  if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+  // Same-origin apps would get dispatch's origin with allow-same-origin, so they stay out.
+  if (url.origin === window.location.origin) return null;
+  return url.href;
 }
 
 /**
