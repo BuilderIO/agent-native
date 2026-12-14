@@ -84,7 +84,6 @@ const zhCN = {
       notecraft: "导入 OneNote 文件。关闭标签页后更改会丢失。",
       mailcraft: "离线浏览示例收件箱、日历和联系人。",
       artcraft: "用 AI 生成图片和视频。",
-      "craft-launcher": "离线浏览 ArtCraft 目录快照。",
       anicraft: "制作二维矢量动画。",
       fontcraft: "比较和管理字体。",
       loopcraft: "编排节拍和歌曲。",

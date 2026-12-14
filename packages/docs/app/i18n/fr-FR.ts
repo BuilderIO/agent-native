@@ -87,7 +87,6 @@ const frFR = {
       mailcraft:
         "Explorez hors ligne une messagerie, des agendas et des contacts de démonstration.",
       artcraft: "Créez des images et des vidéos par IA.",
-      "craft-launcher": "Consultez une copie hors ligne du catalogue ArtCraft.",
       anicraft: "Animez des dessins vectoriels 2D.",
       fontcraft: "Comparez et organisez les polices.",
       loopcraft: "Programmez des rythmes et arrangez des morceaux.",

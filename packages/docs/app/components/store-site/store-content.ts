@@ -179,15 +179,6 @@ export const apps: App[] = [
     icon: "artcraft.svg",
   },
   {
-    id: "craft-launcher",
-    name: "ArtCraft Launcher", // i18n-ignore: upstream product name
-    category: "Utilities",
-    source: "https://github.com/storytold/craft-launcher",
-    url: "",
-    version: "0.20.9",
-    icon: "craft-launcher.svg",
-  },
-  {
     id: "anicraft",
     name: "AniCraft",
     category: "Video",

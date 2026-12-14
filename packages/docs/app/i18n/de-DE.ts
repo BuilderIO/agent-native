@@ -86,7 +86,6 @@ const deDE = {
         "Importiere OneNote-Dateien. Beim Schließen des Tabs gehen Änderungen verloren.",
       mailcraft: "Erkunde Beispielpostfach, Kalender und Kontakte offline.",
       artcraft: "Erstelle Bilder und Videos mit KI.",
-      "craft-launcher": "Durchsuche eine Offlinekopie des ArtCraft-Katalogs.",
       anicraft: "Animiere 2D-Vektorgrafiken.",
       fontcraft: "Vergleiche und ordne Schriften.",
       loopcraft: "Programmiere Beats und arrangiere Songs.",

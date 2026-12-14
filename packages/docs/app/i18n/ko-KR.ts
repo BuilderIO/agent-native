@@ -85,7 +85,6 @@ const koKR = {
       notecraft: "OneNote 가져오기. 탭을 닫으면 변경 사항이 사라집니다.",
       mailcraft: "오프라인에서 예제 메일과 일정 및 연락처 탐색.",
       artcraft: "AI로 이미지와 동영상 생성.",
-      "craft-launcher": "ArtCraft 카탈로그 사본을 오프라인으로 탐색.",
       anicraft: "2D 벡터 애니메이션 제작.",
       fontcraft: "글꼴 비교 및 관리.",
       loopcraft: "비트 제작과 편곡.",

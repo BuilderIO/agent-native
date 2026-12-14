@@ -87,7 +87,6 @@ const esES = {
       mailcraft:
         "Explora correo, calendarios y contactos de muestra sin conexión.",
       artcraft: "Crea imágenes y vídeos con IA.",
-      "craft-launcher": "Consulta una copia local del catálogo ArtCraft.",
       anicraft: "Anima vectores 2D.",
       fontcraft: "Compara y organiza fuentes.",
       loopcraft: "Programa ritmos y arregla canciones.",
