@@ -373,8 +373,11 @@ describe("present-design-variants", () => {
     expect(skipPayload.submitContext).not.toContain(
       "Expand the kept direction",
     );
-    expect(skipPayload.skipMessage).toBe(
-      "None of these directions are right. Show another distinct set of directions for the same request.",
+    expect(skipPayload.skipMessage).toBe("None of these directions are right.");
+    expect(
+      guidedQuestionsPayload<{ submitMessage: string }>().submitMessage,
+    ).toContain(
+      "Expand the kept direction into that, not into a generic version of it.",
     );
 
     const guidedQuestions = guidedQuestionsPayload<{
