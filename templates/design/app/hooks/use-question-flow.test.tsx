@@ -220,6 +220,48 @@ describe("useQuestionFlow sendContinuation tab tracking", () => {
     await cleanup();
   });
 
+  it("sends the custom variant skip with its stored brief and a next-set instruction when no generation brief is live", async () => {
+    agentkitChatMocks.useGuidedQuestionFlow.mockReturnValue({
+      payload: {
+        skipMessage: "None of these directions are right.",
+        submitContext:
+          'The user\'s original request for this design: "Build a habit tracker".',
+        questions: [],
+      },
+      questions: [],
+      isSubmissionBlocked: false,
+      clear: clearMock,
+    });
+    const onContinue = vi.fn();
+    const { cleanup } = await renderProbe({
+      designId: "design-1",
+      continuationTabId: "existing-tab",
+      onContinue,
+      getGenerationBrief: () => null,
+    });
+
+    await act(async () => {
+      await latestHook!.handleSkip();
+    });
+
+    expect(agentChatMocks.sendToDesignAgentChat).toHaveBeenCalledTimes(1);
+    const call = agentChatMocks.sendToDesignAgentChat.mock.calls[0]![0] as {
+      message: string;
+      context?: string;
+      submit?: boolean;
+    };
+    expect(call.message).toBe("None of these directions are right.");
+    expect(call.submit).toBe(true);
+    expect(call.context).toContain("Build a habit tracker");
+    expect(call.context).toContain('designId "design-1"');
+    expect(call.context).toContain("present-design-variants");
+    expect(call.context).toContain("another");
+    expect(call.context).toContain("distinct");
+    expect(onContinue).toHaveBeenCalledWith("generated-tab-id", null);
+
+    await cleanup();
+  });
+
   it("carries the starting model selection into the continuation", async () => {
     const { cleanup } = await renderProbe({
       designId: "design-1",

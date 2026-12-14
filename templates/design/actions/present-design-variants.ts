@@ -119,7 +119,9 @@ const VARIANT_PICK_SUBMIT_MESSAGE =
   "If a cleanup action reports a screen was " +
   "already missing, continue. Use the exact file ids and tool instructions in " +
   "the selected answer below. Do not repeat cleanup/read cycles, do not create " +
-  "a new index.html, and stop after the first successful screen update.";
+  "a new index.html, and stop after the first successful screen update. " +
+  "Expand the kept direction into the user's original request, not into a " +
+  "generic version of it.";
 
 const variantSchema = z.object({
   id: z.string().min(1).describe("Stable variant id, e.g. 'minimal-focus'"),
@@ -1182,7 +1184,7 @@ export default defineAction({
     });
     const variantPickContext = [
       originalBrief
-        ? `The user's original request for this design: "${originalBrief}". Expand the kept direction into that, not into a generic version of it.`
+        ? `The user's original request for this design: "${originalBrief}".`
         : "",
     ]
       .filter(Boolean)
@@ -1196,7 +1198,8 @@ export default defineAction({
       submitLabel: "Use selected direction",
       submitMessage: VARIANT_PICK_SUBMIT_MESSAGE,
       skipLabel: "Show another set",
-      skipMessage: "None of these directions are right.",
+      skipMessage:
+        "None of these directions are right. Show another distinct set of directions for the same request.",
       questions: [
         {
           id: "variant",
