@@ -2551,6 +2551,9 @@ export default {
     decideDescription: "Use judgment and keep moving.",
   },
   promptDialog: {
+    experiment: "Diverge",
+    experimentHint:
+      "Explore bolder layouts and interactions while keeping your brief intact.",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets image picker",
     loadingAssetsPicker: "Loading Assets picker",
