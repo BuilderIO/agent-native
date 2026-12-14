@@ -119,8 +119,9 @@ export type ConditionalTone = "positive" | "negative" | "warning";
 
 export interface ConditionalFormatRule {
   /**
-   * Comparisons read the cell as a number ("$1,200", "12%" and durations
-   * included). "=" and "!=" also match text exactly.
+   * Comparisons read the cell as the query returned it ("$1,200" and
+   * durations included), not as the column format displays it: a percent
+   * column holding 0.12 compares as 0.12. "=" and "!=" also match text.
    */
   op: ">" | ">=" | "<" | "<=" | "=" | "!=";
   value: number | string;

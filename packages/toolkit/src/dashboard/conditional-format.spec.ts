@@ -76,6 +76,15 @@ describe("conditional table formatting", () => {
     expect(conditionalCellTint(95, format, range)?.tone).toBe("positive");
   });
 
+  it("ignores a scale value it doesn't recognise", () => {
+    expect(
+      conditionalCellTint(0, { scale: "higher-better" } as never, {
+        min: 0,
+        max: 100,
+      }),
+    ).toBeNull();
+  });
+
   it("draws no scale for a column without two distinct numbers", () => {
     expect(conditionalColumnRange([{ n: 5 }, { n: "x" }], "n")).toBeNull();
     expect(

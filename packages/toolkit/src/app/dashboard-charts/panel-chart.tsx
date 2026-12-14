@@ -2585,6 +2585,12 @@ export function TableRenderer({
                 onValueChange={(value) => {
                   if (value === "off") {
                     updateColumn(col.key, { conditionalFormat: undefined });
+                  } else if (value === "rules") {
+                    updateColumn(col.key, {
+                      conditionalFormat: {
+                        rules: col.conditionalFormat?.rules ?? [],
+                      },
+                    });
                   } else if (
                     value === "higher-is-better" ||
                     value === "lower-is-better"
@@ -2643,16 +2649,17 @@ export function TableRenderer({
   );
 
   // Scales read every row, not just the page, so a band means the same thing
-  // on every page.
+  // on every page. Only number columns get one: numberColumns rejects mixed
+  // units such as "3 PRs" beside "2 days", which no single range can order.
   const conditionalRanges = useMemo(() => {
     const ranges = new Map<string, ColumnRange | null>();
     for (const col of savedColumns) {
-      if (col.conditionalFormat?.scale) {
+      if (col.conditionalFormat?.scale && numberColumns.has(col.key)) {
         ranges.set(col.key, conditionalColumnRange(limitedRows, col.key));
       }
     }
     return ranges;
-  }, [savedColumns, limitedRows]);
+  }, [savedColumns, limitedRows, numberColumns]);
 
   const sortedRows = useMemo(() => {
     return sortable

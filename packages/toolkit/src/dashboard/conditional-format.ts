@@ -79,7 +79,14 @@ export function conditionalCellTint(
       ruleMatches(value, candidate as ConditionalFormatRule),
   );
   if (rule) return { tone: rule.tone, strength: 2 };
-  if (!format.scale || !range || range.max === range.min) return null;
+  if (
+    (format.scale !== "higher-is-better" &&
+      format.scale !== "lower-is-better") ||
+    !range ||
+    range.max === range.min
+  ) {
+    return null;
+  }
   const cell = tableQuantity(value);
   if (cell === null) return null;
   const position = (cell - range.min) / (range.max - range.min);
