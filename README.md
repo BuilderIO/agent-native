@@ -25,6 +25,14 @@ npx --yes @agent-native/core@latest create my-agent --standalone --template chat
 
 Follow the [getting started guide](https://agent-native.com/docs/getting-started?utm_source=github&utm_medium=referral&utm_content=readme) for a full intro to the framework.
 
+## Explore apps on Desktop
+
+[Download Agent-Native for macOS](https://www.agent-native.com/download?utm_source=github&utm_medium=referral&utm_content=readme) to explore open-source apps. In PhotoCraft, toggle the built-in Hue/Saturation adjustment layer to compare two color treatments without changing the original artwork.
+
+![PhotoCraft’s Layers and Properties panels beside a poster as the editor toggles between blue and teal](.github/readme/photocraft.gif)
+
+_Manual edit in PhotoCraft 0.24.6 using its built-in tools._
+
 ## Why build agents with UIs?
 
 Coding agents work with more than a text box. Their environment provides context, tools, files, tests, and previews that make their capabilities and results visible.

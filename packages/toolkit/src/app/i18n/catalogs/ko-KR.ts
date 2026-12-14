@@ -3961,6 +3961,11 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.rowsNotDrawnMissingEndpoint":
     "그려지지 않은 행(소스 및 대상 열 없음): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "설명 접기",
+  "sqlDashboard.columnConditionalFormat": "값에 따라 색상 지정",
+  "sqlDashboard.columnConditionalFormatOff": "끄기",
+  "sqlDashboard.columnConditionalFormatHigherBetter": "높을수록 좋음",
+  "sqlDashboard.columnConditionalFormatLowerBetter": "낮을수록 좋음",
+  "sqlDashboard.columnConditionalFormatRules": "사용자 지정 규칙",
   "sqlDashboard.columnFormat": "형식",
   "sqlDashboard.columnFormatCurrency": "통화",
   "sqlDashboard.columnFormatDate": "날짜",

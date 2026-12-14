@@ -4222,6 +4222,11 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.rowsNotDrawnMissingEndpoint":
     "Nicht gezeichnete Zeilen (keine Quell- und Zielspalten): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "Beschreibung einklappen",
+  "sqlDashboard.columnConditionalFormat": "Nach Wert einfärben",
+  "sqlDashboard.columnConditionalFormatOff": "Aus",
+  "sqlDashboard.columnConditionalFormatHigherBetter": "Höher ist besser",
+  "sqlDashboard.columnConditionalFormatLowerBetter": "Niedriger ist besser",
+  "sqlDashboard.columnConditionalFormatRules": "Eigene Regeln",
   "sqlDashboard.columnFormat": "Format",
   "sqlDashboard.columnFormatCurrency": "Währung",
   "sqlDashboard.columnFormatDate": "Datum",

@@ -1,10 +1,12 @@
 import { useLocale, useT } from "@agent-native/core/client/i18n";
 import {
   IconArrowLeft,
+  IconChevronLeft,
+  IconChevronRight,
   IconArrowUpRight,
   IconSearch,
 } from "@tabler/icons-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 
 import { sitePathForLocale } from "../docs-locale";
@@ -24,6 +26,14 @@ const features = {
   photocraft: "from-[#09343e] to-[#168283] text-white",
 };
 const featured = Object.keys(features);
+const gallery = [...apps].sort((a, b) => {
+  const rank = (app: App) =>
+    featured.includes(app.id) ? featured.indexOf(app.id) : featured.length;
+  return rank(a) - rank(b);
+});
+const palettes = Object.values(features);
+const hasScreenshot = (app: App) =>
+  app.id !== "solidcraft" && app.id !== "squoosh";
 const galleries = new Set(["t3", "excalidraw", "photocraft", "figcraft"]);
 const title =
   "m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]";
@@ -47,7 +57,15 @@ function Icon({ app }: { app: App }) {
   );
 }
 
-function AppCard({ app, large = false }: { app: App; large?: boolean }) {
+function AppCard({
+  app,
+  large = false,
+  palette,
+}: {
+  app: App;
+  large?: boolean;
+  palette?: string | undefined;
+}) {
   const t = useT();
   const { locale } = useLocale();
   const to = storeDetailPath(
@@ -57,10 +75,10 @@ function AppCard({ app, large = false }: { app: App; large?: boolean }) {
     return (
       <Link
         to={to}
-        className={`group relative grid min-h-[225px] cursor-pointer grid-cols-[46%_54%] overflow-hidden rounded-2xl bg-linear-to-br no-underline hover:no-underline ${features[app.id as keyof typeof features]}`}
+        className={`group relative grid h-full min-h-[225px] snap-start cursor-pointer grid-cols-[46%_54%] overflow-hidden rounded-2xl bg-linear-to-br no-underline hover:no-underline ${palette ?? features[app.id as keyof typeof features]}`}
       >
-        <div className="flex flex-col items-start gap-3 p-[clamp(16px,2vw,30px)] pr-2">
-          <h3 className="m-0 text-[clamp(20px,2.2vw,32px)] font-semibold tracking-[-0.04em] leading-tight">
+        <div className="flex min-w-0 flex-col items-start gap-3 p-[clamp(16px,2vw,30px)] pr-2">
+          <h3 className="m-0 [overflow-wrap:anywhere] text-[clamp(20px,2.2vw,32px)] font-semibold tracking-[-0.04em] leading-tight">
             {app.name}
           </h3>
           <p className="m-0 mb-3 text-[15px] leading-snug text-pretty">
@@ -70,15 +88,25 @@ function AppCard({ app, large = false }: { app: App; large?: boolean }) {
             {t("store.view")} <IconArrowUpRight size={15} aria-hidden />
           </span>
         </div>
-        <div className="relative mt-7">
+        {hasScreenshot(app) ? (
+          <div className="relative mt-7">
+            <img
+              loading="lazy"
+              decoding="async"
+              src={asset + "/apps/" + app.id + ".webp"}
+              alt=""
+              className="absolute inset-0 size-full rounded-tl-lg object-cover object-left-top shadow-xl motion-safe:transition-transform motion-safe:duration-300 group-hover:translate-y-[-3px]"
+            />
+          </div>
+        ) : (
           <img
+            src={asset + "/icons/" + app.icon}
+            alt=""
             loading="lazy"
             decoding="async"
-            src={asset + "/apps/" + app.id + ".webp"}
-            alt=""
-            className="absolute inset-0 size-full rounded-tl-lg object-cover object-left-top shadow-xl motion-safe:transition-transform motion-safe:duration-300 group-hover:translate-y-[-3px]"
+            className="w-2/3 max-w-36 place-self-center drop-shadow-xl"
           />
-        </div>
+        )}
       </Link>
     );
   return (
@@ -101,7 +129,79 @@ function AppCard({ app, large = false }: { app: App; large?: boolean }) {
   );
 }
 
-export function AppGrid() {
+export function AppCarousel() {
+  const t = useT();
+  const rail = useRef<HTMLDivElement>(null);
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(false);
+  useEffect(() => {
+    const node = rail.current;
+    if (!node) return;
+    function update() {
+      if (!node) return;
+      const offset = Math.abs(node.scrollLeft);
+      setAtStart(offset < 1);
+      setAtEnd(offset + node.clientWidth >= node.scrollWidth - 1);
+    }
+    const resize = new ResizeObserver(update);
+    resize.observe(node);
+    node.addEventListener("scroll", update);
+    return () => {
+      resize.disconnect();
+      node.removeEventListener("scroll", update);
+    };
+  }, []);
+  function move(direction: number) {
+    const node = rail.current;
+    if (!node) return;
+    const first = node.children.item(0);
+    const next = node.children.item(2);
+    if (!first || !next) return;
+    const step =
+      next.getBoundingClientRect().left - first.getBoundingClientRect().left;
+    node.scrollBy({ left: direction * step });
+  }
+  const control =
+    "grid size-10 cursor-pointer place-items-center rounded-full border border-solid border-[var(--b-border-default)] bg-transparent text-[var(--b-text-primary)] hover:bg-[var(--b-bg-raised)] disabled:cursor-default disabled:opacity-30";
+  return (
+    <div className="min-w-0">
+      <div
+        ref={rail}
+        className="grid snap-x snap-mandatory auto-cols-[88%] grid-flow-col grid-rows-2 gap-4 overflow-x-auto overscroll-x-contain py-1 motion-safe:scroll-smooth sm:auto-cols-[62%] lg:auto-cols-[44%] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {gallery.map((app, index) => (
+          <AppCard
+            key={app.id}
+            app={app}
+            large
+            palette={palettes[index % palettes.length]}
+          />
+        ))}
+      </div>
+      <div className="mt-4 flex justify-end gap-2">
+        <button
+          className={control}
+          type="button"
+          aria-label={t("docs.previous")}
+          disabled={atStart}
+          onClick={() => move(-1)}
+        >
+          <IconChevronLeft className="rtl:rotate-180" size={20} aria-hidden />
+        </button>
+        <button
+          className={control}
+          type="button"
+          aria-label={t("docs.next")}
+          disabled={atEnd}
+          onClick={() => move(1)}
+        >
+          <IconChevronRight className="rtl:rotate-180" size={20} aria-hidden />
+        </button>
+      </div>
+    </div>
+  );
+}
+function AppGrid() {
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       {featured
@@ -248,7 +348,7 @@ export function AppDetail({ app }: { app: App }) {
               {t("store.source")} <IconArrowUpRight size={16} />
             </a>
           </div>
-          {app.id !== "solidcraft" && app.id !== "squoosh" && (
+          {hasScreenshot(app) && (
             <div className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-3">
               {(galleries.has(app.id) ? ["", "-2"] : [""]).map((suffix) => (
                 <img

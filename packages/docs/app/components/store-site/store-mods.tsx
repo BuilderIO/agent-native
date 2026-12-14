@@ -1,4 +1,5 @@
 import { useLocale, useT } from "@agent-native/core/client/i18n";
+import { IconArrowRight } from "@tabler/icons-react";
 import { Link } from "react-router";
 
 import { sitePathForLocale } from "../docs-locale";
@@ -22,9 +23,9 @@ export function StoreMods() {
         </h3>
         <Link
           to={sitePathForLocale("/docs/mods", locale)}
-          className="text-sm font-medium"
+          className="inline-flex items-center gap-1 text-sm font-medium"
         >
-          {t("guides.modTitle")} →
+          {t("guides.modTitle")} <IconArrowRight size={16} aria-hidden />
         </Link>
       </div>
       <ul className="m-0 grid list-none gap-4 p-0 md:grid-cols-2">

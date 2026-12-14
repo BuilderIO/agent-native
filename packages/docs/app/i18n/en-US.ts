@@ -30,13 +30,13 @@ const enUS = {
       "In a supported app, choose Make your own mod and describe a change. Connect AI before sending. If a tool is missing, follow the provider’s installation instructions and choose Retry. Review the changes before you keep them.",
   },
   store: {
-    title: "Describe a change. See it in the app.",
+    title: "Apps that adapt to every person.",
     tagline:
-      "Download free, open-source apps. Customize them with a prompt or install mods from the community.",
-    demo: "Move FigCraft’s toolbar to the top and fit more layers in the sidebar.",
-    steps: "Explore {{total}} open-source apps.",
+      "Start with free, open-source apps. Install mods from the community or tell your agent what to change.",
+    demo: "Install two FigCraft mods, then ask Claude for a tool that edits text without moving the artwork.",
+    steps: "A whole store of free apps.",
     start:
-      "Sketch a flow in Excalidraw, edit photos in PhotoCraft, or build software with T3 Code.",
+      "From your first sketch to the final cut, find tools you can make your own.",
     browseAll: "Browse all apps",
     mods: "Mod Store preview",
     create: "Create your own app.",
@@ -66,12 +66,12 @@ const enUS = {
     pause: "Pause {{app}} demo",
     play: "Play {{app}} demo",
     view: "View app",
-    selectionTitle: "Edit with a comment.",
+    selectionTitle: "One agent across your apps.",
     selectionBody:
-      "Select the sun in FigCraft and ask @Claude to turn it violet. The rest of the poster stays the same.",
-    installTitle: "Install mods other people made.",
+      "Tag @Claude in a FigCraft comment to change the poster and add it to your slide deck. No exporting or uploading.",
+    installTitle: "Pick your mods. Install them together.",
     installBody:
-      "Add Simple Sidebar to T3 Code to pin your favorite chats and see which ones need a reply.",
+      "Give T3 Code a simpler sidebar and an inbox for chats that need you. Select both mods and install once.",
     sidebarMod: "Pin your chats and spot replies at a glance.",
     pickerMod: "Point to a page element to show your agent what to change.",
     cornersMod: "Give buttons and fields sharper corners.",
