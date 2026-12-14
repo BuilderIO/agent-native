@@ -51,13 +51,26 @@ const withSecond = [change("a"), change("b")];
 let root: Root;
 let container: HTMLDivElement;
 
-function Harness({ changes }: { changes: PendingChange[] }) {
-  useBackgroundBuild({ designId: "design-1", enabled: true, changes });
+function Harness({
+  changes,
+  agentBusy,
+}: {
+  changes: PendingChange[];
+  agentBusy: boolean;
+}) {
+  useBackgroundBuild({
+    designId: "design-1",
+    enabled: true,
+    agentBusy,
+    changes,
+  });
   return null;
 }
 
-async function render(changes: PendingChange[]) {
-  await act(async () => root.render(<Harness changes={changes} />));
+async function render(changes: PendingChange[], agentBusy = false) {
+  await act(async () =>
+    root.render(<Harness changes={changes} agentBusy={agentBusy} />),
+  );
 }
 
 async function advance(ms: number) {
@@ -132,6 +145,16 @@ describe("useBackgroundBuild", () => {
 
     mocks.run = { running: false };
     await render(first);
+    await advance(IDLE_MS);
+    expect(mocks.mutateAsync).toHaveBeenCalledTimes(1);
+  });
+
+  it("holds edits while the agent is generating, so a build never overlaps a chat turn", async () => {
+    await render(first, true);
+    await advance(IDLE_MS * 2);
+    expect(mocks.mutateAsync).not.toHaveBeenCalled();
+
+    await render(first, false);
     await advance(IDLE_MS);
     expect(mocks.mutateAsync).toHaveBeenCalledTimes(1);
   });

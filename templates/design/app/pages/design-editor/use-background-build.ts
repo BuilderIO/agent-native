@@ -18,10 +18,12 @@ const RUN_POLL_MS = 2000;
 export function useBackgroundBuild({
   designId,
   enabled,
+  agentBusy,
   changes,
 }: {
   designId: string;
   enabled: boolean;
+  agentBusy: boolean;
   changes: readonly PendingChange[];
 }): void {
   const reportLimit = useReportAnStudioLimit();
@@ -36,7 +38,8 @@ export function useBackgroundBuild({
         query.state.data?.running || build.isPending ? RUN_POLL_MS : false,
     },
   );
-  const paused = pointerDown || build.isPending || Boolean(run.data?.running);
+  const paused =
+    pointerDown || agentBusy || build.isPending || Boolean(run.data?.running);
   const pausedRef = useRef(paused);
   pausedRef.current = paused;
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);

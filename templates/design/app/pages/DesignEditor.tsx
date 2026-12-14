@@ -365,6 +365,7 @@ function DesignEditor() {
     designId: editorCore.id ?? "",
     enabled:
       editorLiveEditsAndPresence.anStudioEnabled && Boolean(editorCore.id),
+    agentBusy: editorGenerationAndAccess.generating,
     changes: pendingChanges.changes,
   });
   const boot = useDesignEditorBoot({
