@@ -1,12 +1,21 @@
 import type { PageView } from "../../shared/page-view.js";
-import { privateMediaIdsInContent } from "../../shared/private-media.js";
+import {
+  privateMediaIdsInContent,
+  privateMediaPath,
+} from "../../shared/private-media.js";
 import { boundPrivateMediaAgentLinks } from "./private-media-agent-links.js";
 
 /**
  * The most characters of JSON one result view answer carries: core's
- * RESULT_VIEW_DATA_MAX_CHARS, which core does not export.
+ * RESULT_VIEW_DATA_MAX_CHARS, which core does not export. An answer this size
+ * or smaller reaches the view as it is, uncut by core.
  */
 export const PAGE_VIEW_MAX_CHARS = 100_000;
+
+/** The most of its title, or of its icon, a page too long to send whole keeps. */
+const HEADING_MAX_CHARS = 10_000;
+
+const jsonSize = (value: unknown): number => JSON.stringify(value).length;
 
 /**
  * What a page shown in a chat draws: its id, title, icon and body, with
@@ -38,28 +47,65 @@ function wholeCharacters(value: string, end: number): number {
 }
 
 /**
- * The page cut the way core cuts a result view's answer: the body keeps its
- * start, up to a line break in its second half, so the whole answer fits in
- * `maxChars` of JSON. A cut page says where its body stops in
- * `contentPage.nextOffset`, which the view reads as "the rest is in Content".
+ * The page as both create-document's answer and get-page-view carry it, in at
+ * most `maxChars` of JSON. A page too long to send whole first keeps no more
+ * than HEADING_MAX_CHARS of its title and drops a longer icon. Then the body
+ * keeps its start, up to a line break in its second half, and only the links
+ * for the images that start still shows. A cut page says where its body stops
+ * in `contentPage.nextOffset`, which the view reads as "the rest is in
+ * Content". Throws when even the id alone is too long to send.
  */
 export function fitPageView(
   page: PageView,
   maxChars = PAGE_VIEW_MAX_CHARS,
 ): PageView {
-  if (JSON.stringify(page).length <= maxChars) return page;
-  const body = page.content;
-  const cutAt = (end: number): PageView => ({
+  if (jsonSize(page) <= maxChars) return page;
+  const head: PageView = {
     ...page,
-    content: body.slice(0, end),
-    contentPage: { nextOffset: end },
-  });
+    title: page.title.slice(
+      0,
+      wholeCharacters(
+        page.title,
+        Math.min(page.title.length, HEADING_MAX_CHARS),
+      ),
+    ),
+    ...(typeof page.icon === "string" && page.icon.length > HEADING_MAX_CHARS
+      ? { icon: null }
+      : {}),
+  };
+  if (jsonSize(head) <= maxChars) return head;
+  const body = page.content;
+  const links = page.privateMediaLinks;
+  const cutAt = (end: number): PageView => {
+    const content = body.slice(0, end);
+    const cut: PageView = {
+      ...head,
+      content,
+      contentPage: { nextOffset: end },
+    };
+    if (!links) return cut;
+    const shown = new Set(
+      [...privateMediaIdsInContent(content)].map(privateMediaPath),
+    );
+    return {
+      ...cut,
+      privateMediaLinks: {
+        ...links,
+        links: links.links.filter((link) => shown.has(link.src)),
+      },
+    };
+  };
+  if (jsonSize(cutAt(0)) > maxChars) {
+    throw new Error(
+      `Page "${page.id.slice(0, 64)}" has an id too long to show in a chat.`,
+    );
+  }
   let low = 0;
   let high = body.length;
   while (low < high) {
     const middle = Math.ceil((low + high) / 2);
     const end = wholeCharacters(body, middle);
-    if (JSON.stringify(cutAt(end)).length <= maxChars) low = middle;
+    if (jsonSize(cutAt(end)) <= maxChars) low = middle;
     else high = middle - 1;
   }
   const end = wholeCharacters(body, low);

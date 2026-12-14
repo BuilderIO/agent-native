@@ -51,7 +51,10 @@ import {
   parseDocumentHideFromSearch,
 } from "../server/lib/documents.js";
 import { assertInteractiveHtmlBlocks } from "../server/lib/interactive-html-blocks.js";
-import { pageViewWithMediaLinks } from "../server/lib/page-view.js";
+import {
+  fitPageView,
+  pageViewWithMediaLinks,
+} from "../server/lib/page-view.js";
 import {
   syncPrivateBodyReferences,
   syncPrivateIconReference,
@@ -522,7 +525,10 @@ export default defineAction({
       openLabel: "Open in Content",
       height: 900,
       route: "/view/page",
-      data: ({ result }) => pageViewWithMediaLinks(requirePageView(result)),
+      // Cut here as get-page-view cuts it, so the view draws the same page
+      // either way. It fits core's limit, so core sends it as it is.
+      data: async ({ result }) =>
+        fitPageView(await pageViewWithMediaLinks(requirePageView(result))),
       read: {
         tool: "get-page-view",
         args: { id: ["input.id", "result.id", "link.documentId"] },

@@ -34,11 +34,44 @@ import { CHATGPT_DIRECTORY_PROFILE } from "../server/lib/chatgpt-directory-tools
 import { CONTENT_CREATIVE_CONTEXT, CONTENT_LABS } from "../shared/labs.js";
 import { parsePageView } from "../shared/page-view.js";
 
-const { mint, tracked, refreshed } = vi.hoisted(() => ({
+const { mint, tracked, refreshed, mediaLinks } = vi.hoisted(() => ({
   mint: vi.fn(),
   tracked: vi.fn(),
   refreshed: vi.fn(),
+  mediaLinks: { fixed: false },
 }));
+
+// A new page's private images are bound on its next save, not when it is
+// created. A test that needs their links sets `mediaLinks.fixed`, and every
+// read then links each image the same way, so two answers compare whole.
+vi.mock(
+  "../server/lib/private-media-agent-links.js",
+  async (importOriginal) => {
+    const original =
+      await importOriginal<
+        typeof import("../server/lib/private-media-agent-links.js")
+      >();
+    return {
+      ...original,
+      boundPrivateMediaAgentLinks: async (
+        input: Parameters<typeof original.boundPrivateMediaAgentLinks>[0],
+      ) => {
+        if (!mediaLinks.fixed)
+          return original.boundPrivateMediaAgentLinks(input);
+        const ids = [...input.mediaIds];
+        return ids.length === 0
+          ? undefined
+          : {
+              expiresAt: "2026-12-15T00:00:00.000Z",
+              links: ids.map((id) => ({
+                src: `/api/private-media/${id}`,
+                url: `https://content.example.test/api/private-media/${id}?agent_access=fixed`,
+              })),
+            };
+      },
+    };
+  },
+);
 
 vi.mock(
   "../../../packages/core/src/server/embed-session.js",
@@ -257,8 +290,18 @@ describe("create-document's view", () => {
     expect(result.structuredContent).not.toHaveProperty("privateMediaLinks");
   });
 
-  it("cuts a long page for the view and leaves the model's copy alone", async () => {
-    const content = "A line of a very long page.\n\n".repeat(8_000).trimEnd();
+  it("cuts a long page the same way for the view and for get-page-view, and leaves the model's copy alone", async () => {
+    mediaLinks.fixed = true;
+    onTestFinished(() => {
+      mediaLinks.fixed = false;
+    });
+    const first = "11111111-1111-4111-8111-111111111111";
+    const last = "22222222-2222-4222-8222-222222222222";
+    const content = [
+      `![](/api/private-media/${first})`,
+      "A line of a very long page.\n\n".repeat(8_000).trimEnd(),
+      `![](/api/private-media/${last})`,
+    ].join("\n\n");
     const client = await connect();
     const result = await createPage(client, {
       id: "page-view-3",
@@ -270,22 +313,20 @@ describe("create-document's view", () => {
     };
     const page = parsePageView(answer.data);
 
-    expect(answer.truncated).toBe(true);
+    // Content cut it, so core sent it as it was.
+    expect(answer).not.toHaveProperty("truncated");
+    expect(JSON.stringify(answer.data).length).toBeLessThanOrEqual(100_000);
     expect(page?.title).toBe("Plan");
     expect(page?.content.length).toBeGreaterThan(80_000);
     expect(content.startsWith(page?.content ?? "cut")).toBe(true);
+    expect(page?.contentPage).toEqual({ nextOffset: page?.content.length });
+    expect(page?.privateMediaLinks?.links.map((link) => link.src)).toEqual([
+      `/api/private-media/${first}`,
+    ]);
     expect(result.structuredContent?.content).toBe(content);
 
-    // Read again, the page is cut to the same size and says where it stops.
-    const read = await readAgain(client, "page-view-3");
-    const again = parsePageView(read);
-    expect(JSON.stringify(read).length).toBeLessThanOrEqual(100_000);
-    expect(again?.title).toBe("Plan");
-    expect(again?.contentPage?.nextOffset).toBe(again?.content.length);
-    expect(page?.content.startsWith(again?.content ?? "cut")).toBe(true);
-    expect(again?.content.length).toBeGreaterThan(
-      (page?.content.length ?? 0) - 64,
-    );
+    // Read again, it is the same page, cut at the same place.
+    expect(await readAgain(client, "page-view-3")).toEqual(answer.data);
   });
 
   it("reads again with get-page-view, which answers what the view first drew", async () => {
