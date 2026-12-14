@@ -15,6 +15,11 @@
       "path": "38bf07b48706076ac2138b0cb508312acc2feb15/ab133964e44085d22eb065dc75f2d8e9509412fc083f45520d3e98f1f42640e6.t3mod.json",
       "size": 642,
       "sha": "fc8dea2402000eb083fb2e54c21b1251b21e1624"
+    },
+    {
+      "path": "38bf07b48706076ac2138b0cb508312acc2feb15/guest-preview-picker-v1/3adcd452d74a45e6d3a9bb069ca6b8f90212ecf4aa179420bcd1d485d41e38f6.t3mod.json",
+      "size": 62287,
+      "sha": "e234c5dc3766b3f2aab41ee75812ce6e71c8c420"
     }
   ]
 }
