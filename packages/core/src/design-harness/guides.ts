@@ -24,7 +24,7 @@ export const designGuides = {
   interaction:
     "Trace the primary task from entry to a visible outcome. Bind controls to real navigation or state. Inline previews block form submission. For simulated forms, use a local button handler with validation and support Enter in single-line fields. Include a way back. Test pointer and keyboard activation, focus after transitions, validation and recovery. Use reduced motion for nonessential animation.",
   imagery:
-    "Inspect supplied assets and reuse their identities. Choose crops that keep the subject recognizable at each size. Source new artwork through connected Assets tools when available. Keep UI text and annotations editable and out of image pixels. Never invent a successful asset request.",
+    "Inspect supplied assets and reuse their identities. Choose crops that keep the subject recognizable at each size. Source new artwork through connected image tools when available. Keep UI text and annotations editable and out of image pixels. Never invent a successful asset request.",
   expressive:
     "Let one subject-specific device organize the work. A queue might show depth through overlap or a schedule through shared position. Let the device explain a second state. Use CSS, SVG or existing native effects only where they clarify the idea. Remove decoration that competes with the task. Check the structure without color or animation.",
   reference:
