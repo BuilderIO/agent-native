@@ -4,6 +4,7 @@ import { createTestPglite } from "../a2a/test-pglite.js";
 import { sql } from "../db/sql.js";
 import { __resetStoreLedgerSnapshotForTests } from "../db/store-registry.js";
 import { appSecretsStore } from "../secrets/storage.js";
+import { identityRekeysStore } from "./rekey-ledger.js";
 import * as mod from "./subjects.js";
 
 type Pglite = Awaited<ReturnType<typeof createTestPglite>>;
@@ -60,6 +61,13 @@ async function retire(email: string, heldByNewAccount: boolean) {
     );
 }
 
+async function pendingRekey(oldEmail: string, newEmail: string) {
+  await pglite.query(
+    "INSERT INTO identity_rekeys (id, old_email, new_email, status, created_at, updated_at) VALUES (?, ?, ?, 'pending', 1, 1)",
+    [`rekey-${oldEmail}`, oldEmail, newEmail],
+  );
+}
+
 async function ensureAppSecrets(): Promise<void> {
   await appSecretsStore.ready();
 }
@@ -100,6 +108,7 @@ beforeEach(async () => {
   db.exec = exec;
   appSecretsStore.reset();
   mod.identitySubjectsStore.reset();
+  identityRekeysStore.reset();
   __resetStoreLedgerSnapshotForTests();
 });
 
@@ -115,25 +124,46 @@ describe("normalizeSubjectEmail", () => {
   });
 });
 
-describe("userScopeId", () => {
-  it("is the raw email until the user has a subject, then the subject_id", async () => {
-    await mod.ensureIdentitySubjectsTable();
-    const scopeOf = async (email: string) =>
-      (await exec.execute(sql`SELECT ${mod.userScopeId(email)} AS id`)).rows[0]
-        ?.id;
+describe("userScopeMatch", () => {
+  const matched = async (email: string) =>
+    (
+      await exec.execute(
+        sql`SELECT id FROM app_secrets WHERE scope = 'user' AND ${mod.userScopeMatch(email)} ORDER BY id`,
+      )
+    ).rows.map((row) => row.id);
 
-    expect(await scopeOf("Alice@Example.test")).toBe("Alice@Example.test");
+  beforeEach(async () => {
     await ensureAppSecrets();
-    const subjectId = await mod.resolveSubjectId("alice@example.test");
-    expect(await scopeOf(" Alice@Example.test ")).toBe(subjectId);
+    await mod.ensureIdentitySubjectsTable();
   });
 
-  it("has no email fallback for a retired address", async () => {
+  it("matches email-keyed rows in the given casing or lowercase until the user has a subject, then only the subject's", async () => {
+    const lower = await insertSecret("alice@example.test", "A", 1);
+    const given = await insertSecret("Alice@Example.test", "B", 1);
+    await insertSecret("ALICE@EXAMPLE.TEST", "C", 1);
+
+    expect(await matched("Alice@Example.test")).toEqual([lower, given]);
+    const subjectId = await mod.resolveSubjectId("alice@example.test");
+    const own = await insertSecret(subjectId, "D", 2);
+    const stray = await insertSecret("alice@example.test", "E", 3);
+    const result = await matched(" Alice@Example.test ");
+    expect(result).toContain(own);
+    expect(result).not.toContain(stray);
+  });
+
+  it("matches nothing for a retired address", async () => {
     await retire("old@example.test", true);
-    const { rows } = await exec.execute(
-      sql`SELECT ${mod.userScopeId("Old@example.test")} AS id`,
-    );
-    expect(rows[0]?.id).toBeNull();
+    await insertSecret("old@example.test", "A", 1);
+    expect(await matched("Old@example.test")).toEqual([]);
+  });
+
+  it("matches nothing for the old address of a pending rekey, even with a subject", async () => {
+    const subjectId = await mod.resolveSubjectId("old@example.test");
+    await insertSecret(subjectId, "A", 1);
+    await pendingRekey("old@example.test", "new@example.test");
+
+    expect(await matched("old@example.test")).toEqual([]);
+    expect(await mod.findSubjectId("old@example.test")).toBeNull();
   });
 });
 
@@ -243,6 +273,15 @@ describe("resolveSubjectId", () => {
       { email: "old@example.test", subject_id: subjectId },
     ]);
     expect(await scopeIdOf(id)).toBe("old@example.test");
+  });
+
+  it("refuses both addresses of a pending rekey", async () => {
+    await pendingRekey("old@example.test", "new@example.test");
+    for (const email of ["old@example.test", "New@example.test"])
+      await expect(mod.resolveSubjectId(email)).rejects.toThrow(
+        "An email change for this address is still being applied.",
+      );
+    expect(await subjects()).toEqual([]);
   });
 
   it("creates the subject inside a transaction handle it is given", async () => {

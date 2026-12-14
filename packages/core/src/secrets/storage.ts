@@ -35,7 +35,7 @@ import {
   findSubjectId,
   normalizeSubjectEmail,
   resolveSubjectId,
-  userScopeId,
+  userScopeMatch,
 } from "../identity/subjects.js";
 import { invalidateAgentEngineStatusCache } from "../server/agent-engine-status-cache.js";
 import { isLoopbackHost } from "../server/origin-allowlist.js";
@@ -113,7 +113,7 @@ export function ensureTable(): Promise<void> {
 
 function scopeIdMatch(scope: SecretScope, scopeId: string): SqlFragment {
   return scope === "user"
-    ? sql`scope_id = ${userScopeId(scopeId)}`
+    ? userScopeMatch(scopeId)
     : sql`scope_id = ${sql.value(scopeId)}`;
 }
 
@@ -512,7 +512,8 @@ async function executeAppSecretsRead(query: AppSecretsReadQuery) {
   } catch (error) {
     const subjectsMissing =
       isMissingRelationError(error, "identity_subjects") ||
-      isMissingRelationError(error, "identity_retired_emails");
+      isMissingRelationError(error, "identity_retired_emails") ||
+      isMissingRelationError(error, "identity_rekeys");
     if (!subjectsMissing && !isMissingAppSecretsTableError(error)) throw error;
     await ensureTable();
     if (subjectsMissing || query.sql.includes("identity_subjects"))

@@ -1203,6 +1203,7 @@ export const SCHEMA_SNAPSHOT: SchemaSnapshot = {
     ["extensions", "tool-data-tables", null],
     ["framework_cache", "baseline", null],
     ["identity_links", "baseline", null],
+    ["identity_rekeys", "baseline", null],
     ["identity_retired_emails", "baseline", null],
     ["identity_sso", "baseline", null],
     ["identity_sso", "identity-sso-flow-state-and-jti", "0ef131c592e35909"],

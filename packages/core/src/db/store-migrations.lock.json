@@ -633,6 +633,12 @@
       "checksum": null
     }
   ],
+  "identity_rekeys": [
+    {
+      "name": "baseline",
+      "checksum": null
+    }
+  ],
   "identity_retired_emails": [
     {
       "name": "baseline",

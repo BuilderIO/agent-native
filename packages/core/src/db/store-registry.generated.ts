@@ -207,6 +207,11 @@ export const FRAMEWORK_STORES: ReadonlyArray<
       ),
   ],
   [
+    "identity_rekeys",
+    () =>
+      import("../identity/rekey-ledger.js").then((m) => m.identityRekeysStore),
+  ],
+  [
     "identity_retired_emails",
     () =>
       import("../identity/retired-emails.js").then(

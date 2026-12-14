@@ -11,6 +11,10 @@ import {
   isEncryptedSecretValue,
 } from "../secrets/crypto.js";
 import {
+  IDENTITY_REKEYS_CREATE_SQL,
+  IDENTITY_REKEYS_OLD_NEW_INDEX_SQL,
+} from "./rekey-ledger.js";
+import {
   IDENTITY_RETIRED_EMAILS_CREATE_SQL,
   identityCredentialLockKey,
 } from "./retired-emails.js";
@@ -755,27 +759,8 @@ export async function listPendingIdentityRekeys(
 export async function ensureIdentityRekeyLedger(
   db: IdentityRekeyDb,
 ): Promise<void> {
-  await db.unsafe(`
-    CREATE TABLE IF NOT EXISTS identity_rekeys (
-      id TEXT PRIMARY KEY,
-      -- guard:allow-identity-column — immutable rekey source recorded for recovery
-      old_email TEXT NOT NULL,
-      -- guard:allow-identity-column — immutable rekey destination recorded for recovery
-      new_email TEXT NOT NULL,
-      status TEXT NOT NULL DEFAULT 'pending',
-      error TEXT,
-      -- guard:allow-identity-column — operator attribution, never used for access
-      actor_email TEXT,
-      counts_json TEXT,
-      created_at BIGINT NOT NULL,
-      updated_at BIGINT NOT NULL,
-      completed_at BIGINT
-    )
-  `);
-  await db.unsafe(
-    `CREATE UNIQUE INDEX IF NOT EXISTS identity_rekeys_old_new_idx
-     ON identity_rekeys (LOWER(old_email), LOWER(new_email))`,
-  );
+  await db.unsafe(IDENTITY_REKEYS_CREATE_SQL);
+  await db.unsafe(IDENTITY_REKEYS_OLD_NEW_INDEX_SQL);
 }
 
 export async function beginIdentityRekey(
@@ -1385,6 +1370,10 @@ export async function rekeyIdentity(
       throw new Error(
         "app_secrets schema is not recognized; refusing to rewrite credential scopes.",
       );
+    if (entry.mode === "subject" && !available.has("subject_id"))
+      throw new Error(
+        "identity_subjects is missing subject_id; refusing to rewrite credential subjects.",
+      );
     if (entry.mode === "typed-scope" && !available.has("scope_type"))
       throw new Error(
         `${entry.table} is missing scope_type; refusing to rewrite an ambiguous scope id.`,
@@ -1464,13 +1453,18 @@ export async function rekeyIdentity(
     counts[`${entry.table}.${entry.column}`] = count;
     if (entry.mode === "subject") {
       const destination = await db.unsafe(
-        `SELECT 1 FROM identity_subjects WHERE email = LOWER($1) LIMIT 1`,
+        `SELECT subject_id, EXISTS (SELECT 1 FROM app_secrets WHERE scope = 'user' AND scope_id = s.subject_id) AS holds_secrets FROM identity_subjects s WHERE email = LOWER($1) LIMIT 1`,
         [newEmail],
       );
-      if (destination.length)
+      const taken = destination.at(0);
+      if (taken?.holds_secrets === true)
         throw new Error(
           "Credential subject collision detected; no identity data was changed.",
         );
+      if (taken && !options.dryRun)
+        await db.unsafe(`DELETE FROM identity_subjects WHERE subject_id = $1`, [
+          taken.subject_id,
+        ]);
     }
     if (!count) continue;
 

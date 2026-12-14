@@ -8,6 +8,7 @@ import {
 import { ensureTableExists } from "../db/ddl-guard.js";
 import { sql, type SqlFragment } from "../db/sql.js";
 import { defineStore } from "../db/store-registry.js";
+import { identityRekeysStore } from "./rekey-ledger.js";
 import {
   ensureTable as ensureRetiredEmailsTable,
   identityCredentialLockKey,
@@ -22,7 +23,7 @@ export const IDENTITY_SUBJECTS_CREATE_SQL = `CREATE TABLE IF NOT EXISTS identity
 
 export const identitySubjectsStore = defineStore({
   id: "identity_subjects",
-  after: ["app_secrets", "identity_retired_emails"],
+  after: ["app_secrets", "identity_retired_emails", "identity_rekeys"],
   migrations: [
     {
       name: "baseline",
@@ -97,6 +98,7 @@ export async function ensureIdentitySubjectsTable(): Promise<void> {
   await Promise.all([
     identitySubjectsStore.ready(),
     ensureRetiredEmailsTable(),
+    identityRekeysStore.ready(),
   ]);
 }
 
@@ -105,14 +107,16 @@ export function normalizeSubjectEmail(email: string): string {
 }
 
 /**
- * The `scope_id` the user's rows are under: their `subject_id` once they have
- * one, else their email, which keys rows written before subjects existed. A
- * retired address has no email fallback, so whoever holds it next never reads
- * rows left under it. Reads never create a subject.
+ * Matches the `scope_id` of the user's rows: their `subject_id` once they have
+ * one, else their email in either the casing given or lowercase, which keys
+ * rows written before subjects existed. A retired address has no email
+ * fallback, and the old address of a pending rekey matches nothing, so
+ * whoever holds an address next never reads rows left under it. Reads never
+ * create a subject.
  */
-export function userScopeId(email: string): SqlFragment {
-  const normalized = normalizeSubjectEmail(email);
-  return sql`COALESCE((SELECT subject_id FROM identity_subjects WHERE email = ${sql.value(normalized)}), (SELECT CAST(${sql.value(email)} AS TEXT) WHERE NOT EXISTS (SELECT 1 FROM identity_retired_emails WHERE email = ${sql.value(normalized)})))`;
+export function userScopeMatch(email: string): SqlFragment {
+  const normalized = sql.value(normalizeSubjectEmail(email));
+  return sql`(NOT EXISTS (SELECT 1 FROM identity_rekeys WHERE status = 'pending' AND LOWER(old_email) = ${normalized}) AND (scope_id = (SELECT subject_id FROM identity_subjects WHERE email = ${normalized}) OR (NOT EXISTS (SELECT 1 FROM identity_subjects WHERE email = ${normalized}) AND NOT EXISTS (SELECT 1 FROM identity_retired_emails WHERE email = ${normalized}) AND scope_id IN (${sql.value(email)}, ${normalized}))))`;
 }
 
 /**
@@ -121,7 +125,8 @@ export function userScopeId(email: string): SqlFragment {
  * sees a subject whose user's older secrets are still keyed by email. Creation
  * takes the identity credential lock, as rekey and offboarding do, and refuses
  * an address a rekey retired until an account holds it again; a new holder
- * adopts nothing left under it. A caller's open transaction is used as is: a
+ * adopts nothing left under it. Either address of a pending rekey is refused
+ * until the rekey completes. A caller's open transaction is used as is: a
  * handle that cannot open a transaction is one. Callers must have ensured the
  * `app_secrets` table.
  */
@@ -129,6 +134,7 @@ export async function resolveSubjectId(email: string): Promise<string> {
   const normalized = normalizeSubjectEmail(email);
   if (!normalized) throw new Error("resolveSubjectId requires an email");
   await ensureIdentitySubjectsTable();
+  await assertNoPendingRekey(getDbExec(), normalized);
   const existing = await readSubjectId(getDbExec(), normalized);
   if (existing) return existing;
   const db =
@@ -143,6 +149,7 @@ async function createSubject(tx: DbExec, normalized: string): Promise<string> {
     sql: "SELECT pg_advisory_xact_lock(hashtextextended(?, 0::bigint))",
     args: [identityCredentialLockKey(normalized)],
   });
+  await assertNoPendingRekey(tx, normalized);
   const raced = await readSubjectId(tx, normalized);
   if (raced) return raced;
   const retired = (await readEmailRetiredAt(tx, normalized)) !== null;
@@ -173,7 +180,10 @@ async function createSubject(tx: DbExec, normalized: string): Promise<string> {
   return subjectId;
 }
 
-/** The user's `subject_id`, or null when they have none yet. */
+/**
+ * The user's `subject_id`, or null when they have none yet or the address is
+ * the old one of a pending rekey.
+ */
 export function findSubjectId(email: string): Promise<string | null> {
   return readSubjectId(getDbExec(), normalizeSubjectEmail(email));
 }
@@ -183,12 +193,26 @@ async function readSubjectId(
   email: string,
 ): Promise<string | null> {
   const { rows } = await exec.execute({
-    sql: `SELECT subject_id FROM identity_subjects WHERE email = ?`,
-    args: [email],
+    sql: `SELECT subject_id FROM identity_subjects WHERE email = ? AND NOT EXISTS (SELECT 1 FROM identity_rekeys WHERE status = 'pending' AND LOWER(old_email) = ?)`,
+    args: [email, email],
   });
   if (!rows.length) return null;
   const subjectId = rows[0].subject_id;
   if (typeof subjectId !== "string" || !subjectId)
     throw new Error("identity_subjects.subject_id is unreadable.");
   return subjectId;
+}
+
+async function assertNoPendingRekey(
+  exec: DbExec,
+  email: string,
+): Promise<void> {
+  const { rows } = await exec.execute({
+    sql: `SELECT 1 FROM identity_rekeys WHERE status = 'pending' AND (LOWER(old_email) = ? OR LOWER(new_email) = ?) LIMIT 1`,
+    args: [email, email],
+  });
+  if (rows.length)
+    throw new Error(
+      "An email change for this address is still being applied. Try again shortly.",
+    );
 }
