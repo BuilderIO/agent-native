@@ -3805,6 +3805,9 @@ describe("chat thread store", () => {
 
   it("accepts an idempotent queued submission replay for the same run", async () => {
     const actor = { email: "user@example.com", anonymous: false };
+    const tx = {
+      execute: executeMock,
+    } as unknown as Parameters<typeof markQueuedSubmissionSubmitted>[0];
     const submissionPayload = {
       threadId: "thread-1",
       id: "queued-rich-payload-replay",
@@ -3823,7 +3826,7 @@ describe("chat thread store", () => {
     );
 
     const persist = () =>
-      markQueuedSubmissionSubmitted({ execute: executeMock } as any, {
+      markQueuedSubmissionSubmitted(tx, {
         threadId: submissionPayload.threadId,
         messageId: submissionPayload.id,
         runId: "run-queued-promotion",
@@ -3839,7 +3842,7 @@ describe("chat thread store", () => {
     await persist();
     await expect(persist()).resolves.toBeUndefined();
     await expect(
-      markQueuedSubmissionSubmitted({ execute: executeMock } as any, {
+      markQueuedSubmissionSubmitted(tx, {
         threadId: submissionPayload.threadId,
         messageId: submissionPayload.id,
         runId: "run-queued-promotion",
@@ -3848,7 +3851,7 @@ describe("chat thread store", () => {
       }),
     ).rejects.toMatchObject({ code: "queued_message_id_conflict" });
     await expect(
-      markQueuedSubmissionSubmitted({ execute: executeMock } as any, {
+      markQueuedSubmissionSubmitted(tx, {
         threadId: submissionPayload.threadId,
         messageId: submissionPayload.id,
         runId: "different-run",
