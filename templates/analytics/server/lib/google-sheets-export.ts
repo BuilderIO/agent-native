@@ -186,15 +186,15 @@ export async function exportDashboardPanelToGoogleSheet(
     let countedEveryBatch = true;
     for (const batch of writeBatches(values)) {
       const range = `${quoteSheetTitle(actualSheetTitle)}!A${startRow}`;
-      const updateResult = await executeProviderApiRequest({
-        provider: "google_sheets",
-        method: "PUT",
-        path: `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/${encodeURIComponent(range)}`,
-        query: { valueInputOption: "RAW" },
-        body: { range, majorDimension: "ROWS", values: batch },
-      });
       let updateResponse: ProviderResponse;
       try {
+        const updateResult = await executeProviderApiRequest({
+          provider: "google_sheets",
+          method: "PUT",
+          path: `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/${encodeURIComponent(range)}`,
+          query: { valueInputOption: "RAW" },
+          body: { range, majorDimension: "ROWS", values: batch },
+        });
         updateResponse = providerResponse(
           updateResult,
           `Google Sheet values update at row ${startRow}`,

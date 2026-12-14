@@ -229,6 +229,37 @@ describe("google-sheets-export", () => {
     });
   });
 
+  it("names the incomplete sheet when a write fails on the network", async () => {
+    mocks.executeProviderApiRequest.mockReset();
+    mocks.executeProviderApiRequest
+      .mockResolvedValueOnce({
+        response: {
+          ok: true,
+          status: 200,
+          json: {
+            spreadsheetId: "big-sheet",
+            sheets: [{ properties: { title: "Sheet1" } }],
+          },
+        },
+      })
+      .mockRejectedValueOnce(new Error("socket hang up"));
+
+    await expect(
+      exportDashboardPanelToGoogleSheet({
+        dashboardId: "dashboard-1",
+        dashboardTitle: "Revenue",
+        panelId: "bar-1",
+        panelTitle: "Notes",
+        source: "bigquery",
+        chartType: "bar",
+        rows: [{ note: "one" }],
+        schema: [{ name: "note", type: "string" }],
+      }),
+    ).rejects.toThrow(
+      /socket hang up.*incomplete sheet stays at https:\/\/docs\.google\.com\/spreadsheets\/d\/big-sheet\/edit/,
+    );
+  });
+
   it("fails loudly when a later batch is rejected", async () => {
     mocks.executeProviderApiRequest.mockReset();
     mocks.executeProviderApiRequest
