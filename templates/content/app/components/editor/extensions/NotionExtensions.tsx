@@ -1306,6 +1306,7 @@ function BlockAtomView({ node, extension }: NodeViewProps) {
   const attrs = parseAttrsJson(node.attrs.attrsJson as string);
   const options = extension.options as NotionBlockAtomOptions;
   const t = useT();
+  const chatMedia = useChatMedia();
   const notionPageId = tagName === "page" ? pageLinkBlockId(attrs) : null;
   const pageLinkQuery = usePageLinkTarget(
     notionPageId && options.onOpenPageLink && !options.resolvePageLink
@@ -1342,6 +1343,58 @@ function BlockAtomView({ node, extension }: NodeViewProps) {
   }
 
   if (tagName === "page") {
+    const face = (
+      <>
+        <span className="content-page-reference__icon" aria-hidden="true">
+          <ContentIcon
+            value={pageLink?.icon}
+            size={20}
+            fallback={<IconFileText size={20} stroke={1.8} />}
+          />
+        </span>
+        <span className="content-page-reference__label">{primary}</span>
+        {!pageLink && externalUrl ? (
+          <IconExternalLink
+            className="content-page-reference__external"
+            size={16}
+            stroke={1.8}
+          />
+        ) : null}
+      </>
+    );
+
+    // A page shown in a chat opens nothing itself. A web reference is an
+    // ordinary link, which the chat app opens on a real click; any other
+    // reference is its name alone.
+    if (chatMedia) {
+      return (
+        <NodeViewWrapper
+          className={`content-page-reference ${
+            externalUrl ? "content-page-reference--clickable" : ""
+          }`}
+        >
+          {externalUrl ? (
+            <a
+              className="content-page-reference__button"
+              contentEditable={false}
+              href={externalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {face}
+            </a>
+          ) : (
+            <span
+              className="content-page-reference__button"
+              contentEditable={false}
+            >
+              {face}
+            </span>
+          )}
+        </NodeViewWrapper>
+      );
+    }
+
     const openPage = () => {
       if (pageLink && options.onOpenPageLink) {
         options.onOpenPageLink(pageLink.documentId);
@@ -1384,21 +1437,7 @@ function BlockAtomView({ node, extension }: NodeViewProps) {
             openPage();
           }}
         >
-          <span className="content-page-reference__icon" aria-hidden="true">
-            <ContentIcon
-              value={pageLink?.icon}
-              size={20}
-              fallback={<IconFileText size={20} stroke={1.8} />}
-            />
-          </span>
-          <span className="content-page-reference__label">{primary}</span>
-          {!pageLink && externalUrl ? (
-            <IconExternalLink
-              className="content-page-reference__external"
-              size={16}
-              stroke={1.8}
-            />
-          ) : null}
+          {face}
         </button>
       </NodeViewWrapper>
     );

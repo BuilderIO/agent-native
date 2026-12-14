@@ -314,7 +314,7 @@ describe("the page view", () => {
     }
   });
 
-  it("opens a page block's web link in a new tab, never as a download", async () => {
+  it("shows a page block's web link as an ordinary link and opens nothing itself", async () => {
     const open = vi.fn();
     vi.stubGlobal("open", open);
     await draw(
@@ -325,24 +325,35 @@ describe("the page view", () => {
         ].join("\n\n"),
       }),
     );
-    const buttons = [
-      ...container.querySelectorAll<HTMLButtonElement>(
+    const references = [
+      ...container.querySelectorAll<HTMLElement>(
         ".content-page-reference__button",
       ),
     ];
-    expect(buttons).toHaveLength(2);
-    const notes = defined(buttons[0]);
-    const trap = defined(buttons[1]);
+    expect(references).toHaveLength(2);
+    const notes = defined(references[0]);
+    const trap = defined(references[1]);
 
-    await act(async () => notes.click());
-    expect(open).toHaveBeenCalledExactlyOnceWith(
-      "https://elsewhere.test/notes",
-      "_blank",
-      "noopener,noreferrer",
-    );
-    expect(trap.disabled).toBe(true);
-    await act(async () => trap.click());
-    expect(open).toHaveBeenCalledOnce();
+    expect(notes).toBeInstanceOf(HTMLAnchorElement);
+    expect(notes.getAttribute("href")).toBe("https://elsewhere.test/notes");
+    expect(notes.getAttribute("target")).toBe("_blank");
+    expect(notes.getAttribute("rel")).toBe("noopener noreferrer");
+    expect(notes.hasAttribute("download")).toBe(false);
+    expect(trap.tagName).toBe("SPAN");
+    expect(trap.textContent).toBe("Trap");
+    expect(trap.querySelector("a, button")).toBeNull();
+
+    // The view takes the click for the chat app, so the frame never follows
+    // the link, and Content opens nothing of its own.
+    for (const reference of [notes, trap]) {
+      const click = new MouseEvent("click", {
+        bubbles: true,
+        cancelable: true,
+      });
+      await act(async () => reference.dispatchEvent(click));
+      expect(click.defaultPrevented).toBe(reference === notes);
+    }
+    expect(open).not.toHaveBeenCalled();
     expect(document.querySelector("a[download]")).toBeNull();
   });
 

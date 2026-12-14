@@ -40,3 +40,29 @@ it("draws a stored create-document answer in Claude with no call and one button"
   await vi.waitFor(() => expect(view.opened).toEqual([PAGE_LINK]));
   await view.close();
 });
+
+it("opens a page block's web link through Claude, only on the user's own click", async () => {
+  const notes = "https://elsewhere.test/notes";
+  const view = await openPageViewInClaude({
+    content: [{ type: "text", text: "Plan (page-1) is ready." }],
+    _meta: {
+      [MCP_RESULT_VIEW_META_KEY]: {
+        data: { ...PAGE, content: `<page url="${notes}">Notes</page>` },
+      },
+    },
+  });
+
+  const link = view.mount.querySelector<HTMLAnchorElement>(
+    "a.content-page-reference__button",
+  );
+  if (!link) throw new Error("The page block is not a link");
+  expect(link.href).toBe(notes);
+  await act(async () => link.click());
+  expect(view.opened).toEqual([]);
+
+  await act(async () => {
+    clickAsUser(link);
+  });
+  await vi.waitFor(() => expect(view.opened).toEqual([notes]));
+  await view.close();
+});
