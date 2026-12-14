@@ -206,7 +206,13 @@ export function DashboardPanelChart({
 
   switch (chartType) {
     case "metric":
-      return withConfigWarning(<MetricRenderer rows={rows} panel={panel} />);
+      return withConfigWarning(
+        <MetricRenderer
+          rows={rows}
+          panel={panel}
+          onDatumClick={onDatumClick}
+        />,
+      );
     case "table":
       return withConfigWarning(<TableRenderer rows={rows} panel={panel} />);
     case "pie":

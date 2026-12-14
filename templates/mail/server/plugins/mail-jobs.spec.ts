@@ -251,6 +251,9 @@ describe("Mail background job scheduling", () => {
 
     expect(error).toBeInstanceOf(Error);
     expect((error as Error).name).toBe("AggregateError");
+    expect((error as Error).message).toBe(
+      "One or more Mail background jobs failed: processJobs, AI-filter undo cleanup, AI-filter backfill cleanup.",
+    );
     expect((error as Error & { errors: unknown[] }).errors).toHaveLength(3);
     expect(
       mocks.purgeExpiredMailAiFilterRuleUndoSnapshots,

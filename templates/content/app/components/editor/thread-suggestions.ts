@@ -136,6 +136,21 @@ export function reviewUnits(
   });
 }
 
+export function withReviewUnits<Presentation extends { id: string }>(
+  presentations: Presentation[],
+  suggestions: readonly ResourceSuggestion[],
+): Array<Presentation & { unit?: string }> {
+  const unitOf = new Map(
+    reviewUnits(suggestions).flatMap(({ leader, members }) =>
+      members.map((member) => [member.id, leader.id] as const),
+    ),
+  );
+  return presentations.map((presentation) => {
+    const unit = unitOf.get(presentation.id);
+    return unit ? { ...presentation, unit } : presentation;
+  });
+}
+
 /** Whether these pieces are one decision to the reviewer, however many they are. */
 export function reviewedAsOne(pieces: readonly ResourceSuggestion[]) {
   return reviewUnits(pieces).length === 1;

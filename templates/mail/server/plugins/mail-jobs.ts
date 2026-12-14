@@ -513,12 +513,14 @@ async function processMailBackgroundJobs(
   context: RecurringSweepContext = { deadlineAt: Date.now() + TICK_ABORT_MS },
 ): Promise<void> {
   const failures: unknown[] = [];
+  const failedSteps: string[] = [];
   const runStep = async (name: string, run: () => Promise<unknown>) => {
     if (isDeadlineReached(context)) {
       const error = incompleteSweepError(
         `${name} did not start before the deadline.`,
       );
       failures.push(error);
+      failedSteps.push(name);
       console.error(`[mail-jobs] ${name} skipped:`, error);
       return;
     }
@@ -526,6 +528,7 @@ async function processMailBackgroundJobs(
       await run();
     } catch (error) {
       failures.push(error);
+      failedSteps.push(name);
       console.error(`[mail-jobs] ${name} failed:`, error);
     }
   };
@@ -545,7 +548,7 @@ async function processMailBackgroundJobs(
   if (failures.length > 0) {
     throw makeAggregateError(
       failures,
-      "One or more Mail background jobs failed.",
+      `One or more Mail background jobs failed: ${failedSteps.join(", ")}.`,
     );
   }
 }

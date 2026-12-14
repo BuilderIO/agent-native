@@ -802,7 +802,7 @@ async function widenColumnToText(tx: Db, column: GitHubColumn, now: string) {
       .update(schema.documentPropertyValues)
       .set({
         valueJson: serializePropertyValue(textFromStoredValue(column, parsed)),
-        updatedAt: now,
+        updatedAt: value.updatedAt > now ? value.updatedAt : now,
       })
       .where(eq(schema.documentPropertyValues.id, value.id));
   }
@@ -851,6 +851,7 @@ interface RowState {
   storedHash?: string;
   conflict?: { blobSha: string; at: string };
   takeFile?: true;
+  takeFileAt?: string;
   basePath?: string;
   links?: Record<string, string>;
 }
@@ -900,7 +901,14 @@ function rowState(row: Pick<SourceRow, "sourceValuesJson">): RowState | null {
       ? { storedHash: value.storedHash }
       : {}),
     ...conflictState(value.conflict),
-    ...(value.takeFile === true ? { takeFile: true as const } : {}),
+    ...(value.takeFile === true
+      ? {
+          takeFile: true as const,
+          ...(typeof value.takeFileAt === "string"
+            ? { takeFileAt: value.takeFileAt }
+            : {}),
+        }
+      : {}),
     ...(typeof value.basePath === "string" ? { basePath: value.basePath } : {}),
     ...linksState(value.links),
   };
@@ -2195,16 +2203,19 @@ async function saveFileRecord(
 async function holdRow(tx: Db, run: SyncRun, linked: LinkedFile) {
   const previous = rowState(linked.row);
   assert(previous, "Only a synced page can hold edits its file doesn't have.");
+  const state: RowState = {
+    ...previous,
+    path: linked.state.path,
+    basePath: previous.basePath ?? previous.path,
+    conflict: { blobSha: linked.state.blobSha, at: run.now },
+  };
+  delete state.takeFile;
+  delete state.takeFileAt;
   await upsertSourceRow(tx, run, {
     rowId: linked.row.id,
     itemId: linked.row.databaseItemId,
     documentId: linked.row.documentId,
-    state: {
-      ...previous,
-      path: linked.state.path,
-      basePath: previous.basePath ?? previous.path,
-      conflict: { blobSha: linked.state.blobSha, at: run.now },
-    },
+    state,
     values: rowValues(linked.row),
   });
 }
@@ -2243,6 +2254,22 @@ async function recordUnmoved(tx: Db, row: SourceRow) {
     throw new RowMovedError(record as SourceRow);
   }
   return Boolean(record);
+}
+
+async function takeFileWithdrawn(tx: Db, row: SourceRow) {
+  const since = rowState(row)?.takeFileAt;
+  if (!since) return false;
+  // guard:allow-unscoped — the page whose record this sync holds under the collection's lock.
+  const pages = await tx
+    .select({ updatedAt: schema.documents.updatedAt })
+    .from(schema.documents)
+    .where(eq(schema.documents.id, row.documentId));
+  // guard:allow-unscoped — the page whose record this sync holds under the collection's lock.
+  const values = await tx
+    .select({ updatedAt: schema.documentPropertyValues.updatedAt })
+    .from(schema.documentPropertyValues)
+    .where(eq(schema.documentPropertyValues.documentId, row.documentId));
+  return [...pages, ...values].some((edit) => edit.updatedAt > since);
 }
 
 async function readLinkedDocument(
@@ -2285,6 +2312,7 @@ async function saveFileThroughLiveCopy(
       const tx = drizzleOverExec(exec);
       await lockLinkedCollection(tx, run);
       if (!(await recordUnmoved(tx, row))) throw new PageReleasedError();
+      if (await takeFileWithdrawn(tx, row)) throw new HeldConflictError();
       const document = await readLinkedDocument(tx, row);
       assert(document, "A live-copy commit holds its page's lock.");
       const planned = pageMeta(run, linked, document, base);
@@ -2375,6 +2403,9 @@ async function saveFileInTransaction(
           .where(eq(schema.documents.id, linkedRow.documentId))
           .for("update");
         if (document) {
+          if (await takeFileWithdrawn(tx, linkedRow)) {
+            throw new HeldConflictError();
+          }
           if (
             (await keysFromFile(tx, run, document.id, linked)) === "conflict"
           ) {
@@ -2412,7 +2443,10 @@ async function saveFileInTransaction(
                   ...(legacy
                     ? { content, bodyRevision: legacy.bodyRevision(content) }
                     : {}),
-                  updatedAt: run.now,
+                  updatedAt: nextDocumentUpdatedAt(
+                    document.updatedAt,
+                    Date.parse(run.now),
+                  ),
                 })
                 .where(eq(schema.documents.id, document.id))
                 .returning({ bodyRevision: schema.documents.bodyRevision }),
@@ -2446,7 +2480,10 @@ async function saveFileInTransaction(
               .set({
                 sourcePath: file.repoPath,
                 sourceUpdatedAt: run.now,
-                updatedAt: run.now,
+                updatedAt: nextDocumentUpdatedAt(
+                  document.updatedAt,
+                  Date.parse(run.now),
+                ),
               })
               .where(eq(schema.documents.id, document.id));
           }
@@ -4047,7 +4084,12 @@ export async function takeGitHubFileVersion(documentId: string) {
     if (!state.conflict && !state.takeFile) {
       return { status: "no-conflict" as const };
     }
-    const next: RowState = { ...state, takeFile: true };
+    const now = new Date().toISOString();
+    const next: RowState = {
+      ...state,
+      takeFile: true,
+      takeFileAt: state.takeFileAt ?? now,
+    };
     delete next.conflict;
     await tx
       .update(schema.contentDatabaseSourceRows)
@@ -4056,7 +4098,7 @@ export async function takeGitHubFileVersion(documentId: string) {
           ...rowValues(locked.row),
           [ROW_STATE_KEY]: next,
         }),
-        updatedAt: new Date().toISOString(),
+        updatedAt: now,
       })
       .where(eq(schema.contentDatabaseSourceRows.id, locked.row.id));
     return {
@@ -4100,7 +4142,7 @@ async function fileTakePending(sourceId: string) {
 }
 
 export async function readGitHubRowStatus(documentId: string) {
-  // guard:allow-unscoped — the caller checked editor access to this page first.
+  // guard:allow-unscoped — the caller checked access to this page first.
   const rows = await getDb()
     .select({
       sourceValuesJson: schema.contentDatabaseSourceRows.sourceValuesJson,

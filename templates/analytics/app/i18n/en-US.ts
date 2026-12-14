@@ -963,6 +963,10 @@ export default {
     collapseDescription: "Collapse description",
     expandDescription: "Expand description",
     drilldownChartPoints: "Chart points",
+    drilldownMetricAggregateOnly:
+      "This tile has no record query, so this shows the tile's own query result.",
+    chartCsvIncomplete:
+      "Incomplete export: the query returned only part of its rows.",
     drilldownPreviousPage: "Previous page of chart points",
     drilldownNextPage: "Next page of chart points",
     drilldownPageRange: "Showing {{start}}–{{end}} of {{total}}",
@@ -2280,13 +2284,20 @@ export default {
     dbtDisabled: "Disabled",
     dbtAdminOnly: "Only organization admins can change this connection.",
     dbtReadFailed: "The dbt connection could not be loaded.",
+    dbtConnectionRestricted:
+      "Analytics has a dbt connection limited to other people, so you cannot see or change it here. An admin can change its access in the workspace's connection settings.",
     dbtSeveralConnections:
       "Several dbt connections are granted to Analytics, so this panel cannot edit one of them. Remove the extra connections in Settings → Integrations to keep one.",
     dbtSave: "Save connection",
     dbtChecking: "Checking",
     dbtSaveFailed: "The dbt connection could not be saved.",
-    dbtRestoreFailed:
-      "The token wasn’t saved, and the dbt connection is still paused. Save again to restore it.",
+    dbtDisconnect: "Disconnect",
+    dbtDisconnectTitle: "Disconnect dbt Cloud?",
+    dbtDisconnectDescription:
+      "Analytics stops using this dbt account, and the organization’s dbt token is removed unless another app’s dbt connection still uses it. To use a different dbt account, set it up again afterward.",
+    dbtDisconnectFailed: "dbt Cloud could not be disconnected.",
+    dbtTokenCleanupFailed:
+      "dbt Cloud is disconnected, but its saved token could not be removed. Disconnect again to remove it.",
   },
   dataNotes: {
     since: "Since {{date}}",
