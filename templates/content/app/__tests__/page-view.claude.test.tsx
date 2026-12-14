@@ -3,6 +3,7 @@
 import { act } from "react";
 import { expect, it, vi } from "vitest";
 
+import { clickAsUser } from "../../../../packages/core/src/client/mcp-result-view.harness.js";
 import { MCP_RESULT_VIEW_META_KEY } from "../../../../packages/core/src/shared/mcp-result-view.js";
 import {
   CONTENT_ORIGIN,
@@ -33,7 +34,9 @@ it("draws a stored create-document answer in Claude with no call and one button"
     "Open in Content",
   ]);
   expect(view.opened).toEqual([]);
-  await act(async () => buttons[0]?.click());
+  await act(async () => {
+    for (const button of buttons) clickAsUser(button);
+  });
   await vi.waitFor(() => expect(view.opened).toEqual([PAGE_LINK]));
   await act(async () => view.root.unmount());
 });

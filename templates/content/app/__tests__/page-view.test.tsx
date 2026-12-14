@@ -87,6 +87,7 @@ describe("the page view", () => {
     });
     vi.unstubAllGlobals();
     setAgentNativeApiDisabled(null);
+    window.name = "";
   });
 
   const settle = () =>

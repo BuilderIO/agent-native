@@ -37,6 +37,8 @@ it("serves the page view to a signed-out reader, and nothing private", async () 
 
   expect(await status("/api/documents", "application/json")).toBe(401);
   expect(await status("/viewer", "application/json")).toBe(401);
-  expect(await status("/view/page", "text/html")).toBe(200);
-  expect(await status("/view/page", "application/json")).toBe(200);
+  for (const path of ["/view/page", "/view/page/", "/view/page?id=page-1"]) {
+    expect(await status(path, "text/html")).toBe(200);
+    expect(await status(path, "application/json")).toBe(200);
+  }
 });

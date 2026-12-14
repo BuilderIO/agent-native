@@ -7,6 +7,7 @@ import { embedApp } from "@agent-native/core";
 import { registerLabs } from "@agent-native/core/labs/registry";
 import {
   loadActionsFromStaticRegistry,
+  loadAllLazyActions,
   runWithRequestContext,
 } from "@agent-native/core/server";
 import { setupCreativeContext } from "@agent-native/creative-context/server";
@@ -61,15 +62,18 @@ const VIEW_KEY = "agent-native/resultView";
 const BODY = "## Goals\n\nShip the first version.";
 let actions: MCPConfig["actions"];
 
-async function connect(inlineMcpApps = true): Promise<MCPClient> {
+async function connect(
+  inlineMcpApps = true,
+  served: MCPConfig["actions"] = actions,
+): Promise<MCPClient> {
   const server = await createMCPServerForRequest(
     {
       name: "Content",
       appId: "content",
       description: "Agent-Native Content",
       version: "1.0.0-test",
-      actions,
-      productionActions: actions,
+      actions: served,
+      productionActions: served,
       builtinCrossAppTools: false,
       externalAgents: { writes: "allowlisted" },
       directoryProfile: CHATGPT_DIRECTORY_PROFILE,
@@ -120,10 +124,10 @@ beforeAll(async () => {
   await runWithRequestContext({ userEmail: owner }, () =>
     provisionContentSpaces(getDb(), owner),
   );
-  actions = loadActionsFromStaticRegistry({
-    "create-document": await import("./create-document.js"),
-    "get-document": await import("./get-document.js"),
-  });
+  const { default: actionModules } =
+    await import("../.generated/actions-registry.js");
+  actions = loadActionsFromStaticRegistry(actionModules);
+  await loadAllLazyActions();
 }, 120_000);
 
 beforeEach(() => {
@@ -215,6 +219,23 @@ describe("create-document's view", () => {
       title: "Plan",
       content: BODY,
     });
+  });
+
+  it("builds Content's MCP server only while get-document never writes", async () => {
+    const { tools } = await (await connect()).listTools();
+    expect(tools.map((tool: { name: string }) => tool.name)).toEqual(
+      expect.arrayContaining(["create-document", "get-document"]),
+    );
+
+    const { "get-document": getDocument, ...others } = actions;
+    const refused = `create-document's result view reads with "get-document"`;
+    await expect(connect(true, others)).rejects.toThrow(refused);
+    await expect(
+      connect(true, {
+        ...others,
+        "get-document": { ...getDocument, readOnly: false },
+      }),
+    ).rejects.toThrow(refused);
   });
 
   it("gives a host without MCP Apps the text and link only", async () => {
