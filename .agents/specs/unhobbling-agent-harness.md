@@ -15,22 +15,22 @@ Paths are under `packages/core/src/` unless they start with `templates/` or
 
 We already avoid three of the nine anti-patterns: no think tools or forced
 reasoning tags, no per-step LLM reviewer, no forced delegation in the runtime
-prompt. The biggest gaps: the model can't see its limits or the clock, the
-default output cap is small now that thinking is always on, effort is left to
-the provider default, and unattended runs can't say "something is broken here".
+prompt. The biggest gaps: the model can't see its limits or the clock, effort
+is left to the provider default, and unattended runs can't say "something is
+broken here". Output caps are already fine: main chat, background, teams,
+webhooks and A2A default to 64K (`agent/engine/output-tokens.ts:11`).
 The prompt also carries dev-repo rules a production agent can't act on.
 
 | #   | Change                                              | Anti-pattern | Priority |
 | --- | --------------------------------------------------- | ------------ | -------- |
 | 1   | Show the model its time, step and token limits      | 7, 8         | P0       |
-| 2   | Raise the default output cap from 8,192             | 7            | P0       |
-| 3   | Add a `report-problem` tool for unattended runs     | extra        | P0       |
-| 4   | Set effort on purpose per surface                   | effort       | P1       |
-| 5   | Cut stale and dev-only text from the runtime prompt | 4            | P1       |
-| 6   | Collapse overlapping narrow tools                   | 5            | P1       |
-| 7   | Drop boosters from tool descriptions                | 9            | P2       |
-| 8   | One completion check, not repeated read-back rules  | 1, 2         | P2       |
-| 9   | Loosen the dev `delegating-work` skill              | 6            | P2       |
+| 2   | Add a `report-problem` tool for unattended runs     | extra        | P0       |
+| 3   | Set effort on purpose per surface                   | effort       | P1       |
+| 4   | Cut stale and dev-only text from the runtime prompt | 4            | P1       |
+| 5   | Collapse overlapping narrow tools                   | 5            | P1       |
+| 6   | Drop boosters from tool descriptions                | 9            | P2       |
+| 7   | One completion check, not repeated read-back rules  | 1, 2         | P2       |
+| 8   | Loosen the dev `delegating-work` skill              | 6            | P2       |
 | —   | Reasoning scaffolds: nothing to remove              | 3            | —        |
 
 ## How we measure
@@ -43,7 +43,7 @@ Build the eval set first:
   (`observability/actions/promote-trace-eval.ts`): short chat asks, long chat
   work, background agent-team runs, automations. Include runs that hit
   `run_timeout`, `loop_limit` or `max_tokens_continuation_limit`.
-- Plant 5-10 broken-environment cases for #3 (revoked credential, missing
+- Plant 5-10 broken-environment cases for #2 (revoked credential, missing
   resource, a tool that returns empty with no error).
 - Compare before and after on pass rate, cost per task, turns, wall time, and
   counts of truncations, auto-continues and limit stops.
@@ -55,9 +55,10 @@ benchmark; trust only our own before/after.
 
 **Finding.** The loop has many hard limits and the model sees none up front:
 400 iterations and a 20M input-token turn budget (`agent/loop-settings.ts:12-14,28`),
-a 40 s foreground chunk (`agent/run-manager.ts:224`), a 13-15 min background
-ceiling and a 90 min turn (`app-config/run-lifecycle-invariants.ts:3-26`). The
-only time signal is the date and a `<current-time>` stamp
+a 40 s foreground chunk (`agent/run-manager.ts:224`), a 10 min automation hard
+stop (`jobs/background-automation-runner.ts:166`) and a 90 min turn
+(`app-config/run-lifecycle-invariants.ts:3-26`). The only time signal is the
+date in the system prompt and a `<current-time>` stamp in the user message
 (`agent/runtime-context.ts:96-114`). After a cut-off the model is told "do not
 mention internal reconnects, time limits, or step limits, and continue as if
 this is the same uninterrupted run" (`agent/continuation-prompt.ts:1-2`), plus a
@@ -65,44 +66,24 @@ vague "internal step budget" note (`agent/production-agent.ts:5033-5066`). The
 article found a model that sees elapsed time against a deadline paces itself
 and parallelizes more; hidden limits make it misjudge.
 
-**Change.** Add a small `<run-budget>` block to the runtime context each turn:
+**Change.** Add a small `<run-budget>` block next to `<current-time>` in the
+user message, never in the system prompt, which stays day-level so it caches:
 elapsed time, the wall-clock limit for this run kind, steps used of max, context
-used of the window. Rewrite the continuation prompt to say plainly what happened
-("stopped at the 13 min background limit after 41 steps; N min left in this
-turn"); keep "don't tell the user about reconnects" as a separate rule. Every
-hard limit stays as a backstop.
+used of the window. After the continuation prompt's fixed opening sentence,
+append what happened ("stopped at the 10 min automation limit after 41 steps;
+N min left in this turn"). Keep that opening sentence unchanged:
+`isAgentInternalContinuationPrompt` matches on it to hide these messages from
+history and memory (`agent/continuation-prompt.ts:4-5`). Every hard limit stays
+as a backstop.
 
 - **Effect.** Fewer `run_timeout` truncations and auto-continues; less repeated
   work after a continue.
 - **Risk.** Some models rush or wrap up early when they see a limit (the article's
   countdown case). Show limits generous for the task and watch for early stops.
-  Put the block at the end of the context so the cached prompt doesn't change.
 - **Measure.** Long-chat and background sets: truncations, auto-continues, wall
   time, pass rate, and graded "early wrap-up" answers.
 
-## 2. Raise the default output cap (P0)
-
-**Finding.** Engines default to 8,192 output tokens
-(`agent/engine/output-tokens.ts:6-9`), with a 64K cap for main chat (`:11`).
-Thinking needs at least 8,000 tokens of headroom (`:41`) and is always on for
-current Claude models, so one long answer or large tool call hits the cap. Each
-hit costs a continuation, and three in a row end the turn
-(`production-agent.ts:2617`). Truncated tool arguments are already a known case
-(`production-agent.ts:7368`).
-
-**Change.** Default Anthropic main-chat and background runs to 64K (or the
-model's max if lower). Keep 8,192 for small internal calls like observational
-memory. Keep the 3-in-a-row stop.
-
-- **Effect.** Far fewer `max_tokens` continuations and truncated tool calls on
-  design, slides and long write-ups. The cap is a ceiling, so short asks cost the
-  same.
-- **Risk.** Higher worst-case cost and longer single calls inside the 40 s
-  foreground chunk; check a 64K call continues cleanly past the soft timeout.
-- **Measure.** `max_tokens` stops, truncated-argument retries, cost per task, p95
-  call latency.
-
-## 3. A tool to report task and environment problems (P0)
+## 2. A tool to report task and environment problems (P0)
 
 **Finding.** Unattended runs (automations, recurring jobs, background teams)
 have no way to say "this can't work". The nearest tool, `automation-no-op`
@@ -125,7 +106,7 @@ doing the task well.
 - **Measure.** Planted broken cases: share that report the real cause (target:
   most). Healthy set: false reports (target: near zero).
 
-## 4. Set effort on purpose (P1)
+## 3. Set effort on purpose (P1)
 
 **Finding.** Effort defaults to `auto`, which sends nothing and takes the
 provider default (`shared/reasoning-effort.ts:1-17`). Skills can set it
@@ -144,7 +125,7 @@ would become a new prompt rule, try a skill-level `effort` first.
 - **Measure.** Same set at `auto`, `medium`, `high`: pass rate vs cost per
   surface. Pick the cheapest level within one point of the best.
 
-## 5. Cut stale and dev-only text from the runtime prompt (P1)
+## 4. Cut stale and dev-only text from the runtime prompt (P1)
 
 **Finding.** The production prompt is ~20-22K characters before actions,
 built in `server/agent-chat/framework-prompts.ts` from
@@ -180,22 +161,23 @@ regenerating"); give kept style rules a reason. Target: 30% shorter.
 - **Measure.** Full set per batch: pass rate holds; input tokens per turn and
   cost per task drop.
 
-## 6. Collapse overlapping narrow tools (P1)
+## 5. Collapse overlapping narrow tools (P1)
 
 **Finding.** General tools exist: `db-query`/`db-exec`/`db-patch`
 (`script-entries.ts`), `run-code` (`server/agent-chat/run-code-tools.ts:40`),
 `provider-api-request` (`provider-api/actions/provider-api.ts:396`). Beside
-them sit narrow tools doing the same job: five dev `db-admin-*` tools
-(`db-admin/agent-tools.ts:27-153`); `github-repo-*` file tools; ten single-verb
+them sit narrow tools doing the same job: `github-repo-*` file tools; ten single-verb
 `context-*` tools and 24 `review` tools (`framework-tools.ts:272-281,342-365`);
 `tool-orchestration` and `get-code-execution` beside `run-code`
 (`run-code-tools.ts:41-44`). `chat-history`, `agent-teams` and `resources`
 already show the better shape: one tool with an action enum.
 
-**Change.** Fold `db-admin-*` into `db-*`; fold `context-*` and `review` into
+**Change.** Fold `context-*` and `review` into
 one tool each with an action field. Keep `github-repo-*` only if evals show they
 beat `provider-api-request`. Keep any narrow tool that enforces access,
-approvals or safety.
+approvals or safety. That is why the dev `db-admin-*` tools
+(`db-admin/agent-tools.ts:27-153`) stay separate: they reach the whole database,
+while `db-*` only sees the current user's or org's rows.
 
 - **Effect.** Smaller tool lists, fewer wrong-tool picks, less `tool-search`.
 - **Risk.** Access checks in a narrow tool get lost in a merge. Each fold keeps
@@ -203,7 +185,7 @@ approvals or safety.
 - **Measure.** Wrong-tool picks and `tool-search` calls per task; pass rate on
   tasks that used the removed tools.
 
-## 7. Drop boosters from tool descriptions (P2)
+## 6. Drop boosters from tool descriptions (P2)
 
 **Finding.** The core prompt is nearly booster-free; tool descriptions aren't:
 `db-query` "IMPORTANT: This tool CANNOT access external data sources…"
@@ -222,7 +204,7 @@ guard that flags new all-caps emphasis in action descriptions.
 - **Measure.** Cost per task; wrong-source answers on warehouse questions;
   sends without a draft (must stay zero).
 
-## 8. One completion check, not repeated read-back rules (P2)
+## 7. One completion check, not repeated read-back rules (P2)
 
 **Finding.** No per-step LLM reviewer; per-step checks are deterministic loop
 breakers (`production-agent.ts:5845-5855`), which is fine. A final-answer hook,
@@ -243,7 +225,7 @@ specific failure text and a retry limit: the article's one final check.
 - **Measure.** Reads right after writes (should drop); graded false-"done" claims
   on the write-heavy set (must not rise).
 
-## 9. Loosen the dev `delegating-work` skill (P2)
+## 8. Loosen the dev `delegating-work` skill (P2)
 
 **Finding.** The runtime prompt is already right: "Default to doing the work
 yourself…" (`server/agent-chat/context-tools.ts:169`). The dev skill says the
@@ -272,13 +254,16 @@ context you already hold). Drop the small-fix mandate.
 
 ## Rollout
 
+Every runtime change ships behind its own flag, off by default, so a bad
+number turns it off without a revert.
+
 1. Build the eval set and record a baseline. Nothing ships before this.
-2. Ship #2 and #3: small, isolated, easy to read in the numbers.
+2. Ship #2 behind a flag on automations: small and easy to read in the numbers.
 3. Ship #1 behind a flag on background runs, then chat.
-4. Run the effort sweep (#4) and set per-surface defaults.
-5. Prompt cuts (#5) in small batches, one eval run each; then #7 and #8.
-6. Tool folds (#6) one cluster at a time, keeping access checks.
-7. #9 is a skill edit; do it any time.
+4. Run the effort sweep (#3) and set per-surface defaults behind a flag.
+5. Prompt cuts (#4) in small flagged batches, one eval run each; then #6 and #7.
+6. Tool folds (#5) one cluster at a time behind a flag, keeping access checks.
+7. #8 is a dev skill edit, not runtime; do it any time.
 
 Re-run the full set after each step and on each new model: the right amount of
 structure moves with the model.
