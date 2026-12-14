@@ -46,6 +46,8 @@ import { collectPageDiagnostics } from "@agent-native/core/design-harness";
 const diagnostics = await page.evaluate(collectPageDiagnostics, ["hero"]);
 ```
 
+对比度基于页面实际绘制的颜色测量：半透明颜色、CSS `opacity` 以及任意 CSS 色彩空间都会沿祖先链合成。由于背景图片或渐变透出、或颜色无法解析而无法测量对比度的文本不会被视为通过，而是列在 `unmeasuredContrastText` 中，其 `reason` 为 `background-image` 或 `unresolved-color`。
+
 使用 esbuild 的 `keepNames` 保留函数名的打包工具（例如 `tsx`）会在序列化后的源码中插入 `__name()` 调用。在求值之前，请在页面中定义 `globalThis.__name ??= (fn) => fn`，例如使用 `page.addInitScript`。
 
 `verificationTarget(fileId, width, height, breakpoints, fixed)` 在截图限制范围内建议捕获的宽度和高度。当画布超出这些限制时，它会返回一条 `manualReview` 说明。

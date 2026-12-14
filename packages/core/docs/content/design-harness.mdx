@@ -46,6 +46,8 @@ import { collectPageDiagnostics } from "@agent-native/core/design-harness";
 const diagnostics = await page.evaluate(collectPageDiagnostics, ["hero"]);
 ```
 
+Contrast is measured on the colors the page actually paints: translucent colors, CSS `opacity` and any CSS color space are composited down the ancestor chain. Text whose contrast cannot be measured, because a background image or gradient shows through or a color cannot be resolved, is listed in `unmeasuredContrastText` with a `reason` of `background-image` or `unresolved-color` instead of passing.
+
 Bundlers that keep function names with esbuild's `keepNames` (`tsx`, for example) insert `__name()` calls into the serialized source. Define `globalThis.__name ??= (fn) => fn` in the page before evaluating, for example with `page.addInitScript`.
 
 `verificationTarget(fileId, width, height, breakpoints, fixed)` suggests capture widths and heights within the screenshot limits. It returns a `manualReview` note when the canvas falls outside those limits.

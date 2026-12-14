@@ -148,63 +148,6 @@ async function liveContent(
   ).content;
 }
 
-// Contrast math — exported at module scope purely so it is unit-testable
-// without a browser. `collectPageDiagnostics` in @agent-native/core/design-harness duplicates this exact
-// logic in its own closure: Playwright's `page.evaluate` serializes a
-// function via `Function#toString()` and runs it inside the page, where it
-// cannot reference anything from this module's outer scope, so the
-// evaluate-context copy cannot simply call these exports. Keep the two copies
-// in sync if the WCAG math changes.
-
-/** WCAG relative luminance for one sRGB channel triplet (0-255 each). */
-export function relativeLuminance(r: number, g: number, b: number): number {
-  const channel = (v: number) => {
-    const c = v / 255;
-    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
-  };
-  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
-}
-
-export function contrastRatio(fg: number[], bg: number[]): number {
-  const l1 = relativeLuminance(fg[0], fg[1], fg[2]) + 0.05;
-  const l2 = relativeLuminance(bg[0], bg[1], bg[2]) + 0.05;
-  return l1 > l2 ? l1 / l2 : l2 / l1;
-}
-
-export function parseRgbColor(color: string): number[] | null {
-  const m = color.match(
-    /rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+))?\)/,
-  );
-  if (!m) return null;
-  const alpha = m[4] !== undefined ? Number.parseFloat(m[4]) : 1;
-  if (alpha === 0) return null;
-  return [Number(m[1]), Number(m[2]), Number(m[3])];
-}
-
-/**
- * A background `parseRgbColor` cannot read and that is not transparent, such
- * as `oklch()` or `color(display-p3 ...)`. The contrast check makes no claim
- * about text on it: judging against the page behind would be a guess.
- * `collectPageDiagnostics` duplicates this.
- */
-export function isUnreadableOpaqueColor(color: string): boolean {
-  const value = color.trim().toLowerCase();
-  if (!value || value === "transparent") return false;
-  if (parseRgbColor(value)) return false;
-  return !/^(?:rgba?|oklch|color)\([^)]*(?:,|\/)\s*0(?:\.0+)?%?\s*\)$/.test(
-    value,
-  );
-}
-
-export function requiredContrastRatio(
-  fontSizePx: number,
-  fontWeight: number,
-): number {
-  const isLarge =
-    fontSizePx >= 24 || (fontSizePx >= 18.66 && fontWeight >= 700);
-  return isLarge ? 3 : 4.5;
-}
-
 export default defineAction({
   description:
     "Render a design screen's stored HTML in headless Chromium and return a " +
@@ -627,6 +570,10 @@ export default defineAction({
       report(
         d.lowContrastText.length,
         "Check the rendered background and adjust color tokens to meet requiredRatio.",
+      );
+      report(
+        d.unmeasuredContrastText.length,
+        "Judge unmeasuredContrastText by eye in the screenshot: an image or gradient shows through, or a color could not be resolved.",
       );
       report(
         d.brokenImages.length +

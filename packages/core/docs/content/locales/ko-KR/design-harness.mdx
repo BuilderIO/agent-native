@@ -46,6 +46,8 @@ import { collectPageDiagnostics } from "@agent-native/core/design-harness";
 const diagnostics = await page.evaluate(collectPageDiagnostics, ["hero"]);
 ```
 
+대비는 페이지가 실제로 그리는 색으로 측정됩니다. 반투명 색, CSS `opacity`, 모든 CSS 색 공간은 조상 요소 체인을 따라 합성됩니다. 배경 이미지나 그라디언트가 비쳐 보이거나 색을 해석할 수 없어 대비를 측정할 수 없는 텍스트는 통과로 처리되지 않고, `reason`이 `background-image` 또는 `unresolved-color`인 항목으로 `unmeasuredContrastText`에 나열됩니다.
+
 esbuild의 `keepNames`로 함수 이름을 유지하는 번들러(예: `tsx`)는 직렬화된 소스에 `__name()` 호출을 삽입합니다. 평가하기 전에 페이지에서 `globalThis.__name ??= (fn) => fn`을 정의하세요. 예를 들어 `page.addInitScript`를 사용합니다.
 
 `verificationTarget(fileId, width, height, breakpoints, fixed)`는 스크린샷 한도 안에서 캡처 너비와 높이를 제안합니다. 캔버스가 그 한도를 벗어나면 `manualReview` 메모를 반환합니다.

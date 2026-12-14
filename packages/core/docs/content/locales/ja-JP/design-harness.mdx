@@ -46,6 +46,8 @@ import { collectPageDiagnostics } from "@agent-native/core/design-harness";
 const diagnostics = await page.evaluate(collectPageDiagnostics, ["hero"]);
 ```
 
+コントラストは、ページが実際に描画する色で測定されます。半透明の色、CSS の `opacity`、あらゆる CSS 色空間は、祖先要素のチェーンに沿って合成されます。背景画像やグラデーションが透けて見える、または色を解決できないためにコントラストを測定できないテキストは、合格扱いにはならず、`reason` が `background-image` または `unresolved-color` の項目として `unmeasuredContrastText` に記載されます。
+
 esbuild の `keepNames` で関数名を保持するバンドラー(たとえば `tsx`)は、シリアライズされたソースに `__name()` の呼び出しを挿入します。評価の前に、ページ内で `globalThis.__name ??= (fn) => fn` を定義してください。たとえば `page.addInitScript` を使います。
 
 `verificationTarget(fileId, width, height, breakpoints, fixed)` は、スクリーンショットの上限内に収まるキャプチャの幅と高さを提案します。キャンバスがその上限を超える場合は、`manualReview` のメモを返します。
