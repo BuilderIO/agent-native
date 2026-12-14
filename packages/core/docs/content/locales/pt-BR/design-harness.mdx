@@ -46,6 +46,8 @@ import { collectPageDiagnostics } from "@agent-native/core/design-harness";
 const diagnostics = await page.evaluate(collectPageDiagnostics, ["hero"]);
 ```
 
+O contraste é medido nas cores que a página realmente pinta: cores translúcidas, a `opacity` do CSS e qualquer espaço de cor do CSS são compostos ao longo da cadeia de ancestrais. O texto cujo contraste não pode ser medido, porque uma imagem ou um gradiente de fundo aparece por trás dele ou uma cor não pode ser resolvida, é listado em `unmeasuredContrastText` com uma `reason` de `background-image` ou `unresolved-color`, em vez de ser considerado aprovado.
+
 Bundlers que mantêm nomes de função com `keepNames` do esbuild (`tsx`, por exemplo) inserem chamadas `__name()` no código serializado. Defina `globalThis.__name ??= (fn) => fn` na página antes de avaliar, por exemplo com `page.addInitScript`.
 
 `verificationTarget(fileId, width, height, breakpoints, fixed)` sugere larguras e alturas de captura dentro dos limites de screenshot. Retorna uma nota `manualReview` quando o canvas fica fora desses limites.
