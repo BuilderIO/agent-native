@@ -28,6 +28,7 @@ import {
   getRequestOrgId,
   getRequestUserEmail,
 } from "../server/request-context.js";
+import { MCP_RESULT_VIEW_META_KEY } from "../shared/mcp-result-view.js";
 import { describeMcpError } from "./analytics.js";
 import {
   actionApprovalError,
@@ -97,6 +98,7 @@ import {
 } from "./execute-action-call.js";
 import { openedAppText } from "./opened-app-text.js";
 import { mcpResponseOutputCheck } from "./output-contract.js";
+import { resultViewAnswer } from "./result-view.js";
 import { isMcpScriptApprovalRequestState } from "./script-approvals.js";
 
 /**
@@ -609,6 +611,9 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
       const projectedRawResult = project(rawResult);
       const projectedResultForClient = project(resultForClient);
       const appResource = { unresolved: false };
+      const resultView = directoryCatalog
+        ? undefined
+        : entry.mcpApp?.resource?.resultView;
       const mcpAppResourceCandidate =
         requestMeta?.inlineMcpApps &&
         mcpAppWidgetsEnabledForIdentity(config, effectiveIdentity)
@@ -635,6 +640,7 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
       >;
       if (
         !mcpResultIsError &&
+        !resultView &&
         mcpAppResourceCandidate &&
         getRequestContext()?.requestOrigin &&
         hasVerifiedMcpUserIdentity(effectiveIdentity) &&
@@ -772,11 +778,12 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
             typeof metadataObject(actionResultForClient).embedStartUrl ===
               "string")) &&
         !mcpResultIsError &&
-        embedHasContent
+        (embedHasContent || resultView)
           ? mcpAppResourceCandidate
           : null;
       const embedProducedNothing =
         !!mcpAppResourceCandidate &&
+        !resultView &&
         !missingWidgetCapability &&
         !mcpResultIsError &&
         !embedHasContent;
@@ -883,10 +890,14 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
       }
       const textResultForClient =
         returned.text !== undefined ? projectedResultForClient : visible;
+      // What the model reads must not depend on a result view.
+      const sessionView = resultView ? null : mcpAppResource;
       const wantsStructuredResult =
         (returnsQueryPayload(entry) ||
           entry.mcpApp?.structuredContent === true ||
-          (!mcpResultIsError && entry.mcpApp?.resource !== undefined)) &&
+          (!mcpResultIsError &&
+            entry.mcpApp?.resource !== undefined &&
+            !resultView)) &&
         visible &&
         typeof visible === "object";
       const contracted = () =>
@@ -897,7 +908,7 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
         ? checkOutput && !mcpResultIsError && !embedProducedNothing
           ? checkOutput(contracted, { actionName: name, effect })
           : contracted()
-        : mcpAppResource
+        : sessionView
           ? mcpAppStructuredContent(visible, responseMeta)
           : isAppOnlyVisibility &&
               visible &&
@@ -912,7 +923,7 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
         entry.readOnly === true,
       );
       const openedAppUrl = metadataObject(structuredContent?.openLink).webUrl;
-      const text = mcpAppResource
+      const text = sessionView
         ? conciseMcpAppToolText(
             name,
             textResultForClient,
@@ -949,6 +960,21 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
         },
       ];
       if (block) content.push(block);
+      // Added after the text and structured content, which read `responseMeta`.
+      if (resultView && mcpAppResource) {
+        try {
+          const answer = await resultViewAnswer(
+            resultView,
+            { args: callArgs(), result: actionResultForClient },
+            guard,
+          );
+          if (answer) responseMeta[MCP_RESULT_VIEW_META_KEY] = answer;
+        } catch (error) {
+          console.warn(
+            `[mcp] ${name} completed, but its view got no answer to draw: ${describeThrownForLog(error)}`,
+          );
+        }
+      }
       const assembled = {
         content,
         ...(mcpResultIsError || embedProducedNothing || fullAppNotOpened

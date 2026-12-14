@@ -153,6 +153,77 @@ MCP 服务器通告扩展 `io.modelcontextprotocol/ui`，将 `_meta.ui.resourceU
 
 在这些 `embedApp()` 路由中，`sendToAgentChat()` 是嵌入感知的。自动提交的提示会以 `ui/update-model-context` 加 `ui/message` 的形式中继到 MCP 主机，因此嵌入式应用程序中的按钮可以有意从所选应用程序状态继续 Claude/ChatGPT 对话。隐藏上下文作为模型上下文发送；可见的用户转向仅保留应用程序的提示，这避免了围绕内部应用程序状态文件路径的可怕的主机同意。 `submit: false` 保留本地预填充/审核行为。
 
+### 无需登录的视图 {#result-views}
+
+`embedApp()` 的视图每次打开都会让用户登录。如果旧聊天在一个已无法调用该工具的主机中重新打开，登录就会失败。当用户只需要查看工具创建或读取的一项内容时，请使用 `embedApp({ source: "result" })`：视图用您应用的 React 组件绘制工具自己的回答，从不发起登录。
+
+|          | `embedApp()`         | `embedApp({ source: "result" })` |
+| -------- | -------------------- | -------------------------------- |
+| 显示     | 整个应用路由         | 应用的一个部分，高度随内容而定   |
+| 用户可以 | 在应用中工作         | 阅读，并在浏览器中打开该项       |
+| 数据     | 由已登录的路由加载   | 工具的回答，随聊天一起保存       |
+| 登录     | 每个视图一个嵌入会话 | 无                               |
+
+在操作上声明它，并保留操作的 `link`：视图唯一的按钮会打开该链接。
+
+```ts filename="actions/create-page.ts"
+import { defineAction, embedApp } from "@agent-native/core";
+
+import { pageViewSchema } from "../shared/page-view.js";
+
+export default defineAction({
+  // ...description, schema, run, link...
+  mcpApp: {
+    resource: embedApp({
+      source: "result",
+      title: "Page",
+      openLabel: "Open in Notes",
+      route: "/view/page",
+      height: 560,
+      data: ({ result }) => pageViewSchema.parse(result),
+      read: {
+        tool: "get-page",
+        args: { id: ["input.id", "result.id", "link.pageId"] },
+      },
+    }),
+  },
+});
+```
+
+然后添加公开路由，它绘制回答，自身不加载任何数据：
+
+```tsx filename="app/routes/view.page.tsx"
+import { McpResultView } from "@agent-native/core/client/mcp-result-view";
+import { pageViewSchema } from "@shared/page-view";
+
+const parsePage = (data: unknown) =>
+  pageViewSchema.safeParse(data).data ?? null;
+
+export default function PageView() {
+  return (
+    <McpResultView
+      parse={parsePage}
+      openButton={Button}
+      empty={<p>Open the page to read it.</p>}
+    >
+      {({ data, truncated }) => (
+        <>
+          <PageReader page={data} />
+          {truncated ? <p>The rest is in Notes.</p> : null}
+        </>
+      )}
+    </McpResultView>
+  );
+}
+```
+
+- **将路由设为公开。** 把 `/view` 加入身份验证插件的 `publicPaths`，并在不带应用外壳的情况下渲染该路由。单独打开时，它显示 `empty`。任何网站都可以用框架嵌入公开页面，因此对于不认识的数据形状，`parse` 必须返回 `null`。
+- **模型不会读到更多内容。** `data` 的返回值放在结果的 `_meta` 中，由主机交给视图。工具的文本和结构化内容与没有视图时相同。主机会随聊天保存结果，因此只发送视图要绘制的内容。
+- **过长的回答会被截断。** 视图最多接收 100,000 个字符的 JSON。超出时，长文本保留开头，列表保留前面的项，并且 `truncated` 为 `true`，您的组件可以据此说明其余内容在应用中。
+- **有些主机会丢弃 `_meta`。** Claude Desktop 只把结果的文本交给视图。`read` 指定一个 `readOnly: true` 的操作，视图此时可以通过主机调用它；每个参数按顺序列出查找其值的位置。`parse` 也必须接受该操作的结果。没有 `read` 或调用失败时，视图显示 `empty` 和按钮。
+- **列出图片主机。** Claude 在自己的沙盒中加载页面，因此请通过 `resourceDomains` 传入图片的来源主机。
+- **ChatGPT 应用目录有所不同。** 在那里列出的操作保留 `embedApp()` 视图。
+
 ## 一流的MCP应用桥 {#mcp-app-bridge}
 
 MCP 应用嵌入是路线嵌入，而不是单独的迷你产品。 `embedApp()` 从操作的 `link` 目标开始，创建一个短暂的嵌入会话，并启动该签名的应用程序路由。当主机可以直接水合路线时，标准 MCP 应用程序主机可以自行导航 MCP 应用程序框架。

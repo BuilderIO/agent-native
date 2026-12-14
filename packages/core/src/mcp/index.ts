@@ -45,6 +45,7 @@ export {
   MCP_APP_REQUEST_ORIGIN_CSP_SOURCE,
   type EmbedAppDisplay,
   type EmbedAppOptions,
+  type EmbedResultViewOptions,
 } from "./embed-app.js";
 export {
   embedRoute,

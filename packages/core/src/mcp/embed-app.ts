@@ -1,4 +1,8 @@
-import type { ActionMcpAppResourceConfig } from "../action.js";
+import type {
+  ActionMcpAppResourceConfig,
+  ActionMcpAppResultView,
+  ActionMcpAppResultViewRead,
+} from "../action.js";
 import {
   FETCH_TRANSPORT_CHANGED_EVENT,
   FETCH_TRANSPORT_SYMBOL_KEY,
@@ -16,6 +20,12 @@ import {
 } from "../shared/mcp-app-widget-embed.js";
 import { EXTERNAL_EMBED_WINDOW_KEY } from "../shared/route-chunk-recovery-bootstrap.js";
 import { HIDDEN_EMBED_URL } from "./embed-redaction.js";
+import {
+  RESULT_VIEW_INITIAL_HEIGHT,
+  RESULT_VIEW_MIN_HEIGHT,
+  RESULT_VIEW_SHELL_STYLE,
+  resultViewShellScript,
+} from "./result-view-shell.js";
 
 const MCP_APP_IMPORT =
   "https://esm.sh/@modelcontextprotocol/ext-apps@1.7.5/app-with-deps";
@@ -49,6 +59,27 @@ export interface EmbedAppOptions {
    * mcp-read-app-views.spec.ts).
    */
   display?: EmbedAppDisplay;
+  /** `"result"` takes `EmbedResultViewOptions` instead. */
+  source?: "app";
+}
+
+/**
+ * A view that draws the tool's own answer and never starts a sign-in: one
+ * read-only piece of the app at its own height, with one Open button.
+ */
+export interface EmbedResultViewOptions extends Omit<
+  EmbedAppOptions,
+  "source" | "display" | "embedByDefault" | "startToolName"
+> {
+  source: "result";
+  /**
+   * The app's public route that draws the answer with
+   * `@agent-native/core/client/mcp-result-view`, such as `/view/page`. It must
+   * answer signed out and hold no data of its own.
+   */
+  route: string;
+  data: ActionMcpAppResultView["data"];
+  read?: ActionMcpAppResultViewRead;
 }
 
 export type EmbedAppDisplay = "fullscreen" | "inline";
@@ -65,19 +96,47 @@ function attr(value: string | undefined): string {
 }
 
 export function embedApp(
-  options: EmbedAppOptions = {},
+  options: EmbedAppOptions | EmbedResultViewOptions = {},
 ): ActionMcpAppResourceConfig {
+  if (options.source !== "result") return embedShell(options);
+  const { source: _source, route, data, read, ...appOptions } = options;
+  if (!route.startsWith("/") || route.startsWith("//")) {
+    throw new Error(
+      `embedApp({ source: "result" }) needs an app route that starts with one "/", not "${route}".`,
+    );
+  }
+  return {
+    ...embedShell({ ...appOptions, display: "inline" }, { route, read }),
+    requiresEmbedSession: false,
+    resultView: {
+      data,
+      ...(read ? { read } : {}),
+      directoryResource: embedShell(appOptions),
+    },
+  };
+}
+
+function embedShell(
+  options: Omit<EmbedAppOptions, "source">,
+  resultView?: {
+    route: string;
+    read: ActionMcpAppResultViewRead | undefined;
+  },
+): ActionMcpAppResourceConfig {
+  const inResultView = (code: string) => (resultView ? code : "");
   const title = options.title ?? "Open app";
   const iframeTitle = options.iframeTitle ?? "Agent-Native app";
   const openLabel = options.openLabel ?? "Open in app";
   const startToolName = options.startToolName ?? "create_embed_session";
   const embedByDefault = options.embedByDefault !== false;
   const display = options.display ?? DEFAULT_EMBED_APP_DISPLAY;
+  const minHeight = resultView ? RESULT_VIEW_MIN_HEIGHT : 320;
   const height = Math.max(
-    320,
+    minHeight,
     Math.min(900, options.height ?? DEFAULT_MCP_APP_SHELL_HEIGHT),
   );
-  const viewportHeight = height - MCP_APP_WRAPPER_CHROME_HEIGHT;
+  const chromeHeight = resultView ? 0 : MCP_APP_WRAPPER_CHROME_HEIGHT;
+  const viewportHeight = height - chromeHeight;
   const frameDomains = [
     MCP_APP_REQUEST_ORIGIN_CSP_SOURCE,
     ...(options.frameDomains ?? []),
@@ -96,6 +155,18 @@ export function embedApp(
       const remoteBridgeFallbackEnabled = ctx.catalogMode !== "directory";
       const fillsPane =
         display === "fullscreen" && ctx.catalogMode === "directory";
+      let resultViewScript = "";
+      if (resultView) {
+        if (!ctx.requestOrigin) {
+          throw new Error(
+            `The result view of ${ctx.actionName} needs the app's origin.`,
+          );
+        }
+        resultViewScript = resultViewShellScript({
+          src: `${ctx.requestOrigin}${ctx.basePath ?? ""}${resultView.route}`,
+          read: resultView.read,
+        });
+      }
       return `<!doctype html>
 <html lang="en">
 <head>
@@ -132,7 +203,7 @@ export function embedApp(
     html[${MCP_APP_HOST_FILL_ATTRIBUTE}] .bar { display: none; }
     html[${MCP_APP_HOST_FILL_ATTRIBUTE}] .stage { flex: 1 1 auto; min-height: 0; }
     html[${MCP_APP_HOST_FILL_ATTRIBUTE}] iframe, html[${MCP_APP_HOST_FILL_ATTRIBUTE}] .message, html[${MCP_APP_HOST_FILL_ATTRIBUTE}] .fallback { height: 100% !important; min-height: 0; }
-  </style>
+${inResultView(RESULT_VIEW_SHELL_STYLE)}  </style>
 </head>
 <body
   data-app-title="${attr(title)}"
@@ -167,7 +238,7 @@ export function embedApp(
     const chatBridgeParam = ${JSON.stringify(MCP_APP_CHAT_BRIDGE_QUERY_PARAM)};
     const hiddenEmbedUrl = ${JSON.stringify(HIDDEN_EMBED_URL)};
     const defaultIntrinsicHeight = ${height};
-    const chromeHeight = ${MCP_APP_WRAPPER_CHROME_HEIGHT};
+    const chromeHeight = ${chromeHeight};
     const hostFillAttribute = ${JSON.stringify(MCP_APP_HOST_FILL_ATTRIBUTE)};
     const fillsPane = ${fillsPane};
     const paneFillMaxHeight = ${MCP_APP_PANE_FILL_MAX_HEIGHT};
@@ -206,7 +277,7 @@ export function embedApp(
     let lastFrameSrc = "";
     const appFrameDocumentState = { loadGeneration: 0 };
     let embedSessionRefreshAttempts = 0;
-    let reportedContentHeight = 0;
+    let reportedContentHeight = ${resultView ? RESULT_VIEW_INITIAL_HEIGHT : 0};
     let directoryWidgetOpenRequested = false;
     let lastHostDisplayMode = "";
 
@@ -365,7 +436,7 @@ export function embedApp(
         defaultIntrinsicHeight,
         Math.floor(nextHeight || defaultIntrinsicHeight)
       );
-      const height = Math.max(320, boundedHeight);
+      const height = Math.max(${minHeight}, boundedHeight);
       const viewportHeight = Math.max(0, height - chromeHeight);
       document.documentElement.style.setProperty("--agent-native-shell-height", height + "px");
       document.documentElement.style.setProperty("--agent-native-viewport-height", viewportHeight + "px");
@@ -777,7 +848,8 @@ export function embedApp(
       }
     }
 
-    function installExternalOpenControl(appUrl) {
+    function installExternalOpenControl(appUrl) {${inResultView(`
+      return;`)}
       const href = externalOpenUrlForAppUrl(appUrl);
       if (!href || !document.body || document.getElementById("agent-native-external-open-control")) {
         return;
@@ -1848,7 +1920,8 @@ export function embedApp(
       return true;
     }
 
-    function renderFrameFallback() {
+    function renderFrameFallback() {${inResultView(`
+      return renderResultViewFallback();`)}
       clearFrameReadyTimer();
       clearFrameLoadTimer();
       appFrameReady = false;
@@ -1893,7 +1966,8 @@ export function embedApp(
       }
     }
 
-    function renderAppLaunchError(message) {
+    function renderAppLaunchError(message) {${inResultView(`
+      return renderResultViewFallback(message);`)}
       clearFrameReadyTimer();
       clearFrameLoadTimer();
       appFrameReady = false;
@@ -2517,7 +2591,8 @@ export function embedApp(
       settleWrapperRpcResponse(message);
     });
 
-    window.addEventListener("message", (event) => {
+    window.addEventListener("message", (event) => {${inResultView(`
+      return;`)}
       const message = event.data;
       const expiredSessionMessage =
         message?.type === "agentNative.embedSessionExpired" &&
@@ -2605,7 +2680,8 @@ export function embedApp(
       window.visualViewport.addEventListener("resize", notifyHostHeightSoon, { passive: true });
     }
 
-    async function launchEmbed() {
+    async function launchEmbed() {${inResultView(`
+      return launchResultView();`)}
       updateDirectoryWidgetLayout();
       if (isCompactDirectoryWidget()) {
         notifyHostHeight();
@@ -2676,7 +2752,8 @@ export function embedApp(
       }
     }
 
-    async function callEmbedSessionTool(args) {
+    async function callEmbedSessionTool(args) {${inResultView(`
+      throw new Error("A result view never starts an embed session.");`)}
       if (openAiBridge && typeof openAiBridge.callTool === "function") {
         return await openAiBridge.callTool(startTool, args);
       }
@@ -2825,7 +2902,8 @@ export function embedApp(
       if (!bridge) return false;
       openAiBridge = bridge;
       toolInput = objectValue(bridge.toolInput);
-      const params = openAiToolResultParams(bridge);
+      const params = openAiToolResultParams(bridge);${inResultView(`
+      noteResultViewParams(params);`)}
       toolResponseMetadata = toolResultMeta(params);
       const data = parseToolResult(params);
       toolResultData = objectValue(data);
@@ -2849,7 +2927,9 @@ export function embedApp(
           openLinkLabel,
           bridge.displayMode,
           bridge.theme,
-          bridge.locale
+          bridge.locale${inResultView(`,
+          resultViewArrived(bridge),
+          !!resultViewAnswerFrom(params)`)}
         ]);
       } catch {
         signature = null;
@@ -2864,7 +2944,7 @@ export function embedApp(
       updateDisplayButton();
       notifyHostHeight();
       sendHostContext();
-      if (openUrl || openStartUrl) {
+      if (${resultView ? "resultViewArrived(bridge)" : "openUrl || openStartUrl"}) {
         void launchEmbed();
       } else if (!appFrame) {
         // No open URL yet — a content-less result no longer reaches the host as
@@ -3013,7 +3093,8 @@ export function embedApp(
       return { path: nextPath };
     }
 
-    async function listViewTools() {
+    async function listViewTools() {${inResultView(`
+      return [];`)}
       // A nested cross-origin frame can be neither read nor moved from here.
       if (appFrame) return [];
       const tools = [
@@ -3388,7 +3469,8 @@ export function embedApp(
       app.ontoolinput = (params) => {
         toolInput = params.arguments || {};
       };
-      app.ontoolresult = (params) => {
+      app.ontoolresult = (params) => {${inResultView(`
+        noteResultViewParams(params);`)}
         const data = parseToolResult(params);
         toolResponseMetadata = objectValue(metadataRecord(params));
         toolResultData = objectValue(data);
@@ -3439,7 +3521,8 @@ export function embedApp(
       app.ontoolinput = (params) => {
         toolInput = params.arguments || {};
       };
-      app.ontoolresult = (params) => {
+      app.ontoolresult = (params) => {${inResultView(`
+        noteResultViewParams(params);`)}
         const data = parseToolResult(params);
         toolResponseMetadata = objectValue(metadataRecord(params));
         toolResultData = objectValue(data);
@@ -3462,7 +3545,7 @@ export function embedApp(
     }`
         : ""
     }
-
+${resultViewScript}
     try {
       const nativeStartup = startNativeMcpAppsBridge();
       // ChatGPT may leave ui/initialize unanswered; the pane must not wait out

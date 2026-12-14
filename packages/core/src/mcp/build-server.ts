@@ -2666,6 +2666,10 @@ function safeUiSegment(value: string | undefined, fallback: string): string {
 
 const MCP_APP_RESOURCE_SHELL_VERSION = "shell-v65";
 const MCP_DIRECTORY_APP_RESOURCE_SHELL_VERSION = "shell-v69";
+// A host may keep a resource's HTML by its URI, so an action that moves from
+// the app view to a result view gets a URI of its own.
+const MCP_RESULT_VIEW_SHELL_VERSION = "result-v1";
+const MCP_APP_RESOURCE_VERSION_SEGMENT = /\/(?:shell|result)-v\d+$/;
 
 export function getMcpDirectoryWidgetResourceUri(
   appId: string | undefined,
@@ -2697,8 +2701,8 @@ function versionMcpAppResourceUri(
   try {
     const parsed = new URL(uri);
     const path = parsed.pathname.replace(/\/+$/g, "");
-    parsed.pathname = /\/shell-v\d+$/.test(path)
-      ? path.replace(/\/shell-v\d+$/, versionSuffix)
+    parsed.pathname = MCP_APP_RESOURCE_VERSION_SEGMENT.test(path)
+      ? path.replace(MCP_APP_RESOURCE_VERSION_SEGMENT, versionSuffix)
       : `${path}${versionSuffix}`;
     versionedUri = parsed.toString();
   } catch {
@@ -2716,7 +2720,7 @@ function unversionMcpAppResourceUri(uri: string): string | null {
     const parsed = new URL(uri);
     parsed.pathname = parsed.pathname
       .replace(/\/+$/g, "")
-      .replace(/\/shell-v\d+$/g, "");
+      .replace(MCP_APP_RESOURCE_VERSION_SEGMENT, "");
     return parsed.toString();
   } catch {
     return null;
@@ -2729,7 +2733,9 @@ function normalizeMcpAppResourceUriForMatch(uri: unknown): string | null {
   if (!trimmed.startsWith("ui://")) return null;
   return (
     unversionMcpAppResourceUri(trimmed) ??
-    trimmed.replace(/\/+$/g, "").replace(/\/shell-v\d+(?=([?#]|$))/g, "")
+    trimmed
+      .replace(/\/+$/g, "")
+      .replace(/\/(?:shell|result)-v\d+(?=([?#]|$))/g, "")
   );
 }
 
@@ -2755,7 +2761,12 @@ function getMcpAppResourceUri(
   if (!resource) return null;
   const baseUri =
     resource.uri?.trim() || legacyDefaultMcpAppUri(config, actionName);
-  const actionResource = versionMcpAppResourceUri(baseUri);
+  const actionResource = versionMcpAppResourceUri(
+    baseUri,
+    resource.resultView && config.catalogMode !== "directory"
+      ? MCP_RESULT_VIEW_SHELL_VERSION
+      : MCP_APP_RESOURCE_SHELL_VERSION,
+  );
   if (
     !actionResource ||
     config.catalogMode !== "directory" ||
@@ -2942,8 +2953,13 @@ export async function resolveMcpAppResourceSafely(
   entry: ActionEntry,
   requestMeta?: MCPRequestMeta,
 ): Promise<ResolvedMcpAppResource | null> {
-  const resource = entry.mcpApp?.resource;
-  if (!resource) return null;
+  const declaredResource = entry.mcpApp?.resource;
+  if (!declaredResource) return null;
+  const directoryResource = declaredResource.resultView?.directoryResource;
+  const resource =
+    config.catalogMode === "directory" && directoryResource
+      ? directoryResource
+      : declaredResource;
   // A directory listing only mounts scoped widgets. Elsewhere a tool whose
   // resource needs an embed session and has no widget target mounts the full
   // app from the session ticket its own result carries.
@@ -2956,9 +2972,10 @@ export async function resolveMcpAppResourceSafely(
   }
   const resolvedUri = getMcpAppResourceUri(config, actionName, entry);
   if (!resolvedUri) return null;
-  const opensFullApp =
-    resource.requiresEmbedSession === true &&
-    (!widgetTargets || !Object.hasOwn(widgetTargets, actionName));
+  const needsOrigin =
+    resource.resultView !== undefined ||
+    (resource.requiresEmbedSession === true &&
+      (!widgetTargets || !Object.hasOwn(widgetTargets, actionName)));
   let requestOrigin: string | undefined;
   try {
     requestOrigin = requestMeta?.resolveEmbedRequestOrigin
@@ -2967,17 +2984,17 @@ export async function resolveMcpAppResourceSafely(
         ? undefined
         : validateEmbedRequestOrigin(requestMeta.origin);
   } catch (error) {
-    // A full-app tool falls back to its link; one rejected origin must not
-    // fail the whole catalog it is listed in.
-    if (!opensFullApp) throw error;
+    // A full-app or result-view tool falls back to its link; one rejected
+    // origin must not fail the whole catalog it is listed in.
+    if (!needsOrigin) throw error;
     console.warn(
       `[mcp] ${actionName} opens as a link: the server rejects this request's embed origin: ${describeThrownForLog(error)}`,
     );
     return null;
   }
-  if (opensFullApp && !requestOrigin) {
-    // A full-app session is minted for the request's origin; without one the
-    // tool answers with a link.
+  if (needsOrigin && !requestOrigin) {
+    // A full-app session is minted for the request's origin, and a result view
+    // loads its page from there; without one the tool answers with a link.
     return null;
   }
   try {
@@ -3111,12 +3128,25 @@ function renderMcpAppHtml(
   resource: ResolvedMcpAppResource,
   actionName: string,
   config: MCPConfig,
+  basePath?: string,
 ): string {
   if (typeof resource.html === "function") {
+    const servedAction = (name: string): ActionEntry | undefined =>
+      config.productionActions?.[name] ?? config.actions[name];
+    const readTool =
+      config.catalogMode === "directory"
+        ? undefined
+        : servedAction(actionName)?.mcpApp?.resource?.resultView?.read?.tool;
+    if (readTool && servedAction(readTool)?.readOnly !== true) {
+      throw new Error(
+        `${actionName}'s result view reads with "${readTool}", which is not an action of this app marked readOnly.`,
+      );
+    }
     return resource.html({
       actionName,
       appId: config.appId,
       requestOrigin: resource.requestOrigin,
+      basePath: basePath ?? getConfiguredAppBasePath(),
       catalogMode: config.catalogMode,
       startToolName:
         config.catalogMode === "directory" &&
@@ -5596,6 +5626,7 @@ export async function createMCPServerForRequest(
                     found.resource,
                     found.actionName,
                     config,
+                    requestMeta.basePath,
                   ),
                   ...(found.resource._meta
                     ? { _meta: found.resource._meta }

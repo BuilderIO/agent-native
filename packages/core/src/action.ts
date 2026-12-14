@@ -1065,9 +1065,44 @@ export type ActionMcpAppHtmlBuilder = (ctx: {
   actionName: string;
   appId?: string;
   requestOrigin?: string;
+  basePath?: string;
   catalogMode?: "app" | "directory";
   startToolName?: string;
 }) => string;
+
+/** Where a result view's read tool finds one argument. */
+export type ActionMcpAppResultViewArgSource =
+  | `input.${string}`
+  | `result.${string}`
+  | `link.${string}`;
+
+export interface ActionMcpAppResultViewRead {
+  /** The name of a `readOnly: true` action served to the same caller. */
+  tool: string;
+  /**
+   * Each argument's sources, tried in order: a field of the tool's input, a
+   * field of its result, or a query parameter of its open link. The view calls
+   * the tool only when every argument has a value.
+   */
+  args: Record<string, readonly ActionMcpAppResultViewArgSource[]>;
+}
+
+export interface ActionMcpAppResultView {
+  /**
+   * Builds what the view draws from a successful call. It reaches the view in
+   * the result's `_meta` and never the model. `null` or `undefined` sends
+   * nothing.
+   */
+  data: (ctx: { args: Record<string, unknown>; result: unknown }) => unknown;
+  /**
+   * The read tool the view calls through the host when the host kept the
+   * result's `_meta` from it. Its structured result must be something the
+   * view's component can parse.
+   */
+  read?: ActionMcpAppResultViewRead;
+  /** The app view a directory listing serves in place of this one. */
+  directoryResource: ActionMcpAppResourceConfig;
+}
 
 export interface ActionMcpAppResourceConfig {
   uri?: string;
@@ -1076,6 +1111,8 @@ export interface ActionMcpAppResourceConfig {
   description?: string;
   html: string | ActionMcpAppHtmlBuilder;
   requiresEmbedSession?: boolean;
+  /** Set by `embedApp({ source: "result" })`. */
+  resultView?: ActionMcpAppResultView;
   mimeType?: typeof MCP_APP_MIME_TYPE;
   _meta?: Record<string, unknown>;
   csp?: ActionMcpAppCsp | ActionMcpAppCspBuilder;
