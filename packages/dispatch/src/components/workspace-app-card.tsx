@@ -83,9 +83,10 @@ function appPreviewUrl(app: WorkspaceAppSummary): string | null {
   if (!rawUrl) return null;
   try {
     const url = new URL(rawUrl);
-    return url.protocol === "http:" || url.protocol === "https:"
-      ? url.href
-      : null;
+    if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+    // Same-origin apps would get dispatch's origin with allow-same-origin, so they stay out.
+    if (url.origin === window.location.origin) return null;
+    return url.href;
   } catch {
     return null;
   }
@@ -93,14 +94,13 @@ function appPreviewUrl(app: WorkspaceAppSummary): string | null {
 
 /**
  * Renders the app at desktop width and scales it to the card. The iframe is
- * inert (no pointer events, no focus, hidden from assistive tech) because the
- * card's own actions are the only interactive surface.
+ * inert so the framed page cannot take focus or pointer input; the card's own
+ * actions stay the only interactive surface.
  */
-function AppPreview({ app }: { app: WorkspaceAppSummary }) {
+function AppPreview({ src }: { src: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
   const [loaded, setLoaded] = useState(false);
-  const src = appPreviewUrl(app);
 
   useEffect(() => {
     const el = ref.current;
@@ -118,30 +118,21 @@ function AppPreview({ app }: { app: WorkspaceAppSummary }) {
       aria-hidden="true"
       className="relative aspect-[16/10] w-full overflow-hidden rounded-md bg-muted"
     >
-      {src ? (
-        <>
-          <iframe
-            src={src}
-            loading="lazy"
-            sandbox="allow-scripts"
-            tabIndex={-1}
-            onLoad={() => setLoaded(true)}
-            className="pointer-events-none absolute left-0 top-0 origin-top-left border-0"
-            style={{
-              width: APP_PREVIEW_WIDTH,
-              height: APP_PREVIEW_HEIGHT,
-              transform: `scale(${scale})`,
-            }}
-          />
-          {loaded ? null : (
-            <Skeleton className="absolute inset-0 rounded-none" />
-          )}
-        </>
-      ) : (
-        <div className="flex h-full items-center justify-center">
-          <AppIcon id={app.id} name={app.name} icon={app.icon} size="md" />
-        </div>
-      )}
+      <iframe
+        src={src}
+        loading="lazy"
+        sandbox="allow-scripts allow-same-origin"
+        inert
+        tabIndex={-1}
+        onLoad={() => setLoaded(true)}
+        className="pointer-events-none absolute left-0 top-0 origin-top-left border-0"
+        style={{
+          width: APP_PREVIEW_WIDTH,
+          height: APP_PREVIEW_HEIGHT,
+          transform: `scale(${scale})`,
+        }}
+      />
+      {loaded ? null : <Skeleton className="absolute inset-0 rounded-none" />}
     </div>
   );
 }
@@ -223,6 +214,7 @@ export function WorkspaceAppCard({
     defaultValue: "Open in Builder",
   });
   const isArchived = !!app.archived;
+  const previewUrl = appPreviewUrl(app);
   const audience = app.audience ?? "internal";
   const [editOpen, setEditOpen] = useState(false);
   const [keysOpen, setKeysOpen] = useState(false);
@@ -323,7 +315,7 @@ export function WorkspaceAppCard({
           className,
         )}
       >
-        <AppPreview app={app} />
+        {previewUrl ? <AppPreview src={previewUrl} /> : null}
         <AppIcon id={app.id} name={app.name} icon={app.icon} size="sm" />
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-center gap-1.5">
