@@ -314,10 +314,10 @@ describe("block changes", () => {
   });
 
   it("reads a long run of spaces in one pass", () => {
+    // A read that rescans the run from each space takes over ten seconds
+    // here, so it fails at the test timeout.
     const spaces = " ".repeat(200_000);
-    const started = performance.now();
     expect(write(`a${spaces}b\n`, `a${spaces}c\n`)).toBe(`a${spaces}c\n`);
-    expect(performance.now() - started).toBeLessThan(2_000);
   });
 
   it("writes a body into a file that only has frontmatter", () => {
