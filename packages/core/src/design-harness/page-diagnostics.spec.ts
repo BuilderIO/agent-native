@@ -24,8 +24,10 @@ function fakeCanvasContext() {
     const hex = /^#([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(color);
     if (hex) return [...hex.slice(1).map((h) => parseInt(h, 16)), 1];
     const fn = /^rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)$/.exec(color);
-    if (fn)
-      return [Number(fn[1]), Number(fn[2]), Number(fn[3]), Number(fn[4] ?? 1)];
+    if (fn) {
+      const [, r, g, b, a] = fn.map(Number);
+      return [r, g, b, fn[4] ? a : 1];
+    }
     return color === "transparent" ? [0, 0, 0, 0] : null;
   };
   return {
