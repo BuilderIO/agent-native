@@ -226,8 +226,10 @@ export const analyticsCaptureChartConfigSchema = z.object({
                   .nullable()
                   .catch(null),
               )
-              .max(20)
-              .transform((rules) => rules.filter((rule) => rule !== null))
+              // The table applies only the first 20 rules too.
+              .transform((rules) =>
+                rules.slice(0, 20).filter((rule) => rule !== null),
+              )
               .optional()
               .catch(undefined),
             scale: z

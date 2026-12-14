@@ -890,6 +890,7 @@ To color table cells by value, set `config.columns[].conditionalFormat`:
 - `scale`: `"higher-is-better"` or `"lower-is-better"` tints numbers green to
   red across the column's lowest-to-highest range; the middle stays plain.
 - `rules`: `[{ op, value, tone }]`, first match wins and beats the scale.
+  Only the first 20 rules apply, and a text `value` is at most 200 characters.
   `op` is `>`, `>=`, `<`, `<=`, `=`, or `!=`; `tone` is `"positive"`,
   `"negative"`, or `"warning"`. Comparisons use the value the query
   returned, not the displayed one: a `"percent"` column holding `0.12` needs

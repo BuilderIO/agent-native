@@ -48,6 +48,11 @@ const RULE_TONES: ReadonlySet<unknown> = new Set([
   "warning",
 ]);
 
+// Frozen captures keep the same rules (analytics-panel-capture.ts in core):
+// change these limits in both places.
+const MAX_RULES = 20;
+const MAX_RULE_TEXT = 200;
+
 // Config comes from saved JSON the agent writes. A rule with an unknown
 // op or tone would otherwise win a match and paint nothing.
 function isRule(candidate: unknown): candidate is ConditionalFormatRule {
@@ -57,7 +62,7 @@ function isRule(candidate: unknown): candidate is ConditionalFormatRule {
     RULE_OPS.has(op) &&
     RULE_TONES.has(tone) &&
     ((typeof value === "number" && Number.isFinite(value)) ||
-      typeof value === "string")
+      (typeof value === "string" && value.length <= MAX_RULE_TEXT))
   );
 }
 
@@ -99,7 +104,9 @@ export function conditionalCellTint(
   range: ColumnRange | null,
 ): ConditionalCellTint | null {
   if (!format) return null;
-  const rules: unknown[] = Array.isArray(format.rules) ? format.rules : [];
+  const rules: unknown[] = Array.isArray(format.rules)
+    ? format.rules.slice(0, MAX_RULES)
+    : [];
   const rule = rules.find(
     (candidate): candidate is ConditionalFormatRule =>
       isRule(candidate) && ruleMatches(value, candidate),

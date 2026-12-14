@@ -354,4 +354,19 @@ describe("analyticsCaptureChartConfigSchema", () => {
       rules: [{ op: "<", value: 0, tone: "negative" }],
     });
   });
+
+  it("keeps the first 20 rules of a longer list, as the table applies them", () => {
+    const rules = Array.from({ length: 25 }, (_, value) => ({
+      op: ">",
+      value,
+      tone: "positive",
+    }));
+    const parsed = analyticsCaptureChartConfigSchema.parse({
+      columns: [{ key: "margin", conditionalFormat: { rules } }],
+    });
+
+    expect(parsed.columns?.[0]?.conditionalFormat?.rules).toEqual(
+      rules.slice(0, 20),
+    );
+  });
 });

@@ -125,4 +125,22 @@ describe("conditional table formatting", () => {
     expect(conditionalCellTint(2, format, null)?.tone).toBe("positive");
     expect(conditionalCellTint(2, { rules: "nope" } as never, null)).toBeNull();
   });
+
+  it("applies only the rules a frozen capture keeps", () => {
+    const filler = Array.from({ length: 20 }, () => ({
+      op: "=",
+      value: "never",
+      tone: "warning",
+    }));
+    const format = {
+      rules: [
+        { op: "=", value: "x".repeat(201), tone: "negative" },
+        ...filler.slice(1),
+        { op: ">", value: 1, tone: "positive" },
+      ],
+    } as never;
+
+    expect(conditionalCellTint("x".repeat(201), format, null)).toBeNull();
+    expect(conditionalCellTint(2, format, null)).toBeNull();
+  });
 });
