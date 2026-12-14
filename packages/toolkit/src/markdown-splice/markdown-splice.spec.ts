@@ -311,6 +311,12 @@ describe("block changes", () => {
     expect(
       write("# Old\n\nNew\n===\n\nEnd.\n", "# New\n\nNew\n===\n\nChanged.\n"),
     ).toBe("# New\n\nNew\n===\n\nChanged.\n");
+    expect(
+      write(
+        "# Old\r\n\r\nNew\r\n===\r\n\r\nEnd.\r\n",
+        "# New\n\nNew\n===\n\nChanged.\n",
+      ),
+    ).toBe("# New\r\n\r\nNew\r\n===\r\n\r\nChanged.\r\n");
   });
 
   it("reads a long run of spaces in one pass", () => {

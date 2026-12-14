@@ -121,11 +121,11 @@ class BlockWriter {
   }
 
   /** A color or indent set on a block in Content, which Markdown can't write. */
-  private layout(node: PMNode) {
+  private layout(node: PMNode, what = "a block color") {
     const color = node.attrs?.color;
     // A callout's color says which GitHub alert it is.
     if (node.type !== "notionCallout" && color && color !== "default") {
-      this.problem("a block color");
+      this.problem(what);
     }
     if ((Number(node.attrs?.indent) || 0) > 0)
       this.problem("an indented block");
@@ -236,6 +236,20 @@ class BlockWriter {
     if (node.attrs?.headerRow === false || node.attrs?.headerColumn === true) {
       this.problem("a table without a header row");
     }
+    const colMeta: unknown = node.attrs?.colMeta;
+    const columns: unknown[] = Array.isArray(colMeta) ? colMeta : [];
+    if (
+      columns.some(
+        (column) =>
+          typeof column === "object" &&
+          column !== null &&
+          "color" in column &&
+          column.color &&
+          column.color !== "default",
+      )
+    ) {
+      this.problem("a table column color");
+    }
     const rows = node.content ?? [];
     const align = (itemAt(rows, 0)?.content ?? []).map((cell) => {
       const value = cell.attrs?.textAlign;
@@ -243,15 +257,16 @@ class BlockWriter {
         ? value
         : null;
     });
-    const children: TableRow[] = rows.map((row) => ({
-      type: "tableRow",
-      children: (row.content ?? []).map(
-        (cell): TableCell => ({
-          type: "tableCell",
-          children: this.cell(cell),
+    const children: TableRow[] = rows.map((row) => {
+      this.layout(row, "a table row color");
+      return {
+        type: "tableRow",
+        children: (row.content ?? []).map((cell): TableCell => {
+          this.layout(cell, "a table cell color");
+          return { type: "tableCell", children: this.cell(cell) };
         }),
-      ),
-    }));
+      };
+    });
     return [{ type: "table", align, children }];
   }
 
@@ -263,9 +278,9 @@ class BlockWriter {
       this.problem("a table cell with more than one line of text");
     }
     const first = itemAt(blocks, 0);
-    return first?.type === "paragraph"
-      ? this.inline(first.content ?? [], true)
-      : [];
+    if (first?.type !== "paragraph") return [];
+    this.layout(first);
+    return this.inline(first.content ?? [], true);
   }
 
   private callout(node: PMNode): RootContent[] {
@@ -450,12 +465,15 @@ class BlockWriter {
   /** A toggle's title, which the importer reads as HTML. */
   private inlineHtml(nodes: readonly PMNode[]): string {
     let out = "";
+    let link: { mark: PMMark; href: string } | undefined;
     for (const node of nodes.map(withUnderline)) {
       let text: string;
+      let linked: typeof link;
       if (node.type === "text") text = escapeHtml(node.text ?? "");
       else if (node.type === "hardBreak") text = " ";
       else {
         this.problem(inlineLabel(node));
+        link = undefined;
         continue;
       }
       const marks = [...(node.marks ?? [])].sort(
@@ -463,7 +481,13 @@ class BlockWriter {
       );
       for (const mark of marks) {
         if (mark.type === "link") {
-          const href = this.options.href(String(mark.attrs?.href ?? ""));
+          // A link whose text changes formatting spans several text nodes;
+          // it is one reference in the file, so it is spelled once.
+          const href =
+            link && sameMark(link.mark, mark)
+              ? link.href
+              : this.options.href(String(mark.attrs?.href ?? ""));
+          linked = { mark, href };
           text = `<a href="${escapeHtml(href)}">${text}</a>`;
         } else {
           const tag = HTML_TAGS[mark.type];
@@ -471,6 +495,7 @@ class BlockWriter {
           else this.problem(`${markLabel(mark)} formatting`);
         }
       }
+      link = linked;
       out += text;
     }
     return out;

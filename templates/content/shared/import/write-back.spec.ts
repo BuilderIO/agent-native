@@ -95,7 +95,7 @@ function textNodes(doc: PMDoc, from: string): PMNode[] {
 function replaceText(doc: PMDoc, from: string, to: string) {
   const node = at(textNodes(doc, from), 0);
   if (node.text === undefined) throw new Error(`no text "${from}"`);
-  node.text = node.text.replace(from, to);
+  node.text = node.text.replace(from, () => to);
 }
 
 /** The item at `index`, which the test expects to be there. */
@@ -340,6 +340,15 @@ describe("writing a page back to its Markdown file", () => {
       ).toBe(original.replace("See", "Read"));
     });
 
+    it("spells a link whose text changes formatting once", () => {
+      const original =
+        "See [**bold** words](./other.md?view=one) and [plain](./other.md?view=two).\n";
+      const { write } = synced(original, "docs/guide.md", references);
+      expect(
+        written(write((page) => replaceText(page.doc, "See", "Read"))),
+      ).toBe(original.replace("See", "Read"));
+    });
+
     it("writes a link to a stored image back as the image's path", () => {
       const original = "See [the shot](img/shot.png) here.\n";
       const { edit, write } = synced(original, "docs/guide.md", references);
@@ -347,6 +356,14 @@ describe("writing a page back to its Markdown file", () => {
       expect(
         written(write((page) => replaceText(page.doc, "here", "there"))),
       ).toBe(original.replace("here", "there"));
+      const suffixed = "See [the shot](img/shot.png?view=large#crop) here.\n";
+      expect(
+        written(
+          synced(suffixed, "docs/guide.md", references).write((page) =>
+            replaceText(page.doc, "here", "there"),
+          ),
+        ),
+      ).toBe(suffixed.replace("here", "there"));
     });
 
     it("keeps both names of an image stored once for both", () => {
@@ -369,6 +386,29 @@ describe("writing a page back to its Markdown file", () => {
         image.attrs = { ...image.attrs, alt: "Alpha" };
       });
       expect(written(renamed)).toBe(original.replace("[A]", "[Alpha]"));
+    });
+
+    it("keeps each name of an image stored once for several when they're rewritten", () => {
+      const twins: FileReferences = {
+        ...NO_REFERENCES,
+        assets: {
+          "docs/a.png": "/api/private-media/same",
+          "docs/b.png": "/api/private-media/same",
+        },
+      };
+      const renameLast = (page: PageEdit) => {
+        for (const image of nodesOfType(page.doc, "image").slice(1)) {
+          image.attrs = { ...image.attrs, alt: `${String(image.attrs?.alt)}s` };
+        }
+      };
+      const apart = "![Seed](a.png)\n\n![Bee](b.png)\n\n![Ay](a.png)\n";
+      expect(
+        written(synced(apart, "docs/guide.md", twins).write(renameLast)),
+      ).toBe("![Seed](a.png)\n\n![Bees](b.png)\n\n![Ays](a.png)\n");
+      const together = "![Seed](a.png)\n\n![Bee](b.png) ![Ay](a.png)\n";
+      expect(
+        written(synced(together, "docs/guide.md", twins).write(renameLast)),
+      ).toMatch(/!\[Bees\]\(b\.png\)\s+!\[Ays\]\(a\.png\)/);
     });
 
     it("refuses a link to an image in the folder the sync never stored", () => {
@@ -532,6 +572,35 @@ describe("writing a page back to its Markdown file", () => {
       ).toBe("Alpha one.\n\n<!-- note -->\n\nBeta two.\n");
     });
 
+    it("keeps a comment above its block when blocks around it come and go", () => {
+      const original =
+        "Apples grow on trees in the orchard.\n\n<!-- bananas -->\n\nBananas grow in bunches on tall plants.\n\nThe end.\n";
+      expect(
+        written(
+          synced(original).write((page) => {
+            page.doc.content.splice(0, 1);
+            replaceText(page.doc, "in bunches", "in big bunches");
+            page.doc.content.splice(1, 0, paragraph("Cherries are small."));
+          }),
+        ),
+      ).toBe(
+        "<!-- bananas -->\n\nBananas grow in big bunches on tall plants.\n\nCherries are small.\n\nThe end.\n",
+      );
+      const between =
+        "Alpha speaks of apples.\n\n<!-- beta -->\n\nBeta speaks of bananas.\n";
+      expect(
+        written(
+          synced(between).write((page) => {
+            replaceText(page.doc, "apples", "ripe apples");
+            replaceText(page.doc, "bananas", "ripe bananas");
+            page.doc.content.push(paragraph("Gamma speaks of cherries."));
+          }),
+        ),
+      ).toBe(
+        "Alpha speaks of ripe apples.\n\n<!-- beta -->\n\nBeta speaks of ripe bananas.\n\nGamma speaks of cherries.\n",
+      );
+    });
+
     it("leaves out blank paragraphs, which Markdown can't hold", () => {
       const original = "One.\n\nTwo.\n";
       const { write } = synced(original);
@@ -557,6 +626,41 @@ describe("writing a page back to its Markdown file", () => {
       });
       expect(result).toMatchObject({ ok: false, reason: "not-markdown" });
       expect(!result.ok && result.message).toContain("a block color");
+      const blank = write((page) =>
+        page.doc.content.push({
+          type: "paragraph",
+          attrs: { color: "red_bg" },
+        }),
+      );
+      expect(blank).toMatchObject({ ok: false, reason: "not-markdown" });
+      expect(!blank.ok && blank.message).toContain("a block color");
+    });
+
+    it("refuses table colors", () => {
+      const { write } = synced("| A | B |\n| - | - |\n| 1 | 2 |\n");
+      const colored = (change: (table: PMNode) => void) =>
+        write((page) => change(at(nodesOfType(page.doc, "table"), 0)));
+      const messages = [
+        colored((table) => {
+          const cell = at(at(table.content, 1).content, 0);
+          cell.attrs = { ...cell.attrs, color: "red_bg" };
+        }),
+        colored((table) => {
+          const row = at(table.content, 1);
+          row.attrs = { ...row.attrs, color: "blue_bg" };
+        }),
+        colored((table) => {
+          table.attrs = {
+            ...table.attrs,
+            colMeta: [{ color: "green_bg" }, {}],
+          };
+        }),
+      ].map((result) => (result.ok ? "written" : result.message));
+      expect(messages).toEqual([
+        expect.stringContaining("a table cell color"),
+        expect.stringContaining("a table row color"),
+        expect.stringContaining("a table column color"),
+      ]);
     });
 
     it("keeps link definitions at the end below text added there", () => {

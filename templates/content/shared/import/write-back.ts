@@ -16,7 +16,11 @@ import {
   parseMarkdownImport,
 } from "./markdown";
 import { pageBlocksToMarkdown, type PageMarkdownStyle } from "./page-markdown";
-import { importImageMediaType, splitReferenceSuffix } from "./paths";
+import {
+  importImageMediaType,
+  isMarkdownFilePath,
+  splitReferenceSuffix,
+} from "./paths";
 import type { ImportedPage, ImportResolvers } from "./types";
 
 /** A page as Content holds it now. */
@@ -71,9 +75,13 @@ export type WritePageResult =
       /** The page the original file makes, to check against the stored one. */
       baseline: ImportedPage;
       /**
-       * The page the new file makes, read the way the next sync will read it.
-       * It matches the page except for blank paragraphs, which Markdown has
-       * no way to write, so they stay only in Content.
+       * The page the new file makes, read the way the next sync will read it
+       * with the references the last sync stored. It matches the page except
+       * for blank paragraphs, which Markdown has no way to write, so they stay
+       * only in Content. The next sync can still read the file differently
+       * when the folder changes in between, such as an image it stores then,
+       * so a sender should know its own commit by the file's GitHub hash,
+       * not by comparing pages.
        */
       readBack: ImportedPage;
     }
@@ -179,11 +187,11 @@ export function writePageToMarkdownFile(
     ...editedBlocks.slice(0, editedBlocks.length - trailing),
   ];
   const owners = spanOwners(map);
-  const slots = slotsBySpan(map, draft);
+  const slots = slotsByBlock(map, draft);
   const style = fileStyle(map.body);
 
-  const body = stitchBody(map, before, after, owners, (blocks, spans) => {
-    reverse.spellFrom(spans.flatMap((span) => itemAt(slots, span) ?? []));
+  const body = stitchBody(map, before, after, owners, (blocks, replaced) => {
+    reverse.spellFrom(replaced.flatMap((block) => itemAt(slots, block) ?? []));
     return pageBlocksToMarkdown(blocks, {
       href: (href) => reverse.href(href),
       src: (src) => reverse.src(src),
@@ -311,18 +319,21 @@ function titleHeading(text: string, kept: boolean): PMNode {
 }
 
 /**
- * The reference slots each span's blocks hold, in file order, so a rewritten
- * block spells its links as the file did. Empty when the draft's blocks can't
- * be told apart by span.
+ * The reference slots each block of the stitched sequence holds, in file
+ * order, so a rewritten block spells its links as the file did. Empty when
+ * the draft's blocks can't be told apart.
  */
-function slotsBySpan(
+function slotsByBlock(
   map: MarkdownSourceMap,
   draft: MarkdownImportDraft,
 ): number[][] {
-  const bySpan = map.spans.map((): number[] => []);
-  const owners = spanOwners(map).slice(map.titleTaken ? 1 : 0);
+  const owners = spanOwners(map);
+  const byBlock = owners.map((): number[] => []);
+  const title = map.titleTaken ? 1 : 0;
   const blocks = withoutEmptyParagraphs(draft.doc.content);
-  if (blocks.length !== owners.length + map.trailingBlocks) return bySpan;
+  if (blocks.length !== owners.length - title + map.trailingBlocks) {
+    return byBlock;
+  }
   const prefix = draft.referencePrefix;
   const read = (attrs: Record<string, unknown> | undefined, into: number[]) => {
     for (const value of Object.values(attrs ?? {})) {
@@ -336,12 +347,12 @@ function slotsBySpan(
     for (const mark of node.marks ?? []) read(mark.attrs, into);
     for (const child of node.content ?? []) visit(child, into);
   };
-  owners.forEach((owner, index) => {
-    const block = itemAt(blocks, index);
-    const into = itemAt(bySpan, owner);
-    if (block && into) visit(block, into);
+  byBlock.forEach((into, index) => {
+    const block = itemAt(blocks, index - title);
+    if (block) visit(block, into);
   });
-  return bySpan;
+  // A link whose text changes formatting marks each piece with its slot.
+  return byBlock.map((slots) => [...new Set(slots)]);
 }
 
 /** The span each block of the stitched sequence came from, in order. */
@@ -360,7 +371,7 @@ type Stitched =
 /**
  * The new body: each span whose blocks the page still holds in a row keeps
  * its text, and the blocks between them are written fresh in place of the
- * spans they replace, which `write` is told.
+ * old blocks they replace, which `write` is told by their place in `before`.
  */
 function stitchBody(
   map: MarkdownSourceMap,
@@ -369,7 +380,7 @@ function stitchBody(
   owners: readonly number[],
   write: (
     blocks: PMNode[],
-    spans: readonly number[],
+    replaced: readonly number[],
   ) => { markdown: string; problems: string[] },
 ): Stitched {
   const match = alignBlocks(before.map(blockKey), after.map(blockKey));
@@ -417,9 +428,9 @@ function stitchBody(
     parts.push(map.body.slice(span.start, span.end));
     previousSpan = index;
   };
-  const writeFresh = (blocks: PMNode[], spans: readonly number[]) => {
+  const writeFresh = (blocks: PMNode[], replaced: readonly number[]) => {
     if (!blocks.length) return;
-    const written = write(blocks, spans);
+    const written = write(blocks, replaced);
     problems.push(...written.problems);
     const markdown = written.markdown.replace(/\n+$/, "");
     if (markdown) {
@@ -429,40 +440,52 @@ function stitchBody(
     }
   };
   // Definitions and comments show nothing, and a comment usually speaks to
-  // what follows it, so each stays above the block it was above. Text added
-  // at the end of the page goes above those that end the file.
+  // what follows it, so each stays above the block it was above: each new
+  // block is placed after the old block it most resembles, and a new block
+  // that resembles none follows the one before it. Text added at the end of
+  // the page goes above the definitions and comments that end the file.
   const flush = (until: number) => {
     const fresh = after.slice(next, until);
     next = until;
-    if (fresh.length === runBlocks) {
-      // As many blocks as the spans made: each takes the place of one.
-      let from = 0;
-      let taken = 0;
-      let covered = 0;
-      const spansBefore = (at: number) => {
-        const spans: number[] = [];
-        while (covered < at) {
-          const span = itemAt(run, taken);
-          if (span === undefined) break;
-          spans.push(span);
-          covered += itemAt(map.spans, span)?.blocks ?? 0;
-          taken++;
-        }
-        return spans;
-      };
-      for (const { span, at } of held) {
-        writeFresh(fresh.slice(from, at), spansBefore(at));
-        from = Math.max(from, at);
-        writeSpan(span);
+    const old: PMNode[] = [];
+    const places: number[] = [];
+    for (const span of run) {
+      const first = itemAt(firstBlock, span) ?? 0;
+      const count = itemAt(map.spans, span)?.blocks ?? 0;
+      for (let place = first; place < first + count; place++) {
+        const block = itemAt(before, place);
+        if (!block) continue;
+        old.push(block);
+        places.push(place);
       }
-      writeFresh(fresh.slice(from), spansBefore(runBlocks));
+    }
+    if (!old.length) {
+      writeFresh(fresh, []);
+      for (const { span } of held) writeSpan(span);
     } else {
-      // Blocks were added or removed, so only those above every rewritten
-      // span know their place.
-      const leading = ({ at }: { at: number }) => at === 0 && runBlocks > 0;
-      for (const { span } of held.filter(leading)) writeSpan(span);
-      writeFresh(fresh, run);
-      for (const entry of held) if (!leading(entry)) writeSpan(entry.span);
+      const groups = old.map((): PMNode[] => []);
+      let anchor = 0;
+      matchBlocks(old, fresh).forEach((match, index) => {
+        if (match !== -1) anchor = match;
+        const block = itemAt(fresh, index);
+        if (block) itemAt(groups, anchor)?.push(block);
+      });
+      const starts = groups.flatMap((group, at) => (group.length ? [at] : []));
+      let waiting = 0;
+      for (const [at, group] of groups.entries()) {
+        for (let entry = itemAt(held, waiting); entry?.at === at; ) {
+          writeSpan(entry.span);
+          entry = itemAt(held, ++waiting);
+        }
+        if (!group.length) continue;
+        // The old blocks this group replaces, from the one it follows up to
+        // the next group's, so it can spell their links as they were.
+        const position = starts.indexOf(at);
+        const from = position === 0 ? 0 : at;
+        const to = itemAt(starts, position + 1) ?? old.length;
+        writeFresh(group, places.slice(from, to));
+      }
+      for (const { span } of held.slice(waiting)) writeSpan(span);
     }
     run = [];
     runBlocks = 0;
@@ -585,6 +608,100 @@ export function alignBlocks(
   return match;
 }
 
+/**
+ * For each block of `fresh`, the index of the block of `old` it replaces, or
+ * -1: blocks of one type whose words mostly agree, paired in order so the
+ * pairs resemble each other most in total. Past a size it can't search,
+ * nothing is paired.
+ */
+function matchBlocks(
+  old: readonly PMNode[],
+  fresh: readonly PMNode[],
+): number[] {
+  const matched = fresh.map(() => -1);
+  const rows = fresh.length;
+  const columns = old.length;
+  if (!rows || !columns || rows * columns > 40_000) return matched;
+
+  const oldWords = old.map(blockWords);
+  const freshWords = fresh.map(blockWords);
+  const likeness = new Float64Array(rows * columns);
+  for (const [i, block] of fresh.entries()) {
+    for (const [j, other] of old.entries()) {
+      if (block.type !== other.type) continue;
+      const score = dice(
+        itemAt(freshWords, i) ?? new Map(),
+        itemAt(oldWords, j) ?? new Map(),
+      );
+      if (score >= 0.3) likeness[i * columns + j] = score;
+    }
+  }
+  const like = (i: number, j: number) => itemAt(likeness, i * columns + j) ?? 0;
+
+  const width = columns + 1;
+  const table = new Float64Array((rows + 1) * width);
+  // The most likeness pairs from (i, j) on can add up to; 0 past either end.
+  const best = (i: number, j: number) => itemAt(table, i * width + j) ?? 0;
+  for (let i = rows - 1; i >= 0; i--) {
+    for (let j = columns - 1; j >= 0; j--) {
+      const pair = like(i, j);
+      table[i * width + j] = Math.max(
+        best(i + 1, j),
+        best(i, j + 1),
+        pair ? pair + best(i + 1, j + 1) : 0,
+      );
+    }
+  }
+  let i = 0;
+  let j = 0;
+  while (i < rows && j < columns) {
+    const pair = like(i, j);
+    if (pair && best(i, j) === pair + best(i + 1, j + 1)) {
+      matched[i] = j;
+      i++;
+      j++;
+    } else if (best(i + 1, j) >= best(i, j + 1)) {
+      i++;
+    } else {
+      j++;
+    }
+  }
+  return matched;
+}
+
+/** The words of a block, and the links and images it holds, with counts. */
+function blockWords(block: PMNode): Map<string, number> {
+  const words = new Map<string, number>();
+  const add = (word: string) => words.set(word, (words.get(word) ?? 0) + 1);
+  const visit = (node: PMNode) => {
+    const alt: unknown = node.attrs?.alt;
+    const text = `${node.text ?? ""} ${typeof alt === "string" ? alt : ""}`;
+    for (const [word] of text.toLowerCase().matchAll(/[\p{L}\p{N}]+/gu)) {
+      add(word);
+    }
+    const src: unknown = node.attrs?.src;
+    if (typeof src === "string") add(`\u0000${src}`);
+    for (const mark of node.marks ?? []) {
+      if (mark.type === "link") add(`\u0000${String(mark.attrs?.href ?? "")}`);
+    }
+    for (const child of node.content ?? []) visit(child);
+  };
+  visit(block);
+  return words;
+}
+
+/** How much two bags of words share, from 0 to 1. */
+function dice(a: ReadonlyMap<string, number>, b: ReadonlyMap<string, number>) {
+  let size = 0;
+  let shared = 0;
+  for (const count of a.values()) size += count;
+  for (const [word, count] of b) {
+    size += count;
+    shared += Math.min(count, a.get(word) ?? 0);
+  }
+  return size ? (2 * shared) / size : 1;
+}
+
 function blockKey(block: PMNode): string {
   const title = block.type === "heading" ? block.attrs?.title : undefined;
   if (title === "kept" || title === "new") {
@@ -598,9 +715,11 @@ function withoutEmptyParagraphs(blocks: readonly PMNode[]): PMNode[] {
   return blocks.filter((block) => !isEmptyParagraph(block));
 }
 
+/** A blank paragraph with a background color shows, so it isn't empty. */
 function isEmptyParagraph(block: PMNode): boolean {
   return (
     block.type === "paragraph" &&
+    !String(block.attrs?.color ?? "").endsWith("_bg") &&
     (block.content ?? []).every(
       (node) => node.type === "text" && !(node.text ?? "").trim(),
     )
@@ -686,12 +805,14 @@ class ReferenceWriter {
   private spellings = new Map<string, string[]>();
   /** Files the original reads that the last sync didn't store. */
   private readonly unstored = new Set<string>();
+  private readonly links: Readonly<Record<string, string>>;
 
   constructor(
     private readonly sourcePath: string,
     private readonly draft: MarkdownImportDraft,
     references: FileReferences,
   ) {
+    this.links = references.links;
     for (const [path, id] of Object.entries(references.links)) {
       this.pathByPage.set(id, path);
     }
@@ -748,7 +869,12 @@ class ReferenceWriter {
     };
   }
 
-  /** The reference slots of the blocks about to be rewritten, in order. */
+  /**
+   * The reference slots of the blocks about to be rewritten, in order. Each
+   * is queued under what it became in Content, the way the last sync
+   * resolved it, so twin images and links that differ only in a query or
+   * title keep their own spellings.
+   */
   spellFrom(slots: readonly number[]) {
     this.spellings = new Map();
     for (const index of slots) {
@@ -756,11 +882,20 @@ class ReferenceWriter {
       if (!slot || slot.role === "wiki" || slot.reference.kind !== "relative") {
         continue;
       }
-      const fragment =
-        slot.role === "link"
-          ? fragmentOf(splitReferenceSuffix(slot.written).suffix)
-          : "";
-      const key = `${slot.role}:${slot.reference.path}${fragment}`;
+      const { path } = slot.reference;
+      let key: string | undefined;
+      if (slot.role === "asset") {
+        const url = this.urlByPath.get(path);
+        if (url) key = `asset:${url}`;
+      } else if (isMarkdownFilePath(path)) {
+        const id = this.links[path];
+        const fragment = fragmentOf(splitReferenceSuffix(slot.written).suffix);
+        if (id) key = `link:/page/${id}${fragment}`;
+      } else {
+        const url = this.urlByPath.get(path);
+        if (url) key = `link:${url}`;
+      }
+      if (key === undefined) continue;
       const queue = this.spellings.get(key);
       if (queue) queue.push(slot.written);
       else this.spellings.set(key, [slot.written]);
@@ -768,6 +903,8 @@ class ReferenceWriter {
   }
 
   href(href: string): string {
+    const spelled = this.spellings.get(`link:${href}`)?.shift();
+    if (spelled !== undefined) return spelled;
     const page = /^\/page\/([^/?#]+)(#.*)?$/.exec(href);
     if (page) {
       const id = itemAt(page, 1);
@@ -780,24 +917,19 @@ class ReferenceWriter {
   }
 
   src(src: string): string | null {
+    const spelled = this.spellings.get(`asset:${src}`)?.shift();
+    if (spelled !== undefined) return spelled;
     const paths = this.pathsByAsset.get(src);
     if (paths) return this.spell("asset", paths, "");
     return /^https?:\/\//i.test(src) ? src : null;
   }
 
-  /**
-   * How the rewritten blocks spelled the next reference to one of `paths`,
-   * or else how the file first spelled it.
-   */
+  /** How the file first spelled a reference to one of `paths`. */
   private spell(
     role: SpelledRole,
     paths: readonly string[],
     fragment: string,
   ): string {
-    for (const path of paths) {
-      const spelled = this.spellings.get(`${role}:${path}${fragment}`)?.shift();
-      if (spelled !== undefined) return spelled;
-    }
     const written = role === "link" ? this.writtenLinks : this.writtenAssets;
     for (const path of paths) {
       const exact = written.get(path + fragment);

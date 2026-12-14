@@ -377,11 +377,14 @@ class BodySplicer {
     segment: SegmentSplice,
   ): boolean {
     const mark = this.edits.length;
+    // The desired body has LF line endings even when the file uses CRLF.
+    const lines = (raw: string) => raw.replace(/\r\n?/g, "\n");
+    const originalRaws = originals.map((node) => lines(this.orig.raw(node)));
+    const nextRaws = nexts.map((node) => lines(this.next.raw(node)));
     const regions = diffSequences(
       originals.map((node) => this.orig.key(node)),
       nexts.map((node) => this.next.key(node)),
-      (a, b) =>
-        this.orig.raw(must(originals[a])) === this.next.raw(must(nexts[b])),
+      (a, b) => originalRaws[a] === nextRaws[b],
     );
     for (const region of regions) {
       if (region.kind === "equal") continue;
