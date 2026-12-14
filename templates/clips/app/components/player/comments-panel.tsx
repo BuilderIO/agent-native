@@ -3,6 +3,7 @@ import {
   useAvatarUrl,
 } from "@agent-native/core/client/hooks";
 import { useFormatters, useT } from "@agent-native/core/client/i18n";
+import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import type { ReviewMention } from "@agent-native/core/review/types";
 import { CommentBody } from "@agent-native/toolkit/app/review";
 import {
@@ -35,6 +36,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { isCommentKeyUsed, newCommentKey } from "@/lib/comment-key";
 import { cn } from "@/lib/utils";
 
 import { COMMENT_ACCESS_TOKEN_HEADER } from "../../../shared/comment-access";
@@ -58,13 +60,15 @@ import { REACTION_EMOJIS } from "./reaction-emojis";
 import { msToClock } from "./scrubber";
 
 function makeTempId() {
-  if (
-    typeof crypto !== "undefined" &&
-    typeof crypto.randomUUID === "function"
-  ) {
-    return `temp_${crypto.randomUUID()}`;
-  }
-  return `temp_${Math.random().toString(36).slice(2)}${Date.now().toString(36)}`;
+  return `temp_${newCommentKey()}`;
+}
+
+function resendIdentity(vars: object) {
+  return JSON.stringify({
+    ...vars,
+    idempotencyKey: undefined,
+    authorName: undefined,
+  });
 }
 
 type CommentsLens = {
@@ -113,6 +117,7 @@ type AddCommentVars = {
   threadId?: string | undefined;
   parentId?: string | undefined;
   mentions?: unknown;
+  idempotencyKey?: string | undefined;
 };
 
 type FailedSend = {
@@ -291,6 +296,9 @@ export function CommentsPanel(props: CommentsPanelProps) {
   const [editMentions, setEditMentions] = useState<ReviewMention[]>([]);
   // Composers clear on send, so a failed add needs what was sent to put back.
   const sentDraftsRef = useRef(new WeakMap<object, SentDraft>());
+  const resendKeysRef = useRef(
+    new Map<"comment" | "reply", { vars: string; key: string }>(),
+  );
   const composerDraftsRef = useRef({
     comment: draft,
     reply: replyDraft,
@@ -522,6 +530,12 @@ export function CommentsPanel(props: CommentsPanelProps) {
     }
     setSendFailed(composer);
     live[composer] = sent.value;
+    if (vars.idempotencyKey) {
+      resendKeysRef.current.set(composer, {
+        vars: resendIdentity(vars),
+        key: vars.idempotencyKey,
+      });
+    }
     if (sent.replyTo) {
       setReplyTo(sent.replyTo);
       setReplyDraft(sent.value);
@@ -535,7 +549,7 @@ export function CommentsPanel(props: CommentsPanelProps) {
 
   const addComment = useActionMutation("add-comment", {
     headers: commentHeaders,
-    errorNotification: "shared",
+    errorNotification: "caller",
     onMutate: async (vars: any) => {
       const optimistic = optimisticComment(vars);
       const tempId = optimistic.id;
@@ -551,7 +565,13 @@ export function CommentsPanel(props: CommentsPanelProps) {
       );
       return context;
     },
-    onError: (_err, vars, ctx) => {
+    onError: (err, vars, ctx) => {
+      if (isCommentKeyUsed(err)) {
+        rollbackComments(ctx as CommentsMutationContext | undefined);
+        void queryClient.invalidateQueries({ queryKey });
+        return;
+      }
+      reportWriteFailure(err);
       refuseCommentAccess();
       rollbackComments(ctx as CommentsMutationContext | undefined);
       restoreSentDraft(vars);
@@ -559,11 +579,13 @@ export function CommentsPanel(props: CommentsPanelProps) {
     onSuccess: (data: any, _vars, ctx: any) => {
       if (!ctx?.tempId || !data?.id) return;
       patchComments((list) =>
-        list.map((c) =>
-          c.id === ctx.tempId
-            ? { ...c, id: data.id, threadId: data.threadId ?? c.threadId }
-            : c,
-        ),
+        list.some((c) => c.id === data.id)
+          ? list.filter((c) => c.id !== ctx.tempId)
+          : list.map((c) =>
+              c.id === ctx.tempId
+                ? { ...c, id: data.id, threadId: data.threadId ?? c.threadId }
+                : c,
+            ),
       );
     },
   });
@@ -829,7 +851,7 @@ export function CommentsPanel(props: CommentsPanelProps) {
       onUnauthenticated("comment");
       return;
     }
-    const vars = target
+    const unkeyed = target
       ? {
           recordingId,
           content: text,
@@ -846,6 +868,14 @@ export function CommentsPanel(props: CommentsPanelProps) {
           ...mentionArgs(value, draftMentions),
           ...(currentUserName ? { authorName: currentUserName } : {}),
         };
+    const composer = target ? "reply" : "comment";
+    const resend = resendKeysRef.current.get(composer);
+    resendKeysRef.current.delete(composer);
+    const vars = {
+      ...unkeyed,
+      idempotencyKey:
+        resend?.vars === resendIdentity(unkeyed) ? resend.key : newCommentKey(),
+    };
     sentDraftsRef.current.set(vars, {
       value,
       mentions: target ? replyMentions : draftMentions,
