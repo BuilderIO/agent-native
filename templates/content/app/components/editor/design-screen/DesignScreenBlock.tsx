@@ -136,6 +136,8 @@ function DesignScreenView({
 }) {
   const t = useT();
   const { locale } = useLocale();
+  // A page shown in a chat sends no events of its own.
+  const tracks = useChatMedia() === null;
   const pinnedOn = useMemo(() => {
     const date = new Date(data.capturedAt);
     return Number.isNaN(date.getTime())
@@ -172,7 +174,11 @@ function DesignScreenView({
         href={data.screen.url}
         target="_blank"
         rel="noopener noreferrer"
-        onClick={() => trackEvent("design_screen_comments_opened", {})}
+        onClick={
+          tracks
+            ? () => trackEvent("design_screen_comments_opened", {})
+            : undefined
+        }
         className="rounded-md px-2 py-1 text-xs text-muted-foreground underline-offset-2 hover:bg-muted hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         {status.openComments === 1
@@ -187,7 +193,7 @@ function DesignScreenView({
       meta={meta}
       href={data.screen.url}
       openLabel={t("designScreen.openInDesign")}
-      onOpen={() => trackEvent("design_screen_opened", {})}
+      onOpen={tracks ? () => trackEvent("design_screen_opened", {}) : undefined}
       actions={
         comments || actions ? (
           <>
