@@ -185,9 +185,9 @@ export async function runRecurringSweepHandlers(
   if (timeoutId) clearTimeout(timeoutId);
   const failed: string[] = [];
   const failureDetails: RecurringSweepFailureDetail[] = [];
-  outcomes.forEach((outcome, index) => {
+  snapshot.forEach(([id, , allowedSteps], index) => {
+    const outcome = outcomes[index];
     if (outcome.status === "fulfilled") return;
-    const [id, , allowedSteps] = snapshot[index]!;
     console.error(`[recurring-sweep] handler ${id} failed:`, outcome.reason);
     failed.push(id);
     const steps = safeFailureSteps(outcome.reason, allowedSteps);
