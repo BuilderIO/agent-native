@@ -34,11 +34,14 @@ const ptBR = {
   store: {
     title: "Aplicativos que se adaptam a cada pessoa",
     tagline: "Baixe e modifique aplicativos com agentes.",
+    demo: "Prévia do conceito · Personalize suas ferramentas.",
+    steps: "Baixe. Modifique. Peça.",
     start: "Comece com um aplicativo de código aberto que você já quer usar.",
     browseAll: "Ver todos os aplicativos",
-    photoTitle: "Veja o PhotoCraft em ação.",
-    photoEdit:
-      "Use a camada de ajuste de matiz e saturação do PhotoCraft para transformar os azuis em verde-azulado. Oculte e exiba a camada para comparar.",
+    mods: "Prévia da loja de mods",
+    ask: "Peça o recurso que você queria.",
+    focus:
+      "“Mova a barra para cima e adicione um botão Só texto para editar sem arrastar a arte.”",
     create: "Crie seu próprio aplicativo.",
     framework:
       "Com o framework Agent-Native, pessoas e agentes usam as mesmas ferramentas e dados para personalizar o aplicativo juntos.",
@@ -58,6 +61,7 @@ const ptBR = {
     all: "Todos os aplicativos",
     get: "Baixar Agent-Native",
     source: "Ver código-fonte",
+    concept: "Prévia do conceito",
     explore: "Explore mais",
     open: "Abrir {{app}}",
     desktop: "Prévia para desktop",
@@ -65,6 +69,17 @@ const ptBR = {
     project: "Projeto original",
     pause: "Pausar demonstração do {{app}}",
     play: "Reproduzir demonstração do {{app}}",
+    view: "Ver app",
+    selectionTitle: "Mostre o que quer mudar.",
+    selectionBody:
+      "Selecione um objeto para vê-lo no chat. Neste conceito, mencionar @Claude em um comentário altera só o sol.",
+    installTitle: "Experimente antes de manter.",
+    installBody:
+      "Teste Simple Sidebar no T3 Code. Revise a alteração, confira a prévia no app e mantenha ou reverta a mudança.",
+    sidebarMod: "Fixe conversas e veja respostas rapidamente.",
+    pickerMod: "Mostre ao agente qual elemento da página alterar.",
+    cornersMod: "Deixe os cantos de botões e campos mais retos.",
+    scrollMod: "Agarre as barras de rolagem com mais facilidade.",
     summaries: {
       figcraft: "Crie interfaces e protótipos interativos.",
       photocraft: "Edite fotos, máscaras e camadas PSD.",

@@ -34,11 +34,14 @@ const koKR = {
   store: {
     title: "한 사람 한 사람에게 맞춰지는 앱",
     tagline: "에이전트와 함께 앱을 다운로드하고 수정하세요.",
+    demo: "콘셉트 미리보기 · 내 도구를 맞춤 설정하세요.",
+    steps: "다운로드하고 수정하고 요청하세요.",
     start: "이미 써 보고 싶었던 오픈 소스 앱으로 시작하세요.",
     browseAll: "모든 앱 보기",
-    photoTitle: "PhotoCraft 편집 과정 보기",
-    photoEdit:
-      "PhotoCraft에 내장된 색조·채도 조정 레이어로 파란색을 청록색으로 바꿔 보세요. 레이어를 켜고 끄며 비교할 수 있습니다.",
+    mods: "모드 스토어 미리보기",
+    ask: "원하던 기능을 요청하세요.",
+    focus:
+      "“도구 모음을 위로 옮기고 그림을 건드리지 않고 글을 수정할 수 있게 텍스트 전용 버튼을 추가해 줘.”",
     create: "나만의 앱을 만드세요.",
     framework:
       "Agent-Native 프레임워크로 사람과 에이전트가 같은 도구와 데이터를 사용해 함께 앱을 맞춤 설정합니다.",
@@ -58,6 +61,7 @@ const koKR = {
     all: "모든 앱",
     get: "Agent-Native 다운로드",
     source: "소스 보기",
+    concept: "콘셉트 미리보기",
     explore: "더 둘러보기",
     open: "{{app}} 열기",
     desktop: "데스크톱 미리보기",
@@ -65,6 +69,17 @@ const koKR = {
     project: "원본 프로젝트",
     pause: "{{app}} 데모 일시 정지",
     play: "{{app}} 데모 재생",
+    view: "앱 보기",
+    selectionTitle: "바꿀 대상을 선택하세요.",
+    selectionBody:
+      "선택한 대상이 채팅에 표시됩니다. 이 예시에서는 댓글에 @Claude 를 태그하면 해만 바뀝니다.",
+    installTitle: "기능을 먼저 써 보세요.",
+    installBody:
+      "T3 Code에서 Simple Sidebar의 변경 사항을 검토하고 앱에서 미리 본 후 유지하거나 되돌리세요.",
+    sidebarMod: "채팅을 고정하고 답장을 한눈에 확인하세요.",
+    pickerMod: "에이전트에게 바꿀 페이지 요소를 알려 주세요.",
+    cornersMod: "버튼과 입력란의 모서리를 각지게 만드세요.",
+    scrollMod: "스크롤 막대를 더 쉽게 잡으세요.",
     summaries: {
       figcraft: "인터페이스와 인터랙티브 프로토타입 설계.",
       photocraft: "사진과 마스크, PSD 레이어 편집.",

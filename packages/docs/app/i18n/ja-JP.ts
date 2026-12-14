@@ -34,11 +34,14 @@ const jaJP = {
   store: {
     title: "一人ひとりに合わせて変わるアプリ",
     tagline: "エージェントとアプリをダウンロードしてカスタマイズ。",
+    demo: "コンセプト映像 · ツールを自分好みに。",
+    steps: "ダウンロード。改造。リクエスト。",
     start: "使ってみたいオープンソースのアプリから始めましょう。",
     browseAll: "すべてのアプリを見る",
-    photoTitle: "PhotoCraft の操作を見てみよう。",
-    photoEdit:
-      "PhotoCraft 標準の色相・彩度調整レイヤーで青を青緑に変えます。レイヤーの表示を切り替えて違いを比べましょう。",
+    mods: "Modストアのプレビュー",
+    ask: "欲しかった機能を頼んでみよう。",
+    focus:
+      "「ツールバーを上に移動して、イラストを動かさずに文章を編集できる文字専用ボタンを追加して」",
     create: "自分だけのアプリを作ろう。",
     framework:
       "Agent-Native フレームワークなら、人とエージェントが同じツールとデータを使って一緒にアプリをカスタマイズできます。",
@@ -58,6 +61,7 @@ const jaJP = {
     all: "すべてのアプリ",
     get: "Agent-Native をダウンロード",
     source: "ソースを見る",
+    concept: "コンセプト映像",
     explore: "さらに見る",
     open: "{{app}} を開く",
     desktop: "デスクトッププレビュー",
@@ -65,6 +69,17 @@ const jaJP = {
     project: "元のプロジェクト",
     pause: "{{app}} デモを一時停止",
     play: "{{app}} デモを再生",
+    view: "アプリを見る",
+    selectionTitle: "変えたい箇所を選ぶ。",
+    selectionBody:
+      "選択したオブジェクトがチャットに表示されます。このコンセプトでは、コメントで @Claude に頼むと太陽だけが変わります。",
+    installTitle: "機能を試してから決める。",
+    installBody:
+      "T3 Code で Simple Sidebar の変更を確認し、プレビューしてから保存するか元に戻せます。",
+    sidebarMod: "チャットを固定し、返信をひと目で確認。",
+    pickerMod: "ページ上で変更したい要素をエージェントに指定。",
+    cornersMod: "ボタンや入力欄の角を四角くします。",
+    scrollMod: "スクロールバーをつかみやすくします。",
     summaries: {
       figcraft: "画面と対話型プロトタイプを設計。",
       photocraft: "写真、マスク、PSDレイヤーを編集。",

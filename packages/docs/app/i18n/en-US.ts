@@ -31,12 +31,17 @@ const enUS = {
   },
   store: {
     title: "Apps that adapt to every person",
-    tagline: "Download and modify apps with agents.",
-    start: "Start with an open-source app you already want to use.",
+    tagline:
+      "Install mods or describe a change and watch your agent build it in the app.",
+    demo: "Concept preview · Change the tools you work with.",
+    steps: "One agent, many apps.",
+    start:
+      "Browse open-source apps and see which ones you can customize in Agent-Native.",
     browseAll: "Browse all apps",
-    photoTitle: "Watch PhotoCraft in action.",
-    photoEdit:
-      "Use PhotoCraft’s built-in Hue/Saturation adjustment layer to turn the blues teal. Toggle the layer to compare the two versions.",
+    mods: "Mod Store preview",
+    ask: "Describe a change. See it in the app.",
+    focus:
+      "“Move my toolbar to the top and add a Text only button so I can edit copy without grabbing the artwork.”",
     create: "Create your own app.",
     framework:
       "Build with the Agent-Native framework so people and agents can use the same tools, work on the same data, and customize the app together.",
@@ -55,6 +60,7 @@ const enUS = {
     all: "All apps",
     get: "Download Agent-Native",
     source: "View source",
+    concept: "Concept preview",
     explore: "More to explore",
     open: "Open {{app}}",
     desktop: "Desktop preview",
@@ -62,6 +68,17 @@ const enUS = {
     project: "Source project",
     pause: "Pause {{app}} demo",
     play: "Play {{app}} demo",
+    view: "View app",
+    selectionTitle: "Point to what you mean.",
+    selectionBody:
+      "In supported apps, selections appear in chat by default. In this concept, tagging @Claude in a comment changes just the sun.",
+    installTitle: "Install a feature. Keep it if it works.",
+    installBody:
+      "Try Simple Sidebar in T3 Code. Review the change, preview it in the app, then keep it or roll back.",
+    sidebarMod: "Pin your chats and spot replies at a glance.",
+    pickerMod: "Point to a page element to show your agent what to change.",
+    cornersMod: "Give buttons and fields sharper corners.",
+    scrollMod: "Make scrollbars easier to grab.",
     summaries: {
       figcraft: "Design interfaces and interactive prototypes.",
       photocraft: "Edit photos, masks and layered PSD files.",

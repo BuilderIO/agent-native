@@ -34,11 +34,14 @@ const frFR = {
   store: {
     title: "Des applications qui s’adaptent à chacun",
     tagline: "Téléchargez et modifiez des applications avec des agents.",
+    demo: "Aperçu du concept · Adaptez vos outils.",
+    steps: "Téléchargez. Modifiez. Demandez.",
     start: "Partez d’une application libre qui vous plaît déjà.",
     browseAll: "Voir toutes les applications",
-    photoTitle: "Découvrez PhotoCraft en action.",
-    photoEdit:
-      "Avec le calque de réglage Teinte/Saturation intégré à PhotoCraft, changez les bleus en turquoise. Masquez puis réaffichez le calque pour comparer.",
+    mods: "Aperçu de la boutique de mods",
+    ask: "Demandez la fonction qui vous manque.",
+    focus:
+      "« Place la barre en haut et ajoute un bouton Texte seul pour modifier le texte sans déplacer les illustrations. »",
     create: "Créez votre application.",
     framework:
       "Avec le framework Agent-Native, utilisateurs et agents partagent outils et données pour personnaliser l’application ensemble.",
@@ -58,6 +61,7 @@ const frFR = {
     all: "Toutes les applications",
     get: "Télécharger Agent-Native",
     source: "Voir le code source",
+    concept: "Aperçu du concept",
     explore: "À découvrir aussi",
     open: "Ouvrir {{app}}",
     desktop: "Aperçu sur ordinateur",
@@ -65,6 +69,17 @@ const frFR = {
     project: "Projet source",
     pause: "Suspendre la démo {{app}}",
     play: "Lire la démo {{app}}",
+    view: "Voir l’app",
+    selectionTitle: "Montrez ce que vous voulez changer.",
+    selectionBody:
+      "Sélectionnez un objet pour le joindre au chat. Dans cette démo, un commentaire adressé à @Claude modifie uniquement le soleil.",
+    installTitle: "Testez une fonction avant de la garder.",
+    installBody:
+      "Essayez Simple Sidebar dans T3 Code. Examinez la modification, testez-la dans l’app puis gardez-la ou annulez-la.",
+    sidebarMod: "Épinglez vos discussions et repérez les réponses.",
+    pickerMod: "Indiquez à votre agent quel élément modifier sur la page.",
+    cornersMod: "Réduisez l’arrondi des boutons et des champs.",
+    scrollMod: "Saisissez plus facilement les barres de défilement.",
     summaries: {
       figcraft: "Créez des interfaces et prototypes interactifs.",
       photocraft: "Retouchez photos, masques et calques PSD.",
