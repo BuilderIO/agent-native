@@ -2972,7 +2972,8 @@ export const interactCaptureBridgeScript: string = `"use strict";
             isVisualNode: function(el) {
               return !/^(script|style|template|noscript|link|meta|title)$/i.test(
                 el.tagName
-              ) && !isOverlay(el);
+              ) && !isOverlay(el) && // Sonner's empty toast region is app chrome, not a screen layer.
+              !el.matches('section[aria-label^="Notifications"][aria-live]');
             },
             nodeIdFor,
             decorateClone: withCodeLocations ? function(source, _clone, nodeId) {
