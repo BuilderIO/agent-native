@@ -50,7 +50,7 @@ function panelFailureMessage(result: unknown): string | null {
 
 export default defineAction({
   description:
-    "Export one accessible Analytics SQL dashboard panel's underlying query results (any chart type, up to 100,000 rows and 1,000,000 cells) to a newly created Google Sheet using the connected Google Sheets account. Charts export their raw query rows, not the drawn series. Fails instead of writing a partial sheet when the query returned only part of its rows. Returns the Sheet URL, spreadsheet id, row count, and export metadata.",
+    "Export one accessible Analytics SQL dashboard panel's underlying query results (any chart type, up to 100,000 rows and 1,000,000 cells) to a newly created Google Sheet using the connected Google Sheets account. Charts export their raw query rows, not the drawn series. Fails instead of writing a partial sheet when the query returned only part of its rows; a source's own page limit (one BigQuery result page of about 10 MB, 5,000 rows for first-party analytics, one GA4 page) can stop an export below 100,000 rows. Returns the Sheet URL, spreadsheet id, row count, and export metadata.",
   schema: z.object({
     dashboardId: z.string().trim().min(1).describe("The SQL dashboard ID"),
     panelId: z.string().trim().min(1).describe("The panel ID"),

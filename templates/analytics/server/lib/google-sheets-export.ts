@@ -105,8 +105,8 @@ function writeBatches(values: SheetRow[]): SheetRow[][] {
   let batch: SheetRow[] = [];
   let bytes = 0;
   for (const row of values) {
-    // The comma that joins it to the previous row counts too.
-    const rowBytes = JSON.stringify(row).length + 1;
+    // UTF-8 bytes, plus the comma that joins it to the previous row.
+    const rowBytes = Buffer.byteLength(JSON.stringify(row)) + 1;
     if (batch.length > 0 && bytes + rowBytes > MAX_WRITE_BYTES) {
       batches.push(batch);
       batch = [];

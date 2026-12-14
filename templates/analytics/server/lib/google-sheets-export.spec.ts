@@ -184,7 +184,8 @@ describe("google-sheets-export", () => {
         },
       }));
     const rows = Array.from({ length: 30_000 }, (_, index) => ({
-      note: `row ${index} ${"x".repeat(80)}`,
+      // Multi-byte text: each "é" is one UTF-16 unit but two UTF-8 bytes.
+      note: `row ${index} ${"é".repeat(80)}`,
     }));
 
     const result = await exportDashboardPanelToGoogleSheet({
@@ -212,9 +213,9 @@ describe("google-sheets-export", () => {
     let nextRow = 1;
     for (const write of writes) {
       expect(write.range).toBe(`'Sheet1'!A${nextRow}`);
-      expect(JSON.stringify(write.values).length).toBeLessThanOrEqual(
-        2_000_001,
-      );
+      expect(
+        Buffer.byteLength(JSON.stringify(write.values)),
+      ).toBeLessThanOrEqual(2_000_001);
       nextRow += write.values.length;
     }
     expect(nextRow).toBe(30_002);
