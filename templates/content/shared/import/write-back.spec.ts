@@ -66,6 +66,19 @@ function paragraph(value: string): PMNode {
   return { type: "paragraph", content: [text(value)] };
 }
 
+/** Every node of a type, in document order. */
+function nodesOfType(doc: PMDoc, type: string): PMNode[] {
+  const found: PMNode[] = [];
+  const visit = (nodes: readonly PMNode[]) => {
+    for (const node of nodes) {
+      if (node.type === type) found.push(node);
+      if (node.content) visit(node.content);
+    }
+  };
+  visit(doc.content);
+  return found;
+}
+
 /** Every text node holding `from`, in document order. */
 function textNodes(doc: PMDoc, from: string): PMNode[] {
   const found: PMNode[] = [];
@@ -200,6 +213,19 @@ describe("writing a page back to its Markdown file", () => {
       );
     });
 
+    it("keeps a heading in the body that reads like the new title as written", () => {
+      const original = "# Old\n\nNew\n===\n\nEnd.\n";
+      const { write } = synced(original);
+      expect(
+        written(
+          write((page) => {
+            page.title = "New";
+            replaceText(page.doc, "End", "Changed");
+          }),
+        ),
+      ).toBe("# New\n\nNew\n===\n\nChanged.\n");
+    });
+
     it("gives a page titled by its filename a heading of its own", () => {
       const original = "Just text.\n";
       const { page, write } = synced(original, "docs/setup-notes.md");
@@ -296,6 +322,68 @@ describe("writing a page back to its Markdown file", () => {
       expect(!result.ok && result.message).toContain(
         "an image added in Content",
       );
+    });
+
+    it("spells each link of a rewritten paragraph as that paragraph did", () => {
+      const original =
+        "See [first](./other.md?view=one)\nand [second](./other.md?view=two).\n";
+      const { write } = synced(original, "docs/guide.md", references);
+      expect(
+        written(write((page) => replaceText(page.doc, "See", "Read"))),
+      ).toBe(original.replace("See", "Read"));
+    });
+
+    it("writes a link to a stored image back as the image's path", () => {
+      const original = "See [the shot](img/shot.png) here.\n";
+      const { edit, write } = synced(original, "docs/guide.md", references);
+      expect(JSON.stringify(edit.doc)).toContain("/api/private-media/shot");
+      expect(
+        written(write((page) => replaceText(page.doc, "here", "there"))),
+      ).toBe(original.replace("here", "there"));
+    });
+
+    it("keeps both names of an image stored once for both", () => {
+      const original = "![A](a.png)\n\n![B](b.png)\n\nEnd.\n";
+      const twins: FileReferences = {
+        ...NO_REFERENCES,
+        assets: {
+          "docs/a.png": "/api/private-media/same",
+          "docs/b.png": "/api/private-media/same",
+        },
+      };
+      const { edit, write } = synced(original, "docs/guide.md", twins);
+      expect(nodesOfType(edit.doc, "image").map((n) => n.attrs?.src)).toEqual([
+        "/api/private-media/same",
+        "/api/private-media/same",
+      ]);
+      expect(write(() => {})).toMatchObject({ ok: true, changed: false });
+      const renamed = write((page) => {
+        nodesOfType(page.doc, "image")[0].attrs!.alt = "Alpha";
+      });
+      expect(written(renamed)).toBe(original.replace("[A]", "[Alpha]"));
+    });
+
+    it("refuses a link to an image in the folder the sync never stored", () => {
+      const original = "See [gone](./gone.png).\n\nIntro.\n";
+      const { write } = synced(original, "docs/guide.md", references);
+      // An image the file already linked to reads the same way it did.
+      expect(
+        written(write((page) => replaceText(page.doc, "Intro", "Start"))),
+      ).toBe(original.replace("Intro", "Start"));
+      const result = write((page) =>
+        page.doc.content.push({
+          type: "paragraph",
+          content: [
+            {
+              type: "text",
+              text: "Photo",
+              marks: [{ type: "link", attrs: { href: "./photo.png" } }],
+            },
+          ],
+        }),
+      );
+      expect(result).toMatchObject({ ok: false, reason: "unverifiable" });
+      expect(!result.ok && result.message).toContain("docs/photo.png");
     });
 
     it("computes relative paths between folders", () => {
@@ -401,6 +489,61 @@ describe("writing a page back to its Markdown file", () => {
         replaceText(page.doc, "Text with", "Words with"),
       );
       expect(!marker.ok && marker.reason).toBe("footnotes-changed");
+    });
+
+    it("edits a paragraph whose code shows a footnote marker", () => {
+      const original = "Use `[^id]` here.\n";
+      const { write } = synced(original);
+      expect(
+        written(write((page) => replaceText(page.doc, "here", "there"))),
+      ).toBe(original.replace("here", "there"));
+    });
+
+    it("keeps a comment above the block it was above", () => {
+      const ignore = "<!-- prettier-ignore -->\n\n-   Keep.\n";
+      expect(
+        written(
+          synced(ignore).write((page) =>
+            page.doc.content.unshift(paragraph("New.")),
+          ),
+        ),
+      ).toBe(`New.\n\n${ignore}`);
+      const between = "Alpha.\n\n<!-- note -->\n\nBeta.\n";
+      expect(
+        written(
+          synced(between).write((page) => {
+            replaceText(page.doc, "Alpha", "Alpha one");
+            replaceText(page.doc, "Beta", "Beta two");
+          }),
+        ),
+      ).toBe("Alpha one.\n\n<!-- note -->\n\nBeta two.\n");
+    });
+
+    it("leaves out blank paragraphs, which Markdown can't hold", () => {
+      const original = "One.\n\nTwo.\n";
+      const { write } = synced(original);
+      const blank = write((page) =>
+        page.doc.content.splice(1, 0, { type: "paragraph" }),
+      );
+      expect(blank).toMatchObject({ ok: true, changed: false, text: original });
+      expect(blank.ok && blank.readBack.doc.content).toHaveLength(2);
+      expect(
+        written(
+          write((page) => {
+            page.doc.content.splice(1, 0, { type: "paragraph" });
+            replaceText(page.doc, "Two", "Three");
+          }),
+        ),
+      ).toBe("One.\n\nThree.\n");
+    });
+
+    it("refuses a block color", () => {
+      const { write } = synced("Intro.\n");
+      const result = write((page) => {
+        page.doc.content[0].attrs = { color: "red" };
+      });
+      expect(result).toMatchObject({ ok: false, reason: "not-markdown" });
+      expect(!result.ok && result.message).toContain("a block color");
     });
 
     it("keeps link definitions at the end below text added there", () => {

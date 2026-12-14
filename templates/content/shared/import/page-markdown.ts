@@ -112,7 +112,19 @@ class BlockWriter {
     this.problems.push(text);
   }
 
+  /** A color or indent set on a block in Content, which Markdown can't write. */
+  private layout(node: PMNode) {
+    const color = node.attrs?.color;
+    // A callout's color says which GitHub alert it is.
+    if (node.type !== "notionCallout" && color && color !== "default") {
+      this.problem("a block color");
+    }
+    if ((Number(node.attrs?.indent) || 0) > 0)
+      this.problem("an indented block");
+  }
+
   private block(node: PMNode): RootContent[] {
+    this.layout(node);
     switch (node.type) {
       case "paragraph": {
         const children = this.inline(node.content ?? [], false);
@@ -176,6 +188,7 @@ class BlockWriter {
     const children: ListItem[] = [];
     for (const list of lists) {
       for (const item of list.content ?? []) {
+        this.layout(item);
         const checked =
           item.type === "taskItem" ? item.attrs?.checked === true : null;
         children.push({

@@ -228,8 +228,11 @@ function chooseSeparators(available: string[], needed: number): string[] {
  * line, as when two spaces are typed in a row.
  */
 function spacing(kept: string, wanted: string | undefined): string {
-  if (wanted === undefined || wanted === kept || hasLineBreak(wanted)) {
-    return kept;
+  if (wanted === undefined || wanted === kept) return kept;
+  // Where the new text wraps reads as one space, so the file's own wrap or
+  // space stays, and only spacing that reads as more than one space changes.
+  if (hasLineBreak(wanted)) {
+    return hasLineBreak(kept) || kept === " " ? kept : " ";
   }
   return hasLineBreak(kept) && wanted === " " ? kept : wanted;
 }
@@ -377,6 +380,8 @@ class BodySplicer {
     const regions = diffSequences(
       originals.map((node) => this.orig.key(node)),
       nexts.map((node) => this.next.key(node)),
+      (a, b) =>
+        this.orig.raw(must(originals[a])) === this.next.raw(must(nexts[b])),
     );
     for (const region of regions) {
       if (region.kind === "equal") continue;
@@ -790,7 +795,9 @@ class BodySplicer {
       } else {
         const text = interleave(
           added,
-          b.separators.slice(region.bStart, region.bEnd - 1),
+          b.separators
+            .slice(region.bStart, region.bEnd - 1)
+            .map((wanted) => spacing(" ", wanted)),
         );
         if (first > 0) {
           const at = base + must(a.ends[first - 1]);

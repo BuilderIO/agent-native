@@ -123,6 +123,11 @@ export interface MarkdownSourceSpan {
   end: number;
   /** A link definition, footnote, or HTML comment makes none. */
   blocks: number;
+  /**
+   * It marks a footnote the file defines. The page shows the marker as text
+   * like `[1]`, so a rewrite would lose the footnote.
+   */
+  footnoteMarker: boolean;
 }
 
 export interface MarkdownSourceMap {
@@ -868,7 +873,9 @@ class MarkdownConverter {
     const blocks = this.blocks(root.children, spans);
     const footnotes = this.footnoteSection();
     if (blocks[blocks.length - 1]?.type === "horizontalRule") footnotes.shift();
-    this.spans = sourceSpans(root.children, spans);
+    this.spans = sourceSpans(root.children, spans, (node) =>
+      this.marksFootnote(node),
+    );
     this.trailingBlocks = footnotes.length;
     return [...blocks, ...footnotes];
   }
@@ -882,6 +889,19 @@ class MarkdownConverter {
     const texts = visibleTextOf(node);
     const wiki = this.wiki;
     return wiki ? texts.map((text) => wiki.visible(text)) : texts;
+  }
+
+  private marksFootnote(node: Nodes): boolean {
+    let found = false;
+    walk(node, (child) => {
+      if (
+        child.type === "footnoteReference" &&
+        this.footnoteNumbers.has(normalizeIdentifier(child.identifier))
+      ) {
+        found = true;
+      }
+    });
+    return found;
   }
 
   private numberFootnotes(root: Root) {
@@ -2562,13 +2582,18 @@ function recordSpan(
 function sourceSpans(
   nodes: readonly RootContent[],
   records: readonly SpanRecord[],
+  marksFootnote: (node: RootContent) => boolean,
 ): MarkdownSourceSpan[] | null {
   const spans: MarkdownSourceSpan[] = [];
   for (const record of records) {
     const start = nodes[record.first]?.position?.start?.offset;
     const end = nodes[record.last]?.position?.end?.offset;
     if (typeof start !== "number" || typeof end !== "number") return null;
-    spans.push({ start, end, blocks: record.blocks });
+    let footnoteMarker = false;
+    for (let index = record.first; index <= record.last; index++) {
+      if (record.blocks && marksFootnote(nodes[index])) footnoteMarker = true;
+    }
+    spans.push({ start, end, blocks: record.blocks, footnoteMarker });
   }
   return spans;
 }

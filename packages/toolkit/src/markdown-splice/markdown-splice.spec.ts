@@ -298,6 +298,28 @@ describe("block changes", () => {
     expect(write("alpha  beta\n", "alpha beta\n")).toBe("alpha beta\n");
   });
 
+  it("writes added words on the file's line, whatever the new text wraps at", () => {
+    expect(write("> one two\r\n", "> one fresh\n> words two\n")).toBe(
+      "> one fresh words two\r\n",
+    );
+    expect(write("alpha  `code` omega\r\n", "alpha\n`code` omega\n")).toBe(
+      "alpha `code` omega\r\n",
+    );
+  });
+
+  it("keeps a block where the new text writes it the same way, when two read alike", () => {
+    expect(
+      write("# Old\n\nNew\n===\n\nEnd.\n", "# New\n\nNew\n===\n\nChanged.\n"),
+    ).toBe("# New\n\nNew\n===\n\nChanged.\n");
+  });
+
+  it("reads a long run of spaces in one pass", () => {
+    const spaces = " ".repeat(200_000);
+    const started = performance.now();
+    expect(write(`a${spaces}b\n`, `a${spaces}c\n`)).toBe(`a${spaces}c\n`);
+    expect(performance.now() - started).toBeLessThan(2_000);
+  });
+
   it("writes a body into a file that only has frontmatter", () => {
     const only = "---\ntitle: Only\n---\n";
     expect(write(only, "")).toBe(only);
