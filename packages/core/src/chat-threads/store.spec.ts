@@ -3803,6 +3803,82 @@ describe("chat thread store", () => {
     });
   });
 
+  it("accepts an idempotent queued submission replay for the same run", async () => {
+    const actor = { email: "user@example.com", anonymous: false };
+    const submissionPayload = {
+      threadId: "thread-1",
+      id: "queued-rich-payload-replay",
+      text: "Run once",
+      options: { model: "test-model", mode: "plan" },
+      metadata: { custom: { source: "composer" } },
+    };
+    await mutateThreadQueuedMessages(
+      "thread-1",
+      {
+        type: "append",
+        message: submissionPayload,
+        hashInput: submissionPayload,
+      },
+      { actor },
+    );
+
+    const persist = () =>
+      markQueuedSubmissionSubmitted({ execute: executeMock } as any, {
+        threadId: submissionPayload.threadId,
+        messageId: submissionPayload.id,
+        runId: "run-queued-promotion",
+        actor,
+        message: {
+          id: submissionPayload.id,
+          threadId: submissionPayload.threadId,
+          text: submissionPayload.text,
+        },
+        messageIsQueueProjection: true,
+      });
+
+    await persist();
+    await expect(persist()).resolves.toBeUndefined();
+    await expect(
+      markQueuedSubmissionSubmitted({ execute: executeMock } as any, {
+        threadId: submissionPayload.threadId,
+        messageId: submissionPayload.id,
+        runId: "run-queued-promotion",
+        actor,
+        hashInput: { ...submissionPayload, text: "Changed prompt" },
+      }),
+    ).rejects.toMatchObject({ code: "queued_message_id_conflict" });
+    await expect(
+      markQueuedSubmissionSubmitted({ execute: executeMock } as any, {
+        threadId: submissionPayload.threadId,
+        messageId: submissionPayload.id,
+        runId: "different-run",
+        actor,
+        message: {
+          id: submissionPayload.id,
+          threadId: submissionPayload.threadId,
+          text: submissionPayload.text,
+        },
+        messageIsQueueProjection: true,
+      }),
+    ).rejects.toMatchObject({
+      code: "queued_message_already_submitted",
+      submittedRunId: "run-queued-promotion",
+    });
+    await expect(
+      getQueuedSubmissionReceipt(
+        submissionPayload.threadId,
+        submissionPayload.id,
+      ),
+    ).resolves.toMatchObject({
+      state: "submitted",
+      submittedRunId: "run-queued-promotion",
+      payloadHash: hashQueuedSubmissionPayload(
+        submissionPayload.threadId,
+        submissionPayload,
+      ),
+    });
+  });
+
   it("rechecks a queue claim after a cross-process CAS conflict", async () => {
     const queued = {
       id: "queued-claim-cas",
