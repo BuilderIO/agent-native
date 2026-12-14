@@ -313,11 +313,51 @@ describe("useQuestionFlow sendContinuation tab tracking", () => {
       expect(context).toContain(
         GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
       );
-      expect(context).toContain("each `fileId` returned by `generate-design`");
+      expect(context).toContain("pass each `savedFiles[].id` it returns");
       expect(context).toContain("rather than `present-design-variants`");
       expect(screenshot).toBeGreaterThan(-1);
       expect(snapshot).toBeGreaterThan(-1);
       expect(snapshot).toBeLessThan(screenshot);
+
+      await cleanup();
+    },
+  );
+
+  it.each([
+    ["answering", "handleSubmit"],
+    ["skipping", "handleSkip"],
+  ] as const)(
+    "keeps the variant pick flow and omits the generation repair directive for an explicit variant prompt when %s",
+    async (_label, action) => {
+      const { cleanup } = await renderProbe({
+        designId: "design-1",
+        continuationTabId: null,
+        getGenerationBrief: () => ({
+          prompt: "Explore 3 directions for a habit tracker app",
+        }),
+      });
+
+      await act(async () => {
+        if (action === "handleSubmit")
+          latestHook!.handleSubmit({ q1: "answer" });
+        else latestHook!.handleSkip();
+      });
+
+      const call = agentChatMocks.sendToDesignAgentChat.mock.calls[0]![0] as {
+        context?: string;
+      };
+      const context = call.context ?? "";
+
+      expect(context).not.toContain(
+        GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
+      );
+      expect(context).not.toContain("savedFiles[].id");
+      if (action === "handleSubmit") {
+        expect(context).toContain("call present-design-variants with 2-5");
+        expect(context).toContain(
+          "call get-design-snapshot exactly once with fileId for the kept screen",
+        );
+      }
 
       await cleanup();
     },

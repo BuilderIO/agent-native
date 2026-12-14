@@ -233,7 +233,10 @@ describe("designCanvasIntentDirectives", () => {
       expect(snapshot).toBeGreaterThan(-1);
       expect(screenshot).toBeGreaterThan(-1);
       expect(snapshot).toBeLessThan(screenshot);
-      expect(text).toContain("each `fileId` returned by `generate-design`");
+      expect(text).toContain(
+        "pass each `savedFiles[].id` it returns as `fileId` to `get-design-snapshot`",
+      );
+      expect(text).not.toContain("each `fileId` returned");
       expect(text).toContain("not the original generated payload");
     },
   );
@@ -249,10 +252,10 @@ describe("designCanvasIntentDirectives", () => {
     expect(text).not.toContain(
       GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
     );
-    expect(text).not.toContain("each `fileId` returned by `generate-design`");
+    expect(text).not.toContain("savedFiles[].id");
     expect(
       designVariantGenerationDirectives("design-1").join("\n"),
-    ).not.toContain("each `fileId` returned by `generate-design`");
+    ).not.toContain("savedFiles[].id");
   });
 
   it("keeps responsive screenshots for app UI even when it mentions advertising", () => {

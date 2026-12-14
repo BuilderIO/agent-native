@@ -14,6 +14,7 @@ import { formatComposerContext } from "@/lib/composer-context";
 import {
   designCanvasIntentDirectives,
   GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
+  promptRequestsVariantExploration,
   variantContentDirective,
 } from "@/pages/design-editor/generation-prompt-directives";
 
@@ -172,7 +173,9 @@ export function useQuestionFlow(
         message,
         context: [
           briefContext,
-          GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
+          promptRequestsVariantExploration(brief?.prompt ?? "")
+            ? ""
+            : GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
           designCanvasIntentDirectives(brief?.prompt).join("\n"),
           context,
           DESIGN_MUTATION_REQUIRED_DIRECTIVE,

@@ -20,7 +20,7 @@ const WEBSITE_STYLE_REFERENCE_DIRECTIVE =
 // Scoped to `generate-design` so a variant pick (get-design-snapshot once, then
 // one edit-design) is never told to repair a generated design.
 export const GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE =
-  "When this turn uses `generate-design` rather than `present-design-variants`: after `generate-design` succeeds, call `get-design-snapshot` for each `fileId` returned by `generate-design` before any screenshot-driven repair. The saved markup is normalized on save, so build every `edit-design` search from that snapshot's content, not the original generated payload.";
+  "When this turn uses `generate-design` rather than `present-design-variants`: after `generate-design` succeeds, pass each `savedFiles[].id` it returns as `fileId` to `get-design-snapshot` before any screenshot-driven repair. The saved markup is normalized on save, so build every `edit-design` search from that snapshot's content, not the original generated payload.";
 
 export {
   agentChatContentFromImages,
