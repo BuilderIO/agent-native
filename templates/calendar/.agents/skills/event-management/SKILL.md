@@ -188,10 +188,13 @@ Out of office defaults to `autoDeclineMode: declineNone`. Auto-decline sends
 real declines to other people, so never enable it silently. Before creating an
 out-of-office event:
 
-1. Read the event's exact date/time range on the destination account with
-   `list-events` in inventory mode (`--format inventory --sources google
-   --accountEmails <destination>`), following `cursor` until the response says
-   `complete: true`.
+1. Read the selected destination account and the full intended interval with
+   `list-events` in inventory mode, passing structured args
+   `{"format": "inventory", "sources": ["google"], "accountEmails":
+["<destination>"], "from": <interval start>, "to": <interval end>}` and
+   following `cursor` until the response says `complete: true`. For a full-day
+   event with inclusive end dates, query through the next local date
+   (exclusive).
 2. Show the user the overlapping invitations (title, organizer if available,
    date and time).
 3. Ask whether they explicitly want those invitations declined. Only after a
@@ -201,8 +204,9 @@ out-of-office event:
 4. If they say no, create normally with `--autoDeclineMode declineNone`.
 
 If coverage is incomplete (the read did not reach `complete: true`, or the
-Google source reports an error), do not claim there are no conflicts and never
-enable auto-decline. Tell the user what is covered, then retry the read or offer
+Google source reports an error), or any overlapping event lacks the attendee
+data needed to identify it as an invitation, do not claim there are no
+conflicts and never enable auto-decline. Tell the user what is covered, then retry the read or offer
 to create the event with `declineNone`.
 
 Explain that auto-decline may also apply to new conflicting invitations that
@@ -231,8 +235,9 @@ all-day keeps that single day; do not add another exclusive day.
 Google an all-day `date` event, which Google rejects for this event type.
 Instead, the action converts inclusive dates to timed local-midnight bounds,
 sets provider `allDay` false, and preserves the chosen IANA timezone across DST.
-The default auto-decline mode covers all conflicting invitations; override it
-with `declineOnlyNewConflictingInvitations` or `declineNone` when requested.
+The default auto-decline mode is `declineNone`. Use
+`declineAllConflictingInvitations` or `declineOnlyNewConflictingInvitations`
+only after the user has seen the conflicts and explicitly confirmed.
 
 For a visible occurrence in a recurring working-location series, default to
 `scope: "single"` and pass the occurrence's event `id`, not its
@@ -573,7 +578,7 @@ When the user says:
 | "schedule a meeting"                           | `create-event --title ... --start ... --end ...`                             |
 | "draft an invite"                              | `manage-event-draft --action create --title ... --start ... --end ...`       |
 | "schedule a Zoom meeting"                      | `create-event --title ... --start ... --end ... --addZoom=true`              |
-| "move an event to another connected calendar"   | `update-event --id ... --accountEmail ... --targetAccountEmail ...`         |
+| "move an event to another connected calendar"  | `update-event --id ... --accountEmail ... --targetAccountEmail ...`          |
 | "move/rename/update a meeting"                 | `update-event --id ...`                                                      |
 | "add Zoom to this meeting"                     | `update-event --id ... --addZoom=true`                                       |
 | "delete/remove a meeting"                      | `delete-event --id ...`                                                      |
