@@ -142,7 +142,7 @@ import { lockLifecycleGroup, trashDocumentSubtree } from "./delete-document.js";
 type Db = ReturnType<typeof getDb>;
 type DatabaseRow = typeof schema.contentDatabases.$inferSelect;
 type DocumentRow = typeof schema.documents.$inferSelect;
-type SourceRow = typeof schema.contentDatabaseSourceRows.$inferSelect;
+export type SourceRow = typeof schema.contentDatabaseSourceRows.$inferSelect;
 
 export const GITHUB_SYNC_OPERATION = "sync-github-source";
 /** How long a running sync holds its lease; longer than any sync's budget. */
@@ -151,7 +151,7 @@ const SYNC_LEASE_MS = 2 * 60 * 1000;
 const PREVIEW_SAMPLE_FILES = 25;
 const PREVIEW_READ_CONCURRENCY = 5;
 /** Reserved key in a source row's values for the sync's own bookkeeping. */
-const ROW_STATE_KEY = "$github";
+export const ROW_STATE_KEY = "$github";
 
 const OPTION_COLORS: DocumentPropertyOptionColor[] = [
   "blue",
@@ -164,7 +164,7 @@ const OPTION_COLORS: DocumentPropertyOptionColor[] = [
   "gray",
 ];
 
-function hash(value: string) {
+export function hash(value: string) {
   return createHash("sha256").update(value).digest("hex");
 }
 
@@ -189,7 +189,7 @@ function parseJsonObject(value: string | null | undefined) {
  * loadable only through the pages that show them. An image uploaded to a
  * Personal page is stored the same way, through the uploader's workspace.
  */
-async function asLinker<T>(
+export async function asLinker<T>(
   state: Pick<GitHubSourceState, "linkedBy" | "linkedOrgId">,
   orgId: string | null,
   run: () => Promise<T>,
@@ -219,7 +219,7 @@ async function mapLimit<T, R>(
   return results;
 }
 
-function decodeText(bytes: Uint8Array): string | null {
+export function decodeText(bytes: Uint8Array): string | null {
   try {
     return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
     // coercion-ok: null means not UTF-8, and the caller skips the file as "not-text".
@@ -542,7 +542,7 @@ export async function previewGitHubFolder(
   };
 }
 
-interface GitHubColumn {
+export interface GitHubColumn {
   fieldId: string;
   propertyId: string;
   key: string;
@@ -566,7 +566,7 @@ function isGitHubFieldType(value: string): value is GitHubFieldType {
   ].includes(value);
 }
 
-async function loadColumns(db: Db, sourceId: string) {
+export async function loadColumns(db: Db, sourceId: string) {
   const rows = await db
     .select({
       field: schema.contentDatabaseSourceFields,
@@ -894,7 +894,49 @@ async function widenColumnToText(tx: Db, column: GitHubColumn, now: string) {
     .where(eq(schema.contentDatabaseSourceFields.id, column.fieldId));
 }
 
-interface RowState {
+/** What Content's bot last committed for a page, in a link for review. */
+export interface RowSent {
+  /** The file it committed, on the round's branch. */
+  blobSha: string;
+  /** Hash of the page body it wrote the file from. */
+  contentHash: string;
+  /** Hash of the title, description and icon it wrote. */
+  metaHash: string;
+  /** Hash of the page's column values it wrote. */
+  valuesHash: string;
+  /** The file's frontmatter values, as a sync reads them. */
+  values: Record<string, unknown>;
+  /** Hash of the page the file makes, read the way the next sync reads it. */
+  fileHash: string;
+  round: number;
+  at: string;
+}
+
+/**
+ * Why the bot's last look at a page sent nothing: the page can't be written
+ * to its file, or the file changed on GitHub since the bot's version, or the
+ * edit leaves the file as it was. The hashes say which version of the page
+ * it looked at.
+ */
+export interface RowSendNote {
+  reason: "refused" | "waiting" | "unchanged";
+  message: string | null;
+  line?: number;
+  /** The file the bot would have written the page to. */
+  blobSha: string;
+  /**
+   * The commit the folder's branch was synced to then. A page waiting on
+   * GitHub looks again once a sync reads a new one, like its pull request's
+   * merge.
+   */
+  syncedCommitSha?: string;
+  contentHash: string;
+  metaHash: string;
+  valuesHash: string;
+  at: string;
+}
+
+export interface RowState {
   /** Repository path of the file. */
   path: string;
   blobSha: string;
@@ -926,9 +968,20 @@ interface RowState {
   takeFileAt?: string;
   basePath?: string;
   links?: Record<string, string>;
+  sent?: RowSent;
+  sendNote?: RowSendNote;
+  /** When the bot last looked at the page for edits to send. */
+  checkedAt?: string;
+  /**
+   * When the bot last saw the page hold exactly what its file says, or what
+   * it committed. The people who edit it after that are a commit's co-authors.
+   */
+  matchedAt?: string;
 }
 
-function rowState(row: Pick<SourceRow, "sourceValuesJson">): RowState | null {
+export function rowState(
+  row: Pick<SourceRow, "sourceValuesJson">,
+): RowState | null {
   const state = parseJsonObject(row.sourceValuesJson)[ROW_STATE_KEY];
   if (!state || typeof state !== "object") return null;
   const value = state as Record<string, unknown>;
@@ -983,6 +1036,91 @@ function rowState(row: Pick<SourceRow, "sourceValuesJson">): RowState | null {
       : {}),
     ...(typeof value.basePath === "string" ? { basePath: value.basePath } : {}),
     ...linksState(value.links),
+    ...sentState(value.sent),
+    ...sendNoteState(value.sendNote),
+    ...(typeof value.checkedAt === "string"
+      ? { checkedAt: value.checkedAt }
+      : {}),
+    ...(typeof value.matchedAt === "string"
+      ? { matchedAt: value.matchedAt }
+      : {}),
+  };
+}
+
+function sentState(value: unknown): Pick<RowState, "sent"> {
+  const sent = readRowSent(value);
+  return sent ? { sent } : {};
+}
+
+/** Reads what the bot committed for a page, as a row or a pending commit stores it. */
+export function readRowSent(value: unknown): RowSent | null {
+  if (!value || typeof value !== "object") return null;
+  const sent = value as Record<string, unknown>;
+  const text = (key: string) =>
+    typeof sent[key] === "string" ? (sent[key] as string) : null;
+  const [blobSha, contentHash, metaHash, valuesHash, fileHash, at] = [
+    text("blobSha"),
+    text("contentHash"),
+    text("metaHash"),
+    text("valuesHash"),
+    text("fileHash"),
+    text("at"),
+  ];
+  if (
+    !blobSha ||
+    !contentHash ||
+    !metaHash ||
+    !valuesHash ||
+    !fileHash ||
+    !at ||
+    typeof sent.round !== "number" ||
+    !sent.values ||
+    typeof sent.values !== "object" ||
+    Array.isArray(sent.values)
+  ) {
+    return null;
+  }
+  return {
+    blobSha,
+    contentHash,
+    metaHash,
+    valuesHash,
+    values: sent.values as Record<string, unknown>,
+    fileHash,
+    round: sent.round,
+    at,
+  };
+}
+
+function sendNoteState(value: unknown): Pick<RowState, "sendNote"> {
+  if (!value || typeof value !== "object") return {};
+  const note = value as Record<string, unknown>;
+  if (
+    (note.reason !== "refused" &&
+      note.reason !== "waiting" &&
+      note.reason !== "unchanged") ||
+    typeof note.blobSha !== "string" ||
+    typeof note.contentHash !== "string" ||
+    typeof note.metaHash !== "string" ||
+    typeof note.valuesHash !== "string" ||
+    typeof note.at !== "string"
+  ) {
+    return {};
+  }
+  return {
+    sendNote: {
+      reason: note.reason,
+      message: typeof note.message === "string" ? note.message : null,
+      ...(typeof note.line === "number" ? { line: note.line } : {}),
+      blobSha: note.blobSha,
+      ...(typeof note.syncedCommitSha === "string"
+        ? { syncedCommitSha: note.syncedCommitSha }
+        : {}),
+      contentHash: note.contentHash,
+      metaHash: note.metaHash,
+      valuesHash: note.valuesHash,
+      at: note.at,
+    },
   };
 }
 
@@ -1003,7 +1141,7 @@ function conflictState(value: unknown): Pick<RowState, "conflict"> {
     : {};
 }
 
-function rowValues(row: Pick<SourceRow, "sourceValuesJson">) {
+export function rowValues(row: Pick<SourceRow, "sourceValuesJson">) {
   const values = parseJsonObject(row.sourceValuesJson);
   delete values[ROW_STATE_KEY];
   return values;
@@ -1016,7 +1154,7 @@ function leftOutImageChanged(run: SyncRun, previous: RowState) {
   );
 }
 
-function metaHash(page: {
+export function metaHash(page: {
   title: string;
   description: string | null;
   icon: string | null;
@@ -1138,7 +1276,7 @@ function storageProblem(
       };
 }
 
-async function readSource(sourceId: string) {
+export async function readSource(sourceId: string) {
   const [target] = await getDb()
     .select({
       source: schema.contentDatabaseSources,
@@ -1158,7 +1296,7 @@ async function readSource(sourceId: string) {
 }
 
 /** Applies a change to the link's state, merged into whatever is stored now. */
-async function updateState(
+export async function updateState(
   sourceId: string,
   now: string,
   change: (state: GitHubSourceState) => GitHubSourceState | null,
@@ -1189,9 +1327,14 @@ async function updateState(
   });
 }
 
-async function claimSync(
+/**
+ * Takes the link's lease, which syncs and the bot's sends share so they never
+ * run at once. A send leaves the link's sync status as it is.
+ */
+export async function claimSync(
   sourceId: string,
   now: string,
+  marks: "refreshing" | "unmarked" = "refreshing",
 ): Promise<{ claimId: string; state: GitHubSourceState } | null> {
   const claimId = randomUUID();
   const claim: { won: GitHubSourceState | null } = { won: null };
@@ -1212,9 +1355,20 @@ async function claimSync(
         },
       };
     },
-    () => ({ syncState: "refreshing" }),
+    () => (marks === "refreshing" ? { syncState: "refreshing" } : {}),
   );
   return claim.won ? { claimId, state: claim.won } : null;
+}
+
+/** Gives up a lease `claimSync` took, applying a last change to the link. */
+export async function releaseClaim(
+  sourceId: string,
+  claimId: string,
+  change: (state: GitHubSourceState) => GitHubSourceState = (state) => state,
+) {
+  await updateState(sourceId, new Date().toISOString(), (current) =>
+    current.claim?.id === claimId ? { ...change(current), claim: null } : null,
+  );
 }
 
 /** Waits, at most until `until`, for the sync holding the link's lease to end. */
@@ -1719,7 +1873,7 @@ function newPropertyValues(
 }
 
 /** Writes the file's frontmatter into its columns; true when a value changed. */
-function columnValueJson(column: GitHubColumn, value: unknown) {
+export function columnValueJson(column: GitHubColumn, value: unknown) {
   const normalized = normalizePropertyValueWithOptions(
     column.type,
     githubFieldPropertyInput(column.type, value),
@@ -1750,7 +1904,7 @@ async function storedColumnValues(
 
 const EMPTY_VALUES = new Set(["null", '""', "[]"]);
 
-function emptyAsNull(valueJson: string | null | undefined) {
+export function emptyAsNull(valueJson: string | null | undefined) {
   return valueJson === null ||
     valueJson === undefined ||
     EMPTY_VALUES.has(valueJson)
@@ -1770,6 +1924,9 @@ async function keysFromFile(
 ): Promise<Set<string> | "conflict" | null> {
   const previous = previousValues(run, linked.row);
   if (!previous) return null;
+  // The bot's own commit: the columns already hold what it wrote, or what
+  // people changed since, which is still to send.
+  if (sentBack(run, linked)) return new Set();
   const columns = [...run.columns.values()];
   const stored: ReadonlyMap<string, { valueJson: string }> =
     columns.length > 0
@@ -1968,6 +2125,11 @@ interface BuiltFile {
   values: Record<string, unknown>;
   state: RowState;
   urls: Map<string, string>;
+  /**
+   * What Content's bot sent, when the file is the one it committed: its pull
+   * request merged. The page already holds what the file says.
+   */
+  sentFile?: RowSent;
 }
 
 /**
@@ -1997,12 +2159,15 @@ async function buildFile(
   }
   const values = frontmatterValues(draft);
   const previous = linkedRow ? rowState(linkedRow) : null;
+  const sent = previous?.sent;
+  const sentFile = sent?.blobSha === file.entry.sha ? sent : undefined;
   return {
     file,
     page,
     mediaIds,
     values,
     urls,
+    ...(sentFile ? { sentFile } : {}),
     state: {
       path: file.repoPath,
       blobSha: file.entry.sha,
@@ -2019,6 +2184,10 @@ async function buildFile(
           : {}),
       ...(Object.keys(imagesLeftOut).length > 0 ? { imagesLeftOut } : {}),
       ...(run.state.mode === GITHUB_REVIEW_WRITE_MODE ? { links } : {}),
+      // The bot's version stays on the row until the file on the branch
+      // the folder follows is that version.
+      ...(sent && !sentFile ? { sent } : {}),
+      ...(previous?.matchedAt ? { matchedAt: previous.matchedAt } : {}),
     },
   };
 }
@@ -2137,7 +2306,7 @@ function mergesEdits(run: SyncRun, row: SourceRow) {
   );
 }
 
-function baselineHash(previous: RowState) {
+export function baselineHash(previous: RowState) {
   return previous.storedHash ?? previous.contentHash;
 }
 
@@ -2194,12 +2363,31 @@ function pageMeta(
   };
 }
 
+/**
+ * Whether the file is the bot's own commit coming back, in a link that
+ * merges edits. The page keeps what it holds: the file was written from it,
+ * and anything edited since is still to send.
+ */
+function sentBack(run: SyncRun, linked: LinkedFile) {
+  return Boolean(linked.sentFile) && mergesEdits(run, linked.row);
+}
+
 function planPage(
   run: SyncRun,
   linked: LinkedFile,
   document: DocumentSnapshot,
   base: MergeBase | null,
 ): PagePlan | "conflict" | "needs-base" {
+  if (sentBack(run, linked)) {
+    return {
+      body: { kind: "keep" },
+      meta: {
+        title: document.title,
+        description: document.description,
+        icon: document.icon,
+      },
+    };
+  }
   const meta = pageMeta(run, linked, document, base);
   if (meta === "needs-base" || meta === "conflict") return meta;
   const previous = rowState(linked.row);
@@ -2558,6 +2746,11 @@ async function saveFileInTransaction(
                 ),
               })
               .where(eq(schema.documents.id, document.id));
+          }
+          // The bot wrote the file from the page as it was then, so that
+          // version of the page is the one that matches it.
+          if (sentBack(run, linked) && linked.sentFile) {
+            linked.state.storedHash = linked.sentFile.contentHash;
           }
           if (!linked.state.storedHash) {
             const previous = rowState(linkedRow);
