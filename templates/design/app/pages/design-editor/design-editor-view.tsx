@@ -22,6 +22,7 @@ import { CodeViewButton } from "@/components/design/CodeViewDialog";
 import { DesignEditorSkeleton } from "@/components/design/DesignEditorSkeleton";
 import { AskAgentDock } from "@/components/design/editor/AskAgentBar";
 import { DesignBottomToolbar } from "@/components/design/editor/DesignBottomToolbar";
+import { DesignOrgAutoSwitch } from "@/components/design/editor/DesignOrgAutoSwitch";
 import { DesignPresenceBar } from "@/components/design/editor/DesignPresenceBar";
 import { DesignSpotlightHint } from "@/components/design/editor/DesignSpotlightHint";
 import {
@@ -1483,6 +1484,10 @@ export function useDesignEditorView(editor: {
               onAnswer={spotlight.answer}
               onAnswerTakeover={spotlight.answerTakeover}
             />
+            {design.accessRole === "viewer" ||
+            design.accessRole === "commenter" ? (
+              <DesignOrgAutoSwitch designId={design.id} />
+            ) : null}
             {toolHintTool ? (
               <DesignToolHint tool={toolHintTool} onDone={toolHintDone} />
             ) : null}
