@@ -961,6 +961,8 @@ const editor = {
     imageAdded: "图片已添加",
     imagesAdded: "图片已添加",
     imageBroken: "图片无法加载",
+    audioBroken: "音频无法加载",
+    videoBroken: "视频无法加载",
     imageCopied: "图像已复制。",
     imageDownloadStarted: "图像下载开始。",
     imageLinkHint: "适用于网络上的任何图像",

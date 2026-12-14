@@ -50,6 +50,7 @@ import {
   useWorkingCopyEditor,
 } from "@/lib/working-copies";
 
+import { useChatMedia } from "../chat-media";
 import { deleteNodeFromMenu } from "../editor-transaction-meta";
 import { useFormMediaSrc } from "../form-canvas/form-media-links";
 import { createImagePickerId, pickedAssetImageFile } from "../image-upload";
@@ -532,7 +533,12 @@ export function ImageBlock({
   const editorEditable = useEditorEditable(editor);
   const isEditable = editorEditable && (options.canMutateMedia?.() ?? true);
   const src = useFormMediaSrc(node.attrs.src as string);
-  const displaySrc = imageDisplaySrc(src);
+  const chatMedia = useChatMedia();
+  // A page shown in a chat loads only what its media rules allow; a source
+  // they refuse shows the same placeholder as a picture that failed to load.
+  const chatSrc = chatMedia && src ? chatMedia.src(src) : null;
+  const chatRefused = !!chatMedia && !!src && !chatSrc;
+  const displaySrc = chatMedia ? (chatSrc ?? "") : imageDisplaySrc(src);
   const workingCopyEditor = useWorkingCopyEditor();
   const localMediaHidden =
     workingCopyEditor && Boolean(src) && !isSelfContainedMediaSrc(src);
@@ -578,8 +584,9 @@ export function ImageBlock({
     storedBodyImageFailed(src) ? { src, ownLoad: false } : null,
   );
   if (failure && failure.src !== src) setFailure(null);
-  const imageLoadFailed = failure?.src === src;
-  const awaitingOwnLoad = failure?.src === src && !failure.ownLoad;
+  const imageLoadFailed = chatRefused || failure?.src === src;
+  const awaitingOwnLoad =
+    !chatRefused && failure?.src === src && !failure.ownLoad;
 
   useEffect(() => {
     if (!awaitingOwnLoad || localMediaHidden) return;
@@ -1705,7 +1712,7 @@ export function ImageBlock({
           </>
         )}
 
-        {!isEditable ? (
+        {!isEditable && !(chatMedia && imageLoadFailed) ? (
           <div
             className="media-block__toolbar"
             data-visible={isHovered ? "true" : undefined}

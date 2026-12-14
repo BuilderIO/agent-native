@@ -999,6 +999,8 @@ const editor = {
     imageAdded: "छवि जोड़ी गई",
     imagesAdded: "छवियाँ जोड़ी गईं",
     imageBroken: "छवि लोड नहीं हो सकी",
+    audioBroken: "ऑडियो लोड नहीं हो सका",
+    videoBroken: "वीडियो लोड नहीं हो सका",
     imageCopied: "छवि कॉपी की गई.",
     imageDownloadStarted: "छवि डाउनलोड प्रारंभ हुआ.",
     imageLinkHint: "वेब से किसी भी छवि के साथ काम करता है",

@@ -530,7 +530,13 @@ export default defineAction({
           mediaIds: privateMediaIdsInContent(page.content),
         });
         return links
-          ? { ...page, privateMediaLinks: { links: links.links } }
+          ? {
+              ...page,
+              privateMediaLinks: {
+                expiresAt: links.expiresAt,
+                links: links.links,
+              },
+            }
           : page;
       },
       read: {

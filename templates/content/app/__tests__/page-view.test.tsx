@@ -21,7 +21,18 @@ import { turnOffApiOnPageView } from "../lib/page-view-api";
 import PageViewRoute, * as route from "../routes/view.page";
 
 const IMAGE = "/api/private-media/0b7d8f1e-2c3a-4d5b-8e6f-7a8b9c0d1e2f";
-const IMAGE_LINK = `https://content.example.test${IMAGE}?agent_access=token`;
+// The view runs on Content's origin here, as it does framed by Content itself.
+const imageLink = () => `${window.location.origin}${IMAGE}?agent_access=token`;
+const imageLoad = () => `${imageLink()}&bytes=1&link_only=1`;
+const LIVE = "2999-01-01T00:00:00.000Z";
+const LAPSED = "2020-01-01T00:00:00.000Z";
+const PICTURE = "https://pictures.example.test/floor-plan.png";
+const SOUND = "https://media.example.test/talk.mp3";
+const FILM = "https://media.example.test/demo.mp4";
+const iconOf = (authority: string, assetId: string) =>
+  JSON.stringify({ version: 1, kind: "image", authority, assetId });
+const callout = (icon: string) =>
+  `<callout icon="${icon.replace(/"/g, "&quot;")}">\n\tHeads up\n</callout>`;
 const REST = "This is the start of the page. The rest is in Content.";
 const OPEN_TO_READ = "Open this page in Content to read it.";
 const FORM_TOKEN = "7lOaJGZs4hsYDuOMNjAYfh97PhpROTntF1LCJBPgwY0";
@@ -153,15 +164,18 @@ describe("the page view", () => {
     },
   );
 
-  it("loads a private image by its link, and shows a placeholder once that expires", async () => {
+  it("loads a private image by its link alone, and shows it as missing once the link fails", async () => {
     await draw(
       page({
         content: `![Floor plan](${IMAGE})`,
-        privateMediaLinks: { links: [{ src: IMAGE, url: IMAGE_LINK }] },
+        privateMediaLinks: {
+          expiresAt: LIVE,
+          links: [{ src: IMAGE, url: imageLink() }],
+        },
       }),
     );
     const image = container.querySelector("img");
-    expect(image?.getAttribute("src")).toBe(`${IMAGE_LINK}&bytes=1`);
+    expect(image?.getAttribute("src")).toBe(imageLoad());
 
     await act(async () => {
       image?.dispatchEvent(new Event("error"));
@@ -169,19 +183,157 @@ describe("the page view", () => {
     await settle();
     const placeholder = container.querySelector('[role="img"]');
     expect(placeholder?.getAttribute("aria-label")).toBe("Floor plan");
+    expect(container.textContent).toContain("Image could not be loaded");
     expect(container.querySelector("img")).toBeNull();
   });
 
-  it("enlarges a picture but offers no download, which a chat's frame blocks", async () => {
-    await draw(page({ content: "![Floor plan](/floor-plan.png)" }));
+  it("shows a private image whose link has expired as missing, with nothing to enlarge", async () => {
+    await draw(
+      page({
+        content: `![Floor plan](${IMAGE})`,
+        privateMediaLinks: {
+          expiresAt: LAPSED,
+          links: [{ src: IMAGE, url: imageLink() }],
+        },
+      }),
+    );
 
+    expect(container.querySelector("img")).toBeNull();
+    expect(
+      container.querySelector('[role="img"]')?.getAttribute("aria-label"),
+    ).toBe("Floor plan");
+    expect(container.textContent).toContain("Image could not be loaded");
+    expect(container.querySelector('[aria-label="Expand image"]')).toBeNull();
+  });
+
+  it("loads nothing from Content's own origin and shows each refused piece as missing", async () => {
+    const own = window.location.origin;
+    const elsewhere = `https://elsewhere.test${IMAGE}?agent_access=token`;
+    await draw(
+      page({
+        icon: iconOf("url", `${own}/api/private-icons/icon-1`),
+        content: [
+          "![Floor plan](/floor-plan.png)",
+          `![Elsewhere](${elsewhere})`,
+          `<audio src="${IMAGE}"></audio>`,
+          `<video src="${own}/api/uploads/demo.mp4"></video>`,
+          callout(iconOf("private-icon", "icon-1")),
+          callout(iconOf("url", `${own}/api/private-icons/icon-2`)),
+        ].join("\n\n"),
+        privateMediaLinks: {
+          expiresAt: LIVE,
+          links: [{ src: "/floor-plan.png", url: imageLink() }],
+        },
+      }),
+    );
+
+    const loads = [...container.querySelectorAll("[src]")].map((element) =>
+      element.getAttribute("src"),
+    );
+    expect(loads).toEqual([elsewhere]);
+    expect(container.textContent).toContain("Image could not be loaded");
+    expect(container.textContent).toContain("Audio could not be loaded");
+    expect(container.textContent).toContain("Video could not be loaded");
+    expect(
+      container.querySelectorAll("[data-notion-callout-icon] button"),
+    ).toHaveLength(0);
+    expect(requests).toEqual([]);
+  });
+
+  it("loads audio, video and icons from other sites as stored", async () => {
+    await draw(
+      page({
+        icon: iconOf("url", "https://icons.example.test/title.png"),
+        content: [
+          `<audio src="${SOUND}"></audio>`,
+          `<video src="${FILM}"></video>`,
+          callout(iconOf("notion", "https://icons.example.test/callout.png")),
+        ].join("\n\n"),
+      }),
+    );
+
+    expect(container.querySelector("audio")?.getAttribute("src")).toBe(SOUND);
+    expect(container.querySelector("video")?.getAttribute("src")).toBe(FILM);
+    expect(
+      [...container.querySelectorAll("img")].map((image) =>
+        image.getAttribute("src"),
+      ),
+    ).toEqual([
+      "https://icons.example.test/title.png",
+      "https://icons.example.test/callout.png",
+    ]);
+
+    await act(async () => {
+      container.querySelector("video")?.dispatchEvent(new Event("error"));
+    });
+    expect(container.querySelector("video")).toBeNull();
+    expect(container.textContent).toContain("Video could not be loaded");
+  });
+
+  it("enlarges a picture, audio and video but offers no download, which a chat's frame blocks", async () => {
+    await draw(
+      page({
+        content: [
+          `![Floor plan](${PICTURE})`,
+          `<audio src="${SOUND}"></audio>`,
+          `<video src="${FILM}"></video>`,
+        ].join("\n\n"),
+      }),
+    );
+    const downloads = () =>
+      document.querySelectorAll('[aria-label^="Download"], a[download]');
+
+    expect(downloads()).toHaveLength(0);
     const expand = container.querySelector<HTMLButtonElement>(
       '[aria-label="Expand image"]',
     );
-    expect(expand).not.toBeNull();
     await act(async () => expand?.click());
     expect(document.querySelector('[role="dialog"] img')).not.toBeNull();
-    expect(document.querySelector('[aria-label="Download image"]')).toBeNull();
+    expect(downloads()).toHaveLength(0);
+    // Closing returns focus to the picture, scrolling it into view.
+    Object.defineProperty(Element.prototype, "scrollIntoView", {
+      configurable: true,
+      value: () => {},
+    });
+    await act(async () => {
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    });
+    for (const media of ["audio", "video"]) {
+      await act(async () => {
+        container
+          .querySelector(`.media-block ${media}`)
+          ?.dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
+      });
+      expect(document.querySelector(`[role="dialog"] ${media}`)).not.toBeNull();
+      expect(downloads()).toHaveLength(0);
+    }
+  });
+
+  it("opens a page block's web link in a new tab, never as a download", async () => {
+    const open = vi.fn();
+    vi.stubGlobal("open", open);
+    await draw(
+      page({
+        content: [
+          '<page url="https://elsewhere.test/notes">Notes</page>',
+          '<page url="javascript:alert(1)">Trap</page>',
+        ].join("\n\n"),
+      }),
+    );
+    const [notes, trap] = container.querySelectorAll<HTMLButtonElement>(
+      ".content-page-reference__button",
+    );
+
+    await act(async () => notes?.click());
+    expect(open).toHaveBeenCalledExactlyOnceWith(
+      "https://elsewhere.test/notes",
+      "_blank",
+      "noopener,noreferrer",
+    );
+    expect(trap?.disabled).toBe(true);
+    await act(async () => trap?.click());
+    expect(open).toHaveBeenCalledOnce();
+    expect(document.querySelector("a[download]")).toBeNull();
   });
 
   it("draws pieces of other apps from what the page saved, with no request", async () => {
@@ -210,7 +362,10 @@ describe("the page view", () => {
           '<ClipEmbed id="clip-1" recordingId="rec_Abc123" origin="link" />',
           `<ContentForm id="form-1" link="${FORM_TOKEN}" />`,
         ].join("\n\n"),
-        privateMediaLinks: { links: [{ src: IMAGE, url: IMAGE_LINK }] },
+        privateMediaLinks: {
+          expiresAt: LIVE,
+          links: [{ src: IMAGE, url: imageLink() }],
+        },
       }),
     );
 
@@ -219,7 +374,7 @@ describe("the page view", () => {
     expect(container.textContent).toContain("Clip");
     expect(container.textContent).toContain("Form");
     expect(container.querySelector("img")?.getAttribute("src")).toBe(
-      `${IMAGE_LINK}&bytes=1`,
+      imageLoad(),
     );
     expect(container.querySelector("iframe")).toBeNull();
     expect(requests).toEqual([]);

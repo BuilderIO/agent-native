@@ -999,6 +999,8 @@ const editor = {
     imageAdded: "تمت إضافة الصورة",
     imagesAdded: "تمت إضافة الصور",
     imageBroken: "تعذّر تحميل الصورة",
+    audioBroken: "تعذّر تحميل الصوت",
+    videoBroken: "تعذّر تحميل الفيديو",
     imageCopied: "تم نسخ الصورة.",
     imageDownloadStarted: "بدأ تنزيل الصورة.",
     imageLinkHint: "يعمل مع أي صورة من الويب",

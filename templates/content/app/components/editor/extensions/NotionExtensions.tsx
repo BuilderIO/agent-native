@@ -68,6 +68,7 @@ import { useState } from "react";
 
 import { usePageLinkTarget } from "../../../hooks/use-content-links";
 import { ContentIcon } from "../../icons/ContentIcon";
+import { useChatMedia } from "../chat-media";
 import { EmojiPicker } from "../EmojiPicker";
 import { MathRenderer } from "../MathRenderer";
 import { isSuggestingEdits } from "../suggestions/read-only-blocks";
@@ -2266,6 +2267,9 @@ function CalloutView({ editor, getPos, node, extension }: NodeViewProps) {
     "register-private-callout-icon",
   );
   const icon = typeof node.attrs.icon === "string" ? node.attrs.icon : "💡";
+  // A page shown in a chat draws the icon alone, through the chat's media
+  // rules, with no picker to open.
+  const chatMedia = useChatMedia();
   const updateIcon = async (value: IconValue | null) => {
     if (!editor.isEditable) throw new Error("Callout is not editable");
     if (value?.kind === "image" && value.authority === "private-icon") {
@@ -2295,10 +2299,10 @@ function CalloutView({ editor, getPos, node, extension }: NodeViewProps) {
       data-color={node.attrs.color || undefined}
     >
       <div data-notion-callout-icon="true" contentEditable={false}>
-        {isSuggestingEdits(editor.state) ? (
+        {chatMedia || isSuggestingEdits(editor.state) ? (
           <span
             className="flex size-9 shrink-0 items-center justify-center"
-            data-suggesting-read-only="true"
+            data-suggesting-read-only={chatMedia ? undefined : "true"}
           >
             <ContentIcon value={icon} size={22} />
           </span>

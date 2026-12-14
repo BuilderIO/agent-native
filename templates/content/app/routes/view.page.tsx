@@ -1,20 +1,13 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { McpResultView } from "@agent-native/core/client/mcp-result-view";
-import {
-  pageViewMediaLinks,
-  parsePageView,
-  type PageView,
-} from "@shared/page-view";
+import { parsePageView, type PageView } from "@shared/page-view";
 import { publicReaderIcon } from "@shared/public-reader";
 import { useMemo } from "react";
 import type { HeadersArgs, MetaFunction } from "react-router";
 
 import { pageViewBlockRegistry } from "@/blocks/pageViewBlockRegistry";
 import { ContentErrorBoundaryBody } from "@/components/ContentErrorBoundary";
-import {
-  FormMediaLinksContext,
-  formMediaLinks,
-} from "@/components/editor/form-canvas/form-media-links";
+import { ChatMediaContext, chatMedia } from "@/components/editor/chat-media";
 import { MediaDownloadsContext } from "@/components/editor/media-downloads";
 import { PublicReaderTitle } from "@/components/public-reader/PublicReader";
 import { ReadOnlyMarkdownContent } from "@/components/public-reader/ReadOnlyMarkdownContent";
@@ -43,19 +36,23 @@ export function ErrorBoundary() {
 
 function PageViewReader({ page, cut }: { page: PageView; cut: boolean }) {
   const t = useT();
-  const mediaLinks = useMemo(
-    () => formMediaLinks(pageViewMediaLinks(page)),
+  const media = useMemo(
+    () =>
+      chatMedia({
+        links: page.privateMediaLinks?.links ?? [],
+        expiresAt: page.privateMediaLinks?.expiresAt,
+      }),
     [page],
   );
   return (
-    <article className={FRAME}>
-      <PublicReaderTitle
-        title={page.title}
-        icon={publicReaderIcon(page.icon ?? null)}
-      />
-      <div className="content-public-reader-body mt-8">
-        <MediaDownloadsContext.Provider value={false}>
-          <FormMediaLinksContext.Provider value={mediaLinks}>
+    <ChatMediaContext.Provider value={media}>
+      <article className={FRAME}>
+        <PublicReaderTitle
+          title={page.title}
+          icon={publicReaderIcon(page.icon ?? null)}
+        />
+        <div className="content-public-reader-body mt-8">
+          <MediaDownloadsContext.Provider value={false}>
             <ReadOnlyMarkdownContent
               documentId={page.id}
               content={page.content}
@@ -65,15 +62,15 @@ function PageViewReader({ page, cut }: { page: PageView; cut: boolean }) {
               basePath=""
               registry={pageViewBlockRegistry}
             />
-          </FormMediaLinksContext.Provider>
-        </MediaDownloadsContext.Provider>
-      </div>
-      {cut ? (
-        <p className="mt-8 text-sm text-muted-foreground">
-          {t("publicDocument.restInContent")}
-        </p>
-      ) : null}
-    </article>
+          </MediaDownloadsContext.Provider>
+        </div>
+        {cut ? (
+          <p className="mt-8 text-sm text-muted-foreground">
+            {t("publicDocument.restInContent")}
+          </p>
+        ) : null}
+      </article>
+    </ChatMediaContext.Provider>
   );
 }
 

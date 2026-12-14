@@ -1056,6 +1056,8 @@ const editor = {
     imageAdded: "Imagem adicionada",
     imagesAdded: "Imagens adicionadas",
     imageBroken: "Não foi possível carregar a imagem",
+    audioBroken: "Não foi possível carregar o áudio",
+    videoBroken: "Não foi possível carregar o vídeo",
     imageCopied: "Imagem copiada.",
     imageDownloadStarted: "O download da imagem foi iniciado.",
     imageLinkHint: "Funciona com qualquer imagem da web",

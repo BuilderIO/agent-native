@@ -1040,6 +1040,8 @@ const editor = {
     imageAdded: "画像追加",
     imagesAdded: "画像を追加しました",
     imageBroken: "画像を読み込めませんでした",
+    audioBroken: "音声を読み込めませんでした",
+    videoBroken: "動画を読み込めませんでした",
     imageCopied: "画像をコピーしました。",
     imageDownloadStarted: "画像のダウンロードが始まりました。",
     imageLinkHint: "ウェブ上のあらゆる画像を扱うことができます",

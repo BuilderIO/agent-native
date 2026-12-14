@@ -20,6 +20,7 @@ import { IconLayoutBoard, IconRefresh } from "@tabler/icons-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 
+import { useChatMedia } from "@/components/editor/chat-media";
 import { useFormMediaSrc } from "@/components/editor/form-canvas/form-media-links";
 import { ImageLightbox, usePageImage } from "@/components/editor/ImageLightbox";
 import { imageDisplaySrc } from "@/components/editor/private-media-src";
@@ -74,8 +75,10 @@ function ScreenPicture({
   const [failed, setFailed] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [pageImage, setPageImage] = usePageImage(focusScreenButton);
-  const src = imageDisplaySrc(useFormMediaSrc(image.src));
-  if (failed) {
+  const chatMedia = useChatMedia();
+  const linkedSrc = imageDisplaySrc(useFormMediaSrc(image.src));
+  const src = chatMedia ? chatMedia.src(image.src) : linkedSrc;
+  if (failed || !src) {
     return (
       <div
         role="img"

@@ -8,6 +8,7 @@ const pageViewSchema = z.object({
   contentPage: z.object({ nextOffset: z.number().optional() }).optional(),
   privateMediaLinks: z
     .object({
+      expiresAt: z.string().optional(),
       links: z.array(z.object({ src: z.string(), url: z.string() })),
     })
     .optional(),
@@ -21,11 +22,4 @@ export function requirePageView(value: unknown): PageView {
 
 export function parsePageView(value: unknown): PageView | null {
   return pageViewSchema.safeParse(value).data ?? null;
-}
-
-export function pageViewMediaLinks(page: PageView) {
-  return (page.privateMediaLinks?.links ?? []).map(({ src, url }) => ({
-    src,
-    url: `${url}${url.includes("?") ? "&" : "?"}bytes=1`,
-  }));
 }

@@ -69,6 +69,7 @@ import {
   useWorkingCopyEditor,
 } from "@/lib/working-copies";
 
+import { useChatMedia } from "../chat-media";
 import {
   deleteNodeFromMenu,
   EDITOR_NON_EDIT_META,
@@ -77,6 +78,7 @@ import { useFormMediaSrc } from "../form-canvas/form-media-links";
 import { uploadVideoFile, videoUploadErrorMessage } from "../image-upload";
 import { MediaDownloadsContext } from "../media-downloads";
 import { useEditorEditable } from "../useEditorEditable";
+import { BrokenMedia } from "./BrokenMedia";
 import { VideoLinkForm } from "./VideoLinkForm";
 import type { ContentVideoOptions } from "./VideoNode";
 import { WorkingCopyMediaPlaceholder } from "./WorkingCopyMediaPlaceholder";
@@ -204,7 +206,15 @@ export function VideoBlock({
   const deleteNode = () => deleteNodeFromMenu({ editor, getPos, node });
   const isEditable =
     useEditorEditable(editor) && (options.canMutateMedia?.() ?? true);
-  const src = useFormMediaSrc(node.attrs.src as string);
+  const linkedSrc = useFormMediaSrc(node.attrs.src as string);
+  const chatMedia = useChatMedia();
+  // A page shown in a chat loads only what its media rules allow, and shows a
+  // placeholder for video they refuse or that fails to load.
+  const src =
+    chatMedia && linkedSrc ? (chatMedia.src(linkedSrc) ?? "") : linkedSrc;
+  const [chatLoadFailed, setChatLoadFailed] = useState<string | null>(null);
+  const chatBroken =
+    !!chatMedia && !!linkedSrc && (!src || chatLoadFailed === src);
   const sourcePanelOpen = node.attrs.sourcePanelOpen === true;
   const sourceTab: VideoSourceTab =
     node.attrs.sourceTab === "link" ? "link" : "upload";
@@ -212,8 +222,9 @@ export function VideoBlock({
   const localMediaHidden =
     workingCopyEditor && Boolean(src) && !isSelfContainedMediaSrc(src);
   const storedPoster = (node.attrs.poster as string) || "";
-  const poster =
-    workingCopyEditor && !isSelfContainedMediaSrc(storedPoster)
+  const poster = chatMedia
+    ? storedPoster && (chatMedia.src(storedPoster) ?? "")
+    : workingCopyEditor && !isSelfContainedMediaSrc(storedPoster)
       ? ""
       : storedPoster;
   const isUploading = Boolean(node.attrs.uploadId);
@@ -698,6 +709,12 @@ export function VideoBlock({
     );
   }
 
+  if (chatBroken) {
+    return (
+      <BrokenMedia icon={IconVideo} label={t("editor.media.videoBroken")} />
+    );
+  }
+
   if (!src) {
     const busy = isUploading || clipUpload.busy;
     const showSourcePanel =
@@ -761,6 +778,7 @@ export function VideoBlock({
           controls
           preload="metadata"
           draggable={false}
+          onError={chatMedia ? () => setChatLoadFailed(src) : undefined}
           onDoubleClick={(event) => {
             event.preventDefault();
             event.stopPropagation();

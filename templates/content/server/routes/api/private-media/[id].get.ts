@@ -17,6 +17,7 @@ import {
   setResponseHeader,
 } from "h3";
 
+import { PRIVATE_MEDIA_LINK_ONLY_PARAM } from "../../../../shared/private-media.js";
 import {
   canReadPrivateMediaThroughComment,
   liveCommentCarriesPrivateMedia,
@@ -47,7 +48,8 @@ export default defineEventHandler(async (event) => {
       headers: RESPONSE_HEADERS,
     });
   if (!isPrivateMediaId(id)) throw notFound();
-  const session = await getSession(event);
+  const linkOnly = getQuery(event)[PRIVATE_MEDIA_LINK_ONLY_PARAM] === "1";
+  const session = linkOnly ? null : await getSession(event);
   return runWithRequestContext(
     {
       ...(session?.email ? { userEmail: session.email } : {}),
@@ -59,13 +61,14 @@ export default defineEventHandler(async (event) => {
       const openedByLink = agentLinkOpensPrivateMedia(token, id);
       const readable =
         openedByLink ||
-        (!!token &&
-          (await liveCommentCarriesPrivateMedia(id, (documentId) =>
-            agentLinkOpensCommentImage(token, documentId, id),
-          ))) ||
-        (await canReadPrivateMediaThroughDocument(id)) ||
-        (await canReadPrivateMediaThroughComment(id)) ||
-        (await ownsPrivateMedia(id, session?.email));
+        (!linkOnly &&
+          ((!!token &&
+            (await liveCommentCarriesPrivateMedia(id, (documentId) =>
+              agentLinkOpensCommentImage(token, documentId, id),
+            ))) ||
+            (await canReadPrivateMediaThroughDocument(id)) ||
+            (await canReadPrivateMediaThroughComment(id)) ||
+            (await ownsPrivateMedia(id, session?.email))));
       if (!readable) throw notFound();
       if (openedByLink) {
         setResponseHeader(

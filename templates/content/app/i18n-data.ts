@@ -1155,6 +1155,8 @@ const editorMediaMessages = {
   imageAdded: "Image added",
   imagesAdded: "Images added",
   imageBroken: "Image could not be loaded",
+  audioBroken: "Audio could not be loaded",
+  videoBroken: "Video could not be loaded",
   imageCopied: "Image copied.",
   imageDownloadStarted: "Image download started.",
   imageLinkHint: "Works with any image from the web",

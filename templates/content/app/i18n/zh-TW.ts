@@ -864,6 +864,8 @@ const overrides = {
       imageAdded: "圖片已新增",
       imagesAdded: "圖片已新增",
       imageBroken: "圖片無法載入",
+      audioBroken: "音訊無法載入",
+      videoBroken: "影片無法載入",
       imageCopied: "圖片已複製。",
       imageDownloadStarted: "圖片下載開始。",
       imageLinkHint: "適用於網路上的任何圖片",
