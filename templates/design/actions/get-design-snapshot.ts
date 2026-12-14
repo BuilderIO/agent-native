@@ -51,8 +51,9 @@ async function readCapturedFrames(
   if (captured.length === 0) return [];
   const statuses = await readFrameStatuses(designId);
   const changes = canEdit ? await collectPendingChanges(designId) : [];
+  const frameStatuses: Partial<typeof statuses.frames> = statuses.frames;
   return captured.map(({ fileId, capture }) => {
-    const status = statuses.frames[fileId];
+    const status = frameStatuses[fileId];
     const frameChanges = changes.filter((change) => change.frameId === fileId);
     return {
       fileId,
