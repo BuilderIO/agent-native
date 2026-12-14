@@ -4042,7 +4042,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.columnShow": '"{{name}}" を表示',
   "sqlDashboard.columnShowHidden": "非表示の列を表示",
   "sqlDashboard.drilldownChartPoints": "グラフのデータポイント",
-  "sqlDashboard.metricShowRows": "この数値の元になる行を表示",
+  "sqlDashboard.metricShowRows": "この数値のデータを表示",
   "sqlDashboard.drilldownNextPage": "グラフのデータポイントの次のページ",
   "sqlDashboard.drilldownPageRange":
     "全{{total}}件中{{start}}～{{end}}件を表示",

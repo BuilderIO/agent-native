@@ -4234,7 +4234,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.columnShow": 'Einblenden: "{{name}}"',
   "sqlDashboard.columnShowHidden": "Ausgeblendete Spalten einblenden",
   "sqlDashboard.drilldownChartPoints": "Diagrammpunkte",
-  "sqlDashboard.metricShowRows": "Zeilen hinter dieser Zahl anzeigen",
+  "sqlDashboard.metricShowRows": "Daten zu dieser Zahl anzeigen",
   "sqlDashboard.drilldownNextPage": "Nächste Seite der Diagrammpunkte",
   "sqlDashboard.drilldownPageRange":
     "{{start}}–{{end}} von {{total}} werden angezeigt",
