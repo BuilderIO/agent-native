@@ -7,14 +7,28 @@ import {
   IconSearch,
 } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
 
 import { sitePathForLocale } from "../docs-locale";
 import { Button } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
-import { type App, apps } from "./store-content";
-import { StoreMods } from "./store-mods";
+import {
+  type App,
+  type AppGroupId,
+  appScreenshots,
+  apps,
+  appsInGroup,
+} from "./store-content";
+import { ModTile, ModsBrowser, StoreMods, mods } from "./store-mods";
 import { storeDetailPath } from "./store-site-flag";
+import {
+  AppRow,
+  PromoTile,
+  Shelf,
+  rowGrid,
+  tileGrid,
+  tint,
+} from "./store-tiles";
 
 const asset = "/store-preview";
 const features = {
@@ -32,9 +46,6 @@ const gallery = [...apps].sort((a, b) => {
   return rank(a) - rank(b);
 });
 const palettes = Object.values(features);
-const hasScreenshot = (app: App) =>
-  app.id !== "solidcraft" && app.id !== "squoosh";
-const galleries = new Set(["t3", "excalidraw", "photocraft", "figcraft"]);
 const title =
   "m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]";
 const muted = "m-0 text-[15px] leading-[1.45] text-[var(--b-text-secondary)]";
@@ -71,6 +82,7 @@ function AppCard({
   const to = storeDetailPath(
     sitePathForLocale("/apps/store/" + app.id, locale),
   );
+  const shots = appScreenshots(app);
   if (large)
     return (
       <Link
@@ -88,12 +100,14 @@ function AppCard({
             {t("store.view")} <IconArrowUpRight size={15} aria-hidden />
           </span>
         </div>
-        {hasScreenshot(app) ? (
+        {shots[0] ? (
           <div className="relative mt-7">
             <img
               loading="lazy"
               decoding="async"
-              src={asset + "/apps/" + app.id + ".webp"}
+              src={shots[0].src}
+              width={shots[0].width}
+              height={shots[0].height}
               alt=""
               className="absolute inset-0 size-full rounded-tl-lg object-cover object-left-top shadow-xl motion-safe:transition-transform motion-safe:duration-300 group-hover:translate-y-[-3px]"
             />
@@ -101,10 +115,12 @@ function AppCard({
         ) : (
           <img
             src={asset + "/icons/" + app.icon}
+            width={144}
+            height={144}
             alt=""
             loading="lazy"
             decoding="async"
-            className="w-2/3 max-w-36 place-self-center drop-shadow-xl"
+            className="aspect-square w-2/3 max-w-36 place-self-center object-contain drop-shadow-xl"
           />
         )}
       </Link>
@@ -201,12 +217,51 @@ export function AppCarousel() {
     </div>
   );
 }
-function AppGrid() {
+const tabs = ["discover", "apps", "mods"] as const;
+type Tab = (typeof tabs)[number];
+const promoRows: [string[], string[]] = [
+  ["t3", "figcraft", "excalidraw"],
+  ["photocraft", "mermaid", "stackedit"],
+];
+const groupIds: AppGroupId[] = ["creative", "productivity", "develop"];
+
+function byId(ids: string[]) {
+  return ids.flatMap((id) => apps.find((app) => app.id === id) ?? []);
+}
+
+function PromoRow({ ids }: { ids: string[] }) {
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
-      {featured
-        .map((id) => apps.find((app) => app.id === id))
-        .map((app) => app && <AppCard key={app.id} app={app} large />)}
+    <div className={tileGrid}>
+      {byId(ids).map((app, index) => (
+        <PromoTile key={app.id} app={app} tintClass={tint(index)} />
+      ))}
+    </div>
+  );
+}
+
+function ModTiles() {
+  return (
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {[
+        "simple-sidebar",
+        "mail-priority-inbox",
+        "calendar-conflict-preview",
+        "merge-review-draft-tray",
+      ]
+        .flatMap((id) => mods.find((mod) => mod.id === id) ?? [])
+        .map((mod, index) => (
+          <ModTile key={mod.id} mod={mod} index={index} />
+        ))}
+    </div>
+  );
+}
+
+function AppRows({ list }: { list: App[] }) {
+  return (
+    <div className={rowGrid}>
+      {list.map((app, index) => (
+        <AppRow key={app.id} app={app} index={index} />
+      ))}
     </div>
   );
 }
@@ -215,17 +270,46 @@ export function StoreApps() {
   const { locale } = useLocale();
   const t = useT();
   const [query, setQuery] = useState("");
+  const [params, setParams] = useSearchParams();
+  const tab = tabs.find((id) => id === params.get("tab")) ?? "discover";
+  function setTab(next: Tab) {
+    const updated = new URLSearchParams(params);
+    updated.delete("mod");
+    updated.delete("app");
+    if (next === "discover") updated.delete("tab");
+    else updated.set("tab", next);
+    setQuery("");
+    setParams(updated, { preventScrollReset: true });
+  }
   const term = query.trim().toLowerCase();
   const results = apps
     .filter((app) =>
-      term
-        ? [app.name, t(`store.summaries.${app.id}`), app.category]
-            .join(" ")
-            .toLowerCase()
-            .includes(term)
-        : !featured.includes(app.id),
+      [app.name, t(`store.summaries.${app.id}`), app.category]
+        .join(" ")
+        .toLowerCase()
+        .includes(term),
     )
     .sort((a, b) => a.name.localeCompare(b.name));
+  const unfeatured = apps.filter((app) => !promoRows.flat().includes(app.id));
+  const unpromoted = apps.filter((app) => !promoRows[0].includes(app.id));
+  const labels: Record<Tab, string> = {
+    discover: t("store.discover"),
+    apps: t("store.apps"),
+    mods: t("guides.mods"),
+  };
+  const groupTitle: Record<AppGroupId, string> = {
+    creative: t("store.creative"),
+    productivity: t("store.productivity"),
+    develop: t("store.develop"),
+  };
+  function onKeyDown(event: React.KeyboardEvent, index: number) {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+    if (!step) return;
+    const next = tabs[(index + step + tabs.length) % tabs.length];
+    if (!next) return;
+    setTab(next);
+    document.getElementById("store-tab-" + next)?.focus();
+  }
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges">
@@ -233,48 +317,116 @@ export function StoreApps() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <h1 className="m-0 mb-3 text-[length:var(--b-hero-title-size)] tracking-[-0.04em] leading-tight font-medium">
-                {t("store.apps")}
+                {t("store.storeName")}
               </h1>
-              <p className={muted}>
-                {t("store.intro", { total: apps.length })}
-              </p>
+              <p className={muted}>{t("store.intro")}</p>
             </div>
-            <label className="flex w-full items-center gap-3 rounded-lg border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] px-4 py-3 focus-within:ring-2 sm:w-[320px]">
-              <IconSearch size={20} aria-hidden />
-              <input
-                aria-label={t("store.search")}
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={t("store.search")}
-                className="w-full border-0 bg-transparent text-base outline-none"
-              />
-            </label>
+            {tab !== "mods" && (
+              <label className="flex w-full items-center gap-3 rounded-lg border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] px-4 py-3 focus-within:ring-2 sm:w-[320px]">
+                <IconSearch size={20} aria-hidden />
+                <input
+                  aria-label={t("store.search")}
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={t("store.search")}
+                  className="w-full border-0 bg-transparent text-base outline-none"
+                />
+              </label>
+            )}
           </div>
-          {!term && <AppGrid />}
-        </GridInner>
-      </PageSection>
-      <PageSection gridLines="edges">
-        <GridInner className={panel}>
-          <h2 aria-live="polite" className={title}>
-            {term
-              ? t("store.results") + " · " + results.length
-              : t("store.more")}
-          </h2>
-          {results.length ? (
-            <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-              {results.map((a) => (
-                <AppCard key={a.id} app={a} />
-              ))}
-            </div>
-          ) : (
-            <button
-              className="cursor-pointer self-start bg-transparent underline"
-              onClick={() => setQuery("")}
-            >
-              {t("store.clear")}
-            </button>
-          )}
+          <div
+            role="tablist"
+            aria-label={t("store.storeName")}
+            className="flex gap-1 overflow-x-auto border-0 border-b border-solid border-[var(--b-border-default)] [scrollbar-width:none]"
+          >
+            {tabs.map((id, index) => (
+              <button
+                key={id}
+                id={"store-tab-" + id}
+                role="tab"
+                type="button"
+                aria-selected={tab === id}
+                aria-controls="store-tabpanel"
+                tabIndex={tab === id ? 0 : -1}
+                onClick={() => setTab(id)}
+                onKeyDown={(event) => onKeyDown(event, index)}
+                className={
+                  "-mb-px cursor-pointer whitespace-nowrap border-0 border-b-2 border-solid bg-transparent px-4 py-3 text-[15px] font-medium " +
+                  (tab === id
+                    ? "border-[var(--b-text-primary)] text-[var(--b-text-primary)]"
+                    : "border-transparent text-[var(--b-text-secondary)] hover:text-[var(--b-text-primary)]")
+                }
+              >
+                {labels[id]}
+              </button>
+            ))}
+          </div>
+          <div
+            id="store-tabpanel"
+            role="tabpanel"
+            aria-labelledby={"store-tab-" + tab}
+            className="flex flex-col gap-10"
+          >
+            {term && tab !== "mods" ? (
+              <section className="flex flex-col gap-4">
+                <h2 aria-live="polite" className={title}>
+                  {t("store.results") + " · " + results.length}
+                </h2>
+                {results.length ? (
+                  <AppRows list={results} />
+                ) : (
+                  <button
+                    className="cursor-pointer self-start bg-transparent underline"
+                    onClick={() => setQuery("")}
+                  >
+                    {t("store.clear")}
+                  </button>
+                )}
+              </section>
+            ) : tab === "discover" ? (
+              <>
+                <Shelf title={t("store.featured")}>
+                  <PromoRow ids={promoRows[0] ?? []} />
+                </Shelf>
+                <Shelf
+                  title={t("store.creative")}
+                  onSeeAll={() => setTab("apps")}
+                >
+                  <AppRows
+                    list={appsInGroup("creative", unfeatured).slice(0, 6)}
+                  />
+                </Shelf>
+                <Shelf
+                  title={t("store.modsShelf")}
+                  onSeeAll={() => setTab("mods")}
+                >
+                  <ModTiles />
+                </Shelf>
+                <PromoRow ids={promoRows[1] ?? []} />
+                {groupIds.slice(1).map((id) => (
+                  <Shelf
+                    key={id}
+                    title={groupTitle[id]}
+                    onSeeAll={() => setTab("apps")}
+                  >
+                    <AppRows list={appsInGroup(id, unfeatured).slice(0, 6)} />
+                  </Shelf>
+                ))}
+              </>
+            ) : tab === "apps" ? (
+              <>
+                <PromoRow ids={promoRows[0]} />
+                {groupIds.map((id) => (
+                  <Shelf key={id} title={groupTitle[id]}>
+                    <AppRows list={appsInGroup(id, unpromoted)} />
+                  </Shelf>
+                ))}
+              </>
+            ) : (
+              <ModsBrowser />
+            )}
+          </div>
         </GridInner>
       </PageSection>
       <PageSection gridLines="edges">
@@ -301,6 +453,7 @@ export function StoreApps() {
 export function AppDetail({ app }: { app: App }) {
   const { locale } = useLocale();
   const t = useT();
+  const shots = appScreenshots(app);
 
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
@@ -348,21 +501,33 @@ export function AppDetail({ app }: { app: App }) {
               {t("store.source")} <IconArrowUpRight size={16} />
             </a>
           </div>
-          {hasScreenshot(app) && (
-            <div className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-3">
-              {(galleries.has(app.id) ? ["", "-2"] : [""]).map((suffix) => (
+          {shots.length > 0 && (
+            <div
+              className={
+                "grid gap-5 " +
+                (shots.length > 1 ? "md:grid-cols-2" : "max-w-[960px]")
+              }
+            >
+              {shots.map((shot, index) => (
                 <img
-                  key={app.id + suffix}
+                  key={shot.src}
                   loading="lazy"
                   decoding="async"
-                  src={asset + "/apps/" + app.id + suffix + ".webp"}
-                  alt={app.name}
-                  className="max-h-[64vh] w-auto max-w-[94%] shrink-0 snap-start self-start rounded-xl border border-solid border-[var(--b-border-subtle)] object-contain"
+                  src={shot.src}
+                  width={shot.width}
+                  height={shot.height}
+                  style={{ aspectRatio: `${shot.width} / ${shot.height}` }}
+                  alt={
+                    shots.length > 1
+                      ? `${app.name} ${index + 1}/${shots.length}`
+                      : app.name
+                  }
+                  className="h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)] bg-[var(--b-bg-raised)] object-contain"
                 />
               ))}
             </div>
           )}
-          {app.id === "t3" && <StoreMods />}
+          <StoreMods appId={app.id} />
           <h2 className={title}>{t("store.explore")}</h2>
           <div className="grid gap-6 md:grid-cols-3">
             {apps

@@ -15,7 +15,7 @@ const koKR = {
     save: "저장 후 다시 열기",
     saveBody:
       "⌘S를 누르고 폴더를 선택한 다음 저장하세요. 취소했다면 ⌘S를 다시 누르세요. 파일을 닫고 File → Open으로 그림을 확인하세요.",
-    modTitle: "모드 사용 후 되돌리기",
+    modTitle: "모드로 앱 맞춤 설정하기",
     modIntro:
       "모드는 앱 자체를 변경합니다. 로그인 없이 T3 Code에서 Squarer controls를 사용해 보세요.",
     review: "변경 사항 확인",
@@ -32,6 +32,16 @@ const koKR = {
       "지원되는 앱에서 Make your own mod를 선택하고 원하는 변경 사항을 설명하세요. 보내기 전에 Connect AI로 연결하세요. 도구가 없으면 제공업체의 안내에 따라 설치한 후 Retry를 선택하세요. 유지하기 전에 변경 사항을 확인하세요.",
   },
   store: {
+    storeName: "스토어",
+    discover: "둘러보기",
+    appsAndMods: "앱과 모드",
+    seeAllMods: "모든 모드 보기",
+    seeAll: "모두 보기",
+    featured: "추천 앱",
+    creative: "창작 도구",
+    productivity: "생산성",
+    develop: "개발 도구",
+    modsShelf: "무료 모드",
     title: "나에게 맞춰지는 앱.",
     tagline:
       "무료 오픈 소스 앱으로 시작하세요. 커뮤니티 모드를 설치하거나 에이전트에게 원하는 변경을 요청하세요.",
@@ -40,7 +50,7 @@ const koKR = {
     start:
       "첫 스케치부터 최종 편집까지 내게 맞게 바꿀 수 있는 도구를 찾아보세요.",
     browseAll: "모든 앱 보기",
-    mods: "모드 스토어 미리보기",
+    mods: "무료 모드",
     create: "나만의 앱을 만드세요.",
     framework:
       "Agent-Native 프레임워크로 사람과 에이전트가 같은 도구와 데이터를 사용해 함께 앱을 맞춤 설정합니다.",
@@ -48,8 +58,7 @@ const koKR = {
     download: "macOS용 다운로드",
     browse: "앱 둘러보기",
     apps: "앱",
-    intro:
-      "오픈 소스 앱 {{total}}개를 만나보세요. 데스크톱 지원은 앱마다 다릅니다.",
+    intro: "무료 오픈 소스 앱을 둘러보세요.",
     search: "앱 검색",
     results: "검색 결과",
     more: "다른 앱",

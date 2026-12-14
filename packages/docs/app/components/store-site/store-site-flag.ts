@@ -2,7 +2,11 @@ import { data } from "react-router";
 
 import { useShellSettled } from "../../shell-ready";
 
-export const STORE_SITE_ENABLED = import.meta.env.VITE_STORE_SITE === "true";
+// Render the same site on the server and client in local development, even
+// through forwarded ports. Production still requires an explicit opt-in.
+export const STORE_SITE_ENABLED =
+  (import.meta.env.VITE_STORE_SITE ??
+    (import.meta.env.MODE === "development" ? "true" : "false")) === "true";
 
 function isPreview(search: string) {
   return new URLSearchParams(search).get("preview") === "store";
@@ -16,7 +20,7 @@ const previewDocument =
 // Detail pages are gated on a fresh request too (including open in new tab).
 export function storeDetailPath(path: string) {
   return previewDocument && !STORE_SITE_ENABLED
-    ? path + "?preview=store"
+    ? path + (path.includes("?") ? "&" : "?") + "preview=store"
     : path;
 }
 
