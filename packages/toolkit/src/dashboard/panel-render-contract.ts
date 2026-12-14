@@ -1293,6 +1293,7 @@ export function planPanelRender(
     panel.chartType === "table" ? config?.subtotalKey : undefined;
   if (
     subtotalKey &&
+    !noRows &&
     !missingKeys.includes(subtotalKey) &&
     !rawRows.some((row) => subtotalLevel(row, subtotalKey) > 0)
   ) {

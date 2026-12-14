@@ -74,6 +74,7 @@ describe("planPanelRender", () => {
     expect(planPanelRender([detail], table).ignoredConfig).toEqual([
       expect.objectContaining({ key: "subtotalKey" }),
     ]);
+    expect(planPanelRender([], table).ignoredConfig).toEqual([]);
   });
 
   it("does not call a query that returned no rows missing anything", () => {
