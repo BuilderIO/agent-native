@@ -1040,6 +1040,27 @@ describe("OrgSwitcher (account menu)", () => {
     expect(menu.querySelectorAll('[role="separator"]').length).toBe(2);
   });
 
+  it.each([
+    [false, false],
+    [true, true],
+  ])(
+    "under restricted creation, offers Create organization only when the account may (%s)",
+    (canCreateOrg, offered) => {
+      mocks.useOrg.mockReturnValue({
+        data: {
+          ...ownerOrg,
+          access: { signup: "open", orgCreation: "restricted", canCreateOrg },
+        },
+        isLoading: false,
+      });
+
+      render(<OrgSwitcher />);
+      openMenu();
+
+      expect(menuItemLabels().includes("Create organization")).toBe(offered);
+    },
+  );
+
   it("keeps the workspace link when organization creation is closed", () => {
     const workspaceUrl = "https://agent-workspace.builder.io";
     mocks.useOrg.mockReturnValue({

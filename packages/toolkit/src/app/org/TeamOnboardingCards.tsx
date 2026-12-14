@@ -165,13 +165,13 @@ function CreateOrgCard({ description }: { description?: string }) {
 
 export function NoOrgCard({
   description,
-  orgCreation,
+  canCreateOrg = true,
 }: {
   description?: string;
-  orgCreation?: "open" | "closed";
+  canCreateOrg?: boolean;
 }) {
   const t = useT();
-  if (orgCreation !== "closed") {
+  if (canCreateOrg) {
     return <CreateOrgCard description={description} />;
   }
   return (

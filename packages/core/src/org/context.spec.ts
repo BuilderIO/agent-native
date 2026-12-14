@@ -63,6 +63,10 @@ import {
   resolveOrgByDomain,
 } from "./context.js";
 import {
+  clearOrgCreationPoliciesForTests,
+  registerOrgCreationPolicy,
+} from "./org-creation-policies.js";
+import {
   __resetProcessMemberOrgCacheForTests,
   invalidateActiveOrgSettingCache,
   invalidateMemberOrgCaches,
@@ -1452,6 +1456,25 @@ describe("getOrgContext", () => {
       ).toBe(false);
     });
 
+    it("keeps an account without an organization out of org scope when creation is restricted", async () => {
+      process.env.ORG_CREATION = "restricted";
+      mockGetSession.mockResolvedValue({
+        email: "customer@client.test",
+        emailVerified: true,
+      });
+      queueSelect([], []);
+
+      const ctx = await getOrgContext(EVENT);
+
+      expect(ctx.orgId).toBeNull();
+      expect(hasForbiddenOrgScope(EVENT)).toBe(true);
+      expect(
+        mockExecute.mock.calls.some(([query]) =>
+          query.sql.includes("INSERT INTO organizations"),
+        ),
+      ).toBe(false);
+    });
+
     it("does NOT auto-create a personal org when org creation is closed", async () => {
       process.env.ORG_CREATION = "closed";
       process.env.AUTO_CREATE_DEFAULT_ORG = "1";
@@ -2072,6 +2095,70 @@ describe("createOrganization", () => {
     expect(memberInsert.args[3]).toBe("admin");
   });
 
+  describe("restricted organization creation", () => {
+    const inserted = () =>
+      mockExecute.mock.calls.some(([query]) =>
+        query.sql.includes("INSERT INTO organizations"),
+      );
+
+    beforeEach(() => {
+      process.env.ORG_CREATION = "restricted";
+    });
+
+    afterEach(() => {
+      delete process.env.ORG_CREATION;
+      clearOrgCreationPoliciesForTests();
+    });
+
+    it("refuses, before writing, an account no policy allows", async () => {
+      queueSelect([{ 1: 1 }]);
+
+      await expect(
+        createOrganization("Client", "customer@client.test"),
+      ).rejects.toBeInstanceOf(ForbiddenError);
+      expect(inserted()).toBe(false);
+    });
+
+    it("refuses an unconfirmed account the policy would allow", async () => {
+      const allow = vi.fn(() => ({ status: "allowed" as const }));
+      registerOrgCreationPolicy({ id: "owners", allow });
+      queueSelect([]);
+
+      await expect(
+        createOrganization("Client", "owner@client.test"),
+      ).rejects.toBeInstanceOf(ForbiddenError);
+      expect(allow).not.toHaveBeenCalled();
+      expect(inserted()).toBe(false);
+    });
+
+    it("creates for a confirmed account the policy allows", async () => {
+      registerOrgCreationPolicy({
+        id: "owners",
+        allow: () => ({ status: "allowed" }),
+      });
+      queueSelect([{ 1: 1 }]);
+
+      const result = await createOrganization("Client", "Owner@Client.test");
+
+      expect(result.role).toBe("owner");
+      expect(mockExecute.mock.calls[0][0].args).toEqual(["owner@client.test"]);
+      expect(inserted()).toBe(true);
+    });
+
+    it("mirrors a federated organization without asking", async () => {
+      const allow = vi.fn(() => ({ status: "refused" as const }));
+      registerOrgCreationPolicy({ id: "owners", allow });
+
+      await createOrganization("Client", "customer@client.test", "member", {
+        identityAuthority: "https://identity.example.test",
+        identityId: "org-hub-1",
+      });
+
+      expect(allow).not.toHaveBeenCalled();
+      expect(inserted()).toBe(true);
+    });
+  });
+
   describe("additional-organization warning", () => {
     let warn: ReturnType<typeof vi.spyOn>;
 
@@ -2208,6 +2295,18 @@ describe("bootstrapAdminOrganization", () => {
       expect.stringContaining("could not choose among multiple"),
     );
     warn.mockRestore();
+  });
+
+  it("joins no organization in a restricted deployment, where each belongs to a client", async () => {
+    process.env.ORG_CREATION = "restricted";
+    try {
+      await expect(
+        bootstrapAdminOrganization("admin@example.test"),
+      ).resolves.toBe(false);
+      expect(mockExecute).not.toHaveBeenCalled();
+    } finally {
+      delete process.env.ORG_CREATION;
+    }
   });
 
   it("recovers when a concurrent bootstrap wins the stable-id insert", async () => {

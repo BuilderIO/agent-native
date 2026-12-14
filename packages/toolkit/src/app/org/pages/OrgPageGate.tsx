@@ -84,7 +84,11 @@ export function OrgPageGate({
           {org.domainMatches?.length ? (
             <JoinByDomainCard matches={org.domainMatches} />
           ) : null}
-          <NoOrgCard orgCreation={org.access?.orgCreation} />
+          <NoOrgCard
+            canCreateOrg={
+              org.access?.canCreateOrg ?? org.access?.orgCreation !== "closed"
+            }
+          />
         </div>
       </SectionTooltipProvider>
     );

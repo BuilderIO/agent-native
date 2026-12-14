@@ -88,6 +88,49 @@ is enough.
 With `open` or `invited`, a registered policy can refuse someone that setting
 would admit. It can't admit someone that setting would refuse.
 
+## Let your app decide who can create an organization
+
+When one deployment serves many customers, each with its own organization, set
+`ORG_CREATION=restricted` and register an organization creation policy. An
+account the policy allows can create any number of organizations:
+
+```ts filename="server/plugins/org-creation.ts"
+import { registerOrgCreationPolicy } from "@agent-native/core/org";
+import { defineNitroPlugin } from "@agent-native/core/server";
+
+import { hasBusinessPlan } from "../lib/customers.js";
+
+export default defineNitroPlugin(() => {
+  registerOrgCreationPolicy({
+    id: "business-owners",
+    async allow({ email }) {
+      const allowed = await hasBusinessPlan(email);
+      return { status: allowed ? "allowed" : "refused" };
+    },
+  });
+});
+```
+
+An organization is created only if a policy returns `allowed`, or if the account
+is in `AUTH_BOOTSTRAP_ADMINS`. With no policy registered, only those addresses
+can create one. Returning `undefined` means no opinion. An error, or no answer
+within five seconds, counts as a refusal. If you register several policies, one
+refusal is enough.
+
+- **Confirmed addresses only:** the account's email must be verified, bootstrap
+  admin or not. The policy isn't asked about bootstrap admins.
+- **Every path:** the check also applies when an action calls
+  `createOrganization`. An organization copied from another app's identity hub
+  isn't checked again.
+- **No automatic organizations:** `AUTO_CREATE_DEFAULT_ORG` is ignored, and a
+  bootstrap admin doesn't join an existing organization on sign-in as with
+  `closed`.
+- **Accounts without an organization:** as with `closed`, they can't run actions
+  or the agent until they create or join one. Only accounts that may create one
+  are offered to; the others are told to ask an administrator.
+- **Side effects:** one creation can ask the policy more than once, so it
+  shouldn't change any data.
+
 ## Company credentials and roles
 
 For an administered deployment, an organization owner or admin saves the company

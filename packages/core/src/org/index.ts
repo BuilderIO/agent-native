@@ -106,6 +106,12 @@ export type { AcceptPendingResult } from "./accept-pending.js";
 
 export { autoJoinDomainMatchingOrgs } from "./auto-join-domain.js";
 export type { AutoJoinDomainResult } from "./auto-join-domain.js";
+export { registerOrgCreationPolicy } from "./org-creation-policies.js";
+export type {
+  OrgCreationDecision,
+  OrgCreationPolicy,
+  OrgCreationRequest,
+} from "./org-creation-policies.js";
 export { registerSignupAdmission } from "./signup-policies.js";
 export type {
   SignupAdmissionDecision,

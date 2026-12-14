@@ -153,6 +153,10 @@ import {
   setA2AMemberDelegationHandler,
   syncA2ASecretHandler,
 } from "./handlers.js";
+import {
+  clearOrgCreationPoliciesForTests,
+  registerOrgCreationPolicy,
+} from "./org-creation-policies.js";
 
 const ADMIN_CONTEXT = {
   email: "admin@example.test",
@@ -1579,6 +1583,34 @@ describe("getMyOrgHandler", () => {
       github: false,
       chatgpt: false,
     });
+  });
+
+  it("tells a restricted account whether it may create an organization now", async () => {
+    defineAppConfig({ access: { orgCreation: "restricted" } });
+    mockGetSession.mockResolvedValue({
+      email: "owner@example.test",
+      emailVerified: true,
+    });
+    const canCreateOrg = async () =>
+      (
+        (await getMyOrgHandler({} as any)) as {
+          access: { canCreateOrg?: boolean };
+        }
+      ).access.canCreateOrg;
+
+    try {
+      await expect(canCreateOrg()).resolves.toBe(false);
+      registerOrgCreationPolicy({
+        id: "owners",
+        allow: ({ email }) => ({
+          status: email === "owner@example.test" ? "allowed" : "refused",
+        }),
+      });
+      await expect(canCreateOrg()).resolves.toBe(true);
+    } finally {
+      clearOrgCreationPoliciesForTests();
+      mockGetSession.mockReset();
+    }
   });
 
   it("fails instead of reporting org visibility when the default cannot be read", async () => {

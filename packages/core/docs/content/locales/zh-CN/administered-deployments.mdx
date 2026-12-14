@@ -59,6 +59,35 @@ export default defineNitroPlugin(() => {
 
 使用 `open` 或 `invited` 时，已注册的策略可以拒绝该设置允许的人，但不能允许该设置拒绝的人。
 
+## 由应用决定谁可以创建组织
+
+当一个部署服务于许多客户、每个客户都有自己的组织时，请设置 `ORG_CREATION=restricted` 并注册一个组织创建策略。策略允许的账户可以创建任意数量的组织：
+
+```ts filename="server/plugins/org-creation.ts"
+import { registerOrgCreationPolicy } from "@agent-native/core/org";
+import { defineNitroPlugin } from "@agent-native/core/server";
+
+import { hasBusinessPlan } from "../lib/customers.js";
+
+export default defineNitroPlugin(() => {
+  registerOrgCreationPolicy({
+    id: "business-owners",
+    async allow({ email }) {
+      const allowed = await hasBusinessPlan(email);
+      return { status: allowed ? "allowed" : "refused" };
+    },
+  });
+});
+```
+
+只有当策略返回 `allowed`，或账户位于 `AUTH_BOOTSTRAP_ADMINS` 中时，才会创建组织。如果没有注册任何策略，则只有这些邮箱可以创建组织。返回 `undefined` 表示没有意见。出错或五秒内没有响应则视为拒绝。注册多个策略时，只要有一个拒绝就会被拒绝。
+
+- **仅限已确认的邮箱：** 无论是否为引导管理员，账户的邮箱都必须已验证。对于引导管理员，不会询问策略。
+- **所有途径：** 当某个操作调用 `createOrganization` 时，同样会进行此检查。从其他应用的身份中心复制过来的组织不会再次检查。
+- **不会自动创建组织：** `AUTO_CREATE_DEFAULT_ORG` 会被忽略，而且引导管理员登录时不会像 `closed` 模式那样加入现有组织。
+- **没有组织的账户：** 与 `closed` 一样，在创建或加入组织之前，它们无法运行操作或智能体。只有可以创建组织的账户才会看到创建选项，其他账户会被提示联系管理员。
+- **副作用：** 一次创建可能多次询问策略，因此策略不应更改任何数据。
+
 ## 公司密钥和角色
 
 对于管理员管理的部署，组织所有者或管理员从提供商设置中将公司的 LLM 密钥保存到组织，并启用**限制个人 API 密钥** (`manage-provider-key-policy`)，让成员使用公司提供商。此限制会阻止成员保存或使用个人提供商密钥；已存储的密钥会保留，关闭设置后即可再次使用。所有者和管理员仍可保留个人密钥作为备用。

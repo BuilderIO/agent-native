@@ -1,0 +1,195 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+const mockExecute = vi.hoisted(() => vi.fn());
+vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
+  getDbExec: () => ({ execute: mockExecute }),
+}));
+
+import { resetAppConfigForTests } from "../app-config/index.js";
+import { ForbiddenError } from "../sharing/errors.js";
+import {
+  clearOrgCreationPoliciesForTests,
+  registerOrgCreationPolicy,
+  type OrgCreationDecision,
+} from "./org-creation-policies.js";
+import {
+  assertRestrictedOrgCreationAllowed,
+  canCreateOrganization,
+  ORG_CREATION_REFUSED_MESSAGE,
+} from "./org-creation.js";
+
+const originalEnv = { ...process.env };
+const owner = { email: "owner@example.test", emailVerified: true };
+
+function configure(env: Record<string, string>) {
+  process.env = { ...originalEnv, ...env };
+  resetAppConfigForTests();
+}
+
+function policy(id: string, decide: () => unknown) {
+  const allow = vi.fn(async () => decide() as OrgCreationDecision);
+  registerOrgCreationPolicy({ id, allow });
+  return allow;
+}
+
+beforeEach(() => {
+  configure({ ORG_CREATION: "restricted" });
+  mockExecute.mockReset();
+  vi.spyOn(console, "error").mockImplementation(() => {});
+});
+
+afterEach(() => {
+  clearOrgCreationPoliciesForTests();
+  configure({});
+  vi.restoreAllMocks();
+  vi.useRealTimers();
+});
+
+describe("restricted organization creation", () => {
+  it("lets only bootstrap admins create while no policy is registered", async () => {
+    configure({
+      ORG_CREATION: "restricted",
+      AUTH_BOOTSTRAP_ADMINS: "operator@example.test",
+    });
+    await expect(
+      canCreateOrganization({
+        email: "Operator@Example.test",
+        emailVerified: true,
+      }),
+    ).resolves.toBe(true);
+    await expect(canCreateOrganization(owner)).resolves.toBe(false);
+  });
+
+  it("lets an account the policy allows create", async () => {
+    const allow = policy("owners", () => ({ status: "allowed" }));
+    await expect(
+      canCreateOrganization({ ...owner, email: " Owner@Example.test " }),
+    ).resolves.toBe(true);
+    expect(allow).toHaveBeenCalledWith({ email: "owner@example.test" });
+  });
+
+  it.each([
+    ["a refusal", { status: "refused" }],
+    ["no opinion", undefined],
+  ])("refuses on %s", async (_label, decision) => {
+    policy("owners", () => decision);
+    await expect(canCreateOrganization(owner)).resolves.toBe(false);
+  });
+
+  it("refuses an unconfirmed email without asking, bootstrap admin or not", async () => {
+    configure({
+      ORG_CREATION: "restricted",
+      AUTH_BOOTSTRAP_ADMINS: "operator@example.test",
+    });
+    const allow = policy("owners", () => ({ status: "allowed" }));
+    await expect(
+      canCreateOrganization({ ...owner, emailVerified: false }),
+    ).resolves.toBe(false);
+    await expect(
+      canCreateOrganization({ email: "operator@example.test" }),
+    ).resolves.toBe(false);
+    expect(allow).not.toHaveBeenCalled();
+  });
+
+  it("lets a bootstrap admin create whatever the policies say", async () => {
+    configure({
+      ORG_CREATION: "restricted",
+      AUTH_BOOTSTRAP_ADMINS: "operator@example.test",
+    });
+    const allow = policy("owners", () => ({ status: "refused" }));
+    await expect(
+      canCreateOrganization({
+        email: "operator@example.test",
+        emailVerified: true,
+      }),
+    ).resolves.toBe(true);
+    expect(allow).not.toHaveBeenCalled();
+  });
+
+  it.each<[string, () => unknown]>([
+    ["returns a bare true", () => true],
+    ["returns the signup policy's status", () => ({ status: "admitted" })],
+    ["rejects", () => Promise.reject(new Error("billing is down"))],
+    [
+      "throws",
+      () => {
+        throw new Error("billing is down");
+      },
+    ],
+  ])(
+    "refuses when a policy %s, whatever another says",
+    async (_label, allow) => {
+      policy("allows", () => ({ status: "allowed" }));
+      registerOrgCreationPolicy({ id: "app", allow: allow as () => undefined });
+      await expect(canCreateOrganization(owner)).resolves.toBe(false);
+    },
+  );
+
+  it("refuses when a policy does not answer in five seconds", async () => {
+    vi.useFakeTimers();
+    policy("allows", () => ({ status: "allowed" }));
+    registerOrgCreationPolicy({
+      id: "app",
+      allow: () => new Promise(() => {}),
+    });
+    const allowed = canCreateOrganization(owner);
+    await vi.advanceTimersByTimeAsync(5_000);
+    await expect(allowed).resolves.toBe(false);
+  });
+});
+
+describe("organization creation outside restricted mode", () => {
+  it("open: any account creates, and no policy is asked", async () => {
+    configure({ ORG_CREATION: "open" });
+    const allow = policy("owners", () => ({ status: "refused" }));
+    await expect(
+      canCreateOrganization({ ...owner, emailVerified: false }),
+    ).resolves.toBe(true);
+    expect(allow).not.toHaveBeenCalled();
+  });
+
+  it("closed: refused here, since the bootstrap path owns its one organization", async () => {
+    configure({
+      ORG_CREATION: "closed",
+      AUTH_BOOTSTRAP_ADMINS: "operator@example.test",
+    });
+    await expect(
+      canCreateOrganization({
+        email: "operator@example.test",
+        emailVerified: true,
+      }),
+    ).resolves.toBe(false);
+  });
+});
+
+describe("assertRestrictedOrgCreationAllowed", () => {
+  it("reads whether the account confirmed its email before asking", async () => {
+    mockExecute.mockResolvedValue({ rows: [{ 1: 1 }] });
+    const allow = policy("owners", () => ({ status: "allowed" }));
+    await expect(
+      assertRestrictedOrgCreationAllowed("Owner@Example.test"),
+    ).resolves.toBeUndefined();
+    expect(mockExecute).toHaveBeenCalledWith(
+      expect.objectContaining({ args: ["owner@example.test"] }),
+    );
+    expect(allow).toHaveBeenCalledWith({ email: "owner@example.test" });
+  });
+
+  it("refuses an account whose email is not confirmed", async () => {
+    mockExecute.mockResolvedValue({ rows: [] });
+    const allow = policy("owners", () => ({ status: "allowed" }));
+    const refused = assertRestrictedOrgCreationAllowed("owner@example.test");
+    await expect(refused).rejects.toBeInstanceOf(ForbiddenError);
+    await expect(refused).rejects.toThrow(ORG_CREATION_REFUSED_MESSAGE);
+    expect(allow).not.toHaveBeenCalled();
+  });
+
+  it("reads nothing outside restricted mode", async () => {
+    configure({ ORG_CREATION: "open" });
+    await expect(
+      assertRestrictedOrgCreationAllowed("owner@example.test"),
+    ).resolves.toBeUndefined();
+    expect(mockExecute).not.toHaveBeenCalled();
+  });
+});
