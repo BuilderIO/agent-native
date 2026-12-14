@@ -5,6 +5,7 @@ import { Link } from "react-router";
 
 import { sitePathForLocale } from "../docs-locale";
 import { type App, appScreenshots } from "./store-content";
+import { CodeLight } from "./store-demo-hero";
 import { storeDetailPath } from "./store-site-flag";
 
 // Pastel tile tints from the desktop Store. Cycled by position in a row.
@@ -99,7 +100,11 @@ export function PromoTile({ app, tintClass }: { app: App; tintClass: string }) {
       to={appPath(app, locale)}
       tintClass={tintClass}
       preview={
-        shot ? (
+        app.id === "t3" ? (
+          <div className="wt-mini" aria-hidden>
+            <CodeLight installed />
+          </div>
+        ) : shot ? (
           <img
             loading="lazy"
             decoding="async"

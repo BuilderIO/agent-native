@@ -10,7 +10,6 @@ import {
   FigScene,
   IconMessageCircle,
   phaseOf,
-  PromptBar,
   Poster,
   Typed,
   type FigCopy,
@@ -37,61 +36,7 @@ const figCopy = (c: SceneCopy): FigCopy => ({
   modsButton: c.modsButton,
 });
 
-export { HeroDemo } from "./store-demo-hero";
-export { InstallDemo } from "./store-demo-install";
-
-/* -------------------------------------------------------------- prompt --- */
-
-const promptSteps = [1200, 2800, 1600, 1500, 3200];
-
-/** Prompt in, a new tool and a locked poster out. */
-export function PromptDemo() {
-  const c = useSceneCopy();
-  return (
-    <DemoShell
-      app={appName("figcraft")}
-      label={c.promptLabel}
-      caption={c.promptCaption}
-      durations={promptSteps}
-      camera={(s) => (s <= 1 ? look(50, 78, 1.5) : look(40, 40, 1.5))}
-    >
-      {({ step, live }) => {
-        const typing = phaseOf(step, 1);
-        return (
-          <>
-            <FigScene
-              copy={figCopy(c)}
-              on
-              mods={false}
-              toolState={step < 3 ? "hidden" : step === 3 ? "shown" : "active"}
-              swapped={false}
-              edit={step === 3}
-              lock={step >= 4}
-              lite
-              posterWidth="19em"
-            >
-              <PromptBar on={step >= 1 && step <= 3}>
-                <Typed
-                  text={c.promptText}
-                  phase={typing}
-                  live={live}
-                  cps={30}
-                />
-                {typing === "typing" ? <i className="sd-caret" /> : null}
-              </PromptBar>
-              <Chip on={step === 2} busy above>
-                {c.promptBuilding}
-              </Chip>
-              <Chip on={step >= 4}>{c.promptDone}</Chip>
-            </FigScene>
-          </>
-        );
-      }}
-    </DemoShell>
-  );
-}
-
-/* --------------------------------------------------------------- agent --- */
+export { PromptDemo } from "./store-demo-hero";
 
 const agentSteps = [1200, 1100, 2600, 1300, 1900, 1300, 3200];
 

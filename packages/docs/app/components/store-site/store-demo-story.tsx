@@ -1,9 +1,7 @@
 import { useT } from "@agent-native/core/client/i18n";
 import {
-  IconCheck,
   IconPlayerPauseFilled,
   IconPlayerPlayFilled,
-  IconSearch,
 } from "@tabler/icons-react";
 import type { CSSProperties, ReactNode } from "react";
 
@@ -95,129 +93,5 @@ export function StoryShell({
         </button>
       </div>
     </figure>
-  );
-}
-
-/**
- * A real screenshot with overlays placed in the screenshot's own pixels.
- * `space` is the width of the coordinate space overlays use (defaults to the
- * file width), so a 2x file can be annotated in 1x coordinates.
- */
-export function Shot({
-  src,
-  w,
-  h,
-  space = w,
-  mods,
-  className,
-  style,
-  children,
-}: {
-  src: string;
-  w: number;
-  h: number;
-  space?: number;
-  /** Fades in the dark-theme copy of the screenshot (see `.st-theme`). */
-  mods?: boolean;
-  className?: string;
-  style?: CSSProperties;
-  children?: ReactNode;
-}) {
-  const shotStyle: Vars = {
-    aspectRatio: `${w} / ${h}`,
-    "--u": `calc(100cqw / ${space})`,
-    ...style,
-  };
-  return (
-    <div
-      className={`st-shot ${className ?? ""}`}
-      style={shotStyle}
-      data-mods={!!mods}
-    >
-      <img
-        src={src}
-        alt=""
-        width={w}
-        height={h}
-        loading="lazy"
-        decoding="async"
-      />
-      {children}
-    </div>
-  );
-}
-
-/** Position an overlay in screenshot pixels. */
-export const placeIn =
-  (space: number, h: number) =>
-  (x: number, y: number, width: number, height: number): CSSProperties => ({
-    left: `${(x / space) * 100}%`,
-    top: `${(y / h) * 100}%`,
-    width: `${(width / space) * 100}%`,
-    height: `${(height / h) * 100}%`,
-  });
-
-export type ModCardData = {
-  id: string;
-  name: string;
-  author: string;
-  summary: string;
-  thumb: ReactNode;
-  picked?: boolean;
-  /** Replaces the round pick toggle, e.g. an Install button. */
-  action?: ReactNode;
-};
-
-/** The Mod Store sheet that rises over an app: cards, picks and an optional footer button. */
-export function ModDialog({
-  on,
-  title,
-  search,
-  tab,
-  cards,
-  footer,
-}: {
-  on: boolean;
-  title: string;
-  search: string;
-  tab: string;
-  cards: ModCardData[];
-  footer?: ReactNode;
-}) {
-  return (
-    <div className="st-modal" data-on={on}>
-      <div className="st-dialog">
-        <header>
-          <b>{title}</b>
-          <span className="st-field">
-            <IconSearch aria-hidden />
-            {search}
-          </span>
-        </header>
-        <div className="st-tabs">
-          <span data-on>{tab}</span>
-        </div>
-        <div className="st-cards">
-          {cards.map((c) => (
-            <article key={c.id} className="st-card" data-picked={!!c.picked}>
-              <div className="st-thumb">{c.thumb}</div>
-              <div className="st-card-row">
-                <div>
-                  <h5>{c.name}</h5>
-                  <p>{c.summary}</p>
-                  <small>{c.author}</small>
-                </div>
-                {c.action ?? (
-                  <span className="st-add" aria-hidden>
-                    <IconCheck />
-                  </span>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-        {footer ? <footer>{footer}</footer> : null}
-      </div>
-    </div>
   );
 }

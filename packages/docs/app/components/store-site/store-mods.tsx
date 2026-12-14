@@ -4,6 +4,7 @@ import { Link, useSearchParams } from "react-router";
 
 import { sitePathForLocale } from "../docs-locale";
 import { apps } from "./store-content";
+import { CodeLight } from "./store-demo-hero";
 import { ModPreview } from "./store-mod-previews";
 import { useModCopy } from "./store-mods-copy";
 import {
@@ -77,7 +78,11 @@ export function ModTile({ mod, index }: { mod: Mod; index: number }) {
       )}
       tintClass={tint(index + 2)}
       preview={
-        mod.shot ? (
+        mod.id === "simple-sidebar" ? (
+          <div className="wt-mini wt-pin" aria-hidden>
+            <CodeLight installed />
+          </div>
+        ) : mod.shot ? (
           <img
             src={`/store-preview/mods/${mod.id}.webp`}
             width={960}

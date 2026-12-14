@@ -5,7 +5,7 @@ import { Link } from "react-router";
 import { sitePathForLocale } from "../docs-locale";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { HeroDemo } from "./store-demo-hero";
-import { InstallDemo } from "./store-demo-install";
+import { InstallDemo } from "./store-demo-hero";
 import { AgentDemo, PromptDemo } from "./store-demo-scenes";
 import { FreeApps, ModsShelf } from "./store-home-shelves";
 import { StoreCtas } from "./store-parts";

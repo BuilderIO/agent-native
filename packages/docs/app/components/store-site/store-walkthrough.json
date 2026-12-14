@@ -1,0 +1,51 @@
+{
+  "shortcut": "⌘ N",
+  "figcraft": {
+    "name": "FigCraft",
+    "tagline": "Design and prototype",
+    "prompt": "Add a one-click PNG export button next to Share.",
+    "reply": "Export PNG is now beside Share. It exports your selection at 2×.",
+    "mods": [["Classic Tools", "Put labeled tools above the canvas."]]
+  },
+  "mail": {
+    "name": "Mail",
+    "tagline": "Manage your inbox",
+    "prompt": "Give me a separate inbox tab for messages I owe a reply to.",
+    "reply": "Added Needs reply. It only shows conversations where you haven’t answered yet.",
+    "mods": [
+      ["Split Reading Pane", "Read a message alongside your inbox."],
+      ["Docked Compose", "Keep drafts open while you browse."]
+    ]
+  },
+  "t3": {
+    "name": "T3 Code",
+    "tagline": "Code with agents",
+    "prompt": "Make ⌘N start a chat in my current project. Skip the picker.",
+    "reply": "New chats now open in your current project. The sidebar still lets you switch.",
+    "mods": [
+      ["Simple Sidebar", "Keep pinned threads and recent chats together."],
+      ["Inbox", "Collect questions and approvals in one place."]
+    ]
+  },
+  "threads": [
+    "Migrate billing tables",
+    "Draft release notes",
+    "Fix export timeout",
+    "Choose app icon",
+    "Review signup flow"
+  ],
+  "projects": ["marketing-site", "desktop", "docs"],
+  "labels": ["Move", "Frame", "Shape", "Pen", "Text", "Comment"],
+  "subject": "Quarterly planning review",
+  "from": "Avery Morgan",
+  "greeting": "Hi team,",
+  "message": "I’ll send a calendar hold for 2pm. Let’s review the launch plan and pick a date for the design walkthrough.",
+  "question": "What should we build in marketing-site?",
+  "new": "New thread",
+  "pinned": "Pinned",
+  "needs": "Needs reply",
+  "draft": "New message",
+  "reply": "Reply",
+  "export": "Export PNG",
+  "input": "Ask anything, @mention files, or run /commands"
+}

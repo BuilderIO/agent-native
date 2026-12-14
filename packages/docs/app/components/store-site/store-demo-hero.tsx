@@ -1,516 +1,602 @@
 import {
-  IconBolt,
-  IconHash,
-  IconMessageCircle,
+  IconArrowUp,
+  IconCheck,
+  IconLayoutSidebar,
+  IconLock,
+  IconMicrophone,
+  IconPaperclip,
   IconPencil,
-  IconPlug,
-  IconPointer,
+  IconPlus,
+  IconPuzzle,
   IconSearch,
-  IconSparkles,
+  IconX,
+  IconPointer,
+  IconFrame,
   IconSquare,
+  IconVector,
   IconTypography,
+  IconMessageCircle,
+  IconInbox,
+  IconFolder,
+  IconTerminal2,
+  IconLayoutSidebarRight,
+  IconBrandOpenai,
+  IconChevronDown,
+  IconChevronRight,
+  IconStar,
+  IconArrowBackUp,
+  IconDots,
+  IconLoader2,
 } from "@tabler/icons-react";
 
-import { apps, mixApps } from "./store-content";
 import { useSceneCopy } from "./store-demo-copy";
-import {
-  appName,
-  Cursor,
-  icon,
-  IconCheck,
-  phaseOf,
-  Typed,
-} from "./store-demo-kit";
-import {
-  ModDialog,
-  placeIn,
-  Shot,
-  StoryShell,
-  type Look,
-} from "./store-demo-story";
+import { Cursor, icon, Typed, appName } from "./store-demo-kit";
+import { StoryShell, type Look } from "./store-demo-story";
+import sample from "./store-walkthrough.json";
 
-/* Steps: 0 store, 1-2 connect Claude, 3-4 get FigCraft, 5 open, 6-7 prompt,
-   8 edit lands, 9-10 Mod Store opens, 11-13 picks, 14 install, 15 result. */
-const steps = [
-  1300, 900, 1100, 1000, 1500, 1200, 2300, 1100, 1900, 1100, 900, 900, 900,
-  1000, 1500, 4200,
-];
+import "./store-walkthrough.css";
 
-const STORE_TILES = mixApps(apps).slice(0, 30);
-
-/* FigCraft screenshot is 1280x800, overlays are placed in those pixels. */
-const FW = 1280;
-const FH = 800;
-const at = placeIn(FW, FH);
-const POSTER = { x: 352, y: 92, w: 625, h: 651 };
-const HEAD = { x: 376, y: 148, w: 576, h: 144 };
-const MODS_BTN = { x: 1096, y: 5, w: 100, h: 26 };
-
-/** Evenodd clip that leaves the poster vivid when the rest of the UI goes dark. */
-const hole = (() => {
-  const p = (x: number, y: number) => `${(x / FW) * 100}% ${(y / FH) * 100}%`;
-  const [x0, y0, x1, y1] = [
-    POSTER.x - 6,
-    POSTER.y - 6,
-    POSTER.x + POSTER.w + 6,
-    POSTER.y + POSTER.h + 6,
-  ];
-  return `polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, ${p(x0, y0)}, ${p(x1, y0)}, ${p(x1, y1)}, ${p(x0, y1)}, ${p(x0, y0)})`;
-})();
-
-/** Camera per step: centre (% of stage), zoom, and a stronger zoom for narrow screens. */
-const look = (s: number): Look =>
-  s <= 0
-    ? [50, 50, 1]
-    : s <= 2
-      ? [72, 16, 1.7, 2.2]
-      : s <= 4
-        ? [14, 20, 1.9, 2.4]
-        : s <= 5
-          ? [50, 50, 1]
-          : s <= 7
-            ? [50, 8, 1.7, 2]
-            : s <= 8
-              ? [50, 22, 1.55, 2]
-              : s <= 10
-                ? [82, 12, 1.5, 1.9]
-                : s <= 14
-                  ? [50, 52, 1.12, 1.3]
-                  : [50, 50, 1];
-
+type AppId = "figcraft" | "mail" | "t3";
+const sequence: readonly AppId[] = ["figcraft", "mail", "t3"];
+function Mark({ id }: { id: string }) {
+  return (
+    <img
+      className="wt-icon"
+      width={48}
+      height={48}
+      alt=""
+      src={id === "mail" ? "/store-preview/icons/app-mail.png" : icon(id)}
+    />
+  );
+}
+function Lights() {
+  return (
+    <div className="wt-dots">
+      <i />
+      <i />
+      <i />
+    </div>
+  );
+}
+function Welcome({ step }: { step: number }) {
+  const c = useSceneCopy();
+  return (
+    <div className="wt-welcome">
+      <Lights />
+      <div className="wt-account">
+        <img src="/agent-native-icon-dark.svg" width={48} height={48} alt="" />
+        {step === 2 ? (
+          <>
+            <strong>{c.ready}</strong>
+            <span className="wt-primary">{c.next}</span>
+          </>
+        ) : (
+          <>
+            <strong>{c.connect}</strong>
+            <div>{c.connectInfo}</div>
+            <div className="wt-plan">
+              <IconBrandOpenai /> ChatGPT <IconChevronRight />
+            </div>
+            <div className="wt-plan" data-selected={step === 1}>
+              <IconBrandClaude className="wt-orange" /> Claude{" "}
+              {step === 1 ? <IconLoader2 /> : <IconChevronRight />}
+            </div>
+            <small>{c.explore}</small>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+function Library({ step }: { step: number }) {
+  const c = useSceneCopy();
+  return (
+    <div className="wt-library">
+      <div className="wt-nav">
+        <div>
+          <Lights />
+          <IconLayoutSidebar />
+        </div>
+        <div>
+          <IconPencil />
+          {c.newChat}
+        </div>
+        <div>
+          <IconLayoutSidebar />
+          {c.myApps}
+        </div>
+        <div className="wt-selected">
+          <IconSearch />
+          {c.store}
+        </div>
+        <hr />
+        <small>{c.recent}</small>
+        {sequence.map((id) => (
+          <div key={id}>
+            <Mark id={id} />
+            {sample[id].name}
+          </div>
+        ))}
+      </div>
+      <div className="wt-catalog">
+        <div className="wt-title">
+          {c.store}
+          <span>
+            <IconSearch />
+            {c.search}
+          </span>
+        </div>
+        <div className="wt-tabs">
+          <b>{c.discover}</b>
+          {c.apps}
+          <span>{c.modsButton}</span>
+          {c.installed}
+        </div>
+        <div className="wt-promos">
+          {sequence.map((id) => (
+            <div key={id} className="wt-promo">
+              <div className="wt-art">
+                {id === "t3" ? (
+                  <CodeLight />
+                ) : (
+                  <img
+                    alt=""
+                    src={"/store-preview/apps/" + id + ".webp"}
+                    width={960}
+                    height={600}
+                  />
+                )}
+              </div>
+              <div className="wt-row">
+                <Mark id={id} />
+                <div>
+                  <b>{sample[id].name}</b>
+                  <small>{sample[id].tagline}</small>
+                </div>
+                <span className="wt-get">
+                  {id === "figcraft" && step === 5 ? (
+                    c.open
+                  ) : id === "figcraft" && step === 4 ? (
+                    <IconLoader2 />
+                  ) : (
+                    c.get
+                  )}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+        <strong>{c.more}</strong>
+        <div className="wt-grid">
+          {[
+            "excalidraw",
+            "photocraft",
+            "squoosh",
+            "deckcraft",
+            "mermaid",
+            "jspaint",
+            "pdfcraft",
+            "stackedit",
+            "svgedit",
+          ].map((id) => (
+            <div key={id} className="wt-row">
+              <Mark id={id} />
+              <b>{appName(id)}</b>
+              <span className="wt-get">{c.get}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+function Agent({
+  id,
+  phase,
+  live,
+}: {
+  id: AppId;
+  phase: number;
+  live: boolean;
+}) {
+  const c = useSceneCopy(),
+    app = sample[id];
+  return (
+    <div className="wt-agent">
+      <div className="wt-chatbar">
+        <IconBrandClaude className="wt-orange" />
+        Claude
+        <IconPencil />
+        <IconX />
+      </div>
+      {phase >= 2 && <div className="wt-bubble">{app.prompt}</div>}
+      {phase >= 2 && (
+        <div className="wt-answer">
+          {phase === 2 ? (
+            <>
+              <IconLoader2 />
+              {c.editing}
+            </>
+          ) : (
+            app.reply
+          )}
+        </div>
+      )}
+      <div className="wt-input">
+        {phase === 1 ? (
+          <Typed live={live} text={app.prompt} phase="typing" cps={34} />
+        ) : (
+          c.ask
+        )}
+        <div>
+          <IconPaperclip />
+          <IconLock />
+          <IconMicrophone />
+          <IconArrowUp />
+        </div>
+      </div>
+    </div>
+  );
+}
 const tools = [
   IconPointer,
-  IconHash,
+  IconFrame,
   IconSquare,
-  IconPencil,
+  IconVector,
   IconTypography,
   IconMessageCircle,
-  IconBolt,
 ];
-
-/** A small stand-in for each mod: a miniature of the editor it changes. */
-function MiniMidnight() {
+function Fig({ edited, installed }: { edited: boolean; installed: boolean }) {
   return (
-    <span className="st-mini" style={{ background: "#1c1c1c" }}>
-      <i
-        style={{
-          left: "0",
-          top: "0",
-          width: "16%",
-          height: "100%",
-          background: "#141414",
-        }}
+    <div className="wt-fig">
+      <img
+        className="wt-shot"
+        src="/store-preview/apps/figcraft.webp"
+        alt=""
+        width={1280}
+        height={800}
       />
-      <i
-        style={{
-          right: "0",
-          top: "0",
-          width: "20%",
-          height: "100%",
-          background: "#141414",
-        }}
-      />
-      <i
-        style={{
-          left: "34%",
-          top: "16%",
-          width: "32%",
-          height: "68%",
-          background:
-            "linear-gradient(#fde0af 40%, #ff5733 40% 58%, #14304a 58%)",
-        }}
-      />
-      <i
-        style={{
-          left: "44%",
-          bottom: "5%",
-          width: "12%",
-          height: "7%",
-          background: "#2c2c2c",
-        }}
-      />
-    </span>
+      {edited && <b className="wt-export">{sample.export}</b>}
+      {installed && (
+        <>
+          <div className="wt-cover" />
+          <div className="wt-tools">
+            {tools.map((Tool, i) => (
+              <span key={i}>
+                <Tool />
+                {sample.labels.at(i)}
+                <IconChevronDown />
+              </span>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
   );
 }
-
-function MiniDock() {
+function Mail({ edited, installed }: { edited: boolean; installed: boolean }) {
   return (
-    <span className="st-mini" style={{ background: "#f2f2f2" }}>
-      <i
-        style={{
-          left: "0",
-          top: "0",
-          width: "16%",
-          height: "100%",
-          background: "#fff",
-        }}
+    <div className="wt-mail">
+      <img
+        className="wt-shot"
+        src="/store-preview/apps/mail.webp"
+        alt=""
+        width={960}
+        height={600}
       />
-      <i
-        style={{
-          right: "0",
-          top: "0",
-          width: "20%",
-          height: "100%",
-          background: "#fff",
-        }}
-      />
-      <i
-        style={{
-          left: "34%",
-          top: "16%",
-          width: "32%",
-          height: "68%",
-          background:
-            "linear-gradient(#fde0af 40%, #ff5733 40% 58%, #14304a 58%)",
-        }}
-      />
-      <i
-        style={{
-          left: "22%",
-          top: "22%",
-          width: "6%",
-          height: "52%",
-          background: "#232325",
-          borderRadius: "0.6em",
-        }}
-      />
-    </span>
+      {edited && <b className="wt-needs">{sample.needs} · 3</b>}
+      {installed && (
+        <div className="wt-reader">
+          <div>
+            <IconArrowBackUp />
+            <IconStar />
+            <IconDots />
+          </div>
+          <strong>{sample.subject}</strong>
+          <div>
+            <i>AM</i>
+            <b>{sample.from}</b>
+            <small>9:41 AM</small>
+          </div>
+          <p>{sample.greeting}</p>
+          <p>{sample.message}</p>
+          <span>{sample.reply}</span>
+          <div className="wt-compose">
+            {sample.draft}
+            <IconX />
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
-
-function MiniFocus() {
+export function CodeLight({
+  edited = false,
+  installed = false,
+}: {
+  edited?: boolean;
+  installed?: boolean;
+}) {
   return (
-    <span className="st-mini" style={{ background: "#f2f2f2" }}>
-      <i
-        style={{
-          right: "0",
-          top: "0",
-          width: "20%",
-          height: "100%",
-          background: "#fff",
-        }}
-      />
-      <i
-        style={{
-          left: "26%",
-          top: "12%",
-          width: "42%",
-          height: "76%",
-          background:
-            "linear-gradient(#fde0af 40%, #ff5733 40% 58%, #14304a 58%)",
-        }}
-      />
-      <i
-        style={{
-          left: "38%",
-          bottom: "4%",
-          width: "18%",
-          height: "7%",
-          background: "#fff",
-          boxShadow: "0 0 0.4em rgba(0,0,0,.25)",
-        }}
-      />
-    </span>
+    <div className="wt-code">
+      <div className="wt-projects">
+        <div>
+          <IconPencil />
+          {sample.new}
+          {edited && <kbd>{sample.shortcut}</kbd>}
+        </div>
+        {installed ? (
+          <>
+            <div className="wt-selected">
+              <IconInbox />
+              Inbox <b>2</b>
+            </div>
+            <small>{sample.pinned}</small>
+            {sample.threads.map((name, i) => (
+              <div key={name}>
+                <i />
+                {name}
+                <small>{i + 2}m</small>
+              </div>
+            ))}
+          </>
+        ) : (
+          sample.projects.map((name, i) => (
+            <div className="wt-group" key={name}>
+              <div>
+                <IconFolder />
+                {name}
+                <IconPlus />
+              </div>
+              {sample.threads.slice(i * 2, i * 2 + 2).map((t) => (
+                <div key={t}>{t}</div>
+              ))}
+            </div>
+          ))
+        )}
+      </div>
+      <div className="wt-thread">
+        <div>
+          <IconLayoutSidebar /> {sample.projects.at(0)} <IconTerminal2 />
+          <IconLayoutSidebarRight />
+        </div>
+        <strong>{sample.question}</strong>
+        <div className="wt-input">
+          {sample.input}
+          <div>
+            <IconPlus />
+            <IconBrandOpenai /> Codex <IconChevronDown />
+            <IconMicrophone />
+            <IconArrowUp />
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
-
-/** App Store, connect Claude, get FigCraft, edit with a prompt, install three mods. */
+function Mods({ id, phase }: { id: AppId; phase: number }) {
+  const c = useSceneCopy(),
+    app = sample[id];
+  return (
+    <div className="wt-mods">
+      <div className="wt-title">
+        {c.store}
+        <span>
+          <IconSearch />
+          {c.searchMods}
+        </span>
+      </div>
+      <div className="wt-tabs">
+        <span>{c.discover}</span>
+        <span>{c.apps}</span>
+        <b>{c.modsButton}</b>
+        {c.installed}
+      </div>
+      <div className="wt-filter">
+        <Mark id={id} />
+        {app.name}
+        <IconChevronDown />
+      </div>
+      {app.mods.map(([name, description], i) => (
+        <div className="wt-row" key={name}>
+          <span className="wt-check" data-on={phase >= 5 + i}>
+            {phase >= 5 + i && <IconCheck />}
+          </span>
+          <Mark id={id} />
+          <div>
+            <b>{name}</b>
+            <small>{description}</small>
+          </div>
+        </div>
+      ))}
+      <div className="wt-primary">
+        {phase === 7 ? (
+          <>
+            <IconLoader2 />
+            {c.installing}
+          </>
+        ) : (
+          c.install +
+          " (" +
+          Math.min(app.mods.length, Math.max(0, phase - 4)) +
+          ")"
+        )}
+      </div>
+    </div>
+  );
+}
+function Workspace({
+  id,
+  phase,
+  live,
+}: {
+  id: AppId;
+  phase: number;
+  live: boolean;
+}) {
+  const c = useSceneCopy(),
+    state = { edited: phase >= 3, installed: phase >= 8 };
+  return (
+    <>
+      <div className="wt-bar">
+        <Lights />
+        <IconLayoutSidebar />
+        {sequence.slice(0, sequence.indexOf(id) + 1).map((key) => (
+          <span key={key} data-active={key === id}>
+            <Mark id={key} />
+            {sample[key].name}
+            {key === id && <IconX />}
+          </span>
+        ))}
+        <IconPlus />
+        <b>
+          <IconPuzzle />
+          {c.modsButton}
+        </b>
+        <IconX />
+      </div>
+      <div className="wt-body">
+        {phase < 4 && <Agent id={id} phase={phase} live={live} />}
+        <div className="wt-app">
+          {id === "figcraft" ? (
+            <Fig {...state} />
+          ) : id === "mail" ? (
+            <Mail {...state} />
+          ) : (
+            <CodeLight {...state} />
+          )}
+        </div>
+      </div>
+      {phase >= 4 && phase < 8 && (
+        <div className="wt-glass">
+          <Mods id={id} phase={phase} />
+        </div>
+      )}
+    </>
+  );
+}
+const intro = [1300, 900, 1050, 1600, 950, 850];
+const flow = [750, 2450, 1700, 2600, 900, 800, 850, 950, 3200];
+const promptSteps = flow.slice(0, 4);
+const installSteps = flow.slice(4);
+const durations = [...intro, ...flow, ...flow, ...flow];
+const focus = (id: AppId, p: number): Look =>
+  p === 2
+    ? [18, 22, 1.55, 2.3]
+    : p === 1
+      ? [16, 80, 1.65, 2.35]
+      : p === 3
+        ? id === "figcraft"
+          ? [89, 9, 1.75, 2.3]
+          : id === "mail"
+            ? [66, 12, 1.47, 1.98]
+            : [28, 18, 1.25, 1.95]
+        : p >= 4 && p < 8
+          ? [50, 50, 1.28, 1.55]
+          : p === 8
+            ? id === "t3"
+              ? [12, 26, 1.45, 2]
+              : id === "figcraft"
+                ? [50, 12, 1.22, 1.55]
+                : [60, 50, 1, 1.25]
+            : [50, 50, 1];
+function scene(step: number) {
+  const index = step - intro.length;
+  return {
+    id: sequence.at(Math.floor(index / flow.length)) ?? "figcraft",
+    phase: index % flow.length,
+  };
+}
+function look(step: number): Look {
+  if (step < 3) return [50, 50, 1.25, 1.9];
+  if (step < 6) return step === 3 ? [50, 50, 1] : [35, 41, 1.3, 1.75];
+  const { id, phase } = scene(step);
+  return focus(id, phase);
+}
+function Walkthrough({ step, live }: { step: number; live: boolean }) {
+  const { id, phase } = scene(step);
+  const point =
+    step < 3
+      ? [63, 64]
+      : step < 6
+        ? [45, 53]
+        : phase === 3
+          ? [94, 3]
+          : phase === 4 || phase === 5
+            ? [22, 52]
+            : phase === 6 && id !== "figcraft"
+              ? [23, 60]
+              : [74, 74];
+  return (
+    <div className="wt-window" aria-hidden>
+      {step < 3 ? (
+        <Welcome step={step} />
+      ) : step < 6 ? (
+        <Library step={step} />
+      ) : (
+        <Workspace key={id} id={id} phase={phase} live={live} />
+      )}
+      <Cursor
+        x={point.at(0) ?? 50}
+        y={point.at(1) ?? 50}
+        on={step < 2 || step === 3 || step === 4 || (phase >= 3 && phase < 8)}
+        click={step === 1 || step === 4 || phase === 5 || phase === 7}
+      />
+    </div>
+  );
+}
 export function HeroDemo() {
   const c = useSceneCopy();
-  const headline = c.heroHeadline.toLocaleUpperCase();
   return (
     <StoryShell
-      app={appName("figcraft")}
+      app="Agent-Native"
       label={c.heroLabel}
-      durations={steps}
+      durations={durations}
       look={look}
     >
-      {({ step, live }) => {
-        const inStore = step < 5;
-        const connected = step >= 2;
-        const typing = phaseOf(step, 6);
-        const picked = [step >= 11, step >= 12, step >= 13] as const;
-        const modded = step >= 15;
-        const cursor =
-          step === 0
-            ? { x: 62, y: 70, on: false }
-            : step === 1
-              ? { x: 82.5, y: 9.2, on: true }
-              : step === 2
-                ? { x: 82.5, y: 9.2, on: true }
-                : step === 3
-                  ? { x: 8.6, y: 17.6, on: true }
-                  : step === 4
-                    ? { x: 8.6, y: 17.6, on: true }
-                    : step <= 7
-                      ? { x: 50, y: 60, on: false }
-                      : step === 8
-                        ? { x: 50, y: 60, on: false }
-                        : step === 9
-                          ? { x: 91.3, y: 2.6, on: true }
-                          : step === 10
-                            ? { x: 91.3, y: 2.6, on: true }
-                            : step === 11
-                              ? { x: 33, y: 46, on: true }
-                              : step === 12
-                                ? { x: 50, y: 46, on: true }
-                                : step === 13
-                                  ? { x: 67, y: 46, on: true }
-                                  : step === 14
-                                    ? { x: 74, y: 81, on: true }
-                                    : { x: 74, y: 81, on: false };
-        const click =
-          step === 2 || step === 4 || step === 10 || (step >= 11 && step <= 14);
-        return (
-          <>
-            {/* The App Store */}
-            <div
-              className="st-win"
-              data-on={inStore}
-              style={{ inset: "1.2em 2em 1.2em" }}
-            >
-              <div className="st-titlebar">
-                <span className="st-dots" aria-hidden>
-                  <i />
-                  <i />
-                  <i />
-                </span>
-                <b>{c.storeTitle}</b>
-                <span className="st-field">
-                  <IconSearch aria-hidden />
-                  {c.search}
-                </span>
-                <span className="st-spacer" />
-                <span
-                  className="st-pill"
-                  data-ok={connected}
-                  data-press={step === 2 && !connected}
-                >
-                  {connected ? (
-                    <IconCheck aria-hidden />
-                  ) : (
-                    <IconPlug aria-hidden />
-                  )}
-                  {connected ? c.claudeConnected : c.connectClaude}
-                </span>
-              </div>
-              <div className="st-grid">
-                {STORE_TILES.map((a, i) => (
-                  <div
-                    key={a.id}
-                    className="st-tile"
-                    data-hot={i === 0 && step >= 3 && step <= 4}
-                  >
-                    <img
-                      src={icon(a.id)}
-                      alt=""
-                      width={48}
-                      height={48}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <b>{a.name}</b>
-                    <small>{a.category}</small>
-                    <span
-                      className="st-get"
-                      data-state={
-                        i === 0 && step >= 4
-                          ? step === 4
-                            ? "busy"
-                            : "open"
-                          : undefined
-                      }
-                      data-press={i === 0 && step === 4}
-                    >
-                      {i === 0 && step === 4 ? (
-                        <i className="st-bar" />
-                      ) : i === 0 && step >= 5 ? (
-                        c.open
-                      ) : (
-                        c.get
-                      )}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* FigCraft: the real screenshot, with the story painted on top */}
-            <div
-              className="st-fade"
-              data-on={!inStore}
-              style={{ position: "absolute", inset: 0 }}
-            >
-              <Shot
-                src="/store-preview/apps/figcraft.webp"
-                w={FW}
-                h={FH}
-                mods={modded}
-              >
-                <img
-                  className="st-theme"
-                  src="/store-preview/apps/figcraft.webp"
-                  alt=""
-                  width={FW}
-                  height={FH}
-                  loading="lazy"
-                  decoding="async"
-                  style={{ clipPath: hole }}
-                  aria-hidden
-                />
-                {/* Prompt edit: new headline over the old one */}
-                <div
-                  className="st-abs st-fade"
-                  data-on={step >= 8}
-                  style={at(HEAD.x, HEAD.y, HEAD.w, HEAD.h)}
-                >
-                  <svg
-                    viewBox={`0 0 ${HEAD.w} ${HEAD.h}`}
-                    width="100%"
-                    height="100%"
-                    aria-hidden
-                  >
-                    <rect width={HEAD.w} height={HEAD.h} fill="#fde0af" />
-                    <text
-                      x="0"
-                      y={HEAD.h - 20}
-                      textLength={HEAD.w}
-                      lengthAdjust="spacingAndGlyphs"
-                      fontSize="136"
-                      fontWeight="900"
-                      fill="#14304a"
-                      fontFamily="system-ui, Helvetica, Arial, sans-serif"
-                    >
-                      {headline}
-                    </text>
-                  </svg>
-                </div>
-                <div
-                  className="st-abs st-glow st-fade"
-                  data-on={step >= 8}
-                  style={at(POSTER.x, POSTER.y, POSTER.w, POSTER.h)}
-                />
-                <div
-                  className="st-outline"
-                  data-on={step === 8}
-                  style={at(HEAD.x - 6, HEAD.y - 6, HEAD.w + 12, HEAD.h + 12)}
-                />
-
-                {/* Mods button in the top bar */}
-                <div
-                  className="st-modsbtn"
-                  data-press={step === 10}
-                  style={at(MODS_BTN.x, MODS_BTN.y, MODS_BTN.w, MODS_BTN.h)}
-                >
-                  <IconSparkles aria-hidden />
-                  {c.modsButton}
-                </div>
-
-                {/* Prompt */}
-                <div
-                  className="st-prompt"
-                  data-on={step >= 6 && step <= 7}
-                  style={at(380, 44, 520, 40)}
-                >
-                  <IconSparkles aria-hidden />
-                  <span>
-                    <Typed
-                      text={c.heroPrompt}
-                      phase={typing}
-                      live={live}
-                      cps={24}
-                    />
-                    {typing === "typing" ? <i className="st-caret" /> : null}
-                  </span>
-                </div>
-
-                {/* Mods applied: focus mode, left dock, midnight */}
-                <div
-                  className="st-abs st-fade"
-                  data-on={step >= 15}
-                  style={at(50, 36, 212, 764)}
-                  aria-hidden
-                >
-                  <span
-                    style={{
-                      position: "absolute",
-                      inset: 0,
-                      background: "#1c1c1c",
-                    }}
-                  />
-                </div>
-                <div
-                  className="st-abs st-fade"
-                  data-on={step >= 15}
-                  style={at(412, 745, 506, 55)}
-                  aria-hidden
-                >
-                  <span
-                    style={{
-                      position: "absolute",
-                      inset: 0,
-                      background: "#1c1c1c",
-                    }}
-                  />
-                </div>
-                <div
-                  className="st-dock"
-                  data-on={step >= 15}
-                  style={at(286, 230, 38, 290)}
-                  aria-hidden
-                >
-                  {tools.map((Tool, i) => (
-                    <span key={i} data-active={i === 4 ? "" : undefined}>
-                      <Tool />
-                    </span>
-                  ))}
-                </div>
-              </Shot>
-            </div>
-
-            {/* Realistic Mod Store sheet */}
-            <ModDialog
-              on={step >= 10 && step <= 14}
-              title={c.modStore}
-              search={c.modsSearch}
-              tab={c.modsTab}
-              cards={[
-                {
-                  id: "midnight",
-                  name: c.modMidnight,
-                  author: c.modMidnightBy,
-                  summary: c.modMidnightBody,
-                  thumb: <MiniMidnight />,
-                  picked: picked[0],
-                },
-                {
-                  id: "dock",
-                  name: c.modDock,
-                  author: c.modDockBy,
-                  summary: c.modDockBody,
-                  thumb: <MiniDock />,
-                  picked: picked[1],
-                },
-                {
-                  id: "focus",
-                  name: c.modFocus,
-                  author: c.modFocusBy,
-                  summary: c.modFocusBody,
-                  thumb: <MiniFocus />,
-                  picked: picked[2],
-                },
-              ]}
-              footer={
-                <span className="st-primary" data-pressed={step === 14}>
-                  {c.installThree}
-                </span>
-              }
-            />
-
-            <Cursor x={cursor.x} y={cursor.y} on={cursor.on} click={click} />
-          </>
-        );
-      }}
+      {(state) => <Walkthrough {...state} />}
     </StoryShell>
+  );
+}
+export function PromptDemo() {
+  const c = useSceneCopy();
+  return (
+    <StoryShell
+      app="FigCraft"
+      label={c.promptLabel}
+      durations={promptSteps}
+      look={(step) => focus("figcraft", step)}
+    >
+      {({ step, live }) => (
+        <div className="wt-window" aria-hidden>
+          <Workspace id="figcraft" phase={step} live={live} />
+        </div>
+      )}
+    </StoryShell>
+  );
+}
+export function InstallDemo() {
+  const c = useSceneCopy();
+  return (
+    <StoryShell
+      app="T3 Code"
+      label={c.installLabel}
+      durations={installSteps}
+      look={(step) => focus("t3", step + 4)}
+    >
+      {({ step, live }) => (
+        <div className="wt-window" aria-hidden>
+          <Workspace id="t3" phase={step + 4} live={live} />
+        </div>
+      )}
+    </StoryShell>
+  );
+}
+
+function IconBrandClaude({ className }: { className: string }) {
+  return (
+    <svg className={className} viewBox="0 0 256 257" fill="currentColor">
+      <path d="m50.228 170.321 50.357-28.257.843-2.463-.843-1.361h-2.462l-8.426-.518-28.775-.778-24.952-1.037-24.175-1.296-6.092-1.297L0 125.796l.583-3.759 5.12-3.434 7.324.648 16.202 1.101 24.304 1.685 17.629 1.037 26.118 2.722h4.148l.583-1.685-1.426-1.037-1.101-1.037-25.147-17.045-27.22-18.017-14.258-10.37-7.713-5.25-3.888-4.925-1.685-10.758 7-7.713 9.397.649 2.398.648 9.527 7.323 20.35 15.75L94.817 91.9l3.889 3.24 1.555-1.102.195-.777-1.75-2.917-14.453-26.118-15.425-26.572-6.87-11.018-1.814-6.61c-.648-2.723-1.102-4.991-1.102-7.778l7.972-10.823L71.42 0 82.05 1.426l4.472 3.888 6.61 15.101 10.694 23.786 16.591 32.34 4.861 9.592 2.592 8.879.973 2.722h1.685v-1.556l1.36-18.211 2.528-22.36 2.463-28.776.843-8.1 4.018-9.722 7.971-5.25 6.222 2.981 5.12 7.324-.713 4.73-3.046 19.768-5.962 30.98-3.889 20.739h2.268l2.593-2.593 10.499-13.934 17.628-22.036 7.778-8.749 9.073-9.657 5.833-4.601h11.018l8.1 12.055-3.628 12.443-11.342 14.388-9.398 12.184-13.48 18.147-8.426 14.518.778 1.166 2.01-.194 30.46-6.481 16.462-2.982 19.637-3.37 8.88 4.148.971 4.213-3.5 8.62-20.998 5.184-24.628 4.926-36.682 8.685-.454.324.519.648 16.526 1.555 7.065.389h17.304l32.21 2.398 8.426 5.574 5.055 6.805-.843 5.184-12.962 6.611-17.498-4.148-40.83-9.721-14-3.5h-1.944v1.167l11.666 11.406 21.387 19.314 26.767 24.887 1.36 6.157-3.434 4.86-3.63-.518-23.526-17.693-9.073-7.972-20.545-17.304h-1.36v1.814l4.73 6.935 25.017 37.59 1.296 11.536-1.814 3.76-6.481 2.268-7.13-1.297-14.647-20.544-15.1-23.138-12.185-20.739-1.49.843-7.194 77.448-3.37 3.953-7.778 2.981-6.48-4.925-3.436-7.972 3.435-15.749 4.148-20.544 3.37-16.333 3.046-20.285 1.815-6.74-.13-.454-1.49.194-15.295 20.999-23.267 31.433-18.406 19.702-4.407 1.75-7.648-3.954.713-7.064 4.277-6.286 25.47-32.405 15.36-20.092 9.917-11.6-.065-1.686h-.583L44.07 198.125l-12.055 1.555-5.185-4.86.648-7.972 2.463-2.593 20.35-13.999-.064.065Z" />
+    </svg>
   );
 }
