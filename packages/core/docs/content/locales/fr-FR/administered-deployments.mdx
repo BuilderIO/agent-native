@@ -84,9 +84,9 @@ Une organisation n’est créée que si une politique renvoie `allowed`, ou si l
 
 - **Adresses confirmées uniquement :** l’e-mail du compte doit être vérifié, administrateur d’amorçage ou non. La politique n’est pas interrogée pour les administrateurs d’amorçage.
 - **Tous les chemins :** le contrôle s’applique aussi quand une action appelle `createOrganization`. Une organisation copiée depuis le hub d’identité d’une autre application n’est pas contrôlée à nouveau.
-- **Pas d’organisation automatique :** `AUTO_CREATE_DEFAULT_ORG` est ignoré, et un administrateur d’amorçage ne rejoint pas une organisation existante à la connexion, contrairement à `closed`.
-- **Comptes sans organisation :** comme avec `closed`, ils ne peuvent exécuter ni actions ni agent tant qu’ils n’ont pas créé ou rejoint une organisation. Seuls les comptes autorisés à en créer une se le voient proposer ; les autres sont invités à s’adresser à un administrateur.
-- **Effets de bord :** une même création peut interroger la politique plusieurs fois, elle ne doit donc modifier aucune donnée.
+- **Pas d’organisation automatique :** `AUTO_CREATE_DEFAULT_ORG` est ignoré. Contrairement à `open` et `closed`, un administrateur d’amorçage ne rejoint pas une organisation existante à la connexion.
+- **Comptes sans organisation :** comme avec `closed`, ils ne peuvent exécuter ni actions ni agent tant qu’ils n’ont pas créé ou rejoint une organisation. Les écrans d’organisation intégrés ne proposent la création qu’aux comptes autorisés à en créer une, et invitent les autres à s’adresser à un administrateur.
+- **Rapidité et effets de bord :** l’application interroge la politique chaque fois qu’elle charge les informations d’organisation du compte, pour décider de proposer la création, et une même création peut l’interroger plusieurs fois. Elle doit être rapide et ne modifier aucune donnée.
 
 ## Clés et rôles de l’entreprise
 

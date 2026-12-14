@@ -1,3 +1,5 @@
+import type { H3Event } from "h3";
+
 import { getAppConfig } from "../app-config/index.js";
 import { getDbExec } from "../db/client.js";
 import { ForbiddenError } from "../sharing/errors.js";
@@ -27,20 +29,35 @@ export async function canCreateOrganization(account: {
 
 /**
  * Refuse a restricted-mode creation for an account that may not create one,
- * whoever calls `createOrganization`: actions call it without the session, so
- * the confirmed email comes from the account row.
+ * whoever calls `createOrganization`. Apps with their own sign-in have no
+ * account row, so the request's session decides when there is one; actions
+ * call without it, and then the confirmed email comes from the account row.
  */
 export async function assertRestrictedOrgCreationAllowed(
   rawEmail: string,
+  event?: H3Event,
 ): Promise<void> {
   if (getAppConfig().access.orgCreation !== "restricted") return;
   const email = rawEmail.trim().toLowerCase();
+  const emailVerified = await isEmailConfirmed(email, event);
+  if (await canCreateOrganization({ email, emailVerified })) return;
+  throw new ForbiddenError(ORG_CREATION_REFUSED_MESSAGE);
+}
+
+async function isEmailConfirmed(
+  email: string,
+  event: H3Event | undefined,
+): Promise<boolean> {
+  if (event) {
+    const { getSession } = await import("../server/auth.js");
+    const session = await getSession(event);
+    if (session?.email?.trim().toLowerCase() === email) {
+      return session.emailVerified === true;
+    }
+  }
   const { rows } = await getDbExec().execute({
     sql: `SELECT 1 FROM "user" WHERE LOWER(email) = ? AND email_verified = TRUE LIMIT 1`,
     args: [email],
   });
-  if (await canCreateOrganization({ email, emailVerified: rows.length > 0 })) {
-    return;
-  }
-  throw new ForbiddenError(ORG_CREATION_REFUSED_MESSAGE);
+  return rows.length > 0;
 }

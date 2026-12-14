@@ -256,6 +256,11 @@ export const getMyOrgHandler = defineEventHandler(async (event: H3Event) => {
   const emailVerified =
     !delegatedOrgMember &&
     (await getSessionForEvent(event))?.emailVerified === true;
+  // Asks the app's policy under restricted creation; runs beside the reads below.
+  const canCreateOrg = canCreateOrganization({
+    email: ctx.email,
+    emailVerified,
+  });
   const delegatedEmail = requestContext?.userEmail?.trim().toLowerCase();
   const delegatedOrgId = delegatedOrgMember
     ? requestContext.orgId?.trim()
@@ -441,10 +446,7 @@ export const getMyOrgHandler = defineEventHandler(async (event: H3Event) => {
     access: {
       signup: getAppConfig().access.signup,
       orgCreation: getAppConfig().access.orgCreation,
-      canCreateOrg: await canCreateOrganization({
-        email: ctx.email,
-        emailVerified,
-      }),
+      canCreateOrg: await canCreateOrg,
       sso: { enabled: getAppConfig().access.sso.enabled },
       scim: { enabled: getAppConfig().access.scim.enabled },
     },

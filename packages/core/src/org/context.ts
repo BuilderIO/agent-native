@@ -940,7 +940,7 @@ export async function createOrganization(
   }
   // A federated organization mirrors one its identity authority already created.
   if (!options.identityAuthority) {
-    await assertRestrictedOrgCreationAllowed(email);
+    await assertRestrictedOrgCreationAllowed(email, options.event);
   }
   const createdAt = Date.now();
   const { randomBytes } = await import("node:crypto");

@@ -84,9 +84,9 @@ Eine Organisation wird nur erstellt, wenn eine Richtlinie `allowed` zurückgibt 
 
 - **Nur bestätigte Adressen:** Die E-Mail-Adresse des Kontos muss bestätigt sein, auch bei Bootstrap-Admins. Zu Bootstrap-Admins wird die Richtlinie nicht befragt.
 - **Jeder Weg:** Die Prüfung gilt auch, wenn eine Action `createOrganization` aufruft. Eine aus dem Identity Hub einer anderen App übernommene Organisation wird nicht erneut geprüft.
-- **Keine automatischen Organisationen:** `AUTO_CREATE_DEFAULT_ORG` wird ignoriert, und ein Bootstrap-Admin tritt bei der Anmeldung keiner bestehenden Organisation bei, anders als bei `closed`.
-- **Konten ohne Organisation:** Wie bei `closed` können sie weder Actions noch den Agenten ausführen, bis sie eine Organisation erstellen oder einer beitreten. Nur Konten, die eine erstellen dürfen, wird das angeboten; die anderen werden gebeten, sich an einen Administrator zu wenden.
-- **Nebenwirkungen:** Eine Erstellung kann die Richtlinie mehrmals befragen, daher sollte sie keine Daten ändern.
+- **Keine automatischen Organisationen:** `AUTO_CREATE_DEFAULT_ORG` wird ignoriert. Anders als bei `open` und `closed` tritt ein Bootstrap-Admin bei der Anmeldung keiner bestehenden Organisation bei.
+- **Konten ohne Organisation:** Wie bei `closed` können sie weder Actions noch den Agenten ausführen, bis sie eine Organisation erstellen oder einer beitreten. Die eingebauten Organisationsansichten bieten die Erstellung nur Konten an, die eine erstellen dürfen, und bitten die anderen, sich an einen Administrator zu wenden.
+- **Geschwindigkeit und Nebenwirkungen:** Die App befragt die Richtlinie jedes Mal, wenn sie die Organisationsdaten des Kontos lädt, um zu entscheiden, ob sie die Erstellung anbietet, und eine Erstellung kann sie mehrmals befragen. Sie sollte schnell sein und keine Daten ändern.
 
 ## Unternehmensschlüssel und Rollen
 

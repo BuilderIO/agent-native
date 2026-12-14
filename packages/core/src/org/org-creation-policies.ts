@@ -13,8 +13,9 @@ export interface OrgCreationPolicy {
   id: string;
   /**
    * Allow or refuse a new organization. Return undefined for no opinion. A
-   * throw, or no answer within `ORG_CREATION_POLICY_TIMEOUT_MS`, refuses. One
-   * creation can ask more than once, so this must not have side effects.
+   * throw, or no answer within `ORG_CREATION_POLICY_TIMEOUT_MS`, refuses. It is
+   * asked whenever the app loads the account's organization details, and one
+   * creation can ask more than once, so it must be fast and have no side effects.
    */
   allow(
     request: OrgCreationRequest,

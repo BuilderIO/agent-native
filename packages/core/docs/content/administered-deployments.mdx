@@ -122,14 +122,17 @@ refusal is enough.
 - **Every path:** the check also applies when an action calls
   `createOrganization`. An organization copied from another app's identity hub
   isn't checked again.
-- **No automatic organizations:** `AUTO_CREATE_DEFAULT_ORG` is ignored, and a
-  bootstrap admin doesn't join an existing organization on sign-in as with
-  `closed`.
+- **No automatic organizations:** `AUTO_CREATE_DEFAULT_ORG` is ignored. Unlike
+  with `open` and `closed`, a bootstrap admin doesn't join an existing
+  organization on sign-in.
 - **Accounts without an organization:** as with `closed`, they can't run actions
-  or the agent until they create or join one. Only accounts that may create one
-  are offered to; the others are told to ask an administrator.
-- **Side effects:** one creation can ask the policy more than once, so it
-  shouldn't change any data.
+  or the agent until they create or join one. The built-in organization screens
+  offer creation only to accounts that may create one, and tell the others to
+  ask an administrator.
+- **Speed and side effects:** the app asks the policy each time it loads the
+  account's organization details, to decide whether to offer creation, and one
+  creation can ask it more than once. Keep it fast, and don't change any data in
+  it.
 
 ## Company credentials and roles
 

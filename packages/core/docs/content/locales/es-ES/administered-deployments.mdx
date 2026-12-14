@@ -84,9 +84,9 @@ Una organización se crea solo si una política devuelve `allowed`, o si la cuen
 
 - **Solo direcciones confirmadas:** el correo de la cuenta debe estar verificado, sea o no de un administrador de inicio. A la política no se le pregunta por los administradores de inicio.
 - **Todos los caminos:** la comprobación también se aplica cuando una acción llama a `createOrganization`. Una organización copiada del centro de identidad de otra aplicación no se vuelve a comprobar.
-- **Sin organizaciones automáticas:** `AUTO_CREATE_DEFAULT_ORG` se ignora, y un administrador de inicio no se une a una organización existente al iniciar sesión, como ocurre con `closed`.
-- **Cuentas sin organización:** como con `closed`, no pueden ejecutar acciones ni el agente hasta que creen una organización o se unan a una. Solo se ofrece crearla a las cuentas que pueden hacerlo; a las demás se les indica que pidan acceso a un administrador.
-- **Efectos secundarios:** una misma creación puede consultar la política más de una vez, así que no debería modificar datos.
+- **Sin organizaciones automáticas:** `AUTO_CREATE_DEFAULT_ORG` se ignora. A diferencia de lo que ocurre con `open` y `closed`, un administrador de inicio no se une a una organización existente al iniciar sesión.
+- **Cuentas sin organización:** como con `closed`, no pueden ejecutar acciones ni el agente hasta que creen una organización o se unan a una. Las pantallas de organización integradas solo ofrecen crearla a las cuentas que pueden hacerlo, y a las demás les indican que pidan acceso a un administrador.
+- **Velocidad y efectos secundarios:** la aplicación consulta la política cada vez que carga los datos de organización de la cuenta, para decidir si ofrece la creación, y una misma creación puede consultarla más de una vez. Debe ser rápida y no debería modificar datos.
 
 ## Claves y roles de empresa
 

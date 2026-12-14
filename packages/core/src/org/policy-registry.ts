@@ -26,6 +26,7 @@ export function createPolicyRegistry<
 }): PolicyRegistry<Policy, Request, Grant> {
   const { label, grant, timeoutMs } = options;
   const logTag = `[${label.replace(/ /g, "-")}]`;
+  const article = /^[aeiou]/i.test(label) ? "An" : "A";
   const globals = globalThis as unknown as Record<
     string,
     Map<string, Policy> | undefined
@@ -66,7 +67,7 @@ export function createPolicyRegistry<
 
   return {
     register(policy) {
-      if (!policy.id) throw new Error(`A ${label} needs an id.`);
+      if (!policy.id) throw new Error(`${article} ${label} needs an id.`);
       const existing = policies.get(policy.id);
       if (
         existing &&

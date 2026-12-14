@@ -2145,6 +2145,47 @@ describe("createOrganization", () => {
       expect(inserted()).toBe(true);
     });
 
+    it("takes the confirmed email from the request's session, which apps with their own sign-in have instead of an account row", async () => {
+      registerOrgCreationPolicy({
+        id: "owners",
+        allow: () => ({ status: "allowed" }),
+      });
+      mockGetSession.mockResolvedValue({
+        email: "Owner@Client.test",
+        emailVerified: true,
+      });
+
+      await createOrganization("Client", "owner@client.test", "owner", {
+        event: makeEvent(),
+      });
+
+      expect(inserted()).toBe(true);
+      expect(
+        mockExecute.mock.calls.some(([query]) =>
+          query.sql.includes('FROM "user"'),
+        ),
+      ).toBe(false);
+    });
+
+    it("reads the account row when the session belongs to someone else", async () => {
+      registerOrgCreationPolicy({
+        id: "owners",
+        allow: () => ({ status: "allowed" }),
+      });
+      mockGetSession.mockResolvedValue({
+        email: "operator@example.test",
+        emailVerified: true,
+      });
+      queueSelect([]);
+
+      await expect(
+        createOrganization("Client", "owner@client.test", "owner", {
+          event: makeEvent(),
+        }),
+      ).rejects.toBeInstanceOf(ForbiddenError);
+      expect(inserted()).toBe(false);
+    });
+
     it("mirrors a federated organization without asking", async () => {
       const allow = vi.fn(() => ({ status: "refused" as const }));
       registerOrgCreationPolicy({ id: "owners", allow });
