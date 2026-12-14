@@ -2252,6 +2252,8 @@ const zhCN = {
     openDesktop: "打开 Agent-Native",
     downloadInstaller: "下载安装程序",
     downloadStarted: "下载已开始",
+    installMac:
+      "打开下载的 .dmg 文件，将 Agent-Native 拖入“应用程序”文件夹，然后从那里启动。",
     downloadAgain: "没有成功？再次尝试下载",
     loadError: "无法加载最新桌面安装程序。",
     mountError:

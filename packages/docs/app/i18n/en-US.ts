@@ -2320,6 +2320,8 @@ const enUS = {
     openDesktop: "Open Agent-Native",
     downloadInstaller: "Download installer",
     downloadStarted: "Download started",
+    installMac:
+      "Open the downloaded .dmg file, drag Agent-Native to Applications, then open it from there.",
     downloadAgain: "Didn't work? Try downloading again",
     loadError: "Could not load the latest desktop installer.",
     mountError:

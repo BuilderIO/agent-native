@@ -2370,6 +2370,8 @@ const frFR = {
     openDesktop: "Ouvrir Agent-Native",
     downloadInstaller: "Télécharger l'installateur",
     downloadStarted: "Téléchargement démarré",
+    installMac:
+      "Ouvrez le fichier .dmg téléchargé, glissez Agent-Native dans Applications, puis ouvrez l’application depuis ce dossier.",
     downloadAgain: "Ça n’a pas fonctionné ? Réessayez le téléchargement",
     loadError: "Impossible de charger le dernier installateur desktop.",
     mountError:

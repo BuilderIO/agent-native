@@ -2304,6 +2304,8 @@ const koKR = {
     openDesktop: "Agent-Native 열기",
     downloadInstaller: "설치 프로그램 다운로드",
     downloadStarted: "다운로드가 시작되었습니다",
+    installMac:
+      "다운로드한 .dmg 파일을 열고 Agent-Native를 응용 프로그램 폴더로 드래그한 다음 그곳에서 실행하세요.",
     downloadAgain: "작동하지 않았나요? 다시 다운로드해 보세요",
     loadError: "최신 데스크톱 설치 프로그램을 불러올 수 없습니다.",
     mountError:
