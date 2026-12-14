@@ -327,7 +327,7 @@ describe("useQuestionFlow sendContinuation tab tracking", () => {
     ["answering", "handleSubmit"],
     ["skipping", "handleSkip"],
   ] as const)(
-    "keeps the variant pick flow and omits the generation repair directive for an explicit variant prompt when %s",
+    "keeps the variant pick flow and carries the generate-design-scoped repair directive for an explicit variant prompt when %s",
     async (_label, action) => {
       const { cleanup } = await renderProbe({
         designId: "design-1",
@@ -348,10 +348,10 @@ describe("useQuestionFlow sendContinuation tab tracking", () => {
       };
       const context = call.context ?? "";
 
-      expect(context).not.toContain(
+      expect(context).toContain(
         GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
       );
-      expect(context).not.toContain("savedFiles[].id");
+      expect(context).toContain("rather than `present-design-variants`");
       if (action === "handleSubmit") {
         expect(context).toContain("call present-design-variants with 2-5");
         expect(context).toContain(

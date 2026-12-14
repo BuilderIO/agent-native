@@ -226,17 +226,18 @@ describe("designCanvasIntentDirectives", () => {
         GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
       );
       const text = directives.join("\n");
-      const snapshot = text.indexOf("get-design-snapshot");
+      const directive = text.indexOf(
+        GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
+      );
       const screenshot = text.indexOf("take-design-screenshot");
 
       expect(text).toContain(canvasMarker);
-      expect(snapshot).toBeGreaterThan(-1);
+      expect(directive).toBeGreaterThan(-1);
       expect(screenshot).toBeGreaterThan(-1);
-      expect(snapshot).toBeLessThan(screenshot);
+      expect(directive).toBeLessThan(screenshot);
       expect(text).toContain(
         "pass each `savedFiles[].id` it returns as `fileId` to `get-design-snapshot`",
       );
-      expect(text).not.toContain("each `fileId` returned");
       expect(text).toContain("not the original generated payload");
     },
   );
