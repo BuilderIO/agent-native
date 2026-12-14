@@ -125,33 +125,39 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
     return [r, g, b, a / 255];
   }
 
-  function over(top: Rgba, below: Rgb): Rgb {
-    const [r, g, b, a] = top;
+  // Straight-alpha source-over.
+  function over(top: Rgba, below: Rgba): Rgba {
+    const a = top[3] + below[3] * (1 - top[3]);
+    if (a === 0) return [0, 0, 0, 0];
+    const mix = (t: number, b: number) =>
+      (t * top[3] + b * below[3] * (1 - top[3])) / a;
     return [
-      r * a + below[0] * (1 - a),
-      g * a + below[1] * (1 - a),
-      b * a + below[2] * (1 - a),
+      mix(top[0], below[0]),
+      mix(top[1], below[1]),
+      mix(top[2], below[2]),
+      a,
     ];
   }
 
-  // Flattens translucent backgrounds down the ancestor chain onto the first
-  // opaque one, or the white canvas default. A background image or gradient
-  // in that chain has no single color, so the element is not measured.
-  function compositedBackground(el: Element): Rgb | null {
-    const layers: Rgba[] = [];
-    let below: Rgb = [255, 255, 255];
+  // Paints `pixel` up the ancestor chain the way the page composites it:
+  // under each ancestor's own pixel sits its background color, and its
+  // `opacity` fades the whole group, then the white canvas default. A
+  // background image or gradient showing through has no single color, so
+  // the element is not measured.
+  function composite(el: Element, pixel: Rgba): Rgb | null {
+    let group = pixel;
     for (let node: Element | null = el; node; node = node.parentElement) {
       const style = getComputedStyle(node);
-      if (style.backgroundImage !== "none") return null;
-      const layer = resolveColor(style.backgroundColor);
-      if (!layer) return null;
-      if (layer[3] === 1) {
-        below = [layer[0], layer[1], layer[2]];
-        break;
+      if (group[3] < 1) {
+        if (style.backgroundImage !== "none") return null;
+        const background = resolveColor(style.backgroundColor);
+        if (!background) return null;
+        group = over(group, background);
       }
-      if (layer[3] > 0) layers.push(layer);
+      group = [group[0], group[1], group[2], group[3] * Number(style.opacity)];
     }
-    return layers.reduceRight((under, layer) => over(layer, under), below);
+    const [r, g, b] = over(group, [255, 255, 255, 1]);
+    return [r, g, b];
   }
 
   function cssRgb([r, g, b]: Rgb): string {
@@ -344,9 +350,9 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
         const style = getComputedStyle(el);
         // Transparent text is painted another way (background-clip: text).
         const text = resolveColor(style.color);
-        const bg = text && text[3] > 0 ? compositedBackground(el) : null;
-        if (text && bg) {
-          const fg = over(text, bg);
+        const bg = text && text[3] > 0 ? composite(el, [0, 0, 0, 0]) : null;
+        const fg = text && bg ? composite(el, text) : null;
+        if (fg && bg) {
           const ratio = contrastRatio(fg, bg);
           const fontSizePx = Number.parseFloat(style.fontSize || "16");
           const fontWeight = Number.parseInt(style.fontWeight || "400", 10);
