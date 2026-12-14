@@ -7,7 +7,7 @@ description: >
 
 # Learn Skill
 
-Learnings are stored as personal memory: an index at `memory/MEMORY.md` plus one `memory/<name>.md` file per entry. Use `save-memory` and `delete-memory`. There is no learnings file to append to and no learnings API.
+Learnings are stored as personal memory: an index at `memory/MEMORY.md` plus one `memory/<name>.md` file per entry. Use `save-memory` and `delete-memory`. This personal skill does not write to `docs/learnings.md` or shared memory.
 
 ## When to Use
 
@@ -17,7 +17,7 @@ Learnings are stored as personal memory: an index at `memory/MEMORY.md` plus one
 
 ## How It Works
 
-1. Check the memory index (`memory/MEMORY.md`) for an entry that already covers the learning. If one exists, reuse its name so `save-memory` updates it instead of duplicating it.
+1. Check the memory index (`memory/MEMORY.md`) for an entry that already covers the learning. If one exists, read that entry in full and merge the new point into it, reusing its name so `save-memory` updates it instead of duplicating it. Any new fact or detail you infer and add to the existing entry needs confirmation (see Save Rules).
 2. Review the thread for corrections, preferences, data mappings, workflow insights, and gotchas.
 3. Decide, for each learning, whether it needs confirmation (see Save Rules).
 4. Save with `save-memory`.
@@ -25,8 +25,8 @@ Learnings are stored as personal memory: an index at `memory/MEMORY.md` plus one
 
 ## Save Rules
 
-- **Save without another prompt** only for explicit items: a specific fact the user asked you to save or remember, a direct correction the user gave you, or a metric definition the user already confirmed in this conversation. A `/learn` request on its own authorizes reviewing the thread and saving those explicit items. It does not approve anything the agent inferred.
-- **Confirm first** when you inferred a new fact the user did not state, even during `/learn`. Show the exact proposed name, description, and content, say that it will be saved to personal memory, and wait for an affirmative reply before calling `save-memory`. A silent turn or a change of topic is not confirmation.
+- **Save without another prompt** only when the user explicitly asks you to save or remember that specific item, when the user gives a direct correction and you save it as they stated it (do not generalize beyond it), or when a metric definition the user already confirmed in this conversation. Typing `/learn` by itself does not approve inferred facts.
+- **Confirm first** when you inferred a new fact the user did not state, including any inferred detail you would add to an existing entry, even during `/learn`. Show the exact proposed name, description, and content, state that the destination is the user's personal memory, and wait for an affirmative reply before calling `save-memory`. A silent turn or a change of topic is not confirmation.
 - **Never save organization-chat content to personal memory.** If the current thread belongs to an organization, do not save its content as personal memory, even when the user asks. Say that it stays out of personal memory.
 
 ## Saving
@@ -41,7 +41,7 @@ Call `save-memory` with:
 
 ## Automatic Capture
 
-Analytics also captures learnings in the background after a conversation goes idle. That capture writes only to personal memory, saves only explicit guidance and metric definitions the user confirmed in conversation, and skips organization conversations. Automatic entries are reviewed and deleted the same way as any other entry.
+Analytics also runs automatic capture in the background after a conversation goes idle. It saves explicit user guidance and metric definitions the user already confirmed, writes only to personal memory, and skips organization conversations. Automatic entries are reviewed and deleted the same way as any other entry.
 
 ## Review and Delete
 
@@ -71,7 +71,15 @@ User types `/learn`. Agent responds:
 1. Reads `memory/MEMORY.md` and scans the thread for corrections and insights.
 2. Saves the explicit corrections directly with `save-memory --scope personal`.
 3. Proposes the inferred fact and waits:
-   > I inferred this from the thread: "Example Corp org ID is `example-org-id`." I would save it to your personal memory as `customer-data-example-corp`. Confirm and I will save it.
+   > I inferred this fact from the thread, so I need your confirmation before saving. Proposed entry:
+   >
+   > - **Name:** `customer-data-example-corp`
+   > - **Type:** reference
+   > - **Description:** Example Corp org ID
+   > - **Content:** Example Corp org ID is `example-org-id`.
+   > - **Destination:** your personal memory
+   >
+   > Reply yes to save it to your personal memory.
 4. After confirmation, summarizes what was saved:
    > Saved 2 entries to your personal memory:
    >
