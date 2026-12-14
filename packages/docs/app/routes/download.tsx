@@ -70,8 +70,8 @@ interface Manifest {
 }
 
 interface ConfirmedDownload {
-  asset: Manifest["assets"][number];
-  label: string;
+  placement: "primary" | "grid";
+  url: string;
 }
 
 function isManifestAsset(value: unknown): value is Manifest["assets"][number] {
@@ -128,7 +128,19 @@ function writeCachedManifest(
   }
 }
 
-function pickAsset(manifest: Manifest | null) {
+function pickAsset(manifest: Manifest | null, channel: DesktopReleaseChannel) {
+  // Cached manifests can predate a release. Resolve stable downloads at click time.
+  const releases =
+    "https://github.com/BuilderIO/agent-native-desktop-releases/releases";
+  const name = "Agent-Native-arm64.dmg";
+  const alias = manifest?.assets.find(
+    (asset) =>
+      asset.kind === "mac-arm64" &&
+      asset.url === `${releases}/download/${manifest.tag}/${name}`,
+  );
+  if (channel === "production" && alias) {
+    return { ...alias, url: `${releases}/latest/download/${name}` };
+  }
   return manifest?.assets.find((a) => a.kind === "mac-arm64") ?? null;
 }
 
@@ -275,7 +287,7 @@ export default function DownloadPage() {
   }, [channel, manifestRequest]);
 
   const isNightly = channel === "nightly";
-  const primaryAsset = pickAsset(manifest);
+  const primaryAsset = pickAsset(manifest, channel);
   const releaseStatus = mountResolutionError
     ? null
     : manifestError
@@ -296,7 +308,8 @@ export default function DownloadPage() {
     ? t("downloadPage.downloadInstaller")
     : primaryLabel;
   const hasPrimaryDownloadStarted =
-    confirmedDownload?.asset.url === primaryAsset?.url;
+    confirmedDownload?.placement === "primary" &&
+    confirmedDownload.url === primaryAsset?.url;
   const downloadButtonLabel = hasPrimaryDownloadStarted
     ? t("downloadPage.downloadStarted")
     : isDesktopApp
@@ -319,14 +332,34 @@ export default function DownloadPage() {
     setManifestRequest((request) => request + 1);
   }
 
-  function handleDownload(asset: Manifest["assets"][number], label: string) {
-    setConfirmedDownload({ asset, label });
+  function handleDownload(placement: ConfirmedDownload["placement"]) {
+    if (!primaryAsset) return;
+    const label =
+      placement === "grid"
+        ? t("downloadPage.platforms.mac.gridPrimary")
+        : t("downloadPage.platforms.mac.primary");
+    setConfirmedDownload({ url: primaryAsset.url, placement });
     trackEvent("desktop download", { channel, platform: "mac", label });
   }
 
-  function handleGridDownload(label: string) {
-    trackEvent("desktop download", { channel, platform: "mac", label });
-  }
+  const installHelp = confirmedDownload &&
+    primaryAsset?.url === confirmedDownload.url && (
+      <p
+        aria-live="polite"
+        className="m-0 max-w-[22rem] px-[var(--spacing-3)] text-sm leading-normal text-[var(--b-text-secondary)]"
+      >
+        {t("downloadPage.installMac")}
+        <a
+          href={primaryAsset.url}
+          target="_blank"
+          rel="noreferrer"
+          onClick={() => handleDownload(confirmedDownload.placement)}
+          className="mt-2 block text-[var(--b-text-primary)] underline underline-offset-2"
+        >
+          {t("downloadPage.downloadAgain")}
+        </a>
+      </p>
+    );
 
   function handleOpenDesktop() {
     trackEvent("desktop open", { platform: "mac" });
@@ -385,12 +418,7 @@ export default function DownloadPage() {
                   href={primaryAsset.url}
                   target="_blank"
                   rel="noreferrer"
-                  onClick={() =>
-                    handleDownload(
-                      primaryAsset,
-                      t("downloadPage.platforms.mac.primary"),
-                    )
-                  }
+                  onClick={() => handleDownload("primary")}
                   className="w-full max-w-[18rem]"
                 >
                   {primaryButtonContent}
@@ -417,30 +445,7 @@ export default function DownloadPage() {
               )}
             </div>
 
-            {confirmedDownload && (
-              <p
-                aria-live="polite"
-                className="mt-1 text-xs text-[var(--b-text-secondary)]"
-              >
-                <span className="sr-only">
-                  {t("downloadPage.downloadStarted")}
-                </span>
-                <a
-                  href={confirmedDownload.asset.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={() =>
-                    handleDownload(
-                      confirmedDownload.asset,
-                      confirmedDownload.label,
-                    )
-                  }
-                  className="text-[var(--b-text-secondary)] underline underline-offset-2 hover:text-[var(--b-text-primary)]"
-                >
-                  {t("downloadPage.downloadAgain")}
-                </a>
-              </p>
-            )}
+            {hasPrimaryDownloadStarted && installHelp}
 
             <div className="flex min-h-4 items-center font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-2)] text-[var(--b-text-secondary)]">
               {releaseStatus && <span>{releaseStatus}</span>}
@@ -484,10 +489,7 @@ export default function DownloadPage() {
                         aria-disabled={!primaryAsset}
                         onClick={
                           primaryAsset
-                            ? () =>
-                                handleGridDownload(
-                                  t("downloadPage.platforms.mac.gridPrimary"),
-                                )
+                            ? () => handleDownload("grid")
                             : undefined
                         }
                         className={[
@@ -502,6 +504,7 @@ export default function DownloadPage() {
                         </span>
                         <span className={GRID_META_CLASS}>dmg</span>
                       </a>
+                      {confirmedDownload?.placement === "grid" && installHelp}
                       <div
                         className={`${GRID_ROW_CLASS} text-[var(--b-text-muted)]`}
                       >

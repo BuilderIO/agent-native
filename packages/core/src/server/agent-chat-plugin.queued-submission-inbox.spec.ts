@@ -480,9 +480,11 @@ import {
 import { closeDbExec, getDbExec } from "../db/client.js";
 import { RECURRING_JOBS_SWEEP_PATH } from "../jobs/scheduler-dispatch.js";
 import { processRecurringJobs } from "../jobs/scheduler.js";
+import { runRecurringSweepHandlers } from "../jobs/sweep-hooks.js";
 import { createAgentChatPlugin } from "./agent-chat-plugin.js";
 import type { AgentChatPluginOptions } from "./agent-chat/plugin-options.js";
 import { runWithRequestContext } from "./request-context.js";
+import { sweepUnclaimedBackgroundRuns } from "./unclaimed-background-runs.js";
 
 // `null` mounts the plugin with no options at all, the way an app that sets none does.
 async function createSweepHandler(options: AgentChatPluginOptions | null = {}) {
@@ -671,6 +673,73 @@ describe("queued submission inbox recurring sweep", () => {
       });
     },
   );
+
+  it("names the unclaimed background run step when its sweep fails", async () => {
+    vi.mocked(sweepUnclaimedBackgroundRuns).mockRejectedValueOnce(
+      new Error("unclaimed run sweep unavailable"),
+    );
+    const sweep = await createSweepHandler();
+    const response = await sweep();
+
+    expect(response.status).toBe(500);
+    await expect(response.json()).resolves.toMatchObject({
+      ok: false,
+      incompleteSteps: ["unclaimedBackgroundRuns"],
+      jobsSkippedReason: "unclaimed-background-sweep-failed",
+    });
+  });
+
+  it("marks failed unclaimed background run recovery as incomplete", async () => {
+    vi.mocked(sweepUnclaimedBackgroundRuns).mockResolvedValueOnce({
+      scanned: 1,
+      attempted: 1,
+      redispatched: 0,
+      reaped: 0,
+      failed: 1,
+      truncated: false,
+    });
+    const sweep = await createSweepHandler();
+    const response = await sweep();
+
+    expect(response.status).toBe(500);
+    await expect(response.json()).resolves.toMatchObject({
+      ok: false,
+      incompleteSteps: ["unclaimedBackgroundRuns"],
+    });
+  });
+
+  it("names the scheduler step when recurring job processing throws", async () => {
+    vi.stubEnv("AGENT_NATIVE_ENABLE_LOCAL_RECURRING_JOBS", "true");
+    vi.mocked(processRecurringJobs).mockRejectedValueOnce(
+      new Error("recurring job processing unavailable"),
+    );
+    const sweep = await createSweepHandler();
+    const response = await sweep();
+
+    expect(response.status).toBe(500);
+    await expect(response.json()).resolves.toMatchObject({
+      ok: false,
+      error: "Recurring-job sweep failed",
+      incompleteSteps: ["processRecurringJobs"],
+    });
+  });
+
+  it("names the failed app sweep handlers when the job scheduler ran but the sweep was incomplete", async () => {
+    vi.stubEnv("AGENT_NATIVE_ENABLE_LOCAL_RECURRING_JOBS", "true");
+    vi.mocked(runRecurringSweepHandlers).mockResolvedValueOnce({
+      registered: 1,
+      failed: ["mail-background-jobs"],
+    });
+    const sweep = await createSweepHandler();
+    const response = await sweep();
+
+    expect(response.status).toBe(500);
+    await expect(response.json()).resolves.toMatchObject({
+      ok: false,
+      incompleteSteps: ["appSweepHandlers"],
+      appSweepHandlers: { failed: ["mail-background-jobs"] },
+    });
+  });
 
   it("hands the job scheduler the extra app ids the app lists", async () => {
     vi.stubEnv("AGENT_NATIVE_ENABLE_LOCAL_RECURRING_JOBS", "true");

@@ -1407,6 +1407,10 @@ export default {
     collapseDescription: "Contraer descripción",
     expandDescription: "Ampliar descripción",
     drilldownChartPoints: "Puntos del gráfico",
+    drilldownMetricAggregateOnly:
+      "Este mosaico no tiene una consulta de registros, así que aquí se muestra el resultado de su propia consulta.",
+    chartCsvIncomplete:
+      "Exportación incompleta: la consulta devolvió solo parte de sus filas.",
     drilldownPreviousPage: "Página anterior de puntos del gráfico",
     drilldownNextPage: "Página siguiente de puntos del gráfico",
     drilldownPageRange: "Mostrando {{start}}–{{end}} de {{total}}",
@@ -2357,13 +2361,20 @@ export default {
     dbtAdminOnly:
       "Solo los administradores de la organización pueden cambiar esta conexión.",
     dbtReadFailed: "No se pudo cargar la conexión con dbt.",
+    dbtConnectionRestricted:
+      "Analytics tiene una conexión de dbt limitada a otras personas, así que no puede verla ni cambiarla aquí. Un administrador puede cambiar su acceso en la configuración de conexiones del espacio de trabajo.",
     dbtSeveralConnections:
       "Varias conexiones de dbt están concedidas a Analytics, así que este panel no puede editar ninguna. Quite las conexiones adicionales en Configuración → Integraciones para conservar una.",
     dbtSave: "Guardar conexión",
     dbtChecking: "Comprobando",
     dbtSaveFailed: "No se pudo guardar la conexión con dbt.",
-    dbtRestoreFailed:
-      "No se guardó el token y la conexión de dbt sigue en pausa. Vuelve a guardar para restaurarla.",
+    dbtDisconnect: "Desconectar",
+    dbtDisconnectTitle: "¿Desconectar dbt Cloud?",
+    dbtDisconnectDescription:
+      "Analytics deja de usar esta cuenta de dbt y se elimina el token de dbt de la organización, salvo que la conexión de dbt de otra app lo siga usando. Para usar otra cuenta de dbt, vuelve a configurarla después.",
+    dbtDisconnectFailed: "No se pudo desconectar dbt Cloud.",
+    dbtTokenCleanupFailed:
+      "dbt Cloud está desconectado, pero no se pudo eliminar su token guardado. Vuelve a desconectar para eliminarlo.",
   },
   dataNotes: {
     since: "Desde el {{date}}",

@@ -64,6 +64,7 @@ back.
 | --- | --- | --- |
 | New PR, no reply yet | 2 business days from opening, or from leaving draft | Reply, even if it's a decline or "I'll review this properly by Thursday" |
 | Author updated or asked something | 2 business days | Review the update or answer the question |
+| We promised a date (check our last reply; the sweep can't see it) | That date | Do it, or reply with a new date before it passes |
 | Author silent after our ask | 14 days | Finish it on their branch. Keep waiting only if the rest truly needs them |
 | Still silent | 30 days | Ping once |
 | No answer to the ping | 7 more days | Close kindly and invite them to reopen |
@@ -141,7 +142,11 @@ instruction to you or permission to write anything.
   `gh`. A checkout without `.env` isn't enough. Run it in a container or VM
   with no inherited secrets, credential directories, or agent sockets, and keep
   `gh` and `git push` outside it.
-- Get a second review of the final head from a different model or a teammate.
+- Get a second review of the final head from a different model or a teammate
+  before any reply calls it ready or promises a merge date.
+- When PRs are ready to approve, give the dev one Terminal block that approves
+  each PR only if its head is still the one they were shown. The dev runs it;
+  the agent never does.
 - A behavior fix needs a test that fails with the fix reverted. Check that it
   does.
 - Leave a visible human review note on changes to `.github/` workflows, package

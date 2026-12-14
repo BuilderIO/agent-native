@@ -2590,6 +2590,8 @@ export default {
     decideDescription: "निर्णय लेकर आगे बढ़ें।",
   },
   promptDialog: {
+    experiment: "नए विकल्प",
+    experimentHint: "अपने निर्देशों के मुताबिक कुछ अलग लेआउट और इंटरैक्शन आज़माएँ।",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets छवि पिकर",
     loadingAssetsPicker: "Assets पिकर लोड हो रहा है",

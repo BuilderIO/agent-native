@@ -2,6 +2,82 @@
 
 This guide is for development-mode agents editing this app's source code. For app operations and tools, see AGENTS.md.
 
+## Inline design harness
+
+The home composer and editor share a generation pipeline. The server returns
+`skipIntakeQuestions` with the design so the composer can choose the same path
+as the agent. The default starts a draft immediately. When questions are
+enabled, answers and Skip both resume the original brief and its options.
+
+### Choosing a direction
+
+Toggle Diverge in the composer to explore bolder layouts and interactions. The existing `experiment` flag adds a creative brief to a single generation request. The agent
+considers three compositions internally and saves the requested number of
+screens. The same model and effort settings apply with Diverge on or off.
+
+The agent infers `visualIntent` from the brief in the user's language. The
+server narrows the 63 compositions by layout, then matches tone within that
+family. An unmatched tone uses the family's first composition. A requested
+color scheme can change the palette independently. Exact brand and color
+requirements win over defaults. The composer stores no style preference.
+
+### Request lifecycle
+
+1. Keep `designOptions` separate from the displayed prompt. Only the hidden
+   generation context consumes it. The home handoff, retry and question
+   continuation paths share the same planning directives. Attached reference
+   images suppress preferences. Template copies use the existing edit path.
+2. For new inline work call `start-design-task` after intake. The model supplies
+   a direction, outline, guide IDs and visual intent. The server returns one
+   resolved style with tokens. Older callers without intent use the guide
+   categories. Explicitly named presets remain supported. References and edits
+   skip style selection. Planning does not save a screen.
+3. To refine a preset, call `get-design-style` with only a style ID to inspect options, or pass
+   `params` to resolve them. Empty params select defaults. The author applies
+   the returned tokens in the document. The app does not mutate existing HTML
+   just because a preference changed.
+4. Use `generate-screens` to reserve distinct pages, `generate-design` to save
+   files and `present-design-variants` only for requested alternatives. The
+   model authors editable content. Existing validation and save receipts apply.
+5. For saved inline HTML, pass each `verification` target to
+   `take-design-screenshot`. Inspect the images as well as diagnostic counts.
+   Fixed artwork uses one exact viewport. Responsive widths can be captured
+   separately. Out-of-range sizes require manual review. The directory profile
+   omits capture targets because it cannot run the renderer.
+6. Read `get-design-snapshot` before repairs. Supply up to 25 non-overlapping
+   `targetNodeIds` to both the renderer and `edit-design`. Use the stamped node
+   ID, or HTML ID if unstamped. The writer compares the surrounding source on
+   every retry and rejects scope drift before saving. This protects unrelated
+   bytes. CSS inheritance and reflow can still move siblings, so recheck the
+   whole render. Unscoped edits retain the previous behavior.
+
+For planned generations the in-app final response guard requests missing
+captures once. A changed edit invalidates the file's previous captures. An
+unavailable browser stops automatic retries. The guard checks capture evidence,
+while the author judges quality and discloses unverified conditions. Direct
+legacy action calls remain supported.
+
+### Reproduce locally
+
+Run these read-only calls from `templates/design` after dependency setup.
+
+```sh
+pnpm action start-design-task --task new --direction 'Compare station arrivals on a common baseline' --outline '["Station and total","Four gates"]' --guides '["charts","artwork"]' --experiment true --visualIntent '{"layout":"schedule","tone":"technical"}'
+pnpm action get-design-style --styleId signal-board
+pnpm action get-design-style --styleId signal-board --params '{"palette":"cobalt","imagery":"diagram"}'
+```
+
+For the interactive check, create one editable 420 × 300 bar chart for
+Tidebank Station. Set West, East, South and North to 12, 36, 24 and 48.
+Check the sum (120), proportional lengths (1:3:2:4), and one exact capture.
+Rename only West to West A and compare the live source before and after.
+A sibling change under the West target must fail without writing.
+
+```sh
+DESIGN_DATABASE_URL=pglite:memory:// DATABASE_URL=pglite:memory:// pnpm exec vitest run actions/start-design-task.spec.ts shared/design-harness shared/canvas-dimensions.spec.ts app/pages/design-editor/generation-prompt-directives.test.ts server/lib/design-response-guard.spec.ts actions/edit-design.interleave.spec.ts actions/take-design-screenshot.spec.ts
+pnpm exec playwright test e2e/screenshot-diagnostics.spec.ts
+```
+
 ## Tech Stack
 
 - **Framework:** @agent-native/core + React Router v8 (framework mode)

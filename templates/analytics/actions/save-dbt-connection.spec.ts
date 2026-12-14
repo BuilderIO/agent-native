@@ -4,7 +4,7 @@ const mocks = vi.hoisted(() => ({
   getRequestOrgId: vi.fn(() => "org_test"),
   getRequestUserEmail: vi.fn(() => "owner@example.test"),
   hasAppSecret: vi.fn(async () => true),
-  readAppSecretVersion: vi.fn(async (): Promise<string | null> => "token-v1"),
+  listAppSecretSummaries: vi.fn(),
   listWorkspaceConnectionsForApp: vi.fn(),
   listWorkspaceConnections: vi.fn(),
   listWorkspaceConnectionGrants: vi.fn(),
@@ -26,7 +26,7 @@ vi.mock("@agent-native/core/server", () => ({
 
 vi.mock("@agent-native/core/secrets", () => ({
   hasAppSecret: mocks.hasAppSecret,
-  readAppSecretVersion: mocks.readAppSecretVersion,
+  listAppSecretSummaries: mocks.listAppSecretSummaries,
 }));
 
 vi.mock("@agent-native/core/workspace-connections", () => ({
@@ -44,7 +44,7 @@ const { default: action } = await import("./save-dbt-connection");
 
 const validInput = {
   environmentId: "123456",
-  semanticLayerBaseUrl: "https://semantic-layer.cloud.getdbt.com/api/graphql",
+  semanticLayerBaseUrl: "https://ab123.semantic-layer.us1.dbt.com/api/graphql",
 };
 
 const existingRow = {
@@ -58,7 +58,7 @@ const existingRow = {
   config: {
     // Same account as validInput: only the environment changes on re-save.
     semanticLayerBaseUrl:
-      "https://semantic-layer.cloud.getdbt.com/api/graphql?old=1",
+      "https://ab123.semantic-layer.us1.dbt.com/api/graphql?old=1",
     semanticLayerEnvironmentId: "999",
   },
   allowedApps: ["analytics", "design"],
@@ -78,7 +78,9 @@ describe("save-dbt-connection", () => {
       role: "owner",
     });
     mocks.hasAppSecret.mockResolvedValue(true);
-    mocks.readAppSecretVersion.mockResolvedValue("token-v1");
+    mocks.listAppSecretSummaries.mockResolvedValue([
+      { key: "DBT_SEMANTIC_LAYER_TOKEN", updatedAt: Date.now() },
+    ]);
     mocks.listWorkspaceConnectionsForApp.mockResolvedValue([]);
     mocks.listWorkspaceConnections.mockResolvedValue([]);
     mocks.listWorkspaceConnectionGrants.mockResolvedValue([]);
@@ -151,7 +153,7 @@ describe("save-dbt-connection", () => {
       status: "connected",
       environmentId: "123456",
       semanticLayerBaseUrl:
-        "https://semantic-layer.cloud.getdbt.com/api/graphql",
+        "https://ab123.semantic-layer.us1.dbt.com/api/graphql",
     });
     expect(mocks.upsertWorkspaceConnection).toHaveBeenCalledWith({
       id: undefined,
@@ -163,7 +165,7 @@ describe("save-dbt-connection", () => {
       scopes: [],
       config: {
         semanticLayerBaseUrl:
-          "https://semantic-layer.cloud.getdbt.com/api/graphql",
+          "https://ab123.semantic-layer.us1.dbt.com/api/graphql",
         semanticLayerEnvironmentId: "123456",
       },
       allowedApps: ["analytics"],
@@ -239,48 +241,98 @@ describe("save-dbt-connection", () => {
         status: "connected",
         config: {
           semanticLayerBaseUrl:
-            "https://semantic-layer.cloud.getdbt.com/api/graphql",
+            "https://ab123.semantic-layer.us1.dbt.com/api/graphql",
           semanticLayerEnvironmentId: "123456",
         },
       }),
     );
   });
 
-  it("parks the existing connection before a token replacement, without checking the token", async () => {
+  it("checks a save without the token or a write, and still refuses an ambiguous one", async () => {
     mocks.hasAppSecret.mockResolvedValue(false);
 
     await expect(
-      action.run({ ...validInput, prepareTokenReplacement: true }, {} as never),
-    ).resolves.toEqual({ prepared: true });
+      action.run({ ...validInput, checkOnly: true }, {} as never),
+    ).resolves.toEqual({ checked: true });
+    expect(mocks.hasAppSecret).not.toHaveBeenCalled();
+
+    mocks.listWorkspaceConnectionsForApp.mockResolvedValueOnce([
+      existingRow,
+      { ...existingRow, id: "conn_dbt_2", label: "Staging dbt" },
+    ]);
+    await expect(
+      action.run({ ...validInput, checkOnly: true }, {} as never),
+    ).rejects.toMatchObject({ errorCode: "dbt_connection_ambiguous" });
+    expect(mocks.upsertWorkspaceConnection).not.toHaveBeenCalled();
+  });
+
+  // oracle-change: checkOnly no longer deletes an unused token; it changes nothing, so a credential is never removed without the approval Disconnect asks for.
+  it("checks a new setup without touching the token, and refuses to reuse an old one", async () => {
+    await expect(
+      action.run({ ...validInput, checkOnly: true }, {} as never),
+    ).resolves.toEqual({ checked: true });
     expect(mocks.upsertWorkspaceConnection).not.toHaveBeenCalled();
 
+    mocks.listAppSecretSummaries.mockResolvedValueOnce([
+      {
+        key: "DBT_SEMANTIC_LAYER_TOKEN",
+        updatedAt: Date.now() - 24 * 60 * 60_000,
+      },
+    ]);
+    await expect(action.run(validInput, {} as never)).rejects.toMatchObject({
+      errorCode: "dbt_token_stale",
+    });
+    expect(mocks.upsertWorkspaceConnection).not.toHaveBeenCalled();
+  });
+
+  it("keeps the org token and skips the freshness check while a dbt row uses it", async () => {
+    mocks.listWorkspaceConnections.mockResolvedValue([
+      { ...existingRow, allowedApps: ["design"] },
+    ]);
+    mocks.listAppSecretSummaries.mockResolvedValue([
+      {
+        key: "DBT_SEMANTIC_LAYER_TOKEN",
+        updatedAt: Date.now() - 24 * 60 * 60_000,
+      },
+    ]);
+    mocks.upsertWorkspaceConnection.mockResolvedValue({
+      id: "conn_new",
+      status: "connected",
+    });
+
+    await expect(
+      action.run({ ...validInput, checkOnly: true }, {} as never),
+    ).resolves.toEqual({ checked: true });
+    await expect(action.run(validInput, {} as never)).resolves.toMatchObject({
+      connectionId: "conn_new",
+    });
+  });
+
+  // oracle-change: a connection no longer moves to another dbt account after a token replacement; switching accounts means disconnecting first, so the parking and account-move tests are replaced by this lock.
+  it("keeps a connection on its dbt account, even with a new token", async () => {
     mocks.listWorkspaceConnectionsForApp.mockResolvedValue([
       { ...existingRow, status: "connected" },
     ]);
-    await expect(
-      action.run({ ...validInput, prepareTokenReplacement: true }, {} as never),
-    ).resolves.toEqual({ prepared: true });
-    expect(mocks.hasAppSecret).not.toHaveBeenCalled();
-    expect(mocks.upsertWorkspaceConnection).toHaveBeenCalledWith(
-      expect.objectContaining({
-        id: "conn_dbt_1",
-        status: "checking",
-        config: {
-          ...existingRow.config,
-          tokenVersionBeforeReplacement: "token-v1",
-        },
-        allowedApps: ["analytics", "design"],
-      }),
-    );
+    const otherAccount = {
+      ...validInput,
+      semanticLayerBaseUrl:
+        "https://xy999.semantic-layer.us1.dbt.com/api/graphql",
+    };
+
+    for (const input of [otherAccount, { ...otherAccount, checkOnly: true }]) {
+      await expect(action.run(input, {} as never)).rejects.toMatchObject({
+        errorCode: "dbt_account_locked",
+      });
+    }
+    expect(mocks.upsertWorkspaceConnection).not.toHaveBeenCalled();
   });
 
-  it("refuses a token replacement while another app's dbt connection uses a different account", async () => {
+  it("refuses a connection for a different account than another app's dbt row, disabled or not", async () => {
     mocks.listWorkspaceConnections.mockResolvedValue([
       {
         ...existingRow,
         id: "conn_other_app",
         label: "Design dbt",
-        // A disabled row still counts: re-enabling it would send the token.
         status: "disabled",
         allowedApps: ["design"],
         config: {
@@ -290,62 +342,40 @@ describe("save-dbt-connection", () => {
       },
     ]);
 
-    await expect(
-      action.run({ ...validInput, prepareTokenReplacement: true }, {} as never),
-    ).rejects.toMatchObject({ errorCode: "dbt_token_shared" });
+    for (const input of [validInput, { ...validInput, checkOnly: true }]) {
+      await expect(action.run(input, {} as never)).rejects.toMatchObject({
+        errorCode: "dbt_token_shared",
+      });
+    }
     expect(mocks.upsertWorkspaceConnection).not.toHaveBeenCalled();
   });
 
-  it("moves a connection to another account only after its token was replaced", async () => {
-    const otherAccount = {
-      ...validInput,
-      semanticLayerBaseUrl:
-        "https://xy999.semantic-layer.us1.dbt.com/api/graphql",
-    };
+  it("keeps a connection on a shared dbt host on its environment, which names the account there", async () => {
+    const shared = "https://semantic-layer.cloud.getdbt.com/api/graphql";
     mocks.listWorkspaceConnectionsForApp.mockResolvedValue([
-      { ...existingRow, status: "connected" },
-    ]);
-    await expect(action.run(otherAccount, {} as never)).rejects.toMatchObject({
-      errorCode: "dbt_token_replacement_required",
-    });
-
-    const parked = {
-      ...existingRow,
-      status: "checking",
-      config: {
-        ...existingRow.config,
-        tokenVersionBeforeReplacement: "token-v1",
-      },
-    };
-    mocks.listWorkspaceConnectionsForApp.mockResolvedValue([parked]);
-    await expect(action.run(otherAccount, {} as never)).rejects.toMatchObject({
-      errorCode: "dbt_token_replacement_required",
-    });
-    expect(mocks.upsertWorkspaceConnection).not.toHaveBeenCalled();
-
-    mocks.readAppSecretVersion.mockResolvedValue("token-v2");
-    await expect(action.run(otherAccount, {} as never)).resolves.toMatchObject({
-      status: "connected",
-    });
-    expect(mocks.upsertWorkspaceConnection).toHaveBeenCalledWith(
-      expect.objectContaining({
+      {
+        ...existingRow,
         status: "connected",
         config: {
-          semanticLayerBaseUrl: otherAccount.semanticLayerBaseUrl,
-          semanticLayerEnvironmentId: "123456",
+          semanticLayerBaseUrl: shared,
+          semanticLayerEnvironmentId: "999",
         },
-      }),
-    );
-  });
-
-  it("refuses an ambiguous token replacement before writing anything", async () => {
-    mocks.listWorkspaceConnectionsForApp.mockResolvedValueOnce([
-      existingRow,
-      { ...existingRow, id: "conn_dbt_2", label: "Staging dbt" },
+      },
     ]);
+
     await expect(
-      action.run({ ...validInput, prepareTokenReplacement: true }, {} as never),
-    ).rejects.toMatchObject({ errorCode: "dbt_connection_ambiguous" });
+      action.run(
+        { environmentId: "123456", semanticLayerBaseUrl: shared },
+        {} as never,
+      ),
+    ).rejects.toMatchObject({ errorCode: "dbt_account_locked" });
     expect(mocks.upsertWorkspaceConnection).not.toHaveBeenCalled();
+
+    await expect(
+      action.run(
+        { environmentId: "999", semanticLayerBaseUrl: shared },
+        {} as never,
+      ),
+    ).resolves.toMatchObject({ connectionId: "conn_dbt_1" });
   });
 });

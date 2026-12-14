@@ -9,6 +9,7 @@ import { resolveWorkspaceConnectionsForApp } from "@agent-native/core/workspace-
 import { z } from "zod";
 
 import { resolveOrgRole } from "../server/lib/db-admin-connections.js";
+import { listOrgDbtConnections } from "../server/lib/dbt-analytics-connections.js";
 import {
   DBT_BASE_URL_CONFIG_KEY,
   DBT_CONNECTION_READINESS,
@@ -58,6 +59,10 @@ export default defineAction({
     semanticLayerBaseUrl: z.string().nullable(),
     mcpUrl: z.string().nullable(),
     tokenConfigured: z.boolean(),
+    // The org token outlived every dbt row, e.g. after a failed cleanup.
+    tokenOrphaned: z.boolean(),
+    // A dbt row is granted to Analytics but limited to other users or groups.
+    restricted: z.boolean(),
     canManage: z.boolean(),
     connections: z.array(
       z.object({
@@ -120,6 +125,13 @@ export default defineAction({
     // With several connections the caller must pick one by id, so the
     // top-level fields stay null rather than describing an arbitrary row.
     const selected = listed.length === 1 ? listed[0] : null;
+    // A row this user cannot see still owns the token and blocks Disconnect,
+    // so check the whole org.
+    const { orgRows, analyticsRows } = await listOrgDbtConnections();
+    const visibleIds = new Set(connections.map((connection) => connection.id));
+    const tokenOrphaned =
+      tokenConfigured && listed.length === 0 && orgRows.length === 0;
+    const restricted = analyticsRows.some((row) => !visibleIds.has(row.id));
     const semanticLayerBaseUrl = selected
       ? configString(selected.connection, DBT_BASE_URL_CONFIG_KEY)
       : null;
@@ -134,6 +146,8 @@ export default defineAction({
       semanticLayerBaseUrl,
       mcpUrl: dbtCloudHosts(semanticLayerBaseUrl)?.mcpUrl ?? null,
       tokenConfigured,
+      tokenOrphaned,
+      restricted,
       canManage: role === "owner" || role === "admin",
       connections: listed.map(({ connection, readiness }) => ({
         id: connection.id,

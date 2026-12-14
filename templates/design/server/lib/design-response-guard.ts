@@ -10,6 +10,7 @@ import type {
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { splitAgentChatContextFromMessage } from "@agent-native/core/shared";
 
+import { captureTarget } from "../../shared/design-harness/verification.js";
 import {
   DESIGN_OUTPUT_ACTIONS,
   isAssetsImageTool,
@@ -745,6 +746,70 @@ function hasStructuralBlocker(
   );
 }
 
+// Only check screens offered for inspection by this turn's generation action.
+// A later scoped repair invalidates the earlier render of the same screen.
+function pendingDesignReview(
+  results: AgentLoopFinalResponseGuardContext["toolResults"],
+) {
+  const targets = new Map<string, typeof captureTarget._output>();
+  const checked = new Map<string, Set<number>>();
+  let planned = false;
+  for (const result of results) {
+    const name = normalizeToolName(result.name);
+    if (name === "start-design-task" && !result.isError) planned = true;
+    if (!planned || result.isError) continue;
+    if (name === "generate-design") {
+      const saved = parseResult(result.content);
+      if (!Array.isArray(saved?.verification)) continue;
+      for (const item of saved.verification) {
+        const target = captureTarget.safeParse(item);
+        if (!target.success) continue;
+        targets.set(target.data.fileId, target.data);
+        checked.delete(target.data.fileId);
+      }
+    } else if (name === "edit-design") {
+      const edit = parseResult(result.content);
+      if (edit?.changed === true && typeof edit.fileId === "string")
+        checked.delete(edit.fileId);
+    } else if (name === "take-design-screenshot") {
+      // Agent history appends attachment descriptions after the JSON. Keep
+      // truncation markers in the payload so incomplete captures fail closed.
+      const notes = result.content.search(/\n\n\[image(?: #|: )/);
+      const render = parseResult(
+        notes < 0 ? result.content : result.content.slice(0, notes),
+      );
+      // Do not ask the model to restart an unavailable browser.
+      if (render?.ok === false) return [];
+      if (render?.ok !== true || typeof render.fileId !== "string") continue;
+      const target = targets.get(render.fileId);
+      const shots = render.screenshots;
+      if (!target || !Array.isArray(shots)) continue;
+      const sizes = checked.get(render.fileId) ?? new Set<number>();
+      target.widths.forEach((width, i) => {
+        if (
+          shots.some(
+            (shot) =>
+              isRecord(shot) &&
+              isRecord(shot.viewport) &&
+              shot.viewport.widthPx === width &&
+              (!target.heights || shot.viewport.heightPx === target.heights[i]),
+          )
+        )
+          sizes.add(i);
+      });
+      checked.set(render.fileId, sizes);
+    }
+  }
+  return [...targets.values()].flatMap(({ fileId, widths, heights }) => {
+    const sizes = checked.get(fileId);
+    const missing = (_: number, i: number) => !sizes?.has(i);
+    const remaining = widths.filter(missing);
+    return remaining.length
+      ? [{ fileId, widths: remaining, heights: heights?.filter(missing) }]
+      : [];
+  });
+}
+
 export async function designFinalResponseGuard(
   context: AgentLoopFinalResponseGuardContext,
 ): Promise<AgentLoopFinalResponseGuardResult | null> {
@@ -764,6 +829,17 @@ export async function designFinalResponseGuard(
     ) ||
     hasSuccessfulMutation(context.toolResults)
   ) {
+    const pending = pendingDesignReview(context.toolResults);
+    if (pending.length) {
+      return {
+        retryMessage:
+          "The saved screen still needs a render check. Call take-design-screenshot for these targets, inspect the images and repair confirmed issues in place. Do not regenerate the design. If rendering is unavailable, state the limitation. " +
+          JSON.stringify(pending),
+        fallbackMessage:
+          "The design was saved, but I could not verify every requested viewport.",
+        maxRetries: 1,
+      };
+    }
     return null;
   }
 
@@ -771,7 +847,7 @@ export async function designFinalResponseGuard(
     retryMessage:
       "This is a design-changing request, so a text-only answer is not completion. " +
       "Either call the appropriate mutating Design action in this turn, or say plainly what blocks you. " +
-      "For a new design, create the project if needed and then call `generate-design` " +
+      "For a new design, plan with start-design-task if needed, create the project if needed and then call `generate-design` " +
       "or `present-design-variants`; for an existing design, read it and call `edit-design`. " +
       "If an image or asset is involved, finish with `insert-asset` when placement is needed. " +
       "Do not claim the design is created, updated, or ready until the action result proves " +

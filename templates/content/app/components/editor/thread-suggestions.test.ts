@@ -14,6 +14,7 @@ import {
   reviewUnits,
   suggestionLineExcerpt,
   suggestionsByThread,
+  withReviewUnits,
   withWholeReviewUnits,
 } from "./thread-suggestions";
 
@@ -77,6 +78,27 @@ describe("proposalGroups", () => {
       ["alone"],
       ["first", "second"],
       ["later"],
+    ]);
+  });
+});
+
+describe("withReviewUnits", () => {
+  it("names each piece's unit by the unit's leader", () => {
+    const piece = (id: string, reviewUnit: string | null) =>
+      suggestion(id, reviewUnit ? { reviewUnit } : null, undefined, {
+        proposalId: "p1",
+      });
+
+    expect(
+      withReviewUnits(
+        [{ id: "b" }, { id: "a" }, { id: "c" }, { id: "draft" }],
+        [piece("a", "k:0"), piece("b", "k:0"), piece("c", null)],
+      ),
+    ).toEqual([
+      { id: "b", unit: "a" },
+      { id: "a", unit: "a" },
+      { id: "c", unit: "c" },
+      { id: "draft" },
     ]);
   });
 });

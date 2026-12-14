@@ -125,7 +125,8 @@ export function runResumePendingGeneration({
       pending.skipQuestions === true ||
       shouldExploreVariants ||
       hasReferenceImages;
-    const shouldSkipQuestions = explicitSkip;
+    const shouldSkipQuestions =
+      explicitSkip || design.skipIntakeQuestions !== false;
     let generationDirectives: string[];
     try {
       generationDirectives = pending.templateId
@@ -135,9 +136,14 @@ export function runResumePendingGeneration({
             images.length,
           )
         : shouldExploreVariants
-          ? designVariantGenerationDirectives(id, prompt)
+          ? designVariantGenerationDirectives(id, prompt, pending.designOptions)
           : shouldSkipQuestions
-            ? designGenerationDirectives(id, images.length, prompt)
+            ? designGenerationDirectives(
+                id,
+                images.length,
+                prompt,
+                pending.designOptions,
+              )
             : designIntakeQuestionDirectives(id, images.length, prompt);
     } catch (error) {
       if (!(error instanceof InvalidCanvasDimensionsError)) throw error;

@@ -31,6 +31,7 @@ import {
 import { appBasePath, appPath } from "@agent-native/core/client/api-path";
 import {
   readClientAppState,
+  setClientAppState,
   writeClientAppState,
 } from "@agent-native/core/client/application-state";
 import { getBrowserTabId } from "@agent-native/core/client/browser-tab-id";
@@ -1742,7 +1743,7 @@ function DispatchLayout({
   const persistChatFirstPane = useCallback(
     (pane: DispatchChatFirstPane | null) => {
       setChatFirstPane(pane);
-      void writeClientAppState(CHAT_FIRST_PANE_STATE_KEY, pane).catch(() => {
+      void setClientAppState(CHAT_FIRST_PANE_STATE_KEY, pane).catch(() => {
         setChatFirstNotice(
           "The app pane opened locally, but its focus could not be synced.",
         );

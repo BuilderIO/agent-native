@@ -29,6 +29,8 @@ vi.mock("@agent-native/core/client/i18n", () => ({
       "downloadPage.body": "All your apps in one desktop shell.",
       "downloadPage.downloadInstaller": "Download installer",
       "downloadPage.downloadStarted": "Download started",
+      "downloadPage.installMac":
+        "Open the disk image and drag Agent-Native to Applications.",
       "downloadPage.downloadAgain": "Didn't work? Try downloading again",
       "downloadPage.checkingRelease": "Checking the latest desktop release...",
       "downloadPage.loadError": "Could not load the latest desktop installer.",
@@ -111,6 +113,33 @@ describe("DownloadPage", () => {
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
     vi.clearAllMocks();
+  });
+
+  it("resolves both stable Mac links at click time even with an older cached release", async () => {
+    const releases =
+      "https://github.com/BuilderIO/agent-native-desktop-releases/releases";
+    const base = releases + "/download/" + productionManifest.tag + "/";
+    const assets = [
+      "Agent-Native-1.2.3-arm64.dmg",
+      "Agent-Native-arm64.dmg",
+    ].map((name) => ({
+      ...productionManifest.assets[0],
+      name,
+      url: base + name,
+    }));
+    window.localStorage.setItem(
+      "agent-native-desktop-download-manifest-v2-production",
+      JSON.stringify({ ...productionManifest, assets }),
+    );
+    fetchMock.mockRejectedValueOnce(new Error("offline"));
+    const { container } = render(<DownloadPage />);
+    await waitFor(() =>
+      expect(
+        container.querySelectorAll(
+          'a[href="' + releases + '/latest/download/Agent-Native-arm64.dmg"]',
+        ),
+      ).toHaveLength(2),
+    );
   });
 
   it("switches the title and direct installer links between stable and Nightly", async () => {
@@ -230,6 +259,24 @@ describe("DownloadPage", () => {
         })
         .getAttribute("href"),
     ).toBe(productionManifest.assets[0].url);
+  });
+
+  it("shows install and retry steps by the grid download and clears them when switching channels", async () => {
+    render(<DownloadPage />);
+    const gridLink = await screen.findByRole("link", {
+      name: /^Apple Silicon/,
+    });
+    fireEvent.click(gridLink);
+    const retry = screen.getByRole("link", {
+      name: "Didn't work? Try downloading again",
+    });
+    expect(retry.getAttribute("href")).toBe(productionManifest.assets[0]?.url);
+    expect(gridLink.nextElementSibling?.contains(retry)).toBe(true);
+    expect(screen.getByText(/Open the disk image/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("radio", { name: "Nightly" }));
+    expect(screen.queryByText(/Open the disk image/)).toBeNull();
+    expect(screen.queryByText(/Try downloading again/)).toBeNull();
+    await screen.findByRole("link", { name: "Download for Apple Silicon" });
   });
 
   it("keeps the download button fixed while the channel manifest loads", async () => {

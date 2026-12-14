@@ -2612,6 +2612,9 @@ export default {
     decideDescription: "판단해서 계속 진행하세요.",
   },
   promptDialog: {
+    experiment: "발상 확장",
+    experimentHint:
+      "요청 사항을 지키면서 더 과감한 레이아웃과 상호작용을 탐색합니다.",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets 이미지 선택기",
     loadingAssetsPicker: "Assets 선택기 로드 중",

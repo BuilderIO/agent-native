@@ -1363,6 +1363,7 @@ export function ChartPointLimitNote({ limit }: { limit: ChartPointLimit }) {
 }
 
 export interface ChartDatum {
+  /** '' for a metric tile, which is one number rather than a point. */
   x: string;
   /** Set when the row's x is null, which `x` alone can't tell from ''. */
   xIsNull?: true;
@@ -1749,10 +1750,14 @@ type TableRendererRowClick = (
 export function MetricRenderer({
   rows,
   panel,
+  onDatumClick,
 }: {
   rows: Record<string, unknown>[];
   panel: SqlPanel;
+  /** Makes the tile a button; its datum's `x` is '' because a tile has no point. */
+  onDatumClick?: DatumClickHandler | undefined;
 }) {
+  const t = useT();
   const row = rows[0];
   const valueCol = detectMetricValueColumn(row, panel.config?.yKey);
 
@@ -1771,13 +1776,31 @@ export function MetricRenderer({
     formatValue: (change) => formatMetricValue(change, format),
   });
 
-  return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-1.5 py-2 text-center">
+  const content = (
+    <>
       <div className="text-3xl font-bold">{value}</div>
       {comparison ? (
         <MetricComparisonLine comparison={comparison} format={format} />
       ) : null}
-    </div>
+    </>
+  );
+  if (!onDatumClick) {
+    return (
+      <div className="flex flex-1 flex-col items-center justify-center gap-1.5 py-2 text-center">
+        {content}
+      </div>
+    );
+  }
+  const showRows = t("sqlDashboard.metricShowRows");
+  return (
+    <button
+      type="button"
+      title={showRows}
+      onClick={() => onDatumClick({ x: "", value: raw })}
+      className="-mx-2 flex flex-1 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-md px-2 py-2 text-center transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      {content}
+    </button>
   );
 }
 

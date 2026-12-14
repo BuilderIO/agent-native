@@ -328,6 +328,7 @@ import {
   BuilderSourceReviewDialog,
   type BuilderReviewPublicationTransitions,
 } from "../database-sources/BuilderSourceReviewDialog";
+import { isViewOnlyGitHubPage } from "../document-collaboration";
 import { leaveEscapeToPagePanel } from "../document-page-panel-state";
 import {
   PageEditorSurface,
@@ -18552,7 +18553,7 @@ function RowNameCell({
   const rowTitleInputRef = useRef<HTMLInputElement>(null);
   // A row that follows a GitHub file takes its title from the file.
   const canEditTitle =
-    item.document.source?.mode !== "github" &&
+    !isViewOnlyGitHubPage(item.document.source) &&
     (canEdit || Boolean(onUpdateWidgetRowTitle));
 
   useEffect(() => {
