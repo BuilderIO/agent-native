@@ -917,6 +917,13 @@ export async function handleUpdateResource(event: any) {
       setResponseStatus(event, 404);
       return { error: "Trashed skill not found" };
     }
+    if (isInheritedAppDefault(existing, orgId)) {
+      setResponseStatus(event, 403);
+      return {
+        error:
+          "This is an inherited app default, so an organization can't restore it.",
+      };
+    }
     const restored = await resourceMoveSkillIfCurrent(existing, restorePath, {
       orgId,
     });
@@ -1292,9 +1299,10 @@ export async function handleDeleteResource(event: any) {
 
   const query = getQuery(event);
   const trashSkill = query.trashSkill === "true";
-  // Settings removes a skill as a whole; the file tree deletes one file.
+  // Settings removes a skill as a whole; the file tree deletes one file. A
+  // move to Trash never deletes a folder, since Restore couldn't bring it back.
   const deleteCurrent = (resource: Resource) =>
-    query.skillFolder === "true" || trashSkill
+    query.skillFolder === "true" && !trashSkill
       ? resourceDeleteSkillIfCurrent(resource, { orgId })
       : resourceDeleteIfCurrent(resource);
   if (trashSkill && restorePathForTrashedSkill(existing)) return { ok: true };
@@ -1311,14 +1319,9 @@ export async function handleDeleteResource(event: any) {
           { orgId },
         ),
       )
-    : existing.owner === SHARED_OWNER &&
-        sharedResourceOwner(orgId) !== SHARED_OWNER &&
-        isLegacyOrganizationWorkspaceFile(existing, orgId) &&
-        typeof existing.metadata === "string"
-      ? await deleteCurrent(existing)
-      : isLocalWorkspaceResource
-        ? await resourceDelete(id)
-        : await deleteCurrent(existing);
+    : isLocalWorkspaceResource
+      ? await resourceDelete(id)
+      : await deleteCurrent(existing);
   if (deleted && existingOrganizationId === orgId) {
     const legacy = await resourceGetByPath(SHARED_OWNER, existing.path, {
       orgId,

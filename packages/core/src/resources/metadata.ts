@@ -267,7 +267,7 @@ export function isSkillPath(path: string): boolean {
  * has none.
  */
 export function skillFolderFromPath(path: string): string | null {
-  return /^(?:agents\/[^/]+\/)?skills\/.+\/SKILL\.md$/.test(path)
+  return /^(?:agents\/[^/]+\/)?skills\/.+\/SKILL\.md$/s.test(path)
     ? path.slice(0, -"SKILL.md".length)
     : null;
 }

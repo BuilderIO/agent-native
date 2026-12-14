@@ -99,6 +99,12 @@ afterAll(async () => {
 
 const OWNER = session.email;
 
+const legacyOf = (scopeId: string) => ({
+  source: "workspace-files",
+  scope: "org",
+  scopeId,
+});
+
 beforeEach(async () => {
   session.orgId = null;
   status = 200;
@@ -226,14 +232,13 @@ describe("removing a skill", () => {
   it("leaves another organization's shared files from before organizations", async () => {
     const { SHARED_OWNER, resourceDeleteSkillIfCurrent } =
       await import("./store.js");
-    const org = (scopeId: string) => ({
-      source: "workspace-files",
-      scope: "org",
-      scopeId,
-    });
-    const skill = await put(SHARED_OWNER, "skills/art/SKILL.md", org("org-1"));
-    await put(SHARED_OWNER, "skills/art/ours.md", org("org-1"));
-    await put(SHARED_OWNER, "skills/art/theirs.md", org("org-2"));
+    const skill = await put(
+      SHARED_OWNER,
+      "skills/art/SKILL.md",
+      legacyOf("org-1"),
+    );
+    await put(SHARED_OWNER, "skills/art/ours.md", legacyOf("org-1"));
+    await put(SHARED_OWNER, "skills/art/theirs.md", legacyOf("org-2"));
     await put(SHARED_OWNER, "skills/art/everyone.md");
 
     await expect(
@@ -244,6 +249,51 @@ describe("removing a skill", () => {
       "skills/art/everyone.md",
       "skills/art/theirs.md",
     ]);
+  });
+});
+
+describe("removing an organization's skill", () => {
+  async function seedWithLegacyCopy() {
+    const { SHARED_OWNER, organizationResourceOwner } =
+      await import("./store.js");
+    session.orgId = "org-1";
+    const orgOwner = organizationResourceOwner("org-1");
+    const skill = await seedArtSkill(orgOwner);
+    await put(SHARED_OWNER, "skills/art/SKILL.md", legacyOf("org-1"));
+    await put(SHARED_OWNER, "skills/art/old.md", legacyOf("org-1"));
+    return { skill, orgOwner, SHARED_OWNER };
+  }
+
+  it("deletes the older shared copy with its files", async () => {
+    const { skill, orgOwner, SHARED_OWNER } = await seedWithLegacyCopy();
+
+    await remove(skill.id, { skillFolder: "true" });
+
+    expect(await paths(orgOwner)).toEqual([]);
+    expect(await paths(SHARED_OWNER)).toEqual([]);
+  });
+
+  it("keeps the older copy's other files when the skill goes to Trash", async () => {
+    const { skill, orgOwner, SHARED_OWNER } = await seedWithLegacyCopy();
+
+    await remove(skill.id, { trashSkill: "true" });
+
+    expect(await paths(orgOwner)).toHaveLength(3);
+    expect(await paths(SHARED_OWNER)).toEqual(["skills/art/old.md"]);
+  });
+
+  it("refuses to restore an app default for an organization", async () => {
+    const { SHARED_OWNER } = await import("./store.js");
+    const skill = await seedArtSkill(SHARED_OWNER);
+    await remove(skill.id, { trashSkill: "true" });
+    const trashed = await paths(SHARED_OWNER);
+    expect(trashed).toHaveLength(3);
+
+    session.orgId = "org-1";
+    await restore(skill.id);
+
+    expect(status).toBe(403);
+    expect(await paths(SHARED_OWNER)).toEqual(trashed);
   });
 });
 
@@ -287,6 +337,56 @@ describe("moving a skill to Trash", () => {
 
     expect(status).toBe(409);
     expect(await paths()).toEqual(["skills/art/LICENSE.txt", ...trashed]);
+  });
+
+  it("puts everything back when a file takes a path partway through", async () => {
+    const skill = await seedArtSkill();
+    const before = await paths();
+    const { transaction } = sharedClient;
+    if (!transaction) throw new Error("The test database has no transactions");
+    const taken = `trash/skills/${skill.id}/skills/art/LICENSE.txt`;
+    sharedClient.transaction = (run) =>
+      transaction((tx) =>
+        run({
+          ...tx,
+          execute: async (input) => {
+            const text = typeof input === "string" ? input : input.sql;
+            if (text.includes("substr(path")) {
+              await tx.execute({
+                sql: `UPDATE resources SET path = ? WHERE owner = ? AND path = ?`,
+                args: [taken, OWNER, "notes.md"],
+              });
+            }
+            return tx.execute(input);
+          },
+        }),
+      );
+    await put(OWNER, "notes.md");
+    try {
+      await remove(skill.id, { trashSkill: "true" });
+    } finally {
+      sharedClient.transaction = transaction;
+    }
+
+    expect(status).toBe(409);
+    expect(await paths()).toEqual(["notes.md", ...before]);
+  });
+
+  it("restores only what it moved when another skill sits in its Trash folder", async () => {
+    const skill = await seedArtSkill();
+    const before = await paths();
+    await remove(skill.id, { trashSkill: "true" });
+    const trash = `trash/skills/${skill.id}/skills/art/ink`;
+    await put(OWNER, `${trash}/SKILL.md`);
+    await put(OWNER, `${trash}/brushes.md`);
+
+    await restore(skill.id);
+
+    expect(await paths()).toEqual([
+      ...before,
+      `${trash}/SKILL.md`,
+      `${trash}/brushes.md`,
+    ]);
   });
 
   it("frees the folder name for adding the skill again", async () => {
