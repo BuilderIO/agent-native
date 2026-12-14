@@ -1,11 +1,11 @@
-# Spec: unhobbling the Agent Native harness
+# Spec: unhobbling the Agent-Native harness
 
 Source: [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/).
 Its point: structure that patched older models now holds newer ones back. Give
 the model the goal, the reason and the finish line, real limits it can plan
 around, and general tools; drop rituals, scripts and boosters.
 
-Scope: the runtime agent inside Agent Native apps (`packages/core/src/agent`,
+Scope: the runtime agent inside Agent-Native apps (`packages/core/src/agent`,
 `server/prompts`, `server/agent-chat`, template `AGENTS.md`), plus repo dev
 skills that repeat the same patterns. ai-services harnesses are out of scope.
 Paths are under `packages/core/src/` unless they start with `templates/` or
