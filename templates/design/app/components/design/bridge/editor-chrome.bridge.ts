@@ -29623,6 +29623,12 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       : findTextEditTarget(elementFromEditorPoint(e.clientX, e.clientY)) ||
         findTextEditTarget(eventTarget) ||
         rawTargetFallback;
+    if (!target && !programmaticFlag && eventTarget) {
+      var dataTextHost = eventTarget.closest(
+        "[" + TEXT_FROM_DATA_ATTRIBUTE + "]",
+      );
+      if (dataTextHost && hasTextContent(dataTextHost)) target = dataTextHost;
+    }
     if (!target || target.nodeType !== 1) {
       if (!programmaticFlag) {
         var descendHit = elementFromEditorPoint(e.clientX, e.clientY);

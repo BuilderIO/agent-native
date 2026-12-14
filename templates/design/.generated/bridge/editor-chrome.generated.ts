@@ -25665,6 +25665,12 @@ export const editorChromeBridgeScript: string = `"use strict";
       var programmaticFlag = !!e && e.agentNativeProgrammaticTextEdit === true;
       var rawTargetFallback = programmaticFlag && !isRejectedRawTextEditTarget(eventTarget) ? eventTarget : null;
       var target = programmaticFlag ? rawTargetFallback || findTextEditTarget(eventTarget) : findTextEditTarget(elementFromEditorPoint(e.clientX, e.clientY)) || findTextEditTarget(eventTarget) || rawTargetFallback;
+      if (!target && !programmaticFlag && eventTarget) {
+        var dataTextHost = eventTarget.closest(
+          "[" + TEXT_FROM_DATA_ATTRIBUTE + "]"
+        );
+        if (dataTextHost && hasTextContent(dataTextHost)) target = dataTextHost;
+      }
       if (!target || target.nodeType !== 1) {
         if (!programmaticFlag) {
           var descendHit = elementFromEditorPoint(e.clientX, e.clientY);
