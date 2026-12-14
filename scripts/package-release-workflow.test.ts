@@ -2929,6 +2929,7 @@ esac
         },
       );
 
+      // oracle-change: Any publish failure now holds every stable tag, including unrelated packages.
       assert.deepEqual(moves, []);
       assert.deepEqual(result, { moved: [], failures: [] });
     });
