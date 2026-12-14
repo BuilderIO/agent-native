@@ -1428,6 +1428,7 @@ export default {
       originWidth: "{{width}} px breit",
       askAgent: "Agent fragen",
       openInInteract: "In Interact öffnen",
+      buildFrame: "Dieses Frame bauen",
       refreshFrame: "Aus der App aktualisieren",
       refreshFrameWarning:
         "Ersetzt diesen Frame durch die aktuelle Seite der App. Änderungen an der Canvas-Kopie gehen möglicherweise verloren.",

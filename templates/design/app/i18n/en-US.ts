@@ -1334,6 +1334,7 @@ export default {
       originWidth: "{{width}} px wide",
       askAgent: "Ask the agent",
       openInInteract: "Open in Interact",
+      buildFrame: "Build this frame",
       refreshFrame: "Refresh from app",
       refreshFrameWarning:
         "Replaces this frame with the app's current page. Edits made on the canvas copy may be lost.",

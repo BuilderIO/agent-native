@@ -1410,6 +1410,7 @@ export default {
       originWidth: "幅 {{width}} px",
       askAgent: "エージェントに質問",
       openInInteract: "Interact で開く",
+      buildFrame: "このフレームをビルド",
       refreshFrame: "アプリから更新",
       refreshFrameWarning:
         "このフレームをアプリの現在のページに置き換えます。キャンバス上のコピーに加えた編集は失われる場合があります。",

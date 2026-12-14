@@ -15906,6 +15906,19 @@ const Screen = memo(function Screen({
                     {t("designEditor.build.retry")}
                   </Button>
                 </span>
+              ) : typeof appFramePending === "number" &&
+                appFramePending > 0 &&
+                designId &&
+                onOpenAppFrame ? (
+                <FrameChangeMenu
+                  unknown={false}
+                  pending={{
+                    count: appFramePending,
+                    designId,
+                    frameId: screen.id,
+                  }}
+                  onView={() => onOpenAppFrame(screen.id)}
+                />
               ) : typeof appFramePending === "number" && appFramePending > 0 ? (
                 <span
                   data-frame-pending-badge

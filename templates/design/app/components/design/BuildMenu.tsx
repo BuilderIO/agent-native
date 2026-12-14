@@ -13,6 +13,8 @@ import {
   AlertDialogTitle,
 } from "@agent-native/toolkit/ui/base-ui/alert-dialog";
 import { Button, IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import { Checkbox } from "@agent-native/toolkit/ui/base-ui/checkbox";
+import { Field, FieldLabel } from "@agent-native/toolkit/ui/base-ui/field";
 import {
   Popover,
   PopoverPopup,
@@ -34,25 +36,15 @@ export interface BuildMenuProps {
   triggerClassName?: string;
 }
 
-function elementTag(html: string): string {
-  return /^<([a-z][a-z0-9-]*)/i.exec(html)?.[1] ?? "";
-}
-
-export function BuildMenu({
-  designId,
-  pending,
-  agentBusy,
-  triggerClassName,
-}: BuildMenuProps) {
+export function useRunFrameBuild(designId: string) {
   const t = useT();
   const reportLimit = useReportAnStudioLimit();
   const build = useActionMutation("build-frame-changes", {
     mutationKey: BUILD_FRAME_CHANGES_KEY,
   });
-  const retry = useActionMutation("retry-frame-change");
-  const runBuild = () =>
+  const run = (frameIds?: string[]) =>
     build.mutate(
-      { designId },
+      { designId, frameIds },
       {
         onSuccess: () =>
           toast.add({
@@ -65,6 +57,46 @@ export function BuildMenu({
         },
       },
     );
+  return { run, isPending: build.isPending };
+}
+
+function elementTag(html: string): string {
+  return /^<([a-z][a-z0-9-]*)/i.exec(html)?.[1] ?? "";
+}
+
+export function BuildMenu({
+  designId,
+  pending,
+  agentBusy,
+  triggerClassName,
+}: BuildMenuProps) {
+  const t = useT();
+  const { run, isPending: buildPending } = useRunFrameBuild(designId);
+  const retry = useActionMutation("retry-frame-change");
+  const [uncheckedFrames, setUncheckedFrames] = useState<ReadonlySet<string>>(
+    () => new Set(),
+  );
+  const frameGroups = [
+    ...pending.changes.reduce(
+      (groups, change) =>
+        groups.set(change.frameId, [
+          ...(groups.get(change.frameId) ?? []),
+          change,
+        ]),
+      new Map<string, PendingChange[]>(),
+    ),
+  ].map(([frameId, changes]) => ({ frameId, changes }));
+  const checkedFrames = frameGroups
+    .map((group) => group.frameId)
+    .filter((frameId) => !uncheckedFrames.has(frameId));
+  const setFrameChecked = (frameId: string, checked: boolean) =>
+    setUncheckedFrames((current) => {
+      const next = new Set(current);
+      if (checked) next.delete(frameId);
+      else next.add(frameId);
+      return next;
+    });
+  const runBuild = () => run(checkedFrames);
   const [checkAppOpen, setCheckAppOpen] = useState(false);
   const retryMissed = () => retry.mutate({ designId }, { onSuccess: runBuild });
   const confirmCheckedRetry = () => {
@@ -137,44 +169,66 @@ export function BuildMenu({
             </p>
           ) : null}
           <ul>
-            {pending.changes.map((change) => (
-              <li
-                key={`${change.frameId}:${change.nodeId}:${change.property}`}
-                className="flex items-center gap-2 rounded-sm px-2 py-1.5 text-xs hover:bg-accent"
-              >
-                <span className="w-16 shrink-0 truncate text-muted-foreground">
-                  {label(change)}
-                </span>
-                <span className="min-w-0 flex-1 truncate">
-                  {change.property === "add" || change.property === "remove" ? (
-                    elementTag(
-                      change.property === "add" ? change.after : change.before,
-                    )
-                  ) : (
-                    <>
-                      <span className="text-muted-foreground line-through">
-                        {change.before}
+            {frameGroups.map(({ frameId, changes }) => (
+              <li key={frameId}>
+                <Field>
+                  <FieldLabel className="flex items-center gap-2 px-2 py-1.5 text-xs font-medium">
+                    <Checkbox
+                      checked={!uncheckedFrames.has(frameId)}
+                      onCheckedChange={(checked) =>
+                        setFrameChecked(frameId, checked)
+                      }
+                    />
+                    <span className="min-w-0 truncate">
+                      {pending.titleByFrame[frameId] ?? frameId}
+                    </span>
+                  </FieldLabel>
+                </Field>
+                <ul>
+                  {changes.map((change) => (
+                    <li
+                      key={`${change.frameId}:${change.nodeId}:${change.property}`}
+                      className="flex items-center gap-2 rounded-sm px-2 py-1.5 text-xs hover:bg-accent"
+                    >
+                      <span className="w-16 shrink-0 truncate text-muted-foreground">
+                        {label(change)}
                       </span>
-                      {" → "}
-                      {change.after}
-                    </>
-                  )}
-                </span>
-                {change.scope === "all-copies" ? null : (
-                  <span className="shrink-0 rounded-sm bg-muted px-1 text-muted-foreground">
-                    {t("designEditor.build.justThisOne")}
-                  </span>
-                )}
-                <IconButton
-                  variant="ghost"
-                  color="gray"
-                  size="sm"
-                  className="shrink-0"
-                  aria-label={t("designEditor.build.dismiss")}
-                  onClick={() => dismiss(change)}
-                >
-                  <Cross2Icon aria-hidden="true" />
-                </IconButton>
+                      <span className="min-w-0 flex-1 truncate">
+                        {change.property === "add" ||
+                        change.property === "remove" ? (
+                          elementTag(
+                            change.property === "add"
+                              ? change.after
+                              : change.before,
+                          )
+                        ) : (
+                          <>
+                            <span className="text-muted-foreground line-through">
+                              {change.before}
+                            </span>
+                            {" → "}
+                            {change.after}
+                          </>
+                        )}
+                      </span>
+                      {change.scope === "all-copies" ? null : (
+                        <span className="shrink-0 rounded-sm bg-muted px-1 text-muted-foreground">
+                          {t("designEditor.build.justThisOne")}
+                        </span>
+                      )}
+                      <IconButton
+                        variant="ghost"
+                        color="gray"
+                        size="sm"
+                        className="shrink-0"
+                        aria-label={t("designEditor.build.dismiss")}
+                        onClick={() => dismiss(change)}
+                      >
+                        <Cross2Icon aria-hidden="true" />
+                      </IconButton>
+                    </li>
+                  ))}
+                </ul>
               </li>
             ))}
           </ul>
@@ -245,8 +299,8 @@ export function BuildMenu({
           <div className="flex justify-end border-t border-border p-1 pt-2">
             <Button
               size="sm"
-              loading={build.isPending}
-              disabled={pending.changes.length === 0}
+              loading={buildPending}
+              disabled={checkedFrames.length === 0}
               onClick={runBuild}
             >
               {t("designEditor.build.run")}

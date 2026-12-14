@@ -1418,6 +1418,7 @@ export default {
       originWidth: "{{width}} px de largura",
       askAgent: "Perguntar ao agente",
       openInInteract: "Abrir no Interact",
+      buildFrame: "Compilar este quadro",
       refreshFrame: "Atualizar a partir do app",
       refreshFrameWarning:
         "Substitui este quadro pela página atual do app. As edições feitas na cópia do canvas podem ser perdidas.",

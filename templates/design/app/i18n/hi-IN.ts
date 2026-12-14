@@ -1393,6 +1393,7 @@ export default {
       originWidth: "{{width}} px चौड़ा",
       askAgent: "एजेंट से पूछें",
       openInInteract: "Interact में खोलें",
+      buildFrame: "इस फ़्रेम को बनाएं",
       refreshFrame: "ऐप से रीफ़्रेश करें",
       refreshFrameWarning:
         "यह फ़्रेम ऐप के मौजूदा पेज से बदल जाएगा। कैनवास कॉपी में किए गए संपादन खो सकते हैं।",

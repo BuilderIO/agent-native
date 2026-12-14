@@ -1425,6 +1425,7 @@ export default {
       originWidth: "{{width}} px de ancho",
       askAgent: "Preguntar al agente",
       openInInteract: "Abrir en Interact",
+      buildFrame: "Compilar este marco",
       refreshFrame: "Actualizar desde la app",
       refreshFrameWarning:
         "Sustituye este marco por la página actual de la app. Es posible que se pierdan las ediciones hechas en la copia del lienzo.",

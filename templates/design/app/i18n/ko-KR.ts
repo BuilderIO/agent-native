@@ -1393,6 +1393,7 @@ export default {
       originWidth: "너비 {{width}}px",
       askAgent: "에이전트에게 묻기",
       openInInteract: "Interact에서 열기",
+      buildFrame: "이 프레임 빌드",
       refreshFrame: "앱에서 새로고침",
       refreshFrameWarning:
         "이 프레임을 앱의 현재 페이지로 바꿉니다. 캔버스 사본에서 한 편집 내용은 사라질 수 있습니다.",

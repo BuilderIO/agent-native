@@ -1370,6 +1370,7 @@ export default {
       originWidth: "宽 {{width}} px",
       askAgent: "询问智能体",
       openInInteract: "在 Interact 中打开",
+      buildFrame: "构建此画框",
       refreshFrame: "从应用刷新",
       refreshFrameWarning:
         "用应用的当前页面替换此画框。在画布副本上所做的编辑可能会丢失。",

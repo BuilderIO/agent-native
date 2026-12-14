@@ -1570,6 +1570,7 @@ export default {
       originWidth: "寬 {{width}} px",
       askAgent: "詢問代理程式",
       openInInteract: "在 Interact 中開啟",
+      buildFrame: "建置此畫框",
       refreshFrame: "從應用程式重新整理",
       refreshFrameWarning:
         "以應用程式目前的頁面取代此畫框。在畫布副本上所做的編輯可能會遺失。",

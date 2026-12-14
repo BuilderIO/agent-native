@@ -1413,6 +1413,7 @@ export default {
       originWidth: "بعرض {{width}} بكسل",
       askAgent: "اسأل الوكيل",
       openInInteract: "فتح في Interact",
+      buildFrame: "بناء هذا الإطار",
       refreshFrame: "التحديث من التطبيق",
       refreshFrameWarning:
         "يستبدل هذا الإطار بالصفحة الحالية في التطبيق. قد تُفقد التعديلات التي أُجريت على نسخة اللوحة.",
