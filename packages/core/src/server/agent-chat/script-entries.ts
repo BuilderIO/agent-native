@@ -402,8 +402,11 @@ function requiresSharedResourceApproval(
   );
 }
 
-const SHARED_AUDIENCE =
-  "Audience: the active organization. Every member of the active organization can see this.";
+function sharedAudienceLabel(orgId = getRequestOrgId()): string {
+  return orgId
+    ? "Audience: the active organization. Every member of the active organization can see this."
+    : "Audience: deployment-wide shared resources. Agent contexts across this deployment can read this shared fallback.";
+}
 
 function sharedResourceWriteApprovalLabel(
   args: Record<string, unknown>,
@@ -415,9 +418,13 @@ function sharedResourceWriteApprovalLabel(
     args.scope === "shared" ||
     (args.scope == null && shouldDefaultResourceWriteToShared(path));
   if (!shared) return "";
+  const organizationScoped = Boolean(getRequestOrgId());
+  const target = organizationScoped
+    ? `the shared organization file ${path}`
+    : `the deployment-wide shared file ${path}`;
   return [
-    `Write this to the shared organization file ${path}?`,
-    SHARED_AUDIENCE,
+    `Write this to ${target}?`,
+    sharedAudienceLabel(),
     "",
     "Exact content that will be stored:",
     content === "" ? "(empty: this clears the file)" : content,
@@ -435,6 +442,9 @@ function sharedMemoryApprovalLabel(
 ): string {
   const { name, type, description, content } = args;
   if (args.scope !== "current-org") return "";
+  if (!getRequestOrgId()) {
+    return "This memory requires an active organization and cannot be saved in the current context.";
+  }
   if (
     typeof name !== "string" ||
     typeof type !== "string" ||
@@ -451,10 +461,10 @@ function sharedMemoryApprovalLabel(
   };
   return [
     `Save this memory for the active organization as memory/${name}.md?`,
-    SHARED_AUDIENCE,
+    sharedAudienceLabel(),
     "",
-    "Exact file that will be stored (the updated date is today's):",
-    memory.memoryFileContent(entry, new Date().toISOString().slice(0, 10)),
+    "File preview (the updated date is set when saved):",
+    memory.memoryFileContent(entry, "[set when saved]"),
     "",
     "It is also listed in the organization memory index (memory/MEMORY.md) as:",
     memory.memoryIndexLine(entry),

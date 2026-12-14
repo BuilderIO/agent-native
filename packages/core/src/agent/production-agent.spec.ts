@@ -27837,16 +27837,18 @@ describe("runAgentLoop", () => {
       const { engine } = approvalEngine(input, name);
       const events: any[] = [];
 
-      await runAgentLoop({
-        engine,
-        model: "test-model",
-        systemPrompt: "system",
-        tools: [],
-        messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
-        actions: { [name]: { ...entry, run: vi.fn(async () => "saved") } },
-        send: (event) => events.push(event),
-        signal: new AbortController().signal,
-      });
+      await runWithRequestContext({ orgId: "test-org" }, () =>
+        runAgentLoop({
+          engine,
+          model: "test-model",
+          systemPrompt: "system",
+          tools: [],
+          messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+          actions: { [name]: { ...entry, run: vi.fn(async () => "saved") } },
+          send: (event) => events.push(event),
+          signal: new AbortController().signal,
+        }),
+      );
 
       const approval = events.find(
         (event) => event.type === "approval_required",
@@ -27855,6 +27857,21 @@ describe("runAgentLoop", () => {
       expect(approval?.label).toContain("Every member");
       for (const part of stored) expect(approval?.label).toContain(part);
     }
+  });
+
+  it("describes orgless shared resource writes as deployment-wide", async () => {
+    const entry = (await createResourceScriptEntries()).resources;
+    const label = await runWithRequestContext({}, () =>
+      entry.approvalLabel?.({
+        action: "write",
+        path: "LEARNINGS.md",
+        content: "Shared learning proposal",
+      }),
+    );
+
+    expect(label).toContain("deployment-wide shared resources");
+    expect(label).toContain("shared fallback");
+    expect(label).not.toContain("active organization");
   });
 
   it("does not ask or label personal resource and memory writes as shared", async () => {
