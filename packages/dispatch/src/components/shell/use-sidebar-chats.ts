@@ -153,10 +153,12 @@ export function useSidebarChats({
         navTarget(options?.isNew ? "/chat" : chatThreadPath(threadId)),
       );
       onNavigate?.();
+      // The route selects persisted threads. Only /chat lacks an ID for the draft.
+      if (!options?.isNew) return;
       window.requestAnimationFrame(() => {
         window.dispatchEvent(
           new CustomEvent("agent-chat:open-thread", {
-            detail: { threadId, newThread: options?.isNew === true },
+            detail: { threadId, newThread: true },
           }),
         );
       });
