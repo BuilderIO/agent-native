@@ -138,9 +138,11 @@ export default defineAction({
         { errorCode: "export_result_incomplete", statusCode: 422 },
       );
     }
-    const columnCount = Array.isArray(queryResult.schema)
-      ? queryResult.schema.length
-      : Object.keys(queryResult.rows[0] ?? {}).length;
+    // Same fallback as the sheet writer: an empty schema means row keys.
+    const columnCount =
+      Array.isArray(queryResult.schema) && queryResult.schema.length > 0
+        ? queryResult.schema.length
+        : Object.keys(queryResult.rows[0] ?? {}).length;
     if (queryResult.rows.length > MAX_EXPORT_ROWS) {
       throw new Error(
         `This panel returned more than ${MAX_EXPORT_ROWS.toLocaleString()} rows. Narrow the dashboard filters before exporting.`,

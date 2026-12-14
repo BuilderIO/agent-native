@@ -215,6 +215,25 @@ describe("export-dashboard-panel-to-google-sheet", () => {
     },
   );
 
+  it("counts row keys toward the cell cap when the schema is empty", async () => {
+    const wideRow = Object.fromEntries(
+      Array.from({ length: 30 }, (_, column) => [`c${column}`, column]),
+    );
+    mocks.resolveAnalyticsPanelSource.mockResolvedValue({
+      // 50,000 rows x 30 keys is past the 1,000,000-cell cap.
+      rows: Array.from({ length: 50_000 }, () => wideRow),
+      schema: [],
+    });
+
+    await expect(
+      exportDashboardPanelToGoogleSheet.run({
+        dashboardId: "dashboard-1",
+        panelId: "table-1",
+      }),
+    ).rejects.toThrow("too wide to export");
+    expect(mocks.exportDashboardPanelToGoogleSheet).not.toHaveBeenCalled();
+  });
+
   it("refuses results past the row cap before creating a sheet", async () => {
     mocks.resolveAnalyticsPanelSource.mockResolvedValue({
       rows: Array.from({ length: 100_001 }, (_, index) => ({ id: index })),
