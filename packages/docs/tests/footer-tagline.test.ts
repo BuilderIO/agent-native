@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import arSA from "../app/i18n/ar-SA";
 import deDE from "../app/i18n/de-DE";
 import enUS from "../app/i18n/en-US";
