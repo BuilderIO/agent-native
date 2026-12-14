@@ -50,12 +50,8 @@ export function chatMedia({
   const expires = expiresAt ? Date.parse(expiresAt) : Number.NaN;
 
   function elsewhere(value: string): string | null {
-    let url: URL;
-    try {
-      url = new URL(value);
-    } catch {
-      return null;
-    }
+    if (!URL.canParse(value)) return null;
+    const url = new URL(value);
     if (url.protocol !== "https:" && url.protocol !== "http:") return null;
     return ownOrigins.has(url.origin) ? null : url.href;
   }
@@ -64,13 +60,9 @@ export function chatMedia({
     if (!(expires > now())) return null;
     const link = linkFor.get(src);
     if (!link) return null;
+    if (!URL.canParse(link)) return null;
     const own = onApp(privateMediaPath(id));
-    let given: URL;
-    try {
-      given = new URL(link);
-    } catch {
-      return null;
-    }
+    const given = new URL(link);
     if (given.origin !== own.origin || given.pathname !== own.pathname)
       return null;
     const token = given.searchParams.get(AGENT_ACCESS_PARAM);

@@ -189,19 +189,6 @@ async function everyRow(): Promise<Record<string, unknown>> {
   return seen;
 }
 
-// Creating a page lets search and other change-feed work finish after it
-// answers, so the rows are read once they stop changing.
-async function settledRows(): Promise<Record<string, unknown>> {
-  let last = JSON.stringify(await everyRow());
-  for (let round = 0; round < 50; round += 1) {
-    await new Promise((resolve) => setTimeout(resolve, 100));
-    const next = JSON.stringify(await everyRow());
-    if (next === last) return JSON.parse(next) as Record<string, unknown>;
-    last = next;
-  }
-  throw new Error("The database kept changing for five seconds.");
-}
-
 beforeAll(async () => {
   process.env.DATABASE_URL = `pglite:${databasePath}`;
   registerLabs(CONTENT_LABS);
@@ -327,7 +314,9 @@ describe("create-document's view", () => {
     // copies core cannot see the read's own record, so it takes the call
     // for a possible write and leaves a change marker.
     const reader = await connect(true, actions, createBuiltMCPServer);
-    const before = await settledRows();
+    // No content rule or webhook is set up, so creating the pages left no
+    // work running that could write after it answered.
+    const before = await everyRow();
     tracked.mockClear();
     refreshed.mockClear();
 

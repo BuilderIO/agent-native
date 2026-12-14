@@ -20,7 +20,7 @@ function rules(
   options: {
     appOrigin?: string;
     links?: { src: string; url: string }[];
-    expiresAt?: string;
+    expiresAt?: string | undefined;
   } = {},
 ) {
   api.base = options.appOrigin ?? "";
@@ -102,7 +102,7 @@ describe("a chat view's media rules", () => {
     expect(media.src("http://pictures.example.test/b.png")).toBe(
       "http://pictures.example.test/b.png",
     );
-    for (const refused of [
+    const loaded = [
       "/floor-plan.png",
       "floor-plan.png",
       `${CONTENT}${IMAGE}`,
@@ -111,9 +111,8 @@ describe("a chat view's media rules", () => {
       "data:image/png;base64,AAAA",
       "javascript:alert(1)",
       "blob:https://pictures.example.test/1",
-    ]) {
-      expect(media.src(refused), refused).toBeNull();
-    }
+    ].filter((refused) => media.src(refused) !== null);
+    expect(loaded).toEqual([]);
   });
 
   it("treats the chat's own origin as Content's when the view is served by Content", () => {

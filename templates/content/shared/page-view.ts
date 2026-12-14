@@ -1,6 +1,7 @@
 import { z } from "zod";
 
-const pageViewSchema = z.object({
+/** What a page shown in a chat draws, as create-document and get-page-view answer it. */
+export const pageViewSchema = z.object({
   id: z.string(),
   title: z.string(),
   icon: z.string().nullish(),

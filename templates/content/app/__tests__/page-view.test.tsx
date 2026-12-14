@@ -320,18 +320,20 @@ describe("the page view", () => {
         ].join("\n\n"),
       }),
     );
-    const [notes, trap] = container.querySelectorAll<HTMLButtonElement>(
+    const buttons = container.querySelectorAll<HTMLButtonElement>(
       ".content-page-reference__button",
     );
+    expect(buttons).toHaveLength(2);
+    const [notes, trap] = buttons;
 
-    await act(async () => notes?.click());
+    await act(async () => notes.click());
     expect(open).toHaveBeenCalledExactlyOnceWith(
       "https://elsewhere.test/notes",
       "_blank",
       "noopener,noreferrer",
     );
-    expect(trap?.disabled).toBe(true);
-    await act(async () => trap?.click());
+    expect(trap.disabled).toBe(true);
+    await act(async () => trap.click());
     expect(open).toHaveBeenCalledOnce();
     expect(document.querySelector("a[download]")).toBeNull();
   });

@@ -5,6 +5,7 @@ import {
   fitPageView,
   pageViewWithMediaLinks,
 } from "../server/lib/page-view.js";
+import { pageViewSchema } from "../shared/page-view.js";
 import { isSoftDeletedDatabaseDocument } from "./_database-utils.js";
 import { resolveDocumentAccess } from "./_document-access.js";
 
@@ -17,6 +18,7 @@ export default defineAction({
   schema: z.object({
     id: z.string().min(1).describe("The page's stable ID."),
   }),
+  outputSchema: pageViewSchema,
   http: false,
   readOnly: true,
   agentTool: false,
