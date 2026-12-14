@@ -120,12 +120,12 @@ describe("export-dashboard-panel-to-google-sheet", () => {
       panelId: "table-1",
       panelTitle: "Recent orders",
       source: "bigquery",
+      chartType: "table",
       rows: [{ order_id: "order-1", total: 42 }],
       schema: [
         { name: "order_id", type: "string" },
         { name: "total", type: "number" },
       ],
-      truncated: false,
       bytesProcessed: undefined,
     });
     expect(result).toEqual({
@@ -175,7 +175,7 @@ describe("export-dashboard-panel-to-google-sheet", () => {
     });
   });
 
-  it("rejects non-table panels before running their query", async () => {
+  it("exports a chart panel's raw query rows", async () => {
     mocks.getDashboard.mockResolvedValue({
       ...dashboard,
       config: {
@@ -183,13 +183,51 @@ describe("export-dashboard-panel-to-google-sheet", () => {
       },
     });
 
+    await exportDashboardPanelToGoogleSheet.run({
+      dashboardId: "dashboard-1",
+      panelId: "table-1",
+    });
+
+    expect(mocks.exportDashboardPanelToGoogleSheet).toHaveBeenCalledWith(
+      expect.objectContaining({
+        chartType: "bar",
+        rows: [{ order_id: "order-1", total: 42 }],
+      }),
+    );
+  });
+
+  it.each([{ truncated: true }, { partial: true }])(
+    "refuses to write a sheet from an incomplete result (%o)",
+    async (incomplete) => {
+      mocks.resolveAnalyticsPanelSource.mockResolvedValue({
+        rows: [{ order_id: "order-1", total: 42 }],
+        schema: [{ name: "order_id", type: "string" }],
+        ...incomplete,
+      });
+
+      await expect(
+        exportDashboardPanelToGoogleSheet.run({
+          dashboardId: "dashboard-1",
+          panelId: "table-1",
+        }),
+      ).rejects.toThrow("returned only part of its rows");
+      expect(mocks.exportDashboardPanelToGoogleSheet).not.toHaveBeenCalled();
+    },
+  );
+
+  it("refuses results past the row cap before creating a sheet", async () => {
+    mocks.resolveAnalyticsPanelSource.mockResolvedValue({
+      rows: Array.from({ length: 100_001 }, (_, index) => ({ id: index })),
+      schema: [{ name: "id", type: "number" }],
+    });
+
     await expect(
       exportDashboardPanelToGoogleSheet.run({
         dashboardId: "dashboard-1",
         panelId: "table-1",
       }),
-    ).rejects.toThrow("Only table dashboard panels can be exported");
-    expect(mocks.resolveAnalyticsPanelSource).not.toHaveBeenCalled();
+    ).rejects.toThrow("more than 100,000 rows");
+    expect(mocks.exportDashboardPanelToGoogleSheet).not.toHaveBeenCalled();
   });
 
   it("surfaces missing source credentials without creating a sheet", async () => {
