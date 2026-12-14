@@ -1593,7 +1593,9 @@ describe("getMyOrgHandler", () => {
     });
     const canCreateOrg = async () =>
       (
-        (await getMyOrgHandler({} as any)) as {
+        (await getMyOrgHandler(
+          {} as Parameters<typeof getMyOrgHandler>[0],
+        )) as {
           access: { canCreateOrg?: boolean };
         }
       ).access.canCreateOrg;
