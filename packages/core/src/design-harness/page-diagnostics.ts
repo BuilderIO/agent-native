@@ -43,8 +43,8 @@ export interface DiagnosticsTargetBounds {
  * Measures a rendered page for layout and legibility defects: clipped text,
  * horizontal and container overflow, low-contrast text, broken images, and
  * zero-size or off-screen text. `targetNodeIds` resolve by
- * `data-agent-native-node-id` or `id`; each reports `resolved`, `missing` or
- * `ambiguous` with its bounds.
+ * `data-agent-native-node-id` or `id`; each reports `resolved` with its bounds,
+ * or `missing` or `ambiguous` with `bounds: null`.
  *
  * Pass the function itself to `page.evaluate` (Playwright or Puppeteer), which
  * serializes it with `Function#toString()` and runs it in the page. Its body
