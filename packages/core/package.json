@@ -944,7 +944,7 @@
     "@anthropic-ai/tokenizer": "^0.0.4",
     "@better-auth/scim": "1.7.6",
     "@better-auth/sso": "1.7.6",
-    "@builder.io/ai-utils": "^0.84.0",
+    "@builder.io/ai-utils": ">=0.84.0",
     "@electric-sql/pglite": "^0.5.9",
     "@launchdarkly/node-server-sdk": "^9.13.6",
     "@openrouter/ai-sdk-provider": ">=2",
