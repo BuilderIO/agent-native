@@ -150,6 +150,8 @@ export const visualIntentSchema = z
     "For new work and variations infer these traits from the user's brief, including its visual constraints. The server selects a style.",
   );
 
+export type VisualIntent = z.infer<typeof visualIntentSchema>;
+
 type Guide = keyof typeof designGuides;
 const guideLayouts: Partial<Record<Guide, Layout>> = {
   charts: "dashboard",
@@ -163,7 +165,7 @@ const guideLayouts: Partial<Record<Guide, Layout>> = {
 };
 
 export function chooseDesignStyle(
-  intent: z.infer<typeof visualIntentSchema> | undefined,
+  intent: VisualIntent | undefined,
   guides: readonly Guide[],
 ) {
   // Older callers only send guides. Prefer a subject over a general surface.

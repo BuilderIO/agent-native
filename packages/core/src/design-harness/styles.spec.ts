@@ -1,8 +1,23 @@
 import { describe, expect, it } from "vitest";
 
-import { parseCssColor } from "../color-utils";
-import { contrastRatio } from "../wcag-contrast";
-import { getStyle, listStyles } from "./styles";
+import { getStyle, listStyles } from "./styles.js";
+
+// WCAG 2.x contrast for the #rrggbb values every palette uses.
+function luminance(hex: string): number {
+  if (!/^#[0-9a-f]{6}$/i.test(hex))
+    throw new Error(`Expected #rrggbb, got ${hex}`);
+  const channel = (at: number) => {
+    const c = Number.parseInt(hex.slice(at, at + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5);
+}
+
+function contrastRatio(foreground: string, background: string): number {
+  const a = luminance(foreground);
+  const b = luminance(background);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
 
 describe("design style discovery and resolution", () => {
   it("offers every composition under a unique id and resolves its advertised defaults", () => {
@@ -62,12 +77,11 @@ describe("design style discovery and resolution", () => {
     for (const palette of palettes) {
       const { tokens } = getStyle("open-grid", { palette });
       const verify = (ink: string, paper: string) => {
-        const foreground = parseCssColor(tokens["--color-" + ink] ?? "");
-        const background = parseCssColor(tokens["--color-" + paper] ?? "");
-        if (!foreground || !background)
-          throw new Error(`Invalid ${palette} color pair: ${ink}/${paper}`);
         expect(
-          contrastRatio(foreground, background),
+          contrastRatio(
+            tokens["--color-" + ink] ?? "",
+            tokens["--color-" + paper] ?? "",
+          ),
           `${palette} ${ink}/${paper}`,
         ).toBeGreaterThanOrEqual(4.5);
       };

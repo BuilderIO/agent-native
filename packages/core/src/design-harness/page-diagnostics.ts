@@ -18,31 +18,45 @@ export interface DiagnosticsZeroSizeEntry {
   reason: "zero-size" | "off-screen";
 }
 
-interface Bounds {
+export interface DiagnosticsBounds {
   x: number;
   y: number;
   width: number;
   height: number;
 }
 
-interface ClippedText {
+export interface DiagnosticsClippedText {
   nodeId: string | null;
   selector: string;
-  bounds: Bounds;
+  bounds: DiagnosticsBounds;
   clippedBy: string;
   clippedPx: { left: number; right: number; top: number; bottom: number };
 }
 
-interface TargetBounds {
+export interface DiagnosticsTargetBounds {
   nodeId: string;
   status: "resolved" | "missing" | "ambiguous";
-  bounds: Bounds | null;
+  bounds: DiagnosticsBounds | null;
 }
 
-// Playwright serializes this function to run in Chromium. Keep browser helpers inside it.
+/**
+ * Measures a rendered page for layout and legibility defects: clipped text,
+ * horizontal and container overflow, low-contrast text, broken images, and
+ * zero-size or off-screen text. `targetNodeIds` resolve by
+ * `data-agent-native-node-id` or `id`; each reports `resolved`, `missing` or
+ * `ambiguous` with its bounds.
+ *
+ * Pass the function itself to `page.evaluate` (Playwright or Puppeteer), which
+ * serializes it with `Function#toString()` and runs it in the page. Its body
+ * must not reference anything outside it, so keep every helper inside.
+ *
+ * Bundlers with esbuild `keepNames` (tsx, for one) inject `__name()` calls into
+ * the serialized source. Define `globalThis.__name ??= (fn) => fn` in the page
+ * before evaluating, e.g. with `page.addInitScript` or `evaluateOnNewDocument`.
+ */
 export function collectPageDiagnostics(targetNodeIds: string[]): {
-  clippedText: ClippedText[];
-  targets: TargetBounds[];
+  clippedText: DiagnosticsClippedText[];
+  targets: DiagnosticsTargetBounds[];
   documentWidthPx: number;
   documentHeightPx: number;
   horizontalOverflowPx: number;
@@ -106,7 +120,7 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
     return [255, 255, 255];
   }
 
-  function bounds({ x, y, width, height }: DOMRect): Bounds {
+  function bounds({ x, y, width, height }: DOMRect): DiagnosticsBounds {
     return { x, y, width, height };
   }
 
@@ -114,7 +128,7 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
   function clipping(
     el: HTMLElement,
     nodeId: string | null,
-  ): ClippedText | undefined {
+  ): DiagnosticsClippedText | undefined {
     const textNodes = Array.from(el.childNodes).filter(
       (child) => child.nodeType === Node.TEXT_NODE && child.textContent?.trim(),
     );
@@ -187,12 +201,14 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
   const brokenImages: string[] = [];
   const zeroSizeOrOffscreen: DiagnosticsZeroSizeEntry[] = [];
 
-  const clippedText: ClippedText[] = [];
-  const targets: TargetBounds[] = [...new Set(targetNodeIds)].map((nodeId) => ({
-    nodeId,
-    status: "missing",
-    bounds: null,
-  }));
+  const clippedText: DiagnosticsClippedText[] = [];
+  const targets: DiagnosticsTargetBounds[] = [...new Set(targetNodeIds)].map(
+    (nodeId) => ({
+      nodeId,
+      status: "missing",
+      bounds: null,
+    }),
+  );
   const byId = new Map(targets.map((target) => [target.nodeId, target]));
   const all = document.querySelectorAll<HTMLElement>("body *");
   let overflowCount = 0;
@@ -334,3 +350,5 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
     zeroSizeOrOffscreen,
   };
 }
+
+export type PageDiagnostics = ReturnType<typeof collectPageDiagnostics>;

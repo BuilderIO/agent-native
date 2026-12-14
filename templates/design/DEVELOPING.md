@@ -74,8 +74,9 @@ Rename only West to West A and compare the live source before and after.
 A sibling change under the West target must fail without writing.
 
 ```sh
-DESIGN_DATABASE_URL=pglite:memory:// DATABASE_URL=pglite:memory:// pnpm exec vitest run actions/start-design-task.spec.ts shared/design-harness shared/canvas-dimensions.spec.ts app/pages/design-editor/generation-prompt-directives.test.ts server/lib/design-response-guard.spec.ts actions/edit-design.interleave.spec.ts actions/take-design-screenshot.spec.ts
+DESIGN_DATABASE_URL=pglite:memory:// DATABASE_URL=pglite:memory:// pnpm exec vitest run actions/start-design-task.spec.ts shared/canvas-dimensions.spec.ts app/pages/design-editor/generation-prompt-directives.test.ts server/lib/design-response-guard.spec.ts actions/edit-design.interleave.spec.ts actions/take-design-screenshot.spec.ts
 pnpm exec playwright test e2e/screenshot-diagnostics.spec.ts
+pnpm --filter @agent-native/core exec vitest run src/design-harness
 ```
 
 ## Tech Stack

@@ -1,20 +1,15 @@
 import { defineAction } from "@agent-native/core/action";
-import { z } from "zod";
-
 import {
   chooseDesignStyle,
-  visualIntentSchema,
-} from "../shared/design-harness/choose-style.js";
-import {
-  designGuides,
-  guideIdSchema,
-  renderReview,
-} from "../shared/design-harness/guides.js";
-import {
   getStyle,
+  guideIdSchema,
   resolvedStyleSchema,
   styleIdSchema,
-} from "../shared/design-harness/styles.js";
+  visualIntentSchema,
+} from "@agent-native/core/design-harness";
+import { z } from "zod";
+
+import { designGuides, renderReview } from "../shared/design-harness/guides.js";
 
 const task = z.enum(["new", "variation", "reference", "edit"]);
 const direction = z.string().trim().min(1).max(600);

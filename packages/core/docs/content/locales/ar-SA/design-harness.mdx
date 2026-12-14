@@ -1,0 +1,51 @@
+---
+title: "Design Harness"
+description: "إعدادات الأنماط المسبقة ومخططات التخطيط والأدلة وفحوص العرض داخل الصفحة من `@agent-native/core/design-harness`."
+---
+
+# Design Harness
+
+تضم الحزمة `@agent-native/core/design-harness` مكونات التخطيط والتحقق التي يستخدمها تطبيق Design لتوليد الشاشات: 63 إعدادًا مسبقًا للأنماط، ومحدِّدًا ينتقل من الموجز إلى النمط، وأدلة حسب الموضوع، واتجاه Diverge، ومدقّقًا للعرض داخل الصفحة. يمكن لأي وكيل يكتب شاشات HTML استيرادها. تحتوي نقطة الدخول على بيانات ودوال خالصة تعتمد على `zod` وحده، لذا تعمل في أي خدمة Node أو حزمة متصفح دون قاعدة بيانات أو خادم أو بيئة تشغيل للإجراءات.
+
+## الأنماط
+
+تعيد `listStyles()` القيمة `{ id, name, composition }` لكل إعداد مسبق. وتعيد `getStyle(id)` القيم الافتراضية للإعداد المسبق وخيارات كل دور. وتحوّل `getStyle(id, params)` النمط إلى خصائص CSS مخصصة. مرّر `{}` لقبول القيم الافتراضية للإعداد المسبق.
+
+```ts
+import { getStyle, listStyles } from "@agent-native/core/design-harness";
+
+listStyles().length; // 63
+const style = getStyle("signal-board", { palette: "cobalt" });
+style.tokens["--color-primary"]; // palette, font, radius and shadow tokens
+style.imagery; // image direction for the selected imagery role
+```
+
+يمكن لـ `params` تجاوز `palette` و`typography` و`corners` و`depth` و`imagery`. تؤدي معرّفات الأنماط غير المعروفة والمفاتيح غير المعروفة والقيم الواقعة خارج خيارات كل دور إلى إطلاق خطأ، حتى لا تتمكن مدخلات مستدعٍ خارجي من حقن CSS عشوائي.
+
+## اختيار نمط من الموجز
+
+تربط `chooseDesignStyle(visualIntent, guides)` قيمة `visualIntent` (وتشمل `layout` و`tone` و`colors` الاختيارية) بنمط واحد محلَّل. وعند غياب `visualIntent` تختار الأدلة تخطيطًا. اطلب من النموذج `visualIntent` ودع هذه الدالة تختار الإعداد المسبق.
+
+## المخططات
+
+تُصدَّر مخططات التخطيط والأنماط لاستخدامها كمخططات إدخال أو إخراج للأدوات: `visualIntentSchema`، `guideIdSchema`، `styleIdSchema`، `styleParamsSchema`، `styleSummarySchema`، `styleOptionsSchema`، `resolvedStyleSchema`، `captureTarget`، `captureWidth`، `captureHeight`.
+
+## الأدلة وDiverge
+
+تربط `designGuides` كل قيمة من `guideIdSchema` بإرشادات موجزة لذلك الموضوع، مثل `charts` أو `mobile` أو `interaction`. لا يذكر النص أي أدوات خاصة بالمنتج. يمكن للمضيف الذي يملك أدواته الخاصة لأحد المدخلات، مثل إرشادات `edit` و`multi-screen` في Design، نشر `designGuides` بصيغة spread واستبدال تلك المدخلات.
+
+تعيد `experimentDirection(planningStep?)` تعليمات Diverge لطلب إنشاء واحد. و`planningStep` نص اختياري يسمّي استدعاء التخطيط الخاص بالمضيف ويُدرَج قبل الجملة التي تملأ `direction` و`outline`.
+
+## فحوص العرض
+
+تعمل `collectPageDiagnostics(targetNodeIds)` داخل الصفحة المعروضة وتبلّغ عن النص المقتطع، والفيض الأفقي وفيض الحاوية، والنص منخفض التباين، والصور المعطوبة، والنص ذي الحجم صفر أو الواقع خارج الشاشة، وحدود كل هدف. تُحلّ الأهداف عبر `data-agent-native-node-id` أو `id`. مرّر الدالة نفسها إلى `page.evaluate` في Playwright أو Puppeteer، فتقوم بتسلسلها داخل الصفحة:
+
+```ts
+import { collectPageDiagnostics } from "@agent-native/core/design-harness";
+
+const diagnostics = await page.evaluate(collectPageDiagnostics, ["hero"]);
+```
+
+تُدرِج أدوات التجميع التي تحتفظ بأسماء الدوال عبر `keepNames` في esbuild (مثل `tsx`) استدعاءات `__name()` في المصدر المتسلسل. عرّف `globalThis.__name ??= (fn) => fn` في الصفحة قبل التقييم، على سبيل المثال باستخدام `page.addInitScript`.
+
+تقترح `verificationTarget(fileId, width, height, breakpoints, fixed)` عروضًا وارتفاعات للالتقاط ضمن حدود لقطات الشاشة. وتعيد ملاحظة `manualReview` عندما تقع اللوحة خارج تلك الحدود.
