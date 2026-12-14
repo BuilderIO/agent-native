@@ -10,7 +10,7 @@ import {
   PAGE_LINK,
 } from "./page-view-claude-host";
 
-it("reads the page with get-document when the host kept only the text", async () => {
+it("reads the page with get-page-view when the host kept only the text", async () => {
   const view = await openPageViewInClaude(
     {
       content: [
@@ -22,7 +22,7 @@ it("reads the page with get-document when the host kept only the text", async ()
   );
 
   expect(view.toolCalls).toEqual([
-    { name: "get-document", arguments: { id: "page-1" } },
+    { name: "get-page-view", arguments: { id: "page-1" } },
   ]);
   expect(view.mount.querySelector("h1")?.textContent).toBe("Plan");
   expect(view.mount.textContent).toContain("Ship the first version.");
