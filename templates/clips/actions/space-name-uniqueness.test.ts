@@ -7,6 +7,7 @@ const mocks = vi.hoisted(() => ({
   writeAppState: vi.fn(),
   selectRows: [] as unknown[][],
   transactionSelectRows: [] as unknown[][],
+  transactionWhereConditions: [] as unknown[],
   execute: vi.fn(),
 }));
 
@@ -70,11 +71,14 @@ const duplicateSpace = {
   name: "Team Swit Space 1",
 };
 
-function selectBuilder(rows: unknown[]) {
+function selectBuilder(rows: unknown[], whereConditions?: unknown[]) {
   const result = Promise.resolve(rows);
   const builder = {
     from: vi.fn(() => builder),
-    where: vi.fn(() => builder),
+    where: vi.fn((condition: unknown) => {
+      whereConditions?.push(condition);
+      return builder;
+    }),
     limit: vi.fn(() => builder),
     then: result.then.bind(result),
   };
@@ -86,7 +90,10 @@ function createDb() {
     const tx = {
       execute: mocks.execute,
       select: vi.fn(() =>
-        selectBuilder(mocks.transactionSelectRows.shift() ?? []),
+        selectBuilder(
+          mocks.transactionSelectRows.shift() ?? [],
+          mocks.transactionWhereConditions,
+        ),
       ),
       insert: vi.fn(() => ({ values: vi.fn().mockResolvedValue(undefined) })),
       update: vi.fn(() => ({
@@ -110,6 +117,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   mocks.selectRows = [];
   mocks.transactionSelectRows = [];
+  mocks.transactionWhereConditions = [];
   mocks.execute.mockResolvedValue(undefined);
   mocks.getDb.mockReturnValue(undefined);
   mocks.nanoid.mockReturnValue("space-new");
@@ -126,9 +134,22 @@ describe("space name uniqueness", () => {
     mocks.transactionSelectRows = [[duplicateSpace]];
 
     await expect(
-      createSpace.run({ name: "  Team Swit Space 1  " }),
+      createSpace.run({ name: "  team swit space 1  " }),
     ).rejects.toMatchObject({ errorCode: "space_name_taken", statusCode: 409 });
 
+    expect(mocks.transactionWhereConditions).toEqual([
+      {
+        type: "and",
+        conditions: [
+          { type: "eq", column: "spaces.organizationId", value: "org-1" },
+          {
+            strings: ["lower(trim(", ")) = lower(", ")"],
+            values: ["spaces.name", "team swit space 1"],
+          },
+        ],
+      },
+    ]);
+    expect(mocks.execute).toHaveBeenCalledOnce();
     expect(mocks.writeAppState).not.toHaveBeenCalled();
   });
 
@@ -139,9 +160,26 @@ describe("space name uniqueness", () => {
     mocks.transactionSelectRows = [[duplicateSpace]];
 
     await expect(
-      renameSpace.run({ id: currentSpace.id, name: duplicateSpace.name }),
+      renameSpace.run({
+        id: currentSpace.id,
+        name: duplicateSpace.name.toLowerCase(),
+      }),
     ).rejects.toMatchObject({ errorCode: "space_name_taken", statusCode: 409 });
 
+    expect(mocks.transactionWhereConditions).toEqual([
+      {
+        type: "and",
+        conditions: [
+          { type: "eq", column: "spaces.organizationId", value: "org-1" },
+          { type: "ne", column: "spaces.id", value: "space-1" },
+          {
+            strings: ["lower(trim(", ")) = lower(", ")"],
+            values: ["spaces.name", "team swit space 1"],
+          },
+        ],
+      },
+    ]);
+    expect(mocks.execute).toHaveBeenCalledOnce();
     expect(mocks.writeAppState).not.toHaveBeenCalled();
   });
 });
