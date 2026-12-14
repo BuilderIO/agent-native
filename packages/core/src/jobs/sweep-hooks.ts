@@ -163,34 +163,38 @@ export async function runRecurringSweepHandlers(
       Math.max(0, context.deadlineAt - Date.now()),
     );
   });
-  const outcomes = await Promise.allSettled(
-    snapshot.map(async ([id, handler]) => {
-      if (Date.now() >= context.deadlineAt) {
-        throw new Error(
-          "Recurring sweep deadline elapsed before handler start.",
-        );
+  const outcomes = await Promise.all(
+    snapshot.map(async ([id, handler, allowedSteps]) => {
+      try {
+        if (Date.now() >= context.deadlineAt) {
+          throw new Error(
+            "Recurring sweep deadline elapsed before handler start.",
+          );
+        }
+        const completed = await Promise.race([
+          Promise.resolve()
+            .then(() => handler(sweepContext))
+            .then(() => true),
+          deadline,
+        ]);
+        if (!completed || Date.now() >= context.deadlineAt) {
+          throw new Error("Recurring sweep handler exceeded its deadline.");
+        }
+        return { id, status: "fulfilled" as const };
+      } catch (reason) {
+        return { id, allowedSteps, status: "rejected" as const, reason };
       }
-      const completed = await Promise.race([
-        Promise.resolve()
-          .then(() => handler(sweepContext))
-          .then(() => true),
-        deadline,
-      ]);
-      if (!completed || Date.now() >= context.deadlineAt) {
-        throw new Error("Recurring sweep handler exceeded its deadline.");
-      }
-      return id;
     }),
   );
   if (timeoutId) clearTimeout(timeoutId);
   const failed: string[] = [];
   const failureDetails: RecurringSweepFailureDetail[] = [];
-  snapshot.forEach(([id, , allowedSteps], index) => {
-    const outcome = outcomes[index];
+  outcomes.forEach((outcome) => {
     if (outcome.status === "fulfilled") return;
-    console.error(`[recurring-sweep] handler ${id} failed:`, outcome.reason);
+    const { id, allowedSteps, reason } = outcome;
+    console.error(`[recurring-sweep] handler ${id} failed:`, reason);
     failed.push(id);
-    const steps = safeFailureSteps(outcome.reason, allowedSteps);
+    const steps = safeFailureSteps(reason, allowedSteps);
     if (steps.length > 0) failureDetails.push({ handlerId: id, steps });
   });
   return {
