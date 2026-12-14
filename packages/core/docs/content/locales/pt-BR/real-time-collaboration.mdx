@@ -593,15 +593,15 @@ plug-in:
 
 ## Transporte e desempenho {#transport}
 
-| Propriedade                             | Valor                                                                           |
-| --------------------------------------- | ------------------------------------------------------------------------------- |
-| Atualizar rejeição                      | ~80 ms (reúne pressionamentos rápidos de teclas via `Y.mergeUpdates`)           |
-| Intervalo de pesquisa (sem SSE)         | 2 s (configurável via `pollInterval`)                                           |
-| Intervalo de pesquisa (SSE íntegro)     | ~12 s (configurável via `pollIntervalWithSse`)                                  |
-| Frequência de busca do vetor de estado  | Na reconexão, lacuna no buffer de anel ou a cada 15 ciclos de pesquisa          |
-| Recuo em caso de erro                   | Exonencial com jitter, limite de ~15 s                                          |
-| Carga útil máxima (gravações)           | 2 MB padrão, configurável via `maxPayloadBytes`                                 |
-| Trabalho no banco de dados por gravação | Uma transação: bloquear a linha, carregá-la, salvá-la                           |
+| Propriedade                             | Valor                                                                  |
+| --------------------------------------- | ---------------------------------------------------------------------- |
+| Atualizar rejeição                      | ~80 ms (reúne pressionamentos rápidos de teclas via `Y.mergeUpdates`)  |
+| Intervalo de pesquisa (sem SSE)         | 2 s (configurável via `pollInterval`)                                  |
+| Intervalo de pesquisa (SSE íntegro)     | ~12 s (configurável via `pollIntervalWithSse`)                         |
+| Frequência de busca do vetor de estado  | Na reconexão, lacuna no buffer de anel ou a cada 15 ciclos de pesquisa |
+| Recuo em caso de erro                   | Exonencial com jitter, limite de ~15 s                                 |
+| Carga útil máxima (gravações)           | 2 MB padrão, configurável via `maxPayloadBytes`                        |
+| Trabalho no banco de dados por gravação | Uma transação: bloquear a linha, carregá-la, salvá-la                  |
 
 ## Gateway de sincronização em tempo real hospedado {#hosted-gateway}
 

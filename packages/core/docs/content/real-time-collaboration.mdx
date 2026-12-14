@@ -587,15 +587,15 @@ plugin:
 
 ## Transport and performance {#transport}
 
-| Property                     | Value                                                      |
-| ---------------------------- | ---------------------------------------------------------- |
-| Update debounce              | ~80 ms (coalesces rapid keystrokes via `Y.mergeUpdates`)   |
-| Poll interval (no SSE)       | 2 s (configurable via `pollInterval`)                      |
-| Poll interval (SSE healthy)  | ~12 s (configurable via `pollIntervalWithSse`)             |
-| State-vector fetch frequency | On reconnect, ring-buffer gap, or every 15th poll cycle    |
-| Backoff on error             | Exponential with jitter, cap ~15 s                         |
-| Max payload (writes)         | 2 MB default, configurable via `maxPayloadBytes`           |
-| Per-write DB work            | One transaction: lock the row, load it, save it            |
+| Property                     | Value                                                    |
+| ---------------------------- | -------------------------------------------------------- |
+| Update debounce              | ~80 ms (coalesces rapid keystrokes via `Y.mergeUpdates`) |
+| Poll interval (no SSE)       | 2 s (configurable via `pollInterval`)                    |
+| Poll interval (SSE healthy)  | ~12 s (configurable via `pollIntervalWithSse`)           |
+| State-vector fetch frequency | On reconnect, ring-buffer gap, or every 15th poll cycle  |
+| Backoff on error             | Exponential with jitter, cap ~15 s                       |
+| Max payload (writes)         | 2 MB default, configurable via `maxPayloadBytes`         |
+| Per-write DB work            | One transaction: lock the row, load it, save it          |
 
 ## Hosted Realtime Sync Gateway {#hosted-gateway}
 
