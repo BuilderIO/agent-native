@@ -66,12 +66,85 @@ import {
 } from "./ui/dropdown-menu";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
+import { Skeleton } from "./ui/skeleton";
 import { Textarea } from "./ui/textarea";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
 import { AppResourceEffectiveStack } from "./workspace-resource-effective-stack";
 
 const APP_CARD_ACTION_CLASS =
   "size-7 rounded-md p-0 text-muted-foreground transition-[background-color,color] hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-accent data-[state=open]:text-foreground";
+
+const APP_PREVIEW_WIDTH = 1280;
+const APP_PREVIEW_HEIGHT = 800;
+
+function appPreviewUrl(app: WorkspaceAppSummary): string | null {
+  if (app.status === "pending") return null;
+  const rawUrl = app.url?.trim();
+  if (!rawUrl) return null;
+  try {
+    const url = new URL(rawUrl);
+    return url.protocol === "http:" || url.protocol === "https:"
+      ? url.href
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Renders the app at desktop width and scales it to the card. The iframe is
+ * inert (no pointer events, no focus, hidden from assistive tech) because the
+ * card's own actions are the only interactive surface.
+ */
+function AppPreview({ app }: { app: WorkspaceAppSummary }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0);
+  const [loaded, setLoaded] = useState(false);
+  const src = appPreviewUrl(app);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => setScale(el.clientWidth / APP_PREVIEW_WIDTH);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      aria-hidden="true"
+      className="relative aspect-[16/10] w-full overflow-hidden rounded-md bg-muted"
+    >
+      {src ? (
+        <>
+          <iframe
+            src={src}
+            loading="lazy"
+            sandbox="allow-scripts"
+            tabIndex={-1}
+            onLoad={() => setLoaded(true)}
+            className="pointer-events-none absolute left-0 top-0 origin-top-left border-0"
+            style={{
+              width: APP_PREVIEW_WIDTH,
+              height: APP_PREVIEW_HEIGHT,
+              transform: `scale(${scale})`,
+            }}
+          />
+          {loaded ? null : (
+            <Skeleton className="absolute inset-0 rounded-none" />
+          )}
+        </>
+      ) : (
+        <div className="flex h-full items-center justify-center">
+          <AppIcon id={app.id} name={app.name} icon={app.icon} size="md" />
+        </div>
+      )}
+    </div>
+  );
+}
 
 function normalizeProfileDescription(value: string): string {
   return value.replace(/[\r\n]+/g, " ").replace(/[\u0000-\u001f\u007f]/g, "");
@@ -244,11 +317,13 @@ export function WorkspaceAppCard({
     <>
       <AppListRow
         className={cn(
+          "flex-wrap",
           !href && "opacity-60",
           isArchived && "opacity-70",
           className,
         )}
       >
+        <AppPreview app={app} />
         <AppIcon id={app.id} name={app.name} icon={app.icon} size="sm" />
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-center gap-1.5">
