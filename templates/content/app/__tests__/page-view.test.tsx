@@ -320,11 +320,15 @@ describe("the page view", () => {
         ].join("\n\n"),
       }),
     );
-    const buttons = container.querySelectorAll<HTMLButtonElement>(
-      ".content-page-reference__button",
-    );
+    const buttons = [
+      ...container.querySelectorAll<HTMLButtonElement>(
+        ".content-page-reference__button",
+      ),
+    ];
     expect(buttons).toHaveLength(2);
-    const [notes, trap] = buttons;
+    const notes = buttons.at(0);
+    const trap = buttons.at(1);
+    if (!notes || !trap) throw new Error("The page drew no two page blocks.");
 
     await act(async () => notes.click());
     expect(open).toHaveBeenCalledExactlyOnceWith(
