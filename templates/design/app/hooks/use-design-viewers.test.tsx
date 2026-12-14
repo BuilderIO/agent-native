@@ -32,6 +32,7 @@ function render(hasDesign: boolean) {
   const root = createRoot(document.createElement("div"));
   act(() => root.render(<Probe />));
   return {
+    unmount: () => act(() => root.unmount()),
     rerender: (next: boolean) => {
       function Next() {
         useDesignViewers("d1", next, SELF);
@@ -51,10 +52,12 @@ describe("useDesignViewers", () => {
   it("does not record or list views until the design has loaded", () => {
     const view = render(false);
     expect(mocks.mutate).not.toHaveBeenCalled();
-    expect(mocks.queryEnabled.every((enabled) => !enabled)).toBe(true);
+    expect(mocks.queryEnabled).toEqual([false]);
 
     view.rerender(true);
     expect(mocks.mutate).toHaveBeenCalledTimes(1);
-    expect(mocks.queryEnabled.at(-1)).toBe(true);
+    expect(mocks.queryEnabled).toEqual([false, true]);
+
+    view.unmount();
   });
 });
