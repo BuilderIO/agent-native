@@ -165,3 +165,140 @@ test("measures contrast of translucent and non-sRGB colors as composited", async
     background: "rgb(41, 41, 41)",
   });
 });
+
+test("reports only text cut partway, not deliberate truncation, screen-reader text or closed drawers", async ({
+  page,
+}) => {
+  await page.setContent(`
+    <style>
+      body {margin:0;font:16px/20px sans-serif}
+      .box {width:60px;height:20px;overflow:hidden;white-space:nowrap}
+      #ellipsis {text-overflow:ellipsis}
+      #clamp {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;white-space:normal;height:auto}
+      #sr {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;color:#ccc}
+      #drawer {position:relative;width:200px;height:20px;overflow:hidden}
+      #drawer-panel {position:absolute;left:220px;width:150px}
+    </style>
+    <div class="box" id="ellipsis">Quarterly revenue summary</div>
+    <div class="box" id="clamp">Quarterly revenue summary for the region</div>
+    <span id="sr">Skip to content</span>
+    <div id="drawer"><div id="drawer-panel">Drawer link</div></div>
+    <div class="box" id="cut">Quarterly revenue summary</div>
+  `);
+  const report = await page.evaluate(collectPageDiagnostics, []);
+  expect(report.clippedText.map(({ selector }) => selector)).toEqual(["#cut"]);
+  // A pixel-wide box is never read, so its color is not judged either.
+  expect(report.lowContrastText).toEqual([]);
+  expect(report.overflowingElements).toEqual([]);
+});
+
+test("reports overflow that is visible, not drawers parked outside a clipping ancestor", async ({
+  page,
+}) => {
+  await page.setContent(`
+    <style>
+      body {margin:0}
+      .frame {position:relative;width:200px;height:20px;overflow:hidden}
+      .panel {position:absolute;width:150px;height:20px}
+      #parked {left:220px}
+      #peek {left:150px}
+      #list {width:200px;height:40px;overflow-x:hidden;overflow-y:auto}
+      #row {width:320px;height:10px}
+    </style>
+    <div class="frame"><div class="panel" id="parked"></div></div>
+    <div class="frame"><div class="panel" id="peek"></div></div>
+    <div id="list"><div id="row"></div></div>
+  `);
+  const report = await page.evaluate(collectPageDiagnostics, []);
+  expect(report.overflowingElements).toEqual([
+    { selector: "#peek", overflowPx: 100, kind: "container" },
+    { selector: "#row", overflowPx: 120, kind: "container" },
+  ]);
+});
+
+test("measures viewport overflow against the width left beside a scrollbar", async ({
+  playwright,
+  browserName,
+  channel,
+}) => {
+  // Playwright hides scrollbars by default, which removes the gutter.
+  const browser = await playwright[browserName].launch({
+    channel,
+    ignoreDefaultArgs: ["--hide-scrollbars"],
+  });
+  try {
+    const page = await browser.newPage();
+    await page.setContent(`
+      <style>
+        body {margin:0}
+        ::-webkit-scrollbar {width:15px}
+        #full {width:100vw;height:10px}
+        #tall {height:2000px}
+      </style>
+      <div id="full"></div>
+      <div id="tall"></div>
+    `);
+    const report = await page.evaluate(collectPageDiagnostics, []);
+    const gutter = await page.evaluate(
+      () => window.innerWidth - document.documentElement.clientWidth,
+    );
+    expect(gutter).toBeGreaterThan(0);
+    expect(report.horizontalOverflowPx).toBe(gutter);
+    expect(report.overflowingElements).toEqual([
+      { selector: "#full", overflowPx: gutter, kind: "viewport-horizontal" },
+    ]);
+  } finally {
+    await browser.close();
+  }
+});
+
+test("judges off-screen text in document coordinates on a scrolled page", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 800, height: 600 });
+  await page.setContent(`
+    <style>
+      body {margin:0}
+      #lost {position:absolute;top:-100px}
+      #tall {height:3000px}
+    </style>
+    <p id="intro">Above the fold</p>
+    <span id="lost">Lost label</span>
+    <div id="tall"></div>
+  `);
+  await page.evaluate(() => window.scrollTo(0, 1500));
+  const report = await page.evaluate(collectPageDiagnostics, []);
+  expect(report.zeroSizeOrOffscreen).toEqual([
+    { selector: "#lost", reason: "off-screen" },
+  ]);
+});
+
+test("does not measure text laid over imagery outside its ancestors", async ({
+  page,
+}) => {
+  await page.setContent(`
+    <style>
+      body {margin:0;font:16px sans-serif}
+      #hero {position:relative;width:400px;height:120px}
+      #art {position:absolute;left:0;top:0;width:400px;height:120px}
+      #headline {position:relative;margin:0;color:#eee}
+      #caption {color:#eee}
+    </style>
+    <div id="hero">
+      <canvas id="art" width="400" height="120"></canvas>
+      <p id="headline">Hero headline</p>
+    </div>
+    <p id="caption">Plain caption</p>
+  `);
+  const report = await page.evaluate(collectPageDiagnostics, []);
+  expect(report.unmeasuredContrastText).toEqual([
+    {
+      selector: "#headline",
+      text: "Hero headline",
+      reason: "background-image",
+    },
+  ]);
+  expect(report.lowContrastText.map(({ selector }) => selector)).toEqual([
+    "#caption",
+  ]);
+});

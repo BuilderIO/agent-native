@@ -50,23 +50,57 @@ function fakeCanvasContext() {
   };
 }
 
-describe("page diagnostics contrast", () => {
+// happy-dom has no layout either. An element's box comes from its `data-rect`
+// ("x y width height") and its text's from `data-text-rect`; any other element
+// gets its own row so unrelated boxes never overlap.
+function rectAttribute(el: Element | null, name: string): DOMRect {
+  const value = el?.getAttribute(name);
+  if (value) {
+    const [x = 0, y = 0, width = 0, height = 0] = value.split(" ").map(Number);
+    return new DOMRect(x, y, width, height);
+  }
+  const row = Array.from(document.querySelectorAll("*")).indexOf(el as Element);
+  return new DOMRect(0, row * 30, 100, 20);
+}
+
+function useRenderedPage() {
   beforeEach(() => {
     vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(
       () => fakeCanvasContext() as unknown as CanvasRenderingContext2D,
     );
-    vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(
-      new DOMRect(0, 0, 100, 20),
+    vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(
+      function (this: Element) {
+        return rectAttribute(this, "data-rect");
+      },
     );
+    vi.spyOn(Range.prototype, "getBoundingClientRect").mockImplementation(
+      function (this: Range) {
+        return rectAttribute(
+          this.startContainer.parentElement,
+          "data-text-rect",
+        );
+      },
+    );
+    Object.defineProperty(document.documentElement, "clientWidth", {
+      configurable: true,
+      value: 1000,
+    });
     // happy-dom leaves unset properties empty instead of computing initials.
     document.head.innerHTML = `<style>
-      * {background-color:transparent;background-image:none;opacity:1}
+      * {background-color:transparent;background-image:none;opacity:1;
+        clip:auto;-webkit-line-clamp:none;text-overflow:clip;
+        overflow-x:visible;overflow-y:visible}
     </style>`;
   });
   afterEach(() => {
     vi.restoreAllMocks();
+    Reflect.deleteProperty(document.documentElement, "clientWidth");
     document.head.innerHTML = "";
   });
+}
+
+describe("page diagnostics contrast", () => {
+  useRenderedPage();
 
   function measure(html: string) {
     document.body.innerHTML = html;
@@ -149,6 +183,143 @@ describe("page diagnostics contrast", () => {
         text: "Unparsed behind",
         reason: "unresolved-color",
       },
+    ]);
+  });
+});
+
+describe("page diagnostics clipping", () => {
+  useRenderedPage();
+
+  it("reports only text cut partway, not deliberate truncation or hidden text", () => {
+    document.body.innerHTML = `
+      <div id="cut" style="overflow-x:hidden;overflow-y:hidden" data-rect="0 0 60 20" data-text-rect="0 0 200 20">Quarterly revenue</div>
+      <div id="ellipsis" style="overflow-x:hidden;overflow-y:hidden;text-overflow:ellipsis" data-rect="0 30 60 20" data-text-rect="0 30 200 20">Quarterly revenue</div>
+      <div id="clamp" style="overflow-x:hidden;overflow-y:hidden;-webkit-line-clamp:1" data-rect="0 60 60 20" data-text-rect="0 60 60 40">Quarterly revenue</div>
+      <div id="sr" style="overflow-x:hidden;overflow-y:hidden;color:#cccccc" data-rect="0 90 1 1" data-text-rect="0 90 100 20">Skip to content</div>
+      <div id="clipped" style="overflow-x:hidden;overflow-y:hidden;clip:rect(0px, 0px, 0px, 0px)" data-rect="0 120 60 20" data-text-rect="0 120 200 20">Skip to content</div>
+      <div style="overflow-x:hidden;overflow-y:hidden" data-rect="0 150 200 20">
+        <div id="parked-right" data-rect="220 150 150 20" data-text-rect="220 150 150 20">Drawer link</div>
+      </div>
+      <div style="overflow-x:hidden;overflow-y:hidden" data-rect="300 180 200 20">
+        <div id="parked-left" data-rect="130 180 150 20" data-text-rect="130 180 150 20">Drawer link</div>
+      </div>
+      <div style="overflow-y:hidden" data-rect="0 210 200 20">
+        <div id="collapsed" data-rect="0 240 200 20" data-text-rect="0 240 200 20">Panel body</div>
+      </div>
+      <div style="overflow-y:hidden" data-rect="0 300 200 20">
+        <div id="raised" data-rect="0 270 200 20" data-text-rect="0 270 200 20">Panel body</div>
+      </div>
+    `;
+    const { clippedText, lowContrastText } = collectPageDiagnostics([]);
+    expect(clippedText).toEqual([
+      {
+        nodeId: "cut",
+        selector: "#cut",
+        bounds: { x: 0, y: 0, width: 200, height: 20 },
+        clippedBy: "#cut",
+        clippedPx: { left: 0, right: 140, top: 0, bottom: 0 },
+      },
+    ]);
+    // A pixel-wide box is never read, so its color is not judged either.
+    expect(lowContrastText).toEqual([]);
+  });
+});
+
+describe("page diagnostics overflow", () => {
+  useRenderedPage();
+
+  it("reports visible overflow, not drawers parked outside a clipping ancestor", () => {
+    document.body.innerHTML = `
+      <div style="overflow-x:hidden" data-rect="0 0 200 20">
+        <div id="parked" data-rect="220 0 150 20"></div>
+        <div id="parked-left" data-rect="-170 0 150 20"></div>
+        <div id="peek" data-rect="150 0 150 20"></div>
+      </div>
+      <div style="overflow-x:hidden;overflow-y:auto" data-rect="0 30 200 40">
+        <div id="row" data-rect="0 30 320 10"></div>
+      </div>
+      <div style="overflow-x:auto;overflow-y:hidden" data-rect="0 80 200 40">
+        <div id="strip" data-rect="0 80 320 10"></div>
+      </div>
+      <div id="full" data-rect="0 130 1015 10"></div>
+    `;
+    const { overflowingElements } = collectPageDiagnostics([]);
+    expect(overflowingElements).toEqual([
+      { selector: "#peek", overflowPx: 100, kind: "container" },
+      { selector: "#row", overflowPx: 120, kind: "container" },
+      { selector: "#full", overflowPx: 15, kind: "viewport-horizontal" },
+    ]);
+  });
+});
+
+describe("page diagnostics off-screen text", () => {
+  useRenderedPage();
+  afterEach(() => {
+    Reflect.deleteProperty(window, "scrollX");
+    Reflect.deleteProperty(window, "scrollY");
+  });
+
+  it("judges position in document coordinates on a scrolled page", () => {
+    Object.defineProperty(window, "scrollX", {
+      configurable: true,
+      value: 500,
+    });
+    Object.defineProperty(window, "scrollY", {
+      configurable: true,
+      value: 1500,
+    });
+    document.body.innerHTML = `
+      <span id="intro" data-rect="0 -1490 100 20">Above the fold</span>
+      <span id="aside" data-rect="-450 0 100 20">Left of the fold</span>
+      <span id="lost" data-rect="0 -1600 100 20">Lost label</span>
+      <span id="lost-left" data-rect="-700 0 100 20">Lost aside</span>
+    `;
+    const { zeroSizeOrOffscreen } = collectPageDiagnostics([]);
+    expect(zeroSizeOrOffscreen).toEqual([
+      { selector: "#lost", reason: "off-screen" },
+      { selector: "#lost-left", reason: "off-screen" },
+    ]);
+  });
+});
+
+describe("page diagnostics text over imagery", () => {
+  useRenderedPage();
+
+  it("reports text laid over imagery outside its ancestors as unmeasured", () => {
+    document.body.innerHTML = `
+      <div data-rect="0 0 400 120">
+        <canvas data-rect="0 0 400 120"></canvas>
+        <p id="headline" style="color:#eeeeee" data-rect="10 10 200 20">Hero headline</p>
+      </div>
+      <svg data-rect="0 200 400 120"></svg>
+      <p id="badge" style="color:#eeeeee" data-rect="10 210 200 20">Over a drawing</p>
+      <div style="background-image:linear-gradient(#000000, #ffffff)" data-rect="0 400 400 120"></div>
+      <p id="banner" style="color:#eeeeee" data-rect="10 410 200 20">Over a gradient</p>
+      <img data-rect="0 600 400 120">
+      <p id="beside" style="color:#eeeeee" data-rect="0 721 200 20">Beside a photo</p>
+    `;
+    const { lowContrastText, unmeasuredContrastText } = collectPageDiagnostics(
+      [],
+    );
+    expect(unmeasuredContrastText).toEqual([
+      {
+        selector: "#headline",
+        text: "Hero headline",
+        reason: "background-image",
+      },
+      {
+        selector: "#badge",
+        text: "Over a drawing",
+        reason: "background-image",
+      },
+      {
+        selector: "#banner",
+        text: "Over a gradient",
+        reason: "background-image",
+      },
+    ]);
+    expect(lowContrastText.map(({ selector }) => selector)).toEqual([
+      "#beside",
     ]);
   });
 });
