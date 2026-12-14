@@ -62,11 +62,12 @@ import {
   resourcePutIfSnapshot,
   resourceDelete,
   resourceDeleteIfCurrent,
+  resourceDeleteSkillIfCurrent,
   resourceList,
   resourceListAccessible,
   resourceListOrganization,
   resourceMove,
-  resourceMoveIfCurrent,
+  resourceMoveSkillIfCurrent,
   resourceStoredPathsTaken,
   resourceStoredSpellings,
   resourceEffectiveContext,
@@ -916,7 +917,9 @@ export async function handleUpdateResource(event: any) {
       setResponseStatus(event, 404);
       return { error: "Trashed skill not found" };
     }
-    const restored = await resourceMoveIfCurrent(existing, restorePath);
+    const restored = await resourceMoveSkillIfCurrent(existing, restorePath, {
+      orgId,
+    });
     if (!restored) {
       setResponseStatus(event, 409);
       return {
@@ -1287,7 +1290,13 @@ export async function handleDeleteResource(event: any) {
     };
   }
 
-  const trashSkill = getQuery(event).trashSkill === "true";
+  const query = getQuery(event);
+  const trashSkill = query.trashSkill === "true";
+  // Settings removes a skill as a whole; the file tree deletes one file.
+  const deleteCurrent = (resource: Resource) =>
+    query.skillFolder === "true" || trashSkill
+      ? resourceDeleteSkillIfCurrent(resource, { orgId })
+      : resourceDeleteIfCurrent(resource);
   if (trashSkill && restorePathForTrashedSkill(existing)) return { ok: true };
   if (trashSkill && (!isSkillPath(existing.path) || isLocalWorkspaceResource)) {
     setResponseStatus(event, 400);
@@ -1296,19 +1305,20 @@ export async function handleDeleteResource(event: any) {
 
   const deleted = trashSkill
     ? Boolean(
-        await resourceMoveIfCurrent(
+        await resourceMoveSkillIfCurrent(
           existing,
           `${SKILL_TRASH_PREFIX}${existing.id}/${existing.path}`,
+          { orgId },
         ),
       )
     : existing.owner === SHARED_OWNER &&
         sharedResourceOwner(orgId) !== SHARED_OWNER &&
         isLegacyOrganizationWorkspaceFile(existing, orgId) &&
         typeof existing.metadata === "string"
-      ? await resourceDeleteIfCurrent(existing)
+      ? await deleteCurrent(existing)
       : isLocalWorkspaceResource
         ? await resourceDelete(id)
-        : await resourceDeleteIfCurrent(existing);
+        : await deleteCurrent(existing);
   if (deleted && existingOrganizationId === orgId) {
     const legacy = await resourceGetByPath(SHARED_OWNER, existing.path, {
       orgId,
@@ -1318,7 +1328,7 @@ export async function handleDeleteResource(event: any) {
       isLegacyOrganizationWorkspaceFile(legacy, orgId) &&
       typeof legacy.metadata === "string"
     ) {
-      await resourceDeleteIfCurrent(legacy);
+      await deleteCurrent(legacy);
     }
   }
   if (!deleted) {
