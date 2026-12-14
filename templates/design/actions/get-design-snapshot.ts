@@ -6,11 +6,14 @@ import { z } from "zod";
 
 import { schema } from "../server/db/index.js";
 import { isAnStudioEnabled } from "../server/lib/an-studio.js";
+import { collectPendingChanges } from "../server/lib/build-frame-changes.js";
 import { buildDesignSnapshot } from "../server/lib/design-snapshot.js";
 import {
   parseDesignTemplateData,
   readDesignTemplateSource,
 } from "../server/lib/design-template-data.js";
+import { readFrameCapture } from "../server/lib/frame-captures.js";
+import { readFrameStatuses } from "../server/lib/frame-status.js";
 import { parseDesignDataBlob, readFusionApp } from "../shared/full-app.js";
 import { lockedLayerSnapshots } from "../shared/locked-layers.js";
 import { resolveScreenFrameType } from "../shared/screen-frame-type.js";
@@ -26,6 +29,50 @@ function designDeepLink(designId: string): string {
 
 function resultChars(value: unknown): number {
   return JSON.stringify(value, null, 2).length;
+}
+
+const EDITOR_ROLES = new Set(["owner", "editor", "admin"]);
+const MAX_UNBUILT_EDITS_PER_FRAME = 20;
+
+async function readCapturedFrames(
+  designId: string,
+  fileIds: string[],
+  canEdit: boolean,
+) {
+  const reads = await Promise.all(
+    fileIds.map(async (fileId) => ({
+      fileId,
+      read: await readFrameCapture(designId, fileId),
+    })),
+  );
+  const captured = reads.flatMap(({ fileId, read }) =>
+    read ? [{ fileId, capture: read.capture }] : [],
+  );
+  if (captured.length === 0) return [];
+  const statuses = await readFrameStatuses(designId);
+  const changes = canEdit ? await collectPendingChanges(designId) : [];
+  return captured.map(({ fileId, capture }) => {
+    const status = statuses.frames[fileId];
+    const frameChanges = changes.filter((change) => change.frameId === fileId);
+    return {
+      fileId,
+      sourcePage: capture.location,
+      codeChanged: status?.codeChanged ?? false,
+      statusUnknown: status?.statusUnknown ?? true,
+      ...(canEdit
+        ? {
+            unbuiltEditCount: frameChanges.length,
+            unbuiltEdits: frameChanges
+              .slice(0, MAX_UNBUILT_EDITS_PER_FRAME)
+              .map(({ property, before, after }) => ({
+                property,
+                before,
+                after,
+              })),
+          }
+        : {}),
+    };
+  });
 }
 
 export default defineAction({
@@ -116,6 +163,13 @@ export default defineAction({
     const boundedFile = requestedFileId || requestedFilename ? files[0] : null;
     const fusionApp = readFusionApp(designData);
     const studioApp = fusionApp && (await isAnStudioEnabled(designId));
+    const capturedFrames = studioApp
+      ? await readCapturedFrames(
+          designId,
+          snapshot.files.map((file) => file.id),
+          EDITOR_ROLES.has(access.role),
+        )
+      : [];
     const resultCap = ctx?.maxResultChars ?? resolveToolMaxResultChars({});
     const describedFiles = files.map((file) => ({
       file,
@@ -201,7 +255,12 @@ export default defineAction({
                 branchName: fusionApp.branchName,
                 status: fusionApp.status,
               },
-              nextRequiredAction: `This design is a Fusion app. Make every requested change by calling send-builder-message with designId ${designId} and the user's request. Never call edit-design, generate-design, or create-file for it.`,
+              capturedFrames,
+              nextRequiredAction:
+                `This design is a Fusion app. Edits the user asks for on a captured frame stay on that frame: change it with edit-design. ` +
+                `Requests about the app itself go to code: call send-builder-message with designId ${designId} and the user's request. ` +
+                "Moving edits between a frame and code happens only when the user asks: build-frame-changes sends frame edits to code, and capture-screen-to-canvas refreshes a frame from code. " +
+                "When you sync, say what you decided and why. When in doubt, keep the user's edits. Never call generate-design or create-file for it.",
             }
           : {}),
       };
