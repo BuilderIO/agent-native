@@ -114,6 +114,9 @@ async function connect(
       actions: served,
       productionActions: served,
       builtinCrossAppTools: false,
+      // As Content's server lists its tools: only the actions that ask to be
+      // listed, with tool-search for the rest.
+      connectorCatalog: [],
       externalAgents: { writes: "allowlisted" },
       directoryProfile: CHATGPT_DIRECTORY_PROFILE,
     },
@@ -330,17 +333,24 @@ describe("create-document's view", () => {
     expect(await everyRow()).toEqual(before);
   });
 
-  it("keeps get-page-view out of the tool list and builds the server only while it never writes", async () => {
-    // Content's own server has tool-search, so an action served for
-    // search stays out of tools/list there.
+  it("lists get-page-view for the view alone, and builds the server only while it never writes", async () => {
+    // Content's own server has tool-search, which takes the actions that are
+    // not listed. A host that checks the list before the view calls a tool
+    // finds get-page-view there, marked for the view and not the model.
     const client = await connect(true, attachToolSearch({ ...actions }));
     const { tools } = await client.listTools();
     const names = tools.map((tool: { name: string }) => tool.name);
     expect(names).toEqual(
       expect.arrayContaining(["create-document", "get-document"]),
     );
-    expect(names).not.toContain("get-page-view");
-    // The view still reads with it through the host.
+    const listed = tools.find(
+      (tool: { name: string }) => tool.name === "get-page-view",
+    );
+    expect(listed).toMatchObject({
+      inputSchema: { properties: { id: { type: "string" } }, required: ["id"] },
+      annotations: { readOnlyHint: true, destructiveHint: false },
+    });
+    expect(listed?._meta?.ui).toEqual({ visibility: ["app"] });
     await createPage(client, { id: "page-view-8" });
     expect(parsePageView(await readAgain(client, "page-view-8"))).toMatchObject(
       { id: "page-view-8", content: BODY },

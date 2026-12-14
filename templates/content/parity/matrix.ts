@@ -870,7 +870,7 @@ export const parityMatrix: ParityRow[] = [
     status: "action-backed",
     actions: ["get-page-view"],
     exception:
-      "get-page-view serves only that view (agentTool: false, mcpTool: \"search\", visible to the app alone), under the caller's own access. Content's own UI never calls it, and agents read pages with get-document.",
+      "get-page-view serves only that view (agentTool: false), under the caller's own access. It is listed for the app alone (visibility [\"app\"]), so a host that checks its tool list lets the view call it. Content's own UI never calls it, and agents read pages with get-document.",
     reliabilityRisk: "none",
     spinePriority: "P2",
     testCoverage: "covered",

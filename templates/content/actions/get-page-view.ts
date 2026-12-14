@@ -11,7 +11,8 @@ import { resolveDocumentAccess } from "./_document-access.js";
 
 // The read create-document's view in a chat makes when the host kept the
 // page from it. It reads what that view draws and nothing more: no view is
-// recorded and no linked source is refreshed.
+// recorded and no linked source is refreshed. It is listed for the view
+// alone, so a host that checks its tool list lets the view call it.
 export default defineAction({
   description:
     "Read a page the way the page view in a chat draws it: its id, title, icon and Markdown body, cut to what one view answer holds, with expiring links to its private images. Records nothing. Agents read pages with get-document.",
@@ -22,7 +23,7 @@ export default defineAction({
   http: false,
   readOnly: true,
   agentTool: false,
-  mcpTool: "search",
+  mcpTool: true,
   mcpApp: { visibility: ["app"] },
   mcpAnnotations: {
     readOnlyHint: true,
