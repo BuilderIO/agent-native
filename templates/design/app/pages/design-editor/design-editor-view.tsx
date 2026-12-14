@@ -551,6 +551,7 @@ export function useDesignEditorView(editor: {
   const spotlight = useSpotlight(id ?? "");
   const previousViewers = useDesignViewers(
     id ?? "",
+    Boolean(design),
     currentUser
       ? {
           avatarUrl: currentUser.avatarUrl,
