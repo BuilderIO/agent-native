@@ -64,7 +64,7 @@ function AppCard({
 }: {
   app: App;
   large?: boolean;
-  palette?: string;
+  palette?: string | undefined;
 }) {
   const t = useT();
   const { locale } = useLocale();
@@ -103,6 +103,7 @@ function AppCard({
             src={asset + "/icons/" + app.icon}
             alt=""
             loading="lazy"
+            decoding="async"
             className="w-2/3 max-w-36 place-self-center drop-shadow-xl"
           />
         )}
@@ -153,8 +154,8 @@ export function AppCarousel() {
   function move(direction: number) {
     const node = rail.current;
     if (!node) return;
-    const first = node.children[0];
-    const next = node.children[2];
+    const first = node.children.item(0);
+    const next = node.children.item(2);
     if (!first || !next) return;
     const step =
       next.getBoundingClientRect().left - first.getBoundingClientRect().left;
