@@ -6,12 +6,12 @@ import {
 import { useEffect, useRef, useState } from "react";
 
 const scenes = {
-  classic: "demo",
-  selection: "selectionBody",
-  install: "installBody",
+  tailored: "demo",
+  connected: "selectionBody",
+  bundle: "installBody",
 } as const;
 export function StoreDemo({
-  scene = "classic",
+  scene = "tailored",
 }: {
   scene?: keyof typeof scenes;
 }) {
@@ -20,7 +20,12 @@ export function StoreDemo({
   const pausedByUser = useRef(false);
   const [playing, setPlaying] = useState(false);
   const description = t(`store.${scenes[scene]}`);
-  const app = scene === "install" ? "T3 Code" : "FigCraft";
+  const app =
+    scene === "bundle"
+      ? "T3 Code"
+      : scene === "connected"
+        ? "FigCraft + DeckCraft"
+        : "FigCraft";
   const src = "/store-preview/" + scene;
 
   useEffect(() => {
@@ -65,7 +70,7 @@ export function StoreDemo({
         src={src + ".mp4"}
         width={1280}
         height={720}
-        preload={scene === "classic" ? "metadata" : "none"}
+        preload={scene === "tailored" ? "metadata" : "none"}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onEmptied={() => setPlaying(false)}

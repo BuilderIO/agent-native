@@ -32,13 +32,13 @@ const frFR = {
       "Dans une application compatible, choisissez Make your own mod et décrivez le changement. Utilisez Connect AI avant l’envoi. Si un outil manque, suivez les instructions du fournisseur puis cliquez sur Retry. Vérifiez les modifications avant de les conserver.",
   },
   store: {
-    title: "Décrivez un changement. Voyez-le dans l’appli.",
+    title: "Des applis qui s’adaptent à vous.",
     tagline:
-      "Téléchargez des applis libres et gratuites. Personnalisez-les avec une consigne ou installez des mods de la communauté.",
-    demo: "Déplacez la barre d’outils de FigCraft en haut et affichez plus de calques.",
-    steps: "Explorez {{total}} applis open source.",
+      "Partez d’applis libres et gratuites. Installez des mods de la communauté ou dites à votre agent quoi changer.",
+    demo: "Installez deux mods dans FigCraft et demandez à Claude un outil pour ne modifier que le texte.",
+    steps: "Toute une boutique d’applis gratuites.",
     start:
-      "Dessinez dans Excalidraw, retouchez vos photos dans PhotoCraft ou développez avec T3 Code.",
+      "De la première esquisse au montage final, trouvez des outils à personnaliser.",
     browseAll: "Voir toutes les applications",
     mods: "Aperçu de la boutique de mods",
     create: "Créez votre application.",
@@ -69,12 +69,12 @@ const frFR = {
     pause: "Suspendre la démo {{app}}",
     play: "Lire la démo {{app}}",
     view: "Voir l’app",
-    selectionTitle: "Modifiez avec un commentaire.",
+    selectionTitle: "Un agent pour toutes vos applis.",
     selectionBody:
-      "Sélectionnez le soleil dans FigCraft et demandez à @Claude de le rendre violet. Le reste de l’affiche reste intact.",
-    installTitle: "Installez des mods de la communauté.",
+      "Mentionnez @Claude dans FigCraft pour modifier l’affiche et l’ajouter à votre présentation sans exporter de fichier.",
+    installTitle: "Choisissez vos mods et installez-les ensemble.",
     installBody:
-      "Avec Simple Sidebar dans T3 Code, épinglez vos discussions et repérez celles qui attendent une réponse.",
+      "Ajoutez à T3 Code une barre latérale simplifiée et une boîte de réception pour les discussions en attente en une seule fois.",
     sidebarMod: "Épinglez vos discussions et repérez les réponses.",
     pickerMod: "Indiquez à votre agent quel élément modifier sur la page.",
     cornersMod: "Réduisez l’arrondi des boutons et des champs.",
