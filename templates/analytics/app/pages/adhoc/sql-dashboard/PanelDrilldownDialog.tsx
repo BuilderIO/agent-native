@@ -105,6 +105,7 @@ export function PanelDrilldownDialog({
       panel.id,
       panel.source,
       panel.sql,
+      panel.chartType,
       panel.config?.drilldown,
     ],
     queryFn: ({ signal }) =>
@@ -114,6 +115,7 @@ export function PanelDrilldownDialog({
           panelId: panel.id,
           panelSource: panel.source,
           panelSql: panel.sql,
+          panelChartType: panel.chartType,
           ...(panel.config?.drilldown != null
             ? { drilldown: panel.config.drilldown }
             : {}),

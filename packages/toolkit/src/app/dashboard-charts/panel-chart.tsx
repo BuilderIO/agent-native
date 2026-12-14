@@ -1363,6 +1363,7 @@ export function ChartPointLimitNote({ limit }: { limit: ChartPointLimit }) {
 }
 
 export interface ChartDatum {
+  /** '' for a metric tile, which is one number rather than a point. */
   x: string;
   /** Set when the row's x is null, which `x` alone can't tell from ''. */
   xIsNull?: true;

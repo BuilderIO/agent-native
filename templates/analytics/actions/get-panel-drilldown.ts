@@ -15,6 +15,13 @@ export default defineAction({
     panelId: z.string().min(1).max(200),
     panelSource: z.string().min(1).max(100),
     panelSql: z.string().min(1).max(50_000),
+    panelChartType: z
+      .string()
+      .max(50)
+      .optional()
+      .describe(
+        "The panel's chart type. A metric tile gets no catalog template, because catalog templates filter on a clicked point.",
+      ),
     drilldown: z
       .object({
         sql: z
@@ -31,7 +38,13 @@ export default defineAction({
         "Panel config.drilldown declaration for BigQuery or first-party SQL; omit to use catalog lookup or aggregate fallback.",
       ),
   }),
-  run: async ({ panelId, panelSource, panelSql, drilldown }) => {
+  run: async ({
+    panelId,
+    panelSource,
+    panelSql,
+    panelChartType,
+    drilldown,
+  }) => {
     if (
       drilldown &&
       panelSource !== "bigquery" &&
@@ -50,7 +63,10 @@ export default defineAction({
     }
     return {
       drilldown:
-        drilldown ?? getFirstPartyDrilldown(panelId, panelSource, panelSql),
+        drilldown ??
+        (panelChartType === "metric"
+          ? null
+          : getFirstPartyDrilldown(panelId, panelSource, panelSql)),
     };
   },
 });
