@@ -104,3 +104,42 @@ test("distinguishes hidden panels, artwork and scrolling from lost content", asy
     "resolved",
   ]);
 });
+
+test("measures contrast of translucent and non-sRGB colors as composited", async ({
+  page,
+}) => {
+  await page.setContent(`
+    <style>
+      body {margin:0;background:white;font:16px sans-serif}
+      #faint {color:rgba(0,0,0,0.45)}
+      #oklch {color:oklch(0.72 0.02 250);background:oklch(0.86 0.02 250)}
+      #night {background:#111}
+      #glass {background:rgba(255,255,255,0.1)}
+      #dim {color:#333}
+      #lit {color:#eee}
+      #gradient {color:#999;background:linear-gradient(#aaa,#888)}
+    </style>
+    <p id="faint">Secondary caption</p>
+    <p id="oklch">Themed label</p>
+    <div id="night"><div id="glass">
+      <span id="dim">Dim on glass</span>
+      <span id="lit">Lit on glass</span>
+    </div></div>
+    <p id="gradient">Over a gradient</p>
+  `);
+  const report = await page.evaluate(collectPageDiagnostics, []);
+  const bySelector = new Map(
+    report.lowContrastText.map((entry) => [entry.selector, entry]),
+  );
+  expect([...bySelector.keys()].sort()).toEqual(["#dim", "#faint", "#oklch"]);
+  expect(bySelector.get("#faint")).toMatchObject({
+    foreground: "rgb(140, 140, 140)",
+    background: "rgb(255, 255, 255)",
+    ratio: 3.36,
+  });
+  expect(bySelector.get("#oklch")?.ratio).toBeLessThan(4.5);
+  expect(bySelector.get("#dim")).toMatchObject({
+    foreground: "rgb(51, 51, 51)",
+    background: "rgb(41, 41, 41)",
+  });
+});

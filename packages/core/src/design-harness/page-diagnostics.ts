@@ -43,8 +43,8 @@ export interface DiagnosticsTargetBounds {
  * Measures a rendered page for layout and legibility defects: clipped text,
  * horizontal and container overflow, low-contrast text, broken images, and
  * zero-size or off-screen text. `targetNodeIds` resolve by
- * `data-agent-native-node-id` or `id`; each reports `resolved` with its bounds,
- * or `missing` or `ambiguous` with `bounds: null`.
+ * `data-agent-native-node-id` or `id`; each reports `resolved`, `missing` or
+ * `ambiguous` with its bounds.
  *
  * Pass the function itself to `page.evaluate` (Playwright or Puppeteer), which
  * serializes it with `Function#toString()` and runs it in the page. Its body
@@ -84,40 +84,79 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
   }
 
   type Rgb = [number, number, number];
+  type Rgba = [number, number, number, number];
   function contrastRatio(fg: Rgb, bg: Rgb): number {
     const l1 = relativeLuminance(fg[0], fg[1], fg[2]) + 0.05;
     const l2 = relativeLuminance(bg[0], bg[1], bg[2]) + 0.05;
     return l1 > l2 ? l1 / l2 : l2 / l1;
   }
 
-  function parseRgb(color: string): Rgb | null {
-    const m = color.match(
-      /rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+))?\)/,
-    );
-    if (!m) return null;
-    if (Number(m[4]) === 0) return null;
-    return [Number(m[1]), Number(m[2]), Number(m[3])];
-  }
-
-  function isUnreadableOpaqueColor(color: string): boolean {
-    const value = color.trim().toLowerCase();
-    if (!value || value === "transparent") return false;
-    if (parseRgb(value)) return false;
-    return !/^(?:rgba?|oklch|color)\([^)]*(?:,|\/)\s*0(?:\.0+)?%?\s*\)$/.test(
-      value,
-    );
-  }
-
-  function effectiveBackground(el: Element): Rgb | null {
-    let node: Element | null = el;
-    while (node) {
-      const style = getComputedStyle(node);
-      const rgb = parseRgb(style.backgroundColor);
-      if (rgb) return rgb;
-      if (isUnreadableOpaqueColor(style.backgroundColor)) return null;
-      node = node.parentElement;
+  // Computed colors keep the author's color space (oklch, color(), lab), so
+  // let a canvas convert them to sRGB rather than parsing each syntax.
+  let colorContext: CanvasRenderingContext2D | null | undefined;
+  function resolveColor(color: string): Rgba | null {
+    if (colorContext === undefined) {
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 1;
+      colorContext = canvas.getContext("2d", { willReadFrequently: true });
     }
-    return [255, 255, 255];
+    const ctx = colorContext;
+    if (!ctx) return null;
+    // An unparseable fillStyle is ignored silently; two different sentinels
+    // tell that apart from a color that happens to equal one of them.
+    // guard:allow-raw-color — Canvas parse sentinels, never rendered.
+    const parses = ["#010203", "#040506"].some((sentinel) => {
+      ctx.fillStyle = sentinel;
+      ctx.fillStyle = color;
+      return ctx.fillStyle !== sentinel;
+    });
+    if (!parses) return null;
+    ctx.clearRect(0, 0, 1, 1);
+    ctx.fillRect(0, 0, 1, 1);
+    const { data } = ctx.getImageData(0, 0, 1, 1);
+    const [r, g, b, a] = [data.at(0), data.at(1), data.at(2), data.at(3)];
+    if (
+      r === undefined ||
+      g === undefined ||
+      b === undefined ||
+      a === undefined
+    )
+      return null;
+    return [r, g, b, a / 255];
+  }
+
+  function over(top: Rgba, below: Rgb): Rgb {
+    const [r, g, b, a] = top;
+    return [
+      r * a + below[0] * (1 - a),
+      g * a + below[1] * (1 - a),
+      b * a + below[2] * (1 - a),
+    ];
+  }
+
+  // Flattens translucent backgrounds down the ancestor chain onto the first
+  // opaque one, or the white canvas default. A background image or gradient
+  // in that chain has no single color, so the element is not measured.
+  function compositedBackground(el: Element): Rgb | null {
+    const layers: Rgba[] = [];
+    let below: Rgb = [255, 255, 255];
+    for (let node: Element | null = el; node; node = node.parentElement) {
+      const style = getComputedStyle(node);
+      if (style.backgroundImage !== "none") return null;
+      const layer = resolveColor(style.backgroundColor);
+      if (!layer) return null;
+      if (layer[3] === 1) {
+        below = [layer[0], layer[1], layer[2]];
+        break;
+      }
+      if (layer[3] > 0) layers.push(layer);
+    }
+    return layers.reduceRight((under, layer) => over(layer, under), below);
+  }
+
+  function cssRgb([r, g, b]: Rgb): string {
+    // guard:allow-raw-color — Report the measured page color in the contrast diagnostic.
+    return `rgb(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)})`;
   }
 
   function bounds({ x, y, width, height }: DOMRect): DiagnosticsBounds {
@@ -303,9 +342,11 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
         .trim();
       if (label.length >= 2 && rect.width > 0 && rect.height > 0) {
         const style = getComputedStyle(el);
-        const fg = parseRgb(style.color);
-        const bg = fg ? effectiveBackground(el) : null;
-        if (fg && bg) {
+        // Transparent text is painted another way (background-clip: text).
+        const text = resolveColor(style.color);
+        const bg = text && text[3] > 0 ? compositedBackground(el) : null;
+        if (text && bg) {
+          const fg = over(text, bg);
           const ratio = contrastRatio(fg, bg);
           const fontSizePx = Number.parseFloat(style.fontSize || "16");
           const fontWeight = Number.parseInt(style.fontWeight || "400", 10);
@@ -318,9 +359,8 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
               text: label.slice(0, 60),
               ratio: Math.round(ratio * 100) / 100,
               requiredRatio: required,
-              foreground: style.color,
-              // guard:allow-raw-color — Report the measured page background in the contrast diagnostic.
-              background: `rgb(${bg[0]}, ${bg[1]}, ${bg[2]})`,
+              foreground: cssRgb(fg),
+              background: cssRgb(bg),
             });
             contrastCount++;
           }

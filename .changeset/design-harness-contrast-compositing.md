@@ -1,0 +1,5 @@
+---
+"@agent-native/core": patch
+---
+
+Behavior change: `collectPageDiagnostics` from `@agent-native/core/design-harness` now measures contrast the way the page actually paints it, so Design reports contrast findings it missed before. Translucent text and backgrounds are composited down the ancestor chain instead of being read as opaque, and colors in any CSS color space (such as `oklch()` and `color()`) are measured instead of skipped. Text over a background image or gradient is no longer measured against a guessed color. `foreground` and `background` in each finding now hold the composited `rgb()` colors.
