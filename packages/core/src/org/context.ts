@@ -919,7 +919,11 @@ export async function createOrganization(
     id?: string;
     identityAuthority?: string;
     identityId?: string;
-    /** The creating caller's request; see `setActiveOrgId`. */
+    /**
+     * The creating caller's request; see `setActiveOrgId`. Under restricted
+     * creation its session also says whether the email is confirmed, which
+     * apps with their own sign-in have no account row to tell.
+     */
     event?: H3Event;
     activate?: boolean;
   } = {},

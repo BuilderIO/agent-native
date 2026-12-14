@@ -526,7 +526,7 @@ describe("org handlers", () => {
         "Client",
         "member@example.test",
         "owner",
-        expect.anything(),
+        expect.objectContaining({ event: expect.anything() }),
       );
     });
 

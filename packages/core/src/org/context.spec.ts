@@ -2183,6 +2183,26 @@ describe("createOrganization", () => {
           event: makeEvent(),
         }),
       ).rejects.toBeInstanceOf(ForbiddenError);
+      expect(mockExecute.mock.calls[0][0].sql).toContain('FROM "user"');
+      expect(inserted()).toBe(false);
+    });
+
+    it("lets the session's unconfirmed email outweigh a confirmed account row", async () => {
+      registerOrgCreationPolicy({
+        id: "owners",
+        allow: () => ({ status: "allowed" }),
+      });
+      mockGetSession.mockResolvedValue({
+        email: "owner@client.test",
+        emailVerified: false,
+      });
+      queueSelect([{ 1: 1 }]);
+
+      await expect(
+        createOrganization("Client", "owner@client.test", "owner", {
+          event: makeEvent(),
+        }),
+      ).rejects.toBeInstanceOf(ForbiddenError);
       expect(inserted()).toBe(false);
     });
 

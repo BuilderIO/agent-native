@@ -51,7 +51,7 @@ async function isEmailConfirmed(
   if (event) {
     const { getSession } = await import("../server/auth.js");
     const session = await getSession(event);
-    if (session?.email?.trim().toLowerCase() === email) {
+    if (session?.email.trim().toLowerCase() === email) {
       return session.emailVerified === true;
     }
   }
