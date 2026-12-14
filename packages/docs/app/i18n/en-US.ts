@@ -30,18 +30,15 @@ const enUS = {
       "In a supported app, choose Make your own mod and describe a change. Connect AI before sending. If a tool is missing, follow the provider’s installation instructions and choose Retry. Review the changes before you keep them.",
   },
   store: {
-    title: "Apps that adapt to every person",
+    title: "Describe a change. See it in the app.",
     tagline:
-      "Install mods or describe a change and watch your agent build it in the app.",
-    demo: "Concept preview · Change the tools you work with.",
-    steps: "One agent, many apps.",
+      "Download free, open-source apps. Customize them with a prompt or install mods from the community.",
+    demo: "Move FigCraft’s toolbar to the top and fit more layers in the sidebar.",
+    steps: "Explore {{total}} open-source apps.",
     start:
-      "Browse open-source apps and see which ones you can customize in Agent-Native.",
+      "Sketch a flow in Excalidraw, edit photos in PhotoCraft, or build software with T3 Code.",
     browseAll: "Browse all apps",
     mods: "Mod Store preview",
-    ask: "Describe a change. See it in the app.",
-    focus:
-      "“Move my toolbar to the top and add a Text only button so I can edit copy without grabbing the artwork.”",
     create: "Create your own app.",
     framework:
       "Build with the Agent-Native framework so people and agents can use the same tools, work on the same data, and customize the app together.",
@@ -69,12 +66,12 @@ const enUS = {
     pause: "Pause {{app}} demo",
     play: "Play {{app}} demo",
     view: "View app",
-    selectionTitle: "Point to what you mean.",
+    selectionTitle: "Edit with a comment.",
     selectionBody:
-      "In supported apps, selections appear in chat by default. In this concept, tagging @Claude in a comment changes just the sun.",
-    installTitle: "Install a feature. Keep it if it works.",
+      "Select the sun in FigCraft and ask @Claude to turn it violet. The rest of the poster stays the same.",
+    installTitle: "Install mods other people made.",
     installBody:
-      "Try Simple Sidebar in T3 Code. Review the change, preview it in the app, then keep it or roll back.",
+      "Add Simple Sidebar to T3 Code to pin your favorite chats and see which ones need a reply.",
     sidebarMod: "Pin your chats and spot replies at a glance.",
     pickerMod: "Point to a page element to show your agent what to change.",
     cornersMod: "Give buttons and fields sharper corners.",

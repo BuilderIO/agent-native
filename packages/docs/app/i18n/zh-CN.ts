@@ -32,16 +32,14 @@ const zhCN = {
       "在支持的应用中选择 Make your own mod 并描述改动。发送前通过 Connect AI 连接服务。若缺少工具，请按服务商的说明安装并选择 Retry。保留前请检查改动。",
   },
   store: {
-    title: "适合每个人的应用",
-    tagline: "用智能体下载和修改应用。",
-    demo: "概念演示 · 定制你的工具。",
-    steps: "下载、改装、提需求。",
-    start: "从你本来就想用的开源应用开始。",
+    title: "说出想改的地方，在应用中看到变化。",
+    tagline: "下载免费开源应用。用提示词自定义，或安装社区制作的模组。",
+    demo: "把 FigCraft 工具栏移到顶部，在侧栏显示更多图层。",
+    steps: "探索 {{total}} 款开源应用。",
+    start:
+      "用 Excalidraw 绘制流程图，用 PhotoCraft 编辑照片，或用 T3 Code 开发软件。",
     browseAll: "浏览所有应用",
     mods: "模组商店预览",
-    ask: "说出你想要的功能。",
-    focus:
-      "“把工具栏移到顶部，加一个仅文本按钮，这样修改文案时就不会误拖插画。”",
     create: "创建自己的应用。",
     framework:
       "使用 Agent-Native 框架，让人和智能体共享工具和数据，一起定制应用。",
@@ -69,12 +67,12 @@ const zhCN = {
     pause: "暂停 {{app}} 演示",
     play: "播放 {{app}} 演示",
     view: "查看应用",
-    selectionTitle: "选中你想改的内容。",
+    selectionTitle: "用评论编辑。",
     selectionBody:
-      "选中的对象会出现在聊天中。在此概念演示中，在评论里提及 @Claude 就能只修改太阳。",
-    installTitle: "先试用，再决定是否保留。",
+      "在 FigCraft 中选中太阳，让 @Claude 把它改成紫色。海报的其他部分保持不变。",
+    installTitle: "安装社区制作的模组。",
     installBody:
-      "在 T3 Code 中试用 Simple Sidebar。查看改动，在应用中预览，再保留或回退。",
+      "为 T3 Code 添加 Simple Sidebar，置顶常用对话，一眼看出哪些需要回复。",
     sidebarMod: "置顶聊天，一眼看到回复。",
     pickerMod: "指出要让智能体修改的页面元素。",
     cornersMod: "减少按钮和输入框的圆角。",

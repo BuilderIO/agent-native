@@ -32,16 +32,15 @@ const frFR = {
       "Dans une application compatible, choisissez Make your own mod et décrivez le changement. Utilisez Connect AI avant l’envoi. Si un outil manque, suivez les instructions du fournisseur puis cliquez sur Retry. Vérifiez les modifications avant de les conserver.",
   },
   store: {
-    title: "Des applications qui s’adaptent à chacun",
-    tagline: "Téléchargez et modifiez des applications avec des agents.",
-    demo: "Aperçu du concept · Adaptez vos outils.",
-    steps: "Téléchargez. Modifiez. Demandez.",
-    start: "Partez d’une application libre qui vous plaît déjà.",
+    title: "Décrivez un changement. Voyez-le dans l’appli.",
+    tagline:
+      "Téléchargez des applis libres et gratuites. Personnalisez-les avec une consigne ou installez des mods de la communauté.",
+    demo: "Déplacez la barre d’outils de FigCraft en haut et affichez plus de calques.",
+    steps: "Explorez {{total}} applis open source.",
+    start:
+      "Dessinez dans Excalidraw, retouchez vos photos dans PhotoCraft ou développez avec T3 Code.",
     browseAll: "Voir toutes les applications",
     mods: "Aperçu de la boutique de mods",
-    ask: "Demandez la fonction qui vous manque.",
-    focus:
-      "« Place la barre en haut et ajoute un bouton Texte seul pour modifier le texte sans déplacer les illustrations. »",
     create: "Créez votre application.",
     framework:
       "Avec le framework Agent-Native, utilisateurs et agents partagent outils et données pour personnaliser l’application ensemble.",
@@ -70,12 +69,12 @@ const frFR = {
     pause: "Suspendre la démo {{app}}",
     play: "Lire la démo {{app}}",
     view: "Voir l’app",
-    selectionTitle: "Montrez ce que vous voulez changer.",
+    selectionTitle: "Modifiez avec un commentaire.",
     selectionBody:
-      "Sélectionnez un objet pour le joindre au chat. Dans cette démo, un commentaire adressé à @Claude modifie uniquement le soleil.",
-    installTitle: "Testez une fonction avant de la garder.",
+      "Sélectionnez le soleil dans FigCraft et demandez à @Claude de le rendre violet. Le reste de l’affiche reste intact.",
+    installTitle: "Installez des mods de la communauté.",
     installBody:
-      "Essayez Simple Sidebar dans T3 Code. Examinez la modification, testez-la dans l’app puis gardez-la ou annulez-la.",
+      "Avec Simple Sidebar dans T3 Code, épinglez vos discussions et repérez celles qui attendent une réponse.",
     sidebarMod: "Épinglez vos discussions et repérez les réponses.",
     pickerMod: "Indiquez à votre agent quel élément modifier sur la page.",
     cornersMod: "Réduisez l’arrondi des boutons et des champs.",

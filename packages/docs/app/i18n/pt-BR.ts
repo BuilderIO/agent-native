@@ -32,16 +32,15 @@ const ptBR = {
       "Em um aplicativo compatível, escolha Make your own mod e descreva a alteração. Use Connect AI antes de enviar. Se faltar uma ferramenta, siga as instruções de instalação do provedor e selecione Retry. Confira as alterações antes de mantê-las.",
   },
   store: {
-    title: "Aplicativos que se adaptam a cada pessoa",
-    tagline: "Baixe e modifique aplicativos com agentes.",
-    demo: "Prévia do conceito · Personalize suas ferramentas.",
-    steps: "Baixe. Modifique. Peça.",
-    start: "Comece com um aplicativo de código aberto que você já quer usar.",
+    title: "Descreva uma mudança. Veja o resultado no app.",
+    tagline:
+      "Baixe apps gratuitos de código aberto. Personalize com um prompt ou instale mods da comunidade.",
+    demo: "Mova a barra de ferramentas do FigCraft para cima e veja mais camadas na lateral.",
+    steps: "Explore {{total}} apps de código aberto.",
+    start:
+      "Desenhe fluxos no Excalidraw, edite fotos no PhotoCraft ou programe com o T3 Code.",
     browseAll: "Ver todos os aplicativos",
     mods: "Prévia da loja de mods",
-    ask: "Peça o recurso que você queria.",
-    focus:
-      "“Mova a barra para cima e adicione um botão Só texto para editar sem arrastar a arte.”",
     create: "Crie seu próprio aplicativo.",
     framework:
       "Com o framework Agent-Native, pessoas e agentes usam as mesmas ferramentas e dados para personalizar o aplicativo juntos.",
@@ -70,12 +69,12 @@ const ptBR = {
     pause: "Pausar demonstração do {{app}}",
     play: "Reproduzir demonstração do {{app}}",
     view: "Ver app",
-    selectionTitle: "Mostre o que quer mudar.",
+    selectionTitle: "Edite com um comentário.",
     selectionBody:
-      "Selecione um objeto para vê-lo no chat. Neste conceito, mencionar @Claude em um comentário altera só o sol.",
-    installTitle: "Experimente antes de manter.",
+      "Selecione o sol no FigCraft e peça ao @Claude para deixá-lo violeta. O resto do pôster fica intacto.",
+    installTitle: "Instale mods da comunidade.",
     installBody:
-      "Teste Simple Sidebar no T3 Code. Revise a alteração, confira a prévia no app e mantenha ou reverta a mudança.",
+      "Com o Simple Sidebar no T3 Code, fixe conversas e veja quais precisam de resposta.",
     sidebarMod: "Fixe conversas e veja respostas rapidamente.",
     pickerMod: "Mostre ao agente qual elemento da página alterar.",
     cornersMod: "Deixe os cantos de botões e campos mais retos.",
