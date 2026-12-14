@@ -312,6 +312,39 @@ describe("screenshot image handoff", () => {
     );
   });
 
+  it("counts contrast pairs and broken images once for the page, not per width", async () => {
+    const { page } = mockBrowser(vi.fn().mockResolvedValue(Buffer.from("png")));
+    const pair = {
+      selector: "#cta",
+      text: "Buy",
+      ratio: 2.1,
+      requiredRatio: 4.5,
+      foreground: "rgb(170, 170, 170)",
+      background: "rgb(255, 255, 255)",
+    };
+    page.evaluate
+      .mockResolvedValueOnce({
+        ...diagnostics,
+        lowContrastText: [pair],
+        brokenImages: ["/hero.png"],
+        clippedText: [{ selector: "#title" }],
+      })
+      .mockResolvedValueOnce({
+        ...diagnostics,
+        lowContrastText: [pair, { ...pair, selector: "#footer" }],
+        brokenImages: ["/hero.png"],
+        clippedText: [{ selector: "#title" }],
+      });
+
+    const result = await action.run(
+      { fileId: "file_1", widths: [600, 375] },
+      { caller: "tool", actionName: "take-design-screenshot" },
+    );
+
+    // Two contrast pairs and one image for the page; clipping stays per width.
+    expect(result.summary.totalDiagnosticIssues).toBe(5);
+  });
+
   it("counts text it could not measure for contrast as an issue to check by eye", async () => {
     const { page } = mockBrowser(vi.fn().mockResolvedValue(Buffer.from("png")));
     page.evaluate.mockResolvedValue({
