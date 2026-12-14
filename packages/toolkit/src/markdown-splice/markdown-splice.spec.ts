@@ -281,6 +281,23 @@ describe("block changes", () => {
     );
   });
 
+  it("keeps two spaces typed in a row, and the file's own line wrapping", () => {
+    // A word deleted from between two spaces leaves both.
+    expect(write("alpha beta gamma\ndelta\n", "alpha  gamma delta\n")).toBe(
+      "alpha  gamma\ndelta\n",
+    );
+    expect(write("alpha beta\ngamma\n", "alpha  beta gamma\n")).toBe(
+      "alpha  beta\ngamma\n",
+    );
+    expect(
+      write(
+        "Run on [Nitro](https://nitro.build).\n",
+        "Run on  it [Nitro](https://nitro.build).\n",
+      ),
+    ).toBe("Run on  it [Nitro](https://nitro.build).\n");
+    expect(write("alpha  beta\n", "alpha beta\n")).toBe("alpha beta\n");
+  });
+
   it("writes a body into a file that only has frontmatter", () => {
     const only = "---\ntitle: Only\n---\n";
     expect(write(only, "")).toBe(only);

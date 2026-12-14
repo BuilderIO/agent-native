@@ -26,6 +26,10 @@ export function contentChildren(node: MdNode): MdNode[] {
 
 const normalizeEol = (value: string) => value.replace(/\r\n?/g, "\n");
 const normalizeSpace = (value: string) => value.replace(/[ \t\r\n]+/g, " ");
+// Where a paragraph wraps is layout, but spaces typed on one line are text:
+// Markdown keeps both of two spaces in a row, and so do editors that read it.
+const normalizeWrap = (value: string) =>
+  value.replace(/[ \t]*(?:\r\n|\r|\n)[ \t]*/g, " ");
 
 function referenceTarget(
   node: MdNode,
@@ -52,12 +56,12 @@ function canonicalChildren(node: MdNode, definitions: Definitions): unknown[] {
       continue;
     }
     if (pendingText !== null) {
-      out.push(["text", normalizeSpace(pendingText)]);
+      out.push(["text", normalizeWrap(pendingText)]);
       pendingText = null;
     }
     out.push(canonical(child, definitions));
   }
-  if (pendingText !== null) out.push(["text", normalizeSpace(pendingText)]);
+  if (pendingText !== null) out.push(["text", normalizeWrap(pendingText)]);
   return out;
 }
 
@@ -65,7 +69,7 @@ export function canonical(node: MdNode, definitions: Definitions): unknown {
   const value = node.value ?? "";
   switch (node.type) {
     case "text":
-      return ["text", normalizeSpace(value)];
+      return ["text", normalizeWrap(value)];
     case "inlineCode":
       return ["inlineCode", value.replace(/\r\n?|\n/g, " ")];
     case "html":

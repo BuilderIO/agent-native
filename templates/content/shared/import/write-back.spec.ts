@@ -1,0 +1,529 @@
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+
+import { describe, expect, it } from "vitest";
+
+import type { PMDoc, PMNode } from "../nfm";
+import { newTablePaddingBudget, parseMarkdownImport } from "./markdown";
+import { README_MD, RELEASE_NOTES_MD } from "./markdown-import.fixtures";
+import {
+  alignBlocks,
+  type FileReferences,
+  type PageEdit,
+  readSyncedPage,
+  relativePath,
+  type WritePageResult,
+  writePageToMarkdownFile,
+} from "./write-back";
+
+const NO_REFERENCES: FileReferences = {
+  assets: {},
+  links: {},
+  pages: new Map(),
+};
+
+function synced(
+  original: string,
+  sourcePath = "docs/guide.md",
+  references = NO_REFERENCES,
+) {
+  const page = readSyncedPage({ original, sourcePath, references });
+  const edit: PageEdit = {
+    doc: structuredClone(page.doc),
+    title: page.title,
+    description: page.description,
+    icon: page.icon,
+  };
+  const write = (
+    change: (page: PageEdit) => void,
+    frontmatter?: Parameters<typeof writePageToMarkdownFile>[0]["frontmatter"],
+  ): WritePageResult => {
+    const next = structuredClone(edit);
+    change(next);
+    return writePageToMarkdownFile({
+      original,
+      sourcePath,
+      references,
+      page: next,
+      frontmatter,
+    });
+  };
+  return { page, edit, write };
+}
+
+function written(result: WritePageResult): string {
+  if (!result.ok)
+    throw new Error(`refused (${result.reason}): ${result.message}`);
+  return result.text;
+}
+
+function text(value: string): PMNode {
+  return { type: "text", text: value };
+}
+
+function paragraph(value: string): PMNode {
+  return { type: "paragraph", content: [text(value)] };
+}
+
+/** Every text node holding `from`, in document order. */
+function textNodes(doc: PMDoc, from: string): PMNode[] {
+  const found: PMNode[] = [];
+  const visit = (nodes: readonly PMNode[]) => {
+    for (const node of nodes) {
+      if (node.type === "text" && node.text?.includes(from)) found.push(node);
+      if (node.content) visit(node.content);
+    }
+  };
+  visit(doc.content);
+  return found;
+}
+
+function replaceText(doc: PMDoc, from: string, to: string) {
+  const [node] = textNodes(doc, from);
+  if (!node) throw new Error(`no text "${from}"`);
+  node.text = node.text!.replace(from, to);
+}
+
+describe("writing a page back to its Markdown file", () => {
+  it("leaves the file byte for byte when the page is unchanged", () => {
+    for (const original of [
+      README_MD,
+      RELEASE_NOTES_MD,
+      "# Title\r\n\r\nWindows   line endings\r\nwrapped here.\r\n",
+      "﻿No heading, a byte order mark.\n",
+      "",
+    ]) {
+      const { write } = synced(original);
+      const result = write(() => {});
+      expect(written(result)).toBe(original);
+      expect(result.ok && result.changed).toBe(false);
+    }
+  });
+
+  it("changes only the words of an edited paragraph, keeping its wrapping and line endings", () => {
+    const original = [
+      "# Guide",
+      "",
+      "The first paragraph is wrapped",
+      "across two lines on purpose.",
+      "",
+      "*  A list item, with an odd marker.",
+      "",
+    ].join("\r\n");
+    const { write } = synced(original);
+    const text = written(
+      write((page) => replaceText(page.doc, "on purpose", "by hand")),
+    );
+    expect(text).toBe(original.replace("on purpose", "by hand"));
+  });
+
+  it("writes an inserted block between the lines around it", () => {
+    const original = "# Guide\n\nIntro.\n\n## Setup\n\nRun it.\n";
+    const { write } = synced(original);
+    const text = written(
+      write((page) =>
+        page.doc.content.splice(1, 0, paragraph("A new **note**.")),
+      ),
+    );
+    expect(text).toBe(
+      "# Guide\n\nIntro.\n\nA new \\*\\*note\\*\\*.\n\n## Setup\n\nRun it.\n",
+    );
+  });
+
+  it("removes a deleted block with its own lines", () => {
+    const original = "# Guide\n\nKeep.\n\nDrop this one.\n\nKeep too.\n";
+    const { write } = synced(original);
+    const text = written(
+      write((page) => {
+        page.doc.content = page.doc.content.filter(
+          (block) => !JSON.stringify(block).includes("Drop"),
+        );
+      }),
+    );
+    expect(text).toBe("# Guide\n\nKeep.\n\nKeep too.\n");
+  });
+
+  it("keeps raw HTML and link definitions when text is added at the end", () => {
+    const { write } = synced(README_MD, "README.md");
+    const text = written(
+      write((page) => page.doc.content.push(paragraph("Added at the end."))),
+    );
+    expect(text).toBe(
+      README_MD.replace("\n[docs]: ", "\nAdded at the end.\n\n[docs]: "),
+    );
+  });
+
+  it("keeps two spaces typed in a row, and the file's line wrapping", () => {
+    const original = "One big two three\nfour five.\n";
+    const { write } = synced(original);
+    expect(written(write((page) => replaceText(page.doc, "big", "")))).toBe(
+      "One  two three\nfour five.\n",
+    );
+    expect(
+      written(
+        write((page) => replaceText(page.doc, "four five", "four  five")),
+      ),
+    ).toBe("One big two three\nfour  five.\n");
+  });
+
+  it("edits Markdown between HTML tags without touching the tags", () => {
+    const original =
+      '<div align="center">\n\nCentered **text**.\n\n</div>\n\nAfter.\n';
+    const { write } = synced(original);
+    const result = write((page) => replaceText(page.doc, "Centered", "Middle"));
+    expect(written(result)).toBe(original.replace("Centered", "Middle"));
+  });
+
+  it("refuses an edit to text that came from raw HTML", () => {
+    const original = '<p align="center">Centered words.</p>\n\nAfter.\n';
+    const { write } = synced(original);
+    const result = write((page) => replaceText(page.doc, "Centered", "Middle"));
+    expect(!result.ok && result.reason).toBe("locked-syntax-changed");
+  });
+
+  describe("the title", () => {
+    it("rewrites the opening heading the title came from", () => {
+      const original = "# Old title\n\nBody.\n";
+      const { write } = synced(original);
+      expect(written(write((page) => (page.title = "New *title*")))).toBe(
+        "# New \\*title\\*\n\nBody.\n",
+      );
+    });
+
+    it("sets the frontmatter title, and the heading that repeats it", () => {
+      const original =
+        "---\ntitle: Old\nowner: sam # keep\n---\n# Old\n\nBody.\n";
+      const { write } = synced(original);
+      expect(written(write((page) => (page.title = "New")))).toBe(
+        "---\ntitle: New\nowner: sam # keep\n---\n# New\n\nBody.\n",
+      );
+    });
+
+    it("gives a page titled by its filename a heading of its own", () => {
+      const original = "Just text.\n";
+      const { page, write } = synced(original, "docs/setup-notes.md");
+      expect(page.titleSource).toBe("filename");
+      expect(written(write((page) => (page.title = "Setup")))).toBe(
+        "# Setup\n\nJust text.\n",
+      );
+    });
+
+    it("writes the description and icon to the keys the file uses", () => {
+      const original = "---\nDescription: Old words\n---\nBody.\n";
+      const { write } = synced(original);
+      expect(
+        written(
+          write((page) => {
+            page.description = "New words";
+            page.icon = "🚀";
+          }),
+        ),
+      ).toBe("---\nDescription: New words\nicon: 🚀\n---\nBody.\n");
+    });
+
+    it("refuses an icon the file can't hold", () => {
+      const { write } = synced("Body.\n");
+      const result = write((page) => (page.icon = "https://example.com/i.png"));
+      expect(result.ok).toBe(false);
+      expect(!result.ok && result.reason).toBe("not-markdown");
+    });
+
+    it("passes other frontmatter changes through", () => {
+      const original = "---\nstatus: draft\n---\nBody.\n";
+      const { write } = synced(original);
+      expect(written(write(() => {}, { set: { status: "done" } }))).toBe(
+        "---\nstatus: done\n---\nBody.\n",
+      );
+    });
+  });
+
+  describe("links and images", () => {
+    const references: FileReferences = {
+      assets: { "docs/img/shot.png": "/api/private-media/shot" },
+      links: { "docs/other.md": "page-other" },
+      pages: new Map([
+        ["docs/other.md", "page-other"],
+        ["notes/far.md", "page-far"],
+      ]),
+    };
+
+    it("writes links to other pages and stored images back as the paths the file used", () => {
+      const original =
+        "Read [the other](./other.md#setup) page.\n\n![Shot](img/shot.png)\n\nEnd.\n";
+      const { edit, write } = synced(original, "docs/guide.md", references);
+      expect(JSON.stringify(edit.doc)).toContain("/page/page-other#setup");
+      expect(JSON.stringify(edit.doc)).toContain("/api/private-media/shot");
+      const text = written(
+        write((page) => {
+          replaceText(page.doc, "Read ", "Now read ");
+          replaceText(page.doc, "End", "The end");
+        }),
+      );
+      expect(text).toBe(
+        "Now read [the other](./other.md#setup) page.\n\n![Shot](img/shot.png)\n\nThe end.\n",
+      );
+    });
+
+    it("writes a new link to a page in the folder as a relative path", () => {
+      const { write } = synced("Intro.\n", "docs/guide.md", references);
+      const text = written(
+        write((page) =>
+          page.doc.content.push({
+            type: "paragraph",
+            content: [
+              {
+                type: "text",
+                text: "far",
+                marks: [{ type: "link", attrs: { href: "/page/page-far" } }],
+              },
+            ],
+          }),
+        ),
+      );
+      expect(text).toBe("Intro.\n\n[far](../notes/far.md)\n");
+    });
+
+    it("refuses an image added in Content, which the repository doesn't have", () => {
+      const { write } = synced("Intro.\n", "docs/guide.md", references);
+      const result = write((page) =>
+        page.doc.content.push({
+          type: "image",
+          attrs: { src: "/api/private-media/new-upload", alt: "New" },
+        }),
+      );
+      expect(result.ok).toBe(false);
+      expect(!result.ok && result.message).toContain(
+        "an image added in Content",
+      );
+    });
+
+    it("computes relative paths between folders", () => {
+      expect(relativePath("a/b/c.md", "a/b/d.md")).toBe("d.md");
+      expect(relativePath("a/b/c.md", "a/e/f.md")).toBe("../e/f.md");
+      expect(relativePath("c.md", "a/my file.md")).toBe("a/my%20file.md");
+    });
+  });
+
+  describe("blocks Markdown reads its own way", () => {
+    it("keeps a list's untouched items as written when one item changes", () => {
+      const original = "Steps:\n\n* one\n* two `code`\n*   three\n- [ ] task\n";
+      const { write } = synced(original);
+      expect(
+        written(write((page) => replaceText(page.doc, "one", "first"))),
+      ).toBe(original.replace("one", "first"));
+    });
+
+    it("ticks a task", () => {
+      const original = "- [ ] buy milk\n- [x] done\n";
+      const { write } = synced(original);
+      const text = written(
+        write((page) => {
+          const list = page.doc.content[0];
+          list.content![0].attrs = { checked: true };
+        }),
+      );
+      expect(text).toBe("- [x] buy milk\n- [x] done\n");
+    });
+
+    it("writes two lists as the one list Content stores when the heading between them goes", () => {
+      const original = "1. a\n2. b\n\n## Next\n\n1. c\n2. d\n";
+      const { write } = synced(original);
+      const text = written(
+        write((page) => {
+          page.doc.content = page.doc.content.filter(
+            (b) => b.type !== "heading",
+          );
+        }),
+      );
+      expect(text).toBe("1. a\n2. b\n3. c\n4. d\n");
+    });
+
+    it("edits inside a GitHub alert", () => {
+      const original = "> [!WARNING]\n> Back up first.\n\nAfter.\n";
+      const { edit, write } = synced(original);
+      expect(edit.doc.content[0].type).toBe("notionCallout");
+      expect(
+        written(write((page) => replaceText(page.doc, "first", "today"))),
+      ).toBe(original.replace("first", "today"));
+    });
+
+    it("writes a new toggle as details", () => {
+      const { write } = synced("Intro.\n");
+      const out = written(
+        write((page) =>
+          page.doc.content.push({
+            type: "notionToggle",
+            content: [
+              { type: "notionToggleSummary", content: [text("More <info>")] },
+              paragraph("Hidden."),
+            ],
+          }),
+        ),
+      );
+      expect(out).toBe(
+        "Intro.\n\n<details>\n<summary>More &lt;info&gt;</summary>\n\nHidden.\n\n</details>\n",
+      );
+    });
+
+    it("keeps formatting that spans a link as one run", () => {
+      const original = "- **[Shared](https://example.com).** One.\n- Two.\n";
+      const { write } = synced(original);
+      expect(
+        written(write((page) => replaceText(page.doc, "Two", "Too"))),
+      ).toBe(original.replace("Two", "Too"));
+    });
+
+    it("writes underline as HTML and refuses colors", () => {
+      const { write } = synced("Intro.\n");
+      const marked = (type: string, attrs?: Record<string, unknown>) =>
+        write((page) =>
+          page.doc.content.push({
+            type: "paragraph",
+            content: [{ type: "text", text: "x", marks: [{ type, attrs }] }],
+          }),
+        );
+      expect(written(marked("underline"))).toBe("Intro.\n\n<u>x</u>\n");
+      const colored = marked("notionSpan", { color: "red" });
+      expect(colored.ok).toBe(false);
+      expect(!colored.ok && colored.message).toContain("color formatting");
+    });
+
+    it("refuses an edit to the footnotes Content gathers at the end", () => {
+      const original = "Text with a note.[^1]\n\nMore.\n\n[^1]: The note.\n";
+      const { write } = synced(original);
+      expect(
+        written(write((page) => replaceText(page.doc, "More", "Most"))),
+      ).toBe(original.replace("More", "Most"));
+      const note = write((page) => replaceText(page.doc, "The note", "A note"));
+      expect(!note.ok && note.reason).toBe("footnotes-changed");
+      const marker = write((page) =>
+        replaceText(page.doc, "Text with", "Words with"),
+      );
+      expect(!marker.ok && marker.reason).toBe("footnotes-changed");
+    });
+
+    it("keeps link definitions at the end below text added there", () => {
+      const original = "See [docs][d].\n\n[d]: https://example.com\n";
+      const { write } = synced(original);
+      expect(
+        written(write((page) => page.doc.content.push(paragraph("Added.")))),
+      ).toBe("See [docs][d].\n\nAdded.\n\n[d]: https://example.com\n");
+    });
+
+    it("keeps MDX components exactly and refuses edits to them", () => {
+      const original =
+        'Intro.\n\n<Callout tone="info">\n\nInside.\n\n</Callout>\n';
+      const { write } = synced(original, "docs/page.mdx");
+      expect(
+        written(write((page) => replaceText(page.doc, "Intro", "Start"))),
+      ).toBe(original.replace("Intro", "Start"));
+    });
+
+    it("names what the page holds that Markdown can't", () => {
+      const { write } = synced("Intro.\n");
+      const result = write((page) =>
+        page.doc.content.push({
+          type: "notionCallout",
+          attrs: { icon: "🙂", color: "gray_bg" },
+          content: [paragraph("Aside.")],
+        }),
+      );
+      expect(result.ok).toBe(false);
+      expect(!result.ok && result.message).toBe(
+        "Markdown can't hold a callout, so the page can't be written to the file. Remove it to send the rest.",
+      );
+    });
+  });
+
+  it("aligns blocks on their longest common run", () => {
+    expect(alignBlocks(["a", "b", "c", "d"], ["a", "x", "c", "d"])).toEqual([
+      0, -1, 2, 3,
+    ]);
+    expect(alignBlocks(["a", "b"], ["b", "a", "b"])).toEqual([1, 2]);
+  });
+
+  it("traces every top-level block of a file to its lines", () => {
+    const original =
+      "# T\n\nOne.\n\n<!-- note -->\n\n- a\n- [ ] b\n\n[x]: https://x.y\n";
+    const draft = parseMarkdownImport({
+      sourcePath: "a.md",
+      text: original,
+      tablePadding: newTablePaddingBudget(),
+      sourceMap: true,
+    });
+    const map = draft.sourceMap!;
+    expect(map.titleTaken).toBe(true);
+    expect(
+      map.spans.map((span) => [
+        map.body.slice(span.start, span.end),
+        span.blocks,
+      ]),
+    ).toEqual([
+      ["# T", 1],
+      ["One.", 1],
+      ["<!-- note -->", 0],
+      ["- a\n- [ ] b", 2],
+      ["[x]: https://x.y", 0],
+    ]);
+  });
+});
+
+const REPO_ROOT = fileURLToPath(new URL("../../../../", import.meta.url));
+
+function sample(directory: string, extension: string, count: number) {
+  const absolute = join(REPO_ROOT, directory);
+  const paths = readdirSync(absolute)
+    .filter((name) => name.endsWith(extension))
+    .map((name) => join(absolute, name))
+    .filter((path) => statSync(path).size <= 30_000)
+    .sort();
+  const step = Math.max(1, Math.floor(paths.length / count));
+  return paths.filter((_, index) => index % step === 0).slice(0, count);
+}
+
+const CORPUS = [
+  ...sample("templates/content/changelog", ".md", 25),
+  ...sample("packages/core/docs/content", ".mdx", 25),
+  ...sample("docs", ".md", 25),
+].map((path) => ({
+  name: relative(REPO_ROOT, path).split("\\").join("/"),
+  text: readFileSync(path, "utf8"),
+}));
+
+describe("writing back the repository's own Markdown", () => {
+  it.each(CORPUS)("$name", ({ name, text: original }) => {
+    const { edit, write } = synced(original, name);
+    const unchanged = write(() => {});
+    if (!unchanged.ok) {
+      // Only a file Content stores in another shape can't be traced.
+      expect(unchanged.reason).toBe("not-traceable");
+      return;
+    }
+    expect(unchanged.text).toBe(original);
+
+    const target = textNodes(edit.doc, " ").find(
+      (node) => !node.marks?.length && (node.text?.length ?? 0) > 3,
+    );
+    if (target) {
+      const edited = write((page) => {
+        const [node] = textNodes(page.doc, target.text!);
+        node.text = `${node.text} Quokka`;
+      });
+      if (edited.ok) {
+        expect(edited.changed).toBe(true);
+        expect(edited.text).toContain("Quokka");
+        expect(edited.edits.length).toBeLessThanOrEqual(2);
+      } else {
+        expect(["locked-syntax-changed", "footnotes-changed"]).toContain(
+          edited.reason,
+        );
+      }
+    }
+
+    const inserted = write((page) =>
+      page.doc.content.splice(1, 0, paragraph("Quokka paragraph.")),
+    );
+    expect(written(inserted)).toContain("\n\nQuokka paragraph.\n");
+  });
+});

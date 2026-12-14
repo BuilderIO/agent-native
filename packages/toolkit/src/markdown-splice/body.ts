@@ -222,6 +222,18 @@ function chooseSeparators(available: string[], needed: number): string[] {
     .map(({ separator }) => separator);
 }
 
+/**
+ * The separator to write between two words: the file's own, which keeps where
+ * its lines wrap, unless the new text spaces the words differently on one
+ * line, as when two spaces are typed in a row.
+ */
+function spacing(kept: string, wanted: string | undefined): string {
+  if (wanted === undefined || wanted === kept || hasLineBreak(wanted)) {
+    return kept;
+  }
+  return hasLineBreak(kept) && wanted === " " ? kept : wanted;
+}
+
 function interleave(tokens: string[], separators: string[]): string {
   return tokens
     .map((token, index) =>
@@ -725,30 +737,72 @@ class BodySplicer {
     const base = startOf(original);
     const a = tokenize(this.orig.raw(original), original.value ?? "");
     const b = tokenize(this.next.raw(next), next.value ?? "");
+    // Rewrites the file's separator after word `index` when the new text
+    // spaces those words differently.
+    const respace = (index: number, wanted: string | undefined) => {
+      const kept = must(a.separators[index]);
+      const text = spacing(kept, wanted);
+      if (text === kept) return;
+      this.edit(
+        base + must(a.ends[index]),
+        base + must(a.starts[index + 1]),
+        text,
+      );
+    };
     for (const region of diffSequences(a.keys, b.keys)) {
-      if (region.kind === "equal") continue;
+      if (region.kind === "equal") {
+        for (let offset = 0; offset < region.length - 1; offset++) {
+          respace(region.aStart + offset, b.separators[region.bStart + offset]);
+        }
+        continue;
+      }
       const added = b.tokens.slice(region.bStart, region.bEnd);
       const first = region.aStart;
       const end = region.aEnd;
+      const wantedBefore =
+        region.bStart > 0 ? b.separators[region.bStart - 1] : undefined;
+      const wantedAfter =
+        region.bEnd < b.tokens.length
+          ? b.separators[region.bEnd - 1]
+          : undefined;
       if (end > first && added.length > 0) {
         const separators = chooseSeparators(
           a.separators.slice(first, end - 1),
           added.length - 1,
+        ).map((kept, index) =>
+          spacing(kept, b.separators[region.bStart + index]),
         );
+        if (first > 0) respace(first - 1, wantedBefore);
         this.edit(
           base + must(a.starts[first]),
           base + must(a.ends[end - 1]),
           interleave(added, separators),
         );
+        if (end < a.tokens.length) respace(end - 1, wantedAfter);
       } else if (end > first) {
-        this.deleteTokens(a, first, end, base);
+        this.deleteTokens(
+          a,
+          first,
+          end,
+          base,
+          region.bStart < b.tokens.length ? wantedBefore : undefined,
+        );
       } else {
-        const text = added.join(" ");
+        const text = interleave(
+          added,
+          b.separators.slice(region.bStart, region.bEnd - 1),
+        );
         if (first > 0) {
           const at = base + must(a.ends[first - 1]);
-          this.edit(at, at, " " + text);
+          const before = spacing(" ", wantedBefore);
+          if (first < a.tokens.length) {
+            const after = spacing(must(a.separators[first - 1]), wantedAfter);
+            this.edit(at, base + must(a.starts[first]), before + text + after);
+          } else {
+            this.edit(at, at, before + text);
+          }
         } else {
-          this.edit(base, base, text + " ");
+          this.edit(base, base, text + spacing(" ", wantedAfter));
         }
       }
     }
@@ -760,14 +814,22 @@ class BodySplicer {
     first: number,
     end: number,
     base: number,
+    wanted: string | undefined,
   ): void {
     const before = first > 0 ? must(a.separators[first - 1]) : null;
     const after = end < a.tokens.length ? must(a.separators[end - 1]) : null;
     const lastEnd = base + must(a.ends[end - 1]);
-    if (
-      before !== null &&
-      (after === null || !hasLineBreak(before) || hasLineBreak(after))
-    ) {
+    if (before !== null && after !== null) {
+      // The words on each side keep the separator that wraps the line, if
+      // either does.
+      const kept =
+        hasLineBreak(before) && !hasLineBreak(after) ? before : after;
+      this.edit(
+        base + must(a.ends[first - 1]),
+        base + must(a.starts[end]),
+        spacing(kept, wanted),
+      );
+    } else if (before !== null) {
       this.edit(base + must(a.ends[first - 1]), lastEnd, "");
     } else if (after !== null) {
       this.edit(base + must(a.starts[first]), base + must(a.starts[end]), "");
