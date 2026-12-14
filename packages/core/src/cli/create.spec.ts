@@ -2589,6 +2589,32 @@ describe("monorepo-only template files", () => {
     ]);
   });
 
+  it("drops a Playwright config and package scripts that point at a removed file", () => {
+    const appDir = writeApp({
+      "e2e/global-setup.ts": `import { qa } from "../../../packages/core/src/qa";\n`,
+      "e2e/flow.spec.ts": `export {};\n`,
+      "playwright.config.ts": `export default { testDir: "./e2e", globalSetup: "./e2e/global-setup.ts" };\n`,
+      "scripts/bench.ts": `import { run } from "../../../scripts/lib/run.ts";\n`,
+    });
+    fs.writeFileSync(
+      path.join(appDir, "package.json"),
+      JSON.stringify({
+        scripts: { bench: "tsx scripts/bench.ts", dev: "agent-native dev" },
+      }),
+    );
+
+    _removeWorkspaceOnlyTemplateWiring(appDir);
+
+    expect(fs.existsSync(path.join(appDir, "playwright.config.ts"))).toBe(
+      false,
+    );
+    expect(fs.existsSync(path.join(appDir, "e2e/flow.spec.ts"))).toBe(true);
+    expect(
+      JSON.parse(fs.readFileSync(path.join(appDir, "package.json"), "utf-8"))
+        .scripts,
+    ).toEqual({ dev: "agent-native dev" });
+  });
+
   it("fails the scaffold when app runtime code imports outside the app", () => {
     const appDir = writeApp({
       "server/plugins/broker.ts": `export { ids } from "../../../mail/actions/ids.js";\n`,

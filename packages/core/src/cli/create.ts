@@ -1530,13 +1530,16 @@ function removeWorkspaceOnlyTemplateWiring(appDir: string): void {
 const SOURCE_FILE = /\.[cm]?tsx?$/;
 const RELATIVE_SPECIFIER =
   /(?:\bfrom\s*|\bimport\s*\(?\s*|\brequire\s*\(\s*|\bvi\.(?:mock|doMock|importActual)\s*\(\s*)["'](\.{1,2}\/[^"']+)["']/g;
+// Any quoted relative path, such as Playwright's `globalSetup: "./setup.ts"`.
+const RELATIVE_PATH_LITERAL = /["'](\.{1,2}\/[^"'\s]+)["']/g;
 
 function isTestOnlyPath(relPath: string): boolean {
   const parts = relPath.split(path.sep);
   return (
     /\.(?:spec|test|test-fixture)\.[cm]?tsx?$/.test(relPath) ||
     parts.includes("e2e") ||
-    parts[0] === "scripts"
+    parts[0] === "scripts" ||
+    /^playwright\.config\.[cm]?ts$/.test(path.basename(relPath))
   );
 }
 
@@ -1569,18 +1572,20 @@ function removeMonorepoOnlyTestFiles(appDir: string): void {
   const files = listSourceFiles(root);
   const imports = new Map<string, string[]>();
   const removed = new Set<string>();
-  for (const file of files) {
-    const specifiers = [
-      ...fs.readFileSync(file, "utf-8").matchAll(RELATIVE_SPECIFIER),
-    ].flatMap(([, specifier]) =>
+  const resolveAll = (file: string, source: string, pattern: RegExp) =>
+    [...source.matchAll(pattern)].flatMap(([, specifier]) =>
       specifier ? [path.resolve(path.dirname(file), specifier)] : [],
     );
-    imports.set(file, specifiers);
+  for (const file of files) {
+    const source = fs.readFileSync(file, "utf-8");
     if (
-      specifiers.some((target) => path.relative(root, target).startsWith(".."))
+      resolveAll(file, source, RELATIVE_SPECIFIER).some((target) =>
+        path.relative(root, target).startsWith(".."),
+      )
     ) {
       removed.add(file);
     }
+    imports.set(file, resolveAll(file, source, RELATIVE_PATH_LITERAL));
   }
   let grew = removed.size > 0;
   while (grew) {
@@ -1608,6 +1613,27 @@ function removeMonorepoOnlyTestFiles(appDir: string): void {
     );
   }
   for (const file of removed) fs.rmSync(file);
+  removeScriptsRunningRemovedFiles(
+    root,
+    [...removed].map((file) =>
+      path.relative(root, file).split(path.sep).join("/"),
+    ),
+  );
+}
+
+function removeScriptsRunningRemovedFiles(
+  appDir: string,
+  removedPaths: string[],
+): void {
+  const pkgPath = path.join(appDir, "package.json");
+  const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf-8"));
+  const scripts: Record<string, string> = pkg.scripts ?? {};
+  const dangling = Object.entries(scripts).filter(([, command]) =>
+    removedPaths.some((removedPath) => command.includes(removedPath)),
+  );
+  if (dangling.length === 0) return;
+  for (const [name] of dangling) delete scripts[name];
+  fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + "\n");
 }
 
 /** Copies a bundled template's source tree, resolving template layers. */
