@@ -31,7 +31,7 @@ export function mailContentTarget(
   if (target === undefined) return null;
   if (DISCONNECTED_STATE_TARGETS.some((t) => target.includes(t))) return null;
   if (MAIL_ROW_SELECTORS.some((s) => target.includes(s))) return target;
-  return target === "Inbox" || /QA conversation\b/.test(target) ? target : null;
+  return /QA conversation\b/.test(target) ? target : null;
 }
 
 export function mailDisconnectedPreconditionError(): Error {

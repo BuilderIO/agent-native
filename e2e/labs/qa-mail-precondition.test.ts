@@ -8,7 +8,7 @@ import {
   mailDisconnectedPreconditionError,
 } from "./qa-mail-precondition.ts";
 
-test("mail-2 row selectors, conversation text and Inbox label are guarded", () => {
+test("Mail-2 row selectors and conversations are guarded, but Inbox is not", () => {
   for (const expectVisible of [
     "[data-mail-row-index]",
     "[data-inbox-thread-id]",
@@ -24,7 +24,7 @@ test("mail-2 row selectors, conversation text and Inbox label are guarded", () =
     mailContentTarget({ expectText: "QA conversation 3" }, "mail-2"),
     "QA conversation 3",
   );
-  assert.equal(mailContentTarget({ expectText: "Inbox" }, "mail-2"), "Inbox");
+  assert.equal(mailContentTarget({ expectText: "Inbox" }, "mail-2"), null);
 });
 
 test("attribute and value assertions on Mail rows are guarded", () => {
