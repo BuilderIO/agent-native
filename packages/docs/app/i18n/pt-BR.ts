@@ -34,11 +34,17 @@ const ptBR = {
   store: {
     title: "Aplicativos que se adaptam a cada pessoa",
     tagline: "Baixe e modifique aplicativos com agentes.",
+    demo: "Prévia do conceito · Personalize suas ferramentas.",
+    steps: "Baixe. Modifique. Peça.",
     start: "Comece com um aplicativo de código aberto que você já quer usar.",
     browseAll: "Ver todos os aplicativos",
     photoTitle: "Veja o PhotoCraft em ação.",
     photoEdit:
       "Use a camada de ajuste de matiz e saturação do PhotoCraft para transformar os azuis em verde-azulado. Oculte e exiba a camada para comparar.",
+    mods: "Prévia da loja de mods",
+    ask: "Peça o recurso que você queria.",
+    focus:
+      "“Mova a barra para cima e adicione um botão Só texto para editar sem arrastar a arte.”",
     create: "Crie seu próprio aplicativo.",
     framework:
       "Com o framework Agent-Native, pessoas e agentes usam as mesmas ferramentas e dados para personalizar o aplicativo juntos.",
@@ -58,6 +64,7 @@ const ptBR = {
     all: "Todos os aplicativos",
     get: "Baixar Agent-Native",
     source: "Ver código-fonte",
+    concept: "Prévia do conceito",
     explore: "Explore mais",
     open: "Abrir {{app}}",
     desktop: "Prévia para desktop",
@@ -65,6 +72,12 @@ const ptBR = {
     project: "Projeto original",
     pause: "Pausar demonstração do {{app}}",
     play: "Reproduzir demonstração do {{app}}",
+    split: "Compare duas páginas lado a lado.",
+    dock: "Fixe as ferramentas no topo.",
+    textOnly: "Edite o texto com a arte bloqueada.",
+    compact: "Veja mais conversas na barra lateral.",
+    needsYou: "Veja apenas as conversas que aguardam você.",
+    colors: "Pinte as camadas por tipo.",
     summaries: {
       figcraft: "Crie interfaces e protótipos interativos.",
       photocraft: "Edite fotos, máscaras e camadas PSD.",

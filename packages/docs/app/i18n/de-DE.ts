@@ -34,11 +34,17 @@ const deDE = {
   store: {
     title: "Apps, die sich jedem Menschen anpassen",
     tagline: "Apps mit Agenten herunterladen und anpassen.",
+    demo: "Konzeptvorschau · Passe deine Werkzeuge an.",
+    steps: "Laden. Anpassen. Fragen.",
     start: "Starte mit einer Open-Source-App, die du ohnehin nutzen möchtest.",
     browseAll: "Alle Apps ansehen",
     photoTitle: "PhotoCraft in Aktion",
     photoEdit:
       "Mit der Einstellungsebene für Farbton und Sättigung in PhotoCraft wird Blau zu Türkis. Blende die Ebene zum Vergleich aus und wieder ein.",
+    mods: "Vorschau des Mod-Katalogs",
+    ask: "Wünsch dir eine Funktion.",
+    focus:
+      "„Verschiebe die Werkzeugleiste nach oben und füge eine Nur-Text-Taste hinzu, damit ich beim Schreiben keine Bilder verschiebe.“",
     create: "Erstelle deine eigene App.",
     framework:
       "Mit dem Agent-Native Framework können Menschen und Agenten dieselben Werkzeuge und Daten nutzen und die App gemeinsam anpassen.",
@@ -58,6 +64,7 @@ const deDE = {
     all: "Alle Apps",
     get: "Agent-Native herunterladen",
     source: "Quellcode ansehen",
+    concept: "Konzeptvorschau",
     explore: "Mehr entdecken",
     open: "{{app}} öffnen",
     desktop: "Desktop-Vorschau",
@@ -65,6 +72,12 @@ const deDE = {
     project: "Quellprojekt",
     pause: "{{app}}-Demo pausieren",
     play: "{{app}}-Demo abspielen",
+    split: "Zwei Seiten nebeneinander vergleichen.",
+    dock: "Werkzeuge oben andocken.",
+    textOnly: "Text bei gesperrten Bildern bearbeiten.",
+    compact: "Mehr Chats in der Seitenleiste anzeigen.",
+    needsYou: "Nur Chats anzeigen, die auf dich warten.",
+    colors: "Ebenen nach Typ einfärben.",
     summaries: {
       figcraft: "Gestalte Oberflächen und interaktive Prototypen.",
       photocraft: "Bearbeite Fotos, Masken und PSD-Ebenen.",

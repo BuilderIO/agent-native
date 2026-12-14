@@ -34,11 +34,17 @@ const frFR = {
   store: {
     title: "Des applications qui s’adaptent à chacun",
     tagline: "Téléchargez et modifiez des applications avec des agents.",
+    demo: "Aperçu du concept · Adaptez vos outils.",
+    steps: "Téléchargez. Modifiez. Demandez.",
     start: "Partez d’une application libre qui vous plaît déjà.",
     browseAll: "Voir toutes les applications",
     photoTitle: "Découvrez PhotoCraft en action.",
     photoEdit:
       "Avec le calque de réglage Teinte/Saturation intégré à PhotoCraft, changez les bleus en turquoise. Masquez puis réaffichez le calque pour comparer.",
+    mods: "Aperçu de la boutique de mods",
+    ask: "Demandez la fonction qui vous manque.",
+    focus:
+      "« Place la barre en haut et ajoute un bouton Texte seul pour modifier le texte sans déplacer les illustrations. »",
     create: "Créez votre application.",
     framework:
       "Avec le framework Agent-Native, utilisateurs et agents partagent outils et données pour personnaliser l’application ensemble.",
@@ -58,6 +64,7 @@ const frFR = {
     all: "Toutes les applications",
     get: "Télécharger Agent-Native",
     source: "Voir le code source",
+    concept: "Aperçu du concept",
     explore: "À découvrir aussi",
     open: "Ouvrir {{app}}",
     desktop: "Aperçu sur ordinateur",
@@ -65,6 +72,12 @@ const frFR = {
     project: "Projet source",
     pause: "Suspendre la démo {{app}}",
     play: "Lire la démo {{app}}",
+    split: "Comparez deux pages côte à côte.",
+    dock: "Ancrez vos outils en haut.",
+    textOnly: "Modifiez le texte en verrouillant les images.",
+    compact: "Affichez plus de discussions dans le volet latéral.",
+    needsYou: "Repérez les discussions qui vous attendent.",
+    colors: "Colorez les calques par type.",
     summaries: {
       figcraft: "Créez des interfaces et prototypes interactifs.",
       photocraft: "Retouchez photos, masques et calques PSD.",

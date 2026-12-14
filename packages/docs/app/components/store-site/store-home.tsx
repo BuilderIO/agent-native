@@ -4,7 +4,7 @@ import { IconArrowRight } from "@tabler/icons-react";
 import { sitePathForLocale } from "../docs-locale";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { AppGrid } from "./store-apps";
-import { PhotoCraftDemo } from "./store-before-after";
+import { StoreDemo } from "./store-before-after";
 import { StoreCtas } from "./store-parts";
 
 const section =
@@ -16,9 +16,18 @@ const body =
 const link =
   "inline-flex items-center gap-2 text-[length:var(--b-t-paragraph-2)] font-medium text-[var(--b-text-primary)] underline-offset-4 hover:underline";
 
+const ideas = [
+  ["colors", "Layer colors", "FigCraft"],
+  ["dock", "Classic layout", "FigCraft"],
+  ["needsYou", "Needs You", "T3"],
+  ["textOnly", "Text only", "FigCraft"],
+  ["split", "Split view", "FigCraft"],
+  ["compact", "Compact rows", "T3"],
+] as const;
+
 export function StoreHome() {
-  const { locale } = useLocale();
   const t = useT();
+  const { locale } = useLocale();
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)]">
       <PageSection gridLines="edges">
@@ -28,14 +37,18 @@ export function StoreHome() {
           </h1>
           <p className={body}>{t("store.tagline")}</p>
           <StoreCtas />
+          <div className="mt-[var(--spacing-6)] w-full max-w-[1040px]">
+            <StoreDemo />
+          </div>
         </GridInner>
       </PageSection>
+
       <PageSection gridLines="edges" aria-labelledby="store-apps">
         <GridInner className={section}>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex flex-col gap-3">
               <h2 className={heading} id="store-apps">
-                {t("store.apps")}
+                {t("store.steps")}
               </h2>
               <p className={body}>{t("store.start")}</p>
             </div>
@@ -56,10 +69,53 @@ export function StoreHome() {
             <p className={body}>{t("store.photoEdit")}</p>
           </div>
           <div className="mx-auto w-full max-w-[360px] sm:max-w-[1040px]">
-            <PhotoCraftDemo />
+            <StoreDemo scene="photocraft" />
           </div>
         </GridInner>
       </PageSection>
+      <PageSection gridLines="edges" aria-labelledby="store-mods">
+        <GridInner className={section}>
+          <h2 id="store-mods" className={heading}>
+            {t("store.mods")}
+          </h2>
+          <ul className="m-0 grid list-none gap-x-6 gap-y-8 p-0 sm:grid-cols-2 lg:grid-cols-3">
+            {ideas.map(([icon, name, app]) => (
+              <li key={icon} className="flex items-start gap-4">
+                <img
+                  src={`/store-preview/icons/${icon}.svg`}
+                  width={56}
+                  height={56}
+                  loading="lazy"
+                  alt=""
+                  className="size-14 shrink-0 rounded-[14px] shadow-sm"
+                />
+                <div>
+                  <h3 className="m-0 mb-1 text-[17px] leading-tight font-medium tracking-[-0.015em] text-[var(--b-text-primary)]">
+                    {name}
+                  </h3>
+                  <p className="m-0 text-[15px] leading-snug text-[var(--b-text-secondary)]">
+                    {t(`store.${icon}`)}
+                  </p>
+                  <span className="mt-2 block text-[13px] text-[var(--b-text-secondary)]">
+                    {app}
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </GridInner>
+      </PageSection>
+
+      <PageSection gridLines="edges">
+        <GridInner className="grid items-center gap-[var(--spacing-10)] px-[var(--b-hero-px)] py-[var(--spacing-16)] md:grid-cols-[1.2fr_0.8fr]">
+          <div className="flex flex-col gap-4 md:order-2">
+            <h2 className={heading}>{t("store.ask")}</h2>
+            <p className={body}>{t("store.focus")}</p>
+          </div>
+          <StoreDemo scene="prompt" />
+        </GridInner>
+      </PageSection>
+
       <PageSection gridLines="edges">
         <GridInner className="flex flex-col items-center gap-[var(--spacing-6)] px-[var(--b-hero-px)] py-[var(--spacing-20)] text-center">
           <h2 className={heading}>{t("store.create")}</h2>

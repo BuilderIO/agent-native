@@ -32,11 +32,17 @@ const messages = {
   store: {
     title: "適合每個人的應用程式",
     tagline: "用代理下載及修改應用程式。",
+    demo: "概念示範 · 自訂你的工具。",
+    steps: "下載、改裝、提需求。",
     start: "從你原本就想用的開源應用程式開始。",
     browseAll: "瀏覽所有應用程式",
     photoTitle: "看看 PhotoCraft 如何編輯相片。",
     photoEdit:
       "用 PhotoCraft 內建的色相和飽和度調整圖層將藍色變成藍綠色。切換圖層的顯示狀態，比較調整前後的效果。",
+    mods: "模組商店預覽",
+    ask: "說出你想要的功能。",
+    focus:
+      "「把工具列移到頂端，加一個純文字按鈕，讓我修改文案時不會誤拖插畫。」",
     create: "建立自己的應用程式。",
     framework:
       "透過 Agent-Native 框架，讓人與代理共用工具和資料，一起自訂應用程式。",
@@ -55,6 +61,7 @@ const messages = {
     all: "所有應用程式",
     get: "下載 Agent-Native",
     source: "檢視原始碼",
+    concept: "概念示範",
     explore: "探索更多",
     open: "開啟 {{app}}",
     desktop: "桌面預覽版",
@@ -62,6 +69,12 @@ const messages = {
     project: "原始碼專案",
     pause: "暫停 {{app}} 示範",
     play: "播放 {{app}} 示範",
+    split: "並排比較兩個頁面。",
+    dock: "將工具固定在頂端。",
+    textOnly: "鎖定插畫，只編輯文字。",
+    compact: "在側欄顯示更多對話。",
+    needsYou: "只看等你處理的對話。",
+    colors: "依類型為圖層上色。",
     summaries: {
       figcraft: "設計介面和互動原型。",
       photocraft: "編輯相片、遮色片和 PSD 圖層。",
