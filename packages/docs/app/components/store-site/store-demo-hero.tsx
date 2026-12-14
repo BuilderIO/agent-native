@@ -335,11 +335,6 @@ export function CodeLight({
   return (
     <div className="wt-code">
       <div className="wt-projects">
-        <div>
-          <IconPencil />
-          {sample.new}
-          {edited && <kbd>{sample.shortcut}</kbd>}
-        </div>
         {installed ? (
           <>
             <div className="wt-selected">
@@ -377,7 +372,10 @@ export function CodeLight({
         </div>
         <strong>{sample.question}</strong>
         <div className="wt-input">
-          {sample.input}
+          <span>
+            {edited && <i className="wt-caret" />}
+            {sample.input}
+          </span>
           <div>
             <IconPlus />
             <IconBrandOpenai /> Codex <IconChevronDown />
@@ -505,7 +503,7 @@ const focus = (id: AppId, p: number): Look =>
           ? [89, 9, 1.75, 2.3]
           : id === "mail"
             ? [66, 12, 1.47, 1.98]
-            : [28, 18, 1.25, 1.95]
+            : [57, 78, 1.35, 1.85]
         : p >= 4 && p < 8
           ? [50, 50, 1.28, 1.55]
           : p === 8

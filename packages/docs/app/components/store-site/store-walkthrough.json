@@ -1,5 +1,4 @@
 {
-  "shortcut": "⌘ N",
   "figcraft": {
     "name": "FigCraft",
     "tagline": "Design and prototype",
@@ -41,7 +40,6 @@
   "greeting": "Hi team,",
   "message": "I’ll send a calendar hold for 2pm. Let’s review the launch plan and pick a date for the design walkthrough.",
   "question": "What should we build in marketing-site?",
-  "new": "New thread",
   "pinned": "Pinned",
   "needs": "Needs reply",
   "draft": "New message",

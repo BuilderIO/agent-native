@@ -141,7 +141,6 @@
 .wt-reader small,
 .wt-nav > div:first-child svg,
 .wt-code .wt-group svg:last-child,
-.wt-code kbd,
 .wt-projects b,
 .wt-projects div small,
 .wt-chatbar svg:nth-last-child(2),
@@ -508,16 +507,16 @@
 }
 .wt-projects > div,
 .wt-group > div {
-  padding: 0.68em 0.6em;
+  padding: 0.35em 0.6em;
 }
-.wt-projects small {
-  padding: 0.8em;
+.wt-projects > small {
+  display: block;
+  padding: 0.8em 0.7em 0.3em;
+  color: #686870;
 }
-.wt-projects kbd {
-  background: white;
-  border: 1px solid #ddd;
-  padding: 0.1em 0.4em;
-  border-radius: 0.35em;
+.wt-caret {
+  border-left: 2px solid #2674ff;
+  margin-right: 0.1em;
 }
 .wt-projects > div i {
   width: 0.45em;

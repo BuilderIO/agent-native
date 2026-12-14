@@ -32,7 +32,7 @@ const names: Record<string, string> = {
 };
 
 const summaries: Record<string, string> = {
-  inbox: "See every paused chat that needs your approval or answer.",
+  inbox: "See chats waiting on you.",
   "local-assistant-mentions":
     "Tag a named desktop assistant in a Docs comment or Team Chat thread.",
   "calendar-focus-blocks":
