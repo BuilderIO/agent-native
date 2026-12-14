@@ -30,16 +30,14 @@ const messages = {
       "在支援的應用程式中選擇 Make your own mod 並描述變更。送出前透過 Connect AI 連接服務。若缺少工具，請依服務商的說明安裝並選擇 Retry。保留前請檢查變更。",
   },
   store: {
-    title: "適合每個人的應用程式",
-    tagline: "用代理下載及修改應用程式。",
-    demo: "概念示範 · 自訂你的工具。",
-    steps: "下載、改裝、提需求。",
-    start: "從你原本就想用的開源應用程式開始。",
+    title: "說出想改的地方，在應用程式中看到變化。",
+    tagline: "下載免費開源應用程式。用提示詞自訂，或安裝社群製作的模組。",
+    demo: "將 FigCraft 工具列移到頂端，在側欄顯示更多圖層。",
+    steps: "探索 {{total}} 款開源應用程式。",
+    start:
+      "用 Excalidraw 繪製流程圖、用 PhotoCraft 編輯照片，或用 T3 Code 開發軟體。",
     browseAll: "瀏覽所有應用程式",
     mods: "模組商店預覽",
-    ask: "說出你想要的功能。",
-    focus:
-      "「把工具列移到頂端，加一個純文字按鈕，讓我修改文案時不會誤拖插畫。」",
     create: "建立自己的應用程式。",
     framework:
       "透過 Agent-Native 框架，讓人與代理共用工具和資料，一起自訂應用程式。",
@@ -67,12 +65,12 @@ const messages = {
     pause: "暫停 {{app}} 示範",
     play: "播放 {{app}} 示範",
     view: "查看應用程式",
-    selectionTitle: "選取你想改的內容。",
+    selectionTitle: "用留言編輯。",
     selectionBody:
-      "選取的物件會出現在聊天中。在此概念示範中，於留言提及 @Claude 即可只修改太陽。",
-    installTitle: "先試用，再決定是否保留。",
+      "在 FigCraft 中選取太陽，請 @Claude 將它改成紫色。海報的其他部分維持不變。",
+    installTitle: "安裝社群製作的模組。",
     installBody:
-      "在 T3 Code 試用 Simple Sidebar。檢視變更，在應用程式中預覽後再保留或還原。",
+      "為 T3 Code 加入 Simple Sidebar，釘選常用對話，一眼看出哪些需要回覆。",
     sidebarMod: "釘選聊天，一眼看見回覆。",
     pickerMod: "指出要讓代理程式修改的頁面元素。",
     cornersMod: "減少按鈕和輸入欄的圓角。",

@@ -32,16 +32,15 @@ const deDE = {
       "Wähle in einer unterstützten App Make your own mod und beschreibe die Änderung. Verbinde vor dem Senden die KI über Connect AI. Fehlt ein Werkzeug, folge der Installationsanleitung des Anbieters und wähle Retry. Prüfe die Änderungen vor dem Übernehmen.",
   },
   store: {
-    title: "Apps, die sich jedem Menschen anpassen",
-    tagline: "Apps mit Agenten herunterladen und anpassen.",
-    demo: "Konzeptvorschau · Passe deine Werkzeuge an.",
-    steps: "Laden. Anpassen. Fragen.",
-    start: "Starte mit einer Open-Source-App, die du ohnehin nutzen möchtest.",
+    title: "Beschreibe eine Änderung. Sieh sie in der App.",
+    tagline:
+      "Lade kostenlose Open-Source-Apps herunter. Passe sie per Prompt an oder installiere Mods aus der Community.",
+    demo: "Verschiebe die Werkzeugleiste in FigCraft nach oben und zeige mehr Ebenen an.",
+    steps: "Entdecke {{total}} Open-Source-Apps.",
+    start:
+      "Skizziere Abläufe in Excalidraw, bearbeite Fotos in PhotoCraft oder entwickle Software mit T3 Code.",
     browseAll: "Alle Apps ansehen",
     mods: "Vorschau des Mod-Katalogs",
-    ask: "Wünsch dir eine Funktion.",
-    focus:
-      "„Verschiebe die Werkzeugleiste nach oben und füge eine Nur-Text-Taste hinzu, damit ich beim Schreiben keine Bilder verschiebe.“",
     create: "Erstelle deine eigene App.",
     framework:
       "Mit dem Agent-Native Framework können Menschen und Agenten dieselben Werkzeuge und Daten nutzen und die App gemeinsam anpassen.",
@@ -70,12 +69,12 @@ const deDE = {
     pause: "{{app}}-Demo pausieren",
     play: "{{app}}-Demo abspielen",
     view: "App ansehen",
-    selectionTitle: "Zeige, was du meinst.",
+    selectionTitle: "Bearbeite per Kommentar.",
     selectionBody:
-      "Wähle ein Objekt aus, damit es im Chat erscheint. In diesem Beispiel ändert ein Kommentar an @Claude nur die Sonne.",
-    installTitle: "Funktionen vor dem Übernehmen testen.",
+      "Wähle die Sonne in FigCraft aus und bitte @Claude, sie violett zu färben. Der Rest bleibt gleich.",
+    installTitle: "Installiere Mods aus der Community.",
     installBody:
-      "Teste Simple Sidebar in T3 Code. Prüfe die Änderung in der App und behalte sie oder mache sie rückgängig.",
+      "Mit Simple Sidebar in T3 Code kannst du Chats anheften und siehst, wo eine Antwort fehlt.",
     sidebarMod: "Chats anheften und Antworten schnell erkennen.",
     pickerMod: "Zeige deinem Agenten das Seitenelement, das er ändern soll.",
     cornersMod: "Weniger abgerundete Schaltflächen und Felder.",

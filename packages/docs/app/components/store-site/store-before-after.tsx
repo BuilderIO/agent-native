@@ -6,13 +6,12 @@ import {
 import { useEffect, useRef, useState } from "react";
 
 const scenes = {
-  riviera: "demo",
+  classic: "demo",
   selection: "selectionBody",
   install: "installBody",
-  prompt: "focus",
 } as const;
 export function StoreDemo({
-  scene = "riviera",
+  scene = "classic",
 }: {
   scene?: keyof typeof scenes;
 }) {
@@ -66,7 +65,7 @@ export function StoreDemo({
         src={src + ".mp4"}
         width={1280}
         height={720}
-        preload={scene === "riviera" ? "metadata" : "none"}
+        preload={scene === "classic" ? "metadata" : "none"}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onEmptied={() => setPlaying(false)}
