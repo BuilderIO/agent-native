@@ -1416,6 +1416,10 @@ export default {
     collapseDescription: "Réduire la description",
     expandDescription: "Développer la description",
     drilldownChartPoints: "Points du graphique",
+    drilldownMetricAggregateOnly:
+      "Cette tuile n’a pas de requête d’enregistrements : voici le résultat de sa propre requête.",
+    chartCsvIncomplete:
+      "Export incomplet : la requête n’a renvoyé qu’une partie de ses lignes.",
     drilldownPreviousPage: "Page précédente des points du graphique",
     drilldownNextPage: "Page suivante des points du graphique",
     drilldownPageRange: "Affichage de {{start}} à {{end}} sur {{total}}",

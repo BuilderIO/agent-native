@@ -244,14 +244,16 @@ describe("unknownPanelConfigKeys", () => {
 
   it("accepts declared record SQL on supported charts and rejects malformed declarations", () => {
     const extra = { source: "bigquery", chartType: "bar" };
-    expect(
-      unknownPanelConfigKeys(
-        panel(
-          { drilldown: { sql: "SELECT record FROM events LIMIT 500" } },
-          extra,
+    for (const chartType of ["bar", "metric"]) {
+      expect(
+        unknownPanelConfigKeys(
+          panel(
+            { drilldown: { sql: "SELECT record FROM events LIMIT 500" } },
+            { ...extra, chartType },
+          ),
         ),
-      ),
-    ).toEqual([]);
+      ).toEqual([]);
+    }
     for (const drilldown of [
       {},
       { sql: " " },

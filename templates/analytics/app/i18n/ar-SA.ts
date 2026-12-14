@@ -1362,6 +1362,9 @@ export default {
     collapseDescription: "طي الوصف",
     expandDescription: "توسيع الوصف",
     drilldownChartPoints: "نقاط المخطط",
+    drilldownMetricAggregateOnly:
+      "لا يحتوي هذا المربع على استعلام سجلات، لذا يُعرض هنا ناتج استعلام المربع نفسه.",
+    chartCsvIncomplete: "تصدير غير مكتمل: أعاد الاستعلام جزءًا فقط من صفوفه.",
     drilldownPreviousPage: "الصفحة السابقة لنقاط المخطط",
     drilldownNextPage: "الصفحة التالية لنقاط المخطط",
     drilldownPageRange: "عرض {{start}}–{{end}} من إجمالي {{total}}",

@@ -4045,6 +4045,7 @@ const messages = {
   "sqlDashboard.columnShow": 'Show "{{name}}"',
   "sqlDashboard.columnShowHidden": "Show hidden columns",
   "sqlDashboard.drilldownChartPoints": "Chart points",
+  "sqlDashboard.metricShowRows": "Show the data for this number",
   "sqlDashboard.drilldownNextPage": "Next page of chart points",
   "sqlDashboard.drilldownPageRange": "Showing {{start}}–{{end}} of {{total}}",
   "sqlDashboard.drilldownPreviousPage": "Previous page of chart points",
