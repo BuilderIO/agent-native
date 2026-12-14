@@ -205,6 +205,23 @@ describe("designCanvasIntentDirectives", () => {
     expect(text).not.toContain("model-suggested");
   });
 
+  it("snapshots each generated responsive screen before screenshot-driven repairs", () => {
+    const directives = designGenerationDirectives(
+      "design-1",
+      0,
+      "Create a simple card for family get together invite",
+    );
+    const text = directives.join("\n");
+    const screenshot = text.indexOf("take-design-screenshot");
+    const snapshot = text.indexOf("get-design-snapshot");
+
+    expect(text).toContain("Responsive behavior is required");
+    expect(snapshot).toBeGreaterThan(-1);
+    expect(text).toContain("each `fileId` returned by `generate-design`");
+    expect(text).toContain("not the original generated payload");
+    expect(snapshot).toBeLessThan(screenshot);
+  });
+
   it("keeps responsive screenshots for app UI even when it mentions advertising", () => {
     const text = designGenerationDirectives(
       "design-1",

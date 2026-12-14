@@ -121,7 +121,7 @@ export function designCanvasIntentDirectives(
 
   return [
     'Responsive behavior is required for app and website UI unless the user gives exact pixel dimensions. Use mobile-first CSS, include a viewport meta tag, and reflow at narrow widths. For a Desktop or Both/responsive intake answer, pass `primaryViewport: "desktop"` and a 1440×1024 canvas frame; use `primaryViewport: "mobile"` only for an explicitly mobile-primary choice.',
-    "After generate-design succeeds for responsive app UI, run `take-design-screenshot` at desktop and mobile viewports, then fix any overflow or layout breakage before reporting completion.",
+    "After generate-design succeeds for responsive app UI, call `get-design-snapshot` for each `fileId` returned by `generate-design` before any screenshot-driven repair: the saved markup is normalized on save, so build every `edit-design` search from that snapshot's content, not the original generated payload. Then run `take-design-screenshot` at desktop and mobile viewports and fix any overflow or layout breakage before reporting completion.",
   ];
 }
 
