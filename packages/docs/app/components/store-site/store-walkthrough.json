@@ -4,7 +4,13 @@
     "tagline": "Design and prototype",
     "prompt": "Add a one-click PNG export button next to Share.",
     "reply": "Export PNG is now beside Share. It exports your selection at 2×.",
-    "mods": [["Classic Tools", "Put labeled tools above the canvas."]]
+    "mods": [["Classic Tools", "Put labeled tools above the canvas."]],
+    "captions": [
+      "Ask Claude to change how FigCraft works.",
+      "Now you can export a PNG in one click.",
+      "Mods are features other people built.",
+      "Classic Tools puts labeled controls above the canvas."
+    ]
   },
   "mail": {
     "name": "Mail",
@@ -14,6 +20,12 @@
     "mods": [
       ["Split Reading Pane", "Read a message alongside your inbox."],
       ["Docked Compose", "Keep drafts open while you browse."]
+    ],
+    "captions": [
+      "Make Mail show who needs a reply.",
+      "Your new tab collects unanswered email.",
+      "Add two Mail mods together.",
+      "Read and reply without leaving your inbox."
     ]
   },
   "t3": {
@@ -24,6 +36,12 @@
     "mods": [
       ["Simple Sidebar", "Keep pinned threads and recent chats together."],
       ["Inbox", "Collect questions and approvals in one place."]
+    ],
+    "captions": [
+      "Tell Claude which shortcut you want.",
+      "⌘N opens a chat in the same project.",
+      "Add a simpler sidebar and an inbox.",
+      "See which chats need your attention."
     ]
   },
   "threads": [
@@ -45,5 +63,35 @@
   "draft": "New message",
   "reply": "Reply",
   "export": "Export PNG",
-  "input": "Ask anything, @mention files, or run /commands"
+  "input": "Ask anything, @mention files, or run /commands",
+  "connectCaption": "Connect the AI you already use.",
+  "chooseCaption": "Pick a free app from the Store.",
+  "modsHint": "Add features other people built.",
+  "add": "Add",
+  "added": "Added",
+  "share": "Share",
+  "layers": "Layers",
+  "design": "Design",
+  "position": "Position",
+  "fill": "Fill",
+  "page": "Page 1",
+  "main": "Main",
+  "inbox": "Inbox",
+  "all": "All",
+  "important": "Important",
+  "other": "Other",
+  "mailRows": [
+    ["Avery Morgan", "Quarterly planning review", "9:41 AM"],
+    ["Sam Rivera", "Contract draft for review", "9:12 AM"],
+    ["Jordan Lee", "Launch schedule", "8:54 AM"],
+    ["Travel Desk", "Flight confirmation", "8:40 AM"],
+    ["Casey Taylor", "Design review notes", "8:22 AM"],
+    ["Robin Hale", "New project brief", "7:33 AM"],
+    ["Alex Moreno", "Hiring loop", "Yesterday"],
+    ["Priya Shah", "Budget numbers", "Yesterday"],
+    ["Finance Team", "Monthly report", "Monday"],
+    ["Maya Chen", "Draft outline", "Monday"],
+    ["Chris Lee", "Next sprint", "Friday"],
+    ["Taylor Reed", "Schedule update", "Friday"]
+  ]
 }

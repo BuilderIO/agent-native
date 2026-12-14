@@ -687,7 +687,7 @@ const zhCN = {
       body: "Agent 和 UI 共享相同的能力。使用你自己的 LLM，并随处部署。",
     },
     footer: {
-      tagline: "面向 agentic 应用的框架。",
+      tagline: "为每个人量身定制的应用。",
       framework: "框架",
       ecosystem: "生态",
       community: "社区",

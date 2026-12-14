@@ -702,7 +702,7 @@ const jaJP = {
       body: "エージェントと UI は同じ機能を共有します。好きな LLM を持ち込み、どこにでもデプロイできます。",
     },
     footer: {
-      tagline: "agentic アプリケーションのための framework。",
+      tagline: "一人ひとりに合わせて変わるアプリ。",
       framework: "フレームワーク",
       ecosystem: "エコシステム",
       community: "コミュニティ",

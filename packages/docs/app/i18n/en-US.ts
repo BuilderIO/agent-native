@@ -703,7 +703,7 @@ const enUS = {
       body: "The agent and UI share the same capabilities. Bring your own LLM and deploy anywhere.",
     },
     footer: {
-      tagline: "The agentic application framework.",
+      tagline: "Apps that adapt to every person.",
       framework: "Framework",
       ecosystem: "Ecosystem",
       community: "Community",

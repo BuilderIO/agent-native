@@ -712,7 +712,7 @@ const esES = {
       body: "El agente y la UI comparten las mismas capacidades. Usa tu propio LLM y despliega donde quieras.",
     },
     footer: {
-      tagline: "El framework de aplicaciones agentic.",
+      tagline: "Apps que se adaptan a ti.",
       framework: "Framework",
       ecosystem: "Ecosistema",
       community: "Comunidad",

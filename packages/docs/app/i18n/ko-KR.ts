@@ -700,7 +700,7 @@ const koKR = {
       body: "에이전트와 UI가 동일한 기능을 공유합니다. 원하는 LLM을 사용해 어디에나 배포하세요.",
     },
     footer: {
-      tagline: "에이전틱 애플리케이션 프레임워크.",
+      tagline: "나에게 맞춰지는 앱.",
       framework: "프레임워크",
       ecosystem: "에코시스템",
       community: "커뮤니티",

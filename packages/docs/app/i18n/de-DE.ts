@@ -711,7 +711,7 @@ const deDE = {
       body: "Agent und UI nutzen dieselben Funktionen. Bring dein eigenes LLM mit und deploye überall.",
     },
     footer: {
-      tagline: "Das Framework für agentische Anwendungen.",
+      tagline: "Apps, die sich dir anpassen.",
       framework: "Framework",
       ecosystem: "Ökosystem",
       community: "Community",

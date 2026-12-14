@@ -8,7 +8,7 @@ export const STORE_SITE_ENABLED =
   (import.meta.env.VITE_STORE_SITE ??
     (import.meta.env.MODE === "development" ? "true" : "false")) === "true";
 
-function isPreview(search: string) {
+export function isPreview(search: string) {
   return new URLSearchParams(search).get("preview") === "store";
 }
 

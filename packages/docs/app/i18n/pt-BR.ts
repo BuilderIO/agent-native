@@ -709,7 +709,7 @@ const ptBR = {
       body: "O agente e a UI compartilham as mesmas capacidades. Traga seu próprio LLM e implante em qualquer lugar.",
     },
     footer: {
-      tagline: "O framework para aplicativos agentic.",
+      tagline: "Apps que se adaptam a você.",
       framework: "Framework",
       ecosystem: "Ecossistema",
       community: "Comunidade",

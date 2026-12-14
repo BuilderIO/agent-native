@@ -74,25 +74,16 @@ function Welcome({ step }: { step: number }) {
           height={48}
           alt=""
         />
-        {step === 2 ? (
-          <>
-            <strong>{c.ready}</strong>
-            <span className="wt-primary">{c.next}</span>
-          </>
-        ) : (
-          <>
-            <strong>{c.connect}</strong>
-            <div>{c.connectInfo}</div>
-            <div className="wt-plan">
-              <IconBrandOpenai /> ChatGPT <IconChevronRight />
-            </div>
-            <div className="wt-plan" data-selected={step === 1}>
-              <IconBrandClaude className="wt-orange" /> Claude{" "}
-              {step === 1 ? <IconLoader2 /> : <IconChevronRight />}
-            </div>
-            <small>{c.explore}</small>
-          </>
-        )}
+        <strong>{c.connect}</strong>
+        <div>{c.connectInfo}</div>
+        <div className="wt-plan">
+          <IconBrandOpenai /> ChatGPT <IconChevronRight />
+        </div>
+        <div className="wt-plan" data-selected={step >= 1}>
+          <IconBrandClaude className="wt-orange" /> Claude{" "}
+          {step >= 1 ? <IconLoader2 /> : <IconChevronRight />}
+        </div>
+        <small>{c.explore}</small>
       </div>
     </div>
   );
@@ -260,46 +251,79 @@ const tools = [
 function Fig({ edited, installed }: { edited: boolean; installed: boolean }) {
   return (
     <div className="wt-fig">
-      <img
-        loading="lazy"
-        decoding="async"
-        className="wt-shot"
-        src="/store-preview/apps/figcraft.webp"
-        alt=""
-        width={1280}
-        height={800}
-      />
-      {edited && <b className="wt-export">{sample.export}</b>}
-      {installed && (
-        <>
-          <div className="wt-cover" />
-          <div className="wt-tools">
-            {tools.map((Tool, i) => (
-              <span key={i}>
-                <Tool />
-                {sample.labels.at(i)}
-                <IconChevronDown />
-              </span>
-            ))}
-          </div>
-        </>
-      )}
+      <aside className="wt-layers">
+        <b>
+          <IconLayoutSidebar /> Tidal
+        </b>
+        <small>
+          {sample.main} <IconChevronDown />
+        </small>
+        <b>
+          {sample.page} <IconPlus />
+        </b>
+        <small>{sample.layers}</small>
+        <div>
+          <IconFrame /> Tidal
+        </div>
+      </aside>
+      <div className="wt-canvas">
+        <div className="wt-poster" />
+        <div className="wt-tools" data-classic={installed}>
+          {tools.map((Tool, i) => (
+            <span key={i}>
+              <Tool />
+              {installed && (
+                <>
+                  {sample.labels.at(i)}
+                  <IconChevronDown />
+                </>
+              )}
+            </span>
+          ))}
+        </div>
+      </div>
+      <aside className="wt-properties">
+        <div>
+          {edited && <b className="wt-export">{sample.export}</b>}
+          <b>{sample.share}</b>
+        </div>
+        <b>
+          {sample.design} <span>100%</span>
+        </b>
+        <b>{sample.position}</b>
+        <small>X　 120　　 Y　 80</small>
+        <small>W　 960　　 H　 1000</small>
+        <b>
+          {sample.fill} <IconPlus />
+        </b>
+        <small>
+          <i /> FFDFB2　 100%
+        </small>
+      </aside>
     </div>
   );
 }
 function Mail({ edited, installed }: { edited: boolean; installed: boolean }) {
   return (
-    <div className="wt-mail">
-      <img
-        loading="lazy"
-        decoding="async"
-        className="wt-shot"
-        src="/store-preview/apps/mail.webp"
-        alt=""
-        width={960}
-        height={600}
-      />
-      {edited && <b className="wt-needs">{sample.needs} · 3</b>}
+    <div className="wt-mail" data-split={installed}>
+      <div className="wt-mailbar">
+        <IconInbox />
+        <b>{sample.all}　17</b>
+        <span>{sample.important}　11</span>
+        <span>{sample.other}　5</span>
+        {edited && <b className="wt-needs">{sample.needs} · 3</b>}
+        <IconSearch />
+        <IconPencil />
+      </div>
+      <div className="wt-messages">
+        {sample.mailRows.map(([name, subject, time], i) => (
+          <div key={name} data-read={i > 2}>
+            <span>{name}</span>
+            <b>{subject}</b>
+            <small>{time}</small>
+          </div>
+        ))}
+      </div>
       {installed && (
         <div className="wt-reader">
           <div>
@@ -391,51 +415,70 @@ function Mods({ id, phase }: { id: AppId; phase: number }) {
   const c = useSceneCopy(),
     app = sample[id];
   return (
-    <div className="wt-mods">
-      <div className="wt-title">
-        {c.store}
-        <span>
-          <IconSearch />
-          {c.searchMods}
-        </span>
+    <aside className="wt-mods">
+      <div className="wt-modbar">
+        <IconPuzzle />
+        {c.modsButton}
+        <IconX />
       </div>
-      <div className="wt-tabs">
-        <span>{c.discover}</span>
-        <span>{c.apps}</span>
-        <b>{c.modsButton}</b>
-        {c.installed}
-      </div>
-      <div className="wt-filter">
+      <div className="wt-modname">
         <Mark id={id} />
         {app.name}
-        <IconChevronDown />
       </div>
-      {app.mods.map(([name, description], i) => (
-        <div className="wt-row" key={name}>
-          <span className="wt-check" data-on={phase >= 5 + i}>
-            {phase >= 5 + i && <IconCheck />}
-          </span>
-          <Mark id={id} />
-          <div>
-            <b>{name}</b>
-            <small>{description}</small>
+      <p>{sample.modsHint}</p>
+      {app.mods.map(([name, description], i) => {
+        const ModIcon =
+          id === "figcraft"
+            ? IconVector
+            : id === "mail"
+              ? i
+                ? IconPencil
+                : IconLayoutSidebarRight
+              : i
+                ? IconInbox
+                : IconLayoutSidebar;
+        const added = phase >= 5 + i;
+        return (
+          <div className="wt-modrow" key={name}>
+            <span data-style={id + i}>
+              <ModIcon />
+            </span>
+            <div>
+              <b>{name}</b>
+              <small>{description}</small>
+            </div>
+            <b data-added={added}>
+              {added ? <IconCheck /> : sample.add}
+              <Cursor
+                x={82}
+                y={79}
+                on={
+                  phase === 4 + i ||
+                  (phase === 5 + i && i === app.mods.length - 1)
+                }
+                click={phase === 5 + i}
+              />
+            </b>
           </div>
+        );
+      })}
+      {phase >= 5 && (
+        <div className="wt-primary">
+          <Cursor x={72} y={77} on={phase >= 6} click={phase === 7} />
+          {phase === 7 ? (
+            <>
+              <IconLoader2 />
+              {c.installing}
+            </>
+          ) : (
+            c.install +
+            " (" +
+            Math.min(app.mods.length, Math.max(0, phase - 4)) +
+            ")"
+          )}
         </div>
-      ))}
-      <div className="wt-primary">
-        {phase === 7 ? (
-          <>
-            <IconLoader2 />
-            {c.installing}
-          </>
-        ) : (
-          c.install +
-          " (" +
-          Math.min(app.mods.length, Math.max(0, phase - 4)) +
-          ")"
-        )}
-      </div>
-    </div>
+      )}
+    </aside>
   );
 }
 function Workspace({
@@ -479,40 +522,44 @@ function Workspace({
             <CodeLight {...state} />
           )}
         </div>
+        {phase >= 4 && phase < 8 && <Mods id={id} phase={phase} />}
       </div>
-      {phase >= 4 && phase < 8 && (
-        <div className="wt-glass">
-          <Mods id={id} phase={phase} />
-        </div>
-      )}
     </>
   );
 }
-const intro = [1300, 900, 1050, 1600, 950, 850];
-const flow = [750, 2450, 1700, 2600, 900, 800, 850, 950, 3200];
+const intro = [1550, 750, 350, 1950, 900, 700];
+const flow = [750, 2700, 1850, 2900, 1650, 950, 950, 1400, 3300];
 const promptSteps = flow.slice(0, 4);
 const installSteps = flow.slice(4);
 const durations = [...intro, ...flow, ...flow, ...flow];
-const focus = (id: AppId, p: number): Look =>
-  p === 2
-    ? [18, 22, 1.55, 2.3]
-    : p === 1
-      ? [16, 80, 1.65, 2.35]
-      : p === 3
-        ? id === "figcraft"
-          ? [89, 9, 1.75, 2.3]
-          : id === "mail"
-            ? [66, 12, 1.47, 1.98]
-            : [57, 78, 1.35, 1.85]
-        : p >= 4 && p < 8
-          ? [50, 50, 1.28, 1.55]
-          : p === 8
-            ? id === "t3"
-              ? [12, 26, 1.45, 2]
-              : id === "figcraft"
-                ? [50, 12, 1.22, 1.55]
-                : [60, 50, 1, 1.25]
-            : [50, 50, 1];
+const focus = (id: AppId, p: number): Look => {
+  if (p === 1) return [17, 80, 1.35, 2.5];
+  if (p === 2) return [17, 22, 1.35, 2.45];
+  if (p === 3)
+    return id === "figcraft"
+      ? [93, 10, 1.35, 2.05]
+      : id === "mail"
+        ? [66, 10, 1.25, 1.8]
+        : [60, 81, 1.2, 1.6];
+  if (p >= 4 && p < 8) return [82, 43, 1, 1.67];
+  if (p === 8)
+    return id === "t3"
+      ? [18, 21, 1, 2]
+      : id === "figcraft"
+        ? [50, 18, 1, 1.48]
+        : [64, 50, 1, 1.14];
+  return [50, 50, 1];
+};
+function caption(step: number) {
+  if (step < 3) return sample.connectCaption;
+  if (step < 6) return sample.chooseCaption;
+  const { id, phase } = scene(step);
+  return (
+    sample[id].captions.at(
+      phase < 3 ? 0 : phase === 3 ? 1 : phase < 8 ? 2 : 3,
+    ) ?? ""
+  );
+}
 function scene(step: number) {
   const index = step - intro.length;
   return {
@@ -528,18 +575,7 @@ function look(step: number): Look {
 }
 function Walkthrough({ step, live }: { step: number; live: boolean }) {
   const { id, phase } = scene(step);
-  const point =
-    step < 3
-      ? [63, 64]
-      : step < 6
-        ? [45, 53]
-        : phase === 3
-          ? [94, 3]
-          : phase === 4 || phase === 5
-            ? [22, 52]
-            : phase === 6 && id !== "figcraft"
-              ? [23, 60]
-              : [74, 74];
+  const point = step < 3 ? [63, 64] : step < 6 ? [45, 53] : [95, 4];
   return (
     <div className="wt-window" aria-hidden>
       {step < 3 ? (
@@ -552,8 +588,8 @@ function Walkthrough({ step, live }: { step: number; live: boolean }) {
       <Cursor
         x={point.at(0) ?? 50}
         y={point.at(1) ?? 50}
-        on={step < 2 || step === 3 || step === 4 || (phase >= 3 && phase < 8)}
-        click={step === 1 || step === 4 || phase === 5 || phase === 7}
+        on={step < 2 || step === 3 || step === 4 || (step >= 6 && phase === 3)}
+        click={step === 1 || step === 4}
       />
     </div>
   );
@@ -565,6 +601,7 @@ export function HeroDemo() {
       app="Agent-Native"
       label={c.heroLabel}
       durations={durations}
+      caption={caption}
       look={look}
     >
       {(state) => <Walkthrough {...state} />}

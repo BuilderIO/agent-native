@@ -686,7 +686,7 @@ const messages = {
       body: "Agent 和 UI 共享相同的能力。使用你自己的 LLM，並隨處部署。",
     },
     footer: {
-      tagline: "面向 agentic 應用的框架。",
+      tagline: "為每個人量身打造的應用程式。",
       framework: "框架",
       ecosystem: "生態系",
       community: "社群",

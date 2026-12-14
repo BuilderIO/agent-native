@@ -29,8 +29,6 @@ export function useSceneCopy() {
       "Use your existing ChatGPT or Claude subscription to customize apps. Your plan’s usage limits apply.",
     ),
     explore: s("explore", "Explore without AI"),
-    ready: s("ready", "Claude is ready to use."),
-    next: s("next", "Continue"),
     get: s("get", "Get"),
     open: s("open", "Open"),
     store: s("store", "Store"),
