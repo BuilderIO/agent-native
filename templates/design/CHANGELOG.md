@@ -5,12 +5,24 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ## 2026-12-11
 
+### Added
+
+- Design picks a visual style from your prompt, and you can turn on Diverge for bolder layouts and interactions.
+
 ### Improved
 
+- Interact no longer has the style toolbar; use Copy to design to tweak styles.
+- Layout guide and shadow type pickers in popover headers are a single dropdown.
+- The Design home now uses a static backdrop to stay responsive
+- Width and height show the measured size while a layer hugs or fills its contents.
 - Minimal layout shows a page menu under the file name and docks the inspector while something is selected
 
 ### Fixed
 
+- Chat errors now explain how to recover when an attachment URL can't be read.
+- Creating an organization preserves the current organization so you can switch when you are ready.
+- Restoring a version no longer leaves screens blank or mixed with older content when the agent or another tab writes to the design at the same time
+- Selection outlines, handles and the size badge stay crisp and the right size at every canvas zoom.
 - Switch organizations or create a new one from your profile menu at the top of the sidebar.
 
 ## 2026-12-10
@@ -116,6 +128,8 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Fixed
 
+- Canvas hover and marquee selection stay responsive on dense boards, and interrupted transforms restore the previous geometry.
+- Presentation mode opens large boards one screen at a time.
 - Dragging a resize handle on a centered control keeps the opposite edge or corner in place.
 - Design home greets returning users with a new prompt
 
