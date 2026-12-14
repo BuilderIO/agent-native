@@ -138,7 +138,7 @@ export function ModsShelf() {
         </h2>
         <Link
           to={storeDetailPath(sitePathForLocale("/apps", locale) + "?tab=mods")}
-          className="inline-flex items-center gap-2 rounded-full bg-[var(--b-text-primary)] px-5 py-2.5 font-medium !text-[var(--b-bg-base)] no-underline hover:no-underline hover:opacity-85"
+          className="inline-flex items-center gap-2 rounded-full bg-[var(--b-text-primary)] px-5 py-2.5 font-medium text-[var(--b-bg-page)]! no-underline hover:no-underline hover:opacity-85"
         >
           {t("store.seeAllMods")} <IconArrowRight size={18} aria-hidden />
         </Link>
