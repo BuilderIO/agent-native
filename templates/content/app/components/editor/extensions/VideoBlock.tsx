@@ -23,6 +23,7 @@ import { NodeViewWrapper, type NodeViewProps } from "@tiptap/react";
 import {
   type ChangeEvent,
   type PointerEvent as ReactPointerEvent,
+  useContext,
   useEffect,
   useRef,
   useState,
@@ -74,6 +75,7 @@ import {
 } from "../editor-transaction-meta";
 import { useFormMediaSrc } from "../form-canvas/form-media-links";
 import { uploadVideoFile, videoUploadErrorMessage } from "../image-upload";
+import { MediaDownloadsContext } from "../media-downloads";
 import { useEditorEditable } from "../useEditorEditable";
 import { VideoLinkForm } from "./VideoLinkForm";
 import type { ContentVideoOptions } from "./VideoNode";
@@ -181,6 +183,7 @@ export function VideoBlock({
   getPos,
 }: NodeViewProps) {
   const t = useT();
+  const downloads = useContext(MediaDownloadsContext);
   const fileUploadStatus = useFileUploadStatus();
   const fileStorageConfigured =
     fileUploadStatus.isSuccess && fileUploadStatus.data?.configured === true;
@@ -1011,20 +1014,24 @@ export function VideoBlock({
                 className="media-lightbox__toolbar"
                 aria-label={t("editor.media.videoView")}
               >
-                <button
-                  type="button"
-                  className="media-lightbox__toolbar-btn"
-                  aria-label={t("editor.media.downloadVideo")}
-                  onClick={() =>
-                    void downloadVideo(src, {
-                      started: t("editor.media.videoDownloadStarted"),
-                      opened: t("editor.media.openedVideoInNewTab"),
-                    })
-                  }
-                >
-                  <IconDownload size={17} />
-                </button>
-                <span className="media-lightbox__separator" aria-hidden />
+                {downloads ? (
+                  <>
+                    <button
+                      type="button"
+                      className="media-lightbox__toolbar-btn"
+                      aria-label={t("editor.media.downloadVideo")}
+                      onClick={() =>
+                        void downloadVideo(src, {
+                          started: t("editor.media.videoDownloadStarted"),
+                          opened: t("editor.media.openedVideoInNewTab"),
+                        })
+                      }
+                    >
+                      <IconDownload size={17} />
+                    </button>
+                    <span className="media-lightbox__separator" aria-hidden />
+                  </>
+                ) : null}
                 <button
                   type="button"
                   className="media-lightbox__toolbar-btn"

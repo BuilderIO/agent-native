@@ -23,6 +23,7 @@ import {
   type FormEvent,
   type PointerEvent as ReactPointerEvent,
   useCallback,
+  useContext,
   useEffect,
   useRef,
   useState,
@@ -59,6 +60,7 @@ import {
   useImageUploadPreview,
 } from "../image-upload-previews";
 import { downloadImage, ImageLightbox, usePageImage } from "../ImageLightbox";
+import { MediaDownloadsContext } from "../media-downloads";
 import { imageDisplaySrc } from "../private-media-src";
 import { storedBodyImageFailed } from "../stored-body-images";
 import { useEditorEditable } from "../useEditorEditable";
@@ -485,6 +487,7 @@ export function ImageBlock({
   getPos,
 }: NodeViewProps) {
   const t = useT();
+  const downloads = useContext(MediaDownloadsContext);
   const fileUploadStatus = useFileUploadStatus();
   const fileStorageConfigured =
     fileUploadStatus.isSuccess && fileUploadStatus.data?.configured === true;
@@ -1737,24 +1740,26 @@ export function ImageBlock({
               <TooltipContent>{t("editor.media.expand")}</TooltipContent>
             </Tooltip>
 
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button
-                  type="button"
-                  onClick={() =>
-                    void downloadImage(displaySrc, alt, {
-                      started: t("editor.media.imageDownloadStarted"),
-                      opened: t("editor.media.openedImageInNewTab"),
-                    })
-                  }
-                  className="media-block__toolbar-btn"
-                  aria-label={t("editor.media.downloadImage")}
-                >
-                  <IconDownload size={16} />
-                </button>
-              </TooltipTrigger>
-              <TooltipContent>{t("editor.media.download")}</TooltipContent>
-            </Tooltip>
+            {downloads ? (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      void downloadImage(displaySrc, alt, {
+                        started: t("editor.media.imageDownloadStarted"),
+                        opened: t("editor.media.openedImageInNewTab"),
+                      })
+                    }
+                    className="media-block__toolbar-btn"
+                    aria-label={t("editor.media.downloadImage")}
+                  >
+                    <IconDownload size={16} />
+                  </button>
+                </TooltipTrigger>
+                <TooltipContent>{t("editor.media.download")}</TooltipContent>
+              </Tooltip>
+            ) : null}
           </div>
         ) : null}
 

@@ -172,6 +172,18 @@ describe("the page view", () => {
     expect(container.querySelector("img")).toBeNull();
   });
 
+  it("enlarges a picture but offers no download, which a chat's frame blocks", async () => {
+    await draw(page({ content: "![Floor plan](/floor-plan.png)" }));
+
+    const expand = container.querySelector<HTMLButtonElement>(
+      '[aria-label="Expand image"]',
+    );
+    expect(expand).not.toBeNull();
+    await act(async () => expand?.click());
+    expect(document.querySelector('[role="dialog"] img')).not.toBeNull();
+    expect(document.querySelector('[aria-label="Download image"]')).toBeNull();
+  });
+
   it("draws pieces of other apps from what the page saved, with no request", async () => {
     await draw(
       page({

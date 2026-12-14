@@ -20,6 +20,7 @@ import {
   type ChangeEvent,
   type FormEvent,
   type PointerEvent as ReactPointerEvent,
+  useContext,
   useEffect,
   useRef,
   useState,
@@ -53,6 +54,7 @@ import {
 import { deleteNodeFromMenu } from "../editor-transaction-meta";
 import { useFormMediaSrc } from "../form-canvas/form-media-links";
 import { audioUploadErrorMessage, uploadAudioFile } from "../image-upload";
+import { MediaDownloadsContext } from "../media-downloads";
 import { useEditorEditable } from "../useEditorEditable";
 import type { ContentAudioOptions } from "./AudioNode";
 import { WorkingCopyMediaPlaceholder } from "./WorkingCopyMediaPlaceholder";
@@ -159,6 +161,7 @@ export function AudioBlock({
   getPos,
 }: NodeViewProps) {
   const t = useT();
+  const downloads = useContext(MediaDownloadsContext);
   const fileUploadStatus = useFileUploadStatus();
   const fileStorageConfigured =
     fileUploadStatus.isSuccess && fileUploadStatus.data?.configured === true;
@@ -877,20 +880,24 @@ export function AudioBlock({
                 className="media-lightbox__toolbar"
                 aria-label={t("editor.media.audioView")}
               >
-                <button
-                  type="button"
-                  className="media-lightbox__toolbar-btn"
-                  aria-label={t("editor.media.downloadAudio")}
-                  onClick={() =>
-                    void downloadAudio(src, {
-                      started: t("editor.media.audioDownloadStarted"),
-                      opened: t("editor.media.openedAudioInNewTab"),
-                    })
-                  }
-                >
-                  <IconDownload size={17} />
-                </button>
-                <span className="media-lightbox__separator" aria-hidden />
+                {downloads ? (
+                  <>
+                    <button
+                      type="button"
+                      className="media-lightbox__toolbar-btn"
+                      aria-label={t("editor.media.downloadAudio")}
+                      onClick={() =>
+                        void downloadAudio(src, {
+                          started: t("editor.media.audioDownloadStarted"),
+                          opened: t("editor.media.openedAudioInNewTab"),
+                        })
+                      }
+                    >
+                      <IconDownload size={17} />
+                    </button>
+                    <span className="media-lightbox__separator" aria-hidden />
+                  </>
+                ) : null}
                 <button
                   type="button"
                   className="media-lightbox__toolbar-btn"
