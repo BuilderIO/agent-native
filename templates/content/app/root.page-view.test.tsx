@@ -75,7 +75,10 @@ async function open(path: string) {
   reactRoot = createRoot(container);
   await act(async () => reactRoot?.render(<RouterProvider router={router} />));
   return {
-    go: (to: string) => act(async () => void (await router.navigate(to))),
+    go: (to: string) =>
+      act(async () => {
+        await router.navigate(to);
+      }),
   };
 }
 
