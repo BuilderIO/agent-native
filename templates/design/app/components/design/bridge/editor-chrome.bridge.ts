@@ -1696,7 +1696,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       return false;
     }
     return !(
-      isOverlayElement(el) || el.closest("[data-agent-native-edit-overlay]")
+      isOverlayElement(el) ||
+      el.closest("[data-agent-native-edit-overlay]") ||
+      // Sonner's toast region is app chrome, not a screen layer.
+      el.matches('section[aria-label^="Notifications"][aria-live]')
     );
   }
 

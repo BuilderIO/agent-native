@@ -1061,7 +1061,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
                 el.tagName,
               ) &&
               !isOverlay(el) &&
-              // Sonner's empty toast region is app chrome, not a screen layer.
+              // Sonner's toast region is app chrome, not a screen layer.
               !el.matches('section[aria-label^="Notifications"][aria-live]')
             );
           },
