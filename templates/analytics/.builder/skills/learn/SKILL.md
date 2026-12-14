@@ -73,17 +73,17 @@ User types `/learn`. Agent responds:
 3. Proposes the inferred fact and waits:
    > I inferred this fact from the thread, so I need your confirmation before saving. Proposed entry:
    >
-   > - **Name:** `customer-data-example-corp`
-   > - **Type:** reference
-   > - **Description:** Example Corp org ID
-   > - **Content:** Example Corp org ID is `example-org-id`.
+   > - **Name:** `stacked-bar-per-user-breakdowns`
+   > - **Type:** user
+   > - **Description:** Preferred chart type for per-user breakdowns
+   > - **Content:** I prefer stacked bar charts for per-user breakdowns.
    > - **Destination:** your personal memory
    >
    > Reply yes to save it to your personal memory.
 4. After confirmation, summarizes what was saved:
    > Saved 2 entries to your personal memory:
    >
-   > - **customer-data-example-corp** (reference): Example Corp org ID is `example-org-id`
+   > - **stacked-bar-per-user-breakdowns** (user): I prefer stacked bar charts for per-user breakdowns
    > - **dark-theme-charts** (user): Use dark theme for all exported charts
 
 ## Gotchas
