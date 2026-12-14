@@ -1334,9 +1334,13 @@ export default {
       originWidth: "{{width}} px wide",
       askAgent: "Ask the agent",
       openInInteract: "Open in Interact",
-      refreshFrame: "Refresh from app",
-      refreshFrameWarning:
-        "Replaces this frame with the app's current page. Edits made on the canvas copy may be lost.",
+      refreshKeep: "Keep my edits",
+      refreshReplace: "Replace with the new capture",
+      refreshNew: "Capture as a new frame",
+      refreshUnplaced:
+        "Some edits on {{name}} couldn't be carried over. The agent is placing them.",
+      refreshUnplacedPrompt:
+        "Refreshing {{name}} couldn't place these edits on the new capture. Place each one on that frame with edit-design, then tell me what you did:\n{{edits}}",
       deleteFrame: "Delete frame",
       captured: "Captured to the canvas as {{name}}",
       showOnCanvas: "Show on canvas",

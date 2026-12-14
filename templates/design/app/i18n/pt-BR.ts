@@ -1418,9 +1418,13 @@ export default {
       originWidth: "{{width}} px de largura",
       askAgent: "Perguntar ao agente",
       openInInteract: "Abrir no Interact",
-      refreshFrame: "Atualizar a partir do app",
-      refreshFrameWarning:
-        "Substitui este quadro pela página atual do app. As edições feitas na cópia do canvas podem ser perdidas.",
+      refreshKeep: "Manter minhas edições",
+      refreshReplace: "Substituir pela nova captura",
+      refreshNew: "Capturar como novo frame",
+      refreshUnplaced:
+        "Algumas edições em {{name}} não puderam ser mantidas. O agente está colocando-as.",
+      refreshUnplacedPrompt:
+        "A atualização de {{name}} não conseguiu aplicar estas edições na nova captura. Aplique cada uma nesse frame com edit-design e me diga o que fez:\n{{edits}}",
       deleteFrame: "Excluir quadro",
       captured: "Capturado no canvas como {{name}}",
       showOnCanvas: "Mostrar no canvas",

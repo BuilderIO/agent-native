@@ -1413,9 +1413,12 @@ export default {
       originWidth: "بعرض {{width}} بكسل",
       askAgent: "اسأل الوكيل",
       openInInteract: "فتح في Interact",
-      refreshFrame: "التحديث من التطبيق",
-      refreshFrameWarning:
-        "يستبدل هذا الإطار بالصفحة الحالية في التطبيق. قد تُفقد التعديلات التي أُجريت على نسخة اللوحة.",
+      refreshKeep: "الاحتفاظ بتعديلاتي",
+      refreshReplace: "الاستبدال بالالتقاط الجديد",
+      refreshNew: "التقاط كإطار جديد",
+      refreshUnplaced: "تعذّر نقل بعض تعديلات {{name}}. يقوم الوكيل بتطبيقها.",
+      refreshUnplacedPrompt:
+        "تعذّر تطبيق هذه التعديلات على الالتقاط الجديد عند تحديث {{name}}. طبّق كل تعديل على ذلك الإطار باستخدام edit-design، ثم أخبرني بما فعلته:\n{{edits}}",
       deleteFrame: "حذف الإطار",
       captured: "تم الالتقاط إلى اللوحة باسم {{name}}",
       showOnCanvas: "إظهار على اللوحة",

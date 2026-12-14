@@ -1570,9 +1570,12 @@ export default {
       originWidth: "寬 {{width}} px",
       askAgent: "詢問代理程式",
       openInInteract: "在 Interact 中開啟",
-      refreshFrame: "從應用程式重新整理",
-      refreshFrameWarning:
-        "以應用程式目前的頁面取代此畫框。在畫布副本上所做的編輯可能會遺失。",
+      refreshKeep: "保留我的編輯",
+      refreshReplace: "以新擷取內容取代",
+      refreshNew: "擷取為新畫面",
+      refreshUnplaced: "{{name}} 的部分編輯無法沿用，代理程式正在套用。",
+      refreshUnplacedPrompt:
+        "重新整理 {{name}} 時，下列編輯無法套用到新擷取內容。請用 edit-design 將每項編輯套用到該畫面，並告訴我你做了什麼：\n{{edits}}",
       deleteFrame: "刪除畫框",
       captured: "已擷取到畫布，名稱為 {{name}}",
       showOnCanvas: "在畫布上顯示",

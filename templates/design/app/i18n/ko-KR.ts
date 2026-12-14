@@ -1393,9 +1393,13 @@ export default {
       originWidth: "너비 {{width}}px",
       askAgent: "에이전트에게 묻기",
       openInInteract: "Interact에서 열기",
-      refreshFrame: "앱에서 새로고침",
-      refreshFrameWarning:
-        "이 프레임을 앱의 현재 페이지로 바꿉니다. 캔버스 사본에서 한 편집 내용은 사라질 수 있습니다.",
+      refreshKeep: "내 편집 유지",
+      refreshReplace: "새 캡처로 바꾸기",
+      refreshNew: "새 프레임으로 캡처",
+      refreshUnplaced:
+        "{{name}}의 일부 편집을 옮기지 못했습니다. 에이전트가 적용하고 있습니다.",
+      refreshUnplacedPrompt:
+        "{{name}}을(를) 새로고침하면서 아래 편집을 새 캡처에 적용하지 못했습니다. edit-design으로 각 편집을 해당 프레임에 적용한 뒤 한 작업을 알려 주세요:\n{{edits}}",
       deleteFrame: "프레임 삭제",
       captured: "캔버스에 캡처됨: {{name}}",
       showOnCanvas: "캔버스에 표시",

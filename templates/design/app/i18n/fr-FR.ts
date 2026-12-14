@@ -1430,9 +1430,13 @@ export default {
       originWidth: "{{width}} px de large",
       askAgent: "Demander à l'agent",
       openInInteract: "Ouvrir dans Interact",
-      refreshFrame: "Actualiser depuis l'app",
-      refreshFrameWarning:
-        "Remplace ce cadre par la page actuelle de l'app. Les modifications faites sur la copie du canevas peuvent être perdues.",
+      refreshKeep: "Conserver mes modifications",
+      refreshReplace: "Remplacer par la nouvelle capture",
+      refreshNew: "Capturer comme nouveau cadre",
+      refreshUnplaced:
+        "Certaines modifications de {{name}} n'ont pas pu être conservées. L'agent les applique.",
+      refreshUnplacedPrompt:
+        "L'actualisation de {{name}} n'a pas pu appliquer ces modifications à la nouvelle capture. Applique chacune sur ce cadre avec edit-design, puis dis-moi ce que tu as fait :\n{{edits}}",
       deleteFrame: "Supprimer le cadre",
       captured: "Capturé sur le canevas sous le nom {{name}}",
       showOnCanvas: "Afficher sur le canevas",

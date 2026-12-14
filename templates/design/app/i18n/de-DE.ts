@@ -1428,9 +1428,13 @@ export default {
       originWidth: "{{width}} px breit",
       askAgent: "Agent fragen",
       openInInteract: "In Interact öffnen",
-      refreshFrame: "Aus der App aktualisieren",
-      refreshFrameWarning:
-        "Ersetzt diesen Frame durch die aktuelle Seite der App. Änderungen an der Canvas-Kopie gehen möglicherweise verloren.",
+      refreshKeep: "Meine Änderungen behalten",
+      refreshReplace: "Durch die neue Aufnahme ersetzen",
+      refreshNew: "Als neuen Frame aufnehmen",
+      refreshUnplaced:
+        "Einige Änderungen an {{name}} konnten nicht übernommen werden. Der Agent wendet sie an.",
+      refreshUnplacedPrompt:
+        "Beim Aktualisieren von {{name}} konnten diese Änderungen nicht auf die neue Aufnahme angewendet werden. Wende jede mit edit-design auf diesen Frame an und sag mir, was du getan hast:\n{{edits}}",
       deleteFrame: "Rahmen löschen",
       captured: "Auf die Zeichenfläche erfasst als {{name}}",
       showOnCanvas: "Auf der Zeichenfläche zeigen",
