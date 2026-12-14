@@ -211,20 +211,29 @@ export const analyticsCaptureChartConfigSchema = z.object({
         linkKey: columnKeySchema.optional(),
         hidden: z.boolean().optional(),
         width: z.number().int().min(1).max(4000).optional(),
-        // Malformed formatting drops instead of failing the whole capture.
+        // Like the table, skip only what is malformed: a bad rule drops on
+        // its own, and nothing here can fail the whole capture.
         conditionalFormat: z
           .object({
             rules: z
               .array(
-                z.object({
-                  op: z.enum([">", ">=", "<", "<=", "=", "!="]),
-                  value: z.union([z.number(), z.string().max(MAX_LABEL)]),
-                  tone: z.enum(["positive", "negative", "warning"]),
-                }),
+                z
+                  .object({
+                    op: z.enum([">", ">=", "<", "<=", "=", "!="]),
+                    value: z.union([z.number(), z.string().max(MAX_LABEL)]),
+                    tone: z.enum(["positive", "negative", "warning"]),
+                  })
+                  .nullable()
+                  .catch(null),
               )
               .max(20)
-              .optional(),
-            scale: z.enum(["higher-is-better", "lower-is-better"]).optional(),
+              .transform((rules) => rules.filter((rule) => rule !== null))
+              .optional()
+              .catch(undefined),
+            scale: z
+              .enum(["higher-is-better", "lower-is-better"])
+              .optional()
+              .catch(undefined),
           })
           .optional()
           .catch(undefined),

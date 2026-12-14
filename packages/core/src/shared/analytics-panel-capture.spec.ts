@@ -323,7 +323,7 @@ describe("analyticsCaptureChartConfigSchema", () => {
     const parsed = analyticsCaptureChartConfigSchema.parse({
       columns: [
         { key: "margin", conditionalFormat },
-        { key: "status", conditionalFormat: { scale: "sideways" } },
+        { key: "status", conditionalFormat: "red" },
       ],
     });
 
@@ -331,5 +331,27 @@ describe("analyticsCaptureChartConfigSchema", () => {
       { key: "margin", conditionalFormat },
       { key: "status" },
     ]);
+  });
+
+  it("drops only the malformed parts of a column's formatting", () => {
+    const parsed = analyticsCaptureChartConfigSchema.parse({
+      columns: [
+        {
+          key: "margin",
+          conditionalFormat: {
+            scale: "sideways",
+            rules: [
+              { op: "<", value: 0, tone: "negative" },
+              { op: "~", value: 1, tone: "warning" },
+              null,
+            ],
+          },
+        },
+      ],
+    });
+
+    expect(parsed.columns?.[0]?.conditionalFormat).toEqual({
+      rules: [{ op: "<", value: 0, tone: "negative" }],
+    });
   });
 });
