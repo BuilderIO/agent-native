@@ -2726,6 +2726,14 @@ export function TableRenderer({
       : labeledRows;
   }, [labeledRows, sortColumns, sortable, savedColumns, numberColumns]);
 
+  // A breakdown sums the result's rows, so subtotals would count twice.
+  const detailResultRows = useMemo(
+    () =>
+      subtotalKey
+        ? rows.filter((row) => subtotalLevel(row, subtotalKey) === 0)
+        : rows,
+    [rows, subtotalKey],
+  );
   // The breakdown sheet steps through these; a subtotal has no record to open.
   const navigableRows = useMemo(
     () =>
@@ -2942,14 +2950,14 @@ export function TableRenderer({
                         ) {
                           return;
                         }
-                        onRowClick(row, navigableRows, rows);
+                        onRowClick(row, navigableRows, detailResultRows);
                       },
                       onKeyDown: (event: KeyboardEvent<HTMLElement>) => {
                         // Keys on a link or button inside the row are theirs.
                         if (event.target !== event.currentTarget) return;
                         if (event.key === "Enter" || event.key === " ") {
                           event.preventDefault();
-                          onRowClick(row, navigableRows, rows);
+                          onRowClick(row, navigableRows, detailResultRows);
                           return;
                         }
                         if (
@@ -2974,7 +2982,7 @@ export function TableRenderer({
                         event.preventDefault();
                         sibling.focus();
                         if (isRowActive?.(row))
-                          onRowClick(next, navigableRows, rows);
+                          onRowClick(next, navigableRows, detailResultRows);
                       },
                     }
                   : {})}
