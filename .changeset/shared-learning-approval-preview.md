@@ -2,4 +2,4 @@
 "@agent-native/core": patch
 ---
 
-Show the exact content and the active-organization audience in the approval prompt for shared resource and organization memory writes, and stop the capture-learnings skill from saving shared learnings without that per-write approval.
+Show the proposed content and resolved audience in approval prompts for shared resource and organization memory writes, persist the preview across reloads without storing private labels, and require the existing per-write approval before saving shared learnings.

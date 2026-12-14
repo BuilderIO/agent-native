@@ -89,6 +89,7 @@ interface ContentPart {
   activity?: boolean;
   approval?: {
     approvalKey: string;
+    label?: string;
     dismissed?: boolean;
     askId?: string;
     allowPersistentApproval?: false;
@@ -481,6 +482,9 @@ export function buildAssistantMessage(
         if (historyKey) {
           part.approval = {
             approvalKey: historyKey,
+            ...(event.omitFromPersistedHistory !== true && event.label
+              ? { label: event.label }
+              : {}),
             ...(event.askId ? { askId: event.askId } : {}),
             ...(event.allowPersistentApproval === false
               ? { allowPersistentApproval: false }

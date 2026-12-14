@@ -1453,6 +1453,7 @@ describe("buildAssistantMessage", () => {
             tool: "create-builder-branch",
             toolCallId: "create-builder-branch-call",
             approvalKey: "create-builder-branch:approval",
+            label: "Preview this shared organization write?",
             input: {
               projectId: "project-1",
               branchName: "remove-trash-icon",
@@ -1486,9 +1487,14 @@ describe("buildAssistantMessage", () => {
           "This action did NOT execute.",
         approval: {
           approvalKey: approvalKeyForHistory("create-builder-branch:approval"),
+          label: "Preview this shared organization write?",
         },
       }),
     ]);
+    const reloaded = JSON.parse(JSON.stringify(message));
+    expect(reloaded.content[0].approval.label).toBe(
+      "Preview this shared organization write?",
+    );
   });
 
   it("reconstructs private approval only from a server grant id", () => {
@@ -1514,6 +1520,7 @@ describe("buildAssistantMessage", () => {
           toolCallId: "private-call",
           input: {},
           approvalKey: "[Private approval unavailable]",
+          label: "private approval preview sentinel",
           askId,
           omitFromPersistedHistory: true as const,
         },
@@ -1542,6 +1549,9 @@ describe("buildAssistantMessage", () => {
     ]);
     expect(JSON.stringify(resumed)).not.toContain("model-step:input-derived");
     expect(JSON.stringify(resumed)).not.toContain("input-derived-fingerprint");
+    expect(JSON.stringify(resumed)).not.toContain(
+      "private approval preview sentinel",
+    );
     const missingId = buildAssistantMessage(
       events.map((item) =>
         item.seq === 1
