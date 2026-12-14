@@ -422,9 +422,23 @@ function sharedResourceWriteApprovalLabel(
   const target = organizationScoped
     ? `the shared organization file ${path}`
     : `the deployment-wide shared file ${path}`;
+  const visibility =
+    args.visibility === "agent_scratch"
+      ? "Visibility: temporary agent scratch, hidden from normal workspace listings. New files and existing workspace files expire after 24 hours; an existing scratch file keeps its current expiry."
+      : args.visibility === "workspace"
+        ? "Visibility: workspace-visible with no expiry."
+        : "Visibility: default. New files are workspace-visible with no expiry; replacing an existing file preserves its current visibility and expiry.";
+  const audience = organizationScoped
+    ? "Audience: active-organization shared scope. Workspace-visible files are readable by every organization member."
+    : "Audience: deployment-wide shared scope. Workspace-visible files can be read by agent contexts across this deployment.";
+  const resolvedAudience =
+    args.visibility === "agent_scratch"
+      ? `Audience: stored in the ${organizationScoped ? "active organization's" : "deployment-wide"} shared resource scope, but hidden from normal workspace listings.`
+      : audience;
   return [
     `Write this to ${target}?`,
-    sharedAudienceLabel(),
+    resolvedAudience,
+    visibility,
     "",
     "Exact content that will be stored:",
     content === "" ? "(empty: this clears the file)" : content,

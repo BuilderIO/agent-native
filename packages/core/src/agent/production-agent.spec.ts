@@ -27853,12 +27853,15 @@ describe("runAgentLoop", () => {
       const approval = events.find(
         (event) => event.type === "approval_required",
       );
-      expect(approval?.label).toContain("active organization");
-      expect(approval?.label).toContain("Every member");
       if (name === "save-memory") {
+        expect(approval?.label).toContain("active organization");
+        expect(approval?.label).toContain("Every member");
         expect(approval?.label).toContain(
           "Only this entry is added or replaced; other existing index entries are preserved.",
         );
+      } else {
+        expect(approval?.label).toContain("active-organization shared scope");
+        expect(approval?.label).toContain("every organization member");
       }
       for (const part of stored) expect(approval?.label).toContain(part);
     }
@@ -27874,9 +27877,34 @@ describe("runAgentLoop", () => {
       }),
     );
 
-    expect(label).toContain("deployment-wide shared resources");
-    expect(label).toContain("shared fallback");
+    expect(label).toContain("deployment-wide shared scope");
+    expect(label).toContain("agent contexts across this deployment");
+    expect(label).toContain("Visibility: default.");
     expect(label).not.toContain("active organization");
+  });
+
+  it("discloses visibility and expiry for shared resource writes", async () => {
+    const entry = (await createResourceScriptEntries()).resources;
+    const label = await runWithRequestContext({ orgId: "test-org" }, () =>
+      entry.approvalLabel?.({
+        action: "write",
+        path: "LEARNINGS.md",
+        content: "Shared learning proposal",
+        visibility: "agent_scratch",
+      }),
+    );
+
+    expect(label).toContain("active organization's shared resource scope");
+    expect(label).toContain("hidden from normal workspace listings");
+    expect(label).toContain(
+      "New files and existing workspace files expire after 24 hours",
+    );
+    expect(label).toContain(
+      "an existing scratch file keeps its current expiry",
+    );
+    expect(label).not.toContain(
+      "Every member of the active organization can see this.",
+    );
   });
 
   it("does not ask or label personal resource and memory writes as shared", async () => {
