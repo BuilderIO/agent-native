@@ -152,19 +152,6 @@ export function useInteractControls({
     }));
   }, [activeScreenId]);
 
-  // A URL-backed screen's code changes in the container, outside any signal
-  // the editor owns, so the end of an agent run is the only moment to reload.
-  useEffect(() => {
-    if (!active || !activeScreenUrlBacked) return;
-    const onChatRunning = (event: Event) => {
-      const detail = (event as CustomEvent<{ isRunning?: boolean }>).detail;
-      if (detail?.isRunning === false) handleScreenReload();
-    };
-    window.addEventListener("agentNative.chatRunning", onChatRunning);
-    return () =>
-      window.removeEventListener("agentNative.chatRunning", onChatRunning);
-  }, [active, activeScreenUrlBacked, handleScreenReload]);
-
   const interactPreviewTheme = resolveInteractPreviewTheme({
     mode: interactTheme,
     availability: themeAvailability(activeThemeStatus, activeScreenUrlBacked),

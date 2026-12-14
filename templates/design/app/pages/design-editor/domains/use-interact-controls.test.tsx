@@ -203,28 +203,3 @@ describe("useInteractControls theme picker on a URL-backed screen", () => {
     }
   });
 });
-
-describe("useInteractControls reload when the agent finishes", () => {
-  const finishRun = () =>
-    act(async () => {
-      window.dispatchEvent(
-        new CustomEvent("agentNative.chatRunning", {
-          detail: { isRunning: false },
-        }),
-      );
-    });
-
-  it("reloads a URL-backed screen once a run ends", async () => {
-    const { controls } = await mountControls(null, {
-      activeScreenUrlBacked: true,
-    });
-    await finishRun();
-    expect(controls().screenReloadNonces.home).toBe(1);
-  });
-
-  it("leaves a markup screen alone, since its preview follows the content", async () => {
-    const { controls } = await mountControls(null);
-    await finishRun();
-    expect(controls().screenReloadNonces.home).toBeUndefined();
-  });
-});
