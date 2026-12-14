@@ -2913,38 +2913,24 @@ esac
       ]);
     });
 
-    it("moves dependencies first and holds back everything that needs a package that did not move", async () => {
+    it("moves no tag at all when any package failed to publish or become fetchable", async () => {
       const core = publishPackage("core");
       const toolkit = publishPackage("toolkit", {
-        dependencies: { "@agent-native/design-system": "^1.0.0" },
         peerDependencies: { "@agent-native/core": ">=1.0.0-0" },
       });
-      const dispatchPackage = publishPackage("dispatch", {
-        dependencies: { "@agent-native/toolkit": "^1.0.0" },
-      });
-      const otel = publishPackage("otel", {
-        peerDependencies: { "@agent-native/core": ">=1.0.0-0" },
-      });
+      const skills = publishPackage("skills");
       const moves: string[] = [];
 
       const result = await promoteDistTags(
-        [core, toolkit, dispatchPackage, otel],
-        new Set(["@agent-native/design-system"]),
+        [toolkit, skills],
+        new Set([core.name]),
         async (pkg) => {
           moves.push(pkg.name);
         },
       );
 
-      assert.deepEqual(moves, ["@agent-native/core", "@agent-native/otel"]);
-      assert.deepEqual(result.moved, [core, otel]);
-      assert.deepEqual(
-        result.failures.map(({ pkg }) => pkg.name),
-        ["@agent-native/toolkit", "@agent-native/dispatch"],
-      );
-      assert.match(
-        String(result.failures[0]?.error),
-        /needs @agent-native\/design-system/,
-      );
+      assert.deepEqual(moves, []);
+      assert.deepEqual(result, { moved: [], failures: [] });
     });
 
     it("holds back the dependents of a package whose own tag move fails", async () => {

@@ -645,7 +645,15 @@ export async function promoteDistTags(
   moved: PublishPackage[];
   failures: { pkg: PublishPackage; error: unknown }[];
 }> {
-  const blocked = new Set(failedNames);
+  if (failedNames.size > 0) {
+    // A partial stable release is worse than a delayed one: leave every
+    // staged version fetchable for a retry and move no dist-tag.
+    console.error(
+      `Not moving any ${npmDistTag} dist-tag because ${[...failedNames].join(", ")} failed to publish or become fetchable`,
+    );
+    return { moved: [], failures: [] };
+  }
+  const blocked = new Set<string>();
   const moved: PublishPackage[] = [];
   const failures: { pkg: PublishPackage; error: unknown }[] = [];
   for (const pkg of packages) {
