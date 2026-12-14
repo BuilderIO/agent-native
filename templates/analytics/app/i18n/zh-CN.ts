@@ -1311,7 +1311,7 @@ export default {
     expandDescription: "展开说明",
     drilldownChartPoints: "图表数据点",
     drilldownMetricAggregateOnly:
-      "此卡片没有记录查询，因此这里显示的是计算该数字所用的行。",
+      "此卡片没有记录查询，因此这里显示的是卡片自身查询的结果。",
     chartCsvIncomplete: "导出不完整：查询仅返回了部分行。",
     drilldownPreviousPage: "上一页图表数据点",
     drilldownNextPage: "下一页图表数据点",

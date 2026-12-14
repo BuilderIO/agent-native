@@ -1389,7 +1389,7 @@ export default {
     expandDescription: "説明を展開する",
     drilldownChartPoints: "グラフのデータポイント",
     drilldownMetricAggregateOnly:
-      "このタイルにはレコードクエリがないため、数値の元になった行を表示しています。",
+      "このタイルにはレコードクエリがないため、タイル自身のクエリ結果を表示しています。",
     chartCsvIncomplete:
       "不完全なエクスポート: クエリは行の一部のみを返しました。",
     drilldownPreviousPage: "グラフのデータポイントの前のページ",

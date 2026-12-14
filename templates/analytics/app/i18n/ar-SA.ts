@@ -1363,7 +1363,7 @@ export default {
     expandDescription: "توسيع الوصف",
     drilldownChartPoints: "نقاط المخطط",
     drilldownMetricAggregateOnly:
-      "لا يحتوي هذا المربع على استعلام سجلات، لذا هذه هي الصفوف التي يُحسب منها رقمه.",
+      "لا يحتوي هذا المربع على استعلام سجلات، لذا يُعرض هنا ناتج استعلام المربع نفسه.",
     chartCsvIncomplete: "تصدير غير مكتمل: أعاد الاستعلام جزءًا فقط من صفوفه.",
     drilldownPreviousPage: "الصفحة السابقة لنقاط المخطط",
     drilldownNextPage: "الصفحة التالية لنقاط المخطط",

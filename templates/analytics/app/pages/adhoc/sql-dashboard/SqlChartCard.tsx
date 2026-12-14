@@ -533,11 +533,6 @@ export function SqlChartCard({
   }, [forcedVisible, visibilityKey]);
 
   useEffect(() => {
-    setExportCsv(null);
-    setCopyTable(null);
-  }, [panel.id]);
-
-  useEffect(() => {
     if (menuOpen || !openConfirmAfterMenuClose) return;
     const frame = requestAnimationFrame(() => {
       setOpenConfirmAfterMenuClose(false);

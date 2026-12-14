@@ -1402,7 +1402,7 @@ export default {
     expandDescription: "展開說明",
     drilldownChartPoints: "圖表資料點",
     drilldownMetricAggregateOnly:
-      "此卡片沒有記錄查詢，因此這裡顯示的是計算該數字所用的列。",
+      "此卡片沒有記錄查詢，因此這裡顯示的是卡片本身查詢的結果。",
     chartCsvIncomplete: "匯出不完整：查詢僅傳回部分列。",
     drilldownPreviousPage: "上一頁圖表資料點",
     drilldownNextPage: "下一頁圖表資料點",

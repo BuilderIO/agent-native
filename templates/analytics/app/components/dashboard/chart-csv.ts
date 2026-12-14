@@ -23,7 +23,9 @@ export function buildChartCsv(
     ...rows.map((row) =>
       columns.map((column) => csvCell(row[column])).join(","),
     ),
-    ...(incompleteNote ? [csvCell(incompleteNote)] : []),
+    ...(incompleteNote
+      ? [[csvCell(incompleteNote), ...columns.slice(1).map(() => "")].join(",")]
+      : []),
   ].join("\n");
 }
 

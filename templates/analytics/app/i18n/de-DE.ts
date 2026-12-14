@@ -1419,7 +1419,7 @@ export default {
     expandDescription: "Beschreibung erweitern",
     drilldownChartPoints: "Diagrammpunkte",
     drilldownMetricAggregateOnly:
-      "Diese Kachel hat keine Datensatzabfrage, daher sind dies die Zeilen, aus denen ihre Zahl berechnet wird.",
+      "Diese Kachel hat keine Datensatzabfrage, daher wird hier das Ergebnis ihrer eigenen Abfrage angezeigt.",
     chartCsvIncomplete:
       "Unvollständiger Export: Die Abfrage hat nur einen Teil ihrer Zeilen zurückgegeben.",
     drilldownPreviousPage: "Vorherige Seite der Diagrammpunkte",

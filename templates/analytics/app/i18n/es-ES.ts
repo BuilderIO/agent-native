@@ -1408,7 +1408,7 @@ export default {
     expandDescription: "Ampliar descripción",
     drilldownChartPoints: "Puntos del gráfico",
     drilldownMetricAggregateOnly:
-      "Este mosaico no tiene una consulta de registros, así que estas son las filas de las que sale su número.",
+      "Este mosaico no tiene una consulta de registros, así que aquí se muestra el resultado de su propia consulta.",
     chartCsvIncomplete:
       "Exportación incompleta: la consulta devolvió solo parte de sus filas.",
     drilldownPreviousPage: "Página anterior de puntos del gráfico",

@@ -591,7 +591,7 @@ describe("SqlChart drilldown clicks", () => {
           "day,template,count",
           "2026-10-15,clips,3",
           "2026-10-15,mail,2",
-          "sqlDashboard.chartCsvIncomplete",
+          "sqlDashboard.chartCsvIncomplete,,",
         ].join("\n"),
       );
     } finally {
