@@ -50,6 +50,21 @@ describe("Docs SSR cache key wrapper", () => {
     expect(headers.get("netlify-vary")).toBe("query=_routes|index");
   });
 
+  it.each([
+    "/framework/",
+    "/fr-fr/framework",
+    "/docs/desktop/",
+    "/es-es/docs/mods.data",
+    "/apps/store/figcraft/_.data",
+  ])("separates public 404s and Store previews for %s", (pathname) => {
+    vi.stubEnv("NETLIFY", "true");
+    const headers = new Headers({ "netlify-vary": "query=_routes|index" });
+
+    applyDocsSsrCacheKeyHeaders(headers, { pathname });
+
+    expect(headers.get("netlify-vary")).toBe("query=_routes|index|preview");
+  });
+
   it("preserves full-query variation for query-sensitive docs responses", () => {
     const headers = new Headers();
 
