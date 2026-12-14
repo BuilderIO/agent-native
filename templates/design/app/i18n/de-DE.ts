@@ -1800,6 +1800,10 @@ export default {
         "Änderungen, die noch nicht im Code der App sind: {{count}}.",
       stay: "Bleiben",
       discard: "Verwerfen",
+      checkAppTitle: "Diese Änderung erneut versuchen?",
+      checkAppDescription:
+        "Builder wendet diese Änderung möglicherweise noch an. Prüfe zuerst die App.",
+      checkAppCancel: "Abbrechen",
       textFromData:
         "Dieser Text stammt aus Daten. Bitte den Agenten, ihn zu ändern.",
       askAgent: "Agent fragen",

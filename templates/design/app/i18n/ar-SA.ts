@@ -1768,6 +1768,10 @@ export default {
       switchDescription: "التغييرات التي ليست في كود التطبيق بعد: {{count}}.",
       stay: "البقاء",
       discard: "تجاهل",
+      checkAppTitle: "إعادة محاولة هذا التغيير؟",
+      checkAppDescription:
+        "قد يكون Builder ما زال يطبّق هذا التغيير. تحقّق من التطبيق أولاً.",
+      checkAppCancel: "إلغاء",
       textFromData: "هذا النص يأتي من البيانات. اطلب من الوكيل تغييره.",
       askAgent: "اسأل الوكيل",
     },

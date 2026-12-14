@@ -1788,6 +1788,10 @@ export default {
         "Alterações que ainda não estão no código do app: {{count}}.",
       stay: "Ficar",
       discard: "Descartar",
+      checkAppTitle: "Tentar novamente esta alteração?",
+      checkAppDescription:
+        "O Builder pode ainda estar aplicando esta alteração. Verifique o app primeiro.",
+      checkAppCancel: "Cancelar",
       textFromData: "Este texto vem de dados. Peça ao agente para alterá-lo.",
       askAgent: "Perguntar ao agente",
     },

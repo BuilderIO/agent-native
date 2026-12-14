@@ -1779,6 +1779,10 @@ export default {
       switchDescription: "まだアプリのコードにない変更: {{count}} 件。",
       stay: "とどまる",
       discard: "破棄",
+      checkAppTitle: "この変更を再試行しますか?",
+      checkAppDescription:
+        "Builder がまだこの変更を適用している可能性があります。先にアプリを確認してください。",
+      checkAppCancel: "キャンセル",
       textFromData:
         "このテキストはデータから来ています。変更はエージェントに依頼してください。",
       askAgent: "エージェントに依頼",

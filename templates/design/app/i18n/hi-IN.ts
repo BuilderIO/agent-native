@@ -1751,6 +1751,10 @@ export default {
       switchDescription: "ऐप के कोड में अभी न आए बदलाव: {{count}}।",
       stay: "रुकें",
       discard: "छोड़ें",
+      checkAppTitle: "इस बदलाव को फिर से आज़माएँ?",
+      checkAppDescription:
+        "Builder अभी भी यह बदलाव लागू कर रहा हो सकता है। पहले ऐप देखें।",
+      checkAppCancel: "रद्द करें",
       textFromData: "यह टेक्स्ट डेटा से आता है। इसे बदलने के लिए एजेंट से कहें।",
       askAgent: "एजेंट से पूछें",
     },
