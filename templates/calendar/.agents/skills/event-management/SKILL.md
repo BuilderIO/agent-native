@@ -206,8 +206,8 @@ out-of-office event:
 If coverage is incomplete (the read did not reach `complete: true`, or the
 Google source reports an error), or any overlapping event lacks the attendee
 data needed to identify it as an invitation, do not claim there are no
-conflicts and never enable auto-decline. Tell the user what is covered, then retry the read or offer
-to create the event with `declineNone`.
+conflicts and never enable auto-decline. Tell the user what is covered, then retry the read or offer to create the
+event with `declineNone`.
 
 Explain that auto-decline may also apply to new conflicting invitations that
 arrive during the out-of-office interval.
