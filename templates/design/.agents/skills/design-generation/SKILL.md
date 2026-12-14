@@ -512,11 +512,12 @@ every line.
 
 For a non-variant screen saved through `generate-design`, before repairing
 anything a screenshot flags, pass each `savedFiles[].id` that `generate-design`
-returned as `fileId` to `get-design-snapshot`. Saved markup is normalized on save, so build every
-`edit-design` search from that snapshot, not the original generated payload; a
-stale search rejects the whole batch with `design_edit_conflict`. This does not
-apply to variants: after a `present-design-variants` pick, follow that flow's
-own sequence (one `get-design-snapshot`, then one `edit-design`).
+returned as `fileId` to `get-design-snapshot`. Saved markup is normalized on
+save, so build every `edit-design` search from that snapshot, not the original
+generated payload; if a search still does not match the saved snapshot,
+`edit-design` rejects the entire batch with `design_edit_conflict`. This does
+not apply to variants: after a `present-design-variants` pick, follow that
+flow's own sequence (one `get-design-snapshot`, then one `edit-design`).
 
 Call `take-design-screenshot` on each changed screen
 (default: 1280px desktop + 375px mobile). For an exact-size screen, capture
