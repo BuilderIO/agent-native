@@ -550,13 +550,13 @@ describe("SqlChart drilldown clicks", () => {
       'button[title="sqlDashboard.metricShowRows"]',
     );
     expect(tile).not.toBeNull();
-    await act(async () => tile!.click());
+    await act(async () => tile?.click());
 
     expect(onDatumClick).toHaveBeenCalledWith({ x: "", value: 4820 });
   });
 
   it("exports a chart's query rows as CSV and marks a cut-short result", async () => {
-    let exportCsv: (() => void) | null = null;
+    const handlers: ((() => void) | null)[] = [];
     const blobs: Blob[] = [];
     const createObjectURL = URL.createObjectURL;
     const revokeObjectURL = URL.revokeObjectURL;
@@ -570,9 +570,7 @@ describe("SqlChart drilldown clicks", () => {
         root.render(
           <SqlChart
             panel={panel("line")}
-            onExportCsvChange={(handler) => {
-              exportCsv = handler;
-            }}
+            onExportCsvChange={(handler) => handlers.push(handler)}
             resultOverride={{
               rows: [
                 { day: "2026-10-15", template: "clips", count: 3 },
@@ -584,10 +582,11 @@ describe("SqlChart drilldown clicks", () => {
         );
       });
 
+      const exportCsv = handlers.at(-1);
       expect(exportCsv).toBeTypeOf("function");
-      exportCsv!();
+      exportCsv?.();
 
-      expect(await blobs[0]!.text()).toBe(
+      expect(await blobs[0]?.text()).toBe(
         [
           "day,template,count",
           "2026-10-15,clips,3",
