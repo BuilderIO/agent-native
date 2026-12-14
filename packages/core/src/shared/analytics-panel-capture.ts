@@ -211,6 +211,23 @@ export const analyticsCaptureChartConfigSchema = z.object({
         linkKey: columnKeySchema.optional(),
         hidden: z.boolean().optional(),
         width: z.number().int().min(1).max(4000).optional(),
+        // Malformed formatting drops instead of failing the whole capture.
+        conditionalFormat: z
+          .object({
+            rules: z
+              .array(
+                z.object({
+                  op: z.enum([">", ">=", "<", "<=", "=", "!="]),
+                  value: z.union([z.number(), z.string().max(MAX_LABEL)]),
+                  tone: z.enum(["positive", "negative", "warning"]),
+                }),
+              )
+              .max(20)
+              .optional(),
+            scale: z.enum(["higher-is-better", "lower-is-better"]).optional(),
+          })
+          .optional()
+          .catch(undefined),
       }),
     )
     .max(ANALYTICS_CAPTURE_MAX_COLUMNS)

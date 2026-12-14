@@ -2607,12 +2607,17 @@ export function TableRenderer({
                 <ContextMenuRadioItem value="off">
                   {t("sqlDashboard.columnConditionalFormatOff")}
                 </ContextMenuRadioItem>
-                <ContextMenuRadioItem value="higher-is-better">
-                  {t("sqlDashboard.columnConditionalFormatHigherBetter")}
-                </ContextMenuRadioItem>
-                <ContextMenuRadioItem value="lower-is-better">
-                  {t("sqlDashboard.columnConditionalFormatLowerBetter")}
-                </ContextMenuRadioItem>
+                {/* A scale needs a number column; see conditionalRanges. */}
+                {numberColumns.has(col.key) ? (
+                  <>
+                    <ContextMenuRadioItem value="higher-is-better">
+                      {t("sqlDashboard.columnConditionalFormatHigherBetter")}
+                    </ContextMenuRadioItem>
+                    <ContextMenuRadioItem value="lower-is-better">
+                      {t("sqlDashboard.columnConditionalFormatLowerBetter")}
+                    </ContextMenuRadioItem>
+                  </>
+                ) : null}
                 {col.conditionalFormat?.rules?.length ? (
                   <ContextMenuRadioItem value="rules">
                     {t("sqlDashboard.columnConditionalFormatRules")}

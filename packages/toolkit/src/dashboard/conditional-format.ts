@@ -34,7 +34,38 @@ export function conditionalColumnRange(
   return count >= 2 ? { min, max } : null;
 }
 
+const RULE_OPS: ReadonlySet<unknown> = new Set([
+  ">",
+  ">=",
+  "<",
+  "<=",
+  "=",
+  "!=",
+]);
+const RULE_TONES: ReadonlySet<unknown> = new Set([
+  "positive",
+  "negative",
+  "warning",
+]);
+
+// Config comes from saved JSON the agent writes. A rule with an unknown
+// op or tone would otherwise win a match and paint nothing.
+function isRule(candidate: unknown): candidate is ConditionalFormatRule {
+  if (candidate === null || typeof candidate !== "object") return false;
+  const { op, value, tone } = candidate as Record<string, unknown>;
+  return (
+    RULE_OPS.has(op) &&
+    RULE_TONES.has(tone) &&
+    ((typeof value === "number" && Number.isFinite(value)) ||
+      typeof value === "string")
+  );
+}
+
 function ruleMatches(value: unknown, rule: ConditionalFormatRule): boolean {
+  // An empty cell is missing data, never a match: "!= 0" must not paint it.
+  if (value === null || value === undefined || String(value).trim() === "") {
+    return false;
+  }
   const cell = tableQuantity(value);
   const target =
     typeof rule.value === "number" ? rule.value : tableQuantity(rule.value);
@@ -42,9 +73,7 @@ function ruleMatches(value: unknown, rule: ConditionalFormatRule): boolean {
     const equal =
       cell !== null && target !== null
         ? cell === target
-        : value !== null &&
-          value !== undefined &&
-          String(value).trim() === String(rule.value).trim();
+        : String(value).trim() === String(rule.value).trim();
     return rule.op === "=" ? equal : !equal;
   }
   if (cell === null || target === null) return false;
@@ -70,13 +99,10 @@ export function conditionalCellTint(
   range: ColumnRange | null,
 ): ConditionalCellTint | null {
   if (!format) return null;
-  // Config comes from saved JSON the agent writes, so skip malformed rules.
   const rules: unknown[] = Array.isArray(format.rules) ? format.rules : [];
   const rule = rules.find(
     (candidate): candidate is ConditionalFormatRule =>
-      candidate !== null &&
-      typeof candidate === "object" &&
-      ruleMatches(value, candidate as ConditionalFormatRule),
+      isRule(candidate) && ruleMatches(value, candidate),
   );
   if (rule) return { tone: rule.tone, strength: 2 };
   if (

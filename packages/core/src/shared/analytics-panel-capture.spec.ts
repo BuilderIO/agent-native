@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  analyticsCaptureChartConfigSchema,
   analyticsCaptureRecords,
   analyticsPanelCaptureSchema,
   analyticsPanelRowCellSchema,
@@ -310,5 +311,25 @@ describe("analyticsPanelRowsSchema", () => {
     expect(
       analyticsPanelRowsSchema.shape.resultFingerprint.description,
     ).toMatch(/different runs/);
+  });
+});
+
+describe("analyticsCaptureChartConfigSchema", () => {
+  it("keeps a column's conditional formatting and drops a malformed one", () => {
+    const conditionalFormat = {
+      scale: "higher-is-better",
+      rules: [{ op: "<", value: 0, tone: "negative" }],
+    };
+    const parsed = analyticsCaptureChartConfigSchema.parse({
+      columns: [
+        { key: "margin", conditionalFormat },
+        { key: "status", conditionalFormat: { scale: "sideways" } },
+      ],
+    });
+
+    expect(parsed.columns).toEqual([
+      { key: "margin", conditionalFormat },
+      { key: "status" },
+    ]);
   });
 });

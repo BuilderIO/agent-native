@@ -92,6 +92,31 @@ describe("conditional table formatting", () => {
     ).toBeNull();
   });
 
+  it("never paints an empty cell, even for !=", () => {
+    const format = {
+      rules: [{ op: "!=" as const, value: 0, tone: "negative" as const }],
+    };
+
+    expect(conditionalCellTint(null, format, null)).toBeNull();
+    expect(conditionalCellTint(undefined, format, null)).toBeNull();
+    expect(conditionalCellTint("  ", format, null)).toBeNull();
+    expect(conditionalCellTint(3, format, null)?.tone).toBe("negative");
+  });
+
+  it("lets a later valid rule win over one with an unknown op or tone", () => {
+    const format = {
+      rules: [
+        { op: ">", value: 1, tone: "purple" },
+        { op: "!=" },
+        { op: "~", value: 1, tone: "warning" },
+        { op: ">", value: 1, tone: "positive" },
+      ],
+    } as never;
+
+    expect(conditionalCellTint(2, format, null)?.tone).toBe("positive");
+    expect(conditionalCellTint("x", format, null)).toBeNull();
+  });
+
   it("skips malformed rules from saved config instead of throwing", () => {
     const format = {
       rules: [null, "bad", { op: ">", value: 1, tone: "positive" }],
