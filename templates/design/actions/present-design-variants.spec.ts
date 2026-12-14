@@ -363,9 +363,19 @@ describe("present-design-variants", () => {
         ],
       }),
     );
-    expect(
-      guidedQuestionsPayload<{ submitContext?: string }>().submitContext,
-    ).toContain("Pick a calmer mobile direction");
+    const skipPayload = guidedQuestionsPayload<{
+      submitContext?: string;
+      skipMessage?: string;
+    }>();
+    expect(skipPayload.submitContext).toContain(
+      "Pick a calmer mobile direction",
+    );
+    expect(skipPayload.submitContext).not.toContain(
+      "Expand the kept direction",
+    );
+    expect(skipPayload.skipMessage).toBe(
+      "None of these directions are right. Show another distinct set of directions for the same request.",
+    );
 
     const guidedQuestions = guidedQuestionsPayload<{
       submitMessage: string;

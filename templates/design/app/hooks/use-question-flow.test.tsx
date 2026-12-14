@@ -40,6 +40,9 @@ import {
   type QuestionFlowGenerationBrief,
 } from "./use-question-flow";
 
+const VARIANT_SKIP_MESSAGE =
+  "None of these directions are right. Show another distinct set of directions for the same request.";
+
 let latestHook: ReturnType<typeof useQuestionFlow> | null = null;
 
 interface ProbeProps {
@@ -223,7 +226,7 @@ describe("useQuestionFlow sendContinuation tab tracking", () => {
   it("sends the custom variant skip with its stored brief and a next-set instruction when no generation brief is live", async () => {
     agentkitChatMocks.useGuidedQuestionFlow.mockReturnValue({
       payload: {
-        skipMessage: "None of these directions are right.",
+        skipMessage: VARIANT_SKIP_MESSAGE,
         submitContext:
           'The user\'s original request for this design: "Build a habit tracker".',
         questions: [],
@@ -250,7 +253,7 @@ describe("useQuestionFlow sendContinuation tab tracking", () => {
       context?: string;
       submit?: boolean;
     };
-    expect(call.message).toBe("None of these directions are right.");
+    expect(call.message).toBe(VARIANT_SKIP_MESSAGE);
     expect(call.submit).toBe(true);
     expect(call.context).toContain("Build a habit tracker");
     expect(call.context).toContain('designId "design-1"');
