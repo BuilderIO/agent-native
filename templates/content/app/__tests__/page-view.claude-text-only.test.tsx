@@ -1,6 +1,5 @@
 // @vitest-environment jsdom
 // @vitest-environment-options {"url":"https://content.claudemcpcontent.com/"}
-import { act } from "react";
 import { expect, it } from "vitest";
 
 import {
@@ -27,5 +26,5 @@ it("reads the page with get-page-view when the host kept only the text", async (
   expect(view.mount.querySelector("h1")?.textContent).toBe("Plan");
   expect(view.mount.textContent).toContain("Ship the first version.");
   expect(view.requests).toEqual([`${CONTENT_ORIGIN}/view/page`]);
-  await act(async () => view.root.unmount());
+  await view.close();
 });

@@ -112,6 +112,11 @@ export async function openPageViewInClaude(
     document.importNode(shell.documentElement, true),
     document.documentElement,
   );
+  // The shell keeps telling the host its height for a few seconds after it
+  // draws. Keep every timer it starts, so closing the view stops them before
+  // the test's page goes away and the worker runs another file.
+  const timeouts = vi.spyOn(globalThis, "setTimeout");
+  const intervals = vi.spyOn(globalThis, "setInterval");
   new Function(script.text)();
 
   const mount = await vi.waitFor(() => {
@@ -145,5 +150,16 @@ export async function openPageViewInClaude(
     await act(() => new Promise<void>((done) => setTimeout(done, 5)));
     if (!mount.querySelector("h1")) throw new Error("No page is drawn.");
   });
-  return { root, mount, requests, toolCalls, opened };
+  const close = async () => {
+    await act(async () => root.unmount());
+    for (const timer of timeouts.mock.results) {
+      if (timer.type === "return") clearTimeout(timer.value);
+    }
+    for (const timer of intervals.mock.results) {
+      if (timer.type === "return") clearInterval(timer.value);
+    }
+    timeouts.mockRestore();
+    intervals.mockRestore();
+  };
+  return { root, mount, requests, toolCalls, opened, close };
 }

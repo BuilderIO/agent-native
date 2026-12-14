@@ -38,5 +38,5 @@ it("draws a stored create-document answer in Claude with no call and one button"
     for (const button of buttons) clickAsUser(button);
   });
   await vi.waitFor(() => expect(view.opened).toEqual([PAGE_LINK]));
-  await act(async () => view.root.unmount());
+  await view.close();
 });
