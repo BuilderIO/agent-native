@@ -68,7 +68,8 @@ describe("Agent-Native homepage metadata", () => {
     for (const name of ["description", "twitter:description"]) {
       expect(meta).toContainEqual({ name, content: description });
     }
-    const image = metaProperty(meta, "og:image")!;
+    const image = metaProperty(meta, "og:image");
+    expect.assert(image);
     expect(new URL(image).searchParams.get("title")).toBe(slogan);
     expect(meta).toContainEqual({ name: "twitter:image", content: image });
     expect(metaProperty(withDefaultSocialImage([]), "og:image")).toBe(image);
