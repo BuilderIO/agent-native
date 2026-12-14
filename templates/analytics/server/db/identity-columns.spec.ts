@@ -14,6 +14,7 @@ it("declares an identity policy for every identity-shaped Analytics column", asy
     if (!is(table, PgTable)) continue;
     const { name, columns } = getTableConfig(table);
     const body = columns.map((column) => `"${column.name}" TEXT`).join(", ");
+    // raw-sql-ok: identifiers come from the app's own Drizzle schema, in a throwaway PGlite database.
     await db.execute(`CREATE TABLE IF NOT EXISTS "${name}" (${body})`);
   }
   await expect(assertIdentityColumnsRegistered(db)).resolves.toBeUndefined();
