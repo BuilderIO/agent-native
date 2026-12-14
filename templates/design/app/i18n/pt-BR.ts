@@ -1792,8 +1792,8 @@ export default {
       checkAppDescription:
         "O Builder pode ainda estar aplicando esta alteração. Verifique o app primeiro.",
       checkAppCancel: "Cancelar",
-      textFromData: "Este texto vem de dados. Peça ao agente para alterá-lo.",
-      askAgent: "Perguntar ao agente",
+      textFromData:
+        "Este texto vem de dados. O Build vai alterá-lo onde esses dados são definidos.",
     },
     signUpToSave: "Criar conta",
     signUpToSaveDescription:

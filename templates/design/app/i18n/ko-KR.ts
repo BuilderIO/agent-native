@@ -1763,8 +1763,7 @@ export default {
         "Builder가 아직 이 변경을 적용하고 있을 수 있습니다. 먼저 앱을 확인하세요.",
       checkAppCancel: "취소",
       textFromData:
-        "이 텍스트는 데이터에서 온 것입니다. 에이전트에게 변경을 요청하세요.",
-      askAgent: "에이전트에게 요청",
+        "이 텍스트는 데이터에서 온 것입니다. Build가 해당 데이터가 정의된 곳에서 변경합니다.",
     },
     signUpToSave: "가입",
     signUpToSaveDescription:

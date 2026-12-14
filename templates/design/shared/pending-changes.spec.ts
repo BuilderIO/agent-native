@@ -52,6 +52,26 @@ describe("diffFrameAgainstCapture", () => {
     ).toEqual([]);
   });
 
+  it("marks a text change on data-backed text as fromData and leaves other text unmarked", () => {
+    const dataBaseline = {
+      html: '<html><body><p data-agent-native-node-id="d" data-agent-native-text-from-data="ds.title">One</p><p data-agent-native-node-id="b">Two</p></body></html>',
+      elements: { d: { anchor: at(1) }, b: { anchor: at(2) } },
+    };
+    const changes = diffFrameAgainstCapture(
+      {
+        id: "f1",
+        html: dataBaseline.html
+          .replace(">One<", ">Uno<")
+          .replace(">Two<", ">Dos<"),
+      },
+      dataBaseline,
+    );
+    expect(changes.map((c) => [c.nodeId, c.fromData])).toEqual([
+      ["d", true],
+      ["b", undefined],
+    ]);
+  });
+
   it("is empty for an untouched frame, including elements the capture left unmarked", () => {
     const stamped = baseline.html.replace(
       "<i>",

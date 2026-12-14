@@ -1720,8 +1720,7 @@ export default {
       checkAppTitle: "重试此更改？",
       checkAppDescription: "Builder 可能仍在应用此更改。请先检查应用。",
       checkAppCancel: "取消",
-      textFromData: "此文本来自数据。请让智能体来修改。",
-      askAgent: "询问智能体",
+      textFromData: "此文本来自数据。Build 会在定义该数据的地方修改它。",
     },
     signUpToSave: "注册",
     signUpToSaveDescription:
