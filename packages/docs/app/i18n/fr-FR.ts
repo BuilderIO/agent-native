@@ -15,7 +15,7 @@ const frFR = {
     save: "Enregistrer et rouvrir",
     saveBody:
       "Appuyez sur ⌘S, choisissez un dossier puis confirmez avec Enregistrer. Si vous annulez, répétez ⌘S. Fermez le fichier et vérifiez votre dessin avec File → Open.",
-    modTitle: "Essayer un mod et revenir en arrière",
+    modTitle: "Personnaliser une app avec des mods",
     modIntro:
       "Un mod transforme l’application elle-même. Essayez Squarer controls dans T3 Code sans vous connecter.",
     review: "Vérifier le changement",
@@ -32,6 +32,16 @@ const frFR = {
       "Dans une application compatible, choisissez Make your own mod et décrivez le changement. Utilisez Connect AI avant l’envoi. Si un outil manque, suivez les instructions du fournisseur puis cliquez sur Retry. Vérifiez les modifications avant de les conserver.",
   },
   store: {
+    storeName: "Boutique",
+    discover: "Découvrir",
+    appsAndMods: "Applications et mods",
+    seeAllMods: "Voir tous les mods",
+    seeAll: "Tout voir",
+    featured: "Apps en vedette",
+    creative: "Création",
+    productivity: "Productivité",
+    develop: "Développement",
+    modsShelf: "Mods gratuits",
     title: "Des applis qui s’adaptent à vous.",
     tagline:
       "Partez d’applis libres et gratuites. Installez des mods de la communauté ou dites à votre agent quoi changer.",
@@ -40,7 +50,7 @@ const frFR = {
     start:
       "De la première esquisse au montage final, trouvez des outils à personnaliser.",
     browseAll: "Voir toutes les applications",
-    mods: "Aperçu de la boutique de mods",
+    mods: "Mods gratuits",
     create: "Créez votre application.",
     framework:
       "Avec le framework Agent-Native, utilisateurs et agents partagent outils et données pour personnaliser l’application ensemble.",
@@ -48,8 +58,7 @@ const frFR = {
     download: "Télécharger pour macOS",
     browse: "Explorer les applications",
     apps: "Applications",
-    intro:
-      "Découvrez {{total}} applications libres. La compatibilité avec la version de bureau varie.",
+    intro: "Découvrez des applications libres et gratuites.",
     search: "Rechercher une application",
     results: "Résultats",
     more: "Autres applications",
@@ -69,6 +78,9 @@ const frFR = {
     pause: "Suspendre la démo {{app}}",
     play: "Lire la démo {{app}}",
     view: "Voir l’app",
+    promptTitle: "Décrivez un changement et voyez le résultat.",
+    promptBody:
+      "Dites à votre agent ce que vous voulez avec vos propres mots et regardez-le modifier l’application.",
     selectionTitle: "Un agent pour toutes vos applis.",
     selectionBody:
       "Mentionnez @Claude dans FigCraft pour modifier l’affiche et l’ajouter à votre présentation sans exporter de fichier.",
@@ -701,7 +713,7 @@ const frFR = {
       body: "L’agent et l’UI partagent les mêmes capacités. Apportez votre propre LLM et déployez où vous voulez.",
     },
     footer: {
-      tagline: "Le framework des applications agentic.",
+      tagline: "Des applis qui s’adaptent à vous.",
       framework: "Framework",
       ecosystem: "Écosystème",
       community: "Communauté",
