@@ -10,6 +10,7 @@ import { getAsyncLocalStorageCtor } from "../shared/optional-node-builtins.js";
 import { loadOptionalPeer } from "../shared/optional-peer.js";
 import { DEPLOY_SETTINGS_REQUIRED_CODE } from "../shared/runtime-config.js";
 import { isEmbeddedRuntimeAuthorized } from "./embedded-runtime.js";
+import { releaseOwnedSchemaRuntime } from "./migration-policy.js";
 import {
   hasCloudflareRuntime,
   isHostedFunctionInvocationRuntime,
@@ -1546,22 +1547,26 @@ export function isSchemaMutationStatement(statement: DbExecInput): boolean {
 }
 
 /**
- * Request functions must never be able to prepare or mutate schema. Throwing
- * here makes an unconverted ensureTable path fail loudly instead of silently
- * reporting success against a missing table. The release migration wrapper
- * is the only supported production opt-in.
+ * Request functions, and long-running servers whose schema the release step
+ * owns, must never be able to prepare or mutate schema. Throwing here makes an
+ * unconverted ensureTable path fail loudly instead of silently reporting
+ * success against a missing table. The release migration wrapper is the only
+ * supported production opt-in.
  */
 export function assertSchemaMutationAllowed(statement: DbExecInput): void {
+  if (!isSchemaMutationStatement(statement)) return;
   const migrationRuntimeCanMutate =
     isMigrationExecutingRuntime() ||
     (isMigrationAuthorizedRuntime() && !isHostedFunctionInvocationRuntime());
-  if (
-    isProductionServerlessFunctionRuntime() &&
-    !migrationRuntimeCanMutate &&
-    isSchemaMutationStatement(statement)
-  ) {
+  if (migrationRuntimeCanMutate) return;
+  if (isProductionServerlessFunctionRuntime()) {
     throw new Error(
       "Schema mutation attempted in a production serverless request. Run migrations in the release job instead.",
+    );
+  }
+  if (releaseOwnedSchemaRuntime() === "server") {
+    throw new Error(
+      "Schema mutation attempted on a server whose schema the release step owns (AGENT_NATIVE_RELEASE_MIGRATIONS). Run migrations in the release job instead.",
     );
   }
 }
