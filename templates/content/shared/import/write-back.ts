@@ -183,7 +183,7 @@ export function writePageToMarkdownFile(
   const style = fileStyle(map.body);
 
   const body = stitchBody(map, before, after, owners, (blocks, spans) => {
-    reverse.spellFrom(spans.flatMap((span) => slots[span]));
+    reverse.spellFrom(spans.flatMap((span) => itemAt(slots, span) ?? []));
     return pageBlocksToMarkdown(blocks, {
       href: (href) => reverse.href(href),
       src: (src) => reverse.src(src),
@@ -207,8 +207,8 @@ export function writePageToMarkdownFile(
   const spliced = spliceMarkdownFile(
     input.original,
     {
-      body: body.text === map.body ? undefined : body.text,
-      frontmatter: frontmatter.change,
+      ...(body.text === map.body ? {} : { body: body.text }),
+      ...(frontmatter.change ? { frontmatter: frontmatter.change } : {}),
     },
     { mdx: /\.mdx$/i.test(input.sourcePath) },
   );
@@ -228,7 +228,7 @@ export function writePageToMarkdownFile(
       unknownImages,
     ),
   );
-  const [image] = unknownImages;
+  const image = itemAt([...unknownImages], 0);
   if (image !== undefined) {
     return refuse(
       "unverifiable",
@@ -336,7 +336,11 @@ function slotsBySpan(
     for (const mark of node.marks ?? []) read(mark.attrs, into);
     for (const child of node.content ?? []) visit(child, into);
   };
-  owners.forEach((owner, index) => visit(blocks[index], bySpan[owner]));
+  owners.forEach((owner, index) => {
+    const block = itemAt(blocks, index);
+    const into = itemAt(bySpan, owner);
+    if (block && into) visit(block, into);
+  });
   return bySpan;
 }
 
@@ -373,12 +377,17 @@ function stitchBody(
   owners.forEach((owner, index) => {
     firstBlock[owner] ??= index;
   });
+  const startOf = (index: number) => {
+    const first = itemAt(firstBlock, index);
+    return first === undefined ? -1 : (itemAt(match, first) ?? -1);
+  };
   const clean = map.spans.map((span, index) => {
     if (!span.blocks) return true;
-    const first = firstBlock[index];
+    const first = itemAt(firstBlock, index);
+    const start = startOf(index);
+    if (first === undefined || start === -1) return false;
     for (let offset = 0; offset < span.blocks; offset++) {
-      const matched = match[first + offset];
-      if (matched === -1 || matched !== match[first] + offset) return false;
+      if (itemAt(match, first + offset) !== start + offset) return false;
     }
     return true;
   });
@@ -395,9 +404,11 @@ function stitchBody(
   let held: Array<{ span: number; at: number }> = [];
 
   const writeSpan = (index: number) => {
-    const span = map.spans[index];
-    if (index > 0 && previousSpan === index - 1 && parts.length) {
-      parts.push(map.body.slice(map.spans[index - 1].end, span.start));
+    const span = itemAt(map.spans, index);
+    if (!span) return;
+    const previous = itemAt(map.spans, index - 1);
+    if (previous && previousSpan === index - 1 && parts.length) {
+      parts.push(map.body.slice(previous.end, span.start));
     } else if (!parts.length && index === 0) {
       parts.push(map.body.slice(0, span.start));
     } else if (parts.length) {
@@ -430,9 +441,11 @@ function stitchBody(
       let covered = 0;
       const spansBefore = (at: number) => {
         const spans: number[] = [];
-        while (taken < run.length && covered < at) {
-          spans.push(run[taken]);
-          covered += map.spans[run[taken]].blocks;
+        while (covered < at) {
+          const span = itemAt(run, taken);
+          if (span === undefined) break;
+          spans.push(span);
+          covered += itemAt(map.spans, span)?.blocks ?? 0;
           taken++;
         }
         return spans;
@@ -456,8 +469,7 @@ function stitchBody(
     held = [];
   };
 
-  for (let index = 0; index < map.spans.length; index++) {
-    const span = map.spans[index];
+  for (const [index, span] of map.spans.entries()) {
     if (!span.blocks) {
       held.push({ span: index, at: runBlocks });
       continue;
@@ -475,7 +487,7 @@ function stitchBody(
       runBlocks += span.blocks;
       continue;
     }
-    const start = match[firstBlock[index]];
+    const start = startOf(index);
     if (start < next) {
       return { reason: "unverifiable", problem: "The page's blocks moved." };
     }
@@ -490,9 +502,9 @@ function stitchBody(
       problem: `Markdown can't hold ${listProblems(problems)}, so the page can't be written to the file. Remove ${problems.length === 1 ? "it" : "them"} to send the rest.`,
     };
   }
-  const last = map.spans.length - 1;
-  if (previousSpan === last && last >= 0) {
-    parts.push(map.body.slice(map.spans[last].end));
+  const last = itemAt(map.spans, map.spans.length - 1);
+  if (last && previousSpan === map.spans.length - 1) {
+    parts.push(map.body.slice(last.end));
   } else if (parts.length) {
     parts.push("\n");
   }
@@ -509,8 +521,8 @@ function lineOf(text: string, offset: number): number {
 
 function listProblems(problems: readonly string[]): string {
   const unique = [...new Set(problems)];
-  if (unique.length === 1) return unique[0];
-  return `${unique.slice(0, -1).join(", ")} and ${unique[unique.length - 1]}`;
+  const last = unique.pop() ?? "";
+  return unique.length ? `${unique.join(", ")} and ${last}` : last;
 }
 
 /**
@@ -547,12 +559,14 @@ export function alignBlocks(
 
   const width = columns + 1;
   const table = new Uint32Array((rows + 1) * width);
+  // The longest common run from (i, j) on; cells past either end hold 0.
+  const kept = (i: number, j: number) => itemAt(table, i * width + j) ?? 0;
   for (let i = rows - 1; i >= 0; i--) {
     for (let j = columns - 1; j >= 0; j--) {
       table[i * width + j] =
         before[head + i] === after[head + j]
-          ? table[(i + 1) * width + j + 1] + 1
-          : Math.max(table[(i + 1) * width + j], table[i * width + j + 1]);
+          ? kept(i + 1, j + 1) + 1
+          : Math.max(kept(i + 1, j), kept(i, j + 1));
     }
   }
   let i = 0;
@@ -562,7 +576,7 @@ export function alignBlocks(
       match[head + i] = head + j;
       i++;
       j++;
-    } else if (table[(i + 1) * width + j] >= table[i * width + j + 1]) {
+    } else if (kept(i + 1, j) >= kept(i, j + 1)) {
       i++;
     } else {
       j++;
@@ -605,7 +619,7 @@ function comparable(blocks: readonly PMNode[]): string {
       );
     if (
       (container === "listItem" || container === "taskItem") &&
-      kept[0]?.type !== "paragraph"
+      itemAt(kept, 0)?.type !== "paragraph"
     ) {
       return [{ type: "paragraph" }, ...kept];
     }
@@ -646,7 +660,10 @@ function readBackDifference(
   const index = expectedLines.findIndex(
     (line, position) => line !== actualLines[position],
   );
-  const line = expectedLines[index === -1 ? expectedLines.length - 1 : index];
+  const line = itemAt(
+    expectedLines,
+    index === -1 ? expectedLines.length - 1 : index,
+  );
   const sample = (line ?? "")
     .replace(/<[^>]*>/g, "")
     .trim()
@@ -735,7 +752,7 @@ class ReferenceWriter {
   spellFrom(slots: readonly number[]) {
     this.spellings = new Map();
     for (const index of slots) {
-      const slot = this.draft.slots[index];
+      const slot = itemAt(this.draft.slots, index);
       if (!slot || slot.role === "wiki" || slot.reference.kind !== "relative") {
         continue;
       }
@@ -753,8 +770,9 @@ class ReferenceWriter {
   href(href: string): string {
     const page = /^\/page\/([^/?#]+)(#.*)?$/.exec(href);
     if (page) {
-      const path = this.pathByPage.get(page[1]);
-      return path ? this.spell("link", [path], page[2] ?? "") : href;
+      const id = itemAt(page, 1);
+      const path = id === undefined ? undefined : this.pathByPage.get(id);
+      return path ? this.spell("link", [path], itemAt(page, 2) ?? "") : href;
     }
     // A link to an image in the folder reads as the image's stored URL.
     const paths = this.pathsByAsset.get(href);
@@ -787,8 +805,13 @@ class ReferenceWriter {
       const bare = written.get(path);
       if (bare !== undefined) return `${bare}${fragment}`;
     }
-    return `${relativePath(this.sourcePath, paths[0])}${fragment}`;
+    const path = itemAt(paths, 0) ?? "";
+    return `${relativePath(this.sourcePath, path)}${fragment}`;
   }
+}
+
+function itemAt<T>(items: ArrayLike<T>, index: number): T | undefined {
+  return items[index];
 }
 
 function fragmentOf(suffix: string): string {
@@ -845,16 +868,16 @@ function metadataChange(
   const set: Record<string, FrontmatterValue> = { ...(extra?.set ?? {}) };
   const remove = [...(extra?.remove ?? [])];
   const keys = frontmatterKeys(original);
-  const keyFor = (names: string[]) =>
-    keys.find((key) => names.includes(key.toLowerCase())) ?? names[0];
+  const keyFor = (name: string, ...aliases: string[]) =>
+    keys.find((key) => [name, ...aliases].includes(key.toLowerCase())) ?? name;
 
   if (baseline.titleSource === "frontmatter" && page.title !== baseline.title) {
-    set[keyFor(["title"])] = page.title;
+    set[keyFor("title")] = page.title;
   }
   const description = page.description?.trim() ?? "";
   if (description !== (baseline.description ?? "")) {
-    if (description) set[keyFor(["description"])] = description;
-    else if (baseline.description) remove.push(keyFor(["description"]));
+    if (description) set[keyFor("description")] = description;
+    else if (baseline.description) remove.push(keyFor("description"));
   }
   const icon = page.icon?.trim() ?? "";
   if (icon !== (baseline.icon ?? "")) {
@@ -864,8 +887,8 @@ function metadataChange(
           "The page's icon isn't an emoji, and the file can only hold an emoji.",
       };
     }
-    if (icon) set[keyFor(["icon", "emoji"])] = icon;
-    else if (baseline.icon) remove.push(keyFor(["icon", "emoji"]));
+    if (icon) set[keyFor("icon", "emoji")] = icon;
+    else if (baseline.icon) remove.push(keyFor("icon", "emoji"));
   }
   if (!Object.keys(set).length && !remove.length) return { change: undefined };
   return {
@@ -888,6 +911,7 @@ function frontmatterKeys(original: string): string[] {
       ? Object.keys(data)
       : [];
   } catch {
+    // coercion-ok: YAML that won't parse has no keys to match; the splice refuses to write it.
     return [];
   }
 }

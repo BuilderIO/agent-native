@@ -998,7 +998,8 @@ class MarkdownConverter {
     index: number,
     out: PMNode[],
   ): { last: number; next: number } {
-    const node = nodes[index];
+    const node = itemAt(nodes, index);
+    if (!node) return { last: index, next: index + 1 };
     if (node.type === "html" && /^\s*<details\b/i.test(node.value)) {
       const toggle = this.details(nodes, index);
       out.push(toggle.node);
@@ -2563,6 +2564,10 @@ interface SpanRecord {
   blocks: number;
 }
 
+function itemAt<T>(items: readonly T[], index: number): T | undefined {
+  return items[index];
+}
+
 /** A step that reads a node an earlier one read joins that one's span. */
 function recordSpan(
   spans: SpanRecord[],
@@ -2570,7 +2575,7 @@ function recordSpan(
   last: number,
   blocks: number,
 ) {
-  const previous = spans[spans.length - 1];
+  const previous = itemAt(spans, spans.length - 1);
   if (previous && first <= previous.last) {
     previous.last = Math.max(previous.last, last);
     previous.blocks += blocks;
@@ -2586,12 +2591,13 @@ function sourceSpans(
 ): MarkdownSourceSpan[] | null {
   const spans: MarkdownSourceSpan[] = [];
   for (const record of records) {
-    const start = nodes[record.first]?.position?.start?.offset;
-    const end = nodes[record.last]?.position?.end?.offset;
+    const start = itemAt(nodes, record.first)?.position?.start.offset;
+    const end = itemAt(nodes, record.last)?.position?.end.offset;
     if (typeof start !== "number" || typeof end !== "number") return null;
     let footnoteMarker = false;
     for (let index = record.first; index <= record.last; index++) {
-      if (record.blocks && marksFootnote(nodes[index])) footnoteMarker = true;
+      const node = itemAt(nodes, index);
+      if (record.blocks && node && marksFootnote(node)) footnoteMarker = true;
     }
     spans.push({ start, end, blocks: record.blocks, footnoteMarker });
   }

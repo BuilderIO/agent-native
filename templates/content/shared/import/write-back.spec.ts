@@ -46,7 +46,7 @@ function synced(
       sourcePath,
       references,
       page: next,
-      frontmatter,
+      ...(frontmatter ? { frontmatter } : {}),
     });
   };
   return { page, edit, write };
@@ -93,9 +93,16 @@ function textNodes(doc: PMDoc, from: string): PMNode[] {
 }
 
 function replaceText(doc: PMDoc, from: string, to: string) {
-  const [node] = textNodes(doc, from);
-  if (!node) throw new Error(`no text "${from}"`);
-  node.text = node.text!.replace(from, to);
+  const node = at(textNodes(doc, from), 0);
+  if (node.text === undefined) throw new Error(`no text "${from}"`);
+  node.text = node.text.replace(from, to);
+}
+
+/** The item at `index`, which the test expects to be there. */
+function at<T>(items: readonly T[] | undefined, index: number): T {
+  const item = items?.[index];
+  if (item === undefined) throw new Error(`nothing at ${index}`);
+  return item;
 }
 
 describe("writing a page back to its Markdown file", () => {
@@ -358,7 +365,8 @@ describe("writing a page back to its Markdown file", () => {
       ]);
       expect(write(() => {})).toMatchObject({ ok: true, changed: false });
       const renamed = write((page) => {
-        nodesOfType(page.doc, "image")[0].attrs!.alt = "Alpha";
+        const image = at(nodesOfType(page.doc, "image"), 0);
+        image.attrs = { ...image.attrs, alt: "Alpha" };
       });
       expect(written(renamed)).toBe(original.replace("[A]", "[Alpha]"));
     });
@@ -407,8 +415,7 @@ describe("writing a page back to its Markdown file", () => {
       const { write } = synced(original);
       const text = written(
         write((page) => {
-          const list = page.doc.content[0];
-          list.content![0].attrs = { checked: true };
+          at(at(page.doc.content, 0).content, 0).attrs = { checked: true };
         }),
       );
       expect(text).toBe("- [x] buy milk\n- [x] done\n");
@@ -430,7 +437,7 @@ describe("writing a page back to its Markdown file", () => {
     it("edits inside a GitHub alert", () => {
       const original = "> [!WARNING]\n> Back up first.\n\nAfter.\n";
       const { edit, write } = synced(original);
-      expect(edit.doc.content[0].type).toBe("notionCallout");
+      expect(at(edit.doc.content, 0).type).toBe("notionCallout");
       expect(
         written(write((page) => replaceText(page.doc, "first", "today"))),
       ).toBe(original.replace("first", "today"));
@@ -468,7 +475,13 @@ describe("writing a page back to its Markdown file", () => {
         write((page) =>
           page.doc.content.push({
             type: "paragraph",
-            content: [{ type: "text", text: "x", marks: [{ type, attrs }] }],
+            content: [
+              {
+                type: "text",
+                text: "x",
+                marks: [attrs ? { type, attrs } : { type }],
+              },
+            ],
           }),
         );
       expect(written(marked("underline"))).toBe("Intro.\n\n<u>x</u>\n");
@@ -540,7 +553,7 @@ describe("writing a page back to its Markdown file", () => {
     it("refuses a block color", () => {
       const { write } = synced("Intro.\n");
       const result = write((page) => {
-        page.doc.content[0].attrs = { color: "red" };
+        at(page.doc.content, 0).attrs = { color: "red" };
       });
       expect(result).toMatchObject({ ok: false, reason: "not-markdown" });
       expect(!result.ok && result.message).toContain("a block color");
@@ -595,7 +608,8 @@ describe("writing a page back to its Markdown file", () => {
       tablePadding: newTablePaddingBudget(),
       sourceMap: true,
     });
-    const map = draft.sourceMap!;
+    const map = draft.sourceMap;
+    if (!map) throw new Error("no source map");
     expect(map.titleTaken).toBe(true);
     expect(
       map.spans.map((span) => [
@@ -638,35 +652,34 @@ describe("writing back the repository's own Markdown", () => {
   it.each(CORPUS)("$name", ({ name, text: original }) => {
     const { edit, write } = synced(original, name);
     const unchanged = write(() => {});
-    if (!unchanged.ok) {
-      // Only a file Content stores in another shape can't be traced.
-      expect(unchanged.reason).toBe("not-traceable");
-      return;
-    }
-    expect(unchanged.text).toBe(original);
-
-    const target = textNodes(edit.doc, " ").find(
-      (node) => !node.marks?.length && (node.text?.length ?? 0) > 3,
+    // Only a file Content stores in another shape can't be traced.
+    expect(unchanged.ok ? unchanged.text : unchanged.reason).toBe(
+      unchanged.ok ? original : "not-traceable",
     );
-    if (target) {
-      const edited = write((page) => {
-        const [node] = textNodes(page.doc, target.text!);
-        node.text = `${node.text} Quokka`;
-      });
-      if (edited.ok) {
-        expect(edited.changed).toBe(true);
-        expect(edited.text).toContain("Quokka");
-        expect(edited.edits.length).toBeLessThanOrEqual(2);
-      } else {
-        expect(["locked-syntax-changed", "footnotes-changed"]).toContain(
-          edited.reason,
-        );
-      }
-    }
+    if (!unchanged.ok) return;
 
     const inserted = write((page) =>
       page.doc.content.splice(1, 0, paragraph("Quokka paragraph.")),
     );
     expect(written(inserted)).toContain("\n\nQuokka paragraph.\n");
+
+    const from = textNodes(edit.doc, " ").find(
+      (node) => !node.marks?.length && (node.text?.length ?? 0) > 3,
+    )?.text;
+    if (from === undefined) return;
+    const edited = write((page) =>
+      replaceText(page.doc, from, `${from} Quokka`),
+    );
+    // A changed line in locked syntax or a footnote is refused instead.
+    const outcome = !edited.ok
+      ? edited.reason
+      : !edited.changed || !edited.text.includes("Quokka")
+        ? "lost the edit"
+        : edited.edits.length > 2
+          ? "spread the edit"
+          : "written";
+    expect(["written", "locked-syntax-changed", "footnotes-changed"]).toContain(
+      outcome,
+    );
   });
 });

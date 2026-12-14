@@ -94,12 +94,20 @@ class BlockWriter {
   blocks(nodes: readonly PMNode[]): RootContent[] {
     const out: RootContent[] = [];
     for (let index = 0; index < nodes.length; index++) {
-      const node = nodes[index];
+      const node = itemAt(nodes, index);
+      if (!node) continue;
       // The importer splits one list into a list per run of task and plain
       // items, so those runs are written back as the one list they were.
       if (isUnorderedList(node)) {
         const run = [node];
-        while (isUnorderedList(nodes[index + 1])) run.push(nodes[++index]);
+        for (
+          let next = itemAt(nodes, index + 1);
+          isUnorderedList(next);
+          next = itemAt(nodes, index + 1)
+        ) {
+          run.push(next);
+          index++;
+        }
         out.push(this.list(run, false, 1));
         continue;
       }
@@ -170,7 +178,7 @@ class BlockWriter {
         return this.table(node);
       case "notionBlockAtom":
         if (node.attrs?.tagName === "equation") {
-          return [{ type: "math", value: String(node.attrs?.label ?? "") }];
+          return [{ type: "math", value: String(node.attrs.label ?? "") }];
         }
         this.problem(`a ${String(node.attrs?.tagName ?? "embedded")} block`);
         return [];
@@ -229,7 +237,7 @@ class BlockWriter {
       this.problem("a table without a header row");
     }
     const rows = node.content ?? [];
-    const align = (rows[0]?.content ?? []).map((cell) => {
+    const align = (itemAt(rows, 0)?.content ?? []).map((cell) => {
       const value = cell.attrs?.textAlign;
       return value === "left" || value === "right" || value === "center"
         ? value
@@ -254,15 +262,16 @@ class BlockWriter {
     if (blocks.length > 1 || blocks.some((b) => b.type !== "paragraph")) {
       this.problem("a table cell with more than one line of text");
     }
-    return blocks[0]?.type === "paragraph"
-      ? this.inline(blocks[0].content ?? [], true)
+    const first = itemAt(blocks, 0);
+    return first?.type === "paragraph"
+      ? this.inline(first.content ?? [], true)
       : [];
   }
 
   private callout(node: PMNode): RootContent[] {
     const kind = GITHUB_ALERT_KINDS.find(
       ([, icon, color]) =>
-        node.attrs?.icon === icon && node.attrs?.color === color,
+        node.attrs?.icon === icon && node.attrs.color === color,
     )?.[0];
     if (!kind) {
       this.problem("a callout");
@@ -270,7 +279,8 @@ class BlockWriter {
     }
     const content = this.blocks(node.content ?? []);
     const marker: PhrasingContent = { type: "html", value: `[!${kind}]` };
-    const [first, ...rest] = content;
+    const first = itemAt(content, 0);
+    const rest = content.slice(1);
     const lead =
       first?.type === "paragraph"
         ? {
@@ -294,7 +304,9 @@ class BlockWriter {
   }
 
   private toggle(node: PMNode): RootContent[] {
-    const [summary, ...body] = node.content ?? [];
+    const children = node.content ?? [];
+    const summary = itemAt(children, 0);
+    const body = children.slice(1);
     const title =
       summary?.type === "notionToggleSummary"
         ? this.inlineHtml(summary.content ?? [])
@@ -305,9 +317,7 @@ class BlockWriter {
         type: "html",
         value: `<details${open}>\n<summary>${title}</summary>`,
       },
-      ...this.blocks(
-        summary?.type === "notionToggleSummary" ? body : (node.content ?? []),
-      ),
+      ...this.blocks(summary?.type === "notionToggleSummary" ? body : children),
       { type: "html", value: "</details>" },
     ];
   }
@@ -324,22 +334,24 @@ class BlockWriter {
       children: PhrasingContent[];
       close?: () => void;
     }> = [];
-    const target = () => open[open.length - 1]?.children ?? root;
+    const target = () => itemAt(open, open.length - 1)?.children ?? root;
 
     for (let index = 0; index < nodes.length; index++) {
-      const node = nodes[index];
+      const node = itemAt(nodes, index);
+      if (!node) continue;
+      const before = itemAt(nodes, index - 1);
+      const after = itemAt(nodes, index + 1);
       // A line break inside formatting stays inside it.
       const marks = (
         node.type === "hardBreak"
-          ? sharedMarks(nodes[index - 1], nodes[index + 1])
+          ? sharedMarks(before, after)
           : (node.marks ?? [])
       ).filter((mark) => mark.type !== "code");
       const code = node.marks?.some((mark) => mark.type === "code") ?? false;
       let keep = 0;
-      while (
-        keep < open.length &&
-        marks.some((mark) => sameMark(mark, open[keep].mark))
-      ) {
+      while (keep < open.length) {
+        const entry = itemAt(open, keep);
+        if (!entry || !marks.some((mark) => sameMark(mark, entry.mark))) break;
         keep++;
       }
       while (open.length > keep) open.pop()?.close?.();
@@ -398,21 +410,20 @@ class BlockWriter {
       const parent = target();
       if (node.type === "text") {
         const text = node.text ?? "";
-        const last = parent[parent.length - 1];
+        const last = itemAt(parent, parent.length - 1);
         if (code && last?.type === "inlineCode") last.value += text;
         else if (code) parent.push({ type: "inlineCode", value: text });
         else if (last?.type === "text") last.value += text;
         else parent.push({ type: "text", value: text });
       } else if (node.type === "hardBreak") {
         // A code span written across two lines keeps its line break.
-        const last = parent[parent.length - 1];
-        const after = nodes[index + 1];
+        const last = itemAt(parent, parent.length - 1);
         if (
           !inCell &&
           last?.type === "inlineCode" &&
           after?.type === "text" &&
           after.marks?.some((mark) => mark.type === "code") &&
-          sameMarks(after.marks, nodes[index - 1]?.marks)
+          sameMarks(after.marks, before?.marks)
         ) {
           last.value += "\n";
           continue;
@@ -426,7 +437,7 @@ class BlockWriter {
       ) {
         parent.push({
           type: "inlineMath",
-          value: String(node.attrs?.label ?? ""),
+          value: String(node.attrs.label ?? ""),
         });
       } else {
         this.problem(inlineLabel(node));
@@ -454,11 +465,10 @@ class BlockWriter {
         if (mark.type === "link") {
           const href = this.options.href(String(mark.attrs?.href ?? ""));
           text = `<a href="${escapeHtml(href)}">${text}</a>`;
-        } else if (HTML_TAGS[mark.type]) {
-          const tag = HTML_TAGS[mark.type];
-          text = `<${tag}>${text}</${tag}>`;
         } else {
-          this.problem(`${markLabel(mark)} formatting`);
+          const tag = HTML_TAGS[mark.type];
+          if (tag) text = `<${tag}>${text}</${tag}>`;
+          else this.problem(`${markLabel(mark)} formatting`);
         }
       }
       out += text;
@@ -497,14 +507,20 @@ function markRun(nodes: readonly PMNode[], index: number, mark: PMMark) {
   const has = (node: PMNode | undefined) =>
     node?.marks?.some((other) => sameMark(other, mark)) ?? false;
   let end = index;
-  while (
-    end < nodes.length &&
-    (has(nodes[end]) ||
-      (nodes[end].type === "hardBreak" && has(nodes[end + 1])))
-  ) {
+  for (let node = itemAt(nodes, end); node; node = itemAt(nodes, end)) {
+    if (
+      !has(node) &&
+      !(node.type === "hardBreak" && has(itemAt(nodes, end + 1)))
+    ) {
+      break;
+    }
     end++;
   }
   return end - index;
+}
+
+function itemAt<T>(items: readonly T[], index: number): T | undefined {
+  return items[index];
 }
 
 function sharedMarks(
