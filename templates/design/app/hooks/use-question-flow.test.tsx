@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 
+import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import { DESIGN_MUTATION_REQUIRED_DIRECTIVE } from "@shared/mutation-turn";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
@@ -15,7 +16,10 @@ const agentkitChatMocks = vi.hoisted(() => ({
 
 vi.mock(
   "@agent-native/toolkit/app/chat/agentkit-chat",
-  () => agentkitChatMocks,
+  async (importOriginal) => ({
+    ...(await importOriginal<Record<string, unknown>>()),
+    ...agentkitChatMocks,
+  }),
 );
 vi.mock("@agent-native/toolkit/composer", () => ({
   isLocalRuntimeEngine: vi.fn((engine?: string) =>
@@ -33,6 +37,8 @@ const agentChatMocks = vi.hoisted(() => ({
 }));
 
 vi.mock("@/lib/agent-chat", () => agentChatMocks);
+
+import { QuestionFlow } from "@/components/design/QuestionFlow";
 
 import {
   buildGenerationBriefContext,
@@ -77,6 +83,42 @@ function Probe(props: ProbeProps) {
     getGenerationBrief: props.getGenerationBrief,
   });
   return null;
+}
+
+function FlowHarness(props: ProbeProps) {
+  const flow = useQuestionFlow(props.designId, {
+    continuationTabId: props.continuationTabId,
+    onContinue: props.onContinue,
+    getModelSelection: () => null,
+    getGenerationBrief: props.getGenerationBrief,
+  });
+  return (
+    <AgentNativeI18nProvider catalog={{ messages: {} }}>
+      <QuestionFlow
+        questions={flow.questions ?? []}
+        onSubmit={flow.handleSubmit}
+        onSkip={flow.handleSkip}
+        skipLabel={flow.skipLabel}
+        isSubmissionBlocked={flow.isSubmissionBlocked}
+      />
+    </AgentNativeI18nProvider>
+  );
+}
+
+async function renderFlow(props: ProbeProps) {
+  const container = document.createElement("div");
+  document.body.appendChild(container);
+  const root = createRoot(container);
+  await act(async () => {
+    root.render(<FlowHarness {...props} />);
+  });
+  return {
+    container,
+    async cleanup() {
+      await act(async () => root.unmount());
+      container.remove();
+    },
+  };
 }
 
 async function renderProbe(props: ProbeProps) {
@@ -231,19 +273,24 @@ describe("useQuestionFlow sendContinuation tab tracking", () => {
         questions: [],
       },
       questions: [],
+      skipLabel: "Show another set",
       isSubmissionBlocked: false,
       clear: clearMock,
     });
     const onContinue = vi.fn();
-    const { cleanup } = await renderProbe({
+    const { container, cleanup } = await renderFlow({
       designId: "design-1",
       continuationTabId: "existing-tab",
       onContinue,
       getGenerationBrief: () => null,
     });
 
+    const skipButton = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent === "Show another set",
+    );
+    expect(skipButton).toBeDefined();
     await act(async () => {
-      await latestHook!.handleSkip();
+      skipButton!.click();
     });
 
     expect(agentChatMocks.sendToDesignAgentChat).toHaveBeenCalledTimes(1);
