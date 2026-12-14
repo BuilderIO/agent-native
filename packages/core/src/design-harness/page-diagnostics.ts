@@ -13,6 +13,13 @@ export interface DiagnosticsContrastEntry {
   background: string;
 }
 
+/** Text whose contrast has no single answer, reported instead of passing. */
+export interface DiagnosticsUnmeasuredContrastEntry {
+  selector: string;
+  text: string;
+  reason: "background-image" | "unresolved-color";
+}
+
 export interface DiagnosticsZeroSizeEntry {
   selector: string;
   reason: "zero-size" | "off-screen";
@@ -43,8 +50,10 @@ export interface DiagnosticsTargetBounds {
  * Measures a rendered page for layout and legibility defects: clipped text,
  * horizontal and container overflow, low-contrast text, broken images, and
  * zero-size or off-screen text. `targetNodeIds` resolve by
- * `data-agent-native-node-id` or `id`; each reports `resolved`, `missing` or
- * `ambiguous` with its bounds.
+ * `data-agent-native-node-id` or `id`; each reports `resolved` with its
+ * bounds, or `missing` or `ambiguous` with `bounds: null`. Text whose contrast
+ * cannot be measured (an image or gradient shows through, or a color the
+ * browser cannot resolve) lands in `unmeasuredContrastText`.
  *
  * Pass the function itself to `page.evaluate` (Playwright or Puppeteer), which
  * serializes it with `Function#toString()` and runs it in the page. Its body
@@ -62,6 +71,7 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
   horizontalOverflowPx: number;
   overflowingElements: DiagnosticsOverflowEntry[];
   lowContrastText: DiagnosticsContrastEntry[];
+  unmeasuredContrastText: DiagnosticsUnmeasuredContrastEntry[];
   brokenImages: string[];
   zeroSizeOrOffscreen: DiagnosticsZeroSizeEntry[];
 } {
@@ -139,25 +149,36 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
     ];
   }
 
-  // Paints `pixel` up the ancestor chain the way the page composites it:
-  // under each ancestor's own pixel sits its background color, and its
-  // `opacity` fades the whole group, then the white canvas default. A
-  // background image or gradient showing through has no single color, so
-  // the element is not measured.
-  function composite(el: Element, pixel: Rgba): Rgb | null {
-    let group = pixel;
+  // Paints the text pixel and the bare background pixel up the ancestor chain
+  // the way the page composites them: under each ancestor's own pixel sits
+  // its background color, its `opacity` fades the whole group, and the white
+  // canvas default ends it. A background image or gradient showing through
+  // has no single color, so the element is not measured.
+  function composite(
+    el: Element,
+    text: Rgba,
+  ): { fg: Rgb; bg: Rgb } | DiagnosticsUnmeasuredContrastEntry["reason"] {
+    let fg = text;
+    let bg: Rgba = [0, 0, 0, 0];
     for (let node: Element | null = el; node; node = node.parentElement) {
       const style = getComputedStyle(node);
-      if (group[3] < 1) {
-        if (style.backgroundImage !== "none") return null;
-        const background = resolveColor(style.backgroundColor);
-        if (!background) return null;
-        group = over(group, background);
+      // The text pixel is at least as opaque as the background pixel, so an
+      // opaque background pixel hides everything beneath both.
+      if (bg[3] < 1) {
+        if (style.backgroundImage !== "none") return "background-image";
+        const color = resolveColor(style.backgroundColor);
+        if (!color) return "unresolved-color";
+        fg = over(fg, color);
+        bg = over(bg, color);
       }
-      group = [group[0], group[1], group[2], group[3] * Number(style.opacity)];
+      const opacity = Number(style.opacity);
+      fg = [fg[0], fg[1], fg[2], fg[3] * opacity];
+      bg = [bg[0], bg[1], bg[2], bg[3] * opacity];
     }
-    const [r, g, b] = over(group, [255, 255, 255, 1]);
-    return [r, g, b];
+    const white: Rgba = [255, 255, 255, 1];
+    const [fr, fgr, fb] = over(fg, white);
+    const [br, bgr, bb] = over(bg, white);
+    return { fg: [fr, fgr, fb], bg: [br, bgr, bb] };
   }
 
   function cssRgb([r, g, b]: Rgb): string {
@@ -243,6 +264,7 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
 
   const overflowingElements: DiagnosticsOverflowEntry[] = [];
   const lowContrastText: DiagnosticsContrastEntry[] = [];
+  const unmeasuredContrastText: DiagnosticsUnmeasuredContrastEntry[] = [];
   const brokenImages: string[] = [];
   const zeroSizeOrOffscreen: DiagnosticsZeroSizeEntry[] = [];
 
@@ -338,7 +360,10 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
       }
     }
 
-    if (contrastCount < MAX_FINDINGS_PER_KIND) {
+    if (
+      contrastCount < MAX_FINDINGS_PER_KIND ||
+      unmeasuredContrastText.length < MAX_FINDINGS_PER_KIND
+    ) {
       // An icon can be a sibling of the button's label. Measure text owned
       // by this element without attributing descendant labels to it.
       const label = Array.from(el.childNodes)
@@ -348,11 +373,21 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
         .trim();
       if (label.length >= 2 && rect.width > 0 && rect.height > 0) {
         const style = getComputedStyle(el);
-        // Transparent text is painted another way (background-clip: text).
         const text = resolveColor(style.color);
-        const bg = text && text[3] > 0 ? composite(el, [0, 0, 0, 0]) : null;
-        const fg = text && bg ? composite(el, text) : null;
-        if (fg && bg) {
+        const measured = text ? composite(el, text) : "unresolved-color";
+        // Transparent text is painted another way (background-clip: text),
+        // so it is never low contrast against its own background.
+        const transparent = text?.[3] === 0;
+        if (typeof measured === "string") {
+          if (unmeasuredContrastText.length < MAX_FINDINGS_PER_KIND) {
+            unmeasuredContrastText.push({
+              selector: describeSelector(el),
+              text: label.slice(0, 60),
+              reason: measured,
+            });
+          }
+        } else if (!transparent && contrastCount < MAX_FINDINGS_PER_KIND) {
+          const { fg, bg } = measured;
           const ratio = contrastRatio(fg, bg);
           const fontSizePx = Number.parseFloat(style.fontSize || "16");
           const fontWeight = Number.parseInt(style.fontWeight || "400", 10);
@@ -392,6 +427,7 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
     horizontalOverflowPx,
     overflowingElements,
     lowContrastText,
+    unmeasuredContrastText,
     brokenImages,
     zeroSizeOrOffscreen,
   };

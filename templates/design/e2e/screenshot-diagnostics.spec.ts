@@ -149,6 +149,13 @@ test("measures contrast of translucent and non-sRGB colors as composited", async
     ratio: 3.36,
   });
   expect(bySelector.get("#oklch")?.ratio).toBeLessThan(4.5);
+  expect(report.unmeasuredContrastText).toEqual([
+    {
+      selector: "#gradient",
+      text: "Over a gradient",
+      reason: "background-image",
+    },
+  ]);
   expect(bySelector.get("#ghost")).toMatchObject({
     foreground: "rgb(179, 179, 179)",
     background: "rgb(255, 255, 255)",

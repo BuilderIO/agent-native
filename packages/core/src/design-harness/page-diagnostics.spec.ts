@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { collectPageDiagnostics } from "./page-diagnostics.js";
 
@@ -10,6 +10,143 @@ describe("page diagnostics targets", () => {
     expect(targets).toEqual([
       { nodeId: "hero", status: "missing", bounds: null },
       { nodeId: "cta", status: "missing", bounds: null },
+    ]);
+  });
+});
+
+// happy-dom has no canvas or layout. This stand-in parses the sRGB forms a
+// real canvas does and, like one, ignores a fillStyle it cannot parse;
+// templates/design/e2e/screenshot-diagnostics.spec.ts covers real Chrome.
+function fakeCanvasContext() {
+  let style = "#000000";
+  let pixel = [0, 0, 0, 0];
+  const parse = (color: string) => {
+    const hex = /^#([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(color);
+    if (hex) return [...hex.slice(1).map((h) => parseInt(h, 16)), 1];
+    const fn = /^rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)$/.exec(color);
+    if (fn)
+      return [Number(fn[1]), Number(fn[2]), Number(fn[3]), Number(fn[4] ?? 1)];
+    return color === "transparent" ? [0, 0, 0, 0] : null;
+  };
+  return {
+    get fillStyle() {
+      return style;
+    },
+    set fillStyle(color: string) {
+      const rgba = parse(color);
+      if (!rgba) return;
+      const [r, g, b, a] = rgba as [number, number, number, number];
+      const hex = [r, g, b].map((v) => v.toString(16).padStart(2, "0"));
+      style = a === 1 ? `#${hex.join("")}` : `rgba(${r}, ${g}, ${b}, ${a})`;
+      pixel = [r, g, b, Math.round(a * 255)];
+    },
+    clearRect() {},
+    fillRect() {},
+    getImageData() {
+      return { data: Uint8ClampedArray.from(pixel) };
+    },
+  };
+}
+
+describe("page diagnostics contrast", () => {
+  beforeEach(() => {
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(
+      () => fakeCanvasContext() as unknown as CanvasRenderingContext2D,
+    );
+    vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(
+      new DOMRect(0, 0, 100, 20),
+    );
+    // happy-dom leaves unset properties empty instead of computing initials.
+    document.head.innerHTML = `<style>
+      * {background-color:transparent;background-image:none;opacity:1}
+    </style>`;
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
+    document.head.innerHTML = "";
+  });
+
+  function measure(html: string) {
+    document.body.innerHTML = html;
+    const { lowContrastText, unmeasuredContrastText } = collectPageDiagnostics(
+      [],
+    );
+    return { lowContrastText, unmeasuredContrastText };
+  }
+
+  it("composites translucent text, translucent backgrounds and opacity", () => {
+    const { lowContrastText, unmeasuredContrastText } = measure(`
+      <p id="faint" style="color:rgba(0, 0, 0, 0.45)">Secondary caption</p>
+      <div style="opacity:0.3"><p id="ghost" style="color:#000000">Faded</p></div>
+      <div style="background-color:#111111">
+        <div style="background-color:rgba(255, 255, 255, 0.1)">
+          <span id="dim" style="color:#333333">Dim on glass</span>
+          <span id="lit" style="color:#eeeeee">Lit on glass</span>
+        </div>
+      </div>
+      <p id="sentinel" style="color:rgb(1, 2, 3);background-color:#000000">Near black</p>
+      <p id="solid" style="color:#000000">Plain black</p>
+    `);
+    expect(unmeasuredContrastText).toEqual([]);
+    expect(lowContrastText).toEqual([
+      {
+        selector: "#faint",
+        text: "Secondary caption",
+        ratio: 3.36,
+        requiredRatio: 4.5,
+        foreground: "rgb(140, 140, 140)",
+        background: "rgb(255, 255, 255)",
+      },
+      {
+        selector: "#ghost",
+        text: "Faded",
+        ratio: 2.11,
+        requiredRatio: 4.5,
+        foreground: "rgb(179, 179, 179)",
+        background: "rgb(255, 255, 255)",
+      },
+      {
+        selector: "#dim",
+        text: "Dim on glass",
+        ratio: 1.15,
+        requiredRatio: 4.5,
+        foreground: "rgb(51, 51, 51)",
+        background: "rgb(41, 41, 41)",
+      },
+      {
+        selector: "#sentinel",
+        text: "Near black",
+        ratio: 1.01,
+        requiredRatio: 4.5,
+        foreground: "rgb(1, 2, 3)",
+        background: "rgb(0, 0, 0)",
+      },
+    ]);
+  });
+
+  it("measures an opaque card over a gradient, and reports text it cannot measure", () => {
+    const { lowContrastText, unmeasuredContrastText } = measure(`
+      <div style="background-image:linear-gradient(#000000, #ffffff)">
+        <p id="card" style="color:#aaaaaa;background-color:#ffffff">On a card</p>
+        <p id="through" style="color:#000000">Over the gradient</p>
+      </div>
+      <p id="wide" style="color:oklch(0.5 0 0)">Wide gamut</p>
+      <p id="behind" style="color:#000000;background-color:hsl(0, 0%, 50%)">Unparsed behind</p>
+      <p id="clip" style="color:transparent">Clipped fill</p>
+    `);
+    expect(lowContrastText.map(({ selector }) => selector)).toEqual(["#card"]);
+    expect(unmeasuredContrastText).toEqual([
+      {
+        selector: "#through",
+        text: "Over the gradient",
+        reason: "background-image",
+      },
+      { selector: "#wide", text: "Wide gamut", reason: "unresolved-color" },
+      {
+        selector: "#behind",
+        text: "Unparsed behind",
+        reason: "unresolved-color",
+      },
     ]);
   });
 });
