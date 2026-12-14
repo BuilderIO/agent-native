@@ -69,7 +69,7 @@ const databaseMessages = {
   githubModeHeading: "Editing",
   githubModeViewOnly: "View only",
   githubModeViewOnlyHelp: "To change a page, edit its file on GitHub.",
-  githubModeReview: "Editable",
+  githubModeReview: "Review before write-back",
   githubModeReviewHelp:
     "People edit pages here, and each push merges with their edits.",
   githubModeBotNotInstalled:

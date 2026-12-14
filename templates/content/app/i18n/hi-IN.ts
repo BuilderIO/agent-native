@@ -46,7 +46,7 @@ const database = {
   githubModeHeading: "संपादन",
   githubModeViewOnly: "केवल देखने के लिए",
   githubModeViewOnlyHelp: "पेज बदलने के लिए GitHub पर उसकी फ़ाइल संपादित करें।",
-  githubModeReview: "संपादन योग्य",
+  githubModeReview: "वापस लिखने से पहले समीक्षा",
   githubModeReviewHelp:
     "पेज यहाँ संपादित होते हैं, और हर push उन बदलावों के साथ मर्ज होता है।",
   githubModeBotNotInstalled:

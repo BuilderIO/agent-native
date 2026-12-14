@@ -19,6 +19,12 @@ export function allowedGitHubMode(
   return modes.includes(mode) ? mode : "view_only";
 }
 
+export function defaultGitHubMode(
+  modes: readonly GitHubSourceMode[],
+): GitHubSourceMode {
+  return modes.includes("review") ? "review" : "view_only";
+}
+
 function BotProblem({
   bot,
   checking,

@@ -43,7 +43,7 @@ const database = {
   githubModeHeading: "编辑",
   githubModeViewOnly: "仅查看",
   githubModeViewOnlyHelp: "要修改页面，请在 GitHub 上编辑对应文件。",
-  githubModeReview: "可编辑",
+  githubModeReview: "写回前审阅",
   githubModeReviewHelp: "页面在这里编辑，每次推送都会与这些编辑合并。",
   githubModeBotNotInstalled:
     "要在这里编辑，此仓库需要安装 Content 的 GitHub 机器人。",

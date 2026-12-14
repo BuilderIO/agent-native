@@ -51,7 +51,7 @@ const database = {
   githubModeViewOnly: "Nur ansehen",
   githubModeViewOnlyHelp:
     "Um eine Seite zu ändern, bearbeite ihre Datei auf GitHub.",
-  githubModeReview: "Bearbeitbar",
+  githubModeReview: "Vor dem Zurückschreiben prüfen",
   githubModeReviewHelp:
     "Seiten werden hier bearbeitet, und jeder Push wird mit diesen Änderungen zusammengeführt.",
   githubModeBotNotInstalled:

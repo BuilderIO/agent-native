@@ -49,7 +49,7 @@ const database = {
   githubModeViewOnly: "Lecture seule",
   githubModeViewOnlyHelp:
     "Pour changer une page, modifiez son fichier sur GitHub.",
-  githubModeReview: "Modifiable",
+  githubModeReview: "Relire avant de renvoyer les modifications",
   githubModeReviewHelp:
     "Les pages se modifient ici, et chaque push est fusionné avec ces modifications.",
   githubModeBotNotInstalled:

@@ -1638,7 +1638,7 @@ const overrides = {
     githubModeHeading: "編輯",
     githubModeViewOnly: "僅供檢視",
     githubModeViewOnlyHelp: "要修改頁面，請在 GitHub 上編輯對應檔案。",
-    githubModeReview: "可編輯",
+    githubModeReview: "寫回前審閱",
     githubModeReviewHelp: "頁面在這裡編輯，每次推送都會與這些編輯合併。",
     githubModeBotNotInstalled:
       "要在這裡編輯，此儲存庫需要安裝 Content 的 GitHub 機器人。",

@@ -563,15 +563,15 @@ describe("GitHub link dialog", () => {
     expect(document.querySelector("[data-github-mode-choice]")).toBe(null);
   });
 
-  it("links the folder for editing when the bot is on the repository", async () => {
+  it("links for review before write-back by default when the bot is on the repository", async () => {
     renderDialog();
     await checkFolder(
       dryRun({ bot: { status: "ready" }, modes: ["view_only", "review"] }),
     );
     const choice = document.querySelector("[data-github-mode-choice]");
     expect(choice?.textContent).toContain("View only");
-    expect(choice?.textContent).toContain("Editable");
-    await click(radio("review"));
+    expect(choice?.textContent).toContain("Review before write-back");
+    expect(radio("review").getAttribute("aria-checked")).toBe("true");
 
     await click(button("Link 4 pages"));
     expect(lastLink().args).toEqual({
@@ -581,21 +581,36 @@ describe("GitHub link dialog", () => {
     });
   });
 
-  it("starts a new folder's check at view only", async () => {
+  it("starts each folder's check at its default mode", async () => {
     renderDialog();
     const editable = dryRun({
       bot: { status: "ready" },
       modes: ["view_only", "review"],
     });
     await checkFolder(editable);
-    await click(radio("review"));
-    expect(radio("review").getAttribute("aria-checked")).toBe("true");
+    await click(radio("view_only"));
+    expect(radio("view_only").getAttribute("aria-checked")).toBe("true");
 
     await typeInto(urlInput(), `${FOLDER_URL}/guides`);
     await click(button("Check folder"));
     await answer(lastLink(), editable);
-    expect(radio("review").getAttribute("aria-checked")).toBe("false");
-    expect(radio("view_only").getAttribute("aria-checked")).toBe("true");
+    expect(radio("review").getAttribute("aria-checked")).toBe("true");
+    expect(radio("view_only").getAttribute("aria-checked")).toBe("false");
+  });
+
+  it("keeps view only when the person picks it", async () => {
+    renderDialog();
+    await checkFolder(
+      dryRun({ bot: { status: "ready" }, modes: ["view_only", "review"] }),
+    );
+    await click(radio("view_only"));
+
+    await click(button("Link 4 pages"));
+    expect(lastLink().args).toEqual({
+      databaseId: "database-1",
+      url: FOLDER_URL,
+      mode: "view_only",
+    });
   });
 
   it("checks the bot again when it stops a link for editing", async () => {
@@ -637,7 +652,7 @@ describe("GitHub link dialog", () => {
     ).toContain("needs Content's GitHub bot on this repository");
   });
 
-  it("keeps Editable when the bot is ready again after a refused link", async () => {
+  it("keeps review before write-back when the bot is ready again after a refused link", async () => {
     renderDialog();
     await checkFolder(
       dryRun({ bot: { status: "ready" }, modes: ["view_only", "review"] }),

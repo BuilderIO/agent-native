@@ -72,7 +72,11 @@ import {
   githubUrlProblem,
   shortCommit,
 } from "./github-source-text";
-import { allowedGitHubMode, GitHubModeChoice } from "./GitHubModeChoice";
+import {
+  allowedGitHubMode,
+  defaultGitHubMode,
+  GitHubModeChoice,
+} from "./GitHubModeChoice";
 import { dbText } from "./text";
 
 /** Pages, columns or files a details list shows before "and N more". */
@@ -580,7 +584,11 @@ export function GitHubLinkDialog({
         bot: response.bot,
         modes: response.modes,
       });
-      if (keepMode && response.modes.includes(keepMode)) setMode(keepMode);
+      setMode(
+        keepMode && response.modes.includes(keepMode)
+          ? keepMode
+          : defaultGitHubMode(response.modes),
+      );
     } catch (error) {
       if (run === checkRun.current) handleError(error, typed);
     } finally {

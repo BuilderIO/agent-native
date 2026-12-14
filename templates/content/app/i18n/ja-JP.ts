@@ -50,7 +50,7 @@ const database = {
   githubModeViewOnly: "閲覧のみ",
   githubModeViewOnlyHelp:
     "ページを変更するには、GitHub でそのファイルを編集します。",
-  githubModeReview: "編集可能",
+  githubModeReview: "書き戻し前にレビュー",
   githubModeReviewHelp:
     "ページはここで編集され、push のたびにその編集と統合されます。",
   githubModeBotNotInstalled:

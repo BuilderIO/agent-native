@@ -45,7 +45,7 @@ const database = {
   githubModeHeading: "التحرير",
   githubModeViewOnly: "للعرض فقط",
   githubModeViewOnlyHelp: "لتغيير صفحة، عدّل ملفها على GitHub.",
-  githubModeReview: "قابل للتحرير",
+  githubModeReview: "المراجعة قبل إرسال التعديلات",
   githubModeReviewHelp: "تُحرَّر الصفحات هنا، ويُدمج كل push مع هذه التعديلات.",
   githubModeBotNotInstalled:
     "يحتاج التحرير هنا إلى تثبيت روبوت GitHub الخاص بـ Content على هذا المستودع.",

@@ -46,7 +46,7 @@ const database = {
   githubModeViewOnly: "보기 전용",
   githubModeViewOnlyHelp:
     "페이지를 바꾸려면 GitHub에서 해당 파일을 편집하세요.",
-  githubModeReview: "편집 가능",
+  githubModeReview: "되쓰기 전 검토",
   githubModeReviewHelp:
     "페이지를 여기서 편집하고, 푸시할 때마다 그 편집과 병합됩니다.",
   githubModeBotNotInstalled:
