@@ -3100,6 +3100,8 @@ const messages: ToolkitAgentChatTranslation = {
     "ZIP または .skill ファイルは 1 つずつ追加してください。",
   "settingsResources.skills.import.readFailed":
     "{{name}} を読み込めませんでした。",
+  "settingsResources.skills.import.timedOut":
+    "読み込みに時間がかかりすぎました。もう一度試すか、スキル 1 つ分のフォルダーへのリンクを貼り付けてください。",
   "settingsResources.skills.import.tooManyFiles":
     "ファイルが {{files}} 個あり、上限の 300 個を超えています。",
   "settingsResources.skills.import.tooLarge":

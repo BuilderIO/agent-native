@@ -598,6 +598,44 @@ describe("Skills page", () => {
     expect(dialogButtons()).not.toContain("Add for everyone");
   });
 
+  it("says a GitHub read took too long when the gateway times out", async () => {
+    const importFetch = vi.fn(
+      async (input: RequestInfo | URL, init?: RequestInit) => {
+        if (String(input) === "/_agent-native/resources/skills-import") {
+          return new Response("<html>504 Gateway Time-out</html>", {
+            status: 504,
+          });
+        }
+        return fetchMock(input, init);
+      },
+    );
+    vi.stubGlobal("fetch", importFetch);
+    await renderPage(() => (
+      <AddSkillMenu scope="personal" placement="empty" onCreated={() => {}} />
+    ));
+    const add = addSkillButton();
+    await act(async () => add.click());
+    const box = required(
+      document.querySelector<HTMLTextAreaElement>(
+        "[data-add-skill-dialog] textarea",
+      ),
+      "skill text box",
+    );
+    await typeInto(box, "https://github.com/acme/skills");
+    await act(async () => {
+      dialogButton("Find skills").click();
+    });
+    const dialog = required(
+      document.querySelector("[data-add-skill-dialog]"),
+      "dialog",
+    );
+    await vi.waitFor(() =>
+      expect(dialog.textContent).toContain(
+        "Reading that took too long. Try again, or link to one skill's folder.",
+      ),
+    );
+  });
+
   it("shows the new preview when a skill changed after it was previewed", async () => {
     const modes: string[] = [];
     let previews = 0;

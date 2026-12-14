@@ -3047,6 +3047,8 @@ const messages: ToolkitAgentChatTranslation = {
     "ZIP 또는 .skill 파일은 한 번에 하나씩 추가하세요.",
   "settingsResources.skills.import.readFailed":
     "{{name}}을(를) 읽지 못했습니다.",
+  "settingsResources.skills.import.timedOut":
+    "읽는 데 시간이 너무 오래 걸렸습니다. 다시 시도하거나 스킬 하나의 폴더 링크를 붙여 넣으세요.",
   "settingsResources.skills.import.tooManyFiles":
     "파일이 {{files}}개로, 최대 300개를 넘습니다.",
   "settingsResources.skills.import.tooLarge":
