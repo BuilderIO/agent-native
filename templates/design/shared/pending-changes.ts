@@ -134,6 +134,7 @@ export function diffFrameAgainstCapture(
     const scope = copyIndex === -1 ? "all-copies" : { copyIndex };
     const textBefore = ownText(base);
     const textAfter = ownText(current);
+    const fromData = attribute(base, TEXT_FROM_DATA_ATTRIBUTE) !== undefined;
     if (textBefore !== textAfter)
       emit(
         id,
@@ -141,10 +142,10 @@ export function diffFrameAgainstCapture(
         "text",
         textBefore,
         textAfter,
-        scope,
-        attribute(base, TEXT_FROM_DATA_ATTRIBUTE) !== undefined
-          ? { fromData: true }
-          : undefined,
+        fromData && copies.length > 1
+          ? { copyIndex: copies.indexOf(id) }
+          : scope,
+        fromData ? { fromData: true } : undefined,
       );
     const variantBefore = attribute(base, VARIANT_ATTRIBUTE) ?? "";
     const variantAfter = attribute(current, VARIANT_ATTRIBUTE) ?? "";
