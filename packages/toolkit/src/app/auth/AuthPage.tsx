@@ -2620,7 +2620,8 @@ export function AuthPage(props: AuthPageProps) {
         >
           {t("legalPrivacy")}
         </a>
-        {t("legalSuffix")}
+        {(combinedBuilderPrefix && signupLegalNotice?.suffix) ??
+          t("legalSuffix")}
       </span>
     ) : null;
   const legalNote = signupLegalNotice ? (
