@@ -277,6 +277,10 @@ describe("needsNoFixProof", () => {
       false,
     );
     assert.equal(needsNoFixProof([".agents/skills/x/SKILL.md"]), false);
+    assert.equal(
+      needsNoFixProof(["templates/analytics/.builder/skills/learn/SKILL.md"]),
+      true,
+    );
     assert.equal(needsNoFixProof(["templates/mail/AGENTS.md"]), false);
     assert.equal(needsNoFixProof(["packages/core/docs/app.ts"]), false);
     assert.equal(needsNoFixProof([]), false);
