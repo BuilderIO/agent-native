@@ -17,6 +17,11 @@ import {
 const WEBSITE_STYLE_REFERENCE_DIRECTIVE =
   "When the user asks to use or match a website's styling or branding and provides a URL, call `import-from-url` for each URL before generating or editing. Treat the returned design.md-style visual system as the source of truth for colors, typography, spacing, components, and imagery. If no URL is provided, ask for one instead of guessing the site's style from its name.";
 
+// Scoped to `generate-design` so a variant pick (get-design-snapshot once, then
+// one edit-design) is never told to repair a generated design.
+export const GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE =
+  "When this turn uses `generate-design` rather than `present-design-variants`: after `generate-design` succeeds, pass each `savedFiles[].id` it returns as `fileId` to `get-design-snapshot` before any screenshot-driven repair. The saved markup is normalized on save, so build every `edit-design` search from that snapshot's content, not the original generated payload.";
+
 export {
   agentChatContentFromImages,
   imageAttachmentsFromUploadedFiles,
@@ -264,6 +269,9 @@ export function designGenerationDirectives(
           `If the user asked to explore variations, call \`present-design-variants\` with 2-5 concise directions. ${variantContentDirective(prompt, referenceImageCount)}` +
             ' Wait for their chat pick, delete each unchosen variant screen at most once, call `get-design-snapshot` exactly once with `fileId` for the kept screen, then call `edit-design` exactly once on that same `fileId` in a bounded pass. Use `mode: "replace-file"` when expanding the representative placeholder into a complete but compact product UI in the chosen direction. Prioritize the primary workflow and render secondary details as visible controls, states, or affordances if the feature list is too large for one reliable edit. Do not repeat delete/snapshot cycles. Do not call `generate-design` after a variant pick. Stop after the first successful `edit-design` save. Otherwise generate one polished first direction.',
         ]),
+    ...(shouldExploreVariants
+      ? []
+      : [GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE]),
     ...designCanvasIntentDirectives(
       prompt,
       shouldExploreVariants ? "variants" : "generation",

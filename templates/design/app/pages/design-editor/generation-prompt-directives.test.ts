@@ -16,6 +16,7 @@ import {
   designIntakeQuestionDirectives,
   designTemplateRefinementDirectives,
   designVariantGenerationDirectives,
+  GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
   structuralReferenceDirectives,
   variantContentDirective,
 } from "./generation-prompt-directives";
@@ -203,6 +204,59 @@ describe("designCanvasIntentDirectives", () => {
     expect(text).toContain('Pass `devices: ["desktop", "mobile"]`');
     expect(text).toContain("user explicitly requested desktop and mobile");
     expect(text).not.toContain("model-suggested");
+  });
+
+  it.each([
+    [
+      "a responsive prompt",
+      "Create a simple birthday invitation card",
+      "Responsive behavior is required",
+    ],
+    ["a fixed-artwork prompt", "Create a LinkedIn ad", "Fixed canvas:"],
+    [
+      "separate exact-size outputs",
+      "Create a 1080x1080 poster and a 1200x628 banner",
+      "separate exact-size outputs",
+    ],
+  ])(
+    "snapshots each generated screen before screenshot-driven repairs for %s",
+    (_label, prompt, canvasMarker) => {
+      const directives = designGenerationDirectives("design-1", 0, prompt);
+      expect(directives).toContain(
+        GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
+      );
+      const text = directives.join("\n");
+      const directive = text.indexOf(
+        GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
+      );
+      const screenshot = text.indexOf("take-design-screenshot");
+
+      expect(text).toContain(canvasMarker);
+      expect(directive).toBeGreaterThan(-1);
+      expect(screenshot).toBeGreaterThan(-1);
+      expect(directive).toBeLessThan(screenshot);
+      expect(text).toContain(
+        "pass each `savedFiles[].id` it returns as `fileId` to `get-design-snapshot`",
+      );
+      expect(text).toContain("not the original generated payload");
+    },
+  );
+
+  it("leaves variant exploration on its wait-for-pick snapshot flow", () => {
+    const text = designGenerationDirectives(
+      "design-1",
+      0,
+      "Explore 3 directions for a LinkedIn ad",
+    ).join("\n");
+
+    expect(text).toContain("call `get-design-snapshot` exactly once");
+    expect(text).not.toContain(
+      GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
+    );
+    expect(text).not.toContain("savedFiles[].id");
+    expect(
+      designVariantGenerationDirectives("design-1").join("\n"),
+    ).not.toContain("savedFiles[].id");
   });
 
   it("keeps responsive screenshots for app UI even when it mentions advertising", () => {
