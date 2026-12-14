@@ -5,6 +5,11 @@ import type { Dispatch, RefObject, SetStateAction } from "react";
 
 import type { UploadedFile } from "@/components/editor/PromptDialog";
 import { isAgentRunSettled, readAgentRunStatus } from "@/lib/agent-run-status";
+import {
+  ATTACHMENT_ONLY_DIRECTIVE,
+  ATTACHMENT_ONLY_MESSAGE,
+  isAttachmentOnlyGeneration,
+} from "@/lib/attachment-only-generation";
 import { formatComposerContext } from "@/lib/composer-context";
 import { figmaReferenceDirectives } from "@/lib/figma-attachment";
 import {
@@ -144,6 +149,12 @@ async function startRetryGeneration(
     if (!settled) return;
   }
   const fileContext = formatUploadedFileContext(promptState.files);
+  const attachmentOnly = isAttachmentOnlyGeneration(
+    promptState.prompt,
+    promptState.files,
+  );
+  const message = attachmentOnly ? ATTACHMENT_ONLY_MESSAGE : promptState.prompt;
+  const directivePrompt = attachmentOnly ? "" : promptState.prompt;
   let images: string[];
   try {
     images = imageAttachmentsFromUploadedFiles(promptState.files);
@@ -168,13 +179,15 @@ async function startRetryGeneration(
       : "(Retrying — the previous attempt did not complete.)";
   let generationDirectives: string[];
   try {
-    generationDirectives = promptState.templateId
-      ? designTemplateRefinementDirectives(
-          id,
-          promptState.templateId,
-          images.length,
-        )
-      : designGenerationDirectives(id, images.length, promptState.prompt);
+    generationDirectives = attachmentOnly
+      ? []
+      : promptState.templateId
+        ? designTemplateRefinementDirectives(
+            id,
+            promptState.templateId,
+            images.length,
+          )
+        : designGenerationDirectives(id, images.length, directivePrompt);
   } catch (error) {
     if (!(error instanceof InvalidCanvasDimensionsError)) throw error;
     setGenerationIssue(invalidCanvasDimensionsMessage);
@@ -184,12 +197,15 @@ async function startRetryGeneration(
   const context = [
     promptState.templateId
       ? `The user picked the "${promptState.source ?? "template"}" template (id: "${promptState.templateId}").`
-      : `The user has design "${id}" (title: "${design.title}") open and wants to fill it with design files.`,
-    `User request: "${promptState.prompt}"`,
+      : attachmentOnly
+        ? `The user has design "${id}" (title: "${design.title}") open.`
+        : `The user has design "${id}" (title: "${design.title}") open and wants to fill it with design files.`,
+    ...(attachmentOnly ? [] : [`User request: "${promptState.prompt}"`]),
     formatComposerContext(promptState.contextItems),
     fileContext,
     "",
     retryLine,
+    ...(attachmentOnly ? [ATTACHMENT_ONLY_DIRECTIVE] : []),
     ...generationDirectives,
     ...figmaReferenceDirectives(promptState.contextItems),
   ].join("\n");
@@ -220,11 +236,13 @@ async function startRetryGeneration(
     effort: promptState.effort,
     references: promptState.references,
   };
-  const runTabId = agentSubmit(promptState.prompt, context, {
-    model: promptState.model,
-    engine: promptState.engine,
-    effort: promptState.effort,
-    references: promptState.references,
+  const runTabId = agentSubmit(message, context, {
+    ...(promptState.model !== undefined ? { model: promptState.model } : {}),
+    ...(promptState.engine !== undefined ? { engine: promptState.engine } : {}),
+    ...(promptState.effort !== undefined ? { effort: promptState.effort } : {}),
+    ...(promptState.references !== undefined
+      ? { references: promptState.references }
+      : {}),
     images,
   });
   setGenerationChatTabId(runTabId);

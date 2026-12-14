@@ -5,12 +5,14 @@ import { ReloadIcon } from "@radix-ui/react-icons";
 export interface GenerationStatusCardProps {
   issue: string | null;
   retryablePrompt: string | null;
+  canRetry: boolean;
   onRetry: () => void;
 }
 
 export function GenerationStatusCard({
   issue,
   retryablePrompt,
+  canRetry,
   onRetry,
 }: GenerationStatusCardProps) {
   const t = useT();
@@ -25,7 +27,7 @@ export function GenerationStatusCard({
             {`"${retryablePrompt}"`}
           </p>
         ) : null}
-        {retryablePrompt ? (
+        {canRetry ? (
           <Button size="sm" onClick={onRetry}>
             <ReloadIcon className="h-3.5 w-3.5" />
             {t("designEditor.tryAgain")}

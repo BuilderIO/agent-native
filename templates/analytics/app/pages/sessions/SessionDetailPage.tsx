@@ -511,6 +511,7 @@ function AskSessionPopover({
         </div>
         <PromptComposer
           contextMenuItems={contextMenuItems}
+          inlineTextAttachments={false}
           autoFocus
           requireAgentEngine
           disabled={isGenerating}

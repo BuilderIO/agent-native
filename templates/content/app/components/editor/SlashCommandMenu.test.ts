@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import { ATTACHMENT_ONLY_MESSAGE } from "@agent-native/core/shared";
 import { docToNfm, nfmToDoc } from "@shared/nfm";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Editor } from "@tiptap/core";
@@ -16,7 +17,11 @@ import { MemoryRouter, useLocation } from "react-router";
 import { toast } from "sonner";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 
-const agentChat = vi.hoisted(() => ({ send: vi.fn() }));
+const agentChat = vi.hoisted(() => ({
+  send: vi.fn(),
+  composerPrompt: "  outline the launch  ",
+  composerFiles: [] as File[],
+}));
 vi.mock("@agent-native/toolkit/app/chat", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@agent-native/toolkit/app/chat")>()),
   useSendToAgentChat: () => ({ send: agentChat.send, isGenerating: false }),
@@ -24,13 +29,26 @@ vi.mock("@agent-native/toolkit/app/chat", async (importOriginal) => ({
 vi.mock("@agent-native/toolkit/app/chat/composer/index", async () => {
   const { createElement } = await import("react");
   return {
-    PromptComposer: ({ onSubmit }: { onSubmit: (prompt: string) => void }) =>
+    PromptComposer: ({
+      onSubmit,
+      inlineTextAttachments,
+    }: {
+      inlineTextAttachments?: boolean;
+      onSubmit: (
+        prompt: string,
+        files: File[],
+        references: [],
+        options: object,
+      ) => void;
+    }) =>
       createElement(
         "button",
         {
           type: "button",
           "data-prompt-composer": "",
-          onClick: () => onSubmit("  outline the launch  "),
+          "data-inline-text-attachments": String(inlineTextAttachments),
+          onClick: () =>
+            onSubmit(agentChat.composerPrompt, agentChat.composerFiles, [], {}),
         },
         "Submit",
       ),
@@ -293,8 +311,12 @@ describe("generate command affordances", () => {
   });
 
   // oracle-change: the SlashCommandMenu.tsx grep became the rendered Generate prompt below, which reaches the command by its title; the removed Space shortcut guarded nothing a writer can use
-  it("sends a prompt written in the Generate popover to the agent", async () => {
+  it("sends an attachment-only prompt from the Generate popover", async () => {
     agentChat.send.mockClear();
+    agentChat.composerPrompt = ATTACHMENT_ONLY_MESSAGE;
+    agentChat.composerFiles = [
+      new File(["Build a page"], "prompt.txt", { type: "text/plain" }),
+    ];
     const container = document.createElement("div");
     document.body.appendChild(container);
     const root = createRoot(container);
@@ -353,15 +375,29 @@ describe("generate command affordances", () => {
         return opened;
       });
       expect(composer.closest('[role="dialog"]')).not.toBeNull();
+      expect(composer.getAttribute("data-inline-text-attachments")).toBe(
+        "false",
+      );
 
-      act(() => composer.click());
-
-      expect(agentChat.send).toHaveBeenCalledOnce();
+      await act(async () => {
+        composer.click();
+        await vi.waitFor(() => expect(agentChat.send).toHaveBeenCalledOnce());
+      });
       expect(agentChat.send.mock.calls[0]?.[0]).toMatchObject({
-        message: "outline the launch",
+        message: ATTACHMENT_ONLY_MESSAGE,
+        attachments: [
+          {
+            type: "file",
+            name: "prompt.txt",
+            contentType: "text/plain",
+            data: "data:text/plain;base64,QnVpbGQgYSBwYWdl",
+          },
+        ],
         submit: true,
       });
       expect(agentChat.send.mock.calls[0]?.[0].context).toContain("doc-1");
+      agentChat.composerPrompt = "  outline the launch  ";
+      agentChat.composerFiles = [];
     } finally {
       await act(async () => root.unmount());
       editor.destroy();
