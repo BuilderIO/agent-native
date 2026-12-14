@@ -1,6 +1,9 @@
 import { StoreApps } from "../components/store-site/store-apps";
 import { STORE_META } from "../components/store-site/store-meta";
-import { STORE_SITE_ENABLED } from "../components/store-site/store-site-flag";
+import {
+  STORE_SITE_ENABLED,
+  useStoreSite,
+} from "../components/store-site/store-site-flag";
 import TemplatesPage, {
   loader,
   meta as templatesMeta,
@@ -12,5 +15,5 @@ export const meta = () =>
   STORE_SITE_ENABLED ? STORE_META.apps : templatesMeta();
 
 export default function AppsIndex() {
-  return STORE_SITE_ENABLED ? <StoreApps /> : <TemplatesPage />;
+  return useStoreSite() ? <StoreApps /> : <TemplatesPage />;
 }

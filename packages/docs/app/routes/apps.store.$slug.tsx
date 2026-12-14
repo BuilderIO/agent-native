@@ -7,14 +7,19 @@ import {
 
 import { AppDetail } from "../components/store-site/store-apps";
 import { apps } from "../components/store-site/store-content";
-import { STORE_SITE_ENABLED } from "../components/store-site/store-site-flag";
+import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import enUS from "../i18n/en-US";
 
-export function loader({ params }: LoaderFunctionArgs) {
+function loadApp({
+  params,
+  request,
+}: Pick<LoaderFunctionArgs, "params" | "request">) {
   const app = apps.find((a) => a.id === params.slug);
-  if (!app || !STORE_SITE_ENABLED) return data(null, { status: 404 });
+  if (!app || !storeRequestEnabled(request)) return data(null, { status: 404 });
   return { app };
 }
+export const loader = loadApp;
+export const clientLoader = loadApp;
 export const meta: MetaFunction<typeof loader> = ({ loaderData: data }) =>
   data
     ? [

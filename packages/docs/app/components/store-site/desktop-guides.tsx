@@ -3,13 +3,13 @@ import { IconArrowRight, IconDownload } from "@tabler/icons-react";
 import { Link, useLocation } from "react-router";
 
 import { docsSlugFromPathname, sitePathForLocale } from "../docs-locale";
-import { STORE_SITE_ENABLED } from "./store-site-flag";
+import { useStoreSite } from "./store-site-flag";
 
 export function DocsSections() {
   const { locale } = useLocale();
   const t = useT();
   const slug = docsSlugFromPathname(useLocation().pathname);
-  if (!STORE_SITE_ENABLED || !slug) return null;
+  if (!useStoreSite() || !slug) return null;
   const current = slug === "desktop" || slug === "mods" ? slug : "framework";
   return (
     <nav

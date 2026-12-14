@@ -1,1 +1,1 @@
-export { default, loader, meta } from "./docs.mods";
+export { clientLoader, default, loader, meta } from "./docs.mods";
