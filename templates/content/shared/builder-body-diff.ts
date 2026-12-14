@@ -156,9 +156,7 @@ function clipLine(
   };
 }
 
-function markedRun(changed: FlatLine[]): BuilderBodyDiffLine[] {
-  const visible = changed.filter((line) => line.text.trim());
-  const run = visible.length > 0 ? visible : changed;
+function changedSpans(run: FlatLine[]) {
   const removed = run.filter((line) => line.kind === "removed");
   const added = run.filter((line) => line.kind === "added");
   const ranges = new Map<FlatLine, { from: number; to: number }>();
@@ -172,10 +170,53 @@ function markedRun(changed: FlatLine[]): BuilderBodyDiffLine[] {
     ranges.set(before, { from: prefix, to: before.text.length - suffix });
     ranges.set(after, { from: prefix, to: after.text.length - suffix });
   }
+  return { removed, added, ranges };
+}
+
+function markedRun(changed: FlatLine[]): BuilderBodyDiffLine[] {
+  const visible = changed.filter((line) => line.text.trim());
+  const { removed, added, ranges } = changedSpans(
+    visible.length > 0 ? visible : changed,
+  );
   return [...removed, ...added].map((line) => ({
     kind: line.kind,
     ...clipLine(line.text, ranges.get(line)),
   }));
+}
+
+export function lineDiff(before: string, after: string): BuilderBodyDiffLine[] {
+  const lines: BuilderBodyDiffLine[] = [];
+  let run: FlatLine[] = [];
+  const endRun = () => {
+    const { ranges } = changedSpans(run.filter((line) => line.text.trim()));
+    for (const kind of ["removed", "added"] as const) {
+      for (const line of run) {
+        if (line.kind !== kind) continue;
+        const range = ranges.get(line);
+        lines.push(
+          range
+            ? {
+                kind,
+                text: line.text,
+                changedFrom: range.from,
+                changedTo: range.to,
+              }
+            : { kind, text: line.text },
+        );
+      }
+    }
+    run = [];
+  };
+  for (const line of flatLines(before, after)) {
+    if (line.kind !== "same") {
+      run.push(line);
+      continue;
+    }
+    endRun();
+    lines.push({ kind: "same", text: line.text });
+  }
+  endRun();
+  return lines;
 }
 
 export function builderBodyLineDiff(
