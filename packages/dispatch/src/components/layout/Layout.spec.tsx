@@ -3237,7 +3237,9 @@ describe("Dispatch NavContent", () => {
     },
   );
 
-  it("uses the shared chat history rail and retains thread actions", async () => {
+  it("uses the shared chat history rail and retains thread actions", async ({
+    onTestFinished,
+  }) => {
     await act(async () => {
       root.render(
         <MemoryRouter initialEntries={["/chat/active-thread"]}>
@@ -3278,6 +3280,11 @@ describe("Dispatch NavContent", () => {
     expect(sidebarLogo?.className).toContain("w-6");
     expect(container.textContent).not.toContain("Workspace control plane");
 
+    const openThread = vi.fn();
+    window.addEventListener("agent-chat:open-thread", openThread);
+    onTestFinished(() =>
+      window.removeEventListener("agent-chat:open-thread", openThread),
+    );
     const threadButton = [...container.querySelectorAll("button")].find(
       (button) => button.textContent?.includes("Earlier Dispatch work"),
     );
@@ -3286,6 +3293,7 @@ describe("Dispatch NavContent", () => {
       threadButton?.click();
     });
     expect(clientState.switchThread).toHaveBeenCalledWith("older-thread");
+    expect(openThread).not.toHaveBeenCalled();
 
     const newChatButton = [...container.querySelectorAll("button")].find(
       (button) => button.textContent?.includes("New chat"),
@@ -3296,6 +3304,11 @@ describe("Dispatch NavContent", () => {
     });
     expect(clientState.createThread).toHaveBeenCalledOnce();
     expect(clientState.switchThread).toHaveBeenCalledWith("new-thread");
+    expect(openThread).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        detail: { threadId: "new-thread", newThread: true },
+      }),
+    );
   });
 });
 
