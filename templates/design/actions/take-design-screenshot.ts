@@ -3,6 +3,11 @@ import {
   MAX_TOOL_RESULT_IMAGE_BASE64_CHARS,
   MAX_TOOL_RESULT_IMAGES,
 } from "@agent-native/core/agent/tool-result-images";
+import {
+  captureHeight,
+  captureWidth,
+  collectPageDiagnostics,
+} from "@agent-native/core/design-harness";
 import { uploadFile } from "@agent-native/core/file-upload";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { accessFilter } from "@agent-native/core/sharing";
@@ -15,13 +20,8 @@ import {
   createHubSpotEmailPreview,
   sampleContactValuesSchema,
 } from "../server/lib/hubspot-email-preview.js";
-import { collectPageDiagnostics } from "../server/lib/screenshot-diagnostics.js";
 import { prepareScreenshotPage } from "../server/lib/screenshot-readiness.js";
 import { readLiveSourceFile } from "../server/source-workspace.js";
-import {
-  captureHeight,
-  captureWidth,
-} from "../shared/design-harness/verification.js";
 import "../server/db/index.js";
 
 export interface ScreenshotViewport {
@@ -34,7 +34,7 @@ export type {
   DiagnosticsOverflowEntry,
   DiagnosticsContrastEntry,
   DiagnosticsZeroSizeEntry,
-} from "../server/lib/screenshot-diagnostics.js";
+} from "@agent-native/core/design-harness";
 export interface ScreenshotDiagnostics extends ReturnType<
   typeof collectPageDiagnostics
 > {
@@ -149,7 +149,7 @@ async function liveContent(
 }
 
 // Contrast math — exported at module scope purely so it is unit-testable
-// without a browser. `collectPageDiagnostics` in screenshot-diagnostics duplicates this exact
+// without a browser. `collectPageDiagnostics` in @agent-native/core/design-harness duplicates this exact
 // logic in its own closure: Playwright's `page.evaluate` serializes a
 // function via `Function#toString()` and runs it inside the page, where it
 // cannot reference anything from this module's outer scope, so the

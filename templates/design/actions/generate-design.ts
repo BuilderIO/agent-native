@@ -10,6 +10,10 @@ import {
   agentLeaveDocument,
   agentUpdateSelection,
 } from "@agent-native/core/collab";
+import {
+  verificationTarget,
+  type VerificationTarget,
+} from "@agent-native/core/design-harness";
 import { buildDeepLink } from "@agent-native/core/server";
 import { assertAccess } from "@agent-native/core/sharing";
 import { and, eq, inArray, sql } from "drizzle-orm";
@@ -48,10 +52,6 @@ import {
   getOverviewScreenFileIds,
   isOverviewScreenFile,
 } from "../shared/design-files.js";
-import {
-  verificationTarget,
-  type VerificationTarget,
-} from "../shared/design-harness/verification.js";
 import { parseDesignDataBlob } from "../shared/full-app.js";
 import { designOutputWriteReceipt } from "../shared/generation-output-receipt.js";
 import { DESIGN_GENERATION_ATTEMPT_QUERY_PARAM } from "../shared/generation-provenance.js";

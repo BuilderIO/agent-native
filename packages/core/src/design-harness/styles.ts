@@ -729,8 +729,8 @@ export function listStyles() {
   }));
 }
 
-type StyleOptions = z.infer<typeof styleOptionsSchema>;
-type ResolvedStyle = z.infer<typeof resolvedStyleSchema>;
+export type StyleOptions = z.infer<typeof styleOptionsSchema>;
+export type ResolvedStyle = z.infer<typeof resolvedStyleSchema>;
 
 // Omit params to inspect the choices. An empty object accepts this preset's defaults.
 export function getStyle(id: string): StyleOptions;

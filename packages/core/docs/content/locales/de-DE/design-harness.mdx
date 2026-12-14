@@ -1,0 +1,51 @@
+---
+title: "Design Harness"
+description: "Stil-Presets, Planungsschemas, Leitfäden und Render-Prüfungen im Browser aus `@agent-native/core/design-harness`."
+---
+
+# Design Harness
+
+`@agent-native/core/design-harness` enthält die Planungs- und Verifizierungsbausteine, mit denen die Design-App Bildschirme generiert: 63 Stil-Presets, eine Auswahlfunktion vom Briefing zum Stil, Themenleitfäden, die Diverge-Richtung und eine Render-Prüfung in der Seite. Jeder Agent, der HTML-Bildschirme schreibt, kann das Paket importieren. Der Einstiegspunkt enthält reine Daten und Funktionen mit `zod` als einziger Abhängigkeit und läuft daher in jedem Node-Dienst oder Browser-Bundle ohne Datenbank, Server oder Action-Laufzeit.
+
+## Stile
+
+`listStyles()` gibt für jedes Preset `{ id, name, composition }` zurück. `getStyle(id)` gibt die Standardwerte des Presets und die Optionen für jede Rolle zurück. `getStyle(id, params)` löst einen Stil in CSS Custom Properties auf. Übergib `{}`, um die Standardwerte des Presets zu übernehmen.
+
+```ts
+import { getStyle, listStyles } from "@agent-native/core/design-harness";
+
+listStyles().length; // 63
+const style = getStyle("signal-board", { palette: "cobalt" });
+style.tokens["--color-primary"]; // palette, font, radius and shadow tokens
+style.imagery; // image direction for the selected imagery role
+```
+
+`params` kann `palette`, `typography`, `corners`, `depth` und `imagery` überschreiben. Unbekannte Stil-IDs, unbekannte Schlüssel und Werte außerhalb der Optionen der jeweiligen Rolle lösen einen Fehler aus, sodass Eingaben eines externen Aufrufers kein beliebiges CSS einschleusen können.
+
+## Einen Stil aus dem Briefing wählen
+
+`chooseDesignStyle(visualIntent, guides)` bildet eine `visualIntent` (`layout`, `tone` und optionale `colors`) auf einen aufgelösten Stil ab. Fehlt `visualIntent`, wählen die Leitfäden ein Layout. Fordere vom Modell `visualIntent` an und lass diese Funktion das Preset auswählen.
+
+## Schemas
+
+Die Planungs- und Stil-Schemas werden exportiert, damit sie als Eingabe- oder Ausgabeschemas von Tools verwendet werden können: `visualIntentSchema`, `guideIdSchema`, `styleIdSchema`, `styleParamsSchema`, `styleSummarySchema`, `styleOptionsSchema`, `resolvedStyleSchema`, `captureTarget`, `captureWidth` und `captureHeight`.
+
+## Leitfäden und Diverge
+
+`designGuides` ordnet jedem `guideIdSchema`-Wert eine kurze Anleitung für das jeweilige Thema zu, etwa `charts`, `mobile` oder `interaction`. Der Text nennt keine Produkt-Tools. Ein Host mit eigenen Tools für einen Eintrag, etwa die Anleitungen `edit` und `multi-screen` von Design, kann `designGuides` per Spread übernehmen und diese Einträge ersetzen.
+
+`experimentDirection(planningStep?)` gibt die Diverge-Anweisungen für eine Erstellungsanfrage zurück. `planningStep` ist optionaler Text, der den Planungsaufruf des Hosts benennt und vor dem Satz eingefügt wird, der `direction` und `outline` füllt.
+
+## Render-Prüfungen
+
+`collectPageDiagnostics(targetNodeIds)` läuft in der gerenderten Seite und meldet abgeschnittenen Text, horizontalen und Container-Überlauf, Text mit geringem Kontrast, defekte Bilder, Text mit Größe null oder außerhalb des sichtbaren Bereichs sowie die Abmessungen jedes Ziels. Ziele werden über `data-agent-native-node-id` oder `id` aufgelöst. Übergib die Funktion selbst an `page.evaluate` von Playwright oder Puppeteer, das sie in die Seite serialisiert:
+
+```ts
+import { collectPageDiagnostics } from "@agent-native/core/design-harness";
+
+const diagnostics = await page.evaluate(collectPageDiagnostics, ["hero"]);
+```
+
+Bundler, die Funktionsnamen mit `keepNames` von esbuild beibehalten (zum Beispiel `tsx`), fügen `__name()`-Aufrufe in den serialisierten Quelltext ein. Definiere `globalThis.__name ??= (fn) => fn` in der Seite, bevor du auswertest, zum Beispiel mit `page.addInitScript`.
+
+`verificationTarget(fileId, width, height, breakpoints, fixed)` schlägt Aufnahmebreiten und -höhen innerhalb der Screenshot-Grenzen vor. Liegt die Canvas außerhalb dieser Grenzen, gibt die Funktion einen `manualReview`-Hinweis zurück.

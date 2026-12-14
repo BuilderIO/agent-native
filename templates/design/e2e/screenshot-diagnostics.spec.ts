@@ -1,6 +1,5 @@
+import { collectPageDiagnostics } from "@agent-native/core/design-harness";
 import { expect, test } from "@playwright/test";
-
-import { collectPageDiagnostics } from "../server/lib/screenshot-diagnostics";
 
 test("measures clipped text and selected layers before and after a local repair", async ({
   page,
