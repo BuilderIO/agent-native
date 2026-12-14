@@ -38,9 +38,6 @@ const esES = {
     steps: "Descarga. Modifica. Pide.",
     start: "Empieza con una aplicación de código abierto que ya quieras usar.",
     browseAll: "Ver todas las aplicaciones",
-    photoTitle: "Mira PhotoCraft en acción.",
-    photoEdit:
-      "Usa la capa de ajuste de tono y saturación de PhotoCraft para cambiar los azules a verde azulado. Oculta y muestra la capa para comparar.",
     mods: "Vista previa de la tienda de mods",
     ask: "Pide la función que te falta.",
     focus:
@@ -72,12 +69,17 @@ const esES = {
     project: "Proyecto original",
     pause: "Pausar demo de {{app}}",
     play: "Reproducir demo de {{app}}",
-    split: "Compara dos páginas en paralelo.",
-    dock: "Fija las herramientas arriba.",
-    textOnly: "Edita texto con las imágenes bloqueadas.",
-    compact: "Muestra más chats en la barra lateral.",
-    needsYou: "Ve solo los chats que esperan tu respuesta.",
-    colors: "Colorea las capas por tipo.",
+    view: "Ver app",
+    selectionTitle: "Señala lo que quieres cambiar.",
+    selectionBody:
+      "Selecciona un objeto y aparecerá en el chat. En este concepto, un comentario dirigido a @Claude cambia solo el sol.",
+    installTitle: "Prueba una función antes de quedártela.",
+    installBody:
+      "Prueba Simple Sidebar en T3 Code. Revisa el cambio, compruébalo en la app y consérvalo o reviértelo.",
+    sidebarMod: "Fija chats y detecta respuestas de un vistazo.",
+    pickerMod: "Señala al agente qué elemento de la página debe cambiar.",
+    cornersMod: "Redondea menos las esquinas de botones y campos.",
+    scrollMod: "Agarra las barras de desplazamiento con facilidad.",
     summaries: {
       figcraft: "Diseña interfaces y prototipos interactivos.",
       photocraft: "Edita fotos, máscaras y archivos PSD con capas.",

@@ -38,9 +38,6 @@ const frFR = {
     steps: "Téléchargez. Modifiez. Demandez.",
     start: "Partez d’une application libre qui vous plaît déjà.",
     browseAll: "Voir toutes les applications",
-    photoTitle: "Découvrez PhotoCraft en action.",
-    photoEdit:
-      "Avec le calque de réglage Teinte/Saturation intégré à PhotoCraft, changez les bleus en turquoise. Masquez puis réaffichez le calque pour comparer.",
     mods: "Aperçu de la boutique de mods",
     ask: "Demandez la fonction qui vous manque.",
     focus:
@@ -72,12 +69,17 @@ const frFR = {
     project: "Projet source",
     pause: "Suspendre la démo {{app}}",
     play: "Lire la démo {{app}}",
-    split: "Comparez deux pages côte à côte.",
-    dock: "Ancrez vos outils en haut.",
-    textOnly: "Modifiez le texte en verrouillant les images.",
-    compact: "Affichez plus de discussions dans le volet latéral.",
-    needsYou: "Repérez les discussions qui vous attendent.",
-    colors: "Colorez les calques par type.",
+    view: "Voir l’app",
+    selectionTitle: "Montrez ce que vous voulez changer.",
+    selectionBody:
+      "Sélectionnez un objet pour le joindre au chat. Dans cette démo, un commentaire adressé à @Claude modifie uniquement le soleil.",
+    installTitle: "Testez une fonction avant de la garder.",
+    installBody:
+      "Essayez Simple Sidebar dans T3 Code. Examinez la modification, testez-la dans l’app puis gardez-la ou annulez-la.",
+    sidebarMod: "Épinglez vos discussions et repérez les réponses.",
+    pickerMod: "Indiquez à votre agent quel élément modifier sur la page.",
+    cornersMod: "Réduisez l’arrondi des boutons et des champs.",
+    scrollMod: "Saisissez plus facilement les barres de défilement.",
     summaries: {
       figcraft: "Créez des interfaces et prototypes interactifs.",
       photocraft: "Retouchez photos, masques et calques PSD.",

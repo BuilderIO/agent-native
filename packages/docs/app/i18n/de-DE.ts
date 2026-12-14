@@ -38,9 +38,6 @@ const deDE = {
     steps: "Laden. Anpassen. Fragen.",
     start: "Starte mit einer Open-Source-App, die du ohnehin nutzen möchtest.",
     browseAll: "Alle Apps ansehen",
-    photoTitle: "PhotoCraft in Aktion",
-    photoEdit:
-      "Mit der Einstellungsebene für Farbton und Sättigung in PhotoCraft wird Blau zu Türkis. Blende die Ebene zum Vergleich aus und wieder ein.",
     mods: "Vorschau des Mod-Katalogs",
     ask: "Wünsch dir eine Funktion.",
     focus:
@@ -72,12 +69,17 @@ const deDE = {
     project: "Quellprojekt",
     pause: "{{app}}-Demo pausieren",
     play: "{{app}}-Demo abspielen",
-    split: "Zwei Seiten nebeneinander vergleichen.",
-    dock: "Werkzeuge oben andocken.",
-    textOnly: "Text bei gesperrten Bildern bearbeiten.",
-    compact: "Mehr Chats in der Seitenleiste anzeigen.",
-    needsYou: "Nur Chats anzeigen, die auf dich warten.",
-    colors: "Ebenen nach Typ einfärben.",
+    view: "App ansehen",
+    selectionTitle: "Zeige, was du meinst.",
+    selectionBody:
+      "Wähle ein Objekt aus, damit es im Chat erscheint. In diesem Beispiel ändert ein Kommentar an @Claude nur die Sonne.",
+    installTitle: "Funktionen vor dem Übernehmen testen.",
+    installBody:
+      "Teste Simple Sidebar in T3 Code. Prüfe die Änderung in der App und behalte sie oder mache sie rückgängig.",
+    sidebarMod: "Chats anheften und Antworten schnell erkennen.",
+    pickerMod: "Zeige deinem Agenten das Seitenelement, das er ändern soll.",
+    cornersMod: "Weniger abgerundete Schaltflächen und Felder.",
+    scrollMod: "Scrollleisten leichter greifen.",
     summaries: {
       figcraft: "Gestalte Oberflächen und interaktive Prototypen.",
       photocraft: "Bearbeite Fotos, Masken und PSD-Ebenen.",

@@ -216,7 +216,7 @@ export const apps: App[] = [
     category: "Development",
     source: "https://github.com/pingdotgg/t3code",
     url: "",
-    icon: "t3.svg",
+    icon: "t3.png",
   },
   {
     id: "excalidraw",

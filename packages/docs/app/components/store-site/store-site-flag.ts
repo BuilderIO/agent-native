@@ -13,6 +13,13 @@ function isPreview(search: string) {
 const previewDocument =
   typeof window !== "undefined" && isPreview(window.location.search);
 
+// Detail pages are gated on a fresh request too (including open in new tab).
+export function storeDetailPath(path: string) {
+  return previewDocument && !STORE_SITE_ENABLED
+    ? path + "?preview=store"
+    : path;
+}
+
 export function useStoreSite() {
   // Match prerendered HTML until the router has hydrated.
   const mounted = useShellSettled();

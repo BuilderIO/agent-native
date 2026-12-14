@@ -38,9 +38,6 @@ const ptBR = {
     steps: "Baixe. Modifique. Peça.",
     start: "Comece com um aplicativo de código aberto que você já quer usar.",
     browseAll: "Ver todos os aplicativos",
-    photoTitle: "Veja o PhotoCraft em ação.",
-    photoEdit:
-      "Use a camada de ajuste de matiz e saturação do PhotoCraft para transformar os azuis em verde-azulado. Oculte e exiba a camada para comparar.",
     mods: "Prévia da loja de mods",
     ask: "Peça o recurso que você queria.",
     focus:
@@ -72,12 +69,17 @@ const ptBR = {
     project: "Projeto original",
     pause: "Pausar demonstração do {{app}}",
     play: "Reproduzir demonstração do {{app}}",
-    split: "Compare duas páginas lado a lado.",
-    dock: "Fixe as ferramentas no topo.",
-    textOnly: "Edite o texto com a arte bloqueada.",
-    compact: "Veja mais conversas na barra lateral.",
-    needsYou: "Veja apenas as conversas que aguardam você.",
-    colors: "Pinte as camadas por tipo.",
+    view: "Ver app",
+    selectionTitle: "Mostre o que quer mudar.",
+    selectionBody:
+      "Selecione um objeto para vê-lo no chat. Neste conceito, mencionar @Claude em um comentário altera só o sol.",
+    installTitle: "Experimente antes de manter.",
+    installBody:
+      "Teste Simple Sidebar no T3 Code. Revise a alteração, confira a prévia no app e mantenha ou reverta a mudança.",
+    sidebarMod: "Fixe conversas e veja respostas rapidamente.",
+    pickerMod: "Mostre ao agente qual elemento da página alterar.",
+    cornersMod: "Deixe os cantos de botões e campos mais retos.",
+    scrollMod: "Agarre as barras de rolagem com mais facilidade.",
     summaries: {
       figcraft: "Crie interfaces e protótipos interativos.",
       photocraft: "Edite fotos, máscaras e camadas PSD.",

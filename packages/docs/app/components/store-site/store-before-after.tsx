@@ -7,7 +7,8 @@ import { useEffect, useRef, useState } from "react";
 
 const scenes = {
   riviera: "demo",
-  photocraft: "photoEdit",
+  selection: "selectionBody",
+  install: "installBody",
   prompt: "focus",
 } as const;
 export function StoreDemo({
@@ -20,19 +21,8 @@ export function StoreDemo({
   const pausedByUser = useRef(false);
   const [playing, setPlaying] = useState(false);
   const description = t(`store.${scenes[scene]}`);
-  const photo = scene === "photocraft";
-  const app = photo ? "PhotoCraft" : "FigCraft";
-  const [portrait, setPortrait] = useState(false);
-  const src = "/store-preview/" + scene + (photo && portrait ? "-phone" : "");
-
-  useEffect(() => {
-    if (!photo) return;
-    const phone = window.matchMedia("(max-width: 639px)");
-    const update = () => setPortrait(phone.matches);
-    update();
-    phone.addEventListener("change", update);
-    return () => phone.removeEventListener("change", update);
-  }, [photo]);
+  const app = scene === "install" ? "T3 Code" : "FigCraft";
+  const src = "/store-preview/" + scene;
 
   useEffect(() => {
     const video = ref.current;
@@ -67,29 +57,24 @@ export function StoreDemo({
     <figure className="relative m-0 w-full min-w-0 overflow-hidden rounded-xl border border-solid border-[var(--b-border-default)] shadow-[0_18px_44px_-20px_rgba(28,30,36,0.26)]">
       <video
         ref={ref}
-        className={
-          photo
-            ? "block h-auto w-full aspect-[9/16] sm:aspect-[8/5] object-contain bg-[#252525]"
-            : "block h-auto w-full"
-        }
+        className="block h-auto w-full"
         aria-label={description}
         muted
         loop
         playsInline
-        poster={src + (photo ? ".webp" : ".png")}
+        poster={src + ".png"}
         src={src + ".mp4"}
-        width={photo ? (portrait ? 720 : 1440) : 1280}
-        height={photo ? (portrait ? 1280 : 900) : 720}
+        width={1280}
+        height={720}
         preload={scene === "riviera" ? "metadata" : "none"}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onEmptied={() => setPlaying(false)}
       />
-      {!photo && (
-        <figcaption className="absolute bottom-3 right-3 max-w-[75%] rounded-md bg-black/75 px-2.5 py-1.5 text-xs text-white">
-          {t("store.concept")}
-        </figcaption>
-      )}
+
+      <figcaption className="absolute bottom-3 right-3 max-w-[75%] rounded-md bg-black/75 px-2.5 py-1.5 text-xs text-white">
+        {t("store.concept")}
+      </figcaption>
       <button
         type="button"
         aria-label={

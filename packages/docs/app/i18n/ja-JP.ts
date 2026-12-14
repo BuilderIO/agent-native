@@ -38,9 +38,6 @@ const jaJP = {
     steps: "ダウンロード。改造。リクエスト。",
     start: "使ってみたいオープンソースのアプリから始めましょう。",
     browseAll: "すべてのアプリを見る",
-    photoTitle: "PhotoCraft の操作を見てみよう。",
-    photoEdit:
-      "PhotoCraft 標準の色相・彩度調整レイヤーで青を青緑に変えます。レイヤーの表示を切り替えて違いを比べましょう。",
     mods: "Modストアのプレビュー",
     ask: "欲しかった機能を頼んでみよう。",
     focus:
@@ -72,12 +69,17 @@ const jaJP = {
     project: "元のプロジェクト",
     pause: "{{app}} デモを一時停止",
     play: "{{app}} デモを再生",
-    split: "2ページを並べて比較。",
-    dock: "ツールを上部に固定。",
-    textOnly: "画像をロックして文字を編集。",
-    compact: "サイドバーにより多くのチャットを表示。",
-    needsYou: "対応が必要なチャットだけを表示。",
-    colors: "種類別にレイヤーを色分け。",
+    view: "アプリを見る",
+    selectionTitle: "変えたい箇所を選ぶ。",
+    selectionBody:
+      "選択したオブジェクトがチャットに表示されます。このコンセプトでは、コメントで @Claude に頼むと太陽だけが変わります。",
+    installTitle: "機能を試してから決める。",
+    installBody:
+      "T3 Code で Simple Sidebar の変更を確認し、プレビューしてから保存するか元に戻せます。",
+    sidebarMod: "チャットを固定し、返信をひと目で確認。",
+    pickerMod: "ページ上で変更したい要素をエージェントに指定。",
+    cornersMod: "ボタンや入力欄の角を四角くします。",
+    scrollMod: "スクロールバーをつかみやすくします。",
     summaries: {
       figcraft: "画面と対話型プロトタイプを設計。",
       photocraft: "写真、マスク、PSDレイヤーを編集。",

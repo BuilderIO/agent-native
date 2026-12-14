@@ -4,6 +4,9 @@ import {
   IconArrowUpRight,
   IconSearch,
 } from "@tabler/icons-react";
+import { Link } from "react-router";
+import { storeDetailPath } from "./store-site-flag";
+import { StoreMods } from "./store-mods";
 import { useState } from "react";
 
 import { sitePathForLocale } from "../docs-locale";
@@ -11,27 +14,24 @@ import { Button } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { type App, apps } from "./store-content";
 
-const base = "/apps";
 const asset = "/store-preview";
-const featured = [
-  "figcraft",
-  "filmcraft",
-  "photocraft",
-  "designcraft",
-  "lightcraft",
-  "effectcraft",
-];
-const captures = [...featured, "wordcraft"];
+const features = {
+  excalidraw: "from-[#e8e6ff] to-[#b7b0ff] text-[#262054]",
+  t3: "from-[#41247a] to-[#9470ed] text-white",
+  figcraft: "from-[#d2f7ed] to-[#86d6e4] text-[#133950]",
+  mermaid: "from-[#502145] to-[#aa4481] text-white",
+  stackedit: "from-[#ffeacd] to-[#f8b797] text-[#492018]",
+  photocraft: "from-[#09343e] to-[#168283] text-white",
+};
+const featured = Object.keys(features);
+const galleries = new Set(["t3", "excalidraw", "photocraft", "figcraft"]);
 const title =
   "m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]";
 const muted = "m-0 text-[15px] leading-[1.45] text-[var(--b-text-secondary)]";
 const panel =
   "flex flex-col gap-6 px-[var(--b-hero-px)] py-[var(--spacing-12)]";
 const tile =
-  "group flex min-w-0 gap-4 text-[var(--b-text-primary)] no-underline";
-function appUrl(app: App) {
-  return "/apps/store/" + app.id;
-}
+  "group flex min-w-0 cursor-pointer gap-4 text-[var(--b-text-primary)] no-underline hover:no-underline";
 
 function Icon({ app }: { app: App }) {
   return (
@@ -49,37 +49,61 @@ function Icon({ app }: { app: App }) {
 
 function AppCard({ app, large = false }: { app: App; large?: boolean }) {
   const t = useT();
-  return (
-    <a href={appUrl(app)} className={tile + " flex-col"}>
-      {large && (
-        <div className="overflow-hidden rounded-xl border border-solid border-[var(--b-border-subtle)] bg-[var(--b-bg-raised)]">
+  const { locale } = useLocale();
+  const to = storeDetailPath(
+    sitePathForLocale("/apps/store/" + app.id, locale),
+  );
+  if (large)
+    return (
+      <Link
+        to={to}
+        className={`group relative grid min-h-[225px] cursor-pointer grid-cols-[46%_54%] overflow-hidden rounded-2xl bg-linear-to-br no-underline hover:no-underline ${features[app.id as keyof typeof features]}`}
+      >
+        <div className="flex flex-col items-start gap-3 p-[clamp(16px,2vw,30px)] pr-2">
+          <h3 className="m-0 text-[clamp(20px,2.2vw,32px)] font-semibold tracking-[-0.04em] leading-tight">
+            {app.name}
+          </h3>
+          <p className="m-0 mb-3 text-[15px] leading-snug text-pretty">
+            {t(`store.summaries.${app.id}`)}
+          </p>
+          <span className="mt-auto inline-flex items-center gap-1 rounded-full bg-white px-4 py-2 text-sm font-medium text-[#19203b]">
+            {t("store.view")} <IconArrowUpRight size={15} aria-hidden />
+          </span>
+        </div>
+        <div className="relative mt-7">
           <img
             loading="lazy"
             decoding="async"
             src={asset + "/apps/" + app.id + ".webp"}
-            width={1280}
-            height={800}
-            alt={app.name}
-            className="block aspect-[8/5] w-full object-cover motion-safe:transition-transform motion-safe:duration-300 group-hover:scale-[1.025]"
+            alt=""
+            className="absolute inset-0 size-full rounded-tl-lg object-cover object-left-top shadow-xl motion-safe:transition-transform motion-safe:duration-300 group-hover:translate-y-[-3px]"
           />
         </div>
-      )}
+      </Link>
+    );
+  return (
+    <Link
+      to={to}
+      className={
+        tile + " rounded-xl p-3 transition-colors hover:bg-[var(--b-bg-raised)]"
+      }
+    >
       <div className="flex items-start gap-3">
         <Icon app={app} />
         <div className="min-w-0">
-          <h3 className="m-0 mb-1 text-[18px] font-medium leading-tight tracking-[-0.02em] underline-offset-4 group-hover:underline">
+          <h3 className="m-0 mb-1 text-[18px] font-medium leading-tight tracking-[-0.02em]">
             {app.name}
           </h3>
           <p className={muted}>{t(`store.summaries.${app.id}`)}</p>
         </div>
       </div>
-    </a>
+    </Link>
   );
 }
 
 export function AppGrid() {
   return (
-    <div className="grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-4 lg:grid-cols-2">
       {featured
         .map((id) => apps.find((app) => app.id === id))
         .map((app) => app && <AppCard key={app.id} app={app} large />)}
@@ -162,12 +186,12 @@ export function StoreApps() {
             <a href="/apps/content">Content</a>,{" "}
             <a href="/apps/design">Design</a>.
           </p>
-          <a
-            href={sitePathForLocale("/framework", locale)}
+          <Link
+            to={sitePathForLocale("/framework", locale)}
             className="self-start underline"
           >
             {t("store.begin")}
-          </a>
+          </Link>
         </GridInner>
       </PageSection>
     </div>
@@ -175,19 +199,20 @@ export function StoreApps() {
 }
 
 export function AppDetail({ app }: { app: App }) {
+  const { locale } = useLocale();
   const t = useT();
 
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges">
         <GridInner className={panel}>
-          <a
+          <Link
             className="inline-flex items-center gap-2 self-start text-sm"
-            href={base}
+            to={sitePathForLocale("/apps", locale)}
           >
             <IconArrowLeft size={16} />
             {t("store.all")}
-          </a>
+          </Link>
           <div className="flex items-center gap-4">
             <Icon app={app} />
             <h1 className="m-0 text-[length:var(--b-hero-title-size)] font-medium leading-tight tracking-[-0.035em]">
@@ -211,7 +236,11 @@ export function AppDetail({ app }: { app: App }) {
                 {t("store.open", { app: app.name })}
               </Button>
             ) : app.version || app.id === "t3" ? (
-              <Button href="/download" variant="cta" icon={null}>
+              <Button
+                href={sitePathForLocale("/download", locale)}
+                variant="cta"
+                icon={null}
+              >
                 {t("store.get")}
               </Button>
             ) : null}
@@ -219,17 +248,21 @@ export function AppDetail({ app }: { app: App }) {
               {t("store.source")} <IconArrowUpRight size={16} />
             </a>
           </div>
-          {captures.includes(app.id) && (
-            <img
-              loading="lazy"
-              decoding="async"
-              src={asset + "/apps/" + app.id + ".webp"}
-              width={1280}
-              height={800}
-              alt={app.name}
-              className="w-full h-auto rounded-xl border border-solid border-[var(--b-border-subtle)]"
-            />
+          {app.id !== "solidcraft" && app.id !== "squoosh" && (
+            <div className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-3">
+              {(galleries.has(app.id) ? ["", "-2"] : [""]).map((suffix) => (
+                <img
+                  key={app.id + suffix}
+                  loading="lazy"
+                  decoding="async"
+                  src={asset + "/apps/" + app.id + suffix + ".webp"}
+                  alt={app.name}
+                  className="max-h-[64vh] w-auto max-w-[94%] shrink-0 snap-start self-start rounded-xl border border-solid border-[var(--b-border-subtle)] object-contain"
+                />
+              ))}
+            </div>
           )}
+          {app.id === "t3" && <StoreMods />}
           <h2 className={title}>{t("store.explore")}</h2>
           <div className="grid gap-6 md:grid-cols-3">
             {apps

@@ -38,9 +38,6 @@ const zhCN = {
     steps: "下载、改装、提需求。",
     start: "从你本来就想用的开源应用开始。",
     browseAll: "浏览所有应用",
-    photoTitle: "看看 PhotoCraft 如何编辑照片。",
-    photoEdit:
-      "用 PhotoCraft 内置的色相和饱和度调整图层将蓝色变成青绿色。切换图层的显示状态，对比调整前后的效果。",
     mods: "模组商店预览",
     ask: "说出你想要的功能。",
     focus:
@@ -71,12 +68,17 @@ const zhCN = {
     project: "源码项目",
     pause: "暂停 {{app}} 演示",
     play: "播放 {{app}} 演示",
-    split: "并排比较两个页面。",
-    dock: "将工具固定在顶部。",
-    textOnly: "锁定插画，只编辑文本。",
-    compact: "在侧栏中显示更多对话。",
-    needsYou: "只看等你处理的对话。",
-    colors: "按类型给图层着色。",
+    view: "查看应用",
+    selectionTitle: "选中你想改的内容。",
+    selectionBody:
+      "选中的对象会出现在聊天中。在此概念演示中，在评论里提及 @Claude 就能只修改太阳。",
+    installTitle: "先试用，再决定是否保留。",
+    installBody:
+      "在 T3 Code 中试用 Simple Sidebar。查看改动，在应用中预览，再保留或回退。",
+    sidebarMod: "置顶聊天，一眼看到回复。",
+    pickerMod: "指出要让智能体修改的页面元素。",
+    cornersMod: "减少按钮和输入框的圆角。",
+    scrollMod: "让滚动条更容易拖动。",
     summaries: {
       figcraft: "设计界面和交互原型。",
       photocraft: "编辑照片、蒙版和 PSD 图层。",
