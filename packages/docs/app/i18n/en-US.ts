@@ -13,7 +13,7 @@ const enUS = {
     save: "Save and reopen",
     saveBody:
       "Press ⌘S, choose a folder and confirm Save. If you cancel, press ⌘S again. Close the file and use File → Open to check your drawing.",
-    modTitle: "Try a mod and roll it back",
+    modTitle: "Customize an app with mods",
     modIntro:
       "A mod changes the app itself. Try Squarer controls in T3 Code without signing in.",
     review: "Review the change",
@@ -30,6 +30,16 @@ const enUS = {
       "In a supported app, choose Make your own mod and describe a change. Connect AI before sending. If a tool is missing, follow the provider’s installation instructions and choose Retry. Review the changes before you keep them.",
   },
   store: {
+    storeName: "Store",
+    discover: "Discover",
+    appsAndMods: "Apps and mods",
+    seeAllMods: "See all mods",
+    seeAll: "See all",
+    featured: "Featured apps",
+    creative: "Creative tools",
+    productivity: "Productivity",
+    develop: "Developer tools",
+    modsShelf: "Free mods",
     title: "Apps that adapt to every person.",
     tagline:
       "Start with free, open-source apps. Install mods from the community or tell your agent what to change.",
@@ -38,7 +48,7 @@ const enUS = {
     start:
       "From your first sketch to the final cut, find tools you can make your own.",
     browseAll: "Browse all apps",
-    mods: "Mod Store preview",
+    mods: "Free mods",
     create: "Create your own app.",
     framework:
       "Build with the Agent-Native framework so people and agents can use the same tools, work on the same data, and customize the app together.",
@@ -46,7 +56,7 @@ const enUS = {
     download: "Download for macOS",
     browse: "Browse apps",
     apps: "Apps",
-    intro: "Explore {{total}} open-source apps. Desktop support varies by app.",
+    intro: "Explore free, open-source apps you can customize any part of.",
     search: "Search apps",
     results: "Results",
     more: "More apps",
@@ -69,9 +79,9 @@ const enUS = {
     selectionTitle: "One agent across your apps.",
     selectionBody:
       "Tag @Claude in a FigCraft comment to change the poster and add it to your slide deck. No exporting or uploading.",
-    installTitle: "Pick your mods. Install them together.",
+    installTitle: "Install mods from others.",
     installBody:
-      "Give T3 Code a simpler sidebar and an inbox for chats that need you. Select both mods and install once.",
+      "Find a mod someone else made and make it yours. Simple Sidebar puts your pinned chats and replies in one place.",
     sidebarMod: "Pin your chats and spot replies at a glance.",
     pickerMod: "Point to a page element to show your agent what to change.",
     cornersMod: "Give buttons and fields sharper corners.",

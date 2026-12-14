@@ -4,9 +4,10 @@ import { Link } from "react-router";
 
 import { sitePathForLocale } from "../docs-locale";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
-import { AppCarousel } from "./store-apps";
-import { StoreDemo } from "./store-before-after";
-import { StoreMods } from "./store-mods";
+import { HeroDemo } from "./store-demo-hero";
+import { InstallDemo } from "./store-demo-install";
+import { AgentDemo, PromptDemo } from "./store-demo-scenes";
+import { FreeApps, ModsShelf } from "./store-home-shelves";
 import { StoreCtas } from "./store-parts";
 
 const section =
@@ -30,8 +31,8 @@ export function StoreHome() {
           </h1>
           <p className={body}>{t("store.tagline")}</p>
           <StoreCtas />
-          <div className="mt-[var(--spacing-6)] w-full max-w-[1040px]">
-            <StoreDemo />
+          <div className="mt-[var(--spacing-6)] w-full text-start">
+            <HeroDemo />
           </div>
         </GridInner>
       </PageSection>
@@ -49,35 +50,59 @@ export function StoreHome() {
               {t("store.browseAll")} <IconArrowRight size={18} aria-hidden />
             </Link>
           </div>
-          <AppCarousel />
+          <FreeApps />
+        </GridInner>
+      </PageSection>
+
+      <PageSection gridLines="edges" aria-labelledby="store-prompt">
+        <GridInner className="grid items-center gap-[var(--spacing-10)] px-[var(--b-hero-px)] py-[var(--spacing-16)] md:grid-cols-[1.2fr_0.8fr]">
+          <div className="flex flex-col gap-4 md:order-2">
+            <h2 className={heading} id="store-prompt">
+              {t("store.scene.promptTitle", {
+                defaultValue: "Describe a change. See it happen.",
+              })}
+            </h2>
+            <p className={body}>
+              {t("store.scene.promptBody", {
+                defaultValue:
+                  "Tell the agent what you want in plain words. The app edits itself while you watch.",
+              })}
+            </p>
+          </div>
+          <PromptDemo />
         </GridInner>
       </PageSection>
 
       <PageSection gridLines="edges" aria-labelledby="store-install">
-        <GridInner className={section}>
-          <div className="grid items-center gap-[var(--spacing-10)] md:grid-cols-[1.2fr_0.8fr]">
-            <div className="flex flex-col gap-4 md:order-2">
-              <h2 className={heading} id="store-install">
-                {t("store.installTitle")}
-              </h2>
-              <p className={body}>{t("store.installBody")}</p>
-            </div>
-            <StoreDemo scene="bundle" />
-          </div>
-          <StoreMods />
-        </GridInner>
-      </PageSection>
-      <PageSection gridLines="edges" aria-labelledby="store-selection">
         <GridInner className="grid items-center gap-[var(--spacing-10)] px-[var(--b-hero-px)] py-[var(--spacing-16)] md:grid-cols-[0.8fr_1.2fr]">
           <div className="flex flex-col gap-4">
+            <h2 className={heading} id="store-install">
+              {t("store.installTitle")}
+            </h2>
+            <p className={body}>{t("store.installBody")}</p>
+          </div>
+          <InstallDemo />
+        </GridInner>
+      </PageSection>
+
+      <PageSection gridLines="edges" aria-labelledby="store-selection">
+        <GridInner className="grid items-center gap-[var(--spacing-10)] px-[var(--b-hero-px)] py-[var(--spacing-16)] md:grid-cols-[1.2fr_0.8fr]">
+          <div className="flex flex-col gap-4 md:order-2">
             <h2 className={heading} id="store-selection">
               {t("store.selectionTitle")}
             </h2>
             <p className={body}>{t("store.selectionBody")}</p>
           </div>
-          <StoreDemo scene="connected" />
+          <AgentDemo />
         </GridInner>
       </PageSection>
+
+      <PageSection gridLines="edges">
+        <GridInner className={section}>
+          <ModsShelf />
+        </GridInner>
+      </PageSection>
+
       <PageSection gridLines="edges">
         <GridInner className="flex flex-col items-center gap-[var(--spacing-6)] px-[var(--b-hero-px)] py-[var(--spacing-20)] text-center">
           <h2 className={heading}>{t("store.create")}</h2>

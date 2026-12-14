@@ -15,7 +15,7 @@ const ptBR = {
     save: "Salve e abra de novo",
     saveBody:
       "Pressione ⌘S, escolha uma pasta e confirme em Salvar. Se cancelar, pressione ⌘S de novo. Feche o arquivo e confira o desenho em File → Open.",
-    modTitle: "Teste um mod e reverta a mudança",
+    modTitle: "Personalize um app com mods",
     modIntro:
       "Um mod altera o próprio aplicativo. Experimente Squarer controls no T3 Code sem fazer login.",
     review: "Confira a alteração",
@@ -32,6 +32,16 @@ const ptBR = {
       "Em um aplicativo compatível, escolha Make your own mod e descreva a alteração. Use Connect AI antes de enviar. Se faltar uma ferramenta, siga as instruções de instalação do provedor e selecione Retry. Confira as alterações antes de mantê-las.",
   },
   store: {
+    storeName: "Loja",
+    discover: "Descobrir",
+    appsAndMods: "Apps e mods",
+    seeAllMods: "Ver todos os mods",
+    seeAll: "Ver tudo",
+    featured: "Apps em destaque",
+    creative: "Ferramentas criativas",
+    productivity: "Produtividade",
+    develop: "Desenvolvimento",
+    modsShelf: "Mods grátis",
     title: "Apps que se adaptam a você.",
     tagline:
       "Comece com apps gratuitos de código aberto. Instale mods da comunidade ou diga ao agente o que mudar.",
@@ -40,7 +50,7 @@ const ptBR = {
     start:
       "Do primeiro esboço ao corte final, encontre ferramentas que você pode personalizar.",
     browseAll: "Ver todos os aplicativos",
-    mods: "Prévia da loja de mods",
+    mods: "Mods gratuitos",
     create: "Crie seu próprio aplicativo.",
     framework:
       "Com o framework Agent-Native, pessoas e agentes usam as mesmas ferramentas e dados para personalizar o aplicativo juntos.",
@@ -48,8 +58,7 @@ const ptBR = {
     download: "Baixar para macOS",
     browse: "Explorar aplicativos",
     apps: "Aplicativos",
-    intro:
-      "Explore {{total}} aplicativos de código aberto. O suporte no desktop varia.",
+    intro: "Explore apps gratuitos de código aberto.",
     search: "Buscar aplicativos",
     results: "Resultados",
     more: "Mais aplicativos",

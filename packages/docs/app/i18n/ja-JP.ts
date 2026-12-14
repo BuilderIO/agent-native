@@ -15,7 +15,7 @@ const jaJP = {
     save: "保存して開き直す",
     saveBody:
       "⌘S を押し、フォルダを選んで保存します。キャンセルしたら再度 ⌘S を押します。ファイルを閉じ、File → Open で図形を確認します。",
-    modTitle: "Mod を試して元に戻す",
+    modTitle: "モッドでアプリをカスタマイズ",
     modIntro:
       "Mod はアプリ自体を変更します。T3 Code でログインせずに Squarer controls を試しましょう。",
     review: "変更を確認",
@@ -32,6 +32,16 @@ const jaJP = {
       "対応アプリで Make your own mod を選び、変更内容を入力します。送信前に Connect AI で接続します。ツールが不足している場合はプロバイダーの手順でインストールし、Retry を選びます。保持する前に変更を確認してください。",
   },
   store: {
+    storeName: "ストア",
+    discover: "見つける",
+    appsAndMods: "アプリと Mod",
+    seeAllMods: "すべての Mod を見る",
+    seeAll: "すべて表示",
+    featured: "注目のアプリ",
+    creative: "クリエイティブツール",
+    productivity: "仕事効率化",
+    develop: "開発ツール",
+    modsShelf: "無料のMod",
     title: "一人ひとりに合わせて変わるアプリ。",
     tagline:
       "無料のオープンソースアプリにコミュニティの Mod を入れたり、エージェントに変更を頼んだりできます。",
@@ -40,7 +50,7 @@ const jaJP = {
     start:
       "最初のスケッチから映像の仕上げまで、自分に合わせて使えるツールを探しましょう。",
     browseAll: "すべてのアプリを見る",
-    mods: "Modストアのプレビュー",
+    mods: "無料のモッド",
     create: "自分だけのアプリを作ろう。",
     framework:
       "Agent-Native フレームワークなら、人とエージェントが同じツールとデータを使って一緒にアプリをカスタマイズできます。",
@@ -48,8 +58,7 @@ const jaJP = {
     download: "macOS版をダウンロード",
     browse: "アプリを見る",
     apps: "アプリ",
-    intro:
-      "{{total}} 件のオープンソースアプリ。デスクトップ対応はアプリによって異なります。",
+    intro: "無料のオープンソースアプリを探しましょう。",
     search: "アプリを検索",
     results: "検索結果",
     more: "その他のアプリ",

@@ -3,34 +3,42 @@ import { IconChevronRight } from "@tabler/icons-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 
-import { getDocsNavSections } from "./docsNavItems";
+import { getDocsNavSections, getStoreDocsNavSections } from "./docsNavItems";
+import type { NavItem } from "./docsNavItems";
 import {
-  ALWAYS_OPEN_SECTION_INDEX,
   docsNavGroupClipId,
-  getActiveDocsNavGroupId,
+  getActiveDocsNavGroupPath,
   getActiveDocsNavSectionId,
   groupContainsActive,
   isDocsNavGroupItem,
   isDocsNavItemActive,
   sectionContainsActive,
 } from "./docsNavState";
+import { useStoreSite } from "./store-site/store-site-flag";
 
 export default function DocsSidebar() {
   const location = useLocation();
   const { locale } = useLocale();
   const t = useT();
-  const navSections = useMemo(() => getDocsNavSections(locale, t), [locale, t]);
+  const storeSite = useStoreSite();
+  const navSections = useMemo(
+    () =>
+      storeSite
+        ? getStoreDocsNavSections(locale, t)
+        : getDocsNavSections(locale, t),
+    [locale, t, storeSite],
+  );
   const navRef = useRef<HTMLElement>(null);
   const [openSectionId, setOpenSectionId] = useState<string | null>(() =>
     getActiveDocsNavSectionId(navSections, location.pathname),
   );
-  const [openGroupId, setOpenGroupId] = useState<string | null>(() =>
-    getActiveDocsNavGroupId(navSections, location.pathname),
+  const [openPath, setOpenPath] = useState<string[]>(() =>
+    getActiveDocsNavGroupPath(navSections, location.pathname),
   );
 
   useEffect(() => {
     setOpenSectionId(getActiveDocsNavSectionId(navSections, location.pathname));
-    setOpenGroupId(getActiveDocsNavGroupId(navSections, location.pathname));
+    setOpenPath(getActiveDocsNavGroupPath(navSections, location.pathname));
   }, [location.pathname, navSections]);
 
   useEffect(() => {
@@ -68,6 +76,81 @@ export default function DocsSidebar() {
     return () => window.cancelAnimationFrame(frame);
   }, [location.pathname, openSectionId]);
 
+  const renderItems = (items: NavItem[], depth: number, tabbable: boolean) => (
+    <ul
+      className={
+        depth === 0 ? "docs-sidebar-section-items" : "docs-sidebar-subitems"
+      }
+    >
+      {items.map((item) => {
+        const isGroup = isDocsNavGroupItem(item);
+        const active = item.to
+          ? isDocsNavItemActive(item.to, location.pathname)
+          : false;
+        const groupOpen = isGroup ? openPath[depth] === item.id : true;
+        const clipId = isGroup ? docsNavGroupClipId(item) : undefined;
+        const linkClass = `sidebar-link${depth > 0 ? " sidebar-sublink" : ""}`;
+        const style = item.draft
+          ? { color: "var(--approaches-warn)" }
+          : undefined;
+        return (
+          <li key={item.id}>
+            {isGroup ? (
+              <button
+                type="button"
+                className={`${linkClass} sidebar-group-trigger`}
+                data-active-descendant={
+                  groupContainsActive(item, location.pathname)
+                    ? "true"
+                    : undefined
+                }
+                aria-expanded={groupOpen}
+                aria-controls={clipId}
+                tabIndex={tabbable ? undefined : -1}
+                onClick={() =>
+                  setOpenPath((current) => [
+                    ...current.slice(0, depth),
+                    ...(current[depth] === item.id ? [] : [item.id]),
+                  ])
+                }
+                style={style}
+              >
+                <span>{item.label}</span>
+                <IconChevronRight
+                  size={16}
+                  stroke={1.75}
+                  className={`docs-sidebar-chevron rtl:-scale-x-100${groupOpen ? " is-open" : ""}`}
+                  aria-hidden="true"
+                />
+              </button>
+            ) : (
+              <Link
+                data-an-prefetch={tabbable ? "viewport" : undefined}
+                to={item.to!}
+                className={`${linkClass}${active ? " is-active" : ""}`}
+                tabIndex={tabbable ? undefined : -1}
+                style={style}
+              >
+                {item.label}
+              </Link>
+            )}
+            {item.children ? (
+              <div
+                id={clipId}
+                className="docs-sidebar-section-items-clip"
+                data-state={groupOpen ? "open" : "closed"}
+                aria-hidden={groupOpen ? undefined : true}
+                inert={groupOpen ? undefined : true}
+              >
+                {renderItems(item.children, depth + 1, tabbable && groupOpen)}
+              </div>
+            ) : null}
+          </li>
+        );
+      })}
+    </ul>
+  );
+
   return (
     <aside className="hidden w-[228px] shrink-0 lg:block">
       <nav
@@ -75,7 +158,7 @@ export default function DocsSidebar() {
         className="docs-sidebar-nav sticky top-[65px] max-h-[calc(100vh-65px)] overflow-y-auto pb-8 pt-8 pe-4"
       >
         {navSections.map((section, index) => {
-          const isAlwaysOpen = index === ALWAYS_OPEN_SECTION_INDEX;
+          const isAlwaysOpen = Boolean(section.open);
           const isOpen = isAlwaysOpen || openSectionId === section.id;
           const sectionId = `docs-sidebar-section-${index}`;
 
@@ -117,112 +200,7 @@ export default function DocsSidebar() {
                 aria-hidden={isOpen ? undefined : true}
                 inert={isOpen ? undefined : true}
               >
-                <ul className="docs-sidebar-section-items">
-                  {section.items.map((item) => {
-                    const isGroup = isDocsNavGroupItem(item);
-                    const active = item.to
-                      ? isDocsNavItemActive(item.to, location.pathname)
-                      : false;
-                    const groupOpen = isGroup ? openGroupId === item.id : true;
-                    const clipId = isGroup
-                      ? docsNavGroupClipId(item)
-                      : undefined;
-                    const childrenTabbable = isOpen && groupOpen;
-                    return (
-                      <li key={item.id}>
-                        {isGroup ? (
-                          <button
-                            type="button"
-                            className="sidebar-link sidebar-group-trigger"
-                            data-active-descendant={
-                              groupContainsActive(item, location.pathname)
-                                ? "true"
-                                : undefined
-                            }
-                            aria-expanded={groupOpen}
-                            aria-controls={clipId}
-                            tabIndex={isOpen ? undefined : -1}
-                            onClick={() =>
-                              setOpenGroupId((current) =>
-                                current === item.id ? null : item.id,
-                              )
-                            }
-                            style={
-                              item.draft
-                                ? { color: "var(--approaches-warn)" }
-                                : undefined
-                            }
-                          >
-                            <span>{item.label}</span>
-                            <IconChevronRight
-                              size={16}
-                              stroke={1.75}
-                              className={`docs-sidebar-chevron rtl:-scale-x-100${groupOpen ? " is-open" : ""}`}
-                              aria-hidden="true"
-                            />
-                          </button>
-                        ) : (
-                          <Link
-                            data-an-prefetch={isOpen ? "viewport" : undefined}
-                            to={item.to!}
-                            className={`sidebar-link${active ? " is-active" : ""}`}
-                            tabIndex={isOpen ? undefined : -1}
-                            style={
-                              item.draft
-                                ? { color: "var(--approaches-warn)" }
-                                : undefined
-                            }
-                          >
-                            {item.label}
-                          </Link>
-                        )}
-                        {item.children ? (
-                          <div
-                            id={clipId}
-                            className="docs-sidebar-section-items-clip"
-                            data-state={groupOpen ? "open" : "closed"}
-                            aria-hidden={groupOpen ? undefined : true}
-                            inert={groupOpen ? undefined : true}
-                          >
-                            <ul className="docs-sidebar-subitems">
-                              {item.children.map((child) => {
-                                const childActive = child.to
-                                  ? isDocsNavItemActive(
-                                      child.to,
-                                      location.pathname,
-                                    )
-                                  : false;
-                                return (
-                                  <li key={child.id}>
-                                    <Link
-                                      data-an-prefetch={
-                                        childrenTabbable
-                                          ? "viewport"
-                                          : undefined
-                                      }
-                                      to={child.to!}
-                                      className={`sidebar-link sidebar-sublink${childActive ? " is-active" : ""}`}
-                                      tabIndex={
-                                        childrenTabbable ? undefined : -1
-                                      }
-                                      style={
-                                        child.draft
-                                          ? { color: "var(--approaches-warn)" }
-                                          : undefined
-                                      }
-                                    >
-                                      {child.label}
-                                    </Link>
-                                  </li>
-                                );
-                              })}
-                            </ul>
-                          </div>
-                        ) : null}
-                      </li>
-                    );
-                  })}
-                </ul>
+                {renderItems(section.items, 0, isOpen)}
               </div>
             </section>
           );
