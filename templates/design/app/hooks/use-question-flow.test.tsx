@@ -281,12 +281,12 @@ describe("useQuestionFlow sendContinuation tab tracking", () => {
     [
       "answering a responsive prompt",
       "handleSubmit",
-      "Create a simple card for family get together invite",
+      "Create a simple birthday invitation card",
     ],
     [
       "skipping a responsive prompt",
       "handleSkip",
-      "Create a simple card for family get together invite",
+      "Create a simple birthday invitation card",
     ],
   ] as const)(
     "tells the generating continuation to read saved markup before screenshot repairs when %s",

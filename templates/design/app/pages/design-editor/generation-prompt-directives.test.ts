@@ -209,7 +209,7 @@ describe("designCanvasIntentDirectives", () => {
   it.each([
     [
       "a responsive prompt",
-      "Create a simple card for family get together invite",
+      "Create a simple birthday invitation card",
       "Responsive behavior is required",
     ],
     ["a fixed-artwork prompt", "Create a LinkedIn ad", "Fixed canvas:"],
