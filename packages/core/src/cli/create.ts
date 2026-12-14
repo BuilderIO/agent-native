@@ -1524,6 +1524,90 @@ function removeWorkspaceOnlyTemplateWiring(appDir: string): void {
     changed = true;
   }
   if (changed) fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + "\n");
+  removeMonorepoOnlyTestFiles(appDir);
+}
+
+const SOURCE_FILE = /\.[cm]?tsx?$/;
+const RELATIVE_SPECIFIER =
+  /(?:\bfrom\s*|\bimport\s*\(?\s*|\brequire\s*\(\s*|\bvi\.(?:mock|doMock|importActual)\s*\(\s*)["'](\.{1,2}\/[^"']+)["']/g;
+
+function isTestOnlyPath(relPath: string): boolean {
+  const parts = relPath.split(path.sep);
+  return (
+    /\.(?:spec|test|test-fixture)\.[cm]?tsx?$/.test(relPath) ||
+    parts.includes("e2e") ||
+    parts[0] === "scripts"
+  );
+}
+
+function listSourceFiles(dir: string, out: string[] = []): string[] {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === "node_modules" || entry.name === ".git") continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) listSourceFiles(full, out);
+    else if (entry.isFile() && SOURCE_FILE.test(entry.name)) out.push(full);
+  }
+  return out;
+}
+
+function sourceFileCandidates(resolved: string): string[] {
+  const stem = resolved.replace(/\.[cm]?jsx?$/, "");
+  return [
+    resolved,
+    ...[".ts", ".tsx", ".mts", ".cts"].map((ext) => stem + ext),
+    path.join(resolved, "index.ts"),
+    path.join(resolved, "index.tsx"),
+  ];
+}
+
+// First-party template tests and scripts may import sibling templates or
+// monorepo packages by relative path. Those files cannot resolve outside the
+// monorepo, so a scaffold drops them, plus anything that imports them; a
+// runtime file doing the same is a template bug and fails the scaffold.
+function removeMonorepoOnlyTestFiles(appDir: string): void {
+  const root = path.resolve(appDir);
+  const files = listSourceFiles(root);
+  const imports = new Map<string, string[]>();
+  const removed = new Set<string>();
+  for (const file of files) {
+    const specifiers = [
+      ...fs.readFileSync(file, "utf-8").matchAll(RELATIVE_SPECIFIER),
+    ].flatMap(([, specifier]) =>
+      specifier ? [path.resolve(path.dirname(file), specifier)] : [],
+    );
+    imports.set(file, specifiers);
+    if (
+      specifiers.some((target) => path.relative(root, target).startsWith(".."))
+    ) {
+      removed.add(file);
+    }
+  }
+  let grew = removed.size > 0;
+  while (grew) {
+    grew = false;
+    for (const [file, specifiers] of imports) {
+      if (removed.has(file)) continue;
+      if (
+        specifiers.some((target) =>
+          sourceFileCandidates(target).some((candidate) =>
+            removed.has(candidate),
+          ),
+        )
+      ) {
+        removed.add(file);
+        grew = true;
+      }
+    }
+  }
+  const runtime = [...removed]
+    .map((file) => path.relative(root, file))
+    .filter((relPath) => !isTestOnlyPath(relPath));
+  if (runtime.length > 0) {
+    throw new Error(
+      `Template source imports files outside the app, so it cannot run once scaffolded: ${runtime.join(", ")}`,
+    );
+  }
+  for (const file of removed) fs.rmSync(file);
 }
 
 /** Copies a bundled template's source tree, resolving template layers. */

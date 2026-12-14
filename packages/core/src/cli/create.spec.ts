@@ -36,6 +36,7 @@ import {
   _scaffoldOneAppIntoWorkspace,
   _CreateWizardCancelledError,
   _parseCommunityTemplateSelection,
+  _removeWorkspaceOnlyTemplateWiring,
   _resolveCommunityTemplateSource,
   _discoverCommunityWorkspaceApps,
   _ensureGuardedScaffold,
@@ -2553,5 +2554,51 @@ describe("local workspace template registry", () => {
     );
     await _scaffoldAppTemplate(path.join(tmpDir, "app"), templateName);
     expect(fs.existsSync(path.join(tmpDir, "app", "package.json"))).toBe(true);
+  });
+});
+
+describe("monorepo-only template files", () => {
+  function writeApp(files: Record<string, string>): string {
+    const appDir = path.join(tmpDir, "app");
+    fs.mkdirSync(appDir);
+    fs.writeFileSync(path.join(appDir, "package.json"), "{}\n");
+    for (const [rel, body] of Object.entries(files)) {
+      fs.mkdirSync(path.dirname(path.join(appDir, rel)), { recursive: true });
+      fs.writeFileSync(path.join(appDir, rel), body);
+    }
+    return appDir;
+  }
+
+  it("drops tests that import outside the app, and test helpers built on them", () => {
+    const appDir = writeApp({
+      "server/plugins/broker.ts": `export const broker = 1;\n`,
+      "server/plugins/broker.spec.ts": `import { broker } from "./broker.js";\nimport { ids } from "../../../mail/actions/ids.js";\n`,
+      "e2e/helpers.ts": `import { qa } from "../../../packages/core/src/qa";\n`,
+      "e2e/flow.spec.ts": `import { helper } from "./helpers";\n`,
+      "actions/own.spec.ts": `import { broker } from "../server/plugins/broker.js";\n`,
+    });
+
+    _removeWorkspaceOnlyTemplateWiring(appDir);
+
+    const left = (fs.readdirSync(appDir, { recursive: true }) as string[])
+      .filter((rel) => rel.endsWith(".ts"))
+      .sort();
+    expect(left).toEqual([
+      path.join("actions", "own.spec.ts"),
+      path.join("server", "plugins", "broker.ts"),
+    ]);
+  });
+
+  it("fails the scaffold when app runtime code imports outside the app", () => {
+    const appDir = writeApp({
+      "server/plugins/broker.ts": `export { ids } from "../../../mail/actions/ids.js";\n`,
+    });
+
+    expect(() => _removeWorkspaceOnlyTemplateWiring(appDir)).toThrow(
+      /plugins.broker\.ts/,
+    );
+    expect(fs.existsSync(path.join(appDir, "server/plugins/broker.ts"))).toBe(
+      true,
+    );
   });
 });
