@@ -1356,7 +1356,7 @@ export default {
       refreshedBuild:
         "已刷新 {{name}}：{{landed}} 项已生效，{{missed}} 项未生效",
       pending: "{{count}} 项待处理",
-      pendingHint: "此画框中尚未写入代码的编辑。请从 Build 菜单中构建。",
+      pendingHint: "在画布上编辑。这些编辑不在应用代码中。",
       codeChanged: "代码已更改",
       codeChangedHint:
         "智能体修改了此画框的代码。在 Interact 中打开，或刷新画布副本。",
@@ -1713,9 +1713,6 @@ export default {
       statusMissed: "未送达",
       statusSent: "等待刷新",
       statusFailed: "未应用",
-      switchTitle: "要带着未构建的更改离开吗？",
-      switchDescription: "尚未进入应用代码的更改：{{count}} 项。",
-      stay: "留下",
       discard: "放弃",
       checkAppTitle: "重试此更改？",
       checkAppDescription: "Builder 可能仍在应用此更改。请先检查应用。",

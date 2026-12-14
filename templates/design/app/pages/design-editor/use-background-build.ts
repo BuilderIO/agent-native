@@ -2,7 +2,6 @@ import {
   useActionMutation,
   useActionQuery,
 } from "@agent-native/core/client/hooks";
-import { registerBeforeAgentTurnGate } from "@agent-native/core/client/navigation";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   changeKey,
@@ -15,11 +14,6 @@ import { useReportAnStudioLimit } from "@/lib/an-studio-limit";
 
 const IDLE_MS = 3000;
 const RUN_POLL_MS = 2000;
-
-const abortedGate = (signal: AbortSignal) =>
-  new Promise<false>((resolve) =>
-    signal.addEventListener("abort", () => resolve(false), { once: true }),
-  );
 
 export function useBackgroundBuild({
   designId,
@@ -45,12 +39,9 @@ export function useBackgroundBuild({
   const paused = pointerDown || build.isPending || Boolean(run.data?.running);
   const pausedRef = useRef(paused);
   pausedRef.current = paused;
-  const changesRef = useRef(changes);
-  changesRef.current = changes;
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const scheduled = useRef(false);
   const dirty = useRef(false);
-  const idleWaiters = useRef<Array<() => void>>([]);
 
   const cancel = () => {
     scheduled.current = false;
@@ -72,15 +63,6 @@ export function useBackgroundBuild({
       });
     }, IDLE_MS);
   };
-  const settle = () =>
-    new Promise<void>((resolve) => {
-      if (!pausedRef.current) return resolve();
-      idleWaiters.current.push(resolve);
-    });
-
-  const latest = useRef({ buildNow, settle, cancel });
-  latest.current = { buildNow, settle, cancel };
-
   useEffect(() => {
     if (!enabled) return;
     const down = () => setPointerDown(true);
@@ -113,23 +95,7 @@ export function useBackgroundBuild({
       dirty.current = false;
       schedule();
     }
-    for (const resolve of idleWaiters.current.splice(0)) resolve();
   }, [paused, enabled]);
-
-  useEffect(() => {
-    if (!enabled) return;
-    return registerBeforeAgentTurnGate((signal) => {
-      if (changesRef.current.length === 0) return true;
-      if (signal.aborted) return false;
-      latest.current.cancel();
-      const built = latest.current.settle().then(async () => {
-        if (signal.aborted) return false;
-        await latest.current.buildNow();
-        return true;
-      });
-      return Promise.race([built, abortedGate(signal)]);
-    });
-  }, [enabled]);
 
   useEffect(() => cancel, []);
 }

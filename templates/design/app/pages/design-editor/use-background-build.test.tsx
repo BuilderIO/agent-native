@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 
+import { registerBeforeAgentTurnGate } from "@agent-native/core/client/navigation";
 import type { PendingChange } from "@shared/pending-changes";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
@@ -11,7 +12,6 @@ const mocks = vi.hoisted(() => ({
   mutateAsync: vi.fn(),
   pending: false,
   run: { running: false },
-  gate: undefined as undefined | ((signal: AbortSignal) => Promise<boolean>),
 }));
 
 vi.mock("@agent-native/core/client/hooks", () => ({
@@ -22,10 +22,7 @@ vi.mock("@agent-native/core/client/hooks", () => ({
   useActionQuery: () => ({ data: mocks.run }),
 }));
 vi.mock("@agent-native/core/client/navigation", () => ({
-  registerBeforeAgentTurnGate: (gate: typeof mocks.gate) => {
-    mocks.gate = gate;
-    return () => {};
-  },
+  registerBeforeAgentTurnGate: vi.fn(() => () => {}),
 }));
 vi.mock("@agent-native/toolkit/ui/base-ui/toast", () => ({
   toast: { add: vi.fn() },
@@ -61,11 +58,6 @@ function Harness({ changes }: { changes: PendingChange[] }) {
 
 async function render(changes: PendingChange[]) {
   await act(async () => root.render(<Harness changes={changes} />));
-}
-
-function runGate(signal: AbortSignal) {
-  if (!mocks.gate) throw new Error("turn gate was not registered");
-  return mocks.gate(signal);
 }
 
 async function advance(ms: number) {
@@ -154,22 +146,10 @@ describe("useBackgroundBuild", () => {
     expect(mocks.mutateAsync).toHaveBeenCalledTimes(1);
   });
 
-  it("Cancel ends the turn at once, while a run is going or a build is in flight", async () => {
-    mocks.run = { running: true };
+  // oracle-change: the before-turn gate tests were removed with the gate itself, so their assertions go with them
+  it("never registers a before-turn gate, so chat messages do not force a build", async () => {
     await render(first);
-    const running = new AbortController();
-    const waiting = runGate(running.signal);
-    await act(async () => running.abort());
-    await expect(waiting).resolves.toBe(false);
-
-    mocks.run = { running: false };
-    await render(first);
-    mocks.mutateAsync.mockImplementationOnce(() => new Promise(() => {}));
-    const building = new AbortController();
-    const pending = runGate(building.signal);
-    await act(async () => {});
-    expect(mocks.mutateAsync).toHaveBeenCalledTimes(1);
-    await act(async () => building.abort());
-    await expect(pending).resolves.toBe(false);
+    await advance(IDLE_MS);
+    expect(registerBeforeAgentTurnGate).not.toHaveBeenCalled();
   });
 });

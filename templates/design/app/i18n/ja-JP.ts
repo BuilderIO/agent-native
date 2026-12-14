@@ -1395,7 +1395,7 @@ export default {
         "{{name}} を更新しました: {{landed}} 件反映、{{missed}} 件未反映",
       pending: "保留中 {{count}} 件",
       pendingHint:
-        "まだコードに反映されていないこのフレームの編集です。Build メニューから反映してください。",
+        "キャンバスで編集済み。これらの編集はアプリのコードにはありません。",
       codeChanged: "コード変更あり",
       codeChangedHint:
         "エージェントがこのフレームのコードを変更しました。Interact で開くか、キャンバスのコピーを更新してください。",
@@ -1775,9 +1775,6 @@ export default {
       statusMissed: "反映されず",
       statusSent: "更新待ち",
       statusFailed: "適用されていません",
-      switchTitle: "ビルドしていない変更を残して移動しますか？",
-      switchDescription: "まだアプリのコードにない変更: {{count}} 件。",
-      stay: "とどまる",
       discard: "破棄",
       checkAppTitle: "この変更を再試行しますか?",
       checkAppDescription:
