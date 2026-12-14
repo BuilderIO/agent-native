@@ -391,6 +391,50 @@ describe("AuthPage interactions", () => {
     );
   });
 
+  it("keeps a configured legal suffix when joining the app terms and Builder's", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => ({
+        ok: true,
+        status: 200,
+        json: async () =>
+          String(input).includes("builder-signup-experiment")
+            ? {
+                status: "assigned",
+                id: "a".repeat(32),
+                variant: "automatic",
+                policy: "builder-signup-2026-11-06",
+              }
+            : { available: false },
+      })),
+    );
+    await act(async () => {
+      root.render(
+        <AuthPage
+          {...propsFromHtml(
+            getOnboardingHtml({
+              requestHost: "127.0.0.1",
+              requestPath: "/signup",
+              authMode: "magic-link",
+              builderSignupEnabled: true,
+            }),
+          )}
+          trackingApp="dispatch"
+          showGoogle
+          signupLegalNotice={{
+            termsUrl: "https://example.com/terms",
+            privacyUrl: "https://example.com/privacy",
+            suffix: " (custom).",
+          }}
+          identitySsoEnabled={false}
+        />,
+      );
+    });
+    expect(container.querySelector(".legal-note")?.textContent).toBe(
+      "By signing up, you accept our Terms and Privacy Policy and Builder.io’s Terms and Privacy Policy (custom).",
+    );
+  });
+
   it("never asks for a Builder assignment when the server has not enabled it", async () => {
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => ({
       ok: true,
