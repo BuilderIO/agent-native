@@ -19,7 +19,6 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { CASES } from "./cases.js";
 import { FILLER, MEETINGS, SEGMENT_MS } from "./corpus.js";
 
-
 const RUN = process.env.CLIPS_SEARCH_EVAL === "1";
 const MODEL = "text-embedding-3-small";
 const DIMENSIONS = 1024;

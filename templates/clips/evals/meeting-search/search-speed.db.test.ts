@@ -9,7 +9,6 @@ import { prepareSearchIndex } from "@agent-native/core/search";
 import { runWithRequestContext } from "@agent-native/core/server";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
-
 const RUN = process.env.CLIPS_SEARCH_SPEED === "1";
 const RECORDINGS = Number(process.env.CLIPS_SEARCH_SPEED_RECORDINGS ?? 2000);
 const SEGMENTS = 360;

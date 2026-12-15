@@ -494,8 +494,7 @@ export default defineAction({
       b: { updatedAt?: string | null },
     ) => (b.updatedAt ?? "").localeCompare(a.updatedAt ?? "");
     let results = indexed.ready
-      ?
-        Array.from(merged.values()).sort(
+      ? Array.from(merged.values()).sort(
           (a, b) =>
             wordGroup(a.matchType) - wordGroup(b.matchType) ||
             (wordGroup(a.matchType) === 2 ? byRecency(a, b) : 0),

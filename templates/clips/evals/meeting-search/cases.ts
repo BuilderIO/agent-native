@@ -1,4 +1,3 @@
-
 export interface EvalCase {
   question: string;
   expect: string;

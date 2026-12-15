@@ -18,7 +18,6 @@ import { runWithRequestContext } from "@agent-native/core/server";
 import { createMemorySearchVectorStore } from "@agent-native/core/testing";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-
 const TEST_DB_PATH = join(
   tmpdir(),
   `clips-search-index-${process.pid}-${Date.now()}.pglite`,
