@@ -4552,8 +4552,12 @@ function mapAgentNativeEvent(
       part = undefined;
       for (let index = content.length - 1; index >= 0; index--) {
         const candidate = content[index];
-        if (candidate.type === type && candidate.id === partId) {
-          part = candidate;
+        if (
+          candidate?.type === type &&
+          "id" in candidate &&
+          candidate.id === partId
+        ) {
+          part = candidate as NonNullable<typeof part>;
           break;
         }
       }
