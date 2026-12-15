@@ -2404,6 +2404,8 @@ export default function DataSources() {
         provider="google_sheets"
         label={t("dataSources.googleSheets")}
         connected={googleSheetsConnected}
+        scope="user"
+        showDescription={false}
       />
     ),
   };

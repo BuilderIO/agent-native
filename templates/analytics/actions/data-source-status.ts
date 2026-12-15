@@ -1,6 +1,7 @@
 import { defineAction } from "@agent-native/core/action";
 import {
   getWorkspaceConnectionProvider,
+  isOwnerBoundOAuthProvider,
   listWorkspaceConnectionProvidersForTemplate,
 } from "@agent-native/core/connections";
 import { buildDeepLink } from "@agent-native/core/server";
@@ -139,11 +140,11 @@ function workspaceConnectionsForProviderStatus(
   connections: SerializedWorkspaceConnection[],
   userEmail: string,
 ): SerializedWorkspaceConnection[] {
-  if (providerId !== "bigquery") return connections;
+  if (!isOwnerBoundOAuthProvider(providerId)) return connections;
   const ownerEmail = userEmail.trim().toLowerCase();
   return connections.filter(
     (connection) =>
-      connection.provider !== "bigquery" ||
+      connection.provider !== providerId ||
       connection.config?.credentialMode !== "oauth" ||
       connection.ownerEmail?.trim().toLowerCase() === ownerEmail,
   );

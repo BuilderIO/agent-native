@@ -691,7 +691,7 @@ export default {
     uploadFile: "上传文件",
     googleSheetsExport: "Google Sheets 导出",
     googleSheetsExportDescription:
-      "通过共享的 Google 连接将仪表板报告导出到 Google Sheets。",
+      "将仪表板报告导出到您自己 Google 云端硬盘中的 Google Sheets。",
     connected: "已连接",
     googleSheets: "Google Sheets",
     open: "打开",

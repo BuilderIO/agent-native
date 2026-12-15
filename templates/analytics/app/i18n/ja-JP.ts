@@ -742,7 +742,7 @@ export default {
     uploadFile: "ファイルをアップロードする",
     googleSheetsExport: "Google スプレッドシートへのエクスポート",
     googleSheetsExportDescription:
-      "共有 Google 接続を使用してダッシュボードレポートを Google スプレッドシートにエクスポートします。",
+      "ダッシュボードレポートを自分の Google ドライブの Google スプレッドシートにエクスポートします。",
     connected: "接続済み",
     googleSheets: "Google Sheets",
     open: "開ける",
