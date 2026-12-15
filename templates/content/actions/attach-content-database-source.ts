@@ -20,6 +20,7 @@ import type { BuilderCmsSourceEntry } from "./_builder-cms-source-adapter.js";
 import { getContentDatabaseSourceAdapter } from "./_content-database-source-adapters.js";
 import {
   databaseSourceExistsForTable,
+  assertCompatibleLocalJoin,
   enqueueBuilderBodyHydrationForItems,
   ensureDatabaseSourceProperty,
   getExistingSource,
@@ -290,6 +291,8 @@ async function readDetailsSourceCandidate(args: {
       sourceTable: args.sourceTable,
       limit: args.limit,
       offset: args.offset,
+      fullRefresh:
+        args.sourceType === "local-table" || args.sourceType === "builder-cms",
     });
     return {
       readState: read.state,
@@ -473,6 +476,7 @@ export default defineAction({
       if (!args.join) {
         throw new Error("Choose a match key before adding source details.");
       }
+      assertCompatibleLocalJoin(existingSource, args.join.primary);
       const {
         entries,
         modelFields,

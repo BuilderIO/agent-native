@@ -49,10 +49,10 @@ const builderCmsAdapter: ContentDatabaseSourceAdapter = {
 
 const localTableAdapter: ContentDatabaseSourceAdapter = {
   sourceType: "local-table",
-  async read({ sourceTable, limit, offset }) {
+  async read({ sourceTable, limit, offset, fullRefresh }) {
     const { entries, modelFields: fields } = await readLocalTableEntries(
       sourceTable,
-      { limit, offset },
+      { limit, offset, all: fullRefresh === true },
     );
     return {
       state: "live",

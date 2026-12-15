@@ -4594,6 +4594,12 @@ function DatabaseTable({
         </div>
       ) : null}
 
+      {visibleItems.some((item) => item.ambiguousSourceIds?.length) ? (
+        <p role="status" className="mb-2 text-xs text-muted-foreground">
+          {dbText("sourceAmbiguousMatch")}
+        </p>
+      ) : null}
+
       {/* Board and calendar cards share the table's row menu, so every view
           gets the handler. The read-only ChatGPT widget can't read or write
           Comments. */}
@@ -9902,6 +9908,11 @@ function CanonicalKeyConfirmView({
           </span>
         </div>
         <div className="grid min-w-0 gap-1">
+          {suggestion?.sampleMatches.some((sample) => sample.ambiguous) ? (
+            <p className="text-xs text-muted-foreground">
+              {dbText("sourceAmbiguousMatch")}
+            </p>
+          ) : null}
           {previewRows.map((row, index) => (
             <div
               key={index}

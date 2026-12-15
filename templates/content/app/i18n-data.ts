@@ -253,6 +253,8 @@ const databaseMessages = {
   sourceMatchedOn: "Pages are matched on {{field}}.",
   sourceMatchedOnIgnoringCase:
     "Pages are matched on {{field}}, ignoring capitals.",
+  sourceAmbiguousMatch:
+    "Some cells are blank because more than one source row matches. Check the match field for duplicates.",
   sourceMatchedOnCustom: "Pages are matched on {{field}} with a custom rule.",
   sourceUnlinkKeepsPages: "The pages stay here and become yours to edit.",
   sourceUnlinkKeepsDetailPages: "The pages stay here and stay yours to edit.",

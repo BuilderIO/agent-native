@@ -746,6 +746,7 @@ export interface ContentDatabaseItem {
   sourceRecord?: ContentDatabaseSourceRow;
   canonicalKey?: string | null;
   sourceOverlays?: ContentDatabaseSourceOverlay[];
+  ambiguousSourceIds?: string[];
   rowRevision?: string;
   /**
    * Generation of each property, by property ID. It goes up on every change,
@@ -1759,6 +1760,7 @@ export interface SuggestSourceJoinKeyRequest {
 export interface SourceJoinSampleMatch {
   primaryRaw: string;
   secondaryRaw: string;
+  ambiguous?: boolean;
   normalized: string;
   matched: boolean;
 }

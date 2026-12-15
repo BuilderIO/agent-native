@@ -1814,6 +1814,8 @@ const overrides = {
       "審閱後從這裡傳送的編輯會立即變更線上網站。",
     sourceMatchedOn: "頁面依 {{field}} 比對。",
     sourceMatchedOnIgnoringCase: "頁面依 {{field}} 比對，忽略大小寫。",
+    sourceAmbiguousMatch:
+      "由於多筆來源資料相符，部分儲存格為空白。請檢查比對欄位是否有重複值。",
     sourceMatchedOnCustom: "頁面依自訂規則以 {{field}} 比對。",
     sourceUnlinkKeepsPages: "這些頁面會保留在這裡，並變成你可以編輯的頁面。",
     sourceUnlinkKeepsDetailPages: "這些頁面會保留在這裡，你仍然可以編輯。",

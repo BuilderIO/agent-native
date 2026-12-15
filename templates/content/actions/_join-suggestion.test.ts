@@ -27,6 +27,25 @@ describe("suggestJoinKey", () => {
     expect(matched[0].normalized).toBe("/blog/foo");
   });
 
+  it("does not promise a match for repeated or equivalent paths", () => {
+    const suggestion = suggestJoinKey({
+      primaryValues: [{ url: "/a" }, { url: "/b" }],
+      secondaryValues: [
+        { path: "/a" },
+        { path: "https://example.org/a" },
+        { path: "/b" },
+        { path: "/b" },
+      ],
+      requireUnique: true,
+    });
+    expect(suggestion?.sampleMatches).toHaveLength(2);
+    expect(
+      suggestion?.sampleMatches.every(
+        (sample) => sample.ambiguous && !sample.matched && !sample.secondaryRaw,
+      ),
+    ).toBe(true);
+  });
+
   it("returns null when nothing overlaps", () => {
     const suggestion = suggestJoinKey({
       primaryValues: [{ "data.url": "/blog/foo" }],

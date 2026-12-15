@@ -215,6 +215,8 @@ const database = {
   sourceBuilderPublishConfirmBody: "审阅后从这里发送的编辑会立即更改线上网站。",
   sourceMatchedOn: "页面按 {{field}} 匹配。",
   sourceMatchedOnIgnoringCase: "页面按 {{field}} 匹配，忽略大小写。",
+  sourceAmbiguousMatch:
+    "由于多行源数据匹配，部分单元格为空。请检查匹配字段中是否有重复值。",
   sourceMatchedOnCustom: "页面按自定义规则以 {{field}} 匹配。",
   sourceUnlinkKeepsPages: "这些页面会保留在这里，并变为你可以编辑的页面。",
   sourceUnlinkKeepsDetailPages: "这些页面会保留在这里，你仍然可以编辑。",

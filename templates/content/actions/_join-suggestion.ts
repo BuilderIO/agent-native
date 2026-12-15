@@ -9,6 +9,7 @@ export interface JoinSide {
 export interface JoinSampleMatch {
   primaryRaw: string;
   secondaryRaw: string;
+  ambiguous?: boolean;
   normalized: string;
   matched: boolean;
 }
@@ -95,6 +96,7 @@ interface FieldProfile {
   formula: string;
   normalizedByRaw: Map<string, string>;
   normalizedSet: Set<string>;
+  ambiguous: Set<string>;
 }
 
 function rawStringValuesForField(field: string, rows: ValueRow[]) {
@@ -113,13 +115,15 @@ function profileFieldWithFormula(
 ): FieldProfile {
   const normalizedByRaw = new Map<string, string>();
   const normalizedSet = new Set<string>();
+  const ambiguous = new Set<string>();
   for (const raw of raws) {
     const normalized = evaluateNormalizationFormula(formula, { [field]: raw });
     if (normalized === null) continue;
     if (!normalizedByRaw.has(raw)) normalizedByRaw.set(raw, normalized);
+    if (normalizedSet.has(normalized)) ambiguous.add(normalized);
     normalizedSet.add(normalized);
   }
-  return { field, formula, normalizedByRaw, normalizedSet };
+  return { field, formula, normalizedByRaw, normalizedSet, ambiguous };
 }
 
 function jaccard(a: Set<string>, b: Set<string>): number {
@@ -155,6 +159,7 @@ function nameNudge(primaryField: string, secondaryField: string): number {
 export function suggestJoinKey(args: {
   primaryValues: ValueRow[];
   secondaryValues: ValueRow[];
+  requireUnique?: boolean;
 }): JoinSuggestion | null {
   const primaryRawByField = new Map(
     stringFieldKeys(args.primaryValues).map((field) => [
@@ -241,9 +246,11 @@ export function suggestJoinKey(args: {
 
   const sampleMatches: JoinSampleMatch[] = [];
   for (const [raw, normalized] of best.primary.normalizedByRaw) {
+    const ambiguous =
+      args.requireUnique && best.secondary.ambiguous.has(normalized);
     let secondaryRaw = "";
     for (const [sRaw, sNorm] of best.secondary.normalizedByRaw) {
-      if (sNorm === normalized) {
+      if (!ambiguous && sNorm === normalized) {
         secondaryRaw = sRaw;
         break;
       }
@@ -253,6 +260,7 @@ export function suggestJoinKey(args: {
       secondaryRaw,
       normalized,
       matched: secondaryRaw !== "",
+      ...(ambiguous ? { ambiguous: true } : {}),
     });
     if (sampleMatches.length >= 5) break;
   }

@@ -22,6 +22,7 @@ import {
 import type { BuilderCmsSourceEntry } from "./_builder-cms-source-adapter.js";
 import { getContentDatabaseSourceAdapter } from "./_content-database-source-adapters.js";
 import {
+  assertCompatibleLocalJoin,
   enqueueBuilderBodyHydrationForItems,
   ensureDatabaseSourceProperty,
   importBuilderCmsEntriesAsDatabaseItems,
@@ -311,7 +312,7 @@ export async function readBuilderCmsEntriesForRoleChange(
   return { read, modelFields };
 }
 
-async function readSourceEntries(args: {
+export async function readDetailsSourceEntries(args: {
   sourceType: ContentDatabaseSourceType;
   source: SourceRecord;
   limit: number;
@@ -328,6 +329,15 @@ async function readSourceEntries(args: {
       model: args.source.sourceTable,
       ...builderSourceReadBinding(args.source),
     });
+    if (read.progress?.hasMore || read.progress?.partial) {
+      fail(
+        "Builder returned only part of the details source. The collection has not changed.",
+        {
+          errorCode: "builder_details_incomplete",
+          statusCode: 422,
+        },
+      );
+    }
     return {
       entries: read.state === "live" ? read.entries : [],
       modelFields,
@@ -339,7 +349,7 @@ async function readSourceEntries(args: {
   if (args.sourceType === "local-table") {
     const { entries, modelFields } = await readLocalTableEntries(
       args.source.sourceTable,
-      { limit: args.limit, offset: args.offset },
+      { all: true },
     );
     return {
       entries,
@@ -423,7 +433,8 @@ export default defineAction({
         throw new Error("Add an item source before adding source details.");
       }
 
-      const { entries, modelFields } = await readSourceEntries({
+      assertCompatibleLocalJoin(primary, args.join.primary);
+      const { entries, modelFields } = await readDetailsSourceEntries({
         sourceType: normalizedType,
         source,
         limit: args.limit ?? 100,
