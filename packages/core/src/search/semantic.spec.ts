@@ -9,6 +9,7 @@ import {
 } from "./registry.js";
 import {
   semanticAudienceId,
+  semanticChunkLimitFor,
   semanticChunks,
   semanticSearcherAudienceIds,
   semanticVectorStoreMigration,
@@ -202,5 +203,39 @@ describe("a registration's chunk limit", () => {
     for (const limit of [0, -3, 2.5, MAX_SEMANTIC_CHUNK_LIMIT + 1]) {
       expect(() => register(limit)).toThrow(/semanticChunkLimit/);
     }
+  });
+});
+
+describe("how many chunks of a resource a model embeds", () => {
+  const raised = { semanticChunkLimit: 160 };
+  const budget = (capacity: number) => ({
+    documentBudget: {
+      scope: { providerId: "fake", tenantId: "space", connectionId: "key" },
+      policy: { capacity, windowMs: 60_000 },
+    },
+  });
+
+  it("keeps a registration's limit when it doesn't raise the default, whatever the model", () => {
+    expect(semanticChunkLimitFor({}, { inputsPerRequest: 1 })).toBe(12);
+    expect(semanticChunkLimitFor({ semanticChunkLimit: 5 }, budget(1))).toBe(
+      5,
+    );
+  });
+
+  it("keeps a raised limit the model's budget has room for in one window", () => {
+    // Builder's text model: 32 chunks a call, 20 calls a minute.
+    expect(semanticChunkLimitFor(raised, budget(20))).toBe(160);
+    expect(
+      semanticChunkLimitFor({ semanticChunkLimit: MAX_SEMANTIC_CHUNK_LIMIT }, {}),
+    ).toBe(MAX_SEMANTIC_CHUNK_LIMIT);
+  });
+
+  it("holds a raised limit to what one window of the budget sends", () => {
+    // Two calls a minute, as Builder's image model allows.
+    expect(semanticChunkLimitFor(raised, budget(2))).toBe(64);
+  });
+
+  it("embeds the default with a model that takes one input a call", () => {
+    expect(semanticChunkLimitFor(raised, { inputsPerRequest: 1 })).toBe(12);
   });
 });
