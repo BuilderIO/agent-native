@@ -1507,6 +1507,7 @@ const messages = {
     transcript: "النص",
     comment: "تعليق",
     titleOrDescription: "العنوان أو الوصف",
+    meaning: "مرتبط بالمعنى",
     matchAt: "مطابقة عند {{time}} في الفيديو",
   },
   organizationSwitcher: {

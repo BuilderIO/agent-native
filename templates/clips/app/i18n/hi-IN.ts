@@ -1479,6 +1479,7 @@ const messages = {
     transcript: "प्रतिलेख",
     comment: "टिप्पणी",
     titleOrDescription: "शीर्षक या विवरण",
+    meaning: "अर्थ से संबंधित",
     matchAt: "वीडियो में {{time}} पर मिलान",
   },
   organizationSwitcher: {

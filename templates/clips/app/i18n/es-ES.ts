@@ -1550,6 +1550,7 @@ const messages = {
     transcript: "Transcripción",
     comment: "Comentario",
     titleOrDescription: "Título o descripción",
+    meaning: "Relacionado por significado",
     matchAt: "Coincidencia en {{time}} del video",
   },
   organizationSwitcher: {

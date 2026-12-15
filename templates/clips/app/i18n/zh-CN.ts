@@ -1429,6 +1429,7 @@ const messages = {
     transcript: "转录",
     comment: "评论",
     titleOrDescription: "标题或描述",
+    meaning: "含义相关",
     matchAt: "视频中 {{time}} 处匹配",
   },
   organizationSwitcher: {

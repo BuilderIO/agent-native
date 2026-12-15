@@ -1517,6 +1517,7 @@ const messages = {
     transcript: "文字起こし",
     comment: "コメント",
     titleOrDescription: "タイトルまたは説明",
+    meaning: "意味が近い",
     matchAt: "動画内の {{time}} に一致",
   },
   organizationSwitcher: {
