@@ -3,7 +3,7 @@ import { seedFromText } from "@agent-native/core/collab";
 import { isUniqueViolation } from "@agent-native/core/db";
 import { nameTaken, nextFreeName } from "@agent-native/core/free-name/server";
 import { assertAccess } from "@agent-native/core/sharing";
-import { and, eq, isNull } from "drizzle-orm";
+import { and, desc, eq, isNull } from "drizzle-orm";
 import { nanoid } from "nanoid";
 import { z } from "zod";
 
@@ -528,6 +528,29 @@ export default defineAction({
           createdAt,
           updatedAt: now,
         });
+
+        if (duplicateSourceFileId) {
+          // A copy has no capture of its own; without one Build skips its edits.
+          const sourceCaptures = await tx
+            .select()
+            .from(schema.designFrameCaptures)
+            .where(
+              and(
+                eq(schema.designFrameCaptures.designId, designId),
+                eq(schema.designFrameCaptures.frameId, duplicateSourceFileId),
+              ),
+            )
+            .orderBy(desc(schema.designFrameCaptures.capturedAt))
+            .limit(1);
+          for (const sourceCapture of sourceCaptures) {
+            await tx.insert(schema.designFrameCaptures).values({
+              ...sourceCapture,
+              id: nanoid(),
+              frameId: id,
+              sourceScreenId: duplicateSourceFileId,
+            });
+          }
+        }
 
         if (restoreClaim) {
           const [boundClaim] = await tx

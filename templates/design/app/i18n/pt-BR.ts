@@ -1779,9 +1779,10 @@ export default {
         "{{landed}} aplicadas, {{missed}} perdidas, {{waiting}} aguardando atualização",
       files: "Arquivos alterados: {{files}}",
       filesUnknown: "Não se sabe quais arquivos mudaram",
-      statusLanded: "Aplicada",
-      statusMissed: "Não chegou",
-      statusSent: "Aguardando atualização",
+      statusLanded: "No código",
+      statusMissed: "Não encontrada",
+      statusSent: "Enviada",
+      statusNotSent: "Não enviada",
       statusFailed: "Não aplicada",
       switchTitle: "Sair com alterações não construídas?",
       switchDescription:
