@@ -1173,6 +1173,8 @@ const editorMediaMessages = {
   imageAdded: "Image added",
   imagesAdded: "Images added",
   imageBroken: "Image could not be loaded",
+  audioBroken: "Audio could not be loaded",
+  videoBroken: "Video could not be loaded",
   imageCopied: "Image copied.",
   imageDownloadStarted: "Image download started.",
   imageLinkHint: "Works with any image from the web",
@@ -2542,10 +2544,12 @@ const enUS = {
   publicDocument: {
     chat: "Chat",
     freeAndOpenSource: "Free and open source on GitHub",
+    openToRead: "Open this page in Content to read it.",
     pagePath: "Page path",
     privateDescription:
       "Ask the owner to share it with your account or workspace before opening this link.",
     privateTitle: "This document is private",
+    restInContent: "This is the start of the page. The rest is in Content.",
     signIn: "Sign in",
     signUp: "Sign up",
     signUpFree: "Sign up free",

@@ -1211,6 +1211,9 @@ const messages = {
     clear: "清除篩選條件",
   },
   libraryGrid: {
+    addToSpace: "加入空間",
+    addedToSpace: "已將 {{count}} 個項目加入空間",
+    addToSpaceFailed: "無法將 {{count}} 個項目加入空間",
     spaceRoot: "空間根目錄",
     libraryRoot: "資料庫根目錄",
     engagement: "互動",

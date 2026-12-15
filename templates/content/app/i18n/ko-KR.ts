@@ -1062,6 +1062,8 @@ const editor = {
     imageAdded: "이미지가 추가됨",
     imagesAdded: "이미지가 추가됨",
     imageBroken: "이미지를 불러올 수 없습니다",
+    audioBroken: "오디오를 불러올 수 없습니다",
+    videoBroken: "동영상을 불러올 수 없습니다",
     imageCopied: "이미지가 복사되었습니다.",
     imageDownloadStarted: "이미지 다운로드가 시작되었습니다.",
     imageLinkHint: "웹의 모든 이미지와 함께 작동합니다.",
@@ -1584,10 +1586,12 @@ const rawLiterals = {
   publicDocument: {
     chat: "채팅",
     freeAndOpenSource: "무료 오픈 소스(GitHub)",
+    openToRead: "이 페이지를 읽으려면 Content에서 여세요.",
     pagePath: "페이지 경로",
     privateDescription:
       "이 링크를 열기 전에 소유자에게 내 계정이나 워크스페이스와 공유해 달라고 요청하세요.",
     privateTitle: "이 문서는 비공개입니다",
+    restInContent: "페이지의 앞부분입니다. 나머지는 Content에 있습니다.",
     signIn: "로그인",
     signUp: "가입하기",
     signUpFree: "무료로 가입하기",
