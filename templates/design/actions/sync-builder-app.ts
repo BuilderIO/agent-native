@@ -99,6 +99,7 @@ export default defineAction({
     if (fusionApp.projectId === "local") {
       return {
         status: fusionApp.status,
+        ...(fusionApp.previewUrl ? { previewUrl: fusionApp.previewUrl } : {}),
         pendingEditCount: await countPendingEdits(design),
       };
     }
