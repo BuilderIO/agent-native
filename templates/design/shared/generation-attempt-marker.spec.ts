@@ -57,10 +57,10 @@ describe("classifyGenerationAttemptMarker", () => {
       "has_output",
     );
     expect(classifyGenerationAttemptMarker(first, readable(first))).toBe(
-      "no_output",
+      "unknown",
     );
     expect(classifyGenerationAttemptMarker(null, readable(null))).toBe(
-      "no_output",
+      "unknown",
     );
   });
 

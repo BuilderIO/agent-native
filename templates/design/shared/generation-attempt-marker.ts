@@ -38,16 +38,14 @@ export function readGenerationAttemptMarker(
 }
 
 /**
- * Compares the marker captured when a generation was submitted with the
- * design's marker now. Only a changed valid marker proves output.
+ * A changed valid marker proves output, but an unchanged marker does not rule
+ * out output saved through another Design writer.
  */
 export function classifyGenerationAttemptMarker(
   baselineAttemptId: string | null,
   current: GenerationAttemptMarker,
 ): DesignGenerationOutputStatus {
   if (current.status !== "readable") return "unknown";
-  if (current.attemptId === null) {
-    return baselineAttemptId === null ? "no_output" : "unknown";
-  }
-  return current.attemptId === baselineAttemptId ? "no_output" : "has_output";
+  if (current.attemptId === null) return "unknown";
+  return current.attemptId === baselineAttemptId ? "unknown" : "has_output";
 }

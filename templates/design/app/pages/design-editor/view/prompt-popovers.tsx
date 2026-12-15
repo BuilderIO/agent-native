@@ -2,6 +2,7 @@ import {
   actionErrorCode,
   actionErrorMessage,
 } from "@agent-native/core/client/hooks";
+import { getHostChat } from "@agent-native/core/client/host-chat";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { InvalidCanvasDimensionsError } from "@shared/canvas-dimensions";
 import { getOverviewScreenFileIds } from "@shared/design-files";
@@ -15,10 +16,8 @@ import PromptPopover, {
 } from "@/components/editor/PromptDialog";
 import { getDesignHostChannel } from "@/host/design-host-channel";
 import { figmaReferenceDirectives } from "@/lib/figma-attachment";
-import {
-  generationAttemptBaselineFromDesignData,
-  patchPendingGeneration,
-} from "@/lib/pending-generation";
+import { patchPendingGeneration } from "@/lib/pending-generation";
+import { readGenerationAttemptBaseline } from "@/lib/read-generation-attempt-baseline";
 
 import type { EditorActiveScreenAndGeometry } from "../domains/use-editor-active-screen-and-geometry";
 import type { EditorCore } from "../domains/use-editor-core";
@@ -174,7 +173,9 @@ export function renderPromptPopovers({
           };
           const startedAt = Date.now();
           const generationAttemptBaseline =
-            generationAttemptBaselineFromDesignData(design.data);
+            getHostChat() === "desktop"
+              ? await readGenerationAttemptBaseline(id)
+              : undefined;
           const {
             attachments: _composerAttachments,
             designOptions,

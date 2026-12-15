@@ -107,6 +107,29 @@ describe("get-design-generation-output", () => {
         resource: { data },
       });
 
+    it("returns the current marker for a fresh baseline read", async () => {
+      withData(JSON.stringify({ lastGenerationAttemptId: second }));
+
+      expect(
+        await getDesignGenerationOutput.run({
+          designId: "design-1",
+          readBaseline: true,
+        }),
+      ).toEqual({ status: "baseline", attemptId: second });
+      expect(mocks.getRunTurnRef).not.toHaveBeenCalled();
+    });
+
+    it("returns a null baseline when the design has no saved generation marker", async () => {
+      withData("{}");
+
+      expect(
+        await getDesignGenerationOutput.run({
+          designId: "design-1",
+          readBaseline: true,
+        }),
+      ).toEqual({ status: "baseline", attemptId: null });
+    });
+
     it("confirms output when the marker moved past the baseline", async () => {
       withData(JSON.stringify({ lastGenerationAttemptId: second }));
 
@@ -130,7 +153,7 @@ describe("get-design-generation-output", () => {
       ).toEqual({ status: "has_output" });
     });
 
-    it("returns no_output when the marker did not move", async () => {
+    it("returns unknown when the marker did not move", async () => {
       withData(JSON.stringify({ lastGenerationAttemptId: first }));
 
       expect(
@@ -138,7 +161,7 @@ describe("get-design-generation-output", () => {
           designId: "design-1",
           baselineAttemptId: first,
         }),
-      ).toEqual({ status: "no_output" });
+      ).toEqual({ status: "unknown" });
     });
 
     it("returns unknown for unreadable data, a bad baseline, or no baseline", async () => {

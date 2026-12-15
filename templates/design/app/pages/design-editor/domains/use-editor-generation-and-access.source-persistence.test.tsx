@@ -42,8 +42,6 @@ const mocks = vi.hoisted(() => ({
   design: { current: undefined as unknown },
   metadata: { current: undefined as unknown },
   access: { current: { data: undefined as unknown, updatedAt: 1 } },
-  hostChat: { current: null as "desktop" | "mcp-app" | null },
-  trackGeneration: vi.fn(),
   reads: [] as string[],
   failIds: new Set<string>(),
   toast: {
@@ -117,11 +115,6 @@ vi.mock("@agent-native/core/client/hooks", () => {
   };
 });
 
-vi.mock("@agent-native/core/client/host-chat", () => ({
-  getHostChat: () => mocks.hostChat.current,
-  useHostChat: () => mocks.hostChat.current,
-}));
-
 vi.mock("@agent-native/core/client/mcp-app-host", () => ({
   useIsMcpDirectoryWidgetWriteEmbed: () => false,
 }));
@@ -139,7 +132,7 @@ vi.mock("@/hooks/use-agent-generating", () => {
     generating: false,
     submit: () => {},
     reset: () => {},
-    track: mocks.trackGeneration,
+    track: () => {},
   };
   return { useAgentGenerating: () => generation };
 });
@@ -440,52 +433,6 @@ const VISUAL_EDIT_SIGNED_IN: Surface = {
   isSignedIn: true,
   isVisualEditSurface: true,
 };
-
-describe("resuming Desktop generations", () => {
-  beforeEach(() => {
-    (
-      globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }
-    ).IS_REACT_ACT_ENVIRONMENT = true;
-    mocks.hostChat.current = null;
-    mocks.trackGeneration.mockClear();
-    window.sessionStorage.clear();
-  });
-
-  afterEach(async () => {
-    while (unmounts.length) await required(unmounts.pop())();
-  });
-
-  it("switches resumed pending runs to host status when Desktop attaches", async () => {
-    const createdAt = Date.now();
-    window.sessionStorage.setItem(
-      `design.pending-generation.${DESIGN_ID}`,
-      JSON.stringify({
-        prompt: "Create a menu",
-        createdAt,
-        startedAt: createdAt,
-        runTabId: "desktop-tab",
-        generationAttemptBaseline: null,
-      }),
-    );
-    const { rerender } = await mountAccess(
-      VISUAL_EDIT_SIGNED_IN,
-      designData({}),
-    );
-
-    expect(mocks.trackGeneration).toHaveBeenLastCalledWith(
-      "desktop-tab",
-      expect.objectContaining({ resumingStoredRun: true, hostManaged: false }),
-    );
-
-    mocks.hostChat.current = "desktop";
-    await rerender(VISUAL_EDIT_SIGNED_IN, designData({}));
-
-    expect(mocks.trackGeneration).toHaveBeenLastCalledWith(
-      "desktop-tab",
-      expect.objectContaining({ resumingStoredRun: true, hostManaged: true }),
-    );
-  });
-});
 
 describe("automatic canonical source persistence", () => {
   beforeEach(() => {

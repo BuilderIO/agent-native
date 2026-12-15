@@ -11,7 +11,7 @@ import {
   useAvatarUrl,
 } from "@agent-native/core/client/hooks";
 import { getEmbedAuthToken } from "@agent-native/core/client/host";
-import { getHostChat, useHostChat } from "@agent-native/core/client/host-chat";
+import { getHostChat } from "@agent-native/core/client/host-chat";
 import { useIsMcpDirectoryWidgetWriteEmbed } from "@agent-native/core/client/mcp-app-host";
 import {
   useReviewComments,
@@ -59,7 +59,6 @@ import { isContentIndependentDesignQuery } from "@/lib/design-sync-invalidation"
 import {
   clearPendingGeneration,
   failPendingGenerationForMissingImagePayload,
-  generationAttemptBaselineFromDesignData,
   hasFreshPendingGeneration,
   isPendingGenerationStale,
   patchPendingGeneration,
@@ -69,6 +68,7 @@ import {
   resolvePreviousRunBaseline,
   type PendingGeneration,
 } from "@/lib/pending-generation";
+import { readGenerationAttemptBaseline } from "@/lib/read-generation-attempt-baseline";
 import { buildShellDesign } from "@/lib/shell-design";
 
 import type { RetryablePrompt } from "../command-types";
@@ -207,7 +207,6 @@ export function useEditorGenerationAndAccess({
     overviewSelectedScreenIdsRef,
     selectedLayerIdsStateRef,
   } = editorHistory;
-  const hostChat = useHostChat();
 
   const browserTabId = getBrowserTabId();
   const [runtimeLayerSnapshotRequest, setRuntimeLayerSnapshotRequest] =
@@ -1185,7 +1184,6 @@ export function useEditorGenerationAndAccess({
       );
       trackAgentGeneration(pending.runTabId, {
         resumingStoredRun: true,
-        hostManaged: hostChat === "desktop",
         ...(ignorePreviousRun
           ? {
               ignorePreviousRun: true,
@@ -1200,7 +1198,6 @@ export function useEditorGenerationAndAccess({
     }
   }, [
     designDataReady,
-    hostChat,
     id,
     markGenerationStale,
     sessionResolved,
@@ -1846,8 +1843,12 @@ export function useEditorGenerationAndAccess({
       promptState: NonNullable<typeof retryablePrompt>,
       attempt: number,
       mode: "manual" | "auto",
-    ) =>
-      runStartRetryGeneration(
+    ) => {
+      const generationAttemptBaseline =
+        id && getHostChat() === "desktop"
+          ? await readGenerationAttemptBaseline(id)
+          : undefined;
+      return runStartRetryGeneration(
         {
           agentSubmit,
           canEditDesign,
@@ -1872,14 +1873,13 @@ export function useEditorGenerationAndAccess({
           outputBaselineFiles:
             generationOutputBaselineRef.current?.() ??
             promptState.outputBaselineFiles,
-          generationAttemptBaseline: generationAttemptBaselineFromDesignData(
-            design?.data,
-          ),
+          generationAttemptBaseline,
         },
         promptState,
         attempt,
         mode,
-      ),
+      );
+    },
     [
       agentSubmit,
       canEditDesign,

@@ -23,7 +23,7 @@ import "../server/db/index.js";
 
 export default defineAction({
   description:
-    "Read whether one completed generation turn saved output for a Design project.",
+    "Read whether one completed generation saved output, or capture the current Design generation marker for verification.",
   schema: z.object({
     designId: z.string().min(1).describe("Design project ID."),
     runId: z
@@ -43,15 +43,34 @@ export default defineAction({
       .describe(
         "Only when runId and turnId are absent: the design's generation attempt marker when the run was submitted, or an empty string when it had none.",
       ),
+    readBaseline: z
+      .boolean()
+      .optional()
+      .describe(
+        "When true, return the current marker instead of checking output.",
+      ),
   }),
   http: { method: "GET" },
   readOnly: true,
   agentTool: false,
   uiOnly: true,
-  run: async ({ designId, runId, turnId, baselineAttemptId }) => {
+  run: async ({ designId, runId, turnId, baselineAttemptId, readBaseline }) => {
     try {
       const access = await resolveAccess("design", designId);
       if (!access) return { status: "unknown" as const };
+
+      if (
+        readBaseline === true &&
+        runId === undefined &&
+        turnId === undefined
+      ) {
+        const marker = readGenerationAttemptMarker(
+          (access.resource as { data?: unknown } | null)?.data,
+        );
+        return marker.status === "readable"
+          ? { status: "baseline" as const, attemptId: marker.attemptId }
+          : { status: "unknown" as const };
+      }
 
       if (runId === undefined && turnId === undefined) {
         if (baselineAttemptId === undefined) {
