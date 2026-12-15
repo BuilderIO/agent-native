@@ -417,7 +417,10 @@ export function classifyProviderError(
 
   const explicitCode = (err as { errorCode?: unknown } | null)?.errorCode;
   if (explicitCode === AN_STUDIO_LIMIT_ERROR_CODE) {
-    return { errorCode: explicitCode, statusCode };
+    return {
+      errorCode: explicitCode,
+      ...(statusCode !== undefined ? { statusCode } : {}),
+    };
   }
 
   return {

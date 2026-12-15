@@ -88,6 +88,7 @@ async function planDailyAllowance(): Promise<number> {
     const quota = (await getBuilderCreditUsage())?.quota;
     return quota?.period === "daily" ? quota.limit : 0;
   } catch {
+    // coercion-ok: a failed plan lookup falls back to the env cap by design
     // A failed lookup must not lock anyone out; the env cap still applies.
     return 0;
   }
