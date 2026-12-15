@@ -166,9 +166,7 @@ describe.skipIf(!RUN)("recording search speed", () => {
       }
       expect(state).toMatchObject({ ready: true });
     }
-    console.log(
-      `Indexed in ${Math.round((Date.now() - indexing) / 1000)} s.`,
-    );
+    console.log(`Indexed in ${Math.round((Date.now() - indexing) / 1000)} s.`);
   }, 3_600_000);
 
   afterAll(() => {
@@ -176,7 +174,12 @@ describe.skipIf(!RUN)("recording search speed", () => {
   });
 
   it("is faster through the index than by scanning", async () => {
-    const queries = ["zeppelin", "marmalade", "budget review", "weekly call 1234"];
+    const queries = [
+      "zeppelin",
+      "marmalade",
+      "budget review",
+      "weekly call 1234",
+    ];
     const time = async (query: string, forced: boolean) => {
       scan.forced = forced;
       const samples: number[] = [];

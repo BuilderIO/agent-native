@@ -55,7 +55,8 @@ export const MEETINGS: EvalMeeting[] = [
   {
     key: "it-onboarding",
     title: "IT sync",
-    summary: "Equipment for people starting next month, and the help desk queue.",
+    summary:
+      "Equipment for people starting next month, and the help desk queue.",
     segments: [
       "Let's start with the starters joining on the third of next month.",
       "Hardware for anyone starting with us now goes out by courier five working days before their first day, so it's waiting at home when they log in.",
@@ -103,7 +104,8 @@ export const MEETINGS: EvalMeeting[] = [
   {
     key: "phishing-incident",
     title: "Security review",
-    summary: "What happened with last week's suspicious email and what changes now.",
+    summary:
+      "What happened with last week's suspicious email and what changes now.",
     segments: [
       "On Tuesday about forty people got an email that pretended to be from our single sign-on page.",
       "It linked to a lookalike site that asked for passwords, and three people typed theirs in before we pulled it.",
@@ -268,7 +270,8 @@ export const MEETINGS: EvalMeeting[] = [
   {
     key: "home-office-stipend",
     title: "Company all-hands",
-    summary: "Updates from every team and a new benefit for people who work from home.",
+    summary:
+      "Updates from every team and a new benefit for people who work from home.",
     delay: 135,
     segments: [
       "And finally, a new benefit for everyone who works from home part or all of the week.",

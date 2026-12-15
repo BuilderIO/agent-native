@@ -5,6 +5,7 @@ import { join } from "node:path";
 
 import { getDbExec } from "@agent-native/core/db";
 import type { EmbeddingFamily } from "@agent-native/core/embeddings";
+import { ensureReviewTables } from "@agent-native/core/review";
 import {
   configureSemanticSearch,
   drainSemanticIndex,
@@ -13,7 +14,6 @@ import {
   requeueSemanticSearchForOrg,
   writeSemanticSearchSetting,
 } from "@agent-native/core/search";
-import { ensureReviewTables } from "@agent-native/core/review";
 import { runWithRequestContext } from "@agent-native/core/server";
 import { createMemorySearchVectorStore } from "@agent-native/core/testing";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -505,9 +505,7 @@ describe("meeting search through the core index", () => {
         (meeting: { id: string }) => meeting.id,
       );
     expect(await found("planning")).toContain("meeting-zeppelin");
-    expect(await found("planning -zeppelin")).not.toContain(
-      "meeting-zeppelin",
-    );
+    expect(await found("planning -zeppelin")).not.toContain("meeting-zeppelin");
   });
 
   it("finds a meeting by meaning, only where the reader may open it", async () => {
