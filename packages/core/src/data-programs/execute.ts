@@ -1374,6 +1374,10 @@ async function runSharedBackgroundProgram(
   const deadline = Date.now() + timeoutMs;
   const backgroundTimeout = Math.max(timeoutMs, BACKGROUND_TIMEOUT_MS);
   const savedAt = Date.parse(program.updatedAt);
+  const ownActive = await getActiveRun(program.id, viewerParamsHash);
+  if (ownActive && Date.now() - ownActive.startedAt < backgroundTimeout) {
+    return null;
+  }
   const settled = await settleSharedBackgroundRun(program, sharing);
   const unknown = settled.state === "unknown";
   const inFlight =
@@ -1405,8 +1409,7 @@ async function runSharedBackgroundProgram(
     const failedCode = inFlight
       ? null
       : await recentSharedFailure(program, sharing);
-    if (failedCode) {
-      if (!sharedRows || !(await readsSharedRows())) return null;
+    if (failedCode && sharedRows && (await readsSharedRows())) {
       return failure(
         failedCode,
         "This data program's last run for the org failed, so these rows are from the run before it.",
@@ -1424,6 +1427,7 @@ async function runSharedBackgroundProgram(
     args,
     sharing,
     lastShared && lastShared.startedAt >= savedAt ? uses : null,
+    inFlight,
     timeoutMs,
     deadline,
   );
@@ -1432,7 +1436,6 @@ async function runSharedBackgroundProgram(
   if (!args.forceRefresh) {
     const own = await resolveCacheHit(program, viewerParamsHash);
     if (own) {
-      if (await getActiveRun(program.id, viewerParamsHash)) return null;
       return inFlight ? { ...own, stale: true, refreshPending: true } : own;
     }
   }
@@ -1533,14 +1536,19 @@ async function planSharedBackgroundRun(
   args: RunDataProgramArgs,
   sharing: OrgSharing,
   usesSinceSave: CredentialUse[] | null,
+  inFlight: boolean,
   timeoutMs: number,
   deadline: number,
 ): Promise<"shared" | "per_viewer"> {
-  const refusal = await getLatestSharedRunRefusal(
-    program.id,
-    Date.parse(program.updatedAt),
-  );
-  if (refusal) {
+  const refusal = inFlight
+    ? null
+    : await getLatestSharedRunRefusal(
+        program.id,
+        Date.parse(program.updatedAt),
+      );
+  const retriedByRefresh =
+    args.forceRefresh && refusal?.errorCode === SHARED_RUN_FAILED;
+  if (refusal && !retriedByRefresh) {
     const retryAfterMs =
       refusal.errorCode === SHARED_RUN_NOT_SHAREABLE
         ? NOT_SHAREABLE_RETRY_MS
