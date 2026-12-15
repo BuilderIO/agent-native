@@ -123,7 +123,7 @@ describe("DownloadPage", () => {
     vi.clearAllMocks();
   });
 
-  it("resolves both stable Mac links at click time even with an older cached release", async () => {
+  it("keeps both stable Mac links on the cached release tagged URLs when the refresh fails", async () => {
     const releases =
       "https://github.com/BuilderIO/agent-native-desktop-releases/releases";
     const base = releases + "/download/" + productionManifest.tag + "/";
@@ -144,7 +144,7 @@ describe("DownloadPage", () => {
     await waitFor(() =>
       expect(
         container.querySelectorAll(
-          'a[href="' + releases + '/latest/download/Agent-Native-arm64.dmg"]',
+          'a[href="' + releases + '/download/v1.2.3/Agent-Native-1.2.3-arm64.dmg"]',
         ),
       ).toHaveLength(2),
     );
@@ -447,10 +447,10 @@ describe("DownloadPage", () => {
     });
     const intel = screen.getByRole("link", { name: "Download for Intel" });
     expect(apple.getAttribute("href")).toBe(
-      releases + "/latest/download/Agent-Native-arm64.dmg",
+      releases + "/download/v1.2.3/Agent-Native-1.2.3-arm64.dmg",
     );
     expect(intel.getAttribute("href")).toBe(
-      releases + "/latest/download/Agent-Native-x64.dmg",
+      releases + "/download/v1.2.3/Agent-Native-1.2.3-x64.dmg",
     );
     expect(
       screen.getByText("Available for Mac with Apple silicon or Intel."),
@@ -461,8 +461,8 @@ describe("DownloadPage", () => {
         .getAllByRole("link", { name: /Intel/ })
         .map((link) => link.getAttribute("href")),
     ).toEqual([
-      releases + "/latest/download/Agent-Native-x64.dmg",
-      releases + "/latest/download/Agent-Native-x64.dmg",
+      releases + "/download/v1.2.3/Agent-Native-1.2.3-x64.dmg",
+      releases + "/download/v1.2.3/Agent-Native-1.2.3-x64.dmg",
     ]);
 
     fireEvent.click(intel);
@@ -470,7 +470,7 @@ describe("DownloadPage", () => {
       screen
         .getByRole("link", { name: "Download started" })
         .getAttribute("href"),
-    ).toBe(releases + "/latest/download/Agent-Native-x64.dmg");
+    ).toBe(releases + "/download/v1.2.3/Agent-Native-1.2.3-x64.dmg");
   });
 
   it("links Intel to the nightly installer without the stable latest alias", async () => {
@@ -525,5 +525,41 @@ describe("DownloadPage", () => {
     });
     expect(container.querySelectorAll('a[href$=".dmg"]')).toHaveLength(0);
     expect(screen.queryByRole("link", { name: /Download for/ })).toBeNull();
+  });
+
+  it("keeps the Intel link on the cached dual release tagged URL when the refresh fails", async () => {
+    window.localStorage.setItem(
+      "agent-native-desktop-download-manifest-v2-production",
+      JSON.stringify(bothMacManifest),
+    );
+    fetchMock.mockRejectedValueOnce(new Error("offline"));
+    const { container } = render(<DownloadPage />);
+    await waitFor(() =>
+      expect(
+        screen
+          .getByRole("link", { name: "Download for Intel" })
+          .getAttribute("href"),
+      ).toBe(releases + "/download/v1.2.3/Agent-Native-1.2.3-x64.dmg"),
+    );
+    expect(
+      container.querySelectorAll('a[href*="/latest/download/"]'),
+    ).toHaveLength(0);
+  });
+
+  it("drops the Intel choice when a cached dual manifest refreshes to an ARM-only release", async () => {
+    window.localStorage.setItem(
+      "agent-native-desktop-download-manifest-v2-production",
+      JSON.stringify(bothMacManifest),
+    );
+    fetchMock.mockResolvedValueOnce({
+      ok: true,
+      json: async () => productionManifest,
+    });
+    render(<DownloadPage />);
+    await waitFor(() =>
+      expect(screen.getAllByText("Coming soon")).toHaveLength(1),
+    );
+    expect(screen.queryByRole("link", { name: /Intel/ })).toBeNull();
+    expect(screen.getByText("Intel")).toBeTruthy();
   });
 });
