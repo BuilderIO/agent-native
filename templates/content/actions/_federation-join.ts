@@ -39,7 +39,7 @@ export function isLocalCollectionSource(
 
 export function localRowValues(item: ContentDatabaseItem) {
   const values: Record<string, DocumentPropertyValue> = {
-    title: item.document.title ?? "",
+    title: item.document.title,
   };
   for (const property of item.properties) {
     const id = property.definition.id;
@@ -66,7 +66,7 @@ export function federateSources(args: {
   const { items, sources } = args;
   const primary =
     sources.find((source) => source.metadata.federation?.role === "primary") ??
-    sources[0] ??
+    sources.at(0) ??
     null;
   const primaryFederation = primary?.metadata.federation;
   const local = primary && isLocalCollectionSource(primary);

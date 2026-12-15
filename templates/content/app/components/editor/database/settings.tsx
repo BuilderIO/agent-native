@@ -1427,7 +1427,7 @@ function CanonicalKeyConfirmView({
           </span>
         </div>
         <div className="grid min-w-0 gap-1">
-          {suggestion?.sampleMatches.some((sample) => sample.ambiguous) ? (
+          {suggestion.sampleMatches.some((sample) => sample.ambiguous) ? (
             <p className="text-xs text-muted-foreground">
               {dbText("sourceAmbiguousMatch")}
             </p>

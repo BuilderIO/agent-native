@@ -55,9 +55,9 @@ export async function readLocalTableEntries(
       entries.push({
         id,
         model: targetDatabaseId,
-        title: item.document.title ?? `Row ${entries.length + 1}`,
+        title: item.document.title,
         urlPath: "",
-        updatedAt: item.document.updatedAt ?? "",
+        updatedAt: item.document.updatedAt,
         sourceValues: localRowValues(item),
       });
     }

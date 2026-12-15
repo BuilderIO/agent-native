@@ -8,6 +8,7 @@ import { and, eq, inArray } from "drizzle-orm";
 import {
   afterAll,
   afterEach,
+  assert,
   beforeAll,
   describe,
   expect,
@@ -398,13 +399,14 @@ it("matches current local URLs after attaching details, reloading and editing a 
         sampleLimit: 10,
       });
     const { suggestion } = await match();
-    expect(suggestion?.primary.keyField).toBe("url");
+    assert.isOk(suggestion);
+    expect(suggestion.primary.keyField).toBe("url");
     await attach.run({
       databaseId,
       sourceType: "local-table",
       sourceTable: "counts",
       relationshipMode: "details",
-      join: suggestion!,
+      join: suggestion,
       limit: 1,
       offset: 0,
     });
@@ -414,13 +416,14 @@ it("matches current local URLs after attaching details, reloading and editing a 
     const details = connected.sources?.find(
       (source) => source.sourceTable === "counts",
     );
-    const field = details?.fields.find(
+    assert.isOk(details);
+    const field = details.fields.find(
       (entry) => entry.sourceFieldKey === "signups",
     );
-    expect(field).toBeDefined();
+    assert.isOk(field);
     const { property } = await addSourceFieldPropertyAction.run({
       databaseId,
-      sourceFieldId: field!.id,
+      sourceFieldId: field.id,
     });
     const values = async () =>
       (await read()).items.map((item) => [
@@ -458,7 +461,7 @@ it("matches current local URLs after attaching details, reloading and editing a 
       .update(schema.documentPropertyValues)
       .set({ valueJson: "44" })
       .where(eq(schema.documentPropertyValues.id, "countsFirstsignups"));
-    await refresh.run({ databaseId, sourceId: details!.id });
+    await refresh.run({ databaseId, sourceId: details.id });
     expect(await values()).toEqual([
       ["Alpha", "Draft", 44],
       ...expected.slice(1),

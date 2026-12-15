@@ -5455,7 +5455,7 @@ async function builderReviewSource(
     database.id,
     sourceId ?? undefined,
   );
-  return source ?? undefined;
+  return source;
 }
 
 export function isReviewableBuilderChangeSet(changeSet: {

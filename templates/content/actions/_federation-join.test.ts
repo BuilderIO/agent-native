@@ -152,11 +152,11 @@ describe("federateSources", () => {
       ],
       sources: [secondary, primary],
     });
-    expect(old?.ambiguousSourceIds).toEqual(["counts"]);
-    expect(old?.sourceOverlays).toBeUndefined();
-    expect(added?.sourceOverlays?.[0]?.sourceRowId).toBe("srow-c");
-    expect(empty?.sourceOverlays).toBeUndefined();
-    expect(empty?.canonicalKey).toBeNull();
+    expect(old.ambiguousSourceIds).toEqual(["counts"]);
+    expect(old.sourceOverlays).toBeUndefined();
+    expect(added.sourceOverlays?.[0]?.sourceRowId).toBe("srow-c");
+    expect(empty.sourceOverlays).toBeUndefined();
+    expect(empty.canonicalKey).toBeNull();
   });
 
   it("overlays matching secondary rows and drops orphan keys", () => {

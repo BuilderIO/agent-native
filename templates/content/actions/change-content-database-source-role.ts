@@ -329,7 +329,7 @@ export async function readDetailsSourceEntries(args: {
       model: args.source.sourceTable,
       ...builderSourceReadBinding(args.source),
     });
-    if (read.progress?.hasMore || read.progress?.partial) {
+    if (read.progress.hasMore || read.progress.partial) {
       fail(
         "Builder returned only part of the details source. The collection has not changed.",
         {
