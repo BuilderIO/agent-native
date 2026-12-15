@@ -510,8 +510,6 @@ export default function DownloadPage() {
                     const card = document.getElementById(
                       waitlistOS.toLowerCase(),
                     );
-                    // oxlint-disable-next-line typescript/no-unnecessary-condition -- scrollIntoView is missing in jsdom and older browsers
-                    card?.scrollIntoView?.({ block: "center" });
                     card?.querySelector("input")?.focus();
                   }}
                 >

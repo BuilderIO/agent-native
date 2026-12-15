@@ -20,7 +20,7 @@ Public pages hydrate their navigation and controls, but load the assistant sideb
 
 ## Desktop downloads
 
-The [download page](https://www.agent-native.com/download/) offers the Apple silicon Mac installer. Visitors can [join the Windows or Linux waitlist](https://www.agent-native.com/download/#platforms) with an email address. The shared Forms inbox distinguishes those requests by the `desktop_windows_waitlist` and `desktop_linux_waitlist` source values.
+The [download page](https://www.agent-native.com/download/?utm_source=github&utm_medium=referral&utm_content=readme) offers the Apple silicon Mac installer. Visitors can [join the Windows or Linux waitlist](https://www.agent-native.com/download/?utm_source=github&utm_medium=referral&utm_content=readme#platforms) with an email address. The shared Forms inbox distinguishes those requests by the `desktop_windows_waitlist` and `desktop_linux_waitlist` source values.
 
 ## Development
 
