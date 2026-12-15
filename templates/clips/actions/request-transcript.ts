@@ -1430,22 +1430,17 @@ const requestTranscriptAction = defineAction({
             }),
         );
 
+        const levels = audioMedia.channelLevels;
+        const owner = levels
+          ? await ownerSpeakerName(args.recordingId, ownerEmail)
+          : null;
         const normalizedTranscript = joinChunkTranscripts(
           audioMedia.chunks,
           chunkResults,
+          levels && owner
+            ? (segments) => attributeOwnerSpeech(segments, levels, owner)
+            : undefined,
         );
-        if (audioMedia.channelLevels && normalizedTranscript.segments.length) {
-          normalizedTranscript.segments = attributeOwnerSpeech(
-            normalizedTranscript.segments,
-            audioMedia.channelLevels,
-            await ownerSpeakerName(args.recordingId, ownerEmail),
-          );
-          normalizedTranscript.fullText = normalizedTranscript.segments
-            .map(({ speaker, text }) =>
-              speaker ? `${speaker}: ${text}` : text,
-            )
-            .join("\n\n");
-        }
         const fullText = normalizedTranscript.fullText;
 
         if (!regeneratingReadyTranscript && !(meetingAudio && fullText)) {

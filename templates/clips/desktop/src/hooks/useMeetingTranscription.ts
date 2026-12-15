@@ -859,6 +859,7 @@ export function useMeetingTranscription({
         const enginePromise = startTranscriptionEngine({
           mic: { deviceId: selectedMicId, label: selectedMicLabel },
           runId: session.audioRunId,
+          meetingAudioKey: session.audioKey,
           canContinue: sessionIsActive,
           localModel: localModelRef.current,
         });
@@ -942,6 +943,8 @@ export function useMeetingTranscription({
               true,
               runId,
               localModelRef.current,
+              false,
+              session.audioKey,
             );
           } catch (err) {
             if (session.resumingRunId === runId) {

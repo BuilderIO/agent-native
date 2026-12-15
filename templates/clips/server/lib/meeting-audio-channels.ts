@@ -73,7 +73,9 @@ export function classifySpan(
   for (let i = first; i < last; i += 1) {
     const left = levels.left[i];
     const right = levels.right[i];
-    if (typeof left !== "number" || typeof right !== "number") continue;
+    if (typeof left !== "number" || typeof right !== "number") {
+      throw new Error("Missing stereo channel level");
+    }
     if (Math.max(left, right) < ACTIVE_DB) continue;
     active += 1;
     if (left - right >= OWNER_MARGIN_DB) owner += 1;
@@ -203,7 +205,7 @@ export async function ownerSpeakerName(
         ),
       )
       .limit(1);
-    return speakerDisplayName(participants.at(0)?.name, email);
+    return speakerDisplayName(participants.values().next().value?.name, email);
   } catch (err) {
     console.warn(
       `[meeting-audio] could not look up the owner's name for ${recordingId}:`,

@@ -549,6 +549,7 @@ pub async fn meetings_watcher_set_server_url(
     );
     if let Ok(mut g) = state.inner.lock() {
         if g.server_url.as_deref() != Some(trimmed.as_str()) {
+            crate::meeting_audio::revoke_uploads();
             g.server_url = Some(trimmed);
             g.invalidate_cache();
         }
@@ -580,6 +581,7 @@ pub async fn meetings_watcher_set_session(
             (!trimmed_token.is_empty()).then_some(trimmed_token),
         );
         if (g.session_cookie.clone(), g.auth_token.clone()) != credentials {
+            crate::meeting_audio::revoke_uploads();
             (g.session_cookie, g.auth_token) = credentials;
             g.invalidate_cache();
         }

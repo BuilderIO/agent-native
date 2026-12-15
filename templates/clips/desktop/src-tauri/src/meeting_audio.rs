@@ -5,7 +5,7 @@ use std::fs::{self, File, OpenOptions};
 use std::io::{BufWriter, Write};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, OnceLock, PoisonError};
-use std::time::{Duration, Instant, SystemTime};
+use std::time::{Duration, Instant};
 
 use serde::Serialize;
 use tauri::{AppHandle, Manager};
@@ -19,9 +19,6 @@ const GAP_PAD_SAMPLES: u64 = TRACK_RATE as u64 / 2;
 const MAX_TRACK_SAMPLES: u64 = 6 * 60 * 60 * TRACK_RATE as u64;
 /// Shorter than this is a start that never really ran: nothing to upload.
 const MIN_UPLOAD_SAMPLES: u64 = 2 * TRACK_RATE as u64;
-/// Folders of a meeting that never finished (the app was killed) older than
-/// this are removed when the next meeting starts.
-const STALE_AFTER: Duration = Duration::from_secs(6 * 60 * 60);
 const MIC_FILE: &str = "mic.pcm";
 const SYSTEM_FILE: &str = "system.pcm";
 const STEREO_FILE: &str = "meeting-audio.wav";
@@ -241,7 +238,28 @@ fn valid_recording_id(value: &str) -> bool {
     value.len() == 12 && value.bytes().all(|b| b.is_ascii_alphanumeric())
 }
 
+fn revocations() -> &'static tokio::sync::watch::Sender<()> {
+    static SIGNAL: OnceLock<tokio::sync::watch::Sender<()>> = OnceLock::new();
+    SIGNAL.get_or_init(|| tokio::sync::watch::channel(()).0)
+}
+
+pub(crate) fn revoke_uploads() {
+    revocations().send_replace(());
+}
+
+async fn while_permitted<T>(
+    mut revoked: tokio::sync::watch::Receiver<()>,
+    work: impl std::future::Future<Output = Result<T, String>>,
+) -> Result<T, String> {
+    tokio::select! {
+        biased;
+        _ = revoked.changed() => Err("meeting audio settings or session changed".into()),
+        result = work => result,
+    }
+}
+
 struct Recorder {
+    revoked: tokio::sync::watch::Receiver<()>,
     session: MeetingsSessionSnapshot,
     key: String,
     dir: PathBuf,
@@ -256,11 +274,13 @@ fn recorder_slot() -> &'static Mutex<Option<Recorder>> {
 
 /// The writers a meeting transcription that starts now should feed, if the
 /// meeting keeps its audio.
-pub(crate) fn active_tracks() -> Option<(Arc<TrackWriter>, Arc<TrackWriter>)> {
+pub(crate) fn active_tracks(key: Option<&str>) -> Option<(Arc<TrackWriter>, Arc<TrackWriter>)> {
+    let key = key?;
     recorder_slot()
         .lock()
         .unwrap_or_else(PoisonError::into_inner)
         .as_ref()
+        .filter(|recorder| recorder.key == key)
         .map(|recorder| (recorder.mic.clone(), recorder.system.clone()))
 }
 
@@ -276,8 +296,6 @@ fn audio_root(app: &AppHandle) -> Result<PathBuf, String> {
         .map_err(|e| format!("no cache folder for meeting audio: {e}"))
 }
 
-/// Folders whose removal failed. The next meeting start removes them again
-/// whatever their age; after an app restart the age rule picks them up.
 static FAILED_CLEANUPS: Mutex<Vec<PathBuf>> = Mutex::new(Vec::new());
 
 /// Removes a meeting-audio folder. Returns false when it is still on disk,
@@ -312,31 +330,29 @@ fn cleanup_failed_before(dir: &Path) -> bool {
         .any(|path| path == dir)
 }
 
-fn remove_stale_dirs(root: &Path, keep: &str) {
-    let Ok(entries) = fs::read_dir(root) else {
-        return;
-    };
-    for entry in entries.flatten() {
-        if entry.file_name().to_string_lossy() == keep {
-            continue;
+fn remove_abandoned_dirs(root: &Path, startup: bool) {
+    let entries = match fs::read_dir(root) {
+        Ok(entries) => entries,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return,
+        Err(error) => {
+            eprintln!("[meeting-audio] cleanup failed: {error}");
+            return;
         }
-        let stale = entry
-            .metadata()
-            .and_then(|meta| meta.modified())
-            .ok()
-            .and_then(|modified| SystemTime::now().duration_since(modified).ok())
-            .is_some_and(|age| age >= STALE_AFTER);
-        if stale || cleanup_failed_before(&entry.path()) {
-            remove_dir_logged(&entry.path());
+    };
+    for entry in entries {
+        match entry {
+            Ok(entry) if startup || cleanup_failed_before(&entry.path()) => {
+                remove_dir_logged(&entry.path());
+            }
+            Err(error) => eprintln!("[meeting-audio] could not read cache entry: {error}"),
+            _ => {}
         }
     }
 }
 
 pub fn clear_abandoned_audio(app: &AppHandle) {
     match audio_root(app) {
-        Ok(root) => {
-            remove_dir_logged(&root);
-        }
+        Ok(root) => remove_abandoned_dirs(&root, true),
         Err(error) => eprintln!("[meeting-audio] startup cleanup failed: {error}"),
     }
 }
@@ -372,9 +388,10 @@ pub fn meeting_audio_begin(app: AppHandle, meeting_key: String) -> Result<bool, 
     if let Some(previous) = slot.take() {
         discard_recorder(previous);
     }
+    let revoked = revocations().subscribe();
     let session = session_for_app(&app)?;
     let root = audio_root(&app)?;
-    remove_stale_dirs(&root, &meeting_key);
+    remove_abandoned_dirs(&root, false);
     let dir = root.join(&meeting_key);
     fs::create_dir_all(&root).map_err(|e| format!("meeting audio folder: {e}"))?;
     let mut builder = fs::DirBuilder::new();
@@ -398,6 +415,7 @@ pub fn meeting_audio_begin(app: AppHandle, meeting_key: String) -> Result<bool, 
         }
     };
     *slot = Some(Recorder {
+        revoked,
         session,
         key: meeting_key,
         dir,
@@ -412,6 +430,9 @@ pub fn meeting_audio_begin(app: AppHandle, meeting_key: String) -> Result<bool, 
 /// start, or the app is quitting. No key drops whatever is kept.
 #[tauri::command]
 pub fn meeting_audio_discard(meeting_key: Option<String>) {
+    if meeting_key.is_none() {
+        revoke_uploads();
+    }
     let mut slot = recorder_slot()
         .lock()
         .unwrap_or_else(PoisonError::into_inner);
@@ -601,6 +622,13 @@ fn encode(dir: &Path, samples: u64) -> Result<PathBuf, String> {
     Ok(output)
 }
 
+fn confirmed_target(body: &serde_json::Value, meeting_id: &str, recording_id: &str) -> bool {
+    let target = body.get("result").unwrap_or(body);
+    target["recordingId"] == recording_id
+        && target["meetingId"] == meeting_id
+        && target["layout"] == "mic-left-system-right"
+}
+
 /// Ends a meeting's audio: encodes it and uploads it to the meeting's
 /// recording through the regular chunked upload. The files are deleted
 /// whatever happens. An error leaves the transcript as it is.
@@ -628,7 +656,8 @@ pub async fn meeting_audio_upload(
         return Ok(MeetingAudioUploadResult::skipped("no-audio-kept"));
     };
     let dir = recorder.dir.clone();
-    let result = tokio::time::timeout(Duration::from_secs(55), async {
+    let revoked = recorder.revoked.clone();
+    let work = async {
         if !valid_recording_id(&recording_id) {
             return Err("invalid meeting recording id".into());
         }
@@ -679,14 +708,11 @@ pub async fn meeting_audio_upload(
             ));
         }
         let target: serde_json::Value = response.json().await.map_err(|e| e.to_string())?;
-        if target["recordingId"] != recording_id
-            || target["meetingId"] != meeting_id
-            || target["layout"] != "mic-left-system-right"
-        {
+        if !confirmed_target(&target, &meeting_id, &recording_id) {
             return Err("meeting audio target was not confirmed".into());
         }
         let bytes = fs::metadata(&output).map_err(|e| e.to_string())?.len();
-        crate::native_screen::upload_media_file_buffered(
+        crate::native_screen::upload_meeting_file(
             &client,
             server,
             &recording_id,
@@ -695,6 +721,7 @@ pub async fn meeting_audio_upload(
             &output,
             UPLOAD_MIME_TYPE,
             u128::from(duration_ms),
+            &recorder.revoked,
         )
         .await?;
         Ok(MeetingAudioUploadResult {
@@ -704,8 +731,9 @@ pub async fn meeting_audio_upload(
             bytes,
             cleanup_failed: false,
         })
-    })
-    .await;
+    };
+    let result =
+        tokio::time::timeout(Duration::from_secs(55), while_permitted(revoked, work)).await;
     let removed = remove_dir_logged(&dir);
     result
         .map_err(|_| "meeting audio upload timed out")?
@@ -730,6 +758,64 @@ mod tests {
         assert!(upload_session(session, server).is_err());
         assert!(valid_recording_id("aBc123def456"));
         assert!(!valid_recording_id("aBc123/ef456"));
+    }
+
+    #[tokio::test]
+    async fn revocation_during_target_confirmation_prevents_media_upload() {
+        let (signal, revoked) = tokio::sync::watch::channel(());
+        let mut sent = false;
+        let result = while_permitted(revoked, async {
+            signal.send_replace(());
+            tokio::task::yield_now().await;
+            sent = true;
+            Ok(())
+        })
+        .await;
+        assert!(result.is_err());
+        assert!(!sent);
+    }
+
+    #[test]
+    fn confirms_only_the_matching_stereo_upload_target() {
+        let target = serde_json::json!({
+            "meetingId": "meeting",
+            "recordingId": "recording",
+            "layout": "mic-left-system-right",
+        });
+        assert!(confirmed_target(&target, "meeting", "recording"));
+        let wrapped = serde_json::json!({ "result": target });
+        assert!(confirmed_target(&wrapped, "meeting", "recording"));
+        assert!(!confirmed_target(&wrapped, "different", "recording"));
+        assert!(!confirmed_target(&wrapped, "meeting", "other"));
+        assert!(!confirmed_target(
+            &serde_json::Value::Null,
+            "meeting",
+            "recording"
+        ));
+    }
+
+    #[test]
+    fn only_the_meeting_that_started_capture_can_feed_the_tracks() {
+        let root = std::env::temp_dir().join(format!("clips-retention-{}", std::process::id()));
+        fs::create_dir(&root).unwrap();
+        let started = Instant::now();
+        let track = |name| Arc::new(TrackWriter::create(name, root.join(name), started).unwrap());
+        *recorder_slot().lock().unwrap() = Some(Recorder {
+            revoked: revocations().subscribe(),
+            session: Default::default(),
+            key: "meeting".into(),
+            dir: root.clone(),
+            mic: track("mic"),
+            system: track("system"),
+        });
+        assert!(active_tracks(None).is_none());
+        assert!(active_tracks(Some("other")).is_none());
+        let (mic, system) = active_tracks(Some("meeting")).unwrap();
+        mic.write(&[0.5; 10], 16_000.0);
+        system.write(&[-0.5; 10], 16_000.0);
+        meeting_audio_discard(Some("meeting".into()));
+        assert!(active_tracks(Some("meeting")).is_none());
+        assert!(!root.exists());
     }
 
     #[test]
@@ -871,6 +957,19 @@ mod tests {
     }
 
     #[test]
+    fn startup_removes_recent_crash_audio_without_waiting_for_another_meeting() {
+        let root = std::env::temp_dir().join(format!("clips-crash-{}", std::process::id()));
+        let dir = root.join("interrupted");
+        fs::create_dir_all(&dir).unwrap();
+        fs::write(dir.join(MIC_FILE), [0_u8; 4]).unwrap();
+        remove_abandoned_dirs(&root, false);
+        assert!(dir.exists());
+        remove_abandoned_dirs(&root, true);
+        assert!(!dir.exists());
+        fs::remove_dir(root).unwrap();
+    }
+
+    #[test]
     fn a_folder_whose_removal_failed_is_retried_on_the_next_start_whatever_its_age() {
         let root = std::env::temp_dir().join(format!("meeting-audio-test-{}", std::process::id()));
         let _ = fs::remove_dir_all(&root);
@@ -882,7 +981,7 @@ mod tests {
             .unwrap_or_else(PoisonError::into_inner)
             .push(old.clone());
 
-        remove_stale_dirs(&root, "current-meeting");
+        remove_abandoned_dirs(&root, false);
 
         assert!(!old.exists());
         assert!(!cleanup_failed_before(&old));

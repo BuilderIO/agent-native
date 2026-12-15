@@ -36,6 +36,7 @@ export async function extractStereoChannelLevels(
     "pipe:1",
   ];
   await new Promise<void>((resolve, reject) => {
+    // observed-write-ok: ffmpeg only decodes the input into a stdout pipe.
     const child = spawn(ffmpegCommand(), args, {
       stdio: ["ignore", "pipe", "pipe"],
     });

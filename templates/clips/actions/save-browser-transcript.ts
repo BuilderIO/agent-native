@@ -112,7 +112,7 @@ export default defineAction({
         ? JSON.stringify(args.segments)
         : nativeSegmentsJson(fullText, args.source);
 
-    const [current] = await db
+    const currentRows = await db
       .select({
         recordingId: schema.recordingTranscripts.recordingId,
         status: schema.recordingTranscripts.status,
@@ -124,6 +124,7 @@ export default defineAction({
       .where(eq(schema.recordingTranscripts.recordingId, args.recordingId))
       .limit(1);
 
+    const current = currentRows.values().next().value;
     const hasReadySegments =
       current?.status === "ready" &&
       current?.segmentsJson &&
@@ -303,11 +304,12 @@ export default defineAction({
             .returning({ recordingId: t.recordingId });
     });
     if (written.length === 0) {
-      const [row] = await db
+      const rows = await db
         .select({ source: t.source, status: t.status, fullText: t.fullText })
         .from(t)
         .where(eq(t.recordingId, args.recordingId))
         .limit(1);
+      const row = rows.values().next().value;
       if (row?.source === "meeting-audio") {
         await dispatchPreservedTranscriptFinalization();
         return audioKept;

@@ -143,6 +143,7 @@ pub async fn whisper_transcription_start(
     run_id: Option<u64>,
     engine: Option<String>,
     yield_to_active: Option<bool>,
+    meeting_audio_key: Option<String>,
 ) -> Result<(), String> {
     let dictation = owner.as_deref() != Some("meeting");
     let engine = resolve_local_engine(engine.as_deref(), dictation, || {
@@ -166,6 +167,7 @@ pub async fn whisper_transcription_start(
             run_id,
             engine,
             yield_to_active.unwrap_or(false),
+            meeting_audio_key,
         )
         .await
     }
@@ -182,6 +184,7 @@ pub async fn whisper_transcription_start(
             run_id,
             engine,
             yield_to_active,
+            meeting_audio_key,
         );
         Err("Whisper transcription is only supported on macOS.".into())
     }
@@ -1480,6 +1483,7 @@ mod macos {
         run_id: Option<u64>,
         engine: LocalEngine,
         yield_to_active: bool,
+        meeting_audio_key: Option<String>,
     ) -> Result<(), String> {
         let capture_owner = match owner {
             SessionOwner::Dictation => SpeechCaptureOwner::Dictation,
@@ -1625,7 +1629,9 @@ mod macos {
             )
         });
         if owner == SessionOwner::Meeting {
-            if let Some((mic_track, system_track)) = crate::meeting_audio::active_tracks() {
+            if let Some((mic_track, system_track)) =
+                crate::meeting_audio::active_tracks(meeting_audio_key.as_deref())
+            {
                 mic_stream.keep_audio_in(mic_track);
                 if let Some(sys_stream) = &sys_stream {
                     sys_stream.keep_audio_in(system_track);

@@ -113,6 +113,9 @@ function clamp(value: number, min: number, max: number): number {
 export function joinChunkTranscripts(
   chunks: TimedChunk[],
   results: ProviderTranscriptResult[],
+  attributeSpeakers?: (
+    segments: JoinedTranscriptSegment[],
+  ) => JoinedTranscriptSegment[],
 ): JoinedTranscript {
   const texts: string[] = [];
   const segments: JoinedTranscriptSegment[] = [];
@@ -136,11 +139,20 @@ export function joinChunkTranscripts(
       .sort((a, b) => a.startMs - b.startMs);
 
     const normalized = normalizeProviderTranscript(result.text, chunkSegments);
+    const attributed = attributeSpeakers?.(normalized.segments);
     if (normalized.fullText) {
-      texts.push(normalized.fullText);
+      texts.push(
+        attributed?.length
+          ? attributed
+              .map(({ speaker, text }) =>
+                speaker ? `${speaker}: ${text}` : text,
+              )
+              .join("\n\n")
+          : normalized.fullText,
+      );
       language ??= result.language?.trim() || null;
     }
-    segments.push(...normalized.segments);
+    segments.push(...(attributed ?? normalized.segments));
   });
 
   return {

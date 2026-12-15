@@ -389,7 +389,7 @@ describe("post-finalize worker", () => {
         return builder;
       });
 
-      await handler({} as any);
+      await handler({} as Parameters<typeof handler>[0]);
 
       expect(requestTranscript.run).toHaveBeenCalledWith({
         recordingId: "rec-1",

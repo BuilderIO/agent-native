@@ -216,6 +216,23 @@ describe("joinChunkTranscripts", () => {
     ]);
   });
 
+  it("keeps untimed speech alongside named meeting segments", () => {
+    const joined = joinChunkTranscripts(
+      chunksOf(2),
+      [
+        result("First.", {
+          segments: [{ startMs: 0, endMs: 500, text: "First." }],
+        }),
+        result("Second."),
+      ],
+      (segments) =>
+        segments.map((segment) => ({ ...segment, speaker: "Alice" })),
+    );
+
+    expect(joined.fullText).toBe("Alice: First.\n\nSecond.");
+    expect(joined.segments).toHaveLength(1);
+  });
+
   it("keeps speaker labels as the provider returned them", () => {
     const joined = joinChunkTranscripts(chunksOf(2), [
       result("x", {

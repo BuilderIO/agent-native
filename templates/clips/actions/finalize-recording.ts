@@ -935,7 +935,7 @@ async function completeReadyRecordingBookkeeping(params: {
   });
 
   const db = getDb();
-  const [existingTranscript] = await db
+  const transcriptRows = await db
     .select({
       recordingId: schema.recordingTranscripts.recordingId,
       status: schema.recordingTranscripts.status,
@@ -945,6 +945,7 @@ async function completeReadyRecordingBookkeeping(params: {
     })
     .from(schema.recordingTranscripts)
     .where(eq(schema.recordingTranscripts.recordingId, params.id));
+  const existingTranscript = transcriptRows.values().next().value;
   let shouldDispatchTranscript = false;
   // Without a Builder gateway credential no cloud job can run, so record the
   // setup-needed failure now rather than show "Transcribing…" or depend on a

@@ -9749,6 +9749,19 @@ function Setup({
               />
             }
           />
+          {isMacPlatform() ? (
+              <SettingsRow
+                label="Keep meeting audio"
+                description="Save the audio of calls this Mac records, so you can play them back and see who said what"
+                control={
+                  <SettingsSwitch
+                    checked={keepMeetingAudio}
+                    onCheckedChange={setKeepMeetingAudio}
+                    label="Keep meeting audio"
+                  />
+                }
+              />
+          ) : null}
           {meetingsEnabled ? (
             <>
               <SettingsRow
@@ -9864,17 +9877,6 @@ function Setup({
                       { value: "push-to-talk", label: "Hold to dictate" },
                       { value: "toggle", label: "Press to start and stop" },
                     ]}
-                  />
-                }
-              />
-              <SettingsRow
-                label="Keep meeting audio"
-                description="Save the audio of calls this Mac records, so you can play them back and see who said what"
-                control={
-                  <SettingsSwitch
-                    checked={keepMeetingAudio}
-                    onCheckedChange={setKeepMeetingAudio}
-                    label="Keep meeting audio"
                   />
                 }
               />

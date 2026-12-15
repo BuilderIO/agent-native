@@ -68,7 +68,7 @@ pub fn system_audio_open_privacy_settings() -> Result<(), String> {
 #[tauri::command]
 pub async fn audio_transcription_start(
     app: AppHandle,
-    meeting_id: Option<String>,
+    meeting_audio_key: Option<String>,
     locale: Option<String>,
     mic_device_id: Option<String>,
     mic_device_label: Option<String>,
@@ -79,7 +79,6 @@ pub async fn audio_transcription_start(
     engine: Option<String>,
     yield_to_active: Option<bool>,
 ) -> Result<(), String> {
-    let _ = meeting_id;
     crate::logfile::diagnostic("[meeting-audio] transcription engine start requested");
     let result = crate::whisper_speech::whisper_transcription_start(
         app,
@@ -92,6 +91,7 @@ pub async fn audio_transcription_start(
         run_id,
         engine,
         yield_to_active,
+        meeting_audio_key,
     )
     .await;
     if let Err(error) = &result {

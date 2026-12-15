@@ -9,21 +9,22 @@ it("sends only meeting identifiers and lets stop continue if native upload stall
   vi.useFakeTimers();
   try {
     vi.mocked(invoke).mockReturnValueOnce(new Promise(() => {}));
+    const rejection = vi.fn();
     const pending = uploadMeetingAudio({
       key: "key",
       meetingId: "meeting",
       recordingId: "recording",
-    });
+    }).catch(rejection);
     expect(invoke).toHaveBeenCalledWith("meeting_audio_upload", {
       meetingKey: "key",
       meetingId: "meeting",
       recordingId: "recording",
     });
-    const timedOut = expect(pending).rejects.toThrow(
-      "Meeting audio upload timed out",
-    );
     await vi.advanceTimersByTimeAsync(60_000);
-    await timedOut;
+    expect(rejection).toHaveBeenCalledWith(expect.objectContaining({
+      message: "Meeting audio upload timed out.",
+    }));
+    await pending;
   } finally {
     vi.useRealTimers();
   }
