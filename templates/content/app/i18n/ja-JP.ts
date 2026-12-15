@@ -18,6 +18,12 @@ const database = {
   failedToTurnOnSubItems: "サブアイテムをオンにできませんでした",
   searchForAParent: "親アイテムを検索",
   removeParent: "親アイテムを外す",
+  keyboardCellLabel: "{{column}}：{{value}}",
+  keyboardCellEmpty: "空",
+  keyboardCellHint:
+    "Enter キーを押すか入力すると変更できます。{{open}} でページを開きます。",
+  keyboardCellReadOnlyHint: "{{open}} でページを開きます。",
+  keyboardSteppedOut: "行。矢印キーでセルに戻り、Tab キーで表を離れます。",
   dependencies: "依存関係",
   dependenciesBlockedByColumnName: "ブロック元",
   dependenciesBlockingColumnName: "ブロック先",
@@ -2154,6 +2160,9 @@ const overrides = {
     labDependencies: "依存関係",
     labDependenciesDescription:
       "コレクションに「ブロック元」と「ブロック先」の列を追加し、各行がどの行を待っているかを示せるようにします。",
+    labKeyboardEditing: "キーボードで編集",
+    labKeyboardEditingDescription:
+      "矢印キーでコレクションの表を移動し、Enter キーを押すか入力するだけでセルを変更できます。",
     labSaveCheck: "ページ保存のチェック",
     labSaveCheckDescription:
       "入力中に Content が保存する内容を、新しい保存方法で保存される内容と比較します。ページは通常どおり保存され、結果に書いた内容が含まれることはありません。",

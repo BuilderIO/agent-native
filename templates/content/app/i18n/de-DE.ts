@@ -18,6 +18,13 @@ const database = {
   failedToTurnOnSubItems: "Unterelemente konnten nicht aktiviert werden",
   searchForAParent: "Übergeordnete Zeile suchen",
   removeParent: "Übergeordnete Zeile entfernen",
+  keyboardCellLabel: "{{column}}: {{value}}",
+  keyboardCellEmpty: "Leer",
+  keyboardCellHint:
+    "Zum Ändern die Eingabetaste drücken oder tippen, zum Öffnen der Seite {{open}}.",
+  keyboardCellReadOnlyHint: "Mit {{open}} die Seite öffnen.",
+  keyboardSteppedOut:
+    "Zeilen. Mit einer Pfeiltaste zurück zu den Zellen, mit Tab die Tabelle verlassen.",
   dependencies: "Abhängigkeiten",
   dependenciesBlockedByColumnName: "Blockiert durch",
   dependenciesBlockingColumnName: "Blockiert",
@@ -2211,6 +2218,9 @@ const overrides = {
     labDependencies: "Abhängigkeiten",
     labDependenciesDescription:
       "Gibt einer Sammlung die Spalten „Blockiert durch“ und „Blockiert“, damit eine Zeile angeben kann, auf welche Zeilen sie wartet.",
+    labKeyboardEditing: "Bearbeiten mit der Tastatur",
+    labKeyboardEditingDescription:
+      "Mit den Pfeiltasten durch die Tabellen einer Sammlung gehen und eine Zelle mit der Eingabetaste oder einfach durch Tippen ändern.",
     labSaveCheck: "Prüfung des Speicherns",
     labSaveCheckDescription:
       "Vergleicht beim Schreiben, was Content speichert, mit dem, was die neue Art zu speichern speichern würde. Deine Seiten werden wie gewohnt gespeichert, und die Ergebnisse enthalten nie deine Texte.",

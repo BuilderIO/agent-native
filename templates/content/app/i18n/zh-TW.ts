@@ -380,6 +380,9 @@ const overrides = {
     labDependencies: "相依性",
     labDependenciesDescription:
       "為集合加入「受阻於」和「阻擋」欄，讓每一行都能標示它在等待哪些行。",
+    labKeyboardEditing: "鍵盤編輯",
+    labKeyboardEditingDescription:
+      "用方向鍵在集合的表格中移動，按 Enter 鍵或直接輸入即可變更儲存格。",
     labSaveCheck: "頁面儲存檢查",
     labSaveCheckDescription:
       "比較您輸入時 Content 儲存的內容與新儲存方式會儲存的內容。頁面照常儲存，結果中絕不包含您寫的內容。",
@@ -1611,6 +1614,11 @@ const overrides = {
     failedToTurnOnSubItems: "無法開啟子項目",
     searchForAParent: "搜尋父項目",
     removeParent: "移除父項目",
+    keyboardCellLabel: "{{column}}：{{value}}",
+    keyboardCellEmpty: "空白",
+    keyboardCellHint: "按 Enter 鍵或直接輸入即可變更，按 {{open}} 開啟頁面。",
+    keyboardCellReadOnlyHint: "按 {{open}} 開啟頁面。",
+    keyboardSteppedOut: "行。按方向鍵返回儲存格，按 Tab 鍵離開表格。",
     dependencies: "相依性",
     dependenciesBlockedByColumnName: "受阻於",
     dependenciesBlockingColumnName: "阻擋",

@@ -17,6 +17,13 @@ const database = {
   failedToTurnOnSubItems: "उप-आइटम चालू नहीं किए जा सके",
   searchForAParent: "मूल आइटम खोजें",
   removeParent: "मूल आइटम हटाएँ",
+  keyboardCellLabel: "{{column}}: {{value}}",
+  keyboardCellEmpty: "खाली",
+  keyboardCellHint:
+    "बदलने के लिए Enter दबाएँ या टाइप करें, या पेज खोलने के लिए {{open}} दबाएँ।",
+  keyboardCellReadOnlyHint: "पेज खोलने के लिए {{open}} दबाएँ।",
+  keyboardSteppedOut:
+    "पंक्तियाँ। सेल पर लौटने के लिए कोई तीर कुंजी दबाएँ, या तालिका से बाहर जाने के लिए Tab दबाएँ।",
   dependencies: "निर्भरताएँ",
   dependenciesBlockedByColumnName: "द्वारा अवरुद्ध",
   dependenciesBlockingColumnName: "अवरुद्ध करता है",
@@ -2090,6 +2097,9 @@ const overrides = {
     labDependencies: "निर्भरताएँ",
     labDependenciesDescription:
       "किसी संग्रह में “द्वारा अवरुद्ध” और “अवरुद्ध करता है” कॉलम जोड़ता है, ताकि हर पंक्ति बता सके कि वह किन पंक्तियों का इंतज़ार कर रही है।",
+    labKeyboardEditing: "कीबोर्ड से संपादन",
+    labKeyboardEditingDescription:
+      "तीर कुंजियों से किसी संग्रह की तालिकाओं में घूमें, और Enter दबाकर या सीधे टाइप करके किसी सेल को बदलें।",
     labSaveCheck: "पेज सहेजने की जाँच",
     labSaveCheckDescription:
       "आपके लिखते समय Content जो सहेजता है, उसकी तुलना उससे करता है जो सहेजने का नया तरीका सहेजता। आपके पेज पहले की तरह ही सहेजे जाते हैं और नतीजों में आपका लिखा कभी शामिल नहीं होता।",

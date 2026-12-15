@@ -17,6 +17,13 @@ const database = {
   failedToTurnOnSubItems: "Impossible d’activer les sous-éléments",
   searchForAParent: "Rechercher un parent",
   removeParent: "Retirer le parent",
+  keyboardCellLabel: "{{column}} : {{value}}",
+  keyboardCellEmpty: "Vide",
+  keyboardCellHint:
+    "Appuyez sur Entrée ou tapez pour la modifier, ou sur {{open}} pour ouvrir la page.",
+  keyboardCellReadOnlyHint: "Appuyez sur {{open}} pour ouvrir la page.",
+  keyboardSteppedOut:
+    "Lignes. Appuyez sur une flèche pour revenir aux cellules, ou sur Tab pour quitter le tableau.",
   dependencies: "Dépendances",
   dependenciesBlockedByColumnName: "Bloqué par",
   dependenciesBlockingColumnName: "Bloque",
@@ -2215,6 +2222,9 @@ const overrides = {
     labDependencies: "Dépendances",
     labDependenciesDescription:
       "Ajoute à une collection les colonnes « Bloqué par » et « Bloque », pour qu’une ligne puisse indiquer les lignes qu’elle attend.",
+    labKeyboardEditing: "Modification au clavier",
+    labKeyboardEditingDescription:
+      "Parcourez les tableaux d’une collection avec les flèches, et modifiez une cellule en appuyant sur Entrée ou en tapant directement.",
     labSaveCheck: "Vérification de l’enregistrement",
     labSaveCheckDescription:
       "Compare ce que Content enregistre pendant que vous écrivez avec ce que sa nouvelle méthode enregistrerait. Vos pages s’enregistrent comme d’habitude, et les résultats ne contiennent jamais vos textes.",

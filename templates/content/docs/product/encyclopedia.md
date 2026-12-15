@@ -16,8 +16,8 @@ This index summarizes the atomic product contracts beneath the public roadmap. E
 | Verified         |     4 |
 | Failing          |     1 |
 | Stale            |     0 |
-| In Progress      |    36 |
-| Approved Shape   |    72 |
+| In Progress      |    37 |
+| Approved Shape   |    71 |
 | Exploring        |     9 |
 | Deferred         |     0 |
 | Superseded       |     5 |
@@ -552,7 +552,7 @@ graph LR
 | [Canvas](capabilities/content.view.canvas.md)                                  | Approved Shape | Canvas lets people intentionally arrange reusable Content objects in a spatial View without copying them or accidentally asserting semantic relationships.                  |
 | [Chart View](capabilities/content.view.chart.md)                               | Approved Shape | Chart turns authorized typed query results into understandable analytical visualizations that remain usable as saved Views, embedded Blocks, dashboards, and static output. |
 | [View-derived creation defaults](capabilities/content.view.dynamic-create.md)  | Approved Shape | Creating through a View starts new records with safe contextual values without turning that View's filters into hidden validation.                                          |
-| [Fast keyboard capture](capabilities/content.view.fast-capture.md)             | Approved Shape | Keyboard-fluent List and Table capture                                                                                                                                      |
+| [Fast keyboard capture](capabilities/content.view.fast-capture.md)             | In Progress    | Keyboard-fluent List and Table capture                                                                                                                                      |
 | [Graph View](capabilities/content.view.graph.md)                               | Approved Shape | Graph lays out query-selected canonical objects and typed Relationships for access-safe exploration and editing.                                                            |
 | [Grouping and aggregation](capabilities/content.view.grouping-aggregation.md)  | Approved Shape | Views group across several dimensions and compute access-safe totals, subtotals, rollups, and measures.                                                                     |
 | [Map View](capabilities/content.view.map.md)                                   | Approved Shape | Map renders typed locations with points, clustering, filtering, and record previews before adding richer geographic layers.                                                 |
