@@ -15,7 +15,7 @@ const jaJP = {
     save: "保存して開き直す",
     saveBody:
       "⌘S を押し、フォルダを選んで保存します。キャンセルしたら再度 ⌘S を押します。ファイルを閉じ、File → Open で図形を確認します。",
-    modTitle: "Mod を試して元に戻す",
+    modTitle: "モッドでアプリをカスタマイズ",
     modIntro:
       "Mod はアプリ自体を変更します。T3 Code でログインせずに Squarer controls を試しましょう。",
     review: "変更を確認",
@@ -32,15 +32,25 @@ const jaJP = {
       "対応アプリで Make your own mod を選び、変更内容を入力します。送信前に Connect AI で接続します。ツールが不足している場合はプロバイダーの手順でインストールし、Retry を選びます。保持する前に変更を確認してください。",
   },
   store: {
-    title: "言葉で伝えると、アプリが変わる。",
+    storeName: "ストア",
+    discover: "見つける",
+    appsAndMods: "アプリと Mod",
+    seeAllMods: "すべての Mod を見る",
+    seeAll: "すべて表示",
+    featured: "注目のアプリ",
+    creative: "クリエイティブツール",
+    productivity: "仕事効率化",
+    develop: "開発ツール",
+    modsShelf: "無料のMod",
+    title: "一人ひとりに合わせて変わるアプリ。",
     tagline:
-      "無料のオープンソースアプリをダウンロード。プロンプトでカスタマイズしたり、コミュニティの Mod をインストールしたりできます。",
-    demo: "FigCraft のツールバーを上に移し、サイドバーにより多くのレイヤーを表示。",
-    steps: "{{total}} 個のオープンソースアプリを探す。",
+      "無料のオープンソースアプリにコミュニティの Mod を入れたり、エージェントに変更を頼んだりできます。",
+    demo: "FigCraft に Mod を2つ入れ、Claude に文字だけを編集するツールを頼みます。",
+    steps: "無料アプリがそろうストア。",
     start:
-      "Excalidraw で図を描き、PhotoCraft で写真を編集し、T3 Code で開発できます。",
+      "最初のスケッチから映像の仕上げまで、自分に合わせて使えるツールを探しましょう。",
     browseAll: "すべてのアプリを見る",
-    mods: "Modストアのプレビュー",
+    mods: "無料のモッド",
     create: "自分だけのアプリを作ろう。",
     framework:
       "Agent-Native フレームワークなら、人とエージェントが同じツールとデータを使って一緒にアプリをカスタマイズできます。",
@@ -48,8 +58,7 @@ const jaJP = {
     download: "macOS版をダウンロード",
     browse: "アプリを見る",
     apps: "アプリ",
-    intro:
-      "{{total}} 件のオープンソースアプリ。デスクトップ対応はアプリによって異なります。",
+    intro: "無料のオープンソースアプリを探しましょう。",
     search: "アプリを検索",
     results: "検索結果",
     more: "その他のアプリ",
@@ -69,12 +78,15 @@ const jaJP = {
     pause: "{{app}} デモを一時停止",
     play: "{{app}} デモを再生",
     view: "アプリを見る",
-    selectionTitle: "コメントで編集。",
+    promptTitle: "変えたいところを伝えて、結果を確認。",
+    promptBody:
+      "自分の言葉で希望を伝えると、エージェントがアプリを変更する様子を確認できます。",
+    selectionTitle: "アプリをつなぐエージェント。",
     selectionBody:
-      "FigCraft で太陽を選び、@Claude に紫にしてと頼むと、太陽だけが変わります。",
-    installTitle: "コミュニティの Mod をインストール。",
+      "FigCraft のコメントで @Claude に頼めば、ポスターを修正してそのままスライドに追加できます。",
+    installTitle: "Mod を選んでまとめてインストール。",
     installBody:
-      "T3 Code に Simple Sidebar を追加すると、チャットを固定し、返信が必要な会話を確認できます。",
+      "T3 Code にシンプルなサイドバーと返信待ちのチャット用の受信箱を一度に追加できます。",
     sidebarMod: "チャットを固定し、返信をひと目で確認。",
     pickerMod: "ページ上で変更したい要素をエージェントに指定。",
     cornersMod: "ボタンや入力欄の角を四角くします。",
@@ -690,7 +702,7 @@ const jaJP = {
       body: "エージェントと UI は同じ機能を共有します。好きな LLM を持ち込み、どこにでもデプロイできます。",
     },
     footer: {
-      tagline: "agentic アプリケーションのための framework。",
+      tagline: "一人ひとりに合わせて変わるアプリ。",
       framework: "フレームワーク",
       ecosystem: "エコシステム",
       community: "コミュニティ",

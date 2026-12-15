@@ -1506,4 +1506,83 @@ describe("AuthPage interactions", () => {
       delete window.__agentNativeMobileOAuth;
     }
   });
+  describe("signin_provider deep link", () => {
+    const desktopUserAgent = "Mozilla/5.0 AgentNativeDesktop/1.0";
+    const realUserAgent = window.navigator.userAgent;
+    const socialCalls = vi.fn();
+
+    function stubSocialFetch() {
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+          const url = String(input);
+          if (url.endsWith("/_agent-native/auth/ba/sign-in/social")) {
+            socialCalls(JSON.parse(String(init?.body)));
+            return Response.json({ error: "stop" }, { status: 400 });
+          }
+          if (url.endsWith("/_agent-native/auth/local-dev")) {
+            return Response.json({ available: false });
+          }
+          return Response.json({ error: "Not authenticated" });
+        }),
+      );
+    }
+
+    function setUserAgent(value: string) {
+      Object.defineProperty(window.navigator, "userAgent", {
+        value,
+        configurable: true,
+      });
+    }
+
+    async function renderWithHint(provider: string) {
+      window.history.replaceState(
+        {},
+        "",
+        `/sign-in?c=%2Fhome&signin_provider=${provider}`,
+      );
+      const prev = process.env.OPENAI_CLIENT_ID;
+      process.env.OPENAI_CLIENT_ID = "oaiapp_test123";
+      try {
+        const props = propsFromHtml(
+          getOnboardingHtml({
+            authMode: "magic-link",
+            requestPath: "/sign-in?c=%2Fhome",
+          }),
+        );
+        await act(async () => {
+          root.render(<AuthPage {...props} identitySsoEnabled={false} />);
+        });
+      } finally {
+        if (prev === undefined) delete process.env.OPENAI_CLIENT_ID;
+        else process.env.OPENAI_CLIENT_ID = prev;
+      }
+    }
+
+    afterEach(() => {
+      setUserAgent(realUserAgent);
+      socialCalls.mockClear();
+    });
+
+    it("starts ChatGPT once inside Desktop and strips the hint", async () => {
+      stubSocialFetch();
+      setUserAgent(desktopUserAgent);
+      await renderWithHint("chatgpt");
+      expect(socialCalls).toHaveBeenCalledTimes(1);
+      expect(window.location.search).not.toContain("signin_provider");
+      expect(window.location.search).toContain("c=%2Fhome");
+    });
+
+    it("ignores the hint outside Desktop and for unknown providers", async () => {
+      stubSocialFetch();
+      await renderWithHint("chatgpt");
+      expect(socialCalls).not.toHaveBeenCalled();
+      expect(window.location.search).toContain("signin_provider=chatgpt");
+      act(() => root.unmount());
+      root = createRoot(container);
+      setUserAgent(desktopUserAgent);
+      await renderWithHint("github");
+      expect(socialCalls).not.toHaveBeenCalled();
+    });
+  });
 });

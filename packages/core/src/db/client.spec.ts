@@ -919,6 +919,25 @@ describe("db/client Postgres URL handling", () => {
     ).toThrow(/release job/);
   });
 
+  it("rejects schema mutations on a release-owned Node server outside the release step", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("AGENT_NATIVE_BUILD_PRODUCTION_SERVER", "true");
+    vi.stubEnv("AGENT_NATIVE_RELEASE_MIGRATIONS", "1");
+    await resetAppConfig();
+    const { assertSchemaMutationAllowed } = await import("./client.js");
+    const { withMigrationRuntime } = await import("./migration-runtime.js");
+    const ddl = "CREATE TABLE IF NOT EXISTS node_guard (id TEXT)";
+
+    expect(() => assertSchemaMutationAllowed(ddl)).toThrow(/release step owns/);
+    await withMigrationRuntime(async () => {
+      expect(() => assertSchemaMutationAllowed(ddl)).not.toThrow();
+    });
+
+    vi.stubEnv("AGENT_NATIVE_RELEASE_MIGRATIONS", "");
+    await resetAppConfig();
+    expect(() => assertSchemaMutationAllowed(ddl)).not.toThrow();
+  });
+
   it("allows DDL only while a hosted runtime migration is executing", async () => {
     vi.stubEnv("NODE_ENV", "");
     vi.stubEnv("NETLIFY_FUNCTION_NAME", "legacy-app");

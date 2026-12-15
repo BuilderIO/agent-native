@@ -1379,7 +1379,7 @@ export default {
       refreshed: "{{name}} को ऐप से रीफ़्रेश किया गया",
       refreshedBuild: "{{name}} रीफ़्रेश हुआ: {{landed}} लागू हुए, {{missed}} छूटे",
       pending: "{{count}} लंबित",
-      pendingHint: "इस फ़्रेम के बदलाव जो अभी कोड में नहीं हैं। उन्हें Build मेनू से बनाएँ।",
+      pendingHint: "कैनवास पर संपादित। ये संपादन ऐप के कोड में नहीं हैं।",
       codeChanged: "कोड बदला",
       codeChangedHint:
         "एजेंट ने इस फ़्रेम का कोड बदल दिया। इसे Interact में खोलें या कैनवास कॉपी रीफ़्रेश करें।",
@@ -1394,9 +1394,17 @@ export default {
       askAgent: "एजेंट से पूछें",
       openInInteract: "Interact में खोलें",
       buildFrame: "इस फ़्रेम को बनाएं",
-      refreshFrame: "ऐप से रीफ़्रेश करें",
-      refreshFrameWarning:
-        "यह फ़्रेम ऐप के मौजूदा पेज से बदल जाएगा। कैनवास कॉपी में किए गए संपादन खो सकते हैं।",
+      refreshKeep: "मेरे संपादन रखें",
+      refreshReplace: "नए कैप्चर से बदलें",
+      refreshNew: "नए फ़्रेम के रूप में कैप्चर करें",
+      replaceConfirmTitle: "इस फ़्रेम पर आपके संपादन हटाएँ?",
+      replaceConfirmDescription:
+        "नए कैप्चर से बदलने पर यहाँ किए गए संपादन हट जाएँगे। इसे पूर्ववत नहीं किया जा सकता।",
+      refreshReplaceAction: "बदलें",
+      refreshUnplaced:
+        "{{name}} के कुछ संपादन आगे नहीं लाए जा सके। एजेंट उन्हें लगा रहा है।",
+      refreshUnplacedPrompt:
+        "{{name}} को रीफ़्रेश करने पर ये संपादन नए कैप्चर पर नहीं लग सके। edit-design से हर संपादन उस फ़्रेम पर लगाएँ, फिर बताएँ कि आपने क्या किया:\n{{edits}}",
       deleteFrame: "फ़्रेम हटाएँ",
       captured: "{{name}} नाम से कैनवास पर कैप्चर किया गया",
       showOnCanvas: "कैनवास पर दिखाएँ",
@@ -1745,13 +1753,11 @@ export default {
         "{{landed}} लागू हुए, {{missed}} छूटे, {{waiting}} रीफ़्रेश की प्रतीक्षा में",
       files: "बदली गई फ़ाइलें: {{files}}",
       filesUnknown: "कौन-सी फ़ाइलें बदलीं, यह पता नहीं है",
-      statusLanded: "लागू हुआ",
-      statusMissed: "पहुँचा नहीं",
-      statusSent: "रीफ़्रेश की प्रतीक्षा में",
+      statusLanded: "कोड में",
+      statusMissed: "नहीं मिला",
+      statusSent: "भेजा गया",
+      statusNotSent: "नहीं भेजा गया",
       statusFailed: "लागू नहीं हुआ",
-      switchTitle: "बिना बिल्ड किए बदलावों के साथ छोड़ें?",
-      switchDescription: "ऐप के कोड में अभी न आए बदलाव: {{count}}।",
-      stay: "रुकें",
       discard: "छोड़ें",
       checkAppTitle: "इस बदलाव को फिर से आज़माएँ?",
       checkAppDescription:
@@ -1800,6 +1806,10 @@ export default {
       askAgent: "एजेंट से पूछें",
       more: "अन्य टूल",
       options: "{{tool}} विकल्प",
+    },
+    orgAutoSwitch: {
+      switched: "{{org}} पर स्विच किया गया",
+      failed: "संगठन नहीं बदला जा सका",
     },
     toolHint: {
       done: "हो गया",

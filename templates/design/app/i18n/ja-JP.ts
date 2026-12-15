@@ -1395,7 +1395,7 @@ export default {
         "{{name}} を更新しました: {{landed}} 件反映、{{missed}} 件未反映",
       pending: "保留中 {{count}} 件",
       pendingHint:
-        "まだコードに反映されていないこのフレームの編集です。Build メニューから反映してください。",
+        "キャンバスで編集済み。これらの編集はアプリのコードにはありません。",
       codeChanged: "コード変更あり",
       codeChangedHint:
         "エージェントがこのフレームのコードを変更しました。Interact で開くか、キャンバスのコピーを更新してください。",
@@ -1411,9 +1411,17 @@ export default {
       askAgent: "エージェントに質問",
       openInInteract: "Interact で開く",
       buildFrame: "このフレームをビルド",
-      refreshFrame: "アプリから更新",
-      refreshFrameWarning:
-        "このフレームをアプリの現在のページに置き換えます。キャンバス上のコピーに加えた編集は失われる場合があります。",
+      refreshKeep: "自分の編集を残す",
+      refreshReplace: "新しいキャプチャで置き換える",
+      refreshNew: "新しいフレームとしてキャプチャ",
+      replaceConfirmTitle: "このフレームの編集を削除しますか？",
+      replaceConfirmDescription:
+        "新しいキャプチャに置き換えると、ここでの編集は破棄されます。元に戻せません。",
+      refreshReplaceAction: "置き換える",
+      refreshUnplaced:
+        "{{name}}の一部の編集を引き継げませんでした。エージェントが適用しています。",
+      refreshUnplacedPrompt:
+        "{{name}}の更新で、次の編集を新しいキャプチャに適用できませんでした。edit-designで各編集をそのフレームに適用し、行った内容を教えてください:\n{{edits}}",
       deleteFrame: "フレームを削除",
       captured: "{{name}} としてキャンバスにキャプチャしました",
       showOnCanvas: "キャンバスに表示",
@@ -1773,13 +1781,11 @@ export default {
         "{{landed}} 件反映、{{missed}} 件未反映、{{waiting}} 件は更新待ち",
       files: "変更されたファイル: {{files}}",
       filesUnknown: "変更されたファイルは不明です",
-      statusLanded: "反映済み",
-      statusMissed: "反映されず",
-      statusSent: "更新待ち",
+      statusLanded: "コードに反映済み",
+      statusMissed: "見つからず",
+      statusSent: "送信済み",
+      statusNotSent: "未送信",
       statusFailed: "適用されていません",
-      switchTitle: "ビルドしていない変更を残して移動しますか？",
-      switchDescription: "まだアプリのコードにない変更: {{count}} 件。",
-      stay: "とどまる",
       discard: "破棄",
       checkAppTitle: "この変更を再試行しますか?",
       checkAppDescription:
@@ -1829,6 +1835,10 @@ export default {
       askAgent: "エージェントに質問",
       more: "その他のツール",
       options: "{{tool}}のオプション",
+    },
+    orgAutoSwitch: {
+      switched: "{{org}} に切り替えました",
+      failed: "組織を切り替えられませんでした",
     },
     toolHint: {
       done: "完了",

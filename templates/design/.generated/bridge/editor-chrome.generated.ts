@@ -4841,7 +4841,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (el instanceof HTMLIFrameElement && !isSourceOwned(el) && el.getAttribute("aria-hidden") === "true" && el.offsetWidth === 0 && el.offsetHeight === 0) {
         return false;
       }
-      return !(isOverlayElement(el) || el.closest("[data-agent-native-edit-overlay]"));
+      return !(isOverlayElement(el) || el.closest("[data-agent-native-edit-overlay]") || // Sonner's toast region is app chrome, not a screen layer.
+      el.matches('section[aria-label^="Notifications"][aria-live]'));
     }
     function serializeRuntimeLayerSnapshot2(excludedRoot, preparedImageSources, unavailableImageSources) {
       var snapshot = serializeRuntimeLayerSnapshot(

@@ -1,8 +1,17 @@
 import { useLocale, useT } from "@agent-native/core/client/i18n";
-import { IconArrowRight, IconDownload } from "@tabler/icons-react";
+import { IconArrowRight } from "@tabler/icons-react";
 import { Link, useLocation } from "react-router";
 
-import { docsSlugFromPathname, sitePathForLocale } from "../docs-locale";
+import DocContent from "../DocContent";
+import {
+  DEFAULT_DOCS_LOCALE,
+  docsLocaleFromSegment,
+  docsSlugFromPathname,
+  sitePathForLocale,
+} from "../docs-locale";
+import { slugifyHeading } from "../heading-slug";
+import { GUIDE_DOCS } from "./desktop-guide-copy";
+import { MacDownload } from "./store-parts";
 import { useStoreSite } from "./store-site-flag";
 
 export function DocsSections() {
@@ -14,7 +23,7 @@ export function DocsSections() {
   return (
     <nav
       aria-label={t("docs.navigateAria")}
-      className="border-b border-[var(--docs-border)]"
+      className="border-b border-[var(--docs-border)] lg:hidden"
     >
       <div className="mx-auto flex max-w-site gap-6 overflow-x-auto px-4 sm:px-6">
         {(
@@ -38,65 +47,49 @@ export function DocsSections() {
   );
 }
 
-export function DesktopGuide({ mods = false }: { mods?: boolean }) {
+type GuideId = keyof typeof GUIDE_DOCS;
+
+/** Table of contents entries for the guide's h2 and h3 headings. */
+export function guideToc(id: GuideId) {
+  return GUIDE_DOCS[id].body
+    .split("\n")
+    .map((line) => /^(#{2,3})\s+(.+?)\s*$/.exec(line))
+    .filter((match): match is RegExpExecArray => match !== null)
+    .map(([, hashes = "", text = ""]) => ({
+      id: slugifyHeading(text),
+      label: text,
+      level: hashes.length,
+    }));
+}
+
+export function DesktopGuide({ id }: { id: GuideId }) {
   const t = useT();
   const { locale } = useLocale();
-  const steps = mods
-    ? [
-        [t("guides.review"), t("guides.reviewBody")],
-        [t("guides.preview"), t("guides.previewBody")],
-        [t("guides.keep"), t("guides.keepBody")],
-        [t("guides.custom"), t("guides.customBody")],
-      ]
-    : [
-        [t("guides.install"), t("guides.installBody")],
-        [t("guides.open"), t("guides.openBody")],
-        [t("guides.save"), t("guides.saveBody")],
-      ];
+  const guide = GUIDE_DOCS[id];
+  const docsLocale = docsLocaleFromSegment(locale) ?? DEFAULT_DOCS_LOCALE;
+  const next =
+    id === "app"
+      ? { to: "/docs/mods", label: GUIDE_DOCS.mods.nav }
+      : { to: "/docs", label: t("store.make") };
   return (
-    <main className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 sm:py-16">
-      <article>
-        <h1 className="text-balance text-4xl font-medium tracking-tight sm:text-5xl">
-          {mods ? t("guides.modTitle") : t("guides.appTitle")}
-        </h1>
-        <p className="mt-4 text-lg leading-relaxed text-[var(--fg-secondary)]">
-          {mods ? t("guides.modIntro") : t("guides.appIntro")}
-        </p>
-        <ol className="my-10 list-none space-y-8 p-0">
-          {steps.map(([title, body], i) => (
-            <li key={title} className="flex gap-4">
-              <span
-                aria-hidden="true"
-                className="flex size-7 shrink-0 items-center justify-center rounded-full border border-[var(--docs-border)] font-mono text-sm"
-              >
-                {i + 1}
-              </span>
-              <div>
-                <h2 className="text-xl font-medium">{title}</h2>
-                <p className="mt-2 leading-7 text-[var(--fg-secondary)]">
-                  {body}
-                </p>
-                {!mods && i === 0 && (
-                  <Link
-                    className="mt-3 inline-flex items-center gap-2 underline underline-offset-4"
-                    to={sitePathForLocale("/download", locale)}
-                  >
-                    <IconDownload size={17} />
-                    {t("store.download")}
-                  </Link>
-                )}
-              </div>
-            </li>
-          ))}
-        </ol>
-        <Link
-          className="flex items-center justify-between gap-4 border-t border-[var(--docs-border)] py-5 text-lg font-medium hover:underline"
-          to={sitePathForLocale(mods ? "/docs" : "/docs/mods", locale)}
-        >
-          {mods ? t("store.make") : t("guides.modTitle")}{" "}
-          <IconArrowRight className="shrink-0 rtl:rotate-180" size={20} />
-        </Link>
-      </article>
-    </main>
+    <>
+      <DocContent markdown={guide.head} locale={docsLocale} />
+      {id === "app" && (
+        <div className="my-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <MacDownload />
+          <span className="text-sm text-[var(--fg-secondary)]">
+            {t("downloadPage.platforms.mac.gridPrimary")}
+          </span>
+        </div>
+      )}
+      <DocContent markdown={guide.body} locale={docsLocale} />
+      <Link
+        className="mt-10 flex items-center justify-between gap-4 border-t border-[var(--docs-border)] py-5 text-lg font-medium no-underline hover:underline"
+        to={sitePathForLocale(next.to, locale)}
+      >
+        {next.label}{" "}
+        <IconArrowRight className="shrink-0 rtl:rotate-180" size={20} />
+      </Link>
+    </>
   );
 }

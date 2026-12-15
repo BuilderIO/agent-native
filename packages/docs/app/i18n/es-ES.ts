@@ -15,7 +15,7 @@ const esES = {
     save: "Guarda y vuelve a abrir",
     saveBody:
       "Pulsa ⌘S, elige una carpeta y confirma con Guardar. Si cancelas, vuelve a pulsar ⌘S. Cierra el archivo y comprueba el dibujo con File → Open.",
-    modTitle: "Prueba un mod y revierte el cambio",
+    modTitle: "Personaliza una app con mods",
     modIntro:
       "Un mod modifica la propia aplicación. Prueba Squarer controls en T3 Code sin iniciar sesión.",
     review: "Revisa el cambio",
@@ -32,15 +32,25 @@ const esES = {
       "En una aplicación compatible, elige Make your own mod y describe el cambio. Conecta la IA con Connect AI antes de enviar. Si falta una herramienta, sigue las instrucciones del proveedor y pulsa Retry. Revisa los cambios antes de conservarlos.",
   },
   store: {
-    title: "Describe un cambio. Míralo en la app.",
+    storeName: "Tienda",
+    discover: "Descubrir",
+    appsAndMods: "Apps y mods",
+    seeAllMods: "Ver todos los mods",
+    seeAll: "Ver todo",
+    featured: "Apps destacadas",
+    creative: "Herramientas creativas",
+    productivity: "Productividad",
+    develop: "Desarrollo",
+    modsShelf: "Mods gratis",
+    title: "Apps que se adaptan a ti.",
     tagline:
-      "Descarga apps gratuitas de código abierto. Personalízalas con una instrucción o instala mods de la comunidad.",
-    demo: "Mueve la barra de herramientas arriba en FigCraft para ver más capas en el panel lateral.",
-    steps: "Explora {{total}} apps de código abierto.",
+      "Empieza con apps gratuitas de código abierto. Instala mods de la comunidad o dile a tu agente qué cambiar.",
+    demo: "Instala dos mods en FigCraft y pide a Claude una herramienta para editar solo el texto.",
+    steps: "Una tienda llena de apps gratuitas.",
     start:
-      "Dibuja diagramas en Excalidraw, edita fotos en PhotoCraft o desarrolla software con T3 Code.",
+      "Del primer boceto al montaje final, encuentra herramientas que puedes personalizar.",
     browseAll: "Ver todas las aplicaciones",
-    mods: "Vista previa de la tienda de mods",
+    mods: "Mods gratuitos",
     create: "Crea tu propia aplicación.",
     framework:
       "Con el framework de Agent-Native, personas y agentes usan las mismas herramientas y datos para personalizar la aplicación juntos.",
@@ -48,8 +58,7 @@ const esES = {
     download: "Descargar para macOS",
     browse: "Explorar aplicaciones",
     apps: "Aplicaciones",
-    intro:
-      "Explora {{total}} aplicaciones de código abierto. La compatibilidad con escritorio varía.",
+    intro: "Explora apps gratuitas de código abierto.",
     search: "Buscar aplicaciones",
     results: "Resultados",
     more: "Más aplicaciones",
@@ -69,12 +78,15 @@ const esES = {
     pause: "Pausar demo de {{app}}",
     play: "Reproducir demo de {{app}}",
     view: "Ver app",
-    selectionTitle: "Edita con un comentario.",
+    promptTitle: "Describe un cambio y mira el resultado.",
+    promptBody:
+      "Dile a tu agente lo que quieres con tus propias palabras y observa cómo modifica la app.",
+    selectionTitle: "Un agente para todas tus apps.",
     selectionBody:
-      "Selecciona el sol en FigCraft y pídele a @Claude que lo pinte de violeta. El resto del cartel queda intacto.",
-    installTitle: "Instala mods de la comunidad.",
+      "Menciona a @Claude en FigCraft para cambiar el cartel y añadirlo a tu presentación sin exportar archivos.",
+    installTitle: "Elige tus mods e instálalos juntos.",
     installBody:
-      "Con Simple Sidebar en T3 Code puedes fijar chats y ver cuáles esperan respuesta.",
+      "Añade a T3 Code una barra lateral sencilla y una bandeja de chats pendientes en una sola instalación.",
     sidebarMod: "Fija chats y detecta respuestas de un vistazo.",
     pickerMod: "Señala al agente qué elemento de la página debe cambiar.",
     cornersMod: "Redondea menos las esquinas de botones y campos.",
@@ -700,7 +712,7 @@ const esES = {
       body: "El agente y la UI comparten las mismas capacidades. Usa tu propio LLM y despliega donde quieras.",
     },
     footer: {
-      tagline: "El framework de aplicaciones agentic.",
+      tagline: "Apps que se adaptan a ti.",
       framework: "Framework",
       ecosystem: "Ecosistema",
       community: "Comunidad",

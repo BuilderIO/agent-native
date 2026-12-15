@@ -67,12 +67,12 @@ import {
   docsMarkdownPathForPath,
 } from "./components/docs-seo";
 import { DocsSections } from "./components/store-site/desktop-guides";
+import { STORE_META } from "./components/store-site/store-meta";
 import { SnackbarProvider } from "./components/website-redesign/ds/snackbar";
 import { Footer } from "./components/website-redesign/footer";
 import { SiteHeader } from "./components/website-redesign/site-header";
 import { isStaleDocsChunkError } from "./docs-error-classification.js";
 import { docsI18nCatalog, loadDocsMessages } from "./i18n";
-import { defaultSocialImageMeta } from "./seo";
 import {
   AssistantLoadingProvider,
   AssistantReadyProvider,
@@ -270,25 +270,7 @@ export const links = () => [
   { rel: "apple-touch-icon", href: "/logo192.png", type: "image/png" },
 ];
 
-export const meta = () => [
-  { title: "Agent-Native — The Agentic Application Framework" },
-  {
-    name: "description",
-    content:
-      "Build autonomous agents with intuitive UIs. Define each capability once for the agent, UI, APIs, and integrations. Open-source TypeScript.",
-  },
-  ...defaultSocialImageMeta(),
-  {
-    property: "og:title",
-    content: "Agent-Native — The Agentic Application Framework",
-  },
-  {
-    property: "og:description",
-    content:
-      "Build autonomous agents with intuitive UIs. Define each capability once for the agent, UI, APIs, and integrations. Open-source TypeScript.",
-  },
-  { property: "og:type", content: "website" },
-];
+export const meta = () => STORE_META.home;
 
 function DocsChrome({ children }: { children: React.ReactNode }) {
   const { starCount } = useRootLocaleData();

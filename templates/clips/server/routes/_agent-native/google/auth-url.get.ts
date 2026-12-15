@@ -1,4 +1,6 @@
 import {
+  DESKTOP_OAUTH_HANDOFF_HEADER,
+  desktopOAuthHandoffScheme,
   encodeOAuthState,
   getSession,
   isElectron,
@@ -85,6 +87,9 @@ export default defineEventHandler(async (event: H3Event) => {
       return { error: "Invalid desktop exchange challenge." };
     }
     const desktopWebview = desktop && q.webview === "1" && !calendarConnect;
+    const handoffScheme = desktopOAuthHandoffScheme(
+      getHeader(event, DESKTOP_OAUTH_HANDOFF_HEADER),
+    );
     let desktopVerifierHash: string | undefined;
     let desktopBrowserBindingHash: string | undefined;
     if (flowId && !calendarConnect) {
@@ -99,6 +104,15 @@ export default defineEventHandler(async (event: H3Event) => {
       }
       try {
         if (desktopWebview) {
+          desktopBrowserBindingHash = prepareDesktopOAuthBrowserBinding(event);
+          desktopVerifierHash = await registerDesktopExchange(
+            flowId,
+            verifier,
+            desktopBrowserBindingHash,
+          );
+        } else if (handoffScheme) {
+          // Desktop runs consent in the system browser and finishes the flow in its own session,
+          // so the callback needs the same browser binding the shared auth route sets.
           desktopBrowserBindingHash = prepareDesktopOAuthBrowserBinding(event);
           desktopVerifierHash = await registerDesktopExchange(
             flowId,
@@ -153,6 +167,10 @@ export default defineEventHandler(async (event: H3Event) => {
           : undefined,
       desktopVerifierHash,
       desktopBrowserBindingHash,
+      handoffScheme:
+        desktopVerifierHash && desktopBrowserBindingHash && !desktopWebview
+          ? handoffScheme
+          : undefined,
     });
     const oauthState = wrapNetlifyPreviewGoogleOAuthState(event, state);
 

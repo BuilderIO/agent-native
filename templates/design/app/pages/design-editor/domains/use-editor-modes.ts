@@ -15,6 +15,7 @@ import { parsePenNodes } from "@shared/pen-path";
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { flushSync } from "react-dom";
 
+import type { RefreshChoice } from "@/components/design/FrameChangeMenu";
 import { isShowKeyboardShortcutsHotkey } from "@/hooks/useDesignHotkeys";
 import { prettyScreenName } from "@/lib/screen-names";
 
@@ -682,13 +683,16 @@ export function useEditorModes({
   const [pendingRefreshFrameId, setPendingRefreshFrameId] = useState<
     string | null
   >(null);
+  const [pendingRefreshChoice, setPendingRefreshChoice] =
+    useState<RefreshChoice>("keep");
   const clearPendingRefreshFrame = useCallback(
     () => setPendingRefreshFrameId(null),
     [],
   );
   const refreshAppFrame = useCallback(
-    (frameId: string) => {
+    (frameId: string, choice: RefreshChoice) => {
       setPendingRefreshFrameId(frameId);
+      setPendingRefreshChoice(choice);
       openAppFrameInInteract(frameId);
     },
     [openAppFrameInInteract],
@@ -1576,6 +1580,7 @@ export function useEditorModes({
     openAppFrameInInteract,
     refreshAppFrame,
     pendingRefreshFrameId,
+    pendingRefreshChoice,
     clearPendingRefreshFrame,
     appFrameRefresh,
     appFrameLabels,

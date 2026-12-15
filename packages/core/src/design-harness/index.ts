@@ -31,6 +31,7 @@ export type {
   DiagnosticsContrastEntry,
   DiagnosticsOverflowEntry,
   DiagnosticsTargetBounds,
+  DiagnosticsUnmeasuredContrastEntry,
   DiagnosticsZeroSizeEntry,
   PageDiagnostics,
 } from "./page-diagnostics.js";

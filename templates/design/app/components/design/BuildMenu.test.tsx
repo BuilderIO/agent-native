@@ -18,7 +18,19 @@ vi.mock("@agent-native/toolkit/ui/base-ui/toast", () => ({
 }));
 vi.mock("@agent-native/core/client/hooks", () => ({
   useActionMutation: () => ({ mutate: mocks.mutate, isPending: false }),
-  useActionQuery: () => ({ data: { batch: mocks.batch } }),
+  useActionQuery: () => {
+    const batch = mocks.batch as {
+      changes: { key: string; status: string }[];
+    } | null;
+    return {
+      data: {
+        batch,
+        statusByKey: Object.fromEntries(
+          (batch?.changes ?? []).map((c) => [c.key, c.status]),
+        ),
+      },
+    };
+  },
 }));
 vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
