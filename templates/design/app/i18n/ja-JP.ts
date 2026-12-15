@@ -1395,7 +1395,7 @@ export default {
         "{{name}} を更新しました: {{landed}} 件反映、{{missed}} 件未反映",
       pending: "保留中 {{count}} 件",
       pendingHint:
-        "まだコードに反映されていないこのフレームの編集です。Build メニューから反映してください。",
+        "キャンバスで編集済み。これらの編集はアプリのコードにはありません。",
       codeChanged: "コード変更あり",
       codeChangedHint:
         "エージェントがこのフレームのコードを変更しました。Interact で開くか、キャンバスのコピーを更新してください。",
@@ -1775,10 +1775,11 @@ export default {
       statusMissed: "反映されず",
       statusSent: "更新待ち",
       statusFailed: "適用されていません",
-      switchTitle: "ビルドしていない変更を残して移動しますか？",
-      switchDescription: "まだアプリのコードにない変更: {{count}} 件。",
-      stay: "とどまる",
       discard: "破棄",
+      checkAppTitle: "この変更を再試行しますか?",
+      checkAppDescription:
+        "Builder がまだこの変更を適用している可能性があります。先にアプリを確認してください。",
+      checkAppCancel: "キャンセル",
       textFromData:
         "このテキストはデータから来ています。変更はエージェントに依頼してください。",
       askAgent: "エージェントに依頼",
@@ -1823,6 +1824,10 @@ export default {
       askAgent: "エージェントに質問",
       more: "その他のツール",
       options: "{{tool}}のオプション",
+    },
+    orgAutoSwitch: {
+      switched: "{{org}} に切り替えました",
+      failed: "組織を切り替えられませんでした",
     },
     toolHint: {
       done: "完了",
@@ -2642,6 +2647,9 @@ export default {
     decideDescription: "判断して進めてください。",
   },
   promptDialog: {
+    experiment: "発想を広げる",
+    experimentHint:
+      "要件を守りながら、より大胆なレイアウトや操作方法を探ります。",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets 画像ピッカー",
     loadingAssetsPicker: "Assets ピッカーをロード中",

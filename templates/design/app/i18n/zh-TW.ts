@@ -1556,7 +1556,7 @@ export default {
       refreshedBuild:
         "已重新整理 {{name}}：{{landed}} 項已生效，{{missed}} 項未生效",
       pending: "{{count}} 項待處理",
-      pendingHint: "此畫框中尚未寫入程式碼的編輯。請從 Build 選單中建置。",
+      pendingHint: "已在畫布上編輯。這些編輯不在應用程式程式碼中。",
       codeChanged: "程式碼已變更",
       codeChangedHint:
         "代理程式變更了此畫框的程式碼。在 Interact 中開啟，或重新整理畫布副本。",
@@ -1928,10 +1928,10 @@ export default {
       statusMissed: "未送達",
       statusSent: "等待重新整理",
       statusFailed: "未套用",
-      switchTitle: "要帶著尚未建置的變更離開嗎？",
-      switchDescription: "尚未進入應用程式程式碼的變更：{{count}} 項。",
-      stay: "留下",
       discard: "捨棄",
+      checkAppTitle: "重試此變更？",
+      checkAppDescription: "Builder 可能仍在套用此變更。請先檢查應用程式。",
+      checkAppCancel: "取消",
       textFromData: "此文字來自資料。請讓代理來修改。",
       askAgent: "詢問代理",
     },
@@ -1972,6 +1972,10 @@ export default {
       askAgent: "詢問代理",
       more: "更多工具",
       options: "{{tool}}選項",
+    },
+    orgAutoSwitch: {
+      switched: "已切換到 {{org}}",
+      failed: "無法切換組織",
     },
     toolHint: {
       done: "完成",
@@ -2703,6 +2707,8 @@ export default {
     decideDescription: "用判斷力繼續推進。",
   },
   promptDialog: {
+    experiment: "發散創意",
+    experimentHint: "在符合需求的前提下，探索更大膽的版面配置和互動方式。",
     template: "範本",
     blank: "空白",
     builtIn: "內建",

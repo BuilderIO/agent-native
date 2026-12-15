@@ -1415,7 +1415,7 @@ export default {
         "{{name}} actualisé : {{landed}} appliqués, {{missed}} manqués",
       pending: "{{count}} en attente",
       pendingHint:
-        "Modifications de ce cadre qui ne sont pas encore dans le code. Appliquez-les depuis le menu Build.",
+        "Modifié sur le canevas. Ces modifications ne figurent pas dans le code de l'application.",
       codeChanged: "Code modifié",
       codeChangedHint:
         "Un agent a modifié le code de ce cadre. Ouvrez-le dans Interact ou actualisez la copie du canevas.",
@@ -1796,11 +1796,11 @@ export default {
       statusMissed: "Non reçu",
       statusSent: "En attente d'actualisation",
       statusFailed: "Non appliqué",
-      switchTitle: "Quitter avec des modifications non construites ?",
-      switchDescription:
-        "Modifications pas encore dans le code de l'app : {{count}}.",
-      stay: "Rester",
       discard: "Annuler les modifications",
+      checkAppTitle: "Réessayer ce changement ?",
+      checkAppDescription:
+        "Builder applique peut-être encore ce changement. Vérifiez d'abord l'application.",
+      checkAppCancel: "Annuler",
       textFromData:
         "Ce texte provient de données. Demandez à l'agent de le modifier.",
       askAgent: "Demander à l'agent",
@@ -1846,6 +1846,10 @@ export default {
       askAgent: "Demander à l’agent",
       more: "Plus d’outils",
       options: "Options de {{tool}}",
+    },
+    orgAutoSwitch: {
+      switched: "Vous êtes maintenant dans {{org}}",
+      failed: "Impossible de changer d'organisation",
     },
     toolHint: {
       done: "Terminé",
@@ -2686,6 +2690,9 @@ export default {
     decideDescription: "Faites preuve de jugement et continuez.",
   },
   promptDialog: {
+    experiment: "Explorer",
+    experimentHint:
+      "Explorez des mises en page et des interactions plus audacieuses en respectant vos consignes.",
     assetsTitle: "Assets",
     assetsImagePicker: "Sélecteur d'images Assets",
     loadingAssetsPicker: "Chargement du sélecteur Assets",

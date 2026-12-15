@@ -1398,8 +1398,7 @@ export default {
       refreshedBuild:
         "تم تحديث {{name}}: {{landed}} تم تطبيقها، {{missed}} لم تُطبَّق",
       pending: "{{count}} معلّقة",
-      pendingHint:
-        "تعديلات على هذا الإطار لم تُضف إلى الكود بعد. أنشئها من قائمة الإنشاء.",
+      pendingHint: "تم التعديل على اللوحة. هذه التعديلات ليست في كود التطبيق.",
       codeChanged: "تغيّر الكود",
       codeChangedHint:
         "غيّر وكيل شيفرة هذا الإطار. افتحه في Interact أو حدّث نسخة اللوحة.",
@@ -1764,10 +1763,11 @@ export default {
       statusMissed: "لم يصل",
       statusSent: "بانتظار التحديث",
       statusFailed: "لم يُطبَّق",
-      switchTitle: "المغادرة مع تغييرات غير مبنية؟",
-      switchDescription: "التغييرات التي ليست في كود التطبيق بعد: {{count}}.",
-      stay: "البقاء",
       discard: "تجاهل",
+      checkAppTitle: "إعادة محاولة هذا التغيير؟",
+      checkAppDescription:
+        "قد يكون Builder ما زال يطبّق هذا التغيير. تحقّق من التطبيق أولاً.",
+      checkAppCancel: "إلغاء",
       textFromData: "هذا النص يأتي من البيانات. اطلب من الوكيل تغييره.",
       askAgent: "اسأل الوكيل",
     },
@@ -1810,6 +1810,10 @@ export default {
       askAgent: "اسأل الوكيل",
       more: "أدوات أخرى",
       options: "خيارات {{tool}}",
+    },
+    orgAutoSwitch: {
+      switched: "تم التبديل إلى {{org}}",
+      failed: "تعذّر تبديل المؤسسة",
     },
     toolHint: {
       done: "تم",
@@ -2630,6 +2634,8 @@ export default {
     decideDescription: "استخدم الحكم واستمر.",
   },
   promptDialog: {
+    experiment: "استكشاف",
+    experimentHint: "استكشف تخطيطات وتفاعلات أكثر جرأة مع الالتزام بمتطلباتك.",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets منتقي الصور",
     loadingAssetsPicker: "تحميل منتقي Assets",

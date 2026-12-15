@@ -1379,7 +1379,7 @@ export default {
       refreshed: "{{name}} को ऐप से रीफ़्रेश किया गया",
       refreshedBuild: "{{name}} रीफ़्रेश हुआ: {{landed}} लागू हुए, {{missed}} छूटे",
       pending: "{{count}} लंबित",
-      pendingHint: "इस फ़्रेम के बदलाव जो अभी कोड में नहीं हैं। उन्हें Build मेनू से बनाएँ।",
+      pendingHint: "कैनवास पर संपादित। ये संपादन ऐप के कोड में नहीं हैं।",
       codeChanged: "कोड बदला",
       codeChangedHint:
         "एजेंट ने इस फ़्रेम का कोड बदल दिया। इसे Interact में खोलें या कैनवास कॉपी रीफ़्रेश करें।",
@@ -1747,10 +1747,11 @@ export default {
       statusMissed: "पहुँचा नहीं",
       statusSent: "रीफ़्रेश की प्रतीक्षा में",
       statusFailed: "लागू नहीं हुआ",
-      switchTitle: "बिना बिल्ड किए बदलावों के साथ छोड़ें?",
-      switchDescription: "ऐप के कोड में अभी न आए बदलाव: {{count}}।",
-      stay: "रुकें",
       discard: "छोड़ें",
+      checkAppTitle: "इस बदलाव को फिर से आज़माएँ?",
+      checkAppDescription:
+        "Builder अभी भी यह बदलाव लागू कर रहा हो सकता है। पहले ऐप देखें।",
+      checkAppCancel: "रद्द करें",
       textFromData: "यह टेक्स्ट डेटा से आता है। इसे बदलने के लिए एजेंट से कहें।",
       askAgent: "एजेंट से पूछें",
     },
@@ -1794,6 +1795,10 @@ export default {
       askAgent: "एजेंट से पूछें",
       more: "अन्य टूल",
       options: "{{tool}} विकल्प",
+    },
+    orgAutoSwitch: {
+      switched: "{{org}} पर स्विच किया गया",
+      failed: "संगठन नहीं बदला जा सका",
     },
     toolHint: {
       done: "हो गया",
@@ -2590,6 +2595,8 @@ export default {
     decideDescription: "निर्णय लेकर आगे बढ़ें।",
   },
   promptDialog: {
+    experiment: "नए विकल्प",
+    experimentHint: "अपने निर्देशों के मुताबिक कुछ अलग लेआउट और इंटरैक्शन आज़माएँ।",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets छवि पिकर",
     loadingAssetsPicker: "Assets पिकर लोड हो रहा है",

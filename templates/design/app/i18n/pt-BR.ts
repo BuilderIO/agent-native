@@ -1403,7 +1403,7 @@ export default {
         "{{name}} atualizado: {{landed}} aplicadas, {{missed}} perdidas",
       pending: "{{count}} pendentes",
       pendingHint:
-        "Edições neste quadro que ainda não estão no código. Aplique-as pelo menu Build.",
+        "Editado na tela. Estas edições ainda não estão no código do app.",
       codeChanged: "Código alterado",
       codeChangedHint:
         "Um agente alterou o código deste quadro. Abra-o no Interact ou atualize a cópia do canvas.",
@@ -1783,11 +1783,11 @@ export default {
       statusMissed: "Não chegou",
       statusSent: "Aguardando atualização",
       statusFailed: "Não aplicada",
-      switchTitle: "Sair com alterações não construídas?",
-      switchDescription:
-        "Alterações que ainda não estão no código do app: {{count}}.",
-      stay: "Ficar",
       discard: "Descartar",
+      checkAppTitle: "Tentar novamente esta alteração?",
+      checkAppDescription:
+        "O Builder pode ainda estar aplicando esta alteração. Verifique o app primeiro.",
+      checkAppCancel: "Cancelar",
       textFromData: "Este texto vem de dados. Peça ao agente para alterá-lo.",
       askAgent: "Perguntar ao agente",
     },
@@ -1831,6 +1831,10 @@ export default {
       askAgent: "Perguntar ao agente",
       more: "Mais ferramentas",
       options: "Opções de {{tool}}",
+    },
+    orgAutoSwitch: {
+      switched: "Você mudou para {{org}}",
+      failed: "Não foi possível trocar de organização",
     },
     toolHint: {
       done: "Concluir",
@@ -2661,6 +2665,9 @@ export default {
     decideDescription: "Use julgamento e siga em frente.",
   },
   promptDialog: {
+    experiment: "Explorar",
+    experimentHint:
+      "Explore layouts e interações mais ousados sem fugir do seu pedido.",
     assetsTitle: "Assets",
     assetsImagePicker: "Seletor de imagens Assets",
     loadingAssetsPicker: "Carregando o seletor Assets",

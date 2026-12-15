@@ -1413,7 +1413,7 @@ export default {
         "{{name}} aktualisiert: {{landed}} übernommen, {{missed}} verfehlt",
       pending: "{{count}} ausstehend",
       pendingHint:
-        "Änderungen an diesem Frame, die noch nicht im Code sind. Übernimm sie über das Build-Menü.",
+        "Auf der Arbeitsfläche bearbeitet. Diese Änderungen sind noch nicht im Code der App.",
       codeChanged: "Code geändert",
       codeChangedHint:
         "Ein Agent hat den Code dieses Frames geändert. Öffne ihn in Interact oder aktualisiere die Canvas-Kopie.",
@@ -1795,11 +1795,11 @@ export default {
       statusMissed: "Nicht angekommen",
       statusSent: "Wartet auf Aktualisierung",
       statusFailed: "Nicht angewendet",
-      switchTitle: "Mit nicht gebauten Änderungen verlassen?",
-      switchDescription:
-        "Änderungen, die noch nicht im Code der App sind: {{count}}.",
-      stay: "Bleiben",
       discard: "Verwerfen",
+      checkAppTitle: "Diese Änderung erneut versuchen?",
+      checkAppDescription:
+        "Builder wendet diese Änderung möglicherweise noch an. Prüfe zuerst die App.",
+      checkAppCancel: "Abbrechen",
       textFromData:
         "Dieser Text stammt aus Daten. Bitte den Agenten, ihn zu ändern.",
       askAgent: "Agent fragen",
@@ -1845,6 +1845,10 @@ export default {
       askAgent: "Agent fragen",
       more: "Weitere Werkzeuge",
       options: "Optionen für {{tool}}",
+    },
+    orgAutoSwitch: {
+      switched: "Zu {{org}} gewechselt",
+      failed: "Organisation konnte nicht gewechselt werden",
     },
     toolHint: {
       done: "Fertig",
@@ -2684,6 +2688,9 @@ export default {
     decideDescription: "Urteilsvermögen nutzen und weitermachen.",
   },
   promptDialog: {
+    experiment: "Neue Wege",
+    experimentHint:
+      "Erkunde mutigere Layouts und Interaktionen, die zu deinen Vorgaben passen.",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets-Bildauswahl",
     loadingAssetsPicker: "Assets-Auswahl wird geladen",

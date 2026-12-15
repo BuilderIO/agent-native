@@ -1378,8 +1378,7 @@ export default {
       refreshedBuild:
         "{{name}}을(를) 새로 고쳤습니다: {{landed}}개 반영됨, {{missed}}개 누락됨",
       pending: "대기 중 {{count}}개",
-      pendingHint:
-        "아직 코드에 반영되지 않은 이 프레임의 편집입니다. Build 메뉴에서 반영하세요.",
+      pendingHint: "캔버스에서 편집됨. 이 편집 내용은 아직 앱 코드에 없습니다.",
       codeChanged: "코드 변경됨",
       codeChangedHint:
         "에이전트가 이 프레임의 코드를 변경했습니다. Interact에서 열거나 캔버스 사본을 새로고침하세요.",
@@ -1754,10 +1753,11 @@ export default {
       statusMissed: "반영 안 됨",
       statusSent: "새로 고침 대기 중",
       statusFailed: "적용되지 않음",
-      switchTitle: "빌드하지 않은 변경 사항이 있는 채로 나갈까요?",
-      switchDescription: "아직 앱 코드에 없는 변경 사항: {{count}}개.",
-      stay: "머무르기",
       discard: "삭제",
+      checkAppTitle: "이 변경을 다시 시도할까요?",
+      checkAppDescription:
+        "Builder가 아직 이 변경을 적용하고 있을 수 있습니다. 먼저 앱을 확인하세요.",
+      checkAppCancel: "취소",
       textFromData:
         "이 텍스트는 데이터에서 온 것입니다. 에이전트에게 변경을 요청하세요.",
       askAgent: "에이전트에게 요청",
@@ -1802,6 +1802,10 @@ export default {
       askAgent: "에이전트에게 질문",
       more: "더 많은 도구",
       options: "{{tool}} 옵션",
+    },
+    orgAutoSwitch: {
+      switched: "{{org}}(으)로 전환했습니다",
+      failed: "조직을 전환하지 못했습니다",
     },
     toolHint: {
       done: "완료",
@@ -2612,6 +2616,9 @@ export default {
     decideDescription: "판단해서 계속 진행하세요.",
   },
   promptDialog: {
+    experiment: "발상 확장",
+    experimentHint:
+      "요청 사항을 지키면서 더 과감한 레이아웃과 상호작용을 탐색합니다.",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets 이미지 선택기",
     loadingAssetsPicker: "Assets 선택기 로드 중",

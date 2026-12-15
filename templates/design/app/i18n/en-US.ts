@@ -1320,7 +1320,7 @@ export default {
         "Refreshed {{name}}: {{landed}} landed, {{missed}} missed",
       pending: "{{count}} pending",
       pendingHint:
-        "Edits on this frame that aren't in the code yet. Build them from the Build menu.",
+        "Edited on the canvas. These edits aren't in the app's code.",
       codeChanged: "Code changed",
       codeChangedHint:
         "An agent changed this frame's code. Open it in Interact, or refresh the canvas copy.",
@@ -1696,10 +1696,11 @@ export default {
       statusMissed: "Didn't land",
       statusSent: "Waiting for refresh",
       statusFailed: "Not applied",
-      switchTitle: "Leave with unbuilt changes?",
-      switchDescription: "Changes not in the app's code yet: {{count}}.",
-      stay: "Stay",
       discard: "Discard",
+      checkAppTitle: "Retry this change?",
+      checkAppDescription:
+        "Builder may still be applying this change. Check the app first.",
+      checkAppCancel: "Cancel",
       textFromData: "This text comes from data. Ask the agent to change it.",
       askAgent: "Ask agent",
     },
@@ -1742,6 +1743,10 @@ export default {
       askAgent: "Ask agent",
       more: "More tools",
       options: "{{tool}} options",
+    },
+    orgAutoSwitch: {
+      switched: "Switched to {{org}}",
+      failed: "Could not switch organization",
     },
     toolHint: {
       done: "Done",
@@ -2551,6 +2556,9 @@ export default {
     decideDescription: "Use judgment and keep moving.",
   },
   promptDialog: {
+    experiment: "Diverge",
+    experimentHint:
+      "Explore bolder layouts and interactions while keeping your brief intact.",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets image picker",
     loadingAssetsPicker: "Loading Assets picker",

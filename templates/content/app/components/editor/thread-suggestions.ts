@@ -136,6 +136,21 @@ export function reviewUnits(
   });
 }
 
+export function withReviewUnits<Presentation extends { id: string }>(
+  presentations: Presentation[],
+  suggestions: readonly ResourceSuggestion[],
+): Array<Presentation & { unit?: string }> {
+  const unitOf = new Map(
+    reviewUnits(suggestions).flatMap(({ leader, members }) =>
+      members.map((member) => [member.id, leader.id] as const),
+    ),
+  );
+  return presentations.map((presentation) => {
+    const unit = unitOf.get(presentation.id);
+    return unit ? { ...presentation, unit } : presentation;
+  });
+}
+
 /** Whether these pieces are one decision to the reviewer, however many they are. */
 export function reviewedAsOne(pieces: readonly ResourceSuggestion[]) {
   return reviewUnits(pieces).length === 1;
@@ -254,19 +269,13 @@ export function refreshedProposalMembers(
 ) {
   const pending = suggestions.filter(
     (suggestion) =>
-      suggestion.proposalId === proposalId &&
-      suggestion.status === "pending" &&
-      (!exactMembers || members.some((member) => member.id === suggestion.id)),
+      suggestion.proposalId === proposalId && suggestion.status === "pending",
   );
   if (!exactMembers) return pending;
-  return pending.length === members.length &&
-    pending.every((piece) =>
-      members.some(
-        ({ id, revision }) => id === piece.id && revision === piece.revision,
-      ),
-    )
-    ? pending
-    : null;
+  const exact = members.flatMap(({ id, revision }) =>
+    pending.filter((piece) => piece.id === id && piece.revision === revision),
+  );
+  return exact.length === members.length ? exact : null;
 }
 
 const REVIEW_UNIT_DIFF_TYPE = {
