@@ -139,11 +139,13 @@ function workspaceConnectionsForProviderStatus(
   connections: SerializedWorkspaceConnection[],
   userEmail: string,
 ): SerializedWorkspaceConnection[] {
-  if (providerId !== "bigquery") return connections;
+  if (providerId !== "bigquery" && providerId !== "google_sheets") {
+    return connections;
+  }
   const ownerEmail = userEmail.trim().toLowerCase();
   return connections.filter(
     (connection) =>
-      connection.provider !== "bigquery" ||
+      connection.provider !== providerId ||
       connection.config?.credentialMode !== "oauth" ||
       connection.ownerEmail?.trim().toLowerCase() === ownerEmail,
   );

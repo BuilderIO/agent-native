@@ -714,7 +714,7 @@ export default {
     uploadFile: "फ़ाइल अपलोड करें",
     googleSheetsExport: "Google Sheets निर्यात",
     googleSheetsExportDescription:
-      "साझा Google कनेक्शन के माध्यम से डैशबोर्ड रिपोर्ट को Google Sheets में निर्यात करें।",
+      "अपने Google खाते का उपयोग करके डैशबोर्ड रिपोर्ट को Google Sheets में निर्यात करें।",
     connected: "कनेक्टेड",
     googleSheets: "Google Sheets",
     open: "खुला",
