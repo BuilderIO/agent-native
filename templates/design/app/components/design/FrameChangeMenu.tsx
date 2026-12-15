@@ -97,7 +97,7 @@ export function FrameChangeMenu({
           <MenuItem onClick={onView}>
             {t("designEditor.interactCapture.openInInteract")}
           </MenuItem>
-          {onRefresh && !pending
+          {onRefresh
             ? [
                 <MenuItem key="keep" onClick={() => onRefresh("keep")}>
                   {t("designEditor.interactCapture.refreshKeep")}
