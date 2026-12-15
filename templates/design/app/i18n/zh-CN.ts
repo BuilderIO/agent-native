@@ -1763,6 +1763,10 @@ export default {
       more: "更多工具",
       options: "{{tool}}选项",
     },
+    orgAutoSwitch: {
+      switched: "已切换到 {{org}}",
+      failed: "无法切换组织",
+    },
     toolHint: {
       done: "完成",
       exit: "退出",

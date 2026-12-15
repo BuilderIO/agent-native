@@ -1799,6 +1799,10 @@ export default {
       more: "अन्य टूल",
       options: "{{tool}} विकल्प",
     },
+    orgAutoSwitch: {
+      switched: "{{org}} पर स्विच किया गया",
+      failed: "संगठन नहीं बदला जा सका",
+    },
     toolHint: {
       done: "हो गया",
       exit: "बाहर निकलें",

@@ -1815,6 +1815,10 @@ export default {
       more: "أدوات أخرى",
       options: "خيارات {{tool}}",
     },
+    orgAutoSwitch: {
+      switched: "تم التبديل إلى {{org}}",
+      failed: "تعذّر تبديل المؤسسة",
+    },
     toolHint: {
       done: "تم",
       exit: "خروج",

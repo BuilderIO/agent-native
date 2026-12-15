@@ -1976,6 +1976,10 @@ export default {
       more: "更多工具",
       options: "{{tool}}選項",
     },
+    orgAutoSwitch: {
+      switched: "已切換到 {{org}}",
+      failed: "無法切換組織",
+    },
     toolHint: {
       done: "完成",
       exit: "結束",

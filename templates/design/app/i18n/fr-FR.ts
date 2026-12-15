@@ -1851,6 +1851,10 @@ export default {
       more: "Plus d’outils",
       options: "Options de {{tool}}",
     },
+    orgAutoSwitch: {
+      switched: "Vous êtes maintenant dans {{org}}",
+      failed: "Impossible de changer d'organisation",
+    },
     toolHint: {
       done: "Terminé",
       exit: "Quitter",

@@ -1807,6 +1807,10 @@ export default {
       more: "더 많은 도구",
       options: "{{tool}} 옵션",
     },
+    orgAutoSwitch: {
+      switched: "{{org}}(으)로 전환했습니다",
+      failed: "조직을 전환하지 못했습니다",
+    },
     toolHint: {
       done: "완료",
       exit: "나가기",

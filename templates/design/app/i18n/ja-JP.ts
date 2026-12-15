@@ -1828,6 +1828,10 @@ export default {
       more: "その他のツール",
       options: "{{tool}}のオプション",
     },
+    orgAutoSwitch: {
+      switched: "{{org}} に切り替えました",
+      failed: "組織を切り替えられませんでした",
+    },
     toolHint: {
       done: "完了",
       exit: "終了",
