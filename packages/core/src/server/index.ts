@@ -716,6 +716,8 @@ export {
   oauthCallbackResponse,
   oauthErrorPage,
   oauthDesktopExchangePage,
+  DESKTOP_OAUTH_HANDOFF_HEADER,
+  desktopOAuthHandoffScheme,
   type OAuthStatePayload,
   type OAuthStateDecodeFailureReason,
   type DecodeOAuthStateResult,
