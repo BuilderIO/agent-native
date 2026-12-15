@@ -85,13 +85,6 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Test change scope classifier
-        run: >-
-          node --experimental-strip-types --test
-          scripts/ci-change-scope.test.ts
-          scripts/ci-change-scope-renames.test.ts
-          scripts/ci-build-workspaces.test.ts
-
       - name: Classify changed paths
         id: scope
         env:
@@ -114,6 +107,30 @@ jobs:
             cp scripts/feedback-fix-proof.ts "$RUNNER_TEMP/feedback-proof-gate/feedback-fix-proof.ts"
           fi
           node --experimental-strip-types --no-warnings "$RUNNER_TEMP/feedback-proof-gate/feedback-fix-proof.ts" --has-reports >> "$GITHUB_OUTPUT"
+
+  change-scope-tests:
+    name: Change scope classifier tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+
+      - uses: ./.github/actions/fetch-pr-history
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+
+      - name: Test change scope classifier
+        run: >-
+          node --experimental-strip-types --test
+          scripts/ci-change-scope.test.ts
+          scripts/ci-change-scope-renames.test.ts
+          scripts/ci-build-workspaces.test.ts
 
   test-plan:
     name: Plan fast-test lanes
@@ -1608,29 +1625,21 @@ jobs:
         continue-on-error: ${{ matrix.known_loss == 'true' }}
         working-directory: templates/content
         run: |
-          if [ "$GATE" = "on" ]; then
+          if [ "${{ matrix.gate }}" = "on" ]; then
             export CONTENT_E2E_EMAIL=e2e+autoz-live-body-gate@content.test
-            export AGENT_NATIVE_FEATURE_FLAG_ADMIN_EMAILS="$ADMIN_EMAILS"
+            export AGENT_NATIVE_FEATURE_FLAG_ADMIN_EMAILS="${{ matrix.admin_emails }}"
           fi
-          if [ "$CONVERGENCE" = "true" ]; then
+          if [ "${{ matrix.convergence }}" = "true" ]; then
             export CONTENT_CONVERGENCE_BUILD="$GITHUB_SHA"
-            export CONTENT_CONVERGENCE_REPORT="$RUNNER_TEMP/content-convergence/$GROUP/convergence.jsonl"
+            export CONTENT_CONVERGENCE_REPORT="$RUNNER_TEMP/content-convergence/${{ matrix.group }}/convergence.jsonl"
           fi
           shard=()
-          [ -n "$SHARD" ] && shard=(--shard "$SHARD")
-          # Unquoted on purpose: SPECS and GREP are word lists.
+          [ -n "${{ matrix.shard }}" ] && shard=(--shard "${{ matrix.shard }}")
+          # Unquoted on purpose: specs and grep are word lists.
           BETTER_AUTH_SECRET="$(openssl rand -hex 32)" pnpm exec playwright test \
-            -c e2e/playwright.config.ts $SPECS --workers="$WORKERS" $GREP \
-            "${shard[@]}" --output "test-results/$GROUP"
+            -c e2e/playwright.config.ts ${{ matrix.specs }} --workers="${{ matrix.workers }}" ${{ matrix.grep }} \
+            "${shard[@]}" --output "test-results/${{ matrix.group }}"
         env:
-          GROUP: ${{ matrix.group }}
-          SPECS: ${{ matrix.specs }}
-          WORKERS: ${{ matrix.workers }}
-          GREP: ${{ matrix.grep }}
-          SHARD: ${{ matrix.shard }}
-          GATE: ${{ matrix.gate }}
-          ADMIN_EMAILS: ${{ matrix.admin_emails }}
-          CONVERGENCE: ${{ matrix.convergence }}
           CONTENT_E2E_SERVE_BUILD: "1"
           CONTENT_BASE_URL: http://127.0.0.1:8090
           CONTENT_LIVE_BODY_GATE: ${{ matrix.gate }}
@@ -2172,7 +2181,7 @@ jobs:
 
   build-gate:
     name: Build
-    needs: [change-scope, build, docs-build, typecheck, guards, storybook-tests]
+    needs: [change-scope, change-scope-tests, build, docs-build, typecheck, guards, storybook-tests]
     permissions: {}
     if: always()
     runs-on: ubuntu-latest
@@ -2181,6 +2190,7 @@ jobs:
       - name: Gate on scoped build, typecheck, and security guard results
         env:
           CHANGE_SCOPE_RESULT: ${{ needs.change-scope.result }}
+          CHANGE_SCOPE_TESTS_RESULT: ${{ needs.change-scope-tests.result }}
           DOCS_ONLY: ${{ needs.change-scope.outputs.docs_only }}
           DOCS_BUILD_RESULT: ${{ needs.docs-build.result }}
           BUILD_REQUIRED: ${{ needs.change-scope.outputs.build }}
@@ -2223,6 +2233,10 @@ jobs:
           status=0
           if [[ "$CHANGE_SCOPE_RESULT" != "success" ]]; then
             echo "::error::change-scope did not succeed ($CHANGE_SCOPE_RESULT)"
+            status=1
+          fi
+          if [[ "$CHANGE_SCOPE_TESTS_RESULT" != "success" ]]; then
+            echo "::error::change-scope classifier tests did not succeed ($CHANGE_SCOPE_TESTS_RESULT)"
             status=1
           fi
           require_selector "Docs build" "$DOCS_ONLY" || status=1
