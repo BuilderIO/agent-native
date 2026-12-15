@@ -5,11 +5,8 @@ import { data, useLocation, useNavigate } from "react-router";
 import { useShellSettled } from "../../shell-ready";
 import { sitePathForLocale } from "../docs-locale";
 
-// Render the same site on the server and client in local development, even
-// through forwarded ports. Production still requires an explicit opt-in.
-export const STORE_SITE_ENABLED =
-  (import.meta.env.VITE_STORE_SITE ??
-    (import.meta.env.MODE === "development" ? "true" : "false")) === "true";
+// Render the Store on first load in every build. Only an explicit rollback opts out.
+export const STORE_SITE_ENABLED = import.meta.env.VITE_STORE_SITE !== "false";
 
 // The prerendered header is visible before React Router handles clicks.
 // Forward this visit's opt-in on native navigation until the shell takes over.
