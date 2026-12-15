@@ -13,6 +13,7 @@ const status = vi.hoisted(() => ({
   creditsBilled: null as number | null,
   unreadable: false,
   planDailyLimit: null as number | null,
+  planMonthly: false,
 }));
 
 vi.mock("@agent-native/core/server", async (importOriginal) => ({
@@ -23,8 +24,16 @@ vi.mock("@agent-native/core/server", async (importOriginal) => ({
   }),
   getBuilderCreditUsage: vi.fn(async () => {
     if (status.planDailyLimit === null) throw new Error("usage down");
-    return { quota: { period: "daily", limit: status.planDailyLimit } };
+    return {
+      quota: status.planMonthly
+        ? { period: "monthly", limit: 5000, remaining: 100 }
+        : { period: "daily", limit: status.planDailyLimit },
+    };
   }),
+  getAnStudioKey: vi.fn(async () => ({
+    key: { privateKey: "k", spaceId: "s", builderUserId: "b" },
+    anUserId: "u",
+  })),
 }));
 
 const { resetAppConfigForTests } = await import("@agent-native/core/server");
@@ -71,6 +80,7 @@ describe("AN Studio limits", () => {
     status.creditsBilled = null;
     status.unreadable = false;
     status.planDailyLimit = null;
+    status.planMonthly = false;
     limitHits.length = 0;
     limitUsers.length = 0;
     registerTrackingProvider({
@@ -144,6 +154,12 @@ describe("AN Studio limits", () => {
       assertWithinCreditLimits(owner, { db, now }),
     ).resolves.toBeUndefined();
 
+    status.planMonthly = true;
+    await expect(
+      assertWithinCreditLimits(owner, { db, now }),
+    ).resolves.toBeUndefined();
+
+    status.planMonthly = false;
     status.planDailyLimit = null;
     await expect(
       assertWithinCreditLimits(owner, { db, now }),
