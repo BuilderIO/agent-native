@@ -1773,7 +1773,7 @@ describe("Dispatch NavContent", () => {
       ".dispatch-home-app__open",
     );
     expect(open?.textContent).toContain("Mail");
-    await act(async () => open!.click());
+    await act(async () => open?.click());
 
     expect(
       getChatFirstSurfaceTabsStore("new")
@@ -1809,7 +1809,7 @@ describe("Dispatch NavContent", () => {
       ".dispatch-home-app__open",
     );
     expect(open?.textContent).toContain("Mail");
-    await act(async () => open!.click());
+    await act(async () => open?.click());
 
     expect(
       getChatFirstSurfaceTabsStore("launcher-active-chat")
