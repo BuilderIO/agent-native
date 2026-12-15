@@ -1710,8 +1710,8 @@ export default {
       checkAppDescription:
         "Builder may still be applying this change. Check the app first.",
       checkAppCancel: "Cancel",
-      textFromData: "This text comes from data. Ask the agent to change it.",
-      askAgent: "Ask agent",
+      textFromData:
+        "This text comes from data. Build will change it where that data is defined.",
     },
     signUpToSave: "Sign up",
     signUpToSaveDescription:

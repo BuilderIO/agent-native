@@ -1776,8 +1776,8 @@ export default {
       checkAppDescription:
         "قد يكون Builder ما زال يطبّق هذا التغيير. تحقّق من التطبيق أولاً.",
       checkAppCancel: "إلغاء",
-      textFromData: "هذا النص يأتي من البيانات. اطلب من الوكيل تغييره.",
-      askAgent: "اسأل الوكيل",
+      textFromData:
+        "هذا النص يأتي من البيانات. سيغيّره Build حيث تُعرَّف هذه البيانات.",
     },
     signUpToSave: "سجل",
     signUpToSaveDescription:

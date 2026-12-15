@@ -1811,8 +1811,7 @@ export default {
         "Builder applique peut-être encore ce changement. Vérifiez d'abord l'application.",
       checkAppCancel: "Annuler",
       textFromData:
-        "Ce texte provient de données. Demandez à l'agent de le modifier.",
-      askAgent: "Demander à l'agent",
+        "Ce texte provient de données. Build le modifiera là où ces données sont définies.",
     },
     signUpToSave: "S'inscrire",
     signUpToSaveDescription:

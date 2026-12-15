@@ -1761,8 +1761,8 @@ export default {
       checkAppDescription:
         "Builder अभी भी यह बदलाव लागू कर रहा हो सकता है। पहले ऐप देखें।",
       checkAppCancel: "रद्द करें",
-      textFromData: "यह टेक्स्ट डेटा से आता है। इसे बदलने के लिए एजेंट से कहें।",
-      askAgent: "एजेंट से पूछें",
+      textFromData:
+        "यह टेक्स्ट डेटा से आता है। Build इसे वहीं बदलेगा जहाँ यह डेटा परिभाषित है।",
     },
     signUpToSave: "साइन अप करें",
     signUpToSaveDescription:

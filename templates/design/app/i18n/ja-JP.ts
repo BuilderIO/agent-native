@@ -1790,8 +1790,7 @@ export default {
         "Builder がまだこの変更を適用している可能性があります。先にアプリを確認してください。",
       checkAppCancel: "キャンセル",
       textFromData:
-        "このテキストはデータから来ています。変更はエージェントに依頼してください。",
-      askAgent: "エージェントに依頼",
+        "このテキストはデータから来ています。Buildは、そのデータが定義されている場所で変更します。",
     },
     signUpToSave: "登録",
     signUpToSaveDescription:
