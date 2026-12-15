@@ -2617,6 +2617,21 @@ describe("monorepo-only template files", () => {
     ).toEqual({ dev: "agent-native dev" });
   });
 
+  it("fails the scaffold when the app's build runs a script that imports outside the app", () => {
+    const appDir = writeApp({
+      "scripts/build.ts": `import { run } from "../../../scripts/lib/run.ts";\n`,
+    });
+    fs.writeFileSync(
+      path.join(appDir, "package.json"),
+      JSON.stringify({ scripts: { build: "tsx scripts/build.ts" } }),
+    );
+
+    expect(() => _removeWorkspaceOnlyTemplateWiring(appDir)).toThrow(
+      /"build" script/,
+    );
+    expect(fs.existsSync(path.join(appDir, "scripts/build.ts"))).toBe(true);
+  });
+
   it("fails the scaffold when app runtime code imports outside the app", () => {
     const appDir = writeApp({
       "server/plugins/broker.ts": `export { ids } from "../../../mail/actions/ids.js";\n`,

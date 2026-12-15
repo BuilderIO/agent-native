@@ -1621,9 +1621,13 @@ function removeMonorepoOnlyTestFiles(appDir: string): void {
       `Template source imports files outside the app, so it cannot run once scaffolded: ${runtime.join(", ")}`,
     );
   }
-  for (const file of removed) fs.rmSync(file);
   removeScriptsRunningRemovedFiles(root, [...removed].map(appPath));
+  for (const file of removed) fs.rmSync(file);
 }
+
+// Scripts the app needs to install, build, or run; dev tooling may be dropped.
+const APP_LIFECYCLE_SCRIPT =
+  /^(?:pre|post)?(?:install|prepare|build|dev|start)$/;
 
 function removeScriptsRunningRemovedFiles(
   appDir: string,
@@ -1636,6 +1640,14 @@ function removeScriptsRunningRemovedFiles(
     removedPaths.some((removedPath) => command.includes(removedPath)),
   );
   if (dangling.length === 0) return;
+  const lifecycle = dangling.filter(([name]) =>
+    APP_LIFECYCLE_SCRIPT.test(name),
+  );
+  if (lifecycle.length > 0) {
+    throw new Error(
+      `Template ${lifecycle.map(([name]) => `"${name}"`).join(", ")} script runs a file that imports outside the app, so it cannot run once scaffolded.`,
+    );
+  }
   for (const [name] of dangling) delete scripts[name];
   fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + "\n");
 }
