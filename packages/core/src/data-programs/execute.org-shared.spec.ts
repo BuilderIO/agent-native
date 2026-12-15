@@ -839,7 +839,10 @@ function makeExecution(
   };
 }
 
-function mockQueue(execution: QueuedExecution | null = null) {
+function mockQueue(
+  execution: QueuedExecution | null = null,
+  own: QueuedExecution | null = null,
+) {
   let queued = 0;
   const queue = {
     enqueueSandboxExecution: vi.fn(
@@ -847,10 +850,11 @@ function mockQueue(execution: QueuedExecution | null = null) {
         owner: string;
         orgId: string | null;
         credentialPolicy?: typeof SHARED_READ_POLICY | null;
+        allowedActionNames?: readonly string[];
       }) => ({ execution: { id: `exec_${++queued}` } }),
     ),
     getSandboxExecutionInternal: vi.fn(async () => execution),
-    getSandboxExecutionForOwner: vi.fn(async () => null),
+    getSandboxExecutionForOwner: vi.fn(async () => own),
     discardSandboxExecutionOutput: vi.fn(async () => undefined),
   };
   vi.doMock("../coding-tools/sandbox/index.js", () => queue);
@@ -1291,5 +1295,326 @@ describe("org-shared background data program runs", () => {
     });
     expect(archived).toMatchObject({ ok: false, error: { code: "archived" } });
     expect(queue.enqueueSandboxExecution).toHaveBeenCalledTimes(1);
+  });
+
+  it("sends a viewer with their own key to their own run, which reports the refresh they queued", async () => {
+    const { shared, viewer } = await hashes();
+    storeMocks.getLatestSuccessfulRun.mockImplementation(
+      async (_id: string, hash: string) =>
+        hash === shared
+          ? sharedRun({ startedAt: STALE_AT, finishedAt: STALE_AT })
+          : hash === viewer
+            ? makeRun({ id: "dpr_own", rowsJson: JSON.stringify([{ own: 1 }]) })
+            : null,
+    );
+    storeMocks.getActiveRun.mockImplementation(
+      async (_id: string, hash: string) =>
+        hash === viewer
+          ? makeRun({
+              id: "dpr_own_queued",
+              status: "queued",
+              executionId: "exec_own",
+              rowsJson: null,
+            })
+          : null,
+    );
+    credentialMocks.resolveCredentialDetailed.mockResolvedValue({
+      value: "personal",
+      scope: "user",
+      scopeId: VIEWER,
+    });
+    const queue = mockQueue(null, makeExecution({ status: "running" }));
+    const { runDataProgram } = await loadExecute();
+
+    const result = await runDataProgram({
+      programId: PROGRAM_ID,
+      ctx: { userEmail: VIEWER, orgId: ORG },
+      triggeredBy: "panel_view",
+    });
+
+    expect(result).toMatchObject({
+      ok: true,
+      stale: true,
+      refreshPending: true,
+      rows: [{ own: 1 }],
+    });
+    expect(queue.enqueueSandboxExecution).not.toHaveBeenCalled();
+  });
+
+  it("answers with the org run's failure and its last rows when the org's last refresh failed", async () => {
+    const { shared } = await hashes();
+    storeMocks.getLatestSuccessfulRun.mockImplementation(
+      async (_id: string, hash: string) =>
+        hash === shared
+          ? sharedRun({
+              startedAt: Date.now() - 20_000,
+              finishedAt: Date.now() - 19_000,
+            })
+          : null,
+    );
+    const failedRun = makeRun({
+      status: "failed",
+      errorCode: "shared_run_failed",
+      errorMessage: "program_error",
+      startedAt: Date.now() - 10_000,
+      finishedAt: Date.now() - 9_000,
+    });
+    storeMocks.getLatestFinishedRunOutcome.mockImplementation(
+      async (_id: string, hash: string) => (hash === shared ? failedRun : null),
+    );
+    const queue = mockQueue();
+    const { runDataProgram } = await loadExecute();
+
+    const result = await runDataProgram({
+      programId: PROGRAM_ID,
+      ctx: { userEmail: VIEWER, orgId: ORG },
+      triggeredBy: "panel_view",
+    });
+    expect(result).toMatchObject({
+      ok: false,
+      error: { code: "program_error" },
+      lastGoodRun: { rows: [{ shared: true }] },
+    });
+
+    failedRun.errorMessage = "Error: token ghp_secret rejected";
+    const unreadable = await runDataProgram({
+      programId: PROGRAM_ID,
+      ctx: { userEmail: VIEWER, orgId: ORG },
+      triggeredBy: "panel_view",
+    });
+    expect(unreadable).toMatchObject({
+      ok: false,
+      error: { code: "sandbox_error" },
+    });
+    expect(JSON.stringify(unreadable)).not.toContain("ghp_secret");
+    expect(queue.enqueueSandboxExecution).not.toHaveBeenCalled();
+  });
+
+  it("records the org's queued run as starting when the program was read, not after", async () => {
+    const { shared } = await hashes();
+    vi.useFakeTimers({ now: 1_000_000, toFake: ["Date"] });
+    storeMocks.getDataProgram.mockImplementation(async () => {
+      vi.setSystemTime(1_005_000);
+      return makeProgram({ background: true });
+    });
+    mockQueue();
+    const { runDataProgram } = await loadExecute();
+
+    await runDataProgram({
+      programId: PROGRAM_ID,
+      ctx: { userEmail: VIEWER, orgId: ORG },
+      triggeredBy: "panel_view",
+    });
+
+    expect(storeMocks.recordDataProgramRun).toHaveBeenCalledWith(
+      expect.objectContaining({ paramsHash: shared, startedAt: 1_000_000 }),
+    );
+  });
+
+  it("queues a new org run when the one in flight started before the program was saved", async () => {
+    const { shared } = await hashes();
+    storeMocks.getDataProgram.mockResolvedValue(
+      makeProgram({
+        background: true,
+        updatedAt: new Date(Date.now() - 1_000).toISOString(),
+      }),
+    );
+    storeMocks.getActiveRun.mockImplementation(
+      async (_id: string, hash: string) =>
+        hash === shared
+          ? makeRun({
+              id: "dpr_before_save",
+              status: "queued",
+              executionId: "exec_before_save",
+              rowsJson: null,
+              startedAt: Date.now() - 5_000,
+            })
+          : null,
+    );
+    const queue = mockQueue(makeExecution({ status: "running" }));
+    const { runDataProgram } = await loadExecute();
+
+    await runDataProgram({
+      programId: PROGRAM_ID,
+      ctx: { userEmail: VIEWER, orgId: ORG },
+      triggeredBy: "panel_view",
+    });
+
+    expect(queue.enqueueSandboxExecution).toHaveBeenCalledTimes(1);
+    expect(storeMocks.recordDataProgramRun).toHaveBeenCalledWith(
+      expect.objectContaining({ paramsHash: shared, status: "queued" }),
+    );
+  });
+
+  it("tries the org run again after a save, whatever the credentials the run before it read", async () => {
+    const { shared } = await hashes();
+    storeMocks.getDataProgram.mockResolvedValue(
+      makeProgram({
+        background: true,
+        updatedAt: new Date(Date.now() - 1_000).toISOString(),
+      }),
+    );
+    storeMocks.getLatestSuccessfulRun.mockImplementation(
+      async (_id: string, hash: string) =>
+        hash === shared
+          ? sharedRun({
+              startedAt: Date.now() - 60_000,
+              finishedAt: Date.now() - 59_000,
+            })
+          : null,
+    );
+    credentialMocks.resolveCredentialDetailed.mockResolvedValue({
+      value: "personal",
+      scope: "user",
+      scopeId: VIEWER,
+    });
+    const queue = mockQueue();
+    const { runDataProgram } = await loadExecute();
+
+    const result = await runDataProgram({
+      programId: PROGRAM_ID,
+      ctx: { userEmail: VIEWER, orgId: ORG },
+      triggeredBy: "panel_view",
+    });
+
+    expect(result).not.toMatchObject({ rows: [{ shared: true }] });
+    expect(queue.enqueueSandboxExecution).toHaveBeenCalledTimes(1);
+    expect(queue.enqueueSandboxExecution).toHaveBeenCalledWith(
+      expect.objectContaining({ credentialPolicy: SHARED_READ_POLICY }),
+    );
+    expect(storeMocks.recordDataProgramRun).toHaveBeenCalledWith(
+      expect.objectContaining({ paramsHash: shared }),
+    );
+  });
+
+  it("keeps the request's allowed actions on the org's queued run and a viewer's own", async () => {
+    const queue = mockQueue();
+    const { runDataProgram } = await loadExecute();
+    const { runWithRequestContext } =
+      await import("../server/request-context.js");
+    const allowed = { run: { allowedActionNames: ["list-repos"] } };
+
+    await runWithRequestContext(
+      { userEmail: VIEWER, orgId: ORG, ...allowed },
+      () =>
+        runDataProgram({
+          programId: PROGRAM_ID,
+          ctx: { userEmail: VIEWER, orgId: ORG },
+          triggeredBy: "panel_view",
+        }),
+    );
+    await runWithRequestContext({ userEmail: VIEWER, ...allowed }, () =>
+      runDataProgram({
+        programId: PROGRAM_ID,
+        ctx: { userEmail: VIEWER, orgId: null },
+        triggeredBy: "panel_view",
+      }),
+    );
+
+    expect(queue.enqueueSandboxExecution).toHaveBeenCalledTimes(2);
+    expect(queue.enqueueSandboxExecution).toHaveBeenNthCalledWith(
+      1,
+      expect.objectContaining({
+        credentialPolicy: SHARED_READ_POLICY,
+        allowedActionNames: ["list-repos"],
+      }),
+    );
+    expect(queue.enqueueSandboxExecution).toHaveBeenNthCalledWith(
+      2,
+      expect.objectContaining({
+        orgId: null,
+        allowedActionNames: ["list-repos"],
+      }),
+    );
+  });
+
+  it("retires an org run whose sandbox execution is gone and queues a new one", async () => {
+    const { shared } = await hashes();
+    let retired = false;
+    storeMocks.getActiveRun.mockImplementation(
+      async (_id: string, hash: string) =>
+        hash === shared && !retired
+          ? makeRun({
+              id: "dpr_lost",
+              status: "queued",
+              executionId: "exec_lost",
+              rowsJson: null,
+            })
+          : null,
+    );
+    storeMocks.updateDataProgramRun.mockImplementation(async () => {
+      retired = true;
+      return true;
+    });
+    const queue = mockQueue(null);
+    const { runDataProgram } = await loadExecute();
+
+    const result = await runDataProgram({
+      programId: PROGRAM_ID,
+      ctx: { userEmail: VIEWER, orgId: ORG },
+      triggeredBy: "panel_view",
+    });
+
+    expect(storeMocks.updateDataProgramRun).toHaveBeenCalledWith(
+      "dpr_lost",
+      expect.objectContaining({
+        status: "failed",
+        errorCode: "sandbox_error",
+        onlyIfActive: true,
+      }),
+    );
+    expect(queue.enqueueSandboxExecution).toHaveBeenCalledTimes(1);
+    expect(result).toMatchObject({
+      ok: false,
+      error: { code: "background_pending" },
+    });
+  });
+
+  it("queues nothing and reports no refresh while the org's queued run can't be checked", async () => {
+    const { shared } = await hashes();
+    storeMocks.getActiveRun.mockImplementation(
+      async (_id: string, hash: string) =>
+        hash === shared
+          ? makeRun({
+              id: "dpr_queued",
+              status: "queued",
+              executionId: "exec_shared",
+              rowsJson: null,
+            })
+          : null,
+    );
+    storeMocks.getLatestSuccessfulRun.mockImplementation(
+      async (_id: string, hash: string) =>
+        hash === shared
+          ? sharedRun({ startedAt: STALE_AT, finishedAt: STALE_AT })
+          : null,
+    );
+    const queue = mockQueue();
+    queue.getSandboxExecutionInternal.mockRejectedValue(new Error("db down"));
+    const { runDataProgram } = await loadExecute();
+
+    const withRows = await runDataProgram({
+      programId: PROGRAM_ID,
+      ctx: { userEmail: VIEWER, orgId: ORG },
+      triggeredBy: "panel_view",
+    });
+    expect(withRows).toMatchObject({
+      ok: true,
+      stale: true,
+      rows: [{ shared: true }],
+    });
+    expect(withRows).not.toHaveProperty("refreshPending");
+
+    storeMocks.getLatestSuccessfulRun.mockResolvedValue(null);
+    const withoutRows = await runDataProgram({
+      programId: PROGRAM_ID,
+      ctx: { userEmail: VIEWER, orgId: ORG },
+      triggeredBy: "panel_view",
+    });
+    expect(withoutRows).toMatchObject({
+      ok: false,
+      error: { code: "sandbox_error" },
+    });
+    expect(queue.enqueueSandboxExecution).not.toHaveBeenCalled();
   });
 });

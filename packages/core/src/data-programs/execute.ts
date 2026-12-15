@@ -24,6 +24,7 @@ import {
   CredentialUseLedger,
   type CredentialUse,
 } from "../credentials/use-ledger.js";
+import { getRequestRunContext } from "../server/request-context.js";
 import { resolveAccess, type AccessContext } from "../sharing/access.js";
 import {
   buildDataProgramPrelude,
@@ -491,6 +492,7 @@ export async function runDataProgram(
     };
   }
 
+  const programReadAt = Date.now();
   const program = await getDataProgram(
     args.programId,
     args.appId,
@@ -541,6 +543,7 @@ export async function runDataProgram(
           sharing,
           paramsHash,
           timeoutMs,
+          programReadAt,
         )
       : null;
     return shared ?? runBackgroundProgram(program, args, paramsHash, timeoutMs);
@@ -1295,6 +1298,7 @@ async function runBackgroundProgram(
         orgId: args.ctx.orgId ?? null,
         caller:
           origin && isOutsideAgentCall({ caller: origin }) ? origin : null,
+        allowedActionNames: getRequestRunContext()?.allowedActionNames,
       });
       await recordDataProgramRun({
         programId: program.id,
@@ -1365,59 +1369,87 @@ async function runSharedBackgroundProgram(
   sharing: OrgSharing,
   viewerParamsHash: string,
   timeoutMs: number,
+  programReadAt: number,
 ): Promise<DataProgramResult | null> {
   const deadline = Date.now() + timeoutMs;
   const backgroundTimeout = Math.max(timeoutMs, BACKGROUND_TIMEOUT_MS);
-  const active = await settleSharedBackgroundRun(program, sharing);
+  const savedAt = Date.parse(program.updatedAt);
+  const settled = await settleSharedBackgroundRun(program, sharing);
+  const unknown = settled.state === "unknown";
   const inFlight =
-    active !== null && Date.now() - active.startedAt < backgroundTimeout;
-
-  if (!args.forceRefresh) {
-    const hit = await resolveSharedCacheHit(
-      program,
-      args,
-      sharing,
-      timeoutMs,
-      deadline,
-    );
-    if (hit) {
-      return inFlight ? { ...hit, stale: true, refreshPending: true } : hit;
-    }
-    const cached = await resolveCacheHit(program, viewerParamsHash);
-    if (cached) return cached;
-  }
+    !unknown &&
+    settled.active !== null &&
+    settled.active.startedAt >= savedAt &&
+    Date.now() - settled.active.startedAt < backgroundTimeout;
 
   const lastShared = await getLatestSuccessfulRun(
     program.id,
     sharing.paramsHash,
   );
   const uses = parseCredentialUses(lastShared?.credentialUsesJson);
+  const sharedRows = lastShared && uses ? lastGoodFromRun(lastShared) : null;
+  let sameCredentials: Promise<boolean> | null = null;
+  const readsSharedRows = () => {
+    sameCredentials ??= uses
+      ? viewerReadsSameCredentials({
+          uses,
+          viewer: sharing.viewer,
+          appId: args.appId ?? program.appId,
+          signal: viewerCheckSignal(deadline, timeoutMs),
+        })
+      : Promise.resolve(false);
+    return sameCredentials;
+  };
+
+  if (!args.forceRefresh) {
+    const failedCode = inFlight
+      ? null
+      : await recentSharedFailure(program, sharing);
+    if (failedCode) {
+      if (!sharedRows || !(await readsSharedRows())) return null;
+      return failure(
+        failedCode,
+        "This data program's last run for the org failed, so these rows are from the run before it.",
+        sharedRows,
+      );
+    }
+    const hit = lastShared ? cacheHitFrom(program, lastShared) : null;
+    if (hit && (await readsSharedRows())) {
+      return inFlight ? { ...hit, stale: true, refreshPending: true } : hit;
+    }
+  }
+
   const plan = await planSharedBackgroundRun(
     program,
     args,
     sharing,
-    lastShared,
-    inFlight,
+    lastShared && lastShared.startedAt >= savedAt ? uses : null,
     timeoutMs,
     deadline,
   );
   if (plan === "per_viewer") return null;
-  const pending =
-    plan === "pending" ||
-    (await queueSharedBackgroundRun(program, args, sharing, backgroundTimeout));
 
-  const sharedRows = uses && lastShared ? lastGoodFromRun(lastShared) : null;
-  if (
-    lastShared &&
-    uses &&
-    sharedRows &&
-    (await viewerReadsSameCredentials({
-      uses,
-      viewer: sharing.viewer,
-      appId: args.appId ?? program.appId,
-      signal: viewerCheckSignal(deadline, timeoutMs),
-    }))
-  ) {
+  if (!args.forceRefresh) {
+    const own = await resolveCacheHit(program, viewerParamsHash);
+    if (own) {
+      if (await getActiveRun(program.id, viewerParamsHash)) return null;
+      return inFlight ? { ...own, stale: true, refreshPending: true } : own;
+    }
+  }
+
+  const queued =
+    !unknown &&
+    !inFlight &&
+    (await queueSharedBackgroundRun(
+      program,
+      args,
+      sharing,
+      backgroundTimeout,
+      programReadAt,
+    ));
+  const pending = inFlight || queued;
+
+  if (lastShared && sharedRows && (await readsSharedRows())) {
     return {
       ok: true,
       rows: sharedRows.rows,
@@ -1430,7 +1462,7 @@ async function runSharedBackgroundProgram(
       runId: lastShared.id,
     };
   }
-  if (!pending) return null;
+  if (!pending && !unknown) return null;
 
   const own = await getLatestSuccessfulRun(program.id, viewerParamsHash);
   const ownRows = own ? lastGoodFromRun(own) : null;
@@ -1441,27 +1473,69 @@ async function runSharedBackgroundProgram(
       schema: ownRows.schema,
       truncated: ownRows.truncated,
       stale: true,
-      refreshPending: true,
+      ...(pending ? { refreshPending: true } : {}),
       cacheHit: true,
       asOfMs: ownRows.asOfMs,
       runId: own.id,
     };
   }
-  return failure(
-    "background_pending",
-    "This data program is running in the background and has not produced a result yet.",
+  return unknown
+    ? failure(
+        "sandbox_error",
+        "This data program's background run couldn't be checked. Try again.",
+      )
+    : failure(
+        "background_pending",
+        "This data program is running in the background and has not produced a result yet.",
+      );
+}
+
+const BACKGROUND_FAILURE_CODES: ReadonlySet<string> = new Set([
+  "timeout",
+  "emit_missing",
+  "emit_shape_invalid",
+  "program_error",
+  "sandbox_error",
+  "run_code_unavailable",
+  "result_too_large",
+] satisfies DataProgramErrorCode[]);
+
+function isBackgroundFailureCode(
+  value: string | null,
+): value is DataProgramErrorCode {
+  return value !== null && BACKGROUND_FAILURE_CODES.has(value);
+}
+
+async function recentSharedFailure(
+  program: DataProgramRow,
+  sharing: OrgSharing,
+): Promise<DataProgramErrorCode | null> {
+  const latest = await getLatestFinishedRunOutcome(
+    program.id,
+    sharing.paramsHash,
   );
+  if (latest?.errorCode !== SHARED_RUN_FAILED) return null;
+  if (latest.startedAt < Date.parse(program.updatedAt)) return null;
+  const asOf = latest.finishedAt ?? latest.startedAt;
+  if (
+    program.refreshMode !== "manual" &&
+    Date.now() - asOf >= program.refreshTtlMs
+  ) {
+    return null;
+  }
+  return isBackgroundFailureCode(latest.errorMessage)
+    ? latest.errorMessage
+    : "sandbox_error";
 }
 
 async function planSharedBackgroundRun(
   program: DataProgramRow,
   args: RunDataProgramArgs,
   sharing: OrgSharing,
-  lastShared: DataProgramRunRow | null,
-  inFlight: boolean,
+  usesSinceSave: CredentialUse[] | null,
   timeoutMs: number,
   deadline: number,
-): Promise<"queue" | "pending" | "per_viewer"> {
+): Promise<"shared" | "per_viewer"> {
   const refusal = await getLatestSharedRunRefusal(
     program.id,
     Date.parse(program.updatedAt),
@@ -1475,21 +1549,14 @@ async function planSharedBackgroundRun(
       return "per_viewer";
     }
   }
-
-  const uses = parseCredentialUses(lastShared?.credentialUsesJson);
-  if (lastShared && uses) {
-    if (!args.forceRefresh && isFreshRun(program, lastShared)) {
-      return "per_viewer";
-    }
-    const orgOnly = await viewerResolvesOnlyOrgCredentials({
-      uses,
-      viewer: sharing.viewer,
-      appId: args.appId ?? program.appId,
-      signal: viewerCheckSignal(deadline, timeoutMs),
-    });
-    if (!orgOnly) return "per_viewer";
-  }
-  return inFlight ? "pending" : "queue";
+  if (!usesSinceSave) return "shared";
+  const orgOnly = await viewerResolvesOnlyOrgCredentials({
+    uses: usesSinceSave,
+    viewer: sharing.viewer,
+    appId: args.appId ?? program.appId,
+    signal: viewerCheckSignal(deadline, timeoutMs),
+  });
+  return orgOnly ? "shared" : "per_viewer";
 }
 
 async function queueSharedBackgroundRun(
@@ -1497,6 +1564,7 @@ async function queueSharedBackgroundRun(
   args: RunDataProgramArgs,
   sharing: OrgSharing,
   backgroundTimeout: number,
+  programReadAt: number,
 ): Promise<boolean> {
   const origin = currentActionOriginCaller();
   try {
@@ -1509,6 +1577,7 @@ async function queueSharedBackgroundRun(
       owner: sharing.viewer.userEmail,
       orgId: sharing.viewer.orgId,
       caller: origin && isOutsideAgentCall({ caller: origin }) ? origin : null,
+      allowedActionNames: getRequestRunContext()?.allowedActionNames,
       credentialPolicy: {
         credentialScope: "org",
         readsOnly: true,
@@ -1523,6 +1592,7 @@ async function queueSharedBackgroundRun(
       status: "queued",
       executionId: execution.id,
       triggeredBy: args.triggeredBy,
+      startedAt: programReadAt,
     });
     return true;
   } catch (err) {
@@ -1534,35 +1604,49 @@ async function queueSharedBackgroundRun(
   }
 }
 
+interface SettledSharedRun {
+  active: DataProgramRunRow | null;
+  state: "settled" | "unknown";
+}
+
 async function settleSharedBackgroundRun(
   program: DataProgramRow,
   sharing: OrgSharing,
-): Promise<DataProgramRunRow | null> {
+): Promise<SettledSharedRun> {
   const active = await getActiveRun(program.id, sharing.paramsHash);
-  if (!active?.executionId) return active;
+  if (!active?.executionId) return { active, state: "settled" };
   try {
     const { getSandboxExecutionInternal } =
       await import("../coding-tools/sandbox/index.js");
     const execution = await getSandboxExecutionInternal(active.executionId);
-    if (
-      !execution ||
-      execution.status === "queued" ||
-      execution.status === "running"
-    ) {
-      return active;
+    if (execution?.status === "queued" || execution?.status === "running") {
+      return { active, state: "settled" };
     }
-    await finalizeSharedBackgroundRun(
-      active.id,
-      execution,
-      sharing.viewer.orgId,
-    );
-    return await getActiveRun(program.id, sharing.paramsHash);
+    if (execution) {
+      await finalizeSharedBackgroundRun(
+        active.id,
+        execution,
+        sharing.viewer.orgId,
+      );
+    } else {
+      await updateDataProgramRun(active.id, {
+        status: "failed",
+        errorCode: "sandbox_error",
+        errorMessage: "The queued run's sandbox execution is gone.",
+        finishedAt: Date.now(),
+        onlyIfActive: true,
+      });
+    }
+    return {
+      active: await getActiveRun(program.id, sharing.paramsHash),
+      state: "settled",
+    };
   } catch (err) {
     console.error(
       `[data-programs] couldn't settle the org's background run ${active.id}:`,
       err,
     );
-    return active;
+    return { active, state: "unknown" };
   }
 }
 
