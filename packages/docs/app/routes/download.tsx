@@ -14,7 +14,7 @@ import {
   IconTerminal2,
   type TablerIcon,
 } from "@tabler/icons-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { isBetaDocsDeployment } from "../components/deployment-links";
 import { trackEvent } from "../components/TemplateCard";
@@ -159,45 +159,50 @@ function DesktopWaitlist({ platform }: { platform: "Windows" | "Linux" }) {
     );
   }
   const saving = state === "saving";
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (saving) return;
+    const value = new FormData(event.currentTarget).get("email");
+    const email = typeof value === "string" ? value.trim() : "";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setState("invalid");
+      return;
+    }
+    setState("saving");
+    try {
+      const os = platform.toLowerCase();
+      const response = await fetch(
+        agentNativePath("/_agent-native/builder/branch-waitlist"),
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email,
+            source: "desktop_" + os + "_waitlist",
+            template: "desktop-" + os,
+            useCase: "docs_build_online_waitlist",
+            pageUrl: window.location.origin + window.location.pathname,
+          }),
+        },
+      );
+      const result = response.ok && (await response.json());
+      setState(
+        result?.ok === true && result.formSubmitted === true
+          ? "joined"
+          : "error",
+      );
+    } catch {
+      setState("error");
+    }
+  }
+
   return (
     <form
       aria-label={platform}
       className="flex flex-col items-stretch gap-3 [&>input]:min-w-0"
-      onSubmit={async (event) => {
-        event.preventDefault();
-        if (saving) return;
-        const value = new FormData(event.currentTarget).get("email");
-        const email = typeof value === "string" ? value.trim() : "";
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          setState("invalid");
-          return;
-        }
-        setState("saving");
-        try {
-          const os = platform.toLowerCase();
-          const response = await fetch(
-            agentNativePath("/_agent-native/builder/branch-waitlist"),
-            {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                email,
-                source: "desktop_" + os + "_waitlist",
-                template: "desktop-" + os,
-                useCase: "docs_build_online_waitlist",
-                pageUrl: window.location.origin + window.location.pathname,
-              }),
-            },
-          );
-          const result = response.ok && (await response.json());
-          setState(
-            result?.ok === true && result.formSubmitted === true
-              ? "joined"
-              : "error",
-          );
-        } catch {
-          setState("error");
-        }
+      onSubmit={(event) => {
+        void handleSubmit(event);
       }}
     >
       <Input
@@ -505,6 +510,7 @@ export default function DownloadPage() {
                     const card = document.getElementById(
                       waitlistOS.toLowerCase(),
                     );
+                    // oxlint-disable-next-line typescript/no-unnecessary-condition -- scrollIntoView is missing in jsdom and older browsers
                     card?.scrollIntoView?.({ block: "center" });
                     card?.querySelector("input")?.focus();
                   }}

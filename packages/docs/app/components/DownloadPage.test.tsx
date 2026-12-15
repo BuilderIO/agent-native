@@ -263,7 +263,9 @@ describe("DownloadPage", () => {
         json: async () => ({ ok: true, formSubmitted: true }),
       });
       fireEvent.submit(form);
-      const [path, options] = fetchMock.mock.calls.at(-1)!;
+      const lastCall = fetchMock.mock.calls.at(-1);
+      if (!lastCall) throw new Error("expected a waitlist fetch call");
+      const [path, options] = lastCall;
       expect(path).toBe("/_agent-native/builder/branch-waitlist");
       expect(options.method).toBe("POST");
       expect(JSON.parse(options.body)).toMatchObject({
