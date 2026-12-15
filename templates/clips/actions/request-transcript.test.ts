@@ -768,86 +768,107 @@ describe("requestTranscript regeneration", () => {
     );
   });
 
-  it("saves named audio over the live draft even if a final flush changed its timestamp", async () => {
-    const draft = {
-      recordingId: "rec_ready",
-      ownerEmail: "owner@example.com",
-      status: "ready",
-      fullText: "Live draft",
-      segmentsJson: "[]",
-      source: null,
-      updatedAt: "earlier",
-    };
-    mockLayout.mockResolvedValueOnce({ layout: "mic-left-system-right" });
-    mockSelectRows.queue = [
-      [draft],
-      [
-        {
-          videoUrl: "/api/uploads/rec_ready/blob",
-          hasAudio: true,
-          durationMs: 1200,
-        },
-      ],
-      [{ ...draft, updatedAt: "later" }],
-      [{ title: "Human title", titleSource: "manual" }],
-    ];
-    mockPrepareRecordingTranscriptionAudio.mockResolvedValueOnce({
-      mimeType: "audio/mp4",
-      maxVolumeDb: -12,
-      chunks: [
-        { audioBytes: new Uint8Array([1]), startMs: 0, durationMs: 1200 },
-      ],
-      channelLevels: { windowMs: 600, left: [-20, -90], right: [-90, -20] },
-    });
-    mockTranscribeWithBuilder.mockResolvedValueOnce({
-      text: "Speaker A: Hello. Speaker B: Hi.",
-      segments: [
-        { startMs: 0, endMs: 600, text: "Hello.", speakerLabel: "A" },
-        { startMs: 600, endMs: 1200, text: "Hi.", speakerLabel: "B" },
-      ],
-    });
-    await requestTranscript.run({
-      recordingId: "rec_ready",
-      force: true,
-      regenerate: true,
-      replaceImportId: null,
-    });
-    expect(mockLayout).toHaveBeenCalledWith(
-      "owner@example.com",
-      "meeting-audio-layout-rec_ready",
-    );
-    expect(mockPrepareRecordingTranscriptionAudio).toHaveBeenCalledWith(
-      expect.objectContaining({ extractor: expect.any(Function) }),
-    );
-    expect(mockUpdateSet).toHaveBeenCalledWith(
-      expect.objectContaining({
-        source: "meeting-audio",
+  it.each(["ready", "pending", "rewind"])(
+    "saves named audio over the live draft even if a final flush changed its timestamp (%s)",
+    async (status) => {
+      const earlier =
+        status === "rewind"
+          ? [
+              {
+                startMs: 0,
+                endMs: 5000,
+                source: "system",
+                text: "Earlier.",
+                recovered: true,
+              },
+            ]
+          : [];
+      const offset = earlier.length ? 5000 : 0;
+      const draft = {
+        recordingId: "rec_ready",
+        ownerEmail: "owner@example.com",
         status: "ready",
-        fullText: "owner: Hello.\n\nB: Hi.",
-        segmentsJson: JSON.stringify([
+        fullText: "Live draft",
+        segmentsJson: JSON.stringify(earlier),
+        source: null,
+        updatedAt: "earlier",
+      };
+      mockLayout.mockResolvedValueOnce({ layout: "mic-left-system-right" });
+      mockSelectRows.queue = [
+        [status === "pending" ? { status, fullText: "" } : draft],
+        [
           {
-            startMs: 0,
-            endMs: 600,
-            text: "Hello.",
-            speaker: "owner",
-            source: "mic",
+            videoUrl: "/api/uploads/rec_ready/blob",
+            hasAudio: true,
+            durationMs: 1200,
           },
-          {
-            startMs: 600,
-            endMs: 1200,
-            text: "Hi.",
-            speaker: "B",
-            source: "system",
-          },
+        ],
+        [{ ...draft, updatedAt: "later" }],
+        [{ title: "Human title", titleSource: "manual" }],
+      ];
+      mockPrepareRecordingTranscriptionAudio.mockResolvedValueOnce({
+        mimeType: "audio/mp4",
+        maxVolumeDb: -12,
+        chunks: [
+          { audioBytes: new Uint8Array([1]), startMs: 0, durationMs: 1200 },
+        ],
+        channelLevels: { windowMs: 600, left: [-20, -90], right: [-90, -20] },
+      });
+      mockTranscribeWithBuilder.mockResolvedValueOnce({
+        text: "Speaker A: Hello. Speaker B: Hi.",
+        segments: [
+          { startMs: 0, endMs: 600, text: "Hello.", speakerLabel: "A" },
+          { startMs: 600, endMs: 1200, text: "Hi.", speakerLabel: "B" },
+        ],
+      });
+      await requestTranscript.run({
+        recordingId: "rec_ready",
+        force: true,
+        regenerate: true,
+        replaceImportId: null,
+      });
+      expect(mockUpdateSet).not.toHaveBeenCalledWith(
+        expect.objectContaining({ status: "pending" }),
+      );
+      expect(mockLayout).toHaveBeenCalledWith(
+        "owner@example.com",
+        "meeting-audio-layout-rec_ready",
+      );
+      expect(mockPrepareRecordingTranscriptionAudio).toHaveBeenCalledWith(
+        expect.objectContaining({ extractor: expect.any(Function) }),
+      );
+      expect(mockUpdateSet).toHaveBeenCalledWith(
+        expect.objectContaining({
+          source: "meeting-audio",
+          status: "ready",
+          fullText:
+            (offset ? "Them: Earlier.\n\n" : "") + "owner: Hello.\n\nB: Hi.",
+          segmentsJson: JSON.stringify([
+            ...earlier,
+            {
+              startMs: offset,
+              endMs: offset + 600,
+              text: "Hello.",
+              speaker: "owner",
+              source: "mic",
+            },
+            {
+              startMs: offset + 600,
+              endMs: offset + 1200,
+              text: "Hi.",
+              speaker: "B",
+              source: "system",
+            },
+          ]),
+        }),
+      );
+      expect(mockUpdateWhere).not.toHaveBeenCalledWith(
+        expect.arrayContaining([
+          { column: "recordingTranscripts.updatedAt", value: "earlier" },
         ]),
-      }),
-    );
-    expect(mockUpdateWhere).not.toHaveBeenCalledWith(
-      expect.arrayContaining([
-        { column: "recordingTranscripts.updatedAt", value: "earlier" },
-      ]),
-    );
-  });
+      );
+    },
+  );
 
   it("replaces a ready transcript when regeneration is explicitly requested", async () => {
     const oldTranscript = {

@@ -9750,17 +9750,17 @@ function Setup({
             }
           />
           {isMacPlatform() ? (
-              <SettingsRow
-                label="Keep meeting audio"
-                description="Save the audio of calls this Mac records, so you can play them back and see who said what"
-                control={
-                  <SettingsSwitch
-                    checked={keepMeetingAudio}
-                    onCheckedChange={setKeepMeetingAudio}
-                    label="Keep meeting audio"
-                  />
-                }
-              />
+            <SettingsRow
+              label="Keep meeting audio"
+              description="Save the audio of calls this Mac records, so you can play them back and see who said what"
+              control={
+                <SettingsSwitch
+                  checked={keepMeetingAudio}
+                  onCheckedChange={setKeepMeetingAudio}
+                  label="Keep meeting audio"
+                />
+              }
+            />
           ) : null}
           {meetingsEnabled ? (
             <>

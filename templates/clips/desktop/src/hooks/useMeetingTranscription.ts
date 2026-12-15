@@ -407,6 +407,24 @@ export function useMeetingTranscription({
           unlistenAll(session.unlisten.splice(0));
           await invoke("silence_detector_stop").catch(() => {});
           await session.startRecordingInFlight;
+          if (
+            session.audioKey &&
+            session.liveTimelineOffsetMs &&
+            stopReason !== "app-quit"
+          ) {
+            await session.historyInFlight;
+            try {
+              await session.flushInFlight;
+              await flushTranscript();
+            } catch (error) {
+              console.warn(
+                "[meeting-audio] earlier transcript was not saved",
+                error,
+              );
+              await discardMeetingAudio(session.audioKey);
+              session.audioKey = null;
+            }
+          }
           await settleMeetingAudio(session, stopReason);
           let stopConfirmed = false;
           const result = await stopMeetingBeforeTranscriptFlush({
@@ -848,13 +866,11 @@ export function useMeetingTranscription({
             Date.now() - Date.parse(payload.scheduledStart),
           );
         }
-        if (!session.liveTimelineOffsetMs) {
-          session.audioKey = await beginMeetingAudio();
-          if (!sessionIsActive()) {
-            await discardMeetingAudio(session.audioKey);
-            session.audioKey = null;
-            throw MEETING_START_CANCELLED;
-          }
+        session.audioKey = await beginMeetingAudio();
+        if (!sessionIsActive()) {
+          await discardMeetingAudio(session.audioKey);
+          session.audioKey = null;
+          throw MEETING_START_CANCELLED;
         }
         const enginePromise = startTranscriptionEngine({
           mic: { deviceId: selectedMicId, label: selectedMicLabel },

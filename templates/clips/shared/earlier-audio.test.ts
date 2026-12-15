@@ -54,6 +54,15 @@ describe("speakerLabeledText", () => {
     ).toBe("Me: hi there\n\nThem: hello\n\nMe: bye");
   });
 
+  it("keeps named speakers when earlier audio is removed", () => {
+    expect(
+      speakerLabeledText([
+        { text: "One", speaker: "A", source: "system" },
+        { text: "Two", speaker: "B", source: "system" },
+      ]),
+    ).toBe("A: One\n\nB: Two");
+  });
+
   it("is empty when nothing remains", () => {
     expect(speakerLabeledText([])).toBe("");
   });

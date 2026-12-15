@@ -638,6 +638,25 @@ export async function handleRecordingChunk(
       await refuseContentUploadChunk(recordingId);
     }
 
+    const meetingId = getHeader(event, "x-clips-meeting-id");
+    if (meetingId && index === 0 && !override?.fromContentPage) {
+      if (
+        mimeType !== "video/mp4" ||
+        !contentLength ||
+        attemptId ||
+        uploadGenerationId
+      ) {
+        throw createError({
+          statusCode: 400,
+          message: "Invalid meeting upload",
+        });
+      }
+      const { startMeetingAudioUpload } =
+        await import("../../../../lib/meeting-audio-upload.js");
+      await startMeetingAudioUpload({ meetingId, recordingId });
+      existing.status = "processing";
+    }
+
     const maxUploadBytes =
       existing.storageMode === "hosted"
         ? getAppConfig().clips.hostedStorage.maxClipBytes

@@ -1,3 +1,4 @@
+import { appApiPath } from "@agent-native/core/client/api-path";
 import { useT } from "@agent-native/core/client/i18n";
 import {
   IconChevronDown,
@@ -49,6 +50,7 @@ interface TranscriptBubblesProps {
   registerScrollTo?: (fn: (segmentIndex: number) => void) => void;
   title?: ReactNode;
   headerActions?: ReactNode;
+  audioRecordingId?: string;
 }
 
 interface BubbleGroup {
@@ -275,6 +277,7 @@ export function TranscriptBubbles({
   registerScrollTo,
   title,
   headerActions,
+  audioRecordingId,
 }: TranscriptBubblesProps) {
   const t = useT();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -459,6 +462,19 @@ export function TranscriptBubbles({
           </TooltipContent>
         </Tooltip>
       </div>
+      {audioRecordingId && !isLive ? (
+        <div className="shrink-0 border-b border-border px-4 py-2">
+          <audio
+            aria-label={t("preRecord.audio")}
+            controls
+            preload="none"
+            className="h-9 w-full"
+            src={appApiPath(
+              `/api/video/${encodeURIComponent(audioRecordingId)}`,
+            )}
+          />
+        </div>
+      ) : null}
 
       {searchOpen && (
         <div className="flex shrink-0 items-center gap-1.5 border-b border-border px-4 py-1.5">

@@ -190,6 +190,7 @@ describe("meeting transcription pause and resume", () => {
   });
 
   it("marks audio recovered from Rewind, and only that audio", async () => {
+    vi.setSystemTime(new Date("2026-10-21T16:05:00.000Z"));
     mocks.invoke.mockImplementation(async (command: string) => {
       if (command === "rewind_meeting_history_status") {
         return { available: true };
@@ -224,6 +225,10 @@ describe("meeting transcription pause and resume", () => {
       reason: "user",
       scheduledStart: "2026-10-21T16:00:00.000Z",
     });
+    expect(mocks.invoke).toHaveBeenCalledWith(
+      "meeting_audio_begin",
+      expect.anything(),
+    );
     const runId = mocks.startTranscriptionEngine.mock.calls[0]?.[0]
       .runId as number;
     await act(async () => {
@@ -888,6 +893,38 @@ describe("meeting transcription pause and resume", () => {
     warning.mockRestore();
   });
 
+  it("uploads the same meeting after a pause and a web End", async () => {
+    mocks.invoke.mockImplementation(async (command: string) => {
+      if (command === "meeting_audio_begin") return true;
+      if (command === "meeting_audio_upload") return { uploaded: true };
+    });
+    await act(async () => {
+      root.render(createElement(Harness));
+      await settle();
+    });
+    await dispatch("meetings:start-transcription", { meetingId: "meeting-1" });
+    const meetingAudioKey =
+      mocks.startTranscriptionEngine.mock.lastCall?.[0]?.meetingAudioKey;
+    expect(meetingAudioKey).toEqual(expect.any(String));
+    await dispatch("clips:recorder-pause");
+    await dispatch("clips:recorder-resume");
+    expect(mocks.restartTranscriptionEngine.mock.lastCall?.[7]).toBe(
+      meetingAudioKey,
+    );
+    mocks.getMeeting.mockResolvedValue({
+      meeting: { actualEnd: "2026-10-21T16:00:00.000Z" },
+    });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(6_500);
+      await settle();
+    });
+    expect(mocks.invoke).toHaveBeenCalledWith("meeting_audio_upload", {
+      meetingKey: meetingAudioKey,
+      meetingId: "meeting-1",
+      recordingId: "recording-1",
+    });
+  });
+
   it("asks for Parakeet when the meeting starts and again when it resumes", async () => {
     await act(async () => {
       root.render(createElement(Harness, { localModel: "parakeet" }));
@@ -907,6 +944,8 @@ describe("meeting transcription pause and resume", () => {
       true,
       expect.any(Number),
       "parakeet",
+      false,
+      null,
     );
   });
 

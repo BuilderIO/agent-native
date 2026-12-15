@@ -22,6 +22,10 @@ const mockReadBrowserSessionIdHeader = vi.hoisted(() =>
 const mockIsFeatureFlagEnabled = vi.hoisted(() => vi.fn());
 const mockGetRouterParam = vi.hoisted(() => vi.fn());
 const mockGetQuery = vi.hoisted(() => vi.fn());
+const mockStartMeetingAudio = vi.hoisted(() => vi.fn());
+vi.mock("../../../../lib/meeting-audio-upload.js", () => ({
+  startMeetingAudioUpload: mockStartMeetingAudio,
+}));
 const mockGetHeader = vi.hoisted(() => vi.fn());
 const mockReadRawBody = vi.hoisted(() => vi.fn());
 const mockSetResponseStatus = vi.hoisted(() => vi.fn());
@@ -388,6 +392,41 @@ describe("/api/uploads/:recordingId/chunk route", () => {
     expect(mockRefuseContentUploadChunk).toHaveBeenCalledWith("rec-1");
     expect(mockReadRawBody).not.toHaveBeenCalled();
     expect(mockWriteAppState).not.toHaveBeenCalled();
+  });
+
+  it("opens the meeting session on the first audio chunk after web End", async () => {
+    mockSelectRows.rows = [{ id: "rec-1", status: "ready", videoUrl: null }];
+    mockAllowsSqlRecordingChunkScratch.mockReturnValue(false);
+    mockGetHeader.mockImplementation((_event, key) =>
+      key === "x-clips-meeting-id"
+        ? "meeting-1"
+        : key === "content-length"
+          ? "3"
+          : undefined,
+    );
+    mockStartMeetingAudio.mockImplementationOnce(async () => {
+      mockGetResumableSession.mockResolvedValue({
+        providerId: "configured",
+        sessionId: "session",
+        meta: {},
+        bytesUploaded: 0,
+        lastCommittedIndex: -1,
+      });
+      mockSelectRows.rows = [
+        { id: "rec-1", status: "processing", videoUrl: null },
+      ];
+    });
+    setRequest({
+      query: { index: "0", total: "2", isFinal: "0", mimeType: "video/mp4" },
+      body: new Uint8Array([1, 2, 3]),
+    });
+    await handler({} as H3Event);
+    expect(mockStartMeetingAudio).toHaveBeenCalledWith({
+      recordingId: "rec-1",
+      meetingId: "meeting-1",
+    });
+    expect(mockRelayChunk).toHaveBeenCalledTimes(1);
+    expect(chunkKeys()).toHaveLength(0);
   });
 
   it("leaves an upload's page binding to Content's own chunk route", async () => {

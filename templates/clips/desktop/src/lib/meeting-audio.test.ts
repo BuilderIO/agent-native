@@ -21,9 +21,11 @@ it("sends only meeting identifiers and lets stop continue if native upload stall
       recordingId: "recording",
     });
     await vi.advanceTimersByTimeAsync(60_000);
-    expect(rejection).toHaveBeenCalledWith(expect.objectContaining({
-      message: "Meeting audio upload timed out.",
-    }));
+    expect(rejection).toHaveBeenCalledWith(
+      expect.objectContaining({
+        message: "Meeting audio upload timed out.",
+      }),
+    );
     await pending;
   } finally {
     vi.useRealTimers();

@@ -414,16 +414,30 @@ describe("meeting microphone capture", () => {
 
   it("binds audio retention to the selected meeting on start and resume", async () => {
     await startTranscriptionEngine({ meetingAudioKey: "retained-meeting" });
-    await restartTranscriptionEngine("whisper", undefined, true, true, 42, null, false, "retained-meeting");
+    await restartTranscriptionEngine(
+      "whisper",
+      undefined,
+      true,
+      true,
+      42,
+      null,
+      false,
+      "retained-meeting",
+    );
     for (const index of [1, 2]) {
-      expect(invokeMock).toHaveBeenNthCalledWith(index, "audio_transcription_start",
-        expect.objectContaining({ meetingAudioKey: "retained-meeting" }));
+      expect(invokeMock).toHaveBeenNthCalledWith(
+        index,
+        "audio_transcription_start",
+        expect.objectContaining({ meetingAudioKey: "retained-meeting" }),
+      );
     }
   });
 
   it("discards partial audio before switching to Apple Speech", async () => {
     invokeMock.mockRejectedValueOnce(new Error("model unavailable"));
-    expect(await startTranscriptionEngine({ meetingAudioKey: "partial" })).toBe("macos-native");
+    expect(await startTranscriptionEngine({ meetingAudioKey: "partial" })).toBe(
+      "macos-native",
+    );
     expect(invokeMock).toHaveBeenNthCalledWith(2, "meeting_audio_discard", {
       meetingKey: "partial",
     });

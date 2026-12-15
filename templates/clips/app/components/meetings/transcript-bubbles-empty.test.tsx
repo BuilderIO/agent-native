@@ -28,7 +28,11 @@ describe("TranscriptBubbles with no segments", () => {
     vi.unstubAllGlobals();
   });
 
-  const render = (props: { isLive: boolean; unreadable?: boolean }) =>
+  const render = (props: {
+    isLive: boolean;
+    unreadable?: boolean;
+    audioRecordingId?: string;
+  }) =>
     act(async () => {
       root.render(
         <TooltipProvider>
@@ -45,6 +49,18 @@ describe("TranscriptBubbles with no segments", () => {
     expect(host.textContent).not.toContain(
       "transcriptBubbles.liveTranscriptDescription",
     );
+  });
+
+  it("offers playback only for finished meetings with accessible media", async () => {
+    await render({ isLive: false });
+    expect(host.querySelector("audio")).toBeNull();
+    await render({ isLive: true, audioRecordingId: "rec1" });
+    expect(host.querySelector("audio")).toBeNull();
+    await render({ isLive: false, audioRecordingId: "rec1" });
+    const player = host.querySelector("audio");
+    expect(player?.getAttribute("src")).toBe("/api/video/rec1");
+    expect(player?.controls).toBe(true);
+    expect(player?.preload).toBe("none");
   });
 
   it("still says no transcript yet when there is none", async () => {

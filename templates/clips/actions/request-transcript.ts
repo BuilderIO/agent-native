@@ -37,6 +37,7 @@ import {
   saveTranscriptVersion,
 } from "../server/lib/transcript-versions.js";
 import { isBuilderCreditsExhaustedMessage } from "../shared/builder-credits.js";
+import { speakerLabeledText } from "../shared/earlier-audio.js";
 import { normalizeLoomShareUrl } from "../shared/loom.js";
 import { isAutoTitleReplaceable } from "../shared/title-source.js";
 import {
@@ -49,6 +50,7 @@ import {
   buildCaptionSegmentsFromText,
   normalizeTranscriptSegments,
   parseTranscriptSegments,
+  readSegmentEntries,
   type TranscriptSegment,
 } from "../shared/transcript-segments.js";
 import { PENDING_TRANSCRIPT_HEARTBEAT_MS } from "../shared/transcript-status.js";
@@ -1314,7 +1316,7 @@ const requestTranscriptAction = defineAction({
       builderError = "Builder credential lookup is temporarily unavailable.";
     }
     if (cloudAccess === "available") {
-      if (!regeneratingReadyTranscript) {
+      if (!regeneratingReadyTranscript && !(meetingAudio && args.regenerate)) {
         const kept = await writeTranscriptOrKeepImport(db, {
           recordingId: args.recordingId,
           ownerEmail,
@@ -1437,8 +1439,11 @@ const requestTranscriptAction = defineAction({
         const normalizedTranscript = joinChunkTranscripts(
           audioMedia.chunks,
           chunkResults,
-          levels && owner
-            ? (segments) => attributeOwnerSpeech(segments, levels, owner)
+          meetingAudio
+            ? (segments) =>
+                levels && owner
+                  ? attributeOwnerSpeech(segments, levels, owner)
+                  : segments
             : undefined,
         );
         const fullText = normalizedTranscript.fullText;
@@ -1850,6 +1855,37 @@ async function upsertTranscriptRow(
       current.segmentsJson !== row.rewritesSegmentsJson
     ) {
       return false;
+    }
+    if (row.meetingAudio && row.segmentsJson && current.segmentsJson) {
+      const prior = readSegmentEntries(current.segmentsJson);
+      if (!prior) {
+        fail("Could not read the previous meeting transcript.", {
+          errorCode: "unreadable_transcript",
+          statusCode: 409,
+        });
+      }
+      const earlier = prior.filter((entry) => entry.recovered === true);
+      if (earlier.length) {
+        const offset = earlier.reduce(
+          (end, entry) => Math.max(end, entry.endMs),
+          0,
+        );
+        const speech = readSegmentEntries(row.segmentsJson);
+        if (!speech)
+          fail("Could not read the new meeting transcript.", {
+            errorCode: "unreadable_transcript",
+            statusCode: 409,
+          });
+        set.segmentsJson = JSON.stringify([
+          ...earlier,
+          ...speech.map((entry) => ({
+            ...entry,
+            startMs: entry.startMs + offset,
+            endMs: entry.endMs + offset,
+          })),
+        ]);
+        set.fullText = [speakerLabeledText(earlier), row.fullText].join("\n\n");
+      }
     }
     const updated = await tx
       .update(t)

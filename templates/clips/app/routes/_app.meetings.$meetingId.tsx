@@ -496,7 +496,12 @@ export default function MeetingDetailRoute() {
       fullText?: string | null;
       segmentsJson?: TranscriptSegment[] | null;
     } | null;
-    recording?: { id: string; durationMs?: number | null } | null;
+    recording?: {
+      id: string;
+      durationMs?: number | null;
+      hasMedia?: boolean;
+      status?: string;
+    } | null;
     earlierAudioMinutes?: number | null;
     role?: "owner" | "admin" | "editor" | "commenter" | "viewer";
     reason?: "unavailable";
@@ -520,7 +525,9 @@ export default function MeetingDetailRoute() {
           m?.actualStart && !m?.actualEnd
             ? true
             : m?.transcriptStatus === "in_progress";
-        return isLive ? 2_000 : false;
+        return isLive || resp?.recording?.status === "processing"
+          ? 2_000
+          : false;
       },
     },
   );
@@ -1525,6 +1532,9 @@ export default function MeetingDetailRoute() {
         {/* Transcript pane — plain agent-chat-style text layout */}
         <div className="rounded-lg border border-border bg-background min-h-[480px] lg:min-h-0 overflow-hidden flex flex-col">
           <TranscriptBubbles
+            audioRecordingId={
+              data?.recording?.hasMedia ? data.recording.id : undefined
+            }
             segments={segments}
             isLive={isLive}
             unreadable={data?.earlierAudioMinutes === null}

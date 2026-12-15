@@ -686,7 +686,13 @@ pub async fn meeting_audio_upload(
             return Err("meeting audio settings or session changed".into());
         }
         let server = configured_server();
+        let mut headers = reqwest::header::HeaderMap::new();
+        headers.insert(
+            "x-clips-meeting-id",
+            meeting_id.parse().map_err(|_| "invalid meeting id")?,
+        );
         let client = reqwest::Client::builder()
+            .default_headers(headers)
             .redirect(reqwest::redirect::Policy::none())
             .build()
             .map_err(|e| e.to_string())?;
@@ -816,6 +822,56 @@ mod tests {
         meeting_audio_discard(Some("meeting".into()));
         assert!(active_tracks(Some("meeting")).is_none());
         assert!(!root.exists());
+    }
+
+    #[tokio::test]
+    async fn final_chunk_carries_the_audio_and_confirms_its_byte_count() {
+        use std::io::{BufRead, BufReader, Read};
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let server = format!("http://{}", listener.local_addr().unwrap());
+        let receiver = std::thread::spawn(move || {
+            let (mut stream, _) = listener.accept().unwrap();
+            let mut request = BufReader::new(&stream);
+            let mut line = String::new();
+            request.read_line(&mut line).unwrap();
+            assert!(line.starts_with("POST /api/uploads/recording/chunk?index=0&total=1&isFinal=1"));
+            assert!(line.contains("durationMs=3000"));
+            loop {
+                line.clear();
+                assert!(request.read_line(&mut line).unwrap() > 0);
+                if line == "\r\n" {
+                    break;
+                }
+            }
+            let mut body = [0; 4];
+            request.read_exact(&mut body).unwrap();
+            assert_eq!(body, [1, 2, 3, 4]);
+            let receipt = r#"{"ok":true,"finalized":true,"status":"ready","sourceSizeBytes":4,"durationMs":3000}"#;
+            write!(
+                stream,
+                "HTTP/1.1 200 OK\r\nContent-Length: {}\r\n\r\n{receipt}",
+                receipt.len()
+            )
+            .unwrap();
+        });
+        let file = std::env::temp_dir().join(format!("clips-upload-{}", std::process::id()));
+        fs::write(&file, [1, 2, 3, 4]).unwrap();
+        let (_signal, revoked) = tokio::sync::watch::channel(());
+        let result = crate::native_screen::upload_meeting_file(
+            &reqwest::Client::builder().no_proxy().build().unwrap(),
+            &server,
+            "recording",
+            "",
+            "",
+            &file,
+            UPLOAD_MIME_TYPE,
+            3000,
+            &revoked,
+        )
+        .await;
+        fs::remove_file(file).unwrap();
+        result.unwrap();
+        receiver.join().unwrap();
     }
 
     #[test]

@@ -50,7 +50,9 @@ export function speakerLabeledText(
   let last: { speaker: string; text: string } | undefined;
   for (const entry of entries) {
     if (typeof entry.text !== "string" || !entry.text.trim()) continue;
-    const speaker = entry.source === "system" ? "Them" : "Me";
+    const speaker =
+      (typeof entry.speaker === "string" && entry.speaker.trim()) ||
+      (entry.source === "system" ? "Them" : "Me");
     if (last?.speaker === speaker) {
       last.text += ` ${entry.text}`;
     } else {
