@@ -3065,7 +3065,7 @@ esac
         assert.deepEqual(moves, []);
         assert.deepEqual(result, { moved: [], failures: [] });
         assert.deepEqual(errors, [
-          "Not moving any latest dist-tag because @agent-native/core failed to publish or become fetchable; leaving @agent-native/toolkit, @agent-native/skills staged for a retry",
+          "Holding all latest dist-tags because @agent-native/core failed to publish or become fetchable; leaving @agent-native/toolkit, @agent-native/skills staged for a retry",
         ]);
       } finally {
         console.error = originalError;
