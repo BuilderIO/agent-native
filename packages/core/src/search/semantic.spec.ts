@@ -1,6 +1,12 @@
+import { pgTable, text } from "drizzle-orm/pg-core";
 import { describe, expect, it } from "vitest";
 
 import { createMemorySearchVectorStore } from "./memory-vector-store.js";
+import {
+  MAX_SEMANTIC_CHUNK_LIMIT,
+  registerSearchableResource,
+  unregisterSearchableResource,
+} from "./registry.js";
 import {
   semanticAudienceId,
   semanticChunks,
@@ -49,6 +55,13 @@ describe("semanticChunks", () => {
     expect(chunks.every((chunk) => chunk.length <= "T\n".length + 1_200)).toBe(
       true,
     );
+  });
+
+  it("keeps as many chunks as a registration's limit asks for", () => {
+    const document = { id: "a", title: "T", body: "x".repeat(60_000) };
+    expect(semanticChunks(document, 40)).toHaveLength(40);
+    expect(semanticChunks(document, 1)).toHaveLength(1);
+    expect(semanticChunks(document)).toHaveLength(12);
   });
 
   it("cuts a long title and summary to 400 characters in every chunk", () => {
@@ -157,5 +170,37 @@ describe("semanticVectorStoreMigration", () => {
         "CREATE TABLE IF NOT EXISTS search_vectors_1024 (",
       ),
     );
+  });
+});
+
+describe("a registration's chunk limit", () => {
+  const table = pgTable("chunk_limit_notes", { id: text("id").primaryKey() });
+  const register = (semanticChunkLimit: number) =>
+    registerSearchableResource({
+      app: "chunk-limits",
+      type: "note",
+      table,
+      idColumn: table.id,
+      version: 1,
+      semantic: true,
+      semanticChunkLimit,
+      load: async () => [],
+    });
+
+  it("takes a whole number from 1 to the most allowed", () => {
+    try {
+      expect(register(1).semanticChunkLimit).toBe(1);
+      expect(register(MAX_SEMANTIC_CHUNK_LIMIT).semanticChunkLimit).toBe(
+        MAX_SEMANTIC_CHUNK_LIMIT,
+      );
+    } finally {
+      unregisterSearchableResource("chunk-limits", "note");
+    }
+  });
+
+  it("refuses anything else", () => {
+    for (const limit of [0, -3, 2.5, MAX_SEMANTIC_CHUNK_LIMIT + 1]) {
+      expect(() => register(limit)).toThrow(/semanticChunkLimit/);
+    }
   });
 });

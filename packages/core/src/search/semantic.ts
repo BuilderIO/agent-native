@@ -62,6 +62,7 @@ import {
   upsertPgVector,
 } from "./lanes.js";
 import {
+  DEFAULT_SEMANTIC_CHUNK_LIMIT,
   listSearchableResources,
   searchableResourceSource,
   type SearchableResourceDocument,
@@ -94,7 +95,6 @@ const VECTOR_NAMESPACE = "search";
  * so every resource is embedded again.
  */
 const CHUNK_CHARACTERS = 1_200;
-const MAX_CHUNKS = 12;
 /** The title and summary leading each chunk are cut to this length. */
 const HEAD_CHARACTERS = 400;
 const CHUNKING_VERSION = 1;
@@ -105,6 +105,12 @@ const CLAIM_BATCH = 16;
 const EMBED_BATCH = 32;
 /** Chunk matches read per search, before they're folded into resources. */
 const QUERY_CHUNK_LIMIT = 100;
+/**
+ * Read for a registration whose resources can have more chunks than the
+ * default, so a few long ones can't fill the matches on their own. The
+ * vector query returns at most 200.
+ */
+const LONG_QUERY_CHUNK_LIMIT = 200;
 const QUERY_EMBED_TIMEOUT_MS = 4_000;
 /**
  * A document embedding call that takes longer, or runs past the drain's
@@ -467,9 +473,13 @@ export function semanticSearcherAudienceIds(input: {
 /**
  * A resource's text in chunks of about 1,200 characters, cut at sentence
  * ends, each led by its title and summary, cut to `HEAD_CHARACTERS`. Only the
- * first `MAX_CHUNKS` are embedded. A resource with no text has no chunks.
+ * first `limit` are embedded: the registration's `semanticChunkLimit`, 12 by
+ * default. A resource with no text has no chunks.
  */
-export function semanticChunks(document: SearchableResourceDocument): string[] {
+export function semanticChunks(
+  document: SearchableResourceDocument,
+  limit = DEFAULT_SEMANTIC_CHUNK_LIMIT,
+): string[] {
   const head = [document.title, document.summary]
     .map((part) => (part ?? "").trim())
     .filter(Boolean)
@@ -484,7 +494,7 @@ export function semanticChunks(document: SearchableResourceDocument): string[] {
   for (const sentence of body.split(/(?<=[.!?])\s+|(?<=[。！？])\s*/u)) {
     // A sentence longer than a chunk is cut at the chunk length.
     for (let start = 0; start < sentence.length; start += CHUNK_CHARACTERS) {
-      if (chunks.length >= MAX_CHUNKS) break;
+      if (chunks.length >= limit) break;
       const piece = sentence.slice(start, start + CHUNK_CHARACTERS);
       if (chunk && chunk.length + 1 + piece.length > CHUNK_CHARACTERS) {
         chunks.push(chunk);
@@ -493,9 +503,9 @@ export function semanticChunks(document: SearchableResourceDocument): string[] {
       chunk = chunk ? `${chunk} ${piece}` : piece;
     }
   }
-  if (chunk && chunks.length < MAX_CHUNKS) chunks.push(chunk);
+  if (chunk && chunks.length < limit) chunks.push(chunk);
   return chunks
-    .slice(0, MAX_CHUNKS)
+    .slice(0, limit)
     .map((text) => (head ? `${head}\n${text}` : text));
 }
 
@@ -839,10 +849,16 @@ function documentBudgetScope({
   };
 }
 
+/**
+ * Takes `calls` embedding calls from the provider's budget at once, so a page
+ * long enough to need several either gets them all or waits whole. A page
+ * needing more than the budget's whole window takes the window.
+ */
 async function documentBudgetWait(
   family: EmbeddingFamily,
   label: string,
   deadline: number,
+  calls = 1,
 ): Promise<number | undefined> {
   const budget = family.documentBudget;
   if (!budget) return undefined;
@@ -852,6 +868,7 @@ async function documentBudgetWait(
     admission = await reserveProviderBudget(
       documentBudgetScope(budget),
       budget.policy,
+      Math.max(1, Math.min(calls, budget.policy.capacity)),
     );
   } catch (error) {
     console.warn(
@@ -1148,7 +1165,7 @@ async function embedAudienceGroup(
   const setId = embeddingSetId(registration, family);
   const pending: PendingEmbedding[] = [];
   for (const { change, document } of group.items) {
-    const chunks = semanticChunks(document);
+    const chunks = semanticChunks(document, registration.semanticChunkLimit);
     const previous = stored.get(change.resourceId);
     if (!chunks.length) {
       await forgetResource(exec, store, registration, change, previous);
@@ -1183,8 +1200,13 @@ async function embedAudienceGroup(
       .slice(index)
       .flat()
       .map((item) => item.change);
+    // A page with more chunks than one call carries is sent in several.
+    const calls = Math.ceil(
+      slice.reduce((sum, item) => sum + item.chunks.length, 0) / EMBED_BATCH,
+    );
     const limited =
-      limits.get(scope) ?? (await documentBudgetWait(family, label, deadline));
+      limits.get(scope) ??
+      (await documentBudgetWait(family, label, deadline, calls));
     if (limited !== undefined) {
       limits.set(scope, limited);
       await deferAfterRateLimit(exec, feed, left, limited, deferred);
@@ -2003,7 +2025,11 @@ export async function searchSemanticIndex(
       dimensions: family.dimensions,
       vector,
       audienceIds,
-      limit: QUERY_CHUNK_LIMIT,
+      limit:
+        (registration.semanticChunkLimit ?? DEFAULT_SEMANTIC_CHUNK_LIMIT) >
+        DEFAULT_SEMANTIC_CHUNK_LIMIT
+          ? LONG_QUERY_CHUNK_LIMIT
+          : QUERY_CHUNK_LIMIT,
     });
     const prefix = `${registration.app}/${registration.type}/`;
     const floor = family.minSimilarity ?? -Infinity;
