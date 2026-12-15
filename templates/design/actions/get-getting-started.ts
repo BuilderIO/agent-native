@@ -9,11 +9,11 @@ import {
 } from "@agent-native/core/server/request-context";
 import { z } from "zod";
 
+import { requireAnStudio } from "../server/lib/an-studio.js";
 import {
   GETTING_STARTED_CHECKLIST,
   registerGettingStartedSteps,
 } from "../server/lib/getting-started.js";
-import { requireAnStudio } from "../server/lib/an-studio.js";
 
 export default defineAction({
   description:
