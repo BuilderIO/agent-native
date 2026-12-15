@@ -723,7 +723,7 @@ export default {
     uploadFile: "تحميل الملف",
     googleSheetsExport: "تصدير Google Sheets",
     googleSheetsExportDescription:
-      "صدّر تقارير لوحة المعلومات إلى Google Sheets من خلال اتصال Google مشترك.",
+      "صدّر تقارير لوحة المعلومات إلى Google Sheets في Google Drive الخاص بك.",
     connected: "متصل",
     googleSheets: "Google Sheets",
     open: "يفتح",

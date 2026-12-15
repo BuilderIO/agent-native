@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { AgentConnectionRequiredError, fail } from "../action.js";
 import {
   getWorkspaceConnectionProvider,
+  isOwnerBoundOAuthProvider,
   type WorkspaceConnectionTemplateUse,
 } from "../connections/catalog.js";
 import {
@@ -5766,7 +5767,7 @@ async function resolveOptionalConnectionBoundOAuthBearerToken(options: {
       provider: options.workspaceProvider,
       connectionId: requestedConnectionId,
       accountId: requestedAccountId,
-      ...(options.workspaceProvider === "bigquery"
+      ...(isOwnerBoundOAuthProvider(options.workspaceProvider)
         ? { connectionOwnerEmail: options.ctx.userEmail }
         : {}),
       requireConnected: true,

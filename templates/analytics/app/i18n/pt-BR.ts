@@ -749,7 +749,7 @@ export default {
     uploadFile: "Carregar arquivo",
     googleSheetsExport: "Exportação para o Google Sheets",
     googleSheetsExportDescription:
-      "Exporte relatórios do painel para o Google Sheets por meio de uma conexão Google compartilhada.",
+      "Exporte relatórios do painel para o Google Sheets no seu próprio Google Drive.",
     connected: "Conectado",
     googleSheets: "Google Sheets",
     open: "Abrir",

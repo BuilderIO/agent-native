@@ -2162,10 +2162,13 @@ describe("provider API runtime", () => {
       path: "/spreadsheets",
     });
 
+    // Sheets writes into the token owner's Drive, so another member's
+    // org-shared connection must never resolve for this caller.
     expect(resolveWorkspaceConnectionForApp).toHaveBeenCalledWith(
       expect.objectContaining({
         appId: "analytics",
         provider: "google_sheets",
+        connectionOwnerEmail: "ada@example.com",
         requireConnected: true,
       }),
     );
