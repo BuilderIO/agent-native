@@ -3,50 +3,79 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
-const DIRECTIVE = /(?:\/\/|\/?\*+)\s*@vitest-environment\s+happy-dom\b/;
+const DIRECTIVE =
+  /(?:\/\/|\/?\*+)\s*@(?:vitest|jest)-environment\s+happy-dom(?![\w-])/;
+const EXTENSIONS = ["ts", "tsx", "mts", "cts", "js", "jsx", "mjs", "cjs"];
+
+function couldNotRun(reason: string): never {
+  console.error(`[guard:template-test-environments] could not run: ${reason}`);
+  process.exit(2);
+}
+
+function owningPackage(root: string, file: string): string | null {
+  let dir = path.posix.dirname(file);
+  while (dir.startsWith("templates/")) {
+    if (existsSync(path.join(root, dir, "package.json"))) return dir;
+    dir = path.posix.dirname(dir);
+  }
+  return null;
+}
+
+function declaresHappyDom(root: string, pkgDir: string): boolean {
+  const pkg = JSON.parse(
+    readFileSync(path.join(root, pkgDir, "package.json"), "utf8"),
+  );
+  return !!{ ...pkg.dependencies, ...pkg.devDependencies }["happy-dom"];
+}
 
 function main(): void {
   const root = path.resolve(import.meta.dirname, "..");
-  const files = execFileSync(
-    "git",
-    ["ls-files", "templates/*.ts", "templates/*.tsx"],
-    { cwd: root, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
-  )
-    .split("\n")
-    .filter(Boolean);
-  const missing = new Set<string>();
+  let files: string[];
+  try {
+    files = execFileSync(
+      "git",
+      ["ls-files", ...EXTENSIONS.map((ext) => `templates/*.${ext}`)],
+      { cwd: root, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
+    )
+      .split("\n")
+      .filter(Boolean);
+  } catch (error) {
+    couldNotRun(`git ls-files failed: ${String(error)}`);
+  }
+  if (files.length === 0) couldNotRun("git ls-files listed no template files");
+
+  const missing = new Map<string, string>();
   const declares = new Map<string, boolean>();
   for (const file of files) {
-    const template = file.split("/")[1];
-    if (missing.has(template)) continue;
-    if (!declares.has(template)) {
-      const pkgPath = path.join(root, "templates", template, "package.json");
-      const pkg = existsSync(pkgPath)
-        ? JSON.parse(readFileSync(pkgPath, "utf8"))
-        : null;
-      declares.set(
-        template,
-        !pkg || !!{ ...pkg.dependencies, ...pkg.devDependencies }["happy-dom"],
-      );
+    const pkgDir = owningPackage(root, file);
+    const key = pkgDir ?? file;
+    if (missing.has(key)) continue;
+    if (pkgDir !== null && !declares.has(pkgDir)) {
+      declares.set(pkgDir, declaresHappyDom(root, pkgDir));
     }
-    if (declares.get(template)) continue;
+    if (pkgDir !== null && declares.get(pkgDir)) continue;
     if (DIRECTIVE.test(readFileSync(path.join(root, file), "utf8"))) {
-      missing.add(template);
+      missing.set(
+        key,
+        pkgDir === null
+          ? `- ${file} (no package.json above it)`
+          : `- ${pkgDir}/package.json`,
+      );
     }
   }
 
   if (missing.size > 0) {
     console.error(
-      `[guard:template-test-environments] ${missing.size} template(s) have @vitest-environment happy-dom tests but do not declare happy-dom:\n${[
-        ...missing,
-      ]
-        .map((t) => `- templates/${t}/package.json`)
-        .join("\n")}`,
+      `[guard:template-test-environments] ${missing.size} package(s) have happy-dom tests but do not declare happy-dom:\n${[
+        ...missing.values(),
+      ].join("\n")}`,
     );
     process.exitCode = 1;
     return;
   }
-  console.log("[guard:template-test-environments] clean");
+  console.log(
+    `[guard:template-test-environments] clean (${files.length} files, ${declares.size} packages)`,
+  );
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) main();
