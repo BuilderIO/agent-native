@@ -44,9 +44,9 @@ vi.mock("../server/lib/fusion-screens.js", () => ({
 describe("add-builder-screens", () => {
   it("does not return the container preview URL to the model", async () => {
     const { default: action } = await import("./add-builder-screens.js");
-    const result = await (action as any).run(
+    const result = await action.run(
       { designId: "d1", paths: ["/"] },
-      {},
+      {} as never,
     );
     expect(JSON.stringify(result)).not.toContain(PREVIEW);
   });
