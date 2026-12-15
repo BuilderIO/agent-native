@@ -138,6 +138,17 @@ describe("team vocabulary", () => {
     await client.close();
   });
 
+  it("requires approval and marks team imports as overwrites", () => {
+    expect(importTeam).toMatchObject({
+      needsApproval: true,
+      mcpAnnotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        openWorldHint: false,
+      },
+    });
+  });
+
   it("writes a personal word by default that nobody else sees", async () => {
     await add("zoe@acme.test", { term: "Malu", replacement: "Ines" });
     const [stored] = await db.select().from(schema.vocabulary);

@@ -11,6 +11,11 @@ import {
 const errors = defineActionErrors("authentication_required");
 
 export default defineAction({
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: true,
+    openWorldHint: false,
+  },
   description:
     "Bulk-add team vocabulary entries (shared with everyone in the active organization), for example the names of all colleagues. Org admins and owners only. An entry without a replacement is a spelling hint: the term itself is the preferred spelling.",
   schema: z.object({
