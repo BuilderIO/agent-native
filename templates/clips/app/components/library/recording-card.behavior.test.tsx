@@ -643,4 +643,60 @@ describe("RecordingCard behavior", () => {
     expect(onTrash).toHaveBeenCalledTimes(1);
     expect(onTrash).toHaveBeenCalledWith(recording);
   });
+
+  it("names a trashed clip's menu actions Restore and Delete forever", async () => {
+    const trashed = { ...recording, trashedAt: "2026-08-19T12:00:00.000Z" };
+    const menuLabels = () =>
+      Array.from(document.querySelectorAll('[role="menuitem"]')).map(
+        (item) => item.textContent,
+      );
+    const expectTrashLabels = () => {
+      expect(menuLabels()).toEqual(
+        expect.arrayContaining([
+          "trashRoute.restore",
+          "trashRoute.deleteForever",
+        ]),
+      );
+      expect(menuLabels()).not.toContain("libraryGrid.archiveAction");
+      expect(menuLabels()).not.toContain("libraryGrid.moveToTrashAction");
+    };
+
+    act(() => {
+      root.render(
+        <RecordingCard
+          recording={trashed}
+          selectionMode
+          onArchive={vi.fn()}
+          onTrash={vi.fn()}
+        />,
+      );
+    });
+
+    act(() => {
+      container
+        .querySelector('button[aria-label="clipsFinalRaw.recordingMenu"]')
+        ?.dispatchEvent(
+          new MouseEvent("pointerdown", { bubbles: true, button: 0 }),
+        );
+    });
+    await vi.waitFor(expectTrashLabels);
+
+    act(() => {
+      document.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+      );
+    });
+    await vi.waitFor(() => expect(menuLabels()).toEqual([]));
+
+    act(() => {
+      container.querySelector('[role="article"]')?.dispatchEvent(
+        new MouseEvent("contextmenu", {
+          bubbles: true,
+          clientX: 10,
+          clientY: 10,
+        }),
+      );
+    });
+    await vi.waitFor(expectTrashLabels);
+  });
 });
