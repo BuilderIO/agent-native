@@ -133,7 +133,7 @@ function Library({ step }: { step: number }) {
           {c.installed}
         </div>
         <div className="wt-promos">
-          {sequence.map((id) => (
+          {(["figcraft", "excalidraw", "t3"] as const).map((id) => (
             <div key={id} className="wt-promo">
               <div className="wt-art">
                 {id === "t3" ? (
@@ -152,8 +152,10 @@ function Library({ step }: { step: number }) {
               <div className="wt-row">
                 <Mark id={id} />
                 <div>
-                  <b>{sample[id].name}</b>
-                  <small>{sample[id].tagline}</small>
+                  <b>{appName(id)}</b>
+                  <small>
+                    {id === "excalidraw" ? c.drawSummary : sample[id].tagline}
+                  </small>
                 </div>
                 <span className="wt-get">
                   {id === "figcraft" && step >= 5 ? (
@@ -171,7 +173,7 @@ function Library({ step }: { step: number }) {
         <strong>{c.more}</strong>
         <div className="wt-grid">
           {[
-            "excalidraw",
+            "opencode",
             "photocraft",
             "squoosh",
             "deckcraft",

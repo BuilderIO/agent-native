@@ -48,7 +48,8 @@ const esES = {
     tagline:
       "Empieza con apps gratuitas de código abierto. Instala mods de la comunidad o dile a tu agente qué cambiar.",
     demo: "Instala dos mods en FigCraft y pide a Claude una herramienta para editar solo el texto.",
-    steps: "Una tienda llena de apps gratuitas.",
+    steps:
+      "Una tienda llena de apps gratuitas que puedes personalizar sin límites.",
     start:
       "Organiza tu correo, planifica la semana, programa o dibuja un diseño.",
     browseAll: "Ver todas las aplicaciones",
@@ -126,6 +127,7 @@ const esES = {
       fontcraft: "Compara y organiza fuentes.",
       loopcraft: "Programa ritmos y arregla canciones.",
       stencilcraft: "Diseña plantillas de corte.",
+      opencode: "Escribe y edita código con el modelo de IA que elijas.",
       t3: "Gestiona agentes de programación y proyectos.",
       excalidraw: "Dibuja en una pizarra compartida.",
       mermaid: "Convierte texto en diagramas de flujo y secuencia.",

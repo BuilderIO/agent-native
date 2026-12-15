@@ -28,12 +28,25 @@ it("shows each app once and accepts a localized category in search", () => {
       a.getAttribute("href"),
     );
   expect(links()).toHaveLength(apps.length);
+  for (const [id, name] of Object.entries({
+    mail: "Agent-Native Mail",
+    calendar: "Agent-Native Calendar",
+    chat: "Agent-Native Team Chat",
+    mailcraft: "MailCraft",
+  })) {
+    const listing = container.querySelector(
+      `a[href="/fr-fr/apps/store/${id}/"]`,
+    );
+    expect(listing?.textContent).toContain(name);
+  }
   expect(new Set(links())).toEqual(
     new Set(apps.map((app) => "/fr-fr/apps/store/" + app.id + "/")),
   );
   fireEvent.change(screen.getByRole("searchbox"), {
     target: { value: "développement" },
   });
+  expect(links()).toContain("/fr-fr/apps/store/t3/");
+  expect(links()).toContain("/fr-fr/apps/store/opencode/");
   expect(links()).toContain("/fr-fr/apps/store/drawdb/");
   expect(links()).not.toContain("/fr-fr/apps/store/mail/");
 });

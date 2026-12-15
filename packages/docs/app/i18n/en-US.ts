@@ -46,7 +46,7 @@ const enUS = {
     tagline:
       "Start with free, open-source apps. Install mods from the community or tell your agent what to change.",
     demo: "Install two FigCraft mods, then ask Claude for a tool that edits text without moving the artwork.",
-    steps: "A whole store of free apps.",
+    steps: "A whole store of free, infinitely customizable apps.",
     start: "Clear your inbox, plan your week, write code or sketch a design.",
     browseAll: "Browse all apps",
     mods: "Free mods",
@@ -122,6 +122,7 @@ const enUS = {
       fontcraft: "Browse, compare and organize fonts.",
       loopcraft: "Sequence beats and arrange songs.",
       stencilcraft: "Design stencils and prepare cuts.",
+      opencode: "Write and edit code with your choice of AI model.",
       t3: "Manage coding agents and projects in one workspace.",
       excalidraw: "Sketch ideas and diagrams on a shared whiteboard.",
       mermaid: "Turn text into flowcharts and sequence diagrams.",

@@ -48,7 +48,7 @@ const deDE = {
     tagline:
       "Starte mit kostenlosen Open-Source-Apps. Installiere Community-Mods oder sage deinem Agenten, was du ändern möchtest.",
     demo: "Installiere zwei FigCraft-Mods und bitte Claude um ein Werkzeug nur für Text.",
-    steps: "Ein ganzer Store voller kostenloser Apps.",
+    steps: "Ein ganzer Store voller kostenloser, unbegrenzt anpassbarer Apps.",
     start:
       "Sortiere E-Mails, plane deine Woche, schreibe Code oder skizziere ein Design.",
     browseAll: "Alle Apps ansehen",
@@ -125,6 +125,7 @@ const deDE = {
       fontcraft: "Vergleiche und ordne Schriften.",
       loopcraft: "Programmiere Beats und arrangiere Songs.",
       stencilcraft: "Gestalte Schablonen für den Zuschnitt.",
+      opencode: "Schreibe und bearbeite Code mit dem KI-Modell deiner Wahl.",
       t3: "Verwalte Programmieragenten und Projekte.",
       excalidraw: "Skizziere Ideen auf einem gemeinsamen Whiteboard.",
       mermaid: "Erzeuge Fluss- und Sequenzdiagramme aus Text.",

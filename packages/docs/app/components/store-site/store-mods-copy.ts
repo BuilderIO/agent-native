@@ -1,5 +1,6 @@
 import { useT } from "@agent-native/core/client/i18n";
 
+import { firstPartyNames } from "./store-content";
 import type { ModAppId } from "./store-mods-data";
 
 // English defaults for the Mods catalog. Keys live under store.mods.*; the two
@@ -84,13 +85,7 @@ const legacySummaries: Record<string, string> = {
 
 const appNames: Record<Exclude<ModAppId, "t3">, string> = {
   "agent-native": "Agent-Native",
-  calendar: "Calendar",
-  mail: "Mail",
-  meetings: "Meetings",
-  chat: "Team Chat",
-  tasks: "Tasks",
-  merge: "Merge",
-  docs: "Docs",
+  ...firstPartyNames,
   figcraft: "FigCraft",
   photocraft: "PhotoCraft",
   pdfcraft: "PdfCraft",

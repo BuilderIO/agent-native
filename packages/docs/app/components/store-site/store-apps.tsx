@@ -12,7 +12,9 @@ import { GridInner, PageSection } from "../website-redesign/page-grid";
 import {
   type App,
   appGroups,
+  categoryPromos,
   featuredApps,
+  firstPartyNames,
   morePicks,
   groupForApp,
   relatedApps,
@@ -69,8 +71,8 @@ function ModTiles() {
 function AppRows({ list }: { list: App[] }) {
   return (
     <div className={rowGrid}>
-      {list.map((app, index) => (
-        <AppRow key={app.id} app={app} index={index} />
+      {list.map((app) => (
+        <AppRow key={app.id} app={app} />
       ))}
     </div>
   );
@@ -105,10 +107,11 @@ export function StoreApps() {
         .includes(term),
     )
     .sort((a, b) => a.name.localeCompare(b.name));
-  const unfeatured = apps.filter(
-    (app) => !featuredApps.includes(app) && !morePicks.includes(app),
+  const discoverRows = apps.filter(
+    (app) =>
+      app.id === "t3" ||
+      (!featuredApps.includes(app) && !morePicks.includes(app)),
   );
-  const unpromoted = apps.filter((app) => !featuredApps.includes(app));
   const labels: Record<Tab, string> = {
     discover: t("store.discover"),
     apps: t("store.apps"),
@@ -202,7 +205,7 @@ export function StoreApps() {
                   <PromoRow list={featuredApps} />
                 </Shelf>
                 <Shelf title={t("store.communication")}>
-                  <AppRows list={appsInGroup("communication", unfeatured)} />
+                  <AppRows list={appsInGroup("communication", discoverRows)} />
                 </Shelf>
                 <Shelf
                   title={t("store.modsShelf")}
@@ -216,24 +219,31 @@ export function StoreApps() {
                     key={id}
                     title={t(`store.${id}`)}
                     onSeeAll={
-                      appsInGroup(id, unfeatured).length > 6
+                      appsInGroup(id, discoverRows).length > 6
                         ? () => setTab("apps")
                         : undefined
                     }
                   >
-                    <AppRows list={appsInGroup(id, unfeatured).slice(0, 6)} />
+                    <AppRows list={appsInGroup(id, discoverRows).slice(0, 6)} />
                   </Shelf>
                 ))}
               </>
             ) : tab === "apps" ? (
-              <>
-                <PromoRow list={featuredApps} />
-                {appGroups.map(({ id }) => (
+              appGroups.map(({ id }) => {
+                const promos =
+                  id === "develop" || id === "creative"
+                    ? categoryPromos[id]
+                    : [];
+                const rows = appsInGroup(id).filter(
+                  (app) => !promos.includes(app),
+                );
+                return (
                   <Shelf key={id} title={t(`store.${id}`)}>
-                    <AppRows list={appsInGroup(id, unpromoted)} />
+                    {promos.length > 0 && <PromoRow list={promos} />}
+                    <AppRows list={rows} />
                   </Shelf>
-                ))}
-              </>
+                );
+              })
             ) : (
               <ModsBrowser />
             )}
@@ -244,10 +254,11 @@ export function StoreApps() {
         <GridInner className={panel}>
           <h2 className={title}>{t("store.make")}</h2>
           <p className={muted}>
-            {t("store.templates")} · <a href="/apps/mail">Mail</a>,{" "}
-            <a href="/apps/calendar">Calendar</a>,{" "}
-            <a href="/apps/content">Content</a>,{" "}
-            <a href="/apps/design">Design</a>.
+            {t("store.templates")} ·{" "}
+            <a href="/apps/mail">{firstPartyNames.mail}</a>,{" "}
+            <a href="/apps/calendar">{firstPartyNames.calendar}</a>,{" "}
+            <a href="/apps/content">{firstPartyNames.content}</a>,{" "}
+            <a href="/apps/design">{firstPartyNames.design}</a>.
           </p>
           <Link to={storePath("/framework")} className="self-start underline">
             {t("store.begin")}
@@ -262,6 +273,7 @@ export function AppDetail({ app }: { app: App }) {
   const storePath = useStorePath();
   const t = useT();
   const shots = appScreenshots(app);
+  const isDesktopApp = app.id === "t3" || app.id === "opencode";
 
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
@@ -287,7 +299,7 @@ export function AppDetail({ app }: { app: App }) {
               ? t("store.desktop") + " · " + app.version
               : app.url
                 ? t("store.web")
-                : app.id === "t3"
+                : isDesktopApp
                   ? t("store.desktop")
                   : t("store.project")}
           </p>
@@ -300,7 +312,7 @@ export function AppDetail({ app }: { app: App }) {
               <Button href={app.url} variant="cta">
                 {t("store.open", { app: app.name })}
               </Button>
-            ) : app.version || app.id === "t3" ? (
+            ) : app.version || isDesktopApp ? (
               <Button href={storePath("/download")} variant="cta" icon={null}>
                 {t("store.get")}
               </Button>
