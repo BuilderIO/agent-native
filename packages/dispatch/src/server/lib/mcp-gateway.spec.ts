@@ -4809,6 +4809,39 @@ describe("createGrantedDispatchMcpEmbedSession", () => {
     });
   });
 
+  it("reports a target without create_embed_session as a typed 424, not a 500", async () => {
+    mocks.discoverAgents.mockResolvedValue([
+      {
+        ...analyticsAgent,
+        url: "http://localhost:8092/analytics",
+      },
+    ]);
+    mocks.managerCallTool.mockRejectedValueOnce(
+      Object.assign(
+        new Error(
+          'MCP server "target" does not expose tool "create_embed_session"',
+        ),
+        { name: "NotSentFixture" },
+      ),
+    );
+
+    const error = await runWithRequestContext(
+      {
+        userEmail: "owner@example.test",
+        requestOrigin: "http://localhost:8092",
+      },
+      () =>
+        createGrantedDispatchMcpEmbedSession({
+          url: "http://localhost:8092/analytics/dashboards?range=30d",
+        }),
+    ).catch((caught: unknown) => caught);
+
+    expect(error).toMatchObject({
+      errorCode: "embed_session_tool_unavailable",
+      statusCode: 424,
+    });
+  });
+
   it("skips malformed granted app URLs when matching embed URLs", async () => {
     mocks.discoverAgents.mockResolvedValue([
       {
