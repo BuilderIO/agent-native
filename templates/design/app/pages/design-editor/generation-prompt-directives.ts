@@ -298,7 +298,7 @@ export function generationAttemptDirectives(
 ): string[] {
   return generationAttemptId
     ? [
-        `When you call \`generate-design\`, pass \`generationAttemptId="${generationAttemptId}"\` exactly as written.`,
+        `When you call \`generate-design\`, \`present-design-variants\`, or \`edit-design\` to save output, pass \`generationAttemptId="${generationAttemptId}"\` exactly as written.`,
       ]
     : [];
 }

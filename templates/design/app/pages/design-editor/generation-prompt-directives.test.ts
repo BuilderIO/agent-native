@@ -23,9 +23,14 @@ import {
 
 describe("generationAttemptDirectives", () => {
   it("tells the agent to pass the exact token, and says nothing without one", () => {
-    expect(
-      generationAttemptDirectives("token-1234567890abcdef").join("\n"),
-    ).toContain('`generationAttemptId="token-1234567890abcdef"`');
+    const directive = generationAttemptDirectives(
+      "token-1234567890abcdef",
+    ).join("\n");
+    expect(directive).toContain(
+      '`generationAttemptId="token-1234567890abcdef"`',
+    );
+    expect(directive).toContain("present-design-variants");
+    expect(directive).toContain("edit-design");
     expect(generationAttemptDirectives(undefined)).toEqual([]);
   });
 });

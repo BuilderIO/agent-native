@@ -657,6 +657,7 @@ export function useEditorGenerationAndAccess({
       });
       setHasPendingGeneration(true);
       trackAgentGeneration(runTabId, {
+        hostManaged: getHostChat() === "desktop",
         ignorePreviousRun: true,
         previousRunId,
         previousRunBaselineVerified,
@@ -699,6 +700,7 @@ export function useEditorGenerationAndAccess({
       contextItems: pending.contextItems,
       designOptions: pending.designOptions,
       uploadedFileContext: formatUploadedFileContext(files),
+      generationAttemptId: pending.generationAttemptId,
     };
   }, [id, t]);
   const {

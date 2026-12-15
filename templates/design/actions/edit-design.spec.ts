@@ -69,6 +69,28 @@ describe("edit-design action schema", () => {
     expect(source).toContain("oversized payload");
   });
 
+  it("accepts a valid generation token for a saved refinement", () => {
+    expect(
+      action.schema.safeParse({
+        designId: "design_123",
+        filename: "index.html",
+        edits: [{ search: "Hello", replace: "Hola" }],
+        generationAttemptId: "token-1234567890abcdef",
+      }).success,
+    ).toBe(true);
+  });
+
+  it("rejects an invalid generation token", () => {
+    expect(
+      action.schema.safeParse({
+        designId: "design_123",
+        filename: "index.html",
+        edits: [{ search: "Hello", replace: "Hola" }],
+        generationAttemptId: "short",
+      }).success,
+    ).toBe(false);
+  });
+
   it("accepts the legacy search/replace shape", () => {
     expect(
       action.schema.safeParse({

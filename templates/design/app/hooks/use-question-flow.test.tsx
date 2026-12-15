@@ -163,6 +163,29 @@ describe("useQuestionFlow sendContinuation tab tracking", () => {
     await cleanup();
   });
 
+  it("preserves the generation token when the user answers intake questions", async () => {
+    const { cleanup } = await renderProbe({
+      designId: "design-1",
+      continuationTabId: "existing-tab",
+      getGenerationBrief: () => ({
+        prompt: "Create a restaurant menu",
+        generationAttemptId: "token-1234567890abcdef",
+      }),
+    });
+
+    await act(async () => {
+      await latestHook!.handleSubmit({ q1: "Rustic" });
+    });
+
+    const call = agentChatMocks.sendToDesignAgentChat.mock.calls[0]![0] as {
+      context?: string;
+    };
+    expect(call.context).toContain(
+      'generationAttemptId="token-1234567890abcdef"',
+    );
+    await cleanup();
+  });
+
   it("clears the questionnaire before sending the generating continuation", async () => {
     const order: string[] = [];
     clearMock.mockImplementation(() => order.push("clear"));

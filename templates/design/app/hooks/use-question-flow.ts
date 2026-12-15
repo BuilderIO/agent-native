@@ -17,6 +17,7 @@ import {
   designCanvasIntentDirectives,
   designTaskDirectives,
   variantContentDirective,
+  generationAttemptDirectives,
 } from "@/pages/design-editor/generation-prompt-directives";
 
 export interface QuestionFlowModelSelection {
@@ -31,6 +32,7 @@ export interface QuestionFlowGenerationBrief {
   prompt?: string;
   images?: string[];
   uploadedFileContext?: string;
+  generationAttemptId?: string;
 }
 
 interface UseQuestionFlowOptions {
@@ -84,6 +86,7 @@ export function buildGenerationBriefContext(
       : "",
     brief?.uploadedFileContext?.trim() ?? "",
     formatComposerContext(brief?.contextItems),
+    ...generationAttemptDirectives(brief?.generationAttemptId),
   ]
     .filter(Boolean)
     .join("\n\n");

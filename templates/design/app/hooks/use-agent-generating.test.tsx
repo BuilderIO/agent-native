@@ -176,7 +176,7 @@ describe("useAgentGenerating", () => {
       container.remove();
     });
 
-    it.each(["run.failed", "run.cancelled"])(
+    it.each(["failed", "run.failed", "run.cancelled"])(
       "routes the host's %s report to failure",
       async (reason) => {
         mocks.hostChat.current = "desktop";
@@ -239,6 +239,33 @@ describe("useAgentGenerating", () => {
       });
       expect(handlers.onComplete).not.toHaveBeenCalled();
       expect(latest!.generating).toBe(true);
+      await cleanup();
+    });
+
+    it("keeps a queued submission pending until the host reports terminal idle", async () => {
+      mocks.hostChat.current = "desktop";
+      const handlers = {
+        onComplete: vi.fn(),
+        onStale: vi.fn(),
+        onStopped: vi.fn(),
+      };
+      const { cleanup } = await mount(handlers);
+
+      await act(async () => {
+        chatRunning({ isRunning: true, tabId: "design-tab" });
+        chatRunning({
+          isRunning: false,
+          tabId: "design-tab",
+          reason: "submission_queued",
+        });
+      });
+      expect(handlers.onComplete).not.toHaveBeenCalled();
+      expect(latest!.generating).toBe(true);
+
+      await act(async () => {
+        chatRunning({ isRunning: false, tabId: "design-tab" });
+      });
+      expect(handlers.onComplete).toHaveBeenCalledWith("design-tab");
       await cleanup();
     });
 

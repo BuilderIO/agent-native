@@ -819,9 +819,11 @@ export function useAgentGenerating(options: UseAgentGeneratingOptions = {}) {
             }
             return;
           }
+          if (detail.reason === "submission_queued") return;
           if (detail.reason === "stopped") {
             callbacksRef.current.onStopped?.(eventTabId);
           } else if (
+            detail.reason === "failed" ||
             detail.reason === "run.failed" ||
             detail.reason === "run.cancelled" ||
             detail.reason === "start_failed"
