@@ -6,6 +6,7 @@ import {
   AGENT_SIDEBAR_QUERY_PARAM,
   withCollapsedAgentSidebarParam,
 } from "../shared/agent-sidebar-url.js";
+import { BROWSER_TAB_QUERY_PARAM } from "../shared/browser-tab-url.js";
 import {
   EMBED_MODE_QUERY_PARAM,
   EMBED_TOKEN_QUERY_PARAM,
@@ -38,6 +39,7 @@ const RESERVED = new Set([
   EMBED_TOKEN_QUERY_PARAM,
   MCP_APP_CHAT_BRIDGE_QUERY_PARAM,
   AGENT_SIDEBAR_QUERY_PARAM,
+  BROWSER_TAB_QUERY_PARAM,
 ]);
 
 const CONTROL_CHARS = new RegExp("[\\u0000-\\u001f\\u007f]");
@@ -162,21 +164,27 @@ export function createOpenRouteHandler(options: OpenRouteOptions = {}) {
       navParams[k] = v;
     }
     const navPayload: Record<string, unknown> = { ...navParams };
+    delete navPayload.path;
     if (view) navPayload.view = view;
 
-    let target =
+    const resolvedPath =
       safeRelativePath(toParam) ??
       safeRelativePath(
-        options.resolveOpenPath?.({ app, view, params: navParams }) ??
-          (view ? `/${view}` : null),
-      ) ??
-      "/";
+        options.resolveOpenPath?.({
+          ...(app ? { app } : {}),
+          ...(view ? { view } : {}),
+          params: navParams,
+        }),
+      );
+    let target =
+      resolvedPath ?? safeRelativePath(view ? `/${view}` : null) ?? "/";
 
     const filters = new URLSearchParams();
     for (const [k, v] of search.entries()) {
       if (k.startsWith("f_")) filters.set(k, v);
     }
     target = appendSearchParams(target, filters);
+    if (resolvedPath) navPayload.path = target;
     const embedParams = new URLSearchParams();
     for (const key of [
       EMBED_MODE_QUERY_PARAM,
@@ -212,11 +220,20 @@ export function createOpenRouteHandler(options: OpenRouteOptions = {}) {
       // the user to the view; nothing to scope the navigate write to.
     }
 
-    if (session?.email) {
+    // A HEAD response loads no page that could take the command.
+    if (session?.email && method === "GET") {
       try {
-        await appStatePut(session.email, "navigate", navPayload, {
+        // Tabs read only their own `navigate:<tabId>` row, and the tab this
+        // link opens doesn't exist yet. Pick its ID here and hand it over on
+        // the redirect; the page adopts it as its tab ID.
+        const tabId = crypto.randomUUID();
+        await appStatePut(session.email, `navigate:${tabId}`, navPayload, {
           requestSource: "deep-link",
         });
+        target = appendSearchParams(
+          target,
+          new URLSearchParams({ [BROWSER_TAB_QUERY_PARAM]: tabId }),
+        );
         if (compose) {
           try {
             const draft = JSON.parse(decodeBase64Url(compose));

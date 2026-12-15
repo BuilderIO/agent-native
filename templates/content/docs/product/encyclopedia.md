@@ -7,18 +7,18 @@ This index summarizes the atomic product contracts beneath the public roadmap. E
 ## Catalog summary
 
 - Chapters: 6
-- Features: 32
+- Features: 34
 - Named increments: 1
-- Capabilities: 125
+- Capabilities: 127
 
 | Capability state | Count |
 | ---------------- | ----: |
 | Verified         |     4 |
 | Failing          |     1 |
 | Stale            |     0 |
-| In Progress      |    21 |
-| Approved Shape   |    86 |
-| Exploring        |     8 |
+| In Progress      |    36 |
+| Approved Shape   |    72 |
+| Exploring        |     9 |
 | Deferred         |     0 |
 | Superseded       |     5 |
 
@@ -33,6 +33,7 @@ graph LR
   family_author["Author"]
   family_automation["Automation"]
   family_capture["Capture"]
+  family_check["Check"]
   family_command["Command"]
   family_comment["Comment"]
   family_diff["Diff"]
@@ -78,6 +79,7 @@ graph LR
   family_access --> family_api
   family_access --> family_embed
   family_access --> family_feedback
+  family_access --> family_form
   family_access --> family_knowledge
   family_access --> family_organization
   family_access --> family_portability
@@ -98,6 +100,8 @@ graph LR
   family_agent --> family_rule
   family_agent --> family_security
   family_agent --> family_view
+  family_author --> family_check
+  family_author --> family_form
   family_author --> family_reader
   family_author --> family_review
   family_command --> family_action
@@ -132,6 +136,7 @@ graph LR
   family_knowledge --> family_view
   family_layout --> family_presentation
   family_object --> family_author
+  family_object --> family_check
   family_object --> family_comment
   family_object --> family_discussion
   family_object --> family_knowledge
@@ -218,7 +223,7 @@ graph LR
 | -------------------------------------------------------------------------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [Agent and UI parity](capabilities/content.agent.action-parity.md)               | In Progress    | Humans and agents use the same operations and visible state                                                                                                                       |
 | [Audience-safe synthesis](capabilities/content.agent.audience-safe.md)           | Approved Shape | A governed agent run can synthesize from only the resources every intended viewer may access and consent to use for that audience.                                                |
-| [Agent-run automation](capabilities/content.agent.automation.md)                 | Approved Shape | AI work composes Event → expression/query → action → mutation → Event                                                                                                             |
+| [Agent-run automation](capabilities/content.agent.automation.md)                 | In Progress    | AI work composes Event → expression/query → action → mutation → Event                                                                                                             |
 | [Agent-authored Expressions](capabilities/content.agent.expression-authoring.md) | Approved Shape | Ask an agent to draft or repair a typed expression without giving it a private execution or save path.                                                                            |
 | [Agent presence](capabilities/content.agent.presence.md)                         | In Progress    | One accountable agent presence gives authorized collaborators an ephemeral view of a run's current locations without replacing durable attribution, review, or the real mutation. |
 | [Agent resource consent](capabilities/content.agent.resource-consent.md)         | Approved Shape | Resources independently declare whether agents may use them as context and whether agents may edit them, while inheritable ceilings can narrow either decision.                   |
@@ -253,6 +258,12 @@ graph LR
 | ---------------------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------------- |
 | [Capture and enrichment](capabilities/content.capture.enrich.md) | Approved Shape | Send material to a chosen Collection and let its own rules turn it into durable context. |
 
+## Check
+
+| Capability                                   | State       | User promise                                                                                                                             |
+| -------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| [Checks](capabilities/content.check.page.md) | In Progress | Put a sentence on a page, like "Under 120 words", and see every part of the page that doesn't pass, without anything changing your text. |
+
 ## Command
 
 | Capability                                                 | State          | User promise                                                                                      |
@@ -275,16 +286,16 @@ graph LR
 
 ## Discussion
 
-| Capability                                                 | State          | User promise                                                                                                         |
-| ---------------------------------------------------------- | -------------- | -------------------------------------------------------------------------------------------------------------------- |
-| [Page Discussion](capabilities/content.discussion.page.md) | Approved Shape | Every Page has one Discussion that holds all of its comments: on the whole Page, on its text, and on its Properties. |
+| Capability                                                 | State       | User promise                                                                                                         |
+| ---------------------------------------------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------- |
+| [Page Discussion](capabilities/content.discussion.page.md) | In Progress | Every Page has one Discussion that holds all of its comments: on the whole Page, on its text, and on its Properties. |
 
 ## Embed
 
 | Capability                                                        | State          | User promise                                                                                                                      |
 | ----------------------------------------------------------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | [Embedded host grants](capabilities/content.embed.host-grant.md)  | Approved Shape | An embedded host gets only the mount and Actions it was granted, never more authority than the viewer.                            |
-| [MCP App embedding](capabilities/content.embed.mcp-app.md)        | Approved Shape | Compatible agent hosts can show a focused Content surface without receiving a copied object or broader authority.                 |
+| [MCP App embedding](capabilities/content.embed.mcp-app.md)        | In Progress    | Compatible agent hosts can show a focused Content surface without receiving a copied object or broader authority.                 |
 | [Embedded Content surface](capabilities/content.embed.surface.md) | In Progress    | The same Page, View, or focused Content experience can appear in another app without splitting identity, history, or permissions. |
 
 ## Event
@@ -309,15 +320,15 @@ graph LR
 
 ## Form
 
-| Capability                                                       | State          | User promise                                                                                                        |
-| ---------------------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------- |
-| [Shared Form engine](capabilities/content.form.shared-engine.md) | Approved Shape | Content Form Views and Agent-Native Forms use one schema, validation, permission, and idempotent submission engine. |
+| Capability                                                       | State          | User promise                                                                                                                                                   |
+| ---------------------------------------------------------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Shared Form engine](capabilities/content.form.shared-engine.md) | Approved Shape | Content's Form pages, Forms shown inside other Pages, and agents use one schema, validation, permission, and idempotent submission engine over the Collection. |
 
 ## History
 
-| Capability                                           | State          | User promise                                                                                     |
-| ---------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------ |
-| [History](capabilities/content.history.queryable.md) | Approved Shape | History is a full-height, access-scoped surface for inspecting and recovering meaningful change. |
+| Capability                                           | State       | User promise                                                                                     |
+| ---------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------ |
+| [History](capabilities/content.history.queryable.md) | In Progress | History is a full-height, access-scoped surface for inspecting and recovering meaningful change. |
 
 ## Home
 
@@ -333,11 +344,12 @@ graph LR
 
 ## Knowledge
 
-| Capability                                                     | State          | User promise                                                                                                                |
-| -------------------------------------------------------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| [Graph queries](capabilities/content.knowledge.graph.md)       | Exploring      | Graph navigation and query over typed links, mentions, relations, and authority edges                                       |
-| [Links and backlinks](capabilities/content.knowledge.links.md) | Approved Shape | Stable links, outline, backlinks, forward links, external-link health, and link-aware navigation through the Page Info rail |
-| [Search](capabilities/content.knowledge.search.md)             | In Progress    | Fast access-aware search across titles, bodies, rows, sources, and later comments/review                                    |
+| Capability                                                     | State       | User promise                                                                                                                                                    |
+| -------------------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Graph queries](capabilities/content.knowledge.graph.md)       | Exploring   | Graph navigation and query over typed links, mentions, relations, and authority edges                                                                           |
+| [Links and backlinks](capabilities/content.knowledge.links.md) | In Progress | Stable links, outline, backlinks, forward links, external-link health, and link-aware navigation through the Page Info rail                                     |
+| [Related work](capabilities/content.knowledge.related.md)      | Exploring   | A small, current set of related Pages and records beside the one you're reading, so people can move through a workspace without maintaining a hierarchy by hand |
+| [Search](capabilities/content.knowledge.search.md)             | In Progress | Fast access-aware search across titles, bodies, rows, sources, and later comments/review                                                                        |
 
 ## Layout
 
@@ -347,9 +359,9 @@ graph LR
 
 ## Navigation
 
-| Capability                                                     | State          | User promise                                                                                                                 |
-| -------------------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| [Personal sidebar](capabilities/content.navigation.sidebar.md) | Approved Shape | The sidebar is a personal navigation surface with pinned references and query-backed dynamic sections, not object hierarchy. |
+| Capability                                                     | State       | User promise                                                                                                                 |
+| -------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| [Personal sidebar](capabilities/content.navigation.sidebar.md) | In Progress | The sidebar is a personal navigation surface with pinned references and query-backed dynamic sections, not object hierarchy. |
 
 ## Notification
 
@@ -366,7 +378,7 @@ graph LR
 | [Collections](capabilities/content.object.database.md)                             | Verified       | Collection: a Page-backed typed collection                                                                                |
 | [Multiple Collection memberships](capabilities/content.object.multi-membership.md) | In Progress    | One Page can belong to several Collections without copies or a hidden primary home.                                       |
 | [Pages](capabilities/content.object.page.md)                                       | Verified       | A durable Page keeps its identity, body, properties, access, discussion, and portable representation wherever it appears. |
-| [References](capabilities/content.object.reference.md)                             | Approved Shape | A compact reference points to a stable Page, Collection, or Block without pretending to be computation.                   |
+| [References](capabilities/content.object.reference.md)                             | In Progress    | A compact reference points to a stable Page, Collection, or Block without pretending to be computation.                   |
 | [Synced Blocks and live embeds](capabilities/content.object.transclusion.md)       | Approved Shape | A Page or Block can appear by reference in several places and authorized edits change the one canonical object.           |
 
 ## Organization
@@ -410,10 +422,10 @@ graph LR
 
 ## Publish
 
-| Capability                                                   | State          | User promise                                                                                         |
-| ------------------------------------------------------------ | -------------- | ---------------------------------------------------------------------------------------------------- |
-| [Public publication](capabilities/content.publish.public.md) | Approved Shape | Publish one chosen Page revision at a stable public destination while private work continues safely. |
-| [Public reading](capabilities/content.publish.reading.md)    | In Progress    | A shareable reading surface faithfully renders the intended public Content truth.                    |
+| Capability                                                   | State       | User promise                                                                                         |
+| ------------------------------------------------------------ | ----------- | ---------------------------------------------------------------------------------------------------- |
+| [Public publication](capabilities/content.publish.public.md) | In Progress | Publish one chosen Page revision at a stable public destination while private work continues safely. |
+| [Public reading](capabilities/content.publish.reading.md)    | In Progress | A shareable reading surface faithfully renders the intended public Content truth.                    |
 
 ## Query
 
@@ -430,15 +442,15 @@ graph LR
 
 ## Relationship
 
-| Capability                                                       | State          | User promise                                                                                                                         |
-| ---------------------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| [Typed Relationships](capabilities/content.relationship.edge.md) | Approved Shape | One typed edge substrate powers relation Properties, inline typed Page references, backlinks, Info, graph queries, and Graph editing |
+| Capability                                                       | State       | User promise                                                                                                                         |
+| ---------------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| [Typed Relationships](capabilities/content.relationship.edge.md) | In Progress | One typed edge substrate powers relation Properties, inline typed Page references, backlinks, Info, graph queries, and Graph editing |
 
 ## Renderer
 
 | Capability                                                                        | State          | User promise                                                                                                                                              |
 | --------------------------------------------------------------------------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Artifact Blocks](capabilities/content.renderer.artifact-block.md)                | Approved Shape | Make a one-off interactive or visual artifact on one page, then promote it only if reuse becomes real.                                                    |
+| [Artifact Blocks](capabilities/content.renderer.artifact-block.md)                | In Progress    | Make a one-off interactive or visual artifact on one page, then promote it only if reuse becomes real.                                                    |
 | [Custom Blocks](capabilities/content.renderer.custom-block.md)                    | Approved Shape | Name, govern, and reuse a safe renderer without making it a hidden application.                                                                           |
 | [Collection graph renderers (superseded)](capabilities/content.renderer.graph.md) | Superseded     | Historical umbrella for graph and chart rendering, now split into distinct semantic Graph and analytical Chart capabilities                               |
 | [Typed renderers](capabilities/content.renderer.typed.md)                         | Approved Shape | Compatible renderers present typed Content values consistently across surfaces while preserving meaning, accessibility, inheritance, and export fallback. |
@@ -544,9 +556,9 @@ graph LR
 | [Graph View](capabilities/content.view.graph.md)                               | Approved Shape | Graph lays out query-selected canonical objects and typed Relationships for access-safe exploration and editing.                                                            |
 | [Grouping and aggregation](capabilities/content.view.grouping-aggregation.md)  | Approved Shape | Views group across several dimensions and compute access-safe totals, subtotals, rollups, and measures.                                                                     |
 | [Map View](capabilities/content.view.map.md)                                   | Approved Shape | Map renders typed locations with points, clustering, filtering, and record previews before adding richer geographic layers.                                                 |
-| [Personal View state](capabilities/content.view.personal-state.md)             | Approved Shape | A shared View remembers one private arrangement per person and supports named Only-me Views without copying records.                                                        |
+| [Personal View state](capabilities/content.view.personal-state.md)             | In Progress    | A shared View remembers one private arrangement per person and supports named Only-me Views without copying records.                                                        |
 | [Pivot View](capabilities/content.view.pivot.md)                               | Approved Shape | Pivot places dimensions on rows and columns, typed aggregations in cells, and drills back to canonical records.                                                             |
-| [Collection and Query Views](capabilities/content.view.query.md)               | Approved Shape | A View is one stable presentation over exactly one Collection or Query, with its own downstream filters, layout, and renderer                                               |
+| [Collection and Query Views](capabilities/content.view.query.md)               | In Progress    | A View is one stable presentation over exactly one Collection or Query, with its own downstream filters, layout, and renderer                                               |
 | [View renderer conformance](capabilities/content.view.renderer-conformance.md) | Approved Shape | Every View obeys the same permissions, Actions, agent context, accessibility, persistence, performance, and recovery contract.                                              |
 | [Large Collection performance](capabilities/content.view.scale.md)             | Failing        | Collections stay responsive and incrementally queryable well beyond a few hundred rows                                                                                      |
 | [Cross-source Queries](capabilities/content.view.source-query.md)              | Approved Shape | One visual typed Query composes authorized Collections, Sources, and Queries without copying their records or hiding where values come from.                                |
@@ -557,7 +569,7 @@ graph LR
 
 | Capability                                                                          | State          | User promise                                                                                                                 |
 | ----------------------------------------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| [Personal and organization contexts](capabilities/content.workspace.multi-scope.md) | Approved Shape | One identity can hold personal Content plus several workspaces without account switching                                     |
-| [Session resumption](capabilities/content.workspace.session-restore.md)             | Approved Shape | Content reopens the authorized object and focused View a person was using without requiring them to reconstruct the route.   |
+| [Personal and organization contexts](capabilities/content.workspace.multi-scope.md) | In Progress    | One identity can hold personal Content plus several workspaces without account switching                                     |
+| [Session resumption](capabilities/content.workspace.session-restore.md)             | In Progress    | Content reopens the authorized object and focused View a person was using without requiring them to reconstruct the route.   |
 | [View instances](capabilities/content.workspace.view-instance.md)                   | Approved Shape | Tabs, panes, embeds, and windows can show independent focused instances of the same canonical object without duplicating it. |
 | [Working set](capabilities/content.workspace.working-set.md)                        | Approved Shape | Tabs, split panes, and later windows are views over one persisted working set with explicit agent scope                      |

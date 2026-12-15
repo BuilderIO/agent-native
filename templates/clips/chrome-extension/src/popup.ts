@@ -72,9 +72,14 @@ type PopupStatusResponse = {
   activeRecording?: NativeRecording | null;
   arming?: boolean;
   error?: string;
+  agentArmed?: boolean;
+  agentArmError?: string | null;
 };
 
 type AuthStatus = "checking" | "signed-in" | "signed-out" | "unavailable";
+
+const SIGN_IN_PENDING_MESSAGE =
+  "Finish signing in in the Clips tab. This updates when you're done.";
 
 export function classifyAuthProbe(
   status: number | null,
@@ -106,6 +111,37 @@ export function recordingControlVisibility(
     startHidden: active || authStatus !== "signed-in",
     signInHidden: active || authStatus !== "signed-out",
   };
+}
+
+export function agentCaptureLine(
+  agentArmed: boolean,
+  recordingActive: boolean,
+  armError: string | null,
+): {
+  hidden: boolean;
+  message: string;
+  isError: boolean;
+  disarmHidden: boolean;
+} {
+  if (agentArmed) {
+    return {
+      hidden: false,
+      message: recordingActive
+        ? "Agent capture is recording."
+        : "Armed for one agent capture.",
+      isError: false,
+      disarmHidden: false,
+    };
+  }
+  if (armError) {
+    return {
+      hidden: false,
+      message: armError,
+      isError: true,
+      disarmHidden: true,
+    };
+  }
+  return { hidden: true, message: "", isError: false, disarmHidden: true };
 }
 
 export function popupStartAuthDecision(
@@ -499,7 +535,14 @@ async function readAuthStatus(
       body,
       Boolean(headers.Authorization),
     );
-    if (result.clearStoredAuth) await clearStoredAuth();
+    // A newer sign-in may have saved a replacement token while this probe was
+    // in flight; only drop the token this probe actually sent.
+    if (
+      result.clearStoredAuth &&
+      (await authHeaders(settings)).Authorization === headers.Authorization
+    ) {
+      await clearStoredAuth();
+    }
     return result.status;
   } catch {
     return classifyAuthProbe(null, null, Boolean(headers.Authorization)).status;
@@ -910,6 +953,9 @@ async function init(): Promise<void> {
   const includeCamera = byId<HTMLButtonElement>("include-camera");
   const includeMicrophone = byId<HTMLButtonElement>("include-microphone");
   const start = byId<HTMLButtonElement>("start");
+  const agentCapture = byId<HTMLParagraphElement>("agent-capture");
+  const agentCaptureMessage = byId<HTMLSpanElement>("agent-capture-message");
+  const agentDisarm = byId<HTMLButtonElement>("agent-disarm");
   const stop = byId<HTMLButtonElement>("stop");
   const discard = byId<HTMLButtonElement>("discard");
   const openRecording = byId<HTMLButtonElement>("open-recording");
@@ -930,6 +976,7 @@ async function init(): Promise<void> {
   let activeRecording: NativeRecording | null = null;
   let arming = false;
   let authStatus: AuthStatus = "checking";
+  let signingIn = false;
   let feedbackOpenedAt = 0;
   let feedbackSchema: FeedbackFormSchema | null = null;
   let feedbackCloseTimer: number | null = null;
@@ -1034,12 +1081,31 @@ async function init(): Promise<void> {
       void refreshDevices();
     });
   }
+  let agentArmed = false;
+  let agentArmError: string | null = null;
+  const renderAgentCapture = (): void => {
+    const line = agentCaptureLine(
+      agentArmed,
+      Boolean(activeRecording),
+      agentArmError,
+    );
+    agentCapture.hidden = line.hidden;
+    agentCapture.dataset.kind = line.isError ? "error" : "info";
+    agentCapture.setAttribute("role", line.isError ? "alert" : "status");
+    agentCaptureMessage.textContent = line.message;
+    agentDisarm.hidden = line.disarmHidden;
+    if (agentArmed) start.disabled = true;
+  };
   const refreshActiveRecording = async (): Promise<void> => {
     const status =
       await sendSimpleMessage<PopupStatusResponse>("CLIPS_POPUP_STATUS");
     activeRecording = status.activeRecording ?? null;
     arming = Boolean(status.arming);
+    agentArmed = status.agentArmed === true;
+    if (status.agentArmError) agentArmError = status.agentArmError;
+    if (agentArmed) agentArmError = null;
     renderActiveRecording(activeRecording, arming, authStatus);
+    renderAgentCapture();
   };
   await refreshActiveRecording();
   if (activeRecording || arming) {
@@ -1265,16 +1331,58 @@ async function init(): Promise<void> {
     void chrome.runtime.openOptionsPage();
   });
 
-  authStatus = await readAuthStatus(settings);
-  renderActiveRecording(activeRecording, arming, authStatus);
-  if (authStatus === "signed-out") setStatus("");
-  if (authStatus === "unavailable") {
-    setStatus(
-      "Couldn't verify Clips sign-in. Reopen the popup to retry.",
-      "error",
-    );
-  }
+  let authProbeId = 0;
+  const refreshAuth = async (): Promise<void> => {
+    const probeId = ++authProbeId;
+    const nextStatus = await readAuthStatus(settings);
+    if (probeId !== authProbeId) return;
+    authStatus = nextStatus;
+    renderActiveRecording(activeRecording, arming, authStatus);
+    renderAgentCapture();
+    if (authStatus === "signed-out") {
+      setStatus(signingIn ? SIGN_IN_PENDING_MESSAGE : "");
+    } else if (authStatus === "unavailable") {
+      setStatus(
+        "Couldn't verify Clips sign-in. Reopen the popup to retry.",
+        "error",
+      );
+    } else {
+      signingIn = false;
+      setStatus("");
+    }
+  };
+  await refreshAuth();
 
+  // The website tab hands the session to the background worker, so the popup
+  // has to notice the stored token instead of waiting to be reopened.
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === "local" && "clipsAuth" in changes) void refreshAuth();
+  });
+  window.addEventListener("focus", () => {
+    if (authStatus !== "signed-in" && !arming) void refreshAuth();
+  });
+
+  const disarmAgentCapture = async (): Promise<void> => {
+    agentDisarm.disabled = true;
+    const result = await sendRuntimeMessage<{ ok?: boolean }>({
+      type: "CLIPS_AGENT_DISARM",
+    });
+    agentDisarm.disabled = false;
+    if (result.ok) {
+      agentArmed = false;
+      start.disabled = arming;
+    }
+    renderAgentCapture();
+    setStatus(
+      result.ok
+        ? "Agent capture released."
+        : result.error || "Could not release capture.",
+      result.ok ? undefined : "error",
+    );
+  };
+  agentDisarm.addEventListener("click", () => {
+    void disarmAgentCapture();
+  });
   start.addEventListener("click", async () => {
     start.disabled = true;
     signIn.hidden = true;
@@ -1382,11 +1490,12 @@ async function init(): Promise<void> {
       type: "CLIPS_POPUP_SIGN_IN",
       settings,
     });
+    signIn.disabled = false;
     if (response.ok) {
-      window.close();
+      signingIn = true;
+      setStatus(SIGN_IN_PENDING_MESSAGE);
       return;
     }
-    signIn.disabled = false;
     setStatus(response.error || "Could not open Clips sign in.", "error");
   });
 

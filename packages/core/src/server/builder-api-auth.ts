@@ -30,6 +30,7 @@ import {
 } from "./credential-provider.js";
 import {
   getRequestBuilderStorageCredentialOrgId,
+  getRequestContext,
   getRequestOrgId,
   getRequestUserEmail,
 } from "./request-context.js";
@@ -58,11 +59,14 @@ function getBuilderCredentialScope(): {
     : { orgId: storageOrgId, storageOnly: true };
 }
 
-async function readCredentialStore<T>(read: () => Promise<T>): Promise<T> {
+async function readCredentialStore<T>(
+  read: () => Promise<T>,
+  context?: { source: "database" },
+): Promise<T> {
   try {
     return await read();
   } catch (err) {
-    if (isTransientDatabaseError(err)) {
+    if (isTransientDatabaseError(err, context)) {
       throw new CredentialStoreUnavailableError(err);
     }
     throw err;
@@ -74,10 +78,12 @@ async function readOAuthCustody(
   orgId?: string | null,
   orgOnly = false,
 ): Promise<boolean> {
-  return readCredentialStore(() =>
-    orgOnly
-      ? hasBuilderOAuthSession(ownerEmail, orgId, { orgOnly: true })
-      : hasBuilderOAuthSession(ownerEmail, orgId),
+  return readCredentialStore(
+    () =>
+      orgOnly
+        ? hasBuilderOAuthSession(ownerEmail, orgId, { orgOnly: true })
+        : hasBuilderOAuthSession(ownerEmail, orgId),
+    { source: "database" },
   );
 }
 
@@ -247,6 +253,15 @@ export async function resolveBuilderRequestAuthorization(
     forceRefresh?: boolean;
   } = {},
 ): Promise<BuilderRequestAuthorization | null> {
+  const studioKey = getRequestContext()?.anStudio?.key;
+  if (studioKey) {
+    return {
+      token: studioKey.privateKey,
+      authorization: `Bearer ${studioKey.privateKey}`,
+      source: "legacy",
+      legacyPublicKey: studioKey.spaceId,
+    };
+  }
   const ownerEmail = getRequestUserEmail();
   const { orgId, storageOnly } = getBuilderCredentialScope();
 

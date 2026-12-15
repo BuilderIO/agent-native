@@ -1,5 +1,9 @@
 import { parseRetryAfterMs } from "../../shared/retry-after.js";
 
+export const MODEL_REFUSAL_CODE = "content_filtered";
+export const MODEL_REFUSAL_MESSAGE =
+  "I can’t help with that request. I can help with a different question.";
+
 const DEFAULT_MAX_CAUSE_LINKS = 4;
 const MAX_CAUSE_LINK_CHARS = 200;
 
@@ -51,7 +55,12 @@ export function isProviderConnectionError(err: unknown): boolean {
   return isProviderConnectionErrorMessage(describeErrorWithCauses(err));
 }
 
+export function isProviderTokenRateLimitMessage(message: string): boolean {
+  return /\btokens? per minute\b|\(TPM\)/i.test(message);
+}
+
 export function isContextOverflowMessage(message: string): boolean {
+  if (isProviderTokenRateLimitMessage(message)) return false;
   const msg = message.toLowerCase();
   return (
     msg.includes("context_length_exceeded") ||
@@ -83,7 +92,11 @@ export function isCreditsLimitErrorCode(errorCode?: string): boolean {
  */
 export function isRejectedRequestErrorCode(errorCode?: string): boolean {
   const code = errorCode?.trim().toLowerCase();
-  return code === "invalid_request" || code === "invalid_request_error";
+  return (
+    code === "invalid_request" ||
+    code === "invalid_request_error" ||
+    code === "request_not_read"
+  );
 }
 
 /**
@@ -248,6 +261,8 @@ const PROVIDER_ATTACHMENT_REJECTION_PATTERN =
 // image they refused. Specific enough to classify without a status code.
 const PROVIDER_IMAGE_REJECTION_PATTERN =
   /\bimage exceeds \d+(?:\.\d+)?\s*mb\b|\b(?:could not|unable to) process (?:the )?(?:input )?image\b|\binvalid image\b|\bunsupported image\b|\bimage (?:is )?too (?:large|big)\b|\bprovided image is not valid\b/i;
+const PROVIDER_ATTACHMENT_DOWNLOAD_FAILURE_PATTERN =
+  /\bfailed to download (?:the )?(?:file|image)\b/i;
 
 export function isInvalidAttachmentProviderMessage(message: string): boolean {
   if (PROVIDER_IMAGE_REJECTION_PATTERN.test(message)) return true;
@@ -260,6 +275,31 @@ export function isInvalidAttachmentProviderMessage(message: string): boolean {
     }
   }
   return false;
+}
+
+function isInvalidAttachmentProviderError(
+  error: { message?: unknown; data?: unknown } | null,
+): boolean {
+  if (
+    typeof error?.message === "string" &&
+    isInvalidAttachmentProviderMessage(error.message)
+  ) {
+    return true;
+  }
+  if (error?.data === null || typeof error?.data !== "object") return false;
+  const providerError = (error.data as { error?: unknown }).error;
+  if (providerError === null || typeof providerError !== "object") return false;
+  const details = providerError as {
+    code?: unknown;
+    message?: unknown;
+    param?: unknown;
+  };
+  return (
+    details.code === "invalid_value" &&
+    details.param === "url" &&
+    typeof details.message === "string" &&
+    PROVIDER_ATTACHMENT_DOWNLOAD_FAILURE_PATTERN.test(details.message)
+  );
 }
 
 export function extractRetryAfterMs(err: unknown): number | undefined {
@@ -328,6 +368,7 @@ export function classifyProviderError(
     statusCode?: unknown;
     isRetryable?: unknown;
     message?: unknown;
+    data?: unknown;
   } | null;
 
   const statusCode =
@@ -337,8 +378,7 @@ export function classifyProviderError(
 
   const invalidAttachment =
     (statusCode === 400 || statusCode === 422) &&
-    typeof providerError?.message === "string" &&
-    isInvalidAttachmentProviderMessage(providerError.message);
+    isInvalidAttachmentProviderError(providerError);
 
   const described = describeErrorWithCauses(err);
   const isConnectionError =

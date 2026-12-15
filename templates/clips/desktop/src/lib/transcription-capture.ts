@@ -345,9 +345,6 @@ export async function startTranscriptionCapture(
     label?: string | null;
   },
   captureSystem: boolean = true,
-  opts?: {
-    voiceProcessing?: boolean;
-  },
 ): Promise<TranscriptionCapture | null> {
   const lines: TranscriptLine[] = [];
   let disposed = false;
@@ -357,6 +354,7 @@ export async function startTranscriptionCapture(
   let transitioning = false;
   let pauseFinalsSettleUntil = 0;
   let transitionFailure: string | null = null;
+  let runFailure: string | null = null;
   const settlingRunDeadlines = new Map<number, number>();
   const unlistens: UnlistenFn[] = [];
   const timeline = createActiveTimeline();
@@ -376,7 +374,7 @@ export async function startTranscriptionCapture(
     text: transcriptFullText(lines),
     segments: transcriptSegments(lines),
     source: engine,
-    failureReason: transitionFailure ?? undefined,
+    failureReason: runFailure ?? transitionFailure ?? undefined,
   });
 
   let engine: TranscriptionEngine;
@@ -402,10 +400,10 @@ export async function startTranscriptionCapture(
     engine = await startTranscriptionEngine({
       mic,
       captureSystem,
-      voiceProcessing: opts?.voiceProcessing,
       emitPartials: false,
       runId: activeRunId,
       canContinue: () => !disposed,
+      yieldToActive: true,
     });
     console.log(
       `[clips-recorder] transcription started (${engine} mic${captureSystem ? "+system" : ""})`,
@@ -424,7 +422,8 @@ export async function startTranscriptionCapture(
     try {
       if (desiredPaused) {
         const pauseBoundaryMs = timeline.current();
-        await stopTranscriptionEngine(engine, activeRunId);
+        const stopped = await stopTranscriptionEngine(engine, activeRunId);
+        runFailure ??= stopped.failure;
         timeline.pause(pauseBoundaryMs);
         paused = true;
         pauseFinalsSettleUntil = Date.now() + WHISPER_STOP_SETTLE_MS;
@@ -438,10 +437,10 @@ export async function startTranscriptionCapture(
           const nextEngine = await startTranscriptionEngine({
             mic,
             captureSystem,
-            voiceProcessing: opts?.voiceProcessing,
             emitPartials: false,
             runId: nextRunId,
             canContinue: () => !disposed,
+            yieldToActive: true,
           });
           if (disposed) {
             await stopTranscriptionEngine(nextEngine, nextRunId).catch(
@@ -498,9 +497,11 @@ export async function startTranscriptionCapture(
         return captured();
       }
       try {
-        await stopTranscriptionEngine(engine, activeRunId);
+        const stopped = await stopTranscriptionEngine(engine, activeRunId);
+        runFailure ??= stopped.failure;
       } catch (err) {
         console.warn("[clips-recorder] transcription stop failed:", err);
+        runFailure ??= `Local transcription did not stop cleanly: ${err instanceof Error ? err.message : String(err)}`;
         cleanup();
         return captured();
       }

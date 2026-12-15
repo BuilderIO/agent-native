@@ -1,8 +1,14 @@
+import { isActionContractError } from "@agent-native/core/action";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   getUserLabState: vi.fn(),
   getRequestUserEmail: vi.fn<() => string | undefined>(),
+  anStudioFlag: vi.fn(async () => false),
+}));
+
+vi.mock("@agent-native/core/server", () => ({
+  isAnStudioFlagEnabled: mocks.anStudioFlag,
 }));
 
 vi.mock("@agent-native/core/labs/server", () => ({
@@ -10,6 +16,7 @@ vi.mock("@agent-native/core/labs/server", () => ({
 }));
 vi.mock("@agent-native/core/server/request-context", () => ({
   getRequestUserEmail: mocks.getRequestUserEmail,
+  getRequestOrgId: () => undefined,
 }));
 
 import { isFullAppBuildingEnabled } from "./full-app-lab.js";
@@ -39,6 +46,18 @@ describe("full app building Labs gate", () => {
     );
   });
 
+  it("is on for AN Studio users even when their lab is off", async () => {
+    mocks.anStudioFlag.mockResolvedValueOnce(true);
+    mocks.getUserLabState.mockResolvedValue({
+      enabled: false,
+      source: "choice",
+    });
+
+    await expect(
+      isFullAppBuildingEnabled({ userEmail: "user@example.com" }),
+    ).resolves.toBe(true);
+  });
+
   it("honors an explicit Off choice", async () => {
     mocks.getUserLabState.mockResolvedValue({
       enabled: false,
@@ -61,5 +80,31 @@ describe("full app building Labs gate", () => {
     await expect(isFullAppBuildingEnabled()).rejects.toThrow(
       "Labs unavailable",
     );
+  });
+
+  it("refuses a caller with no signed-in user as a typed 401", async () => {
+    const error = await isFullAppBuildingEnabled().then(
+      () => undefined,
+      (reason: unknown) => reason,
+    );
+
+    expect(isActionContractError(error)).toBe(true);
+    expect(error).toMatchObject({
+      errorCode: "unauthenticated",
+      statusCode: 401,
+      message: "Full app building requires an authenticated user",
+    });
+  });
+
+  it("keeps an unreadable Labs state a plain error so it stays a 500", async () => {
+    mocks.getRequestUserEmail.mockReturnValue("user@example.com");
+    mocks.getUserLabState.mockRejectedValue(new Error("Labs unavailable"));
+
+    const error = await isFullAppBuildingEnabled().then(
+      () => undefined,
+      (reason: unknown) => reason,
+    );
+
+    expect(isActionContractError(error)).toBe(false);
   });
 });

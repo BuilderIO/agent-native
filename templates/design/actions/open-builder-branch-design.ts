@@ -63,6 +63,7 @@ export default defineAction({
     /** The host's current preview URL, used until the container reports its own. */
     previewUrl: z.string().url().optional(),
   }),
+  mcpTool: false,
   run: async ({
     projectId,
     branchName,
@@ -133,7 +134,6 @@ export default defineAction({
         title: title || branchName,
         description: null,
         projectType: "prototype",
-        designSystemId: null,
         data: JSON.stringify(
           writeFusionApp(
             { sourceType: "fusion" },

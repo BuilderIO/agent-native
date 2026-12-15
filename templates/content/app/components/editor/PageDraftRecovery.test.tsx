@@ -1,7 +1,8 @@
 // @vitest-environment happy-dom
 import type { Document } from "@shared/api";
-import { act } from "react";
+import { act, useContext, useEffect } from "react";
 import { createRoot, type Root } from "react-dom/client";
+import { toast } from "sonner";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({
@@ -20,6 +21,7 @@ const state = vi.hoisted(() => ({
   resolve: vi.fn(),
   refetch: vi.fn(),
   verify: vi.fn(),
+  readJournal: vi.fn(),
 }));
 vi.mock("@agent-native/core/client/hooks", () => ({
   callAction: vi.fn().mockResolvedValue({ draft: null }),
@@ -32,6 +34,7 @@ vi.mock("@agent-native/core/client/i18n", () => ({
 }));
 vi.mock("react-router", () => ({ useNavigate: () => vi.fn() }));
 vi.mock("@tanstack/react-query", () => ({
+  isCancelledError: () => false,
   useQueryClient: () => ({ refetchQueries: state.refetch }),
 }));
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
@@ -55,7 +58,7 @@ vi.mock("@/hooks/use-documents", () => ({
 }));
 vi.mock("./page-draft-journal", () => ({
   liveDraftWriterIds: async () => new Set<string>(),
-  readPageDraftJournal: () => null,
+  readPageDraftJournal: (...args: unknown[]) => state.readJournal(...args),
   listPageDraftJournal: () => [],
   sweepLegacyRetainedPageDraftMarkers: () => undefined,
   clearPageDraftJournal: () => true,
@@ -66,27 +69,8 @@ vi.mock("./document-save-rebase", () => ({
 vi.mock("./DocumentEditorSkeleton", () => ({
   DocumentEditorSkeleton: () => <div data-testid="editor-skeleton" />,
 }));
-vi.mock("./RecoveryComparison", () => ({
-  RecoveryComparison: ({
-    failure,
-    onKeepMine,
-    onUseSaved,
-    onSaveSeparately,
-  }: {
-    failure: string;
-    onKeepMine: () => void;
-    onUseSaved: () => void;
-    onSaveSeparately: () => void;
-  }) => (
-    <div data-testid="recovery-comparison">
-      <span>{failure}</span>
-      <button onClick={onKeepMine}>Keep mine</button>
-      <button onClick={onUseSaved}>Use saved</button>
-      <button onClick={onSaveSeparately}>Save separately</button>
-    </div>
-  ),
-}));
 
+import { LiveEditorSessionContext } from "./live-editor-session";
 import { PageDraftRecovery } from "./PageDraftRecovery";
 
 describe("Page draft recovery", () => {
@@ -97,31 +81,45 @@ describe("Page draft recovery", () => {
     title: "Saved",
     content: "Saved body",
     canEdit: true,
+    accessRole: "owner",
     updatedAt: "v2",
     revision: "saved-body-revision",
     contentHash: "sha256:saved-body",
   } as Document;
-  const render = () =>
+  const render = (documentFresh = true, document = page) =>
     root.render(
-      <PageDraftRecovery document={page}>
+      <PageDraftRecovery document={document} documentFresh={documentFresh}>
         <textarea defaultValue="Live editor" />
       </PageDraftRecovery>,
     );
+  const otherSessionDraft = {
+    title: "Draft",
+    content: "Draft body",
+    version: 3,
+    baseDocumentUpdatedAt: "v1",
+    loadedContentWasEmpty: 0,
+    editorSessionId: "tab:page",
+    editGeneration: 4,
+  };
   beforeEach(() => {
     (
       globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
     ).IS_REACT_ACT_ENVIRONMENT = true;
     vi.clearAllMocks();
     state.draft = null;
-    state.refetch.mockResolvedValue(undefined);
+    state.refetch.mockResolvedValue({ data: undefined });
     state.verify.mockResolvedValue(undefined);
+    state.readJournal.mockReturnValue(null);
     state.update.mockResolvedValue({
       ...page,
       title: "Draft",
       content: "Draft body",
     });
     state.remove.mockResolvedValue({ status: "deleted" });
-    state.resolve.mockResolvedValue({ status: "resolved" });
+    state.resolve.mockResolvedValue({
+      status: "resolved",
+      choice: "use_saved",
+    });
     container = document.createElement("div");
     document.body.append(container);
     root = createRoot(container);
@@ -151,8 +149,166 @@ describe("Page draft recovery", () => {
     await act(async () => render());
     expect(container.querySelector("textarea")).toBeNull();
     expect(state.resolve).toHaveBeenCalledWith(
-      expect.objectContaining({ choice: "use_saved" }),
+      expect.objectContaining({ choice: "automatic" }),
     );
+  });
+
+  describe("on a visited page", () => {
+    // This open's draft read, held so the test decides when it returns.
+    const holdDraftRead = () => {
+      let finish = () => {};
+      state.verify.mockReturnValue(
+        new Promise<void>((resolve) => {
+          finish = resolve;
+        }),
+      );
+      return () => act(async () => finish());
+    };
+
+    it("shows the editor before this open's draft read when nothing can need recovering", async () => {
+      const finishDraftRead = holdDraftRead();
+      await act(async () => render());
+      expect(container.querySelector("textarea")).not.toBeNull();
+
+      await finishDraftRead();
+      expect(container.querySelector("textarea")).not.toBeNull();
+      expect(state.resolve).not.toHaveBeenCalled();
+    });
+
+    it("waits for the draft read when the journal holds an entry", async () => {
+      holdDraftRead();
+      state.readJournal.mockReturnValue({
+        scope: { writerId: "tab:other" },
+        snapshot: { content: "Unsaved", editGeneration: 1 },
+        writtenAt: 1,
+      });
+      await act(async () => render());
+      expect(container.querySelector("textarea")).toBeNull();
+      expect(
+        container.querySelector('[data-testid="editor-skeleton"]'),
+      ).not.toBeNull();
+    });
+
+    it("waits for the draft read when the journal cannot be read", async () => {
+      holdDraftRead();
+      state.readJournal.mockImplementation(() => {
+        throw new Error("storage refused");
+      });
+      await act(async () => render());
+      expect(container.querySelector("textarea")).toBeNull();
+    });
+
+    it("hands a draft this open's read finds to recovery", async () => {
+      const finishDraftRead = holdDraftRead();
+      await act(async () => render());
+      expect(container.querySelector("textarea")).not.toBeNull();
+
+      state.draft = otherSessionDraft;
+      await finishDraftRead();
+      await act(async () => render());
+      expect(container.querySelector("textarea")).toBeNull();
+      expect(state.resolve).toHaveBeenCalledWith(
+        expect.objectContaining({ choice: "automatic" }),
+      );
+    });
+
+    it("hands a late draft to recovery when its closed editor's journal entry holds it too", async () => {
+      const finishDraftRead = holdDraftRead();
+      await act(async () => render());
+      expect(container.querySelector("textarea")).not.toBeNull();
+
+      // Another tab wrote both, then closed, while this open's read ran.
+      state.draft = otherSessionDraft;
+      state.readJournal.mockReturnValue({
+        scope: { writerId: "tab:page" },
+        snapshot: {
+          title: "Draft",
+          content: "Draft body",
+          baseTitle: "Older",
+          baseContent: "Older body",
+          baseUpdatedAt: null,
+          editGeneration: 4,
+        },
+        writtenAt: 2,
+      });
+      await finishDraftRead();
+      await act(async () => render());
+      expect(state.resolve).toHaveBeenCalledWith(
+        expect.objectContaining({
+          choice: "automatic",
+          expectedDraftContent: "Draft body",
+        }),
+      );
+    });
+
+    it("leaves the shown editor's own journal entries to it", async () => {
+      const finishDraftRead = holdDraftRead();
+      const own = {
+        scope: { writerId: "tab:live" },
+        snapshot: {
+          title: "Saved",
+          content: "Typed here",
+          baseTitle: "Saved",
+          baseContent: "Saved body",
+          baseUpdatedAt: "v2",
+          editGeneration: 1,
+        },
+        writtenAt: 2,
+      };
+      const LiveEditor = () => {
+        const register = useContext(LiveEditorSessionContext);
+        useEffect(() => register?.("tab:live"), [register]);
+        return <textarea defaultValue="Live editor" />;
+      };
+      await act(async () =>
+        root.render(
+          <PageDraftRecovery document={page}>
+            <LiveEditor />
+          </PageDraftRecovery>,
+        ),
+      );
+      expect(container.querySelector("textarea")).not.toBeNull();
+
+      // Its writer lock is not seen here (no other tab is open), only the
+      // session it registered.
+      state.readJournal.mockImplementation(
+        (_scope: unknown, skip?: ReadonlySet<string>) =>
+          skip?.has("tab:live") ? null : own,
+      );
+      await finishDraftRead();
+      expect(container.querySelector("textarea")).not.toBeNull();
+      expect(state.resolve).not.toHaveBeenCalled();
+      expect(state.remove).not.toHaveBeenCalled();
+    });
+
+    it("settles no draft until this open's page read returns", async () => {
+      state.draft = otherSessionDraft;
+      await act(async () => render(false));
+      expect(container.querySelector("textarea")).toBeNull();
+      expect(state.resolve).not.toHaveBeenCalled();
+      expect(state.update).not.toHaveBeenCalled();
+      expect(state.remove).not.toHaveBeenCalled();
+
+      await act(async () => render(true));
+      expect(state.resolve).toHaveBeenCalledWith(
+        expect.objectContaining({ choice: "automatic" }),
+      );
+    });
+
+    it("releases the editor only once this open's page read returns", async () => {
+      await act(async () => render(false));
+      // Shown from the cached reads, but not yet released over them.
+      expect(container.querySelector("textarea")).not.toBeNull();
+      state.draft = otherSessionDraft;
+      await act(async () => render(false));
+      expect(container.querySelector("textarea")).toBeNull();
+      expect(state.resolve).not.toHaveBeenCalled();
+
+      await act(async () => render(true));
+      expect(state.resolve).toHaveBeenCalledWith(
+        expect.objectContaining({ choice: "automatic" }),
+      );
+    });
   });
 
   it("restores an identified draft against its matching canonical base", async () => {
@@ -182,7 +338,7 @@ describe("Page draft recovery", () => {
     expect(state.resolve).not.toHaveBeenCalled();
   });
 
-  it("keeps an identified draft pending when its write requires preservation", async () => {
+  it("files an identified draft by the server's rule when its write requires preservation", async () => {
     state.draft = {
       title: "Draft",
       content: "Draft body",
@@ -202,11 +358,160 @@ describe("Page draft recovery", () => {
 
     await act(async () => render());
 
+    expect(state.resolve).toHaveBeenCalledWith({
+      choice: "automatic",
+      documentId: "page",
+      expectedDraftVersion: 3,
+      expectedDraftTitle: "Draft",
+      expectedDraftContent: "Draft body",
+      expectedDocumentUpdatedAt: "v2",
+    });
+    expect(toast.success).toHaveBeenCalledWith(
+      "editor.previewDraftSavedToHistory",
+    );
+    expect(container.textContent).not.toContain("empty.genericError");
+  });
+
+  it("files an identified draft against the newer page when its write conflicts", async () => {
+    state.draft = {
+      title: "Draft",
+      content: "Draft body",
+      version: 3,
+      baseDocumentUpdatedAt: "v2",
+      baseContentHash: "sha256:saved-body",
+      loadedContentWasEmpty: 0,
+      editorSessionId: "tab:page",
+      editGeneration: 4,
+    };
+    state.update.mockResolvedValue({
+      conflict: true,
+      document: { ...page, content: "Newer body", updatedAt: "v3" },
+    });
+
+    await act(async () => render());
+
+    expect(state.resolve).toHaveBeenCalledWith(
+      expect.objectContaining({
+        choice: "automatic",
+        expectedDraftVersion: 3,
+        expectedDocumentUpdatedAt: "v3",
+      }),
+    );
+    expect(container.textContent).not.toContain("empty.genericError");
+  });
+
+  it("files an identified draft by the server's rule when its write fails", async () => {
+    state.draft = {
+      title: "Draft",
+      content: "Draft body",
+      version: 3,
+      baseDocumentUpdatedAt: "v2",
+      baseContentHash: "sha256:saved-body",
+      loadedContentWasEmpty: 0,
+      editorSessionId: "tab:page",
+      editGeneration: 4,
+    };
+    state.update.mockRejectedValueOnce(new Error("Failed query: rollback"));
+
+    await act(async () => render());
+
+    expect(state.update).toHaveBeenCalledTimes(1);
+    expect(state.resolve).toHaveBeenCalledWith(
+      expect.objectContaining({
+        choice: "automatic",
+        expectedDraftVersion: 3,
+        expectedDocumentUpdatedAt: "v2",
+      }),
+    );
+    expect(toast.success).toHaveBeenCalledWith(
+      "editor.previewDraftSavedToHistory",
+    );
+    expect(container.textContent).not.toContain("empty.genericError");
+  });
+
+  it("files a draft again against a page that changed while it was being filed", async () => {
+    state.draft = {
+      title: "Draft",
+      content: "Draft body",
+      version: 3,
+      baseDocumentUpdatedAt: "v2",
+      baseContentHash: "sha256:saved-body",
+      loadedContentWasEmpty: 0,
+      editorSessionId: "tab:page",
+      editGeneration: 4,
+    };
+    state.update.mockRejectedValueOnce(new Error("Failed query: rollback"));
+    state.resolve.mockResolvedValueOnce({
+      status: "document_conflict",
+      document: { ...page, description: "Touched", updatedAt: "v3" },
+    });
+
+    await act(async () => render());
+
+    expect(state.resolve).toHaveBeenCalledTimes(2);
+    expect(state.resolve).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        choice: "automatic",
+        expectedDraftVersion: 3,
+        expectedDocumentUpdatedAt: "v3",
+      }),
+    );
+    expect(toast.success).toHaveBeenCalledWith(
+      "editor.previewDraftSavedToHistory",
+    );
+    expect(container.textContent).not.toContain("empty.genericError");
+  });
+
+  it("offers only a retry when the page keeps changing while a draft is filed", async () => {
+    state.draft = {
+      title: "Draft",
+      content: "Draft body",
+      version: 3,
+      baseDocumentUpdatedAt: "v2",
+      baseContentHash: "sha256:saved-body",
+      loadedContentWasEmpty: 0,
+      editorSessionId: "tab:page",
+      editGeneration: 4,
+    };
+    state.update.mockRejectedValueOnce(new Error("Failed query: rollback"));
+    for (const updatedAt of ["v3", "v4", "v5"])
+      state.resolve.mockResolvedValueOnce({
+        status: "document_conflict",
+        document: { ...page, updatedAt },
+      });
+
+    await act(async () => render());
+
+    expect(state.resolve).toHaveBeenCalledTimes(3);
+    expect(container.textContent).toContain("empty.genericError");
+    expect(container.querySelectorAll("button")).toHaveLength(1);
+  });
+
+  it("offers only a retry when neither applying nor filing a draft works", async () => {
+    state.draft = {
+      title: "Draft",
+      content: "Draft body",
+      version: 3,
+      baseDocumentUpdatedAt: "v2",
+      baseContentHash: "sha256:saved-body",
+      loadedContentWasEmpty: 0,
+      editorSessionId: "tab:page",
+      editGeneration: 4,
+    };
+    state.update.mockRejectedValueOnce(new Error("offline"));
+    state.resolve.mockRejectedValueOnce(new Error("offline"));
+
+    await act(async () => render());
+
     expect(state.remove).not.toHaveBeenCalled();
     expect(container.querySelector("textarea")).toBeNull();
-    expect(
-      container.querySelector('[data-testid="recovery-comparison"]'),
-    ).not.toBeNull();
+    expect(container.textContent).toContain("empty.genericError");
+    expect(container.querySelectorAll("button")).toHaveLength(1);
+
+    await act(async () => {
+      container.querySelector<HTMLButtonElement>("button")?.click();
+    });
+    expect(state.update).toHaveBeenCalledTimes(2);
   });
 
   it("does not reopen recovery when Use saved already superseded the draft generation", async () => {
@@ -234,9 +539,7 @@ describe("Page draft recovery", () => {
     expect(state.update).toHaveBeenCalledTimes(1);
     expect(state.resolve).not.toHaveBeenCalled();
     expect(state.refetch).toHaveBeenCalled();
-    expect(
-      container.querySelector('[data-testid="recovery-comparison"]'),
-    ).toBeNull();
+    expect(container.textContent).not.toContain("empty.genericError");
   });
 
   it("preserves an unrebased newer-base draft in History without showing a conflict", async () => {
@@ -252,7 +555,7 @@ describe("Page draft recovery", () => {
     await act(async () => render());
     expect(state.update).not.toHaveBeenCalled();
     expect(state.resolve).toHaveBeenCalledWith({
-      choice: "use_saved",
+      choice: "automatic",
       documentId: "page",
       expectedDraftVersion: 3,
       expectedDraftTitle: "Draft",
@@ -262,6 +565,56 @@ describe("Page draft recovery", () => {
     expect(
       container.querySelector('[role="status"]')?.textContent ?? "",
     ).not.toContain("editor.previewDraftConflict");
+  });
+
+  it("frees the draft slot when the draft it just resolved was written again", async () => {
+    state.draft = {
+      title: "Draft",
+      content: "Draft body",
+      version: 3,
+      baseDocumentUpdatedAt: "v1",
+      loadedContentWasEmpty: 0,
+      editorSessionId: "other-browser:page",
+      editGeneration: 0,
+    };
+    // Resolving finds the claim that already keeps it, so the row stays.
+    state.refetch.mockImplementation(async () => ({
+      data: { draft: state.draft },
+    }));
+    state.remove.mockImplementation(async () => {
+      state.draft = null;
+      return { status: "deleted" };
+    });
+    await act(async () => render());
+    expect(state.resolve).toHaveBeenCalledOnce();
+    expect(state.remove).toHaveBeenCalledWith(
+      expect.objectContaining({
+        operation: "delete",
+        documentId: "page",
+        expectedVersion: 3,
+        expectedContent: "Draft body",
+        expectedEditorSessionId: "other-browser:page",
+        expectedEditGeneration: 0,
+      }),
+    );
+  });
+
+  it("keeps a different draft another editor wrote after the one it resolved", async () => {
+    state.draft = {
+      title: "Draft",
+      content: "Draft body",
+      version: 3,
+      baseDocumentUpdatedAt: "v1",
+      loadedContentWasEmpty: 0,
+      editorSessionId: "other-browser:page",
+      editGeneration: 0,
+    };
+    state.refetch.mockResolvedValue({
+      data: { draft: { ...state.draft, content: "Newer body" } },
+    });
+    await act(async () => render());
+    expect(state.resolve).toHaveBeenCalled();
+    expect(state.remove).not.toHaveBeenCalled();
   });
 
   it.each([
@@ -287,7 +640,7 @@ describe("Page draft recovery", () => {
       expect(state.update).not.toHaveBeenCalled();
       expect(state.resolve).toHaveBeenCalledWith(
         expect.objectContaining({
-          choice: "use_saved",
+          choice: "automatic",
           expectedDraftContent: "Draft body",
           expectedDocumentUpdatedAt: "v2",
         }),
@@ -316,9 +669,7 @@ describe("Page draft recovery", () => {
         ifPageHoldsDraft: true,
       }),
     );
-    expect(
-      container.querySelector('[data-testid="recovery-comparison"]'),
-    ).toBeNull();
+    expect(container.textContent).not.toContain("empty.genericError");
   });
 
   it("keeps a draft the page held when the stored page moves before the delete", async () => {
@@ -337,9 +688,7 @@ describe("Page draft recovery", () => {
       expect.objectContaining({ ifPageHoldsDraft: true }),
     );
     expect(state.refetch).toHaveBeenCalled();
-    expect(
-      container.querySelector('[data-testid="recovery-comparison"]'),
-    ).toBeNull();
+    expect(container.textContent).not.toContain("empty.genericError");
   });
 
   it("discards a draft instead of offering it beside a newer page that holds it", async () => {
@@ -358,7 +707,7 @@ describe("Page draft recovery", () => {
     });
     await act(async () => render());
     expect(state.resolve).toHaveBeenCalledWith(
-      expect.objectContaining({ choice: "use_saved" }),
+      expect.objectContaining({ choice: "automatic" }),
     );
     expect(state.remove).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -367,9 +716,7 @@ describe("Page draft recovery", () => {
         ifPageHoldsDraft: true,
       }),
     );
-    expect(
-      container.querySelector('[data-testid="recovery-comparison"]'),
-    ).toBeNull();
+    expect(container.textContent).not.toContain("empty.genericError");
   });
 
   it("moves a legacy draft to History without blocking the editor", async () => {
@@ -384,7 +731,7 @@ describe("Page draft recovery", () => {
     };
     await act(async () => render());
     expect(state.resolve).toHaveBeenCalledWith({
-      choice: "use_saved",
+      choice: "automatic",
       documentId: "page",
       expectedDraftVersion: 7,
       expectedDraftTitle: "Legacy draft",
@@ -395,7 +742,40 @@ describe("Page draft recovery", () => {
     expect(container.querySelector('[role="status"]')).toBeNull();
   });
 
-  it("keeps a failed legacy draft pending", async () => {
+  it("saves a collaborator's legacy draft as a page of their own, not in History", async () => {
+    state.draft = {
+      title: "Legacy draft",
+      content: "Legacy body",
+      version: 7,
+      baseDocumentUpdatedAt: "v1",
+      loadedContentWasEmpty: 0,
+      editorSessionId: null,
+      editGeneration: null,
+    };
+    state.resolve.mockResolvedValue({
+      status: "resolved",
+      choice: "save_separately",
+      urlPath: "/page/recovery-copy",
+    });
+    await act(async () => render(true));
+    expect(state.resolve).toHaveBeenCalledWith(
+      expect.objectContaining({
+        choice: "automatic",
+        documentId: "page",
+      }),
+    );
+    expect(toast.success).toHaveBeenCalledWith(
+      "editor.previewDraftSavedSeparately",
+      {
+        action: expect.objectContaining({
+          label: "editor.previewDraftOpenSavedPage",
+        }),
+      },
+    );
+    expect(container.querySelector("textarea")).not.toBeNull();
+  });
+
+  it("offers only a retry when filing a legacy draft fails", async () => {
     state.draft = {
       title: "Legacy draft",
       content: "Legacy body",
@@ -409,15 +789,14 @@ describe("Page draft recovery", () => {
     await act(async () => render());
     expect(state.remove).not.toHaveBeenCalled();
     expect(container.querySelector("textarea")).toBeNull();
-    expect(
-      container.querySelector('[data-testid="recovery-comparison"]')
-        ?.textContent,
-    ).toContain("empty.genericError");
+    expect(container.textContent).toContain("empty.genericError");
+    expect(container.querySelectorAll("button")).toHaveLength(1);
     await act(async () => {
       container.querySelector<HTMLButtonElement>("button")?.click();
     });
+    expect(state.resolve).toHaveBeenCalledTimes(2);
     expect(state.resolve).toHaveBeenLastCalledWith(
-      expect.objectContaining({ choice: "keep_mine" }),
+      expect.objectContaining({ choice: "automatic" }),
     );
   });
 
@@ -445,7 +824,7 @@ describe("Page draft recovery", () => {
       expect(state.update).not.toHaveBeenCalled();
       expect(state.resolve).toHaveBeenCalledWith(
         expect.objectContaining({
-          choice: "use_saved",
+          choice: "automatic",
           expectedDraftVersion: 3,
           expectedDraftContent: "Draft body",
         }),
@@ -456,9 +835,6 @@ describe("Page draft recovery", () => {
       state.draft = identified;
       state.resolve.mockRejectedValueOnce(new Error("offline"));
       await act(async () => renderPage("live_copy"));
-      expect(
-        container.querySelector('[data-testid="recovery-comparison"]'),
-      ).toBeNull();
       expect(container.textContent).toContain("empty.genericError");
 
       await act(async () => {
@@ -466,7 +842,7 @@ describe("Page draft recovery", () => {
       });
       expect(state.resolve).toHaveBeenCalledTimes(2);
       expect(state.resolve).toHaveBeenLastCalledWith(
-        expect.objectContaining({ choice: "use_saved" }),
+        expect.objectContaining({ choice: "automatic" }),
       );
       expect(state.update).not.toHaveBeenCalled();
     });

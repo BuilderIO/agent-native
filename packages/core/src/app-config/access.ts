@@ -1,9 +1,22 @@
 import { z } from "zod";
 
 export const accessConfig = z.object({
-  signup: z.enum(["open", "invited"]).default("open").meta({
+  allowedEmailDomains: z
+    .array(
+      z
+        .string()
+        .trim()
+        .toLowerCase()
+        .regex(/^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$/),
+    )
+    .default([])
+    .meta({
+      env: "AUTH_ALLOWED_EMAIL_DOMAINS",
+      doc: "Restrict account admission and sessions to verified addresses in these exact email domains. Empty allows any domain.",
+    }),
+  signup: z.enum(["open", "invited", "app"]).default("open").meta({
     env: "AUTH_SIGNUP",
-    doc: "Whether new accounts can sign up openly or need an organization invitation, an allowed email domain, or bootstrap-admin status.",
+    doc: "Whether new accounts can sign up openly, need an organization invitation, an allowed email domain, or bootstrap-admin status (invited), or need a signup policy the app registers to admit them (app).",
   }),
   orgCreation: z.enum(["open", "closed"]).default("open").meta({
     env: "ORG_CREATION",
@@ -13,6 +26,12 @@ export const accessConfig = z.object({
     env: "AUTO_CREATE_DEFAULT_ORG",
     doc: "Whether a user without memberships gets a personal default org. Ignored when organization creation is closed.",
   }),
+  memberInvitations: z
+    .enum(["admins", "members", "org-setting"])
+    .default("admins")
+    .meta({
+      doc: "Who may invite organization members. admins (default): only owners and admins. members: any member. org-setting: any member until an admin turns on only-admins-can-invite for the organization. Admin invitations always stay owner-only. Set from server code only; a request can never select it.",
+    }),
   bootstrapAdmins: z.array(z.string().email()).default([]).meta({
     env: "AUTH_BOOTSTRAP_ADMINS",
     doc: "Comma-separated verified email addresses allowed to bootstrap the workspace organization.",

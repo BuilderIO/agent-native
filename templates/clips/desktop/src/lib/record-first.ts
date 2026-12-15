@@ -1,3 +1,4 @@
+import type { FileUploadStatusProbe } from "../../../shared/file-upload-status";
 import {
   SOURCE_HEAD_BYTES,
   sourceHeadSha256,
@@ -17,6 +18,15 @@ export function shouldPollVideoStorageStatus(
   status: VideoStorageStatus,
 ): boolean {
   return authenticated && status !== "configured";
+}
+
+export function cachedOwnStorageAfterProbe(
+  newest: boolean,
+  probe: FileUploadStatusProbe,
+  ownStorage: boolean,
+): boolean | null {
+  if (!newest || probe === "unavailable") return null;
+  return ownStorage;
 }
 
 /** Storage status never enables local recording when the configured mode is off. */

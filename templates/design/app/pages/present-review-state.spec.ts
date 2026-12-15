@@ -3,29 +3,14 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
+  designQuery: vi.fn(),
+  sourceQuery: vi.fn(),
   reviewEmbedSearch: "",
   reviewQuery: vi.fn(),
 }));
 
 vi.mock("@agent-native/core/client/hooks", () => ({
-  useActionQuery: () => ({
-    data: {
-      id: "design-1",
-      title: "Example",
-      files: [
-        {
-          id: "screen-1",
-          filename: "index.html",
-          fileType: "html",
-          content: "<main>Preview</main>",
-        },
-      ],
-    },
-    isLoading: false,
-    isError: false,
-    isFetching: false,
-    refetch: vi.fn(),
-  }),
+  useActionQuery: (...args: unknown[]) => mocks.designQuery(...args),
   useSession: () => ({ session: null }),
 }));
 
@@ -48,7 +33,8 @@ vi.mock("@agent-native/core/client/ui", () => ({
   buildSignInReturnHref: () => "/sign-in",
 }));
 
-vi.mock("@agent-native/core/shared", () => ({
+vi.mock("@agent-native/core/shared", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@agent-native/core/shared")>()),
   normalizeDocumentTitle: (title: string) => title,
 }));
 
@@ -56,9 +42,17 @@ vi.mock("@shared/review-summary", () => ({
   readDesignReviewSummary: () => null,
 }));
 
-vi.mock("@tabler/icons-react", () => ({
-  IconMessageCircle: () => null,
-}));
+vi.mock("@agent-native/toolkit/ui/base-ui/drawer", () => {
+  const passthrough = ({ children }: { children?: ReactNode }) =>
+    children ?? null;
+  return {
+    Drawer: passthrough,
+    DrawerDescription: passthrough,
+    DrawerHeader: passthrough,
+    DrawerPopup: passthrough,
+    DrawerTitle: passthrough,
+  };
+});
 
 vi.mock("react-router", () => ({
   Link: () => null,
@@ -81,7 +75,7 @@ vi.mock("@/components/design/ReviewCommentsPanel", () => ({
 }));
 
 vi.mock("@/components/QueryErrorState", () => ({
-  QueryErrorState: () => null,
+  QueryErrorState: () => "screen-read-error",
 }));
 
 vi.mock("@/components/ui/button", () => ({
@@ -100,8 +94,8 @@ vi.mock("@/components/ui/sheet", () => {
   };
 });
 
-vi.mock("@/components/ui/skeleton", () => ({
-  Skeleton: () => null,
+vi.mock("@agent-native/toolkit/ui/base-ui/skeleton", () => ({
+  Skeleton: () => "screen-read-skeleton",
 }));
 
 vi.mock("@/components/visual-editor/ReviewCanvasPins", () => ({
@@ -113,11 +107,58 @@ vi.mock("../components/design/design-canvas/local-runtime", () => ({
   withNativeShaderRuntime: (html: string) => html,
 }));
 
+import { prettyScreenName } from "@/lib/screen-names";
+
 import Present from "./Present";
 import {
+  PRESENT_FORWARDED_KEY_MESSAGE,
+  readPresentForwardedKey,
   resolvePresentEscapeAction,
+  resolvePresentLinkTarget,
   shouldBlockPresentPageNavigation,
 } from "./present-review-state";
+
+const fileMetadata = [
+  { id: "screen-1", filename: "index.html", fileType: "html" },
+  { id: "screen-2", filename: "pricing.html", fileType: "html" },
+  { id: "board", filename: "__board__.html", fileType: "html" },
+];
+const firstScreen = {
+  ...fileMetadata[0],
+  content: "<main>Preview</main>",
+};
+const fullFiles = [
+  firstScreen,
+  { ...fileMetadata[1], content: "<main>Pricing</main>" },
+  { ...fileMetadata[2], content: "<body></body>" },
+];
+const readyQuery = {
+  isLoading: false,
+  isPending: false,
+  isError: false,
+  isFetching: false,
+  refetch: () => {},
+};
+
+beforeEach(() => {
+  mocks.sourceQuery.mockReset().mockReturnValue({
+    ...readyQuery,
+    data: { files: [firstScreen] },
+  });
+  mocks.designQuery.mockReset().mockImplementation((_, params) => ({
+    ...(params?.fileId
+      ? mocks.sourceQuery()
+      : {
+          ...readyQuery,
+          data: {
+            id: "design-1",
+            title: "Example",
+            files:
+              params?.includeFileContent === false ? fileMetadata : fullFiles,
+          },
+        }),
+  }));
+});
 
 describe("present review keyboard state", () => {
   it("closes the comments sheet before leaving presentation mode", () => {
@@ -169,6 +210,24 @@ describe("present review keyboard state", () => {
   });
 });
 
+describe("links between screens in presentation mode", () => {
+  const screens = ["index.html", "pricing.html"];
+  const link = (screen: string) => ({ type: "prototype-navigate", screen });
+
+  it("targets the screen a link names, with or without its extension", () => {
+    expect(resolvePresentLinkTarget(screens, link("pricing.html"))).toBe(1);
+    expect(resolvePresentLinkTarget(screens, link("./Pricing"))).toBe(1);
+  });
+
+  it("stays put for a path no screen has and for other messages", () => {
+    expect(resolvePresentLinkTarget(screens, link("missing.html"))).toBeNull();
+    expect(resolvePresentLinkTarget(screens, link(""))).toBeNull();
+    expect(
+      resolvePresentLinkTarget(screens, { screen: "pricing.html" }),
+    ).toBeNull();
+  });
+});
+
 describe("Present review embed mode", () => {
   beforeEach(() => {
     mocks.reviewEmbedSearch = "";
@@ -207,5 +266,86 @@ describe("Present review embed mode", () => {
     expect(markup).toContain("review.presentComments");
     expect(markup).toContain("review-comments-panel");
     expect(markup).toContain("review-canvas-pins");
+  });
+});
+
+describe("Present pages", () => {
+  beforeEach(() => {
+    mocks.reviewEmbedSearch = "";
+    mocks.reviewQuery.mockReset().mockReturnValue({ data: { comments: [] } });
+  });
+
+  it("pages through screens only, never the board file", () => {
+    const markup = renderToStaticMarkup(createElement(Present));
+    const pageButtons = markup.match(/<button[^>]*aria-label="[^"]*"/g) ?? [];
+
+    expect(pageButtons).toHaveLength(2);
+    expect(markup).toContain(
+      `aria-label="${prettyScreenName("pricing.html")}"`,
+    );
+    expect(markup).not.toContain("__board__");
+  });
+
+  it("reads the page index and only the displayed screen's HTML", () => {
+    const markup = renderToStaticMarkup(createElement(Present));
+
+    expect(
+      mocks.designQuery.mock.calls.map(([name, params]) => [name, params]),
+    ).toEqual([
+      [
+        "get-design",
+        { id: "design-1", includeFileContent: false, includeDesignData: false },
+      ],
+      [
+        "get-design",
+        { id: "design-1", fileId: "screen-1", includeDesignData: false },
+      ],
+    ]);
+    expect(markup).toContain("&lt;main&gt;Preview&lt;/main&gt;");
+  });
+
+  it("keeps page navigation available while the displayed screen loads", () => {
+    mocks.sourceQuery.mockReturnValueOnce({ ...readyQuery, isPending: true });
+
+    const markup = renderToStaticMarkup(createElement(Present));
+
+    expect(markup).toContain("screen-read-skeleton");
+    expect(markup).not.toContain("data-design-preview-iframe");
+    expect(markup).toContain(
+      `aria-label="${prettyScreenName("pricing.html")}"`,
+    );
+  });
+
+  it("shows a retry state when the requested source is missing", () => {
+    mocks.sourceQuery.mockReturnValueOnce({
+      ...readyQuery,
+      data: { files: [] },
+    });
+
+    const markup = renderToStaticMarkup(createElement(Present));
+
+    expect(markup).toContain("screen-read-error");
+    expect(markup).not.toContain("data-design-preview-iframe");
+  });
+
+  it("forwards navigation keys out of the sandboxed prototype frame", () => {
+    const markup = renderToStaticMarkup(createElement(Present));
+
+    expect(markup).toContain("data-agent-native-present-keys");
+    expect(
+      readPresentForwardedKey({
+        type: PRESENT_FORWARDED_KEY_MESSAGE,
+        key: "ArrowRight",
+      }),
+    ).toBe("ArrowRight");
+    expect(
+      readPresentForwardedKey({
+        type: PRESENT_FORWARDED_KEY_MESSAGE,
+        key: "ArrowDown",
+      }),
+    ).toBeNull();
+    expect(
+      readPresentForwardedKey({ type: "other", key: "Escape" }),
+    ).toBeNull();
   });
 });

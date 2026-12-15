@@ -1,7 +1,7 @@
 import { IconChevronDown, IconChevronUp, IconPlus } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
-import { ActionButton, IconButton } from "../design-system/components.js";
+import { ActionButton, IconButton } from "../design-system/agentkit-base-ui.js";
 import { DesignSystemErrorBoundary } from "../design-system/error-boundary.js";
 import {
   ChatHistoryList,

@@ -305,6 +305,10 @@ function frameModeOf(node: LayoutNodeInput): FrameLayoutMode {
   return direction.startsWith("column") ? "vertical" : "horizontal";
 }
 
+function isDisplayNone(node: LayoutNodeInput): boolean {
+  return lower(node.styles.display) === "none";
+}
+
 export function isOutOfFlow(node: LayoutNodeInput): boolean {
   const position = lower(node.styles.position).replace(/\s*!important$/, "");
   if (position) return position === "absolute" || position === "fixed";
@@ -556,7 +560,11 @@ export function hasInFlowContent(model: LayoutModel): boolean {
   const children = model.children;
   if (children.status === "read") {
     if (children.looseText) return true;
-    if (children.items.some((child) => child.positioning === "auto")) {
+    if (
+      children.items.some(
+        (child) => child.positioning === "auto" && !isDisplayNone(child.node),
+      )
+    ) {
       return true;
     }
     if (children.complete) return false;
@@ -594,9 +602,11 @@ function fillDependsOnParent(
   frameAsParent: LayoutParentInput,
   axis: LayoutAxis,
 ): boolean {
-  if (child.positioning === "absolute") return false;
+  if (child.positioning === "absolute" || isDisplayNone(child.node)) {
+    return false;
+  }
+  if (declaredSizeOf(child.node, axis)?.endsWith("%")) return true;
   if (child.sizing[axis] !== "fill") return false;
-  if (declaredSizeOf(child.node, axis) === "100%") return true;
   return parentMainAxis(frameAsParent) === axis;
 }
 
@@ -887,7 +897,9 @@ function writeEnable(
   const width = renderedSize(model.node, "horizontal");
   const height = renderedSize(model.node, "vertical");
   const measured = model.children.items.flatMap((child) =>
-    child.id !== null && child.rect ? [{ id: child.id, rect: child.rect }] : [],
+    child.id !== null && child.rect && !isDisplayNone(child.node)
+      ? [{ id: child.id, rect: child.rect }]
+      : [],
   );
   const arrangement = inferFlowArrangement(
     { x: 0, y: 0, width: width ?? 0, height: height ?? 0 },
@@ -903,7 +915,11 @@ function writeEnable(
     arrangement.direction === "horizontal" ? "row" : "column";
   frame.gap = `${arrangement.gap}px`;
   if (width !== null && height !== null) {
-    const { top, right, bottom, left } = arrangement.padding;
+    const { hugs, padding } = arrangement;
+    const left = hugs.horizontal ? padding.left : 0;
+    const right = hugs.horizontal ? padding.right : 0;
+    const top = hugs.vertical ? padding.top : 0;
+    const bottom = hugs.vertical ? padding.bottom : 0;
     if (top > 0 || right > 0 || bottom > 0 || left > 0) {
       frame.padding = `${top}px ${right}px ${bottom}px ${left}px`;
       // A content-box size excludes padding: a Fixed axis gives the padding
@@ -948,7 +964,7 @@ function writeDisable(model: LayoutModel): LayoutWrite {
   const height = renderedSize(model.node, "vertical");
   const children = new Map<string, LayoutStylePatch>();
   for (const child of model.children.items) {
-    if (child.id !== null && child.rect) {
+    if (child.id !== null && child.rect && !isDisplayNone(child.node)) {
       children.set(child.id, freezeChildPatch(child.rect));
     }
   }

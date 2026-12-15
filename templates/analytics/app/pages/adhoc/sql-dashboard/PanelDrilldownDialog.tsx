@@ -1,15 +1,17 @@
 import { callAction } from "@agent-native/core/client/hooks";
 import { useFormatters, useT } from "@agent-native/core/client/i18n";
+import { csvCell } from "@agent-native/toolkit/dashboard/csv";
 import {
   BREAKDOWN_OVER_BYTE_CAP_ERROR,
   ROW_BREAKDOWN_MAX_BYTES_BILLED,
-} from "@shared/row-breakdown";
+} from "@agent-native/toolkit/dashboard/row-breakdown";
+import type { SqlPanel } from "@agent-native/toolkit/dashboard/sql-dashboard-types";
 import { SqlQueryRefusalError } from "@shared/sql-query-contract";
 import { IconDownload } from "@tabler/icons-react";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 
-import type { ChartDatum } from "@/components/dashboard/SqlChart";
+import type { ChartDatum } from "@/components/dashboard/SqlChartQuery";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -27,13 +29,11 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { csvCell } from "@/lib/csv";
 import { useSqlQuery } from "@/lib/sql-query";
 import { cn } from "@/lib/utils";
 
 import { interpolateDashboardPanelSql } from "./interpolate";
 import { serializePanelSql } from "./panel-sql";
-import type { SqlPanel } from "./types";
 
 const HIDDEN_COLUMNS = new Set(["total_matching"]);
 
@@ -92,6 +92,8 @@ export function PanelDrilldownDialog({
   const t = useT();
   const { formatNumber } = useFormatters();
   const open = datum !== null;
+  // A metric tile is one number, not a point: its datum's x is ''.
+  const isMetric = panel.chartType === "metric";
   const [filterText, setFilterText] = useState("");
   const [showSql, setShowSql] = useState(false);
   const scopeId = dashboardId || panel.id;
@@ -103,6 +105,7 @@ export function PanelDrilldownDialog({
       panel.id,
       panel.source,
       panel.sql,
+      panel.chartType,
       panel.config?.drilldown,
     ],
     queryFn: ({ signal }) =>
@@ -112,6 +115,7 @@ export function PanelDrilldownDialog({
           panelId: panel.id,
           panelSource: panel.source,
           panelSql: panel.sql,
+          panelChartType: panel.chartType,
           ...(panel.config?.drilldown != null
             ? { drilldown: panel.config.drilldown }
             : {}),
@@ -127,9 +131,17 @@ export function PanelDrilldownDialog({
     drilldownQuery.isSuccess &&
     (drilldownData?.drilldown === null ||
       (typeof drilldownSql === "string" && drilldownSql.length > 0));
-  const hasRecordQuery = hasDrilldownResult && drilldownSql !== null;
+  // A null x reaches a template as '', which matches no records. Only a
+  // template that reads drillXIsNull can open them; others show the chart's rows.
+  const nullXUnsupported =
+    datum?.xIsNull === true &&
+    typeof drilldownSql === "string" &&
+    !drilldownSql.includes("{{drillXIsNull}}");
+  const hasRecordQuery =
+    hasDrilldownResult && drilldownSql !== null && !nullXUnsupported;
   const hasAggregateQuery =
-    hasDrilldownResult && drilldownData?.drilldown === null;
+    hasDrilldownResult &&
+    (drilldownData?.drilldown === null || nullXUnsupported);
 
   const recordSql = useMemo(
     () =>
@@ -139,6 +151,7 @@ export function PanelDrilldownDialog({
             {
               ...filters,
               drillX: datum.x,
+              drillXIsNull: datum.xIsNull ? "true" : "false",
               drillSeries: datum.series ?? "",
             },
             panel,
@@ -246,6 +259,7 @@ export function PanelDrilldownDialog({
 
   const isHighlighted = (row: Record<string, unknown>) =>
     !hasRecordQuery &&
+    !isMetric &&
     datum !== null &&
     columns.some((column) => cellText(row[column]) === datum.x);
 
@@ -262,9 +276,10 @@ export function PanelDrilldownDialog({
     !error &&
     totalMatching !== chartValue;
 
-  const title = datum
-    ? `${panel.title}: ${datum.x}${datum.series ? ` · ${datum.series}` : ""}`
-    : panel.title;
+  const title =
+    datum && !isMetric
+      ? `${panel.title}: ${datum.x || t("sqlDashboard.noXValue")}${datum.series ? ` · ${datum.series}` : ""}`
+      : panel.title;
 
   return (
     <Dialog
@@ -337,7 +352,11 @@ export function PanelDrilldownDialog({
         ) : null}
         {!hasRecordQuery && !loading && !error ? (
           <p className="shrink-0 text-xs text-muted-foreground">
-            {t("sqlDashboard.drilldownAggregateOnly")}
+            {isMetric
+              ? t("sqlDashboard.drilldownMetricAggregateOnly")
+              : nullXUnsupported
+                ? t("sqlDashboard.drilldownNoXValueAggregateOnly")
+                : t("sqlDashboard.drilldownAggregateOnly")}
           </p>
         ) : null}
         {showSql ? (

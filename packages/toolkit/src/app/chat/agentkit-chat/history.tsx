@@ -21,20 +21,6 @@ import {
   useActionQuery,
 } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
-import { Button } from "@agent-native/toolkit/ui/button";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@agent-native/toolkit/ui/popover";
-import { Spinner } from "@agent-native/toolkit/ui/spinner";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@agent-native/toolkit/ui/tooltip";
-import { cn } from "@agent-native/toolkit/utils";
 import { IconAlertTriangle, IconArrowBackUp } from "@tabler/icons-react";
 import {
   createContext,
@@ -47,6 +33,19 @@ import {
   type ReactNode,
 } from "react";
 
+import { Button, IconButton } from "../../../ui/base-ui/button.js";
+import {
+  Popover,
+  PopoverPopup,
+  PopoverTrigger,
+} from "../../../ui/base-ui/popover.js";
+import { Spinner } from "../../../ui/base-ui/spinner.js";
+import {
+  Tooltip,
+  TooltipPopup,
+  TooltipProvider,
+  TooltipTrigger,
+} from "../../../ui/base-ui/tooltip.js";
 import {
   useAgentKit,
   useAgentThread,
@@ -393,53 +392,49 @@ function RevertConfirmPopover({
   const t = useT();
   return (
     <Popover open={open} onOpenChange={onOpenChange}>
-      <TooltipProvider delayDuration={400}>
+      <TooltipProvider delay={400}>
         <Tooltip>
-          <TooltipTrigger asChild>
-            <PopoverTrigger asChild>
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon-xs"
-                aria-label={label}
-                disabled={disabled}
-                className={cn(
-                  "text-muted-foreground hover:text-foreground [&_svg]:size-4",
-                  open && "bg-accent text-foreground",
-                )}
-              >
-                <IconArrowBackUp aria-hidden="true" />
-              </Button>
-            </PopoverTrigger>
-          </TooltipTrigger>
-          <TooltipContent side="top" className="text-xs">
-            {label}
-          </TooltipContent>
+          <TooltipTrigger
+            render={
+              <PopoverTrigger
+                render={
+                  <IconButton
+                    type="button"
+                    variant={open ? "soft" : "ghost"}
+                    color="gray"
+                    size="sm"
+                    aria-label={label}
+                    disabled={disabled === true}
+                  >
+                    <IconArrowBackUp aria-hidden="true" />
+                  </IconButton>
+                }
+              />
+            }
+          />
+          <TooltipPopup side="top">{label}</TooltipPopup>
         </Tooltip>
       </TooltipProvider>
-      <PopoverContent
-        side="top"
-        align="start"
-        sideOffset={6}
-        className="w-56 rounded-lg p-3"
-      >
+      <PopoverPopup side="top" align="start" sideOffset={6} width={224}>
         {phase === "confirming" ? (
           <div className="grid gap-2">
-            <p className="text-xs font-medium text-foreground">{question}</p>
+            <p className="text-xs font-medium text-fg">{question}</p>
             <div className="flex justify-end gap-1.5">
               <Button
                 type="button"
                 variant="ghost"
-                size="xs"
+                color="gray"
+                size="sm"
                 onClick={onCancel}
               >
                 {t("agentChat.common.cancel")}
               </Button>
               <Button
                 type="button"
-                variant="destructive"
-                size="xs"
-                disabled={disabled}
+                variant="solid"
+                color="danger"
+                size="sm"
+                disabled={disabled === true}
                 onClick={onConfirm}
               >
                 {label}
@@ -449,16 +444,16 @@ function RevertConfirmPopover({
         ) : phase === "restoring" ? (
           <span
             role="status"
-            className="flex items-center gap-1.5 text-xs text-muted-foreground"
+            className="flex items-center gap-1.5 text-xs text-fg-muted"
           >
-            <Spinner className="size-3" aria-hidden="true" />
+            <Spinner />
             {t("agentChat.message.restoring")}
           </span>
         ) : (
           <div className="grid gap-2">
             <p
               role="alert"
-              className="flex items-start gap-1.5 text-xs text-foreground"
+              className="flex items-start gap-1.5 text-xs text-fg"
             >
               <IconAlertTriangle
                 aria-hidden="true"
@@ -469,7 +464,8 @@ function RevertConfirmPopover({
             <Button
               type="button"
               variant="ghost"
-              size="xs"
+              color="gray"
+              size="sm"
               className="justify-self-end"
               onClick={onDismiss}
             >
@@ -477,7 +473,7 @@ function RevertConfirmPopover({
             </Button>
           </div>
         )}
-      </PopoverContent>
+      </PopoverPopup>
     </Popover>
   );
 }
@@ -787,7 +783,7 @@ export function AgentKitHistoryProvider<
   >(history.restore.action);
   const createMutation = useActionMutation<unknown, Record<string, unknown>>(
     history.createVersion?.action ?? "create-resource-version",
-    { skipActionQueryInvalidation: true },
+    { skipActionQueryInvalidation: true, errorNotification: "caller" },
   );
   const [isRestoring, setIsRestoring] = useState(false);
   const restoreInFlightRef = useRef(false);

@@ -21,8 +21,14 @@ import { CREDENTIAL_MEMBERSHIP_UNAVAILABLE_MESSAGE } from "../server/credential-
 import { readDeployCredentialEnv } from "../server/credential-provider.js";
 import { publicFrameworkPath } from "../server/framework-route-prefix.js";
 import { readBody } from "../server/h3-helpers.js";
+import {
+  assertLocalDevCredentialIssuable,
+  LOCAL_DEV_CREDENTIAL_REFUSED_MESSAGE,
+  refusesLocalDevCredential,
+} from "../server/local-dev-identity.js";
 import { FRAMEWORK_INTERNAL_ROUTE_PREFIX } from "../shared/framework-route-prefix.js";
 import {
+  buildConnectAgentLlmsTxt,
   buildMcpInstallLink,
   derivedMcpServerBaseName,
   getMcpConnectGuides,
@@ -75,11 +81,11 @@ const DEVICE_POLL_INTERVAL_S = 3;
 const USER_CODE_RE = /^[A-Z2-7]{4}-[A-Z2-7]{4}$/;
 
 export interface McpConnectRouteOptions {
-  appId?: string;
-  appName?: string;
-  serverName?: string;
+  appId?: string | undefined;
+  appName?: string | undefined;
+  serverName?: string | undefined;
   /** False when only the identity route is mounted (`mcp.connect: false`). */
-  connect?: boolean;
+  connect?: boolean | undefined;
 }
 
 function json(body: unknown, status = 200): Response {
@@ -222,6 +228,7 @@ async function mintConnectToken(params: {
   orgId: string | undefined;
   label: string | null;
   ttlDays: number;
+  clientName?: string | null;
   /** From `getMcpOAuthIssuer`; its resources are what `verifyAuth` accepts. */
   issuer: string;
   catalogScope?: "full";
@@ -237,12 +244,14 @@ async function mintConnectToken(params: {
     },
     async (tx) => {
       const jti = randomUUID();
+      const expiresAt =
+        (Math.floor(Date.now() / 1000) + params.ttlDays * 86_400) * 1000;
       const token = await signConnectToken({
         ownerEmail: params.email,
         orgId: params.orgId,
         orgDomain,
         issuer: params.issuer,
-        expiresIn: `${params.ttlDays}d`,
+        expiresIn: expiresAt / 1000,
         jti,
         ...(params.catalogScope === "full" ? { catalogScope: "full" } : {}),
       });
@@ -252,6 +261,9 @@ async function mintConnectToken(params: {
           ownerEmail: params.email,
           orgId: params.orgId ?? null,
           label: params.label,
+          clientName: params.clientName,
+          resource: mcpResourceUrl(params.issuer),
+          expiresAt,
         },
         tx,
       );
@@ -271,7 +283,7 @@ async function signConnectToken(params: {
   orgId: string | null | undefined;
   orgDomain: string | undefined;
   issuer: string;
-  expiresIn: string;
+  expiresIn: string | number;
   jti: string;
   catalogScope?: "full";
   service?: true;
@@ -339,6 +351,7 @@ export async function mintOrgServiceToken(params: {
   serviceEmail: string;
   ttlDays: number;
 }> {
+  assertLocalDevCredentialIssuable(params.createdBy, "request-context");
   const serviceName = normalizeServiceName(params.serviceName);
   const serviceEmail = serviceIdentityEmail(serviceName, params.orgId);
   const orgDomain = await resolveOrgDomain(params.orgId);
@@ -418,16 +431,10 @@ function mcpResourceUrl(appUrl: string): string {
   return `${appUrl}${MCP_PUBLIC_ROUTE_PREFIX}`;
 }
 
-function agentNativeMarkSvg(className: string, gradientId: string): string {
+function agentNativeMarkSvg(className: string): string {
   return `<svg class="${className}" width="114" height="66" viewBox="0 0 114 66" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-  <path d="M24.5537 65.7695H0L15.0859 39.4619L37.708 0L60.4912 39.4619H39.6396L24.5537 65.7695Z" fill="white"/>
-  <path d="M89.446 0H114L76.2921 65.7704H51.7383L89.446 0Z" fill="url(#${gradientId})"/>
-  <defs>
-    <linearGradient id="${gradientId}" x1="101.702" y1="67.4791" x2="113.672" y2="-37.4275" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#00B5FF"/>
-      <stop offset="1" stop-color="#48FFE4"/>
-    </linearGradient>
-  </defs>
+  <path d="M24.5537 65.7695H0L15.0859 39.4619L37.708 0L60.4912 39.4619H39.6396L24.5537 65.7695Z" fill="currentColor"/>
+  <path d="M89.446 0H114L76.2921 65.7704H51.7383L89.446 0Z" fill="currentColor"/>
 </svg>`;
 }
 
@@ -444,12 +451,19 @@ function renderConnectGuide(
   activeGuideId: McpConnectGuideId,
   values: Parameters<typeof interpolateMcpConnectTemplate>[1],
   copyLabel: string,
+  manualSetupLabel: string,
 ): string {
   const guideId = escapeHtml(guide.id);
+  // With an install link, the step that enters the URL by hand is the
+  // fallback, not a step after the link, so it sits behind a disclosure.
+  const manualStep = guide.install?.length ? guide.urlStep : undefined;
+  const fill = (template: string) =>
+    escapeHtml(interpolateMcpConnectTemplate(template, values));
   const installLinks = (guide.install ?? []).map((option) => {
     const link = buildMcpInstallLink(option.client, {
       serverName: values.serverId,
       mcpUrl: values.mcpUrl,
+      displayName: values.appName,
     });
     const target = link.opensWebPage
       ? ` target="_blank" rel="noopener noreferrer"`
@@ -462,11 +476,15 @@ function renderConnectGuide(
       : "",
     guide.steps?.length
       ? `<ol>${guide.steps
-          .map(
-            (step) =>
-              `<li>${escapeHtml(interpolateMcpConnectTemplate(step, values))}</li>`,
-          )
+          .filter((_, index) => index !== manualStep)
+          .map((step) => `<li>${fill(step)}</li>`)
           .join("")}</ol>`
+      : "",
+    manualStep !== undefined && guide.steps?.[manualStep]
+      ? `<details class="advanced">
+          <summary>${escapeHtml(manualSetupLabel)}<span class="chev" aria-hidden="true"></span></summary>
+          <div class="advanced-body"><p>${fill(guide.steps[manualStep])}</p></div>
+        </details>`
       : "",
     guide.intro
       ? `<p>${escapeHtml(interpolateMcpConnectTemplate(guide.intro, values))}</p>`
@@ -523,10 +541,7 @@ function renderConnectPage(params: {
   const connectTemplateValues = { appName, appUrl, mcpUrl, serverId };
   const localize = (message: string) =>
     escapeHtml(interpolateMcpConnectTemplate(message, connectTemplateValues));
-  const flowMarkSvg = agentNativeMarkSvg(
-    "flow-mark",
-    "agent-native-connect-flow-gradient",
-  );
+  const flowMarkSvg = agentNativeMarkSvg("flow-mark");
   const flowTerminalSvg = tablerTerminalSvg("flow-terminal");
   const safeUserCode =
     userCode && USER_CODE_RE.test(userCode) ? escapeHtml(userCode) : "";
@@ -547,6 +562,7 @@ function renderConnectPage(params: {
         activeGuideId,
         connectTemplateValues,
         messages.mcpCopy,
+        messages.mcpManualSetup,
       ),
     )
     .join("\n");
@@ -1514,11 +1530,30 @@ export async function handleMcpConnect(
     return json(resolveIdentity());
   }
 
+  if (sub === "/llms.txt") {
+    if (method !== "GET" && method !== "HEAD") {
+      return json({ error: "Method not allowed" }, 405);
+    }
+    const body =
+      method === "HEAD" ? null : buildConnectAgentLlmsTxt(resolveIdentity());
+    return new Response(body, {
+      status: 200,
+      headers: {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Cache-Control": "public, max-age=300",
+        "Access-Control-Allow-Origin": "*",
+      },
+    });
+  }
+
   if (sub === "/token") {
     if (method !== "POST") return json({ error: "Method not allowed" }, 405);
     const identity = resolveIdentity();
     const session = await getSession(event);
     if (!session?.email) return json({ error: "Unauthorized" }, 401);
+    if (refusesLocalDevCredential(session.email, event)) {
+      return json({ error: LOCAL_DEV_CREDENTIAL_REFUSED_MESSAGE }, 403);
+    }
     if (
       !readDeployCredentialEnv("A2A_SECRET")?.trim() &&
       canUseDevOpenConnect(event)
@@ -1550,6 +1585,8 @@ export async function handleMcpConnect(
         orgId: defaultOrganizationId,
         label,
         ttlDays,
+        clientName:
+          typeof body.client === "string" ? body.client.slice(0, 120) : null,
         issuer,
         requestOrigin: origin,
         ...(catalogScope ? { catalogScope } : {}),
@@ -1638,6 +1675,9 @@ export async function handleMcpConnect(
     if (method !== "POST") return json({ error: "Method not allowed" }, 405);
     const session = await getSession(event);
     if (!session?.email) return json({ error: "Unauthorized" }, 401);
+    if (refusesLocalDevCredential(session.email, event)) {
+      return json({ error: LOCAL_DEV_CREDENTIAL_REFUSED_MESSAGE }, 403);
+    }
     const body = ((await readBody(event).catch(() => ({}))) ?? {}) as {
       user_code?: unknown;
       org_id?: unknown;
@@ -1716,6 +1756,12 @@ export async function handleMcpConnect(
     ) {
       return json({ status: "pending" });
     }
+    if (refusesLocalDevCredential(row.ownerEmail, event)) {
+      return json(
+        { status: "error", error: LOCAL_DEV_CREDENTIAL_REFUSED_MESSAGE },
+        403,
+      );
+    }
     try {
       const devOpen =
         !readDeployCredentialEnv("A2A_SECRET")?.trim() &&
@@ -1760,12 +1806,15 @@ export async function handleMcpConnect(
               }),
             });
           }
+          const expiresAt =
+            (Math.floor(Date.now() / 1000) + DEFAULT_TOKEN_TTL_DAYS * 86_400) *
+            1000;
           const token = await signConnectToken({
             ownerEmail: claimed.ownerEmail!,
             orgId: claimed.orgId,
             orgDomain,
             issuer,
-            expiresIn: `${DEFAULT_TOKEN_TTL_DAYS}d`,
+            expiresIn: expiresAt / 1000,
             jti,
             ...(claimed.catalogScope
               ? { catalogScope: claimed.catalogScope }
@@ -1777,6 +1826,9 @@ export async function handleMcpConnect(
               ownerEmail: claimed.ownerEmail!,
               orgId: claimed.orgId,
               label: "Device connection",
+              clientName: claimed.client,
+              resource: mcpResourceUrl(issuer),
+              expiresAt,
             },
             tx,
           );

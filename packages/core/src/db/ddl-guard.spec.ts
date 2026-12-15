@@ -1,11 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import type { DbExec } from "./client.js";
+
 describe("ddl-guard", () => {
   let originalEnv: NodeJS.ProcessEnv;
   beforeEach(() => {
     originalEnv = { ...process.env };
   });
   afterEach(() => {
+    vi.restoreAllMocks();
     vi.unstubAllEnvs();
     process.env = originalEnv;
     vi.resetModules();
@@ -489,6 +492,91 @@ describe("ddl-guard", () => {
       } as any;
       expect(await pgTableExists("app_secrets", throwing)).toBeUndefined();
     });
+
+    it.each([
+      ["a direct code", (e: Error) => Object.assign(e, { code: "28P01" })],
+      [
+        "a wrapped cause",
+        (e: Error) => Object.assign(e, { cause: { code: "ECONNRESET" } }),
+      ],
+      [
+        "a wrapped sourceError",
+        (e: Error) => Object.assign(e, { sourceError: { code: "ETIMEDOUT" } }),
+      ],
+    ])(
+      "logs the allowlisted code from %s of an unreadable probe",
+      async (_n, wrap) => {
+        vi.stubEnv("DATABASE_URL", "postgres://u:p@h:5432/db");
+        const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+        const { pgTableExists } = await import("./ddl-guard.js");
+        const throwing = {
+          execute: async () => {
+            throw wrap(new Error("secret host details"));
+          },
+        } as any;
+        expect(await pgTableExists("app_secrets", throwing)).toBeUndefined();
+        const logged = warn.mock.calls.flat().join(" ");
+        expect(logged).toMatch(/\(code: (28P01|ECONNRESET|ETIMEDOUT)\)/);
+        expect(logged).not.toContain("secret host details");
+      },
+    );
+
+    it("logs an unknown code for a non-allowlisted probe error", async () => {
+      vi.stubEnv("DATABASE_URL", "postgres://u:p@h:5432/db");
+      const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+      const { pgTableExists } = await import("./ddl-guard.js");
+      const throwing = {
+        execute: async () => {
+          throw Object.assign(new Error("boom"), { code: "XX000" });
+        },
+      } as any;
+      await pgTableExists("app_secrets", throwing);
+      const logged = warn.mock.calls.flat().join(" ");
+      expect(logged).toContain("(code: unknown)");
+      expect(logged).not.toContain("XX000");
+    });
+
+    it("logs a repeated unreadable probe once per table and code", async () => {
+      vi.stubEnv("DATABASE_URL", "postgres://u:p@h:5432/db");
+      const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+      const { pgTableExists } = await import("./ddl-guard.js");
+      const failWith = (code: string) =>
+        ({
+          execute: async () => {
+            throw Object.assign(new Error("down"), { code });
+          },
+        }) as any;
+      for (let i = 0; i < 3; i += 1) {
+        await pgTableExists("app_secrets", failWith("ECONNRESET"));
+      }
+      const probeWarnings = () =>
+        warn.mock.calls.filter(([msg]) =>
+          String(msg).includes("schema probe unreadable"),
+        ).length;
+      expect(probeWarnings()).toBe(1);
+      await pgTableExists("app_secrets", failWith("28P01"));
+      await pgTableExists("settings", failWith("ECONNRESET"));
+      expect(probeWarnings()).toBe(3);
+    });
+
+    it("never issues DDL when the table probe is unreadable", async () => {
+      vi.stubEnv("DATABASE_URL", "postgres://u:p@h:5432/db");
+      vi.spyOn(console, "warn").mockImplementation(() => {});
+      const { ensureTableExists } = await import("./ddl-guard.js");
+      const calls: string[] = [];
+      const client = {
+        execute: async (sql: string | { sql: string }) => {
+          calls.push(typeof sql === "string" ? sql : sql.sql);
+          throw Object.assign(new Error("down"), { code: "ECONNRESET" });
+        },
+      } as any;
+      await expect(
+        ensureTableExists("app_secrets", "CREATE TABLE app_secrets (id int)", {
+          injectedClient: client,
+        }),
+      ).rejects.toThrow(/could not probe required schema/);
+      expect(calls.some((sql) => /CREATE TABLE/.test(sql))).toBe(false);
+    });
   });
 
   describe("runGuardedDdl", () => {
@@ -690,8 +778,42 @@ describe("ddl-guard", () => {
           ddl: "CREATE TABLE foo (id TEXT)",
           label: "table foo",
           injectedClient: client,
+          lockRetryDelayMs: 0,
         }),
       ).rejects.toThrow(/still missing after a lock-timed-out DDL/);
+    });
+
+    it("retries a transient lock timeout and succeeds once the lock clears", async () => {
+      vi.stubEnv("DATABASE_URL", "postgres://u:p@h:5432/db");
+      const { ensureSchemaObject } = await import("./ddl-guard.js");
+      const lockErr = Object.assign(
+        new Error("canceling statement due to lock timeout"),
+        { code: "55P03" },
+      );
+      let ddlAttempts = 0;
+      const client = {
+        execute: async () => ({ rows: [], rowsAffected: 0 }),
+        transaction: async (fn: (tx: DbExec) => Promise<unknown>) =>
+          fn({
+            execute: async (sql: string | { sql: string }) => {
+              const text = typeof sql === "string" ? sql : sql.sql;
+              if (/ADD COLUMN/i.test(text)) {
+                ddlAttempts++;
+                if (ddlAttempts < 3) throw lockErr;
+              }
+              return { rows: [], rowsAffected: 0 };
+            },
+          }),
+      } as unknown as DbExec;
+      const ran = await ensureSchemaObject({
+        probe: async () => false,
+        ddl: "ALTER TABLE foo ADD COLUMN writer TEXT",
+        label: "column foo.writer",
+        injectedClient: client,
+        lockRetryDelayMs: 0,
+      });
+      expect(ran).toBe(true);
+      expect(ddlAttempts).toBe(3);
     });
 
     it("rethrows a non-lock-timeout DDL error without re-probing", async () => {
@@ -700,7 +822,7 @@ describe("ddl-guard", () => {
       let probeCount = 0;
       const client = {
         execute: async () => ({ rows: [], rowsAffected: 0 }),
-        transaction: async (fn: (tx: any) => Promise<unknown>) =>
+        transaction: async (fn: (tx: DbExec) => Promise<unknown>) =>
           fn({
             execute: async (sql: string | { sql: string }) => {
               const text = typeof sql === "string" ? sql : sql.sql;
@@ -710,7 +832,7 @@ describe("ddl-guard", () => {
               return { rows: [], rowsAffected: 0 };
             },
           }),
-      } as any;
+      } as unknown as DbExec;
       await expect(
         ensureSchemaObject({
           probe: async () => {
@@ -769,7 +891,7 @@ describe("ddl-guard", () => {
       transaction: async () => {
         throw new Error("concurrent index creation must not use a transaction");
       },
-    } as any;
+    } as unknown as DbExec;
 
     await expect(
       ensureIndexExistsConcurrently(
@@ -833,7 +955,7 @@ describe("ddl-guard", () => {
       },
       transaction: async (fn: (tx: unknown) => Promise<unknown>) =>
         fn({ execute: client.execute }),
-    } as any;
+    } as unknown as DbExec;
 
     await ensureIndexExists(
       "t_idx",
@@ -884,7 +1006,7 @@ describe("ddl-guard", () => {
       transaction: async () => {
         throw new Error("concurrent index creation must not use a transaction");
       },
-    } as any;
+    } as unknown as DbExec;
 
     await expect(
       ensureIndexExistsConcurrently(
@@ -917,7 +1039,7 @@ describe("ddl-guard", () => {
       },
       transaction: async (fn: (tx: unknown) => Promise<unknown>) =>
         fn({ execute: client.execute }),
-    } as any;
+    } as unknown as DbExec;
 
     await ensureIndexExists(
       "t_idx",
@@ -928,5 +1050,59 @@ describe("ddl-guard", () => {
     );
 
     expect(calls.some((sql) => /^DROP INDEX/.test(sql))).toBe(false);
+  });
+});
+
+describe("ensureTableExists foreign table guard", () => {
+  beforeEach(() => {
+    vi.resetModules();
+  });
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  });
+
+  it("derives required columns from NOT NULL / PRIMARY KEY without defaults", async () => {
+    const { requiredColumnsOf } = await import("./ddl-guard.js");
+    expect(
+      requiredColumnsOf(
+        `CREATE TABLE IF NOT EXISTS email_log (
+          id TEXT PRIMARY KEY,
+          owner_email TEXT NOT NULL,
+          created_at BIGINT NOT NULL DEFAULT 0,
+          note TEXT,
+          amounts NUMERIC(10, 2) NOT NULL,
+          UNIQUE (owner_email, note)
+        )`,
+      ),
+    ).toEqual(["id", "owner_email", "amounts"]);
+  });
+
+  it("fails loudly instead of altering an existing table that lacks required columns", async () => {
+    vi.stubEnv("DATABASE_URL", "postgres://u:p@h:5432/db");
+    const { ensureTableExists, ForeignTableSchemaError } =
+      await import("./ddl-guard.js");
+    const calls: string[] = [];
+    const client = {
+      execute: async (stmt: string | { sql: string; args?: unknown[] }) => {
+        const sql = typeof stmt === "string" ? stmt : stmt.sql;
+        calls.push(sql);
+        if (/SELECT table_name, column_name/.test(sql)) {
+          return {
+            rows: [{ table_name: "email_log", column_name: "id" }],
+            rowsAffected: 0,
+          };
+        }
+        return { rows: [], rowsAffected: 0 };
+      },
+    } as unknown as DbExec;
+    const error = await ensureTableExists(
+      "email_log",
+      "CREATE TABLE IF NOT EXISTS email_log (id TEXT PRIMARY KEY, owner_email TEXT NOT NULL)",
+      { injectedClient: client },
+    ).catch((e) => e);
+    expect(error).toBeInstanceOf(ForeignTableSchemaError);
+    expect(error.message).toMatch(/email_log.*owner_email/);
+    expect(calls.some((c) => /ALTER|CREATE TABLE/i.test(c))).toBe(false);
   });
 });

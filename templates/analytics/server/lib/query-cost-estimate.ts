@@ -1,3 +1,8 @@
+import type { TrafficEnvironment } from "../../shared/traffic-environment.js";
+import {
+  MIN_BILLED_BYTES_PER_QUERY,
+  ON_DEMAND_USD_PER_TIB,
+} from "./bigquery-pricing.js";
 import {
   BigQueryDryRunPreparationError,
   dryRunQuerySchema,
@@ -11,10 +16,10 @@ import {
 } from "./first-party-analytics.js";
 import { assertReadOnlySql } from "./read-only-sql.js";
 
-/** BigQuery on-demand list price, US multi-region. */
-export const ON_DEMAND_USD_PER_TIB = 6.25;
-/** On-demand bills at least 10 MiB for any query that reads data. */
-export const MIN_BILLED_BYTES_PER_QUERY = 10 * 1024 ** 2;
+export {
+  MIN_BILLED_BYTES_PER_QUERY,
+  ON_DEMAND_USD_PER_TIB,
+} from "./bigquery-pricing.js";
 /** Above either, the estimate is flagged as expensive. */
 export const QUERY_COST_THRESHOLDS = { perRunUsd: 1, perMonthUsd: 50 };
 export const DAYS_PER_MONTH = 30;
@@ -25,7 +30,7 @@ const GIB = 1024 ** 3;
 export const QUERY_COST_CAVEATS = [
   "Prices use BigQuery on-demand list price, $6.25 per TiB (US and EU multi-region), with the 10 MiB per-query minimum. BigQuery also bills at least 10 MiB per table referenced, and the first 1 TiB each month is free; neither is counted. Projects on editions or reservations don't pay per byte.",
   "A dry run counts partition and column pruning but not clustering, so a query filtered on a clustered column (such as event_name) usually bills less than this.",
-  "Per-month figures count only scheduled runs: runsPerMonth when given, otherwise one run a day for each enabled email report on the dashboard in your org (your own without an org; other people's reports run on their own BigQuery connection), priced at the filters you passed (or the defaults), not each report's own saved filters. Reports that share filters can hit the 24-hour result cache, so that figure is an upper bound. People opening the dashboard add more runs; each viewer's results are cached for up to 24 hours.",
+  "Per-month figures count only scheduled runs: runsPerMonth when given, otherwise one run a day for each enabled email report on the dashboard in your org (your own without an org; other people's reports run on their own BigQuery connection), priced at the filters you passed (or the defaults), not each report's own saved filters. Reports that share filters can hit the one-hour result cache, so that figure is an upper bound. People opening the dashboard add more runs; each viewer's results are cached for up to an hour.",
 ];
 
 export type QueryCostFailure =
@@ -183,7 +188,10 @@ export async function estimateFirstPartySql(
   scope: AnalyticsScope,
   runsPerMonth: number | null,
   signal?: AbortSignal,
-  options: { eventsSource?: "raw" } = {},
+  options: {
+    eventsSource?: "raw";
+    trafficEnvironment?: TrafficEnvironment;
+  } = {},
 ): Promise<QueryCostEstimate> {
   let rendered: Awaited<
     ReturnType<typeof renderFirstPartyAnalyticsBigQueryEstimateSql>
@@ -259,6 +267,9 @@ export async function estimateResolvedPanel(
         scope,
         runsPerMonth,
         signal,
+        panel.trafficEnvironment
+          ? { trafficEnvironment: panel.trafficEnvironment }
+          : {},
       )),
     };
   }

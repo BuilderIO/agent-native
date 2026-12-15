@@ -3,17 +3,18 @@
 // Radix handles Escape before canvas hotkeys, so closing the picker must
 // preserve both committed paint changes and the canvas selection.
 
+import {
+  Popover,
+  PopoverPopup,
+  PopoverTrigger,
+} from "@agent-native/toolkit/ui/base-ui/popover";
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { act, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { useDesignHotkeys } from "@/hooks/useDesignHotkeys";
+import { must } from "@/lib/design-tool-paste/test-support";
 
 import {
   parseGradientLayer,
@@ -48,16 +49,19 @@ function Harness({
   useDesignHotkeys({ onEscape: onCanvasEscapeHotkey });
 
   return (
-    <Popover open onOpenChange={() => undefined}>
-      <PopoverTrigger asChild>
-        <button type="button">trigger</button>
-      </PopoverTrigger>
+    <Popover
+      open
+      onOpenChange={(_open, details) => {
+        if (details.reason === "escape-key") onPopoverEscape();
+      }}
+    >
+      <PopoverTrigger render={<button type="button" />}>trigger</PopoverTrigger>
       {/* portalled=false keeps this inline for the test; DesignColorPicker's
           real PopoverContent (portalled, default true) still binds Radix's
           document-level capture listener the same way regardless of portal
           placement — portalling only changes where the DOM node lives, not
           which document/capture phase the DismissableLayer effect uses. */}
-      <PopoverContent portalled={false} onEscapeKeyDown={onPopoverEscape}>
+      <PopoverPopup>
         {/* A plain button — not input/textarea/select/contenteditable/
             role=textbox — matching the SV field / ColorTrack slider /
             gradient stop buttons the review named as targets that
@@ -65,7 +69,7 @@ function Harness({
         <button type="button" data-testid="inner-target">
           inner
         </button>
-      </PopoverContent>
+      </PopoverPopup>
     </Popover>
   );
 }
@@ -120,8 +124,8 @@ describe("Escape ordering — DesignColorPicker popover vs canvas hotkeys", () =
       ),
     );
     expect(
-      container.querySelector<HTMLInputElement>('input[aria-label="Color"]')!
-        .value,
+      container.querySelector<HTMLInputElement>('input[aria-label="Color"]')
+        ?.value,
     ).toBe("DEDCF9");
     expect(onChange).not.toHaveBeenCalled();
     expect(onCommit).toHaveBeenCalledTimes(1);
@@ -137,8 +141,8 @@ describe("Escape ordering — DesignColorPicker popover vs canvas hotkeys", () =
     );
     expect(document.querySelector('input[aria-label="Hex"]')).toBeNull();
     expect(
-      container.querySelector<HTMLInputElement>('input[aria-label="Color"]')!
-        .value,
+      container.querySelector<HTMLInputElement>('input[aria-label="Color"]')
+        ?.value,
     ).toBe("DEDCF9");
     expect(onChange).not.toHaveBeenCalled();
     expect(onCommit).toHaveBeenCalledTimes(1);
@@ -168,8 +172,8 @@ describe("Escape ordering — DesignColorPicker popover vs canvas hotkeys", () =
       ),
     );
     expect(
-      container.querySelector<HTMLInputElement>('input[aria-label="Color"]')!
-        .value,
+      container.querySelector<HTMLInputElement>('input[aria-label="Color"]')
+        ?.value,
     ).toBe("DEDCF9");
     expect(onCommit).toHaveBeenCalledTimes(1);
     expect(onCanvasEscape).not.toHaveBeenCalled();
@@ -188,7 +192,7 @@ describe("Escape ordering — DesignColorPicker popover vs canvas hotkeys", () =
       );
     });
 
-    const inner = container.querySelector<HTMLButtonElement>(
+    const inner = document.querySelector<HTMLButtonElement>(
       '[data-testid="inner-target"]',
     );
     expect(inner).not.toBeNull();
@@ -549,6 +553,7 @@ describe("Escape ordering for a color outside sRGB", () => {
     const onCanvasEscape = vi.fn();
     const onChange = vi.fn();
     const onCommit = vi.fn();
+    const onCancel = vi.fn();
     function PickerHarness() {
       const [value, setValue] = useState("oklch(70% 0.3 150)");
       useDesignHotkeys({ onEscape: onCanvasEscape });
@@ -564,6 +569,10 @@ describe("Escape ordering for a color outside sRGB", () => {
               onCommit(next);
               setValue(next);
             }}
+            onChangeCancel={() => {
+              onCancel();
+              setValue("oklch(70% 0.3 150)");
+            }}
           />
         </TooltipProvider>
       );
@@ -572,7 +581,7 @@ describe("Escape ordering for a color outside sRGB", () => {
     await act(() =>
       container.querySelector<HTMLButtonElement>("button")!.click(),
     );
-    return { onCanvasEscape, onChange, onCommit };
+    return { onCanvasEscape, onChange, onCommit, onCancel };
   }
 
   it("opens the wide mode and keeps a committed OKLCH edit when Escape closes it", async () => {
@@ -592,13 +601,14 @@ describe("Escape ordering for a color outside sRGB", () => {
     await act(() => press(lightness, "Escape"));
     expect(document.querySelector('input[aria-label="L"]')).toBeNull();
     expect(
-      container.querySelector<HTMLElement>('[aria-label="Color"]')!.textContent,
+      container.querySelector<HTMLInputElement>('input[aria-label="Color"]')
+        ?.value,
     ).toBe("OKLCH 80 0.3 150");
     expect(onCanvasEscape).not.toHaveBeenCalled();
   });
 
   it("drops an uncommitted OKLCH draft on Escape and writes nothing", async () => {
-    const { onCanvasEscape, onChange, onCommit } = await renderWide();
+    const { onCanvasEscape, onCommit, onCancel } = await renderWide();
     const chroma = document.querySelector<HTMLInputElement>(
       'input[aria-label="C"]',
     )!;
@@ -606,23 +616,27 @@ describe("Escape ordering for a color outside sRGB", () => {
       chroma.focus();
       setInput(chroma, "0.1");
     });
+    // oracle-change: Escape in a number field now first reverts its own draft and keeps the picker open; a second Escape closes it
     await act(() => press(chroma, "Escape"));
+    const reverted = document.querySelector<HTMLInputElement>(
+      'input[aria-label="C"]',
+    );
+    expect(reverted?.value).toBe("0.3");
+    expect(onCanvasEscape).not.toHaveBeenCalled();
+    await act(() => press(must(reverted), "Escape"));
     expect(document.querySelector('input[aria-label="C"]')).toBeNull();
-    expect(onChange).not.toHaveBeenCalled();
+    // oracle-change: a typed number previews live, so Escape reports the cancel to the host instead of nothing having been written
+    expect(onCancel).toHaveBeenCalledTimes(1);
     expect(onCommit).not.toHaveBeenCalled();
     expect(
-      container.querySelector<HTMLElement>('[aria-label="Color"]')!.textContent,
+      container.querySelector<HTMLInputElement>('input[aria-label="Color"]')
+        ?.value,
     ).toBe("OKLCH 70 0.3 150");
     expect(onCanvasEscape).not.toHaveBeenCalled();
   });
 
   it("shows a wide fill in its own notation in the trigger field and does not flatten it on Escape", async () => {
     const { onChange, onCommit } = await renderWide();
-    const field = container.querySelector<HTMLButtonElement>(
-      'button[aria-label="Color"]',
-    )!;
-    expect(field.textContent).toBe("OKLCH 70 0.3 150");
-    await act(() => field.click());
     const inline = container.querySelector<HTMLInputElement>(
       'input[aria-label="Color"]',
     )!;
@@ -632,9 +646,9 @@ describe("Escape ordering for a color outside sRGB", () => {
       setInput(inline, "OKLCH 60 0.2 20");
     });
     await act(() => press(inline, "Escape"));
-    expect(container.querySelector('input[aria-label="Color"]')).toBeNull();
     expect(
-      container.querySelector<HTMLElement>('[aria-label="Color"]')!.textContent,
+      container.querySelector<HTMLInputElement>('input[aria-label="Color"]')
+        ?.value,
     ).toBe("OKLCH 70 0.3 150");
     expect(onChange).not.toHaveBeenCalled();
     expect(onCommit).not.toHaveBeenCalled();
@@ -642,11 +656,6 @@ describe("Escape ordering for a color outside sRGB", () => {
 
   it("commits what was typed in the field's own notation, as that notation", async () => {
     const { onCommit } = await renderWide();
-    await act(() =>
-      container
-        .querySelector<HTMLButtonElement>('button[aria-label="Color"]')!
-        .click(),
-    );
     const inline = container.querySelector<HTMLInputElement>(
       'input[aria-label="Color"]',
     )!;
@@ -658,11 +667,6 @@ describe("Escape ordering for a color outside sRGB", () => {
     expect(onCommit).toHaveBeenCalledTimes(1);
     expect(onCommit).toHaveBeenCalledWith("oklch(60% 0.2 20)");
 
-    await act(() =>
-      container
-        .querySelector<HTMLButtonElement>('button[aria-label="Color"]')!
-        .click(),
-    );
     const again = container.querySelector<HTMLInputElement>(
       'input[aria-label="Color"]',
     )!;

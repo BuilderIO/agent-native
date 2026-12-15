@@ -93,12 +93,12 @@ O fluxo do navegador é o mesmo fluxo do Better Auth em todos os lugares — nã
 Algumas bandeiras ajustam isso; detalhes completos estão na tabela [Environment Variables](#environment-variables):
 
 - `AGENT_NATIVE_DISABLE_AUTO_DEV_ACCOUNT=1` — use a página de inscrição normal no desenvolvedor local em vez da conta de desenvolvedor automático.
-- `AUTH_DISABLED=true` — ignore totalmente o login/inscrição e execute todas as solicitações como um usuário compartilhado (apenas desenvolvimento/visualizações/demos locais, nunca produção com usuários reais).
+- `AUTH_DISABLED=true` — ignore totalmente o login/inscrição e execute todas as solicitações como um usuário compartilhado. Apenas para desenvolvimento local em um servidor de loopback (`localhost`); nunca ative em visualizações hospedadas, demos ou produção.
 - `AUTH_MODE=local` — afeta apenas CLI/identidade do agente (como o usuário desenvolvedor `pnpm action` é executado); **não** é um desvio de login do navegador.
 
 <Callout id="doc-block-18jli2j" tone="warning">
 
-`AUTH_DISABLED=true` runs **every request as one shared user**. Use it only for local dev, previews, or demos — never in production with real users, where it would expose all data to anyone.
+`AUTH_DISABLED=true` autentica **toda solicitação como o mesmo usuário compartilhado**, então qualquer pessoa que alcance o servidor tem acesso total. Use apenas para desenvolvimento local em um servidor de loopback (`localhost`). Visualizações hospedadas, demos e produção precisam de login real; em visualizações de QA, `AUTH_SKIP_EMAIL_VERIFICATION=1` dispensa a espera pelo e-mail sem desligar a autenticação.
 
 </Callout>
 
@@ -343,6 +343,74 @@ export default createAuthPlugin({
 
 A autenticação personalizada também deve configurar o retorno de chamada opcional `AuthOptions.getBrowserSession` para recursos da interface e aprovações do navegador. Ele aceita um `H3Event` e retorna `AuthSession | null`, como `getSession`, mas deve ler apenas cookies do navegador, nunca tokens bearer, tokens de consulta ou outros cabeçalhos. Sem esse hook explícito, essas operações exclusivas do navegador retornam `401`.
 
+Com um `getSession` personalizado, o framework não tem formulário de login próprio. `POST /_agent-native/auth/login` retorna `501` e `/_agent-native/auth/logout` limpa apenas os cookies do framework, então os usuários entram e saem pelo SDK de navegador do seu provedor. Duas opções controlam o documento de login:
+
+- `loginHtml`: um documento HTML completo servido em `/sign-in`, `/login`, `/signup` e no antigo `/_agent-native/sign-in`, e por páginas do framework como MCP Connect e aprovação OAuth quando o visitante não está conectado. Todo visitante recebe a mesma cópia em cache na CDN, então mantenha-o estático e verifique a sessão com JavaScript no navegador. Visitantes anônimos de uma página privada chegam a `/sign-in` com o destino codificado na query; `signInJourneyInlineScript()` de `@agent-native/core/shared` o decodifica e valida, como no exemplo abaixo. Sem `loginHtml`, esses caminhos mostram uma página "Sign in is not configured".
+- `rootAuth`: também serve o documento de login em `/`, com um script que leva um visitante conectado ao caminho inicial do app. O padrão é `true` quando `loginHtml` está definido, e não tem efeito quando o caminho inicial é `/` ou em um espaço de trabalho com autenticação compartilhada.
+
+As duas opções também funcionam com Better Auth, onde `loginHtml` substitui a página de login integrada e `rootAuth` também tem padrão `true` quando `marketing` está definido.
+
+### Exemplo com Clerk {#byoa-clerk}
+
+O SDK de navegador do Clerk faz o login do usuário e mantém o cookie `__session` do Clerk no domínio do seu app. O `getSession` do servidor verifica esse cookie com `@clerk/backend` nas requisições de API e do framework; o SSR nunca o chama. Primeiro adicione o e-mail ao token de sessão do Clerk (Clerk Dashboard, **Sessions**, **Customize session token**) como `{"primaryEmail": "{{user.primary_email_address}}"}`, para que cada requisição seja verificada sem uma chamada extra à API do Clerk.
+
+```ts filename="server/plugins/auth.ts"
+import { createClerkClient } from "@clerk/backend";
+import {
+  createAuthPlugin,
+  readDeployCredentialEnv,
+} from "@agent-native/core/server";
+import { signInJourneyInlineScript } from "@agent-native/core/shared";
+
+const publishableKey = readDeployCredentialEnv("CLERK_PUBLISHABLE_KEY");
+const frontendApi = readDeployCredentialEnv("CLERK_FRONTEND_API");
+const clerk = createClerkClient({
+  secretKey: readDeployCredentialEnv("CLERK_SECRET_KEY"),
+  publishableKey,
+});
+
+async function clerkSession(request: Request) {
+  const state = await clerk.authenticateRequest(request, {
+    authorizedParties: ["https://app.example.com"],
+  });
+  if (!state.isAuthenticated) return null;
+  const email = state.toAuth().sessionClaims.primaryEmail;
+  return typeof email === "string" ? { email } : null;
+}
+
+export default createAuthPlugin({
+  getSession: (event) => clerkSession(event.req),
+  getBrowserSession: (event) =>
+    clerkSession(
+      new Request(event.req.url, {
+        headers: { cookie: event.req.headers.get("cookie") ?? "" },
+      }),
+    ),
+  loginHtml: `<!doctype html>
+<html>
+  <head>
+    <script defer crossorigin="anonymous" src="https://${frontendApi}/npm/@clerk/ui@1/dist/ui.browser.js"></script>
+    <script defer crossorigin="anonymous" data-clerk-publishable-key="${publishableKey}"
+      src="https://${frontendApi}/npm/@clerk/clerk-js@6/dist/clerk.browser.js"></script>
+  </head>
+  <body>
+    <div id="sign-in"></div>
+    <script>${signInJourneyInlineScript()}</script>
+    <script>
+      addEventListener("load", async () => {
+        await Clerk.load({ ui: { ClerkUI: window.__internal_ClerkUICtor } });
+        const target = __anCreateSignInJourney("", "/").journeyForLocation(location).resumeHref;
+        if (Clerk.isSignedIn) location.replace(target);
+        else Clerk.mountSignIn(document.getElementById("sign-in"), { forceRedirectUrl: target });
+      });
+    </script>
+  </body>
+</html>`,
+});
+```
+
+Defina `CLERK_SECRET_KEY`, `CLERK_PUBLISHABLE_KEY` e `CLERK_FRONTEND_API` (o host da Frontend API no Clerk Dashboard) e substitua `authorizedParties` pela origem do seu app. Os argumentos de `__anCreateSignInJourney` são o caminho base e o caminho inicial do app. `getBrowserSession` repassa apenas o cabeçalho cookie, então um token bearer não pode substituir a sessão do navegador. Saia com `Clerk.signOut()`.
+
 ## Aplicativos de espaço de trabalho público {#public-workspace-apps}
 
 Os aplicativos do Workspace são internos por padrão. Para permitir que visitantes anônimos carreguem um arquivo público
@@ -462,10 +530,10 @@ A rota `/_agent-native/google/auth-url` padrão faz isso automaticamente – sub
 
 | Variável                                | Propósito                                                                                                                                                                                                        |
 | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `BETTER_AUTH_SECRET`                    | Chave de assinatura para Better Auth (gerada automaticamente se não for definida)                                                                                                                                |
+| `BETTER_AUTH_SECRET`                    | Chave de assinatura para sessões e tokens de conexão do Builder.io. Obrigatória em produção, inclusive com autenticação personalizada; no desenvolvimento local, uma é gerada se não estiver definida            |
 | `AUTH_SKIP_EMAIL_VERIFICATION`          | Defina como `1` em ambientes de controle de qualidade/visualização para permitir que inscrições de e-mail/senha continuem sem verificação; desenvolvimento/teste local ignora por padrão                         |
 | `AUTH_REQUIRE_EMAIL_VERIFICATION`       | Defina como `0` ou `1` para declarar a política de verificação da inscrição por senha em qualquer ambiente, inclusive produção; prevalece sobre `AUTH_SKIP_EMAIL_VERIFICATION`                                   |
-| `AUTH_DISABLED`                         | Defina como `true` ou `1` para ignorar o login/inscrição; todas as solicitações são executadas como um usuário compartilhado (somente desenvolvimento/visualização local — não para produção com usuários reais) |
+| `AUTH_DISABLED`                         | Defina como `true` ou `1` para ignorar o login/inscrição; todas as solicitações são executadas como um usuário compartilhado (somente desenvolvimento local em loopback — nunca hospedado, em demos ou produção) |
 | `AGENT_NATIVE_DISABLE_AUTO_DEV_ACCOUNT` | Defina como `1` para desativar o login automático do host local em um novo banco de dados de desenvolvimento                                                                                                     |
 | `AUTH_MODE`                             | `local` resolve apenas a identidade CLI/agente (como o usuário desenvolvedor `pnpm action` é executado); nunca um desvio de login do navegador                                                                   |
 | `COOKIE_DOMAIN`                         | Ative cookies de sessão compartilhada em subdomínios do mesmo banco de dados (consulte [Cookie Realms](#cookie-realms))                                                                                          |
@@ -486,6 +554,20 @@ A flag do Dispatch `desktop.workspace-sso`, desativada por padrão, controla ape
 O marcador Canary do agente do usuário é apenas uma indicação de disponibilidade, não uma atestação remota; autenticação e autorização não confiam nele.
 Os apps hospedados canônicos reconhecem solicitações do Desktop SSO Canary empacotado sem configuração de hub de identidade por app. Navegadores comuns continuam usando o login normal por app. Apps auto-hospedados exigem `AGENT_NATIVE_IDENTITY_HUB_URL` apenas para o caminho explícito restante do Desktop ou da federação no servidor. Builds estáveis do Desktop não inicializam o intermediário até que uma versão posterior seja aprovada separadamente.
 A versão Canary não intercepta a navegação de login anônimo dos aplicativos. O usuário deve escolher explicitamente o login do workspace nas configurações do Desktop para o aplicativo registrado ativo; o login normal do aplicativo continua sendo o caminho padrão.
+
+## Personalizar a página de login
+
+O modelo Chat define `marketing: false` em `server/plugins/auth.ts`. Um objeto de marketing ativa o painel, exibido abaixo do formulário em dispositivos móveis. `AuthMarketingProps` descreve as propriedades renderizadas. O plugin aceita os campos `marketing` abaixo. `authHeadHtml` adiciona HTML confiável do aplicativo após os estilos internos. Não passe dados de usuários.
+
+```ts filename="server/plugins/auth.ts"
+import { createToolkitAuthPlugin } from "@agent-native/toolkit/app/auth/server";
+
+export default createToolkitAuthPlugin({
+  rootAuth: true,
+  marketing: { appName: "My app", tagline: "Make work easier" },
+  authHeadHtml: "<style>.auth-root { font-family: sans-serif; }</style>",
+});
+```
 
 ## Implantação administrada e convites
 

@@ -40,7 +40,7 @@ import {
   IconPlayerPlay,
   IconTrash,
 } from "@tabler/icons-react";
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 
 import { AgentAskPopover } from "../chat/index.js";
 import { automationCreationContext } from "../settings/AutomationsSection.js";
@@ -82,6 +82,7 @@ type ListedAutomation =
       kind: "recurring";
       resource: RecurringJob;
       triggerType: "schedule";
+      canRunNow?: boolean;
     }
   | {
       kind: "automation";
@@ -89,20 +90,55 @@ type ListedAutomation =
       triggerType: "event" | "schedule" | "manual" | "webhook";
     };
 
-function listRecurringJobs(jobs: RecurringJob[]): ListedAutomation[] {
-  return jobs.map((resource) => ({
-    kind: "recurring",
-    resource,
-    triggerType: "schedule",
-  }));
+function listRecurringJobs(
+  jobs: RecurringJob[],
+  automations: Automation[],
+): ListedAutomation[] {
+  const byId = new Map(
+    automations.map((automation) => [automation.resourceId, automation]),
+  );
+  return jobs.map((job) => {
+    const automation = byId.get(job.id);
+    return {
+      kind: "recurring",
+      resource:
+        automation && !(job.lastStatus === "paused" && !job.enabled)
+          ? {
+              ...job,
+              lastRun: automation.lastRun,
+              lastCheck: automation.lastCheck,
+              lastStatus: automation.lastStatus,
+              lastError: automation.lastError,
+            }
+          : job,
+      triggerType: "schedule",
+      canRunNow: job.capabilities?.canOperate ?? job.canUpdate,
+    };
+  });
 }
 
-function listAutomations(automations: Automation[]): ListedAutomation[] {
-  return automations.map((resource) => ({
-    kind: "automation",
-    resource,
-    triggerType: resource.triggerType,
-  }));
+function listAutomations(
+  automations: Automation[],
+  jobs: RecurringJob[],
+): ListedAutomation[] {
+  const jobIds = new Set(jobs.map((job) => job.id));
+  return automations
+    .filter((resource) => !jobIds.has(resource.resourceId))
+    .map(
+      (resource): ListedAutomation =>
+        resource.classification === "recurring-job"
+          ? {
+              kind: "recurring",
+              resource: {
+                ...resource,
+                instructions: resource.body,
+                canUpdate: false,
+              },
+              triggerType: "schedule",
+              canRunNow: resource.capabilities.canOperate,
+            }
+          : { kind: "automation", resource, triggerType: resource.triggerType },
+    );
 }
 
 type Translate = ReturnType<typeof useT>;
@@ -281,13 +317,7 @@ export function organizationAutomationCreationContext(): string {
   return "The user wants to create a new organization automation. Use manage-automations with action=define and scope=organization to create it. Ask clarifying questions if needed about whether it runs on a schedule, event, or webhook, any conditions, and what actions to take.";
 }
 
-export function AgentJobsTab({
-  canManageOrg = false,
-  hideHeader = false,
-  organizationId,
-  organizationName,
-  variant = "page",
-}: AgentPageTabProps & {
+type AgentJobsTabProps = AgentPageTabProps & {
   hideHeader?: boolean;
   organizationId?: string | null;
   /** Titles the organization group in the `"settings"` variant. */
@@ -298,7 +328,15 @@ export function AgentJobsTab({
    * no create button in the body, because the page header carries it.
    */
   variant?: "page" | "settings";
-}) {
+};
+
+export function AgentJobsTab({
+  canManageOrg = false,
+  hideHeader = false,
+  organizationId,
+  organizationName,
+  variant = "page",
+}: AgentJobsTabProps) {
   const settingsVariant = variant === "settings";
   const t = useT();
   const formatters = useFormatters();
@@ -322,6 +360,22 @@ export function AgentJobsTab({
   const [detailsTarget, setDetailsTarget] = useState<ListedAutomation | null>(
     null,
   );
+  const [linkedId, setLinkedId] = useState(() =>
+    typeof window === "undefined"
+      ? null
+      : new URLSearchParams(window.location.search).get("automationId"),
+  );
+  useEffect(() => {
+    const syncLink = () =>
+      setLinkedId(
+        new URLSearchParams(window.location.search).get("automationId"),
+      );
+    window.addEventListener("popstate", syncLink);
+    return () => window.removeEventListener("popstate", syncLink);
+  }, []);
+  useEffect(() => {
+    setDetailsTarget(null);
+  }, [linkedId]);
   const [scheduleTarget, setScheduleTarget] = useState<ListedAutomation | null>(
     null,
   );
@@ -351,14 +405,48 @@ export function AgentJobsTab({
     });
   };
 
+  const personalJobs = personalJobsQuery.data ?? [];
+  const organizationJobs = organizationJobsQuery.data ?? [];
+  const personalAutomations = personalAutomationsQuery.data ?? [];
+  const organizationAutomations = organizationAutomationsQuery.data ?? [];
   const personalEntries = [
-    ...listRecurringJobs(personalJobsQuery.data ?? []),
-    ...listAutomations(personalAutomationsQuery.data ?? []),
+    ...listRecurringJobs(personalJobs, personalAutomations),
+    ...listAutomations(personalAutomations, personalJobs),
   ];
   const organizationEntries = [
-    ...listRecurringJobs(organizationJobsQuery.data ?? []),
-    ...listAutomations(organizationAutomationsQuery.data ?? []),
+    ...listRecurringJobs(organizationJobs, organizationAutomations),
+    ...listAutomations(organizationAutomations, organizationJobs),
   ];
+  const linkedAutomation = linkedId
+    ? [...personalAutomations, ...organizationAutomations].find(
+        (automation) => automation.resourceId === linkedId,
+      )
+    : undefined;
+  const linkedTarget: ListedAutomation | undefined = linkedAutomation
+    ? {
+        kind: "automation",
+        resource: linkedAutomation,
+        triggerType: linkedAutomation.triggerType,
+      }
+    : undefined;
+  const activeDetailsTarget = detailsTarget ?? linkedTarget;
+  const linkedNotFound =
+    linkedId &&
+    !linkedTarget &&
+    !personalAutomationsQuery.isLoading &&
+    !organizationAutomationsQuery.isLoading &&
+    !personalAutomationsQuery.isFetching &&
+    !organizationAutomationsQuery.isFetching &&
+    !personalAutomationsQuery.error &&
+    !organizationAutomationsQuery.error;
+  const closeDetails = () => {
+    setDetailsTarget(null);
+    if (!linkedId) return;
+    const url = new URL(window.location.href);
+    url.searchParams.delete("automationId");
+    window.history.replaceState(window.history.state, "", url);
+    setLinkedId(null);
+  };
   const mutationPending =
     personalJobsMutation.isPending ||
     personalAutomationsMutation.isPending ||
@@ -373,8 +461,7 @@ export function AgentJobsTab({
   ) => {
     const input = {
       operation,
-      name: entry.resource.name,
-      scope: entry.resource.scope,
+      resourceId: entry.resource.id,
       ...patch,
     };
     const options = onSuccess ? { onSuccess } : undefined;
@@ -418,6 +505,10 @@ export function AgentJobsTab({
         : entry.resource.instructions;
     const failed =
       resource.lastStatus === "error" || resource.lastStatus === "interrupted";
+    const canRunNow =
+      entry.kind === "recurring"
+        ? (entry.canRunNow ?? resource.canUpdate)
+        : resource.canUpdate && entry.resource.capabilities.canOperate;
 
     return (
       <article
@@ -554,15 +645,17 @@ export function AgentJobsTab({
                   <IconEye aria-hidden="true" />
                   {t("jobs.details", { defaultValue: "Details" })}
                 </DropdownMenuItem>
+                {canRunNow ? (
+                  <DropdownMenuItem
+                    disabled={runAutomationMutation.isPending}
+                    onSelect={() => setRunTarget(entry)}
+                  >
+                    <IconPlayerPlay aria-hidden="true" />
+                    {t("jobs.runNow", { defaultValue: "Run now" })}
+                  </DropdownMenuItem>
+                ) : null}
                 {resource.canUpdate ? (
                   <>
-                    <DropdownMenuItem
-                      disabled={runAutomationMutation.isPending}
-                      onSelect={() => setRunTarget(entry)}
-                    >
-                      <IconPlayerPlay aria-hidden="true" />
-                      {t("jobs.runNow", { defaultValue: "Run now" })}
-                    </DropdownMenuItem>
                     {entry.kind === "automation" ? (
                       <DropdownMenuItem
                         onSelect={() => openEditor(entry.resource)}
@@ -779,6 +872,13 @@ export function AgentJobsTab({
     >
       <div className={settingsVariant ? "space-y-8" : "space-y-7"}>
         <ScheduledTriggerNotice state={scheduledTriggerState} />
+        {linkedNotFound ? (
+          <Alert>
+            <AlertDescription>
+              {t("agentChat.settingsShell.integrationDetail.notFoundTitle")}
+            </AlertDescription>
+          </Alert>
+        ) : null}
         {hideHeader && !settingsVariant ? (
           <div className="flex justify-end">
             {newAutomationButton("personal")}
@@ -932,8 +1032,7 @@ export function AgentJobsTab({
                 if (!runTarget) return;
                 runAutomationMutation.mutate(
                   {
-                    name: runTarget.resource.name,
-                    scope: runTarget.resource.scope,
+                    resourceId: runTarget.resource.id,
                   },
                   { onSuccess: () => setRunTarget(null) },
                 );
@@ -952,38 +1051,44 @@ export function AgentJobsTab({
         </DialogContent>
       </Dialog>
 
-      {detailsTarget ? (
+      {activeDetailsTarget ? (
         <AutomationDetailsDialog
           open
-          resourceId={detailsTarget.resource.id}
-          name={detailsTarget.resource.name}
-          scope={
-            detailsTarget.resource.scope === "organization" ? "org" : "user"
+          resourceId={
+            activeDetailsTarget.kind === "automation"
+              ? activeDetailsTarget.resource.resourceId
+              : activeDetailsTarget.resource.id
           }
-          triggerSummary={describeTrigger(detailsTarget, t)}
+          name={activeDetailsTarget.resource.name}
+          scope={
+            activeDetailsTarget.resource.scope === "organization"
+              ? "org"
+              : "user"
+          }
+          triggerSummary={describeTrigger(activeDetailsTarget, t)}
           fields={detailsFields(
-            detailsTarget,
+            activeDetailsTarget,
             t,
             formatDateTime,
             scheduleFiring,
           )}
           condition={
-            detailsTarget.kind === "automation"
-              ? detailsTarget.resource.condition
+            activeDetailsTarget.kind === "automation"
+              ? activeDetailsTarget.resource.condition
               : null
           }
           instructions={
-            detailsTarget.kind === "automation"
-              ? detailsTarget.resource.body
-              : detailsTarget.resource.instructions
+            activeDetailsTarget.kind === "automation"
+              ? activeDetailsTarget.resource.body
+              : activeDetailsTarget.resource.instructions
           }
-          mcpTools={detailsTarget.resource.mcpTools ?? []}
-          lastError={detailsTarget.resource.lastError}
-          lastStatus={detailsTarget.resource.lastStatus}
+          mcpTools={activeDetailsTarget.resource.mcpTools}
+          lastError={activeDetailsTarget.resource.lastError}
+          lastStatus={activeDetailsTarget.resource.lastStatus}
           formatTimestamp={(value) =>
             formatDateTime(new Date(value).toISOString()) ?? String(value)
           }
-          onClose={() => setDetailsTarget(null)}
+          onClose={closeDetails}
         />
       ) : null}
 

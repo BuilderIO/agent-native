@@ -12,6 +12,7 @@ import {
   setResponseStatus,
 } from "h3";
 
+import { interactiveHtmlBlockLinks } from "../../../actions/_interactive-html-blocks.js";
 import {
   buildContentDocumentMcpGuidance,
   buildContentPublicDocumentUrl,
@@ -19,6 +20,7 @@ import {
 } from "../../../shared/agent-readable.js";
 import { getDb, schema } from "../../db/index.js";
 import { getDocumentContextPath } from "../../lib/document-context.js";
+import { privateMediaAgentLinks } from "../../lib/private-media-agent-links.js";
 
 function queryString(value: unknown): string {
   if (typeof value === "string") return value;
@@ -106,6 +108,21 @@ export default defineEventHandler(async (event) => {
     setResponseStatus(event, denied.statusCode);
     return denied.body;
   }
+  // A public page's images load without a session; a private one's need links.
+  const privateMediaLinks =
+    document.visibility !== "public"
+      ? await privateMediaAgentLinks({
+          documentId: document.id,
+          content: document.content,
+          origin: getForwardedRequestOrigin(event),
+        })
+      : undefined;
+
+  const interactiveBlocks = await interactiveHtmlBlockLinks(
+    document.id,
+    document.content,
+    getForwardedRequestOrigin(event),
+  );
 
   return {
     resourceType: "document",
@@ -114,6 +131,8 @@ export default defineEventHandler(async (event) => {
     description: document.description,
     icon: document.icon,
     content: document.content,
+    ...(privateMediaLinks ? { privateMediaLinks } : {}),
+    ...(interactiveBlocks.length > 0 ? { interactiveBlocks } : {}),
     visibility: document.visibility,
     createdAt: document.createdAt,
     updatedAt: document.updatedAt,

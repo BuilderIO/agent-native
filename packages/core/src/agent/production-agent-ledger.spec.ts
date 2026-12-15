@@ -78,7 +78,11 @@ vi.mock("./run-store.js", () => ({
   getCurrentTurnEventsForThread: currentTurnEventsMock,
   insertRun: vi.fn(),
   updateRunHeartbeat: vi.fn(),
-  getRunAbortState: vi.fn(async () => ({ aborted: false, reason: null })),
+  getRunAbortState: vi.fn(async () => ({
+    aborted: false,
+    status: "running",
+    reason: null,
+  })),
   insertRunEvent: vi.fn(),
   updateRunStatusIfRunning: vi.fn(),
   markRunAborted: vi.fn(),
@@ -399,7 +403,9 @@ describe("tool-call result ledger", () => {
     expect(toolDone).toMatchObject({
       type: "tool_done",
       tool: "manage-draft",
-      result: JSON.stringify({ message: "Deleted draft draft-1" }, null, 2),
+    });
+    expect(JSON.parse(toolDone.result)).toEqual({
+      message: "Deleted draft draft-1",
     });
     expect(toolDone.chatUI).toBeUndefined();
     expect(events.some((event) => event.type === "widget.created")).toBe(false);
@@ -434,8 +440,9 @@ describe("tool-call result ledger", () => {
       threadId: "thread-standard-change-widget",
     });
 
-    expect(events.find((event) => event.type === "tool_done")).toMatchObject({
-      result: JSON.stringify(result, null, 2),
+    const toolDone = events.find((event) => event.type === "tool_done");
+    expect(JSON.parse(toolDone.result)).toEqual(result);
+    expect(toolDone).toMatchObject({
       chatUI: { renderer: "core.record-change" },
       chatUIResult: { change: result.change },
     });
@@ -480,8 +487,9 @@ describe("tool-call result ledger", () => {
       threadId: "thread-structured-widget",
     });
 
-    expect(events.find((event) => event.type === "tool_done")).toMatchObject({
-      result: JSON.stringify(result, null, 2),
+    const toolDone = events.find((event) => event.type === "tool_done");
+    expect(JSON.parse(toolDone.result)).toEqual(result);
+    expect(toolDone).toMatchObject({
       chatUI: { renderer: "mail.draft-created" },
       chatUIResult: widgetResult,
     });

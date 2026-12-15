@@ -13,6 +13,7 @@ const DEFAULT_COPY: Partial<Record<string, string>> = {
   scheduled: "Scheduled",
   createWorkspaceApp: "Create app",
   openApp: "Open {name}",
+  openInNewTab: "Open in new tab",
   appLabel: "{name} app",
   appsLoadError: "Apps could not be loaded",
   noWorkspaceApps: "No apps yet",

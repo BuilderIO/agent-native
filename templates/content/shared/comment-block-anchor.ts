@@ -1,14 +1,19 @@
+import { BLOCK_IDENTITY_ATTR } from "./block-identity-ids";
 import { docToNfm, nfmToDoc, type PMNode } from "./nfm";
 
 /**
- * Blocks a comment can point at as a whole, rather than at text in them.
- * Every reader treats these as videos (derived ids, Notion matching, the
- * one-video rule for older threads), so a new type needs its own rules there,
- * not only a place in this list.
+ * Blocks a comment can point at as a whole, rather than at text in them. A
+ * video saves its id in the page; an image or audio clip goes by an id derived
+ * from its file, which nothing writes down. The readers that keep or match
+ * saved ids (Notion matching, the one-video rule for older threads) read only
+ * videos, so a new type needs its own rules there, not only a place here.
  */
-export const COMMENT_ANCHOR_BLOCK_TYPES = ["video"] as const;
+export const COMMENT_ANCHOR_BLOCK_TYPES = ["video", "image", "audio"] as const;
 export type CommentAnchorBlockType =
   (typeof COMMENT_ANCHOR_BLOCK_TYPES)[number];
+
+export const COMMENT_TABLE_ID_BLOCK_TYPES: ReadonlySet<string> =
+  new Set<CommentAnchorBlockType>(["image", "audio"]);
 
 export function isCommentAnchorBlockType(
   type: string,
@@ -40,17 +45,32 @@ function hash53(text: string) {
  * tab writes the id down.
  */
 export function derivedVideoBlockId(src: string, occurrence: number) {
-  const hash = hash53(`${occurrence}:${src}`).toString(36);
-  return `video-${hash.padStart(8, "0").slice(-8)}`;
+  return derivedCommentAnchorBlockId("video", src, occurrence);
 }
 
 /**
- * The id each anchorable block goes by, in document order: its saved id, or
- * for a video saved without one, its derived id. A saved id always wins: a
- * video goes by none rather than derive an id another video saved, as one
- * added above a video that got its derived id written down would. `holders`
- * counts the blocks that go by an id. An id more than one block goes by names
- * none of them, since nothing says which one a thread on it meant.
+ * The id a block saved without one goes by: its type, its source and how many
+ * blocks of that type with that source come before it. Images and audio always
+ * go by it, so replacing the file, or adding or removing a copy of it above,
+ * moves the id, and a thread follows the id, not the block.
+ */
+export function derivedCommentAnchorBlockId(
+  type: CommentAnchorBlockType,
+  src: string,
+  occurrence: number,
+) {
+  const hash = hash53(`${occurrence}:${src}`).toString(36);
+  return `${type}-${hash.padStart(8, "0").slice(-8)}`;
+}
+
+/**
+ * The id each anchorable block goes by, in document order: a video's saved
+ * id, or for a video saved without one and for every image and audio clip,
+ * its derived id. A saved id always wins: a video goes by none rather than
+ * derive an id another video saved, as one added above a video that got its
+ * derived id written down would. `holders` counts the blocks that go by an
+ * id. An id more than one block goes by names none of them, since nothing says
+ * which one a thread on it meant.
  */
 export function commentAnchorBlockNames<
   Block extends {
@@ -58,18 +78,28 @@ export function commentAnchorBlockNames<
     attrs?: Record<string, unknown> | null | undefined;
   },
 >(blocks: readonly Block[]) {
-  const savedId = ({ attrs }: Block) =>
-    typeof attrs?.blockId === "string" ? attrs.blockId : "";
+  const savedId = ({ type, attrs }: Block) =>
+    type === "video" && typeof attrs?.blockId === "string" ? attrs.blockId : "";
+  const tableIdOf = ({ type, attrs }: Block) => {
+    const id = type === "video" ? null : attrs?.[BLOCK_IDENTITY_ATTR];
+    return typeof id === "string" && id ? id : null;
+  };
   const savedIds = new Set(blocks.map(savedId));
   const sources = new Map<string, number>();
   const names = blocks.map((block) => {
     const src = typeof block.attrs?.src === "string" ? block.attrs.src : "";
-    const occurrence = sources.get(src) ?? 0;
-    sources.set(src, occurrence + 1);
+    const source = `${block.type}:${src}`;
+    const occurrence = sources.get(source) ?? 0;
+    sources.set(source, occurrence + 1);
     const saved = savedId(block);
-    if (saved) return { block, id: saved, saved: true };
-    const derived = derivedVideoBlockId(src, occurrence);
-    return { block, id: savedIds.has(derived) ? "" : derived, saved: false };
+    if (saved) return { block, id: saved, saved: true, tableId: null };
+    const derived = derivedCommentAnchorBlockId(block.type, src, occurrence);
+    return {
+      block,
+      id: savedIds.has(derived) ? "" : derived,
+      saved: false,
+      tableId: tableIdOf(block),
+    };
   });
   const holders = new Map<string, number>();
   for (const { id } of names) holders.set(id, (holders.get(id) ?? 0) + 1);
@@ -102,7 +132,7 @@ const textOf = (node: PMNode | undefined): string =>
 
 function videosIn(root: PMNode) {
   const blocks: {
-    type: CommentAnchorBlockType;
+    type: "video";
     attrs: PMNode["attrs"];
     node: PMNode;
     before: string;
@@ -111,6 +141,7 @@ function videosIn(root: PMNode) {
   const walk = (node: PMNode) =>
     node.content?.forEach((child, index, siblings) => {
       if (!isCommentAnchorBlockType(child.type)) return walk(child);
+      if (child.type !== "video") return;
       blocks.push({
         type: child.type,
         attrs: child.attrs,
@@ -211,15 +242,57 @@ export function nfmCommentAnchorBlocks(root: PMNode) {
     { blockType: CommentAnchorBlockType; saved: boolean; shared: boolean }
   >();
   const found = anchorBlocksIn(root);
-  commentAnchorBlockNames(found).forEach(({ block, id, saved, holders }) => {
-    if (id && !blocks.has(id))
-      blocks.set(id, {
-        blockType: block.type,
-        saved,
-        shared: holders > 1,
-      });
-  });
+  const claimedBy = new Map<string, unknown>();
+  const claim = (
+    key: string,
+    block: unknown,
+    entry: {
+      blockType: CommentAnchorBlockType;
+      saved: boolean;
+      shared: boolean;
+    },
+  ) => {
+    const held = blocks.get(key);
+    if (!held) {
+      blocks.set(key, entry);
+      claimedBy.set(key, block);
+    } else if (claimedBy.get(key) !== block) held.shared = true;
+  };
+  commentAnchorBlockNames(found).forEach(
+    ({ block, id, saved, holders, tableId }) => {
+      if (tableId)
+        claim(tableId, block, {
+          blockType: block.type,
+          saved: true,
+          shared: false,
+        });
+      if (id)
+        claim(id, block, {
+          blockType: block.type,
+          saved,
+          shared: holders > 1,
+        });
+    },
+  );
   return blocks;
+}
+
+export function derivedToTableCommentAnchorIds(root: PMNode) {
+  const moves = new Map<string, string>();
+  commentAnchorBlockNames(anchorBlocksIn(root)).forEach(
+    ({ id, saved, holders, tableId }) => {
+      if (id && tableId && !saved && holders === 1) moves.set(id, tableId);
+    },
+  );
+  return moves;
+}
+
+export function tableToDerivedCommentAnchorIds(root: PMNode) {
+  const moves = new Map<string, string>();
+  derivedToTableCommentAnchorIds(root).forEach((tableId, derived) =>
+    moves.set(tableId, derived),
+  );
+  return moves;
 }
 
 /**

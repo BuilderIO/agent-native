@@ -108,11 +108,32 @@ const STORAGE_SECRET_KEYS = [
  * send the deployment's keys to an endpoint a workspace saved, so a gap, or a
  * setting saved anywhere else, leaves no saved config.
  */
-async function readSavedConfig(): Promise<S3Config | null> {
+function awaitWithSignal<T>(
+  promise: Promise<T>,
+  signal?: AbortSignal,
+): Promise<T> {
+  if (!signal) return promise;
+  if (signal.aborted) {
+    void promise.catch(() => {});
+    signal.throwIfAborted();
+  }
+  let onAbort: (() => void) | undefined;
+  const aborted = new Promise<never>((_resolve, reject) => {
+    onAbort = () => reject(signal.reason);
+    signal.addEventListener("abort", onAbort, { once: true });
+  });
+  return Promise.race([promise, aborted]).finally(() => {
+    if (onAbort) signal.removeEventListener("abort", onAbort);
+  });
+}
+
+async function readSavedConfig(signal?: AbortSignal): Promise<S3Config | null> {
+  signal?.throwIfAborted();
   const found = new Map<string, ResolvedSecretDetail>();
   await Promise.all(
     STORAGE_SECRET_KEYS.map(async (key) => {
-      const detail = await resolveSecretDetailed(key);
+      const detail = await awaitWithSignal(resolveSecretDetailed(key), signal);
+      signal?.throwIfAborted();
       // A self-hosted runtime answers a failed lookup with the env value,
       // which could stand in for a bucket the workspace saved.
       assertCredentialStoreReadable(detail);
@@ -148,9 +169,27 @@ async function readSavedConfig(): Promise<S3Config | null> {
 }
 
 /** Saved storage when complete, else the deployment's, never a mix. */
-async function readRequestConfig(): Promise<S3Config | null> {
-  await prefetchSecrets(STORAGE_SECRET_KEYS);
-  return (await readSavedConfig()) ?? readEnvConfig();
+async function readRequestConfig(
+  signal?: AbortSignal,
+): Promise<S3Config | null> {
+  await awaitWithSignal(prefetchSecrets(STORAGE_SECRET_KEYS), signal);
+  signal?.throwIfAborted();
+  return (await readSavedConfig(signal)) ?? readEnvConfig();
+}
+
+/**
+ * A request the bucket answered with an error. `status` lets callers tell a
+ * refused bucket (401, 403, or 404 for a missing bucket) from an outage.
+ */
+export class S3RequestError extends Error {
+  readonly provider = "s3";
+  readonly status: number;
+
+  constructor(message: string, status: number) {
+    super(message);
+    this.name = "S3RequestError";
+    this.status = status;
+  }
 }
 
 const PUT_TIMEOUT_MS = 120_000;
@@ -174,8 +213,9 @@ async function putObject(
   });
   if (!response.ok) {
     const detail = await readS3ErrorText(response);
-    throw new Error(
+    throw new S3RequestError(
       `S3 PutObject failed (${response.status}): ${detail || response.statusText}`,
+      response.status,
     );
   }
   await cancelS3ResponseBody(response);
@@ -209,9 +249,9 @@ export const s3FileUploadProvider: FileUploadProvider = {
   name: "S3-compatible object storage",
   isConfigured: () => readEnvConfig() !== null,
   isConfiguredForRequest: async () => (await readRequestConfig()) !== null,
-  isOwnedUrl: async (value) => {
-    const config = await readRequestConfig();
-    if (!config) return false;
+  isOwnedUrl: async (value, signal) => {
+    const config = await readRequestConfig(signal);
+    if (!config || signal?.aborted) return false;
     try {
       const url = new URL(value);
       const publicUrl = new URL(config.publicBaseUrl);

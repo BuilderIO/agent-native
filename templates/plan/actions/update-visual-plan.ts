@@ -1,5 +1,7 @@
 import { defineAction, embedApp, fail } from "@agent-native/core";
 import { agentTouchDocument } from "@agent-native/core/collab";
+import { ensureReviewTables } from "@agent-native/core/review";
+import { countSaveOutcome } from "@agent-native/core/save-conflict/server";
 import {
   getRequestUserEmail,
   getRequestUserName,
@@ -11,7 +13,7 @@ import {
   roleSatisfies,
 } from "@agent-native/core/sharing";
 import { track } from "@agent-native/core/tracking";
-import { and, eq, inArray, isNull } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
@@ -24,6 +26,13 @@ import {
   resolvePlanOwnerEmailForWrite,
 } from "../server/lib/local-identity.js";
 import { writePlanLocalFiles } from "../server/lib/local-plan-files.js";
+import {
+  completePlanCommentRow,
+  listPlanCommentRows,
+  type PlanCommentPatch,
+  type PlanCommentRow,
+  writePlanCommentRows,
+} from "../server/lib/plan-comments.js";
 import { createPlanVersionSnapshot } from "../server/lib/plan-versions.js";
 import {
   normalizePlanContent,
@@ -34,6 +43,7 @@ import {
   exportPlanContentToMdxFolder,
   referencedBlockIdsForPlanComments,
 } from "../server/plan-mdx.js";
+import { planSaveConflict } from "../server/plan-save-conflict.js";
 import {
   assertPlanEditor,
   buildPlanHtml,
@@ -49,6 +59,7 @@ import {
   planPath,
   planStatusSchema,
   sectionInputSchema,
+  withFreshIdsForKitHeldComments,
 } from "../server/plans.js";
 import {
   agentPlanIncrementalContentPatchesSchema,
@@ -539,6 +550,12 @@ const updateVisualPlanSchema = z.object({
     .describe(
       "Required optimistic-concurrency base revision for full content replacement and replace-blocks. Read the latest plan, copy plan.updatedAt exactly, and do not reuse a revision after another write succeeds. Granular patches do not require it.",
     ),
+  expectedRevision: z
+    .string()
+    .optional()
+    .describe(
+      "The same as expectedUpdatedAt, for sending back a save_conflict's details.currentRevision.",
+    ),
   allowDestructive: z
     .boolean()
     .optional()
@@ -741,20 +758,22 @@ export default defineAction({
       );
     }
 
-    if (isDestructiveStructuredWrite) {
-      if (!args.expectedUpdatedAt) {
-        fail(
-          "expectedUpdatedAt is required for full content replacement and replace-blocks. Read the latest plan, pass its plan.updatedAt, and retry.",
-          { errorCode: "expected_updated_at_required", statusCode: 422 },
-        );
+    const expectedRevision = args.expectedRevision ?? args.expectedUpdatedAt;
+    if (isDestructiveStructuredWrite && !expectedRevision) {
+      fail(
+        "expectedUpdatedAt is required for full content replacement and replace-blocks. Read the latest plan, pass its plan.updatedAt, and retry.",
+        { errorCode: "expected_updated_at_required", statusCode: 422 },
+      );
+    }
+    // A targeted patch needs no revision, but one that was sent is checked.
+    if (
+      expectedRevision &&
+      (isDestructiveStructuredWrite || args.contentPatches.length > 0)
+    ) {
+      if (bundleAtLoad?.plan.updatedAt !== expectedRevision) {
+        throw await planSaveConflict(args.planId);
       }
-      if (bundleAtLoad?.plan.updatedAt !== args.expectedUpdatedAt) {
-        fail(
-          "This destructive update was prepared from an outdated plan revision. Reload the plan and retry with the latest expectedUpdatedAt.",
-          { errorCode: "plan_revision_conflict", statusCode: 409 },
-        );
-      }
-      versionAtLoad = args.expectedUpdatedAt;
+      versionAtLoad = expectedRevision;
     }
 
     if (args.content !== undefined) {
@@ -884,44 +903,23 @@ export default defineAction({
     };
 
     type CommentInput = (typeof args.comments)[number];
-    type ExistingCommentSnapshot = Pick<
-      typeof schema.planComments.$inferSelect,
-      | "id"
-      | "sectionId"
-      | "kind"
-      | "anchor"
-      | "message"
-      | "createdBy"
-      | "authorEmail"
-      | "resolutionTarget"
-      | "mentionsJson"
-    >;
     const existingCommentUpdates: Array<
-      CommentInput & { id: string; existing: ExistingCommentSnapshot }
+      CommentInput & { id: string; existing: PlanCommentRow }
     > = [];
     const pendingCommentInserts: typeof args.comments = [];
+    const liveCommentsById = new Map<string, PlanCommentRow>();
+    if (
+      args.consumedCommentIds.length > 0 ||
+      args.comments.some((comment) => comment.id)
+    ) {
+      await ensureReviewTables();
+      for (const row of await listPlanCommentRows(args.planId)) {
+        liveCommentsById.set(row.id, row);
+      }
+    }
     for (const comment of args.comments) {
       if (comment.id) {
-        const [existing] = await db
-          .select({
-            id: schema.planComments.id,
-            sectionId: schema.planComments.sectionId,
-            kind: schema.planComments.kind,
-            anchor: schema.planComments.anchor,
-            message: schema.planComments.message,
-            createdBy: schema.planComments.createdBy,
-            authorEmail: schema.planComments.authorEmail,
-            resolutionTarget: schema.planComments.resolutionTarget,
-            mentionsJson: schema.planComments.mentionsJson,
-          })
-          .from(schema.planComments)
-          .where(
-            and(
-              eq(schema.planComments.id, comment.id),
-              eq(schema.planComments.planId, args.planId),
-              isNull(schema.planComments.deletedAt),
-            ),
-          );
+        const existing = liveCommentsById.get(comment.id);
         if (existing) {
           existingCommentUpdates.push({
             ...comment,
@@ -955,6 +953,44 @@ export default defineAction({
       }
     }
 
+    const requestSectionIds = new Set(
+      args.sections.flatMap((section) => (section.id ? [section.id] : [])),
+    );
+    const movedToSectionIds = onlyUpdatesCommentStatuses
+      ? []
+      : [
+          ...new Set(
+            existingCommentUpdates.flatMap((comment) =>
+              comment.sectionId &&
+              comment.sectionId !== comment.existing.sectionId &&
+              !requestSectionIds.has(comment.sectionId)
+                ? [comment.sectionId]
+                : [],
+            ),
+          ),
+        ];
+    if (movedToSectionIds.length > 0) {
+      const foundSections = await db
+        .select({ id: schema.planSections.id })
+        .from(schema.planSections)
+        .where(
+          and(
+            eq(schema.planSections.planId, args.planId),
+            inArray(schema.planSections.id, movedToSectionIds),
+          ),
+        );
+      const foundSectionIds = new Set(foundSections.map((s) => s.id));
+      const missingSectionId = movedToSectionIds.find(
+        (id) => !foundSectionIds.has(id),
+      );
+      if (missingSectionId) {
+        fail(
+          `Section ${missingSectionId} was not found on plan ${args.planId}.`,
+          { errorCode: "plan_section_not_found", statusCode: 422 },
+        );
+      }
+    }
+
     const bundleForCommentInserts =
       pendingCommentInserts.length > 0
         ? await loadPlanBundle(args.planId)
@@ -966,7 +1002,11 @@ export default defineAction({
         (bundleForCommentInserts.sections ?? []).map((s) => s.id),
       );
       for (const comment of pendingCommentInserts) {
-        if (comment.sectionId && !validSectionIds.has(comment.sectionId)) {
+        if (
+          comment.sectionId &&
+          !validSectionIds.has(comment.sectionId) &&
+          !requestSectionIds.has(comment.sectionId)
+        ) {
           fail(
             `Section ${comment.sectionId} was not found on plan ${args.planId}.`,
             { errorCode: "plan_section_not_found", statusCode: 422 },
@@ -975,7 +1015,7 @@ export default defineAction({
       }
     }
 
-    const commentRows = buildUpdatedPlanCommentRows({
+    const builtCommentRows = buildUpdatedPlanCommentRows({
       planId: args.planId,
       comments: pendingCommentInserts,
       existingComments: commentsBeforeInserts,
@@ -983,6 +1023,10 @@ export default defineAction({
       requestName: requesterName,
       now,
     });
+    const commentRows = await withFreshIdsForKitHeldComments(
+      args.planId,
+      builtCommentRows,
+    );
     const reviewEventPayload = {
       titleChanged: args.title !== undefined,
       briefChanged: args.brief !== undefined,
@@ -1041,7 +1085,14 @@ export default defineAction({
       });
     }
 
-    await db.transaction(async (tx) => {
+    let lostSaveRace = false;
+    const changedCommentIds = [
+      ...existingCommentUpdates.map((comment) => comment.id),
+      ...commentRows.map((row) => row.id),
+      ...args.consumedCommentIds,
+    ];
+    if (changedCommentIds.length > 0) await ensureReviewTables();
+    const planWrite = db.transaction(async (tx) => {
       // guard:allow-unscoped -- gated above by editor access, or by public
       // viewer access plus new-open-human-comment / canvas-review-markup validation.
       //
@@ -1071,9 +1122,10 @@ export default defineAction({
           .returning({ id: schema.plans.id });
 
         if (updatedRows.length === 0) {
-          fail(
-            "This plan was updated by someone else while your change was being saved. Reload the plan and retry.",
-            { errorCode: "plan_revision_conflict", statusCode: 409 },
+          lostSaveRace = true;
+          // guard:allow-bare-error — invariant: only rolls back the transaction; replaced by the typed conflict once it ends
+          throw new Error(
+            "The plan changed while this save was being written.",
           );
         }
       }
@@ -1081,15 +1133,18 @@ export default defineAction({
       for (const [index, section] of args.sections.entries()) {
         const id = section.id ?? newId("sec");
         if (section.id) {
+          // Section ids are unique across plans, so another plan's id would
+          // fail the INSERT below as a bare 500.
           const [existing] = await tx
-            .select({ id: schema.planSections.id })
+            .select({ planId: schema.planSections.planId })
             .from(schema.planSections)
-            .where(
-              and(
-                eq(schema.planSections.id, section.id),
-                eq(schema.planSections.planId, args.planId),
-              ),
+            .where(eq(schema.planSections.id, section.id));
+          if (existing && existing.planId !== args.planId) {
+            fail(
+              `Section ${section.id} was not found on plan ${args.planId}.`,
+              { errorCode: "plan_section_not_found", statusCode: 422 },
             );
+          }
           if (existing) {
             await tx
               .update(schema.planSections)
@@ -1124,6 +1179,7 @@ export default defineAction({
         });
       }
 
+      const commentPatches = new Map<string, PlanCommentPatch>();
       for (const comment of existingCommentUpdates) {
         const metadata = onlyUpdatesCommentStatuses
           ? null
@@ -1139,71 +1195,55 @@ export default defineAction({
           requestEmail: commentRequestEmail,
           now,
         });
-        await tx
-          .update(schema.planComments)
-          .set(
-            onlyUpdatesCommentStatuses
-              ? {
-                  sectionId: comment.existing.sectionId,
-                  kind: comment.existing.kind,
-                  status: comment.status,
-                  anchor: comment.existing.anchor,
-                  message: comment.existing.message,
-                  resolutionTarget: comment.existing.resolutionTarget,
-                  mentionsJson: comment.existing.mentionsJson,
-                  resolvedBy: resolution.resolvedBy,
-                  resolvedAt: resolution.resolvedAt,
-                  updatedAt: now,
-                }
-              : {
-                  sectionId: comment.sectionId ?? null,
-                  kind: comment.kind,
-                  status: comment.status,
-                  anchor:
-                    comment.anchor !== undefined
-                      ? (metadata?.anchor ?? null)
-                      : comment.existing.anchor,
-                  message: comment.message,
-                  resolutionTarget:
-                    comment.resolutionTarget !== undefined
-                      ? (metadata?.resolutionTarget ?? null)
-                      : comment.existing.resolutionTarget,
-                  mentionsJson:
-                    comment.mentions !== undefined ||
-                    comment.anchor !== undefined
-                      ? (metadata?.mentionsJson ?? null)
-                      : comment.existing.mentionsJson,
-                  resolvedBy: comment.resolvedBy ?? resolution.resolvedBy,
-                  resolvedAt: comment.resolvedAt ?? resolution.resolvedAt,
-                  updatedAt: now,
-                },
-          )
-          .where(
-            and(
-              eq(schema.planComments.id, comment.id),
-              eq(schema.planComments.planId, args.planId),
-              isNull(schema.planComments.deletedAt),
-            ),
-          );
+        commentPatches.set(comment.id, {
+          id: comment.id,
+          ...(onlyUpdatesCommentStatuses
+            ? {
+                status: comment.status,
+                resolvedBy: resolution.resolvedBy,
+                resolvedAt: resolution.resolvedAt,
+              }
+            : {
+                sectionId: comment.sectionId ?? null,
+                kind: comment.kind,
+                status: comment.status,
+                ...(comment.anchor !== undefined
+                  ? { anchor: metadata?.anchor ?? null }
+                  : {}),
+                message: comment.message,
+                ...(comment.resolutionTarget !== undefined
+                  ? { resolutionTarget: metadata?.resolutionTarget ?? null }
+                  : {}),
+                ...(comment.mentions !== undefined ||
+                comment.anchor !== undefined
+                  ? { mentionsJson: metadata?.mentionsJson ?? null }
+                  : {}),
+                resolvedBy: comment.resolvedBy ?? resolution.resolvedBy,
+                resolvedAt: comment.resolvedAt ?? resolution.resolvedAt,
+              }),
+          updatedAt: now,
+        });
       }
 
-      for (const row of commentRows) {
-        await tx.insert(schema.planComments).values(row);
-        insertedCommentIds.push(row.id);
+      const consumedIds = new Set(args.consumedCommentIds);
+      const insertedRows = commentRows.map((row) => ({
+        ...completePlanCommentRow(row),
+        ...(consumedIds.has(row.id) ? { consumedAt: now } : {}),
+      }));
+      insertedCommentIds.push(...commentRows.map((row) => row.id));
+      for (const id of consumedIds) {
+        if (!liveCommentsById.has(id)) continue;
+        commentPatches.set(id, {
+          ...commentPatches.get(id),
+          id,
+          consumedAt: now,
+          updatedAt: now,
+        });
       }
 
-      if (args.consumedCommentIds.length > 0) {
-        await tx
-          .update(schema.planComments)
-          .set({ consumedAt: now, updatedAt: now })
-          .where(
-            and(
-              eq(schema.planComments.planId, args.planId),
-              inArray(schema.planComments.id, args.consumedCommentIds),
-              isNull(schema.planComments.deletedAt),
-            ),
-          );
-      }
+      await writePlanCommentRows(tx, args.planId, insertedRows, [
+        ...commentPatches.values(),
+      ]);
 
       if (hasPersistedPlanChanges) {
         await tx.insert(schema.planEvents).values({
@@ -1220,6 +1260,10 @@ export default defineAction({
         });
       }
     });
+    await planWrite.catch(async (error) => {
+      throw lostSaveRace ? await planSaveConflict(args.planId) : error;
+    });
+    if (hasPlanAuthoringChanges) countSaveOutcome("plan_content", "written");
 
     if (isAgentCaller && hasPlanAuthoringChanges) {
       try {

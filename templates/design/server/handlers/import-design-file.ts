@@ -23,7 +23,12 @@ import {
   type H3Event,
 } from "h3";
 
-import { MAX_FIG_FILE_BYTES } from "../lib/fig-file-limits.js";
+import { MAX_FIG_FILE_BYTES } from "../../shared/fig-file-limits.js";
+import {
+  claimFigUpload,
+  finishFigUpload,
+  getFigUploadResult,
+} from "../lib/fig-upload-results.js";
 import {
   normalizeImportedHtmlDocument,
   saveImportedDesignFiles,
@@ -156,6 +161,29 @@ async function importFigBuffer({
   };
 }
 
+async function importFigUpload(
+  input: Parameters<typeof importFigBuffer>[0],
+  uploadId?: string,
+) {
+  if (!uploadId) return importFigBuffer(input);
+  const key = {
+    designId: input.designId,
+    ownerEmail: input.ownerEmail,
+    uploadId,
+  };
+  const claimExpiresAt = await claimFigUpload(key);
+  if (!claimExpiresAt) {
+    const completed = await getFigUploadResult(key);
+    if (completed) return completed;
+    throw new Error(
+      "This upload has already started. Its result is not yet confirmed.",
+    );
+  }
+  const result = await importFigBuffer(input);
+  await finishFigUpload(key, claimExpiresAt, result);
+  return result;
+}
+
 const sessionKey = (uploadId: string) =>
   `${FIG_UPLOAD_SESSION_PREFIX}${uploadId}`;
 
@@ -223,6 +251,14 @@ async function handleFigUploadChunk(
   }
 
   let session = await readFigUploadSession(uploadId);
+  if (session && session.ownerEmail !== ownerEmail) {
+    setResponseStatus(event, 403);
+    return { error: "This upload belongs to a different account." };
+  }
+  if (session && session.designId !== queryText(query, "designId")) {
+    setResponseStatus(event, 403);
+    return { error: "This upload belongs to a different design." };
+  }
   if (session && Date.parse(session.expiresAt) <= Date.now()) {
     await discardFigUploadSession(uploadId, session);
     session = null;
@@ -253,13 +289,17 @@ async function handleFigUploadChunk(
     };
   }
 
+  if (!session && isFinal) {
+    const result = await getFigUploadResult({
+      designId: queryText(query, "designId"),
+      ownerEmail,
+      uploadId,
+    });
+    if (result) return result;
+  }
   if (!session) {
     setResponseStatus(event, 404);
     return { error: "Upload session not found or expired. Start over." };
-  }
-  if (session.ownerEmail !== ownerEmail) {
-    setResponseStatus(event, 403);
-    return { error: "This upload belongs to a different account." };
   }
 
   const raw = await readRawBody(event, false);
@@ -336,13 +376,16 @@ async function handleFigUploadChunk(
     if (data.byteLength !== session.declaredSize) {
       throw new Error("Reassembled upload size does not match declaredSize");
     }
-    const result = await importFigBuffer({
-      data,
-      designId: session.designId,
-      hydrateFileIdsRaw: session.hydrateFileIds || undefined,
-      originalName: session.filename,
-      ownerEmail,
-    });
+    const result = await importFigUpload(
+      {
+        data,
+        designId: session.designId,
+        hydrateFileIdsRaw: session.hydrateFileIds || undefined,
+        originalName: session.filename,
+        ownerEmail,
+      },
+      uploadId,
+    );
     await discardFigUploadSession(uploadId, session);
     return result;
   } catch (error) {
@@ -450,13 +493,21 @@ export const importDesignFile = defineEventHandler(async (event) => {
               `.fig upload exceeded the single-request limit. Retry the import so it uploads in chunks.`,
             );
           }
-          return importFigBuffer({
-            data,
-            designId,
-            hydrateFileIdsRaw: fieldText(parts, "hydrateFileIds"),
-            originalName,
-            ownerEmail,
-          });
+          const uploadId = fieldText(parts, "uploadId");
+          if (uploadId && !/^[A-Za-z0-9_-]{8,64}$/.test(uploadId)) {
+            setResponseStatus(event, 400);
+            return { error: "Invalid uploadId" };
+          }
+          return await importFigUpload(
+            {
+              data,
+              designId,
+              hydrateFileIdsRaw: fieldText(parts, "hydrateFileIds"),
+              originalName,
+              ownerEmail,
+            },
+            uploadId,
+          );
         }
 
         throw new Error("Unsupported file type. Upload .html, .htm, or .fig.");

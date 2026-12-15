@@ -2,6 +2,7 @@
 
 import { useActionMutation } from "@agent-native/core/client/hooks";
 import type { ContentNavigationContext, Document } from "@shared/api";
+import { localSourceDirectoryId } from "@shared/local-source-directory";
 import {
   QueryClient,
   QueryClientProvider,
@@ -18,12 +19,16 @@ vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
 }));
 
 import { useDeleteComment } from "./use-comments";
-import { useContentActionMutation } from "./use-content-action-mutation";
+import {
+  invalidateContentQueries,
+  useContentActionMutation,
+} from "./use-content-action-mutation";
 import {
   useDuplicateDatabaseItem,
   useRemoveDatabaseItems,
+  useUpdateDatabaseItem,
 } from "./use-content-database";
-import { useRestoreTrashItem } from "./use-content-trash";
+import { useRestoreTrashPage } from "./use-content-trash";
 import {
   removeCreatedDocumentNavigation,
   seedCreatedDocumentNavigation,
@@ -99,6 +104,7 @@ const keys = {
   trashedDatabases: ["action", "list-trashed-content-databases", {}],
   trash: ["action", "list-content-trash", {}],
   search: ["action", "search-documents", { query: "page" }],
+  titles: ["action", "list-document-titles", {}],
 } satisfies Record<string, QueryKey>;
 
 type ReadName = keyof typeof keys;
@@ -186,6 +192,24 @@ async function refetched() {
     .filter(([, queryFn]) => queryFn.mock.calls.length > 0)
     .map(([name]) => name)
     .sort();
+}
+
+function mountFolderReads(folderReads: Array<[string, QueryKey, unknown]>) {
+  const fetched: string[] = [];
+  for (const [name, key, data] of folderReads) {
+    queryClient.setQueryData(key, data);
+    const observer = new QueryObserver(queryClient, {
+      queryKey: key,
+      queryFn: async () => {
+        fetched.push(name);
+        return data;
+      },
+      staleTime: Infinity,
+      retry: false,
+    });
+    unsubscribes.push(observer.subscribe(() => {}));
+  }
+  return fetched;
 }
 
 async function renderHook<T>(hook: () => T) {
@@ -287,6 +311,32 @@ describe("useContentActionMutation", () => {
     expect(await refetched()).toEqual(["comments"]);
     expect(order).toEqual(["onSuccess", "refetch"]);
   });
+
+  it("reads again when a refresh lands during a read's first load, rather than keeping that load's answer", async () => {
+    const key: QueryKey = ["action", "query-content-database-items", {}];
+    let answerFirstLoad!: (value: string) => void;
+    const queryFn = vi
+      .fn<() => Promise<string>>()
+      .mockImplementationOnce(
+        () => new Promise((resolve) => (answerFirstLoad = resolve)),
+      )
+      .mockResolvedValue("after the write");
+    const observer = new QueryObserver(queryClient, {
+      queryKey: key,
+      queryFn,
+      retry: false,
+    });
+    unsubscribes.push(observer.subscribe(() => {}));
+    await vi.waitFor(() => expect(queryFn).toHaveBeenCalledTimes(1));
+
+    invalidateContentQueries(queryClient, [key]);
+    answerFirstLoad("before the write");
+
+    await vi.waitFor(() =>
+      expect(queryClient.getQueryData(key)).toBe("after the write"),
+    );
+    expect(queryFn).toHaveBeenCalledTimes(2);
+  });
 });
 
 describe("sidebar writes refresh only the affected branch", () => {
@@ -309,6 +359,7 @@ describe("sidebar writes refresh only the affected branch", () => {
       "search",
       "sectionChildren",
       "sectionChildrenPage2",
+      "titles",
       "trackerTable",
     ]);
     expect(queryClient.getQueryData<any>(keys.recent).entries[0].title).toBe(
@@ -316,7 +367,182 @@ describe("sidebar writes refresh only the affected branch", () => {
     );
   });
 
-  it("create refreshes the parent's children, the parent's row, and the new page's path", async () => {
+  it("rename of a linked folder's file refreshes every folder above it, up to the top level", async () => {
+    const a = localSourceDirectoryId({ rootPath: "vault", path: "a" });
+    const ab = localSourceDirectoryId({ rootPath: "vault", path: "a/b" });
+    const folderReads: Array<[string, QueryKey, unknown]> = [
+      ["top", navigation(FILES, null), branch(a, "other")],
+      ["a", navigation(FILES, a), branch(ab)],
+      ["ab", navigation(FILES, ab), branch("only")],
+      ["other", navigation(FILES, "other"), branch("other-child")],
+    ];
+    const fetched: string[] = [];
+    for (const [name, key, data] of folderReads) {
+      queryClient.setQueryData(key, data);
+      const observer = new QueryObserver(queryClient, {
+        queryKey: key,
+        queryFn: async () => {
+          fetched.push(name);
+          return data;
+        },
+        staleTime: Infinity,
+        retry: false,
+      });
+      unsubscribes.push(observer.subscribe(() => {}));
+    }
+    actionResponses["update-document"] = {
+      id: "only",
+      title: "Renamed",
+      updatedAt: "2026-09-27T00:00:00.000Z",
+      softDeletedDatabaseIds: [],
+    };
+    const update = await renderHook(() => useUpdateDocument());
+
+    await act(() =>
+      update.current.mutateAsync({ id: "only", title: "Renamed" }),
+    );
+    await refetched();
+
+    expect(fetched.sort()).toEqual(["a", "ab", "top"]);
+  });
+
+  it("rename of a linked folder's file known only from its path refreshes its folder and every folder above it", async () => {
+    const a = localSourceDirectoryId({ rootPath: "vault", path: "a" });
+    const ab = localSourceDirectoryId({ rootPath: "vault", path: "a/b" });
+    const folderReads: Array<[string, QueryKey, unknown]> = [
+      ["top", navigation(FILES, null), branch(a, "other")],
+      ["a", navigation(FILES, a), branch(ab)],
+      ["ab", navigation(FILES, ab), branch("loaded")],
+      ["other", navigation(FILES, "other"), branch("other-child")],
+    ];
+    const fetched: string[] = [];
+    for (const [name, key, data] of folderReads) {
+      queryClient.setQueryData(key, data);
+      const observer = new QueryObserver(queryClient, {
+        queryKey: key,
+        queryFn: async () => {
+          fetched.push(name);
+          return data;
+        },
+        staleTime: Infinity,
+        retry: false,
+      });
+      unsubscribes.push(observer.subscribe(() => {}));
+    }
+    queryClient.setQueryData(
+      ["action", "get-content-navigation-context", { id: "unloaded" }],
+      {
+        document: { id: "unloaded" },
+        path: [
+          { id: a, parentId: null },
+          { id: ab, parentId: a },
+          { id: "unloaded", parentId: ab },
+        ],
+      },
+    );
+    actionResponses["update-document"] = {
+      id: "unloaded",
+      title: "Renamed",
+      updatedAt: "2026-09-27T00:00:00.000Z",
+      softDeletedDatabaseIds: [],
+    };
+    const update = await renderHook(() => useUpdateDocument());
+
+    await act(() =>
+      update.current.mutateAsync({ id: "unloaded", title: "Renamed" }),
+    );
+    await refetched();
+
+    expect(fetched.sort()).toEqual(["a", "ab", "top"]);
+  });
+
+  it("rename of a file whose folders no read lists rereads the top level, where a folder can appear", async () => {
+    const a = localSourceDirectoryId({ rootPath: "vault", path: "a" });
+    const ab = localSourceDirectoryId({ rootPath: "vault", path: "a/b" });
+    const c = localSourceDirectoryId({ rootPath: "vault", path: "c" });
+    const fetched = mountFolderReads([
+      ["top", navigation(FILES, null), branch(c, "other")],
+      ["c", navigation(FILES, c), branch("c-file")],
+      ["other", navigation(FILES, "other"), branch("other-child")],
+    ]);
+    queryClient.setQueryData(
+      ["action", "get-content-navigation-context", { id: "hidden" }],
+      {
+        document: { id: "hidden" },
+        path: [
+          { id: a, parentId: null },
+          { id: ab, parentId: a },
+          { id: "hidden", parentId: ab },
+        ],
+      },
+    );
+    actionResponses["update-document"] = {
+      id: "hidden",
+      title: "Renamed",
+      updatedAt: "2026-09-27T00:00:00.000Z",
+      softDeletedDatabaseIds: [],
+    };
+    const update = await renderHook(() => useUpdateDocument());
+
+    await act(() =>
+      update.current.mutateAsync({ id: "hidden", title: "Renamed" }),
+    );
+    await refetched();
+
+    expect(fetched.sort()).toEqual(["top"]);
+  });
+
+  it("rename of a page no cached read or path places rereads the top level and open linked folders", async () => {
+    const c = localSourceDirectoryId({ rootPath: "vault", path: "c" });
+    const fetched = mountFolderReads([
+      ["top", navigation(FILES, null), branch(c, "other")],
+      ["c", navigation(FILES, c), branch("c-file")],
+      ["other", navigation(FILES, "other"), branch("other-child")],
+    ]);
+    actionResponses["update-document"] = {
+      id: "nowhere",
+      title: "Renamed",
+      updatedAt: "2026-09-27T00:00:00.000Z",
+      softDeletedDatabaseIds: [],
+    };
+    const update = await renderHook(() => useUpdateDocument());
+
+    await act(() =>
+      update.current.mutateAsync({ id: "nowhere", title: "Renamed" }),
+    );
+    await refetched();
+
+    expect(fetched.sort()).toEqual(["c", "top"]);
+  });
+
+  it("rename refreshes the path through the renamed page's parent, whose arrow can follow a name filter", async () => {
+    await mountReads(["otherPath", "pagePath"]);
+    queryClient.setQueryData(
+      ["action", "get-content-navigation-context", { id: "other-child" }],
+      {
+        document: { id: "other-child" },
+        path: [
+          { id: "other", parentId: null },
+          { id: "other-child", parentId: "other" },
+        ],
+      },
+    );
+    actionResponses["update-document"] = {
+      id: "other-child",
+      title: "Renamed",
+      updatedAt: "2026-09-27T00:00:00.000Z",
+      softDeletedDatabaseIds: [],
+    };
+    const update = await renderHook(() => useUpdateDocument());
+
+    await act(() =>
+      update.current.mutateAsync({ id: "other-child", title: "Renamed" }),
+    );
+
+    expect(await refetched()).toEqual(["otherPath"]);
+  });
+
+  it("create refreshes the parent's children, the parent's row, the paths through the parent and the new page, and search", async () => {
     await mountReads();
     actionResponses["create-document"] = {
       id: "new-page",
@@ -333,7 +559,10 @@ describe("sidebar writes refresh only the affected branch", () => {
     expect(await refetched()).toEqual([
       "newPath",
       "pageChildren",
+      "pagePath",
+      "search",
       "sectionChildren",
+      "titles",
     ]);
   });
 
@@ -358,7 +587,7 @@ describe("sidebar writes refresh only the affected branch", () => {
     expect(await refetched()).toEqual(["root", "rootPage2"]);
   });
 
-  it("move refreshes the old branch, the new parent's children and row, and the Files collection", async () => {
+  it("move refreshes the old branch, the new parent's children and row, the paths through both parents, the Files collection, and search", async () => {
     await mountReads();
     actionResponses["move-document"] = { id: "sibling", parentId: "other" };
     const move = await renderHook(() => useMoveDocument());
@@ -371,10 +600,14 @@ describe("sidebar writes refresh only the affected branch", () => {
       "documents",
       "files",
       "otherChildren",
+      "otherPath",
+      "pagePath",
       "root",
+      "search",
       "sectionChildren",
       "sectionChildrenPage2",
       "siblingDoc",
+      "titles",
     ]);
   });
 
@@ -395,12 +628,15 @@ describe("sidebar writes refresh only the affected branch", () => {
       "documents",
       "favorites",
       "files",
+      "pagePath",
       "recent",
       "root",
+      "search",
       "sectionChildren",
       "sectionChildrenPage2",
       "siblingDoc",
       "space2Root",
+      "titles",
       "tracker",
     ]);
   });
@@ -409,7 +645,7 @@ describe("sidebar writes refresh only the affected branch", () => {
 describe("Trash writes", () => {
   const trashLists = ["trash", "trashedDatabases", "trashedDocuments"];
 
-  it("delete refreshes the deleted row's branch, its parent's row, collections, search, and Trash", async () => {
+  it("delete refreshes the deleted row's branch, its parent's row and paths, collections, search, and Trash", async () => {
     await mountReads();
     actionResponses["delete-document"] = { success: true, deleted: 1 };
     const remove = await renderHook(() => useDeleteDocument());
@@ -421,6 +657,7 @@ describe("Trash writes", () => {
         "documents",
         "favorites",
         "files",
+        "pagePath",
         "recent",
         "root",
         "search",
@@ -428,27 +665,127 @@ describe("Trash writes", () => {
         "sectionChildrenPage2",
         "siblingDoc",
         "spaces",
+        "titles",
         "tracker",
         ...trashLists,
       ].sort(),
     );
   });
 
+  it("delete of a linked folder's last file refreshes every folder above it, up to the top level", async () => {
+    const a = localSourceDirectoryId({ rootPath: "vault", path: "a" });
+    const ab = localSourceDirectoryId({ rootPath: "vault", path: "a/b" });
+    const folderReads: Array<[string, QueryKey, unknown]> = [
+      ["top", navigation(FILES, null), branch(a, "other")],
+      ["a", navigation(FILES, a), branch(ab)],
+      ["ab", navigation(FILES, ab), branch("only")],
+      ["other", navigation(FILES, "other"), branch("other-child")],
+    ];
+    const fetched: string[] = [];
+    for (const [name, key, data] of folderReads) {
+      queryClient.setQueryData(key, data);
+      const observer = new QueryObserver(queryClient, {
+        queryKey: key,
+        queryFn: async () => {
+          fetched.push(name);
+          return data;
+        },
+        staleTime: Infinity,
+        retry: false,
+      });
+      unsubscribes.push(observer.subscribe(() => {}));
+    }
+    actionResponses["delete-document"] = { success: true, deleted: 1 };
+    const remove = await renderHook(() => useDeleteDocument());
+
+    await act(() => remove.current.mutateAsync({ id: "only" }));
+    await refetched();
+
+    expect(fetched.sort()).toEqual(["a", "ab", "top"]);
+  });
+
+  it("delete of a page no cached branch or path places rereads the top level and open linked folders", async () => {
+    const a = localSourceDirectoryId({ rootPath: "vault", path: "a" });
+    const ab = localSourceDirectoryId({ rootPath: "vault", path: "a/b" });
+    const folderReads: Array<[string, QueryKey, unknown]> = [
+      ["top", navigation(FILES, null), branch(a, "other")],
+      ["a", navigation(FILES, a), branch(ab)],
+      ["other", navigation(FILES, "other"), branch("other-child")],
+    ];
+    const fetched: string[] = [];
+    for (const [name, key, data] of folderReads) {
+      queryClient.setQueryData(key, data);
+      const observer = new QueryObserver(queryClient, {
+        queryKey: key,
+        queryFn: async () => {
+          fetched.push(name);
+          return data;
+        },
+        staleTime: Infinity,
+        retry: false,
+      });
+      unsubscribes.push(observer.subscribe(() => {}));
+    }
+    actionResponses["delete-document"] = { success: true, deleted: 1 };
+    const remove = await renderHook(() => useDeleteDocument());
+
+    await act(() => remove.current.mutateAsync({ id: "pinned-only" }));
+    await refetched();
+
+    expect(fetched.sort()).toEqual(["a", "top"]);
+  });
+
+  it("delete refreshes the open parent's path when only a cached path knows the parent", async () => {
+    await mountReads(["otherPath", "pagePath"]);
+    queryClient.setQueryData(
+      ["action", "get-content-navigation-context", { id: "other-child" }],
+      {
+        document: { id: "other-child" },
+        path: [
+          { id: "other", parentId: null },
+          { id: "other-child", parentId: "other" },
+        ],
+      },
+    );
+    actionResponses["delete-document"] = { success: true, deleted: 1 };
+    const remove = await renderHook(() => useDeleteDocument());
+
+    await act(() => remove.current.mutateAsync({ id: "other-child" }));
+
+    expect(await refetched()).toEqual(["otherPath"]);
+  });
+
   it.each([
-    ["the sidebar", () => useRestoreDocument()],
-    ["the Trash page", () => useRestoreTrashItem()],
+    [
+      "the sidebar",
+      async () => {
+        const restore = await renderHook(() => useRestoreDocument());
+        await act(() => restore.current.mutateAsync({ id: "sibling" }));
+      },
+    ],
+    [
+      "the Trash page",
+      async () => {
+        const restore = await renderHook(() => useRestoreTrashPage());
+        await act(() =>
+          restore.current.mutateAsync({
+            id: "sibling",
+            expectedTrashedAt: "2026-09-14T00:00:00.000Z",
+            idempotencyKey: "restore-sibling",
+          }),
+        );
+      },
+    ],
   ])(
     "restore from %s refreshes every branch, sorted tables, collections, and Trash",
-    async (_surface, hook) => {
+    async (_surface, restore) => {
       await mountReads();
       actionResponses["restore-document"] = {
         success: true,
         restored: 1,
         documentId: "sibling",
       };
-      const restore = await renderHook(hook);
-
-      await act(() => restore.current.mutateAsync({ id: "sibling" }));
+      await restore();
 
       expect(await refetched()).toEqual(
         [
@@ -465,6 +802,7 @@ describe("Trash writes", () => {
           "sectionChildrenPage2",
           "siblingDoc",
           "space2Root",
+          "titles",
           "tracker",
           "trackerTable",
           ...trashLists,
@@ -494,7 +832,7 @@ describe("Trash writes", () => {
 });
 
 describe("collection row writes", () => {
-  it("duplicate refreshes the collection and its sorted table", async () => {
+  it("duplicate refreshes the collection, its sorted table and search", async () => {
     await mountReads();
     actionResponses["duplicate-database-item"] = {
       database: { id: "tracker-db" },
@@ -506,10 +844,61 @@ describe("collection row writes", () => {
 
     await act(() => duplicate.current.mutateAsync({ itemId: "item-page" }));
 
-    expect(await refetched()).toEqual(["documents", "tracker", "trackerTable"]);
+    expect(await refetched()).toEqual([
+      "documents",
+      "search",
+      "titles",
+      "tracker",
+      "trackerTable",
+    ]);
   });
 
-  it("bulk removal by item id refreshes the removed pages named in the response", async () => {
+  it("a row's title edit refreshes search, and its other cells leave search alone", async () => {
+    await mountReads();
+    actionResponses["update-database-item"] = {
+      receipt: { target: { databaseId: "tracker-db" } },
+    };
+    const updateRow = await renderHook(() =>
+      useUpdateDatabaseItem("tracker-page"),
+    );
+    const edit = {
+      target: {
+        authorityScope: { kind: "personal" as const, id: "owner" },
+        spaceId: "space",
+        databaseId: "tracker-db",
+        databaseDocumentId: "tracker-page",
+      },
+      expectedSchemaRevision: "schema-1",
+      itemId: "item-page",
+      documentId: "page",
+      expectedRowRevision: "row-1",
+    };
+
+    await act(() =>
+      updateRow.current.mutateAsync({
+        ...edit,
+        idempotencyKey: "status-edit",
+        propertyValues: { status: "Done" },
+      }),
+    );
+    const afterCellEdit = await refetched();
+    expect(afterCellEdit).not.toContain("search");
+    expect(afterCellEdit).not.toContain("titles");
+
+    reads.forEach((queryFn) => queryFn.mockClear());
+    await act(() =>
+      updateRow.current.mutateAsync({
+        ...edit,
+        idempotencyKey: "title-edit",
+        title: "Renamed",
+      }),
+    );
+    expect(await refetched()).toEqual(
+      expect.arrayContaining(["search", "titles"]),
+    );
+  });
+
+  it("bulk removal by item id refreshes the removed pages named in the response, and search", async () => {
     await mountReads();
     actionResponses["remove-database-items"] = {
       database: { id: "tracker-db" },
@@ -533,6 +922,8 @@ describe("collection row writes", () => {
       "pageDoc",
       "pagePath",
       "pageProperties",
+      "search",
+      "titles",
       "tracker",
       "trackerTable",
     ]);
@@ -629,6 +1020,12 @@ describe("optimistic sidebar creates", () => {
       "new-page",
     ]);
     expect(seeded?.path[2]?.databaseId).toBe(FILES);
+    expect(seeded?.path[1]?.hasChildren).toBe(true);
+    expect(
+      queryClient
+        .getQueryData<ContentNavigationContext>(keys.pagePath)
+        ?.path.map((entry) => entry.hasChildren),
+    ).toEqual([undefined, true]);
     expect(
       queryClient
         .getQueryData<any>(keys.sectionChildren)
@@ -643,6 +1040,7 @@ describe("optimistic sidebar creates", () => {
     expect(queryClient.getQueryState(keys.sectionChildren)?.isInvalidated).toBe(
       true,
     );
+    expect(queryClient.getQueryState(keys.pagePath)?.isInvalidated).toBe(true);
   });
 
   it("reveal a new root page through its space's Files collection", () => {

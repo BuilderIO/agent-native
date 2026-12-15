@@ -18,11 +18,12 @@ const storageMocks = vi.hoisted(() => ({
       data?: { configured?: unknown };
     }>
   >(),
-  upload: vi.fn<(formData: FormData) => void>(),
+  upload: vi.fn<(formData: FormData) => Promise<void>>(),
   open: false,
   retry: null as (() => void) | null,
   dismiss: null as (() => void) | null,
   setup: null as (() => void) | null,
+  treeOptions: [] as Array<{ includeAgentScratch?: boolean }>,
 }));
 const modelCatalogMocks = vi.hoisted(() => ({ load: vi.fn() }));
 
@@ -37,7 +38,7 @@ vi.mock("@agent-native/core/client/uploads/use-file-upload-status", () => ({
   }),
 }));
 vi.mock("@agent-native/core/client/uploads/use-upload-resource", () => ({
-  useUploadResource: () => ({ mutate: storageMocks.upload }),
+  useUploadResource: () => ({ mutateAsync: storageMocks.upload }),
 }));
 vi.mock("@agent-native/core/client/org/hooks", () => ({
   useOrg: () => ({ data: { orgId: "org-test", role: "member" } }),
@@ -46,7 +47,13 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
 }));
 vi.mock("@agent-native/core/client/resources/use-resources", () => ({
-  useResourceTree: () => ({ data: [], isLoading: false }),
+  useResourceTree: (
+    _scope: string,
+    options?: { includeAgentScratch?: boolean },
+  ) => {
+    storageMocks.treeOptions.push(options ?? {});
+    return { data: [], isLoading: false };
+  },
   useResource: () => ({ data: undefined, isError: false }),
   useCreateResource: () => ({ isPending: false, mutate: vi.fn() }),
   useUpdateResource: () => ({ mutate: vi.fn() }),
@@ -98,7 +105,10 @@ vi.mock("../chat/FileStorageSetupPopover.js", () => ({
 }));
 
 import type { ModelEngineConfig } from "@agent-native/core/agent/model-version";
+import type { ResourceView } from "@agent-native/core/client/resources/resource-views";
 import type { TreeNode } from "@agent-native/core/client/resources/use-resources";
+import { TooltipProvider } from "@agent-native/toolkit/ui/tooltip";
+import type { ComponentType } from "react";
 
 import { isResourceRowReadOnly } from "./ResourceSettingsGroups.js";
 import {
@@ -118,6 +128,7 @@ import {
   takePendingResourceUploads,
   ResourcesPanel,
 } from "./ResourcesPanel.js";
+import type { ResourcesPanelProps } from "./ResourcesPanel.js";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -464,10 +475,12 @@ describe("ResourcesPanel storage retries", () => {
     storageMocks.status = { isError: true, isSuccess: false };
     storageMocks.refetch.mockReset();
     storageMocks.upload.mockReset();
+    storageMocks.upload.mockResolvedValue(undefined);
     storageMocks.open = false;
     storageMocks.retry = null;
     storageMocks.dismiss = null;
     storageMocks.setup = null;
+    storageMocks.treeOptions = [];
     modelCatalogMocks.load.mockReset();
     modelCatalogMocks.load.mockResolvedValue({
       state: "unavailable",
@@ -486,21 +499,47 @@ describe("ResourcesPanel storage retries", () => {
   });
 
   function renderPanel(
-    resourceFilter: "instructions" | "agents" = "instructions",
+    resourceFilter: ResourceView = "instructions",
     modelEngine?: ModelEngineConfig | null,
   ) {
+    const props: Parameters<typeof ResourcesPanel>[0] = {
+      scope: "personal",
+      showOnlyRequestedScope: true,
+      resourceFilter,
+      showMcpServers: false,
+      modelEngine,
+    };
     act(() =>
       root.render(
-        createElement(ResourcesPanel, {
-          scope: "personal",
-          showOnlyRequestedScope: true,
-          resourceFilter,
-          showMcpServers: false,
-          modelEngine,
-        }),
+        createElement(
+          TooltipProvider,
+          null,
+          createElement(
+            ResourcesPanel as ComponentType<ResourcesPanelProps>,
+            props,
+          ),
+        ),
       ),
     );
   }
+
+  it("toggles the scratch-file filter and exposes its pressed state", () => {
+    renderPanel("files");
+    const toggle = container.querySelector<HTMLButtonElement>(
+      'button[aria-label="Show agent scratch files"]',
+    );
+    expect(toggle?.getAttribute("aria-pressed")).toBe("false");
+
+    act(() => toggle?.click());
+
+    const activeToggle = container.querySelector<HTMLButtonElement>(
+      'button[aria-label="Hide agent scratch files"]',
+    );
+    expect(activeToggle?.getAttribute("aria-pressed")).toBe("true");
+    expect(
+      storageMocks.treeOptions.some((options) => options.includeAgentScratch),
+    ).toBe(true);
+  });
 
   async function chooseFile(file: File) {
     const input =

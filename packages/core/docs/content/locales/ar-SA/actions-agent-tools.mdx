@@ -95,6 +95,14 @@ export default createAgentChatPlugin({
 
 يستخدم مقيّم `run-code` في الإنتاج QuickJS مُعزَّزًا بدلًا من عملية Node فرعية. وهو ليس حاوية نظام تشغيل؛ تظل الوظائف المضيفة قدرات موثوقة وتفرض المصادقة والتفويض، بينما يحد المقيّم موارد كود الضيف واستدعاءات الجسر.
 
+### تنسيق الأدوات للقراءة فقط {#tool-orchestration}
+
+يسجّل الوضعان `sandboxed` و`trusted` الأداتين `tool-orchestration` و`get-code-execution` إلى جانب `run-code`. وتتوفر الأدوات نفسها في بيئة التطوير عند تفعيل وضع Code.
+
+استخدم `tool-orchestration` لدمج نتائج عدة عمليات قراءة وتلخيصها دون عرض كل نتيجة وسيطة في المحادثة. بخلاف `run-code`، لا تستدعي هذه الأداة إلا أدوات القراءة المؤهلة. عرّف إجراء التطبيق باستخدام `readOnly: true`، أو مسار HTTP من نوع `GET` الذي يستنتج منه الإطار وضع القراءة فقط، أو أثر `planMode` بقيمة `"read"`. تُستبعد الإجراءات التي تتطلب موافقة أو تضبط `agentTool: false` أو `uiOnly: true` أو `toolCallable: false` أو `allowInPlanMode: false`. استدعِ عمليات الكتابة عبر الأدوات الأصلية. لتعطيل أدوات قاعدة البيانات المدمجة أيضًا، اضبط `frameworkTools: { database: "off" }`.
+
+يوفر الصندوق الرملي للتنسيق `toolSearch`, `toolCall`, `appAction`, `providerFetch`, `providerFetchAll`, `providerSearchAll`, `webFetch`, `webRead`, `workspaceRead`, `workspaceReadMeta`, `workspaceList`. الحدود الافتراضية هي 32 استدعاءً فرعيًا و60 ثانية و50,000 محرف إخراج. الحدود القصوى هي 128 استدعاءً و120 ثانية و100,000 محرف. يقتصر كل استدعاء لـ`providerFetchAll` على 20 صفحة.
+
 ## ما هي الخطوة التالية
 
 - [**الإجراءات: الوصول والتفويض**](/docs/actions-access-control) — محاور التحكم في الوصول لكل إجراء التي يكملها التحكم على مستوى الأداة في هذه الصفحة

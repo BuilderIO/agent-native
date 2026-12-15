@@ -66,7 +66,12 @@ export interface DiscoveredAgent {
 export interface DiscoverAgentsOptions {
   preferLocalUrls?: boolean;
   requireReadableAgentSources?: boolean;
+  requireResolvableWorkspaceUrls?: boolean;
   includePersonalAgents?: boolean;
+  /** Reuse a previously loaded manifest for consistent workspace discovery. */
+  workspaceAppsManifest?: WorkspaceAppManifestEntry[] | null;
+  /** Called as discovery enters each source, for slow-discovery diagnostics. */
+  onPhase?: (phase: "remote-manifests" | "org-directory" | "workspace") => void;
 }
 
 export interface DiscoverOrgDirectoryAgentsOptions {
@@ -335,7 +340,12 @@ export async function writeWorkspaceAppMetadataOverride(input: {
   if (updatedBy) next.updatedBy = updatedBy;
 
   current.apps[appId] = next;
-  await putSetting(key, current as unknown as Record<string, unknown>);
+  const orgId = getRequestOrgId();
+  const userEmail = getRequestUserEmail();
+  await putSetting(key, current as unknown as Record<string, unknown>, {
+    ...(orgId ? { orgId } : {}),
+    ...(!orgId && userEmail ? { owner: userEmail.trim().toLowerCase() } : {}),
+  });
   return current;
 }
 
@@ -560,54 +570,20 @@ export async function discoverAgentsWithDirectoryStatus(
     mergeDiscoveredAgent(agentsById, agent);
   }
 
+  options?.onPhase?.("remote-manifests");
   try {
-    const { resourceList, resourceGet, SHARED_OWNER, sharedResourceOwner } =
-      await import("../resources/store.js");
-
-    const { parseRemoteAgentManifest, REMOTE_AGENT_RESOURCE_PREFIXES } =
+    const { parseRemoteAgentManifest } =
       await import("../resources/metadata.js");
-
-    const activeOwner = sharedResourceOwner(getRequestOrgId());
-    const userEmail = options?.includePersonalAgents
-      ? getRequestContext()?.userEmail
-      : undefined;
-    const owners = [
-      ...new Set([
-        ...(options?.includePersonalAgents && userEmail ? [userEmail] : []),
-        SHARED_OWNER,
-        activeOwner,
-      ]),
-    ];
-    const resources: Array<{ id: string; path: string }> = [];
-    const seenResources = new Set<string>();
-    for (const owner of owners) {
-      for (const prefix of [...REMOTE_AGENT_RESOURCE_PREFIXES].reverse()) {
-        for (const resource of await resourceList(owner, prefix)) {
-          const resourceKey = `${owner}\0${resource.id}`;
-          if (seenResources.has(resourceKey)) continue;
-          seenResources.add(resourceKey);
-          resources.push(resource);
-        }
-      }
-    }
+    const resources = await readRemoteAgentResources(
+      options?.includePersonalAgents
+        ? getRequestContext()?.userEmail
+        : undefined,
+    );
 
     for (const r of resources) {
       if (!r.path.endsWith(".json")) continue;
-      let full: Awaited<ReturnType<typeof resourceGet>>;
       try {
-        full = await resourceGet(r.id);
-      } catch (error) {
-        if (options?.requireReadableAgentSources) throw error;
-        continue;
-      }
-      if (!full) {
-        if (options?.requireReadableAgentSources) {
-          throw new Error(`Connected agent resource disappeared: ${r.path}`);
-        }
-        continue;
-      }
-      try {
-        const manifest = parseRemoteAgentManifest(full.content, r.path);
+        const manifest = parseRemoteAgentManifest(r.content, r.path);
         if (!manifest) {
           console.warn(
             "[agent-discovery] skipped invalid remote agent manifest",
@@ -666,6 +642,7 @@ export async function discoverAgentsWithDirectoryStatus(
     // Resources not available — use built-ins only
   }
 
+  options?.onPhase?.("org-directory");
   const orgDirectory = await discoverOrgDirectoryApps(selfAppId);
   if (orgDirectory.status === "available") {
     for (const app of orgDirectory.apps) {
@@ -699,6 +676,7 @@ export async function discoverAgentsWithDirectoryStatus(
     }
   }
 
+  options?.onPhase?.("workspace");
   for (const agent of await discoverWorkspaceAgents(
     selfAppId,
     options,
@@ -727,7 +705,7 @@ export async function discoverOrgDirectoryAgents(
   const offeredBuiltinIds = new Set(agentsById.keys());
 
   const [remoteResources, workspaceAgents] = await Promise.all([
-    readDirectorySource("remote-manifests", readStrictRemoteAgentResources),
+    readDirectorySource("remote-manifests", () => readRemoteAgentResources()),
     readDirectorySource("workspace-metadata", () =>
       discoverWorkspaceAgents(selfAppId, options, true),
     ),
@@ -907,7 +885,9 @@ async function readDirectorySource<T>(
   }
 }
 
-async function readStrictRemoteAgentResources(): Promise<
+async function readRemoteAgentResources(
+  personalOwner?: string,
+): Promise<
   Array<{ id: string; path: string; owner: string; content: string }>
 > {
   const {
@@ -918,8 +898,13 @@ async function readStrictRemoteAgentResources(): Promise<
   const { REMOTE_AGENT_RESOURCE_PREFIXES } =
     await import("../resources/metadata.js");
   const orgId = getRequestOrgId() ?? null;
-  const activeOwner = sharedResourceOwner(orgId);
-  const owners = [...new Set([SHARED_OWNER, activeOwner])];
+  const owners = [
+    ...new Set([
+      ...(personalOwner ? [personalOwner] : []),
+      SHARED_OWNER,
+      sharedResourceOwner(orgId),
+    ]),
+  ];
   const prefixes = [...REMOTE_AGENT_RESOURCE_PREFIXES].reverse();
   const ownerRank = new Map(owners.map((owner, index) => [owner, index]));
   const prefixRank = (pathValue: string) =>
@@ -1364,7 +1349,21 @@ async function readWorkspaceAppsFromFilesystem(
     .readdirSync(appsDir, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())) {
     const appDir = path.join(appsDir, entry.name);
-    const pkg = readJson(path.join(appDir, "package.json"));
+    const packagePath = path.join(appDir, "package.json");
+    if (strict) {
+      try {
+        fs.lstatSync(packagePath);
+      } catch (error) {
+        if (
+          error instanceof Error &&
+          "code" in error &&
+          error.code === "ENOENT"
+        )
+          continue;
+        throw error;
+      }
+    }
+    const pkg = readJson(packagePath);
     if (!pkg) {
       if (strict) throw new Error(`Invalid workspace package: ${entry.name}`);
       continue;
@@ -1465,10 +1464,17 @@ function workspaceAppUrl(
 
 async function discoverWorkspaceAgents(
   selfAppId?: string,
-  options?: { preferLocalUrls?: boolean },
+  options?: {
+    preferLocalUrls?: boolean;
+    workspaceAppsManifest?: WorkspaceAppManifestEntry[] | null;
+    requireResolvableWorkspaceUrls?: boolean;
+  },
   strict = false,
 ): Promise<DiscoveredAgent[]> {
-  const workspaceApps = await loadWorkspaceAppsManifest(strict);
+  const workspaceApps =
+    options?.workspaceAppsManifest !== undefined
+      ? options.workspaceAppsManifest
+      : await loadWorkspaceAppsManifest(strict);
   if (!workspaceApps) return [];
 
   const metadataSettings =
@@ -1490,7 +1496,12 @@ async function discoverWorkspaceAgents(
         options?.preferLocalUrls && builtin
           ? resolveAgentUrl(builtin, true)
           : workspaceAppUrl(withOverride, builtin?.url);
-      if (strict && (!url || !isAbsoluteHttpUrl(url))) {
+      if (
+        (strict || options?.requireResolvableWorkspaceUrls) &&
+        (!url ||
+          !isAbsoluteHttpUrl(url) ||
+          (options?.requireResolvableWorkspaceUrls && /[?#]/.test(url)))
+      ) {
         throw new Error(`Invalid workspace app URL: ${withOverride.id}`);
       }
       if (!url) return null;

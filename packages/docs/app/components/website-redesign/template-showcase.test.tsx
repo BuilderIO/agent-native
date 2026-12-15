@@ -67,7 +67,8 @@ describe("TemplateShowcase", () => {
     }
   });
 
-  it("badges every app card with its status", () => {
+  // oracle-change: Design and Clips are beta and carry no badge.
+  it("badges every app card except the beta apps as alpha", () => {
     const { container } = renderShowcase();
 
     const cards = Array.from(
@@ -76,7 +77,10 @@ describe("TemplateShowcase", () => {
     expect(cards).toHaveLength(EXPECTED_APP_HREFS.length);
     for (const card of cards) {
       const heading = within(card).getByRole("heading");
-      expect(heading.textContent).toMatch(/(alpha|beta)$/);
+      const unlabeled = /\/apps\/(design|clips)\/$/.test(
+        card.getAttribute("href") ?? "",
+      );
+      expect(heading.textContent.endsWith("alpha")).toBe(!unlabeled);
     }
   });
 

@@ -28,6 +28,7 @@ export default defineAction({
     description:
       "Validate Builder MDX files and block pushes when the remote entry changed.",
   },
+  mcpTool: "search",
   run: async ({ documentId, id, path, files }) => {
     return await checkBuilderDocsSource({
       documentId: documentId || id,

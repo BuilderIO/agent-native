@@ -12,7 +12,8 @@ import {
 } from "@agent-native/core/testing";
 import { type Frame, type FrameLocator, type Locator } from "@playwright/test";
 
-import { expandAllLayers, installBridge } from "./helpers";
+import { e2eBaseURL } from "./base-url";
+import { expandAllLayers, installBridge, postUiAction } from "./helpers";
 import { expect, test } from "./rails";
 
 type CrossScreenDropSample = {
@@ -99,11 +100,9 @@ test.afterAll(async ({ playwright }, testInfo) => {
     await bridge?.server.close();
     vite?.kill();
     if (designId) {
-      await api
-        .post("/_agent-native/actions/delete-design", {
-          data: { id: designId },
-        })
-        .catch(() => undefined);
+      await postUiAction(api, e2eBaseURL(), "delete-design", {
+        id: designId,
+      }).catch(() => undefined);
     }
     fs.rmSync(rootPath, { recursive: true, force: true });
   }
@@ -745,10 +744,8 @@ test("React URL-backed drag/drop emits semantic handoff and survives coding-agen
       const appearance = page
         .getByRole("heading", { name: "Appearance", exact: true })
         .locator("xpath=ancestor::section");
-      const opacity = appearance.getByRole("textbox", {
-        name: "Opacity",
-        exact: true,
-      });
+      // oracle-change: Opacity renders as a plain text field when no opacity tokens exist
+      const opacity = appearance.getByLabel("Opacity", { exact: true });
       await expect(opacity).toHaveValue("100%");
       await opacity.fill(String(percent));
       await opacity.evaluate((input) => {

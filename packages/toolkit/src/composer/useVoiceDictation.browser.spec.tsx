@@ -66,10 +66,13 @@ function stubSpeechEnvironment(getUserMedia = vi.fn()) {
   return getUserMedia;
 }
 
-async function renderVoiceDictation() {
+async function renderVoiceDictation(
+  onTranscript = vi.fn(),
+  onLiveUpdate = vi.fn(),
+) {
   const seen: VoiceDictationApi[] = [];
   function Probe() {
-    seen.push(useVoiceDictation({ onTranscript: vi.fn() }));
+    seen.push(useVoiceDictation({ onTranscript, onLiveUpdate }));
     return null;
   }
   const container = document.createElement("div");
@@ -98,6 +101,47 @@ afterEach(() => {
 });
 
 describe("useVoiceDictation — browser speech path", () => {
+  it("delivers each final result once per recognition session", async () => {
+    stubSpeechEnvironment();
+    const onTranscript = vi.fn();
+    const onLiveUpdate = vi.fn();
+    const probe = await renderVoiceDictation(onTranscript, onLiveUpdate);
+    await act(async () => {
+      await probe.latest().start();
+    });
+    const first = FakeSpeechRecognition.last!;
+    const firstResult = { 0: { transcript: "hello " }, isFinal: true };
+    const secondResult = { 0: { transcript: "hello" }, isFinal: true };
+    await act(async () => {
+      first.onresult?.({ resultIndex: 0, results: [firstResult] });
+      first.onresult?.({ resultIndex: 0, results: [firstResult] });
+      first.onresult?.({
+        resultIndex: 1,
+        results: [firstResult, secondResult],
+      });
+    });
+    expect(onLiveUpdate).toHaveBeenLastCalledWith("hello hello", "");
+    await act(async () => {
+      probe.latest().stop();
+      first.onend?.();
+    });
+    expect(onTranscript).toHaveBeenNthCalledWith(1, "hello hello");
+
+    await act(async () => {
+      await probe.latest().start();
+    });
+    const second = FakeSpeechRecognition.last!;
+    expect(second).not.toBe(first);
+    await act(async () => {
+      second.onresult?.({ resultIndex: 0, results: [secondResult] });
+      probe.latest().stop();
+      second.onend?.();
+    });
+    expect(onTranscript).toHaveBeenNthCalledWith(2, "hello");
+    expect(onTranscript).toHaveBeenCalledTimes(2);
+    await probe.cleanup();
+  });
+
   it("reports a session that ends before the microphone ever opened", async () => {
     stubSpeechEnvironment();
     const probe = await renderVoiceDictation();
@@ -260,6 +304,83 @@ describe("useVoiceDictation — browser speech path", () => {
       FakeSpeechRecognition.last!.onaudiostart?.();
     });
     expect(getUserMedia).toHaveBeenCalledTimes(1);
+    await probe.cleanup();
+  });
+});
+
+async function startOpenAiDictation(
+  onTranscript: Parameters<typeof renderVoiceDictation>[0],
+) {
+  stubSpeechEnvironment(vi.fn().mockResolvedValue({ getTracks: () => [] }));
+  vi.stubGlobal("MediaRecorder", FakeMediaRecorder);
+  vi.stubGlobal(
+    "fetch",
+    vi.fn((input: RequestInfo | URL) =>
+      String(input).endsWith("/application-state/voice-transcription-prefs")
+        ? Promise.resolve(
+            new Response(JSON.stringify({ provider: "openai" }), {
+              status: 200,
+            }),
+          )
+        : Promise.resolve(new Response("{}", { status: 404 })),
+    ),
+  );
+  const probe = await renderVoiceDictation(onTranscript);
+  await act(async () => {
+    await probe.latest().start();
+  });
+  const live = FakeSpeechRecognition.last;
+  const recorder = FakeMediaRecorder.last;
+  if (!live || !recorder?.started) throw new Error("recording did not start");
+  return {
+    probe,
+    live,
+    async stopWithoutAudio() {
+      await act(async () => {
+        probe.latest().stop();
+        await recorder.onstop?.();
+      });
+    },
+  };
+}
+
+describe("useVoiceDictation — upload path live preview", () => {
+  it("delivers a repeated final result once when no audio was recorded", async () => {
+    const onTranscript = vi.fn();
+    const { probe, live, stopWithoutAudio } =
+      await startOpenAiDictation(onTranscript);
+
+    const sentence = { 0: { transcript: "make it blue " }, isFinal: true };
+    await act(async () => {
+      live.onresult?.({ resultIndex: 0, results: [sentence] });
+      live.onresult?.({ resultIndex: 0, results: [sentence] });
+    });
+    await stopWithoutAudio();
+    expect(onTranscript).toHaveBeenCalledTimes(1);
+    expect(onTranscript).toHaveBeenCalledWith("make it blue");
+    await probe.cleanup();
+  });
+
+  it("keeps final results after the live recognizer restarts", async () => {
+    const onTranscript = vi.fn();
+    const { probe, live, stopWithoutAudio } =
+      await startOpenAiDictation(onTranscript);
+
+    await act(async () => {
+      live.onresult?.({
+        resultIndex: 0,
+        results: [{ 0: { transcript: "one " }, isFinal: true }],
+      });
+      live.onend?.();
+      live.onresult?.({
+        resultIndex: 0,
+        results: [{ 0: { transcript: "two" }, isFinal: true }],
+      });
+    });
+
+    await stopWithoutAudio();
+    expect(onTranscript).toHaveBeenCalledTimes(1);
+    expect(onTranscript).toHaveBeenCalledWith("one two");
     await probe.cleanup();
   });
 });

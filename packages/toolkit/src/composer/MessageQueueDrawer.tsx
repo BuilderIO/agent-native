@@ -15,19 +15,14 @@ import {
   type ReactNode,
 } from "react";
 
-import { Button } from "../ui/button.js";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "../ui/dropdown-menu.js";
+import { Button, IconButton } from "../ui/base-ui/button.js";
+import { Menu, MenuPopup, MenuItem, MenuTrigger } from "../ui/base-ui/menu.js";
 import {
   Tooltip,
-  TooltipContent,
+  TooltipPopup,
   TooltipProvider,
   TooltipTrigger,
-} from "../ui/tooltip.js";
+} from "../ui/base-ui/tooltip.js";
 import { cn } from "../utils.js";
 import { ComposerNotice } from "./composer-notice.js";
 import { useComposerRuntimeAdapters } from "./runtime-adapters.js";
@@ -102,12 +97,13 @@ export interface MessageQueueDrawerProps {
 }
 
 // Row heights and the gap between rows are fixed so the recessed drawer can
-// animate to an exact block size; change them together with the h-9 / h-16
-// row classes and the list's gap-1.
-const QUEUE_ROW_PX = 36;
+// animate to an exact block size; change them together with the h-8 / h-16
+// row classes and the list's gap-1. The 8px inset keeps the 8px row radius
+// concentric with the composer's 16px corner.
+const QUEUE_ROW_PX = 32;
 const QUEUE_IMAGE_ROW_PX = 64;
 const QUEUE_ROW_GAP_PX = 4;
-const QUEUE_INSET_PX = 4;
+const QUEUE_INSET_PX = 8;
 const RECESSED_QUEUE_MAX_PX = 160;
 
 function queueRowHeight(item: MessageQueueItem): number {
@@ -191,6 +187,9 @@ export function MessageQueueDrawer({
   const dragToReorder =
     labels.dragToReorder ??
     t("agentChat.queue.dragToReorder", { defaultValue: "Drag to reorder" });
+  const attachedImageLabel = t("agentChat.queue.attachedImage", {
+    defaultValue: "Attached image",
+  });
   const moveUpLabel =
     labels.moveUp ?? t("agentChat.queue.moveUp", { defaultValue: "Move up" });
   const moveDownLabel =
@@ -465,7 +464,7 @@ export function MessageQueueDrawer({
   } as CSSProperties;
 
   return (
-    <TooltipProvider delayDuration={450}>
+    <TooltipProvider delay={450}>
       <section
         aria-label={labels.region}
         data-agent-message-queue="true"
@@ -480,7 +479,7 @@ export function MessageQueueDrawer({
           "p-[var(--agent-message-queue-inset)] data-[empty=true]:p-0",
           recessed
             ? "rounded-t-[var(--agent-message-queue-radius)] rounded-b-none"
-            : "w-full overflow-hidden rounded-[var(--agent-message-queue-radius)] border border-border/80 bg-background shadow-sm animate-in fade-in-0 duration-200 motion-reduce:animate-none",
+            : "w-full overflow-hidden rounded-[var(--agent-message-queue-radius)] border border-line bg-surface-canvas shadow-(--shadow-1) animate-in fade-in-0 duration-200 motion-reduce:animate-none",
           className,
         )}
       >
@@ -514,13 +513,13 @@ export function MessageQueueDrawer({
                   "group relative flex min-h-0 min-w-0 shrink-0 gap-1 rounded-[calc(var(--agent-message-queue-radius)-var(--agent-message-queue-inset))] px-1 text-sm leading-5 animate-in fade-in-0 duration-150 motion-reduce:animate-none",
                   hasImages
                     ? "h-16 items-start pt-1 pb-0"
-                    : "h-9 items-center py-0",
+                    : "h-8 items-center py-0",
                   dragging
-                    ? "z-10 bg-accent shadow-sm"
-                    : "transition-[transform,background-color] duration-150 ease-out hover:bg-accent/50 motion-reduce:transition-none",
+                    ? "z-10 bg-fill-selected shadow-(--shadow-1)"
+                    : "transition-[transform,background-color] duration-150 ease-out hover:bg-fill-hover motion-reduce:transition-none",
                 )}
               >
-                <span className="relative flex size-6 shrink-0 items-center justify-center text-muted-foreground">
+                <span className="relative flex size-6 shrink-0 items-center justify-center text-fg-muted">
                   <IconCornerDownRight
                     aria-hidden="true"
                     className={cn(
@@ -533,32 +532,37 @@ export function MessageQueueDrawer({
                   />
                   {reorderable ? (
                     <Tooltip>
-                      <TooltipTrigger asChild>
-                        <button
-                          type="button"
-                          data-agent-message-queue-handle="true"
-                          aria-label={dragToReorder}
-                          aria-keyshortcuts="ArrowUp ArrowDown"
-                          disabled={disabled}
-                          onPointerDown={(event) =>
-                            onHandlePointerDown(event, item.id)
-                          }
-                          onPointerMove={onHandlePointerMove}
-                          onPointerUp={() => endDrag(true)}
-                          onPointerCancel={() => endDrag(false)}
-                          className={cn(
-                            "absolute inset-0 flex touch-none items-center justify-center rounded-md text-muted-foreground opacity-0 transition-opacity duration-150 hover:text-foreground focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring group-hover:opacity-100 group-focus-within:opacity-100 group-data-[dragging=true]:opacity-100 disabled:hidden motion-reduce:transition-none",
-                            dragging ? "cursor-grabbing" : "cursor-grab",
-                          )}
-                        >
-                          <IconGripVertical
-                            aria-hidden="true"
-                            className="size-4"
-                            strokeWidth={1.7}
-                          />
-                        </button>
-                      </TooltipTrigger>
-                      <TooltipContent>{dragToReorder}</TooltipContent>
+                      <TooltipTrigger
+                        render={
+                          <IconButton
+                            variant="ghost"
+                            size="md"
+                            color="gray"
+                            type="button"
+                            data-agent-message-queue-handle="true"
+                            aria-label={dragToReorder}
+                            aria-keyshortcuts="ArrowUp ArrowDown"
+                            disabled={disabled}
+                            onPointerDown={(event) =>
+                              onHandlePointerDown(event, item.id)
+                            }
+                            onPointerMove={onHandlePointerMove}
+                            onPointerUp={() => endDrag(true)}
+                            onPointerCancel={() => endDrag(false)}
+                            className={cn(
+                              "absolute inset-0 touch-none opacity-0 focus-visible:opacity-100 focus-visible:ring-inset group-hover:opacity-100 group-focus-within:opacity-100 group-data-[dragging=true]:opacity-100 disabled:hidden motion-reduce:transition-none",
+                              dragging ? "cursor-grabbing" : "cursor-grab",
+                            )}
+                          >
+                            <IconGripVertical
+                              aria-hidden="true"
+                              className="size-4"
+                              strokeWidth={1.7}
+                            />
+                          </IconButton>
+                        }
+                      />
+                      <TooltipPopup>{dragToReorder}</TooltipPopup>
                     </Tooltip>
                   ) : null}
                 </span>
@@ -568,9 +572,10 @@ export function MessageQueueDrawer({
                 >
                   <div
                     data-agent-message-queue-text="true"
-                    className="flex h-6 min-w-0 items-center text-sm leading-5 text-foreground"
+                    className="flex min-h-6 min-w-0 items-center text-sm leading-5 text-fg"
                   >
-                    <span className="min-w-0 truncate">
+                    {/* Keyboard focus has no hover, so focus expands the message. */}
+                    <span className="min-w-0 truncate group-focus-within:whitespace-normal group-focus-within:[overflow-wrap:anywhere]">
                       {renderText ? renderText(item) : item.text}
                     </span>
                   </div>
@@ -583,14 +588,14 @@ export function MessageQueueDrawer({
                         <img
                           key={`${item.id}-image-${imageIndex}`}
                           src={src}
-                          alt=""
-                          className="size-8 shrink-0 rounded-md border border-border/60 object-cover"
+                          alt={attachedImageLabel}
+                          className="size-8 shrink-0 rounded-popup border border-line object-cover"
                         />
                       ))}
                     </div>
                   ) : null}
                 </div>
-                <div className="flex h-6 shrink-0 items-center gap-0.5 text-[color:var(--agentkit-text-muted-strong,hsl(var(--muted-foreground)))]">
+                <div className="flex h-6 shrink-0 items-center gap-0.5 text-[color:var(--agentkit-text-muted-strong,var(--fg-muted))]">
                   {item.status ? (
                     <span
                       className="flex h-6 items-center px-1.5 text-xs"
@@ -602,48 +607,52 @@ export function MessageQueueDrawer({
                     </span>
                   ) : onSteer ? (
                     <Tooltip>
-                      <TooltipTrigger asChild>
-                        <Button
+                      <TooltipTrigger
+                        render={
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            disabled={disabled}
+                            onClick={() => onSteer(item)}
+                            color="gray"
+                          >
+                            <IconCornerDownRight
+                              aria-hidden="true"
+                              className="size-4"
+                              strokeWidth={1.7}
+                            />
+                            <span>{sendNow}</span>
+                          </Button>
+                        }
+                      />
+                      <TooltipPopup>{sendNowHint}</TooltipPopup>
+                    </Tooltip>
+                  ) : null}
+                  <Tooltip>
+                    <TooltipTrigger
+                      render={
+                        <IconButton
                           type="button"
                           variant="ghost"
                           size="sm"
+                          color="gray"
                           disabled={disabled}
-                          onClick={() => onSteer(item)}
-                          className="h-6 gap-1 px-1.5 text-xs font-normal text-inherit hover:text-foreground has-[>svg]:px-1.5"
+                          onClick={() => onRemove(item)}
+                          aria-label={labels.remove}
                         >
-                          <IconCornerDownRight
+                          <IconTrash
                             aria-hidden="true"
                             className="size-4"
                             strokeWidth={1.7}
                           />
-                          <span>{sendNow}</span>
-                        </Button>
-                      </TooltipTrigger>
-                      <TooltipContent>{sendNowHint}</TooltipContent>
-                    </Tooltip>
-                  ) : null}
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon"
-                        disabled={disabled}
-                        onClick={() => onRemove(item)}
-                        aria-label={labels.remove}
-                        className="size-6 text-inherit hover:text-foreground"
-                      >
-                        <IconTrash
-                          aria-hidden="true"
-                          className="size-4"
-                          strokeWidth={1.7}
-                        />
-                      </Button>
-                    </TooltipTrigger>
-                    <TooltipContent>{labels.remove}</TooltipContent>
+                        </IconButton>
+                      }
+                    />
+                    <TooltipPopup>{labels.remove}</TooltipPopup>
                   </Tooltip>
                   {actions.length > 0 ? (
-                    <DropdownMenu
+                    <Menu
                       open={openActionsItemId === item.id}
                       onOpenChange={(open) =>
                         setOpenActionsItemId((current) =>
@@ -652,61 +661,58 @@ export function MessageQueueDrawer({
                       }
                     >
                       <Tooltip>
-                        <TooltipTrigger asChild>
-                          <DropdownMenuTrigger asChild>
-                            <Button
-                              type="button"
-                              variant="ghost"
-                              size="icon"
-                              disabled={disabled}
-                              aria-label={labels.moreActions}
-                              className="size-6 text-inherit hover:text-foreground"
-                            >
-                              <IconDots
-                                aria-hidden="true"
-                                className="size-4"
-                                strokeWidth={1.7}
-                              />
-                            </Button>
-                          </DropdownMenuTrigger>
-                        </TooltipTrigger>
-                        <TooltipContent>{labels.moreActions}</TooltipContent>
+                        <TooltipTrigger
+                          render={
+                            <MenuTrigger
+                              render={
+                                <IconButton
+                                  type="button"
+                                  variant="ghost"
+                                  size="sm"
+                                  color="gray"
+                                  disabled={disabled}
+                                  aria-label={labels.moreActions}
+                                >
+                                  <IconDots
+                                    aria-hidden="true"
+                                    className="size-4"
+                                    strokeWidth={1.7}
+                                  />
+                                </IconButton>
+                              }
+                            />
+                          }
+                        />
+                        <TooltipPopup>{labels.moreActions}</TooltipPopup>
                       </Tooltip>
-                      <DropdownMenuContent
-                        align="end"
-                        side="top"
-                        sideOffset={4}
-                      >
+                      <MenuPopup align="end" side="top" sideOffset={4}>
                         {actions.map((action) => {
                           const menuItem = (
-                            <DropdownMenuItem
+                            <MenuItem
                               key={action.id}
                               disabled={disabled || action.disabled}
-                              onSelect={() => action.onSelect(item)}
-                              className={cn(
-                                action.destructive &&
-                                  "text-destructive focus:text-destructive",
-                              )}
+                              onClick={() => action.onSelect(item)}
+                              {...(action.destructive
+                                ? { color: "danger" as const }
+                                : {})}
                             >
                               {action.label}
-                            </DropdownMenuItem>
+                            </MenuItem>
                           );
 
                           return action.hint ? (
                             <Tooltip key={action.id}>
-                              <TooltipTrigger asChild>
-                                {menuItem}
-                              </TooltipTrigger>
-                              <TooltipContent side="right">
+                              <TooltipTrigger render={menuItem} />
+                              <TooltipPopup side="right">
                                 {action.hint}
-                              </TooltipContent>
+                              </TooltipPopup>
                             </Tooltip>
                           ) : (
                             menuItem
                           );
                         })}
-                      </DropdownMenuContent>
-                    </DropdownMenu>
+                      </MenuPopup>
+                    </Menu>
                   ) : reserveActionsColumn ? (
                     <span aria-hidden="true" className="invisible size-6" />
                   ) : null}

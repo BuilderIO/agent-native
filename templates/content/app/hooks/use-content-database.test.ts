@@ -34,6 +34,7 @@ import {
   readCachedContentDatabaseResponse,
   removeDocumentPropertyFromDatabaseResponse,
   removeOptimisticItemFromContentDatabase,
+  removeTrashedPagesFromCachedCollections,
   writeContentDatabaseResponseToCache,
   writeBuilderAttachPreviewToCache,
 } from "./use-content-database";
@@ -303,6 +304,38 @@ describe("Content database navigation query invalidation", () => {
     expect(queryClient.getQueryState(matchingKey)?.isInvalidated).toBe(true);
     expect(queryClient.getQueryState(otherKey)?.isInvalidated).toBe(false);
     expect(queryClient.getQueryState(tableKey)?.isInvalidated).toBe(false);
+  });
+
+  it("refreshes the paths with a page in the collection, whose arrows follow its view", () => {
+    const queryClient = new QueryClient();
+    const pathKey = (id: string) => [
+      "action",
+      "get-content-navigation-context",
+      { id },
+    ];
+    queryClient.setQueryData(pathKey("in-files"), {
+      path: [{ id: "in-files", databaseId: "files" }],
+    });
+    queryClient.setQueryData(pathKey("elsewhere"), {
+      path: [{ id: "elsewhere", databaseId: "tracker" }],
+    });
+
+    invalidateContentDatabaseNavigationQueries(queryClient, {
+      parentId: null,
+    });
+    expect(queryClient.getQueryState(pathKey("in-files"))?.isInvalidated).toBe(
+      false,
+    );
+
+    invalidateContentDatabaseNavigationQueries(queryClient, {
+      databaseId: "files",
+    });
+    expect(queryClient.getQueryState(pathKey("in-files"))?.isInvalidated).toBe(
+      true,
+    );
+    expect(queryClient.getQueryState(pathKey("elsewhere"))?.isInvalidated).toBe(
+      false,
+    );
   });
 });
 
@@ -1036,6 +1069,92 @@ describe("clearDeletedContentDatabaseFromCache", () => {
   });
 });
 
+describe("removeTrashedPagesFromCachedCollections", () => {
+  it("takes a trashed page out of collection reads and Files tree pages", () => {
+    const queryClient = new QueryClient();
+    const collectionKey = [
+      "action",
+      "get-content-database",
+      { documentId: "database-page", limit: 100 },
+    ];
+    const filesKey = [
+      "action",
+      "query-content-database-items",
+      { databaseId: "files", navigation: { parentId: null } },
+    ];
+    const untouchedKey = [
+      "action",
+      "query-content-database-items",
+      { databaseId: "files", navigation: { parentId: "folder" } },
+    ];
+    const untouchedPage = { items: [{ documentId: "document-2" }] };
+    queryClient.setQueryData(collectionKey, databaseResponse());
+    queryClient.setQueryData(filesKey, {
+      items: [{ documentId: "document-1" }, { documentId: "document-2" }],
+    });
+    queryClient.setQueryData(untouchedKey, untouchedPage);
+    // The delete's refresh has already marked the Files page to reread.
+    void queryClient.invalidateQueries(
+      { queryKey: filesKey },
+      { cancelRefetch: false },
+    );
+
+    removeTrashedPagesFromCachedCollections(queryClient, ["document-1"]);
+
+    const collection =
+      queryClient.getQueryData<ContentDatabaseResponse>(collectionKey);
+    expect(collection?.items).toHaveLength(499);
+    expect(
+      collection?.items.some((item) => item.document.id === "document-1"),
+    ).toBe(false);
+    expect(queryClient.getQueryData(filesKey)).toEqual({
+      items: [{ documentId: "document-2" }],
+    });
+    expect(queryClient.getQueryState(filesKey)?.isInvalidated).toBe(true);
+    expect(queryClient.getQueryState(collectionKey)?.isInvalidated).toBe(false);
+    expect(queryClient.getQueryData(untouchedKey)).toBe(untouchedPage);
+  });
+
+  it("takes a trashed page out of an open collection table's page", () => {
+    const queryClient = new QueryClient();
+    const tableKey = [
+      "action",
+      "query-content-database-items",
+      { documentId: "database-page", limit: 50, tableQuery: { sorts: [] } },
+    ];
+    const response = databaseResponse();
+    queryClient.setQueryData<ContentDatabaseResponse>(tableKey, {
+      ...response,
+      items: response.items.slice(0, 3),
+      pagination: {
+        offset: 0,
+        limit: 50,
+        totalItems: 3,
+        returnedItems: 3,
+        hasMore: false,
+      },
+    });
+    // The table keeps showing this page while the delete's refresh rereads it.
+    void queryClient.invalidateQueries(
+      { queryKey: tableKey },
+      { cancelRefetch: false },
+    );
+
+    removeTrashedPagesFromCachedCollections(queryClient, ["document-1"]);
+
+    const table = queryClient.getQueryData<ContentDatabaseResponse>(tableKey);
+    expect(table?.items.map((item) => item.document.id)).toEqual([
+      "document-0",
+      "document-2",
+    ]);
+    expect(table?.pagination).toMatchObject({
+      totalItems: 2,
+      returnedItems: 2,
+    });
+    expect(queryClient.getQueryState(tableKey)?.isInvalidated).toBe(true);
+  });
+});
+
 describe("writeContentDatabaseResponseToCache", () => {
   it("stores the attach-source response immediately for the active database", () => {
     const attached = databaseResponse();
@@ -1158,6 +1277,64 @@ describe("readCachedContentDatabaseResponse", () => {
     expect(
       readCachedContentDatabaseResponse(queryClient, "database-page"),
     ).toBe(exact);
+  });
+
+  it("starts a smaller read with only as many rows as it asked for", () => {
+    const whole = databaseResponse();
+    const queryClient = new QueryClient();
+    queryClient.setQueryData<ContentDatabaseResponse>(
+      contentDatabaseQueryKey("database-page"),
+      whole,
+    );
+
+    const seed = readCachedContentDatabaseResponse(
+      queryClient,
+      "database-page",
+      200,
+    );
+
+    expect(seed?.items.map((item) => item.id)).toEqual(
+      whole.items.slice(0, 200).map((item) => item.id),
+    );
+    expect(seed?.pagination).toEqual({
+      offset: 0,
+      limit: 200,
+      totalItems: 500,
+      returnedItems: 200,
+      hasMore: true,
+    });
+  });
+
+  it("starts a larger read from the most rows already read", () => {
+    const whole = databaseResponse();
+    const firstRows = (count: number): ContentDatabaseResponse => ({
+      ...whole,
+      items: whole.items.slice(0, count),
+      pagination: {
+        offset: 0,
+        limit: count,
+        totalItems: whole.items.length,
+        returnedItems: count,
+        hasMore: true,
+      },
+    });
+    const opening = firstRows(100);
+    const shown = firstRows(200);
+    const queryClient = new QueryClient();
+    for (const read of [opening, shown]) {
+      queryClient.setQueryData<ContentDatabaseResponse>(
+        [
+          "action",
+          "get-content-database",
+          { documentId: "database-page", limit: read.items.length },
+        ],
+        read,
+      );
+    }
+
+    expect(
+      readCachedContentDatabaseResponse(queryClient, "database-page", 300),
+    ).toBe(shown);
   });
 
   it("skips a cached read without page text for a List that shows it", () => {

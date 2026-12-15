@@ -1,12 +1,11 @@
+// oracle-change: Motion timeline removed from Design; its specs and assertions are deleted with the feature
 import { describe, expect, it } from "vitest";
 
 import {
-  DOCKED_RIGHT_INSPECTOR_CLASSNAME,
-  FLOATING_RIGHT_INSPECTOR_CLASSNAME,
   hasMinimalInspectorSelection,
+  isCommentsPanelShown,
   isRightInspectorVisible,
   rightInspectorCanvasInset,
-  rightInspectorPanelClassName,
 } from "./minimal-inspector";
 
 describe("rightInspectorCanvasInset", () => {
@@ -30,7 +29,7 @@ describe("rightInspectorCanvasInset", () => {
     ).toBe(0);
   });
 
-  it("reserves nothing when minimal UI floats the inspector over the canvas, so a selection never refits the screen", () => {
+  it("reserves nothing for the minimal-UI inspector, so a selection never refits the screen", () => {
     expect(
       rightInspectorCanvasInset({
         visible: true,
@@ -50,46 +49,20 @@ describe("isRightInspectorVisible", () => {
     responsiveInteractActive: false,
     minimalUi: false,
     minimalInspectorHasSelection: false,
-    topBarVisible: true,
-    mode: "edit" as const,
-    canEdit: true,
   };
 
-  it("shows in Design for someone who can edit", () => {
+  it("shows in Design", () => {
     expect(isRightInspectorVisible(docked)).toBe(true);
   });
 
+  // oracle-change: with no top bar the right column head carries Comments and Share, so mode and edit access no longer decide whether the column shows
   it("is hidden in Interact", () => {
     expect(
       isRightInspectorVisible({
         ...docked,
-        mode: "interact",
         responsiveInteractActive: true,
       }),
     ).toBe(false);
-    expect(isRightInspectorVisible({ ...docked, mode: "interact" })).toBe(
-      false,
-    );
-  });
-
-  it("is hidden in Annotate rather than left as an empty column", () => {
-    expect(isRightInspectorVisible({ ...docked, mode: "annotate" })).toBe(
-      false,
-    );
-  });
-
-  it("is hidden for someone who cannot edit: Code and Comments tabs no longer give them one", () => {
-    expect(isRightInspectorVisible({ ...docked, canEdit: false })).toBe(false);
-  });
-
-  it("keeps the rail outside Design where the top bar is absent, because it carries the share controls", () => {
-    const withoutTopBar = { ...docked, topBarVisible: false };
-    expect(
-      isRightInspectorVisible({ ...withoutTopBar, mode: "annotate" }),
-    ).toBe(true);
-    expect(isRightInspectorVisible({ ...withoutTopBar, canEdit: false })).toBe(
-      true,
-    );
   });
 
   it("stays hidden when the host owns the chrome, on a phone, and with the UI hidden", () => {
@@ -119,7 +92,8 @@ describe("isRightInspectorVisible", () => {
     ).toBe(true);
   });
 
-  it("keeps the floating minimal-UI inspector on a phone, where only the docked rail hands off to the sheet", () => {
+  // oracle-change: minimal UI docks the inspector like the full layout, so a phone hands it to the sheet too.
+  it("hands the minimal-UI inspector to the sheet on a phone", () => {
     expect(
       isRightInspectorVisible({
         ...docked,
@@ -127,7 +101,56 @@ describe("isRightInspectorVisible", () => {
         minimalUi: true,
         minimalInspectorHasSelection: true,
       }),
-    ).toBe(true);
+    ).toBe(false);
+  });
+});
+
+describe("isCommentsPanelShown", () => {
+  const shell = {
+    hostOwnsChrome: false,
+    isMobileViewport: false,
+    uiHidden: false,
+    initialGenerationChromeLimited: false,
+    minimalUi: false,
+    commentsPanelOpen: true,
+    commentsAvailable: true,
+  };
+
+  // oracle-change: Comments is a popover from the header button, so open comments no longer force the right column up in Interact or minimal UI.
+  it("does not keep the right column up in Interact or minimal UI with nothing selected", () => {
+    expect(isCommentsPanelShown(shell)).toBe(true);
+    expect(isCommentsPanelShown({ ...shell, minimalUi: true })).toBe(true);
+    expect(
+      isRightInspectorVisible({
+        ...shell,
+        responsiveInteractActive: true,
+        minimalInspectorHasSelection: false,
+      }),
+    ).toBe(false);
+    expect(
+      isRightInspectorVisible({
+        ...shell,
+        minimalUi: true,
+        responsiveInteractActive: false,
+        minimalInspectorHasSelection: false,
+      }),
+    ).toBe(false);
+  });
+
+  it("is false where the right column cannot render", () => {
+    expect(isCommentsPanelShown({ ...shell, commentsPanelOpen: false })).toBe(
+      false,
+    );
+    expect(isCommentsPanelShown({ ...shell, commentsAvailable: false })).toBe(
+      false,
+    );
+    expect(isCommentsPanelShown({ ...shell, hostOwnsChrome: true })).toBe(
+      false,
+    );
+    expect(isCommentsPanelShown({ ...shell, uiHidden: true })).toBe(false);
+    expect(isCommentsPanelShown({ ...shell, isMobileViewport: true })).toBe(
+      false,
+    );
   });
 });
 
@@ -140,17 +163,6 @@ describe("hasMinimalInspectorSelection", () => {
         selectedScreenGeometry: null,
       }),
     ).toBe(false);
-  });
-
-  it("shows the inspector for an active Motion easing selection", () => {
-    expect(
-      hasMinimalInspectorSelection({
-        selectedElement: null,
-        selectedLayerIds: [],
-        selectedScreenGeometry: null,
-        motionEasingSegmentSelected: true,
-      }),
-    ).toBe(true);
   });
 
   it("is true for an element selection", () => {
@@ -181,33 +193,5 @@ describe("hasMinimalInspectorSelection", () => {
         selectedScreenGeometry: { id: "screen-1", width: 1440, height: 900 },
       }),
     ).toBe(true);
-  });
-});
-
-describe("rightInspectorPanelClassName", () => {
-  it("uses the docked rail outside minimal mode", () => {
-    expect(rightInspectorPanelClassName(false)).toBe(
-      DOCKED_RIGHT_INSPECTOR_CLASSNAME,
-    );
-    expect(rightInspectorPanelClassName(false)).toContain("inset-y-0 right-0");
-    expect(rightInspectorPanelClassName(false)).not.toContain("rounded-2xl");
-  });
-
-  it("uses the floating inset card in minimal mode", () => {
-    expect(rightInspectorPanelClassName(true)).toBe(
-      FLOATING_RIGHT_INSPECTOR_CLASSNAME,
-    );
-    expect(rightInspectorPanelClassName(true)).toContain("top-3 right-3");
-    expect(rightInspectorPanelClassName(true)).toContain("rounded-2xl");
-    expect(rightInspectorPanelClassName(true)).toContain("shadow-xl");
-    expect(rightInspectorPanelClassName(true)).not.toContain("inset-y-0");
-  });
-
-  it("shows the floating card at every width instead of handing off to a drawer", () => {
-    const classes = rightInspectorPanelClassName(true).split(" ");
-    expect(classes).not.toContain("hidden");
-    expect(classes.some((name) => name.endsWith(":flex"))).toBe(false);
-    expect(classes).toContain("flex");
-    expect(classes).toContain("max-w-[calc(100%-1.5rem)]");
   });
 });

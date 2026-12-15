@@ -226,10 +226,13 @@ describe("design data mutation interleaving", () => {
     ]);
 
     const data = readData();
-    expect(data.tweakSelections).toMatchObject({
-      density: "compact",
-      "--shadow-glow": "0 0 12px #38bdf8",
-    });
+    expect(data.tweakSelections).toEqual({ density: "compact" });
+    expect(
+      (data.tokens as { items: Record<string, { value: string }> }).items[
+        "--shadow-glow"
+      ].value,
+    ).toBe("0 0 12px #38bdf8");
+    expect(data.tweakSelectionsRevision).toBe(1);
     expect(data.preservedSiblingKey).toEqual({ keep: true });
   });
 
@@ -250,11 +253,13 @@ describe("design data mutation interleaving", () => {
     ]);
 
     const data = readData();
-    expect(data.tweakSelections).toMatchObject({
-      "--color-brand-a": "#112233",
-      "--radius-card-b": "18px",
-    });
-    expect(data.tokenImports).toEqual([
+    const tokens = data.tokens as {
+      items: Record<string, { value: string }>;
+      imports: unknown[];
+    };
+    expect(tokens.items["--color-brand-a"].value).toBe("#112233");
+    expect(tokens.items["--radius-card-b"].value).toBe("18px");
+    expect(tokens.imports).toEqual([
       expect.objectContaining({ tokenCount: 1 }),
       expect.objectContaining({ tokenCount: 1 }),
     ]);
@@ -285,7 +290,8 @@ describe("design data mutation interleaving", () => {
       }),
     ]);
 
-    const imports = readData().tokenImports as Array<{ id: string }>;
+    const imports = (readData().tokens as { imports: Array<{ id: string }> })
+      .imports;
     expect(imports).toHaveLength(10);
     expect(imports.some((entry) => entry.id === "old-0")).toBe(false);
     expect(imports.some((entry) => entry.id === "old-1")).toBe(true);
@@ -323,6 +329,45 @@ describe("design data mutation interleaving", () => {
       }),
     ).rejects.toMatchObject({ statusCode: 409 });
     expect(readData().tweakSelections).toMatchObject({ density: "compact" });
+  });
+
+  it("accepts a page-exit snapshot whether or not this tab's in-flight save landed first", async () => {
+    const emptyBaseHash = tweakSelectionsHash({});
+    const latest = {
+      designId: "design_1",
+      selections: { density: "comfortable" },
+      expectedSelectionsHash: emptyBaseHash,
+      inFlightSelectionsHash: tweakSelectionsHash({ density: "compact" }, 1),
+    };
+    await applyTweaks.run({
+      designId: "design_1",
+      selections: { density: "compact" },
+      expectedSelectionsHash: emptyBaseHash,
+    });
+
+    await applyTweaks.run(latest);
+
+    expect(readData().tweakSelections).toMatchObject({
+      density: "comfortable",
+    });
+  });
+
+  it("still rejects a page-exit snapshot when another writer moved the base", async () => {
+    const emptyBaseHash = tweakSelectionsHash({});
+    await applyTweaks.run({
+      designId: "design_1",
+      selections: { density: "spacious" },
+      expectedSelectionsHash: emptyBaseHash,
+    });
+
+    await expect(
+      applyTweaks.run({
+        designId: "design_1",
+        selections: { density: "comfortable" },
+        expectedSelectionsHash: emptyBaseHash,
+        inFlightSelectionsHash: tweakSelectionsHash({ density: "compact" }, 1),
+      }),
+    ).rejects.toMatchObject({ statusCode: 409 });
   });
 
   it("accepts an exact retry after the requested selections already landed", async () => {

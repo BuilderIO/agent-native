@@ -1,4 +1,5 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, fail } from "@agent-native/core/action";
+import { ensureReviewTables } from "@agent-native/core/review";
 import { and, eq, inArray } from "drizzle-orm";
 import { z } from "zod";
 
@@ -6,10 +7,15 @@ import { getDb, schema } from "../server/db/index.js";
 import { isLocalPlanRuntime } from "../server/lib/local-identity.js";
 import { writePlanLocalFiles } from "../server/lib/local-plan-files.js";
 import {
+  listPlanCommentRows,
+  writePlanCommentRows,
+} from "../server/lib/plan-comments.js";
+import {
   createPlanVersionSnapshot,
   parsePlanVersionSnapshot,
 } from "../server/lib/plan-versions.js";
 import { serializePlanContent } from "../server/plan-content.js";
+import { planSaveConflict } from "../server/plan-save-conflict.js";
 import {
   assertPlanEditor,
   buildPlanHtml,
@@ -65,7 +71,9 @@ export default defineAction({
     const snapshot = parsePlanVersionSnapshot(version.snapshotJson);
     const now = nowIso();
 
-    await db.transaction(async (tx) => {
+    let lostSaveRace = false;
+    await ensureReviewTables();
+    const restoreWrite = db.transaction(async (tx) => {
       const updatedRows = await tx
         .update(schema.plans)
         .set({
@@ -92,12 +100,24 @@ export default defineAction({
         .returning({ id: schema.plans.id });
 
       if (updatedRows.length === 0) {
-        throw new Error(
+        lostSaveRace = true;
+        fail(
           "This plan was updated by someone else while the restore was being prepared. Reload the plan and try restoring again.",
+          { errorCode: "save_conflict", statusCode: 409 },
         );
       }
 
       const survivingSectionIds = new Set(snapshot.sections.map((s) => s.id));
+      await writePlanCommentRows(
+        tx,
+        planId,
+        [],
+        (await listPlanCommentRows(planId))
+          .filter(
+            (row) => row.sectionId && !survivingSectionIds.has(row.sectionId),
+          )
+          .map((row) => ({ id: row.id, sectionId: null, updatedAt: now })),
+      );
       const commentAnchorMap = new Map<string, string>();
       if (survivingSectionIds.size > 0) {
         const anchored = await tx
@@ -178,6 +198,13 @@ export default defineAction({
         createdBy: "agent",
         createdAt: now,
       });
+    });
+    await restoreWrite.catch(async (error) => {
+      if (!lostSaveRace) throw error;
+      const conflict = await planSaveConflict(planId);
+      // A person sees this message, so it stays the one written for them.
+      conflict.message = error.message;
+      throw conflict;
     });
 
     const bundle = await loadPlanBundle(planId);

@@ -25,19 +25,21 @@ import {
   useState,
   type CSSProperties,
   type Ref,
+  type ReactElement,
   type ReactNode,
 } from "react";
 
 import { useFirstRunOnboardingGateOwnsSurface } from "../app/onboarding/first-run-startup-gate-context.js";
-import { Button } from "../ui/button.js";
+import { Button, IconButton } from "../ui/base-ui/button.js";
+import { Callout, CalloutIcon, CalloutText } from "../ui/base-ui/callout.js";
 import {
   Dialog,
   DialogClose,
-  DialogContent,
+  DialogPopup,
   DialogTitle,
   DialogTrigger,
-} from "../ui/dialog.js";
-import { TooltipProvider } from "../ui/tooltip.js";
+} from "../ui/base-ui/dialog.js";
+import { TooltipProvider } from "../ui/base-ui/tooltip.js";
 import { cn } from "../utils.js";
 import { AgentComposerFrame } from "./AgentComposerFrame.js";
 import { IMAGE_ATTACHMENT_ACCEPT } from "./attachment-accept.js";
@@ -61,6 +63,7 @@ import {
 import {
   type ComposerTranslate,
   type EngineModelGroup,
+  type ComposerAgentEngineSource,
   type ComposerAgentEngineState,
   type AgentChatContextItem,
   type ReasoningEffort,
@@ -76,6 +79,7 @@ import {
   type ComposerTextSelection,
   type ComposerImageModelMenu,
   type ComposerSubmitIntent,
+  type ComposerEnterSubmitMode,
   type ComposerDraftSnapshot,
   type TiptapComposerHandle,
   type TiptapComposerProps,
@@ -85,6 +89,7 @@ import {
 import type {
   AgentComposerLayoutVariant,
   MentionItem,
+  MentionPopoverOptions,
   Reference,
   SkillResult,
   SlashCommand,
@@ -100,6 +105,7 @@ const MAX_INLINE_TEXT_FILE_CHARS = 60_000;
 export type PromptComposerFile = File;
 
 export interface PromptComposerSubmitOptions {
+  references?: Reference[];
   intent?: ComposerSubmitIntent;
   steer?: boolean;
   /** Clear the submitted draft once the host owns the message and its failure recovery. */
@@ -122,6 +128,11 @@ export interface PromptComposerProps {
   onRemoveContextItem?: (key: string) => void;
   onInspectContextItem?: (key: string) => void;
   onRetryContextItem?: (key: string) => void;
+  /**
+   * Claims a paste as app context before the composer handles it. Return true
+   * when the paste was taken, so nothing is inserted or attached.
+   */
+  onPasteContext?: (clipboard: DataTransfer) => boolean;
   /** When provided, + opens this shared Add menu; a typed @ also suggests its context sources. */
   contextMenuItems?: readonly ComposerContextMenuItem[];
   /** Called when the user submits the composer. */
@@ -133,9 +144,13 @@ export interface PromptComposerProps {
   ) => void | Promise<void>;
   /** Run the host's empty-composer action when Enter is pressed. */
   onEmptySubmit?: () => void | Promise<void>;
-  /** Return false to stop a submit before it reaches the host runtime. */
+  /**
+   * Return false to stop a submit before it reaches the host runtime. The
+   * signal aborts when the user presses Cancel while the gate is waiting.
+   */
   onBeforeSubmit?: (
-    draft?: ComposerDraftSnapshot,
+    draft: ComposerDraftSnapshot | undefined,
+    signal: AbortSignal,
   ) => boolean | Promise<boolean>;
   onSubmissionPendingChange?: (pending: boolean) => void;
   /**
@@ -156,12 +171,25 @@ export interface PromptComposerProps {
   conversationStarted?: boolean;
   /** Accessible name forwarded to the rich text editor. */
   ariaLabel?: string;
+  /** Enable inline rich-text marks and links. Defaults to false. */
+  richTextEnabled?: boolean;
+  /** Text inserted between blocks and hard breaks when submitting. Defaults to a newline. */
+  textBlockSeparator?: string;
   disabled?: boolean;
   isReferenceTarget?: boolean;
   /** Block all submission paths while allowing draft, file, and context staging. */
   submissionDisabled?: boolean;
+  /**
+   * Where the host's model choice stands. While `pending`, a send is held
+   * with the draft kept and sent once when the state becomes `ready`; `failed`
+   * releases the hold without sending.
+   */
+  modelSelectionState?: "pending" | "failed" | "ready";
+  /** Names the context a send belongs to; a held send is dropped when it changes. */
+  submissionScopeKey?: string;
   /** Require the Agent-Native readiness check for this agent chat composer. */
   requireAgentEngine?: boolean;
+  agentEngineSource?: ComposerAgentEngineSource;
   /** Hide the local setup card when the host shows the same card beside the composer. */
   showMissingApiKeySetup?: boolean;
   /**
@@ -204,12 +232,22 @@ export interface PromptComposerProps {
   clearOnSubmitImmediately?: boolean;
   /** Show the model selector (default: true). */
   showModelSelector?: boolean;
+  /** How Enter submits; `plain` ignores modified Enter while preserving the default for other hosts. */
+  enterSubmitMode?: ComposerEnterSubmitMode;
   /** Controlled open state for hosts that resize around the model picker. */
   modelSelectorOpen?: boolean;
+  /**
+   * Name the selection in the model trigger even while its provider is unset (default false).
+   * See TiptapComposer's modelTriggerNamesSelectionOnly: the picker keeps the connect rows.
+   */
+  modelTriggerNamesSelectionOnly?: boolean;
+  modelTriggerLabel?: string | undefined;
   /** Show the legacy provider-level Auto model option (default: true). */
   showAutoModelOption?: boolean;
   /** Show the voice dictation button. Defaults to DEFAULT_VOICE_DICTATION_ENABLED. */
   voiceEnabled?: boolean;
+  /** Bind dictation to the global mod+d accelerator (default false; see TiptapComposer). */
+  dictationShortcut?: boolean;
   /** Let an empty draft turn Send into the voice-chat button (default: true). Dictation is unaffected. */
   voiceChatEnabled?: boolean;
   /** Starts voice chat from the empty Send slot in place of the provider's default start. */
@@ -228,7 +266,7 @@ export interface PromptComposerProps {
    * Controls the shared "+" affordance. Defaults to upload-only for standalone
    * prompt forms; chat surfaces can opt into the full sidebar menu.
    */
-  plusMenuMode?: "full" | "upload-only" | "terminal" | "hidden";
+  plusMenuMode?: "full" | "upload-only" | "attach-only" | "terminal" | "hidden";
   /** Controls the terminal-specific plus menu when `plusMenuMode` is terminal. */
   terminalModeControl?: ComposerTerminalModeControl;
   /**
@@ -288,7 +326,15 @@ export interface PromptComposerProps {
   availableModels?: EngineModelGroup[];
   /** Whether the external model list is still being resolved. */
   modelListLoading?: boolean;
+  /** Show the chevron after the model name (default true; see TiptapComposer). */
+  modelSelectorChevron?: boolean;
   selectedModel?: string;
+  /**
+   * The model the composer shows before the host controls a selection, for
+   * example "auto". Concrete models stay selectable and a user pick still wins.
+   * Omit it to keep the adapter's server-side default.
+   */
+  defaultModel?: string;
   selectedEngine?: string;
   selectedEffort?: ReasoningEffort;
   onModelChange?: (model: string, engine: string) => void;
@@ -313,6 +359,8 @@ export interface PromptComposerProps {
   onRetryMentionItems?: () => void;
   mentionPopoverDensity?: "default" | "stacked";
   includeDefaultMentionSearch?: boolean;
+  /** Opt-in @ popover tweaks; see `MentionPopoverOptions`. */
+  mentionPopoverOptions?: MentionPopoverOptions;
   onReferencesChange?: (references: Reference[]) => void;
   onEscape?: () => void;
   /** ArrowUp in an empty composer; return true when the last message was recalled. */
@@ -566,19 +614,18 @@ function ImagePreviewLightbox({
 }: {
   src: string | null;
   alt: string;
-  children: ReactNode;
+  children: ReactElement;
 }) {
   const t = useComposerRuntimeAdapters().translate!;
   return (
     <Dialog>
       {/* The trigger is what the dialog hands focus back to on close. */}
-      <DialogTrigger asChild disabled={!src}>
-        {children}
-      </DialogTrigger>
-      <DialogContent
-        hideClose
+      <DialogTrigger disabled={!src} render={children} />
+      <DialogPopup
+        showClose={false}
         aria-describedby={undefined}
-        className="min-h-24 w-auto min-w-24 max-w-[calc(100vw-3rem)] place-items-center gap-0 overflow-hidden p-0"
+        className="min-h-24 w-auto min-w-24 place-items-center gap-0 overflow-hidden"
+        style={{ maxWidth: "calc(100vw - 3rem)", padding: 0 }}
       >
         <DialogTitle className="sr-only">
           {t("agentChat.composer.imagePreview", {
@@ -592,20 +639,22 @@ function ImagePreviewLightbox({
             className="max-h-[calc(100vh-6rem)] max-w-full object-contain"
           />
         ) : null}
-        <DialogClose asChild>
-          <Button
-            type="button"
-            variant="secondary"
-            size="icon-xs"
-            aria-label={t("agentChat.composer.closePreview", {
-              defaultValue: "Close preview",
-            })}
-            className="absolute end-2 top-2 [&_svg]:size-4"
-          >
-            <IconX aria-hidden="true" />
-          </Button>
-        </DialogClose>
-      </DialogContent>
+        <DialogClose
+          render={
+            <IconButton
+              type="button"
+              variant="soft"
+              size="sm"
+              aria-label={t("agentChat.composer.closePreview", {
+                defaultValue: "Close preview",
+              })}
+              className="absolute end-2 top-2"
+            >
+              <IconX aria-hidden="true" />
+            </IconButton>
+          }
+        />
+      </DialogPopup>
     </Dialog>
   );
 }
@@ -659,28 +708,34 @@ export function AttachmentChip({
               defaultValue: "Couldn't read this file",
             });
     return (
-      <div
+      <Callout
         role="status"
+        color="warning"
         title={message}
-        className="agent-composer-attachment-chip group relative inline-flex max-w-[240px] items-center gap-2 rounded-md border border-amber-500/40 bg-amber-500/10 px-2 py-1.5 text-xs"
+        className="agent-composer-attachment-chip max-w-60 items-center"
       >
-        <IconAlertTriangle className="h-4 w-4 shrink-0 text-amber-500" />
-        <span className="flex min-w-0 flex-col">
+        <CalloutIcon>
+          <IconAlertTriangle />
+        </CalloutIcon>
+        <CalloutText className="flex min-w-0 flex-col">
           <span className="truncate font-medium">{attachment.name}</span>
-          <span className="truncate text-muted-foreground">{message}</span>
-        </span>
-        <button
+          <span className="truncate text-fg-muted">{message}</span>
+        </CalloutText>
+        <IconButton
           type="button"
+          variant="ghost"
+          color="warning"
+          size="sm"
           onClick={() => onRemove(attachment.id)}
           aria-label={t("agentChat.composer.removeAttachment", {
             name: attachment.name,
             defaultValue: `Remove ${attachment.name}`,
           })}
-          className="flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded text-muted-foreground hover:text-foreground"
+          className="shrink-0"
         >
           <IconX className="h-3 w-3" />
-        </button>
-      </div>
+        </IconButton>
+      </Callout>
     );
   }
 
@@ -692,24 +747,31 @@ export function AttachmentChip({
     return (
       <div className="relative inline-flex">
         <ImagePreviewLightbox src={src} alt={attachment.name}>
-          <button
+          <Button
             type="button"
+            variant="surface"
+            color="gray"
             aria-label={t("agentChat.composer.previewAttachment", {
               name: attachment.name,
               defaultValue: `Preview ${attachment.name}`,
             })}
-            className="agent-composer-attachment-image group flex h-16 min-w-16 max-w-28 cursor-zoom-in items-center justify-center overflow-hidden rounded-lg border border-border/70 bg-muted/50"
+            className="agent-composer-attachment-image group cursor-zoom-in overflow-hidden"
           >
-            {src ? (
-              <img
-                src={src}
-                alt={attachment.name}
-                className="max-h-full max-w-full object-contain p-1"
-              />
-            ) : null}
-          </button>
+            <span className="flex h-16 min-w-16 max-w-28 items-center justify-center">
+              {src ? (
+                <img
+                  src={src}
+                  alt={attachment.name}
+                  className="max-h-full max-w-full object-contain p-1"
+                />
+              ) : null}
+            </span>
+          </Button>
         </ImagePreviewLightbox>
-        <button
+        <IconButton
+          variant="ghost"
+          size="sm"
+          color="gray"
           type="button"
           onClick={() => onRemove(attachment.id)}
           aria-label={t("agentChat.composer.removeAttachment", {
@@ -717,22 +779,25 @@ export function AttachmentChip({
             defaultValue: `Remove ${attachment.name}`,
           })}
           data-agent-composer-slot="attachment-remove"
-          className="absolute end-1 top-1 flex h-5 w-5 cursor-pointer items-center justify-center rounded-full border border-border/60 bg-background/90 text-muted-foreground hover:text-foreground after:absolute after:-inset-0.5 after:content-['']"
+          className="absolute end-1 top-1 bg-surface-raised"
         >
           <IconX className="h-3 w-3" />
-        </button>
+        </IconButton>
       </div>
     );
   }
 
   return (
-    <div className="agent-composer-attachment-chip group relative inline-flex max-w-[200px] items-center gap-2 rounded-md border border-border/70 bg-muted/50 px-2 py-1.5 text-xs">
-      <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-background agent-kit-micro-copy font-semibold uppercase text-muted-foreground">
+    <div className="agent-composer-attachment-chip group relative inline-flex max-w-[200px] items-center gap-2 rounded-popup border border-line bg-fill-neutral px-2 py-1.5 text-xs">
+      <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-control bg-surface-canvas agent-kit-micro-copy font-semibold uppercase text-fg-muted">
         {attachment.name.split(".").pop() ||
           t("agentChat.composer.file", { defaultValue: "file" })}
       </div>
       <span className="min-w-0 truncate font-medium">{attachment.name}</span>
-      <button
+      <IconButton
+        variant="ghost"
+        size="sm"
+        color="gray"
         type="button"
         onClick={() => onRemove(attachment.id)}
         aria-label={t("agentChat.composer.removeAttachment", {
@@ -740,10 +805,10 @@ export function AttachmentChip({
           defaultValue: `Remove ${attachment.name}`,
         })}
         data-agent-composer-slot="attachment-remove"
-        className="relative flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded text-muted-foreground hover:text-foreground after:absolute after:-inset-0.5 after:content-['']"
+        className="shrink-0"
       >
         <IconX className="h-3 w-3" />
-      </button>
+      </IconButton>
     </div>
   );
 }
@@ -752,8 +817,11 @@ const NO_HIDDEN_ATTACHMENTS: readonly string[] = [];
 
 function PromptAttachmentStrip({
   hiddenIds = NO_HIDDEN_ATTACHMENTS,
+  onRemoved,
 }: {
   hiddenIds?: readonly string[];
+  /** Runs after a chip is removed, so focus has somewhere to land. */
+  onRemoved?: () => void;
 }) {
   const allAttachments = useComposer((state) => state.attachments);
   const attachments = hiddenIds.length
@@ -764,8 +832,9 @@ function PromptAttachmentStrip({
   const handleRemove = useCallback(
     (id: string) => {
       void aui.composer().attachment({ id }).remove();
+      onRemoved?.();
     },
-    [aui],
+    [aui, onRemoved],
   );
 
   if (attachments.length === 0) return null;
@@ -789,14 +858,19 @@ function PromptComposerInner({
   onRemoveContextItem,
   onInspectContextItem,
   onRetryContextItem,
+  onPasteContext,
   contextMenuItems,
   placeholder,
   replyPlaceholder,
   conversationStarted,
   ariaLabel,
+  richTextEnabled,
+  textBlockSeparator,
   disabled,
   isReferenceTarget,
   submissionDisabled,
+  modelSelectionState = "ready",
+  submissionScopeKey,
   showMissingApiKeySetup = true,
   setupCardVisible: hostSetupCardVisible,
   onModelConnectionRequiredChange,
@@ -816,10 +890,14 @@ function PromptComposerInner({
   draftScope,
   preserveDraftOnSubmit = false,
   clearOnSubmitImmediately,
-  showModelSelector = true,
+  showModelSelector: showModelSelectorProp = true,
+  enterSubmitMode = "default",
   modelSelectorOpen,
+  modelTriggerNamesSelectionOnly = false,
+  modelTriggerLabel,
   showAutoModelOption = true,
   voiceEnabled = DEFAULT_VOICE_DICTATION_ENABLED,
+  dictationShortcut = false,
   voiceChatEnabled = true,
   onVoiceChatStart,
   attachmentsEnabled = true,
@@ -836,6 +914,7 @@ function PromptComposerInner({
   initialReferences,
   modeControl,
   requireAgentEngine = false,
+  agentEngineSource,
   planCommand,
   toolbarSlot,
   contextUsageSlot,
@@ -853,7 +932,9 @@ function PromptComposerInner({
   onSlashCommand,
   availableModels,
   modelListLoading,
+  modelSelectorChevron = true,
   selectedModel,
+  defaultModel,
   selectedEngine,
   selectedEffort,
   onModelChange,
@@ -870,6 +951,7 @@ function PromptComposerInner({
   onRetryMentionItems,
   mentionPopoverDensity,
   includeDefaultMentionSearch,
+  mentionPopoverOptions,
   onReferencesChange,
   onEscape,
   onRecallLastMessage,
@@ -893,6 +975,8 @@ function PromptComposerInner({
   const t = adapters.translate!;
   const modelsAdapter = adapters.models!;
   const BuilderSetupCard = modelsAdapter.BuilderSetupCard;
+  const hostChat = adapters.agentChat.useHostChat?.() ?? false;
+  const showModelSelector = showModelSelectorProp && !hostChat;
   const localRef = useRef<TiptapComposerHandle>(null);
   // Keep our own copy of the handle so autofocus and held submits work when
   // the caller passes a callback ref instead of a ref object.
@@ -939,7 +1023,7 @@ function PromptComposerInner({
     enabled: showModelSelector && requestedModelStatusChecksEnabled,
   });
   const composerModel = showModelSelector
-    ? (selectedModel ?? models.selectedModel)
+    ? (selectedModel ?? defaultModel ?? models.selectedModel)
     : undefined;
   const composerEngine = showModelSelector
     ? (selectedEngine ?? models.selectedEngine)
@@ -970,6 +1054,8 @@ function PromptComposerInner({
   const composerModelListLoading =
     showModelSelector &&
     (modelListLoading ?? (availableModels ? false : models.isLoading));
+  const composerModelListUnavailable =
+    showModelSelector && !availableModels && models.isError === true;
   const handleModelChange = showModelSelector
     ? (onModelChange ?? models.onModelChange)
     : undefined;
@@ -978,9 +1064,10 @@ function PromptComposerInner({
     : undefined;
   const readinessEngine = selectedEngine ?? models.selectedEngine;
   const engineStatusChecksEnabled =
-    requireAgentEngine && !isLocalRuntimeEngine(readinessEngine);
+    requireAgentEngine && !hostChat && !isLocalRuntimeEngine(readinessEngine);
   const agentEngineConfigured = modelsAdapter.useAgentEngineConfigured!(
     engineStatusChecksEnabled,
+    agentEngineSource ? { source: agentEngineSource } : undefined,
   );
   const engineState = engineStatusChecksEnabled
     ? agentEngineConfigured.state
@@ -1002,8 +1089,17 @@ function PromptComposerInner({
       (engineState !== "configured" && modelListNeedsConnection));
   const [setupBouncePulse, setSetupBouncePulse] = useState(0);
   const [providerCheckPending, setProviderCheckPending] = useState(false);
+  const [providerSetupRequired, setProviderSetupRequired] = useState(false);
+  const [sendCheckFailed, setSendCheckFailed] = useState(false);
+  const [engineNoticeDismissed, setEngineNoticeDismissed] = useState(false);
+  const [gateAbort, setGateAbort] = useState<AbortController | null>(null);
+  const ProviderSettingsLink = modelsAdapter.ProviderSettingsLink;
   const heldProviderDraftRef = useRef<ComposerDraftSnapshot | null>(null);
   const [heldProviderDraftRevision, setHeldProviderDraftRevision] = useState(0);
+  const [heldModel, setHeldModel] = useState<{
+    draft: ComposerDraftSnapshot;
+    scopeKey: string | undefined;
+  } | null>(null);
   const handleBuilderConnected = useCallback(() => {
     if (typeof window !== "undefined") {
       window.dispatchEvent(new Event("agent-engine:configured-changed"));
@@ -1036,11 +1132,13 @@ function PromptComposerInner({
       return await fetchConfiguredState(true, {
         fresh: false,
         timeoutMs: 10_000,
+        ...(agentEngineSource ? { source: agentEngineSource } : {}),
       });
     } catch {
       return "unavailable" as const;
     }
   }, [
+    agentEngineSource,
     engineStatusChecksEnabled,
     modelsAdapter.fetchAgentEngineConfiguredState,
   ]);
@@ -1048,28 +1146,72 @@ function PromptComposerInner({
     async (
       draft?: Parameters<NonNullable<PromptComposerProps["onBeforeSubmit"]>>[0],
     ) => {
+      if (modelSelectionState === "pending") {
+        if (draft) setHeldModel({ draft, scopeKey: submissionScopeKey });
+        return false;
+      }
       setProviderCheckPending(true);
       try {
         const state = await validateEngineBeforeSubmit();
-        if (state !== "configured") {
-          if (state === "missing") {
-            if (draft) {
-              heldProviderDraftRef.current = draft;
-              setHeldProviderDraftRevision((revision) => revision + 1);
-            }
-            setSetupBouncePulse((pulse) => pulse + 1);
-            onDisabledClick?.();
+        setProviderSetupRequired(state === "missing");
+        setSendCheckFailed(state !== "configured" && state !== "missing");
+        if (state === "missing") {
+          if (draft) {
+            heldProviderDraftRef.current = draft;
+            setHeldProviderDraftRevision((revision) => revision + 1);
           }
+          setSetupBouncePulse((pulse) => pulse + 1);
+          onDisabledClick?.();
+          return false;
+        }
+        if (state !== "configured") {
+          setEngineNoticeDismissed(false);
           return false;
         }
         heldProviderDraftRef.current = null;
-        return onBeforeSubmit ? await onBeforeSubmit(draft) : true;
+        if (!onBeforeSubmit) return true;
+        const controller = new AbortController();
+        setGateAbort(controller);
+        try {
+          return await onBeforeSubmit(draft, controller.signal);
+        } finally {
+          setGateAbort(null);
+        }
       } finally {
         setProviderCheckPending(false);
       }
     },
-    [onBeforeSubmit, onDisabledClick, validateEngineBeforeSubmit],
+    [
+      modelSelectionState,
+      onBeforeSubmit,
+      onDisabledClick,
+      submissionScopeKey,
+      validateEngineBeforeSubmit,
+    ],
   );
+  useEffect(() => {
+    if (engineState !== "configured") return;
+    setProviderSetupRequired(false);
+    setSendCheckFailed(false);
+  }, [engineState]);
+  useEffect(() => {
+    if (!heldModel) return;
+    if (
+      isReferenceTarget === false ||
+      heldModel.scopeKey !== submissionScopeKey
+    ) {
+      setHeldModel(null);
+      return;
+    }
+    if (modelSelectionState === "pending") return;
+    setHeldModel(null);
+    if (modelSelectionState === "failed") return;
+    const target = localRef.current;
+    const current = target?.getDraftSnapshot?.();
+    if (current && sameComposerDraft(heldModel.draft, current)) {
+      void target?.submit?.();
+    }
+  }, [heldModel, isReferenceTarget, modelSelectionState, submissionScopeKey]);
   useEffect(() => {
     const held = heldProviderDraftRef.current;
     if (engineState !== "configured" || !held) return;
@@ -1084,15 +1226,19 @@ function PromptComposerInner({
   const [optimisticAttachmentIds, setOptimisticAttachmentIds] = useState<
     readonly string[]
   >(NO_HIDDEN_ATTACHMENTS);
-  const [engineNoticeDismissed, setEngineNoticeDismissed] = useState(false);
   useEffect(() => {
-    if (engineState !== "unavailable") setEngineNoticeDismissed(false);
-  }, [engineState]);
+    if (engineState !== "unavailable" && !composerModelListUnavailable) {
+      setEngineNoticeDismissed(false);
+    }
+  }, [composerModelListUnavailable, engineState]);
+  const modelListNotice = composerModelListUnavailable && !sendCheckFailed;
   const retryEngineStatus = useCallback(() => {
+    setSendCheckFailed(false);
     if (typeof window !== "undefined") {
       window.dispatchEvent(new Event("agent-engine:configured-changed"));
     }
   }, []);
+  const focusComposer = useCallback(() => localRef.current?.focus(), []);
   const firstRunOwnsSurface = useFirstRunOnboardingGateOwnsSurface();
   useEffect(() => {
     if (!autoFocus || composerDisabled || firstRunOwnsSurface) return;
@@ -1119,6 +1265,7 @@ function PromptComposerInner({
         inlineTextAttachments,
       });
       await onSubmit(finalText, files, references, {
+        references,
         intent: submitOptions?.intent ?? "immediate",
         ...(submitOptions?.steer ? { steer: true } : {}),
         onLocalSubmit: submitOptions?.onLocalSubmit,
@@ -1181,14 +1328,51 @@ function PromptComposerInner({
             : undefined
         }
       >
-        {engineState === "unavailable" && !engineNoticeDismissed ? (
+        {gateAbort ? (
           <ComposerNotice
-            noticeId="provider-status-unavailable"
+            role="status"
+            noticeId="waiting-to-send"
             actions={
               <Button
                 type="button"
                 variant="outline"
-                size="xs"
+                size="sm"
+                onClick={() => gateAbort.abort()}
+              >
+                {t("composer.cancelSend")}
+              </Button>
+            }
+          >
+            {t("composer.buildingDesignChanges")}
+          </ComposerNotice>
+        ) : null}
+        {providerSetupRequired ? (
+          <ComposerNotice
+            role="alert"
+            noticeId="provider-setup-required"
+            actions={ProviderSettingsLink ? <ProviderSettingsLink /> : null}
+            onDismiss={() => setProviderSetupRequired(false)}
+            dismissLabel={t("agentChat.common.dismiss")}
+          >
+            {t("agentChat.setup.connectToChat")}
+          </ComposerNotice>
+        ) : null}
+        {(sendCheckFailed ||
+          ((composerModelListUnavailable || engineState === "unavailable") &&
+            !setupCardVisible)) &&
+        !engineNoticeDismissed ? (
+          <ComposerNotice
+            role={sendCheckFailed ? "alert" : undefined}
+            noticeId={
+              modelListNotice
+                ? "model-list-unavailable"
+                : "provider-status-unavailable"
+            }
+            actions={
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
                 onClick={retryEngineStatus}
               >
                 {t("agentChat.common.retry")}
@@ -1197,16 +1381,26 @@ function PromptComposerInner({
             onDismiss={() => setEngineNoticeDismissed(true)}
             dismissLabel={t("agentChat.common.dismiss")}
           >
-            {t("agentChat.setup.providerStatusUnavailable")}
+            {t(
+              modelListNotice
+                ? "agentChat.setup.modelListUnavailable"
+                : "agentChat.setup.providerStatusUnavailable",
+            )}
           </ComposerNotice>
         ) : null}
-        <PromptAttachmentStrip hiddenIds={optimisticAttachmentIds} />
+        <PromptAttachmentStrip
+          hiddenIds={optimisticAttachmentIds}
+          onRemoved={focusComposer}
+        />
         <TiptapComposer
+          richTextEnabled={richTextEnabled}
+          textBlockSeparator={textBlockSeparator}
           contextItems={contextItems}
           contextMenuItems={contextMenuItems}
           onRemoveContextItem={onRemoveContextItem}
           onInspectContextItem={onInspectContextItem}
           onRetryContextItem={onRetryContextItem}
+          onPasteContext={onPasteContext}
           attachmentsEnabled={attachmentsEnabled}
           onAttachmentRequest={onAttachmentRequest}
           contextButtonTooltipDisabled={contextButtonTooltipDisabled}
@@ -1216,8 +1410,13 @@ function PromptComposerInner({
           isReferenceTarget={isReferenceTarget}
           contextControlsDisabled={engineSubmissionBlocked}
           submissionDisabled={submissionDisabled}
-          sendButtonDisabled={sendButtonDisabled || providerCheckPending}
-          sendButtonBusy={submitting || providerCheckPending}
+          enterSubmitMode={enterSubmitMode}
+          sendButtonDisabled={
+            sendButtonDisabled || providerCheckPending || heldModel !== null
+          }
+          sendButtonBusy={
+            submitting || providerCheckPending || heldModel !== null
+          }
           submitting={submitting}
           willQueue={willQueue}
           queuesBehindSubmission={queuesBehindSubmission}
@@ -1266,6 +1465,7 @@ function PromptComposerInner({
           includeDefaultSlashSkills={includeDefaultSlashSkills}
           onSlashCommand={onSlashCommand}
           voiceEnabled={voiceEnabled}
+          dictationShortcut={dictationShortcut}
           voiceChatEnabled={voiceChatEnabled}
           onVoiceChatStart={onVoiceChatStart}
           onTextChange={onTextChange}
@@ -1274,6 +1474,7 @@ function PromptComposerInner({
           onRetryMentionItems={onRetryMentionItems}
           mentionPopoverDensity={mentionPopoverDensity}
           includeDefaultMentionSearch={includeDefaultMentionSearch}
+          mentionPopoverOptions={mentionPopoverOptions}
           onReferencesChange={onReferencesChange}
           onEscape={onEscape}
           onRecallLastMessage={onRecallLastMessage}
@@ -1291,11 +1492,15 @@ function PromptComposerInner({
           agentOnly={agentOnly}
           showAutoModelOption={showAutoModelOption}
           modelListLoading={composerModelListLoading}
+          modelListUnavailable={composerModelListUnavailable}
+          modelSelectorChevron={modelSelectorChevron}
           onModelChange={handleModelChange}
           onEffortChange={handleEffortChange}
           onAgentChange={onAgentChange}
           onModelSelectorOpenChange={onModelSelectorOpenChange}
           providerConnectStatusEnabled={resolvedModelStatusChecksEnabled}
+          modelTriggerNamesSelectionOnly={modelTriggerNamesSelectionOnly}
+          modelTriggerLabel={modelTriggerLabel}
           onConnectProvider={onConnectProvider}
           onConnectLocalRuntime={onConnectLocalRuntime}
           imageModelMenu={imageModelMenu}
@@ -1339,7 +1544,7 @@ function PromptComposerRuntime(props: PromptComposerProps) {
   );
 
   return (
-    <TooltipProvider delayDuration={200}>
+    <TooltipProvider delay={200}>
       <AssistantRuntimeProvider runtime={runtime}>
         <ThreadPrimitive.Root
           className="contents"

@@ -1,6 +1,12 @@
 import { useActionMutation } from "@agent-native/core/client/hooks";
 import type { ContentDatabaseNavigationPageResponse } from "@shared/api";
 import {
+  isLocalSourceDirectoryId,
+  localSourceDirectoryId,
+  parentLocalSourceDirectory,
+  parseLocalSourceDirectoryId,
+} from "@shared/local-source-directory";
+import {
   matchQuery,
   useQueryClient,
   type Query,
@@ -20,6 +26,16 @@ type ActionMutationSuccessArgs<TData, TVariables> = Parameters<
 
 export type ContentQueryTarget = QueryKey | QueryFilters;
 
+/**
+ * What search reads: its results and the titles it ranks at once. A write that
+ * changes a page's title or place makes both stale. Same-tab writes don't sync,
+ * so the write names them; the titles then reload when the menu next opens.
+ */
+export const SEARCH_QUERY_KEYS = [
+  ["action", "search-documents"],
+  ["action", "list-document-titles"],
+] as const;
+
 export type ContentMutationInvalidation<TData, TVariables> =
   | readonly ContentQueryTarget[]
   | ((
@@ -32,7 +48,7 @@ export type ContentMutationInvalidation<TData, TVariables> =
  * already refetching cancels that request and starts it again.
  */
 export function invalidateContentQueries(
-  queryClient: Pick<QueryClient, "invalidateQueries">,
+  queryClient: Pick<QueryClient, "getQueryCache" | "invalidateQueries">,
   targets: readonly ContentQueryTarget[],
 ) {
   if (targets.length === 0) return;
@@ -41,9 +57,18 @@ export function invalidateContentQueries(
       ? { queryKey: target as QueryKey }
       : (target as QueryFilters),
   );
-  void queryClient.invalidateQueries({
-    predicate: (query) => filters.some((filter) => matchQuery(filter, query)),
-  });
+  const predicate = (query: Query) =>
+    filters.some((filter) => matchQuery(filter, query));
+  for (const query of queryClient.getQueryCache().findAll({ predicate })) {
+    if (
+      query.state.data === undefined &&
+      query.state.fetchStatus === "fetching" &&
+      query.isActive()
+    ) {
+      void query.cancel({ silent: true });
+    }
+  }
+  void queryClient.invalidateQueries({ predicate });
 }
 
 /**
@@ -130,7 +155,24 @@ function navigationBranchListsAny(
   const data = query.state.data as
     | ContentDatabaseNavigationPageResponse
     | undefined;
+  if (
+    data?.groups?.some((group) =>
+      group.page.items.some((item) => documentIds.has(item.documentId)),
+    ) === true
+  ) {
+    return true;
+  }
   return data?.items?.some((item) => documentIds.has(item.documentId)) === true;
+}
+
+function navigationReadIsGrouped(query: Pick<Query, "queryKey" | "state">) {
+  const navigation = queryParams(query)?.navigation as
+    | { group?: unknown }
+    | undefined;
+  const data = query.state.data as
+    | ContentDatabaseNavigationPageResponse
+    | undefined;
+  return navigation?.group !== undefined || data?.groups !== undefined;
 }
 
 /** The cached sidebar branches (parent and collection) that list any of `documentIds`. */
@@ -190,6 +232,13 @@ export function contentNavigationBranchFilter({
       ) {
         return true;
       }
+      if (
+        parents.size > 0 &&
+        navigationReadIsGrouped(query) &&
+        (!databaseId || branch.databaseId === databaseId)
+      ) {
+        return true;
+      }
       return listed.size > 0 && navigationBranchListsAny(query, listed);
     },
   };
@@ -217,10 +266,66 @@ export function contentNavigationContextFilter(
 }
 
 /**
+ * Navigation contexts with a page in `databaseId`: a path entry's `hasChildren`
+ * follows that collection's view and rows. A read with no data yet could be in
+ * any collection, and may already have read the old view.
+ */
+export function contentNavigationContextInDatabaseFilter(
+  databaseId: string,
+): QueryFilters {
+  return {
+    queryKey: ["action", "get-content-navigation-context"],
+    predicate: (query) => {
+      const data = query.state.data as
+        | { path?: Array<{ databaseId?: string | null }> }
+        | undefined;
+      return (
+        !data ||
+        data.path?.some((entry) => entry.databaseId === databaseId) === true
+      );
+    },
+  };
+}
+
+/**
  * Reads of a space's Files collection as a collection: the local-files tree,
  * the Files page and its table views. Their Parent column follows every page's
  * placement, which the sidebar's paged branches do not cover.
  */
+export function contentLocalFolderBranchesFilter(
+  databaseId: string,
+): QueryFilters {
+  return {
+    queryKey: navigationQueryKey,
+    predicate: (query) => {
+      const branch = navigationBranch(query);
+      return (
+        branch?.databaseId === databaseId &&
+        typeof branch.parentId === "string" &&
+        isLocalSourceDirectoryId(branch.parentId)
+      );
+    },
+  };
+}
+
+function contentTopAndLocalFolderBranchesFilter(
+  databaseId: string | null | undefined,
+): QueryFilters {
+  return {
+    queryKey: navigationQueryKey,
+    predicate: (query) => {
+      const branch = navigationBranch(query);
+      return (
+        !!branch &&
+        (!databaseId || branch.databaseId === databaseId) &&
+        (branch.parentId === null ||
+          (typeof branch.parentId === "string" &&
+            isLocalSourceDirectoryId(branch.parentId)))
+      );
+    },
+  };
+}
+
 export function contentFilesCollectionFilter(): QueryFilters {
   return {
     queryKey: ["action"],
@@ -247,30 +352,84 @@ export function contentSpaceFilesDatabaseId(
   return undefined;
 }
 
+/** The parents that cached branches and breadcrumb paths name for `documentIds`. */
+function cachedParents(
+  queryClient: Pick<QueryClient, "getQueryCache">,
+  documentIds: readonly string[],
+  branches: readonly NavigationBranch[],
+): string[] {
+  const ids = new Set(documentIds);
+  const parents = new Set<string>(
+    branches.flatMap((branch) =>
+      typeof branch.parentId === "string" ? [branch.parentId] : [],
+    ),
+  );
+  for (const query of queryClient
+    .getQueryCache()
+    .findAll({ queryKey: ["action", "get-content-navigation-context"] })) {
+    const data = query.state.data as
+      | { path?: Array<{ id?: string; parentId?: string | null }> }
+      | undefined;
+    for (const entry of data?.path ?? []) {
+      if (entry.id && ids.has(entry.id) && entry.parentId) {
+        parents.add(entry.parentId);
+      }
+    }
+  }
+  return [...parents];
+}
+
 /**
  * Targets for a write that changes pages where they stand (a rename, or a copy
  * placed beside them): every loaded page of the branches that list them, since
- * a sorted branch can move a row to another page, and any path through them.
+ * a sorted branch can move a row to another page, and any path through them or
+ * their parents, since a new title can change whether a page passes a name
+ * filter (a path entry carries `hasChildren`).
  */
 export function contentRowTargets(
   queryClient: Pick<QueryClient, "getQueryCache">,
   documentIds: readonly string[],
 ): ContentQueryTarget[] {
+  const branches = branchesListing(queryClient, documentIds);
+  const parents = cachedParents(queryClient, documentIds, branches);
+  const folders = withFolderAncestors(parents.filter(isLocalSourceDirectoryId));
+  const unplaced = branches.length === 0 && parents.length === 0;
   return [
     contentNavigationBranchFilter({
-      documentIds,
-      branches: branchesListing(queryClient, documentIds),
+      documentIds: [...documentIds, ...folders],
+      parentIds: folders.length > 0 ? [...folders, null] : [],
+      databaseId:
+        branches
+          .map((branch) => branch.databaseId)
+          .find((id): id is string => typeof id === "string") ?? null,
+      branches,
     }),
-    contentNavigationContextFilter(documentIds),
+    contentNavigationContextFilter([...documentIds, ...parents]),
+    ...(unplaced ? [contentTopAndLocalFolderBranchesFilter(null)] : []),
   ];
+}
+
+function withFolderAncestors(ids: readonly string[]): string[] {
+  const all = new Set(ids);
+  for (const id of ids) {
+    for (
+      let folder = parseLocalSourceDirectoryId(id);
+      folder;
+      folder = parentLocalSourceDirectory(folder)
+    ) {
+      all.add(localSourceDirectoryId(folder));
+    }
+  }
+  return [...all];
 }
 
 /**
  * Targets for a write that adds, removes, or reparents pages: every loaded
  * page of the branches that list them now, the children of each destination
  * parent, the rows of the old and new parents (their expand control follows
- * `hasChildren`), and any breadcrumb path through the pages. Call it before the
- * write's own cache updates take the pages out of their current branches.
+ * `hasChildren`), and any breadcrumb path through the pages or those parents
+ * (a path entry carries `hasChildren` too). Call it before the write's own
+ * cache updates take the pages out of their current branches.
  */
 export function contentPlacementTargets(
   queryClient: Pick<QueryClient, "getQueryCache">,
@@ -281,26 +440,27 @@ export function contentPlacementTargets(
   }: {
     documentIds: readonly string[];
     parentIds?: readonly (string | null)[];
-    databaseId?: string | null;
+    databaseId?: string | null | undefined;
   },
 ): ContentQueryTarget[] {
   const current = branchesListing(queryClient, documentIds);
   const currentDatabaseId = current.find(
     (branch) => typeof branch.databaseId === "string",
   )?.databaseId as string | undefined;
+  const parents = withFolderAncestors([
+    ...cachedParents(queryClient, documentIds, current),
+    ...parentIds.filter((id): id is string => id !== null),
+  ]);
+  const unplaced =
+    current.length === 0 && parents.length === 0 && parentIds.length === 0;
   return [
     contentNavigationBranchFilter({
-      documentIds: [
-        ...documentIds,
-        ...current.flatMap((branch) =>
-          typeof branch.parentId === "string" ? [branch.parentId] : [],
-        ),
-        ...parentIds.filter((id): id is string => id !== null),
-      ],
+      documentIds: [...documentIds, ...parents],
       parentIds,
       databaseId: databaseId ?? currentDatabaseId,
       branches: current,
     }),
-    contentNavigationContextFilter(documentIds),
+    contentNavigationContextFilter([...documentIds, ...parents]),
+    ...(unplaced ? [contentTopAndLocalFolderBranchesFilter(databaseId)] : []),
   ];
 }

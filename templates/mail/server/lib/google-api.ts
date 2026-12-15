@@ -1,5 +1,6 @@
 import {
   acquireGmailQuota,
+  assertGmailTokenNotCoolingDown,
   GmailQuotaAccountUnavailableError,
   GmailQuotaCooldownError,
   markGmailQuotaSuccess,
@@ -271,7 +272,7 @@ export async function googleFetch(
   const maxRetries = 3;
   const method = requestOptions.method?.toUpperCase() ?? "GET";
   const canRetry = method === "GET" || method === "HEAD";
-  const gmailRequest = url.includes("gmail.googleapis.com");
+  const gmailRequest = new URL(url).hostname === "gmail.googleapis.com";
 
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
     signal?.throwIfAborted();
@@ -340,7 +341,7 @@ export async function googleFetch(
       }
     }
 
-    if (!res.ok && isQuotaError(res.status, data)) {
+    if (gmailRequest && !res.ok && isQuotaError(res.status, data)) {
       const cooldownMs = parseRetryAfterMs(res.headers) ?? QUOTA_COOLDOWN_MS;
       let effectiveCooldownMs = cooldownMs;
       try {
@@ -717,7 +718,16 @@ export function gmailStopWatch(accessToken: string): Promise<null> {
   return googleFetch(`${GMAIL_BASE}/stop`, accessToken, { method: "POST" });
 }
 
+export interface GmailBatchResult {
+  id: string;
+  data: ReturnType<typeof JSON.parse>;
+  error?: string;
+  status?: number;
+  errorBody?: unknown;
+}
+
 const GMAIL_BATCH_URL = "https://gmail.googleapis.com/batch/gmail/v1";
+const MAX_PARTS_PER_GMAIL_BATCH_REQUEST = 10;
 
 async function gmailBatchGet(
   accessToken: string,
@@ -726,7 +736,7 @@ async function gmailBatchGet(
   buildPath: (id: string) => string,
   lane: GmailQuotaLane,
   signal?: AbortSignal,
-): Promise<Array<{ id: string; data: any; error?: string }>> {
+): Promise<GmailBatchResult[]> {
   signal?.throwIfAborted();
   if (ids.length === 0) return [];
 
@@ -736,7 +746,7 @@ async function gmailBatchGet(
     for (let i = 0; i < ids.length; i += maxIdsPerBatch) {
       chunks.push(ids.slice(i, i + maxIdsPerBatch));
     }
-    const results: Array<{ id: string; data: any; error?: string }> = [];
+    const results: GmailBatchResult[] = [];
     for (const chunk of chunks) {
       const part = await gmailBatchGet(
         accessToken,
@@ -756,8 +766,32 @@ async function gmailBatchGet(
     ids.length * costPerItem,
     lane,
   );
-  signal?.throwIfAborted();
 
+  const results: GmailBatchResult[] = [];
+  for (let i = 0; i < ids.length; i += MAX_PARTS_PER_GMAIL_BATCH_REQUEST) {
+    if (i > 0) await assertGmailTokenNotCoolingDown(accessToken);
+    const part = await sendGmailBatch(
+      accessToken,
+      ids.slice(i, i + MAX_PARTS_PER_GMAIL_BATCH_REQUEST),
+      buildPath,
+      signal,
+    );
+    results.push(...part);
+  }
+  await markGmailQuotaSuccessAfterResponse(
+    accessToken,
+    clearCooldownAfterSuccess,
+  );
+  return results;
+}
+
+async function sendGmailBatch(
+  accessToken: string,
+  ids: string[],
+  buildPath: (id: string) => string,
+  signal?: AbortSignal,
+): Promise<GmailBatchResult[]> {
+  signal?.throwIfAborted();
   const boundary = `batch_${Math.random().toString(36).slice(2)}${Date.now().toString(36)}`;
   const CRLF = "\r\n";
   const parts: string[] = [];
@@ -816,7 +850,11 @@ async function gmailBatchGet(
   }
 
   const parsed = parseBatchResponse(respText, respBoundary, ids);
-  const quotaPart = parsed.find((part) => isQuotaErrorText(part.error));
+  const quotaPart = parsed.find(
+    (part) =>
+      isQuotaErrorText(part.error) ||
+      (part.status !== undefined && isQuotaError(part.status, part.errorBody)),
+  );
   if (quotaPart) {
     const cooldownMs = await tripGmailQuotaCooldown(
       accessToken,
@@ -824,10 +862,6 @@ async function gmailBatchGet(
     );
     throw new GmailQuotaCooldownError(cooldownMs);
   }
-  await markGmailQuotaSuccessAfterResponse(
-    accessToken,
-    clearCooldownAfterSuccess,
-  );
   return parsed;
 }
 
@@ -837,7 +871,7 @@ export async function gmailBatchGetMessages(
   format?: "full" | "metadata" | "minimal",
   lane: GmailQuotaLane = "interactive",
   signal?: AbortSignal,
-): Promise<Array<{ id: string; data: any; error?: string }>> {
+): Promise<GmailBatchResult[]> {
   const formatQs = format ? `?format=${format}` : "";
   return gmailBatchGet(
     accessToken,
@@ -855,7 +889,7 @@ export async function gmailBatchGetThreads(
   format?: "full" | "metadata" | "minimal",
   metadataHeaders?: string[],
   lane: GmailQuotaLane = "interactive",
-): Promise<Array<{ id: string; data: any; error?: string }>> {
+): Promise<GmailBatchResult[]> {
   const query = metadataQs(format, metadataHeaders);
   return gmailBatchGet(
     accessToken,
@@ -870,10 +904,12 @@ function parseBatchResponse(
   text: string,
   boundary: string,
   ids: string[],
-): Array<{ id: string; data: any; error?: string }> {
-  const results: Array<{ id: string; data: any; error?: string }> = ids.map(
-    (id) => ({ id, data: null, error: "No response part" }),
-  );
+): GmailBatchResult[] {
+  const results: GmailBatchResult[] = ids.map((id) => ({
+    id,
+    data: null,
+    error: "No response part",
+  }));
 
   const marker = `--${boundary}`;
   const rawParts = text.split(marker);
@@ -927,6 +963,7 @@ function parseBatchResponse(
           id: ids[slot],
           data: null,
           error: `Failed to parse JSON: ${e?.message || String(e)}`,
+          status,
         };
         continue;
       }
@@ -941,6 +978,8 @@ function parseBatchResponse(
         id: ids[slot],
         data: null,
         error: `HTTP ${status}: ${msg}`,
+        status,
+        errorBody: parsed,
       };
     }
   }
@@ -978,6 +1017,25 @@ export function peopleListOtherContacts(
   } = {},
 ) {
   return googleFetch(`${PEOPLE_BASE}/otherContacts${qs(params)}`, accessToken);
+}
+
+export function calendarListEvents(
+  accessToken: string,
+  calendarId: string,
+  params: {
+    q?: string;
+    timeMin?: string;
+    timeMax?: string;
+    singleEvents?: "true";
+    orderBy?: "startTime";
+    maxResults?: number;
+    pageToken?: string;
+  },
+) {
+  return googleFetch(
+    `${CALENDAR_BASE}/calendars/${encodeURIComponent(calendarId)}/events${qs(params)}`,
+    accessToken,
+  );
 }
 
 export function calendarGetEvent(

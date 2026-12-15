@@ -1,4 +1,12 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterAll,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 const mocks = vi.hoisted(() => ({
   getDashboard: vi.fn(),
@@ -78,6 +86,14 @@ function dashboardWith(sql: string) {
 }
 
 describe("update-dashboard validates against the scope's active sink", () => {
+  beforeAll(() => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+  });
+
+  afterAll(() => {
+    vi.unstubAllEnvs();
+  });
+
   beforeEach(() => {
     mocks.getDashboard.mockReset();
     mocks.upsertDashboard.mockClear();

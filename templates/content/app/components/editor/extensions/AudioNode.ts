@@ -1,14 +1,18 @@
 import { Node } from "@tiptap/core";
+import type { EditorView } from "@tiptap/pm/view";
 import { ReactNodeViewRenderer } from "@tiptap/react";
 import { defaultMarkdownSerializer } from "prosemirror-markdown";
 
 import { AudioBlock } from "./AudioBlock";
+import { blankMediaWithoutReact } from "./media-without-react";
 
 export interface ContentAudioOptions {
   HTMLAttributes: Record<string, unknown>;
   documentId?: string;
   canMutateMedia?: () => boolean;
-  onAudioComment?: (quotedText: string, offsetTop: number) => void;
+  refuseUpload?: () => boolean;
+  /** Starts a comment on the whole audio clip at `pos` in `view`. */
+  onAudioComment?: (view: EditorView, pos: number, offsetTop: number) => void;
 }
 
 function normalizedAudioWidth(value: unknown): number | null {
@@ -60,6 +64,7 @@ export const AudioNode = Node.create<ContentAudioOptions>({
       HTMLAttributes: {},
       documentId: undefined,
       canMutateMedia: undefined,
+      refuseUpload: undefined,
       onAudioComment: undefined,
     };
   },
@@ -126,6 +131,10 @@ export const AudioNode = Node.create<ContentAudioOptions>({
 
   addNodeView() {
     return ReactNodeViewRenderer(AudioBlock);
+  },
+
+  addProseMirrorPlugins() {
+    return [blankMediaWithoutReact(this.name)];
   },
 
   addStorage() {

@@ -33,6 +33,7 @@ import {
   subscribeDownloaded,
   useClipsChromeExtensionEnabled,
 } from "@/lib/capture-install-options";
+import { desktopDownloadPath } from "@/lib/desktop-download";
 import { cn } from "@/lib/utils";
 
 function useHasDownloadedDesktopApp(): boolean {
@@ -84,7 +85,7 @@ export function DesktopPlatformIcon(
   return <DesktopIcon {...props} />;
 }
 
-function InstallOptionsContent({ desktopHref = "/download" }) {
+function InstallOptionsContent({ desktopHref = desktopDownloadPath }) {
   const t = useT();
   const chromeAvailable = Boolean(clipsChromeExtensionUrl);
   return (
@@ -99,7 +100,9 @@ function InstallOptionsContent({ desktopHref = "/download" }) {
             {t("captureInstall.desktopTitle")}
           </span>
           <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">
-            {t("captureInstall.desktopDescription")}
+            {t("downloadRoute.downloadFor", {
+              platform: "macOS (Apple Silicon)",
+            })}
           </span>
         </span>
       </a>
@@ -146,7 +149,7 @@ export function CaptureInstallButton({
   children,
   downloadedChildren,
   className,
-  desktopHref = "/download",
+  desktopHref = desktopDownloadPath,
   align = "center",
   side = "bottom",
   ...buttonProps
@@ -198,7 +201,7 @@ export function CaptureInstallButton({
 export function CaptureInstallMenu({
   children,
   className,
-  desktopHref = "/download",
+  desktopHref = desktopDownloadPath,
   size = "sm",
   variant = "ghost",
   ...buttonProps
@@ -244,7 +247,7 @@ export function CaptureInstallMenu({
       <DropdownMenuContent align="center" className="w-52">
         <DropdownMenuItem asChild>
           <a href={appPath(desktopHref)} className="gap-2">
-            {t("recordRoute.downloadDesktopApp")}
+            {t("downloadRoute.pageTitle")}
           </a>
         </DropdownMenuItem>
         {chromeExtensionEnabled && clipsChromeExtensionUrl ? (
@@ -259,7 +262,7 @@ export function CaptureInstallMenu({
             </a>
           </DropdownMenuItem>
         ) : (
-          <DropdownMenuItem disabled className="gap-2">
+          <DropdownMenuItem disabled>
             {t("recordRoute.getChromeExtension")}
           </DropdownMenuItem>
         )}
@@ -272,7 +275,7 @@ export function CaptureInstallInlineLink({
   children,
   downloadedChildren,
   className,
-  desktopHref = "/download",
+  desktopHref = desktopDownloadPath,
   align = "start",
   side = "bottom",
 }: CaptureInstallInlineLinkProps) {

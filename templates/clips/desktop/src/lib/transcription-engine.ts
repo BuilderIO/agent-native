@@ -5,6 +5,12 @@ import { allocateVoiceRunId } from "./voice-dictation-lifecycle";
 
 export type TranscriptSource = "mic" | "system";
 export type TranscriptionEngine = "whisper" | "macos-native";
+/**
+ * A model the on-device engine runs instead of Whisper. A meeting waits for
+ * it to load, and uses Whisper when its file isn't downloaded or fails to
+ * load, so a meeting never waits on a download.
+ */
+export type LocalTranscriptionModel = "parakeet";
 
 export interface TranscriptSegment {
   startMs: number;
@@ -236,7 +242,7 @@ function browserLocale(): string {
   return navigator.language || "en-US";
 }
 
-function isUnavailableSelectedMicrophoneError(error: unknown): boolean {
+export function isUnavailableSelectedMicrophoneError(error: unknown): boolean {
   const message = error instanceof Error ? error.message : String(error);
   return /selected microphone .+ is not available/i.test(message);
 }
@@ -245,6 +251,7 @@ function isTerminalTranscriptionStartError(error: unknown): boolean {
   const message = error instanceof Error ? error.message : String(error);
   return (
     message === "speech-engine-busy-dictation" ||
+    message === "speech-engine-busy-meeting" ||
     message === "speech-engine-start-superseded"
   );
 }
@@ -281,10 +288,12 @@ export async function restartTranscriptionEngine(
   engine: TranscriptionEngine,
   mic?: MicSelection,
   captureSystem: boolean = true,
-  voiceProcessing: boolean = false,
   emitPartials: boolean = true,
   runId: number = allocateVoiceRunId(),
+  localModel: LocalTranscriptionModel | null = null,
+  yieldToActive: boolean = false,
 ): Promise<void> {
+  const yieldArgs = yieldToActive ? { yieldToActive: true } : {};
   if (engine === "whisper") {
     await invoke("audio_transcription_start", {
       meetingId: null,
@@ -292,10 +301,11 @@ export async function restartTranscriptionEngine(
       micDeviceId: mic?.deviceId || null,
       micDeviceLabel: mic?.label || null,
       captureSystem,
-      voiceProcessing,
       emitPartials,
       owner: "meeting",
       runId,
+      engine: localModel,
+      ...yieldArgs,
     });
   } else {
     await invoke("native_speech_start", {
@@ -304,6 +314,7 @@ export async function restartTranscriptionEngine(
       micDeviceLabel: mic?.label || null,
       owner: "meeting",
       runId,
+      ...yieldArgs,
     });
   }
 }
@@ -311,15 +322,17 @@ export async function restartTranscriptionEngine(
 export async function startTranscriptionEngine(opts: {
   mic?: MicSelection;
   captureSystem?: boolean;
-  voiceProcessing?: boolean;
   emitPartials?: boolean;
   runId?: number;
   canContinue?: () => boolean;
+  localModel?: LocalTranscriptionModel | null;
+  yieldToActive?: boolean;
 }): Promise<TranscriptionEngine> {
   const captureSystem = opts.captureSystem ?? true;
-  const voiceProcessing = opts.voiceProcessing ?? false;
   const emitPartials = opts.emitPartials ?? true;
   const runId = opts.runId ?? allocateVoiceRunId();
+  const localModel = opts.localModel ?? null;
+  const yieldToActive = opts.yieldToActive ?? false;
   const assertCanContinue = () => {
     if (opts.canContinue && !opts.canContinue()) {
       throw new Error("transcription-start-cancelled");
@@ -331,9 +344,10 @@ export async function startTranscriptionEngine(opts: {
       "whisper",
       opts.mic,
       captureSystem,
-      voiceProcessing,
       emitPartials,
       runId,
+      localModel,
+      yieldToActive,
     );
     return "whisper";
   } catch (err) {
@@ -358,9 +372,10 @@ export async function startTranscriptionEngine(opts: {
           "whisper",
           undefined,
           captureSystem,
-          voiceProcessing,
           emitPartials,
           runId,
+          localModel,
+          yieldToActive,
         );
         return "whisper";
       } catch (defaultMicErr) {
@@ -381,9 +396,10 @@ export async function startTranscriptionEngine(opts: {
         "macos-native",
         fallbackMic,
         true,
-        false,
         true,
         runId,
+        null,
+        yieldToActive,
       );
       return "macos-native";
     } catch (fallbackErr) {
@@ -399,15 +415,34 @@ export async function startTranscriptionEngine(opts: {
   }
 }
 
+export interface TranscriptionStopResult {
+  /**
+   * The first failure the stopped run reported, such as a microphone that
+   * sent no usable audio. Its transcript is then missing speech.
+   */
+  failure: string | null;
+}
+
+function whisperStopResult(payload: unknown): TranscriptionStopResult {
+  const failure = (payload as { failure?: unknown } | null)?.failure;
+  if (failure === null || typeof failure === "string") return { failure };
+  return {
+    failure:
+      "Local Whisper stopped without reporting whether it captured all the audio.",
+  };
+}
+
 export async function stopTranscriptionEngine(
   engine: TranscriptionEngine,
   runId: number,
-): Promise<void> {
+): Promise<TranscriptionStopResult> {
   if (engine === "whisper") {
-    await invoke("audio_transcription_stop", { owner: "meeting", runId });
-    return;
+    return whisperStopResult(
+      await invoke("audio_transcription_stop", { owner: "meeting", runId }),
+    );
   }
   await invoke("native_speech_stop", { owner: "meeting", runId });
+  return { failure: null };
 }
 
 export async function resetTranscriptionTimeline(

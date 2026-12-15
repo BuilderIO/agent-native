@@ -50,10 +50,11 @@ describe("Clips transactional email registration", () => {
     expect(() => registerClipsEmails()).not.toThrow();
 
     expect(getTransactionalEmail("clips.removed-definition")).toBeUndefined();
+    // oracle-change: Clips' own access-request email was removed; Core's access-requested email replaces it.
     expect(
       listTransactionalEmails().filter((email) =>
         email.id.startsWith("clips."),
       ),
-    ).toHaveLength(10);
+    ).toHaveLength(9);
   });
 });

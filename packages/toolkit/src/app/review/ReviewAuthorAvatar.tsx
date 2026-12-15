@@ -20,7 +20,7 @@ export interface ReviewAuthorAvatarProps {
     | (Pick<ReviewAgentIdentity, "kind"> & { label?: string | undefined })
     | null
     | undefined;
-  size?: 16 | 24 | 32 | undefined;
+  size?: 16 | 20 | 24 | 32 | undefined;
   /** Hides the avatar from assistive tech when the person's name sits beside it. */
   decorative?: boolean | undefined;
   className?: string | undefined;
@@ -40,6 +40,7 @@ const FALLBACK_BACKGROUNDS = [
 
 const SIZES = {
   16: { box: "size-4", text: "text-[9px]", mark: "size-3", letters: 1 },
+  20: { box: "size-5", text: "text-[10px]", mark: "size-3.5", letters: 2 },
   24: { box: "size-6", text: "text-[10px]", mark: "size-4", letters: 2 },
   32: { box: "size-8", text: "text-xs", mark: "size-5", letters: 2 },
 } as const;

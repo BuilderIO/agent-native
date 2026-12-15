@@ -2,29 +2,55 @@ import {
   resolveOgFontFiles,
   runWithRequestContext,
 } from "@agent-native/core/server";
+import {
+  describeFunnelOutcomeProblems,
+  resolveDashboardFunnelRows,
+} from "@agent-native/toolkit/dashboard/dashboard-funnel";
+import { resolveDualAxis } from "@agent-native/toolkit/dashboard/dual-axis";
+import { formatDollars } from "@agent-native/toolkit/dashboard/format-dollars";
+import {
+  EMPTY_DURATION,
+  formatDuration,
+  isEmptyDuration,
+} from "@agent-native/toolkit/dashboard/format-duration";
+import {
+  metricComparison,
+  type MetricComparison,
+} from "@agent-native/toolkit/dashboard/metric-comparison";
+import { resolvePanelEvents } from "@agent-native/toolkit/dashboard/panel-events";
+import {
+  chartPointLimit,
+  isStackedConfig,
+  limitChartRows,
+  orderPanelSeries,
+  resolveSeriesColors,
+  seriesColorSlots,
+  type ChartPointLimit,
+} from "@agent-native/toolkit/dashboard/panel-render-contract";
+import {
+  pivotRows,
+  timeRangeDays,
+} from "@agent-native/toolkit/dashboard/pivot";
+import {
+  isExtendedChartType,
+  type ChartValueFormatter,
+  type ColumnFormat,
+  type SqlDashboardConfig,
+  type PanelEvent,
+  type SqlPanel,
+  type TableColumnConfig,
+} from "@agent-native/toolkit/dashboard/sql-dashboard-types";
+import { numberTableColumns } from "@agent-native/toolkit/dashboard/table-columns";
+import {
+  labelSubtotalRows,
+  subtotalLevel,
+} from "@agent-native/toolkit/dashboard/table-subtotals";
 
-import { resolveDualAxis } from "../../app/pages/adhoc/sql-dashboard/dual-axis";
 import {
   interpolate,
   panelTimeRange,
   type PanelTimeRange,
 } from "../../app/pages/adhoc/sql-dashboard/interpolate";
-import {
-  pivotRows,
-  timeRangeDays,
-} from "../../app/pages/adhoc/sql-dashboard/pivot";
-import type {
-  ChartValueFormatter,
-  ColumnFormat,
-  SqlDashboardConfig,
-  PanelEvent,
-  SqlPanel,
-  TableColumnConfig,
-} from "../../app/pages/adhoc/sql-dashboard/types";
-import {
-  describeFunnelOutcomeProblems,
-  resolveDashboardFunnelRows,
-} from "../../shared/dashboard-funnel";
 import { DASHBOARD_REPORT_ACTION_TIMEOUT_MS } from "../../shared/dashboard-report-timeouts.js";
 import {
   dataNoteInRange,
@@ -34,31 +60,16 @@ import {
   type DataNote,
   type DataNoteTone,
 } from "../../shared/data-notes";
-import { formatDollars } from "../../shared/format-dollars";
-import {
-  EMPTY_DURATION,
-  formatDuration,
-  isEmptyDuration,
-} from "../../shared/format-duration";
 import { panelEventsWithKeyDates } from "../../shared/key-dates";
-import {
-  metricComparison,
-  type MetricComparison,
-} from "../../shared/metric-comparison";
-import { resolvePanelEvents } from "../../shared/panel-events";
-import {
-  chartPointLimit,
-  limitChartRows,
-  orderPanelSeries,
-  resolveSeriesColors,
-  seriesColorSlots,
-  type ChartPointLimit,
-} from "../../shared/panel-render-contract";
 import {
   MAX_CONCURRENT_FIRST_PARTY_SQL_QUERIES,
   MAX_CONCURRENT_SQL_QUERIES,
 } from "../../shared/sql-query-limits";
-import { numberTableColumns } from "../../shared/table-columns";
+import {
+  readTrafficFilterValue,
+  TRAFFIC_FILTER_ID,
+  type TrafficEnvironment,
+} from "../../shared/traffic-environment";
 import type { DashboardPanelSource } from "./dashboard-panel-query";
 import {
   buildPanelQuery,
@@ -175,6 +186,7 @@ async function fetchOnePanel(
   vars: Record<string, string>,
   ctx: { userEmail: string; orgId: string | null },
   timeoutMs: number,
+  dashboardId: string,
 ): Promise<ReportPanelData> {
   const source = panel.source as DashboardPanelSource;
   let query: string;
@@ -183,7 +195,26 @@ async function fetchOnePanel(
   } catch (error) {
     return { status: "query-failed", message: describeError(error) };
   }
-  return runResolvedPanel({ source, query, ctx, timeoutMs });
+  // Only the report's own saved filters choose its traffic, not the
+  // dashboard's default: a report saved without one keeps reading all traffic.
+  let trafficEnvironment: TrafficEnvironment | undefined;
+  try {
+    trafficEnvironment = readTrafficFilterValue(vars[TRAFFIC_FILTER_ID]);
+  } catch (error) {
+    return { status: "query-failed", message: describeError(error) };
+  }
+  return runResolvedPanel({
+    source,
+    query,
+    ctx,
+    timeoutMs,
+    usageAttribution: {
+      workload: "dashboard-report",
+      dashboardId,
+      panelId: panel.id,
+    },
+    ...(trafficEnvironment ? { trafficEnvironment } : {}),
+  });
 }
 
 export async function fetchReportPanelData(args: {
@@ -253,6 +284,7 @@ export async function fetchReportPanelData(args: {
             vars,
             ctx,
             Math.min(perPanelTimeoutMs, remaining),
+            args.snapshot.dashboardId,
           ),
         );
       }
@@ -687,13 +719,16 @@ function dataNoteLines(notes: readonly DataNote[]): {
   };
 }
 
-function renderMetricHtml(
+/** A metric tile's value as the dashboard shows it, and its change line. */
+export function metricReading(
   panel: SqlPanel,
   rows: Array<Record<string, unknown>>,
-): { html: string; text: string } {
-  if (rows.length === 0) {
-    return { html: noteHtml("No rows returned."), text: "No rows returned." };
-  }
+): {
+  valueColumn: string;
+  raw: unknown;
+  value: string;
+  line: { html: string; text: string } | null;
+} {
   const valueColumn = detectMetricValueColumn(rows[0], panel.config?.yKey);
   const raw =
     rows.length > 1 && isNumericLike(rows[0][valueColumn])
@@ -708,6 +743,17 @@ function renderMetricHtml(
     formatValue: (change) => formatMetricValue(change, format),
   });
   const line = comparison ? comparisonLine(comparison, format) : null;
+  return { valueColumn, raw, value, line };
+}
+
+function renderMetricHtml(
+  panel: SqlPanel,
+  rows: Array<Record<string, unknown>>,
+): { html: string; text: string } {
+  if (rows.length === 0) {
+    return { html: noteHtml("No rows returned."), text: "No rows returned." };
+  }
+  const { value, line } = metricReading(panel, rows);
   return {
     html: `<p style="margin:0;font-size:30px;font-weight:700;color:${TEXT_COLOR};">${escapeHtml(value)}</p>${line ? line.html : ""}`,
     text: line ? `${value}\n${line.text}` : value,
@@ -797,21 +843,41 @@ function renderTableHtml(
   if (rows.length === 0) {
     return { html: noteHtml("No rows returned."), text: "No rows returned." };
   }
+  // As on the dashboard: the rollup level column is hidden, and subtotal
+  // rows are labeled, bold, and left out of number-column detection.
+  const subtotalKey = panel.config?.subtotalKey || undefined;
   const rowKeys = new Set(Object.keys(rows[0]));
   const configured = (panel.config?.columns ?? []).filter(
-    (column) => !column.hidden && rowKeys.has(column.key),
+    (column) =>
+      !column.hidden && column.key !== subtotalKey && rowKeys.has(column.key),
   );
   const columns: TableColumnConfig[] = configured.length
     ? configured
-    : Object.keys(rows[0]).map((key) => ({ key }));
+    : [...rowKeys].filter((key) => key !== subtotalKey).map((key) => ({ key }));
 
   const configLimit = panel.config?.limit;
   const limit = Math.min(
     configLimit ?? EMAIL_TABLE_ROW_CAP,
     EMAIL_TABLE_ROW_CAP,
   );
-  const visible = rows.slice(0, limit);
-  const numberColumns = numberTableColumns(columns, rows);
+  const visible = subtotalKey
+    ? labelSubtotalRows(
+        rows.slice(0, limit),
+        subtotalKey,
+        columns.map((column) => column.key),
+        "Total",
+      )
+    : rows.slice(0, limit);
+  const numberColumns = numberTableColumns(
+    columns,
+    subtotalKey
+      ? rows.filter((row) => subtotalLevel(row, subtotalKey) === 0)
+      : rows,
+  );
+  const rowWeight = (row: Record<string, unknown>) =>
+    subtotalKey && subtotalLevel(row, subtotalKey) > 0
+      ? "font-weight:600;"
+      : "";
   // Unformatted numbers get thousands separators, as on the dashboard.
   const cellText = (value: unknown, column: TableColumnConfig) =>
     formatCell(
@@ -835,7 +901,7 @@ function renderTableHtml(
             const href = safeLinkHref(
               column.linkKey ? row[column.linkKey] : raw,
             );
-            return `<td style="${CELL_STYLE}">${
+            return `<td style="${CELL_STYLE}${rowWeight(row)}">${
               href
                 ? `<a href="${escapeHtml(href)}" style="color:#2563eb;">${escapeHtml(formatted)}</a>`
                 : escapeHtml(formatted)
@@ -843,7 +909,7 @@ function renderTableHtml(
           }
           return `<td style="${
             numberColumns.has(column.key) ? NUMBER_CELL_STYLE : CELL_STYLE
-          }">${escapeHtml(formatted)}</td>`;
+          }${rowWeight(row)}">${escapeHtml(formatted)}</td>`;
         })
         .join("");
       return `<tr>${cells}</tr>`;
@@ -1095,7 +1161,9 @@ async function renderChartBlock(args: {
       height: CHART_HEIGHT,
       events: input.events,
       bands: input.bands,
-      ...(panel.config?.stacked === true ? { stacked: true } : {}),
+      ...(isStackedConfig(panel.config, panel.chartType)
+        ? { stacked: true }
+        : {}),
     });
     const png = await rasterizeChartPng(svg, CHART_WIDTH * CHART_RASTER_SCALE);
     const slug =
@@ -1343,13 +1411,18 @@ export async function renderReportEmail(args: {
             ? renderHeatmapHtml(panel, rows)
             : renderTableHtml(panel, rows);
 
+    // Emailed reports draw only the chart types report-chart-svg knows; the
+    // rest arrive as their rows, and the reader must be told it isn't the chart.
+    const tableFallback = isExtendedChartType(panel.chartType)
+      ? `The dashboard draws this as a ${panel.chartType.replace("-", " ")} chart; emailed reports show its rows.`
+      : "";
     blocks.push({
       panelId: panel.id,
       html: panelCardHtml(
         panel,
-        `${rendered.html}${description ? noteHtml(description) : ""}${truncatedNote}${notesInRange.html}`,
+        `${rendered.html}${tableFallback ? noteHtml(tableFallback) : ""}${description ? noteHtml(description) : ""}${truncatedNote}${notesInRange.html}`,
       ),
-      text: `${panel.title}\n${rendered.text}${notesInRange.text}`,
+      text: `${panel.title}\n${tableFallback ? `${tableFallback}\n` : ""}${rendered.text}${notesInRange.text}`,
     });
   }
 

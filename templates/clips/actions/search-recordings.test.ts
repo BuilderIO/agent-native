@@ -13,6 +13,7 @@ import {
 } from "vitest";
 
 import * as schema from "../server/db/schema.js";
+import { reviewComments } from "../server/lib/recording-comments.js";
 
 vi.mock("@agent-native/core", () => ({
   defineAction: (options: unknown) => options,
@@ -78,16 +79,16 @@ async function seedMatch(
     updatedAt: now,
   });
   if (source === "comment")
-    await db.insert(schema.recordingComments).values({
+    await db.insert(reviewComments).values({
       id: "comment-" + id,
-      organizationId: "fake-workspace",
-      recordingId: id,
-      threadId: "thread-" + id,
+      resourceType: "recording",
+      resourceId: id,
+      threadId: "comment-" + id,
+      status: "open",
+      anchorJson: JSON.stringify({ videoTimestampMs: 1000 }),
       authorEmail: "owner@example.test",
-      content: "Fake needle discussion " + id,
-      videoTimestampMs: 1000,
+      body: "Fake needle discussion " + id,
       createdAt: now,
-      updatedAt: now,
     });
   if (source === "transcript")
     await db.insert(schema.recordingTranscripts).values({
@@ -100,19 +101,25 @@ async function seedMatch(
       updatedAt: now,
     });
 }
+it("searches without opening an app view in chat", () => {
+  expect((action as { mcpApp?: unknown }).mcpApp).toEqual({
+    compactCatalog: true,
+  });
+});
+
 describe("recording search with PostgreSQL queries", () => {
   beforeAll(async () => {
     db = drizzle(client, { schema });
     for (const table of [
       schema.recordings,
       schema.recordingTranscripts,
-      schema.recordingComments,
+      reviewComments,
     ])
       await createQueryTable(table);
     vi.spyOn(Date, "now").mockReturnValue(Date.parse(now));
   });
   beforeEach(async () => {
-    await db.delete(schema.recordingComments);
+    await db.delete(reviewComments);
     await db.delete(schema.recordingTranscripts);
     await db.delete(schema.recordings);
   });
@@ -318,6 +325,50 @@ describe("recording search with PostgreSQL queries", () => {
       );
     },
   );
+  it.each([
+    {
+      email: "viewer@example.test",
+      password: "fake-stored-hash",
+      visible: false,
+    },
+    {
+      email: "OWNER@example.test",
+      password: "fake-stored-hash",
+      visible: true,
+    },
+    { email: "viewer@example.test", password: "", visible: true },
+    { email: "viewer@example.test", password: null, visible: true },
+  ])(
+    "applies password access to comment snippets: %j",
+    async ({ email, password, visible }) => {
+      await seedMatch("comment", "protected-recording", null, { password });
+      const result = await action.run({ query: "needle", limit: 30 }, {
+        userEmail: email,
+      } as never);
+      expect(result.results.map((row) => row.id)).toEqual(
+        visible ? ["protected-recording"] : [],
+      );
+    },
+  );
+
+  it("filters protected comment snippets before the result limit", async () => {
+    await seedMatch("comment", "protected-first", null, {
+      password: "fake-stored-hash",
+    });
+    await seedMatch("comment", "readable-second", null);
+    const result = await action.run({ query: "needle", limit: 1 }, {
+      userEmail: "viewer@example.test",
+    } as never);
+    expect(
+      result.results.map((row) => ({ id: row.id, snippet: row.snippet })),
+    ).toEqual([
+      {
+        id: "readable-second",
+        snippet: "Fake needle discussion readable-second",
+      },
+    ]);
+  });
+
   it.each(["title", "transcript"] as const)(
     "keeps %s matches available with comments disabled",
     async (source) => {
@@ -330,4 +381,10 @@ describe("recording search with PostgreSQL queries", () => {
       expect(result.results.map((row) => row.id)).toEqual(["fake-recording"]);
     },
   );
+
+  it("tells agents to use navigate to show filtered results in the Library UI", () => {
+    expect(action.description).toMatch(/navigate/i);
+    expect(action.description).toMatch(/library/i);
+    expect(action.description).toMatch(/search/i);
+  });
 });

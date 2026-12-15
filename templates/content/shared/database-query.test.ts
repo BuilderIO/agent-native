@@ -16,12 +16,15 @@ import {
   contentDatabaseFilterOperatorsForType,
   contentDatabaseFilterToday,
   contentDatabaseFilterTree,
+  contentDatabasePersonFilterValues,
   contentDatabaseRelativeDateRange,
   contentDatabaseRelativeDateRangeToken,
+  contentDatabaseSortOrder,
   contentDatabaseTableQueryUsesProperties,
   materializeContentDatabaseFilterGroupModes,
   withContentDatabaseFilterGroupMode,
 } from "./database-query";
+import type { DocumentPropertyType, DocumentPropertyValue } from "./properties";
 
 function item(id: string, title: string, date: string): ContentDatabaseItem {
   return {
@@ -1317,5 +1320,275 @@ describe("content database filter today", () => {
       filterMode: "and",
     }).map((row) => row.document.id);
     expect(ids).toEqual(["morning", "whole-day", "evening"]);
+  });
+});
+
+function sortedRow(
+  id: string,
+  type: DocumentPropertyType,
+  value: DocumentPropertyValue | undefined,
+): ContentDatabaseItem {
+  const row = item(id, id, "2026-01-01");
+  return {
+    ...row,
+    properties:
+      value === undefined
+        ? []
+        : [
+            {
+              ...dateProperty,
+              definition: {
+                ...dateProperty.definition,
+                id: "value",
+                name: "Value",
+                type,
+              },
+              value,
+            },
+          ],
+  };
+}
+
+function sortedIds(
+  type: DocumentPropertyType,
+  rows: Array<[string, DocumentPropertyValue | undefined]>,
+  direction: "asc" | "desc" = "asc",
+) {
+  const definition = {
+    ...dateProperty,
+    definition: { ...dateProperty.definition, id: "value", type },
+  };
+  return applyContentDatabaseTableQuery(
+    rows.map(([id, value]) => sortedRow(id, type, value)),
+    [definition],
+    {
+      search: "",
+      filters: [],
+      sorts: [{ key: "value", label: "Value", direction }],
+      filterMode: "and",
+    },
+  ).map((row) => row.document.id);
+}
+
+// The sort controls name each direction after this order ("Old → new"), so
+// each case pins the end an ascending sort starts from.
+describe("content database sort order", () => {
+  it("names the order a sort puts each property type in", () => {
+    expect(contentDatabaseSortOrder("name", undefined)).toBe("text");
+    expect(contentDatabaseSortOrder("value", "select")).toBe("text");
+    expect(contentDatabaseSortOrder("value", "rollup")).toBe("number");
+    expect(contentDatabaseSortOrder("value", "created_time")).toBe("date");
+    expect(contentDatabaseSortOrder("value", "checkbox")).toBe("checkbox");
+    expect(contentDatabaseSortOrder("value", "formula")).toBe("other");
+    expect(contentDatabaseSortOrder("value", null)).toBe("other");
+  });
+
+  it("sorts text A to Z, numbers low to high and dates old to new", () => {
+    expect(
+      sortedIds("text", [
+        ["banana", "banana"],
+        ["apple", "Apple"],
+      ]),
+    ).toEqual(["apple", "banana"]);
+    // Digits inside text sort by value, as "A → Z" does in file managers.
+    expect(
+      sortedIds("text", [
+        ["ten", "Step 10"],
+        ["two", "Step 2"],
+      ]),
+    ).toEqual(["two", "ten"]);
+    expect(
+      sortedIds("number", [
+        ["ten", 10],
+        ["nine", 9],
+      ]),
+    ).toEqual(["nine", "ten"]);
+    expect(
+      sortedIds("date", [
+        ["march", { start: "2026-03-01" }],
+        ["january", { start: "2026-01-15" }],
+      ]),
+    ).toEqual(["january", "march"]);
+  });
+
+  it("sorts unset checkboxes with the unchecked ones, unchecked first", () => {
+    const rows: Array<[string, DocumentPropertyValue | undefined]> = [
+      ["checked", true],
+      ["unset", undefined],
+      ["unchecked", false],
+      ["cleared", null],
+    ];
+
+    expect(sortedIds("checkbox", rows)).toEqual([
+      "unset",
+      "unchecked",
+      "cleared",
+      "checked",
+    ]);
+    expect(sortedIds("checkbox", rows, "desc")).toEqual([
+      "checked",
+      "unset",
+      "unchecked",
+      "cleared",
+    ]);
+  });
+});
+
+describe("content database Form column filters", () => {
+  const formProperty = {
+    definition: {
+      ...dateProperty.definition,
+      id: "form",
+      name: "Form",
+      type: "form_response",
+    },
+    value: null,
+    editable: false,
+  } satisfies DocumentProperty;
+
+  function answered(
+    id: string,
+    response: string[] | null,
+  ): ContentDatabaseItem {
+    return {
+      ...item(id, id, "2026-11-30"),
+      properties: [{ ...formProperty, value: response }],
+    };
+  }
+
+  const items = [
+    answered("intake-anonymous", ["intake", "Sleep study intake", "anonymous"]),
+    answered("intake-sam", ["intake", "Sleep study intake", "sam@lab.example"]),
+    answered("follow-up", ["follow-up", "Follow-up", "anonymous"]),
+    answered("typed", null),
+  ];
+
+  function matching(filter: Omit<ContentDatabaseFilter, "key" | "label">) {
+    return applyContentDatabaseTableQuery(items, [formProperty], {
+      search: "",
+      filters: [{ key: "form", label: "Form", ...filter }],
+      sorts: [],
+      filterMode: "and",
+    }).map((row) => row.document.id);
+  }
+
+  it("keeps only one form's answers when filtered by that form", () => {
+    expect(matching({ operator: "contains", value: "intake" })).toEqual([
+      "intake-anonymous",
+      "intake-sam",
+    ]);
+    expect(matching({ operator: "does_not_equal", value: "intake" })).toEqual([
+      "follow-up",
+      "typed",
+    ]);
+  });
+
+  it("tells answers from records made any other way", () => {
+    expect(matching({ operator: "is_empty", value: "" })).toEqual(["typed"]);
+    expect(matching({ operator: "is_not_empty", value: "" })).toHaveLength(3);
+  });
+
+  it("offers a form's choice operators", () => {
+    expect(contentDatabaseFilterOperatorsForType("form_response")).toEqual([
+      "contains",
+      "does_not_equal",
+      "is_empty",
+      "is_not_empty",
+    ]);
+  });
+});
+
+describe("content database Me filters", () => {
+  const ownerProperty = {
+    definition: {
+      ...dateProperty.definition,
+      id: "owner",
+      name: "Owner",
+      type: "person",
+    },
+    value: null,
+    editable: true,
+  } satisfies DocumentProperty;
+
+  function owned(id: string, owners: string[] | null): ContentDatabaseItem {
+    return {
+      ...item(id, id, "2026-12-03"),
+      properties: [{ ...ownerProperty, value: owners }],
+    };
+  }
+
+  const items = [
+    owned("ada", ["ada@example.com"]),
+    owned("lin", ["Lin@Example.com"]),
+    owned("both", ["ada@example.com", "lin@example.com"]),
+    owned("nobody", null),
+  ];
+
+  function matching(
+    operator: ContentDatabaseFilter["operator"],
+    people: string[],
+    viewerEmail: string | null,
+  ) {
+    return applyContentDatabaseTableQuery(
+      items,
+      [ownerProperty],
+      {
+        search: "",
+        filters: [
+          {
+            key: "owner",
+            label: "Owner",
+            operator,
+            value: JSON.stringify(people),
+          },
+        ],
+        sorts: [],
+        filterMode: "and",
+      },
+      { viewerEmail },
+    ).map((row) => row.document.id);
+  }
+
+  it("reads Me as whoever opens the view", () => {
+    expect(matching("contains", ["@me"], "ada@example.com")).toEqual([
+      "ada",
+      "both",
+    ]);
+    expect(matching("contains", ["@ME"], " LIN@example.com ")).toEqual([
+      "lin",
+      "both",
+    ]);
+  });
+
+  it("matches no one as Me when nobody is signed in", () => {
+    expect(matching("contains", ["@me"], null)).toEqual([]);
+    expect(matching("does_not_equal", ["@me"], "")).toEqual([
+      "ada",
+      "lin",
+      "both",
+      "nobody",
+    ]);
+  });
+
+  it("combines Me with other people and with is not", () => {
+    expect(
+      matching("contains", ["@me", "lin@example.com"], "ada@example.com"),
+    ).toEqual(["ada", "lin", "both"]);
+    expect(matching("does_not_equal", ["@me"], "ada@example.com")).toEqual([
+      "lin",
+      "nobody",
+    ]);
+  });
+
+  it("keeps an email filter on that one person, whoever reads it", () => {
+    expect(
+      matching("contains", ["ada@example.com"], "lin@example.com"),
+    ).toEqual(["ada", "both"]);
+    expect(
+      contentDatabasePersonFilterValues(
+        JSON.stringify(["@me", "Ada@example.com", "lin@example.com"]),
+        "ADA@example.com",
+      ),
+    ).toEqual(["ada@example.com", "lin@example.com"]);
   });
 });

@@ -1,8 +1,9 @@
 import { useActionMutation } from "@agent-native/core/client/hooks";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { CanvasFrameGeometryById } from "@shared/canvas-frames";
+import { pruneDesignVariantSets } from "@shared/deleted-file-metadata";
 import type { QueryClient } from "@tanstack/react-query";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import type { ElementInfo } from "@/components/design/types";
 import type { ClipboardContentLineage } from "@/lib/clipboard-content-lineage";
@@ -27,8 +28,10 @@ import {
 } from "@/pages/design-editor/history";
 import type { DesignFile } from "@/pages/design-editor/types";
 
+import { designMetadataQueryKey } from "../design-query-key";
+
 export interface DeleteFilesArgs {
-  activeFile: DesignFile;
+  activeFile: DesignFile | undefined;
   canvasFrameGeometryById: CanvasFrameGeometryById;
   clearRedoStacks: () => void;
   designDataJsonRef: RefObject<Record<string, unknown>>;
@@ -146,7 +149,7 @@ export async function runDeleteFiles(
   };
   const selectionRevisionAtStart = selectionRevisionRef?.current;
   const nextGeometry = cloneCanvasFrameGeometry(canvasFrameGeometryById);
-  const designQueryKey = ["action", "get-design", { id }] as const;
+  const designQueryKey = designMetadataQueryKey(id);
   const previousDesignQuery = queryClient.getQueryData?.(designQueryKey);
   const recordDeletionHistory = options?.recordDeletionHistory === true;
   if (recordDeletionHistory) {
@@ -393,7 +396,7 @@ export async function runDeleteFiles(
       ];
     } else {
       clearPendingHistory?.();
-      toast.error(t("common.genericError"));
+      toast.add({ type: "error", title: t("common.genericError") });
     }
   }
 
@@ -422,29 +425,59 @@ export async function runDeleteFiles(
       queryKey: ["action", "get-design"],
     });
     if (rejected) {
-      toast.error(
-        rejected.reason instanceof Error
-          ? rejected.reason.message
-          : t("common.genericError"),
-      );
+      toast.add({
+        type: "error",
+        title:
+          rejected.reason instanceof Error
+            ? rejected.reason.message
+            : t("common.genericError"),
+      });
     }
     if (recordDeletionHistory) clearPendingHistory?.();
   }
 
-  if (recordDeletionHistory) {
-    fileHistoryMutationPendingRef.current = false;
-    for (const fileId of deletedIds)
-      latestClipboardMutationContentRef.current.delete(fileId);
+  try {
+    if (
+      serverDeletedFileSnapshots.some((file) => file.variantMemberships?.length)
+    ) {
+      await queryClient.cancelQueries({
+        queryKey: designQueryKey,
+        exact: true,
+      });
+      const pruneMemberships = (data: Record<string, unknown>) => {
+        let sets = data.designVariantSets;
+        for (const fileId of deletedIds)
+          sets = pruneDesignVariantSets(sets, fileId);
+        return { ...data, designVariantSets: sets };
+      };
+      designDataJsonRef.current = pruneMemberships(designDataJsonRef.current);
+      queryClient.setQueryData(
+        designQueryKey,
+        (current: { data?: string | null } | undefined) =>
+          current?.data
+            ? {
+                ...current,
+                data: JSON.stringify(
+                  pruneMemberships(JSON.parse(current.data)),
+                ),
+              }
+            : current,
+      );
+    }
+  } finally {
+    if (recordDeletionHistory) {
+      fileHistoryMutationPendingRef.current = false;
+      for (const fileId of deletedIds)
+        latestClipboardMutationContentRef.current.delete(fileId);
+    }
+    options?.onMutationSettled?.(
+      deletedFiles,
+      failedFiles,
+      serverDeletedFileSnapshots,
+    );
+    if (!fileHistoryMutationPendingRef.current) {
+      onFileHistoryMutationSettled?.();
+    }
+    syncUndoRedoState();
   }
-  options?.onMutationSettled?.(
-    deletedFiles,
-    failedFiles,
-    serverDeletedFileSnapshots,
-  );
-  if (!fileHistoryMutationPendingRef.current) {
-    onFileHistoryMutationSettled?.();
-  }
-  syncUndoRedoState();
-
-  syncUndoRedoState();
 }

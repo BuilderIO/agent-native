@@ -93,12 +93,12 @@ Auth 是通过 auth 服务器插件中的 `autoMountAuth(app)` 自动配置的�
 一些标志对此进行了调整；完整详细信息位于 [Environment Variables](#environment-variables) 表中：
 
 - `AGENT_NATIVE_DISABLE_AUTO_DEV_ACCOUNT=1` — 使用本地开发中的普通注册页面而不是自动开发帐户。
-- `AUTH_DISABLED=true` — 完全跳过登录/注册，并以一个共享用户身份运行每个请求（仅限本地开发/预览/演示，切勿与真实用户一起进行生产）。
+- `AUTH_DISABLED=true` — 完全跳过登录/注册，并以一个共享用户身份运行每个请求。仅限在环回（`localhost`）服务器上进行本地开发；切勿在托管预览、演示或生产环境中设置。
 - `AUTH_MODE=local` — 仅影响 CLI/代理身份（开发用户 `pnpm action` 运行时的身份）；它**不是**浏览器登录绕过。
 
 <Callout id="doc-block-18jli2j" tone="warning">
 
-`AUTH_DISABLED=true` runs **every request as one shared user**. Use it only for local dev, previews, or demos — never in production with real users, where it would expose all data to anyone.
+`AUTH_DISABLED=true` 会让**每个请求都以同一个共享用户身份登录**，因此任何能访问该服务器的人都拥有完全访问权限。仅在环回（`localhost`）服务器上进行本地开发时使用。托管预览、演示和生产环境需要真正的登录；对于 QA 预览，`AUTH_SKIP_EMAIL_VERIFICATION=1` 可以免去等待邮件，而无需关闭身份验证。
 
 </Callout>
 
@@ -340,6 +340,74 @@ export default createAuthPlugin({
 
 自定义身份验证还必须配置可选回调 `AuthOptions.getBrowserSession`，用于 UI 功能和浏览器审批。它接收 `H3Event` 并返回 `AuthSession | null`，与 `getSession` 相同，但只能读取浏览器 Cookie，绝不能读取 bearer token、查询 token 或其他标头。没有此显式 hook 时，这些仅限浏览器的操作会返回 `401`。
 
+使用自定义 `getSession` 时，框架没有自己的登录表单。`POST /_agent-native/auth/login` 返回 `501`，`/_agent-native/auth/logout` 只清除框架自己的 Cookie，因此用户通过身份验证提供商的浏览器 SDK 登录和退出。以下两个选项控制登录文档：
+
+- `loginHtml`：一个完整的 HTML 文档，在 `/sign-in`、`/login`、`/signup` 和旧版 `/_agent-native/sign-in` 上提供；访客未登录时，MCP Connect 和 OAuth 授权等框架页面也会返回它。所有访客拿到的都是 CDN 缓存的同一份副本，所以请保持静态，并在浏览器 JavaScript 中检查会话。匿名访客访问私有页面时，会带着编码在查询参数中的目标地址到达 `/sign-in`；`@agent-native/core/shared` 中的 `signInJourneyInlineScript()` 负责解码并校验它，用法见下方示例。未设置 `loginHtml` 时，这些路径显示 "Sign in is not configured" 页面。
+- `rootAuth`：同时在 `/` 上提供登录文档，并附带一个脚本，把已登录的访客带到应用的主页路径。设置了 `loginHtml` 时默认为 `true`；主页路径为 `/` 或处于共享身份验证的工作区时不起作用。
+
+这两个选项也适用于 Better Auth：此时 `loginHtml` 替换内置登录页，设置了 `marketing` 时 `rootAuth` 也默认为 `true`。
+
+### Clerk 示例 {#byoa-clerk}
+
+Clerk 的浏览器 SDK 负责让用户登录，并把 Clerk 的 `__session` Cookie 保存在你的应用域名上。服务端 `getSession` 在 API 和框架请求中用 `@clerk/backend` 校验这个 Cookie；SSR 从不调用它。先把邮箱加入 Clerk 的会话令牌（Clerk Dashboard，**Sessions**，**Customize session token**），值为 `{"primaryEmail": "{{user.primary_email_address}}"}`，这样每个请求的校验都不需要额外调用 Clerk API。
+
+```ts filename="server/plugins/auth.ts"
+import { createClerkClient } from "@clerk/backend";
+import {
+  createAuthPlugin,
+  readDeployCredentialEnv,
+} from "@agent-native/core/server";
+import { signInJourneyInlineScript } from "@agent-native/core/shared";
+
+const publishableKey = readDeployCredentialEnv("CLERK_PUBLISHABLE_KEY");
+const frontendApi = readDeployCredentialEnv("CLERK_FRONTEND_API");
+const clerk = createClerkClient({
+  secretKey: readDeployCredentialEnv("CLERK_SECRET_KEY"),
+  publishableKey,
+});
+
+async function clerkSession(request: Request) {
+  const state = await clerk.authenticateRequest(request, {
+    authorizedParties: ["https://app.example.com"],
+  });
+  if (!state.isAuthenticated) return null;
+  const email = state.toAuth().sessionClaims.primaryEmail;
+  return typeof email === "string" ? { email } : null;
+}
+
+export default createAuthPlugin({
+  getSession: (event) => clerkSession(event.req),
+  getBrowserSession: (event) =>
+    clerkSession(
+      new Request(event.req.url, {
+        headers: { cookie: event.req.headers.get("cookie") ?? "" },
+      }),
+    ),
+  loginHtml: `<!doctype html>
+<html>
+  <head>
+    <script defer crossorigin="anonymous" src="https://${frontendApi}/npm/@clerk/ui@1/dist/ui.browser.js"></script>
+    <script defer crossorigin="anonymous" data-clerk-publishable-key="${publishableKey}"
+      src="https://${frontendApi}/npm/@clerk/clerk-js@6/dist/clerk.browser.js"></script>
+  </head>
+  <body>
+    <div id="sign-in"></div>
+    <script>${signInJourneyInlineScript()}</script>
+    <script>
+      addEventListener("load", async () => {
+        await Clerk.load({ ui: { ClerkUI: window.__internal_ClerkUICtor } });
+        const target = __anCreateSignInJourney("", "/").journeyForLocation(location).resumeHref;
+        if (Clerk.isSignedIn) location.replace(target);
+        else Clerk.mountSignIn(document.getElementById("sign-in"), { forceRedirectUrl: target });
+      });
+    </script>
+  </body>
+</html>`,
+});
+```
+
+设置 `CLERK_SECRET_KEY`、`CLERK_PUBLISHABLE_KEY` 和 `CLERK_FRONTEND_API`（Clerk Dashboard 中的 Frontend API 主机），并把 `authorizedParties` 换成你的应用来源。`__anCreateSignInJourney` 的两个参数是应用的基础路径和主页路径。`getBrowserSession` 只传递 cookie 请求头，因此 Bearer 令牌无法冒充浏览器会话。退出登录使用 `Clerk.signOut()`。
+
 ## 公共工作区应用 {#public-workspace-apps}
 
 工作区应用程序默认为内部应用程序。让匿名访问者加载公共
@@ -459,10 +527,10 @@ const state = encodeOAuthState({
 
 | 变量                                    | 目的                                                                                                         |
 | --------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `BETTER_AUTH_SECRET`                    | 更好的身份验证签名密钥（如果未设置，则自动生成）                                                             |
+| `BETTER_AUTH_SECRET`                    | 用于会话和 Builder.io 连接令牌的签名密钥。生产环境必须设置，包括使用自定义认证时；本地开发未设置时会自动生成 |
 | `AUTH_SKIP_EMAIL_VERIFICATION`          | 在 QA/预览环境中设置为 `1`，让电子邮件/密码注册无需验证即可继续进行；默认情况下跳过本地开发/测试             |
 | `AUTH_REQUIRE_EMAIL_VERIFICATION`       | 设置为 `0` 或 `1` 可为任何环境（包括生产环境）声明密码注册的验证策略；优先于 `AUTH_SKIP_EMAIL_VERIFICATION`  |
-| `AUTH_DISABLED`                         | 设置为`true`或`1`跳过登录/注册；所有请求都作为一个共享用户运行（仅限本地开发/预览 - 不适用于真实用户的生产） |
+| `AUTH_DISABLED`                         | 设置为`true`或`1`跳过登录/注册；所有请求都作为一个共享用户运行（仅限 localhost 本地开发 - 不适用于托管环境） |
 | `AGENT_NATIVE_DISABLE_AUTO_DEV_ACCOUNT` | 设置为 `1` 以在新的开发数据库上禁用本地主机自动登录                                                          |
 | `AUTH_MODE`                             | `local` 仅解析 CLI/代理身份（开发用户 `pnpm action` 作为其运行）；绝不绕过浏览器登录                         |
 | `COOKIE_DOMAIN`                         | 选择跨同一数据库子域共享会话 Cookie（请参阅 [Cookie Realms](#cookie-realms)）                                |
@@ -484,6 +552,20 @@ User-Agent 中的 Canary 标记仅是可用性提示，不是远程证明；身�
 每个 Desktop 版本都可以在设备偏好 `desktopSsoEnabled` 为 true（默认值）时初始化代理；显式持久化的 `false` 仍表示用户选择退出。Dispatch 的 `desktop.workspace-sso` 标志也必须启用。Canary 用户代理标记不再控制代理初始化，只用于标识更新渠道。
 Canary 不会拦截匿名用户进入应用登录页的导航。用户必须在 Desktop 设置中为当前活动的已注册应用明确选择工作区登录；普通应用登录仍是默认路径。
 普通浏览器继续使用逐应用登录。自托管应用仅在使用剩余的显式 Desktop 或服务端联邦路径时需要 `AGENT_NATIVE_IDENTITY_HUB_URL`。
+
+## 自定义登录页面
+
+Chat 模板在 `server/plugins/auth.ts` 中设置 `marketing: false`。提供 marketing 对象可启用面板，移动端显示在表单下方。`AuthMarketingProps` 描述渲染后的页面属性，插件接受下方的 `marketing` 字段。`authHeadHtml` 将应用编写的可信 HTML 添加到内置样式之后。不要传入用户输入。
+
+```ts filename="server/plugins/auth.ts"
+import { createToolkitAuthPlugin } from "@agent-native/toolkit/app/auth/server";
+
+export default createToolkitAuthPlugin({
+  rootAuth: true,
+  marketing: { appName: "My app", tagline: "Make work easier" },
+  authHeadHtml: "<style>.auth-root { font-family: sans-serif; }</style>",
+});
+```
 
 ## 管理式部署与邀请
 

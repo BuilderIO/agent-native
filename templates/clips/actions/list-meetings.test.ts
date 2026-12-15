@@ -118,7 +118,7 @@ vi.mock("../server/lib/calendar-event-meetings.js", () => ({
   isTimedCalendarEvent: vi.fn(),
   recordCalendarFetchError: vi.fn(),
   recordCalendarFetchSuccess: vi.fn(),
-  resolveCalendarAccessToken: vi.fn(),
+  resolveCalendarAccess: vi.fn(),
 }));
 
 vi.mock("../server/lib/google-calendar-client.js", () => ({
@@ -127,8 +127,11 @@ vi.mock("../server/lib/google-calendar-client.js", () => ({
 
 import {
   recordCalendarFetchError,
-  resolveCalendarAccessToken,
+  recordCalendarFetchSuccess,
+  resolveCalendarAccess,
 } from "../server/lib/calendar-event-meetings";
+import { listEvents } from "../server/lib/google-calendar-client";
+import { AGENT_MEETINGS_PER_CALL } from "./lib/meeting-content";
 import action from "./list-meetings";
 
 const meeting = (id: string) => ({
@@ -155,22 +158,24 @@ describe("list-meetings history", () => {
     state.calendarAccounts = [];
     state.whereCalls = [];
     vi.mocked(recordCalendarFetchError).mockReset();
-    vi.mocked(resolveCalendarAccessToken).mockReset();
+    vi.mocked(resolveCalendarAccess).mockReset();
     state.limit = null;
     state.offset = null;
   });
 
-  it("marks a null calendar token as an explicit reauthentication failure", async () => {
+  it("records why a calendar has no token as a reauthentication failure", async () => {
     const calendarAccount = {
       id: "calendar-1",
       provider: "google",
       ownerEmail: "owner@example.com",
     };
+    const reason =
+      "Google refused to renew the access token. Google token refresh failed (400): invalid_grant";
     state.calendarAccounts = [calendarAccount];
-    vi.mocked(resolveCalendarAccessToken).mockResolvedValue(null);
+    vi.mocked(resolveCalendarAccess).mockResolvedValue({ ok: false, reason });
     vi.mocked(recordCalendarFetchError).mockResolvedValue({
       accountId: calendarAccount.id,
-      error: "Token refresh failed",
+      error: reason,
       needsReauth: true,
     });
     const parsed = action.schema.parse({ view: "upcoming" });
@@ -179,9 +184,32 @@ describe("list-meetings history", () => {
 
     expect(recordCalendarFetchError).toHaveBeenCalledWith(
       calendarAccount,
-      expect.objectContaining({ message: "Token refresh failed" }),
+      expect.objectContaining({ message: reason }),
       { needsReauth: true },
     );
+  });
+
+  it("says when a calendar read stopped with events still to read", async () => {
+    state.calendarAccounts = [
+      { id: "calendar-1", provider: "google", ownerEmail: "owner@example.com" },
+    ];
+    vi.mocked(resolveCalendarAccess).mockResolvedValue({
+      ok: true,
+      accessToken: "token",
+    });
+    vi.mocked(recordCalendarFetchSuccess).mockResolvedValue(undefined);
+    vi.mocked(listEvents).mockResolvedValueOnce({
+      items: [],
+      nextPageToken: "page-6",
+    });
+    expect(
+      await action.run(action.schema.parse({ view: "upcoming" })),
+    ).toMatchObject({ calendarErrors: [], calendarCapped: true });
+
+    vi.mocked(listEvents).mockResolvedValueOnce({ items: [] });
+    expect(
+      await action.run(action.schema.parse({ view: "upcoming" })),
+    ).toMatchObject({ calendarErrors: [], calendarCapped: false });
   });
 
   it("accepts content-aware history queries without recordedOnly", () => {
@@ -236,5 +264,110 @@ describe("list-meetings history", () => {
 
     expect(state.limit).toBe(51);
     expect(state.offset).toBe(4500);
+  });
+
+  describe("for agents", () => {
+    const history = (includeLiveCalendar: boolean) =>
+      action.schema.parse({
+        view: "past",
+        hasContent: true,
+        includeLiveCalendar,
+        limit: 100,
+      });
+
+    beforeEach(() => {
+      state.rows = Array.from({ length: 30 }, (_, index) => ({
+        ...meeting(`meeting-${index}`),
+        summaryMd: "# Summary\n\nWe agreed to ship.",
+        bulletsJson: '[{"text":"Ship"}]',
+        actionItemsJson: '[{"text":"Ship it"}]',
+      }));
+    });
+
+    it.each([
+      ["mcp", false],
+      ["a2a", false],
+      ["tool", false],
+      ["webmcp", false],
+      ["mcp", true],
+    ])(
+      "gives a %s caller one page of short rows (live calendar: %s)",
+      async (caller, includeLiveCalendar) => {
+        const result = await action.run(history(includeLiveCalendar), {
+          caller,
+        } as never);
+
+        expect(result.meetings).toHaveLength(AGENT_MEETINGS_PER_CALL);
+        expect(result.hasMore).toBe(true);
+        expect(result.meetings[0]).toMatchObject({
+          summaryPreview: "# Summary We agreed to ship.",
+          hasNotes: true,
+          actionItemCount: 1,
+        });
+        for (const field of [
+          "summaryMd",
+          "userNotesMd",
+          "bulletsJson",
+          "actionItemsJson",
+        ]) {
+          expect(result.meetings[0]).not.toHaveProperty(field);
+        }
+      },
+    );
+
+    it("reads the next page from the offset it was given", async () => {
+      await action.run(
+        action.schema.parse({
+          view: "past",
+          includeLiveCalendar: false,
+          limit: 100,
+          offset: 25,
+        }),
+        { caller: "mcp" } as never,
+      );
+
+      expect(state.limit).toBe(AGENT_MEETINGS_PER_CALL + 1);
+      expect(state.offset).toBe(25);
+    });
+
+    it("says when older meetings sit past the live calendar merge", async () => {
+      state.rows = Array.from({ length: 1001 }, (_, index) =>
+        meeting(`meeting-${index}`),
+      );
+      const page = (offset: number) =>
+        action.run(action.schema.parse({ view: "past", limit: 25, offset }), {
+          caller: "mcp",
+        } as never);
+
+      expect(await page(950)).toMatchObject({
+        hasMore: true,
+        historyCapped: false,
+      });
+      const pastTheMerge = await page(1000);
+      expect(pastTheMerge.meetings).toHaveLength(0);
+      expect(pastTheMerge).toMatchObject({
+        hasMore: false,
+        historyCapped: true,
+      });
+
+      state.rows = state.rows.slice(0, 1000);
+      expect(await page(1000)).toMatchObject({
+        hasMore: false,
+        historyCapped: false,
+      });
+    });
+
+    it("leaves the app's own lists whole", async () => {
+      const result = await action.run(history(false), {
+        caller: "frontend",
+      } as never);
+
+      expect(result.meetings).toHaveLength(30);
+      expect(result.meetings[0]).toMatchObject({
+        summaryMd: "# Summary\n\nWe agreed to ship.",
+        userNotesMd: "notes",
+        bulletsJson: '[{"text":"Ship"}]',
+      });
+    });
   });
 });

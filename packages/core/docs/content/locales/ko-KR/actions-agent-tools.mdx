@@ -114,6 +114,14 @@ export default createAgentChatPlugin({
 인증과 권한 부여를 적용하고 evaluator는 게스트 리소스와 브리지 호출을
 제한합니다.
 
+### 읽기 전용 도구 오케스트레이션 {#tool-orchestration}
+
+`sandboxed`와 `trusted`는 모두 `run-code`와 함께 `tool-orchestration` 및 `get-code-execution`을 등록합니다. 개발 환경에서도 Code 모드를 켜면 같은 도구를 사용할 수 있습니다.
+
+여러 읽기 결과를 결합하고 요약하되 중간 결과를 모두 채팅에 반환하지 않으려면 `tool-orchestration`을 사용합니다. `run-code`와 달리 조건을 충족하는 읽기 전용 도구만 호출합니다. 앱 액션에 `readOnly: true`, 읽기 전용으로 추론되는 HTTP `GET` 라우트, 또는 `planMode`의 `"read"` 효과를 지정합니다. 승인이 필요하거나 `agentTool: false`, `uiOnly: true`, `toolCallable: false`, `allowInPlanMode: false`를 설정한 액션은 제외됩니다. 쓰기는 네이티브 도구로 호출합니다. 내장 데이터베이스 도구도 끄려면 `frameworkTools: { database: "off" }`를 설정합니다.
+
+오케스트레이션 샌드박스에서 다음 함수를 제공합니다: `toolSearch`, `toolCall`, `appAction`, `providerFetch`, `providerFetchAll`, `providerSearchAll`, `webFetch`, `webRead`, `workspaceRead`, `workspaceReadMeta`, `workspaceList`. 기본 한도는 하위 도구 호출 32회, 60초, 출력 50,000자이며 최대 한도는 128회, 120초, 100,000자입니다. `providerFetchAll`은 호출당 20페이지로 제한됩니다.
+
 ## 다음 단계
 
 - [**Actions: Access & Authorization**](/docs/actions-access-control) — 이 페이지의 도구 수준 게이팅을 보완하는 액션별 접근 제어 축

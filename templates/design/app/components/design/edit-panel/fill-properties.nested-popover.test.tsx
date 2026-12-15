@@ -27,7 +27,7 @@
  *
  * This file renders the real `FillProperties` component with real
  * `Popover`/`DesignColorPicker`/`GradientEditor` (nothing mocked except
- * i18n, tooltips, and the unrelated motion `FieldTrailer`), so it exercises
+ * i18n, tooltips, and the unrelated `FieldTrailer`), so it exercises
  * the actual popover lifecycle rather than a stubbed one.
  */
 
@@ -43,13 +43,6 @@ vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
 
 vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
-}));
-
-vi.mock("@/components/ui/tooltip", () => ({
-  Tooltip: ({ children }: { children?: unknown }) => children as never,
-  TooltipTrigger: ({ children }: { children?: unknown }) => children as never,
-  TooltipContent: () => null,
-  TooltipProvider: ({ children }: { children?: unknown }) => children as never,
 }));
 
 vi.mock("@agent-native/core/client/uploads", async (importOriginal) => ({
@@ -137,9 +130,7 @@ function StatefulSolidFill({
 /** The paint rows of the existing layers, in layer order. */
 function layerRows(root: HTMLElement): HTMLElement[] {
   return Array.from(
-    root.querySelectorAll<HTMLElement>(
-      '[data-inspector-layout="drag-paint-row"]',
-    ),
+    root.querySelectorAll<HTMLElement>("[data-fill-layer-row]"),
   );
 }
 
@@ -149,14 +140,18 @@ function layerFieldTrigger(
   index: number,
   text: string,
 ): HTMLButtonElement | null {
-  const trigger = layerRows(root)[index]?.querySelector<HTMLButtonElement>(
+  const row = layerRows(root).find((_, position) => position === index);
+  const trigger = row?.querySelector<HTMLButtonElement>(
     'button[aria-haspopup="dialog"]',
   );
-  return trigger?.textContent?.includes(text) ? trigger : null;
+  const reading = row?.querySelector<HTMLInputElement>(
+    'input[aria-label="Color"]',
+  )?.value;
+  return reading?.includes(text) ? (trigger ?? null) : null;
 }
 
 function gradientStopsBar(): HTMLElement | null {
-  return document.querySelector('[role="group"][aria-label="Gradient stops"]');
+  return document.querySelector(".paint-editor-gradient");
 }
 
 const RADIAL_LAYER =
@@ -241,8 +236,10 @@ describe("FillProperties — existing layer fill popover", () => {
       container.querySelector('button[aria-label="editPanel.labels.addFill"]'),
     ).toBeNull();
     expect(
-      container.querySelector('h3[aria-label="editPanel.sections.fill"]'),
-    ).not.toBeNull();
+      Array.from(container.querySelectorAll("h3")).some(
+        (heading) => heading.textContent === "editPanel.sections.fill",
+      ),
+    ).toBe(true);
   });
 
   it("opens the picker for a newly added background layer", () => {
@@ -493,13 +490,14 @@ describe("FillProperties — existing layer fill popover", () => {
         .querySelector<HTMLButtonElement>('[aria-label="Image"]')!
         .click();
     });
-    const urlInput = document.querySelector<HTMLInputElement>(
-      'input[aria-label="Image URL"]',
+    // oracle-change: the Image URL field was removed; the fit select is the control left to touch.
+    const fitSelect = document.querySelector<HTMLButtonElement>(
+      'button[aria-label="Fill"]',
     );
-    expect(urlInput).not.toBeNull();
+    if (!fitSelect) throw new Error("fit select missing");
     act(() => {
-      urlInput!.focus();
-      urlInput!.blur();
+      fitSelect.focus();
+      fitSelect.blur();
     });
 
     expect(onStyleChange).not.toHaveBeenCalled();
@@ -533,7 +531,12 @@ describe("FillProperties — existing layer fill popover", () => {
     });
 
     const solidTrigger = layerFieldTrigger(container, 0, "CC3366");
-    expect(solidTrigger?.textContent).toContain("20%");
+    expect(solidTrigger).not.toBeNull();
+    expect(
+      layerRows(container)[0]?.querySelector<HTMLInputElement>(
+        'input[aria-label="Paint opacity"]',
+      )?.value,
+    ).toBe("20");
     expect(onStyleChange).toHaveBeenLastCalledWith(
       "backgroundImage",
       "linear-gradient(rgba(204, 51, 102, 0.2) 0 0)",
@@ -630,46 +633,6 @@ describe("FillProperties — existing layer fill popover", () => {
 
     expect(layerFieldTrigger(container, 0, "Linear")).not.toBeNull();
     expect(layerFieldTrigger(container, 0, "FF0000")).toBeNull();
-  });
-
-  it("removes only the chosen fill for None and closes its picker", () => {
-    const onStyleChange = vi.fn();
-    const onStylesChange = vi.fn();
-    act(() => {
-      root.render(
-        <StatefulSolidFill
-          onStyleChange={onStyleChange}
-          onStylesChange={onStylesChange}
-          initialStyles={{
-            backgroundColor: "rgba(0, 0, 0, 0)",
-            backgroundImage: [GRADIENT_LAYER, RADIAL_LAYER].join(", "),
-            backgroundSize: "24px 24px, cover",
-            backgroundRepeat: "no-repeat, repeat-x",
-            backgroundPosition: "10% 20%, 30% 40%",
-          }}
-        />,
-      );
-    });
-
-    act(() => layerFieldTrigger(container, 0, "Linear")!.click());
-    expect(gradientStopsBar()).not.toBeNull();
-    act(() => {
-      document.querySelector<HTMLButtonElement>('[aria-label="None"]')!.click();
-    });
-
-    expect(gradientStopsBar()).toBeNull();
-    expect(onStyleChange).not.toHaveBeenCalled();
-    expect(onStylesChange).toHaveBeenCalledTimes(1);
-    expect(onStylesChange).toHaveBeenCalledWith(
-      {
-        backgroundImage: RADIAL_LAYER,
-        backgroundSize: "cover",
-        backgroundRepeat: "repeat-x",
-        backgroundPosition: "30% 40%",
-      },
-      undefined,
-    );
-    expect(layerFieldTrigger(container, 0, "Radial")).not.toBeNull();
   });
 
   it("closes the converted layer picker when that layer is removed", () => {
@@ -903,7 +866,7 @@ describe("FillProperties — existing layer fill popover", () => {
     expect(gradientStopsBar()).not.toBeNull();
   });
 
-  it("shows solid and none tabs on an existing layer's picker", () => {
+  it("shows the solid, gradient, image and shader paints on an existing layer's picker", () => {
     act(() => {
       root.render(
         <FillProperties
@@ -920,7 +883,7 @@ describe("FillProperties — existing layer fill popover", () => {
     expect(gradientStopsBar()).not.toBeNull();
 
     expect(document.querySelector('[aria-label="Solid"]')).not.toBeNull();
-    expect(document.querySelector('[aria-label="None"]')).not.toBeNull();
+    expect(document.querySelector('[aria-label="None"]')).toBeNull();
     expect(document.querySelector('[aria-label="Gradient"]')).not.toBeNull();
     expect(document.querySelector('[aria-label="Image"]')).not.toBeNull();
   });

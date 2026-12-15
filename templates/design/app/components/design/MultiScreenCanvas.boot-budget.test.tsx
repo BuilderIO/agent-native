@@ -3,8 +3,17 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, type ReactNode, useEffect } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  assert,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
+import { SourceHydration } from "../../pages/design-editor/source-hydration";
 import {
   OVERVIEW_IFRAME_ADMISSIONS_PER_FRAME,
   OVERVIEW_LIVE_SCREEN_BUDGET,
@@ -229,17 +238,87 @@ describe("MultiScreenCanvas live boot budget", () => {
       );
     });
 
+    const coveredBy = (screenId: string) =>
+      container.querySelector(
+        `[data-frame-id="${screenId}"] iframe[data-screen-static-preview]`,
+      );
     await vi.waitFor(() => {
       expect(container.querySelectorAll("[data-live-screen]")).toHaveLength(4);
+      // Booting editors stay covered by their previews until they draw.
       expect(
         container.querySelectorAll("iframe[data-screen-iframe-id]"),
-      ).toHaveLength(LARGE_BOARD_SCREEN_COUNT - 4);
+      ).toHaveLength(LARGE_BOARD_SCREEN_COUNT);
     });
     expect(container.querySelector("[data-screen-placeholder]")).toBeNull();
+    for (const screenId of readyById.keys()) {
+      expect(coveredBy(screenId)).not.toBeNull();
+    }
 
-    await act(async () => readyById.values().next().value?.());
+    const first = readyById.entries().next().value;
+    if (!first) throw new Error("No editor was booting");
+    const [drawnId, drawn] = first;
+    await act(async () => drawn());
     await vi.waitFor(() => {
       expect(container.querySelectorAll("[data-live-screen]")).toHaveLength(5);
+      expect(coveredBy(drawnId)).toBeNull();
+    });
+  });
+
+  it("demands the source of a zoomed-out large board's preview-URL screens", async () => {
+    const screens = Array.from(
+      { length: LARGE_BOARD_SCREEN_COUNT },
+      (_, index) => ({
+        id: `url-${index}`,
+        filename: `url-${index}.html`,
+        content: "",
+        source: "localhost",
+        sourceType: "localhost",
+        previewUrl: `http://127.0.0.1:8084/route-${index}`,
+        sourceState: "unloaded" as const,
+      }),
+    );
+    const reported: {
+      latest?: { pinned: readonly string[]; preview: readonly string[] };
+    } = {};
+
+    await act(async () => {
+      renderWithQueryClient(
+        <MultiScreenCanvas
+          screens={screens}
+          zoom={5}
+          creation={{ activeTool: "move" }}
+          geometry={{
+            geometryById: Object.fromEntries(
+              screens.map((screen, index) => [
+                screen.id,
+                {
+                  x: (index % 8) * 400,
+                  y: Math.floor(index / 8) * 700,
+                  width: 320,
+                  height: 640,
+                },
+              ]),
+            ),
+          }}
+          renderScreenContent={(screen) => <div data-live-screen={screen.id} />}
+          onSourceDemandChange={(demand) => {
+            reported.latest = demand;
+          }}
+          onPick={() => {}}
+        />,
+      );
+    });
+
+    // At 5% every screen is far below the legible width, so none is pinned
+    // as a live editor; an unloaded one paints only its placeholder.
+    await vi.waitFor(() => {
+      expect(reported.latest).toBeDefined();
+      expect(
+        new Set([
+          ...(reported.latest?.pinned ?? []),
+          ...(reported.latest?.preview ?? []),
+        ]),
+      ).toEqual(new Set(screens.map((screen) => screen.id)));
     });
   });
 
@@ -679,8 +758,11 @@ describe("MultiScreenCanvas live boot budget", () => {
 
   it("mounts a zoomed-out large board's previews a few per frame without delaying the active editor", async () => {
     const screens = inlineScreens(LARGE_BOARD_SCREEN_COUNT);
+    // The active editor's boot cover is not one of the progressive previews.
     const staticPreviewCount = () =>
-      container.querySelectorAll("iframe[data-screen-static-preview]").length;
+      container.querySelectorAll(
+        '[data-frame-id]:not([data-frame-id="inline-1"]) iframe[data-screen-static-preview]',
+      ).length;
     const frames = new Map<number, FrameRequestCallback>();
     let nextFrameId = 0;
     vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => {
@@ -827,6 +909,89 @@ describe("MultiScreenCanvas live boot budget", () => {
     );
   });
 
+  it("pins a newly drawn preview while the camera is still moving", async () => {
+    const screens = inlineScreens(LARGE_BOARD_SCREEN_COUNT);
+    const targetScreen = screens.find((screen) => screen.id === "inline-1");
+    assert.isDefined(targetScreen);
+    const target = targetScreen.id;
+    const incoming = screens.map((screen) =>
+      screen.id === target
+        ? { ...screen, content: "", sourceState: "unloaded" as const }
+        : screen,
+    );
+    const source = { content: targetScreen.content, updatedAt: "1" };
+    const loader = new SourceHydration(
+      async () => source,
+      vi.fn(),
+      1,
+      source.content.length,
+    );
+    const demand = vi.fn(
+      (next: {
+        pinned: readonly string[];
+        preview: readonly string[];
+        inView: readonly string[];
+      }) => loader.setDemand(new Set(next.pinned), next.preview, next.inView),
+    );
+    const geometry = {
+      geometryById: Object.fromEntries(
+        screens.map((screen, index) => [
+          screen.id,
+          {
+            x: (index % 6) * 320,
+            y: Math.floor(index / 6) * 220,
+            width: 300,
+            height: 200,
+          },
+        ]),
+      ),
+    };
+    const render = (ready: boolean) =>
+      renderWithQueryClient(
+        <MultiScreenCanvas
+          screens={ready ? screens : incoming}
+          zoom={10}
+          activeId="inline-0"
+          creation={{ activeTool: "move" }}
+          geometry={geometry}
+          renderScreenContent={(screen) => <div data-live-screen={screen.id} />}
+          onSourceDemandChange={demand}
+          onPick={() => {}}
+        />,
+      );
+    await act(async () => render(false));
+    await vi.waitFor(() => expect(demand).toHaveBeenCalled());
+    expect(demand.mock.lastCall?.[0].pinned).not.toContain(target);
+    const surface = container.querySelector(
+      "[data-multi-screen-canvas-surface]",
+    );
+    if (!surface) throw new Error("Canvas did not mount");
+    await act(async () => {
+      surface.dispatchEvent(trustedPanWheel(2));
+    });
+    loader.prime("inline-0", source);
+    const release = loader.lease(target);
+    loader.prime(target, source);
+    await act(async () => render(true));
+    for (let frame = 0; frame < 4; frame++) {
+      await act(async () => {
+        surface.dispatchEvent(trustedPanWheel(2));
+        await new Promise(requestAnimationFrame);
+      });
+    }
+    expect(
+      container.querySelector(
+        '[data-frame-id="inline-1"] iframe[data-screen-static-preview]',
+      ),
+    ).not.toBeNull();
+    release();
+    expect(loader.get(target)).toMatchObject({
+      status: "ready",
+      content: source.content,
+    });
+    expect(demand.mock.lastCall?.[0].pinned).toContain(target);
+  });
+
   it("holds a hover-promoted editor until the moving camera rests", async () => {
     const screens = inlineScreens(LARGE_BOARD_SCREEN_COUNT);
 
@@ -904,6 +1069,71 @@ describe("MultiScreenCanvas live boot budget", () => {
       container.querySelectorAll("iframe[data-screen-static-preview]"),
     ).toHaveLength(3);
     expect(container.querySelector("[data-screen-placeholder]")).toBeNull();
+  });
+
+  it("enables level-of-detail on a dense 10-screen board so only the active screen boots live while visible screens preview and hydrate first", async () => {
+    const geometryById = Object.fromEntries(
+      Array.from({ length: 10 }, (_, index) => [
+        `dense-${index}`,
+        { x: index * 1500, y: 0, width: 1440, height: 900 },
+      ]),
+    );
+    const unloadedScreens = Array.from({ length: 10 }, (_, index) => ({
+      id: `dense-${index}`,
+      filename: `dense-${index}.html`,
+      content: "",
+      contentBytes: 425_000,
+      sourceState: "unloaded" as const,
+    }));
+    const onSourceDemandChange = vi.fn();
+
+    await act(async () => {
+      renderWithQueryClient(
+        <MultiScreenCanvas
+          screens={unloadedScreens}
+          zoom={10}
+          activeId="dense-0"
+          onSourceDemandChange={onSourceDemandChange}
+          creation={{ activeTool: "move" }}
+          geometry={{ geometryById }}
+          renderScreenContent={(screen) => <div data-live-screen={screen.id} />}
+          onPick={() => {}}
+        />,
+      );
+    });
+
+    expect(liveScreenIds()).toEqual([]);
+    expect(onSourceDemandChange).toHaveBeenCalled();
+    const coldDemand = onSourceDemandChange.mock.calls[
+      onSourceDemandChange.mock.calls.length - 1
+    ]?.[0] as { pinned: string[]; preview: string[] } | undefined;
+    expect(coldDemand?.pinned).toEqual(["dense-0"]);
+    expect(coldDemand?.preview).not.toContain("dense-0");
+    expect(coldDemand?.preview.length).toBeGreaterThan(0);
+
+    const hydratedScreens = unloadedScreens.map((screen) => ({
+      ...screen,
+      content: "<!doctype html><html><body>dense</body></html>",
+      sourceState: "ready" as const,
+    }));
+    await act(async () => {
+      renderWithQueryClient(
+        <MultiScreenCanvas
+          screens={hydratedScreens}
+          zoom={10}
+          activeId="dense-0"
+          onSourceDemandChange={onSourceDemandChange}
+          creation={{ activeTool: "move" }}
+          geometry={{ geometryById }}
+          renderScreenContent={(screen) => <div data-live-screen={screen.id} />}
+          onPick={() => {}}
+        />,
+      );
+    });
+    expect(liveScreenIds()).toEqual(["dense-0"]);
+    expect(
+      container.querySelectorAll("iframe[data-screen-static-preview]").length,
+    ).toBeGreaterThanOrEqual(4);
   });
 });
 

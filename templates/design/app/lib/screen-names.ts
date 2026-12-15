@@ -2,7 +2,7 @@ export function prettyScreenName(filename: string): string {
   const dot = filename.lastIndexOf(".");
   let stem = dot > 0 ? filename.slice(0, dot) : filename;
   if (stem.toLowerCase() === "index") return "Home";
-  if (stem.toLowerCase().startsWith("index-copy")) {
+  if (/^index-copy(-|$)/i.test(stem)) {
     stem = `home${stem.slice("index".length)}`;
   }
   if (stem.toLowerCase().startsWith("page-")) stem = stem.slice(5);

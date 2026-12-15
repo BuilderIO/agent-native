@@ -1,5 +1,4 @@
 import {
-  IconAlertTriangle,
   IconArrowUp,
   IconLoader2,
   IconMicrophone,
@@ -8,8 +7,18 @@ import {
 } from "@tabler/icons-react";
 import { useEffect, useState, type MouseEvent } from "react";
 
-import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip.js";
+import {
+  Button,
+  IconButton,
+  type IconButtonProps,
+} from "../ui/base-ui/button.js";
+import {
+  Tooltip,
+  TooltipPopup,
+  TooltipTrigger,
+} from "../ui/base-ui/tooltip.js";
 import { cn } from "../utils.js";
+import { ComposerNotice } from "./composer-notice.js";
 import {
   RealtimeVoiceComposerControls,
   RealtimeVoiceEndButton,
@@ -28,10 +37,13 @@ export interface VoiceButtonProps {
   voice: VoiceDictationApi;
   isMac: boolean;
   disabled?: boolean;
+  size?: IconButtonProps["size"];
   /** Overrides for the trigger, such as the larger primary-slot size. */
   className?: string;
   /** Show a live voice-chat session's controls in this slot (default: true). */
   voiceChat?: boolean;
+  /** Name the ⌘⇧M shortcut (default: true); off outside the composer, which it dictates into. */
+  showShortcut?: boolean;
 }
 
 /**
@@ -43,8 +55,10 @@ export function VoiceButton({
   voice,
   isMac,
   disabled,
+  size = "md",
   className,
   voiceChat = true,
+  showShortcut = true,
 }: VoiceButtonProps) {
   const t = useComposerRuntimeAdapters().translate;
   const realtimeVoice = useRealtimeVoiceModeOptional();
@@ -61,31 +75,35 @@ export function VoiceButton({
   }
 
   const shortcut = supportChecked && isMac ? "⌘⇧M" : "Ctrl+Shift+M";
-  const label = t("agentChat.voice.dictation.start", {
-    shortcut,
-    defaultValue: `Dictate (${shortcut})`,
-  });
+  const label = showShortcut
+    ? t("agentChat.voice.dictation.start", {
+        shortcut,
+        defaultValue: `Dictate (${shortcut})`,
+      })
+    : t("agentChat.voice.dictation.startPlain", { defaultValue: "Dictate" });
 
   return (
     <Tooltip>
-      <TooltipTrigger asChild>
-        <button
-          type="button"
-          data-agent-composer-slot="voice-button"
-          onClick={() => {
-            if (supportChecked) void voice.start();
-          }}
-          disabled={disabled || !supportChecked}
-          aria-label={label}
-          className={cn(
-            "shrink-0 flex size-[var(--agentkit-composer-toolbar-control-size,1.5rem)] items-center justify-center rounded-[var(--agentkit-composer-control-radius,var(--radius-md))] text-muted-foreground transition-colors duration-150 hover:bg-accent/50 hover:text-foreground disabled:cursor-not-allowed disabled:opacity-30",
-            className,
-          )}
-        >
-          <IconMicrophone className="h-4 w-4" />
-        </button>
-      </TooltipTrigger>
-      <TooltipContent>{label}</TooltipContent>
+      <TooltipTrigger
+        render={
+          <IconButton
+            type="button"
+            size={size}
+            variant="ghost"
+            color="gray"
+            data-agent-composer-slot="voice-button"
+            onClick={() => {
+              if (supportChecked) void voice.start();
+            }}
+            disabled={disabled || !supportChecked}
+            aria-label={label}
+            className={cn("shrink-0", className)}
+          >
+            <IconMicrophone className="h-4 w-4" />
+          </IconButton>
+        }
+      />
+      <TooltipPopup>{label}</TooltipPopup>
     </Tooltip>
   );
 }
@@ -101,43 +119,31 @@ export function VoiceRecordingOverlay({ voice }: VoiceRecordingOverlayProps) {
 
   if (state === "error" && errorMessage) {
     return (
-      <div
+      <ComposerNotice
+        inline
         role="alert"
-        className="mx-2 mt-1 flex items-start gap-2 rounded-md border border-[hsl(var(--agent-kit-warning)/0.4)] bg-[hsl(var(--agent-kit-warning)/0.1)] px-2 py-1.5 agent-kit-caption-copy text-foreground"
+        className="mx-2 mt-1"
+        onDismiss={dismissError}
+        dismissLabel={t("agentChat.common.dismiss", {
+          defaultValue: "Dismiss",
+        })}
+        actions={
+          <Button
+            type="button"
+            variant="ghost"
+            color="warning"
+            size="sm"
+            onClick={() => {
+              dismissError();
+              void start();
+            }}
+          >
+            {t("agentChat.common.retry", { defaultValue: "Try again" })}
+          </Button>
+        }
       >
-        <IconAlertTriangle
-          aria-hidden="true"
-          className="mt-0.5 h-3 w-3 shrink-0 text-[hsl(var(--agent-kit-warning))]"
-        />
-        <span className="flex-1 min-w-0">{errorMessage}</span>
-        <button
-          type="button"
-          onClick={() => {
-            dismissError();
-            void start();
-          }}
-          className="shrink-0 cursor-pointer rounded px-1.5 py-0.5 agent-kit-caption-copy font-medium text-foreground hover:bg-[hsl(var(--agent-kit-warning)/0.15)]"
-        >
-          {t("agentChat.common.retry", { defaultValue: "Try again" })}
-        </button>
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <button
-              type="button"
-              onClick={dismissError}
-              className="-my-1 -me-1 shrink-0 flex size-6 cursor-pointer items-center justify-center rounded text-muted-foreground hover:bg-[hsl(var(--agent-kit-warning)/0.15)] hover:text-foreground"
-              aria-label={t("agentChat.common.dismiss", {
-                defaultValue: "Dismiss",
-              })}
-            >
-              <IconX aria-hidden="true" className="h-3 w-3" />
-            </button>
-          </TooltipTrigger>
-          <TooltipContent>
-            {t("agentChat.common.dismiss", { defaultValue: "Dismiss" })}
-          </TooltipContent>
-        </Tooltip>
-      </div>
+        {errorMessage}
+      </ComposerNotice>
     );
   }
 
@@ -180,7 +186,7 @@ export function VoiceDictationPill({ voice }: VoiceRecordingOverlayProps) {
       aria-label={t("agentChat.voice.dictation.recording", {
         defaultValue: "Dictating",
       })}
-      className="flex h-[var(--agentkit-composer-toolbar-control-size,1.5rem)] w-[4.5rem] shrink-0 items-center justify-between gap-1.5 overflow-hidden rounded-full bg-muted ps-2.5 pe-0.5 text-foreground transition-[width,background-color] duration-150 ease-out starting:w-[var(--agentkit-composer-toolbar-control-size,1.5rem)] starting:bg-transparent motion-reduce:transition-none"
+      className="flex h-[var(--agentkit-composer-toolbar-control-size,1.5rem)] w-[4.5rem] shrink-0 items-center justify-between gap-1.5 overflow-hidden rounded-control bg-fill-neutral ps-2.5 pe-0.5 text-fg transition-[width,background-color] duration-150 ease-out starting:w-[var(--agentkit-composer-toolbar-control-size,1.5rem)] starting:bg-transparent motion-reduce:transition-none"
     >
       {transcribing ? (
         <span
@@ -188,7 +194,7 @@ export function VoiceDictationPill({ voice }: VoiceRecordingOverlayProps) {
           aria-label={t("agentChat.voice.dictation.transcribing", {
             defaultValue: "Transcribing…",
           })}
-          className="flex flex-1 items-center justify-center text-muted-foreground"
+          className="flex flex-1 items-center justify-center text-fg-muted"
         >
           <IconLoader2
             aria-hidden="true"
@@ -202,22 +208,26 @@ export function VoiceDictationPill({ voice }: VoiceRecordingOverlayProps) {
         />
       )}
       <Tooltip>
-        <TooltipTrigger asChild>
-          <button
-            type="button"
-            data-agent-composer-slot="voice-stop"
-            onClick={state === "recording" ? stop : cancel}
-            aria-label={controlLabel}
-            className="flex size-[calc(var(--agentkit-composer-toolbar-control-size,1.5rem)-0.25rem)] shrink-0 items-center justify-center rounded-full bg-foreground text-background transition-colors duration-150 hover:bg-foreground/80"
-          >
-            {transcribing ? (
-              <IconX aria-hidden="true" className="size-3" />
-            ) : (
-              <IconPlayerStopFilled aria-hidden="true" className="size-2.5" />
-            )}
-          </button>
-        </TooltipTrigger>
-        <TooltipContent>{controlLabel}</TooltipContent>
+        <TooltipTrigger
+          render={
+            <IconButton
+              type="button"
+              size="sm"
+              color="gray"
+              data-agent-composer-slot="voice-stop"
+              onClick={state === "recording" ? stop : cancel}
+              aria-label={controlLabel}
+              className="shrink-0"
+            >
+              {transcribing ? (
+                <IconX aria-hidden="true" className="size-3" />
+              ) : (
+                <IconPlayerStopFilled aria-hidden="true" className="size-2.5" />
+              )}
+            </IconButton>
+          }
+        />
+        <TooltipPopup>{controlLabel}</TooltipPopup>
       </Tooltip>
     </div>
   );
@@ -325,38 +335,46 @@ function ComposerPrimaryButton({
     "size-[var(--agentkit-composer-primary-icon-size,0.875rem)]";
   return (
     <Tooltip>
-      <TooltipTrigger asChild>
-        <button
-          type="button"
-          onClick={onClick}
-          disabled={disabled}
-          aria-label={label}
-          aria-busy={busy || undefined}
-          data-agent-composer-slot="send-button"
-          data-composer-primary={mode}
-          className="agent-composer-send-button shrink-0 flex size-[var(--agentkit-composer-primary-control-size,1.75rem)] items-center justify-center rounded-full bg-primary text-primary-foreground hover:opacity-90 transition-[opacity,transform] duration-150 active:scale-[0.97] disabled:opacity-30 disabled:cursor-not-allowed"
-        >
-          {/* Keyed so the glyph swap replays the entry transition in place. */}
-          <span
-            key={mode}
-            className="flex items-center justify-center transition-[opacity,scale] duration-150 ease-out starting:scale-75 starting:opacity-0 motion-reduce:transition-none"
+      <TooltipTrigger
+        render={
+          <IconButton
+            type="button"
+            onClick={onClick}
+            disabled={disabled}
+            aria-label={label}
+            aria-busy={busy || undefined}
+            size="md"
+            style={{
+              inlineSize:
+                "var(--agentkit-composer-primary-control-size, 1.75rem)",
+              blockSize:
+                "var(--agentkit-composer-primary-control-size, 1.75rem)",
+            }}
+            data-agent-composer-slot="send-button"
+            data-composer-primary={mode}
+            className="agent-composer-send-button shrink-0"
           >
-            {busy ? (
-              <IconLoader2
-                className={cn(
-                  iconClass,
-                  "animate-spin motion-reduce:animate-none",
-                )}
-              />
-            ) : mode === "voice-chat" ? (
-              <IconVoiceChat className={iconClass} />
-            ) : (
-              <IconArrowUp className={iconClass} />
-            )}
-          </span>
-        </button>
-      </TooltipTrigger>
-      <TooltipContent>{label}</TooltipContent>
+            <span
+              key={mode}
+              className="flex items-center justify-center transition-[opacity,scale] duration-150 ease-out starting:scale-75 starting:opacity-0 motion-reduce:transition-none"
+            >
+              {busy ? (
+                <IconLoader2
+                  className={cn(
+                    iconClass,
+                    "animate-spin motion-reduce:animate-none",
+                  )}
+                />
+              ) : mode === "voice-chat" ? (
+                <IconVoiceChat className={iconClass} />
+              ) : (
+                <IconArrowUp className={iconClass} />
+              )}
+            </span>
+          </IconButton>
+        }
+      />
+      <TooltipPopup>{label}</TooltipPopup>
     </Tooltip>
   );
 }

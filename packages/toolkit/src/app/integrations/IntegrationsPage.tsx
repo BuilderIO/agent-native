@@ -73,12 +73,14 @@ import {
 
 import { McpIntegrationDialog } from "../resources/McpIntegrationDialog.js";
 import { McpIntegrationLogo } from "../resources/McpIntegrationLogo.js";
+import type { SettingsAppIntegration } from "../settings/SettingsTabsPage.js";
 import {
   useSettingsPageHeader,
   useSettingsShell,
 } from "../settings/shell/context.js";
 import { settingsPageHref } from "../settings/shell/routing.js";
 import { useBuilderStatus } from "../settings/useBuilderStatus.js";
+import { connectedServerIntegrationId } from "./connected-server-id.js";
 import {
   startMcpOAuthReconnect,
   useMcpIntegrationsController,
@@ -143,7 +145,7 @@ function IntegrationTile({
   onOpen,
 }: {
   name: string;
-  description?: string;
+  description?: string | undefined;
   logo: ReactNode;
   connectable: boolean;
   href: string;
@@ -256,6 +258,8 @@ function ConnectedServerTile({
   canRemove,
   reconnecting,
   reconnectError,
+  detailHref,
+  onOpen,
   onReconnect,
   onRemove,
 }: {
@@ -264,13 +268,20 @@ function ConnectedServerTile({
   canRemove: boolean;
   reconnecting: boolean;
   reconnectError: string | null;
+  detailHref: string;
+  onOpen: () => void;
   onReconnect: () => void;
   onRemove: () => void;
 }) {
   const t = useT();
-  // A connected server can carry an error too: the tools it held back.
-  const hasError =
-    server.status.state !== "unknown" && Boolean(server.status.error);
+  const serverError =
+    server.status.state !== "unknown" ? server.status.error : null;
+  const error = reconnectError
+    ? t("mcpIntegrations.reconnectFailed", { error: reconnectError })
+    : serverError
+      ? t("mcpIntegrations.connectionErrorReason", { reason: serverError })
+      : null;
+  const hasError = server.status.state === "error" || Boolean(error);
   const scope =
     server.scope === "user"
       ? t("mcpIntegrations.personal")
@@ -286,64 +297,85 @@ function ConnectedServerTile({
       className="flex min-w-0 items-center gap-3 rounded-lg p-2.5"
       data-connected-server={server.name}
     >
-      {logo}
-      <span className="min-w-0 flex-1">
-        <span className="block truncate text-sm font-medium text-foreground">
-          {server.name}
-        </span>
-        <span className="block truncate text-xs leading-5 text-muted-foreground">
-          {detail}
-        </span>
-        {server.status.state !== "unknown" && server.status.error ? (
-          <span
-            className="block truncate text-xs leading-5 text-destructive"
-            title={server.status.error}
-          >
-            {reconnectError
-              ? t("mcpIntegrations.reconnectFailed", { error: reconnectError })
-              : t("mcpIntegrations.connectionErrorReason", {
-                  reason: server.status.error,
-                })}
+      {/*
+        A connected tile opens the same detail page a catalog tile does: status, scope,
+        tools, Reconnect and Remove. It used to be an inert div with only a "…" menu, so
+        a connected remote MCP server (Steve's "notion", 11/6) could not be opened at all.
+        The menu stays outside the anchor so its clicks never navigate.
+      */}
+      <a
+        href={detailHref}
+        onClick={(event) => {
+          if (isModifiedClick(event)) return;
+          event.preventDefault();
+          onOpen();
+        }}
+        data-connected-server-link={server.name}
+        className="flex min-w-0 flex-1 items-center gap-3 rounded-md text-start transition-colors hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        {logo}
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-sm font-medium text-foreground">
+            {server.name}
           </span>
-        ) : null}
-      </span>
-      {hasError || canRemove ? (
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon-sm"
-              disabled={reconnecting}
-              aria-label={t(`${K}.moreActions`, { name: server.name })}
+          <span className="block truncate text-xs leading-5 text-muted-foreground">
+            {detail}
+          </span>
+          {error ? (
+            <span
+              className="block truncate text-xs leading-5 text-muted-foreground"
+              title={error}
             >
-              {reconnecting ? (
-                <Spinner aria-hidden="true" />
-              ) : (
-                <IconDots aria-hidden="true" />
-              )}
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-44">
-            {hasError ? (
-              <DropdownMenuItem onSelect={onReconnect}>
-                <IconRefresh className="size-4" aria-hidden="true" />
-                {t("mcpIntegrations.reconnect")}
-              </DropdownMenuItem>
-            ) : null}
-            {hasError && canRemove ? <DropdownMenuSeparator /> : null}
-            {canRemove ? (
-              <DropdownMenuItem
-                onSelect={onRemove}
-                className="text-destructive focus:text-destructive"
-              >
-                <IconTrash className="size-4" aria-hidden="true" />
-                {t(`${K}.remove`)}
-              </DropdownMenuItem>
-            ) : null}
-          </DropdownMenuContent>
-        </DropdownMenu>
+              {error}
+            </span>
+          ) : null}
+        </span>
+      </a>
+      {hasError ? (
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={onReconnect}
+          disabled={reconnecting}
+        >
+          {reconnecting ? <Spinner aria-hidden="true" /> : null}
+          {t("mcpIntegrations.reconnect")}
+        </Button>
       ) : null}
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-sm"
+            disabled={reconnecting}
+            aria-label={t(`${K}.moreActions`, { name: server.name })}
+          >
+            {reconnecting ? (
+              <Spinner aria-hidden="true" />
+            ) : (
+              <IconDots aria-hidden="true" />
+            )}
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-44">
+          <DropdownMenuItem onSelect={onReconnect}>
+            <IconRefresh className="size-4" aria-hidden="true" />
+            {t("mcpIntegrations.reconnect")}
+          </DropdownMenuItem>
+          {canRemove ? <DropdownMenuSeparator /> : null}
+          {canRemove ? (
+            <DropdownMenuItem
+              onSelect={onRemove}
+              className="text-destructive focus:text-destructive"
+            >
+              <IconTrash className="size-4" aria-hidden="true" />
+              {t(`${K}.remove`)}
+            </DropdownMenuItem>
+          ) : null}
+        </DropdownMenuContent>
+      </DropdownMenu>
     </div>
   );
 }
@@ -448,14 +480,21 @@ function catalogLogo(integration: DefaultMcpIntegration, className?: string) {
 export interface IntegrationsPageProps {
   /** The app's display name, for the MCP server footnote. */
   appName: string;
+  /** The app's own connections, listed beside the MCP catalog. */
+  appIntegrations?: readonly SettingsAppIntegration[];
 }
+
+const NO_APP_INTEGRATIONS: readonly SettingsAppIntegration[] = [];
 
 /**
  * Settings › Integrations with the redesign on: the tools the agent uses,
  * Builder.io first, then the catalog by category (spec §5.4). Messaging
  * channels and transactional email live elsewhere.
  */
-export function IntegrationsPage({ appName }: IntegrationsPageProps) {
+export function IntegrationsPage({
+  appName,
+  appIntegrations = NO_APP_INTEGRATIONS,
+}: IntegrationsPageProps) {
   const t = useT();
   const { navigate } = useSettingsShell();
   const [query, setQuery] = useState(initialQuery);
@@ -529,6 +568,37 @@ export function IntegrationsPage({ appName }: IntegrationsPageProps) {
       onOpen={() => navigate("integrations", integration.id)}
     />
   );
+  const appTile = (integration: SettingsAppIntegration) => (
+    <IntegrationTile
+      key={`app:${integration.id}`}
+      name={integration.name}
+      description={integration.description}
+      logo={
+        <McpIntegrationLogo
+          name={integration.name}
+          logoUrl={integration.logoUrl ?? ""}
+          integrationId={integration.id}
+        />
+      }
+      connectable={integration.connected !== true}
+      href={settingsPageHref("integrations", integration.id)}
+      onOpen={() => navigate("integrations", integration.id)}
+    />
+  );
+  const matchingApp = appIntegrations.filter(
+    (integration) =>
+      !normalizedQuery ||
+      [integration.name, integration.description, integration.keywords]
+        .join(" ")
+        .toLowerCase()
+        .includes(normalizedQuery),
+  );
+  const connectedAppTiles = matchingApp
+    .filter((integration) => integration.connected === true)
+    .map(appTile);
+  const availableAppTiles = matchingApp
+    .filter((integration) => integration.connected !== true)
+    .map(appTile);
   const available = catalog.filter(
     (integration) =>
       matchesIntegrationQuery(integration, normalizedQuery) &&
@@ -553,10 +623,13 @@ export function IntegrationsPage({ appName }: IntegrationsPageProps) {
       isMcpIntegrationUrl(item, server.url),
     );
     const key = serverKey(server);
+    const integrationId = connectedServerIntegrationId(server, catalog);
     return (
       <ConnectedServerTile
         key={key}
         server={server}
+        detailHref={settingsPageHref("integrations", integrationId)}
+        onOpen={() => navigate("integrations", integrationId)}
         logo={
           integration ? (
             catalogLogo(integration)
@@ -592,7 +665,10 @@ export function IntegrationsPage({ appName }: IntegrationsPageProps) {
   const builderUnreadable = !builder.status && !builder.loading;
   const showBuilderInConnected =
     builderConnected && builderMatches && !normalizedQuery;
-  const hasConnected = showBuilderInConnected || serverTiles.length > 0;
+  const hasConnected =
+    showBuilderInConnected ||
+    serverTiles.length > 0 ||
+    connectedAppTiles.length > 0;
   const showConnectedEmpty =
     !normalizedQuery &&
     !hasConnected &&
@@ -610,9 +686,10 @@ export function IntegrationsPage({ appName }: IntegrationsPageProps) {
   };
 
   const searchResults = normalizedQuery ? (
-    available.length > 0 || builderMatches ? (
+    available.length > 0 || builderMatches || availableAppTiles.length > 0 ? (
       <TileGrid>
         {builderMatches ? builderTile : null}
+        {availableAppTiles}
         {available.map(catalogTile)}
       </TileGrid>
     ) : !externalHostMatches && !hasConnected ? (
@@ -650,11 +727,19 @@ export function IntegrationsPage({ appName }: IntegrationsPageProps) {
             <TileSkeleton />
           </TileGrid>
         </TileGroup>
-      ) : !normalizedQuery && !builderConnected ? (
+      ) : !normalizedQuery &&
+        (!builderConnected || availableAppTiles.length > 0) ? (
         <TileGroup
-          title={builderUnreadable ? undefined : t("integrations.recommended")}
+          title={
+            builderUnreadable && availableAppTiles.length === 0
+              ? undefined
+              : t("integrations.recommended")
+          }
         >
-          <TileGrid>{builderTile}</TileGrid>
+          <TileGrid>
+            {builderConnected ? null : builderTile}
+            {availableAppTiles}
+          </TileGrid>
           {builderUnreadable ? (
             <LoadFailedRow
               message={t(`${K}.builderStatusFailed`)}
@@ -667,7 +752,12 @@ export function IntegrationsPage({ appName }: IntegrationsPageProps) {
 
       {mcp.serversQuery.isError ? (
         <TileGroup title={t("integrations.connectedSection")}>
-          {showBuilderInConnected ? <TileGrid>{builderTile}</TileGrid> : null}
+          {showBuilderInConnected || connectedAppTiles.length > 0 ? (
+            <TileGrid>
+              {showBuilderInConnected ? builderTile : null}
+              {connectedAppTiles}
+            </TileGrid>
+          ) : null}
           <LoadFailedRow
             message={t(`${K}.serversLoadFailed`)}
             retryLabel={t(`${K}.retry`)}
@@ -678,6 +768,7 @@ export function IntegrationsPage({ appName }: IntegrationsPageProps) {
         <TileGroup title={t("integrations.connectedSection")}>
           <TileGrid>
             {showBuilderInConnected ? builderTile : null}
+            {connectedAppTiles}
             {serverTiles}
           </TileGrid>
         </TileGroup>

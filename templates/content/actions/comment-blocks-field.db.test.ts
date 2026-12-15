@@ -339,10 +339,9 @@ describe("add-comment with fieldId", () => {
     };
     const first = await add({ ...args, quotedText: "dolor" });
     // As a save from before the rule stored it.
-    await getDb()
-      .update(schema.documentComments)
-      .set({ quotedText: null })
-      .where(eq(schema.documentComments.id, first.id));
+    const { changeDocumentComment } =
+      await import("../server/lib/document-comment-mirror.test-fixture.js");
+    await changeDocumentComment(first.id, { quotedText: null });
     await expect(add(args)).resolves.toMatchObject({
       id: first.id,
       replayed: true,
@@ -417,6 +416,9 @@ describe("listing comments by tab", () => {
         content: "Sit amet",
         authorEmail: OWNER,
       });
+    const { copyDocumentComments } =
+      await import("../server/lib/document-comment-mirror.js");
+    await copyDocumentComments(fixture.row);
 
     const listed = await as(() =>
       listComments.run({ documentId: fixture.row }),
@@ -499,7 +501,7 @@ describe("listing comments by tab", () => {
 });
 
 describe("Ask AI on a tab's thread", () => {
-  it("is refused with a typed error and records no request", async () => {
+  it("records the tab the request is about", async () => {
     const fixture = await seedCollection("ask-ai");
     const tab = await add({
       documentId: fixture.row,
@@ -507,21 +509,20 @@ describe("Ask AI on a tab's thread", () => {
       fieldId: fixture.notesId,
       quotedText: "dolor",
     });
-    await expect(
-      as(() =>
-        startCommentAiRequest({
-          requestId: "44444444-4444-4444-8444-444444444444",
-          documentId: fixture.row,
-          threadId: tab.threadId,
-          rootCommentId: tab.id,
-          intent: "reply",
-        }),
-      ),
-    ).rejects.toMatchObject({ errorCode: "comment_ai_field_unsupported" });
+    // oracle-change: Ask AI now works on a tab's thread, so the request starts instead of being refused.
+    await as(() =>
+      startCommentAiRequest({
+        requestId: "44444444-4444-4444-8444-444444444444",
+        documentId: fixture.row,
+        threadId: tab.threadId,
+        rootCommentId: tab.id,
+        intent: "reply",
+      }),
+    );
     const [request] = await getDb()
       .select()
       .from(schema.commentAiRequests)
       .where(eq(schema.commentAiRequests.threadId, tab.threadId));
-    expect(request).toBeUndefined();
+    expect(request).toMatchObject({ fieldId: fixture.notesId });
   });
 });

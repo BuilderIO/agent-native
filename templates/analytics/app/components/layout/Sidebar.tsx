@@ -1,4 +1,6 @@
 import { appPath } from "@agent-native/core/client/api-path";
+import { injectedAgentNativeAppId } from "@agent-native/core/client/app-config";
+import { themeStorageKeyForApp } from "@agent-native/core/client/theme";
 import {
   AppSidebarFooter,
   AppSidebarHeader,
@@ -1419,6 +1421,7 @@ function AnalyticsChatsSection({
       className="an-chat-history-rail__collapse"
       data-state={open ? "open" : "closed"}
       aria-hidden={!open}
+      inert={!open || undefined}
     >
       <div className="ms-4 min-w-0 space-y-0.5">
         <OwnershipChatHistoryRail
@@ -1534,7 +1537,12 @@ export function Sidebar({ mobile }: { mobile?: boolean } = {}) {
   const { data: popularity, isReady: popularityReady } = usePopularity();
 
   useEffect(() => {
-    if (typeof window !== "undefined" && window.localStorage.getItem("theme")) {
+    if (
+      typeof window !== "undefined" &&
+      window.localStorage.getItem(
+        themeStorageKeyForApp(injectedAgentNativeAppId()),
+      )
+    ) {
       return;
     }
     callAction("get-theme", {}, { method: "GET" })

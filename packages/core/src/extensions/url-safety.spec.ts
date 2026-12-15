@@ -6,6 +6,7 @@ import {
   createSsrfSafeDispatcher,
   isBlockedExtensionUrl,
   isBlockedExtensionUrlWithDns,
+  isMissingCoreUndiciModuleError,
   ssrfSafeFetch,
 } from "./url-safety.js";
 
@@ -146,35 +147,7 @@ describe("createSsrfSafeDispatcher", () => {
     }
   });
 
-  it("preserves optional dispatcher behavior when Node DNS is unavailable", async () => {
-    vi.doMock("node:dns", () => {
-      throw new Error("node:dns unavailable");
-    });
-    vi.resetModules();
-    const fetchMock = vi.fn();
-    vi.stubGlobal("fetch", fetchMock);
-    try {
-      const mod = await import("./url-safety.js");
-      await expect(mod.createSsrfSafeDispatcher()).resolves.toBeNull();
-      await expect(
-        mod.createSsrfSafeDispatcher([], undefined, { required: true }),
-      ).rejects.toThrow(/dispatcher could not be loaded/);
-      await expect(
-        mod.ssrfSafeFetch(
-          "https://93.184.216.34/data",
-          {},
-          { requireDispatcher: true },
-        ),
-      ).rejects.toThrow(/dispatcher could not be loaded/);
-      expect(fetchMock).not.toHaveBeenCalled();
-    } finally {
-      vi.doUnmock("node:dns");
-      vi.unstubAllGlobals();
-      vi.resetModules();
-    }
-  });
-
-  it("retains guarded fetch behavior in edge runtimes without a Node dispatcher", async () => {
+  it("rejects requests when the dispatcher is unavailable", async () => {
     vi.doMock("node:dns", () => {
       throw new Error("node:dns unavailable");
     });
@@ -183,20 +156,28 @@ describe("createSsrfSafeDispatcher", () => {
         .fn()
         .mockResolvedValue([{ address: "93.184.216.34", family: 4 }]),
     }));
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue(new Response("ok", { status: 200 })),
-    );
     vi.resetModules();
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
     try {
       const mod = await import("./url-safety.js");
+      await expect(mod.createSsrfSafeDispatcher()).rejects.toThrow(
+        /dispatcher could not be loaded/,
+      );
+      await expect(
+        mod.createSsrfSafeDispatcher([], undefined, { required: true }),
+      ).rejects.toThrow(/dispatcher could not be loaded/);
       await expect(
         mod.ssrfSafeFetch("https://example.com/data"),
-      ).resolves.toBeInstanceOf(Response);
-      expect(fetch).toHaveBeenCalledWith(
-        "https://example.com/data",
-        expect.not.objectContaining({ dispatcher: expect.anything() }),
-      );
+      ).rejects.toThrow(/dispatcher could not be loaded/);
+      await expect(
+        mod.ssrfSafeFetch(
+          "https://example.com/data",
+          {},
+          { requireDispatcher: false },
+        ),
+      ).rejects.toThrow(/dispatcher could not be loaded/);
+      expect(fetchMock).not.toHaveBeenCalled();
     } finally {
       vi.doUnmock("node:dns");
       vi.doUnmock("node:dns/promises");
@@ -299,6 +280,24 @@ describe("isBlockedExtensionUrlWithDns (DNS rebinding guard)", () => {
     vi.resetModules();
   });
 
+  it("blocks a hostname when DNS lookup fails", async () => {
+    vi.doMock("node:dns/promises", () => ({
+      lookup: async () => {
+        throw new Error("DNS unavailable");
+      },
+    }));
+    vi.resetModules();
+    try {
+      const mod = await import("./url-safety.js");
+      expect(
+        await mod.isBlockedExtensionUrlWithDns("https://example.com/"),
+      ).toBe(true);
+    } finally {
+      vi.doUnmock("node:dns/promises");
+      vi.resetModules();
+    }
+  });
+
   it("allows a hostname that resolves to a public IP", async () => {
     vi.doMock("node:dns/promises", () => ({
       lookup: async () => [{ address: "93.184.216.34", family: 4 }],
@@ -391,6 +390,22 @@ describe("ssrfSafeFetch per-hop policies", () => {
     expect(new Headers(redirectedRequest?.headers).get("authorization")).toBe(
       "Bearer example-token",
     );
+  });
+
+  it("reports a same-origin redirect that requires replaying a stream", async () => {
+    const fetchMock = vi.fn(
+      async () =>
+        new Response(null, { status: 307, headers: { location: "/next" } }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(
+      ssrfSafeFetch(httpsOrigin, {
+        method: "POST",
+        body: new Blob(["example upload"]).stream(),
+      }),
+    ).rejects.toThrow("Cannot replay a one-shot streamed request body");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it.each([
@@ -552,5 +567,69 @@ describe("ssrfSafeFetch per-hop policies", () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(fetchMock.mock.calls[0][0]).toBe(httpsOrigin);
     expect(redirectResponse.bodyUsed).toBe(true);
+  });
+});
+
+describe("isMissingCoreUndiciModuleError", () => {
+  const moduleNotFound = (message: string) =>
+    Object.assign(new Error(message), { code: "ERR_MODULE_NOT_FOUND" });
+
+  it("allows fallback only when the dedicated Core package itself is absent", () => {
+    expect(
+      isMissingCoreUndiciModuleError(
+        moduleNotFound(
+          "Cannot find package '@agent-native/core-undici' imported from /srv/index.mjs",
+        ),
+      ),
+    ).toBe(true);
+  });
+
+  it("allows fallback when Vite's dev module runner cannot find the dedicated Core package", () => {
+    expect(
+      isMissingCoreUndiciModuleError(
+        moduleNotFound(
+          "Cannot find module '@agent-native/core-undici' imported from '/repo/packages/core/src/extensions/url-safety.ts'",
+        ),
+      ),
+    ).toBe(true);
+  });
+
+  it("does not fall back for a present Core package with a missing entry point", () => {
+    expect(
+      isMissingCoreUndiciModuleError(
+        moduleNotFound(
+          "Cannot find package '/srv/node_modules/@agent-native/core-undici/missing.js' imported from /srv/index.mjs",
+        ),
+      ),
+    ).toBe(false);
+  });
+
+  it("does not fall back for a missing transitive ESM import inside Core's copy", () => {
+    expect(
+      isMissingCoreUndiciModuleError(
+        moduleNotFound(
+          "Cannot find module '/srv/node_modules/@agent-native/core-undici/lib/dep.js' imported from /srv/node_modules/@agent-native/core-undici/index.js",
+        ),
+      ),
+    ).toBe(false);
+  });
+
+  it("does not fall back for a missing bare dependency of Core's copy", () => {
+    expect(
+      isMissingCoreUndiciModuleError(
+        moduleNotFound(
+          "Cannot find package 'some-other-package' imported from /srv/node_modules/@agent-native/core-undici/index.js",
+        ),
+      ),
+    ).toBe(false);
+  });
+
+  it("does not fall back for unrelated errors or non-error values", () => {
+    expect(
+      isMissingCoreUndiciModuleError(
+        new Error("Cannot find package '@agent-native/core-undici'"),
+      ),
+    ).toBe(false);
+    expect(isMissingCoreUndiciModuleError(null)).toBe(false);
   });
 });

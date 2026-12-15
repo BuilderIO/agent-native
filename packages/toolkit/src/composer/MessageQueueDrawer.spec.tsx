@@ -125,13 +125,7 @@ describe("MessageQueueDrawer", () => {
     );
     expect(moreButton).not.toBeNull();
     await act(async () => {
-      moreButton?.dispatchEvent(
-        new PointerEvent("pointerdown", {
-          bubbles: true,
-          button: 0,
-          pointerType: "mouse",
-        }),
-      );
+      moreButton?.click();
       await Promise.resolve();
     });
     const menuItems = Array.from(
@@ -207,24 +201,14 @@ describe("MessageQueueDrawer", () => {
     expect(onRemove).toHaveBeenCalledWith(items[0]);
 
     await act(async () => {
-      moreButton?.dispatchEvent(
-        new PointerEvent("pointerdown", {
-          bubbles: true,
-          button: 0,
-          pointerType: "mouse",
-        }),
-      );
+      moreButton?.click();
       await Promise.resolve();
     });
     const menuItem = document.querySelector<HTMLElement>('[role="menuitem"]');
     expect(menuItem?.textContent).toContain("Send next");
     await act(async () => {
-      menuItem?.dispatchEvent(
-        new PointerEvent("pointermove", {
-          bubbles: true,
-          pointerType: "mouse",
-        }),
-      );
+      menuItem?.dispatchEvent(new MouseEvent("mouseenter"));
+      menuItem?.dispatchEvent(new MouseEvent("mousemove", { bubbles: true }));
       await new Promise((resolve) => setTimeout(resolve, 500));
     });
     expect(document.body.textContent).toContain(
@@ -265,13 +249,7 @@ describe("MessageQueueDrawer", () => {
 
     await act(async () => {
       for (const button of moreButtons) {
-        button.dispatchEvent(
-          new PointerEvent("pointerdown", {
-            bubbles: true,
-            button: 0,
-            pointerType: "mouse",
-          }),
-        );
+        button.click();
       }
       await Promise.resolve();
     });
@@ -310,13 +288,7 @@ describe("MessageQueueDrawer", () => {
         'button[aria-label="More actions"]',
       );
       await act(async () => {
-        button?.dispatchEvent(
-          new PointerEvent("pointerdown", {
-            bubbles: true,
-            button: 0,
-            pointerType: "mouse",
-          }),
-        );
+        button?.click();
         await Promise.resolve();
       });
       expect(document.querySelector('[role="menu"]')).not.toBeNull();
@@ -367,7 +339,7 @@ describe("MessageQueueDrawer", () => {
       ),
     ).toBeNull();
     expect(drawer?.style.getPropertyValue("--agent-message-queue-height")).toBe(
-      "min(44px, 10rem)",
+      "min(48px, 10rem)",
     );
 
     act(() => {
@@ -439,7 +411,7 @@ describe("MessageQueueDrawer", () => {
       ),
     ).toBe(true);
   });
-  it("keeps rows a fixed 36px with concentric corners from the composer radius", () => {
+  it("keeps rows a fixed 32px with concentric corners from the composer radius", () => {
     act(() => {
       root.render(
         <MessageQueueDrawer
@@ -458,13 +430,13 @@ describe("MessageQueueDrawer", () => {
       "var(--agentkit-composer-radius, var(--radius-xl, 0.75rem))",
     );
     expect(drawer.style.getPropertyValue("--agent-message-queue-inset")).toBe(
-      "0.25rem",
+      "0.5rem",
     );
     expect(drawer.className).toContain(
       "rounded-t-[var(--agent-message-queue-radius)]",
     );
     expect(drawer.className).toContain("p-[var(--agent-message-queue-inset)]");
-    // 32 + 32 + 64 rows plus the 4px inset above and below.
+    // 32 + 32 + 64 rows, two 4px gaps and the 8px inset above and below.
     expect(drawer.style.getPropertyValue("--agent-message-queue-height")).toBe(
       "min(152px, 10rem)",
     );
@@ -478,7 +450,7 @@ describe("MessageQueueDrawer", () => {
       // Rows fade in; a slide would fight the drawer's height transition.
       expect(row.className).not.toContain("slide-in");
     }
-    expect(rows[0]!.className).toContain("h-9");
+    expect(rows[0]!.className).toContain("h-8");
     expect(rows[2]!.className).toContain("h-16");
     expect(container.querySelector("ul")?.className).toContain(
       "overflow-y-hidden",
@@ -631,13 +603,7 @@ describe("MessageQueueDrawer", () => {
       'button[aria-label="More actions"]',
     )[1]!;
     await act(async () => {
-      middleMore.dispatchEvent(
-        new PointerEvent("pointerdown", {
-          bubbles: true,
-          button: 0,
-          pointerType: "mouse",
-        }),
-      );
+      middleMore.click();
       await Promise.resolve();
     });
     const menuItems = Array.from(

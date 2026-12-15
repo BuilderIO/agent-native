@@ -18,6 +18,9 @@ const MAX_TOTAL_BYTES = 1024 * 1024;
 const MAX_PATH_BYTES = 4096;
 const MAX_TREE_DEPTH = 32;
 const MAX_TREE_ENTRIES = 1024;
+const ROOT_MAX_FILES = 1000;
+const ROOT_MAX_TOTAL_BYTES = 8 * 1024 * 1024;
+const ROOT_MAX_TREE_ENTRIES = 8192;
 const SHA1_PATTERN = /^[a-f0-9]{40}$/;
 type GitApi = typeof git;
 
@@ -51,7 +54,7 @@ function validateRequest(input: {
     input.bundle.byteLength === 0 ||
     input.bundle.byteLength > MAX_BUNDLE_BYTES ||
     !SHA1_PATTERN.test(input.commitSha) ||
-    !/^apps\/[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(input.appPath)
+    !/^(\.|apps\/[A-Za-z0-9][A-Za-z0-9._-]{0,63})$/.test(input.appPath)
   ) {
     fail("invalid_request");
   }
@@ -153,16 +156,17 @@ async function findTargetTree(
   rootTreeOid: string,
   appPath: string,
   cache: object,
+  maxTreeEntries: number,
 ): Promise<{ treeOid: string; entryCount: number }> {
   let treeOid = rootTreeOid;
   let traversedEntries = 0;
-  for (const segment of appPath.split("/")) {
+  for (const segment of appPath === "." ? [] : appPath.split("/")) {
     const current = await readTree(
       gitApi,
       root,
       gitdir,
       treeOid,
-      MAX_TREE_ENTRIES - traversedEntries,
+      maxTreeEntries - traversedEntries,
       cache,
     );
     traversedEntries += current.entryCount;
@@ -192,8 +196,13 @@ export async function readBuilderGitBundle(input: {
 }): Promise<{
   commitSha: string;
   files: Array<{ path: string; mode: string; content: Uint8Array }>;
+  skipped: Array<{ path: string; reason: "symlink" | "too_large" }>;
 }> {
   validateRequest(input);
+  const isRoot = input.appPath === ".";
+  const maxFiles = isRoot ? ROOT_MAX_FILES : MAX_FILES;
+  const maxTotalBytes = isRoot ? ROOT_MAX_TOTAL_BYTES : MAX_TOTAL_BYTES;
+  const maxTreeEntries = isRoot ? ROOT_MAX_TREE_ENTRIES : MAX_TREE_ENTRIES;
   let root: string | undefined;
   try {
     const preflight = assertBoundedBuilderGitBundle(input.bundle);
@@ -278,8 +287,11 @@ export async function readBuilderGitBundle(input: {
       commit.commit.tree,
       input.appPath,
       cache,
+      maxTreeEntries,
     );
     const files: Array<{ path: string; mode: string; content: Uint8Array }> =
+      [];
+    const skipped: Array<{ path: string; reason: "symlink" | "too_large" }> =
       [];
     const seen = new Set<string>();
     let totalBytes = 0;
@@ -296,7 +308,7 @@ export async function readBuilderGitBundle(input: {
         tempRoot,
         gitdir,
         treeOid,
-        MAX_TREE_ENTRIES - traversedEntries,
+        maxTreeEntries - traversedEntries,
         cache,
       );
       traversedEntries += boundedTree.entryCount;
@@ -307,7 +319,9 @@ export async function readBuilderGitBundle(input: {
           fail("integrity_failed");
         }
         siblingNames.add(entry.path);
-        const filePath = `${parentPath}/${entry.path}`;
+        const filePath = parentPath
+          ? `${parentPath}/${entry.path}`
+          : entry.path;
         if (filePath.length > MAX_PATH_BYTES || seen.has(filePath)) {
           fail("integrity_failed");
         }
@@ -316,11 +330,20 @@ export async function readBuilderGitBundle(input: {
           await visitTree(entry.oid, filePath, depth + 1);
           continue;
         }
-        if (entry.mode !== "100644" || entry.type !== "blob") {
+        if (isRoot && entry.mode === "120000" && entry.type === "blob") {
+          skipped.push({ path: filePath, reason: "symlink" });
+          continue;
+        }
+        const regularMode =
+          entry.mode === "100644" || (isRoot && entry.mode === "100755");
+        if (!regularMode || entry.type !== "blob") {
           fail("integrity_failed");
         }
         seen.add(filePath);
-        if (files.length >= MAX_FILES || !SHA1_PATTERN.test(entry.oid)) {
+        if (
+          files.length + skipped.length >= maxFiles ||
+          !SHA1_PATTERN.test(entry.oid)
+        ) {
           fail("integrity_failed");
         }
         await readVerifiedObject(
@@ -346,20 +369,28 @@ export async function readBuilderGitBundle(input: {
         const content = new Uint8Array(blob.blob);
         if (
           blob.oid !== entry.oid ||
-          content.byteLength > MAX_FILE_BYTES ||
           gitObjectSha("blob", content) !== entry.oid
         ) {
           fail("integrity_failed");
         }
+        if (content.byteLength > MAX_FILE_BYTES) {
+          if (!isRoot) fail("integrity_failed");
+          skipped.push({ path: filePath, reason: "too_large" });
+          continue;
+        }
         totalBytes += content.byteLength;
-        if (totalBytes > MAX_TOTAL_BYTES) fail("integrity_failed");
+        if (totalBytes > maxTotalBytes) fail("integrity_failed");
         files.push({ path: filePath, mode: entry.mode, content });
       }
     };
 
-    await visitTree(targetTree.treeOid, input.appPath, 0);
+    await visitTree(
+      targetTree.treeOid,
+      input.appPath === "." ? "" : input.appPath,
+      0,
+    );
     if (files.length === 0) fail("integrity_failed");
-    return { commitSha: input.commitSha, files };
+    return { commitSha: input.commitSha, files, skipped };
   } catch (error) {
     if (error instanceof BuilderGitBundleError) throw error;
     if (error instanceof BuilderGitPackError) return fail("integrity_failed");

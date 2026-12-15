@@ -25,7 +25,7 @@ const INERT_PLATFORM = {
 export const INERT_MANIFEST = {
   version: "0.0.0",
   notes:
-    "Automatic updates are temporarily unavailable. Download the latest Clips installer from https://clips.agent-native.com/download.",
+    "Automatic updates are temporarily unavailable. Try checking for updates again later.",
   pub_date: "2026-05-04T00:00:00Z",
   platforms: {
     "darwin-aarch64-app": INERT_PLATFORM,

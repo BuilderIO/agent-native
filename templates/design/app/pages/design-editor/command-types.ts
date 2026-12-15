@@ -1,5 +1,6 @@
 import type { PromptComposerSubmitOptions } from "@agent-native/toolkit/app/chat/composer/index";
 import type { CodeLayerNode, CodeLayerTreeNode } from "@shared/code-layer";
+import type { DesignHarnessOptions } from "@shared/design-harness/options";
 
 import type {
   ElementInfo,
@@ -26,7 +27,16 @@ export type DesignCanvasEmbeddedFrame = {
 
 export type TextCommitStatus = "accepted" | "refused";
 
+export interface LocalhostSourceRevision {
+  designId: string;
+  connectionId: string;
+  path: string;
+  versionHash: string;
+}
+
 export interface LiveScreenSnapshot {
+  sourceRevision?: LocalhostSourceRevision;
+  sourceReadError?: string;
   url: string;
   html: string;
   status?: number;
@@ -121,20 +131,21 @@ export interface PatchProofState {
   createdAt: number;
 }
 
-export type ResponsiveEditScope = "cascade-smaller" | "only";
-
 export interface RetryablePrompt {
+  designOptions?: DesignHarnessOptions;
   prompt: string;
   files: UploadedFile[];
-  model?: PromptComposerSubmitOptions["model"];
-  engine?: PromptComposerSubmitOptions["engine"];
-  effort?: PromptComposerSubmitOptions["effort"];
-  contextItems?: PromptComposerSubmitOptions["contextItems"];
-  designSystemId?: string | null;
-  attempt?: number;
-  autoRetry?: boolean;
-  source?: string;
-  templateId?: string;
-  outputBaselineFiles?: Array<{ id: string; contentHash: string }>;
-  templateBaselineFiles?: Array<{ id: string; contentHash: string }>;
+  model?: PromptComposerSubmitOptions["model"] | undefined;
+  engine?: PromptComposerSubmitOptions["engine"] | undefined;
+  effort?: PromptComposerSubmitOptions["effort"] | undefined;
+  contextItems?: PromptComposerSubmitOptions["contextItems"] | undefined;
+  references?: PromptComposerSubmitOptions["references"] | undefined;
+  attempt?: number | undefined;
+  autoRetry?: boolean | undefined;
+  source?: string | undefined;
+  templateId?: string | undefined;
+  outputBaselineFiles?: Array<{ id: string; contentHash: string }> | undefined;
+  templateBaselineFiles?:
+    | Array<{ id: string; contentHash: string }>
+    | undefined;
 }

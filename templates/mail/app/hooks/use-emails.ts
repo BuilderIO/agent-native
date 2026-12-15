@@ -1,12 +1,22 @@
 import { appApiPath } from "@agent-native/core/client/api-path";
 import { callAction, useActionQuery } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
+import {
+  reportWriteFailure,
+  surfaceMutationError,
+} from "@agent-native/core/client/write-failure";
 import { archiveFailureToastMessage } from "@shared/archive-errors";
+import { composeAttachmentLink } from "@shared/compose-attachments";
 import {
   gmailCooldownFromError,
   gmailReadState,
   type GmailReadState,
 } from "@shared/gmail-freshness";
+import {
+  inboxFilterAccepts,
+  keepAcceptedConversations,
+  type InboxFilterAccepts,
+} from "@shared/inbox-filters";
 import { markdownPreviewSnippet } from "@shared/markdown";
 import type {
   ComposeAttachment,
@@ -23,7 +33,13 @@ import {
   useMutation,
   useQueryClient,
 } from "@tanstack/react-query";
-import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useSyncExternalStore,
+} from "react";
 import { toast } from "sonner";
 
 import { useAccountFilter } from "@/hooks/use-account-filter";
@@ -34,6 +50,7 @@ import {
   findInboxThreadIdByMessageId,
   forgetInboxMutation,
   INBOX_THREADS_QUERY_KEY,
+  inboxThreadShowsRead,
   invalidateInboxThreads,
   markInboxThreadReadOptimistic,
   removeInboxThreadsOptimistic,
@@ -65,6 +82,7 @@ import {
 } from "@/lib/thread-cache";
 import { bodyToHtml } from "@/lib/utils";
 
+import type { LabelEmailResult } from "../../actions/label-email";
 import type { MoveEmailResult } from "../../actions/move-email";
 
 const EMAIL_PAGE_SIZE = 25;
@@ -387,7 +405,7 @@ export function useAddOptimisticReply() {
               filename: att.originalName,
               mimeType: att.mimeType,
               size: att.size,
-              url: att.url,
+              url: composeAttachmentLink(att),
             })),
           }
         : {}),
@@ -1082,6 +1100,28 @@ export function reconcileOptimisticOverrides(
   if (changed) notifyOptimisticOverrideListeners();
 }
 
+function keepFilteredThreads(
+  emails: EmailMessage[],
+  accepts: InboxFilterAccepts,
+): EmailMessage[] {
+  if (optimisticOverrides.size === 0) return emails;
+  const touched = new Set(
+    emails
+      .filter((email) => optimisticOverrides.has(email.id))
+      .map(messageThreadKey),
+  );
+  if (touched.size === 0) return emails;
+  const kept = new Set(
+    keepAcceptedConversations(
+      emails.filter((email) => touched.has(messageThreadKey(email))),
+      accepts,
+    ),
+  );
+  return emails.filter(
+    (email) => !touched.has(messageThreadKey(email)) || kept.has(email),
+  );
+}
+
 function applyOverrides(emails: EmailMessage[]): EmailMessage[] {
   if (optimisticOverrides.size === 0) return emails;
   let changed = false;
@@ -1120,7 +1160,8 @@ function isRecentSentListKey(key: readonly unknown[]): boolean {
     key[0] === "emails" &&
     (key[1] === "sent" || key[1] === "all") &&
     key[2] == null &&
-    key[3] == null
+    key[3] == null &&
+    key[4] == null
   );
 }
 
@@ -1224,12 +1265,32 @@ export function emailListRefetchInterval(
   return base;
 }
 
-type EmailQueryKey = readonly [
-  "emails" | "email-prefetch",
-  string,
-  string | undefined,
-  string | undefined,
-];
+type EmailQueryKey =
+  | readonly [
+      "emails" | "email-prefetch",
+      string,
+      string | undefined,
+      string | undefined,
+    ]
+  | readonly [
+      "emails" | "email-prefetch",
+      string,
+      string | undefined,
+      string | undefined,
+      string,
+    ];
+
+function emailListKey(
+  root: "emails" | "email-prefetch",
+  view: string,
+  search: string | undefined,
+  label: string | undefined,
+  inboxFilter: string | undefined,
+): EmailQueryKey {
+  return inboxFilter
+    ? [root, view, search, label, inboxFilter]
+    : [root, view, search, label];
+}
 
 function emailQueryOptions(
   queryClient: QueryClient,
@@ -1239,6 +1300,7 @@ function emailQueryOptions(
   prefetchTimeoutMs?: number,
   queryKey: EmailQueryKey = ["emails", view, search, label],
 ) {
+  const inboxFilter = queryKey[4];
   return {
     queryKey,
     queryFn: async ({
@@ -1254,6 +1316,7 @@ function emailQueryOptions(
       params.set("limit", String(EMAIL_PAGE_SIZE));
       if (search) params.set("q", search);
       if (label) params.set("label", label);
+      if (inboxFilter) params.set("inboxFilter", inboxFilter);
       if (pageParam) params.set("pageToken", pageParam);
       const forceRefreshAt = !pageParam
         ? consumeExternalEmailRefresh(
@@ -1333,11 +1396,19 @@ export function useEmails(
   view: string = "inbox",
   search?: string,
   label?: string,
-  options?: { enabled?: boolean },
+  options?: { enabled?: boolean; inboxFilter?: string | undefined },
 ) {
   const qc = useQueryClient();
+  const inboxFilter = options?.inboxFilter || undefined;
   const q = useInfiniteQuery({
-    ...emailQueryOptions(qc, view, search, label),
+    ...emailQueryOptions(
+      qc,
+      view,
+      search,
+      label,
+      undefined,
+      emailListKey("emails", view, search, label, inboxFilter),
+    ),
     placeholderData: keepPreviousData,
     refetchInterval: (query) => emailListRefetchInterval(query.state, search),
     refetchOnWindowFocus: false,
@@ -1374,20 +1445,33 @@ export function useEmails(
     const firstPage = q.data.pages[0] as EmailsPage | undefined;
     if (firstPage?.read && firstPage.read.freshness !== "live") return;
     lastProviderSnapshotId.current = providerSnapshotId;
-    reconcileSuppressionEvidence(q.data.pages, view, label, search);
+    if (!inboxFilter) {
+      reconcileSuppressionEvidence(q.data.pages, view, label, search);
+    }
     if (!search) reconcileOptimisticOverrides(q.data.pages);
-  }, [q.data, q.isPlaceholderData, view, search, label, providerSnapshotId]);
+  }, [
+    q.data,
+    q.isPlaceholderData,
+    view,
+    search,
+    label,
+    inboxFilter,
+    providerSnapshotId,
+  ]);
 
   const data = useMemo(() => {
     if (!q.data) return undefined;
     const all = q.data.pages.flatMap((p: EmailsPage) => p.emails);
     const visible = applyOverrides(filterSuppressedThreads(all, view, label));
+    const accepts = inboxFilter ? inboxFilterAccepts(inboxFilter) : null;
+    if (accepts) return keepFilteredThreads(visible, accepts);
     return applyRecentSentEmails(visible, view, search, label);
   }, [
     q.data,
     view,
     search,
     label,
+    inboxFilter,
     currentSuppressionVersion,
     currentOptimisticOverrideVersion,
   ]);
@@ -1553,26 +1637,24 @@ export function useMarkRead() {
       const previousThread = resolvedThreadId
         ? getCachedThread(resolvedThreadId, resolvedAccountEmail)
         : undefined;
-      const previousReadState =
-        previousThread?.find((message) => message.id === id)?.isRead ??
-        target?.isRead;
-      const mutationVersion = beginReadMutation(
+      const previousReadState = optimisticBooleanState(
         id,
-        previousReadState ?? target?.isRead,
-        isRead,
+        "isRead",
+        previousThread?.find((message) => message.id === id)?.isRead ??
+          target?.isRead,
       );
+      const inboxThreadId = resolvedThreadId ?? id;
+      const inboxRowChanges = isRead
+        ? previousReadState === false
+        : previousReadState === true || inboxThreadShowsRead(qc, inboxThreadId);
+      const mutationVersion = beginReadMutation(id, previousReadState, isRead);
       const readIntent = resolvedThreadId
         ? beginThreadReadIntent(resolvedThreadId)
         : undefined;
       setOptimisticOverride(id, { isRead });
-      const inboxMutationId =
-        previousReadState !== undefined && previousReadState !== isRead
-          ? adjustInboxThreadUnreadOptimistic(
-              qc,
-              resolvedThreadId ?? id,
-              isRead ? -1 : 1,
-            )
-          : undefined;
+      const inboxMutationId = inboxRowChanges
+        ? adjustInboxThreadUnreadOptimistic(qc, inboxThreadId, isRead ? -1 : 1)
+        : undefined;
       const restartThread = resolvedThreadId
         ? supersedeCachedThreadFetch(resolvedThreadId, resolvedAccountEmail)
         : false;
@@ -1954,6 +2036,102 @@ export function useToggleStar() {
   });
 }
 
+export function useUnstarThread() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      threadId,
+      accountEmail,
+    }: {
+      threadId: string;
+      accountEmail?: string | undefined;
+    }) =>
+      gmailMutationQueue.enqueue("star", {
+        id: threadId,
+        threadId,
+        accountEmail,
+        flag: false,
+        wholeThread: true,
+      }),
+    onMutate: async ({ threadId, accountEmail }) => {
+      const cached = qc
+        .getQueriesData<InfiniteEmails>({ queryKey: ["emails"] })
+        .flatMap(([, data]) => flattenInfiniteEmails(data))
+        .filter((email) => messageThreadKey(email) === threadId);
+      const resolvedAccountEmail = accountEmail ?? cached[0]?.accountEmail;
+      const previousThread = getCachedThread(threadId, resolvedAccountEmail);
+      const starredById = new Map<string, boolean>();
+      for (const email of [...cached, ...(previousThread ?? [])]) {
+        starredById.set(email.id, email.isStarred);
+      }
+      const mutations = [...starredById].map(([id, isStarred]) => ({
+        id,
+        version: beginStarMutation(id, isStarred, false),
+      }));
+      for (const id of starredById.keys()) {
+        setOptimisticOverride(id, { isStarred: false });
+      }
+      const inboxMutationId = toggleInboxThreadsStarOptimistic(
+        qc,
+        new Set([threadId]),
+        false,
+      );
+      if (previousThread) {
+        setCachedThread(
+          threadId,
+          previousThread.map((message) => ({ ...message, isStarred: false })),
+          resolvedAccountEmail,
+        );
+      }
+      await Promise.all([
+        qc.cancelQueries({ queryKey: ["emails"] }),
+        cancelInboxThreadsQueries(qc),
+      ]);
+      return {
+        mutations,
+        threadId,
+        inboxMutationId,
+        accountEmail: resolvedAccountEmail,
+      };
+    },
+    onSuccess: (_data, _variables, context) => {
+      applyStarMutationStates(
+        new Map(
+          context.mutations.map(({ id, version }) => [
+            id,
+            confirmStarMutation(id, version, false),
+          ]),
+        ),
+        context.threadId,
+        context.accountEmail,
+      );
+    },
+    onError: (err, _variables, context) => {
+      if (context) {
+        applyStarMutationStates(
+          new Map(
+            context.mutations.map(({ id, version }) => [
+              id,
+              rollbackStarMutation(id, version),
+            ]),
+          ),
+          context.threadId,
+          context.accountEmail,
+        );
+        forgetInboxMutation(qc, context.inboxMutationId);
+      }
+      toast.error(toError(err).message);
+    },
+    onSettled: (_data, _error, _variables, context) =>
+      delayedInvalidate(
+        qc,
+        [["emails"], LABELS_QUERY_KEY, INBOX_THREADS_QUERY_KEY],
+        3_000,
+        () => settleInboxMutationIfObserved(qc, context?.inboxMutationId),
+      ),
+  });
+}
+
 interface ArchiveEmailVars {
   id: string;
   accountEmail?: string;
@@ -2085,6 +2263,7 @@ export function useUnarchiveEmail() {
       qc.invalidateQueries({ queryKey: LABELS_QUERY_KEY });
       invalidateInboxThreads(qc);
     },
+    meta: surfaceMutationError(),
   });
 }
 
@@ -2124,6 +2303,7 @@ export function useUntrashEmail() {
       qc.invalidateQueries({ queryKey: LABELS_QUERY_KEY });
       invalidateInboxThreads(qc);
     },
+    meta: surfaceMutationError(),
   });
 }
 
@@ -2849,6 +3029,63 @@ export class MoveEmailPartialFailure extends Error {
   }
 }
 
+export class LabelEmailPartialFailure extends Error {
+  constructor(readonly result: LabelEmailResult) {
+    super("Some email threads could not be labeled");
+    this.name = "LabelEmailPartialFailure";
+  }
+}
+
+type LabelEmailVars = Omit<MoveEmailVars, "removeLabel" | "suppressionToken">;
+
+export function useLabelEmail() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (variables: LabelEmailVars) => {
+      const result = await callAction("label-email", variables);
+      if (result.status === "partial")
+        throw new LabelEmailPartialFailure(result);
+      return result;
+    },
+    onSettled: (_result, _error, { id, threadId, threadIds }) => {
+      const threads = (threadIds ?? threadId ?? id)
+        .split(",")
+        .map((value) => value.trim())
+        .filter(Boolean);
+      for (const thread of new Set(threads)) invalidateCachedThread(thread);
+      return Promise.all(
+        [["emails"], LABELS_QUERY_KEY, INBOX_THREADS_QUERY_KEY].map((key) =>
+          qc.invalidateQueries({ queryKey: key }),
+        ),
+      );
+    },
+  });
+}
+
+export function useCreateLabel() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (variables: { name: string; accountEmails?: string[] }) =>
+      callAction("create-label", variables),
+    onSuccess: (result) => {
+      qc.setQueriesData<{ labels: Label[]; errors: unknown[] }>(
+        { queryKey: LABELS_QUERY_KEY },
+        (current) =>
+          current && !current.labels.some(({ id }) => id === result.label.id)
+            ? {
+                ...current,
+                labels: [
+                  ...current.labels,
+                  { ...result.label, unreadCount: 0, totalCount: 0 },
+                ],
+              }
+            : current,
+      );
+    },
+    onSettled: () => qc.invalidateQueries({ queryKey: LABELS_QUERY_KEY }),
+  });
+}
+
 export function useSaveDraft() {
   const qc = useQueryClient();
   return useMutation({
@@ -2887,14 +3124,14 @@ export function useSendEmail() {
   return useMutation({
     mutationFn: (data: {
       to: string;
-      cc?: string;
-      bcc?: string;
+      cc?: string | undefined;
+      bcc?: string | undefined;
       subject: string;
       body: string;
-      replyToId?: string;
-      replyToThreadId?: string;
-      accountEmail?: string;
-      attachments?: ComposeAttachment[];
+      replyToId?: string | undefined;
+      replyToThreadId?: string | undefined;
+      accountEmail?: string | undefined;
+      attachments?: ComposeAttachment[] | undefined;
     }) =>
       apiFetch<{
         id: string;
@@ -2957,7 +3194,7 @@ export function useSendEmail() {
                 filename: att.originalName,
                 mimeType: att.mimeType,
                 size: att.size,
-                url: att.url,
+                url: composeAttachmentLink(att),
               })),
             }
           : {}),
@@ -3113,6 +3350,7 @@ export function useReportSpam() {
         3_000,
         () => settleInboxMutationIfObserved(qc, context?.inboxMutationId),
       ),
+    meta: surfaceMutationError(),
   });
 }
 
@@ -3162,6 +3400,7 @@ export function useBlockSender() {
         3_000,
         () => settleInboxMutationIfObserved(qc, context?.inboxMutationId),
       ),
+    meta: surfaceMutationError(),
   });
 }
 
@@ -3212,6 +3451,7 @@ export function useMuteThread() {
         3_000,
         () => settleInboxMutationIfObserved(qc, context?.inboxMutationId),
       ),
+    meta: surfaceMutationError(),
   });
 }
 
@@ -3362,6 +3602,9 @@ function serializeSavedFiltersUpdate<T>(task: () => Promise<T>): Promise<T> {
   return run;
 }
 
+/** A preferences write dropped on purpose, not a failure to announce. */
+class PreferencesWriteSkippedError extends Error {}
+
 export function useSettings() {
   return useQuery<UserSettings>({
     queryKey: ["settings"],
@@ -3379,7 +3622,7 @@ export function useUpdateSettings() {
     resetPinnedLabelsState(ownerEmail);
   }, [ownerEmail]);
 
-  return useMutation({
+  const mutation = useMutation({
     mutationFn: (data: Partial<UserSettings>) => {
       if ("savedFilters" in data) {
         const base = savedFiltersBaseByPatch.get(data) ?? [];
@@ -3414,12 +3657,16 @@ export function useUpdateSettings() {
         currentSettings?.email,
       );
       if (settingsLoading || !currentSettings || !currentOwnerEmail) {
-        throw new Error("Mail preferences are still loading");
+        throw new PreferencesWriteSkippedError(
+          "Mail preferences are still loading",
+        );
       }
 
       return serializePinnedLabelsUpdate(() => {
         if (pinnedLabelsOwnerEmail !== currentOwnerEmail) {
-          throw new Error("Mail preferences changed accounts");
+          throw new PreferencesWriteSkippedError(
+            "Mail preferences changed accounts",
+          );
         }
         const intent = pendingPinnedLabelsIntents.shift();
         const confirmed = confirmedPinnedLabels ?? intent?.base ?? [];
@@ -3528,6 +3775,22 @@ export function useUpdateSettings() {
       return Promise.all(invalidations);
     },
   });
+
+  // A call that passes its own `onError` owns the message; any other call
+  // announces a real failure.
+  const { mutateAsync } = mutation;
+  const mutate = useCallback<typeof mutation.mutate>(
+    (variables, options) => {
+      mutateAsync(variables, options).catch((error: unknown) => {
+        if (options?.onError || error instanceof PreferencesWriteSkippedError) {
+          return;
+        }
+        reportWriteFailure(error);
+      });
+    },
+    [mutateAsync],
+  );
+  return { ...mutation, mutate };
 }
 
 export type EmailTrackingStats = {

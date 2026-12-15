@@ -1,9 +1,13 @@
 import { IconMessage } from "@tabler/icons-react";
-import type { ReactNode } from "react";
+import { isValidElement, type ReactNode } from "react";
 import { useState } from "react";
 
-import { Button } from "../ui/button.js";
-import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover.js";
+import { Button } from "../ui/base-ui/button.js";
+import {
+  Popover,
+  PopoverPopup,
+  PopoverTrigger,
+} from "../ui/base-ui/popover.js";
 import { cn } from "../utils.js";
 import { PromptComposer, type PromptComposerProps } from "./PromptComposer.js";
 import type { AgentComposerLayoutVariant } from "./types.js";
@@ -89,32 +93,35 @@ export function PromptBar({
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger asChild>
-        {trigger ?? (
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            className={className}
-          >
-            <IconMessage aria-hidden="true" />
-            {triggerLabel}
-          </Button>
-        )}
-      </PopoverTrigger>
-      <PopoverContent
+      <PopoverTrigger
+        render={
+          isValidElement(trigger) ? (
+            trigger
+          ) : (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className={className}
+            >
+              <IconMessage aria-hidden="true" />
+              {trigger ?? triggerLabel}
+            </Button>
+          )
+        }
+      />
+      <PopoverPopup
         align={align}
         side="top"
         sideOffset={8}
         collisionPadding={12}
-        className={cn(
-          "z-[260] w-[min(560px,calc(100vw-24px))] border-0 bg-transparent p-0 shadow-none",
-          contentClassName,
-        )}
+        width="min(560px, calc(100vw - 24px))"
+        padding="none"
+        className={cn("bg-transparent shadow-none", contentClassName)}
       >
         <div className="flex flex-col gap-2">
           {hasMenuContent ? (
-            <div className="max-h-[min(360px,45vh)] overflow-y-auto rounded-xl border border-border/80 bg-popover p-2 shadow-lg">
+            <div className="max-h-[min(360px,45vh)] overflow-y-auto rounded-popup border border-line bg-surface-raised p-2 shadow-(--shadow-4)">
               {visibleSections.map((section) => (
                 <div
                   key={section.id}
@@ -122,7 +129,7 @@ export function PromptBar({
                   className={section.className}
                 >
                   {section.label ? (
-                    <div className="flex items-center gap-1.5 px-2 pb-1 pt-1 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                    <div className="flex items-center gap-1.5 px-2 pb-1 pt-1 text-[11px] font-medium uppercase tracking-wide text-fg-muted">
                       {section.icon}
                       {section.label}
                     </div>
@@ -142,7 +149,7 @@ export function PromptBar({
             />
           </div>
         </div>
-      </PopoverContent>
+      </PopoverPopup>
     </Popover>
   );
 }

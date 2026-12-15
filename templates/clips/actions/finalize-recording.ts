@@ -45,6 +45,10 @@ import {
   trackRecordingFailure,
 } from "../server/lib/recording-failures.js";
 import {
+  fillMediaFacts,
+  isMissingMediaFacts,
+} from "../server/lib/recording-media-facts.js";
+import {
   beginMediaProduction,
   finishMediaProduction,
   withRecordingMediaProduction,
@@ -81,6 +85,7 @@ import {
 } from "../server/lib/upload-lease.js";
 import {
   probeHasAudioStream,
+  probeMediaInfo,
   remuxWebmToSeekable,
 } from "../server/lib/video-remux.js";
 import {
@@ -90,7 +95,14 @@ import {
   requiresConfiguredVideoStorage,
   STORAGE_SETUP_REQUIRED_REASON,
 } from "../server/lib/video-storage.js";
+import {
+  captureMetadataJsonToStore,
+  isMotionCaptureMetadataJson,
+} from "../shared/recording-capture.js";
+import { transcriptFailureMessage } from "../shared/transcript-failure.js";
 import { resolveTranscriptPresentation } from "../shared/transcript-status.js";
+import { recordingCaptureMetadataSchema } from "./lib/capture-metadata-schema.js";
+import { resolveCloudTranscriptionAccess } from "./lib/cloud-transcription-access.js";
 import {
   isRemoteProviderUrl,
   markRecordingSeekable,
@@ -360,7 +372,9 @@ function queueBackgroundBuilderCompression(args: {
   assetDbId?: string | null;
   sourceSizeBytes?: number | null;
   locallyTranscoded?: boolean;
+  preserveSourceTimeline?: boolean;
 }): void {
+  if (args.preserveSourceTimeline) return;
   void queueBuilderMediaCompression(args).catch((err) => {
     console.warn("[finalize] failed to queue media compression", {
       recordingId: args.recordingId,
@@ -540,6 +554,8 @@ type PendingMediaVerification = {
   providerId?: string;
   assetDbId?: string;
   locallyTranscoded: boolean;
+  preserveSourceTimeline: boolean;
+  captureMetadataJson?: string | undefined;
 };
 
 function pendingMediaVerificationFromState(
@@ -573,6 +589,9 @@ function pendingMediaVerificationFromState(
     providerId: stateString(state, "providerId"),
     assetDbId: stateString(state, "assetDbId"),
     locallyTranscoded: stateBoolean(state, "locallyTranscoded") ?? false,
+    preserveSourceTimeline:
+      stateBoolean(state, "preserveSourceTimeline") ?? false,
+    captureMetadataJson: stateString(state, "captureMetadataJson"),
   };
 }
 
@@ -691,6 +710,10 @@ async function persistPendingMediaVerification(params: {
         providerId: media.providerId,
         assetDbId: media.assetDbId,
         locallyTranscoded: media.locallyTranscoded,
+        preserveSourceTimeline: media.preserveSourceTimeline,
+        ...(media.captureMetadataJson
+          ? { captureMetadataJson: media.captureMetadataJson }
+          : {}),
         updatedAt: now,
       },
     },
@@ -922,21 +945,46 @@ async function completeReadyRecordingBookkeeping(params: {
     .from(schema.recordingTranscripts)
     .where(eq(schema.recordingTranscripts.recordingId, params.id));
   let shouldDispatchTranscript = false;
+  // Without a Builder gateway credential no cloud job can run, so record the
+  // setup-needed failure now rather than show "Transcribing…" or depend on a
+  // dispatch that may not land. When the credential store can't be read the
+  // job decides and retries. Existing rows keep their state so reconnecting
+  // can retry them; a browser transcript still replaces a failed one.
+  const cloudAccess = await resolveCloudTranscriptionAccess();
   if (!existingTranscript) {
-    // A transcript import can create the row after the read above; keep it.
-    const [insertedTranscript] = await db
-      .insert(schema.recordingTranscripts)
-      .values({
-        recordingId: params.id,
-        ownerEmail: params.ownerEmail,
-        status: "pending",
-        createdAt: now,
-        updatedAt: now,
-      })
-      .onConflictDoNothing({ target: schema.recordingTranscripts.recordingId })
-      .returning({ recordingId: schema.recordingTranscripts.recordingId });
-    shouldDispatchTranscript = Boolean(insertedTranscript);
+    if (cloudAccess === "unavailable") {
+      await db
+        .insert(schema.recordingTranscripts)
+        .values({
+          recordingId: params.id,
+          ownerEmail: params.ownerEmail,
+          status: "failed",
+          failureReason: transcriptFailureMessage("CLOUD_UNCONFIGURED"),
+          createdAt: now,
+          updatedAt: now,
+        })
+        .onConflictDoNothing({
+          target: schema.recordingTranscripts.recordingId,
+        });
+    } else {
+      // A transcript import can create the row after the read above; keep it.
+      const [insertedTranscript] = await db
+        .insert(schema.recordingTranscripts)
+        .values({
+          recordingId: params.id,
+          ownerEmail: params.ownerEmail,
+          status: "pending",
+          createdAt: now,
+          updatedAt: now,
+        })
+        .onConflictDoNothing({
+          target: schema.recordingTranscripts.recordingId,
+        })
+        .returning({ recordingId: schema.recordingTranscripts.recordingId });
+      shouldDispatchTranscript = Boolean(insertedTranscript);
+    }
   } else if (
+    cloudAccess !== "unavailable" &&
     existingTranscript.source !== "imported" &&
     (existingTranscript.status === "failed" ||
       (existingTranscript.status === "pending" &&
@@ -1071,6 +1119,7 @@ async function markRecordingReady(params: {
   existingTitle: string;
   seekableApplied: boolean;
   browserSessionId?: string;
+  captureMetadataJson?: string | undefined;
 }) {
   const {
     id,
@@ -1090,6 +1139,7 @@ async function markRecordingReady(params: {
     existingTitle,
     seekableApplied,
     browserSessionId,
+    captureMetadataJson,
   } = params;
   const db = getDb();
   const now = new Date().toISOString();
@@ -1097,6 +1147,7 @@ async function markRecordingReady(params: {
   const promoted = await db
     .update(schema.recordings)
     .set({
+      ...(captureMetadataJson === undefined ? {} : { captureMetadataJson }),
       status: "ready",
       videoUrl,
       videoFormat,
@@ -1489,6 +1540,7 @@ async function retryPendingMediaVerification(params: {
       storageMode,
       seekableApplied: candidate.seekableApplied,
       browserSessionId,
+      captureMetadataJson: candidate.captureMetadataJson,
     });
     if (result.status === "ready" && result.transitionedToReady) {
       queueBackgroundBuilderCompression({
@@ -1500,6 +1552,7 @@ async function retryPendingMediaVerification(params: {
         assetDbId: candidate.assetDbId,
         sourceSizeBytes: candidate.videoSizeBytes,
         locallyTranscoded: candidate.locallyTranscoded,
+        preserveSourceTimeline: candidate.preserveSourceTimeline,
       });
     }
     return result;
@@ -1652,7 +1705,13 @@ export default defineAction({
       .nullable()
       .optional()
       .describe("Upload generation that owns the scratch data being finalized"),
+    captureMetadata: recordingCaptureMetadataSchema
+      .optional()
+      .describe(
+        "Final capture-side metadata. Requested and track-reported cadence are claims; observed cadence is populated only by media measurement.",
+      ),
   }),
+  mcpTool: "search",
   run: async (args) => {
     const db = getDb();
     const ownerEmail = getCurrentOwnerEmail();
@@ -1827,7 +1886,15 @@ export default defineAction({
           ? args.hasCamera
           : (stateBoolean(uploadState, "hasCamera") ?? existing.hasCamera);
 
+      const captureMetadataJson = captureMetadataJsonToStore(
+        args.captureMetadata,
+        existing.captureMetadataJson,
+      );
+      const preserveSourceTimeline =
+        args.captureMetadata?.captureMode === "motion" ||
+        isMotionCaptureMetadataJson(existing.captureMetadataJson);
       const readyParams = {
+        captureMetadataJson,
         id,
         ownerEmail,
         videoFormat,
@@ -2174,6 +2241,8 @@ export default defineAction({
               mimeType,
               providerId: resumableSession.providerId,
               locallyTranscoded: args.locallyTranscoded === true,
+              preserveSourceTimeline,
+              captureMetadataJson,
             },
           });
           await deleteResumableSession(id, generationId).catch((deleteErr) =>
@@ -2200,6 +2269,7 @@ export default defineAction({
             providerId: resumableSession.providerId,
             sourceSizeBytes: resumableSession.bytesUploaded,
             locallyTranscoded: args.locallyTranscoded === true,
+            preserveSourceTimeline,
           });
         }
         deleteResumableSession(id, generationId).catch((err) =>
@@ -2231,6 +2301,7 @@ export default defineAction({
         .set({
           status: "processing",
           uploadProgress: 100,
+          ...(captureMetadataJson ? { captureMetadataJson } : {}),
           mediaUpdatedAt: new Date().toISOString(),
           updatedAt: new Date().toISOString(),
         })
@@ -2489,7 +2560,9 @@ export default defineAction({
       } else if (videoFormat === "webm") {
         if (assembled.byteLength <= inlineRemuxMaxBytes()) {
           try {
-            const seekable = await remuxWebmToSeekable(uploadData);
+            const seekable = await remuxWebmToSeekable(uploadData, {
+              preserveTimestamps: preserveSourceTimeline,
+            });
             if (seekable.changed) {
               uploadData = seekable.bytes;
               seekableApplied = true;
@@ -2506,6 +2579,26 @@ export default defineAction({
           }
         }
       }
+
+      const givenMedia = {
+        durationMs: finalDurationMs,
+        width: finalWidth,
+        height: finalHeight,
+      };
+      // Measured from the bytes being saved: a browser's WebM often has no
+      // length until the seekable rewrite above adds one.
+      const measuredMedia = fillMediaFacts(
+        givenMedia,
+        isMissingMediaFacts(givenMedia)
+          ? await probeMediaInfo(uploadData, videoFormat).catch((err) => {
+              console.warn("[finalize] measuring media failed", {
+                id,
+                err: err instanceof Error ? err.message : String(err),
+              });
+              return null;
+            })
+          : null,
+      );
 
       let correctedHasAudio = finalHasAudio;
       if (finalHasAudio) {
@@ -2871,9 +2964,9 @@ export default defineAction({
             videoSizeBytes: uploadData.byteLength,
             sourceSizeBytes: assembled.byteLength,
             videoFormat,
-            finalDurationMs,
-            finalWidth,
-            finalHeight,
+            finalDurationMs: measuredMedia.durationMs,
+            finalWidth: measuredMedia.width,
+            finalHeight: measuredMedia.height,
             finalHasAudio: correctedHasAudio,
             finalHasCamera,
             seekableApplied,
@@ -2882,11 +2975,16 @@ export default defineAction({
             assetDbId: upload.id,
             locallyTranscoded:
               args.locallyTranscoded === true || Boolean(compressionMeta),
+            preserveSourceTimeline,
+            captureMetadataJson,
           },
         });
       }
       const result = await markRecordingReady({
         ...readyParams,
+        finalDurationMs: measuredMedia.durationMs,
+        finalWidth: measuredMedia.width,
+        finalHeight: measuredMedia.height,
         finalHasAudio: correctedHasAudio,
         videoUrl: upload.url,
         videoSizeBytes: servedBytes ?? uploadData.byteLength,
@@ -2904,6 +3002,7 @@ export default defineAction({
           sourceSizeBytes: uploadData.byteLength,
           locallyTranscoded:
             args.locallyTranscoded === true || Boolean(compressionMeta),
+          preserveSourceTimeline,
         });
       }
       return result;

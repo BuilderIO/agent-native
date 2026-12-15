@@ -57,22 +57,34 @@ function anchorBlocks(doc: ProseMirrorNode): AnchorBlocks {
     const type = node.type.name;
     if (!isCommentAnchorBlockType(type)) return true;
     found.push({ type, attrs: node.attrs, pos, nodeSize: node.nodeSize });
-    blocks.videos++;
+    if (type === "video") blocks.videos++;
     return false;
   });
-  commentAnchorBlockNames(found).forEach(({ block: placed, id, holders }) => {
-    if (!id) return;
-    const block = {
-      blockId: id,
-      blockType: placed.type,
-      pos: placed.pos,
-      nodeSize: placed.nodeSize,
-    };
-    blocks.list.push(block);
-    if (holders > 1) return void blocks.shared.add(id);
-    blocks.byId.set(id, block);
-    blocks.byPos.set(block.pos, block);
-  });
+  commentAnchorBlockNames(found).forEach(
+    ({ block: placed, id, holders, tableId }) => {
+      const blockId = tableId ?? id;
+      if (!blockId) return;
+      const block = {
+        blockId,
+        blockType: placed.type,
+        pos: placed.pos,
+        nodeSize: placed.nodeSize,
+      };
+      blocks.list.push(block);
+      const claim = (key: string) => {
+        const held = blocks.byId.get(key);
+        if (blocks.shared.has(key) || (held && held.pos !== block.pos)) {
+          blocks.byId.delete(key);
+          blocks.shared.add(key);
+        } else blocks.byId.set(key, block);
+      };
+      if (id && holders > 1) blocks.shared.add(id);
+      else if (id) claim(id);
+      if (!tableId && holders > 1) return;
+      if (tableId) claim(tableId);
+      blocks.byPos.set(block.pos, block);
+    },
+  );
   anchorBlocksByDoc.set(doc, blocks);
   return blocks;
 }
@@ -129,7 +141,13 @@ export function threadCommentBlock(
     "block" | "quotedText" | "prefix" | "suffix" | "startOffset"
   >,
 ) {
-  if (thread.block) return commentAnchorBlockById(doc, thread.block.blockId);
+  if (thread.block) {
+    const { blockId, blockType } = thread.block;
+    const block = commentAnchorBlockById(doc, blockId);
+    return block && (!blockType || block.blockType === blockType)
+      ? block
+      : null;
+  }
   if (
     !LEGACY_VIDEO_COMMENT_QUOTES.has(thread.quotedText ?? "") ||
     thread.prefix != null ||
@@ -138,8 +156,18 @@ export function threadCommentBlock(
   )
     return null;
   if (anchorBlocks(doc).videos !== 1) return null;
-  return commentAnchorBlockList(doc)[0] ?? null;
+  return (
+    commentAnchorBlockList(doc).find(
+      ({ blockType }) => blockType === "video",
+    ) ?? null
+  );
 }
+
+const BLOCK_LABELS = {
+  video: "editor.media.video",
+  image: "editor.media.image",
+  audio: "editor.media.audio",
+} as const satisfies Record<CommentAnchorBlockType, string>;
 
 /**
  * The line a thread shows as its quote. A thread on a whole block quotes no
@@ -155,7 +183,10 @@ export function commentThreadQuote(
       time: msToClock(thread.clip.videoTimestampMs),
     });
   if (!thread.block) return thread.quotedText;
-  return thread.block.blockType === "video" ? t("editor.media.video") : null;
+  const { blockType } = thread.block;
+  return isCommentAnchorBlockType(blockType)
+    ? t(BLOCK_LABELS[blockType])
+    : null;
 }
 
 function cssEscape(value: string) {
@@ -172,7 +203,7 @@ function cssEscape(value: string) {
  */
 export function commentThreadMarkSelector(threadId: string) {
   const id = cssEscape(threadId);
-  return `[data-comment-thread="${id}"], [data-comment-block-threads~="${id}"], [data-clip-comment-threads~="${id}"]`;
+  return `[data-comment-thread="${id}"], [data-comment-threads~="${id}"], [data-comment-block-threads~="${id}"], [data-clip-comment-threads~="${id}"]`;
 }
 
 /**

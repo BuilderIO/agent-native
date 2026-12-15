@@ -1,4 +1,13 @@
 export default {
+  composerSources: {
+    uploadFailed: "選択したファイルをアップロードできませんでした。",
+    reference: "ダッシュボードを参照…",
+    group: "ダッシュボード",
+    authentication: "参照を追加するにはログインしてください。",
+    invalid: "送信する前に有効な参照を選択してください。",
+    unavailable:
+      "選択した参照は利用できなくなりました。削除するか、もう一度選択してください。",
+  },
   root: {
     whatsNew: "新着情報",
   },
@@ -960,6 +969,13 @@ export default {
     chartTypeFunnel: "ファネル",
     chartTypeHeatmap: "ヒートマップ",
     chartTypeCallout: "コールアウト",
+    chartTypeScatter: "散布図",
+    chartTypeRadar: "レーダー",
+    chartTypeRadialBar: "放射状バー",
+    chartTypeTreemap: "ツリーマップ",
+    chartTypeSunburst: "サンバースト",
+    chartTypeSankey: "サンキー",
+    chartTypeWaterfall: "ウォーターフォール",
     chartTypeSection: "セクション",
     chartTypeExtension: "カスタム可視化",
     failedToSavePanel: "パネルの保存に失敗しました",
@@ -1190,6 +1206,7 @@ export default {
     monitoring: "監視 - Analytics",
     agents: "エージェント - Analytics",
     session: "セッションリプレイ - Analytics",
+    sessionReport: "セッションレポート - Analytics",
     tool: "ツール - Analytics",
     extensions: "拡張機能 - Analytics",
     overview: "概要 - Analytics",
@@ -1368,7 +1385,13 @@ export default {
     resetFilters: "フィルターをリセット",
     collapseFilters: "フィルターを折りたたむ",
     expandFilters: "フィルターを展開する",
+    collapseDescription: "説明を折りたたむ",
+    expandDescription: "説明を展開する",
     drilldownChartPoints: "グラフのデータポイント",
+    drilldownMetricAggregateOnly:
+      "このタイルにはレコードクエリがないため、タイル自身のクエリ結果を表示しています。",
+    chartCsvIncomplete:
+      "不完全なエクスポート: クエリは行の一部のみを返しました。",
     drilldownPreviousPage: "グラフのデータポイントの前のページ",
     drilldownNextPage: "グラフのデータポイントの次のページ",
     drilldownPageRange: "全{{total}}件中{{start}}～{{end}}件を表示",
@@ -1387,6 +1410,8 @@ export default {
       "グラフは {{chart}} ですが、一致したレコードは {{total}} 件です",
     drilldownAggregateOnly:
       "このパネルには集計行しかありません。クリックしたポイントに一致する行を強調表示しています。",
+    drilldownNoXValueAggregateOnly:
+      "このパネルでは値なしのポイントのレコードを開けないため、集計行を表示しています。クリックしたポイントに一致する行を強調表示しています。",
     drilldownNoRecords: "一致するレコードがありません",
     drilldownNoRecordsIncomplete:
       "レコードは読み込まれませんでした。結果が不完全なため、一致するレコードがある可能性があります。",
@@ -1396,11 +1421,16 @@ export default {
     drilldownOverByteCap:
       "これらのレコードは {{gib}} GiB を超えて読み込むため、読み込みませんでした。ダッシュボードのフィルターか期間を絞ってから、もう一度お試しください。",
     filterSeries: "Filter",
+    noXValue: "値なし",
     chartTimeRangeOverride: "このチャートの期間を上書き",
     chartTimeRangeInherit: "ダッシュボードの期間",
     hide: "Hide",
     show: "Show",
     saveAsView: "ビューとして保存",
+    unknownTraffic: "不明 {{count}}",
+    unknownTrafficUnavailable: "不明の件数を取得できません",
+    unknownTrafficTip:
+      "過去 {{days}} 日間のイベントのうち、ホストがなく、既知の環境も記録されていないもの。本番としてカウントされます。",
     viewNameRecentPlaceholder: "View name (e.g. 'Recent articles only')",
     to: "to",
     on: "On",
@@ -1688,6 +1718,10 @@ export default {
     hideEmptySessions: "空のセッションを非表示",
     networkErrors: "ネットワークエラー",
     rageClicksFilter: "連続クリック",
+    traffic: "トラフィック",
+    allTraffic: "すべてのトラフィック",
+    productionTraffic: "本番",
+    betaTraffic: "ベータ",
     visitors: "訪問者",
     allVisitors: "すべての訪問者",
     internalVisitors: "内部",
@@ -1855,6 +1889,28 @@ export default {
     emptyStepVisit: "アプリを開く",
     installSnippetTitle: "セッションリプレイを追加",
     backToSessions: "セッションに戻る",
+    createReport: "レポートを作成",
+    createReportTooltip:
+      "このセッションについてエージェントにレポートを書かせます：何が問題だったか、重要な場面、再現方法。",
+    createReportMessage: "このセッションについてレポートを書いてください。",
+    reportCount: "レポート（{{count}}）",
+    reportsUnavailable: "レポートを利用できません",
+    reportNeedsLab: "セッションレポートはセッショントリアージ Lab の機能です。",
+    reportNotFound: "このレポートは存在しないか、あなたと共有されていません。",
+    reportLoadFailed: "このレポートを読み込めませんでした：{{message}}",
+    reportBackToSession: "セッションに戻る",
+    reportTitleLabel: "レポートのタイトル",
+    reportSummaryLabel: "概要",
+    reportSummaryPlaceholder: "何が問題だったか、その理由",
+    reportKeyMoments: "重要な場面",
+    reportReproSteps: "再現手順",
+    reportErrorIssue: "エラーイシュー",
+    reportCommit: "コミット",
+    reportNoCommit: "このセッションはコミットを報告していません",
+    reportSaveFailed: "レポートを保存できませんでした：{{message}}",
+    reportDelete: "レポートを削除",
+    reportDeleteTitle:
+      "このレポートを削除しますか？エージェント用リンクは使えなくなります。",
     copyForAgent: "エージェント用にコピー",
     copyForAgentTooltip:
       "エージェントがこのリプレイを確認できる一時的なプライベートリンクをコピーします。",
@@ -2131,6 +2187,10 @@ export default {
     flagsUnavailable: "機能フラグを利用できません",
     flagsUnreachable:
       "ワークスペースディレクトリに接続できません。接続可能になったら再試行してください。",
+    verifiedFlagChangeOrg:
+      "{{time}} に確認済み：{{app}} の {{flag}} は、この組織で {{availability}} に設定されています。",
+    verifiedFlagChangeGlobal:
+      "{{time}} に確認済み：{{app}} の {{flag}} は、すべての組織で {{availability}} に設定されています。",
     flagsEmpty: "フラグを報告したワークスペースアプリはありません",
     flagsEmptyDetail:
       "接続済みアプリの準備ができると、登録済みフラグがここに表示されます。",
@@ -2252,12 +2312,7 @@ export default {
     scheduleFailed: "スケジュールを保存できませんでした。",
     saving: "保存中…",
     saveSchedule: "スケジュールを保存",
-    dbtRepository: "dbt リポジトリ",
-    repository: "リポジトリ",
-    repositoryReadFailed: "リポジトリを読み込めませんでした。",
     notSet: "未設定",
-    saveRepository: "リポジトリを保存",
-    repositoryFailed: "リポジトリを保存できませんでした。",
     runRunning: "実行中",
     runSucceeded: "成功",
     runFailed: "失敗",
@@ -2269,6 +2324,15 @@ export default {
     noRuns: "インデックスの作成はまだ実行されていません。",
     dictionary: "辞書",
     dbtStatus: "状態",
+    dbtMcp: "dbt MCP",
+    dbtMcpEndpoint: "エンドポイント",
+    dbtMcpAvailable: "エージェントで利用可能",
+    dbtMcpUnavailable: "利用不可",
+    dbtMcpNeedsConnection: "正常に動作する Semantic Layer 接続が必要です。",
+    dbtMcpUnsupportedHost:
+      "Semantic Layer の URL が dbt Cloud のアカウントホストを示していません。",
+    dbtMcpSeveralConnections:
+      "Analytics に複数の dbt 接続が許可されているため、エージェントはどのアカウントの MCP を使うか判断できません。1 つだけ残してください。",
     dbtEnvironmentId: "環境 ID",
     dbtEnvironmentPlaceholder: "例: 123456",
     dbtSemanticLayerUrl: "Semantic Layer のベース URL",
@@ -2278,11 +2342,20 @@ export default {
     dbtDisabled: "無効",
     dbtAdminOnly: "この接続を変更できるのは組織の管理者のみです。",
     dbtReadFailed: "dbt 接続を読み込めませんでした。",
+    dbtConnectionRestricted:
+      "Analytics には他のユーザーに限定された dbt 接続があるため、ここでは表示も変更もできません。管理者がワークスペースの接続設定でアクセスを変更できます。",
     dbtSeveralConnections:
       "Analytics に複数の dbt 接続が許可されているため、このパネルでは編集できません。設定 → 連携 で余分な接続を削除し、1 つだけ残してください。",
     dbtSave: "接続を保存",
     dbtChecking: "確認中",
     dbtSaveFailed: "dbt 接続を保存できませんでした。",
+    dbtDisconnect: "接続を解除",
+    dbtDisconnectTitle: "dbt Cloud の接続を解除しますか？",
+    dbtDisconnectDescription:
+      "Analytics はこの dbt アカウントの使用を停止し、他のアプリの dbt 接続がまだ使用していない限り、組織の dbt トークンは削除されます。別の dbt アカウントを使うには、その後もう一度設定してください。",
+    dbtDisconnectFailed: "dbt Cloud の接続を解除できませんでした。",
+    dbtTokenCleanupFailed:
+      "dbt Cloud の接続は解除されましたが、保存済みのトークンを削除できませんでした。もう一度接続を解除して削除してください。",
   },
   dataNotes: {
     since: "{{date}} から",
@@ -2294,6 +2367,16 @@ export default {
     addedBy: "追加者: {{email}}",
     more: "他 {{count}} 件",
     flagLabel: "データノート",
+  },
+  citedIn: {
+    menu: "引用先",
+    menuTooltip: "このダッシュボードのグラフを含む Content ページ",
+    empty:
+      "このダッシュボードのグラフを含む、開ける Content ページはまだありません",
+    unavailable:
+      "Content に接続できませんでした。1 分後にもう一度お試しください。",
+    untitledPage: "無題",
+    more: "Content は最近編集されたページのみを確認したため、ほかにもある可能性があります。",
   },
   annotations: {
     menu: "注釈",

@@ -353,6 +353,7 @@ export default defineAction({
         message: "Provide either fileId or presentationUrl.",
       },
     ),
+  mcpTool: "search",
   run: async ({ fileId, presentationUrl, title, purpose }, ctx) => {
     const owner = getRequestUserEmail();
     if (!owner) throw new Error("no authenticated user");
@@ -390,7 +391,6 @@ export default defineAction({
       fileBuffer,
       parsedPresentation,
       title,
-      source: "import-google-slides-reference",
       imageFallbacks,
     });
     await trackDeckCreated(

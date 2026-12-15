@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
 import { z } from "zod";
 
 import { linkDocumentToNotionPage } from "../server/lib/notion-sync.js";
@@ -18,7 +18,9 @@ export default defineAction({
     url: z.string().optional().describe("Alias for --pageId"),
   }),
   http: { method: "POST" },
-  run: async (args) => {
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
+  mcpTool: "search",
+  run: async (args, ctx) => {
     const documentId = resolveDocumentId(args);
     const pageIdOrUrl = args.pageId || args.pageIdOrUrl || args.url;
 
@@ -26,8 +28,10 @@ export default defineAction({
       throw new Error("documentId and pageId are required");
     }
 
-    const owner = await getNotionDocumentOwner(documentId);
+    const owner = await getNotionDocumentOwner(documentId, {
+      requireOwner: true,
+    });
     await flushNotionDocumentEditor(documentId, owner);
-    return linkDocumentToNotionPage(owner, documentId, pageIdOrUrl);
+    return linkDocumentToNotionPage(owner, documentId, pageIdOrUrl, ctx);
   },
 });

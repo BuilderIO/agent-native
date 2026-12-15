@@ -32,6 +32,7 @@ const client = {
 };
 const resolveThread = vi.fn();
 vi.mock("../../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => client,
   isProductionServerlessFunctionRuntime: () => false,
 }));
@@ -40,6 +41,8 @@ vi.mock("../registry.js", () => ({
     role: "commenter",
     ownerEmail: "owner@example.com",
   })),
+  REVIEW_SUGGESTION_ANCHOR_KIND: "review-suggestion",
+  reviewSuggestionAuthorRole: () => "commenter",
 }));
 vi.mock("../notifications.js", () => ({ notifyReviewComment: vi.fn() }));
 vi.mock("../store.js", () => ({
@@ -58,6 +61,7 @@ vi.mock("./registry.js", () => ({
 
 const { createResourceSuggestion, createResourceSuggestionProposal } =
   await import("./actions.js");
+const { insertReviewCommentWithClient } = await import("../store.js");
 const {
   insertSuggestion,
   getSuggestion,
@@ -110,7 +114,7 @@ const revise = (supersedes: string[], idempotencyKey = "revision-1") =>
   );
 
 beforeEach(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   __resetStoreLedgerSnapshotForTests();
   __resetSuggestionTablesForTests();
   resolveThread.mockReset();
@@ -127,6 +131,13 @@ describe("superseding earlier suggestions", () => {
     const revised = await revise([earlier.id]);
 
     expect(revised.status).toBe("pending");
+    expect(insertReviewCommentWithClient).toHaveBeenCalledWith(
+      expect.objectContaining({
+        anchor: [null],
+        anchorKind: "review-suggestion",
+      }),
+      expect.anything(),
+    );
     expect((await getSuggestion(earlier.id))?.status).toBe("superseded");
     expect(
       await getDecision(client, `revision-1:supersedes:${earlier.id}`),

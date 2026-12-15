@@ -1,6 +1,134 @@
 import type { PluralLocaleMessages } from "./en-US";
 
 const frFR = {
+  guides: {
+    mods: "Mods",
+    appTitle: "Utiliser votre première application de bureau",
+    appIntro:
+      "Essayez FigCraft sur un Mac avec puce Apple. Vous pouvez dessiner et enregistrer sans connecter de fournisseur d’IA.",
+    install: "Installer Agent-Native",
+    installBody:
+      "Ouvrez le DMG, faites glisser Agent-Native dans Applications et lancez-le depuis ce dossier. Pour passer la configuration, choisissez Set up later puis Start without an agent.",
+    open: "Ouvrir FigCraft",
+    openBody:
+      "Dans App Store, cherchez FigCraft et cliquez sur Get. Ouvrez-le depuis My Apps, créez un fichier et dessinez un rectangle.",
+    save: "Enregistrer et rouvrir",
+    saveBody:
+      "Appuyez sur ⌘S, choisissez un dossier puis confirmez avec Enregistrer. Si vous annulez, répétez ⌘S. Fermez le fichier et vérifiez votre dessin avec File → Open.",
+    modTitle: "Personnaliser une app avec des mods",
+    modIntro:
+      "Un mod transforme l’application elle-même. Essayez Squarer controls dans T3 Code sans vous connecter.",
+    review: "Vérifier le changement",
+    reviewBody:
+      "Dans Mod Store, cliquez sur Refresh puis sur Get à côté de Squarer controls. Ouvrez View code pour voir les styles concernés.",
+    preview: "Créer un aperçu",
+    previewBody:
+      "Choisissez Build preview. La première compilation peut nécessiter pnpm et environ 6 Go libres. En cas d’annulation, revenez à la vérification et réessayez. Les coins de New thread sont moins arrondis.",
+    keep: "Conserver ou annuler",
+    keepBody:
+      "Choisissez Keep puis rouvrez T3 Code depuis My Apps. Pour rétablir l’apparence précédente, ouvrez Mods, sélectionnez Roll back et confirmez.",
+    custom: "Créer votre mod",
+    customBody:
+      "Dans une application compatible, choisissez Make your own mod et décrivez le changement. Utilisez Connect AI avant l’envoi. Si un outil manque, suivez les instructions du fournisseur puis cliquez sur Retry. Vérifiez les modifications avant de les conserver.",
+  },
+  store: {
+    storeName: "Boutique",
+    discover: "Découvrir",
+    appsAndMods: "Applications et mods",
+    seeAllMods: "Voir tous les mods",
+    seeAll: "Tout voir",
+    featured: "Apps en vedette",
+    creative: "Création",
+    productivity: "Productivité",
+    develop: "Développement",
+    modsShelf: "Mods gratuits",
+    title: "Des applis qui s’adaptent à vous.",
+    tagline:
+      "Partez d’applis libres et gratuites. Installez des mods de la communauté ou dites à votre agent quoi changer.",
+    demo: "Installez deux mods dans FigCraft et demandez à Claude un outil pour ne modifier que le texte.",
+    steps: "Toute une boutique d’applis gratuites.",
+    start:
+      "De la première esquisse au montage final, trouvez des outils à personnaliser.",
+    browseAll: "Voir toutes les applications",
+    mods: "Mods gratuits",
+    create: "Créez votre application.",
+    framework:
+      "Avec le framework Agent-Native, utilisateurs et agents partagent outils et données pour personnaliser l’application ensemble.",
+    build: "Commencer à créer",
+    download: "Télécharger pour macOS",
+    browse: "Explorer les applications",
+    apps: "Applications",
+    intro: "Découvrez des applications libres et gratuites.",
+    search: "Rechercher une application",
+    results: "Résultats",
+    more: "Autres applications",
+    clear: "Effacer la recherche",
+    make: "Créez une application avec le framework",
+    templates: "Partez d’un modèle fonctionnel",
+    begin: "Bien démarrer",
+    all: "Toutes les applications",
+    get: "Télécharger Agent-Native",
+    source: "Voir le code source",
+    concept: "Aperçu du concept",
+    explore: "À découvrir aussi",
+    open: "Ouvrir {{app}}",
+    desktop: "Aperçu sur ordinateur",
+    web: "Application web",
+    project: "Projet source",
+    pause: "Suspendre la démo {{app}}",
+    play: "Lire la démo {{app}}",
+    view: "Voir l’app",
+    promptTitle: "Décrivez un changement et voyez le résultat.",
+    promptBody:
+      "Dites à votre agent ce que vous voulez avec vos propres mots et regardez-le modifier l’application.",
+    selectionTitle: "Un agent pour toutes vos applis.",
+    selectionBody:
+      "Mentionnez @Claude dans FigCraft pour modifier l’affiche et l’ajouter à votre présentation sans exporter de fichier.",
+    installTitle: "Choisissez vos mods et installez-les ensemble.",
+    installBody:
+      "Ajoutez à T3 Code une barre latérale simplifiée et une boîte de réception pour les discussions en attente en une seule fois.",
+    sidebarMod: "Épinglez vos discussions et repérez les réponses.",
+    pickerMod: "Indiquez à votre agent quel élément modifier sur la page.",
+    cornersMod: "Réduisez l’arrondi des boutons et des champs.",
+    scrollMod: "Saisissez plus facilement les barres de défilement.",
+    summaries: {
+      figcraft: "Créez des interfaces et prototypes interactifs.",
+      photocraft: "Retouchez photos, masques et calques PSD.",
+      vectorcraft: "Dessinez des vecteurs et ajustez les tracés.",
+      filmcraft: "Montez des vidéos et réglez couleurs et son.",
+      lightcraft: "Développez vos photos RAW et ajustez la lumière.",
+      pdfcraft: "Lisez, classez et protégez vos PDF.",
+      effectcraft: "Créez des animations et des effets visuels.",
+      designcraft: "Composez des pages pour l’impression.",
+      wordcraft: "Rédigez et mettez en forme des documents.",
+      soundcraft: "Enregistrez et montez des pistes audio.",
+      deckcraft: "Créez des présentations.",
+      cadcraft: "Réalisez des dessins techniques.",
+      gridcraft: "Gérez données et formules dans un tableur.",
+      texturecraft: "Peignez des textures sur des modèles 3D.",
+      materialcraft: "Créez des matériaux procéduraux en 3D.",
+      solidcraft: "Modélisez des pièces 3D paramétriques.",
+      notecraft:
+        "Importez des fichiers OneNote. Fermer l’onglet efface les modifications.",
+      mailcraft:
+        "Explorez hors ligne une messagerie, des agendas et des contacts de démonstration.",
+      artcraft: "Créez des images et des vidéos par IA.",
+      anicraft: "Animez des dessins vectoriels 2D.",
+      fontcraft: "Comparez et organisez les polices.",
+      loopcraft: "Programmez des rythmes et arrangez des morceaux.",
+      stencilcraft: "Dessinez des pochoirs à découper.",
+      t3: "Gérez agents de programmation et projets.",
+      excalidraw: "Dessinez sur un tableau blanc partagé.",
+      mermaid:
+        "Transformez du texte en organigrammes et diagrammes de séquence.",
+      squoosh: "Compressez et comparez des images.",
+      jsoncrack: "Explorez le JSON sous forme de graphe interactif.",
+      stackedit: "Rédigez en Markdown avec aperçu en direct.",
+      svgedit: "Dessinez des icônes et modifiez des SVG.",
+      jspaint: "Peignez avec des pinceaux pixel classiques.",
+      graphviz: "Visualisez des graphes DOT et exportez des diagrammes.",
+    },
+  },
   siteContent: {
     recipeWhen: "Quand",
     howOften: "À quelle fréquence",
@@ -80,6 +208,7 @@ const frFR = {
   header: {
     docs: "Documents",
     templates: "Apps",
+    download: "Télécharger",
     skills: "Compétences",
     searchAria: "Rechercher dans la documentation",
     searchPlaceholder: "Rechercher...",
@@ -584,7 +713,7 @@ const frFR = {
       body: "L’agent et l’UI partagent les mêmes capacités. Apportez votre propre LLM et déployez où vous voulez.",
     },
     footer: {
-      tagline: "Le framework des applications agentic.",
+      tagline: "Des applis qui s’adaptent à vous.",
       framework: "Framework",
       ecosystem: "Écosystème",
       community: "Communauté",
@@ -620,11 +749,40 @@ const frFR = {
     },
   },
   templatesPage: {
+    launchApps: {
+      mail: {
+        name: "Messagerie",
+        description: "Lisez, classez et traitez vos e-mails.",
+      },
+      calendar: {
+        name: "Agenda",
+        description: "Planifiez votre semaine et vos réunions.",
+      },
+      content: {
+        name: "Documents",
+        description: "Rédigez et organisez des documents partagés.",
+      },
+      "team-chat": {
+        name: "Chat d’équipe",
+        description:
+          "Échangez en équipe dans des canaux et des fils de discussion.",
+      },
+      design: {
+        name: "Design",
+        description: "Transformez une idée en prototype interactif.",
+      },
+      clips: {
+        name: "Clips",
+        description: "Enregistrez votre écran et partagez la démonstration.",
+      },
+    },
     title: "Applications open source natives pour agents que vous possédez",
     eyebrow:
       "Partez d'une app fonctionnelle et laissez l'agent la faire évoluer.",
     body: "Vous pouvez tout personnaliser.",
     firstPartyTitle: "Créées par Agent-Native",
+    downloadDesktopApp: "Télécharger l’application de bureau",
+    legacyApps: "Anciennes apps",
     community:
       "Vous préférez une app vide ? Commencez de zéro avec le guide du framework.",
     createYourOwn: "Commencer de zéro",
@@ -2267,6 +2425,8 @@ const frFR = {
     openDesktop: "Ouvrir Agent-Native",
     downloadInstaller: "Télécharger l'installateur",
     downloadStarted: "Téléchargement démarré",
+    installMac:
+      "Ouvrez le fichier .dmg téléchargé, glissez Agent-Native dans Applications, puis ouvrez l’application depuis ce dossier.",
     downloadAgain: "Ça n’a pas fonctionné ? Réessayez le téléchargement",
     loadError: "Impossible de charger le dernier installateur desktop.",
     mountError:
@@ -2280,28 +2440,12 @@ const frFR = {
     runFromSource: "Créez le vôtre",
     runFromSourceBody:
       "Créez une application Agent-Native depuis la ligne de commande et lancez-la localement sur macOS, Windows ou Linux.",
+    comingSoon: "Bientôt disponible",
     platforms: {
       mac: {
         primary: "Télécharger pour Apple Silicon",
-        alternative: "Mac Intel",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
-      },
-      windows: {
-        primary: "Télécharger pour Windows",
-        alternative: "ARM64",
-        gridPrimary: "Installateur x64",
-        gridAlternative: "Installateur Arm64",
-        note: "Windows 10 ou version ultérieure.",
-      },
-      linux: {
-        primary: "Télécharger l'archive Linux",
-        appImage: "Télécharger l'AppImage",
-        deb: "Télécharger le .deb",
-        gridPrimary: "x86_64",
-        gridAppImage: "Universel",
-        gridDeb: "Debian / Ubuntu",
-        note: "L'archive fonctionne sans FUSE. AppImage peut nécessiter FUSE 2 sur certaines distributions.",
       },
     },
   },
@@ -2671,6 +2815,20 @@ const frFR = {
     clientEntryPoints: "Points d'entrée",
     routing: "Routage",
     actions: "Opérations",
+    actionsPackageSection: "Paquet Actions",
+    actionsPackageOverview: "Vue d’ensemble",
+    actionsPackageQuickstart: "Démarrage rapide",
+    actionsPackageWhy: "Pourquoi Actions ?",
+    actionsPackageIntegrations: "Intégrations",
+    actionsPackageNext: "Next.js",
+    actionsPackageVite: "Vite",
+    actionsPackageSolid: "SolidJS",
+    actionsPackageVue: "Vue et Nuxt",
+    actionsPackageSvelte: "Svelte et SvelteKit",
+    actionsPackageServers: "Autres frameworks et serveurs",
+    actionsPackageSurfaces: "CLI, MCP et SDK d’IA",
+    actionsPackageAuthMigration: "Auth et migration",
+    actionsPackageBeyond: "Au-delà des Actions",
     actionsOverview: "Vue d’ensemble",
     actionsDefining: "Définir des actions",
     actionsAccessControl: "Accès et autorisation",
@@ -2683,6 +2841,7 @@ const frFR = {
     databaseProviders: "Fournisseurs de bases de données",
     databaseNeon: "Neon Postgres",
     databaseSupabase: "Supabase Postgres",
+    databasePrismaPostgres: "Prisma Postgres",
     databaseAwsRds: "Amazon RDS for PostgreSQL",
     databaseCloudSql: "Cloud SQL for PostgreSQL",
     databaseAzurePostgres: "Azure Database for PostgreSQL",
@@ -2690,6 +2849,7 @@ const frFR = {
     internationalization: "Internationalisation",
     localFileMode: "Mode fichiers locaux",
     fileUploads: "Téléversements",
+    stagedUploads: "Téléversements par étapes",
     deployment: "Déploiement",
     deploymentOverview: "Vue d’ensemble",
     deploymentProviders: "Fournisseurs d’hébergement",

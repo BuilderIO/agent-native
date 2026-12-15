@@ -1,8 +1,11 @@
 import { getUserLabStates } from "../labs/store.js";
 import {
   DEFAULT_SKILL_SCOPE,
+  isModelInvocableSkill,
   isRuntimeVisibleScope,
   normalizeSkillScope,
+  parseSkillFrontmatter as parseSkillSettings,
+  skillListingDescription,
   type SkillScope,
 } from "./agent-chat/skill-frontmatter.js";
 import { captureError } from "./capture-error.js";
@@ -19,6 +22,10 @@ export interface SkillMeta {
   description: string;
   scope: SkillScope;
   requiresLab?: string;
+  /** Claude Code's `when_to_use`, appended to the description in the agent's list. */
+  whenToUse?: string;
+  /** Claude Code's `disable-model-invocation`: left out of the agent's list. */
+  disableModelInvocation?: boolean;
 }
 
 export interface Skill {
@@ -110,6 +117,11 @@ export function parseSkillFrontmatter(
     else if (key === "requires-lab" && value) result.requiresLab = value;
   }
 
+  const settings = parseSkillSettings(content);
+  if (settings.whenToUse) result.whenToUse = settings.whenToUse;
+  if (settings.disableModelInvocation !== undefined) {
+    result.disableModelInvocation = settings.disableModelInvocation;
+  }
   return result;
 }
 
@@ -452,12 +464,17 @@ export function skillSubfileDocsSlug(
 function generateSkillsPromptBlockForEntries(
   entries: Skill[],
   mode: "runtime" | "development",
+  includeSupportingFiles = true,
 ): string {
-  if (entries.length === 0) return "";
+  const listed =
+    mode === "runtime"
+      ? entries.filter((s) => isModelInvocableSkill(s.meta))
+      : entries;
+  if (listed.length === 0) return "";
 
-  const lines = entries.map((s) => {
+  const lines = listed.map((s) => {
     let extras = "";
-    if (s.extraFiles.length > 0) {
+    if (includeSupportingFiles && s.extraFiles.length > 0) {
       if (mode === "runtime") {
         const readable = s.extraFiles.filter((f) => f in s.files);
         const unreadable = s.extraFiles.filter((f) => !(f in s.files));
@@ -478,7 +495,7 @@ function generateSkillsPromptBlockForEntries(
     }
     const runtimeHint =
       mode === "runtime" ? ` [${skillDocsSlug(s.meta.name)}]` : "";
-    return `- \`${s.meta.name}\` at \`${s.dir}/\` — ${s.meta.description || "(no description)"}${extras}${runtimeHint}`;
+    return `- \`${s.meta.name}\` at \`${s.dir}/\` — ${skillListingDescription(s.meta) || "(no description)"}${extras}${runtimeHint}`;
   });
 
   const readHint =
@@ -504,8 +521,13 @@ ${lines.join("\n")}
 export function generateSkillsPromptBlock(
   bundle: AgentsBundle,
   runtimeSkills = getRuntimeSkills(bundle),
+  options?: { includeSupportingFiles?: boolean },
 ): string {
-  return generateSkillsPromptBlockForEntries(runtimeSkills, "runtime");
+  return generateSkillsPromptBlockForEntries(
+    runtimeSkills,
+    "runtime",
+    options?.includeSupportingFiles,
+  );
 }
 
 export function generateDevelopmentSkillsPromptBlock(

@@ -4,8 +4,13 @@ import { describe, expect, it } from "vitest";
 
 import {
   buildLabelDisplayNames,
+  inboxTabLinkHref,
+  isInboxSyncing,
   labelTreeRows,
+  pinPickerLabels,
+  preSearchPath,
   reorderById,
+  sidebarLabelTabs,
 } from "./AppLayout";
 
 function appLayoutSource(): string {
@@ -23,7 +28,57 @@ function mailGlobalCss(): string {
   return readFileSync(new URL("../../global.css", import.meta.url), "utf8");
 }
 
+describe("leaving a search", () => {
+  it("returns to the filtered list the search started from", () => {
+    expect(
+      preSearchPath({
+        view: "all",
+        label: null,
+        tab: null,
+        filter: null,
+        inboxFilter: "r=starred:is_checked",
+      }),
+    ).toBe("/all?r=starred:is_checked");
+    expect(
+      preSearchPath({
+        view: "inbox",
+        label: null,
+        tab: "important",
+        filter: null,
+        inboxFilter: "match=any&r=unread:is_checked&r=starred:is_checked",
+      }),
+    ).toBe(
+      "/inbox?tab=important&match=any&r=unread:is_checked&r=starred:is_checked",
+    );
+    expect(
+      preSearchPath({
+        view: "all",
+        label: "work",
+        tab: null,
+        filter: null,
+        inboxFilter: "",
+      }),
+    ).toBe("/all?label=work");
+  });
+});
+
 describe("AppLayout inbox tab bar", () => {
+  it("lists only labels and saved filters under the sidebar's Labels, not inbox tabs", () => {
+    const tabs = [
+      { id: "inbox" },
+      { id: "__inbox_all__" },
+      { id: "important" },
+      { id: "other" },
+      { id: "receipts", pinnedId: "receipts" },
+      { id: "filter-1", filterId: "filter-1" },
+    ];
+
+    expect(sidebarLabelTabs(tabs).map((tab) => tab.id)).toEqual([
+      "receipts",
+      "filter-1",
+    ]);
+  });
+
   it("clears in-memory thread bodies when the session or mailbox scope changes", () => {
     const source = appLayoutSource();
 
@@ -103,41 +158,7 @@ describe("AppLayout inbox tab bar", () => {
     expect(source).toContain("return actionTargetEmails[0] ?? undefined;");
   });
 
-  it("keeps Mail navigation in a mobile drawer and supports desktop pinning", () => {
-    const source = appLayoutSource();
-
-    expect(source).toContain(
-      "const [sidebarOpen, setSidebarOpen] = useState(false)",
-    );
-    expect(source).toContain(
-      "const [sidebarPinned, setSidebarPinned] = useState(false)",
-    );
-    expect(source).toContain(
-      'window.localStorage.getItem("mail-sidebar-pinned") === "true"',
-    );
-    expect(source).toContain("if (!sidebarPinPreferenceLoaded) return;");
-    expect(source).toContain(
-      'localStorage.setItem("mail-sidebar-pinned", "true")',
-    );
-    expect(source).toContain("open={sidebarOpen || isPinnedSidebarVisible}");
-    expect(source).toContain("modal={!isPinnedSidebarVisible}");
-    expect(source).toContain("<DialogTrigger asChild>");
-    expect(source).toContain(
-      "if (isPinnedSidebarVisible) event.preventDefault();",
-    );
-    expect(source).toMatch(
-      /overlayClassName=\{\s*isPinnedSidebarVisible\s*\?\s*"hidden"\s*:\s*"bg-background\/20 backdrop-blur-none"\s*\}/,
-    );
-    expect(source).toContain("<DialogContent");
-    expect(source).toContain("aria-modal={!isPinnedSidebarVisible}");
-    expect(source).toContain('<DialogTitle className="sr-only">');
-    expect(source).toContain("start-0 left-0 right-auto flex h-dvh w-[260px]");
-    expect(source).toContain('t("mail.toolbar.pinSidebar")');
-    expect(source).toContain('t("mail.toolbar.unpinSidebar")');
-    expect(source).not.toContain("railNavItems");
-    expect(source).not.toContain("showCollapsedSidebar");
-  });
-
+  // oracle-change: the pinnable drawer gave way to a docked, collapsible sidebar; MailSidebar.interaction.test.tsx renders it.
   it("does not reuse placeholder metadata from a previous account filter", () => {
     const source = appLayoutSource().replace(/\s+/g, " ");
 
@@ -183,13 +204,13 @@ describe("AppLayout inbox tab bar", () => {
     const source = appLayoutSource();
 
     expect(source).toContain(
-      'accountEmail: targetEmail.accountEmail,\n    });\n    toast(t("mail.toasts.reportedSpam"))',
+      'accountEmail: targetEmail.accountEmail,\n      },\n      { onSuccess: () => toast(t("mail.toasts.reportedSpam")) },',
     );
     expect(source).toContain(
-      "senderEmail: targetEmail.from.email,\n      accountEmail: targetEmail.accountEmail,",
+      "senderEmail: targetEmail.from.email,\n        accountEmail: targetEmail.accountEmail,",
     );
     expect(source).toContain(
-      "muteThread.mutate({\n      threadId: tid,\n      accountEmail: targetEmail?.accountEmail,\n    });",
+      "muteThread.mutate(\n      {\n        threadId: tid,\n        accountEmail: targetEmail?.accountEmail,\n      },",
     );
   });
 
@@ -297,9 +318,6 @@ describe("AppLayout inbox tab bar", () => {
       "href: sysView.id === AI_FILTER_LABEL ? labelTabHref(AI_FILTER_LABEL)",
     );
     expect(source).toContain(
-      "href: mailboxWideLabelTab ? labelTabHref(tab.id, labels) : inboxTabHref(tab.id)",
-    );
-    expect(source).toContain(
       'const mailboxWideLabelTab = tab.kind === "label" && !isInboxScopedLabel(tab.id, labels);',
     );
     expect(source).toContain(
@@ -308,12 +326,47 @@ describe("AppLayout inbox tab bar", () => {
     expect(source).toContain(
       "isLabelCountLowerBound(labelsFailed, labelAccountErrors)",
     );
-    expect(source.replace(/\s+/g, " ")).toContain(
-      "[ activeLabel, activeInboxTabId, aiTagDisplayNames, inboxTabs, labels, labelsFailed, labelAccountErrors, t, view, ]",
-    );
     expect(source).toContain(
       "dataTabs.some((tab) => tab.isActive && tab.pinnedId === activeLabel)",
     );
+  });
+
+  it("keeps the inbox filter on tab links, but not on mailbox-wide label links", () => {
+    const labels = [
+      { id: "work", name: "Work", type: "user" as const },
+      { id: "updates", name: "Updates", type: "system" as const },
+    ];
+    const unread = "r=unread:is_checked";
+
+    expect(
+      inboxTabLinkHref({ id: "important", kind: "important" }, labels, unread),
+    ).toBe(`/inbox?tab=important&${unread}`);
+    expect(
+      inboxTabLinkHref({ id: "updates", kind: "label" }, labels, unread),
+    ).toBe(`/inbox?tab=updates&${unread}`);
+    expect(
+      inboxTabLinkHref({ id: "work", kind: "label" }, labels, unread),
+    ).toBe("/all?label=work");
+    expect(
+      inboxTabLinkHref({ id: "important", kind: "important" }, labels, ""),
+    ).toBe("/inbox?tab=important");
+  });
+
+  it("keeps Gmail's Starred and Unread system labels out of the pin picker", () => {
+    const labels = [
+      { id: "starred", name: "Starred", type: "system" as const },
+      { id: "unread", name: "Unread", type: "system" as const },
+      { id: "inbox", name: "Inbox", type: "system" as const },
+      { id: "sent", name: "Sent", type: "system" as const },
+      { id: "work", name: "Work", type: "user" as const },
+      { id: "ai-tag", name: "Needs reply", type: "user" as const },
+    ];
+
+    expect(
+      pinPickerLabels(labels, ["sent"], new Set(["ai-tag"])).map(
+        (label) => label.id,
+      ),
+    ).toEqual(["work"]);
   });
 
   it("reuses the existing Google reconnect UI for a needs_reauth account", () => {
@@ -470,5 +523,49 @@ describe("reorderById", () => {
       "pitch",
       "github",
     ]);
+  });
+});
+
+describe("isInboxSyncing", () => {
+  const ready = { state: "ready" };
+
+  it("spins while a sync runs or older mail is still loading", () => {
+    expect(
+      isInboxSyncing({ syncing: true, accounts: [ready] }, undefined),
+    ).toBe(true);
+    expect(
+      isInboxSyncing(
+        {
+          syncing: false,
+          accounts: [{ state: "ready", backfillPending: true }],
+        },
+        { freshness: "live" },
+      ),
+    ).toBe(true);
+  });
+
+  it("stays still when nothing is syncing", () => {
+    expect(
+      isInboxSyncing({ syncing: false, accounts: [ready] }, undefined),
+    ).toBe(false);
+    expect(isInboxSyncing(undefined, undefined)).toBe(false);
+  });
+
+  it("stays still while Gmail has Mail waiting, so it never spins without progress", () => {
+    expect(
+      isInboxSyncing(
+        {
+          syncing: true,
+          accounts: [{ state: "ready", backfillPending: true }],
+        },
+        { freshness: "cached" },
+      ),
+    ).toBe(false);
+    expect(
+      isInboxSyncing(
+        { syncing: true, accounts: [ready] },
+        { freshness: "stale" },
+      ),
+    ).toBe(false);
   });
 });

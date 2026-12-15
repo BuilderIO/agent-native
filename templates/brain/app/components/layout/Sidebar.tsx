@@ -126,6 +126,7 @@ function BrainChatsSection({ open }: { open: boolean }) {
       className="an-chat-history-rail__collapse"
       data-state={open ? "open" : "closed"}
       aria-hidden={!open}
+      inert={!open || undefined}
     >
       <div className="ms-4">
         <OwnershipChatHistoryRail

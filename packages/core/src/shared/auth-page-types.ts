@@ -55,6 +55,8 @@ export interface AuthPageProps {
   githubUrl: string;
   appName?: string;
   showGoogle: boolean;
+  showChatgpt?: boolean;
+  chatgptClientId?: string;
   organizationSsoEnabled?: boolean;
   identitySsoEnabled?: boolean;
   googleViaIdentitySso?: boolean;
@@ -66,6 +68,7 @@ export interface AuthPageProps {
   workspaceGatewayReturnOrigin: string;
   googleAuthMode: "popup" | "redirect" | "auto";
   builderPreviewLocalDevEnabled: boolean;
+  builderSignupEnabled: boolean;
   environmentBetaHosts: Record<string, string>;
   betaForceQueryParam: string;
   betaForceSessionStorageKey: string;

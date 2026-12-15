@@ -1,4 +1,13 @@
 export default {
+  composerSources: {
+    uploadFailed: "선택한 파일을 업로드할 수 없습니다.",
+    reference: "대시보드 참조…",
+    group: "대시보드",
+    authentication: "참조를 추가하려면 로그인하세요.",
+    invalid: "전송하기 전에 유효한 참조를 선택하세요.",
+    unavailable:
+      "선택한 참조를 더 이상 사용할 수 없습니다. 제거하거나 다시 선택하세요.",
+  },
   root: {
     whatsNew: "새로운 기능",
   },
@@ -941,6 +950,13 @@ export default {
     chartTypeFunnel: "퍼널",
     chartTypeHeatmap: "히트맵",
     chartTypeCallout: "콜아웃",
+    chartTypeScatter: "분산형",
+    chartTypeRadar: "방사형",
+    chartTypeRadialBar: "원형 막대",
+    chartTypeTreemap: "트리맵",
+    chartTypeSunburst: "선버스트",
+    chartTypeSankey: "생키",
+    chartTypeWaterfall: "폭포",
     chartTypeSection: "섹션",
     chartTypeExtension: "사용자 지정 시각화",
     failedToSavePanel: "패널을 저장하지 못했습니다.",
@@ -1167,6 +1183,7 @@ export default {
     monitoring: "모니터링 - Analytics",
     agents: "에이전트 - Analytics",
     session: "세션 리플레이 - Analytics",
+    sessionReport: "세션 보고서 - Analytics",
     tool: "도구 - Analytics",
     extensions: "확장 - Analytics",
     overview: "개요 - Analytics",
@@ -1344,7 +1361,12 @@ export default {
     resetFilters: "필터 초기화",
     collapseFilters: "필터 접기",
     expandFilters: "필터 확장",
+    collapseDescription: "설명 접기",
+    expandDescription: "설명 펼치기",
     drilldownChartPoints: "차트 데이터 포인트",
+    drilldownMetricAggregateOnly:
+      "이 타일에는 레코드 쿼리가 없으므로 타일 자체 쿼리의 결과를 표시합니다.",
+    chartCsvIncomplete: "불완전한 내보내기: 쿼리가 행의 일부만 반환했습니다.",
     drilldownPreviousPage: "차트 데이터 포인트 이전 페이지",
     drilldownNextPage: "차트 데이터 포인트 다음 페이지",
     drilldownPageRange: "총 {{total}}개 중 {{start}}–{{end}}개 표시",
@@ -1363,6 +1385,8 @@ export default {
       "차트에는 {{chart}}이(가) 표시되지만 {{total}}개 레코드가 일치했습니다",
     drilldownAggregateOnly:
       "이 패널에는 집계된 행만 있습니다. 클릭한 지점과 일치하는 행이 강조 표시됩니다.",
+    drilldownNoXValueAggregateOnly:
+      "이 패널은 값이 없는 지점의 레코드를 열 수 없어 집계된 행을 표시합니다. 클릭한 지점과 일치하는 행이 강조 표시됩니다.",
     drilldownNoRecords: "일치하는 레코드가 없습니다",
     drilldownNoRecordsIncomplete:
       "불러온 레코드가 없습니다. 결과가 불완전하므로 일치하는 레코드가 있을 수 있습니다.",
@@ -1372,11 +1396,16 @@ export default {
     drilldownOverByteCap:
       "이 레코드는 {{gib}}GiB를 넘게 읽게 되어 불러오지 않았습니다. 대시보드 필터나 기간을 좁힌 뒤 다시 시도하세요.",
     filterSeries: "Filter",
+    noXValue: "값 없음",
     chartTimeRangeOverride: "이 차트의 기간 재정의",
     chartTimeRangeInherit: "대시보드 기간",
     hide: "Hide",
     show: "Show",
     saveAsView: "보기로 저장",
+    unknownTraffic: "알 수 없음 {{count}}",
+    unknownTrafficUnavailable: "알 수 없음 개수를 불러올 수 없음",
+    unknownTrafficTip:
+      "최근 {{days}}일 이벤트 중 호스트가 없고 인식된 환경도 없는 이벤트입니다. 프로덕션으로 집계됩니다.",
     viewNameRecentPlaceholder: "View name (e.g. 'Recent articles only')",
     to: "to",
     on: "On",
@@ -1661,6 +1690,10 @@ export default {
     hideEmptySessions: "빈 세션 숨기기",
     networkErrors: "네트워크 오류",
     rageClicksFilter: "반복 클릭",
+    traffic: "트래픽",
+    allTraffic: "모든 트래픽",
+    productionTraffic: "프로덕션",
+    betaTraffic: "베타",
     visitors: "방문자",
     allVisitors: "모든 방문자",
     internalVisitors: "내부",
@@ -1822,6 +1855,28 @@ export default {
     emptyStepVisit: "앱 방문",
     installSnippetTitle: "세션 리플레이 추가",
     backToSessions: "세션으로 돌아가기",
+    createReport: "보고서 만들기",
+    createReportTooltip:
+      "에이전트에게 이 세션에 대한 보고서를 작성하게 합니다: 무엇이 잘못됐는지, 주요 순간, 재현 방법.",
+    createReportMessage: "이 세션에 대한 보고서를 작성해 줘.",
+    reportCount: "보고서 ({{count}})",
+    reportsUnavailable: "보고서를 사용할 수 없음",
+    reportNeedsLab: "세션 보고서는 세션 분류 Lab 기능입니다.",
+    reportNotFound: "이 보고서가 없거나 나와 공유되지 않았습니다.",
+    reportLoadFailed: "이 보고서를 불러오지 못했습니다: {{message}}",
+    reportBackToSession: "세션으로 돌아가기",
+    reportTitleLabel: "보고서 제목",
+    reportSummaryLabel: "요약",
+    reportSummaryPlaceholder: "무엇이 잘못됐는지, 그 이유",
+    reportKeyMoments: "주요 순간",
+    reportReproSteps: "재현 단계",
+    reportErrorIssue: "오류 이슈",
+    reportCommit: "커밋",
+    reportNoCommit: "이 세션은 커밋을 보고하지 않았습니다",
+    reportSaveFailed: "보고서를 저장하지 못했습니다: {{message}}",
+    reportDelete: "보고서 삭제",
+    reportDeleteTitle:
+      "이 보고서를 삭제할까요? 에이전트 링크가 더 이상 작동하지 않습니다.",
     copyForAgent: "에이전트용으로 복사",
     copyForAgentTooltip:
       "에이전트가 이 리플레이를 검사하는 데 사용할 수 있는 임시 비공개 링크를 복사합니다.",
@@ -2081,6 +2136,10 @@ export default {
     flagsUnavailable: "기능 플래그를 사용할 수 없습니다",
     flagsUnreachable:
       "작업 공간 디렉터리에 연결할 수 없습니다. 연결되면 다시 시도하세요.",
+    verifiedFlagChangeOrg:
+      "{{time}}에 확인됨: {{app}}의 {{flag}}이(가) 이 조직에서 {{availability}}(으)로 설정되었습니다.",
+    verifiedFlagChangeGlobal:
+      "{{time}}에 확인됨: {{app}}의 {{flag}}이(가) 모든 조직에서 {{availability}}(으)로 설정되었습니다.",
     flagsEmpty: "플래그를 보고한 작업 공간 앱이 없습니다",
     flagsEmptyDetail: "연결된 앱이 준비되면 등록된 플래그가 여기에 표시됩니다.",
     flagsNotReady:
@@ -2199,12 +2258,7 @@ export default {
     scheduleFailed: "일정을 저장하지 못했습니다.",
     saving: "저장 중…",
     saveSchedule: "일정 저장",
-    dbtRepository: "dbt 저장소",
-    repository: "저장소",
-    repositoryReadFailed: "저장소를 불러오지 못했습니다.",
     notSet: "설정되지 않음",
-    saveRepository: "저장소 저장",
-    repositoryFailed: "저장소를 저장하지 못했습니다.",
     runRunning: "실행 중",
     runSucceeded: "성공",
     runFailed: "실패",
@@ -2216,6 +2270,15 @@ export default {
     noRuns: "아직 인덱스 빌드가 실행되지 않았습니다.",
     dictionary: "사전",
     dbtStatus: "상태",
+    dbtMcp: "dbt MCP",
+    dbtMcpEndpoint: "엔드포인트",
+    dbtMcpAvailable: "에이전트에서 사용 가능",
+    dbtMcpUnavailable: "사용할 수 없음",
+    dbtMcpNeedsConnection: "작동하는 Semantic Layer 연결이 필요합니다.",
+    dbtMcpUnsupportedHost:
+      "Semantic Layer URL이 dbt Cloud 계정 호스트를 가리키지 않습니다.",
+    dbtMcpSeveralConnections:
+      "Analytics에 여러 dbt 연결이 허용되어 있어 에이전트가 어느 계정의 MCP를 사용할지 알 수 없습니다. 하나만 남겨 두세요.",
     dbtEnvironmentId: "환경 ID",
     dbtEnvironmentPlaceholder: "예: 123456",
     dbtSemanticLayerUrl: "Semantic Layer 기본 URL",
@@ -2225,11 +2288,20 @@ export default {
     dbtDisabled: "사용 안 함",
     dbtAdminOnly: "조직 관리자만 이 연결을 변경할 수 있습니다.",
     dbtReadFailed: "dbt 연결을 불러올 수 없습니다.",
+    dbtConnectionRestricted:
+      "Analytics에 다른 사용자로 제한된 dbt 연결이 있어 여기에서 보거나 변경할 수 없습니다. 관리자가 워크스페이스의 연결 설정에서 접근 권한을 변경할 수 있습니다.",
     dbtSeveralConnections:
       "Analytics에 여러 dbt 연결이 허용되어 있어 이 패널에서 하나를 편집할 수 없습니다. 설정 → 통합에서 추가 연결을 제거하고 하나만 남기세요.",
     dbtSave: "연결 저장",
     dbtChecking: "확인 중",
     dbtSaveFailed: "dbt 연결을 저장할 수 없습니다.",
+    dbtDisconnect: "연결 해제",
+    dbtDisconnectTitle: "dbt Cloud 연결을 해제할까요?",
+    dbtDisconnectDescription:
+      "Analytics가 이 dbt 계정 사용을 중단하며, 다른 앱의 dbt 연결이 아직 사용 중이 아니라면 조직의 dbt 토큰이 삭제됩니다. 다른 dbt 계정을 사용하려면 그 후에 다시 설정하세요.",
+    dbtDisconnectFailed: "dbt Cloud 연결을 해제할 수 없습니다.",
+    dbtTokenCleanupFailed:
+      "dbt Cloud 연결이 해제되었지만 저장된 토큰을 삭제할 수 없습니다. 다시 연결 해제하여 삭제하세요.",
   },
   dataNotes: {
     since: "{{date}}부터",
@@ -2241,6 +2313,15 @@ export default {
     addedBy: "추가한 사람: {{email}}",
     more: "+{{count}}개 더",
     flagLabel: "데이터 노트",
+  },
+  citedIn: {
+    menu: "인용된 곳",
+    menuTooltip: "이 대시보드의 차트가 있는 Content 페이지",
+    empty:
+      "이 대시보드의 차트가 있는, 열 수 있는 Content 페이지가 아직 없습니다",
+    unavailable: "Content에 연결할 수 없습니다. 잠시 후 다시 시도하세요.",
+    untitledPage: "제목 없음",
+    more: "Content는 최근에 편집한 페이지만 확인했으므로 더 있을 수 있습니다.",
   },
   annotations: {
     menu: "주석",

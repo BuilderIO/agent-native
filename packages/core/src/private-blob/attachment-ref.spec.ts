@@ -3,6 +3,10 @@ import { createHash, randomBytes } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { isActionContractError, isAgentActionStopError } from "../action.js";
+import {
+  permanentPreconditionReason,
+  permanentPreconditionRemedy,
+} from "../agent/production-agent.js";
 import { resetAppConfigForTests } from "../app-config/index.js";
 import { encryptSecretValue } from "../secrets/crypto.js";
 import { runWithRequestContext } from "../server/request-context.js";
@@ -158,6 +162,32 @@ const COMPOSER_KINDS = [
 ] as const;
 
 describe("one minted attachment ref", () => {
+  it("resolves an existing sealed descriptor during key rotation and rejects it after retirement", async () => {
+    const ref = await mint();
+    vi.stubEnv("SECRETS_ENCRYPTION_KEY", "attachment-rotation-current");
+    vi.stubEnv(
+      "SECRETS_ENCRYPTION_KEYS_PREVIOUS",
+      "wrong-key,attachment-key-a",
+    );
+    resetAppConfigForTests();
+    const resolved = await resolveAttachment(ref, {
+      ownerEmail: OWNER,
+      orgId: "org-one",
+    });
+    expect(resolved.status).toBe("ok");
+    expect(unwrapAttachment(resolved).data).toEqual(Buffer.from([1, 2, 3]));
+    vi.stubEnv("SECRETS_ENCRYPTION_KEYS_PREVIOUS", "");
+    resetAppConfigForTests();
+    const retired = await resolveAttachment(ref, {
+      ownerEmail: OWNER,
+      orgId: "org-one",
+    });
+    expect(retired).toMatchObject({
+      status: "expired",
+      reason: "undecryptable",
+    });
+  });
+
   it.each(COMPOSER_KINDS)(
     "round-trips a $kind through the one resolver",
     async ({ filename, mimeType, data }) => {
@@ -534,8 +564,6 @@ describe("what ends the turn", () => {
   it.each(FAILURES.filter((f) => isAttachmentArgumentFailure(f)))(
     "keeps the run alive for $status/$reason so the model can pass the listed reference",
     async (failure) => {
-      const { permanentPreconditionRemedy } =
-        await import("../agent/production-agent.js");
       const error = attachmentFailureToError(failure);
 
       expect(isAgentActionStopError(error)).toBe(false);
@@ -586,9 +614,6 @@ describe("what ends the turn", () => {
   );
 
   it("never lets the agent's message heuristics turn an outage into a permanent stop", async () => {
-    const { permanentPreconditionRemedy, permanentPreconditionReason } =
-      await import("../agent/production-agent.js");
-
     for (const failure of FAILURES) {
       const description = describeAttachmentFailure(failure);
       const error = attachmentFailureToError(failure);

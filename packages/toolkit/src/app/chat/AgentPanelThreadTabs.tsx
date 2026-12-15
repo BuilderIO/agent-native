@@ -1,21 +1,27 @@
 import { useT } from "@agent-native/core/client/i18n";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrailing,
-  DropdownMenuTrigger,
-} from "@agent-native/toolkit/ui/dropdown-menu";
+  Menu,
+  MenuPopup,
+  MenuItem,
+  MenuSeparator,
+  MenuTrigger,
+} from "@agent-native/toolkit/ui/base-ui/menu";
 import { cn } from "@agent-native/toolkit/utils";
 import { IconCheck, IconChevronDown, IconX } from "@tabler/icons-react";
 import React, {
-  useCallback,
   useLayoutEffect,
   useRef,
   useState,
   type RefObject,
 } from "react";
+
+import { Button, IconButton } from "../../ui/base-ui/button.js";
+import {
+  Tabs,
+  TabsList,
+  TabsTab,
+  TabsTabClose,
+} from "../../ui/base-ui/tabs.js";
 
 /** Below this panel width the tab strip becomes one thread switcher. */
 export const AGENT_PANEL_TABS_MIN_PANEL_WIDTH = 384;
@@ -134,7 +140,10 @@ export function AgentPanelTabCloseButton({
   className?: string;
 }) {
   return (
-    <button
+    <IconButton
+      size="sm"
+      variant="ghost"
+      color="gray"
       type="button"
       tabIndex={-1}
       aria-hidden="true"
@@ -147,7 +156,7 @@ export function AgentPanelTabCloseButton({
       className={className}
     >
       <IconX size={16} aria-hidden="true" />
-    </button>
+    </IconButton>
   );
 }
 
@@ -155,7 +164,7 @@ function RunningDot() {
   return (
     <span
       aria-hidden="true"
-      className="size-1.5 shrink-0 rounded-full bg-muted-foreground/50 animate-pulse motion-reduce:animate-none"
+      className="size-1.5 shrink-0 rounded-full bg-fg-muted/50 animate-pulse motion-reduce:animate-none"
     />
   );
 }
@@ -177,7 +186,6 @@ export function AgentPanelTab({
   onClose?: (() => void) | undefined;
   closeLabel: string;
   tabRef?: ((el: HTMLElement | null) => void) | undefined;
-  /** `strip` tabs never squeeze below 112px; the strip scrolls instead. */
   size?: "default" | "compact" | "strip";
 }) {
   return (
@@ -185,7 +193,7 @@ export function AgentPanelTab({
       className={cn(
         "agent-tab-group relative flex items-center",
         size === "strip"
-          ? "min-w-28 max-w-[200px] shrink"
+          ? "min-w-28 grow shrink"
           : size === "compact"
             ? "min-w-12 max-w-36 shrink"
             : "min-w-14 max-w-40 shrink",
@@ -200,15 +208,16 @@ export function AgentPanelTab({
         tabIndex={active ? 0 : -1}
         aria-keyshortcuts={onClose ? "Delete Backspace" : undefined}
         ref={tabRef}
+        title={label}
         onClick={onSelect}
         onKeyDown={(event) => closeAgentPanelTabOnKey(event, onClose)}
         className={cn(
-          "agent-tab relative flex h-6 w-full min-w-0 items-center gap-1 rounded-md ps-2.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          "agent-tab relative flex h-6 w-full min-w-0 items-center gap-1 rounded-md ps-2.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-focus",
           onClose ? "pe-7" : "pe-2.5",
           size === "compact" && "ps-2",
           active
-            ? "bg-accent text-foreground"
-            : "text-muted-foreground hover:bg-accent hover:text-foreground",
+            ? "bg-fill-selected text-fg"
+            : "text-fg-muted hover:bg-fill-hover hover:text-fg",
         )}
       >
         <span className="truncate">{label}</span>
@@ -218,7 +227,7 @@ export function AgentPanelTab({
         <AgentPanelTabCloseButton
           label={closeLabel}
           onClose={onClose}
-          className="agent-tab-close absolute end-0.5 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded text-muted-foreground hover:bg-background/60 hover:text-foreground"
+          className="agent-tab-close absolute end-0.5 top-1/2 -translate-y-1/2"
         />
       ) : null}
     </div>
@@ -246,202 +255,193 @@ export interface AgentPanelThreadNavProps {
 function AgentPanelThreadMenuContent({
   items,
   onSelect,
-  onClose,
   onNew,
   newLabel,
-  closeLabel,
   align,
 }: Omit<AgentPanelThreadNavProps, "tabListLabel" | "activeTabRef"> & {
   align: "start" | "end";
 }) {
   const t = useT();
   return (
-    <DropdownMenuContent
+    <MenuPopup
       align={align}
       sideOffset={6}
       aria-label={t("agentChat.tabs.openChats")}
       data-agent-thread-menu=""
-      className="max-h-[var(--radix-dropdown-menu-content-available-height)] w-64 overflow-y-auto"
+      className="max-h-[var(--available-height)] w-64 overflow-y-auto"
     >
       {onNew ? (
         <>
-          <DropdownMenuItem onSelect={onNew}>{newLabel}</DropdownMenuItem>
-          <DropdownMenuSeparator />
+          <MenuItem onClick={onNew}>{newLabel}</MenuItem>
+          <MenuSeparator />
         </>
       ) : null}
       {items.map((item) => (
-        <DropdownMenuItem
+        <MenuItem
           key={item.id}
           data-agent-thread-menu-item={item.id}
           aria-current={item.active ? "true" : undefined}
-          onSelect={() => onSelect(item.id)}
-          onKeyDown={(event) => {
-            if (
-              onClose &&
-              (event.key === "Delete" || event.key === "Backspace")
-            ) {
-              event.preventDefault();
-              onClose(item.id);
-            }
-          }}
-          className={onClose ? "pe-1" : undefined}
+          trailing={item.active ? <IconCheck aria-hidden="true" /> : undefined}
+          onClick={() => onSelect(item.id)}
         >
-          <span className="min-w-0 flex-1 truncate">{item.label}</span>
+          <span className="min-w-0 flex-1 truncate" title={item.label}>
+            {item.label}
+          </span>
           {item.running ? <RunningDot /> : null}
-          <DropdownMenuTrailing>
-            {item.active ? <IconCheck aria-hidden="true" /> : null}
-          </DropdownMenuTrailing>
-          {onClose ? (
-            <button
-              type="button"
-              tabIndex={-1}
-              aria-label={closeLabel}
-              data-agent-thread-menu-close=""
-              // Radix selects an item on pointerup and click; the close
-              // control must stop both or closing a chat also switches to it.
-              onPointerUp={(event) => event.stopPropagation()}
-              onClick={(event) => {
-                event.preventDefault();
-                event.stopPropagation();
-                onClose(item.id);
-              }}
-              className="flex size-6 shrink-0 items-center justify-center rounded text-muted-foreground hover:bg-background/60 hover:text-foreground"
-            >
-              <IconX size={16} aria-hidden="true" />
-            </button>
-          ) : null}
-        </DropdownMenuItem>
+        </MenuItem>
       ))}
-    </DropdownMenuContent>
+    </MenuPopup>
   );
 }
 
-export function AgentPanelThreadSwitcher(props: AgentPanelThreadNavProps) {
+export function AgentPanelThreadSwitcher({
+  triggerSize,
+  ...props
+}: AgentPanelThreadNavProps & { triggerSize?: "sm" | "md" | undefined }) {
   const active = props.items.find((item) => item.active) ?? props.items.at(0);
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <button
-          type="button"
-          data-agent-thread-switcher=""
-          className="agent-thread-switcher flex h-6 min-w-0 max-w-full items-center gap-1 rounded-md ps-2 pe-1 text-xs font-medium text-foreground hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-accent"
-        >
-          <span className="truncate">{active?.label ?? props.newLabel}</span>
-          {active?.running ? <RunningDot /> : null}
-          <IconChevronDown
-            size={16}
-            aria-hidden="true"
-            className="shrink-0 text-muted-foreground"
+    <Menu>
+      <MenuTrigger
+        type="button"
+        title={active?.label ?? props.newLabel}
+        data-agent-thread-switcher=""
+        render={
+          <Button
+            type="button"
+            size={triggerSize ?? "sm"}
+            variant="ghost"
+            color="gray"
           />
-        </button>
-      </DropdownMenuTrigger>
+        }
+        className="agent-thread-switcher min-w-0 max-w-full"
+      >
+        <span className="min-w-0 truncate">
+          {active?.label ?? props.newLabel}
+        </span>
+        {active?.running ? <RunningDot /> : null}
+        <IconChevronDown
+          size={16}
+          aria-hidden="true"
+          className="shrink-0 text-fg-muted"
+        />
+      </MenuTrigger>
       <AgentPanelThreadMenuContent {...props} align="start" />
-    </DropdownMenu>
+    </Menu>
   );
 }
 
-interface StripOverflow {
-  start: boolean;
-  end: boolean;
-  hidden: number;
-}
+const STRIP_TAB_MIN_WIDTH = 112;
+const STRIP_GAP = 2;
+const STRIP_MENU_WIDTH = 28;
 
-export function measureAgentPanelTabOverflow(
-  scroller: HTMLElement,
-): StripOverflow {
-  const max = scroller.scrollWidth - scroller.clientWidth;
-  if (max <= 1) return { start: false, end: false, hidden: 0 };
-  const bounds = scroller.getBoundingClientRect();
-  let hidden = 0;
-  for (const tab of scroller.querySelectorAll<HTMLElement>(
-    "[data-agent-tab-item]",
-  )) {
-    const rect = tab.getBoundingClientRect();
-    if (rect.left < bounds.left - 1 || rect.right > bounds.right + 1) hidden++;
+/**
+ * The tabs that fit whole in `width`, always including the active one, in their
+ * original order. A tab is never drawn cut off: whatever does not fit moves
+ * into the chats menu.
+ */
+export function fitAgentPanelTabs(
+  items: AgentPanelThreadItem[],
+  width: number | null,
+): { visible: AgentPanelThreadItem[]; overflowing: boolean } {
+  if (width === null) return { visible: items, overflowing: false };
+  const slot = STRIP_TAB_MIN_WIDTH + STRIP_GAP;
+  if (items.length * slot - STRIP_GAP <= width) {
+    return { visible: items, overflowing: false };
   }
-  // RTL scrolls with a negative scrollLeft; distance from the start is the same.
-  const scrolled = Math.abs(scroller.scrollLeft);
-  return { start: scrolled > 1, end: scrolled < max - 1, hidden };
+  const capacity = Math.max(1, Math.floor((width - STRIP_MENU_WIDTH) / slot));
+  const keep = new Set<string>();
+  const active = items.find((item) => item.active) ?? items.at(0);
+  if (active) keep.add(active.id);
+  for (const item of items) {
+    if (keep.size >= capacity) break;
+    keep.add(item.id);
+  }
+  return {
+    visible: items.filter((item) => keep.has(item.id)),
+    overflowing: true,
+  };
 }
 
 export function AgentPanelThreadTabStrip(props: AgentPanelThreadNavProps) {
   const t = useT();
-  const scrollerRef = useRef<HTMLDivElement>(null);
-  const [overflow, setOverflow] = useState<StripOverflow>({
-    start: false,
-    end: false,
-    hidden: 0,
-  });
-  const measure = useCallback(() => {
-    const scroller = scrollerRef.current;
-    if (!scroller) return;
-    const next = measureAgentPanelTabOverflow(scroller);
-    setOverflow((prev) =>
-      prev.start === next.start &&
-      prev.end === next.end &&
-      prev.hidden === next.hidden
-        ? prev
-        : next,
-    );
-  }, []);
-
-  useLayoutEffect(() => {
-    const scroller = scrollerRef.current;
-    if (!scroller) return;
-    scroller.addEventListener("scroll", measure, { passive: true });
-    const observer =
-      typeof ResizeObserver === "undefined"
-        ? null
-        : new ResizeObserver(measure);
-    observer?.observe(scroller);
-    return () => {
-      scroller.removeEventListener("scroll", measure);
-      observer?.disconnect();
-    };
-  }, [measure]);
-
-  const itemsKey = props.items
-    .map((item) => `${item.id}:${item.label}:${item.active ? 1 : 0}`)
-    .join("|");
-  useLayoutEffect(() => {
-    measure();
-  }, [itemsKey, measure]);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const width = useElementInlineSize(rootRef);
+  const { visible, overflowing } = fitAgentPanelTabs(props.items, width);
 
   return (
-    <div className="flex min-w-0 flex-1 items-center gap-0.5">
-      <AgentPanelTabList
-        ref={scrollerRef}
-        label={props.tabListLabel}
-        data-overflow-start={overflow.start ? "" : undefined}
-        data-overflow-end={overflow.end ? "" : undefined}
+    <div ref={rootRef} className="flex min-w-0 flex-1 items-center gap-0.5">
+      <Tabs
+        value={props.items.find((item) => item.active)?.id ?? null}
+        onValueChange={(id) => props.onSelect(String(id))}
+        variant="pill"
+        className="min-w-0"
       >
-        {props.items.map((item) => (
-          <AgentPanelTab
-            key={item.id}
-            size="strip"
-            label={item.label}
-            active={item.active}
-            running={item.running}
-            tabRef={item.active ? props.activeTabRef : undefined}
-            onSelect={() => props.onSelect(item.id)}
-            onClose={props.onClose ? () => props.onClose?.(item.id) : undefined}
-            closeLabel={props.closeLabel}
-          />
-        ))}
-      </AgentPanelTabList>
-      {overflow.hidden > 0 ? (
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <button
-              type="button"
-              data-agent-tabs-more=""
-              className="flex h-6 shrink-0 items-center rounded-md px-2 text-xs font-medium text-muted-foreground hover:bg-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-accent data-[state=open]:text-foreground"
-            >
-              {t("agentChat.tabs.moreTabs", { count: overflow.hidden })}
-            </button>
-          </DropdownMenuTrigger>
+        <TabsList aria-label={props.tabListLabel} className="min-w-0">
+          {visible.map((item) => {
+            const close =
+              item.active && props.onClose
+                ? () => props.onClose?.(item.id)
+                : undefined;
+            return (
+              <React.Fragment key={item.id}>
+                <TabsTab
+                  value={item.id}
+                  ref={item.active ? props.activeTabRef : undefined}
+                  title={item.label}
+                  aria-keyshortcuts={
+                    props.onClose ? "Delete Backspace" : undefined
+                  }
+                  data-agent-tab-item=""
+                  onKeyDown={(event) =>
+                    closeAgentPanelTabOnKey(
+                      event,
+                      props.onClose
+                        ? () => props.onClose?.(item.id)
+                        : undefined,
+                    )
+                  }
+                  className="min-w-0 max-w-28"
+                >
+                  <span className="truncate">{item.label}</span>
+                  {item.running ? <RunningDot /> : null}
+                </TabsTab>
+                {close ? (
+                  <TabsTabClose
+                    tabIndex={-1}
+                    aria-hidden="true"
+                    aria-label={props.closeLabel}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      event.stopPropagation();
+                      close();
+                    }}
+                  >
+                    <IconX size={16} aria-hidden="true" />
+                  </TabsTabClose>
+                ) : null}
+              </React.Fragment>
+            );
+          })}
+        </TabsList>
+      </Tabs>
+      {overflowing ? (
+        <Menu>
+          <MenuTrigger
+            data-agent-tabs-more=""
+            render={
+              <IconButton
+                type="button"
+                size="sm"
+                variant="ghost"
+                color="gray"
+                aria-label={t("agentChat.tabs.openChats")}
+              />
+            }
+          >
+            <IconChevronDown size={16} aria-hidden="true" />
+          </MenuTrigger>
           <AgentPanelThreadMenuContent {...props} align="end" />
-        </DropdownMenu>
+        </Menu>
       ) : null}
     </div>
   );
@@ -449,10 +449,14 @@ export function AgentPanelThreadTabStrip(props: AgentPanelThreadNavProps) {
 
 export function AgentPanelThreadNav({
   layout,
+  triggerSize,
   ...props
-}: AgentPanelThreadNavProps & { layout: AgentPanelTabLayout }) {
+}: AgentPanelThreadNavProps & {
+  layout: AgentPanelTabLayout;
+  triggerSize?: "sm" | "md" | undefined;
+}) {
   return layout === "switcher" ? (
-    <AgentPanelThreadSwitcher {...props} />
+    <AgentPanelThreadSwitcher {...props} triggerSize={triggerSize} />
   ) : (
     <AgentPanelThreadTabStrip {...props} />
   );

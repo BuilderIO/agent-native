@@ -80,7 +80,6 @@ import {
 } from "@tabler/icons-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import {
   Link,
   useParams,
@@ -91,6 +90,7 @@ import {
 import { toast } from "sonner";
 
 import { ClipsAvatar } from "@/components/clips-avatar";
+import { ClipsComposerContextProvider } from "@/components/ClipsComposerContext";
 import { EditableRecordingTitle } from "@/components/editable-recording-title";
 import { EditorLayout } from "@/components/editor/editor-layout";
 import { RecordingEditorBoundary } from "@/components/editor/recording-editor-boundary";
@@ -142,6 +142,7 @@ import {
   ViewerTabsTrigger,
 } from "@/components/player/viewer-controls";
 import { StorageSetupCard } from "@/components/recorder/storage-setup-card";
+import { formatTranscriptTimestamp } from "@/components/transcript/transcript-segment-row";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -648,6 +649,123 @@ function nativeSaveFailureMessage(reason: string | null | undefined): string {
   return "The desktop recorder finished and saved a local copy, but Clips could not upload it. You can retry from the Clips menu without recording again.";
 }
 
+interface CaptureMarker {
+  id: string;
+  label: string;
+  kind: "action-intent" | "observed-endpoint" | "note";
+  requestedAt: string;
+  mediaTimeMs: number | null;
+  uncertaintyMs: number | null;
+}
+
+function CaptureMarkerList({
+  markers,
+  onSeek,
+}: {
+  markers: CaptureMarker[];
+  onSeek: (mediaTimeMs: number) => void;
+}) {
+  const t = useT();
+  if (markers.length === 0) return null;
+
+  const kindLabel = (kind: CaptureMarker["kind"]) => {
+    if (kind === "action-intent") {
+      return t("recordingPage.captureMarkerActionIntent");
+    }
+    if (kind === "observed-endpoint") {
+      return t("recordingPage.captureMarkerObservedEndpoint");
+    }
+    return t("recordingPage.captureMarkerNote");
+  };
+
+  return (
+    <section
+      aria-labelledby="capture-markers-heading"
+      className="max-h-52 shrink-0 overflow-y-auto border-b border-border px-4 py-3"
+    >
+      <div className="mb-2 flex items-center justify-between gap-3">
+        <h3
+          id="capture-markers-heading"
+          className="text-xs font-semibold text-foreground"
+        >
+          {t("recordingPage.captureMarkers")}
+        </h3>
+        <span className="text-xs tabular-nums text-muted-foreground">
+          {markers.length}
+        </span>
+      </div>
+      <ul className="space-y-1">
+        {markers.map((marker) => {
+          const mappedTime =
+            typeof marker.mediaTimeMs === "number" &&
+            Number.isFinite(marker.mediaTimeMs) &&
+            marker.mediaTimeMs >= 0
+              ? marker.mediaTimeMs
+              : null;
+          const uncertainty =
+            typeof marker.uncertaintyMs === "number" &&
+            Number.isFinite(marker.uncertaintyMs) &&
+            marker.uncertaintyMs >= 0
+              ? marker.uncertaintyMs
+              : null;
+          const content = (
+            <>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm font-medium text-foreground">
+                  {marker.label}
+                </span>
+                <span className="block text-xs text-muted-foreground">
+                  {kindLabel(marker.kind)}
+                </span>
+              </span>
+              <span className="shrink-0 text-right text-xs tabular-nums text-muted-foreground">
+                {mappedTime === null ? (
+                  t("recordingPage.captureMarkerUnmapped")
+                ) : (
+                  <>
+                    <span className="block font-medium text-foreground">
+                      {formatTranscriptTimestamp(mappedTime)}
+                    </span>
+                    {uncertainty !== null ? (
+                      <span className="block">
+                        {t("recordingPage.captureMarkerUncertainty", {
+                          milliseconds: Math.round(uncertainty),
+                        })}
+                      </span>
+                    ) : null}
+                  </>
+                )}
+              </span>
+            </>
+          );
+
+          return (
+            <li key={marker.id}>
+              {mappedTime === null ? (
+                <div className="flex items-center gap-3 rounded-md px-2 py-1.5">
+                  {content}
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => onSeek(mappedTime)}
+                  className="flex w-full items-center gap-3 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                  aria-label={t("recordingPage.seekToCaptureMarker", {
+                    label: marker.label,
+                    timestamp: formatTranscriptTimestamp(mappedTime),
+                  })}
+                >
+                  {content}
+                </button>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
 export default function RecordingPage() {
   const t = useT();
   const { recordingId } = useParams<{ recordingId: string }>();
@@ -1144,7 +1262,7 @@ export default function RecordingPage() {
     if (
       typeof window === "undefined" ||
       !recording?.id ||
-      recording.hasPassword === true ||
+      (recording.visibility === "public" && recording.hasPassword !== false) ||
       (recording.visibility !== "public" && role !== "owner")
     ) {
       return null;
@@ -1153,7 +1271,7 @@ export default function RecordingPage() {
       origin: window.location.origin,
       basePath: appBasePath(),
     }).contextUrl;
-  }, [recording?.id, recording?.visibility, role]);
+  }, [recording?.hasPassword, recording?.id, recording?.visibility, role]);
   useClipAgentWebMcp({
     recordingId: recording?.id ?? "",
     agentContextUrl: directAgentContextUrl,
@@ -1180,6 +1298,8 @@ export default function RecordingPage() {
   const transcriptFullText = playerDataQ.data?.transcript?.fullText ?? null;
   const transcriptStatus = playerDataQ.data?.transcript?.status;
   const transcriptFailureReason = playerDataQ.data?.transcript?.failureReason;
+  const transcriptUnreadable =
+    playerDataQ.data?.transcript?.segmentsUnreadable === true;
   useEffect(() => {
     if (!recording?.id || !transcriptStatus) return;
     if (transcriptLifecycleRecordingIdRef.current !== recording.id) {
@@ -2007,7 +2127,9 @@ export default function RecordingPage() {
       thumbnailUrl={recording.thumbnailUrl}
       animatedThumbnailUrl={recording.animatedThumbnailUrl}
       isLoomRecording={isEmbedBacked}
-      hasPassword={Boolean(recording.hasPassword)}
+      {...(recording.hasPassword !== undefined && {
+        hasPassword: recording.hasPassword,
+      })}
       expiresAt={recording.expiresAt}
       viewerReshareOnly={viewerReshareOnly}
     >
@@ -2144,8 +2266,6 @@ export default function RecordingPage() {
     }
   }, [isLoomRecording, playerDataQ, recording?.sourceWindowTitle, recordingId]);
   const firstCta = ctas[0] ?? null;
-  const handleAiError = (err: Error) =>
-    toast.error(err?.message ?? t("recordingPage.aiRequestFailed"));
   const beginAiRequest = (kind: ClipsAiRequestKind) => {
     activeAiRequestRef.current = { kind, requestedAt: null };
     primeCompletionCue();
@@ -2316,6 +2436,7 @@ export default function RecordingPage() {
     },
   });
   const setEmbedDuration = useActionMutation("set-embed-duration" as any, {
+    errorNotification: "caller",
     onSuccess: () => void playerDataQ.refetch(),
     onError: (err: Error) => {
       console.warn("[clips] Could not save the YouTube clip's duration", err);
@@ -2503,7 +2624,8 @@ export default function RecordingPage() {
     { retry: false },
   );
   const updateAiPrefs = useActionMutation("update-clips-ai-prefs" as any, {
-    onError: handleAiError,
+    errorNotification: "shared",
+    errorLabel: t("recordingPage.aiRequestFailed"),
   });
   const [includeFullVideoOverride, setIncludeFullVideoOverride] = useState<
     boolean | null
@@ -3047,6 +3169,7 @@ export default function RecordingPage() {
         enableComments={recording.enableComments}
         canComment={canComment}
         canDeleteOwnComments={canDeleteOwnComments}
+        canReopenAnyThread={canEdit}
         onSeek={(ms) => playerRef.current?.seek(ms)}
         queryKey={[
           "action",
@@ -3099,6 +3222,7 @@ export default function RecordingPage() {
                   : transcriptStatus
               }
               failureReason={transcriptFailureReason}
+              unreadable={transcriptUnreadable}
               recordingTitle={recording.title}
               onRetry={
                 canTranscribe
@@ -3145,7 +3269,12 @@ export default function RecordingPage() {
           className="mt-0 flex min-h-0 flex-1 flex-col overflow-y-auto"
           ref={agentPanelContentRef}
         >
+          <CaptureMarkerList
+            markers={playerDataQ.data?.captureMarkers ?? []}
+            onSeek={(ms) => playerRef.current?.seek(ms)}
+          />
           <AgentPanel
+            composerContextProvider={ClipsComposerContextProvider}
             emptyStateText={t("recordingPage.askAboutClip")}
             dynamicSuggestions={false}
             scope={{ type: "recording", id: recording.id }}
@@ -3485,6 +3614,26 @@ export default function RecordingPage() {
   const recordedOn = new Intl.DateTimeFormat(undefined, {
     dateStyle: "medium",
   }).format(new Date(recording.createdAt));
+  const captureMetadata = recording.captureMetadata as
+    | {
+        captureMode?: unknown;
+        trackReportedFrameRate?: unknown;
+        observedFrameRate?: unknown;
+      }
+    | undefined;
+  const isRequestedMotionCapture = captureMetadata?.captureMode === "motion";
+  const trackReportedFrameRate =
+    typeof captureMetadata?.trackReportedFrameRate === "number" &&
+    Number.isFinite(captureMetadata.trackReportedFrameRate) &&
+    captureMetadata.trackReportedFrameRate > 0
+      ? captureMetadata.trackReportedFrameRate
+      : null;
+  const observedFrameRate =
+    typeof captureMetadata?.observedFrameRate === "number" &&
+    Number.isFinite(captureMetadata.observedFrameRate) &&
+    captureMetadata.observedFrameRate > 0
+      ? captureMetadata.observedFrameRate
+      : null;
 
   const viewer = (
     <>
@@ -3698,32 +3847,26 @@ export default function RecordingPage() {
                         }}
                         className="h-full w-full rounded-none sm:rounded-2xl"
                       />
-                      {commentOpen && canComment
-                        ? (() => {
-                            const composer = (
-                              <TimestampedCommentBar
-                                recordingId={recording.id}
-                                atMs={commentAtMs}
-                                draft={commentDraft}
-                                onDraftChange={setCommentDraft}
-                                onClose={() => setCommentOpen(false)}
-                                onAdded={() => {
-                                  if (isCompactLayout) setPanel("comments");
-                                  void playerDataQ.refetch();
-                                }}
-                              />
-                            );
-                            // The Fullscreen API only paints the player's own
-                            // element, so portal the composer there instead of
-                            // exiting fullscreen when it's open.
-                            const fullscreenContainer =
-                              isPlayerFullscreen &&
-                              playerRef.current?.container;
-                            return fullscreenContainer
-                              ? createPortal(composer, fullscreenContainer)
-                              : composer;
-                          })()
-                        : null}
+                      <TimestampedCommentBar
+                        open={commentOpen && canComment}
+                        recordingId={recording.id}
+                        atMs={commentAtMs}
+                        draft={commentDraft}
+                        onDraftChange={setCommentDraft}
+                        onClose={() => setCommentOpen(false)}
+                        onAdded={() => {
+                          if (isCompactLayout) setPanel("comments");
+                          void playerDataQ.refetch();
+                        }}
+                        // The Fullscreen API only paints the player's own
+                        // element, so the composer moves there instead of
+                        // exiting fullscreen when it's open.
+                        portalContainer={
+                          isPlayerFullscreen
+                            ? playerRef.current?.container
+                            : undefined
+                        }
+                      />
                     </div>
                   )}
                 </div>
@@ -3764,6 +3907,28 @@ export default function RecordingPage() {
                             ) : null}
                           </p>
                         </div>
+                        {isRequestedMotionCapture ? (
+                          <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                            <span className="inline-flex items-center gap-1 rounded-full border border-border bg-muted/40 px-2 py-1 font-medium text-foreground">
+                              <IconBolt
+                                className="size-3.5"
+                                aria-hidden="true"
+                              />
+                              {t("recordingPage.motionCaptureRequested")}
+                            </span>
+                            <span>
+                              {observedFrameRate !== null
+                                ? t("recordingPage.captureRateMeasured", {
+                                    fps: observedFrameRate.toFixed(1),
+                                  })
+                                : trackReportedFrameRate !== null
+                                  ? t("recordingPage.captureTrackReported", {
+                                      fps: trackReportedFrameRate.toFixed(1),
+                                    })
+                                  : t("recordingPage.captureRateUnverified")}
+                            </span>
+                          </div>
+                        ) : null}
                         {titleGenerationPaused ? (
                           <BuilderCreditsTitleNotice className="mt-2" />
                         ) : null}

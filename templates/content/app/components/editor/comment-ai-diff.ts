@@ -5,8 +5,8 @@ export interface WordDiffSegment {
   text: string;
 }
 
-// A word with its trailing space, so spaces never match on their own.
-const TOKEN = /\S+\s*|\s+/g;
+const TOKEN = /[\p{L}\p{M}\p{N}](?:\S*[\p{L}\p{M}\p{N}])?\s*|\S\s*|\s+/gu;
+const CODE_TOKEN = /[\p{L}\p{M}\p{N}_$]+\s*|\S\s*|\s+/gu;
 /** Above this many token pairs, show the middle as one replacement. */
 const MAX_TABLE_CELLS = 40_000;
 
@@ -21,10 +21,43 @@ function push(
   else segments.push({ kind, text });
 }
 
-/** Word-level diff of an applied edit, for a compact before → after view. */
-export function wordDiff(before: string, after: string): WordDiffSegment[] {
-  const a = before.match(TOKEN) ?? [];
-  const b = after.match(TOKEN) ?? [];
+/**
+ * Words both sides keep, position by position. Their trailing space may differ,
+ * so it's marked as changed and each side still reads as written.
+ */
+function pushSame(
+  segments: WordDiffSegment[],
+  before: readonly string[],
+  after: readonly string[],
+) {
+  for (const [index, token] of after.entries()) {
+    const [beforeToken = token] = before.slice(index, index + 1);
+    const word = token.trimEnd();
+    const beforeSpace = beforeToken.slice(word.length);
+    const afterSpace = token.slice(word.length);
+    push(segments, "same", word);
+    if (beforeSpace === afterSpace) {
+      push(segments, "same", afterSpace);
+    } else {
+      push(segments, "removed", beforeSpace);
+      push(segments, "added", afterSpace);
+    }
+  }
+}
+
+/**
+ * Word-level diff of an applied edit, for a compact before → after view. In
+ * code, a word is a name, so `log(total)` is three, and each change keeps its
+ * own mark: a rename on several lines is not a rewritten sentence.
+ */
+export function wordDiff(
+  before: string,
+  after: string,
+  { code = false }: { code?: boolean } = {},
+): WordDiffSegment[] {
+  const token = code ? CODE_TOKEN : TOKEN;
+  const a = before.match(token) ?? [];
+  const b = after.match(token) ?? [];
   const same = (x: string, y: string) => x.trimEnd() === y.trimEnd();
   let start = 0;
   while (start < a.length && start < b.length && same(a[start], b[start]))
@@ -38,7 +71,7 @@ export function wordDiff(before: string, after: string): WordDiffSegment[] {
   const midA = a.slice(start, endA);
   const midB = b.slice(start, endB);
   const segments: WordDiffSegment[] = [];
-  push(segments, "same", b.slice(0, start).join(""));
+  pushSame(segments, a.slice(0, start), b.slice(0, start));
   if (midA.length * midB.length > MAX_TABLE_CELLS) {
     push(segments, "removed", midA.join(""));
     push(segments, "added", midB.join(""));
@@ -58,7 +91,7 @@ export function wordDiff(before: string, after: string): WordDiffSegment[] {
     let j = 0;
     while (i < midA.length && j < midB.length) {
       if (same(midA[i], midB[j])) {
-        push(segments, "same", midB[j]);
+        pushSame(segments, midA.slice(i, i + 1), midB.slice(j, j + 1));
         i++;
         j++;
       } else if (table[(i + 1) * cols + j] >= table[i * cols + j + 1]) {
@@ -70,8 +103,9 @@ export function wordDiff(before: string, after: string): WordDiffSegment[] {
     push(segments, "removed", midA.slice(i).join(""));
     push(segments, "added", midB.slice(j).join(""));
   }
-  push(segments, "same", b.slice(endB).join(""));
-  return consolidateBusyChanges(joinRewrittenLines(segments));
+  pushSame(segments, a.slice(endA), b.slice(endB));
+  if (code) return keepMovedSpace(segments);
+  return consolidateBusyChanges(joinRewrittenLines(keepMovedSpace(segments)));
 }
 
 function textOf(segments: WordDiffSegment[], side: "removed" | "added") {
@@ -80,6 +114,37 @@ function textOf(segments: WordDiffSegment[], side: "removed" | "added") {
     .filter((segment) => segment.kind !== other)
     .map((segment) => segment.text)
     .join("");
+}
+
+function keepMovedSpace(segments: WordDiffSegment[]): WordDiffSegment[] {
+  const out: WordDiffSegment[] = [];
+  let change: WordDiffSegment[] = [];
+  const moved = (space: string, text: string) =>
+    space !== "" && !space.trim() && text.trim() !== "" && text.endsWith(space);
+  const close = () => {
+    const removed = textOf(change, "removed");
+    const added = textOf(change, "added");
+    if (moved(removed, added)) {
+      push(out, "added", added.slice(0, -removed.length));
+      push(out, "same", removed);
+    } else if (moved(added, removed)) {
+      push(out, "removed", removed.slice(0, -added.length));
+      push(out, "same", added);
+    } else {
+      for (const segment of change) push(out, segment.kind, segment.text);
+    }
+    change = [];
+  };
+  for (const segment of segments) {
+    if (segment.kind !== "same") {
+      change.push(segment);
+      continue;
+    }
+    close();
+    push(out, "same", segment.text);
+  }
+  close();
+  return out;
 }
 
 /**
@@ -190,24 +255,50 @@ function consolidateBusyChanges(
   return out;
 }
 
+const MAX_PARAGRAPH_OPENING_WORDS = 3;
+const SENTENCE_END = /[.!?:;]["'’”)\]]*$/u;
+
+function leadIn(text: string, maxContext: number): string {
+  const paragraph = text.slice(text.lastIndexOf("\n") + 1);
+  if (paragraph.length <= maxContext) return paragraph;
+  const words = paragraph.match(/\S+\s*/g) ?? [];
+  let opening = "";
+  let openingWords = 0;
+  for (const word of words.slice(0, MAX_PARAGRAPH_OPENING_WORDS)) {
+    if ((opening + word).trimEnd().length > maxContext / 2) break;
+    opening += word;
+    openingWords++;
+    if (SENTENCE_END.test(word.trimEnd())) break;
+  }
+  let tail = "";
+  let tailWords = 0;
+  for (const word of words.slice(openingWords).reverse()) {
+    if (opening.length + tail.length + word.length > maxContext) break;
+    tail = word + tail;
+    tailWords++;
+  }
+  return openingWords + tailWords < words.length
+    ? `${opening}…${tail}`
+    : opening + tail;
+}
+
 /** Shorten unchanged text at either end so the change itself stays in view. */
 export function trimDiffContext(
   segments: WordDiffSegment[],
   maxContext = 48,
 ): WordDiffSegment[] {
-  return segments.map((segment, index) => {
+  return segments.flatMap((segment, index) => {
     if (segment.kind !== "same" || segment.text.length <= maxContext) {
-      return segment;
+      return [segment];
     }
-    // Cut on a word boundary so no half-word is left at the edge.
     if (index === 0 && segments.length > 1) {
-      const tail = segment.text.slice(-maxContext).replace(/^\S*\s/, "");
-      return { ...segment, text: `…${tail}` };
+      const text = leadIn(segment.text, maxContext);
+      return text ? [{ ...segment, text }] : [];
     }
     if (index === segments.length - 1 && segments.length > 1) {
       const head = segment.text.slice(0, maxContext).replace(/\s\S*$/, "");
-      return { ...segment, text: `${head}…` };
+      return [{ ...segment, text: `${head}…` }];
     }
-    return segment;
+    return [segment];
   });
 }

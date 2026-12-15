@@ -182,7 +182,9 @@ export {
   type AgentTeamProgressTask,
 } from "@agent-native/core/action-ui";
 export { ActionCard } from "./widgets/ActionCard.js";
-export { compactOutlineButtonClassName } from "../components/ui/button-classes.js";
+/** @deprecated Use the outline variant of Button or ButtonLink. */
+export const compactOutlineButtonClassName =
+  "inline-flex items-center justify-center gap-1 rounded-control border border-line text-xs font-medium text-fg hover:bg-fill-hover";
 export {
   DATA_CHART_WIDGET,
   DATA_INSIGHTS_WIDGET,

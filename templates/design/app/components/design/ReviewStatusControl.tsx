@@ -1,17 +1,16 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { useSetReviewStatus } from "@agent-native/core/client/review";
+import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import type { ReviewStatus } from "@agent-native/core/review";
-import { ReviewStatusBadge } from "@agent-native/toolkit/app/review";
-import { IconChevronDown } from "@tabler/icons-react";
-import { toast } from "sonner";
-
-import { Button } from "@/components/ui/button";
+import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  Menu,
+  MenuItem,
+  MenuPopup,
+  MenuTrigger,
+} from "@agent-native/toolkit/ui/base-ui/menu";
+import { ChevronDownIcon } from "@radix-ui/react-icons";
 
 const REVIEW_STATUSES: ReviewStatus[] = [
   "draft",
@@ -19,6 +18,13 @@ const REVIEW_STATUSES: ReviewStatus[] = [
   "approved",
   "changes_requested",
 ];
+
+const STATUS_COLORS = {
+  draft: "gray",
+  in_review: "info",
+  approved: "success",
+  changes_requested: "warning",
+} as const satisfies Record<ReviewStatus, string>;
 
 export interface ReviewStatusControlProps {
   designId: string;
@@ -35,42 +41,40 @@ export function ReviewStatusControl({
   const setStatus = useSetReviewStatus();
   const currentStatus = status ?? "draft";
   const label = (value: ReviewStatus) => t(`review.status.${value}`);
-  const compactBadgeClassName =
-    "max-w-[8.5rem] truncate px-1.5 py-0 text-[11px] leading-5";
+  const badge = (
+    <Badge color={STATUS_COLORS[currentStatus]} className="min-w-0 truncate">
+      {label(currentStatus)}
+    </Badge>
+  );
 
   if (!editable) {
-    return (
-      <ReviewStatusBadge
-        status={currentStatus}
-        className={compactBadgeClassName}
-      />
-    );
+    return badge;
   }
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          className="h-7 min-w-0 max-w-full gap-0.5 rounded-full px-0.5 text-xs hover:bg-accent"
-          disabled={setStatus.isPending}
-          aria-label={t("review.status.change")}
-        >
-          <ReviewStatusBadge
-            status={currentStatus}
-            className={compactBadgeClassName}
+    <Menu>
+      <MenuTrigger
+        render={
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            className="min-w-0 max-w-full"
+            disabled={setStatus.isPending}
+            aria-label={t("review.status.change")}
+            color="gray"
           />
-          <IconChevronDown className="size-3 shrink-0 text-muted-foreground" />
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-44">
+        }
+      >
+        {badge}
+        <ChevronDownIcon />
+      </MenuTrigger>
+      <MenuPopup size="sm" align="end">
         {REVIEW_STATUSES.map((nextStatus) => (
-          <DropdownMenuItem
+          <MenuItem
             key={nextStatus}
             disabled={setStatus.isPending}
-            onSelect={() => {
+            onClick={() => {
               if (nextStatus === currentStatus || setStatus.isPending) return;
               setStatus.mutate(
                 {
@@ -79,15 +83,18 @@ export function ReviewStatusControl({
                   status: nextStatus,
                 },
                 {
-                  onError: () => toast.error(t("review.status.saveFailed")),
+                  onError: (error) =>
+                    reportWriteFailure(error, {
+                      label: t("review.status.saveFailed"),
+                    }),
                 },
               );
             }}
           >
             {label(nextStatus)}
-          </DropdownMenuItem>
+          </MenuItem>
         ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
+      </MenuPopup>
+    </Menu>
   );
 }

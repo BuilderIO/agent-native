@@ -5,6 +5,8 @@ const UNCLOSED_CONTEXT_PATTERN =
 const STRAY_CONTEXT_CLOSE_PATTERN = /<\/context>/gi;
 const ENCODED_CONTEXT_ATTRIBUTE =
   /\bdata-agentkit-context-encoding=(['"])entities-v1\1/i;
+const APPENDED_CONTEXT_PATTERN =
+  /^([\s\S]*)\n\n<context data-agentkit-context-encoding="entities-v1">\n([\s\S]*)\n<\/context>$/;
 
 function escapeContextMarkup(text: string): string {
   return text.replaceAll("&", "&amp;").replace(/<(?=\/?context\b)/gi, "&lt;");
@@ -19,13 +21,53 @@ export interface AgentKitMessageParts {
   context: string;
 }
 
+export interface AgentKitGuidedAnswer {
+  question: string;
+  answer: string;
+}
+
+export function readAgentKitGuidedAnswers(
+  value: unknown,
+): AgentKitGuidedAnswer[] | undefined {
+  if (!Array.isArray(value) || value.length === 0) return undefined;
+  const answers: AgentKitGuidedAnswer[] = [];
+  for (const entry of value) {
+    if (
+      !entry ||
+      typeof entry !== "object" ||
+      !("question" in entry) ||
+      typeof entry.question !== "string" ||
+      !entry.question.trim() ||
+      !("answer" in entry) ||
+      typeof entry.answer !== "string" ||
+      !entry.answer.trim()
+    )
+      return undefined;
+    answers.push({ question: entry.question, answer: entry.answer });
+  }
+  return answers;
+}
+
 export function appendAgentChatContextToMessage(
   message: string,
   context: string,
 ): string {
   const trimmedContext = context.trim();
   if (!trimmedContext) return message;
-  return `${escapeContextMarkup(message)}\n\n<context data-agentkit-context-encoding="entities-v1">\n${escapeContextMarkup(trimmedContext)}\n</context>`;
+  const appended = APPENDED_CONTEXT_PATTERN.exec(message);
+  const authored = appended ? appended[1] : escapeContextMarkup(message);
+  const parts = [appended?.[2], escapeContextMarkup(trimmedContext)].filter(
+    (part): part is string => Boolean(part),
+  );
+  const titled = parts.some((part) => part.startsWith("## "));
+  const body = parts
+    .map((part) =>
+      titled && !part.startsWith("## ")
+        ? `## Active app context\n${part}`
+        : part,
+    )
+    .join("\n\n");
+  return `${authored}\n\n<context data-agentkit-context-encoding="entities-v1">\n${body}\n</context>`;
 }
 
 export function splitAgentKitMessageContext(

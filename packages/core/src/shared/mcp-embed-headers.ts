@@ -1,7 +1,10 @@
 import { normalizeCorsOrigin } from "./cors-origin.js";
 
 export const MCP_EMBED_CORS_ALLOW_HEADERS =
-  "Content-Type,Authorization,X-Requested-With,X-Request-Source,X-Content-Save-Origin,X-Agent-Native-Browser-Tab,X-Agent-Native-CSRF,X-Agent-Native-Frontend,X-Agent-Native-Client-Compatibility,X-Agent-Native-Build-Id,X-User-Timezone,X-Agent-Native-Session-Id,X-Agent-Native-Client-Platform,X-Agent-Native-Desktop-Verifier,X-Agent-Native-Embed-Target,X-Agent-Native-Embed-Transplant";
+  "Content-Type,Authorization,X-Requested-With,X-Request-Source,X-Content-Save-Origin,X-Agent-Native-Browser-Tab,X-Agent-Native-CSRF,X-Agent-Native-Frontend,X-Agent-Native-Client-Compatibility,X-Agent-Native-Build-Id,X-User-Timezone,X-User-Locale,X-Agent-Native-Session-Id,X-Agent-Native-Client-Platform,X-Agent-Native-Desktop-Verifier,X-Agent-Native-Embed-Target,X-Agent-Native-Embed-Transplant";
+/** Response headers the browser client reads from a cross-origin server. */
+export const AGENT_NATIVE_CORS_EXPOSE_HEADERS =
+  "X-Run-Id,X-Turn-Id,X-Dispatch-Mode,X-Agent-Native-Request-Id,X-Agent-Native-Build-Id,X-Agent-Native-Client-Compatibility,X-Agent-Native-Client-Mismatch,X-Agent-Native-Action-Message,X-Agent-Native-Interactive,X-Agent-Native-Auth-Circuit-Breaker,Retry-After,Server-Timing";
 const HEADER_NAME = /^[!#$%&'*+.^_`|~0-9A-Za-z-]+$/;
 
 /**
@@ -213,8 +216,14 @@ const STATIC_ASSET_PATTERNS = [
   "/favicon.ico",
   "/favicon.svg",
   "/manifest.json",
-  "/icon-*.svg",
-  "/agent-native-*.svg",
+  "/icon-180.svg",
+  "/icon-192.svg",
+  "/icon-512.svg",
+  "/agent-native-icon-dark.svg",
+  "/agent-native-icon-light.svg",
+  "/agent-native-icon-light-512.svg",
+  "/agent-native-logo-dark.svg",
+  "/agent-native-logo-light.svg",
   "/library-presets/**",
 ];
 

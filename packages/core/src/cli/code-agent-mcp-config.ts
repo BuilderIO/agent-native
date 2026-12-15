@@ -35,6 +35,18 @@ export function restrictCodeAgentMcpConfig(
   return { ...config, servers };
 }
 
+export function httpOnlyCodeAgentMcpConfig(
+  config: McpConfig | null,
+): McpConfig | null {
+  if (!config) return null;
+  const servers = Object.fromEntries(
+    Object.entries(config.servers).filter(
+      ([, server]) => server.type === "http",
+    ),
+  );
+  return { ...config, servers };
+}
+
 function codexConfigKey(serverId: string): string {
   const normalized = serverId.replace(/[^A-Za-z0-9_-]/g, "_");
   return normalized || "workspace";

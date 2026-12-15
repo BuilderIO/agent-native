@@ -1,4 +1,13 @@
 export default {
+  composerSources: {
+    uploadFailed: "Não foi possível fazer upload do arquivo selecionado.",
+    reference: "Referenciar um painel…",
+    group: "Painéis",
+    authentication: "Entre para adicionar uma referência.",
+    invalid: "Escolha uma referência válida antes de enviar.",
+    unavailable:
+      "Uma referência selecionada não está mais disponível. Remova-a ou selecione-a novamente.",
+  },
   root: {
     whatsNew: "Novidades",
   },
@@ -968,6 +977,13 @@ export default {
     chartTypeFunnel: "Funil",
     chartTypeHeatmap: "Mapa de calor",
     chartTypeCallout: "Destaque",
+    chartTypeScatter: "Dispersão",
+    chartTypeRadar: "Radar",
+    chartTypeRadialBar: "Barras radiais",
+    chartTypeTreemap: "Mapa de árvore",
+    chartTypeSunburst: "Explosão solar",
+    chartTypeSankey: "Sankey",
+    chartTypeWaterfall: "Cascata",
     chartTypeSection: "Seção",
     chartTypeExtension: "Visualização personalizada",
     failedToSavePanel: "Falha ao salvar painel",
@@ -1202,6 +1218,7 @@ export default {
     monitoring: "Monitoramento - Analytics",
     agents: "Agentes - Analytics",
     session: "Replay de sessão - Analytics",
+    sessionReport: "Relatório de sessão - Analytics",
     tool: "Ferramenta - Analytics",
     extensions: "Extensões - Analytics",
     overview: "Visão geral - Analytics",
@@ -1383,7 +1400,13 @@ export default {
     resetFilters: "Redefinir filtros",
     collapseFilters: "Recolher filtros",
     expandFilters: "Expandir filtros",
+    collapseDescription: "Recolher descrição",
+    expandDescription: "Expandir descrição",
     drilldownChartPoints: "Pontos do gráfico",
+    drilldownMetricAggregateOnly:
+      "Este bloco não tem consulta de registros, então aqui aparece o resultado da consulta do próprio bloco.",
+    chartCsvIncomplete:
+      "Exportação incompleta: a consulta retornou apenas parte das linhas.",
     drilldownPreviousPage: "Página anterior dos pontos do gráfico",
     drilldownNextPage: "Página seguinte dos pontos do gráfico",
     drilldownPageRange: "Exibindo {{start}}–{{end}} de {{total}}",
@@ -1402,6 +1425,8 @@ export default {
       "O gráfico mostra {{chart}}, mas {{total}} registros correspondem",
     drilldownAggregateOnly:
       "Este painel tem apenas linhas agregadas. As linhas do ponto clicado estão destacadas.",
+    drilldownNoXValueAggregateOnly:
+      "Este painel não consegue abrir registros de um ponto sem valor, então mostra linhas agregadas. As linhas do ponto clicado estão destacadas.",
     drilldownNoRecords: "Nenhum registro correspondente",
     drilldownNoRecordsIncomplete:
       "Nenhum registro foi carregado. O resultado está incompleto, então ainda pode haver registros correspondentes.",
@@ -1411,11 +1436,16 @@ export default {
     drilldownOverByteCap:
       "Estes registros leriam mais de {{gib}} GiB, então não foram carregados. Restrinja os filtros ou o período do painel e tente de novo.",
     filterSeries: "Filter",
+    noXValue: "Sem valor",
     chartTimeRangeOverride: "Substituir o intervalo de tempo deste gráfico",
     chartTimeRangeInherit: "Intervalo do painel",
     hide: "Hide",
     show: "Show",
     saveAsView: "Salvar como visualização",
+    unknownTraffic: "Desconhecido {{count}}",
+    unknownTrafficUnavailable: "Contagem de desconhecidos indisponível",
+    unknownTrafficTip:
+      "Eventos dos últimos {{days}} dias sem host nem ambiente reconhecido. Contam como produção.",
     viewNameRecentPlaceholder: "View name (e.g. 'Recent articles only')",
     to: "to",
     on: "On",
@@ -1707,6 +1737,10 @@ export default {
     hideEmptySessions: "Ocultar sessões vazias",
     networkErrors: "Erros de rede",
     rageClicksFilter: "Cliques de raiva",
+    traffic: "Tráfego",
+    allTraffic: "Todo o tráfego",
+    productionTraffic: "Produção",
+    betaTraffic: "Beta",
     visitors: "Visitantes",
     allVisitors: "Todos os visitantes",
     internalVisitors: "Internos",
@@ -1874,6 +1908,30 @@ export default {
     emptyStepVisit: "Visitar app",
     installSnippetTitle: "Adicionar replay de sessão",
     backToSessions: "Voltar para sessões",
+    createReport: "Criar relatório",
+    createReportTooltip:
+      "Peça ao agente para escrever um relatório sobre esta sessão: o que deu errado, os momentos principais e como reproduzir.",
+    createReportMessage: "Escreva um relatório sobre esta sessão.",
+    reportCount: "Relatórios ({{count}})",
+    reportsUnavailable: "Relatórios indisponíveis",
+    reportNeedsLab:
+      "Os relatórios de sessão fazem parte do Lab de triagem de sessões.",
+    reportNotFound:
+      "Este relatório não existe ou não foi compartilhado com você.",
+    reportLoadFailed: "Não foi possível carregar este relatório: {{message}}",
+    reportBackToSession: "Voltar para a sessão",
+    reportTitleLabel: "Título do relatório",
+    reportSummaryLabel: "Resumo",
+    reportSummaryPlaceholder: "O que deu errado e por quê",
+    reportKeyMoments: "Momentos principais",
+    reportReproSteps: "Passos para reproduzir",
+    reportErrorIssue: "Problema de erro",
+    reportCommit: "Commit",
+    reportNoCommit: "A sessão não informou nenhum commit",
+    reportSaveFailed: "Não foi possível salvar o relatório: {{message}}",
+    reportDelete: "Excluir relatório",
+    reportDeleteTitle:
+      "Excluir este relatório? Os links para agentes deixarão de funcionar.",
     copyForAgent: "Copiar para agente",
     copyForAgentTooltip:
       "Copie um link privado temporário que um agente pode usar para inspecionar este replay.",
@@ -2139,6 +2197,10 @@ export default {
     flagsUnavailable: "Sinalizadores de recursos indisponíveis",
     flagsUnreachable:
       "Não foi possível acessar o diretório do espaço de trabalho. Tente novamente quando estiver disponível.",
+    verifiedFlagChangeOrg:
+      "Verificado às {{time}}: {{flag}} em {{app}} está definido como {{availability}} para esta organização.",
+    verifiedFlagChangeGlobal:
+      "Verificado às {{time}}: {{flag}} em {{app}} está definido como {{availability}} para todas as organizações.",
     flagsEmpty: "Nenhum app informou sinalizadores",
     flagsEmptyDetail:
       "Sinalizadores registrados aparecerão aqui quando os apps conectados estiverem prontos.",
@@ -2261,12 +2323,7 @@ export default {
     scheduleFailed: "Não foi possível salvar o agendamento.",
     saving: "Salvando…",
     saveSchedule: "Salvar agendamento",
-    dbtRepository: "repositório dbt",
-    repository: "Repositório",
-    repositoryReadFailed: "Não foi possível carregar o repositório.",
     notSet: "Não definido",
-    saveRepository: "Salvar repositório",
-    repositoryFailed: "Não foi possível salvar o repositório.",
     runRunning: "Em execução",
     runSucceeded: "Concluída",
     runFailed: "Falhou",
@@ -2278,6 +2335,15 @@ export default {
     noRuns: "Nenhuma geração de índice foi executada ainda.",
     dictionary: "Dicionário",
     dbtStatus: "Situação",
+    dbtMcp: "MCP do dbt",
+    dbtMcpEndpoint: "Endpoint",
+    dbtMcpAvailable: "Disponível para o agente",
+    dbtMcpUnavailable: "Indisponível",
+    dbtMcpNeedsConnection: "Requer uma conexão funcional com o Semantic Layer.",
+    dbtMcpUnsupportedHost:
+      "A URL do Semantic Layer não indica um host de conta do dbt Cloud.",
+    dbtMcpSeveralConnections:
+      "O Analytics tem várias conexões do dbt, então o agente não sabe qual MCP de conta usar. Mantenha apenas uma.",
     dbtEnvironmentId: "ID do ambiente",
     dbtEnvironmentPlaceholder: "Exemplo: 123456",
     dbtSemanticLayerUrl: "URL base da Semantic Layer",
@@ -2288,11 +2354,20 @@ export default {
     dbtAdminOnly:
       "Somente administradores da organização podem alterar esta conexão.",
     dbtReadFailed: "Não foi possível carregar a conexão com o dbt.",
+    dbtConnectionRestricted:
+      "O Analytics tem uma conexão dbt limitada a outras pessoas, então você não pode vê-la nem alterá-la aqui. Um administrador pode alterar o acesso dela nas configurações de conexão do workspace.",
     dbtSeveralConnections:
       "Várias conexões dbt estão concedidas ao Analytics, então este painel não pode editar nenhuma delas. Remova as conexões extras em Configurações → Integrações para manter apenas uma.",
     dbtSave: "Salvar conexão",
     dbtChecking: "Verificando",
     dbtSaveFailed: "Não foi possível salvar a conexão com o dbt.",
+    dbtDisconnect: "Desconectar",
+    dbtDisconnectTitle: "Desconectar o dbt Cloud?",
+    dbtDisconnectDescription:
+      "O Analytics deixa de usar esta conta do dbt, e o token do dbt da organização é removido, a menos que a conexão do dbt de outro app ainda o use. Para usar outra conta do dbt, configure-a novamente depois.",
+    dbtDisconnectFailed: "Não foi possível desconectar o dbt Cloud.",
+    dbtTokenCleanupFailed:
+      "O dbt Cloud foi desconectado, mas o token salvo não pôde ser removido. Desconecte novamente para removê-lo.",
   },
   dataNotes: {
     since: "Desde {{date}}",
@@ -2304,6 +2379,16 @@ export default {
     addedBy: "Adicionado por {{email}}",
     more: "+{{count}} a mais",
     flagLabel: "Notas de dados",
+  },
+  citedIn: {
+    menu: "Citado em",
+    menuTooltip: "Páginas do Content com gráficos deste dashboard",
+    empty:
+      "Nenhuma página do Content que você pode abrir tem gráficos deste dashboard ainda",
+    unavailable:
+      "Não foi possível acessar o Content. Tente novamente em um minuto.",
+    untitledPage: "Sem título",
+    more: "O Content verificou apenas as páginas editadas mais recentemente, então pode haver mais.",
   },
   annotations: {
     menu: "Anotações",

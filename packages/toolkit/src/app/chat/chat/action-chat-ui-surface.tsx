@@ -33,7 +33,7 @@ export function ActionChatUiSurface({
     <div
       data-agent-native-custom-ui=""
       className={cn(
-        "my-3 overflow-hidden rounded-lg border border-border bg-card text-card-foreground shadow-sm empty:hidden",
+        "my-3 overflow-hidden rounded-lg border border-line bg-surface-raised text-fg shadow-sm empty:hidden",
         !containsPaddedIframe && "p-3",
       )}
     >

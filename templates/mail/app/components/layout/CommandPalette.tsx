@@ -1,5 +1,6 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { CommandMenu } from "@agent-native/toolkit/app/shared";
+import { STARRED_MAIL_PATH } from "@shared/mail-routes";
 import {
   IconHierarchy2,
   IconInbox,
@@ -18,6 +19,7 @@ import {
   IconShieldExclamation,
   IconBan,
   IconBellOff,
+  IconLink,
   IconPhotoOff,
   IconPhoto,
   IconEye,
@@ -43,6 +45,7 @@ interface CommandPaletteProps {
   onSpam?: () => void;
   onBlockSender?: () => void;
   onMuteThread?: () => void;
+  onCopyLink?: (() => void) | undefined;
   onSend?: () => void;
   onSendLater?: () => void;
   onSendAndMarkDone?: () => void;
@@ -60,7 +63,7 @@ const navCommands = [
   {
     labelKey: "commandPalette.goToStarred",
     icon: IconStar,
-    route: "/starred",
+    route: STARRED_MAIL_PATH,
     shortcut: "G S",
   },
   {
@@ -112,6 +115,7 @@ export function CommandPalette({
   onSpam,
   onBlockSender,
   onMuteThread,
+  onCopyLink,
   onSend,
   onSendLater,
   onSendAndMarkDone,
@@ -155,10 +159,12 @@ export function CommandPalette({
         [t("commandPalette.compose"), "C"],
         [t("commandPalette.search"), "/"],
         [t("commandPalette.shortcuts"), "⌘ K / Ctrl K"],
+        [t("commandPalette.askAi"), "?"],
         [t("mail.actions.undo"), "Z"],
         [t("commandPalette.snooze"), "H"],
         [t("commandPalette.reportSpam"), "Shift+1"],
         [t("commandPalette.cycleTabs"), "Tab / Shift+Tab"],
+        [t("commandPalette.goToUnread"), "Shift U"],
         [t("commandPalette.goToInbox"), "G I"],
         [t("commandPalette.goToStarred"), "G S"],
         [t("commandPalette.goToSent"), "G T"],
@@ -172,15 +178,17 @@ export function CommandPalette({
       heading: t("commandPalette.shortcutsList"),
       entries: [
         [t("commandPalette.moveSelection"), "J / ↓ · K / ↑"],
+        [t("commandPalette.pageDownUp"), "Space / Shift Space"],
+        [t("commandPalette.selectConversation"), "X"],
         [t("commandPalette.extendSelection"), "Shift+J/K · Shift+↑/↓"],
         [t("commandPalette.selectAllConversations"), "⌘ A / Ctrl A"],
         [t("commandPalette.openMessage"), "Enter / O"],
         [t("mail.actions.archive"), "E"],
-        [t("mail.actions.moveToTrash"), "D / #"],
+        [t("mail.actions.moveToTrash"), "# / D"],
         [t("commandPalette.toggleReadState"), "U"],
-        [t("mail.actions.markRead"), "Shift I"],
-        [t("mail.actions.markUnread"), "Shift U"],
         [t("mail.mobileActions.star"), "S"],
+        [t("mail.actions.labelAs"), "L"],
+        [t("mail.actions.moveTo"), "V"],
         [t("commandPalette.reply"), "R"],
         [t("mail.compose.forward"), "F"],
         [t("mail.mobileActions.replyAll"), "A"],
@@ -189,17 +197,19 @@ export function CommandPalette({
     {
       heading: t("commandPalette.shortcutsThread"),
       entries: [
-        [t("commandPalette.nextPreviousConversation"), "J / K"],
+        [t("commandPalette.nextPreviousConversation"), "J / ↓ · K / ↑"],
+        [t("commandPalette.pageDownUp"), "Space / Shift Space"],
         [t("commandPalette.nextPreviousMessage"), "N / P"],
-        [t("commandPalette.toggleMessageExpansion"), "Enter / O"],
+        [t("commandPalette.toggleMessageExpansion"), "O"],
         [t("mail.actions.archive"), "E"],
-        [t("mail.actions.moveToTrash"), "D / #"],
+        [t("mail.actions.moveToTrash"), "# / D"],
         [t("commandPalette.toggleReadState"), "U"],
-        [t("mail.actions.markRead"), "Shift+I"],
-        [t("mail.actions.markUnread"), "Shift+U"],
+        [t("mail.summary.summarize"), "I"],
         [t("mail.mobileActions.star"), "S"],
+        [t("mail.actions.labelAs"), "L"],
+        [t("mail.actions.moveTo"), "V"],
         [t("commandPalette.reply"), "R"],
-        [t("mail.mobileActions.replyAll"), "A"],
+        [t("mail.mobileActions.replyAll"), "Enter / A"],
         [t("mail.compose.forward"), "F"],
         [t("mail.thread.searchConversation"), "⌘ F / Ctrl F"],
         [t("commandPalette.backToMessageList"), "Esc"],
@@ -417,6 +427,15 @@ export function CommandPalette({
             >
               <IconBellOff className="h-4 w-4" />
               {t("commandPalette.muteThread")}
+            </CommandMenu.Item>
+          )}
+          {!isComposeContext && onCopyLink && (
+            <CommandMenu.Item
+              onSelect={onCopyLink}
+              keywords={["copy", "link", "permalink", "url", "share"]}
+            >
+              <IconLink className="h-4 w-4" />
+              {t("mail.actions.copyLink")}
             </CommandMenu.Item>
           )}
         </CommandMenu.Group>

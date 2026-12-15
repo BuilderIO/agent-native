@@ -25,20 +25,21 @@ a module breaks those — re-point the spec in the same commit.
 
 ## Clipboard
 
-| Module                                  | Does                                                                     |
-| --------------------------------------- | ------------------------------------------------------------------------ |
-| `copy-selection.ts`                     | Copy selected layers to the design clipboard and the system clipboard    |
-| `paste-selection.ts`                    | Paste clipboard layers into the target screen with cascade placement     |
-| `paste-over-selection.ts`               | Paste clipboard layers alongside the current selection                   |
-| `paste-copied-screens.ts`               | Paste whole copied screens as new files                                  |
-| `paste-to-replace.ts`                   | Replace the selected layer with the clipboard payload                    |
-| `editor-paste.ts`                       | Top-level paste router: image files vs Figma payload vs design clipboard |
-| `pasted-image-files.ts`                 | Upload pasted or dropped image files and insert them as layers           |
-| `paste-svg-layer.ts`                    | Insert pasted SVG markup as an editable layer                            |
-| `system-clipboard-paste.ts`             | Canvas-menu Paste / Paste to replace with OS images and SVG code         |
-| `import-figma-clipboard-into-design.ts` | Convert a Figma clipboard payload into design layers                     |
-| `get-selected-layer-snapshots.ts`       | Snapshot selected layers (HTML + geometry) for copy/duplicate            |
-| `duplicate-selection.ts`                | Duplicate selected layers with offset cascade                            |
+| Module                                    | Does                                                                               |
+| ----------------------------------------- | ---------------------------------------------------------------------------------- |
+| `copy-selection.ts`                       | Copy selected layers to the design clipboard and the system clipboard              |
+| `paste-selection.ts`                      | Paste clipboard layers into the target screen with cascade placement               |
+| `paste-over-selection.ts`                 | Paste clipboard layers alongside the current selection                             |
+| `paste-copied-screens.ts`                 | Paste whole copied screens as new files                                            |
+| `paste-to-replace.ts`                     | Replace the selected layer with the clipboard payload                              |
+| `import-design-tool-paste-into-design.ts` | Place frames copied from Figma, Paper, or Wonder (read by `lib/design-tool-paste`) |
+| `editor-paste.ts`                         | Top-level paste router: image files vs Figma payload vs design clipboard           |
+| `pasted-image-files.ts`                   | Upload pasted or dropped image files and insert them as layers                     |
+| `report-skipped-image-paste.ts`           | Toast how many pasted files were left out for count or size                        |
+| `paste-svg-layer.ts`                      | Insert pasted SVG markup as an editable layer                                      |
+| `system-clipboard-paste.ts`               | Canvas-menu Paste / Paste to replace with OS images and SVG code                   |
+| `get-selected-layer-snapshots.ts`         | Snapshot selected layers (HTML + geometry) for copy/duplicate                      |
+| `duplicate-selection.ts`                  | Duplicate selected layers with offset cascade                                      |
 
 ## Structure
 
@@ -152,6 +153,12 @@ a module breaks those — re-point the spec in the same commit.
 | `apply-design-editor-command.ts` | Execute a URL/agent-driven editor command       |
 | `persist-tweak-save.ts`          | Persist the debounced tweak-selection save      |
 
+## Import
+
+| Module                  | Does                                                                                     |
+| ----------------------- | ---------------------------------------------------------------------------------------- |
+| `import-design-file.ts` | File → Import: import a whole .fig or HTML file, refusing a .fig over the browser limits |
+
 ## Export
 
 | Module                        | Does                                      |
@@ -170,6 +177,7 @@ a module breaks those — re-point the spec in the same commit.
 | `send-runtime-layer-move-semantic-handoff.ts`  | Same, for a layer move                                           |
 | `send-runtime-layer-state-semantic-handoff.ts` | Same, for a lock/hide state change                               |
 | `send-overview-annotations.ts`                 | Submit the overview annotation batch to the agent                |
+| `ask-agent-submit.ts`                          | Send an Ask agent bar prompt to a new chat with the selection    |
 
 ## Generation
 
@@ -184,12 +192,6 @@ a module breaks those — re-point the spec in the same commit.
 | Module                           | Does                                                |
 | -------------------------------- | --------------------------------------------------- |
 | `detach-instance-menu-action.ts` | Detach a component instance from its main component |
-
-## Motion
-
-| Module                      | Does                                                       |
-| --------------------------- | ---------------------------------------------------------- |
-| `toggle-motion-keyframe.ts` | Toggle a keyframe at the playhead for the selected element |
 
 ## Chrome
 

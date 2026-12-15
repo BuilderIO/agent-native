@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
+import { stampBlockIdentityIdsOnDoc } from "./block-identity-ids";
 import {
+  COMMENT_TABLE_ID_BLOCK_TYPES,
+  derivedCommentAnchorBlockId,
+  derivedToTableCommentAnchorIds,
   derivedVideoBlockId,
   keepVideoBlockIds,
   newlySharedCommentAnchorIds,
@@ -207,5 +211,163 @@ describe("keeping video ids through a copy that has none", () => {
   it("keeps identical videos' ids in order when nothing around them moved", () => {
     const twins = L(video("", "video-one"), video("", "video-two"));
     expect(keepVideoBlockIds(twins, L(video(""), video("")))).toBe(twins);
+  });
+});
+
+describe("comment anchor ids for images and audio", () => {
+  const PNG = "https://example.com/a.png";
+  const MP3 = "https://example.com/a.mp3";
+
+  it("keeps the ids videos saved without one already go by", () => {
+    expect(derivedVideoBlockId("https://example.com/a.mp4", 0)).toBe(
+      "video-5ey7lao1",
+    );
+  });
+
+  it("derives an id for every image and audio clip, by type, file and copy", () => {
+    const blocks = nfmCommentAnchorBlocks(
+      nfmToDoc(
+        L(
+          `![First](${PNG})`,
+          `<audio src="${MP3}"></audio>`,
+          `![Second](${PNG})`,
+        ),
+      ),
+    );
+    expect([...blocks]).toEqual([
+      ["image-gdlitpfu", { blockType: "image", saved: false, shared: false }],
+      ["audio-nl25cxdx", { blockType: "audio", saved: false, shared: false }],
+      ["image-xask6cbr", { blockType: "image", saved: false, shared: false }],
+    ]);
+    expect(derivedCommentAnchorBlockId("image", PNG, 0)).toBe("image-gdlitpfu");
+    expect(derivedCommentAnchorBlockId("image", PNG, 1)).toBe("image-xask6cbr");
+  });
+
+  it("counts copies of a file per type, so an image doesn't move a video's id", () => {
+    const blocks = nfmCommentAnchorBlocks(
+      nfmToDoc(
+        L(
+          '<video src="https://example.com/a.mp4"></video>',
+          "![](https://example.com/a.mp4)",
+        ),
+      ),
+    );
+    expect([...blocks.keys()]).toEqual([
+      derivedVideoBlockId("https://example.com/a.mp4", 0),
+      derivedCommentAnchorBlockId("image", "https://example.com/a.mp4", 0),
+    ]);
+  });
+
+  it("goes by the derived id even where an audio tag carries an id", () => {
+    const blocks = nfmCommentAnchorBlocks(
+      nfmToDoc(`<audio src="${MP3}" id="audio-saved01"></audio>`),
+    );
+    expect([...blocks.keys()]).toEqual(["audio-nl25cxdx"]);
+  });
+
+  it("leaves images and audio alone when keeping video ids through a copy", () => {
+    const page = L(
+      `![First](${PNG})`,
+      '<video src="https://example.com/a.mp4" id="video-first">First</video>',
+      `<audio src="${MP3}"></audio>`,
+    );
+    const incoming = L(
+      `![First](${PNG})`,
+      '<video src="https://example.com/a.mp4">First</video>',
+      `<audio src="${MP3}"></audio>`,
+    );
+    expect(keepVideoBlockIds(page, incoming)).toBe(page);
+    const onlyMedia = L(`![First](${PNG})`, `<audio src="${MP3}"></audio>`);
+    expect(keepVideoBlockIds(onlyMedia, onlyMedia)).toBe(onlyMedia);
+  });
+
+  it("never counts an image or audio clip as a newly shared saved id", () => {
+    const before = `![First](${PNG})`;
+    expect(
+      newlySharedCommentAnchorIds(before, L(before, before, before)),
+    ).toEqual([]);
+  });
+});
+
+describe("comment anchor ids from the block table", () => {
+  const PNG = "https://example.com/a.png";
+  const MP3 = "https://example.com/a.mp3";
+  const page = L(
+    "Intro",
+    `![First](${PNG})`,
+    `![Second](${PNG})`,
+    `<audio src="${MP3}"></audio>`,
+    '<video src="https://example.com/a.mp4" id="video-saved01"></video>',
+  );
+  const withIds = (idsByPath: Record<string, string>) =>
+    stampBlockIdentityIdsOnDoc(
+      nfmToDoc(page),
+      idsByPath,
+      COMMENT_TABLE_ID_BLOCK_TYPES,
+    );
+  const ids = {
+    "0": "block_intro00001",
+    "1": "block_first00001",
+    "2": "block_second0001",
+    "3": "block_memo000001",
+    "4": "block_video00001",
+  };
+
+  it("goes by each image's and audio clip's table id, kept by the page", () => {
+    const blocks = nfmCommentAnchorBlocks(withIds(ids));
+    expect(blocks.get("block_second0001")).toEqual({
+      blockType: "image",
+      saved: true,
+      shared: false,
+    });
+    expect(blocks.get("block_memo000001")?.blockType).toBe("audio");
+    expect(blocks.has("block_intro00001")).toBe(false);
+    expect(blocks.has("block_video00001")).toBe(false);
+    expect(blocks.get("video-saved01")?.saved).toBe(true);
+  });
+
+  it("still goes by the derived ids older threads name", () => {
+    const blocks = nfmCommentAnchorBlocks(withIds(ids));
+    expect(blocks.get(derivedCommentAnchorBlockId("image", PNG, 1))).toEqual({
+      blockType: "image",
+      saved: false,
+      shared: false,
+    });
+  });
+
+  it("marks an image's table id a video also saves as its id as shared", () => {
+    const clash = stampBlockIdentityIdsOnDoc(
+      nfmToDoc(
+        L(
+          `![Second](${PNG})`,
+          '<video src="https://example.com/a.mp4" id="block_second0001"></video>',
+        ),
+      ),
+      { "0": "block_second0001" },
+      COMMENT_TABLE_ID_BLOCK_TYPES,
+    );
+    expect(nfmCommentAnchorBlocks(clash).get("block_second0001")).toEqual({
+      blockType: "image",
+      saved: true,
+      shared: true,
+    });
+  });
+
+  it("maps each derived id to the table id of the block that goes by it", () => {
+    expect(derivedToTableCommentAnchorIds(withIds(ids))).toEqual(
+      new Map([
+        [derivedCommentAnchorBlockId("image", PNG, 0), "block_first00001"],
+        [derivedCommentAnchorBlockId("image", PNG, 1), "block_second0001"],
+        [derivedCommentAnchorBlockId("audio", MP3, 0), "block_memo000001"],
+      ]),
+    );
+  });
+
+  it("maps nothing for a block the table has no id for", () => {
+    const moves = derivedToTableCommentAnchorIds(
+      withIds({ "2": "block_second0001" }),
+    );
+    expect([...moves.values()]).toEqual(["block_second0001"]);
+    expect(derivedToTableCommentAnchorIds(nfmToDoc(page)).size).toBe(0);
   });
 });

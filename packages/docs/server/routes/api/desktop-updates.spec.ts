@@ -34,6 +34,36 @@ function createEvent(asset: string): {
   };
 }
 
+function handle(event: ReturnType<typeof createEvent>) {
+  return handler(event as unknown as Parameters<typeof handler>[0]);
+}
+
+const releaseUrl =
+  "https://github.com/BuilderIO/agent-native-desktop-releases/releases/download/v0.2.786";
+
+function mockProductionRelease(...assetNames: string[]) {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn().mockResolvedValue(
+      Response.json([
+        {
+          tag_name: "v0.2.786",
+          published_at: "2026-12-09T00:00:00Z",
+          draft: false,
+          prerelease: false,
+          assets: ["Agent-Native-0.2.786-arm64.dmg", ...assetNames].map(
+            (name) => ({
+              name,
+              browser_download_url: `${releaseUrl}/${name}`,
+              size: 123,
+            }),
+          ),
+        },
+      ]),
+    ),
+  );
+}
+
 describe("desktop update asset route", () => {
   beforeEach(() => {
     resetDesktopDownloadManifestCacheForTests();
@@ -83,7 +113,7 @@ describe("desktop update asset route", () => {
   it("returns an explicit error response when the manifest fetch fails", async () => {
     const event = createEvent("latest-mac.yml");
 
-    await expect(handler(event as any)).resolves.toEqual({
+    await expect(handle(event)).resolves.toEqual({
       error: {
         code: "desktop_release_unavailable",
         message: "Desktop release information is temporarily unavailable.",
@@ -114,7 +144,7 @@ describe("desktop update asset route", () => {
 
   it("returns structured JSON for invalid and missing assets", async () => {
     const invalid = createEvent("../secrets");
-    await expect(handler(invalid as any)).resolves.toMatchObject({
+    await expect(handle(invalid)).resolves.toMatchObject({
       error: {
         code: "invalid_desktop_update_asset",
         resolution: expect.any(String),
@@ -146,7 +176,7 @@ describe("desktop update asset route", () => {
       ),
     );
     const missing = createEvent("latest-mac.yml");
-    await expect(handler(missing as any)).resolves.toMatchObject({
+    await expect(handle(missing)).resolves.toMatchObject({
       error: {
         code: "desktop_update_asset_not_found",
         resolution: expect.any(String),
@@ -156,6 +186,66 @@ describe("desktop update asset route", () => {
       status: 404,
       headers: { "content-type": "application/json; charset=utf-8" },
     });
+  });
+
+  it.each(["arm64", "x64", "universal", "arm64-mac", "mac"])(
+    "redirects the published %s macOS ZIP and blockmap",
+    async (suffix) => {
+      const zip = `Agent-Native-0.2.786-${suffix}.zip`;
+      const blockmap = `${zip}.blockmap`;
+      mockProductionRelease(
+        zip,
+        `Agent.Native-0.2.786-${suffix}.zip.blockmap`,
+        blockmap,
+      );
+
+      const zipEvent = createEvent(zip);
+      await handle(zipEvent);
+      expect(mockSendRedirect).toHaveBeenCalledWith(
+        zipEvent,
+        `${releaseUrl}/${zip}`,
+        302,
+      );
+
+      const blockmapEvent = createEvent(blockmap);
+      await handle(blockmapEvent);
+      expect(mockSendRedirect).toHaveBeenCalledWith(
+        blockmapEvent,
+        `${releaseUrl}/${blockmap}`,
+        302,
+      );
+    },
+  );
+
+  it.each(["arm64", "arm64-mac"])(
+    "resolves a %s ZIP blockmap published with the dotted product name",
+    async (suffix) => {
+      const blockmap = `Agent.Native-0.2.786-${suffix}.zip.blockmap`;
+      mockProductionRelease(blockmap);
+      const event = createEvent(`Agent-Native-0.2.786-${suffix}.zip.blockmap`);
+
+      await handle(event);
+
+      expect(mockSendRedirect).toHaveBeenCalledWith(
+        event,
+        `${releaseUrl}/${blockmap}`,
+        302,
+      );
+    },
+  );
+
+  it.each([
+    "Other-0.2.786-arm64.zip",
+    "Agent-Native-0.2.786-symbols.zip",
+    "Agent-Native-0.2.786-symbols.zip.blockmap",
+  ])("rejects the unrelated published asset %s", async (asset) => {
+    mockProductionRelease(asset);
+    const event = createEvent(asset);
+
+    await expect(handle(event)).resolves.toMatchObject({
+      error: { code: "desktop_update_asset_not_found" },
+    });
+    expect(event.status).toBe(404);
   });
 
   it("serves Nightly updater metadata from the Nightly release channel", async () => {
@@ -193,7 +283,7 @@ describe("desktop update asset route", () => {
     vi.stubGlobal("fetch", fetchMock);
 
     const event = createEvent("nightly/latest-mac.yml");
-    await handler(event as any);
+    await handle(event);
 
     expect(event).toMatchObject({
       headers: {
@@ -245,7 +335,7 @@ describe("desktop update asset route", () => {
 
     const event = createEvent("latest-mac.yml");
 
-    await handler(event as any);
+    await handle(event);
 
     expect(mockSendRedirect).toHaveBeenCalledWith(
       event,

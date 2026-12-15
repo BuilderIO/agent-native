@@ -1,3 +1,4 @@
+import { fail } from "@agent-native/core/action";
 import type { CredentialContext } from "@agent-native/core/credentials";
 import { resolveCredential } from "@agent-native/core/credentials";
 import {
@@ -7,12 +8,14 @@ import {
 import type { MissingKeyResponse } from "@agent-native/core/server";
 
 import type { SqlQueryExecutionMetadata } from "../../shared/sql-query-contract";
+import type { TrafficEnvironment } from "../../shared/traffic-environment.js";
 import { getUserSegmentation, queryEvents } from "./amplitude";
 import { runQuery } from "./bigquery";
 import { runDemoPanel, serializeDemoDescriptorInput } from "./demo-source";
 import { queryFirstPartyAnalytics } from "./first-party-analytics";
 import { FirstPartyAnalyticsUnsupportedSqlError } from "./first-party-analytics-backend";
 import { runReport } from "./google-analytics";
+import { runQueryWithColumns as runPostgresQuery } from "./postgres";
 import {
   runPrometheusPanel,
   serializePanelDescriptorInput,
@@ -27,6 +30,7 @@ export const DASHBOARD_PANEL_SOURCES = [
   "demo",
   "prometheus",
   "program",
+  "postgres",
 ] as const;
 
 export type DashboardPanelSource = (typeof DASHBOARD_PANEL_SOURCES)[number];
@@ -134,6 +138,40 @@ async function missingCredential(
   };
 }
 
+const PG_STRING_NUMERIC_OIDS = new Set([20, 1700]);
+const PG_NUMERIC_OIDS = new Set([20, 21, 23, 700, 701, 1700]);
+
+async function runPostgresPanel(
+  query: string,
+  signal?: AbortSignal,
+): Promise<DashboardPanelQueryResult> {
+  signal?.throwIfAborted();
+  const { rows, columns } = await runPostgresQuery(query);
+  const convert = columns
+    .filter((c) => PG_STRING_NUMERIC_OIDS.has(c.type))
+    .map((c) => c.name);
+  return {
+    rows: rows.map((row) => {
+      const out = { ...row };
+      for (const name of convert) {
+        const value = out[name];
+        if (typeof value !== "string") continue;
+        const n = Number(value);
+        if (
+          Number.isFinite(n) &&
+          (!Number.isInteger(n) || Number.isSafeInteger(n))
+        )
+          out[name] = n;
+      }
+      return out;
+    }),
+    schema: columns.map((c) => ({
+      name: c.name,
+      type: PG_NUMERIC_OIDS.has(c.type) ? "number" : "string",
+    })),
+  };
+}
+
 async function runGa4Panel(raw: string): Promise<DashboardPanelQueryResult> {
   let parsed: {
     metrics?: unknown;
@@ -204,7 +242,10 @@ async function runGa4Panel(raw: string): Promise<DashboardPanelQueryResult> {
     ...dimensions.map((name) => ({ name, type: "string" })),
     ...metrics.map((name) => ({ name, type: "number" })),
   ];
-  return { rows, schema };
+  // GA4 returns one page (10,000 rows by default); rowCount is the full total.
+  return typeof report.rowCount === "number" && report.rowCount > rows.length
+    ? { rows, schema, truncated: true }
+    : { rows, schema };
 }
 
 async function runAmplitudePanel(
@@ -349,11 +390,14 @@ function flattenAmplitudeResponse(
  * program author's) — the security-load-bearing choice for shared
  * dashboards. Errors carry a structured `code: message` shape so the
  * existing panel error card surfaces something actionable, and a stale
- * `lastGoodRun` is preferred over a broken panel whenever one exists.
+ * `lastGoodRun` is preferred over a broken panel whenever one exists. Rows
+ * carry the time their run finished, so the panel's clock says how old a
+ * cached or stale result is.
  */
 async function runProgramPanel(
   raw: string,
   ctx: CredentialContext,
+  forceRefresh?: boolean,
 ): Promise<DashboardPanelQueryResult> {
   const descriptor = parseProgramDescriptor(raw);
   const result = await runDataProgram({
@@ -368,6 +412,7 @@ async function runProgramPanel(
         : {}),
     },
     triggeredBy: "panel_view",
+    ...(forceRefresh ? { forceRefresh: true } : {}),
   });
 
   if (result.ok) {
@@ -375,6 +420,9 @@ async function runProgramPanel(
       rows: result.rows,
       schema: result.schema,
       truncated: result.truncated,
+      cached: result.cacheHit,
+      fetchedAt: new Date(result.asOfMs).toISOString(),
+      ...(result.refreshPending ? { refreshPending: true } : {}),
     };
   }
 
@@ -383,21 +431,31 @@ async function runProgramPanel(
       rows: result.lastGoodRun.rows,
       schema: result.lastGoodRun.schema,
       truncated: result.lastGoodRun.truncated,
+      cached: true,
+      fetchedAt: new Date(result.lastGoodRun.asOfMs).toISOString(),
+      ...(result.error.code === "background_pending"
+        ? { refreshPending: true }
+        : {}),
     };
   }
 
+  // A sandbox_error message can carry server detail, so the panel gets a
+  // fixed one. A program_error message is what the program's own code threw.
   const friendlyMessages: Partial<Record<string, string>> = {
     access_denied: "You don't have access to this data program",
     archived: "This data program was archived",
     background_pending:
       "This data program is still computing — check back shortly",
+    sandbox_error: "This data program couldn't run. Try again.",
   };
-  const friendly = friendlyMessages[result.error.code];
-  throw new Error(
-    friendly
-      ? `${result.error.code}: ${friendly}`
-      : `${result.error.code}: ${result.error.message}`,
-  );
+  const panelMessage =
+    friendlyMessages[result.error.code] ?? result.error.message;
+  // Typed, so the panel shows the message instead of a bare server error.
+  fail(`${result.error.code}: ${panelMessage}`, {
+    errorCode: `data_program_${result.error.code}`,
+    statusCode: 422,
+    details: { panelMessage },
+  });
 }
 
 export async function runDashboardPanelQuery(args: {
@@ -409,6 +467,8 @@ export async function runDashboardPanelQuery(args: {
   signal?: AbortSignal;
   /** Billed-byte cap for warehouse-backed sources; the others ignore it. */
   maxBytesBilled?: number;
+  /** First-party panels only; the other sources have no traffic to filter. */
+  trafficEnvironment?: TrafficEnvironment;
 }): Promise<
   DashboardPanelQueryResult | MissingKeyResponse | UnsupportedBackendResponse
 > {
@@ -420,6 +480,7 @@ export async function runDashboardPanelQuery(args: {
     forceRefresh,
     signal,
     maxBytesBilled,
+    trafficEnvironment,
   } = args;
 
   if (source === "bigquery") {
@@ -481,8 +542,10 @@ export async function runDashboardPanelQuery(args: {
         },
         {
           cache: true,
+          ...(signal ? { signal } : {}),
           ...(timeoutMs !== undefined ? { timeoutMs } : {}),
           ...(maxBytesBilled !== undefined ? { maxBytesBilled } : {}),
+          ...(trafficEnvironment ? { trafficEnvironment } : {}),
         },
       );
     } catch (error) {
@@ -519,8 +582,18 @@ export async function runDashboardPanelQuery(args: {
     return await runPrometheusPanel(query);
   }
 
+  if (source === "postgres") {
+    const missingUrl = await missingCredential(
+      ctx,
+      "POSTGRES_URL",
+      "PostgreSQL",
+    );
+    if (missingUrl) return missingUrl;
+    return await runPostgresPanel(query, signal);
+  }
+
   if (source === "program") {
-    return await runProgramPanel(query, ctx);
+    return await runProgramPanel(query, ctx, forceRefresh);
   }
 
   throw new Error("Unsupported source");

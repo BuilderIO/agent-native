@@ -16,7 +16,6 @@ import {
   IconX,
 } from "@tabler/icons-react";
 import { invoke } from "@tauri-apps/api/core";
-import { PhysicalSize } from "@tauri-apps/api/dpi";
 import { emit, listen } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { open as openExternal } from "@tauri-apps/plugin-shell";
@@ -30,6 +29,7 @@ import {
   ASK_SHEET_DISMISS_AT,
   clampAskSheetHeight,
   isSheetGripTap,
+  measureAskSheetPanel,
 } from "../lib/ask-sheet-layout";
 import {
   buildMeetingAskContext,
@@ -38,7 +38,13 @@ import {
   parseMeetingAskSuggestions,
   type MeetingAskChip,
 } from "../lib/meeting-ask";
-import { isDirectPillClick, type ScreenPoint } from "../lib/pill-interaction";
+import { createHoverPeek, type HoverPeek } from "../lib/pill-hover-peek";
+import {
+  isDirectPillClick,
+  isInsideRect,
+  type PageRect,
+  type ScreenPoint,
+} from "../lib/pill-interaction";
 import { writeClipboardText } from "../lib/recording-link";
 import { speakerFor, type TranscriptLine } from "../lib/transcription-engine";
 import { loadStoredServerUrl } from "../lib/url";
@@ -52,12 +58,16 @@ const CAP_HEIGHT_RATIO = 0.72;
 /** A cursor crossing the capsule should not open it. Matches the recorder. */
 const HOVER_INTENT_MS = 150;
 
-/** The capsule's one spacing step, matched in styles.css. */
-const TRANSPORT_GAP_PX = 8;
+/** Lets the cursor slip off the edge of a peeked transcript and come back. */
+const HOVER_CLOSE_GRACE_MS = 300;
 
-/** Longer than any reveal transition. Past this the browser is not advancing
- *  the animation, so the reveal has to finish itself. */
-const TRANSITION_STALL_MS = 400;
+const HOVER_REARM_MS = 700;
+
+const HOVER_SETTLE_MS = 800;
+
+const PROVIDER_STATUS_RETRY_DELAYS_MS = [2_000, 5_000, 15_000, 30_000, 60_000];
+
+const PROVIDER_STATUS_TIMEOUT_MS = 15_000;
 
 /** Matches `pill-ask-sheet-out` in styles.css. */
 const ASK_SHEET_EXIT_MS = 200;
@@ -136,7 +146,8 @@ export function MeetingPill() {
     "unknown" | "eligible" | "missing" | "unavailable"
   >(pillDemoMode ? "eligible" : "unknown");
   const providerStatusAbortRef = useRef<AbortController | null>(null);
-  // The flex column the transcript and the answer sheet divide between them.
+  const [sessionEnded, setSessionEnded] = useState(false);
+  const [sessionGeneration, setSessionGeneration] = useState(0);
   const pillInnerRef = useRef<HTMLDivElement | null>(null);
   const [askSheetOpen, setAskSheetOpen] = useState(false);
   /** Held open for the exit animation. A drawer that vanishes on close reads
@@ -168,32 +179,59 @@ export function MeetingPill() {
   } | null>(null);
   const [askChips, setAskChips] = useState<MeetingAskChip[]>([]);
 
-  const checkProviderStatus = useCallback(async () => {
-    if (pillDemoMode) {
-      setProviderStatus("eligible");
-      return;
-    }
-    providerStatusAbortRef.current?.abort();
-    const controller = new AbortController();
-    providerStatusAbortRef.current = controller;
-    setProviderStatus("unknown");
-    try {
-      const response = await fetch(
-        `${loadStoredServerUrl()}/_agent-native/agent-engine/status`,
-        { credentials: "include", signal: controller.signal },
+  const checkProviderStatus = useCallback(
+    async (options?: { quiet?: boolean }) => {
+      if (pillDemoMode) {
+        setProviderStatus("eligible");
+        return;
+      }
+      const inFlight = providerStatusAbortRef.current;
+      if (options?.quiet && inFlight && !inFlight.signal.aborted) return;
+      inFlight?.abort();
+      const controller = new AbortController();
+      providerStatusAbortRef.current = controller;
+      const timeout = new Error(
+        `no answer in ${PROVIDER_STATUS_TIMEOUT_MS} ms`,
       );
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const body = (await response.json()) as { chatEligible?: unknown };
-      if (typeof body.chatEligible !== "boolean") {
-        throw new Error("Provider status response was incomplete");
+      const deadline = setTimeout(
+        () => controller.abort(timeout),
+        PROVIDER_STATUS_TIMEOUT_MS,
+      );
+      if (!options?.quiet) setProviderStatus("unknown");
+      try {
+        const response = await fetch(
+          `${loadStoredServerUrl()}/_agent-native/agent-engine/status`,
+          { credentials: "include", signal: controller.signal },
+        );
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const body = (await response.json()) as { chatEligible?: unknown };
+        if (typeof body.chatEligible !== "boolean") {
+          throw new Error("Provider status response was incomplete");
+        }
+        if (!controller.signal.aborted) {
+          setProviderStatus(body.chatEligible ? "eligible" : "missing");
+        }
+      } catch (err) {
+        const timedOut = controller.signal.reason === timeout;
+        if (controller.signal.aborted && !timedOut) return;
+        console.warn(
+          "[clips-pill] AI readiness check failed:",
+          timedOut
+            ? timeout.message
+            : err instanceof Error
+              ? err.message
+              : String(err),
+        );
+        setProviderStatus("unavailable");
+      } finally {
+        clearTimeout(deadline);
+        if (providerStatusAbortRef.current === controller) {
+          providerStatusAbortRef.current = null;
+        }
       }
-      if (!controller.signal.aborted) {
-        setProviderStatus(body.chatEligible ? "eligible" : "missing");
-      }
-    } catch {
-      if (!controller.signal.aborted) setProviderStatus("unavailable");
-    }
-  }, []);
+    },
+    [],
+  );
 
   useEffect(() => {
     if (ctx.mode !== "meeting" || !ctx.meetingId) {
@@ -202,21 +240,85 @@ export function MeetingPill() {
     }
     void checkProviderStatus();
     return () => providerStatusAbortRef.current?.abort();
-  }, [checkProviderStatus, ctx.meetingId, ctx.mode]);
+  }, [checkProviderStatus, ctx.meetingId, ctx.mode, sessionGeneration]);
 
   useEffect(() => {
     if (
       pillDemoMode ||
+      sessionEnded ||
+      finished ||
+      ctx.mode !== "meeting" ||
+      !ctx.meetingId ||
+      providerStatus !== "unavailable"
+    ) {
+      return;
+    }
+    let cancelled = false;
+    let attempt = 0;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const schedule = () => {
+      const delay =
+        PROVIDER_STATUS_RETRY_DELAYS_MS[
+          Math.min(attempt, PROVIDER_STATUS_RETRY_DELAYS_MS.length - 1)
+        ];
+      timer = setTimeout(() => {
+        timer = null;
+        attempt += 1;
+        void checkProviderStatus({ quiet: true }).then(() => {
+          if (!cancelled) schedule();
+        });
+      }, delay);
+    };
+    schedule();
+    return () => {
+      cancelled = true;
+      if (timer) clearTimeout(timer);
+    };
+  }, [
+    checkProviderStatus,
+    ctx.meetingId,
+    ctx.mode,
+    finished,
+    providerStatus,
+    sessionEnded,
+  ]);
+
+  const providerStatusRef = useRef(providerStatus);
+  providerStatusRef.current = providerStatus;
+  useEffect(() => {
+    if (pillDemoMode || !expanded || sessionEnded || finished) return;
+    if (ctxRef.current.mode !== "meeting" || !ctxRef.current.meetingId) return;
+    const status = providerStatusRef.current;
+    if (status !== "unavailable" && status !== "missing") return;
+    void checkProviderStatus({ quiet: true });
+  }, [checkProviderStatus, expanded, finished, sessionEnded]);
+
+  useEffect(() => {
+    if (
+      pillDemoMode ||
+      sessionEnded ||
+      finished ||
       ctx.mode !== "meeting" ||
       !ctx.meetingId ||
       (providerStatus !== "missing" && providerStatus !== "unavailable")
     ) {
       return;
     }
-    const onFocus = () => void checkProviderStatus();
-    window.addEventListener("focus", onFocus);
-    return () => window.removeEventListener("focus", onFocus);
-  }, [checkProviderStatus, ctx.meetingId, ctx.mode, providerStatus]);
+    const recheck = () => void checkProviderStatus();
+    window.addEventListener("focus", recheck);
+    window.addEventListener("agent-engine:configured-changed", recheck);
+    return () => {
+      window.removeEventListener("focus", recheck);
+      window.removeEventListener("agent-engine:configured-changed", recheck);
+    };
+  }, [
+    checkProviderStatus,
+    ctx.meetingId,
+    ctx.mode,
+    finished,
+    providerStatus,
+    sessionEnded,
+  ]);
 
   /** The last ~2 minutes of transcript, capped, most recent last. */
   const recentTranscriptText = useCallback(() => {
@@ -247,6 +349,8 @@ export function MeetingPill() {
    */
   const sheetDragMovedRef = useRef(false);
   const activeMeetingIdRef = useRef<string | null>(null);
+  const sessionEndedRef = useRef(false);
+  const heldContextRef = useRef<PillContext | null>(null);
   // Detached / "floating" mode moves the pill to the top-right when the main
   // app loses focus, with a drag handle. Driven by
   // the `clips:pill-detached` event from Rust (toggled by JS via
@@ -257,12 +361,30 @@ export function MeetingPill() {
   // CSS `:hover` never fires on the pill — we mirror the polled state into a
   // class and key the hover styling off that too.
   const [hovered, setHovered] = useState(false);
+  const hoverPeekRef = useRef<HoverPeek | null>(null);
+  const coveredPillRef = useRef<PageRect | null>(null);
+  hoverPeekRef.current ??= createHoverPeek({
+    openDelayMs: HOVER_INTENT_MS,
+    closeDelayMs: HOVER_CLOSE_GRACE_MS,
+    rearmDelayMs: HOVER_REARM_MS,
+    settleMs: HOVER_SETTLE_MS,
+    setExpanded: (next) => {
+      setExpanded(next);
+      coveredPillRef.current = null;
+      invoke<PageRect | null>("recording_pill_expand", { expanded: next })
+        .then((rect) => {
+          coveredPillRef.current = rect;
+        })
+        .catch(() => {});
+    },
+  });
+  const hoverPeek = hoverPeekRef.current;
   const startedAtRef = useRef<number>(Date.now());
   const tickRef = useRef<ReturnType<typeof setInterval> | null>(null);
   // Mic and system audio share one calm activity meter, matching Granola's
   // single indicator for the combined meeting capture.
   const stopFallbackRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const dragStartScreenPointRef = useRef<ScreenPoint | null>(null);
+  const pressRef = useRef<(ScreenPoint & { onPill: boolean }) | null>(null);
 
   useEffect(() => {
     const unlistens: Array<() => void> = [];
@@ -281,12 +403,31 @@ export function MeetingPill() {
       }).catch(() => {});
     };
     trackListen(
-      listen<PillContext>("clips:pill-context", (ev) => {
+      listen<PillContext & { shown?: boolean }>("clips:pill-context", (ev) => {
+        const { shown, ...incoming } = ev.payload;
+        const held = heldContextRef.current;
+        const sameTarget =
+          held !== null &&
+          held.meetingId === incoming.meetingId &&
+          held.mode === incoming.mode;
+        if (sessionEndedRef.current && !shown) {
+          heldContextRef.current = sameTarget
+            ? { ...held, ...incoming }
+            : incoming;
+          return;
+        }
+        heldContextRef.current = null;
+        const payload: PillContext =
+          shown && sameTarget ? { ...held, ...incoming } : incoming;
         const prev = ctxRef.current;
-        const meetingId = ev.payload?.meetingId ?? null;
-        const mode = ev.payload?.mode ?? "clip";
+        const meetingId = payload.meetingId ?? null;
+        const mode = payload.mode ?? "clip";
         const isSameSession =
-          prev.meetingId === meetingId && prev.mode === mode;
+          !sessionEndedRef.current &&
+          prev.meetingId === meetingId &&
+          prev.mode === mode;
+        sessionEndedRef.current = false;
+        setSessionEnded(false);
         const next: PillContext = {
           meetingId,
           mode,
@@ -300,10 +441,9 @@ export function MeetingPill() {
           // so carrying the old one opened the new meeting under the previous
           // meeting's name — and scaffolded any ask made in that window with
           // it, which is a wrong answer rather than a wrong label.
-          title:
-            ev.payload?.title ?? (isSameSession ? prev.title : null) ?? null,
+          title: payload.title ?? (isSameSession ? prev.title : null) ?? null,
           starting:
-            ev.payload?.starting ??
+            payload.starting ??
             (isSameSession ? prev.starting : false) ??
             false,
         };
@@ -316,6 +456,7 @@ export function MeetingPill() {
         // changed — otherwise an in-progress meeting's timer, transcript, and
         // transcript would wipe out on every tray click.
         if (isSameSession) return;
+        setSessionGeneration((generation) => generation + 1);
         // Reset timer on new context.
         startedAtRef.current = Date.now();
         setElapsed(0);
@@ -327,7 +468,10 @@ export function MeetingPill() {
         setStopping(false);
         setFinishedMeetingId(null);
         setError(null);
+        hoverPeek.reset();
         setExpanded(false);
+        // The reused window may still be expanded from the last session.
+        invoke("recording_pill_expand", { expanded: false }).catch(() => {});
         // Reset transcript state for the new session.
         setPreloadedLines([]);
         transcriptLinesRef.current = [];
@@ -350,7 +494,7 @@ export function MeetingPill() {
         setAskChips([]);
         setAskSheetOpen(false);
         activeMeetingIdRef.current =
-          ev.payload?.mode === "meeting" ? (next.meetingId ?? null) : null;
+          payload.mode === "meeting" ? (next.meetingId ?? null) : null;
         if (stopFallbackRef.current) {
           clearTimeout(stopFallbackRef.current);
           stopFallbackRef.current = null;
@@ -394,7 +538,11 @@ export function MeetingPill() {
           // "replaced" hands straight over to the next session and "app-quit"
           // is tearing the window down — neither has a user left to read this.
           if (reason === "replaced" || reason === "app-quit") return;
+          if (sessionEndedRef.current) return;
           if (ctxRef.current.mode !== "meeting") return;
+          const stoppedId = ev.payload.meetingId;
+          const liveId = ctxRef.current.meetingId;
+          if (stoppedId && liveId && stoppedId !== liveId) return;
           const meetingId = ev.payload?.meetingId ?? activeMeetingIdRef.current;
           if (!meetingId) return;
           showFinished(meetingId);
@@ -408,7 +556,25 @@ export function MeetingPill() {
     );
     trackListen(
       listen<{ hovered: boolean }>("clips:pill-hover", (ev) => {
-        setHovered(!!ev.payload?.hovered);
+        const next = ev.payload.hovered;
+        setHovered(next);
+        hoverPeek.hover(next);
+      }),
+    );
+    trackListen(
+      listen("clips:pill-hidden", () => {
+        sessionEndedRef.current = true;
+        setSessionEnded(true);
+        providerStatusAbortRef.current?.abort();
+        stopAgentKitChat(askChatContainerRef.current);
+        stopAgentKitChat(chipsChatContainerRef.current);
+        chipsRequestRef.current += 1;
+        expectedChipsPromptRef.current = null;
+        setPendingChipsPrompt(null);
+        hoverPeek.hover(false);
+        hoverPeek.reset();
+        setExpanded(false);
+        setHovered(false);
       }),
     );
     trackListen(
@@ -416,7 +582,10 @@ export function MeetingPill() {
         setDetached(!!ev.payload?.detached);
         // Detached pill auto-collapses — there's not enough room for the
         // expanded transcript view in the small floating footprint.
-        if (ev.payload?.detached) setExpanded(false);
+        if (ev.payload.detached) {
+          hoverPeek.reset();
+          setExpanded(false);
+        }
       }),
     );
     // Signal that all listeners are registered. app.tsx listens for this and
@@ -456,7 +625,7 @@ export function MeetingPill() {
         setCtx(ctxRef.current);
       }, 4_000);
       activeMeetingIdRef.current = "demo";
-      setExpanded(true);
+      hoverPeek.pin();
       setPreloadedLines([
         {
           source: "system",
@@ -523,14 +692,8 @@ export function MeetingPill() {
     };
   }, [ctx.mode, finished, paused]);
 
-  async function toggleExpanded() {
-    const next = !expanded;
-    setExpanded(next);
-    try {
-      await invoke("recording_pill_expand", { expanded: next });
-    } catch {
-      // ignore — best effort
-    }
+  function toggleExpanded() {
+    hoverPeek.toggle();
   }
 
   async function onPauseClick() {
@@ -548,8 +711,8 @@ export function MeetingPill() {
     }
     setStopping(false);
     setFinishedMeetingId(meetingId);
-    setExpanded(true);
-    invoke("recording_pill_expand", { expanded: true }).catch(() => {});
+    providerStatusAbortRef.current?.abort();
+    hoverPeek.pin();
   }
 
   async function onStopClick() {
@@ -583,10 +746,6 @@ export function MeetingPill() {
    * session, so anything that could only happen after capture attached also
    * clears it.
    */
-  /** The capsule and the transport segment inside it, for measured growth. */
-  const capsuleRef = useRef<HTMLDivElement | null>(null);
-  const transportRef = useRef<HTMLDivElement | null>(null);
-  const windowOpChainRef = useRef<Promise<void>>(Promise.resolve());
   const clearStartingRef = useRef<() => void>(() => {});
 
   const clearStarting = useCallback(() => {
@@ -597,137 +756,13 @@ export function MeetingPill() {
 
   clearStartingRef.current = clearStarting;
 
-  /**
-   * Serialize window ops. Two resizes in flight read each other's stale
-   * geometry and the capsule ends up the wrong size — the same queue the
-   * recorder pill runs its segment growth through.
-   */
-  const queueWindowOp = (op: () => Promise<void>) => {
-    windowOpChainRef.current = windowOpChainRef.current
-      .then(op)
-      .catch((err) => {
-        console.warn("[clips-pill] window op failed", err);
-      });
-  };
-
-  /**
-   * Size the window around the capsule's own layout, keeping the top edge
-   * fixed so growth extends downward — away from the cursor that is sitting
-   * on the logo at the top.
-   */
-  const syncCapsuleWindow = useCallback((extraLogicalHeight: number) => {
-    const el = capsuleRef.current;
-    if (!el || pillDemoMode) return;
-    // offsetHeight is a layout metric, immune to a transition in flight; a
-    // rect read mid-animation locks the window to a half-open size.
-    const contentH = el.offsetHeight + extraLogicalHeight;
-    const contentW = el.offsetWidth;
-    queueWindowOp(async () => {
-      const win = getCurrentWindow();
-      const [size, scale] = await Promise.all([
-        win.outerSize(),
-        win.scaleFactor(),
-      ]);
-      const w = Math.ceil(contentW * scale);
-      const h = Math.ceil(contentH * scale);
-      if (size.width === w && size.height === h) return;
-      await win.setSize(new PhysicalSize(w, h));
-    });
-  }, []);
-
-  /**
-   * Grow the capsule to reveal pause and stop, then let the segment animate
-   * its own height open — window first so there is room to grow into, and on
-   * the way out the window shrinks only once the segment has closed.
-   */
+  // Hovering a live meeting's pill peeks its transcript; clip recordings,
+  // the floating pill and the finished banner keep their own layout.
   useEffect(() => {
-    if (expanded || detached || ctx.mode !== "meeting" || finished) return;
-    const seg = transportRef.current;
-    if (!seg) return;
-    // Nothing to pause or end until capture has attached.
-    const open = hovered && !ctx.starting;
+    hoverPeek.setEnabled(ctx.mode === "meeting" && !detached && !finished);
+  }, [hoverPeek, ctx.mode, detached, finished]);
 
-    let release: (() => void) | null = null;
-
-    /**
-     * The segment's own content height. `scrollHeight` cannot be used: the
-     * transport buttons carry hit-target overlays that extend past their box,
-     * and scrollHeight counts that overflow — which showed up as dead space
-     * under the last control.
-     */
-    const contentHeight = () => {
-      const kids = Array.from(seg.children).filter(
-        (kid): kid is HTMLElement =>
-          kid instanceof HTMLElement &&
-          window.getComputedStyle(kid).display !== "none",
-      );
-      const gap = parseFloat(window.getComputedStyle(seg).rowGap) || 0;
-      const stacked = kids.reduce((total, kid) => total + kid.offsetHeight, 0);
-      return stacked + gap * Math.max(0, kids.length - 1);
-    };
-
-    const apply = () => {
-      const target = open ? contentHeight() : 0;
-      if (open) seg.dataset.open = "true";
-      else delete seg.dataset.open;
-      seg.style.transition = "";
-      seg.style.height = `${target}px`;
-      seg.style.marginTop = open ? `${TRANSPORT_GAP_PX}px` : "0px";
-      seg.style.opacity = open ? "1" : "0";
-      // Grow the window first so the capsule has somewhere to open into. It
-      // is transparent below the capsule, so the extra frame is invisible
-      // until the segment fills it.
-      if (open) syncCapsuleWindow(target + TRANSPORT_GAP_PX);
-
-      // This window is never the key window, and the browser can stop
-      // advancing animations in one — the transition then never progresses
-      // and the capsule stays at the size it started from. Wait for the real
-      // transition, and if it never arrives, drop it and snap to the end.
-      let settled = false;
-      const settle = () => {
-        if (settled) return;
-        settled = true;
-        if (!open) syncCapsuleWindow(0);
-      };
-      const forceSnap = () => {
-        if (settled) return;
-        seg.style.transition = "none";
-        seg.style.height = `${target}px`;
-        seg.style.marginTop = open ? `${TRANSPORT_GAP_PX}px` : "0px";
-        seg.style.opacity = open ? "1" : "0";
-        // Read back so the snapped value commits before the transition is
-        // restored, or the restore just re-animates from the old value.
-        void seg.offsetHeight;
-        seg.style.transition = "";
-        settle();
-      };
-      seg.addEventListener("transitionend", settle, { once: true });
-      const stalled = setTimeout(forceSnap, TRANSITION_STALL_MS);
-      release = () => {
-        seg.removeEventListener("transitionend", settle);
-        clearTimeout(stalled);
-      };
-    };
-
-    // Opening waits out a cursor that is only passing over. Closing does not,
-    // so the capsule never lingers open under a cursor that has left.
-    let intent: ReturnType<typeof setTimeout> | null = null;
-    if (open && !seg.dataset.open) intent = setTimeout(apply, HOVER_INTENT_MS);
-    else apply();
-
-    return () => {
-      if (intent) clearTimeout(intent);
-      release?.();
-    };
-  }, [
-    hovered,
-    expanded,
-    detached,
-    ctx.mode,
-    ctx.starting,
-    finished,
-    syncCapsuleWindow,
-  ]);
+  useEffect(() => () => hoverPeek.dispose(), [hoverPeek]);
 
   /**
    * Put the header's glyphs on the title's optical centre line.
@@ -969,16 +1004,26 @@ export function MeetingPill() {
   // short one, so the ratio is re-clamped against the panel's real height
   // whenever that height changes.
   useEffect(() => {
-    const host = pillInnerRef.current;
-    if (!host || !askSheetOpen || typeof ResizeObserver === "undefined") return;
+    const sheet = askChatContainerRef.current;
+    const panel = sheet?.parentElement;
+    if (
+      !sheet ||
+      !panel ||
+      !askSheetOpen ||
+      typeof ResizeObserver === "undefined"
+    ) {
+      return;
+    }
     const observer = new ResizeObserver(() => {
-      const total = host.clientHeight;
-      if (total <= 0) return;
-      setAskSheetHeight((current) => clampAskSheetHeight(current, total));
+      const measured = measureAskSheetPanel(sheet);
+      if (!measured || measured.height <= 0) return;
+      setAskSheetHeight((current) =>
+        clampAskSheetHeight(current, measured.height, measured.reservedPx),
+      );
     });
-    observer.observe(host);
+    observer.observe(panel);
     return () => observer.disconnect();
-  }, [askSheetOpen]);
+  }, [askSheetOpen, finished]);
 
   // The sheet's grab handle: drag to resize, pull down far enough to dismiss.
   const handleSheetHandlePointerDown = (e: React.PointerEvent) => {
@@ -993,9 +1038,12 @@ export function MeetingPill() {
     if (!isSheetGripTap(e.clientY - drag.startY)) {
       sheetDragMovedRef.current = true;
     }
-    const total = pillInnerRef.current?.clientHeight ?? 340;
+    const measured = measureAskSheetPanel(askChatContainerRef.current);
+    const total = measured && measured.height > 0 ? measured.height : 340;
     const next = drag.startHeight + (drag.startY - e.clientY) / total;
-    setAskSheetHeight(clampAskSheetHeight(next, total));
+    setAskSheetHeight(
+      clampAskSheetHeight(next, total, measured?.reservedPx ?? 0),
+    );
   };
   const handleSheetHandlePointerUp = () => {
     if (!sheetDragRef.current) return;
@@ -1050,29 +1098,41 @@ export function MeetingPill() {
 
   const handlePillMouseDown = (e: React.MouseEvent) => {
     if (e.button !== 0) return;
+    pressRef.current = null;
     const target = e.target as HTMLElement;
-    if (target.closest("[data-no-drag]")) return;
-    dragStartScreenPointRef.current = { x: e.screenX, y: e.screenY };
-    getCurrentWindow()
-      .startDragging()
-      .catch((err) => {
-        console.warn("[clips-pill] startDragging failed", err);
-      });
+    const onPill =
+      hoverPeek.justPeeked() &&
+      isInsideRect(coveredPillRef.current, e.clientX, e.clientY);
+    if (!onPill && !target.closest(".pill-expand-btn")) {
+      hoverPeek.interact();
+      if (target.closest("[data-no-drag]")) return;
+    }
+    pressRef.current = { x: e.screenX, y: e.screenY, onPill };
+    invoke("recording_pill_start_drag").catch((err) => {
+      console.warn("[clips-pill] startDragging failed", err);
+    });
+  };
+
+  const takeDirectClick = (e: React.MouseEvent) => {
+    const start = pressRef.current;
+    pressRef.current = null;
+    return isDirectPillClick(start, { x: e.screenX, y: e.screenY });
   };
 
   const handlePillMediaClick = (e: React.MouseEvent) => {
-    const start = dragStartScreenPointRef.current;
-    dragStartScreenPointRef.current = null;
-    if (!isDirectPillClick(start, { x: e.screenX, y: e.screenY })) return;
-    void toggleExpanded();
+    if (takeDirectClick(e)) toggleExpanded();
   };
 
-  const handlePillMouseUp = (e: React.MouseEvent) => {
-    const start = dragStartScreenPointRef.current;
-    if (isDirectPillClick(start, { x: e.screenX, y: e.screenY })) return;
-    void invoke("recording_pill_save_position").catch((err) => {
-      console.warn("[clips-pill] save position failed", err);
-    });
+  const handleExpandClick = (e: React.MouseEvent) => {
+    const fromKeyboard = e.detail === 0;
+    if (takeDirectClick(e) || fromKeyboard) toggleExpanded();
+  };
+
+  const handlePillClickCapture = (e: React.MouseEvent) => {
+    if (e.detail === 0 || !pressRef.current?.onPill) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (takeDirectClick(e)) hoverPeek.interact();
   };
 
   const closeFinished = (openMeeting: boolean) => {
@@ -1101,13 +1161,12 @@ export function MeetingPill() {
       <div
         ref={(node) => {
           pillInnerRef.current = node;
-          capsuleRef.current = node;
         }}
         className={`pill-inner${expanded ? "" : " pill-inner-compact"}${
           hovered ? " pill-hovered" : ""
         }`}
         onMouseDown={handlePillMouseDown}
-        onMouseUp={handlePillMouseUp}
+        onClickCapture={handlePillClickCapture}
       >
         <div
           className={`pill-header${
@@ -1137,7 +1196,7 @@ export function MeetingPill() {
               />
             )}
           </div>
-          <div className="pill-controls" ref={transportRef}>
+          <div className="pill-controls">
             {ctx.starting ? (
               <span className="pill-timer pill-timer-starting">
                 <Spinner className="size-3" />
@@ -1243,8 +1302,7 @@ export function MeetingPill() {
             ) : (
               <button
                 type="button"
-                onClick={toggleExpanded}
-                data-no-drag
+                onClick={handleExpandClick}
                 className="pill-expand-btn"
                 aria-label={expanded ? "Collapse" : "Expand"}
               >
@@ -1307,9 +1365,7 @@ export function MeetingPill() {
                   askSheetClosing ? "closing" : askSheetOpen ? "open" : "closed"
                 }
                 style={{
-                  height: askSheetOpen
-                    ? `${Math.round(askSheetHeight * 100)}%`
-                    : "72px",
+                  height: askSheetOpen ? `${askSheetHeight * 100}%` : "auto",
                   animation:
                     !askSheetOpen && !askSheetClosing ? "none" : undefined,
                 }}
@@ -1358,64 +1414,47 @@ export function MeetingPill() {
                   composerAreaClassName="pill-agentkit-composer"
                   composerLayoutVariant="compact"
                   composerPlaceholder={
-                    !pillDemoMode &&
-                    providerStatus !== "eligible" &&
-                    providerStatus !== "unknown"
+                    !pillDemoMode && providerStatus === "missing"
                       ? t("agentChat.setup.connectToChat")
-                      : t("agentNativeClips.meetingAsk.placeholder")
+                      : t("agentChat.agentNativeClips.meetingAsk.placeholder")
                   }
                   composerSlot={
                     <>
-                      {!pillDemoMode &&
-                      providerStatus !== "eligible" &&
-                      providerStatus !== "unknown" ? (
+                      {!pillDemoMode && providerStatus === "missing" ? (
                         <div
                           className="pill-ask-provider-status"
                           data-no-drag
                           role="status"
                         >
-                          <span>
-                            {providerStatus === "unavailable"
-                              ? t("agentChat.setup.providerStatusUnavailable")
-                              : t("agentChat.setup.connectToStart")}
-                          </span>
-                          {providerStatus === "missing" ? (
-                            <div className="pill-ask-provider-actions">
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  void openExternal(
-                                    new URL(
-                                      "/settings/integrations/builder?builderConnect=1",
-                                      loadStoredServerUrl(),
-                                    ).toString(),
-                                  )
-                                }
-                              >
-                                {t("agentChat.setup.connectBuilder")}
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  void openExternal(
-                                    new URL(
-                                      "/settings/keys",
-                                      loadStoredServerUrl(),
-                                    ).toString(),
-                                  )
-                                }
-                              >
-                                {t("agentChat.setup.addOwnKeys")}
-                              </button>
-                            </div>
-                          ) : providerStatus === "unavailable" ? (
+                          <span>{t("agentChat.setup.connectToStart")}</span>
+                          <div className="pill-ask-provider-actions">
                             <button
                               type="button"
-                              onClick={() => void checkProviderStatus()}
+                              onClick={() =>
+                                void openExternal(
+                                  new URL(
+                                    "/settings/integrations/builder?builderConnect=1",
+                                    loadStoredServerUrl(),
+                                  ).toString(),
+                                )
+                              }
                             >
-                              {t("agentChat.common.retry")}
+                              {t("agentChat.setup.connectBuilder")}
                             </button>
-                          ) : null}
+                            <button
+                              type="button"
+                              onClick={() =>
+                                void openExternal(
+                                  new URL(
+                                    "/settings/keys",
+                                    loadStoredServerUrl(),
+                                  ).toString(),
+                                )
+                              }
+                            >
+                              {t("agentChat.setup.addOwnKeys")}
+                            </button>
+                          </div>
                         </div>
                       ) : null}
                       {askSheetOpen ? (
@@ -1448,12 +1487,12 @@ export function MeetingPill() {
                   isActiveComposer
                   composerDisabled={
                     !ctx.meetingId ||
-                    (!pillDemoMode &&
-                      providerStatus !== "eligible" &&
-                      providerStatus !== "unknown")
+                    (!pillDemoMode && providerStatus === "missing")
                   }
                   composerSubmissionDisabled={
-                    !pillDemoMode && providerStatus !== "eligible"
+                    !pillDemoMode &&
+                    (providerStatus === "missing" ||
+                      providerStatus === "unknown")
                   }
                   onMessageCountChange={handleAskMessageCountChange}
                   plusMenuMode="hidden"

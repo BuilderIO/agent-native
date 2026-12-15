@@ -6,6 +6,7 @@ const _executedSql: string[] = [];
 const _int4Columns = new Map<string, string[]>();
 
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   isProductionServerlessFunctionRuntime: () => false,
   getDbExec: () => ({
     execute: async (sql: string | { sql: string; args: unknown[] }) => {
@@ -200,7 +201,11 @@ vi.mock("../server/request-context.js", () => ({
 }));
 
 vi.mock("../extensions/url-safety.js", () => ({
-  createSsrfSafeDispatcher: vi.fn().mockResolvedValue(null),
+  createSsrfSafeDispatcher: vi.fn().mockResolvedValue({
+    dispatch: () => {
+      throw new Error("unexpected live transport");
+    },
+  }),
   isBlockedExtensionUrlWithDns: vi.fn().mockResolvedValue(false),
 }));
 

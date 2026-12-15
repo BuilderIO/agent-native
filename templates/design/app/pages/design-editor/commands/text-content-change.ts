@@ -1,3 +1,5 @@
+import { sendToAgentChat } from "@agent-native/core/client/agent-chat";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   applyVisualEdit,
   buildCodeLayerProjection,
@@ -8,7 +10,6 @@ import {
 import { linkedComponentRootForNode } from "@shared/component-links";
 import { isRunningAppSourceType } from "@shared/source-mode";
 import type { Dispatch, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import { trace } from "@/components/design/design-trace";
 import type { ElementInfo } from "@/components/design/types";
@@ -39,12 +40,32 @@ import type {
   EditorMode,
 } from "@/pages/design-editor/types";
 
+import { TEXT_FROM_DATA_ATTRIBUTE } from "../../../components/design/bridge/data-bound-text";
 import type { ApplyLocalContentUpdateResult } from "./apply-local-content-update";
 import { runRepeatItemEdit } from "./repeat-item-edit";
 import {
   mapAcceptedSelectionNode,
   projectAcceptedSource,
 } from "./selection-publication";
+
+const KEPT_WHEN_EMPTIED_TAGS = new Set([
+  "a",
+  "button",
+  "label",
+  "summary",
+  "td",
+  "th",
+]);
+
+export function removeEmptiedTextLayer(
+  content: string,
+  node: CodeLayerNode | null,
+  value: string,
+): string | null {
+  if (!node || value.trim() || KEPT_WHEN_EMPTIED_TAGS.has(node.tag))
+    return null;
+  return removeCodeLayerNodeFromHtml(content, node);
+}
 
 // Clicking empty canvas or another layer ends a text edit, and the commit
 // lands after that selection change. Re-selecting the edited layer then would
@@ -185,6 +206,22 @@ export function runTextContentChange(
           ) ?? null)
         : null))
     : resolveCodeLayerNodeFromBridge(projection, selector);
+  const textFromData = targetNode?.dataAttributes[TEXT_FROM_DATA_ATTRIBUTE];
+  if (textFromData) {
+    toast.add({
+      type: "error",
+      title: t("designEditor.build.textFromData"),
+      actionProps: {
+        children: t("designEditor.build.askAgent"),
+        onClick: () =>
+          sendToAgentChat({
+            message: `The text of the element at ${textFromData} comes from data. Change it to "${value}" where that data is defined, not in this element.`,
+            submit: true,
+          }),
+      },
+    });
+    return "refused";
+  }
   const repeatXFor = targetNode?.repeatXFor;
   const textBinding =
     typeof targetNode?.attributes["x-text"] === "string"
@@ -214,13 +251,14 @@ export function runTextContentChange(
         operation: "set-value",
         reason: edit.reason,
       });
-      toast.error(
-        t(
+      toast.add({
+        type: "error",
+        title: t(
           edit.refusal === "no-item"
             ? "designEditor.toasts.repeatRowPickOnCanvas"
             : "designEditor.toasts.repeatListNotEditable",
         ),
-      );
+      });
       return "refused";
     }
   }
@@ -232,8 +270,10 @@ export function runTextContentChange(
     const durableNodeId =
       targetNode.dataAttributes["data-agent-native-node-id"];
     if (!durableNodeId || !applyLinkedComponentEdit) {
-      toast.error(t("designEditor.patchProof.selectorMissing"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.patchProof.selectorMissing"),
+        timeout: 4000,
       });
       return "refused";
     }
@@ -245,11 +285,7 @@ export function runTextContentChange(
     setMode("edit");
     return "accepted";
   }
-  const isEmpty = value.trim().length === 0;
-  const removedContent =
-    isEmpty && targetNode
-      ? removeCodeLayerNodeFromHtml(baseContent, targetNode)
-      : null;
+  const removedContent = removeEmptiedTextLayer(baseContent, targetNode, value);
   const patch = !removedContent
     ? applyVisualEdit(
         baseContent,
@@ -267,13 +303,14 @@ export function runTextContentChange(
     (patch?.result.status === "applied" ? patch.content : null) ??
     updateElementContentInHtml(baseContent, selector, value, details?.html);
   if (!nextContent) {
-    toast.error(
-      codeLayerPatchMessage(
+    toast.add({
+      type: "error",
+      title: codeLayerPatchMessage(
         patch?.result.message,
         t("designEditor.patchProof.selectorMissing"),
       ),
-      { duration: 4000 },
-    );
+      timeout: 4000,
+    });
     return "refused";
   }
   const nextProjection = buildCodeLayerProjection(nextContent, { source });

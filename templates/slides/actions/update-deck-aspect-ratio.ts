@@ -1,5 +1,4 @@
 import { defineAction, fail } from "@agent-native/core/action";
-import { writeAppState } from "@agent-native/core/application-state";
 import { assertAccess } from "@agent-native/core/sharing";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
@@ -28,6 +27,7 @@ export default defineAction({
     deckId: z.string().describe("Deck ID"),
     aspectRatio: z.enum(ASPECT_RATIO_VALUES).describe("Target aspect ratio"),
   }),
+  mcpTool: "search",
   run: async ({ deckId, aspectRatio }, ctx) => {
     await assertAccess("deck", deckId, "editor");
     const db = getDb();
@@ -79,10 +79,6 @@ export default defineAction({
     } else {
       await notifyClients(deckId);
     }
-    await writeAppState("refresh-signal", {
-      ts: now,
-      source: "update-deck-aspect-ratio",
-    });
     return { id: deckId, aspectRatio };
   },
 });

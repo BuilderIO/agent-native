@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
+  previewPullRequestNumbers,
   cleanupSiteNames,
   mergeDeployTargets,
   parseNetlifyDeployIdFromPreviewUrl,
@@ -87,4 +88,19 @@ test("deduplicates deploy targets across collection sources", () => {
       source: "netlify-branch",
     },
   ]);
+});
+
+test("sweeps only PRs that still have a GitHub Actions preview deploy", () => {
+  assert.deepEqual(
+    previewPullRequestNumbers([
+      { branch: "pr-12", title: "GitHub Actions PR preview #12 abc" },
+      { branch: "pr-12", title: "GitHub Actions PR preview #12 def" },
+      { branch: "pr-7", title: "GitHub Actions PR preview #7 abc" },
+      { branch: "pr-9", title: "Deploy from a person" },
+      { branch: "pr-10", title: "GitHub Actions PR preview #11 abc" },
+      { branch: "main", title: "GitHub Actions PR preview #3 abc" },
+      { branch: null, title: null },
+    ]),
+    [7, 12],
+  );
 });

@@ -9,6 +9,17 @@ export {
   type AgentNativeEmbeddedProps,
 } from "./AgentNativeEmbedded.js";
 export {
+  ConnectToYourAgentMenuItem,
+  ConnectToYourAgentPill,
+  ConnectToYourAgentScopeProvider,
+  type ConnectToYourAgentScope,
+  useConnectToYourAgentEnabled,
+  useCopyConnectAgentPrompt,
+  type ConnectToYourAgentCopyStatus,
+  type ConnectToYourAgentPillProps,
+  type ConnectToYourAgentPillVariant,
+} from "./ConnectToYourAgent.js";
+export {
   detectExternalAgentHost,
   ExternalAgentNudge,
   getExternalAgentHost,
@@ -80,3 +91,4 @@ export {
   type McpAppRendererProps,
 } from "./mcp-apps/McpAppRenderer.js";
 export type { AgentChatContextItem } from "@agent-native/core/client/agent-chat";
+export { preparePromptComposerAgentHandoff } from "./prepare-prompt-composer-agent-handoff.js";

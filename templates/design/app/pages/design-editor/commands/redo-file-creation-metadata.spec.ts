@@ -2,6 +2,14 @@ import { describe, expect, it, vi } from "vitest";
 
 import { runRedo } from "@/pages/design-editor/commands/redo";
 
+const sourceRead = vi.hoisted(() => ({
+  get: () => ({ files: [] as unknown[] }),
+}));
+vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@agent-native/core/client/hooks")>()),
+  callAction: async () => sourceRead.get(),
+}));
+
 const ref = <T>(current: T) => ({ current });
 
 function makeRedoHarness(
@@ -46,6 +54,8 @@ function makeRedoHarness(
     refetchQueries: vi.fn(),
     setQueryData: vi.fn(),
   };
+
+  sourceRead.get = () => queryClient.getQueryData() ?? { files: [] };
 
   const args = {
     activeEditorDragRef: ref(false),
@@ -673,5 +683,38 @@ describe("redo file creation metadata persistence", () => {
     expect(harness.fileCreationRedoStackRef.current[0]).not.toHaveProperty(
       "duplicateStackUndoSettled",
     );
+  });
+});
+
+describe("redo file creation history", () => {
+  it("moves the edits waiting to be redone onto the recreated screen", async () => {
+    const harness = makeRedoHarness(vi.fn().mockResolvedValue(undefined));
+    harness.args.fileCreationRedoStackRef.current = [
+      {
+        filename: "screen-2.html",
+        content: "<main></main>",
+        fileType: "html",
+        createdFileId: "old-screen",
+      },
+    ];
+    harness.args.contentRedoStackRef.current = [
+      {
+        fileId: "old-screen",
+        before: "<main></main>",
+        after: "<main><div></div></main>",
+      },
+    ];
+    harness.args.contentRedoSelectionStackRef.current = [undefined];
+
+    runRedo(harness.args);
+    await vi.waitFor(() => expect(harness.getOnSuccess()).toBeDefined());
+    await harness.getOnSuccess()?.({ id: "new-screen" });
+    await vi.waitFor(() =>
+      expect(harness.args.onFileHistoryMutationSettled).toHaveBeenCalled(),
+    );
+
+    expect(harness.args.contentRedoStackRef.current).toEqual([
+      expect.objectContaining({ fileId: "new-screen" }),
+    ]);
   });
 });

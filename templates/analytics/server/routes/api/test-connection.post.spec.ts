@@ -11,6 +11,11 @@ const mocks = vi.hoisted(() => ({
   resolveCredentialDetailed: vi.fn(),
   resolveAnalyticsGongCredentials: vi.fn(),
   resolveAnalyticsProviderCredential: vi.fn(),
+  ssrfSafeFetch: vi.fn(),
+}));
+
+vi.mock("@agent-native/core/extensions/url-safety", () => ({
+  ssrfSafeFetch: mocks.ssrfSafeFetch,
 }));
 
 vi.mock("@agent-native/core/server", () => ({
@@ -59,6 +64,7 @@ describe("test-connection", () => {
     mocks.resolveAnalyticsGongCredentials.mockReset();
     mocks.resolveAnalyticsProviderCredential.mockReset();
     mocks.setResponseStatus.mockReset();
+    mocks.ssrfSafeFetch.mockReset();
     vi.stubGlobal("fetch", vi.fn());
   });
 
@@ -78,6 +84,53 @@ describe("test-connection", () => {
     expect(fetch).toHaveBeenCalledWith("https://api.clay.com/public/v0/me", {
       headers: { "clay-api-key": "clay-example-token" },
     });
+  });
+
+  it("tests the X source's TwitterAPI.io key against the account endpoint, which returns no posts", async () => {
+    mocks.body = { source: "twitter" };
+    mocks.resolveCredential.mockResolvedValue("twitterapi-example-key");
+    vi.mocked(fetch).mockResolvedValueOnce(
+      new Response(JSON.stringify({ recharge_credits: 90_000 }), {
+        status: 200,
+      }),
+    );
+
+    await expect(handler({} as never)).resolves.toEqual({
+      ok: true,
+      credits: 90_000,
+    });
+    expect(mocks.resolveCredential).toHaveBeenCalledWith(
+      "TWITTER_BEARER_TOKEN",
+      mocks.ctx,
+    );
+    const [url, init] = vi.mocked(fetch).mock.calls[0] ?? [];
+    expect(String(url)).toBe("https://api.twitterapi.io/oapi/my/info");
+    expect(new Headers(init?.headers).get("x-api-key")).toBe(
+      "twitterapi-example-key",
+    );
+
+    vi.mocked(fetch).mockResolvedValueOnce(
+      new Response(JSON.stringify({}), { status: 200 }),
+    );
+    await expect(handler({} as never)).resolves.toEqual({
+      ok: false,
+      error: expect.stringContaining("without a number of recharge_credits"),
+    });
+
+    vi.mocked(fetch).mockResolvedValueOnce(
+      new Response(
+        JSON.stringify({
+          error: "Unauthorized",
+          message: "API key is invalid",
+        }),
+        { status: 401 },
+      ),
+    );
+    await expect(handler({} as never)).resolves.toEqual({
+      ok: false,
+      error: expect.stringContaining("TwitterAPI.io refused the saved API key"),
+    });
+    expect(mocks.setResponseStatus).toHaveBeenCalledWith({}, 401);
   });
 
   it("does not call Clay without a scoped credential", async () => {
@@ -158,6 +211,26 @@ describe("test-connection", () => {
       ok: false,
       error: "Missing HubSpot token",
     });
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it("routes a user-owned Grafana endpoint through SSRF protection", async () => {
+    mocks.body = { source: "grafana" };
+    mocks.resolveCredentialDetailed.mockImplementation(async (key: string) => ({
+      value:
+        key === "GRAFANA_URL" ? "https://grafana.example.test" : "fake-token",
+      scope: "user",
+      scopeId: "user@example.test",
+    }));
+    mocks.ssrfSafeFetch.mockRejectedValue(
+      new Error("SSRF blocked: private address"),
+    );
+
+    await expect(handler({} as never)).resolves.toEqual({
+      ok: false,
+      error: "SSRF blocked: private address",
+    });
+    expect(mocks.ssrfSafeFetch).toHaveBeenCalledTimes(1);
     expect(fetch).not.toHaveBeenCalled();
   });
 

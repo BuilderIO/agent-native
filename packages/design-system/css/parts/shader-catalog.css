@@ -1,0 +1,108 @@
+/*
+ * Part: shader-catalog
+ *
+ *   <div class="shader-catalog" data-columns="1|2|3">
+ *     <div class="shader-catalog-search">             an Input with a search slot
+ *     <section class="shader-catalog-section">
+ *       <h3 class="shader-catalog-heading">
+ *       <div class="shader-catalog-grid">
+ *         <div class="shader-catalog-item image-card" [data-selected]>
+ *           <div class="shader-catalog-preview image-card-media">
+ *           <div class="image-card-body">             the name, an ImageCardTarget button
+ *
+ * Presets are ghost Image Cards in a fixed-ratio grid, so every preview is the
+ * same size however it was drawn. The selected preview takes the focus ring's
+ * color around its frame.
+ */
+
+@layer components {
+  .shader-catalog {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    box-sizing: border-box;
+    min-width: 0;
+    padding: var(--space-3);
+  }
+
+  .shader-catalog-search {
+    margin-block-end: var(--space-1);
+  }
+
+  .shader-catalog-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: 0;
+  }
+
+  .shader-catalog-heading {
+    margin: 0;
+    color: var(--fg-muted);
+    font: inherit;
+    font-size: var(--control-font-size-3);
+    line-height: var(--control-line-height-3);
+  }
+
+  .shader-catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--_columns, 2), minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .shader-catalog[data-columns="1"] {
+    --_columns: 1;
+  }
+
+  .shader-catalog[data-columns="3"] {
+    --_columns: 3;
+  }
+
+  .card.shader-catalog-item {
+    --_card-padding: var(--focus-ring-width);
+    --_card-radius: calc(var(--shape-control) + var(--_card-padding));
+    gap: var(--space-1);
+  }
+
+  .shader-catalog-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 15 / 11;
+    border-radius: calc(var(--shape-control) * var(--corner-scale, 1));
+    corner-shape: var(--corner-shape, round);
+    background-color: var(--surface-sunken);
+    box-shadow: inset 0 0 0 1px var(--gray-a6);
+    color: var(--fg-muted);
+  }
+
+  .shader-catalog-preview > :is(.skeleton, svg) {
+    flex: none;
+  }
+
+  .shader-catalog-preview > .skeleton {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+  }
+
+  .shader-catalog-item[data-selected] .shader-catalog-preview {
+    box-shadow: 0 0 0 var(--focus-ring-width) var(--line-focus);
+  }
+
+  .shader-catalog-item > .image-card-body {
+    padding: 0;
+    font-size: var(--control-font-size-3);
+    line-height: var(--control-line-height-3);
+  }
+
+  .shader-catalog-item[data-disabled] {
+    opacity: 0.5;
+  }
+
+  @media (forced-colors: active) {
+    .shader-catalog-item[data-selected] .shader-catalog-preview {
+      outline: 2px solid Highlight;
+    }
+  }
+}

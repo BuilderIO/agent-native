@@ -34,8 +34,8 @@ function parseDurationSeconds(raw: string): number | null {
   return null;
 }
 
-const DEFAULT_ACCESS_TOKEN_TTL = "30d";
-const DEFAULT_ACCESS_TOKEN_TTL_SECONDS = 30 * 86400;
+const DEFAULT_ACCESS_TOKEN_TTL = "365d";
+const DEFAULT_ACCESS_TOKEN_TTL_SECONDS = 365 * 86400;
 
 function resolveAccessTokenTtl(): { str: string; seconds: number } {
   const env = process.env.MCP_OAUTH_ACCESS_TOKEN_TTL?.trim();
@@ -145,6 +145,10 @@ export const mcpOauthStore = defineStore({
           `ALTER TABLE mcp_oauth_refresh_tokens ADD COLUMN IF NOT EXISTS issued_for_email TEXT`,
         );
       },
+    },
+    {
+      name: "client-activity-lookup-index",
+      sql: `CREATE INDEX IF NOT EXISTS mcp_oauth_refresh_activity_idx ON mcp_oauth_refresh_tokens (client_id, LOWER(owner_email), LOWER(issued_for_email), org_id, resource) WHERE revoked_at IS NULL`,
     },
   ],
 });
@@ -751,4 +755,58 @@ export async function revokeOAuthRefreshToken(
   });
   if (result.rowsAffected !== 0 && result.rowsAffected !== 1)
     throw new Error("Refresh-token revocation returned an invalid row count");
+}
+
+/**
+ * Whether the grant behind an access token still stands. An access token names
+ * its client, subject, org, and resource but not its refresh-token row, so the
+ * grant is the set of rows for that tuple: it stands while any is unrevoked.
+ * `unknown` means no row matches (a token minted outside the refresh-token
+ * flow), which admission does not treat as revoked.
+ */
+export async function getOAuthGrantStanding(params: {
+  clientId: string;
+  email: string;
+  orgId: string | null;
+  resource: string;
+}): Promise<"active" | "revoked" | "unknown"> {
+  await ensureTable();
+  const client = getDbExec();
+  const email = params.email.toLowerCase();
+  const args = [params.clientId, email, email, params.orgId, params.resource];
+  const active = await client.execute({
+    sql: `SELECT 1 FROM mcp_oauth_refresh_tokens WHERE client_id = ? AND LOWER(owner_email) = ? AND LOWER(issued_for_email) = ? AND org_id IS NOT DISTINCT FROM ? AND resource = ? AND revoked_at IS NULL LIMIT 1`,
+    args,
+  });
+  if (active.rows.length > 0) return "active";
+  const any = await client.execute({
+    sql: `SELECT 1 FROM mcp_oauth_refresh_tokens WHERE client_id = ? AND LOWER(owner_email) = ? AND LOWER(issued_for_email) = ? AND org_id IS NOT DISTINCT FROM ? AND resource = ? LIMIT 1`,
+    args,
+  });
+  return any.rows.length > 0 ? "revoked" : "unknown";
+}
+
+export async function recordOAuthClientActivity(params: {
+  clientId: string;
+  email: string;
+  orgId: string | null;
+  resource: string;
+}): Promise<void> {
+  await ensureTable();
+  const now = Date.now();
+  await getDbExec().execute({
+    sql: `UPDATE mcp_oauth_refresh_tokens SET last_used_at = ?
+    WHERE client_id = ? AND LOWER(owner_email) = ? AND LOWER(issued_for_email) = ?
+      AND org_id IS NOT DISTINCT FROM ? AND resource = ?
+      AND revoked_at IS NULL AND (expires_at IS NULL OR expires_at > ?)`,
+    args: [
+      now,
+      params.clientId,
+      params.email.toLowerCase(),
+      params.email.toLowerCase(),
+      params.orgId,
+      params.resource,
+      now,
+    ],
+  });
 }

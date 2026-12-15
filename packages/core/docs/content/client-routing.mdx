@@ -53,6 +53,10 @@ This page covers client routes, the pages rendered in the browser from `app/rout
 
 </Diagram>
 
+In Chat, `rootAuth: true` can serve the sign-in page at `/` before React Router reaches `_index.tsx`, depending on the configured home path. Change the auth plugin when customizing that response.
+
+`app.homePath` is the private route signed-in users land on, `/home` by default. When it is anything other than `/`, the page served at `/` includes a script that sends a visitor with a session cookie on to `homePath`, so signed-in users can't stay on a public landing page at `/`. `rootAuth: false` doesn't change this. To keep a public `/` that signed-in users can still open, set `homePath` to `/` and link to your app route directly.
+
 ## File-based routing {#file-based-routing}
 
 ### File → URL mapping

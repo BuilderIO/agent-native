@@ -2,7 +2,7 @@
 
 import type { ReviewComment } from "@agent-native/core/review";
 import type { ReviewAgentStatus } from "@shared/review-agent";
-import { act } from "react";
+import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -19,12 +19,17 @@ vi.mock("@agent-native/core/client/i18n", () => ({
     values?.agent ? `${key}|${values.agent}` : key,
 }));
 
-// Radix opens a tooltip on hover or focus-visible, neither of which happens here.
-vi.mock("@/components/ui/tooltip", () => ({
+vi.mock("@agent-native/toolkit/ui/base-ui/tooltip", () => ({
   TooltipProvider: ({ children }: { children: React.ReactNode }) => children,
   Tooltip: ({ children }: { children: React.ReactNode }) => children,
-  TooltipTrigger: ({ children }: { children: React.ReactNode }) => children,
-  TooltipContent: ({ children }: { children: React.ReactNode }) => (
+  TooltipTrigger: ({
+    render,
+    children,
+  }: {
+    render: React.ReactElement<{ children?: React.ReactNode }>;
+    children: React.ReactNode;
+  }) => React.cloneElement(render, undefined, children),
+  TooltipPopup: ({ children }: { children: React.ReactNode }) => (
     <span data-test-tooltip>{children}</span>
   ),
 }));

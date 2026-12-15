@@ -3,7 +3,6 @@
 import { buildCodeLayerProjection } from "@shared/code-layer";
 import { annotateScreenHtmlForPersist } from "@shared/screen-annotation";
 import type { QueryClient } from "@tanstack/react-query";
-import { toast } from "sonner";
 import { describe, expect, it, vi } from "vitest";
 
 import type { ElementInfo } from "@/components/design/types";
@@ -32,6 +31,7 @@ import * as historyIdentity from "@/pages/design-editor/history-identity";
 import { captureHistorySelectionSources } from "@/pages/design-editor/history-identity";
 import { prepareCanonicalSourceContent } from "@/pages/design-editor/source-publication";
 import type { DesignFile } from "@/pages/design-editor/types";
+import { recordedToast as toast } from "@/test-support/sonner-shaped-toast";
 
 const ref = <T>(current: T) => ({ current });
 function acceptFixture(fileId: string, content: string) {
@@ -97,8 +97,8 @@ describe("screen deletion history identity", () => {
       .mockImplementation(() => {
         throw new Error("Unable to prove restored Screen identity");
       });
-    const errorToast = vi
-      .spyOn(toast, "error")
+    const errorToast = toast.error
+      .mockClear()
       .mockImplementation(() => "test-toast");
 
     try {
@@ -225,8 +225,8 @@ describe("screen deletion history identity", () => {
       invalidateQueries: vi.fn(),
     } as unknown as QueryClient;
     const genericErrorMessage = "Localized generic error";
-    const errorToast = vi
-      .spyOn(toast, "error")
+    const errorToast = toast.error
+      .mockClear()
       .mockImplementation(() => "test-toast");
     const runDeletionUndo = () =>
       runUndo({
@@ -554,7 +554,7 @@ describe("screen deletion history identity", () => {
         },
       );
 
-      runDeleteFiles(
+      void runDeleteFiles(
         {
           activeFile: sourceFile,
           canvasFrameGeometryById: designDataJsonRef.current
@@ -830,7 +830,6 @@ describe("screen deletion history identity", () => {
         handleDuplicateScreen: duplicateScreen,
         lastDuplicateTransformRef: ref(null),
         overviewSelectedScreenIds: [restoredScreenId],
-        remapMotionTracksForClone: noop,
         selectedCanvasSelector: "",
         selectedElement: currentSelectedElement,
         selectedLayerIdsState: selectedLayerIdsRef.current,
@@ -1054,7 +1053,7 @@ describe("screen deletion history identity", () => {
       settleDelete = (deleted, failed) => resolve({ deleted, failed });
     });
 
-    runDeleteFiles(
+    void runDeleteFiles(
       {
         activeFile: remainingScreen,
         canvasFrameGeometryById: designDataJsonRef.current
@@ -1134,7 +1133,7 @@ describe("screen deletion history identity", () => {
     expect(onFileHistoryMutationSettled).toHaveBeenCalledOnce();
     expect(designDataJsonRef.current.canvasFrames).toEqual(initialCanvasFrames);
     expect(queryClient.setQueryData).toHaveBeenLastCalledWith(
-      ["action", "get-design", { id: "design" }],
+      ["action", "get-design", { id: "design", includeFileContent: false }],
       originalDesignQuery,
     );
     expect(fileDeletionUndoStackRef.current).toHaveLength(1);
@@ -1489,8 +1488,21 @@ describe("screen deletion history identity", () => {
     expect(selectedLayerIdsRef.current).toEqual(["rejected-screen-layer"]);
     expect(overviewSelectedScreenIdsRef.current).toEqual([file.id]);
     expect(queryClient.setQueryData).toHaveBeenLastCalledWith(
-      ["action", "get-design", { id: "design" }],
+      ["action", "get-design", { id: "design", includeFileContent: false }],
       originalDesignQuery,
     );
   });
+});
+
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  return {
+    toast: sonnerShapedToast({
+      error: vi.fn(),
+      warning: vi.fn(),
+      success: vi.fn(),
+      info: vi.fn(),
+    }),
+  };
 });

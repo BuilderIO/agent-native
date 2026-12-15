@@ -19,7 +19,7 @@ vi.mock("./reaped-run-thread.js", () => ({
   foldReapedRunIntoThread: foldReapedRunIntoThreadMock,
 }));
 
-const pglite = await createTestPglite();
+const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
 let afterStaleCandidateScan: (() => Promise<void>) | undefined;
 
 afterAll(async () => {
@@ -30,6 +30,7 @@ afterEach(async () => {
   await pglite.exec(
     "DELETE FROM agent_run_events; DELETE FROM agent_execution_leases; DELETE FROM agent_runs;",
   );
+  vi.restoreAllMocks();
 });
 
 function makeRawClient(withTransaction: boolean) {
@@ -88,6 +89,7 @@ function makeRawClient(withTransaction: boolean) {
 let currentClient = makeRawClient(true);
 
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => currentClient,
   getScopedDbExec: () => undefined,
   getScopedTransactionDbExec: () => undefined,
@@ -304,7 +306,7 @@ describe("FIX 3 — stale-run reaper server-owned recovery (reapIfStale)", () =>
     await pglite
       .prepare(
         `UPDATE agent_execution_leases
-            SET lease_expires_at = clock_timestamp() - INTERVAL '1 second'
+            SET lease_expires_at = clock_timestamp() - INTERVAL '1 second', updated_at = clock_timestamp()
           WHERE thread_id = ? AND turn_id = ? AND owner_run_id = ?`,
       )
       .run(thread, turn, runId);
@@ -351,6 +353,8 @@ describe("FIX 3 — stale-run reaper server-owned recovery (reapIfStale)", () =>
     await expect(reapAllStaleRuns()).resolves.toEqual({
       reaped: 0,
       failed: 0,
+      deferred: 0,
+      stuck: 0,
       truncated: false,
     });
     const [projected] = (await pglite
@@ -367,7 +371,7 @@ describe("FIX 3 — stale-run reaper server-owned recovery (reapIfStale)", () =>
     currentClient = makeRawClient(true);
     const { runId, thread, turn } = ids();
     await insertRun(runId, thread, turn);
-    await setStaleLiveness(runId, Date.now() - STALE_PAST_MS);
+    await setDeadOnArrival(runId, Date.now() - 2 * 60 * 60_000);
     foldReapedRunIntoThreadMock
       .mockResolvedValueOnce("retry")
       .mockResolvedValueOnce("projected");
@@ -384,6 +388,8 @@ describe("FIX 3 — stale-run reaper server-owned recovery (reapIfStale)", () =>
     await expect(reapAllStaleRuns()).resolves.toEqual({
       reaped: 0,
       failed: 0,
+      deferred: 0,
+      stuck: 0,
       truncated: false,
     });
     const [projected] = (await pglite
@@ -1206,7 +1212,7 @@ describe("FIX 3 — stale-run reaper server-owned recovery (reapIfStale)", () =>
     await pglite
       .prepare(
         `UPDATE agent_execution_leases
-         SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+         SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
          WHERE thread_id = ? AND turn_id = ?`,
       )
       .run(thread, turn);
@@ -1626,7 +1632,7 @@ describe("FIX 3 — stale-run reaper server-owned recovery (reapAllStaleRuns)", 
     await pglite
       .prepare(
         `UPDATE agent_execution_leases
-         SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+         SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
          WHERE thread_id = ? AND turn_id = ?`,
       )
       .run(thread, turn);
@@ -1640,7 +1646,13 @@ describe("FIX 3 — stale-run reaper server-owned recovery (reapAllStaleRuns)", 
     );
     const swept = await reapAllStaleRuns();
 
-    expect(swept).toEqual({ reaped: 0, failed: 0, truncated: false });
+    expect(swept).toEqual({
+      reaped: 0,
+      failed: 0,
+      deferred: 0,
+      stuck: 0,
+      truncated: false,
+    });
     const repaired = await readRow(runId);
     expect(repaired).toMatchObject({
       status: "truncated",
@@ -1715,7 +1727,13 @@ describe("FIX 3 — stale-run reaper server-owned recovery (reapAllStaleRuns)", 
 
     const swept = await reapAllStaleRuns();
 
-    expect(swept).toEqual({ reaped: 0, failed: 1, truncated: false });
+    expect(swept).toEqual({
+      reaped: 0,
+      failed: 0,
+      deferred: 1,
+      stuck: 0,
+      truncated: false,
+    });
     expect((await readRow(laterRunId))?.status).toBe("running");
     expect(foldReapedRunIntoThreadMock).not.toHaveBeenCalledWith(laterRunId);
   });
@@ -1754,7 +1772,13 @@ describe("FIX 3 — stale-run reaper server-owned recovery (reapAllStaleRuns)", 
 
     const swept = await reapAllStaleRuns();
 
-    expect(swept).toEqual({ reaped: 1, failed: 1, truncated: false });
+    expect(swept).toEqual({
+      reaped: 1,
+      failed: 0,
+      deferred: 1,
+      stuck: 0,
+      truncated: false,
+    });
     expect((await readRow(eligible.runId))?.status).toBe("errored");
   });
 
@@ -1763,7 +1787,7 @@ describe("FIX 3 — stale-run reaper server-owned recovery (reapAllStaleRuns)", 
     const blockedCount = 201;
     const { runId, thread, turn } = ids();
     const deferredRunPrefix = `${runId}-deferred-`;
-    const completedAt = 1_000;
+    const completedAt = Date.now() - 10_000;
     const startedAt = 1;
     await pglite
       .prepare(
@@ -1799,7 +1823,13 @@ describe("FIX 3 — stale-run reaper server-owned recovery (reapAllStaleRuns)", 
 
     const firstSweep = await reapAllStaleRuns();
 
-    expect(firstSweep).toEqual({ reaped: 0, failed: 200, truncated: true });
+    expect(firstSweep).toEqual({
+      reaped: 0,
+      failed: 0,
+      deferred: 200,
+      stuck: 0,
+      truncated: true,
+    });
     expect(foldReapedRunIntoThreadMock).not.toHaveBeenCalledWith(
       eligible.runId,
     );
@@ -1855,7 +1885,13 @@ describe("FIX 3 — stale-run reaper server-owned recovery (reapAllStaleRuns)", 
 
     const firstSweep = await reapAllStaleRuns();
 
-    expect(firstSweep).toEqual({ reaped: 0, failed: 200, truncated: true });
+    expect(firstSweep).toEqual({
+      reaped: 0,
+      failed: 200,
+      deferred: 0,
+      stuck: 0,
+      truncated: true,
+    });
     expect(foldReapedRunIntoThreadMock).not.toHaveBeenCalledWith(
       eligible.runId,
     );
@@ -1892,7 +1928,13 @@ describe("FIX 3 — stale-run reaper server-owned recovery (reapAllStaleRuns)", 
 
     const firstSweep = await reapAllStaleRuns();
 
-    expect(firstSweep).toEqual({ reaped: 0, failed: 0, truncated: false });
+    expect(firstSweep).toEqual({
+      reaped: 0,
+      failed: 0,
+      deferred: 0,
+      stuck: 0,
+      truncated: false,
+    });
     expect(foldReapedRunIntoThreadMock).toHaveBeenCalledOnce();
     expect(foldReapedRunIntoThreadMock).toHaveBeenCalledWith(earlierRunId);
     expect((await readRow(earlierRunId))?.thread_projection_pending).toBe(
@@ -1902,7 +1944,13 @@ describe("FIX 3 — stale-run reaper server-owned recovery (reapAllStaleRuns)", 
 
     const secondSweep = await reapAllStaleRuns();
 
-    expect(secondSweep).toEqual({ reaped: 0, failed: 0, truncated: false });
+    expect(secondSweep).toEqual({
+      reaped: 0,
+      failed: 0,
+      deferred: 0,
+      stuck: 0,
+      truncated: false,
+    });
     expect(
       foldReapedRunIntoThreadMock.mock.calls.map(([runId]) => runId),
     ).toEqual([earlierRunId, laterRunId]);
@@ -1934,14 +1982,20 @@ describe("FIX 3 — stale-run reaper server-owned recovery (reapAllStaleRuns)", 
     await pglite
       .prepare(
         `UPDATE agent_execution_leases
-         SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+         SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
          WHERE thread_id = ? AND turn_id = ?`,
       )
       .run(thread, turn);
 
     foldReapedRunIntoThreadMock.mockResolvedValueOnce("retry");
     const firstSweep = await reapAllStaleRuns();
-    expect(firstSweep).toEqual({ reaped: 0, failed: 1, truncated: false });
+    expect(firstSweep).toEqual({
+      reaped: 0,
+      failed: 0,
+      deferred: 1,
+      stuck: 0,
+      truncated: false,
+    });
     expect(fireInternalDispatchMock).not.toHaveBeenCalled();
 
     const siblings = await rowsForTurn(turn);
@@ -1969,7 +2023,13 @@ describe("FIX 3 — stale-run reaper server-owned recovery (reapAllStaleRuns)", 
 
     await setStaleLiveness(successor!.id, Date.now() - STALE_PAST_MS);
     const retrySweep = await reapAllStaleRuns();
-    expect(retrySweep).toEqual({ reaped: 0, failed: 0, truncated: false });
+    expect(retrySweep).toEqual({
+      reaped: 0,
+      failed: 0,
+      deferred: 0,
+      stuck: 0,
+      truncated: false,
+    });
     const reopenedSuccessor = (await pglite
       .prepare("SELECT status, heartbeat_at FROM agent_runs WHERE id = ?")
       .get(successor!.id)) as { status: string; heartbeat_at: number };

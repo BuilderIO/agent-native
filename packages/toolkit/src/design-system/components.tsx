@@ -1,5 +1,8 @@
-import { forwardRef, type ComponentType, type Ref } from "react";
-
+import { agentKitBaseUiComponents } from "./agentkit-base-ui.js";
+import {
+  createComponent,
+  createRefForwardingComponent,
+} from "./component-factory.js";
 import { useDesignSystemComponent } from "./context.js";
 import { defaultDesignSystemComponents } from "./default-adapter.js";
 import { DesignSystemErrorBoundary } from "./error-boundary.js";
@@ -7,7 +10,6 @@ import type {
   ActionButtonProps,
   AvatarProps,
   CheckboxProps,
-  DesignSystemComponentName,
   DesignSystemComponents,
   DesignSystemKey,
   DialogProps,
@@ -26,73 +28,6 @@ import type {
   TooltipProps,
 } from "./types.js";
 
-function createComponent<Props extends object>(
-  name: DesignSystemComponentName,
-  DefaultComponent: ComponentType<Props>,
-) {
-  function DesignSystemComponent(props: Props) {
-    const CustomComponent = useDesignSystemComponent(name) as
-      | ComponentType<Props>
-      | undefined;
-    const fallback = <DefaultComponent {...props} />;
-    if (
-      !CustomComponent ||
-      CustomComponent === DefaultComponent ||
-      CustomComponent === DesignSystemComponent
-    ) {
-      return fallback;
-    }
-    return (
-      <DesignSystemErrorBoundary component={name} fallback={fallback}>
-        <CustomComponent {...props} />
-      </DesignSystemErrorBoundary>
-    );
-  }
-  DesignSystemComponent.displayName = `DesignSystem.${name}`;
-  return DesignSystemComponent;
-}
-
-function mergeElementRefs<Element>(
-  refs: readonly (Ref<Element> | undefined)[],
-): Ref<Element> {
-  return (node: Element | null) => {
-    for (const ref of refs) {
-      if (typeof ref === "function") ref(node);
-      else if (ref) (ref as { current: Element | null }).current = node;
-    }
-  };
-}
-
-function createRefForwardingComponent<
-  Props extends { elementRef?: Ref<Element> },
-  Element,
->(name: DesignSystemComponentName, DefaultComponent: ComponentType<Props>) {
-  const DesignSystemComponent = forwardRef<Element, Props>((props, ref) => {
-    const CustomComponent = useDesignSystemComponent(name) as
-      | ComponentType<Props>
-      | undefined;
-    const mergedProps = {
-      ...props,
-      elementRef: mergeElementRefs([ref, props.elementRef]),
-    } as Props;
-    const fallback = <DefaultComponent {...mergedProps} />;
-    if (
-      !CustomComponent ||
-      CustomComponent === DefaultComponent ||
-      (CustomComponent as unknown) === DesignSystemComponent
-    ) {
-      return fallback;
-    }
-    return (
-      <DesignSystemErrorBoundary component={name} fallback={fallback}>
-        <CustomComponent {...mergedProps} />
-      </DesignSystemErrorBoundary>
-    );
-  });
-  DesignSystemComponent.displayName = `DesignSystem.${name}`;
-  return DesignSystemComponent;
-}
-
 export const ActionButton = createRefForwardingComponent<
   ActionButtonProps,
   HTMLButtonElement
@@ -100,7 +35,11 @@ export const ActionButton = createRefForwardingComponent<
 export const IconButton = createRefForwardingComponent<
   IconButtonProps,
   HTMLButtonElement
->("IconButton", defaultDesignSystemComponents.IconButton);
+>(
+  "IconButton",
+  defaultDesignSystemComponents.IconButton,
+  agentKitBaseUiComponents.IconButton,
+);
 export const TextField = createComponent<TextFieldProps>(
   "TextField",
   defaultDesignSystemComponents.TextField,
@@ -132,6 +71,7 @@ export const Avatar = createComponent<AvatarProps>(
 export const Tooltip = createComponent<TooltipProps>(
   "Tooltip",
   defaultDesignSystemComponents.Tooltip,
+  agentKitBaseUiComponents.Tooltip,
 );
 export const Menu = createComponent<MenuProps>(
   "Menu",
@@ -144,6 +84,7 @@ export const Popover = createComponent<PopoverProps>(
 export const Dialog = createComponent<DialogProps>(
   "Dialog",
   defaultDesignSystemComponents.Dialog,
+  agentKitBaseUiComponents.Dialog,
 );
 export const Checkbox = createComponent<CheckboxProps>(
   "Checkbox",
@@ -152,6 +93,7 @@ export const Checkbox = createComponent<CheckboxProps>(
 export const Switch = createComponent<SwitchProps>(
   "Switch",
   defaultDesignSystemComponents.Switch,
+  agentKitBaseUiComponents.Switch,
 );
 
 export function Picker<Value extends DesignSystemKey = string>(

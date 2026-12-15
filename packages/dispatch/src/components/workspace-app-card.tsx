@@ -6,6 +6,7 @@ import { useT } from "@agent-native/core/client/i18n";
 import { useOrgRole } from "@agent-native/core/client/org";
 import { parseAgentProfileMetadata } from "@agent-native/core/shared";
 import { APP_ACTION_MENU_CONTENT_CLASS } from "@agent-native/toolkit/app/chat/chat-first/app-open-actions";
+import { AppStageBadge } from "@agent-native/toolkit/app/shared";
 import { ShareButton } from "@agent-native/toolkit/app/sharing";
 import {
   IconChevronDown,
@@ -65,12 +66,72 @@ import {
 } from "./ui/dropdown-menu";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
+import { Skeleton } from "./ui/skeleton";
 import { Textarea } from "./ui/textarea";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
 import { AppResourceEffectiveStack } from "./workspace-resource-effective-stack";
 
 const APP_CARD_ACTION_CLASS =
   "size-7 rounded-md p-0 text-muted-foreground transition-[background-color,color] hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-accent data-[state=open]:text-foreground";
+
+const APP_PREVIEW_WIDTH = 1280;
+const APP_PREVIEW_HEIGHT = 800;
+
+function appPreviewUrl(app: WorkspaceAppSummary): string | null {
+  if (app.status === "pending") return null;
+  const rawUrl = app.url?.trim();
+  if (!rawUrl || !URL.canParse(rawUrl)) return null;
+  const url = new URL(rawUrl);
+  if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+  // Same-origin apps would get dispatch's origin with allow-same-origin, so they stay out.
+  if (url.origin === window.location.origin) return null;
+  return url.href;
+}
+
+/**
+ * Renders the app at desktop width and scales it to the card. The iframe is
+ * inert so the framed page cannot take focus or pointer input; the card's own
+ * actions stay the only interactive surface.
+ */
+function AppPreview({ src }: { src: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => setScale(el.clientWidth / APP_PREVIEW_WIDTH);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      aria-hidden="true"
+      className="relative aspect-[16/10] w-full overflow-hidden rounded-md bg-muted"
+    >
+      <iframe
+        src={src}
+        loading="lazy"
+        sandbox="allow-scripts allow-same-origin"
+        inert
+        tabIndex={-1}
+        onLoad={() => setLoaded(true)}
+        className="pointer-events-none absolute left-0 top-0 origin-top-left border-0"
+        style={{
+          width: APP_PREVIEW_WIDTH,
+          height: APP_PREVIEW_HEIGHT,
+          transform: `scale(${scale})`,
+        }}
+      />
+      {loaded ? null : <Skeleton className="absolute inset-0 rounded-none" />}
+    </div>
+  );
+}
 
 function normalizeProfileDescription(value: string): string {
   return value.replace(/[\r\n]+/g, " ").replace(/[\u0000-\u001f\u007f]/g, "");
@@ -149,6 +210,7 @@ export function WorkspaceAppCard({
     defaultValue: "Open in Builder",
   });
   const isArchived = !!app.archived;
+  const previewUrl = appPreviewUrl(app);
   const audience = app.audience ?? "internal";
   const [editOpen, setEditOpen] = useState(false);
   const [keysOpen, setKeysOpen] = useState(false);
@@ -178,38 +240,28 @@ export function WorkspaceAppCard({
   }, [app.description, app.name, app.whenToUse, editOpen]);
 
   const archive = useActionMutation("archive-workspace-app", {
-    onError: (err) =>
-      toast.error(`Could not hide ${app.name}: ${stringifyError(err)}`),
+    onSuccess: () => toast.success(`Hid ${app.name} from the Apps list`),
+    errorLabel: `Could not hide ${app.name}`,
   });
   const unarchive = useActionMutation("unarchive-workspace-app", {
-    onError: (err) =>
-      toast.error(`Could not restore ${app.name}: ${stringifyError(err)}`),
+    onSuccess: () => toast.success(`Restored ${app.name} to the Apps list`),
+    errorLabel: `Could not restore ${app.name}`,
   });
   const removePending = useActionMutation("remove-pending-workspace-app", {
-    onError: (err) =>
-      toast.error(`Could not remove ${app.name}: ${stringifyError(err)}`),
+    onSuccess: () => toast.success(`Removed pending ${app.name}`),
+    errorLabel: `Could not remove ${app.name}`,
   });
   const updateMetadata = useActionMutation("update-workspace-app-metadata", {
     onSuccess: () => {
       toast.success(`Updated ${draftName.trim() || app.name}`);
       setEditOpen(false);
     },
-    onError: (err) =>
-      toast.error(`Could not update ${app.name}: ${stringifyError(err)}`),
+    errorLabel: `Could not update ${app.name}`,
   });
 
-  const handleArchive = () => {
-    archive.mutate({ appId: app.id });
-    toast.success(`Hid ${app.name} from the Apps list`);
-  };
-  const handleUnarchive = () => {
-    unarchive.mutate({ appId: app.id });
-    toast.success(`Restored ${app.name} to the Apps list`);
-  };
-  const handleRemovePending = () => {
-    removePending.mutate({ appId: app.id });
-    toast.success(`Removed pending ${app.name}`);
-  };
+  const handleArchive = () => archive.mutate({ appId: app.id });
+  const handleUnarchive = () => unarchive.mutate({ appId: app.id });
+  const handleRemovePending = () => removePending.mutate({ appId: app.id });
   const handleMetadataSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const name = draftName.trim();
@@ -253,16 +305,21 @@ export function WorkspaceAppCard({
     <>
       <AppListRow
         className={cn(
+          "flex-wrap",
           !href && "opacity-60",
           isArchived && "opacity-70",
           className,
         )}
       >
-        <AppIcon id={app.id} name={app.name} size="sm" />
+        {previewUrl ? <AppPreview src={previewUrl} /> : null}
+        <AppIcon id={app.id} name={app.name} icon={app.icon} size="sm" />
         <div className="min-w-0 flex-1">
-          <h3 className="truncate text-sm font-semibold text-foreground">
-            {app.name}
-          </h3>
+          <div className="flex min-w-0 items-center gap-1.5">
+            <h3 className="truncate text-sm font-semibold text-foreground">
+              {app.name}
+            </h3>
+            <AppStageBadge appId={app.id} />
+          </div>
           {app.description || isPending ? (
             <p className="mt-0.5 truncate text-xs text-muted-foreground">
               {app.description || pendingLabel}
@@ -870,9 +927,4 @@ function AppResourcesDialog({
       </DialogContent>
     </Dialog>
   );
-}
-
-function stringifyError(err: unknown): string {
-  if (err instanceof Error) return err.message;
-  return String(err);
 }

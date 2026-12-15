@@ -16,6 +16,7 @@ related_features:
     "content.feature.when-this-happens-that-follows",
     "content.feature.collect-structured-input",
     "content.feature.work-on-content-inside-another-application",
+    "content.feature.use-content-from-chatgpt",
   ]
 roadmap_boundary: "feature"
 acceptance_summary: "Every operation exposes one typed Action contract for UI, agent, automation, and API callers."
@@ -32,8 +33,10 @@ evidence:
   - "../../../actions/database-property-view-setup.db.test.ts"
   - "../../../app/hooks/use-document-properties.test.ts"
   - "../../../app/hooks/use-content-database-view-mutation.test.ts"
+  - "../../../parity/__tests__/matrix-action-coverage.test.ts"
+  - "../../../parity/__tests__/critical-capability-coverage.test.ts"
 superseded_by: null
-last_reviewed: "2026-10-06"
+last_reviewed: "2026-12-01"
 ---
 
 # Agent and UI parity
@@ -66,11 +69,11 @@ Given an Action succeeds through an agent, when the Page is opened, then it show
 
 ## Current evidence
 
-Ordinary collection setup has a bounded shared contract: create an empty collection, configure supported ordinary properties, save table views, edit rows, and move a collection to Trash or restore it. MCP callers use explicit target identities, revision checks, and idempotency keys. Setup receipts include canonical read-back and links; UI property and view edits use the same guarded actions. Source reads expose scoped metadata, while source writes and computed-property configuration remain outside this contract.
+Ordinary collection setup has a bounded shared contract: create an empty collection, configure supported ordinary properties, save table views, edit rows, patch many rows in one atomic call, and move a collection to Trash or restore it. MCP callers use explicit target identities, revision checks, and idempotency keys, and setup receipts include canonical read-back and links that agents can trust without reading the page back. Pages have the same recoverable Trash and restore path over MCP, with permanent deletion kept off it.
 
-Pages have the same recoverable cleanup path. MCP callers move a page and its sub-pages to Trash with the page's exact `updatedAt` and an idempotency key, list Trash, and restore the Trash root with its `trashedAt`. Collection pages route to the collection lifecycle, nested pages restore through their Trash root, and permanent deletion stays off MCP. The signed-in UI keeps its unguarded Trash and restore calls.
+Content keeps a parity matrix of 65 visible workflows, from sidebar navigation and page reads to suggested edits, forms, AI column fills, webhooks, source sync, comments, and version history. 58 are backed by shared Actions; the rest are host-only, client-only, or client-assisted with a written reason. Matrix tests fail when a listed Action disappears, an exception lacks a justification, or a priority workflow loses its coverage reference, and CI runs them as the Content parity job. Every Action an app's agent can call must also declare whether outside agents reach it over MCP, and a guard refuses new MCP parity gaps. Page owners can limit agents to reading or commenting on a page, and those limits apply to every agent write path.
 
-SDK integration tests exercise discovery, the setup and page Trash lifecycles, concurrent retries, stale revisions, permission changes, source redaction, and rejection of legacy MCP payloads. Database tests cover PGlite and PostgreSQL; UI adapter tests cover canonical receipt updates and queued edits. These checks establish this bounded implementation, not deployed acceptance or complete parity across Content. Per-capability real-interface proof and broader parity evaluations remain incomplete. This Capability remains `in_progress`.
+These checks establish a broad bounded implementation, not complete parity: four matrix rows still have no test coverage and seven are only partly covered, source writes and computed-property configuration stay outside the shared setup contract, and paired human and agent workflows lack real-interface proof. This Capability remains `in_progress`.
 
 ## Proof plan
 

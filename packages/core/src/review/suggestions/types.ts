@@ -7,6 +7,7 @@ export type SuggestionStatus =
   | "superseded"
   | "withdrawn";
 export type SuggestionDecision = "accepted" | "rejected";
+export type SuggestionAuthorSource = "mcp" | "a2a" | "agent";
 export interface SuggestionOperation {
   id?: string;
   ordinal: number;
@@ -30,6 +31,18 @@ export interface ResourceSuggestion {
   threadId: string;
   authorEmail: string | null;
   actorKind: "human" | "agent" | "system";
+  /**
+   * How an agent's suggestion arrived: over MCP, from another app's agent
+   * (`a2a`), or from the app's own agent. Null for people and for
+   * suggestions made before it was recorded.
+   */
+  authorSource?: SuggestionAuthorSource | null;
+  /**
+   * The MCP host the agent's client said it was, as a connect host id such as
+   * `claude-code` (see `mcpConnectHostLabel`). Null when the client named no
+   * host this app knows.
+   */
+  authorClient?: string | null;
   baseRevision: string;
   status: SuggestionStatus;
   summary: string;
@@ -71,6 +84,11 @@ export interface SuggestionContext {
    * that editor sent it. Adapters check it against the resource before use.
    */
   placement?: unknown;
+  /**
+   * Set when an accept is being undone. `operations`, and the suggestion's
+   * own, are then the ones `reopenOperations` returned.
+   */
+  reopening?: boolean;
 }
 export interface SuggestionDecisionContext {
   resourceType: string;
@@ -86,6 +104,11 @@ export interface SuggestionDecisionContext {
   proposalMemberIds?: string[];
   access: SuggestionAccess;
   ctx?: Record<string, unknown>;
+  /**
+   * Set when an accept is being undone, with `decision` "accepted": the
+   * decision writes `operations`, which `reopenOperations` returned.
+   */
+  reopening?: boolean;
 }
 export interface SuggestionDecisionRunOptions {
   /**
@@ -122,6 +145,19 @@ export interface SuggestionAdapter {
     coordination?: unknown;
   }): Promise<void> | void;
   apply(context: SuggestionContext): Promise<unknown> | unknown;
+  /**
+   * The operations that put back what accepting this suggestion changed, or
+   * null when its edit can't be undone. Reopening an accepted suggestion
+   * writes them through `coordinateDecision` and `apply`, as an accept, with
+   * `reopening` set; `apply` throws a `SuggestionStaleError` when the words
+   * they put back have changed since. Without this, accepted suggestions
+   * can't be reopened.
+   */
+  reopenOperations?(context: {
+    resourceType: string;
+    resourceId: string;
+    suggestion: ResourceSuggestion;
+  }): SuggestionOperation[] | null;
   describeOperation?(operation: SuggestionOperation): string;
   buildUrl?(resourceId: string, suggestionId: string): string;
 }

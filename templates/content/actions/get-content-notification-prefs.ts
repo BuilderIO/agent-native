@@ -21,6 +21,7 @@ export default defineAction({
   schema: z.object({}),
   http: { method: "GET" },
   readOnly: true,
+  mcpTool: false,
   run: async (_args, ctx): Promise<ContentNotificationPreferences> => {
     if (!ctx?.userEmail) fail("Not authenticated.", { statusCode: 401 });
     return getContentNotificationPreferences(

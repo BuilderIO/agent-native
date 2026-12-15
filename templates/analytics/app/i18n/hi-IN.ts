@@ -1,4 +1,12 @@
 export default {
+  composerSources: {
+    uploadFailed: "चुनी गई फ़ाइल अपलोड नहीं हो सकी।",
+    reference: "डैशबोर्ड का संदर्भ दें…",
+    group: "डैशबोर्ड",
+    authentication: "संदर्भ जोड़ने के लिए साइन इन करें।",
+    invalid: "भेजने से पहले एक मान्य संदर्भ चुनें।",
+    unavailable: "चुना गया संदर्भ अब उपलब्ध नहीं है। उसे हटाएँ या फिर से चुनें।",
+  },
   root: {
     whatsNew: "नया क्या है",
   },
@@ -930,6 +938,13 @@ export default {
     chartTypeFunnel: "फ़नल",
     chartTypeHeatmap: "हीटमैप",
     chartTypeCallout: "कॉलआउट",
+    chartTypeScatter: "स्कैटर",
+    chartTypeRadar: "रडार",
+    chartTypeRadialBar: "रेडियल बार",
+    chartTypeTreemap: "ट्रीमैप",
+    chartTypeSunburst: "सनबर्स्ट",
+    chartTypeSankey: "सैंकी",
+    chartTypeWaterfall: "वॉटरफ़ॉल",
     chartTypeSection: "अनुभाग",
     chartTypeExtension: "कस्टम विज़ुअलाइज़ेशन",
     failedToSavePanel: "पैनल सहेजने में विफल",
@@ -1150,6 +1165,7 @@ export default {
     monitoring: "मॉनिटरिंग - Analytics",
     agents: "एजेंट - Analytics",
     session: "सत्र रीप्ले - Analytics",
+    sessionReport: "सेशन रिपोर्ट - Analytics",
     tool: "उपकरण - Analytics",
     extensions: "एक्सटेंशन - Analytics",
     overview: "अवलोकन - Analytics",
@@ -1327,7 +1343,13 @@ export default {
     resetFilters: "फ़िल्टर रीसेट करें",
     collapseFilters: "फ़िल्टर संक्षिप्त करें",
     expandFilters: "फ़िल्टर का विस्तार करें",
+    collapseDescription: "विवरण संक्षिप्त करें",
+    expandDescription: "विवरण का विस्तार करें",
     drilldownChartPoints: "चार्ट के बिंदु",
+    drilldownMetricAggregateOnly:
+      "इस टाइल में कोई रिकॉर्ड क्वेरी नहीं है, इसलिए यहाँ टाइल की अपनी क्वेरी का नतीजा दिखाया गया है।",
+    chartCsvIncomplete:
+      "अधूरा निर्यात: क्वेरी ने अपनी पंक्तियों का केवल एक हिस्सा लौटाया।",
     drilldownPreviousPage: "चार्ट बिंदुओं का पिछला पृष्ठ",
     drilldownNextPage: "चार्ट बिंदुओं का अगला पृष्ठ",
     drilldownPageRange: "कुल {{total}} में से {{start}}–{{end}} दिखाए जा रहे हैं",
@@ -1346,6 +1368,8 @@ export default {
       "चार्ट {{chart}} दिखाता है, लेकिन {{total}} रिकॉर्ड मेल खाते हैं",
     drilldownAggregateOnly:
       "इस पैनल में केवल समेकित पंक्तियाँ हैं। क्लिक किए गए बिंदु से मेल खाने वाली पंक्तियाँ हाइलाइट की गई हैं।",
+    drilldownNoXValueAggregateOnly:
+      "यह पैनल बिना मान वाले बिंदु के रिकॉर्ड नहीं खोल सकता, इसलिए समेकित पंक्तियाँ दिखाता है। क्लिक किए गए बिंदु से मेल खाने वाली पंक्तियाँ हाइलाइट की गई हैं।",
     drilldownNoRecords: "कोई मेल खाता रिकॉर्ड नहीं",
     drilldownNoRecordsIncomplete:
       "कोई रिकॉर्ड लोड नहीं हुआ। परिणाम अधूरा है, इसलिए कुछ रिकॉर्ड अब भी मेल खा सकते हैं।",
@@ -1355,11 +1379,16 @@ export default {
     drilldownOverByteCap:
       "ये रिकॉर्ड {{gib}} GiB से ज़्यादा पढ़ेंगे, इसलिए लोड नहीं हुए। डैशबोर्ड के फ़िल्टर या तारीख की सीमा छोटी करें और फिर से कोशिश करें।",
     filterSeries: "Filter",
+    noXValue: "कोई मान नहीं",
     chartTimeRangeOverride: "इस चार्ट के लिए समय सीमा ओवरराइड करें",
     chartTimeRangeInherit: "डैशबोर्ड सीमा",
     hide: "Hide",
     show: "Show",
     saveAsView: "दृश्य के रूप में सहेजें",
+    unknownTraffic: "अज्ञात {{count}}",
+    unknownTrafficUnavailable: "अज्ञात की गिनती उपलब्ध नहीं",
+    unknownTrafficTip:
+      "पिछले {{days}} दिनों के ऐसे इवेंट जिनमें न होस्ट है और न कोई पहचाना गया परिवेश। इन्हें प्रोडक्शन में गिना जाता है।",
     viewNameRecentPlaceholder: "View name (e.g. 'Recent articles only')",
     to: "to",
     on: "On",
@@ -1642,6 +1671,10 @@ export default {
     hideEmptySessions: "खाली सत्र छिपाएँ",
     networkErrors: "नेटवर्क त्रुटियाँ",
     rageClicksFilter: "बार-बार क्लिक",
+    traffic: "ट्रैफ़िक",
+    allTraffic: "सारा ट्रैफ़िक",
+    productionTraffic: "प्रोडक्शन",
+    betaTraffic: "बीटा",
     visitors: "आगंतुक",
     allVisitors: "सभी आगंतुक",
     internalVisitors: "आंतरिक",
@@ -1803,6 +1836,27 @@ export default {
     emptyStepVisit: "ऐप खोलें",
     installSnippetTitle: "सत्र रीप्ले जोड़ें",
     backToSessions: "सत्रों पर वापस जाएँ",
+    createReport: "रिपोर्ट बनाएँ",
+    createReportTooltip:
+      "एजेंट से इस सेशन पर रिपोर्ट लिखवाएँ: क्या गलत हुआ, इसके मुख्य पल और इसे कैसे दोहराएँ।",
+    createReportMessage: "इस सेशन पर एक रिपोर्ट लिखें।",
+    reportCount: "रिपोर्ट ({{count}})",
+    reportsUnavailable: "रिपोर्ट उपलब्ध नहीं हैं",
+    reportNeedsLab: "सेशन रिपोर्ट सेशन ट्राइएज Lab का हिस्सा हैं।",
+    reportNotFound: "यह रिपोर्ट मौजूद नहीं है, या आपके साथ शेयर नहीं की गई है।",
+    reportLoadFailed: "यह रिपोर्ट लोड नहीं हो सकी: {{message}}",
+    reportBackToSession: "सेशन पर वापस जाएँ",
+    reportTitleLabel: "रिपोर्ट का शीर्षक",
+    reportSummaryLabel: "सारांश",
+    reportSummaryPlaceholder: "क्या गलत हुआ, और क्यों",
+    reportKeyMoments: "मुख्य पल",
+    reportReproSteps: "दोहराने के चरण",
+    reportErrorIssue: "त्रुटि इश्यू",
+    reportCommit: "कमिट",
+    reportNoCommit: "इस सेशन ने कोई कमिट रिपोर्ट नहीं किया",
+    reportSaveFailed: "रिपोर्ट सेव नहीं हो सकी: {{message}}",
+    reportDelete: "रिपोर्ट मिटाएँ",
+    reportDeleteTitle: "यह रिपोर्ट मिटाएँ? इसके एजेंट लिंक काम करना बंद कर देंगे।",
     copyForAgent: "एजेंट के लिए कॉपी करें",
     copyForAgentTooltip:
       "एक अस्थायी निजी लिंक कॉपी करें जिसे एजेंट इस रीप्ले का निरीक्षण करने के लिए उपयोग कर सकता है।",
@@ -2056,6 +2110,10 @@ export default {
     flagsUnavailable: "फ़ीचर फ़्लैग उपलब्ध नहीं हैं",
     flagsUnreachable:
       "वर्कस्पेस डायरेक्टरी तक नहीं पहुँचा जा सका। कनेक्शन उपलब्ध होने पर फिर कोशिश करें।",
+    verifiedFlagChangeOrg:
+      "{{time}} पर सत्यापित: {{app}} में {{flag}} इस संगठन के लिए {{availability}} पर सेट है।",
+    verifiedFlagChangeGlobal:
+      "{{time}} पर सत्यापित: {{app}} में {{flag}} सभी संगठनों के लिए {{availability}} पर सेट है।",
     flagsEmpty: "किसी वर्कस्पेस ऐप ने फ़्लैग की सूचना नहीं दी",
     flagsEmptyDetail: "कनेक्टेड ऐप तैयार होने पर पंजीकृत फ़्लैग यहाँ दिखाई देंगे।",
     flagsNotReady: "यह ऐप {{status}} है; इसकी फ़्लैग स्थिति को बंद नहीं माना जाता।",
@@ -2172,12 +2230,7 @@ export default {
     scheduleFailed: "शेड्यूल सहेजा नहीं जा सका।",
     saving: "सहेजा जा रहा है…",
     saveSchedule: "शेड्यूल सहेजें",
-    dbtRepository: "dbt रिपॉज़िटरी",
-    repository: "रिपॉज़िटरी",
-    repositoryReadFailed: "रिपॉज़िटरी लोड नहीं हो सकी।",
     notSet: "सेट नहीं है",
-    saveRepository: "रिपॉज़िटरी सहेजें",
-    repositoryFailed: "रिपॉज़िटरी सहेजी नहीं जा सकी।",
     runRunning: "चल रहा है",
     runSucceeded: "सफल",
     runFailed: "विफल",
@@ -2189,6 +2242,15 @@ export default {
     noRuns: "अभी तक कोई इंडेक्स बिल्ड नहीं चला है।",
     dictionary: "डिक्शनरी",
     dbtStatus: "स्थिति",
+    dbtMcp: "dbt MCP",
+    dbtMcpEndpoint: "एंडपॉइंट",
+    dbtMcpAvailable: "एजेंट के लिए उपलब्ध",
+    dbtMcpUnavailable: "उपलब्ध नहीं",
+    dbtMcpNeedsConnection: "एक काम करने वाला Semantic Layer कनेक्शन चाहिए।",
+    dbtMcpUnsupportedHost:
+      "Semantic Layer URL किसी dbt Cloud खाता होस्ट का नाम नहीं देता।",
+    dbtMcpSeveralConnections:
+      "Analytics को कई dbt कनेक्शन दिए गए हैं, इसलिए एजेंट तय नहीं कर सकता कि किस खाते का MCP इस्तेमाल करे। केवल एक रखें।",
     dbtEnvironmentId: "एनवायरनमेंट ID",
     dbtEnvironmentPlaceholder: "उदाहरण: 123456",
     dbtSemanticLayerUrl: "Semantic Layer बेस URL",
@@ -2198,11 +2260,20 @@ export default {
     dbtDisabled: "बंद है",
     dbtAdminOnly: "इस कनेक्शन को केवल संगठन के एडमिन बदल सकते हैं।",
     dbtReadFailed: "dbt कनेक्शन लोड नहीं हो सका।",
+    dbtConnectionRestricted:
+      "Analytics का एक dbt कनेक्शन अन्य लोगों तक सीमित है, इसलिए आप इसे यहाँ देख या बदल नहीं सकते। कोई एडमिन वर्कस्पेस की कनेक्शन सेटिंग्स में इसकी पहुँच बदल सकता है।",
     dbtSeveralConnections:
       "Analytics को कई dbt कनेक्शन की अनुमति है, इसलिए यह पैनल उनमें से किसी एक को संपादित नहीं कर सकता। सेटिंग्स → इंटीग्रेशन में अतिरिक्त कनेक्शन हटाकर केवल एक रखें।",
     dbtSave: "कनेक्शन सहेजें",
     dbtChecking: "जाँच हो रही है",
     dbtSaveFailed: "dbt कनेक्शन सहेजा नहीं जा सका।",
+    dbtDisconnect: "डिस्कनेक्ट करें",
+    dbtDisconnectTitle: "dbt Cloud डिस्कनेक्ट करें?",
+    dbtDisconnectDescription:
+      "Analytics इस dbt खाते का उपयोग बंद कर देता है, और संगठन का dbt टोकन हटा दिया जाता है, जब तक कि किसी दूसरे ऐप का dbt कनेक्शन अभी भी उसका उपयोग न कर रहा हो। किसी दूसरे dbt खाते का उपयोग करने के लिए, बाद में उसे फिर से सेट अप करें।",
+    dbtDisconnectFailed: "dbt Cloud डिस्कनेक्ट नहीं हो सका।",
+    dbtTokenCleanupFailed:
+      "dbt Cloud डिस्कनेक्ट हो गया है, लेकिन उसका सहेजा गया टोकन हटाया नहीं जा सका। इसे हटाने के लिए फिर से डिस्कनेक्ट करें।",
   },
   dataNotes: {
     since: "{{date}} से",
@@ -2214,6 +2285,15 @@ export default {
     addedBy: "{{email}} ने जोड़ा",
     more: "+{{count}} और",
     flagLabel: "डेटा नोट्स",
+  },
+  citedIn: {
+    menu: "यहाँ उद्धृत",
+    menuTooltip: "इस डैशबोर्ड के चार्ट वाले Content पेज",
+    empty:
+      "अभी तक ऐसा कोई Content पेज नहीं है जिसे आप खोल सकें और जिसमें इस डैशबोर्ड के चार्ट हों",
+    unavailable: "Content से संपर्क नहीं हो सका। एक मिनट में फिर से कोशिश करें।",
+    untitledPage: "शीर्षकहीन",
+    more: "Content ने केवल हाल ही में संपादित पेज जाँचे हैं, इसलिए और पेज हो सकते हैं।",
   },
   annotations: {
     menu: "एनोटेशन",

@@ -68,19 +68,11 @@ describe("AgentSuggestionBar", () => {
     expect(buttons).toHaveLength(2);
     expect(bar?.className).toContain("py-2");
     expect(bar?.className).toContain("min-w-0");
-    expect(buttons[0]?.className).toContain("rounded-full");
-    expect(buttons[0]?.className).toContain("whitespace-nowrap");
-    expect(buttons[0]?.className).not.toContain("max-w-");
-    expect(buttons[0]?.className).toContain("text-foreground");
-    expect(buttons[0]?.className).not.toContain("text-foreground/80");
-    expect(buttons[0]?.className).toContain("border-border");
-    expect(buttons[0]?.className).toContain("hover:bg-accent");
-    expect(buttons[0]?.className).toContain("focus-visible:ring-inset");
-    expect(buttons[0]?.querySelector("span")?.className).not.toContain(
-      "truncate",
-    );
-    expect(buttons[0]?.className).toContain("bg-transparent");
-    expect(buttons[0]?.className).not.toContain("bg-muted/55");
+    // oracle-change: Base UI now owns the chip typography, shape, fill and padding. Assert the variant and size rather than legacy classes.
+    expect(buttons[0]?.dataset.variant).toBe("outline");
+    expect(buttons[0]?.dataset.size).toBe("md");
+    // oracle-change: Base UI draws an outline, so its offset must keep focus inside the scroller.
+    expect(buttons[0]?.className).toContain("focus-visible:-outline-offset-2");
     const scroller = container.querySelector(
       '[data-agent-suggestion-scroller="true"]',
     );
@@ -104,9 +96,7 @@ describe("AgentSuggestionBar", () => {
     });
 
     const button = container.querySelector("button");
-    expect(button?.className).toContain("h-8");
-    expect(button?.className).toContain("px-3");
-    expect(button?.className).toContain("text-sm");
+    expect(button?.dataset.size).toBe("lg");
   });
 
   it("keeps tracked home suggestions as centered compact chips and reports clicks", () => {
@@ -150,11 +140,7 @@ describe("AgentSuggestionBar", () => {
     expect(track?.className).toContain("flex-nowrap");
     expect(track?.className).toContain("items-center");
     expect(track?.className).not.toContain("flex-wrap");
-    expect(buttons[1]?.className).toContain("h-6");
-    expect(buttons[1]?.className).toContain("px-2.5");
-    expect(buttons[1]?.className).toContain("text-center");
-    expect(buttons[1]?.className).toContain("whitespace-nowrap");
-    expect(buttons[1]?.className).toContain("justify-center");
+    expect(buttons[1]?.dataset.size).toBe("md");
     expect(buttons[1]?.querySelector("span")?.textContent).toBe(
       "Second prompt",
     );
@@ -220,5 +206,59 @@ describe("AgentSuggestionBar", () => {
     );
     expect(track?.className).toContain("flex-nowrap");
     expect(track?.className).toContain("h-6");
+  });
+
+  // The filled variant renders after-composer prompt cards as filled 28px
+  // rows at ~6px radius, stacked one per row with an 8px gap. "pill" stays the
+  // default so every existing host keeps the same look.
+  it("renders filled stacked rows when the host asks for the filled variant", () => {
+    act(() => {
+      root.render(
+        <AgentSuggestionBar
+          ariaLabel="Suggested prompts"
+          suggestions={["First", "Second", "Third"]}
+          layout="stacked"
+          variant="filled"
+          onSelect={() => {}}
+        />,
+      );
+    });
+
+    const bar = container.querySelector('[data-agent-suggestion-bar="true"]');
+    expect(bar?.getAttribute("data-agent-suggestion-variant")).toBe("filled");
+    const track = container.querySelector<HTMLElement>(
+      '[data-agent-suggestion-track="true"]',
+    );
+    expect(track?.className).toContain("flex-col");
+    expect(track?.className).toContain("items-center");
+    expect(track?.className).toContain("gap-2");
+    for (const button of container.querySelectorAll("button")) {
+      expect(button.dataset.variant).toBe("soft");
+      expect(button.dataset.size).toBe("md");
+    }
+    const scroller = container.querySelector<HTMLElement>(
+      '[data-agent-suggestion-scroller="true"]',
+    );
+    expect(scroller?.className).toContain("overflow-visible");
+    expect(scroller?.className).not.toContain("overflow-x-auto");
+  });
+
+  it("keeps the outlined pill variant by default", () => {
+    act(() => {
+      root.render(
+        <AgentSuggestionBar
+          ariaLabel="Suggested prompts"
+          suggestions={["First"]}
+          onSelect={() => {}}
+        />,
+      );
+    });
+
+    const bar = container.querySelector('[data-agent-suggestion-bar="true"]');
+    expect(bar?.getAttribute("data-agent-suggestion-variant")).toBe("pill");
+    const button = container.querySelector("button");
+    expect(button?.dataset.size).toBe("md");
+    expect(button?.dataset.variant).toBe("outline");
+    expect(button?.dataset.radius).toBe("full");
   });
 });

@@ -136,12 +136,14 @@ const {
   requestResourceAccess,
   resolveLinkStatus,
 } = await import("./access-requests.js");
-const { deleteAccessRequest, ensureTable } =
+const { deleteAccessRequest, deleteAccessRequestsForResource, ensureTable } =
   await import("./access-request-store.js");
 
 const requestableType = "qa-request-doc";
 const closedType = "qa-request-closed";
 const orgOnlyType = "qa-request-org-only";
+const selectiveType = "qa-request-selective";
+const takesNoRequests = new Set(["managed-elsewhere"]);
 const ownerEmail = "owner+request@example.com";
 const adminEmail = "admin+request@example.com";
 const editorEmail = "editor+request@example.com";
@@ -236,7 +238,7 @@ async function errorOf(promise: Promise<unknown>) {
 }
 
 beforeAll(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   await pglite.exec(`
     CREATE TABLE qa_request_docs (
       id TEXT PRIMARY KEY,
@@ -286,6 +288,11 @@ beforeAll(async () => {
     type: orgOnlyType,
     accessRequests: true,
     requireOrgMemberForUserShares: true,
+  });
+  registerShareableResource({
+    ...base,
+    type: selectiveType,
+    accessRequests: (doc) => !takesNoRequests.has(String(doc.id)),
   });
 });
 
@@ -357,6 +364,93 @@ describe("resolveLinkStatus", () => {
         resolveLinkStatus(requestableType, "doc"),
       ),
     ).toEqual({ state: "denied", canRequest: true });
+  });
+});
+
+describe("a registration that takes requests for some resources", () => {
+  it("offers and accepts requests only for the resources it names", async () => {
+    await insertDoc("doc");
+    await insertDoc("managed-elsewhere");
+
+    expect(
+      await as(outsiderEmail, () => resolveLinkStatus(selectiveType, "doc")),
+    ).toEqual({ state: "denied", canRequest: true });
+    expect(
+      await as(outsiderEmail, () =>
+        resolveLinkStatus(selectiveType, "managed-elsewhere"),
+      ),
+    ).toEqual({ state: "denied" });
+    expect(
+      await errorOf(
+        as(outsiderEmail, () =>
+          requestResourceAccess({
+            resourceType: selectiveType,
+            resourceId: "managed-elsewhere",
+          }),
+        ),
+      ),
+    ).toMatchObject({ errorCode: "access_requests_unsupported" });
+    expect(await requestRow("managed-elsewhere")).toBeUndefined();
+    expect(notifyWithDelivery).not.toHaveBeenCalled();
+  });
+
+  it("stops listing, keeping and approving a request once its resource takes none", async () => {
+    await insertDoc("later");
+    const ask = () =>
+      as(outsiderEmail, () =>
+        requestResourceAccess({
+          resourceType: selectiveType,
+          resourceId: "later",
+        }),
+      );
+    expect(await ask()).toMatchObject({ state: "requested", sent: true });
+    const row = await requestRow("later");
+
+    takesNoRequests.add("later");
+    try {
+      expect(
+        await as(outsiderEmail, () =>
+          resolveLinkStatus(selectiveType, "later"),
+        ),
+      ).toEqual({ state: "denied" });
+      expect(await errorOf(ask())).toMatchObject({
+        errorCode: "access_requests_unsupported",
+      });
+      expect(
+        await as(ownerEmail, () =>
+          listResourceAccessRequests(selectiveType, "later"),
+        ),
+      ).toEqual({ requests: [], hasMore: false });
+      expect(
+        await errorOf(
+          as(ownerEmail, () =>
+            approveAccessRequest({
+              requestId: row?.id,
+              generation: row?.generation,
+              role: "viewer",
+            }),
+          ),
+        ),
+      ).toMatchObject({ errorCode: "access_requests_unsupported" });
+      expect(await shareRole("later", outsiderEmail)).toBeNull();
+    } finally {
+      takesNoRequests.delete("later");
+    }
+  });
+});
+
+describe("deleteAccessRequestsForResource", () => {
+  it("removes every request for one resource and leaves the others", async () => {
+    await insertDoc("doc");
+    await insertDoc("other");
+    await requestAs(outsiderEmail, "doc");
+    await requestAs(editorEmail, "doc");
+    await requestAs(outsiderEmail, "other");
+
+    await deleteAccessRequestsForResource(requestableType, "doc");
+
+    expect(await requestRow("doc")).toBeUndefined();
+    expect(await requestRow("other")).toMatchObject({ state: "pending" });
   });
 });
 

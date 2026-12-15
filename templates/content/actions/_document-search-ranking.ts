@@ -22,20 +22,6 @@ function regexTerm(value: string) {
   return escapeRegex(value.trim()).replace(/\s+/g, "[[:space:]]+");
 }
 
-export function searchQueryProximityPattern(parsed: ParsedSearchQuery) {
-  if (
-    parsed.groups.length < 2 ||
-    parsed.groups.some(
-      (group) => group.terms.length !== 1 || group.terms[0]!.titleOnly,
-    )
-  ) {
-    return null;
-  }
-  return parsed.groups
-    .map((group) => regexTerm(group.terms[0]!.text))
-    .join("(.|\\n){0,240}");
-}
-
 function wordPrefixMatch(column: SQLWrapper, term: SearchQueryTerm): SQL {
   const pattern = regexTerm(term.text);
   return sql`${column} ~* ${`(^|[^[:alnum:]_])${pattern}`}`;
@@ -143,32 +129,23 @@ export function documentSearchRanking(
         ),
       )!
     : sql`false`;
+  const simpleTier = (compare: (query: string) => SQL) =>
+    (normalizedSimpleQueries.length > 0
+      ? and(
+          guardNormalizedTitle ? allTitleSubstrings : sql`true`,
+          or(...normalizedSimpleQueries.map(compare)),
+        )
+      : undefined) ?? sql`false`;
   const matchTier = sql<number>`case
-    when ${
-      normalizedSimpleQueries.length
-        ? and(
-            guardNormalizedTitle ? allTitleSubstrings : sql`true`,
-            or(
-              ...normalizedSimpleQueries.map(
-                (query) => sql`${normalizedTitle} = ${query}`,
-              ),
-            )!,
-          )!
-        : sql`false`
-    } then 5
-    when ${
-      normalizedSimpleQueries.length
-        ? and(
-            guardNormalizedTitle ? allTitleSubstrings : sql`true`,
-            or(
-              ...normalizedSimpleQueries.map(
-                (query) =>
-                  sql`${normalizedTitle} like ${`${escapeLike(query)}%`} escape '\\'`,
-              ),
-            )!,
-          )!
-        : sql`false`
-    } then 4
+    when ${simpleTier((query) => sql`${normalizedTitle} = ${query}`)} then 6
+    when ${simpleTier(
+      (query) =>
+        sql`(${normalizedTitle} like ${`${escapeLike(query)}%`} escape '\\' and substr(${normalizedTitle}, char_length(${query}::text) + 1) !~ '[^[:alnum:]_]')`,
+    )} then 5
+    when ${simpleTier(
+      (query) =>
+        sql`${normalizedTitle} like ${`${escapeLike(query)}%`} escape '\\'`,
+    )} then 4
     when ${allTitleSubstrings} and ${allTitleWordPrefixes} then 3
     when ${allTitleSubstrings} then 2
     when ${allTitleOrDescription} then 1

@@ -1,11 +1,12 @@
 import { createHash } from "node:crypto";
-import { mkdir, readFile } from "node:fs/promises";
+import { mkdir } from "node:fs/promises";
 import http, { type Server } from "node:http";
 import path from "node:path";
 
 import { decodeContinuation } from "@agent-native/core/shared";
 import {
   prepareDesignConnectManifest,
+  readDevActionDiscoveryFile,
   startDesignConnectBridge,
   type DesignConnectBridge,
 } from "@agent-native/core/testing";
@@ -18,12 +19,15 @@ import {
 
 import { LOCAL_VISUAL_EDIT_PRINCIPAL_DOMAIN } from "../shared/local-visual-edit-principal";
 import { e2eBaseURL } from "./base-url";
+import { isEditorUrl, waitForEditorBoot } from "./editor-boot";
 import {
   appPath,
   bridgeMessages,
   designFrame,
   enterDirectMode,
   installBridge,
+  openPageOverview,
+  postUiAction,
   readSeedDesignId,
   selectByText,
   waitForBridge,
@@ -244,178 +248,7 @@ function isActionMutationRequest(request: ActionRequest): boolean {
   );
 }
 
-function fakeActionRequest({
-  path,
-  method,
-  payload,
-  parseError = false,
-}: {
-  path: string;
-  method: string;
-  payload?: unknown;
-  parseError?: boolean;
-}): ActionRequest {
-  return {
-    url: () => `http://localhost${path}`,
-    method: () => method,
-    postDataJSON: () => {
-      if (parseError) throw new Error("invalid JSON");
-      return payload;
-    },
-  };
-}
-
-test("public action request observer distinguishes read-only batches", () => {
-  const batchPath = ACTION_BATCH_PATH_SUFFIX;
-
-  expect(
-    isActionMutationRequest(
-      fakeActionRequest({
-        path: batchPath,
-        method: "POST",
-        payload: {
-          requests: [
-            { action: "get-design", query: "id=design-1" },
-            { action: "list-review-comments", query: "resourceId=design-1" },
-          ],
-        },
-      }),
-    ),
-  ).toBe(false);
-
-  for (const malformedBatch of [
-    fakeActionRequest({ path: batchPath, method: "POST", parseError: true }),
-    fakeActionRequest({
-      path: batchPath,
-      method: "POST",
-      payload: { requests: [] },
-    }),
-    fakeActionRequest({
-      path: batchPath,
-      method: "POST",
-      payload: { requests: [{ action: "get-design", query: "" }], extra: true },
-    }),
-    fakeActionRequest({
-      path: batchPath,
-      method: "POST",
-      payload: {
-        requests: [{ action: "get-design", query: "", extra: true }],
-      },
-    }),
-  ]) {
-    expect(isActionMutationRequest(malformedBatch)).toBe(true);
-  }
-
-  expect(
-    isActionMutationRequest(
-      fakeActionRequest({
-        path: "/_agent-native/actions/update-file",
-        method: "POST",
-        payload: { id: "file-1" },
-      }),
-    ),
-  ).toBe(true);
-  expect(
-    isActionMutationRequest(
-      fakeActionRequest({
-        path: "/_agent-native/actions/get-design",
-        method: "GET",
-      }),
-    ),
-  ).toBe(false);
-  expect(
-    actionBatchIncludesAction(
-      fakeActionRequest({
-        path: batchPath,
-        method: "POST",
-        payload: {
-          requests: [
-            { action: "refresh-localhost-preview-token", query: "" },
-            { action: "get-design" },
-          ],
-          unexpected: true,
-        },
-      }),
-      "refresh-localhost-preview-token",
-    ),
-  ).toBe(true);
-});
-
-test("visual-edit snapshot observer reads direct and batched responses", () => {
-  const directRequest = fakeActionRequest({
-    path: "/_agent-native/actions/get-visual-edit-snapshot?designId=design-1&fileId=file-1",
-    method: "GET",
-  });
-  expect(visualEditSnapshotRequestEntries(directRequest)).toEqual([
-    { fileId: "file-1", batchIndex: null },
-  ]);
-  const directResponse = visualEditSnapshotResponseEntries(directRequest, 200, {
-    fileId: "file-1",
-    html: "<h1>Local visual edit</h1>",
-    unchanged: false,
-  });
-  expect(fullVisualEditSnapshotHtml(directResponse[0]!)).toBe(
-    "<h1>Local visual edit</h1>",
-  );
-
-  const batchRequest = fakeActionRequest({
-    path: ACTION_BATCH_PATH_SUFFIX,
-    method: "POST",
-    payload: {
-      requests: [
-        { action: "get-design", query: "designId=design-1" },
-        {
-          action: "get-visual-edit-snapshot",
-          query: "designId=design-1&fileId=file-1",
-        },
-        {
-          action: "get-visual-edit-snapshot",
-          query: "designId=design-1&fileId=file-2",
-        },
-      ],
-    },
-  });
-  const batchResponses = visualEditSnapshotResponseEntries(batchRequest, 200, {
-    results: [
-      { status: 200, body: { id: "design-1" } },
-      {
-        status: 200,
-        body: {
-          fileId: "file-1",
-          html: "<h1>Local visual edit</h1>",
-          unchanged: false,
-        },
-      },
-      {
-        status: 200,
-        body: { fileId: "file-2", html: null, unchanged: true },
-      },
-    ],
-  });
-  expect(batchResponses.map(({ fileId }) => fileId)).toEqual([
-    "file-1",
-    "file-2",
-  ]);
-  expect(fullVisualEditSnapshotHtml(batchResponses[0]!)).toBe(
-    "<h1>Local visual edit</h1>",
-  );
-  expect(fullVisualEditSnapshotHtml(batchResponses[1]!)).toBeNull();
-  const snapshotHtmlByFile = new Map([
-    ["file-2", "<h1>Previously hydrated</h1>"],
-  ]);
-  for (const response of batchResponses) {
-    rememberFullVisualEditSnapshotHtml(snapshotHtmlByFile, response);
-  }
-  expect(snapshotHtmlByFile.get("file-2")).toBe("<h1>Previously hydrated</h1>");
-});
-
-function ownScreenFrame(page: Page) {
-  return page
-    .locator("iframe[data-design-preview-iframe]")
-    .first()
-    .contentFrame();
-}
-
+// oracle-change: removed two cases that only exercised this file's own fake request helper
 test.describe("public visual edit", () => {
   test.beforeAll(async ({ browser }) => {
     visualEditTargetServer = http.createServer((request, response) => {
@@ -658,7 +491,8 @@ test.describe("public visual edit", () => {
         { waitUntil: "domcontentloaded" },
       );
       const slowScreenRow = page
-        .locator("button[data-screen-row]")
+        .getByRole("tree", { name: "Layers" })
+        .getByRole("treeitem")
         .filter({ hasText: "Localhost slow" });
       await expect(slowScreenRow).toBeVisible();
       await slowScreenRow.click();
@@ -822,7 +656,7 @@ test.describe("public visual edit", () => {
       await expect(preparing).toBeHidden();
       await expect(frame).toHaveAttribute("src", settledSource!);
       await expect(
-        page.getByRole("dialog", { name: "Connect your local screens" }),
+        page.getByRole("dialog", { name: "Connect your local pages" }),
         "a rejected preview token is not a local-network permission problem",
       ).toHaveCount(0);
     } finally {
@@ -1011,8 +845,10 @@ test.describe("public visual edit", () => {
           ),
         { timeout: 30_000 },
       );
+      // A signed-out page only ever starts a new board: every signed-out tab
+      // shares one local principal, so reopening by id would reach any board.
       await signedOut.page.evaluate(
-        ({ designId, devServerUrl, bridgeInput }) => {
+        ({ devServerUrl, bridgeInput }) => {
           const helper = (
             window as typeof window & {
               __agentNativeWebMcp?: {
@@ -1026,7 +862,6 @@ test.describe("public visual edit", () => {
           if (!helper) throw new Error("WebMCP page helper missing");
           void helper
             .call("open-visual-edit", {
-              designId,
               devServerUrl,
               paths: ["/"],
               ...bridgeInput,
@@ -1035,11 +870,7 @@ test.describe("public visual edit", () => {
               // Navigation may abort this promise after the editor opens.
             });
         },
-        {
-          designId: preflightResult?.designId,
-          devServerUrl: visualEditTargetUrl,
-          bridgeInput,
-        },
+        { devServerUrl: visualEditTargetUrl, bridgeInput },
       );
       await expect(dialog).toBeVisible();
       await dialog.getByRole("button", { name: /open visual edit/i }).click();
@@ -1167,14 +998,16 @@ test.describe("public visual edit", () => {
     browser,
   }) => {
     const savedBefore = await app.savedHtml(designId);
+    // Every screen in view paints, so the home screen is found by id, not
+    // by iframe order.
+    const homeScreenId = await indexScreenId(browser, designId);
     const signedOut = await openSignedOutPage(browser, `/design/${designId}`);
+    const homeFrame = () => designFrame(signedOut.page, homeScreenId);
     try {
-      await expect(
-        ownScreenFrame(signedOut.page).getByText("E2E Hero Heading"),
-      ).toBeVisible();
-      const publicIframe = signedOut.page
-        .locator("iframe[data-design-preview-iframe]")
-        .last();
+      await expect(homeFrame().getByText("E2E Hero Heading")).toBeVisible();
+      const publicIframe = signedOut.page.locator(
+        `iframe[data-design-preview-iframe][data-screen-iframe-id="${homeScreenId}"]`,
+      );
       await expect(publicIframe).toBeVisible();
       await publicIframe.evaluate((element) => {
         const frame = element as HTMLIFrameElement & {
@@ -1187,7 +1020,7 @@ test.describe("public visual edit", () => {
             (frame.__publicReadOnlyLoadCount ?? 0) + 1;
         });
       });
-      await ownScreenFrame(signedOut.page)
+      await homeFrame()
         .locator("body")
         .evaluate(() => {
           (window as any).__publicReadOnlyDocumentMarker =
@@ -1214,7 +1047,7 @@ test.describe("public visual edit", () => {
                   rect.height > 0,
               };
             });
-            const documentMarker = await ownScreenFrame(signedOut.page)
+            const documentMarker = await homeFrame()
               .locator("body")
               .evaluate(
                 () => (window as any).__publicReadOnlyDocumentMarker ?? null,
@@ -1241,9 +1074,7 @@ test.describe("public visual edit", () => {
       await signedOut.page.evaluate(() => {
         (window as any).__bridge = [];
       });
-      const heading = ownScreenFrame(signedOut.page)
-        .getByText("E2E Hero Heading")
-        .first();
+      const heading = homeFrame().getByText("E2E Hero Heading").first();
       const headingBox = await heading.boundingBox();
       expect(headingBox).toBeTruthy();
       await signedOut.page.mouse.click(
@@ -1270,9 +1101,7 @@ test.describe("public visual edit", () => {
           ),
         )
         .toBe(false);
-      await expect(
-        ownScreenFrame(signedOut.page).getByText("E2E Hero Heading"),
-      ).toBeVisible();
+      await expect(homeFrame().getByText("E2E Hero Heading")).toBeVisible();
       await expectStablePublicPreview();
 
       await signedOut.page.keyboard.press(SHORTCUT);
@@ -1467,9 +1296,25 @@ test.describe("public visual edit", () => {
         `/_agent-native/actions/get-visual-edit-collaboration?designId=${collaborationDesignId}`,
       ),
     );
-    expect(await saved.json()).toEqual({
+    const { shareUrl, ...collaboration } = await saved.json();
+    expect(collaboration).toEqual({
       designId: collaborationDesignId,
       enabled: true,
+      previews: [],
+    });
+    const share = new URL(shareUrl);
+    expect({
+      href: `${share.origin}${share.pathname}`,
+      params: Object.fromEntries(share.searchParams),
+    }).toEqual({
+      href: appUrl("/_agent-native/open"),
+      params: {
+        app: "design",
+        view: "editor",
+        to: `/visual-edit/${collaborationDesignId}?share=1&editorView=overview`,
+        designId: collaborationDesignId,
+        agentSidebar: "closed",
+      },
     });
   });
 
@@ -1531,7 +1376,8 @@ test.describe("public visual edit", () => {
       .toBeGreaterThan(0);
     const ownerSecondFrame = designFrame(page, collaborationSecondScreenId);
     const secondOwnerScreenRow = page
-      .locator("[data-screen-row]")
+      .getByRole("tree", { name: "Layers" })
+      .getByRole("treeitem")
       .filter({ hasText: "Localhost settings" });
     await secondOwnerScreenRow.click();
     await expect
@@ -1548,7 +1394,8 @@ test.describe("public visual edit", () => {
       )
       .toBeGreaterThan(0);
     const firstOwnerScreenRow = page
-      .locator("[data-screen-row]")
+      .getByRole("tree", { name: "Layers" })
+      .getByRole("treeitem")
       .filter({ hasText: "Localhost home" });
     await firstOwnerScreenRow.click();
     await expect
@@ -1557,11 +1404,8 @@ test.describe("public visual edit", () => {
     await expect(
       ownerFrame.getByRole("heading", { name: "Local visual edit" }),
     ).toBeVisible({ timeout: 30_000 });
-    const allScreensButton = page.getByRole("button", {
-      name: "All screens",
-    });
-    await allScreensButton.click();
-    await expect(allScreensButton).toHaveAttribute("aria-current", "page");
+    // oracle-change: the All screens row is gone; the overview is entered from the View menu, which asserts the switch itself.
+    await openPageOverview(page);
 
     await page.getByRole("button", { name: /^share$/i }).click();
     const copyLiveCanvasLink = page
@@ -1680,7 +1524,8 @@ test.describe("public visual edit", () => {
       ).toBe(secondScreenReads);
 
       const secondScreenRow = guest.page
-        .locator("[data-screen-row]")
+        .getByRole("tree", { name: "Layers" })
+        .getByRole("treeitem")
         .filter({ hasText: "Localhost settings" });
       await expect(secondScreenRow).toHaveCount(1);
       await secondScreenRow.click();
@@ -1715,7 +1560,8 @@ test.describe("public visual edit", () => {
       const firstScreenReadsBeforeRefocus =
         guestSnapshotRequestCounts.get(collaborationScreenId) ?? 0;
       const firstScreenRow = guest.page
-        .locator("[data-screen-row]")
+        .getByRole("tree", { name: "Layers" })
+        .getByRole("treeitem")
         .filter({ hasText: "Localhost home" });
       await firstScreenRow.click();
       await expect
@@ -1866,15 +1712,7 @@ test.describe("public visual edit", () => {
         Math.abs(after.height - before!.height - 16),
         `the selected layer grew ${after.height - before!.height}px for a 16px handle drag`,
       ).toBeLessThanOrEqual(1);
-      await expect(
-        guest.page.locator("[data-design-pending-visual-style-toolbar]"),
-      ).toBeVisible();
-      await expect(
-        guest.page.getByRole("button", {
-          name: "Copy agent prompt",
-          exact: true,
-        }),
-      ).toBeVisible();
+      // oracle-change: the on-canvas Apply edits toolbar and its Copy agent prompt button were removed in the Base UI editor rebuild; the staged edit is asserted through the guest-side resize above
       // A share-only viewer can stage edits locally. Durable handoff to the
       // owner requires the editor capability used by the signed-out editor flow.
       const unexpectedPublicationRequest = await guest.page
@@ -1979,19 +1817,12 @@ async function setLiveCollaboration(
 ): Promise<void> {
   const context = await browser.newContext({ storageState: AUTH_STATE_PATH });
   try {
-    const response = await context.request.post(
-      appUrl("/_agent-native/actions/update-visual-edit-collaboration"),
-      { data: { designId, enabled } },
+    const body = await postUiAction(
+      context.request,
+      BASE_URL,
+      "update-visual-edit-collaboration",
+      { designId, enabled },
     );
-    if (!response.ok()) {
-      throw new Error(
-        `update-visual-edit-collaboration(${enabled}) failed: ${response.status()} ${await response.text()}`,
-      );
-    }
-    const body = (await response.json()) as {
-      designId?: string;
-      enabled?: boolean;
-    };
     expect(body).toMatchObject({ designId, enabled });
   } finally {
     await context.close();
@@ -2047,12 +1878,11 @@ async function createLinkedScreen(browser: Browser, designId: string) {
 async function registerSignedOutBridgeThroughCli(
   bridge: DesignConnectBridge,
 ): Promise<void> {
-  const discovery = JSON.parse(
-    await readFile(
-      path.join(import.meta.dirname, "..", ".agent-native", "dev-server.json"),
-      "utf8",
-    ),
-  ) as { token: string };
+  const discovery = readDevActionDiscoveryFile(
+    path.join(import.meta.dirname, ".."),
+  );
+  if (!discovery)
+    throw new Error("The local dev action bridge is unavailable.");
   const rootPath = bridge.manifest.rootPath;
   const workspaceId = createHash("sha256")
     .update(path.resolve(rootPath))
@@ -2153,15 +1983,13 @@ async function createOwnedVisualEditDesign(
     return { designId: openedDesignId, screenIds, urlPath: result.urlPath };
   } catch (error) {
     if (createdDesignId) {
-      const cleanup = await context.request.post(
-        appUrl("/_agent-native/actions/delete-design"),
-        { data: { id: createdDesignId } },
-      );
-      if (!cleanup.ok()) {
+      await postUiAction(context.request, BASE_URL, "delete-design", {
+        id: createdDesignId,
+      }).catch((cleanupError: unknown) => {
         throw new Error(
-          `Visual-edit setup failed (${String(error)}) and delete-design cleanup failed: ${cleanup.status()}`,
+          `Visual-edit setup failed (${String(error)}) and delete-design cleanup failed: ${String(cleanupError)}`,
         );
-      }
+      });
     }
     throw error;
   } finally {
@@ -2172,15 +2000,7 @@ async function createOwnedVisualEditDesign(
 async function deleteDesign(browser: Browser, id: string): Promise<void> {
   const context = await browser.newContext({ storageState: AUTH_STATE_PATH });
   try {
-    const response = await context.request.post(
-      appUrl("/_agent-native/actions/delete-design"),
-      { data: { id } },
-    );
-    if (!response.ok()) {
-      throw new Error(
-        `delete-design failed: ${response.status()} ${await response.text()}`,
-      );
-    }
+    await postUiAction(context.request, BASE_URL, "delete-design", { id });
   } finally {
     await context.close();
   }
@@ -2241,9 +2061,15 @@ async function openSignedOutPage(
   });
   beforeLoad?.(page);
 
-  await page.goto(appUrl(pathname, baseUrl), {
-    waitUntil: "domcontentloaded",
-  });
+  const url = appUrl(pathname, baseUrl);
+  const startedAt = Date.now();
+  try {
+    await page.goto(url, { waitUntil: "domcontentloaded" });
+    if (isEditorUrl(url)) await waitForEditorBoot(page, startedAt);
+  } catch (error) {
+    await context.close();
+    throw error;
+  }
 
   return {
     page,

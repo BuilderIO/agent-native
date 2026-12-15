@@ -1,5 +1,11 @@
 import { agentNativePath, appPath } from "@agent-native/core/client/api-path";
+import { useT } from "@agent-native/core/client/i18n";
+import { callAction } from "@agent-native/core/client/use-action";
 import { usePollLoop } from "@agent-native/core/client/use-poll-loop";
+import {
+  reportWriteFailure,
+  writeFailureFromResponse,
+} from "@agent-native/core/client/write-failure";
 import type {
   Notification as NotificationDto,
   NotificationSeverity,
@@ -9,13 +15,20 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@agent-native/toolkit/ui/popover";
+import { Skeleton } from "@agent-native/toolkit/ui/skeleton";
 import {
-  IconBell,
-  IconBellRinging,
-  IconLoader2,
-  IconX,
-} from "@tabler/icons-react";
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@agent-native/toolkit/ui/tooltip";
+import { IconBell, IconBellRinging, IconX } from "@tabler/icons-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+
+import {
+  formatLocaleDateTime,
+  useReaderLocale,
+} from "../shared/reader-locale.js";
 
 interface NotificationsBellProps {
   pollMs?: number;
@@ -24,6 +37,11 @@ interface NotificationsBellProps {
   emptyTitle?: string;
   emptyDescription?: string;
   onOpenChange?: (open: boolean) => void;
+  side?: "top" | "right" | "bottom" | "left";
+  /** `sidebar` renders a full-width nav row with a label and an unread count. */
+  variant?: "icon" | "sidebar";
+  /** With `variant="sidebar"`, render the collapsed-sidebar icon with a tooltip. */
+  collapsed?: boolean;
 }
 
 const POLL_MS_DEFAULT = 10_000;
@@ -34,10 +52,16 @@ export function NotificationsBell({
   pollMs = POLL_MS_DEFAULT,
   className,
   browserNotifications = false,
-  emptyTitle = "No app notifications yet.",
+  emptyTitle,
   emptyDescription,
   onOpenChange,
+  side,
+  variant = "icon",
+  collapsed = false,
 }: NotificationsBellProps) {
+  const t = useT();
+  const resolvedLabel = t("agentChat.notifications.title");
+  const readerLocale = useReaderLocale();
   const [unreadCount, setUnreadCount] = useState(0);
   const [open, setOpen] = useState(false);
   const [items, setItems] = useState<NotificationDto[] | null>(null);
@@ -161,9 +185,16 @@ export function NotificationsBell({
 
   const markAllRead = async () => {
     try {
-      await fetch(agentNativePath(`/_agent-native/notifications/read-all`), {
-        method: "POST",
-      });
+      const res = await fetch(
+        agentNativePath(`/_agent-native/notifications/read-all`),
+        {
+          method: "POST",
+        },
+      );
+      if (!res.ok) {
+        reportWriteFailure(writeFailureFromResponse(res));
+        return;
+      }
       setItems((prev) =>
         prev
           ? prev.map((n) =>
@@ -172,24 +203,28 @@ export function NotificationsBell({
           : prev,
       );
       setUnreadCount(0);
-    } catch {
-      // best-effort
+    } catch (error) {
+      reportWriteFailure(error);
     }
   };
 
   const dismiss = async (id: string) => {
+    setItems((prev) => (prev ? prev.filter((n) => n.id !== id) : prev));
     try {
-      await fetch(agentNativePath(`/_agent-native/notifications/${id}`), {
-        method: "DELETE",
-      });
-      setItems((prev) => (prev ? prev.filter((n) => n.id !== id) : prev));
+      await callAction("archive-notification", { id });
       void refresh();
-    } catch {
-      // best-effort
+    } catch (error) {
+      reportWriteFailure(error);
+      void loadItems();
     }
   };
 
   const hasUnread = unreadCount > 0;
+  const sidebar = variant === "sidebar";
+  const sidebarRow = sidebar && !collapsed;
+  const triggerLabel = hasUnread
+    ? `${resolvedLabel}, ${t("agentChat.notifications.unread", { count: unreadCount })}`
+    : resolvedLabel;
   const Icon = hasUnread ? IconBellRinging : IconBell;
   const setOpenAndNotify = (value: boolean) => {
     setOpen(value);
@@ -197,44 +232,77 @@ export function NotificationsBell({
     onOpenChange?.(value);
   };
 
+  const trigger = (
+    <PopoverTrigger asChild>
+      <button
+        type="button"
+        aria-label={triggerLabel}
+        className={
+          "an-notifications-bell__trigger " +
+          (sidebarRow
+            ? "flex h-8 w-full items-center gap-2 rounded-md px-2 text-sm"
+            : "relative inline-flex items-center justify-center rounded-md") +
+          (sidebar
+            ? " text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+            : " h-8 w-8 text-muted-foreground hover:bg-accent/40 hover:text-foreground") +
+          (sidebar && collapsed ? " size-9" : "") +
+          (className ? ` ${className}` : "")
+        }
+      >
+        <Icon
+          size={sidebar ? 16 : 18}
+          className={sidebar ? "shrink-0" : undefined}
+          aria-hidden
+        />
+        {sidebarRow ? (
+          <span className="min-w-0 flex-1 truncate text-start">
+            {resolvedLabel}
+          </span>
+        ) : null}
+        {hasUnread ? (
+          <span
+            aria-hidden
+            className={
+              "an-notifications-bell__badge rounded-full bg-destructive text-[10px] font-medium text-destructive-foreground " +
+              (sidebarRow
+                ? "shrink-0 px-1.5 leading-4"
+                : "absolute -end-0.5 -top-0.5 px-1 leading-[14px]")
+            }
+          >
+            {unreadCount > 99 ? "99+" : unreadCount}
+          </span>
+        ) : null}
+      </button>
+    </PopoverTrigger>
+  );
+
   return (
     <Popover open={open} onOpenChange={setOpenAndNotify}>
-      <PopoverTrigger asChild>
-        <button
-          type="button"
-          aria-label={
-            hasUnread ? `${unreadCount} unread notifications` : "Notifications"
-          }
-          className={
-            "an-notifications-bell__trigger relative inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-accent/40 hover:text-foreground" +
-            (className ? ` ${className}` : "")
-          }
-        >
-          <Icon size={18} aria-hidden />
-          {hasUnread ? (
-            <span
-              aria-hidden
-              className="an-notifications-bell__badge absolute -end-0.5 -top-0.5 rounded-full bg-destructive px-1 text-[10px] leading-[14px] font-medium text-destructive-foreground"
-            >
-              {unreadCount > 99 ? "99+" : unreadCount}
-            </span>
-          ) : null}
-        </button>
-      </PopoverTrigger>
+      {sidebar && collapsed ? (
+        <TooltipProvider delayDuration={200}>
+          <Tooltip>
+            <TooltipTrigger asChild>{trigger}</TooltipTrigger>
+            <TooltipContent side="right">{resolvedLabel}</TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
+      ) : (
+        trigger
+      )}
       <PopoverContent
+        side={side}
         align="end"
         sideOffset={8}
         className="an-notifications-bell__menu w-80 p-0"
       >
         <div className="flex items-center justify-between border-b border-border px-3 py-2 text-sm font-medium">
-          <span>Notifications</span>
+          <span>{resolvedLabel}</span>
           {hasUnread ? (
             <button
               type="button"
               onClick={markAllRead}
               className="text-xs text-primary hover:underline"
             >
-              Mark all read
+              {t("agentChat.notifications.markAllRead")}
             </button>
           ) : null}
         </div>
@@ -242,7 +310,7 @@ export function NotificationsBell({
         SUPPORTS_NOTIFICATION &&
         permission === "default" ? (
           <div className="flex items-center justify-between gap-2 border-b border-border bg-accent/40 px-3 py-2 text-xs text-foreground">
-            <span>Get a system popup for new notifications.</span>
+            <span>{t("agentChat.notifications.browserPrompt")}</span>
             <button
               type="button"
               onClick={async () => {
@@ -251,14 +319,20 @@ export function NotificationsBell({
               }}
               className="shrink-0 rounded bg-primary px-2 py-0.5 font-medium text-primary-foreground hover:bg-primary/90"
             >
-              Enable
+              {t("agentChat.notifications.enableBrowser")}
             </button>
           </div>
         ) : null}
         <div className="max-h-96 overflow-y-auto">
           {items === null ? (
-            <div className="flex items-center gap-2 p-4 text-sm text-muted-foreground">
-              <IconLoader2 size={14} className="animate-spin" /> Loading…
+            <div aria-busy className="space-y-3 p-3">
+              {[0, 1, 2].map((i) => (
+                <div key={i} className="space-y-1.5">
+                  <Skeleton className="h-3.5 w-2/3" />
+                  <Skeleton className="h-3 w-full" />
+                  <Skeleton className="h-2.5 w-1/3" />
+                </div>
+              ))}
             </div>
           ) : items.length > 0 ? (
             items.map((n) => {
@@ -307,13 +381,13 @@ export function NotificationsBell({
                         {n.body}
                       </span>
                     ) : null}
-                    <span className="text-[10px] text-muted-foreground/70">
-                      {new Date(n.createdAt).toLocaleString()}
+                    <span className="text-[10px] text-muted-foreground">
+                      {formatLocaleDateTime(n.createdAt, readerLocale)}
                     </span>
                   </button>
                   <button
                     type="button"
-                    aria-label="Dismiss notification"
+                    aria-label={t("agentChat.notifications.dismiss")}
                     onClick={(e) => {
                       e.stopPropagation();
                       void dismiss(n.id);
@@ -327,7 +401,9 @@ export function NotificationsBell({
             })
           ) : (
             <div className="space-y-1 p-4 text-sm">
-              <p className="font-medium text-foreground">{emptyTitle}</p>
+              <p className="font-medium text-foreground">
+                {emptyTitle ?? t("agentChat.notifications.empty")}
+              </p>
               {emptyDescription ? (
                 <p className="text-xs leading-relaxed text-muted-foreground">
                   {emptyDescription}
@@ -342,6 +418,7 @@ export function NotificationsBell({
 }
 
 function SeverityBadge({ severity }: { severity: NotificationSeverity }) {
+  const t = useT();
   const color =
     severity === "critical"
       ? "bg-red-500/20 text-red-700 dark:text-red-300"
@@ -350,7 +427,7 @@ function SeverityBadge({ severity }: { severity: NotificationSeverity }) {
         : "bg-muted text-muted-foreground";
   return (
     <span className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${color}`}>
-      {severity}
+      {t(`agentChat.notifications.severity.${severity}`)}
     </span>
   );
 }

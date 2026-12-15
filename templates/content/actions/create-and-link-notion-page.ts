@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
 import { track } from "@agent-native/core/tracking";
 import { z } from "zod";
 
@@ -17,14 +17,19 @@ export default defineAction({
     parentPageIdOrUrl: z.string().optional(),
   }),
   http: { method: "POST" },
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
+  mcpTool: "search",
   run: async (args, ctx) => {
     const documentId = resolveDocumentId(args);
-    const owner = await getNotionDocumentOwner(documentId);
+    const owner = await getNotionDocumentOwner(documentId, {
+      requireOwner: true,
+    });
     await flushNotionDocumentEditor(documentId, owner);
     const result = await createAndLinkNotionPage(
       owner,
       documentId,
       args.parentPageIdOrUrl,
+      ctx,
     );
     track(
       "notion_synced",

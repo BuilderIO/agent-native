@@ -7,6 +7,7 @@ import { createRoot, hydrateRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { loadCodeHighlighter } from "../../code-highlighter.js";
 import { AgentMessagePartView } from "./components.js";
 import { AgentKitProvider } from "./context.js";
 
@@ -28,6 +29,14 @@ async function renderPart(
         />
       </AgentKitProvider>,
     );
+    await Promise.resolve();
+  });
+}
+
+async function settleHighlighting() {
+  await act(async () => {
+    vi.runAllTimers();
+    await loadCodeHighlighter();
     await Promise.resolve();
   });
 }
@@ -175,6 +184,24 @@ describe("AgentKit Markdown text parts", () => {
     expect(container.textContent).toContain("unsafe");
   });
 
+  it("keeps a JSON-only reply copyable without interpreting its strings as Markdown", async () => {
+    const text = JSON.stringify({
+      label: "[example](https://example.com)",
+      id: "00123",
+    });
+    await renderPart(
+      { type: "text", text, format: "markdown" },
+      { active: false, resetKey: "json-only" },
+    );
+    expect(
+      container.querySelector('pre[aria-label="JSON code"]')?.textContent,
+    ).toBe(text);
+    expect(
+      container.querySelector('button[aria-label="Copy code"]'),
+    ).not.toBeNull();
+    expect(container.querySelector("a")).toBeNull();
+  });
+
   it("renders fenced code as a labelled, copyable, focusable block", async () => {
     const writeText = vi.fn(async () => undefined);
     vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
@@ -187,16 +214,17 @@ describe("AgentKit Markdown text parts", () => {
       { active: false, resetKey: "code-block" },
     );
 
-    const figure = container.querySelector("figure.agentkit-code-block");
+    const figure = container.querySelector(".agentkit-code-block");
     const language = figure?.querySelector(
-      ".agentkit-code-block-header > span.agentkit-code-block-language",
+      ".agentkit-code-block-header > span.agentkit-code-block-title",
     );
     const pre = figure?.querySelector<HTMLPreElement>(
-      ":scope > pre[role='region']",
+      ":scope > pre[role='group']",
     );
-    expect(language?.textContent).toBe("ts");
+    expect(language?.textContent).toBe("TypeScript");
     expect(pre?.tabIndex).toBe(0);
-    expect(pre?.getAttribute("aria-label")).toBe("ts code");
+    expect(pre?.getAttribute("aria-label")).toBe("TypeScript code");
+    expect(pre?.hasAttribute("data-wrap")).toBe(false);
     const copy = figure?.querySelector<HTMLButtonElement>(
       ".agentkit-code-block-header button",
     );
@@ -212,13 +240,36 @@ describe("AgentKit Markdown text parts", () => {
     expect(copy?.getAttribute("aria-label")).toBe("Copy code");
   });
 
+  it("wraps long JSON display lines and copies the literal original", async () => {
+    const writeText = vi.fn(async () => undefined);
+    vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
+    const value = { id: "0123456789abcdef".repeat(25) };
+    const json = JSON.stringify(value, null, 2);
+    await renderPart(
+      {
+        type: "text",
+        text: `\`\`\`json\n${json}\n\`\`\``,
+        format: "markdown",
+      },
+      { active: false, resetKey: "long-json-code-block" },
+    );
+
+    const block = container.querySelector("pre[data-wrap='true']");
+    expect(block?.getAttribute("aria-label")).toBe("JSON code");
+    const copy = container.querySelector<HTMLButtonElement>(
+      "button[aria-label='Copy code']",
+    );
+    await act(async () => copy?.click());
+    expect(writeText).toHaveBeenCalledWith(`${json}\n`);
+  });
+
   it("names a code block without a language generically", async () => {
     await renderPart(
       { type: "text", text: "```\nplain\n```", format: "markdown" },
       { active: false, resetKey: "plain-code-block" },
     );
     expect(
-      container.querySelector("pre[role='region']")?.getAttribute("aria-label"),
+      container.querySelector("pre[role='group']")?.getAttribute("aria-label"),
     ).toBe("Code block");
   });
 
@@ -253,7 +304,7 @@ describe("AgentKit Markdown text parts", () => {
       { active: false, resetKey: "table" },
     );
     const table = container.querySelector(
-      "div.agentkit-markdown-table[role='region'] > table",
+      "div.agentkit-markdown-table[role='group'] > table",
     );
     expect(table).not.toBeNull();
     expect(table?.querySelector("[data-prose]")).toBeNull();
@@ -492,7 +543,7 @@ describe("AgentKit streamed Markdown reveal", () => {
       expect(container.textContent).not.toMatch(/\*\*|\]\(|`|\|\s*-/);
     }
     await renderPart(markdown(text), { active: false, resetKey });
-    await act(async () => vi.runAllTimers());
+    await settleHighlighting();
     const normalize = (html: string) =>
       html
         .replace(/<span class="agentkit-stream-word">([^<]*)<\/span>/g, "$1")
@@ -503,6 +554,7 @@ describe("AgentKit streamed Markdown reveal", () => {
     await act(async () => root.unmount());
     root = createRoot(container);
     await renderPart(markdown(text), { active: false, resetKey: "static" });
+    await settleHighlighting();
 
     expect(streamedHtml).toBe(container.innerHTML);
   });

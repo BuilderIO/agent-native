@@ -15,19 +15,21 @@ import {
   type ReviewResourceContext,
 } from "@agent-native/core/review";
 import * as reviewRuntime from "@agent-native/core/review";
-import { loadAgentDesignSystemContext } from "@agent-native/core/shared";
 import { resolveAccess } from "@agent-native/core/sharing";
 import { and, eq, inArray } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import {
+  currentDesignPage,
+  readDesignPages,
+} from "../server/lib/design-pages.js";
 import { readDesignTemplateSource } from "../server/lib/design-template-data.js";
 import { reviewAgentMachine } from "../server/lib/review-agent-machine.js";
 import { parseCanvasFrameGeometryById } from "../shared/canvas-frames.js";
 import { isOverviewScreenFile } from "../shared/design-files.js";
 import { getDesignTemplatePreset } from "../shared/design-template-presets.js";
 import { designGenerationSessionKey } from "../shared/generation-session.js";
-import { isHubSpotEmailHtml } from "../shared/hubspot-email.js";
 import {
   DESIGN_REPROMPT_PENDING_STATE_PREFIX,
   DESIGN_REPROMPT_PROPOSAL_STATE_PREFIX,
@@ -40,7 +42,11 @@ import {
   REVIEW_AGENT_ACTIVE_STATUSES,
   REVIEW_AGENT_INTENTS,
 } from "../shared/review-agent.js";
-import getDesignSystem from "./get-design-system.js";
+import { reviewNodeReference } from "../shared/review-node-reference.js";
+import {
+  resolveScreenFrameType,
+  storedScreenFrameType,
+} from "../shared/screen-frame-type.js";
 
 interface ReviewThreadSummary {
   openCount: number;
@@ -70,20 +76,6 @@ function stringArrayProp(value: unknown, key: string): string[] {
   return Array.isArray(candidate)
     ? candidate.filter((item): item is string => typeof item === "string")
     : [];
-}
-
-function boolProp(value: unknown, key: string): boolean | undefined {
-  if (!value || typeof value !== "object") return undefined;
-  const candidate = (value as Record<string, unknown>)[key];
-  return typeof candidate === "boolean" ? candidate : undefined;
-}
-
-function objectProp(value: unknown, key: string): Record<string, unknown> {
-  if (!value || typeof value !== "object") return {};
-  const candidate = (value as Record<string, unknown>)[key];
-  return candidate && typeof candidate === "object" && !Array.isArray(candidate)
-    ? (candidate as Record<string, unknown>)
-    : {};
 }
 
 /**
@@ -163,33 +155,6 @@ function resolveActiveScreen(
   return null;
 }
 
-function resolveActiveCodeFile(
-  files: Array<{
-    id: string;
-    filename: string;
-    fileType: string | null;
-    updatedAt: string | null;
-  }>,
-  designSelection: unknown,
-) {
-  const codeWorkspace = objectProp(designSelection, "codeWorkspace");
-  if (Object.keys(codeWorkspace).length === 0) return null;
-  const fileId = stringProp(codeWorkspace, "activeFileId");
-  const path = stringProp(codeWorkspace, "activePath");
-  const file = files.find(
-    (candidate) => candidate.id === fileId || candidate.filename === path,
-  );
-  return {
-    open: boolProp(codeWorkspace, "open") ?? false,
-    backendKind: stringProp(codeWorkspace, "backendKind") ?? "virtual-inline",
-    path: path ?? file?.filename ?? null,
-    fileId: fileId ?? file?.id ?? null,
-    dirty: boolProp(codeWorkspace, "dirty") ?? false,
-    versionHash: stringProp(codeWorkspace, "versionHash") ?? null,
-    file: file ?? null,
-  };
-}
-
 function reviewAnchorNodeId(anchor: unknown): string | null {
   if (!anchor || typeof anchor !== "object") return null;
   const nodeId = (anchor as Record<string, unknown>).nodeId;
@@ -224,6 +189,7 @@ function buildReviewSummary(
       threadId: comment.threadId,
       body: comment.body.slice(0, 180),
       nodeId: reviewAnchorNodeId(comment.anchor),
+      ...reviewNodeReference(comment),
       author: comment.authorName ?? comment.authorEmail ?? comment.createdBy,
     }));
 
@@ -327,8 +293,8 @@ async function loadOpenReviewThread(
     ).length;
     return {
       threadId,
-      screenId: root.targetId,
       anchorNodeId: reviewAnchorNodeId(root.anchor),
+      ...reviewNodeReference(root),
       status: root.status,
       activeAgentRequest: await loadActiveAgentRequest(
         designId,
@@ -354,7 +320,7 @@ async function loadOpenReviewThread(
 
 export default defineAction({
   description:
-    "See what the user is currently looking at on screen. Returns the current navigation state including which design or template is open, which view they are on (list, templates, editor, design-systems, present, settings), active/focused design screen, selected element, the Interact preview's device and theme, light, dark or system (system, the default, shows the design as authored; designSelection.interact, null outside Interact), active left rail panel (file, agent, assets, import, tools, tokens, or code; file is the panel labeled Layers), active code file metadata, overview canvas state, live Motion timeline id, playhead/duration in milliseconds, playback mode, auto-keyframe and selected track/keyframe keys, live-collaboration opt-in, review status and feedback queue summary (design.review.openThread is the comment thread open on the canvas or in the Threads panel: null when none, a summary when it loads, or {threadId, unavailable: true} when it cannot be read; its activeAgentRequest is the background agent run already working on that thread, or null), plus any pending question overlay. Basic route context is included in <current-screen>; call this for a fresh or fuller snapshot when visible design details matter.",
+    "See what the user is currently looking at on screen. Returns the current navigation state including which design or template is open, which view they are on (list, templates, editor, present, settings), active/focused design screen, selected element, the Interact preview's device and theme, light, dark or system (system, the default, shows the design as authored; designSelection.interact, null outside Interact), active left rail panel (file, agent, assets, import, tools, tokens, or code; file is the panel labeled Layers), active code file metadata, overview canvas state, live-collaboration opt-in, review status and feedback queue summary (design.review.openThread is the comment thread open on the canvas or in the Threads panel: null when none, a summary when it loads, or {threadId, unavailable: true} when it cannot be read; its activeAgentRequest is the background agent run already working on that thread, or null), plus any pending question overlay. Basic route context is included in <current-screen>; call this for a fresh or fuller snapshot when visible design details matter.",
   schema: z.object({}),
   http: false,
   readOnly: true,
@@ -393,7 +359,6 @@ export default defineAction({
           width: preset.width,
           height: preset.height,
           lockedLayerCount: 2,
-          designSystemId: null,
           isBuiltIn: true,
           source: "built-in",
         };
@@ -404,15 +369,6 @@ export default defineAction({
         ).catch(() => null);
         if (templateAccess) {
           const template = templateAccess.resource;
-          const linkedDesignSystemId =
-            typeof template.designSystemId === "string"
-              ? template.designSystemId
-              : null;
-          const designSystemAccess = linkedDesignSystemId
-            ? await resolveAccess("design-system", linkedDesignSystemId).catch(
-                () => null,
-              )
-            : null;
           screen.template = {
             id: templateId,
             title: template.title ?? null,
@@ -421,7 +377,6 @@ export default defineAction({
             width: template.width ?? null,
             height: template.height ?? null,
             lockedLayerCount: template.lockedLayerCount ?? 0,
-            designSystemId: designSystemAccess ? linkedDesignSystemId : null,
             visibility: template.visibility ?? "private",
             isBuiltIn: false,
             source: "user",
@@ -438,6 +393,7 @@ export default defineAction({
             id: schema.designFiles.id,
             filename: schema.designFiles.filename,
             fileType: schema.designFiles.fileType,
+            pageId: schema.designFiles.pageId,
             updatedAt: schema.designFiles.updatedAt,
           })
           .from(schema.designFiles)
@@ -459,47 +415,47 @@ export default defineAction({
             data = {};
           }
         }
+        const pages = await readDesignPages(designId);
+        const requestedPageId = stringProp(navigation, "pageId");
+        const currentPage = currentDesignPage(pages, requestedPageId);
         const activeScreen = resolveActiveScreen(
           overviewScreens,
           navigation,
           designSelection,
         );
-        let activeFrameType: "hubspot-email" | null = null;
-        if (activeScreen) {
-          const [activeFile] = await db
+        let activeFrameType = activeScreen
+          ? resolveScreenFrameType({
+              designData: data,
+              fileId: activeScreen.id,
+            })
+          : null;
+        if (
+          activeScreen &&
+          storedScreenFrameType(data, activeScreen.id) === undefined
+        ) {
+          const activeFiles = await db
             .select({ content: schema.designFiles.content })
             .from(schema.designFiles)
             .where(eq(schema.designFiles.id, activeScreen.id))
             .limit(1);
-          activeFrameType =
-            activeFile && isHubSpotEmailHtml(activeFile.content)
-              ? "hubspot-email"
-              : null;
+          activeFrameType = resolveScreenFrameType({
+            designData: data,
+            fileId: activeScreen.id,
+            content: activeFiles.find(Boolean)?.content,
+          });
         }
-        const linkedDesignSystem = await loadAgentDesignSystemContext(
-          typeof (access.resource as { designSystemId?: unknown })
-            .designSystemId === "string"
-            ? (access.resource as { designSystemId: string }).designSystemId
-            : null,
-          getDesignSystem,
-        );
         screen.design = {
           id: designId,
           title: (access.resource as { title?: unknown }).title ?? null,
           liveCollaborationEnabled:
             (access.resource as { liveCollaborationEnabled?: unknown })
               .liveCollaborationEnabled === true,
-          designSystemId:
-            typeof (access.resource as { designSystemId?: unknown })
-              .designSystemId === "string"
-              ? (access.resource as { designSystemId: string }).designSystemId
-              : null,
-          designSystem: linkedDesignSystem,
+          pages,
+          currentPageId: currentPage?.id ?? null,
           screens: overviewScreens,
           activeScreen: activeScreen
             ? { ...activeScreen, frameType: activeFrameType }
             : null,
-          activeCodeFile: resolveActiveCodeFile(files, designSelection),
           canvasFrames: parseCanvasFrameGeometryById(data.canvasFrames),
         };
         try {
@@ -510,7 +466,6 @@ export default defineAction({
               title: templateSource.title,
               category: templateSource.category,
               instantiatedAt: templateSource.instantiatedAt,
-              designSystemId: templateSource.appliedDesignSystemId,
               lockedDimensions: templateSource.files.map((file) => ({
                 designFileId: file.designFileId,
                 filename: file.filename,

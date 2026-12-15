@@ -8,7 +8,7 @@ order: 25
 roadmap_status: "planned"
 summary: "Read comfortably, mark exact material, preserve revision context, and find those Annotations again."
 example_workflow: "A researcher opens a PDF, adjusts the reading layout, highlights an exact passage, adds a durable Annotation, and later finds it from the Annotations rail even after the source receives a new revision."
-works_today: "Content already renders rich documents and media Blocks, supports anchored Comments, stores source representations, and has ordinary reading and export foundations."
+works_today: "Content already renders rich documents and media Blocks, plays Clips inside a page with their comment markers, supports anchored Comments, including on a whole image or audio clip and at a moment in a video, stores source representations, and has ordinary reading and export foundations."
 remains: "The dedicated Reader experience, durable Annotation object and rail, precise selectors across media, revision-aware anchoring, carry-forward, reading preferences, progress, dictation, and read-aloud are still planned."
 required_capabilities:
   [
@@ -20,7 +20,7 @@ enhancing_capabilities: ["content.version.branching", "content.source.adapters"]
 increments: []
 feature_proof: null
 publicness: "public"
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Feature 25: Read and annotate anything

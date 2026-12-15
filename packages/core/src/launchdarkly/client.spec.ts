@@ -1,19 +1,23 @@
+import path from "node:path";
+
+import { build } from "vite";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const getAppConfigMock = vi.fn();
-const loadSdkMock = vi.fn();
+import { closeLaunchDarklyClient, getLaunchDarklyClient } from "./client.js";
+
+const { getAppConfigMock, initMock, loadSdkMock } = vi.hoisted(() => ({
+  getAppConfigMock: vi.fn(),
+  initMock: vi.fn(),
+  loadSdkMock: vi.fn(),
+}));
 vi.mock("../app-config/index.js", () => ({
   getAppConfig: () => getAppConfigMock(),
 }));
 
-const initMock = vi.fn();
 vi.mock("@launchdarkly/node-server-sdk", () => {
   loadSdkMock();
   return { init: (...args: unknown[]) => initMock(...args) };
 });
-
-const { getLaunchDarklyClient, closeLaunchDarklyClient } =
-  await import("./client.js");
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -66,18 +70,32 @@ describe("getLaunchDarklyClient", () => {
     expect(initMock).toHaveBeenCalledTimes(1);
   });
 
-  it("returns the client immediately without waiting for initialization to settle", async () => {
+  it("waits for initialization before handing out the client", async () => {
     getAppConfigMock.mockReturnValue({ launchDarkly: { sdkKey: "sdk-key" } });
+    let ready!: () => void;
     const client = {
-      waitForInitialization: vi.fn(() => new Promise(() => {})),
+      waitForInitialization: vi.fn(
+        () => new Promise<void>((resolve) => (ready = resolve)),
+      ),
       close: vi.fn(),
     };
     initMock.mockReturnValue(client);
 
-    await expect(getLaunchDarklyClient()).resolves.toBe(client);
+    let resolved = false;
+    const pending = getLaunchDarklyClient().then((c) => {
+      resolved = true;
+      return c;
+    });
+    await vi.waitFor(() =>
+      expect(client.waitForInitialization).toHaveBeenCalled(),
+    );
+    expect(resolved).toBe(false);
+
+    ready();
+    await expect(pending).resolves.toBe(client);
   });
 
-  it("logs a warning when the background connection never settles, without affecting resolution", async () => {
+  it("hands out the client with a warning when initialization never settles", async () => {
     vi.useFakeTimers();
     getAppConfigMock.mockReturnValue({ launchDarkly: { sdkKey: "sdk-key" } });
     const client = {
@@ -86,9 +104,10 @@ describe("getLaunchDarklyClient", () => {
     };
     initMock.mockReturnValue(client);
 
-    await getLaunchDarklyClient();
+    const pending = getLaunchDarklyClient();
     await vi.advanceTimersByTimeAsync(6_000);
 
+    await expect(pending).resolves.toBe(client);
     expect(console.warn).toHaveBeenCalled();
     vi.useRealTimers();
   });
@@ -114,5 +133,65 @@ describe("closeLaunchDarklyClient", () => {
     });
     await getLaunchDarklyClient();
     expect(initMock).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe("LaunchDarkly SSR bundle", () => {
+  it("bundles the installed optional SDK into server output", async () => {
+    const entry = path.resolve("src/launchdarkly/client.ts");
+    const result = await build({
+      configFile: false,
+      root: process.cwd(),
+      ssr: {
+        noExternal:
+          /^(?!(?:react|react-dom|react-router|@tanstack\/react-query)(?:\/|$))(?!node:)/,
+        external: [],
+      },
+      build: { ssr: entry, write: false, minify: false },
+    });
+    const outputs = Array.isArray(result)
+      ? result.flatMap((item) => item.output)
+      : result.output;
+
+    expect(
+      outputs.some(
+        (output) =>
+          output.type === "chunk" &&
+          Object.keys(output.modules).some((moduleId) =>
+            moduleId.includes("/@launchdarkly/node-server-sdk/"),
+          ),
+      ),
+    ).toBe(true);
+  });
+
+  it("keeps the SDK as an external import for apps that do not install it", async () => {
+    const entry = path.resolve("src/launchdarkly/client.ts");
+    const result = await build({
+      configFile: false,
+      root: process.cwd(),
+      ssr: {
+        noExternal:
+          /^(?!(?:react|react-dom|react-router|@tanstack\/react-query)(?:\/|$))(?!node:)/,
+        external: ["@launchdarkly/node-server-sdk"],
+      },
+      build: { ssr: entry, write: false, minify: false },
+    });
+    const outputs = Array.isArray(result)
+      ? result.flatMap((item) => item.output)
+      : result.output;
+    const chunks = outputs.filter((output) => output.type === "chunk");
+
+    expect(
+      chunks.some((chunk) =>
+        chunk.code.includes('import("@launchdarkly/node-server-sdk")'),
+      ),
+    ).toBe(true);
+    expect(
+      chunks.some((chunk) =>
+        Object.keys(chunk.modules).some((moduleId) =>
+          moduleId.includes("/@launchdarkly/node-server-sdk/"),
+        ),
+      ),
+    ).toBe(false);
   });
 });

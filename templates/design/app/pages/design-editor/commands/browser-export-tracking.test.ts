@@ -17,7 +17,12 @@ const mocks = vi.hoisted(() => ({
 vi.mock("@/lib/design-relay-tracking", () => ({
   trackDesignRelay: mocks.trackDesignRelay,
 }));
-vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({ toast: { success: vi.fn(), error: vi.fn() } }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 vi.mock("@/lib/png-clipboard", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/png-clipboard")>()),
   canCopyPngToClipboard: mocks.canCopyPngToClipboard,
@@ -275,6 +280,7 @@ describe("All-screens PDF download", () => {
       exportTracking,
       fallbackExportName: (extension: string) => `design.${extension}`,
       overviewScreens,
+      leaseHydratedSource: async () => () => {},
       prepareScreenForExport: () => undefined,
       resolveSnapshotExportSource: () => null,
       releaseScreenFromExport: () => undefined,
@@ -292,6 +298,7 @@ describe("All-screens PDF download", () => {
       documentElement: {},
       images: [],
       defaultView: window,
+      querySelector: () => null,
     }));
     const download = args();
     await runDownloadAllScreensPdf(download);
