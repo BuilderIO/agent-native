@@ -650,7 +650,7 @@ export async function promoteDistTags(
     // staged version fetchable for a retry and move no dist-tag.
     const stagedPackages = packages.map(({ name }) => name);
     console.error(
-      `Not moving any ${npmDistTag} dist-tag because ${[...failedNames].join(", ")} failed to publish or become fetchable${stagedPackages.length > 0 ? `; leaving ${stagedPackages.join(", ")} staged for a retry` : ""}`,
+      `Holding all ${npmDistTag} dist-tags because ${[...failedNames].join(", ")} failed to publish or become fetchable${stagedPackages.length > 0 ? `; leaving ${stagedPackages.join(", ")} staged for a retry` : ""}`,
     );
     return { moved: [], failures: [] };
   }

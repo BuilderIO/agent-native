@@ -33,7 +33,7 @@ it("leaves all fetchable packages staged when any package failed", async () => {
     assert.deepEqual(moved, []);
     assert.deepEqual(result, { moved: [], failures: [] });
     assert.deepEqual(errors, [
-      "Not moving any latest dist-tag because @agent-native/core failed to publish or become fetchable; leaving @agent-native/toolkit, @agent-native/skills staged for a retry",
+      "Holding all latest dist-tags because @agent-native/core failed to publish or become fetchable; leaving @agent-native/toolkit, @agent-native/skills staged for a retry",
     ]);
   } finally {
     console.error = originalError;
