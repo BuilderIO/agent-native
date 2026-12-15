@@ -3,7 +3,6 @@ import { IconArrowLeft } from "@tabler/icons-react";
 import { Link, useParams, type LoaderFunctionArgs } from "react-router";
 
 import { BuilderImage } from "../components/builder-image";
-import { firstPartyAppUrl } from "../components/deployment-links";
 import { sitePathForLocale } from "../components/docs-locale";
 import { SectionDivider } from "../components/SectionDivider";
 import {
@@ -126,7 +125,6 @@ export default function GenericTemplatePage() {
     );
   }
 
-  const hasDemoUrl = "demoUrl" in template && template.demoUrl;
   const description = t(`templates.${template.slug}.description`);
   const faqCount = genericFaqCounts[template.slug];
   const faqItems = Array.from({ length: faqCount ?? 0 }, (_, index) => {
@@ -159,22 +157,18 @@ export default function GenericTemplatePage() {
         customizeTemplate={template}
         description={<p className="m-0">{description}</p>}
         headingAction={
-          hasDemoUrl ? (
-            <a
-              href={firstPartyAppUrl(template.demoUrl)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="primary-button"
-              onClick={() => {
-                trackEvent("try live demo", {
-                  template: template.slug,
-                  location: "generic_template_page_hero",
-                });
-              }}
-            >
-              {t("common.getStarted")}
-            </a>
-          ) : undefined
+          <Link
+            to={sitePathForLocale("/download", locale)}
+            className="primary-button"
+            onClick={() => {
+              trackEvent("try live demo", {
+                template: template.slug,
+                location: "generic_template_page_hero",
+              });
+            }}
+          >
+            {t("templatesPage.downloadDesktopApp")}
+          </Link>
         }
         media={<TemplateFallbackArt template={template} />}
       />

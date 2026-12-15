@@ -1,12 +1,13 @@
-import { useT } from "@agent-native/core/client/i18n";
+import { useLocale, useT } from "@agent-native/core/client/i18n";
+import { Link } from "react-router";
 
 import { CustomizeTemplatePopover } from "../CustomizeTemplatePopover";
-import { firstPartyAppUrl } from "../deployment-links";
+import { sitePathForLocale } from "../docs-locale";
 import { trackEvent, type Template } from "../TemplateCard";
 
 export type TemplateLandingCtaTemplate = Pick<
   Template,
-  "cliCommand" | "demoUrl" | "name" | "slug"
+  "cliCommand" | "name" | "slug"
 >;
 
 type TemplateLandingActionsProps = {
@@ -19,13 +20,12 @@ export function TemplateLandingActions({
   template,
 }: TemplateLandingActionsProps) {
   const t = useT();
+  const { locale } = useLocale();
 
   return (
     <>
-      <a
-        href={firstPartyAppUrl(template.demoUrl)}
-        target="_blank"
-        rel="noopener noreferrer"
+      <Link
+        to={sitePathForLocale("/download", locale)}
         className="primary-button"
         onClick={() => {
           trackEvent("try live demo", {
@@ -34,8 +34,8 @@ export function TemplateLandingActions({
           });
         }}
       >
-        {t("common.tryTemplateFree", { name: template.name })}
-      </a>
+        {t("templatesPage.downloadDesktopApp")}
+      </Link>
       <CustomizeTemplatePopover
         template={template}
         location="template_detail"

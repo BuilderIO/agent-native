@@ -6,11 +6,7 @@ import type { ReactNode } from "react";
 import { Link, useMatch } from "react-router";
 
 import { ARTICLES_BASE, USE_CASES_BASE } from "../../../lib/site-content";
-import {
-  appsDomainUrl,
-  LAUNCH_APP_SLUGS,
-  useAppsDomainCutover,
-} from "../apps-domain-cutover";
+import { LAUNCH_APP_SLUGS, useAppsDomainCutover } from "../apps-domain-cutover";
 import { firstPartyAppUrl } from "../deployment-links";
 import { sitePathForLocale } from "../docs-locale";
 import { storeDetailPath, useStoreSite } from "../store-site/store-site-flag";
@@ -87,7 +83,9 @@ function footerColumns(
         ...(showLaunchApps
           ? LAUNCH_APP_SLUGS.map((slug) => ({
               label: t(`templatesPage.launchApps.${slug}.name`),
-              href: appsDomainUrl(slug),
+              href: localizedPath(
+                `/apps/${slug === "team-chat" ? "chat" : slug}`,
+              ),
             }))
           : apps.map(({ slug, name }) => ({
               label: name,
