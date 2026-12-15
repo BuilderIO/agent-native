@@ -10,7 +10,8 @@ import { and, eq, sql, type AnyColumn } from "drizzle-orm";
 
 import { getDb, schema } from "../db/index.js";
 
-export const GETTING_STARTED_CHECKLIST = "getting-started";
+// Not "getting-started": that id carries dismissals of the old checklist, which would hide this one.
+export const GETTING_STARTED_CHECKLIST = "an-studio-getting-started";
 
 type Ctx = OnboardingResolveContext | undefined;
 

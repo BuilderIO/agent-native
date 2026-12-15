@@ -38,7 +38,7 @@ export function GettingStarted({ className }: { className?: string }) {
 
   return (
     <GettingStartedCard
-      checklist="getting-started"
+      checklist="an-studio-getting-started"
       labels={labels}
       stepTitles={stepTitles}
       LinkComponent={Link}

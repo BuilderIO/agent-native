@@ -13,6 +13,7 @@ import {
   GETTING_STARTED_CHECKLIST,
   registerGettingStartedSteps,
 } from "../server/lib/getting-started.js";
+import { requireAnStudio } from "../server/lib/an-studio.js";
 
 export default defineAction({
   description:
@@ -22,6 +23,7 @@ export default defineAction({
   readOnly: true,
   mcpTool: false,
   run: async () => {
+    await requireAnStudio();
     const userEmail = getRequestUserEmail();
     if (!userEmail) {
       throw Object.assign(new Error("Not authenticated"), { statusCode: 401 });
