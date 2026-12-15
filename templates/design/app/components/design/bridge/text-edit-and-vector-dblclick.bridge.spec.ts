@@ -141,6 +141,7 @@ describe("clip regressions: text caret and vector double-click", () => {
   });
 
   it("opens data-backed text for editing on double-click", async () => {
+    // cold-setup-ok: matches the sibling tests, which each launch their own browser
     const browser = await chromium.launch({ headless: true });
     try {
       const page = await browser.newPage();
