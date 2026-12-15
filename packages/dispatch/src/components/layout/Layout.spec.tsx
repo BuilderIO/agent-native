@@ -1785,6 +1785,39 @@ describe("Dispatch NavContent", () => {
     ).not.toBeNull();
   });
 
+  it("launches an app from the chat-home grid as a side surface when a chat is active", async () => {
+    clientState.workspaceApps = [
+      {
+        id: "mail",
+        name: "Mail",
+        path: "/mail",
+        url: "/mail",
+        status: "ready",
+      },
+    ];
+
+    await act(async () => {
+      root.render(
+        <MemoryRouter initialEntries={["/chat/launcher-active-chat"]}>
+          <Layout extensions={{ chatFirst: true }}>
+            <DispatchChatHomeApps />
+          </Layout>
+        </MemoryRouter>,
+      );
+    });
+    const open = container.querySelector<HTMLButtonElement>(
+      ".dispatch-home-app__open",
+    );
+    expect(open?.textContent).toContain("Mail");
+    await act(async () => open!.click());
+
+    expect(
+      getChatFirstSurfaceTabsStore("launcher-active-chat")
+        .getSnapshot()
+        .tabs.filter((tab) => tab.kind === "app"),
+    ).toMatchObject([{ appId: "mail", placement: "side" }]);
+  });
+
   it("keeps saved pins when the rail pins an app before workspace state loads", async () => {
     clientState.workspaceApps = ["alpha", "beta"].map((id) => ({
       id,
