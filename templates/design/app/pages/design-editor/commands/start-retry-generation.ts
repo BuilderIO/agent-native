@@ -41,6 +41,7 @@ export interface StartRetryGenerationArgs {
   invalidCanvasDimensionsMessage: string;
   id: string | undefined;
   outputBaselineFiles?: Array<{ id: string; contentHash: string }>;
+  generationAttemptBaseline?: string | null;
   previousRunTabId: string | null;
   retryInFlightRef: { current: boolean };
   trackActiveRun: (
@@ -97,6 +98,7 @@ async function startRetryGeneration(
     invalidCanvasDimensionsMessage,
     id,
     outputBaselineFiles,
+    generationAttemptBaseline,
     previousRunTabId,
     trackActiveRun,
     setGenerationChatTabId,
@@ -215,6 +217,7 @@ async function startRetryGeneration(
     templateId: promptState.templateId,
     ...(outputBaselineFiles !== undefined ? { outputBaselineFiles } : {}),
     templateBaselineFiles: promptState.templateBaselineFiles,
+    generationAttemptBaseline,
     attempt,
     startedAt,
   });
@@ -247,6 +250,7 @@ async function startRetryGeneration(
     templateId: promptState.templateId,
     ...(outputBaselineFiles !== undefined ? { outputBaselineFiles } : {}),
     templateBaselineFiles: promptState.templateBaselineFiles,
+    generationAttemptBaseline,
     attempt,
     runTabId,
     startedAt,

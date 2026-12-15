@@ -13,7 +13,12 @@ import {
 import { resolveAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
+import {
+  classifyGenerationAttemptMarker,
+  readGenerationAttemptMarker,
+} from "../shared/generation-attempt-marker.js";
 import { classifyDesignGenerationOutput } from "../shared/generation-output-receipt.js";
+import { isDesignGenerationAttemptId } from "../shared/generation-provenance.js";
 import "../server/db/index.js";
 
 export default defineAction({
@@ -21,17 +26,53 @@ export default defineAction({
     "Read whether one completed generation turn saved output for a Design project.",
   schema: z.object({
     designId: z.string().min(1).describe("Design project ID."),
-    runId: z.string().min(1).describe("Final run ID for the completed turn."),
-    turnId: z.string().min(1).describe("Stable turn ID for that run."),
+    runId: z
+      .string()
+      .min(1)
+      .optional()
+      .describe("Final run ID for the completed turn."),
+    turnId: z
+      .string()
+      .min(1)
+      .optional()
+      .describe("Stable turn ID for that run."),
+    baselineAttemptId: z
+      .string()
+      .max(128)
+      .optional()
+      .describe(
+        "Only when runId and turnId are absent: the design's generation attempt marker when the run was submitted, or an empty string when it had none.",
+      ),
   }),
   http: { method: "GET" },
   readOnly: true,
   agentTool: false,
   uiOnly: true,
-  run: async ({ designId, runId, turnId }) => {
+  run: async ({ designId, runId, turnId, baselineAttemptId }) => {
     try {
       const access = await resolveAccess("design", designId);
       if (!access) return { status: "unknown" as const };
+
+      if (runId === undefined && turnId === undefined) {
+        if (baselineAttemptId === undefined) {
+          return { status: "unknown" as const };
+        }
+        if (
+          baselineAttemptId !== "" &&
+          !isDesignGenerationAttemptId(baselineAttemptId)
+        ) {
+          return { status: "unknown" as const };
+        }
+        return {
+          status: classifyGenerationAttemptMarker(
+            baselineAttemptId === "" ? null : baselineAttemptId,
+            readGenerationAttemptMarker(
+              (access.resource as { data?: unknown } | null)?.data,
+            ),
+          ),
+        };
+      }
+      if (!runId || !turnId) return { status: "unknown" as const };
 
       const runRef = await getRunTurnRef(runId);
       const viewerEmail = getRequestUserEmail()?.trim().toLowerCase();

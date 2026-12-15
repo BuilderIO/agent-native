@@ -4,6 +4,7 @@ import {
   type AgentChatMessage,
 } from "@agent-native/core/client/agent-chat";
 import { agentNativePath } from "@agent-native/core/client/api-path";
+import { getHostChat } from "@agent-native/core/client/host-chat";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { sendToDesignAgentChat } from "@/lib/agent-chat";
@@ -85,6 +86,11 @@ interface TrackGenerationOptions {
   currentRunId?: string;
   currentTurnId?: string;
   resumingStoredRun?: boolean;
+  /**
+   * The run lives in the Desktop host's chat, which reports only running/idle
+   * for this tab; the app's own run endpoints have no record of it.
+   */
+  hostManaged?: boolean;
 }
 
 interface PreviousRunBaseline {
@@ -105,6 +111,7 @@ export function useAgentGenerating(options: UseAgentGeneratingOptions = {}) {
   const generationIdlePollCountRef = useRef(0);
   const generationRunObservedRef = useRef(false);
   const resumingStoredRunRef = useRef(false);
+  const hostManagedRef = useRef(false);
   const storedRunIdlePollCountRef = useRef(0);
   const startFailedPendingRef = useRef(false);
   const waitingForContinuationRef = useRef(false);
@@ -160,6 +167,7 @@ export function useAgentGenerating(options: UseAgentGeneratingOptions = {}) {
     generationIdlePollCountRef.current = 0;
     generationRunObservedRef.current = false;
     resumingStoredRunRef.current = false;
+    hostManagedRef.current = false;
     storedRunIdlePollCountRef.current = 0;
     startFailedPendingRef.current = false;
     waitingForContinuationRef.current = false;
@@ -751,6 +759,7 @@ export function useAgentGenerating(options: UseAgentGeneratingOptions = {}) {
       generationIdlePollCountRef.current = 0;
       generationRunObservedRef.current = false;
       resumingStoredRunRef.current = trackOptions.resumingStoredRun === true;
+      hostManagedRef.current = trackOptions.hostManaged === true;
       storedRunIdlePollCountRef.current = 0;
       waitingForContinuationRef.current = false;
       startFailedPendingRef.current = false;
@@ -774,7 +783,7 @@ export function useAgentGenerating(options: UseAgentGeneratingOptions = {}) {
         trackOptions.previousRunBaselineVerified !== true &&
         currentRunIdRef.current === null;
       startGenerationTimeout(tabId);
-      startStatusPolling(tabId);
+      if (!hostManagedRef.current) startStatusPolling(tabId);
     },
     [
       clearHandoffTimeout,
@@ -790,6 +799,27 @@ export function useAgentGenerating(options: UseAgentGeneratingOptions = {}) {
       if (typeof detail?.isRunning === "boolean") {
         const eventTabId =
           typeof detail.tabId === "string" ? detail.tabId : null;
+        if (
+          hostManagedRef.current &&
+          eventTabId !== null &&
+          eventTabId === activeTabIdRef.current
+        ) {
+          if (detail.isRunning) {
+            generationRunObservedRef.current = true;
+            setGenerating(true);
+            startGenerationTimeout(eventTabId);
+            return;
+          }
+          // An idle report before the host reported this run is the previous run's.
+          if (!generationRunObservedRef.current) return;
+          if (detail.reason === "stopped") {
+            callbacksRef.current.onStopped?.(eventTabId);
+          } else {
+            callbacksRef.current.onComplete?.(eventTabId);
+          }
+          reset();
+          return;
+        }
         if (!activeTabIdRef.current && detail.isRunning) {
           if (eventTabId && callbacksRef.current.shouldAdoptRunningTab?.()) {
             activeTabIdRef.current = eventTabId;
@@ -927,7 +957,7 @@ export function useAgentGenerating(options: UseAgentGeneratingOptions = {}) {
         submit: options?.submit ?? true,
         newTab: options?.newTab ?? true,
       });
-      track(tabId);
+      track(tabId, { hostManaged: getHostChat() === "desktop" });
       return tabId;
     },
     [track],

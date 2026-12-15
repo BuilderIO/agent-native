@@ -98,6 +98,107 @@ describe("get-design-generation-output", () => {
     expect(result).toEqual({ status: "no_output" });
   });
 
+  describe("without a run (Desktop-hosted)", () => {
+    const first = "attempt_1234567890abcdef";
+    const second = "attempt_2234567890abcdef";
+    const withData = (data: unknown) =>
+      mocks.resolveAccess.mockResolvedValue({
+        role: "viewer",
+        resource: { data },
+      });
+
+    it("confirms output when the marker moved past the baseline", async () => {
+      withData(JSON.stringify({ lastGenerationAttemptId: second }));
+
+      expect(
+        await getDesignGenerationOutput.run({
+          designId: "design-1",
+          baselineAttemptId: first,
+        }),
+      ).toEqual({ status: "has_output" });
+      expect(mocks.getRunTurnRef).not.toHaveBeenCalled();
+    });
+
+    it("confirms output for a first generation (empty baseline)", async () => {
+      withData(JSON.stringify({ lastGenerationAttemptId: first }));
+
+      expect(
+        await getDesignGenerationOutput.run({
+          designId: "design-1",
+          baselineAttemptId: "",
+        }),
+      ).toEqual({ status: "has_output" });
+    });
+
+    it("returns no_output when the marker did not move", async () => {
+      withData(JSON.stringify({ lastGenerationAttemptId: first }));
+
+      expect(
+        await getDesignGenerationOutput.run({
+          designId: "design-1",
+          baselineAttemptId: first,
+        }),
+      ).toEqual({ status: "no_output" });
+    });
+
+    it("returns unknown for unreadable data, a bad baseline, or no baseline", async () => {
+      withData("{not json");
+      expect(
+        await getDesignGenerationOutput.run({
+          designId: "design-1",
+          baselineAttemptId: first,
+        }),
+      ).toEqual({ status: "unknown" });
+
+      withData(JSON.stringify({ lastGenerationAttemptId: second }));
+      expect(
+        await getDesignGenerationOutput.run({
+          designId: "design-1",
+          baselineAttemptId: "not-an-attempt",
+        }),
+      ).toEqual({ status: "unknown" });
+      expect(
+        await getDesignGenerationOutput.run({ designId: "design-1" }),
+      ).toEqual({ status: "unknown" });
+    });
+
+    it("returns unknown without design access", async () => {
+      mocks.resolveAccess.mockResolvedValue(null);
+
+      expect(
+        await getDesignGenerationOutput.run({
+          designId: "design-1",
+          baselineAttemptId: "",
+        }),
+      ).toEqual({ status: "unknown" });
+    });
+
+    it("never judges a half-specified run by the marker", async () => {
+      withData(JSON.stringify({ lastGenerationAttemptId: second }));
+
+      expect(
+        await getDesignGenerationOutput.run({
+          designId: "design-1",
+          runId,
+          baselineAttemptId: first,
+        }),
+      ).toEqual({ status: "unknown" });
+    });
+
+    it("keeps the exact run path when both ids are present", async () => {
+      withData(JSON.stringify({ lastGenerationAttemptId: first }));
+
+      expect(
+        await getDesignGenerationOutput.run({
+          designId: "design-1",
+          runId,
+          turnId,
+          baselineAttemptId: first,
+        }),
+      ).toEqual({ status: "has_output" });
+    });
+  });
+
   it("returns unknown for a mismatched turn", async () => {
     mocks.getRunTurnRef.mockResolvedValue({
       threadId: "thread-1",

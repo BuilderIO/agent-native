@@ -5,6 +5,7 @@ import { MissingVisualImagePayloadError } from "@/lib/chat-image-attachments";
 
 import {
   failPendingGenerationForMissingImagePayload,
+  generationAttemptBaselineFromDesignData,
   generationOutputFiles,
   hasPendingGenerationOutput,
   isPendingGenerationStale,
@@ -19,6 +20,38 @@ import {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+});
+
+describe("generation attempt baseline", () => {
+  it("keeps no marker (null) distinct from an unreadable one (undefined)", () => {
+    expect(generationAttemptBaselineFromDesignData(null)).toBeNull();
+    expect(generationAttemptBaselineFromDesignData("{}")).toBeNull();
+    expect(
+      generationAttemptBaselineFromDesignData(
+        JSON.stringify({ lastGenerationAttemptId: "attempt_1234567890abcdef" }),
+      ),
+    ).toBe("attempt_1234567890abcdef");
+    expect(generationAttemptBaselineFromDesignData(undefined)).toBeUndefined();
+    expect(generationAttemptBaselineFromDesignData("{broken")).toBeUndefined();
+  });
+
+  it("survives the pending record as null", () => {
+    const values = new Map<string, string>();
+    vi.stubGlobal("window", {
+      sessionStorage: {
+        getItem: (key: string) => values.get(key) ?? null,
+        setItem: (key: string, value: string) => values.set(key, value),
+        removeItem: (key: string) => values.delete(key),
+      },
+    });
+    writePendingGeneration("design-new", {
+      prompt: "First design",
+      generationAttemptBaseline: null,
+    });
+    expect(
+      readPendingGeneration("design-new")?.generationAttemptBaseline,
+    ).toBeNull();
+  });
 });
 
 describe("missing image payload cleanup", () => {

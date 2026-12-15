@@ -1085,6 +1085,14 @@ describe("generate-design: new-file creation path", () => {
       lastPrompt: "New landing page",
       fileCount: 1,
     });
+    const attemptId = new URL(
+      result.urlPath,
+      "http://design.invalid",
+    ).searchParams.get("generation_attempt_id");
+    expect(attemptId).toBeTruthy();
+    expect(mocks.getDesignData()).toMatchObject({
+      lastGenerationAttemptId: attemptId,
+    });
   });
 
   it("replaces a placeholder title from the generation prompt", async () => {

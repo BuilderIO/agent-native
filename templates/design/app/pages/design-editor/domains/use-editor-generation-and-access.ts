@@ -11,6 +11,7 @@ import {
   useAvatarUrl,
 } from "@agent-native/core/client/hooks";
 import { getEmbedAuthToken } from "@agent-native/core/client/host";
+import { getHostChat, useHostChat } from "@agent-native/core/client/host-chat";
 import { useIsMcpDirectoryWidgetWriteEmbed } from "@agent-native/core/client/mcp-app-host";
 import {
   useReviewComments,
@@ -58,6 +59,7 @@ import { isContentIndependentDesignQuery } from "@/lib/design-sync-invalidation"
 import {
   clearPendingGeneration,
   failPendingGenerationForMissingImagePayload,
+  generationAttemptBaselineFromDesignData,
   hasFreshPendingGeneration,
   isPendingGenerationStale,
   patchPendingGeneration,
@@ -125,19 +127,35 @@ type MarqueeSelectionSnapshot = GeometryHistorySelection & {
   selectedElement: ElementInfo | null;
 };
 
-/** Whether the tracked run saved design output, from its persisted turn. */
+/**
+ * Whether the tracked run saved design output, from its persisted turn. A
+ * Desktop-hosted run has no turn here, so it is judged by whether the design's
+ * generation attempt marker moved past the one captured at submit.
+ */
 function readGenerationOutput(
   designId: string,
-  pending: { currentRunId?: string; currentTurnId?: string } | null,
+  pending: Pick<
+    PendingGeneration,
+    "currentRunId" | "currentTurnId" | "generationAttemptBaseline"
+  > | null,
 ): Promise<"has_output" | "no_output" | "unknown"> {
   const runId = pending?.currentRunId;
   const turnId = pending?.currentTurnId;
-  if (!runId || !turnId) return Promise.resolve("unknown");
-  return callAction(
-    "get-design-generation-output",
-    { designId, runId, turnId },
-    { method: "GET", uiOnly: true },
-  )
+  const baseline = pending?.generationAttemptBaseline;
+  const params =
+    runId && turnId
+      ? { designId, runId, turnId }
+      : !runId &&
+          !turnId &&
+          baseline !== undefined &&
+          getHostChat() === "desktop"
+        ? { designId, baselineAttemptId: baseline ?? "" }
+        : null;
+  if (!params) return Promise.resolve("unknown");
+  return callAction("get-design-generation-output", params, {
+    method: "GET",
+    uiOnly: true,
+  })
     .then((result) =>
       result.status === "has_output" || result.status === "no_output"
         ? result.status
@@ -189,6 +207,7 @@ export function useEditorGenerationAndAccess({
     overviewSelectedScreenIdsRef,
     selectedLayerIdsStateRef,
   } = editorHistory;
+  const hostChat = useHostChat();
 
   const browserTabId = getBrowserTabId();
   const [runtimeLayerSnapshotRequest, setRuntimeLayerSnapshotRequest] =
@@ -1166,6 +1185,7 @@ export function useEditorGenerationAndAccess({
       );
       trackAgentGeneration(pending.runTabId, {
         resumingStoredRun: true,
+        hostManaged: hostChat === "desktop",
         ...(ignorePreviousRun
           ? {
               ignorePreviousRun: true,
@@ -1180,6 +1200,7 @@ export function useEditorGenerationAndAccess({
     }
   }, [
     designDataReady,
+    hostChat,
     id,
     markGenerationStale,
     sessionResolved,
@@ -1851,6 +1872,9 @@ export function useEditorGenerationAndAccess({
           outputBaselineFiles:
             generationOutputBaselineRef.current?.() ??
             promptState.outputBaselineFiles,
+          generationAttemptBaseline: generationAttemptBaselineFromDesignData(
+            design?.data,
+          ),
         },
         promptState,
         attempt,

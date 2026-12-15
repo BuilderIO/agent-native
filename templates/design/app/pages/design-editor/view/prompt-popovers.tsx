@@ -15,7 +15,10 @@ import PromptPopover, {
 } from "@/components/editor/PromptDialog";
 import { getDesignHostChannel } from "@/host/design-host-channel";
 import { figmaReferenceDirectives } from "@/lib/figma-attachment";
-import { patchPendingGeneration } from "@/lib/pending-generation";
+import {
+  generationAttemptBaselineFromDesignData,
+  patchPendingGeneration,
+} from "@/lib/pending-generation";
 
 import type { EditorActiveScreenAndGeometry } from "../domains/use-editor-active-screen-and-geometry";
 import type { EditorCore } from "../domains/use-editor-core";
@@ -170,6 +173,8 @@ export function renderPromptPopovers({
             effort: options.effort,
           };
           const startedAt = Date.now();
+          const generationAttemptBaseline =
+            generationAttemptBaselineFromDesignData(design.data);
           const {
             attachments: _composerAttachments,
             designOptions,
@@ -184,6 +189,7 @@ export function renderPromptPopovers({
             attempt: 1,
             startedAt,
             outputBaselineFiles,
+            generationAttemptBaseline,
           });
           setHasPendingGeneration(true);
           const runTabId = agentSubmit(prompt, context, {
@@ -202,6 +208,7 @@ export function renderPromptPopovers({
             attempt: 1,
             startedAt,
             outputBaselineFiles,
+            generationAttemptBaseline,
           });
           handlePromptOpenChange(false);
         }}

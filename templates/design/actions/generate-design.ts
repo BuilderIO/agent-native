@@ -53,6 +53,7 @@ import {
   isOverviewScreenFile,
 } from "../shared/design-files.js";
 import { parseDesignDataBlob } from "../shared/full-app.js";
+import { GENERATION_ATTEMPT_MARKER_KEY } from "../shared/generation-attempt-marker.js";
 import { designOutputWriteReceipt } from "../shared/generation-output-receipt.js";
 import { DESIGN_GENERATION_ATTEMPT_QUERY_PARAM } from "../shared/generation-provenance.js";
 import {
@@ -1004,6 +1005,9 @@ const generateDesignAction = defineAction({
           lastPrompt: prompt,
           generatedAt: now,
           fileCount: files.length,
+          ...(savedFiles.length > 0
+            ? { [GENERATION_ATTEMPT_MARKER_KEY]: generationAttemptId }
+            : {}),
         };
         if (normalizedTweaks !== undefined) {
           mergedData.tweaks = normalizedTweaks;
@@ -1518,6 +1522,8 @@ const generateDesignAction = defineAction({
           current.lastPrompt !== prompt ||
           current.generatedAt !== now ||
           current.fileCount !== files.length ||
+          (savedFiles.length > 0 &&
+            current[GENERATION_ATTEMPT_MARKER_KEY] !== generationAttemptId) ||
           (normalizedTweaks !== undefined &&
             !jsonValuesEqual(current.tweaks, normalizedTweaks))
         ) {
