@@ -269,7 +269,7 @@ const REPLAYED_REDIRECT_STATUSES = new Set([307, 308]);
  */
 export async function postToOwnDeployment(
   url: string,
-  init: RequestInit & { headers: Record<string, string> },
+  init: Omit<RequestInit, "headers"> & { headers: Record<string, string> },
 ): Promise<Response> {
   const protectionHeaders = resolveVercelDeploymentProtectionHeaders(url);
   if (!protectionHeaders["x-vercel-protection-bypass"]) return fetch(url, init);
