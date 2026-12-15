@@ -1,3 +1,4 @@
+import type { CommentMentionCandidate } from "@agent-native/core/review/plain-text";
 import type { ReviewMention } from "@agent-native/core/review/types";
 import type { Editor } from "@tiptap/core";
 import Code from "@tiptap/extension-code";
@@ -41,7 +42,30 @@ export interface ReviewComposerMentionTrigger {
   query: string;
 }
 
+export interface ReviewComposerSelection {
+  start: number;
+  end: number;
+  direction: "forward" | "backward" | "none";
+}
+
+function readSelection({
+  from,
+  to,
+  anchor,
+  head,
+}: Selection): ReviewComposerSelection {
+  return {
+    start: from,
+    end: to,
+    direction:
+      anchor === head ? "none" : anchor > head ? "backward" : "forward",
+  };
+}
+
 export interface ReviewComposerEditorHandle {
+  getMentionChips: () => ReviewMention[];
+  getSelection: () => ReviewComposerSelection | null;
+  setSelection: (selection: ReviewComposerSelection) => boolean;
   focus: (position?: "end" | "keep") => boolean;
   /** Inserts at the caret, spacing it off a preceding word. */
   insertText: (text: string) => void;
@@ -82,7 +106,7 @@ const COMBOBOX_ATTRIBUTES = [
 
 export interface ReviewComposerEditorProps {
   value: string;
-  mentions: readonly ReviewMention[];
+  mentions: readonly CommentMentionCandidate[];
   placeholder?: string;
   disabled?: boolean;
   attributes?: Record<string, string>;
@@ -93,6 +117,9 @@ export interface ReviewComposerEditorProps {
   /** User edits only; programmatic changes to `value` never call this. */
   onTextChange: (text: string) => void;
   onCaretChange?: () => void;
+  onSelectionChange?:
+    | ((selection: ReviewComposerSelection) => void)
+    | undefined;
   /** Return true to stop the editor handling the key. */
   onKeyDown?: (event: KeyboardEvent) => boolean;
   /**
@@ -115,6 +142,7 @@ export const ReviewComposerEditor = forwardRef(function ReviewComposerEditor(
     formatLabels,
     onTextChange,
     onCaretChange,
+    onSelectionChange,
     onKeyDown,
     onImageFiles,
     onReady,
@@ -126,6 +154,7 @@ export const ReviewComposerEditor = forwardRef(function ReviewComposerEditor(
     mentions,
     onTextChange,
     onCaretChange,
+    onSelectionChange,
     onKeyDown,
     onImageFiles,
     onReady,
@@ -135,6 +164,7 @@ export const ReviewComposerEditor = forwardRef(function ReviewComposerEditor(
     mentions,
     onTextChange,
     onCaretChange,
+    onSelectionChange,
     onKeyDown,
     onImageFiles,
     onReady,
@@ -144,7 +174,12 @@ export const ReviewComposerEditor = forwardRef(function ReviewComposerEditor(
   const lastValueRef = useRef(value);
   // The people the editor last read the body's chips with.
   const mentionsKey = JSON.stringify(
-    mentions.map(({ label, email, id }) => [label, email ?? null, id ?? null]),
+    mentions.map(({ label, email, id, at }) => [
+      label,
+      email ?? null,
+      id ?? null,
+      at ?? null,
+    ]),
   );
   const lastMentionsKeyRef = useRef(mentionsKey);
   // True while Shift+Enter runs Enter through the editor's own keymaps, so the
@@ -288,7 +323,12 @@ export const ReviewComposerEditor = forwardRef(function ReviewComposerEditor(
       latest.current.onTextChange(text);
       latest.current.onCaretChange?.();
     },
-    onSelectionUpdate: () => latest.current.onCaretChange?.(),
+    onSelectionUpdate: ({ editor: instance }) => {
+      latest.current.onCaretChange?.();
+      latest.current.onSelectionChange?.(
+        readSelection(instance.state.selection),
+      );
+    },
   });
   const editorRef = useRef(editor);
   editorRef.current = editor;
@@ -354,6 +394,46 @@ export const ReviewComposerEditor = forwardRef(function ReviewComposerEditor(
   useImperativeHandle(
     ref,
     () => ({
+      getMentionChips: () => {
+        const instance = editorRef.current;
+        const chips: ReviewMention[] = [];
+        if (!instance || instance.isDestroyed) return chips;
+        instance.state.doc.descendants((node) => {
+          if (node.type.name !== REVIEW_MENTION_NODE_NAME) return;
+          const { label, email, id }: Record<string, unknown> = node.attrs;
+          if (typeof label !== "string") return;
+          chips.push({
+            label,
+            email: typeof email === "string" ? email : null,
+            ...(typeof id === "string" ? { id } : {}),
+          });
+        });
+        return chips;
+      },
+      getSelection: () => {
+        const instance = editorRef.current;
+        return instance && !instance.isDestroyed
+          ? readSelection(instance.state.selection)
+          : null;
+      },
+      setSelection: ({ start, end, direction }) => {
+        const instance = editorRef.current;
+        if (!instance || instance.isDestroyed || !instance.isEditable)
+          return false;
+        if (!Number.isInteger(start) || !Number.isInteger(end)) return false;
+        const { state, view } = instance;
+        const resolve = (position: number) =>
+          state.doc.resolve(
+            Math.max(0, Math.min(position, state.doc.content.size)),
+          );
+        const anchor = resolve(direction === "backward" ? end : start);
+        const head = resolve(direction === "backward" ? start : end);
+        view.dispatch(
+          state.tr.setSelection(TextSelection.between(anchor, head)),
+        );
+        view.focus();
+        return view.hasFocus();
+      },
       focus: (position = "end") => {
         const instance = editorRef.current;
         if (!instance || instance.isDestroyed) return false;

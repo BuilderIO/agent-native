@@ -5,7 +5,12 @@ import { act, useState } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { richEditorValue } from "./comment-composer-test-utils";
+import {
+  richEditorValue,
+  setRichEditorSelection,
+  typeRichEditorText,
+} from "./comment-composer-test-utils";
+import type { MentionEntry } from "./comment-drafts";
 import { TestCommentComposer } from "./CommentComposer.fixture";
 
 const uploads = vi.hoisted(() => ({
@@ -78,7 +83,7 @@ describe("CommentComposer images", () => {
   const removeButton = (name: string) =>
     find<HTMLButtonElement>(`[aria-label="Remove image: ${name}.png"]`);
   const pickImage = async (name: string) => {
-    const input = find<HTMLInputElement>("[data-comment-image-input]");
+    const input = find<HTMLInputElement>("[data-review-image-input]");
     Object.defineProperty(input, "files", {
       configurable: true,
       value: [new File([new Uint8Array(3)], name, { type: "image/png" })],
@@ -119,6 +124,75 @@ describe("CommentComposer images", () => {
     vi.unstubAllGlobals();
   });
 
+  it("edits a saved comment in the shared box and keeps the agent after replacing a namesake", async () => {
+    const agent = {
+      kind: "agent" as const,
+      name: "Sam",
+      model: "codex",
+      engine: "t3-code",
+      thread: "existing",
+    };
+    function Edit() {
+      const [text, setText] = useState("@Sam @Sam");
+      const [entries, setEntries] = useState<MentionEntry[]>([
+        { name: "Sam", email: "sam@example.com" },
+        agent,
+      ]);
+      return (
+        <TestCommentComposer
+          editing
+          t3Agents={false}
+          value={text}
+          onChange={setText}
+          onSubmit={() => submit(text, entries)}
+          mentions={entries}
+          onMentionsChange={setEntries}
+          ariaLabel="Edit comment"
+        />
+      );
+    }
+    await act(async () => root.render(<Edit />));
+    expect(find("[data-review-composer-field]").contains(editor())).toBe(true);
+    expect(editor().getAttribute("aria-label")).toBe("Edit comment");
+    expect(
+      container.querySelectorAll("[data-review-mention-chip]"),
+    ).toHaveLength(2);
+    await setRichEditorSelection(editor(), 0, 1);
+    await typeRichEditorText(editor(), "Hi");
+    await pressEnter();
+    expect(submit).toHaveBeenCalledTimes(1);
+    expect(submit).toHaveBeenCalledWith("Hi @Sam", [agent]);
+  });
+
+  it("blocks saving the shared edit box until its private image finishes uploading", async () => {
+    function Edit() {
+      const [images, setImages] = useState<CommentImage[]>([]);
+      return (
+        <TestCommentComposer
+          editing
+          t3Agents={false}
+          value="Saved caption"
+          onChange={vi.fn()}
+          onSubmit={() => submit(images)}
+          mentions={[]}
+          onMentionsChange={vi.fn()}
+          images={images}
+          onImagesChange={setImages}
+          imageDocumentId="doc-1"
+        />
+      );
+    }
+    await act(async () => root.render(<Edit />));
+    expect(find("[data-review-composer-field]").contains(editor())).toBe(true);
+    await pickImage("private.png");
+    await pressEnter();
+    expect(submit).not.toHaveBeenCalled();
+    await finishUpload(image("private"));
+    await pressEnter();
+    expect(submit).toHaveBeenCalledTimes(1);
+    expect(submit).toHaveBeenCalledWith([image("private")]);
+  });
+
   it("hands focus to the next image, then back to the box, as images are removed", async () => {
     await render([image("one"), image("two"), image("three")]);
 
@@ -153,6 +227,18 @@ describe("CommentComposer images", () => {
     await vi.waitFor(() => expect(removeButton("shot").isConnected).toBe(true));
     await pressEnter();
     await vi.waitFor(() => expect(submit).toHaveBeenCalledTimes(1));
+  });
+
+  it("forgets an unfinished upload after leaving and returning to a draft", async () => {
+    await render([], "first");
+    await pickImage("old.png");
+    await render([], "second");
+    await render([], "first");
+    await finishUpload(image("old"));
+    expect(container.querySelector("[data-review-composer-image]")).toBeNull();
+    await pickImage("new.png");
+    await finishUpload(image("new"));
+    expect(removeButton("new").isConnected).toBe(true);
   });
 
   it("leaves an image still uploading off the next comment the box writes", async () => {

@@ -1,3 +1,4 @@
+import type { CommentMentionCandidate } from "@agent-native/core/review/plain-text";
 import type {
   ReviewMention,
   ReviewResolutionTarget,
@@ -24,15 +25,18 @@ import {
 import {
   useEffect,
   useId,
+  useImperativeHandle,
   useRef,
   useState,
   type ReactNode,
+  type Ref,
   type TextareaHTMLAttributes,
 } from "react";
 
 import { toast } from "../shared/toast.js";
 import { isComposingKey, isCommentSendKey } from "./comment-send-key.js";
 import {
+  ReviewCommentImagePicker,
   ReviewCommentImageStrip,
   useReviewCommentImageUpload,
   type ReviewCommentImage,
@@ -41,6 +45,7 @@ import {
 import {
   ReviewComposerEditor,
   type ReviewComposerEditorHandle,
+  type ReviewComposerSelection,
 } from "./ReviewComposerEditor.js";
 import type { ReviewComposerFormatLabels } from "./ReviewComposerToolbar.js";
 import {
@@ -61,11 +66,23 @@ const NAME_CHAR = /[\p{L}\p{M}\p{N}_]/u;
 const EDITOR_CLASS =
   "min-w-0 max-h-48 overflow-y-auto whitespace-pre-wrap break-words text-sm leading-5 text-foreground outline-none [&_p]:m-0 [&_ul]:list-disc [&_ul]:ps-5 [&_ol]:list-decimal [&_ol]:ps-5 [&_blockquote]:border-s-2 [&_blockquote]:border-border [&_blockquote]:ps-2.5 [&_blockquote]:text-muted-foreground [&>ul]:my-2 [&>ol]:my-2 [&>blockquote]:my-2 [&>pre]:my-2 [&>:first-child]:mt-0 [&>:last-child]:mb-0 [&_code]:rounded [&_code]:bg-background [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.9em] [&_pre]:whitespace-pre-wrap [&_pre]:rounded [&_pre]:bg-background [&_pre]:p-2 [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-2 [&>p.is-empty:only-child]:before:pointer-events-none [&>p.is-empty:only-child]:before:float-start [&>p.is-empty:only-child]:before:h-0 [&>p.is-empty:only-child]:before:text-muted-foreground [&>p.is-empty:only-child]:before:content-[attr(data-placeholder)]";
 
+export type { ReviewComposerSelection };
+
+export type ReviewCommentComposerHandle = Pick<
+  ReviewComposerEditorHandle,
+  "getSelection" | "setSelection" | "focus" | "typeText"
+> & { openMention: () => void };
+
 export interface ReviewCommentComposerProps {
+  composerRef?: Ref<ReviewCommentComposerHandle> | undefined;
+  onSelectionChange?:
+    | ((selection: ReviewComposerSelection) => void)
+    | undefined;
   value: string;
   onChange: (value: string) => void;
   onSubmit: (resolutionTarget: ReviewResolutionTarget) => void;
-  mentions?: readonly ReviewMention[] | undefined;
+  mentions?: readonly CommentMentionCandidate[] | undefined;
+  mentionTracking?: "list" | "chips";
   onMentionsChange?: ((mentions: ReviewMention[]) => void) | undefined;
   mentionOptions?: readonly ReviewMentionOption[] | undefined;
   /**
@@ -126,6 +143,7 @@ export interface ReviewCommentComposerProps {
   disabled?: boolean | undefined;
   submitDisabled?: boolean | undefined;
   showCommentAction?: boolean;
+  commentAction?: ReactNode;
   /**
    * Show the agent action. Defaults to whether `agentAction` is passed, so the
    * composer has no agent control unless a consumer asks for one.
@@ -157,10 +175,13 @@ export interface ReviewCommentComposerProps {
 }
 
 export function ReviewCommentComposer({
+  composerRef,
+  onSelectionChange,
   value,
   onChange,
   onSubmit,
   mentions = [],
+  mentionTracking = "list",
   onMentionsChange,
   mentionOptions = [],
   onMentionQueryChange,
@@ -189,6 +210,7 @@ export function ReviewCommentComposer({
   disabled = false,
   submitDisabled = false,
   showCommentAction = true,
+  commentAction,
   showAgentAction,
   agentAction,
   placeholder,
@@ -217,7 +239,6 @@ export function ReviewCommentComposer({
     maxImages,
     target: imageTarget,
   });
-  const imageInputRef = useRef<HTMLInputElement>(null);
   // An image is a comment on its own, once it's uploaded.
   const canSubmit =
     (Boolean(value.trim()) || images.length > 0) &&
@@ -225,6 +246,21 @@ export function ReviewCommentComposer({
     !submitDisabled &&
     !imageUpload.uploading;
   const editorRef = useRef<ReviewComposerEditorHandle>(null);
+  useImperativeHandle(
+    composerRef,
+    (): ReviewCommentComposerHandle => ({
+      focus: (position) => editorRef.current?.focus(position) ?? false,
+      typeText: (text) => editorRef.current?.typeText(text),
+      openMention: () => {
+        mentionArmedRef.current = true;
+        editorRef.current?.insertText("@");
+      },
+      getSelection: () => editorRef.current?.getSelection() ?? null,
+      setSelection: (selection) =>
+        editorRef.current?.setSelection(selection) ?? false,
+    }),
+    [],
+  );
   const fieldRef = useRef<HTMLDivElement>(null);
   const [editorReady, setEditorReady] = useState(false);
   const { focused, focusWithinProps } = useFocusWithinThroughPress(fieldRef);
@@ -323,6 +359,12 @@ export function ReviewCommentComposer({
   };
 
   const updateValue = (nextValue: string) => {
+    if (mentionTracking === "chips") {
+      const chips = editorRef.current?.getMentionChips();
+      onChange(nextValue);
+      if (chips) onMentionsChange?.(chips);
+      return;
+    }
     onChange(nextValue);
     onMentionsChange?.(
       mentions.filter((mention) => nextValue.includes(`@${mention.label}`)),
@@ -334,6 +376,11 @@ export function ReviewCommentComposer({
       ? editorRef.current?.insertMention(option, trigger.from)
       : null;
     if (nextValue == null) return;
+    if (mentionTracking === "chips") {
+      updateValue(nextValue);
+      closeMention();
+      return;
+    }
     onChange(nextValue);
     // `description` is picker-only: stored mentions keep the comment's shape.
     const { description: _description, ...mention } = option;
@@ -485,7 +532,7 @@ export function ReviewCommentComposer({
     emojiOpen ||
     mentionMenuOpen;
   const hasTools = showCommentTools || Boolean(commentToolsEnd) || imagesOn;
-  const sendButton = showCommentAction ? (
+  const defaultSendButton = showCommentAction ? (
     <Button
       type="submit"
       size="icon"
@@ -500,6 +547,9 @@ export function ReviewCommentComposer({
       <span className="sr-only">{commentLabel}</span>
     </Button>
   ) : null;
+  const sendButton = showCommentAction
+    ? (commentAction ?? defaultSendButton)
+    : null;
 
   return (
     <form
@@ -597,6 +647,7 @@ export function ReviewCommentComposer({
                 formatLabels={formatLabels}
                 onTextChange={updateValue}
                 onCaretChange={syncMention}
+                onSelectionChange={onSelectionChange}
                 onKeyDown={handleKeyDown}
                 onImageFiles={imagesOn ? imageUpload.addFiles : undefined}
                 onReady={() => setEditorReady(true)}
@@ -620,6 +671,7 @@ export function ReviewCommentComposer({
                     : undefined
                 }
                 removeLabel={removeImageLabel}
+                focusEditor={() => editorRef.current?.focus("keep")}
                 disabled={disabled}
               />
               {attachments}
@@ -694,42 +746,29 @@ export function ReviewCommentComposer({
                     </Button>
                   ) : null}
                   {imagesOn ? (
-                    <>
-                      <Button
-                        type="button"
-                        size="icon"
-                        variant="ghost"
-                        data-review-image-button=""
-                        className="size-7 rounded-full text-muted-foreground"
-                        disabled={disabled || imageUpload.remaining === 0}
-                        aria-label={attachImageLabel}
-                        onClick={() => imageInputRef.current?.click()}
-                      >
-                        {imageUpload.uploading ? (
-                          <Spinner className="size-4" />
-                        ) : (
-                          <IconPhoto className="size-4" />
-                        )}
-                      </Button>
-                      <input
-                        ref={imageInputRef}
-                        type="file"
-                        accept="image/*"
-                        multiple
-                        data-review-image-input=""
-                        // The button above is the one named, tabbable control,
-                        // and it clicks this input.
-                        tabIndex={-1}
-                        aria-hidden="true"
-                        className="hidden"
-                        onChange={(event) => {
-                          imageUpload.addFiles(
-                            Array.from(event.currentTarget.files ?? []),
-                          );
-                          event.currentTarget.value = "";
-                        }}
-                      />
-                    </>
+                    <ReviewCommentImagePicker
+                      disabled={disabled || imageUpload.remaining === 0}
+                      onFiles={imageUpload.addFiles}
+                    >
+                      {(open) => (
+                        <Button
+                          type="button"
+                          size="icon-sm"
+                          variant="ghost"
+                          data-review-image-button=""
+                          className="text-muted-foreground"
+                          disabled={disabled || imageUpload.remaining === 0}
+                          aria-label={attachImageLabel}
+                          onClick={open}
+                        >
+                          {imageUpload.uploading ? (
+                            <Spinner />
+                          ) : (
+                            <IconPhoto className="size-4" />
+                          )}
+                        </Button>
+                      )}
+                    </ReviewCommentImagePicker>
                   ) : null}
                   {commentToolsEnd ? (
                     <div data-review-comment-tools-end="" className="shrink-0">

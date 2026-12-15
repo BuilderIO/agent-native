@@ -703,6 +703,7 @@ export function CommentEntry({
       {editing ? (
         <div className="mt-1">
           <CommentComposer
+            editing
             ref={inputRef}
             ariaLabel={t("comments.edit")}
             t3Agents={false}

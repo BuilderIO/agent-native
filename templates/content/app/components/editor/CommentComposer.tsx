@@ -6,6 +6,9 @@ import {
   getReasoningEffortOptionsForModel,
 } from "@agent-native/core/shared";
 import {
+  ReviewCommentComposer,
+  type ReviewCommentComposerHandle,
+  ReviewCommentImagePicker,
   ReviewCommentImageStrip,
   useReviewCommentImageUpload,
 } from "@agent-native/toolkit/app/review";
@@ -114,7 +117,7 @@ export function aiRecipientMention(
 }
 
 export function mentionLabel(member: MentionMember): string {
-  return member.name?.trim() || member.email.split("@")[0];
+  return member.name?.trim() || member.email.split("@")[0] || member.email;
 }
 
 export interface CommentAiSubmitPayload extends CommentAiSelection {
@@ -131,6 +134,7 @@ export interface CommentAiDraft {
 export type CommentDiscardKind = "comment" | "reply" | "edit";
 
 interface CommentComposerProps {
+  editing?: boolean;
   value: string;
   onChange: (value: string) => void;
   onSubmit: () => void;
@@ -389,6 +393,7 @@ export const CommentComposer = forwardRef<
     aiModelStorageKey,
     aiSuggestOnly,
     t3Agents: t3AgentsEnabled = true,
+    editing = false,
     t3Discussion,
     onEscape,
     confirmEscape = false,
@@ -418,6 +423,19 @@ export const CommentComposer = forwardRef<
   );
   const wrapperRef = useRef<HTMLDivElement>(null);
   const composerRef = useRef<TiptapComposerHandle>(null);
+  const reviewRef = useRef<ReviewCommentComposerHandle>(null);
+  const editAgents = useRef(new Map<string, CommentAgentMention>());
+  useEffect(() => {
+    if (!editing) return;
+    for (const entry of mentions) {
+      if (entry.kind === "agent")
+        editAgents.current.set(commentMentionKey(entry), entry);
+    }
+  }, [editing, mentions]);
+  const focusComposer = () => {
+    if (editing) reviewRef.current?.focus("keep");
+    else composerRef.current?.focus();
+  };
   const [composerReady, setComposerReady] = useState(false);
   const bindComposer = useCallback((handle: TiptapComposerHandle | null) => {
     composerRef.current = handle;
@@ -459,7 +477,10 @@ export const CommentComposer = forwardRef<
       onEscape?.();
       return;
     }
-    keptSelectionRef.current = composerRef.current?.getSelection() ?? null;
+    keptSelectionRef.current =
+      reviewRef.current?.getSelection() ??
+      composerRef.current?.getSelection() ??
+      null;
     setConfirmingDiscard(confirmEscape);
   };
   const escape = useCallback(() => escapeRef.current(), []);
@@ -490,8 +511,6 @@ export const CommentComposer = forwardRef<
   const [storageMissing, setStorageMissing] = useState(false);
   const imageStorageOff = storageConfigured === false || storageMissing;
   const [imageNotice, setImageNotice] = useState<string | null>(null);
-  const imageInputRef = useRef<HTMLInputElement>(null);
-  const imageStripRef = useRef<HTMLDivElement>(null);
   const imageUpload = useReviewCommentImageUpload({
     images,
     onImagesChange: imagesOn ? onImagesChange : undefined,
@@ -552,7 +571,10 @@ export const CommentComposer = forwardRef<
     Boolean(aiDraft);
 
   useImperativeHandle(forwardedRef, () => ({
-    focus: (options) => composerRef.current?.focus(options),
+    focus: (options) => {
+      if (editing) reviewRef.current?.focus("keep");
+      else composerRef.current?.focus(options);
+    },
     insertText: (text) => composerRef.current?.insertText(text),
     insertTextAtCursor: (text) =>
       composerRef.current?.insertTextAtCursor?.(text),
@@ -561,9 +583,19 @@ export const CommentComposer = forwardRef<
       composerRef.current?.insertReference(reference),
     replaceReference: (refType, reference) =>
       composerRef.current?.replaceReference(refType, reference),
-    getSelection: () => composerRef.current?.getSelection() ?? null,
-    setSelection: (start, end, direction, options) =>
-      composerRef.current?.setSelection(start, end, direction, options),
+    getSelection: () =>
+      reviewRef.current?.getSelection() ??
+      composerRef.current?.getSelection() ??
+      null,
+    setSelection: (start, end, direction, options) => {
+      if (editing)
+        reviewRef.current?.setSelection({
+          start,
+          end: end ?? start,
+          direction: direction ?? "none",
+        });
+      else composerRef.current?.setSelection(start, end, direction, options);
+    },
     dismissPopover: () => composerRef.current?.dismissPopover() ?? false,
     submitWithText: (text) =>
       composerRef.current?.submitWithText(text) ?? Promise.resolve(false),
@@ -939,16 +971,17 @@ export const CommentComposer = forwardRef<
           className="w-80 p-0"
           onCloseAutoFocus={(event) => {
             event.preventDefault();
-            composerRef.current?.focus();
+            focusComposer();
           }}
         >
           <EmojiPickerPanel
             autoFocus={emojiOpen}
             onSelect={(emoji) => {
               setEmojiOpen(false);
-              requestAnimationFrame(() =>
-                composerRef.current?.insertTextAtCursor?.(emoji),
-              );
+              requestAnimationFrame(() => {
+                if (editing) reviewRef.current?.typeText(emoji);
+                else composerRef.current?.insertTextAtCursor?.(emoji);
+              });
             }}
           />
         </PopoverContent>
@@ -956,53 +989,48 @@ export const CommentComposer = forwardRef<
       <ComposerToolButton
         label={t("comments.mentionSomeone")}
         disabled={disabled}
-        onClick={() => composerRef.current?.insertTextAtCursor?.("@")}
+        onClick={() => {
+          if (editing) reviewRef.current?.openMention();
+          else composerRef.current?.insertTextAtCursor?.("@");
+        }}
       >
         <IconAt size={18} />
       </ComposerToolButton>
       {imagesOn ? (
-        <>
-          <ComposerToolButton
-            label={
-              imageStorageOff
-                ? t("comments.imagesNeedStorage")
-                : imageUpload.uploading
-                  ? t("comments.uploadingImage")
-                  : t("comments.attachImage")
-            }
-            data-comment-image-button
-            aria-disabled={imageStorageOff || undefined}
-            className={cn(imageStorageOff && "opacity-40 hover:bg-transparent")}
-            disabled={disabled || imageUpload.remaining === 0}
-            onClick={() => {
-              if (imageStorageOff) {
-                setImageNotice(t("comments.imagesNeedStorage"));
-                return;
+        <ReviewCommentImagePicker
+          accept={COMMENT_IMAGE_ACCEPT}
+          disabled={disabled || imageStorageOff || imageUpload.remaining === 0}
+          onFiles={takeImageFiles}
+        >
+          {(open) => (
+            <ComposerToolButton
+              label={
+                imageStorageOff
+                  ? t("comments.imagesNeedStorage")
+                  : imageUpload.uploading
+                    ? t("comments.uploadingImage")
+                    : t("comments.attachImage")
               }
-              imageInputRef.current?.click();
-            }}
-          >
-            {imageUpload.uploading ? (
-              <IconLoader2 size={18} className="animate-spin" />
-            ) : (
-              <IconPhoto size={18} />
-            )}
-          </ComposerToolButton>
-          <input
-            ref={imageInputRef}
-            type="file"
-            accept={COMMENT_IMAGE_ACCEPT}
-            multiple
-            data-comment-image-input
-            tabIndex={-1}
-            aria-hidden="true"
-            className="hidden"
-            onChange={(event) => {
-              takeImageFiles(Array.from(event.currentTarget.files ?? []));
-              event.currentTarget.value = "";
-            }}
-          />
-        </>
+              data-comment-image-button
+              aria-disabled={imageStorageOff || undefined}
+              className={cn(
+                imageStorageOff && "opacity-40 hover:bg-transparent",
+              )}
+              disabled={disabled || imageUpload.remaining === 0}
+              onClick={() => {
+                if (imageStorageOff)
+                  setImageNotice(t("comments.imagesNeedStorage"));
+                else open();
+              }}
+            >
+              {imageUpload.uploading ? (
+                <IconLoader2 size={18} className="animate-spin" />
+              ) : (
+                <IconPhoto size={18} />
+              )}
+            </ComposerToolButton>
+          )}
+        </ReviewCommentImagePicker>
       ) : null}
     </div>
   ) : null;
@@ -1010,7 +1038,6 @@ export const CommentComposer = forwardRef<
   const imageStrip =
     imagesOn && (images.length > 0 || imageUpload.uploading) ? (
       <div
-        ref={imageStripRef}
         className="flex flex-wrap items-center gap-1.5"
         data-comment-composer-images
       >
@@ -1019,17 +1046,10 @@ export const CommentComposer = forwardRef<
             ...image,
             url: imageDisplaySrc(image.url),
           }))}
-          onRemove={(index) => {
-            onImagesChange?.(images.filter((_, current) => current !== index));
-            requestAnimationFrame(() => {
-              const buttons = imageStripRef.current?.querySelectorAll(
-                "[data-review-composer-image] button",
-              );
-              const next = buttons?.[Math.min(index, buttons.length - 1)];
-              if (next instanceof HTMLElement) next.focus();
-              else composerRef.current?.focus();
-            });
-          }}
+          onRemove={(index) =>
+            onImagesChange?.(images.filter((_, current) => current !== index))
+          }
+          focusEditor={focusComposer}
           removeLabel={t("comments.removeImage")}
           disabled={disabled}
         />
@@ -1073,6 +1093,22 @@ export const CommentComposer = forwardRef<
     </Tooltip>
   );
 
+  const actions = (
+    <div className="ms-auto flex shrink-0 items-center gap-1">
+      {onCancel && expanded ? (
+        <button
+          type="button"
+          onClick={onCancel}
+          disabled={disabled}
+          className="h-7 shrink-0 whitespace-nowrap rounded-full px-2.5 text-xs font-medium text-muted-foreground hover:bg-accent hover:text-foreground disabled:opacity-40"
+        >
+          {t("comments.cancel")}
+        </button>
+      ) : null}
+      {sendControl}
+    </div>
+  );
+
   return (
     <div
       ref={wrapperRef}
@@ -1081,6 +1117,11 @@ export const CommentComposer = forwardRef<
       data-model-switchable={modelSwitchable ? "" : undefined}
       className={cn("relative min-w-0", className)}
       {...focusWithinProps}
+      onPasteCapture={(event) => {
+        if (!editing || !imagesOn || !pasteImages(event.clipboardData)) return;
+        event.preventDefault();
+        event.stopPropagation();
+      }}
       onDragOverCapture={(event) => {
         if (!imagesOn || !isFileDrag(event)) return;
         event.preventDefault();
@@ -1122,64 +1163,115 @@ export const CommentComposer = forwardRef<
         event.stopPropagation();
       }}
     >
-      <PromptComposer
-        composerRef={bindComposer}
-        initialText={value}
-        initialTextKey="comment-composer-controlled"
-        initialReferences={initialReferences}
-        onTextChange={(text) => {
-          if (text === lastEditorValue.current) return;
-          lastEditorValue.current = text;
-          onChange(text);
-        }}
-        onSubmit={submit}
-        mentionItems={mentionItems}
-        mentionItemsError={
-          membersQuery.isError
-            ? t("comments.mentionPeopleLoadFailed")
-            : undefined
-        }
-        onRetryMentionItems={() => void membersQuery.refetch()}
-        mentionPopoverDensity="stacked"
-        includeDefaultMentionSearch={false}
-        onReferencesChange={handleReferencesChange}
-        onPasteContext={imagesOn ? pasteImages : undefined}
-        headerSlot={imageStrip}
-        onEscape={onEscape ? escape : undefined}
-        onFocus={onFocus}
-        onBlur={onBlur}
-        onSelectionChange={onSelectionChange}
-        placeholder={placeholder}
-        ariaLabel={ariaLabel}
-        autoFocus={autoFocus}
-        disabled={disabled}
-        submissionDisabled={imageUpload.uploading}
-        attachmentsEnabled={false}
-        plusMenuMode="hidden"
-        voiceEnabled={false}
-        showModelSelector={false}
-        modelStatusChecksEnabled={false}
-        showAutoModelOption={false}
-        layoutVariant="compact"
-        toolbarSlot={toolbar}
-        actionButton={
-          <div className="ms-auto flex shrink-0 items-center gap-1">
-            {onCancel && expanded ? (
-              <button
-                type="button"
-                onClick={onCancel}
-                disabled={disabled}
-                className="h-7 shrink-0 whitespace-nowrap rounded-full px-2.5 text-xs font-medium text-muted-foreground hover:bg-accent hover:text-foreground disabled:opacity-40"
-              >
-                {t("comments.cancel")}
-              </button>
-            ) : null}
-            {sendControl}
-          </div>
-        }
-        className="comment-composer-area"
-        rootClassName="comment-composer-root min-w-0"
-      />
+      {editing ? (
+        <ReviewCommentComposer
+          composerRef={reviewRef}
+          value={value}
+          onChange={onChange}
+          onSubmit={submit}
+          onEscape={onEscape ? escape : undefined}
+          onSelectionChange={onSelectionChange}
+          autoFocus={autoFocus}
+          disabled={disabled}
+          submitDisabled={!canSend}
+          placeholder={placeholder ?? ariaLabel}
+          textareaProps={{ "aria-label": ariaLabel }}
+          commentLabel={sendLabel}
+          commentAction={actions}
+          commentToolsEnd={toolbar}
+          attachments={imageStrip}
+          mentionTracking="chips"
+          mentionOptions={members.map((member) => ({
+            label: mentionLabel(member),
+            email: member.email,
+          }))}
+          mentionOptionsLoading={membersQuery.isLoading}
+          mentionOptionsFailed={membersQuery.isError}
+          mentionFailedLabel={t("comments.mentionPeopleLoadFailed")}
+          noMentionsLabel={t("comments.noMentionMatches")}
+          mentionLabel={t("comments.mentionSomeone")}
+          formatLabels={{
+            toolbar: t("comments.formatToolbar"),
+            bold: t("editor.bold"),
+            italic: t("editor.italic"),
+            strike: t("editor.strikethrough"),
+            code: t("editor.code"),
+            link: t("editor.link"),
+            linkField: t("comments.linkAddress"),
+            linkPlaceholder: t("editor.pasteLink"),
+            applyLink: t("comments.applyLink"),
+            removeLink: t("editor.removeLink"),
+          }}
+          mentions={findCommentMentions(value, mentions.map(draftMention)).map(
+            ({ start, mention, name }) =>
+              mention.kind === "agent"
+                ? { label: name, at: start, id: commentMentionKey(mention) }
+                : { label: name, at: start, email: mention.email },
+          )}
+          onMentionsChange={(chips) => {
+            const next = chips.flatMap((chip): MentionEntry[] => {
+              if (chip.email) return [{ name: chip.label, email: chip.email }];
+              const agent = chip.id && editAgents.current.get(chip.id);
+              return agent ? [agent] : [];
+            });
+            if (!sameMentions(next, mentions)) onMentionsChange(next);
+          }}
+        />
+      ) : (
+        <PromptComposer
+          composerRef={bindComposer}
+          initialText={value}
+          initialTextKey="comment-composer-controlled"
+          initialReferences={initialReferences}
+          onTextChange={(text) => {
+            if (text === lastEditorValue.current) return;
+            lastEditorValue.current = text;
+            onChange(text);
+          }}
+          onSubmit={submit}
+          mentionItems={mentionItems}
+          {...(membersQuery.isError
+            ? { mentionItemsError: t("comments.mentionPeopleLoadFailed") }
+            : {})}
+          onRetryMentionItems={() => void membersQuery.refetch()}
+          mentionPopoverDensity="stacked"
+          includeDefaultMentionSearch={false}
+          onReferencesChange={handleReferencesChange}
+          {...(imagesOn ? { onPasteContext: pasteImages } : {})}
+          headerSlot={imageStrip}
+          {...(onEscape ? { onEscape: escape } : {})}
+          {...(onFocus ? { onFocus } : {})}
+          {...(onBlur ? { onBlur } : {})}
+          {...(onSelectionChange ? { onSelectionChange } : {})}
+          {...(placeholder !== undefined ? { placeholder } : {})}
+          {...(ariaLabel !== undefined ? { ariaLabel } : {})}
+          autoFocus={autoFocus ?? false}
+          disabled={disabled}
+          submissionDisabled={imageUpload.uploading}
+          attachmentsEnabled={false}
+          plusMenuMode="hidden"
+          voiceEnabled={false}
+          showModelSelector={false}
+          showAutoModelOption={false}
+          layoutVariant="compact"
+          toolbarSlot={toolbar}
+          actionButton={actions}
+          className="comment-composer-area"
+          rootClassName="comment-composer-root min-w-0"
+        />
+      )}
+      {editing && membersQuery.isError ? (
+        <div role="alert" className="mt-1 text-xs text-muted-foreground">
+          {t("comments.mentionPeopleLoadFailed")}{" "}
+          <button
+            type="button"
+            className="underline"
+            onClick={() => void membersQuery.refetch()}
+          >
+            {t("comments.retry")}
+          </button>
+        </div>
+      ) : null}
       {taggedT3Agent ? (
         <div className="mt-1 flex min-w-0" data-t3-thread-choice>
           <T3ThreadPicker
@@ -1236,13 +1328,16 @@ export const CommentComposer = forwardRef<
           {imageNotice}
         </span>
       ) : null}
-      {members.slice(0, MEMBER_AVATAR_PROBE_LIMIT).map((member) => (
-        <MemberAvatarProbe
-          key={member.email}
-          email={member.email}
-          onUrl={reportAvatarUrl}
-        />
-      ))}
+      {!editing &&
+        members
+          .slice(0, MEMBER_AVATAR_PROBE_LIMIT)
+          .map((member) => (
+            <MemberAvatarProbe
+              key={member.email}
+              email={member.email}
+              onUrl={reportAvatarUrl}
+            />
+          ))}
       <Popover
         open={modelMenuRect !== null}
         onOpenChange={(open) => {
@@ -1299,14 +1394,16 @@ export const CommentComposer = forwardRef<
             return;
           }
           const selection = keptSelectionRef.current;
-          if (selection) {
+          if (selection && reviewRef.current) {
+            reviewRef.current.setSelection(selection);
+          } else if (selection) {
             composerRef.current?.setSelection(
               selection.start,
               selection.end,
               selection.direction,
             );
           } else {
-            composerRef.current?.focus();
+            focusComposer();
           }
         }}
       />

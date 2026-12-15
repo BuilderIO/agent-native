@@ -3,6 +3,10 @@ import type { BuiltinLocaleCode } from "@agent-native/core/client/i18n";
 // The Discussion panel's own words, merged into `comments`. Its threads keep
 // the comment strings they always had.
 const en = {
+  noMentionMatches: "No people found",
+  formatToolbar: "Formatting",
+  linkAddress: "Link address",
+  applyLink: "Apply link",
   discussion: "Discussion",
   discussionOpenCount_zero: "Discussion, {{count}} open comments",
   discussionOpenCount_one: "Discussion, {{count}} open comment",
@@ -43,6 +47,10 @@ const translations: Record<
   DiscussionMessages
 > = {
   "es-ES": {
+    noMentionMatches: "No se encontraron personas",
+    formatToolbar: "Formato",
+    linkAddress: "Dirección del enlace",
+    applyLink: "Aplicar enlace",
     discussion: "Discusión",
     discussionOpenCount_one: "Discusión, {{count}} comentario abierto",
     discussionOpenCount_many: "Discusión, {{count}} comentarios abiertos",
@@ -73,6 +81,10 @@ const translations: Record<
     backToDiscussion: "Volver a Discusión",
   },
   "fr-FR": {
+    noMentionMatches: "Aucune personne trouvée",
+    formatToolbar: "Mise en forme",
+    linkAddress: "Adresse du lien",
+    applyLink: "Appliquer le lien",
     discussion: "Discussion",
     discussionOpenCount_one: "Discussion, {{count}} commentaire ouvert",
     discussionOpenCount_many: "Discussion, {{count}} commentaires ouverts",
@@ -103,6 +115,10 @@ const translations: Record<
     backToDiscussion: "Revenir à Discussion",
   },
   "de-DE": {
+    noMentionMatches: "Keine Personen gefunden",
+    formatToolbar: "Formatierung",
+    linkAddress: "Linkadresse",
+    applyLink: "Link übernehmen",
     discussion: "Diskussion",
     discussionOpenCount_one: "Diskussion, {{count}} offener Kommentar",
     discussionOpenCount_other: "Diskussion, {{count}} offene Kommentare",
@@ -132,6 +148,10 @@ const translations: Record<
     backToDiscussion: "Zurück zur Diskussion",
   },
   "pt-BR": {
+    noMentionMatches: "Nenhuma pessoa encontrada",
+    formatToolbar: "Formatação",
+    linkAddress: "Endereço do link",
+    applyLink: "Aplicar link",
     discussion: "Discussão",
     discussionOpenCount_one: "Discussão, {{count}} comentário aberto",
     discussionOpenCount_many: "Discussão, {{count}} comentários abertos",
@@ -162,6 +182,10 @@ const translations: Record<
     backToDiscussion: "Voltar para Discussão",
   },
   "zh-CN": {
+    noMentionMatches: "未找到人员",
+    formatToolbar: "格式",
+    linkAddress: "链接地址",
+    applyLink: "应用链接",
     discussion: "讨论",
     discussionOpenCount_other: "讨论，{{count}} 条未解决评论",
     commentOnPage: "评论此页面…",
@@ -189,6 +213,10 @@ const translations: Record<
     backToDiscussion: "返回讨论",
   },
   "zh-TW": {
+    noMentionMatches: "找不到人員",
+    formatToolbar: "格式",
+    linkAddress: "連結網址",
+    applyLink: "套用連結",
     discussion: "討論",
     discussionOpenCount_other: "討論，{{count}} 則未解決留言",
     commentOnPage: "留言給此頁面…",
@@ -217,6 +245,10 @@ const translations: Record<
     backToDiscussion: "返回討論",
   },
   "ja-JP": {
+    noMentionMatches: "該当するユーザーがいません",
+    formatToolbar: "書式",
+    linkAddress: "リンクのアドレス",
+    applyLink: "リンクを適用",
     discussion: "ディスカッション",
     discussionOpenCount_other:
       "ディスカッション、未解決のコメント {{count}} 件",
@@ -246,6 +278,10 @@ const translations: Record<
     backToDiscussion: "ディスカッションに戻る",
   },
   "ko-KR": {
+    noMentionMatches: "사용자를 찾을 수 없음",
+    formatToolbar: "서식",
+    linkAddress: "링크 주소",
+    applyLink: "링크 적용",
     discussion: "토론",
     discussionOpenCount_other: "토론, 열린 댓글 {{count}}개",
     commentOnPage: "이 페이지에 댓글 달기…",
@@ -274,6 +310,10 @@ const translations: Record<
     backToDiscussion: "토론으로 돌아가기",
   },
   "hi-IN": {
+    noMentionMatches: "कोई व्यक्ति नहीं मिला",
+    formatToolbar: "फ़ॉर्मैटिंग",
+    linkAddress: "लिंक का पता",
+    applyLink: "लिंक लागू करें",
     discussion: "चर्चा",
     discussionOpenCount_one: "चर्चा, {{count}} खुली टिप्पणी",
     discussionOpenCount_other: "चर्चा, {{count}} खुली टिप्पणियां",
@@ -303,6 +343,10 @@ const translations: Record<
     backToDiscussion: "चर्चा पर वापस जाएं",
   },
   "ar-SA": {
+    noMentionMatches: "لم يتم العثور على أشخاص",
+    formatToolbar: "التنسيق",
+    linkAddress: "عنوان الرابط",
+    applyLink: "تطبيق الرابط",
     discussion: "المناقشة",
     discussionOpenCount_zero: "المناقشة، {{count}} تعليق مفتوح",
     discussionOpenCount_one: "المناقشة، {{count}} تعليق مفتوح",
