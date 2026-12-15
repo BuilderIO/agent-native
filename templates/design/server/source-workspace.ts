@@ -18,6 +18,7 @@ import {
   reconcileIntroducedIdsInHtml,
 } from "../shared/code-layer.js";
 import { parseDesignDataBlob } from "../shared/full-app.js";
+import { GENERATION_ATTEMPT_MARKER_KEY } from "../shared/generation-attempt-marker.js";
 import { isStandaloneHttpUrl } from "../shared/html-content.js";
 import {
   assertDesignHtmlEditIntegrity,
@@ -595,6 +596,7 @@ async function writeInlineSourceFileContent(
     allowUrlBackedTransition?: boolean;
     /** Stored with the content, in the same transaction. */
     frameType?: StoredScreenFrameType;
+    generationAttemptId?: string;
   },
   storedLegacyEmailIds: LegacyEmailIds,
 ): Promise<{
@@ -997,26 +999,32 @@ async function writeInlineSourceFileContent(
       }
 
       let frameTypeData: string | undefined;
-      if (requestedFrameType !== undefined) {
-        const designData = await readDesignDataForUpdate(tx, args.designId);
+      if (requestedFrameType !== undefined || args.generationAttemptId) {
+        const currentData = await readDesignDataForUpdate(tx, args.designId);
+        let nextData = currentData;
         if (
-          storedScreenFrameType(designData, args.file.id) !== requestedFrameType
+          requestedFrameType !== undefined &&
+          storedScreenFrameType(currentData, args.file.id) !==
+            requestedFrameType
         ) {
-          // The type's layout commits with it, so a stored email type never
-          // sits on web geometry if a later layout pass fails.
-          frameTypeData = JSON.stringify(
-            withScreenFrameTypeLayout(
-              designData,
-              args.file.id,
-              requestedFrameType,
-              resolveScreenFrameType({
-                designData,
-                fileId: args.file.id,
-                content: current.content,
-              }),
-            ),
+          nextData = withScreenFrameTypeLayout(
+            currentData,
+            args.file.id,
+            requestedFrameType,
+            resolveScreenFrameType({
+              designData: currentData,
+              fileId: args.file.id,
+              content: current.content,
+            }),
           );
         }
+        if (args.generationAttemptId) {
+          nextData = {
+            ...nextData,
+            [GENERATION_ATTEMPT_MARKER_KEY]: args.generationAttemptId,
+          };
+        }
+        if (nextData !== currentData) frameTypeData = JSON.stringify(nextData);
       }
       await tx
         .update(schema.designs)

@@ -15,7 +15,6 @@ import { z } from "zod";
 import { getDb, schema } from "../server/db/index.js";
 import { trackDesign } from "../server/lib/design-tracking.js";
 import { snapshotDesignBeforeAgentEdit } from "../server/lib/design-versions.js";
-import { recordGenerationAttempt } from "../server/lib/record-generation-attempt.js";
 import {
   readLiveSourceFile,
   SourceWorkspaceEditConflictError,
@@ -519,6 +518,7 @@ export default defineAction({
           file: workspaceFile,
           content: nextContent,
           expectedVersionHash: live.versionHash,
+          ...(generationAttemptId ? { generationAttemptId } : {}),
         });
       } catch (error) {
         if (
@@ -533,10 +533,6 @@ export default defineAction({
         agentLeaveDocument(file.id);
       }
       break;
-    }
-
-    if (changed && generationAttemptId) {
-      await recordGenerationAttempt(designId, generationAttemptId);
     }
 
     trackDesign(

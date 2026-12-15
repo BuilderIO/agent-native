@@ -784,7 +784,11 @@ export function useAgentGenerating(options: UseAgentGeneratingOptions = {}) {
         trackOptions.ignorePreviousRun === true &&
         trackOptions.previousRunBaselineVerified !== true &&
         currentRunIdRef.current === null;
-      startGenerationTimeout(tabId);
+      if (hostManagedRef.current && resumingStoredRunRef.current) {
+        startStatusResolutionTimeout(tabId);
+      } else {
+        startGenerationTimeout(tabId);
+      }
       if (!hostManagedRef.current) startStatusPolling(tabId);
     },
     [
@@ -792,6 +796,7 @@ export function useAgentGenerating(options: UseAgentGeneratingOptions = {}) {
       clearStatusResolutionTimeout,
       startGenerationTimeout,
       startStatusPolling,
+      startStatusResolutionTimeout,
     ],
   );
 
@@ -835,6 +840,7 @@ export function useAgentGenerating(options: UseAgentGeneratingOptions = {}) {
           reset();
           return;
         }
+        if (hostManagedRef.current) return;
         if (!activeTabIdRef.current && detail.isRunning) {
           if (eventTabId && callbacksRef.current.shouldAdoptRunningTab?.()) {
             activeTabIdRef.current = eventTabId;

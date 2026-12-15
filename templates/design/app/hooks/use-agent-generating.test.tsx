@@ -176,6 +176,33 @@ describe("useAgentGenerating", () => {
       container.remove();
     });
 
+    it("marks an unresolved resumed host run stale after the status-resolution window", async () => {
+      mocks.hostChat.current = "desktop";
+      const handlers = {
+        onComplete: vi.fn(),
+        onStale: vi.fn(),
+        onStopped: vi.fn(),
+      };
+      const container = document.createElement("div");
+      document.body.appendChild(container);
+      const root = createRoot(container);
+      await act(async () => {
+        root.render(<Probe {...handlers} />);
+      });
+      await act(async () => {
+        latest!.track("design-tab", {
+          resumingStoredRun: true,
+          hostManaged: true,
+        });
+        await vi.advanceTimersByTimeAsync(5 * 60_000);
+      });
+
+      expect(handlers.onStale).toHaveBeenCalledWith("design-tab");
+      expect(handlers.onComplete).not.toHaveBeenCalled();
+      await act(async () => root.unmount());
+      container.remove();
+    });
+
     it.each(["failed", "run.failed", "run.cancelled"])(
       "routes the host's %s report to failure",
       async (reason) => {
@@ -260,6 +287,32 @@ describe("useAgentGenerating", () => {
         });
       });
       expect(handlers.onComplete).not.toHaveBeenCalled();
+      expect(latest!.generating).toBe(true);
+
+      await act(async () => {
+        chatRunning({ isRunning: false, tabId: "design-tab" });
+      });
+      expect(handlers.onComplete).toHaveBeenCalledWith("design-tab");
+      await cleanup();
+    });
+
+    it("ignores status events for other tabs while Desktop-managed", async () => {
+      mocks.hostChat.current = "desktop";
+      const handlers = {
+        onComplete: vi.fn(),
+        onFailed: vi.fn(),
+        onStale: vi.fn(),
+        onStopped: vi.fn(),
+      };
+      const { cleanup } = await mount(handlers);
+
+      await act(async () => {
+        chatRunning({ isRunning: true, tabId: "design-tab" });
+        chatRunning({ isRunning: false, tabId: "other-tab", reason: "failed" });
+        chatRunning({ isRunning: false, reason: "start_failed" });
+      });
+      expect(handlers.onComplete).not.toHaveBeenCalled();
+      expect(handlers.onFailed).not.toHaveBeenCalled();
       expect(latest!.generating).toBe(true);
 
       await act(async () => {
