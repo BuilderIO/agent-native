@@ -13,6 +13,7 @@ import { recordAgentRun } from "../observability/metrics.js";
 import { parseServiceIdentityEmail } from "../org/service-identity.js";
 import { ServicePrincipalRefusedError } from "../org/service-principal-guard.js";
 import { captureError } from "../server/capture-error.js";
+import { shouldOmitChatEventFromHistory } from "../shared/private-snapshot.js";
 import { isNonProgressEventType } from "../shared/progress-events.js";
 import {
   EXECUTION_LEASE_LOST_ABORT_REASON,
@@ -1047,6 +1048,7 @@ export function startRun(
   threadToRun.set(threadId, runId);
 
   let privateTurn = false;
+  const privateReplyEventsForCompletion = new WeakMap<RunEvent, RunEvent>();
   const safeRunError = (error: unknown) =>
     privateTurn ? new Error("Private content omitted") : error;
 
@@ -2227,10 +2229,29 @@ export function startRun(
       return publication;
     }
     if (privateTurn && runEvent.event.omitFromPersistedHistory !== true) {
-      runEvent = {
-        ...runEvent,
-        event: { ...runEvent.event, omitFromPersistedHistory: true },
-      };
+      if (shouldOmitChatEventFromHistory(runEvent.event, true)) {
+        runEvent = {
+          ...runEvent,
+          event: { ...runEvent.event, omitFromPersistedHistory: true },
+        };
+      } else if (runEvent.event.type === "text") {
+        runEvent = {
+          ...runEvent,
+          event: { type: "text", text: runEvent.event.text },
+        };
+        const omittedReply: AgentChatEvent = {
+          type: "text",
+          text: "",
+          omitFromPersistedHistory: true,
+        };
+        if (carriesAssistantText(runEvent.event)) {
+          retainedPrivateRepliesWithText.add(omittedReply);
+        }
+        privateReplyEventsForCompletion.set(runEvent, {
+          ...runEvent,
+          event: omittedReply,
+        });
+      }
     }
     const eventData = JSON.stringify(runEvent.event);
     const persistedEventData =
@@ -2334,7 +2355,7 @@ export function startRun(
     if (run.status === "aborted" && abort.signal.aborted)
       return Promise.resolve();
     if (event.omitFromPersistedHistory === true) privateTurn = true;
-    const eventWithPrivacy = privateTurn
+    const eventWithPrivacy = shouldOmitChatEventFromHistory(event, privateTurn)
       ? { ...event, omitFromPersistedHistory: true as const }
       : event;
 
@@ -2583,14 +2604,21 @@ export function startRun(
             terminalEventForcesErroredStatus(terminalEvent)
               ? "errored"
               : run.status;
+          const completionEvents = privateTurnForCompletion
+            ? run.events.map(
+                (event) => privateReplyEventsForCompletion.get(event) ?? event,
+              )
+            : run.events;
           const completionRun: ActiveRun =
-            terminalEventForCompletion || completionStatus !== run.status
+            terminalEventForCompletion ||
+            completionStatus !== run.status ||
+            completionEvents !== run.events
               ? {
                   ...run,
                   status: completionStatus,
                   events: completionEvent
-                    ? [...run.events, completionEvent]
-                    : run.events,
+                    ? [...completionEvents, completionEvent]
+                    : completionEvents,
                 }
               : run;
           if (!executionLeaseClaimFailed) {
