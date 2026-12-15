@@ -326,12 +326,12 @@ async function recordLiveCopyChange(documentId: string, at: string) {
   });
 }
 
-async function storedContent(documentId: string) {
-  const [document] = await getDb()
+async function storedContents(documentId: string) {
+  const rows = await getDb()
     .select({ content: schema.documents.content })
     .from(schema.documents)
     .where(eq(schema.documents.id, documentId));
-  return document.content;
+  return rows.map((row) => row.content);
 }
 
 function inTransaction(run: (tx: DbExec) => Promise<void>) {
@@ -1258,7 +1258,7 @@ describe("Content suggested edits Blocks transaction", () => {
 
     expect(liveCopyText(prepared.ydoc.doc)).toBe(typed);
     expect(prepared.ydoc.persist).not.toHaveBeenCalled();
-    expect(await storedContent(documentId)).toBe("Before");
+    expect(await storedContents(documentId)).toEqual(["Before"]);
   });
 
   it("brings a live copy that is behind a save up to the accepted Page", async () => {
@@ -1276,7 +1276,7 @@ describe("Content suggested edits Blocks transaction", () => {
     });
 
     expect(liveCopyText(prepared.ydoc.doc)).toBe("After");
-    expect(await storedContent(documentId)).toBe("After");
+    expect(await storedContents(documentId)).toEqual(["After"]);
   });
 
   it("keeps an unsaved edit back to an older version's text", async () => {
@@ -1298,7 +1298,7 @@ describe("Content suggested edits Blocks transaction", () => {
     });
 
     expect(liveCopyText(prepared.ydoc.doc)).toBe("Earlier");
-    expect(await storedContent(documentId)).toBe("Before");
+    expect(await storedContents(documentId)).toEqual(["Before"]);
   });
 
   it("keeps an unsaved edit back to text a later write didn't record", async () => {
@@ -1320,7 +1320,7 @@ describe("Content suggested edits Blocks transaction", () => {
     });
 
     expect(liveCopyText(prepared.ydoc.doc)).toBe("Earlier");
-    expect(await storedContent(documentId)).toBe("Before");
+    expect(await storedContents(documentId)).toEqual(["Before"]);
   });
 
   it("doesn't count text a save refused as saved", async () => {
@@ -1352,7 +1352,7 @@ describe("Content suggested edits Blocks transaction", () => {
     });
 
     expect(liveCopyText(prepared.ydoc.doc)).toBe("Typed, then refused");
-    expect(await storedContent(documentId)).toBe("Before");
+    expect(await storedContents(documentId)).toEqual(["Before"]);
   });
 
   it("binds a private image that an accepted suggestion adds", async () => {
