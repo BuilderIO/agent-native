@@ -39,7 +39,6 @@ import { KeyboardShortcutsDialog } from "@/components/design/KeyboardShortcutsDi
 import type { LayersPanelNode } from "@/components/design/LayersPanel";
 import { LiveContextMenu } from "@/components/design/LiveContextMenu";
 import { NudgeAmountDialog } from "@/components/design/NudgeAmountDialog";
-import { PendingChangesSwitchDialog } from "@/components/design/PendingChangesSwitchDialog";
 import { QuestionFlow } from "@/components/design/QuestionFlow";
 import { ReviewCommentsPanel } from "@/components/design/ReviewCommentsPanel";
 import { ShareLivePreview } from "@/components/design/ShareLivePreview";
@@ -167,8 +166,6 @@ export function useDesignEditorView(editor: {
   canvasImagesReady: boolean;
   pendingChanges: PendingChangesState;
   appFramePreview: Readonly<Record<string, AppFramePreview>>;
-  switchTarget: EditorMode | null;
-  setSwitchTarget: (next: EditorMode | null) => void;
   bootLoading: boolean;
 }) {
   const {
@@ -196,8 +193,6 @@ export function useDesignEditorView(editor: {
     canvasImagesReady,
     pendingChanges,
     appFramePreview,
-    switchTarget,
-    setSwitchTarget,
     bootLoading,
   } = editor;
   const {
@@ -769,21 +764,6 @@ export function useDesignEditorView(editor: {
       return sessionResolved ? signedOutPersistenceActions : null;
     }
 
-    if (
-      anStudioEnabled &&
-      (pendingChanges.changes.length > 0 || pendingChanges.status === "error")
-    ) {
-      return (
-        <div className="flex shrink-0 items-center">
-          <BuildMenu
-            designId={id}
-            pending={pendingChanges}
-            agentBusy={generating}
-          />
-        </div>
-      );
-    }
-
     return (
       <div className="flex shrink-0 items-center gap-1">
         {canEditDesign && activeOverviewScreen?.sourceType === "localhost" ? (
@@ -797,6 +777,15 @@ export function useDesignEditorView(editor: {
         ) : null}
         {anStudioEnabled && fusionApp && design.accessRole === "editor" ? (
           <InviteCommenterButton designId={id} />
+        ) : null}
+        {anStudioEnabled &&
+        (pendingChanges.changes.length > 0 ||
+          pendingChanges.status === "error") ? (
+          <BuildMenu
+            designId={id}
+            pending={pendingChanges}
+            agentBusy={generating}
+          />
         ) : null}
         <ShareControl
           editorCore={editorCore}
@@ -926,24 +915,12 @@ export function useDesignEditorView(editor: {
   const chromeControlsVisible = !initialGenerationChromeLimited;
   // Leaving Interact for Design needs a fresh runtime layer snapshot, same
   // as the Interact bar's own Edit button.
+  // oracle-change(templates/design/app/pages/design-editor/use-background-build.test.tsx): the idle auto-build and before-turn gate were removed, so their tests go with them; Build now runs only from the Build menu.
   const handleToolbarModeChange = (next: EditorMode) => {
-    if (
-      anStudioEnabled &&
-      mode !== "interact" &&
-      next === "interact" &&
-      pendingChanges.changes.length > 0
-    ) {
-      setSwitchTarget(next);
-      return;
-    }
     if (mode === "interact" && next === "edit") {
       setRuntimeLayerSnapshotRequest(Date.now() + Math.random());
     }
     handleModeChange(next);
-  };
-  const leaveForSwitchTarget = () => {
-    if (switchTarget) handleModeChange(switchTarget);
-    setSwitchTarget(null);
   };
   const toolbarZoomControl =
     !chromeControlsVisible || responsiveInteractActive
@@ -1709,26 +1686,6 @@ export function useDesignEditorView(editor: {
         id,
         pendingVisualStyleWarningOpen,
       })}
-
-      {anStudioEnabled ? (
-        <PendingChangesSwitchDialog
-          open={switchTarget !== null}
-          designId={id}
-          count={pendingChanges.changes.length}
-          onStay={() => setSwitchTarget(null)}
-          onDiscard={() => {
-            if (!pendingChanges.dismissAll()) {
-              toast.add({
-                type: "error",
-                title: t("designEditor.build.cannotDismiss"),
-              });
-              return;
-            }
-            leaveForSwitchTarget();
-          }}
-          onBuilt={leaveForSwitchTarget}
-        />
-      ) : null}
 
       {renderPromptPopovers({
         editorCore,

@@ -1413,7 +1413,7 @@ export default {
         "{{name}} aktualisiert: {{landed}} übernommen, {{missed}} verfehlt",
       pending: "{{count}} ausstehend",
       pendingHint:
-        "Änderungen an diesem Frame, die noch nicht im Code sind. Übernimm sie über das Build-Menü.",
+        "Auf der Arbeitsfläche bearbeitet. Diese Änderungen sind noch nicht im Code der App.",
       codeChanged: "Code geändert",
       codeChangedHint:
         "Ein Agent hat den Code dieses Frames geändert. Öffne ihn in Interact oder aktualisiere die Canvas-Kopie.",
@@ -1795,10 +1795,6 @@ export default {
       statusMissed: "Nicht angekommen",
       statusSent: "Wartet auf Aktualisierung",
       statusFailed: "Nicht angewendet",
-      switchTitle: "Mit nicht gebauten Änderungen verlassen?",
-      switchDescription:
-        "Änderungen, die noch nicht im Code der App sind: {{count}}.",
-      stay: "Bleiben",
       discard: "Verwerfen",
       checkAppTitle: "Diese Änderung erneut versuchen?",
       checkAppDescription:

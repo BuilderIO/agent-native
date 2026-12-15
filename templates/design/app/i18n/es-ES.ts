@@ -1410,7 +1410,7 @@ export default {
         "{{name}} actualizado: {{landed}} aplicados, {{missed}} fallidos",
       pending: "{{count}} pendientes",
       pendingHint:
-        "Cambios en este marco que aún no están en el código. Aplícalos desde el menú Build.",
+        "Editado en el lienzo. Estas ediciones no están en el código de la app.",
       codeChanged: "Código cambiado",
       codeChangedHint:
         "Un agente cambió el código de este marco. Ábrelo en Interact o actualiza la copia del lienzo.",
@@ -1790,10 +1790,6 @@ export default {
       statusMissed: "No llegó",
       statusSent: "Esperando actualización",
       statusFailed: "No aplicado",
-      switchTitle: "¿Salir con cambios sin construir?",
-      switchDescription:
-        "Cambios que aún no están en el código de la app: {{count}}.",
-      stay: "Quedarme",
       discard: "Descartar",
       checkAppTitle: "¿Reintentar este cambio?",
       checkAppDescription:

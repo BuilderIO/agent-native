@@ -1379,7 +1379,7 @@ export default {
       refreshed: "{{name}} को ऐप से रीफ़्रेश किया गया",
       refreshedBuild: "{{name}} रीफ़्रेश हुआ: {{landed}} लागू हुए, {{missed}} छूटे",
       pending: "{{count}} लंबित",
-      pendingHint: "इस फ़्रेम के बदलाव जो अभी कोड में नहीं हैं। उन्हें Build मेनू से बनाएँ।",
+      pendingHint: "कैनवास पर संपादित। ये संपादन ऐप के कोड में नहीं हैं।",
       codeChanged: "कोड बदला",
       codeChangedHint:
         "एजेंट ने इस फ़्रेम का कोड बदल दिया। इसे Interact में खोलें या कैनवास कॉपी रीफ़्रेश करें।",
@@ -1747,9 +1747,6 @@ export default {
       statusMissed: "पहुँचा नहीं",
       statusSent: "रीफ़्रेश की प्रतीक्षा में",
       statusFailed: "लागू नहीं हुआ",
-      switchTitle: "बिना बिल्ड किए बदलावों के साथ छोड़ें?",
-      switchDescription: "ऐप के कोड में अभी न आए बदलाव: {{count}}।",
-      stay: "रुकें",
       discard: "छोड़ें",
       checkAppTitle: "इस बदलाव को फिर से आज़माएँ?",
       checkAppDescription:

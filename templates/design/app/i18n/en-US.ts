@@ -1320,7 +1320,7 @@ export default {
         "Refreshed {{name}}: {{landed}} landed, {{missed}} missed",
       pending: "{{count}} pending",
       pendingHint:
-        "Edits on this frame that aren't in the code yet. Build them from the Build menu.",
+        "Edited on the canvas. These edits aren't in the app's code.",
       codeChanged: "Code changed",
       codeChangedHint:
         "An agent changed this frame's code. Open it in Interact, or refresh the canvas copy.",
@@ -1696,9 +1696,6 @@ export default {
       statusMissed: "Didn't land",
       statusSent: "Waiting for refresh",
       statusFailed: "Not applied",
-      switchTitle: "Leave with unbuilt changes?",
-      switchDescription: "Changes not in the app's code yet: {{count}}.",
-      stay: "Stay",
       discard: "Discard",
       checkAppTitle: "Retry this change?",
       checkAppDescription:
