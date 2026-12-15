@@ -15,6 +15,8 @@ mod eventkit;
 mod logfile;
 mod meetings_watcher;
 mod mic_attribution;
+#[cfg(any(target_os = "macos", test))]
+mod mic_follow;
 mod model_download;
 mod native_screen;
 mod native_speech;
