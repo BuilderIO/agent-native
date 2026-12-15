@@ -129,7 +129,6 @@ export function DemoShell({
           role="img"
           aria-label={label}
           data-step={step}
-          data-live={live}
           style={{ "--sd-ratio": ratio } as Vars}
         >
           <div className="sd-cam" style={camStyle}>

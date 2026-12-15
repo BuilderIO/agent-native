@@ -71,7 +71,6 @@ export function StoryShell({
           role="img"
           aria-label={label}
           data-step={step}
-          data-live={live}
           style={{ "--st-ratio": ratio } as Vars}
         >
           <div className="st-cam" style={camStyle}>

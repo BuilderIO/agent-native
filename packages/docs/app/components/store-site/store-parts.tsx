@@ -3,6 +3,7 @@ import { IconBrandAppleFilled } from "@tabler/icons-react";
 import { Link } from "react-router";
 
 import { sitePathForLocale } from "../docs-locale";
+import { storeDetailPath } from "./store-site-flag";
 export function MacDownload() {
   const t = useT();
   return (
@@ -23,7 +24,7 @@ export function StoreCtas() {
       <MacDownload />
       <Link
         className="inline-flex min-h-11 items-center rounded-full border border-solid border-[var(--border)] px-5 text-[15px] font-semibold text-[var(--fg)] no-underline hover:bg-[var(--surface)]"
-        to={sitePathForLocale("/apps", locale)}
+        to={storeDetailPath(sitePathForLocale("/apps", locale))}
       >
         {t("store.browse")}
       </Link>

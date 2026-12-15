@@ -461,7 +461,7 @@ export function AppDetail({ app }: { app: App }) {
         <GridInner className={panel}>
           <Link
             className="inline-flex items-center gap-2 self-start text-sm"
-            to={sitePathForLocale("/apps", locale)}
+            to={storeDetailPath(sitePathForLocale("/apps", locale))}
           >
             <IconArrowLeft size={16} />
             {t("store.all")}
