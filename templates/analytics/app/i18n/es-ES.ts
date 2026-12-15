@@ -748,7 +748,7 @@ export default {
     uploadFile: "Subir archivo",
     googleSheetsExport: "Exportación a Google Sheets",
     googleSheetsExportDescription:
-      "Exporte informes del panel a Google Sheets mediante una conexión de Google compartida.",
+      "Exporte informes del panel a Google Sheets con su propia cuenta de Google.",
     connected: "Conectado",
     googleSheets: "Google Sheets",
     open: "Abierto",

@@ -1368,7 +1368,7 @@ export default {
     uploadFile: "Upload file",
     googleSheetsExport: "Google Sheets export",
     googleSheetsExportDescription:
-      "Export dashboard reports to Google Sheets through a shared Google connection.",
+      "Export dashboard reports to Google Sheets using your own Google account.",
     connected: "Connected",
     googleSheets: "Google Sheets",
     open: "Open",

@@ -725,7 +725,7 @@ export default {
     uploadFile: "파일 업로드",
     googleSheetsExport: "Google Sheets 내보내기",
     googleSheetsExportDescription:
-      "공유 Google 연결을 통해 대시보드 보고서를 Google Sheets로 내보냅니다.",
+      "내 Google 계정을 사용하여 대시보드 보고서를 Google Sheets로 내보냅니다.",
     connected: "연결됨",
     googleSheets: "Google Sheets",
     open: "열려 있는",

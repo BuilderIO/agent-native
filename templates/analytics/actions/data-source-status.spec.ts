@@ -73,7 +73,7 @@ vi.mock("@agent-native/core/workspace-connections", () => ({
     }) => {
       const override = mocks.workspaceSummaryByProvider[providerId];
       if (override) return { ...override, provider: providerId };
-      if (providerId !== "bigquery") {
+      if (providerId !== "bigquery" && providerId !== "google_sheets") {
         return { ...mocks.workspaceSummary, provider: providerId };
       }
       const providerConnections = connections.filter(
@@ -804,6 +804,47 @@ describe("data-source-status", () => {
       },
     });
     expect(workspaceBigQuery).toMatchObject({
+      grantState: "not_connected",
+      connectionCount: 0,
+    });
+  });
+
+  it("does not count another member's Google Sheets OAuth connection as the current user's", async () => {
+    mocks.workspaceProviderCatalog = [
+      {
+        id: "google_sheets",
+        label: "Google Sheets",
+        description: null,
+        capabilities: [],
+        credentialKeys: [],
+        recommendedTemplateUses: ["analytics"],
+      },
+    ];
+    mocks.workspaceConnections = [
+      {
+        id: "sheets-bob",
+        provider: "google_sheets",
+        ownerEmail: "bob@example.com",
+        status: "connected",
+        config: { credentialMode: "oauth" },
+        credentialRefs: [],
+      },
+    ];
+
+    const result = (await dataSourceStatus.run({})) as {
+      workspaceConnections: {
+        providers: Array<{
+          id: string;
+          grantState: string;
+          connectionCount: number;
+        }>;
+      };
+    };
+    const sheets = result.workspaceConnections.providers.find(
+      (provider) => provider.id === "google_sheets",
+    );
+
+    expect(sheets).toMatchObject({
       grantState: "not_connected",
       connectionCount: 0,
     });

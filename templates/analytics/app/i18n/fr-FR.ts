@@ -759,7 +759,7 @@ export default {
     uploadFile: "Télécharger le fichier",
     googleSheetsExport: "Export Google Sheets",
     googleSheetsExportDescription:
-      "Exportez les rapports du tableau de bord vers Google Sheets grâce à une connexion Google partagée.",
+      "Exportez les rapports du tableau de bord vers Google Sheets avec votre propre compte Google.",
     connected: "Connecté",
     googleSheets: "Google Sheets",
     open: "Ouvrir",

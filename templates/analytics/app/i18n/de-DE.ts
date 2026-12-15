@@ -757,7 +757,7 @@ export default {
     uploadFile: "Datei hochladen",
     googleSheetsExport: "Google-Sheets-Export",
     googleSheetsExportDescription:
-      "Exportieren Sie Dashboard-Berichte über eine gemeinsame Google-Verbindung nach Google Sheets.",
+      "Exportieren Sie Dashboard-Berichte mit Ihrem eigenen Google-Konto nach Google Sheets.",
     connected: "Verbunden",
     googleSheets: "Google Sheets",
     open: "Offen",

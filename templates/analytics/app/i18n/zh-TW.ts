@@ -689,7 +689,7 @@ export default {
     uploadFile: "上傳檔案",
     googleSheetsExport: "Google Sheets 匯出",
     googleSheetsExportDescription:
-      "透過共用的 Google 連線將儀表板報告匯出至 Google Sheets。",
+      "使用你自己的 Google 帳號將儀表板報告匯出至 Google Sheets。",
     connected: "已連線",
     googleSheets: "Google Sheets",
     open: "開啟",
