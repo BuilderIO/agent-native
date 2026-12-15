@@ -125,9 +125,9 @@ export function ApiRequestForm({
   const pathProblem = quiet
     ? undefined
     : apiRequestProblems(shape, args).find((entry) => entry.field === "path");
-  const baseUrl = apiCatalog.data?.providers.find(
-    (entry) => entry.id === def.provider,
-  )?.defaultBaseUrl;
+  const baseUrl =
+    apiCatalog.data?.providers.find((entry) => entry.id === def.provider)
+      ?.defaultBaseUrl ?? undefined;
 
   const applySplit = (split: SplitPath | undefined) => {
     if (!split) return;

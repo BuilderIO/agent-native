@@ -8,6 +8,7 @@ const mocks = vi.hoisted(() => ({
   limits: vi.fn(),
   record: vi.fn(),
   track: vi.fn(),
+  mutate: vi.fn(),
   requester: "pat@example.com",
   asServiceAccount: false,
 }));
@@ -17,6 +18,9 @@ vi.mock("@agent-native/core/server", () => ({
 }));
 vi.mock("@agent-native/core/server/request-context", () => ({
   getRequestUserEmail: () => "pat@example.com",
+}));
+vi.mock("./design-data-mutation.js", () => ({
+  mutateDesignData: mocks.mutate,
 }));
 vi.mock("./an-studio.js", () => ({ isAnStudioEnabled: mocks.enabled }));
 vi.mock("./app-events.js", () => ({ trackAppEvent: mocks.track }));
@@ -100,6 +104,16 @@ describe("runFusionAgent", () => {
 
     expect(mocks.send).not.toHaveBeenCalled();
     expect(mocks.insert).not.toHaveBeenCalled();
+  });
+
+  it("stamps the run finished unless the send failed outright", async () => {
+    mocks.send.mockResolvedValueOnce({ sent: true, unconfirmed: true });
+    await runFusionAgent({ designId: "d1", kind: "build" }, args);
+    expect(mocks.mutate).toHaveBeenCalledTimes(1);
+
+    mocks.send.mockResolvedValueOnce({ sent: false, error: "boom" });
+    await runFusionAgent({ designId: "d1", kind: "build" }, args);
+    expect(mocks.mutate).toHaveBeenCalledTimes(1);
   });
 
   it("blocks a run when the branch's credits can't be read", async () => {

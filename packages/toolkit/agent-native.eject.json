@@ -699,7 +699,7 @@
         "src/app/styles"
       ],
       "targetRoot": "app/components/agent-native/toolkit",
-      "dependencies": [],
+      "dependencies": ["@tailwindcss/typography"],
       "verification": ["pnpm typecheck"]
     },
     {

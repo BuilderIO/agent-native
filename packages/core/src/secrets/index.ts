@@ -23,6 +23,7 @@ export {
   readAppSecretMetaById,
   deleteAppSecret,
   deleteAppSecretById,
+  deleteAppSecretIfVersion,
   getAppSecretMeta,
   listAppSecretsForScope,
   listAppSecretSummaries,

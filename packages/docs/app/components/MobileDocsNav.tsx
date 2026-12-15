@@ -10,7 +10,6 @@ import { Link, useLocation } from "react-router";
 import { comparableDocsPath } from "./docs-locale";
 import { getDocsNavItems, getDocsNavSections } from "./docsNavItems";
 import {
-  ALWAYS_OPEN_SECTION_INDEX,
   getActiveDocsNavGroupId,
   getActiveDocsNavSectionId,
   groupContainsActive,
@@ -95,7 +94,7 @@ export default function MobileDocsNav() {
         <nav className="mobile-docs-nav-dropdown">
           <ul className="mobile-docs-nav-list">
             {navSections.map((section, index) => {
-              const isAlwaysOpen = index === ALWAYS_OPEN_SECTION_INDEX;
+              const isAlwaysOpen = Boolean(section.open);
               const isOpen = isAlwaysOpen || openSectionId === section.id;
               const sectionId = `mobile-docs-nav-section-${index}`;
 

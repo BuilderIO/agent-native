@@ -222,6 +222,62 @@ describe("tool-search", () => {
     );
   });
 
+  it("keeps callable names within the chat fallback limit and fills remaining slots by task", async () => {
+    const result = await searchToolRegistryForRequest(
+      {
+        "read-item": action("Open one item"),
+        "list-projects": action("List projects"),
+        archive: action("Archive older projects"),
+      },
+      {
+        task: "list projects",
+        names: [" READ-item ", "read-item"],
+        limit: 2,
+      },
+      {},
+      { caller: "tool" },
+    );
+    expect(result).toMatchObject({
+      ranking: "bm25",
+      status: "unavailable",
+      recommendations: [{ name: "read-item" }, { name: "list-projects" }],
+    });
+    expect(extractToolSearchResultNames(result)).toEqual([
+      "list-projects",
+      "read-item",
+    ]);
+    expect(result.message).not.toContain("ignores");
+  });
+
+  it("skips ambiguous and ineligible names before applying the chat fallback limit", async () => {
+    const result = await searchToolRegistryForRequest(
+      {
+        find: action("Look up an item"),
+        Find: action("Look up a folder"),
+        hidden: {
+          ...action("Hidden"),
+          agentDiscoveryAvailable: async () => false,
+        },
+        blocked: { ...action("Blocked"), allowInPlanMode: false },
+        edit: { ...action("Edit"), readOnly: false },
+        inspect: action("Inspect an item"),
+        list: action("List projects"),
+      },
+      {
+        task: "projects",
+        names: ["find", "hidden", "blocked", "edit", "missing", "inspect"],
+        readOnlyOnly: true,
+        limit: 1,
+      },
+      { taskRank: async () => ({ status: "failed", ids: [] }) },
+      { caller: "tool" },
+    );
+    expect(result.recommendations?.map((item) => item.name)).toEqual([
+      "inspect",
+    ]);
+    expect(extractToolSearchResultNames(result)).toEqual(["inspect"]);
+  });
+
   it("reports when task mode cannot load explicit names in the same call", async () => {
     const result = await searchToolRegistryForRequest(
       { one: action("one") },

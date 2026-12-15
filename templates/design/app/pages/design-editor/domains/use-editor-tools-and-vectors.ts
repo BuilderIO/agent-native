@@ -1,3 +1,4 @@
+import { useAppSelection } from "@agent-native/core/client/host";
 import { registerBeforeAgentTurnFlush } from "@agent-native/core/client/navigation";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import type { ReviewComment } from "@agent-native/core/review";
@@ -87,6 +88,7 @@ import {
   EMPTY_TEXT_CLEANUP_RETRY_MS,
 } from "../editor-constants";
 import { buildSignInHrefForComment } from "../editor-helpers";
+import { designAppSelection } from "../effects/design-app-selection";
 import {
   flushPendingMirroredSelectionToAgentChat,
   runMirrorSelectionToAgentChat,
@@ -1782,6 +1784,30 @@ export function useEditorToolsAndVectors({
       interactTheme,
     ],
   );
+
+  const appSelection = useMemo(
+    () =>
+      designAppSelection({
+        designId: isSignedIn ? id : undefined,
+        files,
+        selectedElement,
+        selectedLayerName: selectedCodeLayerNode?.layerName,
+        overviewSelectedScreenIds,
+        viewMode,
+        activeFileId: activeFile?.id,
+      }),
+    [
+      isSignedIn,
+      id,
+      files,
+      selectedElement,
+      selectedCodeLayerNode?.layerName,
+      overviewSelectedScreenIds,
+      viewMode,
+      activeFile?.id,
+    ],
+  );
+  useAppSelection(appSelection);
 
   const mirroredSelectionIdRef = useRef<string | null>(null);
   const mirroredExcerptRef = useRef<string | null>(null);

@@ -1413,7 +1413,7 @@ export default {
         "{{name}} aktualisiert: {{landed}} übernommen, {{missed}} verfehlt",
       pending: "{{count}} ausstehend",
       pendingHint:
-        "Änderungen an diesem Frame, die noch nicht im Code sind. Übernimm sie über das Build-Menü.",
+        "Auf der Arbeitsfläche bearbeitet. Diese Änderungen sind noch nicht im Code der App.",
       codeChanged: "Code geändert",
       codeChangedHint:
         "Ein Agent hat den Code dieses Frames geändert. Öffne ihn in Interact oder aktualisiere die Canvas-Kopie.",
@@ -1428,9 +1428,17 @@ export default {
       originWidth: "{{width}} px breit",
       askAgent: "Agent fragen",
       openInInteract: "In Interact öffnen",
-      refreshFrame: "Aus der App aktualisieren",
-      refreshFrameWarning:
-        "Ersetzt diesen Frame durch die aktuelle Seite der App. Änderungen an der Canvas-Kopie gehen möglicherweise verloren.",
+      refreshKeep: "Meine Änderungen behalten",
+      refreshReplace: "Durch die neue Aufnahme ersetzen",
+      refreshNew: "Als neuen Frame aufnehmen",
+      replaceConfirmTitle: "Deine Änderungen an diesem Frame entfernen?",
+      replaceConfirmDescription:
+        "Beim Ersetzen durch die neue Aufnahme werden deine Änderungen hier verworfen. Das lässt sich nicht rückgängig machen.",
+      refreshReplaceAction: "Ersetzen",
+      refreshUnplaced:
+        "Einige Änderungen an {{name}} konnten nicht übernommen werden. Der Agent wendet sie an.",
+      refreshUnplacedPrompt:
+        "Beim Aktualisieren von {{name}} konnten diese Änderungen nicht auf die neue Aufnahme angewendet werden. Wende jede mit edit-design auf diesen Frame an und sag mir, was du getan hast:\n{{edits}}",
       deleteFrame: "Rahmen löschen",
       captured: "Auf die Zeichenfläche erfasst als {{name}}",
       showOnCanvas: "Auf der Zeichenfläche zeigen",
@@ -1791,15 +1799,16 @@ export default {
         "{{landed}} übernommen, {{missed}} verfehlt, {{waiting}} warten auf Aktualisierung",
       files: "Geänderte Dateien: {{files}}",
       filesUnknown: "Welche Dateien geändert wurden, ist nicht bekannt",
-      statusLanded: "Übernommen",
-      statusMissed: "Nicht angekommen",
-      statusSent: "Wartet auf Aktualisierung",
+      statusLanded: "Im Code",
+      statusMissed: "Nicht gefunden",
+      statusSent: "Gesendet",
+      statusNotSent: "Nicht gesendet",
       statusFailed: "Nicht angewendet",
-      switchTitle: "Mit nicht gebauten Änderungen verlassen?",
-      switchDescription:
-        "Änderungen, die noch nicht im Code der App sind: {{count}}.",
-      stay: "Bleiben",
       discard: "Verwerfen",
+      checkAppTitle: "Diese Änderung erneut versuchen?",
+      checkAppDescription:
+        "Builder wendet diese Änderung möglicherweise noch an. Prüfe zuerst die App.",
+      checkAppCancel: "Abbrechen",
       textFromData:
         "Dieser Text stammt aus Daten. Bitte den Agenten, ihn zu ändern.",
       askAgent: "Agent fragen",
@@ -1845,6 +1854,10 @@ export default {
       askAgent: "Agent fragen",
       more: "Weitere Werkzeuge",
       options: "Optionen für {{tool}}",
+    },
+    orgAutoSwitch: {
+      switched: "Zu {{org}} gewechselt",
+      failed: "Organisation konnte nicht gewechselt werden",
     },
     toolHint: {
       done: "Fertig",
@@ -2684,6 +2697,9 @@ export default {
     decideDescription: "Urteilsvermögen nutzen und weitermachen.",
   },
   promptDialog: {
+    experiment: "Neue Wege",
+    experimentHint:
+      "Erkunde mutigere Layouts und Interaktionen, die zu deinen Vorgaben passen.",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets-Bildauswahl",
     loadingAssetsPicker: "Assets-Auswahl wird geladen",

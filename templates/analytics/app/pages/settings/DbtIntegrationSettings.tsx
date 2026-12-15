@@ -14,6 +14,16 @@ import { saveApiKeyValue } from "@agent-native/toolkit/app/settings/api-keys/api
 import { useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -23,6 +33,7 @@ import { Spinner } from "@/components/ui/spinner";
 // Pure module (no server imports), so the client shares the server's checks.
 import {
   DBT_SEMANTIC_LAYER_TOKEN_KEY,
+  isSharedDbtHost,
   validateEnvironmentId,
   validateSemanticLayerBaseUrl,
 } from "../../../server/lib/dbt-connection";
@@ -51,6 +62,9 @@ interface DbtConnection {
   // dbt's MCP endpoint for the account; null when the URL names no dbt host.
   mcpUrl: string | null;
   tokenConfigured: boolean;
+  tokenOrphaned: boolean;
+  // A dbt row granted to Analytics that this user cannot see.
+  restricted: boolean;
   canManage: boolean;
   // Several granted rows make the top-level fields null, so the page must say so.
   connections: Array<{ id: string; readiness: string }>;
@@ -126,6 +140,8 @@ function DbtConnectionGroup() {
   const { canManageOrg, isLoading } = useOrgRole();
   const query = useDbtConnection();
   const save = useActionMutation("save-dbt-connection");
+  const disconnect = useActionMutation("disconnect-dbt-connection");
+  const [confirmDisconnect, setConfirmDisconnect] = useState(false);
   const connection = query.data as DbtConnection | undefined;
   // Keyed on the saved value so a save elsewhere does not drop this unsaved edit.
   const savedKey = JSON.stringify(connection);
@@ -156,14 +172,16 @@ function DbtConnectionGroup() {
   }
   // Blank fields here would read as "not connected" and invite a save that the
   // action refuses. With several rows, show the reason and no form.
-  if (connection.connections.length > 1) {
+  if (connection.connections.length > 1 || connection.restricted) {
     return (
       <SettingsGroup title={title}>
         <p
           role="alert"
           className="px-5 py-4 text-sm text-muted-foreground sm:px-6"
         >
-          {t("indexPanel.dbtSeveralConnections")}
+          {connection.restricted
+            ? t("indexPanel.dbtConnectionRestricted")
+            : t("indexPanel.dbtSeveralConnections")}
         </p>
       </SettingsGroup>
     );
@@ -214,18 +232,48 @@ function DbtConnectionGroup() {
       basedOn: savedKey,
       fields: { ...shown, ...patch },
     });
-  const busy = saving || save.isPending;
-  const canRestoreSaved =
-    connection.connections.length === 1 && saved.environmentId !== "";
+  const busy = saving || save.isPending || disconnect.isPending;
+  // The server keeps a connection on its dbt account; switching accounts is a
+  // disconnect and a fresh setup, so the URL is not editable once saved.
+  const accountLocked = connection.connections.length === 1;
+  // A token left behind by an earlier account must not set up the next one.
+  const tokenReusable = connection.tokenConfigured && !connection.tokenOrphaned;
   const canSave =
     !busy &&
     shown.environmentId.trim() !== "" &&
     shown.semanticLayerBaseUrl.trim() !== "" &&
-    (connection.tokenConfigured || token.trim() !== "");
+    (tokenReusable || token.trim() !== "");
+
+  function refreshDbtQueries() {
+    for (const name of [
+      "get-dbt-connection",
+      "get-brain-overview",
+      "data-source-status",
+    ]) {
+      void queryClient.invalidateQueries({ queryKey: ["action", name] });
+    }
+  }
+
+  async function disconnectConnection() {
+    setSaveError("");
+    try {
+      const result = await disconnect.mutateAsync({});
+      setDraft(null);
+      setToken("");
+      refreshDbtQueries();
+      if (result.tokenCleanupError) {
+        setSaveError(t("indexPanel.dbtTokenCleanupFailed"));
+      }
+    } catch (error) {
+      setSaveError(
+        actionErrorMessage(error) ?? t("indexPanel.dbtDisconnectFailed"),
+      );
+    }
+  }
 
   async function saveConnection() {
     setSaveError("");
-    // Checked before the token write (here and by the prepare call below):
+    // Checked before the token write (here and by the checkOnly save below):
     // saveApiKeyValue overwrites the stored token, and a refused save would
     // otherwise leave that new token in place.
     const environment = validateEnvironmentId(shown.environmentId);
@@ -249,35 +297,16 @@ function DbtConnectionGroup() {
         semanticLayerBaseUrl: baseUrl.value,
       };
       if (value) {
-        await save.mutateAsync({ ...fields, prepareTokenReplacement: true });
-        try {
-          await saveApiKeyValue({
-            name: DBT_SEMANTIC_LAYER_TOKEN_KEY,
-            value,
-            registered: true,
-          });
-        } catch (error) {
-          // The prepare step paused the saved connection; the old token is
-          // still in place, so the saved fields bring it back.
-          if (canRestoreSaved) {
-            await save.mutateAsync(saved).catch((restoreError: unknown) => {
-              throw Object.assign(new Error(t("indexPanel.dbtRestoreFailed")), {
-                cause: restoreError,
-              });
-            });
-          }
-          throw error;
-        }
+        await save.mutateAsync({ ...fields, checkOnly: true });
+        await saveApiKeyValue({
+          name: DBT_SEMANTIC_LAYER_TOKEN_KEY,
+          value,
+          registered: true,
+        });
       }
       await save.mutateAsync(fields);
       setToken("");
-      for (const name of [
-        "get-dbt-connection",
-        "get-brain-overview",
-        "data-source-status",
-      ]) {
-        void queryClient.invalidateQueries({ queryKey: ["action", name] });
-      }
+      refreshDbtQueries();
     } catch (error) {
       setSaveError(
         actionErrorMessage(error) ??
@@ -298,32 +327,43 @@ function DbtConnectionGroup() {
           id="dbt-environment-id"
           label={t("indexPanel.dbtEnvironmentId")}
           control={
-            <Input
-              aria-label={t("indexPanel.dbtEnvironmentId")}
-              inputMode="numeric"
-              autoComplete="off"
-              value={shown.environmentId}
-              disabled={busy}
-              placeholder={t("indexPanel.dbtEnvironmentPlaceholder")}
-              onChange={(e) => update({ environmentId: e.target.value })}
-              className={FIELD_CLASS}
-            />
+            // On a shared host the environment names the dbt account.
+            accountLocked && isSharedDbtHost(saved.semanticLayerBaseUrl) ? (
+              <ReadOnlyValue>{saved.environmentId}</ReadOnlyValue>
+            ) : (
+              <Input
+                aria-label={t("indexPanel.dbtEnvironmentId")}
+                inputMode="numeric"
+                autoComplete="off"
+                value={shown.environmentId}
+                disabled={busy}
+                placeholder={t("indexPanel.dbtEnvironmentPlaceholder")}
+                onChange={(e) => update({ environmentId: e.target.value })}
+                className={FIELD_CLASS}
+              />
+            )
           }
         />
         <SettingsRow
           id="dbt-semantic-layer-url"
           label={t("indexPanel.dbtSemanticLayerUrl")}
           control={
-            <Input
-              aria-label={t("indexPanel.dbtSemanticLayerUrl")}
-              type="url"
-              autoComplete="off"
-              value={shown.semanticLayerBaseUrl}
-              disabled={busy}
-              placeholder={DBT_SEMANTIC_LAYER_URL_PLACEHOLDER}
-              onChange={(e) => update({ semanticLayerBaseUrl: e.target.value })}
-              className={FIELD_CLASS}
-            />
+            accountLocked ? (
+              <ReadOnlyValue>{saved.semanticLayerBaseUrl}</ReadOnlyValue>
+            ) : (
+              <Input
+                aria-label={t("indexPanel.dbtSemanticLayerUrl")}
+                type="url"
+                autoComplete="off"
+                value={shown.semanticLayerBaseUrl}
+                disabled={busy}
+                placeholder={DBT_SEMANTIC_LAYER_URL_PLACEHOLDER}
+                onChange={(e) =>
+                  update({ semanticLayerBaseUrl: e.target.value })
+                }
+                className={FIELD_CLASS}
+              />
+            )
           }
         />
         <SettingsRow
@@ -337,7 +377,7 @@ function DbtConnectionGroup() {
               value={token}
               disabled={busy}
               placeholder={
-                connection.tokenConfigured
+                tokenReusable
                   ? t("indexPanel.dbtTokenStored")
                   : t("indexPanel.dbtTokenPlaceholder")
               }
@@ -353,15 +393,46 @@ function DbtConnectionGroup() {
             {saveError}
           </p>
         ) : null}
+        {accountLocked || connection.tokenOrphaned ? (
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={busy}
+            onClick={() => setConfirmDisconnect(true)}
+          >
+            {disconnect.isPending ? <Spinner className="size-4" /> : null}
+            {t("indexPanel.dbtDisconnect")}
+          </Button>
+        ) : null}
         <Button
           size="sm"
           disabled={!canSave}
           onClick={() => void saveConnection()}
         >
-          {busy ? <Spinner className="size-4" /> : null}
-          {busy ? t("indexPanel.saving") : t("indexPanel.dbtSave")}
+          {saving || save.isPending ? <Spinner className="size-4" /> : null}
+          {saving || save.isPending
+            ? t("indexPanel.saving")
+            : t("indexPanel.dbtSave")}
         </Button>
       </div>
+      <AlertDialog open={confirmDisconnect} onOpenChange={setConfirmDisconnect}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>
+              {t("indexPanel.dbtDisconnectTitle")}
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              {t("indexPanel.dbtDisconnectDescription")}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
+            <AlertDialogAction onClick={() => void disconnectConnection()}>
+              {t("indexPanel.dbtDisconnect")}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

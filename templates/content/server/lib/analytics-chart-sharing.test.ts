@@ -2,7 +2,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   members: new Set<string>(),
-  sourceRows: [] as { metadata_json: string }[],
   execute: vi.fn(),
 }));
 
@@ -28,21 +27,16 @@ import {
   chartTagNamesDashboard,
 } from "../../shared/analytics-charts-in-body.js";
 import {
-  assertAnalyticsSourcesFitAudience,
   assertAnalyticsTablesFitAudience,
   assertAnalyticsTablesFitSharingChange,
   assertAnalyticsTablesFitSharingChanges,
-  collectionRowPagesAudience,
   sharesAudience,
 } from "./analytics-chart-sharing.js";
 
 beforeEach(() => {
   mocks.members = new Set(["org_1:colleague@example.test"]);
-  mocks.sourceRows = [];
   mocks.execute.mockReset();
-  mocks.execute.mockImplementation(async ({ sql }: { sql: string }) => ({
-    rows: sql.includes("content_database_sources") ? mocks.sourceRows : [],
-  }));
+  mocks.execute.mockResolvedValue({ rows: [] });
 });
 
 function chart(
@@ -346,128 +340,8 @@ describe("assertAnalyticsTablesFitAudience", () => {
       assertAnalyticsTablesFitAudience(undefined, "public"),
     ).resolves.toBeUndefined();
   });
-});
-
-describe("assertAnalyticsSourcesFitAudience", () => {
-  function source(audience: string | null, title = "Accounts") {
-    return {
-      metadata_json: JSON.stringify({
-        dashboard: { title },
-        ...(audience ? { dashboardAudience: audience } : {}),
-      }),
-    };
-  }
-
-  it("refuses to open a collection wider than an Analytics source's dashboard", async () => {
-    mocks.sourceRows = [source("private")];
-    await expect(
-      assertAnalyticsSourcesFitAudience("doc_1", "org"),
-    ).rejects.toMatchObject({
-      errorCode: "analytics_source_wider_than_dashboard",
-      message: expect.stringContaining("the Accounts dashboard"),
-    });
-  });
-
-  it("lets a collection open as widely as its dashboards", async () => {
-    mocks.sourceRows = [source("org"), source("public", "Traffic")];
-    await expect(
-      assertAnalyticsSourcesFitAudience("doc_1", "org"),
-    ).resolves.toBeUndefined();
-  });
-
-  it("counts a source with no recorded audience as the narrowest", async () => {
-    mocks.sourceRows = [source(null)];
-    await expect(
-      assertAnalyticsSourcesFitAudience("doc_1", "org"),
-    ).rejects.toMatchObject({
-      errorCode: "analytics_source_wider_than_dashboard",
-    });
-  });
-
-  it("works out the audience only for a collection with an Analytics source", async () => {
-    const audience = vi.fn(async () => "public" as const);
-    await expect(
-      assertAnalyticsSourcesFitAudience("doc_1", audience),
-    ).resolves.toBeUndefined();
-    expect(audience).not.toHaveBeenCalled();
-  });
-
-  it("checks the collection when its sharing changes", async () => {
-    mocks.sourceRows = [source("org")];
-    await expect(
-      assertAnalyticsTablesFitSharingChange({
-        resource: { id: "doc_1", visibility: "private" },
-        change: { kind: "visibility", visibility: "public" },
-      }),
-    ).rejects.toMatchObject({
-      errorCode: "analytics_source_wider_than_dashboard",
-    });
-  });
-});
-
-describe("collectionRowPagesAudience", () => {
-  function rowPages(
-    pages: { id: string; visibility: string }[],
-    shares: {
-      resource_id: string;
-      principal_type: string;
-      principal_id: string;
-    }[] = [],
-  ) {
-    mocks.execute.mockImplementation(async ({ sql }: { sql: string }) => ({
-      rows: sql.includes("FROM documents p")
-        ? pages.map((page) => ({ ...page, org_id: "org_1" }))
-        : sql.includes("FROM document_shares s")
-          ? shares
-          : [],
-    }));
-  }
-
-  it("is private when no row page is shared", async () => {
-    rowPages([
-      { id: "row_1", visibility: "private" },
-      { id: "row_2", visibility: "private" },
-    ]);
-    await expect(collectionRowPagesAudience("doc_1")).resolves.toBe("private");
-  });
-
-  it("takes the widest row page's own visibility", async () => {
-    rowPages([
-      { id: "row_1", visibility: "org" },
-      { id: "row_2", visibility: "private" },
-    ]);
-    await expect(collectionRowPagesAudience("doc_1")).resolves.toBe("org");
-    rowPages([
-      { id: "row_1", visibility: "org" },
-      { id: "row_2", visibility: "public" },
-    ]);
-    await expect(collectionRowPagesAudience("doc_1")).resolves.toBe("public");
-  });
-
-  it("counts who a row page is shared with", async () => {
-    rowPages(
-      [{ id: "row_1", visibility: "private" }],
-      [
-        {
-          resource_id: "row_1",
-          principal_type: "user",
-          principal_id: "colleague@example.test",
-        },
-      ],
-    );
-    await expect(collectionRowPagesAudience("doc_1")).resolves.toBe("org");
-    rowPages(
-      [{ id: "row_1", visibility: "private" }],
-      [
-        {
-          resource_id: "row_1",
-          principal_type: "user",
-          principal_id: "outsider@elsewhere.test",
-        },
-      ],
-    );
-    await expect(collectionRowPagesAudience("doc_1")).resolves.toBe("public");
-  });
+  // oracle-change: the audience checks for collections with an Analytics source are reverted with that source; the chart sharing cases above stay.
+  // oracle-change(templates/content/actions/_analytics-panel-source-adapter.test.ts): the Analytics panel source for collections is reverted, so its adapter and that adapter's tests are deleted.
 });
 
 describe("assertAnalyticsTablesFitSharingChanges", () => {
@@ -480,7 +354,6 @@ describe("assertAnalyticsTablesFitSharingChanges", () => {
 
   function answer(found: {
     charted?: { id: string; content: string }[];
-    sourced?: { page_id: string; metadata_json: string }[];
     shares?: {
       resource_id: string;
       principal_type: string;
@@ -490,15 +363,13 @@ describe("assertAnalyticsTablesFitSharingChanges", () => {
     mocks.execute.mockImplementation(async ({ sql }: { sql: string }) => ({
       rows: sql.includes("FROM documents")
         ? (found.charted ?? [])
-        : sql.includes("content_database_sources")
-          ? (found.sourced ?? [])
-          : sql.includes("FROM document_shares")
-            ? (found.shares ?? [])
-            : [],
+        : sql.includes("FROM document_shares")
+          ? (found.shares ?? [])
+          : [],
     }));
   }
 
-  it("reads only which pages hold charts or Analytics rows when none do", async () => {
+  it("reads only which pages hold charts when none do", async () => {
     answer({});
 
     await expect(
@@ -507,7 +378,7 @@ describe("assertAnalyticsTablesFitSharingChanges", () => {
         change: grant,
       }),
     ).resolves.toBeUndefined();
-    expect(mocks.execute).toHaveBeenCalledTimes(2);
+    expect(mocks.execute).toHaveBeenCalledTimes(1);
   });
 
   it("refuses when a table on one of them would reach past its dashboard", async () => {
@@ -532,29 +403,6 @@ describe("assertAnalyticsTablesFitSharingChanges", () => {
     ).rejects.toMatchObject({
       errorCode: "analytics_table_wider_than_dashboard",
       message: expect.stringContaining("the Customers dashboard"),
-    });
-  });
-
-  it("refuses for a row whose collection keeps rows from a narrower dashboard", async () => {
-    answer({
-      sourced: [
-        {
-          page_id: "doc_3",
-          metadata_json: JSON.stringify({
-            dashboard: { title: "Accounts" },
-            dashboardAudience: "private",
-          }),
-        },
-      ],
-    });
-
-    await expect(
-      assertAnalyticsTablesFitSharingChanges({
-        resources: pages,
-        change: grant,
-      }),
-    ).rejects.toMatchObject({
-      errorCode: "analytics_source_wider_than_dashboard",
     });
   });
 

@@ -639,6 +639,11 @@ export async function searchToolRegistryForRequest(
       ];
     },
   );
+  const limit = parseLimit(
+    args.limit,
+    options.defaultLimit ?? DEFAULT_LIMIT,
+    Math.min(options.maxLimit ?? MAX_LIMIT, MAX_LIMIT),
+  );
   const baselineFor = (input: readonly Candidate[]) =>
     rankByBm25(
       task,
@@ -672,20 +677,34 @@ export async function searchToolRegistryForRequest(
       })),
     )
       .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name))
-      .slice(
-        0,
-        parseLimit(
-          args.limit,
-          options.defaultLimit ?? DEFAULT_LIMIT,
-          Math.min(options.maxLimit ?? MAX_LIMIT, MAX_LIMIT),
-        ),
-      );
+      .slice(0, limit);
   const authorizedTools = [...candidates];
   const callableActionNames = new Set(
     candidates
       .filter((candidate) => candidate.callable)
       .map((candidate) => candidate.name),
   );
+  const preferNames = context?.caller === "tool" && Boolean(args.names);
+  const fallbackIds = (input: readonly Candidate[]) => {
+    const ids = baselineFor(input).map((item) => item.name);
+    if (!preferNames) return ids;
+
+    // Exact lookup folds case across the visible registry, including tools
+    // excluded from this task. Never promote a name that could load a sibling.
+    const byName = new Map<string, string | null>();
+    for (const name of Object.keys(visibleRegistry)) {
+      const key = name.toLowerCase();
+      byName.set(key, byName.has(key) ? null : name);
+    }
+    const exact = parseStringList([args.names], MAX_NAMES).kept.flatMap(
+      (name) => {
+        const match = byName.get(name.toLowerCase());
+        return match && callableActionNames.has(match) ? [match] : [];
+      },
+    );
+    if (exact.every((name) => ids.includes(name))) return ids;
+    return [...new Set([...exact, ...ids])].slice(0, limit);
+  };
   try {
     const { taskCandidateProvider } = options;
     const extra = taskCandidateProvider
@@ -752,7 +771,7 @@ export async function searchToolRegistryForRequest(
   } catch (error) {
     if (error instanceof TaskSearchTimeout) return empty("timed_out");
     if (context?.signal?.aborted) return empty("failed");
-    const names = baselineFor(authorizedTools).map((item) => item.name);
+    const names = fallbackIds(authorizedTools);
     const recommendations = names.flatMap((name) =>
       authorizedTools.filter((item) => item.id === name),
     );
@@ -785,16 +804,9 @@ export async function searchToolRegistryForRequest(
         candidates,
         context?.signal ? AbortSignal.any([signal, context.signal]) : signal,
       ) ?? Promise.resolve({ status: "unavailable", ids: [] }),
-    bm25: () => baselineFor(candidates).map((item) => item.name),
+    bm25: () => fallbackIds(candidates),
   });
-  ranked.recommendations = ranked.recommendations.slice(
-    0,
-    parseLimit(
-      args.limit,
-      options.defaultLimit ?? DEFAULT_LIMIT,
-      Math.min(options.maxLimit ?? MAX_LIMIT, MAX_LIMIT),
-    ),
-  );
+  ranked.recommendations = ranked.recommendations.slice(0, limit);
   const toolNames = ranked.recommendations
     .filter((item) => item.kind === "tool")
     .map((item) => item.name);
@@ -811,7 +823,9 @@ export async function searchToolRegistryForRequest(
       ? {
           message: [
             output.message,
-            "Task mode ignores query, queries and names; use a separate call for exact names or lexical searches.",
+            preferNames && ranked.ranking === "bm25"
+              ? "Task fallback prioritizes unambiguous callable names within the result limit. Use a separate call for lexical queries."
+              : "Task mode ignores query, queries and names; use a separate call for exact names or lexical searches.",
           ]
             .filter(Boolean)
             .join(" "),

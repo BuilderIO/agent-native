@@ -4,6 +4,7 @@ import {
   dbtConnectionReadiness,
   validateEnvironmentId,
   validateSemanticLayerBaseUrl,
+  isSharedDbtHost,
 } from "./dbt-connection";
 
 describe("dbtConnectionReadiness", () => {
@@ -102,5 +103,16 @@ describe("validateSemanticLayerBaseUrl", () => {
     "",
   ])("rejects %j", (value) => {
     expect(validateSemanticLayerBaseUrl(value).ok).toBe(false);
+  });
+});
+
+describe("isSharedDbtHost", () => {
+  it("names the account in the host, except on a shared host", () => {
+    expect(
+      isSharedDbtHost("https://ab123.semantic-layer.us1.dbt.com/api/graphql"),
+    ).toBe(false);
+    expect(
+      isSharedDbtHost("https://semantic-layer.cloud.getdbt.com/api/graphql"),
+    ).toBe(true);
   });
 });

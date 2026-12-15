@@ -1,5 +1,11 @@
 # @agent-native/creative-context
 
+## 0.8.92
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
 ## 0.8.91
 
 ### Patch Changes
@@ -629,12 +635,6 @@
 ### Patch Changes
 
 - 56404c7: Restore Creative context as a Share tab and compact its submission controls.
-- Release all public npm packages with a patch version bump.
-
-## 0.7.18
-
-### Patch Changes
-
 - Release all public npm packages with a patch version bump.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).
