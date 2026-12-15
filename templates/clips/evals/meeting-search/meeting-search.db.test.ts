@@ -110,14 +110,15 @@ function evalFamily(): EmbeddingFamily {
           );
         });
       }
-      const response = await fetch(`${provider!.url}/embeddings`, {
+      if (!provider) throw new Error("No embedding provider.");
+      const response = await fetch(`${provider.url}/embeddings`, {
         method: "POST",
         headers: {
-          Authorization: `Bearer ${provider!.key}`,
+          Authorization: `Bearer ${provider.key}`,
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          model: provider!.model,
+          model: provider.model,
           input: texts,
           dimensions: DIMENSIONS,
         }),
@@ -135,8 +136,13 @@ function evalFamily(): EmbeddingFamily {
   };
 }
 
+type SearchResult = {
+  results: { id: string }[];
+  meetings: { id: string }[];
+  semanticSearch: unknown;
+};
 type Runnable = {
-  run: (args: Record<string, unknown>, ctx?: unknown) => Promise<any>;
+  run: (args: Record<string, unknown>, ctx?: unknown) => Promise<SearchResult>;
 };
 
 /** A meeting's transcript segments, filler first for long calls. */
@@ -144,7 +150,7 @@ function meetingSegments(meeting: (typeof MEETINGS)[number]) {
   const said = [
     ...Array.from(
       { length: meeting.delay ?? 0 },
-      (_, index) => FILLER[index % FILLER.length]!,
+      (_, index) => FILLER.at(index % FILLER.length) ?? "",
     ),
     ...meeting.segments,
   ];

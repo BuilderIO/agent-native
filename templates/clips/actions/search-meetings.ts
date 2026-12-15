@@ -177,6 +177,7 @@ export default defineAction({
       : limit + 1;
 
     const transcriptQuery = () =>
+      // guard:allow-unbounded-read — both callers add the meeting's visibility filter and a limit.
       db
         .select({
           ...MEETING_COLUMNS,

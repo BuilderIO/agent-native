@@ -73,6 +73,7 @@ export async function indexedWordSearch<
   if (parsed.empty) return { ready: false, reason: "empty-query" };
   let byIndex: IndexedSearchSql[];
   try {
+    // raw-sql-ok: indexedSearchSql binds each of the query's terms as a parameter.
     byIndex = registrations.map((registration) =>
       indexedSearchSql({ registration, query: parsed }),
     );
@@ -282,7 +283,8 @@ const WORD_CHARACTER = /[\p{L}\p{N}_]/u;
 function wordStartIndex(lower: string, needle: string): number {
   let index = lower.indexOf(needle);
   while (index !== -1) {
-    if (index === 0 || !WORD_CHARACTER.test(lower.charAt(index - 1))) return index;
+    if (index === 0 || !WORD_CHARACTER.test(lower.charAt(index - 1)))
+      return index;
     index = lower.indexOf(needle, index + 1);
   }
   return -1;

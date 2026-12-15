@@ -61,7 +61,7 @@ const WORDS =
 function sentence(next: () => number, index: number, recording: number) {
   const words = Array.from(
     { length: 24 },
-    () => WORDS[Math.floor(next() * WORDS.length)]!,
+    () => WORDS.at(Math.floor(next() * WORDS.length)) ?? "",
   );
   // Each rare word is said in about one call in a hundred, mid-call.
   if (index === 180 && recording % 100 === 7) words[5] = "zeppelin";
@@ -70,7 +70,10 @@ function sentence(next: () => number, index: number, recording: number) {
 }
 
 type Runnable = {
-  run: (args: Record<string, unknown>, ctx?: unknown) => Promise<any>;
+  run: (
+    args: Record<string, unknown>,
+    ctx?: unknown,
+  ) => Promise<{ results: { id: string }[] }>;
 };
 
 // oracle-change: a manual eval, run by hand as the README says, never in CI
@@ -192,7 +195,7 @@ describe.skipIf(!RUN)("recording search speed", () => {
         found = result.results.length;
       }
       samples.sort((a, b) => a - b);
-      return { median: samples[Math.floor(samples.length / 2)]!, found };
+      return { median: samples.at(Math.floor(samples.length / 2)) ?? 0, found };
     };
     const lines = [
       `Recording search over ${RECORDINGS} recordings with hour-long transcripts (${process.env.DATABASE_URL?.startsWith("postgres") ? "PostgreSQL" : "PGlite"}), median of ${RUNS} runs:`,
