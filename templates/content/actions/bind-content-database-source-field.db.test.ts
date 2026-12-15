@@ -578,7 +578,16 @@ it("matches Analytics on existing rows, keeps saved numbers on failure and updat
       .set({ lastRefreshedAt: "2020-01-01T00:00:00.000Z" })
       .where(eq(schema.contentDatabaseSources.id, source.id));
     peer.mockRejectedValueOnce(new Error("Panel unavailable"));
+    const earlierRequestTime = new Date(Date.now() - 10_000).toISOString();
     await expect(automatic()).rejects.toThrow("Panel unavailable");
+    const sources = await import("./_database-source-utils.js");
+    expect(
+      await sources.claimReadOnlySourceRefresh({
+        sourceId: source.id,
+        now: earlierRequestTime,
+        analyticsRefresh: "automatic",
+      }),
+    ).toBeNull();
     await automatic();
     expect(peer).toHaveBeenCalledTimes(1);
     expect(await values()).toEqual([11, 22, 33]);
@@ -604,7 +613,16 @@ it("matches Analytics on existing rows, keeps saved numbers on failure and updat
       );
       await getDbExec().execute("DROP FUNCTION reject_update()");
     }
-    await sync();
+    const readSnapshot = vi.spyOn(
+      sources,
+      "getContentDatabaseSourceSnapshotById",
+    );
+    readSnapshot.mockRejectedValueOnce(new Error("Snapshot read failed"));
+    await expect(sync()).rejects.toThrow("Snapshot read failed");
+    expect(await values()).toEqual([11, 22, 33]);
+    readSnapshot.mockRestore();
+    const updated = await sync();
+    expect(updated.source?.rows).toHaveLength(3);
     expect(await values()).toEqual([44, 22, 33]);
   });
 });

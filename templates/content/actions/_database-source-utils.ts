@@ -569,7 +569,9 @@ export async function claimReadOnlySourceRefresh(args: {
       return null;
     const metadata =
       parseObject<SourceMetadataRecord>(current.metadataJson) ?? {};
-    const attemptAt = Date.parse(args.now);
+    // A request may have waited while another editor refreshed this source.
+    // Compare against the clock at this read, including after a lost claim race.
+    const attemptAt = args.analyticsRefresh ? Date.now() : Date.parse(args.now);
     if (
       args.analyticsRefresh === "automatic" &&
       !isEmbedCopyDue({
@@ -585,7 +587,7 @@ export async function claimReadOnlySourceRefresh(args: {
     if (
       metadata.readOnlyRefreshClaimId &&
       Number.isFinite(claimedAt) &&
-      Date.parse(args.now) - claimedAt < READ_ONLY_SOURCE_REFRESH_CLAIM_LEASE_MS
+      attemptAt - claimedAt < READ_ONLY_SOURCE_REFRESH_CLAIM_LEASE_MS
     ) {
       return null;
     }
@@ -596,7 +598,7 @@ export async function claimReadOnlySourceRefresh(args: {
         metadataJson: JSON.stringify({
           ...metadata,
           readOnlyRefreshClaimId: claimId,
-          readOnlyRefreshClaimedAt: args.now,
+          readOnlyRefreshClaimedAt: new Date(attemptAt).toISOString(),
           ...(args.analyticsRefresh
             ? { analyticsRefreshAttemptAt: attemptAt }
             : {}),
@@ -5363,8 +5365,9 @@ export async function getContentDatabaseSourceSnapshot(
 export async function getContentDatabaseSourceSnapshotById(
   database: ContentDatabaseRow | ContentDatabase,
   sourceId: string,
+  tx?: SourceTransaction,
 ): Promise<ContentDatabaseSource | null> {
-  const db = getDb();
+  const db = tx ?? getDb();
   const [source] = await db
     .select()
     .from(schema.contentDatabaseSources)
@@ -5376,6 +5379,7 @@ export async function getContentDatabaseSourceSnapshotById(
     );
   if (!source) return null;
   return loadSourceSnapshot(source, database, {
+    tx,
     includeHeavyBuilderBodyValues: false,
   });
 }
@@ -5695,13 +5699,14 @@ export function sourceSnapshotPageDocumentIds(args: {
 }
 
 async function readSourceSnapshotRowsOnce(args: {
+  tx?: SourceTransaction | undefined;
   source: ContentDatabaseSourceRowDb;
   database: ContentDatabaseRow | ContentDatabase;
   isBuilderSource: boolean;
   includeHeavyBuilderBodyValues: boolean;
   documentIds?: string[];
 }) {
-  const db = getDb();
+  const db = args.tx ?? getDb();
   const documentScope = args.documentIds ? new Set(args.documentIds) : null;
   const rowRows = await db
     .select(
@@ -5808,13 +5813,14 @@ async function readSourceSnapshotRowsOnce(args: {
 }
 
 async function sourceSnapshotConsistencyMarker(args: {
+  tx?: SourceTransaction | undefined;
   source: ContentDatabaseSourceRowDb;
   database: ContentDatabaseRow | ContentDatabase;
   isBuilderSource: boolean;
   includeHeavyBuilderBodyValues: boolean;
   documentIds?: string[];
 }) {
-  const db = getDb();
+  const db = args.tx ?? getDb();
   const documentScope = args.documentIds ? new Set(args.documentIds) : null;
   const [rows] = await db
     .select({
@@ -5878,6 +5884,7 @@ function sourceSnapshotConsistencyMarkersEqual(
 }
 
 async function loadSourceSnapshotRowsOptimistically(args: {
+  tx?: SourceTransaction | undefined;
   source: ContentDatabaseSourceRowDb;
   database: ContentDatabaseRow | ContentDatabase;
   isBuilderSource: boolean;
@@ -5991,13 +5998,14 @@ async function loadSourceSnapshot(
   source: ContentDatabaseSourceRowDb,
   database: ContentDatabaseRow | ContentDatabase,
   options: {
+    tx?: SourceTransaction | undefined;
     includeHeavyBuilderBodyValues: boolean;
     documentIds?: string[];
     hydrateExecutionPayloads?: boolean;
     hydrateExecutionPayloadsForChangeSetIds?: string[];
   } & BuilderReviewBodyComparisonOptions,
 ): Promise<ContentDatabaseSource> {
-  const db = getDb();
+  const db = options.tx ?? getDb();
   const [fieldRows, changeRows, propertyDefs] = await Promise.all([
     db
       .select()
@@ -6175,6 +6183,7 @@ async function loadSourceSnapshot(
     rowDocuments,
     propertyValueRows,
   } = await loadSourceSnapshotRowsOptimistically({
+    tx: options.tx,
     source,
     database,
     isBuilderSource,

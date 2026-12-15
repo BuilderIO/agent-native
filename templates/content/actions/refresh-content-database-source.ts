@@ -226,6 +226,7 @@ export default defineAction({
     let githubSummary: string | null = null;
     let githubChanged = false;
     let sourceRefreshed = false;
+    let refreshedSnapshot: ContentDatabaseSource | undefined;
     let notionStoppedAt: number | null = null;
     if (source.sourceType === "github") {
       const shownBefore = await readGitHubStatusShown(source.id);
@@ -513,7 +514,7 @@ export default defineAction({
               statusCode: 409,
             });
           }
-          await getDb().transaction(async (tx) => {
+          refreshedSnapshot = await getDb().transaction(async (tx) => {
             await storeSecondarySourceRows({
               sourceId: source.id,
               tx,
@@ -547,6 +548,17 @@ export default defineAction({
               metadata: read.metadata,
               refreshClaimId: claimId,
             });
+            const saved = await getContentDatabaseSourceSnapshotById(
+              database,
+              source.id,
+              tx,
+            );
+            if (!saved)
+              fail(
+                "The Analytics source disappeared before the refresh finished.",
+                { errorCode: "source_not_found", statusCode: 409 },
+              );
+            return saved;
           });
           sourceRefreshed = true;
         } catch (error) {
@@ -562,9 +574,11 @@ export default defineAction({
     } else {
       throw new Error(`Unsupported source type "${source.sourceType}".`);
     }
-    const snapshot = args.sourceId
-      ? await getContentDatabaseSourceSnapshotById(database, args.sourceId)
-      : await getContentDatabaseSourceSnapshot(database);
+    const snapshot =
+      refreshedSnapshot ??
+      (args.sourceId
+        ? await getContentDatabaseSourceSnapshotById(database, args.sourceId)
+        : await getContentDatabaseSourceSnapshot(database));
 
     return {
       database: serializeDatabase(database),
