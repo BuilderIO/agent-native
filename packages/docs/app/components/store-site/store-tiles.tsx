@@ -31,7 +31,7 @@ export function AppIcon({ app, size }: { app: App; size: number }) {
       width={size}
       height={size}
       alt=""
-      className="shrink-0 rounded-[22%] object-contain"
+      className="shrink-0 object-contain"
       style={{ width: size, height: size }}
     />
   );
@@ -131,8 +131,7 @@ export function PromoTile({ app, tintClass }: { app: App; tintClass: string }) {
   );
 }
 
-// Compact row: pastel icon tile, name, one-line summary, light-blue pill.
-export function AppRow({ app, index }: { app: App; index: number }) {
+export function AppRow({ app }: { app: App }) {
   const t = useT();
   const storePath = useStorePath();
   return (
@@ -140,11 +139,7 @@ export function AppRow({ app, index }: { app: App; index: number }) {
       to={storePath("/apps/store/" + app.id)}
       className="group @container flex min-w-0 items-center gap-3 rounded-xl p-2.5 text-[var(--b-text-primary)] no-underline transition-colors hover:bg-[var(--b-bg-raised)] hover:no-underline"
     >
-      <span
-        className={`grid size-14 shrink-0 place-items-center rounded-xl bg-linear-to-br ${tint(index)}`}
-      >
-        <AppIcon app={app} size={36} />
-      </span>
+      <AppIcon app={app} size={52} />
       <span className="min-w-0 flex-1">
         <span className="block [overflow-wrap:anywhere] text-[15px] font-semibold tracking-[-0.01em]">
           {app.name}

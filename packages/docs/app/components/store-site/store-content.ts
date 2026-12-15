@@ -9,6 +9,22 @@ export type App = {
 };
 export const apps: App[] = [
   {
+    id: "t3",
+    name: "T3 Code", // i18n-ignore: upstream product name
+    category: "Development",
+    source: "https://github.com/pingdotgg/t3code",
+    url: "",
+    icon: "t3.png",
+  },
+  {
+    id: "opencode",
+    name: "OpenCode", // i18n-ignore: upstream product name
+    category: "Development",
+    source: "https://github.com/anomalyco/opencode",
+    url: "",
+    icon: "opencode.png",
+  },
+  {
     id: "mail",
     name: "Mail",
     category: "Communication",
@@ -262,14 +278,6 @@ export const apps: App[] = [
     icon: "stencilcraft.png",
   },
   {
-    id: "t3",
-    name: "T3 Code", // i18n-ignore: upstream product name
-    category: "Development",
-    source: "https://github.com/pingdotgg/t3code",
-    url: "",
-    icon: "t3.png",
-  },
-  {
     id: "excalidraw",
     name: "Excalidraw",
     category: "Drawing",
@@ -367,6 +375,7 @@ const shotSizes: Partial<Record<string, readonly [number, number]>> = {
   fontcraft: [2360, 1584],
   loopcraft: [1920, 1080],
   stencilcraft: [1120, 760],
+  opencode: [2880, 1800],
   t3: [2200, 1708],
   excalidraw: [2040, 1275],
   mermaid: [2880, 1800],
@@ -376,7 +385,13 @@ const shotSizes: Partial<Record<string, readonly [number, number]>> = {
   jspaint: [888, 555],
   graphviz: [2880, 1800],
 };
-const extraShots = new Set(["t3", "excalidraw", "photocraft", "figcraft"]);
+const extraShots = new Set([
+  "t3",
+  "opencode",
+  "excalidraw",
+  "photocraft",
+  "figcraft",
+]);
 
 export type Screenshot = { src: string; width: number; height: number };
 
@@ -427,11 +442,15 @@ function appsById(ids: readonly string[]) {
   return ids.flatMap((id) => apps.find((app) => app.id === id) ?? []);
 }
 
-export const featuredApps = appsById(["mail", "t3", "figcraft"]);
+export const featuredApps = appsById(["excalidraw", "t3", "figcraft"]);
 export const morePicks = appsById(["super-productivity", "drawdb", "marimo"]);
+export const categoryPromos = {
+  develop: appsById(["t3", "opencode", "drawdb"]),
+  creative: appsById(["figcraft", "excalidraw", "photocraft"]),
+};
 export const homeRows = appsById([
   "calendar",
-  "excalidraw",
+  "mail",
   "readest",
   "chat",
   "stackedit",
@@ -453,8 +472,14 @@ export function relatedApps(app: App) {
       groupForApp(candidate) === group &&
       appScreenshots(candidate).length > 0,
   );
-  return [
-    ...(sibling ? [sibling] : []),
-    ...featuredApps.filter((candidate) => groupForApp(candidate) !== group),
-  ].slice(0, 3);
+  const related = sibling ? [sibling] : [];
+  const seen = new Set([group]);
+  for (const pick of picks) {
+    const category = groupForApp(pick);
+    if (seen.has(category)) continue;
+    seen.add(category);
+    related.push(pick);
+    if (related.length === 3) break;
+  }
+  return related;
 }

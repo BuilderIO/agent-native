@@ -1,37 +1,18 @@
 # Apps that adapt to every person.
 
+[![Get FigCraft from the Store, ask Claude to add an Export PNG button, then install Classic Layout from Mods.](.github/readme/customize.gif)](https://www.agent-native.com/?utm_source=github&utm_medium=referral&utm_content=readme)
+
 Pick a free, open-source app from the **Agent-Native** Store. Make it yours by telling your agent what to change or installing mods from the community.
 
 **[Download for Mac](https://www.agent-native.com/download/?utm_source=github&utm_medium=referral&utm_content=readme)** · [Browse apps](https://www.agent-native.com/apps/?utm_source=github&utm_medium=referral&utm_content=readme) · [Browse mods](https://www.agent-native.com/apps/?tab=mods&utm_source=github&utm_medium=referral&utm_content=readme) · [Windows and Linux waitlist](https://www.agent-native.com/download/?utm_source=github&utm_medium=referral&utm_content=readme#platforms)
 
-## A whole store of free apps
-
-<table>
-<tr>
-<td width="33%" valign="top">
-<a href="https://www.agent-native.com/apps/store/figcraft/?utm_source=github&amp;utm_medium=referral&amp;utm_content=readme"><img src="packages/docs/public/store-preview/apps/figcraft.webp" alt="A sunset poster on the FigCraft canvas" width="100%"><br><strong>FigCraft</strong></a><br>
-Design interfaces and posters.
-</td>
-<td width="33%" valign="top">
-<a href="https://www.agent-native.com/apps/store/excalidraw/?utm_source=github&amp;utm_medium=referral&amp;utm_content=readme"><img src="packages/docs/public/store-preview/apps/excalidraw.webp" alt="A hand-drawn shipping workflow in Excalidraw" width="100%"><br><strong>Excalidraw</strong></a><br>
-Sketch diagrams and flows.
-</td>
-<td width="33%" valign="top">
-<a href="https://www.agent-native.com/apps/store/t3/?utm_source=github&amp;utm_medium=referral&amp;utm_content=readme"><img src="packages/docs/public/store-preview/apps/t3.webp" alt="A project and its coding sessions in T3 Code" width="100%"><br><strong>T3 Code</strong></a><br>
-Work with coding agents.
-</td>
-</tr>
-</table>
-
-[Explore the App Store](https://www.agent-native.com/apps/?utm_source=github&utm_medium=referral&utm_content=readme) for more apps to edit photos, manage your inbox, plan your week, and write code.
-
 ## Describe a change. See it happen.
 
-Say you export dozens of images a day. Every time, you open the same menu, pick PNG, and choose the same size. Open [PhotoCraft](https://www.agent-native.com/apps/store/photocraft/?utm_source=github&utm_medium=referral&utm_content=readme), connect an agent like Claude, and type this in the sidebar.
+If you export images all day, opening a menu and picking the same settings gets old. In [FigCraft](https://www.agent-native.com/apps/store/figcraft/?utm_source=github&utm_medium=referral&utm_content=readme), open the source editor and ask Claude in the sidebar.
 
-> Add a Quick Export button next to Share. Save a PNG at twice the size with one click.
+> Add a one-click PNG export button next to Share.
 
-In a supported app’s source editor, preview the change and ask for adjustments. Once you keep the button, you can use it on every photo.
+Preview the new button. Want a different size? Ask for 2× exports, then keep the change. The button will be there for your next project, too.
 
 Source editing is in preview on Apple silicon Macs. [Get started with desktop apps](https://www.agent-native.com/docs/desktop/?utm_source=github&utm_medium=referral&utm_content=readme).
 

@@ -34,6 +34,8 @@ it("shows each app once and accepts a localized category in search", () => {
   fireEvent.change(screen.getByRole("searchbox"), {
     target: { value: "développement" },
   });
+  expect(links()).toContain("/fr-fr/apps/store/t3/");
+  expect(links()).toContain("/fr-fr/apps/store/opencode/");
   expect(links()).toContain("/fr-fr/apps/store/drawdb/");
   expect(links()).not.toContain("/fr-fr/apps/store/mail/");
 });

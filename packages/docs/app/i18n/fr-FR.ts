@@ -48,7 +48,8 @@ const frFR = {
     tagline:
       "Partez d’applis libres et gratuites. Installez des mods de la communauté ou dites à votre agent quoi changer.",
     demo: "Installez deux mods dans FigCraft et demandez à Claude un outil pour ne modifier que le texte.",
-    steps: "Toute une boutique d’applis gratuites.",
+    steps:
+      "Toute une boutique d’applis gratuites et personnalisables à l’infini.",
     start:
       "Triez vos e-mails, planifiez votre semaine, codez ou esquissez une maquette.",
     browseAll: "Voir toutes les applications",
@@ -127,6 +128,8 @@ const frFR = {
       fontcraft: "Comparez et organisez les polices.",
       loopcraft: "Programmez des rythmes et arrangez des morceaux.",
       stencilcraft: "Dessinez des pochoirs à découper.",
+      opencode:
+        "Écrivez et modifiez du code avec le modèle d’IA de votre choix.",
       t3: "Gérez agents de programmation et projets.",
       excalidraw: "Dessinez sur un tableau blanc partagé.",
       mermaid:

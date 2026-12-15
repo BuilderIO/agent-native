@@ -92,8 +92,8 @@ export function FreeApps() {
         ))}
       </Rail>
       <div className={rowGrid}>
-        {homeRows.map((app, index) => (
-          <AppRow key={app.id} app={app} index={index} />
+        {homeRows.map((app) => (
+          <AppRow key={app.id} app={app} />
         ))}
       </div>
     </div>
