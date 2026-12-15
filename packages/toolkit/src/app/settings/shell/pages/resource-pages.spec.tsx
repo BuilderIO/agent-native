@@ -8,6 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const orgState = vi.hoisted(() => ({
   value: { orgId: "org-1", orgName: "Acme", role: "member" as string },
+  pending: false,
 }));
 
 const skillChoices = vi.hoisted(() => ({
@@ -16,7 +17,13 @@ const skillChoices = vi.hoisted(() => ({
   setMark: vi.fn(async () => {}),
 }));
 
-vi.mock("../../../chat/index.js", () => ({ PromptComposer: () => null }));
+vi.mock("../../../chat/index.js", () => ({
+  PromptComposer: ({ onSubmit }: { onSubmit: (text: string) => void }) => (
+    <button type="button" onClick={() => onSubmit("Review a query")}>
+      Send skill description
+    </button>
+  ),
+}));
 vi.mock(
   "@agent-native/core/client/resources/use-skill-choices",
   async (importOriginal) => ({
@@ -42,7 +49,10 @@ vi.mock("../../../resources/ResourceEditor.js", () => ({
 }));
 
 vi.mock("@agent-native/core/client/org/hooks", () => ({
-  useOrg: () => ({ data: orgState.value, isLoading: false }),
+  useOrg: () => ({
+    data: orgState.pending ? undefined : orgState.value,
+    isLoading: orgState.pending,
+  }),
 }));
 vi.mock("../../../org/workspace-app-links.js", () => ({
   useOrgSwitcherAppLinks: () => ({
@@ -122,17 +132,19 @@ const trees: Record<string, TreeNode[]> = {
   ],
 };
 
-const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
-  const url = String(input);
-  const scope = new URL(url, "http://app.test").searchParams.get("scope");
-  const body = url.startsWith("/_agent-native/resources/tree")
-    ? { tree: trees[scope ?? ""] ?? [] }
-    : {};
-  return new Response(JSON.stringify(body), {
-    status: 200,
-    headers: { "Content-Type": "application/json" },
-  });
-});
+const fetchMock = vi.fn(
+  async (input: RequestInfo | URL, _init?: RequestInit) => {
+    const url = String(input);
+    const scope = new URL(url, "http://app.test").searchParams.get("scope");
+    const body = url.startsWith("/_agent-native/resources/tree")
+      ? { tree: trees[scope ?? ""] ?? [] }
+      : {};
+    return new Response(JSON.stringify(body), {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    });
+  },
+);
 
 let container: HTMLDivElement;
 let root: Root;
@@ -175,6 +187,50 @@ async function renderPage(Page: ComponentType) {
   }
 }
 
+async function typeInto(box: HTMLTextAreaElement, value: string) {
+  const setValue = Object.getOwnPropertyDescriptor(
+    HTMLTextAreaElement.prototype,
+    "value",
+  )?.set;
+  if (!setValue) throw new Error("textarea has no value setter");
+  await act(async () => {
+    setValue.call(box, value);
+    box.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+}
+
+function required<T>(value: T | null | undefined, what: string): T {
+  if (value === null || value === undefined) throw new Error(`missing ${what}`);
+  return value;
+}
+
+function addSkillButton() {
+  return required(
+    Array.from(container.querySelectorAll("button")).find((button) =>
+      button.textContent.includes("Add skill"),
+    ),
+    "Add skill button",
+  );
+}
+
+function dialogButtons() {
+  return Array.from(
+    document.querySelectorAll<HTMLButtonElement>(
+      "[data-add-skill-dialog] button",
+    ),
+  ).map((button) => button.textContent.trim());
+}
+
+function dialogButton(label: string) {
+  const button = Array.from(
+    document.querySelectorAll<HTMLButtonElement>(
+      "[data-add-skill-dialog] button",
+    ),
+  ).find((candidate) => candidate.textContent.trim() === label);
+  if (!button) throw new Error(`missing dialog button ${label}`);
+  return button;
+}
+
 function groupHint(id: string) {
   return group(id)
     .querySelector("header button[aria-label]")
@@ -204,6 +260,7 @@ function groupIds() {
 
 beforeEach(() => {
   orgState.value = { orgId: "org-1", orgName: "Acme", role: "member" };
+  orgState.pending = false;
   skillChoices.value = {};
   skillChoices.setSwitch.mockClear();
   skillChoices.setMark.mockClear();
@@ -305,92 +362,358 @@ describe("Memory page", () => {
 });
 
 describe("Skills page", () => {
+  it.each([
+    [true, "trashSkill=true", "a recoverable removal when the host has Trash"],
+    [false, "skillFolder=true", "a removal of the skill's whole folder"],
+  ])("with Trash %s, asks for %s: %s", async (hasTrash, query) => {
+    const priorTree = trees.personal;
+    const skill = leaf("skills/review/SKILL.md", "me@example.test", {
+      kind: "skill",
+    });
+    trees.personal = [skill];
+    try {
+      await renderPage(() => (
+        <SkillsSettingsPage trashRemovedSkills={hasTrash} />
+      ));
+      const trigger = group("personal").querySelector<HTMLButtonElement>(
+        'button[aria-label="More actions"]',
+      );
+      if (!trigger) throw new Error("More actions menu is missing");
+      await act(async () => {
+        trigger.dispatchEvent(new MouseEvent("pointerdown", { bubbles: true }));
+      });
+      const remove = Array.from(
+        document.querySelectorAll<HTMLElement>('[role="menuitem"]'),
+      ).find((item) => item.textContent === "Remove");
+      if (!remove) throw new Error("Remove action is missing");
+      await act(async () => remove.click());
+      const confirm = Array.from(
+        document.querySelectorAll<HTMLButtonElement>(
+          '[role="alertdialog"] button',
+        ),
+      ).find((button) => button.textContent === "Remove");
+      if (!confirm) throw new Error("Remove confirmation is missing");
+      await act(async () => confirm.click());
+
+      expect(fetchMock).toHaveBeenCalledWith(
+        `/_agent-native/resources/${skill.resource?.id}?${query}`,
+        expect.objectContaining({ method: "DELETE" }),
+      );
+    } finally {
+      trees.personal = priorTree;
+    }
+  });
+
+  it("passes the description and personal scope to the host's chat handoff", async () => {
+    const onDescribe = vi.fn(async () => {});
+    await renderPage(() => <SkillsSettingsPage onDescribe={onDescribe} />);
+
+    const add = groupButtons("personal").find((button) =>
+      button.textContent.includes("Add skill"),
+    );
+    if (!add) throw new Error("Add skill is missing");
+    await act(async () => add.click());
+    const box = document.querySelector<HTMLTextAreaElement>(
+      "[data-add-skill-dialog] textarea",
+    );
+    if (!box) throw new Error("The Add skill box is missing");
+    await typeInto(box, "Review a query");
+    expect(document.querySelector("[data-skill-text-kind]")?.textContent).toBe(
+      "The agent will write a skill from this description.",
+    );
+
+    await act(async () => dialogButton("Have the agent write it").click());
+    expect(onDescribe).toHaveBeenCalledWith(
+      expect.objectContaining({
+        message: "Create a skill: Review a query",
+        context: expect.stringContaining("as a personal resource"),
+        submit: true,
+      }),
+    );
+    expect(document.querySelector('[role="dialog"]')).toBeNull();
+  });
+
+  it("loads Skills with read-only queries while the organization is loading", async () => {
+    orgState.pending = true;
+    await renderPage(SkillsSettingsPage);
+
+    const resourceRequests = fetchMock.mock.calls.filter(([url]) =>
+      String(url).startsWith("/_agent-native/resources"),
+    );
+    expect(resourceRequests).toHaveLength(3);
+    for (const [url, init] of resourceRequests) {
+      expect(init?.method ?? "GET").toBe("GET");
+      expect(
+        new URL(String(url), "http://app.test").searchParams.get(
+          "seedDefaults",
+        ),
+      ).toBe("false");
+    }
+  });
+
   it.each(["personal", "shared"] as const)(
-    "preserves existing skills when uploading different named SKILL.md files to %s",
+    "previews a SKILL.md file and adds it to %s",
     async (scope) => {
       orgState.value.role = "owner";
-      const originalTree = trees[scope];
-      const stored = new Map<string, string>([
-        ["skills/uploaded-skill/SKILL.md", "Existing generic skill"],
-        ["skills/create-skill/SKILL.md", "Existing named skill"],
-      ]);
-      trees[scope] = [...stored.keys()].map((path) =>
-        leaf(path, scope === "shared" ? "__shared__" : "me@example.test", {
-          kind: "skill",
-        }),
-      );
-      const uploadFetch = vi.fn(
+      const imports: Array<Record<string, unknown>> = [];
+      const importFetch = vi.fn(
         async (input: RequestInfo | URL, init?: RequestInit) => {
-          if (
-            String(input) === "/_agent-native/resources" &&
-            init?.method === "POST"
-          ) {
-            const body = JSON.parse(String(init.body));
-            expect(body.shared).toBe(scope === "shared");
-            expect(body.uniqueSkillPath).toBe(true);
-            let path = body.path;
-            for (let suffix = 2; stored.has(path); suffix += 1) {
-              path = body.path.replace(/\/SKILL\.md$/, `-${suffix}/SKILL.md`);
-            }
-            stored.set(path, body.content);
-            const node = leaf(
-              path,
-              scope === "shared" ? "__shared__" : "me@example.test",
-              {
-                kind: "skill",
-              },
+          if (String(input) === "/_agent-native/resources/skills-import") {
+            const body = JSON.parse(String(init?.body));
+            imports.push(body);
+            const skill = {
+              slug: "review-feedback",
+              name: "review-feedback",
+              description: "Answer review comments",
+              folder: "",
+              fingerprint: "fp-1",
+              files: [{ path: "SKILL.md", size: 40 }],
+              flags: [],
+            };
+            return Response.json(
+              body.mode === "preview"
+                ? { via: "upload", skills: [skill], skipped: [] }
+                : {
+                    added: [
+                      {
+                        id: "new-skill",
+                        slug: "review-feedback",
+                        name: "review-feedback",
+                        path: "skills/review-feedback/SKILL.md",
+                        files: 1,
+                      },
+                    ],
+                  },
             );
-            trees[scope].push(node);
-            return Response.json({ ...node.resource, content: body.content });
           }
           return fetchMock(input);
         },
       );
-      vi.stubGlobal("fetch", uploadFetch);
-      try {
-        await renderPage(() => (
-          <AddSkillMenu scope={scope} placement="empty" onCreated={() => {}} />
-        ));
-        await act(async () => {
-          await new Promise((resolve) => setTimeout(resolve, 20));
-        });
-        for (const name of ["create-skill", "review-feedback"]) {
-          const input =
-            container.querySelector<HTMLInputElement>('input[type="file"]');
-          expect(input).toBeTruthy();
-          const file = new File(
-            [`---\nname: ${name}\n---\n${name} instructions`],
-            "SKILL.md",
-            {
-              type: "text/markdown",
-            },
-          );
-          Object.defineProperty(input!, "files", {
-            configurable: true,
-            value: [file],
-          });
-          await act(async () => {
-            input!.dispatchEvent(new Event("change", { bubbles: true }));
-            await new Promise((resolve) => setTimeout(resolve, 20));
-          });
-        }
-        expect([...stored.entries()]).toEqual([
-          ["skills/uploaded-skill/SKILL.md", "Existing generic skill"],
-          ["skills/create-skill/SKILL.md", "Existing named skill"],
-          [
-            "skills/create-skill-2/SKILL.md",
-            "---\nname: create-skill\n---\ncreate-skill instructions",
-          ],
-          [
-            "skills/review-feedback/SKILL.md",
-            "---\nname: review-feedback\n---\nreview-feedback instructions",
-          ],
-        ]);
-      } finally {
-        trees[scope] = originalTree;
-      }
+      vi.stubGlobal("fetch", importFetch);
+      const onCreated = vi.fn();
+      await renderPage(() => (
+        <AddSkillMenu scope={scope} placement="empty" onCreated={onCreated} />
+      ));
+      const add = addSkillButton();
+      await act(async () => add.click());
+
+      const input = required(
+        document.querySelector<HTMLInputElement>("[data-skill-files-input]"),
+        "files input",
+      );
+      const content =
+        "---\nname: review-feedback\ndescription: Answer review comments\n---\nSteps";
+      Object.defineProperty(input, "files", {
+        configurable: true,
+        value: [new File([content], "SKILL.md", { type: "text/markdown" })],
+      });
+      await act(async () => {
+        input.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+      await vi.waitFor(() =>
+        expect(document.querySelector("[data-skill-preview]")).not.toBeNull(),
+      );
+      expect(imports[0]).toMatchObject({
+        mode: "preview",
+        source: { kind: "files", files: [{ path: "SKILL.md" }] },
+      });
+      const sent = imports.at(0) as
+        | { source: { files: Array<{ data: string }> } }
+        | undefined;
+      expect(atob(sent?.source.files.at(0)?.data ?? "")).toBe(content);
+      expect(
+        document.querySelector("[data-skill-preview]")?.textContent,
+      ).toContain("Answer review comments");
+
+      const primary = scope === "shared" ? "Add for everyone" : "Add for me";
+      await act(async () => {
+        dialogButton(primary).click();
+      });
+      await vi.waitFor(() =>
+        expect(onCreated).toHaveBeenCalledWith({ id: "new-skill" }),
+      );
+      expect(imports[1]).toMatchObject({
+        mode: "add",
+        pick: [{ slug: "review-feedback", fingerprint: "fp-1" }],
+        shared: scope === "shared",
+      });
+      expect(onCreated).toHaveBeenCalledWith({ id: "new-skill" });
+      expect(document.querySelector('[role="dialog"]')).toBeNull();
     },
   );
+
+  it("offers only Add for me to someone who can't add for everyone", async () => {
+    const importFetch = vi.fn(
+      async (input: RequestInfo | URL, init?: RequestInit) => {
+        if (String(input) === "/_agent-native/resources/skills-import") {
+          return Response.json({
+            via: "public",
+            skills: [
+              {
+                slug: "pdf",
+                name: "pdf",
+                description: "",
+                folder: "pdf",
+                files: [{ path: "SKILL.md", size: 10 }],
+                flags: [
+                  {
+                    kind: "network-script",
+                    path: "scripts/fetch.py",
+                    line: 3,
+                    excerpt: "requests.get(url)",
+                  },
+                ],
+              },
+            ],
+            skipped: [],
+          });
+        }
+        return fetchMock(input, init);
+      },
+    );
+    vi.stubGlobal("fetch", importFetch);
+    await renderPage(() => (
+      <AddSkillMenu scope="personal" placement="empty" onCreated={() => {}} />
+    ));
+    const add = addSkillButton();
+    await act(async () => add.click());
+    const box = required(
+      document.querySelector<HTMLTextAreaElement>(
+        "[data-add-skill-dialog] textarea",
+      ),
+      "skill text box",
+    );
+    await typeInto(box, "https://github.com/acme/skills/tree/main/pdf");
+    await act(async () => {
+      dialogButton("Find skills").click();
+    });
+    await vi.waitFor(() =>
+      expect(document.querySelector("[data-skill-preview]")).not.toBeNull(),
+    );
+
+    const dialog = required(
+      document.querySelector("[data-add-skill-dialog]"),
+      "dialog",
+    );
+    expect(dialog.textContent).toContain("Found 1 skill in acme/skills.");
+    expect(dialog.querySelector("[data-skill-flags]")?.textContent).toContain(
+      "A script that reaches the internet: scripts/fetch.py, line 3",
+    );
+    expect(dialogButtons()).toContain("Add for me");
+    expect(dialogButtons()).not.toContain("Add for everyone");
+  });
+
+  it("says a GitHub read took too long when the gateway times out", async () => {
+    const importFetch = vi.fn(
+      async (input: RequestInfo | URL, init?: RequestInit) => {
+        if (String(input) === "/_agent-native/resources/skills-import") {
+          return new Response("<html>504 Gateway Time-out</html>", {
+            status: 504,
+          });
+        }
+        return fetchMock(input, init);
+      },
+    );
+    vi.stubGlobal("fetch", importFetch);
+    await renderPage(() => (
+      <AddSkillMenu scope="personal" placement="empty" onCreated={() => {}} />
+    ));
+    const add = addSkillButton();
+    await act(async () => add.click());
+    const box = required(
+      document.querySelector<HTMLTextAreaElement>(
+        "[data-add-skill-dialog] textarea",
+      ),
+      "skill text box",
+    );
+    await typeInto(box, "https://github.com/acme/skills");
+    await act(async () => {
+      dialogButton("Find skills").click();
+    });
+    const dialog = required(
+      document.querySelector("[data-add-skill-dialog]"),
+      "dialog",
+    );
+    await vi.waitFor(() =>
+      expect(dialog.textContent).toContain(
+        "Reading that took too long. Try again, or link to one skill's folder.",
+      ),
+    );
+  });
+
+  it("shows the new preview when a skill changed after it was previewed", async () => {
+    const modes: string[] = [];
+    let previews = 0;
+    const importFetch = vi.fn(
+      async (input: RequestInfo | URL, init?: RequestInit) => {
+        if (String(input) === "/_agent-native/resources/skills-import") {
+          const body = JSON.parse(String(init?.body)) as { mode: string };
+          modes.push(body.mode);
+          if (body.mode === "add") {
+            return Response.json(
+              {
+                error:
+                  "pdf changed since the preview. Look it over again before adding it.",
+                errorCode: "changed",
+              },
+              { status: 409 },
+            );
+          }
+          previews += 1;
+          return Response.json({
+            via: "public",
+            skills: [
+              {
+                slug: "pdf",
+                name: "pdf",
+                description: previews === 1 ? "First look" : "Second look",
+                folder: "pdf",
+                fingerprint: `fp-${previews}`,
+                files: [{ path: "SKILL.md", size: 10 }],
+                flags: [],
+              },
+            ],
+            skipped: [],
+          });
+        }
+        return fetchMock(input, init);
+      },
+    );
+    vi.stubGlobal("fetch", importFetch);
+    await renderPage(() => (
+      <AddSkillMenu scope="personal" placement="empty" onCreated={() => {}} />
+    ));
+    const add = addSkillButton();
+    await act(async () => add.click());
+    const box = required(
+      document.querySelector<HTMLTextAreaElement>(
+        "[data-add-skill-dialog] textarea",
+      ),
+      "skill text box",
+    );
+    await typeInto(box, "https://github.com/acme/skills/tree/main/pdf");
+    await act(async () => {
+      dialogButton("Find skills").click();
+    });
+    await vi.waitFor(() =>
+      expect(document.querySelector("[data-skill-preview]")).not.toBeNull(),
+    );
+    await act(async () => {
+      dialogButton("Add for me").click();
+    });
+
+    await vi.waitFor(() =>
+      expect(modes).toEqual(["preview", "add", "preview"]),
+    );
+    const dialog = required(
+      document.querySelector("[data-add-skill-dialog]"),
+      "dialog",
+    );
+    await vi.waitFor(() => expect(dialog.textContent).toContain("Second look"));
+    expect(dialog.textContent).toContain(
+      "pdf changed since the preview. Look it over again before adding it.",
+    );
+  });
 
   it("says who each group is for and lists Dispatch skills", async () => {
     await renderPage(SkillsSettingsPage);

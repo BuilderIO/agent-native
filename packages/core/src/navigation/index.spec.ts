@@ -45,6 +45,7 @@ describe("navigation kit helpers", () => {
     ["#jobs", "/settings/agent/automations"],
     ["#library", "/settings/library"],
     ["#voice", "/settings/agent/voice"],
+    ["#approvals", "/settings/agent/approvals"],
     ["#unknown", "/settings/agent"],
   ])("maps legacy agent hash %s", (hash, expected) => {
     expect(buildLegacyAgentSettingsRoute(hash)).toBe(expected);

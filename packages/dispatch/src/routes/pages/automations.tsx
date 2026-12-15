@@ -11,6 +11,7 @@ import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { toast } from "sonner";
 
+import { ActionQueryError } from "../../components/action-query-error";
 import { AutomationCreateDialog } from "../../components/automation-create-dialog";
 import { AutomationDetailsPanel } from "../../components/automation-details-panel";
 import { DispatchShell } from "../../components/dispatch-shell";
@@ -281,6 +282,11 @@ export default function AutomationsRoute() {
                   <Skeleton className="mt-2 h-3 w-28" />
                 </div>
               ))
+            ) : automationsQuery.isError ? (
+              <ActionQueryError
+                error={automationsQuery.error}
+                onRetry={() => void automationsQuery.refetch()}
+              />
             ) : filtered.length > 0 ? (
               filtered.map((item) => {
                 const status = automationStatus(item);

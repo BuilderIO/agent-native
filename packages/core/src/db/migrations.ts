@@ -7,10 +7,9 @@ import {
   retryOnDdlRace,
   type DbExec,
 } from "./client.js";
-import { appMigratesAtRelease } from "./migration-policy.js";
+import { releaseOwnedSchemaRuntime } from "./migration-policy.js";
 import {
   isMigrationAuthorizedRuntime,
-  isProductionServerlessFunctionRuntime,
   withMigrationExecutionRuntime,
 } from "./migration-runtime.js";
 
@@ -217,6 +216,12 @@ export interface MigrationEntry {
   sql: MigrationSql;
   name?: string;
   run?: (exec: DbExec) => Promise<MigrationRunResult>;
+  /**
+   * Set when `run` makes or changes tables, so it runs on the migration
+   * connection as SQL does. Otherwise a migration that only runs code uses the
+   * app's own connection, which may be pooled or a role that can't.
+   */
+  changesSchema?: boolean;
 }
 
 export type MigrationSource =
@@ -228,8 +233,48 @@ function resolveMigrationSql(sql: MigrationSql): string | null {
   return sql.postgres ?? null;
 }
 
-function isServerlessRequestRuntime(): boolean {
-  return isProductionServerlessFunctionRuntime();
+/**
+ * A long-running server of an app that migrates at release never applies a
+ * pending migration: it fails boot when the release has not applied one that
+ * changes schema. A pending data migration is the release's to run, so it only
+ * notes it.
+ */
+export class ReleaseSchemaNotAppliedError extends Error {
+  readonly table: string;
+  readonly pending: readonly string[];
+
+  constructor(table: string, pending: readonly string[]) {
+    super(
+      `"${table}" has ${pending.length} schema migration(s) the release step has not applied: ` +
+        `${pending.join(", ")}. This server's schema is owned by the release step ` +
+        "(AGENT_NATIVE_RELEASE_MIGRATIONS), so it will not create it; deploy the " +
+        "release that applies these first.",
+    );
+    this.name = "ReleaseSchemaNotAppliedError";
+    this.table = table;
+    this.pending = pending;
+  }
+}
+
+// Only these leave the schema alone. Anything else, a `DO` block included, may
+// change it.
+const DATA_ONLY_STATEMENT = /^\s*(?:INSERT|UPDATE|DELETE|SELECT|WITH)\b/i;
+
+function changesSchema(migration: MigrationEntry): boolean {
+  if (migration.changesSchema === true) return true;
+  const raw = resolveMigrationSql(migration.sql);
+  return (
+    raw !== null &&
+    !splitSqlStatements(raw).every((statement) =>
+      DATA_ONLY_STATEMENT.test(statement),
+    )
+  );
+}
+
+function migrationLabel(migration: MigrationEntry): string {
+  return migration.name
+    ? `"${migration.name}" (v${migration.version})`
+    : `v${migration.version}`;
 }
 
 export {
@@ -274,12 +319,11 @@ export function runMigrations(
   }
 
   const namedTable = `${table}_named`;
-  const skipServerlessRequest = () =>
-    options?.runInServerlessRequest !== true &&
-    isServerlessRequestRuntime() &&
-    appMigratesAtRelease() &&
-    !isMigrationAuthorizedRuntime();
-  const migrate = async () => {
+  const releaseOwned = () =>
+    options.runInServerlessRequest === true || isMigrationAuthorizedRuntime()
+      ? null
+      : releaseOwnedSchemaRuntime();
+  const migrate = async (verifyOnly: boolean) => {
     try {
       const migrations =
         typeof migrationSource === "function"
@@ -295,9 +339,19 @@ export function runMigrations(
       }
       if (migrations.length === 0) return;
 
+      // Steps run in array order, so an array declared newest-first applies the newest step first and
+      // lets an older one run last - content-app's property-type CHECK was re-narrowed exactly that way
+      // after its widenings. Order every store by version, keeping declaration order for equal
+      // versions (Array.prototype.sort is stable), so the result never depends on how a file is laid out.
+      const orderedMigrations = [...migrations].sort(
+        (a, b) => a.version - b.version,
+      );
+
       let current = -1;
       let namedRowsMissing = false;
-      const hasNamedMigrations = migrations.some((migration) => migration.name);
+      const hasNamedMigrations = orderedMigrations.some(
+        (migration) => migration.name,
+      );
       let appliedNames = new Set<string>();
 
       try {
@@ -320,18 +374,33 @@ export function runMigrations(
         }
       }
 
-      const pendingFast = migrations.filter((migration) =>
+      const pendingFast = orderedMigrations.filter((migration) =>
         migration.name
           ? !appliedNames.has(migration.name)
           : migration.version > current,
       );
       if (pendingFast.length === 0) return;
+      if (verifyOnly) {
+        const schemaPending = pendingFast.filter(changesSchema);
+        if (schemaPending.length > 0) {
+          throw new ReleaseSchemaNotAppliedError(
+            table,
+            schemaPending.map(migrationLabel),
+          );
+        }
+        console.info(
+          `[migrations] Leaving ${pendingFast.length} pending "${table}" data migration(s) to the release step`,
+        );
+        return;
+      }
 
       const runOnlyPending =
         current >= 0 &&
         !namedRowsMissing &&
         pendingFast.every(
-          (migration) => resolveMigrationSql(migration.sql) === null,
+          (migration) =>
+            resolveMigrationSql(migration.sql) === null &&
+            migration.changesSchema !== true,
         );
       const exec = runOnlyPending ? getDbExec() : await acquireMigrationExec();
 
@@ -368,7 +437,7 @@ export function runMigrations(
         const insertNamedSql = `INSERT INTO ${namedTable} (name, version) VALUES (?, ?) ON CONFLICT DO NOTHING`;
         const pending = runOnlyPending
           ? pendingFast
-          : migrations.filter((migration) =>
+          : orderedMigrations.filter((migration) =>
               migration.name
                 ? !appliedNames.has(migration.name)
                 : migration.version > current,
@@ -382,9 +451,7 @@ export function runMigrations(
 
         for (const migration of pending) {
           const raw = resolveMigrationSql(migration.sql);
-          const label = migration.name
-            ? `"${migration.name}" (v${migration.version})`
-            : `v${migration.version}`;
+          const label = migrationLabel(migration);
           const advancesLegacyVersion = migration.version > current;
           const recordSql: Array<{ sql: string; args: unknown[] }> = [];
           if (migration.name) {
@@ -403,8 +470,15 @@ export function runMigrations(
           // Callbacks are idempotent by contract (store-registry retries them
           // the same way), so a concurrent CREATE TABLE losing a pg_type race
           // retries instead of escaping and exiting the server.
-          const runResult = migration.run
-            ? await retryOnDdlRace(() => migration.run!(exec))
+          const run = migration.run;
+          const runResult = run
+            ? await retryOnDdlRace(() => run(exec)).catch((err: unknown) => {
+                console.error(
+                  `[db] Migration ${label} FAILED:`,
+                  (err as Error).message,
+                );
+                throw err;
+              })
             : undefined;
           if (runResult === MIGRATION_DEFERRED) {
             console.info(
@@ -482,14 +556,16 @@ export function runMigrations(
     }
   };
   return async () => {
-    if (skipServerlessRequest()) {
+    const owner = releaseOwned();
+    if (owner === "serverless") {
       console.info(
         `[migrations] Skipping "${table}" migrations in a serverless request runtime`,
       );
       return;
     }
+    if (owner === "server") return migrate(true);
     return withMigrationLock(getMigrationDatabaseUrl(), () =>
-      withMigrationExecutionRuntime(migrate),
+      withMigrationExecutionRuntime(() => migrate(false)),
     );
   };
 }

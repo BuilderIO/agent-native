@@ -1,4 +1,4 @@
-import { execSync } from "child_process";
+import { spawnSync } from "child_process";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -14,7 +14,10 @@ import {
   isLocaleCode,
   normalizeLocaleCode,
 } from "../../core/src/localization/shared";
-import { createAgentWebVitePlugin } from "../../core/src/vite/agent-web-plugin";
+import {
+  createAgentWebVitePlugin,
+  type AgentWebVitePluginOptions,
+} from "../../core/src/vite/agent-web-plugin";
 import { docsBodyToMarkdownMirror } from "../lib/docs-markdown-export";
 import {
   docSourceSlugFromFilename,
@@ -46,25 +49,34 @@ import { LEGAL_POLICY_METADATA } from "./legal-policy-list";
 export const SITE_URL = "https://www.agent-native.com";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-function gitLastmod(filePath: string): Date {
-  try {
-    const iso = execSync(`git log -1 --format=%cI -- "${filePath}"`, {
+function createLastmodLookup(rootDir: string): (filePath: string) => Date {
+  const dates = new Map<string, Date>();
+  const git = (args: string[]): string | undefined => {
+    const result = spawnSync("git", args, {
+      cwd: rootDir,
       encoding: "utf8",
-      stdio: ["pipe", "pipe", "pipe"],
-    }).trim();
-    if (iso) return new Date(iso);
-  } catch {
-    // git unavailable or not a git repo — fall through
-  }
-  return fs.statSync(filePath).mtime;
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    return result.status === 0 ? result.stdout.trim() : undefined;
+  };
+
+  return (filePath) => {
+    const cached = dates.get(filePath);
+    if (cached) return cached;
+
+    const tracked = git(["ls-tree", "HEAD", "--", filePath]);
+    const iso = tracked && git(["log", "-1", "--format=%cI", "--", filePath]);
+    const date = iso ? new Date(iso) : fs.statSync(filePath).mtime;
+    dates.set(filePath, date);
+    return date;
+  };
 }
 
-export function sitemapPlugin(): Plugin {
-  const rootDir = path.resolve(__dirname, "..");
+function siteGeneratorOptions(rootDir: string): AgentWebVitePluginOptions {
   const pkg = JSON.parse(
     fs.readFileSync(path.resolve(rootDir, "package.json"), "utf8"),
   );
-  return createAgentWebVitePlugin({
+  return {
     siteName: "Agent-Native",
     siteUrl: SITE_URL,
     description:
@@ -151,7 +163,13 @@ export function sitemapPlugin(): Plugin {
         addressCountry: "US",
       },
     },
-  }) as unknown as Plugin;
+  };
+}
+
+export function sitemapPlugin(): Plugin {
+  return createAgentWebVitePlugin(
+    siteGeneratorOptions(path.resolve(__dirname, "..")),
+  ) as unknown as Plugin;
 }
 
 export function sitemapGroupForPage(page: AgentWebPage): string {
@@ -293,6 +311,7 @@ export function buildSiteContentPages(content: SiteContent): AgentWebPage[] {
 type DocsSitePage = AgentWebPage & { docSlug?: string; draft?: boolean };
 
 function buildDocsSitePages(rootDir: string): DocsSitePage[] {
+  const gitLastmod = createLastmodLookup(rootDir);
   const docsDir = path.resolve(rootDir, "../core/docs/content");
   const legalPolicyPath = (filename: string) =>
     path.resolve(rootDir, "app/legal-policies", filename);

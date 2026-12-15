@@ -1,6 +1,8 @@
 import { decodeHTML } from "entities";
 import { parseFragment } from "parse5";
 
+import { parseSrcset } from "./srcset.js";
+
 export const CAPTURE_DATA_MAX_BYTES = 256 * 1024;
 
 const URL_ATTRIBUTE_NAMES = new Set([
@@ -17,6 +19,17 @@ const URL_ATTRIBUTE_NAMES = new Set([
 ]);
 const SAFE_URL_SCHEMES = new Set(["http:", "https:", "mailto:", "tel:"]);
 const HTML_SCHEME = /^[a-z][a-z0-9+.-]*:/i;
+const DATA_IMAGE_MIME = "image\\/(?:png|jpeg|gif|webp|avif|svg\\+xml)[;,]";
+const DATA_IMAGE_URL = new RegExp(`^data:${DATA_IMAGE_MIME}`, "i");
+const DATA_IMAGE_ATTRIBUTES: Record<string, ReadonlySet<string>> = {
+  img: new Set(["src", "srcset"]),
+  image: new Set(["href", "xlink:href"]),
+};
+
+type SanitizeMarkupOptions = {
+  keepStyleElements?: boolean;
+  allowDataImages?: boolean;
+};
 
 type SourceRange = { start: number; end: number };
 type SourceLocation = { startOffset: number; endOffset: number };
@@ -27,32 +40,58 @@ function attributeRangeStart(html: string, offset: number): number {
   return start;
 }
 
-function isSafeUrlAttribute(name: string, value: string): boolean {
+function isSafeUrlAttribute(
+  name: string,
+  value: string,
+  allowDataImages: boolean,
+): boolean {
   const decoded = decodeHTML(value);
   const candidates =
-    name === "srcset"
-      ? decoded
-          .split(",")
-          .map((candidate) => candidate.trim().split(/\s+/, 1)[0] ?? "")
-      : [decoded.trim()];
+    name !== "srcset"
+      ? [decoded.trim()]
+      : allowDataImages
+        ? parseSrcset(decoded).map((candidate) => candidate.url)
+        : decoded
+            .split(",")
+            .map((candidate) => candidate.trim().split(/\s+/, 1)[0] ?? "");
 
   return candidates.every((candidate) => {
     if (!candidate) return true;
     const compact = candidate.replace(/[\u0000-\u0020]+/g, "");
+    if (allowDataImages && DATA_IMAGE_URL.test(compact)) return true;
     if (!HTML_SCHEME.test(compact)) return true;
     const scheme = HTML_SCHEME.exec(compact)?.[0].toLowerCase();
     return scheme ? SAFE_URL_SCHEMES.has(scheme) : false;
   });
 }
 
-function unsafeUrlAttributeRanges(html: string): SourceRange[] {
+function acceptsDataImage(
+  tagName: string | undefined,
+  parentTagName: string | undefined,
+  attributeName: string,
+): boolean {
+  if (tagName === "source") {
+    return parentTagName === "picture" && attributeName === "srcset";
+  }
+  return Boolean(tagName && DATA_IMAGE_ATTRIBUTES[tagName]?.has(attributeName));
+}
+
+function unsafeUrlAttributeRanges(
+  html: string,
+  options: { allowDataImages: boolean; scriptingEnabled: boolean },
+): SourceRange[] {
   const ranges: SourceRange[] = [];
   let unlocatableUnsafeAttribute = false;
-  const fragment = parseFragment(html, { sourceCodeLocationInfo: true });
+  const fragment = parseFragment(html, {
+    sourceCodeLocationInfo: true,
+    scriptingEnabled: options.scriptingEnabled,
+  });
 
   const visit = (node: unknown) => {
     const element = node as {
-      attrs?: Array<{ name: string; value: string }>;
+      tagName?: string;
+      parentNode?: { tagName?: string };
+      attrs?: Array<{ name: string; value: string; prefix?: string }>;
       childNodes?: unknown[];
       content?: { childNodes?: unknown[] };
       sourceCodeLocation?: {
@@ -64,10 +103,23 @@ function unsafeUrlAttributeRanges(html: string): SourceRange[] {
     };
     if (element.attrs && element.sourceCodeLocation) {
       for (const attribute of element.attrs) {
-        const name = attribute.name.toLowerCase();
+        const name = (
+          attribute.prefix
+            ? `${attribute.prefix}:${attribute.name}`
+            : attribute.name
+        ).toLowerCase();
         if (
           !URL_ATTRIBUTE_NAMES.has(name) ||
-          isSafeUrlAttribute(name, attribute.value)
+          isSafeUrlAttribute(
+            name,
+            attribute.value,
+            options.allowDataImages &&
+              acceptsDataImage(
+                element.tagName,
+                element.parentNode?.tagName,
+                name,
+              ),
+          )
         ) {
           continue;
         }
@@ -131,23 +183,46 @@ function stripSourceRanges(html: string, ranges: SourceRange[]): string {
     );
 }
 
-export function sanitizeMarkup(html: string): string {
-  const withoutUnsafeUrlAttributes = stripSourceRanges(
-    html,
-    unsafeUrlAttributeRanges(html),
-  );
+const STRIPPED_ELEMENTS = "script|style|iframe|object|embed|link|meta|base";
+const STRIPPED_ELEMENTS_KEEPING_STYLES =
+  "script|iframe|object|embed|link|meta|base";
+
+export function sanitizeMarkup(
+  html: string,
+  options: SanitizeMarkupOptions = {},
+): string {
+  const stripped = options.keepStyleElements
+    ? STRIPPED_ELEMENTS_KEEPING_STYLES
+    : STRIPPED_ELEMENTS;
+  const allowDataImages = options.allowDataImages === true;
+  const unsafeRanges = unsafeUrlAttributeRanges(html, {
+    allowDataImages,
+    scriptingEnabled: true,
+  });
+  if (allowDataImages) {
+    unsafeRanges.push(
+      ...unsafeUrlAttributeRanges(html, {
+        allowDataImages,
+        scriptingEnabled: false,
+      }),
+    );
+  }
+  const unsafeDataUrl = allowDataImages
+    ? `data:(?!${DATA_IMAGE_MIME})`
+    : "data:";
+  const withoutUnsafeUrlAttributes = stripSourceRanges(html, unsafeRanges);
   return withoutUnsafeUrlAttributes
     .replace(
-      /<\s*(script|style|iframe|object|embed|link|meta|base)\b[\s\S]*?<\s*\/\s*\1\s*>/gi,
+      new RegExp(`<\\s*(${stripped})\\b[\\s\\S]*?<\\s*\\/\\s*\\1\\s*>`, "gi"),
       "",
     )
-    .replace(
-      /<\s*(script|style|iframe|object|embed|link|meta|base)\b[^>]*\/?\s*>/gi,
-      "",
-    )
+    .replace(new RegExp(`<\\s*(${stripped})\\b[^>]*\\/?\\s*>`, "gi"), "")
     .replace(/\s+on[A-Za-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/g, "")
     .replace(
-      /\s+(href|src|xlink:href)\s*=\s*(?:(["'])\s*(?:javascript|vbscript|data):[\s\S]*?\2|(?:javascript|vbscript|data):[^\s>]*)/gi,
+      new RegExp(
+        `\\s+(href|src|xlink:href)\\s*=\\s*(?:(["'])\\s*(?:javascript:|vbscript:|${unsafeDataUrl})[\\s\\S]*?\\2|(?:javascript:|vbscript:|${unsafeDataUrl})[^\\s>]*)`,
+        "gi",
+      ),
       "",
     );
 }

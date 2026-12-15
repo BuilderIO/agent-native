@@ -4,46 +4,32 @@ import {
   useLabStates,
 } from "@agent-native/core/client/labs";
 import { useSendToAgentChat } from "@agent-native/toolkit/app/chat";
-import type { CreateInlineDatabaseResponse } from "@shared/api";
+import type {
+  ContentDatabaseSummary,
+  CreateInlineDatabaseResponse,
+} from "@shared/api";
+import { INTERACTIVE_HTML_LANGUAGE } from "@shared/interactive-html-language";
 import {
   CONTENT_SLASH_ADVANCED_CODE,
   CONTENT_SLASH_DEVELOPER_DOCS,
   CONTENT_SLASH_LAYOUTS,
   CONTENT_SLASH_VISUALS,
 } from "@shared/labs";
+import {
+  LINKED_COLLECTION_BLOCK_TYPE,
+  linkedCollectionBlockRaw,
+} from "@shared/linked-collection-block";
 import { renderMathToHtml } from "@shared/math-rendering";
 import { collapseExactRepeatedNfm, docToNfm, type PMNode } from "@shared/nfm";
 import { serializeRegistryBlockToMdx } from "@shared/nfm-registry";
 import {
   IconCheck,
-  IconTypography,
-  IconH1,
-  IconH2,
-  IconH3,
-  IconH4,
-  IconH5,
-  IconH6,
-  IconList,
-  IconListNumbers,
-  IconSquareCheck,
-  IconChevronRight,
-  IconCode,
-  IconMinus,
-  IconTable as TableIcon,
-  IconHierarchy2,
-  IconInfoCircle,
-  IconColumns,
-  IconColumns2,
-  IconColumns3,
-  IconMusic,
-  IconPhoto,
-  IconFileText,
-  IconDatabase,
-  IconVideo,
   IconMathFunction,
   IconSquareRoot2,
 } from "@tabler/icons-react";
-import { Editor } from "@tiptap/react";
+import type { NodeType } from "@tiptap/pm/model";
+import { TextSelection, type Transaction } from "@tiptap/pm/state";
+import { Editor, type JSONContent } from "@tiptap/react";
 import { yUndoPluginKey } from "@tiptap/y-tiptap";
 import React, {
   useState,
@@ -79,12 +65,30 @@ import { cn } from "@/lib/utils";
 import { localContentComponents } from "@/local-components";
 
 import {
-  focusMostRecentEmptyToggleSummary,
-  TOGGLE_TITLE_NODE,
-} from "./extensions/NotionExtensions";
+  carriedAttrs,
+  selectedListItem,
+  turnSelectedListItemInto,
+  type TurnIntoTarget,
+} from "./block-actions";
+import { TOGGLE_TITLE_NODE } from "./extensions/NotionExtensions";
+import { useFormCanvas } from "./form-canvas/form-canvas-context";
+import { formQuestionKindLabel } from "./form-canvas/form-kind-labels";
+import {
+  buildFormSlashItems,
+  formPageAskedPropertyIds,
+} from "./form-canvas/form-slash-items";
 import { createImagePickerId } from "./image-upload";
+import { LinkedCollectionPicker } from "./LinkedCollectionPicker";
 import { buildLocalComponentSlashItems } from "./localComponentSlashItems";
 import { MathRenderer } from "./MathRenderer";
+import {
+  menuLabelClass,
+  menuRowClass,
+  menuRowHighlightClass,
+  menuSeparatorClass,
+  menuShortcutClass,
+  menuSurfaceClass,
+} from "./menu-classes";
 import { buildRegistrySlashItems } from "./registrySlashItems";
 
 interface SlashCommandMenuProps {
@@ -98,31 +102,47 @@ interface SlashCommandMenuProps {
   notionPageId?: string | null;
   /** The page saves no body; its body is the live copy. */
   bodyIsLiveCopy?: boolean;
+  onAddCheck?: (pos: number) => void;
 }
 
 interface EditorMenuPosition {
   top?: number;
   bottom?: number;
   left: number;
+  maxHeight?: number;
 }
 
 const SLASH_MENU_PREFERRED_HEIGHT = 360;
 const SLASH_MENU_GAP = 4;
+const SLASH_MENU_VIEWPORT_MARGIN = 16;
 
 export function getSlashMenuVerticalPosition(
   anchor: { top: number; bottom: number },
   container: { top: number; bottom: number },
   viewportHeight: number,
-): Pick<EditorMenuPosition, "top" | "bottom"> {
+): Pick<EditorMenuPosition, "top" | "bottom" | "maxHeight"> {
   const spaceBelow = viewportHeight - anchor.bottom;
   const spaceAbove = anchor.top;
-  if (spaceBelow < SLASH_MENU_PREFERRED_HEIGHT && spaceAbove > spaceBelow) {
+  const opensAbove =
+    spaceBelow < SLASH_MENU_PREFERRED_HEIGHT && spaceAbove > spaceBelow;
+  const maxHeight = Math.max(
+    0,
+    Math.min(
+      SLASH_MENU_PREFERRED_HEIGHT,
+      (opensAbove ? spaceAbove : spaceBelow) -
+        SLASH_MENU_GAP -
+        SLASH_MENU_VIEWPORT_MARGIN,
+    ),
+  );
+  if (opensAbove) {
     return {
       bottom: container.bottom - anchor.top + SLASH_MENU_GAP,
+      maxHeight,
     };
   }
   return {
     top: anchor.bottom - container.top + SLASH_MENU_GAP,
+    maxHeight,
   };
 }
 
@@ -179,7 +199,6 @@ export interface CommandItem {
   description: string;
   searchText?: string;
   shortcut?: string;
-  icon: React.ElementType;
   suggestionSafe?: boolean;
   directoryWidgetSafe?: boolean;
   preserveSlashRange?: boolean;
@@ -198,6 +217,19 @@ export function excludeCommandsWithDuplicateTitles<T extends { title: string }>(
   );
   return candidateCommands.filter(
     (command) => !primaryTitles.has(command.title.trim().toLocaleLowerCase()),
+  );
+}
+
+export function slashCommandStartIndex(
+  commands: readonly { title: string }[],
+  query: string,
+): number {
+  const normalizedQuery = query.toLowerCase();
+  return Math.max(
+    0,
+    commands.findIndex((command) =>
+      command.title.toLowerCase().includes(normalizedQuery),
+    ),
   );
 }
 
@@ -252,8 +284,7 @@ export function insertMediaPlaceholder(
 // The menu's commands turn the block it opens in into another, or put blocks
 // there. A Toggle's title is its own line, not a block to turn into another.
 function canOpenSlashMenu(editor: Editor) {
-  const { parent } = editor.state.selection.$from;
-  return parent.isTextblock && parent.type.name !== TOGGLE_TITLE_NODE;
+  return editor.state.selection.$from.parent.isTextblock;
 }
 
 function getActiveSlashCommandRange(editor: Editor) {
@@ -284,6 +315,26 @@ function getActiveSlashCommandRange(editor: Editor) {
  * ProseMirror's own history, used without Yjs, cannot drop a step
  * afterwards, so there the removal stays out of history.
  */
+/**
+ * A title is its Toggle's own line, so a command run from one makes its block
+ * below the Toggle, as in Notion. The query moves down there first, and the
+ * command runs as it does on any new line.
+ */
+function moveSlashQueryBelowToggle(editor: Editor) {
+  const { $from } = editor.state.selection;
+  if ($from.parent.type.name !== TOGGLE_TITLE_NODE) return;
+  const range = getActiveSlashCommandRange(editor);
+  const paragraph = editor.schema.nodes.paragraph as NodeType | undefined;
+  if (!range || !paragraph) return;
+  const after = $from.after(-1);
+  const query = editor.state.doc.slice(range.from, range.to).content;
+  const tr = editor.state.tr.insert(after, paragraph.create(null, query));
+  tr.delete(range.from, range.to);
+  // The title lost as much as the new line holds, so its end is where it was.
+  tr.setSelection(TextSelection.create(tr.doc, after + 1));
+  editor.view.dispatch(tr);
+}
+
 function removeSlashQuery(editor: Editor, range: { from: number; to: number }) {
   const undoManager = yUndoPluginKey.getState(editor.state)?.undoManager;
   if (!undoManager) {
@@ -311,7 +362,7 @@ function removeSlashQuery(editor: Editor, range: { from: number; to: number }) {
   };
 }
 
-function waitForEditorUpdateFrame() {
+export function waitForEditorUpdateFrame() {
   return new Promise<void>((resolve) => {
     requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
   });
@@ -358,6 +409,33 @@ export interface CommandTemplate extends Omit<
   descriptionKey: string;
 }
 
+export function turningListItem(
+  target: TurnIntoTarget,
+  action: CommandTemplate["action"],
+  keepsQuery = false,
+): CommandTemplate["action"] {
+  return (editor, context) => {
+    if (selectedListItem(editor.state.selection)) {
+      const tr = editor.state.tr;
+      if (keepsQuery && context.slashRange) {
+        tr.delete(context.slashRange.from, context.slashRange.to);
+      }
+      if (turnSelectedListItemInto(tr, target)) {
+        editor.view.dispatch(tr.scrollIntoView());
+        editor.commands.focus();
+        return true;
+      }
+    }
+    return action(editor, context);
+  };
+}
+
+const HEADING_TARGETS: Partial<Record<number, TurnIntoTarget>> = {
+  1: "heading1",
+  2: "heading2",
+  3: "heading3",
+};
+
 export const CONTENT_HEADING_LEVELS = [1, 2, 3, 4, 5, 6] as const;
 
 const headingCommandMetadata = [
@@ -366,65 +444,123 @@ const headingCommandMetadata = [
     titleKey: "editor.heading1",
     descriptionKey: "editor.slash.heading1Description",
     shortcut: "#",
-    icon: IconH1,
   },
   {
     level: 2,
     titleKey: "editor.heading2",
     descriptionKey: "editor.slash.heading2Description",
     shortcut: "##",
-    icon: IconH2,
   },
   {
     level: 3,
     titleKey: "editor.heading3",
     descriptionKey: "editor.slash.heading3Description",
     shortcut: "###",
-    icon: IconH3,
   },
   {
     level: 4,
     titleKey: "editor.heading4",
     descriptionKey: "editor.slash.heading4Description",
     shortcut: "####",
-    icon: IconH4,
   },
   {
     level: 5,
     titleKey: "editor.heading5",
     descriptionKey: "editor.slash.heading5Description",
     shortcut: "#####",
-    icon: IconH5,
   },
   {
     level: 6,
     titleKey: "editor.heading6",
     descriptionKey: "editor.slash.heading6Description",
     shortcut: "######",
-    icon: IconH6,
   },
 ] as const satisfies ReadonlyArray<{
   level: (typeof CONTENT_HEADING_LEVELS)[number];
   titleKey: string;
   descriptionKey: string;
   shortcut: string;
-  icon: React.ElementType;
 }>;
+
+function withListItemTarget(
+  target: TurnIntoTarget | undefined,
+  action: CommandTemplate["action"],
+): CommandTemplate["action"] {
+  return target ? turningListItem(target, action) : action;
+}
 
 export function buildHeadingCommands(
   behavior: "toggle" | "set",
 ): CommandTemplate[] {
   return headingCommandMetadata.map((heading) => ({
     ...heading,
+    searchText: `h${heading.level}`,
     suggestionSafe: true,
     directoryWidgetSafe: true,
-    action: (editor) => {
+    action: withListItemTarget(HEADING_TARGETS[heading.level], (editor) => {
       const chain = editor.chain().focus();
       return behavior === "toggle"
         ? chain.toggleHeading({ level: heading.level }).run()
         : chain.setHeading({ level: heading.level }).run();
-    },
+    }),
   }));
+}
+
+const toggleHeadingCommandMetadata = [
+  {
+    titleKey: "editor.slash.toggleHeading1",
+    descriptionKey: "editor.slash.toggleHeadingDescription",
+    level: 1,
+  },
+  {
+    titleKey: "editor.slash.toggleHeading2",
+    descriptionKey: "editor.slash.toggleHeadingDescription",
+    level: 2,
+  },
+  {
+    titleKey: "editor.slash.toggleHeading3",
+    descriptionKey: "editor.slash.toggleHeadingDescription",
+    level: 3,
+  },
+] as const;
+
+/** A new Toggle is closed, as in Notion, so Enter starts the next one. */
+function insertEmptyToggle(
+  editor: Editor,
+  slashRange: { from: number; to: number } | null,
+  headingLevel: number | null,
+) {
+  const toggle = {
+    type: "notionToggle",
+    attrs: { open: false, headingLevel },
+    content: [{ type: TOGGLE_TITLE_NODE }],
+  };
+  if (slashRange) {
+    editor.chain().focus().insertContentAt(slashRange, toggle).run();
+  } else {
+    editor.chain().focus().insertContent(toggle).run();
+  }
+}
+
+function turnBlockIntoToggle(editor: Editor, headingLevel: number | null) {
+  const { $from } = editor.state.selection;
+  const title = $from.parent.content.toJSON() as JSONContent[] | null;
+  const toggle = editor.schema.nodes.notionToggle as NodeType | undefined;
+  if (!toggle) return;
+  editor
+    .chain()
+    .focus()
+    .deleteRange({ from: $from.start(), to: $from.end() })
+    .insertContent({
+      type: "notionToggle",
+      attrs: carriedAttrs($from.parent, toggle, { open: true, headingLevel }),
+      content: [
+        title
+          ? { type: TOGGLE_TITLE_NODE, content: title }
+          : { type: TOGGLE_TITLE_NODE },
+      ],
+    })
+    .run();
 }
 
 export function setPlainTextBlock(editor: Editor) {
@@ -433,18 +569,6 @@ export function setPlainTextBlock(editor: Editor) {
     return (chain as any).setParagraph().run();
   }
   return chain.setNode("paragraph").run();
-}
-
-function QuoteCommandIcon({ size = 22 }: { size?: number; stroke?: number }) {
-  return (
-    <span
-      aria-hidden="true"
-      className="font-serif font-semibold leading-none"
-      style={{ fontSize: Math.round(size * 1.15) }}
-    >
-      &quot;
-    </span>
-  );
 }
 
 export function parseInlineGeneratePrompt(textBeforeCursor: string) {
@@ -476,6 +600,25 @@ export function inlineDatabaseBlockContent(
       __raw: serializeRegistryBlockToMdx("inline-database", {
         id: block.ownerBlockId,
         data: block,
+      }),
+    },
+  };
+}
+
+export function linkedCollectionBlockContent(
+  collection: Pick<ContentDatabaseSummary, "databaseId" | "documentId">,
+  blockId = `${LINKED_COLLECTION_BLOCK_TYPE}-${crypto.randomUUID()}`,
+) {
+  return {
+    type: "registryBlock",
+    attrs: {
+      blockType: LINKED_COLLECTION_BLOCK_TYPE,
+      blockId,
+      title: null,
+      summary: null,
+      __raw: linkedCollectionBlockRaw(blockId, {
+        databaseId: collection.databaseId,
+        databaseDocumentId: collection.documentId,
       }),
     },
   };
@@ -612,86 +755,108 @@ export function insertColumnSet(
 export function setCodeBlockFromSlashCommand(
   editor: Editor,
   slashRange: { from: number; to: number } | null,
+  language?: string,
 ) {
   const chain = editor.chain().focus();
   if (slashRange) chain.deleteRange(slashRange);
-  return chain.setCodeBlock().run();
+  return chain.setCodeBlock(language ? { language } : undefined).run();
 }
 
 const commands: CommandTemplate[] = [
   {
     titleKey: "editor.slash.text",
     descriptionKey: "editor.slash.textDescription",
-    icon: IconTypography,
     suggestionSafe: true,
-    action: setPlainTextBlock,
+    action: turningListItem("text", setPlainTextBlock),
   },
   ...buildHeadingCommands("toggle"),
   {
     titleKey: "editor.slash.bulletedList",
     descriptionKey: "editor.slash.bulletedListDescription",
     shortcut: "-",
-    icon: IconList,
     suggestionSafe: true,
-    action: (editor) => editor.chain().focus().toggleBulletList().run(),
+    action: turningListItem("bulletedList", (editor) =>
+      editor.chain().focus().toggleBulletList().run(),
+    ),
   },
   {
     titleKey: "editor.slash.numberedList",
     descriptionKey: "editor.slash.numberedListDescription",
     shortcut: "1.",
-    icon: IconListNumbers,
     suggestionSafe: true,
-    action: (editor) => editor.chain().focus().toggleOrderedList().run(),
+    action: turningListItem("numberedList", (editor) =>
+      editor.chain().focus().toggleOrderedList().run(),
+    ),
   },
   {
     titleKey: "editor.slash.todoList",
     descriptionKey: "editor.slash.todoListDescription",
     shortcut: "[]",
-    icon: IconSquareCheck,
     suggestionSafe: true,
-    action: (editor) => editor.chain().focus().toggleTaskList().run(),
+    action: turningListItem("todoList", (editor) =>
+      editor.chain().focus().toggleTaskList().run(),
+    ),
   },
   {
     titleKey: "editor.slash.toggle",
     descriptionKey: "editor.slash.toggleDescription",
     shortcut: ">",
-    icon: IconChevronRight,
     preserveSlashRange: true,
-    action: (editor, { slashRange }) => {
-      const toggle = {
-        type: "notionToggle",
-        attrs: { summary: "", open: true },
-      };
-      if (slashRange) {
-        editor.chain().focus().insertContentAt(slashRange, toggle).run();
-      } else {
-        editor.chain().focus().insertContent(toggle).run();
-      }
-      focusMostRecentEmptyToggleSummary(editor);
-    },
+    action: turningListItem(
+      "toggle",
+      (editor, { slashRange }) => insertEmptyToggle(editor, slashRange, null),
+      true,
+    ),
   },
+  ...toggleHeadingCommandMetadata.map(
+    (heading): CommandTemplate => ({
+      ...heading,
+      preserveSlashRange: true,
+      action: turningListItem(
+        `toggleHeading${heading.level}`,
+        (editor, { slashRange }) =>
+          insertEmptyToggle(editor, slashRange, heading.level),
+        true,
+      ),
+    }),
+  ),
   {
     titleKey: "editor.slash.codeBlock",
     descriptionKey: "editor.slash.codeBlockDescription",
     shortcut: "```",
-    icon: IconCode,
+    suggestionSafe: true,
+    preserveSlashRange: true,
+    action: turningListItem(
+      "codeBlock",
+      (editor, { slashRange }) =>
+        setCodeBlockFromSlashCommand(editor, slashRange),
+      true,
+    ),
+  },
+  {
+    titleKey: "editor.slash.interactiveHtml",
+    descriptionKey: "editor.slash.interactiveHtmlDescription",
     suggestionSafe: true,
     preserveSlashRange: true,
     action: (editor, { slashRange }) =>
-      setCodeBlockFromSlashCommand(editor, slashRange),
+      setCodeBlockFromSlashCommand(
+        editor,
+        slashRange,
+        INTERACTIVE_HTML_LANGUAGE,
+      ),
   },
   {
     titleKey: "editor.slash.quote",
     descriptionKey: "editor.slash.quoteDescription",
     shortcut: '"',
-    icon: QuoteCommandIcon,
     suggestionSafe: true,
-    action: (editor) => editor.chain().focus().toggleBlockquote().run(),
+    action: turningListItem("quote", (editor) =>
+      editor.chain().focus().toggleBlockquote().run(),
+    ),
   },
   {
     titleKey: "editor.slash.callout",
     descriptionKey: "editor.slash.calloutDescription",
-    icon: IconInfoCircle,
     action: (editor) =>
       editor
         .chain()
@@ -705,15 +870,14 @@ const commands: CommandTemplate[] = [
   },
   ...(
     [
-      [2, "editor.slash.twoColumns", IconColumns2],
-      [3, "editor.slash.threeColumns", IconColumns3],
-      [4, "editor.slash.fourColumns", IconColumns],
+      [2, "editor.slash.twoColumns"],
+      [3, "editor.slash.threeColumns"],
+      [4, "editor.slash.fourColumns"],
     ] as const
   ).map(
-    ([count, titleKey, icon]): CommandTemplate => ({
+    ([count, titleKey]): CommandTemplate => ({
       titleKey,
       descriptionKey: "editor.slash.columnsDescription",
-      icon,
       action: (editor) => insertColumnSet(editor, count),
     }),
   ),
@@ -721,14 +885,12 @@ const commands: CommandTemplate[] = [
     titleKey: "editor.slash.divider",
     descriptionKey: "editor.slash.dividerDescription",
     shortcut: "---",
-    icon: IconMinus,
     suggestionSafe: true,
     action: (editor) => editor.chain().focus().setHorizontalRule().run(),
   },
   {
     titleKey: "editor.slash.table",
     descriptionKey: "editor.slash.tableDescription",
-    icon: TableIcon,
     action: (editor) =>
       editor
         .chain()
@@ -742,80 +904,78 @@ const turnIntoCommands: CommandTemplate[] = [
   {
     titleKey: "editor.slash.text",
     descriptionKey: "editor.slash.textDescription",
-    icon: IconTypography,
     suggestionSafe: true,
-    action: setPlainTextBlock,
+    action: turningListItem("text", setPlainTextBlock),
   },
   ...buildHeadingCommands("set"),
   {
     titleKey: "editor.slash.bulletedList",
     descriptionKey: "editor.slash.bulletedListDescription",
     shortcut: "-",
-    icon: IconList,
     suggestionSafe: true,
-    action: (editor) => editor.chain().focus().toggleBulletList().run(),
+    action: turningListItem("bulletedList", (editor) =>
+      editor.chain().focus().toggleBulletList().run(),
+    ),
   },
   {
     titleKey: "editor.slash.numberedList",
     descriptionKey: "editor.slash.numberedListDescription",
     shortcut: "1.",
-    icon: IconListNumbers,
     suggestionSafe: true,
-    action: (editor) => editor.chain().focus().toggleOrderedList().run(),
+    action: turningListItem("numberedList", (editor) =>
+      editor.chain().focus().toggleOrderedList().run(),
+    ),
   },
   {
     titleKey: "editor.slash.todoList",
     descriptionKey: "editor.slash.todoListDescription",
     shortcut: "[]",
-    icon: IconSquareCheck,
     suggestionSafe: true,
-    action: (editor) => editor.chain().focus().toggleTaskList().run(),
+    action: turningListItem("todoList", (editor) =>
+      editor.chain().focus().toggleTaskList().run(),
+    ),
   },
   {
     titleKey: "editor.slash.toggle",
     descriptionKey: "editor.slash.collapsibleBlockDescription",
     shortcut: ">",
-    icon: IconChevronRight,
-    action: (editor) => {
-      const { state } = editor;
-      const { $from } = state.selection;
-      const text = $from.parent.textContent;
-      const blockStart = $from.start();
-      const blockEnd = $from.end();
-      editor
-        .chain()
-        .focus()
-        .deleteRange({ from: blockStart, to: blockEnd })
-        .insertContent({
-          type: "notionToggle",
-          attrs: { summary: text, open: true },
-        })
-        .run();
-      if (!text) focusMostRecentEmptyToggleSummary(editor);
-    },
+    action: turningListItem("toggle", (editor) => {
+      turnBlockIntoToggle(editor, null);
+    }),
   },
+  ...toggleHeadingCommandMetadata.map(
+    (heading): CommandTemplate => ({
+      ...heading,
+      action: turningListItem(`toggleHeading${heading.level}`, (editor) =>
+        turnBlockIntoToggle(editor, heading.level),
+      ),
+    }),
+  ),
   {
     titleKey: "editor.slash.codeBlock",
     descriptionKey: "editor.slash.codeBlockDescription",
     shortcut: "```",
-    icon: IconCode,
     suggestionSafe: true,
     preserveSlashRange: true,
-    action: (editor, { slashRange }) =>
-      setCodeBlockFromSlashCommand(editor, slashRange),
+    action: turningListItem(
+      "codeBlock",
+      (editor, { slashRange }) =>
+        setCodeBlockFromSlashCommand(editor, slashRange),
+      true,
+    ),
   },
   {
     titleKey: "editor.slash.quote",
     descriptionKey: "editor.slash.quoteDescription",
     shortcut: '"',
-    icon: QuoteCommandIcon,
     suggestionSafe: true,
-    action: (editor) => editor.chain().focus().toggleBlockquote().run(),
+    action: turningListItem("quote", (editor) =>
+      editor.chain().focus().toggleBlockquote().run(),
+    ),
   },
   {
     titleKey: "editor.slash.callout",
     descriptionKey: "editor.slash.calloutDescription",
-    icon: IconInfoCircle,
     action: (editor) => {
       const { state } = editor;
       const { $from } = state.selection;
@@ -848,6 +1008,7 @@ export function SlashCommandMenu({
   onDraftCommitted,
   onDraftPersisted,
   bodyIsLiveCopy = false,
+  onAddCheck,
 }: SlashCommandMenuProps) {
   const t = useT();
   const labs = useLabStates();
@@ -863,7 +1024,7 @@ export function SlashCommandMenu({
   const [isOpen, setIsOpen] = useState(false);
   const [isTurnInto, setIsTurnInto] = useState(false);
   const [query, setQuery] = useState("");
-  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [position, setPosition] = useState<EditorMenuPosition | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const selectedItemRef = useRef<HTMLButtonElement>(null);
@@ -881,6 +1042,26 @@ export function SlashCommandMenu({
   );
   const [equationLatex, setEquationLatex] = useState("");
   const equationInputRef = useRef<HTMLTextAreaElement>(null);
+  const [linkedViewDraft, setLinkedViewDraft] = useState<{
+    position: EditorMenuPosition;
+  } | null>(null);
+  const linkedViewRangeRef = useRef<{ from: number; to: number } | null>(null);
+  useEffect(() => {
+    if (!linkedViewDraft) return;
+    const mapRange = ({ transaction }: { transaction: Transaction }) => {
+      const range = linkedViewRangeRef.current;
+      if (!range || !transaction.docChanged) return;
+      linkedViewRangeRef.current = {
+        from: transaction.mapping.map(range.from),
+        to: transaction.mapping.map(range.to, -1),
+      };
+    };
+    editor.on("transaction", mapRange);
+    return () => {
+      editor.off("transaction", mapRange);
+    };
+  }, [editor, linkedViewDraft]);
+  const slashDraftOpen = linkedViewDraft !== null || equationDraft !== null;
   const equationResult = useMemo(
     () => renderMathToHtml(equationLatex, equationDraft?.displayMode ?? false),
     [equationDraft?.displayMode, equationLatex],
@@ -944,7 +1125,6 @@ export function SlashCommandMenu({
   const generateCommand: CommandItem = {
     title: t("editor.slash.generate"),
     description: t("editor.slash.generateDescription"),
-    icon: IconHierarchy2,
     action: () => {
       openGeneratePopover(position);
     },
@@ -953,7 +1133,6 @@ export function SlashCommandMenu({
   const imageCommand: CommandItem = {
     title: t("editor.slash.image"),
     description: t("editor.slash.imageDescription"),
-    icon: IconPhoto,
     action: (editor) => {
       insertMediaPlaceholder(editor, "image");
     },
@@ -962,7 +1141,6 @@ export function SlashCommandMenu({
   const videoCommand: CommandItem = {
     title: t("editor.slash.video"),
     description: t("editor.slash.videoDescription"),
-    icon: IconVideo,
     action: (editor) => {
       insertMediaPlaceholder(editor, "video");
     },
@@ -971,7 +1149,6 @@ export function SlashCommandMenu({
   const audioCommand: CommandItem = {
     title: t("editor.slash.audio"),
     description: t("editor.slash.audioDescription"),
-    icon: IconMusic,
     action: (editor) => {
       insertMediaPlaceholder(editor, "audio");
     },
@@ -980,7 +1157,6 @@ export function SlashCommandMenu({
   const pageCommand: CommandItem = {
     title: t("editor.slash.page"),
     description: t("editor.slash.pageDescription"),
-    icon: IconFileText,
     preserveSlashRange: true,
     action: async (_editor, { slashRange }) => {
       if (!documentId) {
@@ -1081,7 +1257,6 @@ export function SlashCommandMenu({
     title: t("editor.slash.collectionInline"),
     description: t("editor.slash.collectionInlineDescription"),
     searchText: "database collection inline",
-    icon: IconDatabase,
     preserveSlashRange: true,
     action: async (editor, { slashRange }) => {
       if (!documentId) {
@@ -1155,7 +1330,6 @@ export function SlashCommandMenu({
     title: t("editor.slash.collectionFullPage"),
     description: t("editor.slash.collectionFullPageDescription"),
     searchText: "database collection full page",
-    icon: IconDatabase,
     preserveSlashRange: true,
     action: async (editor, { slashRange }) => {
       if (!documentId) {
@@ -1302,6 +1476,58 @@ export function SlashCommandMenu({
     t,
   ]);
 
+  const linkedViewCommand: CommandItem = {
+    title: t("editor.slash.linkedView"),
+    description: t("editor.slash.linkedViewDescription"),
+    searchText: "linked view collection database embed existing",
+    preserveSlashRange: true,
+    action: (_editor, { slashRange }) => {
+      if (!slashRange) return;
+      linkedViewRangeRef.current = slashRange;
+      setLinkedViewDraft({
+        position: position ?? getSelectionMenuPosition(),
+      });
+    },
+  };
+
+  const takeLinkedViewRange = useCallback(() => {
+    const range = linkedViewRangeRef.current;
+    linkedViewRangeRef.current = null;
+    setLinkedViewDraft(null);
+    if (!range) return null;
+    const holdsSlashCommand =
+      range.from < range.to &&
+      editor.state.doc.textBetween(range.from, range.to, "\n").startsWith("/");
+    return holdsSlashCommand ? range : { from: range.from, to: range.from };
+  }, [editor]);
+
+  const cancelLinkedView = useCallback(() => {
+    const range = takeLinkedViewRange();
+    if (range && range.from < range.to) {
+      editor.chain().focus().deleteRange(range).run();
+    } else {
+      editor.commands.focus();
+    }
+  }, [editor, takeLinkedViewRange]);
+
+  const insertLinkedView = useCallback(
+    (collection: ContentDatabaseSummary) => {
+      const range = takeLinkedViewRange();
+      if (!range) return;
+      const inserted = editor
+        .chain()
+        .focus()
+        .insertContentAt(range, linkedCollectionBlockContent(collection))
+        .run();
+      if (!inserted) {
+        toast.error(t("empty.genericError"));
+        return;
+      }
+      void onDraftCommitted?.();
+    },
+    [editor, onDraftCommitted, t, takeLinkedViewRange],
+  );
+
   const equationCommands: CommandItem[] = isTurnInto
     ? []
     : [
@@ -1309,7 +1535,6 @@ export function SlashCommandMenu({
           title: t("editor.slash.blockEquation"),
           description: t("editor.slash.blockEquationDescription"),
           searchText: "latex katex math formula",
-          icon: IconMathFunction,
           preserveSlashRange: true,
           action: (_editor, { slashRange }) =>
             openEquationComposer(true, slashRange),
@@ -1318,7 +1543,6 @@ export function SlashCommandMenu({
           title: t("editor.slash.inlineEquation"),
           description: t("editor.slash.inlineEquationDescription"),
           searchText: "latex katex math formula",
-          icon: IconSquareRoot2,
           preserveSlashRange: true,
           action: (_editor, { slashRange }) =>
             openEquationComposer(false, slashRange),
@@ -1346,6 +1570,48 @@ export function SlashCommandMenu({
           }) as unknown as CommandItem[]),
     [isTurnInto, labs, notionPageId],
   );
+  const formCanvas = useFormCanvas();
+  const formPage =
+    formCanvas?.mode === "edit" &&
+    formCanvas.canEdit &&
+    !!documentId &&
+    formCanvas.form?.pageDocumentId === documentId
+      ? formCanvas
+      : null;
+  const formSlashItems = useMemo(
+    () =>
+      isOpen && formPage && !isTurnInto && !directoryWidgetEditing
+        ? buildFormSlashItems({
+            columns: formPage.columns,
+            asked: formPageAskedPropertyIds(editor.state.doc),
+            kindLabel: (kind) => formQuestionKindLabel(t, kind),
+            questionLabel: t("formCanvas.slashQuestionDescription"),
+            searchWords: t("formCanvas.slashSearch"),
+            prepareQuestion: formPage.prepareQuestion,
+          })
+        : [],
+    [directoryWidgetEditing, editor, formPage, isOpen, isTurnInto, t],
+  );
+  const formQuestionCommands = formSlashItems
+    .filter((item) => item.group === "questions")
+    .map(
+      (item): CommandItem => ({
+        title: item.title,
+        description: item.description,
+        searchText: item.searchText,
+        action: (target) => item.action(target),
+      }),
+    );
+  const formColumnCommands = formSlashItems
+    .filter((item) => item.group === "columns")
+    .map(
+      (item): CommandItem => ({
+        title: item.title,
+        description: item.description,
+        searchText: item.searchText,
+        action: (target) => item.action(target),
+      }),
+    );
   const localComponentCommands = useMemo<CommandItem[]>(
     () =>
       isTurnInto
@@ -1372,10 +1638,28 @@ export function SlashCommandMenu({
   );
   const pageCommands = isTurnInto
     ? []
-    : [pageCommand, inlineCollectionCommand, fullPageCollectionCommand];
+    : [
+        pageCommand,
+        inlineCollectionCommand,
+        fullPageCollectionCommand,
+        linkedViewCommand,
+      ];
   const mediaCommands = isTurnInto
     ? []
     : [imageCommand, videoCommand, audioCommand];
+  const checkCommands: CommandItem[] =
+    isTurnInto || !onAddCheck
+      ? []
+      : [
+          {
+            title: t("pageChecks.addCheck"),
+            description: t("pageChecks.addCheckDescription"),
+            searchText: "check",
+            action: (editor, { slashRange }) => {
+              onAddCheck(slashRange?.from ?? editor.state.selection.from);
+            },
+          },
+        ];
   const normalizedQuery = query.toLowerCase();
   const commandMatchesQuery = (cmd: CommandItem) =>
     cmd.title.toLowerCase().includes(normalizedQuery) ||
@@ -1400,6 +1684,21 @@ export function SlashCommandMenu({
   const availableMediaCommands = directoryWidgetEditing
     ? []
     : slashCommandsForMode(mediaCommands, suggesting);
+  const availableCheckCommands = directoryWidgetEditing
+    ? []
+    : slashCommandsForMode(checkCommands, suggesting);
+  const availableFormQuestionCommands = slashCommandsForMode(
+    formQuestionCommands,
+    suggesting,
+  );
+  const availableFormColumnCommands = slashCommandsForMode(
+    formColumnCommands,
+    suggesting,
+  );
+  const filteredFormQuestionCommands =
+    availableFormQuestionCommands.filter(commandMatchesQuery);
+  const filteredFormColumnCommands =
+    availableFormColumnCommands.filter(commandMatchesQuery);
   const filteredAiCommands = availableAiCommands.filter(commandMatchesQuery);
   const filteredBlockCommands =
     availableBlockCommands.filter(commandMatchesQuery);
@@ -1411,22 +1710,32 @@ export function SlashCommandMenu({
     availablePageCommands.filter(commandMatchesQuery);
   const filteredMediaCommands =
     availableMediaCommands.filter(commandMatchesQuery);
+  const filteredCheckCommands =
+    availableCheckCommands.filter(commandMatchesQuery);
   const allCommands = [
+    ...availableFormQuestionCommands,
+    ...availableFormColumnCommands,
     ...availableAiCommands,
     ...availableBlockCommands,
     ...availableRegistryCommands,
     ...availableLocalComponentCommands,
     ...availableMediaCommands,
     ...availablePageCommands,
+    ...availableCheckCommands,
   ];
   const filteredCommands = [
+    ...filteredFormQuestionCommands,
+    ...filteredFormColumnCommands,
     ...filteredAiCommands,
     ...filteredBlockCommands,
     ...filteredRegistryCommands,
     ...filteredLocalComponentCommands,
     ...filteredMediaCommands,
     ...filteredPageCommands,
+    ...filteredCheckCommands,
   ];
+  const activeIndex =
+    selectedIndex ?? slashCommandStartIndex(filteredCommands, query);
 
   const renderCommand = (cmd: CommandItem) => {
     const globalIndex = filteredCommands.indexOf(cmd);
@@ -1434,8 +1743,8 @@ export function SlashCommandMenu({
       <CommandButton
         key={globalIndex}
         cmd={cmd}
-        isSelected={globalIndex === selectedIndex}
-        buttonRef={globalIndex === selectedIndex ? selectedItemRef : undefined}
+        isSelected={globalIndex === activeIndex}
+        buttonRef={globalIndex === activeIndex ? selectedItemRef : undefined}
         onExecute={() => executeCommand(cmd)}
         onHover={() => setSelectedIndex(globalIndex)}
       />
@@ -1446,6 +1755,7 @@ export function SlashCommandMenu({
     async (cmd: CommandItem) => {
       if (editor.isDestroyed) return;
       if (!slashCommandAllowedInMode(cmd, suggestingRef.current)) return;
+      moveSlashQueryBelowToggle(editor);
       const beforeDoc = editor.state.doc;
       const slashRange =
         getActiveSlashCommandRange(editor) ??
@@ -1477,6 +1787,7 @@ export function SlashCommandMenu({
     if (!editor) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (slashDraftOpen) return;
       if (
         !isOpen &&
         e.key === "Enter" &&
@@ -1539,20 +1850,21 @@ export function SlashCommandMenu({
         e.preventDefault();
         e.stopPropagation();
         if (filteredCommands.length === 0) return;
-        setSelectedIndex((i) => (i + 1) % filteredCommands.length);
+        setSelectedIndex((activeIndex + 1) % filteredCommands.length);
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
         e.stopPropagation();
         if (filteredCommands.length === 0) return;
         setSelectedIndex(
-          (i) => (i - 1 + filteredCommands.length) % filteredCommands.length,
+          (activeIndex - 1 + filteredCommands.length) % filteredCommands.length,
         );
       } else if (e.key === "Enter") {
         e.preventDefault();
         e.stopPropagation();
-        if (filteredCommands[selectedIndex]) {
-          void executeCommand(filteredCommands[selectedIndex]);
-        }
+        const command = filteredCommands.find(
+          (_, index) => index === activeIndex,
+        );
+        if (command) void executeCommand(command);
       } else if (e.key === "Escape") {
         e.stopPropagation();
         setIsOpen(false);
@@ -1566,8 +1878,9 @@ export function SlashCommandMenu({
     document.addEventListener("keydown", handleKeyDown, true);
     return () => document.removeEventListener("keydown", handleKeyDown, true);
   }, [
+    slashDraftOpen,
     isOpen,
-    selectedIndex,
+    activeIndex,
     filteredCommands,
     executeCommand,
     editor,
@@ -1595,7 +1908,7 @@ export function SlashCommandMenu({
     } else if (itemBottom > visibleBottom) {
       menu.scrollTop = itemBottom - menu.clientHeight;
     }
-  }, [filteredCommands.length, isOpen, selectedIndex]);
+  }, [filteredCommands.length, isOpen, activeIndex]);
 
   useEffect(() => {
     if (!editor) return;
@@ -1623,7 +1936,7 @@ export function SlashCommandMenu({
         const slashStart = blockStart + slashIndex;
         slashPosRef.current = slashStart;
         setQuery(slashQuery);
-        setSelectedIndex(0);
+        setSelectedIndex(null);
 
         const resolved = state.doc.resolve(slashStart);
         const parentNode = resolved.parent;
@@ -1631,7 +1944,12 @@ export function SlashCommandMenu({
         const blockHasOtherContent =
           parentNode.textContent.length > textBefore.length - slashIndex;
         const slashAtBlockStart = offsetInParent === 0;
-        setIsTurnInto(slashAtBlockStart && blockHasOtherContent);
+        // A command from a title makes its block below the Toggle instead.
+        setIsTurnInto(
+          slashAtBlockStart &&
+            blockHasOtherContent &&
+            parentNode.type.name !== TOGGLE_TITLE_NODE,
+        );
 
         setPosition(getSlashMenuPosition(editor));
         setIsOpen(true);
@@ -1681,75 +1999,63 @@ export function SlashCommandMenu({
   return (
     <>
       {/* Slash command menu */}
-      {isOpen && position && filteredCommands.length > 0 && (
+      {isOpen && position && filteredCommands.length > 0 && !slashDraftOpen && (
         <div
           ref={menuRef}
-          className="slash-command-menu"
+          className={cn(
+            "slash-command-menu w-60 overflow-y-auto",
+            menuSurfaceClass,
+          )}
           style={{
             position: "absolute",
             top: position.top,
             bottom: position.bottom,
             left: 0,
-            right: 0,
-            maxHeight: "min(360px, calc(100vh - 2rem))",
-            overflowY: "auto",
-            maxWidth: "min(330px, calc(100vw - 2rem))",
+            maxHeight: position.maxHeight ?? "min(360px, calc(100vh - 2rem))",
+            maxWidth: "calc(100vw - 2rem)",
             marginLeft: Math.min(position.left, 16),
             zIndex: 50,
           }}
         >
-          <div className="py-1.5">
-            {filteredAiCommands.length > 0 ? (
-              <div className="pb-1">
-                <div className="px-3 pt-1 pb-1 text-xs font-semibold text-muted-foreground">
-                  AI
-                </div>
-                {filteredAiCommands.map(renderCommand)}
-              </div>
-            ) : null}
-            {filteredBlockCommands.length > 0 ? (
-              <>
-                <div className="px-3 pt-1 pb-1 text-xs font-semibold text-muted-foreground">
-                  {isTurnInto
-                    ? t("editor.slash.turnInto")
-                    : t("editor.slash.basicBlocks")}
-                </div>
-                {filteredBlockCommands.map(renderCommand)}
-              </>
-            ) : null}
-            {filteredRegistryCommands.length > 0 ? (
-              <>
-                <div className="px-3 pt-2 pb-1 text-xs font-semibold text-muted-foreground">
-                  {t("editor.slash.blocks")}
-                </div>
-                {filteredRegistryCommands.map(renderCommand)}
-              </>
-            ) : null}
-            {filteredLocalComponentCommands.length > 0 ? (
-              <>
-                <div className="px-3 pt-2 pb-1 text-xs font-semibold text-muted-foreground">
-                  {t("editor.slash.localComponents")}
-                </div>
-                {filteredLocalComponentCommands.map(renderCommand)}
-              </>
-            ) : null}
-            {filteredMediaCommands.length > 0 ? (
-              <>
-                <div className="px-3 pt-2 pb-1 text-xs font-semibold text-muted-foreground">
-                  {t("editor.slash.media")}
-                </div>
-                {filteredMediaCommands.map(renderCommand)}
-              </>
-            ) : null}
-            {filteredPageCommands.length > 0 ? (
-              <>
-                <div className="px-3 pt-2 pb-1 text-xs font-semibold text-muted-foreground">
-                  {t("editor.slash.pages")}
-                </div>
-                {filteredPageCommands.map(renderCommand)}
-              </>
-            ) : null}
-          </div>
+          {(
+            [
+              [
+                "formQuestions",
+                t("formCanvas.slashQuestions"),
+                filteredFormQuestionCommands,
+              ],
+              [
+                "formColumns",
+                t("formCanvas.slashColumns"),
+                filteredFormColumnCommands,
+              ],
+              ["ai", t("editor.slash.ai"), filteredAiCommands],
+              [
+                "basic",
+                isTurnInto
+                  ? t("editor.slash.turnInto")
+                  : t("editor.slash.basicBlocks"),
+                filteredBlockCommands,
+              ],
+              ["blocks", t("editor.slash.blocks"), filteredRegistryCommands],
+              [
+                "local",
+                t("editor.slash.localComponents"),
+                filteredLocalComponentCommands,
+              ],
+              ["media", t("editor.slash.media"), filteredMediaCommands],
+              ["pages", t("editor.slash.pages"), filteredPageCommands],
+              ["checks", t("pageChecks.title"), filteredCheckCommands],
+            ] as const
+          )
+            .filter(([, , commands]) => commands.length > 0)
+            .map(([key, label, commands], index) => (
+              <React.Fragment key={key}>
+                {index > 0 ? <div className={menuSeparatorClass} /> : null}
+                <div className={menuLabelClass}>{label}</div>
+                {commands.map(renderCommand)}
+              </React.Fragment>
+            ))}
         </div>
       )}
 
@@ -1789,6 +2095,14 @@ export function SlashCommandMenu({
             </React.Suspense>
           </PopoverContent>
         </Popover>
+      )}
+
+      {linkedViewDraft && (
+        <LinkedCollectionPicker
+          position={linkedViewDraft.position}
+          onPick={insertLinkedView}
+          onCancel={cancelLinkedView}
+        />
       )}
 
       {equationDraft && (
@@ -1946,24 +2260,12 @@ export function CommandButton({
       }}
       onClick={executeOnce}
       onMouseEnter={onHover}
-      className={cn(
-        "flex min-h-9 w-full items-center gap-3 px-3 py-1 text-left transition-colors",
-        isSelected ? "bg-accent/70" : "hover:bg-accent/50",
-      )}
+      className={cn(menuRowClass, isSelected && menuRowHighlightClass)}
     >
-      <div className="flex size-7 shrink-0 items-center justify-center text-muted-foreground">
-        <cmd.icon size={22} stroke={1.75} />
-      </div>
-      <div className="flex min-w-0 flex-1 items-center gap-3">
-        <div className="truncate text-[15px] font-medium leading-5 text-foreground">
-          {cmd.title}
-        </div>
-        {cmd.shortcut ? (
-          <div className="ml-auto shrink-0 text-sm font-semibold leading-5 text-muted-foreground/60">
-            {cmd.shortcut}
-          </div>
-        ) : null}
-      </div>
+      <span className="min-w-0 truncate">{cmd.title}</span>
+      {cmd.shortcut ? (
+        <span className={menuShortcutClass}>{cmd.shortcut}</span>
+      ) : null}
     </button>
   );
 }

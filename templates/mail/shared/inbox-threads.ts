@@ -96,11 +96,12 @@ export type InboxSyncAccountStatus = {
 };
 
 export type ListInboxThreadsInput = {
-  tab?: string;
-  accountEmails?: string[];
+  tab?: string | undefined;
+  accountEmails?: string[] | undefined;
   limit?: number;
   offset?: number;
   unreadOnly?: boolean;
+  inboxFilter?: string;
 };
 
 export type ListInboxThreadsResult = {
@@ -112,6 +113,7 @@ export type ListInboxThreadsResult = {
   complete?: boolean;
   /** Older rows exist past this page and can be paged to. */
   hasMore?: boolean;
+  hasLegacyClassification?: boolean;
   /**
    * The page ends at `INBOX_MAX_PAGE_OFFSET` while older rows exist. Paging
    * stops here; older mail is reached through All Mail or search.
@@ -131,7 +133,8 @@ export type InboxThreadItem = EmailMessage & {
   messageCount: number;
   unreadCount: number;
   messageIds: string[];
-  isAutomated: boolean;
+  isAutomated: boolean | null;
+  classificationNeedsRefresh?: boolean;
 };
 
 export type InboxTabConfig = {

@@ -1400,6 +1400,121 @@ describe("live suggestion presentation", () => {
       container.remove();
     }
   });
+  it("takes in another tab's text in the closing empty line without keeping an extra one while suggesting", async () => {
+    const container = document.createElement("div");
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    const queryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    });
+    const emitted: string[] = [];
+    const actEnvironment = globalThis as typeof globalThis & {
+      IS_REACT_ACT_ENVIRONMENT?: boolean | undefined;
+    };
+    const previousActEnvironment = actEnvironment.IS_REACT_ACT_ENVIRONMENT;
+    actEnvironment.IS_REACT_ACT_ENVIRONMENT = true;
+    const renderEditor = (content: string, contentUpdatedAt: string) =>
+      createElement(
+        MemoryRouter,
+        null,
+        createElement(
+          TooltipProviderWithoutChildren,
+          { delayDuration: 0 },
+          createElement(
+            QueryClientProvider,
+            { client: queryClient },
+            createElement(VisualEditor, {
+              content,
+              contentUpdatedAt,
+              onChange: (markdown) => emitted.push(markdown),
+              suggesting: true,
+            }),
+          ),
+        ),
+      );
+    const editorParagraphs = () =>
+      Array.from(
+        container.querySelectorAll<HTMLElement>(".content-editor > p"),
+        (node) => node.textContent,
+      );
+    const waitForParagraphs = (expected: string[]) =>
+      vi.waitFor(
+        () => {
+          expect(editorParagraphs()).toEqual(expected);
+        },
+        { timeout: 5000, interval: 20 },
+      );
+
+    try {
+      act(() => {
+        root.render(
+          renderEditor(
+            "Alpha one two three four five.\nBeta paragraph stays put.\n<empty-block/>",
+            "2026-12-03T05:00:00.000Z",
+          ),
+        );
+      });
+      await act(() =>
+        waitForParagraphs([
+          "Alpha one two three four five.",
+          "Beta paragraph stays put.",
+          "",
+        ]),
+      );
+      const mounted = (
+        container.querySelector(".ProseMirror") as HTMLElement & {
+          editor: Editor;
+        }
+      ).editor;
+      act(() => {
+        mounted.commands.setTextSelection(mounted.state.doc.content.size - 1);
+      });
+
+      act(() => {
+        root.render(
+          renderEditor(
+            "Alpha one two three four five.\nBeta paragraph stays put.\ntyped by tab B",
+            "2026-12-03T05:00:01.000Z",
+          ),
+        );
+      });
+      await act(() =>
+        waitForParagraphs([
+          "Alpha one two three four five.",
+          "Beta paragraph stays put.",
+          "typed by tab B",
+        ]),
+      );
+      expect(mounted.state.selection.$from.parent.textContent).toBe(
+        "typed by tab B",
+      );
+
+      const four = "Alpha one two three ".length + 1;
+      act(() => {
+        mounted.view.dispatch(
+          mounted.state.tr.insertText("FOUR", four, four + "four".length),
+        );
+      });
+      await act(() =>
+        vi.waitFor(
+          () => {
+            expect(emitted[emitted.length - 1]).toBe(
+              "Alpha one two three FOUR five.\nBeta paragraph stays put.\ntyped by tab B",
+            );
+          },
+          { timeout: 5000, interval: 20 },
+        ),
+      );
+      expect(
+        emitted.filter((markdown) => markdown.includes("<empty-block/>")),
+      ).toEqual([]);
+    } finally {
+      await act(async () => root.unmount());
+      queryClient.clear();
+      container.remove();
+      actEnvironment.IS_REACT_ACT_ENVIRONMENT = previousActEnvironment;
+    }
+  });
   it("keeps a gap suggestion visible while a multi-span replacement settles", () => {
     const before = "We shipped quickly, and the results were good.";
     const after = "We shipped quickly and the results were excellent.";

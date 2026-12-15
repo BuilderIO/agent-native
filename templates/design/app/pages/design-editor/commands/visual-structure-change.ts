@@ -1,8 +1,8 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { stripBoardSurfaceOffsetFromCoord } from "@shared/board-file";
 import { applyVisualEdit, buildCodeLayerProjection } from "@shared/code-layer";
 import { isRunningAppSourceType } from "@shared/source-mode";
 import type { Dispatch, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import { dndHostLog } from "@/components/design/dnd-debug";
 import type {
@@ -259,14 +259,15 @@ export function runVisualStructureChange(
     message: patch.result.message,
   });
   if (patch.result.status !== "applied") {
-    toast.error(
-      codeLayerPatchMessage(
+    toast.add({
+      type: "error",
+      title: codeLayerPatchMessage(
         patch.result.message,
         t("designEditor.toasts.layerMoveFailed"),
         t,
       ),
-      { duration: 4000 },
-    );
+      timeout: 4000,
+    });
     return false;
   }
   const movedNodeAttrId =

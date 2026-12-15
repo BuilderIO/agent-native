@@ -1,11 +1,14 @@
 import * as jose from "jose";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { resetAppConfigForTests } from "../app-config/index.js";
+
 vi.mock("../server/better-auth-instance.js", () => ({
   getAuthSecret: () => "fallback-auth-secret",
 }));
 
 import {
+  MCP_OAUTH_ACCESS_TOKEN_TTL,
   MCP_OAUTH_ACCESS_TOKEN_TTL_SECONDS,
   MCP_OAUTH_DEFAULT_SCOPE,
   MCP_OAUTH_SCOPES,
@@ -30,6 +33,7 @@ const baseSign = {
 };
 
 beforeEach(() => {
+  resetAppConfigForTests();
   process.env = { ...ORIGINAL_ENV };
   delete process.env.A2A_SECRET;
 });
@@ -401,16 +405,20 @@ describe("MCP_OAUTH_ACCESS_TOKEN_TTL default and env override", () => {
     process.env = ORIGINAL_ENV;
   });
 
-  it("default TTL is 30d (2592000 seconds)", () => {
-    expect(MCP_OAUTH_ACCESS_TOKEN_TTL_SECONDS).toBe(30 * 86400);
+  it("default TTL string is 365d", () => {
+    expect(MCP_OAUTH_ACCESS_TOKEN_TTL).toBe("365d");
   });
 
-  it("minted token with default TTL has ~30d lifetime", async () => {
+  it("default TTL is 365d (31536000 seconds)", () => {
+    expect(MCP_OAUTH_ACCESS_TOKEN_TTL_SECONDS).toBe(365 * 86400);
+  });
+
+  it("minted token with default TTL has ~365d lifetime", async () => {
     vi.spyOn(Date, "now").mockReturnValue(1_700_000_000_000);
     const token = await signMcpOAuthAccessToken(baseSign);
     const decoded = jose.decodeJwt(token) as any;
     const lifetimeDays = (decoded.exp - decoded.iat) / 86400;
-    expect(Math.round(lifetimeDays)).toBe(30);
+    expect(Math.round(lifetimeDays)).toBe(365);
   });
 });
 
@@ -548,4 +556,16 @@ describe("verifyMcpOAuthAccessToken rejection branches", () => {
   it("rejects a structurally invalid token string", async () => {
     expect(await verifyMcpOAuthAccessToken("not-a-jwt", RESOURCE)).toBeNull();
   });
+});
+
+it("rejects an older personal access token after the deployment domain policy changes", async () => {
+  const token = await signMcpOAuthAccessToken(baseSign);
+  expect((await verifyMcpOAuthAccessToken(token, RESOURCE)) !== null).toBe(
+    true,
+  );
+  process.env.AUTH_ALLOWED_EMAIL_DOMAINS = "builder.io";
+  resetAppConfigForTests();
+  expect((await verifyMcpOAuthAccessToken(token, RESOURCE)) === null).toBe(
+    true,
+  );
 });

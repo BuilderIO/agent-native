@@ -93,12 +93,12 @@ description: "تكامل أفضل للمصادقة مع البريد الإلك�
 تقوم بعض الأعلام بضبط هذا؛ التفاصيل الكاملة موجودة في جدول [Environment Variables](#environment-variables):
 
 - `AGENT_NATIVE_DISABLE_AUTO_DEV_ACCOUNT=1` — استخدم صفحة التسجيل العادية في حساب التطوير المحلي بدلاً من حساب التطوير التلقائي.
-- `AUTH_DISABLED=true` - تخطي تسجيل الدخول/الاشتراك بالكامل وتشغيل كل طلب كمستخدم مشترك واحد (التطوير المحلي / المعاينات / العروض التوضيحية فقط، لا يتم الإنتاج مطلقًا مع مستخدمين حقيقيين).
+- `AUTH_DISABLED=true` - تخطي تسجيل الدخول/الاشتراك بالكامل وتشغيل كل طلب كمستخدم مشترك واحد. للتطوير المحلي على خادم الاسترجاع (`localhost`) فقط؛ لا تضبطه أبدًا على المعاينات المستضافة أو العروض التوضيحية أو بيئة الإنتاج.
 - `AUTH_MODE=local` - يؤثر فقط على هوية CLI/الوكيل (التي يعمل بها مستخدم التطوير `pnpm action`)؛ إنه **ليس** تجاوزًا لتسجيل الدخول إلى المتصفح.
 
 <Callout id="doc-block-18jli2j" tone="warning">
 
-`AUTH_DISABLED=true` runs **every request as one shared user**. Use it only for local dev, previews, or demos — never in production with real users, where it would expose all data to anyone.
+يسجّل `AUTH_DISABLED=true` دخول **كل طلب بصفته المستخدم المشترك نفسه**، لذا يحصل أي شخص يمكنه الوصول إلى الخادم على وصول كامل. استخدمه فقط للتطوير المحلي على خادم الاسترجاع (`localhost`). تحتاج المعاينات المستضافة والعروض التوضيحية وبيئة الإنتاج إلى تسجيل دخول حقيقي؛ وفي معاينات ضمان الجودة، يلغي `AUTH_SKIP_EMAIL_VERIFICATION=1` انتظار البريد الإلكتروني دون إيقاف المصادقة.
 
 </Callout>
 
@@ -339,6 +339,74 @@ export default createAuthPlugin({
 
 يجب أيضًا تهيئة رد الاتصال الاختياري `AuthOptions.getBrowserSession` للمصادقة المخصصة من أجل إمكانات واجهة المستخدم وموافقات المتصفح. يقبل `H3Event` ويعيد `AuthSession | null`، مثل `getSession`، لكن يجب أن يقرأ ملفات تعريف ارتباط المتصفح فقط، ولا يقرأ مطلقًا رموز الحامل أو رموز الاستعلام أو أي ترويسات أخرى. من دون هذا الخطاف الصريح، تُرجع هذه العمليات المخصصة للمتصفح `401`.
 
+مع `getSession` مخصص، لا يملك إطار العمل نموذج تسجيل دخول خاصًا به. يعيد `POST /_agent-native/auth/login` الرمز `501`، ولا يمسح `/_agent-native/auth/logout` إلا ملفات تعريف الارتباط الخاصة بإطار العمل، لذلك يسجّل المستخدمون الدخول والخروج عبر SDK المتصفح الخاص بموفّر المصادقة. يتحكم خياران في مستند تسجيل الدخول:
+
+- `loginHtml`: مستند HTML كامل يُقدَّم على `/sign-in` و`/login` و`/signup` والمسار القديم `/_agent-native/sign-in`، وتعيده أيضًا صفحات إطار العمل مثل MCP Connect وموافقة OAuth عندما يكون الزائر غير مسجّل الدخول. يحصل كل زائر على النسخة نفسها المخزنة مؤقتًا في CDN، لذا اجعله ثابتًا وتحقق من الجلسة عبر JavaScript في المتصفح. يصل الزوار المجهولون لصفحة خاصة إلى `/sign-in` مع وجهتهم مرمّزة في الاستعلام؛ وتتولى `signInJourneyInlineScript()` من `@agent-native/core/shared` فك ترميزها والتحقق منها، كما في المثال أدناه. بدون `loginHtml` تعرض هذه المسارات صفحة "Sign in is not configured".
+- `rootAuth`: يقدّم مستند تسجيل الدخول على `/` أيضًا، مع نص برمجي ينقل الزائر المسجّل الدخول إلى المسار الرئيسي للتطبيق. قيمته الافتراضية `true` عند تعيين `loginHtml`، ولا يفعل شيئًا عندما يكون المسار الرئيسي `/` أو في مساحة عمل ذات مصادقة مشتركة.
+
+يعمل الخياران مع Better Auth أيضًا، حيث يحل `loginHtml` محل صفحة تسجيل الدخول المدمجة، وتكون القيمة الافتراضية لـ `rootAuth` أيضًا `true` عند تعيين `marketing`.
+
+### مثال Clerk {#byoa-clerk}
+
+يسجّل SDK المتصفح من Clerk دخول المستخدم ويحتفظ بملف تعريف الارتباط `__session` الخاص بـ Clerk على نطاق تطبيقك. يتحقق `getSession` على الخادم من ملف تعريف الارتباط هذا باستخدام `@clerk/backend` في طلبات API وطلبات إطار العمل؛ ولا يستدعيه SSR أبدًا. أضف أولًا البريد الإلكتروني إلى رمز جلسة Clerk (Clerk Dashboard، **Sessions**، **Customize session token**) بالشكل `{"primaryEmail": "{{user.primary_email_address}}"}`، حتى يُتحقق من كل طلب دون استدعاء إضافي لـ Clerk API.
+
+```ts filename="server/plugins/auth.ts"
+import { createClerkClient } from "@clerk/backend";
+import {
+  createAuthPlugin,
+  readDeployCredentialEnv,
+} from "@agent-native/core/server";
+import { signInJourneyInlineScript } from "@agent-native/core/shared";
+
+const publishableKey = readDeployCredentialEnv("CLERK_PUBLISHABLE_KEY");
+const frontendApi = readDeployCredentialEnv("CLERK_FRONTEND_API");
+const clerk = createClerkClient({
+  secretKey: readDeployCredentialEnv("CLERK_SECRET_KEY"),
+  publishableKey,
+});
+
+async function clerkSession(request: Request) {
+  const state = await clerk.authenticateRequest(request, {
+    authorizedParties: ["https://app.example.com"],
+  });
+  if (!state.isAuthenticated) return null;
+  const email = state.toAuth().sessionClaims.primaryEmail;
+  return typeof email === "string" ? { email } : null;
+}
+
+export default createAuthPlugin({
+  getSession: (event) => clerkSession(event.req),
+  getBrowserSession: (event) =>
+    clerkSession(
+      new Request(event.req.url, {
+        headers: { cookie: event.req.headers.get("cookie") ?? "" },
+      }),
+    ),
+  loginHtml: `<!doctype html>
+<html>
+  <head>
+    <script defer crossorigin="anonymous" src="https://${frontendApi}/npm/@clerk/ui@1/dist/ui.browser.js"></script>
+    <script defer crossorigin="anonymous" data-clerk-publishable-key="${publishableKey}"
+      src="https://${frontendApi}/npm/@clerk/clerk-js@6/dist/clerk.browser.js"></script>
+  </head>
+  <body>
+    <div id="sign-in"></div>
+    <script>${signInJourneyInlineScript()}</script>
+    <script>
+      addEventListener("load", async () => {
+        await Clerk.load({ ui: { ClerkUI: window.__internal_ClerkUICtor } });
+        const target = __anCreateSignInJourney("", "/").journeyForLocation(location).resumeHref;
+        if (Clerk.isSignedIn) location.replace(target);
+        else Clerk.mountSignIn(document.getElementById("sign-in"), { forceRedirectUrl: target });
+      });
+    </script>
+  </body>
+</html>`,
+});
+```
+
+عيّن `CLERK_SECRET_KEY` و`CLERK_PUBLISHABLE_KEY` و`CLERK_FRONTEND_API` (مضيف Frontend API من Clerk Dashboard)، واستبدل `authorizedParties` بأصل تطبيقك. وسيطا `__anCreateSignInJourney` هما المسار الأساسي للتطبيق ومساره الرئيسي. يمرّر `getBrowserSession` ترويسة cookie فقط، لذلك لا يمكن لرمز bearer أن يحل محل جلسة المتصفح. سجّل الخروج باستخدام `Clerk.signOut()`.
+
 ## تطبيقات مساحة العمل العامة {#public-workspace-apps}
 
 تعتبر تطبيقات مساحة العمل داخلية بشكل افتراضي. للسماح للزائرين المجهولين بتحميل ملف عام
@@ -458,10 +526,10 @@ const state = encodeOAuthState({
 
 | متغير                                   | الغرض                                                                                                                                                                    |
 | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `BETTER_AUTH_SECRET`                    | مفتاح التوقيع لمصادقة أفضل (يتم إنشاؤه تلقائيًا إذا لم يتم تعيينه)                                                                                                       |
+| `BETTER_AUTH_SECRET`                    | مفتاح التوقيع للجلسات ورموز اتصال Builder.io. مطلوب في بيئة الإنتاج، بما في ذلك مع المصادقة المخصصة؛ تنشئ بيئة التطوير المحلية مفتاحًا إذا لم يتم تعيينه                 |
 | `AUTH_SKIP_EMAIL_VERIFICATION`          | قم بالتعيين على `1` في بيئات ضمان الجودة/المعاينة للسماح بمتابعة عمليات الاشتراك في البريد الإلكتروني/كلمة المرور دون التحقق؛ يتم تخطي التطوير/الاختبار المحلي افتراضيًا |
 | `AUTH_REQUIRE_EMAIL_VERIFICATION`       | عيِّنه على `0` أو `1` لتحديد سياسة التحقق لاشتراكات كلمة المرور في أي بيئة، بما في ذلك الإنتاج؛ يتفوق على `AUTH_SKIP_EMAIL_VERIFICATION`                                 |
-| `AUTH_DISABLED`                         | اضبط على `true` أو `1` لتخطي تسجيل الدخول/الاشتراك؛ يتم تشغيل جميع الطلبات كمستخدم واحد مشترك (للتطوير/المعاينة المحلية فقط - وليس للإنتاج مع مستخدمين حقيقيين)          |
+| `AUTH_DISABLED`                         | اضبط على `true` أو `1` لتخطي تسجيل الدخول/الاشتراك؛ يتم تشغيل جميع الطلبات كمستخدم واحد مشترك (للتطوير المحلي عبر localhost فقط - لا للاستضافة أو الإنتاج)               |
 | `AGENT_NATIVE_DISABLE_AUTO_DEV_ACCOUNT` | اضبط على `1` لتعطيل تسجيل الدخول التلقائي للمضيف المحلي في قاعدة بيانات جديدة للمطورين                                                                                   |
 | `AUTH_MODE`                             | يحل `local` هوية CLI/الوكيل فقط (الذي يعمل عليه مستخدم التطوير `pnpm action`)؛ لا تقم أبدًا بتجاوز تسجيل الدخول إلى المتصفح                                              |
 | `COOKIE_DOMAIN`                         | الاشتراك في ملفات تعريف الارتباط للجلسة المشتركة عبر النطاقات الفرعية لقاعدة البيانات نفسها (راجع [Cookie Realms](#cookie-realms))                                       |

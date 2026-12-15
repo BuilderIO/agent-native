@@ -36,10 +36,10 @@ async function openAndSelectBothPaths(app: App, html: string) {
   await app.open(designId);
   await expandAllLayers(app.page);
   const layers = app.page.getByRole("tree", { name: "Layers" });
-  await layers.getByRole("button", { name: "Warm", exact: true }).click();
+  await layers.getByRole("treeitem", { name: "Warm", exact: true }).click();
   await expect.poll(() => app.selectedLayers()).toEqual(["Warm"]);
   await layers
-    .getByRole("button", { name: "Cool", exact: true })
+    .getByRole("treeitem", { name: "Cool", exact: true })
     .click({ modifiers: ["Shift"] });
   await expect.poll(() => app.selectedLayers()).toEqual(["Cool", "Warm"]);
   return designId;
@@ -67,7 +67,7 @@ test("Selection colors replaces a grouped SVG fill without stale inspector color
   await expandAllLayers(page);
 
   const layers = page.getByRole("tree", { name: "Layers" });
-  const svgRow = layers.getByRole("button", {
+  const svgRow = layers.getByRole("treeitem", {
     name: "Pasted SVG",
     exact: true,
   });
@@ -165,7 +165,9 @@ test("Selection colors replaces a grouped SVG fill without stale inspector color
   await page.reload();
   await enterDirectMode(page);
   await expandAllLayers(page);
-  await layers.getByRole("button", { name: "Pasted SVG", exact: true }).click();
+  await layers
+    .getByRole("treeitem", { name: "Pasted SVG", exact: true })
+    .click();
   await selectionColors
     .getByRole("button", { name: "Show selection colors" })
     .click();
@@ -180,7 +182,7 @@ test("Selection colors replaces a grouped SVG fill without stale inspector color
   expect(reloadedSource.toLowerCase()).not.toContain(ORIGINAL_FILL);
 
   await layers
-    .getByRole("button", { name: "Root filled SVG", exact: true })
+    .getByRole("treeitem", { name: "Root filled SVG", exact: true })
     .click();
   const rootFilledSvg = frame.locator(
     "svg[data-agent-native-node-id='root-filled-svg']",

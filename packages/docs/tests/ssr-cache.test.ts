@@ -22,6 +22,12 @@ const docsNetlifyConfig = readFileSync(
   "utf8",
 );
 
+function assetsBlockOf(headers: string): string {
+  const match = /\/assets\/\*\n([^\n]+(?:\n[^\n]+)*)/.exec(headers);
+  if (!match?.[1]) throw new Error("no /assets/* block in the headers");
+  return match[1];
+}
+
 describe("Docs SSR cache key wrapper", () => {
   afterEach(() => {
     vi.unstubAllEnvs();
@@ -42,6 +48,21 @@ describe("Docs SSR cache key wrapper", () => {
     applyDocsSsrCacheKeyHeaders(headers);
 
     expect(headers.get("netlify-vary")).toBe("query=_routes|index");
+  });
+
+  it.each([
+    "/framework/",
+    "/fr-fr/framework",
+    "/docs/desktop/",
+    "/es-es/docs/mods.data",
+    "/apps/store/figcraft/_.data",
+  ])("separates public 404s and Store previews for %s", (pathname) => {
+    vi.stubEnv("NETLIFY", "true");
+    const headers = new Headers({ "netlify-vary": "query=_routes|index" });
+
+    applyDocsSsrCacheKeyHeaders(headers, { pathname });
+
+    expect(headers.get("netlify-vary")).toBe("query=_routes|index|preview");
   });
 
   it("preserves full-query variation for query-sensitive docs responses", () => {
@@ -304,8 +325,12 @@ describe("Docs SSR cache key wrapper", () => {
     expect(netlifyHeaders).toContain(
       "Netlify-CDN-Cache-Control: public, durable, s-maxage=300, stale-while-revalidate=300, stale-if-error=3600",
     );
-    expect(netlifyHeaders).toContain(
-      "/assets/*\n  Cache-Control: public, max-age=31536000, immutable",
+    const assetsBlock = assetsBlockOf(netlifyHeaders);
+    expect(assetsBlock).toContain(
+      "Cache-Control: public, max-age=31536000, immutable",
+    );
+    expect(assetsBlock.match(/Access-Control-Allow-Origin: \*/g)).toHaveLength(
+      1,
     );
   });
 
@@ -317,8 +342,12 @@ describe("Docs SSR cache key wrapper", () => {
     expect(netlifyHeaders).toContain("/*\n  Cache-Control: no-store");
     expect(netlifyHeaders).toContain("  CDN-Cache-Control: no-store");
     expect(netlifyHeaders).toContain("  Netlify-CDN-Cache-Control: no-store");
-    expect(netlifyHeaders).toContain(
-      "/assets/*\n  Cache-Control: public, max-age=31536000, immutable",
+    const assetsBlock = assetsBlockOf(netlifyHeaders);
+    expect(assetsBlock).toContain(
+      "Cache-Control: public, max-age=31536000, immutable",
+    );
+    expect(assetsBlock.match(/Access-Control-Allow-Origin: \*/g)).toHaveLength(
+      1,
     );
   });
 

@@ -12,7 +12,6 @@ import {
   vi,
 } from "vitest";
 
-import { PRODUCTION_DESIGN_SYSTEM_TEMPLATES } from "../../shared/design-system-templates.js";
 import * as schema from "../db/schema.js";
 
 const require = createRequire(
@@ -26,11 +25,6 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("../db/index.js", () => ({ getDb: () => mocks.db, schema }));
-
-const flagEnabled = vi.hoisted(() => ({ value: false }));
-vi.mock("@agent-native/core/feature-flags", () => ({
-  isFeatureFlagEnabled: async () => flagEnabled.value,
-}));
 
 vi.mock("@agent-native/core/db", () => ({
   getDbExec: () => ({
@@ -47,12 +41,9 @@ vi.mock("@agent-native/core/db", () => ({
 
 import {
   GETTING_STARTED_STEPS,
-  canAddBrand,
-  hasConnectedDataSource,
+  hasBuiltApp,
   hasInvitedTeammate,
-  hasOwnBrand,
-  hasOwnDesign,
-  hasSavedTemplate,
+  hasMadeEdit,
   hasSharedDesign,
 } from "./getting-started.js";
 
@@ -79,12 +70,8 @@ describe("Getting started completion", () => {
     await mocks.pglite.exec(`
       CREATE TABLE designs (id TEXT PRIMARY KEY, ${OWNABLE});
       CREATE TABLE design_shares (${SHARES});
-      CREATE TABLE design_systems (id TEXT PRIMARY KEY, data TEXT NOT NULL, ${OWNABLE});
-      CREATE TABLE design_system_shares (${SHARES});
-      CREATE TABLE design_templates (id TEXT PRIMARY KEY, ${OWNABLE});
-      CREATE TABLE design_template_shares (${SHARES});
-      CREATE TABLE design_localhost_connections (
-        id TEXT PRIMARY KEY, owner_email TEXT NOT NULL, status TEXT NOT NULL);
+      CREATE TABLE an_studio_apps (design_id TEXT PRIMARY KEY, owner_email TEXT NOT NULL);
+      CREATE TABLE design_fusion_edits (id TEXT PRIMARY KEY, owner_email TEXT NOT NULL);
       CREATE TABLE org_members (
         id TEXT PRIMARY KEY, org_id TEXT NOT NULL, email TEXT NOT NULL,
         federation_removal_pending_at BIGINT);
@@ -99,8 +86,7 @@ describe("Getting started completion", () => {
 
   beforeEach(async () => {
     await mocks.pglite.exec(`
-      TRUNCATE designs, design_shares, design_systems, design_system_shares,
-        design_templates, design_template_shares, design_localhost_connections,
+      TRUNCATE designs, design_shares, an_studio_apps, design_fusion_edits,
         org_members, org_invitations;
     `);
   });
@@ -108,129 +94,37 @@ describe("Getting started completion", () => {
   const insert = (sql: string, ...args: unknown[]) =>
     mocks.pglite.query(sql, args);
 
-  it("lists the six steps in order", () => {
+  it("lists the four steps in order", () => {
     expect(GETTING_STARTED_STEPS.map((step) => step.id)).toEqual([
-      "create-design",
-      "add-brand",
-      "use-real-data",
+      "build-app",
+      "make-edits",
       "share-feedback",
       "invite-teammate",
-      "save-template",
     ]);
   });
 
-  it("routes checklist actions to useful sections and hides template saving without a design", async () => {
-    const createDesign = GETTING_STARTED_STEPS.find(
-      (step) => step.id === "create-design",
+  // oracle-change: checklist steps create-design, use-real-data and save-template were removed
+  it("counts only apps the user owns", async () => {
+    await insert(
+      `INSERT INTO an_studio_apps VALUES ('d1', 'other@example.com')`,
     );
-    const saveTemplate = GETTING_STARTED_STEPS.find(
-      (step) => step.id === "save-template",
-    );
-    expect(createDesign?.href).toBe("/home#design-home-composer");
-    expect(saveTemplate?.href).toBe(
-      "/home?gettingStarted=save-template#design-home-library",
-    );
-    expect(saveTemplate?.isAvailable).toBeTypeOf("function");
-    expect(await as(async () => await saveTemplate!.isAvailable!(ctx()))).toBe(
-      false,
-    );
-    await insert(`INSERT INTO designs (id, owner_email) VALUES ('d1', $1)`, ME);
-    expect(await as(async () => await saveTemplate!.isAvailable!(ctx()))).toBe(
-      true,
-    );
+    expect(await as(() => hasBuiltApp(ctx()))).toBe(false);
+    await insert(`INSERT INTO an_studio_apps VALUES ('d2', 'ME@example.com')`);
+    expect(await as(() => hasBuiltApp(ctx()))).toBe(true);
   });
 
-  it("keeps a completed template step available after its design is removed", async () => {
-    const saveTemplate = GETTING_STARTED_STEPS.find(
-      (step) => step.id === "save-template",
-    );
-    expect(saveTemplate?.isAvailable).toBeTypeOf("function");
-    await insert(`INSERT INTO designs (id, owner_email) VALUES ('d1', $1)`, ME);
-    expect(await as(async () => await saveTemplate!.isAvailable!(ctx()))).toBe(
-      true,
-    );
-    expect(await as(async () => await saveTemplate!.isComplete(ctx()))).toBe(
-      false,
-    );
-
+  it("counts only edits the user owns", async () => {
     await insert(
-      `INSERT INTO design_templates (id, owner_email) VALUES ('t1', $1)`,
-      ME,
+      `INSERT INTO design_fusion_edits VALUES ('e1', 'other@example.com')`,
     );
-    expect(await as(async () => await saveTemplate!.isComplete(ctx()))).toBe(
-      true,
-    );
-    await mocks.pglite.exec(`DELETE FROM designs WHERE id = 'd1'`);
-
-    expect(await as(async () => await saveTemplate!.isAvailable!(ctx()))).toBe(
-      true,
-    );
-    expect(await as(async () => await saveTemplate!.isComplete(ctx()))).toBe(
-      true,
-    );
-  });
-
-  it("counts only designs the user owns", async () => {
-    expect(await as(() => hasOwnDesign(ctx()))).toBe(false);
-    await insert(
-      `INSERT INTO designs (id, owner_email, visibility) VALUES ('d1', 'other@example.com', 'public')`,
-    );
-    expect(await as(() => hasOwnDesign(ctx()))).toBe(false);
-    await insert(
-      `INSERT INTO designs (id, owner_email) VALUES ('d2', 'ME@example.com')`,
-    );
-    expect(await as(() => hasOwnDesign(ctx()))).toBe(true);
+    expect(await as(() => hasMadeEdit(ctx()))).toBe(false);
+    await insert(`INSERT INTO design_fusion_edits VALUES ('e2', $1)`, ME);
+    expect(await as(() => hasMadeEdit(ctx()))).toBe(true);
   });
 
   it("is false without a signed-in user instead of guessing", async () => {
-    await insert(`INSERT INTO designs (id, owner_email) VALUES ('d1', $1)`, ME);
-    expect(await hasOwnDesign({ sessionId: "local" })).toBe(false);
-  });
-
-  it("does not count an untouched template copy as the user's brand", async () => {
-    const template = PRODUCTION_DESIGN_SYSTEM_TEMPLATES[0]!;
-    await insert(
-      `INSERT INTO design_systems (id, data, owner_email) VALUES ('s1', $1, $2)`,
-      JSON.stringify(template.data),
-      ME,
-    );
-    expect(await as(() => hasOwnBrand(ctx()))).toBe(false);
-    await insert(
-      `INSERT INTO design_systems (id, data, owner_email) VALUES ('s2', $1, $2)`,
-      JSON.stringify({ ...template.data, colors: { primary: "#123456" } }),
-      ME,
-    );
-    expect(await as(() => hasOwnBrand(ctx()))).toBe(true);
-  });
-
-  it("offers the brand step only when a design system can be created or already exists", async () => {
-    flagEnabled.value = false;
-    expect(await as(() => canAddBrand(ctx()))).toBe(false);
-    await insert(
-      `INSERT INTO design_systems (id, data, owner_email) VALUES ('s1', '{"colors":{}}', $1)`,
-      ME,
-    );
-    expect(await as(() => canAddBrand(ctx()))).toBe(true);
-    await mocks.pglite.exec(`TRUNCATE design_systems`);
-    flagEnabled.value = true;
-    expect(await as(() => canAddBrand(ctx()))).toBe(true);
-    flagEnabled.value = false;
-  });
-
-  it("counts a connected or manual localhost source but not an errored one", async () => {
-    await insert(
-      `INSERT INTO design_localhost_connections VALUES ('c1', $1, 'error')`,
-      ME,
-    );
-    await insert(
-      `INSERT INTO design_localhost_connections VALUES ('c2', 'other@example.com', 'connected')`,
-    );
-    expect(await as(() => hasConnectedDataSource(ctx()))).toBe(false);
-    await insert(
-      `INSERT INTO design_localhost_connections VALUES ('c3', $1, 'connected')`,
-      ME,
-    );
-    expect(await as(() => hasConnectedDataSource(ctx()))).toBe(true);
+    await insert(`INSERT INTO an_studio_apps VALUES ('d1', $1)`, ME);
+    expect(await hasBuiltApp({ sessionId: "local" })).toBe(false);
   });
 
   it("does not treat default org visibility or a self grant as sharing", async () => {
@@ -301,17 +195,5 @@ describe("Getting started completion", () => {
     await mocks.pglite.exec(
       `ALTER TABLE org_members RENAME COLUMN org TO org_id`,
     );
-  });
-
-  it("counts only templates the user saved", async () => {
-    await insert(
-      `INSERT INTO design_templates (id, owner_email, visibility) VALUES ('t1', 'other@example.com', 'public')`,
-    );
-    expect(await as(() => hasSavedTemplate(ctx()))).toBe(false);
-    await insert(
-      `INSERT INTO design_templates (id, owner_email) VALUES ('t2', $1)`,
-      ME,
-    );
-    expect(await as(() => hasSavedTemplate(ctx()))).toBe(true);
   });
 });

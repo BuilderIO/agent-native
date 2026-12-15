@@ -24,6 +24,21 @@ import {
 } from "@agent-native/creative-context/client";
 import { ShareButton } from "@agent-native/toolkit/app/sharing";
 import { PresenceBar } from "@agent-native/toolkit/collab-ui";
+import { normalizeDashboardConfig } from "@agent-native/toolkit/dashboard/dashboard-config-normalization";
+import {
+  clampDashboardColumns,
+  clampPanelHeight,
+  clampPanelWidth,
+  DEFAULT_DASHBOARD_COLUMNS,
+  MAX_PANEL_HEIGHT,
+  PANEL_HEIGHT_UNIT_PX,
+  mergeUnchangedPanelFields,
+  type DashboardFilter,
+  type FilterPresetEdit,
+  type SqlDashboardConfig,
+  type SqlPanel,
+  type TableColumnConfig,
+} from "@agent-native/toolkit/dashboard/sql-dashboard-types";
 import {
   useDroppable,
   DndContext,
@@ -36,7 +51,6 @@ import {
   type DragStartEvent,
   type CollisionDetection,
 } from "@dnd-kit/core";
-import { normalizeDashboardConfig } from "@shared/dashboard-config-normalization";
 import { TRAFFIC_FILTER_ID } from "@shared/traffic-environment";
 import {
   IconArchive,
@@ -152,6 +166,7 @@ import { useAutoFocusSelect } from "@/lib/use-auto-focus-select";
 import BlankDashboard from "../BlankDashboard";
 import { DashboardSkeleton } from "../DashboardSkeleton";
 import { useAnnotationEditing } from "./annotation-editing";
+import { CitedInMenu } from "./CitedInMenu";
 import {
   canPersistDashboardFilterPreference,
   dashboardFilterParams,
@@ -218,26 +233,13 @@ import { serializePanelSql } from "./panel-sql";
 import { AddPanelPopover, PanelEditorDialog } from "./PanelEditorDialog";
 import { listReportablePanelIds } from "./report-panel-window";
 import { dashboardTileElementId, SqlChartCard } from "./SqlChartCard";
+import { tabFilterIds } from "./tab-filters";
 import {
   dashboardFiltersWithTraffic,
   dashboardTrafficEnvironment,
   reportFiltersWithTraffic,
   withOfferedTraffic,
 } from "./traffic-filter";
-import {
-  clampDashboardColumns,
-  clampPanelHeight,
-  clampPanelWidth,
-  DEFAULT_DASHBOARD_COLUMNS,
-  MAX_PANEL_HEIGHT,
-  PANEL_HEIGHT_UNIT_PX,
-  mergeUnchangedPanelFields,
-  type DashboardFilter,
-  type FilterPresetEdit,
-  type SqlDashboardConfig,
-  type SqlPanel,
-  type TableColumnConfig,
-} from "./types";
 import { UnknownTrafficCount } from "./UnknownTrafficCount";
 import { ViewsMenu } from "./ViewsMenu";
 
@@ -2309,13 +2311,18 @@ function SqlDashboardPageContent({
 
   const shownFilters = useMemo(
     () =>
-      dashboardFiltersWithTraffic(dashboard?.filters, dashboard?.panels ?? [], {
-        label: t("sessions.traffic"),
-        all: t("sessions.allTraffic"),
-        production: t("sessions.productionTraffic"),
-        beta: t("sessions.betaTraffic"),
-      }),
-    [dashboard?.filters, dashboard?.panels, t],
+      dashboardFiltersWithTraffic(
+        dashboard?.filters,
+        dashboard?.panels ?? [],
+        {
+          label: t("sessions.traffic"),
+          all: t("sessions.allTraffic"),
+          production: t("sessions.productionTraffic"),
+          beta: t("sessions.betaTraffic"),
+        },
+        dashboard?.variables,
+      ),
+    [dashboard?.filters, dashboard?.panels, dashboard?.variables, t],
   );
 
   const vars = useMemo<Record<string, string>>(() => {
@@ -2469,6 +2476,12 @@ function SqlDashboardPageContent({
       if (firstTab) handleTabChange(firstTab);
     },
     [groupedTabs.groups, handleTabChange],
+  );
+
+  const tabFilters = useMemo(
+    () =>
+      tabFilterIds(shownFilters, dashboard?.panels ?? [], activeTab ?? null),
+    [shownFilters, dashboard?.panels, activeTab],
   );
 
   const visiblePanels = useMemo(() => {
@@ -2866,6 +2879,7 @@ function SqlDashboardPageContent({
           <ViewsMenu dashboardId={dashboardId} canEdit={canEdit} />
         )}
         {annotationEditing.menu}
+        {dashboardId && <CitedInMenu dashboardId={dashboardId} />}
         {dashboardId && !builtinDashboard ? (
           <ShareButton
             resourceType="dashboard"
@@ -3361,11 +3375,12 @@ function SqlDashboardPageContent({
       )}
 
       {/* Filters */}
-      {!reportScreenshot && shownFilters.length > 0 && (
+      {!reportScreenshot && (tabFilters?.size ?? shownFilters.length) > 0 && (
         <DashboardFilterBar
           key={`filters:${loadedDashboardId}`}
           loadedDashboardId={loadedDashboardId}
           filters={shownFilters}
+          visibleFilterIds={tabFilters}
           trailing={
             shownFilters.some((f) => f.id === TRAFFIC_FILTER_ID) &&
             dashboardTrafficEnvironment(vars) !== "beta" ? (

@@ -1,7 +1,7 @@
 ---
 name: dashboard-management
 description: >-
-  Create, lay out, organize, or share Analytics dashboards and panels: sources, placement, folders, verification, chart markers. Use to create a dashboard, to move, reorder, or lay out panels, or to add a key date or data note; a small edit of one existing panel needs no skill.
+  Create, lay out, organize, or share Analytics dashboards and panels: sources, placement, folders, verification, chart markers. Use to create a dashboard, to move, reorder, or lay out panels, to add a key date or data note, or to give a table subtotals or totals; a small edit of one existing panel needs no skill.
 ---
 
 # Dashboard Management
@@ -151,15 +151,138 @@ collection stays off until a property owner adds the service account that
 `get-content-collection` returns as `serviceAccount.email`; then set its
 `searchConsoleSites` and turn it on.
 
+Search Console also writes `search_console_position_weighted`: average
+position times impressions, so a range's average position is
+`SUM(position_weighted)` over the impressions of the same pages and days,
+never an average of daily averages. Days collected before position was stored
+have impressions but no position, so leave them out of the divisor, as the
+Content view's Articles table does. Each run fills about 90 more days of
+history backward, up to `searchConsoleHistoryMonths` (1 to 16, default 16,
+all Search Console keeps).
+The `search_console_queries` step writes `analytics_content_search_queries`:
+each article's top `searchConsoleQueriesPerPage` queries (default 25) per
+Monday-to-Sunday week, with `clicks`, `impressions` and `position_weighted`.
+It runs only while Search Console runs (turn it off alone with
+`searchConsoleQueries: false`), rereads the newest two finished weeks each run
+and fills a few older weeks a run. Search Console leaves rare and private
+queries out, so an article's queries add up to less than its clicks. A run's
+`detail` notes a day that hit Search Console's daily row limit. Until the
+page-level step has succeeded under the current properties, the queries step
+stops as `not_configured`, waiting for the daily page numbers that say which
+weeks are final. A week arrives some days after its Sunday, so a panel over a
+rolling range should reach back to the newest stored week, as the Search
+queries panel does, or a 7-day range can come up empty.
+
 The `signups` step writes `signups_first_touch` per article: people who
 first landed on the article and later signed up, on the day of that first
-visit, so a window's days add up to its total. It is the only step that reads
-the warehouse. It stays `not_configured` until `configure-content-collection`
-sets its `signups` tables, `signupSource`, `signupsSince` and
-`maxBytesBilled`. Measure the cap with `estimate-content-signups-cost` (a dry
-run, free) and get the spend approved before turning the step on. Each run
-dry-runs first, stops as `cost_limited` without querying when the estimate is
-over the cap, and runs the join with that cap as BigQuery's billing limit.
+visit, so a window's days add up to its total. It reads the warehouse. It
+stays `not_configured` until `configure-content-collection` sets its `signups`
+tables, `signupSource`, `signupsSince` and `maxBytesBilled`. Measure the cap
+with `estimate-content-signups-cost` (a dry run, free) and get the spend
+approved before turning the step on. Each run dry-runs first, stops as
+`cost_limited` without querying when the estimate is over the cap, and runs the
+join with that cap as BigQuery's billing limit.
+
+The `agent_native_signups` step writes `agent_native_signups` per article:
+signups in the organization's own first-party analytics (the Agent-Native
+apps' signups) whose link has `utm_source` set to the blog's host and
+`utm_content` set to the article's handle, on the signup day. A tag that names
+no collected article, such as `/hackathon`, is never credited, and test
+identities don't count. It reads the warehouse behind the same dry run and cap:
+set `agentNativeSignups.eventsTable` and `maxBytesBilled` with
+`configure-content-collection`, and measure the cap with
+`estimate-content-signups-cost` and `step: "agent_native_signups"`, which
+prices the first run's 90-day backfill. Later runs read back three days.
+
+The `daily_dev` step writes `daily_dev_sessions` per article: GA4 sessions
+that landed on it with daily.dev's `via=dailydev` tag or from a daily.dev
+session source, read from the collection's GA4 property, so it needs nothing
+else and reads back three days like pageviews. Like pageviews, it writes a 0
+for each article on each day it reads, so a count GA4 later drops is cleared.
+The `youtube` step stores every video on `youtube.channels` (channel IDs or
+`@handles`, set with `configure-content-collection --youtubeChannels`) as a
+`youtube` item and writes `youtube_views`, `youtube_likes` and
+`youtube_comments`: counts to date, dated the day they were read, with the
+channel's ID in the item's `metadata.channelId`. A count the channel hides has
+no row, so the Videos table shows only counts from a video's newest read.
+Views gained is the difference between two reads, and a video first read
+after its channel's first read (by channel ID) starts from 0, as the YouTube
+tab does. A successful read stamps every video it returns with an
+`updated_at` after the run started, so the tab takes the videos stamped since
+the newest successful `youtube` run started as that read: its chart shows only
+channels that read covered, and its Videos table only videos it covered, so a
+channel taken off `youtube.channels` or a deleted video drops off while its
+rows stay stored. It needs
+`YOUTUBE_API_KEY` under Data Sources → YouTube, stays off until turned on,
+reports `not_configured` without channels or a key, and costs about one
+quota unit per 25 videos of the key's free 10,000 a day. A run whose channels
+have more than 10,000 videos in all fails rather than storing part of them.
+
+The `x` step reads posts through TwitterAPI.io (`api.twitterapi.io`), a
+third-party X data service, with the TwitterAPI.io API key saved as
+`TWITTER_BEARER_TOKEN` under Data Sources → X / Twitter; the key name predates
+the switch from X's own API and stays so saved keys keep working.
+Set it with `configure-content-collection --x --xAccounts --xLinks --xTerms`:
+each account is `{ handle, allPosts }`, listed once in any case, and a post
+counts when its account has `allPosts`, when a link's expanded address is
+under one of `xLinks` (a host, or a host and path such as
+`builder.io/blog`), or when its text, with link addresses taken out, names one
+of `xTerms` as a whole word (a term with anything besides letters and spaces
+in any case, others only in their own case, with U+2010 and U+2011 read as
+hyphens; a term that is a valid X handle, such as `@builderio`, also matches a
+link to exactly that account's profile or one of its posts, and a quoted post
+counts as a link to it, so quotes of its posts count). Reposts and replies are
+read and paid for but never stored. Every post kept is stored as an `x` item
+with `relevance` `counted` or `not_counted` and `metadata.countedBy`; each
+account is an `x` item with `relevance` `account` whose metadata holds its
+newest-read mark (`sinceId`, `sinceAt`, or the `startTime` of an unfinished
+first read) and, in `coveredRunId`, the newest successful run that covered
+it, written only as that run succeeds. A run covers an account it finished
+reading (back to the mark or the read's start, to the end of its timeline, or
+to the 40-page limit), and an account an earlier run covered even when it
+stopped partway, so a run at the month's end that reads nothing doesn't empty
+the panels; an account never finished stays uncovered. The X panels read only
+the accounts the newest successful `x` run covered, so a failed or stopped run
+never changes what they show. Only counted posts get `x_views`, `x_likes`, `x_reposts`,
+`x_replies`, `x_quotes`, `x_bookmarks` and `x_age_hours` snapshots (from
+TwitterAPI.io's `viewCount`, `likeCount`, `retweetCount`, `replyCount`,
+`quoteCount` and `bookmarkCount`), when first seen and once more in the 30
+hours after each of 1, 3, 7 and 30 days old.
+
+TwitterAPI.io has no `since_id`, so each run reads an account's timeline
+from the newest page (20 posts) and follows `next_cursor` until a page's oldest
+post, leaving out the pinned post, is at or before the mark, keeping only
+posts newer than it and skipping posts already stored. The mark moves to the
+newest post seen only when the read reached it; a run that stops partway keeps
+the old mark, so the next run reads again from the newest. A run reads at most
+40 pages of an account; past that it moves the mark anyway and its detail says
+which posts went unread. Re-reads look posts up 50 at a time; a post
+TwitterAPI.io doesn't return is held back and tried again while its window is
+open, since TwitterAPI.io doesn't say whether it was deleted or made private.
+Each page is saved as it is read.
+
+TwitterAPI.io bills $0.15 per 1,000 posts ($0.00015 a post) and up to $0.00018
+an account lookup, at least one post's worth a request, so an empty page still
+costs one post. Before each request a run reserves the request's most in its
+`cost_usd` (21 posts for a timeline page, pinned post included), then lowers it
+to what the answer returned (for a re-read, every post it asked for, returned
+or not), or to nothing when TwitterAPI.io refused the
+request (401, 402, 403 or 429); any other failure, including an answer that
+reports a problem, keeps its reservation, since it doesn't show what was
+billed. A 402 means TwitterAPI.io is out of credits
+and stops the run as `cost_limited` (`x_spending_limit_reached`). Runs stop as
+`cost_limited` (`x_monthly_cap`) before the `x` runs' spend this UTC calendar
+month would pass $25, skipping 30-day re-reads first when the month-end
+projection would pass it. That cap covers only this collection; anything else
+using the same key spends the same TwitterAPI.io credits. A run sends nothing
+in the last 2 minutes of a UTC month, and each request gives up after 60
+seconds, so its reads are billed in the month that reserved them; the Sources
+table counts the month in UTC whatever the database's time zone. A post
+without all six counts fails the run as `x_fields_missing`. The first run
+reads back 30 days, and a retried first read never reads back further. It stays off until turned on and reports `not_configured`
+without accounts, a counting rule or a key. A changed rule applies only to
+posts read after the change, and a run whose settings change midway keeps the
+pages it saved before and stops as `content_config_changed`.
 
 The catalog's "Content" dashboard (`content-view`) is the reference for these
 tables: start from its panels before writing new content SQL. Its Missing
@@ -167,7 +290,11 @@ data callout has no `tab`, so it shows on every tab. It joins the expected
 sources to their latest run in the last 30 days, so it names each source whose
 run failed, hit the cost cap or isn't connected, and each one with no run in
 that window; keep that pattern rather than letting a missing row read as
-"nothing missing". The
+"nothing missing". YouTube and X, which are off by default, are named only
+once they have run; a run row can't show X was turned off since, so a failed
+X run stays named for 30 days. Its YouTube and X panels show only the
+channels and accounts whose items were updated since the newest succeeded run
+started. The
 first-party SQL policy rejects functions outside its allow-list (for example
 `concat_ws`) and reads `CASE (` as a function call, so join a status column
 instead of a scalar subquery inside `CASE`. Its parser also rejects `VALUES`
@@ -175,7 +302,14 @@ lists and `IS DISTINCT FROM`: list fixed rows with `SELECT … UNION ALL` and
 compare with `COALESCE(x, '') <> …`. Its daily signups chart uses wide
 rows (`yKeys`), not `pivot`: a pivot fills a missing series with 0, so an
 uncollected day would draw as a zero instead of a gap. Pivot only where a
-missing row is a real zero, like an author's week without signups. Content is a
+missing row is a real zero, like an author's week without signups. A pivoted
+daily line or area is also filled through today; the YouTube chart is stacked
+bars, which aren't filled, because its days end before today. Each daily
+chart's "Since collection began" starts at the first day of its own metric, so
+16 months of search history doesn't stretch the signups charts. Its Search tab
+has clicks per full month since collection began, each article's clicks
+against the same 28 days a year before, top queries for the time range, and
+queries close to page one or seen near the top but rarely clicked. Content is a
 built-in: turning collection on with `configure-content-collection` lists it
 in the organization's Dashboards at `content-view` (`contentDashboardId` in the
 result). It is read-only; build on it with `duplicate-dashboard`.
@@ -294,6 +428,42 @@ flattens into the baseline and reads as "no data."
   single axis and shows a config warning rather than dropping the series.
 - Scheduled email reports render the same two scales, so a dual-axis panel is
   safe to put on a subscribed dashboard.
+
+## More Chart Types
+
+Pick the type by the question's shape, and make the SQL return the columns it
+reads. Missing keys fall back to the first suitable column.
+
+| Question | `chartType` | SQL returns | Config |
+| --- | --- | --- | --- |
+| Does one measure move with another? | `scatter` | two number columns per row (a date column also works for x) | `xKey`, `yKey`; `sizeKey` makes bubbles; `seriesKey` colors groups |
+| How do categories compare across several measures? | `radar` | one row per spoke (`xKey`) and a number column per series | `xKey`, `yKeys` |
+| How far is each item toward a target? | `radial-bar` | one row per ring | `xKey`, `yKey`, `maxValue` (the full ring; largest value by default) |
+| What share does each part of a whole take, nested? | `treemap` or `sunburst` | one row per leaf with a positive value | `pathKeys` (outermost level first), `yKey` |
+| Where does a quantity flow from and to? | `sankey` | one row per flow | `sourceKey`, `targetKey`, `yKey` |
+| What added up to a total, step by step? | `waterfall` | one row per change, in order; a starting value goes in the first row | `xKey`, `yKey` (a signed change); the chart adds the total bar; `colors` is `[increase, decrease, total]` |
+
+Display settings on existing types:
+
+- `orientation: "horizontal"` on `bar` for long category names or ranked
+  lists. It has one value axis, so `rightYKeys` and `events` are ignored.
+- `stackMode: "percent"` on `bar` or `area` stacks every series to 100%
+  (it implies `stacked`). Tooltips still show the raw values.
+- `curve: "linear" | "step" | "smooth"` on `line` or `area`; use `"step"` for
+  values that change in jumps (plan tiers, prices).
+- `donut: true` on `pie`.
+- `brush: true` on `line`, `area` or `bar` adds a zoom slider for long ranges.
+- `errorKeys: { "<yKey>": "<error column>" }` on `line` or `bar` draws ± error
+  bars from that column. A percent stack plots shares, so it draws none.
+
+Rows a chart cannot draw (a non-numeric scatter point, a zero or negative
+treemap value, a Sankey row with a blank endpoint, or the smallest Sankey flow
+that would close a loop) are left out and counted under the chart and in the
+panel check; fix the SQL rather than accepting the note. When a waterfall has
+more rows than the chart draws, its last bar is a subtotal of the drawn steps.
+A treemap or sunburst opens a drill-down on click only when it has one level
+keyed on `xKey`. Emailed reports show these seven types as their rows with a note, draw
+horizontal bars upright, and draw percent stacks as plain stacks.
 
 ## Key-Date Event Markers
 
@@ -499,9 +669,13 @@ groups, so make it a count such as people, not an average or a rate.
 Breakdowns don't work on a pivoted table (`config.pivot`). The
 open breakdown is in `view-screen` as `rowBreakdown`.
 
-BigQuery and first-party line, area, bar, combo, pie and funnel charts can
-declare `config.drilldown: { sql: "…" }`
-to open records for a clicked point instead of aggregate rows. The template
+BigQuery and first-party metric tiles and line, area, bar, combo, pie and
+funnel charts can declare `config.drilldown: { sql: "…" }`
+to open records for a clicked point instead of aggregate rows. A metric tile
+is one number, so its click sends an empty `{{drillX}}` and `{{drillSeries}}`:
+write its template to return the records the number counts, filtered only by
+the dashboard filters. Without a template, a tile click shows only the
+tile's own query result. The template
 receives the dashboard filters plus `{{drillX}}` (raw x-axis value) and
 `{{drillSeries}}` (raw series key, or empty when absent), escaped for the source.
 In declared BigQuery templates, variables must be inside ordinary quoted strings.
@@ -519,6 +693,18 @@ backticks or `#` outside strings, and nested block comments.
 Declared record templates do not support `{{?variable}}…{{/variable}}`
 blocks, which could assemble new literal contexts after validation. Use SQL
 `CASE` expressions with ordinary variables for optional filters.
+
+**A point with no x value needs `{{drillXIsNull}}`.** A row whose x is null
+plots at a "No value" tick, and a click on it sends `{{drillX}}` as an empty
+string, the same as a row whose x is `''`. `{{drillXIsNull}}` is `'true'` for
+that click and `'false'` for every other, so match both:
+`(country = '{{drillX}}' OR ('{{drillXIsNull}}' = 'true' AND country IS NULL))`.
+When the column isn't a string, such as a `DATE`, the database reads an empty
+`{{drillX}}` as an invalid date and fails the query, even where the `OR`
+doesn't need it, so compare with `CAST(NULLIF('{{drillX}}', '') AS DATE)`
+instead. A template that doesn't use
+`{{drillXIsNull}}` opens the chart's aggregate rows for a "No value" click,
+not records.
 
 **Record templates can't use `:list` variables.** With nothing selected,
 `{{appFilter:list}}` renders as the bare name `__empty_list_filter__`. BigQuery
@@ -698,6 +884,48 @@ Metric tiles, chart axes and tooltips take `config.yFormatter` (and
 `rightYFormatter`): `"number"`, `"currency"`, `"percent"`, or `"duration"`.
 Table columns take `config.columns[].format`: `"number"`, `"currency"`,
 `"percent"`, `"delta"`, `"date"`, `"link"`, `"text"`, or `"duration"`.
+
+To color table cells by value, set `config.columns[].conditionalFormat`:
+
+- `scale`: `"higher-is-better"` or `"lower-is-better"` tints numbers green to
+  red across the column's lowest-to-highest range; the middle stays plain.
+- `rules`: `[{ op, value, tone }]`, first match wins and beats the scale.
+  Only the first 20 rules apply, and a text `value` is at most 200 characters.
+  `op` is `>`, `>=`, `<`, `<=`, `=`, or `!=`; `tone` is `"positive"`,
+  `"negative"`, or `"warning"`. Comparisons use the value the query
+  returned, not the displayed one: a `"percent"` column holding `0.12` needs
+  a threshold of `0.1`, not `10`. With a text `value`, `=` and `!=` match
+  the text exactly, such as a status or an id; use a number to compare numbers.
+
+For example, `{ "key": "margin", "format": "percent", "conditionalFormat":
+{ "rules": [{ "op": "<", "value": 0, "tone": "negative" }] } }`. Editors can
+also set a scale from the column header's right-click menu.
+
+For subtotals or a totals row, or a "pivot with subtotals", compute them in
+SQL with `GROUP BY ROLLUP` on BigQuery, Postgres, or first-party sources. Then
+set `config.subtotalKey` to a column holding each row's level: the sum of
+`GROUPING()` over the rolled-up columns, so 0 is a detail row and the highest
+level is the grand total. Order the rows so each subtotal follows its group.
+The table hides that column, labels a subtotal's first rolled-up column
+"Total", draws subtotal rows in bold, leaves them out of color scales, and
+turns off header sorting so totals stay under their groups:
+
+```sql
+SELECT region, product, SUM(revenue) AS revenue,
+  GROUPING(region) + GROUPING(product) AS subtotal_level
+FROM orders
+GROUP BY ROLLUP(region, product)
+ORDER BY region NULLS LAST, subtotal_level, product NULLS LAST
+```
+
+with `config: { "subtotalKey": "subtotal_level" }`. The table takes a
+subtotal's first empty cell for its label, so give a rolled-up column that
+can hold a real NULL a stand-in: use `COALESCE(region, '(none)')` in the
+select list, `ROLLUP(...)`, and `GROUPING(...)` alike. Coalescing only in the
+select list would turn the rollup's own NULLs into `(none)` too. Totals only
+make sense for measures that add up: roll up `SUM` and `COUNT`, and
+recompute a ratio from summed parts rather than averaging rows. Sources without SQL, such as GA4 and
+dbt metrics, have no rollup; say so rather than summing rows by hand.
 
 For a time span (time to merge, CI run time, session length), return a number
 of **seconds** and use `"duration"`. It shows "45 sec", "16 min", "7.4 hours"

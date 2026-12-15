@@ -212,8 +212,27 @@ function allowedPrivateOriginForDestination(
     : undefined;
 }
 
+export const CORE_UNDICI_SPECIFIER = "@agent-native/core-undici";
+
 let sharedSsrfDispatcher: Promise<unknown> | undefined;
 const privateSsrfDispatchers = new Map<string, Promise<unknown>>();
+
+/**
+ * True only when the dedicated Core undici package itself is absent. Node uses
+ * ERR_MODULE_NOT_FOUND both for a missing package and for a missing entry point
+ * or nested import inside a package that was found, so the code alone is not a
+ * sufficient signal: a broken Core copy must never silently fall back to the
+ * app's possibly incompatible undici.
+ */
+export function isMissingCoreUndiciModuleError(error: unknown): boolean {
+  if (typeof error !== "object" || error === null) return false;
+  if (!("code" in error) || error.code !== "ERR_MODULE_NOT_FOUND") return false;
+  if (!("message" in error) || typeof error.message !== "string") return false;
+  const missing = error.message.match(
+    /^Cannot find (?:package|module) ['"]([^'"]+)['"]/,
+  );
+  return missing?.[1] === CORE_UNDICI_SPECIFIER;
+}
 
 async function createSsrfSafeDispatcherUncached(
   allowedPrivateOrigins: readonly string[] = [],
@@ -223,8 +242,14 @@ async function createSsrfSafeDispatcherUncached(
   let undici: any;
   let dnsModule: any;
   try {
-    const undiciSpecifier = "undici";
-    undici = await import(/* @vite-ignore */ undiciSpecifier);
+    const coreUndiciSpecifier = CORE_UNDICI_SPECIFIER;
+    const fallbackUndiciSpecifier = "undici";
+    try {
+      undici = await import(/* @vite-ignore */ coreUndiciSpecifier);
+    } catch (error) {
+      if (!isMissingCoreUndiciModuleError(error)) throw error;
+      undici = await import(/* @vite-ignore */ fallbackUndiciSpecifier);
+    }
     dnsModule = await import("node:dns");
   } catch (error) {
     throw new Error(
@@ -410,6 +435,8 @@ export async function ssrfSafeFetch(
     requireDispatcher?: boolean;
     httpsOnly?: boolean;
     assertUrlAllowed?: (url: string) => void | Promise<void>;
+    /** Synchronous policy recheck after DNS/dispatcher waits, at each dispatch. */
+    beforeDispatch?: (url: string) => void;
     allowedPrivateOrigins?: readonly string[];
     allowedLocalhostOrigin?: string;
   } = {},
@@ -474,6 +501,7 @@ export async function ssrfSafeFetch(
     );
     if (dispatcher) fetchOpts.dispatcher = dispatcher;
 
+    options.beforeDispatch?.(currentUrl);
     const response = await fetch(currentUrl, fetchOpts);
     if (response.status >= 300 && response.status < 400) {
       if (options.followRedirects === false) return response;

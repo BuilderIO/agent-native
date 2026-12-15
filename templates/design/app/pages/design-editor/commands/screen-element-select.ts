@@ -1,7 +1,6 @@
 import type { CodeLayerProjection } from "@shared/code-layer";
 import { applyVisualEdit, buildCodeLayerProjection } from "@shared/code-layer";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import type {
   ElementInfo,
@@ -77,7 +76,6 @@ export interface ScreenElementSelectArgs {
   shouldPreserveBlockedOverviewLayerSelectionRef: RefObject<
     (screenId: string) => boolean
   >;
-  t: (key: string, options?: Record<string, unknown>) => string;
   viewModeRef: RefObject<"single" | "overview">;
 }
 
@@ -108,7 +106,6 @@ export function runScreenElementSelect(
     setSelectedElement,
     setSelectedLayerIdsState,
     shouldPreserveBlockedOverviewLayerSelectionRef,
-    t,
     viewModeRef,
   }: ScreenElementSelectArgs,
   screenId: string,
@@ -269,16 +266,6 @@ export function runScreenElementSelect(
       // drops the only responsive measurement for the selected layer.
       if (options.breakpointWidthPx !== undefined) {
         handleBreakpointBarSelect(options.breakpointWidthPx);
-        const guidanceKey = `design-responsive-edit-guidance:${id}:${screenId}`;
-        if (
-          typeof window !== "undefined" &&
-          window.localStorage.getItem(guidanceKey) !== "shown"
-        ) {
-          window.localStorage.setItem(guidanceKey, "shown");
-          toast.info(t("designEditor.breakpointBar.scope.firstEditGuidance"), {
-            duration: 6000,
-          });
-        }
       } else if (activeBreakpointWidthStateRef.current !== undefined) {
         handleBreakpointBarSelect(undefined);
       }

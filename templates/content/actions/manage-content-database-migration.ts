@@ -13,5 +13,6 @@ export default defineAction({
   schema: approvalOperationalSchema,
   needsApproval: true,
   audit: migrationAudit,
+  mcpTool: "search",
   run: (args, ctx) => runMigration(args as MigrationInput, ctx),
 });

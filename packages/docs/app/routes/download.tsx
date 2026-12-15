@@ -1,5 +1,6 @@
 import {
   appBasePath,
+  agentNativePath,
   WorkspaceAppMountResolutionError,
 } from "@agent-native/core/client/api-path";
 import { useT } from "@agent-native/core/client/i18n";
@@ -13,11 +14,13 @@ import {
   IconTerminal2,
   type TablerIcon,
 } from "@tabler/icons-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { isBetaDocsDeployment } from "../components/deployment-links";
 import { trackEvent } from "../components/TemplateCard";
+import { AppStatusBadge } from "../components/website-redesign/ds/app-status-badge";
 import { Button } from "../components/website-redesign/ds/button";
+import { Input } from "../components/website-redesign/ds/input";
 import {
   GridInner,
   PageSection,
@@ -26,11 +29,11 @@ import { withDefaultSocialImage } from "../seo";
 
 export const meta = () =>
   withDefaultSocialImage([
-    { title: "Download — Agent-Native" },
+    { title: "Download - Agent-Native" },
     {
       name: "description",
       content:
-        "Download Agent-Native for macOS, Windows, or Linux. Try open source agentic apps for meetings, design, presentations, analytics, email, and more.",
+        "Download Agent-Native for Apple Silicon Macs. Try open source agentic apps for meetings, design, presentations, analytics, email, and more.",
     },
   ]);
 
@@ -41,99 +44,20 @@ const CREATE_COMMAND = `npx @agent-native/core@latest create my-platform
 cd my-platform
 pnpm install && pnpm dev`;
 
-type Platform = "mac" | "windows" | "linux";
 type DesktopReleaseChannel = "production" | "nightly";
-type DesktopAssetKind =
-  | "mac-arm64"
-  | "mac-x64"
-  | "windows-x64"
-  | "windows-arm64"
-  | "linux-tar-x64"
-  | "linux-tar-arm64"
-  | "linux-appimage-x64"
-  | "linux-appimage-arm64"
-  | "linux-deb-x64"
-  | "linux-deb-arm64";
 
-interface DownloadOption {
-  labelKey: string;
-  gridLabelKey: string;
-  ext: string;
-  assetKinds: readonly DesktopAssetKind[];
-}
+const PLATFORMS: { name: "macOS" | "Windows" | "Linux"; icon: TablerIcon }[] = [
+  { name: "macOS", icon: IconBrandApple },
+  { name: "Windows", icon: IconBrandWindows },
+  { name: "Linux", icon: IconTerminal2 },
+];
 
-interface PlatformInfo {
-  name: string;
-  icon: TablerIcon;
-  primary: DownloadOption;
-  alternatives?: readonly DownloadOption[];
-  note?: string;
-}
-
-const PLATFORMS: Record<Platform, PlatformInfo> = {
-  mac: {
-    name: "macOS",
-    icon: IconBrandApple,
-    primary: {
-      labelKey: "downloadPage.platforms.mac.primary",
-      gridLabelKey: "downloadPage.platforms.mac.gridPrimary",
-      ext: "dmg",
-      assetKinds: ["mac-arm64"],
-    },
-    alternatives: [
-      {
-        labelKey: "downloadPage.platforms.mac.alternative",
-        gridLabelKey: "downloadPage.platforms.mac.gridAlternative",
-        ext: "dmg",
-        assetKinds: ["mac-x64"],
-      },
-    ],
-  },
-  windows: {
-    name: "Windows",
-    icon: IconBrandWindows,
-    primary: {
-      labelKey: "downloadPage.platforms.windows.primary",
-      gridLabelKey: "downloadPage.platforms.windows.gridPrimary",
-      ext: "exe",
-      assetKinds: ["windows-x64"],
-    },
-    alternatives: [
-      {
-        labelKey: "downloadPage.platforms.windows.alternative",
-        gridLabelKey: "downloadPage.platforms.windows.gridAlternative",
-        ext: "exe",
-        assetKinds: ["windows-arm64"],
-      },
-    ],
-    note: "downloadPage.platforms.windows.note",
-  },
-  linux: {
-    name: "Linux",
-    icon: IconTerminal2,
-    primary: {
-      labelKey: "downloadPage.platforms.linux.primary",
-      gridLabelKey: "downloadPage.platforms.linux.gridPrimary",
-      ext: "tar.gz",
-      assetKinds: ["linux-tar-x64", "linux-tar-arm64"],
-    },
-    alternatives: [
-      {
-        labelKey: "downloadPage.platforms.linux.appImage",
-        gridLabelKey: "downloadPage.platforms.linux.gridAppImage",
-        ext: "AppImage",
-        assetKinds: ["linux-appimage-x64", "linux-appimage-arm64"],
-      },
-      {
-        labelKey: "downloadPage.platforms.linux.deb",
-        gridLabelKey: "downloadPage.platforms.linux.gridDeb",
-        ext: "deb",
-        assetKinds: ["linux-deb-x64", "linux-deb-arm64"],
-      },
-    ],
-    note: "downloadPage.platforms.linux.note",
-  },
-};
+const GRID_ROW_CLASS =
+  "flex items-center gap-[var(--spacing-2)] rounded-[var(--b-radius)] px-[var(--spacing-3)] py-[var(--spacing-2)] no-underline transition-colors duration-150";
+const GRID_LABEL_CLASS =
+  "font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-paragraph-2)]";
+const GRID_META_CLASS =
+  "font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-2)] text-[var(--b-text-muted)]";
 
 interface Manifest {
   version: string;
@@ -148,8 +72,8 @@ interface Manifest {
 }
 
 interface ConfirmedDownload {
-  asset: Manifest["assets"][number];
-  label: string;
+  placement: "primary" | "grid";
+  url: string;
 }
 
 function isManifestAsset(value: unknown): value is Manifest["assets"][number] {
@@ -206,21 +130,105 @@ function writeCachedManifest(
   }
 }
 
-function detectPlatform(): Platform {
-  if (typeof navigator === "undefined") return "mac";
-  const ua = navigator.userAgent.toLowerCase();
-  if (ua.includes("win")) return "windows";
-  if (ua.includes("linux")) return "linux";
-  return "mac";
+function pickAsset(manifest: Manifest | null, channel: DesktopReleaseChannel) {
+  // Cached manifests can predate a release. Resolve stable downloads at click time.
+  const releases =
+    "https://github.com/BuilderIO/agent-native-desktop-releases/releases";
+  const name = "Agent-Native-arm64.dmg";
+  const alias = manifest?.assets.find(
+    (asset) =>
+      asset.kind === "mac-arm64" &&
+      asset.url === `${releases}/download/${manifest.tag}/${name}`,
+  );
+  if (channel === "production" && alias) {
+    return { ...alias, url: `${releases}/latest/download/${name}` };
+  }
+  return manifest?.assets.find((a) => a.kind === "mac-arm64") ?? null;
 }
 
-function pickAsset(manifest: Manifest | null, option: DownloadOption) {
-  if (!manifest) return null;
-  for (const kind of option.assetKinds) {
-    const asset = manifest.assets.find((a) => a.kind === kind);
-    if (asset) return asset;
+function DesktopWaitlist({ platform }: { platform: "Windows" | "Linux" }) {
+  const t = useT();
+  const [state, setState] = useState<
+    "idle" | "saving" | "joined" | "error" | "invalid"
+  >("idle");
+  if (state === "joined") {
+    return (
+      <p role="status" className="m-0 text-sm text-[var(--b-text-secondary)]">
+        {t("downloadPage.joined")}
+      </p>
+    );
   }
-  return null;
+  const saving = state === "saving";
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (saving) return;
+    const value = new FormData(event.currentTarget).get("email");
+    const email = typeof value === "string" ? value.trim() : "";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setState("invalid");
+      return;
+    }
+    setState("saving");
+    try {
+      const os = platform.toLowerCase();
+      const response = await fetch(
+        agentNativePath("/_agent-native/builder/branch-waitlist"),
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email,
+            source: "desktop_" + os + "_waitlist",
+            template: "desktop-" + os,
+            useCase: "docs_build_online_waitlist",
+            pageUrl: window.location.origin + window.location.pathname,
+          }),
+        },
+      );
+      const result = response.ok && (await response.json());
+      setState(
+        result?.ok === true && result.formSubmitted === true
+          ? "joined"
+          : "error",
+      );
+    } catch {
+      setState("error");
+    }
+  }
+
+  return (
+    <form
+      aria-label={platform}
+      className="flex flex-col items-stretch gap-3 [&>input]:min-w-0"
+      onSubmit={(event) => {
+        void handleSubmit(event);
+      }}
+    >
+      <Input
+        type="email"
+        name="email"
+        autoComplete="email"
+        required
+        maxLength={320}
+        disabled={saving}
+        aria-label={platform + " · " + t("buildFromScratch.emailLabel")}
+        placeholder={t("buildFromScratch.emailPlaceholder")}
+      />
+      <Button variant="secondary" type="submit" disabled={saving} icon={null}>
+        {saving
+          ? t("buildFromScratch.joining")
+          : t("buildFromScratch.joinWaitlist")}
+      </Button>
+      {(state === "error" || state === "invalid") && (
+        <span role="alert" className="text-sm">
+          {state === "invalid"
+            ? t("buildFromScratch.invalidEmail")
+            : t("buildFromScratch.submitError")}
+        </span>
+      )}
+    </form>
+  );
 }
 
 function ChannelToggle({
@@ -306,7 +314,6 @@ function CreateCommandBlock() {
 
 export default function DownloadPage() {
   const t = useT();
-  const [platform, setPlatform] = useState<Platform>("mac");
   const [channel, setChannel] = useState<DesktopReleaseChannel>(() =>
     isBetaDocsDeployment() ? "nightly" : "production",
   );
@@ -316,11 +323,14 @@ export default function DownloadPage() {
   const [manifestRequest, setManifestRequest] = useState(0);
   const [confirmedDownload, setConfirmedDownload] =
     useState<ConfirmedDownload | null>(null);
+  const [waitlistOS, setWaitlistOS] = useState<"Windows" | "Linux">();
   const [isDesktopApp, setIsDesktopApp] = useState(false);
 
   useEffect(() => {
-    setPlatform(detectPlatform());
-    setIsDesktopApp(/AgentNativeDesktop/i.test(navigator.userAgent));
+    const ua = navigator.userAgent;
+    setIsDesktopApp(/AgentNativeDesktop/i.test(ua));
+    if (/Windows NT/i.test(ua)) setWaitlistOS("Windows");
+    else if (/Linux/i.test(ua) && !/Android/i.test(ua)) setWaitlistOS("Linux");
   }, []);
 
   useEffect(() => {
@@ -368,22 +378,7 @@ export default function DownloadPage() {
   }, [channel, manifestRequest]);
 
   const isNightly = channel === "nightly";
-  const info = PLATFORMS[platform];
-  const downloads = useMemo(() => {
-    const options = [info.primary, ...(info.alternatives ?? [])];
-    return options.map((option) => ({
-      option,
-      asset: pickAsset(manifest, option),
-    }));
-  }, [manifest, info]);
-  const primaryDownload =
-    downloads.find((download) => download.asset) ?? downloads[0];
-  const primaryAsset = primaryDownload?.asset ?? null;
-  const alternativeDownloads = downloads.filter(
-    (download) =>
-      download.option !== primaryDownload?.option && Boolean(download.asset),
-  );
-  const bestAlternative = alternativeDownloads[0] ?? null;
+  const primaryAsset = pickAsset(manifest, channel);
   const releaseStatus = mountResolutionError
     ? null
     : manifestError
@@ -392,7 +387,7 @@ export default function DownloadPage() {
         ? t("downloadPage.checkingRelease")
         : null;
   const primaryLabel = primaryAsset
-    ? t(primaryDownload?.option.labelKey ?? info.primary.labelKey)
+    ? t("downloadPage.platforms.mac.primary")
     : mountResolutionError
       ? t("downloadPage.unavailable")
       : manifestError
@@ -404,31 +399,14 @@ export default function DownloadPage() {
     ? t("downloadPage.downloadInstaller")
     : primaryLabel;
   const hasPrimaryDownloadStarted =
-    confirmedDownload?.asset.url === primaryAsset?.url;
+    confirmedDownload?.placement === "primary" &&
+    confirmedDownload.url === primaryAsset?.url;
   const downloadButtonLabel = hasPrimaryDownloadStarted
     ? t("downloadPage.downloadStarted")
     : isDesktopApp
       ? desktopDownloadLabel
       : primaryLabel;
   const isManifestLoading = !manifest && !manifestError;
-
-  const allPlatformDownloads = useMemo(() => {
-    return (Object.keys(PLATFORMS) as Platform[]).map((key) => {
-      const platformInfo = PLATFORMS[key];
-      const options = [
-        platformInfo.primary,
-        ...(platformInfo.alternatives ?? []),
-      ];
-      return {
-        key,
-        info: platformInfo,
-        rows: options.map((option) => ({
-          option,
-          asset: pickAsset(manifest, option),
-        })),
-      };
-    });
-  }, [manifest]);
 
   function handleChannelChange(nextChannel: DesktopReleaseChannel) {
     if (nextChannel === channel) return;
@@ -445,17 +423,37 @@ export default function DownloadPage() {
     setManifestRequest((request) => request + 1);
   }
 
-  function handleDownload(asset: Manifest["assets"][number], label: string) {
-    setConfirmedDownload({ asset, label });
-    trackEvent("desktop download", { channel, platform, label });
+  function handleDownload(placement: ConfirmedDownload["placement"]) {
+    if (!primaryAsset) return;
+    const label =
+      placement === "grid"
+        ? t("downloadPage.platforms.mac.gridPrimary")
+        : t("downloadPage.platforms.mac.primary");
+    setConfirmedDownload({ url: primaryAsset.url, placement });
+    trackEvent("desktop download", { channel, platform: "mac", label });
   }
 
-  function handleGridDownload(forPlatform: Platform, label: string) {
-    trackEvent("desktop download", { channel, platform: forPlatform, label });
-  }
+  const installHelp = confirmedDownload &&
+    primaryAsset?.url === confirmedDownload.url && (
+      <p
+        aria-live="polite"
+        className="m-0 max-w-[22rem] px-[var(--spacing-3)] text-sm leading-normal text-[var(--b-text-secondary)]"
+      >
+        {t("downloadPage.installMac")}
+        <a
+          href={primaryAsset.url}
+          target="_blank"
+          rel="noreferrer"
+          onClick={() => handleDownload(confirmedDownload.placement)}
+          className="mt-2 block text-[var(--b-text-primary)] underline underline-offset-2"
+        >
+          {t("downloadPage.downloadAgain")}
+        </a>
+      </p>
+    );
 
   function handleOpenDesktop() {
-    trackEvent("desktop open", { platform });
+    trackEvent("desktop open", { platform: "mac" });
   }
 
   const primaryButtonContent = isManifestLoading ? (
@@ -479,10 +477,13 @@ export default function DownloadPage() {
     <div className="builder-brand-tokens">
       <PageSection>
         <GridInner className="relative flex flex-col items-center gap-[var(--spacing-6)] border-t border-solid border-[var(--b-border-default)] px-[var(--spacing-10)] pt-[var(--spacing-40)] pb-[var(--spacing-24)] text-center">
-          <h1 className="m-0 font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-heading-1)] font-medium leading-[1.05] tracking-[-0.02em] text-[var(--b-text-primary)] mobile:leading-[1.2]">
-            {t("downloadPage.title")}
-            {isNightly && <> {t("downloadPage.nightly")}</>}
-          </h1>
+          <div className="flex flex-wrap items-center justify-center gap-[var(--spacing-2)]">
+            <h1 className="m-0 font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-heading-1)] font-medium leading-[1.05] tracking-[-0.02em] text-[var(--b-text-primary)] mobile:leading-[1.2]">
+              {t("downloadPage.title")}
+              {isNightly && <> {t("downloadPage.nightly")}</>}
+            </h1>
+            <AppStatusBadge appId="desktop" />
+          </div>
           <p className="m-0 max-w-[560px] font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-paragraph-1)] leading-[1.4] text-[var(--b-text-secondary)]">
             {t("downloadPage.body")}
           </p>
@@ -501,21 +502,27 @@ export default function DownloadPage() {
                 </Button>
               )}
 
-              {primaryAsset ? (
+              {waitlistOS && !isDesktopApp ? (
+                <Button
+                  variant="cta"
+                  icon={null}
+                  onClick={() => {
+                    const card = document.getElementById(
+                      waitlistOS.toLowerCase(),
+                    );
+                    card?.querySelector("input")?.focus();
+                  }}
+                >
+                  {waitlistOS} · {t("buildFromScratch.joinWaitlist")}
+                </Button>
+              ) : primaryAsset ? (
                 <Button
                   variant={isDesktopApp ? "secondary" : "cta"}
                   icon={null}
                   href={primaryAsset.url}
                   target="_blank"
                   rel="noreferrer"
-                  onClick={() =>
-                    handleDownload(
-                      primaryAsset,
-                      primaryDownload?.option.labelKey
-                        ? t(primaryDownload.option.labelKey)
-                        : t(info.primary.labelKey),
-                    )
-                  }
+                  onClick={() => handleDownload("primary")}
                   className="w-full max-w-[18rem]"
                 >
                   {primaryButtonContent}
@@ -542,61 +549,11 @@ export default function DownloadPage() {
               )}
             </div>
 
-            {confirmedDownload && (
-              <p
-                aria-live="polite"
-                className="mt-1 text-xs text-[var(--b-text-secondary)]"
-              >
-                <span className="sr-only">
-                  {t("downloadPage.downloadStarted")}
-                </span>
-                <a
-                  href={confirmedDownload.asset.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={() =>
-                    handleDownload(
-                      confirmedDownload.asset,
-                      confirmedDownload.label,
-                    )
-                  }
-                  className="text-[var(--b-text-secondary)] underline underline-offset-2 hover:text-[var(--b-text-primary)]"
-                >
-                  {t("downloadPage.downloadAgain")}
-                </a>
-              </p>
-            )}
+            {hasPrimaryDownloadStarted && installHelp}
 
-            <div className="flex min-h-4 items-center gap-[var(--spacing-3)] font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-2)] text-[var(--b-text-secondary)]">
+            <div className="flex min-h-4 items-center font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-2)] text-[var(--b-text-secondary)]">
               {releaseStatus && <span>{releaseStatus}</span>}
-              {releaseStatus && bestAlternative && (
-                <span
-                  aria-hidden="true"
-                  className="h-[11px] w-px bg-[var(--b-border-default)]"
-                />
-              )}
-              {bestAlternative && (
-                <a
-                  href={bestAlternative.asset!.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={() =>
-                    handleDownload(
-                      bestAlternative.asset!,
-                      t(bestAlternative.option.labelKey),
-                    )
-                  }
-                  className="font-[family-name:var(--b-font-sans)] text-[var(--b-text-secondary)] no-underline hover:text-[var(--b-text-primary)]"
-                >
-                  {t(bestAlternative.option.labelKey)}
-                </a>
-              )}
             </div>
-            {info.note && (
-              <p className="text-[length:var(--b-t-label-2)] text-[var(--b-text-secondary)]">
-                {t(info.note)}
-              </p>
-            )}
           </div>
         </GridInner>
       </PageSection>
@@ -612,60 +569,69 @@ export default function DownloadPage() {
         </GridInner>
 
         <GridInner className="border-t border-solid border-[var(--b-border-default)]">
-          <div className="grid grid-cols-3 [&>*:not(:last-child)]:border-r [&>*:not(:last-child)]:border-solid [&>*:not(:last-child)]:border-[var(--b-border-subtle)] mobile:grid-cols-1 mobile:[&>*:not(:last-child)]:border-r-0 mobile:[&>*:not(:last-child)]:border-b mobile:[&>*:not(:last-child)]:border-solid mobile:[&>*:not(:last-child)]:border-[var(--b-border-subtle)]">
-            {allPlatformDownloads.map(({ key, info: platformInfo, rows }) => {
-              const Icon = platformInfo.icon;
-              return (
-                <div
-                  key={key}
-                  className="flex flex-col gap-[var(--spacing-5)] p-[var(--spacing-8)]"
-                >
-                  <Icon
-                    size={24}
-                    stroke={1.5}
-                    className="text-[var(--b-text-primary)]"
-                  />
-                  <h3 className="m-0 font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-heading-6)] font-medium text-[var(--b-text-primary)]">
-                    {platformInfo.name}
-                  </h3>
-                  <div className="-mx-[var(--spacing-3)] flex flex-col items-stretch gap-0.5">
-                    {rows.map(({ option, asset }) => (
+          <div
+            id="platforms"
+            className="grid grid-cols-3 [&>*:not(:last-child)]:border-r [&>*:not(:last-child)]:border-solid [&>*:not(:last-child)]:border-[var(--b-border-subtle)] mobile:grid-cols-1 mobile:[&>*:not(:last-child)]:border-r-0 mobile:[&>*:not(:last-child)]:border-b mobile:[&>*:not(:last-child)]:border-solid mobile:[&>*:not(:last-child)]:border-[var(--b-border-subtle)]"
+          >
+            {PLATFORMS.map(({ name, icon: Icon }) => (
+              <div
+                key={name}
+                id={name.toLowerCase()}
+                className="flex min-w-0 flex-col gap-[var(--spacing-5)] p-[var(--spacing-8)]"
+              >
+                <Icon
+                  size={24}
+                  stroke={1.5}
+                  className="text-[var(--b-text-primary)]"
+                />
+                <h3 className="m-0 font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-heading-6)] font-medium text-[var(--b-text-primary)]">
+                  {name}
+                </h3>
+                <div className="-mx-[var(--spacing-3)] flex flex-col items-stretch gap-0.5">
+                  {name === "macOS" ? (
+                    <>
                       <a
-                        key={option.labelKey}
-                        href={asset?.url}
-                        target={asset ? "_blank" : undefined}
-                        rel={asset ? "noreferrer" : undefined}
-                        aria-disabled={!asset}
+                        href={primaryAsset?.url}
+                        target={primaryAsset ? "_blank" : undefined}
+                        rel={primaryAsset ? "noreferrer" : undefined}
+                        aria-disabled={!primaryAsset}
                         onClick={
-                          asset
-                            ? () =>
-                                handleGridDownload(key, t(option.gridLabelKey))
+                          primaryAsset
+                            ? () => handleDownload("grid")
                             : undefined
                         }
                         className={[
-                          "flex items-center gap-[var(--spacing-2)] rounded-[var(--b-radius)] px-[var(--spacing-3)] py-[var(--spacing-2)] no-underline transition-colors duration-150",
-                          asset
+                          GRID_ROW_CLASS,
+                          primaryAsset
                             ? "text-[var(--b-text-secondary)] hover:text-[var(--b-text-primary)]"
                             : "pointer-events-none text-[var(--b-text-muted)] opacity-50",
                         ].join(" ")}
                       >
-                        <span className="font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-paragraph-2)]">
-                          {t(option.gridLabelKey)}
+                        <span className={GRID_LABEL_CLASS}>
+                          {t("downloadPage.platforms.mac.gridPrimary")}
                         </span>
-                        <span className="font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-2)] text-[var(--b-text-muted)]">
-                          {option.ext}
-                        </span>
+                        <span className={GRID_META_CLASS}>dmg</span>
                       </a>
-                    ))}
-                  </div>
-                  {platformInfo.note && (
-                    <p className="m-0 mt-auto text-[length:var(--b-t-label-2)] text-[var(--b-text-secondary)]">
-                      {t(platformInfo.note)}
-                    </p>
+                      {confirmedDownload?.placement === "grid" && installHelp}
+                      <div
+                        className={`${GRID_ROW_CLASS} text-[var(--b-text-muted)]`}
+                      >
+                        <span className={GRID_LABEL_CLASS}>
+                          {t("downloadPage.platforms.mac.gridAlternative")}
+                        </span>
+                        <span className={GRID_META_CLASS}>
+                          {t("downloadPage.comingSoon")}
+                        </span>
+                      </div>
+                    </>
+                  ) : (
+                    <div className="px-[var(--spacing-3)]">
+                      <DesktopWaitlist platform={name} />
+                    </div>
                   )}
                 </div>
-              );
-            })}
+              </div>
+            ))}
           </div>
         </GridInner>
       </PageSection>

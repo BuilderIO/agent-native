@@ -57,9 +57,16 @@ const getConfiguredLoginHtmlMock = vi.fn(() => ({
   html: "<form>Sign in</form>",
   status: 200,
 }));
+type HostEvent = { headers?: Record<string, string> };
+const isLoopbackRequestMock = vi.fn((event: HostEvent) =>
+  /^(localhost|127\.|\[?::1\]?)(:|$)/i.test(event.headers?.host ?? ""),
+);
 vi.mock("../server/auth.js", () => ({
   getSession: (...a: any[]) => getSessionMock(...a),
   getConfiguredLoginHtml: (...a: any[]) => getConfiguredLoginHtmlMock(...a),
+}));
+vi.mock("../server/loopback.js", () => ({
+  isLoopbackRequest: (event: HostEvent) => isLoopbackRequestMock(event),
 }));
 vi.mock("../server/better-auth-instance.js", () => ({
   getAuthSecret: () => "mcp-oauth-test-secret",
@@ -471,6 +478,186 @@ describe("MCP OAuth route", () => {
     expect(
       new Set(authorizeFunnelCalls().map(([, props]) => props.$mcp_client_key)),
     ).toEqual(new Set(["claude"]));
+  });
+
+  describe("AUTH_DISABLED identity", () => {
+    const verifier = "d".repeat(50);
+    const LOCAL = { host: "localhost:3000" };
+
+    async function authorizeParams(headers: Record<string, string> = {}) {
+      const client = await (
+        await handleMcpOAuth(
+          event({
+            method: "POST",
+            headers,
+            body: {
+              redirect_uris: ["http://localhost:5555/callback"],
+            } as unknown as Record<string, string>,
+          }),
+          "/register",
+        )
+      ).json();
+      return {
+        response_type: "code",
+        client_id: client.client_id,
+        redirect_uri: "http://localhost:5555/callback",
+        resource: getMcpOAuthAudiences(event({ headers }))[0],
+        code_challenge: challenge(verifier),
+        code_challenge_method: "S256",
+      };
+    }
+
+    async function connectOnLoopback() {
+      const params = await authorizeParams(LOCAL);
+      const consent = await handleMcpOAuth(
+        event({ query: params, headers: LOCAL }),
+        "/authorize",
+      );
+      expect(consent.status).toBe(200);
+      const consentToken =
+        /name="consent_token" value="([^"]+)"/.exec(
+          await consent.text(),
+        )?.[1] ?? "";
+      expect(consentToken).not.toBe("");
+      const approved = await handleMcpOAuth(
+        event({
+          method: "POST",
+          headers: LOCAL,
+          body: { ...params, decision: "approve", consent_token: consentToken },
+        }),
+        "/authorize",
+      );
+      const location = approved.headers.get("location") ?? "";
+      expect(location).not.toBe("");
+      const code = new URL(location).searchParams.get("code") ?? "";
+      expect(code).not.toBe("");
+      return { params, code };
+    }
+
+    beforeEach(() => {
+      getSessionMock.mockResolvedValue({ email: "dev@local.test" });
+    });
+
+    it("refuses consent and approval off loopback", async () => {
+      const params = await authorizeParams();
+      const consent = await handleMcpOAuth(
+        event({ query: params }),
+        "/authorize",
+      );
+      expect(consent.status).toBe(403);
+      expect(await consent.json()).toMatchObject({
+        error: "access_denied",
+        error_description: expect.stringMatching(/local development identity/),
+      });
+
+      const approve = await handleMcpOAuth(
+        event({
+          method: "POST",
+          body: { ...params, decision: "approve", consent_token: "forged" },
+        }),
+        "/authorize",
+      );
+      expect(approve.status).toBe(403);
+      expect(codes.size).toBe(0);
+    });
+
+    it("still completes consent and token exchange on loopback", async () => {
+      const { params, code } = await connectOnLoopback();
+      const token = await handleMcpOAuth(
+        event({
+          method: "POST",
+          headers: LOCAL,
+          body: {
+            grant_type: "authorization_code",
+            client_id: params.client_id,
+            redirect_uri: params.redirect_uri,
+            code,
+            code_verifier: verifier,
+          },
+        }),
+        "/token",
+      );
+      expect(token.status).toBe(200);
+      const refreshed = await handleMcpOAuth(
+        event({
+          method: "POST",
+          headers: LOCAL,
+          body: {
+            grant_type: "refresh_token",
+            client_id: params.client_id,
+            refresh_token: (await token.json()).refresh_token,
+          },
+        }),
+        "/token",
+      );
+      expect(refreshed.status).toBe(200);
+    });
+
+    it("refuses to exchange or refresh a dev identity grant off loopback", async () => {
+      const { params, code } = await connectOnLoopback();
+      const codeBody = {
+        grant_type: "authorization_code",
+        client_id: params.client_id,
+        redirect_uri: params.redirect_uri,
+        code,
+        code_verifier: verifier,
+      };
+      const hostedExchange = await handleMcpOAuth(
+        event({ method: "POST", body: codeBody }),
+        "/token",
+      );
+      expect(hostedExchange.status).toBe(400);
+      expect(await hostedExchange.json()).toMatchObject({
+        error: "invalid_grant",
+      });
+
+      const token = await handleMcpOAuth(
+        event({ method: "POST", headers: LOCAL, body: codeBody }),
+        "/token",
+      );
+      expect(token.status).toBe(200);
+      const hostedRefresh = await handleMcpOAuth(
+        event({
+          method: "POST",
+          body: {
+            grant_type: "refresh_token",
+            client_id: params.client_id,
+            refresh_token: (await token.json()).refresh_token,
+          },
+        }),
+        "/token",
+      );
+      expect(hostedRefresh.status).toBe(400);
+      expect(await hostedRefresh.json()).toMatchObject({
+        error: "invalid_grant",
+      });
+    });
+  });
+
+  it("counts token-endpoint refusals by reason and client kind without the token", async () => {
+    const response = await handleMcpOAuth(
+      event({
+        method: "POST",
+        body: {
+          grant_type: "refresh_token",
+          client_id: "https://client.example.com/metadata.json",
+          refresh_token: "secret-refresh-token-value",
+        },
+      }),
+      "/token",
+    );
+    expect(response.status).toBe(400);
+    const calls = trackedCalls((name) => name === "$mcp_token_grant");
+    expect(calls).toHaveLength(1);
+    expect(calls[0][1]).toMatchObject({
+      $mcp_oauth_grant_type: "refresh_token",
+      $mcp_oauth_outcome: "invalid_grant",
+      $mcp_oauth_reason: "unknown_or_revoked_refresh_token",
+      $mcp_client_kind: "cimd",
+    });
+    expect(JSON.stringify(trackMock.mock.calls)).not.toContain(
+      "secret-refresh-token-value",
+    );
   });
 
   it("does not record OAuth consent, invalid grants or failed issuance", async () => {
@@ -2992,6 +3179,54 @@ describe("MCP OAuth grant validation", () => {
     expect(res.status).toBe(400);
     expect((await res.json()).error).toBe("invalid_grant");
     expect(refreshRows.get(issued.refresh_token)?.revokedAt).toBeTruthy();
+  });
+
+  it("reports each token outcome with its reason, grant type and client kind", async () => {
+    const { clientId, code } = await authorizedCode();
+    const issued = await (await exchange(clientId, code)).json();
+    const grants = () =>
+      trackedCalls((name) => name === "$mcp_token_grant").map(
+        ([, props]) => props,
+      );
+    expect(grants()).toEqual([
+      expect.objectContaining({
+        $mcp_oauth_grant_type: "authorization_code",
+        $mcp_oauth_outcome: "success",
+        $mcp_oauth_status: 200,
+        $mcp_client_kind: "dcr",
+      }),
+    ]);
+    expect(grants()[0]).not.toHaveProperty("$mcp_oauth_reason");
+
+    checkCredentialOrgMembershipMock.mockResolvedValue("unavailable");
+    await refresh(clientId, issued.refresh_token);
+    checkCredentialOrgMembershipMock.mockResolvedValue("not-member");
+    await refresh(clientId, issued.refresh_token);
+    await refresh(clientId, "never-issued-refresh-token");
+    await exchange(clientId, "never-issued-code");
+
+    expect(grants().slice(1)).toEqual([
+      expect.objectContaining({
+        $mcp_oauth_grant_type: "refresh_token",
+        $mcp_oauth_outcome: "server_error",
+        $mcp_oauth_reason: "membership_unavailable",
+        $mcp_oauth_status: 503,
+      }),
+      expect.objectContaining({
+        $mcp_oauth_outcome: "invalid_grant",
+        $mcp_oauth_reason: "not_a_member",
+        $mcp_oauth_status: 400,
+      }),
+      expect.objectContaining({
+        $mcp_oauth_outcome: "invalid_grant",
+        $mcp_oauth_reason: "unknown_or_revoked_refresh_token",
+      }),
+      expect.objectContaining({
+        $mcp_oauth_grant_type: "authorization_code",
+        $mcp_oauth_outcome: "invalid_grant",
+        $mcp_oauth_reason: "invalid_or_expired_code",
+      }),
+    ]);
   });
 
   it("answers a retryable 503 and leaves the refresh token untouched when membership cannot be checked", async () => {

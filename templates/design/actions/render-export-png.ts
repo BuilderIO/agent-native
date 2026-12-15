@@ -1,4 +1,14 @@
 import { defineAction, fail } from "@agent-native/core/action";
+import { hydrateOwnedImageUrl } from "@agent-native/core/file-upload";
+import {
+  deleteStagedUploads,
+  getStagedUploadReadUrl,
+  getTransportCeilingBytes,
+  isStagedUploadHandle,
+  readStagedUpload,
+  stageServerBytes,
+  StagedUploadError,
+} from "@agent-native/core/staged-upload";
 import { imageSize } from "image-size";
 import { parse as parseHtml } from "parse5";
 import { z } from "zod";
@@ -8,16 +18,28 @@ import {
   launchChromium,
 } from "../server/lib/playwright-runtime.js";
 import { degradeWideColorsInHtml } from "../shared/export-color-fallback.js";
+import {
+  EXPORT_EMBEDDED_IMAGE_MAX_PIXELS,
+  EXPORT_RENDER_MAX_PIXELS,
+  EXPORT_RENDER_MAX_SIDE,
+  EXPORT_RESOURCE_KEY_PATTERN,
+  EXPORT_RESOURCE_PLACEHOLDER_PREFIX,
+  exportResourceKeyFromUrl,
+  MAX_EXPORT_REQUEST_BYTES,
+  MAX_EXPORT_RESOURCE_BYTES,
+  MAX_EXPORT_RESOURCES,
+  MAX_EXPORT_STREAMED_PNG_BYTES,
+  MAX_EXPORT_TOTAL_BYTES,
+  type ExportResourceReference,
+} from "../shared/export-limits.js";
 import { parseSrcset } from "../shared/srcset.js";
 
-const MAX_RENDER_SIDE = 16_384;
-const MAX_RENDER_PIXELS = 64 * 1024 * 1024;
-const MAX_RENDER_REQUEST_BYTES = 5_000_000;
-const MAX_RENDER_RESPONSE_BYTES = 20_000_000;
+const MAX_RENDER_SIDE = EXPORT_RENDER_MAX_SIDE;
+const MAX_RENDER_PIXELS = EXPORT_RENDER_MAX_PIXELS;
 const MAX_RENDER_DURATION_MS = 45_000;
-const MAX_DATA_IMAGE_PIXELS = 32 * 1024 * 1024;
-const MAX_DATA_RESOURCES = 256;
-const MAX_DATA_RESOURCE_BYTES = 4_000_000;
+const MAX_DATA_IMAGE_PIXELS = EXPORT_EMBEDDED_IMAGE_MAX_PIXELS;
+const MAX_DATA_RESOURCES = MAX_EXPORT_RESOURCES;
+const RESOURCE_READ_CONCURRENCY = 4;
 // ponytail: process-wide cap; add per-account admission if measured throughput needs it.
 const MAX_CONCURRENT_RENDER_REQUESTS = 2;
 
@@ -295,68 +317,61 @@ function readImageDimensions(bytes: Buffer): {
   }
 }
 
-function validateEmbeddedDataResources(html: string): Set<string> {
-  const safeUrls = new Set<string>();
-  const pendingUrls = findSnapshotDataUrls(html);
-  const seenUrls = new Set<string>();
+type ExportResource = { mimeType: string; bytes: Buffer };
+
+function bareMimeType(mimeType: string): string {
+  return (mimeType.split(";", 1)[0] ?? "").trim().toLowerCase();
+}
+
+function isFontMimeType(mimeType: string): boolean {
+  return (
+    mimeType.startsWith("font/") ||
+    /^application\/(?:font-|x-font-|vnd\.ms-fontobject)/.test(mimeType)
+  );
+}
+
+function createResourceValidator() {
+  const safeDataUrls = new Set<string>();
+  const seenDataUrls = new Set<string>();
+  const pendingDataUrls: string[] = [];
+  let totalBytes = 0;
   let totalImagePixels = 0;
 
-  while (pendingUrls.length > 0) {
-    const url = pendingUrls.pop()!;
-    const key = dataUrlKey(url);
-    if (seenUrls.has(key)) continue;
-    seenUrls.add(key);
-    if (seenUrls.size > MAX_DATA_RESOURCES) {
-      fail("PNG export contains too many embedded resources.", {
-        errorCode: "export_too_large",
-        statusCode: 413,
-      });
-    }
-
-    const resource = decodeDataUrl(key);
-    if (!resource) {
-      fail("PNG export snapshot contains an invalid embedded resource.", {
-        errorCode: "export_resources_unavailable",
-        statusCode: 424,
-      });
-    }
-    if (
-      resource.mimeType.startsWith("font/") ||
-      /^application\/(?:font-|x-font-|vnd\.ms-fontobject)/.test(
-        resource.mimeType,
-      )
-    ) {
-      if (resource.bytes.byteLength > MAX_DATA_RESOURCE_BYTES) {
-        fail("PNG export contains an embedded resource over the 4 MB limit.", {
-          errorCode: "export_too_large",
+  function checkResource({ mimeType, bytes }: ExportResource): boolean {
+    if (bytes.byteLength > MAX_EXPORT_RESOURCE_BYTES) {
+      fail(
+        `PNG export contains a file over the ${MAX_EXPORT_RESOURCE_BYTES / 1024 / 1024} MB per-file limit.`,
+        {
+          errorCode: "export_file_too_large",
           statusCode: 413,
-        });
-      }
-      safeUrls.add(key);
-      continue;
+          details: { limitBytes: MAX_EXPORT_RESOURCE_BYTES },
+        },
+      );
     }
-    if (resource.mimeType === "text/css") {
-      if (resource.bytes.byteLength > MAX_DATA_RESOURCE_BYTES) {
-        fail("PNG export contains an embedded resource over the 4 MB limit.", {
-          errorCode: "export_too_large",
-          statusCode: 413,
-        });
-      }
-      safeUrls.add(key);
+    totalBytes += bytes.byteLength;
+    if (totalBytes > MAX_EXPORT_TOTAL_BYTES) {
+      fail(
+        `PNG export resources exceed the ${MAX_EXPORT_TOTAL_BYTES / 1024 / 1024} MB total limit.`,
+        { errorCode: "export_too_large", statusCode: 413 },
+      );
+    }
+    const type = bareMimeType(mimeType);
+    if (isFontMimeType(type)) return true;
+    if (type === "text/css") {
       const nestedUrls = new Set<string>();
-      addDataUrls(resource.bytes.toString("utf8"), nestedUrls);
-      pendingUrls.push(...nestedUrls);
-      continue;
+      addDataUrls(bytes.toString("utf8"), nestedUrls);
+      pendingDataUrls.push(...nestedUrls);
+      return true;
     }
-    if (!resource.mimeType.startsWith("image/")) continue;
+    if (!type.startsWith("image/")) return false;
 
-    const dimensions = readImageDimensions(resource.bytes);
+    const dimensions = readImageDimensions(bytes);
     const expectedType =
-      resource.mimeType === "image/jpeg"
+      type === "image/jpeg"
         ? "jpg"
-        : resource.mimeType === "image/svg+xml"
+        : type === "image/svg+xml"
           ? "svg"
-          : resource.mimeType.slice("image/".length);
+          : type.slice("image/".length);
     if (
       !dimensions ||
       dimensions.type !== expectedType ||
@@ -389,21 +404,265 @@ function validateEmbeddedDataResources(html: string): Set<string> {
         },
       );
     }
-    safeUrls.add(key);
     if (dimensions.type === "svg") {
-      pendingUrls.push(
-        ...findSnapshotDataUrls(resource.bytes.toString("utf8")),
-      );
+      pendingDataUrls.push(...findSnapshotDataUrls(bytes.toString("utf8")));
     }
+    return true;
   }
 
-  return safeUrls;
+  return {
+    addHtml(html: string): void {
+      pendingDataUrls.push(...findSnapshotDataUrls(html));
+    },
+    addResource(resource: ExportResource): void {
+      if (!checkResource(resource)) {
+        fail("PNG export resource has a type the renderer cannot load.", {
+          errorCode: "export_resources_unavailable",
+          statusCode: 424,
+        });
+      }
+    },
+    safeDataUrls(): Set<string> {
+      for (
+        let url = pendingDataUrls.pop();
+        url !== undefined;
+        url = pendingDataUrls.pop()
+      ) {
+        const key = dataUrlKey(url);
+        if (seenDataUrls.has(key)) continue;
+        seenDataUrls.add(key);
+        if (seenDataUrls.size > MAX_DATA_RESOURCES) {
+          fail("PNG export contains too many embedded resources.", {
+            errorCode: "export_too_large",
+            statusCode: 413,
+          });
+        }
+        const resource = decodeDataUrl(key);
+        if (!resource) {
+          fail("PNG export snapshot contains an invalid embedded resource.", {
+            errorCode: "export_resources_unavailable",
+            statusCode: 424,
+          });
+        }
+        if (checkResource(resource)) safeDataUrls.add(key);
+      }
+      return safeDataUrls;
+    },
+  };
+}
+
+async function mapBounded<T, R>(
+  items: readonly T[],
+  map: (item: T) => Promise<R>,
+): Promise<R[]> {
+  const results: R[] = new Array(items.length);
+  const queue = items.map((item, index) => ({ item, index }));
+  await Promise.all(
+    Array.from(
+      { length: Math.min(RESOURCE_READ_CONCURRENCY, items.length) },
+      async () => {
+        for (let next = queue.shift(); next; next = queue.shift()) {
+          results[next.index] = await map(next.item);
+        }
+      },
+    ),
+  );
+  return results;
+}
+
+async function resolveOwnedResources(
+  references: readonly ExportResourceReference[],
+): Promise<Map<string, ExportResource>> {
+  const owned = references.filter(
+    (reference): reference is { key: string; ownedUrl: string } =>
+      "ownedUrl" in reference,
+  );
+  const results = await mapBounded(owned, async (reference) => ({
+    key: reference.key,
+    result: await hydrateOwnedImageUrl(reference.ownedUrl),
+  }));
+  const refusedKeys = results
+    .filter(({ result }) => result.kind !== "hydrated")
+    .map(({ key }) => key);
+  if (refusedKeys.length > 0) {
+    fail("PNG export storage could not read one or more uploaded images.", {
+      errorCode: "export_owned_resource_refused",
+      statusCode: 424,
+      details: { refusedKeys },
+    });
+  }
+  const resolved = new Map<string, ExportResource>();
+  for (const { key, result } of results) {
+    if (result.kind !== "hydrated") continue;
+    resolved.set(key, {
+      mimeType: result.mediaType,
+      bytes: Buffer.from(
+        result.dataUrl.slice(result.dataUrl.indexOf(",") + 1),
+        "base64",
+      ),
+    });
+  }
+  return resolved;
+}
+
+function failStagedUpload(error: unknown): never {
+  if (!(error instanceof StagedUploadError)) throw error;
+  switch (error.kind) {
+    case "storage_unavailable":
+      fail("PNG export needs file storage to read staged uploads.", {
+        errorCode: "export_storage_unavailable",
+        statusCode: 503,
+      });
+    case "too_large":
+      fail(
+        `PNG export contains a file over the ${MAX_EXPORT_RESOURCE_BYTES / 1024 / 1024} MB per-file limit.`,
+        {
+          errorCode: "export_file_too_large",
+          statusCode: 413,
+          details: { limitBytes: MAX_EXPORT_RESOURCE_BYTES },
+        },
+      );
+    case "quota_exceeded":
+      fail("PNG export staged uploads exceed the storage quota.", {
+        errorCode: "export_too_large",
+        statusCode: 413,
+      });
+    case "expired":
+    case "forbidden":
+    case "hash_mismatch":
+    case "incomplete":
+    case "invalid_request":
+    case "not_found":
+      fail(`PNG export staged upload is unavailable (${error.kind}).`, {
+        errorCode: "export_resources_unavailable",
+        statusCode: 424,
+      });
+  }
+}
+
+async function resolveStagedResources(
+  handles: ReadonlyArray<{ key: string; handle: string }>,
+): Promise<Map<string, ExportResource>> {
+  const results = await mapBounded(handles, async ({ key, handle }) => {
+    try {
+      const upload = await readStagedUpload(handle);
+      return { key, mimeType: upload.mimeType, bytes: upload.bytes };
+    } catch (error) {
+      failStagedUpload(error);
+    }
+  });
+  return new Map(
+    results.map(({ key, mimeType, bytes }) => [key, { mimeType, bytes }]),
+  );
+}
+
+async function resolveSnapshotHtml(
+  inlineHtml: string | undefined,
+  htmlHandle: string | undefined,
+): Promise<string> {
+  if ((inlineHtml === undefined) === (htmlHandle === undefined)) {
+    fail("PNG export needs exactly one of html or htmlHandle.", {
+      errorCode: "export_resources_unavailable",
+      statusCode: 400,
+    });
+  }
+  if (inlineHtml !== undefined) return inlineHtml;
+  if (!isStagedUploadHandle(htmlHandle)) {
+    fail("PNG export HTML handle is not a staged upload.", {
+      errorCode: "export_resources_unavailable",
+      statusCode: 400,
+    });
+  }
+  let upload: Awaited<ReturnType<typeof readStagedUpload>>;
+  try {
+    upload = await readStagedUpload(htmlHandle);
+  } catch (error) {
+    failStagedUpload(error);
+  }
+  if (upload.mimeType.split(";")[0]?.trim() !== "text/html") {
+    fail("PNG export HTML handle does not hold HTML.", {
+      errorCode: "export_resources_unavailable",
+      statusCode: 400,
+    });
+  }
+  if (upload.byteLength > MAX_EXPORT_RESOURCE_BYTES) {
+    fail("PNG export HTML is over the per-file limit.", {
+      errorCode: "export_file_too_large",
+      statusCode: 413,
+      details: { limitBytes: MAX_EXPORT_RESOURCE_BYTES },
+    });
+  }
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(upload.bytes);
+  } catch {
+    // coercion-ok: a decode failure becomes a typed 400, never a partial snapshot.
+    fail("PNG export HTML is not valid UTF-8.", {
+      errorCode: "export_resources_unavailable",
+      statusCode: 400,
+    });
+  }
+}
+
+function streamPng(png: Buffer): Response {
+  const body = new ReadableStream<Uint8Array>({
+    start(controller) {
+      controller.enqueue(png);
+      controller.close();
+    },
+  });
+  return new Response(body, {
+    headers: {
+      "Content-Type": "image/png",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+}
+
+async function deliverPng(
+  png: Buffer,
+): Promise<Response | { downloadUrl: string; expiresAt: string }> {
+  const ceiling = getTransportCeilingBytes();
+  if (ceiling === null || png.byteLength <= ceiling) return streamPng(png);
+  const canStream = png.byteLength <= MAX_EXPORT_STREAMED_PNG_BYTES;
+  let handle: string;
+  try {
+    ({ handle } = await stageServerBytes(png, {
+      purpose: "design-export-png",
+      mimeType: "image/png",
+    }));
+  } catch (error) {
+    if (!(error instanceof StagedUploadError)) throw error;
+    if (error.kind === "quota_exceeded") {
+      if (canStream) return streamPng(png);
+      throw error;
+    }
+    if (error.kind !== "storage_unavailable") throw error;
+    if (canStream) return streamPng(png);
+    fail("PNG export needs file storage to return an image this large.", {
+      errorCode: "export_storage_unavailable",
+      statusCode: 503,
+    });
+  }
+  const link = await getStagedUploadReadUrl(handle, {
+    contentType: "image/png",
+  });
+  if (!link) {
+    await deleteStagedUploads([handle]);
+    if (canStream) return streamPng(png);
+    fail("PNG export exceeds the maximum download size.", {
+      errorCode: "export_too_large",
+      statusCode: 413,
+    });
+  }
+  return { downloadUrl: link.url, expiresAt: link.expiresAt };
 }
 
 export default defineAction({
   description: "Render a self-contained Design export snapshot as a PNG.",
   schema: z.object({
-    html: z.string().min(1),
+    html: z.string().min(1).optional(),
+    htmlHandle: z.string().min(1).max(1024).optional(),
     width: z.number().int().min(1).max(MAX_RENDER_SIDE),
     height: z.number().int().min(1).max(MAX_RENDER_SIDE),
     scale: z.number().min(0.1).max(4),
@@ -415,16 +674,70 @@ export default defineAction({
         height: z.number().min(1).max(MAX_RENDER_SIDE),
       })
       .optional(),
+    resources: z
+      .array(
+        z.union([
+          z
+            .object({
+              key: z.string().regex(EXPORT_RESOURCE_KEY_PATTERN),
+              ownedUrl: z.string().url().max(4096),
+            })
+            .strict(),
+          z
+            .object({
+              key: z.string().regex(EXPORT_RESOURCE_KEY_PATTERN),
+              handle: z.string().min(1).max(1024),
+            })
+            .strict(),
+        ]),
+      )
+      .max(MAX_DATA_RESOURCES)
+      .optional(),
   }),
   readOnly: true,
   uiOnly: true,
   agentTool: false,
-  maxBodyBytes: MAX_RENDER_REQUEST_BYTES,
+  maxBodyBytes: MAX_EXPORT_REQUEST_BYTES,
   http: { method: "POST" },
-  run: async ({ html, width, height, scale, clip }) => {
+  run: async ({
+    html: inlineHtml,
+    htmlHandle,
+    width,
+    height,
+    scale,
+    clip,
+    resources = [],
+  }) => {
     assertRasterSize(width, height, scale);
     if (clip) assertRasterSize(clip.width, clip.height, scale);
-    const safeDataResources = validateEmbeddedDataResources(html);
+    const html = await resolveSnapshotHtml(inlineHtml, htmlHandle);
+    if (new Set(resources.map(({ key }) => key)).size !== resources.length) {
+      fail("PNG export resource keys must be unique.", {
+        errorCode: "export_resources_unavailable",
+        statusCode: 400,
+      });
+    }
+    const stagedHandles = resources.filter(
+      (reference): reference is { key: string; handle: string } =>
+        "handle" in reference,
+    );
+    if (!stagedHandles.every(({ handle }) => isStagedUploadHandle(handle))) {
+      fail("PNG export resource handle is not a staged upload.", {
+        errorCode: "export_resources_unavailable",
+        statusCode: 400,
+      });
+    }
+
+    const placeholderResources = await resolveOwnedResources(resources);
+    for (const [key, resource] of await resolveStagedResources(stagedHandles)) {
+      placeholderResources.set(key, resource);
+    }
+    const validator = createResourceValidator();
+    validator.addHtml(html);
+    for (const resource of placeholderResources.values()) {
+      validator.addResource(resource);
+    }
+    const safeDataResources = validator.safeDataUrls();
 
     const releaseRenderSlot = acquireRenderSlot();
     const lease = acquireBrowser();
@@ -450,7 +763,9 @@ export default defineAction({
       }, MAX_RENDER_DURATION_MS);
     });
 
-    const render = async (): Promise<Response> => {
+    const render = async (): Promise<
+      Response | { downloadUrl: string; expiresAt: string }
+    > => {
       let operationFailed = false;
       try {
         const browser = await lease.promise;
@@ -469,8 +784,28 @@ export default defineAction({
 
         const externalRequests: string[] = [];
         let rejectedDataRequests = 0;
+        let unknownPlaceholderRequests = 0;
         await context.route("**/*", async (route) => {
           const url = route.request().url();
+          if (url.startsWith(EXPORT_RESOURCE_PLACEHOLDER_PREFIX)) {
+            const key = exportResourceKeyFromUrl(url);
+            const resource = key ? placeholderResources.get(key) : undefined;
+            if (!resource) {
+              unknownPlaceholderRequests += 1;
+              await route.abort("blockedbyclient");
+              return;
+            }
+            await route.fulfill({
+              status: 200,
+              contentType: resource.mimeType,
+              body: resource.bytes,
+              headers: {
+                "Access-Control-Allow-Origin": "*",
+                "Cache-Control": "no-store",
+              },
+            });
+            return;
+          }
           if (url.toLowerCase().startsWith("data:")) {
             if (!safeDataResources.has(dataUrlKey(url))) {
               rejectedDataRequests += 1;
@@ -531,7 +866,8 @@ export default defineAction({
           missingResources.brokenImages.length > 0 ||
           missingResources.failedFonts.length > 0 ||
           missingResources.loadingFonts.length > 0 ||
-          rejectedDataRequests > 0
+          rejectedDataRequests > 0 ||
+          unknownPlaceholderRequests > 0
         ) {
           const failures = [
             `external=${externalRequests.length}`,
@@ -540,6 +876,7 @@ export default defineAction({
             `fonts=${missingResources.failedFonts.length}`,
             `loadingFonts=${missingResources.loadingFonts.length}`,
             `blockedDataResources=${rejectedDataRequests}`,
+            `unknownPlaceholders=${unknownPlaceholderRequests}`,
           ].join(",");
           fail(
             `PNG export snapshot has resources that could not be rendered exactly (${failures}).`,
@@ -575,25 +912,7 @@ export default defineAction({
         });
         const dimensions = readPngDimensions(png);
         assertRasterSize(dimensions.width, dimensions.height, 1);
-        if (png.byteLength > MAX_RENDER_RESPONSE_BYTES) {
-          fail("PNG export exceeds the maximum download size.", {
-            errorCode: "export_too_large",
-            statusCode: 413,
-          });
-        }
-        const body = new ReadableStream<Uint8Array>({
-          start(controller) {
-            controller.enqueue(png);
-            controller.close();
-          },
-        });
-        return new Response(body, {
-          headers: {
-            "Content-Type": "image/png",
-            "Cache-Control": "no-store",
-            "X-Content-Type-Options": "nosniff",
-          },
-        });
+        return await deliverPng(png);
       } catch (error) {
         operationFailed = true;
         throw error;

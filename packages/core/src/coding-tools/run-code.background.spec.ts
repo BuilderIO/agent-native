@@ -24,6 +24,7 @@ const rawClient = {
 };
 
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => rawClient,
   isProductionServerlessFunctionRuntime: () => false,
   retryOnDdlRace: (fn: () => unknown) => fn(),
@@ -73,7 +74,7 @@ const { __resetStoreLedgerSnapshotForTests } =
   await import("../db/store-registry.js");
 
 beforeEach(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   await pglite.exec(`
     CREATE TABLE organizations (id TEXT PRIMARY KEY, identity_authority TEXT, identity_id TEXT);
     CREATE TABLE org_members (org_id TEXT, email TEXT, role TEXT, federation_removal_pending_at BIGINT);
@@ -186,6 +187,21 @@ describe("run-code background param", () => {
 
     const updated = await getSandboxExecutionInternal(enqueued.executionId);
     expect(updated!.allowedActionNames).toEqual(["run-code"]);
+  });
+
+  it("keeps the caller and protocol that queued background code", async () => {
+    serverless = true;
+    const entry = createRunCodeEntry(makeActions);
+
+    const enqueued = JSON.parse(
+      (await entry.run(
+        { code: "console.log(1)", background: true as never },
+        { ...ctx, caller: "a2a", networkProtocol: "a2a" },
+      )) as string,
+    );
+
+    const row = await getSandboxExecutionInternal(enqueued.executionId);
+    expect(row).toMatchObject({ caller: "a2a", networkProtocol: "a2a" });
   });
 
   it("dispatches to the processor route instead of running inline on serverless", async () => {

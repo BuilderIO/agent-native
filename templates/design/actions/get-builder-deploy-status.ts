@@ -4,6 +4,7 @@ import { assertAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
 import { isFullAppBuildingEnabled } from "../server/lib/full-app-lab.js";
+import { withOwnerBuilderAccess } from "../server/lib/owner-access.js";
 import "../server/db/index.js";
 import { readFusionApp } from "../shared/full-app.js";
 
@@ -23,6 +24,7 @@ export default defineAction({
   readOnly: true,
   dedupe: false,
   http: { method: "GET" },
+  mcpTool: "search",
   run: async ({ designId }, ctx) => {
     if (!(await isFullAppBuildingEnabled(ctx))) {
       fail("Full app building is not enabled", {
@@ -48,10 +50,10 @@ export default defineAction({
       );
     }
 
-    const deploys = await getFusionDeploys({
-      projectId: fusionApp.projectId,
-      deployId: fusionApp.lastDeployId,
-    });
+    const { projectId, lastDeployId: deployId } = fusionApp;
+    const deploys = await withOwnerBuilderAccess(designId, () =>
+      getFusionDeploys({ projectId, deployId }),
+    );
     const deploy = deploys[0];
     const status =
       asString(deploy?.status) ?? fusionApp.lastDeployStatus ?? "unknown";

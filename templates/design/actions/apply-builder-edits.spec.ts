@@ -44,6 +44,15 @@ vi.mock("../server/lib/full-app-lab.js", () => ({
     isFullAppBuildingEnabled(...args),
 }));
 
+vi.mock("../server/lib/an-studio.js", () => ({
+  isAnStudioEnabled: async () => false,
+}));
+
+vi.mock("../server/lib/an-studio-limits.js", () => ({
+  assertWithinCreditLimits: vi.fn(),
+  recordBranchCredits: vi.fn(),
+}));
+
 vi.mock("nanoid", () => ({ nanoid: () => "batch_123" }));
 
 let pendingRows: Array<Record<string, unknown>> = [];

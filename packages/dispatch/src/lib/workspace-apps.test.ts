@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   navigateToWorkspaceApp,
@@ -57,7 +57,8 @@ describe("workspaceAppDirectHref", () => {
     ).toBe("https://workspace.example.test/atlas/emails?status=failed#latest");
   });
 
-  it("preserves hosted URL search and hash when the target omits them", () => {
+  it("drops search and hash stored on an address the target omits", () => {
+    // oracle-change: registry urls are bare app addresses now (ENG-14478).
     expect(
       workspaceAppDirectHref(
         {
@@ -66,7 +67,7 @@ describe("workspaceAppDirectHref", () => {
         },
         "/home",
       ),
-    ).toBe("https://workspace.example.test/atlas/home?tenant=acme#shell");
+    ).toBe("https://workspace.example.test/atlas/home");
   });
 
   it("does not duplicate a mount path already present in the target", () => {
@@ -76,6 +77,16 @@ describe("workspaceAppDirectHref", () => {
         "/atlas",
       ),
     ).toBe("https://workspace.example.test/atlas");
+    expect(
+      workspaceAppDirectHref(
+        { path: "/decks-2", url: "https://workspace.example.test/decks-2" },
+        "/decks-2/docs/abc",
+      ),
+    ).toBe("https://workspace.example.test/decks-2/docs/abc");
+    // oracle-change: doubled registry addresses are no longer produced, so they are not collapsed.
+    expect(
+      workspaceAppDirectHref({ path: "/decks-2" }, "/decks-2/docs?slide=1"),
+    ).toBe("/decks-2/docs?slide=1");
   });
 
   it("resolves a mounted relative app path", () => {
@@ -84,13 +95,13 @@ describe("workspaceAppDirectHref", () => {
     );
   });
 
-  it("falls back to a safe mount path when the app URL is invalid", () => {
+  it("refuses an app whose address is invalid instead of guessing from its path", () => {
     expect(
       workspaceAppDirectHref(
         { path: "/atlas", url: "javascript:alert(1)" },
         "/",
       ),
-    ).toBe("/atlas");
+    ).toBeNull();
   });
 
   it("rejects an unsafe target path", () => {
@@ -205,6 +216,45 @@ describe("navigateToWorkspaceApp", () => {
     });
 
     expect(navigateToWorkspaceApp("/mail")).toBe(false);
+  });
+
+  it("replaces Dispatch's own history entry when asked", () => {
+    const replace = vi
+      .spyOn(window.location, "replace")
+      .mockImplementation(() => {});
+    try {
+      expect(navigateToWorkspaceApp("/mail/inbox", { replace: true })).toBe(
+        true,
+      );
+      expect(replace).toHaveBeenCalledWith(
+        new URL("/mail/inbox", window.location.href).href,
+      );
+    } finally {
+      replace.mockRestore();
+    }
+  });
+
+  it("still pushes a Builder top window when asked to replace", () => {
+    const replace = vi.fn();
+    const topWindow = {
+      location: { href: "", replace },
+    } as unknown as Window;
+    window.history.replaceState({}, "", "/?builder.preview=interact");
+    Object.defineProperty(window, "parent", {
+      configurable: true,
+      value: {},
+    });
+    Object.defineProperty(window, "top", {
+      configurable: true,
+      value: topWindow,
+    });
+
+    navigateToWorkspaceApp("/mail", { replace: true });
+
+    expect(replace).not.toHaveBeenCalled();
+    expect(topWindow.location.href).toBe(
+      new URL("/mail", window.location.href).href,
+    );
   });
 
   it("rejects non-http navigation targets", () => {

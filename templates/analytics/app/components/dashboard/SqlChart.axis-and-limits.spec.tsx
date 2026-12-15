@@ -44,14 +44,17 @@ vi.mock("@agent-native/toolkit/app/extensions", () => ({
   isExtensionApiPath: () => false,
 }));
 
+import type { SqlPanel } from "@agent-native/toolkit/dashboard/sql-dashboard-types";
 import {
   APP_SERIES_COLORS,
   UNKNOWN_APP_COLOR,
-} from "@shared/tokens/app-series-colors";
+} from "@agent-native/toolkit/dashboard/tokens/app-series-colors";
 
-import type { SqlPanel } from "@/pages/adhoc/sql-dashboard/types";
-
-import { SqlChart, sortTooltipPayloadItems, tableFillColumn } from "./SqlChart";
+import {
+  SqlChart,
+  sortTooltipPayloadItems,
+  tableFillColumn,
+} from "./SqlChartQuery";
 
 const CHART_SIZE = { width: 640, height: 320 };
 
@@ -348,7 +351,9 @@ describe("SqlChart axis labels, series order and point limits", () => {
     // The fill column: max-width 0 keeps its text out of the table's minimum
     // width, so it takes only the width the other columns leave.
     expect(cells[0]?.style.maxWidth).toMatch(/^0(px)?$/);
-    expect(cells[0]?.style.minWidth).toBe("96px");
+    expect(cells[0]?.style.minWidth).toBe(
+      "min(96px, var(--table-pinned-max, 96px))",
+    );
 
     const link = cells[1]?.querySelector("a");
     expect(link?.className).toContain("truncate");
@@ -402,10 +407,14 @@ describe("SqlChart axis labels, series order and point limits", () => {
       "180px",
       "1px",
     ]);
-    expect(headers[0]?.style.minWidth).toBe("140px");
+    expect(headers[0]?.style.minWidth).toBe(
+      "min(140px, var(--table-pinned-max, 140px))",
+    );
     const cells = [...container.querySelectorAll("tbody td")] as HTMLElement[];
     expect(cells[0]?.style.maxWidth).toMatch(/^0(px)?$/);
-    expect(cells[0]?.style.minWidth).toBe("140px");
+    expect(cells[0]?.style.minWidth).toBe(
+      "min(140px, var(--table-pinned-max, 140px))",
+    );
     expect(cells[1]?.style.width).toBe("180px");
     expect(cells[1]?.style.maxWidth).toBe("180px");
     const note = cells[1]?.querySelector("span.truncate");

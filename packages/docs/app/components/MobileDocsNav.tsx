@@ -10,11 +10,12 @@ import { Link, useLocation } from "react-router";
 import { comparableDocsPath } from "./docs-locale";
 import { getDocsNavItems, getDocsNavSections } from "./docsNavItems";
 import {
-  ALWAYS_OPEN_SECTION_INDEX,
   getActiveDocsNavGroupId,
   getActiveDocsNavSectionId,
+  groupContainsActive,
   isDocsNavGroupItem,
   isDocsNavItemActive,
+  sectionContainsActive,
 } from "./docsNavState";
 
 const DESKTOP_NAV_QUERY = "(min-width: 1024px)";
@@ -93,7 +94,7 @@ export default function MobileDocsNav() {
         <nav className="mobile-docs-nav-dropdown">
           <ul className="mobile-docs-nav-list">
             {navSections.map((section, index) => {
-              const isAlwaysOpen = index === ALWAYS_OPEN_SECTION_INDEX;
+              const isAlwaysOpen = Boolean(section.open);
               const isOpen = isAlwaysOpen || openSectionId === section.id;
               const sectionId = `mobile-docs-nav-section-${index}`;
 
@@ -107,6 +108,11 @@ export default function MobileDocsNav() {
                     <button
                       type="button"
                       className="docs-sidebar-section-trigger"
+                      data-active-descendant={
+                        sectionContainsActive(section, location.pathname)
+                          ? "true"
+                          : undefined
+                      }
                       aria-expanded={isOpen}
                       aria-controls={sectionId}
                       onClick={() =>
@@ -147,6 +153,11 @@ export default function MobileDocsNav() {
                               <button
                                 type="button"
                                 className="sidebar-link sidebar-group-trigger mobile-docs-nav-group-trigger"
+                                data-active-descendant={
+                                  groupContainsActive(item, location.pathname)
+                                    ? "true"
+                                    : undefined
+                                }
                                 aria-expanded={groupOpen}
                                 aria-controls={groupClipId}
                                 tabIndex={isOpen ? undefined : -1}

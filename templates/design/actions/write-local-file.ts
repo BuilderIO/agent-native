@@ -18,7 +18,7 @@
  *     and re-grant write consent.
  */
 
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, fail } from "@agent-native/core/action";
 import { assertAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
@@ -29,7 +29,6 @@ import {
   resolveLocalhostConnectionScope,
 } from "../server/lib/localhost-connection.js";
 import { verifyWriteGrant } from "../server/lib/verify-write-grant.js";
-import { localhostBridgeRelayStep } from "./motion-localhost-relay.js";
 import {
   createLocalhostBridgeRelay,
   isLocalhostBridgeRelayRequest,
@@ -200,6 +199,7 @@ export default defineAction({
           "false only for legacy writes or deliberate new-file creation.",
       ),
   }),
+  mcpTool: "search",
   run: async (
     {
       designId,
@@ -264,7 +264,6 @@ export default defineAction({
     const bridgeToken = connection.bridgeToken || grant.bridgeToken;
 
     if (isLocalhostBridgeRelayRequest(ctx)) {
-      const step = localhostBridgeRelayStep(ctx);
       const operation = content !== undefined ? "write-file" : "apply-edit";
       const expectedVersionFields = {
         ...(expectedVersionHash === undefined ? {} : { expectedVersionHash }),
@@ -291,25 +290,7 @@ export default defineAction({
           designId,
           connectionId,
           relPath,
-          ...(step
-            ? {
-                step,
-                payload:
-                  content !== undefined
-                    ? {
-                        relPath,
-                        content,
-                        ...expectedVersionFields,
-                      }
-                    : {
-                        relPath,
-                        patch,
-                        ...expectedVersionFields,
-                      },
-              }
-            : {}),
         },
-        context: ctx,
         bridgeToken,
         rootPath: connection.rootPath,
         bridgeRequest,
@@ -330,8 +311,9 @@ export default defineAction({
       });
       if (!res.ok) {
         if (res.status === 409) {
-          throw new Error(
+          fail(
             `version conflict: "${relPath}" changed on disk since it was last read.`,
+            { errorCode: "local_file_version_conflict", statusCode: 409 },
           );
         }
         const errText = await res.text().catch(() => res.statusText);
@@ -362,8 +344,9 @@ export default defineAction({
       });
       if (!applyRes.ok) {
         if (applyRes.status === 409) {
-          throw new Error(
+          fail(
             `version conflict: "${relPath}" changed on disk since it was last read.`,
+            { errorCode: "local_file_version_conflict", statusCode: 409 },
           );
         }
         const errText = await applyRes.text().catch(() => applyRes.statusText);

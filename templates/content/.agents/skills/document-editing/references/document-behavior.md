@@ -60,9 +60,32 @@ the markdown.
 
 ## Versions
 
-`list-document-versions` / `restore-document-version` operate on saved
-document versions. There is no diff view — restoring replaces the current
-content with the selected version's content wholesale.
+Content saves a page's versions on its own as people and agents edit; they
+show under Version history. `list-document-versions` lists them newest first,
+and `restore-document-version` puts one back, replacing the current title and
+body wholesale (the current state stays in history).
+`undo-document-change` takes back one History entry instead, such as one
+agent's edits, and keeps every change made since; see SKILL.md.
+
+A version can carry a name, such as "Week of Nov 17", so people and agents can
+find it again:
+
+- `name-document-version` without `versionId` saves the page as it is now as a
+  named version (open editors save first). With `versionId` it names, renames
+  or, with an empty `name`, unnames that saved version. Names are unique on a
+  page, ignoring case, and naming never changes the page. It needs edit
+  access.
+- `list-document-versions --namedOnly true` lists just the named versions.
+- `get-document-history-checkpoint` reads one version's title and body, by
+  `versionId` or by its `versionName`.
+- `compare-document-versions` returns what changed from one version to
+  another, or to the page as last saved when both `to*` fields are left out:
+  the title change and the body's changed lines with a little context. Use it
+  for "what changed since last week's version" instead of reading two whole
+  bodies.
+
+A named version is a label on a moment in the page's history, not a separate
+copy of the page: there is still one current body.
 
 ## Image blocks
 
@@ -133,12 +156,25 @@ using the framework-wide `share-resource` / `unshare-resource` /
 `list-resource-shares` / `set-resource-visibility` actions (`resourceType`
 `document`). See the `sharing` skill for the general access model.
 
-`set-resource-visibility` changes only the requested page — it never cascades
-to child pages, so making a parent public or org-visible cannot widen a child
-that was left private. Set each page's visibility individually. This is
+A page's sub-pages go public with it and leave public with it, as in Notion.
+When `set-resource-visibility` makes a page public, every sub-page under it
+(at any depth, with the same owner, not in the trash) becomes public too, in
+the same all-or-nothing change; when it makes the page private or org-visible
+again, the sub-pages still public follow it, including ones in the trash, so a
+restore can't bring back a public page under a private one. `followersChanged`
+in the result says how many sub-pages changed, and `list-resource-shares` returns
+`publicFollowers` to the page's owner and admins (with `publicFollowersMore`
+when there are more than 500). Tell the user how many sub-pages a public
+change carries. A change that would carry more than 500 is refused with
+`too_many_followers`: change a few sections on their own first, then the
+page. Every other change (private to org and back) touches only the requested
+page, so set those page by page. Sub-pages created later copy their parent's
+visibility when they're made. This is
 distinct from `set-document-discoverability`, whose `includeChildren` option
-controls search/sidebar listing (not link or organization access) and does
-apply to descendants by design.
+controls search/sidebar listing (not link or organization access).
+
+Public pages (`/p/<id>`) carry `noindex`, so search engines don't list them;
+link previews in Slack and elsewhere still work.
 
 Read (`get-document`, `list-documents`, `search-documents`) admits rows the
 current user owns, has been shared on, or that match the resource's

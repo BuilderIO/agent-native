@@ -34,9 +34,12 @@ export interface PageSaveResult {
   contentPersisted: boolean;
   outcome?:
     | "superseded"
+    | "displaced"
     | "abandoned"
     | "pending_preservation"
     | "pending_collaboration_flush";
+  writtenTitle?: string;
+  titleRefused?: true;
   recoveryDraft?: {
     title: string;
     content: string;
@@ -82,7 +85,11 @@ export async function savePageWithRecovery({
   }
 
   if (!result.contentPersisted) {
-    if (result.outcome === "superseded" || result.outcome === "abandoned")
+    if (
+      result.outcome === "superseded" ||
+      result.outcome === "displaced" ||
+      result.outcome === "abandoned"
+    )
       return result;
     await retain(result.recoveryDraft ? null : "conflict", result);
     return result;

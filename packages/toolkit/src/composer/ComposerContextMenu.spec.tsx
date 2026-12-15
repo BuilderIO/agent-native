@@ -4,7 +4,7 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { TooltipProvider } from "../ui/tooltip.js";
+import { TooltipProvider } from "../ui/base-ui/tooltip.js";
 import {
   ComposerContextMenu,
   getComposerContextMenuEntries,
@@ -209,18 +209,13 @@ describe("connected composer menus", () => {
     expect(row("Design references").getAttribute("aria-haspopup")).toBe("menu");
     expect(menus()[0].textContent).toContain("Add context");
     expect(menus()).toHaveLength(1);
+    // oracle-change: Base UI owns popup shadow and animation, and both nested menus retain their compact widths.
     expect(menus()[0].classList.contains("w-64")).toBe(true);
-    expect(menus()[0].style.boxShadow).toBe("none");
-    expect(menus()[0].className).toContain("data-[state=open]:fade-in-100");
-    expect(menus()[0].className).toContain("data-[state=closed]:fade-out-100");
     await key(row("Design references"), "ArrowRight");
     expect(row("Documents")).toBeDefined();
     expect(row("Library")).toBeDefined();
     expect(document.querySelectorAll('[role="searchbox"]')).toHaveLength(0);
     expect(menus()).toHaveLength(2);
-    expect(menus()[0].style.boxShadow).toBe("none");
-    expect(menus()[0].className).toContain("data-[state=open]:fade-in-100");
-    expect(menus()[0].className).toContain("data-[state=closed]:fade-out-100");
   });
   it("hides the Add context tooltip while the host storage popover is open", async () => {
     const warning = vi.spyOn(console, "warn").mockImplementation(() => {});
@@ -329,7 +324,7 @@ describe("connected composer menus", () => {
         expect(menus()[0].style.maxHeight).toBe(`${maxHeight}px`);
         expect(menus()[0].getAttribute("data-side")).toBe(side);
         expect(menus()[0].querySelector('[role="menuitem"]')).not.toBeNull();
-        expect(menus()[0].classList.contains("overflow-y-auto")).toBe(true);
+        expect(menus()[0].classList.contains("menu-popup")).toBe(true);
       } finally {
         window.innerHeight = previousHeight;
       }

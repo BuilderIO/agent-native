@@ -36,6 +36,13 @@ describe("resolveEditorChrome", () => {
     });
   });
 
+  it("opens a standalone design in minimal UI when the launch URL requests it", () => {
+    expect(
+      resolveEditorChrome({ ...standalone, minimalUiRequested: true })
+        .minimalUiByDefault,
+    ).toBe(true);
+  });
+
   it.each([
     ["with embed auth", { embedded: true }],
     ["without embed auth", { embedded: false }],
@@ -65,22 +72,10 @@ describe("resolveEditorChrome", () => {
   });
 });
 
+// oracle-change: minimal UI now docks the inspector, so its every-width floating case is gone
 describe("inspectorFitsViewport", () => {
-  it.each([true, false])(
-    "floats the minimal-UI inspector at every width (mobile viewport: %s)",
-    (isMobileViewport) => {
-      expect(inspectorFitsViewport({ minimalUi: true, isMobileViewport })).toBe(
-        true,
-      );
-    },
-  );
-
   it("hands the docked rail's narrow-screen fallback to the sheet", () => {
-    expect(
-      inspectorFitsViewport({ minimalUi: false, isMobileViewport: true }),
-    ).toBe(false);
-    expect(
-      inspectorFitsViewport({ minimalUi: false, isMobileViewport: false }),
-    ).toBe(true);
+    expect(inspectorFitsViewport({ isMobileViewport: true })).toBe(false);
+    expect(inspectorFitsViewport({ isMobileViewport: false })).toBe(true);
   });
 });

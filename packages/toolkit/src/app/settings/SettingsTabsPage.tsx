@@ -117,6 +117,24 @@ export interface SettingsAppArea {
   searchEntries?: SettingsSearchEntry[];
 }
 
+/**
+ * A connection the app owns instead of an MCP server, such as a provider
+ * credential the app's own actions read. Its tile sits on Settings ›
+ * Integrations and opens `/settings/integrations/<id>`, which renders `content`.
+ */
+export interface SettingsAppIntegration {
+  /** Route segment, lowercase and hyphenated. Must not collide with a catalog id. */
+  id: string;
+  name: string;
+  /** Already translated. */
+  description?: string;
+  logoUrl?: string;
+  /** `true` lists it under Connected; `false` or unknown (`null`) under Recommended. */
+  connected: boolean | null;
+  keywords?: string;
+  content: ReactNode;
+}
+
 export interface SettingsTabsPageProps {
   /**
    * Today's General tab. The redesigned app General page shows
@@ -131,6 +149,8 @@ export interface SettingsTabsPageProps {
   generalGroups?: ReactNode;
   /** The app's own areas, as tabs on its General page (see `SettingsAppArea`). */
   appAreas?: readonly SettingsAppArea[];
+  /** The app's own connections on Settings › Integrations (see `SettingsAppIntegration`). Ignored by today's tabs. */
+  appIntegrations?: readonly SettingsAppIntegration[];
   /** The app's notification settings. The Notifications page shows only when passed. */
   notifications?: ReactNode;
   /** Today's Notifications tab label. */
@@ -158,6 +178,8 @@ export interface SettingsTabsPageProps {
   className?: string;
   navClassName?: string;
   navHeader?: ReactNode;
+  /** Pinned under the settings nav, such as a Sign out button. */
+  navFooter?: ReactNode;
   contentClassName?: string;
   enableSearch?: boolean;
   searchPlaceholder?: string;
@@ -165,6 +187,8 @@ export interface SettingsTabsPageProps {
   generalSearchEntries?: SettingsSearchEntry[];
   value?: string;
   onValueChange?: (tabId: string) => void;
+  /** The redesigned shell's page for a bare `/settings` or an unknown page id. Defaults to Profile. */
+  defaultPage?: string;
   /** The redesigned shell's app group label. Defaults to the template's display name. */
   appName?: string;
   /** The redesigned shell's app group icon. Defaults to the template's icon. */
@@ -393,6 +417,7 @@ function SettingsTabsPageContent({
   className,
   navClassName,
   navHeader,
+  navFooter,
   contentClassName,
   enableSearch = true,
   searchPlaceholder = "Search settings",
@@ -986,6 +1011,7 @@ function SettingsTabsPageContent({
             ))}
           </nav>
         )}
+        {navFooter ? <div className="mt-auto pt-2">{navFooter}</div> : null}
       </div>
       <div
         id={`settings-tabpanel-${selectedTab?.id ?? "general"}`}
@@ -1033,6 +1059,7 @@ function RedesignedSettingsTabsPage(props: SettingsTabsPageProps) {
         general={props.general}
         generalGroups={props.generalGroups}
         appAreas={props.appAreas}
+        appIntegrations={props.appIntegrations}
         notifications={props.notifications}
         notificationsLabel={props.notificationsLabel}
         notificationsSearchEntries={props.notificationsSearchEntries}
@@ -1053,10 +1080,12 @@ function RedesignedSettingsTabsPage(props: SettingsTabsPageProps) {
         value={props.value}
         initialValue={initialValueRef.current}
         onValueChange={props.onValueChange}
+        defaultPage={props.defaultPage}
         appName={props.appName}
         appIcon={props.appIcon}
         appId={props.appId}
         whatsNewMarkdown={props.whatsNewMarkdown}
+        navFooter={props.navFooter}
       />
     </Suspense>
   );

@@ -1,0 +1,54 @@
+// @vitest-environment jsdom
+
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
+import { afterEach, expect, it, vi } from "vitest";
+
+import { AppDetail, StoreApps } from "./store-apps";
+import { apps } from "./store-content";
+
+vi.mock("@agent-native/core/client/i18n", async (original) => ({
+  ...(await original<typeof import("@agent-native/core/client/i18n")>()),
+  useLocale: () => ({ locale: "fr-FR" }),
+  useT: () => (key: string) =>
+    key === "store.develop" ? "Développement" : key,
+}));
+
+afterEach(cleanup);
+
+it("shows each app once and accepts a localized category in search", () => {
+  const { container } = render(
+    <MemoryRouter initialEntries={["/apps/?tab=apps"]}>
+      <StoreApps />
+    </MemoryRouter>,
+  );
+  const links = () =>
+    Array.from(container.querySelectorAll('a[href*="/apps/store/"]'), (a) =>
+      a.getAttribute("href"),
+    );
+  expect(links()).toHaveLength(apps.length);
+  expect(new Set(links())).toEqual(
+    new Set(apps.map((app) => "/fr-fr/apps/store/" + app.id + "/")),
+  );
+  fireEvent.change(screen.getByRole("searchbox"), {
+    target: { value: "développement" },
+  });
+  expect(links()).toContain("/fr-fr/apps/store/drawdb/");
+  expect(links()).not.toContain("/fr-fr/apps/store/mail/");
+});
+
+it("links workspace listings to a localized template and its public source", () => {
+  const mail = apps.find((app) => app.id === "mail");
+  if (!mail) throw new Error("Missing Mail listing");
+  render(
+    <MemoryRouter>
+      <AppDetail app={mail} />
+    </MemoryRouter>,
+  );
+  expect(
+    screen.getByRole("link", { name: "store.view" }).getAttribute("href"),
+  ).toBe("/fr-fr/apps/mail/");
+  expect(
+    screen.getByRole("link", { name: "store.source" }).getAttribute("href"),
+  ).toBe(mail.source);
+});

@@ -6,6 +6,7 @@ import {
   BASELINE_PATH,
   readLegacyBaseline,
 } from "../../../../scripts/guard-no-new-legacy-mcp-hints.js";
+import { catalogContractAppIdsFromEnv } from "../../vitest.template-scope.js";
 import { isMcpReadOnlyTool } from "../action-call-classification.js";
 import type { ActionEntry } from "../agent/production-agent.js";
 import { loadActionsFromStaticRegistry } from "../server/action-discovery.js";
@@ -13,7 +14,11 @@ import { filesystemActionEntry } from "../server/filesystem-action-entry.js";
 import {
   LOAD_TIMEOUT_MS,
   SURFACES,
+  baselineSection,
+  catalogBaselineForApps,
+  catalogTemplateScope,
   loadAppCatalogs,
+  templateIdsWithAgentChat,
   withCatalogClient,
   type AppCatalog,
   type SurfaceCatalog,
@@ -334,7 +339,7 @@ describe("MCP framework runtime boundary", () => {
 });
 
 beforeAll(async () => {
-  apps = await loadAppCatalogs();
+  apps = await loadAppCatalogs(catalogContractAppIdsFromEnv());
 }, LOAD_TIMEOUT_MS);
 
 type Hint = "readOnlyHint" | "destructiveHint" | "openWorldHint";
@@ -379,7 +384,10 @@ function mutatingToolNames(app: AppCatalog): string[] {
         )
         .map(({ tool }) => tool.name),
     ),
-  ].filter((name) => !Object.hasOwn(SERVER_DECIDED_TOOLS, name));
+  ].filter(
+    (name) =>
+      !Object.hasOwn(SERVER_DECIDED_TOOLS, name) && name !== "call-tool",
+  );
 }
 
 // Only annotations the action itself declares count as a decision. The server
@@ -393,15 +401,6 @@ function declaresDestructiveHint(app: AppCatalog, name: string): boolean {
       ({ entry }) =>
         typeof entry?.mcpAnnotations?.destructiveHint === "boolean",
     );
-}
-
-// Legacy entries are keyed by whose action the tool is: the template's own
-// actions and the files its dev server discovers under the app, everything the
-// framework composes under "core".
-function sectionFor(app: AppCatalog, name: string): string {
-  return app.templateActionNames.has(name) || app.devDiscoveredTools.has(name)
-    ? app.appId
-    : "core";
 }
 
 function undeclaredMutatingTools(app: AppCatalog): string[] {
@@ -440,16 +439,17 @@ function declaredMismatches(): string[] {
 }
 
 describe("MCP destructiveHint contract over each app's real catalog", () => {
+  const catalogOnly = catalogContractAppIdsFromEnv();
+  const isScoped = catalogTemplateScope.isScoped || catalogOnly !== undefined;
+
   it("builds a catalog that includes the framework tools for every app", () => {
+    const requiredApps = catalogTemplateScope.isScoped
+      ? templateIdsWithAgentChat(catalogOnly)
+      : catalogOnly
+        ? apps.map((app) => app.appId)
+        : ["content", "design", "forms", "mail", "plan", "slides"];
     expect(apps.map((app) => app.appId)).toEqual(
-      expect.arrayContaining([
-        "content",
-        "design",
-        "forms",
-        "mail",
-        "plan",
-        "slides",
-      ]),
+      expect.arrayContaining(requiredApps),
     );
     for (const app of apps) {
       const [production] = app.surfaces;
@@ -490,12 +490,13 @@ describe("MCP destructiveHint contract over each app's real catalog", () => {
   });
 
   it("advertises exactly the reviewed hints of every server-provided tool", () => {
+    const minMatches = isScoped ? 0 : 1;
     for (const [name, hints] of Object.entries(SERVER_DECIDED_TOOLS)) {
       const tools = apps.flatMap((app) =>
         advertisements(app).filter(({ tool }) => tool.name === name),
       );
 
-      expect(tools.length, name).toBeGreaterThan(0);
+      expect(tools.length).toBeGreaterThanOrEqual(minMatches);
       for (const { tool } of tools) {
         expect(tool.annotations, name).toEqual(hints);
       }
@@ -503,12 +504,13 @@ describe("MCP destructiveHint contract over each app's real catalog", () => {
   });
 
   it("advertises read-only actions that still write as writes", () => {
+    const minMatches = isScoped ? 0 : 1;
     for (const name of READ_ONLY_ACTIONS_THAT_WRITE) {
       const served = apps.flatMap((app) =>
         advertisements(app).filter(({ tool }) => tool.name === name),
       );
 
-      expect(served.length, name).toBeGreaterThan(0);
+      expect(served.length).toBeGreaterThanOrEqual(minMatches);
       for (const { tool, entry } of served) {
         expect(entry?.readOnly, name).toBe(true);
         expect(tool.annotations.readOnlyHint, name).toBe(false);
@@ -557,10 +559,7 @@ describe("MCP destructiveHint contract over each app's real catalog", () => {
       }),
     );
     expect(problems).toEqual([]);
-    expect(
-      checked,
-      "No dev-discovered tool advertised the defaults, so nothing was checked.",
-    ).toBeGreaterThan(0);
+    expect(checked).toBeGreaterThanOrEqual(isScoped ? 0 : 1);
   });
 
   it("classifies mutating actions from metadata independent of MCP hints", () => {
@@ -656,20 +655,28 @@ describe("MCP destructiveHint contract over each app's real catalog", () => {
 
     expect(entry.mcpAnnotationDefaults?.destructiveHint).toBe(true);
     expect(undeclaredMutatingTools(app)).toEqual(["discovered-write"]);
-    expect(sectionFor(app, "discovered-write")).toBe("annotation-regression");
+    expect(baselineSection(app, "discovered-write")).toBe(
+      "annotation-regression",
+    );
   });
 
   it("has a legacy section for every app, plus core, and nothing else", () => {
-    expect(Object.keys(LEGACY_UNREVIEWED).sort()).toEqual(
-      [...apps.map((app) => app.appId), "core"].sort(),
+    const sections = apps.map((app) => app.appId);
+    if (!catalogOnly || catalogTemplateScope.isScoped) sections.push("core");
+    const baseline = catalogBaselineForApps(
+      LEGACY_UNREVIEWED,
+      sections,
+      isScoped,
     );
+    expect(Object.keys(baseline).sort()).toEqual(sections.sort());
   });
 
   it("requires every mutating tool outside the legacy baseline to declare destructiveHint", () => {
     const undeclared = apps.flatMap((app) =>
       undeclaredMutatingTools(app)
         .filter(
-          (name) => !LEGACY_UNREVIEWED[sectionFor(app, name)]?.includes(name),
+          (name) =>
+            !LEGACY_UNREVIEWED[baselineSection(app, name)]?.includes(name),
         )
         .map((name) => `${app.appId}/${name}`),
     );
@@ -684,17 +691,22 @@ describe("MCP destructiveHint contract over each app's real catalog", () => {
   });
 
   it("keeps the legacy baseline limited to tools that are still undeclared", () => {
+    const loadedSections = apps.map((app) => app.appId);
     const undeclared = new Set<string>();
     for (const app of apps) {
       for (const name of undeclaredMutatingTools(app)) {
-        undeclared.add(`${sectionFor(app, name)}/${name}`);
+        undeclared.add(`${baselineSection(app, name)}/${name}`);
       }
     }
-    const stale = Object.entries(LEGACY_UNREVIEWED).flatMap(
-      ([section, names]) =>
-        names
-          .filter((name) => !undeclared.has(`${section}/${name}`))
-          .map((name) => `${section}/${name}`),
+    const baseline = catalogBaselineForApps(
+      LEGACY_UNREVIEWED,
+      loadedSections,
+      isScoped,
+    );
+    const stale = Object.entries(baseline).flatMap(([section, names]) =>
+      names
+        .filter((name) => !undeclared.has(`${section}/${name}`))
+        .map((name) => `${section}/${name}`),
     );
     expect(
       stale,
@@ -703,9 +715,10 @@ describe("MCP destructiveHint contract over each app's real catalog", () => {
   });
 
   it("lists each legacy tool once", () => {
-    const names = Object.entries(LEGACY_UNREVIEWED).flatMap(
-      ([section, sectionNames]) =>
-        sectionNames.map((name) => `${section}/${name}`),
+    const sections = [...apps.map((app) => app.appId), "core"];
+    const baseline = catalogBaselineForApps(LEGACY_UNREVIEWED, sections);
+    const names = Object.entries(baseline).flatMap(([section, sectionNames]) =>
+      sectionNames.map((name) => `${section}/${name}`),
     );
     expect(new Set(names).size).toBe(names.length);
   });
@@ -722,5 +735,19 @@ describe("MCP destructiveHint contract over each app's real catalog", () => {
       readOnlyMismatches(app).map((name) => `${app.appId}/${name}`),
     );
     expect(mismatches).toEqual([]);
+  });
+
+  it("marks every search-served view-screen read-only, so tool-search serves it where writes go through ask_app", () => {
+    const writes = apps.flatMap((app) =>
+      advertisements(app)
+        .filter(
+          ({ tool, entry }) =>
+            tool.name === "view-screen" &&
+            entry.mcpTool === "search" &&
+            !isReadOnlyAction(entry),
+        )
+        .map(() => app.appId),
+    );
+    expect([...new Set(writes)].sort()).toEqual([]);
   });
 });

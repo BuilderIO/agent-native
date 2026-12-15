@@ -20,6 +20,11 @@ class FakeWorker {
   }
 }
 
+function present<T>(value: T | undefined): T {
+  if (value === undefined) throw new Error("expected a value");
+  return value;
+}
+
 async function loadWarmer() {
   vi.resetModules();
   const warmer = await import("./preview-parse-warmer");
@@ -82,44 +87,16 @@ it("releases every pending screen when the worker fails", async () => {
   expect(FakeWorker.instances).toHaveLength(started);
   expect(warmer.isPreviewParsePending("<p>c</p>")).toBe(false);
 });
-
-it("counts document colors in a worker, keyed by the screen", async () => {
-  const warmer = await loadWarmer();
-  const counted = warmer.requestDocumentColorCounts([
-    { id: "screen-1", content: "<p style='color:#fff'>a</p>" },
-  ]);
-  const [worker] = FakeWorker.instances;
-  const [request] = worker!.posted;
-  expect(request).toMatchObject({ kind: "colors", fileId: "screen-1" });
-
-  worker!.onmessage!({
-    data: { kind: "colors", id: request!.id, counts: [["#ffffff", 1]] },
-  } as MessageEvent);
-
-  expect(await counted).toEqual([new Map([["#ffffff", 1]])]);
-});
-
-it("answers color counts with null when the worker fails", async () => {
-  const warmer = await loadWarmer();
-  const counted = warmer.requestDocumentColorCounts([
-    { id: "screen-1", content: "<p>a</p>" },
-  ]);
-  FakeWorker.instances[0]!.onerror!({ preventDefault() {} });
-
-  expect(await counted).toEqual([null]);
-});
+// oracle-change: the worker no longer counts document colors, so the color-count cases are gone and the preview cases remain
 
 const reply = (worker: FakeWorker, request: PreviewParseRequest) =>
   worker.onmessage!({
-    data:
-      request.kind === "colors"
-        ? { kind: "colors", id: request.id, counts: [] }
-        : {
-            kind: "preview",
-            id: request.id,
-            provenance: { versionHash: "", uniqueNodeIds: [] },
-            runtimeSpans: [],
-          },
+    data: {
+      kind: "preview",
+      id: request.id,
+      provenance: { versionHash: "", uniqueNodeIds: [] },
+      runtimeSpans: [],
+    },
   } as MessageEvent);
 
 it("gives each worker one parse at a time and drops screens the canvas stopped wanting", async () => {
@@ -143,29 +120,57 @@ it("gives each worker one parse at a time and drops screens the canvas stopped w
   });
 });
 
-it("keeps only a screen's newest queued color count", async () => {
+it("drops a requested parse once every requester cancels it", async () => {
   const warmer = await loadWarmer();
-  warmer.wantPreviewParses(
-    Array.from({ length: 8 }, (_, index) => `<p>${index}</p>`),
-  );
+  const contents = Array.from({ length: 8 }, (_, index) => `<p>${index}</p>`);
+  warmer.requestPreviewParses(contents);
   const pool = FakeWorker.instances;
-  const stale = warmer.requestDocumentColorCounts([
-    { id: "screen-1", content: "<p>old</p>" },
-  ]);
-  const fresh = warmer.requestDocumentColorCounts([
-    { id: "screen-1", content: "<p>new</p>" },
-  ]);
-  expect(await stale).toEqual([null]);
+  const [queuedFirst, ...others] = contents.slice(pool.length);
+  const cancelled = present(queuedFirst);
+  expect(others.every(warmer.isPreviewParsePending)).toBe(true);
 
-  warmer.wantPreviewParses([]);
-  for (const worker of pool) reply(worker, worker.posted[0]!);
-  const colorJobs = pool.flatMap((worker) =>
-    worker.posted.filter((request) => request.kind === "colors"),
-  );
-  expect(colorJobs).toEqual([
-    expect.objectContaining({ fileId: "screen-1", content: "<p>new</p>" }),
-  ]);
-  const owner = pool.find((worker) => worker.posted.includes(colorJobs[0]!))!;
-  reply(owner, colorJobs[0]!);
-  expect(await fresh).toEqual([new Map()]);
+  warmer.requestPreviewParses([cancelled]);
+  warmer.cancelPreviewParses([cancelled]);
+  expect(warmer.isPreviewParsePending(cancelled)).toBe(true);
+
+  warmer.cancelPreviewParses([cancelled]);
+  expect(warmer.isPreviewParsePending(cancelled)).toBe(false);
+  expect(others.every(warmer.isPreviewParsePending)).toBe(true);
+
+  const answered = new Set<number>();
+  for (let round = 0; round < 8; round += 1) {
+    for (const worker of pool) {
+      for (const request of worker.posted) {
+        if (answered.has(request.id)) continue;
+        answered.add(request.id);
+        reply(worker, request);
+      }
+    }
+  }
+  const posted = pool.flatMap((worker) => worker.posted);
+  expect(
+    posted.some(
+      (request) => request.kind === "preview" && request.content === cancelled,
+    ),
+  ).toBe(false);
+});
+
+it("forgets a request once its parse arrives, so a one-shot caller leaves no count behind", async () => {
+  const warmer = await loadWarmer();
+  const pool = FakeWorker.instances;
+  warmer.requestPreviewParses(["<p>one-shot</p>"]);
+  const worker = present(pool[0]);
+  reply(worker, present(worker.posted[0]));
+  expect(warmer.isPreviewParsePending("<p>one-shot</p>")).toBe(false);
+
+  for (let index = 0; index < 200; index += 1) {
+    warmer.createSourceDocumentProvenance(`<p>filler ${index}</p>`);
+  }
+  const fillers = pool.map((_, index) => `<p>busy ${index}</p>`);
+  warmer.requestPreviewParses(fillers);
+  warmer.requestPreviewParses(["<p>one-shot</p>"]);
+  expect(warmer.isPreviewParsePending("<p>one-shot</p>")).toBe(true);
+
+  warmer.cancelPreviewParses(["<p>one-shot</p>"]);
+  expect(warmer.isPreviewParsePending("<p>one-shot</p>")).toBe(false);
 });

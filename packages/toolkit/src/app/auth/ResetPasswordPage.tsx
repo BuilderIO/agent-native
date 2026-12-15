@@ -1,6 +1,7 @@
 import { frameworkRoutePrefix } from "@agent-native/core/client/api-path";
 import type { ResetPasswordPageProps } from "@agent-native/core/shared/auth-page-types";
 import { toPublicFrameworkPath } from "@agent-native/core/shared/framework-route-prefix";
+import { PreHydrationFieldset } from "@agent-native/toolkit/onboarding";
 import * as React from "react";
 
 export type { ResetPasswordPageProps } from "@agent-native/core/shared/auth-page-types";
@@ -153,42 +154,44 @@ export function ResetPasswordPage({
       <h1>Choose a new password</h1>
       <p className="subtitle">Set a new password for your account.</p>
       <form id="reset-form" onSubmit={handleSubmit} hidden={missingToken}>
-        <label htmlFor="p1">New password</label>
-        <input
-          id="p1"
-          type="password"
-          autoComplete="new-password"
-          placeholder={`At least ${passwordMinLength} characters`}
-          required
-          minLength={passwordMinLength}
-          maxLength={passwordMaxLength}
-          value={password}
-          onChange={(event) => setPassword(event.currentTarget.value)}
-          onInvalid={passwordInvalid}
-          onInput={clearPasswordValidity}
-        />
-        <label htmlFor="p2">Confirm password</label>
-        <input
-          id="p2"
-          type="password"
-          autoComplete="new-password"
-          placeholder="Confirm password"
-          required
-          minLength={passwordMinLength}
-          maxLength={passwordMaxLength}
-          value={confirmation}
-          onChange={(event) => setConfirmation(event.currentTarget.value)}
-          onInvalid={passwordInvalid}
-          onInput={clearPasswordValidity}
-        />
-        <button type="submit" disabled={saving}>
-          {saving ? "Saving…" : "Save new password"}
-        </button>
-        {message ? (
-          <p className={`msg show ${message.kind}`} role="status">
-            {message.text}
-          </p>
-        ) : null}
+        <PreHydrationFieldset ready={tokenChecked}>
+          <label htmlFor="p1">New password</label>
+          <input
+            id="p1"
+            type="password"
+            autoComplete="new-password"
+            placeholder={`At least ${passwordMinLength} characters`}
+            required
+            minLength={passwordMinLength}
+            maxLength={passwordMaxLength}
+            value={password}
+            onChange={(event) => setPassword(event.currentTarget.value)}
+            onInvalid={passwordInvalid}
+            onInput={clearPasswordValidity}
+          />
+          <label htmlFor="p2">Confirm password</label>
+          <input
+            id="p2"
+            type="password"
+            autoComplete="new-password"
+            placeholder="Confirm password"
+            required
+            minLength={passwordMinLength}
+            maxLength={passwordMaxLength}
+            value={confirmation}
+            onChange={(event) => setConfirmation(event.currentTarget.value)}
+            onInvalid={passwordInvalid}
+            onInput={clearPasswordValidity}
+          />
+          <button type="submit" disabled={saving}>
+            {saving ? "Saving…" : "Save new password"}
+          </button>
+          {message ? (
+            <p className={`msg show ${message.kind}`} role="status">
+              {message.text}
+            </p>
+          ) : null}
+        </PreHydrationFieldset>
       </form>
       {missingToken ? (
         <p className="msg show error" role="alert">

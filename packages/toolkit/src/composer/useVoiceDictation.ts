@@ -707,6 +707,7 @@ export function useVoiceDictation(
           (typeof navigator !== "undefined" && navigator.language) || "en-US";
         liveSpeechRef.current = liveSpeech;
         liveTextRef.current = "";
+        const consumedFinalResults = new Set<number>();
 
         liveSpeech.onresult = (event: any) => {
           if (session !== sessionRef.current) return;
@@ -715,7 +716,10 @@ export function useVoiceDictation(
             const result = event.results[i];
             const text = result[0]?.transcript ?? "";
             if (result.isFinal) {
-              liveTextRef.current += text;
+              if (!consumedFinalResults.has(i)) {
+                consumedFinalResults.add(i);
+                liveTextRef.current += text;
+              }
             } else {
               interim += text;
             }
@@ -725,6 +729,7 @@ export function useVoiceDictation(
 
         liveSpeech.onend = () => {
           if (liveSpeechRef.current === liveSpeech) {
+            consumedFinalResults.clear();
             try {
               liveSpeech.start();
             } catch {
@@ -781,6 +786,7 @@ export function useVoiceDictation(
       let capturing = false;
       let fatal = false;
       let lastError: string | undefined;
+      const consumedFinalResults = new Set<number>();
 
       recognition.onaudiostart = () => {
         capturing = true;
@@ -812,7 +818,10 @@ export function useVoiceDictation(
           const result = event.results[i];
           const text = result[0]?.transcript ?? "";
           if (result.isFinal) {
-            speechTranscriptRef.current += text;
+            if (!consumedFinalResults.has(i)) {
+              consumedFinalResults.add(i);
+              speechTranscriptRef.current += text;
+            }
           } else {
             interim += text;
           }

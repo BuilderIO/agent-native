@@ -1,0 +1,128 @@
+/*
+ * Part: tooltip
+ *
+ *   <div class="tooltip-positioner" [data-anchor-hidden]> Base UI Tooltip.Positioner
+ *     <div class="tooltip-popup" role="tooltip" Base UI Tooltip.Popup
+ *          [data-open] [data-instant] [data-starting-style]
+ *          [data-ending-style] [data-side]>
+ *       <div class="tooltip-arrow" Base UI Tooltip.Arrow [data-side]>
+ *
+ * The popup is dark in either theme: the darkest gray with light text in the
+ * light theme, the raised surface with a hairline in the dark theme. The
+ * arrow points at the trigger from the popup's near edge.
+ *
+ * A tooltip opened by a hover delay fades and widens in without overshoot, so
+ * it never moves vertically, and every tooltip fades out quickly. One opened by focus or during
+ * the provider's skip window (`data-instant`) appears at once.
+ */
+
+@layer components {
+  .tooltip-positioner {
+    z-index: var(--layer-tooltip);
+  }
+
+  .tooltip-popup {
+    --_tooltip-bg: var(--gray-12);
+    --_tooltip-fg: var(--gray-1);
+    --_tooltip-edge: transparent;
+    --fg-default: var(--_tooltip-fg);
+    --fg-muted: color-mix(in oklab, var(--_tooltip-fg) 72%, transparent);
+    --_tooltip-arrow-size: calc(var(--space-1) * 1.5);
+    z-index: var(--layer-tooltip);
+    box-sizing: border-box;
+    padding: var(--space-1) var(--space-2);
+    border: 0;
+    border-radius: calc(var(--shape-control) * var(--corner-scale, 1));
+    corner-shape: var(--corner-shape, round);
+    background-color: var(--_tooltip-bg);
+    color: var(--_tooltip-fg);
+    box-shadow:
+      var(--shadow-3),
+      0 0 0 1px var(--_tooltip-edge);
+    font-size: var(--font-size-1);
+    line-height: var(--line-height-1);
+    transform-origin: var(--transform-origin);
+  }
+
+  .dark .tooltip-popup {
+    --_tooltip-bg: var(--surface-raised);
+    --_tooltip-fg: var(--gray-12);
+    --_tooltip-edge: var(--line-default);
+  }
+
+  .tooltip-popup .kbd[data-variant] {
+    background-color: color-mix(in oklab, var(--_tooltip-fg) 18%, transparent);
+    box-shadow: none;
+    color: var(--_tooltip-fg);
+  }
+
+  .tooltip-arrow {
+    inline-size: calc(var(--_tooltip-arrow-size) * 2);
+    block-size: var(--_tooltip-arrow-size);
+    background-color: var(--_tooltip-bg);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    pointer-events: none;
+  }
+
+  .tooltip-arrow[data-side="top"] {
+    inset-block-end: calc(var(--_tooltip-arrow-size) * -1 + 1px);
+  }
+
+  .tooltip-arrow[data-side="bottom"] {
+    inset-block-start: calc(var(--_tooltip-arrow-size) * -1 + 1px);
+    rotate: 180deg;
+  }
+
+  .tooltip-arrow[data-side="left"] {
+    inset-inline-end: calc(var(--_tooltip-arrow-size) * -1.5 + 1px);
+    rotate: -90deg;
+  }
+
+  .tooltip-arrow[data-side="right"] {
+    inset-inline-start: calc(var(--_tooltip-arrow-size) * -1.5 + 1px);
+    rotate: 90deg;
+  }
+
+  .tooltip-popup {
+    transition:
+      opacity var(--duration-2) var(--ease-enter),
+      scale var(--duration-2) var(--ease-enter);
+  }
+
+  .tooltip-popup[data-starting-style]:not([data-instant]) {
+    opacity: 0;
+    scale: 0.97 1;
+  }
+
+  .tooltip-popup[data-ending-style] {
+    opacity: 0;
+    scale: 0.97 1;
+    transition:
+      opacity var(--duration-1) var(--ease-exit),
+      scale var(--duration-1) var(--ease-exit);
+  }
+
+  .tooltip-popup[data-instant] {
+    transition: none;
+  }
+
+  .tooltip-positioner[data-anchor-hidden][data-hide-when-detached] {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tooltip-popup,
+    .tooltip-popup[data-ending-style] {
+      transition: opacity var(--duration-1) linear;
+    }
+
+    .tooltip-popup[data-starting-style] {
+      scale: 1;
+    }
+
+    .tooltip-popup[data-ending-style] {
+      scale: 1;
+    }
+  }
+}

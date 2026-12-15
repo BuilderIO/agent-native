@@ -1,0 +1,149 @@
+/*
+ * Part: file-card
+ *
+ *   <ul class="file-card-grid" role="listbox" aria-multiselectable>
+ *     <li class="card file-card" role="option" data-selected>
+ *       <div class="file-card-media">           thumbnail, runs to the card's edges
+ *       <div class="file-card-footer">
+ *         <div class="file-card-text">
+ *           <span class="file-card-title">      one line, truncates
+ *           <span class="file-card-subtitle">   muted caption
+ *         <div class="file-card-trailing">      avatars of who is in the file
+ *
+ * A Card with no padding, so the media is full bleed under the card's rounded
+ * corners, and a footer that carries the file's identity. The card is a
+ * selectable item: hover tints the footer and strengthens the hairline,
+ * `data-selected` draws the accent ring and tints the footer.
+ */
+
+@layer components {
+  .file-card-grid {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(100%, var(--file-card-min-width, 18rem)), 1fr)
+    );
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .card.file-card {
+    --_card-padding: 0px;
+    --_file-card-footer: transparent;
+
+    display: grid;
+    grid-template-rows: auto 1fr;
+    min-inline-size: 0;
+    cursor: default;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* The ring is drawn over the media, so a 2px selection edge never shifts layout. */
+  .card.file-card[data-selected] {
+    --_card-border-width: 2px;
+    --_card-line: var(--accent-solid);
+    --_file-card-footer: var(--accent-a3);
+  }
+
+  @media (hover: hover) {
+    .card.file-card:hover:not([data-selected]) {
+      --_card-line: var(--gray-a7);
+      --_file-card-footer: var(--gray-a2);
+    }
+  }
+
+  .file-card-media {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--surface-sunken);
+    color: var(--fg-muted);
+  }
+
+  .file-card-media > :is(img, video, picture, canvas) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .file-card-footer {
+    display: flex;
+    min-inline-size: 0;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    background: var(--_file-card-footer);
+    transition: background-color var(--duration-1) var(--ease-standard);
+  }
+
+  .file-card-text {
+    display: grid;
+    min-inline-size: 0;
+    flex: 1 1 auto;
+  }
+
+  .file-card-title,
+  .file-card-subtitle {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .file-card-title {
+    color: var(--fg-default);
+    font-size: var(--font-size-2);
+    line-height: var(--line-height-2);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .file-card-subtitle {
+    color: var(--fg-muted);
+    font-size: var(--font-size-1);
+    line-height: var(--line-height-1);
+  }
+
+  .file-card-trailing {
+    display: flex;
+    flex: none;
+    align-items: center;
+  }
+
+  /* Overlapping avatars are ringed in the card's own surface. */
+  .file-card {
+    --avatar-group-ring: var(--surface-raised);
+  }
+
+  /* Loading: the same boxes as a file, with bars where the text sits. */
+  .file-card-skeleton :is(.file-card-title, .file-card-subtitle) {
+    display: flex;
+    align-items: center;
+  }
+
+  .file-card-skeleton .file-card-title {
+    inline-size: 75%;
+    block-size: var(--line-height-2);
+  }
+
+  .file-card-skeleton .file-card-subtitle {
+    inline-size: 50%;
+    block-size: var(--line-height-1);
+  }
+
+  .file-card-skeleton :is(.file-card-title, .file-card-subtitle) > .skeleton {
+    min-block-size: 0;
+    block-size: 0.75em;
+  }
+
+  @media (forced-colors: active) {
+    .card.file-card[data-selected]::after {
+      border: 2px solid Highlight;
+    }
+  }
+}

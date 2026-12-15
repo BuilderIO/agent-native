@@ -1,9 +1,16 @@
 // @vitest-environment happy-dom
 import React, { act, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { MemoryRouter } from "react-router";
+import {
+  MemoryRouter,
+  Route,
+  Routes,
+  useLocation,
+  useNavigate,
+} from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { ChatPaneAppContext } from "../../components/shell/chat-pane-context";
 import { TooltipProvider } from "../../components/ui/tooltip";
 import ChatRoute from "./chat";
 
@@ -42,6 +49,7 @@ vi.mock("@agent-native/core/client/agent-chat", () => ({
   ) => navigate(path),
   sendToAgentChat: vi.fn(),
   requestAgentTaskOpen: clientState.requestAgentTaskOpen,
+  subscribeAgentChatComposerSubmit: () => () => {},
 }));
 
 vi.mock("@agent-native/toolkit/app/chat/AgentChatHome", () => ({
@@ -166,16 +174,51 @@ describe("Dispatch ChatRoute", () => {
       chatViewTransition: true,
       centerComposerWhenEmpty: true,
       composerLayoutVariant: "hero",
-      composerPlaceholder: "Tell Dispatch what you’d like to make happen…",
+      composerPlaceholder: "mvpHome.placeholderNewChat",
       suppressInlineOpenApp: true,
     });
-    expect(container.textContent).toContain("What should we do today?");
+    expect(container.textContent).toContain("mvpHome.homeTitle");
     expect(clientState.surfaceProps?.suggestions).toEqual([
       "dispatch.pages.suggestionWorkspaceHealth",
       "dispatch.pages.suggestionOnboardingApp",
       "dispatch.pages.suggestionAnalyticsAgents",
     ]);
     expect(clientState.surfaceProps?.afterComposerSlot).toBeTruthy();
+  });
+
+  it("names the open app and drops the app grid when an app opens before a chat", async () => {
+    await act(async () => {
+      root.render(
+        <ChatPaneAppContext.Provider value={{ id: "mail", name: "Mail" }}>
+          <MemoryRouter initialEntries={["/chat"]}>
+            <ChatRoute />
+          </MemoryRouter>
+        </ChatPaneAppContext.Provider>,
+      );
+    });
+
+    expect(clientState.surfaceProps).toMatchObject({
+      centerComposerWhenEmpty: false,
+      composerLayoutVariant: "default",
+      composerPlaceholder: "mvpHome.placeholderApp",
+    });
+    expect(clientState.surfaceProps?.afterComposerSlot).toBeNull();
+    expect(container.textContent).toContain("mvpHome.newChatWithApp");
+    expect(container.textContent).not.toContain("mvpHome.homeTitle");
+  });
+
+  it("asks for a reply inside a chat", async () => {
+    await act(async () => {
+      root.render(
+        <MemoryRouter initialEntries={["/chat/thread-1"]}>
+          <ChatRoute />
+        </MemoryRouter>,
+      );
+    });
+
+    expect(clientState.surfaceProps?.composerPlaceholder).toBe(
+      "mvpHome.placeholderReply",
+    );
   });
 
   it("opens a Dispatch run with its Agent Teams parent context", async () => {
@@ -229,11 +272,11 @@ describe("Dispatch ChatRoute", () => {
     });
 
     const appButton = container.querySelector<HTMLButtonElement>(
-      "button[aria-label='Open Content']",
+      ".dispatch-home-app__open",
     );
-    expect(appButton).toBeTruthy();
+    expect(appButton?.textContent).toContain("Content");
     expect(
-      container.querySelector("article span[style]")?.getAttribute("style"),
+      appButton?.querySelector(".dispatch-app-mark")?.getAttribute("style"),
     ).toContain("16 185 129");
 
     await act(async () => {
@@ -308,14 +351,14 @@ describe("Dispatch ChatRoute", () => {
       true,
     );
     expect(clientState.surfaceProps?.suggestions).toEqual([]);
-    expect(container.textContent).not.toContain("What should we do today?");
+    expect(container.textContent).not.toContain("mvpHome.homeTitle");
 
     await act(async () => {
       vi.runOnlyPendingTimers();
       await Promise.resolve();
     });
 
-    expect(container.textContent).not.toContain("What should we do today?");
+    expect(container.textContent).not.toContain("mvpHome.homeTitle");
   });
 
   it("keeps an agent chat scoped and preserves the scope in thread URLs", async () => {
@@ -378,5 +421,90 @@ describe("Dispatch ChatRoute", () => {
       "dispatch-chat-panel",
     );
     expect(container.textContent).not.toContain("Request ID");
+  });
+
+  it("ignores stale threadUrlSync navigations after leaving /chat for /apps", async () => {
+    let observedPath = "";
+    let moveToApps: (() => void) | undefined;
+
+    function LocationProbe() {
+      const location = useLocation();
+      const navigate = useNavigate();
+      observedPath = location.pathname;
+      moveToApps = () => {
+        void navigate("/apps");
+      };
+      return null;
+    }
+
+    await act(async () => {
+      root.render(
+        <TooltipProvider>
+          <MemoryRouter initialEntries={["/chat"]}>
+            <LocationProbe />
+            <Routes>
+              <Route path="/chat/*" element={<ChatRoute />} />
+              <Route path="/apps" element={<div data-testid="apps-page" />} />
+            </Routes>
+          </MemoryRouter>
+        </TooltipProvider>,
+      );
+    });
+
+    const staleNavigate = (
+      clientState.surfaceProps?.threadUrlSync as {
+        navigate: (path: string, options?: { replace?: boolean }) => void;
+      }
+    ).navigate;
+    expect(observedPath).toBe("/chat");
+
+    await act(async () => {
+      moveToApps?.();
+    });
+    expect(observedPath).toBe("/apps");
+
+    await act(async () => {
+      staleNavigate("/chat/thread-late");
+    });
+    expect(observedPath).toBe("/apps");
+  });
+
+  it("ignores threadUrlSync navigations when window.location already left /chat", async () => {
+    let observedPath = "";
+    function LocationProbe() {
+      observedPath = useLocation().pathname;
+      return null;
+    }
+
+    window.history.replaceState(null, "", "/chat");
+    try {
+      await act(async () => {
+        root.render(
+          <TooltipProvider>
+            <MemoryRouter initialEntries={["/chat"]}>
+              <LocationProbe />
+              <Routes>
+                <Route path="/chat/*" element={<ChatRoute />} />
+                <Route path="/apps" element={<div />} />
+              </Routes>
+            </MemoryRouter>
+          </TooltipProvider>,
+        );
+      });
+
+      const syncNavigate = (
+        clientState.surfaceProps?.threadUrlSync as {
+          navigate: (path: string, options?: { replace?: boolean }) => void;
+        }
+      ).navigate;
+
+      window.history.replaceState(null, "", "/apps");
+      await act(async () => {
+        syncNavigate("/chat/thread-late");
+      });
+      expect(observedPath).toBe("/chat");
+    } finally {
+      window.history.replaceState(null, "", "/");
+    }
   });
 });

@@ -14,13 +14,35 @@ import {
   MCP_APP_PANE_FILL_MAX_HEIGHT,
   mcpAppHostFillsContainer,
 } from "../shared/mcp-app-display.js";
+import { MCP_APP_EMBED_BASE_PATH_RESOLVER_SOURCE } from "../shared/mcp-app-widget-embed-source.js";
 import {
   embedTokenStorageKey,
   mcpChatBridgeStorageKey,
-  resolveMcpAppEmbedBasePath,
 } from "../shared/mcp-app-widget-embed.js";
 import { embedApp, MCP_APP_REQUEST_ORIGIN_CSP_SOURCE } from "./embed-app.js";
 import { HIDDEN_EMBED_URL } from "./embed-redaction.js";
+
+// The stable resolver literal has its own indentation, so swap it for a short
+// stub before the specs slice function bodies out of the HTML by indentation.
+function withStubResolver(html: string): string {
+  const resolverSource = `var resolveMcpAppEmbedBasePath = ${MCP_APP_EMBED_BASE_PATH_RESOLVER_SOURCE};`;
+  expect(html).toContain(resolverSource);
+  return html.replace(
+    resolverSource,
+    () => `var resolveMcpAppEmbedBasePath = function(_mode, target, options) {
+      var pathname = String(target).split(/[?#]/, 1)[0] || "/";
+      var mounts = Array.isArray(options.workspaceAppMountPaths)
+        ? options.workspaceAppMountPaths
+        : [];
+      var match = mounts
+        .filter(function (mount) { return pathname === mount || pathname.startsWith(mount + "/"); })
+        .sort(function (left, right) { return right.length - left.length; })[0];
+      if (match) return match;
+      if (options.explicitRootPath === true) return "";
+      return undefined;
+    };`,
+  );
+}
 
 describe("embedApp", () => {
   it("transplants app documents in ChatGPT and Claude MCP sandboxes", async () => {
@@ -101,9 +123,7 @@ describe("embedApp", () => {
     expect(html).not.toContain(
       "record.embedTargetPath,\n        record.deepLinkUrl,\n        record.deepLink,\n        metaUrl,",
     );
-    expect(html).toContain(
-      "let launchUrl = (openStartUrl !== spentStartUrl && openStartUrl) || openUrl",
-    );
+    expect(html).toContain("let launchUrl = liveEmbedStartUrl() || openUrl");
     expect(html).not.toContain("launchUrl = openUrl;");
     expect(html).toContain("if (openUrl || openStartUrl)");
     expect(html).toContain("shouldSelfNavigateToApp");
@@ -222,7 +242,7 @@ describe("embedApp", () => {
     expect(html).toContain("app.requestDisplayMode");
     expect(html).toContain('rpcRequest("ui/open-link"');
     expect(html).toContain("function openLinkRecordFrom(value)");
-    expect(html).toContain("return withChatBridgeParam(value)");
+    expect(html).toContain("return withChatBridgeParam(url)");
     expect(html).not.toContain("shouldDirectRenderEmbed");
     expect(html).toContain("claudemcpcontent\\.com");
     expect(html).toContain("isClaudeMcpContentHost()");
@@ -254,10 +274,11 @@ describe("embedApp", () => {
 
   it("writes child workspace credentials before running child config scripts", async () => {
     const resource = embedApp();
-    const html =
+    const html = withStubResolver(
       typeof resource.html === "function"
         ? resource.html({ actionName: "open_app", appId: "demo" })
-        : resource.html;
+        : resource.html,
+    );
     const functionSource = (name: string) => {
       const source = html.match(
         new RegExp(
@@ -316,24 +337,7 @@ describe("embedApp", () => {
       appUrl: URL,
       appConfig: Record<string, unknown>,
     ) => Record<string, unknown>;
-    const resolverSource = `var resolveMcpAppEmbedBasePath = ${resolveMcpAppEmbedBasePath.toString()};`;
-    const installRuntimeSource = functionSource(
-      "installExternalEmbedRuntime",
-    ).replace(
-      resolverSource,
-      `var resolveMcpAppEmbedBasePath = function(_mode, target, options) {
-        var pathname = String(target).split(/[?#]/, 1)[0] || "/";
-        var mounts = Array.isArray(options.workspaceAppMountPaths)
-          ? options.workspaceAppMountPaths
-          : [];
-        var match = mounts
-          .filter(function (mount) { return pathname === mount || pathname.startsWith(mount + "/"); })
-          .sort(function (left, right) { return right.length - left.length; })[0];
-        if (match) return match;
-        if (options.explicitRootPath === true) return "";
-        return undefined;
-      };`,
-    );
+    const installRuntimeSource = functionSource("installExternalEmbedRuntime");
     expect(installRuntimeSource).toContain(
       "var resolveMcpAppEmbedBasePath = function(_mode",
     );
@@ -441,32 +445,108 @@ describe("embedApp", () => {
     expect([...stored.entries()]).toEqual(storedBeforeUnresolvedTarget);
   });
 
-  it("forwards transplanted workspace credentials only within the target mount", async () => {
+  it("resolves transplanted link and script URLs against the app origin when the sandbox blocks <base>", () => {
     const resource = embedApp();
     const html =
       typeof resource.html === "function"
         ? resource.html({ actionName: "open_app", appId: "demo" })
         : resource.html;
+    const source = html.match(
+      /    function installBaseUrlFallback\(baseHref\) \{[\s\S]*?\n    \}\n/,
+    )?.[0];
+    expect(source).toBeTruthy();
+
+    class FakeElement {
+      attrs = new Map<string, string>();
+      setAttribute(name: string, value: string) {
+        this.attrs.set(name, value);
+      }
+    }
+    class FakeLink extends FakeElement {
+      private url = "";
+      get href() {
+        return this.url;
+      }
+      set href(value: string) {
+        this.url = value;
+      }
+    }
+    class FakeScript extends FakeElement {}
+    class FakeImage extends FakeElement {}
+    const baseHref = "https://app.example/crm/records/1";
+    const install = (baseURI: string) =>
+      new Function(
+        "document",
+        "Element",
+        "HTMLLinkElement",
+        "HTMLScriptElement",
+        "HTMLImageElement",
+        `${source}; return installBaseUrlFallback;`,
+      )({ baseURI }, FakeElement, FakeLink, FakeScript, FakeImage) as (
+        href: string,
+      ) => void;
+
+    const link = new FakeLink();
+    install("https://sandbox.claudemcpcontent.example/")(baseHref);
+    link.href = "/crm/assets/entry.client-abc.js";
+    expect(link.href).toBe(
+      "https://app.example/crm/assets/entry.client-abc.js",
+    );
+    link.href = "https://cdn.example/x.js";
+    expect(link.href).toBe("https://cdn.example/x.js");
+    const script = new FakeScript();
+    script.setAttribute("src", "/crm/assets/manifest-abc.js");
+    expect(script.attrs.get("src")).toBe(
+      "https://app.example/crm/assets/manifest-abc.js",
+    );
+    script.setAttribute("data-x", "/untouched");
+    expect(script.attrs.get("data-x")).toBe("/untouched");
+
+    class AppliedElement {
+      setAttribute() {}
+    }
+    class AppliedLink {
+      private url = "";
+      get href() {
+        return this.url;
+      }
+      set href(value: string) {
+        this.url = value;
+      }
+    }
+    const nativeSetAttribute = AppliedElement.prototype.setAttribute;
+    new Function(
+      "document",
+      "Element",
+      "HTMLLinkElement",
+      "HTMLScriptElement",
+      "HTMLImageElement",
+      `${source}; return installBaseUrlFallback;`,
+    )(
+      { baseURI: baseHref },
+      AppliedElement,
+      AppliedLink,
+      FakeScript,
+      FakeImage,
+    )(baseHref);
+    expect(AppliedElement.prototype.setAttribute).toBe(nativeSetAttribute);
+    const applied = new AppliedLink();
+    applied.href = "/crm/a.js";
+    expect(applied.href).toBe("/crm/a.js");
+  });
+
+  it("forwards transplanted workspace credentials only within the target mount", async () => {
+    const resource = embedApp();
+    const html = withStubResolver(
+      typeof resource.html === "function"
+        ? resource.html({ actionName: "open_app", appId: "demo" })
+        : resource.html,
+    );
     const installRuntimeSource = html.match(
       /    function installExternalEmbedRuntime\(config\) \{[\s\S]*?\n    \}\n/,
     )?.[0];
     expect(installRuntimeSource).toBeTruthy();
-    const resolverSource = `var resolveMcpAppEmbedBasePath = ${resolveMcpAppEmbedBasePath.toString()};`;
-    const runtimeSource = (installRuntimeSource as string).replace(
-      resolverSource,
-      `var resolveMcpAppEmbedBasePath = function(_mode, target, options) {
-        var pathname = String(target).split(/[?#]/, 1)[0] || "/";
-        var mounts = Array.isArray(options.workspaceAppMountPaths)
-          ? options.workspaceAppMountPaths
-          : [];
-        var match = mounts
-          .filter(function (mount) { return pathname === mount || pathname.startsWith(mount + "/"); })
-          .sort(function (left, right) { return right.length - left.length; })[0];
-        if (match) return match;
-        if (options.explicitRootPath === true) return "";
-        return undefined;
-      };`,
-    );
+    const runtimeSource = installRuntimeSource as string;
     expect(runtimeSource).toContain(
       "var resolveMcpAppEmbedBasePath = function(_mode",
     );
@@ -516,6 +596,15 @@ describe("embedApp", () => {
         this.headers.set(name.toLowerCase(), value);
       }
     }
+    const appended: Array<{ hasAttribute: (n: string) => boolean }> = [];
+    const fakeDocument = {
+      head: {
+        appendChild(node: { hasAttribute: (n: string) => boolean }) {
+          appended.push(node);
+          return node;
+        },
+      },
+    };
     const sessionStorageObject = { setItem: vi.fn() };
     const installRuntime = new Function(
       "window",
@@ -525,6 +614,7 @@ describe("embedApp", () => {
       "fetch",
       "XMLHttpRequest",
       "EventSource",
+      "document",
       `${runtimeSource}; return installExternalEmbedRuntime;`,
     )(
       windowObject,
@@ -534,6 +624,7 @@ describe("embedApp", () => {
       fetch,
       MockXMLHttpRequest,
       MockEventSource,
+      fakeDocument,
     ) as (config: Record<string, unknown>) => void;
 
     installRuntime({
@@ -614,6 +705,18 @@ describe("embedApp", () => {
       "/deck/reports",
     );
 
+    await installedFetch("/deck/assets/auth-client.js?__an_build=abc123");
+    const staticAssetHeaders = new Headers(forwarded.pop()?.init?.headers);
+    expect(staticAssetHeaders.get("Authorization")).toBeNull();
+    expect(staticAssetHeaders.get("X-Agent-Native-Embed-Target")).toBeNull();
+
+    await installedFetch("/deck/api/assets/logo.png");
+    const apiAssetHeaders = new Headers(forwarded.pop()?.init?.headers);
+    expect(apiAssetHeaders.get("Authorization")).toBe("Bearer deck-token");
+    expect(apiAssetHeaders.get("X-Agent-Native-Embed-Target")).toBe(
+      "/deck/reports",
+    );
+
     const sameMountXhr = new MockXMLHttpRequest();
     sameMountXhr.open("GET", "/deck/_agent-native/actions/action");
     sameMountXhr.send();
@@ -621,6 +724,9 @@ describe("embedApp", () => {
     expect(sameMountXhr.headers.get("x-agent-native-embed-target")).toBe(
       "/deck/reports",
     );
+
+    fetch.mockResolvedValueOnce(new Response("", { status: 503 }));
+    await installedFetch("/deck/_agent-native/auth/session");
 
     const installedEventSource = windowObject.EventSource as (
       url: string,
@@ -654,6 +760,34 @@ describe("embedApp", () => {
       ),
     ).toBe(false);
 
+    const stylesheet = {
+      nodeName: "LINK",
+      rel: "stylesheet",
+      href: "https://host.example/mail/assets/route-abc123.css",
+      attrs: new Map([["crossorigin", ""]]),
+      getAttribute(name: string) {
+        return this.attrs.get(name) ?? null;
+      },
+      hasAttribute(name: string) {
+        return this.attrs.has(name);
+      },
+      removeAttribute(name: string) {
+        this.attrs.delete(name);
+      },
+    };
+    const credentialed = {
+      ...stylesheet,
+      attrs: new Map([
+        ["crossorigin", "use-credentials"],
+        ["integrity", "sha384-x"],
+      ]),
+    };
+    fakeDocument.head.appendChild(credentialed as never);
+    expect(credentialed.attrs.has("crossorigin")).toBe(true);
+    fakeDocument.head.appendChild(stylesheet as never);
+    expect(appended).toContain(stylesheet);
+    expect(stylesheet.hasAttribute("crossorigin")).toBe(false);
+
     locationObject.pathname = "/mail/settings";
     locationObject.href = "https://host.example/mail/settings";
     locationObject.search = "";
@@ -678,6 +812,28 @@ describe("embedApp", () => {
       ),
     ).toBe(false);
 
+    // read_view reports these: the host shows no console for the panel.
+    fetch.mockRejectedValueOnce(new TypeError("Failed to fetch"));
+    await expect(
+      installedFetch("/mail/_agent-native/auth/session"),
+    ).rejects.toThrow("Failed to fetch");
+    fetch.mockResolvedValueOnce(
+      new Response(
+        JSON.stringify({
+          error: "Approve this call first.",
+          errorCode: "approval_required",
+        }),
+        { status: 409 },
+      ),
+    );
+    await installedFetch("/mail/_agent-native/actions/x", { method: "post" });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(windowObject.__agentNativeEmbedRequestFailures).toEqual([
+      "GET /deck/_agent-native/auth/session HTTP 503",
+      "GET /mail/_agent-native/auth/session failed: Failed to fetch (sent without the panel session)",
+      "POST /mail/_agent-native/actions/x HTTP 409 approval_required: Approve this call first. (sent without the panel session)",
+    ]);
+
     // Off the target's mount its reads go out unsigned, still without
     // cookies: neither the signed transport nor the page's.
     const unsignedTransport = fetchTransport(installedFetch as typeof fetch);
@@ -689,6 +845,16 @@ describe("embedApp", () => {
     locationObject.href = "https://host.example/deck/reports";
     expect(fetchTransport(installedFetch as typeof fetch)).toBe(
       signedTransport,
+    );
+
+    // A token the app attached itself is named when it is not the panel's.
+    fetch.mockResolvedValueOnce(new Response("{}", { status: 403 }));
+    await installedFetch("/deck/_agent-native/actions/y", {
+      method: "POST",
+      headers: { Authorization: "Bearer another-session" },
+    });
+    expect(windowObject.__agentNativeEmbedRequestFailures.at(-1)).toBe(
+      "POST /deck/_agent-native/actions/y HTTP 403 (sent with a session other than the panel's)",
     );
   });
 
@@ -858,10 +1024,13 @@ describe("embedApp", () => {
     )?.[1];
     expect(pickerSource).toBeDefined();
 
+    const webUrlSource = html.match(
+      /(function webUrl\(value\) \{[\s\S]*?\n    \})/,
+    )?.[1];
     const firstNonEmbedStartUrl = new Function(
       "hiddenEmbedUrl",
       "isEmbedStartUrl",
-      `${pickerSource}; return firstNonEmbedStartUrl;`,
+      `${webUrlSource}; ${pickerSource}; return firstNonEmbedStartUrl;`,
     )(HIDDEN_EMBED_URL, (value: string) =>
       value.includes("/_agent-native/embed/start"),
     ) as (values: unknown[]) => string;
@@ -875,6 +1044,53 @@ describe("embedApp", () => {
       ]),
     ).toBe("/inbox/thread-1");
     expect(firstNonEmbedStartUrl([HIDDEN_EMBED_URL])).toBe("");
+    expect(
+      firstNonEmbedStartUrl([
+        "javascript:alert(1)",
+        "file:///etc/hosts",
+        "https://app.example.test/inbox",
+      ]),
+    ).toBe("https://app.example.test/inbox");
+    expect(firstNonEmbedStartUrl(["javascript:alert(1)"])).toBe("");
+  });
+
+  it("asks the host to open only http and https links", async () => {
+    const resource = embedApp({ title: "Dashboard" });
+    const html =
+      typeof resource.html === "function"
+        ? resource.html({ actionName: "open_app", appId: "analytics" })
+        : resource.html;
+    const source = ["function webUrl", "async function openHostLink"].map(
+      (name) =>
+        html.slice(
+          html.indexOf(`    ${name}(`),
+          html.indexOf("\n    }\n", html.indexOf(`    ${name}(`)) + 7,
+        ),
+    );
+    const opened: string[] = [];
+    const openHostLink = new Function(
+      "openAiBridge",
+      "app",
+      "openBlankTab",
+      `${source.join("\n")}; return openHostLink;`,
+    )(null, {
+      openLink: async ({ url }: { url: string }) => {
+        opened.push(url);
+        return {};
+      },
+    }) as (data: { url: string }) => Promise<unknown>;
+
+    await openHostLink({ url: "https://accounts.example.test/oauth" });
+    for (const url of [
+      "javascript:alert(1)",
+      "file:///etc/hosts",
+      "https://app.example.test@other.example.test/",
+      "https://app.example.test\\x",
+      `https://app.example.test/${"a".repeat(8192)}`,
+    ]) {
+      expect(await openHostLink({ url })).toEqual({ isError: true });
+    }
+    expect(opened).toEqual(["https://accounts.example.test/oauth"]);
   });
 
   it("leaves dev runtime module URLs untokenized in transplanted app documents", () => {
@@ -941,7 +1157,9 @@ describe("embedApp", () => {
       "callEmbedSessionTool(embedSessionArgsFor(embedUrl))",
     );
     expect(html).toContain("function shouldDirectRenderKnownAppRoute(src)");
-    expect(html).toContain("if (shouldDirectRenderKnownAppRoute(embedUrl))");
+    expect(html).toContain(
+      "if (shouldDirectRenderKnownAppRoute(embedUrl) && canUseCookies())",
+    );
     expect(html).toContain("const embedUrl = withChatBridgeParam(launchUrl)");
     expect(html).toContain(
       'url.pathname.endsWith("/_agent-native/embed/start")',
@@ -968,24 +1186,20 @@ describe("embedApp", () => {
     ]);
   });
 
-  it("checks for ChatGPT's window.openai bridge before loading the standard bridge module", () => {
+  it("loads the remote fallback module lazily", () => {
     const resource = embedApp({ title: "Mail" });
     const html =
       typeof resource.html === "function"
         ? resource.html({ actionName: "manage-draft", appId: "mail" })
         : resource.html;
 
-    const openAiIndex = html.indexOf("window.openai");
-    const dynamicImportIndex = html.indexOf(
+    expect(html).toContain(
       'await import("https://esm.sh/@modelcontextprotocol',
     );
-
-    expect(openAiIndex).toBeGreaterThanOrEqual(0);
-    expect(dynamicImportIndex).toBeGreaterThan(openAiIndex);
     expect(html).not.toContain('import { App } from "https://esm.sh');
   });
 
-  it("waits longer for ChatGPT's bridge before falling back to the generic MCP Apps module", () => {
+  it("gives ChatGPT's bridge longer to appear", () => {
     const resource = embedApp({ title: "Mail" });
     const html =
       typeof resource.html === "function"
@@ -2039,6 +2253,10 @@ let lastHostDisplayMode = "";
 let startedFor = "";
 let spentStartUrl = "";
 let appFrame = null;
+const toolResponseMetadata = {};
+${functionSource(html, "objectValue")}
+${functionSource(html, "finiteNumber")}
+${functionSource(html, "liveEmbedStartUrl")}
 ${functionSource(html, "updateDirectoryWidgetLayout")}
 ${functionSource(html, "isCompactDirectoryWidget")}
 ${functionSource(html, "openDirectoryWidget")}
@@ -2361,6 +2579,7 @@ return requestFullscreenOnFirstInteraction;`;
       frameSrc?: string;
       modelContext?: unknown;
       app?: unknown;
+      windowListeners?: Record<string, Array<(event: unknown) => void>>;
     }) => {
       const resource = embedApp({ title: "Mail" });
       const html =
@@ -2376,6 +2595,10 @@ return requestFullscreenOnFirstInteraction;`;
       );
       const pushed: Array<{ state: unknown; url: string }> = [];
       const popstates: unknown[] = [];
+      const windowListeners: Record<
+        string,
+        Array<(event: unknown) => void>
+      > = options.windowListeners ?? {};
       const fakeWindow = {
         location: { href: options.href },
         history: {
@@ -2391,6 +2614,9 @@ return requestFullscreenOnFirstInteraction;`;
         },
         getSelection: () => "",
         __agentNativeWebMcp: options.pageHelper,
+        addEventListener(type: string, listener: (event: unknown) => void) {
+          (windowListeners[type] ??= []).push(listener);
+        },
       };
       const objectValue = (value: unknown) =>
         value && typeof value === "object" && !Array.isArray(value)
@@ -2549,6 +2775,24 @@ return requestFullscreenOnFirstInteraction;`;
       });
     });
 
+    it("reports why the open page failed to load", async () => {
+      const windowListeners: Record<
+        string,
+        Array<(event: unknown) => void>
+      > = {};
+      const tools = viewToolsFor({
+        href: "https://labs.example.com/mail/inbox",
+        windowListeners,
+      });
+      windowListeners.unhandledrejection![0]!({
+        reason: new Error("Failed to fetch dynamically imported module"),
+      });
+      const read = await tools.callViewTool({ name: "read_view" });
+      expect(read.structuredContent).toMatchObject({
+        errors: ["Failed to fetch dynamically imported module"],
+      });
+    });
+
     it("moves the transplanted app in place and refuses other origins", async () => {
       const tools = viewToolsFor({
         href: "https://labs.example.com/mail/inbox",
@@ -2580,10 +2824,10 @@ return requestFullscreenOnFirstInteraction;`;
         arguments: { path: "/calendar/event/e1" },
       });
       expect(moved.isError).toBe(true);
-      expect(moved.content[0]!.text).toContain("nested frame");
+      expect(moved.content[0]?.text).toContain("nested frame");
       const read = await tools.callViewTool({ name: "read_view" });
       expect(read.isError).toBe(true);
-      expect(read.content[0]!.text).toContain("nested frame");
+      expect(read.content[0]?.text).toContain("nested frame");
       expect(await tools.listViewTools()).toEqual([]);
     });
 
@@ -2635,6 +2879,33 @@ return (src) => { renderFrame(src); return appFrame; };`,
       expect(resource._meta).toEqual({
         ui: { preferredDisplayMode: "fullscreen" },
       });
+    });
+
+    it("keeps a piece inline in the chat instead of asking for the side panel", () => {
+      const resource = embedApp({ title: "Clip", display: "inline" });
+      expect(resource._meta).toBeUndefined();
+      expect(resource.requiresEmbedSession).toBe(true);
+    });
+
+    it("sizes a piece to its content in a directory host, never the launcher", () => {
+      const render = (display: "fullscreen" | "inline") => {
+        const resource = embedApp({ title: "Clip", display, height: 480 });
+        return typeof resource.html === "function"
+          ? resource.html({
+              actionName: "show-recording",
+              catalogMode: "directory",
+            })
+          : resource.html;
+      };
+
+      const piece = render("inline");
+      expect(piece).toContain('data-widget-mode="content"');
+      expect(piece).toContain("const fillsPane = false;");
+      expect(piece).toContain("--agent-native-shell-height: 480px;");
+
+      const wholeApp = render("fullscreen");
+      expect(wholeApp).toContain('data-widget-mode="inline"');
+      expect(wholeApp).toContain("const fillsPane = true;");
     });
   });
 
@@ -2705,7 +2976,6 @@ return (src) => { renderFrame(src); return appFrame; };`,
     expect(fixture.html).toContain("app.updateModelContext");
     expect(fixture.html).toContain("app.requestDisplayMode");
     expect(fixture.html).toContain("app.sendMessage");
-    expect(fixture.html).toContain("window.openai");
     expect(fixture.html).toContain('"openai:set_globals"');
     expect(fixture.html).toContain("openAiBridge.callTool(startTool, args)");
     expect(fixture.html).toContain("openAiBridge.openExternal");
@@ -2817,6 +3087,7 @@ const WIDGET_CHAT_BRIDGE = "__an_mcp_chat_bridge=1";
 async function mountRestoredWidget(
   callTool: (name: string, args: Record<string, unknown>) => Promise<unknown>,
   catalogMode: "directory" | "app" = "directory",
+  nested = false,
 ) {
   const resource = embedApp({ title: "Slides" });
   const html =
@@ -2862,20 +3133,48 @@ async function mountRestoredWidget(
     locale: "en-US",
     maxHeight: 800,
     callTool: vi.fn(callTool),
-    notifyIntrinsicHeight: vi.fn(),
+    notifyIntrinsicHeight: nested ? undefined : vi.fn(),
     requestDisplayMode: vi.fn(),
     setOpenInAppUrl: vi.fn(),
   };
   const host = "slides-agent-native-com.web-sandbox.oaiusercontent.com";
-  const win = {
+  const hostEvents = new EventTarget();
+  const parent = { postMessage: vi.fn() };
+  const bridgeGlobalsListeners: Array<() => void> = [];
+  const bridgeWindow: Record<string, unknown> = {
     openai: bridge,
-    parent: { postMessage: vi.fn() },
+    addEventListener: (type: string, listener: () => void) => {
+      bridgeGlobalsListeners.push(listener);
+      hostEvents.addEventListener(type, listener);
+    },
+    removeEventListener: hostEvents.removeEventListener.bind(hostEvents),
+  };
+  const addWindowListener = (
+    type: string,
+    listener: (event: unknown) => void,
+  ) => {
+    const registered = listeners.get(type) ?? [];
+    if (!registered.includes(listener))
+      listeners.set(type, [...registered, listener]);
+  };
+  const removeWindowListener = (
+    type: string,
+    listener: (event: unknown) => void,
+  ) => {
+    listeners.set(
+      type,
+      (listeners.get(type) ?? []).filter(
+        (registered) => registered !== listener,
+      ),
+    );
+  };
+  const win = {
+    openai: nested ? undefined : bridge,
+    parent: nested ? { ...parent, parent: bridgeWindow } : parent,
     location: { href: `https://${host}/`, hostname: host, search: "" },
     screen: { availHeight: 900 },
-    addEventListener: (type: string, listener: (event: unknown) => void) => {
-      listeners.set(type, [...(listeners.get(type) ?? []), listener]);
-    },
-    removeEventListener: vi.fn(),
+    addEventListener: addWindowListener,
+    removeEventListener: removeWindowListener,
     setTimeout,
     clearTimeout,
     requestAnimationFrame: (run: () => void) => setTimeout(run, 0),
@@ -2912,7 +3211,25 @@ async function mountRestoredWidget(
   const stage = document.querySelector("[data-stage]")!;
   return {
     bridge,
+    bridgeWindow,
+    widgetWindow: win,
+    bridgeListeners: bridgeGlobalsListeners,
+    windowListenerCount: (type: string) => listeners.get(type)?.length ?? 0,
+    fireWindowGlobals: async () => {
+      dispatch("openai:set_globals");
+      await flush();
+    },
+    hostMessages: (win.parent as { postMessage: typeof parent.postMessage })
+      .postMessage,
+    respondToHost: async (id: number, result: Record<string, unknown>) => {
+      dispatch("message", {
+        source: win.parent,
+        data: { jsonrpc: "2.0", id, result },
+      });
+      await flush();
+    },
     stageText: () => stage.textContent ?? "",
+    widgetMode: () => document.body.dataset.widgetMode,
     frame: () =>
       stage.querySelector("iframe") as
         | (HTMLIFrameElement & { src: string })
@@ -2935,11 +3252,240 @@ async function mountRestoredWidget(
     },
     resync: async (displayMode: string) => {
       bridge.displayMode = displayMode;
-      dispatch("openai:set_globals");
+      if (nested) {
+        hostEvents.dispatchEvent(new Event("openai:set_globals"));
+      } else {
+        dispatch("openai:set_globals");
+      }
       await flush();
     },
   };
 }
+
+it("loads the ChatGPT tool result and follows globals from an ancestor iframe", async () => {
+  vi.useFakeTimers();
+  try {
+    const shell = await mountRestoredWidget(
+      async () => ({}),
+      "directory",
+      true,
+    );
+    expect(shell.frame()?.src).toBe(
+      `${WIDGET_SPENT_START}&${WIDGET_CHAT_BRIDGE}`,
+    );
+    expect(shell.bridge.setOpenInAppUrl).toHaveBeenCalledWith({
+      href: `${WIDGET_APP_ORIGIN}/deck/deck-1`,
+    });
+    await shell.resync("inline");
+    expect(shell.widgetMode()).toBe("inline");
+    await shell.resync("fullscreen");
+    expect(shell.widgetMode()).toBe("pane");
+    expect(shell.frame()?.src).toBe(
+      `${WIDGET_SPENT_START}&${WIDGET_CHAT_BRIDGE}`,
+    );
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+const crossOriginAccessError = () =>
+  Object.assign(
+    new Error("Blocked a frame from accessing a cross-origin frame."),
+    {
+      name: "SecurityError",
+    },
+  );
+
+const blockCrossOrigin = (
+  frame: Record<string, unknown>,
+  props: string[],
+  error: () => Error = crossOriginAccessError,
+) => {
+  for (const prop of props) {
+    Object.defineProperty(frame, prop, {
+      configurable: true,
+      get: () => {
+        throw error();
+      },
+    });
+  }
+};
+
+describe("ChatGPT bridge listener migration across cross-origin ancestors", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("attaches to the new ancestor when the previous bridge window turned cross-origin before cleanup", async () => {
+    const shell = await mountRestoredWidget(
+      async () => ({}),
+      "directory",
+      true,
+    );
+    const [handler] = shell.bridgeListeners;
+    expect(handler).toBeTypeOf("function");
+    const outer = {
+      openai: shell.bridge,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    };
+    shell.bridgeWindow.parent = outer;
+    // The old window navigated cross-origin after `openai` was read.
+    shell.bridgeWindow.openai = undefined;
+    blockCrossOrigin(shell.bridgeWindow, ["removeEventListener"]);
+
+    await shell.fireWindowGlobals();
+    expect(outer.addEventListener).toHaveBeenCalledTimes(1);
+    expect(outer.addEventListener).toHaveBeenCalledWith(
+      "openai:set_globals",
+      handler,
+      { passive: true },
+    );
+
+    // The migration is recorded: a later read does not register again.
+    await shell.fireWindowGlobals();
+    expect(outer.addEventListener).toHaveBeenCalledTimes(1);
+  });
+
+  it("rethrows non-SecurityError failures while migrating the listener", async () => {
+    const shell = await mountRestoredWidget(
+      async () => ({}),
+      "directory",
+      true,
+    );
+    const outer = {
+      openai: shell.bridge,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    };
+    shell.bridgeWindow.parent = outer;
+    shell.bridgeWindow.openai = undefined;
+    blockCrossOrigin(
+      shell.bridgeWindow,
+      ["removeEventListener"],
+      () => new TypeError("unrelated"),
+    );
+
+    await expect(shell.fireWindowGlobals()).rejects.toThrow("unrelated");
+  });
+
+  it("uses the widget-window listener after its tracked ancestor becomes cross-origin", async () => {
+    const shell = await mountRestoredWidget(
+      async () => ({}),
+      "directory",
+      true,
+    );
+    const outer = {
+      openai: shell.bridge,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    };
+    shell.bridgeWindow.parent = outer;
+    shell.bridgeWindow.openai = undefined;
+    await shell.fireWindowGlobals();
+    expect(outer.addEventListener).toHaveBeenCalledTimes(1);
+    expect(shell.windowListenerCount("openai:set_globals")).toBe(1);
+
+    blockCrossOrigin(outer, ["openai"]);
+    await shell.fireWindowGlobals();
+
+    Object.defineProperty(outer, "openai", {
+      configurable: true,
+      value: shell.bridge,
+    });
+    await shell.fireWindowGlobals();
+    expect(outer.addEventListener).toHaveBeenCalledTimes(2);
+
+    Object.defineProperty(outer, "openai", {
+      configurable: true,
+      value: undefined,
+    });
+    shell.widgetWindow.openai = shell.bridge;
+    shell.bridge.displayMode = "inline";
+    await shell.fireWindowGlobals();
+    expect(shell.widgetMode()).toBe("inline");
+    expect(shell.windowListenerCount("openai:set_globals")).toBe(1);
+  });
+
+  it("moves the listener to the outer bridge window and removes it from the same-origin previous window", async () => {
+    const shell = await mountRestoredWidget(
+      async () => ({}),
+      "directory",
+      true,
+    );
+    const [handler] = shell.bridgeListeners;
+    const outer = {
+      openai: shell.bridge,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    };
+    shell.bridgeWindow.parent = outer;
+    shell.bridgeWindow.openai = undefined;
+    const bridgeRemove = vi.fn();
+    shell.bridgeWindow.removeEventListener = bridgeRemove;
+
+    await shell.fireWindowGlobals();
+    expect(outer.addEventListener).toHaveBeenCalledWith(
+      "openai:set_globals",
+      handler,
+      { passive: true },
+    );
+    expect(bridgeRemove).toHaveBeenCalledWith("openai:set_globals", handler);
+  });
+});
+
+it("initializes the MCP Apps host while the ChatGPT bridge is active", async () => {
+  vi.useFakeTimers();
+  try {
+    const shell = await mountRestoredWidget(async () => ({}));
+    const messages = () =>
+      shell.hostMessages.mock.calls.map(([message]) => message);
+    expect(shell.frame()?.src).toBe(
+      `${WIDGET_SPENT_START}&${WIDGET_CHAT_BRIDGE}`,
+    );
+    const initialize = messages().find(
+      (message) => message.method === "ui/initialize",
+    );
+    expect(initialize).toEqual(
+      expect.objectContaining({ jsonrpc: "2.0", id: expect.any(Number) }),
+    );
+    await shell.resync("inline");
+    expect(shell.bridge.notifyIntrinsicHeight).toHaveBeenCalledWith({
+      height: 56,
+    });
+    expect(messages().map((message) => message.method)).not.toContain(
+      "ui/notifications/size-changed",
+    );
+
+    await shell.respondToHost(initialize.id, {
+      protocolVersion: "2026-01-26",
+      hostContext: { displayMode: "inline" },
+    });
+    expect(messages().filter((message) => message.jsonrpc === "2.0")).toEqual([
+      initialize,
+      {
+        jsonrpc: "2.0",
+        method: "ui/notifications/initialized",
+        params: {},
+      },
+      {
+        jsonrpc: "2.0",
+        method: "notifications/tools/list_changed",
+        params: {},
+      },
+      {
+        jsonrpc: "2.0",
+        method: "ui/notifications/size-changed",
+        params: { height: 56 },
+      },
+    ]);
+  } finally {
+    vi.useRealTimers();
+  }
+});
 
 describe.each(["directory", "app"] as const)(
   "embedApp %s widget restored after a chat reload",
@@ -3125,3 +3671,294 @@ function renderMcpAppResourceHtml(
     ? resource.html(context)
     : resource.html;
 }
+
+describe("ChatGPT widget init window", () => {
+  it("signals the host it is ready without waiting for ui/initialize", async () => {
+    vi.useFakeTimers();
+    try {
+      const shell = await mountRestoredWidget(async () => ({}));
+      const readySignals = () =>
+        shell.hostMessages.mock.calls.filter(
+          (call: unknown[]) =>
+            (call[0] as { type?: string } | undefined)?.type ===
+            "agentNative.embeddedAppReady",
+        ).length;
+      await vi.advanceTimersByTimeAsync(1000);
+      expect(readySignals()).toBeGreaterThan(0);
+      expect(shell.frame()).not.toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+const VIEW_APP_ORIGIN = "https://content.agent-native.com";
+const VIEW_OPEN_URL = `${VIEW_APP_ORIGIN}/_agent-native/open?app=content&view=editor&documentId=doc-1`;
+const VIEW_START = `${VIEW_APP_ORIGIN}/_agent-native/embed/start?ticket=first-ticket`;
+const VIEW_MINTED_START = `${VIEW_APP_ORIGIN}/_agent-native/embed/start?ticket=minted-ticket`;
+
+async function mountMcpAppsHostView({
+  callTool,
+  expiresAt,
+  sandboxed,
+}: {
+  callTool: (args: Record<string, unknown>) => Promise<unknown>;
+  expiresAt?: number;
+  sandboxed: boolean;
+}) {
+  const resource = embedApp({ title: "Content" });
+  const html =
+    typeof resource.html === "function"
+      ? resource.html({
+          actionName: "open_app",
+          appId: "content",
+          catalogMode: "app",
+        })
+      : resource.html;
+  const { document } = parseHTML(html);
+  const script = document.querySelector("script")?.textContent ?? "";
+  if (sandboxed) {
+    Object.defineProperty(document, "cookie", {
+      get(): string {
+        throw new DOMException(
+          "The document is sandboxed and lacks the 'allow-same-origin' flag.",
+          "SecurityError",
+        );
+      },
+    });
+  }
+
+  const createElement = document.createElement.bind(document);
+  document.createElement = ((tag: string) => {
+    const element = createElement(tag);
+    if (tag === "iframe") {
+      Object.defineProperty(element, "contentWindow", {
+        value: { postMessage: vi.fn() },
+      });
+    }
+    return element;
+  }) as typeof document.createElement;
+
+  const toolResult = {
+    content: [{ type: "text", text: "Opened Content" }],
+    structuredContent: { app: "content", url: VIEW_OPEN_URL },
+    _meta: {
+      "agent-native/embedStart": {
+        startUrl: VIEW_START,
+        ...(expiresAt === undefined ? {} : { expiresAt }),
+      },
+      "agent-native/openLink": {
+        label: "Open content",
+        webUrl: VIEW_OPEN_URL,
+      },
+    },
+  };
+  const listeners = new Map<string, Array<(event: unknown) => void>>();
+  const dispatch = (type: string, event: Record<string, unknown>) => {
+    for (const listener of listeners.get(type) ?? []) listener(event);
+  };
+  const toolCalls: Array<{ name: string; arguments: Record<string, unknown> }> =
+    [];
+  const parent = {
+    postMessage: vi.fn(
+      (message: {
+        jsonrpc?: string;
+        id?: number;
+        method?: string;
+        params?: { name: string; arguments: Record<string, unknown> };
+      }) => {
+        if (message.jsonrpc !== "2.0" || message.id === undefined) return;
+        const fromHost = (data: Record<string, unknown>) =>
+          setTimeout(
+            () =>
+              dispatch("message", {
+                source: parent,
+                data: { jsonrpc: "2.0", ...data },
+              }),
+            0,
+          );
+        if (message.method === "ui/initialize") {
+          fromHost({
+            id: message.id,
+            result: {
+              protocolVersion: "2026-01-26",
+              hostContext: { displayMode: "inline" },
+            },
+          });
+          fromHost({
+            method: "ui/notifications/tool-result",
+            params: toolResult,
+          });
+          return;
+        }
+        if (message.method === "tools/call" && message.params) {
+          toolCalls.push(message.params);
+          callTool(message.params.arguments).then(
+            (result) => fromHost({ id: message.id, result }),
+            (err: Error) =>
+              fromHost({
+                id: message.id,
+                error: { code: -32000, message: err.message },
+              }),
+          );
+        }
+      },
+    ),
+  };
+  const win = {
+    parent,
+    location: {
+      href: "https://view-host.example/",
+      hostname: "view-host.example",
+      search: "",
+    },
+    screen: { availHeight: 900 },
+    addEventListener: (type: string, listener: (event: unknown) => void) => {
+      listeners.set(type, [...(listeners.get(type) ?? []), listener]);
+    },
+    removeEventListener: vi.fn(),
+    setTimeout,
+    clearTimeout,
+    requestAnimationFrame: (run: () => void) => setTimeout(run, 0),
+    visualViewport: null,
+  };
+  const flush = async () => {
+    for (let round = 0; round < 10; round += 1) {
+      await vi.advanceTimersByTimeAsync(100);
+    }
+  };
+
+  new Function(
+    "window",
+    "document",
+    "navigator",
+    "fetch",
+    "setTimeout",
+    "clearTimeout",
+    "requestAnimationFrame",
+    script,
+  )(
+    win,
+    document,
+    { userAgent: "T3 Code" },
+    vi.fn(async () => ({ ok: true })),
+    setTimeout,
+    clearTimeout,
+    win.requestAnimationFrame,
+  );
+  await flush();
+
+  const stage = document.querySelector("[data-stage]");
+  if (!stage) throw new Error("The view has no stage.");
+  const frame = () =>
+    stage.querySelector("iframe") as
+      | (HTMLIFrameElement & { src: string; contentWindow: unknown })
+      | null;
+  return {
+    toolCalls,
+    frame,
+    stageText: () => stage.textContent,
+    postExpired: async () => {
+      const current = frame();
+      if (!current) throw new Error("The view has no app frame.");
+      dispatch("message", {
+        data: {
+          type: "agentNative.embedSessionExpired",
+          embedStartUrl: current.src,
+        },
+        origin: VIEW_APP_ORIGIN,
+        source: current.contentWindow,
+      });
+      await flush();
+    },
+  };
+}
+
+describe("embedApp under an MCP Apps host such as T3 Code", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  const minted = async () => ({
+    content: [{ type: "text", text: "Embed session ready." }],
+    structuredContent: { expiresAt: Date.now() + 5 * 60 * 1000 },
+    _meta: { "agent-native/embedStart": { startUrl: VIEW_MINTED_START } },
+  });
+  const refused = async () => {
+    throw new Error("Declined by the user.");
+  };
+
+  it("opens a start link that is still live without calling the host", async () => {
+    const view = await mountMcpAppsHostView({
+      callTool: minted,
+      expiresAt: Date.now() + 60_000,
+      sandboxed: true,
+    });
+
+    expect(view.toolCalls).toEqual([]);
+    expect(view.frame()?.src).toBe(`${VIEW_START}&${WIDGET_CHAT_BRIDGE}`);
+  });
+
+  it("mints a fresh session instead of opening a start link past its expiry", async () => {
+    const view = await mountMcpAppsHostView({
+      callTool: minted,
+      expiresAt: Date.now() - 1,
+      sandboxed: true,
+    });
+
+    expect(view.toolCalls).toEqual([
+      {
+        name: "create_embed_session",
+        arguments: {
+          url: `${VIEW_OPEN_URL}&${WIDGET_CHAT_BRIDGE}`,
+          chrome: "full",
+        },
+      },
+    ]);
+    expect(view.frame()?.src).toBe(
+      `${VIEW_MINTED_START}&${WIDGET_CHAT_BRIDGE}`,
+    );
+  });
+
+  it("mints a fresh session when the start link answers with the expiry page", async () => {
+    const view = await mountMcpAppsHostView({
+      callTool: minted,
+      sandboxed: true,
+    });
+    expect(view.frame()?.src).toBe(`${VIEW_START}&${WIDGET_CHAT_BRIDGE}`);
+
+    await view.postExpired();
+
+    expect(view.toolCalls).toHaveLength(1);
+    expect(view.frame()?.src).toBe(
+      `${VIEW_MINTED_START}&${WIDGET_CHAT_BRIDGE}`,
+    );
+  });
+
+  it("says why instead of opening the signed-out app when a cookieless frame cannot mint", async () => {
+    const view = await mountMcpAppsHostView({
+      callTool: refused,
+      expiresAt: Date.now() - 1,
+      sandboxed: true,
+    });
+
+    expect(view.toolCalls).toHaveLength(1);
+    expect(view.frame()).toBeNull();
+    expect(view.stageText()).toContain("App did not load");
+    expect(view.stageText()).toContain("Declined by the user.");
+  });
+
+  it("keeps loading the app route directly where the frame can use cookies", async () => {
+    const view = await mountMcpAppsHostView({
+      callTool: refused,
+      expiresAt: Date.now() - 1,
+      sandboxed: false,
+    });
+
+    expect(view.toolCalls).toEqual([]);
+    expect(view.frame()?.src).toBe(`${VIEW_OPEN_URL}&${WIDGET_CHAT_BRIDGE}`);
+  });
+});

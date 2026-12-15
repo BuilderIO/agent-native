@@ -1,10 +1,6 @@
 import { configureTracking } from "@agent-native/core/client/analytics";
 import { appPath, appApiPath } from "@agent-native/core/client/api-path";
-import {
-  createAgentNativeQueryClient,
-  useDbSync,
-  useSession,
-} from "@agent-native/core/client/hooks";
+import { createAgentNativeQueryClient } from "@agent-native/core/client/create-query-client";
 import { getEmbedAuthToken } from "@agent-native/core/client/host";
 import {
   DEFAULT_LOCALE,
@@ -18,7 +14,9 @@ import {
   isDynamicImportFailureMessage,
   recoverFromStaleChunkError,
 } from "@agent-native/core/client/route-chunk-recovery";
-import { getThemeInitScript } from "@agent-native/core/client/ui";
+import { getThemeInitScript } from "@agent-native/core/client/theme";
+import { useDbSync } from "@agent-native/core/client/use-db-sync";
+import { useSession } from "@agent-native/core/client/use-session";
 import { ErrorReportActions } from "@agent-native/toolkit/app/feedback";
 import { AppProviders } from "@agent-native/toolkit/app/providers";
 import { AppShellSkeleton } from "@agent-native/toolkit/app/shared";
@@ -58,6 +56,10 @@ import {
   setThreadCacheOwner,
 } from "@/lib/thread-cache";
 
+import {
+  BUILDER_SIGNUP_EXPERIMENT_ID,
+  BUILDER_SIGNUP_HOSTED_HOSTS,
+} from "../shared/builder-signup.js";
 import { i18nCatalog } from "./i18n";
 
 import stylesheet from "./global.css?url";
@@ -383,6 +385,11 @@ const MAIL_QUERY_MUTATION_ACTIONS = new Set([
   "update-queued-draft",
 ]);
 
+const INTEGRATION_KEY_ACTIONS = new Set([
+  "save-integration-key",
+  "delete-integration-key",
+]);
+
 const SCHEDULED_JOB_MUTATION_ACTIONS = new Set([
   "cancel-scheduled-email",
   "confirm-uncertain-scheduled-email",
@@ -486,6 +493,13 @@ export function createMailSyncEventHandler(qc: QueryClient) {
         }
       }
     } else if (data.source === "action") {
+      if (data.key && INTEGRATION_KEY_ACTIONS.has(data.key)) {
+        void qc.invalidateQueries({
+          queryKey: MAIL_INTEGRATION_STATUS_QUERY_KEY,
+        });
+        void qc.invalidateQueries({ queryKey: ["integration-data"] });
+        return;
+      }
       if (!data.key || !MAIL_QUERY_MUTATION_ACTIONS.has(data.key)) return;
       if (SCHEDULED_JOB_MUTATION_ACTIONS.has(data.key)) {
         void qc.invalidateQueries({ queryKey: ["scheduled-jobs"] });
@@ -558,7 +572,7 @@ function AppContent() {
     setCacheOwner(owner);
   }, [owner]);
 
-  if (owner !== cacheOwner) return null;
+  if (status === "loading" || owner !== cacheOwner) return null;
 
   return (
     <>
@@ -593,6 +607,8 @@ export default function Root() {
   return (
     <AppToolkitProvider>
       <AppProviders
+        builderSignupExperiment={BUILDER_SIGNUP_EXPERIMENT_ID}
+        builderSignupHostedHosts={BUILDER_SIGNUP_HOSTED_HOSTS}
         queryClient={queryClient}
         skeletonLayout="mail"
         themeAttribute={["class", "data-theme"]}

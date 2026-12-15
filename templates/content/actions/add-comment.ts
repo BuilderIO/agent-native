@@ -6,6 +6,8 @@ import {
   type ActionRunContext,
 } from "@agent-native/core/action";
 import { getDbExec } from "@agent-native/core/db";
+import { T3_CODE_AGENTS_LAB } from "@agent-native/core/labs/core-labs";
+import { getUserLabEnabled } from "@agent-native/core/labs/server";
 import {
   getRequestRunContext,
   getRequestUserEmail,
@@ -13,23 +15,44 @@ import {
 } from "@agent-native/core/server";
 import { resolveMcpClientHostId } from "@agent-native/core/shared/mcp-connect-content";
 import { assertAccess } from "@agent-native/core/sharing";
-import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { resolveCommentBlocksField } from "../server/lib/comment-blocks-field.js";
 import {
+  attachableCommentImages,
+  commentWriteByAgent,
+} from "../server/lib/comment-images.js";
+import {
   assertMentionsInText,
   submittedCommentMentions,
 } from "../server/lib/comment-mention-input.js";
 import { notifyDocumentComment } from "../server/lib/comment-notifications.js";
-import { commentSubmissionSource } from "../server/lib/comment-submission-source.js";
+import {
+  commentSubmissionSource,
+  T3_CODE_SUBMISSION_SOURCE,
+} from "../server/lib/comment-submission-source.js";
 import { documentChangeResource } from "../server/lib/document-change-resource.js";
 import {
+  addDocumentComment,
+  type DocumentCommentReader,
+  prepareDocumentComments,
+  readDocumentCommentRows,
+} from "../server/lib/document-comment-store.js";
+import { firstRow } from "../server/lib/first-row.js";
+import { t3AgentTags } from "../server/lib/t3-agent-tags.js";
+import { displayNameFromEmail } from "../shared/author-name.js";
+import {
   COMMENT_ANCHOR_BLOCK_TYPES,
+  derivedToTableCommentAnchorIds,
   nfmCommentAnchorBlocks,
   type CommentAnchorBlockType,
 } from "../shared/comment-block-anchor.js";
+import {
+  MAX_COMMENT_IMAGES,
+  MAX_SUBMITTED_COMMENT_IMAGES,
+  serializeStoredCommentImages,
+} from "../shared/comment-images.js";
 import {
   personMentions,
   readStoredCommentMentions,
@@ -38,23 +61,16 @@ import {
 import { commentPropertyTarget } from "../shared/comment-property-target.js";
 import { nfmQuoteAnchor } from "../shared/comment-quote-anchor.js";
 import { nfmToDoc, type PMNode } from "../shared/nfm.js";
+import { bodyDocWithCommentTableIds } from "./_comment-block-table-ids.js";
 import {
   enqueueCommentWebhooks,
   scheduleContentWebhookDelivery,
 } from "./_content-webhooks.js";
+import { assertAgentsMayCommentOnPage } from "./_document-agent-lock.js";
 import {
   listPropertiesForAllDocumentDatabases,
   listPropertiesForDocument,
 } from "./_property-utils.js";
-
-function displayNameFromEmail(email: string): string {
-  const localPart = email.split("@")[0] ?? "";
-  const words = localPart
-    .split(/[._-]+/)
-    .filter(Boolean)
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1));
-  return words.join(" ");
-}
 
 const commentSchema = z.object({
   documentId: z.string().describe("Document ID"),
@@ -127,7 +143,7 @@ const commentSchema = z.object({
     .max(200)
     .optional()
     .describe(
-      "Block ID, to start a thread on a whole block, such as a video, instead of on text. A video's ID is the id attribute of its <video> tag in get-document's content; give a video without one an id with edit-document first. An image or audio clip has no id in the content, so only a person can start a thread on one. In a Blocks field tab, pass fieldId too. Not used with quotedText, the anchor fields, propertyId, or on replies.",
+      "Block ID, to start a thread on a whole block, such as a video, image or audio clip, instead of on text. A video's ID is the id attribute of its <video> tag in get-document's content; give a video without one an id with edit-document first. An image's or audio clip's ID is its blockId in get-document's mediaBlocks; one get-document doesn't list there can't take a thread from an agent. In a Blocks field tab, pass fieldId too. Not used with quotedText, the anchor fields, propertyId, or on replies.",
     ),
   blockType: z
     .enum(COMMENT_ANCHOR_BLOCK_TYPES)
@@ -138,6 +154,13 @@ const commentSchema = z.object({
     .optional()
     .describe(
       'JSON-encoded mentions, one per @name in text order (one entry covers a person named again). People: {"email":"a@x.com","name":"A"}; agents: {"kind":"agent","model":"<model id>","name":"<label>"}. A malformed list, or an entry no @name in the text reaches, is rejected with a 400.',
+    ),
+  attachments: z
+    .array(z.unknown())
+    .max(MAX_SUBMITTED_COMMENT_IMAGES)
+    .optional()
+    .describe(
+      `Up to ${MAX_COMMENT_IMAGES} images, each { url, name, contentType } as uploaded to this page through the comment box, which only a signed-in person can do. Each must be one the caller uploaded to this page; an agent can't attach images.`,
     ),
 });
 
@@ -151,6 +174,19 @@ export function commentIdForIdempotency(
     .digest("hex")
     .slice(0, 32);
   return `${digest.slice(0, 8)}-${digest.slice(8, 12)}-4${digest.slice(13, 16)}-8${digest.slice(17, 20)}-${digest.slice(20)}`;
+}
+
+function savedOnSameBlock(
+  saved: { blockId: string | null },
+  blockId: string,
+  target: PMNode | null,
+) {
+  if (saved.blockId === blockId) return true;
+  return (
+    !!target &&
+    !!saved.blockId &&
+    derivedToTableCommentAnchorIds(target).get(blockId) === saved.blockId
+  );
 }
 
 /**
@@ -183,29 +219,20 @@ async function commentTargetDoc(
   document: Parameters<typeof listPropertiesForAllDocumentDatabases>[0],
   fieldId: string | null,
 ) {
-  let markdown = document.content as string | null | undefined;
-  if (fieldId) {
-    const properties = await listPropertiesForAllDocumentDatabases(document, {
-      requireDatabaseAccess: false,
-    });
-    const field = properties.find(
-      (property) => property.definition.id === fieldId,
+  if (!fieldId)
+    return bodyDocWithCommentTableIds(
+      document.id,
+      (document.content as string | null | undefined) ?? "",
     );
-    markdown = typeof field?.value === "string" ? field.value : null;
-  }
-  return nfmToDoc(markdown ?? "");
+  const properties = await listPropertiesForAllDocumentDatabases(document, {
+    requireDatabaseAccess: false,
+  });
+  const field = properties.find(
+    (property) => property.definition.id === fieldId,
+  );
+  return nfmToDoc(typeof field?.value === "string" ? field.value : "");
 }
 
-/**
- * The type of the block a new thread is on. An id more than one video goes
- * by names none of them, so no caller starts a thread on it. A caller without
- * a live editor names a block it read from the saved page, so a block that
- * isn't there is a mistake to report, as is a block known only by its derived
- * id, as every image and audio clip is: that id passes to another block when
- * blocks with its source are added or reordered outside an editor. A person's editor can be ahead of the save,
- * so their thread is kept as they started it, and shows as unanchored if the
- * block never arrives.
- */
 async function resolveCommentBlockType(args: {
   target: PMNode;
   blockId: string;
@@ -225,7 +252,7 @@ async function resolveCommentBlockType(args: {
     fail(
       found.blockType === "video"
         ? "That video has no id saved in the page yet; give its <video> tag a new unique id with edit-document, then comment with that id"
-        : "An image or audio clip goes by an id derived from its file, which the page doesn't save, so only a person can start a thread on one; quote text beside it instead",
+        : "That id is derived from an image's or audio clip's file, so it can pass to another block; use the block's id from get-document's mediaBlocks instead, or quote text beside it if it has none",
       { statusCode: 400, errorCode: "comment_block_id_unsaved" },
     );
   }
@@ -267,19 +294,9 @@ async function replyBlocksField(
   threadId: string,
   fieldId: string | undefined,
 ) {
-  const [root] = await getDb()
-    .select({
-      fieldId: schema.documentComments.fieldId,
-      fieldName: schema.documentComments.fieldName,
-    })
-    .from(schema.documentComments)
-    .where(
-      and(
-        eq(schema.documentComments.id, threadId),
-        eq(schema.documentComments.documentId, documentId),
-      ),
-    )
-    .limit(1);
+  const root = firstRow(
+    await readDocumentCommentRows(getDb(), { documentId, ids: [threadId] }),
+  );
   const inherited = {
     fieldId: root?.fieldId ?? null,
     fieldName: root?.fieldName ?? null,
@@ -295,10 +312,17 @@ async function replyBlocksField(
   return inherited;
 }
 
+export interface T3AgentCommentAuthor {
+  model: string;
+  client: string;
+  threadId: string;
+}
+
 export async function addCommentWithGuard(
   args: z.infer<typeof commentSchema>,
   ctx?: ActionRunContext,
   beforeInsert?: (tx: CommentTransaction) => Promise<void>,
+  t3Author?: T3AgentCommentAuthor,
 ) {
   const documentId = args.documentId;
   const content = args.content;
@@ -339,6 +363,7 @@ export async function addCommentWithGuard(
   const db = getDb();
   const email = getRequestUserEmail();
   if (!email) throw new Error("no authenticated user");
+  await prepareDocumentComments(documentId);
   const id =
     args.clientOperationId ??
     (args.idempotencyKey
@@ -348,6 +373,7 @@ export async function addCommentWithGuard(
   const parentId = args.parentId ?? null;
 
   const actorKind =
+    t3Author ||
     getRequestRunContext()?.runId ||
     ctx?.caller === "tool" ||
     ctx?.caller === "mcp" ||
@@ -357,12 +383,17 @@ export async function addCommentWithGuard(
       : "human";
   const runContext = getRequestRunContext();
   const runModel = runContext?.model?.trim();
-  const authorModel = actorKind === "agent" && runModel ? runModel : null;
-  const authorEffort = authorModel
-    ? (runContext?.reasoningEffort ?? null)
-    : null;
+  const authorModel = t3Author
+    ? t3Author.model
+    : actorKind === "agent" && runModel
+      ? runModel
+      : null;
+  const authorEffort =
+    authorModel && !t3Author ? (runContext?.reasoningEffort ?? null) : null;
   const requestName =
-    actorKind === "agent" ? undefined : getRequestUserName()?.trim();
+    actorKind === "agent" && !t3Author
+      ? undefined
+      : getRequestUserName()?.trim();
   let name: string;
   if (requestName) {
     name = requestName;
@@ -374,37 +405,49 @@ export async function addCommentWithGuard(
   const mentions = submittedCommentMentions(args.mentions ?? []);
   assertMentionsInText(content, mentions);
   const mentionsJson = serializeStoredCommentMentions(mentions);
-  const submissionSource = commentSubmissionSource(ctx?.caller);
+  const t3Tags = actorKind === "human" ? t3AgentTags(mentions) : [];
+  if (
+    t3Tags.length &&
+    !(await getUserLabEnabled(
+      email,
+      T3_CODE_AGENTS_LAB.key,
+      ctx?.orgId ? { orgId: ctx.orgId } : {},
+    ))
+  ) {
+    fail(
+      `${T3_CODE_AGENTS_LAB.key} is a Lab and isn't turned on. Turn it on in Settings › Labs to tag your T3 Code agents.`,
+      { statusCode: 403 },
+    );
+  }
+  const images = args.attachments?.length
+    ? await attachableCommentImages({
+        documentId,
+        userEmail: email,
+        images: args.attachments,
+        byAgent: commentWriteByAgent(ctx),
+      })
+    : [];
+  const submissionSource = t3Author
+    ? T3_CODE_SUBMISSION_SOURCE
+    : commentSubmissionSource(ctx?.caller);
   const submissionRunId = ctx?.runId ?? null;
-  const submissionThreadId =
-    actorKind === "agent"
+  const submissionThreadId = t3Author
+    ? t3Author.threadId
+    : actorKind === "agent"
       ? (ctx?.threadId ?? runContext?.threadId ?? null)
       : null;
   // A retry of a submission that was saved replays it, even after the
   // Property or tab it targets was deleted or left the Page.
-  const savedSubmission = async () => {
-    if (!args.clientOperationId && !args.idempotencyKey) return undefined;
-    const [saved] = await db
-      .select({
-        propertyId: schema.documentComments.propertyId,
-        propertyName: schema.documentComments.propertyName,
-        propertyValue: schema.documentComments.propertyValue,
-        fieldId: schema.documentComments.fieldId,
-        fieldName: schema.documentComments.fieldName,
-        blockId: schema.documentComments.blockId,
-        blockType: schema.documentComments.blockType,
-      })
-      .from(schema.documentComments)
-      .where(
-        and(
-          eq(schema.documentComments.id, id),
-          eq(schema.documentComments.documentId, documentId),
-          eq(schema.documentComments.authorEmail, email),
-        ),
-      )
-      .limit(1);
-    return saved;
+  const readSubmission = async (reader: DocumentCommentReader) => {
+    const saved = firstRow(
+      await readDocumentCommentRows(reader, { documentId, ids: [id] }),
+    );
+    return saved?.authorEmail === email ? saved : undefined;
   };
+  const savedSubmission = async () =>
+    args.clientOperationId || args.idempotencyKey
+      ? readSubmission(db)
+      : undefined;
   const propertyId = args.propertyId;
   const propertyTarget = propertyId
     ? await resolveCommentPropertyTarget(
@@ -476,7 +519,7 @@ export async function addCommentWithGuard(
           strict,
         }).catch(async (error: unknown) => {
           const saved = await savedSubmission();
-          if (saved?.blockId === blockId && saved.blockType) {
+          if (saved?.blockType && savedOnSameBlock(saved, blockId, target)) {
             return saved.blockType as CommentAnchorBlockType;
           }
           throw error;
@@ -485,16 +528,24 @@ export async function addCommentWithGuard(
 
   const values = {
     id,
-    ownerEmail,
     documentId,
     threadId,
     parentId,
     content,
-    quotedText: args.quotedText ?? null,
-    anchorPrefix: args.anchorPrefix ?? quoteAnchor?.prefix ?? null,
-    anchorSuffix: args.anchorSuffix ?? quoteAnchor?.suffix ?? null,
-    anchorStartOffset:
-      args.anchorStartOffset ?? quoteAnchor?.startOffset ?? null,
+    ...(args.quotedText
+      ? {
+          quotedText: args.quotedText,
+          anchorPrefix: args.anchorPrefix ?? quoteAnchor?.prefix ?? null,
+          anchorSuffix: args.anchorSuffix ?? quoteAnchor?.suffix ?? null,
+          anchorStartOffset:
+            args.anchorStartOffset ?? quoteAnchor?.startOffset ?? null,
+        }
+      : {
+          quotedText: null,
+          anchorPrefix: null,
+          anchorSuffix: null,
+          anchorStartOffset: null,
+        }),
     propertyId: propertyTarget?.propertyId ?? null,
     propertyName: propertyTarget?.propertyName ?? null,
     propertyValue: propertyTarget?.propertyValue ?? null,
@@ -503,6 +554,7 @@ export async function addCommentWithGuard(
     blockId: blockId ?? null,
     blockType,
     mentionsJson,
+    attachmentsJson: serializeStoredCommentImages(images),
     authorEmail: email,
     authorName: name,
     submissionSource,
@@ -511,8 +563,9 @@ export async function addCommentWithGuard(
     actorKind,
     authorModel,
     authorEffort,
-    authorClient:
-      actorKind === "agent" && submissionSource === "mcp"
+    authorClient: t3Author
+      ? t3Author.client
+      : actorKind === "agent" && submissionSource === "mcp"
         ? (resolveMcpClientHostId(ctx?.mcpClient) ?? null)
         : null,
   };
@@ -520,17 +573,7 @@ export async function addCommentWithGuard(
   let webhookEvents = 0;
   const inserted = await db.transaction(async (tx) => {
     const existingReceipt = async () => {
-      const [existing] = await tx
-        .select()
-        .from(schema.documentComments)
-        .where(
-          and(
-            eq(schema.documentComments.id, id),
-            eq(schema.documentComments.documentId, documentId),
-            eq(schema.documentComments.authorEmail, email),
-          ),
-        )
-        .limit(1);
+      const existing = await readSubmission(tx);
       if (!existing) return false;
       if (
         Object.entries(values).some(([key, value]) => {
@@ -539,6 +582,11 @@ export async function addCommentWithGuard(
             (readsQuoteAnchor && READ_QUOTE_ANCHOR_KEYS.has(key))
           )
             return false;
+          if (key === "blockId") {
+            return !(value === null
+              ? existing.blockId === null
+              : savedOnSameBlock(existing, value as string, target));
+          }
           if (key === "mentionsJson") {
             return (
               serializeStoredCommentMentions(
@@ -581,38 +629,32 @@ export async function addCommentWithGuard(
         { statusCode: 400, errorCode: "comment_quote_not_found" },
       );
     }
-    await assertAccess("document", documentId, "commenter", {
+    const current = await assertAccess("document", documentId, "commenter", {
       userEmail: email,
-      orgId: ctx?.orgId ?? undefined,
+      ...(ctx?.orgId != null ? { orgId: ctx.orgId } : {}),
       transaction: getDbExec(),
     });
+    // After the receipt, so a retry of a comment that landed first replays.
+    assertAgentsMayCommentOnPage(
+      current.resource as { agentTextLocked?: number | null },
+      ctx,
+    );
     if (args.threadId && args.parentId) {
-      const [root] = await tx
-        .select()
-        .from(schema.documentComments)
-        .where(
-          and(
-            eq(schema.documentComments.id, args.threadId),
-            eq(schema.documentComments.documentId, documentId),
-          ),
-        )
-        .limit(1)
-        .for("update");
+      const root = firstRow(
+        await readDocumentCommentRows(
+          tx,
+          { documentId, ids: [args.threadId] },
+          "wait",
+        ),
+      );
       if (
         (args.clientOperationId || args.idempotencyKey) &&
         (await existingReceipt())
       )
         return false;
-      const [parent] = await tx
-        .select()
-        .from(schema.documentComments)
-        .where(
-          and(
-            eq(schema.documentComments.id, args.parentId),
-            eq(schema.documentComments.documentId, documentId),
-          ),
-        )
-        .limit(1);
+      const parent = firstRow(
+        await readDocumentCommentRows(tx, { documentId, ids: [args.parentId] }),
+      );
       if (
         !root ||
         root.threadId !== args.threadId ||
@@ -631,17 +673,28 @@ export async function addCommentWithGuard(
       }
     }
     await beforeInsert?.(tx);
-    const created = await tx
-      .insert(schema.documentComments)
-      .values(values)
-      .onConflictDoNothing({ target: schema.documentComments.id })
-      .returning({ id: schema.documentComments.id });
-    if (!created.length) {
+    if (!(await addDocumentComment(tx, values))) {
       if (await existingReceipt()) return false;
       fail("Comment submission ID conflicts with another submission", {
         statusCode: 409,
         errorCode: "comment_submission_conflict",
       });
+    }
+    if (t3Tags.length) {
+      await tx
+        .insert(schema.t3AgentRequests)
+        .values(
+          t3Tags.map((tag) => ({
+            id: crypto.randomUUID(),
+            ownerEmail: email,
+            documentId,
+            threadId,
+            commentId: id,
+            agent: tag.agent,
+            t3ThreadId: tag.t3ThreadId,
+          })),
+        )
+        .onConflictDoNothing();
     }
     webhookEvents = await enqueueCommentWebhooks(
       tx as unknown as ReturnType<typeof getDb>,
@@ -675,6 +728,7 @@ export async function addCommentWithGuard(
     submissionSource,
     content,
     mentions: personMentions(mentions),
+    imageCount: images.length,
     isReply: Boolean(parentId ?? args.threadId),
   });
 
@@ -684,7 +738,7 @@ export async function addCommentWithGuard(
 export default defineAction({
   searchHints: ["leave a comment", "comment on text", "annotate"],
   description:
-    "Add a comment to a document. Comment text supports inline Markdown for emphasis, inline code, links, and line breaks; headings are flattened. To reply, provide both threadId and parentId; omit both to start a thread. A new thread with no quotedText, propertyId, or blockId is a comment on the whole page; it shows in the page's Discussion. Pass blockId to start a thread on a whole video. Pass fieldId to start a thread in a Blocks field tab other than the page body.",
+    "Add a comment to a document. Comment text supports inline Markdown for emphasis, inline code, links, and line breaks; headings are flattened. To reply, provide both threadId and parentId; omit both to start a thread. A new thread with no quotedText, propertyId, or blockId is a comment on the whole page; it shows in the page's Discussion. Pass blockId to start a thread on a whole video, image or audio clip. Pass fieldId to start a thread in a Blocks field tab other than the page body.",
   deferLoading: false,
   mcpTool: true,
   schema: commentSchema,

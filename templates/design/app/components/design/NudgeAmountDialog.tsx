@@ -1,20 +1,22 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { IconX } from "@tabler/icons-react";
-
-import { Button } from "@/components/ui/button";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import {
   Dialog,
   DialogClose,
-  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogPopup,
   DialogTitle,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
+} from "@agent-native/toolkit/ui/base-ui/dialog";
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+  Field,
+  FieldDescription,
+  FieldLabel,
+} from "@agent-native/toolkit/ui/base-ui/field";
+import { InputSlot } from "@agent-native/toolkit/ui/base-ui/input";
+import { NumberField } from "@agent-native/toolkit/ui/base-ui/number-field";
+import { useRef } from "react";
+
 import {
   MAX_NUDGE_AMOUNT,
   MIN_NUDGE_AMOUNT,
@@ -39,52 +41,39 @@ export function NudgeAmountDialog({
   onNudgeAmountsChange,
 }: NudgeAmountDialogProps) {
   const t = useT();
+  const smallRef = useRef<HTMLInputElement>(null);
 
-  const field = (key: keyof NudgeAmounts) => {
-    const descriptionId = `nudge-amount-${key}-description`;
-    return (
-      <div className="flex items-center justify-between gap-3 text-sm text-foreground">
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <label htmlFor={`nudge-amount-${key}`} className="cursor-default">
-              {t(`designEditor.keyboardShortcuts.nudgeAmount.${key}`)}
-            </label>
-          </TooltipTrigger>
-          <TooltipContent side="bottom" align="start" className="max-w-64">
-            {t(`designEditor.keyboardShortcuts.nudgeAmount.${key}Description`)}
-          </TooltipContent>
-        </Tooltip>
-        <span id={descriptionId} className="sr-only">
-          {t(`designEditor.keyboardShortcuts.nudgeAmount.${key}Description`)}
-        </span>
-        <span className="flex items-center gap-2">
-          <Input
-            id={`nudge-amount-${key}`}
-            aria-describedby={descriptionId}
-            data-nudge-amount={key}
-            type="number"
-            size="sm"
-            min={MIN_NUDGE_AMOUNT}
-            max={MAX_NUDGE_AMOUNT}
-            value={nudgeAmounts[key]}
-            onChange={(event) =>
-              onNudgeAmountsChange({
-                ...nudgeAmounts,
-                [key]: normalizeNudgeAmount(
-                  event.target.value,
-                  nudgeAmounts[key],
-                ),
-              })
-            }
-            className="w-20 text-end text-sm md:text-sm"
-          />
-          <span className="w-4 text-muted-foreground">
-            {t("designEditor.keyboardShortcuts.nudgeAmount.unit")}
-          </span>
-        </span>
-      </div>
-    );
-  };
+  const field = (key: keyof NudgeAmounts) => (
+    <Field>
+      <FieldLabel htmlFor={`nudge-amount-${key}`}>
+        {t(`designEditor.keyboardShortcuts.nudgeAmount.${key}`)}
+      </FieldLabel>
+      <NumberField
+        id={`nudge-amount-${key}`}
+        data-nudge-amount={key}
+        inputRef={key === "small" ? smallRef : undefined}
+        aria-describedby={`nudge-amount-${key}-description`}
+        min={MIN_NUDGE_AMOUNT}
+        max={MAX_NUDGE_AMOUNT}
+        step={1}
+        value={nudgeAmounts[key]}
+        onValueChange={(value) => {
+          if (value === null) return;
+          onNudgeAmountsChange({
+            ...nudgeAmounts,
+            [key]: normalizeNudgeAmount(value, nudgeAmounts[key]),
+          });
+        }}
+      >
+        <InputSlot side="right">
+          {t("designEditor.keyboardShortcuts.nudgeAmount.unit")}
+        </InputSlot>
+      </NumberField>
+      <FieldDescription id={`nudge-amount-${key}-description`}>
+        {t(`designEditor.keyboardShortcuts.nudgeAmount.${key}Description`)}
+      </FieldDescription>
+    </Field>
+  );
 
   return (
     <Dialog
@@ -93,54 +82,36 @@ export function NudgeAmountDialog({
         if (!nextOpen) onClose();
       }}
     >
-      <DialogContent
+      <DialogPopup
         // Shares the shortcuts dialog's marker so editor hotkeys (arrows,
         // digits, tool letters) stay inert while typing in the number fields.
         data-keyboard-shortcuts-dialog=""
         data-nudge-amount-dialog
-        hideClose
+        className="max-w-[22.5rem]"
+        closeLabel={t("designEditor.keyboardShortcuts.nudgeAmount.close")}
         aria-describedby={undefined}
-        className="flex w-[calc(100vw-24px)] max-w-[376px] flex-col gap-0 overflow-hidden p-0"
-        onOpenAutoFocus={(event) => {
-          event.preventDefault();
-          const small = (
-            event.currentTarget as HTMLElement
-          ).querySelector<HTMLInputElement>('[data-nudge-amount="small"]');
-          small?.focus();
-          small?.select();
+        initialFocus={() => {
+          smallRef.current?.select();
+          return smallRef.current;
         }}
         // The editor restores focus itself (handleCloseNudgeAmount).
-        onCloseAutoFocus={(event) => event.preventDefault()}
+        finalFocus={false}
       >
-        <div className="flex items-center justify-between ps-4 pe-2 pt-3">
-          <DialogTitle className="text-sm font-semibold leading-none">
+        <DialogHeader>
+          <DialogTitle>
             {t("designEditor.keyboardShortcuts.nudgeAmount.title")}
           </DialogTitle>
-          <DialogClose asChild>
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon-sm"
-              aria-label={t("designEditor.keyboardShortcuts.nudgeAmount.close")}
-            >
-              <IconX className="size-4" />
-            </Button>
-          </DialogClose>
+        </DialogHeader>
+        <div className="grid gap-4">
+          {field("small")}
+          {field("big")}
         </div>
-        <TooltipProvider delayDuration={200}>
-          <div className="flex flex-col gap-3 px-4 py-4">
-            {field("small")}
-            {field("big")}
-          </div>
-        </TooltipProvider>
-        <div className="flex justify-end border-t border-border p-3">
-          <DialogClose asChild>
-            <Button type="button" size="sm">
-              {t("designEditor.keyboardShortcuts.nudgeAmount.done")}
-            </Button>
+        <DialogFooter>
+          <DialogClose render={<Button type="button" />}>
+            {t("designEditor.keyboardShortcuts.nudgeAmount.done")}
           </DialogClose>
-        </div>
-      </DialogContent>
+        </DialogFooter>
+      </DialogPopup>
     </Dialog>
   );
 }

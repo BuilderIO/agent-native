@@ -28,6 +28,7 @@ import {
   type BuilderCmsSourceEntry,
 } from "./_builder-cms-source-adapter.js";
 import { lockDatabaseMemberships } from "./_database-membership-lock.js";
+import { assertOrdinaryPropertySetupAllowed } from "./_database-setup-mutation.js";
 import {
   resolveDatabaseForSourceMutation,
   serializeSourceField,
@@ -345,12 +346,15 @@ export default defineAction({
       .optional()
       .describe("Stable source field key for stale field ID fallback"),
   }),
+  mcpTool: "search",
   run: async (
     args: AddContentDatabaseSourceFieldPropertyRequest,
   ): Promise<ContentDatabaseSourceFieldPropertyResponse> => {
     const database = await resolveDatabaseForSourceMutation(args);
     if (!database) throw new Error("Database not found.");
     await assertAccess("document", database.documentId, "editor");
+    // A source attached to Files can't give it a property either.
+    assertOrdinaryPropertySetupAllowed(database);
 
     const db = getDb();
     let [field] = await db
