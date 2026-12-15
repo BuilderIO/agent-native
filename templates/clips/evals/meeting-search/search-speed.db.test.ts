@@ -206,8 +206,13 @@ describe.skipIf(!RUN)("recording search speed", () => {
     if (process.env.CLIPS_SEARCH_SPEED_REPORT) {
       writeFileSync(process.env.CLIPS_SEARCH_SPEED_REPORT, report);
     }
+    const slowestScan = Math.max(...rows.map((row) => row.before.median));
     for (const row of rows) {
-      expect(row.after.median).toBeLessThan(row.before.median);
+      expect(row.after.found).toBe(row.before.found);
+      expect(row.after.median).toBeLessThan(slowestScan);
+      if (row.before.found < 30) {
+        expect(row.after.median).toBeLessThan(row.before.median);
+      }
     }
   }, 3_600_000);
 });

@@ -439,7 +439,11 @@ describe("recording search through the core index", () => {
       ids(await findRecordings(READER, "planning -zeppelin")),
     ).not.toContain("rec-zeppelin");
     expect(
-      ids(await findRecordings(READER, "walkthrough -lighthouse")),
+      ids(
+        await findRecordings(READER, "walkthrough -lighthouse", {
+          caller: "mcp",
+        }),
+      ),
     ).toEqual(["rec-protected"]);
     expect(ids(await findRecordings(OWNER, "walkthrough -lighthouse"))).toEqual(
       [],
