@@ -4551,7 +4551,7 @@ function mapAgentNativeEvent(
     if (partId) {
       part = undefined;
       for (let index = content.length - 1; index >= 0; index--) {
-        const candidate = content[index];
+        const candidate = content.at(index);
         if (
           candidate?.type === type &&
           "id" in candidate &&
