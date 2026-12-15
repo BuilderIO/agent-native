@@ -813,6 +813,8 @@ export function useAgentGenerating(options: UseAgentGeneratingOptions = {}) {
         ) {
           if (detail.isRunning) {
             generationRunObservedRef.current = true;
+            resumingStoredRunRef.current = false;
+            clearStatusResolutionTimeout();
             setGenerating(true);
             startGenerationTimeout(eventTabId);
             return;

@@ -203,6 +203,33 @@ describe("useAgentGenerating", () => {
       container.remove();
     });
 
+    it("keeps a resumed host run active after the host confirms it is running", async () => {
+      mocks.hostChat.current = "desktop";
+      const handlers = {
+        onComplete: vi.fn(),
+        onStale: vi.fn(),
+        onStopped: vi.fn(),
+      };
+      const { cleanup } = await mount(handlers);
+
+      await act(async () => {
+        latest!.track("design-tab", {
+          resumingStoredRun: true,
+          hostManaged: true,
+        });
+        chatRunning({ isRunning: true, tabId: "design-tab" });
+        await vi.advanceTimersByTimeAsync(5 * 60_000);
+      });
+
+      expect(handlers.onStale).not.toHaveBeenCalled();
+      expect(latest!.generating).toBe(true);
+      await act(async () => {
+        chatRunning({ isRunning: false, tabId: "design-tab" });
+      });
+      expect(handlers.onComplete).toHaveBeenCalledWith("design-tab");
+      await cleanup();
+    });
+
     it.each(["failed", "run.failed", "run.cancelled"])(
       "routes the host's %s report to failure",
       async (reason) => {
