@@ -2965,7 +2965,10 @@ export function createIntegrationsPlugin(
             id: taskId,
             platform: incoming.platform,
             externalThreadId: incoming.externalThreadId,
-            payload: JSON.stringify({ incoming }),
+            payload: JSON.stringify({
+              incoming,
+              userHistoryText: incoming.text,
+            }),
             ownerEmail: control.ownerEmail,
             orgId: control.orgId,
             externalEventKey: `control:${control.id}`,

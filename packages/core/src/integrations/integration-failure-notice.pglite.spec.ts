@@ -270,6 +270,28 @@ describe("stalled integration requests", () => {
     });
   });
 
+  it("keeps a stalled approval's own history text, not the context files its saved request carries", async () => {
+    const approvalText =
+      "The requester approved the pending action. Continue the task.";
+    await seedTask({
+      incoming: {
+        ...incoming,
+        text: approvalText,
+        files: [{ id: "F-pinned", name: "pinned-plan.pdf" }],
+      },
+      userHistoryText: approvalText,
+    });
+
+    await expect(
+      queueIntegrationFailureNotice(TASK_ID, "stalled twice"),
+    ).resolves.toBe("queued");
+
+    expect(await storedPayload()).toMatchObject({
+      kind: "response-delivery",
+      userHistoryText: approvalText,
+    });
+  });
+
   it("leaves a request alone while an attempt still owns it", async () => {
     await seedTask({ incoming });
     const { id } = await createCampaign();

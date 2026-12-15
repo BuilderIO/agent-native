@@ -4593,6 +4593,40 @@ describe("integration webhook handler engine resolution", () => {
     );
     expect(userTurn.content[0].text).toBe("[file] example-photo (image/jpeg)");
   });
+  it("saves an approval turn to history with its own text, not the context files its saved request carries", async () => {
+    const { processIntegrationTask } = await import("./webhook-handler.js");
+    const approvalText =
+      "The requester approved the pending action. Continue the task.";
+    const incoming = {
+      platform: "slack",
+      externalThreadId: "slack-thread",
+      text: approvalText,
+      files: [{ id: "F-pinned", name: "pinned-plan.pdf" }],
+      approvedToolCalls: ["approval-key"],
+      platformContext: { eventId: "control:control-1" },
+      timestamp: 1001,
+    };
+
+    await processIntegrationTask(
+      pendingTask({
+        payload: JSON.stringify({ incoming, userHistoryText: approvalText }),
+      }),
+      {
+        adapter: createAdapter(),
+        systemPrompt: "system",
+        actions: {},
+        model: "claude-sonnet-4-6",
+        apiKey: "",
+        ownerEmail: "dispatch+qa@integration.local",
+      },
+    );
+
+    const persisted = JSON.parse(updateThreadDataMock.mock.calls.at(-1)?.[1]);
+    const userTurn = persisted.messages.find(
+      (message: { role: string }) => message.role === "user",
+    );
+    expect(userTurn.content[0].text).toBe(approvalText);
+  });
   it("saves a new Slack thread's first turn to history with the message's own files only, not files the hydration found in the channel", async () => {
     const { processIntegrationTask } = await import("./webhook-handler.js");
     const { slackAdapter } = await import("./adapters/slack.js");

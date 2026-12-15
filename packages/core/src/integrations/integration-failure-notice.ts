@@ -19,6 +19,7 @@ type RequestPayload = {
   placeholderRef?: string;
   principalType?: "user" | "service";
   orgScope?: "personal";
+  userHistoryText?: string;
 };
 
 function parseRequestPayload(payload: string): RequestPayload | null {
@@ -64,7 +65,8 @@ export async function queueIntegrationFailureNotice(
   const notice: IntegrationResponseDeliveryTaskPayload = {
     kind: "response-delivery",
     incoming: request.incoming,
-    userHistoryText: historyUserText(request.incoming),
+    userHistoryText:
+      request.userHistoryText ?? historyUserText(request.incoming),
     message: { text: INTEGRATION_STALLED_MESSAGE, platformContext: {} },
     principalType: request.principalType ?? "user",
     ...(request.orgScope ? { orgScope: request.orgScope } : {}),

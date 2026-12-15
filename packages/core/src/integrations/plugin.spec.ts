@@ -71,6 +71,7 @@ const getNextPendingTaskForThreadMock = vi.hoisted(() =>
 );
 const dispatchPendingIntegrationTaskMock = vi.hoisted(() => vi.fn());
 const dispatchAutomationWebhookTaskMock = vi.hoisted(() => vi.fn());
+const claimIntegrationControlMock = vi.hoisted(() => vi.fn());
 const recoverDueIntegrationCampaignsMock = vi.hoisted(() =>
   vi.fn(async () => ({ selected: 0, dispatched: 0, skipped: 0, failed: 0 })),
 );
@@ -244,6 +245,11 @@ vi.mock("./integration-durable-dispatch.js", async () => {
     dispatchPendingIntegrationTask: dispatchPendingIntegrationTaskMock,
   };
 });
+
+vi.mock("./controls-store.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./controls-store.js")>()),
+  claimIntegrationControl: claimIntegrationControlMock,
+}));
 
 vi.mock("./integration-failure-notice.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./integration-failure-notice.js")>()),
@@ -839,6 +845,56 @@ describe("integrations plugin routes", () => {
         },
       },
     });
+  });
+
+  it("queues an approved Slack action with its own history text, not the context files of the request it continues", async () => {
+    const interaction = {
+      actions: [{ action_id: "agent_native_approve", value: "control-1" }],
+      user: { id: "U-requester" },
+      team: { id: "T-team" },
+      channel: { id: "C-channel" },
+      container: { message_ts: "1700000000.000100" },
+    };
+    const slackAdapter: PlatformAdapter = {
+      ...adapter,
+      platform: "slack",
+      handleVerification: async (event) => {
+        event.context.__rawBody = `payload=${encodeURIComponent(JSON.stringify(interaction))}`;
+        return { handled: false };
+      },
+    };
+    claimIntegrationControlMock.mockResolvedValueOnce({
+      id: "control-1",
+      action: "approve",
+      ownerEmail: "owner@agent-native.test",
+      orgId: "org-team",
+      approvalKey: "approval-key",
+      incoming: {
+        platform: "slack",
+        externalThreadId: "A1:T-team:C-channel:1700000000.000001",
+        text: "deploy the plan we pinned",
+        files: [{ id: "F-pinned", name: "pinned-plan.pdf" }],
+        platformContext: { channelId: "C-channel" },
+        timestamp: 1,
+      },
+    });
+    const nitroApp = createNitroApp();
+    await createIntegrationsPlugin({ adapters: [slackAdapter] })(nitroApp);
+
+    await dispatch(
+      nitroApp,
+      "/_agent-native/integrations/slack/interactions",
+      "POST",
+    );
+
+    expect(insertPendingTaskMock).toHaveBeenCalledTimes(1);
+    const queued = JSON.parse(insertPendingTaskMock.mock.calls[0][0].payload);
+    expect(queued.incoming.text).toBe(
+      "The requester approved the pending action. Continue the task.",
+    );
+    expect(queued.userHistoryText).toBe(
+      "The requester approved the pending action. Continue the task.",
+    );
   });
 
   it("resolves Slack OAuth credentials inside the signed-in request context", async () => {

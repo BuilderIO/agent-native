@@ -569,6 +569,7 @@ export async function processIntegrationTask(
     placeholderRef?: string;
     principalType?: "user" | "service";
     orgScope?: "personal";
+    userHistoryText?: string;
   };
   const principalType = parsed.principalType ?? options.principalType ?? "user";
   const orgScope =
@@ -601,6 +602,7 @@ export async function processIntegrationTask(
     orgScope,
     principalType,
     durableCampaign: campaignOptions?.enabled === true,
+    userHistoryText: parsed.userHistoryText,
   });
 }
 
@@ -651,6 +653,7 @@ type ProcessIncomingMessageOptions = {
   orgScope?: "personal";
   principalType?: "user" | "service";
   durableCampaign?: boolean;
+  userHistoryText?: string | undefined;
 };
 
 type ClaimedIntegrationCampaign = {
@@ -904,7 +907,7 @@ async function processIncomingMessage(
     placeholderRef: opts.placeholderRef,
     principalType: opts.principalType,
     orgScope: opts.orgScope,
-    userHistoryText: historyUserText(incoming),
+    userHistoryText: opts.userHistoryText ?? historyUserText(incoming),
   });
   if ("status" in claimed) {
     if (
@@ -1027,7 +1030,7 @@ async function runIncomingMessage(
     }
   }
 
-  const userHistoryText = historyUserText(incoming);
+  const userHistoryText = opts.userHistoryText ?? historyUserText(incoming);
   if (!mapping && adapter.hydrateIncomingMessage) {
     try {
       incoming = await adapter.hydrateIncomingMessage(incoming);
