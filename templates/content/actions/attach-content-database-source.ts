@@ -1,4 +1,8 @@
-import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
+import {
+  defineAction,
+  fail,
+  isOutsideAgentCall,
+} from "@agent-native/core/action";
 import { assertAccess } from "@agent-native/core/sharing";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
@@ -300,8 +304,9 @@ async function readDetailsSourceCandidate(args: {
         read.progress?.hasMore ||
         read.progress?.partial)
     ) {
-      throw new Error(
+      fail(
         "Builder could not return the complete details source. The collection has not changed.",
+        { errorCode: "builder_details_incomplete", statusCode: 422 },
       );
     }
     return {
