@@ -77,7 +77,10 @@ describe("AgentKit root entrypoint", () => {
       manifest().exports ?? {},
     )) {
       const { import: esm } = conditions as { import?: string };
-      expect(conditions, subpath).toHaveProperty("default", esm);
+      expect({ subpath, ...(conditions as object) }).toHaveProperty(
+        "default",
+        esm,
+      );
     }
   });
 
