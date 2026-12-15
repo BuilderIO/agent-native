@@ -143,7 +143,8 @@ export default function DesignTemplate() {
               className="primary-button"
               style={{ gap: "4px" }}
               onClick={() => {
-                trackEvent("try live demo", {
+                trackEvent("click template", {
+                  destination: "desktop_download",
                   template: template.slug,
                   location: "landing_page_hero",
                 });
@@ -306,7 +307,8 @@ export default function DesignTemplate() {
             href={downloadPath}
             style={{ gap: "3px", fontSize: "12px", textTransform: "uppercase" }}
             onClick={() => {
-              trackEvent("try live demo", {
+              trackEvent("click template", {
+                destination: "desktop_download",
                 template: template.slug,
                 location: "landing_page_final_cta",
               });

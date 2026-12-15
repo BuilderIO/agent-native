@@ -151,7 +151,8 @@ export default function CalendarTemplate() {
               className="primary-button"
               style={{ gap: "4px" }}
               onClick={() => {
-                trackEvent("try live demo", {
+                trackEvent("click template", {
+                  destination: "desktop_download",
                   template: template.slug,
                   location: "landing_page_hero",
                 });
@@ -309,7 +310,8 @@ export default function CalendarTemplate() {
               textTransform: "uppercase",
             }}
             onClick={() => {
-              trackEvent("try live demo", {
+              trackEvent("click template", {
+                destination: "desktop_download",
                 template: template.slug,
                 location: "landing_page_final_cta",
               });
