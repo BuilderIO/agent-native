@@ -415,12 +415,18 @@ describe.each([
   {
     view: "archive" as const,
     statusFilter: { kind: "is-not-null", column: "recordings.archivedAt" },
+    ownerFilter: undefined,
   },
   {
     view: "trash" as const,
     statusFilter: { kind: "is-not-null", column: "recordings.trashedAt" },
+    ownerFilter: {
+      kind: "owner-email",
+      column: "recordings.ownerEmail",
+      email: "viewer@example.com",
+    },
   },
-])("list-recordings $view count", ({ view, statusFilter }) => {
+])("list-recordings $view count", ({ view, statusFilter, ownerFilter }) => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
@@ -435,6 +441,7 @@ describe.each([
         conditions: expect.arrayContaining([
           { kind: "access-filter" },
           statusFilter,
+          ...(ownerFilter ? [ownerFilter] : []),
         ]),
       }),
     );
