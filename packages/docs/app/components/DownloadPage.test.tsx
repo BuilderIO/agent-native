@@ -144,7 +144,9 @@ describe("DownloadPage", () => {
     await waitFor(() =>
       expect(
         container.querySelectorAll(
-          'a[href="' + releases + '/download/v1.2.3/Agent-Native-1.2.3-arm64.dmg"]',
+          'a[href="' +
+            releases +
+            '/download/v1.2.3/Agent-Native-1.2.3-arm64.dmg"]',
         ),
       ).toHaveLength(2),
     );
