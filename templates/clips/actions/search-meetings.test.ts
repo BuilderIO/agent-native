@@ -16,8 +16,6 @@ vi.mock("../server/lib/meeting-recording-access.js", () => ({
   meetingRecordingTranscriptFilter: () => undefined,
 }));
 
-// These tests cover the scan search answers with while the core index is
-// building; search-recordings.pglite.spec.ts covers the index.
 vi.mock("../server/db/search.js", () => ({
   meetingSearchIndex: {},
   transcriptSearchIndex: {},

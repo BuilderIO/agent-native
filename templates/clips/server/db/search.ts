@@ -3,18 +3,8 @@ import { eq, inArray } from "drizzle-orm";
 
 import { getDb, schema } from "./index.js";
 
-/**
- * Chunks of a transcript embedded for search by meaning: about three hours of
- * talk, where the default of 12 covers about the first 15 minutes.
- */
 export const TRANSCRIPT_SEMANTIC_CHUNK_LIMIT = 160;
 
-/**
- * Recordings in the core search index, by title and description. Every row
- * is indexed by words, trashed ones included, since owners search their
- * Trash; `search-recordings` applies access and lifecycle rules live. Trashed
- * recordings aren't embedded.
- */
 export const recordingSearchIndex = registerSearchableResource({
   app: "clips",
   type: "recording",
@@ -47,12 +37,6 @@ export const recordingSearchIndex = registerSearchableResource({
   },
 });
 
-/**
- * Transcripts in the core search index, filed under their recording's id
- * (the transcript table's key), with no title: renaming a recording never
- * sends its transcript to be embedded again. Only finished transcripts are
- * embedded, and whole, up to `TRANSCRIPT_SEMANTIC_CHUNK_LIMIT` chunks.
- */
 export const transcriptSearchIndex = registerSearchableResource({
   app: "clips",
   type: "transcript",
@@ -89,11 +73,6 @@ export const transcriptSearchIndex = registerSearchableResource({
   },
 });
 
-/**
- * Meetings in the core search index: title, AI summary, and the owner's
- * notes. `search-meetings` applies access live. Trashed meetings aren't
- * embedded.
- */
 export const meetingSearchIndex = registerSearchableResource({
   app: "clips",
   type: "meeting",

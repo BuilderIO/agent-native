@@ -18,9 +18,6 @@ import { runWithRequestContext } from "@agent-native/core/server";
 import { createMemorySearchVectorStore } from "@agent-native/core/testing";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-// Recording and meeting search reading Clips' text through the core search
-// index, on PostgreSQL (PGlite) with Clips' real migrations: words, meaning,
-// access, and how equally good matches are ordered.
 
 const TEST_DB_PATH = join(
   tmpdir(),
@@ -30,11 +27,6 @@ const ORG = "org-search";
 const READER = "reader@search.example";
 const OWNER = "owner@search.example";
 
-/**
- * Words that mean the same thing share a dimension, as a real model's
- * vectors would. Documents and questions each get a dimension of their own
- * besides, so a question with none of these words matches nothing.
- */
 const CONCEPTS = [
   ["refund", "refunds", "money", "reimbursed", "reimburse"],
   ["vacation", "holiday", "holidays", "pto"],
@@ -158,7 +150,6 @@ async function addMeeting(
     } as never);
 }
 
-/** Builds the word index and embeds everything, as the sweep would. */
 async function indexEverything() {
   for (const registration of [
     indexes.recordingSearchIndex,
@@ -169,8 +160,6 @@ async function indexEverything() {
       await prepareSearchIndex(registration, { budgetMs: 30_000 }),
     ).toMatchObject({ ready: true });
   }
-  // The first drain runs each migration's backfill, which queues everything
-  // again; once settled, it embeds on the drain after.
   for (let pass = 0; pass < 2; pass += 1) {
     for (const registration of [
       indexes.recordingSearchIndex,
@@ -223,7 +212,6 @@ beforeAll(async () => {
   searchMeetings = (await import("./search-meetings.js")).default as never;
   const dbPlugin = (await import("../server/plugins/db.js")).default;
   await dbPlugin(undefined as never);
-  // Recording search reads comments from core's review table.
   await ensureReviewTables();
   await getDbExec().execute(`CREATE TABLE IF NOT EXISTS organizations (
     id TEXT PRIMARY KEY, name TEXT NOT NULL, created_by TEXT NOT NULL,
@@ -251,7 +239,6 @@ beforeAll(async () => {
     resolveEmbeddingFamily: async () => family,
   });
 
-  // A call where a word is said half an hour in.
   await addRecording("rec-zeppelin", {
     title: "Quarterly planning",
     transcript: [
@@ -260,7 +247,6 @@ beforeAll(async () => {
       segment(1_900_000, "Let's wrap up."),
     ],
   });
-  // Three equally good title matches, and one the reader can't open.
   await addRecording("rec-review-colleague", {
     title: "Design review notes",
     ownerEmail: OWNER,
@@ -291,7 +277,6 @@ beforeAll(async () => {
       firstViewedAt: "2026-12-11T12:00:00.000Z",
       lastViewedAt: "2026-12-11T12:00:00.000Z",
     } as never);
-  // Meaning: a refund discussion the reader can open, and one they can't.
   await addRecording("rec-refunds", {
     title: "Support sync",
     transcript: [segment(0, "Customers get reimbursed within a week.")],
@@ -302,7 +287,6 @@ beforeAll(async () => {
     visibility: "private",
     transcript: [segment(0, "Refunds over the limit need approval.")],
   });
-  // An hour-long call whose only mention of time off comes at the end.
   const filler = Array.from({ length: 40 }, (_, index) =>
     segment(index * 60_000, `${"status ".repeat(200)}done.`),
   );
@@ -316,7 +300,6 @@ beforeAll(async () => {
       ),
     ],
   });
-  // A public recording with a password, watched by the reader.
   await addRecording("rec-protected", {
     title: "Public walkthrough",
     ownerEmail: OWNER,
@@ -333,7 +316,6 @@ beforeAll(async () => {
       viewerEmail: READER,
       lastViewedAt: "2026-12-11T12:00:00.000Z",
     } as never);
-  // Trash: the reader's own, which they search, and a colleague's.
   await addRecording("rec-trashed-own", {
     title: "Old marmalade demo",
     trashedAt: "2026-12-01T00:00:00.000Z",
@@ -343,7 +325,6 @@ beforeAll(async () => {
     ownerEmail: OWNER,
     trashedAt: "2026-12-01T00:00:00.000Z",
   });
-  // Meetings.
   await addMeeting("meeting-zeppelin", {
     title: "Planning call",
     recordingId: "rec-zeppelin",
@@ -455,11 +436,9 @@ describe("recording search through the core index", () => {
     expect(ids(await findRecordings(READER, "planning"))).toContain(
       "rec-zeppelin",
     );
-    // Found by its title, left out by its transcript.
     expect(
       ids(await findRecordings(READER, "planning -zeppelin")),
     ).not.toContain("rec-zeppelin");
-    // A transcript the searcher may not read leaves nothing out.
     expect(
       ids(await findRecordings(READER, "walkthrough -lighthouse")),
     ).toEqual(["rec-protected"]);

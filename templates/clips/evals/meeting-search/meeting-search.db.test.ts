@@ -19,19 +19,11 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { CASES } from "./cases.js";
 import { FILLER, MEETINGS, SEGMENT_MS } from "./corpus.js";
 
-/*
- * Meeting search eval: judged questions over invented meetings, asked
- * through the real search-recordings and search-meetings actions with
- * OpenAI's text-embedding-3-small at 1,024 dimensions, the model and floor
- * meaning search uses on Builder's gateway. See README.md.
- */
 
 const RUN = process.env.CLIPS_SEARCH_EVAL === "1";
 const MODEL = "text-embedding-3-small";
 const DIMENSIONS = 1024;
-/** The gateway text model's similarity floor. */
 const MIN_SIMILARITY = 0.22;
-/** Cases whose meeting must be in the top three. */
 const REQUIRED_TOP3 = 18;
 
 const TEST_DB_PATH = join(
@@ -44,10 +36,6 @@ const OWNER = "owner@brightwater.example";
 const textKey = (text: string) =>
   createHash("sha256").update(text).digest("hex");
 
-/**
- * Vectors recorded elsewhere, so the machine running the eval needs no key:
- * `{ model, dimensions, vectors: { [sha256 of text]: number[] } }`.
- */
 function recordedVectors(): Map<string, number[]> | null {
   const path = process.env.CLIPS_SEARCH_EVAL_VECTORS;
   if (!path) return null;
@@ -64,7 +52,6 @@ function recordedVectors(): Map<string, number[]> | null {
   return new Map(Object.entries(file.vectors));
 }
 
-/** OpenAI with OPENAI_API_KEY, or OpenRouter with OPENROUTER_API_KEY. */
 function liveProvider() {
   const openai = process.env.OPENAI_API_KEY?.trim();
   if (openai)
@@ -145,7 +132,6 @@ type Runnable = {
   run: (args: Record<string, unknown>, ctx?: unknown) => Promise<SearchResult>;
 };
 
-/** A meeting's transcript segments, filler first for long calls. */
 function meetingSegments(meeting: (typeof MEETINGS)[number]) {
   const said = [
     ...Array.from(

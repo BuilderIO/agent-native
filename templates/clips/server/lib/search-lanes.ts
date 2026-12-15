@@ -1,9 +1,3 @@
-/**
- * What recording and meeting search share for reading Clips' text through the
- * core search index: the word lane each index answers, the meaning lane, and
- * how the two merge. Access stays with each search: the index only proposes
- * candidates, and every result passes the search's own access rules.
- */
 import {
   indexedSearchSql,
   parseSearchQuery,
@@ -20,29 +14,20 @@ import {
 } from "@agent-native/core/search";
 import { getRequestOrgId } from "@agent-native/core/server/request-context";
 
-/**
- * How many results from each lane are merged: the depth Content's
- * question-search bake-off measured. Word matches past it follow the merged
- * results.
- */
 export const LANE_DEPTH = 20;
-/** Meaning matches read per index, so enough remain after access checks. */
 export const SEMANTIC_CANDIDATES = 40;
 
-/** Why a search is answered by scanning text, as search did before the index. */
 export type WordIndexSkipReason =
   | "empty-query"
   | "term-too-long"
   | "index-not-ready";
 
-/** Why a search is answered by words alone before the meaning lane is asked. */
 export type SemanticSkipReason =
   | WordIndexSkipReason
   | "words-mode"
   | "operators"
   | "no-user";
 
-/** Whether the meaning lane ran for a search, and why not when it didn't. */
 export type SemanticSearchStatus =
   | { status: "used" }
   | { status: "off" }
@@ -61,11 +46,6 @@ export type IndexedWordSearch<
     }
   | { ready: false; reason: WordIndexSkipReason };
 
-/**
- * The word search each index answers, when every one is complete and current
- * and the query fits them. Otherwise the reason not, and the caller scans its
- * tables as search did before the index.
- */
 export async function indexedWordSearch<
   const T extends readonly SearchableResourceRegistration[],
 >(query: string, registrations: T): Promise<IndexedWordSearch<T>> {
@@ -96,13 +76,6 @@ export async function indexedWordSearch<
   };
 }
 
-/**
- * Each index's match for any word the query excludes, or null when it
- * excludes none. An index applies a query's exclusions to its own text only,
- * so a recording whose title passes but whose transcript holds an excluded
- * word would still be found by its title; a search drops those results with
- * these matches, on the text the searcher may read.
- */
 export function excludedWordSearch<
   const T extends readonly SearchableResourceRegistration[],
 >(
@@ -122,10 +95,6 @@ export function excludedWordSearch<
   ) as { [K in keyof T]: IndexedSearchSql };
 }
 
-/**
- * Quotes, OR, excluded words and intitle: ask for exact words, so those
- * searches match words only.
- */
 export function usesSearchOperators(parsed: ParsedSearchQuery): boolean {
   return (
     parsed.negatives.length > 0 ||
@@ -142,12 +111,6 @@ export interface MeaningHit {
   score: number;
 }
 
-/**
- * What each index holds closest in meaning to the query, among what the
- * current user's audiences may see, best first. Hits aren't access checked:
- * the caller keeps only those the searcher may open. The status says when the
- * lane couldn't answer, and search answers by words alone.
- */
 export async function meaningSearch<
   const T extends readonly SearchableResourceRegistration[],
 >(
@@ -194,11 +157,6 @@ export async function meaningSearch<
   };
 }
 
-/**
- * Meaning hits from several indexes as one list, best first, each id once at
- * its best score. Every index is embedded by the same model, so their scores
- * compare.
- */
 export function bestMeaningIds(lists: readonly MeaningHit[][]): string[] {
   const best = new Map<string, number>();
   for (const hit of lists.flat()) {
@@ -209,13 +167,6 @@ export function bestMeaningIds(lists: readonly MeaningHit[][]): string[] {
     .map(([id]) => id);
 }
 
-/**
- * Word and meaning matches merged by reciprocal rank, as Content merges them,
- * followed by the word matches past `LANE_DEPTH`. A result titled exactly as
- * searched stays first, as it does in words alone. `matchedBy` says how each
- * result matched among all the matches given, and `omitted` counts the
- * meaning-only matches past `LANE_DEPTH` left out.
- */
 export function fuseMatches(
   wordIds: readonly string[],
   meaningIds: readonly string[],
@@ -258,12 +209,10 @@ export function fuseMatches(
   return { ids, matchedBy, omitted };
 }
 
-/** A title or query as the exact-title rule compares them. */
 export function normalizedTitle(text: string | null | undefined): string {
   return (text ?? "").trim().toLocaleLowerCase().replace(/\s+/g, " ");
 }
 
-/** The words a snippet looks for: the query's terms, or the whole query. */
 export function snippetNeedles(
   query: string,
   parsed: ParsedSearchQuery | null,
@@ -276,10 +225,6 @@ export function snippetNeedles(
 
 const WORD_CHARACTER = /[\p{L}\p{N}_]/u;
 
-/**
- * Where `needle` first starts a word in `lower`, as the index matches body
- * text, or -1. Both are already lowercase.
- */
 function wordStartIndex(lower: string, needle: string): number {
   let index = lower.indexOf(needle);
   while (index !== -1) {
@@ -290,11 +235,6 @@ function wordStartIndex(lower: string, needle: string): number {
   return -1;
 }
 
-/**
- * Where in `text` the first of `needles` starts, ignoring case: at the start
- * of a word if any does, since body text matches from word starts, otherwise
- * anywhere, since titles and summaries match mid-word.
- */
 function firstNeedle(
   text: string,
   needles: readonly string[],
@@ -316,10 +256,6 @@ function firstNeedle(
   );
 }
 
-/**
- * `radius` characters either side of the first needle in `text`, with
- * ellipses where it's cut, or null when no needle appears.
- */
 export function needleSnippet(
   text: string | null | undefined,
   needles: readonly string[],
@@ -335,7 +271,6 @@ export function needleSnippet(
   return `${prefix}${text.slice(start, end).replace(/\s+/g, " ").trim()}${suffix}`;
 }
 
-/** How many of `needles` start a word in `text`, ignoring case. */
 export function needleCount(text: string, needles: readonly string[]): number {
   const lower = text.toLowerCase();
   return needles.filter(

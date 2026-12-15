@@ -1523,9 +1523,6 @@ export const migrations = runMigrations(
     captureTablesMigrationEntry,
     captureSessionPendingOutcomeEntry,
     captureMarkersMigrationEntry,
-    // Creates the core search tables and installs the triggers that keep the
-    // recording, transcript and meeting indexes fresh
-    // (docs/search-architecture.md).
     searchIndexMigration(recordingSearchIndex, {
       version: 114,
       name: "search-index-recordings",
@@ -1538,8 +1535,6 @@ export const migrations = runMigrations(
       version: 116,
       name: "search-index-meetings",
     }),
-    // Queues every recording, transcript and meeting to be embedded for
-    // search by meaning, then makes the vector tables where pgvector exists.
     semanticSearchMigration(recordingSearchIndex, {
       version: 117,
       name: "search-embeddings-recordings",

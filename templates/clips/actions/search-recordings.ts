@@ -49,7 +49,6 @@ import { buildCaseInsensitiveSearchPattern } from "./search-recordings-utils.js"
 
 const SNIPPET_RADIUS = 80;
 
-/** The indexes recording search reads, in the order their lanes come back. */
 const SEARCH_INDEXES = [recordingSearchIndex, transcriptSearchIndex] as const;
 
 type RecordingMatchPanel = "transcript" | "comments" | null;
@@ -133,11 +132,6 @@ function transcriptMatch(
   return { snippet: buildSnippet(fullText, query), matchMs: null };
 }
 
-/**
- * The moment a transcript matched the index's words: the first segment with
- * the most of the query's words, since the index matches every word anywhere
- * in a transcript, not only side by side.
- */
 function transcriptNeedleMatch(
   fullText: string,
   segmentsJson: string | null | undefined,
@@ -163,7 +157,6 @@ function transcriptNeedleMatch(
   };
 }
 
-/** Where a kind of match ranks among word matches when the index answers. */
 function wordGroup(matchType: string): number {
   if (matchType.startsWith("title-")) return 0;
   return matchType === "transcript" ? 1 : 2;
@@ -207,8 +200,6 @@ export default defineAction({
         schema.recordingViewers,
         recordingAccess,
       );
-    // A public recording's password hides its transcript from everyone but
-    // its owner.
     const transcriptAllowed = or(
       ownerFilter,
       ne(schema.recordings.visibility, "public"),
@@ -231,8 +222,6 @@ export default defineAction({
       updatedAt: schema.recordings.updatedAt,
     };
 
-    // The core index answers when it is complete and current and the query
-    // fits it; otherwise search scans recordings as it did before the index.
     const indexed = await indexedWordSearch(args.query, SEARCH_INDEXES);
     const skipMeaning: SemanticSearchStatus | null = !indexed.ready
       ? { status: "skipped", reason: indexed.reason }
@@ -241,7 +230,6 @@ export default defineAction({
         : usesSearchOperators(indexed.parsed)
           ? { status: "skipped", reason: "operators" }
           : null;
-    // The meaning lane runs beside the word lanes, never before them.
     const meaningPending = skipMeaning
       ? null
       : meaningSearch(args.query, SEARCH_INDEXES, userEmail);
@@ -249,8 +237,6 @@ export default defineAction({
       ? snippetNeedles(args.query, indexed.parsed)
       : [args.query];
 
-    // Among equally good matches, the caller's own and recently watched
-    // recordings first, then the most recently updated.
     const viewerEmail = userEmail?.trim().toLowerCase() || null;
     const lastViewedByMe = viewerEmail
       ? sql`(select max(${schema.recordingViewers.lastViewedAt}) from ${schema.recordingViewers}
@@ -269,8 +255,6 @@ export default defineAction({
     const [recordingSearch, transcriptSearch] = indexed.ready
       ? indexed.sql
       : [null, null];
-    // Through the index each lane reads at least as deep as the merge with
-    // meaning matches ranks, whatever the page size.
     const laneLimit = indexed.ready
       ? Math.max(args.limit, LANE_DEPTH)
       : args.limit;
@@ -469,8 +453,6 @@ export default defineAction({
       }
     }
 
-    // A recording found by its title is still left out when its transcript
-    // holds an excluded word the searcher may read, and the other way round.
     const excluded = indexed.ready
       ? excludedWordSearch(indexed.parsed, SEARCH_INDEXES)
       : null;
@@ -512,9 +494,7 @@ export default defineAction({
       b: { updatedAt?: string | null },
     ) => (b.updatedAt ?? "").localeCompare(a.updatedAt ?? "");
     let results = indexed.ready
-      ? // Title and description matches in the index's order, then transcript
-        // matches in its order, then comment matches, newest first. Sorting
-        // is stable, so each lane keeps its order.
+      ?
         Array.from(merged.values()).sort(
           (a, b) =>
             wordGroup(a.matchType) - wordGroup(b.matchType) ||
@@ -540,8 +520,6 @@ export default defineAction({
       const meaning = await meaningPending;
       semanticSearch = meaning.status;
       const [recordingHits, transcriptHits] = meaning.hits;
-      // Meaning matches the caller may open: a recording's own text by the
-      // rules for its title, a transcript's by the rules for transcripts.
       const [recordingVisible, transcriptVisible] = await Promise.all([
         recordingHits.length
           ? db
@@ -597,8 +575,6 @@ export default defineAction({
           if (word) return [{ ...word, matchedBy: fused.matchedBy.get(id) }];
           const r = meaningRowById.get(id);
           if (!r) return [];
-          // A meaning match opens at the start: the index doesn't say where
-          // in a transcript it matched.
           return [
             {
               id: r.id,

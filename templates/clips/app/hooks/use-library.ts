@@ -345,7 +345,6 @@ export interface SearchHit {
     | "transcript"
     | "comment"
     | "meaning";
-  /** How the result was found, when meaning search ran. */
   matchedBy?: "words" | "meaning" | "both";
   snippet: string | null;
   matchMs: number | null;

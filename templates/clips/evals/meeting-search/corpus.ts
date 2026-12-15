@@ -1,33 +1,14 @@
-/**
- * Invented meetings at an invented company, Brightwater Supply, for the
- * meeting search eval. Nothing here is real, so it can be sent to an
- * embedding model. Plain data with no imports: the eval's helper scripts
- * read it with Node alone.
- */
 
 export interface EvalMeeting {
-  /** Stable id the cases name. */
   key: string;
   title: string;
-  /** The meeting's AI summary. */
   summary: string;
-  /** What was said, one segment every 20 seconds. */
   segments: string[];
-  /**
-   * Filler segments said before `segments`, so they start this many
-   * segments, 20 seconds each, into the call.
-   */
   delay?: number;
 }
 
-/** One segment of a call every 20 seconds. */
 export const SEGMENT_MS = 20_000;
 
-/**
- * Chatter about nothing the cases ask, said at the start of long calls so
- * their answers come 45 minutes in, past the first 15 minutes that meaning
- * search embedded by default.
- */
 export const FILLER = [
   "The design team finished the new icon set and is waiting for a last round of comments from the support leads before it goes into the next release.",
   "Somebody asked whether the third floor printer has been fixed, and facilities said the replacement part arrives on Thursday, so please keep using the one by the kitchen.",
@@ -291,7 +272,6 @@ export const MEETINGS: EvalMeeting[] = [
       "We'll publish the numbers in the annual report.",
     ],
   },
-  // Distractors: near the cases' topics, but not their answers.
   {
     key: "welcome-lunch",
     title: "New hire welcome lunch",

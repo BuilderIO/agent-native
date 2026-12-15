@@ -31,7 +31,6 @@ import {
 } from "@/lib/search-focus";
 import { cn } from "@/lib/utils";
 
-/** The words search matched, lowercase: each term of the query, as search reads it. */
 function queryNeedles(query: string): string[] {
   const needles = searchQueryNeedles(parseSearchQuery(query))
     .map((needle) => needle.trim().toLowerCase())
@@ -49,7 +48,6 @@ function highlight(
   const parts: (string | React.JSX.Element)[] = [];
   let i = 0;
   while (i < text.length) {
-    // The earliest word next, the longest where two start together.
     let idx = -1;
     let length = 0;
     for (const needle of needles) {

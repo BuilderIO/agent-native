@@ -9,17 +9,9 @@ import { prepareSearchIndex } from "@agent-native/core/search";
 import { runWithRequestContext } from "@agent-native/core/server";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
-/*
- * How long recording search takes over a library of hour-long calls, by
- * scanning every transcript as Clips did before the core index and through
- * the index. Words only: meaning search adds one embedding call either way.
- * Runs with CLIPS_SEARCH_SPEED=1, on DATABASE_URL when it names a database,
- * else on PGlite. See README.md.
- */
 
 const RUN = process.env.CLIPS_SEARCH_SPEED === "1";
 const RECORDINGS = Number(process.env.CLIPS_SEARCH_SPEED_RECORDINGS ?? 2000);
-/** About an hour of talk: 360 segments of about 150 characters. */
 const SEGMENTS = 360;
 const RUNS = 5;
 const ORG = "org-speed";
@@ -43,7 +35,6 @@ const TEST_DB_PATH = join(
   `clips-search-speed-${process.pid}-${Date.now()}.pglite`,
 );
 
-/** A small seeded generator, so every run searches the same library. */
 function random(seed: number) {
   let state = seed;
   return () => {
@@ -57,13 +48,11 @@ const WORDS =
     " ",
   );
 
-/** One segment of made-up talk, with a rare word now and then. */
 function sentence(next: () => number, index: number, recording: number) {
   const words = Array.from(
     { length: 24 },
     () => WORDS.at(Math.floor(next() * WORDS.length)) ?? "",
   );
-  // Each rare word is said in about one call in a hundred, mid-call.
   if (index === 180 && recording % 100 === 7) words[5] = "zeppelin";
   if (index === 200 && recording % 250 === 11) words[9] = "marmalade";
   return `${words.join(" ")}.`;

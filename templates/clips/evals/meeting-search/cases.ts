@@ -1,14 +1,7 @@
-/**
- * Questions about the corpus's meetings, each asked in other words than the
- * meeting used, with the meeting that answers it. Plain data with no
- * imports, like the corpus.
- */
 
 export interface EvalCase {
   question: string;
-  /** Key of the meeting that answers it. */
   expect: string;
-  /** The answer is said 45 minutes into the call. */
   deep?: boolean;
 }
 

@@ -10,8 +10,7 @@ import { getRequestUserEmail } from "@agent-native/core/server/request-context";
  *
  * Scope: every source is joined through `accessFilter(meetings, meetingShares)`
  * in the query itself, so a transcript match can never surface a meeting the
- * caller cannot already open. Meaning matches from the core index pass the
- * same filters before they're returned.
+ * caller cannot already open.
  */
 import { accessFilter } from "@agent-native/core/sharing";
 import { and, desc, eq, inArray, isNull, sql } from "drizzle-orm";
@@ -47,7 +46,6 @@ import { buildCaseInsensitiveSearchPattern } from "./search-recordings-utils.js"
 
 const SNIPPET_RADIUS = 90;
 
-/** The indexes meeting search reads, in the order their lanes come back. */
 const SEARCH_INDEXES = [meetingSearchIndex, transcriptSearchIndex] as const;
 
 const MEETING_COLUMNS = {
@@ -145,8 +143,6 @@ export default defineAction({
     const recencyExpr = sql`COALESCE(${schema.meetings.actualStart}, ${schema.meetings.scheduledStart}, ${schema.meetings.createdAt})`;
     const recencyOrder = desc(recencyExpr);
 
-    // The core index answers when it is complete and current and the query
-    // fits it; otherwise search scans meetings as it did before the index.
     const indexed = await indexedWordSearch(args.query, SEARCH_INDEXES);
     const skipMeaning: SemanticSearchStatus | null = !indexed.ready
       ? { status: "skipped", reason: indexed.reason }
@@ -155,7 +151,6 @@ export default defineAction({
         : usesSearchOperators(indexed.parsed)
           ? { status: "skipped", reason: "operators" }
           : null;
-    // The meaning lane runs beside the word lanes, never before them.
     const meaningPending = skipMeaning
       ? null
       : meaningSearch(args.query, SEARCH_INDEXES, userEmail);
@@ -169,9 +164,6 @@ export default defineAction({
     const [meetingSearch, transcriptSearch] = indexed.ready
       ? indexed.sql
       : [null, null];
-    // Each source reads one past the page, so a match left out shows in
-    // hasMore; through the index, at least as deep as the merge with meaning
-    // matches ranks.
     const laneLimit = indexed.ready
       ? Math.max(limit + 1, LANE_DEPTH)
       : limit + 1;
@@ -288,9 +280,6 @@ export default defineAction({
       string,
       MeetingRow & { matchType: MeetingMatchType; snippet: string | null }
     >();
-    // When the index answers, results keep the order each meeting was first
-    // found in: title, summary and notes matches by the index's ranking, then
-    // attendees, then transcript matches.
     const firstFound = new Map<string, number>();
     for (const row of [...ownRows, ...participantRows, ...transcriptRows]) {
       if (!firstFound.has(row.id)) firstFound.set(row.id, firstFound.size);
@@ -337,8 +326,6 @@ export default defineAction({
       );
     }
 
-    // A meeting found by its title is still left out when the transcript the
-    // searcher may read holds an excluded word, and the other way round.
     const excluded = indexed.ready
       ? excludedWordSearch(indexed.parsed, SEARCH_INDEXES)
       : null;
@@ -404,9 +391,6 @@ export default defineAction({
       const meaning = await meaningPending;
       semanticSearch = meaning.status;
       const [meetingHits, transcriptHits] = meaning.hits;
-      // Meaning matches the caller may open: a meeting's own text by the
-      // rules for meetings, a transcript's by the rules for the linked
-      // recording's transcript. Transcripts are filed under their recording.
       const [meetingVisible, transcriptVisible] = await Promise.all([
         meetingHits.length
           ? db
