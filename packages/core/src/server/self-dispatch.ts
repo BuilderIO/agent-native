@@ -12,6 +12,7 @@ import {
   withConfiguredAppBasePath,
 } from "./app-base-path.js";
 import { isVercelPreviewDeployment, vercelDeploymentUrl } from "./app-url.js";
+import { resolveVercelDeploymentProtectionHeaders } from "./deployment-protection.js";
 import { publicFrameworkPath } from "./framework-route-prefix.js";
 import { getRequestContext } from "./request-context.js";
 
@@ -263,8 +264,10 @@ export async function fireInternalDispatch(
 ): Promise<void> {
   const baseUrl = options.baseUrl ?? resolveSelfDispatchBaseUrl(options.event);
   const url = `${rootBaseUrlForPath(baseUrl, options.path)}${publicFrameworkPath(options.path)}`;
+  const protectionHeaders = resolveVercelDeploymentProtectionHeaders(url);
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
+    ...protectionHeaders,
   };
   if (getRequestContext()?.isSyntheticTraffic === true) {
     headers[SYNTHETIC_TRAFFIC_HEADER] = SYNTHETIC_TRAFFIC_BETA_E2E;
@@ -298,6 +301,9 @@ export async function fireInternalDispatch(
     method: "POST",
     headers,
     body: JSON.stringify({ taskId: options.taskId, ...(options.body ?? {}) }),
+    ...(protectionHeaders["x-vercel-protection-bypass"]
+      ? { redirect: "manual" as const }
+      : {}),
     ...(awaitResponse
       ? { signal: AbortSignal.timeout(options.responseTimeoutMs ?? 15_000) }
       : {}),

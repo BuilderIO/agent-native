@@ -895,3 +895,100 @@ describe("resolveDeploymentBaseUrl on Vercel", () => {
     expect(() => resolveDeploymentBaseUrl()).toThrow(/Self-dispatch requires/);
   });
 });
+
+describe("fireInternalDispatch behind Vercel Deployment Protection", () => {
+  const clearedKeys = [
+    "DEPLOY_PRIME_URL",
+    "DEPLOY_URL",
+    "URL",
+    "APP_URL",
+    "VITE_APP_URL",
+    "BETTER_AUTH_URL",
+    "VITE_BETTER_AUTH_URL",
+    "AGENT_NATIVE_SELF_DISPATCH_URL",
+    "APP_BASE_PATH",
+    "VERCEL_BRANCH_URL",
+    "VERCEL_PROJECT_PRODUCTION_URL",
+    "VERCEL_AUTOMATION_BYPASS_SECRET",
+    "AGENT_NATIVE_DEPLOYMENT_ENVIRONMENT",
+  ];
+  let requestUrl: string | undefined;
+  let requestInit: RequestInit | undefined;
+
+  beforeEach(() => {
+    for (const key of clearedKeys) vi.stubEnv(key, "");
+    vi.stubEnv("A2A_SECRET", "test-secret");
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("VERCEL", "1");
+    vi.stubEnv("VERCEL_ENV", "preview");
+    vi.stubEnv("VERCEL_URL", "app-abc123.vercel.app");
+    vi.stubEnv("APP_URL", "https://app.example.com");
+    requestUrl = undefined;
+    requestInit = undefined;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        requestUrl = url;
+        requestInit = init;
+        return new Response("", { status: 202 });
+      }),
+    );
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+
+  it("sends the bypass secret to the preview's own URL without following redirects", async () => {
+    vi.stubEnv("VERCEL_AUTOMATION_BYPASS_SECRET", "test-vercel-bypass");
+
+    await fireInternalDispatch({
+      path: "/_agent-native/agent-chat/_process-run",
+      taskId: "task-protected",
+      awaitResponse: true,
+    });
+
+    expect(requestUrl).toBe(
+      "https://app-abc123.vercel.app/_agent-native/agent-chat/_process-run",
+    );
+    expect(
+      new Headers(requestInit?.headers).get("x-vercel-protection-bypass"),
+    ).toBe("test-vercel-bypass");
+    expect(requestInit?.redirect).toBe("manual");
+  });
+
+  it("sends no bypass header when no bypass secret is set", async () => {
+    await fireInternalDispatch({
+      path: "/_agent-native/agent-chat/_process-run",
+      taskId: "task-unprotected",
+      awaitResponse: true,
+    });
+
+    expect(requestUrl).toBe(
+      "https://app-abc123.vercel.app/_agent-native/agent-chat/_process-run",
+    );
+    expect(
+      new Headers(requestInit?.headers).has("x-vercel-protection-bypass"),
+    ).toBe(false);
+    expect(requestInit?.redirect).toBeUndefined();
+  });
+
+  it("keeps the bypass secret off a dispatch target on another origin", async () => {
+    vi.stubEnv("VERCEL_AUTOMATION_BYPASS_SECRET", "test-vercel-bypass");
+
+    await fireInternalDispatch({
+      baseUrl: "https://elsewhere.example.net",
+      path: "/_agent-native/agent-chat/_process-run",
+      taskId: "task-elsewhere",
+      awaitResponse: true,
+    });
+
+    expect(requestUrl).toBe(
+      "https://elsewhere.example.net/_agent-native/agent-chat/_process-run",
+    );
+    expect(
+      new Headers(requestInit?.headers).has("x-vercel-protection-bypass"),
+    ).toBe(false);
+  });
+});
