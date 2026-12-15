@@ -23,6 +23,7 @@ import {
 } from "react";
 
 import { apps } from "./store-content";
+import { joinPlayback } from "./store-demo-playback";
 
 import "./store-demo.css";
 
@@ -34,15 +35,17 @@ export const appName = (id: string) =>
   apps.find((a) => a.id === id)?.name ?? id;
 
 /**
- * Drives a looping, step-based story. Steps advance only while the demo is on
- * screen and not paused. With reduced motion it rests on the last step until
- * the visitor presses play.
+ * Drives a looping, step-based story. Steps advance only while this is the most
+ * centred visible demo on the page and it is not paused. With reduced motion it
+ * rests on the last step until the visitor presses play. Pressing play on a
+ * demo plays it right away, until the next scroll.
  */
 export function useDemoSteps(durations: readonly number[]) {
   const frameRef = useRef<HTMLDivElement>(null);
   const last = durations.length - 1;
   const [reduced, setReduced] = useState(false);
-  const [visible, setVisible] = useState(false);
+  const [active, setActive] = useState(false);
+  const playback = useRef<ReturnType<typeof joinPlayback> | null>(null);
   const [userPaused, setUserPaused] = useState<boolean | null>(null);
   const [step, setStep] = useState(0);
 
@@ -57,16 +60,16 @@ export function useDemoSteps(durations: readonly number[]) {
   useEffect(() => {
     const el = frameRef.current;
     if (!el) return;
-    const observer = new IntersectionObserver(
-      (entries) => setVisible(entries.some((entry) => entry.isIntersecting)),
-      { threshold: 0.25 },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
+    const joined = joinPlayback(el, setActive);
+    playback.current = joined;
+    return () => {
+      playback.current = null;
+      joined.leave();
+    };
   }, []);
 
   const paused = userPaused ?? reduced;
-  const live = visible && !paused;
+  const live = active && !paused;
 
   useEffect(() => {
     if (!live) return;
@@ -82,7 +85,10 @@ export function useDemoSteps(durations: readonly number[]) {
     step: reduced && userPaused === null ? last : step,
     live,
     paused,
-    toggle: () => setUserPaused(!paused),
+    toggle: () => {
+      if (paused) playback.current?.claim();
+      setUserPaused(!paused);
+    },
   };
 }
 
@@ -123,6 +129,7 @@ export function DemoShell({
           role="img"
           aria-label={label}
           data-step={step}
+          data-live={live}
           style={{ "--sd-ratio": ratio } as Vars}
         >
           <div className="sd-cam" style={camStyle}>
