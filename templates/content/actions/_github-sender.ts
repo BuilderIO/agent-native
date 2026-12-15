@@ -15,7 +15,7 @@ import {
   type GitHubWriteTarget,
 } from "@agent-native/core/provider-api/github-git";
 import type { FrontmatterValue } from "@agent-native/toolkit/markdown-splice";
-import { and, desc, eq, gt, inArray, lte, max } from "drizzle-orm";
+import { and, desc, eq, gt, inArray, lte, max, sql } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
 import { firstRow } from "../server/lib/first-row.js";
@@ -25,8 +25,10 @@ import {
   readGitHubFolderTree,
   type GitHubTreeEntry,
 } from "../server/lib/github-source-client.js";
+import type { DocumentSourceInfo } from "../shared/api.js";
 import {
   GITHUB_REVIEW_WRITE_MODE,
+  GITHUB_SOURCE_TYPE,
   normalizeGitHubFolderPath,
 } from "../shared/github-source.js";
 import {
@@ -100,6 +102,7 @@ const MAIN_CHANGED =
 
 export interface GitHubSendResult {
   state: "off" | "idle" | "busy" | "sent" | "error";
+  changedDocumentIds?: string[];
   /** Pages committed this time. */
   committed: number;
   /** Pages that can't be written to their files. */
@@ -115,6 +118,9 @@ function result(
 ): GitHubSendResult {
   return {
     state,
+    ...(counts.changedDocumentIds?.length
+      ? { changedDocumentIds: counts.changedDocumentIds }
+      : {}),
     committed: counts.committed ?? 0,
     refused: counts.refused ?? 0,
     waiting: counts.waiting ?? 0,
@@ -129,6 +135,144 @@ function itemAt<T>(items: readonly T[], index: number): T | undefined {
 interface ScannedRow {
   row: SourceRow;
   state: RowState;
+}
+
+type PageStatus = Pick<DocumentSourceInfo, "syncState" | "githubWriteBack">;
+
+export async function readGitHubPageStatuses(
+  pages: readonly { id: string; source?: DocumentSourceInfo | undefined }[],
+  databaseId?: string,
+  opened?: Pick<PageNow, "content" | "title" | "description" | "icon"> & {
+    id: string;
+  },
+) {
+  const statuses = new Map<string, PageStatus>();
+  const sources = new Map(
+    pages.flatMap(({ id, source }) =>
+      source?.mode === "github" && source.writeMode === GITHUB_REVIEW_WRITE_MODE
+        ? [[id, source] as const]
+        : [],
+    ),
+  );
+  if (!sources.size) return statuses;
+  const db = getDb();
+  const rows = schema.contentDatabaseSourceRows;
+  const links = schema.contentDatabaseSources;
+  // guard:allow-unscoped — the caller passed only pages the reader can open.
+  const records = await db
+    .select({ row: rows, table: links.sourceTable })
+    .from(rows)
+    .innerJoin(links, eq(links.id, rows.sourceId))
+    .where(
+      and(
+        eq(links.sourceType, GITHUB_SOURCE_TYPE),
+        databaseId ? eq(links.databaseId, databaseId) : undefined,
+        inArray(rows.documentId, [...sources.keys()]),
+      ),
+    );
+  const byLink = new Map<string, ScannedRow[]>();
+  for (const { row, table } of records) {
+    const source = sources.get(row.documentId);
+    if (source?.rootPath !== table) continue;
+    const state = rowState(row);
+    if (!state) continue;
+    if (source.path !== state.path && !state.conflict && !state.takeFile)
+      continue;
+    if (state.takeFile || state.conflict) {
+      statuses.set(row.documentId, {
+        syncState: state.takeFile ? "taking-file" : "conflicted",
+      });
+    }
+    if (state.sent || state.sendNote?.message) {
+      const group = byLink.get(row.sourceId) ?? [];
+      group.push({ row, state });
+      byLink.set(row.sourceId, group);
+    }
+  }
+  for (const [sourceId, group] of byLink) {
+    const link = await readSource(sourceId);
+    if (link?.state.mode !== GITHUB_REVIEW_WRITE_MODE) continue;
+    const { outgoing, owner, repo } = link.state;
+    const round = outgoing?.round ?? null;
+    const number = outgoing?.pullRequest?.number;
+    if (number && Number.isSafeInteger(number) && number > 0) {
+      const url = `https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/pull/${number}`;
+      for (const { row, state } of group) {
+        const sent = sentIn(state, round);
+        if (
+          sent &&
+          sent.blobSha !== state.blobSha &&
+          sent.blobSha !== sent.mainBlobSha
+        ) {
+          statuses.set(row.documentId, {
+            ...statuses.get(row.documentId),
+            githubWriteBack: { pullRequest: { number, url } },
+          });
+        }
+      }
+    }
+    const noted = group.filter(
+      ({ state }) =>
+        !state.conflict && !state.takeFile && state.sendNote?.message,
+    );
+    if (!noted.length) continue;
+    const { columns } = await loadColumns(db, sourceId);
+    const columnList = [...columns.values()];
+    const ids = noted.map(({ row }) => row.documentId);
+    const docs = schema.documents;
+    const [documents, { valuesByDocument }] = await Promise.all([
+      opened
+        ? [{ ...opened, contentHash: hash(opened.content) }]
+        : db
+            .select({
+              id: docs.id,
+              title: docs.title,
+              description: docs.description,
+              icon: docs.icon,
+              contentHash: sql<string>`encode(sha256(convert_to(${docs.content}, 'UTF8')), 'hex')`,
+            })
+            .from(docs)
+            .where(inArray(docs.id, ids)),
+      readColumnValues(db, ids, columnList),
+    ]);
+    const byId = new Map(documents.map((doc) => [doc.id, doc]));
+    for (const { row, state } of noted) {
+      const id = row.documentId;
+      const doc = byId.get(id);
+      const note = state.sendNote;
+      const from = sentIn(state, round)?.blobSha ?? state.blobSha;
+      if (
+        !doc ||
+        !note?.message ||
+        note.reason === "unchanged" ||
+        !noteMatchesPage(
+          {
+            contentHash: doc.contentHash,
+            metaHash: metaHash(doc),
+            valuesHash: valuesHashOf(
+              columnList,
+              valuesByDocument.get(id) ?? new Map(),
+            ),
+          },
+          note,
+          from,
+          round,
+        )
+      )
+        continue;
+      statuses.set(id, {
+        githubWriteBack: {
+          ...statuses.get(id)?.githubWriteBack,
+          note: {
+            reason: note.reason,
+            message: note.message,
+            ...(note.line === undefined ? {} : { line: note.line }),
+          },
+        },
+      });
+    }
+  }
+  return statuses;
 }
 
 function isoAt(ms: number) {
@@ -222,12 +366,14 @@ function isWaiting(page: PageNow) {
  */
 function waitIsOver(
   note: RowSendNote,
+  round: number | null,
   syncedCommitSha: string | null,
   nowMs: number,
 ) {
   return (
     note.reason === "waiting" &&
-    (note.syncedCommitSha !== (syncedCommitSha ?? undefined) ||
+    (note.round !== round ||
+      note.syncedCommitSha !== (syncedCommitSha ?? undefined) ||
       Date.parse(note.at) <= nowMs - WAITING_RECHECK_MS)
   );
 }
@@ -240,16 +386,29 @@ function noteCovers(
   page: PageNow,
   note: RowSendNote | undefined,
   fromBlob: string,
+  round: number | null,
   syncedCommitSha: string | null,
   nowMs: number,
 ) {
   return (
     note !== undefined &&
+    noteMatchesPage(page, note, fromBlob, round) &&
+    !waitIsOver(note, round, syncedCommitSha, nowMs)
+  );
+}
+
+function noteMatchesPage(
+  page: Pick<PageNow, "contentHash" | "metaHash" | "valuesHash">,
+  note: RowSendNote,
+  fromBlob: string,
+  round: number | null,
+) {
+  return (
+    (note.reason !== "waiting" || note.round === round) &&
     note.blobSha === fromBlob &&
     note.contentHash === page.contentHash &&
     note.metaHash === page.metaHash &&
-    note.valuesHash === page.valuesHash &&
-    !waitIsOver(note, syncedCommitSha, nowMs)
+    note.valuesHash === page.valuesHash
   );
 }
 
@@ -356,7 +515,12 @@ async function scanRows(
       lastEditAt >= isoAt(Date.parse(state.checkedAt) - EDIT_LOOKBACK_MS) ||
       (state.sent !== undefined && state.sent.round !== link.outgoing?.round) ||
       (state.sendNote !== undefined &&
-        waitIsOver(state.sendNote, link.syncedCommitSha, nowMs))
+        waitIsOver(
+          state.sendNote,
+          link.outgoing?.round ?? null,
+          link.syncedCommitSha,
+          nowMs,
+        ))
     ) {
       looks.push(scanned);
     }
@@ -393,6 +557,43 @@ async function readPages(
     .from(schema.documents)
     .where(inArray(schema.documents.id, documentIds));
   const byId = new Map(documents.map((document) => [document.id, document]));
+  const { valuesByDocument, valueEditAt } = await readColumnValues(
+    db,
+    documentIds,
+    columns,
+  );
+  return rows.flatMap(({ row, state }): PageNow[] => {
+    const document = byId.get(row.documentId);
+    if (!document) return [];
+    const values = valuesByDocument.get(row.documentId) ?? new Map();
+    const lastEditAt = later(
+      document.updatedAt,
+      valueEditAt.get(row.documentId),
+    );
+    return [
+      {
+        row,
+        state,
+        ownerEmail: document.ownerEmail,
+        title: document.title,
+        content: document.content,
+        description: document.description,
+        icon: document.icon,
+        values,
+        contentHash: hash(document.content),
+        metaHash: metaHash(document),
+        valuesHash: valuesHashOf(columns, values),
+        lastEditAt,
+      },
+    ];
+  });
+}
+
+async function readColumnValues(
+  db: Db,
+  documentIds: string[],
+  columns: readonly GitHubColumn[],
+) {
   const propertyIds = columns.map((column) => column.propertyId);
   // guard:allow-unscoped — the column values of the collection's own source rows.
   const stored =
@@ -423,31 +624,7 @@ async function readPages(
       later(valueEditAt.get(value.documentId) ?? "", value.updatedAt),
     );
   }
-  return rows.flatMap(({ row, state }): PageNow[] => {
-    const document = byId.get(row.documentId);
-    if (!document) return [];
-    const values = valuesByDocument.get(row.documentId) ?? new Map();
-    const lastEditAt = later(
-      document.updatedAt,
-      valueEditAt.get(row.documentId),
-    );
-    return [
-      {
-        row,
-        state,
-        ownerEmail: document.ownerEmail,
-        title: document.title,
-        content: document.content,
-        description: document.description,
-        icon: document.icon,
-        values,
-        contentHash: hash(document.content),
-        metaHash: metaHash(document),
-        valuesHash: valuesHashOf(columns, values),
-        lastEditAt,
-      },
-    ];
-  });
+  return { valuesByDocument, valueEditAt };
 }
 
 /**
@@ -751,6 +928,7 @@ async function planPage(
       page,
       state.sendNote,
       from.blobSha,
+      round.round,
       context.state.syncedCommitSha,
       nowMs,
     )
@@ -1001,14 +1179,17 @@ async function recordPages(
   db: Db,
   databaseId: string,
   changes: ReadonlyMap<string, (state: RowState) => RowState>,
+  changed: Set<string>,
 ) {
   if (changes.size === 0) return;
-  await db.transaction(async (tx: Db) => {
+  const saved = await db.transaction(async (tx: Db) => {
+    const ids: string[] = [];
     await lockContentDatabaseMutation(tx, databaseId);
     // guard:allow-unscoped — the collection's own source records, under its lock.
     const rows = await tx
       .select({
         id: schema.contentDatabaseSourceRows.id,
+        documentId: schema.contentDatabaseSourceRows.documentId,
         sourceValuesJson: schema.contentDatabaseSourceRows.sourceValuesJson,
       })
       .from(schema.contentDatabaseSourceRows)
@@ -1017,17 +1198,22 @@ async function recordPages(
       const state = rowState(row);
       const change = changes.get(row.id);
       if (!state || !change) continue;
+      const next = change(state);
+      if (next.sent !== state.sent || next.sendNote !== state.sendNote)
+        ids.push(row.documentId);
       await tx
         .update(schema.contentDatabaseSourceRows)
         .set({
           sourceValuesJson: JSON.stringify({
             ...rowValues(row),
-            [ROW_STATE_KEY]: change(state),
+            [ROW_STATE_KEY]: next,
           }),
         })
         .where(eq(schema.contentDatabaseSourceRows.id, row.id));
     }
+    return ids;
   });
+  for (const id of saved) changed.add(id);
 }
 
 /** Records the round on the link, if the send still holds it. */
@@ -1059,6 +1245,7 @@ async function settlePending(
   target: GitHubWriteTarget,
   outgoing: GitHubOutgoingRound,
   pending: GitHubPendingCommit,
+  changed: Set<string>,
 ): Promise<GitHubOutgoingRound> {
   const head = await getGitHubBranchHead(target, outgoing.branch);
   const landed = head === pending.commitSha;
@@ -1068,7 +1255,7 @@ async function settlePending(
       const sent = readRowSent(raw);
       if (sent) changes.set(rowId, (state) => sentState(state, sent));
     }
-    await recordPages(db, link.databaseId, changes);
+    await recordPages(db, link.databaseId, changes, changed);
   }
   const settled: GitHubOutgoingRound = {
     ...outgoing,
@@ -1144,6 +1331,7 @@ export async function sendGitHubSourceEdits(options: {
   // Pages are planned in the first half of the budget, so the commit fits.
   const planUntil = Date.now() + options.budgetMs / 2;
   let released = false;
+  const changed = new Set<string>();
   try {
     let state = claim.state;
     if (
@@ -1166,6 +1354,7 @@ export async function sendGitHubSourceEdits(options: {
           target,
           state.outgoing,
           state.outgoing.pending,
+          changed,
         ),
       };
     }
@@ -1197,6 +1386,7 @@ export async function sendGitHubSourceEdits(options: {
           page,
           page.state.sendNote,
           sent?.blobSha ?? page.state.blobSha,
+          roundNow,
           state.syncedCommitSha,
           nowMs,
         )
@@ -1212,14 +1402,14 @@ export async function sendGitHubSourceEdits(options: {
       .sort((a, b) => (isWaiting(a) ? 1 : 0) - (isWaiting(b) ? 1 : 0))
       .slice(0, MAX_PAGES_PER_SEND);
     if (ready.length === 0 && !owed) {
-      await recordPages(db, link.databaseId, changes);
-      return result("idle");
+      await recordPages(db, link.databaseId, changes, changed);
+      return result("idle", { changedDocumentIds: [...changed] });
     }
 
     target ??= await openGitHubBotWriter(repository, budget.signal);
     if (!target) {
-      await recordPages(db, link.databaseId, changes);
-      return result("off");
+      await recordPages(db, link.databaseId, changes, changed);
+      return result("off", { changedDocumentIds: [...changed] });
     }
     const collection = await readCollectionTitle(db, first.database.documentId);
     const round = await currentRound(
@@ -1229,8 +1419,8 @@ export async function sendGitHubSourceEdits(options: {
       options.sourceId,
     );
     if (!round) {
-      await recordPages(db, link.databaseId, changes);
-      return result("idle");
+      await recordPages(db, link.databaseId, changes, changed);
+      return result("idle", { changedDocumentIds: [...changed] });
     }
     const roundAt = (
       headSha: string,
@@ -1253,6 +1443,15 @@ export async function sendGitHubSourceEdits(options: {
         link.claimId,
         roundAt(round.baseCommitSha, null),
       );
+      if (roundNow !== null && roundNow !== round.round) {
+        for (const { row, state: previous } of rows) {
+          if (
+            sentIn(previous, roundNow) ||
+            previous.sendNote?.reason === "waiting"
+          )
+            changed.add(row.documentId);
+        }
+      }
     }
 
     const folder = normalizeGitHubFolderPath(state.path);
@@ -1328,6 +1527,7 @@ export async function sendGitHubSourceEdits(options: {
         if (plan.note.reason === "waiting") waiting += 1;
         const recorded: RowSendNote = {
           ...plan.note,
+          ...(plan.note.reason === "waiting" ? { round: round.round } : {}),
           ...(state.syncedCommitSha
             ? { syncedCommitSha: state.syncedCommitSha }
             : {}),
@@ -1399,7 +1599,7 @@ export async function sendGitHubSourceEdits(options: {
     for (const [rowId, sent] of sentRows) {
       changes.set(rowId, (current) => sentState(current, sent));
     }
-    await recordPages(db, link.databaseId, changes);
+    await recordPages(db, link.databaseId, changes, changed);
     if (head !== round.head) {
       await saveRound(
         link.sourceId,
@@ -1444,7 +1644,13 @@ export async function sendGitHubSourceEdits(options: {
       outgoing: finished,
     }));
     released = true;
+    if (!round.pullRequest && pullRequest) {
+      for (const { row, state: previous } of rows) {
+        if (sentIn(previous, round.round)) changed.add(row.documentId);
+      }
+    }
     return result("sent", {
+      changedDocumentIds: [...changed],
       committed: toCommit.length,
       refused,
       waiting,
@@ -1456,7 +1662,7 @@ export async function sendGitHubSourceEdits(options: {
       `[github-source] sending edits for ${options.sourceId} failed:`,
       failure(error),
     );
-    return result("error");
+    return result("error", { changedDocumentIds: [...changed] });
   } finally {
     clearTimeout(timer);
     options.signal?.removeEventListener("abort", endBudget);
