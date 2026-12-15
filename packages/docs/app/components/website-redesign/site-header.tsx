@@ -23,7 +23,7 @@ import {
 } from "../docs-locale";
 import MobileDocsNav from "../MobileDocsNav";
 import {
-  storeDetailPath,
+  useStorePath,
   useKeepStorePreview,
   useStoreSite,
 } from "../store-site/store-site-flag";
@@ -169,11 +169,7 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
   }
 
   const localizedPath = (path: string) => sitePathForLocale(path, locale);
-  // After hydration only, so server and client markup match.
-  const storePath = (path: string, query = "") => {
-    const href = localizedPath(path) + query;
-    return storeSite ? storeDetailPath(href) : href;
-  };
+  const storePath = useStorePath();
 
   const apps = {
     label: storeSite ? t("store.apps") : t("header.templates"),

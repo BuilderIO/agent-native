@@ -1,8 +1,8 @@
-import { useLocale, useT } from "@agent-native/core/client/i18n";
+import { useT } from "@agent-native/core/client/i18n";
 import { useEffect, useRef } from "react";
 import { Link } from "react-router";
 
-import { sitePathForLocale } from "../components/docs-locale";
+import { useDesktopDownloadPath } from "../components/store-site/store-site-flag";
 import { TemplateHero } from "../components/template-landing";
 import { MailProductMock } from "../components/template-landing/MailProductMock";
 import { templates, trackEvent } from "../components/TemplateCard";
@@ -119,8 +119,7 @@ const HERO_WRAPPER_CLASS =
 
 export default function MailTemplate() {
   const t = useT();
-  const { locale } = useLocale();
-  const downloadPath = sitePathForLocale("/download", locale);
+  const downloadPath = useDesktopDownloadPath();
   const videoRef = useRef<HTMLVideoElement>(null);
   const { current, initial, autoplayStopped } =
     usePrefersReducedMotion(videoRef);

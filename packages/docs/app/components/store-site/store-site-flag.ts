@@ -1,7 +1,9 @@
+import { useLocale } from "@agent-native/core/client/i18n";
 import { useEffect } from "react";
 import { data, useLocation, useNavigate } from "react-router";
 
 import { useShellSettled } from "../../shell-ready";
+import { sitePathForLocale } from "../docs-locale";
 
 // Render the same site on the server and client in local development, even
 // through forwarded ports. Production still requires an explicit opt-in.
@@ -18,7 +20,7 @@ export const STORE_PREVIEW_INIT_SCRIPT = String.raw`(() => {
     if (!link || event.defaultPrevented || link.hasAttribute("download")) return;
     const url = new URL(link.getAttribute("href"), document.baseURI);
     if (url.origin !== location.origin || url.searchParams.has("preview")) return;
-    if (!/^\/(?:[a-z]{2}-[a-z]{2}\/)?(?:(?:apps|docs|download|framework)\/?)?$/i.test(url.pathname)) return;
+    if (!/^\/(?:[a-z]{2}-[a-z]{2}\/)?(?:(?:apps(?:\/(?:store\/)?[a-z0-9-]+)?|docs|download|framework)\/?)?$/i.test(url.pathname)) return;
     url.searchParams.set("preview", "store");
     link.setAttribute("href", url.pathname + url.search + url.hash);
   }
@@ -39,11 +41,20 @@ export function isPreview(search: string) {
 const previewDocument =
   typeof window !== "undefined" && isPreview(window.location.search);
 
-// Detail pages are gated on a fresh request too (including open in new tab).
-export function storeDetailPath(path: string) {
-  return previewDocument && !STORE_SITE_ENABLED
-    ? path + (path.includes("?") ? "&" : "?") + "preview=store"
-    : path;
+export function useStorePath() {
+  const { locale } = useLocale();
+  const store = useStoreSite();
+  return (path: string, query = "") => {
+    const href = sitePathForLocale(path, locale) + query;
+    return store && !STORE_SITE_ENABLED
+      ? href + (query ? "&" : "?") + "preview=store"
+      : href;
+  };
+}
+
+export function useDesktopDownloadPath() {
+  const storePath = useStorePath();
+  return storePath("/download");
 }
 
 // A preview document keeps ?preview=store in the address bar, so reload, Back
