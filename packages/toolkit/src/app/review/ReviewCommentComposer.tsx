@@ -48,6 +48,7 @@ import {
   type ReviewComposerSelection,
 } from "./ReviewComposerEditor.js";
 import type { ReviewComposerFormatLabels } from "./ReviewComposerToolbar.js";
+import { ReviewMentionAttributes } from "./ReviewMentionChip.js";
 import {
   ReviewMentionPicker,
   reviewMentionOptionId,
@@ -70,11 +71,35 @@ export type { ReviewComposerSelection };
 
 export type ReviewCommentComposerHandle = Pick<
   ReviewComposerEditorHandle,
-  "getSelection" | "setSelection" | "focus" | "typeText"
-> & { openMention: () => void };
+  | "getSelection"
+  | "setSelection"
+  | "focus"
+  | "typeText"
+  | "replaceMention"
+  | "getMentionChips"
+> & { openMention: () => void; dismissMention: () => boolean };
+
+type PickMention = (mention: ReviewMention | null, replaceId?: string) => void;
+
+export interface ReviewComposerMentionMenu {
+  activeOptionId?: string | undefined;
+  render: (props: {
+    query: string;
+    listboxId: string;
+    select: PickMention;
+    close: () => void;
+  }) => ReactNode;
+  onKeyDown: (event: KeyboardEvent, select: PickMention) => boolean;
+}
 
 export interface ReviewCommentComposerProps {
+  initialCaret?: "start" | "end" | undefined;
   composerRef?: Ref<ReviewCommentComposerHandle> | undefined;
+  onReady?: (() => void) | undefined;
+  mentionMenu?: ReviewComposerMentionMenu | undefined;
+  mentionAttributes?:
+    | ((mention: ReviewMention) => Record<`data-${string}`, string>)
+    | undefined;
   onSelectionChange?:
     | ((selection: ReviewComposerSelection) => void)
     | undefined;
@@ -175,7 +200,11 @@ export interface ReviewCommentComposerProps {
 }
 
 export function ReviewCommentComposer({
+  initialCaret,
   composerRef,
+  onReady,
+  mentionMenu,
+  mentionAttributes,
   onSelectionChange,
   value,
   onChange,
@@ -251,6 +280,14 @@ export function ReviewCommentComposer({
     (): ReviewCommentComposerHandle => ({
       focus: (position) => editorRef.current?.focus(position) ?? false,
       typeText: (text) => editorRef.current?.typeText(text),
+      getMentionChips: () => editorRef.current?.getMentionChips() ?? [],
+      replaceMention: (id, mention) =>
+        editorRef.current?.replaceMention(id, mention) ?? false,
+      dismissMention: () => {
+        if (!mentionArmedRef.current) return false;
+        closeMention();
+        return true;
+      },
       openMention: () => {
         mentionArmedRef.current = true;
         editorRef.current?.insertText("@");
@@ -259,7 +296,7 @@ export function ReviewCommentComposer({
       setSelection: (selection) =>
         editorRef.current?.setSelection(selection) ?? false,
     }),
-    [],
+    [onMentionQueryChange],
   );
   const fieldRef = useRef<HTMLDivElement>(null);
   const [editorReady, setEditorReady] = useState(false);
@@ -304,7 +341,8 @@ export function ReviewCommentComposer({
   // all; the picker then says so instead of closing under the caret.
   const mentionMenuOpen =
     mentionOpen &&
-    (mentionOptions.length > 0 ||
+    (mentionMenu !== undefined ||
+      mentionOptions.length > 0 ||
       (onMentionQueryChange !== undefined && mentionQuery !== ""));
 
   const filteredMentionOptions = mentionOptions.filter((mention) => {
@@ -320,7 +358,9 @@ export function ReviewCommentComposer({
     mentionActiveIndex,
     Math.max(filteredMentionOptions.length - 1, 0),
   );
-  const mentionListOpen = mentionMenuOpen && filteredMentionOptions.length > 0;
+  const mentionListOpen =
+    mentionMenuOpen &&
+    (mentionMenu !== undefined || filteredMentionOptions.length > 0);
   const mentionAwaitingHost =
     mentionMenuOpen &&
     mentionOptionsLoading &&
@@ -369,6 +409,18 @@ export function ReviewCommentComposer({
     onMentionsChange?.(
       mentions.filter((mention) => nextValue.includes(`@${mention.label}`)),
     );
+  };
+  const pickFromMenu: PickMention = (mention, replaceId) => {
+    const editor = editorRef.current;
+    const trigger = editor?.getMentionTrigger();
+    if (editor && trigger) {
+      const text = editor.insertMention(mention, trigger.from, {
+        trailingSpace: true,
+        ...(replaceId ? { replaceId } : {}),
+      });
+      if (text !== null) updateValue(text);
+    }
+    closeMention();
   };
   const insertMention = (option: ReviewMentionOption) => {
     const trigger = editorRef.current?.getMentionTrigger();
@@ -441,7 +493,12 @@ export function ReviewCommentComposer({
       }
       return false;
     }
-    if (mentionListOpen) {
+    if (mentionMenuOpen && mentionMenu?.onKeyDown(event, pickFromMenu)) {
+      event.preventDefault();
+      event.stopPropagation();
+      return true;
+    }
+    if (!mentionMenu && mentionListOpen) {
       if (event.key === "ArrowDown" || event.key === "ArrowUp") {
         event.preventDefault();
         const step = event.key === "ArrowDown" ? 1 : -1;
@@ -466,7 +523,7 @@ export function ReviewCommentComposer({
       }
     }
     if (
-      mentionOptions.length > 0 &&
+      (mentionMenu || mentionOptions.length > 0) &&
       event.key === "@" &&
       !event.metaKey &&
       !event.ctrlKey &&
@@ -475,13 +532,16 @@ export function ReviewCommentComposer({
     ) {
       const textBefore = editorRef.current?.getTextBeforeCaret() ?? "";
       const previousCharacter = [...textBefore].pop();
+      const afterMention = mentionMenu && editorRef.current?.followsMention();
       if (
-        !EMAIL_LOCAL_PART_BOUNDARY.test(textBefore) &&
-        !NAME_CHAR.test(previousCharacter ?? "")
+        afterMention ||
+        (!EMAIL_LOCAL_PART_BOUNDARY.test(textBefore) &&
+          !NAME_CHAR.test(previousCharacter ?? ""))
       ) {
         event.preventDefault();
         mentionArmedRef.current = true;
-        editorRef.current?.typeText("@");
+        if (afterMention) editorRef.current?.insertText("@");
+        else editorRef.current?.typeText("@");
         syncMention();
         return true;
       }
@@ -566,7 +626,7 @@ export function ReviewCommentComposer({
         </div>
       ) : null}
       <Popover
-        open={mentionMenuOpen && !mentionAwaitingHost}
+        open={!mentionMenu && mentionMenuOpen && !mentionAwaitingHost}
         onOpenChange={(open) => {
           if (!open) closeMention();
         }}
@@ -621,37 +681,46 @@ export function ReviewCommentComposer({
           </PopoverAnchor>
           <div className={cn(!expanded && "flex h-10 items-center gap-2 px-3")}>
             <div className={cn(expanded ? "px-2 pb-4 pt-2" : "min-w-0 flex-1")}>
-              <ReviewComposerEditor
-                ref={editorRef}
-                value={value}
-                mentions={mentions}
-                placeholder={resolvedPlaceholder}
-                disabled={disabled}
-                attributes={editorAttributes}
-                combobox={
-                  mentionOptions.length > 0
-                    ? {
-                        controls: mentionListOpen
-                          ? mentionListboxId
-                          : undefined,
-                        activeDescendant: mentionListOpen
-                          ? reviewMentionOptionId(
-                              mentionListboxId,
-                              activeMentionIndex,
-                            )
-                          : undefined,
-                      }
-                    : undefined
-                }
-                className={cn(EDITOR_CLASS, expanded && "min-h-10")}
-                formatLabels={formatLabels}
-                onTextChange={updateValue}
-                onCaretChange={syncMention}
-                onSelectionChange={onSelectionChange}
-                onKeyDown={handleKeyDown}
-                onImageFiles={imagesOn ? imageUpload.addFiles : undefined}
-                onReady={() => setEditorReady(true)}
-              />
+              <ReviewMentionAttributes.Provider value={mentionAttributes}>
+                <ReviewComposerEditor
+                  trackChips={mentionTracking === "chips"}
+                  initialCaret={initialCaret}
+                  ref={editorRef}
+                  value={value}
+                  mentions={mentions}
+                  placeholder={resolvedPlaceholder}
+                  disabled={disabled}
+                  attributes={editorAttributes}
+                  combobox={
+                    mentionMenu || mentionOptions.length > 0
+                      ? {
+                          controls: mentionListOpen
+                            ? mentionListboxId
+                            : undefined,
+                          activeDescendant: mentionListOpen
+                            ? mentionMenu
+                              ? mentionMenu.activeOptionId
+                              : reviewMentionOptionId(
+                                  mentionListboxId,
+                                  activeMentionIndex,
+                                )
+                            : undefined,
+                        }
+                      : undefined
+                  }
+                  className={cn(EDITOR_CLASS, expanded && "min-h-10")}
+                  formatLabels={formatLabels}
+                  onTextChange={updateValue}
+                  onCaretChange={syncMention}
+                  onSelectionChange={onSelectionChange}
+                  onKeyDown={handleKeyDown}
+                  onImageFiles={imagesOn ? imageUpload.addFiles : undefined}
+                  onReady={() => {
+                    setEditorReady(true);
+                    onReady?.();
+                  }}
+                />
+              </ReviewMentionAttributes.Provider>
             </div>
             {expanded ? null : sendButton}
           </div>
@@ -679,7 +748,10 @@ export function ReviewCommentComposer({
           ) : null}
           {expanded ? (
             <div
-              className="flex h-11 items-center gap-2 border-t border-border p-2"
+              className={cn(
+                "flex items-center gap-2 border-t border-border p-2",
+                commentAction ? "min-h-11 flex-wrap gap-y-1" : "h-11",
+              )}
               onMouseDown={(event) => {
                 if (
                   (event.target as HTMLElement).closest(
@@ -827,13 +899,22 @@ export function ReviewCommentComposer({
           }}
         />
       </Popover>
-      <div role="status" aria-live="polite" className="sr-only">
-        {mentionMenuOpen &&
-        !mentionAwaitingHost &&
-        filteredMentionOptions.length === 0
-          ? mentionEmptyLabel
-          : ""}
-      </div>
+      {mentionMenuOpen &&
+        mentionMenu?.render({
+          query: mentionQuery,
+          listboxId: mentionListboxId,
+          select: pickFromMenu,
+          close: closeMention,
+        })}
+      {!mentionMenu && (
+        <div role="status" aria-live="polite" className="sr-only">
+          {mentionMenuOpen &&
+          !mentionAwaitingHost &&
+          filteredMentionOptions.length === 0
+            ? mentionEmptyLabel
+            : ""}
+        </div>
+      )}
     </form>
   );
 }

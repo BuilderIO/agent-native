@@ -27,6 +27,15 @@ function withMentionBoundaries(content: CommentDocNode): CommentDocNode {
     const children = node.content;
     if (!children) return;
     for (const [index, child] of children.entries()) {
+      const previous = index > 0 ? children[index - 1] : undefined;
+      if (
+        child.type === REVIEW_MENTION_NODE_NAME &&
+        previous?.type === "text" &&
+        previous.text &&
+        /[\p{L}\p{M}\p{N}_]$/u.test(previous.text)
+      ) {
+        previous.text += " ";
+      }
       const next = children.at(index + 1);
       if (
         child.type === REVIEW_MENTION_NODE_NAME &&

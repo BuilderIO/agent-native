@@ -3,7 +3,7 @@ import type { ReviewMention } from "@agent-native/core/review/types";
 import type { Editor } from "@tiptap/core";
 import Code from "@tiptap/extension-code";
 import Placeholder from "@tiptap/extension-placeholder";
-import { Slice, type NodeType } from "@tiptap/pm/model";
+import { Slice, type NodeType, type Schema } from "@tiptap/pm/model";
 import { Selection, TextSelection } from "@tiptap/pm/state";
 import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
@@ -62,7 +62,15 @@ function readSelection({
   };
 }
 
+function mentionNodeType(schema: Schema) {
+  const types: Record<string, NodeType | undefined> = schema.nodes;
+  const type = types[REVIEW_MENTION_NODE_NAME];
+  if (!type) throw new Error("Composer schema has no mention node");
+  return type;
+}
+
 export interface ReviewComposerEditorHandle {
+  replaceMention: (id: string, mention: ReviewMention | null) => boolean;
   getMentionChips: () => ReviewMention[];
   getSelection: () => ReviewComposerSelection | null;
   setSelection: (selection: ReviewComposerSelection) => boolean;
@@ -72,10 +80,15 @@ export interface ReviewComposerEditorHandle {
   /** Replaces the selection with `text` exactly as given. */
   typeText: (text: string) => void;
   /** Swaps `[from, caret]` for a mention chip and returns the new body. */
-  insertMention: (mention: ReviewMention, from: number) => string | null;
+  insertMention: (
+    mention: ReviewMention | null,
+    from: number,
+    options?: { replaceId?: string; trailingSpace?: boolean },
+  ) => string | null;
   getMentionTrigger: () => ReviewComposerMentionTrigger | null;
   /** Everything before the caret as the body string, chips as `@label`. */
   getTextBeforeCaret: () => string;
+  followsMention: () => boolean;
   /** Starts a new line, list item or code line, as Enter does in a document. */
   splitBlock: () => void;
   /** Whether the caret is in a list or code block, where Enter goes on with it. */
@@ -105,6 +118,8 @@ const COMBOBOX_ATTRIBUTES = [
 ] as const;
 
 export interface ReviewComposerEditorProps {
+  trackChips?: boolean;
+  initialCaret?: "start" | "end" | undefined;
   value: string;
   mentions: readonly CommentMentionCandidate[];
   placeholder?: string;
@@ -132,6 +147,8 @@ export interface ReviewComposerEditorProps {
 
 export const ReviewComposerEditor = forwardRef(function ReviewComposerEditor(
   {
+    trackChips = false,
+    initialCaret,
     value,
     mentions,
     placeholder,
@@ -172,6 +189,7 @@ export const ReviewComposerEditor = forwardRef(function ReviewComposerEditor(
   // The body the editor last said it holds, or was last given. A `value` equal
   // to it is the editor's own, so it never resets the editor and its caret.
   const lastValueRef = useRef(value);
+  const lastControlledValue = useRef(value);
   // The people the editor last read the body's chips with.
   const mentionsKey = JSON.stringify(
     mentions.map(({ label, email, id, at }) => [
@@ -315,7 +333,20 @@ export const ReviewComposerEditor = forwardRef(function ReviewComposerEditor(
         return Slice.maxOpen(view.state.schema.nodeFromJSON(doc).content);
       },
     },
-    onCreate: () => latest.current.onReady?.(),
+    onCreate: ({ editor: instance }) => {
+      if (
+        initialCaret === "end" &&
+        !instance.isFocused &&
+        instance.state.selection.eq(Selection.atStart(instance.state.doc))
+      ) {
+        instance.view.dispatch(
+          instance.state.tr
+            .setSelection(Selection.atEnd(instance.state.doc))
+            .setMeta(SILENT_META, "initialCaret"),
+        );
+      }
+      latest.current.onReady?.();
+    },
     onUpdate: ({ editor: instance, transaction }) => {
       if (transaction.getMeta(SILENT_META)) return;
       const text = serializeReviewComposerDoc(instance.state.doc);
@@ -323,8 +354,9 @@ export const ReviewComposerEditor = forwardRef(function ReviewComposerEditor(
       latest.current.onTextChange(text);
       latest.current.onCaretChange?.();
     },
-    onSelectionUpdate: ({ editor: instance }) => {
+    onSelectionUpdate: ({ editor: instance, transaction }) => {
       latest.current.onCaretChange?.();
+      if (transaction.getMeta(SILENT_META) === "initialCaret") return;
       latest.current.onSelectionChange?.(
         readSelection(instance.state.selection),
       );
@@ -337,8 +369,11 @@ export const ReviewComposerEditor = forwardRef(function ReviewComposerEditor(
     if (!editor || editor.isDestroyed) return;
     const mentionsChanged = mentionsKey !== lastMentionsKeyRef.current;
     lastMentionsKeyRef.current = mentionsKey;
+    const bodyChanged = lastControlledValue.current !== value;
+    lastControlledValue.current = value;
     if (value === lastValueRef.current) {
-      if (mentionsChanged) showMentionChips(editor, value, mentions);
+      if (mentionsChanged && !(trackChips && bodyChanged))
+        showMentionChips(editor, value, mentions);
       return;
     }
     lastValueRef.current = value;
@@ -353,7 +388,7 @@ export const ReviewComposerEditor = forwardRef(function ReviewComposerEditor(
         return true;
       })
       .run();
-  }, [editor, value, mentions, mentionsKey]);
+  }, [editor, value, mentions, mentionsKey, trackChips]);
 
   useEffect(() => {
     if (editor && !editor.isDestroyed) editor.setEditable(!disabled, false);
@@ -394,6 +429,54 @@ export const ReviewComposerEditor = forwardRef(function ReviewComposerEditor(
   useImperativeHandle(
     ref,
     () => ({
+      replaceMention: (id, mention) => {
+        const instance = editorRef.current;
+        if (!id || !instance || instance.isDestroyed || !instance.isEditable)
+          return false;
+        const { state, view } = instance;
+        const type = mentionNodeType(state.schema);
+        const positions: number[] = [];
+        state.doc.descendants((node, pos) => {
+          if (node.type === type && node.attrs.id === id) positions.push(pos);
+        });
+        const first = positions.at(0);
+        const tr = state.tr;
+        if (!mention) {
+          for (const pos of positions.reverse()) tr.delete(pos, pos + 1);
+        } else {
+          const attrs = {
+            label: mention.label,
+            email: mention.email ?? null,
+            id: mention.id ?? id,
+          };
+          if (first === undefined) {
+            const end = Selection.atEnd(state.doc).$to;
+            const chip = type.create(attrs);
+            if (end.parent.canReplaceWith(end.index(), end.index(), type)) {
+              const space =
+                end.parentOffset && !/\s$/u.test(end.nodeBefore?.text ?? "");
+              tr.insert(end.pos, space ? [state.schema.text(" "), chip] : chip);
+            } else {
+              tr.insert(
+                state.doc.content.size,
+                state.schema.node("paragraph", null, chip),
+              );
+            }
+          } else {
+            for (const pos of positions.slice(1).reverse())
+              tr.delete(pos, pos + 1);
+            const original = state.doc.nodeAt(first);
+            if (
+              original &&
+              !original.eq(type.create(attrs, null, original.marks))
+            ) {
+              tr.setNodeMarkup(first, type, attrs, original.marks);
+            }
+          }
+        }
+        if (tr.docChanged) view.dispatch(tr);
+        return true;
+      },
       getMentionChips: () => {
         const instance = editorRef.current;
         const chips: ReviewMention[] = [];
@@ -462,25 +545,39 @@ export const ReviewComposerEditor = forwardRef(function ReviewComposerEditor(
         view.dispatch(state.tr.insertText(text));
         view.focus();
       },
-      insertMention: (mention, from) => {
+      insertMention: (mention, from, options) => {
         const instance = editorRef.current;
         if (!instance || instance.isDestroyed) return null;
         const { state, view } = instance;
-        // A schema without the chip node is a bug, not "no mention to insert".
-        const nodeTypes: Record<string, NodeType | undefined> =
-          state.schema.nodes;
-        const nodeType = nodeTypes[REVIEW_MENTION_NODE_NAME];
-        if (!nodeType) throw new Error("Composer schema has no mention node");
-        const tr = state.tr.replaceWith(
-          from,
-          state.selection.to,
-          nodeType.create({
+        const type = mentionNodeType(state.schema);
+        const tr = state.tr.delete(from, state.selection.to);
+        let caret = from;
+        if (mention) {
+          const attrs = {
             label: mention.label,
             email: mention.email ?? null,
             id: mention.id ?? null,
-          }),
-        );
-        tr.setSelection(TextSelection.create(tr.doc, from + 1));
+          };
+          const positions: number[] = [];
+          if (options?.replaceId) {
+            tr.doc.descendants((node, pos) => {
+              if (node.type === type && node.attrs.id === options.replaceId)
+                positions.push(pos);
+            });
+          }
+          const first = positions.at(0);
+          if (first === undefined) {
+            tr.insert(from, type.create(attrs));
+            caret++;
+            if (options?.trailingSpace) tr.insertText(" ", caret++);
+          } else {
+            for (const pos of positions.slice(1).reverse())
+              tr.delete(pos, pos + 1);
+            tr.setNodeMarkup(first, type, attrs);
+            caret = tr.mapping.map(from);
+          }
+        }
+        tr.setSelection(TextSelection.create(tr.doc, caret));
         tr.setMeta(SILENT_META, true);
         view.dispatch(tr);
         view.focus();
@@ -504,6 +601,15 @@ export const ReviewComposerEditor = forwardRef(function ReviewComposerEditor(
         if (query === undefined)
           throw new Error("MENTION_TRIGGER must capture the typed query");
         return { from: from - query.length - 1, query };
+      },
+      followsMention: () => {
+        const instance = editorRef.current;
+        return (
+          !!instance &&
+          !instance.isDestroyed &&
+          instance.state.selection.$from.nodeBefore?.type.name ===
+            REVIEW_MENTION_NODE_NAME
+        );
       },
       getTextBeforeCaret: () => {
         const instance = editorRef.current;

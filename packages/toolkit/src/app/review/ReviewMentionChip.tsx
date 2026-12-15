@@ -1,6 +1,7 @@
 import type { ReviewMention } from "@agent-native/core/review/types";
 import { mergeAttributes, Node } from "@tiptap/core";
 import { NodeViewWrapper, ReactNodeViewRenderer } from "@tiptap/react";
+import { createContext, useContext } from "react";
 
 import { cn } from "../../utils.js";
 import { resolveReviewAgent } from "./review-agent.js";
@@ -40,6 +41,10 @@ export function ReviewMentionChip({
   );
 }
 
+export const ReviewMentionAttributes = createContext<
+  ((mention: ReviewMention) => Record<`data-${string}`, string>) | undefined
+>(undefined);
+
 function ReviewMentionNodeView({
   node,
 }: {
@@ -50,9 +55,11 @@ function ReviewMentionNodeView({
     email: string | null;
     id: string | null;
   };
+  const attributes = useContext(ReviewMentionAttributes);
   return (
     <NodeViewWrapper as="span" className="inline">
       <ReviewMentionChip
+        {...attributes?.({ label, email, id })}
         mention={{ label, email, id }}
         data-review-mention-chip=""
       />

@@ -1813,6 +1813,99 @@ describe("ReviewCommentComposer", () => {
     expect(paragraph?.lastChild?.type.name).toBe("reviewMention");
   });
 
+  it("changes only the addressed agent and keeps the person with the same name", async () => {
+    const composer = createRef<ReviewCommentComposerHandle>();
+    const agent = { label: "Sam", id: "agent:recipient", at: 0 };
+    const person = { label: "Sam", email: "sam@example.com", at: 9 };
+    const onMentionsChange = vi.fn();
+    const onChange = vi.fn();
+    await render(
+      <Harness
+        composerRef={composer}
+        initialValue="@Sam ask @Sam"
+        initialMentions={[agent, person]}
+        mentionTracking="chips"
+        onMentionsChange={onMentionsChange}
+        onChange={onChange}
+      />,
+    );
+    placeCaret(4);
+    const recipient = { label: "Reviewer", id: "agent:recipient", email: null };
+    await act(async () => {
+      composer.current?.replaceMention("agent:recipient", recipient);
+    });
+    expect(onChange).toHaveBeenCalledWith("@Reviewer ask @Sam");
+    expect(onMentionsChange).toHaveBeenLastCalledWith([
+      recipient,
+      { label: "Sam", email: person.email },
+    ]);
+    expect(composer.current?.getSelection()?.start).toBe(4);
+    await act(async () => {
+      composer.current?.replaceMention("agent:recipient", null);
+    });
+    expect(onMentionsChange).toHaveBeenLastCalledWith([
+      { label: "Sam", email: person.email },
+    ]);
+  });
+
+  it("inserts one recipient into a draft and ignores identical updates", async () => {
+    const composer = createRef<ReviewCommentComposerHandle>();
+    const onChange = vi.fn();
+    function Draft() {
+      const [text, setText] = useState("Review this");
+      return (
+        <Harness
+          composerRef={composer}
+          value={text}
+          onChange={(next) => {
+            setText(next);
+            onChange(next);
+          }}
+          mentionTracking="chips"
+        />
+      );
+    }
+    await render(<Draft />);
+    const mention = { label: "Sam", id: "agent:recipient" };
+    await act(async () => {
+      composer.current?.replaceMention(mention.id, mention);
+    });
+    await act(async () => {
+      composer.current?.replaceMention(mention.id, mention);
+    });
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onChange).toHaveBeenCalledWith("Review this @Sam");
+    expect(
+      container.querySelectorAll("[data-review-mention-chip]"),
+    ).toHaveLength(1);
+  });
+
+  it("keeps the new recipient out of a code block at the end of the comment", async () => {
+    const composer = createRef<ReviewCommentComposerHandle>();
+    const onState = vi.fn();
+    await render(
+      <Harness
+        composerRef={composer}
+        initialValue={"```\ncode\n```"}
+        onState={onState}
+        mentionTracking="chips"
+      />,
+    );
+    await act(async () => {
+      composer.current?.replaceMention("agent:recipient", {
+        label: "Reviewer",
+      });
+    });
+    expect(editorDom().querySelector("pre")?.textContent).toBe("code");
+    expect(
+      editorDom().querySelector("p [data-review-mention-chip]")?.textContent,
+    ).toContain("@Reviewer");
+    expect(onState).toHaveBeenLastCalledWith({
+      value: expect.stringContaining("@Reviewer"),
+      mentions: [{ label: "Reviewer", id: "agent:recipient", email: null }],
+    });
+  });
+
   it("follows an external value and renders known mentions as chips", async () => {
     await render(
       <ReviewCommentComposer

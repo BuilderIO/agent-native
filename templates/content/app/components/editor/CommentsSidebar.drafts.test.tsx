@@ -2505,13 +2505,14 @@ it("keeps decided suggestion history readable and replies only to pending thread
     await act(async () => {
       drafts.setText("thread-pending-suggestion", "Pending reply");
     });
-    const submit = container.querySelector<HTMLButtonElement>(
-      '[data-comment-reply-composer] button[aria-label="comments.submit"]',
-    );
-    expect(submit).not.toBeNull();
+    const submit = () =>
+      container.querySelector<HTMLButtonElement>(
+        '[data-comment-reply-composer] button[aria-label="comments.submit"]',
+      );
+    expect(submit()?.disabled).toBe(false);
     await act(async () => {
-      submit?.click();
-      submit?.click();
+      submit()?.click();
+      submit()?.click();
     });
     expect(replyMutateAsync).toHaveBeenCalledTimes(1);
     expect(replyMutateAsync).toHaveBeenCalledWith(
@@ -2528,7 +2529,9 @@ it("keeps decided suggestion history readable and replies only to pending thread
       lastReply().reject(timeout);
     });
     expect(drafts.get("thread-pending-suggestion").text).toBe("Pending reply");
-    await act(async () => submit?.click());
+    expect(submit()?.disabled).toBe(false);
+    await act(async () => submit()?.click());
+    expect(replyMutateAsync).toHaveBeenCalledTimes(2);
     expect(lastReply().request.clientOperationId).toBe(firstOperationId);
     const refused = Object.assign(new Error("Too many requests"), {
       status: 429,
@@ -2536,7 +2539,8 @@ it("keeps decided suggestion history readable and replies only to pending thread
     await act(async () => {
       lastReply().reject(refused);
     });
-    await act(async () => submit?.click());
+    expect(submit()?.disabled).toBe(false);
+    await act(async () => submit()?.click());
     expect(replyMutateAsync).toHaveBeenCalledTimes(3);
     expect(lastReply().request.clientOperationId).toBe(firstOperationId);
   } finally {

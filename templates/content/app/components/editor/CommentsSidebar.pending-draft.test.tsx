@@ -215,7 +215,7 @@ describe("new comment responsive draft", () => {
     await typeRichEditorText(input(), " @Rev");
     await press("Enter");
     await settle();
-    expect(richEditorValue(input())).toBe("Mobile Reviewer ");
+    expect(richEditorValue(input())).toBe("Mobile @Reviewer ");
   };
   const submit = async () => {
     const button = [...container.querySelectorAll("button")].find(
@@ -233,7 +233,9 @@ describe("new comment responsive draft", () => {
       input().querySelector('[data-mention-ref-id="reviewer@example.test"]');
     for (const width of [768, 1280, 390]) {
       await show(width);
-      expect(richEditorValue(input())).toBe("Mobile Reviewer baseline comment");
+      expect(richEditorValue(input())).toBe(
+        "Mobile @Reviewer baseline comment",
+      );
       expect(reviewerChip()).not.toBeNull();
     }
     expect(owner.pendingComment).toMatchObject({

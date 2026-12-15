@@ -105,10 +105,16 @@ export async function typeRichEditorText(
     editor.focus();
     const view = editorView(editor);
     for (const character of value) {
-      editor.dispatchEvent(
-        new KeyboardEvent("keydown", { key: character, bubbles: true }),
-      );
-      view.dispatch(view.state.tr.insertText(character));
+      if (
+        editor.dispatchEvent(
+          new KeyboardEvent("keydown", {
+            key: character,
+            bubbles: true,
+            cancelable: true,
+          }),
+        )
+      )
+        view.dispatch(view.state.tr.insertText(character));
       await new Promise((resolve) => setTimeout(resolve, 0));
     }
   });
