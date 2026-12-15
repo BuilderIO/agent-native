@@ -2371,6 +2371,17 @@ const messages = {
     loadFailed: "Couldn't load dictations. (Lokalisiert)",
     noFilterMatches: "No dictations matching this filter. (Lokalisiert)",
     dictionaryTitle: "Wörterbuch",
+    dictionaryLoadFailed: "Das Wörterbuch konnte nicht geladen werden.",
+    dictionaryImportLimit:
+      "Füge höchstens {{count}} Begriffe auf einmal hinzu.",
+    dictionaryTabMine: "Meine",
+    dictionaryTabTeam: "Team",
+    dictionaryTeamBadge: "Team",
+    dictionaryTeamDescription:
+      "Für alle in deiner Organisation. Deine eigenen Wörter haben Vorrang vor Team-Wörtern.",
+    dictionaryTeamReadOnly:
+      "Nur Organisations-Admins können Team-Wörter ändern.",
+    dictionaryTeamEmpty: "Noch keine Team-Wörter",
     dictionaryAutoLearn: "Die Desktop-App lernt aus deinen Korrekturen",
     dictionaryAddTerms: "Begriffe hinzufügen",
     dictionaryImport: "Importieren",

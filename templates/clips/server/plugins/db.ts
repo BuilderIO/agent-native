@@ -23,6 +23,7 @@ import {
   uploadLeaseExpiry,
   waitingStorageLeaseExpiry,
 } from "../lib/upload-lease.js";
+import { teamVocabularyMigration } from "../lib/vocabulary-schema.js";
 import "../lib/hosted-clip-allowance.js";
 
 function isDrizzleTable(value: unknown): value is object {
@@ -1513,6 +1514,7 @@ export const migrations = runMigrations(
     captureTablesMigrationEntry,
     captureSessionPendingOutcomeEntry,
     captureMarkersMigrationEntry,
+    teamVocabularyMigration,
   ]),
   { table: "clips_migrations" },
 );

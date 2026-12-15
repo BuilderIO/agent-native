@@ -101,6 +101,7 @@ const APPROVED_WHEN_OUTSIDE = [
 ] as const;
 
 const ALWAYS_APPROVED = [
+  "import-team-vocabulary",
   "invite-member",
   "remove-member",
   "update-member-role",

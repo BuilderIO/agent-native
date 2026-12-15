@@ -27,6 +27,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ButtonGroup } from "@/components/ui/button-group";
 import {
@@ -56,6 +57,7 @@ import {
 } from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import {
   Tooltip,
@@ -63,12 +65,27 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 
+type VocabularyScope = "personal" | "team";
+
 interface VocabularyEntry {
   id: string;
   term: string;
   replacement: string;
   confidence: number;
   usesCount: number;
+  scope?: VocabularyScope;
+}
+
+interface VocabularyList {
+  vocabulary: VocabularyEntry[];
+  team?: VocabularyEntry[];
+  canManageTeam?: boolean;
+}
+
+type DictionaryTab = "mine" | "team";
+
+export function isTeamEntry(entry: Pick<VocabularyEntry, "scope">): boolean {
+  return entry.scope === "team";
 }
 
 export interface VocabularyDraft {
@@ -81,37 +98,42 @@ const VOCABULARY_IMPORT_BATCH_SIZE = 5;
 
 const QUERY_KEY = ["action", "list-vocabulary", {}] as const;
 
-export function parseVocabularyEntries(value: string): VocabularyDraft[] {
-  const entries = new Map<string, VocabularyDraft>();
+export function parseVocabularyEntries(
+  value: string,
+  limit = MAX_VOCABULARY_IMPORT,
+  tab: DictionaryTab = "mine",
+): VocabularyDraft[] {
+  const entries = new Map<string | number, VocabularyDraft>();
+  function add(term: string, replacement: string) {
+    entries.set(tab === "team" ? entries.size : term.toLocaleLowerCase(), {
+      term,
+      replacement,
+    });
+  }
   const separators = ["→", "=>", "->", "\t"];
   const lines = value.split(/\r?\n/);
   const firstContentLine = lines.find((line) => line.trim())?.trim();
   const delimiter = firstContentLine?.includes("\t") ? "\t" : ",";
-  const fileHeader = firstContentLine
-    ? parseDelimitedRow(firstContentLine, delimiter).map((cell) =>
-        cell.toLocaleLowerCase(),
-      )
-    : [];
-  const isDelimitedFile =
-    fileHeader[0] === "term" &&
-    (fileHeader.length === 1 || fileHeader[1] === "replacement");
+  const records = parseDelimitedRows(value.trimStart(), delimiter);
+  const header = records
+    .next()
+    .value?.map((cell: string) => cell.trim().toLowerCase());
+  if (
+    header?.[0] === "term" &&
+    (header.length === 1 || header[1] === "replacement")
+  ) {
+    for (const [csvTerm = "", csvReplacement = ""] of records) {
+      const term = csvTerm.trim();
+      if (!term) continue;
+      add(term, csvReplacement.trim() || term);
+      if (entries.size === limit) break;
+    }
+    return Array.from(entries.values());
+  }
 
   for (const rawLine of lines) {
     const line = rawLine.trim();
     if (!line) continue;
-    if (isDelimitedFile) {
-      if (line === firstContentLine) continue;
-      const [csvTerm = "", csvReplacement = ""] = parseDelimitedRow(
-        line,
-        delimiter,
-      );
-      const term = csvTerm.trim();
-      const replacement = csvReplacement.trim() || term;
-      if (!term) continue;
-      entries.set(term.toLocaleLowerCase(), { term, replacement });
-      if (entries.size === MAX_VOCABULARY_IMPORT) break;
-      continue;
-    }
     if (separators.some((separator) => line.startsWith(separator))) continue;
 
     let term = line;
@@ -125,15 +147,18 @@ export function parseVocabularyEntries(value: string): VocabularyDraft[] {
     }
 
     if (!term || !replacement) continue;
-    entries.set(term.toLocaleLowerCase(), { term, replacement });
-    if (entries.size === MAX_VOCABULARY_IMPORT) break;
+    add(term, replacement);
+    if (entries.size === limit) break;
   }
 
   return Array.from(entries.values());
 }
 
-function parseDelimitedRow(line: string, delimiter: string): string[] {
-  const cells: string[] = [];
+function* parseDelimitedRows(
+  line: string,
+  delimiter: string,
+): Generator<string[], undefined> {
+  let cells: string[] = [];
   let cell = "";
   let quoted = false;
 
@@ -146,6 +171,11 @@ function parseDelimitedRow(line: string, delimiter: string): string[] {
       } else {
         quoted = !quoted;
       }
+    } else if (character === "\n" && !quoted) {
+      cells.push(cell);
+      yield cells;
+      cells = [];
+      cell = "";
     } else if (character === delimiter && !quoted) {
       cells.push(cell);
       cell = "";
@@ -155,7 +185,7 @@ function parseDelimitedRow(line: string, delimiter: string): string[] {
   }
 
   cells.push(cell);
-  return cells;
+  yield cells;
 }
 
 function csvCell(value: string): string {
@@ -204,8 +234,10 @@ export function VocabularyManager({
   const [search, setSearch] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [isAdding, setIsAdding] = useState(false);
+  const [tab, setTab] = useState<DictionaryTab>("mine");
   const [removeCandidate, setRemoveCandidate] =
     useState<VocabularyEntry | null>(null);
+  const savedPersonal = useRef(new Map<string, string>());
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const queryClient = useQueryClient();
@@ -216,10 +248,17 @@ export function VocabularyManager({
     setRemoveCandidate(null);
   }, [disabled]);
 
-  const { data, isLoading } = useActionQuery<{
-    vocabulary: VocabularyEntry[];
-  }>("list-vocabulary", {}, { enabled: open && !disabled });
-  const entries = data?.vocabulary ?? [];
+  const { data, isLoading, isError, refetch } = useActionQuery<VocabularyList>(
+    "list-vocabulary",
+    {},
+    { enabled: open && !disabled, staleTime: 0 },
+  );
+  const canManageTeam = !isError && data?.canManageTeam === true;
+  const entries =
+    tab === "team" ? (data?.team ?? []) : (data?.vocabulary ?? []);
+  const canEdit = tab === "mine" || canManageTeam;
+  const canRemove = (entry: VocabularyEntry) =>
+    !isTeamEntry(entry) || (tab === "team" && canManageTeam);
 
   const visibleEntries = useMemo(() => {
     const normalizedSearch = search.trim().toLocaleLowerCase();
@@ -232,6 +271,7 @@ export function VocabularyManager({
   }, [entries, search]);
 
   const addTerm = useActionMutation("add-vocabulary-term");
+  const importTeam = useActionMutation("import-team-vocabulary");
   const removeTerm = useActionMutation<unknown, { id: string }>(
     "remove-vocabulary-term",
     {
@@ -241,10 +281,14 @@ export function VocabularyManager({
         const previous = queryClient.getQueryData(QUERY_KEY);
         queryClient.setQueryData(
           QUERY_KEY,
-          (current: { vocabulary: VocabularyEntry[] } | undefined) =>
+          (current: VocabularyList | undefined) =>
             current
               ? {
+                  ...current,
                   vocabulary: current.vocabulary.filter(
+                    (entry) => entry.id !== variables.id,
+                  ),
+                  team: current.team?.filter(
                     (entry) => entry.id !== variables.id,
                   ),
                 }
@@ -271,35 +315,59 @@ export function VocabularyManager({
     },
   );
 
-  const parsedDraft = useMemo(() => parseVocabularyEntries(draft), [draft]);
-  const draftIsInvalid = submitted && parsedDraft.length === 0;
+  const importLimit = tab === "team" ? 1000 : MAX_VOCABULARY_IMPORT;
+  const parsedDraft = useMemo(
+    () => parseVocabularyEntries(draft, importLimit + 1, tab),
+    [draft, importLimit, tab],
+  );
+  const draftIsInvalid =
+    submitted && (parsedDraft.length === 0 || parsedDraft.length > importLimit);
 
   async function handleAddTerms(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSubmitted(true);
-    if (parsedDraft.length === 0) {
+    if (!canEdit || isAdding) return;
+    if (!parsedDraft.length || parsedDraft.length > importLimit) {
       textareaRef.current?.focus();
       return;
     }
 
     setIsAdding(true);
-    const failedCount = await addVocabularyEntries(parsedDraft, (entry) =>
-      addTerm.mutateAsync({ ...entry, confidence: 1 }),
-    );
-    setIsAdding(false);
-
-    if (failedCount > 0) {
-      toast.error(t("dictateRoute.vocabularyAddFailed"));
+    try {
+      if (tab === "team") {
+        await importTeam.mutateAsync({ entries: parsedDraft });
+      } else {
+        const pending = parsedDraft.filter(
+          (entry) =>
+            savedPersonal.current.get(entry.term) !== entry.replacement,
+        );
+        const failed = await addVocabularyEntries(pending, async (entry) => {
+          await addTerm.mutateAsync({
+            ...entry,
+            confidence: 1,
+            recordUse: false,
+          });
+          savedPersonal.current.set(entry.term, entry.replacement);
+        });
+        if (failed) {
+          toast.error(t("dictateRoute.vocabularyAddFailed"));
+          return;
+        }
+      }
+    } catch (error) {
+      reportWriteFailure(error, {
+        label: t("dictateRoute.vocabularyAddFailed"),
+      });
+      return;
+    } finally {
+      setIsAdding(false);
+      void queryClient.invalidateQueries({ queryKey: QUERY_KEY });
     }
-    if (failedCount === parsedDraft.length) return;
-
-    setDraft("");
-    setSubmitted(false);
-    setAdding(false);
-    void queryClient.invalidateQueries({ queryKey: QUERY_KEY });
+    resetAddTerms();
   }
 
   function resetAddTerms() {
+    savedPersonal.current.clear();
     setAdding(false);
     setDraft("");
     setSubmitted(false);
@@ -327,7 +395,8 @@ export function VocabularyManager({
     );
     const link = document.createElement("a");
     link.href = url;
-    link.download = "clips-dictionary.csv";
+    link.download =
+      tab === "team" ? "clips-team-dictionary.csv" : "clips-dictionary.csv";
     link.click();
     URL.revokeObjectURL(url);
     toast.success(t("dictateRoute.dictionaryExported"));
@@ -338,10 +407,12 @@ export function VocabularyManager({
       <Sheet
         open={open && !disabled}
         onOpenChange={(nextOpen) => {
+          if (isAdding) return;
           setOpen(nextOpen);
           if (!nextOpen) {
             resetAddTerms();
             setSearch("");
+            setTab("mine");
             setRemoveCandidate(null);
           }
         }}
@@ -384,6 +455,40 @@ export function VocabularyManager({
               </ItemContent>
             </Item>
 
+            <Tabs
+              value={tab}
+              onValueChange={(value) => {
+                setTab(value === "team" ? "team" : "mine");
+                resetAddTerms();
+                setSearch("");
+              }}
+            >
+              <TabsList className="w-full">
+                <TabsTrigger
+                  disabled={isAdding}
+                  value="mine"
+                  className="flex-1"
+                >
+                  {t("dictateRoute.dictionaryTabMine")}
+                </TabsTrigger>
+                <TabsTrigger
+                  disabled={isAdding}
+                  value="team"
+                  className="flex-1"
+                >
+                  {t("dictateRoute.dictionaryTabTeam")}
+                </TabsTrigger>
+              </TabsList>
+            </Tabs>
+            {tab === "team" ? (
+              <p className="text-xs text-muted-foreground">
+                {t("dictateRoute.dictionaryTeamDescription")}
+                {!data || isError || canManageTeam
+                  ? null
+                  : ` ${t("dictateRoute.dictionaryTeamReadOnly")}`}
+              </p>
+            ) : null}
+
             <input
               ref={fileInputRef}
               type="file"
@@ -407,6 +512,7 @@ export function VocabularyManager({
                   ref={textareaRef}
                   id="vocabulary-terms"
                   autoFocus
+                  disabled={isAdding}
                   value={draft}
                   onChange={(event) => {
                     setDraft(event.target.value);
@@ -424,7 +530,11 @@ export function VocabularyManager({
                     id="vocabulary-terms-error"
                     className="mt-1.5 text-xs text-destructive"
                   >
-                    {t("dictateRoute.dictionaryTermsRequired")}
+                    {parsedDraft.length > importLimit
+                      ? t("dictateRoute.dictionaryImportLimit", {
+                          count: importLimit,
+                        })
+                      : t("dictateRoute.dictionaryTermsRequired")}
                   </p>
                 ) : null}
                 <div className="mt-3 flex justify-end gap-2">
@@ -446,26 +556,30 @@ export function VocabularyManager({
             ) : (
               <div className="flex flex-col gap-2">
                 <ButtonGroup className="w-full">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    className="flex-1"
-                    onClick={() => setAdding(true)}
-                  >
-                    <IconPlus />
-                    {t("dictateRoute.dictionaryAddTerms")}
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    className="flex-1"
-                    onClick={() => fileInputRef.current?.click()}
-                  >
-                    <IconUpload />
-                    {t("dictateRoute.dictionaryImport")}
-                  </Button>
+                  {canEdit ? (
+                    <>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        className="flex-1"
+                        onClick={() => setAdding(true)}
+                      >
+                        <IconPlus />
+                        {t("dictateRoute.dictionaryAddTerms")}
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        className="flex-1"
+                        onClick={() => fileInputRef.current?.click()}
+                      >
+                        <IconUpload />
+                        {t("dictateRoute.dictionaryImport")}
+                      </Button>
+                    </>
+                  ) : null}
                   <Button
                     type="button"
                     variant="outline"
@@ -498,7 +612,21 @@ export function VocabularyManager({
               </div>
             )}
 
-            {adding ? null : isLoading ? (
+            {isError ? (
+              <div
+                role="alert"
+                className="flex items-center justify-between gap-2 text-sm"
+              >
+                {t("dictateRoute.dictionaryLoadFailed")}
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => void refetch()}
+                >
+                  {t("agentChat.common.retry")}
+                </Button>
+              </div>
+            ) : adding ? null : isLoading ? (
               <div className="flex flex-col gap-2" aria-busy="true">
                 {Array.from({ length: 4 }).map((_, index) => (
                   <Skeleton key={index} className="h-14 w-full" />
@@ -510,7 +638,11 @@ export function VocabularyManager({
                   <EmptyMedia variant="icon">
                     <IconBook2 />
                   </EmptyMedia>
-                  <EmptyTitle>{t("dictateRoute.dictionaryEmpty")}</EmptyTitle>
+                  <EmptyTitle>
+                    {tab === "team"
+                      ? t("dictateRoute.dictionaryTeamEmpty")
+                      : t("dictateRoute.dictionaryEmpty")}
+                  </EmptyTitle>
                 </EmptyHeader>
               </Empty>
             ) : visibleEntries.length === 0 ? (
@@ -543,6 +675,15 @@ export function VocabularyManager({
                               </span>
                             </>
                           ) : null}
+                          {isTeamEntry(entry) ? (
+                            <Badge
+                              variant="secondary"
+                              className="shrink-0"
+                              data-testid="vocabulary-team-badge"
+                            >
+                              {t("dictateRoute.dictionaryTeamBadge")}
+                            </Badge>
+                          ) : null}
                         </ItemTitle>
                         <span className="text-xs tabular-nums text-muted-foreground">
                           {t("dictateRoute.dictionaryUsesCount", {
@@ -550,25 +691,27 @@ export function VocabularyManager({
                           })}
                         </span>
                       </ItemContent>
-                      <ItemActions>
-                        <Tooltip>
-                          <TooltipTrigger asChild>
-                            <Button
-                              type="button"
-                              variant="ghost"
-                              size="icon-sm"
-                              className="text-muted-foreground hover:text-destructive"
-                              aria-label={t("dictateRoute.dictionaryRemove")}
-                              onClick={() => setRemoveCandidate(entry)}
-                            >
-                              <IconTrash />
-                            </Button>
-                          </TooltipTrigger>
-                          <TooltipContent>
-                            {t("dictateRoute.dictionaryRemove")}
-                          </TooltipContent>
-                        </Tooltip>
-                      </ItemActions>
+                      {canRemove(entry) ? (
+                        <ItemActions>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="icon-sm"
+                                className="text-muted-foreground hover:text-destructive"
+                                aria-label={t("dictateRoute.dictionaryRemove")}
+                                onClick={() => setRemoveCandidate(entry)}
+                              >
+                                <IconTrash />
+                              </Button>
+                            </TooltipTrigger>
+                            <TooltipContent>
+                              {t("dictateRoute.dictionaryRemove")}
+                            </TooltipContent>
+                          </Tooltip>
+                        </ItemActions>
+                      ) : null}
                     </Item>
                   </div>
                 ))}

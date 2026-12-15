@@ -10,6 +10,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { VocabularyManager } from "./vocabulary-section";
 
 const mockVocabulary = vi.hoisted(() => ({
+  save: vi.fn(),
   entries: [
     {
       id: "entry-1",
@@ -22,9 +23,12 @@ const mockVocabulary = vi.hoisted(() => ({
 }));
 
 vi.mock("@agent-native/core/client/hooks", () => ({
-  useActionMutation: () => ({ mutate: vi.fn(), mutateAsync: vi.fn() }),
+  useActionMutation: () => ({
+    mutate: vi.fn(),
+    mutateAsync: mockVocabulary.save,
+  }),
   useActionQuery: () => ({
-    data: { vocabulary: mockVocabulary.entries },
+    data: { vocabulary: mockVocabulary.entries, team: [], canManageTeam: true },
     isLoading: false,
   }),
 }));
@@ -75,6 +79,76 @@ describe("VocabularyManager behavior", () => {
       );
     });
   }
+
+  it.each(["mine", "team"])(
+    "keeps the pasted %s list on failure and clears it after a successful retry",
+    async (tab) => {
+      mockVocabulary.save
+        .mockReset()
+        .mockResolvedValue({ created: 1 })
+        .mockRejectedValueOnce(new Error("full"));
+      render(false);
+      const button = (name: string) => {
+        const match = Array.from(document.querySelectorAll("button")).find(
+          (node) => node.textContent === "dictateRoute." + name,
+        );
+        if (!match) throw new Error("Missing dictionary button: " + name);
+        return match;
+      };
+      await act(async () => {
+        button("dictionaryTitle").click();
+      });
+      if (tab === "team") {
+        await act(async () => {
+          button("dictionaryTabTeam").dispatchEvent(
+            new MouseEvent("mousedown", { bubbles: true, button: 0 }),
+          );
+        });
+      }
+      await act(async () => {
+        button("dictionaryAddTerms").click();
+      });
+      const textarea =
+        document.querySelector<HTMLTextAreaElement>("#vocabulary-terms");
+      if (!textarea) throw new Error("Missing dictionary draft");
+      const draft = "Clips\nvoice -> Voice";
+      await act(async () => {
+        Object.getOwnPropertyDescriptor(
+          HTMLTextAreaElement.prototype,
+          "value",
+        )?.set?.call(textarea, draft);
+        textarea.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+      await act(async () => {
+        button("dictionaryAddTerms").click();
+      });
+      expect(mockVocabulary.save).toHaveBeenCalledTimes(tab === "team" ? 1 : 2);
+      const entries = [
+        { term: "Clips", replacement: "Clips" },
+        { term: "voice", replacement: "Voice" },
+      ];
+      expect(mockVocabulary.save.mock.calls).toEqual(
+        tab === "team"
+          ? [[{ entries }]]
+          : entries.map((entry) => [
+              { ...entry, confidence: 1, recordUse: false },
+            ]),
+      );
+      expect(
+        document.querySelector<HTMLTextAreaElement>("#vocabulary-terms")?.value,
+      ).toBe(draft);
+      await act(async () => {
+        button("dictionaryAddTerms").click();
+      });
+      expect(mockVocabulary.save).toHaveBeenCalledTimes(tab === "team" ? 2 : 3);
+      expect(
+        mockVocabulary.save.mock.calls[
+          mockVocabulary.save.mock.calls.length - 1
+        ],
+      ).toEqual(mockVocabulary.save.mock.calls[0]);
+      expect(document.querySelector("#vocabulary-terms")).toBeNull();
+    },
+  );
 
   it("can scroll the complete dictionary list to its last entry", async () => {
     const entries = Array.from({ length: 32 }, (_, index) => ({

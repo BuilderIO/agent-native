@@ -120,6 +120,71 @@ describe("personal vocabulary", () => {
     expect(ids(await second)).toEqual(["a"]);
   });
 
+  it("forgets team words and pending reads when the account or workspace changes on one server", async () => {
+    const { pending } = deferredLists();
+    const vocabulary = await client();
+    const url = "https://clips.test";
+    vocabulary.configureVocabularyClient(url, "someone@example.test", "first");
+    const previous = vocabulary.loadVocabulary();
+    vocabulary.configureVocabularyClient(url, "someone@example.test", "second");
+    const current = vocabulary.loadVocabulary();
+    pending[1](listResponse(["second"]));
+    await current;
+    pending[0](listResponse(["first"]));
+    await previous;
+    expect(ids(vocabulary.currentVocabulary())).toEqual(["second"]);
+    vocabulary.configureVocabularyClient(url, "another@example.test", "second");
+    expect(vocabulary.currentVocabulary().status).toBe("unloaded");
+    vocabulary.configureVocabularyClient("");
+    pending[2](listResponse(["late"]));
+    expect((await vocabulary.loadVocabulary()).status).toBe("unloaded");
+  });
+
+  it("drops cached entries after a permission denial", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValueOnce(listResponse(["private"]))
+        .mockResolvedValueOnce({ ok: false, status: 403 }),
+    );
+    const vocabulary = await client();
+    await vocabulary.loadVocabulary();
+    await vi.advanceTimersByTimeAsync(60_001);
+    expect(await vocabulary.loadVocabulary()).toEqual({
+      status: "failed",
+      error: "HTTP 403",
+    });
+  });
+
+  it("fits matching corrections and team names into the voice context budget", async () => {
+    const { vocabularyForVoice } = await client();
+    const team = { ...entry("shared"), scope: "team" as const };
+    const override = entry("override");
+    const words = [
+      ...Array.from({ length: 500 }, (_, i) => entry(String(i))),
+      override,
+      team,
+    ];
+    const selected = vocabularyForVoice(words, "TERM-OVERRIDE and term-shared");
+    expect(selected).toHaveLength(80);
+    expect(selected.slice(0, 2)).toEqual([override, team]);
+    expect(vocabularyForVoice(words)).toContain(team);
+  });
+
+  it("prioritizes a whole identifier over fragments inside it", async () => {
+    const { vocabularyForVoice } = await client();
+    const identifier = "project_" + "a".repeat(90);
+    const fragments = Array.from({ length: 80 }, (_, i) => ({
+      ...entry(String(i)),
+      term: identifier.slice(0, i + 2),
+    }));
+    const exact = { ...entry("exact"), term: identifier };
+    expect(vocabularyForVoice([...fragments, exact], identifier)[0]).toEqual(
+      exact,
+    );
+  });
+
   it("keeps the good list when a later refresh fails", async () => {
     const fetchMock = vi
       .fn()

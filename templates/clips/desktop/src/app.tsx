@@ -196,6 +196,10 @@ import {
   MACOS_SPEECH_PERMISSION_MESSAGE,
   MACOS_UPDATE_RESTART_MESSAGE,
 } from "./lib/permissions";
+import {
+  configureVocabularyClient,
+  loadVocabulary,
+} from "./lib/personal-vocabulary";
 import { isMacPlatform, isWindowsPlatform } from "./lib/platform";
 import { getPopoverAutoSizeOptions } from "./lib/popover-sizing";
 import {
@@ -1419,6 +1423,7 @@ export function App({
   const [signInError, setSignInError] = useState<string | null>(null);
   const signInInflightRef = useRef(false);
   const authCheckGenerationRef = useRef(0);
+  const signingOutRef = useRef(false);
   const authServerUrlRef = useRef(serverUrl);
   authServerUrlRef.current = serverUrl;
   const pollIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -1714,6 +1719,7 @@ export function App({
   ]);
 
   const checkAuth = useCallback(async (): Promise<AuthCheckResult> => {
+    if (signingOutRef.current) return { state: "stale" };
     const requestServerUrl = serverUrl;
     const requestId = ++authCheckGenerationRef.current;
     const isCurrentRequest = () =>
@@ -1727,7 +1733,11 @@ export function App({
       clearToken: clearDesktopAuthToken,
       persistServerUrl: persistStoredServerUrl,
       setAuthStatus,
-      setSignedInAs,
+      setSignedInAs(email, orgId) {
+        configureVocabularyClient(email ? requestServerUrl : "", email, orgId);
+        if (email) void loadVocabulary();
+        setSignedInAs(email);
+      },
       setServerReachable,
     });
     return trackAuthRecoveryResult(
@@ -1759,6 +1769,10 @@ export function App({
 
   useEffect(() => {
     void checkAuth();
+    return () => {
+      authCheckGenerationRef.current++;
+      configureVocabularyClient("");
+    };
   }, [checkAuth]);
 
   useEffect(() => {
@@ -3220,13 +3234,21 @@ export function App({
   }
 
   async function signOut() {
+    if (signingOutRef.current) return;
+    signingOutRef.current = true;
+    authCheckGenerationRef.current++;
+    configureVocabularyClient("");
     try {
-      await fetch(
+      const response = await fetch(
         `${serverUrl.replace(/\/+$/, "")}/_agent-native/auth/logout`,
         { method: "POST", credentials: "include" },
       );
-    } catch {
-      // ignore — we'll re-check session regardless
+      if (!response.ok)
+        console.warn("[clips-tray] logout returned", response.status);
+    } catch (error) {
+      console.warn("[clips-tray] logout failed, rechecking session", error);
+    } finally {
+      signingOutRef.current = false;
     }
     clearDesktopAuthToken(serverUrl);
     await checkAuth();

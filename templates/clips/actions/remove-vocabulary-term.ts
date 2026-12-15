@@ -1,15 +1,23 @@
 import { defineAction } from "@agent-native/core/action";
-import { getRequestUserEmail } from "@agent-native/core/server/request-context";
-import { and, eq } from "drizzle-orm";
+import {
+  getRequestOrgId,
+  getRequestUserEmail,
+} from "@agent-native/core/server/request-context";
+import { accessFilter } from "@agent-native/core/sharing";
+import { and, eq, ne } from "drizzle-orm";
 import { createError } from "h3";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { ownerEmailMatches } from "../server/lib/recordings.js";
+import {
+  requireTeamEditor,
+  withTeamVocabulary,
+} from "../server/lib/vocabulary.js";
 
 export default defineAction({
   description:
-    "Remove a personal-vocabulary entry by id. Only the owning user can remove their own terms.",
+    "Remove a vocabulary entry by id. A personal entry can only be removed by its owner; a team entry only by an admin or owner of the organization it belongs to.",
   schema: z.object({
     id: z.string().describe("Vocabulary entry id"),
   }),
@@ -25,25 +33,44 @@ export default defineAction({
     }
 
     const db = getDb();
-    const [existing] = await db
-      .select()
-      .from(schema.vocabulary)
+    const table = schema.vocabulary;
+    const id = eq(table.id, args.id);
+    const personal = await db
+      .delete(table)
       .where(
         and(
-          eq(schema.vocabulary.id, args.id),
-          ownerEmailMatches(schema.vocabulary.ownerEmail, ownerEmail),
+          id,
+          ownerEmailMatches(table.ownerEmail, ownerEmail),
+          ne(table.visibility, "org"),
         ),
       )
-      .limit(1);
-    if (!existing) {
-      throw createError({
-        statusCode: 404,
-        statusMessage: "Vocabulary entry not found",
-      });
+      .returning({ id: table.id });
+    if (personal.length) return { id: args.id };
+
+    const orgId = getRequestOrgId();
+    if (orgId) {
+      const team = and(
+        id,
+        eq(table.orgId, orgId),
+        eq(table.visibility, "org"),
+        accessFilter(table, schema.vocabularyShares),
+      );
+      const found = await db
+        .select({ id: table.id })
+        .from(table)
+        .where(team)
+        .limit(1);
+      if (found.length) {
+        await requireTeamEditor(ownerEmail);
+        const removed = await withTeamVocabulary(orgId, async (tx) =>
+          tx.delete(table).where(team).returning({ id: table.id }),
+        );
+        if (removed.length) return { id: args.id };
+      }
     }
-
-    await db.delete(schema.vocabulary).where(eq(schema.vocabulary.id, args.id));
-
-    return { id: args.id };
+    throw createError({
+      statusCode: 404,
+      statusMessage: "Vocabulary entry not found",
+    });
   },
 });

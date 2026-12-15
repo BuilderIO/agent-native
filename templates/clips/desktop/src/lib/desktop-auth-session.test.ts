@@ -82,7 +82,9 @@ describe("checkDesktopAuthSession", () => {
     const harness = makeHarness();
     const fetchSession = vi.fn<typeof fetch>(
       async () =>
-        new Response('{"email":"user@example.test"}', { status: 200 }),
+        new Response('{"email":"user@example.test","orgId":"team-a"}', {
+          status: 200,
+        }),
     );
 
     await expect(
@@ -95,6 +97,10 @@ describe("checkDesktopAuthSession", () => {
     expect(harness.token).toBe("stored-session-token");
     expect(harness.status).toBe("authed");
     expect(harness.signedInAs).toBe("user@example.test");
+    expect(harness.setSignedInAs).toHaveBeenCalledWith(
+      "user@example.test",
+      "team-a",
+    );
   });
 
   it("keeps the stored token when the server is temporarily unavailable", async () => {
@@ -199,29 +205,37 @@ describe("checkDesktopAuthSession", () => {
     expect(harness.status).toBe("anon");
   });
 
-  it("does not clear credentials or update state from a stale response", async () => {
-    const harness = makeHarness();
-    let isCurrent = true;
-    let resolveResponse!: (response: Response) => void;
-    const fetchSession = vi.fn<typeof fetch>(
-      () =>
-        new Promise((resolve) => {
-          resolveResponse = resolve;
-        }),
-    );
+  it.each([401, 200])(
+    "ignores a stale %i response after sign-out starts",
+    async (status) => {
+      const harness = makeHarness();
+      let isCurrent = true;
+      let resolveResponse!: (response: Response) => void;
+      const fetchSession = vi.fn<typeof fetch>(
+        () =>
+          new Promise((resolve) => {
+            resolveResponse = resolve;
+          }),
+      );
 
-    const check = checkDesktopAuthSession(
-      checkOptions(harness, fetchSession, () => isCurrent),
-    );
-    isCurrent = false;
-    resolveResponse(new Response("{}", { status: 401 }));
+      const check = checkDesktopAuthSession(
+        checkOptions(harness, fetchSession, () => isCurrent),
+      );
+      isCurrent = false;
+      resolveResponse(
+        new Response(
+          JSON.stringify({ email: "prior@example.test", orgId: "prior" }),
+          { status },
+        ),
+      );
 
-    await expect(check).resolves.toEqual({ state: "stale" });
-    expect(harness.token).toBe("stored-session-token");
-    expect(harness.clearToken).not.toHaveBeenCalled();
-    expect(harness.setAuthStatus).not.toHaveBeenCalled();
-    expect(harness.setSignedInAs).not.toHaveBeenCalled();
-  });
+      await expect(check).resolves.toEqual({ state: "stale" });
+      expect(harness.token).toBe("stored-session-token");
+      expect(harness.clearToken).not.toHaveBeenCalled();
+      expect(harness.setAuthStatus).not.toHaveBeenCalled();
+      expect(harness.setSignedInAs).not.toHaveBeenCalled();
+    },
+  );
 
   it("turns a stalled request into an unavailable result without dropping the token", async () => {
     vi.useFakeTimers();
