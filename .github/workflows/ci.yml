@@ -1442,7 +1442,7 @@ jobs:
           CONTENT_ROW_MUTATION_POSTGRES_URL: postgres://postgres@127.0.0.1:5432/content_row_mutation_test
           CONTENT_BLOCK_ACTION_POSTGRES_URL: postgres://postgres@127.0.0.1:5432/content_block_action_test
 
-  # The convergence steps run as three isolated groups in parallel; each group
+  # The convergence steps run as isolated groups in parallel, one job each; each group
   # has its own Postgres, build and server, so no group's pages or flags leak
   # into another's. The Content convergence job below merges their reports.
   content-convergence-groups:

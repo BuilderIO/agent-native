@@ -77,8 +77,6 @@ runs:
           packages/*/dist
           packages/*/node_modules/.cache/tsbuildinfo
         key: dist-${{ hashFiles('packages/*/src/**', 'packages/*/package.json', 'scripts/prebuild-workspace-packages.ts', 'pnpm-lock.yaml') }}
-        # A stale dist still lets the incremental tsc in postinstall rebuild only what changed.
-        restore-keys: dist-
 
     - name: Install native canvas build dependencies
       if: runner.os == 'Linux' && inputs.install == 'full' && inputs.native-canvas-deps == 'true'

@@ -884,7 +884,7 @@ const CREATIVE_CONTEXT_QUERY_BUDGET_APPS = [
 ] as const satisfies readonly (typeof QUERY_BUDGET_APPS)[number][];
 
 // The query budget splits its apps across this many jobs. Each job pays for
-// its own checkout, install, and dist restore, so a third shard buys less.
+// its own checkout, install, and dist restore, so more shards trade runner time for wall-clock.
 export const QUERY_BUDGET_SHARD_COUNT = 4;
 
 // Apps the SSR cold-start smoke builds and imports. Shared packages rebuild
