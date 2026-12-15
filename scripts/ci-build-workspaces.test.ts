@@ -120,11 +120,15 @@ test("refuses missing or malformed workspace filters", () => {
 });
 
 test("shards cover every workspace exactly once", () => {
-  const names = ["d", "a", "c", "b", "e"];
+  const names = ["d", "a", "@agent-native/docs", "c", "b", "e"];
   const parts = [1, 2, 3].map((index) =>
     shardNames(names, { index, total: 3 }),
   );
-  assert.deepEqual(parts, [["a", "d"], ["b", "e"], ["c"]]);
+  assert.deepEqual(parts, [
+    ["@agent-native/docs"],
+    ["a", "c", "e"],
+    ["b", "d"],
+  ]);
   assert.deepEqual(parseShard(["--shard=2/3"]), { index: 2, total: 3 });
   assert.throws(() => parseShard(["--shard=4/3"]));
 });

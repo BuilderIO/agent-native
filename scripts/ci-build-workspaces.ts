@@ -105,14 +105,20 @@ export function selectedPrerenderPackages(
     .sort();
 }
 
-/** Shard `i` of `n` (1-based) takes every n-th name of the sorted list. */
+// The docs site alone takes ~5 min, as long as every other shard combined.
+const SOLO_SHARD_PACKAGE = "@agent-native/docs";
+
+/** Shard 1 builds only the docs site; the rest are dealt across shards 2..n. */
 export function shardNames(
   names: readonly string[],
   shard: { index: number; total: number },
 ): string[] {
+  if (shard.total < 2) return [...names].sort();
+  if (shard.index === 1) return names.filter((n) => n === SOLO_SHARD_PACKAGE);
   return [...names]
     .sort()
-    .filter((_, position) => position % shard.total === shard.index - 1);
+    .filter((n) => n !== SOLO_SHARD_PACKAGE)
+    .filter((_, position) => position % (shard.total - 1) === shard.index - 2);
 }
 
 export function parseShard(
