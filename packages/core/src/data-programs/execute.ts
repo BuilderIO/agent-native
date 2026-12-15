@@ -1289,6 +1289,7 @@ async function runBackgroundProgram(
     const prelude = buildDataProgramPrelude(args.params);
     const paramsJson = JSON.stringify(args.params ?? {});
     const origin = currentActionOriginCaller();
+    const allowedActionNames = getRequestRunContext()?.allowedActionNames;
     try {
       const { execution } = await enqueueSandboxExecution({
         code: `${prelude}\n${program.code}`,
@@ -1298,7 +1299,7 @@ async function runBackgroundProgram(
         orgId: args.ctx.orgId ?? null,
         caller:
           origin && isOutsideAgentCall({ caller: origin }) ? origin : null,
-        allowedActionNames: getRequestRunContext()?.allowedActionNames,
+        ...(allowedActionNames === undefined ? {} : { allowedActionNames }),
       });
       await recordDataProgramRun({
         programId: program.id,
@@ -1575,6 +1576,7 @@ async function queueSharedBackgroundRun(
   programReadAt: number,
 ): Promise<boolean> {
   const origin = currentActionOriginCaller();
+  const allowedActionNames = getRequestRunContext()?.allowedActionNames;
   try {
     const { enqueueSandboxExecution } =
       await import("../coding-tools/sandbox/index.js");
@@ -1585,7 +1587,7 @@ async function queueSharedBackgroundRun(
       owner: sharing.viewer.userEmail,
       orgId: sharing.viewer.orgId,
       caller: origin && isOutsideAgentCall({ caller: origin }) ? origin : null,
-      allowedActionNames: getRequestRunContext()?.allowedActionNames,
+      ...(allowedActionNames === undefined ? {} : { allowedActionNames }),
       credentialPolicy: {
         credentialScope: "org",
         readsOnly: true,
