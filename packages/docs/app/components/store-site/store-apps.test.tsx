@@ -54,43 +54,53 @@ it("links workspace listings to a localized template and its public source", () 
   ).toBe(mail.source);
 });
 
-it("keeps preview links after hydrating an app detail page", async () => {
-  const fig = apps.find((app) => app.id === "figcraft");
-  if (!fig) throw new Error("Missing FigCraft listing");
-  const container = document.createElement("div");
-  container.innerHTML = renderToString(
-    <MemoryRouter>
-      <AppDetail app={fig} />
-    </MemoryRouter>,
-  );
-  document.body.append(container);
-  const path = "/fr-fr/apps/store/figcraft/?preview=store";
-  window.history.replaceState(null, "", path);
-  try {
-    vi.resetModules();
-    const { AppDetail: Detail } = await import("./store-apps");
-    const { ShellSettledProvider } = await import("../../shell-ready");
-    const page = (mounted: boolean) => (
-      <MemoryRouter initialEntries={[path]}>
-        <ShellSettledProvider value={mounted}>
-          <Detail app={fig} />
-        </ShellSettledProvider>
-      </MemoryRouter>
+it.each([true, false])(
+  "hydrates localized app links with Store enabled=%s",
+  async (enabled) => {
+    vi.stubEnv("VITE_STORE_SITE", enabled ? undefined : "false");
+    const fig = apps.find((app) => app.id === "figcraft");
+    if (!fig) throw new Error("Missing FigCraft listing");
+    const container = document.createElement("div");
+    container.innerHTML = renderToString(
+      <MemoryRouter>
+        <AppDetail app={fig} />
+      </MemoryRouter>,
     );
-    const view = render(page(false), { container, hydrate: true });
-    view.rerender(page(true));
-    const hrefs = Array.from(container.querySelectorAll("a"), (a) =>
-      a.getAttribute("href"),
-    );
-    expect(hrefs).toContain("/fr-fr/download/?preview=store");
-    expect(hrefs).toContain("/fr-fr/apps/?tab=mods&app=figcraft&preview=store");
-    expect(hrefs).toContain(fig.source);
-    expect(
-      hrefs
-        .filter((href) => href?.startsWith("/fr-fr/"))
-        .every((href) => href?.includes("preview=store")),
-    ).toBe(true);
-  } finally {
-    window.history.replaceState(null, "", "/");
-  }
-});
+    document.body.append(container);
+    const path = "/fr-fr/apps/store/figcraft/?preview=store";
+    window.history.replaceState(null, "", path);
+    try {
+      vi.resetModules();
+      const { AppDetail: Detail } = await import("./store-apps");
+      const { ShellSettledProvider } = await import("../../shell-ready");
+      const page = (mounted: boolean) => (
+        <MemoryRouter initialEntries={[path]}>
+          <ShellSettledProvider value={mounted}>
+            <Detail app={fig} />
+          </ShellSettledProvider>
+        </MemoryRouter>
+      );
+      const view = render(page(false), { container, hydrate: true });
+      view.rerender(page(true));
+      const hrefs = Array.from(container.querySelectorAll("a"), (a) =>
+        a.getAttribute("href"),
+      );
+      expect(hrefs).toContain(
+        enabled ? "/fr-fr/download/" : "/fr-fr/download/?preview=store",
+      );
+      expect(hrefs).toContain(
+        "/fr-fr/apps/?tab=mods&app=figcraft" +
+          (enabled ? "" : "&preview=store"),
+      );
+      expect(hrefs).toContain(fig.source);
+      expect(
+        hrefs
+          .filter((href) => href?.startsWith("/fr-fr/"))
+          .every((href) => href?.includes("preview=store") === !enabled),
+      ).toBe(true);
+    } finally {
+      vi.unstubAllEnvs();
+      window.history.replaceState(null, "", "/");
+    }
+  },
+);

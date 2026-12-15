@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { docsI18nCatalog } from "../i18n";
 import { docsSlugFromPathname } from "./docs-locale";
@@ -19,6 +19,7 @@ import {
   getActiveDocsNavSectionId,
 } from "./docsNavState";
 import DocsSidebar from "./DocsSidebar";
+import * as storeFlag from "./store-site/store-site-flag";
 
 function renderSidebar(path: string) {
   return renderToStaticMarkup(
@@ -84,7 +85,23 @@ describe("DocsSidebar", () => {
     expect(missing).toEqual([]);
   });
 
-  it("keeps the overview section expanded without a toggle", () => {
+  it("opens Apps and mods for the desktop guide and Framework for existing docs links", () => {
+    const guide = renderSidebar("/docs/desktop/");
+    expect(guide).toContain("Apps and mods");
+    expect(guide).toContain(
+      'aria-expanded="true" aria-controls="docs-sidebar-section-0"',
+    );
+    expect(getLinkMarkup(guide, "/docs/desktop/")).toContain("is-active");
+    const framework = renderSidebar("/docs/");
+    expect(framework).toContain(
+      'aria-expanded="true" aria-controls="docs-sidebar-section-1"',
+    );
+    expect(getLinkMarkup(framework, "/docs/")).toContain("is-active");
+  });
+
+  it("keeps the overview section expanded without a toggle during rollback", () => {
+    using rollback = vi.spyOn(storeFlag, "useStoreSite");
+    rollback.mockReturnValue(false);
     const html = renderSidebar("/docs");
 
     expect(html).toContain("Overview");
