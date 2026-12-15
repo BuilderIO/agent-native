@@ -1291,6 +1291,9 @@ const messages = {
     clear: "フィルターをクリア",
   },
   libraryGrid: {
+    addToSpace: "スペースに追加",
+    addedToSpace: "スペースに{{count}}件追加しました",
+    addToSpaceFailed: "スペースに{{count}}件追加できませんでした",
     spaceRoot: "スペースのルート",
     libraryRoot: "ライブラリのルート",
     engagement: "エンゲージメント",

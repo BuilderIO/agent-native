@@ -518,8 +518,11 @@ export function useRenameRecording() {
 
 export function useAddRecordingToSpace() {
   return useActionMutation<
-    any,
-    { recordingId: string; spaceId: string; op?: "add" | "remove" }
+    { id: string; spaceIds: string[] } | { results: RecordingBatchItem[] },
+    ({ recordingId: string } | { recordingIds: string[] }) & {
+      spaceId: string;
+      op?: "add" | "remove";
+    }
   >("add-recording-to-space");
 }
 

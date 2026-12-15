@@ -1,9 +1,8 @@
-import { useLocale, useT } from "@agent-native/core/client/i18n";
+import { useT } from "@agent-native/core/client/i18n";
 import { IconBrandAppleFilled } from "@tabler/icons-react";
 import { Link } from "react-router";
 
-import { sitePathForLocale } from "../docs-locale";
-import { storeDetailPath } from "./store-site-flag";
+import { useStorePath } from "./store-site-flag";
 export function MacDownload() {
   const t = useT();
   return (
@@ -18,13 +17,13 @@ export function MacDownload() {
 }
 export function StoreCtas() {
   const t = useT();
-  const { locale } = useLocale();
+  const storePath = useStorePath();
   return (
     <div className="flex flex-wrap items-center justify-center gap-3">
       <MacDownload />
       <Link
         className="inline-flex min-h-11 items-center rounded-full border border-solid border-[var(--border)] px-5 text-[15px] font-semibold text-[var(--fg)] no-underline hover:bg-[var(--surface)]"
-        to={storeDetailPath(sitePathForLocale("/apps", locale))}
+        to={storePath("/apps")}
       >
         {t("store.browse")}
       </Link>

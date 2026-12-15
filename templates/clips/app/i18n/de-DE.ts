@@ -1320,6 +1320,9 @@ const messages = {
     clear: "Filter zurücksetzen",
   },
   libraryGrid: {
+    addToSpace: "Zu einem Bereich hinzufügen",
+    addedToSpace: "Zum Bereich hinzugefügt ({{count}})",
+    addToSpaceFailed: "Hinzufügen zum Bereich fehlgeschlagen ({{count}})",
     spaceRoot: "Space-Stamm",
     libraryRoot: "Bibliotheksstamm",
     engagement: "Interaktion",

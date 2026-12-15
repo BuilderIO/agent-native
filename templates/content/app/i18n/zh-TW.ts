@@ -37,10 +37,12 @@ const rawLiterals = {
   publicDocument: {
     chat: "聊天",
     freeAndOpenSource: "在 GitHub 上免費開源",
+    openToRead: "在 Content 中開啟此頁面即可閱讀。",
     pagePath: "頁面路徑",
     privateDescription:
       "開啟此連結前，請要求擁有者將其分享給你的帳戶或工作區。",
     privateTitle: "此文件為私人文件",
+    restInContent: "這是頁面的開頭部分，其餘內容在 Content 中。",
     signIn: "登入",
     signUp: "註冊",
     signUpFree: "免費註冊",
@@ -878,6 +880,8 @@ const overrides = {
       imageAdded: "圖片已新增",
       imagesAdded: "圖片已新增",
       imageBroken: "圖片無法載入",
+      audioBroken: "音訊無法載入",
+      videoBroken: "影片無法載入",
       imageCopied: "圖片已複製。",
       imageDownloadStarted: "圖片下載開始。",
       imageLinkHint: "適用於網路上的任何圖片",

@@ -1207,6 +1207,9 @@ const messages = {
     clear: "Clear filters",
   },
   libraryGrid: {
+    addToSpace: "Add to space",
+    addedToSpace: "Added to space ({{count}})",
+    addToSpaceFailed: "Couldn’t add to space ({{count}})",
     spaceRoot: "Space root",
     libraryRoot: "Library root",
     engagement: "Engagement",

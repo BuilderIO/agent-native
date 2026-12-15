@@ -1,8 +1,7 @@
-import { useLocale, useT } from "@agent-native/core/client/i18n";
+import { useT } from "@agent-native/core/client/i18n";
 import { IconArrowRight, IconChevronDown } from "@tabler/icons-react";
 import { Link, useSearchParams } from "react-router";
 
-import { sitePathForLocale } from "../docs-locale";
 import { apps } from "./store-content";
 import { CodeLight } from "./store-demo-hero";
 import { ModPreview } from "./store-mod-previews";
@@ -15,7 +14,7 @@ import {
   modsForApp,
 } from "./store-mods-data";
 import { MacDownload } from "./store-parts";
-import { storeDetailPath } from "./store-site-flag";
+import { useStorePath } from "./store-site-flag";
 import { AppIcon, TileFrame, tint } from "./store-tiles";
 
 export { mods };
@@ -65,14 +64,12 @@ function AppBadge({ app, size }: { app: ModAppId; size: number }) {
 // feature's UI when there is no screenshot yet. Owning app below, like the
 // desktop Store.
 export function ModTile({ mod, index }: { mod: Mod; index: number }) {
-  const { locale } = useLocale();
+  const storePath = useStorePath();
   const copy = useModCopy();
   const appName = useAppName();
   return (
     <TileFrame
-      to={storeDetailPath(
-        sitePathForLocale("/apps", locale) + "?tab=mods&mod=" + mod.id,
-      )}
+      to={storePath("/apps", "?tab=mods&mod=" + mod.id)}
       tintClass={tint(index + 2)}
       preview={
         mod.id === "simple-sidebar" ? (
@@ -204,16 +201,14 @@ export function ModsBrowser() {
 // Detail page: only the mods that belong to this app.
 export function StoreMods({ appId }: { appId: string }) {
   const t = useT();
-  const { locale } = useLocale();
+  const storePath = useStorePath();
   const list = modsForApp(appId);
   if (!list.length) return null;
   return (
     <section className="flex flex-col gap-4">
       <h3 className="m-0 text-xl font-medium tracking-tight">
         <Link
-          to={storeDetailPath(
-            sitePathForLocale("/apps", locale) + "?tab=mods&app=" + appId,
-          )}
+          to={storePath("/apps", "?tab=mods&app=" + appId)}
           className="inline-flex items-center gap-2.5 text-[var(--b-text-primary)] no-underline hover:no-underline"
         >
           {t("guides.mods")} <IconArrowRight size={18} aria-hidden />

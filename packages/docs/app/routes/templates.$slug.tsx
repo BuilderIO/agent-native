@@ -1,10 +1,10 @@
-import { useLocale, useT } from "@agent-native/core/client/i18n";
+import { useT } from "@agent-native/core/client/i18n";
 import { IconArrowLeft } from "@tabler/icons-react";
 import { Link, useParams, type LoaderFunctionArgs } from "react-router";
 
 import { BuilderImage } from "../components/builder-image";
-import { sitePathForLocale } from "../components/docs-locale";
 import { SectionDivider } from "../components/SectionDivider";
+import { useStorePath } from "../components/store-site/store-site-flag";
 import {
   TemplateFinalCta,
   TemplateHero,
@@ -100,7 +100,7 @@ export default function GenericTemplatePage() {
   const { slug } = useParams();
   const template = findTemplate(slug);
   const t = useT();
-  const { locale } = useLocale();
+  const storePath = useStorePath();
 
   if (!template) {
     return (
@@ -108,7 +108,7 @@ export default function GenericTemplatePage() {
         <div className="mx-auto w-full max-w-[900px]">
           <Link
             data-an-prefetch="viewport"
-            to={sitePathForLocale("/apps", locale)}
+            to={storePath("/apps")}
             className="inline-flex items-center gap-2 text-sm text-[var(--fg-secondary)] no-underline hover:text-[var(--fg)]"
           >
             <IconArrowLeft size={16} />
@@ -158,7 +158,7 @@ export default function GenericTemplatePage() {
         description={<p className="m-0">{description}</p>}
         headingAction={
           <Link
-            to={sitePathForLocale("/download", locale)}
+            to={storePath("/download")}
             className="primary-button"
             onClick={() => {
               trackEvent("desktop_download_clicked", {

@@ -1,4 +1,4 @@
-import { useLocale, useT } from "@agent-native/core/client/i18n";
+import { useT } from "@agent-native/core/client/i18n";
 import {
   IconArrowRight,
   IconChevronLeft,
@@ -7,10 +7,9 @@ import {
 import { Children, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 
-import { sitePathForLocale } from "../docs-locale";
 import { featuredApps, morePicks, homeRows } from "./store-content";
 import { ModTile, mods } from "./store-mods";
-import { storeDetailPath } from "./store-site-flag";
+import { useStorePath } from "./store-site-flag";
 import { AppRow, PromoTile, rowGrid, tint } from "./store-tiles";
 
 const control =
@@ -104,7 +103,7 @@ export function FreeApps() {
 // Start with different apps so a single publisher never fills the shelf.
 export function ModsShelf() {
   const t = useT();
-  const { locale } = useLocale();
+  const storePath = useStorePath();
   const picks = [
     "simple-sidebar",
     "mail-priority-inbox",
@@ -120,7 +119,7 @@ export function ModsShelf() {
           {t("store.mods")}
         </h2>
         <Link
-          to={storeDetailPath(sitePathForLocale("/apps", locale) + "?tab=mods")}
+          to={storePath("/apps", "?tab=mods")}
           className="inline-flex items-center gap-2 rounded-full bg-[var(--b-text-primary)] px-5 py-2.5 font-medium text-[var(--b-bg-page)]! no-underline hover:no-underline hover:opacity-85"
         >
           {t("store.seeAllMods")} <IconArrowRight size={18} aria-hidden />

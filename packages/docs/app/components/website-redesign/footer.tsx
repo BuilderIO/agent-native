@@ -9,7 +9,7 @@ import { ARTICLES_BASE, USE_CASES_BASE } from "../../../lib/site-content";
 import { LAUNCH_APP_SLUGS, useAppsDomainCutover } from "../apps-domain-cutover";
 import { firstPartyAppUrl } from "../deployment-links";
 import { sitePathForLocale } from "../docs-locale";
-import { storeDetailPath, useStoreSite } from "../store-site/store-site-flag";
+import { useStorePath } from "../store-site/store-site-flag";
 import { controlSurfaceClassName, ThemeIconButton } from "./ds/icon-button";
 import { LanguagePicker } from "./ds/language-picker";
 import { Logo } from "./ds/logo";
@@ -188,9 +188,7 @@ export function Footer() {
   const apps = downloadPage
     ? FOOTER_APPS.filter(({ slug }) => slug !== "dispatch")
     : FOOTER_APPS;
-  const storeSite = useStoreSite();
-  const storePath = (path: string) =>
-    storeSite ? storeDetailPath(localizedPath(path)) : localizedPath(path);
+  const storePath = useStorePath();
   const columns = footerColumns(t, storePath, apps, showLaunchApps);
   const legalTitle = t("homepage.footer.legal");
   const cookieSettingsLabel = t("consentBanner.cookieSettings"); // i18n-key-ignore: a core catalog key, translated with the banner

@@ -1271,6 +1271,9 @@ const messages = {
     clear: "필터 지우기",
   },
   libraryGrid: {
+    addToSpace: "스페이스에 추가",
+    addedToSpace: "스페이스에 {{count}}개 추가됨",
+    addToSpaceFailed: "스페이스에 {{count}}개를 추가하지 못했습니다",
     spaceRoot: "스페이스 루트",
     libraryRoot: "라이브러리 루트",
     engagement: "참여",
