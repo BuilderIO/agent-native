@@ -19,6 +19,7 @@ const { appBasePathMock, WorkspaceAppMountResolutionError } = vi.hoisted(() => {
 
 vi.mock("@agent-native/core/client/api-path", () => ({
   appBasePath: appBasePathMock,
+  agentNativePath: (path: string) => appBasePathMock() + path,
   WorkspaceAppMountResolutionError,
 }));
 
@@ -46,6 +47,10 @@ vi.mock("@agent-native/core/client/i18n", () => ({
       "downloadPage.platforms.mac.primary": "Download for Apple Silicon",
       "downloadPage.platforms.mac.gridPrimary": "Apple Silicon",
       "downloadPage.platforms.mac.gridAlternative": "Intel",
+      "buildFromScratch.joinWaitlist": "Join waitlist",
+      "buildFromScratch.emailLabel": "Email",
+      "buildFromScratch.submitError": "Please try again",
+      "downloadPage.joined": "You're on the waitlist.",
       "downloadPage.comingSoon": "Coming soon",
       "common.copyCommand": "Copy command",
       "common.copied": "Copied",
@@ -213,15 +218,68 @@ describe("DownloadPage", () => {
     });
     render(<DownloadPage />);
 
-    await screen.findByRole("link", { name: "Download for Apple Silicon" });
+    await waitFor(() =>
+      expect(
+        screen
+          .getByRole("link", { name: /^Apple Silicon/ })
+          .getAttribute("href"),
+      ).toBe(productionManifest.assets[0]?.url),
+    );
+    fireEvent.click(
+      screen.getByRole("button", { name: "Windows · Join waitlist" }),
+    );
+    expect(document.activeElement).toBe(
+      screen.getByRole("textbox", { name: "Windows · Email" }),
+    );
     expect(
       screen
         .getAllByRole("link")
         .map((link) => link.getAttribute("href"))
         .filter(Boolean),
-    ).toEqual(Array(2).fill(productionManifest.assets[0]?.url));
-    expect(screen.getAllByText("Coming soon")).toHaveLength(3);
+    ).toEqual([productionManifest.assets[0]?.url]);
+    expect(screen.getAllByText("Coming soon")).toHaveLength(1);
   });
+
+  it.each(["Windows", "Linux"])(
+    "records the chosen platform for %s only after a confirmed response",
+    async (platform) => {
+      render(<DownloadPage />);
+      await screen.findByRole("link", { name: "Download for Apple Silicon" });
+      const input = screen.getByRole("textbox", {
+        name: platform + " · Email",
+      });
+      fireEvent.change(input, { target: { value: "reader@example.com" } });
+      const form = screen.getByRole("form", { name: platform });
+      fetchMock.mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ ok: true, formSubmitted: false }),
+      });
+      fireEvent.submit(form);
+      await screen.findByRole("alert");
+      expect(screen.queryByText("You're on the waitlist.")).toBeNull();
+      expect(input).toHaveProperty("value", "reader@example.com");
+      fetchMock.mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ ok: true, formSubmitted: true }),
+      });
+      fireEvent.submit(form);
+      const lastCall = fetchMock.mock.calls.at(-1);
+      if (!lastCall) throw new Error("expected a waitlist fetch call");
+      const [path, options] = lastCall;
+      expect(path).toBe("/_agent-native/builder/branch-waitlist");
+      expect(options.method).toBe("POST");
+      expect(JSON.parse(options.body)).toMatchObject({
+        email: "reader@example.com",
+        source: "desktop_" + platform.toLowerCase() + "_waitlist",
+        template: "desktop-" + platform.toLowerCase(),
+      });
+      await screen.findByText("You're on the waitlist.");
+      expect(screen.getAllByRole("textbox")).toHaveLength(1);
+      expect(JSON.stringify(trackEvent.mock.calls)).not.toContain(
+        "reader@example.com",
+      );
+    },
+  );
 
   it("shows a non-retryable error when workspace mount details are unavailable", async () => {
     appBasePathMock.mockImplementation(() => {

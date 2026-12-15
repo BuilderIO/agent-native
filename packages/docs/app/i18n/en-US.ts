@@ -2380,7 +2380,8 @@ const enUS = {
   },
   downloadPage: {
     title: "Download Agent-Native",
-    body: "Try agentic apps for meetings, design, presentations, data, scheduling, email, and more, all in one desktop app.",
+    body: "Available for Mac with Apple silicon. Join the Windows or Linux waitlist below to get an email when your version is ready.",
+    joined: "You're on the waitlist. We'll email you when it's ready.",
     openDesktop: "Open Agent-Native",
     downloadInstaller: "Download installer",
     downloadStarted: "Download started",

@@ -2431,7 +2431,9 @@ const frFR = {
   },
   downloadPage: {
     title: "Télécharger Agent-Native",
-    body: "Essayez des applications agentiques pour les réunions, le design, les présentations, les données, la planification, l'e-mail et plus encore, le tout dans une seule application de bureau.",
+    body: "Disponible sur Mac avec puce Apple. Inscrivez-vous ci-dessous pour recevoir un e-mail dès la sortie de la version Windows ou Linux.",
+    joined:
+      "Vous êtes sur la liste d’attente. Nous vous préviendrons par e-mail dès la sortie.",
     openDesktop: "Ouvrir Agent-Native",
     downloadInstaller: "Télécharger l'installateur",
     downloadStarted: "Téléchargement démarré",

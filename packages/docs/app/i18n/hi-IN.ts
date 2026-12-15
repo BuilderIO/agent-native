@@ -2369,7 +2369,8 @@ const hiIN = {
   },
   downloadPage: {
     title: "Agent-Native डाउनलोड करें",
-    body: "meetings, design, presentations, data, scheduling, email और बहुत कुछ के लिए agentic apps आज़माएं — सब एक ही desktop app में।",
+    body: "Apple सिलिकॉन वाले Mac के लिए उपलब्ध है। Windows या Linux का वर्शन तैयार होने पर ईमेल पाने के लिए नीचे वेटलिस्ट में शामिल हों।",
+    joined: "आप वेटलिस्ट में हैं। वर्शन तैयार होने पर हम आपको ईमेल करेंगे।",
     openDesktop: "Agent-Native खोलें",
     downloadInstaller: "Installer डाउनलोड करें",
     downloadStarted: "डाउनलोड शुरू हो गया",
