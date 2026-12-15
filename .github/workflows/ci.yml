@@ -1339,10 +1339,36 @@ jobs:
 
   content-db-tests:
     name: Content DB tests
+    needs: [change-scope, content-db-slices]
+    if: ${{ always() && needs.change-scope.outputs.content_db == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every Content DB slice
+        env:
+          SLICES_RESULT: ${{ needs.content-db-slices.result }}
+        run: test "$SLICES_RESULT" = success
+
+  content-db-slices:
+    name: Content DB tests (${{ matrix.slice }})
     needs: change-scope
     if: needs.change-scope.outputs.content_db == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - slice: shard-1
+            shard: 1/4
+          - slice: shard-2
+            shard: 2/4
+          - slice: shard-3
+            shard: 3/4
+          - slice: shard-4
+            shard: 4/4
+          - slice: known-loss
+          - slice: locks
     permissions:
       contents: read
       packages: read
@@ -1378,30 +1404,31 @@ jobs:
           psql -v ON_ERROR_STOP=1 -h 127.0.0.1 -U postgres -d content_migration_test -c "CREATE DATABASE content_navigation_test"
 
       - name: Run Content DB tests
-        run: pnpm test:content-db
+        if: matrix.shard
+        run: pnpm test:content-db --shard=${{ matrix.shard }}
 
       # Main still fails these. They report every run without failing the PR
       # until the fix that drops their known-loss tag lands.
       - name: Report Content DB and acceptance tests main still fails
-        if: ${{ !cancelled() }}
+        if: matrix.slice == 'known-loss'
         continue-on-error: true
         run: pnpm test:content-db:known-loss
 
       - name: Install isolated PGlite test driver
-        if: ${{ !cancelled() }}
+        if: matrix.slice == 'locks'
         run: >-
           npm install --ignore-scripts --no-save
           --prefix "$RUNNER_TEMP/s2573-pglite"
           @electric-sql/pglite@0.5.8
 
       - name: Run PGlite lock and migration action semantics tests
-        if: ${{ !cancelled() }}
+        if: matrix.slice == 'locks'
         run: node scripts/test-content-database-lock-pglite.mjs
         env:
           S2573_PGLITE_INSTALL_PREFIX: ${{ runner.temp }}/s2573-pglite
 
       - name: Run Content PostgreSQL lock integration tests
-        if: ${{ !cancelled() }}
+        if: matrix.slice == 'locks'
         run: |
           pnpm test:content-db-postgres
           pnpm --filter content exec vitest run actions/query-content-database-items.navigation.postgres.integration.test.ts
