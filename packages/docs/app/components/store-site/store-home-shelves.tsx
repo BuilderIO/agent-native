@@ -8,13 +8,10 @@ import { Children, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 
 import { sitePathForLocale } from "../docs-locale";
-import { apps } from "./store-content";
+import { featuredApps, morePicks, homeRows } from "./store-content";
 import { ModTile, mods } from "./store-mods";
 import { storeDetailPath } from "./store-site-flag";
 import { AppRow, PromoTile, rowGrid, tint } from "./store-tiles";
-
-const byId = (ids: string[]) =>
-  ids.flatMap((id) => apps.find((app) => app.id === id) ?? []);
 
 const control =
   "grid size-10 cursor-pointer place-items-center rounded-full border border-solid border-[var(--b-border-default)] bg-transparent text-[var(--b-text-primary)] hover:bg-[var(--b-bg-raised)] disabled:cursor-default disabled:opacity-30";
@@ -91,26 +88,12 @@ export function FreeApps() {
   return (
     <div className="flex min-w-0 flex-col gap-6">
       <Rail itemClass="w-[82%] shrink-0 sm:w-[46%] lg:w-[32%]">
-        {byId([
-          "t3",
-          "figcraft",
-          "excalidraw",
-          "photocraft",
-          "mermaid",
-          "stackedit",
-        ]).map((app, index) => (
+        {[...featuredApps, ...morePicks].map((app, index) => (
           <PromoTile key={app.id} app={app} tintClass={tint(index)} />
         ))}
       </Rail>
       <div className={rowGrid}>
-        {byId([
-          "deckcraft",
-          "jsoncrack",
-          "filmcraft",
-          "squoosh",
-          "notecraft",
-          "jspaint",
-        ]).map((app, index) => (
+        {homeRows.map((app, index) => (
           <AppRow key={app.id} app={app} index={index} />
         ))}
       </div>

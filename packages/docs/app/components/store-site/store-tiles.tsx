@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router";
 
 import { sitePathForLocale } from "../docs-locale";
-import { type App, appScreenshots } from "./store-content";
+import { type App, appScreenshots, groupForApp } from "./store-content";
 import { CodeLight } from "./store-demo-hero";
 import { storeDetailPath } from "./store-site-flag";
 
@@ -21,7 +21,7 @@ export const tint = (index: number) => tints.at(index % tints.length) ?? "";
 
 const asset = "/store-preview/icons/";
 const pill =
-  "inline-flex shrink-0 items-center rounded-full px-3.5 py-1.5 text-sm font-medium";
+  "hidden @min-[330px]:inline-flex shrink-0 items-center rounded-full px-3.5 py-1.5 text-sm font-medium";
 
 export function appPath(app: App, locale: string) {
   return storeDetailPath(sitePathForLocale("/apps/store/" + app.id, locale));
@@ -65,7 +65,7 @@ export function TileFrame({
   return (
     <Link
       to={to}
-      className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] text-[var(--b-text-primary)] no-underline transition-shadow hover:no-underline hover:shadow-lg"
+      className="group @container flex min-w-0 flex-col overflow-hidden rounded-2xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] text-[var(--b-text-primary)] no-underline transition-shadow hover:no-underline hover:shadow-lg"
     >
       <div
         className={`relative aspect-[16/10] overflow-hidden bg-linear-to-br ${tintClass}`}
@@ -78,7 +78,7 @@ export function TileFrame({
           <p className="m-0 truncate text-xs text-[var(--b-text-secondary)]">
             {caption}
           </p>
-          <h3 className="m-0 truncate text-base font-semibold tracking-[-0.01em]">
+          <h3 className="m-0 [overflow-wrap:anywhere] text-base leading-tight font-semibold tracking-[-0.01em]">
             {name}
           </h3>
         </div>
@@ -121,7 +121,7 @@ export function PromoTile({ app, tintClass }: { app: App; tintClass: string }) {
         )
       }
       icon={<AppIcon app={app} size={40} />}
-      caption={app.category}
+      caption={t(`store.${groupForApp(app)}`)}
       name={app.name}
       action={
         <span
@@ -143,7 +143,7 @@ export function AppRow({ app, index }: { app: App; index: number }) {
   return (
     <Link
       to={appPath(app, locale)}
-      className="group flex min-w-0 items-center gap-3 rounded-xl p-2.5 text-[var(--b-text-primary)] no-underline transition-colors hover:bg-[var(--b-bg-raised)] hover:no-underline"
+      className="group @container flex min-w-0 items-center gap-3 rounded-xl p-2.5 text-[var(--b-text-primary)] no-underline transition-colors hover:bg-[var(--b-bg-raised)] hover:no-underline"
     >
       <span
         className={`grid size-14 shrink-0 place-items-center rounded-xl bg-linear-to-br ${tint(index)}`}
@@ -151,10 +151,10 @@ export function AppRow({ app, index }: { app: App; index: number }) {
         <AppIcon app={app} size={36} />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[15px] font-semibold tracking-[-0.01em]">
+        <span className="block [overflow-wrap:anywhere] text-[15px] font-semibold tracking-[-0.01em]">
           {app.name}
         </span>
-        <span className="block truncate text-sm text-[var(--b-text-secondary)]">
+        <span className="line-clamp-2 text-sm leading-snug text-[var(--b-text-secondary)]">
           {t(`store.summaries.${app.id}`)}
         </span>
       </span>

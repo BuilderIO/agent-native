@@ -104,7 +104,10 @@ export function StoreHome() {
         <GridInner className="flex flex-col items-center gap-[var(--spacing-6)] px-[var(--b-hero-px)] py-[var(--spacing-20)] text-center">
           <h2 className={heading}>{t("store.create")}</h2>
           <p className={body}>{t("store.framework")}</p>
-          <Link className={link} to={sitePathForLocale("/framework", locale)}>
+          <Link
+            className={link}
+            to={storeDetailPath(sitePathForLocale("/framework", locale))}
+          >
             {t("store.build")} <IconArrowRight size={18} aria-hidden />
           </Link>
         </GridInner>

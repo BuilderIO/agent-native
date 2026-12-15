@@ -23,10 +23,7 @@ export { mods };
 // The desktop app's own launcher icons for the apps the website has no Store
 // entry for.
 const desktopIcons: Partial<Record<ModAppId, string>> = {
-  calendar: "calendar",
-  mail: "mail",
   meetings: "meetings",
-  chat: "team-chat",
   tasks: "tasks",
   merge: "merge",
   docs: "docs",
