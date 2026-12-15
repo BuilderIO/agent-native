@@ -598,8 +598,8 @@ async function liveCopyMatchesSave(
       )
       SELECT content FROM saved
       WHERE saved_at >= COALESCE(
-        (SELECT MAX(saved_at) FROM saved WHERE saved_at <= (SELECT changed_at FROM live)),
-        (SELECT changed_at FROM live))
+        (SELECT MAX(saved_at) FROM saved WHERE saved_at <= (SELECT changed_at FROM live LIMIT 1)),
+        (SELECT changed_at FROM live LIMIT 1))
       ORDER BY saved_at DESC, id DESC LIMIT ?`,
     args: [documentId, ownerEmail, documentId, SAVED_VERSIONS_READ],
   });

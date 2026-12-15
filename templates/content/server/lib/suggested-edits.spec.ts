@@ -1115,7 +1115,7 @@ describe("accepting into the live copy", () => {
           if (sql.startsWith("SELECT id FROM content_database_items")) {
             return { rows: [] };
           }
-          if (sql.startsWith("SELECT content FROM document_versions")) {
+          if (sql.startsWith("WITH live AS")) {
             return {
               rows: savedVersions.map((content) => ({ content })),
             };
