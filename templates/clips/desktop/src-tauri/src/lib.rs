@@ -199,10 +199,13 @@ pub fn run() {
         }))
         .on_page_load(|webview, payload| {
             if matches!(payload.event(), tauri::webview::PageLoadEvent::Started) {
-                dictation_duck::page_loading(webview.label());
+                dictation_duck::webview_gone(webview.label());
             }
         })
         .on_window_event(|window, event| {
+            if matches!(event, tauri::WindowEvent::Destroyed) {
+                dictation_duck::webview_gone(window.label());
+            }
             if window.label() == "toolbar" {
                 match event {
                     tauri::WindowEvent::Moved(position) => {

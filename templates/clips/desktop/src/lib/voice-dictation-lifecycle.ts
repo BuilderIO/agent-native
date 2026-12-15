@@ -1,6 +1,7 @@
 export type DictationLifecyclePhase =
   | "initializing"
   | "capturing"
+  | "release-tail"
   | "finalizing"
   | "transcribing"
   | "processing"
@@ -224,7 +225,8 @@ const allowedTransitions: Record<
   readonly DictationLifecyclePhase[]
 > = {
   initializing: ["capturing", "failed", "cancelled"],
-  capturing: ["finalizing", "failed", "cancelled"],
+  capturing: ["release-tail", "finalizing", "failed", "cancelled"],
+  "release-tail": ["finalizing", "failed", "cancelled"],
   finalizing: [
     "transcribing",
     "processing",
@@ -259,6 +261,7 @@ export function isCurrentDictationRun(
 const listeningPhases = new Set<DictationLifecyclePhase>([
   "initializing",
   "capturing",
+  "release-tail",
 ]);
 
 export function createVoiceDictationLifecycle(

@@ -36,7 +36,13 @@ static INPUTS: Mutex<Inputs> = Mutex::new(Inputs {
 });
 
 /// Every dim not yet confirmed restored; every volume change holds this lock.
-static RECORDS: Mutex<Option<Vec<Dimmed>>> = Mutex::new(None);
+static OUTPUTS: Mutex<Option<Outputs>> = Mutex::new(None);
+
+#[derive(Default)]
+struct Outputs {
+    records: Vec<Dimmed>,
+    overrides: Vec<String>,
+}
 
 static RECORD_PATH: OnceLock<PathBuf> = OnceLock::new();
 
@@ -132,7 +138,7 @@ pub fn set_dictation_listening(webview: Webview, listening: bool) {
     std::thread::spawn(reconcile);
 }
 
-pub fn page_loading(webview: &str) {
+pub fn webview_gone(webview: &str) {
     if lock(&INPUTS).page_loading(webview) {
         std::thread::spawn(reconcile);
     }
@@ -168,56 +174,57 @@ pub fn init(app: &AppHandle) {
         }
     }
     reconcile();
+    #[cfg(target_os = "macos")]
+    platform::watch_outputs();
 }
 
 fn reconcile() {
-    let mut records = lock(&RECORDS);
+    let mut outputs = lock(&OUTPUTS);
     let want = lock(&INPUTS).wanted();
-    if records.is_none() {
-        let mut saved = Vec::new();
-        if !recover_with(&mut Live, &mut saved) {
-            return;
+    if let Some(active) = outputs.as_mut() {
+        reconcile_with(&mut Live, want, active);
+    } else {
+        let mut saved = Outputs::default();
+        if recover_with(&mut Live, &mut saved) {
+            if want {
+                reconcile_with(&mut Live, true, &mut saved);
+            }
+            *outputs = Some(saved);
         }
-        *records = Some(saved);
-        if !want {
-            return;
-        }
-    }
-    if let Some(records) = records.as_mut() {
-        reconcile_with(&mut Live, want, records);
     }
 }
 
-fn reconcile_with(sys: &mut impl System, want: bool, records: &mut Vec<Dimmed>) {
+fn reconcile_with(sys: &mut impl System, want: bool, outputs: &mut Outputs) {
+    let Outputs { records, overrides } = outputs;
     let output = if want { sys.default_output() } else { None };
     let mut restored_any = false;
     let mut stuck = false;
     let mut covered = false;
     let mut kept = Vec::new();
-    for record in std::mem::take(records) {
+    for mut record in std::mem::take(records) {
         let Some(device) = sys.device_for_uid(&record.uid) else {
+            if !want {
+                record.restore_failed = true;
+            }
             kept.push(record);
             continue;
         };
         let record = Dimmed { device, ..record };
-        if want
-            && !record.restore_failed
-            && output.is_none_or(|now| now.device == device)
-            && sys
-                .read(device)
-                .is_some_and(|now| should_restore(&record, now))
-        {
+        if want && !record.restore_failed && output.is_none_or(|now| now.device == device) {
             covered = true;
             kept.push(record);
             continue;
         }
         restored_any = true;
-        if let Some(failed) = restore(sys, record) {
+        if let Some(failed) = restore(sys, record, overrides) {
             stuck = true;
             kept.push(failed);
         }
     }
     *records = kept;
+    if !want {
+        overrides.clear();
+    }
     let dim_now = if !want || stuck || covered {
         None
     } else if restored_any {
@@ -226,7 +233,7 @@ fn reconcile_with(sys: &mut impl System, want: bool, records: &mut Vec<Dimmed>) 
         output
     };
     if let Some(current) = dim_now {
-        if let Some(record) = dim(sys, records, current) {
+        if let Some(record) = dim(sys, records, overrides, current) {
             records.push(record);
         }
     }
@@ -235,7 +242,8 @@ fn reconcile_with(sys: &mut impl System, want: bool, records: &mut Vec<Dimmed>) 
     }
 }
 
-fn recover_with(sys: &mut impl System, records: &mut Vec<Dimmed>) -> bool {
+fn recover_with(sys: &mut impl System, outputs: &mut Outputs) -> bool {
+    let records = &mut outputs.records;
     match sys.load() {
         Ok(saved) => *records = saved,
         Err(err) => {
@@ -251,14 +259,19 @@ fn recover_with(sys: &mut impl System, records: &mut Vec<Dimmed>) -> bool {
             records.len()
         );
     }
-    reconcile_with(sys, false, records);
+    reconcile_with(sys, false, outputs);
     true
 }
 
 /// The record to keep for a dim of `current`, or `None` when it was left
 /// alone. Nothing is written to the device until the dim is saved, so a
 /// crash at any point leaves a record of it.
-fn dim(sys: &mut impl System, records: &[Dimmed], current: OutputVolume) -> Option<Dimmed> {
+fn dim(
+    sys: &mut impl System,
+    records: &[Dimmed],
+    overrides: &[String],
+    current: OutputVolume,
+) -> Option<Dimmed> {
     let target = dim_target(current)?;
     let device = current.device;
     let Some(uid) = sys.uid(device) else {
@@ -267,6 +280,9 @@ fn dim(sys: &mut impl System, records: &[Dimmed], current: OutputVolume) -> Opti
         );
         return None;
     };
+    if overrides.contains(&uid) || records.iter().any(|record| record.uid == uid) {
+        return None;
+    }
     let mut record = Dimmed {
         device,
         uid,
@@ -299,14 +315,16 @@ fn dim(sys: &mut impl System, records: &[Dimmed], current: OutputVolume) -> Opti
         return None;
     }
     if let Some(now) = sys.read(device) {
-        record.dimmed_to = now.scalar;
+        if !now.muted && now.scalar < current.scalar {
+            record.dimmed_to = now.scalar;
+        }
     }
     Some(record)
 }
 
 /// `None` once the output is back or the user changed it; otherwise the
 /// record to try again.
-fn restore(sys: &mut impl System, state: Dimmed) -> Option<Dimmed> {
+fn restore(sys: &mut impl System, state: Dimmed, overrides: &mut Vec<String>) -> Option<Dimmed> {
     let device = state.device;
     let Some(now) = sys.read(device) else {
         eprintln!(
@@ -318,6 +336,9 @@ fn restore(sys: &mut impl System, state: Dimmed) -> Option<Dimmed> {
         });
     };
     if !should_restore(&state, now) {
+        if !state.restore_failed {
+            overrides.push(state.uid);
+        }
         eprintln!(
             "[clips-tray] dictation dim: output changed since the dim, leaving it (device {device})"
         );
@@ -478,6 +499,12 @@ mod platform {
 
     #[link(name = "CoreAudio", kind = "framework")]
     extern "C" {
+        fn AudioObjectAddPropertyListener(
+            object: u32,
+            address: *const PropertyAddress,
+            listener: extern "C" fn(u32, u32, *const PropertyAddress, *mut c_void) -> i32,
+            context: *mut c_void,
+        ) -> i32;
         fn AudioObjectHasProperty(object: u32, address: *const PropertyAddress) -> u8;
         fn AudioObjectGetPropertyData(
             object: u32,
@@ -515,6 +542,34 @@ mod platform {
             data_size: u32,
             data: *const c_void,
         ) -> i32;
+    }
+
+    pub fn watch_outputs() {
+        extern "C" fn changed(_: u32, _: u32, _: *const PropertyAddress, _: *mut c_void) -> i32 {
+            if let Err(err) = std::thread::Builder::new().spawn(super::reconcile) {
+                eprintln!("[clips-tray] dictation dim: output change failed: {err}");
+            }
+            0
+        }
+
+        for selector in [DEFAULT_OUTPUT_DEVICE, fourcc(b"dev#")] {
+            let address = PropertyAddress {
+                selector,
+                scope: SCOPE_GLOBAL,
+                element: ELEMENT_MAIN,
+            };
+            let status = unsafe {
+                AudioObjectAddPropertyListener(
+                    SYSTEM_OBJECT,
+                    &address,
+                    changed,
+                    std::ptr::null_mut(),
+                )
+            };
+            if status != 0 {
+                eprintln!("[clips-tray] dictation dim: cannot watch outputs ({status})");
+            }
+        }
     }
 
     fn default_output_device() -> Option<u32> {
@@ -758,6 +813,8 @@ mod tests {
         ignore_unmute: bool,
         refuse_load: bool,
         lose_volume_readback: bool,
+        delay_volume: bool,
+        pending_volume: Option<f32>,
         refuse_save: bool,
         blind: bool,
         saved: Vec<Dimmed>,
@@ -840,7 +897,11 @@ mod tests {
             self.calls.push(format!("volume {device} {scalar}"));
             match self.devices.get_mut(&device) {
                 Some(d) => {
-                    d.scalar = scalar;
+                    if self.delay_volume {
+                        self.pending_volume = Some(scalar);
+                    } else {
+                        d.scalar = scalar;
+                    }
                     self.blind = self.lose_volume_readback;
                     true
                 }
@@ -928,12 +989,12 @@ mod tests {
         let mut sys = Fake::with(&[(7, "hdmi", 0.5)]);
         sys.devices.get_mut(&7).expect("hdmi").has_mute = false;
         sys.lose_volume_readback = true;
-        let mut records = Vec::new();
-        reconcile_with(&mut sys, true, &mut records);
+        let mut outputs = Outputs::default();
+        reconcile_with(&mut sys, true, &mut outputs);
         assert_eq!(sys.devices[&7].scalar, 0.1);
         sys.blind = false;
         sys.devices.get_mut(&7).expect("hdmi").scalar = 0.7;
-        reconcile_with(&mut sys, false, &mut records);
+        reconcile_with(&mut sys, false, &mut outputs);
         assert_eq!(sys.devices[&7].scalar, 0.7);
         assert_eq!(sys.saved, []);
     }
@@ -984,8 +1045,8 @@ mod tests {
     #[test]
     fn leaves_the_sound_alone_when_not_wanted() {
         let mut sys = Fake::with(&[(7, "speakers", 0.5)]);
-        let mut records = Vec::new();
-        reconcile_with(&mut sys, false, &mut records);
+        let mut outputs = Outputs::default();
+        reconcile_with(&mut sys, false, &mut outputs);
         assert!(!sys.muted(7));
         assert!(sys.calls.is_empty());
     }
@@ -993,21 +1054,21 @@ mod tests {
     #[test]
     fn retries_a_failed_unmute_before_the_next_dictation() {
         let mut sys = Fake::with(&[(7, "speakers", 0.5), (9, "headphones", 0.4)]);
-        let mut records = Vec::new();
-        reconcile_with(&mut sys, true, &mut records);
+        let mut outputs = Outputs::default();
+        reconcile_with(&mut sys, true, &mut outputs);
         sys.refuse_unmute = true;
-        reconcile_with(&mut sys, false, &mut records);
+        reconcile_with(&mut sys, false, &mut outputs);
         assert!(sys.muted(7));
-        assert!(records.iter().all(|d| d.restore_failed));
+        assert!(outputs.records.iter().all(|d| d.restore_failed));
 
         sys.refuse_unmute = false;
         sys.default = 9;
-        reconcile_with(&mut sys, true, &mut records);
+        reconcile_with(&mut sys, true, &mut outputs);
         assert!(!sys.muted(7), "the failed unmute was retried");
         assert!(sys.muted(9), "the new dictation muted the current output");
-        assert_eq!(uids(&records), ["headphones"]);
+        assert_eq!(uids(&outputs.records), ["headphones"]);
 
-        reconcile_with(&mut sys, false, &mut records);
+        reconcile_with(&mut sys, false, &mut outputs);
         assert!(!sys.muted(9));
         assert_eq!(sys.saved, []);
     }
@@ -1015,14 +1076,14 @@ mod tests {
     #[test]
     fn a_successful_retry_on_the_same_output_still_mutes_the_next_dictation() {
         let mut sys = Fake::with(&[(7, "speakers", 0.5)]);
-        let mut records = Vec::new();
-        reconcile_with(&mut sys, true, &mut records);
+        let mut outputs = Outputs::default();
+        reconcile_with(&mut sys, true, &mut outputs);
         sys.refuse_unmute = true;
-        reconcile_with(&mut sys, false, &mut records);
+        reconcile_with(&mut sys, false, &mut outputs);
         sys.refuse_unmute = false;
-        reconcile_with(&mut sys, true, &mut records);
+        reconcile_with(&mut sys, true, &mut outputs);
         assert!(sys.muted(7));
-        reconcile_with(&mut sys, false, &mut records);
+        reconcile_with(&mut sys, false, &mut outputs);
         assert!(!sys.muted(7));
         assert_eq!(sys.saved, []);
     }
@@ -1030,31 +1091,31 @@ mod tests {
     #[test]
     fn mutes_nothing_more_while_a_failed_unmute_still_fails() {
         let mut sys = Fake::with(&[(7, "speakers", 0.5), (9, "headphones", 0.4)]);
-        let mut records = Vec::new();
-        reconcile_with(&mut sys, true, &mut records);
+        let mut outputs = Outputs::default();
+        reconcile_with(&mut sys, true, &mut outputs);
         sys.refuse_unmute = true;
-        reconcile_with(&mut sys, false, &mut records);
+        reconcile_with(&mut sys, false, &mut outputs);
         sys.default = 9;
-        reconcile_with(&mut sys, true, &mut records);
+        reconcile_with(&mut sys, true, &mut outputs);
         assert!(sys.muted(7));
         assert!(!sys.muted(9));
-        assert_eq!(uids(&records), ["speakers"]);
+        assert_eq!(uids(&outputs.records), ["speakers"]);
     }
 
     #[test]
     fn never_writes_to_an_output_it_cannot_read() {
         let mut sys = Fake::with(&[(7, "speakers", 0.5)]);
-        let mut records = Vec::new();
-        reconcile_with(&mut sys, true, &mut records);
+        let mut outputs = Outputs::default();
+        reconcile_with(&mut sys, true, &mut outputs);
         sys.blind = true;
         let writes = sys.writes();
-        reconcile_with(&mut sys, false, &mut records);
+        reconcile_with(&mut sys, false, &mut outputs);
         assert_eq!(sys.writes(), writes, "no write without a read");
         assert!(sys.muted(7));
         assert!(sys.saved.iter().all(|d| d.restore_failed));
 
         sys.blind = false;
-        reconcile_with(&mut sys, false, &mut records);
+        reconcile_with(&mut sys, false, &mut outputs);
         assert!(!sys.muted(7));
         assert_eq!(sys.saved, []);
     }
@@ -1062,15 +1123,15 @@ mod tests {
     #[test]
     fn keeps_the_record_until_the_unmute_reads_back() {
         let mut sys = Fake::with(&[(7, "speakers", 0.5)]);
-        let mut records = Vec::new();
-        reconcile_with(&mut sys, true, &mut records);
+        let mut outputs = Outputs::default();
+        reconcile_with(&mut sys, true, &mut outputs);
         sys.ignore_unmute = true;
-        reconcile_with(&mut sys, false, &mut records);
+        reconcile_with(&mut sys, false, &mut outputs);
         assert!(sys.muted(7));
         assert_eq!(uids(&sys.saved), ["speakers"]);
 
         sys.ignore_unmute = false;
-        reconcile_with(&mut sys, false, &mut records);
+        reconcile_with(&mut sys, false, &mut outputs);
         assert!(!sys.muted(7));
         assert_eq!(sys.saved, []);
     }
@@ -1078,13 +1139,13 @@ mod tests {
     #[test]
     fn saves_the_dim_before_muting_and_clears_it_after_the_restore() {
         let mut sys = Fake::with(&[(7, "speakers", 0.5)]);
-        let mut records = Vec::new();
-        reconcile_with(&mut sys, true, &mut records);
+        let mut outputs = Outputs::default();
+        reconcile_with(&mut sys, true, &mut outputs);
         assert_eq!(sys.calls.first().map(String::as_str), Some("save 1"));
         assert_eq!(sys.calls.get(1).map(String::as_str), Some("mute 7 true"));
         assert_eq!(uids(&sys.saved), ["speakers"]);
 
-        reconcile_with(&mut sys, false, &mut records);
+        reconcile_with(&mut sys, false, &mut outputs);
         assert_eq!(sys.saved, []);
     }
 
@@ -1092,56 +1153,76 @@ mod tests {
     fn leaves_the_output_alone_when_the_dim_cannot_be_saved() {
         let mut sys = Fake::with(&[(7, "speakers", 0.5)]);
         sys.refuse_save = true;
-        let mut records = Vec::new();
-        reconcile_with(&mut sys, true, &mut records);
+        let mut outputs = Outputs::default();
+        reconcile_with(&mut sys, true, &mut outputs);
         assert_eq!(sys.writes(), 0);
-        assert_eq!(records, []);
+        assert_eq!(outputs.records, []);
 
         let mut sys = Fake::with(&[(7, "", 0.5)]);
-        reconcile_with(&mut sys, true, &mut records);
+        reconcile_with(&mut sys, true, &mut outputs);
         assert_eq!(
             sys.writes(),
             0,
             "a device without a UID can't be found again"
         );
-        assert_eq!(records, []);
+        assert_eq!(outputs.records, []);
     }
 
     #[test]
     fn finds_the_device_again_by_uid_after_core_audio_renumbers_them() {
         let mut sys = Fake::with(&[(7, "speakers", 0.5), (8, "usb", 0.5)]);
-        let mut records = Vec::new();
-        reconcile_with(&mut sys, true, &mut records);
+        let mut outputs = Outputs::default();
+        reconcile_with(&mut sys, true, &mut outputs);
         sys.renumber(&[(7, 31), (8, 7)]);
         sys.devices.get_mut(&7).expect("usb").muted = true;
 
-        reconcile_with(&mut sys, false, &mut records);
+        reconcile_with(&mut sys, false, &mut outputs);
         assert!(!sys.muted(31), "the speakers, under their new number");
         assert!(sys.muted(7), "the device that took their old number");
         assert_eq!(sys.saved, []);
     }
 
     #[test]
+    fn follows_output_changes_without_muting_a_manual_override_again() {
+        let mut sys = Fake::with(&[(7, "airpods", 0.5), (8, "speakers", 0.6)]);
+        let mut outputs = Outputs::default();
+        reconcile_with(&mut sys, true, &mut outputs);
+        sys.devices.get_mut(&7).expect("airpods").muted = false;
+        sys.default = 8;
+        reconcile_with(&mut sys, true, &mut outputs);
+        assert!(sys.muted(8));
+        sys.default = 7;
+        reconcile_with(&mut sys, true, &mut outputs);
+        assert!(!sys.muted(8));
+        assert!(!sys.muted(7));
+        reconcile_with(&mut sys, false, &mut outputs);
+        reconcile_with(&mut sys, true, &mut outputs);
+        assert!(sys.muted(7));
+    }
+
+    #[test]
     fn keeps_an_unplugged_output_on_record_and_restores_it_when_it_returns() {
         let mut sys = Fake::with(&[(7, "airpods", 0.5), (8, "speakers", 0.6)]);
-        let mut records = Vec::new();
-        reconcile_with(&mut sys, true, &mut records);
+        let mut outputs = Outputs::default();
+        reconcile_with(&mut sys, true, &mut outputs);
         let airpods = sys.devices.remove(&7).expect("airpods");
         sys.default = 8;
-        reconcile_with(&mut sys, false, &mut records);
+        reconcile_with(&mut sys, true, &mut outputs);
+        assert!(sys.muted(8));
+        reconcile_with(&mut sys, false, &mut outputs);
         assert_eq!(uids(&sys.saved), ["airpods"]);
 
-        reconcile_with(&mut sys, true, &mut records);
+        reconcile_with(&mut sys, true, &mut outputs);
         assert!(
             sys.muted(8),
             "the unplugged output doesn't hold up the next dictation"
         );
-        reconcile_with(&mut sys, false, &mut records);
+        reconcile_with(&mut sys, false, &mut outputs);
         assert!(!sys.muted(8));
         assert_eq!(uids(&sys.saved), ["airpods"]);
 
         sys.devices.insert(40, airpods);
-        reconcile_with(&mut sys, false, &mut records);
+        reconcile_with(&mut sys, false, &mut outputs);
         assert!(!sys.muted(40), "unmuted once it's back");
         assert_eq!(sys.saved, []);
     }
@@ -1149,25 +1230,25 @@ mod tests {
     #[test]
     fn mutes_an_unplugged_output_that_comes_back_unmuted() {
         let mut sys = Fake::with(&[(7, "airpods", 0.5), (8, "speakers", 0.6)]);
-        let mut records = Vec::new();
-        reconcile_with(&mut sys, true, &mut records);
+        let mut outputs = Outputs::default();
+        reconcile_with(&mut sys, true, &mut outputs);
         let mut airpods = sys.devices.remove(&7).expect("airpods");
         sys.default = 8;
-        reconcile_with(&mut sys, false, &mut records);
+        reconcile_with(&mut sys, false, &mut outputs);
 
         airpods.muted = false;
         sys.devices.insert(40, airpods);
         sys.default = 40;
-        reconcile_with(&mut sys, true, &mut records);
+        reconcile_with(&mut sys, true, &mut outputs);
         assert!(sys.muted(40));
-        reconcile_with(&mut sys, false, &mut records);
+        reconcile_with(&mut sys, false, &mut outputs);
         assert!(!sys.muted(40));
         assert_eq!(sys.saved, []);
     }
 
     fn crashed_mid_dictation(sys: &mut Fake) {
-        let mut records = Vec::new();
-        reconcile_with(sys, true, &mut records);
+        let mut outputs = Outputs::default();
+        reconcile_with(sys, true, &mut outputs);
         assert!(!sys.saved.is_empty());
         sys.renumber(&[(7, 31)]);
         sys.default = 31;
@@ -1178,10 +1259,24 @@ mod tests {
         let mut sys = Fake::with(&[(7, "speakers", 0.5)]);
         crashed_mid_dictation(&mut sys);
 
-        let mut records = Vec::new();
-        recover_with(&mut sys, &mut records);
+        let mut outputs = Outputs::default();
+        recover_with(&mut sys, &mut outputs);
         assert!(!sys.muted(31), "found again by UID under its new id");
-        assert_eq!(records, []);
+        assert_eq!(outputs.records, []);
+        assert_eq!(sys.saved, []);
+    }
+
+    #[test]
+    fn restores_a_delayed_volume_write_after_a_crash() {
+        let mut sys = Fake::with(&[(7, "hdmi", 0.5)]);
+        sys.devices.get_mut(&7).expect("hdmi").has_mute = false;
+        sys.delay_volume = true;
+        crashed_mid_dictation(&mut sys);
+        sys.delay_volume = false;
+        let target = sys.pending_volume.take().expect("delayed write");
+        sys.devices.get_mut(&31).expect("hdmi").scalar = target;
+        recover_with(&mut sys, &mut Outputs::default());
+        assert_eq!(sys.devices[&31].scalar, 0.5);
         assert_eq!(sys.saved, []);
     }
 
@@ -1193,8 +1288,8 @@ mod tests {
         assert!(!sys.muted(31));
         assert_eq!(sys.devices[&31].scalar, 0.1);
 
-        let mut records = Vec::new();
-        recover_with(&mut sys, &mut records);
+        let mut outputs = Outputs::default();
+        recover_with(&mut sys, &mut outputs);
         assert_eq!(sys.devices[&31].scalar, 0.5);
         assert_eq!(sys.saved, []);
     }
@@ -1205,8 +1300,8 @@ mod tests {
         crashed_mid_dictation(&mut sys);
         sys.devices.get_mut(&31).expect("speakers").scalar = 0.75;
 
-        let mut records = Vec::new();
-        recover_with(&mut sys, &mut records);
+        let mut outputs = Outputs::default();
+        recover_with(&mut sys, &mut outputs);
         assert!(sys.muted(31), "muted again at a volume they chose");
         assert_eq!(sys.saved, []);
 
@@ -1214,7 +1309,7 @@ mod tests {
         crashed_mid_dictation(&mut sys);
         sys.devices.get_mut(&31).expect("speakers").muted = false;
         let calls = sys.calls.len();
-        recover_with(&mut sys, &mut records);
+        recover_with(&mut sys, &mut outputs);
         assert!(!sys.calls[calls..]
             .iter()
             .any(|call| call.starts_with("mute")));
@@ -1224,13 +1319,13 @@ mod tests {
     #[test]
     fn keeps_at_launch_a_crashed_run_dim_whose_output_is_not_connected() {
         let mut sys = Fake::with(&[(7, "airpods", 0.5), (8, "speakers", 0.5)]);
-        let mut records = Vec::new();
-        reconcile_with(&mut sys, true, &mut records);
+        let mut outputs = Outputs::default();
+        reconcile_with(&mut sys, true, &mut outputs);
         sys.devices.remove(&7);
 
-        let mut records = Vec::new();
-        recover_with(&mut sys, &mut records);
-        assert_eq!(uids(&records), ["airpods"]);
+        let mut outputs = Outputs::default();
+        recover_with(&mut sys, &mut outputs);
+        assert_eq!(uids(&outputs.records), ["airpods"]);
         assert_eq!(uids(&sys.saved), ["airpods"]);
         assert!(!sys.muted(8));
     }
@@ -1240,11 +1335,11 @@ mod tests {
         let mut sys = Fake::with(&[(7, "speakers", 0.5)]);
         crashed_mid_dictation(&mut sys);
         sys.refuse_load = true;
-        let mut records = Vec::new();
-        recover_with(&mut sys, &mut records);
+        let mut outputs = Outputs::default();
+        recover_with(&mut sys, &mut outputs);
         assert_eq!(uids(&sys.saved), ["speakers"]);
         sys.refuse_load = false;
-        recover_with(&mut sys, &mut records);
+        recover_with(&mut sys, &mut outputs);
         assert!(!sys.muted(31));
         assert_eq!(sys.saved, []);
     }
@@ -1255,13 +1350,13 @@ mod tests {
         crashed_mid_dictation(&mut sys);
         sys.refuse_unmute = true;
 
-        let mut records = Vec::new();
-        recover_with(&mut sys, &mut records);
+        let mut outputs = Outputs::default();
+        recover_with(&mut sys, &mut outputs);
         assert!(sys.muted(31));
         assert!(sys.saved.iter().all(|d| d.restore_failed));
 
         sys.refuse_unmute = false;
-        reconcile_with(&mut sys, false, &mut records);
+        reconcile_with(&mut sys, false, &mut outputs);
         assert!(!sys.muted(31));
         assert_eq!(sys.saved, []);
     }

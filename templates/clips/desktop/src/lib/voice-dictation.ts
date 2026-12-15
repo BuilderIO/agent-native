@@ -2368,6 +2368,7 @@ export function installDesktopVoiceDictation(
     } else {
       stopAndFinalize(target);
     }
+    lifecycle.transition(target.runId, "finalizing");
   };
 
   const stop = (heldMs?: number) => {
@@ -2440,7 +2441,12 @@ export function installDesktopVoiceDictation(
         current.kind === "whisper" ||
         current.kind === "parakeet"
       ) {
-        transitionRun(current.runId, "finalizing", "processing", "finalizing");
+        transitionRun(
+          current.runId,
+          "release-tail",
+          "processing",
+          "finalizing",
+        );
         stopMeter(current);
         const target = current;
         // Released now, though still recording: a press during the tail
@@ -2465,7 +2471,12 @@ export function installDesktopVoiceDictation(
         if (session === current) session = null;
         lingeringSession = lingering;
         releaseStart(current.runId);
-        transitionRun(current.runId, "finalizing", "processing", "finalizing");
+        transitionRun(
+          current.runId,
+          "release-tail",
+          "processing",
+          "finalizing",
+        );
         stopMeter(lingering);
         if (lingering.stream) {
           lingering.stream.getTracks().forEach((track) => {
@@ -2492,6 +2503,7 @@ export function installDesktopVoiceDictation(
             return;
           }
           stopTracks(lingering);
+          lifecycle.transition(lingering.runId, "finalizing");
           const finalText = lingering.browserTranscript.trim();
           lingering.browserTranscript = "";
           logDictationTiming(
