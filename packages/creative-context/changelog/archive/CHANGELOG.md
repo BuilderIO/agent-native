@@ -1,3 +1,10 @@
+## 0.7.19
+
+### Patch Changes
+
+- 56404c7: Restore Creative context as a Share tab and compact its submission controls.
+- Release all public npm packages with a patch version bump.
+
 ## 0.7.18
 
 ### Patch Changes
