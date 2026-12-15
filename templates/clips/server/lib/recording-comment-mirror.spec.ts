@@ -214,6 +214,270 @@ function unlockedFor(recordingId: string): Headers {
 }
 
 describe("Clips comments in the review kit", () => {
+  const firstImage = {
+    url: "https://cdn.builder.io/api/v1/image/first",
+    name: "First frame",
+    contentType: "image/png",
+  };
+  const secondImage = {
+    url: "https://cdn.builder.io/api/v1/image/second",
+    name: "Second frame",
+  };
+
+  it("lists image-only threads and replies at the original frame and checks images on retry", async () => {
+    const recordingId = "rec-images";
+    await createRecording(recordingId, { shares: [[VIEWER, "viewer"]] });
+    const sent = emails.sendRecordingCommentEmails.mock.calls.length;
+    const args = {
+      recordingId,
+      videoTimestampMs: 12542,
+      attachments: [firstImage],
+      idempotencyKey: "mirror-image-key-0001",
+    };
+    const root = await as(OWNER, () => addComment.run(args));
+    const replyArgs = {
+      commentId: root.id,
+      content: "",
+      attachments: [secondImage],
+      idempotencyKey: "mirror-image-key-0002",
+    };
+    const reply = await as(VIEWER, () => replyToComment.run(replyArgs));
+    expect(await as(OWNER, () => addComment.run(args))).toMatchObject({
+      id: root.id,
+      repeated: true,
+    });
+    expect(await as(VIEWER, () => replyToComment.run(replyArgs))).toMatchObject(
+      {
+        id: reply.id,
+        repeated: true,
+      },
+    );
+    await expect(
+      as(OWNER, () => addComment.run({ ...args, attachments: [secondImage] })),
+    ).rejects.toMatchObject({ errorCode: "comment_key_used", statusCode: 409 });
+    await expect(
+      as(VIEWER, () =>
+        replyToComment.run({ ...replyArgs, attachments: [firstImage] }),
+      ),
+    ).rejects.toMatchObject({ errorCode: "comment_key_used", statusCode: 409 });
+    expect(emails.sendRecordingCommentEmails.mock.calls.length).toBe(sent + 2);
+    const { comments } = await as(VIEWER, () =>
+      listComments.run({ recordingId }),
+    );
+    expect(comments).toHaveLength(2);
+    expect(comments).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          id: root.id,
+          content: "",
+          videoTimestampMs: 12542,
+          attachments: [firstImage],
+        }),
+        expect.objectContaining({
+          id: reply.id,
+          parentId: root.id,
+          content: "",
+          videoTimestampMs: 12542,
+          attachments: [secondImage],
+        }),
+      ]),
+    );
+  });
+
+  it("edits text and images independently without clearing mentions or emptying a comment", async () => {
+    const recordingId = "rec-image-edit";
+    await createRecording(recordingId, { shares: [[VIEWER, "viewer"]] });
+    const args = {
+      recordingId,
+      content: "Hi @Member",
+      mentions: [{ email: MEMBER, name: "Member" }],
+      attachments: [firstImage],
+      idempotencyKey: "mirror-image-edit-key-0001",
+    };
+    const { id } = await as(OWNER, () => addComment.run(args));
+    await expect(
+      as(OWNER, () =>
+        addComment.run({
+          ...args,
+          mentions: [{ email: MEMBER.toUpperCase(), name: "New name" }],
+        }),
+      ),
+    ).resolves.toMatchObject({ id, repeated: true });
+    const edit = (args: object) =>
+      as(OWNER, () => updateComment.run({ id, ...args }));
+    await expect(
+      as(VIEWER, () => updateComment.run({ id, attachments: [] })),
+    ).rejects.toThrow("Only the comment author");
+    await expect(edit({ attachments: [secondImage] })).resolves.toMatchObject({
+      content: "Hi @Member",
+      attachments: [secondImage],
+    });
+    expect(await stored(id)).toMatchObject({
+      body: "Hi @Member",
+      mentions: [{ email: MEMBER, label: "Member" }],
+      metadata: { attachments: [secondImage] },
+    });
+    await expect(edit({ content: "" })).resolves.toMatchObject({
+      content: "",
+      attachments: [secondImage],
+    });
+    const imageOnly = await stored(id);
+    expect(imageOnly).toMatchObject({
+      body: "",
+      mentions: [],
+      metadata: { attachments: [secondImage] },
+    });
+    await expect(edit({ attachments: [] })).rejects.toMatchObject({
+      errorCode: "empty_comment",
+    });
+    expect(await stored(id)).toEqual(imageOnly);
+    await expect(
+      edit({ content: "Just text", attachments: [] }),
+    ).resolves.toMatchObject({
+      content: "Just text",
+      attachments: [],
+    });
+    expect((await stored(id))?.metadata?.attachments).toBeUndefined();
+    await expect(edit({ content: "  " })).rejects.toMatchObject({
+      errorCode: "empty_comment",
+    });
+    expect((await stored(id))?.body).toBe("Just text");
+  });
+
+  it("refuses empty submissions and lists only images the kit still accepts", async () => {
+    const recordingId = "rec-image-validation";
+    await createRecording(recordingId);
+    const hidden = {
+      url: "https://untrusted.example.test/old.png",
+      name: "Old",
+    };
+    await expect(
+      as(OWNER, () => addComment.run({ recordingId, content: "  " })),
+    ).rejects.toMatchObject({ errorCode: "empty_comment" });
+    const args = {
+      recordingId,
+      content: "Caption",
+      attachments: [firstImage, hidden],
+      idempotencyKey: "mirror-partial-images-0001",
+    };
+    await expect(as(OWNER, () => addComment.run(args))).rejects.toMatchObject({
+      errorCode: "invalid_comment_image",
+    });
+    expect(await kitRows(recordingId)).toHaveLength(0);
+    const { id } = await as(OWNER, () =>
+      addComment.run({ ...args, attachments: [firstImage] }),
+    );
+    const original = await stored(id);
+    expect(original?.metadata).toEqual({ attachments: [firstImage] });
+    await expect(
+      as(OWNER, () =>
+        updateComment.run({ id, content: "Changed", attachments: [hidden] }),
+      ),
+    ).rejects.toMatchObject({ errorCode: "invalid_comment_image" });
+    expect(await stored(id)).toEqual(original);
+    await expect(
+      as(OWNER, () =>
+        replyToComment.run({
+          commentId: id,
+          content: "Caption",
+          attachments: [firstImage, hidden],
+        }),
+      ),
+    ).rejects.toMatchObject({ errorCode: "invalid_comment_image" });
+    expect(await kitRows(recordingId)).toHaveLength(1);
+    await expect(
+      as(OWNER, () => addComment.run({ ...args, attachments: [] })),
+    ).rejects.toMatchObject({ errorCode: "comment_key_used", statusCode: 409 });
+    await expect(
+      as(OWNER, () =>
+        replyToComment.run({ commentId: id, attachments: [hidden] }),
+      ),
+    ).rejects.toMatchObject({ errorCode: "invalid_comment_image" });
+    await getDbExec().execute({
+      sql: "UPDATE agent_review_comments SET metadata_json = ? WHERE id = ?",
+      args: [
+        JSON.stringify({ attachments: [firstImage, hidden], other: "private" }),
+        id,
+      ],
+    });
+    const listed = await as(OWNER, () => listComments.run({ recordingId }));
+    expect(listed.comments).toMatchObject([
+      { id, content: "Caption", attachments: [firstImage] },
+    ]);
+    expect(listed.comments[0]).not.toHaveProperty("metadata");
+    await expect(
+      as(OWNER, () => updateComment.run({ id, attachments: [] })),
+    ).resolves.toMatchObject({
+      attachments: [],
+    });
+    expect((await stored(id))?.metadata).toEqual({
+      attachments: [hidden],
+      other: "private",
+    });
+    await expect(
+      as(OWNER, () => updateComment.run({ id, content: "" })),
+    ).rejects.toMatchObject({ errorCode: "empty_comment" });
+    await expect(
+      as(OWNER, () => updateComment.run({ id, content: "", attachments: [] })),
+    ).rejects.toMatchObject({ errorCode: "empty_comment" });
+    expect(await stored(id)).toMatchObject({
+      body: "Caption",
+      metadata: { attachments: [hidden] },
+    });
+  });
+
+  it("recognizes an identical image retry even when storage has changed", async () => {
+    const recordingId = "rec-retry-old-image";
+    await createRecording(recordingId);
+    const args = {
+      recordingId,
+      attachments: [{ url: firstImage.url }],
+      idempotencyKey: "mirror-image-old-0001",
+    };
+    const { id } = await as(OWNER, () => addComment.run(args));
+    const upload = {
+      url: "https://uploads.example.test/frame.png",
+      provider: "s3",
+      contentType: "image/png",
+    };
+    await getDbExec().execute({
+      sql: "UPDATE agent_review_comments SET metadata_json = ? WHERE id = ?",
+      args: [
+        JSON.stringify({ attachments: [{ ...upload, name: "image" }] }),
+        id,
+      ],
+    });
+    const sent = emails.sendRecordingCommentEmails.mock.calls.length;
+    await expect(
+      as(OWNER, () => addComment.run({ ...args, attachments: [upload] })),
+    ).resolves.toMatchObject({ id, repeated: true });
+    await expect(
+      as(OWNER, () =>
+        addComment.run({
+          ...args,
+          attachments: [{ ...upload, name: "Another" }],
+        }),
+      ),
+    ).rejects.toMatchObject({ errorCode: "comment_key_used" });
+    expect(emails.sendRecordingCommentEmails.mock.calls.length).toBe(sent);
+  });
+
+  it("keeps older comments readable when attachments were stored as an object", async () => {
+    const recordingId = "rec-legacy-image-shape";
+    await createRecording(recordingId);
+    const { id } = await as(OWNER, () =>
+      addComment.run({ recordingId, content: "Older caption" }),
+    );
+    await getDbExec().execute({
+      sql: "UPDATE agent_review_comments SET metadata_json = ? WHERE id = ?",
+      args: [JSON.stringify({ attachments: firstImage }), id],
+    });
+    const listed = await as(OWNER, () => listComments.run({ recordingId }));
+    expect(listed.comments).toMatchObject([
+      { id, content: "Older caption", attachments: [] },
+    ]);
+  });
+
   it("reads and writes every comment action through the kit and leaves recording_comments alone", async () => {
     await createRecording("rec-actions", { shares: [[VIEWER, "viewer"]] });
     const root = await as(OWNER, () =>
@@ -357,6 +621,9 @@ describe("Clips comments in the review kit", () => {
     expect(await kitRows("rec-repeat")).toEqual(before);
     expect(emails.sendRecordingCommentEmails.mock.calls.length).toBe(sent + 1);
 
+    await expect(
+      as(OWNER, () => addComment.run({ ...args, attachments: [firstImage] })),
+    ).rejects.toMatchObject({ errorCode: "comment_key_used", statusCode: 409 });
     await expect(
       as(OWNER, () => addComment.run({ ...args, content: "Something else" })),
     ).rejects.toMatchObject({
@@ -712,6 +979,47 @@ describe("Clips' comment access through the review kit", () => {
       shares: [[VIEWER, "viewer"]],
     });
     const unlocked = unlockedFor("acc-password");
+
+    const url = "https://cdn.builder.io/api/v1/image/shared";
+    await as(OWNER, () =>
+      addComment.run({
+        recordingId: "acc-password",
+        attachments: [
+          {
+            url,
+            name: "Screenshot for person@example.test.png",
+            provider: "builder",
+          },
+        ],
+      }),
+    );
+    const listed = await as(null, () =>
+      listComments.run(
+        { recordingId: "acc-password" },
+        context(null, unlocked),
+      ),
+    );
+    expect(listed.comments).toMatchObject([
+      { content: "", attachments: [{ url, name: "image" }] },
+    ]);
+    const publicReview = await as(null, () =>
+      (listReviewComments as unknown as Runnable).run(
+        { resourceType: "recording", resourceId: "acc-password" },
+        context(null, unlocked),
+      ),
+    );
+    expect(publicReview).toMatchObject({
+      comments: [{ metadata: { attachments: [{ url, name: "image" }] } }],
+    });
+    const ownerList = await as(OWNER, () =>
+      listComments.run({ recordingId: "acc-password" }, context(OWNER)),
+    );
+    expect(ownerList.comments).toMatchObject([
+      {
+        content: "",
+        attachments: [{ url, name: "Screenshot for person@example.test.png" }],
+      },
+    ]);
 
     expect(await compareAccess("acc-password", VIEWER)).toEqual(
       both(false, false),
