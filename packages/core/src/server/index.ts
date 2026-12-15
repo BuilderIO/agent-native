@@ -1024,6 +1024,8 @@ export {
   registerRecurringSweepHandler,
   runRecurringSweepHandlers,
   type RecurringSweepContext,
+  type RecurringSweepFailureDetail,
+  type RecurringSweepFailureSteps,
   type RecurringSweepHandler,
   type RecurringSweepHandlerOptions,
 } from "../jobs/sweep-hooks.js";
