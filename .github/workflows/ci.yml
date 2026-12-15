@@ -2137,11 +2137,15 @@ jobs:
           BRAIN_POSTGRES_REQUIRED: "1"
 
   build:
-    name: Build artifacts
+    name: Build artifacts (${{ matrix.shard }}/4)
     needs: change-scope
     if: needs.change-scope.result == 'success' && needs.change-scope.outputs.build == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     permissions:
       contents: read
       packages: read
@@ -2177,13 +2181,13 @@ jobs:
 
       - name: Build all packages
         if: needs.change-scope.outputs.full == 'true'
-        run: node --experimental-strip-types scripts/ci-build-workspaces.ts --full
+        run: node --experimental-strip-types scripts/ci-build-workspaces.ts --full --shard=${{ matrix.shard }}/4
 
       - name: Build affected workspaces
         if: needs.change-scope.outputs.build == 'true' && needs.change-scope.outputs.full != 'true'
         env:
           CI_WORKSPACE_FILTERS: ${{ needs.change-scope.outputs.workspace_filters }}
-        run: node --experimental-strip-types scripts/ci-build-workspaces.ts
+        run: node --experimental-strip-types scripts/ci-build-workspaces.ts --shard=${{ matrix.shard }}/4
 
   docs-build:
     name: Build docs site

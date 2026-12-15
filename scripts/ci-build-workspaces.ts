@@ -70,9 +70,9 @@ export function buildPasses(input: {
   return passes;
 }
 
-export function selectedPrerenderPackages(
+function listWorkspaces(
   filters: readonly string[],
-): string[] {
+): Array<{ name?: string; path: string }> {
   const pnpm = pnpmCommand([
     "-r",
     ...filters.flatMap((filter) => ["--filter", filter]),
@@ -81,13 +81,18 @@ export function selectedPrerenderPackages(
     "-1",
     "--json",
   ]);
-  const listed = JSON.parse(
+  return JSON.parse(
     execFileSync(pnpm.command, pnpm.args, {
       encoding: "utf8",
       shell: pnpm.shell,
     }),
-  ) as Array<{ name?: string; path: string }>;
-  return listed
+  );
+}
+
+export function selectedPrerenderPackages(
+  filters: readonly string[],
+): string[] {
+  return listWorkspaces(filters)
     .filter((pkg) => {
       const config = path.join(pkg.path, "react-router.config.ts");
       return (
@@ -100,16 +105,55 @@ export function selectedPrerenderPackages(
     .sort();
 }
 
+/** Shard `i` of `n` (1-based) takes every n-th name of the sorted list. */
+export function shardNames(
+  names: readonly string[],
+  shard: { index: number; total: number },
+): string[] {
+  return [...names]
+    .sort()
+    .filter((_, position) => position % shard.total === shard.index - 1);
+}
+
+export function parseShard(
+  argv: readonly string[],
+): { index: number; total: number } | undefined {
+  const arg = argv.find((value) => value.startsWith("--shard="));
+  if (!arg) return undefined;
+  const match = /^--shard=(\d+)\/(\d+)$/.exec(arg);
+  const index = Number(match?.[1]);
+  const total = Number(match?.[2]);
+  if (!match || index < 1 || index > total) {
+    throw new Error(
+      `Invalid ${arg}: expected --shard=<i>/<n> with 1 <= i <= n.`,
+    );
+  }
+  return { index, total };
+}
+
 function main(): void {
   const full = process.argv.includes("--full");
-  const filters = full
+  let filters = full
     ? []
     : parseWorkspaceFilters(process.env.CI_WORKSPACE_FILTERS);
+  const rootPackage = JSON.parse(readFileSync("package.json", "utf8")).name;
+  const shard = parseShard(process.argv);
+  if (shard) {
+    const mine = shardNames(
+      listWorkspaces(full ? ["!./community-templates/**"] : filters)
+        .map((pkg) => pkg.name)
+        .filter((name): name is string => !!name && name !== rootPackage),
+      shard,
+    );
+    if (!mine.length) process.exit(0);
+    // "name..." also builds what the workspace depends on, which each shard's
+    // runner needs locally.
+    filters = mine.map((name) => `${name}...`);
+  }
   const prerenderPackages = selectedPrerenderPackages(
-    full ? ["!./community-templates/**"] : filters,
+    full && !shard ? ["!./community-templates/**"] : filters,
   );
   let failed = false;
-  const rootPackage = JSON.parse(readFileSync("package.json", "utf8")).name;
   for (const args of buildPasses({
     full,
     filters,

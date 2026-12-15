@@ -4,7 +4,9 @@ import test from "node:test";
 import {
   buildPasses,
   isPrerenderConfig,
+  parseShard,
   parseWorkspaceFilters,
+  shardNames,
 } from "./ci-build-workspaces.ts";
 
 test("recognizes a React Router config that prerenders", () => {
@@ -115,4 +117,14 @@ test("refuses missing or malformed workspace filters", () => {
   assert.throws(() => parseWorkspaceFilters(undefined), /--full/);
   assert.throws(() => parseWorkspaceFilters('{"a":1}'), /JSON array/);
   assert.deepEqual(parseWorkspaceFilters('["a...", "b"]'), ["a...", "b"]);
+});
+
+test("shards cover every workspace exactly once", () => {
+  const names = ["d", "a", "c", "b", "e"];
+  const parts = [1, 2, 3].map((index) =>
+    shardNames(names, { index, total: 3 }),
+  );
+  assert.deepEqual(parts, [["a", "d"], ["b", "e"], ["c"]]);
+  assert.deepEqual(parseShard(["--shard=2/3"]), { index: 2, total: 3 });
+  assert.throws(() => parseShard(["--shard=4/3"]));
 });
