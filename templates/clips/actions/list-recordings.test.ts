@@ -5,6 +5,9 @@ const mockMeetingWhere = vi.hoisted(() =>
   vi.fn(async () => [{ id: "meeting-rec-1" }, { id: null }]),
 );
 const mockRows = vi.hoisted(() => vi.fn(async () => []));
+const mockGetRequestUserEmail = vi.hoisted(() =>
+  vi.fn(() => "viewer@example.com" as string | undefined),
+);
 const mockRowsWhere = vi.hoisted(() =>
   vi.fn(() => ({
     orderBy: vi.fn(() => ({
@@ -105,7 +108,7 @@ vi.mock("@agent-native/core", () => ({
 }));
 
 vi.mock("@agent-native/core/server/request-context", () => ({
-  getRequestUserEmail: () => "viewer@example.com",
+  getRequestUserEmail: mockGetRequestUserEmail,
 }));
 
 vi.mock("@agent-native/core/user-profile/server", () => ({
@@ -446,6 +449,29 @@ describe.each([
       }),
     );
     expect(result).toEqual({ recordings: [], total: 3 });
+  });
+});
+
+describe("list-recordings trash access", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockGetRequestUserEmail.mockReturnValue("viewer@example.com");
+  });
+
+  it("fails closed when the caller has no user email", async () => {
+    mockGetRequestUserEmail.mockReturnValue(undefined);
+
+    try {
+      await action.run(action.schema.parse({ view: "trash", countOnly: true }));
+
+      expect(mockCountWhere).toHaveBeenCalledWith(
+        expect.objectContaining({
+          conditions: expect.arrayContaining([{ kind: "sql", text: "1 = 0" }]),
+        }),
+      );
+    } finally {
+      mockGetRequestUserEmail.mockReturnValue("viewer@example.com");
+    }
   });
 });
 
