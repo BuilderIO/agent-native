@@ -1,18 +1,3 @@
-<picture>
-  <source
-    media="(prefers-color-scheme: dark)"
-    srcset="https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F5476444e54ee4a958966c90caca468e3"
-  />
-  <source
-    media="(prefers-color-scheme: light)"
-    srcset="https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F7628600bc10a4940b78f42c5df7628b0"
-  />
-  <img
-    alt="Agent-Native"
-    src="https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F7628600bc10a4940b78f42c5df7628b0"
-  />
-</picture>
-
 # Apps that adapt to every person.
 
 Pick a free, open-source app from the **Agent-Native** Store. Make it yours by telling your agent what to change or installing mods from the community.
