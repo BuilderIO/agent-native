@@ -322,7 +322,6 @@ describe("the recording playhead has a shared visual source", () => {
       );
       expect(mid?.style.width).toBe("60px");
 
-      // The mic warning replaces the waveform: the content gets wider.
       midContentWidth = 140;
       const contentObserver = observers.find((observer) =>
         observer.targets.includes(mid?.firstElementChild as Element),

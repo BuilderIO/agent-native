@@ -305,10 +305,6 @@ export function RecordingPlayhead({
 
   transitionSegmentsRef.current = transitionSegments;
 
-  // An open segment is pinned to its content's size when it opens. When the
-  // content changes size later, such as the meter turning into a wider mic
-  // warning mid-recording, re-run the transition so the segment and the
-  // reported layout (the native window) follow instead of clipping it.
   useLayoutEffect(() => {
     if (typeof ResizeObserver === "undefined") return;
     const dimension = orientation === "vertical" ? "height" : "width";
