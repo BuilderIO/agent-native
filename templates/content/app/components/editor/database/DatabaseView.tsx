@@ -368,12 +368,6 @@ import {
 } from "../previewDocumentSaveController";
 import { useViewChangeAfterPaint } from "./after-next-paint";
 import {
-  AnalyticsDetailsSourcePanel,
-  AnalyticsPanelLinkView,
-  AnalyticsSourceStatusLine,
-  useAnalyticsSourceAutoRefresh,
-} from "./AnalyticsSourcePanels";
-import {
   builderSourceContinuationIsActive,
   builderSourceContinuationKey,
   builderSourceRowFetchStatus,
@@ -1367,11 +1361,6 @@ function DatabaseTable({
     () => databaseAttachedSources(data?.sources, source),
     [data?.sources, source],
   );
-  useAnalyticsSourceAutoRefresh({
-    documentId: document.id,
-    sources,
-    enabled: effectiveCanEdit,
-  });
   const hasData = data !== undefined;
   const dataSystemRole = data?.database.systemRole;
   const rowSources = useMemo<DatabaseRowSources | null>(
@@ -4561,26 +4550,6 @@ function DatabaseTable({
             : () => openSourcePage({ kind: "github" })
         }
       />
-      {sources
-        .filter((candidate) => candidate.sourceType === "analytics-panel")
-        .map((analyticsSource) => (
-          <AnalyticsSourceStatusLine
-            key={analyticsSource.id}
-            source={analyticsSource}
-            documentId={document.id}
-            canEdit={effectiveCanEdit}
-            onOpenSource={
-              canEditWidgetRows
-                ? undefined
-                : () =>
-                    openSourcePage({
-                      kind: "secondarySource",
-                      sourceId: analyticsSource.id,
-                      sourceName: analyticsSource.sourceName,
-                    })
-            }
-          />
-        ))}
       {sources
         .filter((candidate) => candidate.sourceType === "notion-database")
         .map((notionSource) => (
@@ -8281,12 +8250,7 @@ type DatabaseSettingsPanel =
   | "webhooks";
 
 type PendingSourceCandidate = {
-  sourceType:
-    | "mock-local"
-    | "builder-cms"
-    | "local-table"
-    | "notion-database"
-    | "analytics-panel";
+  sourceType: "mock-local" | "builder-cms" | "local-table" | "notion-database";
   sourceName: string;
   sourceTable: string;
   displayName: string;
@@ -8303,7 +8267,6 @@ type SourceNavStep =
       sourceName?: string;
     }
   | { kind: "addSource" }
-  | { kind: "analyticsPanel" }
   | { kind: "secondarySource"; sourceId: string; sourceName: string }
   | { kind: "keyConfirm"; candidate: PendingSourceCandidate }
   | { kind: "fieldPicker"; sourceId: string; sourceName: string }
@@ -8316,11 +8279,6 @@ const BUILDER_TITLE = {
   icon: <BuilderLogoMark className="size-3.5 shrink-0" />,
 };
 
-const ANALYTICS_TITLE = {
-  text: "Analytics",
-  icon: <IconTimeline className="size-3.5 shrink-0" />,
-};
-
 function sourceNavTitle(
   stack: SourceNavStep[],
   sources: ContentDatabaseSource[],
@@ -8330,13 +8288,11 @@ function sourceNavTitle(
   if (top.kind === "provider") return BUILDER_TITLE;
   if (top.kind === "space") return { text: top.spaceName };
   if (top.kind === "addSource") return { text: dbText("addASource") };
-  if (top.kind === "analyticsPanel") return ANALYTICS_TITLE;
   if (top.kind === "secondarySource") {
     const sourceType = sources.find(
       (item) => item.id === top.sourceId,
     )?.sourceType;
     if (sourceType === "builder-cms") return BUILDER_TITLE;
-    if (sourceType === "analytics-panel") return ANALYTICS_TITLE;
     if (sourceType === "notion-database") {
       return {
         text: "Notion",
@@ -9190,7 +9146,6 @@ export function DatabaseSettingsSourcePanel({
           )
         }
         onOpenNotion={() => onNavPush({ kind: "addSource" })}
-        onOpenAnalytics={() => onNavPush({ kind: "analyticsPanel" })}
         onOpenLocalFolder={() =>
           navigate(`/local-files?databaseId=${databaseId}`)
         }
@@ -9252,26 +9207,6 @@ export function DatabaseSettingsSourcePanel({
             },
           })
         }
-        onPickAnalytics={() => onNavPush({ kind: "analyticsPanel" })}
-      />
-    );
-  }
-
-  if (top.kind === "analyticsPanel") {
-    return (
-      <AnalyticsPanelLinkView
-        canEdit={canEdit}
-        onPick={(sourceTable) =>
-          onNavPush({
-            kind: "keyConfirm",
-            candidate: {
-              sourceType: "analytics-panel",
-              sourceName: "",
-              sourceTable,
-              displayName: "Analytics",
-            },
-          })
-        }
       />
     );
   }
@@ -9286,18 +9221,6 @@ export function DatabaseSettingsSourcePanel({
             sourceName: secondary.sourceName,
           })
         : undefined;
-    if (secondary?.sourceType === "analytics-panel") {
-      return (
-        <AnalyticsDetailsSourcePanel
-          source={secondary}
-          documentId={documentId}
-          canEdit={canEdit}
-          rolePending={sourceActionPending}
-          onChooseDetails={chooseDetails}
-          onRemove={() => onDisconnectSecondary(secondary.id)}
-        />
-      );
-    }
     if (secondary?.sourceType === "notion-database") {
       return (
         <NotionDetailsSourcePanel
@@ -9673,7 +9596,6 @@ export function SourcesListView({
   reviewableCount,
   onOpenBuilder,
   onOpenNotion,
-  onOpenAnalytics,
   onOpenLocalFolder,
   showLocalFolder,
   githubPlace,
@@ -9688,7 +9610,6 @@ export function SourcesListView({
   reviewableCount?: number;
   onOpenBuilder: (source?: ContentDatabaseSource) => void;
   onOpenNotion: () => void;
-  onOpenAnalytics: () => void;
   onOpenLocalFolder: () => void;
   showLocalFolder: boolean;
   githubPlace: GitHubCollectionPlace;
@@ -9844,16 +9765,8 @@ export function SourcesListView({
         <DatabaseSettingsRow
           icon={<IconTimeline className="size-4" />}
           label="Analytics"
-          value={
-            connectedSources.some(
-              (connected) => connected.sourceType === "analytics-panel",
-            )
-              ? dbText("connected")
-              : undefined
-          }
-          description={lockedByGitHub}
-          muted={!!lockedByGitHub}
-          onClick={lockedByGitHub ? onOpenGitHubStep : onOpenAnalytics}
+          value="Coming soon"
+          disabled
         />
       </div>
     </div>
@@ -10051,7 +9964,6 @@ function AddSourceView({
   canEdit,
   onPickLocalTable,
   onPickNotionDatabase,
-  onPickAnalytics,
 }: {
   excludeDatabaseIds: string[];
   canEdit: boolean;
@@ -10061,7 +9973,6 @@ function AddSourceView({
     title: string;
   }) => void;
   onPickNotionDatabase: (source: { id: string; name: string }) => void;
-  onPickAnalytics: () => void;
 }) {
   const t = useT();
   const query = useContentDatabases({ enabled: true, excludeDatabaseIds });
@@ -10141,18 +10052,6 @@ function AddSourceView({
               />
             ))
           : null}
-      </div>
-      <div className="grid min-w-0 gap-1.5">
-        <div className="px-2 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
-          {dbText("agentNativeApps")}
-        </div>
-        <DatabaseSettingsRow
-          icon={<IconTimeline className="size-4" />}
-          label={t("analyticsSource.addRow")}
-          description={t("analyticsSource.addRowDescription")}
-          {...(canEdit ? { onClick: onPickAnalytics } : {})}
-          disabled={!canEdit}
-        />
       </div>
     </div>
   );

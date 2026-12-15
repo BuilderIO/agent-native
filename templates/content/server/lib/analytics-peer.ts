@@ -36,10 +36,7 @@ export type AnalyticsPeerResult<T> = PeerAppResult<T, "analytics">;
  * checks the dashboard where the page's readers are.
  */
 export async function requestAnalytics<T>(
-  action:
-    | "capture-dashboard-panel"
-    | "get-dashboard-panel-status"
-    | "read-dashboard-panel-rows",
+  action: "capture-dashboard-panel" | "get-dashboard-panel-status",
   input: Record<string, unknown>,
   schema: ZodType<T>,
   requestTimeoutMs: number,
