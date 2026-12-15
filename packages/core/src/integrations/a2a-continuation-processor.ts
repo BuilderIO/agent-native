@@ -22,6 +22,7 @@ import { getThread, updateThreadData } from "../chat-threads/store.js";
 import { resolveArtifactBaseUrl } from "../server/agent-chat/action-filters-a2a.js";
 import { withConfiguredAppBasePath } from "../server/app-base-path.js";
 import { FRAMEWORK_ROUTE_PREFIX } from "../server/core-routes-plugin.js";
+import { resolveVercelDeploymentProtectionHeaders } from "../server/deployment-protection.js";
 import { resolveSelfDispatchBaseUrl } from "../server/self-dispatch.js";
 import {
   claimA2AContinuation,
@@ -112,8 +113,10 @@ export async function dispatchA2AContinuation(
     resolveSelfDispatchBaseUrl();
 
   const url = `${withConfiguredAppBasePath(baseUrl)}${PROCESSOR_PATH}`;
+  const protectionHeaders = resolveVercelDeploymentProtectionHeaders(url);
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
+    ...protectionHeaders,
   };
   try {
     headers["Authorization"] = `Bearer ${signInternalToken(continuationId)}`;
@@ -136,6 +139,9 @@ export async function dispatchA2AContinuation(
     method: "POST",
     headers,
     body: JSON.stringify({ continuationId }),
+    ...(protectionHeaders["x-vercel-protection-bypass"]
+      ? { redirect: "manual" as const }
+      : {}),
   })
     .then(async (response) => {
       if (!response.ok) {

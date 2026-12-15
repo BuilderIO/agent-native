@@ -825,6 +825,11 @@ describe("resolveDeploymentBaseUrl on Vercel", () => {
     "VERCEL_PROJECT_PRODUCTION_URL",
     "VERCEL_URL",
     "AGENT_NATIVE_DEPLOYMENT_ENVIRONMENT",
+    "VITE_APP_BASE_PATH",
+    "BRANCH",
+    "CONTEXT",
+    "NETLIFY_CONTEXT",
+    "AGENT_NATIVE_BUILD_DEPLOY_CONTEXT",
   ];
 
   beforeEach(() => {
@@ -911,6 +916,11 @@ describe("fireInternalDispatch behind Vercel Deployment Protection", () => {
     "VERCEL_PROJECT_PRODUCTION_URL",
     "VERCEL_AUTOMATION_BYPASS_SECRET",
     "AGENT_NATIVE_DEPLOYMENT_ENVIRONMENT",
+    "VITE_APP_BASE_PATH",
+    "BRANCH",
+    "CONTEXT",
+    "NETLIFY_CONTEXT",
+    "AGENT_NATIVE_BUILD_DEPLOY_CONTEXT",
   ];
   let requestUrl: string | undefined;
   let requestInit: RequestInit | undefined;
@@ -956,6 +966,25 @@ describe("fireInternalDispatch behind Vercel Deployment Protection", () => {
       new Headers(requestInit?.headers).get("x-vercel-protection-bypass"),
     ).toBe("test-vercel-bypass");
     expect(requestInit?.redirect).toBe("manual");
+  });
+
+  it("sends the bypass secret to the preview's branch URL when Vercel gives no deployment URL", async () => {
+    vi.stubEnv("VERCEL_AUTOMATION_BYPASS_SECRET", "test-vercel-bypass");
+    vi.stubEnv("VERCEL_URL", "");
+    vi.stubEnv("VERCEL_BRANCH_URL", "app-git-feature.vercel.app");
+
+    await fireInternalDispatch({
+      path: "/_agent-native/agent-chat/_process-run",
+      taskId: "task-branch",
+      awaitResponse: true,
+    });
+
+    expect(requestUrl).toBe(
+      "https://app-git-feature.vercel.app/_agent-native/agent-chat/_process-run",
+    );
+    expect(
+      new Headers(requestInit?.headers).get("x-vercel-protection-bypass"),
+    ).toBe("test-vercel-bypass");
   });
 
   it("sends no bypass header when no bypass secret is set", async () => {
