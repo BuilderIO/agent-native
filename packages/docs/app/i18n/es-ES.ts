@@ -2419,7 +2419,9 @@ const esES = {
   },
   downloadPage: {
     title: "Descargar Agent-Native",
-    body: "Prueba apps agénticas para reuniones, diseño, presentaciones, datos, programación, correo y más, todo en una sola app de escritorio.",
+    body: "Disponible para Mac con chip de Apple. Apúntate a la lista de espera de Windows o Linux para recibir un correo cuando tu versión esté disponible.",
+    joined:
+      "Ya estás en la lista. Te avisaremos por correo cuando esté disponible.",
     openDesktop: "Abrir Agent-Native",
     downloadInstaller: "Descargar instalador",
     downloadStarted: "Descarga iniciada",

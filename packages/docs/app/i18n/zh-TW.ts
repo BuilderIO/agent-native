@@ -2309,7 +2309,8 @@ const messages = {
   },
   downloadPage: {
     title: "下載 Agent-Native",
-    body: "試用適用於會議、設計、簡報、資料、排程、郵件等場景的智能體應用程式，全部整合在一個桌面應用程式中。",
+    body: "目前支援搭載 Apple 晶片的 Mac。加入下方的 Windows 或 Linux 候補名單，版本推出時我們會以電子郵件通知你。",
+    joined: "已加入候補名單。版本推出時我們會以電子郵件通知你。",
     openDesktop: "開啟 Agent-Native",
     downloadInstaller: "下載安裝程式",
     downloadStarted: "已開始下載",

@@ -1,5 +1,6 @@
 import {
   appBasePath,
+  agentNativePath,
   WorkspaceAppMountResolutionError,
 } from "@agent-native/core/client/api-path";
 import { useT } from "@agent-native/core/client/i18n";
@@ -18,6 +19,7 @@ import { useEffect, useRef, useState } from "react";
 import { isBetaDocsDeployment } from "../components/deployment-links";
 import { trackEvent } from "../components/TemplateCard";
 import { AppStatusBadge } from "../components/website-redesign/ds/app-status-badge";
+import { Input } from "../components/website-redesign/ds/input";
 import { Button } from "../components/website-redesign/ds/button";
 import {
   GridInner,
@@ -44,7 +46,7 @@ pnpm install && pnpm dev`;
 
 type DesktopReleaseChannel = "production" | "nightly";
 
-const PLATFORMS: { name: string; icon: TablerIcon }[] = [
+const PLATFORMS: { name: "macOS" | "Windows" | "Linux"; icon: TablerIcon }[] = [
   { name: "macOS", icon: IconBrandApple },
   { name: "Windows", icon: IconBrandWindows },
   { name: "Linux", icon: IconTerminal2 },
@@ -144,6 +146,87 @@ function pickAsset(manifest: Manifest | null, channel: DesktopReleaseChannel) {
   return manifest?.assets.find((a) => a.kind === "mac-arm64") ?? null;
 }
 
+function DesktopWaitlist({ platform }: { platform: "Windows" | "Linux" }) {
+  const t = useT();
+  const [state, setState] = useState<
+    "idle" | "saving" | "joined" | "error" | "invalid"
+  >("idle");
+  if (state === "joined") {
+    return (
+      <p role="status" className="m-0 text-sm text-[var(--b-text-secondary)]">
+        {t("downloadPage.joined")}
+      </p>
+    );
+  }
+  const saving = state === "saving";
+  return (
+    <form
+      aria-label={platform}
+      className="flex flex-col items-stretch gap-3 [&>input]:min-w-0"
+      onSubmit={async (event) => {
+        event.preventDefault();
+        if (saving) return;
+        const email = String(
+          new FormData(event.currentTarget).get("email") ?? "",
+        ).trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          setState("invalid");
+          return;
+        }
+        setState("saving");
+        try {
+          const os = platform.toLowerCase();
+          const response = await fetch(
+            agentNativePath("/_agent-native/builder/branch-waitlist"),
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                email,
+                source: "desktop_" + os + "_waitlist",
+                template: "desktop-" + os,
+                useCase: "docs_build_online_waitlist",
+                pageUrl: window.location.origin + window.location.pathname,
+              }),
+            },
+          );
+          const result = response.ok && (await response.json());
+          setState(
+            result?.ok === true && result.formSubmitted === true
+              ? "joined"
+              : "error",
+          );
+        } catch {
+          setState("error");
+        }
+      }}
+    >
+      <Input
+        type="email"
+        name="email"
+        autoComplete="email"
+        required
+        maxLength={320}
+        disabled={saving}
+        aria-label={platform + " · " + t("buildFromScratch.emailLabel")}
+        placeholder={t("buildFromScratch.emailPlaceholder")}
+      />
+      <Button variant="secondary" type="submit" disabled={saving} icon={null}>
+        {saving
+          ? t("buildFromScratch.joining")
+          : t("buildFromScratch.joinWaitlist")}
+      </Button>
+      {(state === "error" || state === "invalid") && (
+        <span role="alert" className="text-sm">
+          {state === "invalid"
+            ? t("buildFromScratch.invalidEmail")
+            : t("buildFromScratch.submitError")}
+        </span>
+      )}
+    </form>
+  );
+}
+
 function ChannelToggle({
   channel,
   onChange,
@@ -236,10 +319,14 @@ export default function DownloadPage() {
   const [manifestRequest, setManifestRequest] = useState(0);
   const [confirmedDownload, setConfirmedDownload] =
     useState<ConfirmedDownload | null>(null);
+  const [waitlistOS, setWaitlistOS] = useState<"Windows" | "Linux">();
   const [isDesktopApp, setIsDesktopApp] = useState(false);
 
   useEffect(() => {
-    setIsDesktopApp(/AgentNativeDesktop/i.test(navigator.userAgent));
+    const ua = navigator.userAgent;
+    setIsDesktopApp(/AgentNativeDesktop/i.test(ua));
+    if (/Windows NT/i.test(ua)) setWaitlistOS("Windows");
+    else if (/Linux/i.test(ua) && !/Android/i.test(ua)) setWaitlistOS("Linux");
   }, []);
 
   useEffect(() => {
@@ -411,7 +498,21 @@ export default function DownloadPage() {
                 </Button>
               )}
 
-              {primaryAsset ? (
+              {waitlistOS && !isDesktopApp ? (
+                <Button
+                  variant="cta"
+                  icon={null}
+                  onClick={() => {
+                    const card = document.getElementById(
+                      waitlistOS.toLowerCase(),
+                    );
+                    card?.scrollIntoView?.({ block: "center" });
+                    card?.querySelector("input")?.focus();
+                  }}
+                >
+                  {waitlistOS} · {t("buildFromScratch.joinWaitlist")}
+                </Button>
+              ) : primaryAsset ? (
                 <Button
                   variant={isDesktopApp ? "secondary" : "cta"}
                   icon={null}
@@ -465,11 +566,15 @@ export default function DownloadPage() {
         </GridInner>
 
         <GridInner className="border-t border-solid border-[var(--b-border-default)]">
-          <div className="grid grid-cols-3 [&>*:not(:last-child)]:border-r [&>*:not(:last-child)]:border-solid [&>*:not(:last-child)]:border-[var(--b-border-subtle)] mobile:grid-cols-1 mobile:[&>*:not(:last-child)]:border-r-0 mobile:[&>*:not(:last-child)]:border-b mobile:[&>*:not(:last-child)]:border-solid mobile:[&>*:not(:last-child)]:border-[var(--b-border-subtle)]">
+          <div
+            id="platforms"
+            className="grid grid-cols-3 [&>*:not(:last-child)]:border-r [&>*:not(:last-child)]:border-solid [&>*:not(:last-child)]:border-[var(--b-border-subtle)] mobile:grid-cols-1 mobile:[&>*:not(:last-child)]:border-r-0 mobile:[&>*:not(:last-child)]:border-b mobile:[&>*:not(:last-child)]:border-solid mobile:[&>*:not(:last-child)]:border-[var(--b-border-subtle)]"
+          >
             {PLATFORMS.map(({ name, icon: Icon }) => (
               <div
                 key={name}
-                className="flex flex-col gap-[var(--spacing-5)] p-[var(--spacing-8)]"
+                id={name.toLowerCase()}
+                className="flex min-w-0 flex-col gap-[var(--spacing-5)] p-[var(--spacing-8)]"
               >
                 <Icon
                   size={24}
@@ -517,12 +622,8 @@ export default function DownloadPage() {
                       </div>
                     </>
                   ) : (
-                    <div
-                      className={`${GRID_ROW_CLASS} text-[var(--b-text-muted)]`}
-                    >
-                      <span className={GRID_LABEL_CLASS}>
-                        {t("downloadPage.comingSoon")}
-                      </span>
+                    <div className="px-[var(--spacing-3)]">
+                      <DesktopWaitlist platform={name} />
                     </div>
                   )}
                 </div>

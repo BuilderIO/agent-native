@@ -18,6 +18,10 @@ Search is built at runtime from the loaded docs. Public `.md` mirrors are genera
 
 Public pages hydrate their navigation and controls, but load the assistant sidebar and question composer only when requested. Page content stays mounted while the sidebar loads beside it. Search questions wait for the sidebar before submitting, and panel requests, shortcuts, and chat deep links still activate it. Route warmup is disabled so passive visits do not download JavaScript for neighboring pages.
 
+## Desktop downloads
+
+The [download page](https://www.agent-native.com/download/) offers the Apple silicon Mac installer. Visitors can [join the Windows or Linux waitlist](https://www.agent-native.com/download/#platforms) with an email address. The shared Forms inbox distinguishes those requests by the `desktop_windows_waitlist` and `desktop_linux_waitlist` source values.
+
 ## Development
 
 ```bash
