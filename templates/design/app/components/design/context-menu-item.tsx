@@ -1,11 +1,13 @@
 import {
   ContextMenuItem,
   ContextMenuShortcut,
-} from "@/components/ui/context-menu";
-import { cn } from "@/lib/utils";
-
-export const MENU_CONTENT_CLASS =
-  "w-52 min-w-[200px] data-[state=open]:!animate-none data-[state=closed]:!animate-none";
+} from "@agent-native/toolkit/ui/base-ui/context-menu";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
+import {
+  Tooltip,
+  TooltipPopup,
+  TooltipTrigger,
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
 
 export function CanvasMenuItem({
   hidden,
@@ -13,6 +15,7 @@ export function CanvasMenuItem({
   destructive,
   label,
   description,
+  disabledReason,
   shortcut,
   onSelect,
 }: {
@@ -21,29 +24,42 @@ export function CanvasMenuItem({
   destructive?: boolean;
   label: string;
   description?: string;
+  disabledReason?: string;
   shortcut?: string;
   onSelect: (event: Event) => void;
 }) {
   if (hidden) return null;
 
-  return (
+  const item = (
     <ContextMenuItem
       disabled={disabled}
-      onSelect={onSelect}
-      className={cn(
-        destructive &&
-          "text-destructive focus:bg-destructive/10 focus:text-destructive",
-      )}
+      onClick={(event) => onSelect(event.nativeEvent)}
+      color={destructive ? "danger" : undefined}
+      trailing={
+        shortcut ? <ContextMenuShortcut>{shortcut}</ContextMenuShortcut> : null
+      }
     >
       {description ? (
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span className="truncate">{label}</span>
-          <span className="truncate text-muted-foreground">{description}</span>
+          <Text textStyle="caption" color="gray" truncate>
+            {description}
+          </Text>
         </span>
       ) : (
         <span className="flex-1 truncate">{label}</span>
       )}
-      {shortcut ? <ContextMenuShortcut>{shortcut}</ContextMenuShortcut> : null}
     </ContextMenuItem>
+  );
+
+  if (!disabled || !disabledReason) return item;
+
+  return (
+    <Tooltip>
+      <TooltipTrigger render={<span className="block" />}>
+        {item}
+      </TooltipTrigger>
+      <TooltipPopup side="right">{disabledReason}</TooltipPopup>
+    </Tooltip>
   );
 }

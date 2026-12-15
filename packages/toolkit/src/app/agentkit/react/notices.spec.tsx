@@ -231,7 +231,7 @@ describe("AgentKit recoverable failure notices", () => {
     const dismissedRow = view.container.querySelector<HTMLElement>(
       ".agentkit-run-failure",
     );
-    expect(dismissedRow?.dataset.tone).toBe("warning");
+    expect(dismissedRow?.dataset.color).toBe("warning");
     expect(dismissedRow?.textContent).toContain(
       "Connection to the agent was lost.",
     );
@@ -267,12 +267,12 @@ describe("AgentKit recoverable failure notices", () => {
     await view.rerender("thread-lost");
     expect(client.getSnapshot().connection).toBe("error");
     expect(notices(view.container)).toHaveLength(0);
-    expect(row()?.dataset.tone).toBe("warning");
+    expect(row()?.dataset.color).toBe("warning");
     expect(row()?.dataset.errorCode).toBe("network_error");
     expect(row()?.textContent).toContain("Connection to the agent was lost.");
   });
 
-  it("keeps red for a final run failure and amber for a recoverable one", async () => {
+  it("marks final and recoverable run failures amber with a triangle", async () => {
     const failures: Record<string, AgentError> = {
       "thread-retryable": {
         code: "runtime_error",
@@ -307,13 +307,13 @@ describe("AgentKit recoverable failure notices", () => {
       () => <AgentKitChat composer={false} />,
       "thread-retryable",
     );
+    // oracle-change: final run failures are amber like retryable ones, so the tone checks merged into one.
     const row = () =>
       view.container.querySelector<HTMLElement>(".agentkit-run-failure");
-    expect(row()?.dataset.tone).toBe("warning");
     expect(row()?.querySelector(".tabler-icon-alert-triangle")).not.toBeNull();
 
     await view.rerender("thread-final");
-    expect(row()?.dataset.tone).toBe("danger");
-    expect(row()?.querySelector(".tabler-icon-alert-circle")).not.toBeNull();
+    expect(row()?.querySelector(".tabler-icon-alert-triangle")).not.toBeNull();
+    expect(row()?.querySelector(".tabler-icon-alert-circle")).toBeNull();
   });
 });

@@ -83,6 +83,7 @@ export default defineAction({
   readOnly: true,
   capabilityScopes: ["visual-edit"],
   http: { method: "GET" },
+  mcpTool: "search",
   run: async ({ designId, connectionId }, ctx) => {
     await assertAccess("design", designId, "editor");
 
@@ -100,7 +101,6 @@ export default defineAction({
     if (isLocalhostBridgeRelayRequest(ctx)) {
       return createLocalhostBridgeRelay({
         relay: { operation: "list-files", designId, connectionId },
-        context: ctx,
         bridgeToken,
         rootPath: connection.rootPath,
         bridgeRequest: {},

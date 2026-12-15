@@ -946,6 +946,13 @@ export default {
     chartTypeFunnel: "مسار تحويل",
     chartTypeHeatmap: "خريطة حرارية",
     chartTypeCallout: "تنبيه",
+    chartTypeScatter: "مخطط مبعثر",
+    chartTypeRadar: "مخطط راداري",
+    chartTypeRadialBar: "أشرطة دائرية",
+    chartTypeTreemap: "خريطة شجرية",
+    chartTypeSunburst: "مخطط شمسي",
+    chartTypeSankey: "مخطط سانكي",
+    chartTypeWaterfall: "مخطط شلالي",
     chartTypeSection: "قسم",
     chartTypeExtension: "عرض مرئي مخصص",
     failedToSavePanel: "فشل حفظ اللوحة",
@@ -1173,6 +1180,7 @@ export default {
     monitoring: "المراقبة - Analytics",
     agents: "الوكلاء - Analytics",
     session: "إعادة تشغيل الجلسة - Analytics",
+    sessionReport: "تقرير الجلسة - Analytics",
     tool: "الأداة - Analytics",
     extensions: "الإضافات - Analytics",
     overview: "نظرة عامة - Analytics",
@@ -1351,7 +1359,12 @@ export default {
     resetFilters: "إعادة تعيين عوامل التصفية",
     collapseFilters: "طي عوامل التصفية",
     expandFilters: "قم بتوسيع عوامل التصفية",
+    collapseDescription: "طي الوصف",
+    expandDescription: "توسيع الوصف",
     drilldownChartPoints: "نقاط المخطط",
+    drilldownMetricAggregateOnly:
+      "لا يحتوي هذا المربع على استعلام سجلات، لذا يُعرض هنا ناتج استعلام المربع نفسه.",
+    chartCsvIncomplete: "تصدير غير مكتمل: أعاد الاستعلام جزءًا فقط من صفوفه.",
     drilldownPreviousPage: "الصفحة السابقة لنقاط المخطط",
     drilldownNextPage: "الصفحة التالية لنقاط المخطط",
     drilldownPageRange: "عرض {{start}}–{{end}} من إجمالي {{total}}",
@@ -1369,6 +1382,8 @@ export default {
     drilldownCountMismatch: "يعرض المخطط {{chart}}، لكن {{total}} سجل تطابقت",
     drilldownAggregateOnly:
       "تحتوي هذه اللوحة على صفوف مجمّعة فقط. الصفوف المطابقة للنقطة المنقور عليها مميّزة.",
+    drilldownNoXValueAggregateOnly:
+      "لا يمكن لهذه اللوحة فتح سجلات نقطة بلا قيمة، لذا تعرض الصفوف المجمّعة. الصفوف المطابقة للنقطة المنقور عليها مميّزة.",
     drilldownNoRecords: "لا توجد سجلات مطابقة",
     drilldownNoRecordsIncomplete:
       "لم يتم تحميل أي سجلات. النتيجة غير مكتملة، لذا قد تكون هناك سجلات مطابقة.",
@@ -1833,6 +1848,28 @@ export default {
     emptyStepVisit: "زيارة التطبيق",
     installSnippetTitle: "إضافة إعادة تشغيل الجلسة",
     backToSessions: "العودة إلى الجلسات",
+    createReport: "إنشاء تقرير",
+    createReportTooltip:
+      "اطلب من الوكيل كتابة تقرير عن هذه الجلسة: ما الخطأ الذي حدث، ولحظاتها الرئيسية، وكيفية إعادة إنتاجه.",
+    createReportMessage: "اكتب تقريرًا عن هذه الجلسة.",
+    reportCount: "التقارير ({{count}})",
+    reportsUnavailable: "التقارير غير متاحة",
+    reportNeedsLab: "تقارير الجلسات جزء من Lab فرز الجلسات.",
+    reportNotFound: "هذا التقرير غير موجود، أو لم تتم مشاركته معك.",
+    reportLoadFailed: "تعذر تحميل هذا التقرير: {{message}}",
+    reportBackToSession: "العودة إلى الجلسة",
+    reportTitleLabel: "عنوان التقرير",
+    reportSummaryLabel: "الملخص",
+    reportSummaryPlaceholder: "ما الخطأ الذي حدث، ولماذا",
+    reportKeyMoments: "اللحظات الرئيسية",
+    reportReproSteps: "خطوات إعادة الإنتاج",
+    reportErrorIssue: "مشكلة الخطأ",
+    reportCommit: "الالتزام",
+    reportNoCommit: "لم تُبلغ هذه الجلسة عن أي التزام",
+    reportSaveFailed: "تعذر حفظ التقرير: {{message}}",
+    reportDelete: "حذف التقرير",
+    reportDeleteTitle:
+      "هل تريد حذف هذا التقرير؟ ستتوقف روابط الوكلاء الخاصة به عن العمل.",
     copyForAgent: "نسخ للوكيل",
     copyForAgentTooltip:
       "انسخ رابطًا خاصًا مؤقتًا يمكن للوكيل استخدامه لفحص هذا التسجيل.",
@@ -2092,6 +2129,10 @@ export default {
     flagsUnavailable: "علامات الميزات غير متاحة",
     flagsUnreachable:
       "تعذر الوصول إلى دليل مساحة العمل. أعد المحاولة عند توفر الاتصال.",
+    verifiedFlagChangeOrg:
+      "تم التحقق في {{time}}: {{flag}} في {{app}} مضبوط على {{availability}} لهذه المؤسسة.",
+    verifiedFlagChangeGlobal:
+      "تم التحقق في {{time}}: {{flag}} في {{app}} مضبوط على {{availability}} لكل المؤسسات.",
     flagsEmpty: "لم يبلغ أي تطبيق في مساحة العمل عن علامات",
     flagsEmptyDetail:
       "ستظهر العلامات المسجلة هنا عندما تصبح التطبيقات المتصلة جاهزة.",
@@ -2210,12 +2251,7 @@ export default {
     scheduleFailed: "تعذّر حفظ الجدولة.",
     saving: "جارٍ الحفظ…",
     saveSchedule: "حفظ الجدولة",
-    dbtRepository: "مستودع dbt",
-    repository: "المستودع",
-    repositoryReadFailed: "تعذّر تحميل المستودع.",
     notSet: "غير محدَّد",
-    saveRepository: "حفظ المستودع",
-    repositoryFailed: "تعذّر حفظ المستودع.",
     runRunning: "قيد التشغيل",
     runSucceeded: "نجح",
     runFailed: "فشل",
@@ -2227,6 +2263,15 @@ export default {
     noRuns: "لم يتم تشغيل أي عمليات بناء للفهرس بعد.",
     dictionary: "القاموس",
     dbtStatus: "الحالة",
+    dbtMcp: "dbt MCP",
+    dbtMcpEndpoint: "نقطة النهاية",
+    dbtMcpAvailable: "متاح للوكيل",
+    dbtMcpUnavailable: "غير متاح",
+    dbtMcpNeedsConnection: "يتطلب اتصالًا عاملًا بـ Semantic Layer.",
+    dbtMcpUnsupportedHost:
+      "لا يحدد عنوان URL الخاص بـ Semantic Layer مضيف حساب dbt Cloud.",
+    dbtMcpSeveralConnections:
+      "تم منح Analytics عدة اتصالات dbt، لذا لا يستطيع الوكيل تحديد MCP أي حساب يستخدم. أبقِ اتصالًا واحدًا.",
     dbtEnvironmentId: "معرّف البيئة",
     dbtEnvironmentPlaceholder: "مثال: 123456",
     dbtSemanticLayerUrl: "عنوان URL الأساسي لـ Semantic Layer",
@@ -2236,11 +2281,20 @@ export default {
     dbtDisabled: "معطّل",
     dbtAdminOnly: "يمكن لمسؤولي المؤسسة فقط تغيير هذا الاتصال.",
     dbtReadFailed: "تعذّر تحميل اتصال dbt.",
+    dbtConnectionRestricted:
+      "لدى Analytics اتصال dbt مقصور على أشخاص آخرين، لذلك لا يمكنك رؤيته أو تغييره هنا. يمكن للمسؤول تغيير صلاحية الوصول إليه في إعدادات الاتصالات لمساحة العمل.",
     dbtSeveralConnections:
       "تم منح Analytics عدة اتصالات dbt، لذلك لا يمكن لهذه اللوحة تحرير أي منها. أزل الاتصالات الإضافية من الإعدادات ← التكاملات للاحتفاظ باتصال واحد.",
     dbtSave: "حفظ الاتصال",
     dbtChecking: "جارٍ التحقق",
     dbtSaveFailed: "تعذّر حفظ اتصال dbt.",
+    dbtDisconnect: "قطع الاتصال",
+    dbtDisconnectTitle: "هل تريد قطع الاتصال بـ dbt Cloud؟",
+    dbtDisconnectDescription:
+      "يتوقف Analytics عن استخدام حساب dbt هذا، ويُزال رمز dbt الخاص بالمؤسسة ما لم يكن اتصال dbt لتطبيق آخر لا يزال يستخدمه. لاستخدام حساب dbt مختلف، أعد إعداده بعد ذلك.",
+    dbtDisconnectFailed: "تعذّر قطع الاتصال بـ dbt Cloud.",
+    dbtTokenCleanupFailed:
+      "تم قطع الاتصال بـ dbt Cloud، لكن تعذّرت إزالة الرمز المحفوظ. اقطع الاتصال مرة أخرى لإزالته.",
   },
   dataNotes: {
     since: "منذ {{date}}",
@@ -2252,6 +2306,15 @@ export default {
     addedBy: "أضافها {{email}}",
     more: "+{{count}} أخرى",
     flagLabel: "ملاحظات البيانات",
+  },
+  citedIn: {
+    menu: "مُستشهد به في",
+    menuTooltip: "صفحات Content التي تحتوي على مخططات من لوحة المعلومات هذه",
+    empty:
+      "لا توجد بعد صفحات Content يمكنك فتحها تحتوي على مخططات من لوحة المعلومات هذه",
+    unavailable: "تعذّر الوصول إلى Content. حاول مرة أخرى بعد دقيقة.",
+    untitledPage: "بلا عنوان",
+    more: "تحقّق Content من أحدث الصفحات المعدّلة فقط، لذا قد توجد صفحات أخرى.",
   },
   annotations: {
     menu: "التعليقات التوضيحية",

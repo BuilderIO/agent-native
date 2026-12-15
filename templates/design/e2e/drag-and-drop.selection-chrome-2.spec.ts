@@ -16,7 +16,7 @@ async function selectRow(app: App, name: string) {
   await expandAllLayers(app.page);
   await app.page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("button", { name, exact: true })
+    .getByRole("treeitem", { name, exact: true })
     .click();
   await expect.poll(() => app.selectedLayers()).toEqual([name]);
 }

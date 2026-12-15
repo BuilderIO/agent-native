@@ -3,6 +3,37 @@
 All notable user-facing changes to Agent-Native Dispatch are documented here. Open it any
 time from the command menu (Cmd+K → "What's new").
 
+## 2026-12-03
+
+### Added
+
+- Added a public download page for the Agent-Native desktop app, linked from the account menu.
+- Type @ in the chat composer to tag an app; tagged apps show as chips on your message and set the chat's icon.
+
+## 2026-11-30
+
+### Added
+
+- Notifications, including usage alerts, now appear under Notifications in the sidebar, next to Admin and Settings.
+
+## 2026-11-29
+
+### Added
+
+- Allow Mail, Calendar, and Brain to list Google IDs from a connected Dispatch account when Cross-app Google access is enabled.
+
+## 2026-11-18
+
+### Added
+
+- New hosted signups now set up a Builder account automatically, so AI features are ready on first load.
+
+## 2026-11-13
+
+### Fixed
+
+- Fix a startup error when opening Dispatch.
+
 ## 2026-11-09
 
 ### Improved

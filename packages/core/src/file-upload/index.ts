@@ -16,6 +16,11 @@ export {
   uploadFile,
 } from "./registry.js";
 export { builderFileUploadProvider } from "./builder.js";
+export {
+  BuilderGatewayError,
+  type BuilderGatewayErrorDetails,
+  type BuilderGatewayStep,
+} from "./builder-gateway.js";
 export { getBuilderUploadCredentialStatus } from "./status.js";
 export {
   ensureS3FileUploadProvider,
@@ -61,3 +66,12 @@ export {
   getPrivateStorageReadinessForUser,
   type PrivateStorageReadinessStatus,
 } from "./storage-readiness.js";
+export {
+  createOwnedAttachmentHydrationBudget,
+  hydrateOwnedImageUrl,
+  MAX_OWNED_IMAGE_FETCH_BYTES,
+  type OwnedAttachmentHydrationBudget,
+  type OwnedImageHydrationResult,
+  type OwnedImageReadFailureCode,
+  type OwnedUrlReadFailureCode,
+} from "./owned-attachment.js";

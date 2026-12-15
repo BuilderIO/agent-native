@@ -3,7 +3,7 @@ import { afterAll, describe, expect, it, vi } from "vitest";
 import { createTestPglite } from "../a2a/test-pglite.js";
 import { withExecutionFence } from "./execution-fence.js";
 
-const pglite = await createTestPglite();
+const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
 
 afterAll(async () => {
   await pglite.close();
@@ -40,6 +40,7 @@ rawClient.transaction = async (
 };
 
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => rawClient,
   getScopedDbExec: () => undefined,
   getScopedTransactionDbExec: () => undefined,
@@ -364,7 +365,7 @@ describe("execution lease revocation by control-plane transitions", () => {
     await setStaleLiveness(runId, Date.now() - 60_000);
     await pglite
       .prepare(
-        "UPDATE agent_execution_leases SET lease_expires_at = clock_timestamp() - INTERVAL '1 second' WHERE thread_id = ? AND turn_id = ?",
+        "UPDATE agent_execution_leases SET lease_expires_at = clock_timestamp() - INTERVAL '1 second', updated_at = clock_timestamp() WHERE thread_id = ? AND turn_id = ?",
       )
       .run(thread, turnId);
 

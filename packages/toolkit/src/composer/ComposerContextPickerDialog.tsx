@@ -1,28 +1,28 @@
-import { IconCheck } from "@tabler/icons-react";
+import { IconCheck, IconSearch } from "@tabler/icons-react";
 import { useEffect, useId, useRef, useState } from "react";
 
 import { TemplateLibraryGrid } from "../app-shell/TemplateLibraryGrid.js";
-import { Alert, AlertDescription } from "../ui/alert.js";
-import { Button } from "../ui/button.js";
-import { Checkbox } from "../ui/checkbox.js";
 import {
-  Command,
-  CommandInput,
-  CommandList,
-  CommandGroup,
-  CommandItem,
-} from "../ui/command.js";
+  Autocomplete,
+  AutocompleteGroup,
+  AutocompleteGroupLabel,
+  AutocompleteInput,
+  AutocompleteItem,
+  AutocompleteList,
+} from "../ui/base-ui/autocomplete.js";
+import { Button, ButtonLink } from "../ui/base-ui/button.js";
+import { Callout, CalloutText } from "../ui/base-ui/callout.js";
+import { Checkbox } from "../ui/base-ui/checkbox.js";
 import {
   Dialog,
-  DialogContent,
+  DialogPopup,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "../ui/dialog.js";
-import { Input } from "../ui/input.js";
-import { Label } from "../ui/label.js";
-import { RadioGroup, RadioGroupItem } from "../ui/radio-group.js";
-import { Skeleton } from "../ui/skeleton.js";
+} from "../ui/base-ui/dialog.js";
+import { Input, InputSlot } from "../ui/base-ui/input.js";
+import { RadioGroup, Radio } from "../ui/base-ui/radio-group.js";
+import { Skeleton } from "../ui/base-ui/skeleton.js";
 import {
   useComposerContextPicker,
   type ComposerContextPickerConfig,
@@ -119,35 +119,44 @@ export function ComposerContextPickerDialog({
           if (!open) onClose();
         }}
       >
-        <DialogContent
+        <DialogPopup
           aria-describedby={undefined}
           closeLabel={t("agentChat.common.close", { defaultValue: "Close" })}
-          onCloseAutoFocus={(event) => {
-            event.preventDefault();
+          initialFocus={config.searchable === false ? true : input}
+          finalFocus={() => {
             onRestoreFocus();
+            return false;
           }}
         >
           <DialogHeader>
             <DialogTitle>{title}</DialogTitle>
           </DialogHeader>
-          <Command
-            shouldFilter={false}
-            className="[&_[cmdk-group-heading]]:text-foreground"
+          <Autocomplete
+            aria-label={config.searchPlaceholder}
+            inline
+            open
+            filter={null}
+            value={remoteSearch ? search : location.search}
+            onValueChange={(value, details) => {
+              if (details.reason === "input-change") changeSearch(value);
+            }}
           >
             {config.searchable !== false && (
-              <CommandInput
-                aria-label={config.searchPlaceholder}
+              <AutocompleteInput
+                ref={input}
                 placeholder={config.searchPlaceholder}
-                value={remoteSearch ? search : location.search}
-                onValueChange={changeSearch}
-              />
+              >
+                <InputSlot side="left">
+                  <IconSearch aria-hidden />
+                </InputSlot>
+              </AutocompleteInput>
             )}
             <div
               role="status"
               aria-live="polite"
               className={
                 loading || searchPending || (!error && !items.length)
-                  ? "p-3 text-foreground"
+                  ? "p-3 text-fg"
                   : "sr-only"
               }
             >
@@ -162,40 +171,43 @@ export function ComposerContextPickerDialog({
                     }))
                   : ""}
             </div>
-            <CommandList aria-label={title}>
-              {loading || searchPending ? null : error ? (
-                <div role="alert" className="p-3 text-destructive">
-                  {error}
-                </div>
-              ) : !items.length ? null : (
-                Array.from(groups)
-                  .sort(([left], [right]) => left.localeCompare(right))
-                  .map(([group, entries]) => (
-                    <CommandGroup
-                      key={group}
-                      heading={
-                        group ? t(group, { defaultValue: group }) : undefined
-                      }
-                    >
-                      {entries.map((item) => (
-                        <CommandItem
-                          key={item.id}
-                          value={item.id}
-                          disabled={item.disabled || selecting}
-                          onSelect={() => {
-                            void picker.select(item);
-                          }}
-                          className="min-h-8 gap-2"
-                        >
-                          {item.icon}
-                          <span>{item.title}</span>
-                        </CommandItem>
-                      ))}
-                    </CommandGroup>
-                  ))
-              )}
-            </CommandList>
-          </Command>
+            {error && !searchPending && !loading && (
+              <Callout role="alert" color="danger">
+                <CalloutText>{error}</CalloutText>
+              </Callout>
+            )}
+            <AutocompleteList
+              aria-label={title}
+              className="max-h-72 overflow-y-auto"
+            >
+              {loading || searchPending || error || !items.length
+                ? null
+                : Array.from(groups)
+                    .sort(([left], [right]) => left.localeCompare(right))
+                    .map(([group, entries]) => (
+                      <AutocompleteGroup key={group}>
+                        {group && (
+                          <AutocompleteGroupLabel>
+                            {t(group, { defaultValue: group })}
+                          </AutocompleteGroupLabel>
+                        )}
+                        {entries.map((item) => (
+                          <AutocompleteItem
+                            key={item.id}
+                            value={item.id}
+                            disabled={item.disabled || selecting}
+                            onClick={() => {
+                              void picker.select(item);
+                            }}
+                          >
+                            {item.icon}
+                            <span>{item.title}</span>
+                          </AutocompleteItem>
+                        ))}
+                      </AutocompleteGroup>
+                    ))}
+            </AutocompleteList>
+          </Autocomplete>
           {error && picker.retry && (
             <Button variant="outline" onClick={picker.retry}>
               {t("agentChat.common.retry", { defaultValue: "Retry" })}
@@ -203,14 +215,15 @@ export function ComposerContextPickerDialog({
           )}
           {config.footerAction && (
             <DialogFooter>
-              {config.footerAction.renderLink ? (
-                <Button
-                  asChild
+              {config.footerAction.renderLink &&
+              !config.footerAction.disabled &&
+              !selecting ? (
+                <ButtonLink
                   variant="outline"
-                  disabled={config.footerAction.disabled}
-                >
-                  {config.footerAction.renderLink(config.footerAction.label)}
-                </Button>
+                  render={config.footerAction.renderLink(
+                    config.footerAction.label,
+                  )}
+                />
               ) : (
                 <Button
                   variant="outline"
@@ -224,7 +237,7 @@ export function ComposerContextPickerDialog({
               )}
             </DialogFooter>
           )}
-        </DialogContent>
+        </DialogPopup>
       </Dialog>
     );
   }
@@ -235,18 +248,16 @@ export function ComposerContextPickerDialog({
         if (!open) onClose();
       }}
     >
-      <DialogContent
-        className={gallery ? "max-w-5xl" : undefined}
+      <DialogPopup
+        style={
+          gallery ? { width: "min(64rem, calc(100vw - 2rem))" } : undefined
+        }
         aria-describedby={undefined}
-        overlayClassName="bg-background/85 backdrop-blur-sm"
         closeLabel={t("agentChat.common.close", { defaultValue: "Close" })}
-        onOpenAutoFocus={(event) => {
-          event.preventDefault();
-          input.current?.focus();
-        }}
-        onCloseAutoFocus={(event) => {
-          event.preventDefault();
+        initialFocus={input}
+        finalFocus={() => {
           onRestoreFocus();
+          return false;
         }}
       >
         <DialogHeader>
@@ -267,12 +278,12 @@ export function ComposerContextPickerDialog({
         >
           {stage === "link" ? (
             <div className="grid gap-2">
-              <Label htmlFor={`${id}-url`}>
+              <label htmlFor={`${id}-url`}>
                 {config.link?.label ??
                   t("agentChat.composer.contextUrlLabel", {
                     defaultValue: "URL",
                   })}
-              </Label>
+              </label>
               <Input
                 ref={input}
                 id={`${id}-url`}
@@ -289,7 +300,10 @@ export function ComposerContextPickerDialog({
                 }}
               />
               {validation && (
-                <p id={`${id}-validation`} className="text-sm text-destructive">
+                <p
+                  id={`${id}-validation`}
+                  className="text-sm text-status-warning-fg"
+                >
                   {validation}
                 </p>
               )}
@@ -350,7 +364,7 @@ export function ComposerContextPickerDialog({
                       );
                     }}
                     renderPreview={(item) => (
-                      <div className="pointer-events-none relative h-full overflow-hidden bg-muted">
+                      <div className="pointer-events-none relative h-full overflow-hidden bg-fill-neutral">
                         {item.preview}
                         {(config.selectedIds?.includes(item.id) ||
                           picker.selectedItems.some(
@@ -358,7 +372,7 @@ export function ComposerContextPickerDialog({
                           )) && (
                           <span
                             aria-hidden
-                            className="absolute end-2 top-2 flex size-6 items-center justify-center rounded-full bg-primary text-primary-foreground"
+                            className="absolute end-2 top-2 flex size-6 items-center justify-center rounded-full bg-fill-brand text-fg-on-brand"
                           >
                             <IconCheck className="size-4" />
                           </span>
@@ -393,18 +407,18 @@ export function ComposerContextPickerDialog({
                   className="max-h-64 gap-2 overflow-y-auto"
                 >
                   {items.map((item) => (
-                    <Label
+                    <label
                       key={item.id}
                       htmlFor={`${id}-${item.id}`}
                       className="flex cursor-pointer items-center gap-3 rounded-md border p-3"
                     >
-                      <RadioGroupItem
+                      <Radio
                         id={`${id}-${item.id}`}
                         value={item.id}
                         disabled={item.disabled}
                       />
                       <span className="min-w-0 truncate">{item.title}</span>
-                    </Label>
+                    </label>
                   ))}
                 </RadioGroup>
               ) : items.length ? (
@@ -427,18 +441,18 @@ export function ComposerContextPickerDialog({
                             picker.toggleItem(item, checked === true)
                           }
                         />
-                        <Label
+                        <label
                           className="min-w-0 break-words"
                           htmlFor={`${id}-${item.id}`}
                         >
                           {item.title}
-                        </Label>
+                        </label>
                       </div>
                     );
                   })}
                 </div>
               ) : (
-                <p role="status" className="text-sm text-muted-foreground">
+                <p role="status" className="text-sm text-fg-muted">
                   {config.emptyMessage ??
                     t("agentChat.composer.noContextResults", {
                       defaultValue: "No matching context.",
@@ -505,23 +519,34 @@ export function ComposerContextPickerDialog({
             </>
           )}
           {error && !gallery && (
-            <Alert variant="destructive">
-              <AlertDescription>{error}</AlertDescription>
-            </Alert>
+            <Callout role="alert" color="danger">
+              <CalloutText>{error}</CalloutText>
+            </Callout>
           )}
           <DialogFooter>
             {config.footerAction &&
               (config.footerAction.renderLink &&
               !config.footerAction.disabled &&
               !selecting ? (
-                <Button asChild variant="outline" onClick={onClose}>
-                  {config.footerAction.renderLink(
+                <ButtonLink
+                  variant="outline"
+                  render={config.footerAction.renderLink(
                     <>
                       {config.footerAction.icon}
                       {config.footerAction.label}
                     </>,
                   )}
-                </Button>
+                  onClick={(event) => {
+                    if (
+                      event.button === 0 &&
+                      !event.metaKey &&
+                      !event.ctrlKey &&
+                      !event.shiftKey &&
+                      !event.altKey
+                    )
+                      onClose();
+                  }}
+                />
               ) : (
                 <Button
                   type="button"
@@ -581,7 +606,7 @@ export function ComposerContextPickerDialog({
             )}
           </DialogFooter>
         </form>
-      </DialogContent>
+      </DialogPopup>
     </Dialog>
   );
 }

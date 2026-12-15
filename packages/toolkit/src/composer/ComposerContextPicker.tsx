@@ -1,12 +1,14 @@
-import { IconArrowLeft, IconCheck } from "@tabler/icons-react";
+import { IconArrowLeft } from "@tabler/icons-react";
 
-import { Button } from "../ui/button.js";
+import { IconButton } from "../ui/base-ui/button.js";
 import {
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-} from "../ui/dropdown-menu.js";
-import { Skeleton } from "../ui/skeleton.js";
+  MenuGroup,
+  MenuItem,
+  MenuCheckboxItem,
+  MenuLinkItem,
+  MenuSeparator,
+} from "../ui/base-ui/menu.js";
+import { Skeleton } from "../ui/base-ui/skeleton.js";
 import { ComposerContextMenuSearch } from "./ComposerContextMenuSearch.js";
 import {
   useComposerContextPicker,
@@ -49,35 +51,23 @@ export function ComposerContextPicker({
     setActionError,
     result,
   } = useComposerContextPicker({ config, onClose });
-  const check = (selected: boolean) => (
-    <span className="ms-auto size-4 shrink-0" aria-hidden="true">
-      {selected ? <IconCheck className="size-4" /> : null}
-    </span>
-  );
-
   const footer = config.footerAction;
-  const footerContent = footer ? (
-    <>
-      {footer.icon}
-      {footer.label}
-    </>
-  ) : null;
   return (
     <>
       <ComposerContextMenuSearch
         leading={
           stage === "results" && config.link ? (
-            <Button
+            <IconButton
               type="button"
               variant="ghost"
-              size="icon"
+              size="sm"
               aria-label={t("agentChat.composer.contextBack", {
                 defaultValue: "Back",
               })}
               onClick={back}
             >
               <IconArrowLeft size={16} />
-            </Button>
+            </IconButton>
           ) : undefined
         }
         placeholder={
@@ -96,7 +86,7 @@ export function ComposerContextPicker({
         }}
         onSubmit={stage === "link" ? submitLink : undefined}
       />
-      <DropdownMenuGroup
+      <MenuGroup
         className="max-h-64 overflow-y-auto"
         aria-busy={stage === "results" && (loading || selecting)}
       >
@@ -104,48 +94,54 @@ export function ComposerContextPicker({
           <>
             {actionError && (
               <>
-                <div role="alert" className="p-3 text-sm text-destructive">
+                <div
+                  role="alert"
+                  className="p-3 text-sm text-status-warning-fg"
+                >
                   {actionError.message}
                 </div>
                 {actionError.retry && (
-                  <DropdownMenuItem
+                  <MenuItem
                     disabled={selecting}
-                    onSelect={(event) => {
-                      event.preventDefault();
+                    closeOnClick={false}
+                    onClick={() => {
                       actionError.retry?.();
                     }}
                   >
                     {t("agentChat.common.retry", { defaultValue: "Retry" })}
-                  </DropdownMenuItem>
+                  </MenuItem>
                 )}
               </>
             )}
-            <DropdownMenuItem
-              onSelect={(event) => {
-                event.preventDefault();
+            <MenuItem
+              closeOnClick={false}
+              onClick={() => {
                 submitLink();
               }}
             >
               {config.link!.submitLabel}
-            </DropdownMenuItem>
+            </MenuItem>
           </>
         ) : (
           <>
             {error ? (
               <>
-                <div role="alert" className="p-3 text-sm text-destructive">
+                <div
+                  role="alert"
+                  className="p-3 text-sm text-status-warning-fg"
+                >
                   {error}
                 </div>
                 {retry && (
-                  <DropdownMenuItem
+                  <MenuItem
                     disabled={loading || selecting}
-                    onSelect={(event) => {
-                      event.preventDefault();
+                    closeOnClick={false}
+                    onClick={() => {
                       retry();
                     }}
                   >
                     {t("agentChat.common.retry", { defaultValue: "Retry" })}
-                  </DropdownMenuItem>
+                  </MenuItem>
                 )}
               </>
             ) : loading ? (
@@ -163,10 +159,7 @@ export function ComposerContextPicker({
             ) : (
               <>
                 {!items.length && (
-                  <div
-                    role="status"
-                    className="p-3 text-xs text-muted-foreground"
-                  >
+                  <div role="status" className="p-3 text-xs text-fg-muted">
                     {config.emptyMessage ??
                       t("agentChat.composer.noContextResults", {
                         defaultValue: "No matching context.",
@@ -174,47 +167,41 @@ export function ComposerContextPicker({
                   </div>
                 )}
                 {config.clearSelection && (
-                  <DropdownMenuItem
-                    role="menuitemcheckbox"
-                    aria-checked={!config.selectedIds?.length}
+                  <MenuCheckboxItem
+                    checked={!config.selectedIds?.length}
                     disabled={selecting}
-                    onSelect={(event) => {
-                      event.preventDefault();
+                    closeOnClick={false}
+                    onClick={() => {
                       void select();
                     }}
                   >
                     {config.clearSelection.label}
-                    {check(!config.selectedIds?.length)}
-                  </DropdownMenuItem>
+                  </MenuCheckboxItem>
                 )}
                 {items.map((item) => (
-                  <DropdownMenuItem
+                  <MenuCheckboxItem
                     key={item.id}
-                    role="menuitemcheckbox"
-                    aria-checked={
-                      config.selectedIds?.includes(item.id) === true
-                    }
+                    checked={config.selectedIds?.includes(item.id) === true}
                     disabled={item.disabled || selecting}
-                    onSelect={(event) => {
-                      event.preventDefault();
+                    closeOnClick={false}
+                    onClick={() => {
                       void select(item);
                     }}
                   >
                     <span className="min-w-0 flex-1 truncate">
                       {item.title}
                     </span>
-                    {check(config.selectedIds?.includes(item.id) === true)}
-                  </DropdownMenuItem>
+                  </MenuCheckboxItem>
                 ))}
               </>
             )}
             {(location.page > 1 || hasMore) && (
               <>
                 {location.page > 1 && (
-                  <DropdownMenuItem
+                  <MenuItem
                     disabled={loading || selecting}
-                    onSelect={(event) => {
-                      event.preventDefault();
+                    closeOnClick={false}
+                    onClick={() => {
                       move({
                         ...location,
                         page: location.page - 1,
@@ -225,13 +212,13 @@ export function ComposerContextPicker({
                     {t("agentChat.composer.contextPrevious", {
                       defaultValue: "Previous",
                     })}
-                  </DropdownMenuItem>
+                  </MenuItem>
                 )}
                 {hasMore && (
-                  <DropdownMenuItem
+                  <MenuItem
                     disabled={loading || selecting || Boolean(error)}
-                    onSelect={(event) => {
-                      event.preventDefault();
+                    closeOnClick={false}
+                    onClick={() => {
                       cursors.current = [
                         ...cursors.current.slice(0, location.page),
                         result?.nextCursor,
@@ -246,33 +233,51 @@ export function ComposerContextPicker({
                     {t("agentChat.composer.contextNext", {
                       defaultValue: "Next",
                     })}
-                  </DropdownMenuItem>
+                  </MenuItem>
                 )}
               </>
             )}
           </>
         )}
-      </DropdownMenuGroup>
+      </MenuGroup>
       {footer && (
         <>
-          <DropdownMenuSeparator />
-          <DropdownMenuGroup>
+          <MenuSeparator />
+          <MenuGroup>
             {footer.renderLink && !footer.disabled && !selecting ? (
-              <DropdownMenuItem asChild onSelect={onClose}>
-                {footer.renderLink(footerContent)}
-              </DropdownMenuItem>
+              <MenuLinkItem
+                render={footer.renderLink(
+                  <>
+                    {footer.icon && (
+                      <span className="menu-item-leading">{footer.icon}</span>
+                    )}
+                    {footer.label}
+                  </>,
+                )}
+                onClick={(event) => {
+                  if (
+                    event.button === 0 &&
+                    !event.metaKey &&
+                    !event.ctrlKey &&
+                    !event.shiftKey &&
+                    !event.altKey
+                  )
+                    onClose();
+                }}
+              />
             ) : (
-              <DropdownMenuItem
+              <MenuItem
                 disabled={footer.disabled || selecting}
-                onSelect={(event) => {
-                  event.preventDefault();
+                leading={footer.icon}
+                closeOnClick={false}
+                onClick={() => {
                   void select("footer");
                 }}
               >
-                {footerContent}
-              </DropdownMenuItem>
+                {footer.label}
+              </MenuItem>
             )}
-          </DropdownMenuGroup>
+          </MenuGroup>
         </>
       )}
     </>

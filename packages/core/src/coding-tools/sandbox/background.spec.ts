@@ -23,6 +23,7 @@ const rawClient = {
 };
 
 vi.mock("../../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => rawClient,
   isProductionServerlessFunctionRuntime: () => false,
   retryOnDdlRace: (fn: () => unknown) => fn(),
@@ -83,6 +84,7 @@ function okRunner(
     exitCode: number | null;
     timedOut: boolean;
     bridgeToolsUsed: string[];
+    stdoutTruncated: boolean;
   }> = {},
 ) {
   const execute = vi.fn(async () => ({
@@ -98,7 +100,7 @@ function okRunner(
 }
 
 beforeEach(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   __resetStoreLedgerSnapshotForTests();
   serverless = false;
   resetSandboxExecutionsStoreForTests();
@@ -225,12 +227,145 @@ describe("processQueuedSandboxExecution", () => {
     expect(input.context?.userEmail).toBe(OWNER);
     expect(input.context?.orgId).toBe("org-1");
     expect(input.context?.caller).toBe("tool");
+    expect(input.context).not.toHaveProperty("networkProtocol");
 
     const done = await getSandboxExecutionInternal(row.id);
     expect(done!.status).toBe("succeeded");
     expect(done!.stdout).toBe("42");
     expect(done!.bridgeToolsUsed).toEqual(["provider-api-request"]);
     expect(done!.finishedAt).not.toBeNull();
+  });
+
+  it("runs a queued org-shared read with org credentials only and keeps what it read", async () => {
+    const use = {
+      kind: "stored" as const,
+      key: "GITHUB_TOKEN",
+      scope: "org",
+      scopeId: "org-1",
+    };
+    const execute = vi.fn(
+      async (input: {
+        credentialLedger?: { record: (u: unknown) => void };
+      }) => {
+        input.credentialLedger?.record(use);
+        return {
+          stdout: "rows",
+          stderr: "",
+          exitCode: 0,
+          timedOut: false,
+          bridgeToolsUsed: ["provider-api-request"],
+        };
+      },
+    );
+    registerSandboxExecutionRunner({ execute }, { replace: true });
+    const plain = await makeExecution();
+    const shared = await makeExecution({
+      credentialPolicy: {
+        credentialScope: "org",
+        readsOnly: true,
+        orgCredentialsOnly: true,
+        bridgeTools: ["provider-api-request"],
+      },
+    });
+
+    await processQueuedSandboxExecution(plain.id);
+    await processQueuedSandboxExecution(shared.id);
+
+    const [plainInput, sharedInput] = execute.mock.calls.map(
+      ([input]) =>
+        input as {
+          context?: { credentialScope?: string; userEmail?: string };
+          credentialLedger?: {
+            readsOnly: boolean;
+            orgCredentialsOnly: boolean;
+            bridgeTools: ReadonlySet<string> | null;
+          };
+        },
+    );
+    expect(plainInput.credentialLedger).toBeUndefined();
+    expect(plainInput.context).not.toHaveProperty("credentialScope");
+    expect(sharedInput.context).toMatchObject({
+      credentialScope: "org",
+      userEmail: OWNER,
+    });
+    expect(sharedInput.credentialLedger).toMatchObject({
+      readsOnly: true,
+      orgCredentialsOnly: true,
+    });
+    expect([...(sharedInput.credentialLedger?.bridgeTools ?? [])]).toEqual([
+      "provider-api-request",
+    ]);
+
+    expect(await getSandboxExecutionInternal(plain.id)).toMatchObject({
+      credentialUsesJson: null,
+    });
+    expect(await getSandboxExecutionInternal(shared.id)).toMatchObject({
+      credentialUsesJson: JSON.stringify([use]),
+    });
+  });
+
+  it("keeps what an org-shared read used when its runner throws", async () => {
+    const use = {
+      kind: "stored" as const,
+      key: "GITHUB_TOKEN",
+      scope: "user",
+      scopeId: OWNER,
+    };
+    registerSandboxExecutionRunner(
+      {
+        execute: vi.fn(
+          async (input: {
+            credentialLedger?: { record: (u: unknown) => void };
+          }) => {
+            input.credentialLedger?.record(use);
+            throw new Error("refused");
+          },
+        ),
+      },
+      { replace: true },
+    );
+    const row = await makeExecution({
+      credentialPolicy: {
+        credentialScope: "org",
+        readsOnly: true,
+        orgCredentialsOnly: true,
+        bridgeTools: ["provider-api-request"],
+      },
+    });
+
+    expect(await processQueuedSandboxExecution(row.id)).toEqual({
+      status: "completed",
+      finalStatus: "failed",
+    });
+    expect(await getSandboxExecutionInternal(row.id)).toMatchObject({
+      status: "failed",
+      credentialUsesJson: JSON.stringify([use]),
+    });
+  });
+
+  it("gives the runner the execution's output budget and keeps its truncation flag", async () => {
+    const execute = okRunner({ stdout: "cut", stdoutTruncated: true });
+    const row = await makeExecution({ maxOutputChars: 4_000_000 });
+
+    await processQueuedSandboxExecution(row.id);
+
+    const input = execute.mock.calls[0][0] as { maxOutputChars?: number };
+    expect(input.maxOutputChars).toBe(4_000_000);
+    expect(await getSandboxExecutionInternal(row.id)).toMatchObject({
+      stdout: "cut",
+      stdoutTruncated: true,
+    });
+  });
+
+  it("runs the code as the caller that queued it, over the same protocol", async () => {
+    const execute = okRunner();
+    const row = await makeExecution({ caller: "mcp", networkProtocol: "mcp" });
+
+    await processQueuedSandboxExecution(row.id);
+
+    expect(execute.mock.calls[0][0]).toMatchObject({
+      context: { caller: "mcp", networkProtocol: "mcp", userEmail: OWNER },
+    });
   });
 
   it("restores the queued action surface before a runner resolves bridge actions", async () => {

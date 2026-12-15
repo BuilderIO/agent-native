@@ -1,30 +1,42 @@
+// oracle-change: the inspector actions row became the right column head; zoom moved to the bottom toolbar and presence no longer has its own leading row
 // @vitest-environment happy-dom
 
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { act, type ReactElement } from "react";
 import { createRoot } from "react-dom/client";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import type { EditorCore } from "../domains/use-editor-core";
 import type { EditorHistory } from "../domains/use-editor-history";
 import { renderRightSidebarActions } from "./right-sidebar-actions";
+
+function must<T>(value: T | null | undefined): T {
+  if (value == null) throw new Error("expected element is missing");
+  return value;
+}
 
 type ActionsArgs = Parameters<typeof renderRightSidebarActions>[0];
 
 function actionsArgs(overrides: Partial<ActionsArgs> = {}): ActionsArgs {
   return {
     editorCore: {
+      t: (key: string) => key,
       hostEmbeddedEditor: false,
       sessionResolved: true,
       isSignedIn: true,
     } as unknown as EditorCore,
-    editorHistory: { rightSidebarWidth: 240 } as unknown as EditorHistory,
-    renderZoomControl: () => <button data-slot="zoom">76%</button>,
+    editorHistory: {
+      rightSidebarWidth: 280,
+      commentsPanelOpen: false,
+      setCommentsPanelOpen: vi.fn(),
+    } as unknown as EditorHistory,
     renderPendingNodeRewriteControl: () => null,
-    publishWaitlistControl: null,
     presenceControl: null,
-    reviewFeedbackControl: null,
     renderShareControl: () => <button data-slot="share">Share</button>,
     localPreviewRow: null,
+    commentsPanel: <div data-slot="comments-panel" />,
+    commentsInSheet: false,
+    reviewUnreadCount: 0,
     ...overrides,
   };
 }
@@ -34,7 +46,7 @@ async function mount(element: ReactElement) {
   document.body.appendChild(host);
   const root = createRoot(host);
   await act(async () => {
-    root.render(element);
+    root.render(<TooltipProvider>{element}</TooltipProvider>);
   });
   return {
     host,
@@ -43,34 +55,19 @@ async function mount(element: ReactElement) {
 }
 
 const slot = (host: HTMLElement, name: string) =>
-  host.querySelector<HTMLElement>(`[data-slot="${name}"]`)!;
+  must(host.querySelector<HTMLElement>(`[data-slot="${name}"]`));
 
-// Presence, the waitlist CTA, and everything else that leads the Share row are
-// optional. The zoom field stays under whatever leads, and takes the lead's
-// place on the Share row when nothing does.
-describe("inspector actions row", () => {
-  it("renders the zoom and Share in one row container", async () => {
-    const { host, unmount } = await mount(
-      <>{renderRightSidebarActions(actionsArgs())}</>,
-    );
-    const row = host.querySelector(
-      '[data-design-chrome-region="right-toolbar-actions"]',
-    )!;
-    expect(row.contains(slot(host, "zoom"))).toBe(true);
-    expect(row.contains(slot(host, "share"))).toBe(true);
-    await unmount();
-  });
+const headRow = (host: HTMLElement) =>
+  must(
+    host.querySelector('[data-design-chrome-region="right-toolbar-actions"]'),
+  );
 
-  it("leaves the leading cluster empty when no presence leads the row", async () => {
-    const { host, unmount } = await mount(
-      <>{renderRightSidebarActions(actionsArgs())}</>,
-    );
-    const leading = host.querySelector("[data-design-right-toolbar-leading]")!;
-    expect(leading.childNodes).toHaveLength(0);
-    await unmount();
-  });
+const follows = (a: Element, b: Element) =>
+  Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
 
-  it("keeps the presence control in the leading cluster", async () => {
+describe("right column head", () => {
+  // oracle-change: Apply feedback left the header strip; Figma 4930-29233 has only the stack, Comments and Share.
+  it("puts presence at the start and Comments and Share at the end", async () => {
     const { host, unmount } = await mount(
       <>
         {renderRightSidebarActions(
@@ -80,33 +77,96 @@ describe("inspector actions row", () => {
         )}
       </>,
     );
-    const leading = host.querySelector("[data-design-right-toolbar-leading]")!;
-    expect(leading.contains(slot(host, "presence"))).toBe(true);
-    expect(leading.contains(slot(host, "zoom"))).toBe(false);
+    const row = headRow(host);
+    const comments = must(row.querySelector("[data-design-comments-toggle]"));
+    expect(follows(slot(host, "presence"), comments)).toBe(true);
+    expect(follows(comments, slot(host, "share"))).toBe(true);
     await unmount();
   });
 
-  it("fills the leading cluster with the waitlist CTA while signed out", async () => {
+  // oracle-change: the Play button was removed from the header strip; it is not used right now.
+  it("names unread comments on the Comments button", async () => {
     const { host, unmount } = await mount(
       <>
         {renderRightSidebarActions(
           actionsArgs({
-            editorCore: {
-              hostEmbeddedEditor: false,
-              sessionResolved: true,
-              isSignedIn: false,
-            } as unknown as EditorCore,
-            publishWaitlistControl: <button data-slot="waitlist">Join</button>,
+            reviewUnreadCount: 2,
           }),
         )}
       </>,
     );
-    const leading = host.querySelector("[data-design-right-toolbar-leading]")!;
-    expect(leading.contains(slot(host, "waitlist"))).toBe(true);
+    expect(
+      must(host.querySelector("[data-design-comments-toggle]")).getAttribute(
+        "aria-label",
+      ),
+    ).toBe(
+      "designEditor.columnHead.comments, designEditor.columnHead.unreadComments",
+    );
     await unmount();
   });
 
-  it("puts a local preview row after the leading and Share controls", async () => {
+  // oracle-change: Comments is a popover anchored to the header button instead of a right-rail panel.
+  it("opens the comments popover from the button and marks unread comments", async () => {
+    const setCommentsPanelOpen = vi.fn();
+    const { host, unmount } = await mount(
+      <>
+        {renderRightSidebarActions(
+          actionsArgs({
+            editorHistory: {
+              rightSidebarWidth: 280,
+              commentsPanelOpen: false,
+              setCommentsPanelOpen,
+            } as unknown as EditorHistory,
+            reviewUnreadCount: 2,
+          }),
+        )}
+      </>,
+    );
+    const toggle = must(
+      host.querySelector<HTMLButtonElement>("[data-design-comments-toggle]"),
+    );
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    expect(
+      toggle.querySelector("[data-design-comments-unread-dot]"),
+    ).not.toBeNull();
+    await act(async () => {
+      toggle.click();
+    });
+    expect(setCommentsPanelOpen).toHaveBeenCalledWith(true);
+    await unmount();
+  });
+
+  it("renders the comments panel in the popover while open", async () => {
+    const { unmount } = await mount(
+      <>
+        {renderRightSidebarActions(
+          actionsArgs({
+            editorHistory: {
+              rightSidebarWidth: 280,
+              commentsPanelOpen: true,
+              setCommentsPanelOpen: vi.fn(),
+            } as unknown as EditorHistory,
+          }),
+        )}
+      </>,
+    );
+    expect(
+      document.body.querySelector(
+        '[data-design-comments-panel] [data-slot="comments-panel"]',
+      ),
+    ).not.toBeNull();
+    await unmount();
+  });
+
+  it("leaves the button out without a comments panel", async () => {
+    const { host, unmount } = await mount(
+      <>{renderRightSidebarActions(actionsArgs({ commentsPanel: null }))}</>,
+    );
+    expect(host.querySelector("[data-design-comments-toggle]")).toBeNull();
+    await unmount();
+  });
+
+  it("puts a local preview row below the head", async () => {
     const { host, unmount } = await mount(
       <>
         {renderRightSidebarActions(
@@ -116,10 +176,8 @@ describe("inspector actions row", () => {
         )}
       </>,
     );
-    const row = host.querySelector(
-      '[data-design-chrome-region="right-toolbar-actions"]',
-    )!;
-    expect(row.contains(slot(host, "preview"))).toBe(true);
+    expect(headRow(host).contains(slot(host, "preview"))).toBe(false);
+    expect(follows(headRow(host), slot(host, "preview"))).toBe(true);
     await unmount();
   });
 });

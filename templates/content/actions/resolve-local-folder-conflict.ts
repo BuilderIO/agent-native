@@ -87,6 +87,7 @@ export default defineAction({
     decision: z.enum(["keep_content", "accept_source"]),
     sourceContent: z.string().max(MAX_SOURCE_FILE_BYTES).optional(),
   }),
+  mcpTool: false,
   run: async ({ changeSetId, decision, sourceContent }, ctx) => {
     const db = getDb();
     const [target] = await db
@@ -447,6 +448,7 @@ export default defineAction({
               sourceValuesJson: JSON.stringify({
                 ...values,
                 contentHash: proposedHash,
+                pageHash: proposedHash,
                 metadataHash: hash(
                   JSON.stringify({
                     title: resolvedTitle,

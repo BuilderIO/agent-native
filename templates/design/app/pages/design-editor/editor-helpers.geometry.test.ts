@@ -2,7 +2,7 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { measuredPositionValue } from "@/components/design/edit-panel/position-layout-properties";
+import { measuredPositionValue } from "@/components/design/edit-panel/position-patches";
 import type { ElementInfo } from "@/components/design/types";
 
 import { withMeasuredGeometry } from "./editor-helpers";

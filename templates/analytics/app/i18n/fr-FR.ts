@@ -989,6 +989,13 @@ export default {
     chartTypeFunnel: "Entonnoir",
     chartTypeHeatmap: "Carte thermique",
     chartTypeCallout: "Alerte",
+    chartTypeScatter: "Nuage de points",
+    chartTypeRadar: "Radar",
+    chartTypeRadialBar: "Barres radiales",
+    chartTypeTreemap: "Carte proportionnelle",
+    chartTypeSunburst: "Rayons de soleil",
+    chartTypeSankey: "Sankey",
+    chartTypeWaterfall: "Cascade",
     chartTypeSection: "Section",
     chartTypeExtension: "Visualisation personnalisée",
     failedToSavePanel: "Échec de l'enregistrement du panneau",
@@ -1224,6 +1231,7 @@ export default {
     monitoring: "Surveillance - Analytics",
     agents: "Agents - Analytique",
     session: "Relecture de session - Analytics",
+    sessionReport: "Rapport de session - Analytics",
     tool: "Outil - Analytics",
     extensions: "Extensions-Analytics",
     overview: "Présentation - Analytics",
@@ -1405,7 +1413,13 @@ export default {
     resetFilters: "Réinitialiser les filtres",
     collapseFilters: "Réduire les filtres",
     expandFilters: "Développer les filtres",
+    collapseDescription: "Réduire la description",
+    expandDescription: "Développer la description",
     drilldownChartPoints: "Points du graphique",
+    drilldownMetricAggregateOnly:
+      "Cette tuile n’a pas de requête d’enregistrements : voici le résultat de sa propre requête.",
+    chartCsvIncomplete:
+      "Export incomplet : la requête n’a renvoyé qu’une partie de ses lignes.",
     drilldownPreviousPage: "Page précédente des points du graphique",
     drilldownNextPage: "Page suivante des points du graphique",
     drilldownPageRange: "Affichage de {{start}} à {{end}} sur {{total}}",
@@ -1424,6 +1438,8 @@ export default {
       "Le graphique affiche {{chart}}, mais {{total}} enregistrements correspondent",
     drilldownAggregateOnly:
       "Ce panneau ne contient que des lignes agrégées. Les lignes du point cliqué sont mises en évidence.",
+    drilldownNoXValueAggregateOnly:
+      "Ce panneau ne peut pas ouvrir d’enregistrements pour un point sans valeur ; il affiche donc des lignes agrégées. Les lignes du point cliqué sont mises en évidence.",
     drilldownNoRecords: "Aucun enregistrement correspondant",
     drilldownNoRecordsIncomplete:
       "Aucun enregistrement chargé. Le résultat est incomplet : des enregistrements peuvent tout de même correspondre.",
@@ -1913,6 +1929,29 @@ export default {
     emptyStepVisit: "Visiter l'application",
     installSnippetTitle: "Ajouter la relecture de session",
     backToSessions: "Retour aux sessions",
+    createReport: "Créer un rapport",
+    createReportTooltip:
+      "Demandez à l’agent de rédiger un rapport sur cette session : ce qui n’a pas fonctionné, ses moments clés et comment le reproduire.",
+    createReportMessage: "Rédige un rapport sur cette session.",
+    reportCount: "Rapports ({{count}})",
+    reportsUnavailable: "Rapports indisponibles",
+    reportNeedsLab:
+      "Les rapports de session font partie du Lab de tri des sessions.",
+    reportNotFound: "Ce rapport n’existe pas ou n’a pas été partagé avec vous.",
+    reportLoadFailed: "Impossible de charger ce rapport : {{message}}",
+    reportBackToSession: "Retour à la session",
+    reportTitleLabel: "Titre du rapport",
+    reportSummaryLabel: "Résumé",
+    reportSummaryPlaceholder: "Ce qui n’a pas fonctionné, et pourquoi",
+    reportKeyMoments: "Moments clés",
+    reportReproSteps: "Étapes pour reproduire",
+    reportErrorIssue: "Problème d’erreur",
+    reportCommit: "Commit",
+    reportNoCommit: "La session n’a signalé aucun commit",
+    reportSaveFailed: "Impossible d’enregistrer le rapport : {{message}}",
+    reportDelete: "Supprimer le rapport",
+    reportDeleteTitle:
+      "Supprimer ce rapport ? Ses liens pour agents cesseront de fonctionner.",
     copyForAgent: "Copier pour l'agent",
     copyForAgentTooltip:
       "Copiez un lien privé temporaire qu’un agent peut utiliser pour inspecter cette relecture.",
@@ -2187,6 +2226,10 @@ export default {
     flagsUnavailable: "Les indicateurs de fonctionnalités sont indisponibles",
     flagsUnreachable:
       "Le répertoire de l'espace de travail est inaccessible. Réessayez lorsqu'il sera disponible.",
+    verifiedFlagChangeOrg:
+      "Vérifié à {{time}} : {{flag}} dans {{app}} est réglé sur {{availability}} pour cette organisation.",
+    verifiedFlagChangeGlobal:
+      "Vérifié à {{time}} : {{flag}} dans {{app}} est réglé sur {{availability}} pour toutes les organisations.",
     flagsEmpty: "Aucune application n'a signalé d'indicateur",
     flagsEmptyDetail:
       "Les indicateurs enregistrés apparaîtront ici lorsque les applications connectées seront prêtes.",
@@ -2308,12 +2351,7 @@ export default {
     scheduleFailed: "La planification n’a pas pu être enregistrée.",
     saving: "Enregistrement…",
     saveSchedule: "Enregistrer la planification",
-    dbtRepository: "dépôt dbt",
-    repository: "Dépôt",
-    repositoryReadFailed: "Le dépôt n’a pas pu être chargé.",
     notSet: "Non défini",
-    saveRepository: "Enregistrer le dépôt",
-    repositoryFailed: "Le dépôt n’a pas pu être enregistré.",
     runRunning: "En cours",
     runSucceeded: "Réussie",
     runFailed: "Échec",
@@ -2325,6 +2363,16 @@ export default {
     noRuns: "Aucune création d’index n’a encore été exécutée.",
     dictionary: "Dictionnaire",
     dbtStatus: "Statut",
+    dbtMcp: "MCP dbt",
+    dbtMcpEndpoint: "Point de terminaison",
+    dbtMcpAvailable: "Disponible pour l’agent",
+    dbtMcpUnavailable: "Indisponible",
+    dbtMcpNeedsConnection:
+      "Nécessite une connexion Semantic Layer fonctionnelle.",
+    dbtMcpUnsupportedHost:
+      "L’URL du Semantic Layer ne désigne pas un hôte de compte dbt Cloud.",
+    dbtMcpSeveralConnections:
+      "Analytics dispose de plusieurs connexions dbt : l’agent ne sait donc pas quel MCP de compte utiliser. N’en gardez qu’une.",
     dbtEnvironmentId: "ID d’environnement",
     dbtEnvironmentPlaceholder: "Exemple : 123456",
     dbtSemanticLayerUrl: "URL de base de Semantic Layer",
@@ -2335,11 +2383,20 @@ export default {
     dbtAdminOnly:
       "Seuls les administrateurs de l’organisation peuvent modifier cette connexion.",
     dbtReadFailed: "La connexion dbt n’a pas pu être chargée.",
+    dbtConnectionRestricted:
+      "Analytics dispose d'une connexion dbt limitée à d'autres personnes, vous ne pouvez donc ni la voir ni la modifier ici. Un administrateur peut modifier son accès dans les paramètres de connexion de l'espace de travail.",
     dbtSeveralConnections:
       "Plusieurs connexions dbt sont accordées à Analytics, donc ce panneau ne peut en modifier aucune. Supprimez les connexions en trop dans Paramètres → Intégrations pour n'en garder qu'une.",
     dbtSave: "Enregistrer la connexion",
     dbtChecking: "Vérification",
     dbtSaveFailed: "La connexion dbt n’a pas pu être enregistrée.",
+    dbtDisconnect: "Déconnecter",
+    dbtDisconnectTitle: "Déconnecter dbt Cloud ?",
+    dbtDisconnectDescription:
+      "Analytics cesse d’utiliser ce compte dbt, et le jeton dbt de l’organisation est supprimé, sauf si la connexion dbt d’une autre app l’utilise encore. Pour utiliser un autre compte dbt, configurez-le à nouveau ensuite.",
+    dbtDisconnectFailed: "Impossible de déconnecter dbt Cloud.",
+    dbtTokenCleanupFailed:
+      "dbt Cloud est déconnecté, mais son jeton enregistré n'a pas pu être supprimé. Déconnectez à nouveau pour le supprimer.",
   },
   dataNotes: {
     since: "Depuis le {{date}}",
@@ -2351,6 +2408,15 @@ export default {
     addedBy: "Ajouté par {{email}}",
     more: "+{{count}} de plus",
     flagLabel: "Notes sur les données",
+  },
+  citedIn: {
+    menu: "Cité dans",
+    menuTooltip: "Pages Content contenant des graphiques de ce tableau de bord",
+    empty:
+      "Aucune page Content que vous pouvez ouvrir ne contient encore de graphiques de ce tableau de bord",
+    unavailable: "Impossible de joindre Content. Réessayez dans une minute.",
+    untitledPage: "Sans titre",
+    more: "Content n'a vérifié que les pages modifiées le plus récemment ; il peut y en avoir d'autres.",
   },
   annotations: {
     menu: "Annotations",

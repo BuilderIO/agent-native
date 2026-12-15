@@ -27,15 +27,23 @@ describe("design auth plugin", () => {
     );
   });
 
+  // oracle-change: Design's own access-status action is gone; the framework's status action answers signed-out viewers without a public path.
   it("lets signed-out viewers read designs, assets, and review comments", () => {
     expect(mocks.createAuthPlugin).toHaveBeenCalledWith(
       expect.objectContaining({
         publicPaths: expect.arrayContaining([
           "/_agent-native/actions/get-design",
-          "/_agent-native/actions/get-design-access-status",
           "/_agent-native/actions/list-design-native-assets",
           "/_agent-native/actions/list-review-comments",
         ]),
+      }),
+    );
+  });
+
+  it("lets cookie-less canvas frames load images through the proxy route", () => {
+    expect(mocks.createAuthPlugin).toHaveBeenCalledWith(
+      expect.objectContaining({
+        publicPaths: expect.arrayContaining(["/api/canvas-image"]),
       }),
     );
   });

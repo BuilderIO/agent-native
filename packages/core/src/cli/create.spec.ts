@@ -32,9 +32,11 @@ import {
   _mergeWorkspaceYamlSections,
   _postProcessStandalone,
   _prepareLocalWorkspaceOverrides,
+  _scaffoldAppTemplate,
   _scaffoldOneAppIntoWorkspace,
   _CreateWizardCancelledError,
   _parseCommunityTemplateSelection,
+  _removeWorkspaceOnlyTemplateWiring,
   _resolveCommunityTemplateSource,
   _discoverCommunityWorkspaceApps,
   _ensureGuardedScaffold,
@@ -2103,14 +2105,29 @@ describe("community workspace template sources", () => {
     ).rejects.toThrow("app selectors are only for workspace repositories");
   });
 
-  it("sanitizes community app display names before terminal selection", () => {
+  it("does not execute a community workspace config while discovering apps", async () => {
+    const root = path.join(tmpDir, "untrusted-workspace");
+    writeWorkspaceRoot(root, { workspaceCore: "@source/shared" });
+    writeApp(root, "mail");
+    const marker = path.join(root, "executed");
+    fs.writeFileSync(
+      path.join(root, "agent-native.config.ts"),
+      `import fs from "node:fs"; fs.writeFileSync(${JSON.stringify(marker)}, "bad"); export default {};`,
+    );
+    expect(
+      (await _discoverCommunityWorkspaceApps(root)).map((app) => app.name),
+    ).toEqual(["mail"]);
+    expect(fs.existsSync(marker)).toBe(false);
+  });
+
+  it("sanitizes community app display names before terminal selection", async () => {
     const root = path.join(tmpDir, "terminal-safe-workspace");
     writeWorkspaceRoot(root, { workspaceCore: "@source/shared" });
     writeApp(root, "mail", {
       displayName: "Inbox\u001b[2J\u009b31m\u202eHidden",
     });
 
-    const [app] = _discoverCommunityWorkspaceApps(root);
+    const [app] = await _discoverCommunityWorkspaceApps(root);
 
     expect(app?.label).toBe("Inbox�[2J�31m�Hidden");
     expect(app?.label).not.toMatch(
@@ -2169,9 +2186,9 @@ describe("community workspace template sources", () => {
     const appDir = path.join(malformedAppRoot, "apps", "broken");
     fs.mkdirSync(appDir, { recursive: true });
     fs.writeFileSync(path.join(appDir, "package.json"), "{nope");
-    expect(() => _discoverCommunityWorkspaceApps(malformedAppRoot)).toThrow(
-      'app "broken" has an unreadable package.json',
-    );
+    await expect(
+      _discoverCommunityWorkspaceApps(malformedAppRoot),
+    ).rejects.toThrow('app "broken" has an unreadable package.json');
   });
 
   it("resolves source catalogs and canonical shared plugins for standalone leaves", () => {
@@ -2484,5 +2501,147 @@ describe("mergeWorkspaceYamlSections", () => {
       allowBuilds: { "ffmpeg-static": "true" },
     });
     expect(out).toContain("allowBuilds:\n  ffmpeg-static: true");
+  });
+});
+
+describe("local workspace template registry", () => {
+  const coreRoot = path.resolve(__dirname, "../..");
+  const registryDir = path.join(coreRoot, "src", ".agent-native");
+  const registryFile = path.join(registryDir, "local-templates.json");
+  const templateName = `registry-probe-${randomBytes(4).toString("hex")}`;
+  const templateDir = path.join(coreRoot, "src", "templates", templateName);
+  let tmpDir: string;
+  let hadRegistryDir: boolean;
+  let previousRegistry: string | undefined;
+
+  beforeEach(() => {
+    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "an-local-registry-"));
+    hadRegistryDir = fs.existsSync(registryDir);
+    previousRegistry = fs.existsSync(registryFile)
+      ? fs.readFileSync(registryFile, "utf8")
+      : undefined;
+    fs.mkdirSync(registryDir, { recursive: true });
+    fs.mkdirSync(templateDir, { recursive: true });
+    fs.writeFileSync(path.join(templateDir, "package.json"), "{}\n");
+  });
+
+  afterEach(() => {
+    fs.rmSync(templateDir, { recursive: true, force: true });
+    if (previousRegistry !== undefined) {
+      fs.writeFileSync(registryFile, previousRegistry);
+    } else {
+      fs.rmSync(registryFile, { force: true });
+    }
+    if (!hadRegistryDir)
+      fs.rmSync(registryDir, { recursive: true, force: true });
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
+
+  it.each(["null", "42", '"templates"', "[]", "{}", '{"templates":"x"}'])(
+    "reports an invalid registry (%s) instead of a TypeError",
+    async (contents) => {
+      fs.writeFileSync(registryFile, contents);
+      await expect(
+        _scaffoldAppTemplate(path.join(tmpDir, "app"), templateName),
+      ).rejects.toThrow(/Invalid local template registry/);
+    },
+  );
+
+  it("scaffolds a template listed in the registry", async () => {
+    fs.writeFileSync(
+      registryFile,
+      JSON.stringify({ templates: [templateName] }),
+    );
+    await _scaffoldAppTemplate(path.join(tmpDir, "app"), templateName);
+    expect(fs.existsSync(path.join(tmpDir, "app", "package.json"))).toBe(true);
+  });
+});
+
+describe("monorepo-only template files", () => {
+  function writeApp(files: Record<string, string>): string {
+    const appDir = path.join(tmpDir, "app");
+    fs.mkdirSync(appDir);
+    fs.writeFileSync(path.join(appDir, "package.json"), "{}\n");
+    for (const [rel, body] of Object.entries(files)) {
+      fs.mkdirSync(path.dirname(path.join(appDir, rel)), { recursive: true });
+      fs.writeFileSync(path.join(appDir, rel), body);
+    }
+    return appDir;
+  }
+
+  it("drops tests that import outside the app, and test helpers built on them", () => {
+    const appDir = writeApp({
+      "server/plugins/broker.ts": `export const broker = 1;\n`,
+      "server/plugins/broker.spec.ts": `import { broker } from "./broker.js";\nimport { ids } from "../../../mail/actions/ids.js";\n`,
+      "e2e/helpers.ts": `import { qa } from "../../../packages/core/src/qa";\n`,
+      "e2e/flow.spec.ts": `import { helper } from "./helpers";\n`,
+      "actions/own.spec.ts": `import { broker } from "../server/plugins/broker.js";\n`,
+    });
+
+    _removeWorkspaceOnlyTemplateWiring(appDir);
+
+    const left = (fs.readdirSync(appDir, { recursive: true }) as string[])
+      .filter((rel) => rel.endsWith(".ts"))
+      .sort();
+    expect(left).toEqual([
+      path.join("actions", "own.spec.ts"),
+      path.join("server", "plugins", "broker.ts"),
+    ]);
+  });
+
+  it("drops a Playwright config and package scripts that point at a removed file", () => {
+    const appDir = writeApp({
+      "e2e/global-setup.ts": `import { qa } from "../../../packages/core/src/qa";\n`,
+      "e2e/flow.spec.ts": `export {};\n`,
+      "playwright.config.ts": `export default { testDir: "./e2e", globalSetup: "./e2e/global-setup.ts" };\n`,
+      "scripts/bench.ts": `import { run } from "../../../scripts/lib/run.ts";\n`,
+      "scripts/sweep.ts": `spawnSync("tsx", ["scripts/bench.ts"]);\n`,
+    });
+    fs.writeFileSync(
+      path.join(appDir, "package.json"),
+      JSON.stringify({
+        scripts: { bench: "tsx scripts/bench.ts", dev: "agent-native dev" },
+      }),
+    );
+
+    _removeWorkspaceOnlyTemplateWiring(appDir);
+
+    expect(fs.existsSync(path.join(appDir, "playwright.config.ts"))).toBe(
+      false,
+    );
+    expect(fs.existsSync(path.join(appDir, "scripts/sweep.ts"))).toBe(false);
+    expect(fs.existsSync(path.join(appDir, "e2e/flow.spec.ts"))).toBe(true);
+    expect(
+      JSON.parse(fs.readFileSync(path.join(appDir, "package.json"), "utf-8"))
+        .scripts,
+    ).toEqual({ dev: "agent-native dev" });
+  });
+
+  it("fails the scaffold when the app's build runs a script that imports outside the app", () => {
+    const appDir = writeApp({
+      "scripts/build.ts": `import { run } from "../../../scripts/lib/run.ts";\n`,
+    });
+    fs.writeFileSync(
+      path.join(appDir, "package.json"),
+      JSON.stringify({ scripts: { build: "tsx scripts/build.ts" } }),
+    );
+
+    expect(() => _removeWorkspaceOnlyTemplateWiring(appDir)).toThrow(
+      /"build" script/,
+    );
+    expect(fs.existsSync(path.join(appDir, "scripts/build.ts"))).toBe(true);
+  });
+
+  it("fails the scaffold when app runtime code imports outside the app", () => {
+    const appDir = writeApp({
+      "server/plugins/broker.ts": `export { ids } from "../../../mail/actions/ids.js";\n`,
+    });
+
+    expect(() => _removeWorkspaceOnlyTemplateWiring(appDir)).toThrow(
+      /plugins.broker\.ts/,
+    );
+    expect(fs.existsSync(path.join(appDir, "server/plugins/broker.ts"))).toBe(
+      true,
+    );
   });
 });

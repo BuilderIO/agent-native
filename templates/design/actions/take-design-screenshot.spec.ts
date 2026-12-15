@@ -52,9 +52,15 @@ vi.mock("../server/db/index.js", () => ({
     designShares: {},
   },
 }));
-vi.mock("../server/lib/design-to-figma-svg.js", () => ({
-  isAllowedFigmaSvgRenderRequest: vi.fn(),
-}));
+vi.mock("../server/lib/design-to-figma-svg.js", async () => {
+  const { routeAllowedRenderRequests } = (await vi.importActual(
+    "../server/lib/design-to-figma-svg.js",
+  )) as typeof import("../server/lib/design-to-figma-svg.js");
+  return {
+    routeAllowedRenderRequests: (context: never) =>
+      routeAllowedRenderRequests(context, async () => true),
+  };
+});
 vi.mock("../server/lib/playwright-runtime.js", async (importOriginal) => {
   const actual = (await importOriginal()) as Record<string, unknown>;
   return {
@@ -80,12 +86,7 @@ import { uploadFile } from "@agent-native/core/file-upload";
 import { readLiveSourceFile } from "../server/source-workspace.js";
 import action, {
   chromiumUnavailableReason,
-  contrastRatio,
   isMissingBrowserError,
-  isUnreadableOpaqueColor,
-  parseRgbColor,
-  relativeLuminance,
-  requiredContrastRatio,
   getScreenshotPngData,
   resolveViewports,
 } from "./take-design-screenshot.js";
@@ -144,8 +145,11 @@ describe("screenshot image handoff", () => {
     horizontalOverflowPx: 0,
     overflowingElements: [],
     lowContrastText: [],
+    unmeasuredContrastText: [],
     brokenImages: [],
     zeroSizeOrOffscreen: [],
+    targets: [],
+    clippedText: [],
   };
 
   function mockBrowser(screenshot: ReturnType<typeof vi.fn>) {
@@ -172,7 +176,7 @@ describe("screenshot image handoff", () => {
     vi.mocked(uploadFile).mockResolvedValue({
       url: "https://files.example.test/screen.png",
     } as never);
-    return { page, browser };
+    return { page, browser, context };
   }
 
   it("retains PNG bytes only for MCP export calls", async () => {
@@ -237,6 +241,38 @@ describe("screenshot image handoff", () => {
     );
   });
 
+  it("fails instead of capturing when the screen navigates the page away", async () => {
+    const screenshot = vi.fn();
+    const { context } = mockBrowser(screenshot);
+    screenshot.mockImplementation(async () => {
+      const [, handler] = context.route.mock.calls.at(-1) ?? [];
+      const mainFrame = { parentFrame: () => null };
+      const route = {
+        request: () => ({
+          url: () => "https://example.test/elsewhere",
+          isNavigationRequest: () => true,
+          frame: () => mainFrame,
+        }),
+        abort: vi.fn().mockResolvedValue(undefined),
+        continue: vi.fn(),
+        fetch: vi.fn(),
+      };
+      await handler(route);
+      expect(route.abort).toHaveBeenCalledWith("blockedbyclient");
+      expect(route.fetch).not.toHaveBeenCalled();
+      return Buffer.from("error page");
+    });
+    vi.mocked(uploadFile).mockClear();
+
+    await expect(
+      action.run(
+        { fileId: "file_1", widths: [600] },
+        { caller: "tool", actionName: "take-design-screenshot" },
+      ),
+    ).rejects.toMatchObject({ errorCode: "screenshot_navigated_away" });
+    expect(uploadFile).not.toHaveBeenCalled();
+  });
+
   it("re-encodes an oversize screenshot as JPEG for the agent", async () => {
     const png = Buffer.alloc(1_600_000);
     const jpeg = Buffer.from("small jpeg bytes");
@@ -274,6 +310,59 @@ describe("screenshot image handoff", () => {
     expect(result.screenshots[0].url).toBe(
       "https://files.example.test/screen.png",
     );
+  });
+
+  it("counts contrast pairs and broken images once for the page, not per width", async () => {
+    const { page } = mockBrowser(vi.fn().mockResolvedValue(Buffer.from("png")));
+    const pair = {
+      selector: "#cta",
+      text: "Buy",
+      ratio: 2.1,
+      requiredRatio: 4.5,
+      foreground: "rgb(170, 170, 170)",
+      background: "rgb(255, 255, 255)",
+    };
+    page.evaluate
+      .mockResolvedValueOnce({
+        ...diagnostics,
+        lowContrastText: [pair],
+        brokenImages: ["/hero.png"],
+        clippedText: [{ selector: "#title" }],
+      })
+      .mockResolvedValueOnce({
+        ...diagnostics,
+        lowContrastText: [pair, { ...pair, selector: "#footer" }],
+        brokenImages: ["/hero.png"],
+        clippedText: [{ selector: "#title" }],
+      });
+
+    const result = await action.run(
+      { fileId: "file_1", widths: [600, 375] },
+      { caller: "tool", actionName: "take-design-screenshot" },
+    );
+
+    // Two contrast pairs and one image for the page; clipping stays per width.
+    expect(result.summary.totalDiagnosticIssues).toBe(5);
+  });
+
+  it("counts text it could not measure for contrast as an issue to check by eye", async () => {
+    const { page } = mockBrowser(vi.fn().mockResolvedValue(Buffer.from("png")));
+    page.evaluate.mockResolvedValue({
+      ...diagnostics,
+      unmeasuredContrastText: [
+        { selector: "#hero", text: "Launch", reason: "background-image" },
+      ],
+    });
+
+    const result = await action.run(
+      { fileId: "file_1", widths: [600] },
+      { caller: "tool", actionName: "take-design-screenshot" },
+    );
+
+    expect(result.summary.totalDiagnosticIssues).toBe(1);
+    expect(result.summary.repairHints).toEqual([
+      expect.stringContaining("unmeasuredContrastText"),
+    ]);
   });
 });
 
@@ -352,91 +441,13 @@ describe("isMissingBrowserError", () => {
 });
 
 describe("chromiumUnavailableReason", () => {
-  it("produces a model-actionable message that names the audit fallback", () => {
+  it("produces a model-actionable message that names the manual fallback", () => {
     const reason = chromiumUnavailableReason(
       new Error("Executable doesn't exist"),
     );
-    expect(reason).toContain("run-design-audit");
+    expect(reason).toContain("by-eye");
     expect(reason).toContain("Executable doesn't exist");
     expect(reason.toLowerCase()).not.toContain("stack trace");
   });
 });
-
-describe("parseRgbColor", () => {
-  it("parses an rgb() string", () => {
-    expect(parseRgbColor("rgb(17, 24, 39)")).toEqual([17, 24, 39]);
-  });
-
-  it("parses an opaque rgba() string", () => {
-    expect(parseRgbColor("rgba(255, 255, 255, 1)")).toEqual([255, 255, 255]);
-  });
-
-  it("returns null for a fully transparent color", () => {
-    expect(parseRgbColor("rgba(0, 0, 0, 0)")).toBeNull();
-  });
-
-  it("returns null for an unparseable string", () => {
-    expect(parseRgbColor("transparent")).toBeNull();
-    expect(parseRgbColor("currentcolor")).toBeNull();
-  });
-});
-
-describe("relativeLuminance + contrastRatio", () => {
-  it("gives black-on-white the maximum ~21:1 ratio", () => {
-    const ratio = contrastRatio([0, 0, 0], [255, 255, 255]);
-    expect(ratio).toBeCloseTo(21, 0);
-  });
-
-  it("gives identical colors a 1:1 ratio", () => {
-    expect(contrastRatio([128, 128, 128], [128, 128, 128])).toBeCloseTo(1, 5);
-  });
-
-  it("is symmetric regardless of fg/bg order", () => {
-    const a = contrastRatio([17, 24, 39], [255, 255, 255]);
-    const b = contrastRatio([255, 255, 255], [17, 24, 39]);
-    expect(a).toBeCloseTo(b, 10);
-  });
-
-  it("flags light-gray-on-white as failing normal-text AA (< 4.5)", () => {
-    const ratio = contrastRatio([209, 213, 219], [255, 255, 255]);
-    expect(ratio).toBeLessThan(4.5);
-  });
-});
-
-describe("isUnreadableOpaqueColor", () => {
-  it("flags wide-gamut backgrounds, which the contrast check cannot read", () => {
-    expect(isUnreadableOpaqueColor("oklch(0.2 0.05 250)")).toBe(true);
-    expect(isUnreadableOpaqueColor("color(display-p3 0.1 0.1 0.3)")).toBe(true);
-  });
-
-  it("does not flag backgrounds it reads or that are transparent", () => {
-    expect(isUnreadableOpaqueColor("rgb(10, 20, 30)")).toBe(false);
-    expect(isUnreadableOpaqueColor("rgba(10, 20, 30, 0.5)")).toBe(false);
-    expect(isUnreadableOpaqueColor("rgba(0, 0, 0, 0)")).toBe(false);
-    expect(isUnreadableOpaqueColor("transparent")).toBe(false);
-    expect(isUnreadableOpaqueColor("")).toBe(false);
-  });
-
-  it("treats a fully transparent wide color as transparent", () => {
-    expect(isUnreadableOpaqueColor("oklch(0.2 0.05 250 / 0)")).toBe(false);
-    expect(isUnreadableOpaqueColor("color(display-p3 0 0 0 / 0%)")).toBe(false);
-  });
-});
-
-describe("requiredContrastRatio", () => {
-  it("requires 4.5:1 for normal body text", () => {
-    expect(requiredContrastRatio(16, 400)).toBe(4.5);
-  });
-
-  it("requires 3:1 for large text (>=24px)", () => {
-    expect(requiredContrastRatio(24, 400)).toBe(3);
-  });
-
-  it("requires 3:1 for bold text >=18.66px", () => {
-    expect(requiredContrastRatio(19, 700)).toBe(3);
-  });
-
-  it("requires 4.5:1 for bold text below the large-bold threshold", () => {
-    expect(requiredContrastRatio(16, 700)).toBe(4.5);
-  });
-});
+// oracle-change: the module-scope contrast helpers and their tests are deleted; collectPageDiagnostics in core owns contrast, covered by page-diagnostics.spec.ts and the screenshot-diagnostics e2e

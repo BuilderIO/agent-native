@@ -37,9 +37,6 @@ function colorReads(
   fileId: string,
   content: string,
 ): unknown {
-  const counts = [
-    ...colors.documentFileColorCounts({ id: fileId, content }, new Map()),
-  ];
   const wholeDocument = [{ fileId, content, wholeDocument: true }];
   const documentColors = colors.selectionColorValues([], wholeDocument);
   const hasNode = new Set(
@@ -48,7 +45,6 @@ function colorReads(
     ),
   );
   return {
-    counts,
     documentColors,
     nodeColors: NODE_IDS.filter((id) => hasNode.has(id)).map((sourceId) =>
       colors.selectionColorValues([], [{ fileId, content, sourceId }]),
@@ -201,8 +197,10 @@ describe("patched color token scans", () => {
 
   it("does not rescan the whole screen after a style edit", () => {
     const fileId = "no-rescan";
-    const cache = new Map();
-    patched.documentFileColorCounts({ id: fileId, content: FIXTURE }, cache);
+    patched.selectionColorValues(
+      [],
+      [{ fileId, content: FIXTURE, wholeDocument: true }],
+    );
     const before = patched._colorTokenScanCountsForTests();
     const edited = FIXTURE.replace(
       'style="color:#f97316"',
@@ -215,12 +213,12 @@ describe("patched color token scans", () => {
         [{ fileId, content: edited, sourceId: "title" }],
       ),
     ).toEqual([{ property: "color", value: "#0f172a" }]);
-    expect([
-      ...patched.documentFileColorCounts(
-        { id: fileId, content: edited },
-        cache,
+    expect(
+      patched.selectionColorValues(
+        [],
+        [{ fileId, content: edited, wholeDocument: true }],
       ),
-    ]).toContainEqual(["#0F172A", 2]);
+    ).toContainEqual({ property: "color", value: "#0f172a" });
     expect(patched._colorTokenScanCountsForTests()).toEqual({
       full: before.full,
       patched: before.patched + 1,

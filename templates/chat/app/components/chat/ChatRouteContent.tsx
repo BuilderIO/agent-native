@@ -1,5 +1,6 @@
 import type {
   AgentConnectionRequest,
+  AgentKitGuidedAnswer,
   AgentMessage,
   AgentRunOptions,
   FilePart,
@@ -39,8 +40,9 @@ import {
 } from "@agent-native/toolkit/app/chat/agentkit-chat/connections";
 import { CoreAgentKitRoot } from "@agent-native/toolkit/app/chat/agentkit-chat/index";
 import {
-  GuidedQuestionFlow,
+  GuidedQuestionCard,
   useGuidedQuestionFlow,
+  useRefetchGuidedQuestionsWhenAsked,
 } from "@agent-native/toolkit/app/chat/agentkit-chat/questions";
 import { isClientDraftThread } from "@agent-native/toolkit/app/chat/agentkit-chat/rail";
 import {
@@ -899,6 +901,8 @@ function ChatInitialMessage({
       control.sendMessage({
         text: requestText,
         attachments: [...(composerOptions?.uploadedAttachments ?? [])],
+        // The run reads mentions from here; metadata only records them.
+        ...(references.length ? { references: [...references] } : {}),
         options: runOptions,
         metadata,
         queueWhileRunning: metadata.custom.agentNativeQueueWhileRunning,
@@ -1015,13 +1019,16 @@ function ChatAgentFooter({ children }: { children: ReactNode }) {
     async ({
       formattedAnswers,
       context,
+      guidedQuestionAnswers,
     }: {
       formattedAnswers: string;
       context: string;
+      guidedQuestionAnswers: AgentKitGuidedAnswer[];
     }) => {
       await controller.sendMessage({
         threadId,
         text: appendAgentChatContextToMessage(formattedAnswers, context),
+        metadata: { guidedQuestionAnswers },
       });
       return { delivered: true };
     },
@@ -1043,11 +1050,13 @@ function ChatAgentFooter({ children }: { children: ReactNode }) {
     description,
     skipLabel,
     submitLabel,
+    isSubmitting,
     isSubmissionBlocked,
     providerStatus,
     retryProviderStatus,
     handleSubmit,
     handleSkip,
+    refetchPendingQuestion,
   } = useGuidedQuestionFlow({
     stateKey: "guided-questions",
     queryKey: ["guided-questions", "agentkit"],
@@ -1058,25 +1067,28 @@ function ChatAgentFooter({ children }: { children: ReactNode }) {
     onSubmitMessage: submitAnswers,
     onSkipMessage: skipQuestions,
   });
+  useRefetchGuidedQuestionsWhenAsked({
+    tools: thread.tools,
+    refetch: refetchPendingQuestion,
+  });
 
   return (
     <div className="agent-kit-chat-footer-stack">
       {questions?.length ? (
-        <div className="agent-kit-chat-guided-question">
-          <GuidedQuestionFlow
-            questions={questions}
-            onSubmit={handleSubmit}
-            onSkip={handleSkip}
-            {...(title ? { title } : {})}
-            {...(description ? { description } : {})}
-            {...(skipLabel ? { skipLabel } : {})}
-            {...(submitLabel ? { submitLabel } : {})}
-            isSubmissionBlocked={isSubmissionBlocked}
-            providerStatus={providerStatus}
-            onRetryProviderStatus={retryProviderStatus}
-            className="h-auto items-stretch justify-stretch bg-transparent"
-          />
-        </div>
+        <GuidedQuestionCard
+          className="agent-kit-chat-guided-question"
+          questions={questions}
+          onSubmit={handleSubmit}
+          onSkip={handleSkip}
+          isSubmitting={isSubmitting}
+          {...(title ? { title } : {})}
+          {...(description ? { description } : {})}
+          {...(skipLabel ? { skipLabel } : {})}
+          {...(submitLabel ? { submitLabel } : {})}
+          isSubmissionBlocked={isSubmissionBlocked}
+          providerStatus={providerStatus}
+          onRetryProviderStatus={retryProviderStatus}
+        />
       ) : null}
       {planReady ? <PlanModeCallout onImplementPlan={implementPlan} /> : null}
       {children}

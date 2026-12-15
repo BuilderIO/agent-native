@@ -153,6 +153,77 @@ Mantenha o construtor `link` existente mesmo ao adicionar `mcpApp`. Clientes som
 
 Dentro dessas rotas `embedApp()`, `sendToAgentChat()` tem reconhecimento de incorporação. Os prompts enviados automaticamente são retransmitidos para o host MCP como `ui/update-model-context` mais `ui/message`, portanto, um botão no aplicativo incorporado pode continuar intencionalmente a conversa Claude/ChatGPT a partir do estado do aplicativo selecionado. O contexto oculto é enviado como contexto do modelo; a rotação visível do usuário permanece apenas no prompt do aplicativo, o que evita o consentimento assustador do host em torno dos caminhos internos dos arquivos de estado do aplicativo. `submit: false` permanece com comportamento de pré-preenchimento/revisão local.
 
+### Visualizações que não precisam de login {#result-views}
+
+Uma visualização do `embedApp()` faz o login da pessoa toda vez que abre. Isso falha quando um chat antigo volta em um host que não consegue mais chamar a ferramenta. Quando a pessoa só precisa ver uma coisa que a ferramenta criou ou leu, use `embedApp({ source: "result" })`: a visualização desenha a própria resposta da ferramenta com o componente React do seu aplicativo e nunca inicia um login.
+
+|               | `embedApp()`                                | `embedApp({ source: "result" })`              |
+| ------------- | ------------------------------------------- | --------------------------------------------- |
+| Mostra        | A rota completa do aplicativo               | Uma parte do aplicativo, na própria altura    |
+| A pessoa pode | Trabalhar no aplicativo                     | Ler e abrir o item no navegador               |
+| Dados         | Carregados pela rota com login              | A resposta da ferramenta, guardada com o chat |
+| Login         | Uma sessão de incorporação por visualização | Nenhum                                        |
+
+Declare-a na ação e mantenha o `link` dela: o único botão da visualização o abre.
+
+```ts filename="actions/create-page.ts"
+import { defineAction, embedApp } from "@agent-native/core";
+
+import { pageViewSchema } from "../shared/page-view.js";
+
+export default defineAction({
+  // ...description, schema, run, link...
+  mcpApp: {
+    resource: embedApp({
+      source: "result",
+      title: "Page",
+      openLabel: "Open in Notes",
+      route: "/view/page",
+      height: 560,
+      data: ({ result }) => pageViewSchema.parse(result),
+      read: {
+        tool: "get-page",
+        args: { id: ["input.id", "result.id", "link.pageId"] },
+      },
+    }),
+  },
+});
+```
+
+Depois adicione a rota pública, que desenha a resposta e não carrega dados próprios:
+
+```tsx filename="app/routes/view.page.tsx"
+import { McpResultView } from "@agent-native/core/client/mcp-result-view";
+import { pageViewSchema } from "@shared/page-view";
+
+const parsePage = (data: unknown) =>
+  pageViewSchema.safeParse(data).data ?? null;
+
+export default function PageView() {
+  return (
+    <McpResultView
+      parse={parsePage}
+      openButton={Button}
+      empty={<p>Open the page to read it.</p>}
+    >
+      {({ data, truncated }) => (
+        <>
+          <PageReader page={data} />
+          {truncated ? <p>The rest is in Notes.</p> : null}
+        </>
+      )}
+    </McpResultView>
+  );
+}
+```
+
+- **Torne a rota pública.** Adicione `/view` aos `publicPaths` do seu plugin de autenticação e renderize a rota sem a estrutura do aplicativo. Aberta sozinha, ela mostra `empty`. O loader dela não deve retornar os dados de nenhum item, mesmo quando a query string ou um cookie indicar um. Qualquer site pode colocar uma página pública em um frame, então `parse` deve retornar `null` para um formato que não conhece. A rota não deve redirecionar para outra origem: a visualização só carrega páginas do próprio aplicativo.
+- **O modelo não lê nada a mais.** O que `data` retorna viaja no `_meta` do resultado, que os hosts entregam à visualização. O texto e o conteúdo estruturado da ferramenta ficam como seriam sem a visualização. O host guarda o resultado com o chat, então envie apenas o que a visualização desenha.
+- **Respostas longas são cortadas.** A visualização recebe no máximo 100.000 caracteres de JSON. Acima disso, textos longos mantêm o começo, listas mantêm os primeiros itens e `truncated` é `true`, para que seu componente possa dizer que o restante está no aplicativo.
+- **Alguns hosts descartam o `_meta`.** O Claude Desktop entrega à visualização apenas o texto do resultado. `read` indica uma ação `readOnly: true` que a visualização pode então chamar pelo host; cada argumento lista, em ordem, os lugares onde procurar seu valor. `parse` também deve aceitar o resultado dessa ação. Sem `read`, ou quando a chamada falha, a visualização mostra `empty` e o botão. A ação de leitura não deve gravar em nenhuma chamada e precisa estar disponível para agentes externos; caso contrário, o servidor MCP do aplicativo responde a cada solicitação com um erro.
+- **Liste os hosts das suas imagens.** O Claude monta a página no próprio sandbox, então passe em `resourceDomains` os hosts de onde suas imagens são carregadas.
+- **O diretório de aplicativos do ChatGPT é diferente.** Uma ação listada lá mantém a visualização do `embedApp()`.
+
 ## Ponte de aplicativo MCP de primeira classe {#mcp-app-bridge}
 
 As incorporações de aplicativos MCP são incorporações de rota, e não miniprodutos separados. `embedApp()` inicia a partir do destino `link` da ação, cria uma sessão de incorporação de curta duração e inicia a rota do aplicativo assinada. Os hosts de aplicativos MCP padrão podem navegar pelo próprio quadro do aplicativo MCP quando o host pode hidratar a rota diretamente.
@@ -266,9 +337,9 @@ Claude e ChatGPT podem armazenar em cache metadados de ferramentas e recursos pa
 
 ## Quem recebe cartões {#who-gets-cards}
 
-Um app de chat conectado recebe cartões de MCP App (os metadados de ferramenta `_meta.ui` e seus recursos `ui://`) somente quando a pessoa com quem ele está conectado ativou o lab **Cartões do app em apps de chat** em Configurações → Labs. O lab vem desativado por padrão, e a escolha de cada pessoa vale apenas para as próprias conexões. Depois de mudar, reconecte o app no app de chat para que ele recarregue a lista de ferramentas. Com o lab desativado, as ferramentas retornam resultados simples com deep links `link`. Conexões que não estão conectadas como uma pessoa também recebem resultados simples: um `ACCESS_TOKEN` compartilhado sem `AGENT_NATIVE_OWNER_EMAIL`, uma entidade de serviço ou um servidor stdio independente.
+Um app de chat conectado recebe cartões de MCP App (os metadados de ferramenta `_meta.ui` e seus recursos `ui://`) por padrão quando está conectado como uma pessoa pelo login OAuth do próprio app, como o Claude e o ChatGPT, ou por um token de conexão, e seu acesso inclui escrita (`mcp:write`). Não há nada para ativar. Um app de chat conectado quando os cartões ainda eram um lab pode manter a lista de ferramentas antiga até você reconectar o app nele. Um cartão pode abrir o app inteiro, então as demais conexões recebem resultados simples com deep links `link`: uma conexão somente leitura, um `ACCESS_TOKEN` compartilhado (mesmo com `AGENT_NATIVE_OWNER_EMAIL` definido), um token A2A, um servidor stdio independente ou uma entidade de serviço.
 
-O catálogo do diretório de apps do ChatGPT (`/mcp/directory`) e os clientes próprios do Agent-Native, que enviam o cabeçalho `x-agent-native-mcp-inline-apps`, recebem cartões com ou sem o lab. As variáveis de ambiente `AGENT_NATIVE_MCP_APPS_INLINE` e `AGENT_NATIVE_MCP_APPS_INLINE_ALLOW_EMAILS` não são mais lidas; se alguma estiver definida, o servidor registra um aviso.
+O catálogo do diretório de apps do ChatGPT (`/mcp/directory`) e os clientes próprios do Agent-Native, que enviam o cabeçalho `x-agent-native-mcp-inline-apps`, também recebem cartões. As variáveis de ambiente `AGENT_NATIVE_MCP_APPS_INLINE` e `AGENT_NATIVE_MCP_APPS_INLINE_ALLOW_EMAILS` não são mais lidas, então nenhuma desativa os cartões; se alguma estiver definida, o servidor registra um aviso.
 
 ## Teste {#testing}
 

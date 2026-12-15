@@ -211,7 +211,11 @@ export function StitchManager({
       return result;
     } catch (err: any) {
       console.error(err);
-      toast.error(err?.message ?? t("stitchManager.failed"));
+      toast.error(
+        err?.name === "ExportTimeoutError"
+          ? t("stitchManager.timeout")
+          : (err?.message ?? t("stitchManager.failed")),
+      );
     } finally {
       setBusy(false);
       setProgress(0);

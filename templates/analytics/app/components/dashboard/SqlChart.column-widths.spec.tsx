@@ -1,11 +1,11 @@
 // @vitest-environment happy-dom
 
+import type { SqlPanel } from "@agent-native/toolkit/dashboard/sql-dashboard-types";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { TooltipProvider } from "@/components/ui/tooltip";
-import type { SqlPanel } from "@/pages/adhoc/sql-dashboard/types";
 
 const ROWS = vi.hoisted(() => [
   { name: "Ada", count: 3 },
@@ -50,7 +50,7 @@ vi.mock("@/pages/adhoc/sql-dashboard/ViewSqlPopover", () => ({
 
 import { SqlChartCard } from "@/pages/adhoc/sql-dashboard/SqlChartCard";
 
-import { SqlChart } from "./SqlChart";
+import { SqlChart } from "./SqlChartQuery";
 
 const TABLE: SqlPanel = {
   id: "p",
@@ -95,6 +95,10 @@ describe("SqlChart table column widths", () => {
   // a width set on it is its minimum, never under 96px.
   function nameWidth(): string {
     return nameHeader().style.minWidth;
+  }
+
+  function pinned(width: string): string {
+    return `min(${width}, var(--table-pinned-max, ${width}))`;
   }
 
   async function doubleClick(target: Element) {
@@ -238,7 +242,7 @@ describe("SqlChart table column widths", () => {
         />,
       );
     });
-    expect(nameWidth()).toBe("260px");
+    expect(nameWidth()).toBe(pinned("260px"));
   });
 
   it("lets a viewer size a dashboard table's columns but not rename, reorder, or format them", async () => {
@@ -254,9 +258,9 @@ describe("SqlChart table column widths", () => {
     const [handle] = separators();
     expect(handle?.title).toBe("dashboardMode.columnResizePersonal");
     await drag(handle!, 200);
-    expect(nameWidth()).toBe("200px");
+    expect(nameWidth()).toBe(pinned("200px"));
     await doubleClick(handle!);
-    expect(nameWidth()).toBe("96px");
+    expect(nameWidth()).toBe(pinned("96px"));
 
     expect(onSaveColumns).not.toHaveBeenCalled();
   });

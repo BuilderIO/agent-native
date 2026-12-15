@@ -38,8 +38,8 @@ import {
   IconPlus,
 } from "@tabler/icons-react";
 import { useId, useMemo, useRef, useState, type FormEvent } from "react";
-import { toast } from "sonner";
 
+import { toast } from "../shared/toast.js";
 import { DialogErrorAlert, PendingLabel } from "./TeamPrimitives.js";
 
 interface DraftInvite {
@@ -138,7 +138,7 @@ const PASTE_PLACEHOLDER = "alice@acme.com, bob@acme.com\ncharlie@acme.com";
 export function BulkInviteForm({
   currentUserRole,
   emailConfigured,
-  appRoles,
+  appRoles: requestedAppRoles,
   onClose,
 }: {
   currentUserRole: string | null;
@@ -164,6 +164,10 @@ export function BulkInviteForm({
     failed: Map<string, string>;
   } | null>(null);
 
+  const appRoles =
+    currentUserRole === "owner" || currentUserRole === "admin"
+      ? requestedAppRoles
+      : undefined;
   const canSetAdmin = currentUserRole === "owner";
   const ownerOnlyAdmin = canSetAdmin
     ? undefined
@@ -387,7 +391,10 @@ export function BulkInviteForm({
           variant="secondary"
           size="sm"
           aria-expanded={pasteOpen}
-          onClick={() => setPasteOpen((v) => !v)}
+          onClick={() => {
+            if (pasteOpen) setPasteValue("");
+            setPasteOpen(!pasteOpen);
+          }}
         >
           <IconUserPlus />
           {t("agentChat.settingsOrg.invite.pasteMany")}
@@ -453,18 +460,8 @@ export function BulkInviteForm({
             </Select>
             <Button
               type="button"
-              variant="ghost"
-              className="ms-auto"
-              onClick={() => {
-                setPasteValue("");
-                setPasteOpen(false);
-              }}
-            >
-              {t("agentChat.common.cancel")}
-            </Button>
-            <Button
-              type="button"
               variant="secondary"
+              className="ms-auto"
               onClick={() => {
                 appendEmails(parseEmailList(pasteValue), pasteRole);
                 setPasteValue("");

@@ -45,10 +45,17 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import {
+  isSelfContainedMediaSrc,
+  useWorkingCopyEditor,
+} from "@/lib/working-copies";
 
 import { deleteNodeFromMenu } from "../editor-transaction-meta";
+import { useFormMediaSrc } from "../form-canvas/form-media-links";
 import { audioUploadErrorMessage, uploadAudioFile } from "../image-upload";
+import { useEditorEditable } from "../useEditorEditable";
 import type { ContentAudioOptions } from "./AudioNode";
+import { WorkingCopyMediaPlaceholder } from "./WorkingCopyMediaPlaceholder";
 
 type AudioSourceTab = "upload" | "link";
 type ResizeDirection = "left" | "right";
@@ -174,8 +181,12 @@ export function AudioBlock({
   const canMutateMediaNow = () =>
     editor.isEditable && (options.canMutateMedia?.() ?? true);
   const deleteNode = () => deleteNodeFromMenu({ editor, getPos, node });
-  const isEditable = canMutateMediaNow();
-  const src = node.attrs.src as string;
+  const editorEditable = useEditorEditable(editor);
+  const isEditable = editorEditable && (options.canMutateMedia?.() ?? true);
+  const src = useFormMediaSrc(node.attrs.src as string);
+  const workingCopyEditor = useWorkingCopyEditor();
+  const localMediaHidden =
+    workingCopyEditor && Boolean(src) && !isSelfContainedMediaSrc(src);
   const isUploading = Boolean(node.attrs.uploadId);
   const width = normalizedAudioWidth(node.attrs.width);
   const activeWidth = dragWidth ?? width;
@@ -407,7 +418,14 @@ export function AudioBlock({
   async function handleAudioFilePicked(event: ChangeEvent<HTMLInputElement>) {
     const file = event.currentTarget.files?.[0];
     event.currentTarget.value = "";
-    if (!file || !fileStorageConfigured || !canMutateMediaNow()) return;
+    if (
+      !file ||
+      !fileStorageConfigured ||
+      !canMutateMediaNow() ||
+      options.refuseUpload?.()
+    ) {
+      return;
+    }
 
     const toastId = toast.loading(t("editor.media.uploadingAudio"));
     try {
@@ -426,6 +444,7 @@ export function AudioBlock({
 
   function requestAudioFilePicker() {
     if (!isEditable || isUploading) return;
+    if (options.refuseUpload?.()) return;
     if (!fileStorageConfigured) {
       setStorageSetupOpen(true);
       return;
@@ -519,6 +538,10 @@ export function AudioBlock({
         )}
       </div>
     );
+  }
+
+  if (localMediaHidden) {
+    return <WorkingCopyMediaPlaceholder icon={<IconMusic size={20} />} />;
   }
 
   if (!src) {
@@ -802,7 +825,7 @@ export function AudioBlock({
               </Popover>
             </div>
           </>
-        ) : editor.isEditable && options.onAudioComment ? (
+        ) : editorEditable && options.onAudioComment ? (
           <div
             className="media-block__toolbar"
             data-visible={isHovered ? "true" : undefined}

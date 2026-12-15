@@ -27,6 +27,9 @@ export const organizationSettings = table("organization_settings", {
   })
     .notNull()
     .default("public"),
+  enforceDefaultVisibility: boolean("enforce_default_visibility")
+    .notNull()
+    .default(false),
   createdAt: text("created_at").notNull().default(now()),
   updatedAt: text("updated_at").notNull().default(now()),
 });
@@ -164,8 +167,18 @@ export const recordings = table("recordings", {
   videoSizeBytes: integer("video_size_bytes").notNull().default(0),
   width: integer("width").notNull().default(0),
   height: integer("height").notNull().default(0),
+  captureMetadataJson: text("capture_metadata_json"),
   hasAudio: boolean("has_audio").notNull().default(true),
   hasCamera: boolean("has_camera").notNull().default(false),
+  // 'rich' once a recorder's separate tracks were finalized beside the
+  // flattened video (shared/rich-recording.ts). `videoUrl` is still the video
+  // everything plays; the tracks are rows in `recording_tracks`, described by
+  // the manifest file at `richManifestUrl`.
+  mediaFormat: text("media_format", { enum: ["flat", "rich"] })
+    .notNull()
+    .default("flat"),
+  richManifestUrl: text("rich_manifest_url"),
+  richBytes: bigint("rich_bytes", { mode: "number" }).notNull().default(0),
 
   status: text("status", {
     enum: ["uploading", "processing", "ready", "failed"],
@@ -186,8 +199,18 @@ export const recordings = table("recordings", {
   failureReason: text("failure_reason"),
   failureCode: text("failure_code"),
   recordingPlatform: text("recording_platform", {
-    enum: ["web", "desktop", "extension", "mobile", "import", "unknown"],
+    enum: [
+      "web",
+      "desktop",
+      "extension",
+      "mobile",
+      "import",
+      "agent",
+      "unknown",
+    ],
   }),
+  madeBy: text("made_by", { enum: ["person", "agent"] }),
+  madeByAgent: text("made_by_agent"),
   // Hex SHA-256 of the uploaded file's first megabyte (shared/source-fingerprint),
   // so an automatic retry of a file the owner already uploaded gets that clip
   // back instead of a second copy. Null for live recordings.
@@ -571,6 +594,35 @@ export const recordingAgentFrames = table(
   }),
 );
 
+// One finalized track of a rich recording (shared/rich-recording.ts). These
+// rows, not the manifest file, are what cleanup, quotas and owner reads use;
+// the bytes live in file storage at `url`, which only the owner's track route
+// serves.
+export const recordingTracks = table(
+  "recording_tracks",
+  {
+    id: text("id").primaryKey(),
+    recordingId: text("recording_id").notNull(),
+    track: text("track").notNull(),
+    ownerEmail: text("owner_email").notNull(),
+    url: text("url").notNull(),
+    contentType: text("content_type").notNull(),
+    bytes: bigint("bytes", { mode: "number" }).notNull().default(0),
+    startMs: integer("start_ms").notNull().default(0),
+    endMs: integer("end_ms").notNull().default(0),
+    complete: boolean("complete").notNull().default(false),
+    // The track's kind-specific manifest fields (codec, size, clock sync...).
+    metaJson: text("meta_json").notNull().default("{}"),
+    createdAt: text("created_at").notNull().default(now()),
+    updatedAt: text("updated_at").notNull().default(now()),
+  },
+  (track) => ({
+    recordingTrackUnique: uniqueIndex(
+      "recording_tracks_recording_track_unique_idx",
+    ).on(track.recordingId, track.track),
+  }),
+);
+
 export const meetings = table("clips_meetings", {
   id: text("id").primaryKey(),
   organizationId: text("organization_id"),
@@ -652,6 +704,7 @@ export const calendarAccounts = table("calendar_accounts", {
   })
     .notNull()
     .default("connected"),
+  enabledCalendarIdsJson: text("enabled_calendar_ids_json"),
   createdAt: text("created_at").notNull().default(now()),
   updatedAt: text("updated_at").notNull().default(now()),
   ...ownableColumns(),
@@ -665,6 +718,7 @@ export const calendarEvents = table("calendar_events", {
   id: text("id").primaryKey(),
   calendarAccountId: text("calendar_account_id").notNull(),
   externalId: text("external_id").notNull(),
+  calendarId: text("calendar_id"),
   title: text("title").notNull().default(""),
   description: text("description").notNull().default(""),
   start: text("start").notNull(),
@@ -931,3 +985,43 @@ export const hostedClipAllowances = table(
     ),
   }),
 );
+export const captureHosts = table("clips_capture_hosts", {
+  id: text("id").primaryKey(),
+  ownerEmail: text("owner_email").notNull(),
+  secretHash: text("secret_hash").notNull(),
+  kind: text("kind").notNull(),
+  label: text("label").notNull(),
+  surface: text("surface").notNull(),
+  state: text("state").notNull(),
+  activeSessionId: text("active_session_id"),
+  expiresAt: text("expires_at").notNull(),
+  createdAt: text("created_at").notNull(),
+});
+
+export const captureSessions = table("clips_capture_sessions", {
+  id: text("id").primaryKey(),
+  ownerEmail: text("owner_email").notNull(),
+  hostId: text("host_id").notNull(),
+  requestId: text("request_id").notNull(),
+  captureMode: text("capture_mode").notNull(),
+  maxDurationMs: integer("max_duration_ms").notNull(),
+  state: text("state").notNull(),
+  recordingId: text("recording_id"),
+  startedAtMs: real("started_at_ms"),
+  startUncertaintyMs: real("start_uncertainty_ms"),
+  observedFrameRate: real("observed_frame_rate"),
+  error: text("error"),
+  pendingOutcome: text("pending_outcome"),
+  createdAt: text("created_at").notNull(),
+  updatedAt: text("updated_at").notNull(),
+});
+
+export const captureMarkers = table("clips_capture_markers", {
+  id: text("id").primaryKey(),
+  sessionId: text("session_id").notNull(),
+  label: text("label").notNull(),
+  kind: text("kind").notNull(),
+  requestedAt: text("requested_at").notNull(),
+  mediaTimeMs: real("media_time_ms"),
+  uncertaintyMs: real("uncertainty_ms"),
+});

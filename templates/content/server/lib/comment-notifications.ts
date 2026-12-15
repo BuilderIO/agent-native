@@ -9,11 +9,11 @@ import {
   type ActivityNotificationResult,
 } from "@agent-native/core/server";
 import { filterRecipientsByResourceAccess } from "@agent-native/core/sharing";
-import { and, eq } from "drizzle-orm";
 
 import { commentAttributionMessagesByLocale } from "../../shared/comment-attribution-messages.js";
 import { CONTENT_USER_PREFS_KEY } from "../../shared/content-user-prefs.js";
-import { getDb, schema } from "../db/index.js";
+import { getDb } from "../db/index.js";
+import { readDocumentCommentRows } from "./document-comment-store.js";
 import {
   CONTENT_DOCUMENT_COMMENT_EMAIL_ID,
   CONTENT_DOCUMENT_MENTION_EMAIL_ID,
@@ -41,15 +41,7 @@ async function threadParticipants(
   documentId: string,
   threadId: string,
 ): Promise<string[]> {
-  const rows = await getDb()
-    .select({ authorEmail: schema.documentComments.authorEmail })
-    .from(schema.documentComments)
-    .where(
-      and(
-        eq(schema.documentComments.documentId, documentId),
-        eq(schema.documentComments.threadId, threadId),
-      ),
-    );
+  const rows = await readDocumentCommentRows(getDb(), { documentId, threadId });
   return rows.map((row) => row.authorEmail);
 }
 
@@ -64,7 +56,15 @@ export interface DocumentCommentNotificationInput {
   submissionSource?: string | null;
   content: string;
   mentions: { email: string; name: string }[];
+  imageCount?: number;
   isReply: boolean;
+}
+
+function commentImagesLine(imageCount: number | undefined): string | null {
+  if (!imageCount || imageCount < 1) return null;
+  return imageCount === 1
+    ? "Includes 1 image."
+    : `Includes ${imageCount} images.`;
 }
 
 export function renderDocumentCommentEmail({
@@ -72,6 +72,7 @@ export function renderDocumentCommentEmail({
   title,
   url,
   content,
+  imageCount,
   isReply,
   wasMentioned,
   submissionSource,
@@ -80,10 +81,12 @@ export function renderDocumentCommentEmail({
   title: string;
   url: string;
   content: string;
+  imageCount?: number;
   isReply: boolean;
   wasMentioned: boolean;
   submissionSource?: string | null;
 }) {
+  const images = commentImagesLine(imageCount);
   const attribution =
     submissionSource === "mcp" || submissionSource === "agent"
       ? commentAttributionMessagesByLocale["en-US"].aiAttribution.replace(
@@ -113,13 +116,12 @@ export function renderDocumentCommentEmail({
         : isReply
           ? "New reply on your document"
           : "New comment",
-      paragraphs: attribution
-        ? [
-            escapeEmailText(attribution),
-            lead,
-            `"${escapeEmailText(commentExcerpt(content))}"`,
-          ]
-        : [lead, `"${escapeEmailText(commentExcerpt(content))}"`],
+      paragraphs: [
+        ...(attribution ? [escapeEmailText(attribution)] : []),
+        lead,
+        `"${escapeEmailText(commentExcerpt(content))}"`,
+        ...(images ? [escapeEmailText(images)] : []),
+      ],
       cta: { label: "Open document", url },
       footer:
         "You received this because you own, were mentioned in, or participated in this thread. Turn these off in Documents settings.",
@@ -189,6 +191,7 @@ async function deliverDocumentCommentEmails(
           title,
           url,
           content: input.content,
+          imageCount: input.imageCount,
           isReply: input.isReply,
           wasMentioned,
           submissionSource: input.submissionSource,

@@ -6,7 +6,7 @@ name: "Collection and Query Views"
 user_promise: "A View is one stable presentation over exactly one Collection or Query, with its own downstream filters, layout, and renderer"
 primary_user_job: "Present and refine one collection for a particular workflow without changing the collection's identity or upstream meaning."
 kind: "surface"
-state: "approved_shape"
+state: "in_progress"
 publicness: "public"
 availability: "universal"
 dependencies: ["content.query.object", "content.property.typed"]
@@ -25,9 +25,14 @@ proof_requirements:
     "Stable field bindings plus atomic cleanup or truthful degraded state during schema evolution",
     "Access narrowing, shared Action parity, personal/effective state, accessibility, persistence, and recovery",
   ]
-evidence: []
+evidence:
+  [
+    "../../../actions/update-content-database-view.test.ts",
+    "../../../actions/update-content-database-personal-view.test.ts",
+    "../../../actions/content-database-lifecycle.db.test.ts",
+  ]
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Collection and Query Views
@@ -91,7 +96,9 @@ Given a named View linked and embedded in several places, when it is deleted, th
 
 ## Current evidence
 
-Content already has useful saved Collection Views, filters, sorting, grouping, and several renderers. The complete stable View identity, Collection-or-Query ownership, private/shared alternatives, typed field bindings, schema-evolution cleanup, occurrence overrides, and renderer-conformance contract are not yet proven end to end. This Capability remains `approved_shape`.
+Named Collection Views now carry much of this contract. Each View has a stable ID and a link that can name it alone, owns its renderer, visible fields, filters (with groups that keep their own And/Or), sorts, one grouping property, calculations, and layout, and opens rows with its own field order and hidden fields. A person's changes to a shared View stay personal behind a Not saved control until they save for everyone or reset. Deleting a Property removes its sorts, filters, columns, and list-row slots from shared Views and from each person's saved changes, leaving the rest of each View intact. A linked view block selects a Collection on another page and keeps its own tabs, filters, sorts, and columns without changing the Collection's saved Views. Action tests cover saved View settings, filter group modes, personal overrides, and property-deletion cleanup.
+
+Missing: Queries as separate owners of Views, Save as Query, an impact summary before deleting or retyping a Property, typed degraded states for unavailable sources, Only me Views and View-level access, and copying a View to another input. This Capability is `in_progress`.
 
 ## Proof plan
 

@@ -61,4 +61,12 @@ describe("Page property persistence barrier", () => {
     );
     await trackDocumentPropertyWrite("race", "p", async () => undefined);
   });
+  it("lets the person leave after a refused parent, since nothing was left unsaved", async () => {
+    await expect(
+      trackDocumentPropertyWrite("loop", "parent", async () => {
+        throw Object.assign(new Error("loop"), { errorCode: "SUB_ITEM_LOOP" });
+      }),
+    ).rejects.toThrow("loop");
+    await expect(flushDocumentPropertyWrites("loop")).resolves.toBeUndefined();
+  });
 });

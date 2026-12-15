@@ -331,6 +331,8 @@ export function HeaderBar() {
 
 带有未读徽章的响铃图标。单击可打开最近通知的下拉列表。使用 shadcn 语义标记，适应主机模板的浅色/深色主题。
 
+在侧边栏菜单中，传入 `variant="sidebar"` 可得到带未读数的整行，再传入 `collapsed` 可用于只显示图标的折叠侧边栏。关闭通知会将其归档，而不是删除。
+
 传递 `browserNotifications` 来为每个新的未读项目触发系统 `new Notification(...)` 弹出窗口 - 当用户的选项卡位于后台时很有用。下拉菜单会呈现“启用”提示，直到用户授予权限；通过通知 `tag` 字段防止每个 ID 重复。
 
 ## 代理工具 {#agent-tools}
@@ -341,6 +343,8 @@ export function HeaderBar() {
 | ------ | ----------------------------------------------------------------------- | -------------------------------- |
 | `send` | `severity`（必填）、`title`（必填）、`body`、`metadataJson`、`channels` | 向用户的收件箱和注册频道发送通知 |
 | `list` | `unreadOnly`、`limit`（最多 200 个，默认 20 个）                        | 列出上下文的最近通知             |
+
+要归档通知，请使用 `list` 返回的 `id` 调用 `archive-notification` 操作。通知菜单在关闭通知时也使用同一操作，通知会被保留，不会被删除。
 
 自动化（请参阅 [Automations](/docs/automations)）可以通过其主体中的 `action=send` 调用 `manage-notifications` - 这是将外部事件转变为用户可见警报的规范模式。
 

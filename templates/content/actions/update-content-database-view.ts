@@ -8,6 +8,7 @@ import { and, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { documentChangeResource } from "../server/lib/document-change-resource.js";
 import { syncPrivateViewIconReferences } from "../server/lib/private-icon-references.js";
 import { CONTENT_DATABASE_FILTER_OPERATORS } from "../shared/api.js";
 import { withSavedContentDatabaseItemLayout } from "../shared/database-item-layout.js";
@@ -27,6 +28,7 @@ import {
   runReplaceContentDatabaseViews,
   runUpdateContentDatabaseView,
   updateContentDatabaseViewAgentSchema,
+  viewConfigBlockingFilterError,
   viewConfigDateFilterError,
   withSavableItemLayout,
 } from "./_database-view-setup.js";
@@ -114,6 +116,8 @@ const viewSchema = z
     tableColumnOrderIds: z.array(z.string()).optional(),
     collapsedGroupIds: z.array(z.string()).default([]),
     hideEmptyGroups: z.boolean().default(false),
+    nestSubItems: z.boolean().optional(),
+    collapsedSubItemIds: z.array(z.string()).optional(),
     calculations: z.record(z.string(), columnCalculationSchema).default({}),
     wrapCells: z.boolean().default(false),
     columnWrapOverrides: z.record(z.string().min(1), z.boolean()).optional(),
@@ -153,7 +157,7 @@ const guardedViewReplacementSchema = setupGuardSchema
 
 export default defineAction({
   description:
-    "Create a table view, sparsely update a saved view, or use operation copy-settings to make a target table view match sourceViewId with explicit replacement filters and filterMode while keeping the target's name and icon. Prefer copy-settings for matching views: it copies the saved settings on the server without repeating optional patch fields. List views support name, icon, and row layout (itemLayout, itemLayoutPreset). Use stable IDs, fresh schema and configuration revisions, and an idempotency key.",
+    "Create a table view, sparsely update a saved view, or use operation copy-settings to make a target table view match sourceViewId with explicit replacement filters and filterMode while keeping the target's name and icon. Prefer copy-settings for matching views: it copies the saved settings on the server without repeating optional patch fields. List views support name, icon, row layout (itemLayout, itemLayoutPreset) and nestSubItems. Use stable IDs, fresh schema and configuration revisions, and an idempotency key.",
   mcpTool: true,
   mcpApp: { structuredContent: true },
   agentInputSchema: updateContentDatabaseViewAgentSchema,
@@ -172,6 +176,11 @@ export default defineAction({
     summary: (_args, result) =>
       setupAuditSummary(result, "Updated Content database views"),
   },
+  // The app's own calls name the collection by databaseId alone.
+  changeResource: (input) =>
+    "operation" in input
+      ? documentChangeResource(input.target.databaseDocumentId)
+      : null,
   run: async (args, context) => {
     if (context?.caller === "mcp") {
       updateContentDatabaseViewAgentSchema.parse(args);
@@ -249,6 +258,13 @@ export default defineAction({
       );
       if (dateError) {
         fail(dateError, { statusCode: 400, errorCode: "invalid_filter" });
+      }
+      const blockingError = viewConfigBlockingFilterError(
+        parseDatabaseViewConfig(nextViewConfigJson),
+        definitions,
+      );
+      if (blockingError) {
+        fail(blockingError, { statusCode: 400, errorCode: "invalid_filter" });
       }
 
       const userEmail = getRequestUserEmail();

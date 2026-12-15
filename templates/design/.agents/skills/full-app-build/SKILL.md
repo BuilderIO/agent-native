@@ -66,23 +66,37 @@ asks for a full/real app.
    the not-configured CTA. One branch per design — calling it again on an
    already-linked design returns the existing linkage instead of creating a
    second branch.
-3. **Poll `sync-builder-app`** `{designId, paths?}` while the container boots.
-   It attaches to the container and reports `status: building|ready|error`.
-   Tell the user the app is building and keep polling — don't block on a
-   single call. Once `ready`, it updates `previewUrl` and upserts URL-backed
-   screens (default path `"/"` when `paths` is omitted).
+3. **Don't poll.** The open canvas checks the container every few seconds
+   and adds the screens once the dev server serves. Tell the user the app is
+   building and end the turn. When the app is up, the canvas posts a chat
+   message asking for the build; answer it with `send-builder-message`
+   `{designId, firstPrompt: true}`, which sends the saved prompt and streams
+   Builder's work into the chat. Call
+   `sync-builder-app` `{designId, paths?}` at most once per turn (e.g. when
+   the user asks about it); once `ready`, it updates the app's preview URL (never returned or shared) and upserts
+   URL-backed screens (default path `"/"` when `paths` is omitted).
 4. **Screens appear as URL-backed artboards** in the overview canvas, same
-   as localhost screens: iframe of `previewUrl` + route, not copied HTML.
+   as localhost screens: iframe of the preview URL + route, not copied HTML.
 5. **Iterate** using the editing rules below, then push and publish when
    ready.
 
 ## Editing Rules — the critical distinction
 
-Fusion screens are NOT inline HTML files. **Never** edit a fusion screen's
-markup directly and never use `generate-design`, `edit-design`, or
-`apply-visual-edit` on it — those tools rewrite inline `design_files` rows,
-which fusion screens don't have. Writing to the wrong layer silently does
-nothing to the running app.
+Fusion screens are NOT inline HTML files. Only a captured frame (below) takes
+`edit-design`, and it edits that frame, not the app. Never use
+`generate-design` or `apply-visual-edit` on a fusion screen. Writing to the
+wrong layer silently does nothing to the running app.
+
+Which side an edit goes to:
+
+- A change the user asks for on a captured frame stays on that frame: `edit-design`
+  with the frame's `fileId`.
+- A request about the app itself (behavior, code, data) goes to code via
+  `send-builder-message` or `queue-builder-edit`.
+- Syncs happen only when the user asks. Frame to code is `build-frame-changes`;
+  code to frame is a refresh of the frame.
+- When you sync, report what you decided and why. When in doubt, keep the
+  user's frame edits.
 
 Instead:
 
@@ -98,7 +112,8 @@ Instead:
   in-container coding agent. This is fire-and-forget: it marks the edits
   "sent" and returns immediately, it does not wait for the app agent to
   finish.
-- **`send-builder-message`** `{designId, prompt}` — for larger freeform
+- **`send-builder-message`** `{designId, prompt}` (or `{designId,
+  firstPrompt: true}` for the saved build prompt) — for larger freeform
   requests that don't fit the "queue small edits, batch them" model (new
   features, structural changes, "wire up the backend for X"), relay a
   message straight to the app's coding agent instead of queuing edits.
@@ -112,7 +127,7 @@ screen to see it land.
 
 ## Adding More Routes As Screens
 
-Once `previewUrl` is known (after `sync-builder-app` reports `ready`), use
+Once the preview URL is set (after `sync-builder-app` reports `ready`), use
 **`add-builder-screens`** `{designId, paths, width?, height?}` to place
 additional routes as screens on the overview canvas — the fusion equivalent
 of `add-localhost-screens`.
@@ -129,14 +144,66 @@ of `add-localhost-screens`.
    is `live`, `failed`, or `canceled`. Report the live `deployedUrl` once it
    resolves; report the failure reason if it doesn't.
 
+## AN Studio Designs
+
+When AN Studio is on for the design's owner, `create-builder-app`
+`{designId, prompt}` creates the app's own project and its first draft instead
+of a branch, and returns no `editorUrl`. There is no push or deploy step: the
+flow below replaces Push And Publish. `get-design-snapshot` returns
+`nextRequiredAction` for these designs; follow it.
+
+### Screen States
+
+A captured screen records its route and, optionally, a state. When the user
+wants a state the app doesn't reach on its own (an empty list, an error, a
+loading or signed-out view), ask the app's agent with `send-builder-message`
+to add a development fixture that the app reads from the `an-state` query
+parameter, such as `/orders?an-state=empty`, and that changes nothing when the
+parameter is absent. Then add that URL with `add-builder-screens`; a capture
+taken there keeps the state name.
+
+`read-app-frame-status` `{designId}` lists the captured frames that show
+`Code changed`: an agent run since the capture changed a file behind the
+frame, a shared style or config file, or used tools whose files can't be
+listed. A refresh re-captures a frame from the running app. It can run any
+time and keeps that frame's unbuilt edits.
+
+### Building Edits Made On Captured Frames
+
+Frame edits stay on the frame until the user asks to build them. Build is per
+frame: `build-frame-changes` `{designId, frameIds}` sends that frame's unbuilt
+edits to the app's agent in one run and returns the files the run changed
+(`null` means unknown, not none). One Build runs at a time per design.
+`read-build-batch` `{designId}` shows each change as sent (waiting for a
+refresh), landed or missed. A change counts as landed only when the refreshed
+capture shows its inline value or text. Missed changes return to the frame as
+unbuilt edits, to build again or drop.
+
+By default, a sync follows these leans:
+
+- Code to frame: keep the user's frame edits; refresh takes the code's
+  version everywhere else.
+- Frame to code: the frame wins for what the user edited; code wins
+  elsewhere.
+
+A skill may override these leans. Always report each decision to the user.
+
+### Drafts
+
+The running app is the draft. `merge-draft` `{designId}` merges it into the
+app's main version and keeps it running. `discard-draft` `{designId}` throws
+the draft away and starts a fresh one from main; the canvas picks the new one up. `reject-agent-turn` `{designId, turnSummary?}` asks the app agent
+to revert its last turn. Design has no publish or deploy step in this version.
+
 ## Not Configured
 
 When Builder credentials or the branch project ID aren't set up, the fusion
 actions return a `not-configured` status with a `cta` object instead of
 throwing — mirror the guidance `migrate-inline-design-to-app` already gives:
-surface the CTA's `label`/`description` and point the user at
-`connect-builder-app` or the given `connectUrl` to connect Builder, then
-retry the same fusion action. Don't silently fall back to an inline design in
+call `connect-builder` to render the inline connect card, tell the user to
+connect from it, then retry the same fusion action. This holds even when
+another check says Builder is connected: a pending Studio link needs the user
+to connect once more. Don't silently fall back to an inline design in
 this case — tell the user full app building needs Builder connected first.
 
 ## Timing Expectations
@@ -145,8 +212,8 @@ Set expectations up front so polling doesn't read as broken:
 
 - Creating the app branch and booting the container can take a few minutes —
   this is a real cloud container starting a real dev server, not an inline
-  HTML render. Keep polling `sync-builder-app` and give the user a short
-  status update rather than going silent.
+  HTML render. Give the user a short status update and end the turn; the
+  canvas shows the app when it is up.
 - Edits are asynchronous. `apply-builder-edits` and `send-builder-message`
   return as soon as the prompt is dispatched, not when the app agent finishes
   making the change. Don't promise the screen updated instantly — remind the

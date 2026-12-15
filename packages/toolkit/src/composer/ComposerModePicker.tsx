@@ -1,19 +1,20 @@
 import { IconChevronDown } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
+import { Button } from "../ui/base-ui/button.js";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuTrigger,
-} from "../ui/dropdown-menu.js";
+  Menu,
+  MenuPopup,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuTrigger,
+} from "../ui/base-ui/menu.js";
 import {
   Tooltip,
-  TooltipContent,
+  TooltipPopup,
   TooltipProvider,
   TooltipTrigger,
-} from "../ui/tooltip.js";
+} from "../ui/base-ui/tooltip.js";
 import { cn } from "../utils.js";
 
 export interface ComposerModeOption {
@@ -52,40 +53,43 @@ export function ComposerModePicker({
   const selectedLabel = selectedOption?.label ?? value;
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <button
-          type="button"
-          aria-label={`${ariaLabel}: ${selectedLabel}`}
-          data-agent-composer-slot="mode-picker"
-          className={cn(
-            "agent-composer-mode-picker inline-flex h-6 max-w-48 shrink-0 items-center gap-1 rounded-md px-2 text-xs font-medium text-muted-foreground hover:bg-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-            className,
-          )}
-        >
-          {selectedOption?.icon}
-          <span className="min-w-0 truncate">{selectedLabel}</span>
-          <IconChevronDown
-            aria-hidden="true"
-            className="size-4 shrink-0 opacity-60"
-          />
-        </button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent
+    <Menu>
+      <MenuTrigger
+        render={
+          <Button
+            type="button"
+            size="sm"
+            variant="ghost"
+            color="gray"
+            aria-label={`${ariaLabel}: ${selectedLabel}`}
+            data-agent-composer-slot="mode-picker"
+            className={cn("agent-composer-mode-picker shrink-0", className)}
+          >
+            {selectedOption?.icon}
+            <span className="min-w-0 truncate">{selectedLabel}</span>
+            <IconChevronDown
+              aria-hidden="true"
+              className="size-4 shrink-0 opacity-60"
+            />
+          </Button>
+        }
+      />
+      <MenuPopup
         side="top"
         align="start"
         collisionPadding={8}
-        className="agent-composer-mode-picker-menu min-w-48"
+        className="agent-composer-mode-picker-menu"
       >
         {/* Hosts may render this picker outside a TooltipProvider. */}
         <TooltipProvider>
-          <DropdownMenuRadioGroup value={value} onValueChange={onValueChange}>
+          <MenuRadioGroup value={value} onValueChange={onValueChange}>
             {options.map((option) => {
               const item = (
-                <DropdownMenuRadioItem
+                <MenuRadioItem
                   key={option.value}
                   value={option.value}
                   indicator="check"
+                  closeOnClick
                   {...(option.disabled === undefined
                     ? {}
                     : { disabled: option.disabled })}
@@ -95,22 +99,22 @@ export function ComposerModePicker({
                   <span className="min-w-0 flex-1 truncate">
                     {option.label}
                   </span>
-                </DropdownMenuRadioItem>
+                </MenuRadioItem>
               );
               return option.description ? (
                 <Tooltip key={option.value}>
-                  <TooltipTrigger asChild>{item}</TooltipTrigger>
-                  <TooltipContent side="left" className="max-w-xs">
+                  <TooltipTrigger render={item} />
+                  <TooltipPopup side="left" className="max-w-xs">
                     {option.description}
-                  </TooltipContent>
+                  </TooltipPopup>
                 </Tooltip>
               ) : (
                 item
               );
             })}
-          </DropdownMenuRadioGroup>
+          </MenuRadioGroup>
         </TooltipProvider>
-      </DropdownMenuContent>
-    </DropdownMenu>
+      </MenuPopup>
+    </Menu>
   );
 }

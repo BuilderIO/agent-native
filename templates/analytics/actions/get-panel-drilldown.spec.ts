@@ -24,6 +24,25 @@ describe("get-panel-drilldown", () => {
     expect(mocks.getFirstPartyDrilldown).not.toHaveBeenCalled();
   });
 
+  it("gives a metric tile no catalog template, since those filter on a clicked point", async () => {
+    mocks.getFirstPartyDrilldown.mockReturnValue({
+      sql: "SELECT visitor FROM events WHERE day = '{{drillX}}'",
+    });
+    const catalogPanel = {
+      panelId: "signups-over-time",
+      panelSource: "first-party",
+      panelSql: "SELECT day, COUNT(*) FROM analytics_events GROUP BY day",
+    };
+    await expect(
+      getPanelDrilldown.run({ ...catalogPanel, panelChartType: "metric" }),
+    ).resolves.toEqual({ drilldown: null });
+    await expect(
+      getPanelDrilldown.run({ ...catalogPanel, panelChartType: "line" }),
+    ).resolves.toEqual({
+      drilldown: { sql: "SELECT visitor FROM events WHERE day = '{{drillX}}'" },
+    });
+  });
+
   it.each([
     "SELECT r'{{drillX}}'",
     'SELECT R"{{drillSeries}}"',
@@ -49,6 +68,8 @@ describe("get-panel-drilldown", () => {
     "SELECT '\\\\{{drillX}}'",
     "SELECT '''{{drillX}}''' WHERE b = '''a {{drillX}} b'''",
     "SELECT '{{drillX}}{{drillSeries}}'",
+    "SELECT visitor FROM events WHERE (country = '{{drillX}}' OR ('{{drillXIsNull}}' = 'true' AND country IS NULL))",
+    "SELECT visitor FROM events WHERE (day = CAST(NULLIF('{{drillX}}', '') AS DATE) OR ('{{drillXIsNull}}' = 'true' AND day IS NULL))",
   ])(
     "preserves ordinary placeholders and static raw literals: %s",
     async (sql) => {
@@ -171,6 +192,8 @@ describe("get-panel-drilldown", () => {
     "SELECT visitor FROM events WHERE note = 'o''brien {{drillX}}' AND day >= DATE '2026-10-01'",
     "SELECT visitor FROM events WHERE path = '\\{{drillX}}' -- {{ not a slot\n LIMIT 500",
     "SELECT visitor FROM events WHERE page = '{{drillX}}{{drillSeries}}' /* note */",
+    "SELECT visitor FROM events WHERE (country = '{{drillX}}' OR ('{{drillXIsNull}}' = 'true' AND country IS NULL))",
+    "SELECT visitor FROM events WHERE (day = CAST(NULLIF('{{drillX}}', '') AS DATE) OR ('{{drillXIsNull}}' = 'true' AND day IS NULL))",
   ])("accepts quoted first-party record template slots: %s", async (sql) => {
     await expect(
       getPanelDrilldown.run({

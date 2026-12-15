@@ -53,6 +53,8 @@ Diese Seite behandelt Client-Routen, die im Browser aus `app/routes/` gerenderte
 
 In Chat kann `rootAuth: true` abhängig vom Home-Pfad die Anmeldung unter `/` ausliefern, bevor React Router `_index.tsx` erreicht. Diese Antwort wird im Auth-Plugin angepasst.
 
+`app.homePath` ist die private Route, auf der angemeldete Nutzer landen, standardmäßig `/home`. Ist der Wert etwas anderes als `/`, enthält die unter `/` ausgelieferte Seite ein Skript, das Besucher mit Sitzungscookie an `homePath` weiterleitet. Angemeldete Nutzer können deshalb nicht auf einer öffentlichen Startseite unter `/` bleiben. `rootAuth: false` ändert daran nichts. Damit ein öffentliches `/` erhalten bleibt, das angemeldete Nutzer weiterhin öffnen können, setze `homePath` auf `/` und verlinke direkt auf deine App-Route.
+
 ## Dateibasiertes Routing {#file-based-routing}
 
 ### Datei → URL-Zuordnung

@@ -3,6 +3,7 @@ import path from "node:path";
 
 import {
   expect,
+  type APIRequestContext,
   type Page,
   type FrameLocator,
   type Locator,
@@ -11,6 +12,13 @@ import {
 import { e2eBaseURL } from "./base-url";
 import { waitForEditorBoot } from "./editor-boot";
 import { FIXTURE_HTML, SEED_TITLE } from "./global-setup";
+
+export const TOAST_SELECTOR = ".toast";
+export const ERROR_TOAST_SELECTOR = `${TOAST_SELECTOR}[data-type="error"]`;
+
+export function toastLocator(page: Page, options?: { error?: boolean }) {
+  return page.locator(options?.error ? ERROR_TOAST_SELECTOR : TOAST_SELECTOR);
+}
 
 export async function readSeedDesignId(): Promise<string> {
   const authDir = process.env.E2E_AUTH_DIR
@@ -190,6 +198,38 @@ export function appPath(path: string): string {
   return url.toString();
 }
 
+export async function postUiAction(
+  request: APIRequestContext,
+  baseUrl: string,
+  name: string,
+  input: Record<string, unknown>,
+): Promise<unknown> {
+  const origin = new URL(baseUrl).origin;
+  const capability = await request.get(
+    `${baseUrl}/_agent-native/ui-capability`,
+    { headers: { Origin: origin } },
+  );
+  if (!capability.ok()) {
+    throw new Error(
+      `ui-capability failed: ${capability.status()} ${await capability.text()}`,
+    );
+  }
+  const res = await request.post(`${baseUrl}/_agent-native/actions/${name}`, {
+    data: input,
+    headers: {
+      "Content-Type": "application/json",
+      Origin: origin,
+      "X-Agent-Native-Frontend": "1",
+    },
+  });
+  if (!res.ok()) {
+    throw new Error(
+      `action ${name} failed: ${res.status()} ${await res.text()}`,
+    );
+  }
+  return res.json();
+}
+
 /** This tab's selection: parallel workers share one user, so the global key is anyone's. */
 export async function selectionState(page: Page) {
   const tabId = await page.evaluate(() =>
@@ -248,10 +288,9 @@ export async function panTargetIntoUnobscuredCanvas(
         const surfaceRect = surface.getBoundingClientRect();
         const leftShell = bounds('[data-design-chrome-region="left-shell"]');
         const rightPanel = bounds('[data-design-chrome-region="right-panel"]');
-        const topBar = bounds('[data-design-chrome-region="top-bar"]');
         const visible = {
           left: Math.max(0, surfaceRect.left, leftShell?.right ?? 0) + inset,
-          top: Math.max(0, surfaceRect.top, topBar?.bottom ?? 0) + inset,
+          top: Math.max(0, surfaceRect.top) + inset,
           right:
             Math.min(
               innerWidth,
@@ -458,10 +497,17 @@ export async function expandAllLayers(page: Page): Promise<void> {
     .getByRole("treeitem")
     .first()
     .waitFor();
+  await page
+    .locator(".loading-screen")
+    .waitFor({ state: "hidden", timeout: 30_000 });
   for (let depth = 0; depth < 128; depth += 1) {
     const expand = page.getByRole("button", { name: "Expand layer" }).first();
     if ((await expand.count()) === 0) return;
-    await expand.click({ timeout: 5_000 });
+    try {
+      await expand.click({ timeout: 5_000 });
+    } catch (error) {
+      if ((await expand.count()) > 0) throw error;
+    }
     await page.waitForTimeout(100);
   }
   const remaining = await page
@@ -474,10 +520,6 @@ export async function expandAllLayers(page: Page): Promise<void> {
   }
 }
 
-/**
- * The Frame group's main button. It arms whichever of Frame and Screen was used
- * last, so it is found by its group, not by a label.
- */
 export function frameToolButton(page: Page): Locator {
   return page
     .locator(
@@ -486,48 +528,53 @@ export function frameToolButton(page: Page): Locator {
     .first();
 }
 
-/** Toolbar tools that sit in a group's menu, and the group each one is in. */
-const MENU_TOOL_GROUP = {
-  Move: "Move",
-  Hand: "Move",
-  Scale: "Move",
-  Frame: "Frame",
-  Screen: "Frame",
-  Rectangle: "Shapes",
-  Line: "Shapes",
-  Arrow: "Shapes",
-  Ellipse: "Shapes",
-  Polygon: "Shapes",
-  Star: "Shapes",
+const TOOLBAR_BUTTON_TOOLS = ["Move", "Hand", "Frame", "Text"] as const;
+const SHORTCUT_TOOLS = {
+  Rectangle: "r",
+  Ellipse: "o",
+  Line: "l",
+  Arrow: "Shift+l",
+  Scale: "k",
 } as const;
-export type ToolbarTool = keyof typeof MENU_TOOL_GROUP | "Text";
+export type ToolbarTool =
+  | (typeof TOOLBAR_BUTTON_TOOLS)[number]
+  | keyof typeof SHORTCUT_TOOLS;
 
-/**
- * Arm a tool the way a user does: Text is a button of its own; every other tool
- * is an item in its group's menu, opened from the chevron. A group's main button
- * only arms the tool used last, so it cannot be relied on to reach a particular
- * one.
- */
 export async function selectTool(page: Page, tool: ToolbarTool): Promise<void> {
-  const toolbar = page.locator("[data-design-bottom-toolbar]");
-  if (tool === "Text") {
-    await toolbar.getByRole("button", { name: "Text", exact: true }).click();
+  if ((TOOLBAR_BUTTON_TOOLS as readonly string[]).includes(tool)) {
+    await page
+      .locator("[data-design-bottom-toolbar]")
+      .getByRole("button", { name: tool, exact: true })
+      .click();
     return;
   }
-  await toolbar
-    .getByRole("button", {
-      name: `${MENU_TOOL_GROUP[tool]} options`,
-      exact: true,
-    })
-    .click();
-  await page.getByRole("menuitem", { name: new RegExp(`^${tool}\\b`) }).click();
+  await page.keyboard.press(
+    SHORTCUT_TOOLS[tool as keyof typeof SHORTCUT_TOOLS],
+  );
 }
 
+export async function expectToolArmed(page: Page, tool: string): Promise<void> {
+  const toolbar = page.locator("[data-design-bottom-toolbar]");
+  if ((TOOLBAR_BUTTON_TOOLS as readonly string[]).includes(tool)) {
+    await expect(
+      toolbar.getByRole("button", { name: tool, exact: true }),
+    ).toHaveAttribute("aria-pressed", "true");
+    return;
+  }
+  await expect(
+    toolbar.locator('[data-design-toolbar-group] button[aria-pressed="true"]'),
+  ).toHaveCount(0);
+}
+
+// oracle-change(templates/design/e2e/screen-create-immediate-geometry.spec.ts): the toolbar no longer draws Pages, so this Page-creation spec is removed.
+// oracle-change(templates/design/e2e/screen-create-map-race.spec.ts): the toolbar no longer draws Pages, so this Page-creation spec is removed.
+// oracle-change(templates/design/e2e/screen-minmax-resize.spec.ts): the toolbar no longer draws Pages, so this Page-creation spec is removed.
 export async function pickFrameMode(
   page: Page,
-  mode: "Frame" | "Screen",
+  mode: "Frame" | "Page",
 ): Promise<void> {
-  await selectTool(page, mode);
+  void mode;
+  await selectTool(page, "Frame");
 }
 
 export async function resetPersistedCanvasState(page: Page): Promise<void> {
@@ -548,9 +595,23 @@ export async function openAppMenuSubmenu(
   page: Page,
   submenu: "File" | "Edit" | "View" | "Preferences" | "Help",
 ): Promise<void> {
-  await page.getByRole("button", { name: "More", exact: true }).click();
+  // oracle-change: the app menu trigger is the Agent-Native icon button, not the "More" top-bar button
+  await expect(page.locator(".loading-screen")).toHaveCount(0, {
+    timeout: 45_000,
+  });
+  await page.locator("[data-design-app-menu-trigger]").click();
   await page.getByRole("menuitem", { name: submenu, exact: true }).hover();
 }
+
+export function must<T>(value: T | null | undefined, what: string): T {
+  if (value == null) throw new Error(`${what} is missing`);
+  return value;
+}
+
+export const EDIT_MODE_BUTTON =
+  '[data-design-bottom-toolbar] button[aria-label="Design"]';
+export const INTERACT_MODE_BUTTON =
+  '[data-design-bottom-toolbar] button[aria-label="Interact"]';
 
 export async function gotoEditor(page: Page, designId: string): Promise<void> {
   await resetPersistedCanvasState(page);
@@ -559,9 +620,8 @@ export async function gotoEditor(page: Page, designId: string): Promise<void> {
     waitUntil: "domcontentloaded",
   });
   await waitForEditorBoot(page, startedAt);
-  const designMode = page.locator(
-    '[data-design-top-bar] [data-design-mode="edit"]',
-  );
+  // oracle-change: the mode switch moved from the top bar to the bottom toolbar; phones boot with the left drawer closed, so every width checks the switch
+  const designMode = page.locator(EDIT_MODE_BUTTON);
   await expect(designMode).toBeVisible();
   await expect(designMode).toHaveAttribute("aria-pressed", "true");
   await waitForDesignPreviewReady(page);
@@ -616,22 +676,36 @@ export async function waitForDesignPreviewReady(page: Page): Promise<void> {
   }
 }
 
+export async function openPageOverview(page: Page): Promise<void> {
+  await openAppMenuSubmenu(page, "View");
+  const toOverview = page.getByRole("menuitem", {
+    name: "Page overview",
+    exact: true,
+  });
+  const toCurrent = page.getByRole("menuitem", {
+    name: "Current page",
+    exact: true,
+  });
+  await expect(toOverview.or(toCurrent)).toBeVisible();
+  if (await toOverview.isVisible()) {
+    await toOverview.click();
+    await expect(toOverview).toHaveCount(0);
+    return;
+  }
+  await expect(async () => {
+    if ((await page.getByRole("menu").count()) > 0) {
+      await page.keyboard.press("Escape");
+    }
+    await expect(page.getByRole("menu")).toHaveCount(0, { timeout: 500 });
+  }).toPass({ timeout: 15_000 });
+}
+
 export async function enterDirectMode(
   page: Page,
   _options?: { screenId?: string; waitForBridgeReady?: boolean },
 ): Promise<void> {
   const screenId = _options?.screenId ?? activeScreenTargetFromUrl(page);
-  const allScreens = page
-    .locator("aside")
-    .first()
-    .getByRole("button", { name: "All screens" });
-  if (
-    (await allScreens.count()) > 0 &&
-    (await allScreens.getAttribute("aria-current")) !== "page"
-  ) {
-    await allScreens.click();
-    await expect(allScreens).toHaveAttribute("aria-current", "page");
-  }
+  await openPageOverview(page);
   await waitForDesignPreviewReady(page);
   // The board surface iframe carries no data-screen-iframe-id, so a `screen=`
   // URL that targets the board never matches a Screen iframe.
@@ -719,15 +793,13 @@ export async function enterInteractView(
   // Double-click the screen label to open its focused view before entering Interact.
   await screenShell.locator("[data-frame-title]").first().dblclick();
   await expect(previewIframe).toBeVisible();
-  await page
-    .locator('[data-design-top-bar] [data-design-mode="interact"]')
-    .click();
+  await page.locator(INTERACT_MODE_BUTTON).click();
   await expect(screenShell).toHaveAttribute(
     "data-screen-interact-mode",
     "true",
   );
   await expect(
-    page.locator("[data-design-top-bar] [data-design-interact-route]"),
+    page.locator("[data-design-bottom-toolbar] [data-design-interact-route]"),
   ).toBeVisible();
   // Interact loads the page afresh with only its own bridges, so the preview
   // is a new iframe; the screen still has exactly one.

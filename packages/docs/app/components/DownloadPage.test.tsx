@@ -19,6 +19,7 @@ const { appBasePathMock, WorkspaceAppMountResolutionError } = vi.hoisted(() => {
 
 vi.mock("@agent-native/core/client/api-path", () => ({
   appBasePath: appBasePathMock,
+  agentNativePath: (path: string) => appBasePathMock() + path,
   WorkspaceAppMountResolutionError,
 }));
 
@@ -29,6 +30,8 @@ vi.mock("@agent-native/core/client/i18n", () => ({
       "downloadPage.body": "All your apps in one desktop shell.",
       "downloadPage.downloadInstaller": "Download installer",
       "downloadPage.downloadStarted": "Download started",
+      "downloadPage.installMac":
+        "Open the disk image and drag Agent-Native to Applications.",
       "downloadPage.downloadAgain": "Didn't work? Try downloading again",
       "downloadPage.checkingRelease": "Checking the latest desktop release...",
       "downloadPage.loadError": "Could not load the latest desktop installer.",
@@ -42,19 +45,13 @@ vi.mock("@agent-native/core/client/i18n", () => ({
       "downloadPage.runFromSource": "Or run from source",
       "downloadPage.runFromSourceBody": "Run locally.",
       "downloadPage.platforms.mac.primary": "Download for Apple Silicon",
-      "downloadPage.platforms.mac.alternative": "Intel Mac",
       "downloadPage.platforms.mac.gridPrimary": "Apple Silicon",
       "downloadPage.platforms.mac.gridAlternative": "Intel",
-      "downloadPage.platforms.windows.primary": "Download for Windows",
-      "downloadPage.platforms.windows.alternative": "ARM64",
-      "downloadPage.platforms.windows.gridPrimary": "x64 installer",
-      "downloadPage.platforms.windows.gridAlternative": "Arm64 installer",
-      "downloadPage.platforms.linux.primary": "Download Linux archive",
-      "downloadPage.platforms.linux.appImage": "Download AppImage",
-      "downloadPage.platforms.linux.deb": "Download .deb",
-      "downloadPage.platforms.linux.gridPrimary": "x86_64",
-      "downloadPage.platforms.linux.gridAppImage": "Universal",
-      "downloadPage.platforms.linux.gridDeb": "Debian / Ubuntu",
+      "buildFromScratch.joinWaitlist": "Join waitlist",
+      "buildFromScratch.emailLabel": "Email",
+      "buildFromScratch.submitError": "Please try again",
+      "downloadPage.joined": "You're on the waitlist.",
+      "downloadPage.comingSoon": "Coming soon",
       "common.copyCommand": "Copy command",
       "common.copied": "Copied",
     };
@@ -123,6 +120,33 @@ describe("DownloadPage", () => {
     vi.clearAllMocks();
   });
 
+  it("resolves both stable Mac links at click time even with an older cached release", async () => {
+    const releases =
+      "https://github.com/BuilderIO/agent-native-desktop-releases/releases";
+    const base = releases + "/download/" + productionManifest.tag + "/";
+    const assets = [
+      "Agent-Native-1.2.3-arm64.dmg",
+      "Agent-Native-arm64.dmg",
+    ].map((name) => ({
+      ...productionManifest.assets[0],
+      name,
+      url: base + name,
+    }));
+    window.localStorage.setItem(
+      "agent-native-desktop-download-manifest-v2-production",
+      JSON.stringify({ ...productionManifest, assets }),
+    );
+    fetchMock.mockRejectedValueOnce(new Error("offline"));
+    const { container } = render(<DownloadPage />);
+    await waitFor(() =>
+      expect(
+        container.querySelectorAll(
+          'a[href="' + releases + '/latest/download/Agent-Native-arm64.dmg"]',
+        ),
+      ).toHaveLength(2),
+    );
+  });
+
   it("switches the title and direct installer links between stable and Nightly", async () => {
     appBasePathMock.mockReturnValue("/docs");
     render(<DownloadPage />);
@@ -135,9 +159,9 @@ describe("DownloadPage", () => {
       ).toBe(productionManifest.assets[0].url);
     });
 
-    expect(
+    expect(screen.getByText("alpha").previousElementSibling).toBe(
       screen.getByRole("heading", { name: "Download Agent-Native" }),
-    ).toBeTruthy();
+    );
     expect(screen.queryByText(productionManifest.version)).toBeNull();
     expect(screen.queryByText(nightlyManifest.version)).toBeNull();
     expect(screen.queryByRole("link", { name: /GitHub/i })).toBeNull();
@@ -149,9 +173,9 @@ describe("DownloadPage", () => {
 
     fireEvent.click(screen.getByRole("radio", { name: "Nightly" }));
 
-    expect(
+    expect(screen.getByText("alpha").previousElementSibling).toBe(
       screen.getByRole("heading", { name: "Download Agent-Native Nightly" }),
-    ).toBeTruthy();
+    );
     expect(
       screen
         .getByRole("heading", { name: "Download Agent-Native Nightly" })
@@ -186,6 +210,76 @@ describe("DownloadPage", () => {
       ).toBe(productionManifest.assets[0].url);
     });
   });
+
+  it("offers only the Apple Silicon download to visitors on other platforms", async () => {
+    Object.defineProperty(window.navigator, "userAgent", {
+      configurable: true,
+      value: "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+    });
+    render(<DownloadPage />);
+
+    await waitFor(() =>
+      expect(
+        screen
+          .getByRole("link", { name: /^Apple Silicon/ })
+          .getAttribute("href"),
+      ).toBe(productionManifest.assets[0]?.url),
+    );
+    fireEvent.click(
+      screen.getByRole("button", { name: "Windows · Join waitlist" }),
+    );
+    expect(document.activeElement).toBe(
+      screen.getByRole("textbox", { name: "Windows · Email" }),
+    );
+    expect(
+      screen
+        .getAllByRole("link")
+        .map((link) => link.getAttribute("href"))
+        .filter(Boolean),
+    ).toEqual([productionManifest.assets[0]?.url]);
+    expect(screen.getAllByText("Coming soon")).toHaveLength(1);
+  });
+
+  it.each(["Windows", "Linux"])(
+    "records the chosen platform for %s only after a confirmed response",
+    async (platform) => {
+      render(<DownloadPage />);
+      await screen.findByRole("link", { name: "Download for Apple Silicon" });
+      const input = screen.getByRole("textbox", {
+        name: platform + " · Email",
+      });
+      fireEvent.change(input, { target: { value: "reader@example.com" } });
+      const form = screen.getByRole("form", { name: platform });
+      fetchMock.mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ ok: true, formSubmitted: false }),
+      });
+      fireEvent.submit(form);
+      await screen.findByRole("alert");
+      expect(screen.queryByText("You're on the waitlist.")).toBeNull();
+      expect(input).toHaveProperty("value", "reader@example.com");
+      fetchMock.mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ ok: true, formSubmitted: true }),
+      });
+      fireEvent.submit(form);
+      const lastCall = fetchMock.mock.calls.at(-1);
+      if (!lastCall) throw new Error("expected a waitlist fetch call");
+      const [path, options] = lastCall;
+      expect(path).toBe("/_agent-native/builder/branch-waitlist");
+      expect(options.method).toBe("POST");
+      expect(JSON.parse(options.body)).toMatchObject({
+        email: "reader@example.com",
+        source: "desktop_" + platform.toLowerCase() + "_waitlist",
+        template: "desktop-" + platform.toLowerCase(),
+      });
+      await screen.findByText("You're on the waitlist.");
+      expect(screen.getAllByRole("textbox")).toHaveLength(1);
+      expect(JSON.stringify(trackEvent.mock.calls)).not.toContain(
+        "reader@example.com",
+      );
+    },
+  );
 
   it("shows a non-retryable error when workspace mount details are unavailable", async () => {
     appBasePathMock.mockImplementation(() => {
@@ -223,6 +317,24 @@ describe("DownloadPage", () => {
         })
         .getAttribute("href"),
     ).toBe(productionManifest.assets[0].url);
+  });
+
+  it("shows install and retry steps by the grid download and clears them when switching channels", async () => {
+    render(<DownloadPage />);
+    const gridLink = await screen.findByRole("link", {
+      name: /^Apple Silicon/,
+    });
+    fireEvent.click(gridLink);
+    const retry = screen.getByRole("link", {
+      name: "Didn't work? Try downloading again",
+    });
+    expect(retry.getAttribute("href")).toBe(productionManifest.assets[0]?.url);
+    expect(gridLink.nextElementSibling?.contains(retry)).toBe(true);
+    expect(screen.getByText(/Open the disk image/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("radio", { name: "Nightly" }));
+    expect(screen.queryByText(/Open the disk image/)).toBeNull();
+    expect(screen.queryByText(/Try downloading again/)).toBeNull();
+    await screen.findByRole("link", { name: "Download for Apple Silicon" });
   });
 
   it("keeps the download button fixed while the channel manifest loads", async () => {

@@ -3,11 +3,13 @@ import { useLocale, useT } from "@agent-native/core/client/i18n";
 import { FeedbackButton } from "@agent-native/toolkit/app/feedback";
 import { IconBrandDiscord, IconBrandGithub } from "@tabler/icons-react";
 import type { ReactNode } from "react";
-import { Link } from "react-router";
+import { Link, useMatch } from "react-router";
 
 import { ARTICLES_BASE, USE_CASES_BASE } from "../../../lib/site-content";
+import { LAUNCH_APP_SLUGS, useAppsDomainCutover } from "../apps-domain-cutover";
 import { firstPartyAppUrl } from "../deployment-links";
 import { sitePathForLocale } from "../docs-locale";
+import { storeDetailPath, useStoreSite } from "../store-site/store-site-flag";
 import { controlSurfaceClassName, ThemeIconButton } from "./ds/icon-button";
 import { LanguagePicker } from "./ds/language-picker";
 import { Logo } from "./ds/logo";
@@ -45,6 +47,8 @@ export const FOOTER_APPS: ReadonlyArray<{ slug: string; name: string }> = [
 function footerColumns(
   t: (key: string) => string,
   localizedPath: (path: string) => string,
+  apps: typeof FOOTER_APPS,
+  showLaunchApps: boolean,
 ): FooterColumn[] {
   return [
     {
@@ -76,10 +80,17 @@ function footerColumns(
           label: t("siteContent.useCases"),
           href: localizedPath(USE_CASES_BASE),
         },
-        ...FOOTER_APPS.map((app) => ({
-          label: app.name,
-          href: localizedPath(`/apps/${app.slug}`),
-        })),
+        ...(showLaunchApps
+          ? LAUNCH_APP_SLUGS.map((slug) => ({
+              label: t(`templatesPage.launchApps.${slug}.name`),
+              href: localizedPath(
+                `/apps/${slug === "team-chat" ? "chat" : slug}`,
+              ),
+            }))
+          : apps.map(({ slug, name }) => ({
+              label: name,
+              href: localizedPath(`/apps/${slug}`),
+            }))),
       ],
     },
     {
@@ -170,7 +181,17 @@ export function Footer() {
   const t = useT();
   const { locale } = useLocale();
   const localizedPath = (path: string) => sitePathForLocale(path, locale);
-  const columns = footerColumns(t, localizedPath);
+  const appsCutover = useAppsDomainCutover();
+  const appsIndex = useMatch(localizedPath("/apps"));
+  const showLaunchApps = Boolean(appsIndex) && appsCutover;
+  const downloadPage = useMatch(localizedPath("/download"));
+  const apps = downloadPage
+    ? FOOTER_APPS.filter(({ slug }) => slug !== "dispatch")
+    : FOOTER_APPS;
+  const storeSite = useStoreSite();
+  const storePath = (path: string) =>
+    storeSite ? storeDetailPath(localizedPath(path)) : localizedPath(path);
+  const columns = footerColumns(t, storePath, apps, showLaunchApps);
   const legalTitle = t("homepage.footer.legal");
   const cookieSettingsLabel = t("consentBanner.cookieSettings"); // i18n-key-ignore: a core catalog key, translated with the banner
 
@@ -184,7 +205,7 @@ export function Footer() {
         <GridInner className="flex flex-wrap items-start gap-[var(--spacing-12)] px-[var(--spacing-20)] py-[var(--spacing-16)]">
           <div className="flex w-[320px] flex-[1_1_240px] flex-col items-start gap-[var(--spacing-4)]">
             <Link
-              to={localizedPath("/")}
+              to={storePath("/")}
               aria-label="Agent-Native"
               className="flex text-[var(--b-text-primary)]"
             >

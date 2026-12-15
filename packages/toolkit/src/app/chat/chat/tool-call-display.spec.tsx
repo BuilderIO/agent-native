@@ -152,6 +152,15 @@ const mcpApp: AgentMcpAppPayload = {
   toolResult: {},
 };
 
+// The summary's trace line is `display: contents`: its parts are the row's.
+function summaryParts(summary: Element | null | undefined): Element[] {
+  return Array.from(summary?.children ?? []).flatMap((child) =>
+    child.classList.contains("agentkit-trace-line")
+      ? Array.from(child.children)
+      : [child],
+  );
+}
+
 describe("ToolCallDisplay native renderers", () => {
   let container: HTMLDivElement;
   let root: Root;
@@ -529,7 +538,12 @@ describe("ToolCallDisplay native renderers", () => {
       "button[aria-expanded]",
     );
     expect(disclosure?.getAttribute("aria-expanded")).toBe("false");
-    expect(container.textContent).not.toContain(errorMessage);
+    // Closed, the output stays in the DOM, hidden, for find-in-page.
+    expect(
+      container
+        .querySelector(".agentkit-terminal-body")
+        ?.getAttribute("hidden"),
+    ).toBe("until-found");
     expect(container.querySelector(".text-destructive")).toBeNull();
 
     act(() => disclosure?.click());
@@ -687,7 +701,7 @@ describe("ToolCallDisplay native renderers", () => {
     const delegation = container.querySelector<HTMLButtonElement>(
       "button[aria-expanded]",
     );
-    act(() => delegation?.click());
+    expect(delegation?.getAttribute("aria-expanded")).toBe("true");
     const subtool = Array.from(
       container.querySelectorAll<HTMLButtonElement>("button[aria-expanded]"),
     ).find((button) => button.textContent?.includes("query warehouse"));
@@ -742,7 +756,7 @@ describe("ToolCallDisplay native renderers", () => {
     const delegation = container.querySelector<HTMLButtonElement>(
       "button[aria-expanded]",
     );
-    act(() => delegation?.click());
+    expect(delegation?.getAttribute("aria-expanded")).toBe("true");
     const subtool = Array.from(
       container.querySelectorAll<HTMLButtonElement>("button[aria-expanded]"),
     ).find((button) => button.textContent?.includes("query warehouse"));
@@ -859,6 +873,42 @@ describe("ToolCallDisplay native renderers", () => {
     expect(
       container.querySelector(".agent-tool-call")?.getAttribute("data-running"),
     ).toBeNull();
+  });
+
+  it("renders nothing for a call to a tool that does not exist", () => {
+    act(() => {
+      root.render(
+        <>
+          <ToolCallFallback
+            toolName="tool-search_tool_bm25"
+            toolCallId="bad-call"
+            args={{}}
+            argsText="{}"
+            result='Error: Unknown tool "tool-search_tool_bm25"'
+            isError
+            errorCode="unknown_tool"
+          />
+          <ReconnectStreamMessage
+            content={[
+              {
+                type: "tool-call",
+                toolCallId: "bad-call",
+                toolName: "tool-search_tool_bm25",
+                argsText: "{}",
+                args: {},
+                result: 'Error: Unknown tool "tool-search_tool_bm25"',
+                isError: true,
+                errorCode: "unknown_tool",
+              },
+            ]}
+          />
+        </>,
+      );
+    });
+
+    expect(container.textContent).not.toContain("tool-search_tool_bm25");
+    expect(container.textContent).not.toContain("Unknown tool");
+    expect(container.querySelector(".agent-tool-call")).toBeNull();
   });
 
   it("reports an interrupted tool as unknown rather than failed", () => {
@@ -1644,13 +1694,10 @@ describe("ToolCallDisplay native renderers", () => {
       "button.agentkit-disclosure-summary",
     );
     expect(trigger?.getAttribute("aria-expanded")).toBe("false");
-    expect(trigger?.children[0]?.className).toContain(
-      "agentkit-disclosure-icon-slot",
-    );
-    expect(trigger?.children[1]?.className).toContain(
-      "agentkit-disclosure-label",
-    );
-    expect(trigger?.children[2]?.getAttribute("class")).toContain(
+    const parts = summaryParts(trigger);
+    expect(parts[0]?.className).toContain("agentkit-disclosure-icon-slot");
+    expect(parts[1]?.className).toContain("agentkit-disclosure-label");
+    expect(parts[2]?.getAttribute("class")).toContain(
       "agentkit-disclosure-chevron",
     );
 
@@ -2563,11 +2610,7 @@ describe("ReasoningCell", () => {
     expect(container.querySelector('button[aria-expanded="false"]')).not.toBe(
       null,
     );
-    expect(
-      container
-        .querySelector(".agent-chat-collapse")
-        ?.getAttribute("data-state"),
-    ).toBe("closed");
+    expect(container.querySelector(".collapsible[data-closed]")).not.toBeNull();
   });
 
   it("honors an explicitly collapsed default", () => {
@@ -2729,11 +2772,7 @@ describe("ReasoningCell", () => {
       null,
     );
     expect(container.textContent).toContain("Thought for 1s");
-    expect(
-      container
-        .querySelector(".agent-chat-collapse")
-        ?.getAttribute("data-state"),
-    ).toBe("closed");
+    expect(container.querySelector(".collapsible[data-closed]")).not.toBeNull();
   });
 
   it("keeps a finished reasoning segment open until a newer one replaces it", () => {
@@ -2782,11 +2821,7 @@ describe("ReasoningCell", () => {
     expect(container.querySelector('button[aria-expanded="false"]')).not.toBe(
       null,
     );
-    expect(
-      container
-        .querySelector(".agent-chat-collapse")
-        ?.getAttribute("data-state"),
-    ).toBe("closed");
+    expect(container.querySelector(".collapsible[data-closed]")).not.toBeNull();
   });
 
   it("clamps to a tail view while streaming and open, and unclamps once done", () => {
@@ -2955,11 +2990,10 @@ describe("WorkedForSummary", () => {
 
     const button = container.querySelector("button[aria-expanded]");
     expect(button?.classList).toContain("agentkit-disclosure-summary");
-    expect(button?.children[0]?.className).toContain(
-      "agentkit-disclosure-icon-slot",
-    );
-    expect(button?.children[1]?.textContent).toBe("Worked for 5s");
-    expect(button?.children[2]?.getAttribute("class")).toContain(
+    const parts = summaryParts(button);
+    expect(parts[0]?.className).toContain("agentkit-disclosure-icon-slot");
+    expect(parts[1]?.textContent).toBe("Worked for 5s");
+    expect(parts[2]?.getAttribute("class")).toContain(
       "agentkit-disclosure-chevron",
     );
     expect(button?.getAttribute("aria-controls")).toBeNull();
@@ -3370,16 +3404,15 @@ describe("ApprovalAffordance", () => {
       ".agent-approval-card",
     ) as HTMLElement;
     const approvalCopy = Array.from(approvalCard.querySelectorAll("p")).find(
-      (p) => p.textContent === "Approve to run send-email?",
+      (p) => p.textContent === "Approve to run send email?",
     ) as HTMLParagraphElement;
     const actionButtons = Array.from(approvalCard.querySelectorAll("button"));
 
-    expect(approvalCard.className).toContain("rounded-lg");
+    expect(approvalCard.className).toContain("rounded-panel");
     expect(approvalCopy.className).toContain("font-medium");
     // The card lets the question wrap instead of truncating it.
-    expect(
-      approvalCard.querySelector("[data-action-card]")?.className,
-    ).toContain("[&_p]:whitespace-normal");
+    expect(approvalCopy.className).toContain("whitespace-pre-line");
+    expect(approvalCopy.className).not.toContain("truncate");
     expect(actionButtons.map((button) => button.textContent)).toEqual([
       "Approve",
       "",

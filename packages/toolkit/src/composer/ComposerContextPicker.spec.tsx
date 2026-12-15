@@ -1,10 +1,11 @@
 // @vitest-environment happy-dom
 
+import { waitFor } from "@testing-library/react";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { TooltipProvider } from "../ui/tooltip.js";
+import { TooltipProvider } from "../ui/base-ui/tooltip.js";
 import {
   ComposerContextMenu,
   type ComposerContextPickerConfig,
@@ -245,21 +246,19 @@ describe("declarative context picker", () => {
     expect(document.querySelector('[role="combobox"]')).toBeNull();
     for (const input of searches)
       expect(input.hasAttribute("aria-controls")).toBe(false);
-    await act(async () => {
-      await new Promise((resolve) => requestAnimationFrame(resolve));
+    await waitFor(() => {
+      expect(document.activeElement).toBe(
+        document.querySelector('input[placeholder="Search source"]'),
+      );
     });
-    expect(document.activeElement).toBe(
-      document.querySelector('input[placeholder="Search source"]'),
-    );
   });
-  it("filters locally, reserves trailing checks, and preserves selection when callback returns false", async () => {
+  it("filters locally, reserves check slots, and preserves selection when callback returns false", async () => {
     const select = vi.fn().mockResolvedValue(false);
     await render({ ...local(), selectedIds: ["one"], onSelect: select });
     await open();
     expect(row("One").getAttribute("aria-checked")).toBe("true");
-    expect(row("Two").lastElementChild?.classList.contains("size-4")).toBe(
-      true,
-    );
+    expect(row("Two").querySelector(".menu-item-leading")).not.toBeNull();
+    expect(row("Two").getAttribute("aria-checked")).toBe("false");
     await search("two");
     expect(menus().at(-1)?.textContent).not.toContain("One");
     await click("Two");

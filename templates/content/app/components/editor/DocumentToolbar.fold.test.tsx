@@ -166,6 +166,19 @@ describe("DocumentToolbar at narrow widths", () => {
     );
   }
 
+  function pageActionGroups() {
+    return Array.from(
+      document.body.querySelectorAll<HTMLElement>(
+        '[role="menu"] [role^="menuitem"], [role="menu"] [role="separator"]',
+      ),
+      (row) =>
+        row.getAttribute("role") === "separator" ? "|" : row.textContent.trim(),
+    )
+      .join(" ")
+      .split(" | ")
+      .map((group) => group.split(" "));
+  }
+
   function menuItem(items: HTMLElement[], label: string) {
     return items.find((item) => item.textContent?.includes(label));
   }
@@ -367,6 +380,21 @@ describe("DocumentToolbar at narrow widths", () => {
     expect(shareTrigger()).toBeUndefined();
   });
 
+  it("counts checks on a phone's Info tab instead of beside the title", async () => {
+    const pill = createElement("span", { "data-checks-pill": true });
+    const info = () =>
+      container.querySelector('[data-document-panel-tab="info"]');
+
+    await renderToolbar(800, { pageChecksCount: pill, checksToLookAt: 2 });
+    expect(container.querySelector("[data-checks-pill]")).not.toBeNull();
+    expect(info()?.textContent).toBe("");
+
+    vi.stubGlobal("innerWidth", 599);
+    await renderToolbar(599, { pageChecksCount: pill, checksToLookAt: 2 });
+    expect(container.querySelector("[data-checks-pill]")).toBeNull();
+    expect(info()?.textContent).toBe("2");
+  });
+
   it("ends page actions with Move to Trash below a divider", async () => {
     await renderToolbar(1000, { canDelete: true, onDelete: vi.fn() });
     const trash = (await openPageActions()).pop();
@@ -377,6 +405,52 @@ describe("DocumentToolbar at narrow widths", () => {
     expect(trash.previousElementSibling?.getAttribute("role")).toBe(
       "separator",
     );
+  });
+
+  it("groups page actions into the page, its copies, Undo and Redo, and Move to Trash", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => new Promise<Response>(() => {})),
+    );
+    await renderToolbar(1000, {
+      canDelete: true,
+      canSuggest: true,
+      fullWidth: false,
+      onDelete: vi.fn(),
+      onImport: vi.fn(),
+      onToggleFavorite: vi.fn(),
+    });
+    await openPageActions();
+
+    expect(pageActionGroups()).toEqual([
+      [
+        "editor.toolbar.suggestEdits",
+        "editor.toolbar.fullWidth",
+        "editor.toolbar.pin",
+        "editor.toolbar.versionHistory",
+      ],
+      [
+        "editor.toolbar.export",
+        "contentImport.menuItem",
+        "editor.toolbar.notionSync",
+      ],
+      ["editor.toolbar.undo", "editor.toolbar.redo"],
+      ["sidebar.moveToTrash"],
+    ]);
+  });
+
+  it("leaves no page action alone in its group for someone who can only read", async () => {
+    await renderToolbar(1000, { canEdit: false, onToggleFavorite: vi.fn() });
+    await openPageActions();
+
+    expect(pageActionGroups()).toEqual([
+      [
+        "editor.toolbar.pin",
+        "editor.toolbar.versionHistory",
+        "editor.toolbar.export",
+      ],
+      ["editor.toolbar.undo", "editor.toolbar.redo"],
+    ]);
   });
 
   it("restores focus to Page actions after closing folded Share", async () => {

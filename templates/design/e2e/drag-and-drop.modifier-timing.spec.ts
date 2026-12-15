@@ -247,50 +247,36 @@ test("the platform modifier after pointerdown removes a flow child from flow and
     "control-child",
     "Control Child",
   );
+  // oracle-change: an absolute child of an auto-layout frame stays absolute when dragged again, so no insertion guide shows and it does not rejoin the flow
   await pressAndStartDrag(app, absoluteGrab);
   await moveToDesign(app, 561, 120);
   await expect
-    .poll(() => visibleInsertionGuides(app), {
-      message:
-        "precondition: an insertion guide shows before Control Target Peer",
+    .poll(() => app.designRect("control-child"), {
+      message: "precondition: Control Child follows the pointer",
     })
-    .toBeGreaterThan(0);
+    .not.toEqual({ x: 536, y: 96, width: 100, height: 48 });
+  expect(await visibleInsertionGuides(app)).toBe(0);
   await app.page.mouse.up();
   await app.settled();
 
-  const returned = await app.savedNodes(id);
-  expect(childrenOf(returned, "control-target-row")).toEqual([
-    "control-child",
-    "control-target-peer",
-  ]);
-  expect(
-    await normalizeStyleAttribute(
-      app.page,
-      returned.get("control-child")?.attrs.style,
-    ),
-  ).toEqual(
-    await normalizeStyleAttribute(
-      app.page,
-      "width: 100px; height: 48px; background: rgb(99, 102, 241);",
-    ),
+  const dragged = await app.savedNodes(id);
+  expect(childrenOf(dragged, "control-target-row")).toEqual(
+    childrenOf(ignored, "control-target-row"),
   );
-  expectOnlyChanged(ignored, returned, ["control-child"]);
+  expect(styleOf(dragged.get("control-child")).position).toBe("absolute");
+  expectOnlyChanged(ignored, dragged, ["control-child"]);
   await expect.poll(() => app.selectedLayers()).toEqual(["Control Child"]);
-
-  await app.open(id);
-  await app.zoomToFit();
-  expect(await app.designRect("control-child")).toEqual({
+  expect(await app.designRect("control-target-peer")).toEqual({
     x: 536,
     y: 96,
     width: 100,
     height: 48,
   });
-  expect(await app.designRect("control-target-peer")).toEqual({
-    x: 652,
-    y: 96,
-    width: 100,
-    height: 48,
-  });
+  const draggedRect = await app.designRect("control-child");
+
+  await app.open(id);
+  await app.zoomToFit();
+  expect(await app.designRect("control-child")).toEqual(draggedRect);
 });
 
 test("late Alt on a free drag drops a selected copy where it is released and leaves the source in place", async ({

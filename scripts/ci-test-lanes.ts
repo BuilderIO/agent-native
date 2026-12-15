@@ -1,25 +1,34 @@
 #!/usr/bin/env node
 import { execFileSync } from "node:child_process";
-import { appendFileSync, existsSync, readFileSync, readdirSync } from "node:fs";
+import {
+  appendFileSync,
+  existsSync,
+  readFileSync,
+  readdirSync,
+  type Dirent,
+} from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import {
+  GIT_DIFF_MAX_BUFFER,
+  VISUAL_TEST_PACKAGES,
   isDocsPath,
   isInstructionPath,
+  isStandaloneE2eRunner,
   normalizeChangedPath,
 } from "./ci-change-scope.ts";
+import {
+  loadTimings,
+  WALL_RATIO_PREFIX,
+  type TestTimings,
+} from "./ci-test-timings.ts";
 import { pnpmCommand } from "./lib/pnpm-command.ts";
 
 const ROOT = process.cwd();
 const CORE = "@agent-native/core";
 const LANES = Math.max(1, Number(process.env.LANES || 5));
-// Each lane pays ~100 s of checkout and install, so a shard smaller than this
-// spends more time on setup than it saves.
-const MIN_SHARD_FILES = 100;
-const MIN_PACKAGE_SHARDS: Readonly<Record<string, number>> = {};
-const MAX_PACKAGE_SHARDS: Readonly<Record<string, number>> = {};
-const MIN_PACKAGE_SHARD_FILES: Readonly<Record<string, number>> = {};
+const MAX_PIECE_OF_LANE = 1 / 3;
 
 const PACKAGE_PARENTS = ["packages", "templates"];
 const COMMUNITY_TEMPLATES_PARENT = "community-templates";
@@ -63,21 +72,82 @@ interface Pkg {
   shardable: boolean;
 }
 
+interface TestFile {
+  file: string;
+  weight: number;
+}
+
 interface WeightedPkg {
   name: string;
+  dir?: string;
   files: number;
   shardable?: boolean;
+  tests?: readonly TestFile[];
+  startup?: number;
 }
 
 interface LaneItem {
   name: string;
   files: number;
   shard?: string;
+  tests?: string[];
 }
 
 type PnpmWorkspace = {
   name?: unknown;
 };
+
+function readPackageShardMinimums(
+  raw: string | undefined,
+  packages: readonly Pkg[],
+  laneCount: number,
+): ReadonlyMap<string, number> | undefined {
+  if (raw === undefined) return;
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    throw new Error("CI_MIN_PACKAGE_SHARDS must be valid JSON");
+  }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw new Error("CI_MIN_PACKAGE_SHARDS must be a JSON object");
+  }
+  const minimums = new Map<string, number>();
+  for (const [name, count] of Object.entries(
+    parsed as Record<string, unknown>,
+  )) {
+    if (
+      typeof count !== "number" ||
+      !Number.isSafeInteger(count) ||
+      !Number.isSafeInteger(laneCount) ||
+      count < 2 ||
+      count > laneCount
+    ) {
+      throw new Error(
+        `CI_MIN_PACKAGE_SHARDS for ${name} must be an integer from 2 to ${laneCount}`,
+      );
+    }
+    if (
+      name === CORE ||
+      !packages.some((pkg) => pkg.name === name && pkg.shardable)
+    ) {
+      throw new Error(
+        `CI_MIN_PACKAGE_SHARDS: ${name} must name a shardable non-Core test package`,
+      );
+    }
+    minimums.set(name, count);
+  }
+  return minimums;
+}
+
+/**
+ * Only a Vitest script forwards `--shard` to the runner. Appended arguments
+ * land on the last command of an `&&` chain, so a `pnpm <script> &&` prefix
+ * (Design's bridge codegen) still ends in Vitest.
+ */
+export function isShardableTestScript(script: string): boolean {
+  return /^(?:pnpm [\w:-]+ && )?vitest(?:[ \t][^&|;#\r\n]*)?$/.test(script);
+}
 
 function discoverTestPackages(includeCommunityTemplates: boolean): Pkg[] {
   const out: Pkg[] = [];
@@ -111,8 +181,7 @@ function discoverTestPackages(includeCommunityTemplates: boolean): Pkg[] {
       throw new Error(`Duplicate workspace package name ${pj.name}`);
     }
     seen.add(pj.name);
-    // Only a bare Vitest script forwards `--shard` to the runner.
-    const shardable = /^vitest(\s|$)/.test(pj.scripts.test);
+    const shardable = isShardableTestScript(pj.scripts.test);
     out.push({ name: pj.name, dir, shardable });
   }
   return out;
@@ -193,16 +262,97 @@ function resolveTestPackages(all: Pkg[], filters: string[] | undefined): Pkg[] {
     }),
   );
   const packages = all.filter((pkg) => selectedNames.has(pkg.name));
-
+  assertVisualTestPackages(filters, packages);
   return packages;
 }
 
-function weighPackages(pkgs: readonly Pkg[]): WeightedPkg[] {
-  return pkgs.map((pkg) => ({
-    name: pkg.name,
-    files: Math.max(1, countTestFiles(pkg.dir)),
-    shardable: pkg.shardable,
+export function assertVisualTestPackages(
+  filters: readonly string[],
+  packages: readonly { name: string }[],
+): void {
+  for (const name of VISUAL_TEST_PACKAGES) {
+    if (!filters.includes(name)) continue;
+    if (!packages.some((pkg) => pkg.name === name)) {
+      throw new Error(`Missing shared visual test package: ${name}`);
+    }
+  }
+}
+
+const MIN_TEST_WEIGHT = 0.1;
+const CORE_DIR = "packages/core";
+const PACKAGE_STARTUP_SECONDS = 10;
+
+function median(values: number[]): number {
+  const sorted = [...values].sort((a, b) => a - b);
+  return sorted[Math.floor(sorted.length / 2)] ?? 1;
+}
+
+export function weighTests(
+  dir: string,
+  files: readonly string[],
+  timings: TestTimings | null,
+): TestFile[] {
+  const fallback = timings ? median(fileSeconds(timings)) : 1;
+  const weighed = files.map((file) => ({
+    file,
+    weight: Math.max(
+      MIN_TEST_WEIGHT,
+      timings?.get(`${dir}/${file}`) ?? fallback,
+    ),
   }));
+  const tests = dir === CORE_DIR ? mergeShadowedTests(weighed) : weighed;
+  const ratio = timings ? wallRatio(dir, timings) : 1;
+  return tests.map((test) => ({ ...test, weight: test.weight * ratio }));
+}
+
+function wallRatio(dir: string, timings: TestTimings): number {
+  const own = timings.get(`${WALL_RATIO_PREFIX}${dir}`);
+  if (own !== undefined && own > 0) return own;
+  const known = [...timings]
+    .filter(([name, ratio]) => name.startsWith(WALL_RATIO_PREFIX) && ratio > 0)
+    .map(([, ratio]) => ratio);
+  console.warn(
+    `::warning::No usable wall/sum ratio for ${dir}; using the median of the others.`,
+  );
+  return known.length ? median(known) : 1;
+}
+
+function fileSeconds(timings: TestTimings): number[] {
+  return [...timings]
+    .filter(([name]) => !name.startsWith(WALL_RATIO_PREFIX))
+    .map(([, seconds]) => seconds);
+}
+
+function mergeShadowedTests(tests: readonly TestFile[]): TestFile[] {
+  const filter = (file: string) => file.replace(/^src\//u, "");
+  const byLength = [...tests].sort((a, b) => a.file.length - b.file.length);
+  const merged: TestFile[] = [];
+  for (const test of byLength) {
+    const owner = merged.find((kept) => test.file.includes(filter(kept.file)));
+    if (owner) owner.weight += test.weight;
+    else merged.push({ ...test });
+  }
+  return merged;
+}
+
+function weighPackages(
+  pkgs: readonly Pkg[],
+  timings: TestTimings | null,
+): WeightedPkg[] {
+  return pkgs.map((pkg) => {
+    const tests = weighTests(pkg.dir, listTestFiles(pkg.dir), timings);
+    return {
+      startup: timings ? PACKAGE_STARTUP_SECONDS : 0,
+      name: pkg.name,
+      dir: pkg.dir,
+      files: Math.max(
+        1,
+        tests.reduce((sum, test) => sum + test.weight, 0),
+      ),
+      shardable: pkg.shardable,
+      tests,
+    };
+  });
 }
 
 export function requiresFullCoreFastTests(paths: readonly string[]): boolean {
@@ -222,6 +372,27 @@ export function requiresFullCoreFastTests(paths: readonly string[]): boolean {
   });
 }
 
+const CLI_ENTRY_CORE_SPECS = [
+  "src/cli/create-tui.spec.ts",
+  "src/cli/deploy-build.spec.ts",
+  "src/cli/telemetry-routing.spec.ts",
+  "src/cli/typecheck-ancestor.spec.ts",
+  "src/cli/typecheck-command.spec.ts",
+  "src/cli/typecheck-path-permissions.spec.ts",
+] as const;
+
+export function cliEntryCoreSpecs(paths: readonly string[]): readonly string[] {
+  return paths.some((path) => {
+    const normalized = normalizeChangedPath(path);
+    return (
+      /^packages\/core\/(?:src|bin)\/.+\.[cm]?[jt]sx?$/u.test(normalized) &&
+      !TEST_FILE_RE.test(normalized)
+    );
+  })
+    ? CLI_ENTRY_CORE_SPECS
+    : [];
+}
+
 // These specs build every app's MCP catalog by running each template's real
 // agent-chat plugin, which reaches template code, framework tools, and tools
 // that workspace packages register through dynamic imports `vitest --changed`
@@ -229,10 +400,45 @@ export function requiresFullCoreFastTests(paths: readonly string[]): boolean {
 // that cannot change a catalog. Do not narrow this to the directories known to
 // register tools: a missed directory skips the contract without any failure.
 const CATALOG_CONTRACT_CORE_SPECS = [
+  "src/action-conformance-inventory.spec.ts",
   "src/mcp/advertised-tool-annotations.spec.ts",
+  "src/mcp/agent-mcp-parity.spec.ts",
+  "src/mcp/mcp-read-app-views.spec.ts",
   "src/mcp/instructions-name-advertised-tools.spec.ts",
   "src/mcp/hidden-inline-apps.spec.ts",
 ] as const;
+
+const HIDDEN_INLINE_APP_SLUGS = new Set([
+  "analytics",
+  "calendar",
+  "content",
+  "design",
+  "mail",
+  "slides",
+]);
+
+export function catalogContractAppsForChangedPaths(
+  paths: readonly string[],
+  repositoryRoot = ROOT,
+): string {
+  const templateSlugs = new Set<string>();
+  for (const rawPath of paths) {
+    const normalized = normalizeChangedPath(rawPath);
+    if (
+      isStandaloneE2eRunner(normalized, repositoryRoot) ||
+      isDocsPath(normalized) ||
+      TEST_FILE_RE.test(normalized) ||
+      /\.d\.[cm]?ts$/u.test(normalized) ||
+      NON_CODE_ASSET_RE.test(normalized)
+    ) {
+      continue;
+    }
+    if (normalized.startsWith("packages/")) return "";
+    const match = /^templates\/([^/]+)\//u.exec(normalized);
+    if (match?.[1]) templateSlugs.add(match[1]);
+  }
+  return [...templateSlugs].sort().join(",");
+}
 
 // The tool-search benchmark ranks requests against templates' action
 // registries, which it imports through a generated file `vitest --changed`
@@ -261,19 +467,33 @@ const NON_CODE_ASSET_RE =
 
 export function catalogContractCoreSpecs(
   paths: readonly string[],
+  repositoryRoot = ROOT,
 ): readonly string[] {
-  return paths.some((path) => {
+  const triggered = paths.some((path) => {
     const normalized = normalizeChangedPath(path);
     return (
       /^(?:templates|packages)\//u.test(normalized) &&
+      !isStandaloneE2eRunner(normalized, repositoryRoot) &&
       !isDocsPath(normalized) &&
       !TEST_FILE_RE.test(normalized) &&
       !/\.d\.[cm]?ts$/u.test(normalized) &&
       !NON_CODE_ASSET_RE.test(normalized)
     );
-  })
-    ? CATALOG_CONTRACT_CORE_SPECS
-    : [];
+  });
+  if (!triggered) return [];
+  const scopedApps = catalogContractAppsForChangedPaths(paths, repositoryRoot);
+  if (!scopedApps) return CATALOG_CONTRACT_CORE_SPECS;
+  const slugs = scopedApps.split(",");
+  if (slugs.some((slug) => HIDDEN_INLINE_APP_SLUGS.has(slug))) {
+    return CATALOG_CONTRACT_CORE_SPECS;
+  }
+  return CATALOG_CONTRACT_CORE_SPECS.filter(
+    (spec) => spec !== "src/mcp/hidden-inline-apps.spec.ts",
+  );
+}
+
+function listCoreSrcTests(coreDir: string): string[] {
+  return listTestFiles(coreDir).filter((file) => file.startsWith("src/"));
 }
 
 function readCoreFastTestFiles(since?: string): string[] {
@@ -289,6 +509,13 @@ function readCoreFastTestFiles(since?: string): string[] {
     cwd: ROOT,
     encoding: "utf8",
     shell: pnpm.shell,
+    // CI's blobless checkout cannot fetch the blobs that vitest --changed's rename detection reads.
+    env: {
+      ...process.env,
+      GIT_CONFIG_COUNT: "1",
+      GIT_CONFIG_KEY_0: "diff.renames",
+      GIT_CONFIG_VALUE_0: "false",
+    },
   });
   let result: unknown;
   try {
@@ -330,21 +557,25 @@ function readCoreFastTestFiles(since?: string): string[] {
   ];
 }
 
-function readChangedPaths(baseSha: string): string[] {
+export function readChangedPaths(
+  baseSha: string,
+  cwd = process.cwd(),
+): string[] {
   const output = execFileSync(
     "git",
-    ["diff", "--name-only", "-z", `${baseSha}...HEAD`],
-    { encoding: "utf8" },
+    ["diff", "--name-only", "--find-renames=100%", "-z", `${baseSha}...HEAD`],
+    { encoding: "utf8", cwd, maxBuffer: GIT_DIFF_MAX_BUFFER },
   );
   return output.split("\0").filter(Boolean);
 }
 
-function countTestFiles(dir: string): number {
-  let n = 0;
-  const stack = [path.join(ROOT, dir)];
+export function listTestFiles(dir: string): string[] {
+  const found: string[] = [];
+  const base = path.join(ROOT, dir);
+  const stack = [base];
   while (stack.length > 0) {
     const cur = stack.pop()!;
-    let entries: ReturnType<typeof readdirSync>;
+    let entries: Dirent[];
     try {
       entries = readdirSync(cur, { withFileTypes: true });
     } catch {
@@ -358,16 +589,22 @@ function countTestFiles(dir: string): number {
         TEST_FILE_RE.test(entry.name) &&
         !SLOW_FILE_RE.test(entry.name)
       ) {
-        n += 1;
+        found.push(
+          path
+            .relative(base, path.join(cur, entry.name))
+            .split(path.sep)
+            .join("/"),
+        );
       }
     }
   }
-  return n;
+  return found.sort();
 }
 
 interface PackageShard {
   name: string;
   shard: string;
+  tests?: string[];
 }
 
 interface Lane {
@@ -377,6 +614,7 @@ interface Lane {
   packageShards: PackageShard[];
   files: number;
   coreShard: string;
+  coreFiles?: string[];
   coreMode: "changed" | "full" | "";
 }
 
@@ -384,13 +622,42 @@ function splitWeight(total: number, index: number, count: number): number {
   const remainder = total % count;
   return Math.floor(total / count) + (index < remainder ? 1 : 0);
 }
-
-function partition(pkgs: Pkg[], laneCount: number, core?: Pkg): Lane[] {
-  return partitionWeighted(
-    weighPackages(pkgs),
-    laneCount,
-    core ? Math.max(1, countTestFiles(core.dir)) : null,
+export function packTests(
+  tests: readonly TestFile[],
+  count: number,
+): TestFile[][] {
+  const bins: TestFile[][] = Array.from({ length: count }, () => []);
+  const loads = new Array<number>(count).fill(0);
+  const ordered = [...tests].sort(
+    (a, b) => b.weight - a.weight || a.file.localeCompare(b.file),
   );
+  for (const test of ordered) {
+    const lightest = loads.indexOf(Math.min(...loads));
+    bins[lightest].push(test);
+    loads[lightest] += test.weight;
+  }
+  return bins;
+}
+
+interface Shard {
+  weight: number;
+  files?: string[];
+}
+
+function shardsOf(
+  total: number,
+  tests: readonly TestFile[] | undefined,
+  count: number,
+): Shard[] {
+  if (!tests) {
+    return Array.from({ length: count }, (_, index) => ({
+      weight: splitWeight(total, index, count),
+    }));
+  }
+  return packTests(tests, count).map((bin) => ({
+    weight: bin.reduce((sum, test) => sum + test.weight, 0),
+    files: bin.map((test) => test.file).sort(),
+  }));
 }
 
 /**
@@ -401,28 +668,39 @@ export function splitLargePackages(
   pkgs: readonly WeightedPkg[],
   laneCount: number,
   coreFiles: number,
+  minimums?: ReadonlyMap<string, number>,
 ): LaneItem[] {
   const total = coreFiles + pkgs.reduce((sum, pkg) => sum + pkg.files, 0);
   const fairShare = Math.max(1, Math.ceil(total / laneCount));
   return pkgs.flatMap((pkg) => {
+    const minimum = minimums?.get(pkg.name) ?? 1;
+    const cap = Math.min(laneCount, pkg.tests?.length ?? pkg.files);
+    if (minimum > 1 && (!pkg.shardable || cap < minimum)) {
+      throw new Error(
+        `CI_MIN_PACKAGE_SHARDS: ${pkg.name} cannot support ${minimum} shards`,
+      );
+    }
     const count = pkg.shardable
       ? Math.min(
-          MAX_PACKAGE_SHARDS[pkg.name] ?? laneCount,
+          cap,
           Math.max(
-            MIN_PACKAGE_SHARDS[pkg.name] ?? 1,
-            Math.ceil(pkg.files / fairShare),
-          ),
-          Math.floor(
-            pkg.files / (MIN_PACKAGE_SHARD_FILES[pkg.name] ?? MIN_SHARD_FILES),
+            minimum,
+            Math.ceil(pkg.files / (fairShare * MAX_PIECE_OF_LANE)),
           ),
         )
       : 1;
-    if (count < 2) return [{ name: pkg.name, files: pkg.files }];
-    return Array.from({ length: count }, (_, index) => ({
-      name: pkg.name,
-      files: splitWeight(pkg.files, index, count),
-      shard: `${index + 1}/${count}`,
-    }));
+    const startup = pkg.startup ?? 0;
+    if (count < 2) return [{ name: pkg.name, files: pkg.files + startup }];
+    return shardsOf(pkg.files, pkg.dir ? pkg.tests : undefined, count).map(
+      (shard, index) => ({
+        name: pkg.name,
+        files: shard.weight + startup,
+        shard: `${index + 1}/${count}`,
+        ...(shard.files && {
+          tests: shard.files.map((file) => `${pkg.dir}/${file}`),
+        }),
+      }),
+    );
   });
 }
 
@@ -437,15 +715,29 @@ export function partitionWeighted(
   pkgs: readonly WeightedPkg[],
   laneCount: number,
   coreFiles: number | null,
+  minimums?: ReadonlyMap<string, number>,
+  coreTests?: readonly TestFile[],
 ): Lane[] {
-  const sorted = splitLargePackages(pkgs, laneCount, coreFiles ?? 0).sort(
-    (a, b) => b.files - a.files,
-  );
+  const coreWeight = coreTests ? sumWeights(coreTests) : coreFiles;
+  const sorted = splitLargePackages(
+    pkgs,
+    laneCount,
+    coreWeight ?? 0,
+    minimums,
+  ).sort((a, b) => b.files - a.files);
   const maxSolo =
     coreFiles === null ? 0 : Math.min(laneCount - 1, sorted.length);
   let best: LaneBin[] | null = null;
   for (let solo = 0; solo <= maxSolo; solo++) {
-    const bins = planBins(sorted, laneCount, coreFiles, solo);
+    const bins = planBins(
+      sorted,
+      laneCount,
+      coreWeight,
+      solo,
+      minimums,
+      coreTests,
+    );
+    if (!meetsPackageShardMinimums(bins, minimums)) continue;
     if (!best || largestBin(bins) < largestBin(best)) best = bins;
   }
   return toLanes(best!, "full");
@@ -457,33 +749,33 @@ export function partitionTargetedWeighted(
   coreFiles: number,
   coreMode: "changed" | "full",
   coreTestFiles: readonly string[] = [],
+  minimums?: ReadonlyMap<string, number>,
+  coreTests?: readonly TestFile[],
 ): Lane[] {
   if (coreMode === "changed" && coreFiles !== coreTestFiles.length) {
     throw new Error("Changed core test count does not match its file list");
   }
-  if (coreFiles === 0) return partitionWeighted(pkgs, laneCount, null);
+  if (coreFiles === 0)
+    return partitionWeighted(pkgs, laneCount, null, minimums);
 
-  const sorted = splitLargePackages(pkgs, laneCount, coreFiles).sort(
+  const coreWeight = coreTests ? sumWeights(coreTests) : coreFiles;
+  const sorted = splitLargePackages(pkgs, laneCount, coreWeight, minimums).sort(
     (a, b) => b.files - a.files,
   );
-  const coreShardCount = Math.min(laneCount, coreFiles);
+  const coreShardCount =
+    coreMode === "changed"
+      ? Math.min(laneCount, coreFiles, Math.max(1, Math.ceil(coreFiles / 20)))
+      : Math.min(laneCount, coreFiles);
   const count = Math.min(laneCount, Math.max(coreShardCount, sorted.length));
+  const coreShards = shardsOf(coreWeight, coreTests, coreShardCount);
   const bins: LaneBin[] = Array.from({ length: count }, (_, index) => ({
     items: [],
-    files:
-      index < coreShardCount
-        ? splitWeight(coreFiles, index, coreShardCount)
-        : 0,
+    files: coreShards[index]?.weight ?? 0,
     coreShard: index < coreShardCount ? `${index + 1}/${coreShardCount}` : "",
+    ...(coreShards[index]?.files && { coreFiles: coreShards[index].files }),
   }));
 
-  for (const item of sorted) {
-    const lightest = bins.reduce((best, bin) =>
-      bin.files < best.files ? bin : best,
-    );
-    lightest.items.push(item);
-    lightest.files += item.files;
-  }
+  for (const item of sorted) assignLightest(bins, item, minimums);
 
   return toLanes(bins, coreMode);
 }
@@ -492,6 +784,42 @@ interface LaneBin {
   items: LaneItem[];
   files: number;
   coreShard: string;
+  coreFiles?: string[];
+}
+
+function sumWeights(tests: readonly TestFile[]): number {
+  return tests.reduce((sum, test) => sum + test.weight, 0);
+}
+
+function assignLightest(
+  bins: LaneBin[],
+  item: LaneItem,
+  minimums?: ReadonlyMap<string, number>,
+): void {
+  const distinct =
+    item.shard && minimums?.has(item.name)
+      ? bins.filter((bin) =>
+          bin.items.every((placed) => placed.name !== item.name),
+        )
+      : bins;
+  const lightest = (distinct.length ? distinct : bins).reduce((best, bin) =>
+    bin.files < best.files ? bin : best,
+  );
+  lightest.items.push(item);
+  lightest.files += item.files;
+}
+
+function meetsPackageShardMinimums(
+  bins: LaneBin[],
+  minimums?: ReadonlyMap<string, number>,
+): boolean {
+  for (const [name, minimum] of minimums ?? []) {
+    const lanes = bins.filter((bin) =>
+      bin.items.some((item) => item.name === name && item.shard),
+    ).length;
+    if (lanes > 0 && lanes < minimum) return false;
+  }
+  return true;
 }
 
 function largestBin(bins: LaneBin[]): number {
@@ -503,21 +831,25 @@ function planBins(
   laneCount: number,
   coreFiles: number | null,
   soloCount: number,
+  minimums?: ReadonlyMap<string, number>,
+  coreTests?: readonly TestFile[],
 ): LaneBin[] {
   const shared = sorted.slice(soloCount);
   const n =
     coreFiles !== null
       ? laneCount - soloCount
       : Math.max(1, Math.min(laneCount, shared.length));
+  const coreShards =
+    coreFiles !== null ? shardsOf(coreFiles, coreTests, n) : [];
   const sharedBins: LaneBin[] = Array.from({ length: n }, (_, index) => ({
     items: [],
-    files: coreFiles !== null ? splitWeight(coreFiles, index, n) : 0,
+    files: coreShards[index]?.weight ?? 0,
     coreShard: coreFiles !== null ? `${index + 1}/${n}` : "",
+    ...(coreShards[index]?.files && { coreFiles: coreShards[index].files }),
   }));
   for (const item of shared) {
     sharedBins.sort((a, b) => a.files - b.files);
-    sharedBins[0].items.push(item);
-    sharedBins[0].files += item.files;
+    assignLightest(sharedBins, item, minimums);
   }
   return [
     ...sorted
@@ -540,13 +872,54 @@ function toLanes(bins: LaneBin[], coreMode: "changed" | "full"): Lane[] {
         filters: packages.map((p) => `--filter ${p}`).join(" "),
         packages,
         packageShards: b.items.flatMap((item) =>
-          item.shard ? [{ name: item.name, shard: item.shard }] : [],
+          item.shard
+            ? [
+                {
+                  name: item.name,
+                  shard: item.shard,
+                  ...(item.tests && { tests: item.tests }),
+                },
+              ]
+            : [],
         ),
-        files: b.files,
+        files: Math.round(b.files * 10) / 10,
         coreShard: b.coreShard,
+        ...(b.coreFiles && { coreFiles: b.coreFiles }),
         coreMode: b.coreShard ? coreMode : "",
       };
     });
+}
+
+const BROWSER_IMPORT_RE =
+  /^\s*import\s+(?!type\s)[^;]*?from\s*["'][^"']*(?:playwright|chromium)|(?:require|import)\s*\(\s*["'][^"']*(?:playwright|chromium)/m;
+
+function packageTestFiles(dir: string, tests?: string[]): string[] {
+  return (tests ?? listTestFiles(dir)).map((file) =>
+    path.join(ROOT, dir, file),
+  );
+}
+
+export function laneNeedsBrowser(
+  lane: Pick<Lane, "lane" | "packages" | "packageShards" | "coreFiles">,
+  dirs: ReadonlyMap<string, string>,
+): boolean {
+  const dirOf = (name: string): string => {
+    const dir = dirs.get(name);
+    if (!dir) throw new Error(`${lane.lane} names unknown package ${name}`);
+    return dir;
+  };
+  const files = [
+    ...(lane.coreFiles ? packageTestFiles(dirOf(CORE), lane.coreFiles) : []),
+    ...lane.packages.flatMap((name) => packageTestFiles(dirOf(name))),
+    ...lane.packageShards.flatMap((shard) =>
+      shard.tests
+        ? shard.tests.map((file) => path.join(ROOT, file))
+        : packageTestFiles(dirOf(shard.name)),
+    ),
+  ];
+  return files.some((file) =>
+    BROWSER_IMPORT_RE.test(readFileSync(file, "utf8")),
+  );
 }
 
 function isCompleteShardSet(shards: readonly string[]): boolean {
@@ -564,6 +937,7 @@ export function assertFullCoverage(
   lanes: Lane[],
   expected: ReadonlyArray<{ name: string }>,
   core?: unknown,
+  minimums?: ReadonlyMap<string, number>,
 ): void {
   const covered = new Set<string>();
   const packageShards = new Map<string, string[]>();
@@ -589,6 +963,17 @@ export function assertFullCoverage(
     .map((p) => p.name);
   if (missing.length > 0) {
     throw new Error(`Packages missing from all lanes: ${missing.join(", ")}`);
+  }
+  for (const [name, minimum] of minimums ?? []) {
+    if (!covered.has(name)) continue;
+    const distinctLanes = lanes.filter((lane) =>
+      lane.packageShards.some((shard) => shard.name === name),
+    ).length;
+    if (distinctLanes < minimum) {
+      throw new Error(
+        `CI_MIN_PACKAGE_SHARDS: ${name} must run on at least ${minimum} distinct lanes`,
+      );
+    }
   }
 
   if (
@@ -623,7 +1008,7 @@ function summarize(
           ? `Every affected test package runs exactly once across ${lanes.length} balanced lanes.`
           : `Every test package runs. \`${CORE}\` is split across ${coreShards} Vitest shards (${coreFiles} files); the rest share those balanced lanes.`,
     "",
-    "| lane | test files | packages |",
+    "| lane | weight | packages |",
     "| --- | ---: | --- |",
     ...lanes.map(
       (l) =>
@@ -642,56 +1027,97 @@ function summarize(
   console.error(md);
 }
 
-function main(): void {
+async function main(): Promise<void> {
   const filters = readTargetedFilters();
   const targeted = filters !== undefined;
+  const baseSha = process.env.CI_BASE_SHA;
+  if (targeted && !baseSha)
+    throw new Error("CI_BASE_SHA is required when targeted tests are planned");
+  let visual: string[] | undefined;
+  if (filters && baseSha && process.argv.includes("--verify-visual=true")) {
+    const { verifiedVisualFilters } = await import("./ci-visual-tests.ts");
+    visual = verifiedVisualFilters(baseSha, "HEAD", filters);
+  }
+  const includesDesign = visual?.includes("...{templates/design}");
+  const laneCount = visual ? Math.min(LANES, includesDesign ? 6 : 3) : LANES;
   const all = discoverTestPackages(targeted);
-  const selected = resolveTestPackages(all, filters);
+  const minimums = readPackageShardMinimums(
+    process.env.CI_MIN_PACKAGE_SHARDS,
+    all,
+    laneCount,
+  );
+  const selected = resolveTestPackages(all, visual ?? filters);
+  if (includesDesign && !selected.some((pkg) => pkg.name === "design"))
+    throw new Error("Missing Design consumer suite");
   const core = all.find((p) => p.name === CORE);
   const rest = selected.filter((p) => p.name !== CORE);
+  const timings = loadTimings(process.env.CI_TEST_TIMINGS);
 
   let coreFiles = 0;
   let coreTestFiles: string[] = [];
   let coreMode: Lane["coreMode"] = "";
+  let catalogContractApps = "";
   let lanes: Lane[];
-  if (targeted) {
-    const baseSha = process.env.CI_BASE_SHA;
-    if (!baseSha) {
-      throw new Error(
-        "CI_BASE_SHA is required when targeted tests are planned",
-      );
-    }
+  if (targeted && baseSha) {
     const changedPaths = readChangedPaths(baseSha);
     const fullCore = requiresFullCoreFastTests(changedPaths);
     coreMode = fullCore ? "full" : "changed";
+    catalogContractApps = fullCore
+      ? ""
+      : catalogContractAppsForChangedPaths(changedPaths);
     coreTestFiles = [
       ...new Set([
         ...readCoreFastTestFiles(fullCore ? undefined : baseSha),
         ...(fullCore ? [] : catalogContractCoreSpecs(changedPaths)),
         ...(fullCore ? [] : toolSearchBenchmarkCoreSpecs(changedPaths)),
+        ...(fullCore ? [] : cliEntryCoreSpecs(changedPaths)),
       ]),
     ];
     coreFiles = coreTestFiles.length;
     lanes = partitionTargetedWeighted(
-      weighPackages(rest),
-      LANES,
+      weighPackages(rest, timings),
+      laneCount,
       coreFiles,
       coreMode,
       fullCore ? [] : coreTestFiles,
+      minimums,
+      core && weighTests(core.dir, coreTestFiles, timings),
     );
   } else {
-    coreFiles = core ? countTestFiles(core.dir) : 0;
+    coreTestFiles = core ? listCoreSrcTests(core.dir) : [];
+    coreFiles = coreTestFiles.length;
     coreMode = core ? "full" : "";
-    lanes = partition(rest, LANES, targeted ? undefined : core);
+    lanes = partitionWeighted(
+      weighPackages(rest, timings),
+      LANES,
+      core ? Math.max(1, coreFiles) : null,
+      minimums,
+      core ? weighTests(core.dir, coreTestFiles, timings) : undefined,
+    );
   }
-  assertFullCoverage(lanes, rest, core && coreFiles > 0 ? core : null);
-
-  emit("matrix", JSON.stringify({ include: lanes }));
-  emit("has_tests", String(lanes.length > 0));
-  emit(
-    "core_test_files",
-    JSON.stringify(coreMode === "changed" ? coreTestFiles : []),
+  assertFullCoverage(
+    lanes,
+    rest,
+    core && coreFiles > 0 ? core : null,
+    minimums,
   );
+
+  emit(
+    "visual_consumers",
+    visual ? (includesDesign ? "content-slides" : "design-content-slides") : "",
+  );
+  const dirs = new Map(all.map((pkg) => [pkg.name, pkg.dir]));
+  emit(
+    "matrix",
+    JSON.stringify({
+      include: lanes.map((lane) => ({
+        ...lane,
+        browser: laneNeedsBrowser(lane, dirs),
+      })),
+    }),
+  );
+  emit("has_tests", String(lanes.length > 0));
+  emit("catalog_contract_apps", catalogContractApps);
   summarize(lanes, coreFiles, coreMode);
 }
 
@@ -699,5 +1125,5 @@ if (
   process.argv[1] &&
   path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 ) {
-  main();
+  await main();
 }

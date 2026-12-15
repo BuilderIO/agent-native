@@ -1,3 +1,5 @@
+const RUN_STORE_ERROR_NAME = "CodeAgentStoreUnwritableError";
+
 const REWIND_SKILL_TARGETS = new Set([
   "rewind",
   "screen-memory",
@@ -58,6 +60,8 @@ const KNOWN_CLI_COMMANDS: ReadonlySet<string> = new Set([
   "app-skill",
   "audit-agent-web",
   "build",
+  "builder-import",
+  "capture-evidence",
   "changelog",
   "clean",
   "code",
@@ -77,6 +81,7 @@ const KNOWN_CLI_COMMANDS: ReadonlySet<string> = new Set([
   "invoke",
   "mcp",
   "migrate",
+  "netlify-deploy",
   "package",
   "plan",
   "plugin",
@@ -113,4 +118,23 @@ export function shouldTrackCliRun(command: string | undefined, args: string[]) {
 
   const explicitlyTargetsRewind = targets.some(isRewindSkillTarget);
   return !explicitlyTargetsRewind;
+}
+
+export function classifyCliImportError(error: unknown): {
+  kind: "run-store" | "scaffold-import";
+  event: "cli.crash" | "cli.scaffold.import_error";
+  source: "code-run-store" | "scaffold-import";
+} {
+  if ((error as { name?: unknown } | null)?.name === RUN_STORE_ERROR_NAME) {
+    return {
+      kind: "run-store",
+      event: "cli.crash",
+      source: "code-run-store",
+    };
+  }
+  return {
+    kind: "scaffold-import",
+    event: "cli.scaffold.import_error",
+    source: "scaffold-import",
+  };
 }

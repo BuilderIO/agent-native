@@ -1,4 +1,5 @@
 import { RICH_MARKDOWN_PROGRAMMATIC_TRANSACTION } from "@agent-native/toolkit/editor";
+import type { BuilderBodyDiffLine } from "@shared/builder-body-diff";
 import { canonicalizeNfm, docToNfm } from "@shared/nfm";
 import { suggestionFormattingSourceRange } from "@shared/suggestion-formatting";
 import { WORD_CHARACTER } from "@shared/suggestion-placement";
@@ -22,15 +23,21 @@ import {
   type Selection,
   type Transaction,
 } from "@tiptap/pm/state";
-import { ReplaceStep } from "@tiptap/pm/transform";
+import type { ReplaceStep } from "@tiptap/pm/transform";
 import { Decoration, DecorationSet, type EditorView } from "@tiptap/pm/view";
 
 import { buildDocText } from "../comment-anchors";
+import {
+  codeSuggestionLines,
+  type CodeSuggestionLines,
+  type CodeSuggestionPiece,
+} from "./code-suggestion-lines";
 import {
   commentHighlightEmphasis,
   commentHighlightKey,
   type CommentHighlightState,
 } from "./CommentHighlight";
+import { isReplaceStep } from "./replace-step";
 
 export type SuggestionHighlightKind =
   | "delete"
@@ -62,6 +69,7 @@ export interface SuggestionHighlightSpec {
   draft?: boolean;
   /** Decided together with the active suggestion, so it lights up with it. */
   inActiveUnit?: boolean;
+  unit?: string;
   /** A marked range of only line breaks, which shows a "↵" as it has no ink. */
   lineBreak?: boolean;
   settlingBeforePresentation?: SuggestionPresentationContext;
@@ -191,6 +199,23 @@ function identifyWidget(
   }
 }
 
+function suggestionAttrs(
+  spec: SuggestionHighlightSpec,
+): Record<string, string> {
+  return spec.settling
+    ? {}
+    : {
+        "data-suggestion-id": spec.suggestionId,
+        ...(spec.editableText
+          ? {}
+          : {
+              role: "button",
+              tabindex: "0",
+              "aria-label": "Inspect suggested change",
+            }),
+      };
+}
+
 function insertionClass(spec: SuggestionHighlightSpec) {
   return `${
     spec.kind === "add_block" ? "suggestion-add-block" : "suggestion-insert"
@@ -199,6 +224,7 @@ function insertionClass(spec: SuggestionHighlightSpec) {
 
 interface SettlingCommentHighlight {
   threadId: string;
+  threadIds: string[];
   className: string;
 }
 
@@ -211,12 +237,18 @@ function settlingCommentHighlight(
   spec: SuggestionHighlightSpec,
 ): SettlingCommentHighlight | null {
   if (!comments) return null;
-  const threadIds = comments.specs
-    .filter(
-      (comment) =>
-        !comment.blockId && comment.to > spec.from && spec.to > comment.from,
-    )
-    .map((comment) => comment.threadId);
+  const threadIds = [
+    ...new Set(
+      comments.specs
+        .filter(
+          (comment) =>
+            !comment.blockId &&
+            comment.to > spec.from &&
+            spec.to > comment.from,
+        )
+        .map((comment) => comment.threadId),
+    ),
+  ];
   const threadId =
     threadIds.find(
       (id) => id === comments.activeId || id === comments.hoveredId,
@@ -224,7 +256,10 @@ function settlingCommentHighlight(
   if (!threadId) return null;
   return {
     threadId,
-    className: `comment-highlight${commentHighlightEmphasis(
+    threadIds,
+    className: `comment-highlight${
+      threadIds.length > 1 ? " comment-highlight--overlap" : ""
+    }${commentHighlightEmphasis(
       threadIds,
       comments.activeId,
       comments.hoveredId,
@@ -245,6 +280,7 @@ function settlingWidget(
       parent = document.createElement("span");
       parent.className = comment.className;
       parent.setAttribute("data-comment-thread", comment.threadId);
+      parent.setAttribute("data-comment-threads", comment.threadIds.join(" "));
       widget.append(parent);
     }
     appendSuggestionText(
@@ -318,6 +354,7 @@ function deletionWidget(
       widget,
       part ? part.text : (spec.deletedText ?? ""),
       part ? part.context : spec.deletedPresentation,
+      () => false,
     );
     return widget;
   };
@@ -411,18 +448,21 @@ function lineShape(text: string): LineShape {
 function lineBoundary(
   doc: ProseMirrorNode,
   point: number,
-  side: "before" | "after",
+  written: "before" | "after",
   shape: LineShape,
-): { position: number; inList: boolean } | null {
+): { position: number; inList: boolean; side: "before" | "after" } | null {
   if (point < 0 || point > doc.content.size) return null;
   const $point = doc.resolve(point);
   // Lines added to code are code text, not blocks of their own.
-  if (
-    !$point.parent.isTextblock ||
-    $point.parent.type.spec.code ||
-    $point.parentOffset !== (side === "before" ? 0 : $point.parent.content.size)
-  )
-    return null;
+  if (!$point.parent.isTextblock || $point.parent.type.spec.code) return null;
+  // The line goes before the block the point starts or after the one it
+  // ends. A line written before the next one can still have its point at the
+  // end of the block above it, as when it is the last line of a callout or
+  // toggle and the next line closes that block.
+  const atStart = $point.parentOffset === 0;
+  const atEnd = $point.parentOffset === $point.parent.content.size;
+  if (!atStart && !atEnd) return null;
+  const side = atStart && atEnd ? written : atStart ? "before" : "after";
   // A Page indents a block one tab per block it sits in; a list's items
   // indent their children, so the list itself adds none.
   const indentInside = (depth: number) => {
@@ -458,6 +498,7 @@ function lineBoundary(
   return {
     position: side === "before" ? $point.before(depth) : $point.after(depth),
     inList,
+    side,
   };
 }
 
@@ -544,6 +585,11 @@ function lineDecorations(
     };
   });
   if (placed.some(({ boundary, nodes }) => !boundary || !nodes)) return null;
+  // The lines share one point, so they all go on one side of its block.
+  const side = placed[0]?.boundary?.side ?? lines.side;
+  // Text that continues a line is drawn at the point, so it keeps its order
+  // only beside lines on the side they were written.
+  if ((lines.head || lines.tail) && side !== lines.side) return null;
   const decorations: Decoration[] = [];
   const inline = (span: SourceSpan | null, part: "head" | "tail") => {
     if (!span) return;
@@ -596,7 +642,7 @@ function lineDecorations(
             !!spec.editableBoundary,
           ]),
           marks: [],
-          side: lines.side === "before" ? index - placed.length : index + 1,
+          side: side === "before" ? index - placed.length : index + 1,
           ...attrs,
         },
       ),
@@ -761,13 +807,235 @@ function settledAtOperation(
   );
 }
 
+function codeLinesWidget(
+  spec: SuggestionHighlightSpec,
+  active: boolean,
+  lines: readonly BuilderBodyDiffLine[],
+  position: number,
+) {
+  return () => {
+    const widget = document.createElement("span");
+    widget.className = classes(
+      "suggestion-code-lines suggestion-proposed-text",
+      active,
+    );
+    identifyWidget(widget, spec, "Inspect suggested insertion", position);
+    for (const { text, changedFrom, changedTo } of lines) {
+      const row = document.createElement("span");
+      row.className = "suggestion-code-line";
+      if (
+        changedFrom === undefined ||
+        changedTo === undefined ||
+        changedTo <= changedFrom
+      ) {
+        row.append(text || " ");
+      } else {
+        const changed = document.createElement("span");
+        changed.className = "suggestion-code-added-change";
+        changed.append(text.slice(changedFrom, changedTo));
+        row.append(text.slice(0, changedFrom), changed, text.slice(changedTo));
+      }
+      widget.append(row);
+    }
+    return widget;
+  };
+}
+
+function codeTextOfPiece(
+  spec: SuggestionHighlightSpec,
+  text: string,
+  offset: number,
+): string | null {
+  if (spec.kind === "delete") return spec.insertedText ? null : "";
+  const inserted = spec.insertedText ?? "";
+  if (!inserted.includes("\n")) return inserted;
+  const context = spec.insertedPresentation;
+  if (!context) return null;
+  const { source, from } = context;
+  const sourceLine = from === 0 ? 0 : source.lastIndexOf("\n", from - 1) + 1;
+  const textLine = offset === 0 ? 0 : text.lastIndexOf("\n", offset - 1) + 1;
+  const indentEnd = from - (offset - textLine);
+  const indent = source.slice(sourceLine, indentEnd);
+  if (
+    indentEnd < sourceLine ||
+    !/^[\t ]*$/.test(indent) ||
+    source.slice(indentEnd, from) !== text.slice(textLine, offset)
+  )
+    return null;
+  const lines: string[] = [];
+  for (const [index, line] of inserted.split("\n").entries()) {
+    if (index === 0) lines.push(line);
+    else if (line.startsWith(indent)) lines.push(line.slice(indent.length));
+    else if (indent.startsWith(line)) lines.push("");
+    else return null;
+  }
+  return lines.join("\n");
+}
+
+interface CodeLineUnit {
+  lead: SuggestionHighlightSpec;
+  members: SuggestionHighlightSpec[];
+  base: number;
+  plan: CodeSuggestionLines;
+}
+
+function codeLineUnit(
+  doc: ProseMirrorNode,
+  unit: string,
+  members: SuggestionHighlightSpec[],
+): CodeLineUnit | null {
+  const lead = members.find((spec) => spec.suggestionId === unit);
+  const size = doc.content.size;
+  if (
+    !lead ||
+    members.some(
+      (spec) =>
+        spec.settling ||
+        spec.draft ||
+        (spec.kind !== "replace" &&
+          spec.kind !== "insert" &&
+          spec.kind !== "add_block" &&
+          spec.kind !== "delete") ||
+        spec.from < 0 ||
+        spec.to > size ||
+        spec.to < spec.from ||
+        (spec.deletedText !== undefined &&
+          doc.textBetween(spec.from, spec.to) !== spec.deletedText),
+    )
+  )
+    return null;
+  const sorted = [...members].sort(
+    (left, right) => left.from - right.from || left.to - right.to,
+  );
+  const $start = doc.resolve(Math.min(...sorted.map(({ from }) => from)));
+  const block = $start.parent;
+  if (!block.isTextblock || !block.type.spec.code) return null;
+  const base = $start.start();
+  if (sorted.some((spec) => spec.to > $start.end())) return null;
+  const text = block.textContent;
+  const pieces: CodeSuggestionPiece[] = [];
+  for (const spec of sorted) {
+    const from = spec.from - base;
+    const inserted = codeTextOfPiece(spec, text, from);
+    if (inserted === null) return null;
+    pieces.push({ from, to: spec.to - base, text: inserted });
+  }
+  const plan = codeSuggestionLines(text, pieces);
+  return plan ? { lead, members, base, plan } : null;
+}
+
+function codeLineDecorations(
+  doc: ProseMirrorNode,
+  specs: readonly SuggestionHighlightSpec[],
+  activeId: string | null,
+): { decorations: Decoration[]; drawn: Set<SuggestionHighlightSpec> } {
+  const byUnit = new Map<string, SuggestionHighlightSpec[]>();
+  for (const spec of specs) {
+    if (spec.unit)
+      byUnit.set(spec.unit, [...(byUnit.get(spec.unit) ?? []), spec]);
+  }
+  const units = [...byUnit]
+    .map(([unit, members]) => codeLineUnit(doc, unit, members))
+    .filter((unit): unit is CodeLineUnit => unit !== null);
+  const decorations: Decoration[] = [];
+  const drawn = new Set<SuggestionHighlightSpec>();
+  for (const unit of units) {
+    const { lead, members, base, plan } = unit;
+    if (
+      units.some(
+        (other) =>
+          other !== unit &&
+          other.base === base &&
+          other.plan.from <= plan.to &&
+          plan.from <= other.plan.to,
+      )
+    )
+      continue;
+    const active = members.some(
+      (spec) => activeId === spec.suggestionId || spec.inActiveUnit === true,
+    );
+    const attrs = suggestionAttrs(lead);
+    const lineAttrs: Record<string, string> = plan.added.length
+      ? { "data-suggestion-id": lead.suggestionId }
+      : attrs;
+    const removedClass = classes(
+      "suggestion-code-removed suggestion-deleted-text",
+      active,
+    );
+    const blockEnd = base + doc.resolve(base).parent.content.size;
+    for (const line of plan.removed) {
+      if (line.to > line.from) {
+        decorations.push(
+          Decoration.inline(base + line.from, base + line.to, {
+            nodeName: "span",
+            ...lineAttrs,
+            class: removedClass,
+          }),
+        );
+        if (line.changed && line.changed.to > line.changed.from)
+          decorations.push(
+            Decoration.inline(
+              base + line.changed.from,
+              base + line.changed.to,
+              { class: classes("suggestion-code-removed-change", active) },
+            ),
+          );
+      } else if (base + line.from < blockEnd) {
+        decorations.push(
+          Decoration.inline(base + line.from, base + line.from + 1, {
+            nodeName: "span",
+            ...lineAttrs,
+            class: `${removedClass} suggestion-line-break`,
+          }),
+        );
+      }
+    }
+    for (const member of members) {
+      if (member.suggestionId !== lead.suggestionId && member.to > member.from)
+        decorations.push(
+          Decoration.inline(member.from, member.to, {
+            nodeName: "span",
+            "data-suggestion-id": member.suggestionId,
+          }),
+        );
+      drawn.add(member);
+    }
+    for (const { at, lines } of plan.added) {
+      const position = base + at;
+      const side = widgetSide(doc, position);
+      decorations.push(
+        Decoration.widget(
+          position,
+          codeLinesWidget(lead, active, lines, position),
+          {
+            key: JSON.stringify([
+              lead.suggestionId,
+              "code-lines",
+              position,
+              lines,
+              active,
+              !!lead.editableBoundary,
+              side,
+            ]),
+            marks: [],
+            side,
+            ...attrs,
+          },
+        ),
+      );
+    }
+  }
+  return { decorations, drawn };
+}
+
 function buildDecorations(
   doc: ProseMirrorNode,
   specs: SuggestionHighlightSpec[],
   activeId: string | null,
   comments?: CommentHighlightState,
 ): DecorationSet {
-  const decorations: Decoration[] = [];
+  const codeLines = codeLineDecorations(doc, specs, activeId);
+  const decorations: Decoration[] = codeLines.decorations;
   const size = doc.content.size;
   const canonicalContent = new Map<string, string>();
   const canonicalizeContent = (content: string) => {
@@ -782,6 +1050,7 @@ function buildDecorations(
     : null;
 
   for (const spec of specs) {
+    if (codeLines.drawn.has(spec)) continue;
     if (
       spec.settling &&
       settledContent !== null &&
@@ -796,18 +1065,7 @@ function buildDecorations(
       continue;
     const active = activeId === spec.suggestionId || spec.inActiveUnit === true;
     const range = clampRange(spec.from, spec.to, size);
-    const attrs = spec.settling
-      ? {}
-      : {
-          "data-suggestion-id": spec.suggestionId,
-          ...(spec.editableText
-            ? {}
-            : {
-                role: "button",
-                tabindex: "0",
-                "aria-label": "Inspect suggested change",
-              }),
-        };
+    const attrs = suggestionAttrs(spec);
 
     if (spec.settling) {
       if (range && range.to > range.from) {
@@ -832,6 +1090,7 @@ function buildDecorations(
               spec.insertedPresentation?.from,
               spec.insertedPresentation?.to,
               comment?.threadId,
+              comment?.threadIds.join(" "),
               comment?.className,
               side,
             ]),
@@ -1100,10 +1359,10 @@ function typedDraftSpecs(
 ): SuggestionHighlightSpec[] {
   const step = tr.steps.length === 1 ? tr.steps[0] : null;
   const removed =
-    step instanceof ReplaceStep ? typedRemoval(tr.before, step) : null;
+    step && isReplaceStep(step) ? typedRemoval(tr.before, step) : null;
   let next = specs;
   let typed: SuggestionHighlightSpec | null = null;
-  if (step instanceof ReplaceStep && removed !== null) {
+  if (step && isReplaceStep(step) && removed !== null) {
     const drafts = specs.filter((spec) => spec.draft && !spec.settling);
     const inside = drafts.some(
       (spec) => spec.from <= step.from && step.to <= spec.to,

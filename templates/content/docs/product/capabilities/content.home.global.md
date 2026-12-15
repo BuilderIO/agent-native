@@ -25,7 +25,7 @@ proof_requirements:
   ]
 evidence: []
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Global Home
@@ -66,8 +66,7 @@ count, search suggestion, or agent context exposes its work.
 
 ## Current evidence
 
-No complete person-owned cross-context Home proof is recorded. This Capability remains
-`approved_shape`.
+No Home gathers work across Personal and organization contexts. The private `/home` route reopens the last page the person can still open, or a Welcome page, and the sidebar shows one selected space at a time. This Capability remains `approved_shape`.
 
 ## Proof plan
 

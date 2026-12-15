@@ -1,19 +1,15 @@
 import { useActionMutation } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
-import {
-  isComposingKey,
-  isCommentSendKey,
-} from "@agent-native/toolkit/app/review";
-import { IconArrowUp, IconMessagePlus } from "@tabler/icons-react";
+import { IconMessagePlus } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
+import { isCommentKeyUsed, newCommentKey } from "@/lib/comment-key";
 import { cn } from "@/lib/utils";
 
 import { COMMENT_ACCESS_TOKEN_HEADER } from "../../../shared/comment-access";
-import { useAutoResizeCommentTextarea } from "./comment-composer";
+import { ClipCommentBox } from "./clip-comment-box";
 import { msToClock } from "./scrubber";
 
 interface TimestampedCommentButtonProps {
@@ -49,6 +45,7 @@ type AddCommentVars = {
   recordingId: string;
   content: string;
   videoTimestampMs: number;
+  idempotencyKey: string;
 };
 
 type FailedSend = { key: number; vars: AddCommentVars };
@@ -103,6 +100,7 @@ export function TimestampedCommentBar({
   const [failed, setFailed] = useState(false);
   const [failedSends, setFailedSends] = useState<FailedSend[]>([]);
   const failedSendKeyRef = useRef(0);
+  const unsentRef = useRef<AddCommentVars | null>(null);
   // Every mutate() posts again, and isPending reaches render a tick late.
   const sendingRef = useRef(false);
   const addComment = useActionMutation("add-comment", {
@@ -117,7 +115,8 @@ export function TimestampedCommentBar({
         );
       }
     },
-    onError: () => {
+    onError: (error) => {
+      if (isCommentKeyUsed(error)) return;
       refusedCommentAccessTokenRef.current = commentAccessTokenRef.current;
     },
     onSettled: () => {
@@ -130,9 +129,22 @@ export function TimestampedCommentBar({
     if (!content || sendingRef.current) return;
     sendingRef.current = true;
     setFailed(false);
-    const vars = { recordingId, content, videoTimestampMs: atMs };
+    const unsent = unsentRef.current;
+    const vars =
+      unsent?.recordingId === recordingId &&
+      unsent.content === content &&
+      unsent.videoTimestampMs === atMs
+        ? unsent
+        : {
+            recordingId,
+            content,
+            videoTimestampMs: atMs,
+            idempotencyKey: newCommentKey(),
+          };
+    unsentRef.current = vars;
     addComment.mutate(vars, {
       onSuccess: () => {
+        if (unsentRef.current === vars) unsentRef.current = null;
         onAdded?.();
         // The textarea stays editable while this sends, so newer text is
         // the next draft, not this posted one.
@@ -142,11 +154,20 @@ export function TimestampedCommentBar({
       },
       // Newer text keeps the composer, so this one waits beside it, at the
       // time it was written for.
-      onError: () => {
+      onError: (error) => {
+        if (isCommentKeyUsed(error)) {
+          if (unsentRef.current === vars) unsentRef.current = null;
+          onAdded?.();
+          if (draftRef.current.trim() !== content) return;
+          setDraft("");
+          onClose();
+          return;
+        }
         if (draftRef.current.trim() === content) {
           setFailed(true);
           return;
         }
+        if (unsentRef.current === vars) unsentRef.current = null;
         failedSendKeyRef.current += 1;
         const failedSend = { key: failedSendKeyRef.current, vars };
         setFailedSends((list) => [...list, failedSend]);
@@ -160,10 +181,14 @@ export function TimestampedCommentBar({
   const retry = (failedSend: FailedSend) => {
     if (sendingRef.current) return;
     sendingRef.current = true;
+    const posted = () => {
+      onAdded?.();
+      dropFailedSend(failedSend);
+    };
     addComment.mutate(failedSend.vars, {
-      onSuccess: () => {
-        onAdded?.();
-        dropFailedSend(failedSend);
+      onSuccess: posted,
+      onError: (error) => {
+        if (isCommentKeyUsed(error)) posted();
       },
     });
   };
@@ -225,15 +250,12 @@ function TimestampedCommentFields({
   className?: string | undefined;
 }) {
   const t = useT();
-  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
-  useAutoResizeCommentTextarea(textareaRef, draft, 1);
-
-  useEffect(() => {
-    requestAnimationFrame(() => textareaRef.current?.focus());
-  }, []);
+  const barRef = useRef<HTMLDivElement | null>(null);
+  const commentAt = `${t("commentsPanel.commentAt")} ${msToClock(atMs)}`;
 
   return (
     <div
+      ref={barRef}
       data-player-ui
       // Fullscreen puts this beside z-40 playback cards and the z-50 CTA. The
       // player surface is select-none, and Safari then refuses typing in any
@@ -277,7 +299,9 @@ function TimestampedCommentFields({
                     disabled={failedSend === retrying}
                     onClick={() => {
                       onDelete(failedSend);
-                      textareaRef.current?.focus();
+                      barRef.current
+                        ?.querySelector<HTMLElement>('[role="textbox"]')
+                        ?.focus();
                     }}
                     className="h-7 rounded-md px-2 text-xs text-muted-foreground hover:bg-accent hover:text-accent-foreground"
                   >
@@ -288,58 +312,39 @@ function TimestampedCommentFields({
             ))}
           </ul>
         ) : null}
-        <Textarea
-          ref={textareaRef}
+        <ClipCommentBox
+          autoFocus
           value={draft}
-          onChange={(e) => onDraftChange(e.target.value)}
-          onKeyDown={(e) => {
-            // An input method's Escape cancels its candidate, not the bar.
-            if (isComposingKey(e)) return;
-            if (isCommentSendKey(e)) {
-              e.preventDefault();
-              onSubmit();
-            }
-            if (e.key === "Escape") {
-              e.preventDefault();
-              onClose();
-            }
-          }}
+          onChange={onDraftChange}
+          onSubmit={onSubmit}
+          onEscape={onClose}
           placeholder={t("commentsPanel.composerPlaceholder")}
-          rows={1}
-          aria-label={t("commentsPanel.composerPlaceholder")}
-          className="min-h-9 max-h-[40vh] resize-none border-0 bg-transparent px-2 py-1.5 text-base leading-5 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 sm:text-sm"
+          commentLabel={commentAt}
+          showCommentTools={false}
+          toolsEnd={
+            <span className="ps-1 text-[11px] text-muted-foreground">
+              {t("commentsPanel.commentAt")}{" "}
+              <span className="font-mono tabular-nums">{msToClock(atMs)}</span>
+            </span>
+          }
+          submitting={pending && !retrying}
+          submitDisabled={pending}
         />
         {failed ? (
-          <p role="alert" className="px-2 pb-1 text-[11px] text-destructive">
+          <p role="alert" className="px-2 pt-1 text-[11px] text-destructive">
             {t("notificationsRoute.sendFailed")}
           </p>
         ) : null}
-        <div className="mt-1 flex items-center justify-between border-t border-border px-1 pt-1.5">
-          <span className="ps-1 text-[11px] text-muted-foreground">
-            {t("commentsPanel.commentAt")}{" "}
-            <span className="font-mono tabular-nums">{msToClock(atMs)}</span>
-          </span>
-          <div className="flex items-center gap-1">
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              className="h-7 px-2"
-              onClick={onClose}
-            >
-              {t("common.cancel")}
-            </Button>
-            <Button
-              type="button"
-              size="icon"
-              className="size-7 rounded-full"
-              disabled={!draft.trim() || pending}
-              onClick={onSubmit}
-              aria-label={`${t("commentsPanel.commentAt")} ${msToClock(atMs)}`}
-            >
-              <IconArrowUp className="size-4" />
-            </Button>
-          </div>
+        <div className="mt-1 flex justify-end">
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            className="h-7 px-2"
+            onClick={onClose}
+          >
+            {t("common.cancel")}
+          </Button>
         </div>
       </div>
     </div>

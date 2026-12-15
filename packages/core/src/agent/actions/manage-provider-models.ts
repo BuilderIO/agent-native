@@ -7,7 +7,7 @@ import {
   PROVIDER_MODEL_SELECTION_AUDIT_TARGET_TYPE,
   PROVIDER_MODEL_SELECTION_PROVIDERS,
   ProviderModelSelectionError,
-  recommendedProviderModels,
+  recommendedProviderModelsAsync,
   resetProviderModelSelection,
   resolveProviderModelSelectionScope,
   writeProviderModelSelection,
@@ -74,6 +74,7 @@ export default defineAction({
     destructiveHint: false,
     openWorldHint: false,
   },
+  mcpTool: false,
   run: async (args, ctx) => {
     if (!ctx?.userEmail) fail("Not authenticated.", { statusCode: 401 });
     const provider = args.provider as ProviderModelSelectionProvider;
@@ -96,7 +97,9 @@ export default defineAction({
           : await resetProviderModelSelection(selectionCtx, provider, scope);
       return {
         ...row,
-        recommendedModels: [...recommendedProviderModels(provider)],
+        recommendedModels: [
+          ...(await recommendedProviderModelsAsync(provider)),
+        ],
       };
     } catch (err) {
       if (err instanceof ProviderModelSelectionError) {

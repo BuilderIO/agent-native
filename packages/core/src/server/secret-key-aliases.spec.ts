@@ -16,6 +16,7 @@ vi.mock("./credential-provider.js", async (importOriginal) => {
     assertCredentialStoreReadable: actual.assertCredentialStoreReadable,
     CredentialStoreUnavailableError: actual.CredentialStoreUnavailableError,
     CredentialStoreLookupError: actual.CredentialStoreLookupError,
+    prefetchSecrets: async () => {},
     readDeployCredentialEnv: (key: string) => mocks.env.get(key),
     resolveSecret: mocks.resolveSecret,
     resolveSecretDetailed: vi.fn(
@@ -193,6 +194,18 @@ describe("Gemini key aliases", () => {
       row("workspace-key", "workspace", "org-1"),
     );
     await expect(resolveGeminiApiKey()).resolves.toBe("workspace-key");
+  });
+
+  it("keeps the org row ahead of the org workspace row in a personal run's fallback", async () => {
+    mocks.rows.set(GEMINI_API_KEY, {
+      ...row("workspace-key", "workspace", "org-1"),
+      personalRunOrgFallback: true,
+    });
+    mocks.rows.set(LEGACY_GEMINI_API_KEY, {
+      ...row("org-key", "org", "org-1"),
+      personalRunOrgFallback: true,
+    });
+    await expect(resolveGeminiApiKey()).resolves.toBe("org-key");
   });
 
   it("keeps a readable canonical key when only a lower-priority legacy scope is unreadable", async () => {

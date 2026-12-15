@@ -32,6 +32,7 @@ export default defineAction({
         '"personal" for the caller only, "team" for everyone in the active organization (org admins and owners only)',
       ),
   }),
+  mcpTool: "search",
   run: async (args) => {
     const ownerEmail = getRequestUserEmail();
     if (!ownerEmail) {

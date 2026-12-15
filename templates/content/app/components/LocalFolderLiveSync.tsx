@@ -1,9 +1,13 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 
+import { invalidateContentQueries } from "../hooks/use-content-action-mutation";
 import { getDesktopContentFiles } from "../lib/desktop-content-files";
-import { syncLiveLocalFolder } from "../lib/local-folder-live-sync";
-import { connectTemporaryLocalFolder } from "../lib/local-folder-live-sync";
+import {
+  syncLiveLocalFolder,
+  type LiveLocalFolderSyncResult,
+} from "../lib/local-folder-live-sync";
+import { localFolderSyncTreeTargets } from "../lib/local-folder-sync-refresh";
 
 const RECONCILE_DELAY_MS = 120;
 
@@ -25,11 +29,11 @@ export function LocalFolderLiveSync() {
           timers.delete(folderId);
           void desktop
             .getFolder({ folderId })
-            .then(async (folderResult) => {
-              if (!folderResult.ok) return { synced: false as const };
-              await connectTemporaryLocalFolder(folderResult.folder);
-              return syncLiveLocalFolder(folderId);
-            })
+            .then(async (folderResult) =>
+              folderResult.ok
+                ? syncLiveLocalFolder(folderResult.folder)
+                : { synced: false as const },
+            )
             .then((outcome) => {
               if (!active || !outcome.synced) return;
               void queryClient.invalidateQueries({
@@ -41,6 +45,12 @@ export function LocalFolderLiveSync() {
               void queryClient.invalidateQueries({
                 queryKey: ["action", "get-content-database"],
               });
+              invalidateContentQueries(
+                queryClient,
+                localFolderSyncTreeTargets(
+                  outcome.result as LiveLocalFolderSyncResult,
+                ),
+              );
             })
             .catch(() => {
               // A later watcher event or ordinary launch reconciliation retries.
@@ -56,7 +66,7 @@ export function LocalFolderLiveSync() {
       void desktop.getFolder().then((result) => {
         if (!active || !result.ok) return;
         for (const folder of result.folders ?? [result.folder]) {
-          if (!folder.id) continue;
+          if (!folder.id || folder.kind === "temporary") continue;
           void desktop.subscribeChanges?.({ folderId: folder.id });
           reconcile(folder.id);
         }

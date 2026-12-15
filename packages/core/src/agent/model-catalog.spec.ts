@@ -41,6 +41,50 @@ describe("model catalog", () => {
     }
   });
 
+  it("lists current Gemini 4 models in the picker", () => {
+    for (const [id, name] of [
+      ["gemini-4-carbon", "Gemini 4 Carbon"],
+      ["gemini-4-neon", "Gemini 4 Neon"],
+      ["gemini-4-argon", "Gemini 4 Argon"],
+      ["gemini-4-hydrogen", "Gemini 4 Hydrogen"],
+    ]) {
+      expect(findModelCatalogEntry(id)).toMatchObject({
+        id,
+        name,
+        provider: "google",
+      });
+    }
+    expect(findModelCatalogEntry("gemini-4-carbon")).toMatchObject({
+      descriptor: "flagship",
+      recommended: true,
+    });
+    expect(findModelCatalogEntry("gemini-4-hydrogen")).toMatchObject({
+      descriptor: "fastLightweight",
+      recommended: true,
+    });
+    expect(
+      findModelCatalogEntry("gemini-3-1-pro")?.recommended,
+    ).toBeUndefined();
+    expect(
+      findModelCatalogEntry("gemini-3-8-flash")?.recommended,
+    ).toBeUndefined();
+  });
+
+  it("lists the latest OpenAI models supported by the provider catalog", () => {
+    for (const [id, name] of [
+      ["gpt-6-2-sol", "GPT-6.2 Sol"],
+      ["gpt-6-2-astra", "GPT-6.2 Astra"],
+      ["gpt-6-sol", "GPT-6 Sol"],
+      ["gpt-6-1-terra", "GPT-6.1 Terra"],
+    ]) {
+      expect(findModelCatalogEntry(id)).toMatchObject({
+        id,
+        name,
+        provider: "openai",
+      });
+    }
+  });
+
   it("covers every built-in engine's current Claude, GPT, and Gemini ids", () => {
     const engineIds = [
       ...BUILDER_MODEL_CONFIG.supportedModels,
@@ -73,12 +117,12 @@ describe("model catalog", () => {
     expect(describeModelForEngine("claude-opus-4-8").recommended).toBe(false);
   });
 
-  it("ranks the picker's root list: Opus 5.5, Sonnet 5.5, GPT-6.1 Sol, GPT-6 Luna", () => {
+  it("ranks the picker's root list: Opus 5.5, Sonnet 5.5, GPT-6.2 Sol, GPT-6 Luna", () => {
     expect(
       PICKER_ROOT_MODEL_IDS.map(
         (id) => describeModelForEngine(id, "builder").shortName,
       ),
-    ).toEqual(["Opus 5.5", "Sonnet 5.5", "GPT-6.1 Sol", "GPT-6 Luna"]);
+    ).toEqual(["Opus 5.5", "Sonnet 5.5", "GPT-6.2 Sol", "GPT-6 Luna"]);
     expect(
       PICKER_ROOT_MODEL_IDS.map(
         (id) => describeModelForEngine(id, "builder").rootRank,

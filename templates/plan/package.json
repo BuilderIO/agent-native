@@ -39,6 +39,7 @@
     "jszip": "^3.10.1",
     "mermaid": "11.15.0",
     "node-pty": "^1.1.0",
+    "parse5": "8.1.1",
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-markdown": "^10.1.0",
@@ -52,7 +53,7 @@
     "unified": "^11.0.5",
     "unist-util-visit": "^5.1.0",
     "yjs": "catalog:",
-    "zod": "^4.4.3"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@radix-ui/react-accordion": "^1.2.12",

@@ -8,6 +8,13 @@ export function loader({ request }: LoaderFunctionArgs) {
   });
 }
 
+export function clientLoader({ request }: LoaderFunctionArgs) {
+  const url = new URL(request.url);
+  return withSsrHtmlContentType(redirect(`/library${url.search}`), {
+    varyByQuery: true,
+  });
+}
+
 export default function LibrariesRedirect() {
   return null;
 }

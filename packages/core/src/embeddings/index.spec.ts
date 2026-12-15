@@ -23,7 +23,9 @@ vi.mock("../server/credential-provider.js", () => ({
 import {
   availableEmbeddingFamilies,
   createBuilderEmbeddingFamily,
+  createBuilderTextEmbeddingFamily,
   defaultEmbeddingFamily,
+  EmbeddingProviderError,
   readEmbeddingFamilyAvailability,
   resolveDefaultEmbeddingFamily,
   type EmbeddingFamily,
@@ -121,6 +123,23 @@ describe("embedding family availability", () => {
       expect(mocks.readServiceProviderChoice).toHaveBeenCalledWith(
         "embeddings",
       );
+    });
+
+    it("uses Builder.io's text model for a caller that embeds text only", async () => {
+      const text = await resolveDefaultEmbeddingFamily({ textOnly: true });
+      expect(text).toMatchObject({
+        id: "builder:builder-text-embedding:1024",
+        provider: "builder",
+        model: "builder-text-embedding",
+        version: "3-small",
+        dimensions: 1024,
+        minSimilarity: 0.22,
+      });
+      expect(text?.supportedImageMimeTypes).toBeUndefined();
+      expect(await resolveDefaultEmbeddingFamily()).toMatchObject({
+        id: "builder:builder-multimodal-embedding:1024",
+        minSimilarity: 0.3,
+      });
     });
 
     it("uses Gemini when the organization chooses it", async () => {
@@ -243,6 +262,205 @@ describe("embedding family availability", () => {
 
     await expect(pending).rejects.toThrow("preload deadline");
     expect(providerSignal?.aborted).toBe(true);
+  });
+
+  it("reports a rate-limited Builder request with its status and wait", async () => {
+    const family = createBuilderEmbeddingFamily({
+      authorization: "Bearer builder-session",
+      spaceId: null,
+      userId: null,
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          new Response("Too many requests", {
+            status: 429,
+            headers: { "Retry-After": "30" },
+          }),
+      ),
+    );
+
+    const failure = await family
+      .embed([{ text: "active users" }], "document")
+      .catch((error: unknown) => error);
+    expect(failure).toBeInstanceOf(EmbeddingProviderError);
+    expect(failure).toMatchObject({ status: 429, retryAfterMs: 30_000 });
+    expect((failure as Error).message).toBe(
+      "Embedding provider builder/builder-multimodal-embedding failed with status 429.",
+    );
+  });
+
+  it("keeps the gateway's code for refusing a request, but not its message", async () => {
+    const family = createBuilderEmbeddingFamily({
+      authorization: "Bearer builder-session",
+      spaceId: null,
+      userId: null,
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        Response.json(
+          {
+            type: "error",
+            code: "rate_limit_exceeded",
+            message: "Builder-managed embeddings are temporarily rate limited.",
+            severity: "low",
+          },
+          { status: 429 },
+        ),
+      ),
+    );
+
+    const failure = await family
+      .embed([{ text: "active users" }], "document")
+      .catch((error: unknown) => error);
+    expect(failure).toMatchObject({ status: 429, code: "rate_limit_exceeded" });
+    expect((failure as Error).message).toBe(
+      "Embedding provider builder/builder-multimodal-embedding failed with status 429.",
+    );
+  });
+
+  it("reads a code nested under error, and drops one that isn't an identifier", async () => {
+    const family = createBuilderEmbeddingFamily({
+      authorization: "Bearer builder-session",
+      spaceId: null,
+      userId: null,
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValueOnce(
+          Response.json(
+            { error: { type: "invalid_request_error", message: "Bad input." } },
+            { status: 400 },
+          ),
+        )
+        .mockResolvedValueOnce(
+          Response.json({ code: "Bad input: active users" }, { status: 400 }),
+        ),
+    );
+
+    const nested = await family
+      .embed([{ text: "active users" }], "document")
+      .catch((error: unknown) => error);
+    expect(nested).toMatchObject({
+      status: 400,
+      code: "invalid_request_error",
+    });
+    const prose = await family
+      .embed([{ text: "active users" }], "document")
+      .catch((error: unknown) => error);
+    expect(prose).toBeInstanceOf(EmbeddingProviderError);
+    expect((prose as EmbeddingProviderError).code).toBeUndefined();
+  });
+
+  it("keeps a refusal's status and wait when its reply stalls past the caller's signal", async () => {
+    const family = createBuilderEmbeddingFamily({
+      authorization: "Bearer builder-session",
+      spaceId: null,
+      userId: null,
+    });
+    const caller = new AbortController();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_url: string, init: RequestInit) => {
+        const body = new ReadableStream<Uint8Array>({
+          start(stream) {
+            init.signal?.addEventListener("abort", () =>
+              stream.error(init.signal?.reason),
+            );
+          },
+        });
+        setTimeout(() => caller.abort(new Error("caller gave up")), 10);
+        return new Response(body, {
+          status: 429,
+          headers: { "Retry-After": "30" },
+        });
+      }),
+    );
+
+    const failure = await family
+      .embed([{ text: "active users" }], "document", { signal: caller.signal })
+      .catch((error: unknown) => error);
+    expect(failure).toBeInstanceOf(EmbeddingProviderError);
+    expect(failure).toMatchObject({ status: 429, retryAfterMs: 30_000 });
+  });
+
+  it("budgets Builder indexing by its credentials without keeping them", () => {
+    const credentials = {
+      authorization: "Bearer bpk-space-key",
+      spaceId: "space-a",
+      userId: "user-1",
+    };
+    const budget = createBuilderEmbeddingFamily(credentials).documentBudget;
+    expect(budget?.policy).toEqual({ capacity: 2, windowMs: 60_000 });
+    expect(
+      createBuilderEmbeddingFamily({ ...credentials, userId: "user-2" })
+        .documentBudget,
+    ).toEqual(budget);
+    expect(
+      createBuilderEmbeddingFamily({
+        ...credentials,
+        authorization: "Bearer bpk-other-key",
+      }).documentBudget?.scope,
+    ).not.toEqual(budget?.scope);
+    expect(JSON.stringify(budget)).not.toContain("bpk-space-key");
+  });
+
+  it("asks the gateway for its text model, and refuses images before calling it", async () => {
+    const family = createBuilderTextEmbeddingFamily({
+      authorization: "Bearer builder-session",
+      spaceId: null,
+      userId: null,
+    });
+    const fetchMock = vi.fn(
+      async (_url: string | URL | Request, _init: RequestInit) =>
+        Response.json({
+          data: [{ index: 0, embedding: Array(1024).fill(0.25) }],
+        }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(
+      family.embed([{ text: "refund policy" }], "query"),
+    ).resolves.toHaveLength(1);
+    expect(JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body))).toEqual({
+      model: "builder-text-embedding",
+      inputType: "query",
+      inputs: [{ text: "refund policy", images: [] }],
+    });
+
+    fetchMock.mockClear();
+    await expect(
+      family.embed(
+        [
+          {
+            text: "slide",
+            images: [{ mimeType: "image/png", base64: "AA==" }],
+          },
+        ],
+        "document",
+      ),
+    ).rejects.toThrow("embeds text only");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("budgets the text model apart from the multimodal one, at a faster pace", () => {
+    const credentials = {
+      authorization: "Bearer bpk-space-key",
+      spaceId: "space-a",
+      userId: "user-1",
+    };
+    const text = createBuilderTextEmbeddingFamily(credentials).documentBudget;
+    const multimodal = createBuilderEmbeddingFamily(credentials).documentBudget;
+    expect(text?.policy).toEqual({ capacity: 20, windowMs: 60_000 });
+    expect(text?.scope).toEqual({
+      ...multimodal?.scope,
+      providerId: "builder-text-embeddings",
+    });
+    expect(JSON.stringify(text)).not.toContain("bpk-space-key");
   });
 
   it("batches Builder embeddings within the service input size limits", async () => {

@@ -99,11 +99,7 @@ search: "Claude Anthropic ChatGPT OpenAI Claude कोड Codex कर्सर 
 https://<your-app>.agent-native.com/mcp
 ```
 
-ऐप में **Settings → Connections → Integrations** खोलें और उस host का जाना-पहचाना नाम खोजें:
-Claude, Claude Cowork, Claude Code, Anthropic, ChatGPT, OpenAI, Codex, Grok, या
-xAI। बाहरी host का एकमात्र परिणाम **Settings → MCP server** खोलता है और सबसे उपयुक्त
-guide चुनता है। **MCP server URL** कॉपी करके AI host में पेस्ट करें। URL deployed
-app के base URL के अंत में `/mcp` जोड़कर बनता है।
+ऐप में **Settings → MCP server** खोलें और अपना क्लाइंट चुनें। **MCP server URL** कॉपी करके क्लाइंट में पेस्ट करें। यह URL ऐप के मूल पते के अंत में `/mcp` जोड़कर बनता है।
 
 कार्यस्थान या क्रॉस-ऐप कार्य के लिए, डिस्पैच का उपयोग करें:
 
@@ -150,10 +146,13 @@ Settings में ऐप के समूह में एक **MCP server** �
 
 ### Claude और ChatGPT OAuth {#oauth}
 
-Claude / Claude डेस्कटॉप: एक कस्टम कनेक्टर जोड़ें, MCP URL पेस्ट करें, क्लिक करें
-**कनेक्ट**, अपने Agent-Native खाते से साइन इन करें, MCP दायरे को मंजूरी दें,
-और चैट में कनेक्टर को सक्षम करें। Claude कोड समान URL का उपयोग करता है: इसे a
-दूरस्थ HTTP MCP सर्वर, `/mcp` चलाएं, फिर **प्रमाणित करें** चुनें।
+Claude और Claude Desktop में **Claude में जोड़ें** से **Customize → Connectors** खुलता है। फ़ॉर्म खाली हो तो ऐप के नाम और MCP URL से कस्टम कनेक्टर जोड़ें। Agent-Native में साइन इन करें, पहुँच की अनुमति दें और चैट में कनेक्टर चालू करें।
+
+Claude Code में नीचे दिया गया कमांड चलाएँ, फिर उसी टर्मिनल में `claude mcp get <server-name>` से पंजीकरण जाँचें। नया Claude Code सत्र खोलें, `/mcp` चलाएँ और **Authenticate** चुनें।
+
+```bash
+claude mcp add --transport http --scope user <server-name> <mcp-url>
+```
 
 ChatGPT: कस्टम MCP apps के लिए समर्थित ChatGPT web workspace चाहिए। यदि आपके पास
 access है, तो **Settings → Apps → Advanced settings** खोलें, जरूरत होने पर
@@ -176,13 +175,16 @@ OAuth टोकन। ChatGPT एक समीक्षा की गई या 
 
 ### Cursor, VS Code और Codex {#install-links}
 
-**Settings → MCP server** और `/mcp/connect` पर **Cursor** और **VS Code** टैब में
-इंस्टॉल बटन होते हैं। **Cursor में जोड़ें** Cursor का **Install MCP server?**
-प्रॉम्प्ट खोलता है। **VS Code में जोड़ें** और **VS Code Insiders में जोड़ें**
-**Install** बटन वाला सर्वर पेज खोलते हैं। लिंक में केवल सर्वर का नाम, ट्रांसपोर्ट
-और MCP URL होता है; इसमें कभी कोई टोकन, हेडर या खाते की जानकारी नहीं होती।
-क्लाइंट पहली बार कनेक्ट होने पर अपना OAuth साइन-इन खुद चलाता है। VS Code में इसके
-बाद टूल Agent मोड में Chat व्यू में दिखते हैं।
+**Settings → MCP server** और `/mcp/connect` पर **Claude**, **Cursor** और **VS
+Code** गाइड में इंस्टॉल बटन होते हैं। **Claude में जोड़ें** Claude का कनेक्टर
+जोड़ने वाला डायलॉग खोलता है, जिसमें नाम और URL पहले से भरे होते हैं। **Cursor
+में जोड़ें** Cursor का **Install MCP server?** प्रॉम्प्ट खोलता है। **VS Code में
+जोड़ें** और **VS Code Insiders में जोड़ें** **Install** बटन वाला सर्वर पेज खोलते
+हैं। लिंक में केवल एक नाम और MCP URL होता है, और VS Code के लिए ट्रांसपोर्ट भी; इसमें कभी कोई
+टोकन, हेडर या खाते की जानकारी नहीं होती। क्लाइंट पहली बार कनेक्ट होने पर अपना
+OAuth साइन-इन खुद चलाता है। VS Code में इसके बाद टूल Agent मोड में Chat व्यू में
+दिखते हैं। बटन के बिना, **Chat: Open Customizations** चलाएँ, **MCP Servers**
+खोलें, **+** चुनें, **HTTP** चुनें और MCP URL पेस्ट करें।
 
 Codex के लिए `codex mcp add <server-name> --url <mcp-url>` चलाएँ, फिर OAuth से
 साइन इन करने के लिए `codex mcp login <server-name>` चलाएँ। **Codex** टैब दोनों
@@ -296,7 +298,7 @@ npx @agent-native/core@latest connect https://mail.agent-native.com
 
 OAuth स्वामी-बाइंडिंग अपडेट के बाद हर मौजूदा OAuth कनेक्शन को [एक बार दोबारा कनेक्ट करना होगा](/docs/external-agents#reconnect)। अपडेट लागू होने के बाद पुराने OAuth एक्सेस टोकन अस्वीकार किए जाते हैं। बिना स्वामी-बाइंडिंग वाले पुराने रिफ्रेश टोकन पर `invalid_grant` मिलता है और लंबित पुराने प्राधिकरण कोड के लिए सहमति प्रक्रिया फिर से शुरू करनी होगी। नए जारी किए गए एक्सेस टोकन कॉन्फ़िगर की गई वैधता अवधि और हर अनुरोध पर सदस्यता जाँच का उपयोग करते हैं। इस बदलाव से पुराने A2A फ़ॉर्मैट वाले `mcp-connect` क्रेडेंशियल और ऐप्स के बीच A2A टोकन नहीं बदलते। पुराने OAuth फ़ॉर्मैट वाले Connect टोकन का उपयोग करने वाले कनेक्शन को भी दोबारा कनेक्ट करना होगा।
 
-एक बार कनेक्ट होने के बाद, ऑथ लंबे समय तक जारी रहना चाहिए - एक्सेस टोकन डिफ़ॉल्ट रूप से 30 दिनों तक चलते हैं (सर्वर पर `MCP_OAUTH_ACCESS_TOKEN_TTL` के साथ ओवरराइड, उदाहरण के लिए `7d` या `12h`) और रिफ्रेश टोकन की कोई निश्चित समाप्ति नहीं है, इसलिए यादृच्छिक 401 दुर्लभ होना चाहिए। जब ऐसा होता है, तो पुनः इंस्टॉल करने के बजाय लाइटवेट रीकनेक्ट कमांड का उपयोग करें:
+एक बार कनेक्ट होने के बाद, ऑथ लंबे समय तक जारी रहना चाहिए - एक्सेस टोकन डिफ़ॉल्ट रूप से 365 दिनों तक चलते हैं (सर्वर पर `MCP_OAUTH_ACCESS_TOKEN_TTL` के साथ ओवरराइड, उदाहरण के लिए `7d` या `12h`) और रिफ्रेश टोकन की कोई निश्चित समाप्ति नहीं है, इसलिए यादृच्छिक 401 दुर्लभ होना चाहिए। जब ऐसा होता है, तो पुनः इंस्टॉल करने के बजाय लाइटवेट रीकनेक्ट कमांड का उपयोग करें:
 
 ```bash
 npx -y @agent-native/core@latest reconnect https://plan.agent-native.com --client codex
@@ -693,7 +695,7 @@ Actions उन होस्ट के लिए `mcpApp` के साथ एक
     "name": "to",
     "in": "query",
     "type": "string",
-    "description": "Optional explicit same-origin relative redirect target. Falls back to `/<view>`, then a per-template `resolveOpenPath`."
+    "description": "Optional explicit same-origin relative redirect target. Falls back to a per-template `resolveOpenPath`, then `/<view>`."
   },
   {
     "name": "compose",
@@ -725,7 +727,7 @@ Resolves the browser session, writes a one-shot `navigate` application-state com
 1. `getSession` के माध्यम से **ब्राउज़र** सत्र को हल करता है (ऑथ गार्ड सटीक पथ `/_agent-native/open` को बायपास करता है)।
 2. यदि अप्रमाणित है, तो कॉन्फ़िगर किया गया लॉगिन HTML **उसी URL** पर कार्य करता है; फॉर्म का सफल हैंडलर `window.location` को पुनः लोड करता है, प्रमाणित मार्ग को फिर से दर्ज करता है - कोई `?next=` प्लंबिंग नहीं।
 3. `requestSource: "deep-link"` के साथ ब्राउज़र सत्र के ईमेल के दायरे में मौजूद मौजूदा एक-शॉट `navigate` एप्लिकेशन-स्टेट कमांड (पेलोड = प्रत्येक गैर-आरक्षित क्वेरी पैरामीटर + `view`) लिखता है, और एक `compose` बेस 64url ड्राफ्ट को `compose-<id>` कुंजी में डीकोड करता है।
-4. 302-एक सुरक्षित समान-मूल सापेक्ष पथ (`to=`, अन्यथा `/<view>`, अन्यथा एक प्रति-टेम्पलेट `resolveOpenPath`) पर रीडायरेक्ट करता है, `f_*` फ़िल्टर पैरामीटर को अग्रेषित करता है ताकि सूचियां/डैशबोर्ड `navigate` कमांड के खत्म होने से पहले ही पूर्व-फ़िल्टर होकर खुल जाएं।
+4. 302-एक सुरक्षित समान-मूल सापेक्ष पथ (`to=`, अन्यथा एक प्रति-टेम्पलेट `resolveOpenPath`, अन्यथा `/<view>`) पर रीडायरेक्ट करता है, `f_*` फ़िल्टर पैरामीटर को अग्रेषित करता है ताकि सूचियां/डैशबोर्ड `navigate` कमांड के खत्म होने से पहले ही पूर्व-फ़िल्टर होकर खुल जाएं।
 
 क्रॉस-ओरिजिन, स्कीम-रिलेटिव `//host`, और कंट्रोल-चार रीडायरेक्ट अस्वीकार कर दिए गए हैं (ओपन-रीडायरेक्ट गार्ड)। मार्ग को `disableOpenRoute` के माध्यम से प्रति ऐप अक्षम किया जा सकता है।
 

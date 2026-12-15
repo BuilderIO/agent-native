@@ -1,0 +1,40 @@
+/*
+ * Part: floating-panel
+ *
+ *   <div class="floating-panel" data-padding="none|1|2|3">
+ *     ...                                  any content
+ *
+ * A bare raised panel that floats over content, such as a floating toolbar or
+ * bar: the raised surface color, the popup corner and shadow, and a step of
+ * padding. It has no edge, title or states of its own.
+ */
+
+@layer components {
+  .floating-panel {
+    box-sizing: border-box;
+    padding: var(--space-2);
+    border-radius: calc(var(--shape-popup) * var(--corner-scale, 1));
+    corner-shape: var(--corner-shape, round);
+    background-color: var(--surface-raised);
+    color: var(--fg-default);
+    box-shadow: var(--shadow-4);
+  }
+
+  .floating-panel[data-padding="none"] {
+    padding: 0;
+  }
+
+  .floating-panel[data-padding="1"] {
+    padding: var(--space-1);
+  }
+
+  .floating-panel[data-padding="3"] {
+    padding: var(--space-3);
+  }
+
+  @media (forced-colors: active) {
+    .floating-panel {
+      outline: 1px solid CanvasText;
+    }
+  }
+}

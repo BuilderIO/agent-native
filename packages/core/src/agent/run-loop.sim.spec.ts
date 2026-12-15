@@ -429,7 +429,7 @@ function blockSimulationNetwork(): void {
 }
 
 beforeAll(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   await ensureRunTables();
 }, 30_000);
 

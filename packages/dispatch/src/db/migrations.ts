@@ -1,4 +1,4 @@
-import { type DbExec, type MigrationEntry } from "@agent-native/core/db";
+import type { DbExec, MigrationEntry } from "@agent-native/core/db";
 
 const dispatchTimestampColumns: Record<string, string[]> = {
   dispatch_destinations: ["created_at", "updated_at"],
@@ -133,21 +133,10 @@ export const dispatchMigrations: MigrationEntry[] = [
   },
   {
     version: 2,
+    // The retired vault_secrets table was created here. A fresh install no
+    // longer gets it; a database that already has it keeps it, and version 10
+    // still reads it where it exists.
     sql: `
-      CREATE TABLE IF NOT EXISTS vault_secrets (
-        id TEXT PRIMARY KEY,
-        owner_email TEXT NOT NULL,
-        org_id TEXT,
-        name TEXT NOT NULL,
-        credential_key TEXT NOT NULL,
-        value TEXT NOT NULL,
-        provider TEXT,
-        description TEXT,
-        created_by TEXT NOT NULL,
-        created_at BIGINT NOT NULL,
-        updated_at BIGINT NOT NULL
-      );
-
       CREATE TABLE IF NOT EXISTS vault_grants (
         id TEXT PRIMARY KEY,
         owner_email TEXT NOT NULL,
@@ -364,6 +353,67 @@ export const dispatchMigrations: MigrationEntry[] = [
         ADD COLUMN IF NOT EXISTS auth_provider TEXT;
       ALTER TABLE identity_sso_bootstrap
         ADD COLUMN IF NOT EXISTS browser_binding_hash TEXT;
+    `,
+  },
+  {
+    version: 10,
+    name: "vault-grants-credential-key",
+    sql: `
+      ALTER TABLE IF EXISTS vault_grants ADD COLUMN IF NOT EXISTS credential_key TEXT;
+      DO $$
+      BEGIN
+        IF to_regclass('vault_secrets') IS NOT NULL
+          AND to_regclass('vault_grants') IS NOT NULL THEN
+          UPDATE vault_grants AS g
+          SET credential_key = s.credential_key
+          FROM vault_secrets AS s
+          WHERE g.credential_key IS NULL
+            AND s.id = g.secret_id
+            AND s.org_id = g.org_id;
+        END IF;
+      END $$;
+    `,
+  },
+  {
+    version: 11,
+    name: "google-broker-grants-rate-and-audit",
+    sql: `
+      CREATE TABLE IF NOT EXISTS dispatch_google_broker_grants (
+          handle_hash text PRIMARY KEY,
+          owner_user_id text NOT NULL,
+          google_account_id text NOT NULL,
+          app_id text NOT NULL,
+          service text NOT NULL CHECK (service IN ('gmail', 'calendar', 'drive')),
+          created_at timestamptz NOT NULL DEFAULT statement_timestamp(),
+          revoked_at timestamptz
+        );
+      CREATE TABLE IF NOT EXISTS dispatch_google_broker_rate (
+          owner_user_id text NOT NULL,
+          app_id text NOT NULL,
+          bucket timestamptz NOT NULL,
+          request_count integer NOT NULL,
+          PRIMARY KEY (owner_user_id, app_id)
+        );
+      CREATE TABLE IF NOT EXISTS dispatch_google_broker_audit (
+          id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+          owner_user_id text NOT NULL,
+          app_id text NOT NULL,
+          service text NOT NULL,
+          operation text NOT NULL,
+          attempted_at timestamptz NOT NULL DEFAULT statement_timestamp()
+        );
+      CREATE INDEX IF NOT EXISTS dispatch_google_broker_grants_owner_idx
+          ON dispatch_google_broker_grants (owner_user_id, created_at DESC);
+    `,
+  },
+  {
+    version: 12,
+    name: "google-broker-grant-delivery",
+    sql: `
+      ALTER TABLE dispatch_google_broker_grants ADD COLUMN IF NOT EXISTS encrypted_handle text;
+        CREATE UNIQUE INDEX IF NOT EXISTS dispatch_google_broker_grants_delivery_idx
+          ON dispatch_google_broker_grants (owner_user_id, app_id, service)
+          WHERE revoked_at IS NULL AND encrypted_handle IS NOT NULL;
     `,
   },
 ];

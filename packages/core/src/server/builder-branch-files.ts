@@ -454,6 +454,7 @@ async function readBytes(
 export async function readBuilderBranchFiles(
   input: BranchRef & { appPath: string },
 ) {
+  const isRepoRoot = input.appPath === ".";
   const appId = input.appPath.startsWith("apps/")
     ? input.appPath.slice("apps/".length)
     : "";
@@ -466,8 +467,7 @@ export async function readBuilderBranchFiles(
         (part) =>
           !/^[A-Za-z0-9_.-]+$/.test(part) || part === "." || part === "..",
       ) ||
-    !isValidWorkspaceAppIdFormat(appId) ||
-    appId.length > 64
+    (!isRepoRoot && (!isValidWorkspaceAppIdFormat(appId) || appId.length > 64))
   ) {
     throw new BuilderBranchFilesError(
       "invalid_request",

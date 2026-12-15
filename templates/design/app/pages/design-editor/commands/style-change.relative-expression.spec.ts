@@ -532,8 +532,6 @@ describe("runStyleChange screen routing", () => {
         fileId: "library",
         layerId: "library-node",
         elementInfo: capturedElement,
-        upperBoundPx: null,
-        lowerBoundPx: null,
       },
     ];
 
@@ -607,8 +605,6 @@ describe("runStyleChange screen routing", () => {
             fileId: "library",
             layerId: "library-title",
             elementInfo: capturedElement,
-            upperBoundPx: null,
-            lowerBoundPx: null,
           },
         ],
       },
@@ -692,6 +688,40 @@ describe("runStylesChange mixed relative margin deltas", () => {
     );
     expect(commitStylesToSelectedLayers).not.toHaveBeenCalled();
     expect(commitVisualStyles).not.toHaveBeenCalled();
+  });
+
+  it("keeps the unchanged properties of a relative patch for each target", () => {
+    const commitRelativeStyleDeltaToSelectedLayers = vi.fn(() => true);
+
+    runStylesChange(
+      {
+        commitInteractionStateStyles: () => false,
+        commitRelativeStyleDeltaToSelectedLayers,
+        commitStylesToSelectedLayers: () => false,
+        commitCapturedStyleTargets: () => {},
+        commitVisualStyles: vi.fn(),
+        handleClearBreakpointOverride: () => false,
+        previewInteractionStateStyles: () => {},
+        selectedCanvasSelectorCandidates: [],
+        selectedElement: null,
+        selectedLayerTargetsRef: { current: [] },
+        textEditingState: { active: false },
+      },
+      { width: "1px", flexShrink: "0" },
+      {
+        phase: "commit",
+        relativeDelta: 1,
+        relativeDeltaProperties: ["width"],
+        relativeConstantProperties: ["flexShrink"],
+      },
+    );
+
+    expect(commitRelativeStyleDeltaToSelectedLayers).toHaveBeenCalledWith(
+      "width",
+      1,
+      "commit",
+      { flexShrink: "0" },
+    );
   });
 
   it("falls back to the absolute patch when no per-target delta is applied", () => {

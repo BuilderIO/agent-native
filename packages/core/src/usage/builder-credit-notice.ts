@@ -1,16 +1,13 @@
 import { randomUUID } from "node:crypto";
 
+import { commercialSurfacesHidden } from "../client/app-config.js";
 import { CORE_BUILDER_CREDIT_LIMIT_EMAIL_ID } from "../email-catalog/system-emails.js";
 import { renderTransactionalEmail } from "../email-catalog/templates.js";
 import { loadBillingNoticeMessagesForLocale } from "../localization/billing-notice-messages.js";
-import {
-  LOCALIZATION_SETTING_KEY,
-  normalizeLocalizationPreference,
-} from "../localization/shared.js";
+import { resolveUserLocale } from "../localization/user-locale.js";
 import { sendEmail } from "../server/email.js";
 import {
   deleteUserSetting,
-  getUserSetting,
   mutateUserSetting,
 } from "../settings/user-settings.js";
 import { builderSubscriptionUpgradeUrl } from "../shared/builder-link-tracking.js";
@@ -98,15 +95,14 @@ export async function sendBuilderCreditLimitNotice(input: {
   ownerEmail: string;
   orgId?: string | null;
 }): Promise<void> {
+  // The notice offers a plan upgrade, which a hiding deployment never sends.
+  if (commercialSurfacesHidden()) return;
   let token: string | null = null;
   let delivered = false;
   try {
     token = await claimNotice(input.ownerEmail, input.orgId);
     if (!token) return;
-    const preference = normalizeLocalizationPreference(
-      await getUserSetting(input.ownerEmail, LOCALIZATION_SETTING_KEY),
-    );
-    const locale = preference.locale === "system" ? "en-US" : preference.locale;
+    const locale = await resolveUserLocale(input.ownerEmail);
     const messages = await loadBillingNoticeMessagesForLocale(locale);
     const subject = messages.builderCreditLimitTitle;
     const body = messages.builderCreditLimitEmailBody;
