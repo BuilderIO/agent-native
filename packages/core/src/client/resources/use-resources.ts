@@ -453,13 +453,27 @@ export function useUpdateResource() {
   });
 }
 
-export function useDeleteResource(opts?: { trashSkill?: boolean }) {
+/**
+ * Deletes one resource by id. `skillFolder` deletes a skill with every file in
+ * its folder when the id is its `SKILL.md`, and `trashSkill` moves the same
+ * files to Trash instead.
+ */
+export function useDeleteResource(opts?: {
+  trashSkill?: boolean;
+  skillFolder?: boolean;
+}) {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (id: string) => {
       const res = await fetch(
         agentNativePath(
-          `/_agent-native/resources/${id}${opts?.trashSkill ? "?trashSkill=true" : ""}`,
+          `/_agent-native/resources/${id}${
+            opts?.trashSkill
+              ? "?trashSkill=true"
+              : opts?.skillFolder
+                ? "?skillFolder=true"
+                : ""
+          }`,
         ),
         {
           method: "DELETE",
