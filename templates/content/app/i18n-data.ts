@@ -58,13 +58,27 @@ const databaseMessages = {
   githubLinkTitle: "Link a GitHub folder",
   githubNewCollectionTitle: "New collection from a GitHub folder",
   githubLinkDescription:
-    "Its documents show up here as read-only pages and update on their own when the files change on GitHub.",
+    "Its documents show up here as pages and update on their own when the files change on GitHub.",
   githubNewCollectionDescription:
-    "Content makes a collection named after the folder. Its documents show up there as read-only pages and update on their own when the files change on GitHub.",
+    "Content makes a collection named after the folder. Its documents show up there as pages and update on their own when the files change on GitHub.",
   githubLinkUrlLabel: "GitHub folder link",
   githubLinkUrlHelp:
     "On GitHub, open the folder and copy the address from your browser.",
   githubLinkCheck: "Check folder",
+  githubModeHeading: "Editing",
+  githubModeViewOnly: "View only",
+  githubModeViewOnlyHelp: "To change a page, edit its file on GitHub.",
+  githubModeReview: "Review before write-back",
+  githubModeReviewHelp:
+    "People edit pages here, and each push merges with their edits.",
+  githubModeBotNotInstalled:
+    "Editing here needs Content's GitHub bot on this repository.",
+  githubModeInstallBot: "Install the bot on GitHub",
+  githubModeCheckAgain: "Check again",
+  githubModeBotSuspended:
+    "Content's GitHub bot is suspended on this repository. Someone who manages the repository can turn it back on in GitHub's settings.",
+  githubModeBotUnreachable:
+    "Couldn't check Content's GitHub bot on this repository.",
   githubLinkReading: "Reading the folder on GitHub…",
   githubConnectChecking: "Checking your GitHub connection…",
   githubConnectPrompt:
@@ -213,6 +227,8 @@ const databaseMessages = {
   sourceNoDetailsChosen: "No details chosen yet.",
   sourceLoadingPageContent: "Loading page content, {{done}} of {{total}}",
   sourceEditingGitHub: "You can’t edit these pages here. Edit them on GitHub.",
+  sourceEditingGitHubReview:
+    "Edit these pages here. Edits stay in Content, and each push to GitHub merges with them.",
   sourceEditingNotion:
     "You can’t edit Notion’s details here. Edit them in Notion.",
   sourceEditingBuilderDetails:
@@ -1729,6 +1745,9 @@ const enUS = {
     labDependencies: "Dependencies",
     labDependenciesDescription:
       "Give a collection Blocked by and Blocking columns, so a row can say which rows it waits on.",
+    labSaveCheck: "Page saving check",
+    labSaveCheckDescription:
+      "Compare what Content saves as you type with what its new way of saving would save. Your pages save as usual, and the results never include your writing.",
     labSlashAdvancedCode: "Advanced code blocks",
     labSlashAdvancedCodeDescription:
       "Add structured code and code-tabs blocks to the slash menu.",
@@ -1797,6 +1816,8 @@ const enUS = {
       "Its words were edited after you accepted it, so it's still accepted. Edit the text back yourself.",
     suggestionUndoAcceptDecidedAgain:
       "It was reopened or accepted again since, so it's left as it is.",
+    suggestionRedoAcceptChanged:
+      "It changed after you undid accepting it, so it's left as it is.",
     suggestionDecisionReverted:
       "It's back to pending. Anything you typed since is kept.",
     proposalDecisionReverted:
@@ -1929,6 +1950,21 @@ const enUS = {
     githubSourceReadOnly:
       "View only. This page follows a file in GitHub and updates after each push.",
     githubSourceOpenFile: "Open in GitHub",
+    githubSourceReview:
+      "This page follows a file in GitHub. Edits here stay in Content, and each push merges with them.",
+    githubSourceConflict:
+      "A push to GitHub changed something that was also edited here, so this page kept its edits and skipped that version of the file.",
+    githubSourceUseFile: "Use GitHub's version",
+    githubSourceUseFileConfirmTitle: "Use GitHub's version of this page?",
+    githubSourceUseFileConfirmBody:
+      "The page's text, title and columns become the file's. Earlier text and the title stay in History; earlier column values don't.",
+    githubSourceTakingFile: "Taking GitHub's version…",
+    githubSourceUseFileFailed: "Couldn't take GitHub's version. Try again.",
+    githubSourceUseFileQueued:
+      "Content will take GitHub's version at the next sync, unless someone edits the page first.",
+    githubSourceTryAgain: "Try again",
+    githubSourceUseFileHeldAgain:
+      "The page was edited after you asked, so Content kept those edits and didn't take GitHub's version.",
     syncedPageBuilder: "This page comes from the {{name}} model in Builder.",
     syncedPageBuilderReadOnly: "Edits here aren’t sent to Builder.",
     syncedPageBuilderStageOnly:

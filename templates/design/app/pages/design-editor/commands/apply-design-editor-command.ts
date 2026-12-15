@@ -180,7 +180,6 @@ export function runApplyDesignEditorCommand(
     const nextTool = effectiveCommandTool ?? fallback;
     const activation = getDesignToolActivationState(nextTool);
     setActiveTool(nextTool);
-    if (nextTool === "comment") setActiveLeftPanel("threads");
     setMode(activation.mode);
     setPinMode(activation.pinMode);
   };

@@ -11,7 +11,12 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { requireAnStudio } from "../server/lib/an-studio.js";
-import { APP_RUN_MAX_WAIT_MS, runFusionAgent } from "../server/lib/app-runs.js";
+import {
+  APP_RUN_MAX_WAIT_MS,
+  runFusionAgent,
+  trackAppRunFinished,
+  trackedAppRunColumns,
+} from "../server/lib/app-runs.js";
 import {
   buildPrompt,
   collectPendingChanges,
@@ -42,6 +47,10 @@ export default defineAction({
     "Build: send the pending changes on the design's captured frames (each frame compared with its capture) to the app's coding agent in one run, so it writes them into the draft. Returns how many changes were sent and which files changed (null when the run's files are unknown). The changes stay pending until each frame is refreshed, which marks them landed or missed.",
   schema: z.object({
     designId: z.string().describe("Design project ID backed by a Builder app."),
+    frameId: z
+      .string()
+      .optional()
+      .describe("Only build this frame's pending changes."),
   }),
   outputSchema: z.object({
     sentCount: z.number(),
@@ -51,7 +60,7 @@ export default defineAction({
   }),
   needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
   mcpTool: false,
-  run: async ({ designId }, ctx) => {
+  run: async ({ designId, frameId }, ctx) => {
     await requireAnStudio();
     const access = await assertAccess("design", designId, "editor");
     const design = access.resource as typeof schema.designs.$inferSelect;
@@ -62,7 +71,9 @@ export default defineAction({
       });
     }
 
-    const pending = await collectPendingChanges(designId);
+    const pending = (await collectPendingChanges(designId)).filter(
+      (change) => !frameId || change.frameId === frameId,
+    );
     if (pending.length === 0) {
       return {
         sentCount: 0,
@@ -74,7 +85,7 @@ export default defineAction({
 
     const db = getDb();
     const startedAt = new Date().toISOString();
-    await db
+    const swept = await db
       .update(schema.designAppRuns)
       .set({ outcome: "unconfirmed", finishedAt: startedAt })
       .where(
@@ -87,6 +98,15 @@ export default defineAction({
             new Date(Date.now() - APP_RUN_MAX_WAIT_MS).toISOString(),
           ),
         ),
+      )
+      .returning(trackedAppRunColumns());
+    for (const row of swept)
+      trackAppRunFinished(
+        row,
+        design.ownerEmail,
+        "unconfirmed",
+        undefined,
+        ctx?.omitFromPersistedHistory === true,
       );
 
     const batchId = nanoid();
@@ -114,7 +134,7 @@ export default defineAction({
     let result: Awaited<ReturnType<typeof runFusionAgent>>;
     try {
       result = await runFusionAgent(
-        { designId, kind: "build", buildBatchId: batchId },
+        { designId, kind: "build", buildBatchId: batchId, ctx },
         {
           projectId: fusionApp.projectId,
           branchName: fusionApp.branchName,

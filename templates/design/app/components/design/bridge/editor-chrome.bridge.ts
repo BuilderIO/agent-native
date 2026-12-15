@@ -1031,8 +1031,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       "[data-agent-native-suppress-handle-transition] [data-agent-native-edge-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-edit-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-rotate-handle]{transition:none!important}" +
       // A selected line is its two ends: no box, no box handles.
       "[data-agent-native-line-endpoint-handle],[data-agent-native-line-endpoint-segment]{display:none}" +
-      "[data-agent-native-line-endpoints]{outline-color:transparent!important}" +
-      "[data-agent-native-line-endpoints]>[data-agent-native-edge-handle],[data-agent-native-line-endpoints]>[data-agent-native-edit-handle],[data-agent-native-line-endpoints]>[data-agent-native-rotate-handle],[data-agent-native-line-endpoints]>[data-agent-native-radius-handle]{display:none!important}" +
+      "[data-agent-native-line-endpoints]{outline-color:transparent!important;box-shadow:none!important}" +
+      "[data-agent-native-line-endpoints]>[data-agent-native-edge-handle],[data-agent-native-line-endpoints]>[data-agent-native-edit-handle],[data-agent-native-line-endpoints]>[data-agent-native-corner-mark],[data-agent-native-line-endpoints]>[data-agent-native-rotate-handle],[data-agent-native-line-endpoints]>[data-agent-native-radius-handle]{display:none!important}" +
       "[data-agent-native-line-endpoints]>[data-agent-native-line-endpoint-handle],[data-agent-native-line-endpoints]>[data-agent-native-line-endpoint-segment]{display:block}" +
       // guard:allow-raw-color — renders inside the design document, which has no app theme tokens.
       '[data-agent-native-runtime-locked="true"]{outline:1px dashed rgba(148,163,184,0.9)!important;outline-offset:0!important;cursor:not-allowed!important}' +
@@ -1281,6 +1281,33 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
 
   function chromeLineScale(): number {
     return 1 / Math.max(0.05, Math.max(editorChromeScaleX, editorChromeScaleY));
+  }
+
+  function appendCornerMark(parent: HTMLElement, pos: string): void {
+    var mark = document.createElement("span");
+    mark.className = "canvas-selection-handle";
+    mark.setAttribute("data-agent-native-corner-mark", pos);
+    mark.style.cssText =
+      "position:absolute;z-index:5;pointer-events:none;width:0;height:0;";
+    mark.style[pos.indexOf("n") !== -1 ? "top" : "bottom"] = "0";
+    mark.style[pos.indexOf("w") !== -1 ? "left" : "right"] = "0";
+    parent.appendChild(mark);
+  }
+
+  function paintCornerMark(mark: HTMLElement, line: number): void {
+    var pos = mark.getAttribute("data-agent-native-corner-mark") || "";
+    var offset =
+      (pos.indexOf("w") !== -1 ? 0.5 : -0.5) * line +
+      "px " +
+      (pos.indexOf("n") !== -1 ? 0.5 : -0.5) * line +
+      "px 0 ";
+    mark.style.boxShadow =
+      offset +
+      3 * line +
+      "px var(--_handle-fill), " +
+      offset +
+      4 * line +
+      "px var(--_selection-ink)";
   }
 
   function syncEditorChromeScaleVar(name: string, value: string): void {
@@ -1560,7 +1587,14 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         (provenance.method === "debug-stack" ||
           provenance.ownerMethod === "debug-stack")
       ) {
-        pending.push(remapReactElementProvenance(element, provenance));
+        pending.push(
+          remapReactElementProvenance(element, provenance).catch(
+            function (error) {
+              console.warn("[design:bridge] React source remap failed", error);
+              return null;
+            },
+          ),
+        );
       }
     });
     if (pending.length === 0) return;
@@ -1662,7 +1696,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       return false;
     }
     return !(
-      isOverlayElement(el) || el.closest("[data-agent-native-edit-overlay]")
+      isOverlayElement(el) ||
+      el.closest("[data-agent-native-edit-overlay]") ||
+      // Sonner's toast region is app chrome, not a screen layer.
+      el.matches('section[aria-label^="Notifications"][aria-live]')
     );
   }
 
@@ -2564,10 +2601,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (container.parentElement !== document.body) return false;
     var primitive = container.getAttribute("data-an-primitive");
     return (
-      hasSelectableLayerChildren(container) &&
       (primitive === "frame" ||
         primitive === "section" ||
-        container.tagName.toLowerCase() === "section")
+        container.tagName.toLowerCase() === "section") &&
+      hasSelectableLayerChildren(container)
     );
   }
 
@@ -2604,13 +2641,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       opened.add(scope);
     }
 
-    if (document.body) {
-      var topLevel = document.body.children;
-      for (var i = 0; i < topLevel.length; i += 1) {
-        var child = topLevel[i]!;
-        if (opensByItself(child)) opened.add(child);
-      }
-    }
     return opened;
   }
 
@@ -2622,7 +2652,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     while (node && !isDocumentRootElement(node)) {
       var parent = node.parentElement;
       if (!parent) return null;
-      if (openedContainers.has(parent)) return node;
+      if (openedContainers.has(parent) || opensByItself(parent)) return node;
       node = parent;
     }
     return null;
@@ -6252,31 +6282,36 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       (framework.method === "debug-stack" ||
         framework.ownerMethod === "debug-stack")
     ) {
-      void remapReactElementProvenance(el, framework).then(function (mapped) {
-        if (
-          !mapped ||
-          el.isConnected === false ||
-          selectedEl !== el ||
-          selectionGeneration !== selectionGenerationAtPost
-        ) {
-          return;
-        }
-        var remapped = getElementInfo(el) as Record<string, unknown>;
-        remapped.effectCandidates = payload.effectCandidates;
-        if (payload.effectCandidatesTruncated) {
-          remapped.effectCandidatesTruncated = true;
-        }
-        (window.parent as Window).postMessage(
-          {
-            type: "element-select",
-            payload: remapped,
-            selectionGeneration: pointerGeneration,
-            hostEcho: hostEcho === true || undefined,
-          },
-          "*",
-        );
-        remapReactDocumentProvenance();
-      });
+      void remapReactElementProvenance(el, framework)
+        .catch(function (error) {
+          console.warn("[design:bridge] React source remap failed", error);
+          return null;
+        })
+        .then(function (mapped) {
+          if (
+            !mapped ||
+            el.isConnected === false ||
+            selectedEl !== el ||
+            selectionGeneration !== selectionGenerationAtPost
+          ) {
+            return;
+          }
+          var remapped = getElementInfo(el) as Record<string, unknown>;
+          remapped.effectCandidates = payload.effectCandidates;
+          if (payload.effectCandidatesTruncated) {
+            remapped.effectCandidatesTruncated = true;
+          }
+          (window.parent as Window).postMessage(
+            {
+              type: "element-select",
+              payload: remapped,
+              selectionGeneration: pointerGeneration,
+              hostEcho: hostEcho === true || undefined,
+            },
+            "*",
+          );
+          remapReactDocumentProvenance();
+        });
     }
   }
 
@@ -6445,7 +6480,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   var highlightOverlay = document.createElement("div");
   highlightOverlay.setAttribute("data-agent-native-edit-overlay", "highlight");
   highlightOverlay.style.cssText =
-    "position:fixed;pointer-events:none;z-index:99997;border-width:1.5px;display:none;";
+    "position:fixed;pointer-events:none;z-index:99997;display:none;";
   highlightOverlay.className = "canvas-selection-outline";
   highlightOverlay.setAttribute("data-hovered", "");
   appendEditorChromeNode(highlightOverlay);
@@ -6456,7 +6491,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "marquee-selection",
   );
   marqueeSelectionOverlay.style.cssText =
-    "position:fixed;pointer-events:none;z-index:99995;border:1px solid var(--canvas-accent);background:color-mix(in srgb,var(--canvas-accent) 14%,transparent);display:none;box-sizing:border-box;";
+    "position:fixed;pointer-events:none;z-index:99995;box-shadow:inset 0 0 0 var(--_chrome-line,1px) var(--canvas-accent);background:color-mix(in srgb,var(--canvas-accent) 14%,transparent);display:none;box-sizing:border-box;";
   appendEditorChromeNode(marqueeSelectionOverlay);
 
   var parentAutoLayoutOverlay = document.createElement("div");
@@ -6515,11 +6550,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     handle.style.cssText = "position:absolute;z-index:4;pointer-events:auto;";
     handle.style.cursor =
       pos === "nw" || pos === "se" ? "nwse-resize" : "nesw-resize";
-    var mark = document.createElement("span");
-    mark.className = "canvas-selection-handle";
-    mark.style.cssText = "position:absolute;pointer-events:none;";
-    handle.appendChild(mark);
     selectionOverlay.appendChild(handle);
+    appendCornerMark(selectionOverlay, pos);
   });
   (function () {
     var baseAngles = { nw: 270, ne: 0, se: 90, sw: 180 };
@@ -6568,8 +6600,70 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var handle = document.createElement("span");
     handle.setAttribute("data-agent-native-line-endpoint-handle", end);
     handle.style.cssText =
-      "position:absolute;z-index:4;width:7px;height:7px;border:1px solid var(--canvas-accent);background:var(--canvas-accent-contrast);box-sizing:border-box;border-radius:2px;box-shadow:0 1px 2px color-mix(in srgb,var(--canvas-accent) 25%,transparent);pointer-events:auto;cursor:crosshair;";
+      "position:absolute;z-index:4;width:8px;height:8px;pointer-events:auto;cursor:crosshair;";
     selectionOverlay.appendChild(handle);
+  });
+  var knobLayer = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  knobLayer.setAttribute("data-agent-native-knob-layer", "");
+  knobLayer.setAttribute("aria-hidden", "true");
+  knobLayer.style.cssText =
+    "position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none;z-index:5;";
+  selectionOverlay.appendChild(knobLayer);
+  function paintKnobs(): void {
+    var line = chromeLineScale();
+    var knobs = selectionOverlay.querySelectorAll<HTMLElement>(
+      "[data-agent-native-radius-handle],[data-agent-native-line-endpoint-handle]",
+    );
+    while (knobLayer.children.length > knobs.length) {
+      knobLayer.lastElementChild?.remove();
+    }
+    knobs.forEach(function (knob, index) {
+      var shape = knobLayer.children[index] as SVGRectElement | undefined;
+      if (!shape) {
+        shape = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        shape.style.fill = "var(--_selection-on-ink)";
+        shape.style.stroke = "var(--_selection-ink)";
+        knobLayer.appendChild(shape);
+      }
+      var style = window.getComputedStyle(knob);
+      if (style.display === "none" || style.visibility === "hidden") {
+        shape.setAttribute("display", "none");
+        return;
+      }
+      var round = knob.hasAttribute("data-agent-native-radius-handle");
+      var ring = (round ? 1.5 : 1) * line;
+      var size = parseFloat(knob.style.width) || 0;
+      shape.removeAttribute("display");
+      shape.setAttribute(
+        "x",
+        String((parseFloat(knob.style.left) || 0) + ring / 2),
+      );
+      shape.setAttribute(
+        "y",
+        String((parseFloat(knob.style.top) || 0) + ring / 2),
+      );
+      shape.setAttribute("width", String(Math.max(0, size - ring)));
+      shape.setAttribute("height", String(Math.max(0, size - ring)));
+      shape.setAttribute("rx", String(round ? size / 2 : 0));
+      shape.style.strokeWidth = ring + "px";
+    });
+  }
+  new MutationObserver(function (records) {
+    if (
+      records.some(function (record) {
+        return (
+          record.target !== selectionOverlay ||
+          record.attributeName === "data-agent-native-line-endpoints"
+        );
+      })
+    ) {
+      paintKnobs();
+    }
+  }).observe(selectionOverlay, {
+    attributes: true,
+    subtree: true,
+    childList: true,
+    attributeFilter: ["style", "data-agent-native-line-endpoints"],
   });
   var spacingOverlay = document.createElement("div");
   spacingOverlay.setAttribute("data-agent-native-spacing-overlay", "");
@@ -6613,16 +6707,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       return !!(
         hit &&
         !Array.from(
-          selectionOverlay.querySelectorAll(
-            "[data-agent-native-edit-handle] > span",
-          ),
+          selectionOverlay.querySelectorAll("[data-agent-native-corner-mark]"),
         ).some(function (mark) {
           var rect = mark.getBoundingClientRect();
+          var reach = 4 * chromeLineScale();
           return (
-            point.x >= rect.left &&
-            point.x < rect.right &&
-            point.y >= rect.top &&
-            point.y < rect.bottom
+            Math.abs(point.x - rect.left) < reach &&
+            Math.abs(point.y - rect.top) < reach
           );
         }) &&
         !isDocumentRootElement(hit) &&
@@ -6722,12 +6813,34 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "position:fixed;inset:0;z-index:99999;display:none;pointer-events:none;";
   appendEditorChromeNode(constraintGuideLayer);
 
-  var sizeBadge = document.createElement("div");
+  var sizeBadgeLayer = document.createElementNS(
+    "http://www.w3.org/2000/svg",
+    "svg",
+  ) as unknown as HTMLElement;
+  sizeBadgeLayer.setAttribute("aria-hidden", "true");
+  sizeBadgeLayer.style.cssText =
+    "position:fixed;left:0;top:0;width:100%;height:100%;overflow:visible;z-index:100000;pointer-events:none;";
+  var sizeBadge = document.createElementNS(
+    "http://www.w3.org/2000/svg",
+    "g",
+  ) as unknown as HTMLElement;
   sizeBadge.setAttribute("data-agent-native-edit-overlay", "size-badge");
-  sizeBadge.style.cssText =
-    "position:fixed;z-index:100000;display:none;pointer-events:none;";
-  sizeBadge.className = "canvas-selection-label";
-  appendEditorChromeNode(sizeBadge);
+  sizeBadge.setAttribute("class", "canvas-selection-label");
+  sizeBadge.style.display = "none";
+  var sizeBadgeBox = document.createElementNS(
+    "http://www.w3.org/2000/svg",
+    "rect",
+  );
+  sizeBadgeBox.style.fill = "var(--_selection-fill)";
+  var sizeBadgeText = document.createElementNS(
+    "http://www.w3.org/2000/svg",
+    "text",
+  );
+  sizeBadgeText.setAttribute("text-anchor", "middle");
+  sizeBadgeText.style.fill = "var(--_selection-on-ink)";
+  sizeBadge.append(sizeBadgeBox, sizeBadgeText);
+  sizeBadgeLayer.appendChild(sizeBadge);
+  appendEditorChromeNode(sizeBadgeLayer);
 
   var textBaselineLayer = document.createElement("div");
   textBaselineLayer.setAttribute(
@@ -6852,10 +6965,12 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var tagTop = rect.top - tagHeight - 6 * line;
     if (tagTop < 4 * line) tagTop = rect.bottom + 40 * line;
     componentTagOverlay.style.display = "block";
-    componentTagOverlay.style.fontSize = 11 * line + "px";
-    componentTagOverlay.style.padding = 2 * line + "px " + 6 * line + "px";
-    componentTagOverlay.style.borderRadius = 4 * line + "px";
-    componentTagOverlay.style.borderWidth = 1 * line + "px";
+    componentTagOverlay.style.fontSize = "11px";
+    componentTagOverlay.style.lineHeight = "16px";
+    componentTagOverlay.style.padding = "2px 6px";
+    componentTagOverlay.style.borderRadius = "4px";
+    componentTagOverlay.style.transformOrigin = "0 0";
+    componentTagOverlay.style.transform = "scale(" + line + ")";
     componentTagOverlay.style.left = rect.left + "px";
     componentTagOverlay.style.top = tagTop + "px";
     // applyElementOverlayChrome already paints this overlay's border the
@@ -7568,10 +7683,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   function cancelActiveBridgeDrag(): boolean {
     var cancel = activeDragCancel;
     if (!cancel) return false;
-    activeDragCancel = null;
-    detachDragInterruptionListeners();
-    postEditorDragState(false);
-    activeEditorDragId = "";
+    clearActiveDragCancel(cancel);
     return cancel();
   }
 
@@ -7725,7 +7837,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         "multi-selection-handle",
       );
       handle.setAttribute("data-corner", pos);
-      handle.className = "canvas-selection-handle";
       handle.style.cssText =
         "position:absolute;z-index:1;width:7px;height:7px;pointer-events:auto;cursor:" +
         (pos === "nw" || pos === "se" ? "nwse-resize" : "nesw-resize") +
@@ -7735,6 +7846,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       if (pos.indexOf("w") !== -1) handle.style.left = "-4px";
       if (pos.indexOf("e") !== -1) handle.style.right = "-4px";
       overlay.appendChild(handle);
+      appendCornerMark(overlay, pos);
     });
     scalePassiveSelectionOverlay(overlay);
   }
@@ -7778,7 +7890,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var line = chromeLineScale();
     siblings.forEach(function (instance, index) {
       var overlay = repeatInstanceOverlays[index]!;
-      overlay.style.borderWidth = line + "px";
+      overlay.style.setProperty("--_chrome-line", line + "px");
       positionOverlay(overlay, instance);
     });
   }
@@ -7802,9 +7914,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var sx = chromeScaleX();
     var sy = chromeScaleY();
     var line = chromeLineScale();
-    var softChrome =
-      overlay.getAttribute("data-agent-native-soft-chrome") === "true";
-    overlay.style.borderWidth = (softChrome ? 1 : 1.5) * line + "px";
+    overlay.style.setProperty("--_chrome-line", line + "px");
     overlay
       .querySelectorAll(
         "[data-agent-native-edit-overlay='multi-selection-handle']",
@@ -7812,13 +7922,17 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       .forEach(function (handle) {
         var pos = handle.getAttribute("data-corner") || "";
         handle.style.pointerEvents = readOnly ? "none" : "auto";
-        handle.style.width = 7 * sx + "px";
-        handle.style.height = 7 * sy + "px";
-        handle.style.borderWidth = 1 * line + "px";
+        handle.style.width = 8 * sx + "px";
+        handle.style.height = 8 * sy + "px";
         if (pos.indexOf("n") !== -1) handle.style.top = -4 * sy + "px";
         if (pos.indexOf("s") !== -1) handle.style.bottom = -4 * sy + "px";
         if (pos.indexOf("w") !== -1) handle.style.left = -4 * sx + "px";
         if (pos.indexOf("e") !== -1) handle.style.right = -4 * sx + "px";
+      });
+    overlay
+      .querySelectorAll("[data-agent-native-corner-mark]")
+      .forEach(function (mark) {
+        paintCornerMark(mark as HTMLElement, line);
       });
   }
 
@@ -11036,7 +11150,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var handle = document.createElement("span");
       handle.setAttribute("data-agent-native-radius-handle", key);
       handle.style.cssText =
-        "position:absolute;z-index:2;width:9px;height:9px;border:1.5px solid var(--canvas-accent);background:var(--canvas-accent-contrast);box-sizing:border-box;border-radius:999px;box-shadow:0 1px 2px color-mix(in srgb,var(--canvas-accent) 25%,transparent);pointer-events:auto;cursor:pointer;display:none;";
+        "position:absolute;z-index:2;width:9px;height:9px;pointer-events:auto;cursor:pointer;display:none;";
       selectionOverlay.appendChild(handle);
     });
   }
@@ -11281,11 +11395,11 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         handle.style.height = hit.height + "px";
         handle.style[horizontal] = -hit.outwardX + "px";
         handle.style[vertical] = -hit.outwardY + "px";
-        var mark = handle.firstElementChild;
-        mark.style.width = mark.style.height = 7 * line + "px";
-        mark.style.borderWidth = line + "px";
-        mark.style[horizontal] = hit.outwardX - 4 * line + "px";
-        mark.style[vertical] = hit.outwardY - 4 * line + "px";
+      });
+    selectionOverlay
+      .querySelectorAll("[data-agent-native-corner-mark]")
+      .forEach(function (mark) {
+        paintCornerMark(mark as HTMLElement, line);
       });
 
     var radiusHandleKeys = cornerRadiusHandleKeys(el);
@@ -11319,7 +11433,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         handle.style.zIndex = isRadiusHandleVisible ? "5" : "2";
         handle.style.width = size + "px";
         handle.style.height = size + "px";
-        handle.style.borderWidth = 1.5 * line + "px";
         handle.style.removeProperty("left");
         handle.style.removeProperty("right");
         handle.style.removeProperty("top");
@@ -11562,12 +11675,16 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var sx = chromeScaleX();
     var sy = chromeScaleY();
     var line = chromeLineScale();
-    highlightOverlay.style.borderWidth =
-      (highlightOverlayStyle === "soft" ? 1 : 1.5) * line + "px";
+    highlightOverlay.style.setProperty(
+      "--_chrome-line",
+      (highlightOverlayStyle === "soft" ? 1 : 1.5) * line + "px",
+    );
     parentAutoLayoutOverlay.style.borderWidth = 1 * line + "px";
-    selectionOverlay.style.outlineWidth = 1.5 * line + "px";
-    selectionOverlay.style.outlineOffset = -1.5 * line + "px";
-    marqueeSelectionOverlay.style.borderWidth = 1 * line + "px";
+    selectionOverlay.style.setProperty("--_chrome-line", 1 * line + "px");
+    marqueeSelectionOverlay.style.setProperty(
+      "--_chrome-line",
+      1 * line + "px",
+    );
     passiveSelectionOverlays.forEach(scalePassiveSelectionOverlay);
     if (selectedEl) updateSpacingOverlay(selectedEl);
 
@@ -11675,19 +11792,20 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     overlay.style.cssText =
       "position:fixed;pointer-events:none;z-index:99996;border-width:1.5px;display:none;";
     appendPassiveSelectionHandles(overlay);
-    overlay.addEventListener(
-      "mousedown",
-      function (e) {
-        if (readOnly) return;
-        var corner =
-          e.target &&
-          (e.target as Element).getAttribute &&
-          (e.target as Element).getAttribute("data-corner");
-        if (!corner) return;
-        startGroupResize(corner, e);
-      },
-      true,
-    );
+    function onHandleDown(e: MouseEvent) {
+      if (
+        readOnly ||
+        !isPrimaryDragPress(e) ||
+        !(e.target instanceof Element) ||
+        activeDragCancel
+      ) {
+        return;
+      }
+      var corner = e.target.getAttribute("data-corner");
+      if (corner) startGroupResize(corner, e);
+    }
+    overlay.addEventListener("pointerdown", onHandleDown, true);
+    overlay.addEventListener("mousedown", onHandleDown, true);
     appendEditorChromeNode(overlay);
     multiSelectionBoundsOverlay = overlay;
     return overlay;
@@ -12564,6 +12682,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   var FRAME_PRIMITIVE_SELECTOR = '[data-an-primitive="frame"]';
   var frameLabelRenderKey = "";
   var editingFrameLabel = false;
+  var finishFrameLabelEdit: ((commit: boolean) => void) | null = null;
   var frameLabelButtons = new Map<Element, HTMLElement>();
 
   function frameLabelRectAbove(frame: Element | null): DOMRect | null {
@@ -12617,7 +12736,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (editingFrameLabel) return;
     var frames = outermostFrameElements();
     var line = chromeLineScale();
-    var fontSize = 11 * line;
+    var fontSize = 13 * line;
     var labelHeight = 16 * line;
     var placements: {
       frame: Element;
@@ -12678,7 +12797,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         "max-width:" +
         placement.maxWidth +
         "px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" +
-        "pointer-events:auto;cursor:default;text-align:left;" +
+        "pointer-events:auto;cursor:default;text-align:left;font-weight:450;" +
         "font-size:" +
         fontSize +
         "px;line-height:" +
@@ -12716,13 +12835,36 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         input.setAttribute("data-agent-native-frame-label-input", "");
         input.setAttribute("aria-label", placement.text);
         input.value = placement.text;
+        var labelWidth = label.getBoundingClientRect().width;
+        var fieldInset = 6;
+        if (
+          !document.querySelector("style[data-agent-native-frame-label-style]")
+        ) {
+          var labelStyle = document.createElement("style");
+          labelStyle.setAttribute("data-agent-native-frame-label-style", "");
+          labelStyle.textContent =
+            "[data-agent-native-frame-label-input]::selection{background:color-mix(in srgb,var(--canvas-accent) 16%,transparent);color:inherit;}";
+          document.head.appendChild(labelStyle);
+        }
         input.style.cssText =
           label.style.cssText +
-          ";font-family:var(--font-family-sans);border:1px solid var(--canvas-accent);background:var(--canvas-field-background);color:var(--canvas-field-foreground);outline:none;";
+          ";font-family:var(--font-family-sans);font-weight:450;box-sizing:border-box;" +
+          "left:" +
+          (placement.left - fieldInset - 2) +
+          "px;width:" +
+          (labelWidth + fieldInset * 2 + 4) +
+          "px;field-sizing:content;min-width:" +
+          (labelWidth + fieldInset * 2 + 4) +
+          "px;padding:0 " +
+          fieldInset +
+          "px;border-radius:6px;" +
+          "border:2px solid var(--canvas-field-border);" +
+          "background:var(--canvas-field-background);color:var(--canvas-field-foreground);outline:none;";
         var finished = false;
         function finish(commit: boolean): void {
           if (finished) return;
           finished = true;
+          finishFrameLabelEdit = null;
           var name = input.value.trim();
           editingFrameLabel = false;
           frameLabelRenderKey = "";
@@ -12761,6 +12903,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         input.addEventListener("blur", function () {
           finish(true);
         });
+        finishFrameLabelEdit = finish;
         label.replaceWith(input);
         input.focus();
         input.select();
@@ -13404,6 +13547,68 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       : { move: "mousemove", up: "mouseup" };
   }
 
+  function isPrimaryDragPress(event: MouseEvent): boolean {
+    return (
+      event.button === 0 &&
+      (!(event instanceof PointerEvent) || !event.isTrusted || event.isPrimary)
+    );
+  }
+
+  function listenForTransformDrag(
+    start: MouseEvent,
+    onMove: (event: MouseEvent) => void,
+    onUp: (event: MouseEvent) => void,
+    cancel: () => boolean,
+  ): () => void {
+    var events = dragEventNames(start);
+    var pointerId = start instanceof PointerEvent ? start.pointerId : null;
+    var captureTarget = start.currentTarget as Element | null;
+    function ownsEvent(event: MouseEvent): boolean {
+      return (
+        pointerId === null || (event as PointerEvent).pointerId === pointerId
+      );
+    }
+    function move(event: MouseEvent) {
+      if (ownsEvent(event)) onMove(event);
+    }
+    function up(event: MouseEvent) {
+      if (ownsEvent(event)) onUp(event);
+    }
+    function interrupt() {
+      resetBridgeDragModifierStateOnCancel();
+      cancel();
+    }
+    function onBlur() {
+      if (editorWindowLostFocus()) interrupt();
+    }
+    function onVisibilityChange() {
+      if (document.visibilityState === "hidden") interrupt();
+    }
+    var stopPointerCancellation = listenForPointerDragCancellation(
+      pointerId,
+      interrupt,
+    );
+    document.addEventListener(events.move, move, true);
+    document.addEventListener(events.up, up, true);
+    window.addEventListener("blur", onBlur);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    if (pointerId !== null && start.isTrusted) {
+      captureTarget?.setPointerCapture(pointerId);
+    }
+    setActiveDragCancel(cancel, eventEpochMilliseconds(start));
+    return function cleanup() {
+      stopPointerCancellation();
+      document.removeEventListener(events.move, move, true);
+      document.removeEventListener(events.up, up, true);
+      window.removeEventListener("blur", onBlur);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      if (pointerId !== null && captureTarget?.hasPointerCapture(pointerId)) {
+        captureTarget.releasePointerCapture(pointerId);
+      }
+      clearActiveDragCancel(cancel);
+    };
+  }
+
   function bridgeGestureViewport() {
     var width = Math.max(
       1,
@@ -13844,7 +14049,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   function setSelectionOverlayResizeChromeVisible(visible: boolean): void {
     selectionOverlay
       .querySelectorAll(
-        "[data-agent-native-edge-handle],[data-agent-native-edit-handle],[data-agent-native-rotate-handle],[data-agent-native-radius-handle]",
+        "[data-agent-native-edge-handle],[data-agent-native-edit-handle],[data-agent-native-corner-mark],[data-agent-native-rotate-handle],[data-agent-native-radius-handle]",
       )
       .forEach(function (node) {
         if (!(node instanceof HTMLElement)) return;
@@ -15995,7 +16200,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var insetX = readPx(overlayStyle.borderLeftWidth);
     var insetY = readPx(overlayStyle.borderTopWidth);
     var line = chromeLineScale();
-    var size = 7 * line;
+    var size = 8 * line;
     var ends = { start: start, end: end };
     selectionOverlay
       .querySelectorAll("[data-agent-native-line-endpoint-handle]")
@@ -16005,7 +16210,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         if (!point || !(handle instanceof HTMLElement)) return;
         handle.style.width = size + "px";
         handle.style.height = size + "px";
-        handle.style.borderWidth = 1 * line + "px";
         handle.style.left = point.x - insetX - size / 2 + "px";
         handle.style.top = point.y - insetY - size / 2 + "px";
       });
@@ -16036,7 +16240,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (!radiusTransformInverse(boxToScreen)) return;
     e.preventDefault();
     e.stopPropagation();
-    var events = dragEventNames(e);
     var movesStart = end === "start";
     var original = {
       position: lineEl.style.position,
@@ -16170,10 +16373,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       refreshOverlays();
     }
     function cleanupLineEndpointDrag() {
-      document.removeEventListener(events.move, onMove, true);
-      document.removeEventListener(events.up, onUp, true);
+      stopListening();
       document.removeEventListener("keydown", onLineEndpointKeyDown, true);
-      clearActiveDragCancel(cancelLineEndpointDrag);
     }
     function cancelLineEndpointDrag() {
       cleanupLineEndpointDrag();
@@ -16239,10 +16440,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       recordSourceOwnership(lineEl);
       releaseLiveVisualEditOriginalStyles(lineEl);
     }
-    document.addEventListener(events.move, onMove, true);
-    document.addEventListener(events.up, onUp, true);
     document.addEventListener("keydown", onLineEndpointKeyDown, true);
-    setActiveDragCancel(cancelLineEndpointDrag);
+    var stopListening = listenForTransformDrag(
+      e,
+      onMove,
+      onUp,
+      cancelLineEndpointDrag,
+    );
   }
 
   function cornerRadiusMap(cs, width, height) {
@@ -16992,7 +17196,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     e.preventDefault();
     e.stopPropagation();
     if (e.stopImmediatePropagation) e.stopImmediatePropagation();
-    var events = dragEventNames(e);
     var dragEl = selectedEl;
     var originValue = handle.value;
     var spacingProperties = propertiesForSpacingHandle(handle);
@@ -17062,11 +17265,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     }
 
     function cleanupSpacingDrag() {
-      document.removeEventListener(events.move, onMove, true);
-      document.removeEventListener(events.up, onUp, true);
+      stopListening();
       document.removeEventListener("keydown", onKey, true);
       document.removeEventListener("keyup", onKey, true);
-      clearActiveDragCancel(cancelSpacingDrag);
     }
 
     function restoreSpacingDragValue() {
@@ -17182,11 +17383,14 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       positionOverlay(selectionOverlay, dragEl);
     }
 
-    document.addEventListener(events.move, onMove, true);
-    document.addEventListener(events.up, onUp, true);
     document.addEventListener("keydown", onKey, true);
     document.addEventListener("keyup", onKey, true);
-    setActiveDragCancel(cancelSpacingDrag);
+    var stopListening = listenForTransformDrag(
+      e,
+      onMove,
+      onUp,
+      cancelSpacingDrag,
+    );
   }
 
   function postTextContentChange(
@@ -18913,10 +19117,12 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var line = chromeLineScale();
     transformBadge.textContent = text;
     transformBadge.style.display = "block";
-    transformBadge.style.fontSize = 11 * line + "px";
-    transformBadge.style.padding = 3 * line + "px " + 5 * line + "px";
-    transformBadge.style.borderRadius = 4 * line + "px";
-    transformBadge.style.borderWidth = 1 * line + "px";
+    transformBadge.style.fontSize = "11px";
+    transformBadge.style.padding = "3px 5px";
+    transformBadge.style.borderRadius = "4px";
+    transformBadge.style.borderWidth = "1px";
+    transformBadge.style.transformOrigin = "0 0";
+    transformBadge.style.transform = "scale(" + line + ")";
     transformBadge.style.left = clientX + 12 * line + "px";
     transformBadge.style.top = clientY + 12 * line + "px";
   }
@@ -23761,15 +23967,23 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       text;
     if (key === sizeBadgeKey && sizeBadge.style.display === "block") return;
     sizeBadgeKey = key;
-    if (!sizeBadge.isConnected) appendEditorChromeNode(sizeBadge);
-    sizeBadge.textContent = text;
+    if (!sizeBadgeLayer.isConnected) appendEditorChromeNode(sizeBadgeLayer);
+    var dpr = window.devicePixelRatio || 1;
+    var centerX =
+      (Math.round(rect.left * dpr) + Math.round(rect.right * dpr)) / dpr / 2;
+    var top = Math.round(rect.bottom * dpr) / dpr + 6 * scale;
+    var height = 16 * scale;
+    sizeBadgeText.textContent = text;
+    sizeBadgeText.style.fontSize = 10 * scale + "px";
     sizeBadge.style.display = "block";
-    sizeBadge.style.borderRadius = 3 * scale + "px";
-    sizeBadge.style.padding = 2 * scale + "px " + 4 * scale + "px";
-    sizeBadge.style.fontSize = 10 * scale + "px";
-    sizeBadge.style.left = rect.left + rect.width / 2 + "px";
-    sizeBadge.style.top = rect.bottom + 6 * scale + "px";
-    sizeBadge.style.transform = "translateX(-50%)";
+    var width = sizeBadgeText.getComputedTextLength() + 8 * scale;
+    sizeBadgeText.setAttribute("x", String(centerX));
+    sizeBadgeText.setAttribute("y", String(top + height / 2 + 3.64 * scale));
+    sizeBadgeBox.setAttribute("x", String(centerX - width / 2));
+    sizeBadgeBox.setAttribute("y", String(top));
+    sizeBadgeBox.setAttribute("width", String(width));
+    sizeBadgeBox.setAttribute("height", String(height));
+    sizeBadgeBox.setAttribute("rx", String(2 * scale));
   }
 
   var textBaselineCanvas: CanvasRenderingContext2D | null = null;
@@ -23831,8 +24045,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       }
       node.style.left = lines[i].left + "px";
       node.style.width = Math.max(0, lines[i].right - lines[i].left) + "px";
-      node.style.top = lines[i].y - scale / 2 + "px";
-      node.style.height = scale + "px";
+      node.style.top = lines[i].y - 0.5 + "px";
+      node.style.height = "1px";
+      node.style.transform = "scaleY(" + scale + ")";
     }
   }
 
@@ -26823,7 +27038,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (isLayerInteractionBlocked(selectedEl)) return;
     e.preventDefault();
     e.stopPropagation();
-    var events = dragEventNames(e);
     var resizeEl = selectedEl;
     var originalInlinePosition = resizeEl.style.position;
     var originalInlineLeft = resizeEl.style.left;
@@ -27089,10 +27303,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       refreshOverlays();
     }
     function cleanupResizeDrag() {
-      document.removeEventListener(events.move, onMove, true);
-      document.removeEventListener(events.up, onUp, true);
+      stopListening();
       document.removeEventListener("keydown", onResizeKeyDown, true);
-      clearActiveDragCancel(cancelResizeDrag);
     }
     function cancelResizeDrag() {
       bridgeResizeController.cancel();
@@ -27232,10 +27444,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       }
       releaseLiveVisualEditOriginalStyles(resizeEl);
     }
-    document.addEventListener(events.move, onMove, true);
-    document.addEventListener(events.up, onUp, true);
     document.addEventListener("keydown", onResizeKeyDown, true);
-    setActiveDragCancel(cancelResizeDrag);
+    var stopListening = listenForTransformDrag(
+      e,
+      onMove,
+      onUp,
+      cancelResizeDrag,
+    );
   }
 
   function startGroupResize(handle, e) {
@@ -27244,7 +27459,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (members.length < 2) return;
     e.preventDefault();
     e.stopPropagation();
-    var events = dragEventNames(e);
     var groupLeft = Infinity;
     var groupTop = Infinity;
     var groupRight = -Infinity;
@@ -27481,10 +27695,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     }
 
     function cleanupGroupResizeDrag() {
-      document.removeEventListener(events.move, onMove, true);
-      document.removeEventListener(events.up, onUp, true);
+      stopListening();
       document.removeEventListener("keydown", onGroupResizeKeyDown, true);
-      clearActiveDragCancel(cancelGroupResizeDrag);
     }
 
     function cancelGroupResizeDrag() {
@@ -27578,10 +27790,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       });
     }
 
-    document.addEventListener(events.move, onMove, true);
-    document.addEventListener(events.up, onUp, true);
     document.addEventListener("keydown", onGroupResizeKeyDown, true);
-    setActiveDragCancel(cancelGroupResizeDrag);
+    var stopListening = listenForTransformDrag(
+      e,
+      onMove,
+      onUp,
+      cancelGroupResizeDrag,
+    );
   }
 
   function startRotate(e) {
@@ -27590,7 +27805,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (isLayerInteractionBlocked(selectedEl)) return;
     e.preventDefault();
     e.stopPropagation();
-    var events = dragEventNames(e);
     var rect = selectedEl.getBoundingClientRect();
     var center = {
       x: rect.left + rect.width / 2,
@@ -27633,10 +27847,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       refreshOverlays();
     }
     function cleanupRotateDrag() {
-      document.removeEventListener(events.move, onMove, true);
-      document.removeEventListener(events.up, onUp, true);
+      stopListening();
       document.removeEventListener("keydown", onRotateKeyDown, true);
-      clearActiveDragCancel(cancelRotateDrag);
     }
     function cancelRotateDrag() {
       cleanupRotateDrag();
@@ -27672,10 +27884,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       );
       recordSourceOwnership(rotateEl);
     }
-    document.addEventListener(events.move, onMove, true);
-    document.addEventListener(events.up, onUp, true);
     document.addEventListener("keydown", onRotateKeyDown, true);
-    setActiveDragCancel(cancelRotateDrag);
+    var stopListening = listenForTransformDrag(
+      e,
+      onMove,
+      onUp,
+      cancelRotateDrag,
+    );
   }
 
   function listenForPointerDragCancellation(
@@ -27721,7 +27936,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     }
     e.preventDefault();
     e.stopPropagation();
-    var events = dragEventNames(e);
     var radiusPointerId = activeRadiusPointerId;
     var cs = window.getComputedStyle(radiusEl);
     var cornerProperty =
@@ -27864,14 +28078,12 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       refreshOverlays();
     }
     function cleanupRadiusDrag() {
-      document.removeEventListener(events.move, onMove, true);
-      document.removeEventListener(events.up, onUp, true);
+      stopListening();
       document.removeEventListener("keydown", onRadiusKeyDown, true);
       removePointerCancelListeners();
       if (activeRadiusPointerId === radiusPointerId) {
         activeRadiusPointerId = null;
       }
-      clearActiveDragCancel(cancelRadiusDrag);
       hoveredRadiusHandleKey = activeRadiusHandleKey;
       activeRadiusHandleKey = "";
     }
@@ -27944,14 +28156,17 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       recordSourceOwnership(radiusEl);
       releaseLiveVisualEditOriginalStyles(radiusEl);
     }
-    document.addEventListener(events.move, onMove, true);
-    document.addEventListener(events.up, onUp, true);
     document.addEventListener("keydown", onRadiusKeyDown, true);
+    var stopListening = listenForTransformDrag(
+      e,
+      onMove,
+      onUp,
+      cancelRadiusDrag,
+    );
     removePointerCancelListeners = listenForPointerDragCancellation(
       radiusPointerId,
       cancelRadiusDrag,
     );
-    setActiveDragCancel(cancelRadiusDrag);
   }
 
   function startVectorRadiusDrag(handle, e) {
@@ -27969,8 +28184,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (!vertex) return;
     e.preventDefault();
     e.stopPropagation();
-    var events = dragEventNames(e);
-    var radiusPointerId = activeRadiusPointerId;
     var originalD = originalPath.getAttribute("d") || "";
     var originalRadiusAttribute = radiusEl.getAttribute(
       "data-an-corner-radius",
@@ -27985,7 +28198,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var startX = e.clientX;
     var startY = e.clientY;
     var radiusMoved = false;
-    var removePointerCancelListeners = function () {};
     activeRadiusHandleKey = String(handle);
     applySelectionHandleHitGeometry(radiusEl);
     refreshLiveVisualEditOriginalStyles(radiusEl);
@@ -27997,14 +28209,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       originalPath.setAttribute("d", rounded.d);
     }
     function cleanupVectorRadiusDrag() {
-      document.removeEventListener(events.move, onMove, true);
-      document.removeEventListener(events.up, onUp, true);
+      stopListening();
       document.removeEventListener("keydown", onRadiusKeyDown, true);
-      removePointerCancelListeners();
-      if (activeRadiusPointerId === radiusPointerId) {
-        activeRadiusPointerId = null;
-      }
-      clearActiveDragCancel(cancelVectorRadiusDrag);
       hoveredRadiusHandleKey = activeRadiusHandleKey;
       activeRadiusHandleKey = "";
     }
@@ -28076,14 +28282,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       recordSourceOwnership(radiusEl);
       releaseLiveVisualEditOriginalStyles(radiusEl);
     }
-    document.addEventListener(events.move, onMove, true);
-    document.addEventListener(events.up, onUp, true);
     document.addEventListener("keydown", onRadiusKeyDown, true);
-    removePointerCancelListeners = listenForPointerDragCancellation(
-      radiusPointerId,
+    var stopListening = listenForTransformDrag(
+      e,
+      onMove,
+      onUp,
       cancelVectorRadiusDrag,
     );
-    setActiveDragCancel(cancelVectorRadiusDrag);
   }
 
   function clearPendingShieldDrag() {
@@ -28614,24 +28819,63 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     return true;
   }
 
+  function startSelectionHandleDrag(e: MouseEvent): boolean {
+    if (!(e.target instanceof Element)) return false;
+    var target = e.target;
+    var spacingKey = target.getAttribute("data-spacing-key");
+    if (spacingKey) {
+      startSpacingDrag(spacingKey, e);
+      return true;
+    }
+    var lineEndpoint = target.getAttribute(
+      "data-agent-native-line-endpoint-handle",
+    );
+    if (lineEndpoint) {
+      startLineEndpointDrag(lineEndpoint, e);
+      return true;
+    }
+    var resizeHandle =
+      target.getAttribute("data-agent-native-edit-handle") ||
+      target.getAttribute("data-agent-native-edge-handle");
+    if (resizeHandle) {
+      startResize(resizeHandle, e);
+      return true;
+    }
+    var rotateHandle = target.getAttribute("data-agent-native-rotate-handle");
+    if (rotateHandle) {
+      startRotate(e);
+      return true;
+    }
+    var radiusHandle = target.getAttribute("data-agent-native-radius-handle");
+    if (radiusHandle) {
+      startRadiusDrag(radiusHandle, e);
+      return true;
+    }
+    return false;
+  }
+
   selectionOverlay.addEventListener(
     "pointerdown",
     function (e) {
-      if (readOnly || e.button !== 0) return;
+      if (readOnly || !isPrimaryDragPress(e)) return;
       if ((e.metaKey || e.ctrlKey) && spacingKeyFromTarget(e.target)) {
         beginPotentialShieldDrag(e);
         return;
       }
       if (rerouteStaleSelectionHandleHitToMove(e)) return;
       if (
-        e.pointerId !== undefined &&
-        e.target &&
-        e.target.getAttribute &&
+        e.target instanceof Element &&
+        (
+          e.target.getAttribute("data-agent-native-radius-handle") || ""
+        ).indexOf("vertex-") !== 0 &&
         e.target.getAttribute("data-agent-native-radius-handle")
       ) {
         activeRadiusPointerId = e.pointerId;
+        if (e.isTrusted) selectionOverlay.setPointerCapture(e.pointerId);
+        return;
       }
-      if (e.pointerId !== undefined && selectionOverlay.setPointerCapture) {
+      if (startSelectionHandleDrag(e)) return;
+      if (e.isTrusted) {
         selectionOverlay.setPointerCapture(e.pointerId);
       }
     },
@@ -28641,55 +28885,15 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   selectionOverlay.addEventListener(
     "mousedown",
     function (e) {
-      if (readOnly) return;
+      if (readOnly || e.button !== 0) return;
       if (selectionHandleMoveRerouted) {
         selectionHandleMoveRerouted = false;
         return;
       }
-      var spacingKey =
-        e.target &&
-        e.target.getAttribute &&
-        e.target.getAttribute("data-spacing-key");
-      if (spacingKey) {
-        startSpacingDrag(spacingKey, e);
-        return;
-      }
-      var lineEndpoint =
-        e.target &&
-        e.target.getAttribute &&
-        e.target.getAttribute("data-agent-native-line-endpoint-handle");
-      if (lineEndpoint) {
-        startLineEndpointDrag(lineEndpoint, e);
-        return;
-      }
-      var resizeHandle =
-        e.target &&
-        e.target.getAttribute &&
-        e.target.getAttribute("data-agent-native-edit-handle");
-      if (!resizeHandle && e.target && e.target.getAttribute) {
-        resizeHandle = e.target.getAttribute("data-agent-native-edge-handle");
-      }
-      if (resizeHandle) {
-        startResize(resizeHandle, e);
-        return;
-      }
-      var rotateHandle =
-        e.target &&
-        e.target.getAttribute &&
-        e.target.getAttribute("data-agent-native-rotate-handle");
-      if (rotateHandle) {
-        startRotate(e);
-        return;
-      }
-      var radiusHandle =
-        e.target &&
-        e.target.getAttribute &&
-        e.target.getAttribute("data-agent-native-radius-handle");
-      if (radiusHandle) {
-        startRadiusDrag(radiusHandle, e);
-        return;
-      }
-      startMove(e);
+      // A pointerdown-started drag already owns this press; the
+      // compatibility mousedown must not start a second concurrent drag.
+      if (activeDragCancel) return;
+      if (!startSelectionHandleDrag(e)) startMove(e);
     },
     true,
   );
@@ -30649,6 +30853,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           );
         }
       }
+      return;
+    }
+    if (e.data.type === "agent-native:commit-frame-label-edit") {
+      if (finishFrameLabelEdit) finishFrameLabelEdit(true);
       return;
     }
     if (e.data.type === "agent-native:cancel-text-edit") {

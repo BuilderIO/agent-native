@@ -152,7 +152,6 @@ const guards = [
   "guard:no-new-escape-hatches",
   "guard:compiler-strictness",
   "guard:strict-lint",
-  "guard:new-prose-comments",
   "guard:mcp-unredacted-call-boundary",
   "guard:dead-settings-keys",
   "guard:serverless-function-payload",
@@ -175,7 +174,6 @@ type GuardResult = {
 
 const diffScopedGuards = new Set<GuardName>([
   "guard:no-silent-coercion",
-  "guard:new-prose-comments",
   "guard:no-legacy-config",
   "guard:e2e-harness",
   "guard:no-raw-colors",

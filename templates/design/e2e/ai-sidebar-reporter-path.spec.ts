@@ -849,9 +849,9 @@ test("Design Home sends a 6 MB uploaded image through generation", async ({
 
   await page.goto(appPath("/home"), { waitUntil: "domcontentloaded" });
   const homeComposer = page.locator("[data-design-home-composer]");
-  await expect(homeComposer).toBeVisible({ timeout: 30_000 });
+  await expect(homeComposer).toBeVisible();
   const homePrompt = homeComposer.locator(".ProseMirror").last();
-  await expect(homePrompt).toBeVisible();
+  await expect(homePrompt).toBeVisible({ timeout: 30_000 });
   const imageInput = homeComposer.locator('input[type="file"][multiple]');
   await expect(imageInput).toHaveCount(1);
   const original = await makeImageFixture(page, 6_000_000);
@@ -1025,8 +1025,8 @@ test("Design Home preserves image pixels when a document crosses the upload limi
 
   await page.goto(appPath("/home"), { waitUntil: "domcontentloaded" });
   const homeComposer = page.locator("[data-design-home-composer]");
-  await expect(homeComposer).toBeVisible({ timeout: 30_000 });
   const homePrompt = homeComposer.locator(".ProseMirror").last();
+  await expect(homePrompt).toBeVisible({ timeout: 30_000 });
   const imageInput = homeComposer.locator('input[type="file"][multiple]');
   await expect(imageInput).toHaveCount(1);
   const image = await makeImageFixture(page, 500_000);

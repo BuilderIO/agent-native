@@ -132,11 +132,9 @@ it("leaves a thread someone else replied in to an editor", async () => {
 
 it("refuses a comment synced with Notion, which sync would bring back", async () => {
   const root = await comment(commenter, "Synced thread");
-  await dbModule
-    .getDb()
-    .update(dbModule.schema.documentComments)
-    .set({ notionCommentId: "notion-comment-1" })
-    .where(eq(dbModule.schema.documentComments.id, root.id));
+  const { changeDocumentComment } =
+    await import("../server/lib/document-comment-mirror.test-fixture.js");
+  await changeDocumentComment(root.id, { notionCommentId: "notion-comment-1" });
 
   await expect(remove(commenter, root.id)).rejects.toThrow(/Notion/);
   expect(await commentIds(root.id)).toEqual([root.id]);

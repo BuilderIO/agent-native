@@ -13,6 +13,18 @@ import {
 
 describe("explicitCanvasDimensionsFromPrompt", () => {
   it.each([
+    [
+      "Design one editable 420 × 300 train departures board for fictional Tidebank Station at 09:10.",
+      { width: 420, height: 300 },
+    ],
+    [
+      "Create a single 420 × 300 editable bar chart for fictional Tidebank Station.",
+      { width: 420, height: 300 },
+    ],
+    [
+      "Create a fixed 420x300 bar chart for Tidebank Station",
+      { width: 420, height: 300 },
+    ],
     ["Create an Instagram post at 1080×1080", { width: 1080, height: 1080 }],
     ["Make a 300x250 ad", { width: 300, height: 250 }],
     ["Create a screen at 1200x800", { width: 1200, height: 800 }],

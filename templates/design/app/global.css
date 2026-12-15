@@ -22,8 +22,15 @@
   --canvas-accent-strong: var(--fill-brand);
   --canvas-accent-contrast: var(--fg-on-brand);
   --canvas-selection: var(--fill-brand-subtle);
-  --canvas-field-background: var(--surface-raised);
-  --canvas-field-foreground: var(--fg-default);
+  --canvas-selection-label-ink: #357be0;
+  --canvas-selection-idle-label: #979797;
+  --canvas-field-background: #c0d9fe;
+  --canvas-field-border: #7aacf6;
+  --canvas-field-foreground: color-mix(
+    in srgb,
+    var(--canvas-accent) 22%,
+    black
+  );
 
   /* Canvas guides and device finishes carry their own color meanings. */
   --canvas-component: var(--canvas-component-line);
@@ -217,13 +224,6 @@ svg[data-design-icon] {
   background: var(--surface-raised);
   box-shadow: var(--shadow-4);
 }
-[data-design-ask-agent-bar]:not([data-design-image-mode])
-  [data-agent-composer-slot="root"] {
-  --agentkit-composer-editor-min-height: 1lh;
-  --agentkit-composer-editor-max-height: 6rem;
-  flex-flow: row wrap;
-  align-items: center;
-}
 [data-design-ask-agent-bar] .agent-builder-setup-card__panel {
   box-shadow: var(--shadow-4);
 }
@@ -231,19 +231,51 @@ svg[data-design-icon] {
   flex: 0 0 100%;
   padding: var(--space-2) var(--space-2) 0;
 }
-[data-design-ask-agent-bar]:not([data-design-image-mode])
-  [data-agent-composer-slot="editor-wrap"] {
-  flex: 1;
-  min-width: 0;
-  padding: var(--space-2) var(--space-3);
+
+/* The pill floats over the home backdrop, so it is frosted glass: translucent, blurred, and edged by a hairline. */
+[data-connect-to-your-agent-pill="hero"] > button {
+  background: color-mix(in srgb, var(--surface-raised) 52%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  backdrop-filter: blur(14px) saturate(1.5);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fg-default) 12%, transparent),
+    0 1px 2px color-mix(in srgb, black 6%, transparent),
+    0 6px 20px -8px color-mix(in srgb, black 22%, transparent);
 }
-[data-design-ask-agent-bar]:not([data-design-image-mode])
-  [data-agent-composer-slot="toolbar"] {
-  padding: 0 var(--space-2) 0 0;
+[data-connect-to-your-agent-pill="hero"] > button:hover {
+  background: color-mix(in srgb, var(--surface-raised) 72%, transparent);
 }
-[data-design-ask-agent-bar]:not([data-design-image-mode])
-  [data-agent-composer-slot="toolbar-spacer"] {
-  display: none;
+
+/* The Connect AI strip sits behind the composer, so it is recessed and its title is secondary. */
+html[data-app-theme="design"]
+  .agent-builder-setup-card--attached
+  .agent-builder-setup-card__panel {
+  background: color-mix(in srgb, var(--surface-raised) 45%, var(--surface-nav));
+}
+html[data-app-theme="design"] .agent-builder-setup-card--attached h3 {
+  color: var(--fg-muted);
+}
+html[data-app-theme="design"]
+  .agent-builder-setup-card--attached
+  .agent-builder-setup-card__panel {
+  padding-block-start: var(--space-1);
+  padding-block-end: calc(var(--space-1) + 1.875rem);
+}
+html[data-app-theme="design"]
+  .agent-builder-setup-card--attached
+  .agent-builder-setup-content
+  > div:first-child {
+  align-items: baseline;
+}
+html[data-app-theme="design"]
+  .agent-builder-setup-card--attached
+  .agent-builder-setup-card__copy {
+  min-block-size: 0;
+}
+html[data-app-theme="design"]
+  .agent-builder-setup-card--attached
+  [data-agent-builder-setup-slot="actions"] {
+  align-items: baseline;
 }
 
 /* Home hero: the greeting takes the display role from the desktop width up. */
@@ -265,6 +297,27 @@ svg[data-design-icon] {
   border-radius: var(--shape-panel);
   background: var(--surface-raised);
   box-shadow: var(--shadow-4);
+}
+
+/* Quick Actions sits above the toolbar, with no scrim to dim the canvas it acts on. */
+html[data-design-quick-actions] .design-command-menu {
+  top: auto;
+  bottom: calc(var(--design-quick-actions-bottom) + var(--space-2));
+  left: var(--design-quick-actions-left);
+  width: max(var(--design-quick-actions-width), 24rem);
+}
+
+html[data-design-quick-actions] .design-command-menu [cmdk-list] {
+  max-height: min(
+    20rem,
+    100dvh - var(--design-quick-actions-bottom) -
+      var(--design-column-head-height) - var(--space-2) - var(--space-6)
+  );
+}
+
+/* The dialog sets the scrim's color inline, so only !important overrides it. */
+html[data-design-quick-actions] div:has(+ .design-command-menu) {
+  background-color: transparent !important;
 }
 
 .design-command-menu {
@@ -357,4 +410,139 @@ svg[data-design-icon] {
       color: GrayText;
     }
   }
+}
+
+/* Tool glyphs fill the 32px targets at 20px. Scoped to the tool groups so the zoom chevron and mode icons keep the part's 16px; it sets the part's private variable because the public token is resolved on the toolbar, above the groups. */
+[data-design-bottom-toolbar] [data-design-toolbar-group] {
+  --_toolbar-icon-size: 20px;
+}
+
+[data-design-bottom-toolbar] svg[viewBox="0 0 15 15"] {
+  padding: 0;
+}
+
+/* Some Radix glyphs carry their ink off-centre in the 15px grid; each is shifted by its measured offset. */
+[data-design-bottom-toolbar] svg[data-toolbar-nudge="cursor"] {
+  translate: -0.67px 0;
+}
+[data-design-bottom-toolbar] svg[data-toolbar-nudge="comment"] {
+  translate: 0 -1.33px;
+}
+[data-design-bottom-toolbar] svg[data-toolbar-nudge="play"] {
+  translate: -0.5px 0;
+}
+[data-design-bottom-toolbar] svg[data-toolbar-nudge="pencil"] {
+  translate: -0.53px 0.53px;
+}
+
+/* A separator needs more room than the 4px between buttons, or it reads as a gap rather than a divider. */
+[data-design-bottom-toolbar] [data-design-toolbar-separator] {
+  margin-inline: var(--space-1);
+}
+
+[data-pixel-grid] {
+  mix-blend-mode: multiply;
+}
+:where(.dark) [data-pixel-grid] {
+  mix-blend-mode: screen;
+}
+
+[data-review-click-plane] {
+  cursor:
+    url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='-2%20-2%2019%2019'%3E%3Cg%20transform='matrix%28-1%200%200%201%2015%200%29'%3E%3Cpath%20d='M2.49999%202.00002L12.5%202C13.8807%202%2015%203.11929%2015%204.5V9.50003C15%2010.8807%2013.8807%2012%2012.5%2012H11V14.5C11%2014.7022%2010.8782%2014.8845%2010.6913%2014.9619C10.5045%2015.0393%2010.2894%2014.9965%2010.1464%2014.8536L7.29292%2012H2.5C1.11929%2012%200%2010.8807%200%209.50003V4.50002C0%203.11931%201.11928%202.00003%202.49999%202.00002Z'%20fill='white'%20stroke='white'%20stroke-width='2.4'%20stroke-linejoin='round'/%3E%3Cpath%20d='M2.49999%202.00002L12.5%202C13.8807%202%2015%203.11929%2015%204.5V9.50003C15%2010.8807%2013.8807%2012%2012.5%2012H11V14.5C11%2014.7022%2010.8782%2014.8845%2010.6913%2014.9619C10.5045%2015.0393%2010.2894%2014.9965%2010.1464%2014.8536L7.29292%2012H2.5C1.11929%2012%200%2010.8807%200%209.50003V4.50002C0%203.11931%201.11928%202.00003%202.49999%202.00002ZM12.5%203L2.5%203.00002C1.67157%203.00002%201%203.6716%201%204.50002V9.50003C1%2010.3285%201.67157%2011%202.5%2011H7.50003C7.63264%2011%207.75982%2011.0527%207.85358%2011.1465L10%2013.2929V11.5C10%2011.2239%2010.2239%2011%2010.5%2011H12.5C13.3284%2011%2014%2010.3285%2014%209.50003V4.5C14%203.67157%2013.3284%203%2012.5%203Z'%20fill='black'%20fill-rule='evenodd'/%3E%3C/g%3E%3C/svg%3E")
+      9 21,
+    crosshair;
+}
+
+[data-design-tool-hint] {
+  inline-size: min(100%, 28rem);
+}
+[data-design-tool-hint] > :last-child {
+  margin-inline-start: auto;
+}
+
+[data-app-theme="design"] :is(.agent-layout-shell, .agent-sidebar-shell) {
+  --agent-native-raised-radius: 0px;
+}
+
+/* Icons read the gray ramp and text reads the foreground tokens, so one emphasis is one color. */
+html:root[data-app-theme="design"]:not([data-palette], [data-palette] *) {
+  --gray-11: var(--fg-muted);
+  --gray-12: var(--fg-default);
+}
+
+/* A field's outline is drawn at half a pixel in a color that holds 3:1 against its surface, so it reads light on a 2x screen. */
+html[data-app-theme="design"] {
+  --design-field-outline: color-mix(
+    in oklab,
+    var(--fg-default) 45%,
+    var(--surface-nav)
+  );
+  --input-outline-width: 0.5px;
+  --input-outline-color: var(--design-field-outline);
+  --select-outline-width: 0.5px;
+  --select-outline-color: var(--design-field-outline);
+  --text-area-outline-width: 0.5px;
+  --text-area-outline-color: var(--design-field-outline);
+  --design-button-outline: color-mix(
+    in oklab,
+    var(--fg-default) 50%,
+    var(--surface-raised)
+  );
+}
+
+/* A gray outline button is a control's boundary, so it holds 3:1 like a field. */
+/* guard:allow-part-class sets only the part's own outline inputs, and only on gray outline buttons so accent-colored ones keep their tint */
+.button[data-variant="outline"][data-color="gray"] {
+  --button-outline-width: 0.5px;
+  --button-outline-color: var(--design-button-outline);
+}
+
+/* Dark fields and segment tracks share one lifted fill; the selected segment drops back to the panel tone. */
+:where(.dark)[data-app-theme="design"],
+:where(.dark) [data-app-theme="design"] {
+  --input-background: var(--gray-3);
+  --select-background: var(--gray-3);
+  --text-area-background: var(--gray-3);
+  --design-field-outline: color-mix(
+    in oklab,
+    var(--fg-default) 26%,
+    var(--surface-nav)
+  );
+  --segmented-control-selected-fill: var(--surface-nav);
+  --design-button-outline: color-mix(
+    in oklab,
+    var(--fg-default) 34%,
+    var(--surface-raised)
+  );
+  --progress-indicator-color: color-mix(
+    in oklab,
+    var(--fg-brand) 55%,
+    var(--accent-solid)
+  );
+}
+
+html[data-app-theme="design"]
+  .agent-template-preview-dialog[data-starting-style],
+html[data-app-theme="design"]
+  .agent-template-preview-dialog[data-ending-style] {
+  opacity: 1;
+  scale: 1;
+  transition: none;
+}
+
+html[data-app-theme="design"]
+  .agent-template-preview-dialog[data-size="large"] {
+  width: min(60rem, calc(100vw - 3rem));
+  max-width: min(60rem, calc(100vw - 3rem)) !important;
+  height: min(72dvh, 40rem);
+}
+
+/* guard:allow-part-class the template preview dims and blurs the page more than the default backdrop */
+html[data-app-theme="design"]
+  :has(> .agent-template-preview-dialog)
+  > .dialog-backdrop {
+  background-color: color-mix(in oklab, var(--gray-12) 42%, transparent);
+  backdrop-filter: blur(4px);
+  transition: none;
 }

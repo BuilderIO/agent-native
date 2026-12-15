@@ -1417,22 +1417,12 @@
   white-space: normal !important;
 }
 
-.plan-diagram-frame
-  :is(
-    .diagram-panel,
-    .diagram-card,
-    .diagram-node,
-    .diagram-box,
-    [class*="card"],
-    [class*="panel"],
-    [class*="box"]
-  )
-  :is(h1, h2, h3, p, small, strong, span, li) {
-  max-width: 100%;
-  overflow-wrap: anywhere !important;
-  word-break: break-word;
-  white-space: normal !important;
-}
+/*
+ * The rules for what sits inside a box or pill (its labels, its children) live
+ * in DIAGRAM_DESCENDANT_CSS in blocks/library/diagram.tsx, which renders them
+ * with each diagram: a class-fragment test like `[class*="pill"] > *` here made
+ * every class change on any page restyle the changed element's whole subtree.
+ */
 
 .plan-diagram-frame :is(.diagram-node, .diagram-box, [class*="box"]) {
   padding: 8px 12px;
@@ -1504,15 +1494,6 @@
   text-align: center;
   white-space: normal !important;
   word-break: break-word;
-}
-
-.plan-diagram-frame
-  :is(.diagram-pill, [class*="pill"], [class*="badge"], [class*="chip"])
-  > * {
-  min-width: 0;
-  max-width: 100%;
-  overflow-wrap: anywhere !important;
-  white-space: normal !important;
 }
 
 .plan-diagram-frame :is(.diagram-accent, .diagram-pill.accent) {

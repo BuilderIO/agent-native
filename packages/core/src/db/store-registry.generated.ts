@@ -195,6 +195,11 @@ export const FRAMEWORK_STORES: ReadonlyArray<
     () => import("../extensions/store.js").then((m) => m.extensionsStore),
   ],
   [
+    "framework_cache",
+    () =>
+      import("../cache/postgres-driver.js").then((m) => m.frameworkCacheStore),
+  ],
+  [
     "identity_links",
     () =>
       import("../integrations/identity-links-store.js").then(

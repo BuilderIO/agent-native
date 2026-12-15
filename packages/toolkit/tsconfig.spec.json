@@ -75,6 +75,9 @@
       "@agent-native/toolkit/markdown-block-split": [
         "./src/markdown-block-split.ts"
       ],
+      "@agent-native/toolkit/markdown-splice": [
+        "./src/markdown-splice/index.ts"
+      ],
       "@agent-native/toolkit/app/auth": ["./src/app/auth/index.ts"],
       "@agent-native/toolkit/app/auth/server": ["./src/app/auth/server.ts"],
       "@agent-native/toolkit/app/blocks": ["./src/app/blocks/index.ts"],
