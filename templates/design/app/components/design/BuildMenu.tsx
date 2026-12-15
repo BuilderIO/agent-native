@@ -91,6 +91,10 @@ export function BuildMenu({
     unconfirmed: t("designEditor.build.statusFailed"),
     error: t("designEditor.build.statusFailed"),
   };
+  const statusOf = (change: PendingChange) => {
+    const sent = buildQuery?.statusByKey[changeKey(change)];
+    return sent ? statusLabel[sent] : t("designEditor.build.statusNotSent");
+  };
   const dismiss = (change: PendingChange) => {
     if (!pending.dismiss(change))
       toast.add({
@@ -159,6 +163,12 @@ export function BuildMenu({
                       {change.after}
                     </>
                   )}
+                </span>
+                <span
+                  className="shrink-0 text-muted-foreground"
+                  data-testid="design-build-change-status"
+                >
+                  {statusOf(change)}
                 </span>
                 {change.scope === "all-copies" ? null : (
                   <span className="shrink-0 rounded-sm bg-muted px-1 text-muted-foreground">

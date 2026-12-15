@@ -18,6 +18,8 @@ import {
 } from "@agent-native/toolkit/ui/base-ui/menu";
 import { useState } from "react";
 
+export type RefreshChoice = "keep" | "replace" | "new";
+
 export function FrameChangeMenu({
   unknown,
   onView,
@@ -25,10 +27,10 @@ export function FrameChangeMenu({
 }: {
   unknown: boolean;
   onView: () => void;
-  onRefresh?: (() => void) | undefined;
+  onRefresh?: ((choice: RefreshChoice) => void) | undefined;
 }) {
   const t = useT();
-  const [confirming, setConfirming] = useState(false);
+  const [confirmingReplace, setConfirmingReplace] = useState(false);
   const stop = (event: { preventDefault(): void; stopPropagation(): void }) => {
     event.preventDefault();
     event.stopPropagation();
@@ -69,27 +71,43 @@ export function FrameChangeMenu({
           <MenuItem onClick={onView}>
             {t("designEditor.interactCapture.openInInteract")}
           </MenuItem>
-          {onRefresh ? (
-            <MenuItem onClick={() => setConfirming(true)}>
-              {t("designEditor.interactCapture.refreshFrame")}
-            </MenuItem>
-          ) : null}
+          {onRefresh
+            ? [
+                <MenuItem key="keep" onClick={() => onRefresh("keep")}>
+                  {t("designEditor.interactCapture.refreshKeep")}
+                </MenuItem>,
+                <MenuItem
+                  key="replace"
+                  onClick={() => setConfirmingReplace(true)}
+                >
+                  {t("designEditor.interactCapture.refreshReplace")}
+                </MenuItem>,
+                <MenuItem key="new" onClick={() => onRefresh("new")}>
+                  {t("designEditor.interactCapture.refreshNew")}
+                </MenuItem>,
+              ]
+            : null}
         </MenuPopup>
       </Menu>
-      <AlertDialog open={confirming} onOpenChange={setConfirming}>
+      <AlertDialog open={confirmingReplace} onOpenChange={setConfirmingReplace}>
         <AlertDialogPopup>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              {t("designEditor.interactCapture.refreshFrame")}
+              {t("designEditor.interactCapture.replaceConfirmTitle")}
             </AlertDialogTitle>
             <AlertDialogDescription>
-              {t("designEditor.interactCapture.refreshFrameWarning")}
+              {t("designEditor.interactCapture.replaceConfirmDescription")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
-            <AlertDialogAction onClick={onRefresh}>
-              {t("designEditor.interactCapture.refreshFrame")}
+            <AlertDialogCancel>{t("home.cancel")}</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => {
+                setConfirmingReplace(false);
+                onRefresh?.("replace");
+              }}
+            >
+              {t("designEditor.interactCapture.refreshReplaceAction")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogPopup>

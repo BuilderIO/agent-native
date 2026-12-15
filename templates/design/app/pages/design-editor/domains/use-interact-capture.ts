@@ -30,10 +30,12 @@ import { itemAt } from "@shared/item-at";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import type { InteractCaptureTarget } from "@/components/design/editor/DesignBottomToolbar";
+import type { RefreshChoice } from "@/components/design/FrameChangeMenu";
 import {
   isDesignHotkeyBlockedByOpenLayer,
   isDesignHotkeyEditableTarget,
 } from "@/hooks/useDesignHotkeys";
+import { sendToDesignAgentChat } from "@/lib/agent-chat";
 import { trackDesignRelay } from "@/lib/design-relay-tracking";
 import { resolveCodeLayerTargetFromBridge } from "@/pages/design-editor/code-layer-state";
 
@@ -219,9 +221,11 @@ export function useInteractCapture({
   showOnCanvas,
   refreshFrame = null,
   pendingRefreshId = null,
+  pendingRefreshChoice = "keep",
   onPendingRefreshStarted,
 }: {
   pendingRefreshId?: string | null;
+  pendingRefreshChoice?: RefreshChoice;
   onPendingRefreshStarted?: () => void;
   refreshFrame?: {
     id: string;
@@ -374,7 +378,12 @@ export function useInteractCapture({
       frame: HTMLIFrameElement,
       sourceFileId: string,
       mode: InteractCaptureMode,
-      refreshing?: { id: string; name: string; buildBatchId?: string },
+      refreshing?: {
+        id: string;
+        name: string;
+        buildBatchId?: string;
+        discardEdits?: boolean;
+      },
     ) => {
       const { t } = latestRef.current;
       if (!designId) return;
@@ -427,6 +436,7 @@ export function useInteractCapture({
           mode,
           ...(result.app ? { app: result.app } : {}),
           ...(refreshing ? { refreshFrameId: refreshing.id } : {}),
+          ...(refreshing?.discardEdits ? { discardEdits: true } : {}),
           ...(refreshing?.buildBatchId
             ? { buildBatchId: refreshing.buildBatchId }
             : {}),
@@ -455,6 +465,28 @@ export function useInteractCapture({
             : {}),
         });
         if (refreshing) {
+          const unplaced = saved.build?.unplaced ?? [];
+          if (unplaced.length > 0) {
+            const edits = unplaced
+              .map(
+                (edit) =>
+                  `${edit.nodeId} ${edit.property}: "${edit.before}" → "${edit.after}"`,
+              )
+              .join("\n");
+            toast.add({
+              color: "warning",
+              title: t("designEditor.interactCapture.refreshUnplaced", {
+                name: refreshing.name,
+              }),
+            });
+            sendToDesignAgentChat({
+              message: t("designEditor.interactCapture.refreshUnplacedPrompt", {
+                name: refreshing.name,
+                edits,
+              }),
+              submit: true,
+            });
+          }
           addShowOnCanvasToast(
             refreshing.id,
             saved.build
@@ -509,7 +541,7 @@ export function useInteractCapture({
   );
 
   const capture = useCallback(
-    (target: InteractCaptureTarget) => {
+    (target: InteractCaptureTarget, choice: RefreshChoice = "keep") => {
       if (!canEditDesign) return;
       if (refuseUnsupported()) return;
       if (capturing) return;
@@ -531,7 +563,16 @@ export function useInteractCapture({
         return;
       }
       if (target === "refresh") {
-        if (refreshFrame) {
+        if (!refreshFrame) return;
+        if (choice === "new") {
+          void saveCapture(frame, screenId, refreshFrame.mode);
+        } else if (choice === "replace") {
+          void saveCapture(frame, screenId, refreshFrame.mode, {
+            id: refreshFrame.id,
+            name: refreshFrame.name,
+            discardEdits: true,
+          });
+        } else {
           void saveCapture(frame, screenId, refreshFrame.mode, refreshFrame);
         }
         return;
@@ -559,8 +600,13 @@ export function useInteractCapture({
   useEffect(() => {
     if (!readyForPendingRefresh) return;
     onPendingRefreshStarted?.();
-    capture("refresh");
-  }, [readyForPendingRefresh, capture, onPendingRefreshStarted]);
+    capture("refresh", pendingRefreshChoice);
+  }, [
+    readyForPendingRefresh,
+    capture,
+    pendingRefreshChoice,
+    onPendingRefreshStarted,
+  ]);
 
   const resolvePick = useCallback(
     async (

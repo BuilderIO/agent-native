@@ -623,7 +623,7 @@ const VECTOR_EDIT_HIT_RADIUS_SCREEN_PX = 8;
 
 import { GENERATED_FRAME_GAP } from "@shared/canvas-dimensions";
 
-import { FrameChangeMenu } from "./FrameChangeMenu";
+import { FrameChangeMenu, type RefreshChoice } from "./FrameChangeMenu";
 import { GENERATING_PREVIEW_DEFAULT_SIZE } from "./GeneratingDesignPreview";
 import {
   GeneratingScreenGhost,
@@ -15354,7 +15354,9 @@ interface ScreenProps {
   appFramePreview?: AppFramePreview | undefined;
   appFramePending?: number | "unknown" | undefined;
   onOpenAppFrame?: ((screenId: string) => void) | undefined;
-  onRefreshAppFrame?: ((screenId: string) => void) | undefined;
+  onRefreshAppFrame?:
+    | ((screenId: string, choice: RefreshChoice) => void)
+    | undefined;
   readOnly: boolean;
   isDirectlyHovered: boolean;
   isFileDragOver: boolean;
@@ -15925,7 +15927,7 @@ const Screen = memo(function Screen({
                   onView={() => onOpenAppFrame(screen.id)}
                   onRefresh={
                     onRefreshAppFrame
-                      ? () => onRefreshAppFrame(screen.id)
+                      ? (choice) => onRefreshAppFrame(screen.id, choice)
                       : undefined
                   }
                 />
