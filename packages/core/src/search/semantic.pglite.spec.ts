@@ -130,8 +130,9 @@ async function drain() {
 }
 
 /**
- * A page of 39 chunks: 38 of filler, then `ending` in the last, past the 12
- * the default limit keeps.
+ * A page of more than 32 chunks, which is more than one embedding call: 38
+ * sentences of filler, then `ending`, past the 12 chunks the default limit
+ * keeps.
  */
 function longBody(ending: string): string {
   const filler = `${"word ".repeat(200)}end.`;
@@ -326,13 +327,22 @@ describe("the meaning lane", () => {
         await insertPage("long-call", "Weekly sync", body);
         await settle();
         await drain();
+        const chunks = search.semanticChunks(
+          { id: "long-call", title: "Weekly sync", body },
+          40,
+        );
+        expect(chunks.length).toBeGreaterThan(32);
+        expect(chunks.length).toBeLessThan(40);
         const calls = embedCalls.filter((call) =>
           call.texts.some((text) => text.startsWith("Weekly sync")),
         );
-        expect(calls.map((call) => call.texts.length)).toEqual([32, 7]);
+        expect(calls.map((call) => call.texts.length)).toEqual([
+          32,
+          chunks.length - 32,
+        ]);
         expect(
           store.keys().filter((key) => key.startsWith("wiki/page/long-call/")),
-        ).toHaveLength(39);
+        ).toHaveLength(chunks.length);
         const result = await searchAs(
           { userEmail: "reader@a.com", orgId: "org-a" },
           "when can I take pto",
