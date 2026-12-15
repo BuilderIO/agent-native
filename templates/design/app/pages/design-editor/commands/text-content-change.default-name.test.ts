@@ -387,3 +387,23 @@ describe("runTextContentChange after the selection moved on", () => {
     expect(state.layerIds).toEqual([otherId]);
   });
 });
+
+describe("runTextContentChange on text from data", () => {
+  it("applies the edit instead of refusing it", () => {
+    const content = `<body><div data-agent-native-node-id="t1" data-agent-native-text-from-data="ds.title">Old</div></body>`;
+    const { args, getContent } = buildArgs(content, false);
+
+    const result = runTextContentChange(
+      args,
+      `[data-agent-native-node-id="t1"]`,
+      "New",
+    );
+
+    expect(result).toBe("accepted");
+    expect(
+      new DOMParser()
+        .parseFromString(getContent(), "text/html")
+        .querySelector(`[data-agent-native-node-id="t1"]`)?.textContent,
+    ).toBe("New");
+  });
+});

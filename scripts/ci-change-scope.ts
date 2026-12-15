@@ -813,6 +813,8 @@ const CORE_INTEGRATION_PATH_PREFIXES = [
 
 const CORE_INTEGRATION_RUNTIME_FILES = new Set([
   "packages/core/src/application-state/store.ts",
+  "packages/core/src/collab/storage.ts",
+  "packages/core/src/collab/ydoc-manager.ts",
   "packages/core/src/client/route-chunk-recovery.ts",
   "packages/core/src/client/session-replay-iframe.e2e-host.tsx",
   "packages/core/src/extensions/session-replay-iframe.ts",
@@ -836,6 +838,7 @@ const CORE_INTEGRATION_RUNTIME_FILES = new Set([
 
 const CORE_INTEGRATION_TEST_FILES = new Set([
   "packages/core/src/provider-api/write-queue.postgres.integration.test.ts",
+  "packages/core/src/collab/ydoc-manager.postgres.integration.test.ts",
   "packages/core/src/agent/engine/translate-ai-sdk.integration.spec.ts",
   "packages/core/src/agent/run-loop-with-resume.integration.spec.ts",
   "packages/core/src/agent/run-store.fencing.postgres.integration.spec.ts",

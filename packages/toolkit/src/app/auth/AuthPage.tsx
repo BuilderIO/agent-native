@@ -1871,6 +1871,26 @@ export function AuthPage(props: AuthPageProps) {
     workspaceGatewayReturnOrigin,
   ]);
 
+  const providerHintConsumed = React.useRef(false);
+  React.useEffect(() => {
+    if (providerHintConsumed.current || typeof window === "undefined") return;
+    if (!isAgentNativeDesktop()) return;
+    const url = new URL(window.location.href);
+    const hint = url.searchParams.get("signin_provider");
+    if (!hint) return;
+    const start =
+      hint === "google" && showGoogle
+        ? startGoogle
+        : hint === "chatgpt" && showChatgpt
+          ? startChatgpt
+          : null;
+    if (!start || !builderSignup) return;
+    providerHintConsumed.current = true;
+    url.searchParams.delete("signin_provider");
+    window.history.replaceState(window.history.state, "", url.toString());
+    void start();
+  }, [builderSignup, showChatgpt, showGoogle, startChatgpt, startGoogle]);
+
   const handleLocalDev = React.useCallback(async () => {
     if (localDevBusy) return;
     setLocalDevBusy(true);

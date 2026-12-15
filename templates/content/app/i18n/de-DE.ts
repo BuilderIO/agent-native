@@ -1824,6 +1824,8 @@ const exactEnglish = {
       "Der Text wurde nach dem Annehmen bearbeitet, daher bleibt der Vorschlag angenommen. Ändere den Text selbst zurück.",
     suggestionUndoAcceptDecidedAgain:
       "Er wurde seitdem erneut geöffnet oder angenommen und bleibt daher, wie er ist.",
+    suggestionRedoAcceptChanged:
+      "Er wurde nach dem Rückgängigmachen des Annehmens geändert und bleibt daher, wie er ist.",
     suggestionDecisionReverted:
       "Er ist wieder offen. Alles, was Sie seitdem eingegeben haben, bleibt erhalten.",
     proposalDecisionReverted:

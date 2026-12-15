@@ -1320,7 +1320,7 @@ export default {
         "Refreshed {{name}}: {{landed}} landed, {{missed}} missed",
       pending: "{{count}} pending",
       pendingHint:
-        "Edits on this frame that aren't in the code yet. Build them from the Build menu.",
+        "Edited on the canvas. These edits aren't in the app's code.",
       codeChanged: "Code changed",
       codeChangedHint:
         "An agent changed this frame's code. Open it in Interact, or refresh the canvas copy.",
@@ -1334,9 +1334,17 @@ export default {
       originWidth: "{{width}} px wide",
       askAgent: "Ask the agent",
       openInInteract: "Open in Interact",
-      refreshFrame: "Refresh from app",
-      refreshFrameWarning:
-        "Replaces this frame with the app's current page. Edits made on the canvas copy may be lost.",
+      refreshKeep: "Keep my edits",
+      refreshReplace: "Replace with the new capture",
+      refreshNew: "Capture as a new frame",
+      replaceConfirmTitle: "Remove your edits on this frame?",
+      replaceConfirmDescription:
+        "Replacing it with the new capture discards the edits you made here. This can't be undone.",
+      refreshReplaceAction: "Replace",
+      refreshUnplaced:
+        "Some edits on {{name}} couldn't be carried over. The agent is placing them.",
+      refreshUnplacedPrompt:
+        "Refreshing {{name}} couldn't place these edits on the new capture. Place each one on that frame with edit-design, then tell me what you did:\n{{edits}}",
       deleteFrame: "Delete frame",
       captured: "Captured to the canvas as {{name}}",
       showOnCanvas: "Show on canvas",
@@ -1692,16 +1700,18 @@ export default {
         "{{landed}} landed, {{missed}} missed, {{waiting}} waiting for refresh",
       files: "Changed files: {{files}}",
       filesUnknown: "Which files changed isn't known",
-      statusLanded: "Landed",
-      statusMissed: "Didn't land",
-      statusSent: "Waiting for refresh",
+      statusLanded: "In code",
+      statusMissed: "Not found",
+      statusSent: "Sent",
+      statusNotSent: "Not sent",
       statusFailed: "Not applied",
-      switchTitle: "Leave with unbuilt changes?",
-      switchDescription: "Changes not in the app's code yet: {{count}}.",
-      stay: "Stay",
       discard: "Discard",
-      textFromData: "This text comes from data. Ask the agent to change it.",
-      askAgent: "Ask agent",
+      checkAppTitle: "Retry this change?",
+      checkAppDescription:
+        "Builder may still be applying this change. Check the app first.",
+      checkAppCancel: "Cancel",
+      textFromData:
+        "This text comes from data. Build will change it where that data is defined.",
     },
     signUpToSave: "Sign up",
     signUpToSaveDescription:
@@ -1742,6 +1752,10 @@ export default {
       askAgent: "Ask agent",
       more: "More tools",
       options: "{{tool}} options",
+    },
+    orgAutoSwitch: {
+      switched: "Switched to {{org}}",
+      failed: "Could not switch organization",
     },
     toolHint: {
       done: "Done",

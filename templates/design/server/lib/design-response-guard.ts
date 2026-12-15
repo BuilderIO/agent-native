@@ -1,3 +1,4 @@
+import { captureTarget } from "@agent-native/core/design-harness";
 import {
   DEFAULT_LOCALE,
   type BuiltinLocaleCode,
@@ -10,7 +11,6 @@ import type {
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { splitAgentChatContextFromMessage } from "@agent-native/core/shared";
 
-import { captureTarget } from "../../shared/design-harness/verification.js";
 import {
   DESIGN_OUTPUT_ACTIONS,
   isAssetsImageTool,

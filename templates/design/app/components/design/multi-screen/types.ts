@@ -23,6 +23,7 @@ import type {
   IframeHotkeyPayload,
   IframeImagePastePayload,
 } from "../design-canvas/iframe-events";
+import type { RefreshChoice } from "../FrameChangeMenu";
 import type {
   DeviceFrameType,
   ElementInfo,
@@ -201,7 +202,7 @@ export interface MultiScreenCanvasProps {
   appFrameLabels?: Record<string, AppFrameLabel>;
   pendingCountsByScreenId?: PendingCounts;
   onOpenAppFrame?: (screenId: string) => void;
-  onRefreshAppFrame?: (screenId: string) => void;
+  onRefreshAppFrame?: (screenId: string, choice: RefreshChoice) => void;
   interactMode?: boolean;
   interactScreenId?: string | null;
   focusedInteractViewport?: { width: number; height: number } | null;

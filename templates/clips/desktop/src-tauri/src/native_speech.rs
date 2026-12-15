@@ -1055,6 +1055,41 @@ pub(crate) mod macos {
         Ok(Some((device.clone(), object_id)))
     }
 
+    /// The microphone a running meeting capture should be on now, by the
+    /// rules `resolve_capture_device` used when it opened: the chosen
+    /// microphone while it is connected, otherwise the input used when none
+    /// is chosen, then the Mac's default input.
+    pub(crate) fn current_capture_target(
+        device_id: Option<&str>,
+        device_label: Option<&str>,
+    ) -> Option<AudioInputDevice> {
+        let device_id = device_id.map(str::trim).filter(|value| !value.is_empty());
+        let device_label = device_label
+            .map(str::trim)
+            .filter(|value| !value.is_empty());
+        let devices = AudioInputDevice::list();
+        device_id
+            .and_then(|id| devices.iter().find(|device| device.id == id))
+            .or_else(|| {
+                device_label.and_then(|label| {
+                    devices
+                        .iter()
+                        .find(|device| names_match(&device.name, label))
+                })
+            })
+            .or_else(|| {
+                unselected_input(
+                    &devices,
+                    |device| device.is_default,
+                    |device| is_built_in_input_name(&device.name),
+                    is_bluetooth_input,
+                )
+            })
+            .or_else(|| devices.iter().find(|device| device.is_default))
+            .cloned()
+            .or_else(AudioInputDevice::default_device)
+    }
+
     fn configure_engine_input_device(
         engine: &AVAudioEngine,
         device_id: Option<&str>,
@@ -1505,7 +1540,7 @@ pub(crate) mod macos {
         callback_finished.store(true, Ordering::SeqCst);
     }
 
-    fn ns_error_message(err: &NSError) -> String {
+    pub(super) fn ns_error_message(err: &NSError) -> String {
         // SAFETY: `localizedDescription` always returns a non-nil NSString
         // per Apple's docs.
         let desc: Retained<NSString> = unsafe { objc2::msg_send![err, localizedDescription] };

@@ -443,18 +443,25 @@ export function databaseItemPreviewFallbackAfterBulkDelete<
   const previewIndex = items.findIndex(
     (item) => item.document.id === previewDocumentId,
   );
-  if (previewIndex < 0) return null;
+  const index = remainingPreviewIndex(items, previewIndex, deletedDocumentIds);
+  return index < 0 ? null : items[index];
+}
+
+export function remainingPreviewIndex(
+  items: Array<Pick<ContentDatabaseItem, "document">>,
+  previewIndex: number,
+  deletedDocumentIds: string[],
+) {
+  if (previewIndex < 0) return -1;
   const deletedIds = new Set(deletedDocumentIds);
 
-  for (let index = previewIndex + 1; index < items.length; index += 1) {
-    const item = items[index];
-    if (!deletedIds.has(item.document.id)) return item;
+  let previous = -1;
+  for (const [index, item] of items.entries()) {
+    if (deletedIds.has(item.document.id)) continue;
+    if (index > previewIndex) return index;
+    if (index < previewIndex) previous = index;
   }
-  for (let index = previewIndex - 1; index >= 0; index -= 1) {
-    const item = items[index];
-    if (!deletedIds.has(item.document.id)) return item;
-  }
-  return null;
+  return previous;
 }
 
 export function databaseItemPreviewPosition(

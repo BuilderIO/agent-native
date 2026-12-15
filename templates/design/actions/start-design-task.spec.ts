@@ -1,9 +1,11 @@
+import {
+  listStyles,
+  verificationTarget,
+  visualIntentSchema,
+} from "@agent-native/core/design-harness";
 import { describe, expect, it } from "vitest";
 
-import { visualIntentSchema } from "../shared/design-harness/choose-style.js";
 import { designHarnessContext } from "../shared/design-harness/options.js";
-import { listStyles } from "../shared/design-harness/styles.js";
-import { verificationTarget } from "../shared/design-harness/verification.js";
 import styles from "./get-design-style.js";
 import start from "./start-design-task.js";
 

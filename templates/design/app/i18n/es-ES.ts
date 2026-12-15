@@ -1410,7 +1410,7 @@ export default {
         "{{name}} actualizado: {{landed}} aplicados, {{missed}} fallidos",
       pending: "{{count}} pendientes",
       pendingHint:
-        "Cambios en este marco que aún no están en el código. Aplícalos desde el menú Build.",
+        "Editado en el lienzo. Estas ediciones no están en el código de la app.",
       codeChanged: "Código cambiado",
       codeChangedHint:
         "Un agente cambió el código de este marco. Ábrelo en Interact o actualiza la copia del lienzo.",
@@ -1425,9 +1425,17 @@ export default {
       originWidth: "{{width}} px de ancho",
       askAgent: "Preguntar al agente",
       openInInteract: "Abrir en Interact",
-      refreshFrame: "Actualizar desde la app",
-      refreshFrameWarning:
-        "Sustituye este marco por la página actual de la app. Es posible que se pierdan las ediciones hechas en la copia del lienzo.",
+      refreshKeep: "Conservar mis ediciones",
+      refreshReplace: "Reemplazar con la nueva captura",
+      refreshNew: "Capturar como marco nuevo",
+      replaceConfirmTitle: "¿Quitar tus ediciones de este marco?",
+      replaceConfirmDescription:
+        "Al reemplazarlo con la nueva captura se descartan las ediciones que hiciste aquí. No se puede deshacer.",
+      refreshReplaceAction: "Reemplazar",
+      refreshUnplaced:
+        "Algunas ediciones de {{name}} no se pudieron conservar. El agente las está aplicando.",
+      refreshUnplacedPrompt:
+        "Al actualizar {{name}} no se pudieron aplicar estas ediciones a la nueva captura. Aplica cada una en ese marco con edit-design y cuéntame qué hiciste:\n{{edits}}",
       deleteFrame: "Eliminar marco",
       captured: "Capturado en el lienzo como {{name}}",
       showOnCanvas: "Mostrar en el lienzo",
@@ -1786,17 +1794,18 @@ export default {
         "{{landed}} aplicados, {{missed}} fallidos, {{waiting}} esperando actualización",
       files: "Archivos modificados: {{files}}",
       filesUnknown: "No se sabe qué archivos cambiaron",
-      statusLanded: "Aplicado",
-      statusMissed: "No llegó",
-      statusSent: "Esperando actualización",
+      statusLanded: "En el código",
+      statusMissed: "No encontrado",
+      statusSent: "Enviado",
+      statusNotSent: "No enviado",
       statusFailed: "No aplicado",
-      switchTitle: "¿Salir con cambios sin construir?",
-      switchDescription:
-        "Cambios que aún no están en el código de la app: {{count}}.",
-      stay: "Quedarme",
       discard: "Descartar",
-      textFromData: "Este texto viene de datos. Pide al agente que lo cambie.",
-      askAgent: "Preguntar al agente",
+      checkAppTitle: "¿Reintentar este cambio?",
+      checkAppDescription:
+        "Builder puede seguir aplicando este cambio. Revisa primero la app.",
+      checkAppCancel: "Cancelar",
+      textFromData:
+        "Este texto viene de datos. Build lo cambiará donde se definen esos datos.",
     },
     signUpToSave: "Registrarse",
     signUpToSaveDescription:
@@ -1838,6 +1847,10 @@ export default {
       askAgent: "Preguntar al agente",
       more: "Más herramientas",
       options: "Opciones de {{tool}}",
+    },
+    orgAutoSwitch: {
+      switched: "Cambiaste a {{org}}",
+      failed: "No se pudo cambiar de organización",
     },
     toolHint: {
       done: "Listo",

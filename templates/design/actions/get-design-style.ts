@@ -1,13 +1,12 @@
 import { defineAction } from "@agent-native/core/action";
-import { z } from "zod";
-
 import {
   getStyle,
   resolvedStyleSchema,
   styleIdSchema,
   styleOptionsSchema,
   styleParamsSchema,
-} from "../shared/design-harness/styles.js";
+} from "@agent-native/core/design-harness";
+import { z } from "zod";
 
 export default defineAction({
   description:

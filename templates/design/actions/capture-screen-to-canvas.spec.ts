@@ -37,6 +37,7 @@ const mocks = vi.hoisted(() => {
       landed: 0,
       missed: 0,
       reapplied: 0,
+      unplaced: [] as Array<Record<string, string>>,
     })),
     anStudioEnabled: vi.fn(async () => false),
     uploadFile: vi.fn(),
@@ -374,7 +375,7 @@ describe("capture-screen-to-canvas", () => {
     function stageRefresh(
       frameContent: string,
       writes = true,
-      sent?: Array<Record<string, unknown>>,
+      sent?: Array<Record<string, unknown>> | null,
     ): void {
       mocks.uploadFile.mockResolvedValue({
         url: "https://cdn.example.com/capture.png",
@@ -395,7 +396,7 @@ describe("capture-screen-to-canvas", () => {
         .mockResolvedValueOnce([
           { id: "about", filename: "about.html", content: frameContent },
         ]);
-      mocks.selectLimit.mockResolvedValueOnce(sent ?? []);
+      if (sent !== null) mocks.selectLimit.mockResolvedValueOnce(sent ?? []);
       if (!writes) return;
       mocks.selectLimit.mockImplementationOnce(async () => {
         const written = mocks.updateFileRun.mock.calls.at(-1)?.[0] as
@@ -455,8 +456,87 @@ describe("capture-screen-to-canvas", () => {
           reapply: [
             expect.objectContaining({ nodeId: "title", after: "edited" }),
           ],
+          keepMissed: true,
         },
       );
+    });
+
+    it("returns an edit it could not place on the new capture", async () => {
+      stageRefresh(
+        annotateScreenHtmlForPersist(baseline.replace("old", "edited"), "html"),
+      );
+      mocks.settleBuildBatch.mockResolvedValueOnce({
+        landed: 0,
+        missed: 0,
+        reapplied: 0,
+        unplaced: [
+          {
+            frameId: "about",
+            nodeId: "title",
+            anchor: { file: "src/Title.tsx", line: 3, column: 1 },
+            property: "text",
+            before: "old",
+            after: "edited",
+            scope: "all-copies",
+          },
+        ] as never,
+      });
+      const result = await refresh();
+      expect(result.build?.unplaced).toEqual([
+        { nodeId: "title", property: "text", before: "old", after: "edited" },
+      ]);
+    });
+
+    it("discards unbuilt edits when asked, and refuses discardEdits without a refresh", async () => {
+      mocks.settleBuildBatch.mockClear();
+      stageRefresh(
+        annotateScreenHtmlForPersist(baseline.replace("old", "edited"), "html"),
+        true,
+        null,
+      );
+      const result = await action.run({
+        designId: "design-1",
+        sourceFileId: "home",
+        mode: "page",
+        html,
+        app,
+        refreshFrameId: "about",
+        discardEdits: true,
+      });
+      expect(result.placement).toBe("refreshed");
+      expect(mocks.settleBuildBatch).not.toHaveBeenCalled();
+      stageRefresh(
+        annotateScreenHtmlForPersist(baseline.replace("old", "edited"), "html"),
+        true,
+        null,
+      );
+      await action.run({
+        designId: "design-1",
+        sourceFileId: "home",
+        mode: "page",
+        html,
+        app,
+        refreshFrameId: "about",
+        discardEdits: true,
+        buildBatchId: "batch-1",
+      });
+      expect(mocks.settleBuildBatch).toHaveBeenCalledWith(
+        "design-1",
+        "batch-1",
+        "about",
+        undefined,
+        { reapply: [], keepMissed: false },
+      );
+      await expect(
+        action.run({
+          designId: "design-1",
+          sourceFileId: "home",
+          mode: "page",
+          html,
+          app,
+          discardEdits: true,
+        }),
+      ).rejects.toMatchObject({ errorCode: "capture_app_invalid" });
     });
 
     const sentTextEdit = {
@@ -492,7 +572,7 @@ describe("capture-screen-to-canvas", () => {
         "batch-1",
         "about",
         undefined,
-        { reapply: [] },
+        { reapply: [], keepMissed: true },
       );
     });
 
@@ -524,6 +604,7 @@ describe("capture-screen-to-canvas", () => {
         undefined,
         {
           reapply: [expect.objectContaining({ nodeId: "title", after: "old" })],
+          keepMissed: true,
         },
       );
     });

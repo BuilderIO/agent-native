@@ -6,7 +6,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { DiagramRead } from "./diagram.js";
+import { DIAGRAM_DESCENDANT_CSS, DiagramRead } from "./diagram.js";
 import { setWireframeStyle } from "./wireframe-kit.js";
 
 describe("DiagramBlock expand affordance", () => {
@@ -255,7 +255,7 @@ describe("DiagramBlock expand affordance", () => {
     expect(css).toMatch(
       /\.plan-diagram-frame\s+:is\(\s*\.diagram-panel,[^}]*\[class\*="box"\]\s*\)\s*{[^}]*overflow-wrap:\s*anywhere !important;[^}]*white-space:\s*normal !important;/s,
     );
-    expect(css).toMatch(
+    expect(DIAGRAM_DESCENDANT_CSS).toMatch(
       /\.plan-diagram-frame\s+:is\(\s*\.diagram-panel,[^}]*\)\s+:is\(h1,\s*h2,\s*h3,\s*p,\s*small,\s*strong,\s*span,\s*li\)\s*{[^}]*overflow-wrap:\s*anywhere !important;[^}]*white-space:\s*normal !important;/s,
     );
     expect(css).toMatch(

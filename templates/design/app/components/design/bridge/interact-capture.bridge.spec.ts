@@ -219,6 +219,24 @@ describe("interact capture bridge", () => {
     await page.close();
   });
 
+  it("leaves the app's empty toast region out of a copy", async () => {
+    const page = await browser.newPage();
+    const frame = await openInteractFrame(page);
+    await waitForMessage(page, INTERACT_READY);
+    await frame.evaluate(() => {
+      document.body.insertAdjacentHTML(
+        "beforeend",
+        '<section aria-label="Notifications alt+T" tabindex="-1" aria-live="polite"><ol data-sonner-toaster></ol></section>',
+      );
+    });
+    await post(page, { type: INTERACT_CAPTURE, requestId: 9, mode: "page" });
+    const result = await waitForMessage(page, INTERACT_CAPTURE_RESULT);
+    expect(result).toMatchObject({ requestId: 9, ok: true });
+    expect(String(result.html)).toContain("Card");
+    expect(String(result.html)).not.toContain("Notifications");
+    await page.close();
+  });
+
   it("reports a running app's page, state and each element's code location when asked", async () => {
     const page = await browser.newPage();
     await openRunningApp(page, { path: "/?an-state=empty&tab=open" });
@@ -357,7 +375,7 @@ describe("interact capture bridge", () => {
     {
       name: "an app shell whose columns scroll inside a 100vh page",
       body: `<style>body{margin:0}</style><div style="height:100vh;display:flex;overflow:hidden"><section style="overflow:auto;height:100%"><div style="height:7000px">Column</div></section></div>`,
-      documentHeight: 600,
+      documentHeight: 7000,
     },
     {
       name: "a page that clips its own overflow",

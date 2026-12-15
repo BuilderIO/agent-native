@@ -15,7 +15,7 @@ const esES = {
     save: "Guarda y vuelve a abrir",
     saveBody:
       "Pulsa ⌘S, elige una carpeta y confirma con Guardar. Si cancelas, vuelve a pulsar ⌘S. Cierra el archivo y comprueba el dibujo con File → Open.",
-    modTitle: "Prueba un mod y revierte el cambio",
+    modTitle: "Personaliza una app con mods",
     modIntro:
       "Un mod modifica la propia aplicación. Prueba Squarer controls en T3 Code sin iniciar sesión.",
     review: "Revisa el cambio",
@@ -32,13 +32,27 @@ const esES = {
       "En una aplicación compatible, elige Make your own mod y describe el cambio. Conecta la IA con Connect AI antes de enviar. Si falta una herramienta, sigue las instrucciones del proveedor y pulsa Retry. Revisa los cambios antes de conservarlos.",
   },
   store: {
-    title: "Aplicaciones que se adaptan a cada persona",
-    tagline: "Descarga y modifica aplicaciones con agentes.",
-    start: "Empieza con una aplicación de código abierto que ya quieras usar.",
+    storeName: "Tienda",
+    discover: "Descubrir",
+    appsAndMods: "Apps y mods",
+    seeAllMods: "Ver todos los mods",
+    seeAll: "Ver todo",
+    featured: "Apps destacadas",
+    creative: "Herramientas creativas",
+    communication: "Comunicación",
+    data: "Datos y análisis",
+    productivity: "Productividad",
+    develop: "Desarrollo",
+    modsShelf: "Mods gratis",
+    title: "Apps que se adaptan a ti.",
+    tagline:
+      "Empieza con apps gratuitas de código abierto. Instala mods de la comunidad o dile a tu agente qué cambiar.",
+    demo: "Instala dos mods en FigCraft y pide a Claude una herramienta para editar solo el texto.",
+    steps: "Una tienda llena de apps gratuitas.",
+    start:
+      "Organiza tu correo, planifica la semana, programa o dibuja un diseño.",
     browseAll: "Ver todas las aplicaciones",
-    photoTitle: "Mira PhotoCraft en acción.",
-    photoEdit:
-      "Usa la capa de ajuste de tono y saturación de PhotoCraft para cambiar los azules a verde azulado. Oculta y muestra la capa para comparar.",
+    mods: "Mods gratuitos",
     create: "Crea tu propia aplicación.",
     framework:
       "Con el framework de Agent-Native, personas y agentes usan las mismas herramientas y datos para personalizar la aplicación juntos.",
@@ -46,8 +60,7 @@ const esES = {
     download: "Descargar para macOS",
     browse: "Explorar aplicaciones",
     apps: "Aplicaciones",
-    intro:
-      "Explora {{total}} aplicaciones de código abierto. La compatibilidad con escritorio varía.",
+    intro: "Explora apps gratuitas de código abierto.",
     search: "Buscar aplicaciones",
     results: "Resultados",
     more: "Más aplicaciones",
@@ -58,6 +71,7 @@ const esES = {
     all: "Todas las aplicaciones",
     get: "Descargar Agent-Native",
     source: "Ver código fuente",
+    concept: "Vista conceptual",
     explore: "Más por descubrir",
     open: "Abrir {{app}}",
     desktop: "Vista previa de escritorio",
@@ -65,7 +79,28 @@ const esES = {
     project: "Proyecto original",
     pause: "Pausar demo de {{app}}",
     play: "Reproducir demo de {{app}}",
+    view: "Ver app",
+    promptTitle: "Describe un cambio y mira el resultado.",
+    promptBody:
+      "Dile a tu agente lo que quieres con tus propias palabras y observa cómo modifica la app.",
+    selectionTitle: "Un agente para todas tus apps.",
+    selectionBody:
+      "Menciona a @Claude en FigCraft para cambiar el cartel y añadirlo a tu presentación sin exportar archivos.",
+    installTitle: "Elige tus mods e instálalos juntos.",
+    installBody:
+      "Añade a T3 Code una barra lateral sencilla y una bandeja de chats pendientes en una sola instalación.",
+    sidebarMod: "Fija chats y detecta respuestas de un vistazo.",
+    pickerMod: "Señala al agente qué elemento de la página debe cambiar.",
+    cornersMod: "Redondea menos las esquinas de botones y campos.",
+    scrollMod: "Agarra las barras de desplazamiento con facilidad.",
     summaries: {
+      mail: "Organiza el correo, resume conversaciones y redacta respuestas.",
+      calendar: "Organiza reuniones y reserva tiempo para concentrarte.",
+      chat: "Sigue canales y responde en hilos.",
+      "super-productivity": "Planifica tareas y registra tu tiempo.",
+      readest: "Lee libros digitales, subraya y toma notas.",
+      marimo: "Explora datos en un cuaderno reactivo de Python.",
+      drawdb: "Diseña tablas de bases de datos y genera SQL.",
       figcraft: "Diseña interfaces y prototipos interactivos.",
       photocraft: "Edita fotos, máscaras y archivos PSD con capas.",
       vectorcraft: "Dibuja vectores y ajusta trazados.",
@@ -686,7 +721,7 @@ const esES = {
       body: "El agente y la UI comparten las mismas capacidades. Usa tu propio LLM y despliega donde quieras.",
     },
     footer: {
-      tagline: "El framework de aplicaciones agentic.",
+      tagline: "Apps que se adaptan a ti.",
       framework: "Framework",
       ecosystem: "Ecosistema",
       community: "Comunidad",

@@ -1,5 +1,36 @@
 # @agent-native/toolkit
 
+## 0.242.0
+
+### Minor Changes
+
+- c06cf4a: Dashboard panels can draw scatter, radar, radial bar, treemap, sunburst, Sankey and waterfall charts. Bar charts can lie horizontal, bar and area charts can stack to 100%, lines and areas can be linear or stepped, pies can be donuts, and line, area and bar charts can add a zoom slider and error bars.
+- 1ffe092: Apps can list their own connections on Settings › Integrations with `SettingsTabsPage`'s new `appIntegrations` prop. Each tile sits under Connected or Recommended and opens a page the app renders at `/settings/integrations/<id>`.
+
+### Patch Changes
+
+- 329a214: The composer shows a notice with a Cancel button while before-send checks run, and keeps the draft when cancelled.
+- bff0172: Use the centered minimal sign-in card across all hosted apps, standardize social provider labels to "Continue with Google" and "Continue with ChatGPT" with compact 8px spacing, move the subtle Terms/Privacy notice below the card, and enable automatic Builder signup on apps.agent-native.com.
+- 329a214: The composer now says "Building design changes" with a Cancel action while AN Studio builds pending edits, instead of "Waiting to send".
+- 936e9fd: A chat that talks to another server now checks that server before sending. Its message box used to check the page's own address, so the Clips desktop meeting panel always said "Couldn't confirm AI is ready." and never sent a question. When that check fails, the chat shows one warning instead of two.
+- 2756e5e: The shared icon picker clears its search and any save or upload error each time it opens, including when an app opens it through its `open` prop, as Content's column menu does.
+- d5fb1dc: A run's finished steps now stay on screen while a final-answer check withdraws the draft reply and the agent writes it again, instead of disappearing until the run ends.
+- a2ab717: Metric tiles accept a click handler that opens a drill-down, and `config.drilldown` is valid on metric panels.
+- Release all public npm packages with a patch version bump.
+- 0be3ef7: Settings → Skills has one Add skill box. It takes a GitHub link to a repo, folder or `SKILL.md` (read through the person's GitHub connection, or GitHub's public download), a ZIP, a Claude `.skill` file, a ChatGPT skill download, a folder, a `SKILL.md`, pasted text, or a description for the agent to write from. It previews each skill with its files and any lines worth a second look, then adds the picked skills for you, or for the whole organization when an admin chooses "Add for everyone". Each skill keeps every text file it came with. The box is served by a new `POST /_agent-native/resources/skills-import` route, and `useSkillImport()` calls it from the client.
+- fcddfd8: Keep a configured signup legal notice suffix when the sign-up terms line is combined with Builder's.
+- 34512ab: Adding a skill from a big GitHub repository no longer times out when the person has a GitHub connection. When a link covers more than 80 files, a public repository is read as one archive download instead of one request per file. When there's no usable archive (a private repository, one over the download cap, or an app without the ZIP reader), it still reads through the connection up to 120 files, and past that asks for a link to one skill's folder. When the connection can't open a repository, the Add skill box says so instead of asking to connect GitHub, and a timed-out import says it took too long, in every language, instead of showing an empty error.
+- d59e218: Keep sonner toasts from picking up the design system's `.toast` styles, which collapsed top-positioned toasts to their padding.
+- 02aff73: Show the first word of a streaming reply sooner when the next chunk stalls, while keeping later words at their usual pace.
+- 57cc356: Keep a dashboard table's first column in view while the table scrolls sideways.
+- ed2988f: A class change on any element no longer makes the browser restyle that element's whole subtree. The typography plugin's `not-prose` test is now a class selector, and the diagram rules that styled what sits inside a box or pill render with each diagram. A click on the text inside a block's button also stays with the button, so it no longer selects the whole block and focuses the editor.
+- Updated dependencies [e419d7f]
+- Updated dependencies
+- Updated dependencies [e419d7f]
+- Updated dependencies [e419d7f]
+  - @agent-native/design-system@0.242.0
+  - @agent-native/agentkit@0.242.0
+
 ## 0.241.1
 
 ### Patch Changes
@@ -2123,12 +2154,5 @@
 
 - Release all public npm packages with a patch version bump.
 - 0566ce9: Expose resolved composer model selections so hosts can preserve them during attachment and recovery flows.
-
-## 0.19.1
-
-### Patch Changes
-
-- e74593d: Keep the auth marketing learn-more action in a dedicated top-right layout row.
-- Release all public npm packages with a patch version bump.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

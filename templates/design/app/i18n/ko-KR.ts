@@ -1378,8 +1378,7 @@ export default {
       refreshedBuild:
         "{{name}}을(를) 새로 고쳤습니다: {{landed}}개 반영됨, {{missed}}개 누락됨",
       pending: "대기 중 {{count}}개",
-      pendingHint:
-        "아직 코드에 반영되지 않은 이 프레임의 편집입니다. Build 메뉴에서 반영하세요.",
+      pendingHint: "캔버스에서 편집됨. 이 편집 내용은 아직 앱 코드에 없습니다.",
       codeChanged: "코드 변경됨",
       codeChangedHint:
         "에이전트가 이 프레임의 코드를 변경했습니다. Interact에서 열거나 캔버스 사본을 새로고침하세요.",
@@ -1393,9 +1392,17 @@ export default {
       originWidth: "너비 {{width}}px",
       askAgent: "에이전트에게 묻기",
       openInInteract: "Interact에서 열기",
-      refreshFrame: "앱에서 새로고침",
-      refreshFrameWarning:
-        "이 프레임을 앱의 현재 페이지로 바꿉니다. 캔버스 사본에서 한 편집 내용은 사라질 수 있습니다.",
+      refreshKeep: "내 편집 유지",
+      refreshReplace: "새 캡처로 바꾸기",
+      refreshNew: "새 프레임으로 캡처",
+      replaceConfirmTitle: "이 프레임의 편집 내용을 삭제할까요?",
+      replaceConfirmDescription:
+        "새 캡처로 바꾸면 여기서 한 편집이 삭제됩니다. 되돌릴 수 없습니다.",
+      refreshReplaceAction: "바꾸기",
+      refreshUnplaced:
+        "{{name}}의 일부 편집을 옮기지 못했습니다. 에이전트가 적용하고 있습니다.",
+      refreshUnplacedPrompt:
+        "{{name}}을(를) 새로고침하면서 아래 편집을 새 캡처에 적용하지 못했습니다. edit-design으로 각 편집을 해당 프레임에 적용한 뒤 한 작업을 알려 주세요:\n{{edits}}",
       deleteFrame: "프레임 삭제",
       captured: "캔버스에 캡처됨: {{name}}",
       showOnCanvas: "캔버스에 표시",
@@ -1750,17 +1757,18 @@ export default {
         "{{landed}}개 반영됨, {{missed}}개 누락됨, {{waiting}}개 새로 고침 대기 중",
       files: "변경된 파일: {{files}}",
       filesUnknown: "어떤 파일이 변경되었는지 알 수 없습니다",
-      statusLanded: "반영됨",
-      statusMissed: "반영 안 됨",
-      statusSent: "새로 고침 대기 중",
+      statusLanded: "코드에 반영됨",
+      statusMissed: "찾을 수 없음",
+      statusSent: "보냄",
+      statusNotSent: "보내지 않음",
       statusFailed: "적용되지 않음",
-      switchTitle: "빌드하지 않은 변경 사항이 있는 채로 나갈까요?",
-      switchDescription: "아직 앱 코드에 없는 변경 사항: {{count}}개.",
-      stay: "머무르기",
       discard: "삭제",
+      checkAppTitle: "이 변경을 다시 시도할까요?",
+      checkAppDescription:
+        "Builder가 아직 이 변경을 적용하고 있을 수 있습니다. 먼저 앱을 확인하세요.",
+      checkAppCancel: "취소",
       textFromData:
-        "이 텍스트는 데이터에서 온 것입니다. 에이전트에게 변경을 요청하세요.",
-      askAgent: "에이전트에게 요청",
+        "이 텍스트는 데이터에서 온 것입니다. Build가 해당 데이터가 정의된 곳에서 변경합니다.",
     },
     signUpToSave: "가입",
     signUpToSaveDescription:
@@ -1802,6 +1810,10 @@ export default {
       askAgent: "에이전트에게 질문",
       more: "더 많은 도구",
       options: "{{tool}} 옵션",
+    },
+    orgAutoSwitch: {
+      switched: "{{org}}(으)로 전환했습니다",
+      failed: "조직을 전환하지 못했습니다",
     },
     toolHint: {
       done: "완료",

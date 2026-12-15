@@ -79,11 +79,11 @@ async function addComment(markdown: string, quote: string, fieldId?: string) {
 }
 
 async function commentRow(id: string) {
-  const [row] = await getDb()
-    .select()
-    .from(schema.documentComments)
-    .where(eq(schema.documentComments.id, id));
-  return row!;
+  const { storedComment } =
+    await import("./document-comment-mirror.test-fixture.js");
+  const row = await storedComment(id);
+  if (!row) throw new Error(`Comment ${id} isn't stored`);
+  return row;
 }
 
 function commit(documentId: string, before: string, after: string) {
@@ -137,13 +137,19 @@ describe("followCommentAnchors", () => {
     expect(followed.updatedAt).toBe(created);
   });
 
-  it("moves Content's own copy of the quote too", async () => {
-    const { commentCopyDifferences, kitComment } =
+  it("keeps the comment's time and leaves Content's old table alone", async () => {
+    const { kitComment } =
       await import("./document-comment-mirror.test-fixture.js");
     const { documentId, id } = await addComment(page, "the plan");
+    const oldRow = () =>
+      getDb()
+        .select()
+        .from(schema.documentComments)
+        .where(eq(schema.documentComments.id, id));
+    const before = await oldRow();
     const next = `Here first. ${page}`;
     expect(await commit(documentId, page, next)).toEqual([id]);
-    expect(await commentCopyDifferences(documentId)).toEqual([]);
+    expect(await oldRow()).toEqual(before);
     expect((await kitComment(id))?.updated_at).toBe(created);
   });
 
