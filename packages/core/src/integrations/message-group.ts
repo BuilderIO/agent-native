@@ -114,7 +114,13 @@ export async function collectMessageGroup(
       },
     );
   } catch (err) {
-    const saved = await savedMergedMessage(task).catch(() => null);
+    const saved = await savedMergedMessage(task).catch((readError) => {
+      console.warn(
+        `[integrations] Could not read task ${task.id} back to see whether its message group was saved:`,
+        readError,
+      );
+      return null;
+    });
     if (!saved) throw err;
     console.warn(
       `[integrations] Folding the message group into task ${task.id} reported an error after it was saved; answering with the saved group:`,

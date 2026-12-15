@@ -438,15 +438,24 @@ describe("Telegram albums in the integration task queue", () => {
     const leader = await claimed("album-1");
     connection.dropAfterNextCommit = true;
     connection.staysDown = true;
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
 
-    await expect(
-      collectMessageGroup(
-        leader,
-        incomingOf(leader),
-        telegramAdapter(),
-        savePayload,
-        { sleep: instant },
-      ),
-    ).rejects.toThrow(/^connection lost after COMMIT$/);
+    try {
+      await expect(
+        collectMessageGroup(
+          leader,
+          incomingOf(leader),
+          telegramAdapter(),
+          savePayload,
+          { sleep: instant },
+        ),
+      ).rejects.toThrow(/^connection lost after COMMIT$/);
+      expect(warn).toHaveBeenCalledWith(
+        expect.stringContaining("Could not read task album-1 back"),
+        expect.objectContaining({ message: "connection lost" }),
+      );
+    } finally {
+      warn.mockRestore();
+    }
   });
 });
