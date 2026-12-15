@@ -210,9 +210,9 @@ describe.skipIf(!RUN)("recording search speed", () => {
     for (const row of rows) {
       expect(row.after.found).toBe(row.before.found);
       expect(row.after.median).toBeLessThan(slowestScan);
-      if (row.before.found < 30) {
-        expect(row.after.median).toBeLessThan(row.before.median);
-      }
+    }
+    for (const row of rows.filter((entry) => entry.before.found < 30)) {
+      expect(row.after.median).toBeLessThan(row.before.median);
     }
   }, 3_600_000);
 });

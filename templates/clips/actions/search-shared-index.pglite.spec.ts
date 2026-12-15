@@ -30,6 +30,7 @@ const CONCEPTS = [
   ["refund", "refunds", "money", "reimbursed", "reimburse"],
   ["vacation", "holiday", "holidays", "pto"],
   ["hiring", "recruiting", "candidates", "interview"],
+  ["canoe", "canoes", "paddle", "kayak"],
 ];
 
 const family: EmbeddingFamily = {
@@ -130,6 +131,7 @@ async function addMeeting(
     recordingId?: string;
     ownerEmail?: string;
     visibility?: "private" | "org";
+    scheduledStart?: string;
   },
 ) {
   const { getDb, schema } = dbModule;
@@ -143,7 +145,7 @@ async function addMeeting(
       ownerEmail: values.ownerEmail ?? READER,
       orgId: ORG,
       visibility: values.visibility ?? "private",
-      scheduledStart: "2026-12-01T15:00:00.000Z",
+      scheduledStart: values.scheduledStart ?? "2026-12-01T15:00:00.000Z",
       createdAt: "2026-12-01T15:00:00.000Z",
       updatedAt: "2026-12-01T15:00:00.000Z",
     } as never);
@@ -181,20 +183,20 @@ function asUser<T>(userEmail: string, run: () => Promise<T>): Promise<T> {
 function findRecordings(
   userEmail: string,
   query: string,
-  options: { mode?: "hybrid" | "words"; caller?: string } = {},
+  options: { mode?: "hybrid" | "words"; caller?: string; limit?: number } = {},
 ) {
   return asUser(userEmail, () =>
     searchRecordings.run(
-      { query, limit: 30, mode: options.mode ?? "hybrid" },
+      { query, limit: options.limit ?? 30, mode: options.mode ?? "hybrid" },
       { userEmail, caller: options.caller ?? "frontend" },
     ),
   );
 }
 
-function findMeetings(userEmail: string, query: string) {
+function findMeetings(userEmail: string, query: string, limit = 30) {
   return asUser(userEmail, () =>
     searchMeetings.run(
-      { query, limit: 30, includeTrashed: false, mode: "hybrid" },
+      { query, limit, includeTrashed: false, mode: "hybrid" },
       { caller: "frontend" },
     ),
   );
@@ -338,6 +340,29 @@ beforeAll(async () => {
     ownerEmail: OWNER,
   });
 
+  for (let n = 1; n <= 21; n += 1) {
+    const day = String(n).padStart(2, "0");
+    await addRecording(`rec-quokka-${n}`, {
+      title: `Quokka sync ${n}`,
+      updatedAt: `2026-10-${day}T12:00:00.000Z`,
+      transcript: [
+        segment(
+          0,
+          n === 1 ? "Nothing else to add." : "We will yodel at the offsite.",
+        ),
+      ],
+    });
+    await addMeeting(`meeting-quokka-${n}`, {
+      title: `Quokka review ${n}`,
+      recordingId: `rec-quokka-${n}`,
+      scheduledStart: `2026-10-${day}T15:00:00.000Z`,
+    });
+    await addMeeting(`meeting-canoe-${n}`, {
+      title: `Boathouse ${n}`,
+      summaryMd: "We bought another canoe.",
+    });
+  }
+
   await indexEverything();
 }, 180_000);
 
@@ -450,6 +475,12 @@ describe("recording search through the core index", () => {
     );
   });
 
+  it("leaves out excluded recordings before choosing the best matches", async () => {
+    expect(
+      ids(await findRecordings(READER, "quokka -yodel", { limit: 5 })),
+    ).toEqual(["rec-quokka-1"]);
+  });
+
   it("answers by words alone, saying so, when the organization turns meaning off", async () => {
     await writeSemanticSearchSetting(ORG, { enabled: false, updatedBy: OWNER });
     await forgetSemanticSearchForOrg(ORG);
@@ -488,6 +519,23 @@ describe("meeting search through the core index", () => {
       );
     expect(await found("planning")).toContain("meeting-zeppelin");
     expect(await found("planning -zeppelin")).not.toContain("meeting-zeppelin");
+  });
+
+  it("leaves out excluded meetings before choosing the best matches", async () => {
+    const result = await findMeetings(READER, "quokka -yodel", 5);
+    expect(
+      result.meetings.map((meeting: { id: string }) => meeting.id),
+    ).toEqual(["meeting-quokka-1"]);
+  });
+
+  it("says there are more meetings when it leaves out weaker meaning matches", async () => {
+    const result = (await findMeetings(
+      READER,
+      "where do we keep the paddle",
+    )) as SearchResult & { hasMore: boolean };
+    expect(result.semanticSearch).toEqual({ status: "used" });
+    expect(result.meetings).toHaveLength(20);
+    expect(result.hasMore).toBe(true);
   });
 
   it("finds a meeting by meaning, only where the reader may open it", async () => {

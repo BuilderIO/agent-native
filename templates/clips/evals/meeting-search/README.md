@@ -35,7 +35,12 @@ lists them. `CLIPS_SEARCH_EVAL_REPORT=<path>` saves the table.
 Seeds 2,000 recordings with hour-long transcripts of made-up talk, builds the
 index, and times recording search (words only) for a few queries by scanning
 every transcript, as Clips searched before the index, and through the index.
-It fails unless the index is faster for each.
+It fails unless both find the same number of recordings, every search through
+the index beats the slowest scan, and the index is faster for each query the
+scan had to read the whole library for (one that found fewer than the 30
+results it asks for). A phrase in nearly every recording is the exception:
+the scan stops at the first 30 recordings it finds, unranked, while the index
+ranks every match.
 
 ```sh
 CLIPS_SEARCH_SPEED=1 pnpm exec vitest run evals/meeting-search/search-speed.db.test.ts

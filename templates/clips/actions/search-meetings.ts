@@ -33,6 +33,7 @@ import {
   normalizedTitle,
   snippetNeedles,
   usesSearchOperators,
+  withoutExcludedWords,
   type MatchedBy,
   type SemanticSearchStatus,
 } from "../server/lib/search-lanes.js";
@@ -167,6 +168,21 @@ export default defineAction({
     const laneLimit = indexed.ready
       ? Math.max(limit + 1, LANE_DEPTH)
       : limit + 1;
+    const excluded = indexed.ready
+      ? excludedWordSearch(indexed.parsed, SEARCH_INDEXES)
+      : null;
+    const unexcluded = excluded
+      ? and(
+          withoutExcludedWords(excluded[0]),
+          withoutExcludedWords(excluded[1], {
+            source: sql`${schema.recordings} inner join ${schema.recordingTranscripts} on ${eq(schema.recordingTranscripts.recordingId, schema.recordings.id)}`,
+            where: and(
+              eq(schema.recordings.id, schema.meetings.recordingId),
+              meetingRecordingTranscriptFilter(userEmail),
+            ),
+          }),
+        )
+      : undefined;
 
     const transcriptQuery = () =>
       // guard:allow-unbounded-read — both callers add the meeting's visibility filter and a limit.
@@ -194,7 +210,7 @@ export default defineAction({
             .select(MEETING_COLUMNS)
             .from(schema.meetings)
             .innerJoin(meetingSearch.join, meetingSearch.on)
-            .where(and(visible(), meetingSearch.match))
+            .where(and(visible(), meetingSearch.match, unexcluded))
             .orderBy(...meetingSearch.orderBy, recencyOrder)
             .limit(laneLimit)
         : db
@@ -222,6 +238,7 @@ export default defineAction({
           and(
             visible(),
             sql`(lower(${schema.meetingParticipants.email}) LIKE ${pattern} ESCAPE '\\' OR lower(${schema.meetingParticipants.name}) LIKE ${pattern} ESCAPE '\\')`,
+            unexcluded,
           ),
         )
         .orderBy(recencyOrder)
@@ -234,6 +251,7 @@ export default defineAction({
                 visible(),
                 meetingRecordingTranscriptFilter(userEmail),
                 transcriptSearch.match,
+                unexcluded,
               ),
             )
             .orderBy(...transcriptSearch.orderBy, recencyOrder)
@@ -324,49 +342,6 @@ export default defineAction({
         "participant",
         participantName?.trim() || participantEmail,
       );
-    }
-
-    const excluded = indexed.ready
-      ? excludedWordSearch(indexed.parsed, SEARCH_INDEXES)
-      : null;
-    if (excluded && merged.size) {
-      const [meetingExcluded, transcriptExcluded] = excluded;
-      const candidateIds = [...merged.keys()];
-      const excludedRows = await Promise.all([
-        db
-          .select({ id: schema.meetings.id })
-          .from(schema.meetings)
-          .innerJoin(meetingExcluded.join, meetingExcluded.on)
-          .where(
-            and(
-              inArray(schema.meetings.id, candidateIds),
-              meetingExcluded.match,
-            ),
-          ),
-        db
-          .select({ id: schema.meetings.id })
-          .from(schema.meetings)
-          .innerJoin(
-            schema.recordings,
-            eq(schema.recordings.id, schema.meetings.recordingId),
-          )
-          .innerJoin(
-            schema.recordingTranscripts,
-            eq(
-              schema.meetings.recordingId,
-              schema.recordingTranscripts.recordingId,
-            ),
-          )
-          .innerJoin(transcriptExcluded.join, transcriptExcluded.on)
-          .where(
-            and(
-              inArray(schema.meetings.id, candidateIds),
-              meetingRecordingTranscriptFilter(userEmail),
-              transcriptExcluded.match,
-            ),
-          ),
-      ]);
-      for (const row of excludedRows.flat()) merged.delete(row.id);
     }
 
     let ordered = Array.from(merged.values()).sort((a, b) => {
@@ -491,7 +466,7 @@ export default defineAction({
 
     return {
       meetings: forAgent ? meetings.map(meetingRowForAgent) : meetings,
-      hasMore: matchCount > limit,
+      hasMore: matchCount > page.length,
       query: args.query,
       ...(semanticSearch ? { semanticSearch } : {}),
     };

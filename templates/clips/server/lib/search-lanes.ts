@@ -13,6 +13,7 @@ import {
   type SemanticSearchUnavailableReason,
 } from "@agent-native/core/search";
 import { getRequestOrgId } from "@agent-native/core/server/request-context";
+import { and, sql, type SQL } from "drizzle-orm";
 
 export const LANE_DEPTH = 20;
 export const SEMANTIC_CANDIDATES = 40;
@@ -93,6 +94,16 @@ export function excludedWordSearch<
   return registrations.map((registration) =>
     indexedSearchSql({ registration, query: anyExcluded }),
   ) as { [K in keyof T]: IndexedSearchSql };
+}
+
+export function withoutExcludedWords(
+  excluded: IndexedSearchSql,
+  from?: { source: SQL; where: SQL | undefined },
+): SQL {
+  if (!from) {
+    return sql`not exists (select 1 from ${excluded.join} where ${excluded.match})`;
+  }
+  return sql`not exists (select 1 from ${from.source} inner join ${excluded.join} on ${excluded.on} where ${and(from.where, excluded.match) ?? excluded.match})`;
 }
 
 export function usesSearchOperators(parsed: ParsedSearchQuery): boolean {

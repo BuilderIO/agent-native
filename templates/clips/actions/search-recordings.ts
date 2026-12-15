@@ -43,6 +43,7 @@ import {
   normalizedTitle,
   snippetNeedles,
   usesSearchOperators,
+  withoutExcludedWords,
   type SemanticSearchStatus,
 } from "../server/lib/search-lanes.js";
 import { buildCaseInsensitiveSearchPattern } from "./search-recordings-utils.js";
@@ -258,13 +259,30 @@ export default defineAction({
     const laneLimit = indexed.ready
       ? Math.max(args.limit, LANE_DEPTH)
       : args.limit;
+    const excluded = indexed.ready
+      ? excludedWordSearch(indexed.parsed, SEARCH_INDEXES)
+      : null;
+    const unexcluded = excluded
+      ? and(
+          withoutExcludedWords(excluded[0]),
+          withoutExcludedWords(excluded[1], {
+            source: sql`${schema.recordingTranscripts}`,
+            where: and(
+              eq(schema.recordingTranscripts.recordingId, schema.recordings.id),
+              transcriptAllowed,
+            ),
+          }),
+        )
+      : undefined;
 
     const recMatches = await (recordingSearch
       ? db
           .select(recordingColumns)
           .from(schema.recordings)
           .innerJoin(recordingSearch.join, recordingSearch.on)
-          .where(and(access(), lifecycleFilter, recordingSearch.match))
+          .where(
+            and(access(), lifecycleFilter, recordingSearch.match, unexcluded),
+          )
           .orderBy(...recordingSearch.orderBy, ...signalOrder)
           .limit(laneLimit)
       : db
@@ -300,6 +318,7 @@ export default defineAction({
               lifecycleFilter,
               transcriptAllowed,
               transcriptSearch.match,
+              unexcluded,
             ),
           )
           .orderBy(...transcriptSearch.orderBy, ...signalOrder)
@@ -350,6 +369,7 @@ export default defineAction({
             ),
           ),
           sql`lower(${reviewComments.body}) LIKE ${pattern} ESCAPE '\\'`,
+          unexcluded,
         ),
       )
       .limit(laneLimit);
@@ -451,42 +471,6 @@ export default defineAction({
           matchPanel: "comments",
         });
       }
-    }
-
-    const excluded = indexed.ready
-      ? excludedWordSearch(indexed.parsed, SEARCH_INDEXES)
-      : null;
-    if (excluded && merged.size) {
-      const [recordingExcluded, transcriptExcluded] = excluded;
-      const candidateIds = [...merged.keys()];
-      const excludedRows = await Promise.all([
-        db
-          .select({ id: schema.recordings.id })
-          .from(schema.recordings)
-          .innerJoin(recordingExcluded.join, recordingExcluded.on)
-          .where(
-            and(
-              inArray(schema.recordings.id, candidateIds),
-              recordingExcluded.match,
-            ),
-          ),
-        db
-          .select({ id: schema.recordings.id })
-          .from(schema.recordingTranscripts)
-          .innerJoin(
-            schema.recordings,
-            eq(schema.recordingTranscripts.recordingId, schema.recordings.id),
-          )
-          .innerJoin(transcriptExcluded.join, transcriptExcluded.on)
-          .where(
-            and(
-              inArray(schema.recordings.id, candidateIds),
-              transcriptAllowed,
-              transcriptExcluded.match,
-            ),
-          ),
-      ]);
-      for (const row of excludedRows.flat()) merged.delete(row.id);
     }
 
     const byRecency = (
