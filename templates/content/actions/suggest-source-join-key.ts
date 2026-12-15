@@ -97,7 +97,19 @@ export default defineAction({
       secondaryValues = [];
     }
 
+    const saved =
+      primary && isLocalCollectionSource(primary)
+        ? primary.metadata.federation
+        : null;
     const suggestion = suggestJoinKey({
+      ...(saved?.role === "primary"
+        ? {
+            fixedPrimary: {
+              keyField: saved.keyField,
+              normalizationFormula: saved.join.normalizationFormula,
+            },
+          }
+        : {}),
       primaryValues,
       secondaryValues,
       requireUnique: !primary || isLocalCollectionSource(primary),

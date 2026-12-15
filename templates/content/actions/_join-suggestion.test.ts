@@ -3,6 +3,29 @@ import { describe, expect, it } from "vitest";
 import { suggestJoinKey } from "./_join-suggestion";
 
 describe("suggestJoinKey", () => {
+  it("keeps the saved local key and shows a valid match after five ambiguous ones", () => {
+    const paths = ["/a", "/b", "/c", "/d", "/e", "/f"];
+    const fixedPrimary = {
+      keyField: "link",
+      normalizationFormula: "trim(lower(striphost({link})))",
+    };
+    const suggestion = suggestJoinKey({
+      primaryValues: paths.map((link) => ({ url: link, link })),
+      secondaryValues: [...paths, ...paths.slice(0, 5)].map((path) => ({
+        path,
+      })),
+      requireUnique: true,
+      fixedPrimary,
+    });
+    expect(suggestion?.primary).toEqual(fixedPrimary);
+    expect(suggestion?.sampleMatches).toHaveLength(5);
+    expect(
+      suggestion?.sampleMatches
+        .filter((match) => match.matched)
+        .map((match) => match.primaryRaw),
+    ).toEqual(["/f"]);
+  });
+
   it("picks the overlapping url-like field pair and proposes a formula", () => {
     const suggestion = suggestJoinKey({
       primaryValues: [

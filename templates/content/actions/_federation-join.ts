@@ -66,8 +66,7 @@ export function federateSources(args: {
   const { items, sources } = args;
   const primary =
     sources.find((source) => source.metadata.federation?.role === "primary") ??
-    sources.at(0) ??
-    null;
+    (sources.length ? sources[0] : null);
   const primaryFederation = primary?.metadata.federation;
   const local = primary && isLocalCollectionSource(primary);
 

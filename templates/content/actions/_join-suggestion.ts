@@ -160,6 +160,7 @@ export function suggestJoinKey(args: {
   primaryValues: ValueRow[];
   secondaryValues: ValueRow[];
   requireUnique?: boolean;
+  fixedPrimary?: JoinSide;
 }): JoinSuggestion | null {
   const primaryRawByField = new Map(
     stringFieldKeys(args.primaryValues).map((field) => [
@@ -182,14 +183,15 @@ export function suggestJoinKey(args: {
   } | null = null;
 
   for (const [primaryField, primaryRaws] of primaryRawByField) {
+    if (args.fixedPrimary && primaryField !== args.fixedPrimary.keyField)
+      continue;
     for (const [secondaryField, secondaryRaws] of secondaryRawByField) {
       const pairUrlLike =
         looksLikeUrl(primaryRaws) || looksLikeUrl(secondaryRaws);
-      for (const primaryFormula of proposeFormulas(
-        primaryField,
-        primaryRaws,
-        pairUrlLike,
-      )) {
+      const primaryFormulas = args.fixedPrimary
+        ? [args.fixedPrimary.normalizationFormula]
+        : proposeFormulas(primaryField, primaryRaws, pairUrlLike);
+      for (const primaryFormula of primaryFormulas) {
         for (const secondaryFormula of proposeFormulas(
           secondaryField,
           secondaryRaws,
@@ -255,6 +257,10 @@ export function suggestJoinKey(args: {
         break;
       }
     }
+    if (sampleMatches.length === 5) {
+      if (!secondaryRaw) continue;
+      sampleMatches.pop();
+    }
     sampleMatches.push({
       primaryRaw: raw,
       secondaryRaw,
@@ -262,7 +268,11 @@ export function suggestJoinKey(args: {
       matched: secondaryRaw !== "",
       ...(ambiguous ? { ambiguous: true } : {}),
     });
-    if (sampleMatches.length >= 5) break;
+    if (
+      sampleMatches.length === 5 &&
+      sampleMatches.some((match) => match.matched)
+    )
+      break;
   }
 
   return {

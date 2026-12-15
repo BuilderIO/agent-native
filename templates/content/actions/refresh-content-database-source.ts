@@ -4,6 +4,7 @@ import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { assertAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
+import { getDb } from "../server/db/index.js";
 import { documentChangeResource } from "../server/lib/document-change-resource.js";
 import type {
   ContentDatabaseSource,
@@ -233,6 +234,7 @@ export default defineAction({
       sourceFederation(source)?.role === "secondary"
     ) {
       const claim = await claimReadOnlySourceRefresh({
+        requireDetails: true,
         sourceId: source.id,
         now,
       });
@@ -252,23 +254,28 @@ export default defineAction({
             limit: 500,
             offset: 0,
           });
-          await storeSecondarySourceRows({
-            ...target,
-            ownerEmail: database.ownerEmail,
-            entries: read.entries,
-            refreshClaimId,
-          });
-          await seedSecondarySourceFields({
-            ...target,
-            ownerEmail: database.ownerEmail,
-            modelFields: read.modelFields,
-            sampleEntry: read.entries[0],
-          });
-          await updateReadOnlySourceMetadata({
-            ...target,
-            fetchedAt: read.fetchedAt ?? now,
-            message: read.message,
-            refreshClaimId,
+          await getDb().transaction(async (tx) => {
+            await storeSecondarySourceRows({
+              ...target,
+              tx,
+              ownerEmail: database.ownerEmail,
+              entries: read.entries,
+              refreshClaimId,
+            });
+            await seedSecondarySourceFields({
+              ...target,
+              tx,
+              ownerEmail: database.ownerEmail,
+              modelFields: read.modelFields,
+              sampleEntry: read.entries[0],
+            });
+            await updateReadOnlySourceMetadata({
+              ...target,
+              tx,
+              fetchedAt: read.fetchedAt ?? now,
+              message: read.message,
+              refreshClaimId,
+            });
           });
           sourceRefreshed = true;
         } catch (error) {

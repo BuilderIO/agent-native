@@ -342,7 +342,12 @@ type ContentDatabaseSourceMetadataMutationPatch = Pick<
     >
   >;
 
+type SourceTransaction = Parameters<
+  Parameters<ReturnType<typeof getDb>["transaction"]>[0]
+>[0];
+
 export async function mutateContentDatabaseSourceMetadata(args: {
+  tx?: SourceTransaction | undefined;
   sourceId: string;
   now: string;
   buildPatch: (
@@ -352,7 +357,7 @@ export async function mutateContentDatabaseSourceMetadata(args: {
     | Promise<ContentDatabaseSourceMetadataMutationPatch>;
   failureMessage?: string;
 }) {
-  const db = getDb();
+  const db = args.tx ?? getDb();
   for (let attempt = 0; attempt < 5; attempt += 1) {
     const [current] = await db
       .select({
@@ -536,6 +541,7 @@ export async function renewBuilderCmsSourceRefreshClaim(args: {
 export const READ_ONLY_SOURCE_REFRESH_CLAIM_LEASE_MS = 2 * 60 * 1000;
 
 export async function claimReadOnlySourceRefresh(args: {
+  requireDetails?: boolean;
   sourceId: string;
   now: string;
 }): Promise<{ claimId: string; metadata: Record<string, unknown> } | null> {
@@ -552,6 +558,8 @@ export async function claimReadOnlySourceRefresh(args: {
         statusCode: 404,
       });
     }
+    if (args.requireDetails && sourceFederation(current)?.role !== "secondary")
+      return null;
     const metadata =
       parseObject<SourceMetadataRecord>(current.metadataJson) ?? {};
     const claimedAt = metadata.readOnlyRefreshClaimedAt
@@ -9823,6 +9831,7 @@ export async function insertSecondarySource(args: {
 }
 
 export async function storeSecondarySourceRows(args: {
+  tx?: SourceTransaction | undefined;
   sourceId: string;
   ownerEmail: string;
   sourceType: ContentDatabaseSourceType;
@@ -9841,7 +9850,7 @@ export async function storeSecondarySourceRows(args: {
     sourceRowIds.length > 0
       ? inArray(schema.contentDatabaseSourceRows.sourceRowId, sourceRowIds)
       : undefined;
-  await db.transaction(async (tx) => {
+  const write = async (tx: SourceTransaction) => {
     if (args.refreshClaimId) {
       const [claimed = null] = await tx
         .select({ metadataJson: schema.contentDatabaseSources.metadataJson })
@@ -9919,10 +9928,13 @@ export async function storeSecondarySourceRows(args: {
         updatedAt: args.now,
       })),
     );
-  });
+  };
+  if (args.tx) await write(args.tx);
+  else await db.transaction(write);
 }
 
 export async function seedSecondarySourceFields(args: {
+  tx?: SourceTransaction | undefined;
   sourceId: string;
   ownerEmail: string;
   sourceType?: ContentDatabaseSourceType;
@@ -9930,7 +9942,7 @@ export async function seedSecondarySourceFields(args: {
   sampleEntry?: BuilderCmsSourceEntry | undefined;
   now: string;
 }) {
-  const db = getDb();
+  const db = args.tx ?? getDb();
   const existingFields = await db
     .select()
     .from(schema.contentDatabaseSourceFields)
@@ -10137,6 +10149,7 @@ export async function updateBuilderCmsSourceReadMetadata(args: {
 }
 
 export async function updateReadOnlySourceMetadata(args: {
+  tx?: SourceTransaction | undefined;
   sourceId: string;
   sourceType: ContentDatabaseSourceType;
   sourceTable: string;
@@ -10148,6 +10161,7 @@ export async function updateReadOnlySourceMetadata(args: {
   refreshClaimId?: string;
 }) {
   await mutateContentDatabaseSourceMetadata({
+    tx: args.tx,
     sourceId: args.sourceId,
     now: args.now,
     buildPatch: (current) => {

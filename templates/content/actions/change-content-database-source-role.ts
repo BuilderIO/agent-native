@@ -16,12 +16,14 @@ import type {
 } from "../shared/api.js";
 import { sanitizeNormalizationFormula } from "../shared/properties.js";
 import {
+  BUILDER_CMS_MAX_READ_LIMIT,
   readBuilderCmsContentEntries,
   readBuilderCmsModelFields,
 } from "./_builder-cms-read-client.js";
 import type { BuilderCmsSourceEntry } from "./_builder-cms-source-adapter.js";
 import { getContentDatabaseSourceAdapter } from "./_content-database-source-adapters.js";
 import {
+  READ_ONLY_SOURCE_REFRESH_CLAIM_LEASE_MS,
   assertCompatibleLocalJoin,
   enqueueBuilderBodyHydrationForItems,
   ensureDatabaseSourceProperty,
@@ -185,6 +187,20 @@ async function clearSourceFederation(sourceId: string, now: string) {
       } catch {
         metadata = {};
       }
+      // This compare-and-swap must win before replacing any fields or rows.
+      if (
+        metadata.readOnlyRefreshClaimId &&
+        typeof metadata.readOnlyRefreshClaimedAt === "string" &&
+        Date.now() - Date.parse(metadata.readOnlyRefreshClaimedAt) <
+          READ_ONLY_SOURCE_REFRESH_CLAIM_LEASE_MS
+      ) {
+        fail(
+          "A refresh is in progress. Wait for it to finish before changing how this source is used.",
+          { errorCode: "source_refresh_in_progress", statusCode: 409 },
+        );
+      }
+      delete metadata.readOnlyRefreshClaimId;
+      delete metadata.readOnlyRefreshClaimedAt;
       delete metadata.federation;
       return { metadataJson: JSON.stringify(metadata) };
     },
@@ -301,6 +317,7 @@ export async function readBuilderCmsEntriesForRoleChange(
     expectedSourceSpace: args.expectedSourceSpace,
     expectedSourceConnectionId: args.expectedSourceConnectionId,
     requireBoundOAuth: true,
+    limit: BUILDER_CMS_MAX_READ_LIMIT,
   });
   if (modelFieldsError) throw modelFieldsError;
   if (read.state !== "live") {
@@ -500,10 +517,10 @@ export default defineAction({
           ...builderSourceReadBinding(source),
         });
       const entries = read.state === "live" ? read.entries : [];
+      await clearSourceFederation(source.id, now);
       await db
         .delete(schema.contentDatabaseSourceFields)
         .where(eq(schema.contentDatabaseSourceFields.sourceId, source.id));
-      await clearSourceFederation(source.id, now);
 
       let importedEntriesByDocumentId = new Map<
         string,

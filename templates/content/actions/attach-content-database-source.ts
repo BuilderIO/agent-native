@@ -294,6 +294,16 @@ async function readDetailsSourceCandidate(args: {
       fullRefresh:
         args.sourceType === "local-table" || args.sourceType === "builder-cms",
     });
+    if (
+      args.sourceType === "builder-cms" &&
+      (read.state !== "live" ||
+        read.progress?.hasMore ||
+        read.progress?.partial)
+    ) {
+      throw new Error(
+        "Builder could not return the complete details source. The collection has not changed.",
+      );
+    }
     return {
       readState: read.state,
       readMessage: read.message,
