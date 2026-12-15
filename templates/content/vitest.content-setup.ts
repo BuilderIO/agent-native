@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, vi } from "vitest";
 
 const defaultFetch = globalThis.fetch;
-let browserFetchStubbed = false;
+const browserFetchStubbed = typeof window !== "undefined";
 let fetchBeforeTest: typeof fetch;
 let unexpectedRequests: string[] = [];
 
@@ -37,38 +37,36 @@ const expectedResponses: Record<string, () => Response> = {
   "/_agent-native/agent-engine/status": json({ configured: false }),
 };
 
+const guardFetch = vi.fn(async (input: RequestInfo | URL) => {
+  const inputUrl =
+    typeof input === "string"
+      ? input
+      : input instanceof URL
+        ? input.href
+        : input.url;
+  const url = new URL(inputUrl, window.location.href);
+  if (Object.hasOwn(expectedResponses, url.pathname)) {
+    return expectedResponses[url.pathname]!();
+  }
+
+  unexpectedRequests.push(url.href);
+  return json({ error: "Unexpected test request" }, 500)();
+});
+
+if (browserFetchStubbed) globalThis.fetch = guardFetch;
+
 beforeEach(() => {
   unexpectedRequests = [];
   fetchBeforeTest = globalThis.fetch;
-  browserFetchStubbed = typeof window !== "undefined";
-  if (!browserFetchStubbed || fetchBeforeTest !== defaultFetch) return;
-
-  vi.stubGlobal(
-    "fetch",
-    vi.fn(async (input: RequestInfo | URL) => {
-      const inputUrl =
-        typeof input === "string"
-          ? input
-          : input instanceof URL
-            ? input.href
-            : input.url;
-      const url = new URL(inputUrl, window.location.href);
-      if (Object.hasOwn(expectedResponses, url.pathname)) {
-        return expectedResponses[url.pathname]!();
-      }
-
-      unexpectedRequests.push(url.href);
-      return json({ error: "Unexpected test request" }, 500)();
-    }),
-  );
+  if (browserFetchStubbed && fetchBeforeTest === defaultFetch) {
+    globalThis.fetch = guardFetch;
+    fetchBeforeTest = guardFetch;
+  }
 });
 
 afterEach(() => {
   const requests = unexpectedRequests;
   unexpectedRequests = [];
-  if (browserFetchStubbed && globalThis.fetch !== fetchBeforeTest) {
-    vi.stubGlobal("fetch", fetchBeforeTest);
-  }
-  browserFetchStubbed = false;
+  globalThis.fetch = fetchBeforeTest;
   expect(requests).toEqual([]);
 });

@@ -10,7 +10,7 @@ test("uses the Content test response for expected browser requests", async () =>
 
 describe("suite-level fetch mocks", () => {
   const originalFetch = globalThis.fetch;
-  const fetchMock = vi.fn(async () => new Response(null, { status: 202 }));
+  const fetchMock = vi.fn((input: RequestInfo | URL) => originalFetch(input));
 
   beforeAll(() => {
     vi.stubGlobal("fetch", fetchMock);
@@ -20,10 +20,10 @@ describe("suite-level fetch mocks", () => {
     vi.stubGlobal("fetch", originalFetch);
   });
 
-  test("remain active for each test", async () => {
+  test("can delegate to the Content test response", async () => {
     const response = await fetch("/_agent-native/auth/session");
 
-    expect(response.status).toBe(202);
+    expect(response.status).toBe(401);
     expect(fetchMock).toHaveBeenCalledOnce();
   });
 });
