@@ -1234,8 +1234,7 @@ describe("Content suggested edits Blocks transaction", () => {
   });
 
   it("keeps typing that never saved when an accept comes after the typist's presence lapsed", async () => {
-    sequence += 1;
-    const documentId = `suggestion-lapsed-typist-page-${sequence}`;
+    const documentId = "suggestion-lapsed-typist-page";
     await seedStandalonePage(documentId);
     await recordSavedVersion(documentId, "Before", minutesAgo(5));
     await recordLiveCopyChange(documentId, minutesAgo(2));
@@ -1262,8 +1261,7 @@ describe("Content suggested edits Blocks transaction", () => {
   });
 
   it("brings a live copy that is behind a save up to the accepted Page", async () => {
-    sequence += 1;
-    const documentId = `suggestion-saved-live-copy-page-${sequence}`;
+    const documentId = "suggestion-saved-live-copy-page";
     const savedAt = minutesAgo(2);
     await seedStandalonePage(documentId, savedAt);
     await recordLiveCopyChange(documentId, minutesAgo(4));
@@ -1280,8 +1278,7 @@ describe("Content suggested edits Blocks transaction", () => {
   });
 
   it("keeps an unsaved edit back to an older version's text", async () => {
-    sequence += 1;
-    const documentId = `suggestion-edited-back-page-${sequence}`;
+    const documentId = "suggestion-edited-back-page";
     await seedStandalonePage(documentId);
     await recordSavedVersion(documentId, "Earlier", minutesAgo(5));
     await recordSavedVersion(documentId, "Before", minutesAgo(4));
@@ -1302,8 +1299,7 @@ describe("Content suggested edits Blocks transaction", () => {
   });
 
   it("keeps an unsaved edit back to text a later write didn't record", async () => {
-    sequence += 1;
-    const documentId = `suggestion-unrecorded-write-page-${sequence}`;
+    const documentId = "suggestion-unrecorded-write-page";
     const writtenAt = minutesAgo(3);
     await seedStandalonePage(documentId, writtenAt);
     await recordSavedVersion(documentId, "Earlier", minutesAgo(5));
@@ -1324,8 +1320,7 @@ describe("Content suggested edits Blocks transaction", () => {
   });
 
   it("doesn't count text a save refused as saved", async () => {
-    sequence += 1;
-    const documentId = `suggestion-recovery-row-page-${sequence}`;
+    const documentId = "suggestion-recovery-row-page";
     await seedStandalonePage(documentId);
     await recordSavedVersion(documentId, "Before", minutesAgo(5));
     await recordLiveCopyChange(documentId, minutesAgo(2));

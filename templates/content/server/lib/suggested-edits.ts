@@ -561,10 +561,6 @@ async function openInEditor(tx: DbExec, documentId: string): Promise<boolean> {
 }
 
 const SAVED_VERSIONS_READ = 50;
-const SAVED_CHECKPOINT =
-  "(checkpoint_kind IS NULL OR checkpoint_kind <> 'recovery')";
-const LIVE_COPY_CHANGED_AT =
-  "(SELECT updated_at::timestamptz FROM _collab_docs WHERE doc_id = ?)";
 
 async function liveCopyMatchesSave(
   tx: DbExec,
@@ -593,23 +589,19 @@ async function liveCopyMatchesSave(
   if (liveChangedAt > Date.parse(stored.updatedAt)) return false;
   // guard:allow-unscoped — core's decide action asserted edit access to this Page before coordinating.
   const { rows } = await tx.execute({
-    sql: `SELECT content FROM document_versions
-      WHERE owner_email = ? AND document_id = ? AND ${SAVED_CHECKPOINT}
-        AND created_at::timestamptz >= COALESCE(
-          (SELECT MAX(created_at::timestamptz) FROM document_versions
-            WHERE owner_email = ? AND document_id = ? AND ${SAVED_CHECKPOINT}
-              AND created_at::timestamptz <= ${LIVE_COPY_CHANGED_AT}),
-          ${LIVE_COPY_CHANGED_AT})
-      ORDER BY created_at DESC, id DESC LIMIT ?`,
-    args: [
-      ownerEmail,
-      documentId,
-      ownerEmail,
-      documentId,
-      documentId,
-      documentId,
-      SAVED_VERSIONS_READ,
-    ],
+    sql: `WITH live AS (
+        SELECT updated_at::timestamptz AS changed_at FROM _collab_docs WHERE doc_id = ?
+      ), saved AS (
+        SELECT id, content, created_at::timestamptz AS saved_at FROM document_versions
+        WHERE owner_email = ? AND document_id = ?
+          AND (checkpoint_kind IS NULL OR checkpoint_kind <> 'recovery')
+      )
+      SELECT content FROM saved
+      WHERE saved_at >= COALESCE(
+        (SELECT MAX(saved_at) FROM saved WHERE saved_at <= (SELECT changed_at FROM live)),
+        (SELECT changed_at FROM live))
+      ORDER BY saved_at DESC, id DESC LIMIT ?`,
+    args: [documentId, ownerEmail, documentId, SAVED_VERSIONS_READ],
   });
   const seen = new Set<string>();
   for (const row of rows) {
