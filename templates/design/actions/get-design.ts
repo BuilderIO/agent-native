@@ -38,7 +38,8 @@ function previewUrlOf(data: unknown): string | undefined {
     const url = (parsed as { fusionApp?: { previewUrl?: unknown } } | null)
       ?.fusionApp?.previewUrl;
     return typeof url === "string" && url ? url.replace(/\/+$/, "") : undefined;
-  } catch {
+  } catch (err) {
+    console.warn("[get-design] could not read fusionApp.previewUrl", err);
     return undefined;
   }
 }
@@ -308,7 +309,10 @@ export default defineAction({
         if (!("content" in f)) {
           throw new Error("File content was requested but not selected");
         }
-        return { ...metadata, content: withoutPreviewUrl(f.content) };
+        return {
+          ...metadata,
+          content: withoutPreviewUrl(f.content as string | null),
+        };
       }),
     };
   },
