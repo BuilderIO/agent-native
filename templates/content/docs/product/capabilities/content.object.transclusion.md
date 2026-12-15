@@ -22,7 +22,7 @@ proof_requirements:
   ]
 evidence: []
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Synced Blocks and live embeds
@@ -61,7 +61,7 @@ Given an editor chooses fork instead of live inclusion, when the source later ch
 
 ## Current evidence
 
-Existing Page references and ordinary embedded Collection surfaces are useful substrate. The repository does not yet prove stable editable Block transclusion, explicit mode selection, access intersection, or complete history behavior; this remains `approved_shape`.
+No editable Block transclusion exists. Synced blocks imported from Notion are preserved as content, and a linked view block shows an existing Collection on another page with its own tabs, filters, and sorts, but nothing yet keeps one editable Block in several places, chooses a mode explicitly, intersects access, or records history for it. This Capability remains `approved_shape`.
 
 ## Proof plan
 

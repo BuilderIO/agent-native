@@ -19,8 +19,10 @@ vi.mock("react-router", async (importOriginal) => ({
   useLocation: () => ({ pathname: mocks.pathname }),
 }));
 
-vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@agent-native/core/client/hooks")>()),
+vi.mock("@agent-native/core/client/use-db-sync", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("@agent-native/core/client/use-db-sync")
+  >()),
   useDbSync: mocks.useDbSync,
 }));
 
@@ -63,14 +65,14 @@ describe("design realtime sync opt-in", () => {
   });
 
   it("stays opted out on routes where nobody else edits the open page", async () => {
-    for (const pathname of ["/home", "/templates", "/design-systems"]) {
+    for (const pathname of ["/home", "/templates"]) {
       expect((await renderAt(pathname)).realtime).toBeUndefined();
     }
   });
 
   it("matches only the design editor path", () => {
     expect(isPrivateDesignEditorPath("/design/abc123")).toBe(true);
-    expect(isPrivateDesignEditorPath("/design-systems")).toBe(false);
+    expect(isPrivateDesignEditorPath("/designs")).toBe(false);
     expect(isPrivateDesignEditorPath("/")).toBe(false);
   });
 });

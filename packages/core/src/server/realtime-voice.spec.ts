@@ -32,6 +32,12 @@ vi.mock("./credential-provider.js", async (importOriginal) => ({
   resolveSecret: (...args: unknown[]) => resolveSecret(...args),
   resolveBuilderGatewayAuth: (...args: unknown[]) =>
     resolveBuilderGatewayAuth(...args),
+}));
+
+vi.mock("../agent/builder-gateway-models.js", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("../agent/builder-gateway-models.js")
+  >()),
   getBuilderGatewayBaseUrl: () => gatewayBaseUrl.value,
 }));
 
@@ -437,7 +443,9 @@ describe("composeRealtimeVoiceInstructions", () => {
       appInstructions: "App guidance:\nUse edit-design.",
     });
 
-    expect(composed.voice).toContain("Before each action, say a few words");
+    expect(composed.voice).toContain(
+      "Before actions other than writing a chat answer, say a few words",
+    );
     expect(composed.voice).toContain("Delegate every request");
     expect(composed.voice).toContain("Say the new value out loud.");
     expect(composed.voice).not.toContain("Use edit-design.");
@@ -743,9 +751,12 @@ describe("realtime voice session route", () => {
     await handlers.get(REALTIME_VOICE_SESSION_PATH)!(sessionEvent());
 
     expect(actionsToEngineTools).toHaveBeenCalledTimes(1);
-    expect(Object.keys(actionsToEngineTools.mock.calls[0]![0])).toEqual(
-      Object.keys(ACTIONS),
-    );
+    const manifestActions = actionsToEngineTools.mock.calls[0]?.[0];
+    if (!manifestActions) throw new Error("The voice manifest was not built");
+    expect(Object.keys(manifestActions)).toEqual([
+      ...Object.keys(ACTIONS),
+      "write-chat-response",
+    ]);
     const sent = fetchMock.mock.calls.map(
       ([, init]) =>
         JSON.parse(String((init as RequestInit).body)).session.tools,
@@ -754,6 +765,7 @@ describe("realtime voice session route", () => {
     expect(sent[1]).toEqual(sent[0]);
     expect(sent[2]).toEqual(sent[0]);
     expect(sent[0].map((tool: { name: string }) => tool.name)).toEqual([
+      "write-chat-response",
       "navigate",
     ]);
   });
@@ -920,6 +932,10 @@ describe("realtime voice session route", () => {
       },
       tool_choice: "auto",
       tools: [
+        expect.objectContaining({
+          type: "function",
+          name: "write-chat-response",
+        }),
         {
           type: "function",
           name: "navigate",
@@ -977,6 +993,10 @@ describe("realtime voice session route", () => {
             reasoning: { effort: "low" },
             tool_choice: "auto",
             tools: [
+              expect.objectContaining({
+                type: "function",
+                name: "write-chat-response",
+              }),
               expect.objectContaining({ type: "function", name: "navigate" }),
             ],
           },
@@ -1257,6 +1277,88 @@ describe("realtime voice session route", () => {
 });
 
 describe("realtime voice tool route", () => {
+  it.each(["live", "realtime"])(
+    "delivers exact written JSON and Markdown through the authorized %s session",
+    async (protocol) => {
+      const executeTool = vi.fn(async () => ({
+        status: "completed",
+        output: "{}",
+      }));
+      const { handlers } = mount({ executeTool });
+      const capability = await issueToolCapability(handlers, {
+        [REALTIME_VOICE_PROTOCOL_HEADER]: protocol,
+      });
+      const payload = {
+        id: "a".repeat(400),
+        details: { owner: { workspace: { label: "Example" } } },
+        url: `https://example.com/files/${"archive/".repeat(48)}report?view=full&lang=en`,
+        items: Array.from({ length: 30 }, (_, index) => index + 1),
+      };
+      const table = "| Field | Meaning |\n| --- | --- |\n| id | Identifier |";
+      const markdown = `\`\`\`json\n${JSON.stringify(payload, null, 2)}\n\`\`\`\n\n${table}\n`;
+      const handleTool = handlers.get(REALTIME_VOICE_TOOL_PATH);
+      if (!handleTool) throw new Error("The voice tool route was not mounted");
+      const call = (
+        body: string,
+        id: string,
+        repeat?: { pattern: string; count: number },
+      ) =>
+        handleTool(
+          toolEvent(
+            {
+              name: "write-chat-response",
+              args: { markdown: body, ...(repeat ? { repeat } : {}) },
+              callId: id,
+            },
+            withToolCapability(capability),
+          ),
+        );
+
+      const result = await call(markdown, "write-json");
+      expect(result).toMatchObject({
+        status: "completed",
+        output: "Written answer accepted for this conversation.",
+        writtenResponse: markdown,
+      });
+      const reply = result as { writtenResponse: string };
+      const [, jsonBlock = ""] = reply.writtenResponse.split("\`\`\`");
+      expect(JSON.parse(jsonBlock.slice(4))).toEqual(payload);
+      expect(reply.writtenResponse).toContain(table);
+      expect(executeTool).toHaveBeenCalledWith(
+        expect.objectContaining({
+          name: "write-chat-response",
+          args: { markdown },
+          userEmail: "person@example.com",
+        }),
+      );
+
+      await expect(
+        call("x".repeat(16_001), "write-oversized"),
+      ).resolves.toEqual({
+        callId: "write-oversized",
+        status: "failed",
+        output: expect.stringContaining("No answer was added"),
+      });
+      const repeated = { pattern: "0123456789", count: 40 };
+      const template = markdown.replace(payload.id, "{{repeat}}");
+      await expect(
+        call(template, "repeat-id", repeated),
+      ).resolves.toMatchObject({
+        status: "completed",
+        writtenResponse: markdown.replace(
+          payload.id,
+          repeated.pattern.repeat(40),
+        ),
+      });
+      for (const invalid of [markdown, template + "{{repeat}}".repeat(40)]) {
+        await expect(
+          call(invalid, "bad-repeat", repeated),
+        ).resolves.toMatchObject({ status: "failed" });
+      }
+      expect(executeTool).toHaveBeenCalledTimes(2);
+    },
+  );
+
   it("requires the opaque capability minted by a successful SDP session", async () => {
     const executeTool = vi.fn();
     const { handlers } = mount({ executeTool });
@@ -1393,6 +1495,56 @@ describe("realtime voice tool route", () => {
       output: "rare action complete",
     });
   });
+
+  it.each([
+    {
+      results: [{ name: "rare-action" }, { name: "invented-action" }],
+      expected: ["rare-action"],
+    },
+    { results: [], expected: [] },
+  ])(
+    "grants only returned registry tools for task-only search: $expected",
+    async ({ results, expected }) => {
+      const executeTool = vi.fn(async (request: { name: string }) =>
+        request.name === "tool-search"
+          ? {
+              status: "completed" as const,
+              output: JSON.stringify({ results }),
+            }
+          : { status: "completed" as const, output: "done" },
+      );
+      const { handlers } = mount({ actions: discoveryActions(), executeTool });
+      const handler = handlers.get(REALTIME_VOICE_TOOL_PATH)!;
+      let capability = await issueToolCapability(handlers);
+      const search = (await handler(
+        toolEvent(
+          {
+            name: "tool-search",
+            args: { task: "find a rare capability" },
+            callId: "task_search",
+          },
+          withToolCapability(capability),
+        ),
+      )) as Record<string, unknown>;
+      expect(
+        ((search.expandedTools ?? []) as Array<{ name: string }>).map(
+          (tool) => tool.name,
+        ),
+      ).toEqual(expected);
+      capability = adoptCapability(capability, search);
+      const event = toolEvent(
+        { name: "rare-action", args: {}, callId: "task_call" },
+        withToolCapability(capability),
+      );
+      const result = await handler(event);
+      if (expected.length) {
+        expect(result).toMatchObject({ status: "completed", output: "done" });
+      } else {
+        expect(result).toEqual({ error: "Unknown realtime voice tool" });
+        expect(event.statusCode).toBe(404);
+      }
+    },
+  );
 
   it("expands tools discovered through queries or names, not only a single query", async () => {
     const actions = discoveryActions();
@@ -1800,7 +1952,7 @@ describe("realtime voice tool route", () => {
     expect(result).toEqual({
       callId: "call_123",
       status: "completed",
-      output: '{"ok":true,"apiKey":[REDACTED]}',
+      output: '{"ok":true,"apiKey":"[REDACTED]"}',
     });
   });
 

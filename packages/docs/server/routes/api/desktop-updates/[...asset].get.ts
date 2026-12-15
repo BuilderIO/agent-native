@@ -31,12 +31,10 @@ function safeAssetName(value: string | undefined): string {
   return asset;
 }
 
-function assetNameCandidates(assetName: string): string[] {
-  const candidates = [assetName];
-  if (/^Agent-Native-.+-mac\.zip\.blockmap$/i.test(assetName)) {
-    candidates.push(assetName.replace(/^Agent-Native-/i, "Agent.Native-"));
+function legacyZipBlockmapName(assetName: string): string | undefined {
+  if (/^Agent-Native-.+\.zip\.blockmap$/i.test(assetName)) {
+    return assetName.replace(/^Agent-Native-/i, "Agent.Native-");
   }
-  return candidates;
 }
 
 function parseUpdatePath(value: string | undefined): {
@@ -62,10 +60,10 @@ export default defineEventHandler(async (event) => {
     }
 
     const manifest = await getDesktopDownloadManifest(request.channel);
-    const candidateNames = assetNameCandidates(assetName);
-    const asset = manifest.assets.find((item) =>
-      candidateNames.includes(item.name),
-    );
+    const legacyName = legacyZipBlockmapName(assetName);
+    const asset =
+      manifest.assets.find((item) => item.name === assetName) ??
+      manifest.assets.find((item) => item.name === legacyName);
     if (!asset) {
       throw createError({
         statusCode: 404,

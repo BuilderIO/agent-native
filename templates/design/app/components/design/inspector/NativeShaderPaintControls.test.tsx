@@ -161,8 +161,11 @@ describe("native shader paint field", () => {
 
   it("opens the shared paint request from one compact solid gray row", async () => {
     await renderField(vi.fn(async () => true));
-    expect(host.textContent).toContain("808080");
-    expect(host.textContent).toContain("100%");
+    expect(
+      host.querySelector<HTMLInputElement>('input[readonly][aria-label="Fill"]')
+        ?.value,
+    ).toBe("808080");
+    expect(host.textContent).toContain("%");
     expect(request!.supportedPaintTypes).toEqual([
       "solid",
       "linear",
@@ -221,7 +224,9 @@ describe("native shader paint field", () => {
     );
     await act(async () => resolveSave(false));
     expect(request!.css).toBe("#808080");
-    expect(host.textContent).toContain("808080");
+    expect(
+      host.querySelector<HTMLInputElement>('input[aria-label="Fill"]')?.value,
+    ).toContain("808080");
     expect(onPreview).toHaveBeenLastCalledWith(GRAY);
   });
 });

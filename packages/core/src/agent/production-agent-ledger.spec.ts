@@ -78,7 +78,11 @@ vi.mock("./run-store.js", () => ({
   getCurrentTurnEventsForThread: currentTurnEventsMock,
   insertRun: vi.fn(),
   updateRunHeartbeat: vi.fn(),
-  getRunAbortState: vi.fn(async () => ({ aborted: false, reason: null })),
+  getRunAbortState: vi.fn(async () => ({
+    aborted: false,
+    status: "running",
+    reason: null,
+  })),
   insertRunEvent: vi.fn(),
   updateRunStatusIfRunning: vi.fn(),
   markRunAborted: vi.fn(),

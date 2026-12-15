@@ -23,6 +23,15 @@ const insertA2AContinuationMock = vi.hoisted(() => vi.fn());
 const getA2AContinuationsMock = vi.hoisted(() => vi.fn());
 const dispatchA2AContinuationMock = vi.hoisted(() => vi.fn());
 const bumpRunProgressMock = vi.hoisted(() => vi.fn(async () => {}));
+const insertRunEventsMock = vi.hoisted(() =>
+  vi.fn(
+    async (
+      _runId: string,
+      _events: unknown[],
+      _options?: { bumpProgress?: boolean },
+    ) => {},
+  ),
+);
 const integrationRequestContextMock = vi.hoisted(() => vi.fn());
 const getOrgDomainMock = vi.hoisted(() => vi.fn(async () => "builder.io"));
 const getOrgA2ASecretMock = vi.hoisted(() => vi.fn(async () => "org-secret"));
@@ -107,7 +116,7 @@ vi.mock("../agent/run-store.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../agent/run-store.js")>()),
   insertRun: vi.fn(() => Promise.resolve()),
   insertRunEvent: vi.fn(() => Promise.resolve()),
-  insertRunEvents: vi.fn(() => Promise.resolve()),
+  insertRunEvents: insertRunEventsMock,
   updateRunStatus: vi.fn(() => Promise.resolve()),
   updateRunStatusIfRunning: vi.fn(() => Promise.resolve(true)),
   getRunStatus: vi.fn(() => Promise.resolve("running")),
@@ -116,7 +125,9 @@ vi.mock("../agent/run-store.js", async (importOriginal) => ({
   ),
   markRunAborted: vi.fn(() => Promise.resolve()),
   isRunAborted: vi.fn(() => Promise.resolve(false)),
-  getRunAbortState: vi.fn(() => Promise.resolve({ aborted: false })),
+  getRunAbortState: vi.fn(() =>
+    Promise.resolve({ aborted: false, status: "running" }),
+  ),
   getRunEventsSince: vi.fn(() => Promise.resolve([])),
   getRunById: vi.fn(() => Promise.resolve(null)),
   getRunByThread: vi.fn(() => Promise.resolve(null)),
@@ -367,6 +378,53 @@ describe("call-agent action", () => {
     });
   });
 
+  it("says a refused shared integration account can't reach it, without reconnect advice", async () => {
+    integrationRequestContextMock.mockReturnValue({
+      ...slackIntegrationContext,
+      principalType: "service",
+    });
+    callAgentMock.mockRejectedValueOnce(
+      new RemoteAgentCredentialRejectedError({ status: 403 }),
+    );
+    const { run } = await import("./call-agent.js");
+
+    const failure = await run({
+      agent: "slides",
+      message: "summarize this page",
+    }).catch((error: unknown) => error);
+
+    expect(failure).toMatchObject({
+      errorCode: "a2a_auth_rejected",
+      message: expect.stringContaining("HTTP 403"),
+    });
+    const message = failure instanceof Error ? failure.message : "";
+    expect(message).toContain("shared integration account");
+    expect(message).toContain("can't reach this in Slides from here");
+    expect(message).toContain("Don't ask them to reconnect anything.");
+    expect(message).not.toContain("A2A authentication configuration");
+  });
+
+  it("keeps the peer auth diagnosis when the caller acts as the person", async () => {
+    integrationRequestContextMock.mockReturnValue({
+      ...slackIntegrationContext,
+      principalType: "user",
+    });
+    callAgentMock.mockRejectedValueOnce(
+      new RemoteAgentCredentialRejectedError({ status: 403 }),
+    );
+    const { run } = await import("./call-agent.js");
+
+    const failure = await run({
+      agent: "slides",
+      message: "summarize this page",
+    }).catch((error: unknown) => error);
+
+    expect(failure).toMatchObject({ errorCode: "a2a_auth_rejected" });
+    const message = failure instanceof Error ? failure.message : "";
+    expect(message).toContain("A2A authentication configuration");
+    expect(message).not.toContain("shared integration account");
+  });
+
   it("explains a missing workspace domain when it causes peer auth rejection", async () => {
     getOrgDomainMock.mockResolvedValueOnce(null);
     callAgentMock.mockRejectedValueOnce(
@@ -379,6 +437,28 @@ describe("call-agent action", () => {
     ).rejects.toMatchObject({
       errorCode: "a2a_caller_org_domain_missing",
       message: expect.stringContaining("workspace has no domain configured"),
+    });
+  });
+
+  it("treats a domainless workspace's rejection as ordinary auth when A2A_SECRET is set", async () => {
+    // The caller sends the user's personal identity here, so a missing domain
+    // is not the cause of a 401.
+    process.env.A2A_SECRET = "fixture-global-secret";
+    getOrgDomainMock.mockResolvedValueOnce(null);
+    callAgentMock.mockRejectedValueOnce(
+      new RemoteAgentCredentialRejectedError({ status: 401 }),
+    );
+    const { run } = await import("./call-agent.js");
+
+    await expect(
+      run({ agent: "slides", message: "make a deck" }),
+    ).rejects.toMatchObject({
+      errorCode: "a2a_auth_rejected",
+      message: expect.stringContaining("HTTP 401"),
+    });
+    expect(callAgentMock.mock.calls[0]?.[2]).toMatchObject({
+      orgId: "org-qa",
+      orgDomain: undefined,
     });
   });
 
@@ -1166,6 +1246,59 @@ describe("call-agent action", () => {
     );
   });
 
+  describe("peer connect link", () => {
+    const peerContext = (): ActionRunContext => ({
+      send: vi.fn(),
+      blockedA2ATargets: new Map(),
+    });
+
+    it.each([
+      [
+        "https://slides.agent-native.test/_agent-native/a2a",
+        "https://slides.agent-native.test",
+      ],
+      ["http://localhost:8081/base/a2a", "http://localhost:8081"],
+    ])(
+      "points a typed missing_credentials failure at the peer origin (%s)",
+      async (url, origin) => {
+        findAgentMock.mockResolvedValueOnce({ name: "Slides", url });
+        callAgentMock.mockRejectedValueOnce(
+          terminalTaskError("failed", "child failed", "missing_credentials"),
+        );
+        const { run } = await import("./call-agent.js");
+
+        const outcome = await run(
+          { agent: "analytics", message: "first" },
+          peerContext(),
+        ).catch((error) => error);
+
+        expect(outcome.message).toContain(
+          `Open ${origin}/settings/model#llm (Settings > Agent > AI providers)`,
+        );
+        expect(outcome.message).toContain("in the Slides app");
+      },
+    );
+
+    it.each(["ftp://slides.agent-native.test/a2a", "not a url"])(
+      "names no link when the peer url is %s",
+      async (url) => {
+        findAgentMock.mockResolvedValueOnce({ name: "Slides", url });
+        callAgentMock.mockRejectedValueOnce(
+          terminalTaskError("failed", "child failed", "missing_credentials"),
+        );
+        const { run } = await import("./call-agent.js");
+
+        const outcome = await run(
+          { agent: "analytics", message: "first" },
+          peerContext(),
+        ).catch((error) => error);
+
+        expect(outcome.message).toContain("Open the Slides app and use");
+        expect(outcome.message).not.toMatch(/Settings\s*[>\u2192]/i);
+      },
+    );
+  });
+
   describe("input-required answers", () => {
     const connectionRequired = () =>
       terminalTaskError(
@@ -1310,6 +1443,92 @@ describe("call-agent action", () => {
         expect(context.blockedA2ATargets.size).toBe(0);
       },
     );
+
+    const approvalRequired = (url: string) =>
+      terminalTaskError(
+        "input-required",
+        `Human approval is required to run create-deck. Open ${url} to review and approve this one-time action.`,
+        undefined,
+        {
+          agentNativeTaskState: "input-required",
+          agentNativeApproval: { id: "approval 1", tool: "create-deck", url },
+        },
+      );
+    const pendingAgentCall = (send: ReturnType<typeof vi.fn>) =>
+      send.mock.calls
+        .map(([event]) => event)
+        .find(
+          (event) => event.type === "agent_call" && event.status === "pending",
+        );
+
+    it("hands the chat the peer's approval page with the paused task", async () => {
+      callAgentMock.mockRejectedValueOnce(
+        approvalRequired("/_agent-native/a2a/approvals/approval%201"),
+      );
+      const { run } = await import("./call-agent.js");
+      const send = vi.fn();
+
+      const result = await run({ agent: "slides", message: "make a deck" }, {
+        send,
+        blockedA2ATargets: new Map(),
+      } as any);
+
+      expect(result).toContain('taskId="task-child" (omit message)');
+      expect(pendingAgentCall(send)).toMatchObject({
+        agent: "Slides",
+        taskId: "task-child",
+        approval: {
+          id: "approval 1",
+          tool: "create-deck",
+          url: "https://slides.agent-native.test/_agent-native/a2a/approvals/approval%201",
+        },
+      });
+    });
+
+    it.each([
+      [
+        "another origin",
+        "https://elsewhere.example.test/_agent-native/a2a/approvals/approval%201",
+      ],
+      [
+        "another approval",
+        "https://slides.agent-native.test/_agent-native/a2a/approvals/other",
+      ],
+      ["a non-web scheme", "javascript:alert(1)"],
+    ])("shows no approval card for a page on %s", async (_label, url) => {
+      callAgentMock.mockRejectedValueOnce(approvalRequired(url));
+      const { run } = await import("./call-agent.js");
+      const send = vi.fn();
+
+      await run({ agent: "slides", message: "make a deck" }, {
+        send,
+        blockedA2ATargets: new Map(),
+      } as any);
+
+      const pending = pendingAgentCall(send);
+      expect(pending).toMatchObject({ taskId: "task-child" });
+      expect(pending).not.toHaveProperty("approval");
+    });
+
+    it("names the resumed task on the call's first event", async () => {
+      // An approval card hides while its own task is resumed.
+      callAgentMock.mockResolvedValueOnce("Deleted the deck.");
+      const { run } = await import("./call-agent.js");
+      const send = vi.fn();
+
+      await run({ agent: "slides", taskId: "task-child" }, {
+        send,
+        blockedA2ATargets: new Map(),
+      } as any);
+
+      expect(
+        send.mock.calls
+          .map(([event]) => event)
+          .find(
+            (event) => event.type === "agent_call" && event.status === "start",
+          ),
+      ).toMatchObject({ taskId: "task-child" });
+    });
 
     it("types a connection request in telemetry", async () => {
       const tracked: TrackingEvent[] = [];
@@ -2021,19 +2240,29 @@ describe("call-agent action", () => {
         );
         managedRun.subscribers.add(() => {});
 
+        const progressWritten = () =>
+          bumpRunProgressMock.mock.calls.length > 0 ||
+          insertRunEventsMock.mock.calls.some(
+            ([, , options]) => options?.bumpProgress === true,
+          );
+        const clearProgressWrites = () => {
+          bumpRunProgressMock.mockClear();
+          insertRunEventsMock.mockClear();
+        };
+
         while (!onUpdate) await vi.advanceTimersByTimeAsync(1);
-        bumpRunProgressMock.mockClear();
+        clearProgressWrites();
 
         await vi.advanceTimersByTimeAsync(30_000);
         onUpdate!({ id: "remote-task", status: { state: "working" } });
         await vi.advanceTimersByTimeAsync(1);
-        expect(bumpRunProgressMock).toHaveBeenCalled();
-        bumpRunProgressMock.mockClear();
+        expect(progressWritten()).toBe(true);
+        clearProgressWrites();
 
         await vi.advanceTimersByTimeAsync(30_000);
         onUpdate!({ id: "remote-task", status: { state: "working" } });
         await vi.advanceTimersByTimeAsync(2_000);
-        expect(bumpRunProgressMock).toHaveBeenCalled();
+        expect(progressWritten()).toBe(true);
 
         resolveCall!("final");
         await vi.advanceTimersByTimeAsync(2_000);

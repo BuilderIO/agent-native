@@ -403,6 +403,7 @@ export async function startTranscriptionCapture(
       emitPartials: false,
       runId: activeRunId,
       canContinue: () => !disposed,
+      yieldToActive: true,
     });
     console.log(
       `[clips-recorder] transcription started (${engine} mic${captureSystem ? "+system" : ""})`,
@@ -439,6 +440,7 @@ export async function startTranscriptionCapture(
             emitPartials: false,
             runId: nextRunId,
             canContinue: () => !disposed,
+            yieldToActive: true,
           });
           if (disposed) {
             await stopTranscriptionEngine(nextEngine, nextRunId).catch(

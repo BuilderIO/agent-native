@@ -1,9 +1,16 @@
 import { useActionMutation } from "@agent-native/core/client/hooks";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   numericDesignDataWriteError,
   type CanvasFrameGeometry,
   type CanvasFrameGeometryById,
 } from "@shared/canvas-frames";
+import {
+  DUPLICATE_SCREEN_GAP,
+  duplicateGeometriesOverlap,
+  getDuplicateScreenGeometry,
+  getFirstFreeDuplicateGeometry,
+} from "@shared/duplicate-screen-geometry";
 import { annotateScreenHtmlForPersist } from "@shared/screen-annotation";
 import {
   screenFrameTypeForCopy,
@@ -11,7 +18,6 @@ import {
 } from "@shared/screen-frame-type";
 import type { QueryClient } from "@tanstack/react-query";
 import type { RefObject } from "react";
-import { toast } from "sonner";
 
 import {
   getCanonicalScreenStack,
@@ -29,9 +35,13 @@ import {
 } from "@/pages/design-editor/canvas-primitive-insert";
 import {
   captureDesignFileIds,
+  contentIdentifiesCopy,
+  createMayHaveSaved,
   createdFileIdFromResult,
+  findPersistedFile,
   isPersistedFilePresent,
   reconcileCreatedFile,
+  savedFilenameFromResult,
 } from "@/pages/design-editor/commands/file-creation-recovery";
 import type { DesignDataOperation } from "@/pages/design-editor/data-operations";
 import { applyDesignDataOperations } from "@/pages/design-editor/data-operations";
@@ -49,7 +59,6 @@ import type { DesignFile } from "@/pages/design-editor/types";
 
 import { designMetadataQueryKey } from "../design-query-key";
 
-const DUPLICATE_SCREEN_GAP = 56;
 const WIDGET_DUPLICATE_SCREEN_METADATA_KEYS = [
   "width",
   "height",
@@ -197,57 +206,6 @@ function rebaseDispatchedCanvasGeometry(
         ? (dispatched.rotation ?? latest.rotation)
         : latest.rotation,
   };
-}
-
-export function getDuplicateScreenGeometry(
-  sourceGeometry: FrameGeometry,
-  occupiedGeometries: readonly FrameGeometry[],
-  gap = DUPLICATE_SCREEN_GAP,
-): FrameGeometry {
-  return {
-    ...getFirstFreeDuplicateGeometry(
-      {
-        ...sourceGeometry,
-        x: sourceGeometry.x + sourceGeometry.width + gap,
-        y: sourceGeometry.y,
-      },
-      occupiedGeometries,
-      gap,
-    ),
-    z: (sourceGeometry.z ?? 0) + 1,
-  };
-}
-
-function getFirstFreeDuplicateGeometry(
-  candidate: FrameGeometry,
-  occupiedGeometries: readonly FrameGeometry[],
-  gap = DUPLICATE_SCREEN_GAP,
-): FrameGeometry {
-  let free = { ...candidate };
-  while (true) {
-    const overlap = occupiedGeometries
-      .filter((geometry) => duplicateGeometriesOverlap(free, geometry, gap))
-      .sort((left, right) => left.x - right.x)[0];
-    if (!overlap) return free;
-    free = {
-      ...free,
-      x: overlap.x + overlap.width + gap,
-    };
-  }
-}
-
-function duplicateGeometriesOverlap(
-  left: FrameGeometry,
-  right: FrameGeometry,
-  gap = DUPLICATE_SCREEN_GAP,
-): boolean {
-  const sameRow =
-    left.y < right.y + right.height && right.y < left.y + left.height;
-  return (
-    sameRow &&
-    left.x < right.x + right.width + gap &&
-    right.x < left.x + left.width + gap
-  );
 }
 
 function reserveDuplicateGeometry(
@@ -736,6 +694,7 @@ export function runDuplicateScreen(
       fileType,
       ...(frameType ? { frameType } : {}),
       ...(!widgetEmbed ? { duplicateSourceFileId: screenId } : {}),
+      ifNameTaken: "next-free",
     } as any);
   const callCreateFile = () => {
     try {
@@ -750,7 +709,25 @@ export function runDuplicateScreen(
     requestPreviewParses([annotateScreenHtmlForPersist(content, fileType)]);
   }, 0);
   const createPromise = !recoveryEntry
-    ? callCreateFile()
+    ? callCreateFile().catch(async (error: unknown) => {
+        // The response was lost, not refused, so the copy may be saved. Look
+        // for it once, when its node ids can tell it from another tab's copy
+        // made at the same moment.
+        if (!createMayHaveSaved(error) || !contentIdentifiesCopy(content)) {
+          throw error;
+        }
+        const saved = await reconcileCreatedFile({
+          queryClient,
+          designId: id,
+          filename,
+          content,
+          fileType,
+          files,
+          knownFileIds,
+        }).catch(() => undefined);
+        if (!saved) throw error;
+        return { id: saved.id, filename: saved.filename };
+      })
     : Promise.resolve().then(() => {
         if (!recoveredFileId) {
           return reconcileCreatedFile({
@@ -762,16 +739,19 @@ export function runDuplicateScreen(
             files,
             knownFileIds,
           }).then((reconciled) =>
-            reconciled ? { id: reconciled.id } : callCreateFile(),
+            reconciled
+              ? { id: reconciled.id, filename: reconciled.filename }
+              : callCreateFile(),
           );
         }
-        return isPersistedFilePresent({
+        return findPersistedFile({
           queryClient,
           designId: id,
           fileId: recoveredFileId,
-        }).then((present) => {
-          if (present === true) return { id: recoveredFileId };
-          if (present === false) {
+        }).then((persisted) => {
+          // The saved file, with the name it was saved under.
+          if (persisted) return persisted;
+          if (persisted === null) {
             recoveries.set(filename, {
               sourceScreenId: screenId,
               ...recoveryState,
@@ -990,9 +970,13 @@ export function runDuplicateScreen(
         id,
         dataOperations,
       } as any);
+      // Another tab or the agent may have taken the name first, so the copy
+      // can be saved under a free one near it. Pending bookkeeping stays keyed
+      // by the name this duplicate asked for.
+      const savedFilename = savedFilenameFromResult(result, filename);
       optimisticallyInsertCreatedFile({
         fileId: nextId,
-        filename,
+        filename: savedFilename,
         fileType,
         content,
         result,
@@ -1002,7 +986,7 @@ export function runDuplicateScreen(
         suppressLineupRecenter: request?.preserveCamera,
       });
       recordFileCreationHistoryEntry({
-        filename,
+        filename: savedFilename,
         content,
         fileType,
         createdFileId: nextId,
@@ -1024,7 +1008,10 @@ export function runDuplicateScreen(
       );
       recoveries.delete(filename);
       pendingFilenames.delete(filename);
-      toast.success(t("designEditor.toasts.screenDuplicated"));
+      toast.add({
+        type: "success",
+        title: t("designEditor.toasts.screenDuplicated"),
+      });
       return nextId;
     })
     .catch(async (error: unknown) => {
@@ -1163,7 +1150,7 @@ export function runDuplicateScreen(
       await queryClient.invalidateQueries({
         queryKey: ["action", "get-design"],
       });
-      toast.error(errorMessage);
+      toast.add({ type: "error", title: errorMessage });
       return undefined;
     })
     .finally(() => {

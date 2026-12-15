@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// oracle-change: Motion timeline removed from Design; its specs and assertions are deleted with the feature
 
 import * as hubspotEmail from "@shared/hubspot-email";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -8,6 +9,7 @@ import type { DesignFile } from "@/pages/design-editor/types";
 
 import {
   DesignSelectionPublishError,
+  flushPendingAgentSelectionContext,
   runPublishAgentSelectionContext,
   summarizeAgentSelectionScreens,
   type ScreenFrameTypeCache,
@@ -47,13 +49,13 @@ function argsFor({
 }: Partial<Args> & { files?: DesignFile[] } = {}): Args {
   const args: Args = {
     activeBreakpointWidthState: undefined,
-    activeCodeFile: null,
     activeFile: {
       id: "screen-1",
       filename: "index.html",
       content: "<!doctype html><html><body>Welcome</body></html>",
     } as Args["activeFile"],
     activeLeftPanel: null,
+    commentsPanelShown: false,
     activeTool: "move" as Args["activeTool"],
     design: null,
     designDataJson: {},
@@ -62,28 +64,16 @@ function argsFor({
     hoveredElement: null,
     id: "design-1",
     interactDevice: { name: 'MacBook Air 13"', width: 1440, height: 900 },
+    interactFormat: "fixed",
     interactTheme: "light",
     isSignedIn: true,
     selectionPublishFailedLabel:
       "The agent may not see your latest selection. Select it again.",
     mode: "edit" as Args["mode"],
-    motionAutoKeyframeEnabled: false,
-    motionDockOpen: false,
-    motionDockLiveState: {
-      previewing: false,
-      selectedTrackId: null,
-      selectedKeyframeIds: [],
-      selectedEasingSegment: null,
-    },
-    motionDurationMs: 2000,
-    motionPlayhead: 0,
-    motionPlaybackMode: "once",
-    motionTimelineId: null,
     pendingPersistedSelectionWriteRef: { current: null },
     persistedSelectionContextRef: { current: null },
     persistedSelectionStateRef: { current: null },
     persistedSelectionWriteTimerRef: { current: null },
-    responsiveEditScope: "base" as Args["responsiveEditScope"],
     reviewThreadId: null,
     screens: summarizeAgentSelectionScreens(files, {}, new Map()),
     selectedElement: null,
@@ -108,16 +98,19 @@ describe("runPublishAgentSelectionContext Interact state", () => {
       .__designSelection;
   });
 
-  it("publishes the device and theme the user chose while previewing", () => {
+  // oracle-change: Interact gained a Responsive | Fixed format, published beside the device so the agent knows whether the preview is the device's exact size
+  it("publishes the device, format and theme the user chose while previewing", () => {
     runPublishAgentSelectionContext(
       argsFor({
         mode: "interact" as Args["mode"],
         interactDevice: { name: "iPhone 17", width: 402, height: 874 },
+        interactFormat: "responsive",
         interactTheme: "dark",
       }),
     );
     expect(publishedSelection().interact).toEqual({
       device: { name: "iPhone 17", width: 402, height: 874 },
+      format: "responsive",
       theme: "dark",
     });
   });
@@ -135,6 +128,13 @@ describe("runPublishAgentSelectionContext Interact state", () => {
   it("publishes null outside Interact so a stale default is not read as a choice", () => {
     runPublishAgentSelectionContext(argsFor({ mode: "edit" as Args["mode"] }));
     expect(publishedSelection().interact).toBeNull();
+  });
+
+  it("publishes the comments panel only while it is shown", () => {
+    runPublishAgentSelectionContext(argsFor({ commentsPanelShown: true }));
+    expect(publishedSelection().rightPanel).toBe("comments");
+    runPublishAgentSelectionContext(argsFor({ commentsPanelShown: false }));
+    expect(publishedSelection().rightPanel).toBe("inspector");
   });
 
   it("publishes a Custom device with the screen's own size", () => {
@@ -184,51 +184,13 @@ describe("runPublishAgentSelectionContext layout grid", () => {
     expect(publishedSelection().activeFileId).toBeNull();
   });
 
-  it("publishes the live Motion timeline and keyframe selection", () => {
-    runPublishAgentSelectionContext(
-      argsFor({
-        motionAutoKeyframeEnabled: true,
-        motionDockOpen: true,
-        motionDockLiveState: {
-          previewing: true,
-          selectedTrackId: "node-1\u001ftranslate",
-          selectedEasingSegment: null,
-          selectedKeyframeIds: [
-            '["node-1\\u001ftranslate",0.5]',
-            '["node-1\\u001ftranslate",1]',
-          ],
-        },
-        motionDurationMs: 3600,
-        motionPlayhead: 0.5,
-        motionPlaybackMode: "ping-pong",
-        motionTimelineId: "timeline-1",
-      }),
-    );
-
-    expect(publishedSelection().motion).toEqual({
-      previewing: true,
-      playheadMs: 1800,
-      durationMs: 3600,
-      timelineId: "timeline-1",
-      playbackMode: "ping-pong",
-      autoKeyframe: true,
-      selectedTrackId: "node-1\u001ftranslate",
-      selectedKeyframeId: null,
-      selectedEasingSegment: null,
-      selectedKeyframeIds: [
-        '["node-1\\u001ftranslate",0.5]',
-        '["node-1\\u001ftranslate",1]',
-      ],
-    });
-  });
-
   it("tells the agent which tool is active and which mode it is in", () => {
     runPublishAgentSelectionContext(
-      argsFor({ activeTool: "comment", mode: "annotate" }),
+      argsFor({ activeTool: "comment", mode: "comment" }),
     );
     expect(publishedSelection()).toMatchObject({
       activeTool: "comment",
-      mode: "annotate",
+      mode: "comment",
     });
   });
 });
@@ -415,6 +377,35 @@ describe("runPublishAgentSelectionContext application state write", () => {
     expect(JSON.stringify(selected).length).toBeLessThan(4_000);
     expect(JSON.stringify(value)).not.toContain("data:image");
     expect(JSON.stringify(value).length).toBeLessThan(16_000);
+  });
+
+  it("tells the agent which effect layers sit behind the selected wrapper", () => {
+    const canvas = {
+      sourceId: "hero-canvas",
+      selector: '[data-agent-native-node-id="hero-canvas"]',
+      tagName: "canvas",
+      kind: "webgl" as const,
+      relation: "behind" as const,
+      coverage: 1,
+      animated: true,
+      webgl: true,
+    };
+    runPublishAgentSelectionContext(
+      argsFor({
+        selectedElement: {
+          ...deepScreenElement(),
+          tagName: "div",
+          sourceId: "hero",
+          effectCandidates: [canvas],
+        },
+      }),
+    );
+
+    const selected = writtenSelection().selectedElement as Record<
+      string,
+      unknown
+    >;
+    expect(selected.effectCandidates).toEqual([canvas]);
   });
 
   it("marks both persisted selection keys as this browser tab while retaining immediate context", () => {
@@ -656,5 +647,180 @@ describe("runPublishAgentSelectionContext published image data", () => {
     });
     expect(JSON.stringify(tabValue)).not.toMatch(/data:image|base64,/i);
     expect(() => assertNoInlineImageBytes(tabValue)).not.toThrow();
+  });
+});
+
+describe("runPublishAgentSelectionContext geometry coalescing", () => {
+  beforeEach(() => {
+    vi.mocked(setClientAppState).mockClear();
+  });
+
+  function elementWithGeometry(
+    sourceId: string,
+    rect: { x: number; y: number; width: number; height: number },
+  ): ElementInfo {
+    return {
+      tagName: "div",
+      id: sourceId,
+      classes: ["box"],
+      sourceId,
+      selector: `#${sourceId}`,
+      path: [0],
+      boundingRect: rect,
+      computedStyles: {
+        width: `${rect.width}px`,
+        height: `${rect.height}px`,
+      },
+    } as unknown as ElementInfo;
+  }
+
+  it("coalesces rapid boundingRect and computedStyles edits on the same element", async () => {
+    vi.useFakeTimers();
+    try {
+      const shared = argsFor({
+        selectedElement: elementWithGeometry("box-1", {
+          x: 10,
+          y: 20,
+          width: 100,
+          height: 50,
+        }),
+      });
+      runPublishAgentSelectionContext(shared);
+      expect(setClientAppState).toHaveBeenCalledTimes(2);
+      vi.mocked(setClientAppState).mockClear();
+
+      for (const rect of [
+        { x: 10, y: 20, width: 240, height: 50 },
+        { x: 10, y: 20, width: 240, height: 120 },
+        { x: 80, y: 20, width: 240, height: 120 },
+        { x: 80, y: 95, width: 240, height: 120 },
+      ]) {
+        runPublishAgentSelectionContext({
+          ...shared,
+          selectedElement: elementWithGeometry("box-1", rect),
+        });
+      }
+      expect(setClientAppState).not.toHaveBeenCalled();
+
+      await vi.advanceTimersByTimeAsync(200);
+      expect(setClientAppState).toHaveBeenCalledTimes(2);
+      const published = vi.mocked(setClientAppState).mock.calls[0]?.[1] as
+        | {
+            selectedElement: {
+              boundingRect: unknown;
+              computedStyles: unknown;
+            };
+          }
+        | undefined;
+      expect(published?.selectedElement.boundingRect).toEqual({
+        x: 80,
+        y: 95,
+        width: 240,
+        height: 120,
+      });
+      expect(published?.selectedElement.computedStyles).toEqual({
+        width: "240px",
+        height: "120px",
+      });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("flushes a pending debounced geometry write immediately before an agent turn and publishes element switches immediately", async () => {
+    vi.useFakeTimers();
+    try {
+      const shared = argsFor({
+        selectedElement: elementWithGeometry("box-1", {
+          x: 0,
+          y: 0,
+          width: 100,
+          height: 100,
+        }),
+      });
+      runPublishAgentSelectionContext(shared);
+      vi.mocked(setClientAppState).mockClear();
+
+      runPublishAgentSelectionContext({
+        ...shared,
+        selectedElement: elementWithGeometry("box-1", {
+          x: 42,
+          y: 64,
+          width: 300,
+          height: 180,
+        }),
+      });
+      expect(setClientAppState).not.toHaveBeenCalled();
+
+      await flushPendingAgentSelectionContext({
+        pendingPersistedSelectionWriteRef:
+          shared.pendingPersistedSelectionWriteRef,
+        persistedSelectionStateRef: shared.persistedSelectionStateRef,
+        persistedSelectionContextRef: shared.persistedSelectionContextRef,
+        persistedSelectionWriteTimerRef: shared.persistedSelectionWriteTimerRef,
+        selectionPublishFailedLabel: shared.selectionPublishFailedLabel,
+      });
+      expect(setClientAppState).toHaveBeenCalledTimes(2);
+      const flushed = vi.mocked(setClientAppState).mock.calls[0]?.[1] as
+        | { selectedElement: { boundingRect: unknown } }
+        | undefined;
+      expect(flushed?.selectedElement.boundingRect).toEqual({
+        x: 42,
+        y: 64,
+        width: 300,
+        height: 180,
+      });
+
+      vi.mocked(setClientAppState).mockClear();
+      runPublishAgentSelectionContext({
+        ...shared,
+        selectedElement: elementWithGeometry("box-2", {
+          x: 0,
+          y: 0,
+          width: 50,
+          height: 50,
+        }),
+      });
+      expect(setClientAppState).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+describe("runPublishAgentSelectionContext inspector drag write budget", () => {
+  const dragElement = (width: number): ElementInfo =>
+    ({
+      tagName: "div",
+      sourceId: "node-1",
+      selector: '[data-agent-native-node-id="node-1"]',
+      classes: [`w-[${width}px]`],
+      computedStyles: { width: `${width}px` },
+      boundingRect: { x: 0, y: 0, width, height: 10 },
+      isFlexChild: false,
+      isFlexContainer: false,
+    }) as ElementInfo;
+
+  afterEach(() => vi.useRealTimers());
+
+  it("collapses a 60-tick class-writing drag into one trailing write", () => {
+    vi.useFakeTimers();
+    vi.mocked(setClientAppState).mockClear();
+    const base = argsFor({ selectedElement: dragElement(0) });
+    runPublishAgentSelectionContext(base);
+    vi.advanceTimersByTime(1_000);
+    const baseline = vi.mocked(setClientAppState).mock.calls.length;
+    for (let width = 1; width <= 60; width++) {
+      runPublishAgentSelectionContext({
+        ...base,
+        selectedElement: dragElement(width),
+      });
+      vi.advanceTimersByTime(16);
+    }
+    vi.advanceTimersByTime(1_000);
+    const writes = vi.mocked(setClientAppState).mock.calls.length - baseline;
+    expect(writes).toBeLessThanOrEqual(2);
+    const last = writtenSelection().selectedElement as { classes: string[] };
+    expect(last.classes).toEqual(["w-[60px]"]);
   });
 });

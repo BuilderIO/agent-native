@@ -4,6 +4,7 @@ import {
   attributeValue,
   serializeSpecBlock,
   parseSpecBlock,
+  restoreMdxExpressionSource,
   type MdxJsxNode,
 } from "@agent-native/core/blocks/server";
 import { sha256 } from "@noble/hashes/sha2.js";
@@ -74,35 +75,6 @@ type MdxExpression = {
   type: "mdxJsxAttributeValueExpression";
   value: string;
   data?: unknown;
-};
-
-type EstreeNode = {
-  type: string;
-  value?: unknown;
-  name?: string;
-  expression?: EstreeNode;
-  body?: EstreeNode[];
-  elements?: Array<EstreeNode | null>;
-  properties?: EstreeNode[];
-  key?: EstreeNode;
-  computed?: boolean;
-  argument?: EstreeNode;
-  operator?: string;
-  kind?: string;
-  property?: EstreeNode;
-  object?: EstreeNode;
-  quasis?: Array<{
-    type?: string;
-    value?: { cooked?: string | null; raw?: string };
-    range?: unknown;
-  }>;
-  expressions?: EstreeNode[];
-  sourceType?: string;
-  comments?: unknown[];
-  loc?: unknown;
-  range?: unknown;
-  start?: number;
-  end?: number;
 };
 
 export type PlanMdxFolder = {
@@ -681,6 +653,7 @@ function collectAssetRefs(blocks: PlanBlock[]): Map<string, PlanBlock> {
 }
 
 async function loadAssetDataForExport(
+  planId: string | undefined,
   assetIds: string[],
 ): Promise<
   Map<
@@ -688,15 +661,21 @@ async function loadAssetDataForExport(
     { filename: string; base64: string | null; cdnUrl: string | null }
   >
 > {
-  if (assetIds.length === 0) return new Map();
+  // Only the exported plan's own images: content can name any asset id.
+  if (!planId || assetIds.length === 0) return new Map();
   try {
     const { getDb, schema } = await import("./db/index.js");
-    const { eq, inArray } = await import("drizzle-orm");
+    const { and, eq, inArray } = await import("drizzle-orm");
     const db = getDb();
     const rows = await db
       .select()
       .from(schema.planAssets)
-      .where(inArray(schema.planAssets.id, assetIds));
+      .where(
+        and(
+          eq(schema.planAssets.planId, planId),
+          inArray(schema.planAssets.id, assetIds),
+        ),
+      );
 
     const result = new Map<
       string,
@@ -708,6 +687,14 @@ async function loadAssetDataForExport(
           filename: row.filename,
           base64: null,
           cdnUrl: row.data.slice(4),
+        });
+      } else if (row.data.startsWith("private:")) {
+        // A private image stays a link to the plan's image route, which
+        // checks the reader can open the plan; its bytes aren't copied out.
+        result.set(row.id, {
+          filename: row.filename,
+          base64: null,
+          cdnUrl: `${PLAN_ASSET_ROUTE_PREFIX}${encodeURIComponent(row.id)}/${encodeURIComponent(row.filename)}`,
         });
       } else {
         result.set(row.id, {
@@ -752,7 +739,9 @@ export async function exportPlanContentToMdxFolder(
   const visualUrl = visualUrlForMdx(input);
 
   const assetRefs = collectAssetRefs(content.blocks);
-  const assetData = await loadAssetDataForExport([...assetRefs.keys()]);
+  const assetData = await loadAssetDataForExport(input.planId, [
+    ...assetRefs.keys(),
+  ]);
 
   const assetsFolder: Record<string, string> = {};
   const assetIdToRelativePath = new Map<string, string>();
@@ -965,7 +954,7 @@ function serializeArtboard(frame: PlanArtboard, indent = ""): string {
 
 function parseMdx(source: string): MdxNode {
   const tree = mdxProcessor().parse(source) as unknown as MdxNode;
-  restoreStaticTemplateLiteralAttributes(tree, source);
+  restoreMdxExpressionSource(tree, source);
   return tree;
 }
 
@@ -1084,146 +1073,6 @@ function numericMdxPosition(value: unknown): number | undefined {
 function lineCountBeforeContent(source: string, content: string): number {
   const prefix = source.slice(0, Math.max(0, source.length - content.length));
   return (prefix.match(/\r?\n/g) ?? []).length;
-}
-
-function restoreStaticTemplateLiteralAttributes(tree: MdxNode, source: string) {
-  const walk = (node: MdxNode | undefined) => {
-    if (!node) return;
-    for (const attr of node.attributes ?? []) {
-      restoreStaticTemplateLiteralAttribute(attr, source);
-    }
-    for (const child of node.children ?? []) walk(child);
-  };
-  walk(tree);
-}
-
-function restoreStaticTemplateLiteralAttribute(
-  attr: MdxAttribute,
-  source: string,
-) {
-  if (attr.type !== "mdxJsxAttribute") return;
-  if (!attr.value || typeof attr.value !== "object") return;
-  const expression = staticTemplateLiteralExpression(attr.value);
-  if (!expression) return;
-  const range = expression.range;
-  if (
-    !Array.isArray(range) ||
-    range.length !== 2 ||
-    typeof range[0] !== "number" ||
-    typeof range[1] !== "number"
-  ) {
-    return;
-  }
-  const rawTemplate = source.slice(range[0], range[1]);
-  if (!rawTemplate.startsWith("`") || !rawTemplate.endsWith("`")) return;
-
-  const restored = decodeTemplateLiteralRaw(rawTemplate.slice(1, -1));
-  const quasi = expression.quasis?.[0];
-  if (quasi?.value) {
-    quasi.value.cooked = restored;
-    quasi.value.raw = rawTemplate.slice(1, -1);
-  }
-  attr.value.value = rawTemplate;
-}
-
-function staticTemplateLiteralExpression(
-  expression: MdxExpression,
-): EstreeNode | undefined {
-  const estree = (expression.data as { estree?: EstreeNode } | undefined)
-    ?.estree;
-  const statement = estree?.body?.[0];
-  const node = statement?.expression;
-  if (!node || node.type !== "TemplateLiteral") return undefined;
-  if ((node.expressions?.length ?? 0) > 0) return undefined;
-  if ((node.quasis?.length ?? 0) !== 1) return undefined;
-  return node;
-}
-
-function decodeTemplateLiteralRaw(raw: string): string {
-  let out = "";
-  for (let index = 0; index < raw.length; index += 1) {
-    const char = raw[index];
-    if (char !== "\\") {
-      out += char;
-      continue;
-    }
-
-    const next = raw[index + 1];
-    if (next === undefined) {
-      out += "\\";
-      continue;
-    }
-    if (next === "\r" && raw[index + 2] === "\n") {
-      index += 2;
-      continue;
-    }
-    if (next === "\n" || next === "\r") {
-      index += 1;
-      continue;
-    }
-
-    switch (next) {
-      case "b":
-        out += "\b";
-        index += 1;
-        continue;
-      case "f":
-        out += "\f";
-        index += 1;
-        continue;
-      case "n":
-        out += "\n";
-        index += 1;
-        continue;
-      case "r":
-        out += "\r";
-        index += 1;
-        continue;
-      case "t":
-        out += "\t";
-        index += 1;
-        continue;
-      case "v":
-        out += "\v";
-        index += 1;
-        continue;
-      case "0":
-        out += "\0";
-        index += 1;
-        continue;
-      case "x": {
-        const hex = raw.slice(index + 2, index + 4);
-        if (/^[0-9a-fA-F]{2}$/.test(hex)) {
-          out += String.fromCharCode(Number.parseInt(hex, 16));
-          index += 3;
-          continue;
-        }
-        break;
-      }
-      case "u": {
-        if (raw[index + 2] === "{") {
-          const close = raw.indexOf("}", index + 3);
-          const hex = close >= 0 ? raw.slice(index + 3, close) : "";
-          if (/^[0-9a-fA-F]+$/.test(hex)) {
-            out += String.fromCodePoint(Number.parseInt(hex, 16));
-            index = close;
-            continue;
-          }
-        }
-        const hex = raw.slice(index + 2, index + 6);
-        if (/^[0-9a-fA-F]{4}$/.test(hex)) {
-          out += String.fromCharCode(Number.parseInt(hex, 16));
-          index += 5;
-          continue;
-        }
-        break;
-      }
-    }
-
-    out += next;
-    index += 1;
-  }
-  return out;
 }
 
 function stringifyMdx(tree: MdxNode): string {

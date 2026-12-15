@@ -1,7 +1,7 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { CanvasFrameGeometryById } from "@shared/canvas-frames";
 import { screenFrameTypeForCopy } from "@shared/screen-frame-type";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import {
   type FrameElementTarget,
@@ -195,7 +195,7 @@ export async function runCopySelection({
     viewModeRef.current === "overview" &&
     screens.length !== overviewSelectedScreenIds.length
   ) {
-    toast.error(t("common.genericError"));
+    toast.add({ type: "error", title: t("common.genericError") });
     return { copied: false, written: false };
   }
   if (entries.length === 0 && screens.length === 0) {
@@ -232,7 +232,10 @@ export async function runCopySelection({
     await writePromise;
     written = true;
   } catch {
-    toast.error(t("designEditor.toasts.clipboardBlocked"));
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.clipboardBlocked"),
+    });
   }
   return { copied: true, written };
 }

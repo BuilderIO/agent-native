@@ -53,7 +53,7 @@ export default function registerJourneyCanvasStageCleanup(nitroApp?: any) {
   nitroApp?.hooks?.hook?.("close", () => {
     if (cleanupStartTimer) clearTimeout(cleanupStartTimer);
     cleanupStartTimer = undefined;
-    inProcessCleanup?.stop();
+    void inProcessCleanup?.stop();
     inProcessCleanup = undefined;
     unregisterRecurringSweepHandler?.();
     unregisterRecurringSweepHandler = undefined;

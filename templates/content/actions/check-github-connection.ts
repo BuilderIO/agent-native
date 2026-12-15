@@ -9,6 +9,7 @@ export default defineAction({
   schema: z.object({}).strict(),
   http: { method: "GET" },
   readOnly: true,
+  mcpTool: "search",
   run: async (): Promise<{ connected: boolean | null }> => ({
     connected: await readGitHubConnected(),
   }),

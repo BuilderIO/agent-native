@@ -1,0 +1,38 @@
+===================================================================
+--- a/app/i18n/zh-TW.ts
++++ b/app/i18n/zh-TW.ts
+@@ -1,5 +1,34 @@
+ const messages = {
++  agentPanel: {
++    connectBuilderIo: "連接 AI",
++    connectingBuilder: "連線中…",
++    builderOrOwnKeys: "使用內建額度，或新增你自己的供應商金鑰。",
++  },
++  agentChat: {
++    composer: {
++      connectBuilder: "連接 AI",
++      connectingBuilder: "連線中…",
++      billingBuilderCredits: "消耗額度",
++    },
++    setup: {
++      connectBuilder: "連接 AI",
++      reconnectBuilder: "重新連接 AI",
++      builderCredits: "包含免費額度，也可使用你自己的 API 金鑰。",
++      builderOrOwnKeys: "使用內建額度，或新增你自己的供應商金鑰。",
++    },
++    recovery: {
++      connectingBuilder: "連線中…",
++      reconnectBuilder: "重新連接 AI",
++    },
++    message: {
++      usageBuilderCredits: "已用額度 {{amount}}",
++      usageEstimatedBuilderCredits: "預估額度 {{amount}}",
++      usageMixedBuilderCredits: "已回報和預估額度 {{amount}}",
++    },
++    usage: { builderCredits: "額度" },
++    errorMessages: { addCreditsInBuilder: "新增額度" },
++  },
+   composerSources: {
+     reference: "引用對話…",
+     group: "對話",
+     authentication: "登入以新增引用。",

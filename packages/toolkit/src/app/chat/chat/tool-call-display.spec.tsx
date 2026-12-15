@@ -701,7 +701,7 @@ describe("ToolCallDisplay native renderers", () => {
     const delegation = container.querySelector<HTMLButtonElement>(
       "button[aria-expanded]",
     );
-    act(() => delegation?.click());
+    expect(delegation?.getAttribute("aria-expanded")).toBe("true");
     const subtool = Array.from(
       container.querySelectorAll<HTMLButtonElement>("button[aria-expanded]"),
     ).find((button) => button.textContent?.includes("query warehouse"));
@@ -756,7 +756,7 @@ describe("ToolCallDisplay native renderers", () => {
     const delegation = container.querySelector<HTMLButtonElement>(
       "button[aria-expanded]",
     );
-    act(() => delegation?.click());
+    expect(delegation?.getAttribute("aria-expanded")).toBe("true");
     const subtool = Array.from(
       container.querySelectorAll<HTMLButtonElement>("button[aria-expanded]"),
     ).find((button) => button.textContent?.includes("query warehouse"));
@@ -873,6 +873,42 @@ describe("ToolCallDisplay native renderers", () => {
     expect(
       container.querySelector(".agent-tool-call")?.getAttribute("data-running"),
     ).toBeNull();
+  });
+
+  it("renders nothing for a call to a tool that does not exist", () => {
+    act(() => {
+      root.render(
+        <>
+          <ToolCallFallback
+            toolName="tool-search_tool_bm25"
+            toolCallId="bad-call"
+            args={{}}
+            argsText="{}"
+            result='Error: Unknown tool "tool-search_tool_bm25"'
+            isError
+            errorCode="unknown_tool"
+          />
+          <ReconnectStreamMessage
+            content={[
+              {
+                type: "tool-call",
+                toolCallId: "bad-call",
+                toolName: "tool-search_tool_bm25",
+                argsText: "{}",
+                args: {},
+                result: 'Error: Unknown tool "tool-search_tool_bm25"',
+                isError: true,
+                errorCode: "unknown_tool",
+              },
+            ]}
+          />
+        </>,
+      );
+    });
+
+    expect(container.textContent).not.toContain("tool-search_tool_bm25");
+    expect(container.textContent).not.toContain("Unknown tool");
+    expect(container.querySelector(".agent-tool-call")).toBeNull();
   });
 
   it("reports an interrupted tool as unknown rather than failed", () => {
@@ -2574,11 +2610,7 @@ describe("ReasoningCell", () => {
     expect(container.querySelector('button[aria-expanded="false"]')).not.toBe(
       null,
     );
-    expect(
-      container
-        .querySelector(".agent-chat-collapse")
-        ?.getAttribute("data-state"),
-    ).toBe("closed");
+    expect(container.querySelector(".collapsible[data-closed]")).not.toBeNull();
   });
 
   it("honors an explicitly collapsed default", () => {
@@ -2740,11 +2772,7 @@ describe("ReasoningCell", () => {
       null,
     );
     expect(container.textContent).toContain("Thought for 1s");
-    expect(
-      container
-        .querySelector(".agent-chat-collapse")
-        ?.getAttribute("data-state"),
-    ).toBe("closed");
+    expect(container.querySelector(".collapsible[data-closed]")).not.toBeNull();
   });
 
   it("keeps a finished reasoning segment open until a newer one replaces it", () => {
@@ -2793,11 +2821,7 @@ describe("ReasoningCell", () => {
     expect(container.querySelector('button[aria-expanded="false"]')).not.toBe(
       null,
     );
-    expect(
-      container
-        .querySelector(".agent-chat-collapse")
-        ?.getAttribute("data-state"),
-    ).toBe("closed");
+    expect(container.querySelector(".collapsible[data-closed]")).not.toBeNull();
   });
 
   it("clamps to a tail view while streaming and open, and unclamps once done", () => {
@@ -3380,18 +3404,15 @@ describe("ApprovalAffordance", () => {
       ".agent-approval-card",
     ) as HTMLElement;
     const approvalCopy = Array.from(approvalCard.querySelectorAll("p")).find(
-      (p) => p.textContent === "Approve to run send-email?",
+      (p) => p.textContent === "Approve to run send email?",
     ) as HTMLParagraphElement;
     const actionButtons = Array.from(approvalCard.querySelectorAll("button"));
 
-    expect(approvalCard.className).toContain(
-      "rounded-[var(--agent-kit-radius-sm,0.5rem)]",
-    );
+    expect(approvalCard.className).toContain("rounded-panel");
     expect(approvalCopy.className).toContain("font-medium");
     // The card lets the question wrap instead of truncating it.
-    expect(
-      approvalCard.querySelector("[data-action-card]")?.className,
-    ).toContain("[&_p]:whitespace-normal");
+    expect(approvalCopy.className).toContain("whitespace-pre-line");
+    expect(approvalCopy.className).not.toContain("truncate");
     expect(actionButtons.map((button) => button.textContent)).toEqual([
       "Approve",
       "",

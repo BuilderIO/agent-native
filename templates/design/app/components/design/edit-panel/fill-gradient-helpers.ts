@@ -19,7 +19,6 @@ import {
   type DesignFillRow,
   type DesignGradientStop,
   type DesignGradientType,
-  type ExportSettingsValue,
 } from "../inspector";
 import { parseVarReference } from "../inspector/color-picker-tokens";
 import { colorHasVisibleAlpha, cssColorOrFallback } from "./position-helpers";
@@ -33,12 +32,6 @@ interface ParsedGradientLayer {
   prefix?: string;
   stops: DesignGradientStop[];
 }
-
-export const DEFAULT_EXPORT_SETTINGS: ExportSettingsValue = {
-  scale: 1,
-  format: "png",
-  suffix: "",
-};
 
 export function clampNumber(value: number, min: number, max: number): number {
   if (!Number.isFinite(value)) return min;

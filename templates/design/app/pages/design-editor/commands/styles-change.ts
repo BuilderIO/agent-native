@@ -20,6 +20,7 @@ export interface StylesChangeArgs {
     property: string | string[],
     operation: number | ScrubRelativeExpression,
     phase?: StyleChangeMeta["phase"],
+    constantStyles?: Record<string, string>,
   ) => boolean;
   commitStylesToSelectedLayers: (
     styles: Record<string, string>,
@@ -223,12 +224,18 @@ export function runStylesChange(
       entries.some(([entryProperty]) => entryProperty === property),
     )
   ) {
+    const constants = Object.fromEntries(
+      entries.filter(([property]) =>
+        meta?.relativeConstantProperties?.includes(property),
+      ),
+    );
     const applied = commitRelativeStyleDeltaToSelectedLayers(
       relativeProperties.length === 1
         ? relativeProperties[0]!
         : relativeProperties,
       relativeOperation,
       meta?.phase,
+      ...(Object.keys(constants).length > 0 ? [constants] : []),
     );
     if (meta?.relativeExpression || applied) return;
   }

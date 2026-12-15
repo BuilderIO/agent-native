@@ -16,6 +16,7 @@ describe("readAgentRunStatus", () => {
             turnId: "turn-1",
             status: "completed",
             terminalReason: "done",
+            model: "test-provider/test-model",
           }),
         ),
     );
@@ -30,6 +31,7 @@ describe("readAgentRunStatus", () => {
       runId: "continuation-run",
       turnId: "turn-1",
       terminalReason: "done",
+      model: "test-provider/test-model",
     });
 
     const [url, init] = fetchMock.mock.calls[0] ?? [];

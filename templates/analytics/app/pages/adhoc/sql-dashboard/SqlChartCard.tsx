@@ -1,10 +1,17 @@
 import { sendToAgentChat } from "@agent-native/core/client/agent-chat";
 import { useActionMutation, useSession } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
+import { DashboardPanelDescription } from "@agent-native/toolkit/app/dashboard-charts/DashboardPanelDescription";
+import { timeRangeDays } from "@agent-native/toolkit/dashboard/pivot";
+import { isValidPanelBreakdowns } from "@agent-native/toolkit/dashboard/row-breakdown";
+import type {
+  DashboardFilter,
+  SqlPanel,
+  TableColumnConfig,
+} from "@agent-native/toolkit/dashboard/sql-dashboard-types";
 import { useDraggable } from "@dnd-kit/core";
 import { dataNoteInRange, type DataNote } from "@shared/data-notes";
 import { isKeyDateChartType } from "@shared/key-dates";
-import { isValidPanelBreakdowns } from "@shared/row-breakdown";
 import {
   IconGripVertical,
   IconDotsVertical,
@@ -22,7 +29,15 @@ import {
   IconFlag,
   IconEyeOff,
 } from "@tabler/icons-react";
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  memo,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import { toast } from "sonner";
 
 import { isPendingAnnotation } from "@/components/dashboard/annotation-mutations";
@@ -30,7 +45,6 @@ import {
   useDataNoteActions,
   usePanelDataNotes,
 } from "@/components/dashboard/dashboard-annotations-context";
-import { DashboardPanelDescription } from "@/components/dashboard/DashboardPanelDescription";
 import {
   DataNoteFlag,
   DataNoteLines,
@@ -43,7 +57,7 @@ import {
   ChartFillHeight,
   SqlChart,
   type ChartDatum,
-} from "@/components/dashboard/SqlChart";
+} from "@/components/dashboard/SqlChartQuery";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -92,12 +106,10 @@ import { cn } from "@/lib/utils";
 import { panelTimeRange } from "./interpolate";
 import { serializePanelSql } from "./panel-sql";
 import { PanelDrilldownDialog } from "./PanelDrilldownDialog";
-import { timeRangeDays } from "./pivot";
 import {
   RowBreakdownSheet,
   type RowBreakdownSelection,
 } from "./RowBreakdownSheet";
-import type { DashboardFilter, SqlPanel, TableColumnConfig } from "./types";
 import { ViewSqlPopover } from "./ViewSqlPopover";
 
 const INHERIT_TIME_RANGE = "__inherit__";
@@ -417,7 +429,7 @@ export function SqlChartCard({
   }, [queryKey]);
 
   const handleExportToGoogleSheets = useCallback(async () => {
-    if (!dashboardId || panel.chartType !== "table") return;
+    if (!dashboardId) return;
 
     try {
       const result = (await exportToGoogleSheets.mutateAsync({
@@ -519,11 +531,6 @@ export function SqlChartCard({
       observer.disconnect();
     };
   }, [forcedVisible, visibilityKey]);
-
-  useEffect(() => {
-    setExportCsv(null);
-    setCopyTable(null);
-  }, [panel.id]);
 
   useEffect(() => {
     if (menuOpen || !openConfirmAfterMenuClose) return;
@@ -762,7 +769,10 @@ export function SqlChartCard({
           ) : null}
         </div>
         <Dialog open={expanded} onOpenChange={setExpanded}>
-          <DialogContent className="flex h-[90vh] w-[95vw] max-w-[1400px] flex-col gap-4">
+          <DialogContent
+            className="flex h-[90vh] w-[95vw] max-w-[1400px] flex-col gap-4"
+            style={{ "--table-surface": "var(--background)" } as CSSProperties}
+          >
             <DialogHeader className="shrink-0 pr-8 text-left">
               <DialogTitle className="truncate">{panel.title}</DialogTitle>
             </DialogHeader>
@@ -969,18 +979,14 @@ export function SqlChartCard({
                         </DropdownMenuItem>
                       ))
                     : null}
-                  {editable || panel.chartType === "table" ? (
-                    <DropdownMenuSeparator />
-                  ) : null}
-                  {panel.chartType === "table" && (
-                    <DropdownMenuItem
-                      disabled={!exportCsv}
-                      onSelect={() => exportCsv?.()}
-                    >
-                      <IconDownload className="h-4 w-4 mr-2" />
-                      {t("sqlDashboard.downloadCsv")}
-                    </DropdownMenuItem>
-                  )}
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem
+                    disabled={!exportCsv}
+                    onSelect={() => exportCsv?.()}
+                  >
+                    <IconDownload className="h-4 w-4 mr-2" />
+                    {t("sqlDashboard.downloadCsv")}
+                  </DropdownMenuItem>
                   {panel.chartType === "table" && (
                     <DropdownMenuItem
                       disabled={!copyTable}
@@ -990,9 +996,9 @@ export function SqlChartCard({
                       {t("sqlDashboard.copyTable")}
                     </DropdownMenuItem>
                   )}
-                  {panel.chartType === "table" && dashboardId ? (
+                  {dashboardId ? (
                     <DropdownMenuItem
-                      disabled={exportToGoogleSheets.isPending}
+                      disabled={!exportCsv || exportToGoogleSheets.isPending}
                       onSelect={() => void handleExportToGoogleSheets()}
                     >
                       <IconBrandGoogle className="h-4 w-4 mr-2" />
@@ -1001,9 +1007,7 @@ export function SqlChartCard({
                         : t("sqlDashboard.exportToGoogleSheets")}
                     </DropdownMenuItem>
                   ) : null}
-                  {editable && panel.chartType === "table" ? (
-                    <DropdownMenuSeparator />
-                  ) : null}
+                  {editable ? <DropdownMenuSeparator /> : null}
                   {editable && onEdit && (
                     <DropdownMenuItem onSelect={() => onEdit()}>
                       <IconPencil className="h-4 w-4 mr-2" />
@@ -1078,7 +1082,10 @@ export function SqlChartCard({
       ) : null}
 
       <Dialog open={expanded} onOpenChange={setExpanded}>
-        <DialogContent className="flex h-[90vh] w-[95vw] max-w-[1400px] flex-col gap-4">
+        <DialogContent
+          className="flex h-[90vh] w-[95vw] max-w-[1400px] flex-col gap-4"
+          style={{ "--table-surface": "var(--background)" } as CSSProperties}
+        >
           <DialogHeader className="shrink-0 pr-8 text-left">
             <DialogTitle className="truncate">{panel.title}</DialogTitle>
           </DialogHeader>

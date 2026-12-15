@@ -9,6 +9,10 @@ import {
   contentPersonalNavigationPatchSchema,
 } from "../shared/content-personal-navigation-patch.js";
 import { contentDatabaseChangedDateFilterValueError } from "../shared/database-query.js";
+import {
+  BLOCKING_FILTER_MESSAGE,
+  blockingPropertyIds,
+} from "../shared/properties.js";
 import { bulkChunkSizeForColumnCount, chunks } from "./_batch-utils.js";
 import {
   assertContentDatabaseViewerAccess,
@@ -46,6 +50,7 @@ export default defineAction({
       (args) =>
         (args.overrides !== undefined) !== (args.navigation !== undefined),
     ),
+  mcpTool: false,
   run: async ({ databaseId, overrides, navigation }, ctx) => {
     if (!ctx?.userEmail) throw new Error("Not authenticated.");
     const userEmail = ctx.userEmail;
@@ -216,22 +221,31 @@ export default defineAction({
       const requested = overrides;
       // Only date values are checked: an override can still name a property
       // deleted since it was saved, so unknown keys pass as before.
+      const definitions = await db
+        .select({
+          id: schema.documentPropertyDefinitions.id,
+          type: schema.documentPropertyDefinitions.type,
+          optionsJson: schema.documentPropertyDefinitions.optionsJson,
+        })
+        .from(schema.documentPropertyDefinitions)
+        .where(eq(schema.documentPropertyDefinitions.databaseId, databaseId));
       const typeById = new Map(
-        (
-          await db
-            .select({
-              id: schema.documentPropertyDefinitions.id,
-              type: schema.documentPropertyDefinitions.type,
-            })
-            .from(schema.documentPropertyDefinitions)
-            .where(
-              eq(schema.documentPropertyDefinitions.databaseId, databaseId),
-            )
-        ).map((definition) => [
+        definitions.map((definition) => [
           definition.id,
           definition.type as DocumentPropertyType,
         ]),
       );
+      const blocking = blockingPropertyIds(definitions);
+      if (
+        requested.views.some((view) =>
+          view.filters.some((filter) => blocking.has(filter.key)),
+        )
+      ) {
+        fail(BLOCKING_FILTER_MESSAGE, {
+          statusCode: 400,
+          errorCode: "invalid_filter",
+        });
+      }
       const [database] = await db
         .select({ viewConfigJson: schema.contentDatabases.viewConfigJson })
         .from(schema.contentDatabases)

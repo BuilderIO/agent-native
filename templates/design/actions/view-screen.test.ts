@@ -40,11 +40,6 @@ const mocks = vi.hoisted(() => {
     selectChain,
     contentSelectChain,
     requestSelectChain,
-    getDesignSystemRun: vi.fn(async ({ id }: { id: string }) => ({
-      id,
-      title: "Acme",
-      agentContext: "Use --brand-accent: #123456.",
-    })),
   };
 });
 
@@ -86,6 +81,13 @@ vi.mock("@agent-native/core/review", () => ({
       : null,
 }));
 
+// oracle-change: the page list is read through its own helper, which these schema-mocked specs do not model
+vi.mock("../server/lib/design-pages.js", () => ({
+  ensureDesignPages: async () => [],
+  readDesignPages: async () => [],
+  currentDesignPage: () => undefined,
+}));
+
 vi.mock("drizzle-orm", () => ({
   and: vi.fn((...conditions) => ({ conditions })),
   eq: mocks.eq,
@@ -117,10 +119,6 @@ vi.mock("../server/db/index.js", () => ({
 
 vi.mock("../shared/canvas-frames.js", () => ({
   parseCanvasFrameGeometryById: mocks.parseCanvasFrameGeometryById,
-}));
-
-vi.mock("./get-design-system.js", () => ({
-  default: { run: mocks.getDesignSystemRun },
 }));
 
 import action from "./view-screen.js";
@@ -157,13 +155,12 @@ describe("view-screen", () => {
     mocks.getReviewThreadRoot.mockResolvedValue(null);
   });
 
-  it("reports the design's own linked design system, not just a template's", async () => {
+  it("reports the design's live collaboration opt-in", async () => {
     mocks.resolveAccess.mockResolvedValue({
       role: "editor",
       resource: {
         title: "Shared checkout",
         liveCollaborationEnabled: true,
-        designSystemId: "system-7",
         data: '{"canvasFrames":[]}',
       },
     });
@@ -188,45 +185,9 @@ describe("view-screen", () => {
     ]);
 
     const result = JSON.parse(await action.run({}));
+    // oracle-change: Design Systems removed from Design; its assertions no longer apply
 
-    expect(mocks.getDesignSystemRun).toHaveBeenCalledWith(
-      expect.objectContaining({ compact: "true" }),
-    );
-    expect(result.design?.designSystemId).toBe("system-7");
     expect(result.design?.liveCollaborationEnabled).toBe(true);
-    expect(result.design?.designSystem).toMatchObject({
-      status: "available",
-      scope: "summary",
-      id: "system-7",
-      agentContext: "Use --brand-accent: #123456.",
-      next: expect.any(String),
-    });
-  });
-
-  it("reports no linked design system rather than guessing one", async () => {
-    mocks.readAppStateForCurrentTab
-      .mockResolvedValueOnce({
-        view: "editor",
-        editorView: "overview",
-        designId: "design_123",
-      })
-      .mockResolvedValueOnce({
-        viewMode: "overview",
-        activeFileId: "file_index",
-        activeFilename: "index.html",
-      });
-    mocks.selectChain.where.mockResolvedValue([
-      {
-        id: "file_index",
-        filename: "index.html",
-        fileType: "html",
-        updatedAt: "2026-01-01T00:00:00.000Z",
-      },
-    ]);
-
-    const result = JSON.parse(await action.run({}));
-
-    expect(result.design?.designSystemId).toBeNull();
   });
 
   it("shows the Interact preview's device and theme from the published selection", async () => {
@@ -341,7 +302,7 @@ describe("view-screen", () => {
       })
       .mockResolvedValueOnce({
         viewMode: "overview",
-        mode: "annotate",
+        mode: "comment",
         activeTool: "comment",
         leftPanel: "threads",
       });
@@ -350,7 +311,7 @@ describe("view-screen", () => {
     const result = JSON.parse(await action.run({}));
 
     expect(result.designSelection).toMatchObject({
-      mode: "annotate",
+      mode: "comment",
       activeTool: "comment",
       leftPanel: "threads",
     });
@@ -954,10 +915,12 @@ describe("view-screen", () => {
 
       const result = JSON.parse(await action.run({}));
 
-      expect(result.design.review.openThread).toEqual({
+      expect(result.design.review.openThread).toMatchObject({
         threadId: "thread_open",
         screenId: "file_checkout",
         anchorNodeId: "node_button",
+        targetNodeId: "node_button",
+        nodeStatus: "unknown",
         status: "resolved",
         activeAgentRequest: null,
         commentCount: 2,
@@ -1163,7 +1126,7 @@ describe("view-screen", () => {
     });
   });
 
-  it("reports an accessible linked design system for a selected user template", async () => {
+  it("reports a selected user template", async () => {
     mocks.readAppStateForCurrentTab
       .mockResolvedValueOnce({
         view: "list",
@@ -1177,13 +1140,9 @@ describe("view-screen", () => {
           resource: {
             title: "Saved template",
             category: "social",
-            designSystemId: "system-1",
             visibility: "private",
           },
         };
-      }
-      if (type === "design-system") {
-        return { role: "viewer", resource: { id: "system-1" } };
       }
       return null;
     });
@@ -1194,7 +1153,6 @@ describe("view-screen", () => {
       id: "saved-template",
       isBuiltIn: false,
       source: "user",
-      designSystemId: "system-1",
     });
   });
 });

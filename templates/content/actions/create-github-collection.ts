@@ -4,10 +4,14 @@ import { assertAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
 import { documentChangeResource } from "../server/lib/document-change-resource.js";
-import { githubFolderName } from "../shared/github-source.js";
+import {
+  GITHUB_REVIEW_WRITE_MODE,
+  githubFolderName,
+} from "../shared/github-source.js";
 import { resolveContentSpaceAccess } from "./_content-space-access.js";
 import type { DatabaseSetupReceipt } from "./_database-setup-mutation.js";
 import { resolveDatabaseForSourceMutation } from "./_database-source-utils.js";
+import { readGitHubBotStatus } from "./_github-bot.js";
 import {
   githubActionError,
   githubPreviewSummary,
@@ -19,8 +23,10 @@ import { nanoid, serializeDatabase } from "./_property-utils.js";
 import createContentDatabase from "./create-content-database.js";
 import deleteContentDatabase from "./delete-content-database.js";
 import {
+  botBlockedError,
   bringInGitHubLink,
   linkPreviewedGitHubFolder,
+  writeModes,
 } from "./link-github-folder.js";
 
 const createGitHubCollectionSchema = z
@@ -47,10 +53,18 @@ const createGitHubCollectionSchema = z
       .describe(
         "GitHub connection to read through when there is more than one",
       ),
+    mode: z
+      .enum(["view_only", GITHUB_REVIEW_WRITE_MODE])
+      .optional()
+      .describe(
+        "view_only (default): rows mirror the files and can't be edited. review: people and agents can edit rows' text and columns, and pushes merge with those edits. review needs Content's GitHub bot installed on the repository; dryRun reports whether it is",
+      ),
     dryRun: z
       .boolean()
       .optional()
-      .describe("Preview only: read the folder without making the collection"),
+      .describe(
+        "Preview only: read the folder and report the modes the repository allows, without making the collection",
+      ),
     idempotencyKey: z
       .string()
       .min(1)
@@ -64,7 +78,7 @@ const createGitHubCollectionSchema = z
 
 export default defineAction({
   description:
-    "Make a new collection from a GitHub folder, named after the folder and linked to it view only: each Markdown file becomes a row and pushes to the branch arrive on their own. Run with dryRun first to see the files, skipped files and columns without making anything.",
+    "Make a new collection from a GitHub folder, named after the folder and linked to it: each Markdown file becomes a row and pushes to the branch arrive on their own. View only by default; mode review lets people and agents edit the rows, with pushes merged into their edits. Run with dryRun first to see the files, skipped files, columns and the modes the repository allows, without making anything.",
   mcpTool: true,
   // It only makes a new collection, so it never replaces anyone's content.
   mcpAnnotations: {
@@ -97,15 +111,28 @@ export default defineAction({
       throw githubActionError(error);
     }
     const title = githubFolderName(preview.location);
+    const mode = args.mode ?? "view_only";
+    const bot =
+      args.dryRun || mode === GITHUB_REVIEW_WRITE_MODE
+        ? await readGitHubBotStatus(resolved.location)
+        : null;
 
     if (args.dryRun) {
       return {
         dryRun: true as const,
         preview,
         title,
-        summary: `${githubPreviewSummary(preview)} Run again without dryRun to make the "${title}" collection and link it.`,
+        bot,
+        modes: bot ? writeModes(bot) : ["view_only"],
+        summary: `${githubPreviewSummary(preview)} ${
+          bot?.status === "ready"
+            ? "It can be linked view only or for review."
+            : `Mode review isn't available. ${botBlockedError(bot ?? { status: "not-set-up" }).message}`
+        } Run again without dryRun to make the "${title}" collection and link it.`,
       };
     }
+
+    if (bot && bot.status !== "ready") throw botBlockedError(bot);
 
     const created = await createContentDatabase.run({
       spaceId: args.spaceId,
@@ -150,6 +177,7 @@ export default defineAction({
         preview,
         connectionId,
         userEmail,
+        mode,
       });
     } catch (error) {
       // The collection was made for this folder, so it doesn't stay behind

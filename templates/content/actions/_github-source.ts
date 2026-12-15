@@ -1,26 +1,35 @@
+import assert from "node:assert/strict";
 import { createHash, randomUUID } from "node:crypto";
 
 import {
   ActionContractError,
   isAgentConnectionRequiredError,
 } from "@agent-native/core/action";
+import { LiveCopyError } from "@agent-native/core/collab";
+import type { DbExec } from "@agent-native/core/db";
+import { isPrivateBlobConfiguredForRequest } from "@agent-native/core/private-blob";
 import {
-  getActiveFileUploadProviderForRequest,
-  uploadFile,
-} from "@agent-native/core/file-upload";
+  deletePrivateMedia,
+  PrivateMediaStorageUnavailableError,
+  PrivateMediaValidationError,
+  putPrivateMedia,
+} from "@agent-native/core/private-media";
 import { runWithRequestContext } from "@agent-native/core/server";
 import { getRequestOrgId } from "@agent-native/core/server/request-context";
-import { and, eq, inArray, sql } from "drizzle-orm";
+import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
 import {
-  assertLegacyBodyWriter,
-  lockLegacyBodyWrites,
-} from "../server/lib/document-body-revision.js";
+  announceContentRecordsCreated,
+  type CreatedContentRecord,
+} from "../server/lib/content-record-events.js";
+import { lockLegacyBodyWrites } from "../server/lib/document-body-revision.js";
 import {
   recordCreatedDocumentsHistory,
   recordDocumentHistoryTransition,
 } from "../server/lib/document-history.js";
+import { nextDocumentUpdatedAt } from "../server/lib/document-updated-at.js";
+import { firstRow } from "../server/lib/first-row.js";
 import {
   GitHubSourceDeadlineError,
   GitHubSourceError,
@@ -33,10 +42,24 @@ import {
   type GitHubRepositoryTarget,
   type GitHubTreeEntry,
 } from "../server/lib/github-source-client.js";
+import { isLiveBodyWriterPage } from "../server/lib/live-body-writer.js";
+import { syncPageLinks, syncPageLinksMany } from "../server/lib/page-links.js";
+import { CONTENT_LIVE_COPY_EDITS } from "../server/live-copy/binding.js";
+import { drizzleOverExec } from "../server/live-copy/exec-db.js";
+import type { ContentBodyWriteCause } from "../server/live-copy/write-cause.js";
+import {
+  editContentLiveCopy,
+  isLiveCopyRefusal,
+  liveCopyBaseChanged,
+  liveCopyRebaseConflict,
+  liveCopyWriteLeftPath,
+} from "../server/live-copy/write.js";
+import { tabsFrozenBy } from "../shared/column-rules.js";
 import {
   classifyGitHubSourceFile,
   fitsGitHubFieldType,
   GITHUB_SOURCE_MAX_FILES,
+  GITHUB_REVIEW_WRITE_MODE,
   GITHUB_SOURCE_MAX_IMAGE_BYTES,
   GITHUB_SOURCE_TYPE,
   githubBranchCandidates,
@@ -52,6 +75,7 @@ import {
   type GitHubFieldType,
   type GitHubFolderLocation,
   type GitHubFolderPreview,
+  type GitHubSourceMode,
   type GitHubSourceProblemCode,
   type GitHubSourceSkipReason,
 } from "../shared/github-source.js";
@@ -72,6 +96,10 @@ import type {
   ImportAssetResolution,
 } from "../shared/import/types.js";
 import {
+  privateMediaIdFromSrc,
+  privateMediaPath,
+} from "../shared/private-media.js";
+import {
   defaultPropertyOptions,
   normalizePropertyValueWithOptions,
   parsePropertyOptions,
@@ -81,9 +109,17 @@ import {
   type DocumentPropertyOptions,
 } from "../shared/properties.js";
 import { bulkChunkSizeForColumnCount, chunks } from "./_batch-utils.js";
+import { columnRuleDefinitions } from "./_column-rules.js";
 import { lockContentDatabaseMutation } from "./_content-database-mutation-lock.js";
 import { ensureDocumentsFilesMembership } from "./_content-files.js";
+import {
+  enqueueRowCreatedWebhooks,
+  enqueueSourceSyncedWebhooks,
+  sendQueuedContentWebhooks,
+  type ContentSourceSyncTrigger,
+} from "./_content-webhooks.js";
 import { mutateContentDatabaseSourceMetadata } from "./_database-source-utils.js";
+import { mergeBody, mergeValue, sameBody } from "./_github-merge.js";
 import {
   githubSourceCapabilities,
   githubSourceId,
@@ -109,7 +145,6 @@ type DocumentRow = typeof schema.documents.$inferSelect;
 type SourceRow = typeof schema.contentDatabaseSourceRows.$inferSelect;
 
 export const GITHUB_SYNC_OPERATION = "sync-github-source";
-const GITHUB_BODY_WRITER = { operation: "GitHub folder sync" };
 /** How long a running sync holds its lease; longer than any sync's budget. */
 const SYNC_LEASE_MS = 2 * 60 * 1000;
 /** Files previewed before linking, enough to see the frontmatter's shape. */
@@ -146,29 +181,24 @@ function parseJsonObject(value: string | null | undefined) {
     : {};
 }
 
-/** Runs as the person who linked the folder, in the collection's workspace. */
-async function asLinker<T>(
-  state: Pick<GitHubSourceState, "linkedBy">,
-  orgId: string | null,
-  run: () => Promise<T>,
-): Promise<T> {
-  return await runWithRequestContext(
-    { userEmail: state.linkedBy, ...(orgId ? { orgId } : {}) },
-    run,
-  );
-}
-
 /**
- * Reads GitHub as the person who linked the folder. Their connection is saved
- * under the workspace they linked it from, so a collection with no workspace
- * of its own, in a Personal space, reads through that one.
+ * Runs as the person who linked the folder, in the collection's workspace.
+ * A collection in a Personal space has none, so it runs in the workspace the
+ * folder was linked from: the linker's GitHub connection is saved there, and
+ * that workspace's file storage keeps the collection's images, encrypted and
+ * loadable only through the pages that show them. An image uploaded to a
+ * Personal page is stored the same way, through the uploader's workspace.
  */
-async function readAsLinker<T>(
+async function asLinker<T>(
   state: Pick<GitHubSourceState, "linkedBy" | "linkedOrgId">,
   orgId: string | null,
   run: () => Promise<T>,
 ): Promise<T> {
-  return await asLinker(state, orgId ?? state.linkedOrgId, run);
+  const workspace = orgId ?? state.linkedOrgId;
+  return await runWithRequestContext(
+    { userEmail: state.linkedBy, ...(workspace ? { orgId: workspace } : {}) },
+    run,
+  );
 }
 
 async function mapLimit<T, R>(
@@ -508,7 +538,7 @@ export async function previewGitHubFolder(
     sampledFiles: sample.length,
     images: [...files.blobs.keys()].filter((path) => importImageMediaType(path))
       .length,
-    storageReady: Boolean(await getActiveFileUploadProviderForRequest()),
+    storageReady: await isPrivateBlobConfiguredForRequest(),
   };
 }
 
@@ -585,16 +615,115 @@ async function loadColumns(db: Db, sourceId: string) {
   return { columns, removed };
 }
 
-async function insertColumn(
+function githubFieldWriteAccess(mode: GitHubSourceMode) {
+  return mode === GITHUB_REVIEW_WRITE_MODE
+    ? { writeOwner: "local", readOnly: 0 }
+    : { writeOwner: "source", readOnly: 1 };
+}
+
+interface ColumnArgs {
+  database: DatabaseRow;
+  sourceId: string;
+  key: string;
+  type: GitHubFieldType;
+  now: string;
+  mode: GitHubSourceMode;
+}
+
+async function unusedColumnNamed(tx: Db, args: ColumnArgs) {
+  const named = await tx
+    .select({
+      id: schema.documentPropertyDefinitions.id,
+      type: schema.documentPropertyDefinitions.type,
+      optionsJson: schema.documentPropertyDefinitions.optionsJson,
+    })
+    .from(schema.documentPropertyDefinitions)
+    .where(
+      and(
+        eq(schema.documentPropertyDefinitions.databaseId, args.database.id),
+        eq(schema.documentPropertyDefinitions.name, args.key),
+      ),
+    )
+    .orderBy(schema.documentPropertyDefinitions.position);
+  const fitting = named.filter(
+    (column) => column.type === args.type || column.type === "text",
+  );
+  if (fitting.length === 0) return undefined;
+  const ids = fitting.map((column) => column.id);
+  const owned = await tx
+    .select({ id: schema.contentDatabaseSourceFields.propertyId })
+    .from(schema.contentDatabaseSourceFields)
+    .where(inArray(schema.contentDatabaseSourceFields.propertyId, ids));
+  const filled = await tx
+    .select({ id: schema.documentPropertyValues.propertyId })
+    .from(schema.documentPropertyValues)
+    .innerJoin(
+      schema.documents,
+      eq(schema.documents.id, schema.documentPropertyValues.documentId),
+    )
+    .where(
+      and(
+        inArray(schema.documentPropertyValues.propertyId, ids),
+        isNull(schema.documents.trashedAt),
+      ),
+    );
+  const naturalKey = firstRow(
+    await tx
+      .select({ id: schema.contentDatabases.naturalKeyPropertyId })
+      .from(schema.contentDatabases)
+      .where(eq(schema.contentDatabases.id, args.database.id)),
+  )?.id;
+  const taken = new Set([...owned, ...filled].map((row) => row.id));
+  const free = fitting.filter(
+    (column) => !taken.has(column.id) && column.id !== naturalKey,
+  );
+  return (
+    firstRow(free.filter((column) => column.type === args.type)) ??
+    firstRow(free)
+  );
+}
+
+async function insertColumnField(
   tx: Db,
-  args: {
-    database: DatabaseRow;
-    sourceId: string;
-    key: string;
-    type: GitHubFieldType;
-    now: string;
-  },
-): Promise<GitHubColumn> {
+  args: ColumnArgs,
+  propertyId: string,
+  type: GitHubFieldType,
+) {
+  const fieldId = githubFieldRowId(args.sourceId, args.key);
+  await tx
+    .insert(schema.contentDatabaseSourceFields)
+    .values({
+      id: fieldId,
+      ownerEmail: args.database.ownerEmail,
+      sourceId: args.sourceId,
+      propertyId,
+      localFieldKey: propertyId,
+      sourceFieldKey: args.key,
+      sourceFieldLabel: args.key,
+      sourceFieldType: type,
+      mappingType: "property",
+      ...githubFieldWriteAccess(args.mode),
+      provenance: "github frontmatter",
+      freshness: "fresh",
+      lastSyncedAt: args.now,
+      createdAt: args.now,
+      updatedAt: args.now,
+    })
+    .onConflictDoNothing();
+  return fieldId;
+}
+
+async function linkColumn(tx: Db, args: ColumnArgs) {
+  const unused = await unusedColumnNamed(tx, args);
+  if (unused) {
+    const type = unused.type === args.type ? args.type : "text";
+    await insertColumnField(tx, args, unused.id, type);
+  } else {
+    await insertColumn(tx, args);
+  }
+}
+
+async function insertColumn(tx: Db, args: ColumnArgs): Promise<GitHubColumn> {
   const [maxPosition] = await tx
     .select({ max: sql<unknown>`COALESCE(MAX(position), -1)` })
     .from(schema.documentPropertyDefinitions)
@@ -618,28 +747,7 @@ async function insertColumn(
     createdAt: args.now,
     updatedAt: args.now,
   });
-  const fieldId = githubFieldRowId(args.sourceId, args.key);
-  await tx
-    .insert(schema.contentDatabaseSourceFields)
-    .values({
-      id: fieldId,
-      ownerEmail: args.database.ownerEmail,
-      sourceId: args.sourceId,
-      propertyId,
-      localFieldKey: propertyId,
-      sourceFieldKey: args.key,
-      sourceFieldLabel: args.key,
-      sourceFieldType: args.type,
-      mappingType: "property",
-      writeOwner: "source",
-      readOnly: 1,
-      provenance: "github frontmatter",
-      freshness: "fresh",
-      lastSyncedAt: args.now,
-      createdAt: args.now,
-      updatedAt: args.now,
-    })
-    .onConflictDoNothing();
+  const fieldId = await insertColumnField(tx, args, propertyId, args.type);
   return { fieldId, propertyId, key: args.key, type: args.type, options };
 }
 
@@ -654,6 +762,22 @@ async function ensureOptions(
   const names = (Array.isArray(value) ? value : [value]).filter(
     (name): name is string => typeof name === "string" && !!name.trim(),
   );
+  const cached = new Set(
+    (column.options.options ?? []).map((option) =>
+      option.name.trim().toLowerCase(),
+    ),
+  );
+  if (names.every((name) => cached.has(name.trim().toLowerCase()))) return;
+  // A person may have changed the options since this sync loaded its columns,
+  // and a rule may name one they added, so new choices join the options as
+  // they are now, under the collection's lock.
+  const current = firstRow(
+    await tx
+      .select({ optionsJson: schema.documentPropertyDefinitions.optionsJson })
+      .from(schema.documentPropertyDefinitions)
+      .where(eq(schema.documentPropertyDefinitions.id, column.propertyId)),
+  );
+  if (current) column.options = parsePropertyOptions(current.optionsJson);
   const options = [...(column.options.options ?? [])];
   const known = new Set(
     options.map((option) => option.name.trim().toLowerCase()),
@@ -710,6 +834,27 @@ function textFromStoredValue(
 }
 
 /**
+ * A column a collection rule keys on can't become text: the rule would stop
+ * matching and quietly reopen the tabs it freezes. The sync stops and says why.
+ */
+async function assertNoFreezeRuleKeyedOn(
+  tx: Db,
+  databaseId: string,
+  column: GitHubColumn,
+) {
+  const definitions = await columnRuleDefinitions(tx, databaseId);
+  const frozenTab = firstRow(tabsFrozenBy(definitions, column.propertyId));
+  if (!frozenTab) return;
+  const name =
+    definitions.find((definition) => definition.id === column.propertyId)
+      ?.name ?? column.key;
+  throw new GitHubSourceError(
+    "sync_failed",
+    `A file gives ${name} a value its column can't hold, and a rule freezes the ${frozenTab.name} tab while ${name} has certain values, so ${name} can't become text. Fix the value in the file, or remove the rule from the ${frozenTab.name} tab's menu, then refresh.`,
+  );
+}
+
+/**
  * A file's value no longer fits its column (a number column meets "TBD"),
  * so the column becomes text, keeping every row's value as words.
  */
@@ -729,7 +874,7 @@ async function widenColumnToText(tx: Db, column: GitHubColumn, now: string) {
       .update(schema.documentPropertyValues)
       .set({
         valueJson: serializePropertyValue(textFromStoredValue(column, parsed)),
-        updatedAt: now,
+        updatedAt: value.updatedAt > now ? value.updatedAt : now,
       })
       .where(eq(schema.documentPropertyValues.id, value.id));
   }
@@ -768,6 +913,19 @@ interface RowState {
    * rejects can't hold back the others.
    */
   imagesFailedAt?: string;
+  /**
+   * Images the page links but left out for a reason a new version of the
+   * image file can fix: missing, too large, or not the image its name says.
+   * By folder-relative path, with the blob SHA seen (empty when the file
+   * wasn't there). The page is rebuilt when one of them changes.
+   */
+  imagesLeftOut?: Record<string, string>;
+  storedHash?: string;
+  conflict?: { blobSha: string; at: string };
+  takeFile?: true;
+  takeFileAt?: string;
+  basePath?: string;
+  links?: Record<string, string>;
 }
 
 function rowState(row: Pick<SourceRow, "sourceValuesJson">): RowState | null {
@@ -788,6 +946,14 @@ function rowState(row: Pick<SourceRow, "sourceValuesJson">): RowState | null {
       }
     }
   }
+  const imagesLeftOut: Record<string, string> = {};
+  if (value.imagesLeftOut && typeof value.imagesLeftOut === "object") {
+    for (const [path, sha] of Object.entries(
+      value.imagesLeftOut as Record<string, unknown>,
+    )) {
+      if (typeof sha === "string") imagesLeftOut[path] = sha;
+    }
+  }
   return {
     path: value.path,
     blobSha: value.blobSha,
@@ -802,7 +968,52 @@ function rowState(row: Pick<SourceRow, "sourceValuesJson">): RowState | null {
     ...(typeof value.imagesFailedAt === "string"
       ? { imagesFailedAt: value.imagesFailedAt }
       : {}),
+    ...(Object.keys(imagesLeftOut).length > 0 ? { imagesLeftOut } : {}),
+    ...(typeof value.storedHash === "string"
+      ? { storedHash: value.storedHash }
+      : {}),
+    ...conflictState(value.conflict),
+    ...(value.takeFile === true
+      ? {
+          takeFile: true as const,
+          ...(typeof value.takeFileAt === "string"
+            ? { takeFileAt: value.takeFileAt }
+            : {}),
+        }
+      : {}),
+    ...(typeof value.basePath === "string" ? { basePath: value.basePath } : {}),
+    ...linksState(value.links),
   };
+}
+
+function linksState(value: unknown): Pick<RowState, "links"> {
+  if (!value || typeof value !== "object") return {};
+  const links: Record<string, string> = {};
+  for (const [path, documentId] of Object.entries(value)) {
+    if (typeof documentId === "string") links[path] = documentId;
+  }
+  return { links };
+}
+
+function conflictState(value: unknown): Pick<RowState, "conflict"> {
+  if (!value || typeof value !== "object") return {};
+  const { blobSha, at } = value as Record<string, unknown>;
+  return typeof blobSha === "string" && typeof at === "string"
+    ? { conflict: { blobSha, at } }
+    : {};
+}
+
+function rowValues(row: Pick<SourceRow, "sourceValuesJson">) {
+  const values = parseJsonObject(row.sourceValuesJson);
+  delete values[ROW_STATE_KEY];
+  return values;
+}
+
+/** Whether an image a page left out has a new version, or showed up. */
+function leftOutImageChanged(run: SyncRun, previous: RowState) {
+  return Object.entries(previous.imagesLeftOut ?? {}).some(
+    ([path, sha]) => (run.files.blobs.get(path)?.sha ?? "") !== sha,
+  );
 }
 
 function metaHash(page: {
@@ -831,6 +1042,7 @@ export interface GitHubSyncResult {
   updated: number;
   unchanged: number;
   renamed: number;
+  conflicted: number;
   trashed: number;
   remaining: number;
   /** Images left out because file storage isn't set up or failed. */
@@ -873,6 +1085,7 @@ function emptyResult(
     updated: 0,
     unchanged: 0,
     renamed: 0,
+    conflicted: 0,
     trashed: 0,
     remaining: 0,
     imagesWaiting: 0,
@@ -979,18 +1192,18 @@ async function updateState(
 async function claimSync(
   sourceId: string,
   now: string,
-): Promise<string | null> {
+): Promise<{ claimId: string; state: GitHubSourceState } | null> {
   const claimId = randomUUID();
-  let claimed = false;
+  const claim: { won: GitHubSourceState | null } = { won: null };
   await updateState(
     sourceId,
     now,
     (state) => {
-      claimed = false;
+      claim.won = null;
       if (state.claim && Date.parse(state.claim.until) > Date.parse(now)) {
         return null;
       }
-      claimed = true;
+      claim.won = state;
       return {
         ...state,
         claim: {
@@ -1001,7 +1214,7 @@ async function claimSync(
     },
     () => ({ syncState: "refreshing" }),
   );
-  return claimed ? claimId : null;
+  return claim.won ? { claimId, state: claim.won } : null;
 }
 
 /** Waits, at most until `until`, for the sync holding the link's lease to end. */
@@ -1063,13 +1276,22 @@ interface SyncRun {
   removedKeys: Set<string>;
   /** Document id for each folder-relative path, for links between files. */
   documentIdByPath: Map<string, string>;
-  /** Uploaded image URL by blob SHA, shared across pages. */
-  assetUrlBySha: Map<string, string>;
+  previousDocumentIdByPath: Map<string, string>;
+  /**
+   * Stored private image links, shared across pages: a file's by its blob
+   * SHA and the type its name claims, a data URL's by its hash, which covers
+   * its type. The same bytes named as another type are checked again.
+   */
+  assetUrls: Map<string, string>;
   /**
    * Blob SHAs of images whose upload failed this run. Other pages that use
    * one leave it out without trying again, so one image counts once.
    */
   failedAssetShas: Set<string>;
+  /** Images storage refused as not the image they claim to be, keyed as `assetUrls` is. */
+  rejectedAssets: Set<string>;
+  /** Private images this run stored; see `deleteUnboundImages`. */
+  storedMediaIds: Set<string>;
   /** Set once an upload finds no file storage, so later images skip the read. */
   storageMissing: boolean;
   /** Set once an upload fails, so the status says storage couldn't save images. */
@@ -1082,6 +1304,8 @@ interface SyncRun {
   signal: AbortSignal;
   /** The lease this run holds; each write checks the link still has it. */
   claimId: string;
+  firstImport: boolean;
+  webhookEvents: { queued: number };
 }
 
 function documentIdForNewFile(run: SyncRun, repoPath: string) {
@@ -1092,37 +1316,48 @@ function itemIdForDocument(run: SyncRun, documentId: string) {
   return opaqueId("content_github_item", `${run.sourceId}:${documentId}`);
 }
 
+/**
+ * A file image's key in a run's caches. Storage checks bytes against the type
+ * a file's name claims, so the same bytes under another type are another image.
+ */
+function fileImageKey(sha: string, mimeType: string) {
+  return `${sha} ${mimeType}`;
+}
+
 function folderRelative(run: SyncRun, repoPath: string) {
   const folder = normalizeGitHubFolderPath(run.state.path);
   return folder ? repoPath.slice(folder.length + 1) : repoPath;
 }
 
 /**
- * Stores one image's bytes and returns its URL. Returns null when storage
- * isn't set up, which stops the run's uploads, or `"failed"` when this upload
- * failed; a later sync tries it again. `uploadFile` also returns nothing when
- * it couldn't check a Builder credential, so storage that's still set up
- * after an empty answer counts as a failed upload.
+ * Stores one image's bytes privately, as the collection's owner, and returns
+ * its link. The page that shows it binds it when the page is written, so the
+ * page's readers can load it. Returns null when private storage isn't set up,
+ * which stops the run's uploads; `"rejected"` when the bytes aren't the image
+ * their type says, which no later sync can change; or `"failed"` when this
+ * upload failed, which a later sync tries again.
  */
 async function storeImage(
   run: SyncRun,
-  file: Omit<Parameters<typeof uploadFile>[0], "ownerEmail">,
-): Promise<{ url: string } | "failed" | null> {
+  file: { data: Uint8Array; filename: string; mimeType: string },
+): Promise<{ url: string } | "rejected" | "failed" | null> {
   try {
-    const uploaded = await asLinker(run.state, run.database.orgId, () =>
-      uploadFile({ ...file, ownerEmail: run.database.ownerEmail }),
+    const media = await asLinker(run.state, run.database.orgId, () =>
+      putPrivateMedia({
+        ...file,
+        ownerEmail: run.database.ownerEmail,
+        orgId: run.database.orgId,
+      }),
     );
-    if (uploaded?.url) {
-      run.uploadFailuresInARow = 0;
-      return { url: uploaded.url };
-    }
-    const provider = await asLinker(run.state, run.database.orgId, () =>
-      getActiveFileUploadProviderForRequest(),
-    );
-    if (provider) return uploadFailed(run, "file storage returned no URL");
-    run.storageMissing = true;
-    return null;
+    run.storedMediaIds.add(media.id);
+    run.uploadFailuresInARow = 0;
+    return { url: privateMediaPath(media.id) };
   } catch (error) {
+    if (error instanceof PrivateMediaStorageUnavailableError) {
+      run.storageMissing = true;
+      return null;
+    }
+    if (error instanceof PrivateMediaValidationError) return "rejected";
     return uploadFailed(
       run,
       error instanceof Error ? error.message : String(error),
@@ -1167,39 +1402,44 @@ function waitsForStorage(run: SyncRun, file: PlannedFile) {
   );
 }
 
+type StoredAssetRequest = Exclude<ImportAssetRequest, { kind: "remote" }>;
+
 /**
- * Copies one image into Content's file storage. `"no-storage"` means storage
- * isn't set up or is down, and `"failed"` that this upload failed; either way
- * the page leaves the image out until a later sync can store it.
- * `beforeUpload` runs before each copy the sync can't take back.
+ * Copies one image into Content's private storage. `"no-storage"` means
+ * storage isn't set up or is down, and `"failed"` that this upload failed;
+ * either way the page leaves the image out until a later sync can store it.
+ * Null means the image can't be stored at all, and the page leaves it out.
  */
 async function uploadAsset(
   run: SyncRun,
-  request: ImportAssetRequest,
-  beforeUpload: () => Promise<void>,
+  request: StoredAssetRequest,
 ): Promise<{ sha: string; url: string } | "no-storage" | "failed" | null> {
   if (request.kind === "data-url") {
     if (!isImportImageMediaType(request.mediaType)) return null;
     const data = dataUrlBytes(request.dataUrl);
     if (!data || data.byteLength > GITHUB_SOURCE_MAX_IMAGE_BYTES) return null;
     const sha = hash(request.dataUrl);
-    const cached = run.assetUrlBySha.get(sha);
+    const cached = run.assetUrls.get(sha);
     if (cached) return { sha, url: cached };
+    if (run.rejectedAssets.has(sha)) return null;
     if (run.failedAssetShas.has(sha)) return "failed";
     if (storageDown(run)) return "no-storage";
-    await beforeUpload();
     const extension = request.mediaType.split("/")[1]?.split("+")[0] ?? "img";
     const stored = await storeImage(run, {
       data,
       filename: `github-image.${extension}`,
       mimeType: request.mediaType,
     });
+    if (stored === "rejected") {
+      run.rejectedAssets.add(sha);
+      return null;
+    }
     if (stored === "failed") {
       run.failedAssetShas.add(sha);
       return stored;
     }
     if (!stored) return "no-storage";
-    run.assetUrlBySha.set(sha, stored.url);
+    run.assetUrls.set(sha, stored.url);
     return { sha, url: stored.url };
   }
   const entry = run.files.blobs.get(request.path);
@@ -1208,12 +1448,13 @@ async function uploadAsset(
   if (entry.size !== null && entry.size > GITHUB_SOURCE_MAX_IMAGE_BYTES) {
     return null;
   }
-  const cached = run.assetUrlBySha.get(entry.sha);
+  const key = fileImageKey(entry.sha, mimeType);
+  const cached = run.assetUrls.get(key);
   if (cached) return { sha: entry.sha, url: cached };
+  if (run.rejectedAssets.has(key)) return null;
   if (run.failedAssetShas.has(entry.sha)) return "failed";
   if (storageDown(run)) return "no-storage";
-  await beforeUpload();
-  const data = await readAsLinker(run.state, run.database.orgId, () =>
+  const data = await asLinker(run.state, run.database.orgId, () =>
     readGitHubBlob({
       owner: run.state.owner,
       repo: run.state.repo,
@@ -1227,12 +1468,16 @@ async function uploadAsset(
     filename: request.path.split("/").pop() ?? "image",
     mimeType,
   });
+  if (stored === "rejected") {
+    run.rejectedAssets.add(key);
+    return null;
+  }
   if (stored === "failed") {
     run.failedAssetShas.add(entry.sha);
     return stored;
   }
   if (!stored) return "no-storage";
-  run.assetUrlBySha.set(entry.sha, stored.url);
+  run.assetUrls.set(key, stored.url);
   return { sha: entry.sha, url: stored.url };
 }
 
@@ -1241,22 +1486,18 @@ async function uploadAsset(
  * uses, with images copied into Content storage and links to other files in
  * the folder pointing at their pages.
  */
-async function buildPage(
-  run: SyncRun,
-  relativePath: string,
-  text: string,
-  beforeUpload: () => Promise<void>,
-) {
+async function buildPage(run: SyncRun, relativePath: string, text: string) {
   const draft = parseMarkdownImport({
     sourcePath: relativePath,
     text,
     tablePadding: newTablePaddingBudget(),
   });
-  const requests = new Map<string, ImportAssetRequest>();
+  const requests = new Map<string, StoredAssetRequest>();
   finalizeMarkdownImport(
     draft,
     {
       asset: (request): ImportAssetResolution => {
+        if (request.kind === "remote") return { status: "missing" };
         requests.set(
           request.kind === "file"
             ? `file:${request.path}`
@@ -1270,38 +1511,149 @@ async function buildPage(
     "preview",
   );
   const assets: RowState["assets"] = {};
+  const imagesLeftOut: Record<string, string> = {};
   const urls = new Map<string, string>();
   let imagesWaiting = 0;
   let imagesFailed = false;
   for (const [key, request] of requests) {
-    const uploaded = await uploadAsset(run, request, beforeUpload);
+    const uploaded = await uploadAsset(run, request);
     if (uploaded === "no-storage" || uploaded === "failed") imagesWaiting += 1;
     if (uploaded === "failed") imagesFailed = true;
+    if (
+      uploaded === null &&
+      request.kind === "file" &&
+      importImageMediaType(request.path)
+    ) {
+      imagesLeftOut[request.path] =
+        run.files.blobs.get(request.path)?.sha ?? "";
+    }
     if (!uploaded || uploaded === "no-storage" || uploaded === "failed") {
       continue;
     }
     urls.set(key, uploaded.url);
     if (request.kind === "file") assets[request.path] = uploaded;
   }
-  const page = finalizeMarkdownImport(
+  const links: Record<string, string> = {};
+  const page = finishPage(
+    run,
+    draft,
+    (key) => urls.get(key),
+    run.documentIdByPath,
+    links,
+  );
+  // Only images this collection's syncs stored, in this run or an earlier
+  // one, bind to the page: a link the file itself spells out to some other
+  // private image never gains readers this way.
+  const mediaIds = [
+    ...new Set(
+      [...urls.values()].flatMap((url) => {
+        const id = privateMediaIdFromSrc(url);
+        return id ? [id] : [];
+      }),
+    ),
+  ];
+  return {
+    draft,
+    page,
+    assets,
+    imagesLeftOut,
+    mediaIds,
+    imagesWaiting,
+    imagesFailed,
+    urls,
+    links,
+  };
+}
+
+function finishPage(
+  run: SyncRun,
+  draft: MarkdownImportDraft,
+  url: (key: string) => string | undefined,
+  pages: ReadonlyMap<string, string> = run.documentIdByPath,
+  resolved: Record<string, string> = {},
+) {
+  return finalizeMarkdownImport(
     draft,
     {
       asset: (request) => {
-        const url = urls.get(
+        if (request.kind === "remote") return { status: "missing" };
+        const found = url(
           request.kind === "file"
             ? `file:${request.path}`
             : `data:${request.dataUrl}`,
         );
-        return url ? { status: "resolved", url } : { status: "missing" };
+        return found
+          ? { status: "resolved", url: found }
+          : { status: "missing" };
       },
       link: (path) => {
-        const documentId = run.documentIdByPath.get(path);
-        return documentId ? `/page/${documentId}` : null;
+        const documentId = pages.get(path);
+        if (!documentId) return null;
+        resolved[path] = documentId;
+        return `/page/${documentId}`;
       },
     },
     "apply",
   );
-  return { draft, page, assets, imagesWaiting, imagesFailed };
+}
+
+interface MergeBase {
+  content: string;
+  title: string;
+  description: string;
+  icon: string | null;
+}
+
+async function readMergeBase(
+  run: SyncRun,
+  linked: LinkedFile,
+): Promise<MergeBase | null> {
+  const previous = rowState(linked.row);
+  if (!previous) return null;
+  const bytes = await asLinker(run.state, run.database.orgId, () =>
+    readGitHubBlob({
+      owner: run.state.owner,
+      repo: run.state.repo,
+      connectionId: run.state.connectionId,
+      sha: previous.blobSha,
+      signal: run.signal,
+    }),
+  ).catch((error: unknown) => {
+    if (error instanceof GitHubSourceError && error.status === 404) return null;
+    throw error;
+  });
+  if (!bytes) return null;
+  const text = decodeText(bytes);
+  if (text === null) return null;
+  const draft = parseMarkdownImport({
+    sourcePath: folderRelative(run, previous.basePath ?? previous.path),
+    text,
+    tablePadding: newTablePaddingBudget(),
+  });
+  const assets = new Map(Object.entries(previous.assets));
+  const page = finishPage(
+    run,
+    draft,
+    (key) =>
+      key.startsWith("file:")
+        ? assets.get(key.slice("file:".length))?.url
+        : linked.urls.get(key),
+    previous.links
+      ? new Map(Object.entries(previous.links))
+      : run.previousDocumentIdByPath,
+  );
+  if (
+    hash(page.content) !== previous.contentHash ||
+    metaHash(page) !== previous.metaHash
+  ) {
+    return null;
+  }
+  return {
+    content: page.content,
+    title: page.title,
+    description: page.description ?? "",
+    icon: page.icon,
+  };
 }
 
 /**
@@ -1327,9 +1679,11 @@ async function fitColumns(
         key,
         type: inferGitHubFieldType(key, [value]),
         now: run.now,
+        mode: run.state.mode,
       });
       run.columns.set(key, column);
     } else if (!fitsGitHubFieldType(column.type, value)) {
+      await assertNoFreezeRuleKeyedOn(tx, run.database.id, column);
       await widenColumnToText(tx, column, run.now);
     }
     if (options) options.set(column, [...(options.get(column) ?? []), value]);
@@ -1365,16 +1719,20 @@ function newPropertyValues(
 }
 
 /** Writes the file's frontmatter into its columns; true when a value changed. */
-async function writePropertyValues(
-  tx: Db,
-  run: SyncRun,
-  documentId: string,
-  values: Record<string, unknown>,
-): Promise<boolean> {
-  await fitColumns(tx, run, values);
+function columnValueJson(column: GitHubColumn, value: unknown) {
+  const normalized = normalizePropertyValueWithOptions(
+    column.type,
+    githubFieldPropertyInput(column.type, value),
+    column.options,
+  );
+  return normalized === null ? null : serializePropertyValue(normalized);
+}
 
-  const columns = [...run.columns.values()];
-  if (columns.length === 0) return false;
+async function storedColumnValues(
+  tx: Db,
+  documentId: string,
+  columns: GitHubColumn[],
+) {
   const stored = await tx
     .select()
     .from(schema.documentPropertyValues)
@@ -1387,18 +1745,78 @@ async function writePropertyValues(
         ),
       ),
     );
-  const storedByProperty = new Map(
-    stored.map((row) => [row.propertyId, row] as const),
-  );
+  return new Map(stored.map((row) => [row.propertyId, row] as const));
+}
+
+const EMPTY_VALUES = new Set(["null", '""', "[]"]);
+
+function emptyAsNull(valueJson: string | null | undefined) {
+  return valueJson === null ||
+    valueJson === undefined ||
+    EMPTY_VALUES.has(valueJson)
+    ? null
+    : valueJson;
+}
+
+function sameRawValue(a: unknown, b: unknown) {
+  return JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+}
+
+async function keysFromFile(
+  tx: Db,
+  run: SyncRun,
+  documentId: string,
+  linked: LinkedFile,
+): Promise<Set<string> | "conflict" | null> {
+  const previous = previousValues(run, linked.row);
+  if (!previous) return null;
+  const columns = [...run.columns.values()];
+  const stored: ReadonlyMap<string, { valueJson: string }> =
+    columns.length > 0
+      ? await storedColumnValues(tx, documentId, columns)
+      : new Map();
+  const keys = new Set<string>();
+  for (const key of new Set([
+    ...Object.keys(previous),
+    ...Object.keys(linked.values),
+  ])) {
+    if (run.removedKeys.has(key)) continue;
+    if (sameRawValue(previous[key], linked.values[key])) continue;
+    const column = run.columns.get(key);
+    if (!column) {
+      keys.add(key);
+      continue;
+    }
+    const existing = emptyAsNull(stored.get(column.propertyId)?.valueJson);
+    if (emptyAsNull(columnValueJson(column, previous[key])) === existing) {
+      keys.add(key);
+    } else if (
+      emptyAsNull(columnValueJson(column, linked.values[key])) !== existing
+    ) {
+      return "conflict";
+    }
+  }
+  return keys;
+}
+
+async function writePropertyValues(
+  tx: Db,
+  run: SyncRun,
+  documentId: string,
+  values: Record<string, unknown>,
+  keys: ReadonlySet<string> | null,
+): Promise<boolean> {
+  await fitColumns(tx, run, values);
+
+  const columns = [...run.columns.values()];
+  if (columns.length === 0) return false;
+  const storedByProperty = await storedColumnValues(tx, documentId, columns);
   let changed = false;
   for (const column of columns) {
-    const normalized = normalizePropertyValueWithOptions(
-      column.type,
-      githubFieldPropertyInput(column.type, values[column.key]),
-      column.options,
-    );
+    if (keys && !keys.has(column.key)) continue;
     const existing = storedByProperty.get(column.propertyId);
-    if (normalized === null) {
+    const valueJson = columnValueJson(column, values[column.key]);
+    if (valueJson === null) {
       // A key removed from the file clears its value.
       if (existing) {
         await tx
@@ -1408,7 +1826,6 @@ async function writePropertyValues(
       }
       continue;
     }
-    const valueJson = serializePropertyValue(normalized);
     if (existing?.valueJson === valueJson) continue;
     changed = true;
     if (existing) {
@@ -1487,11 +1904,12 @@ type FileOutcome =
   | "updated"
   | "unchanged"
   | "renamed"
+  | "conflicted"
   | { skipped: GitHubSourceSkipReason };
 
 async function readFileText(run: SyncRun, file: PlannedFile) {
   if (file.text !== undefined) return file.text;
-  const bytes = await readAsLinker(run.state, run.database.orgId, () =>
+  const bytes = await asLinker(run.state, run.database.orgId, () =>
     readGitHubBlob({
       owner: run.state.owner,
       repo: run.state.repo,
@@ -1524,7 +1942,7 @@ async function readTextsAhead(run: SyncRun, work: PlannedFile[], from: number) {
   );
   if (batch.length < 2) return;
   for (const file of batch) file.batched = true;
-  const texts = await readAsLinker(run.state, run.database.orgId, () =>
+  const texts = await asLinker(run.state, run.database.orgId, () =>
     readTextsTogether(
       {
         owner: run.state.owner,
@@ -1545,8 +1963,11 @@ async function readTextsAhead(run: SyncRun, work: PlannedFile[], from: number) {
 interface BuiltFile {
   file: PlannedFile;
   page: Awaited<ReturnType<typeof buildPage>>["page"];
+  /** The private images this sync stored that the page shows. */
+  mediaIds: string[];
   values: Record<string, unknown>;
   state: RowState;
+  urls: Map<string, string>;
 }
 
 /**
@@ -1560,23 +1981,17 @@ async function buildFile(
   const text = await readFileText(run, file);
   if (text === null) return { skipped: "not-text" };
   const linkedRow = file.row ?? file.renamedFrom;
-  // An upload can't roll back with the write, so a page the write would refuse
-  // refuses before the first one. Only a page this file's record still links
-  // refuses here: a restore that released the record gives the file a new
-  // page. The write rechecks both under its locks.
-  let uploadsAllowed: Promise<void> | undefined;
-  const beforeUpload = () =>
-    (uploadsAllowed ??= (async () => {
-      if (linkedRow && (await recordStillLinked(run.db, linkedRow))) {
-        await assertLegacyBodyWriter(linkedRow.documentId, GITHUB_BODY_WRITER);
-      }
-    })());
-  const { draft, page, assets, imagesWaiting, imagesFailed } = await buildPage(
-    run,
-    file.entry.path,
-    text,
-    beforeUpload,
-  );
+  const {
+    draft,
+    page,
+    assets,
+    imagesLeftOut,
+    mediaIds,
+    imagesWaiting,
+    imagesFailed,
+    urls,
+    links,
+  } = await buildPage(run, file.entry.path, text);
   if (page.content.length > MAX_IMPORT_PAGE_CHARACTERS) {
     return { skipped: "too-large" };
   }
@@ -1585,7 +2000,9 @@ async function buildFile(
   return {
     file,
     page,
+    mediaIds,
     values,
+    urls,
     state: {
       path: file.repoPath,
       blobSha: file.entry.sha,
@@ -1600,6 +2017,8 @@ async function buildFile(
         : imagesWaiting && previous?.imagesFailedAt
           ? { imagesFailedAt: previous.imagesFailedAt }
           : {}),
+      ...(Object.keys(imagesLeftOut).length > 0 ? { imagesLeftOut } : {}),
+      ...(run.state.mode === GITHUB_REVIEW_WRITE_MODE ? { links } : {}),
     },
   };
 }
@@ -1633,119 +2052,644 @@ async function applyFile(
 ): Promise<FileOutcome> {
   const built = await buildFile(run, file);
   if ("skipped" in built) return built;
-  const { page, values, state: nextState } = built;
-  const linkedRow = file.row ?? file.renamedFrom;
-  const previous = linkedRow ? rowState(linkedRow) : null;
+  const { outcome, created } = await saveFile(run, built);
+  await announceContentRecordsCreated(created, "sync");
+  countSavedImages(built);
+  return outcome;
+}
 
-  const outcome = await withAppendPositions(run, () =>
-    run.db.transaction(async (tx: Db): Promise<FileOutcome> => {
+interface LinkedFile extends BuiltFile {
+  row: SourceRow;
+}
+
+function pageChanged({ row, state }: LinkedFile) {
+  const previous = rowState(row);
+  return (
+    !previous ||
+    previous.takeFile === true ||
+    previous.contentHash !== state.contentHash ||
+    previous.metaHash !== state.metaHash
+  );
+}
+
+function syncHistory(run: SyncRun, documentId: string) {
+  return {
+    groupId: `github:${run.sourceId}:${run.commitSha}:${documentId}`,
+    groupKind: "operation" as const,
+    actorKind: "source" as const,
+    actorEmail: null,
+    origin: "github",
+  };
+}
+
+async function recordPageChange(
+  tx: Db,
+  run: SyncRun,
+  before: DocumentRow,
+  after: { title: string; content: string; bodyRevision: number },
+  now: string,
+) {
+  if (before.title === after.title && before.content === after.content) return;
+  await recordDocumentHistoryTransition({
+    db: tx,
+    ownerEmail: before.ownerEmail,
+    documentId: before.id,
+    before: { title: before.title, content: before.content },
+    after: { title: after.title, content: after.content },
+    beforeBodyRevision: before.bodyRevision,
+    afterBodyRevision: after.bodyRevision,
+    cause: {
+      ...syncHistory(run, before.id),
+      operation: GITHUB_SYNC_OPERATION,
+    },
+    now,
+  });
+}
+
+interface PageMeta {
+  title: string;
+  description: string;
+  icon: string | null;
+}
+
+type DocumentSnapshot = Pick<
+  DocumentRow,
+  "content" | "title" | "description" | "icon"
+>;
+
+type BodyPlan =
+  | { kind: "replace" }
+  | { kind: "keep" }
+  | { kind: "merge"; base: string; merged: string };
+
+interface PagePlan {
+  body: BodyPlan;
+  meta: PageMeta;
+}
+
+class NeedsMergeBaseError extends Error {}
+
+class HeldConflictError extends Error {}
+
+function mergesEdits(run: SyncRun, row: SourceRow) {
+  return (
+    run.state.mode === GITHUB_REVIEW_WRITE_MODE && !rowState(row)?.takeFile
+  );
+}
+
+function baselineHash(previous: RowState) {
+  return previous.storedHash ?? previous.contentHash;
+}
+
+function planMeta(
+  previous: RowState,
+  linked: LinkedFile,
+  document: DocumentSnapshot,
+  base: MergeBase | null,
+): PageMeta | "conflict" | "needs-base" {
+  const { page, state } = linked;
+  const incoming: PageMeta = {
+    title: page.title,
+    description: page.description ?? "",
+    icon: page.icon,
+  };
+  const current: PageMeta = {
+    title: document.title,
+    description: document.description,
+    icon: document.icon,
+  };
+  if (metaHash(current) === previous.metaHash) return incoming;
+  if (state.metaHash === previous.metaHash) return current;
+  if (!base) return "needs-base";
+  const title = mergeValue(base.title, current.title, incoming.title);
+  const description = mergeValue(
+    base.description,
+    current.description,
+    incoming.description,
+  );
+  const icon = mergeValue(base.icon, current.icon, incoming.icon);
+  if (!title || !description || !icon) return "conflict";
+  return {
+    title: title.value,
+    description: description.value,
+    icon: icon.value,
+  };
+}
+
+function pageMeta(
+  run: SyncRun,
+  linked: LinkedFile,
+  document: DocumentSnapshot,
+  base: MergeBase | null,
+): PageMeta | "conflict" | "needs-base" {
+  const previous = rowState(linked.row);
+  if (previous && mergesEdits(run, linked.row)) {
+    return planMeta(previous, linked, document, base);
+  }
+  const { page } = linked;
+  return {
+    title: page.title,
+    description: page.description ?? "",
+    icon: page.icon ?? document.icon,
+  };
+}
+
+function planPage(
+  run: SyncRun,
+  linked: LinkedFile,
+  document: DocumentSnapshot,
+  base: MergeBase | null,
+): PagePlan | "conflict" | "needs-base" {
+  const meta = pageMeta(run, linked, document, base);
+  if (meta === "needs-base" || meta === "conflict") return meta;
+  const previous = rowState(linked.row);
+  const { page, state } = linked;
+  if (!previous || !mergesEdits(run, linked.row)) {
+    return { body: { kind: "replace" }, meta };
+  }
+  if (hash(document.content) === baselineHash(previous)) {
+    return { body: { kind: "replace" }, meta };
+  }
+  if (state.contentHash === previous.contentHash) {
+    return { body: { kind: "keep" }, meta };
+  }
+  if (!base) return "needs-base";
+  const merged = mergeBody(base.content, document.content, page.content);
+  if (merged === null) return "conflict";
+  if (sameBody(merged, document.content))
+    return { body: { kind: "keep" }, meta };
+  return { body: { kind: "merge", base: base.content, merged }, meta };
+}
+
+function storedHashAfter(linked: LinkedFile, stored: string): string {
+  return sameBody(stored, linked.page.content)
+    ? hash(stored)
+    : hash(linked.page.content);
+}
+
+function previousValues(run: SyncRun, row: SourceRow) {
+  return mergesEdits(run, row) ? rowValues(row) : null;
+}
+
+function pageFields(run: SyncRun, file: PlannedFile, meta: PageMeta) {
+  return {
+    ...meta,
+    sourcePath: file.repoPath,
+    sourceUpdatedAt: run.now,
+    sourceWriteMode: sourceWriteModeOf(run),
+  };
+}
+
+function sourceWriteModeOf(run: SyncRun) {
+  return run.state.mode === GITHUB_REVIEW_WRITE_MODE
+    ? GITHUB_REVIEW_WRITE_MODE
+    : null;
+}
+
+async function saveFileRecord(
+  tx: Db,
+  run: SyncRun,
+  linked: LinkedFile,
+): Promise<FileOutcome> {
+  const { file, row, values, state } = linked;
+  const keys = await keysFromFile(tx, run, row.documentId, linked);
+  if (keys === "conflict") throw new HeldConflictError();
+  const valuesChanged = await writePropertyValues(
+    tx,
+    run,
+    row.documentId,
+    values,
+    keys,
+  );
+  await upsertSourceRow(tx, run, {
+    rowId: row.id,
+    itemId: row.databaseItemId,
+    documentId: row.documentId,
+    state,
+    values,
+  });
+  if (file.renamedFrom) return "renamed";
+  return pageChanged(linked) || valuesChanged ? "updated" : "unchanged";
+}
+
+async function holdRow(tx: Db, run: SyncRun, linked: LinkedFile) {
+  const previous = rowState(linked.row);
+  assert(previous, "Only a synced page can hold edits its file doesn't have.");
+  const state: RowState = {
+    ...previous,
+    path: linked.state.path,
+    basePath: previous.basePath ?? previous.path,
+    conflict: { blobSha: linked.state.blobSha, at: run.now },
+  };
+  delete state.takeFile;
+  delete state.takeFileAt;
+  await upsertSourceRow(tx, run, {
+    rowId: linked.row.id,
+    itemId: linked.row.databaseItemId,
+    documentId: linked.row.documentId,
+    state,
+    values: rowValues(linked.row),
+  });
+}
+
+async function holdConflict(
+  run: SyncRun,
+  linked: LinkedFile,
+): Promise<FileOutcome> {
+  return run.db.transaction(async (tx: Db) => {
+    await lockLinkedCollection(tx, run);
+    if (!(await recordUnmoved(tx, linked.row))) throw new PageReleasedError();
+    await holdRow(tx, run, linked);
+    return "conflicted" as const;
+  });
+}
+
+class RowMovedError extends Error {
+  constructor(readonly row: SourceRow) {
+    super("The page's GitHub record changed after the sync read it.");
+  }
+}
+
+async function recordUnmoved(tx: Db, row: SourceRow) {
+  const record = firstRow(
+    await tx
+      .select()
+      .from(schema.contentDatabaseSourceRows)
+      .where(
+        and(
+          eq(schema.contentDatabaseSourceRows.id, row.id),
+          eq(schema.contentDatabaseSourceRows.documentId, row.documentId),
+        ),
+      ),
+  );
+  if (record && record.sourceValuesJson !== row.sourceValuesJson) {
+    throw new RowMovedError(record as SourceRow);
+  }
+  return Boolean(record);
+}
+
+async function takeFileWithdrawn(tx: Db, row: SourceRow) {
+  const since = rowState(row)?.takeFileAt;
+  if (!since) return false;
+  // guard:allow-unscoped — the page whose record this sync holds under the collection's lock.
+  const pages = await tx
+    .select({ updatedAt: schema.documents.updatedAt })
+    .from(schema.documents)
+    .where(eq(schema.documents.id, row.documentId));
+  // guard:allow-unscoped — the page whose record this sync holds under the collection's lock.
+  const values = await tx
+    .select({ updatedAt: schema.documentPropertyValues.updatedAt })
+    .from(schema.documentPropertyValues)
+    .where(eq(schema.documentPropertyValues.documentId, row.documentId));
+  return [...pages, ...values].some((edit) => edit.updatedAt > since);
+}
+
+async function readLinkedDocument(
+  db: Db,
+  row: SourceRow,
+): Promise<DocumentSnapshot | undefined> {
+  // guard:allow-unscoped — the id comes from the collection's own source record, which the write rechecks under the collection's lock.
+  return firstRow(
+    await db
+      .select({
+        content: schema.documents.content,
+        title: schema.documents.title,
+        description: schema.documents.description,
+        icon: schema.documents.icon,
+      })
+      .from(schema.documents)
+      .where(eq(schema.documents.id, row.documentId)),
+  );
+}
+
+async function saveFileThroughLiveCopy(
+  run: SyncRun,
+  linked: LinkedFile,
+  plan: PagePlan,
+  stored: string,
+  base: MergeBase | null,
+  resetColumns: () => void,
+): Promise<FileOutcome> {
+  const { page, row, mediaIds } = linked;
+  let outcome: FileOutcome = "unchanged";
+  let meta: PageMeta | null = null;
+  const cause: ContentBodyWriteCause = {
+    operation: GITHUB_SYNC_OPERATION,
+    bySource: true,
+    title: plan.meta.title,
+    historyGrouping: syncHistory(run, row.documentId),
+    lockCollections: [run.database.id],
+    beforeWrite: async (exec: DbExec) => {
+      resetColumns();
+      const tx = drizzleOverExec(exec);
+      await lockLinkedCollection(tx, run);
+      if (!(await recordUnmoved(tx, row))) throw new PageReleasedError();
+      if (await takeFileWithdrawn(tx, row)) throw new HeldConflictError();
+      const document = await readLinkedDocument(tx, row);
+      assert(document, "A live-copy commit holds its page's lock.");
+      const planned = pageMeta(run, linked, document, base);
+      if (planned === "needs-base") throw new NeedsMergeBaseError();
+      if (planned === "conflict") throw new HeldConflictError();
+      if (
+        (await keysFromFile(tx, run, row.documentId, linked)) === "conflict"
+      ) {
+        throw new HeldConflictError();
+      }
+      meta = planned;
+      cause.title = planned.title;
+    },
+  };
+  const persist = async (exec: DbExec) => {
+    const planned = meta;
+    assert(planned, "The sync plans the page under its locks first.");
+    const tx = drizzleOverExec(exec);
+    // guard:allow-unscoped — the page this commit locked.
+    const document = firstRow(
+      await tx
+        .select()
+        .from(schema.documents)
+        .where(eq(schema.documents.id, row.documentId)),
+    );
+    assert(document, "A live-copy commit holds its page's lock.");
+    const updatedAt = nextDocumentUpdatedAt(document.updatedAt);
+    await tx
+      .update(schema.documents)
+      .set({ ...pageFields(run, linked.file, planned), updatedAt })
+      .where(eq(schema.documents.id, document.id));
+    await recordPageChange(
+      tx,
+      run,
+      document,
+      {
+        title: planned.title,
+        content: document.content,
+        bodyRevision: document.bodyRevision,
+      },
+      updatedAt,
+    );
+    await bindStoredImages(tx, [{ documentId: document.id, mediaIds }]);
+    linked.state.storedHash = storedHashAfter(linked, document.content);
+    outcome = await saveFileRecord(tx, run, linked);
+  };
+  if (plan.body.kind === "merge") {
+    await editContentLiveCopy(row.documentId, {
+      edit: CONTENT_LIVE_COPY_EDITS.rebaseBody,
+      input: { base: plan.body.base, candidate: page.content },
+      cause,
+      persist,
+    });
+  } else {
+    await editContentLiveCopy(row.documentId, {
+      edit: CONTENT_LIVE_COPY_EDITS.replaceBody,
+      input: { content: page.content, expected: stored },
+      cause,
+      persist,
+    });
+  }
+  return outcome;
+}
+
+class PageReleasedError extends Error {}
+
+async function saveFileInTransaction(
+  run: SyncRun,
+  built: BuiltFile,
+  linkedRow: SourceRow | null,
+  leaveLiveCopy: boolean,
+  base: MergeBase | null,
+): Promise<{ outcome: FileOutcome; created: CreatedContentRecord[] }> {
+  const { file } = built;
+  return withAppendPositions(run, () =>
+    run.db.transaction(async (tx: Db) => {
       await lockLinkedCollection(tx, run);
       // A restore that released the page since this sync planned the
       // file deleted its record; the file then gets a new page.
-      const linked =
-        linkedRow && (await recordStillLinked(tx, linkedRow))
-          ? linkedRow
-          : null;
-      if (linked) {
+      if (linkedRow && (await recordUnmoved(tx, linkedRow))) {
+        const linked: LinkedFile = { ...built, row: linkedRow };
         // guard:allow-unscoped — the id comes from the collection's own
         // source record, which this transaction just found still linked
         // under the collection's lock.
         const [document] = await tx
           .select()
           .from(schema.documents)
-          .where(eq(schema.documents.id, linked.documentId));
+          .where(eq(schema.documents.id, linkedRow.documentId))
+          .for("update");
         if (document) {
-          const bodyChanged =
-            !previous ||
-            previous.contentHash !== nextState.contentHash ||
-            previous.metaHash !== nextState.metaHash;
-          const moved = document.sourcePath !== file.repoPath;
-          if (bodyChanged) {
-            const legacy = await lockLegacyBodyWrites(tx, [document.id], {
-              ...GITHUB_BODY_WRITER,
-              content: page.content,
-            });
-            const [written] = await tx
-              .update(schema.documents)
-              .set({
-                title: page.title,
-                content: page.content,
-                bodyRevision: legacy.bodyRevision(page.content),
-                description: page.description ?? "",
-                icon: page.icon ?? document.icon,
-                sourcePath: file.repoPath,
-                sourceUpdatedAt: run.now,
-                updatedAt: run.now,
-              })
-              .where(eq(schema.documents.id, document.id))
-              .returning({ bodyRevision: schema.documents.bodyRevision });
-            if (
-              document.title !== page.title ||
-              document.content !== page.content
-            ) {
-              await recordDocumentHistoryTransition({
-                db: tx,
-                ownerEmail: document.ownerEmail,
-                documentId: document.id,
-                before: {
-                  title: document.title,
-                  content: document.content,
-                },
-                after: { title: page.title, content: page.content },
-                beforeBodyRevision: document.bodyRevision,
-                afterBodyRevision: written?.bodyRevision,
-                cause: {
-                  groupId: `github:${run.sourceId}:${run.commitSha}:${document.id}`,
-                  groupKind: "operation",
-                  actorKind: "source",
-                  actorEmail: null,
-                  origin: "github",
-                  operation: GITHUB_SYNC_OPERATION,
-                },
-                now: run.now,
-              });
+          if (await takeFileWithdrawn(tx, linkedRow)) {
+            throw new HeldConflictError();
+          }
+          if (
+            (await keysFromFile(tx, run, document.id, linked)) === "conflict"
+          ) {
+            throw new HeldConflictError();
+          }
+          if (pageChanged(linked)) {
+            const plan = planPage(run, linked, document, base);
+            if (plan === "needs-base") throw new NeedsMergeBaseError();
+            if (plan === "conflict") throw new HeldConflictError();
+            const content =
+              plan.body.kind === "replace"
+                ? linked.page.content
+                : plan.body.kind === "merge"
+                  ? plan.body.merged
+                  : document.content;
+            if (leaveLiveCopy) {
+              await tx
+                .update(schema.documents)
+                .set({ liveBodySwitchedAt: null })
+                .where(eq(schema.documents.id, document.id));
             }
-          } else if (moved) {
+            const legacy =
+              plan.body.kind === "keep"
+                ? null
+                : await lockLegacyBodyWrites(tx, [document.id], {
+                    operation: "GitHub folder sync",
+                    content,
+                    routed: true,
+                  });
+            const written = firstRow(
+              await tx
+                .update(schema.documents)
+                .set({
+                  ...pageFields(run, file, plan.meta),
+                  ...(legacy
+                    ? { content, bodyRevision: legacy.bodyRevision(content) }
+                    : {}),
+                  updatedAt: nextDocumentUpdatedAt(
+                    document.updatedAt,
+                    Date.parse(run.now),
+                  ),
+                })
+                .where(eq(schema.documents.id, document.id))
+                .returning({ bodyRevision: schema.documents.bodyRevision }),
+            );
+            assert(written, "The sync's transaction holds its page's lock.");
+            await recordPageChange(
+              tx,
+              run,
+              document,
+              {
+                title: plan.meta.title,
+                content,
+                bodyRevision: written.bodyRevision,
+              },
+              run.now,
+            );
+            if (legacy) {
+              await bindStoredImages(tx, [
+                { documentId: document.id, mediaIds: built.mediaIds },
+              ]);
+            }
+            await syncPageLinks(tx, {
+              documentId: document.id,
+              before: document.content,
+              after: content,
+            });
+            linked.state.storedHash = storedHashAfter(linked, content);
+          } else if (document.sourcePath !== file.repoPath) {
             await tx
               .update(schema.documents)
               .set({
                 sourcePath: file.repoPath,
                 sourceUpdatedAt: run.now,
-                updatedAt: run.now,
+                updatedAt: nextDocumentUpdatedAt(
+                  document.updatedAt,
+                  Date.parse(run.now),
+                ),
               })
               .where(eq(schema.documents.id, document.id));
           }
-          const valuesChanged = await writePropertyValues(
-            tx,
-            run,
-            document.id,
-            values,
-          );
-          await upsertSourceRow(tx, run, {
-            rowId: linked.id,
-            itemId: linked.databaseItemId,
-            documentId: document.id,
-            state: nextState,
-            values,
-          });
-          return file.renamedFrom
-            ? "renamed"
-            : bodyChanged || valuesChanged
-              ? "updated"
-              : "unchanged";
+          if (!linked.state.storedHash) {
+            const previous = rowState(linkedRow);
+            if (previous?.storedHash) {
+              linked.state.storedHash = previous.storedHash;
+            }
+          }
+          return {
+            outcome: await saveFileRecord(tx, run, linked),
+            created: [],
+          };
         }
         // The page is gone for good (purged from Trash): the file gets a
         // new page, and the stale row is replaced below.
         await tx
           .delete(schema.contentDatabaseSourceRows)
-          .where(eq(schema.contentDatabaseSourceRows.id, linked.id));
+          .where(eq(schema.contentDatabaseSourceRows.id, linkedRow.id));
       }
-      await insertNewPages(tx, run, [built]);
-      return "created";
+      const created = await insertNewPages(tx, run, [built]);
+      return { outcome: "created" as const, created };
     }),
   );
-  countSavedImages(built);
-  return outcome;
+}
+
+const FILE_SAVE_ATTEMPTS = 3;
+
+function pageMovedUnderWrite(error: unknown) {
+  return (
+    liveCopyWriteLeftPath(error) ||
+    liveCopyBaseChanged(error) ||
+    (error instanceof LiveCopyError && error.code === "version_conflict") ||
+    (error instanceof ActionContractError &&
+      error.errorCode === "DOCUMENT_METADATA_SCOPE_CHANGED")
+  );
+}
+
+function liveCopyWorkerFailed(error: unknown) {
+  return (
+    error instanceof LiveCopyError &&
+    (error.code === "build_failed" || error.code === "derive_failed")
+  );
+}
+
+async function saveFile(
+  run: SyncRun,
+  built: BuiltFile,
+): Promise<{ outcome: FileOutcome; created: CreatedContentRecord[] }> {
+  let row = built.file.row ?? built.file.renamedFrom;
+  let leaveLiveCopy = false;
+  let base: MergeBase | null = null;
+  let baseRead = false;
+  let hold = false;
+  const columns = structuredClone(run.columns);
+  const resetColumns = () => {
+    run.columns = structuredClone(columns);
+  };
+  let retries = 0;
+  const retry = () => {
+    retries += 1;
+    return retries < FILE_SAVE_ATTEMPTS;
+  };
+  for (;;) {
+    resetColumns();
+    delete built.state.storedHash;
+    const linked = row ? { ...built, row } : null;
+    try {
+      if (linked && hold) {
+        return { outcome: await holdConflict(run, linked), created: [] };
+      }
+      if (
+        linked &&
+        !leaveLiveCopy &&
+        pageChanged(linked) &&
+        (await isLiveBodyWriterPage(linked.row.documentId))
+      ) {
+        const document = await readLinkedDocument(run.db, linked.row);
+        if (document) {
+          const plan = planPage(run, linked, document, base);
+          if (plan === "needs-base") throw new NeedsMergeBaseError();
+          if (plan === "conflict") throw new HeldConflictError();
+          if (plan.body.kind !== "keep") {
+            const outcome = await saveFileThroughLiveCopy(
+              run,
+              linked,
+              plan,
+              document.content,
+              base,
+              resetColumns,
+            );
+            return { outcome, created: [] };
+          }
+        }
+      }
+      return await saveFileInTransaction(run, built, row, leaveLiveCopy, base);
+    } catch (error) {
+      if (error instanceof PageReleasedError) {
+        row = null;
+        hold = false;
+        continue;
+      }
+      if (error instanceof RowMovedError && retry()) {
+        row = error.row;
+        base = null;
+        baseRead = false;
+        hold = false;
+        continue;
+      }
+      if (linked && error instanceof NeedsMergeBaseError && !baseRead) {
+        baseRead = true;
+        base = await readMergeBase(run, linked);
+        if (base) continue;
+      }
+      if (
+        linked &&
+        (error instanceof NeedsMergeBaseError ||
+          error instanceof HeldConflictError ||
+          liveCopyRebaseConflict(error))
+      ) {
+        hold = true;
+        continue;
+      }
+      const moved = pageMovedUnderWrite(error);
+      const retryable = moved || liveCopyWorkerFailed(error);
+      if (retryable && retry()) continue;
+      if (moved || !isLiveCopyRefusal(error)) throw error;
+      console.warn(
+        `[github-source] page ${row?.documentId} left its live copy, which couldn't take its file:`,
+        error.message,
+      );
+      leaveLiveCopy = true;
+    }
+  }
 }
 
 /** New files a sync writes in one transaction. */
@@ -1790,12 +2734,13 @@ async function applyNewFiles(
     }
   }
   if (pages.length > 0) {
-    await withAppendPositions(run, () =>
+    const created = await withAppendPositions(run, () =>
       run.db.transaction(async (tx: Db) => {
         await lockLinkedCollection(tx, run);
-        await insertNewPages(tx, run, pages);
+        return insertNewPages(tx, run, pages);
       }),
     );
+    await announceContentRecordsCreated(created, "sync");
     for (const page of pages) countSavedImages(page);
   }
   return { outcomes, cutShort, failure };
@@ -1850,6 +2795,27 @@ async function settlePageIds(db: Db, run: SyncRun, files: PlannedFile[]) {
 }
 
 /**
+ * Records that the private images this sync stored for pages belong to
+ * them, so each page's readers can load the ones it shows. A row an earlier
+ * version of a page left stays: it's inert once the body stops linking it.
+ */
+async function bindStoredImages(
+  tx: Db,
+  pages: { documentId: string; mediaIds: string[] }[],
+) {
+  await inStatements(
+    pages.flatMap(({ documentId, mediaIds }) =>
+      mediaIds.map((mediaId) => ({ documentId, mediaId })),
+    ),
+    (rows) =>
+      tx
+        .insert(schema.privateMediaReferences)
+        .values(rows)
+        .onConflictDoNothing(),
+  );
+}
+
+/**
  * Writes rows a few statements at a time rather than one a row, each small
  * enough for SQLite's cap on the values one statement carries.
  */
@@ -1869,7 +2835,11 @@ async function inStatements<T extends object>(
  * frontmatter's values, and the records that tie each page to its file. The
  * caller's transaction holds the collection's lock.
  */
-async function insertNewPages(tx: Db, run: SyncRun, pages: BuiltFile[]) {
+async function insertNewPages(
+  tx: Db,
+  run: SyncRun,
+  pages: BuiltFile[],
+): Promise<CreatedContentRecord[]> {
   // The sync settled these ids before it built the pages. One is taken by
   // now only when a restore released the file's page from the collection
   // while this sync read the file: that page keeps its id.
@@ -1914,6 +2884,7 @@ async function insertNewPages(tx: Db, run: SyncRun, pages: BuiltFile[]) {
       visibility: run.databaseDocument.visibility ?? "private",
       sourceMode: "github",
       sourceKind: "file",
+      sourceWriteMode: sourceWriteModeOf(run),
       sourcePath: file.repoPath,
       sourceRootPath: run.sourceTable,
       sourceUpdatedAt: run.now,
@@ -1983,6 +2954,22 @@ async function insertNewPages(tx: Db, run: SyncRun, pages: BuiltFile[]) {
     })),
     now: run.now,
   });
+  await bindStoredImages(
+    tx,
+    pages.map(({ mediaIds }, index) => {
+      const documentId = documentIds[index];
+      assert(documentId, "A synced page has no document id.");
+      return { documentId, mediaIds };
+    }),
+  );
+  await syncPageLinksMany(
+    tx,
+    pages.map(({ page }, index) => {
+      const documentId = documentIds[index];
+      assert(documentId, "A synced page has no document id.");
+      return { documentId, before: "", after: page.content };
+    }),
+  );
   // Every page's values fit the columns before any are written, and each
   // column's new select options are added in one write.
   const options = new Map<GitHubColumn, unknown[]>();
@@ -2027,6 +3014,19 @@ async function insertNewPages(tx: Db, run: SyncRun, pages: BuiltFile[]) {
   for (const record of records) {
     if (!inserted.has(record.rowId)) await upsertSourceRow(tx, run, record);
   }
+  const created = records.map((record) => ({
+    database: run.database,
+    itemId: record.itemId,
+    documentId: record.documentId,
+  }));
+  if (!run.firstImport) {
+    run.webhookEvents.queued += await enqueueRowCreatedWebhooks(
+      tx,
+      created,
+      "sync",
+    );
+  }
+  return created;
 }
 
 /**
@@ -2037,6 +3037,37 @@ async function insertNewPages(tx: Db, run: SyncRun, pages: BuiltFile[]) {
  * only reading it, holds it until the write commits, so another sync can't
  * claim the link partway through a write.
  */
+async function editedSinceConflict(db: Db, planned: readonly PlannedFile[]) {
+  const heldAt = new Map<string, string>();
+  for (const file of planned) {
+    const conflict = file.row ? rowState(file.row)?.conflict : undefined;
+    if (file.row && conflict?.blobSha === file.entry.sha) {
+      heldAt.set(file.row.documentId, conflict.at);
+    }
+  }
+  if (heldAt.size === 0) return new Set<string>();
+  // guard:allow-unscoped — the ids come from the collection's own source records.
+  const documents = await db
+    .select({ id: schema.documents.id, updatedAt: schema.documents.updatedAt })
+    .from(schema.documents)
+    .where(inArray(schema.documents.id, [...heldAt.keys()]));
+  // guard:allow-unscoped — the ids come from the collection's own source records.
+  const values = await db
+    .select({
+      id: schema.documentPropertyValues.documentId,
+      updatedAt: schema.documentPropertyValues.updatedAt,
+    })
+    .from(schema.documentPropertyValues)
+    .where(
+      inArray(schema.documentPropertyValues.documentId, [...heldAt.keys()]),
+    );
+  return new Set(
+    [...documents, ...values]
+      .filter((edit) => edit.updatedAt > (heldAt.get(edit.id) ?? ""))
+      .map((edit) => edit.id),
+  );
+}
+
 async function lockLinkedCollection(tx: Db, run: SyncRun) {
   await lockContentDatabaseMutation(tx, run.database.id);
   const [source] = await tx
@@ -2139,7 +3170,7 @@ async function matchRenames(
   };
   const addedByPath = new Map(added.map((file) => [file.repoPath, file]));
   if (run.state.syncedCommitSha) {
-    const renames = await readAsLinker(run.state, run.database.orgId, () =>
+    const renames = await asLinker(run.state, run.database.orgId, () =>
       readGitHubRenames({
         owner: run.state.owner,
         repo: run.state.repo,
@@ -2192,6 +3223,7 @@ export interface SyncGitHubSourceOptions {
   throwUnexpectedErrors?: boolean;
   /** Ends the sync early, as its time budget would, such as when the server stops. */
   signal?: AbortSignal;
+  trigger?: ContentSourceSyncTrigger;
 }
 
 /**
@@ -2227,11 +3259,15 @@ export async function syncGitHubSource(
       },
     );
   }
-  const claimId = await claimSync(options.sourceId, now);
-  if (!claimId) return emptyResult("busy", loaded.state.pendingCommitSha);
+  const claim = await claimSync(options.sourceId, now);
+  if (!claim) return emptyResult("busy", loaded.state.pendingCommitSha);
+  const { claimId } = claim;
 
   const { database, source } = loaded;
   let state = loaded.state;
+  const firstImport = !claim.state.syncedCommitSha;
+  const webhookEvents = { queued: 0 };
+  let endState: "synced" | "partial" | "error" = "error";
   const release = (
     change: (state: GitHubSourceState) => GitHubSourceState,
     columns: Parameters<typeof updateState>[3],
@@ -2280,6 +3316,7 @@ export async function syncGitHubSource(
     created: result.created,
     updated: result.updated,
     renamed: result.renamed,
+    conflicted: result.conflicted,
     trashed: result.trashed,
     imagesWaiting: imagesNow(state).waiting,
   });
@@ -2287,15 +3324,14 @@ export async function syncGitHubSource(
   if (options.signal?.aborted) endBudget();
   options.signal?.addEventListener("abort", endBudget, { once: true });
   const outOfTime = () => Date.now() >= deadline || budget.signal.aborted;
+  const storedMediaIds = new Set<string>();
   try {
     // Pages left without images get rebuilt once storage is set up, even
     // when the branch hasn't moved.
     storageFound =
       state.imagesWaiting > 0
-        ? Boolean(
-            await asLinker(state, database.orgId, () =>
-              getActiveFileUploadProviderForRequest(),
-            ),
+        ? await asLinker(state, database.orgId, () =>
+            isPrivateBlobConfiguredForRequest(),
           )
         : null;
     const retryImages = storageFound === true;
@@ -2303,8 +3339,12 @@ export async function syncGitHubSource(
       !options.force &&
       !retryImages &&
       !!state.syncedCommitSha &&
-      !state.pendingCommitSha;
-    const head = await readAsLinker(state, database.orgId, () =>
+      !state.pendingCommitSha &&
+      !(
+        state.mode === GITHUB_REVIEW_WRITE_MODE &&
+        (await fileTakePending(options.sourceId))
+      );
+    const head = await asLinker(state, database.orgId, () =>
       readGitHubBranchHead(
         {
           owner: state.owner,
@@ -2359,7 +3399,7 @@ export async function syncGitHubSource(
       });
     }
     const files = classifyFolder(
-      await readAsLinker(state, database.orgId, () =>
+      await asLinker(state, database.orgId, () =>
         readGitHubFolderTree({
           owner: state.owner,
           repo: state.repo,
@@ -2380,13 +3420,18 @@ export async function syncGitHubSource(
         eq(schema.contentDatabaseSourceRows.sourceId, options.sourceId),
       )) as SourceRow[];
     const rowByPath = new Map<string, SourceRow>();
-    const assetUrlBySha = new Map<string, string>();
+    const assetUrls = new Map<string, string>();
     for (const row of storedRows) {
       const rowValues = rowState(row);
       if (!rowValues) continue;
       rowByPath.set(rowValues.path, row);
-      for (const asset of Object.values(rowValues.assets)) {
-        assetUrlBySha.set(asset.sha, asset.url);
+      for (const [path, asset] of Object.entries(rowValues.assets)) {
+        // Syncs before images went private stored them at public URLs; a
+        // page rebuilt now gets a private copy instead of reusing one.
+        const mimeType = importImageMediaType(path);
+        if (mimeType && privateMediaIdFromSrc(asset.url)) {
+          assetUrls.set(fileImageKey(asset.sha, mimeType), asset.url);
+        }
       }
     }
     const { columns, removed } = await loadColumns(db, options.sourceId);
@@ -2402,8 +3447,11 @@ export async function syncGitHubSource(
       columns,
       removedKeys: removed,
       documentIdByPath: new Map(),
-      assetUrlBySha,
+      previousDocumentIdByPath: new Map(),
+      assetUrls,
       failedAssetShas: new Set(),
+      rejectedAssets: new Set(),
+      storedMediaIds,
       storageMissing: false,
       storageFailed: false,
       uploadFailuresInARow: 0,
@@ -2411,8 +3459,16 @@ export async function syncGitHubSource(
       actor: state.linkedBy,
       signal: budget.signal,
       claimId,
+      firstImport,
+      webhookEvents,
     };
 
+    for (const [path, row] of rowByPath) {
+      run.previousDocumentIdByPath.set(
+        folderRelative(run, path),
+        row.documentId,
+      );
+    }
     const planned: PlannedFile[] = [];
     const seen = new Set<string>();
     for (const entry of files.markdown) {
@@ -2456,6 +3512,7 @@ export async function syncGitHubSource(
       state.readSkips.map((skip) => [skip.path, skip] as const),
     );
     const stillSkipped: GitHubReadSkip[] = [];
+    const editedSinceHeld = await editedSinceConflict(db, planned);
     const work = planned.filter((file) => {
       const skip = readSkipsByPath.get(file.entry.path);
       if (skip?.blobSha === file.entry.sha) {
@@ -2464,10 +3521,17 @@ export async function syncGitHubSource(
         return false;
       }
       const previous = file.row ? rowState(file.row) : null;
+      const held =
+        previous?.conflict?.blobSha === file.entry.sha &&
+        !editedSinceHeld.has(file.row?.documentId ?? "");
       return (
         !previous ||
-        previous.blobSha !== file.entry.sha ||
-        (retryImages && (previous.imagesWaiting ?? 0) > 0)
+        previous.takeFile === true ||
+        (previous.blobSha !== file.entry.sha && !held) ||
+        (previous.conflict !== undefined &&
+          previous.blobSha === file.entry.sha) ||
+        (retryImages && (previous.imagesWaiting ?? 0) > 0) ||
+        leftOutImageChanged(run, previous)
       );
     });
     // Files a run's time ran out on go after the rest, least recently cut
@@ -2729,6 +3793,7 @@ export async function syncGitHubSource(
         lastError: null,
       }),
     );
+    endState = result.state;
     return result;
   } catch (error) {
     if (error instanceof GitHubSourceDeadlineError) {
@@ -2806,6 +3871,75 @@ export async function syncGitHubSource(
   } finally {
     clearTimeout(budgetTimer);
     options.signal?.removeEventListener("abort", endBudget);
+    await deleteUnboundImages(state, database.orgId, storedMediaIds);
+    await enqueueSourceSyncedWebhooks(getDb(), {
+      database,
+      source: {
+        id: source.id,
+        type: source.sourceType,
+        name: source.sourceName,
+      },
+      trigger: options.trigger ?? "background",
+      state: endState,
+      firstImport,
+      created: result.created,
+      updated: result.updated,
+      renamed: result.renamed,
+      trashed: result.trashed,
+      remaining: endState === "error" ? null : result.remaining,
+    })
+      .then((queued) => {
+        webhookEvents.queued += queued;
+      })
+      .catch((error: unknown) => {
+        console.warn(
+          "[github-source] couldn't queue the sync's source.synced webhooks:",
+          error instanceof Error ? error.message : String(error),
+        );
+      });
+    sendQueuedContentWebhooks(webhookEvents.queued);
+  }
+}
+
+/**
+ * Deletes the images a run stored that no page it wrote took, such as those
+ * of a page whose write failed or that turned out too long, so retries don't
+ * pile up copies nobody can open. A later sync stores them again. A page's
+ * images bind in the write that saves the page, so once the run is over, an
+ * image without a binding was never shown by a saved page.
+ */
+async function deleteUnboundImages(
+  state: GitHubSourceState,
+  orgId: string | null,
+  mediaIds: Set<string>,
+) {
+  if (mediaIds.size === 0) return;
+  const warn = (what: string, error: unknown) =>
+    console.warn(
+      `[github-source] couldn't ${what}:`,
+      error instanceof Error ? error.message : String(error),
+    );
+  const bound = new Set<string>();
+  try {
+    for (const ids of chunks([...mediaIds], 500)) {
+      const rows = await getDb()
+        .selectDistinct({ mediaId: schema.privateMediaReferences.mediaId })
+        .from(schema.privateMediaReferences)
+        .where(inArray(schema.privateMediaReferences.mediaId, ids));
+      for (const row of rows) bound.add(row.mediaId);
+    }
+  } catch (error) {
+    warn("check which stored images a page took", error);
+    return;
+  }
+  // One delete storage refuses doesn't keep the rest.
+  for (const id of mediaIds) {
+    if (bound.has(id)) continue;
+    try {
+      await asLinker(state, orgId, () => deletePrivateMedia(id));
+    } catch (error) {
+      warn(`delete image ${id}, which no page took`, error);
+    }
   }
 }
 
@@ -2819,6 +3953,7 @@ export async function createGitHubSourceLink(args: {
   preview: GitHubFolderPreview;
   connectionId: string | null;
   userEmail: string;
+  mode: GitHubSourceMode;
   /** Throws if the collection can no longer be linked; runs under its lock. */
   assertLinkable: (tx: Db) => Promise<void>;
 }): Promise<string> {
@@ -2832,7 +3967,7 @@ export async function createGitHubSourceLink(args: {
     linkedBy: args.userEmail,
     linkedOrgId: getRequestOrgId() ?? null,
     linkedAt: now,
-    mode: "view_only",
+    mode: args.mode,
     headEtag: null,
     syncedCommitSha: null,
     syncedAt: null,
@@ -2880,8 +4015,7 @@ export async function createGitHubSourceLink(args: {
       sourceFieldLabel: "Title",
       sourceFieldType: "string",
       mappingType: "title",
-      writeOwner: "source",
-      readOnly: 1,
+      ...githubFieldWriteAccess(args.mode),
       provenance: "github frontmatter title, first heading, or file name",
       freshness: "fresh",
       lastSyncedAt: now,
@@ -2889,12 +4023,13 @@ export async function createGitHubSourceLink(args: {
       updatedAt: now,
     });
     for (const field of preview.fields) {
-      await insertColumn(tx, {
+      await linkColumn(tx, {
         database,
         sourceId,
         key: field.key,
         type: field.type,
         now,
+        mode: args.mode,
       });
     }
   });
@@ -2969,12 +4104,81 @@ export function githubSyncSummary(label: string, result: GitHubSyncResult) {
     result.created && `${result.created} added`,
     result.updated && `${result.updated} updated`,
     result.renamed && `${result.renamed} renamed`,
+    result.conflicted &&
+      `${result.conflicted} kept as people edited them, since the push changed the same parts`,
     result.trashed && `${result.trashed} moved to Trash`,
   ].filter(Boolean);
   const done = changes.length ? changes.join(", ") : "no row changes";
   return result.state === "partial"
     ? `${label} is partway to ${commit}: ${done}; ${result.remaining} files left. Sync again to continue.${waiting}`
     : `${label} synced to ${commit}: ${done}.${waiting}`;
+}
+
+export async function takeGitHubFileVersion(documentId: string) {
+  return getDb().transaction(async (tx: Db) => {
+    // guard:allow-unscoped — the caller checked editor access to this page first.
+    const linked = async () =>
+      firstRow(
+        await tx
+          .select({
+            row: schema.contentDatabaseSourceRows,
+            databaseId: schema.contentDatabaseSources.databaseId,
+            databaseDocumentId: schema.contentDatabases.documentId,
+          })
+          .from(schema.contentDatabaseSourceRows)
+          .innerJoin(
+            schema.contentDatabaseSources,
+            eq(
+              schema.contentDatabaseSources.id,
+              schema.contentDatabaseSourceRows.sourceId,
+            ),
+          )
+          .innerJoin(
+            schema.contentDatabases,
+            eq(
+              schema.contentDatabases.id,
+              schema.contentDatabaseSources.databaseId,
+            ),
+          )
+          .where(
+            and(
+              eq(schema.contentDatabaseSourceRows.documentId, documentId),
+              eq(schema.contentDatabaseSources.sourceType, GITHUB_SOURCE_TYPE),
+            ),
+          ),
+      );
+    const found = await linked();
+    if (!found) return { status: "not-linked" as const };
+    await lockContentDatabaseMutation(tx, found.databaseId);
+    const locked = await linked();
+    const state = locked ? rowState(locked.row) : null;
+    if (!locked || !state) return { status: "not-linked" as const };
+    if (!state.conflict && !state.takeFile) {
+      return { status: "no-conflict" as const };
+    }
+    const now = new Date().toISOString();
+    const next: RowState = {
+      ...state,
+      takeFile: true,
+      takeFileAt: state.takeFileAt ?? now,
+    };
+    delete next.conflict;
+    await tx
+      .update(schema.contentDatabaseSourceRows)
+      .set({
+        sourceValuesJson: JSON.stringify({
+          ...rowValues(locked.row),
+          [ROW_STATE_KEY]: next,
+        }),
+        updatedAt: now,
+      })
+      .where(eq(schema.contentDatabaseSourceRows.id, locked.row.id));
+    return {
+      status: "taken" as const,
+      sourceId: locked.row.sourceId,
+      databaseDocumentId: locked.databaseDocumentId,
+    };
+  });
 }
 
 /** The GitHub link on a collection, if it has one. */
@@ -2993,4 +4197,33 @@ export async function readLinkedGitHubSource(databaseId: string) {
     )
     .limit(1);
   return source ?? null;
+}
+
+async function fileTakePending(sourceId: string) {
+  const rows = await getDb()
+    .select({ id: schema.contentDatabaseSourceRows.id })
+    .from(schema.contentDatabaseSourceRows)
+    .where(
+      and(
+        eq(schema.contentDatabaseSourceRows.sourceId, sourceId),
+        sql`${schema.contentDatabaseSourceRows.sourceValuesJson} LIKE ${'%"takeFile":true%'}`,
+      ),
+    )
+    .limit(1);
+  return rows.length > 0;
+}
+
+export async function readGitHubRowStatus(documentId: string) {
+  // guard:allow-unscoped — the caller checked access to this page first.
+  const rows = await getDb()
+    .select({
+      sourceValuesJson: schema.contentDatabaseSourceRows.sourceValuesJson,
+    })
+    .from(schema.contentDatabaseSourceRows)
+    .where(eq(schema.contentDatabaseSourceRows.documentId, documentId));
+  const state = rows.map(rowState).find((found) => found !== null);
+  if (!state) return "not-linked" as const;
+  if (state.takeFile) return "taking-file" as const;
+  if (state.conflict) return "conflicted" as const;
+  return "synced" as const;
 }

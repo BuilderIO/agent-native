@@ -8,7 +8,7 @@ order: 9
 roadmap_status: "partially_implemented"
 summary: "Choose governed native and provider Sources, preserve their identity, and compose them through Queries and Views."
 example_workflow: "A content lead connects Builder blog articles and resources, aligns their compatible fields in one Query, and works from a shared editorial View without losing which provider owns each record."
-works_today: "Content already models source-backed Collections, source fields and rows, provenance, multi-source composition, and adapters for Builder, Notion, and local material."
+works_today: "Content models source-backed Collections, source fields and rows, provenance, and multi-source composition, with adapters for Builder, Notion, GitHub folders and pull requests, and local folders. Collections synced from GitHub, Builder, or Notion share one status line, a Sources panel, a page banner, and Unlink."
 remains: "Sources need one governed catalog, Queries need to replace the confusing multi-source configuration surface, and field alignment, write routing, and access behavior need end-to-end proof."
 required_capabilities:
   [
@@ -21,7 +21,7 @@ enhancing_capabilities: ["content.source.page-link", "content.property.catalog"]
 increments: []
 feature_proof: null
 publicness: "public"
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Feature 9: Connect your sources

@@ -34,13 +34,19 @@ export function applyDatabaseView(
   filters: DatabaseFilter[],
   sorts: DatabaseSort[],
   filterMode: DatabaseFilterMode = "and",
+  viewerEmail = "",
 ) {
-  return applyContentDatabaseTableQuery(items, properties, {
-    search: searchQuery,
-    filters,
-    sorts,
-    filterMode,
-  });
+  return applyContentDatabaseTableQuery(
+    items,
+    properties,
+    {
+      search: searchQuery,
+      filters,
+      sorts,
+      filterMode,
+    },
+    { viewerEmail },
+  );
 }
 
 export function upsertDatabaseSort(

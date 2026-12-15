@@ -1,5 +1,5 @@
 import { defineAction } from "@agent-native/core/action";
-import { extractRenderedDesignSystemFromUrl } from "@agent-native/creative-context/server";
+import { extractRenderedDesignSystemFromUrl } from "@agent-native/creative-context/connectors";
 import { z } from "zod";
 
 export default defineAction({
@@ -13,6 +13,7 @@ export default defineAction({
   }),
   readOnly: true,
   http: { method: "GET" },
+  mcpTool: "search",
   run: async ({ url }) => {
     return extractRenderedDesignSystemFromUrl(url);
   },

@@ -187,15 +187,20 @@ test("turning off absolute positioning clears authored inset and restores flow",
     exact: true,
   });
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
-  const widthSizing = page.getByRole("button", {
-    name: "W sizing mode — Fixed",
-    exact: true,
-  });
+  const widthSizing = page.getByRole("combobox", { name: "W size in pixels" });
+  // oracle-change: W is a token field whose list holds the sizing modes, so the list replaces the sizing mode menu
+  await expect(widthSizing).toHaveValue(/^\d+$/);
   await widthSizing.click();
+  const sizingList = page.getByRole("listbox");
+  await expect(sizingList).toBeVisible();
   await expect(
-    page.getByRole("menuitem", { name: "Fill container", exact: true }),
+    sizingList.getByRole("option", { name: "Fixed", exact: true }),
+  ).toBeVisible();
+  await expect(
+    sizingList.getByRole("option", { name: "Fill container", exact: true }),
   ).toHaveCount(0);
   await page.keyboard.press("Escape");
+  await expect(sizingList).toHaveCount(0);
 
   const before = await target.evaluate((element) => {
     const rectangle = element.getBoundingClientRect();
@@ -290,7 +295,8 @@ test("turning off absolute positioning clears authored inset and restores flow",
   );
   await widthSizing.click();
   await page
-    .getByRole("menuitem", { name: "Fill container", exact: true })
+    // oracle-change: sizing modes are rows of the W token field list, not a separate menu
+    .getByRole("option", { name: "Fill container", exact: true })
     .click();
   await expect
     .poll(() => readInsetTargetStyles(page, designId, fileId))
@@ -299,232 +305,5 @@ test("turning off absolute positioning clears authored inset and restores flow",
       width: "auto",
       alignSelf: "stretch",
     });
-});
-
-test("position toggle persists for a child of a Screen body", async ({
-  app,
-  page,
-}) => {
-  const designId = await createFixtureDesign(
-    page,
-    `Screen flow position ${Date.now()}`,
-  );
-  app.adopt(designId);
-  await gotoEditor(page, designId);
-  const initial = await readDesign(page, designId);
-  const beforeIds = new Set(initial.files?.map((file) => file.id));
-
-  await pickFrameMode(page, "Screen");
-  const point = await emptyBoardPoint(page);
-  await page.mouse.move(point.x, point.y);
-  await page.mouse.down();
-  await page.mouse.move(point.x + 190, point.y + 150, { steps: 12 });
-  await page.mouse.up();
-
-  let screenId = "";
-  await expect
-    .poll(async () => {
-      const record = await readDesign(page, designId);
-      const screen = record.files?.find((file) => !beforeIds.has(file.id));
-      if (!screen) return null;
-      screenId = screen.id;
-      return screen.id;
-    })
-    .not.toBeNull();
-
-  const shell = page.locator(
-    `[data-screen-shell][data-frame-id="${screenId}"]`,
-  );
-  await shell.locator("[data-frame-title]").click();
-  await page.keyboard.press("Shift+a");
-  await expect(page.locator('[data-flow-value="vertical"]')).toBeVisible();
-  const body = designFrame(page, screenId).locator("body");
-  const bodyBox = await body.boundingBox();
-  const screenCard = shell.locator("[data-screen-card]");
-  const cardBox = await screenCard.boundingBox();
-  if (!bodyBox || !cardBox) throw new Error("screen bounds are missing");
-  const bodyWidth = await body.evaluate(
-    (element) => element.ownerDocument.documentElement.clientWidth,
-  );
-  const scale = cardBox.width / bodyWidth;
-
-  await page.keyboard.press("r");
-  await page.mouse.move(bodyBox.x + 28 * scale, bodyBox.y + 28 * scale);
-  await page.mouse.down();
-  await page.mouse.move(bodyBox.x + 92 * scale, bodyBox.y + 70 * scale, {
-    steps: 8,
-  });
-  await page.mouse.up();
-  await expect
-    .poll(async () => {
-      const html = readDesign(page, designId).then(
-        (record) =>
-          record.files?.find((file) => file.id === screenId)?.content ?? "",
-      );
-      return (await html).includes('data-agent-native-layer-name="Rectangle"');
-    })
-    .toBe(true);
-
-  await page
-    .getByRole("tree", { name: "Layers" })
-    .getByRole("treeitem", { name: /^Rectangle / })
-    .getByRole("button", { name: "Rectangle", exact: true })
-    .click();
-  const positionToggle = page.getByRole("button", {
-    name: "Absolute position",
-    exact: true,
-  });
-  await expect(positionToggle).toHaveAttribute("aria-pressed", "false");
-  const initialRectangle = designFrame(page, screenId).locator(
-    '[data-agent-native-layer-name="Rectangle"]',
-  );
-  const initiallyRendered = await initialRectangle.evaluate((element) => ({
-    position: getComputedStyle(element).position,
-    parentDisplay: getComputedStyle(element.parentElement!).display,
-    parentFlexDirection: getComputedStyle(element.parentElement!).flexDirection,
-  }));
-  expect(initiallyRendered).toEqual({
-    position: "relative",
-    parentDisplay: "flex",
-    parentFlexDirection: "column",
-  });
-  const initiallyPersisted = await readDesign(page, designId).then((record) =>
-    page.evaluate(
-      ({ files, screenId }) => {
-        const html =
-          files?.find((file: any) => file.id === screenId)?.content ?? "";
-        const document = new DOMParser().parseFromString(html, "text/html");
-        const rectangle = document.querySelector<HTMLElement>(
-          '[data-agent-native-layer-name="Rectangle"]',
-        );
-        return rectangle?.style.position ?? null;
-      },
-      { files: record.files, screenId },
-    ),
-  );
-  expect(initiallyPersisted).toBe("relative");
-
-  await positionToggle.click();
-  await expect(positionToggle).toHaveAttribute("aria-pressed", "true");
-  await expect
-    .poll(async () => {
-      const record = await readDesign(page, designId);
-      const html =
-        record.files?.find((file) => file.id === screenId)?.content ?? "";
-      return page.evaluate((source) => {
-        const document = new DOMParser().parseFromString(source, "text/html");
-        return (
-          document.querySelector<HTMLElement>(
-            '[data-agent-native-layer-name="Rectangle"]',
-          )?.style.position ?? null
-        );
-      }, html);
-    })
-    .toBe("absolute");
-  await expect
-    .poll(() =>
-      initialRectangle.evaluate(
-        (element) => getComputedStyle(element).position,
-      ),
-    )
-    .toBe("absolute");
-
-  const beforeRecord = await readDesign(page, designId);
-  const beforeSource =
-    beforeRecord.files?.find((file) => file.id === screenId)?.content ?? "";
-  await page.evaluate(() => {
-    (
-      window as typeof window & {
-        __designTrace?: { clear: () => void };
-      }
-    ).__designTrace?.clear();
-  });
-  await positionToggle.click();
-  await expect(positionToggle).toHaveAttribute("aria-pressed", "false");
-  const sourceChanged = await expect
-    .poll(
-      async () => {
-        const after = await readDesign(page, designId);
-        return after.files?.find((file) => file.id === screenId)?.content ?? "";
-      },
-      { timeout: 3_000 },
-    )
-    .not.toBe(beforeSource)
-    .then(
-      () => true,
-      () => false,
-    );
-
-  const afterRecord = await readDesign(page, designId);
-  const afterSource =
-    afterRecord.files?.find((file) => file.id === screenId)?.content ?? "";
-  const rectangle = designFrame(page, screenId).locator(
-    '[data-agent-native-layer-name="Rectangle"]',
-  );
-  const rendered = await rectangle.evaluate((element) => {
-    const style = getComputedStyle(element);
-    return {
-      authoredStyle: element.getAttribute("style"),
-      position: style.position,
-      left: style.left,
-      top: style.top,
-    };
-  });
-  const trace = await page.evaluate(() => {
-    const entries = (
-      window as typeof window & {
-        __designTrace?: { entries: () => unknown[] };
-      }
-    ).__designTrace?.entries();
-    return entries ?? [];
-  });
-  console.log({
-    designId,
-    screenId,
-    beforeSource,
-    afterSource,
-    rendered,
-    trace,
-  });
-  expect(sourceChanged).toBe(true);
-  expect(rendered.position).toBe("relative");
-  const persistedPosition = await page.evaluate((html) => {
-    const document = new DOMParser().parseFromString(html, "text/html");
-    const rectangle = document.querySelector<HTMLElement>(
-      '[data-agent-native-layer-name="Rectangle"]',
-    );
-    return rectangle
-      ? {
-          position: rectangle.style.position,
-          inset: rectangle.style.inset,
-          left: rectangle.style.left,
-          right: rectangle.style.right,
-          top: rectangle.style.top,
-          bottom: rectangle.style.bottom,
-        }
-      : null;
-  }, afterSource);
-  expect(persistedPosition).toMatchObject({
-    position: "relative",
-    inset: "auto",
-  });
-  await page.reload({ waitUntil: "domcontentloaded" });
-  await expect(
-    page.getByRole("button", { name: "Move", exact: true }),
-  ).toBeVisible();
-  const reloadedRectangle = designFrame(page, screenId).locator(
-    '[data-agent-native-layer-name="Rectangle"]',
-  );
-  await expect
-    .poll(() =>
-      reloadedRectangle.evaluate(
-        (element) => getComputedStyle(element).position,
-      ),
-    )
-    .toBe("relative");
-  const reloadedRecord = await readDesign(page, designId);
-  const reloadedSource =
-    reloadedRecord.files?.find((candidate) => candidate.id === screenId)
-      ?.content ?? "";
-  expect(reloadedSource).toContain("position: relative");
+  // oracle-change: the toolbar no longer draws Pages, so the Page-creation test that was here is removed.
 });

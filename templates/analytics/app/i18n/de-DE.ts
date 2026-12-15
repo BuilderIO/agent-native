@@ -990,6 +990,13 @@ export default {
     chartTypeFunnel: "Trichter",
     chartTypeHeatmap: "Heatmap",
     chartTypeCallout: "Hinweis",
+    chartTypeScatter: "Streudiagramm",
+    chartTypeRadar: "Netzdiagramm",
+    chartTypeRadialBar: "Radialbalken",
+    chartTypeTreemap: "Treemap",
+    chartTypeSunburst: "Sunburst",
+    chartTypeSankey: "Sankey",
+    chartTypeWaterfall: "Wasserfall",
     chartTypeSection: "Abschnitt",
     chartTypeExtension: "Benutzerdefinierte Visualisierung",
     failedToSavePanel: "Das Panel konnte nicht gespeichert werden",
@@ -1224,6 +1231,7 @@ export default {
     monitoring: "Überwachung – Analytics",
     agents: "Agenten – Analytics",
     session: "Sitzungswiedergabe - Analytics",
+    sessionReport: "Sitzungsbericht - Analytics",
     tool: "Werkzeug - Analytics",
     extensions: "Erweiterungen – Analytics",
     overview: "Übersicht – Analytics",
@@ -1410,6 +1418,10 @@ export default {
     collapseDescription: "Beschreibung einklappen",
     expandDescription: "Beschreibung erweitern",
     drilldownChartPoints: "Diagrammpunkte",
+    drilldownMetricAggregateOnly:
+      "Diese Kachel hat keine Datensatzabfrage, daher wird hier das Ergebnis ihrer eigenen Abfrage angezeigt.",
+    chartCsvIncomplete:
+      "Unvollständiger Export: Die Abfrage hat nur einen Teil ihrer Zeilen zurückgegeben.",
     drilldownPreviousPage: "Vorherige Seite der Diagrammpunkte",
     drilldownNextPage: "Nächste Seite der Diagrammpunkte",
     drilldownPageRange: "{{start}}–{{end}} von {{total}} werden angezeigt",
@@ -1428,6 +1440,8 @@ export default {
       "Das Diagramm zeigt {{chart}}, aber {{total}} Datensätze passen",
     drilldownAggregateOnly:
       "Dieses Panel enthält nur aggregierte Zeilen. Zeilen zum angeklickten Punkt sind hervorgehoben.",
+    drilldownNoXValueAggregateOnly:
+      "Dieses Panel kann für einen Punkt ohne Wert keine Datensätze öffnen und zeigt daher aggregierte Zeilen. Zeilen zum angeklickten Punkt sind hervorgehoben.",
     drilldownNoRecords: "Keine passenden Datensätze",
     drilldownNoRecordsIncomplete:
       "Keine Datensätze geladen. Das Ergebnis ist unvollständig, daher können trotzdem Datensätze passen.",
@@ -1911,6 +1925,29 @@ export default {
     emptyStepVisit: "App besuchen",
     installSnippetTitle: "Sitzungswiedergabe hinzufügen",
     backToSessions: "Zurück zu Sitzungen",
+    createReport: "Bericht erstellen",
+    createReportTooltip:
+      "Lass den Agenten einen Bericht über diese Sitzung schreiben: was schiefging, die wichtigsten Momente und wie es sich reproduzieren lässt.",
+    createReportMessage: "Schreibe einen Bericht über diese Sitzung.",
+    reportCount: "Berichte ({{count}})",
+    reportsUnavailable: "Berichte nicht verfügbar",
+    reportNeedsLab: "Sitzungsberichte sind Teil des Labs „Sitzungs-Triage“.",
+    reportNotFound:
+      "Dieser Bericht existiert nicht oder wurde nicht mit dir geteilt.",
+    reportLoadFailed: "Bericht konnte nicht geladen werden: {{message}}",
+    reportBackToSession: "Zurück zur Sitzung",
+    reportTitleLabel: "Berichtstitel",
+    reportSummaryLabel: "Zusammenfassung",
+    reportSummaryPlaceholder: "Was schiefging und warum",
+    reportKeyMoments: "Wichtige Momente",
+    reportReproSteps: "Schritte zum Reproduzieren",
+    reportErrorIssue: "Fehlerproblem",
+    reportCommit: "Commit",
+    reportNoCommit: "Die Sitzung hat keinen Commit gemeldet",
+    reportSaveFailed: "Bericht konnte nicht gespeichert werden: {{message}}",
+    reportDelete: "Bericht löschen",
+    reportDeleteTitle:
+      "Diesen Bericht löschen? Seine Agent-Links funktionieren dann nicht mehr.",
     copyForAgent: "Für Agent kopieren",
     copyForAgentTooltip:
       "Kopieren Sie einen temporären privaten Link, mit dem ein Agent diese Wiedergabe prüfen kann.",
@@ -2184,6 +2221,10 @@ export default {
     flagsUnavailable: "Funktionsschalter sind nicht verfügbar",
     flagsUnreachable:
       "Das Arbeitsbereichsverzeichnis konnte nicht erreicht werden. Versuche es erneut, wenn die Verbindung verfügbar ist.",
+    verifiedFlagChangeOrg:
+      "Um {{time}} bestätigt: {{flag}} in {{app}} steht für diese Organisation auf {{availability}}.",
+    verifiedFlagChangeGlobal:
+      "Um {{time}} bestätigt: {{flag}} in {{app}} steht für alle Organisationen auf {{availability}}.",
     flagsEmpty: "Keine Arbeitsbereichs-App meldet Funktionsschalter",
     flagsEmptyDetail:
       "Registrierte Schalter erscheinen hier, sobald verbundene Apps bereit sind.",
@@ -2308,12 +2349,7 @@ export default {
     scheduleFailed: "Der Zeitplan konnte nicht gespeichert werden.",
     saving: "Wird gespeichert…",
     saveSchedule: "Zeitplan speichern",
-    dbtRepository: "dbt-Repository",
-    repository: "Repository",
-    repositoryReadFailed: "Das Repository konnte nicht geladen werden.",
     notSet: "Nicht festgelegt",
-    saveRepository: "Repository speichern",
-    repositoryFailed: "Das Repository konnte nicht gespeichert werden.",
     runRunning: "Läuft",
     runSucceeded: "Erfolgreich",
     runFailed: "Fehlgeschlagen",
@@ -2325,6 +2361,16 @@ export default {
     noRuns: "Es wurden noch keine Indexerstellungen ausgeführt.",
     dictionary: "Datenwörterbuch",
     dbtStatus: "Zustand",
+    dbtMcp: "dbt MCP",
+    dbtMcpEndpoint: "Endpunkt",
+    dbtMcpAvailable: "Für den Agenten verfügbar",
+    dbtMcpUnavailable: "Nicht verfügbar",
+    dbtMcpNeedsConnection:
+      "Erfordert eine funktionierende Semantic-Layer-Verbindung.",
+    dbtMcpUnsupportedHost:
+      "Die Semantic-Layer-URL nennt keinen dbt-Cloud-Kontohost.",
+    dbtMcpSeveralConnections:
+      "Analytics hat mehrere dbt-Verbindungen, daher weiß der Agent nicht, welchen Konto-MCP er nutzen soll. Behalte nur eine.",
     dbtEnvironmentId: "Umgebungs-ID",
     dbtEnvironmentPlaceholder: "Beispiel: 123456",
     dbtSemanticLayerUrl: "Basis-URL der Semantic Layer",
@@ -2335,11 +2381,20 @@ export default {
     dbtAdminOnly:
       "Nur Organisationsadministratoren können diese Verbindung ändern.",
     dbtReadFailed: "Die dbt-Verbindung konnte nicht geladen werden.",
+    dbtConnectionRestricted:
+      "Analytics hat eine dbt-Verbindung, die auf andere Personen beschränkt ist, daher können Sie sie hier weder sehen noch ändern. Ein Admin kann ihren Zugriff in den Verbindungseinstellungen des Workspace ändern.",
     dbtSeveralConnections:
       "Mehrere dbt-Verbindungen sind für Analytics freigegeben, daher kann dieses Panel keine davon bearbeiten. Entfernen Sie die zusätzlichen Verbindungen unter Einstellungen → Integrationen, um eine zu behalten.",
     dbtSave: "Verbindung speichern",
     dbtChecking: "Wird geprüft",
     dbtSaveFailed: "Die dbt-Verbindung konnte nicht gespeichert werden.",
+    dbtDisconnect: "Trennen",
+    dbtDisconnectTitle: "dbt Cloud trennen?",
+    dbtDisconnectDescription:
+      "Analytics verwendet dieses dbt-Konto nicht mehr, und das dbt-Token der Organisation wird entfernt, sofern es keine dbt-Verbindung einer anderen App noch verwendet. Um ein anderes dbt-Konto zu verwenden, richte es danach neu ein.",
+    dbtDisconnectFailed: "dbt Cloud konnte nicht getrennt werden.",
+    dbtTokenCleanupFailed:
+      "dbt Cloud ist getrennt, aber das gespeicherte Token konnte nicht entfernt werden. Trennen Sie erneut, um es zu entfernen.",
   },
   dataNotes: {
     since: "Seit {{date}}",
@@ -2351,6 +2406,16 @@ export default {
     addedBy: "Hinzugefügt von {{email}}",
     more: "+{{count}} weitere",
     flagLabel: "Datenhinweise",
+  },
+  citedIn: {
+    menu: "Zitiert in",
+    menuTooltip: "Content-Seiten mit Diagrammen aus diesem Dashboard",
+    empty:
+      "Noch keine Content-Seiten, die Sie öffnen können, enthalten Diagramme aus diesem Dashboard",
+    unavailable:
+      "Content war nicht erreichbar. Versuchen Sie es in einer Minute erneut.",
+    untitledPage: "Ohne Titel",
+    more: "Content hat nur die zuletzt bearbeiteten Seiten geprüft, es kann also weitere geben.",
   },
   annotations: {
     menu: "Anmerkungen",

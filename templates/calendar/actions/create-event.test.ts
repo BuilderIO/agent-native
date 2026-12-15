@@ -4,12 +4,14 @@ const {
   createEventMock,
   getAuthStatusMock,
   getUserSettingMock,
+  resolveUserLocaleMock,
   isConnectedMock,
   prepareZoomMeetingPatchMock,
 } = vi.hoisted(() => ({
   createEventMock: vi.fn(),
   getAuthStatusMock: vi.fn(),
   getUserSettingMock: vi.fn(),
+  resolveUserLocaleMock: vi.fn(),
   isConnectedMock: vi.fn(),
   prepareZoomMeetingPatchMock: vi.fn(),
 }));
@@ -27,6 +29,10 @@ vi.mock("@agent-native/core/server", () => ({
   getRequestOrgId: vi.fn(() => undefined),
   getRequestUserEmail: vi.fn(() => "owner@example.com"),
   getRequestTimezone: vi.fn(() => undefined),
+}));
+
+vi.mock("@agent-native/core/localization/user-locale", () => ({
+  resolveUserLocale: resolveUserLocaleMock,
 }));
 
 vi.mock("@agent-native/core/settings", () => ({
@@ -106,6 +112,7 @@ describe("create-event recurrence", () => {
     isConnectedMock.mockResolvedValue(true);
     getAuthStatusMock.mockResolvedValue({ accounts: [] });
     getUserSettingMock.mockResolvedValue(undefined);
+    resolveUserLocaleMock.mockResolvedValue("en-US");
     createEventMock.mockResolvedValue({ id: "event-123" });
   });
 
@@ -146,7 +153,7 @@ describe("create-event recurrence", () => {
   });
 
   it("localizes the Zoom warning without loading the client catalog", async () => {
-    getUserSettingMock.mockResolvedValue({ locale: "de-DE" });
+    resolveUserLocaleMock.mockResolvedValue("de-DE");
     prepareZoomMeetingPatchMock.mockRejectedValue(
       new Error("Zoom unavailable"),
     );
@@ -169,17 +176,19 @@ describe("create-event recurrence", () => {
     }
   });
 
-  it("creates the event when the saved locale cannot be read", async () => {
-    getUserSettingMock.mockRejectedValueOnce(new Error("Settings unavailable"));
+  it("fails before creating the event when the saved locale cannot be read", async () => {
+    resolveUserLocaleMock.mockRejectedValueOnce(
+      new Error("Settings unavailable"),
+    );
 
-    const result = await createEventAction.run({
-      title: "Planning",
-      start: "2026-10-03T06:30:00.000Z",
-      end: "2026-10-03T06:50:00.000Z",
-    });
-
-    expect(createEventMock).toHaveBeenCalled();
-    expect(result.id).toBe("google-event-123");
+    await expect(
+      createEventAction.run({
+        title: "Planning",
+        start: "2026-10-03T06:30:00.000Z",
+        end: "2026-10-03T06:50:00.000Z",
+      }),
+    ).rejects.toThrow("Settings unavailable");
+    expect(createEventMock).not.toHaveBeenCalled();
   });
 
   it("returns a record change with event-local timing and a Calendar deep link", async () => {
@@ -353,7 +362,7 @@ describe("create-event recurrence", () => {
   );
 
   it("formats event timing using the saved interface locale", async () => {
-    getUserSettingMock.mockResolvedValue({ locale: "de-DE" });
+    resolveUserLocaleMock.mockResolvedValue("de-DE");
     const result = await createEventAction.run({
       title: "Lokales Meeting",
       start: "2026-10-03T06:30:00.000Z",
@@ -422,7 +431,7 @@ describe("create-event recurrence", () => {
       .spyOn(console, "error")
       .mockImplementation(() => undefined);
     prepareZoomMeetingPatchMock.mockRejectedValue(new Error("Zoom 401"));
-    getUserSettingMock.mockResolvedValue({ locale: "es-ES" });
+    resolveUserLocaleMock.mockResolvedValue("es-ES");
 
     try {
       const result = await createEventAction.run({

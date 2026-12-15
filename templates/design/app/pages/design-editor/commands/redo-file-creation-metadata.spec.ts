@@ -685,3 +685,36 @@ describe("redo file creation metadata persistence", () => {
     );
   });
 });
+
+describe("redo file creation history", () => {
+  it("moves the edits waiting to be redone onto the recreated screen", async () => {
+    const harness = makeRedoHarness(vi.fn().mockResolvedValue(undefined));
+    harness.args.fileCreationRedoStackRef.current = [
+      {
+        filename: "screen-2.html",
+        content: "<main></main>",
+        fileType: "html",
+        createdFileId: "old-screen",
+      },
+    ];
+    harness.args.contentRedoStackRef.current = [
+      {
+        fileId: "old-screen",
+        before: "<main></main>",
+        after: "<main><div></div></main>",
+      },
+    ];
+    harness.args.contentRedoSelectionStackRef.current = [undefined];
+
+    runRedo(harness.args);
+    await vi.waitFor(() => expect(harness.getOnSuccess()).toBeDefined());
+    await harness.getOnSuccess()?.({ id: "new-screen" });
+    await vi.waitFor(() =>
+      expect(harness.args.onFileHistoryMutationSettled).toHaveBeenCalled(),
+    );
+
+    expect(harness.args.contentRedoStackRef.current).toEqual([
+      expect.objectContaining({ fileId: "new-screen" }),
+    ]);
+  });
+});

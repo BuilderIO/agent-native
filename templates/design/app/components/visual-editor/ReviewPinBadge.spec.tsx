@@ -34,8 +34,6 @@ describe("ReviewPinBadge", () => {
 
   const render = (element: ReactElement) => act(() => root.render(element));
   const pin = () => container.querySelector<HTMLButtonElement>("button");
-  const dot = () =>
-    container.querySelector<HTMLElement>("[data-review-pin-unread-dot]");
 
   it("stacks the authors and shows the comment count", () => {
     render(<ReviewPinBadge authors={AUTHORS} count={3} ariaLabel="Thread" />);
@@ -73,31 +71,27 @@ describe("ReviewPinBadge", () => {
     expect(pin()?.querySelectorAll("svg")).toHaveLength(1);
   });
 
-  it("rings the selected pin in the darker pin token, offset 2px from the pin", () => {
+  it("marks the selected pin so the part draws its double ring", () => {
     render(
       <ReviewPinBadge authors={AUTHORS} ariaLabel="Thread" selected={false} />,
     );
-    expect(pin()?.className).not.toContain("ring-2");
+    // oracle-change: the pin now draws ring, unread fill and resolved state through the comment-pin part, so tests assert its data attributes
+    expect(pin()?.hasAttribute("data-selected")).toBe(false);
 
     render(<ReviewPinBadge authors={AUTHORS} ariaLabel="Thread" selected />);
 
-    const classes = pin()?.className.split(/\s+/) ?? [];
-    expect(classes).toContain("ring-2");
-    expect(classes).toContain("ring-[hsl(var(--review-pin-ring))]");
-    expect(classes).toContain("ring-offset-2");
-    expect(classes).toContain("ring-offset-popover");
-    expect(pin()?.className).not.toContain("design-editor-accent-color");
+    expect(pin()?.hasAttribute("data-selected")).toBe(true);
+    expect(pin()?.className).toContain("comment-pin");
   });
 
-  it("marks an unread pin with a dot that screen readers skip", () => {
+  it("fills an unread pin through the part instead of adding a dot", () => {
     render(<ReviewPinBadge authors={AUTHORS} ariaLabel="Thread" />);
-    expect(dot()).toBeNull();
+    expect(pin()?.hasAttribute("data-unread")).toBe(false);
 
     render(<ReviewPinBadge authors={AUTHORS} ariaLabel="Thread" unread />);
 
-    expect(dot()).not.toBeNull();
-    expect(dot()?.getAttribute("aria-hidden")).toBe("true");
-    expect(pin()?.contains(dot())).toBe(true);
+    expect(pin()?.hasAttribute("data-unread")).toBe(true);
+    expect(pin()?.querySelector("[data-review-pin-unread-dot]")).toBeNull();
   });
 
   it("keeps the avatars and count when the pin is unread", () => {
@@ -108,21 +102,13 @@ describe("ReviewPinBadge", () => {
     expect(pin()?.textContent).toBe("RS3");
   });
 
-  it("shows the dot with the selected ring, so unread is not told apart by color alone", () => {
+  it("keeps unread and selected together", () => {
     render(
       <ReviewPinBadge authors={AUTHORS} ariaLabel="Thread" unread selected />,
     );
 
-    expect(dot()).not.toBeNull();
-    expect(pin()?.className).toContain("ring-[hsl(var(--review-pin-ring))]");
-  });
-
-  it("hides the dot while a pin is pending", () => {
-    render(
-      <ReviewPinBadge authors={AUTHORS} ariaLabel="Thread" unread pending />,
-    );
-
-    expect(dot()).toBeNull();
+    expect(pin()?.hasAttribute("data-unread")).toBe(true);
+    expect(pin()?.hasAttribute("data-selected")).toBe(true);
   });
 
   describe("resolved", () => {
@@ -150,12 +136,12 @@ describe("ReviewPinBadge", () => {
       expect(pin()?.textContent).toBe("RS3");
     });
 
-    it("shows a check that screen readers skip, in the muted token that clears 3:1 on the pill", () => {
+    it("shows a check that screen readers skip, and the part mutes the pin", () => {
       render(<ReviewPinBadge authors={AUTHORS} ariaLabel="Thread" resolved />);
 
       expect(check()).not.toBeNull();
       expect(check()?.getAttribute("aria-hidden")).toBe("true");
-      expect(check()?.getAttribute("class")).toContain("text-muted-foreground");
+      expect(pin()?.hasAttribute("data-resolved")).toBe(true);
       expect(pin()?.contains(check())).toBe(true);
       expect(pin()?.getAttribute("aria-label")).toBe("Thread");
     });
@@ -185,7 +171,7 @@ describe("ReviewPinBadge", () => {
       expect(check()).toBeNull();
     });
 
-    it("keeps the unread dot, the selected ring and the count beside the check", () => {
+    it("keeps the unread fill, the selected ring and the count beside the check", () => {
       render(
         <ReviewPinBadge
           authors={AUTHORS}
@@ -198,8 +184,8 @@ describe("ReviewPinBadge", () => {
       );
 
       expect(check()).not.toBeNull();
-      expect(dot()).not.toBeNull();
-      expect(pin()?.className).toContain("ring-[hsl(var(--review-pin-ring))]");
+      expect(pin()?.hasAttribute("data-unread")).toBe(true);
+      expect(pin()?.hasAttribute("data-selected")).toBe(true);
       expect(pin()?.textContent).toBe("RS2");
     });
 

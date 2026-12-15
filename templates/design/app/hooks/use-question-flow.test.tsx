@@ -119,25 +119,22 @@ describe("useQuestionFlow sendContinuation tab tracking", () => {
   });
 
   it("keeps the frozen source snapshot alongside the original prompt and uploaded brief", () => {
-    const context = buildGenerationBriefContext(
-      {
-        prompt: "Original request",
-        uploadedFileContext: "Uploaded brief",
-        contextItems: Object.freeze([
-          Object.freeze({
-            key: "reference",
-            title: "Reference",
-            context: "Frozen source content",
-          }),
-          Object.freeze({
-            key: "design-home-template",
-            title: "Template",
-            context: "",
-          }),
-        ]),
-      },
-      "",
-    );
+    const context = buildGenerationBriefContext({
+      prompt: "Original request",
+      uploadedFileContext: "Uploaded brief",
+      contextItems: Object.freeze([
+        Object.freeze({
+          key: "reference",
+          title: "Reference",
+          context: "Frozen source content",
+        }),
+        Object.freeze({
+          key: "design-home-template",
+          title: "Template",
+          context: "",
+        }),
+      ]),
+    });
 
     expect(context).toContain("Original request");
     expect(context).toContain("Uploaded brief");
@@ -249,7 +246,10 @@ describe("useQuestionFlow sendContinuation tab tracking", () => {
     const { cleanup } = await renderProbe({
       designId: "design-1",
       continuationTabId: null,
-      getGenerationBrief: () => ({ prompt: "Create a LinkedIn ad" }),
+      getGenerationBrief: () => ({
+        prompt: "Create a LinkedIn ad",
+        designOptions: { experiment: true },
+      }),
     });
 
     await act(async () => {
@@ -259,6 +259,9 @@ describe("useQuestionFlow sendContinuation tab tracking", () => {
     const call = agentChatMocks.sendToDesignAgentChat.mock.calls[0]![0] as {
       context?: string;
     };
+    expect(call.context).toContain("visualIntent");
+    expect(call.context).toContain("Experiment is on");
+    expect(call.context).toContain("start-design-task");
     expect(call.context).toContain(
       "Fixed canvas: LinkedIn Single Image Ad, 1200×627px",
     );

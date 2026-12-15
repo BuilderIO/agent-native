@@ -1,25 +1,31 @@
 import {
   isAgentChatHomeHandoffActive,
-  isAssistantChatHistoryVersion,
   navigateWithAgentChatViewTransition,
   useAgentChatHomeHandoff,
   useAgentChatHomeHandoffLinks,
-  type AssistantChatHistoryVersion,
 } from "@agent-native/core/client/agent-chat";
-import { getBrowserTabId, useSession } from "@agent-native/core/client/hooks";
+import {
+  getBrowserTabId,
+  useActionQuery,
+  useSession,
+} from "@agent-native/core/client/hooks";
 import { isEmbedAuthActive } from "@agent-native/core/client/host";
 import { useT } from "@agent-native/core/client/i18n";
 import { useIsMcpAppWidgetEmbed } from "@agent-native/core/client/mcp-app-host";
-import {
-  CreativeContextComposerChip,
-  useCreativeContextLab,
-} from "@agent-native/creative-context/client";
 import { HeaderActionsProvider } from "@agent-native/toolkit/app-shell";
 import { AgentSidebar, focusAgentChat } from "@agent-native/toolkit/app/chat";
 import { useGuidedQuestionFlow } from "@agent-native/toolkit/app/chat/agentkit-chat";
-import { type AssistantChatHistoryConfig } from "@agent-native/toolkit/app/chat/chat/history-types";
 import { isSettingsPathname } from "@agent-native/toolkit/app/settings";
-import { IconMenu2 } from "@tabler/icons-react";
+import {
+  AppShell,
+  AppShellCanvas,
+  SidebarToggle,
+} from "@agent-native/toolkit/ui/base-ui/app-shell";
+import {
+  PageHeader,
+  PageHeaderTitle,
+} from "@agent-native/toolkit/ui/base-ui/page-header";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import {
   createContext,
   useCallback,
@@ -33,6 +39,7 @@ import { useLocation, useNavigate } from "react-router";
 import { useNavigationState } from "@/hooks/use-navigation-state";
 import { DESIGN_CHAT_STORAGE_KEY } from "@/lib/agent-chat";
 import { isBuilderHostEmbed } from "@/lib/builder-host-origin";
+import { createDesignChatHistory } from "@/lib/design-chat-history";
 import {
   designEditorRoute,
   isDesignEditorRoute,
@@ -40,12 +47,14 @@ import {
 import { isEmbedChromeRequested } from "@/lib/embed-chrome";
 import { cn } from "@/lib/utils";
 
+import { useAnStudioEnabled } from "../../lib/an-studio";
 import { DesignComposerContextProvider } from "../editor/DesignComposerContextProvider";
 import {
   FigmaLinkComposerBubble,
   useDetectedFigmaComposerLink,
 } from "../editor/FigmaLinkComposerBubble";
 import { Header, isDesignHomeRoute, MobileHeaderActions } from "./Header";
+import { OrganizationInvitations } from "./OrganizationInvitations";
 import { Sidebar } from "./Sidebar";
 
 interface LayoutProps {
@@ -91,7 +100,6 @@ export function Layout({ children }: LayoutProps) {
   const location = useLocation();
   const navigate = useNavigate();
   const t = useT();
-  const creativeContextEnabled = useCreativeContextLab();
   const isChatRoute =
     location.pathname === "/chat" || location.pathname.startsWith("/chat/");
   const { session } = useSession();
@@ -131,49 +139,18 @@ export function Layout({ children }: LayoutProps) {
     if (!designId) return null;
     return { type: "design" as const, id: designId };
   }, [location.pathname]);
-  const flushDesignEditorSaves = useCallback(async () => {
-    const flushes: Promise<void>[] = [];
-    window.dispatchEvent(
-      new CustomEvent("agent-native:design-flush-pending-saves", {
-        detail: flushes,
-      }),
-    );
-    await Promise.all(flushes);
-  }, []);
-  const designChatHistory = useMemo<
-    AssistantChatHistoryConfig | undefined
-  >(() => {
-    if (!designScope) return undefined;
-    const designId = designScope.id;
-    return {
-      beforeStart: flushDesignEditorSaves,
-      list: {
-        action: "list-design-versions",
-        args: (threadId) => ({
-          designId,
-          limit: 100,
-          ...(threadId ? { threadId } : {}),
-        }),
-        getVersions: (result: unknown) => {
-          const versions =
-            result && typeof result === "object"
-              ? (result as { versions?: unknown }).versions
-              : undefined;
-          return Array.isArray(versions)
-            ? versions.filter(isAssistantChatHistoryVersion)
-            : null;
-        },
-      },
-      restore: {
-        action: "restore-design-version",
-        args: (version: AssistantChatHistoryVersion) => ({
-          designId,
-          versionId: version.id,
-        }),
-        beforeRestore: flushDesignEditorSaves,
-      },
-    };
-  }, [designScope, flushDesignEditorSaves]);
+  const anStudioEnabled = useAnStudioEnabled();
+  const { data: designRole } = useActionQuery<{ role: string | null }>(
+    "get-design-role",
+    { designId: designScope?.id ?? "" },
+    { enabled: anStudioEnabled && !!designScope },
+  );
+  const agentAvailable =
+    !designRole || designRole.role === "owner" || designRole.role === "editor";
+  const designChatHistory = useMemo(
+    () => (designScope ? createDesignChatHistory(designScope.id) : undefined),
+    [designScope],
+  );
   const chatHomeHandoffActive = useAgentChatHomeHandoff({
     storageKey: DESIGN_CHAT_STORAGE_KEY,
     activePath: location.pathname,
@@ -191,18 +168,20 @@ export function Layout({ children }: LayoutProps) {
   const designQuestionStateKey = designScope
     ? `show-questions:${designScope.id}`
     : "show-questions";
+  const showSidebarQuestionsWaitingSlot =
+    hasSession && layoutMode === "app-shell" && isDesignEditor;
   const { questions: pendingDesignQuestions } = useGuidedQuestionFlow({
-    enabled: hasSession,
+    enabled: showSidebarQuestionsWaitingSlot,
     stateKey: designQuestionStateKey,
     queryKey: [designQuestionStateKey],
     browserTabId,
-    refetchInterval: embedded || !isDesignEditor || !hasSession ? false : 2000,
+    refetchInterval: false,
   });
   const designQuestionsWaitingSlot =
-    isDesignEditor && pendingDesignQuestions?.length ? (
-      <div className="px-4 pb-2 pt-1 text-xs text-muted-foreground">
+    showSidebarQuestionsWaitingSlot && pendingDesignQuestions?.length ? (
+      <Text as="div" className="px-4 pb-2 pt-1 text-fg-muted">
         {"Waiting for your answers in the canvas." /* i18n-ignore */}
-      </div>
+      </Text>
     ) : null;
 
   useEffect(() => {
@@ -234,7 +213,7 @@ export function Layout({ children }: LayoutProps) {
     return (
       <HeaderActionsProvider>
         <MobileSidebarContext.Provider value={null}>
-          <div className="flex h-[100dvh] w-full overflow-hidden bg-background text-foreground">
+          <div className="flex h-[100dvh] w-full overflow-hidden bg-surface-app text-fg">
             {/* Matches the standalone editor's depth: a resolving session
                 switches modes, and a different tree remounts the editor. */}
             <div className="contents">
@@ -257,8 +236,8 @@ export function Layout({ children }: LayoutProps) {
     return (
       <HeaderActionsProvider>
         <MobileSidebarContext.Provider value={null}>
-          <div className="agent-layout-shell flex h-dvh w-full overflow-hidden bg-background text-foreground">
-            <div className="agent-layout-main-surface design-editor-main-surface flex h-full flex-1 flex-col overflow-hidden">
+          <div className="agent-layout-shell flex h-dvh w-full overflow-hidden bg-surface-app text-fg">
+            <div className="agent-layout-main-surface flex h-full flex-1 flex-col overflow-hidden">
               <main className="agent-native-app-main flex-1 overflow-hidden">
                 {children}
               </main>
@@ -270,50 +249,31 @@ export function Layout({ children }: LayoutProps) {
   }
 
   const shell = (
-    <div className="agent-layout-shell flex h-dvh w-full overflow-hidden bg-background text-foreground">
-      {showAppNav && mobileSidebarOpen && (
-        <div
-          className="fixed inset-0 z-40 bg-foreground/50 md:hidden"
-          onClick={() => setMobileSidebarOpen(false)}
-        />
-      )}
-      {showAppNav && (
-        <div
-          className={cn(
-            "agent-layout-left-drawer fixed inset-y-0 start-0 z-50 transition-transform duration-200 ease-out md:static md:z-auto md:transition-none motion-reduce:transition-none",
-            mobileSidebarOpen
-              ? "translate-x-0"
-              : "-translate-x-full rtl:translate-x-full md:translate-x-0 md:rtl:translate-x-0",
-          )}
-        >
-          <Sidebar />
-        </div>
-      )}
-      <div className="agent-layout-main-surface flex h-full flex-1 flex-col overflow-hidden">
-        {/* Mobile-only top bar with hamburger */}
+    <AppShell
+      className="agent-layout-shell h-dvh w-full"
+      sidebarOpen={mobileSidebarOpen}
+      onSidebarOpenChange={setMobileSidebarOpen}
+    >
+      {showAppNav && <Sidebar />}
+      <AppShellCanvas className="agent-layout-main-surface overflow-hidden">
         {showMobileTopBar && (
-          <div className="flex h-12 shrink-0 items-center border-b border-border bg-sidebar px-4 md:hidden">
-            <button
-              onClick={openMobileSidebar}
-              className="-ms-1 me-3 cursor-pointer rounded-md p-2.5 hover:bg-sidebar-accent/50"
+          <PageHeader className="md:hidden">
+            <SidebarToggle
               aria-label={t("navigation.openNavigation")}
-            >
-              <IconMenu2 className="h-5 w-5 text-foreground" />
-            </button>
-            <span className="text-base font-bold tracking-tight">
-              {t("navigation.brand")}
-            </span>
-          </div>
+              mobileOnly
+            />
+            <PageHeaderTitle>{t("navigation.brand")}</PageHeaderTitle>
+          </PageHeader>
         )}
         {!hideHeader && (
           <>
             {!isDesignHomeRoute(location.pathname) ? (
               <MobileHeaderActions />
             ) : null}
-            <Header onOpenNavigation={openMobileSidebar} />
+            <Header />
           </>
         )}
-        <main
+        <div
           className={cn(
             "agent-native-app-main min-h-0 flex-1",
             isDesignEditor || isChatRoute || isSettingsRoute
@@ -321,10 +281,15 @@ export function Layout({ children }: LayoutProps) {
               : "overflow-y-auto",
           )}
         >
+          {isDesignEditor || isChatRoute || isSettingsRoute ? null : (
+            <OrganizationInvitations
+              clearFloatingActions={isDesignHomeRoute(location.pathname)}
+            />
+          )}
           {children}
-        </main>
-      </div>
-    </div>
+        </div>
+      </AppShellCanvas>
+    </AppShell>
   );
 
   return (
@@ -336,6 +301,7 @@ export function Layout({ children }: LayoutProps) {
           shell
         ) : (
           <AgentSidebar
+            enabled={agentAvailable}
             composerContextProvider={DesignComposerContextProvider}
             position="right"
             chatViewTransition
@@ -361,9 +327,6 @@ export function Layout({ children }: LayoutProps) {
             onComposerTextChange={handleComposerTextChange}
             composerSlot={
               <>
-                {creativeContextEnabled ? (
-                  <CreativeContextComposerChip />
-                ) : null}
                 {detectedFigmaComposerLink ? (
                   <FigmaLinkComposerBubble link={detectedFigmaComposerLink} />
                 ) : null}

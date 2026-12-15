@@ -1,13 +1,16 @@
 import { z } from "zod";
 
+import { appCapabilityManifestSchema } from "../manifest/index.js";
 import { a2aConfig } from "./a2a.js";
 import { accessConfig } from "./access.js";
 import { agentConfig } from "./agent.js";
 import { analyticsConfig } from "./analytics.js";
 import { appConfig } from "./app.js";
 import { authConfig } from "./auth.js";
+import { cacheConfig } from "./cache.js";
 import { clipsConfig } from "./clips.js";
 import { decisionsConfig } from "./decisions.js";
+import { deployCacheConfig } from "./deploy-cache.js";
 import { dispatchConfig } from "./dispatch.js";
 import { experienceProfilesConfig } from "./experience-profiles.js";
 import { extensionsConfig } from "./extensions.js";
@@ -18,12 +21,19 @@ import { launchDarklyConfig } from "./launchdarkly.js";
 import { mcpConfig } from "./mcp.js";
 import { migrationConfig } from "./migration.js";
 import { nativeCapabilities } from "./native-capabilities.js";
+import { notificationsConfig } from "./notifications.js";
 import { observabilityConfig } from "./observability.js";
 import { onboardingConfig } from "./onboarding.js";
 import { openAiAppsConfig } from "./openai-apps.js";
 import { pluginsConfig } from "./plugins.js";
 import { privateBlobConfig } from "./private-blob.js";
+import { providerPauseConfig } from "./provider-pause.js";
 import { runtimeConfig } from "./runtime.js";
+import type {
+  AppConfigSectionInputs,
+  AppConfigSectionOutputs,
+} from "./sections.js";
+import { stagedUploadsConfig } from "./staged-uploads.js";
 import { testIdentityConfig } from "./test-identity.js";
 import { workspaceConfig } from "./workspace.js";
 
@@ -70,14 +80,17 @@ export const nativeManifestSchema = z.strictObject({
 export type NativeManifest = z.infer<typeof nativeManifestSchema>;
 
 export const appConfigSchema = z.object({
+  manifest: appCapabilityManifestSchema.optional(),
   a2a: a2aConfig.prefault({}),
   access: accessConfig.prefault({}),
   agent: agentConfig.prefault({}),
   analytics: analyticsConfig.prefault({}),
   app: appConfig.prefault({}),
   auth: authConfig.prefault({}),
+  cache: cacheConfig.prefault({}),
   clips: clipsConfig.prefault({}),
   decisions: decisionsConfig.prefault({}),
+  deployCache: deployCacheConfig.prefault({}),
   dispatch: dispatchConfig.prefault({}),
   experienceProfiles: experienceProfilesConfig.prefault({}),
   extensions: extensionsConfig.prefault({}),
@@ -88,16 +101,23 @@ export const appConfigSchema = z.object({
   mcp: mcpConfig.prefault({}),
   migration: migrationConfig.prefault({}),
   native: nativeManifestSchema.optional(),
+  notifications: notificationsConfig.prefault({}),
   observability: observabilityConfig.prefault({}),
   onboarding: onboardingConfig.prefault({}),
   openAiApps: openAiAppsConfig.prefault({}),
   plugins: pluginsConfig.prefault({}),
   privateBlob: privateBlobConfig.prefault({}),
+  providerPause: providerPauseConfig.prefault({}),
   runtime: runtimeConfig.prefault({}),
+  stagedUploads: stagedUploadsConfig.prefault({}),
   testIdentity: testIdentityConfig.prefault({}),
   workspace: workspaceConfig.prefault({}),
 });
 
-export type AppConfigInput = z.input<typeof appConfigSchema>;
+export type FrameworkAppConfigInput = z.input<typeof appConfigSchema>;
 
-export type AppConfig = z.output<typeof appConfigSchema>;
+export type FrameworkAppConfig = z.output<typeof appConfigSchema>;
+
+export type AppConfigInput = FrameworkAppConfigInput & AppConfigSectionInputs;
+
+export type AppConfig = FrameworkAppConfig & AppConfigSectionOutputs;

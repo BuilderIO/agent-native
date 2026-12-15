@@ -36,6 +36,7 @@ import { ForbiddenError } from "../sharing/errors.js";
 import { setActiveOrgId } from "./active-org.js";
 import { autoJoinDomainMatchingOrgs } from "./auto-join-domain.js";
 import { isFreeEmailProvider } from "./free-email-providers.js";
+import { isMissingOrganizationTableError } from "./membership.js";
 import {
   ACTIVE_ORG_SETTING_KEY,
   cachedActiveOrgSetting,
@@ -658,8 +659,11 @@ async function loadMemberships(email: string): Promise<MembershipRow[] | null> {
 
 export async function listOrgMemberships(
   email: string,
+  options?: { fresh?: boolean },
 ): Promise<OrgMembership[] | null> {
-  const memberships = await loadMemberships(email);
+  const memberships = options?.fresh
+    ? await loadMembershipsUncached(email)
+    : await loadMemberships(email);
   return scopeMembershipsForDelegatedIdentity(email, memberships);
 }
 
@@ -736,6 +740,12 @@ export async function resolveOrgScopeForEmail(
   if (getRequestContext()?.orgScope === "personal") {
     return { status: "personal" };
   }
+  return resolveMembershipOrgScope(email);
+}
+
+export async function resolveMembershipOrgScope(
+  email: string,
+): Promise<OrgScopeResolution> {
   let ids: string[];
   try {
     ids = await requestMemberOrgIds(email, async () => {
@@ -762,6 +772,51 @@ export async function resolveOrgScopeForEmail(
     return { status: "organization", orgId: activeOrgSetting.orgId };
   }
   return { status: "organization", orgId: ids[0]! };
+}
+
+/**
+ * The workspace a person sees in this app when they have not named one: their
+ * saved choice, else the deterministic first membership (what the signed-in UI
+ * resolves). Undefined for no membership or an explicit Personal choice. An app
+ * without workspace tables has none.
+ */
+export async function resolveCallerWorkspaceForEmail(
+  email: string,
+): Promise<string | undefined> {
+  const normalized = email.trim().toLowerCase();
+  if (!normalized) return undefined;
+  let rows: Array<Record<string, unknown>>;
+  try {
+    ({ rows } = await withDatabaseErrorProvenance(async () =>
+      getDbExec().execute({
+        sql: `SELECT m.org_id AS "orgId"
+            FROM org_members m
+            INNER JOIN organizations o ON m.org_id = o.id
+            WHERE LOWER(m.email) = ?
+              AND m.federation_removal_pending_at IS NULL
+            ORDER BY m.joined_at ASC, m.org_id ASC`,
+        args: [normalized],
+      }),
+    ));
+  } catch (error) {
+    if (isMissingOrganizationTableError(error)) return undefined;
+    throw error;
+  }
+  const orgIds = rows
+    .map((row) => String(row.orgId ?? "").trim())
+    .filter(Boolean);
+  if (orgIds.length === 0) return undefined;
+
+  const activeOrgSetting = (await getUserSetting(
+    normalized,
+    ACTIVE_ORG_SETTING_KEY,
+    { bypassCache: true },
+  )) as ActiveOrgSetting;
+  if (activeOrgSetting?.orgId === null) return undefined;
+  if (activeOrgSetting?.orgId && orgIds.includes(activeOrgSetting.orgId)) {
+    return activeOrgSetting.orgId;
+  }
+  return orgIds[0];
 }
 
 export async function resolveOrgIdForEmail(
@@ -866,6 +921,7 @@ export async function createOrganization(
     identityId?: string;
     /** The creating caller's request; see `setActiveOrgId`. */
     event?: H3Event;
+    activate?: boolean;
   } = {},
 ): Promise<{
   id: string;
@@ -905,14 +961,21 @@ export async function createOrganization(
   );
   invalidateMemberOrgCaches();
 
-  await warnOnAdditionalOrganization(exec, email, id, trimmedName);
-
-  await setActiveOrgId(
+  const hasOtherMembership = await warnOnAdditionalOrganization(
+    exec,
     email,
     id,
-    `created organization "${trimmedName}"`,
-    options.event,
+    trimmedName,
+    options.activate === true,
   );
+  if (options.activate ?? hasOtherMembership === false) {
+    await setActiveOrgId(
+      email,
+      id,
+      `created organization "${trimmedName}"`,
+      options.event,
+    );
+  }
 
   return { id, name: trimmedName, role, a2aSecret, createdAt };
 }
@@ -1034,7 +1097,8 @@ async function warnOnAdditionalOrganization(
   email: string,
   newOrgId: string,
   newOrgName: string,
-): Promise<void> {
+  activate: boolean,
+): Promise<boolean | null> {
   try {
     const { rows } = await withDatabaseErrorProvenance(async () =>
       exec.execute({
@@ -1045,20 +1109,21 @@ async function warnOnAdditionalOrganization(
         args: [email.toLowerCase(), newOrgId],
       }),
     );
-    if (rows.length === 0) return;
+    if (rows.length === 0) return false;
   } catch {
     warnAgent({
       severity: "critical",
       code: "org-additional-org-membership-unreadable",
       message:
-        `Created an organization "${newOrgName}" (${newOrgId}) and made it the account's active org, ` +
-        `but could not read whether that account already belonged to another organization. If it did, ` +
-        `every vault credential synced under the previous organization is now unreadable for it, and ` +
-        `requests will fail with missing-credential errors that name the key rather than this org ` +
-        `change. Confirm the account's memberships before continuing; if this came from a roster, ` +
-        `identity, or user-list migration, add the members to the EXISTING organization instead.`,
+        `Created an organization "${newOrgName}" (${newOrgId}) but could not read whether that account ` +
+        `already belonged to another organization. ${
+          activate
+            ? "The new organization was activated at the caller's request despite the unreadable membership check. "
+            : "The new organization was not activated; the active organization was left unchanged. "
+        }Confirm the account's memberships before continuing; if this came from a roster, identity, or user-list ` +
+        `migration, add the members to the EXISTING organization instead.`,
     });
-    return;
+    return null;
   }
 
   warnAgent({
@@ -1066,13 +1131,12 @@ async function warnOnAdditionalOrganization(
     code: "org-additional-organization",
     message:
       `Created an ADDITIONAL organization "${newOrgName}" (${newOrgId}) ` +
-      `for an account that already belongs to another organization, and made it their active org. ` +
-      `Vault credentials are scoped per organization and are NOT shared between them: every API key ` +
-      `synced under the previous organization is now unreadable for this account until it is re-saved ` +
-      `in "${newOrgName}". Requests will fail with missing-credential errors that name the key rather ` +
-      `than this org change. If this came from a roster, identity, or user-list migration, add the ` +
-      `members to the EXISTING organization instead of creating a new one.`,
+      `for an account that already belongs to another organization. Vault credentials are scoped per ` +
+      `organization and are NOT shared between them. If this ` +
+      `came from a roster, identity, or user-list migration, add the members to the EXISTING organization ` +
+      `instead of creating a new one.`,
   });
+  return true;
 }
 
 function defaultOrgName(

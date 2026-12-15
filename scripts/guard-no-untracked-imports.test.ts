@@ -6,7 +6,9 @@ import path from "node:path";
 import { describe, it } from "node:test";
 
 import {
+  PROVIDED_ROOTS_FILE,
   findUntrackedImports,
+  readProvidedRoots,
   resolveImport,
 } from "./guard-no-untracked-imports.mjs";
 
@@ -112,6 +114,119 @@ describe("no-untracked-imports guard", () => {
       });
 
       assert.deepEqual(findUntrackedImports(root, new Set(["src/a.ts"])), []);
+    });
+  });
+
+  it("accepts untracked imports only under a declared provided root", () => {
+    withTempDir("untracked-imports-provided-", (root) => {
+      writeFiles(root, {
+        "app/a.ts": [
+          'import { core } from "../packages/core/src/core";',
+          'import { built } from "../packages/core/dist/core.js";',
+          "",
+        ].join("\n"),
+        "packages/core/src/core.ts": "export const core = 1;\n",
+        "packages/core/dist/core.js": "export const built = 1;\n",
+        [PROVIDED_ROOTS_FILE]: JSON.stringify(["packages/core/src/"]),
+      });
+
+      const roots = readProvidedRoots(root);
+      assert.deepEqual(roots, ["packages/core/src/"]);
+      assert.deepEqual(
+        findUntrackedImports(root, new Set(["app/a.ts"]), roots),
+        [
+          {
+            file: "app/a.ts",
+            specifier: "../packages/core/dist/core.js",
+            resolved: "packages/core/dist/core.js",
+          },
+        ],
+      );
+    });
+  });
+
+  it("accepts a package's own dist output only when its tracked manifest builds it", () => {
+    const importer = [
+      'import { x } from "../lib/dist/x.js";',
+      'import data from "../lib/dist/data.json";',
+      'import { y } from "../lib/src/y";',
+      "",
+    ].join("\n");
+    const files = {
+      "packages/app/a.ts": importer,
+      "packages/lib/dist/x.js": "export const x = 1;\n",
+      "packages/lib/dist/data.json": "{}\n",
+      "packages/lib/src/y.ts": "export const y = 1;\n",
+    };
+    const sourceViolation = {
+      file: "packages/app/a.ts",
+      specifier: "../lib/src/y",
+      resolved: "packages/lib/src/y.ts",
+    };
+    const distViolations = [
+      {
+        file: "packages/app/a.ts",
+        specifier: "../lib/dist/x.js",
+        resolved: "packages/lib/dist/x.js",
+      },
+      {
+        file: "packages/app/a.ts",
+        specifier: "../lib/dist/data.json",
+        resolved: "packages/lib/dist/data.json",
+      },
+    ];
+    const cases: Array<{
+      manifest: object;
+      manifestTracked: boolean;
+      expected: object[];
+    }> = [
+      {
+        manifest: { scripts: { build: "tsc" } },
+        manifestTracked: true,
+        expected: [sourceViolation],
+      },
+      {
+        manifest: { scripts: { build: "tsc" } },
+        manifestTracked: false,
+        expected: [...distViolations, sourceViolation],
+      },
+      {
+        manifest: { scripts: { test: "true" } },
+        manifestTracked: true,
+        expected: [...distViolations, sourceViolation],
+      },
+    ];
+    for (const { manifest, manifestTracked, expected } of cases) {
+      withTempDir("untracked-imports-dist-", (root) => {
+        writeFiles(root, {
+          ...files,
+          "packages/lib/package.json": JSON.stringify(manifest),
+        });
+        const tracked = new Set(["packages/app/a.ts"]);
+        if (manifestTracked) tracked.add("packages/lib/package.json");
+        assert.deepEqual(findUntrackedImports(root, tracked), expected);
+      });
+    }
+  });
+
+  it("refuses a provided root that names build output or leaves the repo", () => {
+    for (const roots of [["packages/core/dist/"], ["../outside/"], "x"]) {
+      withTempDir("untracked-imports-bad-roots-", (root) => {
+        writeFiles(root, { [PROVIDED_ROOTS_FILE]: JSON.stringify(roots) });
+        assert.throws(() => readProvidedRoots(root), /JSON array/);
+      });
+    }
+  });
+
+  it("cannot run with an unreadable provided-roots file", () => {
+    withTempDir("untracked-imports-cli-roots-", (root) => {
+      git(root, ["init", "--quiet"]);
+      writeFiles(root, { [PROVIDED_ROOTS_FILE]: "not json" });
+      const result = spawnSync(process.execPath, [guardPath], {
+        cwd: root,
+        encoding: "utf8",
+      });
+      assert.equal(result.status, 2, result.stdout + result.stderr);
     });
   });
 

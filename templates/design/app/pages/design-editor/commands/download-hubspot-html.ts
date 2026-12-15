@@ -3,9 +3,9 @@ import {
   actionErrorMessage,
   callAction,
 } from "@agent-native/core/client/hooks";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { sourceContentHash } from "@shared/source-workspace";
 import type { RefObject } from "react";
-import { toast } from "sonner";
 
 import { flushCommitsAfterPaint } from "../commit-after-paint";
 
@@ -38,9 +38,11 @@ export async function runDownloadHubspotHtml({
   if (exportingRef.current) return;
   exportingRef.current = true;
   setExporting(true);
-  const pendingToast = toast.loading(
-    t("designEditor.toasts.hubspotHtmlExporting"),
-  );
+  const pendingToast = toast.add({
+    type: "loading",
+    title: t("designEditor.toasts.hubspotHtmlExporting"),
+    timeout: 0,
+  });
   try {
     flushCommitsAfterPaint();
     const expectedVersionHash = sourceContentHash(getScreenContent(fileId));
@@ -65,21 +67,29 @@ export async function runDownloadHubspotHtml({
       typeof result.html !== "string" ||
       typeof result.filename !== "string"
     ) {
-      toast.error(t("designEditor.toasts.htmlCreateError"));
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.htmlCreateError"),
+      });
       return;
     }
     triggerBlobDownload(
       new Blob([result.html], { type: "text/html;charset=utf-8" }),
       result.filename,
     );
-    toast.success(t("designEditor.toasts.hubspotHtmlDownloaded"));
+    toast.add({
+      type: "success",
+      title: t("designEditor.toasts.hubspotHtmlDownloaded"),
+    });
   } catch (error) {
-    toast.error(
-      actionErrorMessage(error) ??
+    toast.add({
+      type: "error",
+      title:
+        actionErrorMessage(error) ??
         t("designEditor.toasts.hubspotHtmlExportError"),
-    );
+    });
   } finally {
-    toast.dismiss(pendingToast);
+    toast.close(pendingToast);
     exportingRef.current = false;
     setExporting(false);
   }

@@ -10,9 +10,13 @@ export {
   buildEmbeddedThemeUpdate,
   EMBEDDED_THEME_CHANGE_EVENT,
   EMBEDDED_THEME_UPDATE_MESSAGE,
+  URL_COLOR_SCHEME_PARAM,
   getThemeInitScript,
+  getUrlColorSchemeOverride,
+  isTrustedEmbeddedThemeMessage,
   parseEmbeddedThemeUpdate,
   themeInitScript,
+  themeStorageKeyForApp,
   type EmbeddedThemeUpdate,
   type NormalizedEmbeddedThemeUpdate,
   type ResolvedTheme,
@@ -26,6 +30,12 @@ export {
   useAppearanceSync,
   type AppearancePresetId,
 } from "../appearance.js";
+export {
+  resolveThemeFamilyConfig,
+  resolveThemeFamilyPreference,
+  type ResolvedThemeFamilyConfig,
+  type ThemeFamilyConfig,
+} from "../../appearance/theme-family.js";
 export {
   applyThemeFamily,
   readStoredThemeFamily,

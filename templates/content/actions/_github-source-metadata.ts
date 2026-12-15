@@ -7,6 +7,7 @@ import type {
 import {
   githubFolderWebUrl,
   type GitHubFolderLocation,
+  type GitHubSourceMode,
   type GitHubSourceProblemCode,
   type GitHubSourceSkipReason,
 } from "../shared/github-source.js";
@@ -42,7 +43,7 @@ export interface GitHubSourceState extends GitHubFolderLocation {
    */
   linkedOrgId: string | null;
   linkedAt: string;
-  mode: "view_only";
+  mode: GitHubSourceMode;
   headEtag: string | null;
   syncedCommitSha: string | null;
   syncedAt: string | null;
@@ -117,13 +118,23 @@ export function githubSourceMetadataRecord(state: GitHubSourceState) {
     titleField: "title",
     naturalKeyField: null,
     pushMode: "none",
-    pushModeLabel: "View only",
-    pushModeDescription:
-      "Rows follow the GitHub folder. Edit the files in GitHub; Content updates after each push.",
+    ...(state.mode === "review"
+      ? {
+          pushModeLabel: "Review",
+          pushModeDescription:
+            "Rows follow the GitHub folder and can be edited here. Each push merges with the edits people made.",
+          notes:
+            "Each Markdown file is a row. Its text, title and frontmatter columns can be edited; a push that changes what someone edited holds that row back.",
+        }
+      : {
+          pushModeLabel: "View only",
+          pushModeDescription:
+            "Rows follow the GitHub folder. Edit the files in GitHub; Content updates after each push.",
+          notes:
+            "Each Markdown file is a row. Frontmatter fields are read-only columns; Content-only columns and comments stay editable.",
+        }),
     readMode: "github-api",
     connectionId: state.connectionId,
-    notes:
-      "Each Markdown file is a row. Frontmatter fields are read-only columns; Content-only columns and comments stay editable.",
     github: state,
   };
 }
@@ -191,7 +202,7 @@ export function readGitHubSourceState(
     linkedBy: typeof github.linkedBy === "string" ? github.linkedBy : "",
     linkedOrgId: stringOrNull(github.linkedOrgId),
     linkedAt: typeof github.linkedAt === "string" ? github.linkedAt : "",
-    mode: "view_only",
+    mode: github.mode === "review" ? "review" : "view_only",
     headEtag: stringOrNull(github.headEtag),
     syncedCommitSha: stringOrNull(github.syncedCommitSha),
     syncedAt: stringOrNull(github.syncedAt),

@@ -1,4 +1,8 @@
 import {
+  parseWorkspaceLinkApps,
+  resolveWorkspaceLink,
+} from "@agent-native/core/shared/workspace-links";
+import {
   normalizeWorkspaceAppConfigs,
   TEMPLATE_APPS,
   WORKSPACE_APP_LIST_FLAG_KEY,
@@ -11,6 +15,20 @@ import { callAppActionGet, DEFAULT_CHAT_BASE_URL } from "./agent-chat/api";
 const dispatchBaseUrl =
   TEMPLATE_APPS.find((app) => app.id === "dispatch")?.url ??
   "https://dispatch.agent-native.com";
+
+function workspaceAppHomeUrl(
+  inventory: unknown,
+  fallbackOrigin: string,
+): (appId: string) => string | null {
+  const apps = parseWorkspaceLinkApps(inventory);
+  return (appId) => {
+    const resolved = resolveWorkspaceLink(
+      { apps, fallbackOrigin },
+      { kind: "app-home", appId },
+    );
+    return resolved.ok ? resolved.url : null;
+  };
+}
 
 export interface WorkspaceAppsSnapshot {
   enabled: boolean;
@@ -63,7 +81,7 @@ export async function refreshWorkspaceApps(): Promise<void> {
       update({
         enabled: true,
         apps: normalizeWorkspaceAppConfigs(inventory, {
-          baseUrl: dispatchBaseUrl,
+          launchUrl: workspaceAppHomeUrl(inventory, dispatchBaseUrl),
         }),
         loading: false,
       });

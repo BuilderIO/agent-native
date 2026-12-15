@@ -29,4 +29,18 @@ export const CONTEXT_XRAY_MIGRATIONS: MigrationEntry[] = [
     sql: `CREATE INDEX IF NOT EXISTS context_directives_thread_segment_idx
       ON context_directives(thread_id, segment_id)`,
   },
+  {
+    version: 1204,
+    name: "context-directives-widen-millisecond-timestamps",
+    sql: {
+      postgres: `
+        -- guard:allow-destructive-ddl — widen legacy int4 timestamp storage to preserve Date.now() values
+        ALTER TABLE context_directives
+          ALTER COLUMN created_at TYPE BIGINT;
+        -- guard:allow-destructive-ddl — widen legacy int4 timestamp storage to preserve Date.now() values
+        ALTER TABLE context_directives
+          ALTER COLUMN updated_at TYPE BIGINT
+      `,
+    },
+  },
 ];

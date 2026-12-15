@@ -45,6 +45,11 @@ interface ResolvedDocumentHistoryCause {
   operation: string;
 }
 
+export type DocumentHistoryGrouping = Omit<
+  ResolvedDocumentHistoryCause,
+  "operation"
+>;
+
 function newGroupId(prefix: string) {
   return `${prefix}:${crypto.randomUUID()}`;
 }
@@ -122,6 +127,19 @@ export function resolveDocumentHistoryCause(
       cause.actorKind ?? (ctx?.caller === "frontend" ? "human" : "system"),
     origin: cause.origin ?? ctx?.caller ?? "internal",
     operation: cause.operation,
+  };
+}
+
+export function documentHistoryGrouping(
+  cause: DocumentHistoryCause,
+): DocumentHistoryGrouping {
+  const resolved = resolveDocumentHistoryCause(cause);
+  return {
+    groupId: resolved.groupId,
+    groupKind: resolved.groupKind,
+    actorEmail: resolved.actorEmail,
+    actorKind: resolved.actorKind,
+    origin: resolved.origin,
   };
 }
 

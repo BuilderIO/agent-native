@@ -14,9 +14,11 @@ export {
   type MigrationSource,
   type MigrationSql,
 } from "./migrations.js";
+export { configurePgliteExtensions } from "./client.js";
 export {
   getDbExec,
   withDbExec,
+  getEnclosingTransactionDbExec,
   createDbExec,
   getDatabaseUrl,
   getMigrationDatabaseUrl,
@@ -28,14 +30,35 @@ export {
   isProductionServerlessFunctionRuntime,
   closeDbExec,
   isUniqueViolation,
+  isTransientDatabaseError,
   type DbExec,
   type DbExecConfig,
   type DbExecInput,
   type DbExecQuery,
   type DbExecStatement,
 } from "./client.js";
+export {
+  claimLease,
+  holdsLease,
+  isLeaseHeld,
+  isLeaseLost,
+  leaseHeld,
+  LeaseLostError,
+  releaseLease,
+  renewLease,
+  writeUnderLease,
+  type Lease,
+  type LeaseOptions,
+} from "./leases.js";
 export { table, text, integer, real, now } from "./schema.js";
-export { sql, type SqlFragment, type SqlTag } from "./sql.js";
+export {
+  sql,
+  withSqlBudget,
+  type BudgetedSqlFragment,
+  type SqlExecutionBudget,
+  type SqlFragment,
+  type SqlTag,
+} from "./sql.js";
 export {
   ensureAdditiveColumns,
   type EnsureAdditiveColumnsOptions,

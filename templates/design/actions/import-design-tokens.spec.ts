@@ -15,6 +15,17 @@ const designStore = vi.hoisted(() => ({
     updatedAt: "2026-07-09T00:00:00.000Z",
   },
 }));
+function savedTokenValues(): Record<string, string> {
+  const { tokens } = JSON.parse(designStore.row.data) as {
+    tokens?: { items: Record<string, { value: string }> };
+  };
+  return Object.fromEntries(
+    Object.entries(tokens?.items ?? {}).map(([name, item]) => [
+      name,
+      item.value,
+    ]),
+  );
+}
 
 vi.mock("@agent-native/core/server", () => ({
   buildDeepLink: () => "agent-native://design/editor?designId=design_1",
@@ -776,15 +787,13 @@ Primary color: #f97316
 
     const persisted = JSON.parse(designStore.row.data) as {
       tweakSelections: Record<string, string>;
-      tokenImportSources: Record<string, string>;
+      tokens: { items: Record<string, { source?: string }> };
     };
 
     expect(persisted.tweakSelections.accent).toBe("#2563eb");
-    expect(persisted.tweakSelections["--radius-lg"]).toBe("16px");
-    expect(persisted.tweakSelections["--font-heading-font"]).toBe("Inter");
-    expect(persisted.tokenImportSources["--color-accent"]).toBe(
-      "Pasted tokens",
-    );
+    expect(savedTokenValues()["--radius-lg"]).toBe("16px");
+    expect(savedTokenValues()["--font-heading-font"]).toBe("Inter");
+    expect(persisted.tokens.items["--radius-lg"].source).toBe("Pasted tokens");
     expect(result.resolvedCssVars["--color-accent"]).toBe("#2563eb");
     expect(result.resolvedCssVars["--radius-lg"]).toBe("16px");
   });
@@ -822,7 +831,7 @@ button:focus-visible {
     expect(result.filesAnalyzed).toEqual([]);
     expect(result.tokens).toEqual([]);
     expect(result.skippedCount).toBe(1);
-    expect(JSON.parse(designStore.row.data).tweakSelections).toEqual({});
+    expect(savedTokenValues()).toEqual({});
   });
 
   it("imports token files with filenames preserved", async () => {
@@ -1158,9 +1167,16 @@ font-family: 'Inter;
       }),
     ]);
     const persisted = JSON.parse(designStore.row.data) as {
-      tokenTypes: Record<string, string>;
+      tokens: { items: Record<string, { type?: string }> };
     };
-    expect(persisted.tokenTypes).toEqual({
+    expect(
+      Object.fromEntries(
+        Object.entries(persisted.tokens.items).map(([name, item]) => [
+          name,
+          item.type,
+        ]),
+      ),
+    ).toMatchObject({
       "--opacity-muted": "opacity",
       "--color-primary": "color",
     });
@@ -1451,9 +1467,7 @@ Bad radius: 12px} body { color: red
       ]),
     );
 
-    const persisted = JSON.parse(designStore.row.data) as {
-      tweakSelections: Record<string, string>;
-    };
+    const persisted = { tweakSelections: savedTokenValues() };
     expect(persisted.tweakSelections["--color-safe"]).toBe("#123456");
     expect(Object.values(persisted.tweakSelections)).not.toEqual(
       expect.arrayContaining([
@@ -1471,7 +1485,7 @@ Bad radius: 12px} body { color: red
     });
 
     expect(result.importedCount).toBe(0);
-    expect(JSON.parse(designStore.row.data).tweakSelections).toEqual({});
+    expect(savedTokenValues()).toEqual({});
   });
 
   it("does not scrape colors from an incomplete pasted stylesheet", async () => {
@@ -1485,7 +1499,7 @@ Bad radius: 12px} body { color: red
     expect(result.importedCount).toBe(0);
     expect(result.skippedCount).toBe(1);
     expect(result.tokens).toEqual([]);
-    expect(JSON.parse(designStore.row.data).tweakSelections).toEqual({});
+    expect(savedTokenValues()).toEqual({});
   });
 
   it("classifies long hyphenated pasted text without backtracking regexes", async () => {
@@ -1528,7 +1542,7 @@ Bad radius: 12px} body { color: red
         type: "color",
       }),
     ]);
-    expect(JSON.parse(designStore.row.data).tweakSelections).toEqual({
+    expect(savedTokenValues()).toEqual({
       "--color-reference": "var(--color-base)",
     });
   });
@@ -1721,7 +1735,7 @@ Bad radius: 12px} body { color: red
         value: "12px",
       }),
     ]);
-    expect(JSON.parse(designStore.row.data).tweakSelections).toEqual({
+    expect(savedTokenValues()).toEqual({
       "--spacing-valid": "12px",
     });
   });
@@ -1880,7 +1894,7 @@ Bad radius: 12px} body { color: red
         cssVar: "--spacing-math-fallback-malformed",
       }),
     );
-    expect(JSON.parse(designStore.row.data).tweakSelections).not.toHaveProperty(
+    expect(savedTokenValues()).not.toHaveProperty(
       "--spacing-math-fallback-malformed",
     );
   });
@@ -2202,7 +2216,7 @@ Bad radius: 12px} body { color: red
     });
     expect(result.importedCount).toBe(0);
     expect(result.rejectedCount).toBeGreaterThanOrEqual(4);
-    expect(JSON.parse(designStore.row.data).tweakSelections).toEqual({});
+    expect(savedTokenValues()).toEqual({});
   });
 
   it("rejects escaped URL and expression functions in custom token values", async () => {
@@ -2240,7 +2254,7 @@ Bad radius: 12px} body { color: red
     });
 
     expect(result.importedCount).toBe(0);
-    expect(JSON.parse(designStore.row.data).tweakSelections).toEqual({});
+    expect(savedTokenValues()).toEqual({});
   });
 
   it("ignores malformed JSON token files instead of scraping values from them", async () => {
@@ -2257,7 +2271,7 @@ Bad radius: 12px} body { color: red
 
     expect(result.importedCount).toBe(0);
     expect(result.skippedCount).toBe(1);
-    expect(JSON.parse(designStore.row.data).tweakSelections).toEqual({});
+    expect(savedTokenValues()).toEqual({});
   });
 
   it.each(['font family: "Inter;', "font family: 'Inter\""])(
@@ -2414,7 +2428,7 @@ Bad radius: 12px} body { color: red
     expect(result.importedCount).toBe(0);
     expect(result.skippedCount).toBe(1);
     expect(result.tokens).toEqual([]);
-    expect(JSON.parse(designStore.row.data).tweakSelections).toEqual({});
+    expect(savedTokenValues()).toEqual({});
   });
 
   it("imports pasted token lists that include prose headings", async () => {
@@ -2438,9 +2452,9 @@ Bad radius: 12px} body { color: red
         }),
       ]),
     );
+    expect(savedTokenValues()).toEqual({ "--spacing-card-gap": "24px" });
     expect(JSON.parse(designStore.row.data).tweakSelections).toEqual({
       accent: "#2563eb",
-      "--spacing-card-gap": "24px",
     });
   });
 
@@ -2507,7 +2521,7 @@ ${invalidLine}`,
       expect(result.importedCount).toBe(0);
       expect(result.skippedCount).toBe(1);
       expect(result.tokens).toEqual([]);
-      expect(JSON.parse(designStore.row.data).tweakSelections).toEqual({});
+      expect(savedTokenValues()).toEqual({});
     },
   );
 
@@ -2524,7 +2538,7 @@ font family: "Inter;
     expect(result.importedCount).toBe(0);
     expect(result.skippedCount).toBe(1);
     expect(result.tokens).toEqual([]);
-    expect(JSON.parse(designStore.row.data).tweakSelections).toEqual({});
+    expect(savedTokenValues()).toEqual({});
   });
 
   it("imports token lists with a bracketed note prefix", async () => {

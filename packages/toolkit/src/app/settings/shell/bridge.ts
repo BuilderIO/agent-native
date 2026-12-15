@@ -6,6 +6,7 @@ import { isCoreSectionSearchEntryId } from "../agent-settings-search.js";
 import { withAppSettingsTabs } from "../app-settings-tabs.js";
 import type {
   SettingsAppArea,
+  SettingsAppIntegration,
   SettingsSearchEntry,
   SettingsTabItem,
 } from "../SettingsTabsPage.js";
@@ -28,6 +29,7 @@ export interface SettingsBridgeInput {
   whatsNew?: ReactNode;
   extraTabs?: readonly SettingsTabItem[];
   appAreas?: readonly SettingsAppArea[];
+  appIntegrations?: readonly SettingsAppIntegration[];
   notifications?: ReactNode;
   notificationsLabel?: string;
   notificationsSearchEntries?: readonly SettingsSearchEntry[];
@@ -62,6 +64,8 @@ export interface SettingsBridge {
   tabs: readonly SettingsTabItem[];
   /** Tabs marked `settingsPlacement: "app-area"`, shown as tabs on the app's General page. */
   appAreas: readonly SettingsTabItem[];
+  /** The app's own tiles on Settings › Integrations. */
+  appIntegrations: readonly SettingsAppIntegration[];
   generalSearchEntries: readonly SettingsSearchEntry[];
   searchEntries: readonly SettingsSearchEntry[];
   /** The first template tab whose id is one of `ids`, in the order given. */
@@ -106,6 +110,7 @@ export function createSettingsBridge(
     labsIntro: input.labsIntro,
     tabs,
     appAreas: tabs.filter((tab) => tab.settingsPlacement === "app-area"),
+    appIntegrations: input.appIntegrations ?? [],
     generalSearchEntries: input.generalSearchEntries ?? [],
     searchEntries: input.searchEntries ?? [],
     tab: (...ids) => {
