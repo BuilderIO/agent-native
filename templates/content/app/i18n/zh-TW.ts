@@ -577,7 +577,7 @@ const overrides = {
       "僅供檢視。此頁面跟隨 GitHub 中的檔案，每次推送後都會更新。",
     githubSourceOpenFile: "在 GitHub 中開啟",
     githubSourceReview:
-      "此頁面跟隨 GitHub 中的一個檔案。在這裡的編輯會保留在 Content 中，每次推送都會與它們合併。",
+      "此頁面跟隨 GitHub 中的一個檔案。如果儲存庫安裝了 Content 的 GitHub 機器人，它會在提取要求中提議在這裡所做的編輯。每次推送都會與這些編輯合併。",
     githubSourceConflict:
       "一次推送到 GitHub 的變更與這裡的編輯衝突，所以此頁面保留了自己的編輯，跳過了該版本的檔案。",
     githubSourceUseFile: "使用 GitHub 版本",
@@ -591,6 +591,14 @@ const overrides = {
     githubSourceTryAgain: "重試",
     githubSourceUseFileHeldAgain:
       "你提出請求後頁面又被編輯過，因此保留了這些編輯，沒有使用 GitHub 版本。",
+    githubSourceReviewSends:
+      "此頁面跟隨 GitHub 中的一個檔案。在這裡的編輯會進入提取要求，每次推送都會與它們合併。",
+    githubWriteBackInPullRequest: "在 PR #{{number}} 中",
+    githubWriteBackWaiting: "新編輯等待中",
+    githubWriteBackWaitingReason: "此頁面的新編輯正在等待傳送到 GitHub。",
+    githubWriteBackRefused: "新編輯未傳送",
+    githubWriteBackRefusedReason: "此頁面的新編輯無法傳送到 GitHub。",
+    githubWriteBackLine: "請查看檔案的第 {{line}} 行。",
     syncedPageBuilder: "此頁面來自 Builder 中的 {{name}} 模型。",
     syncedPageBuilderReadOnly: "在這裡所做的編輯不會傳送到 Builder。",
     syncedPageBuilderStageOnly:
@@ -1644,7 +1652,8 @@ const overrides = {
     githubModeViewOnly: "僅供檢視",
     githubModeViewOnlyHelp: "要修改頁面，請在 GitHub 上編輯對應檔案。",
     githubModeReview: "寫回前審閱",
-    githubModeReviewHelp: "頁面在這裡編輯，每次推送都會與這些編輯合併。",
+    githubModeReviewHelp:
+      "頁面在這裡編輯。Content 的 GitHub 機器人會在提取要求中提議這些編輯，每次推送都會與它們合併。",
     githubModeBotNotInstalled:
       "要在這裡編輯，此儲存庫需要安裝 Content 的 GitHub 機器人。",
     githubModeInstallBot: "在 GitHub 上安裝機器人",
@@ -1794,7 +1803,7 @@ const overrides = {
     sourceLoadingPageContent: "正在載入頁面內容：{{done}}/{{total}}",
     sourceEditingGitHub: "無法在這裡編輯這些頁面。請在 GitHub 中編輯。",
     sourceEditingGitHubReview:
-      "可以在這裡編輯這些頁面。編輯會保留在 Content 中，每次推送到 GitHub 都會與它們合併。",
+      "可以在這裡編輯這些頁面。如果此儲存庫安裝了 Content 的 GitHub 機器人，它會在提取要求中提議這些編輯。每次推送到 GitHub 都會與這些編輯合併。",
     sourceEditingNotion:
       "無法在這裡編輯 Notion 的詳細資料。請在 Notion 中編輯。",
     sourceEditingBuilderDetails:

@@ -28,6 +28,30 @@ import { documentQueryFilter } from "@/lib/document-query";
 
 import { builderSourceWriteMode } from "./database/builder-source-progress";
 import { dbText } from "./database/text";
+import { GitHubWriteBackNote } from "./GitHubWriteBackNote";
+
+type GitHubWriteBack = NonNullable<
+  NonNullable<Document["source"]>["githubWriteBack"]
+>;
+
+function SyncedPageLink({
+  href,
+  children,
+}: {
+  href: string;
+  children: ReactNode;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className="underline underline-offset-2 hover:text-foreground"
+    >
+      {children}
+    </a>
+  );
+}
 
 function SyncedPageLine({
   provider,
@@ -48,14 +72,7 @@ function SyncedPageLine({
       {link ? (
         <>
           {" "}
-          <a
-            href={link.href}
-            target="_blank"
-            rel="noreferrer"
-            className="underline underline-offset-2 hover:text-foreground"
-          >
-            {link.label}
-          </a>
+          <SyncedPageLink href={link.href}>{link.label}</SyncedPageLink>
         </>
       ) : null}
     </div>
@@ -78,15 +95,50 @@ function UnreadableSourceLine({ retry }: { retry: () => void }) {
   );
 }
 
+function GitHubWriteBackStatus({
+  writeBack: { pullRequest, note },
+  linkFollows,
+}: {
+  writeBack: GitHubWriteBack;
+  linkFollows: boolean;
+}) {
+  const t = useT();
+  return (
+    <>
+      {pullRequest ? (
+        <>
+          {" "}
+          <SyncedPageLink href={pullRequest.url}>
+            <span className="whitespace-nowrap">
+              {t("editor.githubWriteBackInPullRequest", {
+                number: pullRequest.number,
+              })}
+            </span>
+          </SyncedPageLink>
+          {note || linkFollows ? <span aria-hidden="true"> ·</span> : null}
+        </>
+      ) : null}
+      {note ? (
+        <>
+          {" "}
+          <GitHubWriteBackNote note={note} />
+        </>
+      ) : null}
+    </>
+  );
+}
+
 function GitHubConflictLine({
   documentId,
   takingFile,
   canEdit,
+  writeBackStatus,
   link,
 }: {
   documentId: string;
   takingFile: boolean;
   canEdit: boolean;
+  writeBackStatus: ReactNode;
   link: { href: string; label: string } | null;
 }) {
   const t = useT();
@@ -127,9 +179,10 @@ function GitHubConflictLine({
               ? t("editor.githubSourceTryAgain")
               : t("editor.githubSourceUseFile")}
           </button>
-          {link ? <span aria-hidden="true"> ·</span> : null}
+          {writeBackStatus || link ? <span aria-hidden="true"> ·</span> : null}
         </>
       ) : null}
+      {writeBackStatus}
       <AlertDialog open={confirming} onOpenChange={setConfirming}>
         <AlertDialogContent>
           <AlertDialogHeader>
@@ -221,21 +274,33 @@ export function SyncedPageBanner({ document }: { document: Document }) {
       ? { href: document.source.url, label: t("editor.githubSourceOpenFile") }
       : null;
     const review = document.source.writeMode === "review";
+    const writeBack = document.source.githubWriteBack;
+    const writeBackStatus =
+      writeBack?.pullRequest || writeBack?.note ? (
+        <GitHubWriteBackStatus
+          writeBack={writeBack}
+          linkFollows={fileLink !== null}
+        />
+      ) : null;
     if (review && document.source.syncState) {
       return (
         <GitHubConflictLine
           documentId={document.id}
           takingFile={document.source.syncState === "taking-file"}
           canEdit={document.canEdit === true}
+          writeBackStatus={writeBackStatus}
           link={fileLink}
         />
       );
     }
     return (
       <SyncedPageLine provider="github" link={fileLink}>
-        {review
-          ? t("editor.githubSourceReview")
-          : t("editor.githubSourceReadOnly")}
+        {!review
+          ? t("editor.githubSourceReadOnly")
+          : writeBackStatus
+            ? t("editor.githubSourceReviewSends")
+            : t("editor.githubSourceReview")}
+        {writeBackStatus}
       </SyncedPageLine>
     );
   }

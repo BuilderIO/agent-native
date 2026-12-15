@@ -1,18 +1,17 @@
 import {
-  recordChange,
   runWithRequestContext,
   type RecurringSweepContext,
 } from "@agent-native/core/server";
 import { and, asc, eq, gte, inArray, isNull, lt, or, sql } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
-import { documentChangeResource } from "../server/lib/document-change-resource.js";
 import { GITHUB_PULL_REQUESTS_SOURCE_TYPE } from "../shared/github-pull-requests.js";
 import { GITHUB_SOURCE_TYPE } from "../shared/github-source.js";
 import { refreshGitHubPullRequestsBeforeRead } from "./_github-pull-requests-freshness.js";
 import { sendGitHubSourceEdits } from "./_github-sender.js";
 import { readGitHubSourceState } from "./_github-source-metadata.js";
 import {
+  announceGitHubSyncChange,
   syncGitHubSource,
   waitForGitHubSync,
   type GitHubSyncResult,
@@ -164,24 +163,7 @@ export function githubSyncChangedRows(result: GitHubSyncResult) {
   );
 }
 
-/**
- * Tells everyone who can read the collection that its rows or status changed.
- * It is the event the sync action sends, so open pages, tables, page lists,
- * Trash and the status line update in place. An action whose sync failed
- * sends it too, since a failed action sends no change event of its own.
- */
-export function announceGitHubSyncChange(
-  databaseDocumentId: string,
-  owner: string | null,
-) {
-  recordChange({
-    source: "action",
-    type: "change",
-    key: "sync-github-folder",
-    ...(owner ? { owner } : {}),
-    ...documentChangeResource(databaseDocumentId),
-  });
-}
+export { announceGitHubSyncChange };
 
 /** For a sync nobody asked for that changed rows or the status line. */
 async function announceSync(
@@ -393,7 +375,7 @@ export async function runGitHubSourceSweep(context: RecurringSweepContext) {
           !context.signal?.aborted &&
           left >= 2_000
         ) {
-          await runWithRequestContext(
+          const sent = await runWithRequestContext(
             { userEmail: owner, ...(link.orgId ? { orgId: link.orgId } : {}) },
             () =>
               sendGitHubSourceEdits({
@@ -402,6 +384,12 @@ export async function runGitHubSourceSweep(context: RecurringSweepContext) {
                 signal: context.signal,
               }),
           );
+          if (sent.state === "sent" || sent.changedDocumentIds?.length) {
+            announceGitHubSyncChange(link.databaseDocumentId, owner);
+            for (const id of sent.changedDocumentIds ?? []) {
+              announceGitHubSyncChange(id, owner);
+            }
+          }
         }
       } catch (error) {
         // coercion-ok: one link's failure is recorded on that link by the sync; the rest still run.

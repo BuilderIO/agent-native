@@ -52,7 +52,7 @@ const database = {
     "ページを変更するには、GitHub でそのファイルを編集します。",
   githubModeReview: "書き戻し前にレビュー",
   githubModeReviewHelp:
-    "ページはここで編集され、push のたびにその編集と統合されます。",
+    "ページはここで編集されます。Content の GitHub ボットがその編集をプルリクエストで提案し、push のたびにその編集と統合されます。",
   githubModeBotNotInstalled:
     "ここで編集するには、このリポジトリに Content の GitHub ボットが必要です。",
   githubModeInstallBot: "GitHub でボットをインストール",
@@ -217,7 +217,7 @@ const database = {
   sourceEditingGitHub:
     "これらのページはここでは編集できません。GitHub で編集してください。",
   sourceEditingGitHubReview:
-    "これらのページはここで編集できます。編集は Content に残り、GitHub への push のたびに統合されます。",
+    "これらのページはここで編集できます。このリポジトリに Content の GitHub ボットがインストールされていれば、ボットがその編集をプルリクエストで提案します。GitHub への push のたびに、その編集と統合されます。",
   sourceEditingNotion:
     "Notion の詳細はここでは編集できません。Notion で編集してください。",
   sourceEditingBuilderDetails:
@@ -851,7 +851,7 @@ const editor = {
     "表示のみ。このページは GitHub のファイルに連動し、push のたびに更新されます。",
   githubSourceOpenFile: "GitHub で開く",
   githubSourceReview:
-    "このページは GitHub のファイルに連動しています。ここでの編集は Content に残り、push のたびに統合されます。",
+    "このページは GitHub のファイルに連動しています。リポジトリに Content の GitHub ボットがインストールされていれば、ボットがここでの編集をプルリクエストで提案します。push のたびに、その編集と統合されます。",
   githubSourceConflict:
     "GitHub への push で、ここでも編集された部分が変更されたため、このページは編集を保ち、そのバージョンのファイルをスキップしました。",
   githubSourceUseFile: "GitHub のバージョンを使う",
@@ -867,6 +867,16 @@ const editor = {
   githubSourceTryAgain: "再試行",
   githubSourceUseFileHeldAgain:
     "依頼の後にページが編集されたため、その編集を残し、GitHub のバージョンは使いませんでした。",
+  githubSourceReviewSends:
+    "このページは GitHub のファイルに連動しています。ここでの編集はプルリクエストに送られ、push のたびに統合されます。",
+  githubWriteBackInPullRequest: "PR #{{number}} に追加済み",
+  githubWriteBackWaiting: "新しい編集が待機中",
+  githubWriteBackWaitingReason:
+    "このページの新しい編集は、GitHub への送信を待っています。",
+  githubWriteBackRefused: "新しい編集は未送信",
+  githubWriteBackRefusedReason:
+    "このページの新しい編集は GitHub に送信できません。",
+  githubWriteBackLine: "ファイルの {{line}} 行目を確認してください。",
   syncedPageBuilder: "このページは Builder の {{name}} モデルから来ています。",
   syncedPageBuilderReadOnly: "ここでの編集は Builder に送信されません。",
   syncedPageBuilderStageOnly:

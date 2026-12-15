@@ -137,24 +137,19 @@ const MAC_ASSET_ALIASES: Record<MacAssetKind, string> = {
   "mac-x64": "Agent-Native-x64.dmg",
 };
 
-function pickAsset(
-  manifest: Manifest | null,
-  channel: DesktopReleaseChannel,
-  kind: MacAssetKind,
-) {
-  // Cached manifests can predate a release. Resolve stable downloads at click time.
-  const releases =
-    "https://github.com/BuilderIO/agent-native-desktop-releases/releases";
-  const name = MAC_ASSET_ALIASES[kind];
-  const alias = manifest?.assets.find(
-    (asset) =>
-      asset.kind === kind &&
-      asset.url === `${releases}/download/${manifest.tag}/${name}`,
+function pickAsset(manifest: Manifest | null, kind: MacAssetKind) {
+  if (!manifest) return null;
+  // Always use a URL listed for this release tag, never the mutable
+  // latest/download alias: a later release may drop an architecture (an
+  // ARM-only release after a dual release), which would leave a cached
+  // dual manifest offering an Intel alias that no longer exists.
+  const aliasName = MAC_ASSET_ALIASES[kind];
+  const assets = manifest.assets.filter((a) => a.kind === kind);
+  return (
+    assets.find((a) => a.name !== aliasName) ??
+    assets.find((a) => a.name === aliasName) ??
+    null
   );
-  if (channel === "production" && alias) {
-    return { ...alias, url: `${releases}/latest/download/${name}` };
-  }
-  return manifest?.assets.find((a) => a.kind === kind) ?? null;
 }
 
 interface MacDownloadOption {
@@ -413,7 +408,7 @@ export default function DownloadPage() {
       },
     ] as const
   ).flatMap((option) => {
-    const asset = pickAsset(manifest, channel, option.kind);
+    const asset = pickAsset(manifest, option.kind);
     return asset ? [{ ...option, asset }] : [];
   });
   const appleOption = macOptions.find((o) => o.kind === "mac-arm64") ?? null;
