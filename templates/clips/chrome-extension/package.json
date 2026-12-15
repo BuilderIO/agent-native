@@ -18,6 +18,7 @@
   "devDependencies": {
     "@agent-native/core": "workspace:*",
     "@types/chrome": "^0.2.0",
+    "happy-dom": "20.12.0",
     "tsx": "catalog:",
     "typescript-7": "catalog:",
     "vite": "catalog:",

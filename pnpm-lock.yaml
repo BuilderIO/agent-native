@@ -5737,6 +5737,9 @@ importers:
       '@types/chrome':
         specifier: ^0.2.0
         version: 0.2.0
+      happy-dom:
+        specifier: 20.12.0
+        version: 20.12.0
       tsx:
         specifier: 'catalog:'
         version: 4.21.0
