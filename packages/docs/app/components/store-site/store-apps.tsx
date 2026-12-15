@@ -1,4 +1,4 @@
-import { useLocale, useT } from "@agent-native/core/client/i18n";
+import { useT } from "@agent-native/core/client/i18n";
 import {
   IconArrowLeft,
   IconArrowUpRight,
@@ -7,7 +7,6 @@ import {
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
 
-import { sitePathForLocale } from "../docs-locale";
 import { Button } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import {
@@ -22,7 +21,7 @@ import {
   appsInGroup,
 } from "./store-content";
 import { ModTile, ModsBrowser, StoreMods, mods } from "./store-mods";
-import { storeDetailPath } from "./store-site-flag";
+import { useStorePath } from "./store-site-flag";
 import {
   AppIcon,
   AppRow,
@@ -78,7 +77,7 @@ function AppRows({ list }: { list: App[] }) {
 }
 
 export function StoreApps() {
-  const { locale } = useLocale();
+  const storePath = useStorePath();
   const t = useT();
   const [query, setQuery] = useState("");
   const [params, setParams] = useSearchParams();
@@ -250,10 +249,7 @@ export function StoreApps() {
             <a href="/apps/content">Content</a>,{" "}
             <a href="/apps/design">Design</a>.
           </p>
-          <Link
-            to={storeDetailPath(sitePathForLocale("/framework", locale))}
-            className="self-start underline"
-          >
+          <Link to={storePath("/framework")} className="self-start underline">
             {t("store.begin")}
           </Link>
         </GridInner>
@@ -263,7 +259,7 @@ export function StoreApps() {
 }
 
 export function AppDetail({ app }: { app: App }) {
-  const { locale } = useLocale();
+  const storePath = useStorePath();
   const t = useT();
   const shots = appScreenshots(app);
 
@@ -273,7 +269,7 @@ export function AppDetail({ app }: { app: App }) {
         <GridInner className={panel}>
           <Link
             className="inline-flex items-center gap-2 self-start text-sm"
-            to={storeDetailPath(sitePathForLocale("/apps", locale))}
+            to={storePath("/apps")}
           >
             <IconArrowLeft size={16} />
             {t("store.all")}
@@ -297,10 +293,7 @@ export function AppDetail({ app }: { app: App }) {
           </p>
           <div className="flex flex-wrap items-center gap-6">
             {app.url.startsWith("/") ? (
-              <Button
-                href={storeDetailPath(sitePathForLocale(app.url, locale))}
-                variant="cta"
-              >
+              <Button href={storePath(app.url)} variant="cta">
                 {t("store.view")}
               </Button>
             ) : app.url ? (
@@ -308,11 +301,7 @@ export function AppDetail({ app }: { app: App }) {
                 {t("store.open", { app: app.name })}
               </Button>
             ) : app.version || app.id === "t3" ? (
-              <Button
-                href={storeDetailPath(sitePathForLocale("/download", locale))}
-                variant="cta"
-                icon={null}
-              >
+              <Button href={storePath("/download")} variant="cta" icon={null}>
                 {t("store.get")}
               </Button>
             ) : null}
