@@ -16,6 +16,7 @@ import { writeChatHistoryIncludesExternal } from "../../lib/chat-history-source"
 import { resetWorkspaceAppLayoutStoreForTests } from "../../lib/workspace-app-layout";
 import { CHAT_FIRST_PANE_STATE_KEY } from "../../shared/chat-first-pane";
 import { AdminShell } from "../admin-navigation";
+import { DispatchChatHomeApps } from "../chat-home-apps";
 import { Tooltip, TooltipProvider, TooltipTrigger } from "../ui/tooltip";
 import {
   buildChatFirstEmbedSessionInput,
@@ -1745,6 +1746,42 @@ describe("Dispatch NavContent", () => {
 
     expect(
       container.querySelector("[data-chat-first-app-pane]"),
+    ).not.toBeNull();
+  });
+
+  it("launches an app from the chat-home grid as the main surface when no chat is active", async () => {
+    clientState.workspaceApps = [
+      {
+        id: "mail",
+        name: "Mail",
+        path: "/mail",
+        url: "/mail",
+        status: "ready",
+      },
+    ];
+
+    await act(async () => {
+      root.render(
+        <MemoryRouter initialEntries={["/chat"]}>
+          <Layout extensions={{ chatFirst: true }}>
+            <DispatchChatHomeApps />
+          </Layout>
+        </MemoryRouter>,
+      );
+    });
+    const open = container.querySelector<HTMLButtonElement>(
+      ".dispatch-home-app__open",
+    );
+    expect(open?.textContent).toContain("Mail");
+    await act(async () => open!.click());
+
+    expect(
+      getChatFirstSurfaceTabsStore("new")
+        .getSnapshot()
+        .tabs.filter((tab) => tab.kind === "app"),
+    ).toMatchObject([{ appId: "mail", placement: "main" }]);
+    expect(
+      container.querySelector("[data-dispatch-chat-first-main-app]"),
     ).not.toBeNull();
   });
 
