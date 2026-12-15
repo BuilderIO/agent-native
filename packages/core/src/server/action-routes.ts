@@ -25,6 +25,7 @@ import {
   isActionContractError,
   isActionExposedToExternalAgents,
   isAgentActionStopError,
+  isAuthoredActionError,
   failedCallEmitsChange,
   recordInvalidActionCall,
   preparedCallArguments,
@@ -47,6 +48,7 @@ import { assertActionAccess } from "../authorization/check-action.js";
 import { isTransientDatabaseError } from "../db/client.js";
 import { declaresFeatureFlagDelegation } from "../feature-flags/a2a-action-route.js";
 import { isFeatureFlagAdminEmail } from "../feature-flags/permissions.js";
+import { parseRequestLocale } from "../localization/shared.js";
 import { mcpCallAttribution } from "../mcp/call-attribution.js";
 import {
   hasForbiddenOrgScope,
@@ -69,6 +71,7 @@ import {
   ACTION_CHANGE_MARKER_HEADER,
 } from "../shared/action-change-marker-header.js";
 import {
+  ACTION_EXECUTION_FAILED_ERROR_CODE,
   LLM_PROVIDER_MISSING_ERROR_CODE,
   LLM_PROVIDER_MISSING_STATUS,
   UI_CAPABILITY_REQUIRED_ERROR_CODE,
@@ -178,6 +181,7 @@ import {
   registerAuthPublicPaths,
 } from "./auth.js";
 import { getH3App } from "./framework-request-handler.js";
+import { ensureActionEntryLoaded } from "./lazy-actions.js";
 import { isDirectLoopbackRequest } from "./loopback.js";
 import {
   getVerifiedMcpCredentialFromEvent,
@@ -406,7 +410,7 @@ function handleOptionsRequest(event: any): string {
       corsAllowHeadersFor(
         getHeader(event, "access-control-request-headers"),
         cors.credentials
-          ? `Content-Type,Authorization,X-Requested-With,X-Request-Source,X-Content-Save-Origin,X-Agent-Native-Browser-Tab,X-Agent-Native-CSRF,X-User-Timezone,X-Agent-Native-Session-Id,X-Agent-Native-Client-Platform,X-Agent-Native-Tool-Bridge,X-Agent-Native-Tool-Id,X-Agent-Native-Frontend,X-Agent-Native-Interactive,X-Agent-Native-Client-Compatibility,X-Agent-Native-Build-Id,${EMBED_TARGET_HEADER}`
+          ? `Content-Type,Authorization,X-Requested-With,X-Request-Source,X-Content-Save-Origin,X-Agent-Native-Browser-Tab,X-Agent-Native-CSRF,X-User-Timezone,X-User-Locale,X-Agent-Native-Session-Id,X-Agent-Native-Client-Platform,X-Agent-Native-Tool-Bridge,X-Agent-Native-Tool-Id,X-Agent-Native-Frontend,X-Agent-Native-Interactive,X-Agent-Native-Client-Compatibility,X-Agent-Native-Build-Id,${EMBED_TARGET_HEADER}`
           : `${MCP_EMBED_CORS_ALLOW_HEADERS},X-Agent-Native-Tool-Bridge,X-Agent-Native-Tool-Id,X-Agent-Native-Frontend,X-Agent-Native-Interactive,X-Agent-Native-Client-Compatibility,X-Agent-Native-Build-Id`,
       ),
     );
@@ -862,7 +866,7 @@ function mountActionRoutesInternal(
         setResponseHeader(
           event,
           "Access-Control-Expose-Headers",
-          `X-Agent-Native-Client-Mismatch,X-Agent-Native-Build-Id,X-Agent-Native-Client-Compatibility,Retry-After,${ACTION_BROWSER_PERSIST_HEADER},${ACTION_CHANGE_MARKER_HEADER},${MCP_DIRECTORY_WIDGET_SESSION_EXPIRED_HEADER}`,
+          `X-Agent-Native-Client-Mismatch,X-Agent-Native-Build-Id,X-Agent-Native-Client-Compatibility,X-Agent-Native-Request-Id,X-Agent-Native-Action-Message,Retry-After,${ACTION_BROWSER_PERSIST_HEADER},${ACTION_CHANGE_MARKER_HEADER},${MCP_DIRECTORY_WIDGET_SESSION_EXPIRED_HEADER}`,
         );
 
         const isFrontendMutation =
@@ -1431,6 +1435,7 @@ function mountActionRoutesInternal(
         }
         if (privateScope !== undefined && !orgId) orgScope = "personal";
         const timezone = readTimezoneHeader(event);
+        const locale = parseRequestLocale(getHeader(event, "x-user-locale"));
         const browserSessionId = readBrowserSessionIdHeader(event);
         const clientPlatform = readAnalyticsClientPlatformHeader(event);
         const isSyntheticTraffic = readSyntheticTrafficHeader(event);
@@ -1449,6 +1454,7 @@ function mountActionRoutesInternal(
         const verifiedServiceIdentity =
           getVerifiedServiceIdentityFromEvent(event);
 
+        await ensureActionEntryLoaded(entry);
         const requestId = getHttpRequestTelemetryId(event);
         return runWithRequestContext(
           {
@@ -1480,6 +1486,7 @@ function mountActionRoutesInternal(
               ? { capabilitySessionId: embedSession.sessionId }
               : {}),
             timezone,
+            ...(locale ? { locale } : {}),
             browserSessionId,
             clientPlatform,
             ...(browserTabId || requestWaitUntil
@@ -1864,9 +1871,11 @@ function mountActionRoutesInternal(
                 );
               }
               const msg = err?.message ?? String(err);
+              const authoredRefusal = isAuthoredActionError(err);
               const pgNulByteError = isPgInvalidNulByteError(err);
               const isValidationError =
-                msg.startsWith("Invalid action parameters") || pgNulByteError;
+                !authoredRefusal &&
+                (msg.startsWith("Invalid action parameters") || pgNulByteError);
               const explicitStatus =
                 typeof err?.statusCode === "number"
                   ? err.statusCode
@@ -1959,6 +1968,13 @@ function mountActionRoutesInternal(
                   isActionContractError(err) ||
                   isAgentActionStopError(err) ||
                   markedExpected;
+                if (authoredRefusal && status >= 400 && status < 500) {
+                  setResponseHeader(
+                    event,
+                    "X-Agent-Native-Action-Message",
+                    "1",
+                  );
+                }
                 const errorCode =
                   typeof err?.errorCode === "string" && err.errorCode.length > 0
                     ? err.errorCode
@@ -2010,7 +2026,7 @@ function mountActionRoutesInternal(
               });
               return {
                 error: "Internal server error",
-                errorCode: "action_execution_failed",
+                errorCode: ACTION_EXECUTION_FAILED_ERROR_CODE,
               };
             }
           },

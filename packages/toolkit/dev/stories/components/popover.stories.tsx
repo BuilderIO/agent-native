@@ -6,7 +6,9 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import * as React from "react";
 import { expect, waitFor, within } from "storybook/test";
 
+import { Badge } from "../../../src/ui/base-ui/badge.js";
 import { Button } from "../../../src/ui/base-ui/button.js";
+import { IconButton } from "../../../src/ui/base-ui/button.js";
 import {
   Dialog,
   DialogPopup,
@@ -16,6 +18,8 @@ import {
 import { Input } from "../../../src/ui/base-ui/input.js";
 import {
   Popover,
+  PopoverBody,
+  PopoverHeader,
   PopoverPopup,
   PopoverDescription,
   PopoverTitle,
@@ -35,7 +39,7 @@ function PopoverSample({
 }: PopoverProps & { container?: HTMLElement | null; label?: string }) {
   const [width, setWidth] = React.useState("100%");
   return (
-    <Popover>
+    <Popover defaultOpen={Boolean(container)}>
       <PopoverTrigger render={<Button variant="surface" color="gray" />}>
         {label}
       </PopoverTrigger>
@@ -60,7 +64,7 @@ function CustomContainer(props: PopoverProps) {
   const [container, setContainer] = React.useState<HTMLDivElement | null>(null);
   return (
     <div className="p-4">
-      <PopoverSample {...props} container={container} />
+      {container && <PopoverSample {...props} container={container} />}
       <div ref={setContainer} />
     </div>
   );
@@ -102,6 +106,41 @@ export const Playground: Story = {
   render: (args) => <CustomContainer {...args} />,
 };
 
+/** A header row with a leading icon, a title that truncates, an accessory and actions, over a stacked body. */
+export const WithHeader: Story = {
+  render: (args) => (
+    <div className="p-4">
+      <Popover defaultOpen>
+        <PopoverTrigger render={<Button variant="surface" color="gray" />}>
+          Open popover
+        </PopoverTrigger>
+        <PopoverPopup {...args} width={256}>
+          <PopoverHeader
+            icon={<span aria-hidden>◐</span>}
+            accessory={<Badge color="gray">2</Badge>}
+            actions={
+              <IconButton variant="ghost" color="gray" aria-label="Close">
+                ×
+              </IconButton>
+            }
+          >
+            <PopoverTitle>A layer property title that is long</PopoverTitle>
+          </PopoverHeader>
+          <PopoverBody>
+            <Input aria-label="Value" defaultValue="100%" />
+          </PopoverBody>
+        </PopoverPopup>
+      </Popover>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    const dialog = await page.findByRole("dialog");
+    await expect(dialog.querySelector(".popover-header-icon")).not.toBeNull();
+    await expect(dialog.querySelector(".popover-body")).not.toBeNull();
+  },
+};
+
 /** Opened from inside a dialog, it paints above it and keeps Escape local. */
 export const InsideDialog: Story = {
   render: (args) => <NestedInDialog {...args} />,
@@ -127,5 +166,12 @@ export const InsideDialog: Story = {
     await waitFor(() => expect(trigger).toHaveFocus());
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(opener).toHaveFocus());
+    await userEvent.click(opener);
+    await userEvent.click(
+      await page.findByRole("button", { name: "Dimensions" }),
+    );
+    await waitFor(() =>
+      expect(page.getByRole("textbox", { name: "Width" })).toBeVisible(),
+    );
   },
 };

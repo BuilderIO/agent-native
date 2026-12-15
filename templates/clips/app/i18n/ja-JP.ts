@@ -248,7 +248,7 @@ const messages = {
     newFolder: "新規フォルダ",
     noSpaces: "チームの Clips をひとつの場所にまとめましょう",
     noSpacesAdminCta: "組織の管理者に最初のスペース作成を依頼してください。",
-    desktopCta: "デスクトップアプリを入手",
+    desktopCta: "Agent-Native デスクトップアプリ",
     desktopTitle: "Clips デスクトップアプリを入手しましょう。",
     desktopBody:
       "メニューバー、グローバルショートカット、自動更新から録画できます。",
@@ -376,6 +376,17 @@ const messages = {
     noAccess: "このクリップにアクセスできない可能性があります。",
     backToLibrary: "ライブラリに戻る",
     sharedWithYou: "あなたと共有",
+    motionCaptureRequested: "モーションキャプチャをリクエスト済み",
+    captureTrackReported: "トラック報告: {{fps}} fps",
+    captureRateMeasured: "測定値: {{fps}} fps",
+    captureRateUnverified: "フレームレート未検証",
+    captureMarkers: "キャプチャマーカー",
+    captureMarkerActionIntent: "操作の意図",
+    captureMarkerObservedEndpoint: "観測された結果",
+    captureMarkerNote: "メモ",
+    captureMarkerUnmapped: "未割り当て",
+    captureMarkerUncertainty: "±{{milliseconds}} ms",
+    seekToCaptureMarker: "{{timestamp}} の「{{label}}」に移動",
     storageStillDisconnected: "ストレージがまだ接続されていません",
     finishBuilderOrS3:
       "Builder.io ストレージを使用するか、S3 互換ストレージを設定してから再試行してください。",
@@ -514,47 +525,13 @@ const messages = {
     passwordProtected: "このクリップはパスワードで保護されています",
     linkExpired: "リンクの有効期限が切れました",
     linkExpiredMessage: "作成者はこの共有リンクに有効期限を設定しました。",
-    privateClip: "非公開クリップ",
-    privateClipMessage:
-      "このクリップは非公開です。アクセスをリクエストすると、所有者に通知されます。",
-    privateClipSignedOutMessage:
-      "このクリップは非公開です。サインインするか、メールアドレスを入力してアクセスをリクエストしてください。",
-    requestAccess: "アクセスをリクエスト",
-    requestAccessDialogTitle: "アクセスをリクエスト",
-    requestAccessDialogDescription:
-      "このクリップを共有するときに、所有者があなたを確認する方法を選択してください。",
-    requestAccessSignIn: "サインインまたは登録",
-    requestAccessOr: "または",
-    requestAccessEmailLabel: "メールアドレス",
-    requestAccessEmailPlaceholder: "you@example.com",
-    requestAccessEmailHint:
-      "アクセスが許可されたら、このメールアドレスでサインインしてクリップを表示します。",
-    requestAccessWithEmail: "メールでリクエスト",
-    requestAccessEmailRequired: "有効なメールアドレスを入力してください。",
-    requestingAccess: "アクセスをリクエスト中...",
-    accessRequested: "アクセスをリクエストしました",
-    accessRequestSent: "クリップの所有者に通知しました。",
-    accessRequestSentWithEmail:
-      "所有者に、このクリップを {{email}} と共有するよう依頼しました。",
-    accessRequestFailed:
-      "アクセスをリクエストできませんでした。もう一度お試しください。",
-    accessApprovalTitle: "アクセスを許可しました",
-    accessApprovalAlreadyTitle: "アクセスはすでに許可されています",
-    accessApprovalMessage:
-      "{{email}} はこのクリップを閲覧できるようになりました。",
-    accessApprovalAlreadyMessage:
-      "{{email}} はすでにこのクリップにアクセスできます。",
-    accessApprovalErrorTitle: "アクセスを許可できませんでした",
-    accessApprovalInvalid: "このアクセスリクエストは無効か、期限切れです。",
-    accessApprovalSignInTitle: "アクセスを許可するにはサインインしてください",
-    accessApprovalSignInMessage:
-      "このリクエストを承認するには、クリップの所有者または管理者としてサインインしてください。",
-    accessApprovalOpenClip: "クリップを開く",
-    accessApprovalSignIn: "サインイン",
-    accessApprovalLoading: "アクセスを許可しています...",
     clipUnavailable: "クリップが使用できません",
-    clipUnavailableMessage:
-      "この録音は公開されていないか、リンクが無効です。自分のクリップの場合は、サインインしてアクセスを確認してください。",
+    clipUnavailableMessage: "このクリップは現在表示できません。",
+    clipNoAccess: "このクリップへのアクセス権がありません",
+    clipMissing: "このクリップは存在しません",
+    clipInTrash: "このクリップはゴミ箱にあります",
+    clipInTrashAskOwner: "オーナーに復元を依頼してください。",
+    goToLibrary: "マイライブラリへ",
     signIn: "ログイン",
     somethingWentWrong: "何か問題が発生しました",
     pleaseTryAgain: "もう一度試してください。",
@@ -661,6 +638,11 @@ const messages = {
     couldNotRemoveEarlierAudio: "開始前の音声を削除できませんでした",
     generateNotesFailed:
       "要約を生成できませんでした。もう一度やり直してください。",
+    notesSetupTitle: "要約を生成するには Builder.io を接続してください",
+    notesSetupDescription:
+      "Clips は Builder.io を使って文字起こしから要約とアクションアイテムを作成します。無料クレジットが含まれています。",
+    notesBuilderFailed:
+      "Builder.io は接続されていますが、要約が返されませんでした。もう一度お試しください。",
     attendee_one: "{{count}} 出席者",
     attendee_other: "{{count}} 出席者",
     joinCall: "通話に参加する",
@@ -969,36 +951,10 @@ const messages = {
     saved: "保存済み",
   },
   downloadRoute: {
-    pageTitle: "ダウンロード",
-    description:
-      "システムトレイから画面を録画します。macOS、Windows、Linux 向けの自動更新デスクトップアプリです。",
-    macSublabel: "ユニバーサル (Apple Silicon + Intel)",
-    windowsSublabel: "64 ビット MSI インストーラー",
-    downloadFor: "翻訳済み: Download for {{platform}}",
-    downloadStarted: "ダウンロードを開始しました",
-    downloadAgain: "うまくいきませんでしたか？もう一度ダウンロード",
-    alsoFor: "{{platform}}でもご利用いただけます",
+    pageTitle: "Agent-Native デスクトップアプリをダウンロード",
+    downloadFor: "{{platform}} 用をダウンロード",
     backToLibrary: "ライブラリに戻る",
-    clipsDesktop: "Clips をダウンロード",
-    stable: "安定版",
-    nightly: "Nightly",
-    allPlatforms: "すべてのプラットフォーム",
-    releaseChannel: "リリースチャンネル",
-    switchToNightly: "Nightly ビルドに切り替え",
-    switchToStable: "安定版ビルドに切り替え",
-    retry: "再試行",
-    mountError:
-      "Clips のワークスペース内のパスを特定できませんでした。ワークスペース管理者にアプリのマウント設定を確認してもらってください。",
-    heroDescription:
-      "画面、カメラ、画面+カメラのメニューバーレコーダー。ワンクリックで開始、ドラッグ可能なカメラバブル、停止時のインスタント共有リンク。",
-    versionReleased: "バージョン {{version}} — リリースされた {{date}}",
-    version: "バージョン{{version}}",
-    manifestError:
-      "リリース マニフェストを読み込めませんでした。もう一度お試しください。",
-    loadingRelease: "最新リリースを読み込んでいます…",
     chromeTitle: "ブラウザログ用のChrome拡張子",
-    chromeDescription:
-      "録画と編集されたコンソールが必要な場合、および起動元のタブから診断/フェッチ/XHR 診断が必要な場合は、この拡張機能を使用します。デスクトップ アプリは今でも最もスムーズな日常のレコーダーです。",
     installChrome: "Chrome拡張機能をインストールする",
     chromePending: "Chrome Web Store URL 保留中",
   },
@@ -1173,6 +1129,7 @@ const messages = {
     visibilityDescription:
       "あなたが作成する録画に適用されます。録画ごとに変更できます。",
     useOrgDefault: "{{org}} のデフォルトを使用 ({{visibility}})",
+    enforceOrgDefault: "メンバーが独自のデフォルトを設定できないようにする",
     useDefault: "デフォルトを使用 ({{visibility}})",
     transcriptExport: "文字起こしのエクスポート",
     logoDescription: "共有メールと公開クリップページに表示されます。",
@@ -1324,11 +1281,9 @@ const messages = {
     transcript: "文字起こし",
     transcriptYes: "文字起こしあり",
     transcriptNo: "文字起こしなし",
-    items: "クリップ",
     matchCount_one: "{{count}} 件のクリップが一致",
     matchCount_other: "{{count}} 件のクリップが一致",
-    showCount_one: "{{count}} 件のクリップを表示",
-    showCount_other: "{{count}} 件のクリップを表示",
+    showingWhere: "次の条件に合うクリップを表示",
     emptyTitle: "これらのフィルターに一致するクリップはありません",
     emptyBody:
       "フィルターを変更またはクリアすると、ほかのクリップが表示されます。",
@@ -1388,6 +1343,8 @@ const messages = {
     connectStorage:
       "録画を結合する前に Builder.io ストレージ（無料プランのストレージと AI）または S3 互換ストレージを使用してください。",
     created: "結合録画を作成しました",
+    timeout:
+      "録画の結合がタイムアウトしました。録画を短くするか、もう一度お試しください。",
     failed: "録画の結合に失敗しました",
     noOtherRecordings: "他に利用できる録画はありません。",
     combineOrder: "結合順序",
@@ -1452,6 +1409,21 @@ const messages = {
     unresolve: "再開",
     delete: "削除",
     moreActions: "{{author}}のコメントのその他の操作",
+    addEmoji: "絵文字を追加",
+    mention: "メンションする",
+    noMatchingMembers: "一致する組織メンバーはいません。",
+    format: {
+      toolbar: "書式",
+      bold: "太字",
+      italic: "斜体",
+      strike: "取り消し線",
+      code: "コード",
+      link: "リンク",
+      linkField: "リンクのアドレス",
+      linkPlaceholder: "リンクを貼り付け",
+      applyLink: "リンクを適用",
+      removeLink: "リンクを削除",
+    },
   },
   shareMeeting: {
     pageTitle: "会議メモ · Clips",
@@ -1797,8 +1769,7 @@ const messages = {
     chromeDescription: "Chrome 拡張機能でブラウザのタブをキャプチャします。",
     chromePendingDescription:
       "Browser logs option is ready, pending the Chrome Web Store URL. (ローカライズ済み)",
-    desktopTitle: "Desktop app (ローカライズ済み)",
-    desktopDescription: "グローバルショートカットとシステム音声で録画します。",
+    desktopTitle: "Agent-Native デスクトップアプリ",
     openDesktopApp: "Open desktop app (ローカライズ済み)",
   },
   editableTitle: {
@@ -1942,6 +1913,7 @@ const messages = {
       "Fix camera access or switch to Screen mode before recording. (ローカライズ済み)",
     captureSource: "Capture source (ローカライズ済み)",
     selectedSurface: "{{surface}} selected (ローカライズ済み)",
+    captureFrameRate: "キャプチャのフレームレート",
     change: "Change (ローカライズ済み)",
     audioAndCamera: "Audio & camera (ローカライズ済み)",
     audio: "Audio (ローカライズ済み)",

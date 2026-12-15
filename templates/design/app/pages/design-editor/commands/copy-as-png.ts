@@ -1,5 +1,5 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import {
   browserDesignExportErrorType,
@@ -40,7 +40,10 @@ export async function runCopyAsPng({
       status: "failed",
       errorType: "unsupported",
     });
-    toast.error(t("designEditor.toasts.pngClipboardUnsupported"));
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.pngClipboardUnsupported"),
+    });
     return;
   }
 
@@ -49,7 +52,7 @@ export async function runCopyAsPng({
   try {
     const pngBlob = renderPngBlob({ scope });
     await copyPngPromiseToClipboard(pngBlob);
-    toast.success(t("designEditor.toasts.pngCopied"));
+    toast.add({ type: "success", title: t("designEditor.toasts.pngCopied") });
     trackBrowserDesignExported("png_copy", {
       ...exportTracking,
       status: "completed",
@@ -67,7 +70,7 @@ export async function runCopyAsPng({
           : error.code === "unsupported"
             ? "designEditor.toasts.pngClipboardUnsupported"
             : "designEditor.toasts.pngClipboardWriteError";
-      toast.error(t(key));
+      toast.add({ type: "error", title: t(key) });
     } else {
       showRasterCaptureError(error);
     }

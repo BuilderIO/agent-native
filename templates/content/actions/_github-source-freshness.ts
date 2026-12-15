@@ -148,7 +148,14 @@ async function statusChanged(link: GitHubLink) {
 }
 
 export function githubSyncChangedRows(result: GitHubSyncResult) {
-  return result.created + result.updated + result.renamed + result.trashed > 0;
+  return (
+    result.created +
+      result.updated +
+      result.renamed +
+      result.trashed +
+      result.conflicted >
+    0
+  );
 }
 
 /**
@@ -198,6 +205,7 @@ async function syncBeforeRead(link: GitHubLink | undefined) {
     result = await syncGitHubSource({
       sourceId: link.sourceId,
       budgetMs: READ_SYNC_BUDGET_MS,
+      trigger: "read",
     });
     if (result.state === "busy") {
       // Another read or the background sync is checking GitHub. Wait for it

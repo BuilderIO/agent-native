@@ -9,8 +9,6 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  extractDocumentColorPalette,
-  paletteColorValue,
   replaceSelectionColorsInHtml,
   selectionColorValues,
 } from "./document-colors";
@@ -39,31 +37,8 @@ const HTML = [
 
 const scope = [{ fileId: "f", content: HTML, wholeDocument: true }];
 
+// oracle-change: the document palette and paletteColorValue were deleted as dead code; wide-gamut selection colors keep their tests
 describe("document and selection colors", () => {
-  it("lists a color outside sRGB as authored, never as its sRGB fallback", () => {
-    const palette = extractDocumentColorPalette([{ id: "f", content: HTML }]);
-    expect(palette).toContain(WIDE_A);
-    expect(palette).toContain(WIDE_B);
-    expect(palette).toContain(P3_RED);
-  });
-
-  it("lists a wide-notation color that sits inside sRGB as the hex it is", () => {
-    const palette = extractDocumentColorPalette([{ id: "f", content: HTML }]);
-    expect(palette).toContain("#FF0000");
-    expect(palette).not.toContain("oklch(0.627955 0.257683 29.234)");
-  });
-
-  it("keeps the real hex #00C248 separate from the wide colors that fall back to it", () => {
-    const palette = extractDocumentColorPalette([{ id: "f", content: HTML }]);
-    expect(palette.filter((value) => value === "#00C248")).toHaveLength(1);
-    expect(palette).toContain(WIDE_A);
-  });
-
-  it("leaves a fully transparent wide color out of the palette", () => {
-    const palette = extractDocumentColorPalette([{ id: "f", content: HTML }]);
-    expect(palette.some((value) => value.includes("/ 0)"))).toBe(false);
-  });
-
   it("shows selection colors as authored and counts two wide colors with one fallback as two", () => {
     const values = selectionColorValues([], scope).map(({ value }) => value);
     expect(values).toContain(WIDE_A);
@@ -94,12 +69,6 @@ describe("document and selection colors", () => {
     expect(next).toContain("background-color: #123456");
     expect(next).toContain(`background-color: ${WIDE_A}`);
     expect(next).toContain(`background-color: ${WIDE_B}`);
-  });
-
-  it("keeps a wide color as written in the palette and an sRGB color as hex", () => {
-    expect(paletteColorValue(WIDE_A)).toBe(WIDE_A);
-    expect(paletteColorValue("rgb(10, 107, 214)")).toBe("#0a6bd6");
-    expect(paletteColorValue("oklch(0.7 0.3)")).toBeNull();
   });
 });
 

@@ -55,6 +55,14 @@ export const PRIVATE_WRITE_TOOL_OUTCOME_UNKNOWN_MESSAGE =
   "I stopped before running a write action again because an earlier attempt may have already saved changes and I could not confirm the result. Check what was saved before retrying.";
 
 export const PRIVATE_SAFE_ERROR_MESSAGES: Readonly<Record<string, string>> = {
+  [RUN_STREAM_ENDED_ERROR_CODE]: RUN_STREAM_ENDED_MESSAGE,
+  [AGENT_RUN_NO_OUTPUT_ERROR_CODE]: AGENT_RUN_NO_OUTPUT_MESSAGE,
+  run_timeout: RUN_TIMEOUT_MESSAGE,
+  loop_limit: RUN_LOOP_LIMIT_MESSAGE,
+  no_progress: RUN_NO_PROGRESS_MESSAGE,
+  gateway_timeout: RUN_GATEWAY_TIMEOUT_MESSAGE,
+  network_interrupted: RUN_NETWORK_INTERRUPTED_MESSAGE,
+  rate_limited: RUN_RATE_LIMITED_MESSAGE,
   [PRIVATE_HISTORY_UNRECOVERABLE_ERROR_CODE]:
     PRIVATE_HISTORY_UNRECOVERABLE_MESSAGE,
   [TOOL_CALL_JOURNAL_UNREADABLE_ERROR_CODE]:
@@ -144,4 +152,28 @@ export class IncompleteAgentRunError extends EngineError {
     });
     this.usage = { ...usage };
   }
+}
+
+/**
+ * The closing message for a run that stops with work unfinished. Without it
+ * the thread ends on a tool card and a generic banner, and the user cannot
+ * tell which steps ran. Names tools only, never their input or output.
+ */
+export function stoppedRunSummary(input: {
+  completedTools: readonly string[];
+  failedTools: readonly string[];
+  reason: string;
+}): string {
+  const names = (tools: readonly string[]) => [...new Set(tools)].join(", ");
+  const lines = [`I stopped before finishing. ${input.reason}`];
+  if (input.completedTools.length > 0) {
+    lines.push(`Completed: ${names(input.completedTools)}.`);
+  }
+  if (input.failedTools.length > 0) {
+    lines.push(`Failed: ${names(input.failedTools)}.`);
+  }
+  lines.push(
+    'Not done: every step of your request after these, including any remaining actions and the final summary. Reply "continue" and I will pick up from the completed steps.',
+  );
+  return lines.join("\n\n");
 }

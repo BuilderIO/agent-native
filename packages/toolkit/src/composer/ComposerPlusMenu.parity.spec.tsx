@@ -6,8 +6,8 @@ import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { TooltipProvider } from "../ui/base-ui/tooltip.js";
 import { Dialog, DialogContent, DialogTitle } from "../ui/dialog.js";
-import { TooltipProvider } from "../ui/tooltip.js";
 import { mergeComposerMenuItems } from "./ComposerPlusMenu.js";
 import { PromptComposer, type PromptComposerProps } from "./PromptComposer.js";
 import type { PromptComposerSubmitOptions } from "./PromptComposer.js";

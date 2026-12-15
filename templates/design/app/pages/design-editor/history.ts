@@ -9,6 +9,7 @@ import type { ElementInfo } from "@/components/design/types";
 
 import type { DesignDataOperation } from "./data-operations";
 import { undoRedoOrderKind, type UndoRedoOrderKind } from "./editor-state";
+import { frameGeometryEquals } from "./geometry-persistence";
 import { captureHistorySelectionSources } from "./history-identity";
 
 export const MAX_DESIGN_UNDO_STACK = 50;
@@ -504,9 +505,10 @@ export function applyGeometryHistoryDiff(
 ): CanvasFrameGeometryById {
   const from = direction === "undo" ? entry.after : entry.before;
   const to = direction === "undo" ? entry.before : entry.after;
-  const touchedIds = new Set([...Object.keys(from), ...Object.keys(to)]);
+  const frameIds = new Set([...Object.keys(from), ...Object.keys(to)]);
   const next = { ...currentGeometry };
-  for (const frameId of touchedIds) {
+  for (const frameId of frameIds) {
+    if (frameGeometryEquals(from[frameId], to[frameId])) continue;
     const target = to[frameId];
     if (target) {
       next[frameId] = target;

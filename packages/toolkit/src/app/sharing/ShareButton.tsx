@@ -72,8 +72,8 @@ import type {
   Ref,
   UIEvent as ReactUIEvent,
 } from "react";
-import { toast } from "sonner";
 
+import { toast } from "../shared/toast.js";
 import { AccessRequestsSection } from "./AccessRequestsSection.js";
 import {
   agentLinkExpiresAt,
@@ -286,6 +286,7 @@ type OrgMemberSearch = ShareButtonOrgMemberSearch;
 type Share = ShareButtonShare;
 
 const STAGED_EMAIL = /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/;
+const USER_SHARE_PRINCIPAL = /^[^\s@]+@[^\s@]+$/;
 const BUTTON_BASE =
   "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0";
 const SHARE_SECTION_LABEL = "text-xs font-medium text-muted-foreground";
@@ -674,6 +675,7 @@ export function ShareButton(props: ShareButtonProps) {
       <PopoverContent
         align="end"
         sideOffset={6}
+        aria-label={triggerLabel}
         {...(props.popoverProps ?? {})}
         data-agent-native-share-overlay=""
         className={cn(
@@ -1380,14 +1382,17 @@ export function SharePeopleInvite({
     groupSuggestions,
     agentSuggestions,
     selectGroup,
+    selectedGroup,
     selectedAgent,
     selectAgent,
     handleAdd,
     data,
   } = controller;
-  const hasInvitees = stagedInvites
-    ? staged.length > 0
-    : inviteEmail.trim().length > 0;
+  const canAddTyped =
+    selectedGroup !== null ||
+    selectedAgent !== null ||
+    USER_SHARE_PRINCIPAL.test(inviteEmail.trim());
+  const hasInvitees = stagedInvites ? staged.length > 0 : canAddTyped;
   const stage = (email: string) => {
     const next = email.trim().toLowerCase();
     if (!STAGED_EMAIL.test(next)) return false;
@@ -1433,7 +1438,8 @@ export function SharePeopleInvite({
                 if (shareError) setShareError(null);
               }}
               onSubmit={() => {
-                if (!stagedInvites || !stage(inviteEmail)) handleAdd();
+                if (stagedInvites && stage(inviteEmail)) return;
+                if (canAddTyped) handleAdd();
               }}
               leading={
                 staged.length > 0

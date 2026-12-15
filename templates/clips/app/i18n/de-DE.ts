@@ -255,7 +255,7 @@ const messages = {
     noSpaces: "Bringt eure Clips an einem Ort zusammen",
     noSpacesAdminCta:
       "Bitte einen Organisationsadmin, den ersten Bereich anzulegen.",
-    desktopCta: "Desktop-App laden",
+    desktopCta: "Agent-Native-Desktop-App",
     desktopTitle: "Hol dir die Clips-Desktop-App.",
     desktopBody:
       "Nimm über die Menüleiste auf, nutze ein globales Tastenkürzel und automatische Updates.",
@@ -389,6 +389,17 @@ const messages = {
     noAccess: "Möglicherweise haben Sie keinen Zugriff auf diesen Clip.",
     backToLibrary: "Zurück zur Bibliothek",
     sharedWithYou: "Mit Ihnen geteilt",
+    motionCaptureRequested: "Bewegungsaufnahme angefordert",
+    captureTrackReported: "Spur meldet {{fps}} fps",
+    captureRateMeasured: "Gemessen: {{fps}} fps",
+    captureRateUnverified: "Bildrate nicht verifiziert",
+    captureMarkers: "Aufnahmemarkierungen",
+    captureMarkerActionIntent: "Aktionsabsicht",
+    captureMarkerObservedEndpoint: "Beobachteter Endpunkt",
+    captureMarkerNote: "Notiz",
+    captureMarkerUnmapped: "Nicht zugeordnet",
+    captureMarkerUncertainty: "±{{milliseconds}} ms",
+    seekToCaptureMarker: "Zu {{label}} bei {{timestamp}} springen",
     storageStillDisconnected: "Der Speicher ist immer noch nicht verbunden",
     finishBuilderOrS3:
       "Nutze Builder.io-Speicher oder konfiguriere S3-kompatiblen Speicher und versuche es erneut.",
@@ -530,47 +541,13 @@ const messages = {
     linkExpired: "Link abgelaufen",
     linkExpiredMessage:
       "Der Ersteller hat für diesen Freigabelink ein Ablaufdatum festgelegt.",
-    privateClip: "Privater Clip",
-    privateClipMessage:
-      "Dieser Clip ist privat. Fordern Sie Zugriff an, und der Eigentümer wird benachrichtigt.",
-    privateClipSignedOutMessage:
-      "Dieser Clip ist privat. Melden Sie sich an oder geben Sie Ihre E-Mail-Adresse ein, um Zugriff anzufordern.",
-    requestAccess: "Zugriff anfordern",
-    requestAccessDialogTitle: "Zugriff anfordern",
-    requestAccessDialogDescription:
-      "Wählen Sie, woran der Eigentümer Sie beim Teilen dieses Clips erkennen soll.",
-    requestAccessSignIn: "Anmelden oder registrieren",
-    requestAccessOr: "oder",
-    requestAccessEmailLabel: "E-Mail-Adresse",
-    requestAccessEmailPlaceholder: "you@example.com",
-    requestAccessEmailHint:
-      "Melden Sie sich nach der Freigabe mit dieser E-Mail-Adresse an, um den Clip anzusehen.",
-    requestAccessWithEmail: "Per E-Mail Zugriff anfordern",
-    requestAccessEmailRequired: "Geben Sie eine gültige E-Mail-Adresse ein.",
-    requestingAccess: "Zugriff wird angefordert...",
-    accessRequested: "Zugriff angefordert",
-    accessRequestSent: "Der Eigentümer des Clips wurde benachrichtigt.",
-    accessRequestSentWithEmail:
-      "Der Eigentümer wurde gebeten, diesen Clip mit {{email}} zu teilen.",
-    accessRequestFailed:
-      "Zugriff konnte nicht angefordert werden. Versuchen Sie es erneut.",
-    accessApprovalTitle: "Zugriff gewährt",
-    accessApprovalAlreadyTitle: "Zugriff bereits gewährt",
-    accessApprovalMessage: "{{email}} kann diesen Clip jetzt ansehen.",
-    accessApprovalAlreadyMessage:
-      "{{email}} hat bereits Zugriff auf diesen Clip.",
-    accessApprovalErrorTitle: "Zugriff konnte nicht gewährt werden",
-    accessApprovalInvalid:
-      "Diese Zugriffsanfrage ist ungültig oder abgelaufen.",
-    accessApprovalSignInTitle: "Anmelden, um Zugriff zu gewähren",
-    accessApprovalSignInMessage:
-      "Melden Sie sich als Clip-Eigentümer oder Admin an, um diese Anfrage zu genehmigen.",
-    accessApprovalOpenClip: "Clip öffnen",
-    accessApprovalSignIn: "Anmelden",
-    accessApprovalLoading: "Zugriff wird gewährt...",
     clipUnavailable: "Clip nicht verfügbar",
-    clipUnavailableMessage:
-      "Diese Aufzeichnung ist nicht öffentlich oder der Link ist ungültig. Wenn es sich um Ihren Clip handelt, melden Sie sich an, um den Zugriff zu überprüfen.",
+    clipUnavailableMessage: "Dieser Clip kann gerade nicht angezeigt werden.",
+    clipNoAccess: "Du hast keinen Zugriff auf diesen Clip",
+    clipMissing: "Dieser Clip existiert nicht",
+    clipInTrash: "Dieser Clip ist im Papierkorb",
+    clipInTrashAskOwner: "Bitte den Eigentümer, ihn wiederherzustellen.",
+    goToLibrary: "Zu meiner Bibliothek",
     signIn: "Anmelden",
     somethingWentWrong: "Etwas ist schief gelaufen",
     pleaseTryAgain: "Bitte versuchen Sie es erneut.",
@@ -682,6 +659,11 @@ const messages = {
     couldNotRemoveEarlierAudio: "Früherer Ton konnte nicht entfernt werden",
     generateNotesFailed:
       "Zusammenfassung konnte nicht generiert werden. Versuchen Sie es erneut.",
+    notesSetupTitle: "Verbinde Builder.io, um die Zusammenfassung zu erstellen",
+    notesSetupDescription:
+      "Clips erstellt die Zusammenfassung und die Aufgaben aus deinem Transkript mit Builder.io. Kostenlose Credits sind enthalten.",
+    notesBuilderFailed:
+      "Builder.io ist verbunden, hat aber keine Zusammenfassung zurückgegeben. Versuche es erneut.",
     attendee_one: "{{count}}-Teilnehmer",
     attendee_other: "{{count}}-Teilnehmer",
     joinCall: "Nehmen Sie am Anruf teil",
@@ -990,36 +972,10 @@ const messages = {
     saved: "Gespeichert",
   },
   downloadRoute: {
-    pageTitle: "Laden Sie Clips Desktop herunter",
-    description:
-      "Zeichnen Sie Ihren Bildschirm über die Systemleiste auf. Automatisch aktualisierende Desktop-App für macOS, Windows und Linux.",
-    macSublabel: "Universell (Apple Silicon + Intel)",
-    windowsSublabel: "64-Bit-MSI-Installationsprogramm",
-    downloadFor: "Herunterladen für {{platform}}",
-    downloadStarted: "Download gestartet",
-    downloadAgain: "Hat es nicht funktioniert? Erneut herunterladen",
-    alsoFor: "Auch verfügbar für {{platform}}",
+    pageTitle: "Agent-Native-Desktop-App herunterladen",
+    downloadFor: "Download für {{platform}}",
     backToLibrary: "Zurück zur Bibliothek",
-    clipsDesktop: "Clips herunterladen",
-    stable: "Stabil",
-    nightly: "Nightly",
-    allPlatforms: "Alle Plattformen",
-    releaseChannel: "Release-Kanal",
-    switchToNightly: "Zu Nightly-Builds wechseln",
-    switchToStable: "Zu stabilen Builds wechseln",
-    retry: "Erneut versuchen",
-    mountError:
-      "Clips konnte seinen Pfad im Workspace nicht ermitteln. Bitte den Workspace-Administrator, die App-Pfadkonfiguration zu prüfen.",
-    heroDescription:
-      "Ein Menüleisten-Recorder für Bildschirm, Kamera und Bildschirm + Kamera. Ein-Klick-Start, verschiebbare Kamerablase, Link zum sofortigen Teilen, wenn Sie anhalten.",
-    versionReleased: "Version {{version}} – veröffentlicht {{date}}",
-    version: "Übersetzt: Version {{version}}",
-    manifestError:
-      "Das Release-Manifest konnte nicht geladen werden. Versuchen Sie es erneut.",
-    loadingRelease: "Neueste Version wird geladen…",
     chromeTitle: "Chrome-Erweiterung für Browserprotokolle",
-    chromeDescription:
-      "Verwenden Sie die Erweiterung, wenn Sie eine Aufzeichnung sowie eine redigierte Konsole und Fetch/XHR-Diagnose von der Registerkarte wünschen, von der aus Sie starten. Die Desktop-App ist immer noch der flüssigste Alltagsrekorder.",
     installChrome: "Installieren Sie die Erweiterung Chrome",
     chromePending: "Chrome Web Store URL ausstehend",
   },
@@ -1198,6 +1154,7 @@ const messages = {
     visibilityDescription:
       "Gilt für Aufnahmen, die du erstellst. Du kannst sie bei jeder Aufnahme ändern.",
     useOrgDefault: "Standard von {{org}} verwenden ({{visibility}})",
+    enforceOrgDefault: "Mitglieder können keinen eigenen Standard festlegen",
     useDefault: "Standard verwenden ({{visibility}})",
     transcriptExport: "Transkript-Export",
     logoDescription:
@@ -1353,11 +1310,9 @@ const messages = {
     transcript: "Transkript",
     transcriptYes: "Mit Transkript",
     transcriptNo: "Ohne Transkript",
-    items: "Clips",
     matchCount_one: "{{count}} Clip passt",
     matchCount_other: "{{count}} Clips passen",
-    showCount_one: "{{count}} Clip anzeigen",
-    showCount_other: "{{count}} Clips anzeigen",
+    showingWhere: "Angezeigt werden Clips, bei denen",
     emptyTitle: "Keine Clips passen zu diesen Filtern",
     emptyBody:
       "Ändere die Filter oder setze sie zurück, um mehr Clips zu sehen.",
@@ -1419,6 +1374,8 @@ const messages = {
     connectStorage:
       "Nutze Builder.io-Speicher (Speicher und KI im kostenlosen Tarif) oder S3-kompatiblen Speicher, bevor du Aufnahmen zusammenfügst.",
     created: "Zusammengefügte Aufzeichnung erstellt",
+    timeout:
+      "Das Zusammenfügen der Aufzeichnungen hat zu lange gedauert. Versuche kürzere Aufzeichnungen oder starte es erneut.",
     failed: "Aufzeichnungen konnten nicht zusammengefügt werden",
     noOtherRecordings: "Keine anderen Aufzeichnungen verfügbar.",
     combineOrder: "Reihenfolge kombinieren",
@@ -1484,6 +1441,21 @@ const messages = {
     unresolve: "Wieder öffnen",
     delete: "Löschen",
     moreActions: "Weitere Aktionen für den Kommentar von {{author}}",
+    addEmoji: "Emoji hinzufügen",
+    mention: "Jemanden erwähnen",
+    noMatchingMembers: "Keine passenden Organisationsmitglieder.",
+    format: {
+      toolbar: "Formatierung",
+      bold: "Fett",
+      italic: "Kursiv",
+      strike: "Durchgestrichen",
+      code: "Als Code formatieren",
+      link: "Verlinken",
+      linkField: "Linkadresse",
+      linkPlaceholder: "Link einfügen",
+      applyLink: "Link übernehmen",
+      removeLink: "Link entfernen",
+    },
   },
   shareMeeting: {
     pageTitle: "Meeting-Notizen · Clips",
@@ -1831,8 +1803,7 @@ const messages = {
     chromeDescription: "Nimm Browser-Tabs mit der Chrome-Erweiterung auf.",
     chromePendingDescription:
       "Browser logs option is ready, pending the Chrome Web Store URL. (Lokalisiert)",
-    desktopTitle: "Desktop app (Lokalisiert)",
-    desktopDescription: "Nimm mit globalen Tastenkürzeln und Systemaudio auf.",
+    desktopTitle: "Agent-Native-Desktop-App",
     openDesktopApp: "Open desktop app (Lokalisiert)",
   },
   editableTitle: {
@@ -1978,6 +1949,7 @@ const messages = {
       "Fix camera access or switch to Screen mode before recording. (Lokalisiert)",
     captureSource: "Capture source (Lokalisiert)",
     selectedSurface: "{{surface}} selected (Lokalisiert)",
+    captureFrameRate: "Aufnahmebildrate",
     change: "Change (Lokalisiert)",
     audioAndCamera: "Audio & camera (Lokalisiert)",
     audio: "Audio (Lokalisiert)",

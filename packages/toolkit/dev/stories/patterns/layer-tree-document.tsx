@@ -33,7 +33,13 @@ export function LargeDocumentPanel({
     }).flat();
   });
   return (
-    <div className="max-w-80">
+    <div className="w-80 max-w-full rounded-card border border-line py-1">
+      <div className="flex items-center justify-between gap-3 border-b border-line px-3 py-2">
+        <h2 className="type-label">Document layers</h2>
+        <span className="text-xs text-fg-muted">
+          {nested ? "10,000 levels" : "100 sections"}
+        </span>
+      </div>
       <LayerTree
         aria-label="Document layers"
         viewportHeight={windowed ? 384 : undefined}

@@ -1,24 +1,41 @@
-export function isRadixOverlayOpen(wrapperEl: Element): boolean {
-  if (wrapperEl.hasAttribute("data-agent-native-tooltip")) return false;
-  const isOpenState = (el: Element) =>
-    el.getAttribute("data-state") !== "closed";
-  const stateful = wrapperEl.querySelectorAll("[data-state]");
-  if (stateful.length > 0) {
-    const allTooltips = Array.from(stateful).every((content) =>
-      content.hasAttribute("data-agent-native-tooltip"),
-    );
-    if (allTooltips) return false;
-    if (wrapperEl.hasAttribute("data-state")) {
-      return isOpenState(wrapperEl);
-    }
-    return Array.from(stateful).some(
-      (content) =>
-        !content.hasAttribute("data-agent-native-tooltip") &&
-        isOpenState(content),
-    );
+export const OVERLAY_POPUP_SELECTOR =
+  '[role="menu"], [role="listbox"], [role="dialog"], [role="alertdialog"], [data-slot="popover-content"]';
+
+export const OVERLAY_STATE_ATTRIBUTES = ["data-open", "data-closed", "hidden"];
+
+export function isOverlayPopupOpen(popup: Element): boolean {
+  return (
+    popup.hasAttribute("data-open") &&
+    !popup.hasAttribute("data-design-canvas-passthrough") &&
+    !popup.hasAttribute("data-closed") &&
+    !popup.hasAttribute("hidden") &&
+    popup.getAttribute("aria-hidden") !== "true"
+  );
+}
+
+export function hasOpenOverlay(root: ParentNode = document): boolean {
+  return Array.from(root.querySelectorAll(OVERLAY_POPUP_SELECTOR)).some(
+    isOverlayPopupOpen,
+  );
+}
+
+export function isArrowKeyOwnedByTarget(event: KeyboardEvent) {
+  if (!(event.target instanceof Element)) return false;
+  if (
+    event.target.closest(
+      '[data-review-click-plane],[role="separator"],[role="slider"],[role="tablist"],[role="radiogroup"]',
+    )
+  ) {
+    return true;
   }
-  if (wrapperEl.hasAttribute("data-state")) {
-    return isOpenState(wrapperEl);
+  if (event.shiftKey || event.altKey || event.ctrlKey || event.metaKey) {
+    return false;
   }
-  return true;
+  const expanded = event.target
+    .closest('[role="treeitem"]')
+    ?.getAttribute("aria-expanded");
+  return (
+    (event.key === "ArrowRight" && expanded === "false") ||
+    (event.key === "ArrowLeft" && expanded === "true")
+  );
 }

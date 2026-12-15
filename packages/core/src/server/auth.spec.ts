@@ -1,6 +1,14 @@
 import crypto from "node:crypto";
 
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import {
+  describe,
+  it,
+  expect,
+  vi,
+  beforeAll,
+  beforeEach,
+  afterEach,
+} from "vitest";
 
 import { createTestPglite } from "../a2a/test-pglite.js";
 import {
@@ -59,18 +67,9 @@ const AUTH_PUBLIC_PATHS_REGISTRY_KEY = Symbol.for(
   "@agent-native/core/auth.publicPaths",
 );
 
-const READY_EMAIL_READINESS = { status: "ready", provider: "resend" } as const;
 const MISSING_EMAIL_READINESS = {
   status: "not-configured",
   provider: "dev",
-} as const;
-const MISCONFIGURED_EMAIL_READINESS = {
-  status: "misconfigured",
-  provider: "sendgrid",
-} as const;
-const UNAVAILABLE_EMAIL_READINESS = {
-  status: "unavailable",
-  provider: "unknown",
 } as const;
 
 vi.mock("../db/ddl-guard.js", () => ({
@@ -98,6 +97,11 @@ function readAuthPageData(html: string): Record<string, unknown> {
 describe("server/auth", () => {
   let originalEnv: NodeJS.ProcessEnv;
 
+  beforeAll(async () => {
+    await import("./auth.js");
+    vi.resetModules();
+  }, 120_000);
+
   beforeEach(() => {
     originalEnv = { ...process.env };
     clearAuthPublicPathRegistry();
@@ -115,6 +119,7 @@ describe("server/auth", () => {
     vi.doUnmock("../org/auth-policy.js");
     vi.doUnmock("../org/workspace-app-access.js");
     vi.doUnmock("./embed-session.js");
+    vi.doUnmock("./desktop-sso.js");
     vi.doUnmock("./framework-request-handler.js");
     vi.doUnmock("@agent-native/core/action");
     vi.doUnmock("@agent-native/core/server");
@@ -126,198 +131,7 @@ describe("server/auth", () => {
     vi.resetModules();
   });
 
-  describe("shouldSkipEmailVerification", () => {
-    it("is enabled by default in development and test", async () => {
-      vi.stubEnv("NODE_ENV", "development");
-      const { shouldSkipEmailVerification } =
-        await import("./better-auth-instance.js");
-
-      expect(shouldSkipEmailVerification()).toBe(true);
-
-      vi.stubEnv("NODE_ENV", "test");
-      expect(shouldSkipEmailVerification()).toBe(true);
-    }, 15_000);
-
-    it("is disabled by default in production", async () => {
-      vi.stubEnv("NODE_ENV", "production");
-      const { shouldSkipEmailVerification } =
-        await import("./better-auth-instance.js");
-
-      expect(shouldSkipEmailVerification()).toBe(false);
-    }, 15_000);
-
-    it("does not control hosted deploy-preview signup policy", async () => {
-      vi.stubEnv("NODE_ENV", "production");
-      vi.stubEnv("AGENT_NATIVE_BUILD_DEPLOY_CONTEXT", "deploy-preview");
-      vi.stubEnv("AUTH_SKIP_EMAIL_VERIFICATION", "1");
-      const { resolveEmailPasswordAuthPolicy, shouldSkipEmailVerification } =
-        await import("./better-auth-instance.js");
-
-      expect(shouldSkipEmailVerification()).toBe(true);
-      expect(resolveEmailPasswordAuthPolicy(READY_EMAIL_READINESS)).toEqual({
-        requireEmailVerification: true,
-        disableSignUp: false,
-      });
-      expect(resolveEmailPasswordAuthPolicy(MISSING_EMAIL_READINESS)).toEqual({
-        requireEmailVerification: false,
-        disableSignUp: false,
-      });
-    }, 15_000);
-
-    it("requires verification in hosted production despite the skip flag", async () => {
-      vi.stubEnv("NODE_ENV", "production");
-      vi.stubEnv("AUTH_SKIP_EMAIL_VERIFICATION", "1");
-      const { resolveEmailPasswordAuthPolicy } =
-        await import("./better-auth-instance.js");
-
-      expect(resolveEmailPasswordAuthPolicy(READY_EMAIL_READINESS)).toEqual({
-        requireEmailVerification: true,
-        disableSignUp: false,
-      });
-      expect(resolveEmailPasswordAuthPolicy(MISSING_EMAIL_READINESS)).toEqual({
-        requireEmailVerification: false,
-        disableSignUp: false,
-      });
-    }, 15_000);
-
-    it("is enabled by AUTH_SKIP_EMAIL_VERIFICATION=1", async () => {
-      vi.stubEnv("AUTH_SKIP_EMAIL_VERIFICATION", "1");
-      const { shouldSkipEmailVerification } =
-        await import("./better-auth-instance.js");
-
-      expect(shouldSkipEmailVerification()).toBe(true);
-    }, 15_000);
-
-    it("treats blank, false, and 0 as disabled", async () => {
-      const { shouldSkipEmailVerification } =
-        await import("./better-auth-instance.js");
-
-      vi.stubEnv("AUTH_SKIP_EMAIL_VERIFICATION", "");
-      expect(shouldSkipEmailVerification()).toBe(false);
-
-      vi.stubEnv("AUTH_SKIP_EMAIL_VERIFICATION", "false");
-      expect(shouldSkipEmailVerification()).toBe(false);
-
-      vi.stubEnv("AUTH_SKIP_EMAIL_VERIFICATION", "0");
-      expect(shouldSkipEmailVerification()).toBe(false);
-    }, 15_000);
-  });
-
-  describe("auth.requireEmailVerification", () => {
-    afterEach(async () => {
-      const { resetAppConfigForTests } = await import("../app-config/index.js");
-      resetAppConfigForTests();
-    });
-
-    it("turns verification off in hosted production when declared false", async () => {
-      vi.stubEnv("NODE_ENV", "production");
-      vi.stubEnv("AUTH_REQUIRE_EMAIL_VERIFICATION", "0");
-      const { resolveEmailPasswordAuthPolicy } =
-        await import("./better-auth-instance.js");
-
-      expect(resolveEmailPasswordAuthPolicy(READY_EMAIL_READINESS)).toEqual({
-        requireEmailVerification: false,
-        disableSignUp: false,
-      });
-    }, 15_000);
-
-    it("also lifts the hosted no-email signup lock, since it is the same decision", async () => {
-      vi.stubEnv("NODE_ENV", "production");
-      vi.stubEnv("AUTH_REQUIRE_EMAIL_VERIFICATION", "0");
-      const { resolveEmailPasswordAuthPolicy } =
-        await import("./better-auth-instance.js");
-
-      expect(resolveEmailPasswordAuthPolicy(MISSING_EMAIL_READINESS)).toEqual({
-        requireEmailVerification: false,
-        disableSignUp: false,
-      });
-    }, 15_000);
-
-    it("outranks AUTH_SKIP_EMAIL_VERIFICATION in local development", async () => {
-      vi.stubEnv("NODE_ENV", "development");
-      vi.stubEnv("AUTH_SKIP_EMAIL_VERIFICATION", "1");
-      vi.stubEnv("AUTH_REQUIRE_EMAIL_VERIFICATION", "1");
-      const { resolveEmailPasswordAuthPolicy } =
-        await import("./better-auth-instance.js");
-
-      expect(resolveEmailPasswordAuthPolicy(READY_EMAIL_READINESS)).toEqual({
-        requireEmailVerification: true,
-        disableSignUp: false,
-      });
-    }, 15_000);
-
-    it("refuses signup when it requires a verification no provider can deliver", async () => {
-      vi.stubEnv("NODE_ENV", "development");
-      vi.stubEnv("AUTH_REQUIRE_EMAIL_VERIFICATION", "1");
-      const { resolveEmailPasswordAuthPolicy } =
-        await import("./better-auth-instance.js");
-
-      expect(resolveEmailPasswordAuthPolicy(MISSING_EMAIL_READINESS)).toEqual({
-        requireEmailVerification: false,
-        disableSignUp: true,
-      });
-    }, 15_000);
-
-    it("is settable from defineAppConfig, which beats the env alias", async () => {
-      vi.stubEnv("NODE_ENV", "production");
-      vi.stubEnv("AUTH_REQUIRE_EMAIL_VERIFICATION", "1");
-      const { defineAppConfig } = await import("../app-config/index.js");
-      defineAppConfig({ auth: { requireEmailVerification: false } });
-      const { resolveEmailPasswordAuthPolicy } =
-        await import("./better-auth-instance.js");
-
-      expect(resolveEmailPasswordAuthPolicy(READY_EMAIL_READINESS)).toEqual({
-        requireEmailVerification: false,
-        disableSignUp: false,
-      });
-    }, 15_000);
-
-    it("keeps password signup available when no provider is configured", async () => {
-      vi.stubEnv("NODE_ENV", "production");
-      const { resolveEmailPasswordAuthPolicy } =
-        await import("./better-auth-instance.js");
-
-      expect(resolveEmailPasswordAuthPolicy(READY_EMAIL_READINESS)).toEqual({
-        requireEmailVerification: true,
-        disableSignUp: false,
-      });
-      expect(resolveEmailPasswordAuthPolicy(MISSING_EMAIL_READINESS)).toEqual({
-        requireEmailVerification: false,
-        disableSignUp: false,
-      });
-    }, 15_000);
-
-    it("fails closed for misconfigured or unavailable email transport", async () => {
-      vi.stubEnv("NODE_ENV", "production");
-      const { resolveEmailPasswordAuthPolicy } =
-        await import("./better-auth-instance.js");
-
-      for (const emailReadiness of [
-        MISCONFIGURED_EMAIL_READINESS,
-        UNAVAILABLE_EMAIL_READINESS,
-      ]) {
-        expect(resolveEmailPasswordAuthPolicy(emailReadiness)).toEqual({
-          requireEmailVerification: false,
-          disableSignUp: true,
-        });
-      }
-    }, 15_000);
-
-    it("keeps the signup lock when an explicit opt-out meets an unreadable transport", async () => {
-      vi.stubEnv("NODE_ENV", "production");
-      vi.stubEnv("AUTH_REQUIRE_EMAIL_VERIFICATION", "0");
-      const { resolveEmailPasswordAuthPolicy } =
-        await import("./better-auth-instance.js");
-
-      expect(
-        resolveEmailPasswordAuthPolicy(MISCONFIGURED_EMAIL_READINESS),
-      ).toEqual({
-        requireEmailVerification: false,
-        disableSignUp: true,
-      });
-    }, 15_000);
-  });
-
+  // oracle-change: The 21 email verification assertions moved to email-password-auth-policy.spec.ts.
   describe("password recovery without an email provider", () => {
     it("refuses the reset request honestly instead of claiming a link was sent", async () => {
       vi.stubEnv("NODE_ENV", "production");
@@ -335,6 +149,7 @@ describe("server/auth", () => {
         getBetterAuthSync: vi.fn(() => undefined),
       }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: vi.fn(async () => ({ rows: [] })) }),
         getRefusedLocalDatabaseSource: () => null,
         isLocalDatabase: () => true,
@@ -407,6 +222,7 @@ describe("server/auth", () => {
         getBetterAuthSync: vi.fn(() => undefined),
       }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: vi.fn(async () => ({ rows: [] })) }),
         getRefusedLocalDatabaseSource: () => null,
         isLocalDatabase: () => true,
@@ -522,6 +338,7 @@ describe("server/auth", () => {
         getBetterAuthSync: vi.fn(() => undefined),
       }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: vi.fn(async () => ({ rows: [] })) }),
         getRefusedLocalDatabaseSource: () => null,
         isLocalDatabase: () => true,
@@ -590,6 +407,7 @@ describe("server/auth", () => {
         getBetterAuthSync: vi.fn(() => undefined),
       }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: vi.fn(async () => ({ rows: [] })) }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -695,6 +513,7 @@ describe("server/auth", () => {
         getBetterAuthSync: vi.fn(() => undefined),
       }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: vi.fn(async () => ({ rows: [] })) }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -869,6 +688,7 @@ describe("server/auth", () => {
         getBetterAuthSync: vi.fn(() => undefined),
       }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: vi.fn(async () => ({ rows: [] })) }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -953,6 +773,7 @@ describe("server/auth", () => {
         getBetterAuthSync: vi.fn(() => undefined),
       }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: vi.fn(async () => ({ rows: [] })) }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -1081,6 +902,7 @@ describe("server/auth", () => {
         })),
       }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         getRefusedLocalDatabaseSource: () => null,
         isLocalDatabase: () => true,
@@ -1139,7 +961,12 @@ describe("server/auth", () => {
       expect(landingResponse).toBeInstanceOf(Response);
       expect((landingResponse as Response).status).toBe(200);
       const landingHtml = await (landingResponse as Response).text();
-      expect(landingHtml).toContain("Continue signing in");
+      expect(landingHtml).toContain("Confirm this email link");
+      expect(landingHtml).toMatch(/<style nonce="[^"]+">/);
+      expect(landingHtml).toContain('class="auth-card"');
+      expect(
+        (landingResponse as Response).headers.get("content-security-policy"),
+      ).toContain("style-src 'nonce-");
       expect(landingHtml).toContain('method="post"');
       const landingAction = landingHtml.match(/action="([^"]+)"/)?.[1];
       expect(landingAction).toBeTruthy();
@@ -1264,6 +1091,7 @@ describe("server/auth", () => {
       ).resolves.toEqual({
         token: "magic-session-token",
         email: "owner@example.com",
+        expiresAt: expect.any(Number),
       });
       expect(mockExecute).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -1631,6 +1459,7 @@ describe("server/auth", () => {
         },
       );
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({
           execute,
           transaction: async (
@@ -1834,6 +1663,7 @@ describe("server/auth", () => {
         getBetterAuthSync: vi.fn(() => undefined),
       }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => {
           const execute = vi.fn(async (query: any) => {
             const sql = typeof query === "string" ? query : query.sql;
@@ -1921,6 +1751,7 @@ describe("server/auth", () => {
         getBetterAuthSync: vi.fn(() => undefined),
       }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => {
           const execute = vi.fn(async (query: any) => {
             const sql = typeof query === "string" ? query : query.sql;
@@ -1992,6 +1823,7 @@ describe("server/auth", () => {
       vi.stubEnv("COOKIE_DOMAIN", ".example.com");
 
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: vi.fn(async () => ({ rows: [] })) }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -2034,6 +1866,7 @@ describe("server/auth", () => {
         getBetterAuthSync: vi.fn(() => undefined),
       }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => {
           const execute = vi.fn(async (query: any) => {
             const sql = typeof query === "string" ? query : query.sql;
@@ -2111,6 +1944,7 @@ describe("server/auth", () => {
         return { rows: [] };
       });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -2285,6 +2119,7 @@ describe("server/auth", () => {
         resumeIdentityRekeysForEmail: vi.fn(async () => {}),
       }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -2482,6 +2317,7 @@ describe("server/auth", () => {
         return { rows: [] };
       });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({
           execute: mockExecute,
           transaction: async (
@@ -2623,6 +2459,7 @@ describe("server/auth", () => {
         return { rows: [] };
       });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({
           execute: mockExecute,
           transaction: async (
@@ -2697,6 +2534,7 @@ describe("server/auth", () => {
         return { rows: [] };
       });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({
           execute: mockExecute,
           transaction: async (
@@ -2732,6 +2570,33 @@ describe("server/auth", () => {
       );
     });
 
+    it("refuses built-in password login when the app supplies getSession", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      delete process.env.ACCESS_TOKEN;
+      delete process.env.ACCESS_TOKENS;
+      const getSession = vi.fn(async () => null);
+
+      const { autoMountAuth } = await import("./auth.js");
+      const app = createMockApp();
+      await autoMountAuth(app, { getSession });
+
+      const loginHandler = app.use.mock.calls.find(
+        (call: unknown[]) => call[0] === "/_agent-native/auth/login",
+      )?.[1];
+      expect(loginHandler).toBeTypeOf("function");
+      const event = createJsonPostEvent("/_agent-native/auth/login", {
+        email: "someone@example.com",
+        password: "placeholder-password",
+      });
+
+      expect(await loginHandler(event)).toEqual({
+        error: expect.stringContaining("custom auth provider"),
+      });
+      expect(event.res.status).toBe(501);
+      expect(event.res.headers.get("set-cookie")).toBeNull();
+      expect(getSession).not.toHaveBeenCalled();
+    });
+
     it("reports an unavailable Better Auth instance during logout", async () => {
       vi.stubEnv("NODE_ENV", "production");
       delete process.env.ACCESS_TOKEN;
@@ -2739,6 +2604,7 @@ describe("server/auth", () => {
 
       const authError = new Error("auth store unavailable");
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: vi.fn(async () => ({ rows: [] })) }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -3012,6 +2878,7 @@ describe("server/auth", () => {
         });
       });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({
           execute: vi.fn(async () => ({ rows: [], rowsAffected: 0 })),
         }),
@@ -3157,7 +3024,8 @@ describe("server/auth", () => {
       expect(navigatedWithHeader.res.status).toBe(400);
     });
 
-    it("binds desktop OAuth state to the initiating browser", async () => {
+    it("returns marked Google sign-in to the initiating desktop session", async () => {
+      vi.doMock("./desktop-sso.js", () => ({ writeDesktopSso: vi.fn() }));
       vi.stubEnv("NODE_ENV", "production");
       vi.stubEnv("GOOGLE_CLIENT_ID", "google-client");
       vi.stubEnv("GOOGLE_CLIENT_SECRET", "google-secret");
@@ -3165,10 +3033,34 @@ describe("server/auth", () => {
       delete process.env.ACCESS_TOKEN;
       delete process.env.ACCESS_TOKENS;
 
+      const sessions = new Map<string, string>();
+      const execute = vi.fn(
+        async (query: string | { sql: string; args?: unknown[] }) => {
+          const sql = typeof query === "string" ? query : query.sql;
+          const args = typeof query === "string" ? [] : (query.args ?? []);
+          const ledger = storeLedgerResult(sql);
+          if (ledger) return ledger;
+          const key = String(args[0]);
+          if (sql.includes("INSERT INTO sessions"))
+            sessions.set(key, String(args[1]));
+          const email = sessions.get(key);
+          if (sql.includes("SELECT email FROM sessions")) {
+            return { rows: email ? [{ email }] : [] };
+          }
+          if (
+            sql.includes("DELETE FROM sessions") &&
+            email &&
+            args[2] === email
+          ) {
+            sessions.delete(key);
+            return { rows: [{ email }] };
+          }
+          return { rows: [] };
+        },
+      );
       vi.doMock("../db/client.js", () => ({
-        getDbExec: () => ({
-          execute: vi.fn(async () => ({ rows: [] })),
-        }),
+        getEnclosingTransactionDbExec: () => undefined,
+        getDbExec: () => ({ execute }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
       }));
@@ -3183,10 +3075,24 @@ describe("server/auth", () => {
           },
         })),
         getBetterAuthSync: vi.fn(() => undefined),
+        ensureGoogleAuthIdentity: vi.fn(async () => false),
+        getAuthSecret: vi.fn(() => "qa-fixture-signing-secret"),
       }));
+      const providerFetch = vi
+        .fn()
+        .mockResolvedValueOnce(
+          Response.json({ access_token: "qa-fixture-token" }),
+        )
+        .mockResolvedValueOnce(
+          Response.json({
+            id: "qa-fixture-account",
+            email: "desktop-google-qa@example.test",
+            verified_email: true,
+          }),
+        );
+      vi.stubGlobal("fetch", providerFetch);
 
-      const { autoMountAuth, matchesDesktopOAuthBrowserBinding } =
-        await import("./auth.js");
+      const { autoMountAuth, COOKIE_NAME } = await import("./auth.js");
       const { decodeOAuthState } = await import("./google-oauth.js");
       const app = createMockApp();
       await autoMountAuth(app);
@@ -3194,20 +3100,44 @@ describe("server/auth", () => {
         (call: any[]) => call[0] === "/_agent-native/google/auth-url",
       )?.[1];
 
-      const initiator = createMockEvent({
-        path: "/_agent-native/google/auth-url",
-        query: { desktop: "1", flow_id: "bound-flow" },
-        headers: {
+      const callbackHandler = app.use.mock.calls.find(
+        (call: unknown[]) => call[0] === "/_agent-native/google/callback",
+      )?.[1];
+      const exchangeHandler = app.use.mock.calls.find(
+        (call: unknown[]) => call[0] === "/_agent-native/auth/desktop-exchange",
+      )?.[1];
+      const initiator = createJsonPostEvent(
+        "/_agent-native/google/auth-url?desktop=1&flow_id=bound-flow&return=%2Fdispatch%2Fconnect-agent%3Fstep%3Dresume",
+        {},
+        {
           "x-agent-native-desktop-verifier": "v".repeat(32),
+          "x-agent-native-oauth-handoff": "agentnative-app",
+          host: "127.0.0.1",
         },
-      });
-      initiator.req.method = "POST";
-      initiator.node.req.method = "POST";
-      const result = await authUrlHandler(initiator);
-      const state = decodeOAuthState(
-        new URL(result.url).searchParams.get("state") ?? undefined,
-        "http://localhost/_agent-native/google/callback",
+        "https://127.0.0.1",
       );
+      const result = await authUrlHandler(initiator);
+      const consentUrl = new URL(result.url);
+      const stateValue = consentUrl.searchParams.get("state");
+      const redirectUri = consentUrl.searchParams.get("redirect_uri");
+      if (!stateValue || !redirectUri) {
+        throw new Error("Google consent must include state and a callback.");
+      }
+      const state = decodeOAuthState(
+        stateValue,
+        "https://127.0.0.1/_agent-native/google/callback",
+      );
+      expect(state).toMatchObject({
+        ok: true,
+        handoffScheme: "agentnative-app",
+      });
+      const callback = new URL(redirectUri);
+      expect(callback.origin).toBe("https://127.0.0.1");
+      expect(callback.pathname).toBe("/_agent-native/google/callback");
+      callback.search = new URLSearchParams({
+        code: "qa-fixture-code",
+        state: stateValue,
+      }).toString();
 
       expect(state.desktopBrowserBindingHash).toMatch(/^[A-Za-z0-9_-]{43}$/);
       const setCookie = initiator.res.headers.get("set-cookie") ?? "";
@@ -3216,26 +3146,50 @@ describe("server/auth", () => {
       )?.[1];
       expect(bindingCookie).toMatch(/^[A-Za-z0-9_-]{43}$/);
 
-      const attackerNavigation = createMockEvent({
-        path: "/_agent-native/google/callback",
-      });
-      expect(
-        matchesDesktopOAuthBrowserBinding(
-          attackerNavigation,
-          state.desktopBrowserBindingHash!,
-        ),
-      ).toBe(false);
+      const callbackEvent = (cookie?: string) => {
+        const event = createMockEvent({
+          path: callback.pathname,
+          query: Object.fromEntries(callback.searchParams),
+          headers: {
+            host: callback.host,
+            "sec-fetch-mode": "navigate",
+            ...(cookie
+              ? { cookie, "user-agent": "AgentNativeDesktop/0.2.786" }
+              : {}),
+          },
+        });
+        event.url = callback;
+        return event;
+      };
+      const handoff = await callbackHandler(callbackEvent());
+      expect(handoff.status).toBe(200);
+      expect(handoff.headers.get("cache-control")).toBe("no-store");
+      await expect(handoff.text()).resolves.toContain(
+        "agentnative-app://app/oauth-callback?",
+      );
+      expect(providerFetch).not.toHaveBeenCalled();
 
-      const initiatingCallback = createMockEvent({
-        path: "/_agent-native/google/callback",
-        headers: { cookie: `an_desktop_oauth_binding=${bindingCookie}` },
-      });
-      expect(
-        matchesDesktopOAuthBrowserBinding(
-          initiatingCallback,
-          state.desktopBrowserBindingHash!,
-        ),
-      ).toBe(true);
+      const desktopCallback = await callbackHandler(
+        callbackEvent(`an_desktop_oauth_binding=${bindingCookie}`),
+      );
+      expect(desktopCallback.status).toBe(302);
+      expect(desktopCallback.headers.get("location")).toBe(
+        "/dispatch/connect-agent?step=resume",
+      );
+      expect(desktopCallback.headers.getSetCookie()).toEqual(
+        expect.arrayContaining([
+          expect.stringMatching(new RegExp(`^${COOKIE_NAME}=[^;]+;.*HttpOnly`)),
+        ]),
+      );
+      expect(providerFetch).toHaveBeenCalledTimes(2);
+      const exchange = await exchangeHandler(
+        createMockEvent({
+          path: "/_agent-native/auth/desktop-exchange",
+          query: { flow_id: "bound-flow" },
+          headers: { "x-agent-native-desktop-verifier": "v".repeat(32) },
+        }),
+      );
+      expect(exchange.email).toBe("desktop-google-qa@example.test");
 
       const httpsInitiator = createJsonPostEvent(
         "/_agent-native/google/auth-url?desktop=1&flow_id=bound-flow-https",
@@ -3791,7 +3745,7 @@ describe("server/auth", () => {
         expect(response.status).toBe(503);
         const html = await response.text();
         expect(html).toContain("Finish setting up this deployment");
-        expect(html).not.toContain("Continue signing in");
+        expect(html).not.toContain("Confirm this email link");
       });
 
       it("leaves a custom getSession's sign-in page alone", async () => {
@@ -6014,6 +5968,7 @@ describe("server/auth", () => {
         return { rows: [] };
       });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         getRefusedLocalDatabaseSource: () => null,
         isLocalDatabase: () => true,
@@ -6100,6 +6055,7 @@ describe("server/auth", () => {
         return { rows: [] };
       });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         getRefusedLocalDatabaseSource: () => null,
         isLocalDatabase: () => true,
@@ -6197,6 +6153,7 @@ describe("server/auth", () => {
 
       const mockExecute = vi.fn(async () => ({ rows: [] }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         getRefusedLocalDatabaseSource: () => null,
         isLocalDatabase: () => true,
@@ -6636,6 +6593,24 @@ describe("server/auth", () => {
         expect(event.res.headers.get("access-control-allow-origin")).toBe(
           origin,
         );
+
+        const authPreflight = createMockEvent({
+          path: "/home",
+          headers: {
+            origin,
+            "access-control-request-method": "GET",
+            "access-control-request-headers": "authorization",
+          },
+        });
+        authPreflight.req.method = "OPTIONS";
+        authPreflight.node.req.method = "OPTIONS";
+
+        const authResult = await guard(authPreflight);
+        expect(authResult).toBe("");
+        expect(authPreflight.res.status).toBe(204);
+        expect(
+          authPreflight.res.headers.get("access-control-allow-origin"),
+        ).toBe(origin);
         expect(event.res.headers.get("access-control-allow-headers")).toContain(
           "X-Agent-Native-Embed-Transplant",
         );
@@ -6739,6 +6714,7 @@ describe("server/auth", () => {
         getBetterAuthSync: vi.fn(() => undefined),
       }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: vi.fn(async () => ({ rows: [] })) }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -6831,6 +6807,7 @@ describe("server/auth", () => {
           getBetterAuthSync: vi.fn(() => undefined),
         }));
         vi.doMock("../db/client.js", () => ({
+          getEnclosingTransactionDbExec: () => undefined,
           getDbExec: () => ({ execute: vi.fn(async () => ({ rows: [] })) }),
           isLocalDatabase: () => true,
           retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -6914,6 +6891,7 @@ describe("server/auth", () => {
         getBetterAuthSync: vi.fn(() => undefined),
       }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: vi.fn(async () => ({ rows: [] })) }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -6972,6 +6950,7 @@ describe("server/auth", () => {
         getBetterAuthSync: vi.fn(() => undefined),
       }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: vi.fn(async () => ({ rows: [] })) }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -7018,6 +6997,7 @@ describe("server/auth", () => {
         getBetterAuthSync: vi.fn(() => undefined),
       }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: vi.fn(async () => ({ rows: [] })) }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -7118,6 +7098,7 @@ describe("server/auth", () => {
         getBetterAuthSync: vi.fn(() => undefined),
       }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: vi.fn(async () => ({ rows: [] })) }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -7168,6 +7149,7 @@ describe("server/auth", () => {
         getBetterAuthSync: vi.fn(() => undefined),
       }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: vi.fn(async () => ({ rows: [] })) }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -7227,6 +7209,7 @@ describe("server/auth", () => {
         getBetterAuthSync: vi.fn(() => undefined),
       }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: vi.fn(async () => ({ rows: [] })) }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -7300,6 +7283,7 @@ describe("server/auth", () => {
         getBetterAuthSync: vi.fn(() => undefined),
       }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: vi.fn(async () => ({ rows: [] })) }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -7354,6 +7338,7 @@ describe("server/auth", () => {
           getBetterAuthSync: vi.fn(() => undefined),
         }));
         vi.doMock("../db/client.js", () => ({
+          getEnclosingTransactionDbExec: () => undefined,
           getDbExec: () => ({
             execute: vi.fn(async () => {
               if (databaseRefused) throw refusal;
@@ -7537,6 +7522,7 @@ describe("server/auth", () => {
         getBetterAuthSync: () => undefined,
       }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({
           execute: vi.fn(async (query: any) => {
             const sql = typeof query === "string" ? query : query.sql;
@@ -7674,6 +7660,7 @@ describe("server/auth", () => {
         getBetterAuthSync: () => undefined,
       }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({
           execute: vi.fn(async (query: any) => {
             const sql = typeof query === "string" ? query : query.sql;
@@ -7757,6 +7744,7 @@ describe("server/auth", () => {
           },
         );
         vi.doMock("../db/client.js", () => ({
+          getEnclosingTransactionDbExec: () => undefined,
           getDbExec: () => ({ execute }),
           isLocalDatabase: () => false,
           retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -7832,15 +7820,20 @@ describe("server/auth", () => {
           poll(event()),
           poll(event()),
         ]);
-        const expected =
+        const numericExpiry = expect.any(Number);
+        const expectedCompletion =
           completion === "token"
-            ? { token: "qa-test-session", email: "qa-test@example.test" }
+            ? {
+                token: "qa-test-session",
+                email: "qa-test@example.test",
+                expiresAt: numericExpiry,
+              }
             : {
                 error: "QA test denied",
                 message: "QA test denied",
                 code: "qa_test_denied",
               };
-        expect([first, second]).toContainEqual(expected);
+        expect([first, second]).toContainEqual(expectedCompletion);
         expect([first, second]).toContainEqual({
           pending: true,
           flow: flowId.slice(-10),
@@ -7878,6 +7871,7 @@ describe("server/auth", () => {
         return { rows: [] };
       });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => false,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -7897,7 +7891,8 @@ describe("server/auth", () => {
 
       const { autoMountAuth, SESSION_HINT_COOKIE } = await import("./auth.js");
       const app = createMockApp();
-      await autoMountAuth(app);
+      const sessionMaxAge = 7 * 24 * 60 * 60;
+      await autoMountAuth(app, { maxAge: sessionMaxAge });
 
       const exchangeHandler = app.use.mock.calls.find(
         (call: any[]) => call[0] === "/_agent-native/auth/desktop-exchange",
@@ -7920,12 +7915,18 @@ describe("server/auth", () => {
         query: { flow_id: "flow-1" },
         headers: { "x-agent-native-desktop-verifier": verifier },
       });
-      const result = await exchangeHandler(event);
-
-      expect(result).toEqual({
-        token: "session-token-abc",
-        email: "user@gmail.com",
-      });
+      const now = Date.UTC(2026, 0, 15, 12);
+      vi.useFakeTimers({ toFake: ["Date"] });
+      vi.setSystemTime(now);
+      try {
+        await expect(exchangeHandler(event)).resolves.toEqual({
+          token: "session-token-abc",
+          email: "user@gmail.com",
+          expiresAt: now + sessionMaxAge * 1000,
+        });
+      } finally {
+        vi.useRealTimers();
+      }
       expect(event.res.headers.get("set-cookie")).toContain(
         "session-token-abc",
       );
@@ -7983,6 +7984,7 @@ describe("server/auth", () => {
         },
       );
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => false,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -8037,6 +8039,7 @@ describe("server/auth", () => {
       ).resolves.toEqual({
         token: "session-token-persisted",
         email: "user@gmail.com",
+        expiresAt: expect.any(Number),
       });
       await expect(
         exchangeHandler(
@@ -8082,6 +8085,7 @@ describe("server/auth", () => {
         },
       );
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => false,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -8117,16 +8121,16 @@ describe("server/auth", () => {
         exchangeHandler(makeEvent()),
       ]);
       expect(results).toHaveLength(2);
-      expect(
-        results.filter(
-          (result: unknown) =>
-            JSON.stringify(result) ===
-            JSON.stringify({
-              token: "session-token-concurrent",
-              email: "user@gmail.com",
-            }),
-        ),
-      ).toHaveLength(1);
+      const tokenResults = results.filter(
+        (result: unknown) =>
+          typeof result === "object" && result !== null && "token" in result,
+      );
+      expect(tokenResults).toHaveLength(1);
+      expect(tokenResults[0]).toEqual({
+        token: "session-token-concurrent",
+        email: "user@gmail.com",
+        expiresAt: expect.any(Number),
+      });
       expect(
         results.filter(
           (result: unknown) =>
@@ -8154,6 +8158,7 @@ describe("server/auth", () => {
         return { rows: [] };
       });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => false,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -8210,6 +8215,7 @@ describe("server/auth", () => {
       delete process.env.ACCESS_TOKENS;
 
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: vi.fn(async () => ({ rows: [] })) }),
         isLocalDatabase: () => false,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -8267,6 +8273,7 @@ describe("server/auth", () => {
       delete process.env.ACCESS_TOKENS;
 
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: vi.fn(async () => ({ rows: [] })) }),
         isLocalDatabase: () => false,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -8402,6 +8409,7 @@ describe("server/auth", () => {
       delete process.env.ACCESS_TOKENS;
 
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: vi.fn(async () => ({ rows: [] })) }),
         isLocalDatabase: () => false,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -8706,6 +8714,7 @@ describe("server/auth", () => {
         getBetterAuthSync: vi.fn(() => undefined),
       }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: vi.fn(async () => ({ rows: [] })) }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -8767,6 +8776,7 @@ describe("server/auth", () => {
         getBetterAuthSync: vi.fn(() => undefined),
       }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: vi.fn(async () => ({ rows: [] })) }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -8825,6 +8835,7 @@ describe("server/auth", () => {
         getBetterAuthSync: vi.fn(() => undefined),
       }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: vi.fn(async () => ({ rows: [] })) }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -8885,6 +8896,7 @@ describe("server/auth", () => {
         getBetterAuthSync: vi.fn(() => undefined),
       }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: vi.fn(async () => ({ rows: [] })) }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -8947,6 +8959,7 @@ describe("server/auth", () => {
         getBetterAuthSync: vi.fn(() => undefined),
       }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: vi.fn(async () => ({ rows: [] })) }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -9342,6 +9355,7 @@ describe("server/auth", () => {
         activeOrgId: null,
       }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
         describeDbError: (err: unknown) => String(err),
@@ -9454,6 +9468,7 @@ describe("server/auth", () => {
         activeOrgId: "org-1",
       }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
         describeDbError: (err: unknown) => String(err),
@@ -9597,6 +9612,7 @@ describe("server/auth", () => {
         },
       );
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
         describeDbError: (err: unknown) => String(err),
@@ -9712,6 +9728,7 @@ describe("server/auth", () => {
         activeOrgId: "org-1",
       }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
         describeDbError: (err: unknown) => String(err),
@@ -9795,6 +9812,7 @@ describe("server/auth", () => {
       delete process.env.ACCESS_TOKENS;
 
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({
           execute: vi.fn(async () => ({ rows: [] })),
         }),
@@ -9882,6 +9900,7 @@ describe("server/auth", () => {
         return { rows: [] };
       });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
         describeDbError: (err: unknown) => String(err),
@@ -10077,6 +10096,7 @@ describe("server/auth", () => {
       );
       const db = { execute };
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => db,
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -10585,6 +10605,7 @@ describe("server/auth", () => {
           : { rows: [] };
       });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -10967,6 +10988,7 @@ describe("server/auth", () => {
           })),
         }));
         vi.doMock("../db/client.js", () => ({
+          getEnclosingTransactionDbExec: () => undefined,
           getDbExec: () => ({
             execute: vi.fn(async () => ({ rows: [] })),
           }),
@@ -11040,6 +11062,7 @@ describe("server/auth", () => {
 
       const mockExecute = vi.fn().mockResolvedValue({ rows: [] });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -11064,6 +11087,7 @@ describe("server/auth", () => {
 
       const mockExecute = vi.fn().mockResolvedValue({ rows: [] });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -11088,6 +11112,7 @@ describe("server/auth", () => {
 
       const mockExecute = vi.fn().mockResolvedValue({ rows: [] });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -11116,6 +11141,7 @@ describe("server/auth", () => {
 
       const mockExecute = vi.fn().mockResolvedValue({ rows: [] });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -11262,6 +11288,7 @@ describe("server/auth", () => {
 
       const mockExecute = vi.fn().mockResolvedValue({ rows: [] });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -11305,6 +11332,7 @@ describe("server/auth", () => {
           return { rows: [] };
         });
         vi.doMock("../db/client.js", () => ({
+          getEnclosingTransactionDbExec: () => undefined,
           getDbExec: () => ({ execute: mockExecute }),
           isLocalDatabase: () => true,
           retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -11446,7 +11474,7 @@ describe("server/auth", () => {
       delete process.env.ACCESS_TOKENS;
       delete process.env.AUTH_DISABLED;
 
-      const database = await createTestPglite();
+      const database = await createTestPglite({ reuseEmptyBootstrap: true });
       try {
         await database.exec(`
           CREATE TABLE sessions (token TEXT PRIMARY KEY, email TEXT, created_at BIGINT NOT NULL);
@@ -11458,6 +11486,7 @@ describe("server/auth", () => {
             ('expired-token', 'user-1', NOW() - INTERVAL '1 hour');
         `);
         vi.doMock("../db/client.js", () => ({
+          getEnclosingTransactionDbExec: () => undefined,
           getDbExec: () => ({
             execute: async (
               input: string | { sql: string; args?: unknown[] },
@@ -11544,6 +11573,7 @@ describe("server/auth", () => {
         return { rows: [] };
       });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -11601,6 +11631,7 @@ describe("server/auth", () => {
         return { rows: [] };
       });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -11676,6 +11707,7 @@ describe("server/auth", () => {
         },
       );
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -11744,6 +11776,7 @@ describe("server/auth", () => {
           },
         );
         vi.doMock("../db/client.js", () => ({
+          getEnclosingTransactionDbExec: () => undefined,
           getDbExec: () => ({ execute: mockExecute }),
           isLocalDatabase: () => true,
           retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -11831,6 +11864,7 @@ describe("server/auth", () => {
         },
       );
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -11887,6 +11921,7 @@ describe("server/auth", () => {
 
       const mockExecute = vi.fn().mockResolvedValue({ rows: [] });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -11931,6 +11966,7 @@ describe("server/auth", () => {
 
       const mockExecute = vi.fn().mockResolvedValue({ rows: [] });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -11982,6 +12018,7 @@ describe("server/auth", () => {
         return { rows: [] };
       });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -12019,6 +12056,7 @@ describe("server/auth", () => {
         return { rows: [] };
       });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -12065,6 +12103,7 @@ describe("server/auth", () => {
         return { rows: [] };
       });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -12107,6 +12146,7 @@ describe("server/auth", () => {
         return { rows: [] };
       });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -12151,6 +12191,7 @@ describe("server/auth", () => {
         return { rows: [] };
       });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -12218,6 +12259,7 @@ describe("server/auth", () => {
         return { rows: [] };
       });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => false,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -12258,6 +12300,7 @@ describe("server/auth", () => {
         return { rows: [] };
       });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -12322,6 +12365,7 @@ describe("server/auth", () => {
         return { rows: [] };
       });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -12364,6 +12408,7 @@ describe("server/auth", () => {
         return { rows: [] };
       });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -12930,6 +12975,7 @@ describe("server/auth", () => {
 
         const mockExecute = vi.fn(async () => ({ rows: [] }));
         vi.doMock("../db/client.js", () => ({
+          getEnclosingTransactionDbExec: () => undefined,
           getDbExec: () => ({ execute: mockExecute }),
           isLocalDatabase: () => false,
           retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -12970,6 +13016,7 @@ describe("server/auth", () => {
 
       const mockExecute = vi.fn(async () => ({ rows: [] }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => false,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -13001,6 +13048,7 @@ describe("server/auth", () => {
 
       const mockExecute = vi.fn(async () => ({ rows: [] }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => false,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -13038,6 +13086,7 @@ describe("server/auth", () => {
         return { rows: [] };
       });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => false,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -13121,6 +13170,7 @@ describe("server/auth", () => {
         return { rows: [] };
       });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => false,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -13198,6 +13248,7 @@ describe("server/auth", () => {
         return { rows: [] };
       });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => false,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -13261,6 +13312,7 @@ describe("server/auth", () => {
         return { rows: [] };
       });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => false,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -13326,6 +13378,7 @@ describe("server/auth", () => {
         return { rows: [] };
       });
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => false,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -13367,6 +13420,7 @@ describe("server/auth", () => {
 
       const mockExecute = vi.fn(async () => ({ rows: [] }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => false,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -14278,6 +14332,7 @@ describe("server/auth", () => {
       }));
       const mockExecute = vi.fn(async () => ({ rows: [] }));
       vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({ execute: mockExecute }),
         isLocalDatabase: () => true,
         retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
@@ -14339,6 +14394,84 @@ describe("server/auth", () => {
         available: false,
         reason: "existing-user",
       });
+    });
+
+    it("refuses local-dev sign-in to proxied requests and in a public dev container", async () => {
+      vi.stubEnv("NODE_ENV", "development");
+      delete process.env.AUTH_DISABLED;
+      delete process.env.AGENT_NATIVE_BUILD_DEPLOY_CONTEXT;
+      delete process.env.AGENT_NATIVE_DISABLE_AUTO_DEV_ACCOUNT;
+      delete process.env.AGENT_NATIVE_ALLOW_BUILDER_PREVIEW_LOCAL_DEV;
+      delete process.env.FUSION_ENVIRONMENT;
+      delete process.env.FUSION_POD_UID;
+      const createBetterAuthSessionForEmail = vi.fn(async (email: string) => ({
+        email,
+        token: "better-auth-dev-session",
+        userId: "dev-user",
+      }));
+      vi.doMock("./better-auth-instance.js", () => ({
+        createBetterAuthSessionForEmail,
+        getBetterAuth: vi.fn(async () => ({
+          handler: vi.fn(async () => new Response("{}")),
+          api: {
+            getSession: vi.fn(async () => null),
+            signInEmail: vi.fn(),
+            signUpEmail: vi.fn(),
+            signOut: vi.fn(),
+          },
+        })),
+        getBetterAuthSync: vi.fn(() => undefined),
+        isDeployPreview: vi.fn(() => false),
+      }));
+      vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
+        getDbExec: () => ({ execute: vi.fn(async () => ({ rows: [] })) }),
+        isLocalDatabase: () => true,
+        retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
+        withDbExec: (_exec: unknown, fn: () => Promise<unknown>) => fn(),
+      }));
+      const { autoMountAuth } = await import("./auth.js");
+      const app = createMockApp();
+      await autoMountAuth(app);
+      const localDevHandler = app.use.mock.calls.find(
+        (call: unknown[]) => call[0] === "/_agent-native/auth/local-dev",
+      )?.[1];
+
+      const signIn = (headers: Record<string, string> = {}) => {
+        const event = createMockEvent({
+          path: "/_agent-native/auth/local-dev",
+          headers: { host: "localhost:8080", ...headers },
+        });
+        event.req.method = "POST";
+        event.node.req.method = "POST";
+        const socket = { remoteAddress: "127.0.0.1" };
+        event.req.context = { clientAddress: "127.0.0.1" };
+        event.req.ip = "127.0.0.1";
+        event.node.req.socket = socket;
+        event.node.req.connection = socket;
+        return localDevHandler(event);
+      };
+
+      for (const headers of [
+        { "x-forwarded-for": "203.0.113.7" },
+        { "x-forwarded-host": "preview.example.dev" },
+        { forwarded: "for=203.0.113.7" },
+        { "x-real-ip": "203.0.113.7" },
+        { host: "preview.example.dev" },
+      ]) {
+        await expect(signIn(headers)).resolves.toEqual({ error: "Not found" });
+      }
+
+      vi.stubEnv("FUSION_ENVIRONMENT", "cloud-v2");
+      await expect(signIn()).resolves.toEqual({ error: "Not found" });
+      expect(createBetterAuthSessionForEmail).not.toHaveBeenCalled();
+
+      vi.stubEnv("AGENT_NATIVE_ALLOW_BUILDER_PREVIEW_LOCAL_DEV", "1");
+      await expect(signIn()).resolves.toEqual({ ok: true });
+
+      vi.stubEnv("FUSION_ENVIRONMENT", "");
+      vi.stubEnv("AGENT_NATIVE_ALLOW_BUILDER_PREVIEW_LOCAL_DEV", "");
+      await expect(signIn()).resolves.toEqual({ ok: true });
     });
 
     it("keeps the endpoint out of custom auth and rejects production, previews, and remote peers", async () => {

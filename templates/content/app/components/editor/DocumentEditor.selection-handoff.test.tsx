@@ -430,6 +430,83 @@ describe("DocumentEditor selection handoff", () => {
     toolbar.remove();
   });
 
+  it("puts focus back in the editor at the selection it kept, unless the editor is read-only", async () => {
+    const controllers: (VisualEditorSelectionController | null)[] = [];
+    await render("canonical", (next) => {
+      controllers.push(next);
+    });
+    const controller = controllers.pop();
+    const editor = captured.editor;
+    if (!controller || !editor) throw new Error("The editor didn't mount");
+    act(() => {
+      editor.commands.setTextSelection({ from: 7, to: 11 });
+    });
+    const elsewhere = document.createElement("button");
+    document.body.append(elsewhere);
+    elsewhere.focus();
+
+    expect(controller.focus()).toBe(true);
+    expect(editor.isFocused).toBe(true);
+    expect(editor.state.selection.from).toBe(7);
+    expect(editor.state.selection.to).toBe(11);
+
+    elsewhere.focus();
+    act(() => {
+      editor.setEditable(false);
+    });
+    expect(controller.focus()).toBe(false);
+    expect(document.activeElement).toBe(elsewhere);
+    act(() => {
+      editor.setEditable(true);
+    });
+    elsewhere.remove();
+  });
+
+  it("puts focus back at the words the caret was between after the page's text changed", async () => {
+    const controllers: (VisualEditorSelectionController | null)[] = [];
+    await render("canonical", (next) => {
+      controllers.push(next);
+    });
+    const controller = controllers.pop();
+    const editor = captured.editor;
+    if (!controller || !editor) throw new Error("The editor didn't mount");
+    const elsewhere = document.createElement("button");
+    document.body.append(elsewhere);
+    elsewhere.focus();
+    expect(controller.captureTextSelection()).toBeNull();
+
+    act(() => {
+      editor.commands.setTextSelection(14);
+      editor.view.focus();
+    });
+    const kept = controller.captureTextSelection();
+    expect(kept).not.toBeNull();
+    elsewhere.focus();
+    act(() => {
+      editor.commands.setContent({
+        type: "doc",
+        content: [
+          {
+            type: "paragraph",
+            content: [{ type: "text", text: "Alpha and then beta gamma." }],
+          },
+          {
+            type: "paragraph",
+            content: [{ type: "text", text: "Second paragraph." }],
+          },
+        ],
+      });
+    });
+    expect(editor.state.selection.from).not.toBe(23);
+
+    expect(controller.focus(kept)).toBe(true);
+    expect(editor.isFocused).toBe(true);
+    expect(editor.state.selection.from).toBe(23);
+    expect(editor.state.selection.empty).toBe(true);
+    expect(editor.state.doc.textBetween(21, 23)).toBe("ga");
+    elsewhere.remove();
+  });
+
   it("releases preservation and restores the captured range after startup fails", () => {
     const snapshot: VisualEditorSelectionSnapshot = {
       anchor: 11,
@@ -443,6 +520,8 @@ describe("DocumentEditor selection handoff", () => {
       preserveSelection: vi.fn(),
       releaseSelectionPreservation,
       restoreSelection,
+      captureTextSelection: vi.fn(),
+      focus: vi.fn(),
     };
 
     expect(restoreCapturedEditorSelection(controller, snapshot)).toBe(true);

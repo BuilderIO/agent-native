@@ -70,7 +70,6 @@ export {
   LINK_SUMMARY_TITLE_CHARS,
   LINK_SUMMARY_URL_CHARS,
   UNAVAILABLE_LINK_SUMMARY,
-  isLinkSummaryApp,
   linkSummaryAvailableSchema,
   linkSummaryItemFromPath,
   linkSummaryItemFromUrl,
@@ -97,16 +96,24 @@ export {
   ANALYTICS_CAPTURE_MAX_TIME_RANGE_DAYS,
   ANALYTICS_CAPTURE_PANEL_TYPES,
   ANALYTICS_CAPTURE_SOURCES,
+  ANALYTICS_PANEL_ROWS_MAX_CELL_TEXT,
+  ANALYTICS_PANEL_ROWS_MAX_COLUMNS,
+  ANALYTICS_PANEL_ROWS_MAX_OFFSET,
+  ANALYTICS_PANEL_ROWS_MAX_PAGE,
   analyticsCaptureCellSchema,
   analyticsCaptureChartConfigSchema,
   analyticsCaptureEventSchema,
   analyticsCaptureRecords,
   analyticsPanelCaptureRequestSchema,
   analyticsPanelCaptureSchema,
+  analyticsPanelRowCellSchema,
+  analyticsPanelRowsRequestSchema,
+  analyticsPanelRowsSchema,
   analyticsPanelStatusRequestSchema,
   analyticsPanelStatusSchema,
   parseAnalyticsPanelLink,
   type AnalyticsCaptureCell,
+  type AnalyticsPanelRowCell,
   type AnalyticsCaptureChartConfig,
   type AnalyticsCaptureChartType,
   type AnalyticsCaptureEvent,
@@ -114,6 +121,8 @@ export {
   type AnalyticsCaptureSource,
   type AnalyticsPanelCapture,
   type AnalyticsPanelCaptureRequest,
+  type AnalyticsPanelRows,
+  type AnalyticsPanelRowsRequest,
   type AnalyticsPanelStatus,
   type AnalyticsPanelStatusRequest,
 } from "./analytics-panel-capture.js";
@@ -143,6 +152,10 @@ export {
   type EmbedAudienceVerdict,
   type EmbedVisibility,
 } from "./embed-audience.js";
+export {
+  EMBED_COPY_REFRESH_INTERVAL_MS,
+  isEmbedCopyDue,
+} from "./embed-refresh.js";
 export {
   MAX_USER_REGEX_INPUT_LENGTH,
   MAX_USER_REGEX_LENGTH,
@@ -303,6 +316,7 @@ export {
   AGENT_SIDEBAR_QUERY_PARAM,
   AGENT_SIDEBAR_QUERY_VALUE_CLOSED,
   AGENT_SIDEBAR_QUERY_VALUE_OPEN,
+  AGENT_THREAD_QUERY_PARAM,
   isAgentNativeOpenDeepLink,
   withCollapsedAgentSidebarParam,
 } from "./agent-sidebar-url.js";
@@ -317,6 +331,7 @@ export {
   isAutozQaEmail,
   isQaTestEmail,
   isTestIdentityEmail,
+  legacyStoredTestIdentityEmailSql,
   testIdentityEmailSql,
 } from "./qa-test-email.js";
 export {

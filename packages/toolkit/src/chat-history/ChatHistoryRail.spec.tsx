@@ -4,7 +4,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { ActionButton, IconButton } from "../design-system/components.js";
+import { ActionButton, IconButton } from "../design-system/agentkit-base-ui.js";
 import { defineDesignSystem } from "../design-system/definition.js";
 import { ToolkitProvider } from "../provider.js";
 import type { ChatHistoryItem } from "./ChatHistoryList.js";

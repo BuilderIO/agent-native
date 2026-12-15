@@ -25,14 +25,14 @@ describe("client failure report", () => {
     setLocation("/");
   });
 
-  it("links the thread named by the caller in the canonical ?thread= form", () => {
+  it("links the thread named by the caller in the canonical ?agentThread= form", () => {
     const context = clientFailureContext({ threadId: "thr_1", runId: "run_1" });
 
     expect(context).toMatchObject({
       appId: window.location.host,
       threadId: "thr_1",
       runId: "run_1",
-      threadUrl: `${window.location.origin}/?thread=thr_1`,
+      threadUrl: `${window.location.origin}/?agentThread=thr_1`,
     });
     expect(context.release).toMatch(/^agent-native-client@/);
     expect(Date.parse(context.occurredAt ?? "")).not.toBeNaN();
@@ -40,7 +40,7 @@ describe("client failure report", () => {
 
   it("falls back to the thread open in the URL, then to the active run", () => {
     setActiveRun("thr_active", "run_active");
-    setLocation("/inbox?thread=thr_url&token=secret");
+    setLocation("/inbox?agentThread=thr_url&token=secret");
     expect(clientFailureContext().threadId).toBe("thr_url");
 
     setLocation("/inbox");
@@ -59,10 +59,10 @@ describe("client failure report", () => {
   });
 
   it("never copies the page query string into the report", () => {
-    setLocation("/inbox?token=secret&thread=thr_1");
+    setLocation("/inbox?token=secret&agentThread=thr_1");
     const text = formatClientFailureReport({ message: "boom" });
     expect(text).not.toContain("secret");
-    expect(text).toContain(`${window.location.origin}/?thread=thr_1`);
+    expect(text).toContain(`${window.location.origin}/?agentThread=thr_1`);
   });
 
   it("formats the copy-able packet with the error, code and the inspection action", () => {
@@ -78,7 +78,7 @@ describe("client failure report", () => {
         "Agent-Native failure report",
         "error: The provider rejected the credential",
         `app: ${window.location.host}`,
-        `thread: ${window.location.origin}/?thread=thr_9`,
+        `thread: ${window.location.origin}/?agentThread=thr_9`,
         "run: run_9",
         "code: credential_rejected",
         'inspect: get-agent-thread-debug {"runId":"run_9"}',

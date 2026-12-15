@@ -37,7 +37,7 @@ const meta = {
   argTypes: controls.argTypes,
   decorators: [
     (Story) => (
-      <div className="w-140">
+      <div className="w-full max-w-[560px]">
         <Story />
       </div>
     ),
@@ -54,7 +54,7 @@ export const Playground: Story = {};
 /** Every variant in every color, then in high contrast. */
 export const Variants: Story = {
   render: () => (
-    <div className="flex flex-col gap-6">
+    <div className="grid grid-cols-2 gap-6">
       {[false, true].map((highContrast) =>
         calloutProps.variant.values.map((variant) => (
           <div

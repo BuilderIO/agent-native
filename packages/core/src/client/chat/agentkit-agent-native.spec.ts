@@ -925,22 +925,22 @@ describe("createAgentNativeAgentKitTransport", () => {
     resetAgentEngineReadinessForTests();
   });
 
-  it("starts the send deadline before resolving async auth headers and recovers", async () => {
+  it("starts the send deadline before resolving async auth headers and recovers", async ({
+    onTestFinished,
+  }) => {
     vi.useFakeTimers();
     resetAgentEngineReadinessForTests();
-    let resolveHeaders!: (value: HeadersInit) => void;
-    const pendingHeaders = new Promise<HeadersInit>((resolve) => {
-      resolveHeaders = resolve;
+    onTestFinished(() => {
+      vi.useRealTimers();
+      resetAgentEngineReadinessForTests();
     });
-    const headers = vi.fn(() => pendingHeaders);
-    let resolveFetchStarted!: () => void;
-    const fetchStarted = new Promise<void>((resolve) => {
-      resolveFetchStarted = resolve;
-    });
-    const fetcher = vi.fn(async () => {
-      resolveFetchStarted();
-      return json({ configured: true, chatEligible: true });
-    });
+    const headers = vi
+      .fn<() => Promise<HeadersInit>>()
+      .mockImplementationOnce(() => new Promise(() => {}))
+      .mockResolvedValue({ Authorization: "Bearer test" });
+    const fetcher = vi.fn(async () =>
+      json({ configured: true, chatEligible: true }),
+    );
     const transport = createAgentNativeAgentKitTransportImplementation({
       apiUrl: "https://headers.example.test/_agent-native/agent-chat",
       engine: "openai",
@@ -948,32 +948,27 @@ describe("createAgentNativeAgentKitTransport", () => {
       headers,
     });
 
-    try {
-      const firstCheck = transport.assertAiSetupReady?.({
-        threadId: "thread-header-timeout",
-      });
-      const timedOutCheck = expect(firstCheck).rejects.toMatchObject({
+    const settled = vi.fn();
+    void transport
+      .assertAiSetupReady?.({ threadId: "thread-header-timeout" })
+      .then(settled, settled);
+    await vi.advanceTimersByTimeAsync(14_999);
+    expect(settled).not.toHaveBeenCalled();
+    expect(headers).toHaveBeenCalledOnce();
+    expect(fetcher).not.toHaveBeenCalled();
+
+    await vi.advanceTimersByTimeAsync(1);
+    expect(settled).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
         name: AgentChatAiSetupRequiredError.name,
         state: "unavailable",
-      });
-      await vi.advanceTimersByTimeAsync(10_000);
-      await timedOutCheck;
-      expect(headers).toHaveBeenCalledOnce();
-      expect(fetcher).not.toHaveBeenCalled();
-
-      resolveHeaders({ Authorization: "Bearer test" });
-      await fetchStarted;
-      await expect(
-        transport.assertAiSetupReady?.({
-          threadId: "thread-header-timeout",
-        }),
-      ).resolves.toBeUndefined();
-      expect(headers).toHaveBeenCalledOnce();
-      expect(fetcher).toHaveBeenCalledOnce();
-    } finally {
-      resetAgentEngineReadinessForTests();
-      vi.useRealTimers();
-    }
+      }),
+    );
+    await expect(
+      transport.assertAiSetupReady?.({ threadId: "thread-header-timeout" }),
+    ).resolves.toBeUndefined();
+    expect(headers).toHaveBeenCalledTimes(2);
+    expect(fetcher).toHaveBeenCalledOnce();
   });
 
   it("creates a missing thread when its first snapshot races the user-message save", async () => {
@@ -5612,6 +5607,388 @@ describe("createAgentNativeAgentKitTransport", () => {
     await transport.dispose();
   });
 
+  const approvedReply = "Created the shared skill at `skills/pop-songwriting`.";
+  const approvalWaiting = "Waiting for your approval to run resources.";
+  const pausedReasoning = "Reading the workspace instructions.";
+  const continuationReasoning = "Writing the approved skill.";
+  it.each([
+    [
+      "the waiting line and the reply",
+      [
+        { type: "reasoning", text: pausedReasoning },
+        { type: "text", text: approvalWaiting },
+        { type: "text", text: approvedReply },
+      ],
+      false,
+      [pausedReasoning],
+    ],
+    [
+      "only the reply",
+      [
+        { type: "reasoning", text: continuationReasoning },
+        { type: "text", text: approvedReply },
+      ],
+      false,
+      [pausedReasoning, continuationReasoning],
+    ],
+    [
+      "only the reply, opened by the paused run",
+      [
+        { type: "reasoning", text: continuationReasoning },
+        { type: "text", text: approvedReply },
+      ],
+      true,
+      [pausedReasoning, continuationReasoning],
+    ],
+  ])(
+    "keeps an approval continuation's reply after a reload when the snapshot holds %s",
+    async (_shape, snapshotParts, pausedRunOpenedReply, reasoning) => {
+      const threadId = "thread-approval-reload";
+      const pausedRunId = "run-approval-paused";
+      const continuationRunId = "run-approval-continuation";
+      const submittedContinuationRunId = "run-approval-submitted";
+      const turnId = "turn-approval-reload";
+      const assistantId = `message-turn-${turnId}`;
+      const transport = createAgentNativeAgentKitTransport({
+        fetch: vi.fn(async (input: string | URL | Request) => {
+          const url = String(input);
+          if (url.includes(`/runs/active?threadId=${threadId}`)) {
+            return json({
+              active: false,
+              status: "completed",
+              runId: submittedContinuationRunId,
+            });
+          }
+          if (url.includes("/runs/latest?")) {
+            return json({
+              runId: submittedContinuationRunId,
+              turnId,
+              status: "completed",
+            });
+          }
+          if (url.endsWith(`/threads/${threadId}`)) {
+            return json({
+              id: threadId,
+              threadData: JSON.stringify({
+                messages: [
+                  {
+                    message: {
+                      id: `server-user-${pausedRunId}`,
+                      role: "user",
+                      content: [
+                        {
+                          type: "text",
+                          text: "Can you make me a shared skill to write a pop song?",
+                        },
+                      ],
+                      metadata: {
+                        custom: {
+                          submittedRunId: pausedRunId,
+                          submittedTurnId: turnId,
+                          agentKitMessageId: "message-user",
+                        },
+                      },
+                    },
+                    parentId: null,
+                  },
+                  {
+                    message: {
+                      id: `server-${pausedRunId}`,
+                      role: "assistant",
+                      status: { type: "complete", reason: "stop" },
+                      content: [
+                        { type: "reasoning", text: pausedReasoning },
+                        {
+                          type: "tool-call",
+                          toolCallId: "call-read",
+                          toolName: "resources",
+                          args: { action: "read", path: "AGENTS.md" },
+                          result: "# Agent Instructions",
+                        },
+                        {
+                          type: "tool-call",
+                          toolCallId: "call-write",
+                          toolName: "resources",
+                          args: {
+                            action: "write",
+                            path: "skills/pop-songwriting/SKILL.md",
+                          },
+                        },
+                        { type: "text", text: approvalWaiting },
+                      ],
+                      metadata: {
+                        runId: pausedRunId,
+                        custom: { turnId, foldedRunIds: [pausedRunId] },
+                      },
+                    },
+                    parentId: `server-user-${pausedRunId}`,
+                  },
+                ],
+                agentKit: {
+                  messages: [
+                    {
+                      id: "message-user",
+                      role: "user",
+                      status: "complete",
+                      parts: [
+                        {
+                          type: "text",
+                          text: "Can you make me a shared skill to write a pop song?",
+                        },
+                      ],
+                    },
+                    {
+                      id: assistantId,
+                      role: "assistant",
+                      status: "complete",
+                      parts: snapshotParts,
+                    },
+                  ],
+                  events: [
+                    ...(pausedRunOpenedReply
+                      ? [
+                          {
+                            id: `${pausedRunId}:1`,
+                            type: "message.created",
+                            sequence: 1,
+                            threadId,
+                            runId: pausedRunId,
+                            occurredAt: "2026-12-04T01:46:27.285Z",
+                            message: {
+                              id: assistantId,
+                              role: "assistant",
+                              parts: [],
+                            },
+                          },
+                        ]
+                      : []),
+                    {
+                      id: `${continuationRunId}:1`,
+                      type: "message.completed",
+                      sequence: 1,
+                      threadId,
+                      runId: continuationRunId,
+                      occurredAt: "2026-12-04T01:46:52.308Z",
+                      message: {
+                        id: assistantId,
+                        role: "assistant",
+                        parts: [{ type: "text", text: approvedReply }],
+                      },
+                    },
+                  ],
+                  runs: [
+                    {
+                      id: pausedRunId,
+                      threadId,
+                      status: "completed",
+                      activeMessageId: assistantId,
+                      lastSequence: 1538,
+                    },
+                    {
+                      id: continuationRunId,
+                      threadId,
+                      status: "completed",
+                      activeMessageId: assistantId,
+                      lastSequence: 1,
+                    },
+                    {
+                      id: submittedContinuationRunId,
+                      threadId,
+                      status: "completed",
+                      lastSequence: 0,
+                    },
+                  ],
+                  toolCalls: [
+                    {
+                      id: "call-read",
+                      name: "resources",
+                      input: { action: "read", path: "AGENTS.md" },
+                      status: "completed",
+                      output: "# Agent Instructions",
+                      messageId: assistantId,
+                      runId: pausedRunId,
+                    },
+                    {
+                      id: "call-write",
+                      name: "resources",
+                      input: {
+                        action: "write",
+                        path: "skills/pop-songwriting/SKILL.md",
+                      },
+                      status: "completed",
+                      output: "Wrote skills/pop-songwriting/SKILL.md",
+                      messageId: assistantId,
+                      runId: continuationRunId,
+                    },
+                  ],
+                },
+              }),
+            });
+          }
+          return json({ error: "Not found" }, 404);
+        }) as typeof fetch,
+      });
+
+      const snapshot = await transport.getThreadSnapshot?.({ threadId });
+      const assistantParts = snapshot?.messages
+        .filter((message) => message.role === "assistant")
+        .flatMap((message) => message.parts);
+      expect(
+        assistantParts?.flatMap((part) =>
+          part.type === "text" ? [part.text] : [],
+        ),
+      ).toEqual([approvalWaiting, approvedReply]);
+      expect(
+        assistantParts?.flatMap((part) =>
+          part.type === "reasoning" ? [part.text] : [],
+        ),
+      ).toEqual(reasoning);
+      await transport.dispose();
+    },
+  );
+
+  const failedRetryStaleAnswer = "An earlier version of the answer.";
+  it.each([
+    [
+      "opened the reply and moved on",
+      [
+        ["snapshot-assistant", "original", "message.created", 1],
+        ["snapshot-assistant", "original", "message.completed", 2],
+        ["snapshot-assistant", "retry", "message.created", 1],
+        ["message-retry", "retry", "message.created", 2],
+      ],
+      undefined,
+    ],
+    [
+      "ended the reply empty",
+      [["snapshot-assistant", "retry", "message.completed", 1]],
+      "snapshot-assistant",
+    ],
+  ] as const)(
+    "uses the completed durable answer when a failed retry %s",
+    async (_shape, eventSpecs, originalActiveMessageId) => {
+      const threadId = "thread-failed-retry-answer";
+      const runIds = {
+        original: "run-failed-retry-answer",
+        retry: "run-failed-retry",
+      };
+      const runId = runIds.original;
+      const finalAnswer = "The final answer.";
+      const events = eventSpecs.map(([id, run, type, sequence]) => ({
+        id: `${runIds[run]}:${sequence}`,
+        type,
+        sequence,
+        threadId,
+        runId: runIds[run],
+        occurredAt: "2026-10-12T00:00:00.000Z",
+        message: {
+          id,
+          role: "assistant",
+          ...(run === "retry" && type === "message.completed"
+            ? { status: "error", parts: [] }
+            : {
+                status: "complete",
+                parts: [{ type: "text", text: failedRetryStaleAnswer }],
+              }),
+        },
+      }));
+      const lastSequence = (run: keyof typeof runIds) =>
+        Math.max(
+          0,
+          ...eventSpecs.flatMap(([, eventRun, , sequence]) =>
+            eventRun === run ? [sequence] : [],
+          ),
+        );
+      const transport = createAgentNativeAgentKitTransport({
+        fetch: vi.fn(async (input: string | URL | Request) => {
+          const url = String(input);
+          if (url.includes(`/runs/active?threadId=${threadId}`)) {
+            return json({ active: false, status: "completed", runId });
+          }
+          if (url.includes("/runs/latest?")) {
+            return json({ runId, turnId: "turn-1", status: "completed" });
+          }
+          if (url.endsWith(`/threads/${threadId}`)) {
+            return json({
+              id: threadId,
+              threadData: JSON.stringify({
+                messages: [
+                  {
+                    message: {
+                      id: "server-user",
+                      role: "user",
+                      content: [{ type: "text", text: "Answer the question" }],
+                      metadata: {
+                        custom: {
+                          agentKitMessageId: "snapshot-user",
+                          submittedRunId: runId,
+                          submittedTurnId: "turn-1",
+                        },
+                      },
+                    },
+                  },
+                  {
+                    message: {
+                      id: "server-assistant",
+                      role: "assistant",
+                      status: { type: "complete" },
+                      content: [{ type: "text", text: finalAnswer }],
+                      metadata: { runId, custom: { turnId: "turn-1" } },
+                    },
+                  },
+                ],
+                agentKit: {
+                  messages: [
+                    {
+                      id: "snapshot-user",
+                      role: "user",
+                      parts: [{ type: "text", text: "Answer the question" }],
+                    },
+                    {
+                      id: "snapshot-assistant",
+                      role: "assistant",
+                      status: "complete",
+                      parts: [{ type: "text", text: failedRetryStaleAnswer }],
+                      metadata: { runId },
+                    },
+                  ],
+                  events,
+                  runs: [
+                    {
+                      id: runId,
+                      threadId,
+                      status: "completed",
+                      ...(originalActiveMessageId
+                        ? { activeMessageId: originalActiveMessageId }
+                        : {}),
+                      lastSequence: lastSequence("original"),
+                    },
+                    {
+                      id: runIds.retry,
+                      threadId,
+                      status: "failed",
+                      lastSequence: lastSequence("retry"),
+                    },
+                  ],
+                },
+              }),
+            });
+          }
+          return json({ error: "Not found" }, 404);
+        }) as typeof fetch,
+      });
+
+      const snapshot = await transport.getThreadSnapshot?.({ threadId });
+      expect(
+        snapshot?.messages
+          .filter((message) => message.role === "assistant")
+          .flatMap((message) => message.parts)
+          .flatMap((part) => (part.type === "text" ? [part.text] : [])),
+      ).toEqual([finalAnswer]);
+      await transport.dispose();
+    },
+  );
+
   const streamedDraft = "Here are the main answers so you can pick.";
   it.each([
     ["a saved reply of text", [], [{ type: "text", text: streamedDraft }]],
@@ -8898,6 +9275,44 @@ describe("createAgentNativeAgentKitTransport", () => {
     expect(snapshot?.messages.map((message) => message.id)).toEqual([
       "snapshot-prior-assistant",
     ]);
+    await transport.dispose();
+  });
+
+  it("drops only the replayed run's saved events so its replay starts at sequence zero", async () => {
+    const threadId = "thread-running-replay-events";
+    const event = (runId: string, sequence: number) => ({
+      id: `${runId}:${sequence}`,
+      threadId,
+      runId,
+      sequence,
+      occurredAt: "2026-01-01T00:00:00.000Z",
+      type: "run.status",
+      status: "running",
+    });
+    const transport = createAgentNativeAgentKitTransport({
+      fetch: vi.fn(async (input: string | URL | Request) => {
+        if (String(input).includes("/runs/active")) {
+          return json({ active: true, status: "running", runId: "run-live" });
+        }
+        return json({
+          id: threadId,
+          threadData: JSON.stringify({
+            messages: [],
+            agentKit: {
+              messages: [],
+              events: [event("run-prior", 1), event("run-live", 1)],
+            },
+          }),
+        });
+      }) as typeof fetch,
+    });
+
+    const snapshot = await transport.getThreadSnapshot?.({ threadId });
+
+    expect(snapshot?.events?.map((saved) => saved.id)).toEqual(["run-prior:1"]);
+    expect(snapshot?.runs?.find((run) => run.id === "run-live")).toMatchObject({
+      lastSequence: 0,
+    });
     await transport.dispose();
   });
 
@@ -13291,5 +13706,203 @@ describe("withQueuedMessageHistory inline attachments", () => {
       requestAttachments: [{ type: "image", name: "x.jpg" }],
     } as never);
     expect(message.parts.filter((part) => part.type === "file")).toEqual([]);
+  });
+});
+
+describe("a finished run whose events stop short of its terminal event", () => {
+  type Stored = {
+    role: string;
+    text?: string;
+    runId?: string;
+    status?: unknown;
+    custom?: Record<string, unknown>;
+    content?: unknown[];
+  };
+
+  const reply = (overrides: Partial<Stored> = {}): Stored => ({
+    role: "assistant",
+    text: "Hello world",
+    runId: "run-1",
+    status: { type: "complete" },
+    ...overrides,
+  });
+
+  async function followCutRun(
+    saved: readonly Stored[] | null,
+    adapter: { textFormat?: "plain" | "markdown" } = {},
+  ) {
+    const threadReads: string[] = [];
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const url = new URL(String(input), "http://localhost");
+      if (url.pathname.endsWith("/runs/latest")) {
+        return json({
+          runId: "run-1",
+          turnId: "turn-1",
+          startedAt: Date.now(),
+          status: "completed",
+          terminalReason: "done",
+        });
+      }
+      if (url.pathname.endsWith("/runs/run-1/events")) {
+        const after = Number(url.searchParams.get("after") ?? 0);
+        return new Response(
+          after > 0
+            ? ""
+            : `data: ${JSON.stringify({ type: "text", text: "Hello ", seq: 0 })}\n\n`,
+          {
+            headers: {
+              "Content-Type": "text/event-stream",
+              "X-Run-Id": "run-1",
+            },
+          },
+        );
+      }
+      if (url.pathname.endsWith("/threads/thread-1")) {
+        threadReads.push(url.pathname);
+        if (saved === null) return json({ error: "Not found" }, 404);
+        return json({
+          id: "thread-1",
+          threadData: JSON.stringify({
+            messages: saved.map((message, index) => ({
+              message: {
+                id: `saved-${index}`,
+                role: message.role,
+                content: message.content ?? [
+                  { type: "text", text: message.text },
+                ],
+                ...(message.status === undefined
+                  ? {}
+                  : { status: message.status }),
+                metadata: {
+                  ...(message.runId === undefined
+                    ? {}
+                    : { runId: message.runId }),
+                  ...(message.custom ? { custom: message.custom } : {}),
+                },
+              },
+            })),
+          }),
+        });
+      }
+      return json({ error: "Not found" }, 404);
+    }) as typeof fetch;
+    resetAgentEngineReadinessForTests();
+    const transport = createAgentNativeAgentKitTransport({
+      apiUrl: "/_agent-native/agent-chat",
+      fetch: fetchMock,
+      ...(adapter.textFormat ? { adapter } : {}),
+    });
+    vi.useFakeTimers();
+    try {
+      const result = (async () => {
+        const events: AgentEvent[] = [];
+        for await (const event of transport.subscribeToRun({
+          threadId: "thread-1",
+          runId: "run-1",
+        })) {
+          events.push(event);
+        }
+        return events;
+      })();
+      await vi.advanceTimersByTimeAsync(120_000);
+      const events = await result;
+      await transport.dispose();
+      const terminal = events.filter(
+        (event) =>
+          event.type === "run.completed" ||
+          event.type === "run.failed" ||
+          event.type === "run.cancelled",
+      );
+      const deltas = events
+        .filter((event) => event.type === "message.delta")
+        .map((event) => event.text);
+      return { terminal, deltas, threadReads };
+    } finally {
+      vi.useRealTimers();
+    }
+  }
+
+  it("completes the reply from the assistant reply saved for the run", async () => {
+    const { terminal, deltas, threadReads } = await followCutRun([
+      { role: "user", text: "Say hello", runId: "run-1" },
+      reply(),
+    ]);
+
+    expect(threadReads).toEqual(["/_agent-native/agent-chat/threads/thread-1"]);
+    expect(deltas).toEqual(["Hello ", "world"]);
+    expect(terminal).toMatchObject([{ type: "run.completed" }]);
+  });
+
+  it("uses the run's latest saved reply and only its text parts", async () => {
+    const { terminal, deltas } = await followCutRun(
+      [
+        reply({ text: "Goodbye" }),
+        reply({ text: "Hello there" }),
+        reply({
+          content: [
+            { type: "text", text: "Hello " },
+            { type: "reasoning", text: "greeting" },
+            { type: "text", text: "world" },
+          ],
+        }),
+      ],
+      { textFormat: "markdown" },
+    );
+
+    expect(deltas).toEqual(["Hello ", "world"]);
+    expect(terminal).toMatchObject([{ type: "run.completed" }]);
+  });
+
+  it("accepts a saved reply that records no status or stop", async () => {
+    const { terminal, deltas } = await followCutRun([
+      reply({ status: undefined, custom: { userStopped: false } }),
+    ]);
+
+    expect(deltas).toEqual(["Hello ", "world"]);
+    expect(terminal).toMatchObject([{ type: "run.completed" }]);
+  });
+
+  it.each<{ label: string; saved: readonly Stored[] | null }>([
+    { label: "the thread is gone", saved: null },
+    { label: "the thread saved no messages", saved: [] },
+    {
+      label: "only a user message carries the run",
+      saved: [{ role: "user", text: "Hello world", runId: "run-1" }],
+    },
+    {
+      label: "the saved reply belongs to another run",
+      saved: [reply({ runId: "run-0" })],
+    },
+    {
+      label: "the saved reply has no run",
+      saved: [reply({ runId: undefined })],
+    },
+    {
+      label: "the saved reply is incomplete",
+      saved: [reply({ status: { type: "incomplete" } })],
+    },
+    {
+      label: "the saved reply is still streaming",
+      saved: [reply({ status: { type: "running" } })],
+    },
+    {
+      label: "the user stopped the saved reply",
+      saved: [reply({ custom: { userStopped: true } })],
+    },
+    {
+      label: "the saved reply recorded a run error",
+      saved: [
+        reply({
+          custom: { runError: { code: "stale_run", message: "Stopped" } },
+        }),
+      ],
+    },
+  ])("ends unverified, not complete, when $label", async ({ saved }) => {
+    const { terminal, deltas } = await followCutRun(saved);
+
+    expect(deltas).toEqual(["Hello "]);
+    expect(terminal).toMatchObject([
+      { type: "run.failed", error: { code: "run_events_incomplete" } },
+    ]);
   });
 });

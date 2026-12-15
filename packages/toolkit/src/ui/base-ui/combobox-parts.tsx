@@ -182,6 +182,8 @@ type PositionerProps = Pick<
 export type ListboxPopupProps = Omit<BaseCombobox.Popup.Props, "color"> &
   PositionerProps &
   PropsOf<PopupDefs> & {
+    /** `media` is for rows with a thumbnail, title and subtitle; the Autocomplete's popup only. */
+    layout?: "media";
     /** Portal target. */
     container?: BaseCombobox.Portal.Props["container"];
   };

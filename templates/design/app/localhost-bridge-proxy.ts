@@ -257,6 +257,16 @@ async function bridgeResponse(
     .json()
     .catch(() => undefined)) as Record<string, unknown> | undefined;
   if (!response.ok) {
+    if (
+      response.status === 409 &&
+      (relay.operation === "write-file" || relay.operation === "apply-edit") &&
+      body?.error === "version conflict"
+    ) {
+      return jsonResponse(
+        { error: body.error, errorCode: "local_file_version_conflict" },
+        409,
+      );
+    }
     return jsonResponse(
       {
         error:

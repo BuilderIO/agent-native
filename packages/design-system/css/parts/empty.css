@@ -1,0 +1,63 @@
+/*
+ * Part: empty
+ *
+ *   <div class="empty">
+ *     <div class="empty-icon">
+ *     <h3 class="empty-title">
+ *     <p class="empty-description">
+ *     <div class="empty-actions">
+ *
+ * What a panel shows when it has nothing yet: an icon tile, a title, a short
+ * muted description, and the actions that start it, stacked and centered.
+ */
+
+@layer components {
+  .empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    box-sizing: border-box;
+    flex: 1;
+    min-block-size: 0;
+    padding: var(--space-6) var(--space-4);
+    text-align: center;
+  }
+  .empty-icon {
+    display: grid;
+    place-items: center;
+    inline-size: var(--size-6);
+    block-size: var(--size-6);
+    margin-block-end: var(--space-2);
+    border-radius: var(--radius-3);
+    background: var(--fill-hover);
+    color: var(--fg-muted);
+  }
+  .empty-icon svg {
+    inline-size: calc(var(--control-icon-size-4) * 1.5);
+    block-size: calc(var(--control-icon-size-4) * 1.5);
+  }
+  .empty-title {
+    margin: 0;
+    color: var(--fg-default);
+    font-size: var(--font-size-2);
+    line-height: var(--line-height-2);
+    font-weight: var(--font-weight-semibold);
+  }
+  .empty-description {
+    margin: 0;
+    max-inline-size: 22ch;
+    color: var(--fg-muted);
+    font-size: var(--font-size-1);
+    line-height: var(--line-height-1);
+    text-wrap: balance;
+  }
+  .empty-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+    margin-block-start: var(--space-2);
+  }
+}

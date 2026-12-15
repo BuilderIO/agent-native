@@ -1,6 +1,9 @@
 import { cn } from "@agent-native/toolkit/utils";
 import type { ReactNode } from "react";
 
+import { Badge } from "../../../../ui/base-ui/badge.js";
+import { Item, ItemMedia } from "../../../../ui/base-ui/item.js";
+
 export function ActionCard({
   icon,
   title,
@@ -8,6 +11,7 @@ export function ActionCard({
   status,
   action,
   className,
+  embedded = false,
 }: {
   icon: ReactNode;
   title: string;
@@ -15,18 +19,15 @@ export function ActionCard({
   status: string;
   action?: ReactNode;
   className?: string;
+  embedded?: boolean;
 }) {
   return (
-    <div
+    <Item
+      variant={embedded ? "ghost" : "outline"}
       data-action-card
-      className={cn(
-        "flex min-w-0 flex-wrap items-center gap-3 rounded-lg border border-border bg-card p-3 text-card-foreground shadow-sm",
-        className,
-      )}
+      className={cn("min-w-0 flex-wrap", className)}
     >
-      <span className="grid size-9 shrink-0 place-items-center rounded-md bg-muted text-muted-foreground">
-        {icon}
-      </span>
+      <ItemMedia framed>{icon}</ItemMedia>
       <div className="min-w-0 flex-[1_1_10rem]">
         <div className="flex min-w-0 items-center gap-2">
           <p
@@ -35,15 +36,16 @@ export function ActionCard({
           >
             {title}
           </p>
-          <span
-            className="max-w-[45%] min-w-0 shrink truncate whitespace-nowrap rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground"
-            title={status}
-          >
-            {status}
+          <span className="min-w-0 max-w-[45%]">
+            <Badge color="gray" className="max-w-full">
+              <span className="truncate whitespace-nowrap" title={status}>
+                {status}
+              </span>
+            </Badge>
           </span>
         </div>
         {detail ? (
-          <p className="truncate text-xs text-muted-foreground" title={detail}>
+          <p className="truncate text-xs text-fg-muted" title={detail}>
             {detail}
           </p>
         ) : null}
@@ -53,6 +55,6 @@ export function ActionCard({
           {action}
         </div>
       ) : null}
-    </div>
+    </Item>
   );
 }

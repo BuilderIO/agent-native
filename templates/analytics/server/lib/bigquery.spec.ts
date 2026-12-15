@@ -1695,7 +1695,7 @@ describe("runQuery cancellation", () => {
     vi.stubGlobal("fetch", fetchMock);
 
     await runQuery("SELECT CURRENT_DATE() AS day");
-    vi.setSystemTime(new Date("2026-09-08T18:00:00Z"));
+    vi.setSystemTime(new Date("2026-09-08T10:30:00Z"));
     const second = await runQuery("SELECT CURRENT_DATE() AS day");
 
     expect(fetchMock).toHaveBeenCalledTimes(2);
@@ -1915,7 +1915,7 @@ describe("runQuery cancellation", () => {
       vi.stubGlobal("fetch", fetchMock);
 
       await runQuery(sql);
-      vi.setSystemTime(new Date("2026-09-08T18:00:00Z"));
+      vi.setSystemTime(new Date("2026-09-08T10:30:00Z"));
       await expect(runQuery(sql)).resolves.toMatchObject({ cached: true });
       expect(fetchMock).toHaveBeenCalledTimes(2);
       expect(
@@ -2197,7 +2197,7 @@ describe("runQuery cancellation", () => {
     const sql = "SELECT 1 AS app_cache_metadata";
 
     await runQuery(sql);
-    vi.setSystemTime(new Date("2026-10-14T13:00:00Z"));
+    vi.setSystemTime(new Date("2026-10-14T12:30:00Z"));
     const l1Hit = await runQuery(sql);
     // A newer generation drops the in-process copy, so the next read comes
     // from the shared database row.
@@ -2341,7 +2341,7 @@ describe("runQuery cancellation", () => {
       entry.createdAt = "2026-10-13T08:30:00.000Z";
       entry.generation++;
     }
-    vi.setSystemTime(new Date("2026-10-14T18:00:00Z"));
+    vi.setSystemTime(new Date("2026-10-14T12:30:00Z"));
 
     await expect(runQuery(sql)).resolves.toMatchObject({
       cached: true,
@@ -3245,6 +3245,52 @@ describe("runQuery cancellation", () => {
       },
     );
 
+    it.each([
+      { code: "resourcesExceeded", reason: "resources_exceeded" },
+      { code: "invalidQuery", reason: "invalid_query" },
+    ])(
+      "reports an existing job's $code failure instead of running the same SQL again",
+      async ({ code, reason }) => {
+        vi.useFakeTimers();
+        const { fetchMock } = fakeBigQuery({
+          complete: () => false,
+          lookup: () => ({
+            status: { state: "DONE", errorResult: { reason: code } },
+          }),
+        });
+        vi.stubGlobal("fetch", fetchMock);
+        await callUntilDeadline();
+
+        const trace = newBigQueryQueryTrace();
+        const failure = await runQuery(sql, {
+          resumeAfter: new AbortController().signal,
+          trace,
+        }).catch((error: unknown) => error);
+
+        const [resumableId] = submissions(fetchMock);
+        expect(submissions(fetchMock)).toEqual([resumableId, resumableId]);
+        expect(failure).toBeInstanceOf(BigQueryBackendError);
+        expect(failure).toMatchObject({
+          operation: "job",
+          backendStatus: null,
+          backendReason: reason,
+        });
+        expect(trace.jobs).toEqual([
+          {
+            job: "existing",
+            slot: 1,
+            collectable: false,
+            state: "DONE",
+            ageSeconds: 0,
+            sameQuery: true,
+            failureReason: reason,
+            failureCode: code,
+          },
+        ]);
+        expect(cancellations(fetchMock)).toHaveLength(0);
+      },
+    );
+
     it("leaves a replacement job its deadline stopped running for the next call", async () => {
       vi.useFakeTimers();
       let complete = false;
@@ -3384,6 +3430,34 @@ describe("runQuery cancellation", () => {
             state: "DONE",
             sameQuery: true,
             failureReason: "backend_error",
+            failureCode: "backendError",
+          },
+        },
+        {
+          name: "was cancelled",
+          lookup: () => ({
+            status: { state: "DONE", errorResult: { reason: "stopped" } },
+          }),
+          attempt: {
+            state: "DONE",
+            sameQuery: true,
+            failureReason: "other",
+            failureCode: "stopped",
+          },
+        },
+        {
+          name: "failed with a reason that isn't a plain code",
+          lookup: () => ({
+            status: {
+              state: "DONE",
+              errorResult: { reason: "Not found: table a.b" },
+            },
+          }),
+          attempt: {
+            state: "DONE",
+            sameQuery: true,
+            failureReason: "other",
+            failureCode: null,
           },
         },
         {

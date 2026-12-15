@@ -87,6 +87,19 @@ describe("agent-native app config", () => {
     });
   });
 
+  it("keeps the query params an app reserves for itself", () => {
+    expect(
+      normalizeAgentNativeConfig({ appQueryParams: [" thread ", "thread"] }),
+    ).toEqual({ appQueryParams: ["thread"] });
+    expect(
+      mergeAgentNativeConfigs({ appQueryParams: ["thread"] }, {})
+        .appQueryParams,
+    ).toEqual(["thread"]);
+    expect(() =>
+      normalizeAgentNativeConfig({ appQueryParams: ["thread", ""] }),
+    ).toThrow("appQueryParams must be an array of query param names");
+  });
+
   it("keeps commercial surfaces shown unless billing hides them", () => {
     expect(normalizeAgentNativeConfig({}).billing).toBeUndefined();
     expect(

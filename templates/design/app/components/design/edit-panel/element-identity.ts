@@ -51,5 +51,6 @@ export function deriveLockedAspectSize(
   px: number,
   ratio: number,
 ): number {
-  return Math.round(axis === "width" ? px / ratio : px * ratio);
+  const derived = Math.round(axis === "width" ? px / ratio : px * ratio);
+  return px > 0 && derived < 1 ? 1 : derived;
 }

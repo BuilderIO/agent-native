@@ -1,9 +1,9 @@
 import { defineAction } from "@agent-native/core/action";
-import type { ActionRunContext } from "@agent-native/core/action";
 import {
   ACTION_CHAT_UI_RECORD_CHANGE_RENDERER,
   normalizeActionChangeResult,
 } from "@agent-native/core/action-ui";
+import { resolveUserLocale } from "@agent-native/core/localization/user-locale";
 import {
   getRequestTimezone,
   getRequestUserEmail,
@@ -24,10 +24,7 @@ import type {
   FindTimeBusyBlock,
   FindTimeParticipant,
 } from "../shared/api.js";
-import {
-  calendarTimeChoiceChange,
-  resolveCalendarActionLocale,
-} from "./action-chat-ui.js";
+import { calendarTimeChoiceChange } from "./action-chat-ui.js";
 import { listCalendarEvents } from "./list-events.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -214,19 +211,21 @@ export default defineAction({
       .describe("Existing event end to ignore while rescheduling"),
   }),
   http: { method: "GET" },
+  mcpAnnotations: {
+    readOnlyHint: true,
+    destructiveHint: false,
+    openWorldHint: false,
+  },
   readOnly: true,
   chatUI: {
     renderer: ACTION_CHAT_UI_RECORD_CHANGE_RENDERER,
     when: (_args, result) => projectTimeChoice(result) !== null,
     projectResult: (_args, result) => projectTimeChoice(result),
   },
-  run: async (args, actionContext?: ActionRunContext) => {
+  run: async (args) => {
     const ownerEmail = getRequestUserEmail();
     if (!ownerEmail) throw new Error("no authenticated user");
-    const locale = await resolveCalendarActionLocale(
-      ownerEmail,
-      actionContext?.requestHeaders,
-    );
+    const locale = await resolveUserLocale(ownerEmail);
 
     const requestTimezone = normalizeTimezone(
       args.timezone ?? getRequestTimezone(),

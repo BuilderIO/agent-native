@@ -53,6 +53,7 @@ export const ANALYTICS_CAPTURE_SOURCES = [
   "demo",
   "prometheus",
   "program",
+  "postgres",
 ] as const;
 export type AnalyticsCaptureSource = (typeof ANALYTICS_CAPTURE_SOURCES)[number];
 const MAX_FILTERS = 40;
@@ -182,6 +183,7 @@ export const analyticsCaptureChartConfigSchema = z.object({
   stacked: z.boolean().optional(),
   legend: z.boolean().optional(),
   sortable: z.boolean().optional(),
+  subtotalKey: columnKeySchema.optional(),
   comparison: z
     .object({
       previousKey: columnKeySchema.optional(),
@@ -210,6 +212,34 @@ export const analyticsCaptureChartConfigSchema = z.object({
         linkKey: columnKeySchema.optional(),
         hidden: z.boolean().optional(),
         width: z.number().int().min(1).max(4000).optional(),
+        // Like the table, skip only what is malformed: a bad rule drops on
+        // its own, and nothing here can fail the whole capture.
+        conditionalFormat: z
+          .object({
+            rules: z
+              .array(
+                z
+                  .object({
+                    op: z.enum([">", ">=", "<", "<=", "=", "!="]),
+                    value: z.union([z.number(), z.string().max(MAX_LABEL)]),
+                    tone: z.enum(["positive", "negative", "warning"]),
+                  })
+                  .nullable()
+                  .catch(null),
+              )
+              // The table applies only the first 20 rules too.
+              .transform((rules) =>
+                rules.slice(0, 20).filter((rule) => rule !== null),
+              )
+              .optional()
+              .catch(undefined),
+            scale: z
+              .enum(["higher-is-better", "lower-is-better"])
+              .optional()
+              .catch(undefined),
+          })
+          .optional()
+          .catch(undefined),
       }),
     )
     .max(ANALYTICS_CAPTURE_MAX_COLUMNS)
@@ -339,6 +369,78 @@ export const analyticsPanelStatusSchema = z.object({
     .max(50),
 });
 export type AnalyticsPanelStatus = z.infer<typeof analyticsPanelStatusSchema>;
+
+/** The most rows one read of a panel's rows returns; read on from `nextOffset`. */
+export const ANALYTICS_PANEL_ROWS_MAX_PAGE = 1000;
+/** The most columns a read of a panel's rows keeps, in the query's order. */
+export const ANALYTICS_PANEL_ROWS_MAX_COLUMNS = 50;
+/** How far into a panel's rows a read may start. */
+export const ANALYTICS_PANEL_ROWS_MAX_OFFSET = 100_000;
+/** The longest text a read of a panel's rows keeps in one cell. */
+export const ANALYTICS_PANEL_ROWS_MAX_CELL_TEXT = 2000;
+
+export const analyticsPanelRowCellSchema = z.union([
+  z.string().max(ANALYTICS_PANEL_ROWS_MAX_CELL_TEXT),
+  z.number(),
+  z.boolean(),
+  z.null(),
+]);
+export type AnalyticsPanelRowCell = z.infer<typeof analyticsPanelRowCellSchema>;
+
+export const analyticsPanelRowsRequestSchema =
+  analyticsPanelCaptureRequestSchema.extend({
+    offset: z
+      .number()
+      .int()
+      .min(0)
+      .max(ANALYTICS_PANEL_ROWS_MAX_OFFSET)
+      .default(0)
+      .describe("The first row to return: 0, then the last read's nextOffset."),
+    limit: z
+      .number()
+      .int()
+      .min(1)
+      .max(ANALYTICS_PANEL_ROWS_MAX_PAGE)
+      .default(500)
+      .describe("The most rows to return in this read."),
+  });
+export type AnalyticsPanelRowsRequest = z.input<
+  typeof analyticsPanelRowsRequestSchema
+>;
+
+/**
+ * A batch of every row a panel's query returns, not only the ones its chart
+ * draws, for another app to keep as records, such as a Content collection.
+ * Each batch runs the panel as the reader, so repeated batches are served
+ * from Analytics' saved result rather than starting new queries.
+ */
+export const analyticsPanelRowsSchema = z.object({
+  dashboard: analyticsPanelCaptureSchema.shape.dashboard,
+  panel: analyticsPanelCaptureSchema.shape.panel,
+  filters: filtersSchema,
+  filterSummary: z.string().max(500).optional(),
+  columns: z.array(columnKeySchema).max(ANALYTICS_PANEL_ROWS_MAX_COLUMNS),
+  labels: labelsSchema.optional(),
+  rows: z
+    .array(
+      z
+        .array(analyticsPanelRowCellSchema)
+        .max(ANALYTICS_PANEL_ROWS_MAX_COLUMNS),
+    )
+    .max(ANALYTICS_PANEL_ROWS_MAX_PAGE),
+  offset: z.number().int().min(0),
+  totalRows: z.number().int().min(0),
+  nextOffset: z.number().int().min(1).nullable(),
+  truncated: z.boolean(),
+  resultFingerprint: z
+    .string()
+    .max(128)
+    .describe(
+      "Identifies the whole result these rows come from. Batches with different fingerprints come from different runs and don't belong together.",
+    ),
+  capturedAt: z.string().datetime(),
+});
+export type AnalyticsPanelRows = z.infer<typeof analyticsPanelRowsSchema>;
 
 const FILTER_PARAM_PREFIX = "f_";
 

@@ -43,6 +43,7 @@ export function GettingStarted({ className }: { className?: string }) {
       labels={labels}
       stepTitles={stepTitles}
       LinkComponent={Link}
+      density="compact"
       className={className}
     />
   );

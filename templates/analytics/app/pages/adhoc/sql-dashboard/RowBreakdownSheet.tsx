@@ -18,6 +18,7 @@ import type {
   SqlPanel,
   TableColumnConfig,
 } from "@agent-native/toolkit/dashboard/sql-dashboard-types";
+import { subtotalLevel } from "@agent-native/toolkit/dashboard/table-subtotals";
 import { readPanelColumns } from "@shared/panel-columns";
 import { SqlQueryRefusalError } from "@shared/sql-query-contract";
 import {
@@ -161,12 +162,18 @@ export function RowBreakdownSheet({
     (plan.kind === "query" &&
       firstQueryRow !== undefined &&
       !Object.prototype.hasOwnProperty.call(firstQueryRow, activeColumn));
+  // The table passes detail rows only; a re-run rollup query brings its
+  // subtotal rows back, and they would count twice.
+  const subtotalKey = panel.config?.subtotalKey;
+  const queryRows = query.data?.rows ?? null;
   const sourceRows =
     plan.kind === "reuse"
       ? resultRows
-      : unavailable
+      : unavailable || !queryRows
         ? null
-        : (query.data?.rows ?? null);
+        : subtotalKey
+          ? queryRows.filter((item) => subtotalLevel(item, subtotalKey) === 0)
+          : queryRows;
   const table = useMemo(() => {
     if (!sourceRows || !row) return null;
     return buildBreakdownTable({

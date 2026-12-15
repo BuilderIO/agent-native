@@ -100,6 +100,7 @@ export default defineAction({
       .describe("Output filename stem (without extension)"),
   }),
   http: false,
+  mcpTool: "search",
   run: async (args, actionContext?: ActionRunContext) => {
     if (!args.title) {
       return { error: "--title is required", fallback: CHART_FALLBACK_HINT };

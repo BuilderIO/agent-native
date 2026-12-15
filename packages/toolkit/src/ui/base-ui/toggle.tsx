@@ -2,6 +2,7 @@ import { type ToggleOwnProps, toggleProps } from "@agent-native/design-system";
 import { Toggle as BaseToggle } from "@base-ui/react/toggle";
 import * as React from "react";
 
+import { labelChildren } from "./button-label.js";
 import { glyphOnly } from "./glyph-only.js";
 import { partClassName } from "./part-class.js";
 import { splitProps } from "./props.js";
@@ -30,7 +31,9 @@ const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
         {...attributes}
         data-icon-only={glyphOnly(rest.children) ? "" : undefined}
         className={partClassName("toggle", className)}
-      />
+      >
+        {labelChildren(rest.children)}
+      </BaseToggle>
     );
   },
 );

@@ -142,7 +142,14 @@ export function subscribeSessionNavigation(listener: () => void): () => void {
  */
 export function hasSessionHint(sessionHintCookieName?: string): boolean {
   if (typeof document === "undefined") return false;
-  return document.cookie.split(";").some((cookie) => {
+  let cookies: string;
+  try {
+    cookies = document.cookie;
+  } catch {
+    // coercion-ok: a sandboxed frame that may not read cookies has no session hint
+    return false;
+  }
+  return cookies.split(";").some((cookie) => {
     const entry = cookie.trim();
     const separator = entry.indexOf("=");
     if (separator < 1 || entry.slice(separator + 1) !== "1") return false;

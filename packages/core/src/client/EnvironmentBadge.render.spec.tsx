@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const useSessionMock = vi.fn();
 const injectedAgentNativeConfigMock = vi.fn();
+const injectedAgentNativeAppIdMock = vi.fn();
 
 vi.mock("@agent-native/core/client/use-session", async () => ({
   ...(await import("./use-session.js")),
@@ -14,6 +15,7 @@ vi.mock("@agent-native/core/client/use-session", async () => ({
 }));
 vi.mock("@agent-native/core/client/app-config", () => ({
   injectedAgentNativeConfig: () => injectedAgentNativeConfigMock(),
+  injectedAgentNativeAppId: () => injectedAgentNativeAppIdMock(),
 }));
 
 import { EnvironmentBadge } from "../../../toolkit/src/app/shared/EnvironmentBadge.js";
@@ -30,6 +32,7 @@ describe("EnvironmentBadge render", () => {
     document.body.appendChild(container);
     root = createRoot(container);
     injectedAgentNativeConfigMock.mockReturnValue({});
+    injectedAgentNativeAppIdMock.mockReturnValue(null);
     originalLocation = window.location;
     originalUserAgent = window.navigator.userAgent;
     Object.defineProperty(window, "location", {
@@ -185,6 +188,46 @@ describe("EnvironmentBadge render", () => {
     expect(container.innerHTML).toBe("");
   });
 
+  it.each(["clips.agent-native.com", "design.agent-native.com"])(
+    "shows signed-out visitors no label on beta app %s",
+    (hostname) => {
+      Object.defineProperty(window, "location", {
+        configurable: true,
+        value: { hostname, href: `https://${hostname}/`, replace: vi.fn() },
+      });
+      injectedAgentNativeAppIdMock.mockReturnValue(hostname.split(".")[0]);
+      useSessionMock.mockReturnValue({
+        session: null,
+        status: "unauthenticated",
+      });
+
+      act(() => root.render(<EnvironmentBadge />));
+
+      expect(container.innerHTML).toBe("");
+    },
+  );
+
+  it("labels apps on a shared workspace host that has no beta lane", () => {
+    Object.defineProperty(window, "location", {
+      configurable: true,
+      value: {
+        hostname: "apps.agent-native.com",
+        href: "https://apps.agent-native.com/dispatch",
+        replace: vi.fn(),
+      },
+    });
+    useSessionMock.mockReturnValue({
+      session: null,
+      status: "unauthenticated",
+    });
+
+    act(() => root.render(<EnvironmentBadge appId="dispatch" />));
+
+    expect(container.querySelector('[role="status"]')?.textContent).toBe(
+      "alpha",
+    );
+  });
+
   it("opens development feedback for signed-out visitors", () => {
     useSessionMock.mockReturnValue({
       session: null,
@@ -240,7 +283,7 @@ describe("EnvironmentBadge render", () => {
     ).not.toBeNull();
   });
 
-  it("opens an inline chip popover for @builder.io employees", () => {
+  it("opens an inline chip menu for @builder.io employees", () => {
     useSessionMock.mockReturnValue({
       session: { email: "shawn@builder.io" },
       status: "authenticated",
@@ -250,7 +293,7 @@ describe("EnvironmentBadge render", () => {
 
     const trigger = container.querySelector("button");
     expect(trigger?.textContent).toBe("alpha");
-    expect(trigger?.className).toContain("inline-flex");
+    expect(trigger?.className).toContain("shrink-0"); // oracle-change: the inline chip is a Base UI badge that owns its display, so only its layout class is asserted
     expect(trigger?.className).not.toContain("fixed");
 
     act(() => {
@@ -314,14 +357,10 @@ describe("EnvironmentBadge render", () => {
       trigger?.click();
     });
 
-    const hideButton = [...document.body.querySelectorAll("button")].find(
-      (button) => button.textContent?.includes("Hide badge"),
-    );
+    const hideButton = [
+      ...document.body.querySelectorAll<HTMLElement>('[role="menuitem"]'),
+    ].find((item) => item.textContent.includes("Hide badge")); // oracle-change: the switcher is now a Base UI menu, so Hide badge is a menu item without the button styling
     expect(hideButton).not.toBeUndefined();
-    expect(hideButton?.className).toContain("mt-2");
-    expect(hideButton?.className).toContain("-mb-2");
-    expect(hideButton?.className).toContain("w-full");
-    expect(hideButton?.className).toContain("justify-center");
 
     act(() => hideButton?.click());
 

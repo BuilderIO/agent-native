@@ -44,8 +44,13 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import {
+  isSelfContainedMediaSrc,
+  useWorkingCopyEditor,
+} from "@/lib/working-copies";
 
 import { deleteNodeFromMenu } from "../editor-transaction-meta";
+import { useFormMediaSrc } from "../form-canvas/form-media-links";
 import { createImagePickerId, pickedAssetImageFile } from "../image-upload";
 import {
   releaseImageUploadPreview,
@@ -59,6 +64,7 @@ import { storedBodyImageFailed } from "../stored-body-images";
 import { useEditorEditable } from "../useEditorEditable";
 import type { ContentImageOptions } from "./ImageNode";
 import { useQuietAltText } from "./use-quiet-alt-text";
+import { WorkingCopyMediaPlaceholder } from "./WorkingCopyMediaPlaceholder";
 
 type ImageSourceTab = "upload" | "assets" | "link";
 type ResizeDirection = "left" | "right";
@@ -522,8 +528,11 @@ export function ImageBlock({
   const deleteNode = () => deleteNodeFromMenu({ editor, getPos, node });
   const editorEditable = useEditorEditable(editor);
   const isEditable = editorEditable && (options.canMutateMedia?.() ?? true);
-  const src = node.attrs.src as string;
+  const src = useFormMediaSrc(node.attrs.src as string);
   const displaySrc = imageDisplaySrc(src);
+  const workingCopyEditor = useWorkingCopyEditor();
+  const localMediaHidden =
+    workingCopyEditor && Boolean(src) && !isSelfContainedMediaSrc(src);
   const alt = (node.attrs.alt as string) || "";
   const quietAlt = useQuietAltText({ currentAlt: alt });
   const altRunBusy = isGeneratingAlt || quietAlt.state.phase === "running";
@@ -570,7 +579,7 @@ export function ImageBlock({
   const awaitingOwnLoad = failure?.src === src && !failure.ownLoad;
 
   useEffect(() => {
-    if (!awaitingOwnLoad) return;
+    if (!awaitingOwnLoad || localMediaHidden) return;
     const probe = new Image();
     probe.onload = () => setFailure(null);
     probe.onerror = () => setFailure({ src, ownLoad: true });
@@ -579,7 +588,7 @@ export function ImageBlock({
       probe.onload = null;
       probe.onerror = null;
     };
-  }, [awaitingOwnLoad, displaySrc, src]);
+  }, [awaitingOwnLoad, displaySrc, localMediaHidden, src]);
 
   useEffect(() => {
     if (!sourcePanelOpen && !selected) return;
@@ -638,6 +647,7 @@ export function ImageBlock({
   }
 
   function openAssetsPicker() {
+    if (options.refuseUpload?.()) return;
     setAssetsPickerOpen(true);
     setSourcePanelOpen(false);
     setSourcePanelDismissed(true);
@@ -867,6 +877,7 @@ export function ImageBlock({
 
   function handleImageFileSelectionStart() {
     if (!canMutateMediaNow()) return;
+    if (options.refuseUpload?.()) return;
     if (isUploading) return;
     // Private uploads report missing private storage from their own route.
     if (!fileStorageConfigured && !options.usesPrivateImageUploads?.()) {
@@ -1221,6 +1232,10 @@ export function ImageBlock({
         <span className="media-empty-block__note">{actions}</span>
       </div>
     );
+  }
+
+  if (localMediaHidden) {
+    return <WorkingCopyMediaPlaceholder icon={<IconPhoto size={20} />} />;
   }
 
   // The picked file, drawn while it uploads, or kept after a failed upload

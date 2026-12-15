@@ -77,7 +77,7 @@ test("the Builder shell canvas makes no agent-native requests", async ({
     await page.goto(hostUrl, { waitUntil: "domcontentloaded" });
     const shell = page.frameLocator("#design");
     await expect(shell.locator("[data-screen-shell]")).toHaveCount(2);
-    const library = shell.getByRole("tab", { name: "Library", exact: true });
+    const library = shell.getByRole("tab", { name: "Tokens", exact: true });
 
     await library.click();
     await expect(library).toHaveAttribute("aria-selected", "true");

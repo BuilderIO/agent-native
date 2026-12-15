@@ -8,6 +8,10 @@ import {
   signupsConfigSchema,
   signupsSettingsUpdateSchema,
   stepEnabled,
+  xAccountSchema,
+  xAccountsSchema,
+  xLinkTargetSchema,
+  youtubeChannelSchema,
 } from "./config";
 
 describe("collection GA4 property", () => {
@@ -139,5 +143,154 @@ describe("Search Console history and queries", () => {
         searchConsole: { enabled: true, sites: [], historyMonths: 17 },
       }).success,
     ).toBe(false);
+  });
+});
+
+describe("daily.dev and YouTube", () => {
+  it("reads saved settings from before them with daily.dev on and YouTube off", () => {
+    const config = contentCollectionConfigSchema.parse({
+      ga4: { enabled: true, propertyId: "123456789" },
+    });
+    expect(config.dailyDev).toEqual({ enabled: true });
+    expect(config.youtube).toEqual({ enabled: false, channels: [] });
+    expect(stepEnabled(config, "daily_dev")).toBe(true);
+    expect(stepEnabled(config, "youtube")).toBe(false);
+  });
+
+  it("refills daily.dev history when the GA4 property changes", () => {
+    const fingerprint = (propertyId: string | null) =>
+      contentStepConfigFingerprint(
+        "daily_dev",
+        contentCollectionConfigSchema.parse({
+          ga4: { enabled: true, propertyId },
+        }),
+      );
+    expect(fingerprint("123456789")).toBe(
+      contentStepConfigFingerprint(
+        "ga4",
+        contentCollectionConfigSchema.parse({
+          ga4: { enabled: true, propertyId: "123456789" },
+        }),
+      ),
+    );
+    expect(fingerprint("123456789")).not.toBe(fingerprint("987654321"));
+    expect(fingerprint(null)).toBeNull();
+  });
+
+  it("fingerprints YouTube's channels, so a read for an earlier list isn't saved", () => {
+    const fingerprint = (channels: string[]) =>
+      contentStepConfigFingerprint(
+        "youtube",
+        contentCollectionConfigSchema.parse({
+          youtube: { enabled: true, channels },
+        }),
+      );
+    expect(fingerprint(["@Builderio"])).toEqual(expect.any(String));
+    expect(fingerprint(["@Builderio"])).toBe(fingerprint(["@Builderio"]));
+    expect(fingerprint(["@Builderio"])).not.toBe(
+      fingerprint(["@Builderio", "UC80PWRj_ZU8Zu0HSMNVwKWw"]),
+    );
+  });
+
+  it("takes a channel ID or an @handle and nothing else", () => {
+    expect(youtubeChannelSchema.parse(" @Builderio ")).toBe("@Builderio");
+    expect(youtubeChannelSchema.parse("UCAN7TYzCJm1yd-QXbwKfoOg")).toBe(
+      "UCAN7TYzCJm1yd-QXbwKfoOg",
+    );
+    for (const value of [
+      "",
+      "Builderio",
+      "@ab",
+      "https://www.youtube.com/@Builderio",
+      "UCshort",
+      "@Builder io",
+    ]) {
+      expect(youtubeChannelSchema.safeParse(value).success).toBe(false);
+    }
+  });
+});
+
+describe("X", () => {
+  it("reads saved settings from before it with X off and nothing named", () => {
+    const config = contentCollectionConfigSchema.parse({
+      youtube: { enabled: true, channels: ["@Builderio"] },
+    });
+    expect(config.x).toEqual({
+      enabled: false,
+      accounts: [],
+      links: [],
+      terms: [],
+    });
+    expect(stepEnabled(config, "x")).toBe(false);
+  });
+
+  it("fingerprints the accounts and the counting rule, so a read under other settings isn't saved", () => {
+    const fingerprint = (x: Record<string, unknown>) =>
+      contentStepConfigFingerprint(
+        "x",
+        contentCollectionConfigSchema.parse({
+          x: {
+            enabled: true,
+            accounts: [{ handle: "@builderio", allPosts: true }],
+            links: ["builder.io/blog"],
+            terms: ["Builder.io"],
+            ...x,
+          },
+        }),
+      );
+    expect(fingerprint({})).toEqual(expect.any(String));
+    expect(fingerprint({})).toBe(
+      fingerprint({ accounts: [{ handle: "@BuilderIO", allPosts: true }] }),
+    );
+    expect(fingerprint({})).not.toBe(
+      fingerprint({ accounts: [{ handle: "@builderio", allPosts: false }] }),
+    );
+    expect(fingerprint({})).not.toBe(fingerprint({ links: [] }));
+    expect(fingerprint({})).not.toBe(fingerprint({ terms: ["Builder"] }));
+  });
+
+  it("takes an @handle and a host with an optional path, and nothing else", () => {
+    expect(xAccountSchema.parse({ handle: " @Steve8708 " })).toEqual({
+      handle: "@Steve8708",
+      allPosts: false,
+    });
+    for (const handle of [
+      "Steve8708",
+      "@has space",
+      "@toolonghandle12345",
+      "",
+    ]) {
+      expect(xAccountSchema.safeParse({ handle }).success).toBe(false);
+    }
+    expect(xLinkTargetSchema.parse(" Builder.io/Blog ")).toBe(
+      "builder.io/blog",
+    );
+    expect(xLinkTargetSchema.parse("agent-native.com")).toBe(
+      "agent-native.com",
+    );
+    for (const value of ["https://builder.io/blog", "builder", "builder.io/"]) {
+      expect(xLinkTargetSchema.safeParse(value).success).toBe(false);
+    }
+  });
+
+  it("rejects an account listed twice, even in another case", () => {
+    const parsed = xAccountsSchema.safeParse([
+      { handle: "@builderio", allPosts: true },
+      { handle: "@Steve8708" },
+      { handle: "@BuilderIO", allPosts: false },
+    ]);
+    expect(parsed.success).toBe(false);
+    expect(parsed.error?.issues).toEqual([
+      expect.objectContaining({
+        path: [2, "handle"],
+        message: "@BuilderIO is already listed; X handles ignore case.",
+      }),
+    ]);
+    expect(
+      xAccountsSchema.safeParse([
+        { handle: "@builderio" },
+        { handle: "@Steve8708" },
+      ]).success,
+    ).toBe(true);
   });
 });

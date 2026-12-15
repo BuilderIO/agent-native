@@ -5,6 +5,7 @@ import {
   DEFAULT_LOCALE,
   type LocaleCode,
 } from "@agent-native/core/localization";
+import { resolveUserLocale } from "@agent-native/core/localization/user-locale";
 import { buildDeepLink, getRequestUserEmail } from "@agent-native/core/server";
 import { track } from "@agent-native/core/tracking";
 import { z } from "zod";
@@ -23,7 +24,6 @@ import {
   timezoneShortName,
 } from "../shared/timezone.js";
 import { zoomAddFailedMessages } from "../shared/zoom-add-failed-messages.js";
-import { resolveCalendarActionLocale } from "./action-chat-ui.js";
 import {
   availabilityInput,
   autoDeclineModeInput,
@@ -382,10 +382,7 @@ export default defineAction({
       normalizeAttendees(args.attendees),
       acctEmail,
     );
-    const locale = await resolveCalendarActionLocale(
-      email,
-      actionContext?.requestHeaders,
-    );
+    const locale = await resolveUserLocale(email);
     const reminderFields = buildReminderOverrides({
       reminders: args.reminders,
       reminderMinutes: args.reminderMinutes,

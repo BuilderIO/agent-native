@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import {
   chmodSync,
+  copyFileSync,
   mkdirSync,
   mkdtempSync,
   readdirSync,
@@ -19,9 +20,16 @@ import { parse } from "yaml";
 import {
   DEFAULT_NPM_AVAILABILITY_TIMEOUT_MS,
   NPM_PUBLISH_PACKAGE_NAMES,
-  ensureLocalRuntimeDependenciesAvailable,
+  installDependencyNames,
+  isAlreadyPublished,
   isAlreadyStaged,
-  preparePackagesForTagging,
+  isTransientRegistryError,
+  planDistTagMove,
+  promoteDistTags,
+  publishNotFoundCause,
+  publishNotFoundHint,
+  supportsTrustedDistTag,
+  waitForEach,
 } from "./changeset-publish-sequential.ts";
 import {
   raiseReleasedCorePeerFloors,
@@ -44,6 +52,7 @@ import {
 import {
   COORDINATED_RELEASE_CHECK_TIMEOUT_MS,
   DEFAULT_REQUIRED_CHECK_TIMEOUT_MS,
+  evaluateExactReleaseHead,
   evaluateRequiredChecks,
   requiredCheckTimeoutForEvent,
   requiredContextsFromRules,
@@ -1348,12 +1357,138 @@ esac
   it("keeps the release changeset package list aligned with the publisher", () => {
     const source = readFileSync("scripts/create-release-changeset.ts", "utf8");
     assert.match(source, /NPM_PUBLISH_PACKAGE_NAMES/);
-    assert.equal(NPM_PUBLISH_PACKAGE_NAMES.length, 12);
+    assert.equal(NPM_PUBLISH_PACKAGE_NAMES.length, 14);
   });
 
   it("allows npm propagation to settle before failing a publish", () => {
-    assert.equal(DEFAULT_NPM_AVAILABILITY_TIMEOUT_MS, 30 * 60_000);
-    assert.match(publisherSource, /preparePackagesForTagging\(/);
+    assert.equal(DEFAULT_NPM_AVAILABILITY_TIMEOUT_MS, 60 * 60_000);
+  });
+
+  const publishedConflict = `npm error You cannot publish over the previously published versions: 0.242.0.
+{"error":{"summary":"You cannot publish over the previously published versions: 0.242.0.","detail":""}}`;
+
+  it("recognizes npm's already-published error with or without E403", () => {
+    assert.equal(isAlreadyPublished(publishedConflict), true);
+    assert.equal(
+      isAlreadyPublished(`npm error code E403\n${publishedConflict}`),
+      true,
+    );
+    assert.equal(isAlreadyPublished(publishedConflict.toUpperCase()), true);
+    assert.equal(
+      isAlreadyPublished("npm error code E403\nnpm error 403 Forbidden"),
+      false,
+    );
+    assert.equal(
+      isAlreadyPublished("npm error code E404\nnpm error 404 Not Found"),
+      false,
+    );
+  });
+
+  it("recovers a published version after a stale npm read without duplicating an origin tag", () => {
+    const dir = mkdtempSync(path.join(tmpdir(), "agent-native-publish-retry-"));
+    const pkg = { name: "@agent-native/core", version: "0.242.0" };
+    const tag = `${pkg.name}@${pkg.version}`;
+    try {
+      for (const subdir of ["scripts", "bin", ".changeset", "packages/core"]) {
+        mkdirSync(path.join(dir, subdir), { recursive: true });
+      }
+      for (const file of [
+        "changeset-publish-sequential.ts",
+        "public-package-names.ts",
+      ]) {
+        copyFileSync(
+          path.join("scripts", file),
+          path.join(dir, "scripts", file),
+        );
+      }
+      writeFileSync(path.join(dir, ".changeset/config.json"), "{}");
+      writeFileSync(
+        path.join(dir, "packages/core/package.json"),
+        JSON.stringify(pkg),
+      );
+      writeFileSync(
+        path.join(dir, "bin/npm"),
+        `#!/bin/sh
+case "$1:$2:$3" in
+  --version::) echo 11.21.0 ;;
+  view:${tag}:version) echo 'npm error code E404' >&2; exit 1 ;;
+  view:${pkg.name}:version) echo '"0.241.0"' ;;
+  publish:*)
+    cat >&2 <<'EOF'
+${publishedConflict}
+EOF
+    exit 1 ;;
+  pack:${tag}:*) echo fetch >> calls ;;
+  view:${pkg.name}:dist-tags) echo '{"dist-tags":{}}' ;;
+  dist-tag:add:${tag}) echo promote >> calls ;;
+  view:${pkg.name}:dist-tags.latest) echo '"${pkg.version}"' ;;
+  *) echo "Unexpected npm call: $*" >&2; exit 2 ;;
+esac
+`,
+        { mode: 0o755 },
+      );
+      writeFileSync(
+        path.join(dir, "bin/git"),
+        `#!/bin/sh
+case "$1" in
+  ls-remote)
+    if [ "$ORIGIN_HAS_TAG" = true ]; then echo "fake-sha refs/tags/$4"; fi ;;
+  rev-parse) exit 1 ;;
+  tag) echo "tag $2" >> calls ;;
+  *) echo "Unexpected git call: $*" >&2; exit 2 ;;
+esac
+`,
+        { mode: 0o755 },
+      );
+
+      for (const originHasTag of [false, true]) {
+        const calls = path.join(dir, "calls");
+        const output = path.join(dir, "output");
+        writeFileSync(calls, "");
+        writeFileSync(output, "");
+        const result = spawnSync(
+          process.execPath,
+          ["scripts/changeset-publish-sequential.ts"],
+          {
+            cwd: dir,
+            encoding: "utf8",
+            env: {
+              ...process.env,
+              PATH: `${path.join(dir, "bin")}${path.delimiter}${process.env.PATH}`,
+              ORIGIN_HAS_TAG: String(originHasTag),
+              GITHUB_OUTPUT: output,
+              AGENT_NATIVE_NPM_DIST_TAG: "latest",
+            },
+            timeout: 30_000,
+          },
+        );
+        assert.equal(
+          result.status,
+          0,
+          `${result.error ?? ""}\n${result.stdout}${result.stderr}`,
+        );
+        assert.match(
+          result.stderr,
+          /You cannot publish over the previously published versions/,
+        );
+        assert.equal(
+          readFileSync(calls, "utf8"),
+          originHasTag ? "" : `fetch\npromote\ntag ${tag}\n`,
+        );
+        assert.deepEqual(
+          result.stdout
+            .split("\n")
+            .filter((line) => line.startsWith("New tag:")),
+          originHasTag ? [] : [`New tag:  ${tag}`],
+        );
+        assert.equal(
+          readFileSync(output, "utf8"),
+          `published-packages=${JSON.stringify(originHasTag ? [] : [pkg])}\n`,
+        );
+      }
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   it("waits for npm staged versions to become fetchable before tagging", () => {
@@ -1369,6 +1504,46 @@ esac
       publisherSource,
       /if \(isAlreadyStaged\(output\)\)[\s\S]*?return true;/,
     );
+  });
+
+  it("tells a missing Trusted Publisher apart from a brand-new package on a 404", () => {
+    const refusedPut = [
+      "npm error code E404",
+      "npm error 404 Not Found - PUT https://registry.npmjs.org/@agent-native%2fdesign-system - Not found",
+      "npm error 404  The requested resource '@agent-native/design-system@0.236.0-nightly-20261130152952' could not be found or you do not have permission to access it.",
+    ].join("\n");
+
+    assert.equal(
+      publishNotFoundCause(refusedPut, true),
+      "no-trusted-publisher",
+    );
+    assert.equal(publishNotFoundCause(refusedPut, false), "new-package");
+    assert.equal(
+      publishNotFoundCause(
+        "npm error code E403\nnpm error 403 Forbidden",
+        true,
+      ),
+      null,
+    );
+
+    const existingHint = publishNotFoundHint(
+      "@agent-native/design-system",
+      "packages/design-system",
+      "no-trusted-publisher",
+    );
+    assert.match(existingHint, /is already on npm/);
+    assert.match(existingHint, /Trusted Publisher/);
+    assert.match(existingHint, /workflow auto-publish\.yml/);
+    assert.match(existingHint, /environment npm-publish/);
+    assert.doesNotMatch(existingHint, /does not exist on npm yet/);
+
+    const newHint = publishNotFoundHint(
+      "@agent-native/new-package",
+      "packages/new-package",
+      "new-package",
+    );
+    assert.match(newHint, /does not exist on npm yet/);
+    assert.match(newHint, /cd packages\/new-package && npm publish/);
   });
 
   it("validates Changesets YAML frontmatter", () => {
@@ -2428,8 +2603,7 @@ fi
       (step) => step.name === "Verify release PR identity and event-bound SHAs",
     );
     const manualDispatcherGate = autoMergeSteps.find(
-      (step) =>
-        step.name === "Verify manual release dispatcher is an administrator",
+      (step) => step.name === "Verify release dispatch origin",
     );
     const majorPromotionGuard = autoMergeSteps.find(
       (step) => step.name === "Refuse unattended major promotions",
@@ -2457,39 +2631,19 @@ fi
       "pull-requests": "read",
       statuses: "read",
     });
-    assert.match(
-      String(autoMergeJob.if),
-      /github\.event_name == 'workflow_dispatch'/,
-    );
+    assert.deepEqual(Object.keys(autoMergeWorkflow.on as Workflow), [
+      "workflow_dispatch",
+    ]);
     assert.match(String(autoMergeJob.if), /github\.ref == 'refs\/heads\/main'/);
 
-    assert.match(
-      String(autoMergeJob.if),
-      /github\.event\.pull_request\.head\.ref == 'changeset-release\/main'/,
-    );
-    assert.match(
-      String(autoMergeJob.if),
-      /github\.event\.pull_request\.user\.login == 'builder-io-integration\[bot\]'/,
-    );
-    assert.match(
-      String(autoMergeJob.if),
-      /github\.event\.sender\.login == 'builder-io-integration\[bot\]'/,
-    );
-    assert.match(
-      String(autoMergeJob.if),
-      /!github\.event\.pull_request\.draft/,
-    );
-
     assert(checkout);
-    assert.equal(
-      (checkout.with as Workflow).ref,
-      "${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.sha || github.event.pull_request.base.sha }}",
-    );
+    assert.equal((checkout.with as Workflow).ref, "${{ github.sha }}");
     assert(manualDispatcherGate);
     assert.match(
-      String(manualDispatcherGate.if),
-      /github\.event_name == 'workflow_dispatch'/,
+      String(manualDispatcherGate.run),
+      /DISPATCHED_COORDINATOR_RUN_ID/,
     );
+    assert.match(String(manualDispatcherGate.run), /github-actions\[bot\]/);
     assert.match(
       String((manualDispatcherGate.env as Workflow).DISPATCH_ACTOR),
       /github\.triggering_actor/,
@@ -2509,7 +2663,12 @@ fi
       /\.head\.repo\.full_name == \$repo/,
     );
     assert.match(String(releasePrContext.run), /\.head\.sha == \$head/);
-    assert.match(String(releasePrContext.run), /\.base\.sha == \$base/);
+    assert.match(String(releasePrContext.run), /\.base\.ref == "main"/);
+    const comparisonBase = autoMergeSteps.find(
+      (step) => step.name === "Verify the release comparison base is on main",
+    );
+    assert(comparisonBase);
+    assert.match(String(comparisonBase.run), /merge_base_commit\.sha/);
     assert(requiredChecks);
     assert.equal(requiredChecks.id, "required-checks");
     assert.match(
@@ -2529,8 +2688,8 @@ fi
       "${{ github.event_name }}",
     );
     assert.match(
-      String((requiredChecks.env as Workflow).PR_UPDATED_AT),
-      /pull_request\.updated_at/,
+      String((requiredChecks.env as Workflow).HEAD_SHA),
+      /inputs\.head_sha/,
     );
     assert.match(
       String(requiredChecks.run),
@@ -2598,7 +2757,8 @@ fi
       /\.head\.repo\.full_name == \$repo/,
     );
     assert.match(String(releasePrRecheck.run), /\.head\.sha == \$head/);
-    assert.match(String(releasePrRecheck.run), /\.base\.sha == \$base/);
+    assert.match(String(releasePrRecheck.run), /\.base\.ref == "main"/);
+    assert.doesNotMatch(String(releasePrRecheck.run), /\.base\.sha ==/);
     assert.match(
       String(releasePrRecheck.run),
       /release-required-checks\.ts verify "\$PR_NUMBER" "\$REPO"/,
@@ -2630,6 +2790,124 @@ fi
       String(forceMerge.run).indexOf("release-required-checks.ts verify") <
         String(forceMerge.run).indexOf("gh pr merge"),
     );
+  });
+
+  it("refuses to merge a release while an exact-head workflow is pending", () => {
+    const head = "a".repeat(40);
+    const check = {
+      id: 1,
+      name: "Fast tests",
+      head_sha: head,
+      status: "completed",
+      conclusion: "success",
+    };
+    const checkPages = [{ total_count: 1, check_runs: [check] }];
+    const run = { ...check, id: 2, name: "Release coordinator" };
+    const workflows = (row: typeof run) => [
+      { total_count: 1, workflow_runs: [row] },
+    ];
+    const status = { sha: head, state: "pending", total_count: 0 };
+    assert.equal(
+      evaluateExactReleaseHead(
+        head,
+        checkPages,
+        workflows({
+          ...run,
+          status: "in_progress",
+          conclusion: "",
+        }),
+        status,
+      ).status,
+      "pending",
+    );
+    assert.equal(
+      evaluateExactReleaseHead(
+        head,
+        checkPages,
+        workflows({
+          ...run,
+          conclusion: "failure",
+        }),
+        status,
+      ).status,
+      "failed",
+    );
+    assert.equal(
+      evaluateExactReleaseHead(head, checkPages, workflows(run), status).status,
+      "passed",
+    );
+    const neutral = [
+      {
+        total_count: 1,
+        check_runs: [{ ...check, name: "Review Agent", conclusion: "neutral" }],
+      },
+    ];
+    assert.equal(
+      evaluateExactReleaseHead(head, neutral, workflows(run), status).status,
+      "passed",
+    );
+    assert.equal(
+      evaluateExactReleaseHead(head, checkPages, workflows(run), {
+        ...status,
+        total_count: 1,
+      }).status,
+      "pending",
+    );
+    assert.throws(
+      () =>
+        evaluateExactReleaseHead(
+          head,
+          checkPages,
+          workflows({
+            ...run,
+            head_sha: "b".repeat(40),
+          }),
+          status,
+        ),
+      /wrong release head/,
+    );
+    assert.throws(
+      () =>
+        evaluateExactReleaseHead(
+          head,
+          checkPages,
+          [
+            {
+              total_count: 2,
+              workflow_runs: [run],
+            },
+          ],
+          status,
+        ),
+      /incomplete/,
+    );
+  });
+
+  it("retries a shifting exact-head inventory before declaring release checks green", async () => {
+    const head = "b".repeat(40);
+    const check = {
+      id: 3,
+      name: "Fast tests",
+      head_sha: head,
+      status: "completed",
+      conclusion: "success",
+    };
+    const runs = [{ total_count: 0, workflow_runs: [] }];
+    const status = { sha: head, state: "pending", total_count: 0 };
+    let reads = 0;
+    await waitForRequiredChecks({
+      readRequiredContexts: async () => ["Fast tests"],
+      readStatuses: async () => [{ name: "Fast tests", bucket: "pass" }],
+      readExactHead: async () => {
+        reads += 1;
+        const checks = [{ total_count: 1, check_runs: [check] }];
+        if (reads === 1) checks.push({ total_count: 2, check_runs: [] });
+        return evaluateExactReleaseHead(head, checks, runs, status);
+      },
+      sleep: async () => undefined,
+      readRetryDelaysMs: [1],
+    });
+    assert.equal(reads, 2);
   });
 
   describe("force-merge step against a main that moved", () => {
@@ -2734,164 +3012,236 @@ esac
     });
   });
 
-  it("waits until local runtime packages are fetchable before publishing dependents", async () => {
-    const core = {
-      dir: "packages/core",
-      name: "@agent-native/core",
-      version: "0.213.0",
-      packageJson: { name: "@agent-native/core", version: "0.213.0" },
-    };
-    const dispatchPackage = {
-      dir: "packages/dispatch",
-      name: "@agent-native/dispatch",
-      version: "0.40.32",
+  describe("staged dist-tag promotion", () => {
+    const publishPackage = (
+      name: string,
+      packageJson: Record<string, unknown> = {},
+    ) => ({
+      dir: `packages/${name}`,
+      name: `@agent-native/${name}`,
+      version: "1.0.0",
       packageJson: {
-        name: "@agent-native/dispatch",
-        version: "0.40.32",
-        dependencies: { "@agent-native/core": "^0.213.0" },
-        devDependencies: { "@agent-native/toolkit": "^0.0.0" },
-        peerDependencies: { "@agent-native/pinpoint": "^0.0.0" },
+        name: `@agent-native/${name}`,
+        version: "1.0.0",
+        ...packageJson,
       },
-    };
-    const fetchable = new Set<string>();
-    const failed = new Set<string>();
-    const checks: string[] = [];
+    });
 
-    await ensureLocalRuntimeDependenciesAvailable(
-      dispatchPackage,
-      [core, dispatchPackage],
-      async (dependency) => {
-        checks.push(dependency.name);
-      },
-      fetchable,
-      failed,
-    );
+    it("counts dependencies and peers, but not devDependencies, as needed on install", () => {
+      const toolkit = publishPackage("toolkit", {
+        dependencies: { "@agent-native/design-system": "^1.0.0" },
+        optionalDependencies: { "@agent-native/otel": "^1.0.0" },
+        peerDependencies: { "@agent-native/core": ">=1.0.0-0" },
+        devDependencies: { "@agent-native/skills": "^1.0.0" },
+      });
 
-    assert.deepEqual(checks, ["@agent-native/core"]);
-    assert.deepEqual([...fetchable], ["@agent-native/core"]);
+      assert.deepEqual(installDependencyNames(toolkit).sort(), [
+        "@agent-native/core",
+        "@agent-native/design-system",
+        "@agent-native/otel",
+      ]);
+    });
 
-    await ensureLocalRuntimeDependenciesAvailable(
-      dispatchPackage,
-      [core, dispatchPackage],
-      async (dependency) => {
-        checks.push(dependency.name);
-      },
-      fetchable,
-      failed,
-    );
-    assert.deepEqual(checks, ["@agent-native/core"]);
-  });
+    it("moves dependencies first and holds back everything that needs a package that did not move", async () => {
+      const core = publishPackage("core");
+      const toolkit = publishPackage("toolkit", {
+        dependencies: { "@agent-native/design-system": "^1.0.0" },
+        peerDependencies: { "@agent-native/core": ">=1.0.0-0" },
+      });
+      const dispatchPackage = publishPackage("dispatch", {
+        dependencies: { "@agent-native/toolkit": "^1.0.0" },
+      });
+      const otel = publishPackage("otel", {
+        peerDependencies: { "@agent-native/core": ">=1.0.0-0" },
+      });
+      const moves: string[] = [];
 
-  it("marks an unavailable dependency failed and skips later dependents", async () => {
-    const core = {
-      dir: "packages/core",
-      name: "@agent-native/core",
-      version: "0.213.0",
-      packageJson: { name: "@agent-native/core", version: "0.213.0" },
-    };
-    const dispatchPackage = {
-      dir: "packages/dispatch",
-      name: "@agent-native/dispatch",
-      version: "0.40.32",
-      packageJson: {
-        name: "@agent-native/dispatch",
-        version: "0.40.32",
-        dependencies: { "@agent-native/core": "^0.213.0" },
-      },
-    };
-    const toolkitPackage = {
-      dir: "packages/toolkit",
-      name: "@agent-native/toolkit",
-      version: "0.14.0",
-      packageJson: {
-        name: "@agent-native/toolkit",
-        version: "0.14.0",
-        dependencies: { "@agent-native/core": "^0.213.0" },
-      },
-    };
-    const fetchable = new Set<string>();
-    const failed = new Set<string>();
-    const checks: string[] = [];
-
-    await assert.rejects(
-      ensureLocalRuntimeDependenciesAvailable(
-        dispatchPackage,
-        [core, dispatchPackage, toolkitPackage],
-        async (dependency) => {
-          checks.push(dependency.name);
-          throw new Error(`${dependency.name} is not fetchable`);
+      const result = await promoteDistTags(
+        [core, toolkit, dispatchPackage, otel],
+        new Set(["@agent-native/design-system"]),
+        async (pkg) => {
+          moves.push(pkg.name);
         },
-        fetchable,
-        failed,
-      ),
-      /@agent-native\/core is not fetchable/,
-    );
-    assert.deepEqual([...failed], ["@agent-native/core"]);
+      );
 
-    await assert.rejects(
-      ensureLocalRuntimeDependenciesAvailable(
-        toolkitPackage,
-        [core, dispatchPackage, toolkitPackage],
-        async (dependency) => {
-          checks.push(dependency.name);
+      assert.deepEqual(moves, ["@agent-native/core", "@agent-native/otel"]);
+      assert.deepEqual(result.moved, [core, otel]);
+      assert.deepEqual(
+        result.failures.map(({ pkg }) => pkg.name),
+        ["@agent-native/toolkit", "@agent-native/dispatch"],
+      );
+      assert.match(
+        String(result.failures[0]?.error),
+        /needs @agent-native\/design-system/,
+      );
+    });
+
+    it("holds back the dependents of a package whose own tag move fails", async () => {
+      const core = publishPackage("core");
+      const otel = publishPackage("otel", {
+        peerDependencies: { "@agent-native/core": ">=1.0.0-0" },
+      });
+      const skills = publishPackage("skills");
+      const moves: string[] = [];
+
+      const result = await promoteDistTags(
+        [core, otel, skills],
+        new Set(),
+        async (pkg) => {
+          if (pkg.name === "@agent-native/core") {
+            throw new Error("npm refused the move");
+          }
+          moves.push(pkg.name);
         },
-        fetchable,
-        failed,
-      ),
-      /@agent-native\/toolkit depends on failed local runtime package: @agent-native\/core/,
-    );
-    assert.deepEqual(checks, ["@agent-native/core"]);
-  });
+      );
 
-  it("does not retry failed availability checks before tagging independent packages", async () => {
-    const core = {
-      dir: "packages/core",
-      name: "@agent-native/core",
-      version: "0.213.0",
-      packageJson: { name: "@agent-native/core", version: "0.213.0" },
-    };
-    const dispatchPackage = {
-      dir: "packages/dispatch",
-      name: "@agent-native/dispatch",
-      version: "0.40.32",
-      packageJson: { name: "@agent-native/dispatch", version: "0.40.32" },
-    };
-    const unrelatedPackage = {
-      dir: "packages/otel",
-      name: "@agent-native/otel",
-      version: "0.1.14",
-      packageJson: { name: "@agent-native/otel", version: "0.1.14" },
-    };
-    const fetchable = new Set<string>();
-    const failed = new Set(["@agent-native/core"]);
-    const checks: string[] = [];
+      assert.deepEqual(moves, ["@agent-native/skills"]);
+      assert.deepEqual(
+        result.failures.map(({ pkg, error }) => [pkg.name, String(error)]),
+        [
+          ["@agent-native/core", "Error: npm refused the move"],
+          [
+            "@agent-native/otel",
+            "Error: @agent-native/otel@1.0.0 is not moved to latest because it needs @agent-native/core, which did not move",
+          ],
+        ],
+      );
+    });
 
-    const result = await preparePackagesForTagging(
-      [core, dispatchPackage, unrelatedPackage],
-      async (pkg) => {
-        checks.push(pkg.name);
-        if (pkg.name === "@agent-native/dispatch") {
-          throw new Error("dispatch is not fetchable");
+    it("moves a tag forward, skips one already set, and refuses to move one backwards", () => {
+      const core = publishPackage("core");
+      const time = {
+        "0.9.0": "2026-11-01T00:00:00.000Z",
+        "1.0.0": "2026-11-02T00:00:00.000Z",
+        "1.1.0": "2026-11-03T00:00:00.000Z",
+      };
+
+      assert.equal(
+        planDistTagMove(core, "dev-x", { "dist-tags": {}, time }),
+        "move",
+      );
+      assert.equal(
+        planDistTagMove(core, "latest", {
+          "dist-tags": { latest: "0.9.0" },
+          time,
+        }),
+        "move",
+      );
+      assert.equal(
+        planDistTagMove(core, "latest", {
+          "dist-tags": { latest: "1.0.0" },
+          time,
+        }),
+        "already-set",
+      );
+      assert.throws(
+        () =>
+          planDistTagMove(core, "latest", {
+            "dist-tags": { latest: "1.1.0" },
+            time,
+          }),
+        /superseded/,
+      );
+      assert.throws(
+        () =>
+          planDistTagMove(core, "latest", {
+            "dist-tags": { latest: "0.9.0" },
+            time: { "0.9.0": time["0.9.0"] },
+          }),
+        /no publish time/,
+      );
+    });
+
+    it("waits for every package and reports each one that never settles", async () => {
+      const core = publishPackage("core");
+      const toolkit = publishPackage("toolkit");
+      const otel = publishPackage("otel");
+      const checked: string[] = [];
+
+      const result = await waitForEach([core, toolkit, otel], async (pkg) => {
+        checked.push(pkg.name);
+        if (pkg.name === "@agent-native/toolkit") {
+          throw new Error("toolkit is not fetchable");
         }
-      },
-      fetchable,
-      failed,
-    );
+      });
 
-    assert.deepEqual(checks, ["@agent-native/dispatch", "@agent-native/otel"]);
-    assert.deepEqual(result.packages, [unrelatedPackage]);
-    assert.deepEqual(
-      result.failures.map(({ pkg, error }) => [
-        pkg.name,
-        (error as Error).message,
-      ]),
-      [["@agent-native/dispatch", "dispatch is not fetchable"]],
-    );
-    assert.deepEqual(
-      [...failed],
-      ["@agent-native/core", "@agent-native/dispatch"],
-    );
-    assert.deepEqual([...fetchable], ["@agent-native/otel"]);
+      assert.deepEqual(checked.sort(), [
+        "@agent-native/core",
+        "@agent-native/otel",
+        "@agent-native/toolkit",
+      ]);
+      assert.deepEqual(result.packages, [core, otel]);
+      assert.deepEqual(
+        result.failures.map(({ pkg, error }) => [pkg.name, String(error)]),
+        [["@agent-native/toolkit", "Error: toolkit is not fetchable"]],
+      );
+    });
+
+    it("requires an npm that can move dist-tags over OIDC", () => {
+      assert.equal(supportsTrustedDistTag("11.19.1\n"), false);
+      assert.equal(supportsTrustedDistTag("11.21.0"), true);
+      assert.equal(supportsTrustedDistTag("12.1.4"), false);
+      assert.equal(supportsTrustedDistTag("12.2.0"), true);
+      assert.equal(supportsTrustedDistTag("13.0.0"), true);
+      assert.throws(
+        () => supportsTrustedDistTag("not a version"),
+        /Unrecognized/,
+      );
+    });
+
+    it("retries only registry errors that a retry can change", () => {
+      assert.equal(isTransientRegistryError("npm error code E503"), true);
+      assert.equal(isTransientRegistryError("npm error code ECONNRESET"), true);
+      assert.equal(isTransientRegistryError("npm error code E403"), false);
+      assert.equal(isTransientRegistryError("npm error code EOTP"), false);
+    });
+
+    it("installs that npm before every job that runs the publisher", () => {
+      for (const jobName of [
+        "publish-nightly",
+        "publish-dev-snapshot",
+        "release",
+      ]) {
+        const steps = (jobs[jobName] as Workflow).steps as Workflow[];
+        const install = steps.findIndex(
+          (step) => step.name === "Install npm with trusted dist-tag support",
+        );
+        const publish = steps.findIndex((step) =>
+          `${step.run ?? ""}${(step.with as Workflow | undefined)?.publish ?? ""}`.includes(
+            "scripts/changeset-publish-sequential.ts",
+          ),
+        );
+        assert.ok(install >= 0, `${jobName} installs npm`);
+        assert.ok(
+          install < publish,
+          `${jobName} installs npm before publishing`,
+        );
+        const version = /npm@(\d+\.\d+\.\d+)/.exec(
+          String(steps[install]?.run),
+        )?.[1];
+        assert.ok(
+          version && supportsTrustedDistTag(version),
+          `${jobName} npm ${version}`,
+        );
+      }
+    });
+
+    it("sends the workspace every package version it pins", () => {
+      const notifyRun = (
+        (jobs["notify-downstream"] as Workflow).steps as Workflow[]
+      )
+        .map((step) => String(step.run ?? ""))
+        .join("\n");
+      for (const field of [
+        "core_version",
+        "dispatch_version",
+        "toolkit_version",
+        "agentkit_version",
+        "otel_version",
+      ]) {
+        assert.match(notifyRun, new RegExp(`${field}:\\$`));
+      }
+    });
   });
 
   describe("dev snapshot publishing", () => {

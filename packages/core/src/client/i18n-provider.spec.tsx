@@ -21,6 +21,7 @@ import {
   useLocale,
   useT,
 } from "./i18n.js";
+import { resetUiLocaleForTests } from "./ui-locale.js";
 
 function LocaleProbe() {
   const { locale } = useLocale();
@@ -48,6 +49,7 @@ describe("AgentNativeI18nProvider locale loading", () => {
     container.remove();
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
+    resetUiLocaleForTests();
   });
 
   it("normalizes configured locale codes before applying catalog restrictions", async () => {

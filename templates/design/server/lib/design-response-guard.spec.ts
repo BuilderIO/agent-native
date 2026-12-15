@@ -1,3 +1,4 @@
+import { describeToolResultImages } from "@agent-native/core/agent/tool-result-images";
 import type { AgentLoopFinalResponseGuardContext } from "@agent-native/core/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -16,14 +17,14 @@ const settings = vi.hoisted(() => ({
 vi.mock("@agent-native/core/server/request-context", () => ({
   getRequestUserEmail: () => settings.email,
 }));
-vi.mock("@agent-native/core/settings", () => ({
-  getUserSetting: settings.read,
+vi.mock("@agent-native/core/localization/user-locale", () => ({
+  resolveUserLocale: settings.read,
 }));
 
 beforeEach(() => {
   settings.email = null;
   settings.read.mockReset();
-  settings.read.mockImplementation(async () => settings.value);
+  settings.read.mockImplementation(async () => settings.value ?? "en-US");
   settings.value = undefined;
 });
 
@@ -70,6 +71,109 @@ function thrownToolResult(
 }
 
 const MUTATION_REQUEST = "make the hero darker";
+
+describe("planned screen verification", () => {
+  const planned = toolResult("start-design-task", { task: "new" });
+  const saved = toolResult("generate-design", {
+    renderable: true,
+    savedFiles: [{ id: "board" }],
+    verification: [{ fileId: "board", widths: [420], heights: [300] }],
+  });
+  const shot = (heightPx: number) =>
+    toolResult("take-design-screenshot", {
+      ok: true,
+      fileId: "board",
+      screenshots: [{ viewport: { widthPx: 420, heightPx } }],
+    });
+  const request = "Create a design for a station";
+  it("requires a saved screen even after a successful plan", async () => {
+    expect(
+      await designFinalResponseGuard(
+        guardContext(request, { toolResults: [planned] }),
+      ),
+    ).toMatchObject({
+      retryMessage: expect.stringContaining("mutating Design action"),
+    });
+  });
+  it("requests the specific missing size after a mismatch or a later repair", async () => {
+    const edit = toolResult("edit-design", { changed: true, fileId: "board" });
+    for (const results of [[], [shot(600)], [shot(300), edit]]) {
+      expect(
+        await designFinalResponseGuard(
+          guardContext(request, { toolResults: [planned, saved, ...results] }),
+        ),
+      ).toMatchObject({
+        maxRetries: 1,
+        retryMessage: expect.stringContaining('"heights":[300]'),
+      });
+    }
+    expect(
+      await designFinalResponseGuard(
+        guardContext(request, {
+          toolResults: [planned, saved, shot(300), edit, shot(300)],
+        }),
+      ),
+    ).toBeNull();
+  });
+  it("accepts agent screenshot attachments only with a complete matching render result", async () => {
+    const notes = describeToolResultImages([
+      { mediaType: "image/png", data: "AAAA" },
+    ]);
+    const captured = shot(300);
+    const guard = (content: string) =>
+      designFinalResponseGuard(
+        guardContext(request, {
+          toolResults: [
+            planned,
+            saved,
+            { ...captured, content: content + "\n\n" + notes.join("\n") },
+          ],
+        }),
+      );
+    expect(await guard(captured.content)).toBeNull();
+    expect(await guard(shot(600).content)).toMatchObject({ maxRetries: 1 });
+    expect(await guard(captured.content.slice(0, -1))).toMatchObject({
+      maxRetries: 1,
+    });
+  });
+  it("tracks responsive widths across separate captures and only requests missing sizes", async () => {
+    const responsive = toolResult("generate-design", {
+      renderable: true,
+      savedFiles: [{ id: "board" }],
+      verification: [{ fileId: "board", widths: [1440, 390] }],
+    });
+    const render = (widthPx: number) =>
+      toolResult("take-design-screenshot", {
+        ok: true,
+        fileId: "board",
+        screenshots: [{ viewport: { widthPx } }],
+      });
+    const results = [planned, responsive, render(1440), render(1440)];
+    expect(
+      await designFinalResponseGuard(
+        guardContext(request, { toolResults: results }),
+      ),
+    ).toMatchObject({
+      retryMessage: expect.stringContaining('"widths":[390]'),
+    });
+    expect(
+      await designFinalResponseGuard(
+        guardContext(request, { toolResults: [...results, render(390)] }),
+      ),
+    ).toBeNull();
+  });
+  it("does not repeat an unavailable browser check or intercept legacy callers", async () => {
+    const unavailable = toolResult("take-design-screenshot", {
+      ok: false,
+      reason: "No browser",
+    });
+    for (const toolResults of [[planned, saved, unavailable], [saved]]) {
+      expect(
+        await designFinalResponseGuard(guardContext(request, { toolResults })),
+      ).toBeNull();
+    }
+  });
+});
 
 describe("Design final response guard", () => {
   it("recognizes design mutations while excluding how-to and preview requests", () => {
@@ -937,6 +1041,32 @@ describe("Design final response guard: non-mutation request", () => {
   });
 });
 
+describe("Design final response guard: image edit", () => {
+  const request = "edit the image I imported to remove the background";
+  const assetsTool = "mcp__org_org-1_assets__edit-asset";
+
+  it("accepts a completed Assets image edit whatever the reply says", async () => {
+    expect(
+      await designFinalResponseGuard(
+        guardContext(request, {
+          text: "All set.",
+          toolResults: [toolResult(assetsTool, { assetId: "asset-2" })],
+        }),
+      ),
+    ).toBeNull();
+  });
+
+  it("still flags an image edit that failed", async () => {
+    expect(
+      await designFinalResponseGuard(
+        guardContext(request, {
+          toolResults: [toolResult(assetsTool, { error: "edit failed" }, true)],
+        }),
+      ),
+    ).not.toBeNull();
+  });
+});
+
 describe("Design final response guard: saved change", () => {
   it("skips a verified changed receipt", async () => {
     expect(
@@ -1299,7 +1429,7 @@ describe("Design final response guard: unsaved draft label", () => {
 
   it("uses the user's locale when one is set", async () => {
     settings.email = "user@example.com";
-    settings.value = { locale: "de-DE" };
+    settings.value = "de-DE";
 
     expect(
       await designFinalResponseGuard(guardContext(MUTATION_REQUEST)),
@@ -1307,10 +1437,7 @@ describe("Design final response guard: unsaved draft label", () => {
       exhaustedDraftPrefix:
         "In diesem Durchgang wurden keine Designänderungen gespeichert.",
     });
-    expect(settings.read).toHaveBeenCalledWith(
-      "user@example.com",
-      "localization",
-    );
+    expect(settings.read).toHaveBeenCalledWith("user@example.com");
   });
 
   it("falls back to the default locale for an unset preference", async () => {
@@ -1326,7 +1453,7 @@ describe("Design final response guard: unsaved draft label", () => {
 
   it("falls back to English and warns when the locale catalog cannot load", async () => {
     settings.email = "user@example.com";
-    settings.value = { locale: "de-DE" };
+    settings.value = "de-DE";
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     vi.doMock("../../app/i18n/de-DE.js", () => {
       throw new Error("catalog unavailable");

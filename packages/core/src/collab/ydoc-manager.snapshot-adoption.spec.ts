@@ -98,7 +98,13 @@ async function setUp(docId: string) {
     },
   };
   const emit = vi.fn();
-  vi.doMock("../db/client.js", () => ({ getDbExec: () => exec }));
+  const transaction = <T>(fn: (tx: typeof exec) => Promise<T>) => fn(exec);
+  vi.doMock("../db/client.js", () => ({
+    dbOpTimeoutMs: () => 8_000,
+    getEnclosingTransactionDbExec: () => undefined,
+    insideDbTransactionCallback: () => false,
+    getDbExec: () => ({ ...exec, transaction }),
+  }));
   vi.doMock("../db/ddl-guard.js", () => ({
     ensureColumnExists: vi.fn().mockResolvedValue(undefined),
     ensureTableExists: vi.fn().mockResolvedValue(undefined),

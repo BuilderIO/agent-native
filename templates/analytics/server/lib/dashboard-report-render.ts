@@ -21,6 +21,7 @@ import { readPanelColumns } from "@agent-native/toolkit/dashboard/panel-columns"
 import { resolvePanelEvents } from "@agent-native/toolkit/dashboard/panel-events";
 import {
   chartPointLimit,
+  isStackedConfig,
   limitChartRows,
   orderPanelSeries,
   resolveSeriesColors,
@@ -31,15 +32,20 @@ import {
   pivotRows,
   timeRangeDays,
 } from "@agent-native/toolkit/dashboard/pivot";
-import type {
-  ChartValueFormatter,
-  ColumnFormat,
-  SqlDashboardConfig,
-  PanelEvent,
-  SqlPanel,
-  TableColumnConfig,
+import {
+  isExtendedChartType,
+  type ChartValueFormatter,
+  type ColumnFormat,
+  type SqlDashboardConfig,
+  type PanelEvent,
+  type SqlPanel,
+  type TableColumnConfig,
 } from "@agent-native/toolkit/dashboard/sql-dashboard-types";
 import { numberTableColumns } from "@agent-native/toolkit/dashboard/table-columns";
+import {
+  labelSubtotalRows,
+  subtotalLevel,
+} from "@agent-native/toolkit/dashboard/table-subtotals";
 
 import {
   interpolate,
@@ -838,21 +844,41 @@ function renderTableHtml(
   if (rows.length === 0) {
     return { html: noteHtml("No rows returned."), text: "No rows returned." };
   }
+  // As on the dashboard: the rollup level column is hidden, and subtotal
+  // rows are labeled, bold, and left out of number-column detection.
+  const subtotalKey = panel.config?.subtotalKey || undefined;
   const rowKeys = new Set(Object.keys(rows[0]));
   const configured = (readPanelColumns(panel.config?.columns) ?? []).filter(
-    (column) => !column.hidden && rowKeys.has(column.key),
+    (column) =>
+      !column.hidden && column.key !== subtotalKey && rowKeys.has(column.key),
   );
   const columns: TableColumnConfig[] = configured.length
     ? configured
-    : Object.keys(rows[0]).map((key) => ({ key }));
+    : [...rowKeys].filter((key) => key !== subtotalKey).map((key) => ({ key }));
 
   const configLimit = panel.config?.limit;
   const limit = Math.min(
     configLimit ?? EMAIL_TABLE_ROW_CAP,
     EMAIL_TABLE_ROW_CAP,
   );
-  const visible = rows.slice(0, limit);
-  const numberColumns = numberTableColumns(columns, rows);
+  const visible = subtotalKey
+    ? labelSubtotalRows(
+        rows.slice(0, limit),
+        subtotalKey,
+        columns.map((column) => column.key),
+        "Total",
+      )
+    : rows.slice(0, limit);
+  const numberColumns = numberTableColumns(
+    columns,
+    subtotalKey
+      ? rows.filter((row) => subtotalLevel(row, subtotalKey) === 0)
+      : rows,
+  );
+  const rowWeight = (row: Record<string, unknown>) =>
+    subtotalKey && subtotalLevel(row, subtotalKey) > 0
+      ? "font-weight:600;"
+      : "";
   // Unformatted numbers get thousands separators, as on the dashboard.
   const cellText = (value: unknown, column: TableColumnConfig) =>
     formatCell(
@@ -876,7 +902,7 @@ function renderTableHtml(
             const href = safeLinkHref(
               column.linkKey ? row[column.linkKey] : raw,
             );
-            return `<td style="${CELL_STYLE}">${
+            return `<td style="${CELL_STYLE}${rowWeight(row)}">${
               href
                 ? `<a href="${escapeHtml(href)}" style="color:#2563eb;">${escapeHtml(formatted)}</a>`
                 : escapeHtml(formatted)
@@ -884,7 +910,7 @@ function renderTableHtml(
           }
           return `<td style="${
             numberColumns.has(column.key) ? NUMBER_CELL_STYLE : CELL_STYLE
-          }">${escapeHtml(formatted)}</td>`;
+          }${rowWeight(row)}">${escapeHtml(formatted)}</td>`;
         })
         .join("");
       return `<tr>${cells}</tr>`;
@@ -1136,7 +1162,9 @@ async function renderChartBlock(args: {
       height: CHART_HEIGHT,
       events: input.events,
       bands: input.bands,
-      ...(panel.config?.stacked === true ? { stacked: true } : {}),
+      ...(isStackedConfig(panel.config, panel.chartType)
+        ? { stacked: true }
+        : {}),
     });
     const png = await rasterizeChartPng(svg, CHART_WIDTH * CHART_RASTER_SCALE);
     const slug =
@@ -1384,13 +1412,18 @@ export async function renderReportEmail(args: {
             ? renderHeatmapHtml(panel, rows)
             : renderTableHtml(panel, rows);
 
+    // Emailed reports draw only the chart types report-chart-svg knows; the
+    // rest arrive as their rows, and the reader must be told it isn't the chart.
+    const tableFallback = isExtendedChartType(panel.chartType)
+      ? `The dashboard draws this as a ${panel.chartType.replace("-", " ")} chart; emailed reports show its rows.`
+      : "";
     blocks.push({
       panelId: panel.id,
       html: panelCardHtml(
         panel,
-        `${rendered.html}${description ? noteHtml(description) : ""}${truncatedNote}${notesInRange.html}`,
+        `${rendered.html}${tableFallback ? noteHtml(tableFallback) : ""}${description ? noteHtml(description) : ""}${truncatedNote}${notesInRange.html}`,
       ),
-      text: `${panel.title}\n${rendered.text}${notesInRange.text}`,
+      text: `${panel.title}\n${tableFallback ? `${tableFallback}\n` : ""}${rendered.text}${notesInRange.text}`,
     });
   }
 

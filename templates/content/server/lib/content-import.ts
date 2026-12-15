@@ -67,11 +67,14 @@ import {
   type ImportedPageReport,
   type ImportPageStatus,
 } from "../../shared/import/types.js";
+import { wikiLinkNames } from "../../shared/import/wiki-links.js";
 import { docToNfm, nfmToDoc } from "../../shared/nfm.js";
 import { privateMediaPath } from "../../shared/private-media.js";
 import { getDb, schema } from "../db/index.js";
+import { connectWikiLinksTo } from "./connect-wiki-links.js";
 import { requireDocumentRequestActor } from "./document-attribution.js";
 import { recordDocumentHistoryTransition } from "./document-history.js";
+import { existingWikiPages, importedPageNames } from "./wiki-link-targets.js";
 
 interface IntakeMarkdown {
   path: string;
@@ -126,6 +129,11 @@ export async function runContentImport(
     markdown,
     imagePaths: assetPaths("image"),
     attachmentPaths: assetPaths("attachment"),
+    existingPages: await existingWikiPages(
+      db,
+      destination.spaceId,
+      wikiLinkNames(markdown.map((file) => file.text)),
+    ),
   });
   for (const path of tooLarge) {
     skipped.push({
@@ -339,6 +347,12 @@ export async function runContentImport(
   } finally {
     await deleteUnusedUploads(serverUploads, usedUploads);
   }
+
+  await connectWikiLinksTo({
+    ctx,
+    spaceId: destination.spaceId,
+    documentIds: pages.flatMap((page) => (page.id ? [page.id] : [])),
+  });
 
   return importResult({
     importId,
@@ -928,6 +942,13 @@ async function createImportedPage(input: {
           reportJson: JSON.stringify(page.report),
           createdAt: now,
         });
+        const names =
+          input.sourceFormat === "markdown"
+            ? importedPageNames(id, source.path, page)
+            : [];
+        if (names.length) {
+          await tx.insert(schema.pageNames).values(names).onConflictDoNothing();
+        }
         recordedHere = true;
       },
       async () =>

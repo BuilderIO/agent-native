@@ -10,6 +10,7 @@ import {
 export interface DatabaseColumnPresentationValue {
   wrapCells: boolean;
   columnWrapOverrides: Record<string, boolean>;
+  wrapByDefaultColumnIds?: readonly string[];
   frozenThroughColumnId?: string | null;
   onWrapColumn: (id: string, wrapped: boolean) => void;
   onFreezeThrough: (id: string | null) => void;
@@ -27,11 +28,15 @@ export function useDatabaseColumnPresentation() {
 export function databaseColumnWraps(
   presentation: Pick<
     DatabaseColumnPresentationValue,
-    "wrapCells" | "columnWrapOverrides"
+    "wrapCells" | "columnWrapOverrides" | "wrapByDefaultColumnIds"
   >,
   columnId: string,
 ) {
-  return presentation.columnWrapOverrides[columnId] ?? presentation.wrapCells;
+  return (
+    presentation.columnWrapOverrides[columnId] ??
+    (presentation.wrapCells ||
+      (presentation.wrapByDefaultColumnIds?.includes(columnId) ?? false))
+  );
 }
 
 export function ColumnPresentationMenuItems({

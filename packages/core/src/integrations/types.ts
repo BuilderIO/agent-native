@@ -86,7 +86,7 @@ export interface PlatformDeliveryReceipt {
 }
 
 export interface PlatformDeliveryOptions {
-  placeholderRef?: string;
+  placeholderRef?: string | undefined;
   idempotencyKey?: string;
   reconcileAfter?: number;
   signal?: AbortSignal;
@@ -166,6 +166,8 @@ export interface PlatformAdapter {
   readonly capabilities?: Partial<PlatformAdapterCapabilities>;
 
   getRequiredEnvKeys(): EnvKeyConfig[];
+
+  validateCredential?(key: string, value: string): string | void;
 
   handleVerification(event: H3Event): Promise<{
     handled: boolean;

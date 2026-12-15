@@ -1,18 +1,23 @@
 import { callAction } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
-import { useEffect, useRef, useState } from "react";
-import { toast } from "sonner";
-
-import { Button } from "@/components/ui/button";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import {
   Dialog,
-  DialogContent,
   DialogFooter,
   DialogHeader,
+  DialogPopup,
   DialogTitle,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+} from "@agent-native/toolkit/ui/base-ui/dialog";
+import {
+  Field,
+  FieldError,
+  FieldLabel,
+} from "@agent-native/toolkit/ui/base-ui/field";
+import { Input } from "@agent-native/toolkit/ui/base-ui/input";
+import { Link } from "@agent-native/toolkit/ui/base-ui/link";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { useEffect, useRef, useState } from "react";
+
 import {
   hydrateImagesFromFig,
   MAX_FIG_UPLOAD_MB,
@@ -89,7 +94,9 @@ export function FigmaHydrationDialog({
       onOpenChange(false);
       setToken("");
       onHydrated();
-      toast.success(t("designEditor.import.figmaHydrationSuccess"), {
+      toast.add({
+        type: "success",
+        title: t("designEditor.import.figmaHydrationSuccess"),
         description: t(
           "designEditor.import.figmaHydrationFigSuccessDescription",
           { count: totalResolved, plural: totalResolved === 1 ? "" : "s" },
@@ -131,7 +138,9 @@ export function FigmaHydrationDialog({
       onOpenChange(false);
       setToken("");
       onHydrated();
-      toast.success(t("designEditor.import.figmaHydrationSuccess"), {
+      toast.add({
+        type: "success",
+        title: t("designEditor.import.figmaHydrationSuccess"),
         description: t("designEditor.import.figmaHydrationSuccessDescription", {
           count: totalResolved,
           plural: totalResolved === 1 ? "" : "s",
@@ -153,7 +162,7 @@ export function FigmaHydrationDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      <DialogPopup>
         <form
           onSubmit={(e) => {
             void handleSubmit(e);
@@ -173,57 +182,44 @@ export function FigmaHydrationDialog({
             onChange={(e) => void handleFigSelected(e)}
           />
 
-          <div className="mt-4 space-y-2">
+          <Field invalid={Boolean(error)} className="mt-4">
             <div className="flex items-center justify-between gap-2">
-              <Label htmlFor="figma-hydration-token" className="text-xs">
+              <FieldLabel>
                 {t("designEditor.import.figmaTokenLabel")}
-              </Label>
+              </FieldLabel>
               {docsUrl ? (
-                <a
-                  href={docsUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="shrink-0 text-[10px] font-medium text-foreground underline-offset-2 hover:underline"
-                >
+                <Link href={docsUrl} target="_blank" rel="noreferrer">
                   {t("designEditor.import.figmaTokenDocs")}
-                </a>
+                </Link>
               ) : null}
             </div>
             <Input
-              size="sm"
-              id="figma-hydration-token"
               type="password"
               value={token}
               onChange={(e) => setToken(e.target.value)}
               placeholder={t("designEditor.import.figmaTokenPlaceholder")}
               autoComplete="new-password"
-              aria-invalid={error ? true : undefined}
-              className="text-xs"
               disabled={busy}
             />
-            {error ? (
-              <p className="rounded-md border border-destructive/30 bg-destructive/5 px-2 py-1.5 text-[10px] leading-snug text-destructive">
-                {error}
-              </p>
-            ) : null}
-          </div>
+            {error ? <FieldError match>{error}</FieldError> : null}
+          </Field>
 
-          <DialogFooter className="mt-4 sm:justify-between">
+          <DialogFooter className="mt-4 justify-between">
             <Button
               type="button"
               variant="ghost"
-              size="sm"
               disabled={busy}
               onClick={() => figInputRef.current?.click()}
+              color="gray"
             >
               {t("designEditor.import.figmaHydrationChooseFig")}
             </Button>
-            <Button type="submit" size="sm" disabled={busy || !token.trim()}>
+            <Button type="submit" disabled={busy || !token.trim()}>
               {t("designEditor.import.figmaHydrationConnectAndLoad")}
             </Button>
           </DialogFooter>
         </form>
-      </DialogContent>
+      </DialogPopup>
     </Dialog>
   );
 }

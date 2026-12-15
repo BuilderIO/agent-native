@@ -8,6 +8,7 @@ import {
   createAttrReader,
   parseSpecBlock,
   registerLibraryBlockConfigs,
+  restoreMdxExpressionSource,
   type MdxJsxNode,
 } from "../../core/src/client/blocks/server";
 import {
@@ -313,6 +314,7 @@ function parseMdxBlockFragment(
   let tree: DocMdxNode;
   try {
     tree = docMdxProcessor().parse(masked.markdown) as unknown as DocMdxNode;
+    restoreMdxExpressionSource(tree, masked.markdown);
   } catch (error) {
     return {
       ok: false,

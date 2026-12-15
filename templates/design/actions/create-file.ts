@@ -10,11 +10,9 @@ import { z } from "zod";
 import { getDb, schema } from "../server/db/index.js";
 import { designChangeResource } from "../server/lib/design-change-resource.js";
 import { mutateDesignData } from "../server/lib/design-data-mutation.js";
+import { ensureDesignPages } from "../server/lib/design-pages.js";
 import { trackDesign } from "../server/lib/design-tracking.js";
-import {
-  checkpointSkippedResultField,
-  snapshotDesignBeforeAgentEdit,
-} from "../server/lib/design-versions.js";
+import { snapshotDesignBeforeAgentEdit } from "../server/lib/design-versions.js";
 import { readDesignDataForUpdate } from "../server/lib/screen-frame-type-store.js";
 import { screenRestoreContentHashes } from "../server/lib/screen-restore-claims.js";
 import {
@@ -136,6 +134,14 @@ export default defineAction({
       .describe(
         "Screen in this design to copy metadata from while duplicating.",
       ),
+    pageId: z
+      .string()
+      .min(1)
+      .max(256)
+      .optional()
+      .describe(
+        "Page (list-design-pages) to add the frame to. Omit for the first page.",
+      ),
     ifNameTaken: z
       .enum(["fail", "next-free"])
       .optional()
@@ -165,6 +171,7 @@ export default defineAction({
       frameType,
       restoreClaimId,
       duplicateSourceFileId,
+      pageId,
       ifNameTaken,
     },
     context,
@@ -198,6 +205,12 @@ export default defineAction({
     await assertAccess("design", designId, "editor");
     assertVisualEditCapabilityDesign(designId);
     assertVisualEditBoardFileSize(content);
+    if (
+      pageId &&
+      !(await ensureDesignPages(designId)).some((page) => page.id === pageId)
+    ) {
+      fail("Page not found", { errorCode: "not_found", statusCode: 404 });
+    }
 
     assertHubSpotEmailFileType({
       fileType,
@@ -209,10 +222,9 @@ export default defineAction({
           : frameTypeFromStored(frameType),
     });
     const annotatedContent = annotateScreenHtmlForPersist(content, fileType);
-    const restoredContentHashes = screenRestoreContentHashes(
-      annotatedContent,
-      fileType,
-    );
+    const restoredContentHashes = restoreClaimId
+      ? screenRestoreContentHashes(annotatedContent, fileType)
+      : [];
 
     const advisory = assertDesignHtmlCreateIntegrity({
       content: annotatedContent,
@@ -220,10 +232,7 @@ export default defineAction({
       filename,
     });
 
-    const checkpoint = await snapshotDesignBeforeAgentEdit(designId, context, {
-      allowCheckpointFailureSkip: true,
-    });
-    const checkpointField = checkpointSkippedResultField(checkpoint);
+    await snapshotDesignBeforeAgentEdit(designId, context);
 
     const requestedId = nanoid();
     const now = new Date().toISOString();
@@ -515,6 +524,7 @@ export default defineAction({
           filename: savedFilename,
           fileType: fileType ?? "html",
           content: annotatedContent,
+          pageId: pageId ?? null,
           createdAt,
           updatedAt: now,
         });
@@ -734,7 +744,6 @@ export default defineAction({
       ...(advisory.length > 0
         ? { warnings: advisory.map(describeDesignHtmlIntegrityIssue) }
         : {}),
-      ...checkpointField,
     };
   },
   changeResource: (p, result) => designChangeResource(p.designId, result),

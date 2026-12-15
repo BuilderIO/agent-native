@@ -138,7 +138,7 @@ const actions: Record<string, ActionEntry> = {
 };
 
 beforeAll(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   await ensureApprovalTable();
 });
 

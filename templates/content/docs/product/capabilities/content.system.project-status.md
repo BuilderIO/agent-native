@@ -22,7 +22,7 @@ proof_requirements:
   ]
 evidence: []
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Project status
@@ -63,8 +63,7 @@ attributable Content change with history and no copied dashboard record.
 
 ## Current evidence
 
-No complete project status composition, aggregation, reminder, and renderer proof is
-recorded. This Capability remains `approved_shape`.
+No project status workflow exists. Status Properties, grouping, column calculations over loaded rows, and ordinary pages could hold updates, but no composition, rollup across related tasks, reminder, or renderer proof is recorded. This Capability remains `approved_shape`.
 
 ## Proof plan
 

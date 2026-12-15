@@ -1037,7 +1037,6 @@ export interface LayerGeometry extends LayoutDimensionsValue {
   shadow: number;
   login: boolean;
   state: "Default" | "Hover" | "Focus";
-  responsive: { maxWidth: number; padding: number } | null;
   blend: "normal" | "multiply" | "screen";
   auto: AutoLayoutValue | null;
   paints: readonly Paint[] | null;
@@ -1106,7 +1105,10 @@ export function originalGeometry(layer: WorkspaceLayer): LayerGeometry {
   const bounds = source?.[5] ?? [0, 0, 1280, pageHeight];
   const parent = source ? scene.get(source[1]) : undefined;
   return {
-    constraints: { horizontal: "left", vertical: "top" },
+    constraints: {
+      horizontal: layer.sourceId === "nav-links" ? "center" : "left",
+      vertical: "top",
+    },
     x: bounds[0] - (parent?.[5][0] ?? 0),
     y: bounds[1] - (parent?.[5][1] ?? 0),
     width: bounds[2],
@@ -1121,8 +1123,6 @@ export function originalGeometry(layer: WorkspaceLayer): LayerGeometry {
     shadow: 0,
     login: true,
     state: "Default",
-    responsive:
-      layer.sourceId === "nav" ? { maxWidth: 640, padding: 24 } : null,
     blend: "normal",
     auto: null,
     paints: null,

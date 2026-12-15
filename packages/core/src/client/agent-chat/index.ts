@@ -259,6 +259,10 @@ export {
   type UseChatThreadsOptions,
 } from "../use-chat-threads.js";
 export {
+  useChatTitleGenerations,
+  type ChatTitleGenerations,
+} from "../chat-title-generation.js";
+export {
   type AgentCallProgress,
   type ContentPart,
 } from "../sse-event-processor.js";

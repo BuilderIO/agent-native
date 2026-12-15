@@ -4,7 +4,15 @@ import { writeAppState } from "@agent-native/core/application-state";
 import { PGlite } from "@electric-sql/pglite";
 import { getTableConfig, type PgTable } from "drizzle-orm/pg-core";
 import { drizzle } from "drizzle-orm/pglite";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 import * as schema from "../server/db/schema.js";
 import { recordingMediaCleanupMigration } from "../server/lib/recording-media-cleanup-schema.js";
@@ -38,6 +46,7 @@ const mocks = vi.hoisted(() => ({
 }));
 vi.mock("../server/lib/recording-comment-mirror.js", () => ({
   prepareRecordingCommentMirror: async () => {},
+  lockRecordingCommentThreads: async () => {},
   deleteMirroredRecordingComments: async (...args: unknown[]) => {
     mocks.mirrorDeletes.push(args);
   },
@@ -81,13 +90,11 @@ vi.mock("@agent-native/core/application-state", () => ({
   deleteAppState: async (key: string) => {
     await client.query("DELETE FROM application_state WHERE key=$1", [key]);
   },
-  // Only conditional deletes go through here.
   compareAndSetAppState: async (
     key: string,
     expected: unknown,
     next: unknown,
   ) => {
-    if (next !== null) throw new Error("Only deletes are faked here.");
     const found = await client.query<{ value: string }>(
       "SELECT value FROM application_state WHERE key=$1",
       [key],
@@ -95,7 +102,12 @@ vi.mock("@agent-native/core/application-state", () => ({
     const row = found.rows.length ? found.rows[0] : null;
     const current: unknown = row ? JSON.parse(row.value) : null;
     if (JSON.stringify(current) !== JSON.stringify(expected)) return false;
-    await client.query("DELETE FROM application_state WHERE key=$1", [key]);
+    await client.query(
+      next === null
+        ? "DELETE FROM application_state WHERE key=$1"
+        : "UPDATE application_state SET value=$2 WHERE key=$1",
+      next === null ? [key] : [key, JSON.stringify(next)],
+    );
     return true;
   },
 }));
@@ -202,8 +214,15 @@ beforeEach(async () => {
   mocks.adjust.mockResolvedValue({ ok: true });
   mocks.allowance.mockResolvedValue({ status: "consumed" });
   mocks.release.mockResolvedValue({ ok: true });
-  client = new PGlite();
+  client = new PGlite({ loadDataDir: schemaDump });
   db = drizzle(client, { schema });
+  await insertRecording();
+});
+
+let schemaDump: Blob;
+
+beforeAll(async () => {
+  client = new PGlite();
   const tables = [
     schema.recordings,
     schema.recordingAgentFrames,
@@ -234,8 +253,9 @@ beforeEach(async () => {
   await buildRecordingMediaReferenceIndexes((statement) =>
     client.query(statement),
   );
-  await insertRecording();
-});
+  schemaDump = (await client.dumpDataDir("none")) as Blob;
+  await client.close();
+}, 60_000);
 afterEach(async () => {
   await client.close();
 });

@@ -7,7 +7,6 @@ import {
 import { useFormatters, useT } from "@agent-native/core/client/i18n";
 import { mcpIntegrationLogo } from "@agent-native/core/client/resources/mcp-integration-logos";
 import {
-  composerSourceListSchema,
   composerSourceReferenceSchema,
   type ComposerSourceRequest,
 } from "@agent-native/core/shared";
@@ -23,15 +22,15 @@ import {
   type ComposerContextPickerItem,
 } from "@agent-native/toolkit/app/chat/composer/index";
 import { COMPOSER_CONTEXT_MAX_BYTES } from "@agent-native/toolkit/composer";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { ColorWheelIcon, GlobeIcon } from "@radix-ui/react-icons";
 import {
   DESIGN_BRIEF_LIMIT,
   designBriefSchema,
   type DesignBrief,
 } from "@shared/design-briefs";
 import { parseFigmaFileKey, parseFigmaNodeId } from "@shared/figma-url";
-import { IconFileText, IconPalette, IconWorld } from "@tabler/icons-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { toast } from "sonner";
 import { z } from "zod";
 
 import { DesignThumbnail } from "@/components/design/DesignThumbnail";
@@ -451,7 +450,10 @@ export function useHomePromptContext({
     resolveFigma(key, source);
   };
   const reportAttachError = (error: unknown) =>
-    toast.error(actionErrorMessage(error) ?? loadFailed);
+    toast.add({
+      type: "error",
+      title: actionErrorMessage(error) ?? loadFailed,
+    });
   const onPasteContext = (clipboard: DataTransfer) => {
     if (!activeRef.current) return false;
     const pasted = readFigmaClipboardSource(clipboard);
@@ -628,52 +630,6 @@ export function useHomePromptContext({
       };
     },
   };
-  const contentPicker: ComposerContextPickerConfig = {
-    scopeKey: identity,
-    refreshKey,
-    presentation: {
-      type: "dialog",
-      mode: "multiple",
-      onAttach: (items: readonly ComposerContextPickerItem[]) =>
-        attachBatch(
-          items.map((item) => ({
-            title: item.title,
-            ...(item.url ? { url: item.url } : {}),
-            id: item.id,
-            source: "content" as const,
-          })),
-        ),
-    },
-    searchPlaceholder: t("homeContext.searchPages"),
-    emptyMessage: t("homeContext.empty"),
-    selectedIds: [...requests.current.values()]
-      .filter(({ reference }) => reference.source === "content")
-      .map(({ reference }) => reference.id),
-    load: async ({ search, page, cursor, signal }) => {
-      try {
-        const result = composerSourceListSchema.safeParse(
-          await callAction(
-            "read-composer-source",
-            { source: "content", operation: "list", search, page, cursor },
-            { method: "GET", signal },
-          ),
-        );
-        if (!result.success) throw new Error(loadFailed);
-        const { items, hasMore, nextCursor } = result.data;
-        return {
-          items: items.map(({ id, title, url }) => ({
-            id,
-            title,
-            ...(url ? { url } : {}),
-          })),
-          hasMore,
-          ...(nextCursor === undefined ? {} : { nextCursor }),
-        };
-      } catch (error) {
-        throw new Error(actionErrorMessage(error) ?? loadFailed);
-      }
-    },
-  };
   const menuItems: ComposerContextMenuItem[] = [
     {
       id: "figma-reference",
@@ -695,25 +651,16 @@ export function useHomePromptContext({
       id: "design-reference",
       referenceType: "design",
       order: 20,
-      icon: <IconPalette />,
+      icon: <ColorWheelIcon />,
       label: t("homeContext.referenceDesign"),
       intent: "add-context",
       picker: designPicker,
     },
   ];
   menuItems.push({
-    id: "content-reference",
-    referenceType: "content",
-    order: 25,
-    icon: <IconFileText />,
-    label: t("homeContext.contentPage"),
-    intent: "add-context",
-    picker: contentPicker,
-  });
-  menuItems.push({
     id: "website-reference",
     order: 30,
-    icon: <IconWorld />,
+    icon: <GlobeIcon />,
     label: t("homeContext.websiteReferenceMenu"),
     intent: "add-context",
     picker: {

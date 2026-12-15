@@ -21,7 +21,7 @@ proof_requirements:
   ]
 evidence: []
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # My Tasks
@@ -61,8 +61,7 @@ or preview inference disappear from the person and agent context.
 
 ## Current evidence
 
-No current-user cross-membership query and fast List proof is recorded. This Capability
-remains `approved_shape`.
+No My Tasks View exists yet. Within one Collection, a person filter can pick Me, which the View saves as itself rather than as one person's email. The app, the sidebar, and agent reads resolve it to whoever opens the View, and a row added there is assigned to them; with nobody signed in, Me matches no one. No query yet gathers assigned rows across every Collection and membership a person can read, so this Capability remains `approved_shape`.
 
 ## Proof plan
 

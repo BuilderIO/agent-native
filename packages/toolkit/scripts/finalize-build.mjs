@@ -7,7 +7,10 @@ import {
   statSync,
   writeFileSync,
 } from "node:fs";
+import { createRequire } from "node:module";
 import { dirname, extname, join, relative } from "node:path";
+
+const require = createRequire(import.meta.url);
 
 function walk(dir) {
   const files = [];
@@ -21,9 +24,11 @@ function walk(dir) {
   }
   return files;
 }
+const COPIED_EXTENSIONS = new Set([".css", ".wgsl", ".mjs"]);
+
 for (const sourceFile of walk("src")) {
   const extension = extname(sourceFile);
-  if (extension !== ".css" && extension !== ".wgsl") continue;
+  if (!COPIED_EXTENSIONS.has(extension)) continue;
   const output = join("dist", relative("src", sourceFile));
   mkdirSync(dirname(output), { recursive: true });
   copyFileSync(sourceFile, output);
@@ -38,10 +43,17 @@ for (const sourceFile of walk("src")) {
 for (const outputFile of walk("dist")) {
   if (extname(outputFile) !== ".js") continue;
   const source = readFileSync(outputFile, "utf8");
-  const rewritten = source.replace(
-    /(["'])(\.\.?\/[^"']+\.wgsl)\?raw\1/g,
-    "$1$2.js$1",
-  );
+  const rewritten = source
+    .replace(/(["'])(\.\.?\/[^"']+\.wgsl)\?raw\1/g, "$1$2.js$1")
+    .replace(
+      /^import (\w+) from "([^"]+\.css)\?raw";$/gm,
+      (_match, name, specifier) => {
+        const path = specifier.startsWith(".")
+          ? join(dirname(outputFile), specifier)
+          : require.resolve(specifier);
+        return `const ${name} = ${JSON.stringify(readFileSync(path, "utf8"))};`;
+      },
+    );
   if (rewritten !== source) writeFileSync(outputFile, rewritten);
 }
 
@@ -51,8 +63,7 @@ for (const sourceFile of walk("src")) {
   if (
     extension !== ".ts" &&
     extension !== ".tsx" &&
-    extension !== ".css" &&
-    extension !== ".wgsl"
+    !COPIED_EXTENSIONS.has(extension)
   ) {
     continue;
   }
@@ -74,8 +85,8 @@ for (const sourceFile of walk("src")) {
     continue;
   }
 
-  if (extension === ".css") {
-    const output = join("dist", `${withoutExtension}.css`);
+  if (extension === ".css" || extension === ".mjs") {
+    const output = join("dist", relativeSource);
     if (!existsSync(output)) missing.push(output);
     continue;
   }

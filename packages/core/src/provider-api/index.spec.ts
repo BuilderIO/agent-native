@@ -149,6 +149,7 @@ const {
   isValidProviderApiBaseUrl,
   listProviderApiIdsForTemplateUse,
   resolveProviderApiOAuthAccessToken,
+  resolveProviderApiBearerToken,
 } = await import("./index.js");
 const { createGitHubRepoFilesAction } =
   await import("./actions/github-repo-files.js");
@@ -1331,9 +1332,10 @@ describe("provider API runtime", () => {
       connectionId: "dbt-connection",
     });
 
+    // oracle-change: dbt has no shared default host; each connection supplies its own URL.
     expect(catalog[0]).toMatchObject({
       requiresConnectionId: true,
-      defaultBaseUrl: "https://wg204.semantic-layer.us1.dbt.com/api/graphql",
+      defaultBaseUrl: null,
       credentialKeys: ["DBT_SEMANTIC_LAYER_TOKEN"],
     });
     expect(catalog[0]?.examples?.[0]?.body?.query).toContain(
@@ -1380,6 +1382,27 @@ describe("provider API runtime", () => {
         connectionId: "dbt-connection",
       }),
     ).rejects.toThrow(/registered provider host suffix/);
+
+    resolveWorkspaceConnectionForApp.mockResolvedValue({
+      available: true,
+      connection: {
+        id: "dbt-connection",
+        ownerEmail: "ada@example.com",
+        orgId: "org-1",
+        config: {},
+      },
+      appAccess: null,
+      reason: "Connected.",
+    });
+    await expect(
+      runtime.executeRequest({
+        provider: "dbt",
+        method: "POST",
+        path: "/api/graphql",
+        body: { query: "query { viewer { id } }" },
+        connectionId: "dbt-connection",
+      }),
+    ).rejects.toThrow(/no URL configured/);
     expect(calls).toHaveLength(1);
   });
 
@@ -3643,6 +3666,26 @@ describe("provider API runtime", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it("requires a dbt workspace connectionId before resolving its bearer token", async () => {
+    const runtime = createProviderApiRuntime({
+      appId: "analytics",
+      providerIds: ["dbt"],
+      getCredentialContext: () => credentialContext,
+    });
+
+    for (const connectionId of [undefined, " "]) {
+      await expect(
+        resolveProviderApiBearerToken(runtime, {
+          provider: "dbt",
+          connectionId,
+        }),
+      ).rejects.toThrow(
+        "dbt Semantic Layer Provider API requests require a workspace connectionId.",
+      );
+    }
+    expect(resolveWorkspaceConnectionForApp).not.toHaveBeenCalled();
+  });
+
   it("keeps a Salesforce OAuth token on its exact connection instance", async () => {
     listOAuthAccountsByOwner.mockResolvedValue([
       {
@@ -4584,6 +4627,63 @@ describe("provider API runtime", () => {
     expect(docs.catalog).toEqual(catalogEntry);
     expect(docs.guidance).toContain("Registered docsUrls");
     expect(globalThis.fetch).not.toHaveBeenCalled();
+  });
+
+  it("exposes the TwitterAPI.io catalog entry and sends its API key in X-API-Key to api.twitterapi.io", async () => {
+    resolveCredential.mockResolvedValue("twitterapi-io-key-example");
+    createSsrfSafeDispatcher.mockResolvedValue({ dispatch: vi.fn() });
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      Response.json({
+        status: "success",
+        data: { id: "1", userName: "builderio" },
+      }),
+    );
+    const runtime = createProviderApiRuntime({
+      appId: "analytics",
+      providerIds: ["twitter"],
+      getCredentialContext: () => credentialContext,
+    });
+
+    const [catalogEntry] = await runtime.listCatalog("twitter");
+
+    expect(catalogEntry).toMatchObject({
+      id: "twitter",
+      label: "Twitter/X via TwitterAPI.io",
+      defaultBaseUrl: "https://api.twitterapi.io",
+      auth: "api-key-header:X-API-Key",
+      credentialKeys: ["TWITTER_BEARER_TOKEN"],
+      docsUrls: ["https://docs.twitterapi.io/"],
+      templateUses: ["analytics"],
+      examples: [
+        {
+          label: "Look up a user",
+          method: "GET",
+          path: "/twitter/user/info",
+          query: { userName: "<username>" },
+        },
+      ],
+    });
+    expect(getProviderApiConfig("twitter").auth).toEqual({
+      type: "api-key-header",
+      key: "TWITTER_BEARER_TOKEN",
+      header: "X-API-Key",
+    });
+
+    await runtime.executeRequest({
+      provider: "twitter",
+      path: "/twitter/user/info",
+      query: { userName: "builderio" },
+    });
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(String(fetchMock.mock.calls[0]?.[0])).toBe(
+      "https://api.twitterapi.io/twitter/user/info?userName=builderio",
+    );
+    const headers = fetchMock.mock.calls[0]?.[1]?.headers;
+    expect(headers).toMatchObject({
+      "X-API-Key": "twitterapi-io-key-example",
+    });
+    expect(headers).not.toHaveProperty("Authorization");
   });
 
   it("requests a workspace connection when a custom resolver finds no credential", async () => {

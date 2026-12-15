@@ -32,6 +32,7 @@ import {
   _mergeWorkspaceYamlSections,
   _postProcessStandalone,
   _prepareLocalWorkspaceOverrides,
+  _scaffoldAppTemplate,
   _scaffoldOneAppIntoWorkspace,
   _CreateWizardCancelledError,
   _parseCommunityTemplateSelection,
@@ -2499,5 +2500,58 @@ describe("mergeWorkspaceYamlSections", () => {
       allowBuilds: { "ffmpeg-static": "true" },
     });
     expect(out).toContain("allowBuilds:\n  ffmpeg-static: true");
+  });
+});
+
+describe("local workspace template registry", () => {
+  const coreRoot = path.resolve(__dirname, "../..");
+  const registryDir = path.join(coreRoot, "src", ".agent-native");
+  const registryFile = path.join(registryDir, "local-templates.json");
+  const templateName = `registry-probe-${randomBytes(4).toString("hex")}`;
+  const templateDir = path.join(coreRoot, "src", "templates", templateName);
+  let tmpDir: string;
+  let hadRegistryDir: boolean;
+  let previousRegistry: string | undefined;
+
+  beforeEach(() => {
+    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "an-local-registry-"));
+    hadRegistryDir = fs.existsSync(registryDir);
+    previousRegistry = fs.existsSync(registryFile)
+      ? fs.readFileSync(registryFile, "utf8")
+      : undefined;
+    fs.mkdirSync(registryDir, { recursive: true });
+    fs.mkdirSync(templateDir, { recursive: true });
+    fs.writeFileSync(path.join(templateDir, "package.json"), "{}\n");
+  });
+
+  afterEach(() => {
+    fs.rmSync(templateDir, { recursive: true, force: true });
+    if (previousRegistry !== undefined) {
+      fs.writeFileSync(registryFile, previousRegistry);
+    } else {
+      fs.rmSync(registryFile, { force: true });
+    }
+    if (!hadRegistryDir)
+      fs.rmSync(registryDir, { recursive: true, force: true });
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
+
+  it.each(["null", "42", '"templates"', "[]", "{}", '{"templates":"x"}'])(
+    "reports an invalid registry (%s) instead of a TypeError",
+    async (contents) => {
+      fs.writeFileSync(registryFile, contents);
+      await expect(
+        _scaffoldAppTemplate(path.join(tmpDir, "app"), templateName),
+      ).rejects.toThrow(/Invalid local template registry/);
+    },
+  );
+
+  it("scaffolds a template listed in the registry", async () => {
+    fs.writeFileSync(
+      registryFile,
+      JSON.stringify({ templates: [templateName] }),
+    );
+    await _scaffoldAppTemplate(path.join(tmpDir, "app"), templateName);
+    expect(fs.existsSync(path.join(tmpDir, "app", "package.json"))).toBe(true);
   });
 });

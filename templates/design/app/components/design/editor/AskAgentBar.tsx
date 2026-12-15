@@ -1,0 +1,478 @@
+import {
+  getAgentChatSubmitTarget,
+  requestAgentChatThreadOpen,
+} from "@agent-native/core/client/agent-chat";
+import { useT } from "@agent-native/core/client/i18n";
+import { PromptBar } from "@agent-native/toolkit/app/chat/composer/index";
+import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import type { CodeLayerTreeNode } from "@shared/code-layer";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type ReactNode,
+} from "react";
+
+import {
+  LayerGlyph,
+  type LayersPanelNode,
+} from "@/components/design/LayersPanel";
+import {
+  isDesignHotkeyBlockedByOpenLayer,
+  isDesignHotkeyEditableTarget,
+} from "@/hooks/useDesignHotkeys";
+import { CANVAS_TOOL_ARMED_EVENT } from "@/pages/design-editor/canvas-tool-armed-event";
+import type { SelectedLayerTarget } from "@/pages/design-editor/code-layer-state";
+import { layerTypeForCodeLayer } from "@/pages/design-editor/code-layer-state";
+import type {
+  AskAgentImageRequest,
+  AskAgentSubmission,
+  AskAgentSubmitLayer,
+} from "@/pages/design-editor/commands/ask-agent-submit";
+
+import {
+  DEFAULT_IMAGE_SETTINGS,
+  ImageModeControls,
+  type ImageSettings,
+} from "./ImageModeControls";
+
+const MAX_LAYER_CHIPS = 2;
+
+export interface AskAgentLayer extends AskAgentSubmitLayer {
+  glyph: Pick<LayersPanelNode, "type" | "layout" | "tagName" | "detail">;
+}
+
+export interface AskAgentToolbarControl {
+  onAskAgent: (() => void) | undefined;
+  askAgentActive: boolean;
+  onImage: (() => void) | undefined;
+  imageActive: boolean;
+}
+
+export type AskAgentBarMode = "ask" | "image";
+
+export const ASK_AGENT_OPEN_EVENT = "design:ask-agent-open";
+export function requestAskAgentBar(mode: AskAgentBarMode, text?: string) {
+  window.dispatchEvent(
+    new CustomEvent<{ mode: AskAgentBarMode; text?: string | undefined }>(
+      ASK_AGENT_OPEN_EVENT,
+      { detail: { mode, text } },
+    ),
+  );
+}
+
+type AskAgentSubmitHandler = (
+  prompt: string,
+  layers: readonly AskAgentLayer[],
+  image?: AskAgentImageRequest,
+) => AskAgentSubmission | null;
+
+function findTreeNode(
+  tree: readonly CodeLayerTreeNode[],
+  id: string,
+): CodeLayerTreeNode | null {
+  const stack = [...tree];
+  for (let node = stack.pop(); node; node = stack.pop()) {
+    if (node.id === id) return node;
+    stack.push(...node.children);
+  }
+  return null;
+}
+
+export function askAgentLayersFromTargets(
+  targets: readonly SelectedLayerTarget[],
+): AskAgentLayer[] {
+  return targets.map((target) => {
+    const treeNode = findTreeNode(target.tree, target.node.id);
+    return {
+      layerId: target.layerId,
+      fileId: target.fileId,
+      name: treeNode?.name || target.node.layerName,
+      glyph: treeNode
+        ? treeNodeGlyph(treeNode)
+        : {
+            type: "element",
+            tagName: target.node.tag,
+          },
+    };
+  });
+}
+
+function treeNodeGlyph(node: CodeLayerTreeNode): AskAgentLayer["glyph"] {
+  const type = layerTypeForCodeLayer(node);
+  return {
+    tagName: node.tag,
+    ...(type ? { type } : {}),
+    ...(node.layout ? { layout: node.layout } : {}),
+    ...(node.detail ? { detail: node.detail } : {}),
+  };
+}
+
+export function isAskAgentHotkey(event: KeyboardEvent): boolean {
+  if (event.defaultPrevented || event.isComposing) return false;
+  if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) {
+    return false;
+  }
+  if (
+    isDesignHotkeyEditableTarget(event.target) ||
+    isDesignHotkeyEditableTarget(document.activeElement)
+  ) {
+    return false;
+  }
+  return !isDesignHotkeyBlockedByOpenLayer(event.target);
+}
+
+function focusBarEditor(bar: HTMLElement | null) {
+  bar?.querySelector<HTMLElement>('[contenteditable="true"]')?.focus();
+}
+
+interface SentPrompt {
+  submitMessageId: string;
+  tabId: string;
+  layerNames: string[];
+  layerKey: string;
+}
+
+const layerSetKey = (layers: readonly AskAgentLayer[]) =>
+  layers.map((layer) => layer.layerId).join("\n");
+
+export function askAgentDraftScope(
+  mode: AskAgentBarMode,
+  designId: string | undefined,
+): string {
+  return `design-${mode === "image" ? "create-image" : "ask-agent"}:${designId ?? ""}`;
+}
+
+export function AskAgentBar({
+  mode = "ask",
+  designId,
+  layers,
+  onSubmit,
+  onClose,
+  barRef,
+  initialText,
+}: {
+  mode?: AskAgentBarMode;
+  initialText?: string | undefined;
+  designId?: string;
+  layers: readonly AskAgentLayer[];
+  onSubmit: AskAgentSubmitHandler;
+  onClose: () => void;
+  barRef?: (element: HTMLDivElement | null) => void;
+}) {
+  const t = useT();
+  const imageMode = mode === "image";
+  const ownBarRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    let frame = 0;
+    const deadline = performance.now() + 1500;
+    const claim = () => {
+      const bar = ownBarRef.current;
+      if (!bar || bar.contains(document.activeElement)) return;
+      focusBarEditor(bar);
+      if (!bar.contains(document.activeElement) && performance.now() < deadline)
+        frame = requestAnimationFrame(claim);
+    };
+    claim();
+    return () => cancelAnimationFrame(frame);
+  }, []);
+  const [imageSettings, setImageSettings] = useState<ImageSettings>(
+    DEFAULT_IMAGE_SETTINGS,
+  );
+  const [sent, setSent] = useState<SentPrompt | null>(null);
+  const [restoredDraft, setRestoredDraft] = useState<{
+    text: string;
+    key: string;
+  } | null>(initialText ? { text: initialText, key: "initial" } : null);
+
+  const summarizeNames = (names: readonly string[]) => {
+    const shown = names.slice(0, MAX_LAYER_CHIPS).join(", ");
+    const more = names.length - MAX_LAYER_CHIPS;
+    return more > 0
+      ? `${shown} ${t("designEditor.askAgentBar.moreLayers", { count: more })}`
+      : shown;
+  };
+
+  const handleSubmit = (text: string) => {
+    const submission = imageMode
+      ? onSubmit(text, layers, imageSettings)
+      : onSubmit(text, layers);
+    if (!submission) return;
+    const { submitMessageId, tabId } = submission;
+    setSent({
+      submitMessageId,
+      tabId,
+      layerNames: layers.map((layer) => layer.name),
+      layerKey: layerSetKey(layers),
+    });
+    void submission.delivery.then(({ delivered }) => {
+      if (delivered) return;
+      toast.add({
+        type: "error",
+        title: t("designEditor.askAgentBar.sendFailed"),
+      });
+      setSent((current) =>
+        current?.submitMessageId === submitMessageId ? null : current,
+      );
+      setRestoredDraft({ text, key: submitMessageId });
+    });
+  };
+
+  const openChat = () => {
+    if (!sent) return;
+    requestAgentChatThreadOpen({
+      threadId:
+        getAgentChatSubmitTarget(sent.submitMessageId)?.threadId ?? sent.tabId,
+    });
+  };
+
+  const handleKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "Escape" || event.defaultPrevented) return;
+    event.preventDefault();
+    event.stopPropagation();
+    onClose();
+  };
+
+  const chipLayers =
+    sent && sent.layerKey === layerSetKey(layers) ? [] : layers;
+  const extraChips = chipLayers.length - MAX_LAYER_CHIPS;
+  const placeholder = imageMode
+    ? t("designEditor.imageBar.placeholder")
+    : chipLayers.length > 0
+      ? t("designEditor.askAgentBar.placeholderSelection", {
+          count: chipLayers.length,
+        })
+      : t("designEditor.askAgentBar.placeholder");
+
+  const header =
+    chipLayers.length > 0 ? (
+      <div
+        data-ask-agent-layer-chips
+        className="flex min-w-0 flex-wrap items-center gap-1"
+      >
+        {chipLayers.slice(0, MAX_LAYER_CHIPS).map((layer) => (
+          <Badge
+            key={layer.layerId}
+            color="accent"
+            data-ask-agent-layer-chip
+            className="min-w-0 max-w-40"
+          >
+            <LayerGlyph node={layer.glyph} />
+            <span className="min-w-0 truncate">{layer.name}</span>
+          </Badge>
+        ))}
+        {extraChips > 0 ? (
+          <Badge color="gray" data-ask-agent-layer-chip-more>
+            {t("designEditor.askAgentBar.moreLayers", { count: extraChips })}
+          </Badge>
+        ) : null}
+      </div>
+    ) : sent ? (
+      <div
+        data-ask-agent-status
+        role="status"
+        className="flex min-w-0 items-center gap-2 type-caption text-fg-muted"
+      >
+        <span className="min-w-0 truncate">
+          {sent.layerNames.length > 0
+            ? t("designEditor.askAgentBar.onItWithLayers", {
+                layers: summarizeNames(sent.layerNames),
+              })
+            : t("designEditor.askAgentBar.onIt")}
+        </span>
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          className="shrink-0"
+          onClick={openChat}
+          color="gray"
+        >
+          {t("designEditor.askAgentBar.openChat")}
+        </Button>
+      </div>
+    ) : null;
+
+  return (
+    <div
+      ref={(element) => {
+        ownBarRef.current = element;
+        barRef?.(element);
+      }}
+      data-design-ask-agent-bar
+      {...(imageMode ? { "data-design-image-mode": "" } : {})}
+      role="group"
+      aria-label={
+        imageMode
+          ? t("designEditor.imageBar.tool")
+          : t("designEditor.tools.askAgent")
+      }
+      onKeyDown={handleKeyDown}
+      className="agentkit-tokens pointer-events-auto flex w-full max-w-md flex-col"
+    >
+      <PromptBar
+        mode="inline"
+        autoFocus
+        requireAgentEngine
+        draftScope={askAgentDraftScope(mode, designId)}
+        attachmentsEnabled={false}
+        showModelSelector={false}
+        plusMenuMode="hidden"
+        voiceEnabled
+        {...(imageMode
+          ? {
+              toolbarSlot: (
+                <ImageModeControls
+                  settings={imageSettings}
+                  onChange={setImageSettings}
+                />
+              ),
+            }
+          : {})}
+        clearOnSubmitImmediately
+        placeholder={placeholder}
+        ariaLabel={placeholder}
+        onEscape={onClose}
+        onSubmit={handleSubmit}
+        headerSlot={header}
+        {...(restoredDraft
+          ? {
+              initialText: restoredDraft.text,
+              initialTextKey: restoredDraft.key,
+              initialTextOverridesSavedDraft: true,
+            }
+          : {})}
+      />
+    </div>
+  );
+}
+
+export function AskAgentDock({
+  available,
+  designId,
+  selectedLayers,
+  onSubmit,
+  onArmImage,
+  children,
+}: {
+  available: boolean;
+  onArmImage?: () => void;
+  designId?: string;
+  selectedLayers: readonly SelectedLayerTarget[];
+  onSubmit: AskAgentSubmitHandler;
+  children: (control: AskAgentToolbarControl) => ReactNode;
+}) {
+  const [openMode, setOpenMode] = useState<AskAgentBarMode | null>(null);
+  const [openRequest, setOpenRequest] = useState<{
+    id: number;
+    text?: string | undefined;
+  }>({ id: 0 });
+  const open = openMode !== null;
+  const barRef = useRef<HTMLDivElement | null>(null);
+  const shown = available && open;
+  const layers = useMemo(
+    () => (shown ? askAgentLayersFromTargets(selectedLayers) : []),
+    [selectedLayers, shown],
+  );
+  const close = useCallback(() => setOpenMode(null), []);
+  const toggleMode = useCallback(
+    (mode: AskAgentBarMode) =>
+      setOpenMode((current) => (current === mode ? null : mode)),
+    [],
+  );
+  const toggle = useCallback(() => toggleMode("ask"), [toggleMode]);
+  const toggleImage = useCallback(() => {
+    if (openMode === "image") {
+      setOpenMode(null);
+      return;
+    }
+    onArmImage?.();
+    setOpenMode("image");
+  }, [openMode, onArmImage]);
+
+  useEffect(() => {
+    const onToolArmed = () =>
+      setOpenMode((current) => (current === "image" ? null : current));
+    window.addEventListener(CANVAS_TOOL_ARMED_EVENT, onToolArmed);
+    return () =>
+      window.removeEventListener(CANVAS_TOOL_ARMED_EVENT, onToolArmed);
+  }, []);
+
+  useEffect(() => {
+    if (!available) return;
+    const onOpenRequest = (event: Event) => {
+      const { mode, text } = (
+        event as CustomEvent<{ mode: AskAgentBarMode; text?: string }>
+      ).detail;
+      if (mode === "image") onArmImage?.();
+      setOpenRequest((current) => ({ id: current.id + 1, text }));
+      setOpenMode(mode);
+    };
+    window.addEventListener(ASK_AGENT_OPEN_EVENT, onOpenRequest);
+    return () =>
+      window.removeEventListener(ASK_AGENT_OPEN_EVENT, onOpenRequest);
+  }, [available, onArmImage]);
+
+  useEffect(() => {
+    if (!available) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (!isAskAgentHotkey(event)) return;
+      event.preventDefault();
+      if (open) focusBarEditor(barRef.current);
+      else setOpenMode("ask");
+    };
+    window.addEventListener("keydown", onKeyDown, { capture: true });
+    return () =>
+      window.removeEventListener("keydown", onKeyDown, { capture: true });
+  }, [available, open]);
+
+  useEffect(() => {
+    if (!shown) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      if (barRef.current?.contains(event.target as Node | null)) return;
+      if (
+        isDesignHotkeyEditableTarget(event.target) ||
+        isDesignHotkeyBlockedByOpenLayer(event.target)
+      ) {
+        return;
+      }
+      event.preventDefault();
+      event.stopPropagation();
+      setOpenMode(null);
+    };
+    window.addEventListener("keydown", onKeyDown, { capture: true });
+    return () =>
+      window.removeEventListener("keydown", onKeyDown, { capture: true });
+  }, [shown]);
+
+  return (
+    <div className="flex max-w-full flex-col items-center gap-2">
+      {shown ? (
+        <AskAgentBar
+          key={`${openMode}:${openRequest.id}`}
+          mode={openMode}
+          initialText={openRequest.text}
+          designId={designId}
+          barRef={(element) => {
+            barRef.current = element;
+          }}
+          layers={layers}
+          onSubmit={onSubmit}
+          onClose={close}
+        />
+      ) : null}
+      {children({
+        onAskAgent: available ? toggle : undefined,
+        askAgentActive: shown && openMode === "ask",
+        onImage: available ? toggleImage : undefined,
+        imageActive: shown && openMode === "image",
+      })}
+    </div>
+  );
+}

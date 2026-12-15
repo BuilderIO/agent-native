@@ -44,8 +44,8 @@ export interface ToggleLayerLockedArgs {
   >;
   designSourceType: "inline" | "localhost" | "fusion";
   files: DesignFile[];
-  getFreshActiveContent: () => string;
-  liveScreenSnapshotsById: Record<string, LiveScreenSnapshot>;
+  getScreenContent: (screenId: string) => string;
+  liveScreenSnapshotsById: Partial<Record<string, LiveScreenSnapshot>>;
   lockedLayerIds: Set<string>;
   overviewScreens: OverviewScreen[];
   recordPendingLiveLayerStateEdit: (
@@ -77,7 +77,7 @@ export function runToggleLayerLocked(
     codeLayerOwnerByNodeId,
     designSourceType,
     files,
-    getFreshActiveContent,
+    getScreenContent,
     liveScreenSnapshotsById,
     lockedLayerIds,
     overviewScreens,
@@ -139,12 +139,7 @@ export function runToggleLayerLocked(
             nodeIdAttr,
         )
       : undefined;
-  const sourceFile = files.find((file) => file.id === owner.fileId);
-  const sourceContent =
-    liveSnapshot?.html ??
-    (owner.fileId === activeFile?.id
-      ? getFreshActiveContent()
-      : (sourceFile?.content ?? ""));
+  const sourceContent = liveSnapshot?.html ?? getScreenContent(owner.fileId);
   const targetNode = liveSnapshot ? liveNode : node;
   if (sourceContent && targetNode) {
     const nextContent = setCodeLayerAttributeInHtml(

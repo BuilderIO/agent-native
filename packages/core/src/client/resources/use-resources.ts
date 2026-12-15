@@ -11,6 +11,12 @@ import type {
   ResourceKind as StoredResourceKind,
   SkillMetadata,
 } from "../../resources/metadata.js";
+import type {
+  SkillImportAdded,
+  SkillImportPreview,
+  SkillImportRequest,
+  SkillImportSource,
+} from "../../resources/skill-import.js";
 import { agentNativePath } from "../api-path.js";
 import { callActionWithRetry, useActionMutation } from "../use-action.js";
 import { useChangeVersion } from "../use-change-version.js";
@@ -19,6 +25,8 @@ import {
   type BuiltinCapability,
 } from "./use-builtin-capabilities.js";
 import type { McpServer } from "./use-mcp-servers.js";
+
+export type { SkillImportAdded, SkillImportPreview, SkillImportSource };
 
 export type ResourceKind = StoredResourceKind | "mcp-server" | "mcp-builtin";
 
@@ -349,6 +357,7 @@ export function useCreateResource() {
       mimeType?: string;
       shared?: boolean;
       uniqueSkillPath?: boolean;
+      uniquePath?: boolean;
       ifNotExists?: boolean;
     }) => {
       const res = await fetch(agentNativePath("/_agent-native/resources"), {
@@ -356,7 +365,9 @@ export function useCreateResource() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
-      if (!res.ok) throw new Error(`Create failed: ${res.statusText}`);
+      if (!res.ok) {
+        throw await resourceWriteError(res, `Create failed: ${res.statusText}`);
+      }
       return res.json() as Promise<Resource>;
     },
     onSuccess: () => {
@@ -508,6 +519,48 @@ export function useExportResourcePack() {
         method: "GET",
       }),
   });
+}
+
+// A gateway's own error page carries no message, and HTTP/2 sends no status
+// text, so name the status. The Add skill box words a 504 itself.
+export function skillImportFailure(
+  res: Pick<Response, "status" | "statusText">,
+): string {
+  return `Skill import failed (HTTP ${res.status}${res.statusText ? ` ${res.statusText}` : ""}).`;
+}
+
+async function postSkillImport<T>(body: SkillImportRequest): Promise<T> {
+  const res = await fetch(
+    agentNativePath("/_agent-native/resources/skills-import"),
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    },
+  );
+  if (!res.ok) {
+    throw await resourceWriteError(res, skillImportFailure(res));
+  }
+  return res.json() as Promise<T>;
+}
+
+export function useSkillImport() {
+  const queryClient = useQueryClient();
+  const preview = useMutation({
+    mutationFn: (source: SkillImportSource) =>
+      postSkillImport<SkillImportPreview>({ mode: "preview", source }),
+  });
+  const add = useMutation({
+    mutationFn: (input: Omit<SkillImportRequest, "mode">) =>
+      postSkillImport<{ added: SkillImportAdded[] }>({
+        mode: "add",
+        ...input,
+      }),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["resources"] });
+    },
+  });
+  return { preview, add };
 }
 
 export function useImportResourcePack() {

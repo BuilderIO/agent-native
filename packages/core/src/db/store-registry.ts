@@ -15,9 +15,14 @@
 
 import { withoutWriteObservation } from "../action-frame.js";
 import { getAsyncLocalStorageCtor } from "../shared/optional-node-builtins.js";
-import { getDbExec, type DbExec } from "./client.js";
 import {
-  appMigratesAtRelease,
+  getDbExec,
+  getEnclosingTransactionDbExec,
+  withDbExec,
+  type DbExec,
+} from "./client.js";
+import {
+  releaseOwnedSchemaRuntime,
   schemaEnsureSkipRequested,
 } from "./migration-policy.js";
 import {
@@ -131,23 +136,13 @@ export class SchemaNotMigratedError extends Error {
   }
 }
 
-type Readiness = "apply" | "trust" | "hosted-replay" | "skip";
+type Readiness = "apply" | "trust" | "verify" | "hosted-replay" | "skip";
 
 function isHostedRuntime(): boolean {
   return (
     isHostedFunctionInvocationRuntime() ||
     isProductionServerlessFunctionRuntime()
   );
-}
-
-/**
- * Hosted functions of an app that migrates at release do no schema work at
- * all: the release step applied and verified every store before they were
- * published. Same predicate `ddl-guard` uses, so the runner and the guards
- * cannot disagree.
- */
-export function schemaIsReleaseOwned(): boolean {
-  return appMigratesAtRelease() && isHostedRuntime();
 }
 
 /**
@@ -162,10 +157,17 @@ function isReleaseStep(): boolean {
 
 function readiness(): Readiness {
   if (isReleaseStep()) return "apply";
+  // Runtimes of an app that migrates at release never write schema: the
+  // release step applied and verified every store before they were published.
+  // Same predicate `ddl-guard` and `runMigrations` use, so they cannot disagree.
+  const releaseOwned = releaseOwnedSchemaRuntime();
   // No ledger read here: a cold start does zero schema queries, and a missed
   // release is caught by the release step's own verification, not turned into
   // a sitewide error by every request.
-  if (schemaIsReleaseOwned()) return "trust";
+  if (releaseOwned === "serverless") return "trust";
+  // A long-running server reads the ledger once per process instead, so a
+  // build that outran its release fails loudly rather than creating schema.
+  if (releaseOwned === "server") return "verify";
   if (schemaEnsureSkipRequested()) return "skip";
   // Hosted requests never write the ledger: PR previews share production's
   // database and a request's writes can roll back with its caller.
@@ -252,6 +254,34 @@ function isMissingLedger(err: unknown): boolean {
     }
   }
   return false;
+}
+
+async function verifyApplied(
+  store: StoreDefinition,
+  exec: DbExec,
+): Promise<void> {
+  let recorded: Set<string> | undefined;
+  try {
+    recorded = (await readLedgerSnapshot(exec)).get(store.id);
+  } catch (err) {
+    if (!isMissingLedger(err)) throw err;
+    throw new SchemaNotMigratedError(
+      store.id,
+      store.migrations.map((m) => m.name),
+      "this database has no migration ledger",
+    );
+  }
+  const missing = store.migrations
+    .map((m) => m.name)
+    .filter((name) => !recorded?.has(name));
+  if (missing.length === 0) return;
+  // Re-read on the next call, so a release that lands later is seen.
+  delete ledgerStateFor(exec).snapshot;
+  throw new SchemaNotMigratedError(
+    store.id,
+    missing,
+    `the release step has not applied ${missing.join(", ")}`,
+  );
 }
 
 async function applyPending(
@@ -910,15 +940,21 @@ export function defineStore(definition: StoreDefinition): Store {
       const mode = readiness();
       if (mode === "apply") {
         return tolerateRefusedDatabase(id, () => {
-          const exec = getDbExec();
+          const transaction = getEnclosingTransactionDbExec({
+            allowUnscoped: true,
+          });
+          const exec = transaction ?? getDbExec();
           const memo = isReleaseStep() ? appliedAtRelease : applied;
           const existing = memo.get(exec);
           if (existing) return existing;
+          const apply = () => applyWithLedger(store, exec);
           const tracked = retainRequestDbPoolScope(
-            applyWithLedger(store, exec).catch((err) => {
-              if (memo.get(exec) === tracked) memo.delete(exec);
-              throw err;
-            }),
+            (transaction ? withDbExec(transaction, apply) : apply()).catch(
+              (err) => {
+                if (memo.get(exec) === tracked) memo.delete(exec);
+                throw err;
+              },
+            ),
           );
           memo.set(exec, tracked);
           return tracked;
@@ -931,7 +967,11 @@ export function defineStore(definition: StoreDefinition): Store {
           ? definition.releaseOnly
             ? Promise.resolve()
             : withMigrationExecutionRuntime(() => replay(store))
-          : Promise.resolve();
+          : mode === "verify"
+            ? tolerateRefusedDatabase(id, () =>
+                verifyApplied(store, getDbExec()),
+              )
+            : Promise.resolve();
       // The memo outlives the request that started it; on Workers that
       // request's pool must stay open until the work settles.
       const tracked = retainRequestDbPoolScope(

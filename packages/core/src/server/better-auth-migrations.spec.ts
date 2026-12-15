@@ -13,7 +13,7 @@ function postgresSql(name: string): string {
 
 describe("Better Auth migrations", () => {
   it("repairs a legacy user table without replacing its rows", async () => {
-    const db = await createTestPglite();
+    const db = await createTestPglite({ reuseEmptyBootstrap: true });
     await db.exec(`CREATE TABLE "user" (id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE);
       INSERT INTO "user" (id, email) VALUES ('user-1', 'user@example.com')`);
     await db.exec(postgresSql("better-auth-repair-user-columns"));
@@ -80,7 +80,7 @@ describe("Better Auth migrations", () => {
     expect(sql.match(/ALTER TABLE/g)).toHaveLength(1);
     expect(sql.match(/ADD COLUMN IF NOT EXISTS/g)).toHaveLength(8);
 
-    const db = await createTestPglite();
+    const db = await createTestPglite({ reuseEmptyBootstrap: true });
     await db.exec(`CREATE TABLE "user" (id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE);
       INSERT INTO "user" (id, email) VALUES ('user-1', 'user@example.com')`);
     await db.exec(sql);
@@ -116,7 +116,7 @@ describe("Better Auth migrations", () => {
   });
 
   it("adds the Better Auth 1.7 jwks key metadata columns", async () => {
-    const db = await createTestPglite();
+    const db = await createTestPglite({ reuseEmptyBootstrap: true });
     await db.exec(`CREATE TABLE "jwks" (
         id TEXT PRIMARY KEY,
         public_key TEXT NOT NULL,
@@ -149,7 +149,7 @@ describe("Better Auth migrations", () => {
   });
 
   it("provisions opt-in TOTP storage without replacing existing users", async () => {
-    const db = await createTestPglite();
+    const db = await createTestPglite({ reuseEmptyBootstrap: true });
     await db.exec(
       `CREATE TABLE "user" (id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE);
        INSERT INTO "user" (id, email) VALUES ('user-1', 'user@example.com')`,

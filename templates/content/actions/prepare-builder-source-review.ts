@@ -985,6 +985,7 @@ export default defineAction({
         });
       }
     }),
+  mcpTool: "search",
   run: async (
     args: PrepareBuilderSourceReviewRequest,
   ): Promise<PrepareBuilderSourceReviewResponse> => {

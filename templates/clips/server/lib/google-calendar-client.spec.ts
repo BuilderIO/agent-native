@@ -14,8 +14,11 @@ vi.mock("@agent-native/core/server", () => ({
 }));
 
 import {
+  GOOGLE_CALENDAR_SCOPES,
+  describeGoogleOAuthError,
   detectPlatform,
   pickJoinUrl,
+  refreshAccessToken,
   refreshAccessTokenWithFallback,
   resolveGoogleOAuthCredentialCandidates,
 } from "./google-calendar-client";
@@ -24,6 +27,15 @@ describe("Clips Google Calendar OAuth client", () => {
   afterEach(() => {
     vi.restoreAllMocks();
     mocks.resolveGoogleProviderCredentialCandidatesWithReader.mockReset();
+  });
+
+  it("asks Google only for Calendar permissions verified for Builder's client", () => {
+    expect(GOOGLE_CALENDAR_SCOPES).toEqual([
+      "openid",
+      "email",
+      "profile",
+      "https://www.googleapis.com/auth/calendar.readonly",
+    ]);
   });
 
   it("detects and extracts Teams Live meeting links", () => {
@@ -105,6 +117,49 @@ describe("Clips Google Calendar OAuth client", () => {
     );
     expect(String(fetchMock.mock.calls[1]?.[1]?.body)).toContain(
       "client_id=legacy-client-id",
+    );
+  });
+
+  it("folds Google's token error to one line with its code and reason", () => {
+    expect(
+      describeGoogleOAuthError(
+        '{\n  "error": "invalid_grant",\n  "error_description": "Token has been expired or revoked."\n}',
+      ),
+    ).toBe("invalid_grant (Token has been expired or revoked.)");
+    expect(describeGoogleOAuthError('{"error":"invalid_client"}')).toBe(
+      "invalid_client",
+    );
+    expect(describeGoogleOAuthError("<html>\n  Bad gateway\n</html>")).toBe(
+      "<html> Bad gateway </html>",
+    );
+    expect(describeGoogleOAuthError("x".repeat(400))).toHaveLength(300);
+  });
+
+  it("names Google's refusal in a failed refresh's message", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+      new Response(
+        JSON.stringify(
+          {
+            error: "invalid_grant",
+            error_description: "Token has been expired or revoked.",
+          },
+          null,
+          2,
+        ),
+        { status: 400, headers: { "content-type": "application/json" } },
+      ),
+    );
+
+    await expect(
+      refreshAccessToken({
+        refreshToken: "refresh-token",
+        clientId: "client-id",
+        clientSecret: "client-secret",
+      }),
+    ).rejects.toThrow(
+      new Error(
+        "Google token refresh failed (400): invalid_grant (Token has been expired or revoked.)",
+      ),
     );
   });
 });

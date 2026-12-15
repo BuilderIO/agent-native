@@ -7,7 +7,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import type { ElementInfo } from "../types";
 import { mixedElementFromSelection } from "./selection-helpers";
-import { StrokeProperties } from "./stroke-properties";
+import { addBorderPatch, StrokeProperties } from "./stroke-properties";
 
 (
   globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
@@ -15,13 +15,6 @@ import { StrokeProperties } from "./stroke-properties";
 
 vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
-}));
-
-vi.mock("@/components/ui/tooltip", () => ({
-  Tooltip: ({ children }: { children?: unknown }) => children,
-  TooltipTrigger: ({ children }: { children?: unknown }) => children,
-  TooltipContent: () => null,
-  TooltipProvider: ({ children }: { children?: unknown }) => children,
 }));
 
 vi.mock("./panel-primitives", async (importOriginal) => {
@@ -288,7 +281,7 @@ describe("vector stroke gradient inspector", () => {
       );
     });
     const addStroke = host.querySelector<HTMLButtonElement>(
-      'button[aria-label="editPanel.labels.addStroke"]',
+      'button[aria-label="editPanel.labels.addBorder"]',
     );
     await act(async () => addStroke?.click());
 
@@ -301,6 +294,130 @@ describe("vector stroke gradient inspector", () => {
       undefined,
     );
     expect(onStyleChange).not.toHaveBeenCalled();
+
+    await act(async () => root.unmount());
+    host.remove();
+  });
+
+  it("shows Border and Outline as separate sections without a position select", async () => {
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const root = createRoot(host);
+    await act(async () => {
+      root.render(
+        createElement(StrokeProperties, {
+          element: {
+            tagName: "div",
+            classes: [],
+            computedStyles: {
+              borderWidth: "1px",
+              borderStyle: "solid",
+              borderColor: "rgb(0, 0, 255)",
+              outlineWidth: "1px",
+              outlineStyle: "solid",
+              outlineColor: "rgb(255, 0, 0)",
+              outlineOffset: "-2px",
+            },
+            boundingRect: { x: 0, y: 0, width: 80, height: 60 },
+            isFlexChild: false,
+            isFlexContainer: false,
+          } as ElementInfo,
+          onStyleChange: vi.fn(),
+          onStylesChange: vi.fn(),
+        }),
+      );
+    });
+
+    const text = host.textContent;
+    expect(text).toContain("editPanel.sections.border");
+    expect(text).toContain("editPanel.sections.outline");
+    expect(text).not.toContain("editPanel.sections.stroke");
+    expect(
+      host.querySelectorAll('[aria-label="editPanel.labels.position"]'),
+    ).toHaveLength(0);
+    expect(
+      host.querySelectorAll('[aria-label="editPanel.labels.offset"]').length,
+    ).toBeGreaterThan(0);
+
+    await act(async () => root.unmount());
+    host.remove();
+  });
+
+  it("adds an outline without touching the border or box sizing", async () => {
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const root = createRoot(host);
+    const onStylesChange = vi.fn();
+    await act(async () => {
+      root.render(
+        createElement(StrokeProperties, {
+          element: {
+            tagName: "div",
+            classes: [],
+            computedStyles: {
+              borderWidth: "1px",
+              borderStyle: "solid",
+              borderColor: "rgb(0, 0, 255)",
+              boxSizing: "content-box",
+            },
+            boundingRect: { x: 0, y: 0, width: 80, height: 60 },
+            isFlexChild: false,
+            isFlexContainer: false,
+          } as ElementInfo,
+          onStyleChange: vi.fn(),
+          onStylesChange,
+        }),
+      );
+    });
+    const add = host.querySelector<HTMLButtonElement>(
+      'button[aria-label="editPanel.labels.addOutline"]',
+    );
+    await act(async () => add?.click());
+
+    const [patch] = onStylesChange.mock.calls[0] as [Record<string, string>];
+    expect(Object.keys(patch).sort()).toEqual([
+      "outlineColor",
+      "outlineOffset",
+      "outlineStyle",
+      "outlineWidth",
+    ]);
+    expect(patch.outlineWidth).toBe("1px");
+
+    await act(async () => root.unmount());
+    host.remove();
+  });
+
+  it("keeps the author's box-sizing when adding a border", () => {
+    expect(
+      addBorderPatch({ boxSizing: "content-box", color: "rgb(0, 0, 0)" }),
+    ).not.toHaveProperty("boxSizing");
+  });
+
+  it("gives SVG geometry Stroke and no Border or Outline", async () => {
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const root = createRoot(host);
+    await act(async () => {
+      root.render(
+        createElement(StrokeProperties, {
+          element: {
+            tagName: "svg",
+            primitiveKind: "path",
+            classes: [],
+            computedStyles: { stroke: "rgb(0, 0, 0)", strokeWidth: "2px" },
+            boundingRect: { x: 0, y: 0, width: 80, height: 60 },
+            isFlexChild: false,
+            isFlexContainer: false,
+          } as ElementInfo,
+          onStyleChange: vi.fn(),
+          onStylesChange: vi.fn(),
+        }),
+      );
+    });
+    const text = host.textContent;
+    expect(text).toContain("editPanel.sections.stroke");
+    expect(text).not.toContain("editPanel.sections.border");
+    expect(text).not.toContain("editPanel.sections.outline");
 
     await act(async () => root.unmount());
     host.remove();
@@ -450,5 +567,45 @@ describe("vector stroke gradient inspector", () => {
 
     expect(markup).toContain('data-supported-paint-types="solid"');
     expect(markup).toContain('data-supports-layered-fills="false"');
+  });
+
+  it("offers start and end points on lines and open paths, not closed paths", async () => {
+    const open = async (
+      primitiveKind: string,
+      vectorStrokeCanAlign: boolean,
+    ) => {
+      const host = document.createElement("div");
+      document.body.appendChild(host);
+      const root = createRoot(host);
+      await act(async () => {
+        root.render(
+          createElement(StrokeProperties, {
+            element: {
+              tagName: "svg",
+              primitiveKind,
+              vectorStrokeCanAlign,
+              classes: [],
+              computedStyles: { stroke: "rgb(0, 0, 0)", strokeWidth: "2px" },
+              boundingRect: { x: 0, y: 0, width: 80, height: 60 },
+              isFlexChild: false,
+              isFlexContainer: false,
+            } as ElementInfo,
+            onStyleChange: vi.fn(),
+            onStylesChange: vi.fn(),
+          }),
+        );
+      });
+      const found =
+        host.querySelectorAll(
+          '[role="combobox"][aria-label="designEditor.vectorEndpoints.startPoint"]',
+        ).length > 0;
+      await act(async () => root.unmount());
+      host.remove();
+      return found;
+    };
+    expect(await open("line", false)).toBe(true);
+    expect(await open("arrow", false)).toBe(true);
+    expect(await open("path", false)).toBe(true);
+    expect(await open("path", true)).toBe(false);
   });
 });

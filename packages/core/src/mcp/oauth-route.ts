@@ -28,6 +28,10 @@ import { requestAllowsConsentCategory } from "../server/consent-route.js";
 import { CREDENTIAL_MEMBERSHIP_UNAVAILABLE_MESSAGE } from "../server/credential-membership-unavailable.js";
 import { getOrigin } from "../server/google-oauth.js";
 import { readBody } from "../server/h3-helpers.js";
+import {
+  LOCAL_DEV_CREDENTIAL_REFUSED_MESSAGE,
+  refusesLocalDevCredential,
+} from "../server/local-dev-identity.js";
 import { serializeMcpSignupAttributionCookie } from "../server/mcp-signup-attribution.js";
 import {
   ANALYTICS_ANONYMOUS_ID_COOKIE_NAME,
@@ -45,7 +49,9 @@ import {
 import {
   trackMcpOAuthAuthorizeOpened,
   trackMcpOAuthLoginWallShown,
+  mcpClientKind,
   mcpVendorForContext,
+  trackMcpOAuthTokenGrant,
   type McpAnalyticsContext,
 } from "./analytics.js";
 import {
@@ -1120,6 +1126,14 @@ async function handleAuthorize(
     return appendSetCookies(response, setCookies);
   }
 
+  if (refusesLocalDevCredential(session.email, event)) {
+    return oauthError(
+      "access_denied",
+      LOCAL_DEV_CREDENTIAL_REFUSED_MESSAGE,
+      403,
+    );
+  }
+
   const scope = normalizeOAuthScope(params.scope);
   if (!scope) {
     return redirectWithOAuthError({
@@ -1356,6 +1370,9 @@ async function handleAuthorizationCodeGrant(
     return grantUnavailableError(CREDENTIAL_MEMBERSHIP_UNAVAILABLE_MESSAGE);
   }
   if (!row) return oauthError("invalid_grant", "Invalid or expired code");
+  if (refusesLocalDevCredential(row.ownerEmail, event)) {
+    return oauthError("invalid_grant", LOCAL_DEV_CREDENTIAL_REFUSED_MESSAGE);
+  }
   if (row.clientId !== clientId || row.redirectUri !== redirectUri) {
     return oauthError("invalid_grant", "Code was issued to another client");
   }
@@ -1440,6 +1457,9 @@ async function handleRefreshTokenGrant(
     return grantUnavailableError(CREDENTIAL_MEMBERSHIP_UNAVAILABLE_MESSAGE);
   }
   if (!existing) return oauthError("invalid_grant", "Invalid refresh token");
+  if (refusesLocalDevCredential(existing.ownerEmail, event)) {
+    return oauthError("invalid_grant", LOCAL_DEV_CREDENTIAL_REFUSED_MESSAGE);
+  }
   if (existing.clientId !== clientId) {
     return oauthError(
       "invalid_grant",
@@ -1507,13 +1527,89 @@ async function handleToken(
     return oauthError("invalid_request", "Method not allowed", 405);
   }
   const body = await readOAuthParams(event);
-  switch (body.grant_type) {
-    case "authorization_code":
-      return handleAuthorizationCodeGrant(event, body, options);
-    case "refresh_token":
-      return handleRefreshTokenGrant(event, body);
+  let response: Response;
+  try {
+    switch (body.grant_type) {
+      case "authorization_code":
+        response = await handleAuthorizationCodeGrant(event, body, options);
+        break;
+      case "refresh_token":
+        response = await handleRefreshTokenGrant(event, body);
+        break;
+      default:
+        return oauthError("unsupported_grant_type", "Unsupported grant_type");
+    }
+  } catch (error) {
+    await trackTokenOutcome(event, options, body, null);
+    throw error;
+  }
+  await trackTokenOutcome(event, options, body, response);
+  return response;
+}
+
+function tokenRefusalReason(description: unknown): string {
+  switch (description) {
+    case "Invalid refresh token":
+      return "unknown_or_revoked_refresh_token";
+    case "Invalid or expired code":
+      return "invalid_or_expired_code";
+    case "Refresh token belongs to another client":
+    case "Code was issued to another client":
+      return "client_mismatch";
+    case "PKCE verification failed":
+      return "pkce_failed";
+    case NOT_A_MEMBER_DESCRIPTION:
+      return "not_a_member";
+    case LOCAL_DEV_CREDENTIAL_REFUSED_MESSAGE:
+      return "local_dev_identity";
+    case CREDENTIAL_MEMBERSHIP_UNAVAILABLE_MESSAGE:
+      return "membership_unavailable";
     default:
-      return oauthError("unsupported_grant_type", "Unsupported grant_type");
+      return "other";
+  }
+}
+
+async function trackTokenOutcome(
+  event: H3Event,
+  options: McpOAuthRouteOptions,
+  body: Record<string, string>,
+  response: Response | null,
+): Promise<void> {
+  try {
+    const status = response?.status ?? 500;
+    let error: unknown;
+    let description: unknown;
+    if (response && !response.ok) {
+      const parsed = await response.clone().json();
+      error = parsed?.error;
+      description = parsed?.error_description;
+    }
+    const issuer = getMcpOAuthIssuer(event) ?? "";
+    trackMcpOAuthTokenGrant(
+      {
+        source: "http",
+        serverName: options.appName || options.appId || "Agent-Native",
+        appId: connectionApp(issuer, options.appId),
+      },
+      {
+        grantType: body.grant_type || "unknown",
+        outcome:
+          status < 400
+            ? "success"
+            : status >= 500 || error === "temporarily_unavailable"
+              ? "server_error"
+              : error === "invalid_grant"
+                ? "invalid_grant"
+                : "client_error",
+        ...(status >= 400
+          ? { reason: response ? tokenRefusalReason(description) : "exception" }
+          : {}),
+        status,
+        clientKind: mcpClientKind(body.client_id),
+      },
+    );
+  } catch (error) {
+    console.error("[mcp-oauth-analytics] Failed to record token grant:", error);
   }
 }
 

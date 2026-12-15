@@ -63,15 +63,21 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import {
+  isSelfContainedMediaSrc,
+  useWorkingCopyEditor,
+} from "@/lib/working-copies";
 
 import {
   deleteNodeFromMenu,
   EDITOR_NON_EDIT_META,
 } from "../editor-transaction-meta";
+import { useFormMediaSrc } from "../form-canvas/form-media-links";
 import { uploadVideoFile, videoUploadErrorMessage } from "../image-upload";
 import { useEditorEditable } from "../useEditorEditable";
 import { VideoLinkForm } from "./VideoLinkForm";
 import type { ContentVideoOptions } from "./VideoNode";
+import { WorkingCopyMediaPlaceholder } from "./WorkingCopyMediaPlaceholder";
 
 type VideoSourceTab = "upload" | "link";
 type ResizeDirection = "left" | "right";
@@ -195,11 +201,18 @@ export function VideoBlock({
   const deleteNode = () => deleteNodeFromMenu({ editor, getPos, node });
   const isEditable =
     useEditorEditable(editor) && (options.canMutateMedia?.() ?? true);
-  const src = node.attrs.src as string;
+  const src = useFormMediaSrc(node.attrs.src as string);
   const sourcePanelOpen = node.attrs.sourcePanelOpen === true;
   const sourceTab: VideoSourceTab =
     node.attrs.sourceTab === "link" ? "link" : "upload";
-  const poster = (node.attrs.poster as string) || "";
+  const workingCopyEditor = useWorkingCopyEditor();
+  const localMediaHidden =
+    workingCopyEditor && Boolean(src) && !isSelfContainedMediaSrc(src);
+  const storedPoster = (node.attrs.poster as string) || "";
+  const poster =
+    workingCopyEditor && !isSelfContainedMediaSrc(storedPoster)
+      ? ""
+      : storedPoster;
   const isUploading = Boolean(node.attrs.uploadId);
   // While Clips in pages is on, an uploaded video is always saved as a Clip.
   const clipsEnabled = useFeatureFlag(CLIP_EMBED_FLAG.key);
@@ -513,7 +526,7 @@ export function VideoBlock({
   async function handleVideoFilePicked(event: ChangeEvent<HTMLInputElement>) {
     const file = event.currentTarget.files?.[0];
     event.currentTarget.value = "";
-    if (!file || !canMutateMediaNow()) return;
+    if (!file || !canMutateMediaNow() || options.refuseUpload?.()) return;
     if (uploadsGoToClips) {
       void clipUpload.start(file);
       return;
@@ -540,6 +553,7 @@ export function VideoBlock({
 
   function requestVideoFilePicker() {
     if (!isEditable || isUploading || clipUpload.busy) return;
+    if (options.refuseUpload?.()) return;
     if (!uploadsGoToClips && !fileStorageConfigured) {
       setStorageSetupOpen(true);
       return;
@@ -663,6 +677,10 @@ export function VideoBlock({
       onChange={(event) => void handleVideoFilePicked(event)}
     />
   );
+
+  if (localMediaHidden) {
+    return <WorkingCopyMediaPlaceholder icon={<IconVideo size={20} />} />;
+  }
 
   if (clipUpload.held && isEditable) {
     return (

@@ -1101,6 +1101,19 @@ describe("createH3SSRHandler", () => {
     expect(mocks.requestHandler).not.toHaveBeenCalled();
   });
 
+  it("tells browsers not to keep the answer for a missing file", async () => {
+    const handler = createH3SSRHandler(() => ({})) as unknown as (
+      event: ReturnType<typeof createEvent>,
+    ) => Promise<Response>;
+
+    const response = await handler(createEvent("/assets/removed-1a2b3c.js"));
+
+    expect(response.status).toBe(404);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    expect(response.headers.get("cdn-cache-control")).toBe("no-store");
+    expect(response.headers.get("netlify-cdn-cache-control")).toBe("no-store");
+  });
+
   it("prefixes root-relative links in mounted SSR HTML", async () => {
     process.env.APP_BASE_PATH = "/docs";
     mocks.requestHandler.mockResolvedValueOnce(
@@ -1680,6 +1693,72 @@ describe("createH3SSRHandler", () => {
           process.env.NODE_ENV = previousNodeEnv;
         }
       }
+    });
+  });
+
+  describe("public HTML CORS for MCP App single-frame transplant", () => {
+    const asHandler = (handler: ReturnType<typeof createH3SSRHandler>) =>
+      handler as unknown as (
+        event: ReturnType<typeof createEvent>,
+      ) => Promise<Response>;
+
+    it("sets Access-Control-Allow-Origin: * on 2xx/3xx HTML shells without Vary: Origin", async () => {
+      mocks.requestHandler.mockResolvedValueOnce(
+        new Response("<html><body>ok</body></html>", {
+          status: 200,
+          headers: { "content-type": "text/html; charset=utf-8" },
+        }),
+      );
+      const handler = asHandler(createH3SSRHandler(() => ({})));
+
+      const response = await handler(createEvent("/home"));
+
+      expect(response.headers.get("access-control-allow-origin")).toBe("*");
+      expect(response.headers.get("vary")).toBeNull();
+    });
+
+    it("does not overwrite an existing Access-Control-Allow-Origin header", async () => {
+      mocks.requestHandler.mockResolvedValueOnce(
+        new Response("<html><body>ok</body></html>", {
+          status: 200,
+          headers: {
+            "content-type": "text/html; charset=utf-8",
+            "access-control-allow-origin": "https://example.com",
+          },
+        }),
+      );
+      const handler = asHandler(createH3SSRHandler(() => ({})));
+
+      const response = await handler(createEvent("/home"));
+
+      expect(response.headers.get("access-control-allow-origin")).toBe(
+        "https://example.com",
+      );
+    });
+
+    it("does not add Access-Control-Allow-Origin to non-HTML or error responses", async () => {
+      mocks.requestHandler.mockResolvedValueOnce(
+        new Response('{"ok":true}', {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        }),
+      );
+      const handler = asHandler(createH3SSRHandler(() => ({})));
+      const jsonResponse = await handler(createEvent("/data.json"));
+      expect(
+        jsonResponse.headers.get("access-control-allow-origin"),
+      ).toBeNull();
+
+      mocks.requestHandler.mockResolvedValueOnce(
+        new Response("<html><body>not found</body></html>", {
+          status: 404,
+          headers: { "content-type": "text/html; charset=utf-8" },
+        }),
+      );
+      const notFoundResponse = await handler(createEvent("/missing"));
+      expect(
+        notFoundResponse.headers.get("access-control-allow-origin"),
+      ).toBeNull();
     });
   });
 });

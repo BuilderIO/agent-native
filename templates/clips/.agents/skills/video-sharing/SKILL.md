@@ -27,6 +27,15 @@ recordings omit an explicit visibility. The default remains `public`, and an
 explicit visibility always wins — which is why bug-report recordings still land
 on `org`.
 
+Members may set a personal default with `update-clips-recording-defaults`, which
+overrides the organization default. An admin can pass
+`enforceDefaultVisibility=true` to `set-organization-branding` so the
+organization default always wins: personal defaults are ignored and
+`update-clips-recording-defaults` rejects setting one with a 403. Per-recording
+visibility from the Share dialog is unaffected. Check
+`organizationVisibilityEnforced` in `get-clips-recording-defaults` before
+offering to change a member's default.
+
 Clips **adds two things** on top of the framework system:
 
 1. **Password** — an optional encrypted string on the `recordings` row. For public recordings, non-owner viewers must enter it to play the recording. Private and organization access use the framework ACL; a stored password is retained and applies again if the recording becomes public.
@@ -269,6 +278,20 @@ all of them. It checks only the connected user's own access (owner, share,
 organization, public); an `agent_access` token does not grant it. A
 public password-protected clip fails with `password_required` for anyone but its
 owner.
+
+Pass `timeline: "source"` for frames from the original recorded media instead
+of the edited timeline, such as for agent capture QA. Give the interval as
+`startMs` and `endMs` (at most 30 seconds consecutive, 120 filmstrip), or as a capture `markerId`, which
+widens the window by the marker uncertainty plus `beforeMs` (default 500) and
+`afterMs` (default 1500). `sampling` is `consecutive` (every decoded frame in
+order, `maxFrames` up to four per page) or `filmstrip` (`sampleCount` evenly
+spaced samples; refused with any other sampling). Follow `sourceEvidence.pagination.nextCursor` with the same
+arguments until it is null; a cursor is bound to the recording, interval, crop
+and stored media. An optional source-pixel `crop` supplements a full-surface
+look. On a clip with cuts, only the owner can read the source timeline, and only
+the owner can resolve a `markerId`.
+`sourceEvidence` reports presentation timestamps, measured gaps and what the
+page could not observe; it never interpolates frames.
 
 Recordings can expose URLs meant for external agents without handing over raw
 video bytes:

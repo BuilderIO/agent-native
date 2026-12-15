@@ -22,6 +22,7 @@ import {
   enterDirectMode,
   gotoEditor,
   installBridge,
+  toastLocator,
 } from "./helpers";
 import { expect, test } from "./rails";
 
@@ -582,14 +583,12 @@ test("linked edits reject oversized offscreen source sets before loading or chan
     { waitUntil: "domcontentloaded" },
   );
   await selectNodeById(page, "card-main", activeId);
-  const width = page.getByRole("textbox", { name: "W size in pixels" });
+  const width = page.getByRole("combobox", { name: "W size in pixels" });
   await expect(width).toHaveValue("420");
   await width.fill("440");
   await width.press("Enter");
   await expect(
-    page
-      .locator("[data-sonner-toast]")
-      .filter({ hasText: enUS.common.linkedSourceSizeLimit }),
+    toastLocator(page).filter({ hasText: enUS.common.linkedSourceSizeLimit }),
   ).toBeVisible();
   await app.settled();
   expect(mutations).toEqual([]);

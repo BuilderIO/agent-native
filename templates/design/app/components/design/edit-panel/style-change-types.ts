@@ -15,8 +15,6 @@ export interface CapturedStyleTarget {
   fileId: string;
   layerId: string;
   elementInfo: ElementInfo;
-  upperBoundPx: number | null;
-  lowerBoundPx: number | null;
 }
 
 export interface CapturedSelectionColorScopeIdentity {
@@ -77,6 +75,7 @@ export interface StyleChangeMeta {
   relativeDelta?: number;
   relativeExpression?: ScrubRelativeExpression;
   relativeDeltaProperties?: string[];
+  relativeConstantProperties?: string[];
   interactionState?: InteractionState;
   breakpointReset?: { property: string; maxWidthPx: number };
   capturedStyleTargets?: CapturedStyleTarget[];
@@ -118,6 +117,22 @@ export type StylesChangeHandler = (
   styles: Record<string, string>,
   meta?: StyleChangeMeta,
 ) => void;
+
+export interface StyleTargetPatch {
+  fileId: string;
+  layerId: string;
+  styles: Record<string, string>;
+}
+
+export type StylesByTargetHandler = (
+  patches: readonly StyleTargetPatch[],
+) => boolean;
+
+export interface UndoableEdit {
+  undo: () => boolean;
+}
+
+export type TrackUndoableEdit = (edit: () => void) => UndoableEdit | null;
 
 export interface BreakpointOverrideFieldContext {
   nodeId: string | undefined;

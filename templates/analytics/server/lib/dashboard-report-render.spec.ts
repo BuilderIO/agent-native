@@ -950,6 +950,33 @@ describe("renderReportEmail", () => {
     expect(rendered.text).not.toContain("| team |");
   });
 
+  it("draws rollup subtotal rows the way the dashboard does", async () => {
+    const rendered = await renderReportEmail({
+      snapshot: snapshotOf([
+        panel({ id: "rollup", config: { subtotalKey: "level" } }),
+      ]),
+      panelData: new Map([
+        [
+          "rollup",
+          {
+            status: "rows" as const,
+            rows: [
+              { region: "EMEA", product: "Pro", revenue: 10, level: 0 },
+              { region: "EMEA", product: null, revenue: 10, level: 1 },
+              { region: null, product: null, revenue: 10, level: 2 },
+            ],
+            schema: [],
+          },
+        ],
+      ]),
+    });
+
+    expect(rendered.text).toContain("region | product | revenue\n");
+    expect(rendered.text).toContain("EMEA | Total | 10");
+    expect(rendered.text).toContain("Total |  | 10");
+    expect(rendered.html).toContain("font-weight:600;");
+  });
+
   it("charts legacy stacked-* panels instead of dropping them to a table", async () => {
     const rendered = await renderReportEmail({
       snapshot: snapshotOf([

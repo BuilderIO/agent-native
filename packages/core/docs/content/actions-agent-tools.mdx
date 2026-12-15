@@ -95,6 +95,14 @@ Set `AGENT_PROD_CODE_EXECUTION=sandboxed` or `AGENT_PROD_CODE_EXECUTION=trusted`
 
 The production `run-code` evaluator uses hardened QuickJS rather than a Node child process. It is not an OS container: host functions remain trusted capabilities and enforce authentication and authorization, while the evaluator bounds guest resources and bridge calls.
 
+### Read-only tool orchestration {#tool-orchestration}
+
+Both `sandboxed` and `trusted` register `tool-orchestration` and `get-code-execution` alongside `run-code`. The same tools are available in development with Code mode enabled.
+
+Use `tool-orchestration` to combine and summarize several reads without returning each intermediate result to chat. Unlike `run-code`, it only calls eligible read-only tools. Declare an app action with `readOnly: true`, an HTTP `GET` route that infers read-only access, or a `planMode` effect of `"read"`. Actions that require approval or set `agentTool: false`, `uiOnly: true`, `toolCallable: false`, or `allowInPlanMode: false` are excluded. Call writes as native tools. To also turn off built-in database tools, set `frameworkTools: { database: "off" }`.
+
+The orchestration sandbox provides `toolSearch`, `toolCall`, `appAction`, `providerFetch`, `providerFetchAll`, `providerSearchAll`, `webFetch`, `webRead`, `workspaceRead`, `workspaceReadMeta`, and `workspaceList`. It defaults to 32 child tool calls, 60 seconds, and 50,000 output characters, with maxima of 128 calls, 120 seconds, and 100,000 characters. A `providerFetchAll` call is capped at 20 pages.
+
 ## What's next
 
 - [**Actions: Access & Authorization**](/docs/actions-access-control) — the per-action access-control axes this page's tool-level gating complements
