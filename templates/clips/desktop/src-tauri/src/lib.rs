@@ -197,6 +197,11 @@ pub fn run() {
         .plugin(tauri_plugin_single_instance::init(|app, _argv, _cwd| {
             present_popover(app);
         }))
+        .on_page_load(|webview, payload| {
+            if matches!(payload.event(), tauri::webview::PageLoadEvent::Started) {
+                dictation_duck::page_loading(webview.label());
+            }
+        })
         .on_window_event(|window, event| {
             if window.label() == "toolbar" {
                 match event {
@@ -455,7 +460,7 @@ pub fn run() {
             if let Err(err) = rewind_clip::clear_preview_artifacts(app.handle()) {
                 eprintln!("[clips-tray] launch preview cleanup failed: {err}");
             }
-            dictation_duck::recover_after_crash(app.handle());
+            dictation_duck::init(app.handle());
             #[cfg(target_os = "macos")]
             native_screen::remove_leftover_rich_tracks(app.handle());
 
