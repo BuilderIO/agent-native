@@ -2126,6 +2126,46 @@ describe("provider API runtime", () => {
     expect(fetch).not.toHaveBeenCalled();
   });
 
+  it("scopes Sheets connection lookup to the caller for implicit and explicit ids", async () => {
+    resolveWorkspaceConnectionForApp.mockResolvedValue({
+      available: false,
+      connection: null,
+      appAccess: { available: false },
+      reason: "No connection for this user.",
+    });
+    const runtime = createProviderApiRuntime({
+      appId: "analytics",
+      providerIds: ["google_sheets"],
+      getCredentialContext: () => credentialContext,
+    });
+
+    await runtime
+      .executeRequest({ provider: "google_sheets", path: "/spreadsheets" })
+      .catch(() => undefined);
+    await runtime
+      .executeRequest({
+        provider: "google_sheets",
+        path: "/spreadsheets",
+        connectionId: "foreign-sheets-connection",
+      })
+      .catch(() => undefined);
+
+    const tokenLookups = resolveWorkspaceConnectionForApp.mock.calls
+      .map(([args]) => args)
+      .filter((args) => args.requireConnected === true);
+    expect(tokenLookups).toHaveLength(2);
+    expect(tokenLookups.map((args) => args.connectionId)).toEqual([
+      undefined,
+      "foreign-sheets-connection",
+    ]);
+    for (const args of tokenLookups) {
+      expect(args).toMatchObject({
+        provider: "google_sheets",
+        connectionOwnerEmail: "ada@example.com",
+      });
+    }
+  });
+
   it("uses an app-granted Sheets connection when the caller omits its id", async () => {
     resolveWorkspaceConnectionForApp.mockResolvedValue({
       available: true,

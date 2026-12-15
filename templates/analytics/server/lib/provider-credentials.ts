@@ -355,7 +355,7 @@ async function resolveWorkspaceOAuthProviderCredential(
     appId: ANALYTICS_APP_ID,
     provider,
     connectionId: requestedConnectionId,
-    ...(provider === "bigquery" || provider === "google_sheets"
+    ...(provider === "bigquery"
       ? { connectionOwnerEmail: options.ctx.userEmail }
       : {}),
     requireConnected: true,

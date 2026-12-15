@@ -25,14 +25,7 @@ vi.mock("@agent-native/core/oauth-tokens", () => ({
 
 vi.mock("@agent-native/core/provider-api", () => ({
   isProviderApiId: vi.fn((provider: string) =>
-    [
-      "bigquery",
-      "github",
-      "google_sheets",
-      "hubspot",
-      "notion",
-      "slack",
-    ].includes(provider),
+    ["bigquery", "github", "hubspot", "notion", "slack"].includes(provider),
   ),
   resolveProviderApiOAuthAccessToken: vi.fn(async (...args) => {
     mocks.oauthCalls.push({ args });
@@ -1097,36 +1090,6 @@ describe("analytics provider credentials", () => {
     });
     expect(mocks.workspaceConnectionCalls[0]).toMatchObject({
       connectionId: "bigquery-selected-connection",
-      connectionOwnerEmail: "analyst@example.test",
-    });
-  });
-
-  it("scopes Google Sheets OAuth connection lookup to the signed-in user", async () => {
-    mocks.workspaceConnectionResult = {
-      available: true,
-      connection: {
-        id: "sheets-user-connection",
-        label: "Analyst Google",
-        ownerEmail: "analyst@example.test",
-        config: { credentialMode: "oauth" },
-      },
-      appAccess: { available: true, mode: "explicit-grant" },
-      reason: "Available.",
-    };
-    mocks.oauthResult = {
-      accessToken: "sheets-user-token",
-      connectionId: "sheets-user-connection",
-    };
-
-    await expect(
-      resolveAnalyticsProviderCredential({
-        provider: "google_sheets",
-        keys: [],
-        ctx: { userEmail: "analyst@example.test", orgId: "org-1" },
-      }),
-    ).resolves.toMatchObject({ value: "sheets-user-token" });
-    expect(mocks.workspaceConnectionCalls[0]).toMatchObject({
-      provider: "google_sheets",
       connectionOwnerEmail: "analyst@example.test",
     });
   });

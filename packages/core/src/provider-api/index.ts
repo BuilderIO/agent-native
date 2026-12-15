@@ -5766,7 +5766,8 @@ async function resolveOptionalConnectionBoundOAuthBearerToken(options: {
       provider: options.workspaceProvider,
       connectionId: requestedConnectionId,
       accountId: requestedAccountId,
-      ...(options.workspaceProvider === "bigquery"
+      ...(options.workspaceProvider === "bigquery" ||
+      options.workspaceProvider === "google_sheets"
         ? { connectionOwnerEmail: options.ctx.userEmail }
         : {}),
       requireConnected: true,
