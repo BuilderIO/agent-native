@@ -75,11 +75,8 @@ export function DesktopGuide({ id }: { id: GuideId }) {
     <>
       <DocContent markdown={guide.head} locale={docsLocale} />
       {id === "app" && (
-        <div className="my-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <div className="my-8">
           <MacDownload />
-          <span className="text-sm text-[var(--fg-secondary)]">
-            {t("downloadPage.platforms.mac.gridPrimary")}
-          </span>
         </div>
       )}
       <DocContent markdown={guide.body} locale={docsLocale} />

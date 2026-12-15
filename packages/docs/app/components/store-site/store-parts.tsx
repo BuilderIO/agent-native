@@ -2,19 +2,22 @@ import { useT } from "@agent-native/core/client/i18n";
 import { IconBrandAppleFilled } from "@tabler/icons-react";
 import { Link } from "react-router";
 
-import { useStorePath } from "./store-site-flag";
+import { useDesktopDownloadPath, useStorePath } from "./store-site-flag";
+
 export function MacDownload() {
   const t = useT();
+  const downloadPath = useDesktopDownloadPath();
   return (
-    <a
+    <Link
       className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--fg)] px-5 text-[15px] font-semibold !text-[var(--bg)] !no-underline transition-opacity hover:opacity-85"
-      href="https://github.com/BuilderIO/agent-native-desktop-releases/releases/latest/download/Agent-Native-arm64.dmg"
+      to={downloadPath}
     >
       <IconBrandAppleFilled size={19} aria-hidden="true" />
       {t("store.download")}
-    </a>
+    </Link>
   );
 }
+
 export function StoreCtas() {
   const t = useT();
   const storePath = useStorePath();
