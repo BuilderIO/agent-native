@@ -2595,6 +2595,7 @@ describe("monorepo-only template files", () => {
       "e2e/flow.spec.ts": `export {};\n`,
       "playwright.config.ts": `export default { testDir: "./e2e", globalSetup: "./e2e/global-setup.ts" };\n`,
       "scripts/bench.ts": `import { run } from "../../../scripts/lib/run.ts";\n`,
+      "scripts/sweep.ts": `spawnSync("tsx", ["scripts/bench.ts"]);\n`,
     });
     fs.writeFileSync(
       path.join(appDir, "package.json"),
@@ -2608,6 +2609,7 @@ describe("monorepo-only template files", () => {
     expect(fs.existsSync(path.join(appDir, "playwright.config.ts"))).toBe(
       false,
     );
+    expect(fs.existsSync(path.join(appDir, "scripts/sweep.ts"))).toBe(false);
     expect(fs.existsSync(path.join(appDir, "e2e/flow.spec.ts"))).toBe(true);
     expect(
       JSON.parse(fs.readFileSync(path.join(appDir, "package.json"), "utf-8"))

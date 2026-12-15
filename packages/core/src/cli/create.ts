@@ -1571,7 +1571,10 @@ function removeMonorepoOnlyTestFiles(appDir: string): void {
   const root = path.resolve(appDir);
   const files = listSourceFiles(root);
   const imports = new Map<string, string[]>();
+  const sources = new Map<string, string>();
   const removed = new Set<string>();
+  const appPath = (file: string) =>
+    path.relative(root, file).split(path.sep).join("/");
   const resolveAll = (file: string, source: string, pattern: RegExp) =>
     [...source.matchAll(pattern)].flatMap(([, specifier]) =>
       specifier ? [path.resolve(path.dirname(file), specifier)] : [],
@@ -1586,18 +1589,24 @@ function removeMonorepoOnlyTestFiles(appDir: string): void {
       removed.add(file);
     }
     imports.set(file, resolveAll(file, source, RELATIVE_PATH_LITERAL));
+    sources.set(file, source);
   }
   let grew = removed.size > 0;
   while (grew) {
     grew = false;
     for (const [file, specifiers] of imports) {
       if (removed.has(file)) continue;
+      // Tests and scripts spawn entrypoints named from the app root, e.g.
+      // "scripts/x.ts"; app code may list such paths as plain data.
+      const source = sources.get(file) ?? "";
       if (
         specifiers.some((target) =>
           sourceFileCandidates(target).some((candidate) =>
             removed.has(candidate),
           ),
-        )
+        ) ||
+        (isTestOnlyPath(path.relative(root, file)) &&
+          [...removed].some((gone) => source.includes(appPath(gone))))
       ) {
         removed.add(file);
         grew = true;
@@ -1613,12 +1622,7 @@ function removeMonorepoOnlyTestFiles(appDir: string): void {
     );
   }
   for (const file of removed) fs.rmSync(file);
-  removeScriptsRunningRemovedFiles(
-    root,
-    [...removed].map((file) =>
-      path.relative(root, file).split(path.sep).join("/"),
-    ),
-  );
+  removeScriptsRunningRemovedFiles(root, [...removed].map(appPath));
 }
 
 function removeScriptsRunningRemovedFiles(
