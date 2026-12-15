@@ -48,6 +48,18 @@ namespaced tables; this layer adds its own fixed tables.
   the change feed, and hybrid search in Content's `search-documents`, which
   fuses word and meaning matches. Organizations can turn it off (see
   [Meaning lane](#meaning-lane)).
+- **Clips:** registers three kinds of item in
+  `templates/clips/server/db/search.ts`, with change capture as migrations
+  114 to 120: recordings (title and description), transcripts (filed under
+  their recording's id, with no title, so renaming a recording doesn't embed
+  its transcript again, and whole: `semanticChunkLimit` 160, about three hours
+  of talk), and meetings (title, AI summary and the owner's notes).
+  `search-recordings` and `search-meetings` read them as Content does, with
+  hybrid search, and fall back to their old scans while the index builds. They
+  keep their own access rules and check each meaning match against them; the
+  index only proposes candidates. Comments, attendees and dictations are
+  still scanned. A meaning match opens a recording at its start, since the
+  index doesn't say where in a transcript it matched.
 - **Not built yet:** the `searchResources` library call, `createSearchAction`,
   the per-app `search` action, cursors, chunks and passage snippets, audience
   tokens, `ts_rank_cd` ordering, the `search_vocabulary` table and typo

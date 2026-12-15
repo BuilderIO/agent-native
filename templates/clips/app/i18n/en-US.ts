@@ -1430,6 +1430,7 @@ const messages = {
     transcript: "Transcript",
     comment: "Comment",
     titleOrDescription: "Title or description",
+    meaning: "Related by meaning",
     matchAt: "Match at {{time}} in video",
   },
   organizationSwitcher: {

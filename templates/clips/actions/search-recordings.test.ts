@@ -22,6 +22,13 @@ vi.mock("@agent-native/core", () => ({
 vi.mock("@agent-native/core/server", () => ({ buildDeepLink: vi.fn() }));
 vi.mock("@agent-native/core/server/request-context", () => ({
   getRequestUserEmail: () => null,
+  getRequestOrgId: () => null,
+}));
+// These tests cover the scan search answers with while the core index is
+// building; search-recordings.pglite.spec.ts covers the index.
+vi.mock("../server/lib/search-lanes.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../server/lib/search-lanes.js")>()),
+  indexedWordSearch: async () => ({ ready: false, reason: "index-not-ready" }),
 }));
 vi.mock("../server/db/index.js", async () => ({
   getDb: () => db,

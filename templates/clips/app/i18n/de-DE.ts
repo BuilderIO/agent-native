@@ -1547,6 +1547,7 @@ const messages = {
     transcript: "Transkript",
     comment: "Kommentar",
     titleOrDescription: "Titel oder Beschreibung",
+    meaning: "Ähnliche Bedeutung",
     matchAt: "Treffer bei {{time}} im Video",
   },
   organizationSwitcher: {
