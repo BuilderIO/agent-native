@@ -831,9 +831,17 @@ describe("data-source-status", () => {
       },
     ];
 
-    const result = (await dataSourceStatus.run({})) as any;
+    const result = (await dataSourceStatus.run({})) as {
+      workspaceConnections: {
+        providers: Array<{
+          id: string;
+          grantState: string;
+          connectionCount: number;
+        }>;
+      };
+    };
     const sheets = result.workspaceConnections.providers.find(
-      (provider: any) => provider.id === "google_sheets",
+      (provider) => provider.id === "google_sheets",
     );
 
     expect(sheets).toMatchObject({
