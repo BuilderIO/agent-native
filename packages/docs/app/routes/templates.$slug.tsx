@@ -161,7 +161,7 @@ export default function GenericTemplatePage() {
             to={sitePathForLocale("/download", locale)}
             className="primary-button"
             onClick={() => {
-              trackEvent("click template", {
+              trackEvent("desktop_download_clicked", {
                 destination: "desktop_download",
                 template: template.slug,
                 location: "generic_template_page_hero",

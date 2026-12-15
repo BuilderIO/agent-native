@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { isAppsDomainCutoverEnabled } from "./apps-domain-cutover";
+import {
+  appsDomainCutoverPreviewQuery,
+  isAppsDomainCutoverEnabled,
+} from "./apps-domain-cutover";
 
 describe("apps domain cutover", () => {
   it("stays off on production hosts by default", () => {
@@ -49,5 +52,18 @@ describe("apps domain cutover", () => {
         override: "true",
       }),
     ).toBe(true);
+  });
+
+  it("carries only the explicit preview flag into desktop download links", () => {
+    expect(
+      appsDomainCutoverPreviewQuery(
+        new URLSearchParams("appsCutover=1&next=mail"),
+      ),
+    ).toBe("?appsCutover=1");
+    expect(
+      appsDomainCutoverPreviewQuery(
+        new URLSearchParams("appsCutover=0&next=mail"),
+      ),
+    ).toBe("");
   });
 });
