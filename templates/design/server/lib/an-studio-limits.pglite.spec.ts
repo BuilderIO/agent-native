@@ -12,6 +12,7 @@ import * as schema from "../db/schema.js";
 const status = vi.hoisted(() => ({
   creditsBilled: null as number | null,
   unreadable: false,
+  planDailyLimit: null as number | null,
 }));
 
 vi.mock("@agent-native/core/server", async (importOriginal) => ({
@@ -19,6 +20,10 @@ vi.mock("@agent-native/core/server", async (importOriginal) => ({
   getBuilderBranchStatus: vi.fn(async () => {
     if (status.unreadable) throw new Error("fusion down");
     return { creditsBilled: status.creditsBilled };
+  }),
+  getBuilderCreditUsage: vi.fn(async () => {
+    if (status.planDailyLimit === null) throw new Error("usage down");
+    return { quota: { period: "daily", limit: status.planDailyLimit } };
   }),
 }));
 
@@ -65,6 +70,7 @@ describe("AN Studio limits", () => {
   beforeEach(() => {
     status.creditsBilled = null;
     status.unreadable = false;
+    status.planDailyLimit = null;
     limitHits.length = 0;
     limitUsers.length = 0;
     registerTrackingProvider({
@@ -125,6 +131,23 @@ describe("AN Studio limits", () => {
     });
     expect(limitHits).toEqual(["daily"]);
     expect(limitUsers).toEqual([owner.email]);
+    await pglite.close();
+  });
+
+  it("lets a larger Builder plan allowance raise the daily cap, and falls back to the env cap when the lookup fails", async () => {
+    const { pglite, db } = await setup();
+    await pglite.exec(
+      "INSERT INTO design_credit_usage VALUES ('owner@example.com', 'org-1', '2026-12-02', 20)",
+    );
+    status.planDailyLimit = 5000;
+    await expect(
+      assertWithinCreditLimits(owner, { db, now }),
+    ).resolves.toBeUndefined();
+
+    status.planDailyLimit = null;
+    await expect(
+      assertWithinCreditLimits(owner, { db, now }),
+    ).rejects.toMatchObject({ errorCode: "an_studio_limit_reached" });
     await pglite.close();
   });
 

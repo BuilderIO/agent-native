@@ -357,6 +357,10 @@ function wrappedHttpStatus(err: unknown): number | undefined {
   return undefined;
 }
 
+// A 429 from our own daily cap must not be retagged `http_429`: the client
+// renders that as a provider rate limit and hides the reset time.
+const AN_STUDIO_LIMIT_ERROR_CODE = "an_studio_limit_reached";
+
 export function classifyProviderError(
   err: unknown,
   timedOut = false,
@@ -410,6 +414,11 @@ export function classifyProviderError(
         : undefined;
 
   const retryAfterMs = extractRetryAfterMs(err);
+
+  const explicitCode = (err as { errorCode?: unknown } | null)?.errorCode;
+  if (explicitCode === AN_STUDIO_LIMIT_ERROR_CODE) {
+    return { errorCode: explicitCode, statusCode };
+  }
 
   return {
     // Tag every known status as `http_<status>` (not just 401) so a rate limit

@@ -2,6 +2,7 @@ import { fail } from "@agent-native/core/action";
 import {
   defineAppConfigSection,
   getBuilderBranchStatus,
+  getBuilderCreditUsage,
 } from "@agent-native/core/server";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { and, count, eq, like, sql } from "drizzle-orm";
@@ -82,6 +83,16 @@ function limitReached(
   });
 }
 
+async function planDailyAllowance(): Promise<number> {
+  try {
+    const quota = (await getBuilderCreditUsage())?.quota;
+    return quota?.period === "daily" ? quota.limit : 0;
+  } catch {
+    // A failed lookup must not lock anyone out; the env cap still applies.
+    return 0;
+  }
+}
+
 export async function assertWithinCreditLimits(
   owner: LimitOwner,
   { db = getDb(), now = new Date() }: { db?: Db; now?: Date } = {},
@@ -104,7 +115,10 @@ export async function assertWithinCreditLimits(
         ),
       ),
   );
-  if (Number(today) >= limits.dailyCreditsPerOwner) {
+  if (
+    Number(today) >= limits.dailyCreditsPerOwner &&
+    Number(today) >= (await planDailyAllowance())
+  ) {
     const resetsAt = new Date(`${day}T00:00:00Z`);
     resetsAt.setUTCDate(resetsAt.getUTCDate() + 1);
     limitReached(
