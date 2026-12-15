@@ -284,6 +284,8 @@ export async function postToOwnDeployment(
   const location = res.headers.get("location");
   if (!location || !URL.canParse(location, url)) return res;
   const next = new URL(location, url);
+  if (next.protocol !== "http:" && next.protocol !== "https:") return res;
+  await res.body?.cancel();
   if (next.origin === new URL(url).origin) {
     return fetch(next.href, protectedInit);
   }

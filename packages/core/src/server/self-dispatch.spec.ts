@@ -1040,26 +1040,33 @@ describe("fireInternalDispatch behind Vercel Deployment Protection", () => {
 
   it("follows a cross-origin redirect without the bypass secret or the handoff token", async () => {
     vi.stubEnv("VERCEL_AUTOMATION_BYPASS_SECRET", "test-vercel-bypass");
+    const redirect = new Response("moved", {
+      status: 308,
+      headers: {
+        location:
+          "https://www.example.net/_agent-native/agent-chat/_process-run",
+      },
+    });
     const fetchMock = vi.fn(async (url: string) =>
       url.startsWith("https://www.example.net/")
-        ? new Response("", { status: 202 })
-        : new Response(null, {
-            status: 308,
-            headers: {
-              location:
-                "https://www.example.net/_agent-native/agent-chat/_process-run",
-            },
-          }),
+        ? new Response("unsigned", { status: 401 })
+        : redirect,
     );
     vi.stubGlobal("fetch", fetchMock);
 
-    await fireInternalDispatch({
-      path: "/_agent-native/agent-chat/_process-run",
-      taskId: "task-cross-origin",
-      awaitResponse: true,
+    await expect(
+      fireInternalDispatch({
+        path: "/_agent-native/agent-chat/_process-run",
+        taskId: "task-cross-origin",
+        awaitResponse: true,
+      }),
+    ).rejects.toMatchObject({
+      name: "SelfDispatchHttpError",
+      httpStatus: 401,
     });
 
     expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(redirect.bodyUsed).toBe(true);
     const [firstUrl, firstInit] = fetchMock.mock.calls[0] as unknown as [
       string,
       RequestInit,
@@ -1067,9 +1074,12 @@ describe("fireInternalDispatch behind Vercel Deployment Protection", () => {
     expect(firstUrl).toBe(
       "https://app-abc123.vercel.app/_agent-native/agent-chat/_process-run",
     );
-    expect(
-      new Headers(firstInit.headers).get("x-vercel-protection-bypass"),
-    ).toBe("test-vercel-bypass");
+    const firstHeaders = new Headers(firstInit.headers);
+    expect(firstHeaders.get("x-vercel-protection-bypass")).toBe(
+      "test-vercel-bypass",
+    );
+    expect(firstHeaders.get("authorization")).toMatch(/^Bearer \S+/);
+    expect(firstInit.redirect).toBe("manual");
     const [url, init] = fetchMock.mock.calls[1] as unknown as [
       string,
       RequestInit,
@@ -1086,6 +1096,30 @@ describe("fireInternalDispatch behind Vercel Deployment Protection", () => {
     expect(JSON.parse(String(init.body))).toMatchObject({
       taskId: "task-cross-origin",
     });
+  });
+
+  it("does not follow a redirect to a non-HTTP location", async () => {
+    vi.stubEnv("VERCEL_AUTOMATION_BYPASS_SECRET", "test-vercel-bypass");
+    const fetchMock = vi.fn(
+      async () =>
+        new Response(null, {
+          status: 307,
+          headers: { location: "data:text/plain,ok" },
+        }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(
+      fireInternalDispatch({
+        path: "/_agent-native/agent-chat/_process-run",
+        taskId: "task-data-redirect",
+        awaitResponse: true,
+      }),
+    ).rejects.toMatchObject({
+      name: "SelfDispatchHttpError",
+      httpStatus: 307,
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it("keeps the bypass secret off a dispatch target on another origin", async () => {
