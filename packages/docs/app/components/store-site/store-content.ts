@@ -7,6 +7,18 @@ export type App = {
   version?: string;
   icon: string;
 };
+export const firstPartyNames = {
+  mail: "Agent-Native Mail",
+  calendar: "Agent-Native Calendar",
+  chat: "Agent-Native Team Chat",
+  meetings: "Agent-Native Meetings",
+  tasks: "Agent-Native Tasks",
+  merge: "Agent-Native Merge",
+  docs: "Agent-Native Docs",
+  content: "Agent-Native Content",
+  design: "Agent-Native Design",
+} as const;
+
 export const apps: App[] = [
   {
     id: "t3",
@@ -26,7 +38,7 @@ export const apps: App[] = [
   },
   {
     id: "mail",
-    name: "Mail",
+    name: firstPartyNames.mail,
     category: "Communication",
     source:
       "https://github.com/BuilderIO/agent-native/tree/main/templates/mail",
@@ -35,7 +47,7 @@ export const apps: App[] = [
   },
   {
     id: "calendar",
-    name: "Calendar",
+    name: firstPartyNames.calendar,
     category: "Communication",
     source:
       "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar",
@@ -44,7 +56,7 @@ export const apps: App[] = [
   },
   {
     id: "chat",
-    name: "Team Chat", // i18n-ignore: product name
+    name: firstPartyNames.chat,
     category: "Communication",
     source:
       "https://github.com/BuilderIO/agent-native/tree/main/templates/chat",

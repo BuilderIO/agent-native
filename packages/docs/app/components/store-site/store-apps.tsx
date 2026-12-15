@@ -14,6 +14,7 @@ import {
   appGroups,
   categoryPromos,
   featuredApps,
+  firstPartyNames,
   morePicks,
   groupForApp,
   relatedApps,
@@ -253,10 +254,11 @@ export function StoreApps() {
         <GridInner className={panel}>
           <h2 className={title}>{t("store.make")}</h2>
           <p className={muted}>
-            {t("store.templates")} · <a href="/apps/mail">Mail</a>,{" "}
-            <a href="/apps/calendar">Calendar</a>,{" "}
-            <a href="/apps/content">Content</a>,{" "}
-            <a href="/apps/design">Design</a>.
+            {t("store.templates")} ·{" "}
+            <a href="/apps/mail">{firstPartyNames.mail}</a>,{" "}
+            <a href="/apps/calendar">{firstPartyNames.calendar}</a>,{" "}
+            <a href="/apps/content">{firstPartyNames.content}</a>,{" "}
+            <a href="/apps/design">{firstPartyNames.design}</a>.
           </p>
           <Link to={storePath("/framework")} className="self-start underline">
             {t("store.begin")}
