@@ -129,17 +129,11 @@ async function drain() {
   await search.drainSemanticIndex(registration, Date.now() + 10_000);
 }
 
-/**
- * A page of more than 32 chunks, which is more than one embedding call: 38
- * sentences of filler, then `ending`, past the 12 chunks the default limit
- * keeps.
- */
 function longBody(ending: string): string {
   const filler = `${"word ".repeat(200)}end.`;
   return [...Array.from({ length: 38 }, () => filler), ending].join(" ");
 }
 
-/** Runs `test` with the registration embedding up to `limit` chunks a page. */
 async function withChunkLimit(limit: number, test: () => Promise<void>) {
   registration.semanticChunkLimit = limit;
   try {
@@ -356,8 +350,6 @@ describe("the meaning lane", () => {
         await drain();
       }
     });
-    // With the default limit, the same page keeps only its first 12 chunks,
-    // all filler.
     expect(
       search.semanticChunks({ id: "long-call", title: "Weekly sync", body }),
     ).toHaveLength(12);
@@ -2138,7 +2130,6 @@ describe("with an indexing budget every server shares", () => {
   it("takes every call a long page needs from the budget at once, so a page that doesn't fit waits whole", async () => {
     const ids = ["budget-long-1", "budget-long-2"];
     const purposes: string[] = [];
-    // Room for three calls a window; each page needs two.
     const paced = budgeted(
       async (inputs, purpose, options) => {
         purposes.push(purpose);

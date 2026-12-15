@@ -221,7 +221,6 @@ describe("how many chunks of a resource a model embeds", () => {
   });
 
   it("keeps a raised limit the model's budget has room for in one window", () => {
-    // Builder's text model: 32 chunks a call, 20 calls a minute.
     expect(semanticChunkLimitFor(raised, budget(20))).toBe(160);
     expect(
       semanticChunkLimitFor(
@@ -232,7 +231,6 @@ describe("how many chunks of a resource a model embeds", () => {
   });
 
   it("holds a raised limit to what one window of the budget sends", () => {
-    // Two calls a minute, as Builder's image model allows.
     expect(semanticChunkLimitFor(raised, budget(2))).toBe(64);
   });
 

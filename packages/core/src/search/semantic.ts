@@ -103,18 +103,9 @@ const CHUNKING_VERSION = 1;
 const SETTLED_SECONDS = 60;
 const CLAIM_BATCH = 16;
 const EMBED_BATCH = 32;
-/**
- * The most embedding calls one resource may take. They go out together, so a
- * long resource takes about as long as one call and finishes inside a sweep.
- */
 const MAX_RESOURCE_CALLS = 8;
 /** Chunk matches read per search, before they're folded into resources. */
 const QUERY_CHUNK_LIMIT = 100;
-/**
- * Read for a registration whose resources can have more chunks than the
- * default, so a few long ones can't fill the matches on their own. The
- * vector query returns at most 200.
- */
 const LONG_QUERY_CHUNK_LIMIT = 200;
 const QUERY_EMBED_TIMEOUT_MS = 4_000;
 /**
@@ -476,12 +467,6 @@ export function semanticSearcherAudienceIds(input: {
 }
 
 /**
- * A resource's text in chunks of about 1,200 characters, cut at sentence
- * ends, each led by its title and summary, cut to `HEAD_CHARACTERS`. Only the
- * first `limit` are embedded: {@link semanticChunkLimitFor} the registration
- * and model, 12 by default. A resource with no text has no chunks.
- */
-/**
  * How many chunks of each resource the drain embeds with `family`: the
  * registration's `semanticChunkLimit`, held to what the model takes in
  * `MAX_RESOURCE_CALLS` calls and within one window of its rate budget, so a
@@ -505,6 +490,12 @@ export function semanticChunkLimitFor(
   );
 }
 
+/**
+ * A resource's text in chunks of about 1,200 characters, cut at sentence
+ * ends, each led by its title and summary, cut to `HEAD_CHARACTERS`. Only the
+ * first `limit` are embedded, 12 by default. A resource with no text has no
+ * chunks.
+ */
 export function semanticChunks(
   document: SearchableResourceDocument,
   limit = DEFAULT_SEMANTIC_CHUNK_LIMIT,
@@ -878,12 +869,6 @@ function documentBudgetScope({
   };
 }
 
-/**
- * Takes `calls` embedding calls from the provider's budget at once, so a page
- * long enough to need several either gets them all or waits whole.
- * {@link semanticChunkLimitFor} keeps a page's calls within one window; the
- * cap only keeps a reservation from ever exceeding it.
- */
 async function documentBudgetWait(
   family: EmbeddingFamily,
   label: string,
@@ -1233,7 +1218,6 @@ async function embedAudienceGroup(
       .slice(index)
       .flat()
       .map((item) => item.change);
-    // A page with more chunks than one call carries is sent in several.
     const calls = Math.ceil(
       slice.reduce((sum, item) => sum + item.chunks.length, 0) / EMBED_BATCH,
     );
@@ -1548,8 +1532,6 @@ async function embedDocumentChunks(
   for (let start = 0; start < texts.length; start += EMBED_BATCH) {
     batches.push(texts.slice(start, start + EMBED_BATCH));
   }
-  // A long page's calls go out together, as its budget was taken together,
-  // so it takes about as long as one call.
   const settled = await Promise.allSettled(
     batches.map(async (batch) => ({
       batch,
@@ -1568,7 +1550,6 @@ async function embedDocumentChunks(
       continue;
     }
     const { batch, embedded } = result.value;
-    // A call that answered was spent, whether or not another one failed.
     await recordEmbeddingUsage(family, batch, {
       ownerEmail: context.identity.userEmail,
       orgId: context.identity.orgId,
