@@ -60,7 +60,7 @@ function evaluate() {
   const { innerWidth: width, innerHeight: height } = window;
   let winner: Entry | undefined;
   if (claimed) {
-    const box = boxes[list.indexOf(claimed)];
+    const box = boxes.find((_, index) => list[index] === claimed);
     if (box && visibleShare(box, width, height) >= MIN_VISIBLE)
       winner = claimed;
   }
