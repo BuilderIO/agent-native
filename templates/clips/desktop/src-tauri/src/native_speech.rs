@@ -1087,6 +1087,7 @@ pub(crate) mod macos {
             })
             .or_else(|| devices.iter().find(|device| device.is_default))
             .cloned()
+            .or_else(AudioInputDevice::default_device)
     }
 
     fn configure_engine_input_device(

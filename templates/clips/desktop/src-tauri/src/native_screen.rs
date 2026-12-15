@@ -8397,6 +8397,7 @@ pub(crate) fn current_microphone_capture_target(
         })
         .or_else(|| devices.iter().find(|device| device.is_default))
         .cloned()
+        .or_else(AudioInputDevice::default_device)
 }
 
 fn local_role_file_stem(role: &str) -> &'static str {
