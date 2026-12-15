@@ -372,7 +372,6 @@ describe("the meaning lane", () => {
       inFlight += 1;
       most = Math.max(most, inFlight);
       try {
-        await new Promise((resolve) => setTimeout(resolve, 20));
         return await embed(inputs, purpose, options);
       } finally {
         inFlight -= 1;

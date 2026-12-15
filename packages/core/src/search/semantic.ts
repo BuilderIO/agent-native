@@ -494,10 +494,7 @@ export function semanticChunkLimitFor(
 ): number {
   const limit = registration.semanticChunkLimit ?? DEFAULT_SEMANTIC_CHUNK_LIMIT;
   if (limit <= DEFAULT_SEMANTIC_CHUNK_LIMIT) return limit;
-  const perCall = Math.min(
-    EMBED_BATCH,
-    family.inputsPerRequest ?? EMBED_BATCH,
-  );
+  const perCall = Math.min(EMBED_BATCH, family.inputsPerRequest ?? EMBED_BATCH);
   const calls = Math.min(
     MAX_RESOURCE_CALLS,
     family.documentBudget?.policy.capacity ?? MAX_RESOURCE_CALLS,
