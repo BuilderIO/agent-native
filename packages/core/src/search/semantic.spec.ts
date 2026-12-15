@@ -217,16 +217,17 @@ describe("how many chunks of a resource a model embeds", () => {
 
   it("keeps a registration's limit when it doesn't raise the default, whatever the model", () => {
     expect(semanticChunkLimitFor({}, { inputsPerRequest: 1 })).toBe(12);
-    expect(semanticChunkLimitFor({ semanticChunkLimit: 5 }, budget(1))).toBe(
-      5,
-    );
+    expect(semanticChunkLimitFor({ semanticChunkLimit: 5 }, budget(1))).toBe(5);
   });
 
   it("keeps a raised limit the model's budget has room for in one window", () => {
     // Builder's text model: 32 chunks a call, 20 calls a minute.
     expect(semanticChunkLimitFor(raised, budget(20))).toBe(160);
     expect(
-      semanticChunkLimitFor({ semanticChunkLimit: MAX_SEMANTIC_CHUNK_LIMIT }, {}),
+      semanticChunkLimitFor(
+        { semanticChunkLimit: MAX_SEMANTIC_CHUNK_LIMIT },
+        {},
+      ),
     ).toBe(MAX_SEMANTIC_CHUNK_LIMIT);
   });
 
