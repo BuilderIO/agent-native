@@ -25706,15 +25706,6 @@ export const editorChromeBridgeScript: string = `"use strict";
         }
         return;
       }
-      if (target.closest("[" + TEXT_FROM_DATA_ATTRIBUTE + "]") || target.querySelector("[" + TEXT_FROM_DATA_ATTRIBUTE + "]")) {
-        var dataTextFallback = selectionTargetForHit(target);
-        if (dataTextFallback && !isLayerInteractionBlocked(dataTextFallback)) {
-          selectedEl = dataTextFallback;
-          positionOverlay(selectionOverlay, selectedEl);
-          postElementSelect(selectedEl, e);
-        }
-        return;
-      }
       if (!programmaticFlag && isTemplateCloneElement(target) && !(target.getAttribute && target.getAttribute("x-text"))) {
         showRejectedDragBadge(
           "Can't edit repeated items directly",
