@@ -1632,8 +1632,11 @@ jobs:
           key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
           restore-keys: playwright-${{ runner.os }}-
 
+      # An occasional apt/CDN stall turns a 12 s install into 8+ min; a bounded retry beats waiting it out.
       - name: Install Playwright Chromium
-        run: pnpm exec playwright install --only-shell --with-deps chromium
+        run: |
+          timeout 120 pnpm exec playwright install --only-shell --with-deps chromium ||
+            timeout 180 pnpm exec playwright install --only-shell --with-deps chromium
 
       - name: Build and migrate Content for the convergence lane
         id: convergence-build
@@ -2772,6 +2775,48 @@ jobs:
 
   guards:
     name: Security guards
+    needs: [change-scope, guards-core, slides-oracle]
+    if: ${{ always() && needs.change-scope.outputs.guards == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every guard job
+        env:
+          CORE_RESULT: ${{ needs.guards-core.result }}
+          ORACLE_RESULT: ${{ needs.slides-oracle.result }}
+        run: |
+          test "$CORE_RESULT" = success
+          test "$ORACLE_RESULT" = success -o "$ORACLE_RESULT" = skipped
+
+  slides-oracle:
+    name: Security guards (Slides oracle)
+    needs: change-scope
+    if: needs.change-scope.outputs.guards == 'true' && needs.change-scope.outputs.slides_oracle == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+
+      - uses: ./.github/actions/fetch-pr-history
+
+      - uses: ./.github/actions/setup-pnpm
+        with:
+          install: no-scripts
+          restore-dist-cache: "true"
+
+      - name: Check the Slides interaction oracle against one full test run
+        if: ${{ !cancelled() && needs.change-scope.outputs.slides_oracle == 'true' }}
+        working-directory: templates/slides
+        env:
+          VITEST_CONCURRENCY: 100%
+        run: pnpm oracle:ratchet
+
+  guards-core:
+    name: Security guards (checks)
     needs: change-scope
     if: needs.change-scope.outputs.guards == 'true'
     runs-on: ubuntu-latest
@@ -2903,13 +2948,6 @@ jobs:
         env:
           GITHUB_BASE_REF: ${{ github.base_ref }}
         run: node --import tsx scripts/run-guards.ts
-
-      - name: Check the Slides interaction oracle against one full test run
-        if: ${{ !cancelled() && needs.change-scope.outputs.slides_oracle == 'true' }}
-        working-directory: templates/slides
-        env:
-          VITEST_CONCURRENCY: 100%
-        run: pnpm oracle:ratchet
 
       - name: Run root script tests for this change
         if: ${{ !cancelled() && needs.change-scope.outputs.script_tests != '[]' && needs.change-scope.outputs.script_tests != '' }}
