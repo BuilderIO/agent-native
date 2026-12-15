@@ -1505,7 +1505,8 @@ interface DefineActionWithSchema<
   persistInBrowser?: boolean;
   /** `false` keeps this action's arguments and result out of persisted chat
    *  history, execution journals, and traces. The live turn still receives the
-   *  full result. Following assistant content in that turn is omitted too. */
+   *  full result. Visible assistant prose remains in chat history and may
+   *  quote data from the action. */
   persistInChatHistory?: boolean;
   /** Names the shareable resource a mutating call changes so the `action`
    *  change event also reaches every collaborator who can read it, not only the

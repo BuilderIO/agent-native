@@ -9696,6 +9696,7 @@ describe("run manager soft timeout", () => {
     for (const kind of ["text", "ui"] as const) {
       const runId = `run-private-completion-${kind}`;
       let completionBoundary: boolean | undefined;
+      let completionEvents: RunEvent[] = [];
       const run = startRun(
         runId,
         `thread-${runId}`,
@@ -9721,6 +9722,7 @@ describe("run manager soft timeout", () => {
         (completionRun) => {
           completionBoundary =
             endsAfterToolResultWithoutAssistantFinal(completionRun);
+          completionEvents = completionRun.events;
         },
         { softTimeoutMs: 0 },
       );
@@ -9737,14 +9739,30 @@ describe("run manager soft timeout", () => {
         expect.any(String),
         expect.objectContaining({ terminalReason: "done" }),
       );
-      expect(JSON.stringify(run.events)).not.toContain("private final answer");
+      expect(
+        run.events
+          .map(({ event }) => event)
+          .filter((event) => event.type === "text"),
+      ).toEqual(
+        kind === "text" ? [{ type: "text", text: "private final answer" }] : [],
+      );
+      expect(JSON.stringify(run.events)).not.toContain("private result");
+      expect(
+        completionEvents
+          .map(({ event }) => event)
+          .filter((event) => event.type === "text"),
+      ).toEqual(
+        kind === "text"
+          ? [{ type: "text", text: "", omitFromPersistedHistory: true }]
+          : [],
+      );
       expect(
         run.events.some(({ event }) => event.type === "auto_continue"),
       ).toBe(false);
     }
   });
 
-  it("does not auto-continue a private turn whose reply text was blanked in retained events", async () => {
+  it("does not auto-continue a turn whose explicitly private reply was blanked in retained events", async () => {
     const runId = "run-private-written-final";
     const run = startRun(
       runId,
@@ -9770,6 +9788,7 @@ describe("run manager soft timeout", () => {
     );
     await run.finalized;
     expect(run.status).toBe("completed");
+    expect(JSON.stringify(run.events)).not.toContain("Your draft is saved.");
     expect(endsAfterToolResultWithoutAssistantFinal(run)).toBe(false);
     expect(
       updateRunStatusIfRunning.mock.calls.some(
@@ -10008,7 +10027,11 @@ describe("run manager soft timeout", () => {
           tool: "read-private-message",
           omitFromPersistedHistory: true,
         });
-        await send({ type: "text", text: `Summary: ${body}` });
+        await send({
+          type: "text",
+          text: `Summary: ${body}`,
+          omitFromPersistedHistory: true,
+        });
       },
       undefined,
       { softTimeoutMs: 0 },

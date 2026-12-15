@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { LLM_MISSING_CREDENTIALS_MESSAGE } from "../agent/engine/credential-errors.js";
+import { mergeThreadDataForClientSave } from "../agent/thread-data-builder.js";
 import { RUN_NO_PROGRESS_HARD_TIMEOUT_MS } from "../app-config/run-lifecycle-invariants.js";
 import { getBrowserTabId } from "./browser-tab-id.js";
 import { subscribeChatFirstOpenApp } from "./chat-first-state.js";
@@ -17,6 +18,7 @@ import {
   SSE_NO_PROGRESS_TIMEOUT_MS,
   settleInterruptedToolCalls,
   type ContentPart,
+  type SSEEvent,
 } from "./sse-event-processor.js";
 
 describe("SSE event admission across deploy versions", () => {
@@ -100,14 +102,13 @@ describe("SSE tool completion tab identity", () => {
 });
 
 describe("SSE persisted-history provenance", () => {
-  it("keeps private tool data and derived output live, then clears at a user boundary", () => {
+  it("keeps adjacent visible and explicitly private text separate through a client save", () => {
     const content: ContentPart[] = [];
     const state = {
       completedToolsAfterLastAssistantText: new Set<string>(),
       streamProgressDispatched: false,
     };
-
-    processEvent(
+    const events: SSEEvent[] = [
       {
         type: "tool_start",
         id: "private-read",
@@ -115,44 +116,55 @@ describe("SSE persisted-history provenance", () => {
         input: { query: "PRIVATE_ARGUMENT_SENTINEL" },
         omitFromPersistedHistory: true,
       },
-      content,
-      { value: 0 },
-      undefined,
-      state,
-    );
-    processEvent(
       {
         type: "tool_done",
         id: "private-read",
         tool: "read-document",
         result: "PRIVATE_RESULT_SENTINEL",
       },
-      content,
-      { value: 0 },
-      undefined,
-      state,
-    );
-    const privateText = processEvent(
-      { type: "text", text: "PRIVATE_DERIVED_SUMMARY_SENTINEL" },
-      content,
-      { value: 0 },
-      undefined,
-      state,
-    );
-
-    expect(privateText.result?.content).toContainEqual(
-      expect.objectContaining({
-        type: "tool-call",
-        args: { query: "PRIVATE_ARGUMENT_SENTINEL" },
-        result: "PRIVATE_RESULT_SENTINEL",
+      { type: "text", text: "I read the document." },
+      {
+        type: "text",
+        text: "PRIVATE_TEXT_SENTINEL",
         omitFromPersistedHistory: true,
-      }),
-    );
-    expect(privateText.result?.content).toContainEqual({
-      type: "text",
-      text: "PRIVATE_DERIVED_SUMMARY_SENTINEL",
+      },
+      { type: "text", text: " The summary is ready." },
+      { type: "thinking", text: "PRIVATE_REASONING_SENTINEL" },
+    ];
+    for (const event of events) {
+      processEvent(event, content, { value: 0 }, undefined, state);
+    }
+    expect(content[0]).toMatchObject({
+      type: "tool-call",
+      args: { query: "PRIVATE_ARGUMENT_SENTINEL" },
+      result: "PRIVATE_RESULT_SENTINEL",
       omitFromPersistedHistory: true,
     });
+    expect(content.slice(1)).toEqual([
+      { type: "text", text: "I read the document." },
+      {
+        type: "text",
+        text: "PRIVATE_TEXT_SENTINEL",
+        omitFromPersistedHistory: true,
+      },
+      { type: "text", text: " The summary is ready." },
+      {
+        type: "reasoning",
+        text: "PRIVATE_REASONING_SENTINEL",
+        omitFromPersistedHistory: true,
+      },
+    ]);
+
+    const saved = mergeThreadDataForClientSave(
+      { messages: [] },
+      { messages: [{ message: { role: "assistant", id: "reply", content } }] },
+      { privateActionNames: new Set(["read-document"]) },
+    );
+    expect(saved.messages[0].message.content).toMatchObject([
+      { type: "text", text: "I read the document." },
+      { type: "text", text: " The summary is ready." },
+    ]);
+    expect(JSON.stringify(saved)).not.toContain("PRIVATE_");
 
     processEvent(
       { type: "user_message" },
@@ -161,22 +173,65 @@ describe("SSE persisted-history provenance", () => {
       undefined,
       state,
     );
-    const publicText = processEvent(
-      { type: "text", text: "PUBLIC_NEXT_TURN_SENTINEL" },
+    const nextTurn = processEvent(
+      { type: "thinking", text: "Thinking through the next turn." },
       content,
       { value: 0 },
       undefined,
       state,
     );
 
-    expect(publicText.result?.content).toContainEqual({
-      type: "text",
-      text: "PUBLIC_NEXT_TURN_SENTINEL",
+    expect(nextTurn.result?.content?.at(-1)).toEqual({
+      type: "reasoning",
+      text: "Thinking through the next turn.",
     });
-    expect(publicText.result?.content?.at(-1)?.omitFromPersistedHistory).toBe(
-      undefined,
-    );
   });
+
+  it.each([
+    { type: "done" },
+    { type: "error", error: "PRIVATE_FAILURE_SENTINEL" },
+  ])(
+    "keeps private turn failure text out of a client save on $type",
+    (terminal) => {
+      const content: ContentPart[] = [];
+      const state = {
+        completedToolsAfterLastAssistantText: new Set<string>(),
+        streamProgressDispatched: false,
+      };
+      const events: SSEEvent[] = [
+        { type: "text", text: "I’ll check the document." },
+        { type: "tool_start", id: "private-read", tool: "read-document" },
+        {
+          type: "tool_done",
+          id: "private-read",
+          tool: "read-document",
+          result: "PRIVATE_FAILURE_SENTINEL",
+          isError: true,
+          omitFromPersistedHistory: true,
+        },
+        terminal,
+      ];
+      for (const event of events) {
+        processEvent(event, content, { value: 0 }, undefined, state);
+      }
+      expect(content.at(-1)).toMatchObject({
+        type: "text",
+        text: expect.stringContaining("PRIVATE_FAILURE_SENTINEL"),
+        omitFromPersistedHistory: true,
+      });
+      const saved = mergeThreadDataForClientSave(
+        { messages: [] },
+        {
+          messages: [{ message: { role: "assistant", id: "reply", content } }],
+        },
+        { privateActionNames: new Set(["read-document"]) },
+      );
+      expect(saved.messages[0].message.content).toMatchObject([
+        { type: "text", text: "I’ll check the document." },
+      ]);
+      expect(JSON.stringify(saved)).not.toContain("PRIVATE_FAILURE_SENTINEL");
+    },
+  );
 });
 
 function commentOnlyStream(delayMs: number): ReadableStream<Uint8Array> {
