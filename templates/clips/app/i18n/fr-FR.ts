@@ -1324,6 +1324,9 @@ const messages = {
     clear: "Effacer les filtres",
   },
   libraryGrid: {
+    addToSpace: "Ajouter à un espace",
+    addedToSpace: "Ajout à l’espace réussi ({{count}})",
+    addToSpaceFailed: "Échec de l’ajout à l’espace ({{count}})",
     spaceRoot: "Racine de l’espace",
     libraryRoot: "Racine de la bibliothèque",
     engagement: "Engagement",

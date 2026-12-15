@@ -46,6 +46,8 @@ import { collectPageDiagnostics } from "@agent-native/core/design-harness";
 const diagnostics = await page.evaluate(collectPageDiagnostics, ["hero"]);
 ```
 
+يُقاس التباين على الألوان التي ترسمها الصفحة فعلًا: تُركَّب الألوان شبه الشفافة و`opacity` في CSS وأي فضاء ألوان في CSS عبر سلسلة العناصر الأسلاف. أما النص الذي يتعذّر قياس تباينه، لأن صورة خلفية أو تدرّجًا يظهر من خلاله أو لأن لونًا لا يمكن تحليله، فيُدرج في `unmeasuredContrastText` مع `reason` بقيمة `background-image` أو `unresolved-color` بدلًا من اعتباره ناجحًا.
+
 تُدرِج أدوات التجميع التي تحتفظ بأسماء الدوال عبر `keepNames` في esbuild (مثل `tsx`) استدعاءات `__name()` في المصدر المتسلسل. عرّف `globalThis.__name ??= (fn) => fn` في الصفحة قبل التقييم، على سبيل المثال باستخدام `page.addInitScript`.
 
 تقترح `verificationTarget(fileId, width, height, breakpoints, fixed)` عروضًا وارتفاعات للالتقاط ضمن حدود لقطات الشاشة. وتعيد ملاحظة `manualReview` عندما تقع اللوحة خارج تلك الحدود.

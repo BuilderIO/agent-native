@@ -15,7 +15,7 @@ const koKR = {
     save: "저장 후 다시 열기",
     saveBody:
       "⌘S를 누르고 폴더를 선택한 다음 저장하세요. 취소했다면 ⌘S를 다시 누르세요. 파일을 닫고 File → Open으로 그림을 확인하세요.",
-    modTitle: "모드 사용 후 되돌리기",
+    modTitle: "모드로 앱 맞춤 설정하기",
     modIntro:
       "모드는 앱 자체를 변경합니다. 로그인 없이 T3 Code에서 Squarer controls를 사용해 보세요.",
     review: "변경 사항 확인",
@@ -32,15 +32,27 @@ const koKR = {
       "지원되는 앱에서 Make your own mod를 선택하고 원하는 변경 사항을 설명하세요. 보내기 전에 Connect AI로 연결하세요. 도구가 없으면 제공업체의 안내에 따라 설치한 후 Retry를 선택하세요. 유지하기 전에 변경 사항을 확인하세요.",
   },
   store: {
-    title: "원하는 변화를 말하고 앱에서 확인하세요.",
+    storeName: "스토어",
+    discover: "둘러보기",
+    appsAndMods: "앱과 모드",
+    seeAllMods: "모든 모드 보기",
+    seeAll: "모두 보기",
+    featured: "추천 앱",
+    creative: "창작 도구",
+    communication: "커뮤니케이션",
+    data: "데이터 분석",
+    productivity: "생산성",
+    develop: "개발 도구",
+    modsShelf: "무료 모드",
+    title: "나에게 맞춰지는 앱.",
     tagline:
-      "무료 오픈 소스 앱을 다운로드하세요. 프롬프트로 맞춤 설정하거나 커뮤니티 모드를 설치할 수 있어요.",
-    demo: "FigCraft 도구 모음을 위로 옮기고 사이드바에 더 많은 레이어를 표시합니다.",
-    steps: "오픈 소스 앱 {{total}}개를 살펴보세요.",
+      "무료 오픈 소스 앱으로 시작하세요. 커뮤니티 모드를 설치하거나 에이전트에게 원하는 변경을 요청하세요.",
+    demo: "FigCraft에 모드 두 개를 설치하고 Claude에게 텍스트만 편집하는 도구를 요청합니다.",
+    steps: "무료 앱으로 가득한 스토어.",
     start:
-      "Excalidraw로 흐름도를 그리고 PhotoCraft로 사진을 편집하고 T3 Code로 개발하세요.",
+      "메일을 정리하고 주간 계획을 세우거나 코드를 작성하고 디자인을 스케치하세요.",
     browseAll: "모든 앱 보기",
-    mods: "모드 스토어 미리보기",
+    mods: "무료 모드",
     create: "나만의 앱을 만드세요.",
     framework:
       "Agent-Native 프레임워크로 사람과 에이전트가 같은 도구와 데이터를 사용해 함께 앱을 맞춤 설정합니다.",
@@ -48,8 +60,7 @@ const koKR = {
     download: "macOS용 다운로드",
     browse: "앱 둘러보기",
     apps: "앱",
-    intro:
-      "오픈 소스 앱 {{total}}개를 만나보세요. 데스크톱 지원은 앱마다 다릅니다.",
+    intro: "무료 오픈 소스 앱을 둘러보세요.",
     search: "앱 검색",
     results: "검색 결과",
     more: "다른 앱",
@@ -69,17 +80,27 @@ const koKR = {
     pause: "{{app}} 데모 일시 정지",
     play: "{{app}} 데모 재생",
     view: "앱 보기",
-    selectionTitle: "댓글로 편집하세요.",
+    promptTitle: "원하는 변경 사항을 말하고 결과를 확인하세요.",
+    promptBody:
+      "원하는 내용을 편하게 설명하고 에이전트가 앱을 바꾸는 모습을 지켜보세요.",
+    selectionTitle: "앱을 연결하는 하나의 에이전트.",
     selectionBody:
-      "FigCraft에서 태양을 선택하고 @Claude에게 보라색으로 바꿔 달라고 하세요. 나머지는 그대로 유지됩니다.",
-    installTitle: "커뮤니티 모드를 설치하세요.",
+      "FigCraft 댓글에서 @Claude를 태그하면 포스터를 수정해 바로 슬라이드에 추가할 수 있어요.",
+    installTitle: "모드를 골라 한 번에 설치하세요.",
     installBody:
-      "T3 Code에 Simple Sidebar를 추가하면 채팅을 고정하고 답변이 필요한 대화를 볼 수 있어요.",
+      "T3 Code에 간편한 사이드바와 답변이 필요한 채팅을 모아 보는 받은편지함을 함께 추가하세요.",
     sidebarMod: "채팅을 고정하고 답장을 한눈에 확인하세요.",
     pickerMod: "에이전트에게 바꿀 페이지 요소를 알려 주세요.",
     cornersMod: "버튼과 입력란의 모서리를 각지게 만드세요.",
     scrollMod: "스크롤 막대를 더 쉽게 잡으세요.",
     summaries: {
+      mail: "받은편지함을 정리하고 대화를 요약하고 답장을 작성하세요.",
+      calendar: "회의를 계획하고 집중할 시간을 확보하세요.",
+      chat: "채널을 팔로우하고 스레드에 답장하세요.",
+      "super-productivity": "작업을 계획하고 소요 시간을 기록하세요.",
+      readest: "전자책을 읽고 구절을 강조하거나 메모하세요.",
+      marimo: "반응형 Python 노트북에서 데이터를 살펴보세요.",
+      drawdb: "데이터베이스 테이블을 설계하고 SQL을 생성하세요.",
       figcraft: "인터페이스와 인터랙티브 프로토타입 설계.",
       photocraft: "사진과 마스크, PSD 레이어 편집.",
       vectorcraft: "벡터 그리기와 경로 조정.",
@@ -688,7 +709,7 @@ const koKR = {
       body: "에이전트와 UI가 동일한 기능을 공유합니다. 원하는 LLM을 사용해 어디에나 배포하세요.",
     },
     footer: {
-      tagline: "에이전틱 애플리케이션 프레임워크.",
+      tagline: "나에게 맞춰지는 앱.",
       framework: "프레임워크",
       ecosystem: "에코시스템",
       community: "커뮤니티",
@@ -2343,7 +2364,10 @@ const koKR = {
   },
   downloadPage: {
     title: "Agent-Native 다운로드",
-    body: "회의, 디자인, 프레젠테이션, 데이터, 일정 관리, 이메일 등을 위한 에이전틱 앱을 하나의 데스크톱 앱에서 사용해 보세요.",
+    body: "Apple Silicon이 탑재된 Mac에서 사용할 수 있습니다. 아래에서 Windows 또는 Linux 대기자 명단에 등록하면 출시 시 이메일로 알려드립니다.",
+    bodyWithIntel:
+      "Apple Silicon 또는 Intel이 탑재된 Mac에서 사용할 수 있습니다. 아래에서 Windows 또는 Linux 대기자 명단에 등록하면 출시 시 이메일로 알려드립니다.",
+    joined: "대기자 명단에 등록되었습니다. 출시 시 이메일로 알려드립니다.",
     openDesktop: "Agent-Native 열기",
     downloadInstaller: "설치 프로그램 다운로드",
     downloadStarted: "다운로드가 시작되었습니다",
@@ -2366,6 +2390,7 @@ const koKR = {
     platforms: {
       mac: {
         primary: "Apple Silicon용 다운로드",
+        primaryIntel: "Intel용 다운로드",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
       },

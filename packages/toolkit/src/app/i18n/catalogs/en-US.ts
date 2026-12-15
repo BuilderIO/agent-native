@@ -4015,6 +4015,7 @@ const messages = {
   "sqlDashboard.chartPointLimitNewest":
     "Showing the newest {{shown}} of {{total}} points",
   "sqlDashboard.waterfallTotal": "Total",
+  "sqlDashboard.subtotalLabel": "Total",
   "sqlDashboard.waterfallSubtotal": "Subtotal",
   "sqlDashboard.waterfallIncrease": "Increase",
   "sqlDashboard.waterfallDecrease": "Decrease",
@@ -4031,6 +4032,11 @@ const messages = {
   "sqlDashboard.rowsNotDrawnMissingEndpoint":
     "Rows not drawn (no source and target columns): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "Collapse description",
+  "sqlDashboard.columnConditionalFormat": "Color by value",
+  "sqlDashboard.columnConditionalFormatOff": "Off",
+  "sqlDashboard.columnConditionalFormatHigherBetter": "Higher is better",
+  "sqlDashboard.columnConditionalFormatLowerBetter": "Lower is better",
+  "sqlDashboard.columnConditionalFormatRules": "Custom rules",
   "sqlDashboard.columnFormat": "Format",
   "sqlDashboard.columnFormatCurrency": "Currency",
   "sqlDashboard.columnFormatDate": "Date",

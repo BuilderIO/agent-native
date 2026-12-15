@@ -137,11 +137,10 @@ export default {
     loadError: "Não foi possível carregar sua lista",
     retry: "Tentar novamente",
     steps: {
-      createDesign: "Crie seu primeiro design",
-      useRealData: "Use seus dados reais",
+      buildApp: "Crie seu primeiro app",
+      makeEdits: "Faça suas primeiras edições",
       shareFeedback: "Compartilhe para receber feedback",
       inviteTeammate: "Convide um colega",
-      saveTemplate: "Salve um design como modelo",
     },
   },
   settings: {
@@ -1403,7 +1402,7 @@ export default {
         "{{name}} atualizado: {{landed}} aplicadas, {{missed}} perdidas",
       pending: "{{count}} pendentes",
       pendingHint:
-        "Edições neste quadro que ainda não estão no código. Aplique-as pelo menu Build.",
+        "Editado na tela. Estas edições ainda não estão no código do app.",
       codeChanged: "Código alterado",
       codeChangedHint:
         "Um agente alterou o código deste quadro. Abra-o no Interact ou atualize a cópia do canvas.",
@@ -1418,9 +1417,18 @@ export default {
       originWidth: "{{width}} px de largura",
       askAgent: "Perguntar ao agente",
       openInInteract: "Abrir no Interact",
-      refreshFrame: "Atualizar a partir do app",
-      refreshFrameWarning:
-        "Substitui este quadro pela página atual do app. As edições feitas na cópia do canvas podem ser perdidas.",
+      buildFrame: "Compilar este quadro",
+      refreshKeep: "Manter minhas edições",
+      refreshReplace: "Substituir pela nova captura",
+      refreshNew: "Capturar como novo frame",
+      replaceConfirmTitle: "Remover suas edições neste frame?",
+      replaceConfirmDescription:
+        "Substituir pela nova captura descarta as edições feitas aqui. Não é possível desfazer.",
+      refreshReplaceAction: "Substituir",
+      refreshUnplaced:
+        "Algumas edições em {{name}} não puderam ser mantidas. O agente está colocando-as.",
+      refreshUnplacedPrompt:
+        "A atualização de {{name}} não conseguiu aplicar estas edições na nova captura. Aplique cada uma nesse frame com edit-design e me diga o que fez:\n{{edits}}",
       deleteFrame: "Excluir quadro",
       captured: "Capturado no canvas como {{name}}",
       showOnCanvas: "Mostrar no canvas",
@@ -1775,25 +1783,23 @@ export default {
       justThisOneFailed: "Não foi possível alterar esta configuração",
       run: "Executar Build",
       finished: "Build concluído",
+      nothingToBuild: "Nenhuma mudança pendente para compilar",
       result:
         "{{landed}} aplicadas, {{missed}} perdidas, {{waiting}} aguardando atualização",
       files: "Arquivos alterados: {{files}}",
       filesUnknown: "Não se sabe quais arquivos mudaram",
-      statusLanded: "Aplicada",
-      statusMissed: "Não chegou",
-      statusSent: "Aguardando atualização",
+      statusLanded: "No código",
+      statusMissed: "Não encontrada",
+      statusSent: "Enviada",
+      statusNotSent: "Não enviada",
       statusFailed: "Não aplicada",
-      switchTitle: "Sair com alterações não construídas?",
-      switchDescription:
-        "Alterações que ainda não estão no código do app: {{count}}.",
-      stay: "Ficar",
       discard: "Descartar",
       checkAppTitle: "Tentar novamente esta alteração?",
       checkAppDescription:
         "O Builder pode ainda estar aplicando esta alteração. Verifique o app primeiro.",
       checkAppCancel: "Cancelar",
-      textFromData: "Este texto vem de dados. Peça ao agente para alterá-lo.",
-      askAgent: "Perguntar ao agente",
+      textFromData:
+        "Este texto vem de dados. O Build vai alterá-lo onde esses dados são definidos.",
     },
     signUpToSave: "Criar conta",
     signUpToSaveDescription:
@@ -1835,6 +1841,10 @@ export default {
       askAgent: "Perguntar ao agente",
       more: "Mais ferramentas",
       options: "Opções de {{tool}}",
+    },
+    orgAutoSwitch: {
+      switched: "Você mudou para {{org}}",
+      failed: "Não foi possível trocar de organização",
     },
     toolHint: {
       done: "Concluir",

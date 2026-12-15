@@ -18,17 +18,26 @@ import {
 } from "@agent-native/toolkit/ui/base-ui/menu";
 import { useState } from "react";
 
+import { useRunFrameBuild } from "./BuildMenu";
+
+export type RefreshChoice = "keep" | "replace" | "new";
+
 export function FrameChangeMenu({
   unknown,
+  pending,
   onView,
   onRefresh,
 }: {
   unknown: boolean;
+  pending?: { count: number; designId: string; frameId: string } | undefined;
   onView: () => void;
-  onRefresh?: (() => void) | undefined;
+  onRefresh?: ((choice: RefreshChoice) => void) | undefined;
 }) {
   const t = useT();
-  const [confirming, setConfirming] = useState(false);
+  const [confirmingReplace, setConfirmingReplace] = useState(false);
+  const { run, isPending: buildPending } = useRunFrameBuild(
+    pending?.designId ?? "",
+  );
   const stop = (event: { preventDefault(): void; stopPropagation(): void }) => {
     event.preventDefault();
     event.stopPropagation();
@@ -43,53 +52,88 @@ export function FrameChangeMenu({
               size="sm"
               variant="outline"
               radius="full"
-              data-frame-code-changed-badge={unknown ? undefined : ""}
-              data-frame-status-unknown-badge={unknown ? "" : undefined}
+              data-frame-pending-badge={pending ? "" : undefined}
+              data-frame-code-changed-badge={
+                pending || unknown ? undefined : ""
+              }
+              data-frame-status-unknown-badge={
+                !pending && unknown ? "" : undefined
+              }
               className="shrink-0"
               title={t(
-                unknown
-                  ? "designEditor.interactCapture.statusUnknownHint"
-                  : "designEditor.interactCapture.codeChangedHint",
+                pending
+                  ? "designEditor.interactCapture.pendingHint"
+                  : unknown
+                    ? "designEditor.interactCapture.statusUnknownHint"
+                    : "designEditor.interactCapture.codeChangedHint",
               )}
               onClick={stop}
               onMouseDown={stop}
             />
           }
         >
-          {unknown ? null : (
+          {pending || !unknown ? (
             <span className="size-1.5 rounded-full bg-primary" />
-          )}
-          {t(
-            unknown
-              ? "designEditor.interactCapture.statusUnknown"
-              : "designEditor.interactCapture.codeChanged",
-          )}
+          ) : null}
+          {pending
+            ? t("designEditor.interactCapture.pending", {
+                count: pending.count,
+              })
+            : t(
+                unknown
+                  ? "designEditor.interactCapture.statusUnknown"
+                  : "designEditor.interactCapture.codeChanged",
+              )}
         </MenuTrigger>
         <MenuPopup size="sm" align="start" className="z-[100010]">
+          {pending ? (
+            <MenuItem
+              disabled={buildPending}
+              onClick={() => run([pending.frameId])}
+            >
+              {t("designEditor.interactCapture.buildFrame")}
+            </MenuItem>
+          ) : null}
           <MenuItem onClick={onView}>
             {t("designEditor.interactCapture.openInInteract")}
           </MenuItem>
-          {onRefresh ? (
-            <MenuItem onClick={() => setConfirming(true)}>
-              {t("designEditor.interactCapture.refreshFrame")}
-            </MenuItem>
-          ) : null}
+          {onRefresh
+            ? [
+                <MenuItem key="keep" onClick={() => onRefresh("keep")}>
+                  {t("designEditor.interactCapture.refreshKeep")}
+                </MenuItem>,
+                <MenuItem
+                  key="replace"
+                  onClick={() => setConfirmingReplace(true)}
+                >
+                  {t("designEditor.interactCapture.refreshReplace")}
+                </MenuItem>,
+                <MenuItem key="new" onClick={() => onRefresh("new")}>
+                  {t("designEditor.interactCapture.refreshNew")}
+                </MenuItem>,
+              ]
+            : null}
         </MenuPopup>
       </Menu>
-      <AlertDialog open={confirming} onOpenChange={setConfirming}>
+      <AlertDialog open={confirmingReplace} onOpenChange={setConfirmingReplace}>
         <AlertDialogPopup>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              {t("designEditor.interactCapture.refreshFrame")}
+              {t("designEditor.interactCapture.replaceConfirmTitle")}
             </AlertDialogTitle>
             <AlertDialogDescription>
-              {t("designEditor.interactCapture.refreshFrameWarning")}
+              {t("designEditor.interactCapture.replaceConfirmDescription")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
-            <AlertDialogAction onClick={onRefresh}>
-              {t("designEditor.interactCapture.refreshFrame")}
+            <AlertDialogCancel>{t("home.cancel")}</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => {
+                setConfirmingReplace(false);
+                onRefresh?.("replace");
+              }}
+            >
+              {t("designEditor.interactCapture.refreshReplaceAction")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogPopup>

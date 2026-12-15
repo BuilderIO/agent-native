@@ -4,7 +4,6 @@ import { creativeContextMessagesByLocale } from "@agent-native/creative-context/
 import { commentAttributionMessagesByLocale } from "../shared/comment-attribution-messages";
 import { agentContextMessagesByLocale } from "./agent-context-messages";
 import { analyticsChartMessagesByLocale } from "./analytics-chart-messages";
-import { analyticsSourceMessagesByLocale } from "./analytics-source-messages";
 import { backlinkMessagesByLocale } from "./backlink-messages";
 import { builderAutosaveMessagesByLocale } from "./builder-autosave-messages";
 import { clipEmbedMessagesByLocale } from "./clip-embed-messages";
@@ -1171,6 +1170,8 @@ const editorMediaMessages = {
   imageAdded: "Image added",
   imagesAdded: "Images added",
   imageBroken: "Image could not be loaded",
+  audioBroken: "Audio could not be loaded",
+  videoBroken: "Video could not be loaded",
   imageCopied: "Image copied.",
   imageDownloadStarted: "Image download started.",
   imageLinkHint: "Works with any image from the web",
@@ -2540,10 +2541,12 @@ const enUS = {
   publicDocument: {
     chat: "Chat",
     freeAndOpenSource: "Free and open source on GitHub",
+    openToRead: "Open this page in Content to read it.",
     pagePath: "Page path",
     privateDescription:
       "Ask the owner to share it with your account or workspace before opening this link.",
     privateTitle: "This document is private",
+    restInContent: "This is the start of the page. The rest is in Content.",
     signIn: "Sign in",
     signUp: "Sign up",
     signUpFree: "Sign up free",
@@ -2749,7 +2752,6 @@ const enUS = {
   contentImport: importMessagesByLocale["en-US"],
   clipEmbed: clipEmbedMessagesByLocale["en-US"],
   analyticsChart: analyticsChartMessagesByLocale["en-US"],
-  analyticsSource: analyticsSourceMessagesByLocale["en-US"],
   linkCard: linkCardMessagesByLocale["en-US"],
   formCanvas: formCanvasMessagesByLocale["en-US"],
   formShare: formShareMessagesByLocale["en-US"],
@@ -2827,7 +2829,6 @@ function mergeMessages(overrides: PartialMessages): Messages {
     contentImport: enUS.contentImport,
     clipEmbed: enUS.clipEmbed,
     analyticsChart: enUS.analyticsChart,
-    analyticsSource: enUS.analyticsSource,
     linkCard: enUS.linkCard,
     formCanvas: enUS.formCanvas,
     formShare: enUS.formShare,
@@ -3363,7 +3364,6 @@ function mergeMessagesForLocale(
     contentImport: importMessagesByLocale[locale],
     clipEmbed: clipEmbedMessagesByLocale[locale],
     analyticsChart: analyticsChartMessagesByLocale[locale],
-    analyticsSource: analyticsSourceMessagesByLocale[locale],
     linkCard: linkCardMessagesByLocale[locale],
     formCanvas: formCanvasMessagesByLocale[locale],
     formShare: formShareMessagesByLocale[locale],

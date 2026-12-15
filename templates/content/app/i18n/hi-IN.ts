@@ -1030,6 +1030,8 @@ const editor = {
     imageAdded: "छवि जोड़ी गई",
     imagesAdded: "छवियाँ जोड़ी गईं",
     imageBroken: "छवि लोड नहीं हो सकी",
+    audioBroken: "ऑडियो लोड नहीं हो सका",
+    videoBroken: "वीडियो लोड नहीं हो सका",
     imageCopied: "छवि कॉपी की गई.",
     imageDownloadStarted: "छवि डाउनलोड प्रारंभ हुआ.",
     imageLinkHint: "वेब से किसी भी छवि के साथ काम करता है",
@@ -1542,10 +1544,12 @@ const rawLiterals = {
   publicDocument: {
     chat: "चैट",
     freeAndOpenSource: "GitHub पर मुफ़्त और ओपन सोर्स",
+    openToRead: "इस पेज को पढ़ने के लिए इसे Content में खोलें।",
     pagePath: "पेज पथ",
     privateDescription:
       "इस लिंक को खोलने से पहले मालिक से इसे आपके खाते या वर्कस्पेस के साथ साझा करने के लिए कहें।",
     privateTitle: "यह दस्तावेज़ निजी है",
+    restInContent: "यह पेज की शुरुआत है। बाकी हिस्सा Content में है।",
     signIn: "साइन इन",
     signUp: "साइन अप",
     signUpFree: "मुफ़्त में साइन अप करें",

@@ -10,13 +10,19 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { AuthPageProps } from "./AuthPage.js";
 
+const beacon = vi.hoisted(() => ({ post: vi.fn() }));
+
+vi.mock("@agent-native/core/client/analytics-beacon", () => ({
+  postAnalyticsBeacon: beacon.post,
+}));
+
 const ORIGIN = "https://clips.agent-native.com";
 const SIGN_IN_URL = `${ORIGIN}/login?utm_source=test&utm_medium=cpc`;
 const consentStateKey = Symbol.for("agent-native.client.consent");
 
 let root: Root | null = null;
 let container: HTMLElement | null = null;
-let requests: Array<{ url: string; method: string }> = [];
+let requests: Array<{ url: string; method: string; body?: string }> = [];
 
 function propsFromHtml(html: string): AuthPageProps {
   const match = html.match(
@@ -52,11 +58,14 @@ function pinTimeZone(timeZone: string): void {
 type ServerRegion = "consent" | "none";
 
 function stubServer(region: ServerRegion | Promise<ServerRegion>): void {
-  vi.stubGlobal(
-    "fetch",
-    vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+  const fetchMock = vi.fn(
+    async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = String(input);
-      requests.push({ url, method: init?.method ?? "GET" });
+      requests.push({
+        url,
+        method: init?.method ?? "GET",
+        body: typeof init?.body === "string" ? init.body : undefined,
+      });
       const body = url.includes("/_agent-native/auth/consent-region")
         ? { region: await region }
         : url.includes("/_agent-native/auth/attribution") ||
@@ -67,8 +76,12 @@ function stubServer(region: ServerRegion | Promise<ServerRegion>): void {
         status: 200,
         headers: { "Content-Type": "application/json" },
       });
-    }),
+    },
   );
+  vi.stubGlobal("fetch", fetchMock);
+  // Dist code under happy-dom can reach the Window's own fetch instead of the
+  // global one; stub both so no test makes a real request.
+  (window as unknown as { fetch: typeof fetchMock }).fetch = fetchMock;
 }
 
 function sentToSignInFrom(at: string): string {
@@ -349,6 +362,44 @@ describe("AuthPage cookie banner", () => {
       utm_source: "newsletter",
       touched_at: "2026-11-01T00:00:00.000Z",
     });
+  });
+
+  it("sends a pageview for the sign-in document without its query string", async () => {
+    pinTimeZone("America/Los_Angeles");
+    beacon.post.mockClear();
+    window.sessionStorage.setItem("an_consent_region", "none");
+    const holder = window as unknown as Record<string, unknown>;
+    holder.__AGENT_NATIVE_CONFIG__ = {
+      agentNativeAnalyticsPublicKey: "anpk_test",
+      agentNativeAnalyticsEndpoint: "https://analytics.agent-native.com/track",
+    };
+    try {
+      await renderSignInPage("none", `${ORIGIN}/sign-in?utm_source=test`);
+      await vi.waitFor(() => {
+        expect(beacon.post).toHaveBeenCalled();
+      });
+      const calls = beacon.post.mock.calls as unknown as [string, string][];
+      const pageview = calls
+        .map(([, body]) => JSON.parse(body))
+        .find((body) => body.event === "pageview");
+      expect(pageview).toMatchObject({
+        publicKey: "anpk_test",
+        event: "pageview",
+        properties: {
+          hostname: "clips.agent-native.com",
+          path: "/sign-in",
+          url: "https://clips.agent-native.com/sign-in",
+          navigation_type: "load",
+          agent_signals: 1,
+          page_load_id: expect.any(String),
+        },
+      });
+      expect(pageview.properties.url).not.toContain("utm_source");
+      expect(pageview.anonymousId).toMatch(/^[^\s]+$/);
+    } finally {
+      delete holder.__AGENT_NATIVE_CONFIG__;
+      window.sessionStorage.removeItem("an_consent_region");
+    }
   });
 
   it("shows nothing outside the consent region and captures at once", async () => {

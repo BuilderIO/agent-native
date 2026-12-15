@@ -46,6 +46,8 @@ import { collectPageDiagnostics } from "@agent-native/core/design-harness";
 const diagnostics = await page.evaluate(collectPageDiagnostics, ["hero"]);
 ```
 
+कंट्रास्ट उन रंगों पर मापा जाता है जिन्हें पेज वास्तव में पेंट करता है: पारभासी रंग, CSS `opacity` और कोई भी CSS कलर स्पेस पूर्वज एलिमेंट की श्रृंखला के साथ कंपोज़िट किए जाते हैं। जिस टेक्स्ट का कंट्रास्ट मापा नहीं जा सकता, क्योंकि उसके पीछे से बैकग्राउंड इमेज या ग्रेडिएंट दिखता है या कोई रंग रिज़ॉल्व नहीं हो पाता, उसे पास नहीं माना जाता, बल्कि `unmeasuredContrastText` में `background-image` या `unresolved-color` वाले `reason` के साथ सूचीबद्ध किया जाता है।
+
 जो बंडलर esbuild के `keepNames` से फ़ंक्शन के नाम बनाए रखते हैं (उदाहरण के लिए `tsx`), वे सीरियलाइज़ किए गए सोर्स में `__name()` कॉल जोड़ देते हैं। मूल्यांकन से पहले पेज में `globalThis.__name ??= (fn) => fn` परिभाषित करें, उदाहरण के लिए `page.addInitScript` के साथ।
 
 `verificationTarget(fileId, width, height, breakpoints, fixed)` स्क्रीनशॉट की सीमाओं के भीतर कैप्चर की चौड़ाई और ऊँचाई सुझाता है। कैनवास इन सीमाओं से बाहर होने पर यह `manualReview` नोट लौटाता है।

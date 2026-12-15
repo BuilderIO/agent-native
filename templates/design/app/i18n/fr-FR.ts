@@ -139,11 +139,10 @@ export default {
     loadError: "Impossible de charger votre liste",
     retry: "Réessayer",
     steps: {
-      createDesign: "Créez votre premier design",
-      useRealData: "Utilisez vos données réelles",
+      buildApp: "Créez votre première application",
+      makeEdits: "Faites vos premières modifications",
       shareFeedback: "Partagez pour recueillir des retours",
       inviteTeammate: "Invitez un collègue",
-      saveTemplate: "Enregistrez un design comme modèle",
     },
   },
   settings: {
@@ -1415,7 +1414,7 @@ export default {
         "{{name}} actualisé : {{landed}} appliqués, {{missed}} manqués",
       pending: "{{count}} en attente",
       pendingHint:
-        "Modifications de ce cadre qui ne sont pas encore dans le code. Appliquez-les depuis le menu Build.",
+        "Modifié sur le canevas. Ces modifications ne figurent pas dans le code de l'application.",
       codeChanged: "Code modifié",
       codeChangedHint:
         "Un agent a modifié le code de ce cadre. Ouvrez-le dans Interact ou actualisez la copie du canevas.",
@@ -1430,9 +1429,18 @@ export default {
       originWidth: "{{width}} px de large",
       askAgent: "Demander à l'agent",
       openInInteract: "Ouvrir dans Interact",
-      refreshFrame: "Actualiser depuis l'app",
-      refreshFrameWarning:
-        "Remplace ce cadre par la page actuelle de l'app. Les modifications faites sur la copie du canevas peuvent être perdues.",
+      buildFrame: "Compiler ce cadre",
+      refreshKeep: "Conserver mes modifications",
+      refreshReplace: "Remplacer par la nouvelle capture",
+      refreshNew: "Capturer comme nouveau cadre",
+      replaceConfirmTitle: "Supprimer vos modifications sur ce cadre ?",
+      replaceConfirmDescription:
+        "Le remplacer par la nouvelle capture supprime les modifications faites ici. Cette action est irréversible.",
+      refreshReplaceAction: "Remplacer",
+      refreshUnplaced:
+        "Certaines modifications de {{name}} n'ont pas pu être conservées. L'agent les applique.",
+      refreshUnplacedPrompt:
+        "L'actualisation de {{name}} n'a pas pu appliquer ces modifications à la nouvelle capture. Applique chacune sur ce cadre avec edit-design, puis dis-moi ce que tu as fait :\n{{edits}}",
       deleteFrame: "Supprimer le cadre",
       captured: "Capturé sur le canevas sous le nom {{name}}",
       showOnCanvas: "Afficher sur le canevas",
@@ -1788,26 +1796,23 @@ export default {
       justThisOneFailed: "Impossible de modifier ce réglage",
       run: "Lancer le Build",
       finished: "Build terminé",
+      nothingToBuild: "Aucune modification en attente à compiler",
       result:
         "{{landed}} appliqués, {{missed}} manqués, {{waiting}} en attente d'actualisation",
       files: "Fichiers modifiés : {{files}}",
       filesUnknown: "Les fichiers modifiés ne sont pas connus",
-      statusLanded: "Appliqué",
-      statusMissed: "Non reçu",
-      statusSent: "En attente d'actualisation",
+      statusLanded: "Dans le code",
+      statusMissed: "Introuvable",
+      statusSent: "Envoyé",
+      statusNotSent: "Non envoyé",
       statusFailed: "Non appliqué",
-      switchTitle: "Quitter avec des modifications non construites ?",
-      switchDescription:
-        "Modifications pas encore dans le code de l'app : {{count}}.",
-      stay: "Rester",
       discard: "Annuler les modifications",
       checkAppTitle: "Réessayer ce changement ?",
       checkAppDescription:
         "Builder applique peut-être encore ce changement. Vérifiez d'abord l'application.",
       checkAppCancel: "Annuler",
       textFromData:
-        "Ce texte provient de données. Demandez à l'agent de le modifier.",
-      askAgent: "Demander à l'agent",
+        "Ce texte provient de données. Build le modifiera là où ces données sont définies.",
     },
     signUpToSave: "S'inscrire",
     signUpToSaveDescription:
@@ -1850,6 +1855,10 @@ export default {
       askAgent: "Demander à l’agent",
       more: "Plus d’outils",
       options: "Options de {{tool}}",
+    },
+    orgAutoSwitch: {
+      switched: "Vous êtes maintenant dans {{org}}",
+      failed: "Impossible de changer d'organisation",
     },
     toolHint: {
       done: "Terminé",

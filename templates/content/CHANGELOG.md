@@ -3,6 +3,13 @@
 All notable user-facing changes to Agent-Native Content are documented here. Open it any
 time from the command menu (Cmd+K → "What's new").
 
+## 2026-12-14
+
+### Fixed
+
+- Accepting a suggestion no longer erases typing that hadn't saved yet. If an editor's tab had gone quiet long enough that Content stopped showing anyone on the page, an Accept from an agent or from the suggestion card in Claude or ChatGPT could put back the last saved text plus the change, losing the newer typing. Now the suggestion stays pending and Content says the page may have edits that haven't saved yet, so you can open the page and accept it there, or reject it and make the edit yourself.
+- Next and Previous in a grouped table preview follow the rows on screen and skip collapsed groups.
+
 ## 2026-12-11
 
 ### Added
@@ -1315,16 +1322,5 @@ time from the command menu (Cmd+K → "What's new").
 - Deleting a page no longer leaves the Content sidebar unresponsive.
 - Long-running delegated requests now continue reliably.
 - The slash-command hint now stays on only the active empty line in the document editor.
-
-## 2026-07-29
-
-### Improved
-
-- Large databases keep useful rows visible while table sorting and Builder review details load.
-- Sidebar footers now keep Feedback, Search, and Collapse together without a separate language shortcut.
-
-### Fixed
-
-- Missing databases no longer trigger repeated personal-view errors in the editor or sidebar.
 
 For the full list of updates, see the [changelog folder](./changelog/).

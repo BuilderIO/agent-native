@@ -1,6 +1,6 @@
 {
   "name": "@agent-native/core",
-  "version": "0.242.0",
+  "version": "0.243.0",
   "description": "The agentic application framework for building autonomous agents with intuitive UIs",
   "homepage": "https://github.com/BuilderIO/agent-native#readme",
   "bugs": {
@@ -637,6 +637,7 @@
     "./client/integrations/webhook-url": "./dist/client/integrations/webhook-url.js",
     "./client/labs/use-lab": "./dist/client/labs/use-lab.js",
     "./client/mcp-app-host": "./dist/client/mcp-app-host.js",
+    "./client/mcp-result-view": "./dist/client/mcp-result-view.js",
     "./client/host-chat": "./dist/client/host-chat.js",
     "./client/mcp-approval": "./dist/client/mcp-approval.js",
     "./client/motion-text": "./dist/client/motion-text.js",
@@ -944,7 +945,7 @@
     "@anthropic-ai/tokenizer": "^0.0.4",
     "@better-auth/scim": "1.7.6",
     "@better-auth/sso": "1.7.6",
-    "@builder.io/ai-utils": "^0.84.0",
+    "@builder.io/ai-utils": ">=0.84.0",
     "@electric-sql/pglite": "^0.5.9",
     "@launchdarkly/node-server-sdk": "^9.13.6",
     "@openrouter/ai-sdk-provider": ">=2",

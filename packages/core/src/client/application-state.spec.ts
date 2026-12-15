@@ -12,6 +12,7 @@ import {
 import { getBrowserTabId } from "./browser-tab-id.js";
 import {
   ACTION_KEEPALIVE_BODY_BUDGET_BYTES,
+  ANALYTICS_KEEPALIVE_RESERVE_BYTES,
   KEEPALIVE_PAGE_LIMIT_BYTES,
 } from "./keepalive-budget.js";
 
@@ -1160,7 +1161,9 @@ describe("client application-state helpers", () => {
     // that for a document save (see keepalive-budget).
     const KEEPALIVE_BYTES = KEEPALIVE_PAGE_LIMIT_BYTES;
     const APP_STATE_ROOM =
-      KEEPALIVE_PAGE_LIMIT_BYTES - ACTION_KEEPALIVE_BODY_BUDGET_BYTES;
+      KEEPALIVE_PAGE_LIMIT_BYTES -
+      ACTION_KEEPALIVE_BODY_BUDGET_BYTES -
+      ANALYTICS_KEEPALIVE_RESERVE_BYTES;
     const encodedLength = (body: unknown) =>
       new TextEncoder().encode(String(body ?? "")).length;
 
@@ -1211,7 +1214,7 @@ describe("client application-state helpers", () => {
       const fresh = await import("./application-state.js");
       const { fetchMock, overBudget } = browserLikeFetch();
       vi.stubGlobal("fetch", fetchMock);
-      const big = "a".repeat(8_000);
+      const big = "a".repeat(4_000);
 
       await expect(
         Promise.all([
@@ -1233,9 +1236,9 @@ describe("client application-state helpers", () => {
       const fresh = await import("./application-state.js");
       const { fetchMock, overBudget, peak } = browserLikeFetch();
       vi.stubGlobal("fetch", fetchMock);
-      // 15,000 bytes each: one fits beside room for a document save, but
-      // counted as characters both would.
-      const wide = "漢".repeat(5_000);
+      // 6,000 bytes each: one fits beside room for a document save and the
+      // analytics reserve, but counted as characters both would.
+      const wide = "漢".repeat(2_000);
 
       await expect(
         Promise.all([
@@ -1260,14 +1263,14 @@ describe("client application-state helpers", () => {
       );
       vi.stubGlobal("fetch", fetchMock);
 
-      const first = fresh.writeClientAppState("a", "a".repeat(10_000), {
+      const first = fresh.writeClientAppState("a", "a".repeat(6_000), {
         keepalive: true,
       });
       await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
-      const second = fresh.writeClientAppState("b", "b".repeat(8_000), {
+      const second = fresh.writeClientAppState("b", "b".repeat(6_000), {
         keepalive: true,
       });
-      await expect(second).resolves.toBe("b".repeat(8_000));
+      await expect(second).resolves.toBe("b".repeat(6_000));
       expect(fetchMock.mock.calls[1]?.[1]).toMatchObject({ keepalive: false });
       release();
       await first;

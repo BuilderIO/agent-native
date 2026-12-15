@@ -15,7 +15,7 @@ const ptBR = {
     save: "Salve e abra de novo",
     saveBody:
       "Pressione ⌘S, escolha uma pasta e confirme em Salvar. Se cancelar, pressione ⌘S de novo. Feche o arquivo e confira o desenho em File → Open.",
-    modTitle: "Teste um mod e reverta a mudança",
+    modTitle: "Personalize um app com mods",
     modIntro:
       "Um mod altera o próprio aplicativo. Experimente Squarer controls no T3 Code sem fazer login.",
     review: "Confira a alteração",
@@ -32,15 +32,27 @@ const ptBR = {
       "Em um aplicativo compatível, escolha Make your own mod e descreva a alteração. Use Connect AI antes de enviar. Se faltar uma ferramenta, siga as instruções de instalação do provedor e selecione Retry. Confira as alterações antes de mantê-las.",
   },
   store: {
-    title: "Descreva uma mudança. Veja o resultado no app.",
+    storeName: "Loja",
+    discover: "Descobrir",
+    appsAndMods: "Apps e mods",
+    seeAllMods: "Ver todos os mods",
+    seeAll: "Ver tudo",
+    featured: "Apps em destaque",
+    creative: "Ferramentas criativas",
+    communication: "Comunicação",
+    data: "Dados e análises",
+    productivity: "Produtividade",
+    develop: "Desenvolvimento",
+    modsShelf: "Mods grátis",
+    title: "Apps que se adaptam a você.",
     tagline:
-      "Baixe apps gratuitos de código aberto. Personalize com um prompt ou instale mods da comunidade.",
-    demo: "Mova a barra de ferramentas do FigCraft para cima e veja mais camadas na lateral.",
-    steps: "Explore {{total}} apps de código aberto.",
+      "Comece com apps gratuitos de código aberto. Instale mods da comunidade ou diga ao agente o que mudar.",
+    demo: "Instale dois mods no FigCraft e peça ao Claude uma ferramenta para editar só o texto.",
+    steps: "Uma loja cheia de apps gratuitos.",
     start:
-      "Desenhe fluxos no Excalidraw, edite fotos no PhotoCraft ou programe com o T3 Code.",
+      "Organize a caixa de entrada, planeje a semana, programe ou esboce um design.",
     browseAll: "Ver todos os aplicativos",
-    mods: "Prévia da loja de mods",
+    mods: "Mods gratuitos",
     create: "Crie seu próprio aplicativo.",
     framework:
       "Com o framework Agent-Native, pessoas e agentes usam as mesmas ferramentas e dados para personalizar o aplicativo juntos.",
@@ -48,8 +60,7 @@ const ptBR = {
     download: "Baixar para macOS",
     browse: "Explorar aplicativos",
     apps: "Aplicativos",
-    intro:
-      "Explore {{total}} aplicativos de código aberto. O suporte no desktop varia.",
+    intro: "Explore apps gratuitos de código aberto.",
     search: "Buscar aplicativos",
     results: "Resultados",
     more: "Mais aplicativos",
@@ -69,17 +80,27 @@ const ptBR = {
     pause: "Pausar demonstração do {{app}}",
     play: "Reproduzir demonstração do {{app}}",
     view: "Ver app",
-    selectionTitle: "Edite com um comentário.",
+    promptTitle: "Descreva uma mudança e veja o resultado.",
+    promptBody:
+      "Diga ao agente o que você quer com suas próprias palavras e veja como ele modifica o app.",
+    selectionTitle: "Um agente para seus apps.",
     selectionBody:
-      "Selecione o sol no FigCraft e peça ao @Claude para deixá-lo violeta. O resto do pôster fica intacto.",
-    installTitle: "Instale mods da comunidade.",
+      "Marque @Claude no FigCraft para alterar o pôster e adicioná-lo à apresentação sem exportar arquivos.",
+    installTitle: "Escolha seus mods e instale todos de uma vez.",
     installBody:
-      "Com o Simple Sidebar no T3 Code, fixe conversas e veja quais precisam de resposta.",
+      "Adicione ao T3 Code uma barra lateral simples e uma caixa de entrada para conversas pendentes em uma única instalação.",
     sidebarMod: "Fixe conversas e veja respostas rapidamente.",
     pickerMod: "Mostre ao agente qual elemento da página alterar.",
     cornersMod: "Deixe os cantos de botões e campos mais retos.",
     scrollMod: "Agarre as barras de rolagem com mais facilidade.",
     summaries: {
+      mail: "Organize e-mails, resuma conversas e escreva respostas.",
+      calendar: "Marque reuniões e reserve tempo para se concentrar.",
+      chat: "Acompanhe canais e responda nas conversas.",
+      "super-productivity": "Planeje tarefas e acompanhe seu tempo.",
+      readest: "Leia livros digitais, destaque trechos e faça anotações.",
+      marimo: "Explore dados em um notebook Python reativo.",
+      drawdb: "Crie tabelas de banco de dados e gere SQL.",
       figcraft: "Crie interfaces e protótipos interativos.",
       photocraft: "Edite fotos, máscaras e camadas PSD.",
       vectorcraft: "Desenhe vetores e ajuste caminhos.",
@@ -697,7 +718,7 @@ const ptBR = {
       body: "O agente e a UI compartilham as mesmas capacidades. Traga seu próprio LLM e implante em qualquer lugar.",
     },
     footer: {
-      tagline: "O framework para aplicativos agentic.",
+      tagline: "Apps que se adaptam a você.",
       framework: "Framework",
       ecosystem: "Ecossistema",
       community: "Comunidade",
@@ -2387,7 +2408,11 @@ const ptBR = {
   },
   downloadPage: {
     title: "Baixar Agent-Native",
-    body: "Experimente apps agênticos para reuniões, design, apresentações, dados, agendamento, e-mail e muito mais, tudo em um único app de desktop.",
+    body: "Disponível para Mac com chip da Apple. Entre na lista de espera do Windows ou Linux abaixo para receber um e-mail quando sua versão estiver pronta.",
+    bodyWithIntel:
+      "Disponível para Mac com chip da Apple ou Intel. Entre na lista de espera do Windows ou Linux abaixo para receber um e-mail quando sua versão estiver pronta.",
+    joined:
+      "Você está na lista de espera. Avisaremos por e-mail quando estiver disponível.",
     openDesktop: "Abrir Agent-Native",
     downloadInstaller: "Baixar instalador",
     downloadStarted: "Download iniciado",
@@ -2410,6 +2435,7 @@ const ptBR = {
     platforms: {
       mac: {
         primary: "Baixar para Apple Silicon",
+        primaryIntel: "Baixar para Intel",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
       },

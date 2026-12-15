@@ -544,3 +544,15 @@ describe("request_not_read", () => {
     ).toBe("request_not_read");
   });
 });
+
+describe("classifyProviderError AN Studio daily cap", () => {
+  it("keeps an_studio_limit_reached instead of retagging the 429 as http_429", () => {
+    const err = Object.assign(new Error("Daily credit limit reached."), {
+      statusCode: 429,
+      errorCode: "an_studio_limit_reached",
+    });
+    expect(classifyProviderError(err).errorCode).toBe(
+      "an_studio_limit_reached",
+    );
+  });
+});

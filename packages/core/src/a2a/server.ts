@@ -6,6 +6,7 @@ import {
   setResponseStatus,
   getMethod,
   getRequestHeader,
+  type H3Event,
 } from "h3";
 import * as jose from "jose";
 
@@ -426,6 +427,7 @@ async function diagnoseVerifiedPayload(
 export async function diagnoseA2ATokenFailure(
   token: string,
   event?: any,
+  audienceOptions?: { routePrefix?: string },
 ): Promise<A2ATokenFailureCause> {
   let claims: jose.JWTPayload;
   try {
@@ -438,7 +440,7 @@ export async function diagnoseA2ATokenFailure(
 
   const options: jose.JWTVerifyOptions = { algorithms: A2A_TOKEN_ALGORITHMS };
   if (typeof claims.aud !== "undefined") {
-    const audience = expectedJwtAudience(event);
+    const audience = expectedJwtAudience(event, audienceOptions);
     if (!audience) return "audience-unresolvable";
     options.audience = audience;
   }
@@ -484,6 +486,57 @@ export async function diagnoseA2ATokenFailure(
   return organizationPrincipalClaims(orgCheck.payload, organization)
     ? "undetermined"
     : "org-binding";
+}
+
+const MAX_LOGGED_CLAIM_LENGTH = 200;
+
+function loggableClaim(value: unknown): string | undefined {
+  if (typeof value === "undefined") return undefined;
+  const text = typeof value === "string" ? value : JSON.stringify(value);
+  return text
+    .slice(0, MAX_LOGGED_CLAIM_LENGTH)
+    .replace(/[^\s"@]*@[^\s"@]*/g, "[redacted]");
+}
+
+const reportedTokenRefusals = new Set<
+  A2ATokenFailureCause | "diagnosis-failed"
+>();
+
+async function reportTokenRefusalOnce(
+  token: string,
+  event: H3Event,
+  routePrefix: string,
+): Promise<void> {
+  try {
+    const cause = await diagnoseA2ATokenFailure(token, event, { routePrefix });
+    if (reportedTokenRefusals.has(cause)) return;
+    const claims = cause === "malformed" ? undefined : jose.decodeJwt(token);
+    const facts = {
+      cause,
+      expectedAudience: loggableClaim(
+        expectedJwtAudience(event, { routePrefix }),
+      ),
+      ...(claims
+        ? {
+            iss: loggableClaim(claims.iss),
+            aud: loggableClaim(claims.aud),
+            typ: loggableClaim(claims.typ),
+            orgDomain: loggableClaim(claims.org_domain),
+            hasOrgDomain: claims.org_domain !== undefined,
+            hasOrgId: claims.org_id !== undefined,
+            hasSub: claims.sub !== undefined,
+          }
+        : {}),
+    };
+    reportedTokenRefusals.add(cause);
+    console.warn("[a2a] refused bearer token", facts);
+  } catch (error) {
+    if (reportedTokenRefusals.has("diagnosis-failed")) return;
+    reportedTokenRefusals.add("diagnosis-failed");
+    console.warn("[a2a] could not diagnose a refused bearer token", {
+      error: error instanceof Error ? error.name : typeof error,
+    });
+  }
 }
 
 async function verifyA2ATokenInternal(
@@ -1272,7 +1325,8 @@ export function mountA2A(
         // failure after the legacy exact-match apiKeyEnv path has had a
         // chance to succeed. Do not let bad tokens fall through to tasks/get
         // and get reported as lookup misses.
-        if (bearerTokenRejectedByJwt) {
+        if (bearerToken && bearerTokenRejectedByJwt) {
+          await reportTokenRefusalOnce(bearerToken, event, routePrefix);
           setResponseStatus(event, 401);
           return {
             jsonrpc: "2.0",
