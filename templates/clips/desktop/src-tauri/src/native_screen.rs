@@ -8371,6 +8371,34 @@ pub(crate) fn resolve_microphone_capture_device(
     })
 }
 
+/// The microphone a running ScreenCaptureKit meeting capture should be on
+/// now: the one the user chose while it is connected, otherwise the Mac's
+/// default input, as when no microphone is chosen. Unlike
+/// `resolve_microphone_capture_device` it logs nothing, because the meeting's
+/// microphone follower asks every second.
+#[cfg(target_os = "macos")]
+pub(crate) fn current_microphone_capture_target(
+    device_id: Option<&str>,
+    device_label: Option<&str>,
+) -> Option<AudioInputDevice> {
+    let device_id = device_id.map(str::trim).filter(|value| !value.is_empty());
+    let device_label = device_label
+        .map(str::trim)
+        .filter(|value| !value.is_empty());
+    let devices = AudioInputDevice::list();
+    device_id
+        .and_then(|id| devices.iter().find(|device| device.id == id))
+        .or_else(|| {
+            device_label.and_then(|label| {
+                devices
+                    .iter()
+                    .find(|device| names_match(&device.name, label))
+            })
+        })
+        .or_else(|| devices.iter().find(|device| device.is_default))
+        .cloned()
+}
+
 fn local_role_file_stem(role: &str) -> &'static str {
     match role {
         "composed" => "clip",

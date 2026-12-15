@@ -1767,6 +1767,9 @@ mod macos {
                     }
                     format!("mic capture failed: {e}")
                 })?;
+                if owner == SessionOwner::Meeting {
+                    mic_cap.follow_microphone(mic_device_id.clone(), mic_device_label.clone());
+                }
 
                 let sys_cap = if let Some(system_callback) = system_callback {
                     match start_raw_system_capture(app.clone(), system_callback, run_id) {

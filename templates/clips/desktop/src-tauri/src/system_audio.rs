@@ -135,7 +135,7 @@ pub async fn audio_transcription_reset_timeline(
 #[cfg(target_os = "macos")]
 pub(crate) mod macos {
     use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
-    use std::sync::Arc;
+    use std::sync::{Arc, Mutex};
     use std::time::Duration;
 
     use objc2_foundation::NSProcessInfo;
@@ -259,12 +259,20 @@ pub(crate) mod macos {
     const SYSTEM_AUDIO_SCK_STOP_TIMEOUT: Duration = Duration::from_secs(3);
 
     pub(crate) struct RawSckAudioCapture {
-        stream: SCStream,
+        stream: Arc<SCStream>,
+        /// The configuration the stream runs with, kept so the microphone
+        /// follower can change its microphone.
+        #[cfg_attr(not(feature = "tauri-host"), allow(dead_code))]
+        config: Arc<Mutex<SCStreamConfiguration>>,
         cancelled: Arc<AtomicBool>,
+        /// Moves the stream to another microphone when the inputs change.
+        /// Only meeting captures follow.
+        follower: Option<crate::mic_follow::MicFollower>,
     }
 
-    // SAFETY: `SCStream` is `Send` (the crate marks it so); the atomic is
-    // trivially `Send`. We only move the handle through ownership.
+    // SAFETY: `SCStream` and `SCStreamConfiguration` are `Send + Sync` (the
+    // crate marks them so); the rest is `Send`. We only move the handle
+    // through ownership.
     unsafe impl Send for RawSckAudioCapture {}
 
     impl RawSckAudioCapture {
@@ -276,8 +284,15 @@ pub(crate) mod macos {
         }
 
         pub(crate) fn stop_checked(self) -> Result<(), String> {
-            self.cancelled.store(true, Ordering::SeqCst);
-            let stream = self.stream;
+            let Self {
+                stream,
+                cancelled,
+                follower,
+                ..
+            } = self;
+            // The follower must not reconfigure a stream that is stopping.
+            drop(follower);
+            cancelled.store(true, Ordering::SeqCst);
             crate::capture_stop::run_bounded_capture_stop(
                 move || {
                     stream
@@ -286,6 +301,51 @@ pub(crate) mod macos {
                 },
                 SYSTEM_AUDIO_SCK_STOP_TIMEOUT,
             )
+        }
+
+        /// Moves the stream's microphone whenever the one Clips would choose
+        /// changes, until the capture stops. `current` is the microphone's
+        /// unique ID the stream opened, when known.
+        #[cfg(feature = "tauri-host")]
+        fn follow_microphone(
+            &mut self,
+            current: Option<String>,
+            mic_device_id: Option<String>,
+            mic_device_label: Option<String>,
+        ) {
+            let stream = self.stream.clone();
+            let config = self.config.clone();
+            self.follower = crate::mic_follow::MicFollower::start(
+                "ScreenCaptureKit meeting capture",
+                current,
+                Box::new(move || {
+                    crate::native_screen::current_microphone_capture_target(
+                        mic_device_id.as_deref(),
+                        mic_device_label.as_deref(),
+                    )
+                    .map(|device| crate::mic_follow::Target {
+                        id: device.id,
+                        name: device.name,
+                    })
+                }),
+                Box::new(move |target| {
+                    let mut config = config
+                        .lock()
+                        .unwrap_or_else(std::sync::PoisonError::into_inner);
+                    let previous = config.microphone_capture_device_id();
+                    config.set_microphone_capture_device_id(&target.id);
+                    match stream.update_configuration(&config) {
+                        Ok(()) => Ok(()),
+                        Err(error) => {
+                            match previous.as_deref() {
+                                Some(id) => config.set_microphone_capture_device_id(id),
+                                None => config.clear_microphone_capture_device_id(),
+                            };
+                            Err(format!("SCStream update_configuration failed: {error:?}"))
+                        }
+                    }
+                }),
+            );
         }
     }
 
@@ -344,13 +404,20 @@ pub(crate) mod macos {
             mic_device_label.as_deref(),
         )?
         .map(|device| device.id);
-        start_raw_sck_audio_capture(
+        // With no microphone chosen, ScreenCaptureKit opens the default input.
+        let opened_mic = selected_mic.clone().or_else(|| {
+            screencapturekit::audio_devices::AudioInputDevice::default_device()
+                .map(|device| device.id)
+        });
+        let mut capture = start_raw_sck_audio_capture(
             capture_system,
             selected_mic,
             on_system_samples,
             Some(on_mic_samples),
             level_callback(app, run_id),
-        )
+        )?;
+        capture.follow_microphone(opened_mic, mic_device_id, mic_device_label);
+        Ok(capture)
     }
 
     pub(crate) fn start_raw_sck_audio_capture(
@@ -426,7 +493,12 @@ pub(crate) mod macos {
             return Err(format!("SCStream start_capture failed: {e:?}"));
         }
 
-        Ok(RawSckAudioCapture { stream, cancelled })
+        Ok(RawSckAudioCapture {
+            stream: Arc::new(stream),
+            config: Arc::new(Mutex::new(config)),
+            cancelled,
+            follower: None,
+        })
     }
 
     #[cfg(feature = "tauri-host")]
