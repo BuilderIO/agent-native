@@ -1,20 +1,3 @@
-/**
- * Who said what in a meeting the Mac recorded itself.
- *
- * The desktop app uploads such a meeting as a stereo file: its microphone on
- * the left channel and the call's system audio on the right. The microphone is
- * the recording owner; the system audio is everyone else, and never the owner,
- * because a call app does not play your own voice back to you.
- *
- * The file is transcribed the normal way, once, with speakers separated by the
- * transcription model (and named from stored voices where it can). The two
- * channels then settle which of those voices is the owner: a line spoken while
- * the left channel is loud and the right one quiet is the owner's. That uses
- * one paid transcription instead of two, keeps the model's speaker separation
- * for the other people, and needs no merging of two transcripts by time, where
- * the remote voices leaking into an open microphone would come out twice.
- */
-
 import { appStateGet, appStatePut } from "@agent-native/core/application-state";
 import { and, eq } from "drizzle-orm";
 
@@ -24,7 +7,6 @@ function normalizeSpeakerEmail(email: string | null | undefined): string {
   return (email ?? "").trim().toLowerCase();
 }
 
-/** A name, else the email's first part; never empty. */
 function speakerDisplayName(
   name: string | null | undefined,
   email: string | null | undefined,
@@ -40,7 +22,6 @@ export function meetingAudioLayoutKey(recordingId: string): string {
   return `meeting-audio-layout-${recordingId}`;
 }
 
-/** Stored under the recording owner's own application state. */
 export async function saveMeetingAudioLayout(
   recordingId: string,
   ownerEmail: string,
@@ -51,52 +32,30 @@ export async function saveMeetingAudioLayout(
   });
 }
 
-/** Whether the desktop marked this recording's media as its stereo layout. */
 export async function hasMeetingAudioLayout(
   recordingId: string,
   ownerEmail: string | null | undefined,
 ): Promise<boolean> {
   if (!ownerEmail) return false;
-  try {
-    const state = (await appStateGet(
-      ownerEmail,
-      meetingAudioLayoutKey(recordingId),
-    )) as { layout?: unknown } | null;
-    return state?.layout === MEETING_AUDIO_LAYOUT;
-  } catch (err) {
-    console.warn(
-      `[meeting-audio] could not read the audio layout of ${recordingId}:`,
-      err instanceof Error ? err.message : err,
-    );
-    return false;
-  }
+  const state = await appStateGet(
+    ownerEmail,
+    meetingAudioLayoutKey(recordingId),
+  );
+  return state?.layout === MEETING_AUDIO_LAYOUT;
 }
 
-/** A live draft ("native", or a row from before providers were stored). */
-export function isDraftTranscriptProvider(
-  provider: string | null | undefined,
-): boolean {
-  const value = provider?.trim();
-  return !value || value === "native";
-}
-
-/** Loudness per channel, in dBFS, one value per window. */
 export interface StereoChannelLevels {
   windowMs: number;
   left: number[];
   right: number[];
 }
 
-/** Below this neither channel has speech in a window. */
 const ACTIVE_DB = -50;
-/** The owner's microphone must beat the call audio by this much. */
 const OWNER_MARGIN_DB = 10;
-/** Share of a line's active windows that decides it. */
 const DECIDING_SHARE = 0.6;
 
 export type ChannelVerdict = "owner" | "other" | "unknown";
 
-/** Whose channel a stretch of the recording belongs to. */
 export function classifySpan(
   levels: StereoChannelLevels,
   startMs: number,
@@ -114,6 +73,7 @@ export function classifySpan(
   for (let i = first; i < last; i += 1) {
     const left = levels.left[i];
     const right = levels.right[i];
+    if (typeof left !== "number" || typeof right !== "number") continue;
     if (Math.max(left, right) < ACTIVE_DB) continue;
     active += 1;
     if (left - right >= OWNER_MARGIN_DB) owner += 1;
@@ -133,16 +93,6 @@ interface AttributableSegment {
   source?: "mic" | "system";
 }
 
-/**
- * Puts the owner's name on the owner's lines.
- *
- * A voice the model separated whose lines mostly come from the microphone is
- * the owner, all of it, which smooths over a line where both people spoke at
- * once. A single line that clearly comes from the microphone is the owner's
- * too, for when the model folded the owner into someone else's voice. Lines
- * from the call audio keep the model's voice and its name. Each line also says
- * which stream it came from, like the live transcript does.
- */
 export function attributeOwnerSpeech<S extends AttributableSegment>(
   segments: S[],
   levels: StereoChannelLevels,
@@ -172,7 +122,8 @@ export function attributeOwnerSpeech<S extends AttributableSegment>(
   return segments.map((segment, index) => {
     const label = segment.speaker?.trim();
     const isOwner =
-      verdicts[index] === "owner" || (label ? ownerLabels.has(label) : false);
+      verdicts[index] === "owner" ||
+      (verdicts[index] === "unknown" && label && ownerLabels.has(label));
     if (isOwner) return { ...segment, speaker: ownerName, source: "mic" } as S;
     if (verdicts[index] === "other") {
       return { ...segment, source: "system" } as S;
@@ -181,10 +132,6 @@ export function attributeOwnerSpeech<S extends AttributableSegment>(
   });
 }
 
-/**
- * Turns interleaved 16-bit stereo PCM into per-window loudness. Called with
- * the stream in pieces; `finish` returns the windows so far.
- */
 export class StereoLevelMeter {
   private readonly framesPerWindow: number;
   private sumLeft = 0;
@@ -236,21 +183,13 @@ export class StereoLevelMeter {
   }
 }
 
-/**
- * What the transcript calls the recording owner: their name on the meeting
- * invite, else their email's first part.
- */
-export async function ownerSpeakerName(recordingId: string): Promise<string> {
-  const db = getDb();
-  const [recording] = await db
-    .select({ ownerEmail: schema.recordings.ownerEmail })
-    .from(schema.recordings)
-    .where(eq(schema.recordings.id, recordingId))
-    .limit(1);
-  const email = normalizeSpeakerEmail(recording?.ownerEmail);
-  if (!email) return speakerDisplayName(null, recording?.ownerEmail);
+export async function ownerSpeakerName(
+  recordingId: string,
+  ownerEmail: string,
+): Promise<string> {
+  const email = normalizeSpeakerEmail(ownerEmail);
   try {
-    const [participant] = await db
+    const participants = await getDb()
       .select({ name: schema.meetingParticipants.name })
       .from(schema.meetingParticipants)
       .innerJoin(
@@ -264,7 +203,7 @@ export async function ownerSpeakerName(recordingId: string): Promise<string> {
         ),
       )
       .limit(1);
-    return speakerDisplayName(participant?.name, email);
+    return speakerDisplayName(participants.at(0)?.name, email);
   } catch (err) {
     console.warn(
       `[meeting-audio] could not look up the owner's name for ${recordingId}:`,

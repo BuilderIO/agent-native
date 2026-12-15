@@ -1,16 +1,6 @@
-/**
- * The desktop app is about to upload a meeting's audio.
- *
- * A meeting the Mac records itself is uploaded as a stereo file with the
- * microphone on the left and the call's system audio on the right. This
- * records that layout for the meeting's recording, so the transcript made from
- * the file puts the owner's name on the microphone's lines and the upload
- * replaces the live transcript with one that has speakers.
- */
-
 import { defineAction, fail } from "@agent-native/core/action";
 import { assertAccess } from "@agent-native/core/sharing";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
@@ -22,19 +12,39 @@ import { assertRecordingNotExpired } from "../server/lib/recording-read-access.j
 
 export default defineAction({
   description:
-    "Internal, called by the Clips desktop app before it uploads a meeting's audio: marks the meeting recording's media as microphone on the left channel and system audio on the right, so its transcript names the owner's lines.",
+    "Confirm the desktop meeting recording before uploading stereo audio.",
+  agentTool: false,
+  mcpTool: false,
+  outputSchema: z.object({
+    meetingId: z.string(),
+    recordingId: z.string(),
+    layout: z.literal(MEETING_AUDIO_LAYOUT),
+  }),
   schema: z.object({
-    recordingId: z.string().describe("The meeting's recording ID"),
+    meetingId: z.string().min(1),
+    recordingId: z.string().min(1),
   }),
   run: async (args) => {
     const access = assertRecordingNotExpired(
-      await assertAccess("recording", args.recordingId, "editor"),
+      await assertAccess("recording", args.recordingId, "owner"),
     );
-    const [meeting] = await getDb()
+    const meetings = await getDb()
       .select({ id: schema.meetings.id })
       .from(schema.meetings)
-      .where(eq(schema.meetings.recordingId, args.recordingId))
+      .innerJoin(
+        schema.recordings,
+        eq(schema.recordings.id, schema.meetings.recordingId),
+      )
+      .where(
+        and(
+          eq(schema.meetings.id, args.meetingId),
+          eq(schema.meetings.recordingId, args.recordingId),
+          eq(schema.recordings.status, "uploading"),
+          eq(schema.recordings.recordingPlatform, "desktop"),
+        ),
+      )
       .limit(1);
+    const meeting = meetings.at(0);
     if (!meeting) {
       fail(`No meeting uses recording ${args.recordingId}`, {
         errorCode: "meeting_not_found",

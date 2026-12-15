@@ -10139,13 +10139,12 @@ fn probe_local_media_duration_ms(_path: &Path) -> Result<u128, String> {
     Err("local media duration probing is only available on macOS".into())
 }
 
-/// Uploads a finished local file to an existing recording through the same
-/// buffered chunk posts and retries a native clip uses, without the clip's
-/// progress events. Used for a desktop meeting's audio.
 pub(crate) async fn upload_media_file_buffered(
+    client: &reqwest::Client,
     server_url: &str,
     recording_id: &str,
     auth_token: &str,
+    cookie: &str,
     path: &Path,
     mime_type: &str,
     duration_ms: u128,
@@ -10160,26 +10159,18 @@ pub(crate) async fn upload_media_file_buffered(
     }
     let total_chunks = (total_bytes_usize + UPLOAD_CHUNK_BYTES - 1) / UPLOAD_CHUNK_BYTES;
     let total_posts = total_chunks + 1;
-    let client = reqwest::Client::builder()
-        .timeout(Duration::from_secs(180))
-        .build()
-        .map_err(|e| format!("upload client failed: {e}"))?;
     let mut file = File::open(path).map_err(|e| format!("upload file open failed: {e}"))?;
     for index in 0..total_chunks {
-        let mut buffer = vec![0_u8; UPLOAD_CHUNK_BYTES];
-        let read = file
-            .read(&mut buffer)
+        let remaining = total_bytes_usize - index * UPLOAD_CHUNK_BYTES;
+        let mut buffer = vec![0_u8; remaining.min(UPLOAD_CHUNK_BYTES)];
+        file.read_exact(&mut buffer)
             .map_err(|e| format!("upload file read failed: {e}"))?;
-        if read == 0 {
-            return Err("upload file ended before all chunks were read".into());
-        }
-        buffer.truncate(read);
         send_upload_post_with_attempt(
-            &client,
+            client,
             server_url,
             recording_id,
             auth_token,
-            "",
+            cookie,
             index,
             total_posts,
             false,
@@ -10194,6 +10185,7 @@ pub(crate) async fn upload_media_file_buffered(
             None,
             None,
             None,
+            None,
             buffer,
         )
         .await?;
@@ -10201,11 +10193,11 @@ pub(crate) async fn upload_media_file_buffered(
     // Like a native clip, the finalizing post is sent once: retrying it could
     // finalize the same upload twice.
     send_upload_post_with_attempt(
-        &client,
+        client,
         server_url,
         recording_id,
         auth_token,
-        "",
+        cookie,
         total_chunks,
         total_posts,
         true,
@@ -10218,6 +10210,7 @@ pub(crate) async fn upload_media_file_buffered(
         NativeUploadMode::Buffered,
         false,
         Some(total_bytes),
+        None,
         None,
         None,
         Vec::new(),

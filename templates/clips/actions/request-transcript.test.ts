@@ -73,6 +73,9 @@ const mockDb = vi.hoisted(() => ({
   })),
   transaction: vi.fn(async (run: (tx: any) => Promise<unknown>) => run(mockDb)),
 }));
+const mockLayout = vi.hoisted(() =>
+  vi.fn(async (): Promise<Record<string, unknown> | null> => null),
+);
 const mockWriteAppState = vi.hoisted(() => vi.fn());
 const mockFetchLoomTranscript = vi.hoisted(() => vi.fn());
 const mockExportToBrainRun = vi.hoisted(() => vi.fn());
@@ -98,6 +101,7 @@ vi.mock("@agent-native/core", () => ({
 
 vi.mock("@agent-native/core/application-state", () => ({
   readAppState: vi.fn(),
+  appStateGet: mockLayout,
   writeAppState: (...args: unknown[]) => mockWriteAppState(...args),
 }));
 
@@ -208,6 +212,7 @@ vi.mock("./lib/audio-only-transcription.js", () => ({
   isNoExtractableAudioError: vi.fn(() => false),
   isTransientExtractionError: vi.fn(() => false),
   audioExtractionTimeoutMs: vi.fn(() => 30_000),
+  extractAudioOnlyWithFfmpeg: vi.fn(),
 }));
 
 vi.mock("./lib/recording-audio-source.js", () => ({
@@ -760,6 +765,87 @@ describe("requestTranscript regeneration", () => {
         status: "failed",
         failureCode: "CHUNK_FAILED",
       }),
+    );
+  });
+
+  it("saves named audio over the live draft even if a final flush changed its timestamp", async () => {
+    const draft = {
+      recordingId: "rec_ready",
+      ownerEmail: "owner@example.com",
+      status: "ready",
+      fullText: "Live draft",
+      segmentsJson: "[]",
+      source: null,
+      updatedAt: "earlier",
+    };
+    mockLayout.mockResolvedValueOnce({ layout: "mic-left-system-right" });
+    mockSelectRows.queue = [
+      [draft],
+      [
+        {
+          videoUrl: "/api/uploads/rec_ready/blob",
+          hasAudio: true,
+          durationMs: 1200,
+        },
+      ],
+      [{ ...draft, updatedAt: "later" }],
+      [{ title: "Human title", titleSource: "manual" }],
+    ];
+    mockPrepareRecordingTranscriptionAudio.mockResolvedValueOnce({
+      mimeType: "audio/mp4",
+      maxVolumeDb: -12,
+      chunks: [
+        { audioBytes: new Uint8Array([1]), startMs: 0, durationMs: 1200 },
+      ],
+      channelLevels: { windowMs: 600, left: [-20, -90], right: [-90, -20] },
+    });
+    mockTranscribeWithBuilder.mockResolvedValueOnce({
+      text: "Speaker A: Hello. Speaker B: Hi.",
+      segments: [
+        { startMs: 0, endMs: 600, text: "Hello.", speakerLabel: "A" },
+        { startMs: 600, endMs: 1200, text: "Hi.", speakerLabel: "B" },
+      ],
+    });
+    await requestTranscript.run({
+      recordingId: "rec_ready",
+      force: true,
+      regenerate: true,
+      replaceImportId: null,
+    });
+    expect(mockLayout).toHaveBeenCalledWith(
+      "owner@example.com",
+      "meeting-audio-layout-rec_ready",
+    );
+    expect(mockPrepareRecordingTranscriptionAudio).toHaveBeenCalledWith(
+      expect.objectContaining({ extractor: expect.any(Function) }),
+    );
+    expect(mockUpdateSet).toHaveBeenCalledWith(
+      expect.objectContaining({
+        source: "meeting-audio",
+        status: "ready",
+        fullText: "owner: Hello.\n\nB: Hi.",
+        segmentsJson: JSON.stringify([
+          {
+            startMs: 0,
+            endMs: 600,
+            text: "Hello.",
+            speaker: "owner",
+            source: "mic",
+          },
+          {
+            startMs: 600,
+            endMs: 1200,
+            text: "Hi.",
+            speaker: "B",
+            source: "system",
+          },
+        ]),
+      }),
+    );
+    expect(mockUpdateWhere).not.toHaveBeenCalledWith(
+      expect.arrayContaining([
+        { column: "recordingTranscripts.updatedAt", value: "earlier" },
+      ]),
     );
   });
 

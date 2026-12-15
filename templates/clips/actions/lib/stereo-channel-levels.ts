@@ -11,16 +11,10 @@ import {
   type AudioExtractor,
 } from "./audio-only-transcription.js";
 
-/** Loudness only needs a coarse signal; 8 kHz keeps the stream small. */
 const LEVEL_SAMPLE_RATE = 8_000;
 const LEVEL_WINDOW_MS = 100;
-/** Six hours of 100 ms windows; anything longer is not a meeting we keep. */
 const MAX_WINDOWS = 6 * 60 * 60 * 10;
 
-/**
- * Reads the loudness of each channel of the first audio stream, in 100 ms
- * windows. Streams the decoded PCM instead of holding it.
- */
 export async function extractStereoChannelLevels(
   source: AudioExtractionSource,
   timeoutMs: number,
@@ -61,10 +55,10 @@ export async function extractStereoChannelLevels(
     child.stdout?.on("data", (chunk: Buffer) => {
       if (settled) return;
       if (meter.left.length >= MAX_WINDOWS) {
-        // Levels for only part of the audio would name the owner on the
-        // first hours and not the rest: fail, so no owner naming is applied.
         child.kill("SIGKILL");
-        finish(new Error("audio exceeds the supported channel-level window limit"));
+        finish(
+          new Error("audio exceeds the supported channel-level window limit"),
+        );
         return;
       }
       meter.push(chunk);
@@ -86,11 +80,6 @@ export async function extractStereoChannelLevels(
   return meter.finish();
 }
 
-/**
- * Wraps an extractor so a desktop meeting's media also reports its channel
- * levels. Reading them is a bonus: a failure leaves them out and logs it,
- * and the transcript goes ahead without the owner's name.
- */
 export function withStereoChannelLevels(
   extractor: AudioExtractor,
   readLevels: (

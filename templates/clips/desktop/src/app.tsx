@@ -7613,7 +7613,7 @@ function Setup({
   const meetingsEnabled = featureConfig?.meetingsEnabled !== false;
   const showMeetingWidgetEnabled =
     featureConfig?.showMeetingWidgetEnabled !== false;
-  const keepMeetingAudio = featureConfig?.keepMeetingAudio !== false;
+  const keepMeetingAudio = featureConfig?.keepMeetingAudio === true;
   const launchAtLoginEnabled = featureConfig?.launchAtLoginEnabled !== false;
   const autoHidePopoverEnabled = featureConfig?.autoHidePopoverEnabled === true;
   const showInScreenCapture = featureConfig?.showInScreenCapture === true;

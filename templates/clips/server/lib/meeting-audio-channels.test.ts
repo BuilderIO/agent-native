@@ -9,7 +9,6 @@ vi.mock("@agent-native/core/application-state", () => ({
 import {
   attributeOwnerSpeech,
   classifySpan,
-  isDraftTranscriptProvider,
   StereoLevelMeter,
   type StereoChannelLevels,
 } from "./meeting-audio-channels";
@@ -18,9 +17,6 @@ const SILENT = -90;
 const VOICE = -25;
 const BLEED = -42;
 
-/**
- * Builds levels from stretches of [ms, left dB, right dB], 100 ms windows.
- */
 function levels(
   ...spans: Array<[number, number, number]>
 ): StereoChannelLevels {
@@ -36,8 +32,6 @@ function levels(
 }
 
 describe("classifySpan", () => {
-  // 0-2 s the owner talks, 2-4 s the call talks (bleeding into the mic),
-  // 4-5 s silence, 5-6 s both at once.
   const meeting = levels(
     [2000, VOICE, SILENT],
     [2000, BLEED, VOICE],
@@ -116,7 +110,11 @@ describe("attributeOwnerSpeech", () => {
   });
 
   it("names every line of the owner's voice, including unclear ones", () => {
-    const crosstalk = levels([4000, VOICE, SILENT], [1000, VOICE, VOICE]);
+    const crosstalk = levels(
+      [4000, VOICE, SILENT],
+      [500, VOICE, SILENT],
+      [500, SILENT, VOICE],
+    );
     const segments = [
       { startMs: 0, endMs: 4000, text: "long point", speaker: "A" },
       { startMs: 4000, endMs: 5000, text: "over you", speaker: "A" },
@@ -125,6 +123,18 @@ describe("attributeOwnerSpeech", () => {
     expect(
       attributeOwnerSpeech(segments, crosstalk, "Nevil").map((s) => s.speaker),
     ).toEqual(["Nevil", "Nevil"]);
+  });
+
+  it("keeps a short call response even when the same label mostly belongs to the owner", () => {
+    const spans = levels([4000, VOICE, SILENT], [1000, BLEED, VOICE]);
+    const segments = [
+      { startMs: 0, endMs: 4000, text: "long point", speaker: "A" },
+      { startMs: 4000, endMs: 5000, text: "answer", speaker: "A" },
+    ];
+    expect(attributeOwnerSpeech(segments, spans, "Nevil")).toEqual([
+      { ...segments[0], speaker: "Nevil", source: "mic" },
+      { ...segments[1], speaker: "A", source: "system" },
+    ]);
   });
 
   it("takes the owner out of a voice the model merged with someone else", () => {
@@ -168,7 +178,6 @@ describe("StereoLevelMeter", () => {
       stereoPcm(800, 16384, 0),
       stereoPcm(800, 0, 3277),
     ]);
-    // Odd-sized pieces split frames across pushes.
     for (let offset = 0; offset < pcm.length; offset += 1003) {
       meter.push(pcm.subarray(offset, offset + 1003));
     }
@@ -180,15 +189,5 @@ describe("StereoLevelMeter", () => {
     expect(result.right[0]).toBe(-120);
     expect(result.left[1]).toBe(-120);
     expect(result.right[1]).toBeCloseTo(-20, 0);
-  });
-});
-
-describe("isDraftTranscriptProvider", () => {
-  it("treats the live transcript and old rows as drafts", () => {
-    expect(isDraftTranscriptProvider("native")).toBe(true);
-    expect(isDraftTranscriptProvider(null)).toBe(true);
-    expect(isDraftTranscriptProvider(" ")).toBe(true);
-    expect(isDraftTranscriptProvider("elevenlabs")).toBe(false);
-    expect(isDraftTranscriptProvider("gpt-4o-transcribe-diarize")).toBe(false);
   });
 });

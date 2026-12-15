@@ -4,7 +4,6 @@ import { open as openExternal } from "@tauri-apps/plugin-shell";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 
 import { ClipsActionError } from "../lib/clips-action";
-import { loadDesktopAuthToken } from "../lib/desktop-auth-token";
 import { withMeetingActionTimeout } from "../lib/meeting-action-timeout";
 import {
   beginMeetingAudio,
@@ -63,9 +62,7 @@ interface MeetingTranscriptionSession {
   resumingRunId: number | null;
   settlingRunDeadlines: Map<number, number>;
   recordingId: string | null;
-  /** Set while this meeting keeps its audio. */
   audioKey: string | null;
-  /** True once the kept audio was uploaded or thrown away. */
   audioSettled: boolean;
   captureStopState: {
     revision: number | null;
@@ -129,7 +126,7 @@ interface Props {
   localModel: LocalTranscriptionModel | null;
 }
 
-const MEETING_START_CANCELLED = Symbol("meeting-start-cancelled");
+const MEETING_START_CANCELLED = new Error("Meeting start cancelled");
 const MEETING_ENDED_POLL_MS = 5_000;
 const MEETING_RECOVERY_POLL_MS = 30_000;
 const TRANSCRIPTION_STOP_SETTLE_MS = 1_500;
@@ -297,41 +294,26 @@ export function useMeetingTranscription({
         stopReason,
         recordingId: session.recordingId,
       });
-      if (plan.action === "none") return;
+      const key = session.audioKey;
+      if (plan.action === "none" || !key) return;
       session.audioSettled = true;
-      const key = session.audioKey!;
       if (plan.action === "discard") {
         await discardMeetingAudio(key);
         return;
       }
-      // Tells the server the file is microphone left, system right, so it
-      // names the owner's lines. A failure only costs that naming.
-      await withMeetingActionTimeout(
-        (signal) =>
-          callClipsAction(
-            "mark-meeting-audio",
-            { recordingId: plan.recordingId },
-            { signal },
-          ),
-        MEETING_ACTION_TIMEOUT_MS,
-        "Marking the meeting audio timed out.",
-      ).catch((err) => {
-        console.warn("[meeting-audio] could not mark the audio layout:", err);
-      });
       try {
         const result = await uploadMeetingAudio({
           key,
-          serverUrl: normalizedServerUrl,
+          meetingId: session.meetingId,
           recordingId: plan.recordingId,
-          authToken: loadDesktopAuthToken(normalizedServerUrl),
         });
-        console.info("[meeting-audio] meeting audio settled:", result);
+        if (result.cleanupFailed)
+          console.warn("[meeting-audio] cleanup failed");
       } catch (err) {
-        // The transcript is saved below either way.
         console.warn("[meeting-audio] meeting audio upload failed:", err);
       }
     },
-    [callClipsAction, normalizedServerUrl],
+    [],
   );
 
   const stopInFlightRef = useRef<Promise<StopTranscriptionResult> | null>(null);
@@ -425,8 +407,6 @@ export function useMeetingTranscription({
           unlistenAll(session.unlisten.splice(0));
           await invoke("silence_detector_stop").catch(() => {});
           await session.startRecordingInFlight;
-          // Upload the kept audio while the recording still takes an upload:
-          // stopping it marks it ready, and a ready recording refuses media.
           await settleMeetingAudio(session, stopReason);
           let stopConfirmed = false;
           const result = await stopMeetingBeforeTranscriptFlush({
@@ -868,11 +848,9 @@ export function useMeetingTranscription({
             Date.now() - Date.parse(payload.scheduledStart),
           );
         }
-        // A meeting that starts from earlier Rewind audio has transcript the
-        // kept audio would not cover, so it keeps its transcript only.
         if (!session.liveTimelineOffsetMs) {
           session.audioKey = await beginMeetingAudio();
-          if (sessionRef.current !== session || session.stopping) {
+          if (!sessionIsActive()) {
             await discardMeetingAudio(session.audioKey);
             session.audioKey = null;
             throw MEETING_START_CANCELLED;
@@ -903,8 +881,6 @@ export function useMeetingTranscription({
           MEETING_ACTION_TIMEOUT_MS,
           "Starting the meeting timed out.",
         );
-        // The session fields are set inside the promise a stop waits on, so
-        // a stop never sees the request done but `recordingId` still unset.
         const startRecordingApplied = startRecordingRequest.then((result) => {
           session.meetingId = result.meetingId ?? meetingId;
           session.recordingId = result.recording?.id ?? null;

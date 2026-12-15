@@ -1,6 +1,33 @@
-import { describe, expect, it } from "vitest";
+import { invoke } from "@tauri-apps/api/core";
+import { describe, expect, it, vi } from "vitest";
 
-import { meetingAudioPlan } from "./meeting-audio";
+import { meetingAudioPlan, uploadMeetingAudio } from "./meeting-audio";
+
+vi.mock("@tauri-apps/api/core", () => ({ invoke: vi.fn() }));
+
+it("sends only meeting identifiers and lets stop continue if native upload stalls", async () => {
+  vi.useFakeTimers();
+  try {
+    vi.mocked(invoke).mockReturnValueOnce(new Promise(() => {}));
+    const pending = uploadMeetingAudio({
+      key: "key",
+      meetingId: "meeting",
+      recordingId: "recording",
+    });
+    expect(invoke).toHaveBeenCalledWith("meeting_audio_upload", {
+      meetingKey: "key",
+      meetingId: "meeting",
+      recordingId: "recording",
+    });
+    const timedOut = expect(pending).rejects.toThrow(
+      "Meeting audio upload timed out",
+    );
+    await vi.advanceTimersByTimeAsync(60_000);
+    await timedOut;
+  } finally {
+    vi.useRealTimers();
+  }
+});
 
 describe("meetingAudioPlan", () => {
   const base = {

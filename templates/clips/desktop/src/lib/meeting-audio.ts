@@ -1,16 +1,9 @@
 import { invoke } from "@tauri-apps/api/core";
 
-/**
- * A meeting the Mac records itself keeps its audio: Rust writes the
- * microphone and the system audio to two files while the meeting runs, and on
- * stop they are encoded to one stereo m4a (microphone left, system right) and
- * uploaded to the meeting's recording. The server then transcribes it with
- * speakers. The live transcript is saved either way; the audio is a bonus.
- */
+import { withMeetingActionTimeout } from "./meeting-action-timeout";
 
 export interface MeetingAudioUploadResult {
   uploaded: boolean;
-  /** True when the local audio files could not be deleted afterwards. */
   cleanupFailed?: boolean;
   skipped?: string;
   durationMs: number;
@@ -22,12 +15,6 @@ export type MeetingAudioPlan =
   | { action: "discard"; reason: string }
   | { action: "none" };
 
-/**
- * What to do with a meeting's kept audio when it stops.
- *
- * Quitting the app throws it away rather than hold the quit for an upload,
- * and so does a meeting that never got a recording to upload to.
- */
 export function meetingAudioPlan(args: {
   audioKey: string | null;
   alreadySettled: boolean;
@@ -51,10 +38,6 @@ function newMeetingAudioKey(): string {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 }
 
-/**
- * Starts keeping this meeting's audio. Returns its key, or null when the user
- * turned it off or it could not start; the meeting goes on without audio.
- */
 export async function beginMeetingAudio(): Promise<string | null> {
   const key = newMeetingAudioKey();
   try {
@@ -77,14 +60,17 @@ export async function discardMeetingAudio(key: string | null): Promise<void> {
 
 export async function uploadMeetingAudio(args: {
   key: string;
-  serverUrl: string;
+  meetingId: string;
   recordingId: string;
-  authToken: string;
 }): Promise<MeetingAudioUploadResult> {
-  return invoke<MeetingAudioUploadResult>("meeting_audio_upload", {
-    meetingKey: args.key,
-    serverUrl: args.serverUrl,
-    recordingId: args.recordingId,
-    authToken: args.authToken || null,
-  });
+  return withMeetingActionTimeout(
+    () =>
+      invoke<MeetingAudioUploadResult>("meeting_audio_upload", {
+        meetingKey: args.key,
+        meetingId: args.meetingId,
+        recordingId: args.recordingId,
+      }),
+    60_000,
+    "Meeting audio upload timed out.",
+  );
 }

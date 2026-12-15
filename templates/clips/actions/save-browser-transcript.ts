@@ -2,14 +2,10 @@ import { defineAction, fail } from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
 import { assertAccess } from "@agent-native/core/sharing";
 import { track } from "@agent-native/core/tracking";
-import { and, eq } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
-import {
-  hasMeetingAudioLayout,
-  isDraftTranscriptProvider,
-} from "../server/lib/meeting-audio-channels.js";
 import { dispatchPostFinalizeJob } from "../server/lib/post-finalize-dispatch.js";
 import {
   assertRecordingNotExpired,
@@ -25,7 +21,6 @@ import { IMPORTED_TRANSCRIPT_SOURCE } from "../shared/transcript-import.js";
 import { buildCaptionSegmentsFromText } from "../shared/transcript-segments.js";
 import { booleanParam } from "./lib/cli-params.js";
 import { listEndedMeetingsForRecording } from "./lib/finalize-ended-meetings.js";
-import { notImportedTranscript } from "./lib/imported-transcript.js";
 
 function nativeSegmentsJson(
   fullText: string,
@@ -100,7 +95,6 @@ export default defineAction({
         description: schema.recordings.description,
         status: schema.recordings.status,
         durationMs: schema.recordings.durationMs,
-        ownerEmail: schema.recordings.ownerEmail,
       })
       .from(schema.recordings)
       .where(eq(schema.recordings.id, args.recordingId))
@@ -125,7 +119,6 @@ export default defineAction({
         fullText: schema.recordingTranscripts.fullText,
         segmentsJson: schema.recordingTranscripts.segmentsJson,
         source: schema.recordingTranscripts.source,
-        provider: schema.recordingTranscripts.provider,
       })
       .from(schema.recordingTranscripts)
       .where(eq(schema.recordingTranscripts.recordingId, args.recordingId))
@@ -215,20 +208,14 @@ export default defineAction({
       await dispatchForExistingTranscript();
       return importKept;
     }
-    // A desktop meeting's audio was transcribed with speakers. A
-    // live flush that lands after it, such as a retried stop, must not put
-    // the speakerless live transcript back over it.
-    if (
-      hasReadyTranscript &&
-      !isDraftTranscriptProvider(current?.provider) &&
-      (await hasMeetingAudioLayout(args.recordingId, recording.ownerEmail))
-    ) {
+    const audioKept = {
+      recordingId: args.recordingId,
+      status: "skipped" as const,
+      reason: "Transcript from the meeting audio is kept",
+    };
+    if (current?.source === "meeting-audio") {
       await dispatchForExistingTranscript();
-      return {
-        recordingId: args.recordingId,
-        status: "skipped" as const,
-        reason: "Transcript from the meeting audio is kept",
-      };
+      return audioKept;
     }
     if (hasReadySegments && !args.overwriteReady) {
       await dispatchForExistingTranscript();
@@ -298,9 +285,7 @@ export default defineAction({
         ? tx
             .update(t)
             .set(saved)
-            .where(
-              and(eq(t.recordingId, args.recordingId), notImportedTranscript()),
-            )
+            .where(and(eq(t.recordingId, args.recordingId), isNull(t.source)))
             .returning({ recordingId: t.recordingId })
         : tx
             .insert(t)
@@ -313,7 +298,7 @@ export default defineAction({
             .onConflictDoUpdate({
               target: t.recordingId,
               set: saved,
-              setWhere: notImportedTranscript(),
+              setWhere: isNull(t.source),
             })
             .returning({ recordingId: t.recordingId });
     });
@@ -323,6 +308,10 @@ export default defineAction({
         .from(t)
         .where(eq(t.recordingId, args.recordingId))
         .limit(1);
+      if (row?.source === "meeting-audio") {
+        await dispatchPreservedTranscriptFinalization();
+        return audioKept;
+      }
       if (row?.source === IMPORTED_TRANSCRIPT_SOURCE) {
         if (row.status === "ready" && row.fullText?.trim()) {
           await dispatchPreservedTranscriptFinalization();

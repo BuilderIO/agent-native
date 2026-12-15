@@ -13,7 +13,6 @@ import {
   withStereoChannelLevels,
 } from "./stereo-channel-levels";
 
-/** Two seconds of stereo: a tone on the left, then a tone on the right. */
 function stereoWav(): Buffer {
   const sampleRate = 16_000;
   const frames = sampleRate * 2;
@@ -65,10 +64,8 @@ describe("stereo channel levels", () => {
 
     expect(levels.windowMs).toBe(100);
     expect(levels.left.length).toBeGreaterThanOrEqual(19);
-    // First second: the left channel speaks, the right is silent.
     expect(levels.left[5]).toBeGreaterThan(-20);
     expect(levels.right[5]).toBeLessThan(-60);
-    // Second second: the other way round.
     expect(levels.left[15]).toBeLessThan(-60);
     expect(levels.right[15]).toBeGreaterThan(-20);
   });

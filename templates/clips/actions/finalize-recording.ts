@@ -34,10 +34,7 @@ import {
   mediaVerificationMarkerMatchesUpload,
   parseMediaVerificationMarker,
 } from "../server/lib/media-verification-state.js";
-import {
-  hasMeetingAudioLayout,
-  isDraftTranscriptProvider,
-} from "../server/lib/meeting-audio-channels.js";
+import { hasMeetingAudioLayout } from "../server/lib/meeting-audio-channels.js";
 import { dispatchPostFinalizeJob } from "../server/lib/post-finalize-dispatch.js";
 import {
   reconcileMeetingOnRecordingFailed,
@@ -945,7 +942,6 @@ async function completeReadyRecordingBookkeeping(params: {
       updatedAt: schema.recordingTranscripts.updatedAt,
       fullText: schema.recordingTranscripts.fullText,
       source: schema.recordingTranscripts.source,
-      provider: schema.recordingTranscripts.provider,
     })
     .from(schema.recordingTranscripts)
     .where(eq(schema.recordingTranscripts.recordingId, params.id));
@@ -956,6 +952,10 @@ async function completeReadyRecordingBookkeeping(params: {
   // job decides and retries. Existing rows keep their state so reconnecting
   // can retry them; a browser transcript still replaces a failed one.
   const cloudAccess = await resolveCloudTranscriptionAccess();
+  const meetingAudio =
+    cloudAccess !== "unavailable" &&
+    !existingTranscript?.source &&
+    (await hasMeetingAudioLayout(params.id, params.ownerEmail));
   if (!existingTranscript) {
     if (cloudAccess === "unavailable") {
       await db
@@ -986,7 +986,7 @@ async function completeReadyRecordingBookkeeping(params: {
           target: schema.recordingTranscripts.recordingId,
         })
         .returning({ recordingId: schema.recordingTranscripts.recordingId });
-      shouldDispatchTranscript = Boolean(insertedTranscript);
+      shouldDispatchTranscript = Boolean(insertedTranscript) || meetingAudio;
     }
   } else if (
     cloudAccess !== "unavailable" &&
@@ -1010,15 +1010,7 @@ async function completeReadyRecordingBookkeeping(params: {
       )
       .returning({ recordingId: schema.recordingTranscripts.recordingId });
     shouldDispatchTranscript = Boolean(claimedTranscript);
-  } else if (
-    existingTranscript.source !== "imported" &&
-    existingTranscript.status === "ready" &&
-    isDraftTranscriptProvider(existingTranscript.provider) &&
-    (await hasMeetingAudioLayout(params.id, params.ownerEmail))
-  ) {
-    // A meeting the desktop transcribed live just got its audio.
-    // Its live transcript stays until the one with speakers replaces it, and
-    // comes back if that transcription fails.
+  } else if (meetingAudio && existingTranscript.status === "ready") {
     shouldDispatchTranscript = true;
   }
 
@@ -1068,6 +1060,7 @@ async function completeReadyRecordingBookkeeping(params: {
 
   if (shouldDispatchTranscript) {
     await dispatchPostFinalizeJob({
+      ...(meetingAudio ? { regenerate: true, replaceImportId: null } : {}),
       recordingId: params.id,
       kind: "transcript",
     }).catch((err: unknown) => {

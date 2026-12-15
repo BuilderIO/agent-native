@@ -97,7 +97,6 @@ type RecordingMediaRow = {
   sourceAppName?: string | null;
   sourceWindowTitle?: string | null;
   durationMs?: number | null;
-  ownerEmail?: string | null;
 };
 
 type StartedFromTranscript = {
@@ -1162,34 +1161,25 @@ const requestTranscriptAction = defineAction({
           transcriptFailureMessage("NO_AUDIO_SAVED"),
         );
       }
-      audioMediaPromise ??= (async () => {
-        // A meeting the desktop recorded is a stereo file, microphone left
-        // and call audio right; its channel levels name the owner's lines
-        //.
-        const meetingAudio = await hasMeetingAudioLayout(
-          args.recordingId,
-          rec.ownerEmail,
-        );
-        return prepareRecordingTranscriptionAudio({
-          recordingId: args.recordingId,
-          videoUrl,
-          storageMode: rec.storageMode,
-          ...(meetingAudio
-            ? {
-                extractor: withStereoChannelLevels(extractAudioOnlyWithFfmpeg),
-              }
-            : {}),
-          timeouts: {
-            downloadMs: recordingMediaFetchTimeoutMs(
-              rec.videoSizeBytes,
-              rec.durationMs,
-            ),
-            extractionMs: audioExtractionTimeoutMs(
-              estimatedRecordingMediaBytes(rec.videoSizeBytes, rec.durationMs),
-            ),
-          },
-        });
-      })();
+      audioMediaPromise ??= prepareRecordingTranscriptionAudio({
+        recordingId: args.recordingId,
+        videoUrl,
+        storageMode: rec.storageMode ?? null,
+        ...(meetingAudio
+          ? {
+              extractor: withStereoChannelLevels(extractAudioOnlyWithFfmpeg),
+            }
+          : {}),
+        timeouts: {
+          downloadMs: recordingMediaFetchTimeoutMs(
+            rec.videoSizeBytes,
+            rec.durationMs,
+          ),
+          extractionMs: audioExtractionTimeoutMs(
+            estimatedRecordingMediaBytes(rec.videoSizeBytes, rec.durationMs),
+          ),
+        },
+      });
       return audioMediaPromise;
     };
 
@@ -1223,6 +1213,10 @@ const requestTranscriptAction = defineAction({
       ? recordingState
       : undefined;
 
+    const meetingAudio = await hasMeetingAudioLayout(
+      args.recordingId,
+      ownerEmail,
+    );
     const currentRetryCount = existingNativeTranscript?.retryCount ?? 0;
     const hasReadyTranscriptText = Boolean(
       existingNativeTranscript?.status === "ready" &&
@@ -1436,24 +1430,25 @@ const requestTranscriptAction = defineAction({
             }),
         );
 
-        const joinedTranscript = joinChunkTranscripts(
+        const normalizedTranscript = joinChunkTranscripts(
           audioMedia.chunks,
           chunkResults,
         );
-        // A desktop meeting's microphone channel is the owner.
-        const normalizedTranscript = audioMedia.channelLevels
-          ? {
-              ...joinedTranscript,
-              segments: attributeOwnerSpeech(
-                joinedTranscript.segments,
-                audioMedia.channelLevels,
-                await ownerSpeakerName(args.recordingId),
-              ),
-            }
-          : joinedTranscript;
+        if (audioMedia.channelLevels && normalizedTranscript.segments.length) {
+          normalizedTranscript.segments = attributeOwnerSpeech(
+            normalizedTranscript.segments,
+            audioMedia.channelLevels,
+            await ownerSpeakerName(args.recordingId, ownerEmail),
+          );
+          normalizedTranscript.fullText = normalizedTranscript.segments
+            .map(({ speaker, text }) =>
+              speaker ? `${speaker}: ${text}` : text,
+            )
+            .join("\n\n");
+        }
         const fullText = normalizedTranscript.fullText;
 
-        if (!regeneratingReadyTranscript) {
+        if (!regeneratingReadyTranscript && !(meetingAudio && fullText)) {
           const preserved = await preserveReadyTranscriptIfAvailable({
             db,
             recordingId: args.recordingId,
@@ -1520,6 +1515,7 @@ const requestTranscriptAction = defineAction({
             status: "ready",
             failureReason: null,
             language: normalizedTranscript.language ?? "en",
+            meetingAudio,
             segmentsJson: JSON.stringify(normalizedTranscript.segments),
             fullText,
             now,
@@ -1753,6 +1749,7 @@ async function upsertTranscriptRow(
      * user just removed.
      */
     rewritesSegmentsJson?: string;
+    meetingAudio?: boolean;
   },
 ): Promise<boolean> {
   let expectedMediaUpdatedAt = row.mediaUpdatedAt;
@@ -1784,6 +1781,7 @@ async function upsertTranscriptRow(
     ...(row.fullText !== undefined ? { fullText: row.fullText } : {}),
     ...(retryCount !== undefined ? { retryCount } : {}),
     ...(row.replaceTranscript ? { source: null, importId: null } : {}),
+    ...(row.meetingAudio ? { source: "meeting-audio" as const } : {}),
     updatedAt,
   };
   const replaceImportId = row.replaceTranscript?.importId;
@@ -1840,6 +1838,7 @@ async function upsertTranscriptRow(
           failureCode:
             row.status === "failed" ? (row.failureCode ?? null) : null,
           retryCount: retryCount ?? 0,
+          ...(row.meetingAudio ? { source: "meeting-audio" as const } : {}),
           createdAt: row.now,
           updatedAt,
         })
@@ -1864,7 +1863,8 @@ async function upsertTranscriptRow(
         and(
           eq(t.recordingId, row.recordingId),
           replaceable,
-          row.replaceTranscript
+          row.replaceTranscript &&
+            !(row.meetingAudio && !current.source && !replaceImportId)
             ? row.replaceTranscript.updatedAt === null
               ? isNull(t.updatedAt)
               : eq(t.updatedAt, row.replaceTranscript.updatedAt)

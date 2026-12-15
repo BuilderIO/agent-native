@@ -1,21 +1,6 @@
-//! Keeps the audio of a meeting the Mac records itself.
-//!
-//! A huddle, WhatsApp or phone call the desktop transcribes used to keep only
-//! its transcript: the PCM went straight into the speech model and was gone,
-//! so the meeting page played 0:00 and every line was "you" or "them". Now the
-//! microphone and the system audio are also written to two files while the
-//! meeting runs, one per source, and on stop they become one stereo m4a:
-//! microphone on the left, system audio on the right. The server transcribes
-//! that file with speakers and uses the left channel to tell the owner's own
-//! lines from everyone else's.
-//!
-//! Both tracks are kept on the meeting's wall clock: a source that starts late,
-//! pauses, or drops buffers gets silence for the time it missed, so the two
-//! channels stay in step with each other and with the transcript.
-//!
-//! Nothing here may disturb the transcript. A write that fails stops that
-//! track; an encode or upload that fails is logged and the files are deleted.
+//! Mic left and call audio right, padded to the same meeting clock.
 
+use crate::meetings_watcher::{MeetingsSessionSnapshot, MeetingsWatcherState};
 use std::fs::{self, File, OpenOptions};
 use std::io::{BufWriter, Write};
 use std::path::{Path, PathBuf};
@@ -31,7 +16,6 @@ pub(crate) const TRACK_RATE: u32 = 16_000;
 const BYTES_PER_SAMPLE: u64 = 2;
 /// A gap shorter than this is buffer jitter, not missing audio.
 const GAP_PAD_SAMPLES: u64 = TRACK_RATE as u64 / 2;
-/// A meeting longer than this keeps its first six hours of audio.
 const MAX_TRACK_SAMPLES: u64 = 6 * 60 * 60 * TRACK_RATE as u64;
 /// Shorter than this is a start that never really ran: nothing to upload.
 const MIN_UPLOAD_SAMPLES: u64 = 2 * TRACK_RATE as u64;
@@ -115,112 +99,150 @@ pub(crate) fn silence_before(written: u64, now: u64, chunk: u64) -> u64 {
     }
 }
 
-struct TrackState {
-    out: Option<BufWriter<File>>,
-    written: u64,
-    resampler: Resampler,
+struct AudioBuffer {
+    frames: Vec<f32>,
+    rate: f64,
+    end: Duration,
 }
 
-/// One source's file. Written from that source's capture callback.
+struct TrackWorker {
+    sender: std::sync::mpsc::SyncSender<AudioBuffer>,
+    thread: std::thread::JoinHandle<Result<u64, String>>,
+}
+
 pub(crate) struct TrackWriter {
-    source: &'static str,
     started: Instant,
-    state: Mutex<TrackState>,
+    worker: Mutex<Option<TrackWorker>>,
+    overflow: std::sync::atomic::AtomicBool,
+}
+
+fn write_track(file: File, buffers: std::sync::mpsc::Receiver<AudioBuffer>) -> Result<u64, String> {
+    let mut out = BufWriter::with_capacity(256 * 1024, file);
+    let mut resampler = Resampler::default();
+    let mut converted = Vec::new();
+    let mut written = 0;
+    for buffer in buffers {
+        converted.clear();
+        resampler.process(&buffer.frames, buffer.rate, &mut converted);
+        let now = (buffer.end.as_secs_f64() * f64::from(TRACK_RATE)) as u64;
+        let pad = silence_before(written, now, converted.len() as u64);
+        written += pad + converted.len() as u64;
+        if written > MAX_TRACK_SAMPLES {
+            return Err("meeting audio exceeds the six-hour limit".into());
+        }
+        let zeros = [0_u8; 8192];
+        let mut remaining = pad * BYTES_PER_SAMPLE;
+        while remaining > 0 {
+            let n = remaining.min(zeros.len() as u64) as usize;
+            out.write_all(&zeros[..n]).map_err(|e| e.to_string())?;
+            remaining -= n as u64;
+        }
+        for sample in &converted {
+            out.write_all(&sample.to_le_bytes())
+                .map_err(|e| e.to_string())?;
+        }
+    }
+    out.flush().map_err(|e| e.to_string())?;
+    Ok(written)
 }
 
 impl TrackWriter {
     fn create(source: &'static str, path: PathBuf, started: Instant) -> Result<Self, String> {
         let file = OpenOptions::new()
-            .create(true)
-            .truncate(true)
+            .create_new(true)
             .write(true)
-            .open(&path)
+            .open(path)
             .map_err(|e| format!("meeting audio {source} file could not be created: {e}"))?;
+        let (sender, receiver) = std::sync::mpsc::sync_channel(128);
+        let thread = std::thread::Builder::new()
+            .name(format!("meeting-{source}"))
+            .spawn(move || write_track(file, receiver))
+            .map_err(|e| e.to_string())?;
         Ok(Self {
-            source,
             started,
-            state: Mutex::new(TrackState {
-                out: Some(BufWriter::with_capacity(256 * 1024, file)),
-                written: 0,
-                resampler: Resampler::default(),
-            }),
+            worker: Mutex::new(Some(TrackWorker { sender, thread })),
+            overflow: std::sync::atomic::AtomicBool::new(false),
         })
     }
 
-    /// Adds a buffer of mono samples at `src_rate`.
-    pub(crate) fn write(&self, frames: &[f32], src_rate: f64) {
-        if frames.is_empty() {
+    pub(crate) fn write(&self, frames: &[f32], rate: f64) {
+        use std::sync::atomic::Ordering;
+        if frames.is_empty() || self.overflow.load(Ordering::Relaxed) {
             return;
         }
-        let mut state = self.state.lock().unwrap_or_else(PoisonError::into_inner);
-        if state.out.is_none() {
+        let Ok(worker) = self.worker.try_lock() else {
+            self.overflow.store(true, Ordering::Relaxed);
             return;
-        }
-        let mut converted = Vec::with_capacity(
-            (frames.len() as f64 * f64::from(TRACK_RATE) / src_rate.max(1.0)) as usize + 2,
-        );
-        state.resampler.process(frames, src_rate, &mut converted);
-        if converted.is_empty() {
-            return;
-        }
-        let now = (self.started.elapsed().as_secs_f64() * f64::from(TRACK_RATE)) as u64;
-        let pad = silence_before(state.written, now, converted.len() as u64);
-        let room = MAX_TRACK_SAMPLES.saturating_sub(state.written);
-        let pad = pad.min(room);
-        let keep = (converted.len() as u64).min(room - pad) as usize;
-        let result = (|| -> std::io::Result<()> {
-            let out = state.out.as_mut().expect("checked above");
-            let zeros = [0_u8; 8192];
-            let mut remaining = pad * BYTES_PER_SAMPLE;
-            while remaining > 0 {
-                let n = remaining.min(zeros.len() as u64) as usize;
-                out.write_all(&zeros[..n])?;
-                remaining -= n as u64;
-            }
-            let mut bytes = Vec::with_capacity(keep * 2);
-            for sample in &converted[..keep] {
-                bytes.extend_from_slice(&sample.to_le_bytes());
-            }
-            out.write_all(&bytes)
-        })();
-        match result {
-            Ok(()) => {
-                state.written += pad + keep as u64;
-                if state.written >= MAX_TRACK_SAMPLES {
-                    eprintln!(
-                        "[meeting-audio] {} track reached its length limit; later audio is not kept",
-                        self.source
-                    );
-                    close(&mut state);
-                }
-            }
-            Err(error) => {
-                eprintln!(
-                    "[meeting-audio] {} track write failed, the meeting keeps its transcript only: {error}",
-                    self.source
-                );
-                state.out = None;
+        };
+        if let Some(worker) = worker.as_ref() {
+            let buffer = AudioBuffer {
+                frames: frames.to_vec(),
+                rate,
+                end: self.started.elapsed(),
+            };
+            if worker.sender.try_send(buffer).is_err() {
+                self.overflow.store(true, Ordering::Relaxed);
             }
         }
     }
 
-    /// Flushes and closes the file. Returns how many samples it holds.
-    fn finish(&self) -> u64 {
-        let mut state = self.state.lock().unwrap_or_else(PoisonError::into_inner);
-        close(&mut state);
-        state.written
+    fn finish(&self) -> Result<u64, String> {
+        let worker = self
+            .worker
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .take();
+        let Some(worker) = worker else {
+            return Err("meeting audio already stopped".into());
+        };
+        drop(worker.sender);
+        let written = worker
+            .thread
+            .join()
+            .map_err(|_| "meeting audio writer stopped")??;
+        if self.overflow.load(std::sync::atomic::Ordering::Relaxed) {
+            return Err("meeting audio capture was incomplete".into());
+        }
+        Ok(written)
     }
 }
 
-fn close(state: &mut TrackState) {
-    if let Some(mut out) = state.out.take() {
-        if let Err(error) = out.flush() {
-            eprintln!("[meeting-audio] track flush failed: {error}");
-        }
+fn configured_server() -> &'static str {
+    if cfg!(debug_assertions) {
+        return "http://localhost:8094";
     }
+    option_env!("VITE_CLIPS_DEFAULT_SERVER_URL")
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .unwrap_or("https://clips.agent-native.com")
+        .trim_end_matches('/')
+}
+
+fn upload_session(
+    session: MeetingsSessionSnapshot,
+    server: &str,
+) -> Result<MeetingsSessionSnapshot, String> {
+    if session.server_url.as_deref() != Some(server)
+        || (session.auth_token.is_none() && session.session_cookie.is_none())
+    {
+        return Err(
+            "meeting audio needs a signed-in session on the configured Clips server".into(),
+        );
+    }
+    Ok(session)
+}
+
+fn session_for_app(app: &AppHandle) -> Result<MeetingsSessionSnapshot, String> {
+    let session = app.state::<MeetingsWatcherState>().session_snapshot();
+    upload_session(session, configured_server())
+}
+
+fn valid_recording_id(value: &str) -> bool {
+    value.len() == 12 && value.bytes().all(|b| b.is_ascii_alphanumeric())
 }
 
 struct Recorder {
+    session: MeetingsSessionSnapshot,
     key: String,
     dir: PathBuf,
     mic: Arc<TrackWriter>,
@@ -272,7 +294,9 @@ fn remove_dir_logged(dir: &Path) -> bool {
             false
         }
     };
-    let mut failed = FAILED_CLEANUPS.lock().unwrap_or_else(PoisonError::into_inner);
+    let mut failed = FAILED_CLEANUPS
+        .lock()
+        .unwrap_or_else(PoisonError::into_inner);
     failed.retain(|path| path != dir);
     if !removed {
         failed.push(dir.to_path_buf());
@@ -308,9 +332,18 @@ fn remove_stale_dirs(root: &Path, keep: &str) {
     }
 }
 
+pub fn clear_abandoned_audio(app: &AppHandle) {
+    match audio_root(app) {
+        Ok(root) => {
+            remove_dir_logged(&root);
+        }
+        Err(error) => eprintln!("[meeting-audio] startup cleanup failed: {error}"),
+    }
+}
+
 fn discard_recorder(recorder: Recorder) {
-    recorder.mic.finish();
-    recorder.system.finish();
+    let _ = recorder.mic.finish();
+    let _ = recorder.system.finish();
     remove_dir_logged(&recorder.dir);
 }
 
@@ -324,7 +357,7 @@ pub fn meeting_audio_begin(app: AppHandle, meeting_key: String) -> Result<bool, 
     let mut slot = recorder_slot()
         .lock()
         .unwrap_or_else(PoisonError::into_inner);
-    if !crate::config::feature_config(&app).keep_meeting_audio {
+    if !cfg!(target_os = "macos") || !crate::config::feature_config(&app).keep_meeting_audio {
         if let Some(previous) = slot.take() {
             discard_recorder(previous);
         }
@@ -339,10 +372,20 @@ pub fn meeting_audio_begin(app: AppHandle, meeting_key: String) -> Result<bool, 
     if let Some(previous) = slot.take() {
         discard_recorder(previous);
     }
+    let session = session_for_app(&app)?;
     let root = audio_root(&app)?;
     remove_stale_dirs(&root, &meeting_key);
     let dir = root.join(&meeting_key);
-    fs::create_dir_all(&dir).map_err(|e| format!("meeting audio folder: {e}"))?;
+    fs::create_dir_all(&root).map_err(|e| format!("meeting audio folder: {e}"))?;
+    let mut builder = fs::DirBuilder::new();
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::DirBuilderExt;
+        builder.mode(0o700);
+    }
+    builder
+        .create(&dir)
+        .map_err(|e| format!("meeting audio folder: {e}"))?;
     let started = Instant::now();
     let created = TrackWriter::create("mic", dir.join(MIC_FILE), started).and_then(|mic| {
         TrackWriter::create("system", dir.join(SYSTEM_FILE), started).map(|system| (mic, system))
@@ -355,6 +398,7 @@ pub fn meeting_audio_begin(app: AppHandle, meeting_key: String) -> Result<bool, 
         }
     };
     *slot = Some(Recorder {
+        session,
         key: meeting_key,
         dir,
         mic: Arc::new(mic),
@@ -562,10 +606,10 @@ fn encode(dir: &Path, samples: u64) -> Result<PathBuf, String> {
 /// whatever happens. An error leaves the transcript as it is.
 #[tauri::command]
 pub async fn meeting_audio_upload(
+    app: AppHandle,
     meeting_key: String,
-    server_url: String,
+    meeting_id: String,
     recording_id: String,
-    auth_token: Option<String>,
 ) -> Result<MeetingAudioUploadResult, String> {
     let recorder = {
         let mut slot = recorder_slot()
@@ -583,62 +627,121 @@ pub async fn meeting_audio_upload(
     let Some(recorder) = recorder else {
         return Ok(MeetingAudioUploadResult::skipped("no-audio-kept"));
     };
-    let mic_samples = recorder.mic.finish();
-    let system_samples = recorder.system.finish();
     let dir = recorder.dir.clone();
-    let Some(samples) = upload_length(mic_samples, system_samples) else {
-        let removed = remove_dir_logged(&dir);
-        return Ok(MeetingAudioUploadResult::skipped("too-short").with_cleanup(removed));
-    };
-    let duration_ms = samples_to_ms(samples);
-    let result = async {
-        let encode_dir = dir.clone();
-        let output = tauri::async_runtime::spawn_blocking(move || encode(&encode_dir, samples))
-            .await
-            .map_err(|e| format!("meeting audio encode task failed: {e}"))??;
-        let bytes = fs::metadata(&output)
-            .map(|meta| meta.len())
-            .map_err(|e| format!("encoded meeting audio is missing: {e}"))?;
+    let result = tokio::time::timeout(Duration::from_secs(55), async {
+        if !valid_recording_id(&recording_id) {
+            return Err("invalid meeting recording id".into());
+        }
+        let session = recorder.session;
+        let output = tauri::async_runtime::spawn_blocking(move || {
+            let mic = recorder.mic.finish();
+            let system = recorder.system.finish();
+            let Some(samples) = upload_length(mic?, system?) else {
+                return Ok::<_, String>(None);
+            };
+            Ok(Some((
+                encode(&recorder.dir, samples)?,
+                samples_to_ms(samples),
+            )))
+        })
+        .await
+        .map_err(|e| format!("meeting audio encode task failed: {e}"))??;
+        let Some((output, duration_ms)) = output else {
+            return Ok(MeetingAudioUploadResult::skipped("too-short"));
+        };
+        let current = session_for_app(&app)?;
+        if !crate::config::feature_config(&app).keep_meeting_audio
+            || current.auth_token != session.auth_token
+            || current.session_cookie != session.session_cookie
+        {
+            return Err("meeting audio settings or session changed".into());
+        }
+        let server = configured_server();
+        let client = reqwest::Client::builder()
+            .redirect(reqwest::redirect::Policy::none())
+            .build()
+            .map_err(|e| e.to_string())?;
+        let mut request = client
+            .post(format!("{server}/_agent-native/actions/mark-meeting-audio"))
+            .header("X-Request-Source", "clips-desktop")
+            .json(&serde_json::json!({ "meetingId": meeting_id, "recordingId": recording_id }));
+        if let Some(token) = &session.auth_token {
+            request = request.bearer_auth(token);
+        }
+        if let Some(cookie) = &session.session_cookie {
+            request = request.header("Cookie", cookie);
+        }
+        let response = request.send().await.map_err(|e| e.to_string())?;
+        if !response.status().is_success() {
+            return Err(format!(
+                "meeting audio target refused: {}",
+                response.status()
+            ));
+        }
+        let target: serde_json::Value = response.json().await.map_err(|e| e.to_string())?;
+        if target["recordingId"] != recording_id
+            || target["meetingId"] != meeting_id
+            || target["layout"] != "mic-left-system-right"
+        {
+            return Err("meeting audio target was not confirmed".into());
+        }
+        let bytes = fs::metadata(&output).map_err(|e| e.to_string())?.len();
         crate::native_screen::upload_media_file_buffered(
-            &server_url,
+            &client,
+            server,
             &recording_id,
-            auth_token.as_deref().unwrap_or(""),
+            session.auth_token.as_deref().unwrap_or_default(),
+            session.session_cookie.as_deref().unwrap_or_default(),
             &output,
             UPLOAD_MIME_TYPE,
             u128::from(duration_ms),
         )
         .await?;
-        Ok::<u64, String>(bytes)
-    }
+        Ok(MeetingAudioUploadResult {
+            uploaded: true,
+            skipped: None,
+            duration_ms,
+            bytes,
+            cleanup_failed: false,
+        })
+    })
     .await;
     let removed = remove_dir_logged(&dir);
-    match result {
-        Ok(bytes) => {
-            eprintln!(
-                "[meeting-audio] uploaded {duration_ms} ms of meeting audio ({bytes} bytes) to {recording_id}"
-            );
-            Ok(MeetingAudioUploadResult {
-                uploaded: true,
-                skipped: None,
-                duration_ms,
-                bytes,
-                cleanup_failed: !removed,
-            })
-        }
-        Err(error) => {
-            eprintln!("[meeting-audio] upload for {recording_id} failed: {error}");
-            if removed {
-                Err(error)
-            } else {
-                Err(format!("{error} (the local meeting audio could not be deleted)"))
-            }
-        }
-    }
+    result
+        .map_err(|_| "meeting audio upload timed out")?
+        .map(|receipt| receipt.with_cleanup(removed))
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn meeting_upload_requires_configured_origin_and_signed_in_session() {
+        let server = "https://clips.example";
+        let mut session = MeetingsSessionSnapshot {
+            server_url: Some(server.into()),
+            ..Default::default()
+        };
+        assert!(upload_session(session.clone(), server).is_err());
+        session.auth_token = Some("example".into());
+        assert!(upload_session(session.clone(), server).is_ok());
+        session.server_url = Some("https://other.example".into());
+        assert!(upload_session(session, server).is_err());
+        assert!(valid_recording_id("aBc123def456"));
+        assert!(!valid_recording_id("aBc123/ef456"));
+    }
+
+    #[test]
+    fn incomplete_audio_is_never_uploaded() {
+        let file = std::env::temp_dir().join(format!("clips-overflow-{}", std::process::id()));
+        let writer = TrackWriter::create("mic", file.clone(), Instant::now()).unwrap();
+        let guard = writer.worker.lock().unwrap();
+        writer.write(&[0.5; 10], 16_000.0);
+        drop(guard);
+        assert!(writer.finish().unwrap_err().contains("incomplete"));
+        fs::remove_file(file).unwrap();
+    }
 
     #[test]
     fn same_rate_passes_samples_through() {
@@ -747,13 +850,13 @@ mod tests {
         let writer = TrackWriter::create("mic", dir.join("mic.pcm"), started).unwrap();
         // The first buffer arrives three seconds in: silence fills the start.
         writer.write(&vec![0.5; 1_600], 16_000.0);
-        let samples = writer.finish();
+        let samples = writer.finish().unwrap();
         assert!(samples >= 3 * 16_000 - 100, "{samples}");
         let bytes = fs::metadata(dir.join("mic.pcm")).unwrap().len();
         assert_eq!(bytes, samples * BYTES_PER_SAMPLE);
         // Writes after finishing are ignored.
         writer.write(&[0.5; 10], 16_000.0);
-        assert_eq!(writer.finish(), samples);
+        assert!(writer.finish().is_err());
 
         // The system track is shorter (missing here): it ends in silence,
         // and the microphone is the left channel.

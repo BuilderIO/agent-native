@@ -51,10 +51,6 @@ export interface AudioOnlyTranscriptionMedia {
   mimeType: string;
   maxVolumeDb: number | null;
   chunks: AudioChunk[];
-  /**
-   * Per-channel loudness of a desktop meeting's stereo file (microphone left,
-   * system audio right), when it was asked for. See meeting-audio-channels.
-   */
   channelLevels?: StereoChannelLevels | null;
 }
 

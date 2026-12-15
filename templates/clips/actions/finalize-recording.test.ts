@@ -2063,7 +2063,6 @@ describe("finalize-recording media serve verification", () => {
       updatedAt: new Date(Date.now() - 60_000).toISOString(),
       fullText: "Me: hello",
       source: null,
-      provider: "native",
     };
 
     afterEach(() => meetingAudioLayouts.clear());
@@ -2079,7 +2078,12 @@ describe("finalize-recording media serve verification", () => {
       await finalizeRecording.run({ id: "rec_1" });
 
       expect(mockDispatchPostFinalizeJob).toHaveBeenCalledWith(
-        expect.objectContaining({ recordingId: "rec_1", kind: "transcript" }),
+        expect.objectContaining({
+          recordingId: "rec_1",
+          kind: "transcript",
+          regenerate: true,
+          replaceImportId: null,
+        }),
       );
     });
 
@@ -2101,7 +2105,7 @@ describe("finalize-recording media serve verification", () => {
       meetingAudioLayouts.add("meeting-audio-layout-rec_1");
       mockState.existingRecording.status = "ready";
       mockState.existingRecording.videoUrl = "/api/uploads/rec_1/blob";
-      mockState.transcriptRows = [{ ...liveDraft, provider: "elevenlabs" }];
+      mockState.transcriptRows = [{ ...liveDraft, source: "meeting-audio" }];
       mockDeleteAppState.mockResolvedValue(undefined);
       mockWriteAppState.mockResolvedValue(undefined);
 
