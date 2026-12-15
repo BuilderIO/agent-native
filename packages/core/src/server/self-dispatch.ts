@@ -264,8 +264,9 @@ const REPLAYED_REDIRECT_STATUSES = new Set([307, 308]);
 /**
  * POST to this deployment's own URL. When the Vercel Deployment Protection
  * bypass secret goes out, redirects are never followed blindly: one same-origin
- * 307/308 is replayed with the same request, and any other redirect is returned
- * to the caller as a non-2xx response.
+ * 307/308 is replayed with the same request, and a cross-origin 307/308 is
+ * followed the way fetch would follow it, without the bypass secret or the
+ * Authorization header, so neither leaves the trusted origin.
  */
 export async function postToOwnDeployment(
   url: string,
@@ -283,8 +284,19 @@ export async function postToOwnDeployment(
   const location = res.headers.get("location");
   if (!location || !URL.canParse(location, url)) return res;
   const next = new URL(location, url);
-  if (next.origin !== new URL(url).origin) return res;
-  return fetch(next.href, protectedInit);
+  if (next.origin === new URL(url).origin) {
+    return fetch(next.href, protectedInit);
+  }
+  const crossOriginHeaders = Object.fromEntries(
+    Object.entries(init.headers).filter(
+      ([name]) => name.toLowerCase() !== "authorization",
+    ),
+  );
+  return fetch(next.href, {
+    ...init,
+    headers: crossOriginHeaders,
+    redirect: "follow",
+  });
 }
 
 export async function fireInternalDispatch(

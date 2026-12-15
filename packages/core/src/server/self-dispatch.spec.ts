@@ -1038,28 +1038,54 @@ describe("fireInternalDispatch behind Vercel Deployment Protection", () => {
     );
   });
 
-  it("stops at a redirect to another origin instead of sending the bypass secret there", async () => {
+  it("follows a cross-origin redirect without the bypass secret or the handoff token", async () => {
     vi.stubEnv("VERCEL_AUTOMATION_BYPASS_SECRET", "test-vercel-bypass");
-    const fetchMock = vi.fn(
-      async () =>
-        new Response(null, {
-          status: 307,
-          headers: { location: "https://elsewhere.example.net/collect" },
-        }),
+    const fetchMock = vi.fn(async (url: string) =>
+      url.startsWith("https://www.example.net/")
+        ? new Response("", { status: 202 })
+        : new Response(null, {
+            status: 308,
+            headers: {
+              location:
+                "https://www.example.net/_agent-native/agent-chat/_process-run",
+            },
+          }),
     );
     vi.stubGlobal("fetch", fetchMock);
 
-    const dispatch = fireInternalDispatch({
+    await fireInternalDispatch({
       path: "/_agent-native/agent-chat/_process-run",
       taskId: "task-cross-origin",
       awaitResponse: true,
     });
 
-    await expect(dispatch).rejects.toMatchObject({
-      name: "SelfDispatchHttpError",
-      httpStatus: 307,
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const [firstUrl, firstInit] = fetchMock.mock.calls[0] as unknown as [
+      string,
+      RequestInit,
+    ];
+    expect(firstUrl).toBe(
+      "https://app-abc123.vercel.app/_agent-native/agent-chat/_process-run",
+    );
+    expect(
+      new Headers(firstInit.headers).get("x-vercel-protection-bypass"),
+    ).toBe("test-vercel-bypass");
+    const [url, init] = fetchMock.mock.calls[1] as unknown as [
+      string,
+      RequestInit,
+    ];
+    expect(url).toBe(
+      "https://www.example.net/_agent-native/agent-chat/_process-run",
+    );
+    const headers = new Headers(init.headers);
+    expect(headers.has("x-vercel-protection-bypass")).toBe(false);
+    expect(headers.has("authorization")).toBe(false);
+    expect(headers.get("content-type")).toBe("application/json");
+    expect(init.method).toBe("POST");
+    expect(init.redirect).toBe("follow");
+    expect(JSON.parse(String(init.body))).toMatchObject({
+      taskId: "task-cross-origin",
     });
-    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it("keeps the bypass secret off a dispatch target on another origin", async () => {
