@@ -68,7 +68,6 @@ import {
   resolvePreviousRunBaseline,
   type PendingGeneration,
 } from "@/lib/pending-generation";
-import { readGenerationAttemptBaseline } from "@/lib/read-generation-attempt-baseline";
 import { buildShellDesign } from "@/lib/shell-design";
 
 import type { RetryablePrompt } from "../command-types";
@@ -130,26 +129,23 @@ type MarqueeSelectionSnapshot = GeometryHistorySelection & {
 /**
  * Whether the tracked run saved design output, from its persisted turn. A
  * Desktop-hosted run has no turn here, so it is judged by whether the design's
- * generation attempt marker moved past the one captured at submit.
+ * generation attempt marker is the token this submission asked for.
  */
 function readGenerationOutput(
   designId: string,
   pending: Pick<
     PendingGeneration,
-    "currentRunId" | "currentTurnId" | "generationAttemptBaseline"
+    "currentRunId" | "currentTurnId" | "generationAttemptId"
   > | null,
 ): Promise<"has_output" | "no_output" | "unknown"> {
   const runId = pending?.currentRunId;
   const turnId = pending?.currentTurnId;
-  const baseline = pending?.generationAttemptBaseline;
+  const generationAttemptId = pending?.generationAttemptId;
   const params =
     runId && turnId
       ? { designId, runId, turnId }
-      : !runId &&
-          !turnId &&
-          baseline !== undefined &&
-          getHostChat() === "desktop"
-        ? { designId, baselineAttemptId: baseline ?? "" }
+      : !runId && !turnId && generationAttemptId && getHostChat() === "desktop"
+        ? { designId, generationAttemptId }
         : null;
   if (!params) return Promise.resolve("unknown");
   return callAction("get-design-generation-output", params, {
@@ -1184,6 +1180,7 @@ export function useEditorGenerationAndAccess({
       );
       trackAgentGeneration(pending.runTabId, {
         resumingStoredRun: true,
+        hostManaged: getHostChat() === "desktop",
         ...(ignorePreviousRun
           ? {
               ignorePreviousRun: true,
@@ -1839,16 +1836,12 @@ export function useEditorGenerationAndAccess({
 
   const retryInFlightRef = useRef(false);
   const startRetryGeneration = useCallback(
-    async (
+    (
       promptState: NonNullable<typeof retryablePrompt>,
       attempt: number,
       mode: "manual" | "auto",
-    ) => {
-      const generationAttemptBaseline =
-        id && getHostChat() === "desktop"
-          ? await readGenerationAttemptBaseline(id)
-          : undefined;
-      return runStartRetryGeneration(
+    ) =>
+      runStartRetryGeneration(
         {
           agentSubmit,
           canEditDesign,
@@ -1873,13 +1866,11 @@ export function useEditorGenerationAndAccess({
           outputBaselineFiles:
             generationOutputBaselineRef.current?.() ??
             promptState.outputBaselineFiles,
-          generationAttemptBaseline,
         },
         promptState,
         attempt,
         mode,
-      );
-    },
+      ),
     [
       agentSubmit,
       canEditDesign,

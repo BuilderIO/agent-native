@@ -2,7 +2,6 @@ import {
   actionErrorCode,
   actionErrorMessage,
 } from "@agent-native/core/client/hooks";
-import { getHostChat } from "@agent-native/core/client/host-chat";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { InvalidCanvasDimensionsError } from "@shared/canvas-dimensions";
 import { getOverviewScreenFileIds } from "@shared/design-files";
@@ -17,7 +16,6 @@ import PromptPopover, {
 import { getDesignHostChannel } from "@/host/design-host-channel";
 import { figmaReferenceDirectives } from "@/lib/figma-attachment";
 import { patchPendingGeneration } from "@/lib/pending-generation";
-import { readGenerationAttemptBaseline } from "@/lib/read-generation-attempt-baseline";
 
 import type { EditorActiveScreenAndGeometry } from "../domains/use-editor-active-screen-and-geometry";
 import type { EditorCore } from "../domains/use-editor-core";
@@ -35,6 +33,7 @@ import {
   designVariantGenerationDirectives,
   designGenerationDirectives,
   designIntakeQuestionDirectives,
+  generationAttemptDirectives,
 } from "../generation-prompt-directives";
 import type { DesignData } from "../types";
 
@@ -156,12 +155,14 @@ export function renderPromptPopovers({
             setGenerationIssue(issue);
             throw new Error(issue);
           }
+          const generationAttemptId = crypto.randomUUID();
           const context = [
             `The user has design "${id}" (title: "${design.title}") open and wants to fill it with design files.`,
             `User request: "${prompt}"`,
             fileContext,
             "",
             ...generationDirectives,
+            ...generationAttemptDirectives(generationAttemptId),
             ...figmaReferenceDirectives(options.contextItems),
           ].join("\n");
           clearGenerationCompleteTimer();
@@ -172,10 +173,6 @@ export function renderPromptPopovers({
             effort: options.effort,
           };
           const startedAt = Date.now();
-          const generationAttemptBaseline =
-            getHostChat() === "desktop"
-              ? await readGenerationAttemptBaseline(id)
-              : undefined;
           const {
             attachments: _composerAttachments,
             designOptions,
@@ -190,7 +187,7 @@ export function renderPromptPopovers({
             attempt: 1,
             startedAt,
             outputBaselineFiles,
-            generationAttemptBaseline,
+            generationAttemptId,
           });
           setHasPendingGeneration(true);
           const runTabId = agentSubmit(prompt, context, {
@@ -209,7 +206,7 @@ export function renderPromptPopovers({
             attempt: 1,
             startedAt,
             outputBaselineFiles,
-            generationAttemptBaseline,
+            generationAttemptId,
           });
           handlePromptOpenChange(false);
         }}

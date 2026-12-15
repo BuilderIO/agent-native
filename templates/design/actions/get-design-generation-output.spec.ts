@@ -107,69 +107,43 @@ describe("get-design-generation-output", () => {
         resource: { data },
       });
 
-    it("returns the current marker for a fresh baseline read", async () => {
-      withData(JSON.stringify({ lastGenerationAttemptId: second }));
-
-      expect(
-        await getDesignGenerationOutput.run({
-          designId: "design-1",
-          readBaseline: true,
-        }),
-      ).toEqual({ status: "baseline", attemptId: second });
-      expect(mocks.getRunTurnRef).not.toHaveBeenCalled();
-    });
-
-    it("returns a null baseline when the design has no saved generation marker", async () => {
-      withData("{}");
-
-      expect(
-        await getDesignGenerationOutput.run({
-          designId: "design-1",
-          readBaseline: true,
-        }),
-      ).toEqual({ status: "baseline", attemptId: null });
-    });
-
-    it("confirms output when the marker moved past the baseline", async () => {
-      withData(JSON.stringify({ lastGenerationAttemptId: second }));
-
-      expect(
-        await getDesignGenerationOutput.run({
-          designId: "design-1",
-          baselineAttemptId: first,
-        }),
-      ).toEqual({ status: "has_output" });
-      expect(mocks.getRunTurnRef).not.toHaveBeenCalled();
-    });
-
-    it("confirms output for a first generation (empty baseline)", async () => {
+    it("confirms output when the marker is exactly the pending token", async () => {
       withData(JSON.stringify({ lastGenerationAttemptId: first }));
 
       expect(
         await getDesignGenerationOutput.run({
           designId: "design-1",
-          baselineAttemptId: "",
+          generationAttemptId: first,
         }),
       ).toEqual({ status: "has_output" });
+      expect(mocks.getRunTurnRef).not.toHaveBeenCalled();
     });
 
-    it("returns unknown when the marker did not move", async () => {
-      withData(JSON.stringify({ lastGenerationAttemptId: first }));
+    it("never turns an unrelated newer marker into output or no_output", async () => {
+      withData(JSON.stringify({ lastGenerationAttemptId: second }));
 
       expect(
         await getDesignGenerationOutput.run({
           designId: "design-1",
-          baselineAttemptId: first,
+          generationAttemptId: first,
         }),
       ).toEqual({ status: "unknown" });
     });
 
-    it("returns unknown for unreadable data, a bad baseline, or no baseline", async () => {
+    it("returns unknown for no marker, unreadable data, a bad token, or no token", async () => {
+      withData("{}");
+      expect(
+        await getDesignGenerationOutput.run({
+          designId: "design-1",
+          generationAttemptId: first,
+        }),
+      ).toEqual({ status: "unknown" });
+
       withData("{not json");
       expect(
         await getDesignGenerationOutput.run({
           designId: "design-1",
-          baselineAttemptId: first,
+          generationAttemptId: first,
         }),
       ).toEqual({ status: "unknown" });
 
@@ -177,7 +151,7 @@ describe("get-design-generation-output", () => {
       expect(
         await getDesignGenerationOutput.run({
           designId: "design-1",
-          baselineAttemptId: "not-an-attempt",
+          generationAttemptId: "not-an-attempt",
         }),
       ).toEqual({ status: "unknown" });
       expect(
@@ -191,32 +165,32 @@ describe("get-design-generation-output", () => {
       expect(
         await getDesignGenerationOutput.run({
           designId: "design-1",
-          baselineAttemptId: "",
+          generationAttemptId: first,
         }),
       ).toEqual({ status: "unknown" });
     });
 
     it("never judges a half-specified run by the marker", async () => {
-      withData(JSON.stringify({ lastGenerationAttemptId: second }));
-
-      expect(
-        await getDesignGenerationOutput.run({
-          designId: "design-1",
-          runId,
-          baselineAttemptId: first,
-        }),
-      ).toEqual({ status: "unknown" });
-    });
-
-    it("keeps the exact run path when both ids are present", async () => {
       withData(JSON.stringify({ lastGenerationAttemptId: first }));
 
       expect(
         await getDesignGenerationOutput.run({
           designId: "design-1",
           runId,
+          generationAttemptId: first,
+        }),
+      ).toEqual({ status: "unknown" });
+    });
+
+    it("keeps the exact run path when both ids are present", async () => {
+      withData(JSON.stringify({ lastGenerationAttemptId: second }));
+
+      expect(
+        await getDesignGenerationOutput.run({
+          designId: "design-1",
+          runId,
           turnId,
-          baselineAttemptId: first,
+          generationAttemptId: first,
         }),
       ).toEqual({ status: "has_output" });
     });

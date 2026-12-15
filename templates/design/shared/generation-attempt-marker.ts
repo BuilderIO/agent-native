@@ -38,14 +38,14 @@ export function readGenerationAttemptMarker(
 }
 
 /**
- * A changed valid marker proves output, but an unchanged marker does not rule
- * out output saved through another Design writer.
+ * Only the submission's own token proves its output; any other marker may
+ * belong to another tab or collaborator, so it stays unknown.
  */
 export function classifyGenerationAttemptMarker(
-  baselineAttemptId: string | null,
+  pendingAttemptId: string,
   current: GenerationAttemptMarker,
 ): DesignGenerationOutputStatus {
-  if (current.status !== "readable") return "unknown";
-  if (current.attemptId === null) return "unknown";
-  return current.attemptId === baselineAttemptId ? "unknown" : "has_output";
+  return current.status === "readable" && current.attemptId === pendingAttemptId
+    ? "has_output"
+    : "unknown";
 }

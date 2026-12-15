@@ -17,6 +17,7 @@ import {
   designGenerationDirectives,
   designTemplateRefinementDirectives,
   formatUploadedFileContext,
+  generationAttemptDirectives,
   imageAttachmentsFromUploadedFiles,
 } from "@/pages/design-editor/generation-prompt-directives";
 import type { DesignData } from "@/pages/design-editor/types";
@@ -41,7 +42,6 @@ export interface StartRetryGenerationArgs {
   invalidCanvasDimensionsMessage: string;
   id: string | undefined;
   outputBaselineFiles?: Array<{ id: string; contentHash: string }>;
-  generationAttemptBaseline?: string | null;
   previousRunTabId: string | null;
   retryInFlightRef: { current: boolean };
   trackActiveRun: (
@@ -76,7 +76,8 @@ export async function runStartRetryGeneration(
   mode: "manual" | "auto",
 ) {
   // A rerender or a Retry click while a status or context read is pending
-  // must not start a second submission of the same generation.
+  // must not start a second submission of the same generation. Nothing before
+  // this guard may await.
   if (args.retryInFlightRef.current) return;
   args.retryInFlightRef.current = true;
   try {
@@ -98,7 +99,6 @@ async function startRetryGeneration(
     invalidCanvasDimensionsMessage,
     id,
     outputBaselineFiles,
-    generationAttemptBaseline,
     previousRunTabId,
     trackActiveRun,
     setGenerationChatTabId,
@@ -164,6 +164,8 @@ async function startRetryGeneration(
     setRetryablePrompt(null);
     return;
   }
+  // One token per submission: a retry is a new submission, never the old one.
+  const generationAttemptId = crypto.randomUUID();
   const retryLine =
     mode === "auto"
       ? `(Automatically retrying attempt ${attempt} of ${MAX_GENERATION_ATTEMPTS} — the previous attempt did not complete.)`
@@ -198,6 +200,7 @@ async function startRetryGeneration(
     "",
     retryLine,
     ...generationDirectives,
+    ...generationAttemptDirectives(generationAttemptId),
     ...figmaReferenceDirectives(promptState.contextItems),
   ].join("\n");
   clearGenerationCompleteTimer();
@@ -217,7 +220,7 @@ async function startRetryGeneration(
     templateId: promptState.templateId,
     ...(outputBaselineFiles !== undefined ? { outputBaselineFiles } : {}),
     templateBaselineFiles: promptState.templateBaselineFiles,
-    generationAttemptBaseline,
+    generationAttemptId,
     attempt,
     startedAt,
   });
@@ -250,7 +253,7 @@ async function startRetryGeneration(
     templateId: promptState.templateId,
     ...(outputBaselineFiles !== undefined ? { outputBaselineFiles } : {}),
     templateBaselineFiles: promptState.templateBaselineFiles,
-    generationAttemptBaseline,
+    generationAttemptId,
     attempt,
     runTabId,
     startedAt,

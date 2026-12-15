@@ -23,7 +23,7 @@ import "../server/db/index.js";
 
 export default defineAction({
   description:
-    "Read whether one completed generation saved output, or capture the current Design generation marker for verification.",
+    "Read whether one completed generation turn saved output for a Design project.",
   schema: z.object({
     designId: z.string().min(1).describe("Design project ID."),
     runId: z
@@ -36,55 +36,30 @@ export default defineAction({
       .min(1)
       .optional()
       .describe("Stable turn ID for that run."),
-    baselineAttemptId: z
+    generationAttemptId: z
       .string()
       .max(128)
       .optional()
       .describe(
-        "Only when runId and turnId are absent: the design's generation attempt marker when the run was submitted, or an empty string when it had none.",
-      ),
-    readBaseline: z
-      .boolean()
-      .optional()
-      .describe(
-        "When true, return the current marker instead of checking output.",
+        "Only when runId and turnId are absent: the submission token the run was told to pass to generate-design.",
       ),
   }),
   http: { method: "GET" },
   readOnly: true,
   agentTool: false,
   uiOnly: true,
-  run: async ({ designId, runId, turnId, baselineAttemptId, readBaseline }) => {
+  run: async ({ designId, runId, turnId, generationAttemptId }) => {
     try {
       const access = await resolveAccess("design", designId);
       if (!access) return { status: "unknown" as const };
 
-      if (
-        readBaseline === true &&
-        runId === undefined &&
-        turnId === undefined
-      ) {
-        const marker = readGenerationAttemptMarker(
-          (access.resource as { data?: unknown } | null)?.data,
-        );
-        return marker.status === "readable"
-          ? { status: "baseline" as const, attemptId: marker.attemptId }
-          : { status: "unknown" as const };
-      }
-
       if (runId === undefined && turnId === undefined) {
-        if (baselineAttemptId === undefined) {
-          return { status: "unknown" as const };
-        }
-        if (
-          baselineAttemptId !== "" &&
-          !isDesignGenerationAttemptId(baselineAttemptId)
-        ) {
+        if (!isDesignGenerationAttemptId(generationAttemptId)) {
           return { status: "unknown" as const };
         }
         return {
           status: classifyGenerationAttemptMarker(
-            baselineAttemptId === "" ? null : baselineAttemptId,
+            generationAttemptId,
             readGenerationAttemptMarker(
               (access.resource as { data?: unknown } | null)?.data,
             ),

@@ -3,7 +3,6 @@ import { type PromptComposerSubmitOptions } from "@agent-native/toolkit/app/chat
 import { isBoardFile } from "@shared/board-file";
 import { normalizedDesignFileType } from "@shared/design-files";
 import type { DesignHarnessOptions } from "@shared/design-harness/options";
-import { readGenerationAttemptMarker } from "@shared/generation-attempt-marker";
 import { sourceContentHash } from "@shared/source-workspace";
 
 import type { UploadedFile } from "@/components/editor/PromptDialog";
@@ -36,18 +35,10 @@ export interface PendingGeneration {
   outputBaselineFiles?: Array<{ id: string; contentHash: string }>;
   templateBaselineFiles?: Array<{ id: string; contentHash: string }>;
   /**
-   * The design's generation attempt marker when this run was submitted: `null`
-   * for none, absent when it could not be read.
+   * The token this submission asked `generate-design` to record, minted once per
+   * submission. A resume reuses it; only a new submission mints another.
    */
-  generationAttemptBaseline?: string | null;
-}
-
-/** The marker to persist as a baseline, or `undefined` when `data` is unreadable. */
-export function generationAttemptBaselineFromDesignData(
-  data: unknown,
-): string | null | undefined {
-  const marker = readGenerationAttemptMarker(data);
-  return marker.status === "readable" ? marker.attemptId : undefined;
+  generationAttemptId?: string;
 }
 
 export interface PreviousRunBaseline {

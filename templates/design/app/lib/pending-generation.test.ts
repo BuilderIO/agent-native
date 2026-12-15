@@ -5,7 +5,6 @@ import { MissingVisualImagePayloadError } from "@/lib/chat-image-attachments";
 
 import {
   failPendingGenerationForMissingImagePayload,
-  generationAttemptBaselineFromDesignData,
   generationOutputFiles,
   hasPendingGenerationOutput,
   isPendingGenerationStale,
@@ -22,20 +21,8 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe("generation attempt baseline", () => {
-  it("keeps no marker (null) distinct from an unreadable one (undefined)", () => {
-    expect(generationAttemptBaselineFromDesignData(null)).toBeNull();
-    expect(generationAttemptBaselineFromDesignData("{}")).toBeNull();
-    expect(
-      generationAttemptBaselineFromDesignData(
-        JSON.stringify({ lastGenerationAttemptId: "attempt_1234567890abcdef" }),
-      ),
-    ).toBe("attempt_1234567890abcdef");
-    expect(generationAttemptBaselineFromDesignData(undefined)).toBeUndefined();
-    expect(generationAttemptBaselineFromDesignData("{broken")).toBeUndefined();
-  });
-
-  it("survives the pending record as null", () => {
+describe("generation attempt token", () => {
+  it("survives the pending record so a resume reuses it", () => {
     const values = new Map<string, string>();
     vi.stubGlobal("window", {
       sessionStorage: {
@@ -46,11 +33,11 @@ describe("generation attempt baseline", () => {
     });
     writePendingGeneration("design-new", {
       prompt: "First design",
-      generationAttemptBaseline: null,
+      generationAttemptId: "attempt_1234567890abcdef",
     });
-    expect(
-      readPendingGeneration("design-new")?.generationAttemptBaseline,
-    ).toBeNull();
+    expect(readPendingGeneration("design-new")?.generationAttemptId).toBe(
+      "attempt_1234567890abcdef",
+    );
   });
 });
 

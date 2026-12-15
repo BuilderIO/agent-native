@@ -49,27 +49,21 @@ describe("classifyGenerationAttemptMarker", () => {
   const readable = (attemptId: string | null) =>
     ({ status: "readable", attemptId }) as const;
 
-  it("confirms output only when the marker moved", () => {
-    expect(classifyGenerationAttemptMarker(null, readable(first))).toBe(
-      "has_output",
-    );
-    expect(classifyGenerationAttemptMarker(first, readable(second))).toBe(
-      "has_output",
-    );
+  it("confirms output only when the marker is the pending token", () => {
     expect(classifyGenerationAttemptMarker(first, readable(first))).toBe(
-      "unknown",
-    );
-    expect(classifyGenerationAttemptMarker(null, readable(null))).toBe(
-      "unknown",
+      "has_output",
     );
   });
 
-  it("stays unknown when the evidence is missing or went backwards", () => {
-    expect(
-      classifyGenerationAttemptMarker(first, { status: "unreadable" }),
-    ).toBe("unknown");
+  it("stays unknown for an unrelated, missing, or unreadable marker", () => {
+    expect(classifyGenerationAttemptMarker(first, readable(second))).toBe(
+      "unknown",
+    );
     expect(classifyGenerationAttemptMarker(first, readable(null))).toBe(
       "unknown",
     );
+    expect(
+      classifyGenerationAttemptMarker(first, { status: "unreadable" }),
+    ).toBe("unknown");
   });
 });

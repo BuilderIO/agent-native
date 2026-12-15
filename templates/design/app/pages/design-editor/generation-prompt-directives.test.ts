@@ -16,9 +16,19 @@ import {
   designIntakeQuestionDirectives,
   designTemplateRefinementDirectives,
   designVariantGenerationDirectives,
+  generationAttemptDirectives,
   structuralReferenceDirectives,
   variantContentDirective,
 } from "./generation-prompt-directives";
+
+describe("generationAttemptDirectives", () => {
+  it("tells the agent to pass the exact token, and says nothing without one", () => {
+    expect(
+      generationAttemptDirectives("token-1234567890abcdef").join("\n"),
+    ).toContain('`generationAttemptId="token-1234567890abcdef"`');
+    expect(generationAttemptDirectives(undefined)).toEqual([]);
+  });
+});
 
 describe("imageAttachmentsFromUploadedFiles", () => {
   it("requires a visual payload for every attached image", () => {

@@ -757,7 +757,9 @@ export function useAgentGenerating(options: UseAgentGeneratingOptions = {}) {
       activeTabIdRef.current = tabId;
       setGenerating(true);
       generationIdlePollCountRef.current = 0;
-      generationRunObservedRef.current = false;
+      generationRunObservedRef.current =
+        trackOptions.resumingStoredRun === true &&
+        trackOptions.hostManaged === true;
       resumingStoredRunRef.current = trackOptions.resumingStoredRun === true;
       hostManagedRef.current = trackOptions.hostManaged === true;
       storedRunIdlePollCountRef.current = 0;
@@ -810,10 +812,21 @@ export function useAgentGenerating(options: UseAgentGeneratingOptions = {}) {
             startGenerationTimeout(eventTabId);
             return;
           }
-          // An idle report before the host reported this run is the previous run's.
-          if (!generationRunObservedRef.current) return;
+          if (!generationRunObservedRef.current) {
+            if (detail.reason === "start_failed") {
+              callbacksRef.current.onFailed?.(eventTabId);
+              reset();
+            }
+            return;
+          }
           if (detail.reason === "stopped") {
             callbacksRef.current.onStopped?.(eventTabId);
+          } else if (
+            detail.reason === "run.failed" ||
+            detail.reason === "run.cancelled" ||
+            detail.reason === "start_failed"
+          ) {
+            callbacksRef.current.onFailed?.(eventTabId);
           } else {
             callbacksRef.current.onComplete?.(eventTabId);
           }

@@ -149,6 +149,79 @@ describe("useAgentGenerating", () => {
       await cleanup();
     });
 
+    it("completes a resumed run when the host's first state is already idle", async () => {
+      mocks.hostChat.current = "desktop";
+      const handlers = {
+        onComplete: vi.fn(),
+        onStale: vi.fn(),
+        onStopped: vi.fn(),
+      };
+      const container = document.createElement("div");
+      document.body.appendChild(container);
+      const root = createRoot(container);
+      await act(async () => {
+        root.render(<Probe {...handlers} />);
+      });
+      await act(async () => {
+        latest!.track("design-tab", {
+          resumingStoredRun: true,
+          hostManaged: true,
+        });
+        chatRunning({ isRunning: false, tabId: "design-tab" });
+      });
+
+      expect(handlers.onComplete).toHaveBeenCalledWith("design-tab");
+      expect(latest!.generating).toBe(false);
+      await act(async () => root.unmount());
+      container.remove();
+    });
+
+    it.each(["run.failed", "run.cancelled"])(
+      "routes the host's %s report to failure",
+      async (reason) => {
+        mocks.hostChat.current = "desktop";
+        const handlers = {
+          onComplete: vi.fn(),
+          onFailed: vi.fn(),
+          onStale: vi.fn(),
+          onStopped: vi.fn(),
+        };
+        const { cleanup } = await mount(handlers);
+
+        await act(async () => {
+          chatRunning({ isRunning: true, tabId: "design-tab" });
+          chatRunning({ isRunning: false, tabId: "design-tab", reason });
+        });
+
+        expect(handlers.onFailed).toHaveBeenCalledWith("design-tab");
+        expect(handlers.onComplete).not.toHaveBeenCalled();
+        await cleanup();
+      },
+    );
+
+    it("routes a host start failure before running to failure", async () => {
+      mocks.hostChat.current = "desktop";
+      const handlers = {
+        onComplete: vi.fn(),
+        onFailed: vi.fn(),
+        onStale: vi.fn(),
+        onStopped: vi.fn(),
+      };
+      const { cleanup } = await mount(handlers);
+
+      await act(async () => {
+        chatRunning({
+          isRunning: false,
+          tabId: "design-tab",
+          reason: "start_failed",
+        });
+      });
+
+      expect(handlers.onFailed).toHaveBeenCalledWith("design-tab");
+      expect(handlers.onComplete).not.toHaveBeenCalled();
+      await cleanup();
+    });
+
     it("ignores an idle report from before the host reported this run, and other tabs", async () => {
       mocks.hostChat.current = "desktop";
       const handlers = {

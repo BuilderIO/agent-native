@@ -55,7 +55,10 @@ import {
 import { parseDesignDataBlob } from "../shared/full-app.js";
 import { GENERATION_ATTEMPT_MARKER_KEY } from "../shared/generation-attempt-marker.js";
 import { designOutputWriteReceipt } from "../shared/generation-output-receipt.js";
-import { DESIGN_GENERATION_ATTEMPT_QUERY_PARAM } from "../shared/generation-provenance.js";
+import {
+  DESIGN_GENERATION_ATTEMPT_QUERY_PARAM,
+  isDesignGenerationAttemptId,
+} from "../shared/generation-provenance.js";
 import {
   designGenerationSessionKey,
   type DesignGenerationSession,
@@ -420,6 +423,16 @@ const fixedCanvasField = z
       "changes nothing.",
   );
 
+const generationAttemptIdField = z
+  .string()
+  .refine(isDesignGenerationAttemptId, {
+    message: "generationAttemptId must be 16-128 letters, digits, - or _.",
+  })
+  .optional()
+  .describe(
+    "The `generationAttemptId` token the user's request gave for this submission. Pass it exactly as given; leave it out when none was given.",
+  );
+
 // Strings are still accepted for the CLI and older callers. A failure names the
 // field: the SyntaxError alone reports only a position.
 const jsonField = (name: string) => (value: unknown, ctx: z.RefinementCtx) => {
@@ -487,6 +500,7 @@ const generateDesignAction = defineAction({
     primaryViewport: primaryViewportField,
     devices: devicesField,
     fixedCanvas: fixedCanvasField,
+    generationAttemptId: generationAttemptIdField,
   }),
   agentInputSchema: z.object({
     designId: designIdField,
@@ -498,6 +512,7 @@ const generateDesignAction = defineAction({
     primaryViewport: primaryViewportField,
     devices: devicesField,
     fixedCanvas: fixedCanvasField,
+    generationAttemptId: generationAttemptIdField,
   }),
   mcpApp: {
     compactCatalog: true,
@@ -561,6 +576,8 @@ const generateDesignAction = defineAction({
       ),
     );
     const generationAttemptId = attempt.id;
+    // The UI's submission token, when it gave one, is what the marker records.
+    const markerAttemptId = input.generationAttemptId ?? generationAttemptId;
     attempt.start({
       designId,
       generationPath: fillsPlannedScreen ? "screens" : "generate_design",
@@ -1006,7 +1023,7 @@ const generateDesignAction = defineAction({
           generatedAt: now,
           fileCount: files.length,
           ...(savedFiles.length > 0
-            ? { [GENERATION_ATTEMPT_MARKER_KEY]: generationAttemptId }
+            ? { [GENERATION_ATTEMPT_MARKER_KEY]: markerAttemptId }
             : {}),
         };
         if (normalizedTweaks !== undefined) {
@@ -1523,7 +1540,7 @@ const generateDesignAction = defineAction({
           current.generatedAt !== now ||
           current.fileCount !== files.length ||
           (savedFiles.length > 0 &&
-            current[GENERATION_ATTEMPT_MARKER_KEY] !== generationAttemptId) ||
+            current[GENERATION_ATTEMPT_MARKER_KEY] !== markerAttemptId) ||
           (normalizedTweaks !== undefined &&
             !jsonValuesEqual(current.tweaks, normalizedTweaks))
         ) {
