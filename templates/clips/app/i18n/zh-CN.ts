@@ -1209,6 +1209,9 @@ const messages = {
     clear: "清除筛选条件",
   },
   libraryGrid: {
+    addToSpace: "添加到空间",
+    addedToSpace: "已将 {{count}} 项添加到空间",
+    addToSpaceFailed: "未能将 {{count}} 项添加到空间",
     spaceRoot: "空间根目录",
     libraryRoot: "资料库根目录",
     engagement: "互动",
