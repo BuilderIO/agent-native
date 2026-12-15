@@ -486,13 +486,14 @@ describe("DownloadPage", () => {
         },
       ],
     };
-    fetchMock.mockImplementation(async (input: string) => ({
+    fetchMock.mockResolvedValueOnce({
       ok: true,
-      json: async () =>
-        input.includes("channel=nightly")
-          ? nightlyBothManifest
-          : productionManifest,
-    }));
+      json: async () => productionManifest,
+    });
+    fetchMock.mockResolvedValueOnce({
+      ok: true,
+      json: async () => nightlyBothManifest,
+    });
     render(<DownloadPage />);
     await screen.findByRole("link", { name: "Download for Apple Silicon" });
     fireEvent.click(screen.getByRole("radio", { name: "Nightly" }));

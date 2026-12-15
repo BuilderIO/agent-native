@@ -425,7 +425,7 @@ export default function DownloadPage() {
       : !manifest
         ? t("downloadPage.checkingRelease")
         : null;
-  const fallbackOption = macOptions[0] ?? null;
+  const fallbackOption = macOptions.at(0) ?? null;
   const primaryLabel = fallbackOption
     ? t(fallbackOption.primaryLabelKey)
     : mountResolutionError
