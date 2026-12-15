@@ -5,9 +5,6 @@ import { pathToFileURL } from "node:url";
 
 const DIRECTIVE = /(?:\/\/|\/?\*+)\s*@vitest-environment\s+happy-dom\b/;
 
-// Only happy-dom is guarded. clips, content, design and slides also have
-// `@vitest-environment jsdom` tests and declare no jsdom; that is a known
-// follow-up (the lockfile's jsdom entries are peer-suffixed, so not hand-edited).
 function main(): void {
   const root = path.resolve(import.meta.dirname, "..");
   const files = execFileSync(
