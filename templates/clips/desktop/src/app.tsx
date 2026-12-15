@@ -42,6 +42,7 @@ import {
   useState,
 } from "react";
 
+import { MuteWhileDictatingRow } from "@/components/settings/MuteWhileDictatingRow";
 import {
   SettingsActionButton,
   SettingsChoicePopover,
@@ -9867,16 +9868,9 @@ function Setup({
                   />
                 }
               />
-              <SettingsRow
-                label="Mute sound while dictating"
-                description="Mutes music and videos while you speak"
-                control={
-                  <SettingsSwitch
-                    checked={voiceDimAudioEnabled}
-                    onCheckedChange={setVoiceDimAudioEnabled}
-                    label="Mute sound while dictating"
-                  />
-                }
+              <MuteWhileDictatingRow
+                checked={voiceDimAudioEnabled}
+                onCheckedChange={setVoiceDimAudioEnabled}
               />
             </>
           ) : null}
