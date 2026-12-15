@@ -2674,6 +2674,43 @@ describe("integration webhook handler engine resolution", () => {
       expect(getThreadMappingMock).not.toHaveBeenCalled();
     });
 
+    it("keeps a stalled approval's own history text in the delivery it stages", async () => {
+      getIntegrationCampaignForTaskMock.mockResolvedValueOnce(campaign);
+      claimIntegrationCampaignMock.mockResolvedValueOnce({
+        kind: "stalled",
+        campaign,
+      });
+      claimIntegrationCampaignDeliveryForTaskMock.mockResolvedValueOnce(
+        campaign,
+      );
+      getA2AContinuationTaskOutcomeMock.mockResolvedValueOnce("missing");
+      const approvalText =
+        "The requester approved the pending action. Continue the task.";
+
+      await processLostTask(
+        {},
+        {
+          payload: JSON.stringify({
+            incoming: {
+              platform: "slack",
+              externalThreadId: "slack-thread",
+              text: approvalText,
+              files: [{ id: "F-pinned", name: "pinned-plan.pdf" }],
+              approvedToolCalls: ["approval-key"],
+              platformContext: { eventId: "control:control-1" },
+              timestamp: 1001,
+            },
+            userHistoryText: approvalText,
+          }),
+        },
+      );
+
+      const staged = JSON.parse(
+        stageTaskDeliveryPayloadMock.mock.calls[0]?.[1],
+      );
+      expect(staged.userHistoryText).toBe(approvalText);
+    });
+
     it.each([
       { a2aOutcome: "active", status: "campaign-pending", finishes: 0 },
       { a2aOutcome: "terminal-delivered", status: "completed", finishes: 1 },
