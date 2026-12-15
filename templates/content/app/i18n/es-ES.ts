@@ -1088,6 +1088,8 @@ const editor = {
     imageAdded: "Imagen agregada",
     imagesAdded: "Imágenes agregadas",
     imageBroken: "No se pudo cargar la imagen",
+    audioBroken: "No se pudo cargar el audio",
+    videoBroken: "No se pudo cargar el vídeo",
     imageCopied: "Imagen copiada.",
     imageDownloadStarted: "Se inició la descarga de la imagen.",
     imageLinkHint: "Funciona con cualquier imagen de la web.",
@@ -1518,10 +1520,13 @@ const rawLiterals = {
   publicDocument: {
     chat: "Chat",
     freeAndOpenSource: "Gratis y de código abierto en GitHub",
+    openToRead: "Abre esta página en Content para leerla.",
     pagePath: "Ruta de la página",
     privateDescription:
       "Pide al propietario que lo comparta con tu cuenta o espacio de trabajo antes de abrir este enlace.",
     privateTitle: "Este documento es privado",
+    restInContent:
+      "Este es el comienzo de la página. El resto está en Content.",
     signIn: "Iniciar sesión",
     signUp: "Registrarse",
     signUpFree: "Regístrate gratis",

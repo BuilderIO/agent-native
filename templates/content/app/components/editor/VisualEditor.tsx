@@ -2035,6 +2035,8 @@ interface VisualEditorProps {
   localFilePath?: string | null;
   referenceDepth?: number;
   drawDiagrams?: boolean;
+  /** Off, interactive HTML blocks show their source, with no Run. */
+  drawInteractiveHtml?: boolean;
   runInteractiveHtml?: boolean;
   onComment?: (
     quotedText: string,
@@ -2521,6 +2523,7 @@ interface VisualEditorExtensionOptions {
   localFilePath?: string | null;
   referenceDepth?: number;
   drawDiagrams?: boolean;
+  drawInteractiveHtml?: boolean;
   emptyBlockPlaceholder?: string;
   emptyDocumentPlaceholder?: () => string | null;
   onMediaSourceCommitted?: (
@@ -3596,6 +3599,7 @@ export function createVisualEditorExtensions({
   localFilePath,
   referenceDepth = 0,
   drawDiagrams = true,
+  drawInteractiveHtml = true,
   emptyBlockPlaceholder = DEFAULT_EMPTY_BLOCK_PLACEHOLDER,
   emptyDocumentPlaceholder,
   onMediaSourceCommitted,
@@ -3630,7 +3634,7 @@ export function createVisualEditorExtensions({
       CompatibleCode,
       EmptyLineParagraph,
       NotionBlockquote,
-      DrawingCodeBlock.configure({ drawDiagrams }),
+      DrawingCodeBlock.configure({ drawDiagrams, drawInteractiveHtml }),
       VisualEditorPlaceholder.configure({
         emptyBlockPlaceholder,
         emptyDocumentPlaceholder,
@@ -4087,6 +4091,7 @@ export function VisualEditor({
   localFilePath,
   referenceDepth,
   drawDiagrams = true,
+  drawInteractiveHtml = true,
   runInteractiveHtml = false,
   onComment,
   onSuggestEdit,
@@ -4659,6 +4664,7 @@ export function VisualEditor({
         localFilePath,
         referenceDepth,
         drawDiagrams,
+        drawInteractiveHtml,
         emptyBlockPlaceholder: t("editor.emptyBlockPlaceholder"),
         emptyDocumentPlaceholder: getEmptyDocumentPlaceholder,
         onMediaSourceCommitted,
@@ -4747,6 +4753,7 @@ export function VisualEditor({
       localFilePath,
       referenceDepth,
       drawDiagrams,
+      drawInteractiveHtml,
       t,
       getEmptyDocumentPlaceholder,
       onMediaSourceCommitted,
