@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   getMissingDefaultPlugins: vi.fn(async () => [] as string[]),
+  getSettingGate: null as Promise<void> | null,
   settings: new Map<string, Record<string, unknown>>(),
   track: vi.fn(),
 }));
@@ -23,7 +24,12 @@ vi.mock("./better-auth-instance.js", async (importOriginal) => ({
 
 vi.mock("../settings/store.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../settings/store.js")>()),
-  getSetting: async (key: string) => mocks.settings.get(key) ?? null,
+  getSetting: async (key: string) => {
+    if (key === "persisted-env-vars" && mocks.getSettingGate) {
+      await mocks.getSettingGate;
+    }
+    return mocks.settings.get(key) ?? null;
+  },
   putSetting: async (key: string, value: Record<string, unknown>) => {
     mocks.settings.set(key, value);
   },
@@ -59,6 +65,7 @@ import {
 describe("createCoreRoutesPlugin Builder signup cold-start readiness", () => {
   beforeEach(() => {
     mocks.settings.clear();
+    mocks.getSettingGate = null;
     mocks.track.mockReset();
     mocks.getMissingDefaultPlugins.mockReset();
     resetAppConfigForTests();
@@ -88,6 +95,8 @@ describe("createCoreRoutesPlugin Builder signup cold-start readiness", () => {
   }
 
   it("holds a cold-start signup request until the route is mounted instead of answering 404", async () => {
+    await createCoreRoutesPlugin()({ h3: createApp() });
+
     let releaseBootstrap!: () => void;
     const bootstrapGate = new Promise<void>((resolve) => {
       releaseBootstrap = resolve;
@@ -96,6 +105,7 @@ describe("createCoreRoutesPlugin Builder signup cold-start readiness", () => {
       await bootstrapGate;
       return [];
     });
+    mocks.getSettingGate = bootstrapGate;
 
     const h3 = createApp();
     const nitroApp = { h3 };
