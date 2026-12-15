@@ -1025,3 +1025,39 @@ export const captureMarkers = table("clips_capture_markers", {
   mediaTimeMs: real("media_time_ms"),
   uncertaintyMs: real("uncertainty_ms"),
 });
+
+/**
+ * One row per server stitch (`stitch-recordings` without a videoUrl), keyed by
+ * the destination recording. The post-finalize worker runs it under the lease
+ * `stitch:<recordingId>` in `clips_backfill_leases`, so a stitch whose worker
+ * died is picked up again, and admission counts these rows to bound queued
+ * work.
+ */
+export const stitchJobs = table(
+  "clips_stitch_jobs",
+  {
+    recordingId: text("recording_id").primaryKey(),
+    ownerEmail: text("owner_email").notNull(),
+    orgId: text("org_id"),
+    sourceIdsJson: text("source_ids_json").notNull(),
+    /** The destination's upload provider when the stitch was accepted. */
+    storageProviderId: text("storage_provider_id"),
+    state: text("state", {
+      enum: ["queued", "running", "ready", "failed"],
+    }).notNull(),
+    attempts: integer("attempts").notNull().default(0),
+    lastError: text("last_error"),
+    createdAt: text("created_at").notNull().default(now()),
+    updatedAt: text("updated_at").notNull().default(now()),
+  },
+  (job) => ({
+    stateCreatedIndex: index("clips_stitch_jobs_state_created_idx").on(
+      job.state,
+      job.createdAt,
+    ),
+    ownerStateIndex: index("clips_stitch_jobs_owner_state_idx").on(
+      job.ownerEmail,
+      job.state,
+    ),
+  }),
+);

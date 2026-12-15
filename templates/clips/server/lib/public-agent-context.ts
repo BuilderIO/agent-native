@@ -1181,6 +1181,8 @@ async function fetchOwnStorageMediaAsOwner(
     recordingId: string;
     ownerEmail: string;
     orgId: string | null | undefined;
+    timeoutMs: number;
+    signal: AbortSignal | undefined;
   },
 ): Promise<Response | null> {
   try {
@@ -1193,7 +1195,8 @@ async function fetchOwnStorageMediaAsOwner(
         fetchS3ObjectByUrl(videoUrl, {
           recordingId: owner.recordingId,
           storageMode: "own",
-          timeoutMs: 30_000,
+          timeoutMs: owner.timeoutMs,
+          ...(owner.signal ? { signal: owner.signal } : {}),
         }),
     );
     if (response?.ok) return response;
@@ -1215,8 +1218,19 @@ export async function fetchRecordingMediaResponse(
     storageMode?: "own" | "hosted" | null;
     ownerEmail?: string;
     orgId?: string | null;
+    /**
+     * A whole-transfer budget for callers that stream the full body, which
+     * the default 30-second timeout would cut off. Pair it with `signal` for
+     * a stall timeout.
+     */
+    timeoutMs?: number;
+    signal?: AbortSignal;
   } = {},
 ): Promise<Response> {
+  const timeoutMs = options.timeoutMs ?? 30_000;
+  const signal = options.signal
+    ? AbortSignal.any([options.signal, AbortSignal.timeout(timeoutMs)])
+    : AbortSignal.timeout(timeoutMs);
   if (options.storageMode === "hosted") {
     if (!options.recordingId) {
       throw new RecordingMediaFetchError(
@@ -1229,7 +1243,8 @@ export async function fetchRecordingMediaResponse(
       response = await fetchS3ObjectByUrl(videoUrl, {
         recordingId: options.recordingId,
         storageMode: "hosted",
-        timeoutMs: 30_000,
+        timeoutMs,
+        ...(options.signal ? { signal: options.signal } : {}),
       });
     } catch (error) {
       throw sanitizeRecordingMediaError(error);
@@ -1259,6 +1274,8 @@ export async function fetchRecordingMediaResponse(
       recordingId: options.recordingId,
       ownerEmail: options.ownerEmail,
       orgId: options.orgId,
+      timeoutMs,
+      signal: options.signal,
     });
     if (signed) return signed;
   }
@@ -1278,12 +1295,8 @@ export async function fetchRecordingMediaResponse(
   let response: Response;
   try {
     response = isAppRelativeUrl
-      ? await fetch(resolvedVideoUrl, { signal: AbortSignal.timeout(30_000) })
-      : await ssrfSafeFetch(
-          resolvedVideoUrl,
-          { signal: AbortSignal.timeout(30_000) },
-          { maxRedirects: 3 },
-        );
+      ? await fetch(resolvedVideoUrl, { signal })
+      : await ssrfSafeFetch(resolvedVideoUrl, { signal }, { maxRedirects: 3 });
   } catch (err) {
     throw new RecordingMediaFetchError(
       messageForMediaFetchError(err),
