@@ -138,11 +138,10 @@ export default {
     loadError: "Checkliste konnte nicht geladen werden",
     retry: "Erneut versuchen",
     steps: {
-      createDesign: "Erstelle dein erstes Design",
-      useRealData: "Nutze deine echten Daten",
+      buildApp: "Erstelle deine erste App",
+      makeEdits: "Nimm deine ersten Änderungen vor",
       shareFeedback: "Für Feedback teilen",
       inviteTeammate: "Teammitglied einladen",
-      saveTemplate: "Design als Vorlage speichern",
     },
   },
   settings: {

@@ -65,11 +65,10 @@ export default {
     loadError: "Couldn't load your checklist",
     retry: "Retry",
     steps: {
-      createDesign: "Create your first design",
-      useRealData: "Use your real data",
+      buildApp: "Build your first app",
+      makeEdits: "Make your first edits",
       shareFeedback: "Share for feedback",
       inviteTeammate: "Invite a teammate",
-      saveTemplate: "Save a design as a template",
     },
   },
   settings: {

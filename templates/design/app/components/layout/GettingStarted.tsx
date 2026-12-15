@@ -4,11 +4,10 @@ import { useMemo } from "react";
 import { Link } from "react-router";
 
 const GETTING_STARTED_STEP_KEYS = {
-  "create-design": "createDesign",
-  "use-real-data": "useRealData",
+  "build-app": "buildApp",
+  "make-edits": "makeEdits",
   "share-feedback": "shareFeedback",
   "invite-teammate": "inviteTeammate",
-  "save-template": "saveTemplate",
 } as const;
 
 export function GettingStarted({ className }: { className?: string }) {

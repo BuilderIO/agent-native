@@ -136,11 +136,10 @@ export default {
     loadError: "チェックリストを読み込めませんでした",
     retry: "再試行",
     steps: {
-      createDesign: "最初のデザインを作成",
-      useRealData: "実際のデータを使う",
+      buildApp: "最初のアプリを作成",
+      makeEdits: "最初の編集を行う",
       shareFeedback: "フィードバックのために共有",
       inviteTeammate: "チームメイトを招待",
-      saveTemplate: "デザインをテンプレートとして保存",
     },
   },
   settings: {

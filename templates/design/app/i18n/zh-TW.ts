@@ -130,11 +130,10 @@ export default {
     loadError: "無法載入清單",
     retry: "重試",
     steps: {
-      createDesign: "建立你的第一個設計",
-      useRealData: "使用你的真實資料",
+      buildApp: "建立你的第一個應用程式",
+      makeEdits: "進行首次編輯",
       shareFeedback: "分享以取得意見回饋",
       inviteTeammate: "邀請隊友",
-      saveTemplate: "將設計儲存為範本",
     },
   },
   settings: {

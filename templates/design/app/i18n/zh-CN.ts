@@ -130,11 +130,10 @@ export default {
     loadError: "无法加载清单",
     retry: "重试",
     steps: {
-      createDesign: "创建你的第一个设计",
-      useRealData: "使用你的真实数据",
+      buildApp: "构建你的第一个应用",
+      makeEdits: "进行首次编辑",
       shareFeedback: "分享以获取反馈",
       inviteTeammate: "邀请队友",
-      saveTemplate: "将设计保存为模板",
     },
   },
   settings: {
