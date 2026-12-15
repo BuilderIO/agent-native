@@ -103,6 +103,7 @@ describe("Getting started completion", () => {
     ]);
   });
 
+  // oracle-change: checklist steps create-design, use-real-data and save-template were removed
   it("counts only apps the user owns", async () => {
     await insert(
       `INSERT INTO an_studio_apps VALUES ('d1', 'other@example.com')`,
