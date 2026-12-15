@@ -59,9 +59,10 @@ function evaluate() {
   const boxes = list.map((entry) => entry.el.getBoundingClientRect());
   const { innerWidth: width, innerHeight: height } = window;
   let winner: Entry | undefined;
-  if (claimed && entries.has(claimed)) {
+  if (claimed) {
     const box = boxes[list.indexOf(claimed)];
-    if (visibleShare(box, width, height) >= MIN_VISIBLE) winner = claimed;
+    if (box && visibleShare(box, width, height) >= MIN_VISIBLE)
+      winner = claimed;
   }
   if (!winner) {
     claimed = null;
