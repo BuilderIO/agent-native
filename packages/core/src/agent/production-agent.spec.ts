@@ -13,7 +13,7 @@ import {
 } from "@agent-native/agentkit/protocol";
 import { mockEvent } from "h3";
 import sharp from "sharp";
-import { describe, expect, it, onTestFinished, vi } from "vitest";
+import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { z } from "zod";
 
 import { actionArgumentsHash } from "../action-arguments-identity.js";
@@ -18486,6 +18486,11 @@ describe("runAgentLoop", () => {
   });
 
   describe("provider-api-request POST retries", () => {
+    // provider-api-request sends with stored credentials, so it needs a caller.
+    beforeEach(() => {
+      vi.stubEnv("AGENT_USER_EMAIL", "owner@example.com");
+      return () => vi.unstubAllEnvs();
+    });
     const providerRequestAction = (
       executeRequest: (args: unknown) => Promise<unknown>,
     ): ActionEntry => ({

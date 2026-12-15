@@ -48,6 +48,7 @@ vi.mock("../server/auth.js", () => ({
 vi.mock("../server/loopback.js", () => ({
   isLoopbackRequest: (event: { headers?: Record<string, string> }) =>
     isLoopbackRequestMock(event),
+  isPublicDevContainer: () => false,
 }));
 
 const listOrgMembershipsForEventMock = vi.fn(

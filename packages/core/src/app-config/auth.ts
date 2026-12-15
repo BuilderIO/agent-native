@@ -15,7 +15,7 @@ export const authConfig = z.object({
   }),
   allowBuilderPreviewLocalDev: z.boolean().default(false).meta({
     env: "AGENT_NATIVE_ALLOW_BUILDER_PREVIEW_LOCAL_DEV",
-    doc: "Enable local development conveniences (local-dev sign-in, the automatic dev account, and dev agent tools) when running in a Builder cloud dev container. Ignored in production.",
+    doc: "Enable local development conveniences (local-dev sign-in, the automatic dev account, and dev agent tools) when running in a Builder cloud dev container. Ignored in production. It never lets the dev identity hold credentials or run privileged operations: the container's public preview proxy makes every visitor look local.",
   }),
   disableDesktopSsoFallbackInDevelopment: z.boolean().default(false).meta({
     env: "AGENT_NATIVE_DISABLE_DESKTOP_SSO_FALLBACK",

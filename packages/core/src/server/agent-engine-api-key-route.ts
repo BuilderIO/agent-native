@@ -40,6 +40,10 @@ import {
 } from "./credential-provider.js";
 import { readBody } from "./h3-helpers.js";
 import {
+  PRIVILEGED_OPERATION_REFUSED_MESSAGE,
+  refusesPrivilegedOperation,
+} from "./privileged-operation.js";
+import {
   PERSONAL_PROVIDER_KEYS_RESTRICTED_ERROR_CODE,
   resolvePersonalProviderKeySaveDenial,
 } from "./personal-provider-key-policy.js";
@@ -268,6 +272,13 @@ export async function resolveAgentEngineApiKeyWriteTarget(
   const session = await getSession(event);
   if (!session?.email) {
     return { ok: false, statusCode: 401, error: "Authentication required" };
+  }
+  if (refusesPrivilegedOperation(session.email, event)) {
+    return {
+      ok: false,
+      statusCode: 403,
+      error: PRIVILEGED_OPERATION_REFUSED_MESSAGE,
+    };
   }
 
   if (scope === "user") {

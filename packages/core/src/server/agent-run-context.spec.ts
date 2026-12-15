@@ -19,6 +19,7 @@ vi.mock("./auth.js", () => ({
 vi.mock("./loopback.js", () => ({
   isDirectLoopbackRequest: isDirectLoopbackRequestMock,
   isLoopbackRequest: isLoopbackRequestMock,
+  isPublicDevContainer: () => false,
 }));
 
 vi.mock("./request-origin.js", () => ({

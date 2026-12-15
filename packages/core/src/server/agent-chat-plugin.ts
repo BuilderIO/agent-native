@@ -660,6 +660,7 @@ import {
 } from "./agent-chat/skill-frontmatter.js";
 import { authorizeSweepTrigger } from "./agent-chat/sweep-trigger-auth.js";
 import { shouldDisableInProcessSweeps } from "./sweep-runtime.js";
+import { privilegedSessionRefusal } from "./privileged-operation.js";
 
 export { loadResourcesForPrompt };
 export { _agentChatPromptSectionsForTests };
@@ -6674,6 +6675,8 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
             setResponseStatus(event, 405);
             return { error: "Method not allowed" };
           }
+          const privilegedRefusal = await privilegedSessionRefusal(event);
+          if (privilegedRefusal) return privilegedRefusal;
 
           const body = await readBody(event);
           const { key, provider: rawProvider } = body as {

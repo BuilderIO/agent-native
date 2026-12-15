@@ -6,6 +6,7 @@ import {
   getQuery,
   sendRedirect,
 } from "h3";
+import { privilegedRequestRefusal } from "../server/privileged-operation.js";
 import { createError, getRequestHeader, isError } from "h3";
 import type { EventHandler } from "h3";
 
@@ -1394,6 +1395,11 @@ export function createIntegrationsPlugin(
         }
         const ctx = await requireSessionContext(event);
         if (!ctx) return { error: "unauthorized" };
+        const privilegedRefusal = privilegedRequestRefusal(
+          event,
+          ctx.ownerEmail,
+        );
+        if (privilegedRefusal) return privilegedRefusal;
         const body = (await readBody(event)) as {
           label?: unknown;
           platform?: unknown;

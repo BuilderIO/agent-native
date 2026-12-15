@@ -1,9 +1,12 @@
 import type { H3Event } from "h3";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+const publicDevContainer = vi.hoisted(() => ({ value: false }));
 
 vi.mock("./loopback.js", () => ({
   isLoopbackRequest: (event: H3Event) =>
     (event as { loopback?: boolean }).loopback === true,
+  isPublicDevContainer: () => publicDevContainer.value,
 }));
 
 const { runWithRequestContext } = await import("./request-context.js");
@@ -149,5 +152,34 @@ describe("assertLocalDevCredentialIssuable", () => {
     expect(() =>
       assertLocalDevCredentialIssuable("person@example.com", undefined),
     ).not.toThrow();
+  });
+});
+
+describe("refusesLocalDevCredential outside a local development server", () => {
+  afterEach(() => {
+    publicDevContainer.value = false;
+    vi.unstubAllEnvs();
+  });
+
+  it("refuses the dev identity in a Builder cloud dev container, even on loopback", () => {
+    publicDevContainer.value = true;
+    expect(refusesLocalDevCredential("dev@local.test", loopbackEvent)).toBe(
+      true,
+    );
+    runWithRequestContext({ isLoopbackRequest: true }, () => {
+      expect(
+        refusesLocalDevCredential("dev@local.test", "request-context"),
+      ).toBe(true);
+    });
+    expect(refusesLocalDevCredential("person@example.com", loopbackEvent)).toBe(
+      false,
+    );
+  });
+
+  it("refuses the dev identity on a production server, even on loopback", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    expect(refusesLocalDevCredential("dev@local.test", loopbackEvent)).toBe(
+      true,
+    );
   });
 });

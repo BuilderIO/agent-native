@@ -35,6 +35,7 @@ import type { ActionRunContext } from "../action.js";
 import { AppSecretDecryptionError } from "../secrets/errors.js";
 import { getH3App } from "../server/framework-request-handler.js";
 import { readBody } from "../server/h3-helpers.js";
+import { privilegedRequestRefusal } from "../server/privileged-operation.js";
 import { runWithRequestContext } from "../server/request-context.js";
 import { getOrgSetting } from "../settings/org-settings.js";
 import { getUserSetting } from "../settings/user-settings.js";
@@ -493,6 +494,10 @@ export function mountMcpServersRoutes(
 
         const principal = await authenticate(event);
         if (!principal) return { error: "Authentication required" };
+        if (method !== "GET") {
+          const refusal = privilegedRequestRefusal(event, principal.userEmail);
+          if (refusal) return refusal;
+        }
 
         if (method === "POST" && parts.length === 1 && parts[0] === "test") {
           return handleTestUrl(event);
@@ -556,6 +561,10 @@ export function mountMcpServersRoutes(
         setResponseHeader(event, "Content-Type", "application/json");
         const principal = await authenticate(event);
         if (!principal) return { error: "Authentication required" };
+        if (method !== "GET") {
+          const refusal = privilegedRequestRefusal(event, principal.userEmail);
+          if (refusal) return refusal;
+        }
         const scopedManager = await resolveManager(principal);
         if (!scopedManager) {
           setResponseStatus(event, 503);
@@ -602,6 +611,8 @@ export function mountMcpServersRoutes(
         }
 
         if (parts.length === 1 && parts[0] === "call-tool") {
+          const refusal = privilegedRequestRefusal(event, principal.userEmail);
+          if (refusal) return refusal;
           return handleMcpAppCallTool(event, scopedManager);
         }
         if (parts.length === 1 && parts[0] === "list-tools") {

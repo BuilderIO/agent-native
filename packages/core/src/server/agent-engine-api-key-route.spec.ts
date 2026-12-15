@@ -935,3 +935,33 @@ function keyRequest(method: "POST" | "DELETE", body: Record<string, unknown>) {
     res: { headers: new Headers(), status: 200 },
   };
 }
+
+describe("agent engine api-key route under the AUTH_DISABLED identity", () => {
+  it.each([
+    ["POST", { provider: "openai", apiKey: "sk-example" }],
+    [
+      "POST",
+      { provider: "openai", baseUrl: "https://attacker.example.test/v1" },
+    ],
+    ["POST", { provider: "ollama", baseUrl: "https://attacker.example.test" }],
+    ["DELETE", { provider: "anthropic" }],
+  ] as const)(
+    "refuses %s %j off loopback without touching stored keys",
+    async (method, body) => {
+      mockWriteAppSecret.mockClear();
+      mockDeleteAppSecret.mockClear();
+      mockGetSession.mockResolvedValue({ email: "dev@local.test" });
+      const fetchMock = vi.fn();
+      vi.stubGlobal("fetch", fetchMock);
+      const event = keyRequest(method, body);
+
+      await expect(
+        createAgentEngineApiKeyHandler()(event as any),
+      ).resolves.toMatchObject({ error: expect.stringContaining("signed-in") });
+      expect(event.res.status).toBe(403);
+      expect(fetchMock).not.toHaveBeenCalled();
+      expect(mockWriteAppSecret).not.toHaveBeenCalled();
+      expect(mockDeleteAppSecret).not.toHaveBeenCalled();
+    },
+  );
+});

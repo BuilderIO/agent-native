@@ -1,6 +1,7 @@
 import type { H3Event } from "h3";
 
-import { isLoopbackRequest } from "./loopback.js";
+import { isLoopbackRequest, isPublicDevContainer } from "./loopback.js";
+import { isDevEnvironment } from "./oauth-return-url.js";
 import {
   getRequestIsLoopback,
   getRequestRunContext,
@@ -37,17 +38,20 @@ export type LocalDevCredentialRequest = H3Event | "request-context" | undefined;
 
 /**
  * Whether a credential for `email` must be refused, whether being issued or
- * presented: the local dev identity holds one only on a loopback request, and
- * with no request to check it holds none. A background worker's request is
- * server-to-server, so a loopback address on it is not the developer's machine
- * and the identity is refused there too. Every credential path for the dev
- * identity goes through this check.
+ * presented: the local dev identity holds one only on a loopback request to a
+ * development server on the developer's own machine, and with no request to
+ * check it holds none. A Builder cloud dev container never counts, whatever
+ * its local-dev settings: its public preview proxy delivers every visitor's
+ * request as loopback. A background worker's request is server-to-server, so
+ * a loopback address on it is not the developer's machine either. Every
+ * credential path for the dev identity goes through this check.
  */
 export function refusesLocalDevCredential(
   email: string | undefined,
   request: LocalDevCredentialRequest,
 ): boolean {
   if (!isLocalDevIdentityEmail(email)) return false;
+  if (!isDevEnvironment() || isPublicDevContainer()) return true;
   if (getRequestRunContext()?.isBackgroundWorker === true) return true;
   if (request === "request-context") return !getRequestIsLoopback();
   return !request || !isLoopbackRequest(request);

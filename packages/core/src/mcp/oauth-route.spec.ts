@@ -67,6 +67,7 @@ vi.mock("../server/auth.js", () => ({
 }));
 vi.mock("../server/loopback.js", () => ({
   isLoopbackRequest: (event: HostEvent) => isLoopbackRequestMock(event),
+  isPublicDevContainer: () => false,
 }));
 vi.mock("../server/better-auth-instance.js", () => ({
   getAuthSecret: () => "mcp-oauth-test-secret",

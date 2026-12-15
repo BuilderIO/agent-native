@@ -191,6 +191,12 @@ import {
 } from "./agent-chat-ai-setup.js";
 import { createAgentEngineApiKeyHandler } from "./agent-engine-api-key-route.js";
 import { createAgentEngineDisconnectHandler } from "./agent-engine-default-model-route.js";
+import {
+  everyRequest,
+  privilegedRequestRefusal,
+  privilegedRouteHandler,
+  privilegedSessionRefusal,
+} from "./privileged-operation.js";
 import { createAgentEngineOllamaModelsHandler } from "./agent-engine-ollama-models-route.js";
 import { memoizeAgentEngineStatus } from "./agent-engine-status-cache.js";
 import {
@@ -3546,7 +3552,10 @@ export function createCoreRoutesPlugin(
       );
       getH3App(nitroApp).use(
         `${P}/agent-engine/chatgpt-subscription/start`,
-        createChatGPTSubscriptionOAuthStartHandler(),
+        privilegedRouteHandler(
+          createChatGPTSubscriptionOAuthStartHandler(),
+          everyRequest,
+        ),
       );
       getH3App(nitroApp).use(
         CHATGPT_SUBSCRIPTION_CALLBACK_PATH,
@@ -4068,7 +4077,10 @@ export function createCoreRoutesPlugin(
       for (const provider of WORKSPACE_PROVIDER_OAUTH_PROVIDERS) {
         getH3App(nitroApp).use(
           `${P}/connections/oauth/${provider}/start`,
-          createWorkspaceProviderOAuthHandler(provider, "start"),
+          privilegedRouteHandler(
+            createWorkspaceProviderOAuthHandler(provider, "start"),
+            everyRequest,
+          ),
         );
         getH3App(nitroApp).use(
           `${P}/connections/oauth/${provider}/callback`,
@@ -4899,6 +4911,8 @@ export function createCoreRoutesPlugin(
             setResponseStatus(event, 401);
             return { error: "Authentication required" };
           }
+          const privilegedRefusal = privilegedRequestRefusal(event, ownerEmail);
+          if (privilegedRefusal) return privilegedRefusal;
           if (
             ownerContext.anonymous ||
             isAnonymousWaitlistSessionEmail(ownerEmail)
@@ -5232,8 +5246,10 @@ export function createCoreRoutesPlugin(
 
       getH3App(nitroApp).use(
         `${P}/builder/provision`,
-        createBuilderProvisionHandler((event) =>
-          resolveBuilderOwnerContext(event),
+        privilegedRouteHandler(
+          createBuilderProvisionHandler((event) =>
+            resolveBuilderOwnerContext(event),
+          ),
         ),
       );
 
@@ -6067,6 +6083,8 @@ export function createCoreRoutesPlugin(
             setResponseStatus(event, 405);
             return { error: "Method not allowed" };
           }
+          const privilegedRefusal = await privilegedSessionRefusal(event);
+          if (privilegedRefusal) return privilegedRefusal;
           if (!isSameOriginRequest(event)) {
             setResponseStatus(event, 403);
             return { error: "Cross-origin request rejected" };
@@ -6379,6 +6397,16 @@ export function createCoreRoutesPlugin(
               setResponseStatus(event, 405);
               return { error: "Method not allowed" };
             }
+            const session = await getSession(event);
+            if (!session?.email) {
+              setResponseStatus(event, 401);
+              return { error: "Sign in to save keys" };
+            }
+            const privilegedRefusal = privilegedRequestRefusal(
+              event,
+              session.email,
+            );
+            if (privilegedRefusal) return privilegedRefusal;
 
             const body = await readBody(event);
             const { vars, scope } = body as {
@@ -6885,7 +6913,9 @@ export function createCoreRoutesPlugin(
 
       // ─── Ad-hoc secrets (user-created keys) ────────────────────────────
       // Must mount before the generic /secrets handler to avoid shadowing.
-      const adHocSecretHandler = createAdHocSecretHandler();
+      const adHocSecretHandler = privilegedRouteHandler(
+        createAdHocSecretHandler(),
+      );
       getH3App(nitroApp).use(`${P}/secrets/adhoc`, adHocSecretHandler);
 
       // ─── Secrets registry ────────────────────────────────────────────
@@ -6894,8 +6924,12 @@ export function createCoreRoutesPlugin(
       // DELETE /_agent-native/secrets/:key         — remove a secret value
       // POST   /_agent-native/secrets/:key/test    — re-run the validator
       const listSecretsHandler = createListSecretsHandler();
-      const writeSecretHandler = createWriteSecretHandler();
-      const testSecretHandler = createTestSecretHandler();
+      const writeSecretHandler = privilegedRouteHandler(
+        createWriteSecretHandler(),
+      );
+      const testSecretHandler = privilegedRouteHandler(
+        createTestSecretHandler(),
+      );
 
       getH3App(nitroApp).use(
         `${P}/secrets`,

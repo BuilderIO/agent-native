@@ -54,6 +54,7 @@ import {
   readMcpOAuthFlowCookiePayload,
 } from "./oauth-flow-cookie.js";
 import { normalizeMcpPrincipal, type McpPrincipal } from "./principal.js";
+import { privilegedRequestRefusal } from "../server/privileged-operation.js";
 import {
   addOAuthRemoteServer,
   listRemoteServers,
@@ -283,6 +284,8 @@ async function handleMcpOAuthStart(
   if (!session?.email) return unauthorized(event);
   const principal = normalizeMcpPrincipal({ userEmail: session?.email });
   if (!principal) return unauthorized(event);
+  const privilegedRefusal = privilegedRequestRefusal(event, session.email);
+  if (privilegedRefusal) return privilegedRefusal;
 
   const query = getQuery(event);
   const t3Code = query.purpose === T3_CODE_OAUTH_PURPOSE;
