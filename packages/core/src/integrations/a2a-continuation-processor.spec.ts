@@ -411,6 +411,17 @@ describe("A2A continuation processor", () => {
     vi.stubEnv("URL", "");
     vi.stubEnv("DEPLOY_URL", "");
     vi.stubEnv("BETTER_AUTH_URL", "");
+    for (const key of [
+      "VITE_APP_URL",
+      "VITE_BETTER_AUTH_URL",
+      "AGENT_NATIVE_SELF_DISPATCH_URL",
+      "VERCEL_ENV",
+      "VERCEL_URL",
+      "VERCEL_BRANCH_URL",
+      "VERCEL_PROJECT_PRODUCTION_URL",
+    ]) {
+      vi.stubEnv(key, "");
+    }
     const { dispatchA2AContinuation } =
       await import("./a2a-continuation-processor.js");
 

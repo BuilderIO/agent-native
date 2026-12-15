@@ -259,15 +259,41 @@ export class UnsignedHandoffRefusedError extends Error {
   }
 }
 
+const REPLAYED_REDIRECT_STATUSES = new Set([307, 308]);
+
+/**
+ * POST to this deployment's own URL. When the Vercel Deployment Protection
+ * bypass secret goes out, redirects are never followed blindly: one same-origin
+ * 307/308 is replayed with the same request, and any other redirect is returned
+ * to the caller as a non-2xx response.
+ */
+export async function postToOwnDeployment(
+  url: string,
+  init: RequestInit & { headers: Record<string, string> },
+): Promise<Response> {
+  const protectionHeaders = resolveVercelDeploymentProtectionHeaders(url);
+  if (!protectionHeaders["x-vercel-protection-bypass"]) return fetch(url, init);
+  const protectedInit: RequestInit = {
+    ...init,
+    headers: { ...init.headers, ...protectionHeaders },
+    redirect: "manual",
+  };
+  const res = await fetch(url, protectedInit);
+  if (!REPLAYED_REDIRECT_STATUSES.has(res.status)) return res;
+  const location = res.headers.get("location");
+  if (!location || !URL.canParse(location, url)) return res;
+  const next = new URL(location, url);
+  if (next.origin !== new URL(url).origin) return res;
+  return fetch(next.href, protectedInit);
+}
+
 export async function fireInternalDispatch(
   options: FireInternalDispatchOptions,
 ): Promise<void> {
   const baseUrl = options.baseUrl ?? resolveSelfDispatchBaseUrl(options.event);
   const url = `${rootBaseUrlForPath(baseUrl, options.path)}${publicFrameworkPath(options.path)}`;
-  const protectionHeaders = resolveVercelDeploymentProtectionHeaders(url);
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
-    ...protectionHeaders,
   };
   if (getRequestContext()?.isSyntheticTraffic === true) {
     headers[SYNTHETIC_TRAFFIC_HEADER] = SYNTHETIC_TRAFFIC_BETA_E2E;
@@ -297,13 +323,10 @@ export async function fireInternalDispatch(
 
   const awaitResponse = options.awaitResponse === true;
   const target = URL.canParse(url) ? new URL(url).origin : "an unparseable URL";
-  const dispatchPromise = fetch(url, {
+  const dispatchPromise = postToOwnDeployment(url, {
     method: "POST",
     headers,
     body: JSON.stringify({ taskId: options.taskId, ...(options.body ?? {}) }),
-    ...(protectionHeaders["x-vercel-protection-bypass"]
-      ? { redirect: "manual" as const }
-      : {}),
     ...(awaitResponse
       ? { signal: AbortSignal.timeout(options.responseTimeoutMs ?? 15_000) }
       : {}),

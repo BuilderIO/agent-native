@@ -1003,6 +1003,65 @@ describe("fireInternalDispatch behind Vercel Deployment Protection", () => {
     expect(requestInit?.redirect).toBeUndefined();
   });
 
+  it("replays one same-origin redirect with the bypass secret", async () => {
+    vi.stubEnv("VERCEL_AUTOMATION_BYPASS_SECRET", "test-vercel-bypass");
+    const fetchMock = vi.fn(async (url: string) =>
+      url.endsWith("/")
+        ? new Response("", { status: 202 })
+        : new Response(null, {
+            status: 308,
+            headers: { location: "/_agent-native/agent-chat/_process-run/" },
+          }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    await fireInternalDispatch({
+      path: "/_agent-native/agent-chat/_process-run",
+      taskId: "task-redirected",
+      awaitResponse: true,
+    });
+
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const [url, init] = fetchMock.mock.calls[1] as unknown as [
+      string,
+      RequestInit,
+    ];
+    expect(url).toBe(
+      "https://app-abc123.vercel.app/_agent-native/agent-chat/_process-run/",
+    );
+    expect(init.method).toBe("POST");
+    expect(JSON.parse(String(init.body))).toMatchObject({
+      taskId: "task-redirected",
+    });
+    expect(new Headers(init.headers).get("x-vercel-protection-bypass")).toBe(
+      "test-vercel-bypass",
+    );
+  });
+
+  it("stops at a redirect to another origin instead of sending the bypass secret there", async () => {
+    vi.stubEnv("VERCEL_AUTOMATION_BYPASS_SECRET", "test-vercel-bypass");
+    const fetchMock = vi.fn(
+      async () =>
+        new Response(null, {
+          status: 307,
+          headers: { location: "https://elsewhere.example.net/collect" },
+        }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    const dispatch = fireInternalDispatch({
+      path: "/_agent-native/agent-chat/_process-run",
+      taskId: "task-cross-origin",
+      awaitResponse: true,
+    });
+
+    await expect(dispatch).rejects.toMatchObject({
+      name: "SelfDispatchHttpError",
+      httpStatus: 307,
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
   it("keeps the bypass secret off a dispatch target on another origin", async () => {
     vi.stubEnv("VERCEL_AUTOMATION_BYPASS_SECRET", "test-vercel-bypass");
 
