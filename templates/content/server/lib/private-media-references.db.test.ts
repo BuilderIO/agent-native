@@ -658,6 +658,9 @@ describe("private media references", () => {
       new Uint8Array([1, 2, 3]),
     );
     expect(opened.headers.get("cache-control")).toBe("private, no-store");
+    const policy = "cross-origin-resource-policy";
+    expect(opened.headers.get(policy)).toBe("cross-origin");
+    expect((await get(id, OWNER)).headers.get(policy)).toBeNull();
     expect((await get(`${unbound}?agent_access=${token}`)).status).toBe(404);
     expect(
       (await get(`${id}?agent_access=${token.slice(0, -2)}AA`)).status,
@@ -665,6 +668,44 @@ describe("private media references", () => {
     vi.useFakeTimers({ toFake: ["Date"], now: Date.now() + 61 * 60_000 });
     try {
       expect((await get(`${id}?agent_access=${token}`)).status).toBe(404);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("opens an image read by its link alone only by that link, whoever's cookie comes along", async () => {
+    const id = mediaId();
+    await uploaded(id, OWNER);
+    const content = body(id);
+    const page = await document({ content });
+    await share(page);
+    await save(page, content);
+    const agent = await runWithRequestContext(
+      { userEmail: SHARED, requestOrigin: "https://content.test" },
+      () => getDocumentAction.run({ id: page }, { caller: "mcp" }),
+    );
+    const token =
+      new URL(agent.privateMediaLinks?.links[0]?.url ?? "").searchParams.get(
+        "agent_access",
+      ) ?? "";
+
+    expect((await get(id, OWNER)).status).toBe(200);
+    expect((await get(id, OWNER, "?link_only=1")).status).toBe(404);
+    expect((await get(id, SHARED, "?bytes=1&link_only=1")).status).toBe(404);
+    const opened = await get(
+      id,
+      OWNER,
+      `?agent_access=${token}&bytes=1&link_only=1`,
+    );
+    expect(opened.status).toBe(200);
+    expect(new Uint8Array(await opened.arrayBuffer())).toEqual(
+      new Uint8Array([1, 2, 3]),
+    );
+    vi.useFakeTimers({ toFake: ["Date"], now: Date.now() + 61 * 60_000 });
+    try {
+      const lapsed = `?agent_access=${token}&bytes=1&link_only=1`;
+      expect((await get(id, OWNER, lapsed)).status).toBe(404);
+      expect((await get(id, OWNER, `?agent_access=${token}`)).status).toBe(200);
     } finally {
       vi.useRealTimers();
     }

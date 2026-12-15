@@ -19,14 +19,16 @@
 
 Start with a free, open-source app. Ask an agent like Claude to change how it works, or install a mod someone else built.
 
-[Download for Mac with Apple silicon](https://www.agent-native.com/download?utm_source=github&utm_medium=referral&utm_content=readme) · [Browse the Store](https://www.agent-native.com/apps/?preview=store&utm_source=github&utm_medium=referral&utm_content=readme)
+[Download for Mac](https://www.agent-native.com/download?utm_source=github&utm_medium=referral&utm_content=readme) · [Browse apps](https://www.agent-native.com/apps/?utm_source=github&utm_medium=referral&utm_content=readme) · [Browse mods](https://www.agent-native.com/apps/?tab=mods&utm_source=github&utm_medium=referral&utm_content=readme)
 
 Using Windows or Linux? [Join the desktop waitlist](https://www.agent-native.com/download/?utm_source=github&utm_medium=referral&utm_content=readme#platforms) to get an email when your version is available.
 
 ## Make an app your own
 
-- **Try a mod without connecting an AI account.** In the Store, add Code Window to Excalidraw to put editable code beside a diagram.
-- **Combine mods.** In T3 Code, pair Simple Sidebar with Inbox to keep the thread list compact and see which chats need you.
+Open [Apps and mods](https://www.agent-native.com/docs/desktop/?utm_source=github&utm_medium=referral&utm_content=readme) for a walkthrough, or start with one of these changes.
+
+- **Try a mod without connecting an AI account.** Choose **Explore without AI**, then add Code Window to Excalidraw to put editable code beside a diagram.
+- **Combine mods.** In [T3 Code](https://www.agent-native.com/apps/store/t3/?utm_source=github&utm_medium=referral&utm_content=readme), pair Simple Sidebar with Inbox to keep the thread list compact and see which chats need you.
 - **Ask for a change.** Connect your agent, open a supported app’s source editor, and describe what you want. Try “Add a one-click PNG export button next to Share.” Review the preview before you keep it.
 
 Source editing is in preview. Support varies by app and currently requires an Apple silicon Mac.

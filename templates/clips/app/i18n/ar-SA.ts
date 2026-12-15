@@ -1284,6 +1284,9 @@ const messages = {
     clear: "مسح عوامل التصفية",
   },
   libraryGrid: {
+    addToSpace: "إضافة إلى مساحة",
+    addedToSpace: "تمت الإضافة إلى المساحة ({{count}})",
+    addToSpaceFailed: "تعذرت الإضافة إلى المساحة ({{count}})",
     spaceRoot: "جذر المساحة",
     libraryRoot: "جذر المكتبة",
     engagement: "التفاعل",

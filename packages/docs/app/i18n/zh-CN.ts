@@ -2310,6 +2310,8 @@ const zhCN = {
   downloadPage: {
     title: "下载 Agent-Native",
     body: "目前支持搭载 Apple 芯片的 Mac。加入下方的 Windows 或 Linux 候补名单，版本发布时我们会通过邮件通知你。",
+    bodyWithIntel:
+      "目前支持搭载 Apple 芯片或 Intel 芯片的 Mac。加入下方的 Windows 或 Linux 候补名单，版本发布时我们会通过邮件通知你。",
     joined: "已加入候补名单。版本发布时我们会发送邮件通知你。",
     openDesktop: "打开 Agent-Native",
     downloadInstaller: "下载安装程序",
@@ -2333,6 +2335,7 @@ const zhCN = {
     platforms: {
       mac: {
         primary: "下载 Apple Silicon 版本",
+        primaryIntel: "下载 Intel 版本",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
       },

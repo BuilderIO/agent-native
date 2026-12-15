@@ -2409,6 +2409,8 @@ const ptBR = {
   downloadPage: {
     title: "Baixar Agent-Native",
     body: "Disponível para Mac com chip da Apple. Entre na lista de espera do Windows ou Linux abaixo para receber um e-mail quando sua versão estiver pronta.",
+    bodyWithIntel:
+      "Disponível para Mac com chip da Apple ou Intel. Entre na lista de espera do Windows ou Linux abaixo para receber um e-mail quando sua versão estiver pronta.",
     joined:
       "Você está na lista de espera. Avisaremos por e-mail quando estiver disponível.",
     openDesktop: "Abrir Agent-Native",
@@ -2433,6 +2435,7 @@ const ptBR = {
     platforms: {
       mac: {
         primary: "Baixar para Apple Silicon",
+        primaryIntel: "Baixar para Intel",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
       },

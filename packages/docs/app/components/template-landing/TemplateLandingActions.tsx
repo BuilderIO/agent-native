@@ -1,8 +1,8 @@
-import { useLocale, useT } from "@agent-native/core/client/i18n";
+import { useT } from "@agent-native/core/client/i18n";
 import { Link } from "react-router";
 
 import { CustomizeTemplatePopover } from "../CustomizeTemplatePopover";
-import { sitePathForLocale } from "../docs-locale";
+import { useStorePath } from "../store-site/store-site-flag";
 import { trackEvent, type Template } from "../TemplateCard";
 
 export type TemplateLandingCtaTemplate = Pick<
@@ -20,12 +20,12 @@ export function TemplateLandingActions({
   template,
 }: TemplateLandingActionsProps) {
   const t = useT();
-  const { locale } = useLocale();
+  const storePath = useStorePath();
 
   return (
     <>
       <Link
-        to={sitePathForLocale("/download", locale)}
+        to={storePath("/download")}
         className="primary-button"
         onClick={() => {
           trackEvent("desktop_download_clicked", {
