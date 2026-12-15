@@ -152,7 +152,7 @@ async function moveBodyMediaComments(
   const uncopied = (
     await uncopiedBodyMediaComments(db, documentId, [...moves.keys()])
   ).flatMap(moveOf);
-  const copies = [...moved, ...uncopied].sort((a, b) =>
+  const copies = uncopied.sort((a, b) =>
     a.id < b.id ? -1 : a.id > b.id ? 1 : 0,
   );
   for (const comment of copies) {
