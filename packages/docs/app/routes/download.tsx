@@ -19,8 +19,8 @@ import { useEffect, useRef, useState } from "react";
 import { isBetaDocsDeployment } from "../components/deployment-links";
 import { trackEvent } from "../components/TemplateCard";
 import { AppStatusBadge } from "../components/website-redesign/ds/app-status-badge";
-import { Input } from "../components/website-redesign/ds/input";
 import { Button } from "../components/website-redesign/ds/button";
+import { Input } from "../components/website-redesign/ds/input";
 import {
   GridInner,
   PageSection,
@@ -166,9 +166,8 @@ function DesktopWaitlist({ platform }: { platform: "Windows" | "Linux" }) {
       onSubmit={async (event) => {
         event.preventDefault();
         if (saving) return;
-        const email = String(
-          new FormData(event.currentTarget).get("email") ?? "",
-        ).trim();
+        const value = new FormData(event.currentTarget).get("email");
+        const email = typeof value === "string" ? value.trim() : "";
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
           setState("invalid");
           return;
