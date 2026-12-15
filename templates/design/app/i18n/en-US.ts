@@ -65,11 +65,10 @@ export default {
     loadError: "Couldn't load your checklist",
     retry: "Retry",
     steps: {
-      createDesign: "Create your first design",
-      useRealData: "Use your real data",
+      buildApp: "Build your first app",
+      makeEdits: "Make your first edits",
       shareFeedback: "Share for feedback",
       inviteTeammate: "Invite a teammate",
-      saveTemplate: "Save a design as a template",
     },
   },
   settings: {
@@ -1712,8 +1711,8 @@ export default {
       checkAppDescription:
         "Builder may still be applying this change. Check the app first.",
       checkAppCancel: "Cancel",
-      textFromData: "This text comes from data. Ask the agent to change it.",
-      askAgent: "Ask agent",
+      textFromData:
+        "This text comes from data. Build will change it where that data is defined.",
     },
     signUpToSave: "Sign up",
     signUpToSaveDescription:

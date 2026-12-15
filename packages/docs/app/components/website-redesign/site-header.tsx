@@ -170,8 +170,10 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
 
   const localizedPath = (path: string) => sitePathForLocale(path, locale);
   // After hydration only, so server and client markup match.
-  const storePath = (path: string) =>
-    storeSite ? storeDetailPath(localizedPath(path)) : localizedPath(path);
+  const storePath = (path: string, query = "") => {
+    const href = localizedPath(path) + query;
+    return storeSite ? storeDetailPath(href) : href;
+  };
 
   const apps = {
     label: storeSite ? t("store.apps") : t("header.templates"),
@@ -180,8 +182,7 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
   };
   const download = {
     label: t("header.download"),
-    href:
-      localizedPath("/download") + appsDomainCutoverPreviewQuery(searchParams),
+    href: storePath("/download", appsDomainCutoverPreviewQuery(searchParams)),
     analyticsEvent: "nav_download_click",
   };
   const docs = {

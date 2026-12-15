@@ -2,7 +2,6 @@ import type {
   BuilderCmsModelFieldSummary,
   ContentDatabaseSourceType,
 } from "../shared/api.js";
-import { readAnalyticsPanelSource } from "./_analytics-panel-source-adapter.js";
 import {
   readBuilderCmsContentEntries,
   readBuilderCmsModelFields,
@@ -31,7 +30,6 @@ export interface ContentDatabaseSourceAdapter {
     offset: number;
     fullRefresh?: boolean;
     continueFrom?: string | undefined;
-    documentId?: string | undefined;
   }): Promise<ContentDatabaseSourceReadResult>;
 }
 
@@ -71,11 +69,6 @@ const notionDatabaseAdapter: ContentDatabaseSourceAdapter = {
   read: readNotionDatabaseSource,
 };
 
-const analyticsPanelAdapter: ContentDatabaseSourceAdapter = {
-  sourceType: "analytics-panel",
-  read: readAnalyticsPanelSource,
-};
-
 const localFolderAdapter: ContentDatabaseSourceAdapter = {
   sourceType: "local-folder",
   async read() {
@@ -99,7 +92,6 @@ const adapters = new Map<
     builderCmsAdapter,
     localTableAdapter,
     notionDatabaseAdapter,
-    analyticsPanelAdapter,
     localFolderAdapter,
   ].map((adapter) => [adapter.sourceType, adapter]),
 );

@@ -138,11 +138,10 @@ export default {
     loadError: "Checkliste konnte nicht geladen werden",
     retry: "Erneut versuchen",
     steps: {
-      createDesign: "Erstelle dein erstes Design",
-      useRealData: "Nutze deine echten Daten",
+      buildApp: "Erstelle deine erste App",
+      makeEdits: "Nimm deine ersten Änderungen vor",
       shareFeedback: "Für Feedback teilen",
       inviteTeammate: "Teammitglied einladen",
-      saveTemplate: "Design als Vorlage speichern",
     },
   },
   settings: {
@@ -1812,8 +1811,7 @@ export default {
         "Builder wendet diese Änderung möglicherweise noch an. Prüfe zuerst die App.",
       checkAppCancel: "Abbrechen",
       textFromData:
-        "Dieser Text stammt aus Daten. Bitte den Agenten, ihn zu ändern.",
-      askAgent: "Agent fragen",
+        "Dieser Text stammt aus Daten. Build ändert ihn dort, wo die Daten definiert sind.",
     },
     signUpToSave: "Registrieren",
     signUpToSaveDescription:

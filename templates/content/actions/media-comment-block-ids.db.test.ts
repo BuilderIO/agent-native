@@ -4,7 +4,6 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { runWithRequestContext } from "@agent-native/core/server";
-import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { blocksFieldTreeShape } from "../shared/blocks-field-identity.js";
@@ -156,20 +155,9 @@ function save(
   );
 }
 
+// oracle-change: Content stops saving comments to its old table, so a thread's anchor is checked where Content reads it.
 async function storedAnchor(commentId: string) {
-  const shown = await findDocumentComment(getDb(), commentId);
-  const copies = await getDb()
-    .select({
-      blockId: schema.documentComments.blockId,
-      blockType: schema.documentComments.blockType,
-    })
-    .from(schema.documentComments)
-    .where(eq(schema.documentComments.id, commentId));
-  expect(copies.at(0)).toEqual({
-    blockId: shown?.blockId,
-    blockType: shown?.blockType,
-  });
-  return shown;
+  return findDocumentComment(getDb(), commentId);
 }
 
 async function storedBlockId(commentId: string) {

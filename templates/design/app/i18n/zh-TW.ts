@@ -130,11 +130,10 @@ export default {
     loadError: "無法載入清單",
     retry: "重試",
     steps: {
-      createDesign: "建立你的第一個設計",
-      useRealData: "使用你的真實資料",
+      buildApp: "建立你的第一個應用程式",
+      makeEdits: "進行首次編輯",
       shareFeedback: "分享以取得意見回饋",
       inviteTeammate: "邀請隊友",
-      saveTemplate: "將設計儲存為範本",
     },
   },
   settings: {
@@ -1942,8 +1941,7 @@ export default {
       checkAppTitle: "重試此變更？",
       checkAppDescription: "Builder 可能仍在套用此變更。請先檢查應用程式。",
       checkAppCancel: "取消",
-      textFromData: "此文字來自資料。請讓代理來修改。",
-      askAgent: "詢問代理",
+      textFromData: "此文字來自資料。Build 會在定義該資料的地方修改它。",
     },
     signUpToSave: "註冊",
     signUpToSaveDescription: "登入即可儲存這個設計的可編輯副本。",

@@ -134,11 +134,10 @@ export default {
     loadError: "تعذّر تحميل القائمة",
     retry: "إعادة المحاولة",
     steps: {
-      createDesign: "أنشئ تصميمك الأول",
-      useRealData: "استخدم بياناتك الحقيقية",
+      buildApp: "أنشئ تطبيقك الأول",
+      makeEdits: "أجرِ أولى تعديلاتك",
       shareFeedback: "شارك للحصول على ملاحظات",
       inviteTeammate: "ادعُ زميلًا",
-      saveTemplate: "احفظ تصميمًا كقالب",
     },
   },
   settings: {
@@ -1778,8 +1777,8 @@ export default {
       checkAppDescription:
         "قد يكون Builder ما زال يطبّق هذا التغيير. تحقّق من التطبيق أولاً.",
       checkAppCancel: "إلغاء",
-      textFromData: "هذا النص يأتي من البيانات. اطلب من الوكيل تغييره.",
-      askAgent: "اسأل الوكيل",
+      textFromData:
+        "هذا النص يأتي من البيانات. سيغيّره Build حيث تُعرَّف هذه البيانات.",
     },
     signUpToSave: "سجل",
     signUpToSaveDescription:

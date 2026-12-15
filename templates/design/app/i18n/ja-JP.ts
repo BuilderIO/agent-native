@@ -136,11 +136,10 @@ export default {
     loadError: "チェックリストを読み込めませんでした",
     retry: "再試行",
     steps: {
-      createDesign: "最初のデザインを作成",
-      useRealData: "実際のデータを使う",
+      buildApp: "最初のアプリを作成",
+      makeEdits: "最初の編集を行う",
       shareFeedback: "フィードバックのために共有",
       inviteTeammate: "チームメイトを招待",
-      saveTemplate: "デザインをテンプレートとして保存",
     },
   },
   settings: {
@@ -1792,8 +1791,7 @@ export default {
         "Builder がまだこの変更を適用している可能性があります。先にアプリを確認してください。",
       checkAppCancel: "キャンセル",
       textFromData:
-        "このテキストはデータから来ています。変更はエージェントに依頼してください。",
-      askAgent: "エージェントに依頼",
+        "このテキストはデータから来ています。Buildは、そのデータが定義されている場所で変更します。",
     },
     signUpToSave: "登録",
     signUpToSaveDescription:

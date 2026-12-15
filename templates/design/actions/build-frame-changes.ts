@@ -4,6 +4,10 @@ import {
   isOutsideAgentCall,
 } from "@agent-native/core/action";
 import { createFusionAgentFeed } from "@agent-native/core/server";
+import {
+  getRequestOrgId,
+  getRequestUserEmail,
+} from "@agent-native/core/server/request-context";
 import { assertAccess } from "@agent-native/core/sharing";
 import { and, eq, lt } from "drizzle-orm";
 import { nanoid } from "nanoid";
@@ -114,6 +118,13 @@ export default defineAction({
 
     const batchId = nanoid();
     const forBatch = eq(schema.designFusionEdits.batchId, batchId);
+    const editorEmail = getRequestUserEmail();
+    if (!editorEmail) {
+      fail("Sign in to edit.", {
+        errorCode: "unauthenticated",
+        statusCode: 401,
+      });
+    }
     await db.insert(schema.designFusionEdits).values(
       changes.map((change) => ({
         id: nanoid(),
@@ -124,6 +135,8 @@ export default defineAction({
         change: JSON.stringify(change),
         status: "unconfirmed" as const,
         batchId,
+        ownerEmail: editorEmail,
+        orgId: getRequestOrgId(),
         sentAt: startedAt,
         updatedAt: startedAt,
       })),

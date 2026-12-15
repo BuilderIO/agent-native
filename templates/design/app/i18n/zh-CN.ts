@@ -130,11 +130,10 @@ export default {
     loadError: "无法加载清单",
     retry: "重试",
     steps: {
-      createDesign: "创建你的第一个设计",
-      useRealData: "使用你的真实数据",
+      buildApp: "构建你的第一个应用",
+      makeEdits: "进行首次编辑",
       shareFeedback: "分享以获取反馈",
       inviteTeammate: "邀请队友",
-      saveTemplate: "将设计保存为模板",
     },
   },
   settings: {
@@ -1727,8 +1726,7 @@ export default {
       checkAppTitle: "重试此更改？",
       checkAppDescription: "Builder 可能仍在应用此更改。请先检查应用。",
       checkAppCancel: "取消",
-      textFromData: "此文本来自数据。请让智能体来修改。",
-      askAgent: "询问智能体",
+      textFromData: "此文本来自数据。Build 会在定义该数据的地方修改它。",
     },
     signUpToSave: "注册",
     signUpToSaveDescription:

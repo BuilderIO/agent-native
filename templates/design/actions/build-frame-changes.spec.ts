@@ -27,6 +27,10 @@ vi.mock("@agent-native/core/server", () => ({
     finish: () => ({ changedFiles: [], text: "" }),
   }),
 }));
+vi.mock("@agent-native/core/server/request-context", () => ({
+  getRequestUserEmail: () => "editor@example.com",
+  getRequestOrgId: () => null,
+}));
 vi.mock("@agent-native/core/sharing", () => ({
   assertAccess: mocks.assertAccess,
 }));
