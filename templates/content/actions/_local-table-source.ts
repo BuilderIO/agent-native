@@ -42,8 +42,15 @@ export async function readLocalTableEntries(
   const response = await read(options.all ? 0 : (options.offset ?? 0));
   const entries: BuilderCmsSourceEntry[] = [];
   const ids = new Set<string>();
+  const analyticsPropertyIds = new Set<string>();
   let page = response;
   for (;;) {
+    for (const source of page.sources ?? []) {
+      if (source.sourceType !== "analytics-panel") continue;
+      for (const field of source.fields) {
+        if (field.propertyId) analyticsPropertyIds.add(field.propertyId);
+      }
+    }
     for (const item of page.items) {
       const id = item.document.id;
       if (ids.has(id))
@@ -52,13 +59,15 @@ export async function readLocalTableEntries(
           statusCode: 409,
         });
       ids.add(id);
+      const sourceValues = localRowValues(item);
+      for (const id of analyticsPropertyIds) delete sourceValues[id];
       entries.push({
         id,
         model: targetDatabaseId,
         title: item.document.title,
         urlPath: "",
         updatedAt: item.document.updatedAt,
-        sourceValues: localRowValues(item),
+        sourceValues,
       });
     }
     if (!options.all || !page.pagination?.hasMore) break;
@@ -77,7 +86,7 @@ export async function readLocalTableEntries(
   ];
   for (const property of response.properties) {
     const name = property.definition.id;
-    if (!name || seen.has(name)) continue;
+    if (!name || seen.has(name) || analyticsPropertyIds.has(name)) continue;
     seen.add(name);
     modelFields.push({
       name,
