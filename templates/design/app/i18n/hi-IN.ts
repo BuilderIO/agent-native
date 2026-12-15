@@ -135,11 +135,10 @@ export default {
     loadError: "चेकलिस्ट लोड नहीं हो सकी",
     retry: "फिर कोशिश करें",
     steps: {
-      createDesign: "अपना पहला डिज़ाइन बनाएँ",
-      useRealData: "अपना असली डेटा इस्तेमाल करें",
+      buildApp: "अपना पहला ऐप बनाएं",
+      makeEdits: "अपने पहले संपादन करें",
       shareFeedback: "फ़ीडबैक के लिए शेयर करें",
       inviteTeammate: "टीम के किसी सदस्य को आमंत्रित करें",
-      saveTemplate: "डिज़ाइन को टेम्पलेट के रूप में सेव करें",
     },
   },
   settings: {

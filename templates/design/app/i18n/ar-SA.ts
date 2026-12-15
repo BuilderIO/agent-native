@@ -134,11 +134,10 @@ export default {
     loadError: "تعذّر تحميل القائمة",
     retry: "إعادة المحاولة",
     steps: {
-      createDesign: "أنشئ تصميمك الأول",
-      useRealData: "استخدم بياناتك الحقيقية",
+      buildApp: "أنشئ تطبيقك الأول",
+      makeEdits: "أجرِ أولى تعديلاتك",
       shareFeedback: "شارك للحصول على ملاحظات",
       inviteTeammate: "ادعُ زميلًا",
-      saveTemplate: "احفظ تصميمًا كقالب",
     },
   },
   settings: {

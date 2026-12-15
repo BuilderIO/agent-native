@@ -137,11 +137,10 @@ export default {
     loadError: "No se pudo cargar tu lista",
     retry: "Reintentar",
     steps: {
-      createDesign: "Crea tu primer diseño",
-      useRealData: "Usa tus datos reales",
+      buildApp: "Crea tu primera aplicación",
+      makeEdits: "Haz tus primeras ediciones",
       shareFeedback: "Comparte para recibir comentarios",
       inviteTeammate: "Invita a un compañero",
-      saveTemplate: "Guarda un diseño como plantilla",
     },
   },
   settings: {
