@@ -363,6 +363,44 @@ describe("the meaning lane", () => {
     ).toHaveLength(12);
   });
 
+  it("sends a long page's calls together, so it takes about as long as one", async () => {
+    const body = longBody("Holiday requests go to your manager.");
+    const embed = family.embed;
+    let inFlight = 0;
+    let most = 0;
+    family.embed = async (inputs, purpose, options) => {
+      inFlight += 1;
+      most = Math.max(most, inFlight);
+      try {
+        await new Promise((resolve) => setTimeout(resolve, 20));
+        return await embed(inputs, purpose, options);
+      } finally {
+        inFlight -= 1;
+      }
+    };
+    await withChunkLimit(40, async () => {
+      try {
+        await insertPage("together", "Weekly sync", body);
+        await settle();
+        await drain();
+        expect(most).toBe(2);
+        expect(
+          store.keys().filter((key) => key.startsWith("wiki/page/together/")),
+        ).toHaveLength(
+          search.semanticChunks(
+            { id: "together", title: "Weekly sync", body },
+            40,
+          ).length,
+        );
+      } finally {
+        family.embed = embed;
+        await run(`DELETE FROM pages WHERE id = 'together'`);
+        await settle();
+        await drain();
+      }
+    });
+  });
+
   it("drops matches below the model's similarity floor", async () => {
     const reader = { userEmail: "reader@a.com", orgId: "org-a" };
     const unfloored = await searchAs(reader, "how do I get my money back");

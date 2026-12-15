@@ -561,9 +561,11 @@ OpenAI's `text-embedding-3-small`.
   title and summary (cut to 400 characters), with at most 12 per page. A
   registration with long text, such as call transcripts, raises that with
   `semanticChunkLimit` (at most 200, about three hours of talk). A page with
-  more chunks than one call carries is embedded in several calls, each taken
-  from the provider's budget; if the budget runs out part way, the page waits
-  for it and is embedded whole later. Searches on such a registration read 200
+  more chunks than one call carries is embedded in several calls, sent
+  together and taken from the provider's budget together, so it gets them all
+  or waits whole. A model is held to what it sends in eight calls and one
+  window of its budget, never fewer than 12 chunks: one that takes a single
+  input a call embeds 12 as before. Searches on such a registration read 200
   chunk matches instead of 100, so a few long pages can't fill them. A page
   scores as its best chunk. A resource whose `load` returns `semantic: false`,
   such as a trashed or hidden Content page, stays in the word index but isn't

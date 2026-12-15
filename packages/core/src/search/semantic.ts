@@ -103,6 +103,11 @@ const CHUNKING_VERSION = 1;
 const SETTLED_SECONDS = 60;
 const CLAIM_BATCH = 16;
 const EMBED_BATCH = 32;
+/**
+ * The most embedding calls one resource may take. They go out together, so a
+ * long resource takes about as long as one call and finishes inside a sweep.
+ */
+const MAX_RESOURCE_CALLS = 8;
 /** Chunk matches read per search, before they're folded into resources. */
 const QUERY_CHUNK_LIMIT = 100;
 /**
@@ -473,9 +478,36 @@ export function semanticSearcherAudienceIds(input: {
 /**
  * A resource's text in chunks of about 1,200 characters, cut at sentence
  * ends, each led by its title and summary, cut to `HEAD_CHARACTERS`. Only the
- * first `limit` are embedded: the registration's `semanticChunkLimit`, 12 by
- * default. A resource with no text has no chunks.
+ * first `limit` are embedded: {@link semanticChunkLimitFor} the registration
+ * and model, 12 by default. A resource with no text has no chunks.
  */
+/**
+ * How many chunks of each resource the drain embeds with `family`: the
+ * registration's `semanticChunkLimit`, held to what the model takes in
+ * `MAX_RESOURCE_CALLS` calls and within one window of its rate budget, so a
+ * long resource's calls never outrun the budget. Never below the default,
+ * which every model embeds as before.
+ */
+export function semanticChunkLimitFor(
+  registration: Pick<SearchableResourceRegistration, "semanticChunkLimit">,
+  family: Pick<EmbeddingFamily, "inputsPerRequest" | "documentBudget">,
+): number {
+  const limit = registration.semanticChunkLimit ?? DEFAULT_SEMANTIC_CHUNK_LIMIT;
+  if (limit <= DEFAULT_SEMANTIC_CHUNK_LIMIT) return limit;
+  const perCall = Math.min(
+    EMBED_BATCH,
+    family.inputsPerRequest ?? EMBED_BATCH,
+  );
+  const calls = Math.min(
+    MAX_RESOURCE_CALLS,
+    family.documentBudget?.policy.capacity ?? MAX_RESOURCE_CALLS,
+  );
+  return Math.min(
+    limit,
+    Math.max(DEFAULT_SEMANTIC_CHUNK_LIMIT, perCall * calls),
+  );
+}
+
 export function semanticChunks(
   document: SearchableResourceDocument,
   limit = DEFAULT_SEMANTIC_CHUNK_LIMIT,
@@ -851,8 +883,9 @@ function documentBudgetScope({
 
 /**
  * Takes `calls` embedding calls from the provider's budget at once, so a page
- * long enough to need several either gets them all or waits whole. A page
- * needing more than the budget's whole window takes the window.
+ * long enough to need several either gets them all or waits whole.
+ * {@link semanticChunkLimitFor} keeps a page's calls within one window; the
+ * cap only keeps a reservation from ever exceeding it.
  */
 async function documentBudgetWait(
   family: EmbeddingFamily,
@@ -1165,7 +1198,10 @@ async function embedAudienceGroup(
   const setId = embeddingSetId(registration, family);
   const pending: PendingEmbedding[] = [];
   for (const { change, document } of group.items) {
-    const chunks = semanticChunks(document, registration.semanticChunkLimit);
+    const chunks = semanticChunks(
+      document,
+      semanticChunkLimitFor(registration, family),
+    );
     const previous = stored.get(change.resourceId);
     if (!chunks.length) {
       await forgetResource(exec, store, registration, change, previous);
@@ -1506,33 +1542,53 @@ async function embedDocumentChunks(
     deadline: number;
   },
 ): Promise<number[][]> {
-  const vectors: number[][] = [];
+  const remaining = context.deadline - Date.now();
+  if (remaining <= 0) throw new DrainDeadlineReached();
+  const signal = AbortSignal.timeout(
+    Math.min(DOCUMENT_EMBED_TIMEOUT_MS, remaining),
+  );
+  const batches: string[][] = [];
   for (let start = 0; start < texts.length; start += EMBED_BATCH) {
-    const remaining = context.deadline - Date.now();
-    if (remaining <= 0) throw new DrainDeadlineReached();
-    const batch = texts.slice(start, start + EMBED_BATCH);
-    const embedded = await family.embed(
-      batch.map((text) => ({ text })),
-      "document",
-      {
-        signal: AbortSignal.timeout(
-          Math.min(DOCUMENT_EMBED_TIMEOUT_MS, remaining),
-        ),
-      },
-    );
-    if (embedded.length !== batch.length) {
-      throw new Error(
-        `The embedding provider returned ${embedded.length} vectors for ${batch.length} chunks.`,
-      );
+    batches.push(texts.slice(start, start + EMBED_BATCH));
+  }
+  // A long page's calls go out together, as its budget was taken together,
+  // so it takes about as long as one call.
+  const settled = await Promise.allSettled(
+    batches.map(async (batch) => ({
+      batch,
+      embedded: await family.embed(
+        batch.map((text) => ({ text })),
+        "document",
+        { signal },
+      ),
+    })),
+  );
+  const vectors: number[][] = [];
+  const failures: unknown[] = [];
+  for (const result of settled) {
+    if (result.status === "rejected") {
+      failures.push(result.reason);
+      continue;
     }
-    vectors.push(...embedded);
+    const { batch, embedded } = result.value;
+    // A call that answered was spent, whether or not another one failed.
     await recordEmbeddingUsage(family, batch, {
       ownerEmail: context.identity.userEmail,
       orgId: context.identity.orgId,
       app: context.registration.app,
       label: "search-index-embeddings",
     });
+    if (embedded.length !== batch.length) {
+      failures.push(
+        new Error(
+          `The embedding provider returned ${embedded.length} vectors for ${batch.length} chunks.`,
+        ),
+      );
+      continue;
+    }
+    vectors.push(...embedded);
   }
+  if (failures.length) throw failures[0];
   return vectors;
 }
 
