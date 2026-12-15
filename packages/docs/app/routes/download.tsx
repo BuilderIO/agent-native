@@ -33,7 +33,7 @@ export const meta = () =>
     {
       name: "description",
       content:
-        "Download Agent-Native for Apple Silicon Macs. Try open source agentic apps for meetings, design, presentations, analytics, email, and more.",
+        "Download Agent-Native for Mac. Try open source agentic apps for meetings, design, presentations, analytics, email, and more.",
     },
   ]);
 
@@ -130,20 +130,38 @@ function writeCachedManifest(
   }
 }
 
-function pickAsset(manifest: Manifest | null, channel: DesktopReleaseChannel) {
+type MacAssetKind = "mac-arm64" | "mac-x64";
+
+const MAC_ASSET_ALIASES: Record<MacAssetKind, string> = {
+  "mac-arm64": "Agent-Native-arm64.dmg",
+  "mac-x64": "Agent-Native-x64.dmg",
+};
+
+function pickAsset(
+  manifest: Manifest | null,
+  channel: DesktopReleaseChannel,
+  kind: MacAssetKind,
+) {
   // Cached manifests can predate a release. Resolve stable downloads at click time.
   const releases =
     "https://github.com/BuilderIO/agent-native-desktop-releases/releases";
-  const name = "Agent-Native-arm64.dmg";
+  const name = MAC_ASSET_ALIASES[kind];
   const alias = manifest?.assets.find(
     (asset) =>
-      asset.kind === "mac-arm64" &&
+      asset.kind === kind &&
       asset.url === `${releases}/download/${manifest.tag}/${name}`,
   );
   if (channel === "production" && alias) {
     return { ...alias, url: `${releases}/latest/download/${name}` };
   }
-  return manifest?.assets.find((a) => a.kind === "mac-arm64") ?? null;
+  return manifest?.assets.find((a) => a.kind === kind) ?? null;
+}
+
+interface MacDownloadOption {
+  kind: MacAssetKind;
+  asset: NonNullable<ReturnType<typeof pickAsset>>;
+  primaryLabelKey: string;
+  gridLabelKey: string;
 }
 
 function DesktopWaitlist({ platform }: { platform: "Windows" | "Linux" }) {
@@ -378,7 +396,28 @@ export default function DownloadPage() {
   }, [channel, manifestRequest]);
 
   const isNightly = channel === "nightly";
-  const primaryAsset = pickAsset(manifest, channel);
+  // Browsers do not reliably report Mac CPU architecture (Safari on Apple
+  // silicon sends an Intel user agent), so never pick an architecture from
+  // the user agent. Offer every Mac installer the manifest actually carries.
+  const macOptions: MacDownloadOption[] = (
+    [
+      {
+        kind: "mac-arm64",
+        primaryLabelKey: "downloadPage.platforms.mac.primary",
+        gridLabelKey: "downloadPage.platforms.mac.gridPrimary",
+      },
+      {
+        kind: "mac-x64",
+        primaryLabelKey: "downloadPage.platforms.mac.primaryIntel",
+        gridLabelKey: "downloadPage.platforms.mac.gridAlternative",
+      },
+    ] as const
+  ).flatMap((option) => {
+    const asset = pickAsset(manifest, channel, option.kind);
+    return asset ? [{ ...option, asset }] : [];
+  });
+  const appleOption = macOptions.find((o) => o.kind === "mac-arm64") ?? null;
+  const intelOption = macOptions.find((o) => o.kind === "mac-x64") ?? null;
   const releaseStatus = mountResolutionError
     ? null
     : manifestError
@@ -386,8 +425,9 @@ export default function DownloadPage() {
       : !manifest
         ? t("downloadPage.checkingRelease")
         : null;
-  const primaryLabel = primaryAsset
-    ? t("downloadPage.platforms.mac.primary")
+  const fallbackOption = macOptions[0] ?? null;
+  const primaryLabel = fallbackOption
+    ? t(fallbackOption.primaryLabelKey)
     : mountResolutionError
       ? t("downloadPage.unavailable")
       : manifestError
@@ -395,17 +435,6 @@ export default function DownloadPage() {
         : !manifest
           ? t("downloadPage.checkingRelease")
           : t("downloadPage.unavailable");
-  const desktopDownloadLabel = primaryAsset
-    ? t("downloadPage.downloadInstaller")
-    : primaryLabel;
-  const hasPrimaryDownloadStarted =
-    confirmedDownload?.placement === "primary" &&
-    confirmedDownload.url === primaryAsset?.url;
-  const downloadButtonLabel = hasPrimaryDownloadStarted
-    ? t("downloadPage.downloadStarted")
-    : isDesktopApp
-      ? desktopDownloadLabel
-      : primaryLabel;
   const isManifestLoading = !manifest && !manifestError;
 
   function handleChannelChange(nextChannel: DesktopReleaseChannel) {
@@ -423,37 +452,81 @@ export default function DownloadPage() {
     setManifestRequest((request) => request + 1);
   }
 
-  function handleDownload(placement: ConfirmedDownload["placement"]) {
-    if (!primaryAsset) return;
+  function handleDownload(
+    placement: ConfirmedDownload["placement"],
+    option: MacDownloadOption,
+  ) {
     const label =
       placement === "grid"
-        ? t("downloadPage.platforms.mac.gridPrimary")
-        : t("downloadPage.platforms.mac.primary");
-    setConfirmedDownload({ url: primaryAsset.url, placement });
-    trackEvent("desktop download", { channel, platform: "mac", label });
+        ? t(option.gridLabelKey)
+        : t(option.primaryLabelKey);
+    setConfirmedDownload({ url: option.asset.url, placement });
+    trackEvent("desktop download", {
+      channel,
+      platform: "mac",
+      arch: option.kind,
+      label,
+    });
   }
 
-  const installHelp = confirmedDownload &&
-    primaryAsset?.url === confirmedDownload.url && (
+  function installHelpFor(
+    option: MacDownloadOption,
+    placement: ConfirmedDownload["placement"],
+  ) {
+    if (
+      !confirmedDownload ||
+      confirmedDownload.url !== option.asset.url ||
+      confirmedDownload.placement !== placement
+    ) {
+      return null;
+    }
+    return (
       <p
         aria-live="polite"
         className="m-0 max-w-[22rem] px-[var(--spacing-3)] text-sm leading-normal text-[var(--b-text-secondary)]"
       >
         {t("downloadPage.installMac")}
         <a
-          href={primaryAsset.url}
+          href={option.asset.url}
           target="_blank"
           rel="noreferrer"
-          onClick={() => handleDownload(confirmedDownload.placement)}
+          onClick={() => handleDownload(placement, option)}
           className="mt-2 block text-[var(--b-text-primary)] underline underline-offset-2"
         >
           {t("downloadPage.downloadAgain")}
         </a>
       </p>
     );
+  }
 
   function handleOpenDesktop() {
     trackEvent("desktop open", { platform: "mac" });
+  }
+
+  function optionStarted(option: MacDownloadOption) {
+    return (
+      confirmedDownload?.placement === "primary" &&
+      confirmedDownload.url === option.asset.url
+    );
+  }
+
+  function primaryButtonContentFor(option: MacDownloadOption) {
+    const label = optionStarted(option)
+      ? t("downloadPage.downloadStarted")
+      : isDesktopApp && macOptions.length === 1
+        ? t("downloadPage.downloadInstaller")
+        : t(option.primaryLabelKey);
+    return optionStarted(option) ? (
+      <>
+        <IconCheck size={18} aria-hidden="true" />
+        <span className="truncate">{label}</span>
+      </>
+    ) : (
+      <>
+        <IconDownload size={18} aria-hidden="true" />
+        <span className="truncate">{label}</span>
+      </>
+    );
   }
 
   const primaryButtonContent = isManifestLoading ? (
@@ -461,15 +534,10 @@ export default function DownloadPage() {
       aria-hidden="true"
       className="h-4 w-32 animate-pulse rounded-full bg-current/20 motion-reduce:animate-none"
     />
-  ) : hasPrimaryDownloadStarted ? (
-    <>
-      <IconCheck size={18} aria-hidden="true" />
-      <span className="truncate">{downloadButtonLabel}</span>
-    </>
   ) : (
     <>
       <IconDownload size={18} aria-hidden="true" />
-      <span className="truncate">{downloadButtonLabel}</span>
+      <span className="truncate">{primaryLabel}</span>
     </>
   );
 
@@ -485,7 +553,11 @@ export default function DownloadPage() {
             <AppStatusBadge appId="desktop" />
           </div>
           <p className="m-0 max-w-[560px] font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-paragraph-1)] leading-[1.4] text-[var(--b-text-secondary)]">
-            {t("downloadPage.body")}
+            {t(
+              intelOption
+                ? "downloadPage.bodyWithIntel"
+                : "downloadPage.body",
+            )}
           </p>
 
           <div className="mt-[var(--spacing-4)] flex flex-col items-center gap-[var(--spacing-3)]">
@@ -515,18 +587,23 @@ export default function DownloadPage() {
                 >
                   {waitlistOS} · {t("buildFromScratch.joinWaitlist")}
                 </Button>
-              ) : primaryAsset ? (
-                <Button
-                  variant={isDesktopApp ? "secondary" : "cta"}
-                  icon={null}
-                  href={primaryAsset.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={() => handleDownload("primary")}
-                  className="w-full max-w-[18rem]"
-                >
-                  {primaryButtonContent}
-                </Button>
+              ) : macOptions.length > 0 ? (
+                macOptions.map((option, index) => (
+                  <Button
+                    key={option.kind}
+                    variant={
+                      isDesktopApp || index > 0 ? "secondary" : "cta"
+                    }
+                    icon={null}
+                    href={option.asset.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => handleDownload("primary", option)}
+                    className="w-full max-w-[18rem]"
+                  >
+                    {primaryButtonContentFor(option)}
+                  </Button>
+                ))
               ) : mountResolutionError ? (
                 <p
                   role="alert"
@@ -549,7 +626,9 @@ export default function DownloadPage() {
               )}
             </div>
 
-            {hasPrimaryDownloadStarted && installHelp}
+            {macOptions.map((option) => (
+              <span key={option.kind}>{installHelpFor(option, "primary")}</span>
+            ))}
 
             <div className="flex min-h-4 items-center font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-2)] text-[var(--b-text-secondary)]">
               {releaseStatus && <span>{releaseStatus}</span>}
@@ -591,18 +670,18 @@ export default function DownloadPage() {
                   {name === "macOS" ? (
                     <>
                       <a
-                        href={primaryAsset?.url}
-                        target={primaryAsset ? "_blank" : undefined}
-                        rel={primaryAsset ? "noreferrer" : undefined}
-                        aria-disabled={!primaryAsset}
+                        href={appleOption?.asset.url}
+                        target={appleOption ? "_blank" : undefined}
+                        rel={appleOption ? "noreferrer" : undefined}
+                        aria-disabled={!appleOption}
                         onClick={
-                          primaryAsset
-                            ? () => handleDownload("grid")
+                          appleOption
+                            ? () => handleDownload("grid", appleOption)
                             : undefined
                         }
                         className={[
                           GRID_ROW_CLASS,
-                          primaryAsset
+                          appleOption
                             ? "text-[var(--b-text-secondary)] hover:text-[var(--b-text-primary)]"
                             : "pointer-events-none text-[var(--b-text-muted)] opacity-50",
                         ].join(" ")}
@@ -612,17 +691,37 @@ export default function DownloadPage() {
                         </span>
                         <span className={GRID_META_CLASS}>dmg</span>
                       </a>
-                      {confirmedDownload?.placement === "grid" && installHelp}
-                      <div
-                        className={`${GRID_ROW_CLASS} text-[var(--b-text-muted)]`}
-                      >
-                        <span className={GRID_LABEL_CLASS}>
-                          {t("downloadPage.platforms.mac.gridAlternative")}
-                        </span>
-                        <span className={GRID_META_CLASS}>
-                          {t("downloadPage.comingSoon")}
-                        </span>
-                      </div>
+                      {appleOption && installHelpFor(appleOption, "grid")}
+                      {intelOption ? (
+                        <>
+                          <a
+                            href={intelOption.asset.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            onClick={() =>
+                              handleDownload("grid", intelOption)
+                            }
+                            className={`${GRID_ROW_CLASS} text-[var(--b-text-secondary)] hover:text-[var(--b-text-primary)]`}
+                          >
+                            <span className={GRID_LABEL_CLASS}>
+                              {t("downloadPage.platforms.mac.gridAlternative")}
+                            </span>
+                            <span className={GRID_META_CLASS}>dmg</span>
+                          </a>
+                          {installHelpFor(intelOption, "grid")}
+                        </>
+                      ) : (
+                        <div
+                          className={`${GRID_ROW_CLASS} text-[var(--b-text-muted)]`}
+                        >
+                          <span className={GRID_LABEL_CLASS}>
+                            {t("downloadPage.platforms.mac.gridAlternative")}
+                          </span>
+                          <span className={GRID_META_CLASS}>
+                            {t("downloadPage.comingSoon")}
+                          </span>
+                        </div>
+                      )}
                     </>
                   ) : (
                     <div className="px-[var(--spacing-3)]">

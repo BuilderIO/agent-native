@@ -2370,6 +2370,7 @@ const hiIN = {
   downloadPage: {
     title: "Agent-Native डाउनलोड करें",
     body: "Apple सिलिकॉन वाले Mac के लिए उपलब्ध है। Windows या Linux का वर्शन तैयार होने पर ईमेल पाने के लिए नीचे वेटलिस्ट में शामिल हों।",
+    bodyWithIntel: "Apple सिलिकॉन या Intel वाले Mac के लिए उपलब्ध है। Windows या Linux का वर्शन तैयार होने पर ईमेल पाने के लिए नीचे वेटलिस्ट में शामिल हों।",
     joined: "आप वेटलिस्ट में हैं। वर्शन तैयार होने पर हम आपको ईमेल करेंगे।",
     openDesktop: "Agent-Native खोलें",
     downloadInstaller: "Installer डाउनलोड करें",
@@ -2393,6 +2394,7 @@ const hiIN = {
     platforms: {
       mac: {
         primary: "Apple Silicon के लिए डाउनलोड करें",
+        primaryIntel: "Intel के लिए डाउनलोड करें",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
       },

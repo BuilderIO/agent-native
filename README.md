@@ -19,7 +19,7 @@
 
 Start with a free, open-source app. Ask an agent like Claude to change how it works, or install a mod someone else built.
 
-[Download for Mac with Apple silicon](https://www.agent-native.com/download?utm_source=github&utm_medium=referral&utm_content=readme) · [Browse the Store](https://www.agent-native.com/apps/?preview=store&utm_source=github&utm_medium=referral&utm_content=readme)
+[Download for Mac](https://www.agent-native.com/download?utm_source=github&utm_medium=referral&utm_content=readme) · [Browse the Store](https://www.agent-native.com/apps/?preview=store&utm_source=github&utm_medium=referral&utm_content=readme)
 
 Using Windows or Linux? [Join the desktop waitlist](https://www.agent-native.com/download/?utm_source=github&utm_medium=referral&utm_content=readme#platforms) to get an email when your version is available.
 

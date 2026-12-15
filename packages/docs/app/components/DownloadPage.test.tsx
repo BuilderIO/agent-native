@@ -44,7 +44,10 @@ vi.mock("@agent-native/core/client/i18n", () => ({
       "downloadPage.nightly": "Nightly",
       "downloadPage.runFromSource": "Or run from source",
       "downloadPage.runFromSourceBody": "Run locally.",
+      "downloadPage.bodyWithIntel":
+        "Available for Mac with Apple silicon or Intel.",
       "downloadPage.platforms.mac.primary": "Download for Apple Silicon",
+      "downloadPage.platforms.mac.primaryIntel": "Download for Intel",
       "downloadPage.platforms.mac.gridPrimary": "Apple Silicon",
       "downloadPage.platforms.mac.gridAlternative": "Intel",
       "buildFromScratch.joinWaitlist": "Join waitlist",
@@ -391,5 +394,135 @@ describe("DownloadPage", () => {
           .getAttribute("href"),
       ).toBe(productionManifest.assets[0].url);
     });
+  });
+
+  const releases =
+    "https://github.com/BuilderIO/agent-native-desktop-releases/releases";
+  const bothMacManifest = {
+    version: "1.2.3",
+    tag: "v1.2.3",
+    pub_date: "2026-08-20T00:00:00Z",
+    assets: [
+      {
+        name: "Agent-Native-1.2.3-arm64.dmg",
+        url: releases + "/download/v1.2.3/Agent-Native-1.2.3-arm64.dmg",
+        size: 123,
+        kind: "mac-arm64",
+      },
+      {
+        name: "Agent-Native-arm64.dmg",
+        url: releases + "/download/v1.2.3/Agent-Native-arm64.dmg",
+        size: 123,
+        kind: "mac-arm64",
+      },
+      {
+        name: "Agent-Native-1.2.3-x64.dmg",
+        url: releases + "/download/v1.2.3/Agent-Native-1.2.3-x64.dmg",
+        size: 123,
+        kind: "mac-x64",
+      },
+      {
+        name: "Agent-Native-x64.dmg",
+        url: releases + "/download/v1.2.3/Agent-Native-x64.dmg",
+        size: 123,
+        kind: "mac-x64",
+      },
+    ],
+  };
+
+  it("shows an explicit Apple silicon and Intel choice when both Mac installers exist, even for Safari UAs that report Intel", async () => {
+    Object.defineProperty(window.navigator, "userAgent", {
+      configurable: true,
+      value:
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15",
+    });
+    fetchMock.mockResolvedValueOnce({
+      ok: true,
+      json: async () => bothMacManifest,
+    });
+    render(<DownloadPage />);
+
+    const apple = await screen.findByRole("link", {
+      name: "Download for Apple Silicon",
+    });
+    const intel = screen.getByRole("link", { name: "Download for Intel" });
+    expect(apple.getAttribute("href")).toBe(
+      releases + "/latest/download/Agent-Native-arm64.dmg",
+    );
+    expect(intel.getAttribute("href")).toBe(
+      releases + "/latest/download/Agent-Native-x64.dmg",
+    );
+    expect(
+      screen.getByText("Available for Mac with Apple silicon or Intel."),
+    ).toBeTruthy();
+    expect(screen.queryByText("Coming soon")).toBeNull();
+    expect(
+      screen
+        .getAllByRole("link", { name: /Intel/ })
+        .map((link) => link.getAttribute("href")),
+    ).toEqual([
+      releases + "/latest/download/Agent-Native-x64.dmg",
+      releases + "/latest/download/Agent-Native-x64.dmg",
+    ]);
+
+    fireEvent.click(intel);
+    expect(
+      screen
+        .getByRole("link", { name: "Download started" })
+        .getAttribute("href"),
+    ).toBe(releases + "/latest/download/Agent-Native-x64.dmg");
+  });
+
+  it("links Intel to the nightly installer without the stable latest alias", async () => {
+    const nightlyBothManifest = {
+      ...nightlyManifest,
+      assets: [
+        ...nightlyManifest.assets,
+        {
+          name: "Agent-Native Nightly-x64.dmg",
+          url: "https://downloads.example.com/nightly-intel.dmg",
+          size: 123,
+          kind: "mac-x64",
+        },
+      ],
+    };
+    fetchMock.mockImplementation(async (input: string) => ({
+      ok: true,
+      json: async () =>
+        input.includes("channel=nightly")
+          ? nightlyBothManifest
+          : productionManifest,
+    }));
+    render(<DownloadPage />);
+    await screen.findByRole("link", { name: "Download for Apple Silicon" });
+    fireEvent.click(screen.getByRole("radio", { name: "Nightly" }));
+    await waitFor(() =>
+      expect(
+        screen
+          .getByRole("link", { name: "Download for Intel" })
+          .getAttribute("href"),
+      ).toBe("https://downloads.example.com/nightly-intel.dmg"),
+    );
+  });
+
+  it("shows Intel as coming soon with no download link when the release has no Intel installer", async () => {
+    render(<DownloadPage />);
+    await screen.findByRole("link", { name: "Download for Apple Silicon" });
+    expect(screen.queryByRole("link", { name: /Intel/ })).toBeNull();
+    expect(screen.getAllByText("Coming soon")).toHaveLength(1);
+    expect(screen.getByText("Intel")).toBeTruthy();
+  });
+
+  it("offers no Mac download link when the release has no Mac installer", async () => {
+    fetchMock.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ ...productionManifest, assets: [] }),
+    });
+    const { container } = render(<DownloadPage />);
+    await screen.findByRole("button", {
+      name: "Installer unavailable for this platform",
+    });
+    expect(container.querySelectorAll('a[href$=".dmg"]')).toHaveLength(0);
+    expect(screen.queryByRole("link", { name: /Download for/ })).toBeNull();
   });
 });

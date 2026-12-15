@@ -2375,6 +2375,7 @@ const arSA = {
   downloadPage: {
     title: "تنزيل Agent-Native",
     body: "متاح لأجهزة Mac المزودة بشرائح Apple. انضم أدناه إلى قائمة انتظار Windows أو Linux لتلقي رسالة بريد إلكتروني عند توفر إصدارك.",
+    bodyWithIntel: "متاح لأجهزة Mac المزودة بشرائح Apple أو Intel. انضم أدناه إلى قائمة انتظار Windows أو Linux لتلقي رسالة بريد إلكتروني عند توفر إصدارك.",
     joined:
       "انضممت إلى قائمة الانتظار. سنرسل إليك رسالة بريد إلكتروني عند توفر الإصدار.",
     openDesktop: "افتح Agent-Native",
@@ -2399,6 +2400,7 @@ const arSA = {
     platforms: {
       mac: {
         primary: "تنزيل لإصدار Apple Silicon",
+        primaryIntel: "تنزيل لإصدار Intel",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
       },
