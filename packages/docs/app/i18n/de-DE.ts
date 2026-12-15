@@ -15,7 +15,7 @@ const deDE = {
     save: "Speichern und erneut öffnen",
     saveBody:
       "Drücke ⌘S, wähle einen Ordner und bestätige mit Speichern. Nach einem Abbruch drücke erneut ⌘S. Schließe die Datei und prüfe deine Zeichnung über File → Open.",
-    modTitle: "Einen Mod testen und zurücknehmen",
+    modTitle: "Eine App mit Mods anpassen",
     modIntro:
       "Ein Mod verändert die App selbst. Teste Squarer controls in T3 Code ohne Anmeldung.",
     review: "Änderung prüfen",
@@ -32,6 +32,16 @@ const deDE = {
       "Wähle in einer unterstützten App Make your own mod und beschreibe die Änderung. Verbinde vor dem Senden die KI über Connect AI. Fehlt ein Werkzeug, folge der Installationsanleitung des Anbieters und wähle Retry. Prüfe die Änderungen vor dem Übernehmen.",
   },
   store: {
+    storeName: "Store",
+    discover: "Entdecken",
+    appsAndMods: "Apps und Mods",
+    seeAllMods: "Alle Mods ansehen",
+    seeAll: "Alle anzeigen",
+    featured: "Empfohlene Apps",
+    creative: "Kreativtools",
+    productivity: "Produktivität",
+    develop: "Entwicklertools",
+    modsShelf: "Kostenlose Mods",
     title: "Apps, die sich dir anpassen.",
     tagline:
       "Starte mit kostenlosen Open-Source-Apps. Installiere Community-Mods oder sage deinem Agenten, was du ändern möchtest.",
@@ -40,7 +50,7 @@ const deDE = {
     start:
       "Von der ersten Skizze bis zum letzten Schnitt findest du Werkzeuge, die du anpassen kannst.",
     browseAll: "Alle Apps ansehen",
-    mods: "Vorschau des Mod-Katalogs",
+    mods: "Kostenlose Mods",
     create: "Erstelle deine eigene App.",
     framework:
       "Mit dem Agent-Native Framework können Menschen und Agenten dieselben Werkzeuge und Daten nutzen und die App gemeinsam anpassen.",
@@ -48,8 +58,7 @@ const deDE = {
     download: "Für macOS herunterladen",
     browse: "Apps entdecken",
     apps: "Anwendungen",
-    intro:
-      "Entdecke {{total}} Open-Source-Apps. Die Desktop-Unterstützung variiert.",
+    intro: "Entdecke kostenlose Open-Source-Apps.",
     search: "Apps suchen",
     results: "Ergebnisse",
     more: "Weitere Apps",
@@ -69,6 +78,9 @@ const deDE = {
     pause: "{{app}}-Demo pausieren",
     play: "{{app}}-Demo abspielen",
     view: "App ansehen",
+    promptTitle: "Beschreibe eine Änderung und sieh das Ergebnis.",
+    promptBody:
+      "Sag deinem Agenten in einfachen Worten, was du möchtest. Sieh zu, wie er die App anpasst.",
     selectionTitle: "Ein Agent für deine Apps.",
     selectionBody:
       "Markiere @Claude in FigCraft, um das Poster zu ändern und direkt in deine Präsentation einzufügen.",
@@ -699,7 +711,7 @@ const deDE = {
       body: "Agent und UI nutzen dieselben Funktionen. Bring dein eigenes LLM mit und deploye überall.",
     },
     footer: {
-      tagline: "Das Framework für agentische Anwendungen.",
+      tagline: "Apps, die sich dir anpassen.",
       framework: "Framework",
       ecosystem: "Ökosystem",
       community: "Community",

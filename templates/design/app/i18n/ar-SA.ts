@@ -1398,8 +1398,7 @@ export default {
       refreshedBuild:
         "تم تحديث {{name}}: {{landed}} تم تطبيقها، {{missed}} لم تُطبَّق",
       pending: "{{count}} معلّقة",
-      pendingHint:
-        "تعديلات على هذا الإطار لم تُضف إلى الكود بعد. أنشئها من قائمة الإنشاء.",
+      pendingHint: "تم التعديل على اللوحة. هذه التعديلات ليست في كود التطبيق.",
       codeChanged: "تغيّر الكود",
       codeChangedHint:
         "غيّر وكيل شيفرة هذا الإطار. افتحه في Interact أو حدّث نسخة اللوحة.",
@@ -1765,9 +1764,6 @@ export default {
       statusSent: "أُرسل",
       statusNotSent: "لم يُرسل",
       statusFailed: "لم يُطبَّق",
-      switchTitle: "المغادرة مع تغييرات غير مبنية؟",
-      switchDescription: "التغييرات التي ليست في كود التطبيق بعد: {{count}}.",
-      stay: "البقاء",
       discard: "تجاهل",
       checkAppTitle: "إعادة محاولة هذا التغيير؟",
       checkAppDescription:
@@ -1815,6 +1811,10 @@ export default {
       askAgent: "اسأل الوكيل",
       more: "أدوات أخرى",
       options: "خيارات {{tool}}",
+    },
+    orgAutoSwitch: {
+      switched: "تم التبديل إلى {{org}}",
+      failed: "تعذّر تبديل المؤسسة",
     },
     toolHint: {
       done: "تم",

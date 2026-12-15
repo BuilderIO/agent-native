@@ -171,14 +171,6 @@ export const apps: App[] = [
     icon: "mailcraft.png",
   },
   {
-    id: "artcraft",
-    name: "ArtCraft",
-    category: "Video",
-    source: "https://github.com/storytold/artcraft",
-    url: "https://app.getartcraft.com/",
-    icon: "artcraft.svg",
-  },
-  {
     id: "anicraft",
     name: "AniCraft",
     category: "Video",
@@ -283,3 +275,85 @@ export const apps: App[] = [
     icon: "graphviz.svg",
   },
 ];
+
+// Pixel size of each app's screenshots under /store-preview/apps, so every
+// image can reserve its space before it loads. Apps without an entry have no
+// screenshot. Apps listed in `extraShots` also ship an `{id}-2.webp`.
+const shotSizes: Partial<Record<string, readonly [number, number]>> = {
+  figcraft: [1280, 800],
+  photocraft: [2400, 1500],
+  vectorcraft: [2240, 1400],
+  filmcraft: [1280, 800],
+  lightcraft: [1280, 800],
+  pdfcraft: [1600, 1000],
+  effectcraft: [1280, 800],
+  designcraft: [1280, 800],
+  wordcraft: [1280, 800],
+  soundcraft: [2400, 1500],
+  deckcraft: [1600, 1000],
+  cadcraft: [1600, 1000],
+  gridcraft: [2000, 1250],
+  texturecraft: [1600, 1000],
+  materialcraft: [1600, 960],
+  notecraft: [1440, 900],
+  mailcraft: [2880, 1800],
+  anicraft: [1600, 940],
+  fontcraft: [2360, 1584],
+  loopcraft: [1920, 1080],
+  stencilcraft: [1120, 760],
+  t3: [2200, 1708],
+  excalidraw: [2040, 1275],
+  mermaid: [2880, 1800],
+  jsoncrack: [2880, 1800],
+  stackedit: [2880, 1800],
+  svgedit: [2560, 1600],
+  jspaint: [888, 555],
+  graphviz: [2880, 1800],
+};
+const extraShots = new Set(["t3", "excalidraw", "photocraft", "figcraft"]);
+
+export type Screenshot = { src: string; width: number; height: number };
+
+export function appScreenshots(app: App): Screenshot[] {
+  const size = shotSizes[app.id];
+  if (!size) return [];
+  const [width, height] = size;
+  const suffixes = extraShots.has(app.id) ? ["", "-2"] : [""];
+  return suffixes.map((suffix) => ({
+    src: `/store-preview/apps/${app.id}${suffix}.webp`,
+    width,
+    height,
+  }));
+}
+
+// Store sections, grouped by the categories above. Every app lands in one.
+export const appGroups = [
+  {
+    id: "creative",
+    categories: ["Design", "Photography", "Video", "Audio", "3D", "Drawing"],
+  },
+  { id: "productivity", categories: ["Productivity", "Writing", "Data"] },
+  { id: "develop", categories: ["Development", "Diagrams"] },
+] as const;
+
+export type AppGroupId = (typeof appGroups)[number]["id"];
+
+export function appsInGroup(id: AppGroupId, list: readonly App[] = apps) {
+  const group = appGroups.find((g) => g.id === id);
+  const categories: readonly string[] = group?.categories ?? [];
+  const matching = list.filter((app) => categories.includes(app.category));
+  return mixApps(matching);
+}
+
+export function mixApps(matching: readonly App[]) {
+  const craft = matching.filter((app) => app.id.endsWith("craft"));
+  const others = matching.filter((app) => !app.id.endsWith("craft"));
+  const mixed: App[] = [];
+  for (let i = 0; i < Math.max(craft.length, others.length); i++) {
+    const first = craft.at(i);
+    const second = others.at(i);
+    if (first) mixed.push(first);
+    if (second) mixed.push(second);
+  }
+  return mixed;
+}

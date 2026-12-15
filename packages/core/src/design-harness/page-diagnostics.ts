@@ -220,16 +220,34 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
       if (/^(auto|scroll)$/.test(style.overflowX)) checkX = false;
       if (/^(auto|scroll)$/.test(style.overflowY)) checkY = false;
       if (!checkX && !checkY) return;
-      const x = checkX && /^(hidden|clip)$/.test(style.overflowX);
-      const y = checkY && /^(hidden|clip)$/.test(style.overflowY);
+      // Ellipsis truncates the inline axis and line-clamp the block axis on
+      // purpose; either still lets an ancestor cut the other axis. An engine
+      // without line-clamp reports it as empty.
+      const lineClamp = style.getPropertyValue("-webkit-line-clamp");
+      const x =
+        checkX &&
+        /^(hidden|clip)$/.test(style.overflowX) &&
+        style.textOverflow !== "ellipsis";
+      const y =
+        checkY &&
+        /^(hidden|clip)$/.test(style.overflowY) &&
+        !(lineClamp && lineClamp !== "none");
       if (!x && !y) continue;
-
       const box = parent.getBoundingClientRect();
+      // Screen-reader-only text is clipped to a pixel on purpose.
+      if (box.width <= 1 || box.height <= 1 || style.clip !== "auto") return;
       const range = document.createRange();
       for (const text of textNodes) {
         range.selectNodeContents(text);
         const rect = range.getBoundingClientRect();
         if (!rect.width || !rect.height) continue;
+        // Wholly outside the box is a closed drawer or collapsed panel; only
+        // text cut partway is lost.
+        const hiddenX =
+          x && (rect.left >= box.right - 1 || rect.right <= box.left + 1);
+        const hiddenY =
+          y && (rect.top >= box.bottom - 1 || rect.bottom <= box.top + 1);
+        if (hiddenX || hiddenY) return;
         const clippedPx = {
           left: x ? Math.max(0, Math.round(box.left - rect.left)) : 0,
           right: x ? Math.max(0, Math.round(rect.right - box.right)) : 0,
@@ -265,9 +283,23 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
     return false;
   }
 
+  // A closed drawer parked wholly outside an overflow-hidden ancestor can't be
+  // seen or scrolled to, so it isn't overflow. Content only partly cut off
+  // still is.
+  function parkedOffCanvas(el: Element, rect: DOMRect): boolean {
+    for (let parent = el.parentElement; parent; parent = parent.parentElement) {
+      if (!/^(hidden|clip)$/.test(getComputedStyle(parent).overflowX)) continue;
+      const box = parent.getBoundingClientRect();
+      if (rect.left >= box.right - 1 || rect.right <= box.left + 1) return true;
+    }
+    return false;
+  }
+
   const docWidth = document.documentElement.scrollWidth;
   const docHeight = document.documentElement.scrollHeight;
-  const viewportWidth = window.innerWidth;
+  // innerWidth counts a classic vertical scrollbar's gutter, which content
+  // can't use without overflowing.
+  const viewportWidth = document.documentElement.clientWidth;
   const horizontalOverflowPx = Math.max(0, docWidth - viewportWidth);
 
   const overflowingElements: DiagnosticsOverflowEntry[] = [];
@@ -285,13 +317,61 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
     }),
   );
   const byId = new Map(targets.map((target) => [target.nodeId, target]));
-  const all = document.querySelectorAll<HTMLElement>("body *");
+  const all = Array.from(document.querySelectorAll<HTMLElement>("body *"));
+
+  // Imagery painted outside the text's ancestor chain (an absolutely
+  // positioned hero image, say) is not in the composite model, so text over
+  // it is reported unmeasured rather than measured against the wrong color.
+  const paintedImagery = all
+    .filter(
+      (el) =>
+        /^(IMG|VIDEO|CANVAS|IFRAME|OBJECT|EMBED)$/.test(el.tagName) ||
+        (el instanceof SVGSVGElement && !el.ownerSVGElement) ||
+        getComputedStyle(el).backgroundImage !== "none",
+    )
+    .map((el) => ({ el, rect: el.getBoundingClientRect() }));
+  function overImagery(el: Element): boolean {
+    // Imagery outside the text's nearest opaque background (a hero image
+    // under a white card) is covered by it.
+    let backdrop: Element | null = el;
+    while (
+      backdrop &&
+      resolveColor(getComputedStyle(backdrop).backgroundColor)?.[3] !== 1
+    )
+      backdrop = backdrop.parentElement;
+    // Imagery beside the glyphs, under the empty rest of a wide block, leaves
+    // the text measurable.
+    const range = document.createRange();
+    const glyphs = Array.from(el.childNodes)
+      .filter(
+        (node): node is Text => node instanceof Text && !!node.data.trim(),
+      )
+      .map((node) => {
+        range.selectNodeContents(node);
+        return range.getBoundingClientRect();
+      });
+    return paintedImagery.some(
+      (image) =>
+        (!backdrop || backdrop.contains(image.el)) &&
+        !image.el.contains(el) &&
+        !el.contains(image.el) &&
+        glyphs.some(
+          (rect) =>
+            Math.min(rect.right, image.rect.right) -
+              Math.max(rect.left, image.rect.left) >
+              1 &&
+            Math.min(rect.bottom, image.rect.bottom) -
+              Math.max(rect.top, image.rect.top) >
+              1,
+        ),
+    );
+  }
   let overflowCount = 0;
   let contrastCount = 0;
   let zeroSizeCount = 0;
   const MAX_FINDINGS_PER_KIND = 25;
 
-  for (const el of Array.from(all)) {
+  for (const el of all) {
     const rect = el.getBoundingClientRect();
     const nodeId =
       el.getAttribute("data-agent-native-node-id") || el.id || null;
@@ -315,8 +395,11 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
       if (finding) clippedText.push(finding);
     }
 
+    const parked =
+      overflowCount < MAX_FINDINGS_PER_KIND && parkedOffCanvas(el, rect);
     if (
       overflowCount < MAX_FINDINGS_PER_KIND &&
+      !parked &&
       rect.right > viewportWidth + 1 &&
       rect.width > 0 &&
       !inHorizontalScroller(el)
@@ -327,11 +410,15 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
         kind: "viewport-horizontal",
       });
       overflowCount++;
-    } else if (overflowCount < MAX_FINDINGS_PER_KIND && el.parentElement) {
+    } else if (
+      overflowCount < MAX_FINDINGS_PER_KIND &&
+      !parked &&
+      el.parentElement
+    ) {
       const parentRect = el.parentElement.getBoundingClientRect();
-      const parentStyle = getComputedStyle(el.parentElement);
-      const parentOverflow = `${parentStyle.overflowX} ${parentStyle.overflowY}`;
-      const allowsOverflow = /(auto|scroll|visible)/.test(parentOverflow);
+      const allowsOverflow = /^(auto|scroll|visible)$/.test(
+        getComputedStyle(el.parentElement).overflowX,
+      );
       if (
         !allowsOverflow &&
         rect.width > 0 &&
@@ -355,8 +442,8 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
           });
           zeroSizeCount++;
         } else if (
-          rect.right < 0 ||
-          rect.bottom < 0 ||
+          rect.right + window.scrollX < 0 ||
+          rect.bottom + window.scrollY < 0 ||
           rect.left > viewportWidth + docWidth
         ) {
           zeroSizeOrOffscreen.push({
@@ -379,10 +466,15 @@ export function collectPageDiagnostics(targetNodeIds: string[]): {
         .map((node) => node.textContent)
         .join("")
         .trim();
-      if (label.length >= 2 && rect.width > 0 && rect.height > 0) {
+      // Text a pixel or less across is screen-reader-only, never seen.
+      if (label.length >= 2 && rect.width > 1 && rect.height > 1) {
         const style = getComputedStyle(el);
         const text = resolveColor(style.color);
-        const measured = text ? composite(el, text) : "unresolved-color";
+        const measured = !text
+          ? "unresolved-color"
+          : overImagery(el)
+            ? "background-image"
+            : composite(el, text);
         // Transparent text is painted another way (background-clip: text),
         // so it is never low contrast against its own background.
         const transparent = text?.[3] === 0;

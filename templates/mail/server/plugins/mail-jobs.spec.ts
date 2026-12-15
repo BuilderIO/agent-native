@@ -184,7 +184,16 @@ describe("Mail background job scheduling", () => {
     expect(mocks.registerRecurringSweepHandler).toHaveBeenCalledWith(
       "mail-background-jobs",
       expect.any(Function),
-      { nextDueAt: mocks.getNextScheduledJobDueAt },
+      {
+        nextDueAt: mocks.getNextScheduledJobDueAt,
+        failureStepLabels: [
+          "processJobs",
+          "processAutomations",
+          "renewAllWatches",
+          "AI-filter undo cleanup",
+          "AI-filter backfill cleanup",
+        ],
+      },
     );
   });
 
@@ -255,6 +264,14 @@ describe("Mail background job scheduling", () => {
       "One or more Mail background jobs failed: processJobs, AI-filter undo cleanup, AI-filter backfill cleanup.",
     );
     expect((error as Error & { errors: unknown[] }).errors).toHaveLength(3);
+    expect(
+      (error as Error & { recurringSweepFailureSteps: unknown })
+        .recurringSweepFailureSteps,
+    ).toEqual([
+      "processJobs",
+      "AI-filter undo cleanup",
+      "AI-filter backfill cleanup",
+    ]);
     expect(
       mocks.purgeExpiredMailAiFilterRuleUndoSnapshots,
     ).toHaveBeenCalledOnce();

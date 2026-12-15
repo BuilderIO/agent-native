@@ -554,6 +554,11 @@ export default defineAction({
       totalIssues += count;
       if (count) repairHints.add(hint);
     }
+    // Contrast pairs, broken images and failed fonts don't change with width,
+    // so each counts once for the page rather than once per capture.
+    const contrastPairs = new Set<string>();
+    const unmeasuredText = new Set<string>();
+    const failedResources = new Set<string>();
     for (const { diagnostics: d } of screenshots) {
       report(
         d.targets.filter((target) => target.status !== "resolved").length,
@@ -568,24 +573,42 @@ export default defineAction({
         "Compare overflow and container widths. Let oversized children shrink or wrap.",
       );
       report(
-        d.lowContrastText.length,
-        "Check the rendered background and adjust color tokens to meet requiredRatio.",
-      );
-      report(
-        d.unmeasuredContrastText.length,
-        "Judge unmeasuredContrastText by eye in the screenshot: an image or gradient shows through, or a color could not be resolved.",
-      );
-      report(
-        d.brokenImages.length +
-          d.fontLoadFailures.length +
-          d.consoleErrors.length,
+        d.consoleErrors.length,
         "Review resource loading and console errors before judging the layout.",
       );
       report(
         d.zeroSizeOrOffscreen.length,
         "Check whether off-screen or zero-size text should be visible at this width.",
       );
+      for (const f of d.lowContrastText) {
+        contrastPairs.add(
+          [
+            f.selector,
+            f.text,
+            f.foreground,
+            f.background,
+            f.requiredRatio,
+          ].join("|"),
+        );
+      }
+      for (const f of d.unmeasuredContrastText) {
+        unmeasuredText.add([f.selector, f.text, f.reason].join("|"));
+      }
+      for (const src of d.brokenImages) failedResources.add(`image|${src}`);
+      for (const url of d.fontLoadFailures) failedResources.add(`font|${url}`);
     }
+    report(
+      contrastPairs.size,
+      "Check the rendered background and adjust color tokens to meet requiredRatio.",
+    );
+    report(
+      unmeasuredText.size,
+      "Judge unmeasuredContrastText by eye in the screenshot: an image or gradient shows through, or a color could not be resolved.",
+    );
+    report(
+      failedResources.size,
+      "Review resource loading and console errors before judging the layout.",
+    );
 
     return {
       ok: true as const,

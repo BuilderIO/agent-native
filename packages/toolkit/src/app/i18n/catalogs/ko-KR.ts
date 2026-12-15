@@ -3945,6 +3945,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.chartPointLimitNewest":
     "{{total}}개 중 최신 {{shown}}개 포인트 표시 중",
   "sqlDashboard.waterfallTotal": "합계",
+  "sqlDashboard.subtotalLabel": "합계",
   "sqlDashboard.waterfallSubtotal": "소계",
   "sqlDashboard.waterfallIncrease": "증가",
   "sqlDashboard.waterfallDecrease": "감소",
