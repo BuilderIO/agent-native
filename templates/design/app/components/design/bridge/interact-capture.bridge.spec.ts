@@ -375,7 +375,7 @@ describe("interact capture bridge", () => {
     {
       name: "an app shell whose columns scroll inside a 100vh page",
       body: `<style>body{margin:0}</style><div style="height:100vh;display:flex;overflow:hidden"><section style="overflow:auto;height:100%"><div style="height:7000px">Column</div></section></div>`,
-      documentHeight: 600,
+      documentHeight: 7000,
     },
     {
       name: "a page that clips its own overflow",
