@@ -286,6 +286,7 @@ export function useDesignEditorView(editor: {
   } = editorFilesAndSaving;
   const { activeFile, activeScreenSnapshotOnly, activeOverviewScreen } =
     editorActiveScreenAndGeometry;
+  const activeFileId = getActiveFileId(activeFile);
   const {
     currentUser,
     runtimeLayerSnapshotReadiness,
@@ -1452,7 +1453,8 @@ export function useDesignEditorView(editor: {
             {toolHintTool ? (
               <DesignToolHint tool={toolHintTool} onDone={toolHintDone} />
             ) : null}
-            {shouldShowVisualEditApplyHint({
+            {!(activeFileId && activeFileId in pendingChanges.captureByFrame) &&
+            shouldShowVisualEditApplyHint({
               editorCore,
               editorFilesAndSaving,
               editorExportAndHandoff,

@@ -10,6 +10,7 @@ import { createHubSpotEmailHtml } from "../shared/hubspot-email.js";
 const mocks = vi.hoisted(() => {
   let existingRows: Array<Record<string, unknown>> = [];
   let restoreClaimRows: Array<Record<string, unknown>> = [];
+  let captureRows: Array<Record<string, unknown>> = [];
   let selectedTable: unknown;
   let updatedTable: unknown;
   let updateValues: Record<string, unknown> = {};
@@ -22,6 +23,11 @@ const mocks = vi.hoisted(() => {
     | undefined;
 
   const schema = {
+    designFrameCaptures: {
+      designId: "designFrameCaptures.designId",
+      frameId: "designFrameCaptures.frameId",
+      capturedAt: "designFrameCaptures.capturedAt",
+    },
     designFiles: {
       id: "designFiles.id",
       designId: "designFiles.designId",
@@ -50,9 +56,11 @@ const mocks = vi.hoisted(() => {
     const sourceRows =
       table === schema.designScreenRestoreClaims
         ? restoreClaimRows
-        : table === schema.designs
-          ? [designRow]
-          : existingRows;
+        : table === schema.designFrameCaptures
+          ? captureRows
+          : table === schema.designs
+            ? [designRow]
+            : existingRows;
     return sourceRows.filter((row) =>
       conditions.every((condition) => {
         const column = String(condition.left).split(".").pop();
@@ -68,6 +76,7 @@ const mocks = vi.hoisted(() => {
     where: vi.fn(),
     limit: vi.fn(),
     for: vi.fn(),
+    orderBy: vi.fn(),
     then: vi.fn(),
   };
   selectChain.from.mockImplementation((table) => {
@@ -80,6 +89,7 @@ const mocks = vi.hoisted(() => {
   });
   selectChain.limit.mockImplementation(() => Promise.resolve(matchingRows()));
   selectChain.for.mockImplementation(() => selectChain);
+  selectChain.orderBy.mockImplementation(() => selectChain);
   selectChain.then.mockImplementation((resolve, reject) =>
     Promise.resolve(matchingRows()).then(resolve, reject),
   );
@@ -150,13 +160,16 @@ const mocks = vi.hoisted(() => {
     insertValues,
     updateChain,
     setExistingRows: (rows: Array<Record<string, unknown>>) => {
-      existingRows = rows;
+      existingRows = rows.map((row) => ({ content: "", ...row }));
     },
     setRestoreClaimRows: (rows: Array<Record<string, unknown>>) => {
       restoreClaimRows = rows.map((row) => ({
         sourceFileId: "source-file-1",
         ...row,
       }));
+    },
+    setCaptureRows: (rows: Array<Record<string, unknown>>) => {
+      captureRows = rows;
     },
     getRestoreClaimRows: () => restoreClaimRows,
     getDesignData: () => designData,
@@ -188,6 +201,7 @@ vi.mock("@agent-native/core/collab", () => ({
 vi.mock("drizzle-orm", () => ({
   and: mocks.and,
   eq: mocks.eq,
+  desc: vi.fn((column) => column),
   isNull: vi.fn((left) => ({ left, isNull: true })),
   sql: vi.fn((strings, ...values) => ({ strings, values })),
 }));
@@ -414,6 +428,81 @@ describe("create-file: node-id annotation", () => {
         result.id
       ],
     ).toMatchObject({ frameType: "web" });
+  });
+
+  // oracle-change: a duplicate now carries its source capture, so Build can diff the copy
+  it("copies the source's capture onto a duplicate", async () => {
+    mocks.setExistingRows([
+      {
+        id: "source",
+        designId: "design-1",
+        filename: "a.html",
+        fileType: "html",
+      },
+    ]);
+    mocks.setCaptureRows([
+      {
+        id: "cap-1",
+        designId: "design-1",
+        frameId: "source",
+        html: "<p/>",
+        elements: {},
+      },
+    ]);
+    mocks.insertValues.mockClear();
+
+    const result = await action.run({
+      designId: "design-1",
+      filename: "a copy.html",
+      content: "<p>x</p>",
+      fileType: "html",
+      duplicateSourceFileId: "source",
+    });
+
+    expect(mocks.insertValues).toHaveBeenCalledWith(
+      expect.objectContaining({
+        frameId: result.id,
+        html: "<p/>",
+      }),
+    );
+  });
+
+  it("remaps the copied capture onto the duplicate's fresh node ids", async () => {
+    mocks.setExistingRows([
+      {
+        id: "source",
+        designId: "design-1",
+        filename: "a.html",
+        fileType: "html",
+        content: '<p data-agent-native-node-id="old1">x</p>',
+      },
+    ]);
+    mocks.setCaptureRows([
+      {
+        id: "cap-1",
+        designId: "design-1",
+        frameId: "source",
+        html: '<p data-agent-native-node-id="old1">x</p>',
+        elements: { old1: { tag: "p" } },
+      },
+    ]);
+    mocks.insertValues.mockClear();
+
+    const result = await action.run({
+      designId: "design-1",
+      filename: "a copy.html",
+      content: '<p data-agent-native-node-id="copy1">x</p>',
+      fileType: "html",
+      duplicateSourceFileId: "source",
+    });
+
+    expect(mocks.insertValues).toHaveBeenCalledWith(
+      expect.objectContaining({
+        frameId: result.id,
+        html: '<p data-agent-native-node-id="copy1">x</p>',
+        elements: { copy1: { tag: "p" } },
+      }),
+    );
   });
 
   it("rejects a duplicate source from a different design", async () => {
