@@ -2181,7 +2181,16 @@ jobs:
 
   build-gate:
     name: Build
-    needs: [change-scope, change-scope-tests, build, docs-build, typecheck, guards, storybook-tests]
+    needs:
+      [
+        change-scope,
+        change-scope-tests,
+        build,
+        docs-build,
+        typecheck,
+        guards,
+        storybook-tests,
+      ]
     permissions: {}
     if: always()
     runs-on: ubuntu-latest
