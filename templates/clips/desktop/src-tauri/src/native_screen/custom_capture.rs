@@ -1682,11 +1682,9 @@ impl CustomScreenCaptureWriter {
 
     /// What this writer's live mix saved of the mic since the last call: its
     /// peak after the mix's denoise, gain and limiter, in buffers the writer
-    /// accepted, or `Some(None)` when it saved none. `None` when the writer
-    /// doesn't save the mic through a live mix, having none or not having
-    /// started.
+    /// accepted, or `Some(None)` when it saved none. `None` means no live mix.
     fn take_saved_mic_peak(&self) -> Option<Option<f32>> {
-        let mixer = self.mixer.as_ref().filter(|_| self.is_started())?;
+        let mixer = self.mixer.as_ref()?;
         Some(
             mixer
                 .lock()
@@ -1998,9 +1996,7 @@ impl CustomScreenCaptureWriter {
                     pts,
                 )
             };
-            if appended {
-                mixer_guard.note_saved(mixed);
-            }
+            mixer_guard.note_append(mixed, appended);
             if guard.failed.is_some() {
                 break;
             }
@@ -2730,6 +2726,12 @@ impl LiveAudioMixer {
 
     fn push(&mut self, source: MixSource, interleaved: &[f32], pts_seconds: f64) {
         if source == MixSource::Mic {
+            if matches!(
+                self.classify(&self.mic, Instant::now()),
+                SourceBound::Stalled
+            ) {
+                self.saved_mic_peak = None;
+            }
             let processed = self
                 .mic_denoiser
                 .as_mut()
@@ -2773,9 +2775,10 @@ impl LiveAudioMixer {
         self.pause_offset_seconds = seconds;
     }
 
-    /// Counts a mixed buffer's mic toward the meter once the writer accepted it.
-    fn note_saved(&mut self, mixed: &MixedAudio) {
-        self.saved_mic_peak = Some(self.saved_mic_peak.unwrap_or(0.0).max(mixed.mic_peak));
+    fn note_append(&mut self, mixed: &MixedAudio, accepted: bool) {
+        if accepted {
+            self.saved_mic_peak = Some(self.saved_mic_peak.unwrap_or(0.0).max(mixed.mic_peak));
+        }
     }
 
     /// The loudest mic sample in mixed buffers the writer accepted since the
@@ -5129,7 +5132,7 @@ mod mic_meter_tests {
             let seconds = (index * BUFFER_FRAMES) as f64 / AUDIO_OUTPUT_SAMPLE_RATE as f64;
             mixer.push(MixSource::Mic, &stereo(buffer), seconds);
             for mixed in mixer.drain_ready(false).unwrap() {
-                mixer.note_saved(&mixed);
+                mixer.note_append(&mixed, true);
             }
             if index % 3 == 0 {
                 let level = mic_meter_level(Some(mixer.take_saved_mic_peak()), buffer);
@@ -5159,7 +5162,7 @@ mod mic_meter_tests {
         let readings = meter_readings(&background_noise(10));
         for &(seconds, raw, level) in readings.iter().filter(|reading| reading.0 >= 8.0) {
             assert!(raw >= AUDIBLE, "raw peak {raw} at {seconds:.2}s");
-            let level = level.unwrap_or(0.0);
+            let level = level.expect("missing denoised mic level");
             assert!(
                 level < AUDIBLE,
                 "denoised hiss shows {level} at {seconds:.2}s"
@@ -5216,13 +5219,14 @@ mod mic_meter_tests {
     #[test]
     fn the_meter_reads_only_what_the_writer_accepted_since_its_last_reading() {
         let (mut mixer, mixed) = drained_tone();
+        mixer.note_append(&mixed[0], false);
         assert_eq!(mixer.take_saved_mic_peak(), None);
         assert_eq!(
             mic_meter_level(Some(mixer.take_saved_mic_peak()), &[0.5]),
             None
         );
         for buffer in &mixed {
-            mixer.note_saved(buffer);
+            mixer.note_append(buffer, true);
         }
         let peak = mixer.take_saved_mic_peak().unwrap();
         assert!((peak - 0.3).abs() < 0.01, "saved peak {peak}");
@@ -5233,10 +5237,22 @@ mod mic_meter_tests {
     fn a_reading_left_unread_at_a_pause_is_not_shown_after_it() {
         let (mut mixer, mixed) = drained_tone();
         for buffer in &mixed {
-            mixer.note_saved(buffer);
+            mixer.note_append(buffer, true);
         }
         mixer.set_pause_offset(2.0);
         assert_eq!(mixer.take_saved_mic_peak(), None);
+    }
+
+    #[test]
+    fn silence_after_a_mic_stall_does_not_replay_an_unread_peak() {
+        let (mut mixer, mixed) = drained_tone();
+        mixer.note_append(&mixed[0], true);
+        mixer.mic.last_push = Some(Instant::now() - MIX_STALL_TIMEOUT);
+        mixer.push(MixSource::Mic, &[0.0; BUFFER_FRAMES * 2], 1.0);
+        for buffer in mixer.drain_ready(false).unwrap() {
+            mixer.note_append(&buffer, true);
+        }
+        assert_eq!(mixer.take_saved_mic_peak(), Some(0.0));
     }
 
     #[test]
