@@ -116,7 +116,12 @@ export default defineAction({
     const batchId = nanoid();
     const forBatch = eq(schema.designFusionEdits.batchId, batchId);
     const editorEmail = getRequestUserEmail();
-    if (!editorEmail) throw new Error("no authenticated user");
+    if (!editorEmail) {
+      fail("Sign in to edit.", {
+        errorCode: "unauthenticated",
+        statusCode: 401,
+      });
+    }
     await db.insert(schema.designFusionEdits).values(
       changes.map((change) => ({
         id: nanoid(),
