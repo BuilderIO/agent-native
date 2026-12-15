@@ -17,10 +17,10 @@ import {
 import type { RefObject } from "react";
 
 import type { ElementInfo } from "@/components/design/types";
-import type { ResponsiveEditScope } from "@/pages/design-editor/command-types";
 import { KEEPALIVE_ACTION_MAX_BYTES } from "@/pages/design-editor/data-operations";
 import { DESIGN_SELECTION_ZOOM_SAVE_DELAY_MS } from "@/pages/design-editor/editor-constants";
 import { designSelectionStateKeys } from "@/pages/design-editor/editor-helpers";
+import type { InteractFormat } from "@/pages/design-editor/responsive-interact";
 import type {
   DesignData,
   DesignFile,
@@ -273,6 +273,7 @@ export interface PublishAgentSelectionContextArgs {
   hoveredElement: ElementInfo | null;
   id: string | undefined;
   interactDevice: { name: string; width: number; height: number };
+  interactFormat: InteractFormat;
   interactTheme: InteractThemeMode;
   isSignedIn: boolean;
   /** Already translated: tells the person to select again, since the agent may not see the selection. */
@@ -286,7 +287,6 @@ export interface PublishAgentSelectionContextArgs {
   persistedSelectionContextRef: RefObject<string | null>;
   persistedSelectionStateRef: RefObject<string | null>;
   persistedSelectionWriteTimerRef: RefObject<number | null>;
-  responsiveEditScope: ResponsiveEditScope;
   reviewThreadId: string | null;
   screens: readonly AgentSelectionScreen[];
   selectedElement: ElementInfo | null;
@@ -309,6 +309,7 @@ export function runPublishAgentSelectionContext({
   hoveredElement,
   id,
   interactDevice,
+  interactFormat,
   interactTheme,
   isSignedIn,
   selectionPublishFailedLabel,
@@ -317,7 +318,6 @@ export function runPublishAgentSelectionContext({
   persistedSelectionContextRef,
   persistedSelectionStateRef,
   persistedSelectionWriteTimerRef,
-  responsiveEditScope,
   reviewThreadId,
   screens,
   selectedElement,
@@ -349,7 +349,11 @@ export function runPublishAgentSelectionContext({
     // (light, dark or system); system means no scheme is forced.
     interact:
       mode === "interact"
-        ? { device: interactDevice, theme: interactTheme }
+        ? {
+            device: interactDevice,
+            format: interactFormat,
+            theme: interactTheme,
+          }
         : null,
     leftPanel: activeLeftPanel,
     rightPanel: commentsPanelShown ? "comments" : "inspector",
@@ -383,7 +387,6 @@ export function runPublishAgentSelectionContext({
       }
       return undefined;
     })(),
-    responsiveEditScope,
     breakpointSetId: (() => {
       try {
         const raw = (designDataJson as Record<string, unknown>)?.breakpointSet;
@@ -422,7 +425,6 @@ export function runPublishAgentSelectionContext({
     reviewThreadId: selection.reviewThreadId,
     breakpoint: selection.breakpoint,
     activeBreakpointId: selection.activeBreakpointId,
-    responsiveEditScope: selection.responsiveEditScope,
     breakpointSetId: selection.breakpointSetId,
     selectedStateId: selection.selectedStateId,
     layoutGrid: selection.layoutGrid,
@@ -437,6 +439,8 @@ export function runPublishAgentSelectionContext({
           const {
             boundingRect: _boundingRect,
             computedStyles: _computedStyles,
+            classes: _classes,
+            classCount: _classCount,
             ...stableSelectedElement
           } = persistedContextBase.selectedElement;
           return stableSelectedElement;

@@ -31,11 +31,10 @@ const DATA_SOURCES_SETUP_LINK = buildDeepLink({
   view: "data-sources",
   to: "/data-sources",
 });
-// dbt's org token and environment ID are saved on the Semantic Layer page.
 const DBT_SETUP_LINK = buildDeepLink({
   app: APP_ID,
-  view: "semantic-layer",
-  to: "/semantic-layer",
+  view: "settings",
+  to: "/settings/integrations/dbt",
 });
 
 function dataSourceSetupLink(provider: string): string {

@@ -1,5 +1,4 @@
 import type { ScrubRelativeExpression } from "@agent-native/toolkit/design-tweaks";
-import { removeBreakpointMediaDeclaration } from "@shared/breakpoint-media";
 import {
   applyOrdinaryVisualStyleBatch,
   applyVisualEdit,
@@ -14,18 +13,13 @@ import {
   upsertResponsiveStateStyles,
   upsertStateStyles,
 } from "@shared/interaction-states";
-import {
-  normalizeCssPropertyName,
-  planBreakpointStyleWrite,
-  utilityStem,
-} from "@shared/responsive-classes";
+import { normalizeCssPropertyName } from "@shared/responsive-classes";
 import {
   type ElementProvenanceUnavailableReason,
   isRunningAppSourceType,
   normalizeDesignSourceType,
   type DesignSourceType,
 } from "@shared/source-mode";
-import { isVectorEndpointProperty } from "@shared/vector-endpoints";
 
 import type { RelativeStyleOperation } from "@/components/design/edit-panel/style-change-types";
 import type { ElementInfo } from "@/components/design/types";
@@ -135,17 +129,9 @@ export interface PendingVisualStyleEdit {
   baseStyles?: Record<string, string>;
   originalStyles: Record<string, string>;
   updatedAt: number;
-  /**
-   * §6.4 — breakpoint scope active when the edit was made. When present the
-   * edit must be applied as a width-scoped override (apply-visual-edit with
-   * `activeFrameWidthPx`), not a base write. `upperBoundPx` is the Framer
-   * cascade bound (just below the next-wider frame); null means the active
-   * frame was the widest context (base edit).
-   */
   breakpoint?: {
     activeWidthPx: number;
     upperBoundPx: number | null;
-    editScope?: "cascade-smaller" | "only";
   };
 }
 
@@ -1784,7 +1770,7 @@ export function formatPendingVisualStylePrompt(args: {
       ? "At least one React anchor is repeated at runtime or resolves to a shared component definition. Inspect map/conditional/component call sites and confirm whether the change should affect one instance or every instance before writing source."
       : "",
     hasBreakpointScopedEdits
-      ? "Edits that carry a `breakpoint` field were made while a narrower breakpoint frame was active: apply them as width-scoped overrides (apply-visual-edit with `activeFrameWidthPx` set to breakpoint.activeWidthPx), NOT as base writes — base values must keep rendering at wider viewports. When breakpoint.editScope is `only`, confine the override to breakpoint.activeWidthPx through breakpoint.upperBoundPx; otherwise use the normal desktop-down cascade."
+      ? "Edits that carry a `breakpoint` field were queued for one width before width-scoped overrides were retired, and no tool writes those overrides now. Do not apply them at every width on your own: ask the user whether to apply them everywhere or to get the same result with intrinsic layout (wrap, fill/hug, min/max sizes, auto-fit grid columns)."
       : "",
     (args.liveEdits ?? []).some(
       (edit) => edit.kind === "structure" && edit.removed,
@@ -1961,116 +1947,26 @@ export function shouldShowPendingVisualStyleApply(args: {
   );
 }
 
-/**
- * §6.4 — One scoped style write (Framer cascade). Routes a single
- * (property, value) edit through the class-vs-media decision
- * (`planBreakpointStyleWrite`) for the active breakpoint scope:
- *
- * - `upperBoundPx == null` (base editing): plain inline-style edit that
- *   cascades down to every narrower breakpoint unless overridden there.
- * - Tailwind-utility value: width-scoped responsive class
- *   (`max-[<bound>px]:utility`), falling back to the media path if the
- *   class patch is rejected.
- * - Raw CSS value: managed `@media (max-width: <bound>px)` rule in the
- *   `<style data-agent-native-breakpoints>` block.
- *
- * Scoped failures return the failing patch rather than silently mutating
- * the base layer — callers surface `result.message`.
- */
 export function applyScopedVisualStyleEdit(args: {
   content: string;
   target: { nodeId: string } | { selector: string };
   property: string;
   value: string;
-  upperBoundPx: number | null;
   source?: CodeLayerSource;
-  lowerBoundPx?: number | null;
 }): ApplyVisualEditResult {
-  const {
-    content,
-    target,
-    property,
-    value,
-    upperBoundPx,
-    lowerBoundPx,
-    source,
-  } = args;
+  const { content, target, property, value, source } = args;
   const normalizedProperty = normalizeCssPropertyName(property);
   if (value === "") {
     return applyVisualEdit(
       content,
-      upperBoundPx == null
-        ? {
-            kind: "style",
-            operation: "remove",
-            target,
-            property: normalizedProperty,
-          }
-        : {
-            kind: "breakpoint-style",
-            operation: "remove",
-            target,
-            maxWidthPx: upperBoundPx,
-            property: normalizedProperty,
-          },
-      { source },
-    );
-  }
-  if (upperBoundPx != null && isVectorEndpointProperty(normalizedProperty)) {
-    return applyVisualEdit(
-      content,
       {
-        kind: "breakpoint-style",
+        kind: "style",
+        operation: "remove",
         target,
-        maxWidthPx: upperBoundPx,
         property: normalizedProperty,
-        value,
-        operation: "set",
       },
       { source },
     );
-  }
-  if (
-    lowerBoundPx != null &&
-    upperBoundPx != null &&
-    "nodeId" in target &&
-    Number.isFinite(lowerBoundPx) &&
-    lowerBoundPx > 0 &&
-    upperBoundPx >= lowerBoundPx
-  ) {
-    const maxPatch = applyVisualEdit(
-      content,
-      {
-        kind: "breakpoint-style",
-        target,
-        maxWidthPx: upperBoundPx,
-        property: normalizedProperty,
-        value,
-        operation: "set",
-      },
-      { source },
-    );
-    if (maxPatch.result.status !== "applied") return maxPatch;
-    const ruleNodeId = breakpointRuleNodeId(
-      maxPatch.content,
-      target.nodeId,
-      source,
-    );
-    const withoutCascade = removeBreakpointMediaDeclaration(maxPatch.content, {
-      nodeId: ruleNodeId,
-      maxWidthPx: upperBoundPx,
-      property: normalizedProperty,
-    });
-    return {
-      ...maxPatch,
-      content: setExactBreakpointDeclaration(withoutCascade, {
-        nodeId: ruleNodeId,
-        property: normalizedProperty,
-        value,
-        minWidthPx: Math.round(lowerBoundPx),
-        maxWidthPx: Math.round(upperBoundPx),
-      }),
-    };
   }
   const cleanedContent =
     "nodeId" in target && content.includes(EXACT_BREAKPOINT_ATTR)
@@ -2079,42 +1975,6 @@ export function applyScopedVisualStyleEdit(args: {
           property: normalizedProperty,
         })
       : content;
-  const plan = planBreakpointStyleWrite({ property, value, upperBoundPx });
-  if (plan.mode === "class") {
-    const rcPatch = applyVisualEdit(
-      cleanedContent,
-      {
-        kind: "responsive-class",
-        target,
-        prefix: "base",
-        maxWidthPx: plan.boundPx,
-        operation: "replace",
-        utility: plan.utility,
-        stem: utilityStem(plan.utility),
-      },
-      { source },
-    );
-    if (rcPatch.result.status === "applied") return rcPatch;
-    // Fall through to the media path so the edit still lands scoped.
-  }
-  if (
-    plan.mode !== "base" &&
-    upperBoundPx !== null &&
-    upperBoundPx !== undefined
-  ) {
-    return applyVisualEdit(
-      cleanedContent,
-      {
-        kind: "breakpoint-style",
-        target,
-        maxWidthPx: upperBoundPx,
-        property,
-        value,
-        operation: "set",
-      },
-      { source },
-    );
-  }
   return applyVisualEdit(
     cleanedContent,
     {
@@ -2148,10 +2008,6 @@ function exactBreakpointMarker(
 ): string {
   const base = `${encodeURIComponent(nodeId)}::${encodeURIComponent(property)}`;
   return bounds ? `${base}::${bounds.minWidthPx}-${bounds.maxWidthPx}` : base;
-}
-
-function escapeCssAttribute(value: string): string {
-  return value.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
 }
 
 function escapeRegExp(value: string): string {
@@ -2230,40 +2086,11 @@ export function applyScopedVisualStyleBatch(args: {
   };
 }
 
-function setExactBreakpointDeclaration(
-  content: string,
-  args: {
-    nodeId: string;
-    property: string;
-    value: string;
-    minWidthPx: number;
-    maxWidthPx: number;
-  },
-): string {
-  const cleaned = removeExactBreakpointDeclarations(content, args);
-  const marker = exactBreakpointMarker(args.nodeId, args.property, args);
-  const selectorId = escapeCssAttribute(args.nodeId);
-  const block = `<style ${EXACT_BREAKPOINT_ATTR}="${marker}">
-@media (min-width: ${args.minWidthPx}px) and (max-width: ${args.maxWidthPx}px) {
-  [data-agent-native-node-id="${selectorId}"][data-agent-native-node-id="${selectorId}"] {
-    ${args.property}: ${args.value.trim()} !important;
-  }
-}
-</style>`;
-  const headClose = cleaned.lastIndexOf("</head>");
-  return headClose >= 0
-    ? `${cleaned.slice(0, headClose)}${block}\n${cleaned.slice(headClose)}`
-    : `${block}\n${cleaned}`;
-}
-
 /**
  * Pure decision behind commitVisualStyles' commit-or-fail outcome, extracted
  * so the fail-loud contract is unit-testable:
  *
  * - scoped patch applied → its content wins;
- * - scoped patch failed while a BREAKPOINT scope is active → hard error
- *   (the legacy selector fallback is a BASE write and would clobber every
- *   viewport width with a value the user meant to scope — §6.4);
  * - scoped patch failed on BASE scope → the legacy selector-based
  *   inline-style fallback may stand in, but ONLY when it actually resolved
  *   (queryUniqueSelector demands exactly one match — never a guessy write);
@@ -2275,10 +2102,8 @@ export function resolveVisualStyleCommitContent(args: {
   scopedContent: string;
   scopedFailure: string | null;
   legacyFallbackContent: string | null;
-  breakpointScoped: boolean;
 }): { content: string } | { error: string | null } {
   if (!args.scopedFailure) return { content: args.scopedContent };
-  if (args.breakpointScoped) return { error: args.scopedFailure };
   if (args.legacyFallbackContent)
     return { content: args.legacyFallbackContent };
   return { error: args.scopedFailure };

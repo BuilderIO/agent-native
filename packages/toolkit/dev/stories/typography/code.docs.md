@@ -5,9 +5,13 @@ Use inline Code for short literals. Put multi-line examples inside a preformatte
 ```tsx
 import { Code } from "@agent-native/toolkit/ui/base-ui/code";
 
-<p>
-  Run <Code>pnpm dev</Code> to start the preview.
-</p>;
+export function Example() {
+  return (
+    <p>
+      Run <Code>pnpm dev</Code> to start the preview.
+    </p>
+  );
+}
 ```
 
 [Radix Themes · Code](https://www.radix-ui.com/themes/docs/components/code)

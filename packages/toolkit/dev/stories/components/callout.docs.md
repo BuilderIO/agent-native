@@ -5,11 +5,15 @@ Add a decorative `CalloutIcon` and put a recovery control such as Retry in `Call
 ```tsx
 import { Callout, CalloutText } from "@agent-native/toolkit/ui/base-ui/callout";
 
-<Callout color="warning">
-  <CalloutText>
-    Your changes are saved locally while you are offline.
-  </CalloutText>
-</Callout>;
+export function Example() {
+  return (
+    <Callout color="warning">
+      <CalloutText>
+        Your changes are saved locally while you are offline.
+      </CalloutText>
+    </Callout>
+  );
+}
 ```
 
 [Radix Themes · Callout](https://www.radix-ui.com/themes/docs/components/callout)

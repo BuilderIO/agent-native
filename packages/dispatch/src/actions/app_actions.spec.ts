@@ -163,6 +163,49 @@ describe("app action tools", () => {
     }
   });
 
+  it("does not forward a write action for a read-only OAuth grant", async () => {
+    const server = await createMCPServerForRequest(
+      {
+        name: "dispatch-read-only-test",
+        version: "1.0.0",
+        catalogMode: "app",
+        builtinCrossAppTools: false,
+        actions: { call_app_action: callAppAction },
+      },
+      {
+        userEmail: "reader@example.test",
+        orgDomain: undefined,
+        identityAssurance: "user",
+        oauthScopes: ["mcp:read"],
+        mcpCredentialIssuedAtMs: Date.now(),
+      },
+    );
+    const client = new Client({ name: "read-only-test", version: "1.0.0" });
+    const [clientTransport, serverTransport] =
+      InMemoryTransport.createLinkedPair();
+    await Promise.all([
+      client.connect(clientTransport),
+      server.connect(serverTransport),
+    ]);
+    try {
+      const listed = await client.listTools();
+      expect(listed.tools.map((tool) => tool.name)).not.toContain(
+        "call_app_action",
+      );
+
+      const result = await client.callTool({
+        name: "call_app_action",
+        arguments: { app: "mail", action: "send-email" },
+      });
+
+      expect(result.isError).toBe(true);
+      expect(mocks.callAction).not.toHaveBeenCalled();
+    } finally {
+      await client.close();
+      await server.close();
+    }
+  });
+
   it("is not a read-only tool and carries no app panel", () => {
     expect(callAppAction.readOnly).not.toBe(true);
     expect(callAppAction.mcpApp?.resource).toBeUndefined();

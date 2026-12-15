@@ -195,41 +195,35 @@ const installLatencyProbe = (ctx: ActionContext, frameId: string) =>
     const shell = document.querySelector<HTMLElement>(
       `[data-screen-shell][data-frame-id="${frameId}"]`,
     );
-    const probe = {
-      pending: [] as number[],
-      latencies: [] as number[],
-      on: true,
+    if (!shell) throw new Error("Drag latency probe could not find the screen");
+    const pending: number[] = [];
+    const latencies: number[] = [];
+    const onMove = (event: MouseEvent) => {
+      if (event.buttons & 1) pending.push(event.timeStamp);
     };
-    window.__dragProbe = probe;
-    let last = shell?.getAttribute("style") ?? "";
-    window.addEventListener(
-      "mousemove",
-      (event) => {
-        if (probe.on) probe.pending.push(event.timeStamp);
-      },
-      { capture: true },
-    );
+    window.addEventListener("mousemove", onMove, true);
+    let left = shell.style.left;
+    let frame: number;
     const tick = () => {
-      if (!probe.on) return;
-      const style = shell?.getAttribute("style") ?? "";
-      if (style !== last) {
-        last = style;
+      if (shell.style.left !== left) {
+        left = shell.style.left;
         const now = performance.now();
-        for (const at of probe.pending) probe.latencies.push(now - at);
-        probe.pending = [];
+        for (const at of pending) latencies.push(now - at);
+        pending.length = 0;
       }
-      requestAnimationFrame(tick);
+      frame = requestAnimationFrame(tick);
     };
-    requestAnimationFrame(tick);
+    frame = requestAnimationFrame(tick);
+    window.__stopDragProbe = () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("mousemove", onMove, true);
+      delete window.__stopDragProbe;
+      return latencies;
+    };
   }, frameId);
 
 const collectLatencies = (ctx: ActionContext) =>
-  ctx.page.evaluate(() => {
-    const probe = window.__dragProbe;
-    if (!probe) return null;
-    probe.on = false;
-    return probe.latencies;
-  });
+  ctx.page.evaluate(() => window.__stopDragProbe?.());
 
 async function dragLeg(
   ctx: ActionContext,
@@ -381,9 +375,9 @@ async function runDrag(
             return c &&
               b &&
               c.right > 0 &&
-              c.left < 1280 &&
+              c.left < innerWidth &&
               c.bottom > 0 &&
-              c.top < 720
+              c.top < innerHeight
               ? [c.left, c.top, c.right, c.bottom, b.top, b.height]
                   .map(Math.round)
                   .join(",")

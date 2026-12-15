@@ -94,9 +94,10 @@ describe("ContextMenu on Base UI", () => {
     );
     await rightClick(screen.getByText("Canvas").parentElement as HTMLElement);
     const menu = await screen.findByRole("menu");
+    // oracle-change: popups default to the accent scale
     expect(menu.dataset).toMatchObject({
       variant: "solid",
-      color: "gray",
+      color: "accent",
     });
     expect(screen.getByRole("menuitem", { name: "Delete" }).dataset.color).toBe(
       "danger",

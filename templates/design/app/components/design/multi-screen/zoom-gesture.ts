@@ -40,6 +40,20 @@ export function resolveExternalZoomAnchor(args: {
   return onScreen ? frameCenter : viewportCenter;
 }
 
+export function panAfterWindowResize(
+  pan: { x: number; y: number },
+  from: { width: number; height: number },
+  to: { width: number; height: number },
+): { x: number; y: number } {
+  if (!(from.width > 0 && from.height > 0 && to.width > 0 && to.height > 0)) {
+    return pan;
+  }
+  const dx = (to.width - from.width) / 2;
+  const dy = (to.height - from.height) / 2;
+  if (dx === 0 && dy === 0) return pan;
+  return { x: pan.x + dx, y: pan.y + dy };
+}
+
 export function panAfterSurfaceLeftShift(
   pan: { x: number; y: number },
   deltaLeft: number,

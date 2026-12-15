@@ -62,6 +62,8 @@ const HOSTED_BUILDER_SIGNUP_TEST =
   "scripts/hosted-builder-signup-config.test.ts";
 
 const RELATED_SCRIPT_TESTS = new Map<string, string | readonly string[]>([
+  ["scripts/ci-visual-tests.ts", "scripts/ci-visual-tests.test.ts"],
+  ["scripts/ci-test-lanes.ts", "scripts/ci-visual-tests.test.ts"],
   ["scripts/netlify-production-sites.json", HOSTED_BUILDER_SIGNUP_TEST],
   ["scripts/netlify-site-hosts.json", HOSTED_BUILDER_SIGNUP_TEST],
   ...[
@@ -529,6 +531,7 @@ const SLIDES_TYPING_CHAT_TOOLKIT_FILES = new Set([
 
 const CONTENT_DB_ACTION_RUNTIME_FILES = new Set([
   "templates/content/actions/_document-edit-mutation.ts",
+  "templates/content/actions/_document-state-restore.ts",
   "templates/content/actions/_comment-write-pool.test-fixture.ts",
   "templates/content/actions/_blocks-field-identity.ts",
   "templates/content/actions/_content-database-mutation-lock.ts",
@@ -548,6 +551,7 @@ const CONTENT_DB_ACTION_RUNTIME_FILES = new Set([
   "templates/content/actions/bind-content-database-source-field.ts",
   "templates/content/actions/cancel-prepared-builder-source-update.ts",
   "templates/content/actions/export-document.ts",
+  "templates/content/actions/get-document-history-change.ts",
   "templates/content/actions/get-trashed-document.ts",
   "templates/content/actions/import-content-source.ts",
   "templates/content/actions/import-content.ts",
@@ -566,17 +570,20 @@ const CONTENT_DB_ACTION_RUNTIME_FILES = new Set([
   "templates/content/actions/submit-content-database-form.ts",
   "templates/content/actions/suggest-document-edit.ts",
   "templates/content/actions/undo-comment-ai-request.ts",
+  "templates/content/actions/undo-document-change.ts",
   "templates/content/actions/update-document.ts",
   "templates/content/actions/upsert-database-item-by-key.ts",
   "scripts/test-content-database-lock-pglite.mjs",
 ]);
 
 const CONTENT_CONVERGENCE_ACTION_FILES = new Set([
+  "templates/content/actions/_document-state-restore.ts",
   "templates/content/actions/add-comment.ts",
   "templates/content/actions/create-document.ts",
   "templates/content/actions/delete-document.ts",
   "templates/content/actions/edit-document.ts",
   "templates/content/actions/get-document.ts",
+  "templates/content/actions/get-document-history-change.ts",
   "templates/content/actions/get-trashed-document.ts",
   "templates/content/actions/import-content.ts",
   "templates/content/actions/list-comments.ts",
@@ -591,6 +598,7 @@ const CONTENT_CONVERGENCE_ACTION_FILES = new Set([
   "templates/content/actions/restore-document.ts",
   "templates/content/actions/restore-document-version.ts",
   "templates/content/actions/suggest-document-edit.ts",
+  "templates/content/actions/undo-document-change.ts",
   "templates/content/actions/update-comment.ts",
   "templates/content/actions/update-document.ts",
   "templates/content/server/lib/chatgpt-directory-tools.ts",
@@ -598,6 +606,7 @@ const CONTENT_CONVERGENCE_ACTION_FILES = new Set([
 
 const CONTENT_CONVERGENCE_SHARED_FILES = new Set([
   "templates/content/shared/api.ts",
+  "templates/content/shared/body-rebase.ts",
   "templates/content/shared/builder-mdx.ts",
   "templates/content/shared/content-source.ts",
   "templates/content/shared/labs.ts",
@@ -684,6 +693,7 @@ const CORE_BUILDER_CODE_SCAFFOLD_FILES = new Set([
 
 const CORE_CLI_SCAFFOLD_FILES = new Set([
   "packages/core/src/agent/engine/ai-sdk-engine.ts",
+  "packages/core/src/cli/app-quality-scaffold.ts",
   "packages/core/src/cli/setup-agents.ts",
   "packages/core/src/cli/skills.ts",
   "packages/core/src/cli/tar-command.ts",
@@ -803,6 +813,8 @@ const CORE_INTEGRATION_PATH_PREFIXES = [
 
 const CORE_INTEGRATION_RUNTIME_FILES = new Set([
   "packages/core/src/application-state/store.ts",
+  "packages/core/src/collab/storage.ts",
+  "packages/core/src/collab/ydoc-manager.ts",
   "packages/core/src/client/route-chunk-recovery.ts",
   "packages/core/src/client/session-replay-iframe.e2e-host.tsx",
   "packages/core/src/extensions/session-replay-iframe.ts",
@@ -826,6 +838,7 @@ const CORE_INTEGRATION_RUNTIME_FILES = new Set([
 
 const CORE_INTEGRATION_TEST_FILES = new Set([
   "packages/core/src/provider-api/write-queue.postgres.integration.test.ts",
+  "packages/core/src/collab/ydoc-manager.postgres.integration.test.ts",
   "packages/core/src/agent/engine/translate-ai-sdk.integration.spec.ts",
   "packages/core/src/agent/run-loop-with-resume.integration.spec.ts",
   "packages/core/src/agent/run-store.fencing.postgres.integration.spec.ts",
@@ -988,6 +1001,7 @@ export type ChangeScope = {
   checks: CheckSelection;
   workspaceFilters: string[];
   testWorkspaceFilters: string[];
+  visualTestCandidate: boolean;
   scriptTests: string[];
   queryBudgetApps: string[];
   queryBudgetShards: QueryBudgetShard[];
@@ -1279,6 +1293,7 @@ export function scriptTestsForPaths(
 
 const STORYBOOK_TEST_PREFIXES = [
   "packages/design-system/",
+  "packages/design-system-react/",
   "packages/toolkit/src/",
   "packages/toolkit/dev/",
   "packages/toolkit/.storybook/",
@@ -1437,7 +1452,47 @@ export function testWorkspaceFiltersForPaths(
   return workspaceFiltersForChangedPaths(paths, false);
 }
 
+function isSharedStyle(path: string): boolean {
+  return (
+    /^packages\/(?:design-system\/css|toolkit\/src)\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.css$/u.test(
+      path,
+    ) ||
+    /^packages\/design-system\/src\/tokens\/files\/(?:components|foundations|palette|text-styles|themes\/[a-z0-9-]+\.(?:dark|light))\.tokens\.json$/u.test(
+      path,
+    )
+  );
+}
+
+const CHANGESET_NOTE = /^\.changeset\/[a-z0-9-]+\.md$/u;
+
+export function isSharedComponent(path: string): boolean {
+  return /^packages\/toolkit\/src\/ui\/base-ui\/[a-z0-9-]+\.tsx$/u.test(path);
+}
+
+export function isVisualTestCandidate(paths: readonly string[]): boolean {
+  return (
+    paths.some((path) => isSharedStyle(path) || isSharedComponent(path)) &&
+    paths.every(
+      (path) =>
+        isSharedStyle(path) ||
+        isSharedComponent(path) ||
+        CHANGESET_NOTE.test(path) ||
+        /^templates\/design\/app\/components\/.+\.tsx$/u.test(path) ||
+        /^templates\/design\/(?:app\/components|e2e)\/.+\.(?:spec|test)\.tsx?$/u.test(
+          path,
+        ),
+    )
+  );
+}
+
+export const VISUAL_TEST_PACKAGES = [
+  "@agent-native/design-system",
+  "@agent-native/design-system-react",
+  "@agent-native/toolkit",
+] as const;
+
 export interface ClassifyChangedPathsOptions {
+  regularEditsWithChangesetsOnly?: boolean;
   rootPackageJsonStandaloneScriptsOnly?: boolean;
 }
 
@@ -1531,7 +1586,12 @@ function isEligibleDesignCanvasE2eSpecPath(
   );
 }
 
+const DESIGN_CANVAS_E2E_RUNNER_FILES = new Set([
+  "scripts/playwright-balanced-shard.ts",
+]);
+
 function isDesignCanvasE2eSupportPath(path: string): boolean {
+  if (DESIGN_CANVAS_E2E_RUNNER_FILES.has(path)) return true;
   return (
     path.startsWith("templates/design/e2e/") &&
     DESIGN_CANVAS_E2E_SOURCE_EXTENSIONS.some((extension) =>
@@ -1539,6 +1599,13 @@ function isDesignCanvasE2eSupportPath(path: string): boolean {
     ) &&
     !/\.(?:spec|test)\.[cm]?[jt]sx?$/u.test(path) &&
     !DESIGN_CANVAS_PIN_ATTESTATION_FILES.has(path)
+  );
+}
+
+function isDesignServerLibPath(path: string): boolean {
+  return (
+    path.startsWith("templates/design/server/lib/") &&
+    !isDesignDndRuntimePath(path)
   );
 }
 
@@ -1880,7 +1947,7 @@ export function designCanvasE2eSpecsForPaths(
   }
 
   const selectedSpecs = new Set(directSpecs);
-  if (uncertainDependency) {
+  if (uncertainDependency && !changedHelpers.every(isDesignServerLibPath)) {
     return allEligibleSpecs();
   }
 
@@ -2227,9 +2294,11 @@ function isContentDbRuntimePath(path: string): boolean {
     path === "templates/content/server/db/schema.ts" ||
     [
       "templates/content/server/lib/document-history.ts",
+      "templates/content/server/lib/document-history-changes.ts",
       "templates/content/server/lib/private-icon-references.ts",
       "templates/content/server/lib/startup-maintenance.ts",
       "templates/content/server/lib/suggested-edits.ts",
+      "templates/content/shared/body-rebase.ts",
     ].includes(path) ||
     (path.startsWith("templates/content/acceptance/") &&
       /(?:\.db\.test\.[cm]?[jt]sx?|\.(?:ts|tsx|json))$/u.test(path)) ||
@@ -2702,7 +2771,11 @@ function buildChecks(
 
   return {
     lint: workspaceChanged || instructionsChanged || guardScriptsChanged,
-    typecheck: workspaceChanged,
+    typecheck:
+      workspaceChanged ||
+      changedPaths.some(
+        (path) => path.startsWith("scripts/") && path.endsWith(".ts"),
+      ),
     fast_tests: fastTestsChanged || instructionsChanged,
     content:
       contentChanged ||
@@ -2881,6 +2954,12 @@ export function classifyChangedPaths(
         ]),
       ) as CheckSelection)
     : buildChecks(changedPaths, full, repositoryRoot, options);
+  const visualTestCandidate =
+    !full &&
+    checks.fast_tests &&
+    checks.storybook_tests &&
+    options?.regularEditsWithChangesetsOnly === true &&
+    isVisualTestCandidate(paths);
   if (preAuthSessionReplayE2eChanged) {
     checks.pre_auth_session_replay_e2e = true;
   }
@@ -2919,6 +2998,7 @@ export function classifyChangedPaths(
     checks,
     workspaceFilters,
     testWorkspaceFilters,
+    visualTestCandidate,
     scriptTests: scriptTestsForPaths(changedPaths),
     queryBudgetApps,
     queryBudgetShards: shardQueryBudgetApps(queryBudgetApps),
@@ -3014,11 +3094,11 @@ export function readAddedPaths(
   return output.split("\0").filter(Boolean);
 }
 
-export function readSameDirectoryPureDesignSpecRenames(
+export function readDiffMetadata(
   baseSha: string,
   headSha: string,
   cwd = process.cwd(),
-): string[] {
+) {
   const output = execFileSync(
     "git",
     [
@@ -3037,6 +3117,7 @@ export function readSameDirectoryPureDesignSpecRenames(
   );
   const fields = output.split("\0");
   const renamedSpecs: string[] = [];
+  let regularEditsWithChangesetsOnly = true;
 
   for (let index = 0; index < fields.length - 1; ) {
     const header = fields[index++];
@@ -3050,6 +3131,12 @@ export function readSameDirectoryPureDesignSpecRenames(
     const oldPath = fields[index++];
     if (oldPath === undefined || oldPath === "") {
       throw new Error("Missing old path in git diff --raw output");
+    }
+    if (
+      !(status === "M" && oldMode === "100644" && newMode === "100644") &&
+      !(status === "A" && newMode === "100644" && CHANGESET_NOTE.test(oldPath))
+    ) {
+      regularEditsWithChangesetsOnly = false;
     }
     if (status !== "R") continue;
 
@@ -3081,7 +3168,10 @@ export function readSameDirectoryPureDesignSpecRenames(
     }
   }
 
-  return renamedSpecs.sort();
+  return {
+    sameDirectoryPureDesignSpecRenames: renamedSpecs.sort(),
+    regularEditsWithChangesetsOnly,
+  };
 }
 
 const CHANGELOG_ENTRY =
@@ -3171,6 +3261,7 @@ function writeOutputs(scope: ChangeScope, changelogOnly: boolean): void {
       `trusted_acceptance_apps=${JSON.stringify(scope.trustedAcceptanceApps)}`,
       `qa_static_apps=${JSON.stringify(scope.qaStaticApps)}`,
       `test_workspace_filters=${JSON.stringify(scope.testWorkspaceFilters)}`,
+      `visual_test_candidate=${scope.visualTestCandidate}`,
       ...Object.entries(scope.checks).map(
         ([name, enabled]) => `${name}=${enabled ? "true" : "false"}`,
       ),
@@ -3191,7 +3282,8 @@ function writeOutputs(scope: ChangeScope, changelogOnly: boolean): void {
         `- Docs-only change: **${scope.docsOnly ? "yes" : "no"}**`,
         `- Full fallback: **${scope.full ? "yes" : "no"}**`,
         `- Build selectors: **${scope.workspaceFilters.join(", ") || "none"}**`,
-        `- Test/typecheck selectors: **${scope.testWorkspaceFilters.join(", ") || "none"}**`,
+        `- Typecheck selectors: **${scope.testWorkspaceFilters.join(", ") || "none"}**`,
+        `- Fast tests: **${scope.visualTestCandidate ? "pending shared style verification" : scope.testWorkspaceFilters.join(", ") || "none"}**`,
         `- Selected checks: **${selectedChecks.join(", ") || "docs"}**`,
         `- Design E2E changed spec files: **${scope.designCanvasE2eSpecCount}**`,
         `- Design E2E diagnostic spec files: **${scope.designCanvasE2eDiagnosticSpecs.length}**`,
@@ -3253,8 +3345,8 @@ function main(): void {
   const changedPaths = readChangedPaths(baseSha, headSha);
   const deletedPaths = readDeletedPaths(baseSha, headSha);
   const addedPaths = readAddedPaths(baseSha, headSha);
-  const sameDirectoryPureDesignSpecRenames =
-    readSameDirectoryPureDesignSpecRenames(baseSha, headSha);
+  const { sameDirectoryPureDesignSpecRenames, regularEditsWithChangesetsOnly } =
+    readDiffMetadata(baseSha, headSha);
   const runtimeSourceChanges = runtimeSourceChangesInTestTitledPr(
     process.env.CI_PR_TITLE ?? "",
     changedPaths,
@@ -3280,7 +3372,7 @@ function main(): void {
     process.cwd(),
     deletedPaths,
     addedPaths,
-    { rootPackageJsonStandaloneScriptsOnly },
+    { rootPackageJsonStandaloneScriptsOnly, regularEditsWithChangesetsOnly },
   );
   console.log(JSON.stringify(scope, null, 2));
   const changelogOnly =

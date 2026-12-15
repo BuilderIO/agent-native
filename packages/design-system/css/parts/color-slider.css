@@ -1,0 +1,94 @@
+/*
+ * Part: color-slider
+ *
+ *   <div class="color-slider" data-channel="hue|alpha" data-orientation
+ *        [data-radius] [data-disabled]                  Base UI Slider.Root
+ *        style="--color-slider-gradient --color-slider-thumb">
+ *     <div class="color-slider-control">                Slider.Control
+ *       <div class="color-slider-track">                Slider.Track
+ *         <div class="color-slider-thumb" [data-dragging]>   Slider.Thumb
+ *
+ * A track the height of the control grid's smallest step that draws the
+ * channel's colors. The caller supplies the gradient and the color inside
+ * the thumb. Alpha is drawn over the same transparency grid as
+ * color-swatch. The thumb is a ring that stays inside the track's ends.
+ */
+
+@layer components {
+  .color-slider {
+    --_white: white;
+    --_radius: calc(var(--shape-control) * var(--corner-scale, 1));
+    --_size: var(--control-height-1);
+
+    display: flex;
+    align-items: center;
+    width: 100%;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .color-slider-control {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-height: var(--_size);
+    cursor: pointer;
+  }
+
+  .color-slider-track {
+    position: relative;
+    flex: 1;
+    height: var(--_size);
+    border-radius: var(--_radius);
+    corner-shape: var(--corner-shape, round);
+    background: var(--color-slider-gradient, none);
+    box-shadow: inset 0 0 0 1px var(--gray-a6);
+  }
+
+  .color-slider[data-channel="alpha"] .color-slider-track {
+    background:
+      var(--color-slider-gradient, none),
+      repeating-conic-gradient(var(--gray-4) 0 25%, var(--gray-1) 0 50%) 0 0 /
+        var(--space-2) var(--space-2);
+  }
+
+  .color-slider-thumb {
+    box-sizing: border-box;
+    width: var(--_size);
+    height: var(--_size);
+    border: 2px solid var(--_white);
+    border-radius: var(--radius-full);
+    background-color: var(--color-slider-thumb, transparent);
+    box-shadow:
+      0 0 0 1px var(--gray-a8),
+      inset 0 0 0 1px var(--gray-a8);
+    outline-style: none;
+  }
+
+  .color-slider-thumb:has(:focus-visible) {
+    outline: var(--focus-ring-width) solid var(--line-focus);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .color-slider[data-disabled] {
+    opacity: 0.5;
+  }
+
+  .color-slider[data-disabled] .color-slider-control {
+    cursor: not-allowed;
+  }
+
+  @media (forced-colors: active) {
+    .color-slider-track,
+    .color-slider-thumb {
+      forced-color-adjust: none;
+      border: 1px solid ButtonText;
+    }
+
+    .color-slider-thumb:has(:focus-visible) {
+      outline-color: Highlight;
+    }
+  }
+}

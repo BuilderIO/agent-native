@@ -3,7 +3,7 @@
  *
  *   <span|div|label|p class="text" [data-text-style="body|label|…"]
  *         [data-size="0–9"]
- *         [data-weight="light|regular|medium|semibold|bold"]
+ *         [data-weight="light|regular|medium|strong|semibold|bold"]
  *         [data-align="left|center|right"]
  *         [data-trim="normal|start|end|both"] [data-truncate]
  *         [data-wrap="wrap|nowrap|pretty|balance"]
@@ -116,6 +116,10 @@
 
   :is(.text, .heading, .link, .blockquote, .code)[data-weight="medium"] {
     font-weight: var(--font-weight-medium);
+  }
+
+  :is(.text, .heading, .link, .blockquote, .code)[data-weight="strong"] {
+    font-weight: var(--font-weight-strong);
   }
 
   :is(.text, .heading, .link, .blockquote, .code)[data-weight="semibold"] {

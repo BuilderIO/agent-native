@@ -118,7 +118,7 @@ vi.mock("../server/lib/calendar-event-meetings.js", () => ({
   isTimedCalendarEvent: vi.fn(),
   recordCalendarFetchError: vi.fn(),
   recordCalendarFetchSuccess: vi.fn(),
-  resolveCalendarAccessToken: vi.fn(),
+  resolveCalendarAccess: vi.fn(),
 }));
 
 vi.mock("../server/lib/google-calendar-client.js", () => ({
@@ -128,7 +128,7 @@ vi.mock("../server/lib/google-calendar-client.js", () => ({
 import {
   recordCalendarFetchError,
   recordCalendarFetchSuccess,
-  resolveCalendarAccessToken,
+  resolveCalendarAccess,
 } from "../server/lib/calendar-event-meetings";
 import { listEvents } from "../server/lib/google-calendar-client";
 import { AGENT_MEETINGS_PER_CALL } from "./lib/meeting-content";
@@ -158,22 +158,24 @@ describe("list-meetings history", () => {
     state.calendarAccounts = [];
     state.whereCalls = [];
     vi.mocked(recordCalendarFetchError).mockReset();
-    vi.mocked(resolveCalendarAccessToken).mockReset();
+    vi.mocked(resolveCalendarAccess).mockReset();
     state.limit = null;
     state.offset = null;
   });
 
-  it("marks a null calendar token as an explicit reauthentication failure", async () => {
+  it("records why a calendar has no token as a reauthentication failure", async () => {
     const calendarAccount = {
       id: "calendar-1",
       provider: "google",
       ownerEmail: "owner@example.com",
     };
+    const reason =
+      "Google refused to renew the access token. Google token refresh failed (400): invalid_grant";
     state.calendarAccounts = [calendarAccount];
-    vi.mocked(resolveCalendarAccessToken).mockResolvedValue(null);
+    vi.mocked(resolveCalendarAccess).mockResolvedValue({ ok: false, reason });
     vi.mocked(recordCalendarFetchError).mockResolvedValue({
       accountId: calendarAccount.id,
-      error: "Token refresh failed",
+      error: reason,
       needsReauth: true,
     });
     const parsed = action.schema.parse({ view: "upcoming" });
@@ -182,7 +184,7 @@ describe("list-meetings history", () => {
 
     expect(recordCalendarFetchError).toHaveBeenCalledWith(
       calendarAccount,
-      expect.objectContaining({ message: "Token refresh failed" }),
+      expect.objectContaining({ message: reason }),
       { needsReauth: true },
     );
   });
@@ -191,7 +193,10 @@ describe("list-meetings history", () => {
     state.calendarAccounts = [
       { id: "calendar-1", provider: "google", ownerEmail: "owner@example.com" },
     ];
-    vi.mocked(resolveCalendarAccessToken).mockResolvedValue("token");
+    vi.mocked(resolveCalendarAccess).mockResolvedValue({
+      ok: true,
+      accessToken: "token",
+    });
     vi.mocked(recordCalendarFetchSuccess).mockResolvedValue(undefined);
     vi.mocked(listEvents).mockResolvedValueOnce({
       items: [],

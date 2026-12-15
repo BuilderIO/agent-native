@@ -228,6 +228,42 @@ test("a legacy unscoped selection link without a Screen selects nothing", async 
   ).toHaveCount(0);
 });
 
+test("refresh restores the selected layer in single-screen view", async ({
+  app,
+  page,
+}) => {
+  const { designId, screenBId } = await seedTwoScreens(
+    app,
+    SCREEN_A_HTML,
+    SCREEN_B_HTML,
+  );
+  await page.goto(
+    appPath(`/design/${designId}?editorView=single&screen=${screenBId}`),
+    { waitUntil: "domcontentloaded" },
+  );
+  const target = page
+    .getByRole("tree", { name: "Layers" })
+    .getByRole("treeitem", { name: "Screen B Button", exact: true });
+  await target.click();
+  await expect.poll(() => app.selectedLayers()).toEqual(["Screen B Button"]);
+  await page.waitForURL((url) => url.searchParams.has("selection"));
+  const selectionId = new URL(page.url()).searchParams.get("selection");
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+
+  await expect.poll(() => app.selectedLayers()).toEqual(["Screen B Button"]);
+  await expect
+    .poll(() => {
+      const route = new URL(page.url()).searchParams;
+      return [
+        route.get("editorView"),
+        route.get("screen"),
+        route.get("selection"),
+      ];
+    })
+    .toEqual(["single", screenBId, selectionId]);
+});
+
 test("identical authored node IDs stay scoped to their Screen", async ({
   app,
 }) => {
@@ -241,7 +277,7 @@ test("identical authored node IDs stay scoped to their Screen", async ({
   await expandAllLayers(page);
   await app.zoomToFit();
   const layerRows = page.locator(
-    '[role="treeitem"][aria-level="2"] [data-layer-row-button]',
+    '[role="treeitem"][aria-level="2"][data-layer-row-button]',
   );
   await expect(layerRows).toHaveCount(2);
   const rowIds = await layerRows.evaluateAll((buttons) =>
@@ -271,10 +307,10 @@ test("identical authored node IDs stay scoped to their Screen", async ({
   const screenBLayer = layerRows.filter({ hasText: "Screen B Button" });
   await expect(screenBLayer).toHaveCount(1);
   const screenBTreeRow = screenBLayer.locator(
-    'xpath=ancestor::*[@role="treeitem"][1]',
+    'xpath=ancestor-or-self::*[@role="treeitem"][1]',
   );
   const screenBRowBox = await screenBTreeRow
-    .locator("[data-layer-row-content]")
+    .locator(".layer-tree-label")
     .boundingBox();
   if (!screenBRowBox) throw new Error("Screen B layer row has no bounds");
   await page.mouse.click(
@@ -356,7 +392,7 @@ test("structural commands stay in the selected Screen with duplicate authored ID
     layers
       .locator("[data-layer-row-button][data-layer-node-id]")
       .filter({ has: page.locator(`span[title="${name}"]`) })
-      .locator('xpath=ancestor::*[@role="treeitem"][1]');
+      .locator('xpath=ancestor-or-self::*[@role="treeitem"][1]');
   const buttonRow = rowFor("Screen A Button");
   const companionRow = rowFor("Screen A Companion");
   await buttonRow.click();

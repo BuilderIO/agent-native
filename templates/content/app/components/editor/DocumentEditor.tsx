@@ -23,10 +23,12 @@ import {
 } from "@agent-native/core/client/hooks";
 import { isEmbedMcpChatBridgeActive } from "@agent-native/core/client/host";
 import { useT } from "@agent-native/core/client/i18n";
+import { useLab } from "@agent-native/core/client/labs";
 import {
   useCreateResourceSuggestionProposal,
   useDecideResourceSuggestion,
   useDecideResourceSuggestionProposal,
+  useReopenResourceSuggestion,
   useResourceSuggestions,
   useUpdateResourceSuggestion,
 } from "@agent-native/core/client/review";
@@ -55,10 +57,8 @@ import {
   editorSaveState,
   publishesEditorSaveState,
 } from "@shared/editor-save-state";
-import {
-  LIVE_BODY_BACKFILL_FLAG,
-  LIVE_BODY_SHADOW_FLAG,
-} from "@shared/feature-flags";
+import { LIVE_BODY_BACKFILL_FLAG } from "@shared/feature-flags";
+import { CONTENT_SAVE_CHECK } from "@shared/labs";
 import { isLocalSourceDirectoryId } from "@shared/local-source-directory";
 import { canonicalizeNfm, docToNfm } from "@shared/nfm";
 import { sameSourceMarkdown } from "@shared/source-markdown";
@@ -85,6 +85,7 @@ import {
   useEffect,
   useLayoutEffect,
   useMemo,
+  useReducer,
   useRef,
   useState,
 } from "react";
@@ -103,6 +104,7 @@ import {
   contentBlockRegistry,
   createContentBlockRenderContext,
 } from "@/blocks/contentBlockRegistry";
+import { FormPageProvider } from "@/components/editor/form-canvas/FormPageProvider";
 import { useAgentPanelSlot } from "@/components/layout/agent-panel-host";
 import {
   type ContentCommentSurfaces,
@@ -126,6 +128,10 @@ import {
 } from "@/components/sidebar/select-content-space";
 import { Button } from "@/components/ui/button";
 import { flushDocumentPropertyWrites } from "@/hooks/document-property-persistence";
+import {
+  documentPropertyUndo,
+  documentPropertyUndoKey,
+} from "@/hooks/document-property-undo";
 import { useComments, type CommentThread } from "@/hooks/use-comments";
 import {
   useContentDatabaseRowView,
@@ -296,8 +302,12 @@ import {
   displacedTypingMarkdown,
   keepDisplacedTyping,
 } from "./displaced-typing";
-import { shouldUseLiveDocumentCollaboration } from "./document-collaboration";
 import {
+  isViewOnlyGitHubPage,
+  shouldUseLiveDocumentCollaboration,
+} from "./document-collaboration";
+import {
+  DOCUMENT_EDITOR_ADD_ICON_ROW_CLASS_NAME,
   DOCUMENT_EDITOR_COLUMN_CONTAINER_CLASS_NAME,
   DOCUMENT_EDITOR_DATABASE_TITLE_SIZE_CLASS_NAME,
   DOCUMENT_EDITOR_PAGE_TITLE_SIZE_CLASS_NAME,
@@ -334,6 +344,7 @@ import {
   pendingSaveRetrySnapshot,
 } from "./document-save-retry";
 import { DocumentAccessScreen } from "./DocumentAccessScreen";
+import { BacklinkCount } from "./DocumentBacklinks";
 import { DocumentBlockFields } from "./DocumentBlockFields";
 import { DocumentDatabase } from "./DocumentDatabase";
 import { DocumentEditorSkeleton } from "./DocumentEditorSkeleton";
@@ -391,6 +402,7 @@ import {
   trackPendingDocumentPersistence,
   type DocumentPersistenceFailure,
 } from "./pending-document-persistence";
+import { usePreviewControls } from "./preview-controls";
 import {
   bodyCommentThreads,
   openThreadsByProperty,
@@ -463,6 +475,23 @@ import {
   type SuggestionPresentationTransition,
   type SuggestionPresentationTransitions,
 } from "./suggestions/presentation-rebase";
+import {
+  acceptedPieces,
+  forgetAccept,
+  forgetPageRedos,
+  forgetRedo,
+  redoAfterUndo,
+  redoMembers,
+  rememberAccept,
+  rememberRedo,
+  reopenFailureIsFinal,
+  settleAccept,
+  undoAfterAccept,
+  type RedoableAccept,
+  type RedoAfterUndo,
+  type UndoableAccept,
+  type UndoAfterAccept,
+} from "./suggestions/undo-accept";
 import { SyncedPageBanner } from "./SyncedPageBanner";
 import { T3AgentRequestSync } from "./T3AgentRequestSync";
 import {
@@ -471,6 +500,7 @@ import {
   reviewedInThread,
   reviewUnits,
   suggestionSourceThreadId,
+  withReviewUnits,
 } from "./thread-suggestions";
 import {
   normalizeTitleText,
@@ -495,8 +525,10 @@ import type {
   VisualEditorHistoryState,
   VisualEditorPersistenceController,
   VisualEditorSelectionController,
+  VisualEditorExternalContent,
   VisualEditorSelectionSnapshot,
   VisualEditorSuggestionPlacements,
+  VisualEditorTextSelection,
 } from "./VisualEditor";
 import { WidgetVisualEditorBoundary } from "./WidgetLoadDiagnostic";
 
@@ -562,7 +594,10 @@ const TAB_ID = generateTabId();
 export function applyHistoryToDocumentBody(
   hasDatabase: boolean,
   controller: VisualEditorHistoryController | null,
-  restored: Pick<Document, "content" | "updatedAt" | "revision">,
+  restored: Pick<
+    Document,
+    "content" | "updatedAt" | "revision" | "collabContentRevision"
+  >,
 ) {
   if (hasDatabase) return true;
   return (
@@ -570,6 +605,9 @@ export function applyHistoryToDocumentBody(
       content: restored.content,
       contentUpdatedAt: restored.updatedAt,
       contentRevision: restored.revision ?? null,
+      ...(restored.collabContentRevision !== undefined
+        ? { collabContentRevision: restored.collabContentRevision }
+        : {}),
     }) ?? false
   );
 }
@@ -1213,6 +1251,87 @@ export function queuedAcceptedPresentations(
   );
 }
 
+export type ReopenedSuggestions = {
+  ids: readonly string[];
+  pageWhenUndoFinished: string | null;
+};
+
+export function reopenedSuggestionPresentations(
+  presentations: VisualEditorSuggestion[],
+  suggestions: readonly Pick<
+    ResourceSuggestion,
+    "id" | "status" | "operations"
+  >[],
+  reopened: ReopenedSuggestions | null,
+  page: string,
+): VisualEditorSuggestion[] {
+  if (
+    !reopened ||
+    (reopened.pageWhenUndoFinished !== null &&
+      reopened.pageWhenUndoFinished !== page)
+  )
+    return presentations;
+  const placed = new Set(presentations.map((presentation) => presentation.id));
+  const drawn = suggestions.flatMap((suggestion) => {
+    if (!reopened.ids.includes(suggestion.id) || placed.has(suggestion.id))
+      return [];
+    const before = suggestion.operations[0]?.before as
+      | { markdown?: unknown }
+      | undefined;
+    return typeof before?.markdown === "string"
+      ? suggestionPresentations(suggestion, before.markdown)
+      : [];
+  });
+  return drawn.length ? [...presentations, ...drawn] : presentations;
+}
+
+export function reopenedSuggestionsAtUndoStart(
+  current: ReopenedSuggestions | null,
+  page: string,
+): ReopenedSuggestions {
+  return {
+    ids: current?.pageWhenUndoFinished === page ? current.ids : [],
+    pageWhenUndoFinished: null,
+  };
+}
+
+export function reopenedSuggestionsAwaitingHighlight(
+  reopened: ReopenedSuggestions | null,
+  anchoredIds: readonly string[] | null,
+): ReadonlySet<string> {
+  return new Set(
+    reopened && reopened.pageWhenUndoFinished === null
+      ? reopened.ids.filter((id) => !anchoredIds?.includes(id))
+      : [],
+  );
+}
+
+export function suggestionsAsAcceptedUntilDrawn(
+  suggestions: ResourceSuggestion[],
+  awaitingHighlight: ReadonlySet<string>,
+): ResourceSuggestion[] {
+  if (awaitingHighlight.size === 0) return suggestions;
+  return suggestions.map(
+    (suggestion): ResourceSuggestion =>
+      awaitingHighlight.has(suggestion.id) && suggestion.status === "pending"
+        ? { ...suggestion, status: "accepted" }
+        : suggestion,
+  );
+}
+
+export function suggestionsWithPieceReopening(
+  suggestions: ResourceSuggestion[],
+  reopeningId: string | null,
+): ResourceSuggestion[] {
+  if (reopeningId === null) return suggestions;
+  return suggestions.map(
+    (suggestion): ResourceSuggestion =>
+      suggestion.id === reopeningId && suggestion.status === "accepted"
+        ? { ...suggestion, status: "pending" }
+        : suggestion,
+  );
+}
+
 export function queuedDecisionTransition(
   queued: readonly QueuedSuggestionDecision[],
 ) {
@@ -1649,6 +1768,18 @@ export function loadedUpdatedAtForSave(
   return contentBase?.updatedAt ?? documentUpdatedAt ?? undefined;
 }
 
+function readOnPageReturn(read: () => void) {
+  const readIfShown = () => {
+    if (window.document.visibilityState === "visible") read();
+  };
+  window.addEventListener("focus", read);
+  window.document.addEventListener("visibilitychange", readIfShown);
+  return () => {
+    window.removeEventListener("focus", read);
+    window.document.removeEventListener("visibilitychange", readIfShown);
+  };
+}
+
 function adoptConfirmedSaveWatermarks({
   saved,
   savedAt,
@@ -1923,7 +2054,7 @@ export function PageEditorSurface({
     !!document &&
     shouldUseLiveDocumentCollaboration({
       isLocalFileDocument: document.source?.mode === "local-files",
-      isGitHubSourceDocument: document.source?.mode === "github",
+      isViewOnlyGitHubDocument: isViewOnlyGitHubPage(document.source),
       mcpDirectoryWidgetReadOnly: document.mcpDirectoryWidgetReadOnly === true,
     });
   const loadState = documentEditorLoadState({
@@ -2529,6 +2660,12 @@ type PendingDocumentSave = {
   timeout: ReturnType<typeof setTimeout>;
 };
 
+type PendingLocalSourceVersion = {
+  request: VisualEditorExternalContent;
+  document: Document;
+  revision: DesktopContentFileRevision | undefined;
+};
+
 type DocumentSaveOptions = {
   persistenceSequence?: number;
   telemetryOrigin?: "recovery";
@@ -2537,6 +2674,7 @@ type DocumentSaveOptions = {
   allowQueuedSave?: boolean;
   requireActiveEditorSession?: boolean;
   expectedLocalSourceRevision?: string | null;
+  writtenLocalSourceRevision?: DesktopContentFileRevision | undefined;
   contentBase?: DocumentContentBase;
   titleBase?: string;
   contentEditVersion?: number;
@@ -2887,6 +3025,19 @@ export function pendingCommentTargetMatches(
     elements.length > 0 &&
     elements.map((element) => element.textContent ?? "").join("") === quotedText
   );
+}
+
+export function commentCardBoundaryRect(
+  scrollerRect: Pick<DOMRect, "top" | "bottom">,
+  floatingControlsRect?: Pick<DOMRect, "bottom"> | null,
+) {
+  return {
+    top: Math.max(
+      scrollerRect.top,
+      floatingControlsRect?.bottom ?? scrollerRect.top,
+    ),
+    bottom: scrollerRect.bottom,
+  };
 }
 
 export function positionUnanchoredCommentCard({
@@ -3329,7 +3480,7 @@ function PageEditorSessionBody({
     t,
   ]);
   const updateDocument = useUpdateDocument();
-  const observeLiveBody = useFeatureFlag(LIVE_BODY_SHADOW_FLAG.key);
+  const observeLiveBody = useLab(CONTENT_SAVE_CHECK);
   const backfillLiveCopy = useFeatureFlag(LIVE_BODY_BACKFILL_FLAG.key);
   const resolvePreviewDocumentDraft = useResolvePreviewDocumentDraft();
   const updatePreviewDocumentDraft = useUpdatePreviewDocumentDraft();
@@ -3413,16 +3564,13 @@ function PageEditorSessionBody({
   const [autoSync] = useLocalStorage(`notion-auto-sync:${documentId}`, false);
   const isLocalFileDocument = document.source?.mode === "local-files";
   // Pages that follow a GitHub file are written by sync; edit the file instead.
-  const isGitHubSourceDocument = document.source?.mode === "github";
+  const isGitHubSourceDocument = isViewOnlyGitHubPage(document.source);
   // Local files write the body back out, so their images stay public. GitHub
   // pages can't be edited here; sync stores their images privately.
   const privateImageUploads = !isLocalFileDocument && !isGitHubSourceDocument;
   useConvertPageToLiveCopyOnOpen(
     documentId,
-    backfillLiveCopy &&
-      canEdit &&
-      !isLocalFileDocument &&
-      !isGitHubSourceDocument,
+    backfillLiveCopy && canEdit && !isLocalFileDocument,
   );
   const canComment =
     !mcpDirectoryWidgetReadOnly &&
@@ -3436,6 +3584,7 @@ function PageEditorSessionBody({
   const updateSuggestion = useUpdateResourceSuggestion();
   const decideSuggestion = useDecideResourceSuggestion();
   const decideSuggestionProposal = useDecideResourceSuggestionProposal();
+  const reopenSuggestion = useReopenResourceSuggestion();
   const suggestionsQuery = useResourceSuggestions(
     { resourceType: "document", resourceId: documentId },
     { enabled: !isLocalFileDocument && !mcpDirectoryWidgetReadOnly },
@@ -3608,6 +3757,9 @@ function PageEditorSessionBody({
   const [locallyCreatedSuggestions, setLocallyCreatedSuggestions] = useState<
     ResourceSuggestion[]
   >([]);
+  const [reopenedSuggestions, setReopenedSuggestions] =
+    useState<ReopenedSuggestions | null>(null);
+  const [reopeningPieceId, setReopeningPieceId] = useState<string | null>(null);
   const [utilityPanel, setUtilityPanel] = useState<DocumentUtilityPanel>(null);
   const [commentsBrowseOpen, setCommentsBrowseOpen] = useState(false);
   // The thread whose text Show uncovered by moving Discussion aside, on a
@@ -3736,6 +3888,8 @@ function PageEditorSessionBody({
     diskRevision?: DesktopContentFileRevision;
     unsavedText: string;
   } | null>(null);
+  const localSourceConflictRef = useRef(localSourceConflict);
+  localSourceConflictRef.current = localSourceConflict;
   const reconcileRecoveryStateRef =
     useRef<DocumentReconcileRecoveryState | null>(null);
   const reconcileSaveRef = useRef<
@@ -3755,13 +3909,66 @@ function PageEditorSessionBody({
     "checking" | "available" | "unavailable"
   >("checking");
   const [localFileSyncRevision, setLocalFileSyncRevision] = useState(0);
+  const [localSourceText, setLocalSourceText] =
+    useState<VisualEditorExternalContent | null>(null);
+  const pendingLocalSourceRef = useRef<PendingLocalSourceVersion | null>(null);
+  const localSourceRequestCountRef = useRef(0);
+  const localSourceReadCountRef = useRef(0);
+  const queueTitleSaveRef = useRef<(title: string) => void>(() => {});
   const editorHistoryControllerDocumentIdRef = useRef<string | null>(null);
   const [editorHistoryControllerReady, setEditorHistoryControllerReady] =
     useState(false);
   const editorHistoryControllerRef =
     useRef<VisualEditorHistoryController | null>(null);
+  const undoableAcceptsRef = useRef<UndoableAccept[]>([]);
+  const reopeningAcceptRef = useRef(false);
+  const [reopeningAccept, setReopeningAccept] = useState(false);
+  const focusAfterHoldRef = useRef<VisualEditorTextSelection | null>(null);
+  const undoBeforeHistoryRef = useRef<() => boolean>(() => false);
+  const handleUndoBeforeHistory = useCallback(
+    () => undoBeforeHistoryRef.current(),
+    [],
+  );
+  const redoableAcceptsRef = useRef<RedoableAccept[]>([]);
+  const [, showRedoForgotten] = useReducer((count: number) => count + 1, 0);
+  const redoBeforeHistoryRef = useRef<() => boolean>(() => false);
+  const handleRedoBeforeHistory = useCallback(
+    () => redoBeforeHistoryRef.current(),
+    [],
+  );
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const owner = documentEditorEventOwner(event);
+      const direction = documentPropertyUndoKey(event);
+      const propertyUndo = documentPropertyUndo(queryClient);
+      if (
+        event.defaultPrevented ||
+        (owner ? owner !== pageEditorOwner : host !== "page") ||
+        !direction ||
+        (direction === "undo" ? propertyUndo.canUndo() : propertyUndo.canRedo())
+      )
+        return;
+      const beforeHistory =
+        direction === "undo" ? undoBeforeHistoryRef : redoBeforeHistoryRef;
+      if (beforeHistory.current()) event.preventDefault();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [host, pageEditorOwner, queryClient]);
   const editorSelectionControllerRef =
     useRef<VisualEditorSelectionController | null>(null);
+  const editorHeldForAccept =
+    reopeningAccept ||
+    pendingSuggestionDecision !== null ||
+    pendingProposalDecision !== null;
+  useEffect(() => {
+    const kept = focusAfterHoldRef.current;
+    if (editorHeldForAccept || !kept) return;
+    focusAfterHoldRef.current = null;
+    const active = window.document.activeElement;
+    if (!active || active === window.document.body)
+      editorSelectionControllerRef.current?.focus(kept);
+  }, [editorHeldForAccept]);
   const pageActionsSelectionRef = useRef<VisualEditorSelectionSnapshot | null>(
     null,
   );
@@ -3792,6 +3999,8 @@ function PageEditorSessionBody({
       editorHistoryControllerDocumentIdRef.current = controller
         ? documentId
         : null;
+      undoableAcceptsRef.current = [];
+      redoableAcceptsRef.current = [];
       setEditorHistoryControllerReady(controller !== null);
     },
     [documentId],
@@ -3983,16 +4192,22 @@ function PageEditorSessionBody({
   const savedBodySpellingRef = useRef<{ saved: string; held: string } | null>(
     null,
   );
-  const bodyMatchesSaved = useCallback((body: string) => {
-    const saved = lastSavedContentRef.current.content;
-    if (body === saved) return true;
-    let spelling = savedBodySpellingRef.current;
-    if (spelling?.saved !== saved) {
-      spelling = { saved, held: canonicalizeNfm(saved) };
-      savedBodySpellingRef.current = spelling;
-    }
-    return body === spelling.held;
-  }, []);
+  const bodyMatchesSaved = useCallback(
+    (body: string) => {
+      const saved = lastSavedContentRef.current.content;
+      if (body === saved) return true;
+      let spelling = savedBodySpellingRef.current;
+      if (spelling?.saved !== saved) {
+        spelling = { saved, held: canonicalizeNfm(saved) };
+        savedBodySpellingRef.current = spelling;
+      }
+      return (
+        body === spelling.held ||
+        (isLinkedLocalSourceDocument && sameSourceMarkdown(body, saved))
+      );
+    },
+    [isLinkedLocalSourceDocument],
+  );
   // The body a save sends: the saved one when the editor holds it in its own
   // spelling, so saving an unedited page asks for no body change. The server
   // refuses a browser save that replaces another writer's body with an
@@ -4323,7 +4538,7 @@ function PageEditorSessionBody({
 
   const collabEnabled = shouldUseLiveDocumentCollaboration({
     isLocalFileDocument,
-    isGitHubSourceDocument,
+    isViewOnlyGitHubDocument: isGitHubSourceDocument,
     mcpDirectoryWidgetReadOnly,
   });
   const holdCollaborationForCreationSave = isDocumentCreationConfirmed(
@@ -4527,6 +4742,8 @@ function PageEditorSessionBody({
       setLocalSourceMissing(false);
       setLocalSourceAccess("checking");
       setLocalFileSyncRevision(0);
+      pendingLocalSourceRef.current = null;
+      setLocalSourceText(null);
     }
     if (!isInitializedRef.current) {
       setLocalTitle(document.title);
@@ -4655,6 +4872,32 @@ function PageEditorSessionBody({
     }
   }, [document, isLinkedLocalSourceDocument, localTitle, localContent]);
 
+  useEffect(() => {
+    if (!isInitializedRef.current) return;
+    if (!isLinkedLocalSourceDocument || localSourceAccess !== "unavailable")
+      return;
+    if (document.title !== lastSavedTitleRef.current.title) {
+      localTitleRef.current = document.title;
+      setLocalTitle(document.title);
+      lastSavedTitleRef.current = {
+        title: document.title,
+        updatedAt: document.updatedAt,
+      };
+    }
+    if (document.content === lastSavedContentRef.current.content) return;
+    localContentRef.current = document.content;
+    setLocalContent(document.content);
+    setLocalContentUpdatedAt(document.updatedAt);
+    lastSavedContentRef.current = {
+      content: document.content,
+      updatedAt: document.updatedAt,
+      ...(document.revision !== undefined
+        ? { revision: document.revision }
+        : {}),
+    };
+    setLocalFileSyncRevision((revision) => revision + 1);
+  }, [document, isLinkedLocalSourceDocument, localSourceAccess]);
+
   const pendingPersistenceRef = useRef(new Set<Promise<unknown>>());
   const persistenceSequenceRef = useRef(0);
   const persistenceErrorsRef = useRef(
@@ -4693,7 +4936,9 @@ function PageEditorSessionBody({
         source: localSource,
       };
 
+      let writtenLocalSourceRevision: string | undefined;
       if (isLinkedLocalSource) {
+        const conflictBeforeWrite = localSourceConflictRef.current;
         let expectedLocalSourceRevision = localSourceRevisionForSave(
           options.expectedLocalSourceRevision,
           localSourceRevisionRef.current,
@@ -4772,6 +5017,8 @@ function PageEditorSessionBody({
           throw new Error(result.error);
         }
         localSourceRevisionRef.current = result.revision;
+        writtenLocalSourceRevision = result.revision;
+        options.writtenLocalSourceRevision = result.revision;
         lastSavedTitleRef.current = {
           ...lastSavedTitleRef.current,
           title: fileFirstDocument.title,
@@ -4783,7 +5030,9 @@ function PageEditorSessionBody({
         if (pendingLocalSourceWriteRef.current === pendingLocalWrite) {
           pendingLocalSourceWriteRef.current = null;
         }
-        setLocalSourceConflict(null);
+        setLocalSourceConflict((current) =>
+          current === conflictBeforeWrite ? null : current,
+        );
         localSourceWriteErrorShownRef.current = false;
         setLocalContentUpdatedAt(nextSavedAt);
       }
@@ -4851,6 +5100,9 @@ function PageEditorSessionBody({
               editorSnapshotTitle: options.editorSnapshotTitle,
               editorSnapshotTitleBase: options.editorSnapshotTitleBase,
               editorSnapshotContent: options.editorSnapshotContent,
+              ...(writtenLocalSourceRevision
+                ? { localSourceRevision: writtenLocalSourceRevision }
+                : {}),
               ...(baseUpdatedAt !== undefined ? { baseUpdatedAt } : {}),
               ...(baseRevision !== undefined ? { baseRevision } : {}),
               ...(updates.title !== undefined
@@ -5011,16 +5263,74 @@ function PageEditorSessionBody({
   const persistDocumentUpdatesRef = useRef(persistDocumentUpdates);
   persistDocumentUpdatesRef.current = persistDocumentUpdates;
 
+  const showLocalSourceVersion = useCallback(
+    (
+      diskDocument: Document,
+      diskRevision: DesktopContentFileRevision | undefined,
+      adopt: () => void,
+    ) => {
+      const base = localContentRef.current;
+      localSourceRequestCountRef.current += 1;
+      const request: VisualEditorExternalContent = {
+        key: String(localSourceRequestCountRef.current),
+        merge: (live, canHold) => {
+          const pending = pendingLocalSourceRef.current;
+          if (pending?.request !== request) return null;
+          pendingLocalSourceRef.current = null;
+          const held = live ?? localContentRef.current;
+          const savedTitle = lastSavedTitleRef.current.title;
+          const diskTitle = pending.document.title;
+          const ownTitle =
+            localTitleRef.current === savedTitle ? null : localTitleRef.current;
+          if (
+            !sameSourceMarkdown(held, base) ||
+            !sameSourceMarkdown(localContentRef.current, base) ||
+            (ownTitle !== null &&
+              diskTitle !== savedTitle &&
+              diskTitle !== ownTitle) ||
+            !canHold(pending.document.content)
+          ) {
+            setLocalSourceConflict({
+              diskDocument: pending.document,
+              ...(pending.revision !== undefined
+                ? { diskRevision: pending.revision }
+                : {}),
+              unsavedText: held,
+            });
+            return null;
+          }
+          localSourceRevisionRef.current = pending.revision;
+          adopt();
+          if (ownTitle !== null && ownTitle !== diskTitle) {
+            localTitleRef.current = ownTitle;
+            setLocalTitle(ownTitle);
+            queueTitleSaveRef.current(ownTitle);
+          }
+          return pending.document.content;
+        },
+      };
+      pendingLocalSourceRef.current = {
+        request,
+        document: diskDocument,
+        revision: diskRevision,
+      };
+      setLocalSourceText(request);
+    },
+    [],
+  );
+
   useEffect(() => {
     if (!isLinkedLocalSourceDocument) return;
     let active = true;
 
     const adoptDisk = async () => {
+      const read = ++localSourceReadCountRef.current;
       const result = await readDocumentFromLinkedLocalSource(document);
-      if (!active) return;
+      if (!active || read !== localSourceReadCountRef.current) return;
       if (!result.ok) {
+        pendingLocalSourceRef.current = null;
         setLocalSourceAccess("unavailable");
-        if (result.error.includes("was not found")) {
+        if (result.missing) {
           if (saveTimeoutRef.current) {
             clearTimeout(saveTimeoutRef.current);
             saveTimeoutRef.current = null;
@@ -5034,6 +5344,15 @@ function PageEditorSessionBody({
       setLocalSourceAccess("available");
       setLocalSourceMissing(false);
       const diskContent = result.document.content;
+      const pending = pendingLocalSourceRef.current;
+      if (
+        pending?.document.title === result.document.title &&
+        sameSourceMarkdown(pending.document.content, diskContent)
+      ) {
+        pending.revision = result.revision;
+        return;
+      }
+      pendingLocalSourceRef.current = null;
       const disposition = classifyLocalSourceRead({
         diskTitle: result.document.title,
         diskContent,
@@ -5055,28 +5374,31 @@ function PageEditorSessionBody({
         });
         return;
       }
-      localSourceRevisionRef.current = result.revision;
-      if (disposition === "unchanged") return;
-      if (saveTimeoutRef.current) {
-        clearTimeout(saveTimeoutRef.current);
-        saveTimeoutRef.current = null;
-        pendingDocumentSaveRef.current = null;
+      if (disposition === "unchanged") {
+        localSourceRevisionRef.current = result.revision;
+        return;
       }
-      localTitleRef.current = result.document.title;
-      localContentRef.current = diskContent;
-      setLocalTitle(result.document.title);
-      setLocalContent(diskContent);
-      setLocalContentUpdatedAt(result.updatedAt);
-      lastSavedTitleRef.current = {
-        title: result.document.title,
-        updatedAt: result.updatedAt,
-      };
-      lastSavedContentRef.current = {
-        content: diskContent,
-        updatedAt: result.updatedAt,
-      };
-      setLocalFileSyncRevision((revision) => revision + 1);
-      setLocalSourceConflict(null);
+      showLocalSourceVersion(result.document, result.revision, () => {
+        if (saveTimeoutRef.current) {
+          clearTimeout(saveTimeoutRef.current);
+          saveTimeoutRef.current = null;
+          pendingDocumentSaveRef.current = null;
+        }
+        localTitleRef.current = result.document.title;
+        localContentRef.current = diskContent;
+        setLocalTitle(result.document.title);
+        setLocalContent(diskContent);
+        setLocalContentUpdatedAt(result.updatedAt);
+        lastSavedTitleRef.current = {
+          title: result.document.title,
+          updatedAt: result.updatedAt,
+        };
+        lastSavedContentRef.current = {
+          content: diskContent,
+          updatedAt: result.updatedAt,
+        };
+        setLocalSourceConflict(null);
+      });
     };
 
     void adoptDisk();
@@ -5087,33 +5409,41 @@ function PageEditorSessionBody({
           if (result.ok) result.unsubscribe();
           return;
         }
-        if (result.ok) stop = () => result.unsubscribe();
+        stop = result.ok
+          ? () => result.unsubscribe()
+          : readOnPageReturn(() => void adoptDisk());
       },
     );
     return () => {
       active = false;
       stop?.();
     };
-  }, [document.id, document.source, isLinkedLocalSourceDocument]);
+  }, [
+    document.id,
+    document.source,
+    isLinkedLocalSourceDocument,
+    showLocalSourceVersion,
+  ]);
 
   const handleLinkedLocalAgentPersistence = useCallback(
     (persisted: Document, revision?: DesktopContentFileRevision) => {
-      localSourceRevisionRef.current = revision;
-      localTitleRef.current = persisted.title;
-      localContentRef.current = persisted.content;
-      setLocalTitle(persisted.title);
-      setLocalContent(persisted.content);
-      setLocalContentUpdatedAt(persisted.updatedAt ?? new Date().toISOString());
-      lastSavedTitleRef.current = {
-        title: persisted.title,
-        updatedAt: lastSavedTitleRef.current.updatedAt,
-      };
-      lastSavedContentRef.current = {
-        content: persisted.content,
-        updatedAt: lastSavedContentRef.current.updatedAt,
-      };
-      setLocalFileSyncRevision((revision) => revision + 1);
-      setLocalSourceConflict(null);
+      localSourceReadCountRef.current += 1;
+      showLocalSourceVersion(persisted, revision, () => {
+        localTitleRef.current = persisted.title;
+        localContentRef.current = persisted.content;
+        setLocalTitle(persisted.title);
+        setLocalContent(persisted.content);
+        setLocalContentUpdatedAt(persisted.updatedAt);
+        lastSavedTitleRef.current = {
+          title: persisted.title,
+          updatedAt: lastSavedTitleRef.current.updatedAt,
+        };
+        lastSavedContentRef.current = {
+          ...lastSavedContentRef.current,
+          content: persisted.content,
+        };
+        setLocalSourceConflict(null);
+      });
       const sqlUpdatedAt = documentUpdatedAtRef.current;
       queryClient.setQueriesData(documentQueryFilter(documentId), (old) =>
         mergeDocumentIntoDocumentCache(old, {
@@ -5122,7 +5452,7 @@ function PageEditorSessionBody({
         }),
       );
     },
-    [documentId, queryClient],
+    [documentId, queryClient, showLocalSourceVersion],
   );
 
   useEffect(() => {
@@ -5356,6 +5686,7 @@ function PageEditorSessionBody({
       }
 
       let saved: Document | DocumentUpdateResult;
+      let adoptedDisplacedWinner = false;
       if (
         updates.content !== undefined &&
         !isLinkedLocalSourceDocument &&
@@ -5531,6 +5862,7 @@ function PageEditorSessionBody({
           if (!adopted) {
             return { contentPersisted: false, outcome: "superseded" };
           }
+          adoptedDisplacedWinner = true;
           saved = result.document;
           content = result.document.content;
           updates.content = content;
@@ -5565,15 +5897,20 @@ function PageEditorSessionBody({
         Object.keys(updates) as (keyof DocumentUpdates)[],
         options,
       );
-      adoptConfirmedSaveWatermarks({
-        saved,
-        savedAt,
-        title,
-        content,
-        updates,
-        lastSavedTitleRef,
-        lastSavedContentRef,
-      });
+      if (
+        !isLinkedLocalSourceDocument ||
+        options.writtenLocalSourceRevision === localSourceRevisionRef.current
+      ) {
+        adoptConfirmedSaveWatermarks({
+          saved,
+          savedAt,
+          title,
+          content,
+          updates,
+          lastSavedTitleRef,
+          lastSavedContentRef,
+        });
+      }
       if (
         updates.content !== undefined &&
         saved.revision &&
@@ -5599,6 +5936,9 @@ function PageEditorSessionBody({
         });
       }
       settleConfirmedEdit();
+
+      if (adoptedDisplacedWinner)
+        return { contentPersisted: false, outcome: "displaced" };
 
       if (autoSync) {
         const status = queryClient.getQueryData<DocumentSyncStatus>(
@@ -6595,6 +6935,14 @@ function PageEditorSessionBody({
       queueDocumentSave,
     ],
   );
+  queueTitleSaveRef.current = (title) => {
+    if (saveTimeoutRef.current) {
+      clearTimeout(saveTimeoutRef.current);
+      saveTimeoutRef.current = null;
+    }
+    pendingDocumentSaveRef.current = null;
+    debouncedSave(title, localContentRef.current);
+  };
 
   useEffect(() => {
     return () => {
@@ -6965,13 +7313,17 @@ function PageEditorSessionBody({
       unansweredTitleRef.current = { title: newTitle };
       if (host === "page") {
         refreshLandingTitleHintCache(queryClient, documentId, newTitle);
-        void rememberContentLandingDocument(documentId, newTitle).catch(
-          () => {},
-        );
+        void rememberContentLandingDocument({
+          documentId,
+          ...(newTitle.trim() ? { title: newTitle } : {}),
+          ...(databaseId ? { databaseId } : {}),
+          ...(viewId ? { viewId } : {}),
+        }).catch(() => {});
       }
       debouncedSave(newTitle, localContentRef.current);
     },
     [
+      databaseId,
       debouncedSave,
       documentId,
       editorCanEdit,
@@ -6981,6 +7333,7 @@ function PageEditorSessionBody({
       queryClient,
       retainActiveRecoveryDraft,
       updateReconcileDraft,
+      viewId,
     ],
   );
 
@@ -7123,7 +7476,7 @@ function PageEditorSessionBody({
     // Accept or Reject remaining shows its outcome on every member at once,
     // in the same render that projects the Page, until the server answers.
     const queuedSuggestions = suggestionsWithQueuedDecisions(
-      savedSuggestions,
+      suggestionsWithPieceReopening(savedSuggestions, reopeningPieceId),
       queuedDecisions,
     );
     const proposalMembers = pendingProposalDecision
@@ -7149,6 +7502,7 @@ function PageEditorSessionBody({
     pendingProposalDecision,
     pendingSuggestionDecision,
     queuedDecisions,
+    reopeningPieceId,
     savedSuggestions,
   ]);
   const pendingSuggestionDecisionContent =
@@ -8645,10 +8999,15 @@ function PageEditorSessionBody({
     suggestionPersistenceRevision,
   ]);
 
+  const suggestionMarkdown =
+    pendingSuggestionDecisionContent ??
+    (isSuggesting ? suggestionDraft : document.content);
+  const suggestionMarkdownRef = useRef(suggestionMarkdown);
+  useLayoutEffect(() => {
+    suggestionMarkdownRef.current = suggestionMarkdown;
+  }, [suggestionMarkdown]);
   const visualSuggestions = useMemo<VisualEditorSuggestion[]>(() => {
-    const currentMarkdown =
-      pendingSuggestionDecisionContent ??
-      (isSuggesting ? suggestionDraft : document.content);
+    const currentMarkdown = suggestionMarkdown;
     const observedTransition =
       observedSuggestionDecisionTransition(
         pendingSuggestionDecision,
@@ -8691,41 +9050,63 @@ function PageEditorSessionBody({
       }
     }
     const presentations = replaceAcceptedSuggestionPresentations(
-      ordinaryPresentations,
+      reopenedSuggestionPresentations(
+        ordinaryPresentations,
+        displaySavedSuggestions.filter(
+          (suggestion) => suggestion.id !== editingSuggestionId,
+        ),
+        reopenedSuggestions,
+        currentMarkdown,
+      ),
       [
         ...acceptedPresentations,
         ...queuedAcceptedPresentations(queuedDecisions),
       ],
     );
-    return proposalDecisionPresentations(
-      presentations,
-      pendingProposalDecision,
+    return withReviewUnits(
+      proposalDecisionPresentations(presentations, pendingProposalDecision),
+      displaySavedSuggestions,
     );
   }, [
     decidingSuggestionIds,
-    document.content,
     editingSuggestionId,
-    isSuggesting,
     pendingSuggestionDecision,
     pendingProposalDecision,
     pendingSuggestionDecisionContent,
     displaySavedSuggestions,
     queuedDecisions,
     sessionSuggestionVisuals,
-    suggestionDraft,
     documentId,
     renderedSuggestionTransitions,
+    reopenedSuggestions,
+    suggestionMarkdown,
   ]);
+  const reopenedAwaitingHighlight = useMemo(
+    () =>
+      reopenedSuggestionsAwaitingHighlight(
+        reopenedSuggestions,
+        anchoredSuggestionIds,
+      ),
+    [anchoredSuggestionIds, reopenedSuggestions],
+  );
   const sidebarSuggestions = useMemo(() => {
-    if (sessionSuggestionVisuals.length === 0) return displaySavedSuggestions;
+    const shown = suggestionsAsAcceptedUntilDrawn(
+      displaySavedSuggestions,
+      reopenedAwaitingHighlight,
+    );
+    if (sessionSuggestionVisuals.length === 0) return shown;
     const editing = new Map(
       sessionSuggestionVisuals.map((visual) => [visual.id, visual.operations]),
     );
-    return displaySavedSuggestions.map((suggestion) => {
+    return shown.map((suggestion) => {
       const operations = editing.get(suggestion.id);
       return operations ? { ...suggestion, operations } : suggestion;
     });
-  }, [displaySavedSuggestions, sessionSuggestionVisuals]);
+  }, [
+    displaySavedSuggestions,
+    reopenedAwaitingHighlight,
+    sessionSuggestionVisuals,
+  ]);
 
   useEffect(() => {
     void setClientAppState(
@@ -9012,7 +9393,8 @@ function PageEditorSessionBody({
         return "retained";
       }
       if (
-        newContent === localContentRef.current &&
+        (newContent === localContentRef.current ||
+          bodyMatchesSaved(newContent)) &&
         !readEditorSaveState().unsavedEdits
       )
         return "unchanged";
@@ -9027,6 +9409,7 @@ function PageEditorSessionBody({
         : "failed";
     },
     [
+      bodyMatchesSaved,
       editorCanEdit,
       handleContentChange,
       handleContentSaveNow,
@@ -9188,6 +9571,8 @@ function PageEditorSessionBody({
       saveTimeoutRef.current = null;
       pendingDocumentSaveRef.current = null;
     }
+    pendingLocalSourceRef.current = null;
+    setLocalSourceText(null);
     localSourceRevisionRef.current = localSourceConflict.diskRevision;
     localTitleRef.current = next.title;
     localContentRef.current = next.content;
@@ -9318,6 +9703,7 @@ function PageEditorSessionBody({
     refetch: refetchComments,
   } = useComments(
     !isLocalFileDocument && !mcpDirectoryWidgetReadOnly ? documentId : null,
+    session?.email,
   );
   // The Clips placed in the page show their own comments, saved in Clips,
   // in the margin beside the page's.
@@ -9510,6 +9896,7 @@ function PageEditorSessionBody({
   const documentLayoutRef = useRef<HTMLDivElement>(null);
   const commentLaneRef = useRef<HTMLElement>(null);
   const anchoredCommentRef = useRef<HTMLElement>(null);
+  const previewControlsSlot = usePreviewControls()?.slot ?? null;
   const [anchoredCommentPosition, setAnchoredCommentPosition] =
     useState<AnchoredCommentPosition | null>(null);
   const [commentLaneOffset, setCommentLaneOffset] = useState(0);
@@ -10709,6 +11096,9 @@ function PageEditorSessionBody({
       "[data-document-scroll-content]",
     ) as HTMLElement | null;
     if (!scrollContainer || !scrollContent) return;
+    const floatingControls = previewControlsSlot?.closest(
+      "[data-database-preview-controls]",
+    );
     let frame = 0;
     const commit = (next: AnchoredCommentPosition) =>
       setAnchoredCommentPosition((previous) =>
@@ -10729,11 +11119,15 @@ function PageEditorSessionBody({
               ? `[data-suggestion-id="${escapedSuggestionId}"]`
               : ".comment-highlight--pending",
         ) as HTMLElement | null;
+        const boundaryRect = commentCardBoundaryRect(
+          scrollContainer.getBoundingClientRect(),
+          floatingControls?.getBoundingClientRect(),
+        );
         if (!marked) {
           commit(
             positionUnanchoredCommentCard({
               containerRect: scrollContent.getBoundingClientRect(),
-              boundaryRect: scrollContainer.getBoundingClientRect(),
+              boundaryRect,
             }),
           );
           return;
@@ -10743,7 +11137,6 @@ function PageEditorSessionBody({
         );
         const anchorRect = (paragraph ?? marked).getBoundingClientRect();
         const containerRect = scrollContent.getBoundingClientRect();
-        const boundaryRect = scrollContainer.getBoundingClientRect();
         const cardHeight =
           anchoredCommentRef.current?.getBoundingClientRect().height ?? 180;
         commit(
@@ -10787,6 +11180,7 @@ function PageEditorSessionBody({
       scrollContainer.removeEventListener("scroll", update);
     };
   }, [
+    previewControlsSlot,
     selectedSuggestionId,
     selectedThreadId,
     showAnchoredCommentPopover,
@@ -11070,13 +11464,73 @@ function PageEditorSessionBody({
     setUtilityPanel("comments");
     setCommentsBrowseOpen(true);
   };
+  const rememberAcceptInEditor = (
+    key: string,
+    saved?: readonly ResourceSuggestion[],
+  ) => {
+    const controller = editorHistoryControllerRef.current;
+    if (
+      !controller ||
+      editorHistoryControllerDocumentIdRef.current !== documentId
+    )
+      return;
+    const pieces = acceptedPieces(saved ?? []);
+    if (saved && !pieces.length) return;
+    undoableAcceptsRef.current = rememberAccept(undoableAcceptsRef.current, {
+      key,
+      documentId,
+      pieces,
+      marker: controller.undoMarker(),
+      saving: !saved,
+    });
+  };
+  const rememberRedoInEditor = (
+    key: string,
+    reopened: readonly ResourceSuggestion[],
+    positionBeforeUndo: string | null,
+  ) => {
+    const controller = editorHistoryControllerRef.current;
+    if (
+      !controller ||
+      editorHistoryControllerDocumentIdRef.current !== documentId
+    )
+      return;
+    redoableAcceptsRef.current = rememberRedo(
+      redoableAcceptsRef.current,
+      {
+        key,
+        documentId,
+        pieces: reopened
+          .map(({ id, revision }) => ({ id, revision }))
+          .reverse(),
+        position: controller.historyPosition(),
+      },
+      positionBeforeUndo,
+    );
+  };
+  const forgetPageAcceptRedos = () => {
+    redoableAcceptsRef.current = forgetPageRedos(
+      redoableAcceptsRef.current,
+      documentId,
+    );
+  };
   useSuggestionDecisionView(documentId, {
     failed: (entry, error) => {
+      undoableAcceptsRef.current = forgetAccept(
+        undoableAcceptsRef.current,
+        entry.key,
+      );
       void suggestionsQuery.refetch();
       if (isSuggestionStaleActionError(error))
         showUnplaceableEdit(entry.members);
     },
     decided: (entry, decided) => {
+      if (entry.decision === "accepted")
+        undoableAcceptsRef.current = settleAccept(
+          undoableAcceptsRef.current,
+          entry.key,
+          acceptedPieces(decided),
+        );
       if (
         entry.decision === "accepted" &&
         decided.every((suggestion) => suggestion.status === "accepted")
@@ -11214,10 +11668,12 @@ function PageEditorSessionBody({
     members: ResourceSuggestion[],
   ) => {
     if (showInlineComments) setPreserveInlineReviewSpace(true);
+    const key = globalThis.crypto.randomUUID();
+    if (decision === "accepted") rememberAcceptInEditor(key);
     enqueueSuggestionDecision(
       documentId,
       {
-        key: globalThis.crypto.randomUUID(),
+        key,
         proposalId,
         decision,
         members,
@@ -11225,6 +11681,122 @@ function PageEditorSessionBody({
       },
       runQueuedDecision(documentId),
     );
+  };
+  const reopenAcceptInEditor = async (accept: UndoableAccept) => {
+    focusAfterHoldRef.current =
+      editorSelectionControllerRef.current?.captureTextSelection() ?? null;
+    const positionBeforeUndo =
+      editorHistoryControllerRef.current?.currentHistoryPosition() ?? null;
+    reopeningAcceptRef.current = true;
+    setReopeningAccept(true);
+    setReopenedSuggestions((current) =>
+      reopenedSuggestionsAtUndoStart(current, suggestionMarkdownRef.current),
+    );
+    try {
+      const left = [...accept.pieces];
+      const reopened: ResourceSuggestion[] = [];
+      let failure: { error: unknown } | null = null;
+      for (let piece = left.pop(); piece; piece = left.pop()) {
+        const pieceId = piece.id;
+        setReopeningPieceId(pieceId);
+        setReopenedSuggestions((current) => ({
+          ids: [...new Set([...(current?.ids ?? []), pieceId])],
+          pageWhenUndoFinished: null,
+        }));
+        try {
+          const result = await reopenSuggestion.mutateAsync({
+            id: pieceId,
+            observedRevision: piece.revision,
+            idempotencyKey: `${accept.key}:${pieceId}`,
+          });
+          reopened.push(result.suggestion);
+        } catch (error) {
+          left.push(piece);
+          failure = { error };
+          setReopeningPieceId(null);
+          setReopenedSuggestions(
+            (current) =>
+              current && {
+                ...current,
+                ids: current.ids.filter((id) => id !== pieceId),
+              },
+          );
+          break;
+        }
+        const reopenedSoFar = [...reopened];
+        setLocallyCreatedSuggestions((current) => {
+          const byId = new Map(current.map((item) => [item.id, item]));
+          for (const suggestion of reopenedSoFar)
+            byId.set(suggestion.id, suggestion);
+          return [...byId.values()];
+        });
+      }
+      undoableAcceptsRef.current = settleAccept(
+        undoableAcceptsRef.current,
+        accept.key,
+        failure && reopenFailureIsFinal(failure.error) ? [] : left,
+      );
+      if (failure)
+        toast.error(t("editor.suggestionUndoAcceptFailed"), {
+          description: isSuggestionStaleActionError(failure.error)
+            ? t("editor.suggestionUndoAcceptEdited")
+            : (failure.error as { errorCode?: unknown } | null)?.errorCode ===
+                "suggestion_not_accepted"
+              ? t("editor.suggestionUndoAcceptDecidedAgain")
+              : (actionErrorMessage(failure.error) ?? t("empty.genericError")),
+        });
+      void suggestionsQuery.refetch();
+      void queryClient.invalidateQueries({
+        queryKey: [
+          "action",
+          "list-comments",
+          { documentId: accept.documentId },
+        ],
+      });
+      if (!reopened.length || accept.documentId !== documentId) return;
+      if (isSuggesting) {
+        suggestionDecisionGenerationRef.current += 1;
+        await refreshSuggestionDecisionDocument(true, "single-other");
+      } else if ((await requestCollabSync()).status !== "synced")
+        void queryClient.invalidateQueries(documentQueryFilter(documentId));
+      rememberRedoInEditor(accept.key, reopened, positionBeforeUndo);
+    } finally {
+      reopeningAcceptRef.current = false;
+      setReopeningAccept(false);
+      setReopeningPieceId(null);
+      const pageWhenUndoFinished = suggestionMarkdownRef.current;
+      setReopenedSuggestions(
+        (current) => current && { ...current, pageWhenUndoFinished },
+      );
+    }
+  };
+  const nextAcceptUndo = (): UndoAfterAccept => {
+    const controller = editorHistoryControllerRef.current;
+    if (
+      !controller ||
+      editorHistoryControllerDocumentIdRef.current !== documentId
+    )
+      return { kind: "history" };
+    return undoAfterAccept(
+      undoableAcceptsRef.current,
+      documentId,
+      controller.currentUndoMarker(),
+    );
+  };
+  const canUndoAccept =
+    reopeningAcceptRef.current || nextAcceptUndo().kind !== "history";
+  undoBeforeHistoryRef.current = () => {
+    if (reopeningAcceptRef.current) return true;
+    const next = nextAcceptUndo();
+    if (next.kind === "history") return false;
+    if (
+      next.kind === "reopen" &&
+      !suggestionDecisionInFlightRef.current &&
+      !proposalDecisionInFlightRef.current &&
+      queuedSuggestionDecisions(documentId).length === 0
+    )
+      void reopenAcceptInEditor(next.accept);
+    return true;
   };
   const suggestionDecisionQueued = (suggestionId: string) =>
     queuedSuggestionDecisions(documentId).some((entry) =>
@@ -11401,6 +11973,281 @@ function PageEditorSessionBody({
         ? "single-accepted"
         : "single-other",
     );
+    if (decision === "accepted")
+      rememberAcceptInEditor(globalThis.crypto.randomUUID(), [
+        result.suggestion,
+      ]);
+  };
+
+  const decideSuggestionProposalInEditor = async (
+    proposalId: string,
+    decision: SuggestionDecision,
+    members: ResourceSuggestion[],
+    exactMembers = false,
+  ) => {
+    if (members.some((member) => suggestionBlocksFieldId(member))) {
+      await fieldSuggestions.decideProposal(proposalId, decision, members);
+      return;
+    }
+    if (decisionQueueActive) {
+      if (
+        members.length === 0 ||
+        members.some(commentAiWorkingOnSource) ||
+        members.some((member) => suggestionDecisionQueued(member.id)) ||
+        startingSuggestionRef.current ||
+        pendingSuggestionDecision ||
+        pendingProposalDecision ||
+        isSubmittingSuggestions
+      )
+        return;
+      queueSuggestionDecision(proposalId, decision, members);
+      return;
+    }
+    if (
+      queuedSuggestionDecisions(documentId).length > 0 ||
+      proposalDecisionInFlightRef.current ||
+      suggestionDecisionInFlightRef.current ||
+      pendingSuggestionDecision ||
+      pendingProposalDecision ||
+      decideSuggestion.isPending ||
+      decideSuggestionProposal.isPending ||
+      isSubmittingSuggestions ||
+      members.length === 0 ||
+      members.some(commentAiWorkingOnSource)
+    )
+      return;
+    proposalDecisionInFlightRef.current = true;
+    suggestionDecisionGenerationRef.current += 1;
+    const decisionGeneration = suggestionDecisionGenerationRef.current;
+    const continueSuggesting = isSuggesting;
+    setProposalDecisionReadbackDivergence(null);
+    setPendingProposalDecision({
+      generation: decisionGeneration,
+      continueSuggesting,
+      requestedDecision: decision,
+      accepted: decision === "accepted",
+      members,
+      beforeContent: document.content,
+      readbackContent: null,
+    });
+    let awaitingReadback = false;
+    let currentMembers = members;
+    try {
+      if (continueSuggesting) {
+        const persisted = await flushSuggestionDraft({ keepMode: true });
+        if (!persisted) return;
+        const refreshed = await suggestionsQuery.refetch();
+        if (
+          decisionGeneration !== suggestionDecisionGenerationRef.current ||
+          documentId !== suggestionDecisionDocumentIdRef.current
+        )
+          return;
+        if (refreshed.isError || !refreshed.data)
+          throw (
+            refreshed.error ?? new Error("Could not refresh proposal edits")
+          );
+        const refreshedMembers = refreshedProposalMembers(
+          refreshed.data.suggestions,
+          proposalId,
+          members,
+          exactMembers,
+        );
+        if (!refreshedMembers) {
+          toast.error(t("editor.toolbar.conflict"), {
+            description: t("editor.suggestionAmendmentResolved"),
+          });
+          return;
+        }
+        currentMembers = refreshedMembers;
+        setPendingProposalDecision((current) =>
+          current?.generation === decisionGeneration
+            ? { ...current, members: currentMembers }
+            : current,
+        );
+      }
+      const observed = currentMembers.map((member) => ({
+        id: member.id,
+        observedRevision: member.revision,
+        observedBase: member.baseRevision,
+      }));
+      const decisionKey = JSON.stringify([proposalId, decision, observed]);
+      const idempotencyKey =
+        proposalDecisionKeysRef.current.get(decisionKey) ??
+        globalThis.crypto.randomUUID();
+      proposalDecisionKeysRef.current.set(decisionKey, idempotencyKey);
+      if (
+        decisionGeneration !== suggestionDecisionGenerationRef.current ||
+        documentId !== suggestionDecisionDocumentIdRef.current
+      )
+        return;
+      if (showInlineComments) setPreserveInlineReviewSpace(true);
+      const result = await decideSuggestionProposal.mutateAsync({
+        proposalId,
+        decision,
+        idempotencyKey,
+        members: observed,
+      });
+      if (
+        decisionGeneration !== suggestionDecisionGenerationRef.current ||
+        documentId !== suggestionDecisionDocumentIdRef.current
+      )
+        return;
+      if (
+        decision === "accepted" &&
+        result.suggestions.every((member) => member.status === "accepted")
+      )
+        retainCommittedPresentationTransitions(result.suggestions);
+      setLocallyCreatedSuggestions((current) => {
+        const byId = new Map(current.map((item) => [item.id, item]));
+        for (const suggestion of result.suggestions)
+          byId.set(suggestion.id, suggestion);
+        return [...byId.values()];
+      });
+      setPendingProposalDecision((current) =>
+        current?.generation === decisionGeneration
+          ? {
+              ...current,
+              accepted:
+                decision === "accepted" &&
+                result.suggestions.every(
+                  (suggestion) => suggestion.status === "accepted",
+                ),
+            }
+          : current,
+      );
+      void suggestionsQuery.refetch();
+      if (
+        result.suggestions.some(
+          (suggestion) =>
+            suggestion.status === "accepted" &&
+            suggestionSourceThreadId(suggestion),
+        )
+      ) {
+        void queryClient.invalidateQueries({
+          queryKey: ["action", "list-comments", { documentId }],
+        });
+      }
+      awaitingReadback = true;
+      const readback = await refreshSuggestionDecisionDocument(
+        continueSuggesting,
+        decision === "accepted" ? "proposal-accepted" : "proposal-other",
+      );
+      if (readback.status === "refreshed") {
+        awaitingReadback = false;
+        setPendingProposalDecision((current) =>
+          current?.generation === decisionGeneration
+            ? { ...current, readbackContent: readback.document.content }
+            : current,
+        );
+      }
+      if (decision === "accepted")
+        rememberAcceptInEditor(
+          globalThis.crypto.randomUUID(),
+          result.suggestions,
+        );
+    } catch (error) {
+      if (
+        decisionGeneration !== suggestionDecisionGenerationRef.current ||
+        documentId !== suggestionDecisionDocumentIdRef.current
+      )
+        return;
+      void suggestionsQuery.refetch();
+      const unplaceable = isSuggestionStaleActionError(error);
+      if (unplaceable) showUnplaceableEdit(currentMembers);
+      toast.error(
+        t(unplaceable ? "editor.toolbar.conflict" : "empty.genericError"),
+        {
+          description: unplaceable
+            ? reviewedAsOne(members)
+              ? t("editor.suggestionUnplaceable")
+              : t("editor.proposalUnplaceable")
+            : (actionErrorMessage(error) ?? t("empty.genericError")),
+        },
+      );
+    } finally {
+      if (
+        decisionGeneration === suggestionDecisionGenerationRef.current &&
+        documentId === suggestionDecisionDocumentIdRef.current
+      ) {
+        if (
+          !awaitingReadback &&
+          decisionGeneration === suggestionDecisionGenerationRef.current
+        )
+          setPendingProposalDecision((current) =>
+            current?.readbackContent === null ? null : current,
+          );
+        proposalDecisionInFlightRef.current = false;
+      }
+    }
+  };
+  const redoAcceptBlocked = (members: readonly ResourceSuggestion[]) =>
+    suggestionDecisionInFlightRef.current ||
+    proposalDecisionInFlightRef.current ||
+    queuedSuggestionDecisions(documentId).length > 0 ||
+    startingSuggestionRef.current ||
+    !!pendingSuggestionDecision ||
+    !!pendingProposalDecision ||
+    isSubmittingSuggestions ||
+    decideSuggestion.isPending ||
+    decideSuggestionProposal.isPending ||
+    members.some(commentAiWorkingOnSource);
+  const redoAcceptInEditor = (
+    redo: RedoableAccept,
+    members: ResourceSuggestion[] | null,
+  ) => {
+    redoableAcceptsRef.current = forgetRedo(
+      redoableAcceptsRef.current,
+      redo.key,
+    );
+    const first = members?.[0];
+    if (!members || !first) {
+      toast.error(
+        t(
+          redo.pieces.length > 1
+            ? "editor.proposalAcceptFailed"
+            : "editor.suggestionAcceptFailed",
+        ),
+        { description: t("editor.suggestionRedoAcceptChanged") },
+      );
+      showRedoForgotten();
+      return;
+    }
+    if (!decisionQueueActive)
+      focusAfterHoldRef.current =
+        editorSelectionControllerRef.current?.captureTextSelection() ?? null;
+    if (members.length === 1 || !first.proposalId)
+      void decideSingleSuggestion(first, "accepted");
+    else
+      void decideSuggestionProposalInEditor(
+        first.proposalId,
+        "accepted",
+        members,
+        true,
+      );
+  };
+  const nextAcceptRedo = (): RedoAfterUndo => {
+    const controller = editorHistoryControllerRef.current;
+    if (
+      !controller ||
+      editorHistoryControllerDocumentIdRef.current !== documentId
+    )
+      return { kind: "history" };
+    return redoAfterUndo(
+      redoableAcceptsRef.current,
+      documentId,
+      controller.currentHistoryPosition(),
+    );
+  };
+  const canRedoAccept =
+    !reopeningAcceptRef.current && nextAcceptRedo().kind !== "history";
+  redoBeforeHistoryRef.current = () => {
+    if (reopeningAcceptRef.current) return true;
+    const next = nextAcceptRedo();
+    if (next.kind === "history") return false;
+    const members = redoMembers(next.redo, savedSuggestionsRef.current);
+    if (!redoAcceptBlocked(members ?? []))
+      redoAcceptInEditor(next.redo, members);
+    return true;
   };
 
   const renderCommentsSidebar = (
@@ -11540,209 +12387,28 @@ function PageEditorSessionBody({
             queuedDecisions.length > 0)
       }
       onStepThreadSuggestion={stepThreadSuggestion}
-      onDecideSuggestionProposal={async (
+      onDecideSuggestionProposal={(
         proposalId,
         decision,
         members,
-        exactMembers = false,
+        exactMembers,
       ) => {
-        if (members.some((member) => suggestionBlocksFieldId(member))) {
-          await fieldSuggestions.decideProposal(proposalId, decision, members);
-          return;
-        }
-        if (decisionQueueActive) {
-          if (
-            members.length === 0 ||
-            members.some(commentAiWorkingOnSource) ||
-            members.some((member) => suggestionDecisionQueued(member.id)) ||
-            startingSuggestionRef.current ||
-            pendingSuggestionDecision ||
-            pendingProposalDecision ||
-            isSubmittingSuggestions
-          )
-            return;
-          queueSuggestionDecision(proposalId, decision, members);
-          return;
-        }
-        if (
-          queuedSuggestionDecisions(documentId).length > 0 ||
-          proposalDecisionInFlightRef.current ||
-          suggestionDecisionInFlightRef.current ||
-          pendingSuggestionDecision ||
-          pendingProposalDecision ||
-          decideSuggestion.isPending ||
-          decideSuggestionProposal.isPending ||
-          isSubmittingSuggestions ||
-          members.length === 0 ||
-          members.some(commentAiWorkingOnSource)
-        )
-          return;
-        proposalDecisionInFlightRef.current = true;
-        suggestionDecisionGenerationRef.current += 1;
-        const decisionGeneration = suggestionDecisionGenerationRef.current;
-        const continueSuggesting = isSuggesting;
-        setProposalDecisionReadbackDivergence(null);
-        setPendingProposalDecision({
-          generation: decisionGeneration,
-          continueSuggesting,
-          requestedDecision: decision,
-          accepted: decision === "accepted",
+        forgetPageAcceptRedos();
+        return decideSuggestionProposalInEditor(
+          proposalId,
+          decision,
           members,
-          beforeContent: document.content,
-          readbackContent: null,
-        });
-        let awaitingReadback = false;
-        let currentMembers = members;
-        try {
-          if (continueSuggesting) {
-            const persisted = await flushSuggestionDraft({ keepMode: true });
-            if (!persisted) return;
-            const refreshed = await suggestionsQuery.refetch();
-            if (
-              decisionGeneration !== suggestionDecisionGenerationRef.current ||
-              documentId !== suggestionDecisionDocumentIdRef.current
-            )
-              return;
-            if (refreshed.isError || !refreshed.data)
-              throw (
-                refreshed.error ?? new Error("Could not refresh proposal edits")
-              );
-            const refreshedMembers = refreshedProposalMembers(
-              refreshed.data.suggestions,
-              proposalId,
-              members,
-              exactMembers,
-            );
-            if (!refreshedMembers) {
-              toast.error(t("editor.toolbar.conflict"), {
-                description: t("editor.suggestionAmendmentResolved"),
-              });
-              return;
-            }
-            currentMembers = refreshedMembers;
-            setPendingProposalDecision((current) =>
-              current?.generation === decisionGeneration
-                ? { ...current, members: currentMembers }
-                : current,
-            );
-          }
-          const observed = currentMembers.map((member) => ({
-            id: member.id,
-            observedRevision: member.revision,
-            observedBase: member.baseRevision,
-          }));
-          const decisionKey = JSON.stringify([proposalId, decision, observed]);
-          const idempotencyKey =
-            proposalDecisionKeysRef.current.get(decisionKey) ??
-            globalThis.crypto.randomUUID();
-          proposalDecisionKeysRef.current.set(decisionKey, idempotencyKey);
-          if (
-            decisionGeneration !== suggestionDecisionGenerationRef.current ||
-            documentId !== suggestionDecisionDocumentIdRef.current
-          )
-            return;
-          if (showInlineComments) setPreserveInlineReviewSpace(true);
-          const result = await decideSuggestionProposal.mutateAsync({
-            proposalId,
-            decision,
-            idempotencyKey,
-            members: observed,
-          });
-          if (
-            decisionGeneration !== suggestionDecisionGenerationRef.current ||
-            documentId !== suggestionDecisionDocumentIdRef.current
-          )
-            return;
-          if (
-            decision === "accepted" &&
-            result.suggestions.every((member) => member.status === "accepted")
-          )
-            retainCommittedPresentationTransitions(result.suggestions);
-          setLocallyCreatedSuggestions((current) => {
-            const byId = new Map(current.map((item) => [item.id, item]));
-            for (const suggestion of result.suggestions)
-              byId.set(suggestion.id, suggestion);
-            return [...byId.values()];
-          });
-          setPendingProposalDecision((current) =>
-            current?.generation === decisionGeneration
-              ? {
-                  ...current,
-                  accepted:
-                    decision === "accepted" &&
-                    result.suggestions.every(
-                      (suggestion) => suggestion.status === "accepted",
-                    ),
-                }
-              : current,
-          );
-          void suggestionsQuery.refetch();
-          // Accepting moves each asking thread's quote onto the new text.
-          if (
-            result.suggestions.some(
-              (suggestion) =>
-                suggestion.status === "accepted" &&
-                suggestionSourceThreadId(suggestion),
-            )
-          ) {
-            void queryClient.invalidateQueries({
-              queryKey: ["action", "list-comments", { documentId }],
-            });
-          }
-          awaitingReadback = true;
-          const readback = await refreshSuggestionDecisionDocument(
-            continueSuggesting,
-            decision === "accepted" ? "proposal-accepted" : "proposal-other",
-          );
-          if (readback.status === "refreshed") {
-            awaitingReadback = false;
-            setPendingProposalDecision((current) =>
-              current?.generation === decisionGeneration
-                ? { ...current, readbackContent: readback.document.content }
-                : current,
-            );
-          }
-        } catch (error) {
-          if (
-            decisionGeneration !== suggestionDecisionGenerationRef.current ||
-            documentId !== suggestionDecisionDocumentIdRef.current
-          )
-            return;
-          void suggestionsQuery.refetch();
-          const unplaceable = isSuggestionStaleActionError(error);
-          if (unplaceable) showUnplaceableEdit(currentMembers);
-          toast.error(
-            t(unplaceable ? "editor.toolbar.conflict" : "empty.genericError"),
-            {
-              description: unplaceable
-                ? reviewedAsOne(members)
-                  ? t("editor.suggestionUnplaceable")
-                  : t("editor.proposalUnplaceable")
-                : (actionErrorMessage(error) ?? t("empty.genericError")),
-            },
-          );
-        } finally {
-          if (
-            decisionGeneration === suggestionDecisionGenerationRef.current &&
-            documentId === suggestionDecisionDocumentIdRef.current
-          ) {
-            if (
-              !awaitingReadback &&
-              decisionGeneration === suggestionDecisionGenerationRef.current
-            )
-              setPendingProposalDecision((current) =>
-                current?.readbackContent === null ? null : current,
-              );
-            proposalDecisionInFlightRef.current = false;
-          }
-        }
+          exactMembers,
+        );
       }}
       onDecideSuggestion={(suggestion, decision) => {
+        forgetPageAcceptRedos();
         if (suggestionBlocksFieldId(suggestion))
           void fieldSuggestions.decide(suggestion, decision);
         else void decideSingleSuggestion(suggestion, decision);
       }}
       onDecideDraftSuggestion={(suggestion, decision) => {
+        forgetPageAcceptRedos();
         if (suggestionBlocksFieldId(suggestion))
           void fieldSuggestions.decide(suggestion, decision);
         else void decideSingleSuggestion(suggestion, decision);
@@ -11758,6 +12424,8 @@ function PageEditorSessionBody({
   );
   const defaultIconKind = documentEditorDefaultIconKind(document);
   const isDatabasePage = Boolean(document.database);
+  const pageFullWidth =
+    host === "page" && !isDatabasePage && Boolean(document.fullWidth);
   const showNewPageStartingPoints =
     host === "page" &&
     !isDatabasePage &&
@@ -11801,6 +12469,27 @@ function PageEditorSessionBody({
     },
     prefillComment: prefillPendingComment,
   });
+  const showBacklinks = useCallback(() => {
+    if (openPanelTabRef.current !== "info") handlePagePanelChange("info");
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        const section = pagePanelRef.current?.querySelector<HTMLElement>(
+          "[data-document-backlinks]",
+        );
+        if (!section) return;
+        section.scrollIntoView({
+          block: "start",
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+            .matches
+            ? "auto"
+            : "smooth",
+        });
+        section
+          .querySelector<HTMLElement>("[data-document-backlink]")
+          ?.focus({ preventScroll: true });
+      }),
+    );
+  }, [handlePagePanelChange]);
   const pagePanelBody =
     pagePanel.rendered === "info" ? (
       <div className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto">
@@ -11941,6 +12630,14 @@ function PageEditorSessionBody({
             onDelete={handleDeleteDocument}
             isFavorite={document.isFavorite}
             onToggleFavorite={handleToggleFavorite}
+            fullWidth={
+              host === "page" &&
+              !isDatabasePage &&
+              canEdit &&
+              !mcpDirectoryWidgetReadOnly
+                ? pageFullWidth
+                : undefined
+            }
             utilityPanel={openPanelTab}
             pageChecksCount={<PageChecksPill />}
             checksToLookAt={
@@ -11962,17 +12659,26 @@ function PageEditorSessionBody({
               host === "page" ? handleOpenToolbarBreadcrumb : undefined
             }
             canUndo={
-              isSuggesting
+              canUndoAccept ||
+              (isSuggesting
                 ? editorHistoryStateRef.current.canUndo
-                : editorHistoryState.canUndo
+                : editorHistoryState.canUndo)
             }
             canRedo={
-              isSuggesting
-                ? editorHistoryStateRef.current.canRedo
-                : editorHistoryState.canRedo
+              !reopeningAccept &&
+              (canRedoAccept ||
+                (isSuggesting
+                  ? editorHistoryStateRef.current.canRedo
+                  : editorHistoryState.canRedo))
             }
-            onUndo={() => editorHistoryControllerRef.current?.undo()}
-            onRedo={() => editorHistoryControllerRef.current?.redo()}
+            onUndo={() => {
+              if (!undoBeforeHistoryRef.current())
+                editorHistoryControllerRef.current?.undo();
+            }}
+            onRedo={() => {
+              if (!reopeningAcceptRef.current)
+                editorHistoryControllerRef.current?.redo();
+            }}
             canSuggest={canSuggest}
             suggesting={isSuggesting}
             editorEscapeTargetRef={editorEscapeTargetRef}
@@ -12152,7 +12858,7 @@ function PageEditorSessionBody({
               role="alert"
               data-local-source-missing
             >
-              {t("empty.documentNotFound")}
+              {t("editor.localFileMissing")}
             </div>
           ) : null}
 
@@ -12203,9 +12909,18 @@ function PageEditorSessionBody({
                   className={documentEditorTitleRegionClassName(
                     Boolean(document.database),
                     host,
+                    pageFullWidth,
                   )}
                 >
-                  <div className={documentEditorIconRowClassName(host)}>
+                  <div
+                    className={cn(
+                      documentEditorIconRowClassName(host),
+                      "flex items-end justify-between gap-2",
+                      iconRow === "add" &&
+                        !defaultIcon &&
+                        DOCUMENT_EDITOR_ADD_ICON_ROW_CLASS_NAME,
+                    )}
+                  >
                     {documentCanonicalMutationsEnabled(
                       editorCanEdit,
                       isSuggesting,
@@ -12269,6 +12984,12 @@ function PageEditorSessionBody({
                       // An editor gets the "Add icon" button once the page
                       // syncs; its row is held so the title does not move.
                       <div className="h-7" aria-hidden="true" />
+                    ) : null}
+                    {host === "page" ? (
+                      <BacklinkCount
+                        documentId={documentId}
+                        onOpen={showBacklinks}
+                      />
                     ) : null}
                   </div>
                   <textarea
@@ -12375,8 +13096,15 @@ function PageEditorSessionBody({
                 {!isDatabasePage ? (
                   <div
                     {...(host === "page" ? startupAnchor("body") : {})}
+                    data-content-page-body={host === "page" ? "" : undefined}
+                    data-full-width={pageFullWidth ? "" : undefined}
+                    data-review-margin={
+                      host === "page" && reserveInlineReviewSpace
+                        ? ""
+                        : undefined
+                    }
                     className={cn(
-                      documentEditorBodyClassName(host),
+                      documentEditorBodyClassName(host, pageFullWidth),
                       showNewPageStartingPoints && "content-new-page-body",
                     )}
                     onClick={(e) => {
@@ -12620,6 +13348,9 @@ function PageEditorSessionBody({
                                           ? localContent
                                           : document.content))
                                 }
+                                externalContent={
+                                  isLocalFileDocument ? localSourceText : null
+                                }
                                 contentUpdatedAt={
                                   isLocalFileDocument || showLocalCreationDraft
                                     ? (localContentUpdatedAt ??
@@ -12685,7 +13416,8 @@ function PageEditorSessionBody({
                                   !isStartingSuggestion &&
                                   !isSubmittingSuggestions &&
                                   !pendingSuggestionDecision &&
-                                  !pendingProposalDecision
+                                  !pendingProposalDecision &&
+                                  !reopeningAccept
                                 }
                                 directoryWidgetEditing={
                                   mcpDirectoryWidgetReadOnly &&
@@ -12752,6 +13484,8 @@ function PageEditorSessionBody({
                                   handleHistoryControllerChange
                                 }
                                 onHistoryStateChange={handleHistoryStateChange}
+                                onUndoBeforeHistory={handleUndoBeforeHistory}
+                                onRedoBeforeHistory={handleRedoBeforeHistory}
                                 onSelectionControllerChange={
                                   handleSelectionControllerChange
                                 }
@@ -12942,5 +13676,17 @@ function PageEditorSessionBody({
     </BlockRegistryProvider>
   );
 
-  return <PageChecksProvider value={pageChecks}>{page}</PageChecksProvider>;
+  return (
+    <PageChecksProvider value={pageChecks}>
+      <FormPageProvider
+        document={document}
+        canEdit={
+          editorCanEdit &&
+          documentCanonicalMutationsEnabled(canEdit, isSuggesting)
+        }
+      >
+        {page}
+      </FormPageProvider>
+    </PageChecksProvider>
+  );
 }

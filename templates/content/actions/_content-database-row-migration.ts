@@ -9,6 +9,7 @@ import { syncAnalyticsChartCitations } from "../server/lib/analytics-chart-citat
 import { documentAttributionActor } from "../server/lib/document-attribution.js";
 import { lockLegacyBodyWrites } from "../server/lib/document-body-revision.js";
 import { assertInteractiveHtmlBlocks } from "../server/lib/interactive-html-blocks.js";
+import { syncPageLinks } from "../server/lib/page-links.js";
 import { syncPrivateMediaReferences } from "../server/lib/private-media-references.js";
 import { assertNoNewlySharedVideoIds } from "../server/lib/video-block-ids.js";
 import {
@@ -26,6 +27,7 @@ import {
   assertAgentsMayEditPagesText,
   type CallProvenance,
 } from "./_document-agent-lock.js";
+import { assertLocalFolderAllowsPagesEdit } from "./_document-source.js";
 
 const propertyType = z.enum(["text", "url", "date", "multi_select"]);
 export const MAX_MIGRATION_ROWS = 250;
@@ -576,6 +578,10 @@ export async function applyMigration(
     plan.rows.map((row) => row.documentId),
     ctx,
   );
+  await assertLocalFolderAllowsPagesEdit(
+    tx,
+    plan.rows.map((row) => row.documentId),
+  );
   for (const row of plan.rows) {
     const updated = await tx
       .update(schema.documents)
@@ -598,6 +604,11 @@ export async function applyMigration(
       userEmail: documentAttributionActor(),
     });
     await syncAnalyticsChartCitations(tx, {
+      documentId: row.documentId,
+      before: priorBodies.get(row.documentId),
+      after: row.content,
+    });
+    await syncPageLinks(tx, {
       documentId: row.documentId,
       before: priorBodies.get(row.documentId),
       after: row.content,

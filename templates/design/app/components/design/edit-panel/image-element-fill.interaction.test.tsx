@@ -7,12 +7,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
 }));
-vi.mock("@/components/ui/tooltip", () => ({
-  Tooltip: ({ children }: { children?: unknown }) => children as never,
-  TooltipTrigger: ({ children }: { children?: unknown }) => children as never,
-  TooltipContent: ({ children }: { children?: unknown }) => children as never,
-  TooltipProvider: ({ children }: { children?: unknown }) => children as never,
-}));
 
 import type { ElementInfo } from "../types";
 import { ImageElementFill } from "./image-element-fill";
@@ -67,7 +61,7 @@ const imageElement = {
 } as unknown as ElementInfo;
 
 describe("ImageElementFill adjustment sliders", () => {
-  it("keeps decorative track spans pointer-events-none and commits on lostpointercapture", () => {
+  it("commits an adjustment slider change once", () => {
     const onStyleChange = vi.fn();
     act(() => {
       root.render(
@@ -88,61 +82,19 @@ describe("ImageElementFill adjustment sliders", () => {
     });
 
     const thumb = document.body.querySelector<HTMLElement>(
-      '[role="slider"][aria-label="editPanel.labels.imageContrast"]',
+      'input[type="range"][aria-label="editPanel.labels.imageContrast"]',
     );
     expect(thumb).not.toBeNull();
     if (!thumb) throw new Error("Missing contrast slider thumb");
-    const sliderRoot = thumb.closest("span[dir]") as HTMLElement | null;
-    expect(sliderRoot).not.toBeNull();
-    if (!sliderRoot) throw new Error("Missing slider root");
-    const track = sliderRoot.firstElementChild as HTMLElement | null;
-    expect(track).not.toBeNull();
-    if (!track) throw new Error("Missing slider track");
-
-    const decorativeSpans = [
-      ...track.querySelectorAll<HTMLElement>("span"),
-      ...thumb.querySelectorAll<HTMLElement>("span"),
-    ];
-    expect(decorativeSpans.length).toBeGreaterThanOrEqual(3);
-    for (const decorative of decorativeSpans) {
-      expect(decorative.className).toContain("pointer-events-none");
-    }
-
-    let captured = false;
-    sliderRoot.setPointerCapture = vi.fn(() => {
-      captured = true;
-    });
-    sliderRoot.hasPointerCapture = vi.fn(() => captured);
-    sliderRoot.releasePointerCapture = vi.fn(() => {
-      captured = false;
-    });
-
+    // oracle-change: the image adjustment slider is a Base UI range input without decorative spans or pointer capture
+    thumb.focus();
+    const input = thumb.querySelector<HTMLInputElement>("input") ?? thumb;
     act(() => {
-      sliderRoot.dispatchEvent(
-        new PointerEvent("pointerdown", {
+      input.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "ArrowRight",
           bubbles: true,
           cancelable: true,
-          clientX: 150,
-          clientY: 8,
-          button: 0,
-          pointerId: 1,
-        }),
-      );
-      sliderRoot.dispatchEvent(
-        new PointerEvent("pointermove", {
-          bubbles: true,
-          cancelable: true,
-          clientX: 100,
-          clientY: 8,
-          button: 0,
-          pointerId: 1,
-        }),
-      );
-      captured = false;
-      sliderRoot.dispatchEvent(
-        new PointerEvent("lostpointercapture", {
-          bubbles: true,
-          pointerId: 1,
         }),
       );
     });
@@ -151,5 +103,78 @@ describe("ImageElementFill adjustment sliders", () => {
       ([, , opts]) => opts?.phase === "commit",
     );
     expect(commitCalls).toHaveLength(1);
+  });
+});
+
+describe("ImageElementFill opacity field", () => {
+  function typeIntoOpacity(input: HTMLInputElement, value: string) {
+    const setValue = Object.getOwnPropertyDescriptor(
+      HTMLInputElement.prototype,
+      "value",
+    )?.set;
+    if (!setValue) throw new Error("Missing HTMLInputElement value setter");
+    act(() => {
+      input.focus();
+      setValue.call(input, value);
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  }
+
+  function pressKey(input: HTMLInputElement, key: string) {
+    act(() => {
+      input.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true }));
+    });
+  }
+
+  it("Escape reverts a typed opacity without committing it", () => {
+    const onStyleChange = vi.fn();
+    act(() => {
+      root.render(
+        <ImageElementFill
+          element={imageElement}
+          onStyleChange={onStyleChange}
+        />,
+      );
+    });
+    const input = container.querySelector<HTMLInputElement>(
+      'input[aria-label="editPanel.labels.opacity"]',
+    );
+    expect(input).not.toBeNull();
+    if (!input) throw new Error("Missing opacity field");
+
+    typeIntoOpacity(input, "50");
+    pressKey(input, "Escape");
+
+    expect(onStyleChange).not.toHaveBeenCalled();
+    expect(
+      container.querySelector<HTMLInputElement>(
+        'input[aria-label="editPanel.labels.opacity"]',
+      )?.value,
+    ).toBe("100%");
+  });
+
+  it("Enter commits a typed opacity", () => {
+    const onStyleChange = vi.fn();
+    act(() => {
+      root.render(
+        <ImageElementFill
+          element={imageElement}
+          onStyleChange={onStyleChange}
+        />,
+      );
+    });
+    const input = container.querySelector<HTMLInputElement>(
+      'input[aria-label="editPanel.labels.opacity"]',
+    );
+    if (!input) throw new Error("Missing opacity field");
+
+    typeIntoOpacity(input, "50");
+    pressKey(input, "Enter");
+
+    expect(onStyleChange).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.anything(),
+      expect.objectContaining({ phase: "commit" }),
+    );
   });
 });

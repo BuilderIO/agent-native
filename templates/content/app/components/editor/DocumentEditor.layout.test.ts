@@ -17,6 +17,7 @@ import { cn } from "@/lib/utils";
 import {
   DOCUMENT_EDITOR_PAGE_TITLE_SIZE_CLASS_NAME,
   DOCUMENT_EDITOR_TITLE_CLASS_NAME,
+  documentEditorBodyClassName,
 } from "./document-editor-layout";
 import {
   adoptOwnConfirmedBases,
@@ -39,6 +40,7 @@ import {
   dismissDocumentCommentFocus,
   documentEditorLoadState,
   collabDocHasText,
+  commentCardBoundaryRect,
   documentTitleWidthChanged,
   documentEditorTitleRegionClassName,
   enqueueDocumentSave,
@@ -1426,6 +1428,50 @@ describe("document editor layout", () => {
       maxHeight: 468,
       placement: "above",
     });
+  });
+
+  it("keeps a comment card below a row preview's floating controls", () => {
+    const boundaryRect = commentCardBoundaryRect(
+      { top: 120, bottom: 820 },
+      { bottom: 164 },
+    );
+    expect(boundaryRect).toEqual({ top: 164, bottom: 820 });
+    expect(
+      positionAnchoredCommentCard({
+        anchorRect: { top: 560, bottom: 610, left: 100, right: 500 },
+        containerRect: {
+          top: -200,
+          bottom: 1600,
+          left: 0,
+          right: 600,
+          width: 600,
+        },
+        boundaryRect,
+        cardHeight: 480,
+      }),
+    ).toEqual({
+      left: 140,
+      top: 380,
+      width: 320,
+      maxHeight: 624,
+      placement: "above",
+    });
+    expect(
+      positionUnanchoredCommentCard({
+        containerRect: { top: -200, width: 600 },
+        boundaryRect,
+      }),
+    ).toMatchObject({ top: 380, maxHeight: 624 });
+  });
+
+  it("uses the scroller alone as the comment card boundary without floating controls", () => {
+    expect(commentCardBoundaryRect({ top: 120, bottom: 820 })).toEqual({
+      top: 120,
+      bottom: 820,
+    });
+    expect(
+      commentCardBoundaryRect({ top: 120, bottom: 820 }, { bottom: 40 }),
+    ).toEqual({ top: 120, bottom: 820 });
   });
   it("keeps a local-file editor mounted when its saved timestamp advances", () => {
     const key = (documentUpdatedAt: string) =>
@@ -2878,13 +2924,27 @@ describe("document editor layout", () => {
   it("keeps prose titles on the reading column", () => {
     expect(documentEditorTitleRegionClassName(false)).toContain("max-w-3xl");
     expect(documentEditorTitleRegionClassName(false)).toContain("pb-8");
+    expect(documentEditorTitleRegionClassName(false)).toContain("pt-3");
+    expect(documentEditorTitleRegionClassName(false)).toContain("sm:pt-14");
+  });
+
+  it("widens only a Full width page's title and text", () => {
+    expect(documentEditorTitleRegionClassName(false, "page", true)).toContain(
+      "max-w-none",
+    );
+    expect(
+      documentEditorTitleRegionClassName(false, "page", true),
+    ).not.toContain("max-w-3xl");
+    expect(documentEditorBodyClassName("page", true)).toContain("max-w-none");
+    expect(documentEditorBodyClassName("page")).toContain("max-w-3xl");
+    expect(documentEditorBodyClassName("preview", true)).toContain("max-w-3xl");
   });
 
   // oracle-change: removed an absence test for the collection starter button that #7138 deleted; nothing renders it and no string for it remains.
 
   it("gives database pages a wider database surface", () => {
     expect(documentEditorTitleRegionClassName(true)).toContain("max-w-none");
-    expect(documentEditorTitleRegionClassName(true)).toContain("pt-14");
+    expect(documentEditorTitleRegionClassName(true)).toContain("pt-3");
     expect(documentEditorTitleRegionClassName(true)).toContain("sm:pt-7");
     expect(documentEditorTitleRegionClassName(true)).toContain("pb-2");
     expect(documentEditorDatabaseRegionClassName()).toContain("max-w-none");

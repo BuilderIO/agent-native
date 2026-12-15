@@ -453,6 +453,8 @@ describe("browser analytics pageviews", () => {
     expect(analyticsCalls).toHaveLength(2);
     const [url, init] = analyticsCalls[0];
     expect(url).toBe("https://analytics.example.test/track");
+    expect(init).toMatchObject({ credentials: "omit", keepalive: true });
+    expect(navigator.sendBeacon).not.toHaveBeenCalled();
     const body = JSON.parse(String(init.body));
     expect(body).toMatchObject({
       publicKey: "anpk_test",
@@ -2028,7 +2030,9 @@ describe("browser analytics pageviews", () => {
   });
 
   it("links the open chat thread on a first-party exception, and leaves one outside a thread alone", async () => {
-    installBrowser("https://mail.agent-native.com/inbox?thread=thr_9&token=s");
+    installBrowser(
+      "https://mail.agent-native.com/inbox?agentThread=thr_9&token=s",
+    );
     const { analyticsCalls } = installFetch();
     const { captureException, configureTracking } = await freshAnalytics();
 
@@ -2061,7 +2065,7 @@ describe("browser analytics pageviews", () => {
       phase: "render",
       failureContext: {
         threadId: "thr_9",
-        threadUrl: "https://mail.agent-native.com/?thread=thr_9",
+        threadUrl: "https://mail.agent-native.com/?agentThread=thr_9",
       },
     });
     expect(JSON.stringify(exceptions)).not.toContain("token=s");

@@ -26,11 +26,13 @@ vi.mock(
 import { captureException } from "@agent-native/core/client/analytics";
 import { recoverFromStaleChunkError } from "@agent-native/core/client/route-chunk-recovery";
 
+import { setAgentKitControlsRoute } from "../../design-system/agentkit-controls-route.js";
 import {
   ErrorBoundary,
   isExpectedRouteNotFound,
   resolveErrorBoundaryThemeClass,
 } from "./ErrorBoundary.js";
+import { ErrorStateBaseUi } from "./ErrorStateBaseUi.js";
 
 describe("rendered error boundary", () => {
   let consoleError: ReturnType<typeof vi.spyOn>;
@@ -173,6 +175,58 @@ describe("rendered error boundary", () => {
     await waitFor(() =>
       expect(captureException).toHaveBeenCalledWith(error, expect.anything()),
     );
+  });
+
+  describe("on Base UI controls", () => {
+    beforeEach(() => setAgentKitControlsRoute("base-ui"));
+    afterEach(() => setAgentKitControlsRoute(undefined));
+
+    it("orders the actions with the primary on the right and keeps the stack behind Details", async () => {
+      const error = new TypeError("Synthetic internal failure");
+      renderError(error);
+      await screen.findByText("Something went wrong");
+      expect(document.querySelector(".empty")).not.toBeNull();
+      const names = [...document.querySelectorAll("main a, main button")]
+        .map((node) => node.textContent)
+        .filter((name) => name && name !== "Details");
+      expect(names).toEqual(["Send feedback", "Go home", "Open GitHub issue"]);
+      const details = screen.getByRole("button", { name: "Details" });
+      expect(details.getAttribute("aria-expanded")).toBe("false");
+      expect(screen.getByRole("button", { name: "Copy details" })).toBeTruthy();
+    });
+
+    it("shows a copyable error id instead of a stack outside development", () => {
+      render(
+        <ErrorStateBaseUi
+          title="Something went wrong"
+          details="An unexpected error occurred."
+          status={null}
+          isNotFound={false}
+          labels={{
+            goHome: "Go home",
+            sendFeedback: "Send feedback",
+            feedbackPlaceholder: "",
+            openGitHubIssue: "Open GitHub issue",
+            details: "Details",
+            copyDetails: "Copy details",
+            copied: "Copied",
+            recoveryHint: "Reload.",
+            errorId: "Error ID",
+          }}
+        />,
+      );
+      expect(screen.queryByRole("button", { name: "Details" })).toBeNull();
+      expect(document.querySelector("pre")).toBeNull();
+      expect(screen.getByText(/Error ID/)).toBeTruthy();
+      expect(screen.getByRole("button", { name: "Copy details" })).toBeTruthy();
+    });
+
+    it("drops feedback and the issue link on a missing page", async () => {
+      renderError(new Response("Missing", { status: 404 }));
+      await screen.findByText("Page not found");
+      expect(screen.queryByRole("link", { name: /github/i })).toBeNull();
+      expect(screen.getByRole("link", { name: "Go home" })).toBeTruthy();
+    });
   });
 });
 

@@ -7,6 +7,7 @@ import {
   type OtherPresence,
 } from "@agent-native/core/client/collab";
 import { useLab } from "@agent-native/core/client/labs";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { resolveSourceCapabilities } from "@shared/capability-resolver";
 import {
   buildCodeLayerProjection,
@@ -27,19 +28,19 @@ import { isRunningAppSourceType } from "@shared/source-mode";
 import { normalizeDesignSourceType } from "@shared/source-mode";
 import { useTheme } from "next-themes";
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
-import { toast } from "sonner";
-import * as Y from "yjs";
 
 import { componentInstanceHasLocalOverrides } from "@/components/design/edit-panel/component-section";
 import { findCanvasIframeForScreen } from "@/components/design/multi-screen/iframe-targeting";
 
+import { useAnStudioEnabled } from "../../../lib/an-studio";
 import {
   bridgeSourceIdForCodeLayerNode,
   codeLayerSelectorAliases,
   resolveSelectedCodeLayerNode,
 } from "../code-layer-state";
 import type { RuntimeLayerSnapshot } from "../command-types";
-import { isRadixOverlayOpen } from "../dom-guards";
+import { ContentUndoManager } from "../content-undo-manager";
+import { hasOpenOverlay, OVERLAY_STATE_ATTRIBUTES } from "../dom-guards";
 import { LOCAL_EDIT_ORIGIN } from "../editor-session";
 import {
   isStandaloneHttpUrl,
@@ -332,7 +333,7 @@ export function useEditorLiveEditsAndPresence({
       return;
     }
     const ytext = ydoc.getText("content");
-    const um = new Y.UndoManager(ytext, {
+    const um = new ContentUndoManager(ytext, {
       trackedOrigins: new Set([LOCAL_EDIT_ORIGIN]),
       captureTimeout: 800,
     });
@@ -460,15 +461,11 @@ export function useEditorLiveEditsAndPresence({
     };
   }, []);
   useEffect(() => {
-    const ATTR = "data-radix-popper-content-wrapper";
     // Every editor commit mutates the body; setting an unchanged value here
     // still re-renders the editor, which mutates the body again.
     let open: boolean | null = null;
     const update = () => {
-      const wrappers = document.body.querySelectorAll(`[${ATTR}]`);
-      const next = Array.from(wrappers).some((wrapper) =>
-        isRadixOverlayOpen(wrapper),
-      );
+      const next = hasOpenOverlay();
       if (next === open) return;
       open = next;
       setInspectorPopoverOpen(next);
@@ -478,7 +475,7 @@ export function useEditorLiveEditsAndPresence({
       childList: true,
       subtree: true,
       attributes: true,
-      attributeFilter: ["data-state"],
+      attributeFilter: OVERLAY_STATE_ATTRIBUTES,
     });
     update();
     return () => observer.disconnect();
@@ -814,6 +811,13 @@ export function useEditorLiveEditsAndPresence({
     },
     [followingEmail, stopFollowing],
   );
+  const startFollowing = useCallback((email: string) => {
+    setFollowingEmail(email);
+  }, []);
+  const clearFollowing = useCallback(() => {
+    setFollowingEmail(null);
+    stopFollowing();
+  }, [stopFollowing]);
   useEffect(() => {
     if (!initialGenerationChromeLimited) return;
     setActiveLeftPanel("agent");
@@ -858,8 +862,10 @@ export function useEditorLiveEditsAndPresence({
   const handleDesignStateSelect = useCallback(
     (stateId: string | null, row?: DesignStatePreviewRow) => {
       if (isStandaloneHttpUrl(activeContent)) {
-        toast.error(t("designEditor.toasts.designStateLiveScreen"), {
-          duration: 5000,
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.designStateLiveScreen"),
+          timeout: 5000,
         });
         return;
       }
@@ -913,7 +919,9 @@ export function useEditorLiveEditsAndPresence({
     setBuilderHostConfirmed(true);
   }, [fusionApp?.source]);
 
-  const fullAppBuildingEnabled = useLab(FULL_APP_BUILDING_LAB);
+  const anStudioEnabled = useAnStudioEnabled();
+  const fullAppBuildingEnabled =
+    useLab(FULL_APP_BUILDING_LAB) || anStudioEnabled;
 
   const designFusionUrl = useMemo(() => {
     const raw = (designDataJson as { fusionUrl?: unknown }).fusionUrl;
@@ -925,6 +933,9 @@ export function useEditorLiveEditsAndPresence({
   const fusionAppStarting = Boolean(
     fullAppBuildingEnabled && canEditDesign && fusionApp?.status === "building",
   );
+  const fusionRunReloadNonce = fusionApp?.lastRunFinishedAt
+    ? Date.parse(fusionApp.lastRunFinishedAt)
+    : 0;
 
   const handleActiveRuntimeLayerSnapshot = useCallback(
     (snapshot: RuntimeLayerSnapshot) => {
@@ -1163,6 +1174,8 @@ export function useEditorLiveEditsAndPresence({
     overviewRecentEditsForOverlays,
     followingEmail,
     handleAvatarClick,
+    startFollowing,
+    clearFollowing,
     initialGenerationChromeLimited,
     durableLockedLayerCount,
     activeProjectionContent,
@@ -1180,8 +1193,10 @@ export function useEditorLiveEditsAndPresence({
     sourceCapabilities,
     fusionApp,
     fullAppBuildingEnabled,
+    anStudioEnabled,
     designFusionUrl,
     fusionAppStarting,
+    fusionRunReloadNonce,
     handleActiveRuntimeLayerSnapshot,
     handleActiveRuntimeVerificationSnapshot,
     selectedComponentNodeId,

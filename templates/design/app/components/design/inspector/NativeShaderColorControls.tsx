@@ -1,4 +1,5 @@
 import { useT } from "@agent-native/core/client/i18n";
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
 import {
   formatDisplayP3Css,
   gamutOf,
@@ -6,7 +7,10 @@ import {
   linearToSrgbTriple,
   mapToGamut,
   parseWideColor,
-} from "@shared/color-spaces";
+} from "@agent-native/toolkit/ui/base-ui/color-spaces";
+import { ColorSwatch } from "@agent-native/toolkit/ui/base-ui/color-swatch";
+import { GradientPane } from "@agent-native/toolkit/ui/base-ui/gradient-pane";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import { parseCssColorExtended, rgbaToCss } from "@shared/color-utils";
 import type {
   EffectColor,
@@ -15,12 +19,9 @@ import type {
 } from "@shared/native-effects";
 import { useRef, useState } from "react";
 
-import { cn } from "@/lib/utils";
-
 import { ColorValueField, OpacityValueField } from "./color-picker-fields";
 import type { RenderNestedColorPicker } from "./color-picker-nested";
-import { swatchStyle } from "./color-picker-swatch";
-import { GradientEditor, type GradientValue } from "./GradientEditor";
+import { useGradientPaneLabels } from "./gradient-pane-labels";
 
 type ColorProperty = Extract<
   EffectProperty,
@@ -104,9 +105,6 @@ export function nativeEffectColorFromCss(
   };
 }
 
-const FIELD =
-  "flex h-7 min-w-0 items-center rounded-md bg-[var(--design-editor-control-bg)]";
-
 export function NativeShaderColorControls({
   label,
   property,
@@ -117,6 +115,7 @@ export function NativeShaderColorControls({
   renderColorPicker,
 }: NativeShaderColorControlsProps) {
   const t = useT();
+  const gradientLabels = useGradientPaneLabels();
   const [pickerAnchor, setPickerAnchor] = useState<HTMLElement | null>(null);
   const [selectedStopIdState, setSelectedStopId] = useState<string | null>(
     null,
@@ -138,15 +137,18 @@ export function NativeShaderColorControls({
     };
     return (
       <>
-        <div className={cn(FIELD, "w-44 gap-2 px-1.5")}>
-          <button
+        <div className="flex w-44 min-w-0 items-center gap-2 rounded-control bg-fill-neutral">
+          <IconButton
             type="button"
+            variant="ghost"
+            color="gray"
+            size="sm"
             aria-label={t("editPanel.colorPicker.editStopColor")}
             disabled={disabled || !renderColorPicker}
             onClick={(event) => setPickerAnchor(event.currentTarget)}
-            className="size-4 shrink-0 rounded-[3px] border border-border/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default"
-            style={swatchStyle(css)}
-          />
+          >
+            <ColorSwatch size="sm" value={css} />
+          </IconButton>
           <ColorValueField
             css={css}
             ariaLabel={t("editPanel.colorPicker.stopColor")}
@@ -161,9 +163,9 @@ export function NativeShaderColorControls({
             className="w-8 shrink-0 text-right"
             onCommit={(next) => apply(next, true)}
           />
-          <span className="-ml-1 shrink-0 pr-1.5 !text-[11px] text-muted-foreground">
+          <Text as="span" textStyle="caption" color="gray">
             {"%" /* i18n-ignore */}
-          </span>
+          </Text>
         </div>
         {pickerAnchor
           ? renderColorPicker?.({
@@ -202,13 +204,14 @@ export function NativeShaderColorControls({
       selectedStopIdState && stopIds.includes(selectedStopIdState)
         ? selectedStopIdState
         : (stopIds[0] ?? "ramp-empty");
-    const gradientValue: GradientValue = { kind: "linear", angle: 0, stops };
+    const gradientValue = { kind: "linear" as const, angle: 0, stops };
 
     return (
-      <GradientEditor
+      <GradientPane
+        labels={gradientLabels}
         value={gradientValue}
         selectedStopId={selectedStopId}
-        onSelectStop={(id) => {
+        onSelectedStopChange={(id) => {
           if (editorStopIdsRef.current.includes(id)) setSelectedStopId(id);
         }}
         stopsOnly
@@ -261,13 +264,14 @@ export function NativeShaderColorControls({
     selectedStopIdState && stopIds.includes(selectedStopIdState)
       ? selectedStopIdState
       : (stopIds[0] ?? "palette-empty");
-  const gradientValue: GradientValue = { kind: "linear", angle: 0, stops };
+  const gradientValue = { kind: "linear" as const, angle: 0, stops };
 
   return (
-    <GradientEditor
+    <GradientPane
+      labels={gradientLabels}
       value={gradientValue}
       selectedStopId={selectedStopId}
-      onSelectStop={(id) => {
+      onSelectedStopChange={(id) => {
         if (editorStopIdsRef.current.includes(id)) setSelectedStopId(id);
       }}
       paletteMode

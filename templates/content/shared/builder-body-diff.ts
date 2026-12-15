@@ -32,8 +32,14 @@ const DIFF_TIMEOUT_SECONDS = 0.25;
 
 type FlatLine = { kind: BuilderBodyDiffLine["kind"]; text: string };
 
-function normalizeBody(value: string | null | undefined) {
-  return (value ?? "").replace(/\r\n/g, "\n").trim();
+function normalizeBody(
+  value: string | null | undefined,
+  preserveIndentation: boolean,
+) {
+  const body = (value ?? "").replace(/\r\n/g, "\n");
+  return preserveIndentation
+    ? body.replace(/^(?:[ \t]*\n)+/, "").trimEnd()
+    : body.trim();
 }
 
 function flatLines(before: string, after: string): FlatLine[] {
@@ -150,9 +156,7 @@ function clipLine(
   };
 }
 
-function markedRun(changed: FlatLine[]): BuilderBodyDiffLine[] {
-  const visible = changed.filter((line) => line.text.trim());
-  const run = visible.length > 0 ? visible : changed;
+function changedSpans(run: FlatLine[]) {
   const removed = run.filter((line) => line.kind === "removed");
   const added = run.filter((line) => line.kind === "added");
   const ranges = new Map<FlatLine, { from: number; to: number }>();
@@ -166,18 +170,69 @@ function markedRun(changed: FlatLine[]): BuilderBodyDiffLine[] {
     ranges.set(before, { from: prefix, to: before.text.length - suffix });
     ranges.set(after, { from: prefix, to: after.text.length - suffix });
   }
+  return { removed, added, ranges };
+}
+
+function markedRun(changed: FlatLine[]): BuilderBodyDiffLine[] {
+  const visible = changed.filter((line) => line.text.trim());
+  const { removed, added, ranges } = changedSpans(
+    visible.length > 0 ? visible : changed,
+  );
   return [...removed, ...added].map((line) => ({
     kind: line.kind,
     ...clipLine(line.text, ranges.get(line)),
   }));
 }
 
+export function lineDiff(before: string, after: string): BuilderBodyDiffLine[] {
+  const lines: BuilderBodyDiffLine[] = [];
+  let run: FlatLine[] = [];
+  const endRun = () => {
+    const { ranges } = changedSpans(run.filter((line) => line.text.trim()));
+    for (const kind of ["removed", "added"] as const) {
+      for (const line of run) {
+        if (line.kind !== kind) continue;
+        const range = ranges.get(line);
+        lines.push(
+          range
+            ? {
+                kind,
+                text: line.text,
+                changedFrom: range.from,
+                changedTo: range.to,
+              }
+            : { kind, text: line.text },
+        );
+      }
+    }
+    run = [];
+  };
+  for (const line of flatLines(before, after)) {
+    if (line.kind !== "same") {
+      run.push(line);
+      continue;
+    }
+    endRun();
+    lines.push({ kind: "same", text: line.text });
+  }
+  endRun();
+  return lines;
+}
+
 export function builderBodyLineDiff(
   current: string | null | undefined,
   proposed: string | null | undefined,
+  options: {
+    maxHunks?: number;
+    maxHunkLines?: number;
+    preserveIndentation?: boolean;
+  } = {},
 ): BuilderBodyDiff | null {
-  const before = normalizeBody(current);
-  const after = normalizeBody(proposed);
+  const maxHunks = options.maxHunks ?? MAX_HUNKS;
+  const maxHunkLines = options.maxHunkLines ?? MAX_HUNK_LINES;
+  const preserveIndentation = options.preserveIndentation ?? false;
+  const before = normalizeBody(current, preserveIndentation);
+  const after = normalizeBody(proposed, preserveIndentation);
   if (before === after) return null;
 
   const lines = flatLines(before, after);
@@ -200,7 +255,7 @@ export function builderBodyLineDiff(
   }
 
   const hunks: BuilderBodyDiffHunk[] = merged
-    .slice(0, MAX_HUNKS)
+    .slice(0, maxHunks)
     .map((range) => {
       const from = contextEdge(lines, range.start, -1, CONTEXT_LINES);
       const to = contextEdge(lines, range.end, 1, CONTEXT_LINES);
@@ -221,14 +276,14 @@ export function builderBodyLineDiff(
       }
       if (run.length > 0) hunkLines.push(...markedRun(run));
       return {
-        lines: hunkLines.slice(0, MAX_HUNK_LINES),
-        omittedLineCount: Math.max(0, hunkLines.length - MAX_HUNK_LINES),
+        lines: hunkLines.slice(0, maxHunkLines),
+        omittedLineCount: Math.max(0, hunkLines.length - maxHunkLines),
       };
     });
 
   return {
     hunks,
-    omittedHunkCount: Math.max(0, merged.length - MAX_HUNKS),
+    omittedHunkCount: Math.max(0, merged.length - maxHunks),
     addedLineCount: lines.filter(
       (line) => line.kind === "added" && line.text.trim(),
     ).length,

@@ -28,6 +28,7 @@ import {
 } from "../server/local-dev-identity.js";
 import { FRAMEWORK_INTERNAL_ROUTE_PREFIX } from "../shared/framework-route-prefix.js";
 import {
+  buildConnectAgentLlmsTxt,
   buildMcpInstallLink,
   derivedMcpServerBaseName,
   getMcpConnectGuides,
@@ -80,11 +81,11 @@ const DEVICE_POLL_INTERVAL_S = 3;
 const USER_CODE_RE = /^[A-Z2-7]{4}-[A-Z2-7]{4}$/;
 
 export interface McpConnectRouteOptions {
-  appId?: string;
-  appName?: string;
-  serverName?: string;
+  appId?: string | undefined;
+  appName?: string | undefined;
+  serverName?: string | undefined;
   /** False when only the identity route is mounted (`mcp.connect: false`). */
-  connect?: boolean;
+  connect?: boolean | undefined;
 }
 
 function json(body: unknown, status = 200): Response {
@@ -430,16 +431,10 @@ function mcpResourceUrl(appUrl: string): string {
   return `${appUrl}${MCP_PUBLIC_ROUTE_PREFIX}`;
 }
 
-function agentNativeMarkSvg(className: string, gradientId: string): string {
+function agentNativeMarkSvg(className: string): string {
   return `<svg class="${className}" width="114" height="66" viewBox="0 0 114 66" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-  <path d="M24.5537 65.7695H0L15.0859 39.4619L37.708 0L60.4912 39.4619H39.6396L24.5537 65.7695Z" fill="white"/>
-  <path d="M89.446 0H114L76.2921 65.7704H51.7383L89.446 0Z" fill="url(#${gradientId})"/>
-  <defs>
-    <linearGradient id="${gradientId}" x1="101.702" y1="67.4791" x2="113.672" y2="-37.4275" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#00B5FF"/>
-      <stop offset="1" stop-color="#48FFE4"/>
-    </linearGradient>
-  </defs>
+  <path d="M24.5537 65.7695H0L15.0859 39.4619L37.708 0L60.4912 39.4619H39.6396L24.5537 65.7695Z" fill="currentColor"/>
+  <path d="M89.446 0H114L76.2921 65.7704H51.7383L89.446 0Z" fill="currentColor"/>
 </svg>`;
 }
 
@@ -546,10 +541,7 @@ function renderConnectPage(params: {
   const connectTemplateValues = { appName, appUrl, mcpUrl, serverId };
   const localize = (message: string) =>
     escapeHtml(interpolateMcpConnectTemplate(message, connectTemplateValues));
-  const flowMarkSvg = agentNativeMarkSvg(
-    "flow-mark",
-    "agent-native-connect-flow-gradient",
-  );
+  const flowMarkSvg = agentNativeMarkSvg("flow-mark");
   const flowTerminalSvg = tablerTerminalSvg("flow-terminal");
   const safeUserCode =
     userCode && USER_CODE_RE.test(userCode) ? escapeHtml(userCode) : "";
@@ -1536,6 +1528,22 @@ export async function handleMcpConnect(
       return json({ error: "Method not allowed" }, 405);
     }
     return json(resolveIdentity());
+  }
+
+  if (sub === "/llms.txt") {
+    if (method !== "GET" && method !== "HEAD") {
+      return json({ error: "Method not allowed" }, 405);
+    }
+    const body =
+      method === "HEAD" ? null : buildConnectAgentLlmsTxt(resolveIdentity());
+    return new Response(body, {
+      status: 200,
+      headers: {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Cache-Control": "public, max-age=300",
+        "Access-Control-Allow-Origin": "*",
+      },
+    });
   }
 
   if (sub === "/token") {

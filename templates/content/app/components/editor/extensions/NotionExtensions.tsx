@@ -1280,7 +1280,11 @@ function ToggleView({ node, editor, getPos }: NodeViewProps) {
             className="content-toggle__summary"
           />
         ) : (
-          <span className="content-toggle__summary" contentEditable={false}>
+          <span
+            className="content-toggle__summary"
+            contentEditable={false}
+            data-suggesting-read-only={suggesting || undefined}
+          >
             {summary || TOGGLE_SUMMARY_PLACEHOLDER}
           </span>
         )}
@@ -2292,7 +2296,10 @@ function CalloutView({ editor, getPos, node, extension }: NodeViewProps) {
     >
       <div data-notion-callout-icon="true" contentEditable={false}>
         {isSuggestingEdits(editor.state) ? (
-          <span className="flex size-9 shrink-0 items-center justify-center">
+          <span
+            className="flex size-9 shrink-0 items-center justify-center"
+            data-suggesting-read-only="true"
+          >
             <ContentIcon value={icon} size={22} />
           </span>
         ) : (

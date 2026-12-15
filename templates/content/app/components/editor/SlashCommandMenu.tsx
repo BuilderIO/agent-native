@@ -4,7 +4,10 @@ import {
   useLabStates,
 } from "@agent-native/core/client/labs";
 import { useSendToAgentChat } from "@agent-native/toolkit/app/chat";
-import type { CreateInlineDatabaseResponse } from "@shared/api";
+import type {
+  ContentDatabaseSummary,
+  CreateInlineDatabaseResponse,
+} from "@shared/api";
 import { INTERACTIVE_HTML_LANGUAGE } from "@shared/interactive-html-language";
 import {
   CONTENT_SLASH_ADVANCED_CODE,
@@ -12,6 +15,10 @@ import {
   CONTENT_SLASH_LAYOUTS,
   CONTENT_SLASH_VISUALS,
 } from "@shared/labs";
+import {
+  LINKED_COLLECTION_BLOCK_TYPE,
+  linkedCollectionBlockRaw,
+} from "@shared/linked-collection-block";
 import { renderMathToHtml } from "@shared/math-rendering";
 import { collapseExactRepeatedNfm, docToNfm, type PMNode } from "@shared/nfm";
 import { serializeRegistryBlockToMdx } from "@shared/nfm-registry";
@@ -21,7 +28,7 @@ import {
   IconSquareRoot2,
 } from "@tabler/icons-react";
 import type { NodeType } from "@tiptap/pm/model";
-import { TextSelection } from "@tiptap/pm/state";
+import { TextSelection, type Transaction } from "@tiptap/pm/state";
 import { Editor, type JSONContent } from "@tiptap/react";
 import { yUndoPluginKey } from "@tiptap/y-tiptap";
 import React, {
@@ -64,7 +71,14 @@ import {
   type TurnIntoTarget,
 } from "./block-actions";
 import { TOGGLE_TITLE_NODE } from "./extensions/NotionExtensions";
+import { useFormCanvas } from "./form-canvas/form-canvas-context";
+import { formQuestionKindLabel } from "./form-canvas/form-kind-labels";
+import {
+  buildFormSlashItems,
+  formPageAskedPropertyIds,
+} from "./form-canvas/form-slash-items";
 import { createImagePickerId } from "./image-upload";
+import { LinkedCollectionPicker } from "./LinkedCollectionPicker";
 import { buildLocalComponentSlashItems } from "./localComponentSlashItems";
 import { MathRenderer } from "./MathRenderer";
 import {
@@ -95,25 +109,40 @@ interface EditorMenuPosition {
   top?: number;
   bottom?: number;
   left: number;
+  maxHeight?: number;
 }
 
 const SLASH_MENU_PREFERRED_HEIGHT = 360;
 const SLASH_MENU_GAP = 4;
+const SLASH_MENU_VIEWPORT_MARGIN = 16;
 
 export function getSlashMenuVerticalPosition(
   anchor: { top: number; bottom: number },
   container: { top: number; bottom: number },
   viewportHeight: number,
-): Pick<EditorMenuPosition, "top" | "bottom"> {
+): Pick<EditorMenuPosition, "top" | "bottom" | "maxHeight"> {
   const spaceBelow = viewportHeight - anchor.bottom;
   const spaceAbove = anchor.top;
-  if (spaceBelow < SLASH_MENU_PREFERRED_HEIGHT && spaceAbove > spaceBelow) {
+  const opensAbove =
+    spaceBelow < SLASH_MENU_PREFERRED_HEIGHT && spaceAbove > spaceBelow;
+  const maxHeight = Math.max(
+    0,
+    Math.min(
+      SLASH_MENU_PREFERRED_HEIGHT,
+      (opensAbove ? spaceAbove : spaceBelow) -
+        SLASH_MENU_GAP -
+        SLASH_MENU_VIEWPORT_MARGIN,
+    ),
+  );
+  if (opensAbove) {
     return {
       bottom: container.bottom - anchor.top + SLASH_MENU_GAP,
+      maxHeight,
     };
   }
   return {
     top: anchor.bottom - container.top + SLASH_MENU_GAP,
+    maxHeight,
   };
 }
 
@@ -576,6 +605,25 @@ export function inlineDatabaseBlockContent(
   };
 }
 
+export function linkedCollectionBlockContent(
+  collection: Pick<ContentDatabaseSummary, "databaseId" | "documentId">,
+  blockId = `${LINKED_COLLECTION_BLOCK_TYPE}-${crypto.randomUUID()}`,
+) {
+  return {
+    type: "registryBlock",
+    attrs: {
+      blockType: LINKED_COLLECTION_BLOCK_TYPE,
+      blockId,
+      title: null,
+      summary: null,
+      __raw: linkedCollectionBlockRaw(blockId, {
+        databaseId: collection.databaseId,
+        databaseDocumentId: collection.documentId,
+      }),
+    },
+  };
+}
+
 export function insertInlineDatabaseBlock(
   editor: Editor,
   block: CreateInlineDatabaseResponse["block"],
@@ -994,6 +1042,26 @@ export function SlashCommandMenu({
   );
   const [equationLatex, setEquationLatex] = useState("");
   const equationInputRef = useRef<HTMLTextAreaElement>(null);
+  const [linkedViewDraft, setLinkedViewDraft] = useState<{
+    position: EditorMenuPosition;
+  } | null>(null);
+  const linkedViewRangeRef = useRef<{ from: number; to: number } | null>(null);
+  useEffect(() => {
+    if (!linkedViewDraft) return;
+    const mapRange = ({ transaction }: { transaction: Transaction }) => {
+      const range = linkedViewRangeRef.current;
+      if (!range || !transaction.docChanged) return;
+      linkedViewRangeRef.current = {
+        from: transaction.mapping.map(range.from),
+        to: transaction.mapping.map(range.to, -1),
+      };
+    };
+    editor.on("transaction", mapRange);
+    return () => {
+      editor.off("transaction", mapRange);
+    };
+  }, [editor, linkedViewDraft]);
+  const slashDraftOpen = linkedViewDraft !== null || equationDraft !== null;
   const equationResult = useMemo(
     () => renderMathToHtml(equationLatex, equationDraft?.displayMode ?? false),
     [equationDraft?.displayMode, equationLatex],
@@ -1408,6 +1476,58 @@ export function SlashCommandMenu({
     t,
   ]);
 
+  const linkedViewCommand: CommandItem = {
+    title: t("editor.slash.linkedView"),
+    description: t("editor.slash.linkedViewDescription"),
+    searchText: "linked view collection database embed existing",
+    preserveSlashRange: true,
+    action: (_editor, { slashRange }) => {
+      if (!slashRange) return;
+      linkedViewRangeRef.current = slashRange;
+      setLinkedViewDraft({
+        position: position ?? getSelectionMenuPosition(),
+      });
+    },
+  };
+
+  const takeLinkedViewRange = useCallback(() => {
+    const range = linkedViewRangeRef.current;
+    linkedViewRangeRef.current = null;
+    setLinkedViewDraft(null);
+    if (!range) return null;
+    const holdsSlashCommand =
+      range.from < range.to &&
+      editor.state.doc.textBetween(range.from, range.to, "\n").startsWith("/");
+    return holdsSlashCommand ? range : { from: range.from, to: range.from };
+  }, [editor]);
+
+  const cancelLinkedView = useCallback(() => {
+    const range = takeLinkedViewRange();
+    if (range && range.from < range.to) {
+      editor.chain().focus().deleteRange(range).run();
+    } else {
+      editor.commands.focus();
+    }
+  }, [editor, takeLinkedViewRange]);
+
+  const insertLinkedView = useCallback(
+    (collection: ContentDatabaseSummary) => {
+      const range = takeLinkedViewRange();
+      if (!range) return;
+      const inserted = editor
+        .chain()
+        .focus()
+        .insertContentAt(range, linkedCollectionBlockContent(collection))
+        .run();
+      if (!inserted) {
+        toast.error(t("empty.genericError"));
+        return;
+      }
+      void onDraftCommitted?.();
+    },
+    [editor, onDraftCommitted, t, takeLinkedViewRange],
+  );
+
   const equationCommands: CommandItem[] = isTurnInto
     ? []
     : [
@@ -1450,6 +1570,48 @@ export function SlashCommandMenu({
           }) as unknown as CommandItem[]),
     [isTurnInto, labs, notionPageId],
   );
+  const formCanvas = useFormCanvas();
+  const formPage =
+    formCanvas?.mode === "edit" &&
+    formCanvas.canEdit &&
+    !!documentId &&
+    formCanvas.form?.pageDocumentId === documentId
+      ? formCanvas
+      : null;
+  const formSlashItems = useMemo(
+    () =>
+      isOpen && formPage && !isTurnInto && !directoryWidgetEditing
+        ? buildFormSlashItems({
+            columns: formPage.columns,
+            asked: formPageAskedPropertyIds(editor.state.doc),
+            kindLabel: (kind) => formQuestionKindLabel(t, kind),
+            questionLabel: t("formCanvas.slashQuestionDescription"),
+            searchWords: t("formCanvas.slashSearch"),
+            prepareQuestion: formPage.prepareQuestion,
+          })
+        : [],
+    [directoryWidgetEditing, editor, formPage, isOpen, isTurnInto, t],
+  );
+  const formQuestionCommands = formSlashItems
+    .filter((item) => item.group === "questions")
+    .map(
+      (item): CommandItem => ({
+        title: item.title,
+        description: item.description,
+        searchText: item.searchText,
+        action: (target) => item.action(target),
+      }),
+    );
+  const formColumnCommands = formSlashItems
+    .filter((item) => item.group === "columns")
+    .map(
+      (item): CommandItem => ({
+        title: item.title,
+        description: item.description,
+        searchText: item.searchText,
+        action: (target) => item.action(target),
+      }),
+    );
   const localComponentCommands = useMemo<CommandItem[]>(
     () =>
       isTurnInto
@@ -1476,7 +1638,12 @@ export function SlashCommandMenu({
   );
   const pageCommands = isTurnInto
     ? []
-    : [pageCommand, inlineCollectionCommand, fullPageCollectionCommand];
+    : [
+        pageCommand,
+        inlineCollectionCommand,
+        fullPageCollectionCommand,
+        linkedViewCommand,
+      ];
   const mediaCommands = isTurnInto
     ? []
     : [imageCommand, videoCommand, audioCommand];
@@ -1520,6 +1687,18 @@ export function SlashCommandMenu({
   const availableCheckCommands = directoryWidgetEditing
     ? []
     : slashCommandsForMode(checkCommands, suggesting);
+  const availableFormQuestionCommands = slashCommandsForMode(
+    formQuestionCommands,
+    suggesting,
+  );
+  const availableFormColumnCommands = slashCommandsForMode(
+    formColumnCommands,
+    suggesting,
+  );
+  const filteredFormQuestionCommands =
+    availableFormQuestionCommands.filter(commandMatchesQuery);
+  const filteredFormColumnCommands =
+    availableFormColumnCommands.filter(commandMatchesQuery);
   const filteredAiCommands = availableAiCommands.filter(commandMatchesQuery);
   const filteredBlockCommands =
     availableBlockCommands.filter(commandMatchesQuery);
@@ -1534,6 +1713,8 @@ export function SlashCommandMenu({
   const filteredCheckCommands =
     availableCheckCommands.filter(commandMatchesQuery);
   const allCommands = [
+    ...availableFormQuestionCommands,
+    ...availableFormColumnCommands,
     ...availableAiCommands,
     ...availableBlockCommands,
     ...availableRegistryCommands,
@@ -1543,6 +1724,8 @@ export function SlashCommandMenu({
     ...availableCheckCommands,
   ];
   const filteredCommands = [
+    ...filteredFormQuestionCommands,
+    ...filteredFormColumnCommands,
     ...filteredAiCommands,
     ...filteredBlockCommands,
     ...filteredRegistryCommands,
@@ -1604,6 +1787,7 @@ export function SlashCommandMenu({
     if (!editor) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (slashDraftOpen) return;
       if (
         !isOpen &&
         e.key === "Enter" &&
@@ -1694,6 +1878,7 @@ export function SlashCommandMenu({
     document.addEventListener("keydown", handleKeyDown, true);
     return () => document.removeEventListener("keydown", handleKeyDown, true);
   }, [
+    slashDraftOpen,
     isOpen,
     activeIndex,
     filteredCommands,
@@ -1814,7 +1999,7 @@ export function SlashCommandMenu({
   return (
     <>
       {/* Slash command menu */}
-      {isOpen && position && filteredCommands.length > 0 && (
+      {isOpen && position && filteredCommands.length > 0 && !slashDraftOpen && (
         <div
           ref={menuRef}
           className={cn(
@@ -1826,7 +2011,7 @@ export function SlashCommandMenu({
             top: position.top,
             bottom: position.bottom,
             left: 0,
-            maxHeight: "min(360px, calc(100vh - 2rem))",
+            maxHeight: position.maxHeight ?? "min(360px, calc(100vh - 2rem))",
             maxWidth: "calc(100vw - 2rem)",
             marginLeft: Math.min(position.left, 16),
             zIndex: 50,
@@ -1834,6 +2019,16 @@ export function SlashCommandMenu({
         >
           {(
             [
+              [
+                "formQuestions",
+                t("formCanvas.slashQuestions"),
+                filteredFormQuestionCommands,
+              ],
+              [
+                "formColumns",
+                t("formCanvas.slashColumns"),
+                filteredFormColumnCommands,
+              ],
               ["ai", t("editor.slash.ai"), filteredAiCommands],
               [
                 "basic",
@@ -1900,6 +2095,14 @@ export function SlashCommandMenu({
             </React.Suspense>
           </PopoverContent>
         </Popover>
+      )}
+
+      {linkedViewDraft && (
+        <LinkedCollectionPicker
+          position={linkedViewDraft.position}
+          onPick={insertLinkedView}
+          onCancel={cancelLinkedView}
+        />
       )}
 
       {equationDraft && (

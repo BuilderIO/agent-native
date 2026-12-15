@@ -11,6 +11,7 @@ export default defineAction({
   description:
     "Assign legacy pages to Content spaces and reconcile their canonical Files collection memberships.",
   schema: z.object({}),
+  mcpTool: false,
   run: async () => {
     const userEmail = getRequestUserEmail();
     if (!userEmail) throw new Error("no authenticated user");

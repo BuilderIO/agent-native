@@ -35,6 +35,11 @@ vi.mock("./_database-membership-lock.js", () => ({
   lockDatabaseMemberships: membershipLock,
 }));
 
+vi.mock("../server/lib/document-comments.js", () => ({
+  liveDocumentComments: () => undefined,
+  reviewComments: { resourceId: "reviewComments.resourceId" },
+}));
+
 vi.mock("./_row-lock-order.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./_row-lock-order.js")>()),
   lockDocumentRows: pageLock,
@@ -125,6 +130,13 @@ const { schema } = vi.hoisted(() => ({
     documentImports: {
       documentId: "documentImports.documentId",
       originalBlob: "documentImports.originalBlob",
+    },
+    pageLinks: {
+      sourceDocumentId: "pageLinks.sourceDocumentId",
+      targetDocumentId: "pageLinks.targetDocumentId",
+    },
+    pageNames: {
+      documentId: "pageNames.documentId",
     },
     documentSyncLinks: {
       documentId: "documentSyncLinks.documentId",
@@ -261,6 +273,7 @@ describe("deleteDocumentRecursive", () => {
         }
       },
     };
+    db.selectDistinct = db.select;
     vi.mocked(getDb).mockReturnValue(db);
   });
 
@@ -437,6 +450,24 @@ describe("deleteDocumentRecursive", () => {
     );
     expect(eventDeletes.map((c) => c.cond)).toEqual([
       { __inArray: [schema.contentWebhookDeliveries.documentId, ["doc-1"]] },
+    ]);
+  });
+
+  it("deletes the links the deleted page records", async () => {
+    await deleteDocumentRecursive(db, "doc-1", "owner-a@example.com");
+
+    const linkDeletes = deleteCalls.filter((c) => c.table === "pageLinks");
+    expect(linkDeletes.map((c) => c.cond)).toEqual([
+      { __inArray: [schema.pageLinks.sourceDocumentId, ["doc-1"]] },
+    ]);
+  });
+
+  it("deletes the names the deleted page answers to", async () => {
+    await deleteDocumentRecursive(db, "doc-1", "owner-a@example.com");
+
+    const nameDeletes = deleteCalls.filter((c) => c.table === "pageNames");
+    expect(nameDeletes.map((c) => c.cond)).toEqual([
+      { __inArray: [schema.pageNames.documentId, ["doc-1"]] },
     ]);
   });
 

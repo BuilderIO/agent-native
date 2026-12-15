@@ -11,7 +11,6 @@ import {
   loadActionsFromStaticRegistry,
   searchToolRegistry,
 } from "@agent-native/core/server";
-import { generateActionRegistryForProject } from "@agent-native/core/vite";
 import { describe, expect, it, vi } from "vitest";
 
 import { DASHBOARD_MUTATION_EXAMPLES } from "../../actions/dashboard-mutation-api";
@@ -122,7 +121,6 @@ const projectRoot = path.resolve(
   "../..",
 );
 
-generateActionRegistryForProject(projectRoot);
 const { default: actionsRegistry } = await import(
   `${pathToFileURL(path.join(projectRoot, ".generated/actions-registry.ts")).href}?cacheBust=${Date.now()}`
 );

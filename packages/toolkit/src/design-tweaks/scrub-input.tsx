@@ -1,5 +1,5 @@
+import { MinusIcon, PlusIcon } from "@radix-ui/react-icons";
 import { IconArrowsHorizontal } from "@tabler/icons-react";
-import { IconMinus, IconPlus } from "@tabler/icons-react";
 import {
   useEffect,
   useId,
@@ -54,6 +54,8 @@ export interface ScrubInputProps extends ScrubExpressionOptions {
   value: number;
   onChange: (value: number, meta: ScrubInputChangeMeta) => void;
   textValue?: string | undefined;
+  /** The bound token's resolved value, shown as a chip until the field is focused or edited. */
+  tokenChip?: string | undefined;
   onTextCommit?: (
     draft: string,
     meta: ScrubInputChangeMeta,
@@ -94,6 +96,8 @@ export interface ScrubInputProps extends ScrubExpressionOptions {
 export interface ScrubInputApi {
   /** Drops an uncommitted draft and shows the field's value again. */
   resetDraft: () => void;
+  /** Commits `text` as if it were typed into the field and Enter pressed. */
+  commitText: (text: string) => void;
   focus: () => void;
   blur: () => void;
 }
@@ -125,14 +129,19 @@ export function readVisualScrubInputs(): ScrubInputDisplay[] {
   return [...mountedScrubInputs].map((read) => read());
 }
 
-export function cancelActiveScrubInputs() {
-  for (const cancel of [...activeScrubCancelCallbacks]) cancel();
+/** Cancels every scrub drag in progress. Returns whether any was active. */
+export function cancelActiveScrubInputs(): boolean {
+  const active = [...activeScrubCancelCallbacks];
+  for (const cancel of active) cancel();
+  return active.length > 0;
 }
 
 export function registerActiveScrubInput(cancel: () => void) {
   activeScrubCancelCallbacks.add(cancel);
   return () => activeScrubCancelCallbacks.delete(cancel);
 }
+
+const PENDING_COMMIT_TTL_MS = 800;
 
 export function resolvePendingScrubCommit(
   pending: PendingScrubCommit | null,
@@ -206,17 +215,44 @@ export function VisualScrubInput({
     textValue ?? formatScrubValue(value, { unit, displayUnit, precision }),
   );
   const lastScrubValueRef = useRef(value);
+  const dragValueRef = useRef(value);
   const pendingCommitRef = useRef<PendingScrubCommit | null>(null);
   const pendingTextCommitRef = useRef<PendingScrubTextCommit | null>(null);
   const rawDraftChangedRef = useRef(false);
   const unregisterActiveScrubRef = useRef<(() => void) | null>(null);
   const cancelActiveScrubRef = useRef<() => void>(() => {});
   const options = { unit, displayUnit, min, max, precision };
+  const pendingExpiryRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const settleRef = useRef(() => {});
+  settleRef.current = () => {
+    if (!pendingCommitRef.current) return;
+    pendingCommitRef.current = null;
+    if (inputRef.current === document.activeElement) return;
+    const formatted = mixed
+      ? resolvedMixedLabel
+      : (textValue ??
+        formatScrubValue(value, {
+          ...(unit !== undefined ? { unit } : {}),
+          ...(displayUnit !== undefined ? { displayUnit } : {}),
+          ...(precision !== undefined ? { precision } : {}),
+        }));
+    rawDraftChangedRef.current = false;
+    draftRef.current = formatted;
+    setDraft(formatted);
+  };
+  const expirePendingCommit = () => {
+    if (pendingExpiryRef.current) clearTimeout(pendingExpiryRef.current);
+    pendingExpiryRef.current = setTimeout(
+      () => settleRef.current(),
+      PENDING_COMMIT_TTL_MS,
+    );
+  };
 
   useEffect(
     () => () => {
       unregisterActiveScrubRef.current?.();
       unregisterActiveScrubRef.current = null;
+      if (pendingExpiryRef.current) clearTimeout(pendingExpiryRef.current);
     },
     [],
   );
@@ -294,6 +330,7 @@ export function VisualScrubInput({
         value: normalized,
         baseline: normalizeScrubNumber(value, options),
       };
+      expirePendingCommit();
       if (onTextCommit) {
         pendingTextCommitRef.current = {
           value: formatScrubValue(normalized, options),
@@ -386,6 +423,7 @@ export function VisualScrubInput({
         value: parsed.value,
         baseline: normalizeScrubNumber(value, options),
       };
+      expirePendingCommit();
       onChange(parsed.value, {
         source: "commit",
         expression: currentDraft,
@@ -408,6 +446,11 @@ export function VisualScrubInput({
             }));
         draftRef.current = shown;
         setDraft(shown);
+      },
+      commitText: (text) => {
+        rawDraftChangedRef.current = true;
+        draftRef.current = text;
+        commitDraft();
       },
       focus: () => inputRef.current?.focus(),
       blur: () => inputRef.current?.blur(),
@@ -502,6 +545,7 @@ export function VisualScrubInput({
     dragStartValueRef.current = startValue;
     dragStartTextRef.current = startText;
     lastScrubValueRef.current = startValue;
+    dragValueRef.current = startValue;
     dragContainerRef.current?.setPointerCapture(event.pointerId);
     setDragging(true);
   };
@@ -518,7 +562,7 @@ export function VisualScrubInput({
     dragRef.current.drag = tick.state;
     if (tick.deltaX === null) return;
     const next =
-      lastScrubValueRef.current +
+      dragValueRef.current +
       tick.deltaX *
         getScrubStepFromEvent(
           {
@@ -527,7 +571,12 @@ export function VisualScrubInput({
           },
           step,
         );
-    lastScrubValueRef.current = setNextValue(roundScrubDragValue(next, unit), {
+    dragValueRef.current = Math.min(
+      max ?? Infinity,
+      Math.max(min ?? -Infinity, next),
+    );
+    const rounded = roundScrubDragValue(dragValueRef.current, unit);
+    lastScrubValueRef.current = setNextValue(rounded, {
       source: "scrub",
       phase: "preview",
       ...(dragRef.current.altKey ? { altKey: true } : {}),
@@ -547,6 +596,7 @@ export function VisualScrubInput({
         value: lastScrubValueRef.current,
         baseline: normalizeScrubNumber(value, options),
       };
+      expirePendingCommit();
       if (onTextCommit) {
         const displayValue = formatScrubValue(
           lastScrubValueRef.current,
@@ -631,9 +681,9 @@ export function VisualScrubInput({
       className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
     >
       {direction > 0 ? (
-        <IconPlus className="size-3.5" />
+        <PlusIcon className="size-3.5" />
       ) : (
-        <IconMinus className="size-3.5" />
+        <MinusIcon className="size-3.5" />
       )}
     </button>
   );

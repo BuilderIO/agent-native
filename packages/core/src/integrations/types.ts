@@ -93,7 +93,7 @@ export interface PlatformDeliveryReceipt {
 }
 
 export interface PlatformDeliveryOptions {
-  placeholderRef?: string;
+  placeholderRef?: string | undefined;
   idempotencyKey?: string;
   reconcileAfter?: number;
   signal?: AbortSignal;

@@ -32,8 +32,8 @@ import {
   resolveEngine,
 } from "../agent/engine/index.js";
 import type { AgentEngine } from "../agent/engine/types.js";
+import { defineCache } from "../cache/index.js";
 import { getRequestContext } from "../server/request-context.js";
-import { createTtlCache } from "../shared/ttl-cache.js";
 import type { UsageRecord } from "../usage/store.js";
 
 const CONDITION_EVAL_VERSION = "v4";
@@ -47,7 +47,8 @@ const USAGE_WRITE_WAIT_MS = 5_000;
 
 const CACHE_TTL_MS = 5 * 60 * 1000;
 const MAX_CACHE_SIZE = 500;
-const _cache = createTtlCache<boolean>({
+const _cache = defineCache<boolean>({
+  name: "triggers.condition",
   ttlMs: CACHE_TTL_MS,
   maxEntries: MAX_CACHE_SIZE,
 });
@@ -165,7 +166,7 @@ export async function evaluateCondition(
 
     const key = cacheKey(condition, payload, identity, engine.name, model);
     if (key !== null) {
-      const cached = _cache.get(key);
+      const cached = await _cache.get(key);
       if (cached !== undefined) return cached;
     }
 
@@ -199,7 +200,7 @@ export async function evaluateCondition(
           : "Condition evaluation timed out.",
       );
     }
-    if (key !== null) _cache.set(key, result);
+    if (key !== null) await _cache.set(key, result);
     return result;
   };
   const timeout = new Promise<never>((_resolve, reject) => {
@@ -405,5 +406,5 @@ Does the event payload satisfy the condition above? Respond with ONLY "yes" or "
 }
 
 export function __clearConditionCache(): void {
-  _cache.clear();
+  void _cache.clear();
 }

@@ -8,7 +8,7 @@ order: 22
 roadmap_status: "partially_implemented"
 summary: "Use Charts, Pivots, grouping, measures, and drill-down without creating a separate analytics datastore."
 example_workflow: "A marketing analyst groups campaigns by channel, compares spend and conversions in a Chart and Pivot, then drills into one surprising aggregate to inspect the canonical campaigns behind it."
-works_today: "Collection calculations, grouping, rollup foundations, and chart tooling elsewhere in the Agent-Native framework provide useful implementation donors."
+works_today: "Collection calculations over loaded rows, grouping by one property, rollup Properties, and chart tooling elsewhere in the Agent-Native framework provide useful implementation donors, and a page can keep an Analytics panel's chart with its numbers."
 remains: "Content needs typed aggregations, multi-dimensional grouping, Pivot, a shared Chart specification and renderer library, saved Chart Views, embeddable Chart Blocks, and drill-down to canonical records."
 required_capabilities:
   [
@@ -21,7 +21,7 @@ enhancing_capabilities: ["content.renderer.typed", "content.view.query"]
 increments: []
 feature_proof: null
 publicness: "public"
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Feature 22: Understand what your data says

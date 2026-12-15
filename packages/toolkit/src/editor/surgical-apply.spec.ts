@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 
 import { Editor, Extension } from "@tiptap/core";
+import { closeHistory } from "@tiptap/pm/history";
 import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
 import { describe, expect, it } from "vitest";
 
@@ -169,6 +170,50 @@ describe("applyDocSurgically", () => {
     }
   });
 
+  it("lets the new doc fill the closing empty line when told not to keep it", () => {
+    const editor = makeEditor("Alpha\n\nBeta");
+    try {
+      editor.commands.insertContentAt(editor.state.doc.content.size, {
+        type: "paragraph",
+      });
+      expect(editor.state.doc.childCount).toBe(3);
+
+      const target = parse(editor, "Alpha\n\nBeta\n\ntyped by tab B");
+      expect(
+        applyDocSurgically(editor, target, { keepTrailingBlankLine: false }),
+      ).toBe("applied");
+      expect(editor.state.doc.eq(target)).toBe(true);
+    } finally {
+      editor.destroy();
+    }
+  });
+
+  it("still keeps the line to type on after a closing block that is not a paragraph", () => {
+    const editor = makeEditor("Alpha\n\n```\ncode\n```");
+    try {
+      if (editor.state.doc.lastChild?.type.name !== "paragraph") {
+        editor.commands.insertContentAt(editor.state.doc.content.size, {
+          type: "paragraph",
+        });
+      }
+      const childCountBefore = editor.state.doc.childCount;
+
+      const target = parse(editor, "Alpha CHANGED\n\n```\ncode\n```");
+      expect(target.lastChild?.type.name).toBe("codeBlock");
+      expect(
+        applyDocSurgically(editor, target, { keepTrailingBlankLine: false }),
+      ).toBe("applied");
+
+      const doc = editor.state.doc;
+      expect(doc.childCount).toBe(childCountBefore);
+      expect(doc.lastChild?.type.name).toBe("paragraph");
+      expect(doc.lastChild?.content.size).toBe(0);
+      expect(doc.firstChild?.textContent).toBe("Alpha CHANGED");
+    } finally {
+      editor.destroy();
+    }
+  });
+
   it("converges across a sequence of inserts, deletes, and rewrites", () => {
     const editor = makeEditor("Alpha\n\nBravo\n\nCharlie");
     const steps = [
@@ -204,6 +249,68 @@ describe("applyDocSurgically", () => {
     } finally {
       editor.destroy();
       foreign.destroy();
+    }
+  });
+
+  it("keeps the cursor where it was inside a block whose words changed", () => {
+    const editor = makeEditor("Hello world!");
+    try {
+      editor.commands.setTextSelection(1 + "Hello world".length);
+
+      expect(applyDocSurgically(editor, parse(editor, "Hi world!"))).toBe(
+        "applied",
+      );
+
+      expect(md(editor)).toBe("Hi world!");
+      expect(editor.state.selection.empty).toBe(true);
+      expect(editor.state.selection.from).toBe(1 + "Hi world".length);
+    } finally {
+      editor.destroy();
+    }
+  });
+
+  it("keeps an earlier Undo step inside a block whose words changed", () => {
+    const editor = makeEditor("Hello!");
+    try {
+      editor.view.dispatch(
+        closeHistory(editor.state.tr.insertText(" world", 1 + "Hello".length)),
+      );
+      expect(md(editor)).toBe("Hello world!");
+
+      applyDocSurgically(editor, parse(editor, "Hi world!"));
+      expect(editor.commands.undo()).toBe(true);
+
+      expect(md(editor)).toBe("Hi!");
+    } finally {
+      editor.destroy();
+    }
+  });
+
+  it("keeps the cursor and an earlier Undo step in an untouched block between two changes", () => {
+    const editor = makeEditor("old left\n\nkeep\n\nold right");
+    try {
+      const keepStart = editor.state.doc.child(0).nodeSize + 1;
+      editor.view.dispatch(
+        closeHistory(
+          editor.state.tr.insertText(" me", keepStart + "keep".length),
+        ),
+      );
+      editor.commands.setTextSelection(keepStart + "ke".length);
+
+      expect(
+        applyDocSurgically(
+          editor,
+          parse(editor, "new left\n\nkeep me\n\nnew right"),
+        ),
+      ).toBe("applied");
+
+      expect(md(editor)).toBe("new left\n\nkeep me\n\nnew right");
+      expect(editor.state.selection.empty).toBe(true);
+      expect(editor.state.selection.from).toBe(keepStart + "ke".length);
+      expect(editor.commands.undo()).toBe(true);
+      expect(md(editor)).toBe("new left\n\nkeep\n\nnew right");
+    } finally {
+      editor.destroy();
     }
   });
 

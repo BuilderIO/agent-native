@@ -1,8 +1,8 @@
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { CanvasFrameGeometryById } from "@shared/canvas-frames";
 import { screenToCanvasPoint } from "@shared/canvas-math";
 import type { RefObject } from "react";
-import { toast } from "sonner";
 
 import { getScreenContentPointFromClient } from "@/components/design/design-canvas/coordinate-transforms";
 import { SURFACE_PADDING } from "@/components/design/multi-screen/overview-layout";
@@ -38,6 +38,7 @@ export interface PastedImageFilesClientAnchor {
 export interface PastedImageFilesTarget {
   fileId: string;
   point: { x: number; y: number };
+  cascade?: boolean;
 }
 
 export function pngDensityScale(bytes: Uint8Array): number {
@@ -283,7 +284,6 @@ export interface PastedImageFilesArgs {
   getVisibleCanvasRect: () => VisibleCanvasRect | null;
   canvasFrameGeometryById: CanvasFrameGeometryById;
   getFreshActiveContent: () => string;
-  getFreshActivePreviewContent?: () => string | null;
   getScreenContent: (screenId: string) => string;
   overviewScreens: OverviewScreen[];
   overviewSelectedScreenIds: string[];
@@ -364,7 +364,6 @@ export function runPastedImageFiles(
     getVisibleCanvasRect,
     canvasFrameGeometryById,
     getFreshActiveContent,
-    getFreshActivePreviewContent,
     getScreenContent,
     overviewScreens,
     overviewSelectedScreenIds,
@@ -445,11 +444,13 @@ export function runPastedImageFiles(
       }
     };
 
+    const cascades = !target || ("fileId" in target && target.cascade);
+    let batchIndex = 0;
     const topLeftFor = (size: { width: number; height: number }) => {
       const centre =
         typeof localPoint === "function" ? localPoint() : localPoint;
-      const cascadeOffset = target ? 0 : pasteCascadeRef.current * 16;
-      if (!target) pasteCascadeRef.current += 1;
+      const cascadeOffset =
+        (cascades ? pasteCascadeRef.current++ : batchIndex++) * 16;
       return {
         x: Math.round(centre.x - size.width / 2 + cascadeOffset),
         y: Math.round(centre.y - size.height / 2 + cascadeOffset),
@@ -467,11 +468,14 @@ export function runPastedImageFiles(
         positions: [{ ...topLeftFor(layer), space: "visual" }],
       });
       if (!inserted) {
-        toast.error(t("designEditor.toasts.duplicateElementFailed"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.duplicateElementFailed"),
+        });
         return true;
       }
       if (!applyDurableContent(inserted.content)) {
-        toast.error(t("common.genericError"));
+        toast.add({ type: "error", title: t("common.genericError") });
         return true;
       }
       selectInsertedLayersIfCurrent(
@@ -487,7 +491,7 @@ export function runPastedImageFiles(
         if (isSvgFile(file) && (await insertSvgFile(file))) continue;
         const isVideo = file.type.toLowerCase().startsWith("video/");
         if (!isVideo && !file.type.toLowerCase().startsWith("image/")) {
-          toast.error(t("common.genericError"));
+          toast.add({ type: "error", title: t("common.genericError") });
           continue;
         }
         const baseContent = getTargetScreenContent(targetFileId);
@@ -503,7 +507,7 @@ export function runPastedImageFiles(
             : await readPastedImageDimensions(file, previewUrl);
         } catch {
           if (previewUrl) URL.revokeObjectURL(previewUrl);
-          toast.error(t("common.genericError"));
+          toast.add({ type: "error", title: t("common.genericError") });
           continue;
         }
         const position = topLeftFor(dimensions);
@@ -522,7 +526,10 @@ export function runPastedImageFiles(
         });
         if (!previewContent) {
           if (previewUrl) URL.revokeObjectURL(previewUrl);
-          toast.error(t("designEditor.toasts.duplicateElementFailed"));
+          toast.add({
+            type: "error",
+            title: t("designEditor.toasts.duplicateElementFailed"),
+          });
           continue;
         }
 
@@ -548,27 +555,21 @@ export function runPastedImageFiles(
           const durableContent = getTargetScreenContent(targetFileId);
           if (isPendingPastedMediaCancelled?.(targetFileId, insertedNodeId)) {
             if (isCapturedActiveTarget(targetFileId)) {
-              replacePreviewContent(
-                getFreshActivePreviewContent?.() ?? durableContent,
-                null,
-                { forceFullDocument: true },
-              );
+              replacePreviewContent(durableContent, null, {
+                forceFullDocument: true,
+              });
             }
             continue;
           }
           const durableMediaUrl =
             imageUrl && !/^(?:blob|data):/i.test(imageUrl) ? imageUrl : null;
-          const activePreviewContent = isCapturedActiveTarget(targetFileId)
-            ? (getFreshActivePreviewContent?.() ?? null)
-            : null;
-          const currentContent = activePreviewContent ?? durableContent;
           const replacedContent = replacePastedMediaSource(
-            currentContent,
+            durableContent,
             insertedNodeId,
             durableMediaUrl,
           );
           const nextContent =
-            replacedContent !== currentContent || !durableMediaUrl
+            replacedContent !== durableContent || !durableMediaUrl
               ? replacedContent
               : (insertClonedHtmlLayers(
                   durableContent,
@@ -596,11 +597,11 @@ export function runPastedImageFiles(
                 forceFullDocument: true,
               });
             }
-            toast.error(t("common.genericError"));
+            toast.add({ type: "error", title: t("common.genericError") });
             continue;
           }
           if (!durableMediaUrl && isCapturedActiveTarget(targetFileId)) {
-            replacePreviewContent(currentContent, null, {
+            replacePreviewContent(nextContent, null, {
               forceFullDocument: true,
             });
           }

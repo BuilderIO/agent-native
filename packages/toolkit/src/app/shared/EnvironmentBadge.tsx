@@ -1,5 +1,8 @@
 import { trackEvent } from "@agent-native/core/client/analytics";
-import { injectedAgentNativeConfig } from "@agent-native/core/client/app-config";
+import {
+  injectedAgentNativeAppId,
+  injectedAgentNativeConfig,
+} from "@agent-native/core/client/app-config";
 import { useT } from "@agent-native/core/client/i18n";
 import {
   isSessionNavigationPending,
@@ -25,6 +28,15 @@ import {
   type EnvironmentBadgeTargets,
 } from "@agent-native/core/shared/environment-lanes";
 import { useAppSidebar } from "@agent-native/toolkit/app-shell";
+import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
+import {
+  Menu,
+  MenuGroupLabel,
+  MenuItem,
+  MenuLinkItem,
+  MenuPopup,
+  MenuTrigger,
+} from "@agent-native/toolkit/ui/base-ui/menu";
 import { Button } from "@agent-native/toolkit/ui/button";
 import {
   Popover,
@@ -60,6 +72,11 @@ export function isAgentNativeDesktopUserAgent(
   return /AgentNativeDesktop/i.test(userAgent ?? "");
 }
 
+const SHARED_WORKSPACE_HOSTS = new Set([
+  "apps.agent-native.com",
+  "labs.agent-native.com",
+]);
+
 export function resolveEnvironmentChannel(
   config: AgentNativeConfig,
   hostname: string | undefined,
@@ -76,11 +93,11 @@ export function resolveEnvironmentChannel(
     return configured;
   }
 
-  const targets = resolveEnvironmentTargets(hostname);
-  if (!targets || !hostname) return null;
-  return hostname.trim().toLowerCase().startsWith("beta.")
-    ? "beta"
-    : "production";
+  if (!hostname) return null;
+  const host = hostname.trim().toLowerCase();
+  if (SHARED_WORKSPACE_HOSTS.has(host)) return "production";
+  if (!resolveEnvironmentTargets(host)) return null;
+  return host.startsWith("beta.") ? "beta" : "production";
 }
 
 export function isBetaOptOutActive(
@@ -194,24 +211,17 @@ const environmentBadgePlacementClasses = {
     "relative z-0 inline-flex h-5 min-w-0 shrink-0 rounded-md px-1.5 text-[10px] font-semibold uppercase tracking-[0.5px] shadow-sm backdrop-blur-sm",
 } satisfies Record<EnvironmentBadgePlacement, string>;
 
-function EnvironmentLink({ label, href }: { label: string; href: string }) {
-  return (
-    <Button
-      asChild
-      className="w-full justify-center"
-      size="sm"
-      variant="outline"
-    >
-      <a href={href}>{label}</a>
-    </Button>
-  );
-}
+const environmentBadgeLayoutClasses = {
+  fixed: "fixed bottom-3 left-3 z-[100]",
+  inline: "shrink-0",
+} satisfies Record<EnvironmentBadgePlacement, string>;
 
 function EnvironmentBadgeContent({
   environment,
   placement,
   targets,
   badgeText,
+  labeled,
   collapsed,
   className,
 }: {
@@ -219,6 +229,7 @@ function EnvironmentBadgeContent({
   placement: EnvironmentBadgePlacement;
   targets: EnvironmentBadgeTargets;
   badgeText?: string;
+  labeled: boolean;
   collapsed: boolean;
   className?: string;
 }) {
@@ -236,7 +247,8 @@ function EnvironmentBadgeContent({
     currentHref,
     targets.productionHost,
   );
-  if (environment === "beta" ? !productionHref : !betaHref) return null;
+  const switchHref = environment === "beta" ? productionHref : betaHref;
+  if (!switchHref) return null;
 
   const label = badgeText ?? "alpha";
   const title =
@@ -255,7 +267,15 @@ function EnvironmentBadgeContent({
     className,
   );
 
+  const menuBadgeClasses = cn(
+    environmentBadgeLayoutClasses[placement],
+    "font-semibold uppercase",
+    environmentBadgeFontClass(label, collapsed),
+    className,
+  );
+
   if (!isBuilder) {
+    if (!labeled) return null;
     return (
       <Popover>
         <PopoverTrigger asChild>
@@ -292,51 +312,39 @@ function EnvironmentBadgeContent({
   }
 
   return (
-    <Popover>
-      <PopoverTrigger asChild>
-        <Button
-          aria-label={t("environmentBadge.openSwitcher", { title })}
-          className={badgeClasses}
-          size="sm"
-          variant={environment === "beta" ? "default" : "outline"}
-        >
-          {label}
-        </Button>
-      </PopoverTrigger>
-      <PopoverContent
-        align="start"
-        className="w-[280px] p-5"
-        side={placement === "inline" ? "bottom" : "top"}
-        sideOffset={8}
+    <Menu>
+      <MenuTrigger
+        render={
+          <Badge
+            render={<button type="button" />}
+            aria-label={t("environmentBadge.openSwitcher", { title })}
+            className={menuBadgeClasses}
+            variant={environment === "beta" ? "solid" : "outline"}
+            size="xs"
+            color="gray"
+            highContrast
+          />
+        }
       >
-        <div className="mb-1 text-sm font-semibold leading-5">{title}</div>
-        <div className="mb-4 text-sm text-muted-foreground">
-          {t("environmentBadge.continuePrompt")}
-        </div>
-        <div className="grid gap-2">
-          {environment === "beta" ? (
-            <EnvironmentLink
-              href={productionHref!}
-              label={t("environmentBadge.switchToProduction")}
-            />
-          ) : (
-            <EnvironmentLink
-              href={betaHref!}
-              label={t("environmentBadge.goToBeta")}
-            />
-          )}
-          <Button
-            className="mt-2 -mb-2 w-full justify-center text-muted-foreground"
-            onClick={() => setIsHidden(true)}
-            size="sm"
-            type="button"
-            variant="ghost"
-          >
-            {t("environmentBadge.hideBadge")}
-          </Button>
-        </div>
-      </PopoverContent>
-    </Popover>
+        {label}
+      </MenuTrigger>
+      <MenuPopup
+        side={placement === "inline" ? "bottom" : "top"}
+        align="start"
+        sideOffset={8}
+        aria-label={title}
+      >
+        <MenuGroupLabel>{title}</MenuGroupLabel>
+        <MenuLinkItem href={switchHref}>
+          {environment === "beta"
+            ? t("environmentBadge.switchToProduction")
+            : t("environmentBadge.goToBeta")}
+        </MenuLinkItem>
+        <MenuItem onClick={() => setIsHidden(true)}>
+          {t("environmentBadge.hideBadge")}
+        </MenuItem>
+      </MenuPopup>
+    </Menu>
   );
 }
 
@@ -372,12 +380,14 @@ function ProductionEnvironmentBadge({
   placement,
   targets,
   badgeText,
+  labeled,
   collapsed,
   className,
 }: {
   placement: EnvironmentBadgePlacement;
   targets: EnvironmentBadgeTargets;
   badgeText?: string;
+  labeled: boolean;
   collapsed: boolean;
   className?: string;
 }) {
@@ -424,6 +434,7 @@ function ProductionEnvironmentBadge({
       placement={placement}
       targets={targets}
       badgeText={badgeText}
+      labeled={labeled}
       collapsed={collapsed}
       className={className}
     />
@@ -456,11 +467,11 @@ export function EnvironmentBadge({
     typeof window === "undefined" ? undefined : window.location.hostname;
   const environment = resolveEnvironmentChannel(config, hostname);
   const targets = resolveEnvironmentTargets(hostname);
-  const resolvedBadgeText =
-    badgeText ??
-    config.deployment?.badgeText ??
-    config.badgeText ??
-    getAppStatus(appId);
+  const status = getAppStatus(appId ?? injectedAgentNativeAppId());
+  const customText =
+    badgeText ?? config.deployment?.badgeText ?? config.badgeText;
+  const resolvedBadgeText = customText ?? status;
+  const labeled = customText !== undefined || status === "alpha";
 
   useEffect(() => {
     setHydrated(true);
@@ -474,6 +485,8 @@ export function EnvironmentBadge({
   ) {
     return null;
   }
+
+  if (!labeled && (environment === "local" || !targets)) return null;
 
   if (environment === "local") {
     return (
@@ -510,6 +523,7 @@ export function EnvironmentBadge({
         placement={placement}
         targets={targets}
         badgeText={resolvedBadgeText}
+        labeled={labeled}
         collapsed={effectiveCollapsed}
         className={className}
       />
@@ -522,6 +536,7 @@ export function EnvironmentBadge({
       placement={placement}
       targets={targets}
       badgeText={resolvedBadgeText}
+      labeled={labeled}
       collapsed={effectiveCollapsed}
       className={className}
     />

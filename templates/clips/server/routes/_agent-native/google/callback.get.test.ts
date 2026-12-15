@@ -88,6 +88,57 @@ describe("persistGoogleProfileImage", () => {
     );
   });
 
+  it("returns a Desktop system-browser handoff to the app instead of the legacy deep-link page", async () => {
+    const core = await import("@agent-native/core/server");
+    vi.mocked(core.decodeOAuthState).mockReturnValue({
+      ok: true,
+      desktop: true,
+      flowId: "flow-1",
+      desktopVerifierHash: "verifier-hash",
+      handoffScheme: "agentnative-app",
+      returnUrl: "/library",
+      redirectUri:
+        "https://labs.agent-native.com/_agent-native/google/callback",
+    } as never);
+    vi.mocked(core.resolveGoogleSignInCredentials).mockReturnValue({
+      clientId: "client-id",
+      clientSecret: "client-secret",
+    });
+    vi.mocked(core.resolveOAuthOwner).mockResolvedValue({
+      owner: undefined,
+      hasProductionSession: false,
+    });
+    vi.mocked(core.ensureGoogleAuthIdentity).mockResolvedValue(false);
+    vi.mocked(core.createOAuthSession).mockResolvedValue({
+      sessionToken: "session-token",
+    } as never);
+    vi.mocked(core.oauthCallbackResponse).mockClear();
+    vi.mocked(core.oauthCallbackResponse).mockReturnValue("ok" as never);
+    getQuery.mockReturnValue({ code: "google-code", state: "encoded-state" });
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValueOnce(Response.json({ access_token: "token" }))
+        .mockResolvedValueOnce(
+          Response.json({
+            email: "person@example.com",
+            id: "google-user-2",
+            verified_email: true,
+          }),
+        ),
+    );
+
+    await expect(callbackHandler({} as never)).resolves.toBe("ok");
+
+    expect(core.setDesktopExchange).toHaveBeenCalled();
+    expect(core.oauthCallbackResponse).toHaveBeenCalledWith(
+      {},
+      "person@example.com",
+      { returnUrl: "/library" },
+    );
+  });
+
   it("passes the canonical new-user result into Google signup tracking", async () => {
     const core = await import("@agent-native/core/server");
     vi.mocked(core.decodeOAuthState).mockReturnValue({

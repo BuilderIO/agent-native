@@ -15,6 +15,7 @@ export default defineAction({
   }),
   http: { method: "GET" },
   grounding: true,
+  mcpTool: "search",
   run: async (args) => {
     const limit = Math.min(args.limit ?? 500, 1000);
     const keywords = await getAllTopBlogKeywords(limit);

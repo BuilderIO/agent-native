@@ -5,6 +5,7 @@ import {
   CONTENT_FORM_IDEMPOTENCY_KEY_MAX_LENGTH,
   CONTENT_FORM_IDEMPOTENCY_KEY_MIN_LENGTH,
   contentFormAnswersSchema,
+  contentFormAnsweringAsSchema,
   contentFormLinkSchema,
   contentFormSubmitResultSchema,
 } from "../shared/content-forms.js";
@@ -25,6 +26,7 @@ export default defineAction({
     answers: contentFormAnswersSchema.describe(
       "One entry per answered question; leave out questions your person skipped",
     ),
+    answeringAs: contentFormAnsweringAsSchema,
   }),
   outputSchema: contentFormSubmitResultSchema,
   http: { method: "POST" },

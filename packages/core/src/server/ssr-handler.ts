@@ -411,6 +411,14 @@ function applyDefaultSsrCacheHeader(
       headers.set(name, value);
     }
   }
+  if (
+    status >= 200 &&
+    status < 400 &&
+    !headers.has("access-control-allow-origin") &&
+    (headers.get("content-type")?.toLowerCase() ?? "").includes("text/html")
+  ) {
+    headers.set("access-control-allow-origin", "*");
+  }
 }
 
 function applyDefaultSpeculationRulesHeader(

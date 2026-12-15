@@ -2,43 +2,56 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 <Meta title="Patterns/Design Controls" />
 
-# Design template controls
+# Build an editor from controls
 
-| Editing task                                       | Shared controls                                                                    | Interactive example                                                                                                                                                                                                      |
-| -------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Edit across layers, canvas, and properties         | Three resizable panes sharing one selection and undo history                       | [Design workspace](?path=/story/patterns-editor-workspace--design) · [Auto layout](?path=/story/patterns-editor-workspace--auto-layout) · [100 selected layers](?path=/story/patterns-editor-workspace--mixed-selection) |
-| Compose the File panel                             | Design File Panel with controlled tabs, pages, sections, and a windowed layer tree | [File panel](?path=/story/patterns-design-file-panel--design)                                                                                                                                                            |
-| Inspect a selection                                | Design Property Inspector with ordered sections and an editable selection          | [Nav inspector](?path=/story/patterns-design-property-inspector--nav) · [Auto layout](?path=/story/patterns-design-property-inspector--auto-layout)                                                                      |
-| Resize workspace panels                            | Split Pane with pointer capture, keyboard resizing, and collapse                   | [Window splitter](?path=/story/layout-split-pane--inline-start)                                                                                                                                                          |
-| Organize layers                                    | Layer Tree with disclosure, selection, rename, visibility, lock, and move controls | [Layers panel](?path=/story/patterns-layer-tree--design-panel)                                                                                                                                                           |
-| Edit mixed dimensions and undo a gesture           | Layout Dimensions, Property Number, resizeLayout                                   | [Mixed selection](?path=/story/patterns-layout-properties--mixed-selection)                                                                                                                                              |
-| Change frame dimensions, padding, or gap           | Layout Dimensions, Auto Layout Controls                                            | [Frame inspector](?path=/story/patterns-inspector--design-frame)                                                                                                                                                         |
-| Toggle Auto layout and set direction and alignment | Toggle, Segmented Control, Alignment Picker                                        | [Keyboard editing](?path=/story/patterns-inspector--keyboard-editing)                                                                                                                                                    |
-| Choose grid dimensions                             | Grid Size Picker                                                                   | [Grid settings](?path=/story/components-grid-size-picker--open)                                                                                                                                                          |
-| Edit type, tracking, leading, weight, or alignment | Select, Number Field, Input, Segmented Control                                     | [Text inspector](?path=/story/patterns-inspector--text-layer)                                                                                                                                                            |
-| Edit, reorder, or bind document fills              | Paint Editor, Paint Color Field, Paint Gradient Stops                              | [Fill inspector](?path=/story/patterns-paint-editor--fill)                                                                                                                                                               |
-| Navigate an expanded 10,000-layer document         | Layer Tree with a bounded viewport                                                 | [Large document](?path=/story/patterns-layer-tree--large-document)                                                                                                                                                       |
-| Customize density, typography, and nested popups   | Inspector, Layout Dimensions, Overlay Scope                                        | [Two applications](?path=/story/patterns-themed-inspector--two-applications)                                                                                                                                             |
-| Adjust gradient stop positions                     | Slider Control, Track, individually named Thumbs                                   | [Three-stop gradient](?path=/story/components-slider--gradient)                                                                                                                                                          |
-| Fit a property editor into a narrow panel          | Property Row, Label, Value                                                         | [Narrow property list](?path=/story/patterns-property-list--narrow)                                                                                                                                                      |
+Start with [a width field](?path=/docs/introduction--docs), [copy a React recipe](?path=/docs/patterns-editor-recipes--docs) or [open the full workspace](?path=/story/patterns-editor-workspace--dockable). Your app owns the document, selection and undo history.
+
+## Workspace and layers
+
+- **Edit across layers, canvas, and properties** · [Design workspace](?path=/story/patterns-editor-workspace--design) · [Auto layout](?path=/story/patterns-editor-workspace--auto-layout) · [100 selected layers](?path=/story/patterns-editor-workspace--mixed-selection)
+- **Compose the File panel** · [File panel](?path=/story/patterns-design-file-panel--design)
+- **Inspect a selection** · [Nav inspector](?path=/story/patterns-design-property-inspector--nav) · [Auto layout](?path=/story/patterns-design-property-inspector--auto-layout)
+- **Resize workspace panels** · [Window splitter](?path=/story/layout-split-pane--inline-start)
+- **Organize layers** · [Layers panel](?path=/story/patterns-layer-tree--design-panel)
+- **Navigate an expanded 10,000-layer document** · [Large document](?path=/story/patterns-layer-tree--large-document)
+
+## Dimensions and layout
+
+- **Edit mixed dimensions and undo a gesture** · [Mixed selection](?path=/story/patterns-layout-properties--mixed-selection)
+- **Change frame dimensions, padding, or gap** · [Frame inspector](?path=/story/patterns-inspector--design-frame)
+- **Toggle Auto layout and set direction and alignment** · [Keyboard editing](?path=/story/patterns-inspector--keyboard-editing)
+- **Choose grid dimensions** · [Grid settings](?path=/story/components-grid-size-picker--open)
+- **Fit a property editor into a narrow panel** · [Narrow property list](?path=/story/patterns-property-list--narrow)
+
+## Typography, fills and themes
+
+- **Edit type, tracking, leading, weight, or alignment** · [Text inspector](?path=/story/patterns-inspector--text-layer)
+- **Edit, reorder, or bind document fills** · [Fill inspector](?path=/story/patterns-paint-editor--fill)
+- **Adjust gradient stop positions** · [Three-stop gradient](?path=/story/components-slider--gradient)
+- **Customize density, typography, and nested popups** · [Two applications](?path=/story/patterns-themed-inspector--two-applications)
+
+[Constraint Controls](?path=/docs/patterns-constraint-controls--docs) provides physical edge pins and independent horizontal and vertical resize modes.
 
 ## Using the controls in another app
 
-Use `DesignFilePanel` from `@agent-native/toolkit/ui/base-ui/design-file-panel` for the left panel and pass `DesignFileContents` as its File tab. This composes page navigation above the editable, windowed layer tree. Use `DesignFileSection`, `DesignFilePageList`, and `DesignFileTreeViewport` for custom tabs. The host controls the active tab, page, expanded sections, and document selection. Header actions and footer content are slots.
+Use `DesignFilePanel` from `@agent-native/design-system-react/design-file-panel` for the left panel and pass `DesignFileContents` as its File tab. This composes page navigation above the editable, windowed layer tree. Use `DesignFileSection`, `DesignFilePageList`, and `DesignFileTreeViewport` for custom tabs. The host controls the active tab, page, expanded sections, and document selection. Header actions and footer content are slots.
 
-Use `DesignSelectionProperties` from `@agent-native/toolkit/ui/base-ui/design-property-inspector` for the assembled property panel. The host supplies selected layer identities, current property values, and edit and history callbacks. Use `DesignPropertyInspector` and `DesignPropertySection` to customize the section contents or add an application-specific group.
+Use `DesignSelectionProperties` from `@agent-native/design-system-react/design-property-inspector` for the assembled property panel. The host supplies selected layer identities, current property values, and edit and history callbacks. Use `DesignPropertyInspector` and `DesignPropertySection` to customize the section contents or add an application-specific group.
 
 Pass the selected objects’ common width and height to `LayoutDimensions`. Use `null` for a mixed dimension and `"mixed"` when only some aspect ratios are locked. During a preview, apply `resizeLayout` to each original object so its own aspect ratio is preserved. On commit, write the result once to the document’s undo history. On cancel, discard the preview. Key the editor by selection identity when changing targets mid-edit.
 
 Pass an ordered array to `PaintEditor`, with the topmost paint first. Keep layer, stop, and token IDs stable. Use `paintBackground` to render the same values on the canvas. The host supplies token definitions, localized labels, undo history, and any additional fields through `renderFields`. For a custom inspector, compose `PaintList`, `PaintRow`, `PaintGradientStops`, and `PaintColorField` separately.
 
-Use `OverlayScope` from `@agent-native/toolkit/ui/base-ui/overlay-scope` when an inspector sits inside a nested app theme. Pass a container in that theme, outside scrolling or clipped panels. The outer popup mounts there and nested popups inherit its portal. An explicit popup container takes precedence. The two-application example uses the same controls with different font, density, section insets, heading height, and action-column width. The `--inspector-*` variables are inherited CSS properties.
+Use `OverlayScope` from `@agent-native/design-system-react/overlay-scope` when an inspector sits inside a nested app theme. Pass a container in that theme, outside scrolling or clipped panels. The outer popup mounts there and nested popups inherit its portal. An explicit popup container takes precedence. The two-application example uses the same controls with different font, density, section insets, heading height, and action-column width. The `--inspector-*` variables are inherited CSS properties.
 
 For large layer trees, set `viewportHeight` in CSS pixels. The tree measures the theme’s row height and preserves focus, range selection, and keyboard moves across the window. Run `node packages/toolkit/scripts/layer-tree-benchmark.ts` from the repository root to compare mounted rows and dispatch-to-next-animation-frame time in production React. The windowed run also scrolls for six seconds at 120 rows per second and reports frame intervals, peak mounted rows, and frames where either viewport edge lacked a row. Add `--browser=webkit` to run the same fixture and 5,000-layer move in WebKit.
 
-For an editor shell, compose two `SplitPane` instances with the inspector on the end side of the inner split. Each handle takes an accessible `label`. Set `minContentSize` to reserve room for the canvas. A pointer drag previews pane geometry locally. Persist the size on the `commit` phase of `onSizeChange`. Use `Stack`, `Inline`, and `Grid` from `@agent-native/toolkit/ui/base-ui/layout` inside either pane. Their numeric gap follows the current theme’s spacing scale.
+For an editor shell, compose two `SplitPane` instances with the inspector on the end side of the inner split. Each handle takes an accessible `label`. Set `minContentSize` to reserve room for the canvas. A pointer drag previews pane geometry locally. Persist the size on the `commit` phase of `onSizeChange`. Use `Stack`, `Inline`, and `Grid` from `@agent-native/design-system-react/layout` inside either pane. Their numeric gap follows the current theme’s spacing scale.
 
 A continuously resized inspector only needs a size query container when its children query that container. The workspace uses `container-type: normal` on its inspector. Its `PropertyList` instances still adapt independently because each list owns its size query container. Keep the default Inspector container when a custom child relies on it.
+
+<details>
+<summary>Contributor checks and performance measurements</summary>
 
 ## Checking the panels against the Design prototype
 
@@ -66,7 +79,7 @@ A run is **unverified** if idle refresh or trusted pointer input falls below 99%
 
 Find raw samples and Chromium traces in `.tmp/workspace-benchmark/`. Headed and 120 Hz runs use separate subdirectories.
 
-[Constraint Controls](?path=/docs/patterns-constraint-controls--docs) provides physical edge pins and independent horizontal and vertical resize modes.
+</details>
 
 ## Controls still owned by the Design template
 

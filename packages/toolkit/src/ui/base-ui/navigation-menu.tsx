@@ -130,10 +130,56 @@ const NavigationMenuLink = React.forwardRef<
 });
 NavigationMenuLink.displayName = "NavigationMenuLink";
 
+export interface NavigationMenuTextProps extends useRender.ComponentProps<"div"> {
+  /** Before the label: the place's icon. */
+  leading?: React.ReactNode;
+  /** Its one control, such as a plan Badge rendered as a link. */
+  trailing?: React.ReactNode;
+}
+
+/**
+ * A place that is only named, on a link's row: not hovered, focusable or
+ * clickable. Put the one control it has, if any, in `trailing`.
+ *
+ * @import import { NavigationMenuText } from "@agent-native/toolkit/ui/base-ui/navigation-menu";
+ */
+function NavigationMenuText({
+  render,
+  leading,
+  trailing,
+  children,
+  ...props
+}: NavigationMenuTextProps) {
+  return useRender({
+    defaultTagName: "div",
+    render,
+    props: mergeProps<"div">(
+      {
+        className: "navigation-menu-text",
+        children: (
+          <>
+            {leading === undefined ? null : (
+              <span className="navigation-menu-link-leading" aria-hidden>
+                {leading}
+              </span>
+            )}
+            <span className="navigation-menu-link-label">{children}</span>
+            {trailing === undefined ? null : (
+              <span className="navigation-menu-link-trailing">{trailing}</span>
+            )}
+          </>
+        ),
+      },
+      props,
+    ),
+  });
+}
+
 export {
   NavigationMenu,
   NavigationMenuGroupLabel,
   NavigationMenuList,
   NavigationMenuItem,
   NavigationMenuLink,
+  NavigationMenuText,
 };

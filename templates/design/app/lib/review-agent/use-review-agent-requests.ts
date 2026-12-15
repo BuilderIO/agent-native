@@ -16,6 +16,7 @@ import { useT } from "@agent-native/core/client/i18n";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import type { ReviewMention } from "@agent-native/core/review";
 import type { ReviewMentionOption } from "@agent-native/toolkit/app/review";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   isReviewAgentActive,
   REVIEW_AGENT_ACTIONS,
@@ -28,7 +29,6 @@ import {
 import { modelDisplayName } from "@shared/review-agent-identity";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { toast } from "sonner";
 
 import { isDesignHostChatEmbed } from "@/lib/agent-chat";
 
@@ -425,7 +425,10 @@ export function useReviewAgentRequests({
       const { threadId } = input;
       const currentDesignId = designIdRef.current;
       if (!activeRef.current || !currentDesignId) {
-        toast.error(tRef.current("review.agent.startFailed"));
+        toast.add({
+          type: "error",
+          title: tRef.current("review.agent.startFailed"),
+        });
         return "unavailable";
       }
       const now = Date.now();
@@ -437,7 +440,7 @@ export function useReviewAgentRequests({
             isReviewAgentRequestLive(request, now),
         )
       ) {
-        toast.info(tRef.current("review.agent.busy"));
+        toast.add({ color: "info", title: tRef.current("review.agent.busy") });
         return "busy";
       }
       const { selection } = input;
@@ -453,7 +456,10 @@ export function useReviewAgentRequests({
           );
         } catch (error) {
           if (isAgentChatAiSetupRequiredError(error)) {
-            toast.error(tRef.current("review.agent.setupRequired"));
+            toast.add({
+              type: "error",
+              title: tRef.current("review.agent.setupRequired"),
+            });
             return "setup-required";
           }
           throw error;
@@ -476,7 +482,10 @@ export function useReviewAgentRequests({
         });
         if (result.outcome === "busy") {
           await refetch();
-          toast.info(tRef.current("review.agent.busy"));
+          toast.add({
+            color: "info",
+            title: tRef.current("review.agent.busy"),
+          });
           return "busy";
         }
         // Seed the row as active so its first terminal sighting refreshes the thread.
@@ -498,13 +507,14 @@ export function useReviewAgentRequests({
               session,
             );
             if (outcome !== "accepted") {
-              toast.error(
-                tRef.current(
+              toast.add({
+                type: "error",
+                title: tRef.current(
                   outcome === "setup-required"
                     ? "review.agent.setupRequired"
                     : "review.agent.startFailed",
                 ),
-              );
+              });
               await refetch();
               return "unavailable";
             }

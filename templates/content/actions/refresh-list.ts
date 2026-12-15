@@ -8,6 +8,7 @@ export default defineAction({
   deferLoading: false,
   schema: z.object({}),
   http: false,
+  mcpTool: false,
   run: async () => {
     await writeAppState("refresh-signal", { ts: Date.now() });
     return "Triggered UI refresh";

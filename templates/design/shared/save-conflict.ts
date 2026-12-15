@@ -8,6 +8,8 @@ export const SOURCE_VERSION_CONFLICT_ERROR_CODE = "source_version_conflict";
 export const SOURCE_VERSION_UNVERIFIABLE_ERROR_CODE =
   "source_version_unverifiable";
 
+export const SAVE_ACTOR_CHANGED_ERROR_CODE = "save_actor_changed";
+
 /** The file a save or read targets no longer exists. */
 export const SOURCE_FILE_NOT_FOUND_ERROR_CODE = "source_file_not_found";
 

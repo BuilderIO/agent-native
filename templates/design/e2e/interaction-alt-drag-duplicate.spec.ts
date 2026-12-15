@@ -425,9 +425,7 @@ async function zoomOutToBoardDropPoint(
 async function layerNames(page: Page): Promise<string[]> {
   return page
     .getByRole("tree", { name: "Layers" })
-    .locator(
-      '[role="treeitem"]:not([aria-level="1"]) [data-layer-row-button] span[title]',
-    )
+    .locator('[role="treeitem"]:not([aria-level="1"]) span[title]')
     .evaluateAll((nodes) =>
       nodes.map((node) => node.getAttribute("title") ?? ""),
     );
@@ -475,7 +473,7 @@ async function dragBoardLayerCopyToEmptyCanvas(
   await expect(sourceRow).toBeVisible();
   await sourceRow.click({ force: true });
   await expect(
-    sourceRow.locator('xpath=ancestor::*[@role="treeitem"][1]'),
+    sourceRow.locator('xpath=ancestor-or-self::*[@role="treeitem"][1]'),
   ).toHaveAttribute("aria-selected", "true");
   const selectionBox = page.locator("[data-board-object-selection-box]");
   await expect(selectionBox).toBeVisible();
@@ -738,9 +736,7 @@ async function selectedRowsNamed(page: Page, name: string) {
   return page
     .getByRole("tree", { name: "Layers" })
     .locator('[role="treeitem"]')
-    .filter({
-      has: page.locator(`[data-layer-row-button] span[title="${name}"]`),
-    })
+    .filter({ has: page.locator(`span[title="${name}"]`) })
     .evaluateAll((rows) =>
       rows.flatMap((row, index) =>
         row.getAttribute("aria-selected") === "true" ? [index] : [],
@@ -1275,7 +1271,7 @@ test.describe("absolute child exit from a plain frame", () => {
       .first();
     await childRow.click({ force: true });
     await expect(
-      childRow.locator('xpath=ancestor::*[@role="treeitem"][1]'),
+      childRow.locator('xpath=ancestor-or-self::*[@role="treeitem"][1]'),
     ).toHaveAttribute("aria-selected", "true");
     const [outerBox, childBox, laterBox] = await Promise.all([
       outer.boundingBox(),

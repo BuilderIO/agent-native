@@ -1,4 +1,5 @@
 import { useFormatters, useT } from "@agent-native/core/client/i18n";
+import type { ReviewComment } from "@agent-native/core/review";
 import {
   CommentBody,
   formatReviewCommentRelativeTime,
@@ -6,38 +7,48 @@ import {
   ReviewAuthorAvatar,
   type ReviewThread,
 } from "@agent-native/toolkit/app/review";
-import { IconCircleCheck } from "@tabler/icons-react";
-
-import { cn } from "@/lib/utils";
+import { AvatarGroup } from "@agent-native/toolkit/ui/base-ui/avatar";
+import {
+  ThreadRow,
+  ThreadRowBody,
+  ThreadRowFooter,
+  ThreadRowHeader,
+  ThreadRowIndicator,
+  ThreadRowMedia,
+  ThreadRowMeta,
+} from "@agent-native/toolkit/ui/base-ui/thread-row";
+import { CheckCircledIcon } from "@radix-ui/react-icons";
 
 export interface ReviewThreadRowProps {
   thread: ReviewThread;
   unread: boolean;
   active: boolean;
+  pageName?: string | null | undefined;
   onSelect: (thread: ReviewThread) => void;
 }
+
+const MAX_AVATARS = 3;
 
 export function ReviewThreadRow({
   thread,
   unread,
   active,
+  pageName,
   onSelect,
 }: ReviewThreadRowProps) {
   const t = useT();
   const formatters = useFormatters();
-  const { root } = thread;
+  const { root, replies } = thread;
   const resolved = root.status === "resolved";
-  const agent = resolveReviewAgent({
-    createdBy: root.createdBy,
-    authorName: root.authorName,
-  });
-  // An agent's email is its owner's address, so only people fall back to it.
-  const author =
-    root.authorName?.trim() ||
-    (agent ? null : root.authorEmail?.trim()) ||
-    (agent ? t("review.agentBadge") : t("review.reviewer"));
+  const rootAuthor = authorOf(root, t);
+  const participants = uniqueAuthors([root, ...replies], t).slice(
+    0,
+    MAX_AVATARS,
+  );
+  const lastReply =
+    replies.length > 0 ? replies[replies.length - 1] : undefined;
   const screenReaderName = [
-    author,
+    rootAuthor.name,
     unread ? t("review.unread") : null,
     resolved ? t("review.resolved") : null,
   ]
@@ -45,59 +56,98 @@ export function ReviewThreadRow({
     .join(" ");
 
   return (
-    <button
-      type="button"
+    <ThreadRow
+      onClick={() => onSelect(thread)}
+      selected={active}
+      unread={unread}
       data-review-thread-row
       data-review-thread-id={root.threadId}
       data-review-thread-unread={unread ? "true" : undefined}
       aria-current={active ? "true" : undefined}
-      onClick={() => onSelect(thread)}
-      className={cn(
-        "relative flex h-8 w-full min-w-0 items-center gap-2 px-4 text-left transition-colors hover:bg-muted/60",
-        active && "bg-secondary",
-      )}
     >
-      {unread ? (
-        <span
-          aria-hidden="true"
-          className="absolute start-1 top-1/2 size-1.5 -translate-y-1/2 rounded-full bg-primary"
-        />
-      ) : null}
-      <span className="sr-only">{screenReaderName}</span>{" "}
-      <ReviewAuthorAvatar
-        name={author}
-        email={root.authorEmail}
-        agent={agent}
-        size={16}
-        decorative
-      />
-      <CommentBody
-        compact
-        body={root.body}
-        mentions={root.mentions}
-        className={cn(
-          "min-w-0 flex-1 truncate whitespace-nowrap text-[11px] leading-4 text-foreground",
-          unread && "font-medium",
-        )}
-      />
-      <span className="flex shrink-0 items-center gap-1">
-        {resolved ? (
-          <IconCircleCheck
-            aria-hidden="true"
-            className="size-3 shrink-0 text-muted-foreground"
-          />
+      <span className="sr-only">{screenReaderName}</span>
+      <ThreadRowHeader>
+        <ThreadRowMedia>
+          <AvatarGroup aria-hidden="true">
+            {participants.map((author) => (
+              <ReviewAuthorAvatar
+                key={author.key}
+                name={author.name}
+                email={author.email}
+                agent={author.agent}
+                size={20}
+                decorative
+              />
+            ))}
+          </AvatarGroup>
+        </ThreadRowMedia>
+        {resolved || unread ? (
+          <ThreadRowIndicator dot={!resolved && unread}>
+            {resolved ? <CheckCircledIcon aria-hidden="true" /> : null}
+          </ThreadRowIndicator>
         ) : null}
-        <time
-          dateTime={root.createdAt}
-          className={cn(
-            "text-[11px] leading-4",
-            // The active row sits on `bg-secondary`, where the muted token falls to 4.26:1.
-            active ? "text-foreground/70" : "text-muted-foreground",
-          )}
-        >
+      </ThreadRowHeader>
+      <ThreadRowMeta>
+        <span>{rootAuthor.name}</span>
+        <time dateTime={root.createdAt}>
           {formatReviewCommentRelativeTime(root.createdAt, formatters)}
         </time>
-      </span>
-    </button>
+        {pageName ? (
+          <>
+            <span aria-hidden="true">{"·"}</span>
+            <span>{pageName}</span>
+          </>
+        ) : null}
+      </ThreadRowMeta>
+      <ThreadRowBody>
+        <CommentBody compact body={root.body} mentions={root.mentions} />
+      </ThreadRowBody>
+      {lastReply ? (
+        <ThreadRowFooter>
+          <span>{t("review.repliesCount", { count: replies.length })}</span>{" "}
+          {"·"} {authorOf(lastReply, t).name}{" "}
+          {formatReviewCommentRelativeTime(lastReply.createdAt, formatters)}
+        </ThreadRowFooter>
+      ) : null}
+    </ThreadRow>
   );
+}
+
+interface ThreadAuthor {
+  key: string;
+  name: string;
+  email: string | null | undefined;
+  agent: ReturnType<typeof resolveReviewAgent>;
+}
+
+function authorOf(
+  comment: ReviewComment,
+  t: ReturnType<typeof useT>,
+): ThreadAuthor {
+  const agent = resolveReviewAgent({
+    createdBy: comment.createdBy,
+    authorName: comment.authorName,
+  });
+  const name =
+    comment.authorName?.trim() ||
+    (agent ? null : comment.authorEmail?.trim()) ||
+    (agent ? t("review.agentBadge") : t("review.reviewer"));
+  return {
+    key: `${agent ? "agent" : "person"}:${comment.authorEmail ?? name}`,
+    name,
+    email: comment.authorEmail,
+    agent,
+  };
+}
+
+function uniqueAuthors(
+  comments: readonly ReviewComment[],
+  t: ReturnType<typeof useT>,
+): ThreadAuthor[] {
+  const seen = new Map<string, ThreadAuthor>();
+  for (const comment of comments) {
+    const author = authorOf(comment, t);
+    if (!seen.has(author.key)) seen.set(author.key, author);
+  }
+  return [...seen.values()];
 }

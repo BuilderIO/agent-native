@@ -20,7 +20,11 @@ import {
   runWithRequestContext,
   resolveGoogleProviderCredentialCandidatesWithReader,
 } from "@agent-native/core/server";
-import { resolveWorkspaceConnectionForApp } from "@agent-native/core/workspace-connections";
+import {
+  googleSuiteSignInScopes,
+  reconcileGoogleSuiteAfterAppSignIn,
+  resolveWorkspaceConnectionForApp,
+} from "@agent-native/core/workspace-connections";
 
 import type {
   CalendarEvent,
@@ -564,7 +568,9 @@ export async function getAuthUrl(
   const oauth2 = createOAuth2Client(clientId, clientSecret, uri);
   return oauth2.generateAuthUrl({
     access_type: "offline",
-    scope: SCOPES,
+    scope: [
+      ...new Set([...SCOPES, ...(await googleSuiteSignInScopes(owner, orgId))]),
+    ],
     prompt: selectAccount ? "consent select_account" : "consent",
     state,
   });
@@ -588,7 +594,26 @@ export async function exchangeCode(
     orgId,
   );
   await saveExchangedTokens(tokens, email, photoUrl, owner);
+  await recordGoogleSuiteConnections(email, owner ?? email, orgId);
   return email;
+}
+
+async function recordGoogleSuiteConnections(
+  accountId: string,
+  ownerEmail: string,
+  orgId?: string,
+): Promise<void> {
+  const result = await reconcileGoogleSuiteAfterAppSignIn({
+    accountId,
+    ownerEmail,
+    orgId,
+  });
+  if (!result.ok) {
+    console.warn(
+      "[calendar] Google suite connections not recorded:",
+      result.error,
+    );
+  }
 }
 
 export interface GoogleSignInProfile {
@@ -624,6 +649,7 @@ export async function exchangeSignInCode(
       if (!grantsCalendarScope(tokens.scope)) return false;
       try {
         await saveExchangedTokens(tokens, email, photoUrl);
+        await recordGoogleSuiteConnections(email, email, orgId);
         return true;
       } catch (error) {
         if (

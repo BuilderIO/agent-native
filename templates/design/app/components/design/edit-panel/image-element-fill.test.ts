@@ -109,6 +109,15 @@ describe("image adjustments", () => {
     ).toBe("blur(4px)");
   });
 
+  it("leaves authored values the user did not adjust", () => {
+    const authored = "contrast(1.4) saturate(3) opacity(0.5)";
+    const unchanged = imageAdjustmentsFromFilter(authored);
+    expect(imageAdjustmentFilter(authored, unchanged)).toBe(authored);
+    expect(imageAdjustmentFilter(authored, { ...unchanged, opacity: 0 })).toBe(
+      "contrast(1.4) saturate(3) opacity(0)",
+    );
+  });
+
   it("writes the row's opacity as a filter so layer opacity stays separate", () => {
     const filter = imageAdjustmentFilter("none", {
       opacity: 60,

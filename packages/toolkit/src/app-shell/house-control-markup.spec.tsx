@@ -234,12 +234,7 @@ it("preserves generated control opening-tag bytes across the supported fixture m
   const tags: string[] = [];
   const cases: Record<string, number[]> = {};
   const indexes = new Map<string, number>();
-  const capture = async (
-    name: string,
-    node: ReactNode,
-    look: string,
-    theme: string,
-  ) => {
+  const capture = async (name: string, node: ReactNode, look: string) => {
     const drawerCount = name.includes("/drawer/")
       ? Number(name.split("/").at(-1))
       : 0;
@@ -249,7 +244,6 @@ it("preserves generated control opening-tag bytes across the supported fixture m
       removeEventListener() {},
     }));
     const host = document.createElement("div");
-    host.className = theme;
     document.body.append(host);
     const root = createRoot(host);
     try {
@@ -298,47 +292,37 @@ it("preserves generated control opening-tag bytes across the supported fixture m
       vi.unstubAllGlobals();
     }
   };
-  for (const look of ["default", "house"])
-    for (const theme of ["light", "dark"]) {
-      for (const kind of houseFixtureKinds)
-        for (const presentation of presentations)
-          for (const state of states)
-            for (const count of [1, 2]) {
-              const name = [look, theme, kind, presentation, state, count].join(
-                "/",
-              );
-              await capture(
-                name,
-                <>
-                  {Array.from({ length: count }, (_, i) => (
-                    <Fixture
-                      key={i}
-                      kind={kind}
-                      state={state}
-                      presentation={presentation}
-                    />
-                  ))}
-                </>,
-                look,
-                theme,
-              );
-            }
-      await capture(
-        `${look}/${theme}/retained-trigger`,
-        <MenuFixture />,
+  for (const look of ["default", "house"]) {
+    for (const kind of houseFixtureKinds)
+      for (const presentation of presentations)
+        for (const state of states)
+          for (const count of [1, 2]) {
+            const name = [look, kind, presentation, state, count].join("/");
+            await capture(
+              name,
+              <>
+                {Array.from({ length: count }, (_, i) => (
+                  <Fixture
+                    key={i}
+                    kind={kind}
+                    state={state}
+                    presentation={presentation}
+                  />
+                ))}
+              </>,
+              look,
+            );
+          }
+    await capture(`${look}/retained-trigger`, <MenuFixture />, look);
+    for (const shape of nativeShapes) {
+      const native = await capture(
+        `${look}/retained-native/${shape}`,
+        <NativeFixture shape={shape} />,
         look,
-        theme,
       );
-      for (const shape of nativeShapes) {
-        const native = await capture(
-          `${look}/${theme}/retained-native/${shape}`,
-          <NativeFixture shape={shape} />,
-          look,
-          theme,
-        );
-        expect(native.nativeOptions).toHaveLength(1);
-        expect(native.openingTags).toHaveLength(1);
-      }
+      expect(native.nativeOptions).toHaveLength(1);
+      expect(native.openingTags).toHaveLength(1);
     }
+  }
   expect({ tags, cases }).toMatchSnapshot();
 }, 600_000);

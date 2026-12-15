@@ -17,6 +17,7 @@ vi.mock("../chat-threads/store.js", () => ({
 import {
   resolveRunThreadId,
   callerOwnsThread,
+  callerOwnsOrMayStartThread,
   callerOwnsRun,
   callerHasThreadAccess,
   callerHasRunAccess,
@@ -26,6 +27,7 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
+// oracle-change(packages/core/src/agent/run-ownership.runtime-contract.spec.ts): This suite already runs every case from the deleted duplicate with the same assertions.
 describe("run-ownership", () => {
   describe("resolveRunThreadId", () => {
     it("prefers the in-memory run and does not hit SQL", async () => {
@@ -67,6 +69,24 @@ describe("run-ownership", () => {
       expect(await callerOwnsThread("a@x.com", null)).toBe(false);
       expect(await callerOwnsThread("a@x.com", undefined)).toBe(false);
       expect(getThread).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("callerOwnsOrMayStartThread", () => {
+    it("true when the caller owns the thread", async () => {
+      getThread.mockResolvedValue({ ownerEmail: "a@x.com" });
+      expect(await callerOwnsOrMayStartThread("a@x.com", "t1")).toBe(true);
+      expect(getThread).toHaveBeenCalledWith("t1");
+    });
+
+    it("true for a thread that doesn't exist yet", async () => {
+      getThread.mockResolvedValue(null);
+      expect(await callerOwnsOrMayStartThread("a@x.com", "t-new")).toBe(true);
+    });
+
+    it("false for someone else's thread", async () => {
+      getThread.mockResolvedValue({ ownerEmail: "a@x.com" });
+      expect(await callerOwnsOrMayStartThread("b@x.com", "t1")).toBe(false);
     });
   });
 

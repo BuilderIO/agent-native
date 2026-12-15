@@ -1,0 +1,38 @@
+===================================================================
+--- a/app/i18n/en-US.ts
++++ b/app/i18n/en-US.ts
+@@ -1,5 +1,34 @@
+ const messages = {
++  agentPanel: {
++    connectBuilderIo: "Connect AI",
++    connectingBuilder: "Connecting…",
++    builderOrOwnKeys: "Use included credits, or add your own provider keys.",
++  },
++  agentChat: {
++    composer: {
++      connectBuilder: "Connect AI",
++      connectingBuilder: "Connecting…",
++      billingBuilderCredits: "Uses credits",
++    },
++    setup: {
++      connectBuilder: "Connect AI",
++      reconnectBuilder: "Reconnect AI",
++      builderCredits: "Free credits included, or use your own API key.",
++      builderOrOwnKeys: "Use included credits, or add your own provider keys.",
++    },
++    recovery: {
++      connectingBuilder: "Connecting…",
++      reconnectBuilder: "Reconnect AI",
++    },
++    message: {
++      usageBuilderCredits: "Credits used {{amount}}",
++      usageEstimatedBuilderCredits: "Estimated credits {{amount}}",
++      usageMixedBuilderCredits: "Reported and estimated credits {{amount}}",
++    },
++    usage: { builderCredits: "Credits" },
++    errorMessages: { addCreditsInBuilder: "Add credits" },
++  },
+   composerSources: {
+     reference: "Reference a conversation…",
+     group: "Conversations",
+     authentication: "Sign in to add a reference.",

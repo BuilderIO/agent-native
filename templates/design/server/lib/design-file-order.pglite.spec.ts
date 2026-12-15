@@ -5,7 +5,10 @@ import { drizzle } from "drizzle-orm/pglite";
 import { describe, expect, it } from "vitest";
 
 import * as schema from "../db/schema.js";
-import { designFileOrder } from "./design-file-order.js";
+import {
+  designFileOrder,
+  readDesignFilesInEditorOrder,
+} from "./design-file-order.js";
 
 const require = createRequire(
   new URL("../../../../packages/core/package.json", import.meta.url),
@@ -198,6 +201,66 @@ describe("designFileOrder against PGlite", () => {
         "nonnull-screen",
         "z-restored-null",
         "null-other",
+      ]);
+    } finally {
+      await pglite.close();
+    }
+  });
+
+  it("reads export files in editor order after an earlier screen is edited", async () => {
+    const pglite = await PGlite.create("memory://");
+
+    try {
+      await pglite.exec(`
+        CREATE TABLE design_files (
+          id TEXT PRIMARY KEY,
+          design_id TEXT NOT NULL,
+          filename TEXT NOT NULL,
+          content TEXT NOT NULL,
+          file_type TEXT NOT NULL DEFAULT 'html',
+          page_id TEXT,
+          created_at TEXT
+        );
+        CREATE TABLE design_screen_restore_claims (
+          id TEXT PRIMARY KEY,
+          design_id TEXT NOT NULL,
+          source_file_id TEXT NOT NULL,
+          snapshot TEXT NOT NULL,
+          consumed_at TEXT,
+          restored_file_id TEXT,
+          created_at TEXT NOT NULL
+        );
+        INSERT INTO design_files (id, design_id, filename, content, created_at) VALUES
+          ('one', 'd', 'one.html', 'first', '2026-10-14T12:00:00.000Z'),
+          ('two', 'd', 'two.html', 'second', '2026-10-14T12:00:01.000Z'),
+          ('three', 'd', 'three.html', 'third', '2026-10-14T12:00:02.000Z');
+        UPDATE design_files SET content = 'first edited' WHERE id = 'one';
+      `);
+      const db = drizzle(pglite, { schema });
+
+      // oracle-change: the editor-order read now also returns each file's pageId
+      expect(await readDesignFilesInEditorOrder(db, "d")).toEqual([
+        {
+          id: "one",
+          filename: "one.html",
+          fileType: "html",
+          pageId: null,
+          content: "first edited",
+        },
+        {
+          id: "two",
+          filename: "two.html",
+          fileType: "html",
+          pageId: null,
+          content: "second",
+        },
+        {
+          id: "three",
+          filename: "three.html",
+          fileType: "html",
+          pageId: null,
+          content: "third",
+        },
       ]);
     } finally {
       await pglite.close();

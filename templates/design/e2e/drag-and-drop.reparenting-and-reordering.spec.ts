@@ -1,8 +1,9 @@
-import { FIXTURE } from "./drag-and-drop.shared";
+import { FIXTURE, postAction } from "./drag-and-drop.shared";
 import { expandAllLayers } from "./helpers";
 import {
   expect,
   expectOnlyChanged,
+  savedNodeMap,
   styleOf,
   test,
   type App,
@@ -28,14 +29,75 @@ async function openFixture(app: App) {
   return id;
 }
 
+// oracle-change: Layers rows are single treeitem elements with no inner button
 function layerRow(app: App, name: string) {
   return app.page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("button", { name, exact: true })
-    .locator('xpath=ancestor::*[@role="treeitem"][1]');
+    .getByRole("treeitem", { name, exact: true });
 }
 
 test.describe("reparenting and reordering", () => {
+  test("Undo restores the moved subtree and preserves an independently edited caption", async ({
+    app,
+    page,
+  }) => {
+    const source = `<!doctype html><html><head><title>Reparent</title></head><body style="margin:0;height:900px">
+      <section data-agent-native-node-id="origin" data-agent-native-layer-name="Origin" style="position:absolute;left:20px;top:20px;width:300px;height:200px">
+        <p data-agent-native-node-id="before">First sibling</p>
+        <button data-agent-native-node-id="button" data-agent-native-layer-name="Move button" style="width:140px;height:42px"><span data-agent-native-node-id="caption">Original caption</span><svg data-agent-native-node-id="icon" width="10" height="10"><path data-agent-native-node-id="path" d="M0 0L9 9"/></svg></button>
+        <p data-agent-native-node-id="after">Last sibling</p>
+      </section><section data-agent-native-node-id="destination" data-agent-native-layer-name="Destination" style="position:absolute;left:400px;top:20px;width:300px;min-height:200px;display:flex"><p data-agent-native-node-id="untouched">Destination sibling</p></section>
+    </body></html>`;
+    const id = await app.seed(source);
+    await app.open(id);
+    await app.zoomToFit();
+    await expandAllLayers(page);
+    await app.settled();
+    const before = await app.savedHtml(id);
+    await layerRow(app, "Move button").dragTo(layerRow(app, "Destination"));
+    await expect
+      .poll(async () => (await app.savedNodes(id)).get("button")?.parent)
+      .toBe("destination");
+    await app.settled();
+
+    const record = await app.savedRecord(id);
+    const file = record.files.find(
+      (candidate) => candidate.filename === "index.html",
+    );
+    if (!file?.content) throw new Error("The moved screen has no source");
+    const edited = (html: string) =>
+      html.replace(">Original caption<", ">Independent caption<");
+    const remote = edited(file.content);
+    expect(remote).not.toBe(file.content);
+    await postAction(page, "update-file", { id: file.id, content: remote });
+    expect(await app.savedHtml(id)).toBe(remote);
+    const undone = savedNodeMap(edited(before));
+    const redone = savedNodeMap(remote);
+    app.allowFailure(
+      /http 409 POST .*update-file|Failed to load resource: the server responded with a status of 409/i,
+      "The first save may owe a retry to the independent file edit.",
+    );
+    for (let cycle = 0; cycle < 3; cycle++) {
+      await page.keyboard.press("ControlOrMeta+z");
+      await expect
+        .poll(async () => (await app.savedNodes(id)).get("button")?.parent)
+        .toBe("origin");
+      await app.settled();
+      expect(await app.savedNodes(id)).toEqual(undone);
+      await page.keyboard.press("ControlOrMeta+Shift+z");
+      await expect
+        .poll(async () => (await app.savedNodes(id)).get("button")?.parent)
+        .toBe("destination");
+      await app.settled();
+      expect(await app.savedNodes(id)).toEqual(redone);
+    }
+    const accepted = await app.savedHtml(id);
+    await page.reload();
+    await expect(app.node("caption")).toHaveText("Independent caption");
+    expect(await app.savedHtml(id)).toBe(accepted);
+    expect(await app.savedNodes(id)).toEqual(redone);
+  });
+
   test("dragging a chip onto the far half of the last chip moves it to the end and nothing else", async ({
     app,
   }) => {

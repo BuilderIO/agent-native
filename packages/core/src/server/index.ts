@@ -352,6 +352,7 @@ export {
   createContextXrayPlugin,
   defaultContextXrayPlugin,
 } from "../agent/context-xray/plugin.js";
+export { isContextLeftOut } from "../agent/context-xray/leave-out.js";
 export {
   createObservationalMemoryPlugin,
   defaultObservationalMemoryPlugin,
@@ -516,6 +517,7 @@ export {
   type CollabPluginOptions,
   type CollabResourceIdResolver,
 } from "./collab-plugin.js";
+export type { CollabUnwrittenSeeder } from "../collab/routes.js";
 
 export {
   spawnTask,
@@ -566,7 +568,15 @@ export {
   loadActionsFromStaticRegistry,
   mergeCoreSharingActions,
   registerPackageActions,
+  deployShapedActionModule,
 } from "./action-discovery.js";
+export {
+  ensureActionEntryLoaded,
+  LazyActionNotLoadedError,
+  lazyActionModule,
+  loadAllLazyActions,
+  preloadedActionModuleSource,
+} from "./lazy-actions.js";
 export {
   attachToolSearch,
   createToolSearchEntry,
@@ -706,6 +716,8 @@ export {
   oauthCallbackResponse,
   oauthErrorPage,
   oauthDesktopExchangePage,
+  DESKTOP_OAUTH_HANDOFF_HEADER,
+  desktopOAuthHandoffScheme,
   type OAuthStatePayload,
   type OAuthStateDecodeFailureReason,
   type DecodeOAuthStateResult,
@@ -933,12 +945,30 @@ export {
   reserveFusionHostingSlug,
   deployFusionProject,
   getFusionDeploys,
+  createFusionProject,
+  createFusionBranch,
+  abortFusionBranchRun,
+  createFusionPreviewBranch,
+  archiveFusionBranch,
+  mergeFusionBranch,
+  deleteFusionProject,
   getFusionBranchEditorUrl,
   getFusionHostingUrl,
   type FusionBranchRef,
   type EnsureFusionContainerResult,
   type SendFusionMessageResult,
 } from "./fusion-app.js";
+export {
+  isAnStudioFlagEnabled,
+  registerAnStudioChatHooks,
+} from "./an-studio-service-account.js";
+export {
+  AnStudioAccountError,
+  getAnStudioKey,
+  linkAnStudioKey,
+  removeAnStudioMember,
+  type AnStudioOwner,
+} from "./an-studio-account.js";
 
 export {
   sendEmail,
@@ -996,6 +1026,8 @@ export {
   registerRecurringSweepHandler,
   runRecurringSweepHandlers,
   type RecurringSweepContext,
+  type RecurringSweepFailureDetail,
+  type RecurringSweepFailureSteps,
   type RecurringSweepHandler,
   type RecurringSweepHandlerOptions,
 } from "../jobs/sweep-hooks.js";
@@ -1025,6 +1057,7 @@ export {
   normalizeAppBasePath,
   withConfiguredAppBasePath,
 } from "./app-base-path.js";
+export { registerCsrfExemptPath } from "./csrf.js";
 export {
   signShortLivedToken,
   verifyShortLivedToken,

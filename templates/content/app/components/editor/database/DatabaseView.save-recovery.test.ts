@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import {
   contentDatabaseViewSaveRequest,
   createDatabaseView,
+  databaseViewSetupRevision,
   defaultDatabaseViewConfig,
   databaseViewConfigWithSavedQueryState,
   rollbackFailedDatabaseViewSave,
@@ -178,5 +179,33 @@ describe("database view save compatibility", () => {
         viewConfig: defaultDatabaseViewConfig(),
       }),
     ).toThrow("Collection view save context is unavailable");
+  });
+});
+
+describe("database view save contract", () => {
+  it("names the revisions of the collection as last read", () => {
+    const response: ContentDatabaseResponse = {
+      ...databaseResponse(),
+      configurationRevision: "configuration-2",
+      mutationContract: {
+        target: {
+          ...guardedRevision.target,
+          authorityScope: { kind: "personal", id: "dev" },
+        },
+        schemaRevision: "schema-2",
+        naturalKeyPropertyId: null,
+        properties: [],
+      },
+    };
+    expect(databaseViewSetupRevision(response)).toEqual({
+      ...guardedRevision,
+      schemaRevision: "schema-2",
+      configurationRevision: "configuration-2",
+    });
+  });
+
+  it("has no contract for a collection read without one", () => {
+    expect(databaseViewSetupRevision(databaseResponse())).toBeNull();
+    expect(databaseViewSetupRevision(undefined)).toBeNull();
   });
 });

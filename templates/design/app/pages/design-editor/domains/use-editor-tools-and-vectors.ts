@@ -1,3 +1,4 @@
+import { useAppSelection } from "@agent-native/core/client/host";
 import { registerBeforeAgentTurnFlush } from "@agent-native/core/client/navigation";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import type { ReviewComment } from "@agent-native/core/review";
@@ -6,6 +7,7 @@ import {
   buildReviewThreads,
   type ReviewThread,
 } from "@agent-native/toolkit/app/review";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   buildCodeLayerProjection,
   removeCodeLayerNodeFromHtml,
@@ -17,9 +19,9 @@ import {
   type PenGeometry,
   type PenPath,
 } from "@shared/pen-path";
+import { reviewNodeReference } from "@shared/review-node-reference";
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { flushSync } from "react-dom";
-import { toast } from "sonner";
 
 import type { CreatePrimitiveSpec } from "@/components/design/design-canvas/creation";
 import type { ScaleToolControls } from "@/components/design/edit-panel/scale-properties";
@@ -86,6 +88,7 @@ import {
   EMPTY_TEXT_CLEANUP_RETRY_MS,
 } from "../editor-constants";
 import { buildSignInHrefForComment } from "../editor-helpers";
+import { designAppSelection } from "../effects/design-app-selection";
 import {
   flushPendingMirroredSelectionToAgentChat,
   runMirrorSelectionToAgentChat,
@@ -203,6 +206,7 @@ export function useEditorToolsAndVectors({
     hostOwnsChrome,
     hostEmbeddedEditor,
     isVisualEditSurface,
+    hostChat,
   } = editorCore;
   const {
     activeLeftPanel,
@@ -265,11 +269,11 @@ export function useEditorToolsAndVectors({
     remoteVisualEditPending,
   } = editorFilesAndSaving;
   const {
-    responsiveEditScope,
     activeFile,
     handleBreakpointBarSelect,
     interactDeviceName,
     interactDeviceSize,
+    interactFormat,
     interactTheme,
     setCameraCommand,
     cameraCommandNonceRef,
@@ -305,7 +309,9 @@ export function useEditorToolsAndVectors({
   const setVectorEditingStateFromMode = useCallback(
     (next: Omit<VectorEditingState, "lastAcceptedPath"> | null) => {
       if (vectorEditingState?.pendingCommit) {
-        toast.info(t("visualEditor.saving"), {
+        toast.add({
+          color: "info",
+          title: t("visualEditor.saving"),
           id: `design-source-linked-edit-pending:${vectorEditingState.screenId}`,
         });
         return false;
@@ -405,9 +411,9 @@ export function useEditorToolsAndVectors({
           submit: true,
         }).then((result) => {
           if (result.delivered === "unconfirmed") {
-            toast.message(t("review.agent.hostChatUnconfirmed"));
+            toast.add({ title: t("review.agent.hostChatUnconfirmed") });
           } else if (!result.delivered) {
-            toast.error(t("review.agent.startFailed"));
+            toast.add({ type: "error", title: t("review.agent.startFailed") });
           }
         });
         return;
@@ -499,7 +505,8 @@ export function useEditorToolsAndVectors({
         setViewMode("overview");
         setActiveFileId(boardTarget ? (boardFileId ?? null) : targetId);
         setOverviewSelectedScreenIds(boardTarget ? [] : [targetId]);
-        setSelectedLayerIdsState(boardTarget ? [] : [targetId]);
+        const nodeId = reviewNodeReference(thread.root).targetNodeId;
+        setSelectedLayerIdsState(boardTarget ? [] : [nodeId ?? targetId]);
         setMode("edit");
       }
       setActiveLeftPanel("threads");
@@ -554,6 +561,7 @@ export function useEditorToolsAndVectors({
             currentUserEmail: session?.email,
             currentTargetId:
               activeFile?.id === boardFileId ? null : activeFile?.id,
+            selectedNodeIds: selectedLayerIdsState,
             screens: reviewPanelScreens,
             signInHref: signInToCommentHref,
             onSelectThread: handleReviewThreadSelect,
@@ -567,6 +575,7 @@ export function useEditorToolsAndVectors({
       id,
       openReviewThreadId,
       reviewPanelScreens,
+      selectedLayerIdsState,
       session?.email,
       signInToCommentHref,
     ],
@@ -1017,7 +1026,10 @@ export function useEditorToolsAndVectors({
         const baseContent = getScreenContent(current.screenId);
         if (!baseContent) {
           vectorCommitOutcomeRef.current = "refused";
-          toast.error(t("designEditor.toasts.vectorEditUnsupported"));
+          toast.add({
+            type: "error",
+            title: t("designEditor.toasts.vectorEditUnsupported"),
+          });
           setVectorEditingState((latest) =>
             latest?.layerId === current.layerId &&
             latest.screenId === current.screenId
@@ -1051,7 +1063,10 @@ export function useEditorToolsAndVectors({
             );
         if (nextContent === null) {
           vectorCommitOutcomeRef.current = "refused";
-          toast.error(t("designEditor.toasts.vectorEditUnsupported"));
+          toast.add({
+            type: "error",
+            title: t("designEditor.toasts.vectorEditUnsupported"),
+          });
           setVectorEditingState((latest) =>
             latest?.layerId === current.layerId &&
             latest.screenId === current.screenId
@@ -1073,7 +1088,10 @@ export function useEditorToolsAndVectors({
           if (result.status !== "accepted") {
             vectorCommitOutcomeRef.current = result.status;
             if (result.status === "refused") {
-              toast.error(t("editPanel.shaders.saveFailed"));
+              toast.add({
+                type: "error",
+                title: t("editPanel.shaders.saveFailed"),
+              });
             }
             setVectorEditingState((latest) =>
               latest?.layerId === current.layerId &&
@@ -1186,7 +1204,10 @@ export function useEditorToolsAndVectors({
         const baseContent = getScreenContent(current.screenId);
         if (!baseContent) {
           vectorCommitOutcomeRef.current = "refused";
-          toast.error(t("designEditor.toasts.vectorEditUnsupported"));
+          toast.add({
+            type: "error",
+            title: t("designEditor.toasts.vectorEditUnsupported"),
+          });
           updatePath(current.lastAcceptedPath, { pendingCommit: false });
           return;
         }
@@ -1202,7 +1223,10 @@ export function useEditorToolsAndVectors({
         );
         if (nextContent === null) {
           vectorCommitOutcomeRef.current = "refused";
-          toast.error(t("designEditor.toasts.vectorEditUnsupported"));
+          toast.add({
+            type: "error",
+            title: t("designEditor.toasts.vectorEditUnsupported"),
+          });
           updatePath(current.lastAcceptedPath, { pendingCommit: false });
           return;
         }
@@ -1218,7 +1242,10 @@ export function useEditorToolsAndVectors({
           );
           vectorCommitOutcomeRef.current = publication.status;
           if (publication.status === "refused") {
-            toast.error(t("editPanel.shaders.saveFailed"));
+            toast.add({
+              type: "error",
+              title: t("editPanel.shaders.saveFailed"),
+            });
           }
           if (publication.status !== "accepted") {
             updatePath(
@@ -1670,6 +1697,7 @@ export function useEditorToolsAndVectors({
       isVisualEditSurface,
       canChatWithAgent,
     }),
+    hostChat,
   );
   const commentsPanelShown = isCommentsPanelShown({
     commentsPanelOpen,
@@ -1710,6 +1738,7 @@ export function useEditorToolsAndVectors({
           width: interactDeviceSize.width,
           height: interactDeviceSize.height,
         },
+        interactFormat,
         interactTheme,
         isSignedIn,
         selectionPublishFailedLabel,
@@ -1718,7 +1747,6 @@ export function useEditorToolsAndVectors({
         persistedSelectionContextRef,
         persistedSelectionStateRef,
         persistedSelectionWriteTimerRef,
-        responsiveEditScope,
         reviewThreadId: openReviewThreadId,
         screens: agentSelectionScreens,
         selectedElement,
@@ -1743,7 +1771,6 @@ export function useEditorToolsAndVectors({
       viewMode,
       zoom,
       activeBreakpointWidthState,
-      responsiveEditScope,
       designDataJson,
       layoutGrids,
       selectedStateId,
@@ -1753,9 +1780,34 @@ export function useEditorToolsAndVectors({
       interactDeviceName,
       interactDeviceSize.width,
       interactDeviceSize.height,
+      interactFormat,
       interactTheme,
     ],
   );
+
+  const appSelection = useMemo(
+    () =>
+      designAppSelection({
+        designId: isSignedIn ? id : undefined,
+        files,
+        selectedElement,
+        selectedLayerName: selectedCodeLayerNode?.layerName,
+        overviewSelectedScreenIds,
+        viewMode,
+        activeFileId: activeFile?.id,
+      }),
+    [
+      isSignedIn,
+      id,
+      files,
+      selectedElement,
+      selectedCodeLayerNode?.layerName,
+      overviewSelectedScreenIds,
+      viewMode,
+      activeFile?.id,
+    ],
+  );
+  useAppSelection(appSelection);
 
   const mirroredSelectionIdRef = useRef<string | null>(null);
   const mirroredExcerptRef = useRef<string | null>(null);
@@ -1826,28 +1878,6 @@ export function useEditorToolsAndVectors({
     ],
   );
 
-  // PF8: rare, discrete interactions (add/activate a breakpoint) — not a
-  // per-frame gesture path. addBreakpointMutation/setActiveBreakpointMutation
-  // are useActionMutation(...) results (packages/core/src/client/use-action.ts),
-  // which return a fresh object every render (untyped passthrough of
-  // TanStack Query's useMutation with an inline mutationFn/onSuccess), so
-  // these deps still change every render — same as the ~24 other
-  // useCallback([...Mutation...]) call sites already in this file. Hoisting
-  // still centralizes the closure and keeps the JSX prop list declarative;
-  // full stabilization would require a latest-ref wrapper around
-  // useActionMutation itself, out of scope for a call-site-only fix.
-  // (handleBreakpointBarSelect itself now lives up near designBreakpoints'
-  // own declaration — see the comment there — so handleEscapeHotkey, which
-  // is defined earlier in this component than this line, can reference it.)
-  // BP-DEEP item 5 — Framer-style click-to-target: picking a BASE screen
-  // frame (a regular Screen, not one of its breakpoint sub-frames) always
-  // returns the active edit target to Base. This mirrors clicking the Base
-  // chip in BreakpointBar (handleBreakpointBarSelect(undefined)) so the two
-  // entry points ("click the frame" vs "click the chip") stay in sync
-  // instead of leaving activeBreakpointWidthState pointed at a breakpoint
-  // that's no longer the visibly-focused frame. Only resets when a
-  // breakpoint is ACTUALLY active, so plain screen-to-screen picking while
-  // already on Base doesn't fire a redundant mutation on every click.
   // PF8: onPick has no unstable deps (state setters + refs + a
   // zero-dep useCallback) — hoisting removes a fresh-arrow-per-render prop
   // on MultiScreenCanvas without changing behavior.
@@ -1939,6 +1969,7 @@ export function useEditorToolsAndVectors({
     composerContextHasOurKeyRef,
     shapeTool,
     vectorEditingState,
+    handleVectorEditExit,
     setVectorEditingState: setVectorEditingStateFromMode,
     runtimeStructureInsertRevisionRef,
     reviewFocusRequest,

@@ -1,0 +1,53 @@
+---
+title: "Design Harness"
+description: "Presets de estilo, esquemas de planejamento, guias e verificações de renderização na página de `@agent-native/core/design-harness`."
+---
+
+# Design Harness
+
+`@agent-native/core/design-harness` reúne as peças de planejamento e verificação que o app Design usa para gerar telas: 63 presets de estilo, um seletor de estilo a partir do briefing, guias por assunto, a direção Diverge e um verificador de renderização na página. Qualquer agente que escreva telas em HTML pode importá-lo. O ponto de entrada contém apenas dados e funções puras, com `zod` como única dependência, e por isso roda em qualquer serviço Node ou bundle de navegador, sem banco de dados, servidor ou runtime de ações.
+
+## Estilos
+
+`listStyles()` retorna `{ id, name, composition }` para cada preset. `getStyle(id)` retorna os padrões do preset e as opções de cada papel. `getStyle(id, params)` resolve um estilo em propriedades personalizadas de CSS. Passe `{}` para aceitar os padrões do preset.
+
+```ts
+import { getStyle, listStyles } from "@agent-native/core/design-harness";
+
+listStyles().length; // 63
+const style = getStyle("signal-board", { palette: "cobalt" });
+style.tokens["--color-primary"]; // palette, font, radius and shadow tokens
+style.imagery; // image direction for the selected imagery role
+```
+
+`params` pode substituir `palette`, `typography`, `corners`, `depth` e `imagery`. IDs de estilo desconhecidos, chaves desconhecidas e valores fora das opções de cada papel lançam um erro, para que a entrada de um chamador externo não possa injetar CSS arbitrário.
+
+## Escolhendo um estilo a partir do briefing
+
+`chooseDesignStyle(visualIntent, guides)` mapeia um `visualIntent` (`layout`, `tone` e `colors` opcional) para um estilo resolvido. Quando `visualIntent` está ausente, os guias escolhem um layout. Peça `visualIntent` ao modelo e deixe esta função escolher o preset.
+
+## Esquemas
+
+Os esquemas de planejamento e de estilo são exportados para uso como esquemas de entrada ou saída de ferramentas: `visualIntentSchema`, `guideIdSchema`, `styleIdSchema`, `styleParamsSchema`, `styleSummarySchema`, `styleOptionsSchema`, `resolvedStyleSchema`, `captureTarget`, `captureWidth` e `captureHeight`.
+
+## Guias e Diverge
+
+`designGuides` mapeia cada valor de `guideIdSchema` para uma orientação curta sobre aquele assunto, como `charts`, `mobile` ou `interaction`. O texto não cita ferramentas do produto. Um host com ferramentas próprias para uma entrada, como a orientação `edit` e `multi-screen` do Design, pode espalhar `designGuides` com spread e substituir essas entradas.
+
+`experimentDirection(planningStep?)` retorna as instruções do Diverge para uma solicitação de criação. `planningStep` é um texto opcional que nomeia a chamada de planejamento do host e é inserido antes da frase que preenche seu `direction` e `outline`.
+
+## Verificações de renderização
+
+`collectPageDiagnostics(targetNodeIds)` é executada na página renderizada e relata texto cortado, estouro horizontal e de contêiner, texto com baixo contraste, imagens quebradas, texto com tamanho zero ou fora da tela e os limites de cada alvo. Os alvos são resolvidos por `data-agent-native-node-id` ou `id`. Passe a própria função para `page.evaluate` do Playwright ou do Puppeteer, que a serializa na página:
+
+```ts
+import { collectPageDiagnostics } from "@agent-native/core/design-harness";
+
+const diagnostics = await page.evaluate(collectPageDiagnostics, ["hero"]);
+```
+
+O contraste é medido nas cores que a página realmente pinta: cores translúcidas, a `opacity` do CSS e qualquer espaço de cor do CSS são compostos ao longo da cadeia de ancestrais. O texto cujo contraste não pode ser medido, porque uma imagem ou um gradiente de fundo aparece por trás dele ou uma cor não pode ser resolvida, é listado em `unmeasuredContrastText` com uma `reason` de `background-image` ou `unresolved-color`, em vez de ser considerado aprovado.
+
+Bundlers que mantêm nomes de função com `keepNames` do esbuild (`tsx`, por exemplo) inserem chamadas `__name()` no código serializado. Defina `globalThis.__name ??= (fn) => fn` na página antes de avaliar, por exemplo com `page.addInitScript`.
+
+`verificationTarget(fileId, width, height, breakpoints, fixed)` sugere larguras e alturas de captura dentro dos limites de screenshot. Retorna uma nota `manualReview` quando o canvas fica fora desses limites.

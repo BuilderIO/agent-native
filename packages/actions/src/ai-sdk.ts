@@ -2,7 +2,7 @@ import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { serializeActionErrorBody } from "./errors.js";
 import type { ActionsRegistry } from "./registry.js";
-import { schemaToJsonSchema } from "./schema.js";
+import { schemaToJsonSchema, validateInputSchema } from "./schema.js";
 import type { ActionMap, JsonSchemaObject } from "./types.js";
 
 export interface ToolExportOptions<TCtx, TNames extends string = string> {
@@ -54,9 +54,48 @@ function requireToolJsonSchema(
 
 export interface AiSdkToolDefinition {
   description: string;
-  inputSchema: StandardSchemaV1 | JsonSchemaObject;
-  parameters: StandardSchemaV1 | JsonSchemaObject;
+  inputSchema: StandardSchemaV1;
+  parameters: StandardSchemaV1;
   execute: (args: unknown) => Promise<unknown>;
+}
+
+const aiSdkSchemaSymbol = Symbol.for("vercel.ai.schema");
+
+function toAiSdkInputSchema(
+  name: string,
+  schema: StandardSchemaV1 | undefined,
+  toolSchema: JsonSchemaObject | undefined,
+): StandardSchemaV1 {
+  if (schema && !toolSchema) return schema;
+  const json = requireToolJsonSchema(name, schema, toolSchema);
+  const inputSchema = {
+    [aiSdkSchemaSymbol]: true,
+    get jsonSchema() {
+      return structuredClone(json);
+    },
+    validate: async (value: unknown) => {
+      if (!schema) return { success: true, value };
+      try {
+        return {
+          success: true,
+          value: await validateInputSchema(schema, value, name),
+        };
+      } catch (error) {
+        return { success: false, error };
+      }
+    },
+    "~standard": {
+      version: 1 as const,
+      vendor: "agent-native",
+      validate: (value: unknown) =>
+        schema ? schema["~standard"].validate(value) : { value },
+      jsonSchema: {
+        input: () => structuredClone(json),
+        output: () => structuredClone(json),
+      },
+    },
+  };
+  return inputSchema;
 }
 
 /**
@@ -68,13 +107,15 @@ export function toAiSdkTools<TCtx, TActions extends ActionMap<TCtx>>(
 ): Record<string, AiSdkToolDefinition> {
   const tools: Record<string, AiSdkToolDefinition> = {};
   for (const [name, action] of selectAgentActions(registry, options)) {
-    const schemaOrJson =
-      action.schema ??
-      requireToolJsonSchema(name, undefined, action.toolSchema);
+    const inputSchema = toAiSdkInputSchema(
+      name,
+      action.schema,
+      action.toolSchema,
+    );
     tools[name] = {
       description: action.description,
-      inputSchema: schemaOrJson,
-      parameters: schemaOrJson,
+      inputSchema,
+      parameters: inputSchema,
       execute: async (args: unknown) =>
         registry.invokeWithContext(name, args ?? {}, options.context, {
           caller: "agent",

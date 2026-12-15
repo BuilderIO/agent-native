@@ -22,6 +22,7 @@ import {
   verifyCommentAiAttempt,
 } from "../server/lib/comment-ai.js";
 import { commentAiChangeResource } from "../server/lib/document-change-resource.js";
+import { readDocumentCommentRows } from "../server/lib/document-comment-store.js";
 import {
   assertInteractiveHtmlBlocks,
   savePiecesOfCheckedEdit,
@@ -151,6 +152,7 @@ export default defineAction({
     "Propose anchored edits against the latest text the comment is on (the Page body, or its Blocks field tab), reviewed in the comment thread that asked for them. Pass the latest attemptId from get-comment-ai-context. Unrelated edits are tolerated when each exact target remains unique. A find that is missing, repeated, or overlapping in an unchanged Page is refused with nothing saved, so correct it and call again with the same attemptId; one a later Page change broke becomes a typed review conflict. New edits on the same comment replace the requester's earlier pending ones, so never ask them to reject those.",
   schema: payloadSchema,
   errors: commentAiEditErrors,
+  mcpTool: false,
   run: async (args, ctx) => {
     const request = await requireCommentAiRequest("suggest");
     if (request.status === "suggested") {
@@ -275,17 +277,15 @@ export default defineAction({
         },
         ctx,
         async (tx) => {
-          const comments = await tx
-            .select()
-            .from(schema.documentComments)
-            .where(
-              and(
-                eq(schema.documentComments.documentId, request.documentId),
-                eq(schema.documentComments.threadId, request.threadId),
-                eq(schema.documentComments.ownerEmail, request.ownerEmail),
-              ),
-            )
-            .for("update");
+          const comments = await readDocumentCommentRows(
+            tx,
+            {
+              documentId: request.documentId,
+              threadId: request.threadId,
+              pageOwner: request.ownerEmail,
+            },
+            "wait",
+          );
           if (
             commentThreadDigest(
               comments.filter((comment) => comment.id !== receiptId),

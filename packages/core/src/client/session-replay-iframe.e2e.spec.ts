@@ -104,6 +104,11 @@ async function startHostServer(): Promise<ViteDevServer> {
   return server;
 }
 
+async function warmHostModuleGraph(server: ViteDevServer): Promise<void> {
+  await server.warmupRequest("/src/client/session-replay-iframe.e2e-host.tsx");
+  await server.waitForRequestsIdle();
+}
+
 function serverUrl(server: ViteDevServer): string {
   const url = server.resolvedUrls?.local[0];
   if (!url) throw new Error("Vite did not expose a local URL");
@@ -168,7 +173,8 @@ describe("session replay iframe recording", () => {
     );
     server = await startHostServer();
     browser = await launchBrowser();
-  }, 60_000);
+    await warmHostModuleGraph(server);
+  }, 120_000);
 
   afterAll(async () => {
     await Promise.allSettled([browser?.close(), server?.close()]);

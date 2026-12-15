@@ -3,9 +3,11 @@ import path from "node:path";
 
 import { beforeAll, describe, expect, it } from "vitest";
 
+import { catalogContractAppIdsFromEnv } from "../../vitest.template-scope.js";
 import {
   LOAD_TIMEOUT_MS,
   defaultProductionTools,
+  catalogTemplateScope,
   loadAppCatalogs,
   repoRoot,
   type AppCatalog,
@@ -258,16 +260,6 @@ function rulesFor(app: AppCatalog): ReferenceRules {
   };
 }
 
-function catalogContractAppIdsFromEnv(): string[] | undefined {
-  const raw = process.env.CATALOG_CONTRACT_APPS?.trim();
-  if (!raw) return undefined;
-  const ids = raw
-    .split(",")
-    .map((slug) => slug.trim())
-    .filter(Boolean);
-  return ids.length > 0 ? ids : undefined;
-}
-
 describe("tool reference detection", () => {
   const rules: ReferenceRules = {
     advertised: new Set(["list-documents", "get-document", "tool-search"]),
@@ -366,21 +358,28 @@ describe("tool reference detection", () => {
 });
 
 describe("static MCP instructions name only advertised tools", () => {
-  const scopedAppIds = catalogContractAppIdsFromEnv();
+  const catalogOnly = catalogContractAppIdsFromEnv();
+  const isScoped = catalogTemplateScope.isScoped || catalogOnly !== undefined;
   let apps: AppCatalog[] = [];
 
   beforeAll(async () => {
-    apps = (await loadAppCatalogs(catalogContractAppIdsFromEnv())).filter(
+    apps = (await loadAppCatalogs(catalogOnly)).filter(
       (app) => app.instructions,
     );
   }, LOAD_TIMEOUT_MS);
 
   it("covers every app that sets instructions", () => {
-    const requiredApps = scopedAppIds
-      ? apps.map((app) => app.appId)
-      : ["content", "design", "forms", "plan", "slides"];
+    const requiredApps = ["content", "design", "forms", "plan", "slides"];
+    const expected =
+      catalogOnly && !catalogTemplateScope.isScoped
+        ? apps.map((app) => app.appId)
+        : requiredApps.filter(
+            (app) =>
+              catalogTemplateScope.includes(app) &&
+              (!catalogOnly || catalogOnly.includes(app)),
+          );
     expect(apps.map((app) => app.appId)).toEqual(
-      expect.arrayContaining(requiredApps),
+      expect.arrayContaining(expected),
     );
   });
 
@@ -406,7 +405,7 @@ describe("static MCP instructions name only advertised tools", () => {
     const ownersOf = (scope: string) =>
       scope === "*" ? apps : apps.filter((app) => app.appId === scope);
     for (const [scope, entries] of Object.entries(MERGED_NOT_TOOL_NAMES)) {
-      if (scopedAppIds && (scope === "*" || !loadedAppIds.has(scope))) continue;
+      if (isScoped && (scope === "*" || !loadedAppIds.has(scope))) continue;
       for (const token of Object.keys(entries)) {
         if (
           !ownersOf(scope).some((app) =>
@@ -420,7 +419,7 @@ describe("static MCP instructions name only advertised tools", () => {
     for (const [scope, entries] of Object.entries(
       MERGED_ADVERTISED_ONLY_CONDITIONALLY,
     )) {
-      if (scopedAppIds && (scope === "*" || !loadedAppIds.has(scope))) continue;
+      if (isScoped && (scope === "*" || !loadedAppIds.has(scope))) continue;
       for (const [token, reason] of Object.entries(entries)) {
         const owners = ownersOf(scope);
         if (

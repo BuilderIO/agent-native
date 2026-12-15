@@ -1,6 +1,26 @@
 name: QA live verify
 run-name: QA live verify ${{ inputs.ref || inputs.target || 'forms-seeded' }}
 on:
+  workflow_call:
+    inputs:
+      target:
+        type: string
+        default: "forms-seeded"
+      provider:
+        type: string
+        default: browserbase
+      slot:
+        type: string
+        default: "1"
+      auth:
+        type: string
+        default: legacy-password
+      ref:
+        type: string
+        default: ""
+      host:
+        type: string
+        default: "labs.agent-native.com"
   workflow_dispatch:
     inputs:
       target:

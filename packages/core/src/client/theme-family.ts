@@ -11,6 +11,7 @@ import {
   getThemeFamilyUrlOverride,
   isThemeFamily,
   resolveThemeFamilyConfig,
+  defaultThemeFamilyForHostname,
   THEME_FAMILY_ATTRIBUTE,
   THEME_FAMILY_STATUS_ATTRIBUTE,
   themeFamilyAppStateKey,
@@ -403,12 +404,20 @@ export function useThemeFamily(): ThemeFamilyHook {
     const [configuredFamilies, configuredDefaultFamily] = JSON.parse(
       themeFamilyConfigKey,
     ) as [ThemeFamily[] | null, ThemeFamily | null];
-    return resolveThemeFamilyConfig({
+    const resolved = resolveThemeFamilyConfig({
       ...(configuredFamilies === null ? {} : { families: configuredFamilies }),
       ...(configuredDefaultFamily === null
         ? {}
         : { defaultFamily: configuredDefaultFamily }),
     });
+    const hostnameDefault =
+      typeof window === "undefined"
+        ? null
+        : defaultThemeFamilyForHostname(window.location.hostname);
+    return hostnameDefault === "agent-native" &&
+      resolved.families.includes(hostnameDefault)
+      ? { ...resolved, defaultFamily: hostnameDefault }
+      : resolved;
   }, [themeFamilyConfigKey]);
   const urlOverride =
     typeof window === "undefined"

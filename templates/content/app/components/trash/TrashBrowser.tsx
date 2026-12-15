@@ -404,6 +404,22 @@ export function TrashBrowser({
     }
   }
 
+  function selectRow(rowId: string, select: boolean, extend: boolean) {
+    const anchor =
+      extend &&
+      selectedIds.length > 0 &&
+      selectionAnchorId &&
+      visibleIds.includes(selectionAnchorId)
+        ? selectionAnchorId
+        : rowId;
+    setSelection(
+      loadedTrashSelection(
+        extendTrashSelection(visibleIds, selectedIds, anchor, rowId, select),
+      ),
+    );
+    setSelectionAnchorId(rowId);
+  }
+
   function updateFilters(next: ContentTrashFilters) {
     const browseState = reconcileTrashBrowseFilters(filters, next, expandedIds);
     setFilters(next);
@@ -673,9 +689,7 @@ export function TrashBrowser({
                       direction={filters.direction}
                       selectedIds={selectedIds}
                       expanded={expandedIds.includes(item.documentId)}
-                      onSelectionChange={(ids) =>
-                        setSelection(loadedTrashSelection(ids))
-                      }
+                      onSelectRow={selectRow}
                       onToggle={() =>
                         setExpandedIds((current) =>
                           current.includes(item.documentId)
@@ -780,7 +794,7 @@ function TrashItemWithChildren({
   direction,
   selectedIds,
   expanded,
-  onSelectionChange,
+  onSelectRow,
   onToggle,
   onOpen,
   rowHandlers,
@@ -796,7 +810,7 @@ function TrashItemWithChildren({
   direction: ContentTrashFilters["direction"];
   selectedIds: string[];
   expanded: boolean;
-  onSelectionChange: (ids: string[]) => void;
+  onSelectRow: (id: string, select: boolean, extend: boolean) => void;
   onToggle: () => void;
   onOpen: (id: string) => void;
   rowHandlers: TrashRowHandlers;
@@ -831,12 +845,8 @@ function TrashItemWithChildren({
         item={item}
         selected={selectedIds.includes(item.documentId)}
         expanded={expanded}
-        onSelect={(checked) =>
-          onSelectionChange(
-            checked
-              ? [...new Set([...selectedIds, item.documentId])]
-              : selectedIds.filter((id) => id !== item.documentId),
-          )
+        onSelect={(checked, extend) =>
+          onSelectRow(item.documentId, checked, extend)
         }
         onToggle={onToggle}
         onOpen={() => onOpen(item.documentId)}
@@ -863,12 +873,8 @@ function TrashItemWithChildren({
                   item={child}
                   selected={selectedIds.includes(child.documentId)}
                   expanded={false}
-                  onSelect={(checked) =>
-                    onSelectionChange(
-                      checked
-                        ? [...new Set([...selectedIds, child.documentId])]
-                        : selectedIds.filter((id) => id !== child.documentId),
-                    )
+                  onSelect={(checked, extend) =>
+                    onSelectRow(child.documentId, checked, extend)
                   }
                   onToggle={() => {}}
                   onOpen={() => onOpen(child.documentId)}

@@ -192,6 +192,7 @@ describe("legacy settings redirect table", () => {
       ["", "model"],
       ["#files", "files"],
       ["#instructions", "instructions"],
+      ["#approvals", "approvals"],
       ["#agents", "sub-agents"],
       ["#memory", "memory"],
       ["#skills", "skills"],

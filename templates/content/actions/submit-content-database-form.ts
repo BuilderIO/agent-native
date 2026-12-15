@@ -17,9 +17,19 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { syncAnalyticsChartCitations } from "../server/lib/analytics-chart-citations.js";
+import {
+  announceContentRecordsCreated,
+  contentRecordOrigin,
+  type ContentRecordOrigin,
+} from "../server/lib/content-record-events.js";
+import {
+  enqueueRowAddedRuleRuns,
+  scheduleContentRuleRuns,
+} from "../server/lib/content-rule-outbox.js";
 import { documentAttributionActor } from "../server/lib/document-attribution.js";
 import { firstRow } from "../server/lib/first-row.js";
 import { assertInteractiveHtmlBlocks } from "../server/lib/interactive-html-blocks.js";
+import { syncPageLinks } from "../server/lib/page-links.js";
 import { syncPrivateMediaReferences } from "../server/lib/private-media-references.js";
 import type {
   ContentDatabaseView,
@@ -57,6 +67,7 @@ import {
   assertNoContentFormSubmission,
   assertSameContentFormSubmission,
   contentFormAnswersDigest,
+  contentFormOverHourlyLimit,
   ContentFormSubmissionExists,
   deleteContentFormDraftRow,
   findContentFormSubmission,
@@ -64,6 +75,10 @@ import {
   sortedContentFormEntries,
   type ContentFormSubmissionRow,
 } from "./_content-form-receipts.js";
+import {
+  enqueueRowCreatedWebhooks,
+  sendQueuedContentWebhooks,
+} from "./_content-webhooks.js";
 import {
   ensureNaturalKeyClaim,
   strictValue,
@@ -452,6 +467,7 @@ async function normalizeSubmittedPropertyValue(
       ? null
       : validateRelationWrite(getDb(), {
           definition,
+          documentId: null,
           nextValue: normalized,
           previousValue: null,
         });
@@ -702,6 +718,7 @@ export async function writeCollectionFormRecord<TInserted>(input: {
   createdBy: string | null;
   shareCreatedBy: string;
   privateMediaActor: string | null | false;
+  origin: ContentRecordOrigin;
   assertNotSubmitted: (tx: ContentDb) => Promise<void>;
   verifyLocked: (tx: ContentDb) => Promise<void>;
   afterInsert: (
@@ -721,6 +738,8 @@ export async function writeCollectionFormRecord<TInserted>(input: {
   const itemId = nanoid();
   const now = new Date().toISOString();
   const db = getDb();
+  let ruleRuns = 0;
+  let rowCreatedEvents = 0;
 
   const inserted = await db.transaction(async (tx) => {
     const lockedDb = tx as unknown as ContentDb;
@@ -798,6 +817,7 @@ export async function writeCollectionFormRecord<TInserted>(input: {
       if (definition?.type !== "relation" || value === null) continue;
       await validateRelationWrite(lockedDb, {
         definition,
+        documentId: null,
         nextValue: value,
         previousValue: null,
       });
@@ -878,6 +898,10 @@ export async function writeCollectionFormRecord<TInserted>(input: {
       documentId,
       after: documentContent,
     });
+    await syncPageLinks(lockedDb, {
+      documentId,
+      after: documentContent,
+    });
     await tx.insert(schema.contentDatabaseItems).values({
       id: itemId,
       ownerEmail: database.ownerEmail,
@@ -929,6 +953,21 @@ export async function writeCollectionFormRecord<TInserted>(input: {
     }
 
     await ensureDocumentFilesMembership(tx, documentId, now);
+    const actor = {
+      kind: "human" as const,
+      email: input.createdBy?.trim().toLowerCase() || null,
+    };
+    ruleRuns = await enqueueRowAddedRuleRuns(lockedDb, {
+      databaseId,
+      documentIds: [documentId],
+      actor,
+    });
+    rowCreatedEvents = await enqueueRowCreatedWebhooks(
+      lockedDb,
+      [{ database, itemId, documentId }],
+      input.origin,
+      { actor },
+    );
 
     const savedDocument = firstRow(
       await tx
@@ -1018,6 +1057,8 @@ export async function writeCollectionFormRecord<TInserted>(input: {
     }
     return input.afterInsert(lockedDb, { documentId, itemId, now });
   });
+  if (ruleRuns) scheduleContentRuleRuns();
+  sendQueuedContentWebhooks(rowCreatedEvents);
   return { documentId, itemId, now, inserted };
 }
 
@@ -1069,6 +1110,7 @@ export default defineAction({
       height: 900,
     }),
   },
+  mcpTool: "search",
   run: async (
     {
       databaseId,
@@ -1191,7 +1233,10 @@ export default defineAction({
     }
     const { record } = prepared;
     let created: CollectionFormRecordCreated & {
-      inserted: ContentFormSubmissionRow;
+      inserted: {
+        submission: ContentFormSubmissionRow;
+        overHourlyLimit: boolean;
+      };
     };
     try {
       created = await writeCollectionFormRecord({
@@ -1202,6 +1247,7 @@ export default defineAction({
         createdBy: actor,
         shareCreatedBy: actor ?? database.ownerEmail,
         privateMediaActor: actor,
+        origin: contentRecordOrigin(ctx, "form"),
         assertNotSubmitted: (tx) =>
           assertNoContentFormSubmission(tx, form, submissionKey),
         verifyLocked: async (tx) => {
@@ -1246,7 +1292,13 @@ export default defineAction({
             },
           });
           if (actor) await deleteContentFormDraftRow(tx, form, actor);
-          return submission;
+          const overHourlyLimit = await contentFormOverHourlyLimit(
+            tx,
+            form,
+            settings?.audience ?? null,
+            inserted.now,
+          );
+          return { submission, overHourlyLimit };
         },
       });
     } catch (error) {
@@ -1255,6 +1307,15 @@ export default defineAction({
       }
       throw error;
     }
+    await announceContentRecordsCreated(
+      [{ database, itemId: created.itemId, documentId: created.documentId }],
+      contentRecordOrigin(ctx, "form"),
+      {
+        viewId: formView.id,
+        sender: sender.kind,
+        overHourlyLimit: created.inserted.overHourlyLimit,
+      },
+    );
 
     await writeAppState("refresh-signal", { ts: Date.now() });
     return submitContentDatabaseFormResponse({

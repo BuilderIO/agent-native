@@ -8,11 +8,20 @@ import {
   PageHeaderActions,
   PageHeaderTitle,
 } from "@agent-native/toolkit/ui/base-ui/page-header";
+import { type ReactNode } from "react";
 
-<PageHeader>
-  <PageHeaderTitle>Inbox</PageHeaderTitle>
-  <PageHeaderActions>{inboxActions}</PageHeaderActions>
-</PageHeader>;
+export function PageHeaderExample({
+  inboxActions,
+}: {
+  inboxActions: ReactNode;
+}) {
+  return (
+    <PageHeader>
+      <PageHeaderTitle>Inbox</PageHeaderTitle>
+      <PageHeaderActions>{inboxActions}</PageHeaderActions>
+    </PageHeader>
+  );
+}
 ```
 
 See [Toolbar](?path=/docs/components-toolbar--docs) for grouping related commands with arrow-key navigation.

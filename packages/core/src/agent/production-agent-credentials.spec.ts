@@ -9,6 +9,7 @@ const mockResolveBuilderGatewayAuth = vi.fn();
 
 vi.mock("../secrets/storage.js", () => ({
   readAppSecret: (...args: any[]) => mockReadAppSecret(...args),
+  prefetchAppSecrets: async () => {},
 }));
 
 vi.mock("../settings/store.js", async (importOriginal) => ({

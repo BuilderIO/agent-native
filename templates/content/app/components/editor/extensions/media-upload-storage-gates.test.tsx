@@ -253,4 +253,44 @@ describe("rich editor media upload storage gates", () => {
       expect(refetch).toHaveBeenCalledOnce();
     },
   );
+
+  it.each([
+    ["video", VideoBlock],
+    ["audio", AudioBlock],
+  ] as const)(
+    "opens no %s file picker when the editor refuses uploads",
+    (type, Block) => {
+      uploadStatus.current = {
+        isSuccess: true,
+        isError: false,
+        isFetching: false,
+        data: { configured: true },
+        refetch: vi.fn(),
+      };
+      const pickerClick = vi
+        .spyOn(HTMLInputElement.prototype, "click")
+        .mockImplementation(() => {});
+      const refuseUpload = vi.fn(() => true);
+
+      act(() => root.render(createElement(Block, mediaNodeProps(type))));
+      const uploadButton = () =>
+        Array.from(container.querySelectorAll("button")).find(
+          (button) => button.textContent === "editor.media.uploadFile",
+        );
+      act(() => uploadButton()?.click());
+      expect(pickerClick).toHaveBeenCalledOnce();
+
+      pickerClick.mockClear();
+      act(() =>
+        root.render(
+          createElement(Block, mediaNodeProps(type, { refuseUpload })),
+        ),
+      );
+      act(() => uploadButton()?.click());
+
+      expect(refuseUpload).toHaveBeenCalledOnce();
+      expect(pickerClick).not.toHaveBeenCalled();
+      pickerClick.mockRestore();
+    },
+  );
 });

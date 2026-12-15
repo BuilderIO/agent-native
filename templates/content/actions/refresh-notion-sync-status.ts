@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
 import { z } from "zod";
 
 import { refreshDocumentSyncStatus } from "../server/lib/notion-sync.js";
@@ -15,6 +15,9 @@ export default defineAction({
     id: z.string().optional().describe("Alias for --documentId"),
     autoSync: z.boolean().optional(),
   }),
+  needsApproval: ({ autoSync }, ctx) =>
+    autoSync === true && isOutsideAgentCall(ctx),
+  mcpTool: "search",
   run: async (args, ctx) => {
     const documentId = resolveDocumentId(args);
     const owner = await getNotionDocumentOwner(documentId);

@@ -246,6 +246,8 @@ export function DatabaseLayoutListRow({
   canEdit,
   onPreview,
   actions,
+  subItemToggle = null,
+  context = false,
 }: {
   row: ListItemRowLayout;
   isFirst: boolean;
@@ -254,6 +256,8 @@ export function DatabaseLayoutListRow({
   canEdit: boolean;
   onPreview: () => void;
   actions: ReactNode;
+  subItemToggle?: ReactNode;
+  context?: boolean;
 }) {
   const { resolved, editing } = row;
   const title = item.document.title || "Untitled";
@@ -453,8 +457,12 @@ export function DatabaseLayoutListRow({
       className={cn(
         "group flex min-h-10 items-start gap-2 border-t border-border px-1 py-1.5",
         !editing && "hover:bg-muted/40",
+        context && "opacity-55",
       )}
     >
+      {subItemToggle ? (
+        <span className="mt-1 flex shrink-0">{subItemToggle}</span>
+      ) : null}
       <SlotZone
         slot="leading"
         row={row}

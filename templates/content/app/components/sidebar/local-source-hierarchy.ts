@@ -105,14 +105,6 @@ export interface LocalSourceHierarchySelection {
   rootPath?: string | null;
 }
 
-export function firstLocalSourceDocumentId(items: ContentDatabaseItem[]) {
-  return items.find(
-    (item) =>
-      item.document.source?.mode === "local-files" &&
-      item.document.source.kind !== "folder",
-  )?.document.id;
-}
-
 export function projectLocalSourceHierarchy(
   items: ContentDatabaseItem[],
   selection: LocalSourceHierarchySelection = {},

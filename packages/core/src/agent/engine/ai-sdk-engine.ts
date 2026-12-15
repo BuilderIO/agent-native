@@ -5,6 +5,7 @@ import {
   recordProviderCredentialAuthFailure,
 } from "../../server/credential-provider.js";
 import {
+  acceptsNoReasoningWithTools,
   allowsSamplingParams,
   ANTHROPIC_THINKING_BINDING_BETA,
   anthropicManualThinkingBudget,
@@ -26,6 +27,7 @@ import {
   describeErrorWithCauses,
 } from "./error-detail.js";
 import { createFirstEventAbortController } from "./first-event-timeout.js";
+import { inlineOwnedToolResultImages } from "./inline-tool-result-images.js";
 import { limitProviderTools } from "./limit-provider-tools.js";
 import { isCustomOpenAiBaseUrl } from "./openai-compatible-endpoint.js";
 import { createOpenRouterToolFetch } from "./openrouter-tool-fetch.js";
@@ -199,7 +201,7 @@ function googleThinkingBudget(effort: string) {
   return -1;
 }
 
-function gemini3ThinkingLevel(effort: string): string {
+function geminiThinkingLevel(effort: string): string {
   if (effort === "low") return "low";
   if (effort === "medium") return "medium";
   return "high";
@@ -453,10 +455,15 @@ class AISDKEngine implements AgentEngine {
       providerTools.length > 0
         ? engineToolsToAISDK(providerTools, jsonSchema, toolNameMap)
         : undefined;
-    const messages = engineMessagesToAISDK(opts.messages, {
-      toolResultImages: this.capabilities.vision,
-      toolNameMap,
-    });
+    const messages = engineMessagesToAISDK(
+      this.capabilities.vision
+        ? await inlineOwnedToolResultImages(opts.messages, opts.abortSignal)
+        : opts.messages,
+      {
+        toolResultImages: this.capabilities.vision,
+        toolNameMap,
+      },
+    );
 
     const resolvedMaxOutputTokens = resolveMaxOutputTokensForEngine(
       this.name,
@@ -518,29 +525,19 @@ class AISDKEngine implements AgentEngine {
               : { thinking: { type: "enabled", budgetTokens } }),
           };
         }
-      } else if (this.provider === "openai") {
-        const forcedChatCompletionsWithTools =
-          isCustomOpenAiBaseUrl(this.baseUrl) && aiSdkTools !== undefined;
-        providerOpts.openai = {
-          ...((providerOpts.openai as object) ?? {}),
-          reasoningEffort: forcedChatCompletionsWithTools
-            ? "none"
-            : reasoningEffort,
-        };
       } else if (this.provider === "openrouter") {
         providerOpts.openrouter = {
           ...((providerOpts.openrouter as object) ?? {}),
           reasoning: { effort: reasoningEffort },
         };
       } else if (this.provider === "google") {
-        // Gemini 3.x models reject thinkingBudget — they require thinkingLevel.
         // Gemini 2.5.x models use thinkingBudget (integer token count or -1).
-        const isGemini3 = /^gemini-3/.test(opts.model);
+        const usesGeminiThinkingLevel = /^gemini-[34]/.test(opts.model);
         const thinkingBudget = googleThinkingBudget(reasoningEffort);
         providerOpts.google = {
           ...((providerOpts.google as object) ?? {}),
-          thinkingConfig: isGemini3
-            ? { thinkingLevel: gemini3ThinkingLevel(reasoningEffort) }
+          thinkingConfig: usesGeminiThinkingLevel
+            ? { thinkingLevel: geminiThinkingLevel(reasoningEffort) }
             : {
                 thinkingBudget:
                   thinkingBudget > 0
@@ -570,15 +567,29 @@ class AISDKEngine implements AgentEngine {
     // miss gpt-6-*. Without forceReasoning, Chat Completions sends max_tokens,
     // which OpenAI rejects for reasoning models. isGPTReasoningModel also
     // matches gpt-5-chat-*, which is not a reasoning model.
-    if (
-      this.usesOpenAiChatCompletions() &&
+    const chatReasoningModel =
+      this.usesOpenAiChatCompletions(opts.model) &&
       isGPTReasoningModel(opts.model) &&
-      !/^(openai\/)?gpt-5-chat/i.test(opts.model)
-    ) {
+      !/^(openai\/)?gpt-5-chat/i.test(opts.model);
+    if (chatReasoningModel) {
       providerOpts.openai = {
         ...((providerOpts.openai as object) ?? {}),
         forceReasoning: true,
       };
+    }
+    if (this.provider === "openai") {
+      const openAiEffort = this.resolveOpenAiReasoningEffort({
+        requested: reasoningEffort,
+        chatReasoningModel,
+        hasTools: aiSdkTools !== undefined,
+        model: opts.model,
+      });
+      if (openAiEffort) {
+        providerOpts.openai = {
+          ...(providerOpts.openai as object | undefined),
+          reasoningEffort: openAiEffort,
+        };
+      }
     }
 
     const samplingAllowed = allowsSamplingParams({
@@ -774,12 +785,27 @@ class AISDKEngine implements AgentEngine {
 
   // Provider construction and the OpenAI reasoning options must agree on the
   // endpoint shape, so both read this one decision.
-  private usesOpenAiChatCompletions(): boolean {
+  private usesOpenAiChatCompletions(model: string): boolean {
     return (
       this.provider === "openai" &&
       !this.forceResponses &&
-      isCustomOpenAiBaseUrl(this.baseUrl)
+      isCustomOpenAiBaseUrl(this.baseUrl) &&
+      acceptsNoReasoningWithTools(model)
     );
+  }
+
+  private resolveOpenAiReasoningEffort(input: {
+    requested: string | undefined;
+    chatReasoningModel: boolean;
+    hasTools: boolean;
+    model: string;
+  }): string | undefined {
+    const chatWithTools =
+      this.usesOpenAiChatCompletions(input.model) && input.hasTools;
+    if (chatWithTools && (input.requested || input.chatReasoningModel)) {
+      return "none";
+    }
+    return input.requested;
   }
 
   private async createProviderModel(model: string): Promise<any> {
@@ -813,7 +839,7 @@ class AISDKEngine implements AgentEngine {
     }
 
     const provider = createFn(config);
-    return this.usesOpenAiChatCompletions()
+    return this.usesOpenAiChatCompletions(model)
       ? provider.chat(model)
       : provider(model);
   }

@@ -33,6 +33,7 @@ const DOCUMENT_MUTATIONS = new Set([
   "create-and-link-notion-page",
   "decide-resource-suggestion",
   "decide-resource-suggestion-proposal",
+  "reopen-resource-suggestion",
   "delete-document",
   "delete-document-property",
   "delete-content-database",
@@ -62,12 +63,14 @@ const DOCUMENT_MUTATIONS = new Set([
   "refresh-content-database-source",
   "run-builder-article-autosave",
   "reorder-document-property",
+  "resolve-github-sync-conflict",
   "resolve-local-folder-conflict",
   "resolve-notion-sync-conflict",
   "restore-document",
   "restore-content-database",
   "restore-document-version",
   "set-document-discoverability",
+  "set-document-full-width",
   "set-document-property",
   "set-image-alt-text",
   "sync-github-folder",
@@ -75,6 +78,7 @@ const DOCUMENT_MUTATIONS = new Set([
   "sync-manifest-local-folder-source",
   "transcribe-media",
   "undo-content-import",
+  "undo-document-change",
   // Row writes edit the row's page, which may be open.
   "update-database-item",
   "update-database-items",
@@ -108,6 +112,7 @@ export const DATABASE_RESULT_MUTATIONS = new Set([
   "refresh-content-database-source",
   "remove-database-items",
   "reorder-document-property",
+  "resolve-github-sync-conflict",
   "restore-content-database",
   "restore-document",
   "run-builder-article-autosave",
@@ -195,6 +200,7 @@ const SEARCH_PLACEMENT_MUTATIONS = new Set([
   "share-resource",
   "submit-content-database-form",
   "undo-content-import",
+  "undo-document-change",
   "unshare-resource",
   "upsert-database-item-by-key",
 ]);
@@ -260,6 +266,7 @@ export const SUGGESTION_MUTATIONS = new Set([
   "update-resource-suggestion",
   "decide-resource-suggestion",
   "decide-resource-suggestion-proposal",
+  "reopen-resource-suggestion",
 ]);
 
 const REVIEW_MUTATIONS = new Set([
@@ -268,6 +275,7 @@ const REVIEW_MUTATIONS = new Set([
   "suggest-document-edit",
   "decide-resource-suggestion",
   "decide-resource-suggestion-proposal",
+  "reopen-resource-suggestion",
   "create-review-comment",
   "reply-review-comment",
   "resolve-review-thread",
@@ -382,7 +390,8 @@ function eventRefreshesDocumentQuery(eventKey: string, queryName: unknown) {
   // was made on.
   if (
     eventKey === "decide-resource-suggestion" ||
-    eventKey === "decide-resource-suggestion-proposal"
+    eventKey === "decide-resource-suggestion-proposal" ||
+    eventKey === "reopen-resource-suggestion"
   )
     return (
       queryName === "get-document" || queryName === "list-document-properties"
@@ -624,6 +633,22 @@ export function contentActionInvalidatePredicate(
       return (
         typeof targetId === "string" &&
         eventsIncludePageMutation(events, PAGE_CHECK_MUTATIONS, targetId)
+      );
+    }
+    if (
+      query.queryKey[0] === "action" &&
+      query.queryKey[1] === "list-backlinks"
+    ) {
+      return (
+        typeof targetId === "string" &&
+        query.isActive?.() === true &&
+        events.some(
+          (event) =>
+            event.source === "action" &&
+            typeof event.key === "string" &&
+            NAVIGATION_CONTEXT_MUTATIONS.has(event.key) &&
+            event.resourceId !== targetId,
+        )
       );
     }
     if (documentId === undefined) {

@@ -50,9 +50,8 @@ afterEach(() => {
 });
 
 describe("WaveBackground", () => {
-  it("keeps signup, homepage, and Calendar booking on the shared renderer", () => {
+  it("keeps homepage and Calendar booking on the shared renderer", () => {
     const consumers = [
-      resolve(repoRoot, "packages/toolkit/src/app/auth/AuthPage.tsx"),
       resolve(
         repoRoot,
         "packages/docs/app/components/website-redesign/hero-background.tsx",

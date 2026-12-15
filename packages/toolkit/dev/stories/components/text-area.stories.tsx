@@ -45,13 +45,15 @@ export const Sizes: Story = {
   render: (args) => (
     <div className="flex flex-col gap-3">
       {CONTROL_SIZES.map((size) => (
-        <TextArea
-          key={size}
-          {...args}
-          size={size}
-          aria-label={`Size ${size}`}
-          placeholder={`Size ${size}`}
-        />
+        <label key={size} className="grid gap-1 text-xs text-fg-muted">
+          {size}
+          <TextArea
+            {...args}
+            size={size}
+            aria-label={`Size ${size}`}
+            placeholder="Leave a note"
+          />
+        </label>
       ))}
     </div>
   ),

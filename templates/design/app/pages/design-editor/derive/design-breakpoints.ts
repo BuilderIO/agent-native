@@ -1,5 +1,3 @@
-import { widthToPrefix } from "@shared/responsive-classes";
-
 export interface DesignBreakpointOption {
   id: string;
   label: string;
@@ -9,83 +7,6 @@ export interface DesignBreakpointOption {
 const EMPTY_DESIGN_BREAKPOINTS: DesignBreakpointOption[] = Object.freeze(
   [],
 ) as unknown as DesignBreakpointOption[];
-
-export function applyOptimisticBreakpointAdd(
-  designData: Record<string, unknown>,
-  breakpoint: { id: string; label: string; widthPx: number },
-): Record<string, unknown> {
-  const id = breakpoint.id.trim();
-  if (!id || !Number.isFinite(breakpoint.widthPx) || breakpoint.widthPx <= 0) {
-    return designData;
-  }
-  const raw = designData.breakpointSet;
-  const existingSet =
-    raw && typeof raw === "object" && !Array.isArray(raw)
-      ? (raw as {
-          id?: string;
-          breakpoints?: Array<Record<string, unknown>>;
-        })
-      : null;
-  const breakpoints = Array.isArray(existingSet?.breakpoints)
-    ? [...existingSet.breakpoints]
-    : [];
-  if (
-    breakpoints.some(
-      (entry) =>
-        (typeof entry.widthPx === "number" &&
-          entry.widthPx === breakpoint.widthPx) ||
-        (typeof entry.id === "string" && entry.id.trim() === id),
-    )
-  ) {
-    return designData;
-  }
-  breakpoints.push({
-    id,
-    label:
-      breakpoint.label.trim() || defaultBreakpointLabel(breakpoint.widthPx),
-    widthPx: breakpoint.widthPx,
-    prefix: widthToPrefix(breakpoint.widthPx),
-  });
-  breakpoints.sort((a, b) => {
-    const aWidth = typeof a.widthPx === "number" ? a.widthPx : 0;
-    const bWidth = typeof b.widthPx === "number" ? b.widthPx : 0;
-    return aWidth - bWidth;
-  });
-  return {
-    ...designData,
-    breakpointSet: {
-      id:
-        typeof existingSet?.id === "string" && existingSet.id
-          ? existingSet.id
-          : `optimistic-set-${breakpoint.widthPx}`,
-      breakpoints,
-    },
-  };
-}
-
-export function applyOptimisticBreakpointRemove(
-  designData: Record<string, unknown>,
-  breakpointId: string,
-): Record<string, unknown> {
-  const raw = designData.breakpointSet;
-  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return designData;
-  const existingSet = raw as {
-    id?: string;
-    breakpoints?: Array<Record<string, unknown>>;
-  };
-  if (!Array.isArray(existingSet.breakpoints)) return designData;
-  const breakpoints = existingSet.breakpoints.filter(
-    (entry) => entry?.id !== breakpointId,
-  );
-  if (breakpoints.length === existingSet.breakpoints.length) return designData;
-  return {
-    ...designData,
-    breakpointSet: {
-      ...existingSet,
-      breakpoints,
-    },
-  };
-}
 
 function defaultBreakpointLabel(widthPx: number): string {
   if (widthPx >= 1024) return "Desktop";

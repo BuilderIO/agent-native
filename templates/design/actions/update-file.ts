@@ -6,6 +6,7 @@ import {
   type PreparedYDocMutationLease,
 } from "@agent-native/core/collab";
 import { nameTaken, nextFreeName } from "@agent-native/core/free-name/server";
+import { getRequestContext } from "@agent-native/core/server/request-context";
 import { accessFilter, assertAccess } from "@agent-native/core/sharing";
 import { and, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
@@ -51,6 +52,7 @@ import { assertDesignHtmlEditIntegrity } from "../shared/html-integrity.js";
 import { assertHubSpotEmailFileType } from "../shared/hubspot-email-authoring.js";
 import { isHubSpotEmailHtml } from "../shared/hubspot-email.js";
 import { assertLockedLayersPreserved } from "../shared/locked-layers.js";
+import { SAVE_ACTOR_CHANGED_ERROR_CODE } from "../shared/save-conflict.js";
 import {
   frameTypeFromStored,
   resolveScreenFrameType,
@@ -152,6 +154,7 @@ export default defineAction({
         .describe(
           "Accept only the server-verified source node identity annotations for the current HTML document.",
         ),
+      expectedActorEmail: z.string().trim().min(1).nullable().optional(),
       expectedVersionHash: z
         .string()
         .optional()
@@ -274,12 +277,23 @@ export default defineAction({
       frameType,
       syncCollab,
       identityOnly,
+      expectedActorEmail,
       expectedVersionHash,
       operationSource,
       operationRevision,
     },
     context,
   ) => {
+    if (
+      expectedActorEmail !== undefined &&
+      (expectedActorEmail?.toLowerCase() ?? null) !==
+        (getRequestContext()?.userEmail?.toLowerCase() ?? null)
+    ) {
+      fail("The account changed before this file could be saved.", {
+        errorCode: SAVE_ACTOR_CHANGED_ERROR_CODE,
+        statusCode: 412,
+      });
+    }
     if (
       filename &&
       (filename.includes("..") ||

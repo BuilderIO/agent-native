@@ -8,10 +8,16 @@ import {
   SegmentedControlItem,
 } from "@agent-native/toolkit/ui/base-ui/segmented-control";
 
-<SegmentedControl aria-label="View style" defaultValue="list">
-  <SegmentedControlItem value="list">List</SegmentedControlItem>
-  <SegmentedControlItem value="grid">Grid</SegmentedControlItem>
-</SegmentedControl>;
+export function Example() {
+  return (
+    <SegmentedControl aria-label="View style" defaultValue="list">
+      <SegmentedControlItem value="list">List</SegmentedControlItem>
+      <SegmentedControlItem value="grid">Grid</SegmentedControlItem>
+    </SegmentedControl>
+  );
+}
 ```
+
+Pressing the active item does nothing unless `allowReselect` reports it through `onValueChange` or `clearable` clears the selection and calls `onValueClear`. A `null` value selects none.
 
 [Radix Themes design reference](https://www.radix-ui.com/themes/docs/components/segmented-control)

@@ -5,11 +5,13 @@ import type { BlocksFieldIdentity } from "./blocks-field-identity";
 import type { BuilderBodyDiff } from "./builder-body-diff";
 import type { GitHubPullRequestsProblemCode } from "./github-pull-requests";
 import type {
+  GitHubSourceMode,
   GitHubSourceProblemCode,
   GitHubSourceSkipReason,
 } from "./github-source";
 import type { NfmFidelityReport } from "./nfm";
 import type {
+  DocumentPropertyOption,
   DocumentPropertyOptions,
   DocumentPropertyType,
   DocumentPropertyValue,
@@ -46,6 +48,7 @@ export interface Document {
   agentTextLocked?: boolean;
   /** What agents can do on this page. */
   agentLevel?: AgentLevel;
+  fullWidth?: boolean;
   notionPageId?: string | null;
   notionPageUrl?: string | null;
   visibility?: "private" | "org" | "public";
@@ -64,6 +67,7 @@ export interface Document {
   databaseMembership?: ContentDatabaseMembership;
   bodyHydration?: ContentDocumentBodyHydration;
   contextPath?: ContentContextPathEntry[];
+  parentNotShared?: boolean;
   createdAt: string;
   updatedAt: string;
   revision?: string;
@@ -92,6 +96,8 @@ export interface DocumentSourceInfo {
   updatedAt?: string;
   /** For GitHub-linked pages, the file on GitHub. */
   url?: string;
+  writeMode?: "review";
+  syncState?: "conflicted" | "taking-file";
 }
 
 export type SyncState = "idle" | "linked" | "syncing" | "error" | "conflict";
@@ -349,6 +355,9 @@ export interface DocumentProperty {
    * trashed — deliberately indistinguishable).
    */
   relationTargets?: DocumentPropertyRelationTarget[];
+  subItems?: DocumentPropertyRelationTarget[];
+  subItemParentInTrash?: { parentId: string; nearestAncestorId: string | null };
+  dependencyLinksInTrash?: string[];
   /**
    * Builder status only: the statuses this viewer can give the page's Builder
    * entry. Absent while the status is read-only.
@@ -411,6 +420,9 @@ export interface ConfigureDocumentPropertyRequest {
   databaseId: string;
   name: string;
   type: DocumentPropertyType;
+  expectedType?: DocumentPropertyType;
+  expectedOptions?: Array<Pick<DocumentPropertyOption, "id" | "name">>;
+  expectedName?: string;
   description?: string;
   icon?: IconValue | null;
   visibility?: DocumentPropertyVisibility;
@@ -600,6 +612,8 @@ export interface ContentDatabaseView {
   tableColumnOrderIds?: string[];
   collapsedGroupIds?: string[];
   hideEmptyGroups?: boolean;
+  nestSubItems?: boolean;
+  collapsedSubItemIds?: string[];
   calculations?: Record<string, ContentDatabaseColumnCalculation>;
   wrapCells?: boolean;
   columnWrapOverrides?: Record<string, boolean>;
@@ -904,6 +918,7 @@ export type ContentDatabaseSourceType =
   | "builder-cms"
   | "local-table"
   | "notion-database"
+  | "analytics-panel"
   | "local-folder"
   | "github"
   | "github-pull-requests";
@@ -929,6 +944,18 @@ export type ContentDatabaseSourceWriteMode =
   | "publish_updates";
 export type BuilderCmsPublicationTransitionIntent = "publish" | "unpublish";
 export const BUILDER_CMS_SAFE_WRITE_MODEL = "agent-native-blog-article-test";
+export const BUILDER_CMS_BLOG_ARTICLE_MODEL = "blog-article";
+export const BUILDER_CMS_WRITABLE_MODELS: readonly string[] = [
+  BUILDER_CMS_SAFE_WRITE_MODEL,
+  BUILDER_CMS_BLOG_ARTICLE_MODEL,
+];
+export const BUILDER_CMS_WRITABLE_MODELS_LABEL =
+  BUILDER_CMS_WRITABLE_MODELS.join(" and ");
+export function isBuilderCmsWritableModel(model: unknown): boolean {
+  return (
+    typeof model === "string" && BUILDER_CMS_WRITABLE_MODELS.includes(model)
+  );
+}
 export type ContentDatabaseSourceChangeDirection = "incoming" | "outbound";
 export type ContentDatabaseSourceChangeState =
   | "proposed"
@@ -1174,6 +1201,7 @@ export interface ContentDatabaseSource {
     lastReadPartial?: boolean;
     lastReadHasMore?: boolean;
     lastReadNextOffset?: number;
+    activeReadStartedAt?: string;
     lastReadSuspiciousEmpty?: boolean;
     sourceFetchState?: "idle" | "fetching" | "error";
     allowDraftWrites?: boolean;
@@ -1183,6 +1211,7 @@ export interface ContentDatabaseSource {
     federation?: ContentDatabaseSourceFederation;
     github?: ContentGitHubSourceStatus;
     githubPullRequests?: ContentGitHubPullRequestsSourceStatus;
+    analytics?: ContentAnalyticsSourceStatus;
   };
   fields: ContentDatabaseSourceFieldMapping[];
   rows: ContentDatabaseSourceRow[];
@@ -1201,7 +1230,7 @@ export interface ContentGitHubSourceStatus {
   branch: string;
   path: string;
   folderUrl: string;
-  mode: "view_only";
+  mode: GitHubSourceMode;
   /** The commit every row matches, once a sync has finished. */
   syncedCommitSha: string | null;
   syncedAt: string | null;
@@ -1226,6 +1255,12 @@ export interface ContentGitHubSourceStatus {
     message: string;
     at: string;
   } | null;
+}
+
+export interface ContentAnalyticsSourceStatus {
+  dashboardTitle: string | null;
+  totalRows: number | null;
+  fetchedRowCount: number | null;
 }
 
 /** Where a GitHub pull requests link stands, for the Sources panel and agents. */
@@ -1535,6 +1570,8 @@ export interface DuplicateDatabaseItemRequest {
   title?: string;
 }
 
+export const DATABASE_ROW_BATCH_LIMIT = 100;
+
 export interface DatabaseItemsBatchRequest {
   databaseId?: string;
   documentId?: string;
@@ -1560,6 +1597,7 @@ export interface UpdateDatabaseItemsResponse {
     success: boolean;
     generation?: number;
     error?: string;
+    errorCode?: string;
   }>;
 }
 
@@ -1754,6 +1792,7 @@ export interface RefreshContentDatabaseSourceRequest {
   sourceId?: string;
   fullRefresh?: boolean;
   finishBuilderPagination?: boolean;
+  builderContinuationRetry?: boolean;
   expectedBuilderContinuationOffset?: number;
 }
 
@@ -1899,6 +1938,7 @@ export interface SetContentDatabaseSourceWriteModeRequest {
   databaseId?: string;
   documentId?: string;
   sourceId?: string;
+  expectedSourceTable?: string;
   liveWritesEnabled?: boolean;
   writeMode?: ContentDatabaseSourceWriteMode;
   allowPublicationTransitions?: boolean;
@@ -2115,6 +2155,7 @@ export interface ProcessBuilderBodyHydrationRequest {
   documentId?: string;
   limit?: number;
   retryFailed?: boolean;
+  retryTerminal?: boolean;
 }
 
 export interface ProcessBuilderBodyHydrationResponse {

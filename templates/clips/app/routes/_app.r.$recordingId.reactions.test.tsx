@@ -214,6 +214,19 @@ describe("recording page with comments off", () => {
     );
   }
 
+  it("shows the owner the comment box while comments are on", async () => {
+    await renderRecording("rec-comments-on", {
+      enableComments: true,
+      enableReactions: true,
+    });
+
+    expect(
+      document.querySelector(
+        '[role="textbox"][aria-label="Leave a comment..."]',
+      ),
+    ).not.toBeNull();
+  });
+
   it("lets the owner react when comments are off and reactions are on", async () => {
     await renderRecording("rec-comments-off", {
       enableComments: false,
@@ -224,7 +237,9 @@ describe("recording page with comments off", () => {
     assert.isDefined(react);
     expect(react.disabled).toBe(false);
     expect(
-      document.querySelector('[placeholder="Leave a comment..."]'),
+      document.querySelector(
+        '[role="textbox"][aria-label="Leave a comment..."]',
+      ),
     ).toBeNull();
 
     await act(async () => {

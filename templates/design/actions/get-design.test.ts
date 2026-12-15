@@ -80,6 +80,10 @@ vi.mock("@agent-native/core/sharing", async (importOriginal) => ({
   resolveAccess: mocks.resolveAccess,
 }));
 
+vi.mock("../server/lib/first-prompt-intake.js", () => ({
+  isDesignFirstPromptNoQuestionsEnabled: () => false,
+}));
+
 vi.mock("@agent-native/core/server", () => ({
   currentRequestUserIsOrgAdmin: (...args: unknown[]) =>
     mocks.currentRequestUserIsOrgAdmin(...args),
@@ -89,6 +93,12 @@ vi.mock("@agent-native/core/server", () => ({
 vi.mock("@agent-native/core/server/request-context", () => ({
   getRequestOrgId: () => mocks.getRequestOrgId(),
   getRequestUserEmail: () => undefined,
+}));
+
+// oracle-change: the page list is read through its own helper, which these schema-mocked specs do not model
+vi.mock("../server/lib/design-pages.js", () => ({
+  ensureDesignPages: async () => [],
+  readDesignPages: async () => [],
 }));
 
 vi.mock("drizzle-orm", () => ({
@@ -306,7 +316,11 @@ describe("get-design", () => {
       });
 
       expect(mocks.resolveAccess).toHaveBeenCalledWith("design", "design_123");
-      expect(result).toMatchObject({ id: "design_123", accessRole: role });
+      expect(result).toMatchObject({
+        id: "design_123",
+        accessRole: role,
+        skipIntakeQuestions: false,
+      });
     },
   );
 
@@ -452,6 +466,23 @@ describe("get-design", () => {
       { left: "designFiles.designId", right: "design_123" },
       { left: "designFiles.id", right: "file_123" },
     );
+  });
+
+  it("can return the exact file body without the board data", async () => {
+    const result = await action.run(
+      action.schema.parse({
+        id: "design_123",
+        fileId: "file_123",
+        includeDesignData: "false",
+      }),
+    );
+
+    expect(result).toMatchObject({
+      id: "design_123",
+      accessRole: "viewer",
+      data: null,
+      files: [{ id: "file_123", content: "<main>Hello</main>" }],
+    });
   });
 
   describe("design_viewed", () => {

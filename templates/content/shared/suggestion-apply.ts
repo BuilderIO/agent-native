@@ -107,6 +107,42 @@ export function applyMarkdownSuggestionOperation(
   return `${currentMarkdown.slice(0, placed.from)}${placed.changedText}${currentMarkdown.slice(placed.to)}`;
 }
 
+function reopeningKind(kind: string, restored: string): string {
+  if (kind === "insert_text" || kind === "add_text_block") return "delete_text";
+  if (kind === "delete_text")
+    return restored.includes("\n") ? "add_text_block" : "insert_text";
+  return kind;
+}
+
+export function reopenMarkdownSuggestionOperation<
+  T extends MarkdownSuggestionOperationLike,
+>(operation: T): T | null {
+  const before = markdownPayload(operation.before, "before");
+  const after = markdownPayload(operation.after, "after");
+  const kind = reopeningKind(operation.kind, before.changedText ?? "");
+  if (operation.anchor == null)
+    return { ...operation, kind, before: after, after: before };
+  if (
+    typeof before.changedText !== "string" ||
+    typeof after.changedText !== "string"
+  )
+    return null;
+  const { siblingRanges: _siblings, ...anchor } = operationAnchor(operation);
+  if (
+    before.markdown.slice(anchor.from, anchor.to) !== before.changedText ||
+    `${before.markdown.slice(0, anchor.from)}${after.changedText}${before.markdown.slice(anchor.to)}` !==
+      after.markdown
+  )
+    return null;
+  return {
+    ...operation,
+    kind,
+    before: after,
+    after: before,
+    anchor: { ...anchor, to: anchor.from + after.changedText.length },
+  };
+}
+
 /**
  * An accepted suggestion's range of the shared before-text, and the text it
  * wrote there when known.
