@@ -21,10 +21,25 @@ function owningPackage(root: string, file: string): string | null {
   return null;
 }
 
+function readText(root: string, file: string): string {
+  try {
+    return readFileSync(path.join(root, file), "utf8");
+  } catch (error) {
+    couldNotRun(`cannot read ${file}: ${String(error)}`);
+  }
+}
+
 function declaresHappyDom(root: string, pkgDir: string): boolean {
-  const pkg = JSON.parse(
-    readFileSync(path.join(root, pkgDir, "package.json"), "utf8"),
-  );
+  const manifest = `${pkgDir}/package.json`;
+  let pkg: {
+    dependencies?: Record<string, string>;
+    devDependencies?: Record<string, string>;
+  };
+  try {
+    pkg = JSON.parse(readText(root, manifest));
+  } catch (error) {
+    couldNotRun(`cannot parse ${manifest}: ${String(error)}`);
+  }
   return !!{ ...pkg.dependencies, ...pkg.devDependencies }["happy-dom"];
 }
 
@@ -34,10 +49,10 @@ function main(): void {
   try {
     files = execFileSync(
       "git",
-      ["ls-files", ...EXTENSIONS.map((ext) => `templates/*.${ext}`)],
+      ["ls-files", "-z", ...EXTENSIONS.map((ext) => `templates/*.${ext}`)],
       { cwd: root, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
     )
-      .split("\n")
+      .split("\0")
       .filter(Boolean);
   } catch (error) {
     couldNotRun(`git ls-files failed: ${String(error)}`);
@@ -54,7 +69,7 @@ function main(): void {
       declares.set(pkgDir, declaresHappyDom(root, pkgDir));
     }
     if (pkgDir !== null && declares.get(pkgDir)) continue;
-    if (DIRECTIVE.test(readFileSync(path.join(root, file), "utf8"))) {
+    if (DIRECTIVE.test(readText(root, file))) {
       missing.set(
         key,
         pkgDir === null
