@@ -2178,6 +2178,8 @@ const messages = {
     loadFailed: "無法載入聽寫。",
     noFilterMatches: "沒有符合此篩選條件的聽寫。",
     dictionaryTitle: "字典",
+    dictionaryLoadFailed: "無法載入字典。",
+    dictionaryImportLimit: "一次最多新增 {{count}} 個詞條。",
     dictionaryTabMine: "我的",
     dictionaryTabTeam: "團隊",
     dictionaryTeamBadge: "團隊",

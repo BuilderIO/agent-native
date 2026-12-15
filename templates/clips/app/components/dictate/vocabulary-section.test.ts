@@ -70,6 +70,22 @@ describe("parseVocabularyEntries", () => {
 });
 
 describe("serializeVocabularyEntries", () => {
+  it("round-trips a full team export before database deduplication", () => {
+    const entries = [
+      { term: "term", replacement: "replacement" },
+      { term: "K", replacement: "letter" },
+      { term: "K", replacement: "kelvin" },
+      { term: "two\nlines", replacement: 'a, "quoted"\nvalue' },
+      ...Array.from({ length: 996 }, (_, i) => ({
+        term: String(i),
+        replacement: String(i),
+      })),
+    ];
+    expect(
+      parseVocabularyEntries(serializeVocabularyEntries(entries), 1001, "team"),
+    ).toEqual(entries);
+  });
+
   it("creates a portable CSV that round-trips", () => {
     const entries = [
       { term: "agentnative", replacement: "Agent-Native" },

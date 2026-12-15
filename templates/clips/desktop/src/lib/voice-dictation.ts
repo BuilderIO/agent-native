@@ -6,7 +6,7 @@ import { writeText } from "@tauri-apps/plugin-clipboard-manager";
 import { applyBacktrack } from "./backtrack";
 import { isMediaConstraintFailure } from "./media-capture-constraints";
 import {
-  configureVocabularyClient,
+  vocabularyForVoice,
   currentVocabulary,
   loadVocabulary,
   recordPasteForLearn,
@@ -1130,7 +1130,7 @@ export function installDesktopVoiceDictation(
         signal: cleanupController.signal,
         cleanup: target.cleanupProvider
           ? async (text, signal) => {
-              const contextPack = await buildDesktopVoiceContextPack();
+              const contextPack = await buildDesktopVoiceContextPack(text);
               return cleanupTranscript(
                 serverUrl,
                 text,
@@ -1350,18 +1350,18 @@ export function installDesktopVoiceDictation(
   const dictationLanguage = (): string | undefined =>
     (navigator.language || "en-US").slice(0, 8);
 
-  const buildDesktopVoiceContextPack = async (): Promise<
-    VoiceContextPack | undefined
-  > => {
+  const buildDesktopVoiceContextPack = async (
+    transcript?: string,
+  ): Promise<VoiceContextPack | undefined> => {
     const vocabulary = await loadVocabulary();
     // Polish runs without learned terms until the vocabulary loads.
     const entries = vocabulary.status === "loaded" ? vocabulary.entries : [];
-    const terms = entries.map((entry) => ({
+    const terms = vocabularyForVoice(entries, transcript).map((entry) => ({
       term: entry.term,
       replacement: entry.replacement,
       confidence: entry.confidence,
       source: "learned-correction",
-      scope: "user",
+      scope: entry.scope === "team" ? "team" : "user",
     }));
     const snippets: NonNullable<VoiceContextPack["snippets"]> = [
       { label: "Target surface", value: "Desktop dictation paste" },
@@ -2533,8 +2533,6 @@ export function installDesktopVoiceDictation(
     }
   };
 
-  configureVocabularyClient(serverUrl);
-  void loadVocabulary();
   if (enabled && isMacPlatform()) {
     invoke("speech_detector_prepare").catch((err) => {
       console.warn("[voice-dictation] speech_detector_prepare failed:", err);

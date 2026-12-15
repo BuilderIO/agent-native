@@ -1,34 +1,20 @@
 import { defineAction } from "@agent-native/core/action";
-import { getRequestUserEmail } from "@agent-native/core/server/request-context";
+import { readOrgMemberRole } from "@agent-native/core/server";
+import {
+  getRequestOrgId,
+  getRequestUserEmail,
+} from "@agent-native/core/server/request-context";
 import { accessFilter } from "@agent-native/core/sharing";
-import { and, desc, eq, ne } from "drizzle-orm";
+import { and, desc, eq, getTableColumns, inArray, ne } from "drizzle-orm";
+import { createError } from "h3";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import {
-  getActiveOrganizationId,
-  getOrganizationRoleForEmail,
-} from "../server/lib/recordings.js";
-import {
-  TEAM_VOCABULARY_EDITOR_ROLES,
+  MAX_TEAM_VOCABULARY,
   mergeVocabulary,
+  vocabularyKey,
 } from "../server/lib/vocabulary.js";
-
-async function canManageTeamVocabulary(): Promise<boolean> {
-  const email = getRequestUserEmail();
-  if (!email) return false;
-  try {
-    const orgId = await getActiveOrganizationId();
-    if (!orgId) return false;
-    const role = await getOrganizationRoleForEmail(orgId, email);
-    return (
-      role === "owner" ||
-      (TEAM_VOCABULARY_EDITOR_ROLES as readonly string[]).includes(role ?? "")
-    );
-  } catch {
-    return false;
-  }
-}
 
 export default defineAction({
   description:
@@ -40,32 +26,62 @@ export default defineAction({
   mcpTool: "search",
   run: async (args) => {
     const db = getDb();
-    const visible = accessFilter(schema.vocabulary, schema.vocabularyShares);
-    // Personal and team words are read apart, so a long personal list can't
-    // use up the limit and push team words out (and the other way round).
+    const email = getRequestUserEmail();
+    const orgId = getRequestOrgId();
+    const role = email && orgId ? await readOrgMemberRole(orgId, email) : null;
+    const table = schema.vocabulary;
+    const key = vocabularyKey(table.term);
+    const fields = { ...getTableColumns(table), key };
+    const visible = accessFilter(table, schema.vocabularyShares);
+    const mine = and(visible, ne(table.visibility, "org"));
     const [personal, teamRows] = await Promise.all([
       db
-        .select()
-        .from(schema.vocabulary)
-        .where(and(visible, ne(schema.vocabulary.visibility, "org")))
-        .orderBy(desc(schema.vocabulary.usesCount))
+        .select(fields)
+        .from(table)
+        .where(mine)
+        .orderBy(desc(table.usesCount), table.id)
         .limit(args.limit),
-      db
-        .select()
-        .from(schema.vocabulary)
-        .where(and(visible, eq(schema.vocabulary.visibility, "org")))
-        // No limit: writes keep an organization at MAX_TEAM_VOCABULARY
-        // team words, so this is every team word.
-        .orderBy(desc(schema.vocabulary.usesCount)),
+      orgId && role
+        ? db
+            .select(fields)
+            .from(table)
+            .where(
+              and(visible, eq(table.visibility, "org"), eq(table.orgId, orgId)),
+            )
+            .orderBy(desc(table.usesCount))
+            .limit(MAX_TEAM_VOCABULARY + 1)
+        : [],
     ]);
-    const rows = [...personal, ...teamRows];
-    const team = teamRows
-      .map((row) => ({ ...row, scope: "team" as const }))
-      .sort((a, b) => a.term.localeCompare(b.term));
+    if (teamRows.length > MAX_TEAM_VOCABULARY) {
+      throw createError({
+        statusCode: 409,
+        statusMessage: "Team dictionary exceeds the organization limit",
+      });
+    }
+    if (personal.length === args.limit && teamRows.length) {
+      const overrides = await db
+        .selectDistinctOn([key], fields)
+        .from(table)
+        .where(
+          and(
+            mine,
+            inArray(
+              key,
+              teamRows.map((row) => row.key),
+            ),
+          ),
+        )
+        .orderBy(key, desc(table.usesCount), table.id)
+        .limit(MAX_TEAM_VOCABULARY);
+      const listed = new Set(personal.map((row) => row.id));
+      personal.push(...overrides.filter((row) => !listed.has(row.id)));
+    }
     return {
-      vocabulary: mergeVocabulary(rows),
-      team,
-      canManageTeam: await canManageTeamVocabulary(),
+      vocabulary: mergeVocabulary([...personal, ...teamRows]),
+      team: teamRows
+        .map(({ key: _key, ...row }) => ({ ...row, scope: "team" as const }))
+        .sort((a, b) => a.term.localeCompare(b.term)),
+      canManageTeam: role === "owner" || role === "admin",
     };
   },
 });

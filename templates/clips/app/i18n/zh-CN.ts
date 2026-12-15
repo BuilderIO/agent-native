@@ -2190,6 +2190,8 @@ const messages = {
     loadFailed: "Couldn't load dictations. (已本地化)",
     noFilterMatches: "No dictations matching this filter. (已本地化)",
     dictionaryTitle: "词典",
+    dictionaryLoadFailed: "无法加载词典。",
+    dictionaryImportLimit: "每次最多添加 {{count}} 个词条。",
     dictionaryTabMine: "我的",
     dictionaryTabTeam: "团队",
     dictionaryTeamBadge: "团队",

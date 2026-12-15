@@ -31,7 +31,7 @@ export async function checkDesktopAuthSession({
       | DesktopAuthStatus
       | ((current: DesktopAuthStatus) => DesktopAuthStatus),
   ) => void;
-  setSignedInAs: (email: string | null) => void;
+  setSignedInAs: (email: string | null, orgId?: string) => void;
   setServerReachable: (reachable: boolean) => void;
   timeoutMs?: number;
 }): Promise<AuthCheckResult> {
@@ -67,10 +67,16 @@ export async function checkDesktopAuthSession({
       return { state: "anonymous" };
     }
 
-    let json: { email?: string; token?: string; error?: string } | null;
+    let json: {
+      email?: string;
+      orgId?: string;
+      token?: string;
+      error?: string;
+    } | null;
     try {
       json = (await res.json()) as {
         email?: string;
+        orgId?: string;
         token?: string;
         error?: string;
       } | null;
@@ -87,7 +93,7 @@ export async function checkDesktopAuthSession({
       persistServerUrl(serverUrl);
       if (token) saveToken(serverUrl, token);
       setAuthStatus("authed");
-      setSignedInAs(json.email);
+      setSignedInAs(json.email, json.orgId);
       return { state: "authenticated", ...(token ? { token } : {}) };
     }
 

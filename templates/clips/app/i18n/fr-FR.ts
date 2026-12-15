@@ -2375,11 +2375,15 @@ const messages = {
     loadFailed: "Couldn't load dictations. (Localisé)",
     noFilterMatches: "No dictations matching this filter. (Localisé)",
     dictionaryTitle: "Dictionnaire",
+    dictionaryLoadFailed: "Impossible de charger le dictionnaire.",
+    dictionaryImportLimit: "Ajoutez jusqu’à {{count}} termes à la fois.",
     dictionaryTabMine: "Les miens",
     dictionaryTabTeam: "Équipe",
     dictionaryTeamBadge: "Équipe",
-    dictionaryTeamDescription: "Partagé avec toute votre organisation. Vos propres mots priment sur ceux de l'équipe.",
-    dictionaryTeamReadOnly: "Seuls les administrateurs de l'organisation peuvent modifier les mots de l'équipe.",
+    dictionaryTeamDescription:
+      "Partagé avec toute votre organisation. Vos propres mots priment sur ceux de l'équipe.",
+    dictionaryTeamReadOnly:
+      "Seuls les administrateurs de l'organisation peuvent modifier les mots de l'équipe.",
     dictionaryTeamEmpty: "Aucun mot d'équipe pour l'instant",
     dictionaryAutoLearn: "L’application de bureau apprend de vos corrections",
     dictionaryAddTerms: "Ajouter des termes",

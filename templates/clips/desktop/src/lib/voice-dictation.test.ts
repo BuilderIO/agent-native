@@ -47,7 +47,7 @@ vi.mock("@tauri-apps/api/event", () => ({
 vi.mock("@tauri-apps/plugin-clipboard-manager", () => clipboard);
 vi.mock("./backtrack", () => ({ applyBacktrack: (text: string) => text }));
 vi.mock("./personal-vocabulary", () => ({
-  configureVocabularyClient: vi.fn(),
+  vocabularyForVoice: vi.fn(() => []),
   currentVocabulary: vi.fn(() => ({ status: "unloaded" })),
   loadVocabulary: vi.fn(async () => ({ status: "unloaded" })),
   recordPasteForLearn: vi.fn(),

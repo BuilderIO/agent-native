@@ -1,22 +1,25 @@
-import { and, eq, ne, sql } from "drizzle-orm";
+import { readOrgMemberRole } from "@agent-native/core/server";
+import { getRequestOrgId } from "@agent-native/core/server/request-context";
+import { and, count, eq, inArray, ne, sql } from "drizzle-orm";
 import { createError } from "h3";
 
 import { getDb, schema } from "../db/index.js";
 import { nanoid, ownerEmailMatches } from "./recordings.js";
 
-/**
- * Personal words belong to one person. Team words (`visibility: "org"`) are
- * shared with everyone in the organization that owns them.
- */
 export type VocabularyScope = "personal" | "team";
 
-/** The organization roles that may add or remove team words. */
-export const TEAM_VOCABULARY_EDITOR_ROLES = ["admin"] as const;
+export async function requireTeamEditor(email: string) {
+  const orgId = getRequestOrgId();
+  if (orgId) {
+    const role = await readOrgMemberRole(orgId, email);
+    if (role === "owner" || role === "admin") return orgId;
+  }
+  throw createError({
+    statusCode: 403,
+    statusMessage: "Organization not found or access denied",
+  });
+}
 
-/**
- * How many team words one organization can have. Adding past it is refused,
- * which keeps the team list (read without a limit) bounded.
- */
 export const MAX_TEAM_VOCABULARY = 1000;
 
 function teamVocabularyFull(): Error {
@@ -26,17 +29,32 @@ function teamVocabularyFull(): Error {
   });
 }
 
-async function countTeamWords(orgId: string): Promise<number> {
-  const [row] = await getDb()
-    .select({ count: sql<number>`count(*)` })
-    .from(schema.vocabulary)
-    .where(
-      and(
-        eq(schema.vocabulary.visibility, "org"),
-        eq(schema.vocabulary.orgId, orgId),
-      ),
+type Database = ReturnType<typeof getDb>;
+
+function teamFilter(orgId: string) {
+  return and(
+    eq(schema.vocabulary.visibility, "org"),
+    eq(schema.vocabulary.orgId, orgId),
+  );
+}
+
+export function withTeamVocabulary<T>(
+  orgId: string,
+  write: (tx: Database) => Promise<T>,
+) {
+  return withVocabularyLock("clips-vocabulary:" + orgId, write);
+}
+
+function withVocabularyLock<T>(
+  key: string,
+  write: (tx: Database) => Promise<T>,
+) {
+  return getDb().transaction(async (tx) => {
+    await tx.execute(
+      sql`SELECT pg_advisory_xact_lock(hashtextextended(${key}, 0))`,
     );
-  return Number(row?.count ?? 0);
+    return write(tx);
+  });
 }
 
 type VocabularyRow = typeof schema.vocabulary.$inferSelect;
@@ -49,41 +67,35 @@ export function vocabularyScope(row: {
   return row.visibility === "org" ? "team" : "personal";
 }
 
-function termKey(term: string): string {
-  return term.trim().toLocaleLowerCase();
+export function vocabularyKey(term: typeof schema.vocabulary.term | string) {
+  return sql<string>`upper(${term})`;
 }
 
-/**
- * The vocabulary dictation should use: every personal word, plus each team
- * word whose term the person has no personal word for. A personal word with
- * the same term (any casing) wins over the team word, and one team word per
- * term is kept.
- */
 export function mergeVocabulary(
-  rows: VocabularyRow[],
+  rows: (VocabularyRow & { key: string })[],
 ): ScopedVocabularyEntry[] {
   const scoped = rows.map((row) => ({ ...row, scope: vocabularyScope(row) }));
   const personal = scoped.filter((row) => row.scope === "personal");
-  const taken = new Set(personal.map((row) => termKey(row.term)));
-  const merged: ScopedVocabularyEntry[] = [...personal];
+  const taken = new Set(personal.map((row) => row.key));
+  const merged = [...personal];
   for (const row of scoped) {
     if (row.scope !== "team") continue;
-    const key = termKey(row.term);
+    const { key } = row;
     if (taken.has(key)) continue;
     taken.add(key);
     merged.push(row);
   }
-  return merged;
+  return merged.map(({ key: _key, ...entry }) => entry);
 }
 
 export interface UpsertVocabularyTermInput {
   scope: VocabularyScope;
   ownerEmail: string;
-  /** Required for team words: the organization they are shared with. */
-  orgId?: string | null;
+  orgId: string | null;
   term: string;
   replacement: string;
-  confidence?: number;
+  confidence: number | undefined;
+  recordUse: boolean;
 }
 
 export type UpsertVocabularyTermResult =
@@ -91,98 +103,61 @@ export type UpsertVocabularyTermResult =
   | { id: string; updated: true; scope: VocabularyScope }
   | { id: string; created: true; scope: VocabularyScope };
 
-/** A unique-index violation (Postgres 23505, or SQLite's message). */
-export function isUniqueViolation(error: unknown): boolean {
-  const seen = new Set<unknown>();
-  let current: unknown = error;
-  while (current && typeof current === "object" && !seen.has(current)) {
-    seen.add(current);
-    const { code, message, cause } = current as {
-      code?: unknown;
-      message?: unknown;
-      cause?: unknown;
-    };
-    if (code === "23505") return true;
-    if (typeof message === "string" && /unique constraint/i.test(message)) {
-      return true;
-    }
-    current = cause;
-  }
-  return false;
-}
-
-function matchFor(input: UpsertVocabularyTermInput, term: string) {
-  return input.scope === "team"
-    ? and(
-        eq(schema.vocabulary.visibility, "org"),
-        eq(schema.vocabulary.orgId, input.orgId as string),
-        sql`lower(${schema.vocabulary.term}) = ${termKey(term)}`,
-      )
-    : and(
-        ownerEmailMatches(schema.vocabulary.ownerEmail, input.ownerEmail),
-        ne(schema.vocabulary.visibility, "org"),
-        eq(schema.vocabulary.term, term),
-      );
-}
-
-/**
- * Adds a word, or updates the existing one with the same term in the same
- * scope. A personal word never matches a team word and the other way round,
- * so an admin's team word never swallows their own personal correction.
- *
- * Team words are unique per organization and lowercased term (see
- * vocabulary-schema.ts). When two admins add the same team word at once, the losing insert
- * hits that index and updates the winner's row instead.
- */
 export async function upsertVocabularyTerm(
   input: UpsertVocabularyTermInput,
 ): Promise<UpsertVocabularyTermResult> {
   const term = input.term.trim();
   const replacement = input.replacement.trim();
   if (!term || !replacement) return { id: null, skipped: true };
-  if (input.scope === "team" && !input.orgId) {
+  const { scope, ownerEmail, orgId } = input;
+  if (scope === "team" && !orgId)
     throw new Error("A team word needs an organization");
-  }
 
-  const db = getDb();
-  const now = new Date().toISOString();
-
-  const updateExisting =
-    async (): Promise<UpsertVocabularyTermResult | null> => {
-      const [existing] = await db
-        .select()
-        .from(schema.vocabulary)
-        .where(matchFor(input, term))
-        .limit(1);
-      if (!existing) return null;
-      const nextConfidence = Math.min(
-        1,
-        (input.confidence ?? existing.confidence) +
-          (existing.replacement === replacement ? 0.05 : 0),
-      );
+  async function write(db: Database): Promise<UpsertVocabularyTermResult> {
+    const now = new Date().toISOString();
+    const matches = await db
+      .select()
+      .from(schema.vocabulary)
+      .where(
+        orgId
+          ? and(
+              teamFilter(orgId),
+              eq(vocabularyKey(schema.vocabulary.term), vocabularyKey(term)),
+            )
+          : and(
+              ownerEmailMatches(schema.vocabulary.ownerEmail, ownerEmail),
+              ne(schema.vocabulary.visibility, "org"),
+              eq(schema.vocabulary.term, term),
+            ),
+      )
+      .limit(1);
+    for (const existing of matches) {
       await db
         .update(schema.vocabulary)
         .set({
           replacement,
-          confidence: nextConfidence,
-          usesCount: (existing.usesCount ?? 1) + 1,
+          confidence: Math.min(
+            1,
+            (input.confidence ?? existing.confidence) +
+              (input.recordUse && existing.replacement === replacement
+                ? 0.05
+                : 0),
+          ),
+          usesCount: existing.usesCount + Number(input.recordUse),
           updatedAt: now,
         })
         .where(eq(schema.vocabulary.id, existing.id));
-      return { id: existing.id, updated: true, scope: input.scope };
-    };
-
-  const updated = await updateExisting();
-  if (updated) return updated;
-  if (
-    input.scope === "team" &&
-    (await countTeamWords(input.orgId as string)) >= MAX_TEAM_VOCABULARY
-  ) {
-    throw teamVocabularyFull();
-  }
-
-  const id = `vocab_${nanoid()}`;
-  try {
+      return { id: existing.id, updated: true, scope };
+    }
+    if (orgId) {
+      const totals = await db
+        .select({ words: count() })
+        .from(schema.vocabulary)
+        .where(teamFilter(orgId));
+      if (!totals.some((total) => total.words < MAX_TEAM_VOCABULARY))
+        throw teamVocabularyFull();
+    }
+    const id = `vocab_${nanoid()}`;
     await db.insert(schema.vocabulary).values({
       id,
       term,
@@ -191,124 +166,112 @@ export async function upsertVocabularyTerm(
       usesCount: 1,
       createdAt: now,
       updatedAt: now,
-      ownerEmail: input.ownerEmail,
-      orgId: input.scope === "team" ? (input.orgId as string) : null,
-      visibility: input.scope === "team" ? "org" : "private",
+      ownerEmail,
+      orgId,
+      visibility: orgId ? "org" : "private",
     });
-  } catch (error) {
-    if (!isUniqueViolation(error)) throw error;
-    const raced = await updateExisting();
-    if (raced) return raced;
-    throw error;
+    return { id, created: true, scope };
   }
-  return { id, created: true, scope: input.scope };
+  if (orgId) return withTeamVocabulary(orgId, write);
+  if (!input.recordUse) {
+    return withVocabularyLock(
+      JSON.stringify(["personal", ownerEmail.toLowerCase(), term]),
+      write,
+    );
+  }
+  return write(getDb());
 }
 
-export interface TeamVocabularyImportResult {
-  created: number;
-  updated: number;
-  unchanged: number;
-  skipped: number;
-}
-
-/**
- * Adds or updates many team words with one read of the organization's team
- * words, one batched insert for the new ones and an update only for words
- * whose replacement changed. Entries with the same term (any casing) collapse
- * to the last one. If another admin inserts one of the same words meanwhile,
- * the batch falls back to the conflict-safe single upsert per new word.
- */
 export async function importTeamVocabulary(input: {
   orgId: string;
   ownerEmail: string;
-  entries: Array<{ term: string; replacement?: string }>;
-}): Promise<TeamVocabularyImportResult> {
-  const result: TeamVocabularyImportResult = {
-    created: 0,
-    updated: 0,
-    unchanged: 0,
-    skipped: 0,
-  };
-  const wanted = new Map<string, { term: string; replacement: string }>();
+  entries: Array<{ term: string; replacement?: string | undefined }>;
+}) {
+  const entries: Array<{ term: string; replacement: string }> = [];
+  let skipped = 0;
   for (const entry of input.entries) {
     const term = entry.term.trim();
     const replacement = (entry.replacement ?? entry.term).trim();
     if (!term || !replacement) {
-      result.skipped += 1;
+      skipped++;
       continue;
     }
-    wanted.set(termKey(term), { term, replacement });
+    entries.push({ term, replacement });
   }
-  if (wanted.size === 0) return result;
 
-  const db = getDb();
-  const now = new Date().toISOString();
-  const existingRows = await db
-    .select()
-    .from(schema.vocabulary)
-    .where(
-      and(
-        eq(schema.vocabulary.visibility, "org"),
-        eq(schema.vocabulary.orgId, input.orgId),
-      ),
+  return withTeamVocabulary(input.orgId, async (tx) => {
+    const now = new Date().toISOString();
+    const normalized = await tx
+      .select({
+        term: sql<string>`value ->> 'term'`,
+        replacement: sql<string>`value ->> 'replacement'`,
+        key: sql<string>`upper(value ->> 'term')`,
+      })
+      .from(
+        sql`jsonb_array_elements(${JSON.stringify(entries)}::jsonb) with ordinality`,
+      )
+      .orderBy(sql`ordinality`)
+      .limit(MAX_TEAM_VOCABULARY);
+    const wanted = new Map(
+      normalized.map(({ key, term, replacement }) => [
+        key,
+        { term, replacement },
+      ]),
     );
-  const existing = new Map(existingRows.map((row) => [termKey(row.term), row]));
-  let freshCount = 0;
-  for (const key of wanted.keys()) if (!existing.has(key)) freshCount += 1;
-  if (existingRows.length + freshCount > MAX_TEAM_VOCABULARY) {
-    throw teamVocabularyFull();
-  }
-
-  const fresh: Array<{ term: string; replacement: string }> = [];
-  for (const [key, entry] of wanted) {
-    const row = existing.get(key);
-    if (!row) {
-      fresh.push(entry);
-      continue;
-    }
-    if (row.replacement === entry.replacement) {
-      result.unchanged += 1;
-      continue;
-    }
-    await db
-      .update(schema.vocabulary)
-      .set({ replacement: entry.replacement, confidence: 1, updatedAt: now })
-      .where(eq(schema.vocabulary.id, row.id));
-    result.updated += 1;
-  }
-
-  if (fresh.length > 0) {
-    try {
-      await db.insert(schema.vocabulary).values(
-        fresh.map((entry) => ({
+    const rows = await tx
+      .select({
+        id: schema.vocabulary.id,
+        key: vocabularyKey(schema.vocabulary.term),
+        replacement: schema.vocabulary.replacement,
+      })
+      .from(schema.vocabulary)
+      .where(teamFilter(input.orgId))
+      .limit(MAX_TEAM_VOCABULARY + 1);
+    const existing = new Map(rows.map((row) => [row.key, row]));
+    const fresh: Array<typeof schema.vocabulary.$inferInsert> = [];
+    const changes = new Map<string, string>();
+    for (const [key, entry] of wanted) {
+      const row = existing.get(key);
+      if (!row) {
+        fresh.push({
+          ...entry,
           id: `vocab_${nanoid()}`,
-          term: entry.term,
-          replacement: entry.replacement,
           confidence: 1,
           usesCount: 1,
           createdAt: now,
           updatedAt: now,
           ownerEmail: input.ownerEmail,
           orgId: input.orgId,
-          visibility: "org" as const,
-        })),
-      );
-      result.created += fresh.length;
-    } catch (error) {
-      if (!isUniqueViolation(error)) throw error;
-      for (const entry of fresh) {
-        const single = await upsertVocabularyTerm({
-          scope: "team",
-          ownerEmail: input.ownerEmail,
-          orgId: input.orgId,
-          term: entry.term,
-          replacement: entry.replacement,
-          confidence: 1,
+          visibility: "org",
         });
-        if ("created" in single) result.created += 1;
-        else if ("updated" in single) result.updated += 1;
+      } else if (row.replacement !== entry.replacement) {
+        changes.set(row.id, entry.replacement);
       }
     }
-  }
-  return result;
+    if (rows.length + fresh.length > MAX_TEAM_VOCABULARY)
+      throw teamVocabularyFull();
+    if (changes.size) {
+      const replacements = JSON.stringify(Object.fromEntries(changes));
+      await tx
+        .update(schema.vocabulary)
+        .set({
+          replacement: sql`${replacements}::jsonb ->> ${schema.vocabulary.id}`,
+          confidence: 1,
+          updatedAt: now,
+        })
+        .where(
+          and(
+            teamFilter(input.orgId),
+            inArray(schema.vocabulary.id, [...changes.keys()]),
+          ),
+        );
+    }
+    if (fresh.length) await tx.insert(schema.vocabulary).values(fresh);
+    return {
+      created: fresh.length,
+      updated: changes.size,
+      unchanged: wanted.size - fresh.length - changes.size,
+      skipped,
+    };
+  });
 }

@@ -16,6 +16,7 @@ function row(
 ) {
   return {
     id,
+    key: term.toUpperCase(),
     term,
     replacement,
     confidence: 1,

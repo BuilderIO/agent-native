@@ -3,9 +3,8 @@ import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { createError } from "h3";
 import { z } from "zod";
 
-import { requireOrganizationAccess } from "../server/lib/recordings.js";
 import {
-  TEAM_VOCABULARY_EDITOR_ROLES,
+  requireTeamEditor,
   upsertVocabularyTerm,
 } from "../server/lib/vocabulary.js";
 
@@ -19,6 +18,12 @@ export default defineAction({
       .max(120)
       .describe("The original word/phrase the recognizer produced"),
     replacement: z.string().min(1).max(120).describe("The preferred spelling"),
+    recordUse: z
+      .boolean()
+      .default(true)
+      .describe(
+        "Set to false for manual imports so retries do not count as dictation uses.",
+      ),
     confidence: z
       .number()
       .min(0)
@@ -41,15 +46,8 @@ export default defineAction({
         statusMessage: "Authentication required",
       });
     }
-    const scope = args.scope ?? "personal";
-    const orgId =
-      scope === "team"
-        ? (
-            await requireOrganizationAccess(undefined, [
-              ...TEAM_VOCABULARY_EDITOR_ROLES,
-            ])
-          ).organizationId
-        : null;
+    const { scope } = args;
+    const orgId = scope === "team" ? await requireTeamEditor(ownerEmail) : null;
     return upsertVocabularyTerm({
       scope,
       ownerEmail,
@@ -57,6 +55,7 @@ export default defineAction({
       term: args.term,
       replacement: args.replacement,
       confidence: args.confidence,
+      recordUse: args.recordUse,
     });
   },
 });

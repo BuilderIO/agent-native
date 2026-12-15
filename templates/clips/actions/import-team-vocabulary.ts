@@ -1,13 +1,14 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, defineActionErrors } from "@agent-native/core/action";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
-import { createError } from "h3";
 import { z } from "zod";
 
-import { requireOrganizationAccess } from "../server/lib/recordings.js";
 import {
-  TEAM_VOCABULARY_EDITOR_ROLES,
+  requireTeamEditor,
   importTeamVocabulary,
+  MAX_TEAM_VOCABULARY,
 } from "../server/lib/vocabulary.js";
+
+const errors = defineActionErrors("authentication_required");
 
 export default defineAction({
   description:
@@ -21,21 +22,27 @@ export default defineAction({
         }),
       )
       .min(1)
-      .max(500)
+      .max(MAX_TEAM_VOCABULARY)
       .describe("Team words to add or update"),
   }),
+  outputSchema: z.object({
+    organizationId: z.string(),
+    created: z.number().int(),
+    updated: z.number().int(),
+    unchanged: z.number().int(),
+    skipped: z.number().int(),
+  }),
+  errors,
+  mcpTool: "search",
   needsApproval: true,
   run: async (args) => {
     const ownerEmail = getRequestUserEmail();
     if (!ownerEmail) {
-      throw createError({
+      return errors.fail("Authentication required", "authentication_required", {
         statusCode: 401,
-        statusMessage: "Authentication required",
       });
     }
-    const { organizationId } = await requireOrganizationAccess(undefined, [
-      ...TEAM_VOCABULARY_EDITOR_ROLES,
-    ]);
+    const organizationId = await requireTeamEditor(ownerEmail);
     const result = await importTeamVocabulary({
       orgId: organizationId,
       ownerEmail,

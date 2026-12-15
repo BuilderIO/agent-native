@@ -18,12 +18,12 @@ import {
   captureTablesMigration,
 } from "../lib/capture-tables-schema.js";
 import { orderMigrationsByVersion } from "../lib/migration-order.js";
-import { TEAM_VOCABULARY_UNIQUE_TERM_SQL } from "../lib/vocabulary-schema.js";
 import { recordingMediaCleanupMigration } from "../lib/recording-media-cleanup-schema.js";
 import {
   uploadLeaseExpiry,
   waitingStorageLeaseExpiry,
 } from "../lib/upload-lease.js";
+import { teamVocabularyMigration } from "../lib/vocabulary-schema.js";
 import "../lib/hosted-clip-allowance.js";
 
 function isDrizzleTable(value: unknown): value is object {
@@ -1514,11 +1514,7 @@ export const migrations = runMigrations(
     captureTablesMigrationEntry,
     captureSessionPendingOutcomeEntry,
     captureMarkersMigrationEntry,
-    {
-      version: 114,
-      name: "team-vocabulary-unique-term",
-      sql: TEAM_VOCABULARY_UNIQUE_TERM_SQL,
-    },
+    teamVocabularyMigration,
   ]),
   { table: "clips_migrations" },
 );

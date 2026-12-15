@@ -2361,11 +2361,15 @@ const messages = {
     loadFailed: "Couldn't load dictations.",
     noFilterMatches: "No dictations matching this filter.",
     dictionaryTitle: "Diccionario",
+    dictionaryLoadFailed: "No se pudo cargar el diccionario.",
+    dictionaryImportLimit: "Añade hasta {{count}} términos a la vez.",
     dictionaryTabMine: "Míos",
     dictionaryTabTeam: "Equipo",
     dictionaryTeamBadge: "Equipo",
-    dictionaryTeamDescription: "Compartido con toda tu organización. Tus propias palabras tienen prioridad sobre las del equipo.",
-    dictionaryTeamReadOnly: "Solo los administradores de la organización pueden cambiar las palabras del equipo.",
+    dictionaryTeamDescription:
+      "Compartido con toda tu organización. Tus propias palabras tienen prioridad sobre las del equipo.",
+    dictionaryTeamReadOnly:
+      "Solo los administradores de la organización pueden cambiar las palabras del equipo.",
     dictionaryTeamEmpty: "Aún no hay palabras del equipo",
     dictionaryAutoLearn: "La app de escritorio aprende de tus correcciones",
     dictionaryAddTerms: "Añadir términos",

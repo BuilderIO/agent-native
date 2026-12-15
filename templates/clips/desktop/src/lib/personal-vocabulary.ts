@@ -1,3 +1,4 @@
+import { applyVoiceTermReplacements } from "@agent-native/core/voice";
 import { invoke } from "@tauri-apps/api/core";
 
 export interface VocabularyEntry {
@@ -6,6 +7,7 @@ export interface VocabularyEntry {
   replacement: string;
   confidence: number;
   usesCount: number;
+  scope?: "team" | "personal";
 }
 
 /** The vocabulary as this client knows it. Only `loaded` carries entries, so
@@ -19,14 +21,24 @@ const FRESH_MS = 60_000;
 
 let vocabulary: Vocabulary = { status: "unloaded" };
 let serverUrl = "";
+let account: string | null = null;
+let organization: string | undefined;
+let activeMonitorId = 0;
 // Bumped whenever a fetch already under way may return a stale list.
 let generation = 0;
 let inflight: { generation: number; promise: Promise<Vocabulary> } | null =
   null;
 
-export function configureVocabularyClient(url: string): void {
+export function configureVocabularyClient(
+  url: string,
+  email: string | null = null,
+  orgId?: string,
+): void {
   const next = url.replace(/\/+$/, "");
-  if (next === serverUrl) return;
+  if (next === serverUrl && account === email && organization === orgId) return;
+  account = email;
+  organization = orgId;
+  activeMonitorId++;
   serverUrl = next;
   generation += 1;
   vocabulary = { status: "unloaded" };
@@ -51,7 +63,15 @@ function refreshVocabulary(): Promise<Vocabulary> {
         method: "GET",
         credentials: "include",
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      if (!res.ok) {
+        if (
+          requested === generation &&
+          (res.status === 401 || res.status === 403)
+        ) {
+          vocabulary = { status: "unloaded" };
+        }
+        throw new Error(`HTTP ${res.status}`);
+      }
       const data = (await res.json()) as { vocabulary?: unknown };
       if (!Array.isArray(data.vocabulary)) {
         throw new Error("the response has no vocabulary list");
@@ -107,6 +127,32 @@ function invalidateVocabulary(): void {
   }
 }
 
+export function vocabularyForVoice(
+  entries: VocabularyEntry[],
+  transcript = "",
+) {
+  const relevant: VocabularyEntry[] = [];
+  const personal: VocabularyEntry[] = [];
+  const team: VocabularyEntry[] = [];
+  for (const entry of entries) {
+    if (
+      transcript &&
+      applyVoiceTermReplacements(transcript, [entry]) !== transcript
+    )
+      relevant.push(entry);
+    else if (entry.scope === "team") team.push(entry);
+    else personal.push(entry);
+  }
+  const selected = relevant.slice(0, 80);
+  while (selected.length < 80 && (personal.length || team.length)) {
+    const personalWord = personal.shift();
+    const teamWord = team.shift();
+    if (personalWord) selected.push(personalWord);
+    if (teamWord && selected.length < 80) selected.push(teamWord);
+  }
+  return selected;
+}
+
 function diffSingleWord(
   before: string,
   after: string,
@@ -138,8 +184,6 @@ async function readFocusedFieldText(): Promise<string | null> {
   }
 }
 
-let activeMonitorId = 0;
-
 export function recordPasteForLearn(pastedText: string): void {
   if (!pastedText.trim() || !serverUrl) return;
   const myId = ++activeMonitorId;
@@ -149,6 +193,7 @@ export function recordPasteForLearn(pastedText: string): void {
     if (myId !== activeMonitorId) return;
     if (Date.now() - start > 10_000) return;
     const current = await readFocusedFieldText();
+    if (myId !== activeMonitorId) return;
     if (current && current.trim() !== baseline) {
       const diff = diffSingleWord(baseline, current.trim());
       if (diff) {

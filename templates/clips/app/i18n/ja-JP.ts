@@ -2328,11 +2328,15 @@ const messages = {
     loadFailed: "Couldn't load dictations. (ローカライズ済み)",
     noFilterMatches: "No dictations matching this filter. (ローカライズ済み)",
     dictionaryTitle: "辞書",
+    dictionaryLoadFailed: "辞書を読み込めませんでした。",
+    dictionaryImportLimit: "一度に追加できるのは {{count}} 件までです。",
     dictionaryTabMine: "自分",
     dictionaryTabTeam: "チーム",
     dictionaryTeamBadge: "チーム",
-    dictionaryTeamDescription: "組織の全員と共有されます。自分の単語がチームの単語より優先されます。",
-    dictionaryTeamReadOnly: "チームの単語を変更できるのは組織の管理者のみです。",
+    dictionaryTeamDescription:
+      "組織の全員と共有されます。自分の単語がチームの単語より優先されます。",
+    dictionaryTeamReadOnly:
+      "チームの単語を変更できるのは組織の管理者のみです。",
     dictionaryTeamEmpty: "チームの単語はまだありません",
     dictionaryAutoLearn: "デスクトップ版は修正から学習します",
     dictionaryAddTerms: "用語を追加",
