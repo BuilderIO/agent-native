@@ -1659,6 +1659,21 @@ describe("desktop voice dictation runs", () => {
       expect(startSound).toHaveBeenCalledTimes(1);
     });
 
+    it("keeps a toggle dictation listening after the key comes up", async () => {
+      const listening = () =>
+        tauri.invoke.mock.calls
+          .filter(([command]) => command === "set_dictation_listening")
+          .map(([, args]) => (args as { listening: boolean }).listening);
+      await startRun("native", { held: false, mode: "toggle" });
+      await dispatch("voice:shortcut-stop", { source: "fn", heldMs: 120 });
+      await vi.advanceTimersByTimeAsync(1_000);
+      expect(listening()).toEqual([true]);
+
+      await dispatch("voice:shortcut-start", { source: "fn" });
+      await vi.advanceTimersByTimeAsync(RELEASE_TAIL_MS);
+      expect(listening()).toEqual([true, false]);
+    });
+
     it("shows a start failure even within a stray tap's time", async () => {
       tauri.invoke.mockImplementation((command) =>
         command === "audio_transcription_start"

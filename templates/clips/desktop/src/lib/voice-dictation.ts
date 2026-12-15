@@ -607,7 +607,14 @@ export function installDesktopVoiceDictation(
   let session: VoiceSession | null = null;
   let lingeringSession: VoiceSession | null = null;
   let recoveryContext: DictationHistoryContext | null = null;
-  const lifecycle = createVoiceDictationLifecycle();
+  const reportListening = (listening: boolean) => {
+    invoke("set_dictation_listening", { listening }).catch((err) => {
+      console.warn("[voice-dictation] set_dictation_listening failed:", err);
+    });
+  };
+  const lifecycle = createVoiceDictationLifecycle({
+    onListeningChange: reportListening,
+  });
   let serverUrl = options.serverUrl;
   let enabled = options.enabled;
   let shortcut = options.shortcut;
@@ -2902,6 +2909,7 @@ export function installDesktopVoiceDictation(
     shortcut = "both";
     mode = "push-to-talk";
     setHandsFreeActive(false);
+    reportListening(false);
     pendingHandsFreeTapAt = null;
     unlistens.forEach((u) => {
       try {

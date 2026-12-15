@@ -393,6 +393,7 @@ pub fn run() {
             shortcuts::set_custom_shortcuts,
             shortcuts::set_fn_shortcut_enabled,
             shortcuts::set_dictation_escape_active,
+            dictation_duck::set_dictation_listening,
             whisper_model::whisper_models,
             whisper_model::whisper_model_status,
             whisper_model::whisper_model_download,
@@ -454,6 +455,7 @@ pub fn run() {
             if let Err(err) = rewind_clip::clear_preview_artifacts(app.handle()) {
                 eprintln!("[clips-tray] launch preview cleanup failed: {err}");
             }
+            dictation_duck::recover_after_crash(app.handle());
             #[cfg(target_os = "macos")]
             native_screen::remove_leftover_rich_tracks(app.handle());
 
