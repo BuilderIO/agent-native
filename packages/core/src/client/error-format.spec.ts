@@ -51,6 +51,18 @@ function interpolate(
 }
 
 describe("formatChatErrorText", () => {
+  it("shows the Studio daily limit text, not the provider rate-limit text", () => {
+    const message =
+      "Daily credit limit reached. It resets at 2026-12-16T00:00:00.000Z.";
+    for (const code of [
+      "rate_limited",
+      "http_429",
+      "an_studio_limit_reached",
+    ]) {
+      expect(normalizeChatError(message, code).message).toBe(message);
+    }
+  });
+
   it.each(["call_app_action", "save-deck", "update-record"])(
     "keeps uncertain-write warnings readable for %s without losing diagnostics",
     (tool) => {
