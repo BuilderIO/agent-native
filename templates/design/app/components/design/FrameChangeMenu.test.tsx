@@ -20,11 +20,10 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
 }));
 
-async function render(pending?: {
-  count: number;
-  designId: string;
-  frameId: string;
-}) {
+async function render(
+  pending?: { count: number; designId: string; frameId: string },
+  onRefresh?: () => void,
+) {
   (
     globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
   ).IS_REACT_ACT_ENVIRONMENT = true;
@@ -33,7 +32,12 @@ async function render(pending?: {
   const root = createRoot(host);
   await act(async () => {
     root.render(
-      <FrameChangeMenu unknown={false} pending={pending} onView={() => {}} />,
+      <FrameChangeMenu
+        unknown={false}
+        pending={pending}
+        onView={() => {}}
+        onRefresh={onRefresh}
+      />,
     );
   });
   return { host, root };
@@ -80,6 +84,26 @@ describe("FrameChangeMenu build item", () => {
     expect(host.querySelector("[data-frame-pending-badge]")).toBeNull();
     expect(host.textContent).toContain(
       "designEditor.interactCapture.codeChanged",
+    );
+    await act(async () => root.unmount());
+  });
+
+  it("keeps the refresh choices next to Build on a frame with both", async () => {
+    const { host, root } = await render(
+      { count: 1, designId: "d1", frameId: "f1" },
+      () => {},
+    );
+    await openAndClickBuild(host);
+    const items = [
+      ...document.querySelectorAll<HTMLElement>("[role=menuitem]"),
+    ].map((el) => el.textContent);
+    expect(items).toEqual(
+      expect.arrayContaining([
+        "designEditor.interactCapture.buildFrame",
+        "designEditor.interactCapture.refreshKeep",
+        "designEditor.interactCapture.refreshReplace",
+        "designEditor.interactCapture.refreshNew",
+      ]),
     );
     await act(async () => root.unmount());
   });
