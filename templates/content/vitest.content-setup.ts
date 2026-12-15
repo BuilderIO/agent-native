@@ -2,6 +2,7 @@ import { afterEach, beforeEach, expect, vi } from "vitest";
 
 const defaultFetch = globalThis.fetch;
 let browserFetchStubbed = false;
+let fetchBeforeTest: typeof fetch;
 let unexpectedRequests: string[] = [];
 
 const json =
@@ -38,8 +39,9 @@ const expectedResponses: Record<string, () => Response> = {
 
 beforeEach(() => {
   unexpectedRequests = [];
+  fetchBeforeTest = globalThis.fetch;
   browserFetchStubbed = typeof window !== "undefined";
-  if (!browserFetchStubbed) return;
+  if (!browserFetchStubbed || fetchBeforeTest !== defaultFetch) return;
 
   vi.stubGlobal(
     "fetch",
@@ -64,7 +66,9 @@ beforeEach(() => {
 afterEach(() => {
   const requests = unexpectedRequests;
   unexpectedRequests = [];
-  if (browserFetchStubbed) vi.stubGlobal("fetch", defaultFetch);
+  if (browserFetchStubbed && globalThis.fetch !== fetchBeforeTest) {
+    vi.stubGlobal("fetch", fetchBeforeTest);
+  }
   browserFetchStubbed = false;
   expect(requests).toEqual([]);
 });
