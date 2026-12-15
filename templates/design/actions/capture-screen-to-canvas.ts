@@ -76,7 +76,6 @@ type CaptureErrorCode =
   | "capture_file_storage_unavailable"
   | "capture_resource_type_refused"
   | "capture_frame_not_found"
-  | "capture_frame_has_edits"
   | "capture_refresh_not_saved"
   | "capture_build_change_unreadable";
 
@@ -94,7 +93,6 @@ const errors: ActionErrors<CaptureErrorCode> = defineActionErrors(
   "capture_file_storage_unavailable",
   "capture_resource_type_refused",
   "capture_frame_not_found",
-  "capture_frame_has_edits",
   "capture_refresh_not_saved",
   "capture_build_change_unreadable",
 );
@@ -389,7 +387,7 @@ export default defineAction({
       .min(1)
       .optional()
       .describe(
-        "Refresh after a Build: the batch whose changes this frame is waiting on. Skips the pending-edits refusal for that frame, then marks each change landed or missed and re-applies the missed ones.",
+        "Refresh after a Build: the batch whose changes this frame is waiting on. Marks each change landed or missed and re-applies the missed ones.",
       ),
     refreshFrameId: z
       .string()
