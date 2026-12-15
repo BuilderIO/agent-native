@@ -70,7 +70,7 @@ When reviewing a thread, focus on:
 | ------------------------ | ----------------------------------------------------------- |
 | **User corrections**     | "No, that metric should use `signup` not `sign_up`"         |
 | **Data source mappings** | "Example Corp org IDs are X, Y, Z"                          |
-| **Query patterns**       | "Always join on `dim_hs_contacts` for customer lookups"     |
+| **Query patterns**       | "Always join on `dim_customers` for customer lookups"     |
 | **Preferences**          | "I prefer stacked bar charts for per-user breakdowns"       |
 | **Gotchas**              | "The `data` column is JSON — use `JSON_VALUE()` to extract" |
 | **Workflow insights**    | "Check Grafana before looking at code for incidents"        |

@@ -177,6 +177,9 @@ catalogs:
     y-protocols:
       specifier: ^1.0.7
       version: 1.0.7
+    yaml:
+      specifier: ^2.9.0
+      version: 2.9.0
     yjs:
       specifier: ^13.6.33
       version: 13.6.33
@@ -2837,7 +2840,7 @@ importers:
         specifier: 'catalog:'
         version: 1.0.7(yjs@13.6.33)
       yaml:
-        specifier: ^2.9.0
+        specifier: 'catalog:'
         version: 2.9.0
       yjs:
         specifier: 'catalog:'
@@ -4025,6 +4028,9 @@ importers:
       '@radix-ui/react-hover-card':
         specifier: 'catalog:'
         version: 1.1.19(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      '@radix-ui/react-icons':
+        specifier: ^1.3.2
+        version: 1.3.2(react@19.2.7)
       '@radix-ui/react-label':
         specifier: ^2.1.11
         version: 2.1.11(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -4046,9 +4052,6 @@ importers:
       '@radix-ui/react-scroll-area':
         specifier: ^1.2.13
         version: 1.2.13(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      '@radix-ui/react-icons':
-        specifier: ^1.3.2
-        version: 1.3.2(react@19.2.7)
       '@radix-ui/react-select':
         specifier: 'catalog:'
         version: 2.3.3(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -4217,6 +4220,12 @@ importers:
       remark-gfm:
         specifier: ^4.0.1
         version: 4.0.1
+      remark-math:
+        specifier: ^6.0.0
+        version: 6.0.0
+      remark-parse:
+        specifier: ^11.0.0
+        version: 11.0.0
       roughjs:
         specifier: 4.6.6
         version: 4.6.6
@@ -4235,6 +4244,9 @@ importers:
       tw-animate-css:
         specifier: ^1.4.0
         version: 1.4.0
+      unified:
+        specifier: ^11.0.5
+        version: 11.0.5
       vaul:
         specifier: ^1.1.2
         version: 1.1.2(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -4244,6 +4256,9 @@ importers:
       y-protocols:
         specifier: 'catalog:'
         version: 1.0.7(yjs@13.6.33)
+      yaml:
+        specifier: 'catalog:'
+        version: 2.9.0
       yjs:
         specifier: 'catalog:'
         version: 13.6.33
@@ -4287,6 +4302,9 @@ importers:
       '@types/culori':
         specifier: ^4.0.1
         version: 4.0.1
+      '@types/mdast':
+        specifier: ^4.0.4
+        version: 4.0.4
       '@types/node':
         specifier: ^24.2.1
         version: 24.13.2
@@ -4335,6 +4353,9 @@ importers:
       react-router:
         specifier: 'catalog:'
         version: 8.1.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      remark-stringify:
+        specifier: ^11.0.0
+        version: 11.0.0
       storybook:
         specifier: 10.6.7
         version: 10.6.7(@types/react@19.2.17)(prettier@3.9.6)(react@19.2.7)
@@ -6384,14 +6405,14 @@ importers:
         specifier: ^1.63.0
         version: 1.63.0
       postcss:
-        specifier: ^8.5.28
-        version: 8.5.28
+        specifier: ^8.5.32
+        version: 8.5.32
       postcss-less:
         specifier: 6.0.0
-        version: 6.0.0(postcss@8.5.28)
+        version: 6.0.0(postcss@8.5.32)
       postcss-scss:
         specifier: 4.0.9
-        version: 4.0.9(postcss@8.5.28)
+        version: 4.0.9(postcss@8.5.32)
       react:
         specifier: 19.2.7
         version: 19.2.7
@@ -35490,7 +35511,7 @@ snapshots:
 
   '@types/postcss-less@4.0.7':
     dependencies:
-      postcss: 8.5.28
+      postcss: 8.5.32
 
   '@types/qrcode@1.5.6':
     dependencies:
@@ -42620,9 +42641,9 @@ snapshots:
 
   possible-typed-array-names@1.1.0: {}
 
-  postcss-less@6.0.0(postcss@8.5.28):
+  postcss-less@6.0.0(postcss@8.5.32):
     dependencies:
-      postcss: 8.5.28
+      postcss: 8.5.32
 
   postcss-load-config@6.0.1(jiti@2.7.0)(postcss@8.5.32)(tsx@4.23.15)(yaml@2.9.0):
     dependencies:
@@ -42633,9 +42654,9 @@ snapshots:
       tsx: 4.23.15
       yaml: 2.9.0
 
-  postcss-scss@4.0.9(postcss@8.5.28):
+  postcss-scss@4.0.9(postcss@8.5.32):
     dependencies:
-      postcss: 8.5.28
+      postcss: 8.5.32
 
   postcss-selector-parser@6.0.10:
     dependencies:

@@ -56,6 +56,16 @@ export interface AskAgentToolbarControl {
 
 export type AskAgentBarMode = "ask" | "image";
 
+export const ASK_AGENT_OPEN_EVENT = "design:ask-agent-open";
+export function requestAskAgentBar(mode: AskAgentBarMode, text?: string) {
+  window.dispatchEvent(
+    new CustomEvent<{ mode: AskAgentBarMode; text?: string | undefined }>(
+      ASK_AGENT_OPEN_EVENT,
+      { detail: { mode, text } },
+    ),
+  );
+}
+
 type AskAgentSubmitHandler = (
   prompt: string,
   layers: readonly AskAgentLayer[],
@@ -145,8 +155,10 @@ export function AskAgentBar({
   onSubmit,
   onClose,
   barRef,
+  initialText,
 }: {
   mode?: AskAgentBarMode;
+  initialText?: string | undefined;
   designId?: string;
   layers: readonly AskAgentLayer[];
   onSubmit: AskAgentSubmitHandler;
@@ -176,7 +188,7 @@ export function AskAgentBar({
   const [restoredDraft, setRestoredDraft] = useState<{
     text: string;
     key: string;
-  } | null>(null);
+  } | null>(initialText ? { text: initialText, key: "initial" } : null);
 
   const summarizeNames = (names: readonly string[]) => {
     const shown = names.slice(0, MAX_LAYER_CHIPS).join(", ");
@@ -356,6 +368,10 @@ export function AskAgentDock({
   children: (control: AskAgentToolbarControl) => ReactNode;
 }) {
   const [openMode, setOpenMode] = useState<AskAgentBarMode | null>(null);
+  const [openRequest, setOpenRequest] = useState<{
+    id: number;
+    text?: string | undefined;
+  }>({ id: 0 });
   const open = openMode !== null;
   const barRef = useRef<HTMLDivElement | null>(null);
   const shown = available && open;
@@ -386,6 +402,21 @@ export function AskAgentDock({
     return () =>
       window.removeEventListener(CANVAS_TOOL_ARMED_EVENT, onToolArmed);
   }, []);
+
+  useEffect(() => {
+    if (!available) return;
+    const onOpenRequest = (event: Event) => {
+      const { mode, text } = (
+        event as CustomEvent<{ mode: AskAgentBarMode; text?: string }>
+      ).detail;
+      if (mode === "image") onArmImage?.();
+      setOpenRequest((current) => ({ id: current.id + 1, text }));
+      setOpenMode(mode);
+    };
+    window.addEventListener(ASK_AGENT_OPEN_EVENT, onOpenRequest);
+    return () =>
+      window.removeEventListener(ASK_AGENT_OPEN_EVENT, onOpenRequest);
+  }, [available, onArmImage]);
 
   useEffect(() => {
     if (!available) return;
@@ -424,8 +455,9 @@ export function AskAgentDock({
     <div className="flex max-w-full flex-col items-center gap-2">
       {shown ? (
         <AskAgentBar
-          key={openMode}
+          key={`${openMode}:${openRequest.id}`}
           mode={openMode}
+          initialText={openRequest.text}
           designId={designId}
           barRef={(element) => {
             barRef.current = element;

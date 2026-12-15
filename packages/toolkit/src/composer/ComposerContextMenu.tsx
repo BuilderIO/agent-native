@@ -978,7 +978,10 @@ export function ComposerContextMenu({
                   aria-labelledby={`${sectionId}-context`}
                   aria-busy={loading || undefined}
                 >
-                  <MenuGroupLabel id={`${sectionId}-context`}>
+                  <MenuGroupLabel
+                    id={`${sectionId}-context`}
+                    className="sr-only"
+                  >
                     {t("agentChat.composer.menu.attachToMessage", {
                       defaultValue: "Add context",
                     })}
@@ -1046,7 +1049,10 @@ export function ComposerContextMenu({
                     aria-labelledby={`${sectionId}-integrations`}
                     aria-busy={integrationStatus?.loading || undefined}
                   >
-                    <MenuGroupLabel id={`${sectionId}-integrations`}>
+                    <MenuGroupLabel
+                      id={`${sectionId}-integrations`}
+                      className="sr-only"
+                    >
                       {t("agentChat.composer.menu.integrations", {
                         defaultValue: "Integrations",
                       })}
@@ -1095,7 +1101,10 @@ export function ComposerContextMenu({
                 <>
                   {(hasAttachments || hasIntegrations) && <MenuSeparator />}
                   <MenuGroup aria-labelledby={`${sectionId}-commands`}>
-                    <MenuGroupLabel id={`${sectionId}-commands`}>
+                    <MenuGroupLabel
+                      id={`${sectionId}-commands`}
+                      className="sr-only"
+                    >
                       {t("agentChat.composer.menu.commands", {
                         defaultValue: "Commands",
                       })}

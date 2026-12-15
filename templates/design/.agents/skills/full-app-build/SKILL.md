@@ -82,11 +82,21 @@ asks for a full/real app.
 
 ## Editing Rules — the critical distinction
 
-Fusion screens are NOT inline HTML files. **Never** edit a fusion screen's
-markup directly and never use `generate-design`, `edit-design`, or
-`apply-visual-edit` on it — those tools rewrite inline `design_files` rows,
-which fusion screens don't have. Writing to the wrong layer silently does
-nothing to the running app.
+Fusion screens are NOT inline HTML files. Only a captured frame (below) takes
+`edit-design`, and it edits that frame, not the app. Never use
+`generate-design` or `apply-visual-edit` on a fusion screen. Writing to the
+wrong layer silently does nothing to the running app.
+
+Which side an edit goes to:
+
+- A change the user asks for on a captured frame stays on that frame: `edit-design`
+  with the frame's `fileId`.
+- A request about the app itself (behavior, code, data) goes to code via
+  `send-builder-message` or `queue-builder-edit`.
+- Syncs happen only when the user asks. Frame to code is `build-frame-changes`;
+  code to frame is a refresh of the frame.
+- When you sync, report what you decided and why. When in doubt, keep the
+  user's frame edits.
 
 Instead:
 
@@ -155,23 +165,28 @@ taken there keeps the state name.
 `read-app-frame-status` `{designId}` lists the captured frames that show
 `Code changed`: an agent run since the capture changed a file behind the
 frame, a shared style or config file, or used tools whose files can't be
-listed. A capture needs the live page, so you can't refresh a frame yourself;
-tell the user to click the frame's `Code changed` badge, which opens the app
-at that page, then choose `Refresh` under Capture.
+listed. A refresh re-captures a frame from the running app. It can run any
+time and keeps that frame's unbuilt edits.
 
 ### Building Edits Made On Captured Frames
 
-Edits on a captured frame stay pending until they are built.
-`build-frame-changes` `{designId}` sends them to the app's agent in one run and
-returns the files the run changed (`null` means unknown, not none). One Build
-runs at a time per design. A change then counts as landed or missed only after
-the user refreshes its frame (Refresh under Capture): `read-build-batch`
-`{designId}` shows each change as sent (waiting for that refresh), landed or
-missed. Missed changes are put back on the refreshed frame locally, as pending
-edits with no agent run, to Build again or dismiss; a missed `add` is listed
-as missed but not restored. A change counts as landed only when the refreshed
-capture shows its inline value or text, so a style the app's agent wrote as a
-class reads as missed.
+Frame edits stay on the frame until the user asks to build them. Build is per
+frame: `build-frame-changes` `{designId, frameIds}` sends that frame's unbuilt
+edits to the app's agent in one run and returns the files the run changed
+(`null` means unknown, not none). One Build runs at a time per design.
+`read-build-batch` `{designId}` shows each change as sent (waiting for a
+refresh), landed or missed. A change counts as landed only when the refreshed
+capture shows its inline value or text. Missed changes return to the frame as
+unbuilt edits, to build again or drop.
+
+By default, a sync follows these leans:
+
+- Code to frame: keep the user's frame edits; refresh takes the code's
+  version everywhere else.
+- Frame to code: the frame wins for what the user edited; code wins
+  elsewhere.
+
+A skill may override these leans. Always report each decision to the user.
 
 ### Drafts
 

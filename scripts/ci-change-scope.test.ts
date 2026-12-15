@@ -4136,6 +4136,9 @@ test("selects Core integration E2E for its runtime dependencies and specs", () =
     "packages/core/src/provider-api/write-queue.ts",
     "packages/core/src/provider-api/provider-budget.ts",
     "packages/core/src/provider-api/write-queue.postgres.integration.test.ts",
+    "packages/core/src/collab/ydoc-manager.ts",
+    "packages/core/src/collab/storage.ts",
+    "packages/core/src/collab/ydoc-manager.postgres.integration.test.ts",
     "packages/core/src/agent/engine/translate-ai-sdk.ts",
     "packages/core/src/db/client.ts",
     "packages/core/src/scripts/db/postgres-client.ts",
@@ -4169,6 +4172,7 @@ test("selects Core integration E2E for its runtime dependencies and specs", () =
   for (const path of [
     "packages/core/src/feature-flags/registry.ts",
     "packages/core/src/localization/server.spec.ts",
+    "packages/core/src/collab/client.ts",
     "packages/toolkit/src/index.ts",
   ]) {
     assert.equal(

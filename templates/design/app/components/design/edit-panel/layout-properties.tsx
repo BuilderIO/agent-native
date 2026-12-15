@@ -538,6 +538,11 @@ function FlexContainerControls({
             ))
         ? "freeform"
         : "block";
+  const blockAvailable = Boolean(
+    childLayouts &&
+    (childLayouts.looseText ||
+      childLayouts.children.some((child) => child.position !== "absolute")),
+  );
   const flowMixed =
     !isGrid &&
     [styles.display, styles.flexDirection, styles.flexWrap].some(isMixedValue);
@@ -634,6 +639,7 @@ function FlexContainerControls({
       vertical: isMixedValue(styles.height),
     },
     display: displayMode,
+    blockAvailable,
     flowMixed,
     crossGap: parseNumericValue(styles[crossGapProperty] || styles.gap || "0"),
     crossGapMixed: isMixedValue(styles[crossGapProperty]),

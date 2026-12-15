@@ -1546,7 +1546,9 @@ describe("Content suggested edits Blocks transaction", () => {
       createdAt: now,
       updatedAt: now,
     };
-    await getDb().insert(schema.documentComments).values(comment);
+    const { seedDocumentComments } =
+      await import("./document-comment-mirror.test-fixture.js");
+    await seedDocumentComments(comment);
     const requestId = crypto.randomUUID();
     await getDb()
       .insert(schema.commentAiRequests)
@@ -1581,10 +1583,11 @@ describe("Content suggested edits Blocks transaction", () => {
     await expect(propose("another-thread")).rejects.toMatchObject({
       errorCode: "comment_ai_thread_conflict",
     });
-    await getDb()
-      .update(schema.documentComments)
-      .set({ content: "Changed while AI was working" })
-      .where(eq(schema.documentComments.id, comment.id));
+    const { changeDocumentComment } =
+      await import("./document-comment-mirror.test-fixture.js");
+    await changeDocumentComment(comment.id, {
+      content: "Changed while AI was working",
+    });
 
     await expect(propose(comment.threadId)).rejects.toThrow("comment changed");
   });

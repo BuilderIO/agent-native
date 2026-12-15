@@ -75,6 +75,7 @@ import {
   DATABASE_NAME_COLUMN_DEFAULT_WIDTH,
   DATABASE_NARROW_HEADER_WIDTH,
   DATABASE_PROPERTY_COLUMN_DEFAULT_WIDTH,
+  databaseCellOptionsRoom,
   databaseColumnFitWidth,
   databaseColumnWrapsByDefault,
   databaseHeaderFitWidth,
@@ -327,6 +328,7 @@ import {
   BuilderSourceReviewDialog,
   type BuilderReviewPublicationTransitions,
 } from "../database-sources/BuilderSourceReviewDialog";
+import { isViewOnlyGitHubPage } from "../document-collaboration";
 import { leaveEscapeToPagePanel } from "../document-page-panel-state";
 import {
   PageEditorSurface,
@@ -366,6 +368,12 @@ import {
 } from "../previewDocumentSaveController";
 import { useViewChangeAfterPaint } from "./after-next-paint";
 import {
+  AnalyticsDetailsSourcePanel,
+  AnalyticsPanelLinkView,
+  AnalyticsSourceStatusLine,
+  useAnalyticsSourceAutoRefresh,
+} from "./AnalyticsSourcePanels";
+import {
   builderSourceContinuationIsActive,
   builderSourceContinuationKey,
   builderSourceRowFetchStatus,
@@ -398,6 +406,7 @@ import {
   databaseItemCommentAccess,
 } from "./database-cell-comments";
 import {
+  databaseCommentMarkerWidth,
   DatabaseItemCommentsContext,
   DatabaseRowCommentCount,
   type DatabaseItemCommentTarget,
@@ -668,6 +677,7 @@ export type ColumnKey = "name" | (string & {});
 
 const ACTION_COLUMN_WIDTH = 36;
 const NARROW_CHECKBOX_COLUMN_WIDTH = 48;
+const HEADER_TRIGGER_INSET = 4;
 const EMPTY_DEFAULT_ADD_PROPERTY_COLUMN_WIDTH = 220;
 const EMPTY_DEFAULT_BLANK_ROW_COUNT = 5;
 const DATABASE_DRAG_THRESHOLD = 6;
@@ -1184,6 +1194,34 @@ function DatabaseTable({
     () => activeDatabaseView(viewConfig),
     [viewConfig],
   );
+  const onViewTabsConfigChange = useStableCallback(
+    (next: ContentDatabaseViewConfig) => handleViewConfigChange(next),
+  );
+  const onViewTabsCreateFormView = useStableCallback(
+    (name: string) => void createFormView(name),
+  );
+  const onViewTabsIconChange = useStableCallback(
+    (viewId: string, icon: ContentDatabaseView["icon"]) =>
+      handleViewIconChange(viewId, icon),
+  );
+  const onViewTabsSelect = useStableCallback((viewId: string) =>
+    selectPersonalView(viewId),
+  );
+  const viewTabLink = useStableCallback((viewId: string) =>
+    linkedViews
+      ? `${window.location.origin}${window.location.pathname}?${databaseSearchParamsWithSelectedView(
+          searchParams,
+          viewSelectionSearchParam,
+          viewId,
+        )}`
+      : `${window.location.origin}${appPath(
+          contentRecentHref({
+            documentId: document.id,
+            databaseId,
+            viewId,
+          }),
+        )}`,
+  );
   const subItemsLab = useLabState(CONTENT_SUB_ITEMS).enabled;
   const dependenciesLab = useLabState(CONTENT_DEPENDENCIES).enabled;
   const viewNestsSubItems =
@@ -1324,6 +1362,11 @@ function DatabaseTable({
     () => databaseAttachedSources(data?.sources, source),
     [data?.sources, source],
   );
+  useAnalyticsSourceAutoRefresh({
+    documentId: document.id,
+    sources,
+    enabled: effectiveCanEdit,
+  });
   const hasData = data !== undefined;
   const dataSystemRole = data?.database.systemRole;
   const rowSources = useMemo<DatabaseRowSources | null>(
@@ -4176,29 +4219,15 @@ function DatabaseTable({
             assetScopeDocumentId={databaseDocumentId}
             viewConfig={viewConfig}
             canEdit={effectiveCanEdit && (!linkedViewsKey || !!saveLinkedViews)}
-            onViewConfigChange={handleViewConfigChange}
+            onViewConfigChange={onViewTabsConfigChange}
             onCreateFormView={
               databaseId && !linkedViewsKey
-                ? (name) => void createFormView(name)
+                ? onViewTabsCreateFormView
                 : undefined
             }
-            onViewIconChange={handleViewIconChange}
-            onViewSelect={selectPersonalView}
-            viewLink={(viewId) =>
-              linkedViews
-                ? `${window.location.origin}${window.location.pathname}?${databaseSearchParamsWithSelectedView(
-                    searchParams,
-                    viewSelectionSearchParam,
-                    viewId,
-                  )}`
-                : `${window.location.origin}${appPath(
-                    contentRecentHref({
-                      documentId: document.id,
-                      databaseId,
-                      viewId,
-                    }),
-                  )}`
-            }
+            onViewIconChange={onViewTabsIconChange}
+            onViewSelect={onViewTabsSelect}
+            viewLink={viewTabLink}
           />
         ) : null}
         <ContentTableToolbar className="ms-auto sm:shrink-0">
@@ -4502,6 +4531,26 @@ function DatabaseTable({
             : () => openSourcePage({ kind: "github" })
         }
       />
+      {sources
+        .filter((candidate) => candidate.sourceType === "analytics-panel")
+        .map((analyticsSource) => (
+          <AnalyticsSourceStatusLine
+            key={analyticsSource.id}
+            source={analyticsSource}
+            documentId={document.id}
+            canEdit={effectiveCanEdit}
+            onOpenSource={
+              canEditWidgetRows
+                ? undefined
+                : () =>
+                    openSourcePage({
+                      kind: "secondarySource",
+                      sourceId: analyticsSource.id,
+                      sourceName: analyticsSource.sourceName,
+                    })
+            }
+          />
+        ))}
       {sources
         .filter((candidate) => candidate.sourceType === "notion-database")
         .map((notionSource) => (
@@ -7221,6 +7270,35 @@ function DatabaseTableView({
           : undefined,
     };
   }
+  const onHeaderSortsChange = useStableCallback(onSortsChange);
+  const onHeaderFiltersChange = useStableCallback(onFiltersChange);
+  const onHeaderPropertyHiddenChange = useStableCallback(
+    onPropertyHiddenChange,
+  );
+  const onHeaderPointerDown = useStableCallback(
+    (
+      definition: DocumentProperty["definition"],
+      event: ReactPointerEvent<HTMLElement>,
+    ) => startPropertyPointerDrag(definition, event),
+  );
+  const onHeaderResize = useStableCallback(
+    (id: string, event: ReactPointerEvent) =>
+      onResizeColumn(
+        id,
+        {
+          width: columnWidth(id, columnWidths),
+          min: databaseTableColumnSizing(columnSizings, id).min,
+        },
+        event,
+      ),
+  );
+  const onHeaderFit = useStableCallback((id: string) => fitColumnToContent(id));
+  const onHeaderMove = useStableCallback(
+    (id: string, direction: "left" | "right") => {
+      const moves = columnMoves(id);
+      (direction === "left" ? moves.onMoveLeft : moves.onMoveRight)?.();
+    },
+  );
   const rowDraggingEnabled =
     canEdit &&
     rowsAreManuallyOrdered &&
@@ -7907,16 +7985,17 @@ function DatabaseTableView({
                     />
                   }
                   propertyCells={properties.map((property) => {
+                    const moves = columnMoves(property.definition.id);
                     return (
-                      <DatabasePropertyHeader
-                        readOnlyPresentation={canEditRows}
-                        {...columnMoves(property.definition.id)}
+                      <DatabasePropertyHeaderCell
                         key={property.definition.id}
+                        readOnlyPresentation={canEditRows}
                         property={property}
                         width={columnWidth(
                           property.definition.id,
                           columnWidths,
                         )}
+                        rowDensity={rowDensity}
                         documentId={databaseDocumentId}
                         source={source}
                         canEdit={canEdit}
@@ -7932,29 +8011,15 @@ function DatabaseTableView({
                         }
                         sorts={sorts}
                         filters={filters}
-                        onSortsChange={onSortsChange}
-                        onFiltersChange={onFiltersChange}
-                        onPropertyHiddenChange={onPropertyHiddenChange}
-                        onPointerDown={(event) =>
-                          startPropertyPointerDrag(property.definition, event)
-                        }
-                        onResize={(event) =>
-                          onResizeColumn(
-                            property.definition.id,
-                            {
-                              width: columnWidth(
-                                property.definition.id,
-                                columnWidths,
-                              ),
-                              min: databaseTableColumnSizing(
-                                columnSizings,
-                                property.definition.id,
-                              ).min,
-                            },
-                            event,
-                          )
-                        }
-                        onFit={() => fitColumnToContent(property.definition.id)}
+                        canMoveLeft={!!moves.onMoveLeft}
+                        canMoveRight={!!moves.onMoveRight}
+                        onSortsChange={onHeaderSortsChange}
+                        onFiltersChange={onHeaderFiltersChange}
+                        onPropertyHiddenChange={onHeaderPropertyHiddenChange}
+                        onColumnPointerDown={onHeaderPointerDown}
+                        onColumnResize={onHeaderResize}
+                        onColumnFit={onHeaderFit}
+                        onColumnMove={onHeaderMove}
                       />
                     );
                   })}
@@ -8238,7 +8303,12 @@ type DatabaseSettingsPanel =
   | "webhooks";
 
 type PendingSourceCandidate = {
-  sourceType: "mock-local" | "builder-cms" | "local-table" | "notion-database";
+  sourceType:
+    | "mock-local"
+    | "builder-cms"
+    | "local-table"
+    | "notion-database"
+    | "analytics-panel";
   sourceName: string;
   sourceTable: string;
   displayName: string;
@@ -8255,6 +8325,7 @@ type SourceNavStep =
       sourceName?: string;
     }
   | { kind: "addSource" }
+  | { kind: "analyticsPanel" }
   | { kind: "secondarySource"; sourceId: string; sourceName: string }
   | { kind: "keyConfirm"; candidate: PendingSourceCandidate }
   | { kind: "fieldPicker"; sourceId: string; sourceName: string }
@@ -8267,6 +8338,11 @@ const BUILDER_TITLE = {
   icon: <BuilderLogoMark className="size-3.5 shrink-0" />,
 };
 
+const ANALYTICS_TITLE = {
+  text: "Analytics",
+  icon: <IconTimeline className="size-3.5 shrink-0" />,
+};
+
 function sourceNavTitle(
   stack: SourceNavStep[],
   sources: ContentDatabaseSource[],
@@ -8276,11 +8352,13 @@ function sourceNavTitle(
   if (top.kind === "provider") return BUILDER_TITLE;
   if (top.kind === "space") return { text: top.spaceName };
   if (top.kind === "addSource") return { text: dbText("addASource") };
+  if (top.kind === "analyticsPanel") return ANALYTICS_TITLE;
   if (top.kind === "secondarySource") {
     const sourceType = sources.find(
       (item) => item.id === top.sourceId,
     )?.sourceType;
     if (sourceType === "builder-cms") return BUILDER_TITLE;
+    if (sourceType === "analytics-panel") return ANALYTICS_TITLE;
     if (sourceType === "notion-database") {
       return {
         text: "Notion",
@@ -9134,6 +9212,7 @@ export function DatabaseSettingsSourcePanel({
           )
         }
         onOpenNotion={() => onNavPush({ kind: "addSource" })}
+        onOpenAnalytics={() => onNavPush({ kind: "analyticsPanel" })}
         onOpenLocalFolder={() =>
           navigate(`/local-files?databaseId=${databaseId}`)
         }
@@ -9195,6 +9274,26 @@ export function DatabaseSettingsSourcePanel({
             },
           })
         }
+        onPickAnalytics={() => onNavPush({ kind: "analyticsPanel" })}
+      />
+    );
+  }
+
+  if (top.kind === "analyticsPanel") {
+    return (
+      <AnalyticsPanelLinkView
+        canEdit={canEdit}
+        onPick={(sourceTable) =>
+          onNavPush({
+            kind: "keyConfirm",
+            candidate: {
+              sourceType: "analytics-panel",
+              sourceName: "",
+              sourceTable,
+              displayName: "Analytics",
+            },
+          })
+        }
       />
     );
   }
@@ -9209,6 +9308,18 @@ export function DatabaseSettingsSourcePanel({
             sourceName: secondary.sourceName,
           })
         : undefined;
+    if (secondary?.sourceType === "analytics-panel") {
+      return (
+        <AnalyticsDetailsSourcePanel
+          source={secondary}
+          documentId={documentId}
+          canEdit={canEdit}
+          rolePending={sourceActionPending}
+          onChooseDetails={chooseDetails}
+          onRemove={() => onDisconnectSecondary(secondary.id)}
+        />
+      );
+    }
     if (secondary?.sourceType === "notion-database") {
       return (
         <NotionDetailsSourcePanel
@@ -9584,6 +9695,7 @@ export function SourcesListView({
   reviewableCount,
   onOpenBuilder,
   onOpenNotion,
+  onOpenAnalytics,
   onOpenLocalFolder,
   showLocalFolder,
   githubPlace,
@@ -9598,6 +9710,7 @@ export function SourcesListView({
   reviewableCount?: number;
   onOpenBuilder: (source?: ContentDatabaseSource) => void;
   onOpenNotion: () => void;
+  onOpenAnalytics: () => void;
   onOpenLocalFolder: () => void;
   showLocalFolder: boolean;
   githubPlace: GitHubCollectionPlace;
@@ -9753,8 +9866,16 @@ export function SourcesListView({
         <DatabaseSettingsRow
           icon={<IconTimeline className="size-4" />}
           label="Analytics"
-          value="Coming soon"
-          disabled
+          value={
+            connectedSources.some(
+              (connected) => connected.sourceType === "analytics-panel",
+            )
+              ? dbText("connected")
+              : undefined
+          }
+          description={lockedByGitHub}
+          muted={!!lockedByGitHub}
+          onClick={lockedByGitHub ? onOpenGitHubStep : onOpenAnalytics}
         />
       </div>
     </div>
@@ -9952,6 +10073,7 @@ function AddSourceView({
   canEdit,
   onPickLocalTable,
   onPickNotionDatabase,
+  onPickAnalytics,
 }: {
   excludeDatabaseIds: string[];
   canEdit: boolean;
@@ -9961,6 +10083,7 @@ function AddSourceView({
     title: string;
   }) => void;
   onPickNotionDatabase: (source: { id: string; name: string }) => void;
+  onPickAnalytics: () => void;
 }) {
   const t = useT();
   const query = useContentDatabases({ enabled: true, excludeDatabaseIds });
@@ -10040,6 +10163,18 @@ function AddSourceView({
               />
             ))
           : null}
+      </div>
+      <div className="grid min-w-0 gap-1.5">
+        <div className="px-2 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+          {dbText("agentNativeApps")}
+        </div>
+        <DatabaseSettingsRow
+          icon={<IconTimeline className="size-4" />}
+          label={t("analyticsSource.addRow")}
+          description={t("analyticsSource.addRowDescription")}
+          {...(canEdit ? { onClick: onPickAnalytics } : {})}
+          disabled={!canEdit}
+        />
       </div>
     </div>
   );
@@ -11647,6 +11782,9 @@ function DatabaseTableFooter({
     calculation: DatabaseColumnCalculation | null,
   ) => void;
 }) {
+  const onCellCalculationChange = useStableCallback(onCalculationChange);
+  const columnCalculations: Partial<Record<string, DatabaseColumnCalculation>> =
+    calculations;
   if (totalCount === 0 && !constrained) return null;
 
   return (
@@ -11665,78 +11803,103 @@ function DatabaseTableFooter({
         </div>
       }
       propertyCells={properties.map((property) => {
-        const calculation = calculations[property.definition.id] ?? null;
-        const result = calculation
-          ? databaseColumnCalculationResult(calculation, items, property)
-          : null;
-        const options = databaseCalculationOptionsForProperty(property);
+        const calculation = columnCalculations[property.definition.id] ?? null;
         return (
-          <div
+          <DatabaseFooterCalculationCell
             key={property.definition.id}
-            className="flex h-6 min-w-0 items-center border-r border-border/30 px-1"
-          >
-            {canEdit ? (
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <button
-                    type="button"
-                    aria-label={`Calculate ${property.definition.name}`}
-                    className={cn(
-                      "flex h-6 w-full min-w-0 items-center rounded px-1 text-left hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                      calculation
-                        ? "text-muted-foreground/70"
-                        : "justify-center text-muted-foreground/35 opacity-0 transition-opacity group-hover/footer:opacity-100 focus-visible:opacity-100",
-                    )}
-                  >
-                    {result ? (
-                      <>
-                        <span className="truncate">{result}</span>
-                        <IconChevronDown className="ml-auto size-3.5 shrink-0 opacity-55" />
-                      </>
-                    ) : (
-                      <IconPlus className="size-3.5" />
-                    )}
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="start" className="w-44">
-                  <DropdownMenuLabel>Calculate</DropdownMenuLabel>
-                  {options.map((option) => (
-                    <DropdownMenuItem
-                      key={option.value}
-                      onSelect={() =>
-                        onCalculationChange(
-                          property.definition.id,
-                          option.value,
-                        )
-                      }
-                    >
-                      <span className="flex-1">{option.label}</span>
-                      {calculation === option.value ? (
-                        <IconCheck className="size-4 text-muted-foreground" />
-                      ) : null}
-                    </DropdownMenuItem>
-                  ))}
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem
-                    disabled={!calculation}
-                    onSelect={() =>
-                      onCalculationChange(property.definition.id, null)
-                    }
-                  >
-                    Clear
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            ) : (
-              <span className="truncate px-1">{result}</span>
-            )}
-          </div>
+            property={property}
+            calculation={calculation}
+            result={
+              calculation
+                ? databaseColumnCalculationResult(calculation, items, property)
+                : null
+            }
+            canEdit={canEdit}
+            onCalculationChange={onCellCalculationChange}
+          />
         );
       })}
       actions={canEdit ? <div className="h-6" /> : null}
     />
   );
 }
+
+const DatabaseFooterCalculationCell = memo(
+  function DatabaseFooterCalculationCell({
+    property,
+    calculation,
+    result,
+    canEdit,
+    onCalculationChange,
+  }: {
+    property: DocumentProperty;
+    calculation: DatabaseColumnCalculation | null;
+    result: ReturnType<typeof databaseColumnCalculationResult> | null;
+    canEdit: boolean;
+    onCalculationChange: (
+      key: ColumnKey,
+      calculation: DatabaseColumnCalculation | null,
+    ) => void;
+  }) {
+    const options = databaseCalculationOptionsForProperty(property);
+    return (
+      <div className="flex h-6 min-w-0 items-center border-r border-border/30 px-1">
+        {canEdit ? (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button
+                type="button"
+                aria-label={`Calculate ${property.definition.name}`}
+                className={cn(
+                  "flex h-6 w-full min-w-0 items-center rounded px-1 text-left hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  calculation
+                    ? "text-muted-foreground/70"
+                    : "justify-center text-muted-foreground/35 opacity-0 transition-opacity group-hover/footer:opacity-100 focus-visible:opacity-100",
+                )}
+              >
+                {result ? (
+                  <>
+                    <span className="truncate">{result}</span>
+                    <IconChevronDown className="ml-auto size-3.5 shrink-0 opacity-55" />
+                  </>
+                ) : (
+                  <IconPlus className="size-3.5" />
+                )}
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" className="w-44">
+              <DropdownMenuLabel>Calculate</DropdownMenuLabel>
+              {options.map((option) => (
+                <DropdownMenuItem
+                  key={option.value}
+                  onSelect={() =>
+                    onCalculationChange(property.definition.id, option.value)
+                  }
+                >
+                  <span className="flex-1">{option.label}</span>
+                  {calculation === option.value ? (
+                    <IconCheck className="size-4 text-muted-foreground" />
+                  ) : null}
+                </DropdownMenuItem>
+              ))}
+              <DropdownMenuSeparator />
+              <DropdownMenuItem
+                disabled={!calculation}
+                onSelect={() =>
+                  onCalculationChange(property.definition.id, null)
+                }
+              >
+                Clear
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ) : (
+          <span className="truncate px-1">{result}</span>
+        )}
+      </div>
+    );
+  },
+);
 
 export function databaseResultCountLabel(
   visibleCount: number,
@@ -14268,6 +14431,7 @@ export function databaseTableCellDisplayValue(
   property: DocumentProperty,
   item?: Pick<ContentDatabaseItem, "bodyHydration" | "document">,
   wrapCells = false,
+  optionsRoom?: number,
 ) {
   if (property.definition.type === "blocks") {
     const content = typeof property.value === "string" ? property.value : "";
@@ -14311,6 +14475,7 @@ export function databaseTableCellDisplayValue(
   return displayValue(property, undefined, wrapCells ? "wrapped" : "compact", {
     interactiveRelations: true,
     interactiveUrls: true,
+    optionsRoom,
   });
 }
 
@@ -15241,7 +15406,7 @@ export function databaseBoardOptionForGroup(group: DatabaseBoardGroup) {
   );
 }
 
-function DatabaseViewTabs({
+const DatabaseViewTabs = memo(function DatabaseViewTabs({
   assetScopeDocumentId,
   viewConfig,
   canEdit,
@@ -15707,7 +15872,7 @@ function DatabaseViewTabs({
       ) : null}
     </div>
   );
-}
+});
 
 function DatabaseNameHeader({
   readOnlyPresentation = false,
@@ -16628,10 +16793,50 @@ function useTruncatedHeaderTooltip() {
   };
 }
 
+const DatabasePropertyHeaderCell = memo(function DatabasePropertyHeaderCell({
+  canMoveLeft,
+  canMoveRight,
+  onColumnPointerDown,
+  onColumnResize,
+  onColumnFit,
+  onColumnMove,
+  ...header
+}: Omit<
+  Parameters<typeof DatabasePropertyHeader>[0],
+  "onPointerDown" | "onResize" | "onFit" | "onMoveLeft" | "onMoveRight"
+> & {
+  canMoveLeft: boolean;
+  canMoveRight: boolean;
+  onColumnPointerDown: (
+    definition: DocumentProperty["definition"],
+    event: ReactPointerEvent<HTMLElement>,
+  ) => void;
+  onColumnResize: (id: string, event: ReactPointerEvent) => void;
+  onColumnFit: (id: string) => void;
+  onColumnMove: (id: string, direction: "left" | "right") => void;
+}) {
+  const { definition } = header.property;
+  return (
+    <DatabasePropertyHeader
+      {...header}
+      onPointerDown={(event) => onColumnPointerDown(definition, event)}
+      onResize={(event) => onColumnResize(definition.id, event)}
+      onFit={() => onColumnFit(definition.id)}
+      {...(canMoveLeft
+        ? { onMoveLeft: () => onColumnMove(definition.id, "left") }
+        : {})}
+      {...(canMoveRight
+        ? { onMoveRight: () => onColumnMove(definition.id, "right") }
+        : {})}
+    />
+  );
+});
+
 function DatabasePropertyHeader({
   readOnlyPresentation = false,
   property,
   width,
+  rowDensity,
   documentId,
   source,
   canEdit,
@@ -16651,6 +16856,7 @@ function DatabasePropertyHeader({
   readOnlyPresentation?: boolean;
   property: DocumentProperty;
   width: number;
+  rowDensity: DatabaseRowDensity;
   documentId: string;
   source: ContentDatabaseSource | null;
   canEdit: boolean;
@@ -16674,6 +16880,10 @@ function DatabasePropertyHeader({
   const narrow = width < DATABASE_NARROW_HEADER_WIDTH;
   const hideIcon = narrow && !iconOnly;
   const numeric = property.definition.type === "number";
+  const valueInset = databaseTableValueInset(
+    rowDensity,
+    canEdit && property.editable && property.definition.type !== "blocks",
+  );
   const openFillWithAi = useColumnFillMenu(property);
   const nameTooltip = useTruncatedHeaderTooltip();
   const columnState = databaseColumnHeaderState(
@@ -16689,17 +16899,22 @@ function DatabasePropertyHeader({
           ref={nameTooltip.ref}
           data-database-property-id={property.definition.id}
           className={cn(
-            "group relative flex h-8 min-w-0 items-center px-1 transition-colors",
+            "group relative flex h-8 min-w-0 items-center px-1 transition-colors [@media(any-hover:none)]:ps-1!",
             canReorder && "cursor-grab active:cursor-grabbing",
             isDragging && "opacity-45",
             dropSide && "bg-accent/40",
           )}
+          style={
+            iconOnly
+              ? undefined
+              : { paddingInlineStart: valueInset - HEADER_TRIGGER_INSET }
+          }
         >
           <DatabaseDropIndicator side={dropSide} />
           {canReorder && !readOnlyPresentation && !iconOnly && (
             <span
               aria-hidden="true"
-              className="flex size-4 shrink-0 cursor-grab items-center justify-center text-muted-foreground/50 opacity-0 transition-opacity active:cursor-grabbing group-hover:opacity-100 group-focus-within:opacity-100 [@media(any-hover:none)]:opacity-100"
+              className="flex size-4 shrink-0 cursor-grab items-center justify-center text-muted-foreground/50 opacity-0 transition-opacity active:cursor-grabbing group-hover:opacity-100 group-focus-within:opacity-100 [@media(any-hover:none)]:opacity-100 [@media(any-hover:hover)]:absolute [@media(any-hover:hover)]:inset-y-0 [@media(any-hover:hover)]:start-0 [@media(any-hover:hover)]:h-auto [@media(any-hover:hover)]:w-3"
               onPointerDown={onPointerDown}
             >
               <IconGripVertical className="size-3.5" />
@@ -17525,6 +17740,13 @@ export function databaseTableCellDensityClass(rowDensity: DatabaseRowDensity) {
   return "px-2 py-0.5";
 }
 
+function databaseTableValueInset(
+  rowDensity: DatabaseRowDensity,
+  inEditButton: boolean,
+) {
+  return (rowDensity === "comfortable" ? 10 : 8) + (inEditButton ? 4 : 0);
+}
+
 function databaseRowNameCellDensityClass(rowDensity: DatabaseRowDensity) {
   if (rowDensity === "compact") return "px-1 py-0.5";
   if (rowDensity === "comfortable") return "px-1.5 py-2";
@@ -17910,7 +18132,21 @@ const DatabaseTableRow = memo(function DatabaseTableRow({
                 "text-transparent",
             )}
           >
-            {databaseTableCellDisplayValue(itemProperty, item, wrapCells)}
+            {databaseTableCellDisplayValue(
+              itemProperty,
+              item,
+              wrapCells,
+              databaseCellOptionsRoom(
+                columnWidth(property.definition.id, columnWidths),
+                databaseTableValueInset(
+                  rowDensity,
+                  canEdit && itemProperty.editable,
+                ),
+              ) -
+                databaseCommentMarkerWidth(
+                  item.comments?.properties[property.definition.id]?.open ?? 0,
+                ),
+            )}
           </div>
         );
         const isEditableCheckbox =
@@ -18413,7 +18649,7 @@ function RowNameCell({
   const rowTitleInputRef = useRef<HTMLInputElement>(null);
   // A row that follows a GitHub file takes its title from the file.
   const canEditTitle =
-    item.document.source?.mode !== "github" &&
+    !isViewOnlyGitHubPage(item.document.source) &&
     (canEdit || Boolean(onUpdateWidgetRowTitle));
 
   useEffect(() => {

@@ -37,7 +37,7 @@ import {
   ChevronDownIcon,
   PaddingIcon,
 } from "@radix-ui/react-icons";
-import { IconArrowForwardUp } from "@tabler/icons-react";
+import { IconArrowBack } from "@tabler/icons-react";
 import {
   Fragment,
   type KeyboardEvent as ReactKeyboardEvent,
@@ -223,6 +223,7 @@ export interface AutoLayoutMatrixValue {
     vertical?: { min?: number | null; max?: number | null };
   };
   display?: "flex" | "grid" | "block" | "freeform";
+  blockAvailable?: boolean | undefined;
   flowMixed?: boolean;
   crossGap?: number;
   crossGapMixed?: boolean;
@@ -422,6 +423,7 @@ export function AutoLayoutMatrix({
   const isFlex = activeFlow === "flex";
 
   const selectFlow = (flow: AutoLayoutFlow) => {
+    if (flow === "block" && value.blockAvailable === false && !isBlock) return;
     if (onFlowChange) {
       onFlowChange(flow);
       return;
@@ -503,6 +505,11 @@ export function AutoLayoutMatrix({
                 <FlowItem
                   value="block"
                   label={t("editPanel.flowSettings.block")}
+                  unavailableReason={
+                    value.blockAvailable === false && !isBlock
+                      ? t("editPanel.flowSettings.blockUnavailable")
+                      : undefined
+                  }
                 >
                   <IconFlowBlock />
                 </FlowItem>
@@ -586,7 +593,7 @@ export function AutoLayoutMatrix({
                   onWrapChange(value.wrap === "wrap" ? "nowrap" : "wrap")
                 }
               >
-                <IconArrowForwardUp />
+                <IconArrowBack />
               </SectionIconToggle>
             </div>
             <div className="col-start-2 min-w-0">
@@ -882,20 +889,33 @@ function CompactAlignmentMatrix({
 function FlowItem({
   value,
   label,
+  unavailableReason,
   children,
 }: {
   value: string;
   label: string;
+  unavailableReason?: string | undefined;
   children: ReactNode;
 }) {
   return (
     <Tooltip>
       <TooltipTrigger
-        render={<SegmentedControlItem value={value} aria-label={label} />}
+        render={
+          <SegmentedControlItem
+            value={value}
+            aria-label={label}
+            {...(unavailableReason !== undefined
+              ? {
+                  "aria-disabled": true,
+                  className: "text-fg-disabled cursor-not-allowed",
+                }
+              : {})}
+          />
+        }
       >
         {children}
       </TooltipTrigger>
-      <TooltipPopup>{label}</TooltipPopup>
+      <TooltipPopup>{unavailableReason ?? label}</TooltipPopup>
     </Tooltip>
   );
 }
@@ -1407,6 +1427,7 @@ export function SizingField({
     : resolvedSize == null
       ? ""
       : String(Math.round(resolvedSize));
+  const fieldText = disabled && sizeText ? sizeText : modeLabel;
 
   const addMinLabel = isWidth ? labels.addMinWidth : labels.addMinHeight;
   const addMaxLabel = isWidth ? labels.addMaxWidth : labels.addMaxHeight;
@@ -1557,7 +1578,7 @@ export function SizingField({
           tooltipLabel={`${axis} size`}
           icon={null}
           value={mixed ? 0 : Math.round(resolvedSize ?? 0)}
-          {...(showWord && !mixed && { textValue: modeLabel })}
+          {...(showWord && !mixed && { textValue: fieldText })}
           onChange={(next, meta) =>
             editableSizeChange(Math.max(0, Math.round(next)), meta)
           }
@@ -1589,7 +1610,7 @@ export function SizingField({
             >
               <span>{axis}</span>
               <span className="min-w-0 grow truncate text-left">
-                {showWord ? modeLabel : sizeText}
+                {showWord ? fieldText : sizeText}
               </span>
               <ChevronDownIcon />
             </TooltipTrigger>

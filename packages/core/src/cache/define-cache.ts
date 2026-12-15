@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { getAppConfig } from "../app-config/index.js";
 import { captureError } from "../server/capture-error.js";
 import { createMemoryCacheDriver } from "./memory-driver.js";
+import { createPostgresCacheDriver } from "./postgres-driver.js";
 import type { CacheDriver, MaybePromise } from "./types.js";
 
 export interface CacheOptions {
@@ -12,8 +13,8 @@ export interface CacheOptions {
   /** Bound on this process's entries; the oldest-written is evicted first. */
   maxEntries: number;
   /**
-   * Store entries in the configured `cache.driver` so every instance shares
-   * them. Values must survive a JSON round trip, keys are hashed before they
+   * Store entries in the configured `cache.driver`, or the app's database when
+   * none is configured, so every instance shares them. Values must survive a JSON round trip, keys are hashed before they
    * reach the driver, and an ownable value's key must carry its owner's scope.
    * Never set it for secrets or credentials.
    */
@@ -65,10 +66,9 @@ export function defineCache<V>(options: CacheOptions): Cache<V> {
   let generation = 0;
 
   const target = (key: string): { driver: CacheDriver; key: string } => {
-    const configured = shared ? getAppConfig().cache.driver : undefined;
-    if (!configured) return { driver: local, key };
+    if (!shared) return { driver: local, key };
     return {
-      driver: configured,
+      driver: getAppConfig().cache.driver ?? databaseDriver(),
       key: createHash("sha256").update(key).digest("base64url"),
     };
   };
@@ -160,6 +160,12 @@ export function defineCache<V>(options: CacheOptions): Cache<V> {
       return generation;
     },
   };
+}
+
+let defaultSharedDriver: CacheDriver | undefined;
+function databaseDriver(): CacheDriver {
+  defaultSharedDriver ??= createPostgresCacheDriver();
+  return defaultSharedDriver;
 }
 
 function isPromiseLike<T>(value: MaybePromise<T>): value is Promise<T> {

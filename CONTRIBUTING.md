@@ -25,13 +25,7 @@ Agent-written PRs are held to the same bar as any other. A person who understand
 
 ## Before you open a PR
 
-Run the full local check from the repo root. This command formats files, checks types, and runs the fast tests and guards:
-
-```bash
-pnpm run prep
-```
-
-Then run the tests for the area you changed:
+Format the files you changed. Run the typechecks, tests and guards for the affected packages or templates. For example, choose the test command that matches your change.
 
 ```bash
 pnpm --filter mail test

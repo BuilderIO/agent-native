@@ -8,7 +8,16 @@ import { describe, expect, it } from "vitest";
 
 import { docsI18nCatalog } from "../i18n";
 import { docsSlugFromPathname } from "./docs-locale";
-import { getDocsNavItems, getDocsNavSections } from "./docsNavItems";
+import {
+  getDocsNavItems,
+  getDocsNavSections,
+  getStoreDocsNavSections,
+  type NavItem,
+} from "./docsNavItems";
+import {
+  getActiveDocsNavGroupPath,
+  getActiveDocsNavSectionId,
+} from "./docsNavState";
 import DocsSidebar from "./DocsSidebar";
 
 function renderSidebar(path: string) {
@@ -332,5 +341,75 @@ describe("DocsSidebar", () => {
       );
     }
     expect(html).toContain('href="/docs/notifications/"');
+  });
+
+  it("groups the store preview sidebar into two collapsible roots", () => {
+    const sections = getStoreDocsNavSections("en-US");
+    expect(sections.map((section) => section.title)).toEqual([
+      "Apps and mods",
+      "Framework",
+    ]);
+    expect(sections.some((section) => section.open)).toBe(false);
+    expect(sections.at(0)?.items.map((item) => item.to)).toEqual([
+      "/docs/desktop/",
+      "/docs/mods/",
+    ]);
+
+    // Forms, Analytics and Dispatch are not separate Apps entries.
+    const appLabels = sections.at(0)?.items.map((item) => item.label);
+    expect(appLabels).toEqual(["Desktop guide", "Install mods"]);
+  });
+
+  it("keeps every old docs destination reachable under Framework", () => {
+    const collect = (items: NavItem[]): string[] =>
+      items.flatMap((item) => [
+        ...(item.to ? [item.to] : []),
+        ...collect(item.children ?? []),
+      ]);
+    const framework = getStoreDocsNavSections("en-US").at(1);
+    if (!framework) throw new Error("Missing Framework section");
+    const previewPaths = new Set(collect(framework.items));
+    const oldPaths = getDocsNavItems("en-US")
+      .map((item) => item.to)
+      .filter((to) => !to.startsWith("/docs/desktop"));
+    expect(oldPaths.filter((to) => !previewPaths.has(to))).toEqual([]);
+
+    const legacy = framework.items.find((item) => item.id === "legacy-apps");
+    expect(legacy?.label).toBe("Legacy apps");
+    expect(collect(legacy?.children ?? [])).toEqual(
+      expect.arrayContaining([
+        "/docs/template-chat/",
+        "/docs/template-plan/",
+        "/docs/template-slides/",
+        "/docs/template-analytics/",
+      ]),
+    );
+  });
+
+  it("resolves the open chain through nested store preview groups", () => {
+    const sections = getStoreDocsNavSections("en-US");
+    expect(
+      getActiveDocsNavGroupPath(sections, "/docs/template-chat-features/"),
+    ).toEqual(["legacy-apps", "chat-group"]);
+    expect(getActiveDocsNavGroupPath(sections, "/docs/desktop/")).toEqual([]);
+    expect(getActiveDocsNavSectionId(sections, "/docs/desktop/")).toBe(
+      "store-apps",
+    );
+    expect(getActiveDocsNavSectionId(sections, "/docs/mods/")).toBe(
+      "store-apps",
+    );
+    expect(
+      getActiveDocsNavSectionId(sections, "/docs/template-chat-features/"),
+    ).toBe("store-framework");
+  });
+
+  it("leaves the regular docs sections unchanged outside the preview", () => {
+    const sections = getDocsNavSections("en-US");
+    expect(sections.filter((section) => section.open)).toHaveLength(1);
+    expect(sections.at(0)?.open).toBe(true);
+    expect(sections.at(0)?.title).toBe("Overview");
+    expect(getDocsNavItems("en-US").map((i) => i.to)).not.toContain(
+      "/docs/desktop/",
+    );
   });
 });

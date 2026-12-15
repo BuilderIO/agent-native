@@ -120,6 +120,7 @@ import { useSonnerLifecycleToast } from "@/hooks/use-sonner-lifecycle-toast";
 import { useViewTracking } from "@/hooks/use-view-tracking";
 import { withMediaVersion } from "@/lib/media-url";
 import { parsePlaybackSpeed } from "@/lib/playback-speed";
+import { readPublicRecording } from "@/lib/public-recording-read";
 import {
   readRecoverableRecordingBackupForServerId,
   recordingBackupFilename,
@@ -648,17 +649,17 @@ export default function ShareRoute() {
       if (agentAccessToken) {
         url.searchParams.set(CLIPS_AGENT_ACCESS_PARAM, agentAccessToken);
       }
-      const cachedMediaAccessToken = queryClient.getQueryData<{
+      const cachedRecording = queryClient.getQueryData<{
         data?: { recording?: { mediaAccessToken?: unknown } };
-      }>(shareQueryKey)?.data?.recording?.mediaAccessToken;
+      }>(shareQueryKey)?.data?.recording;
+      const cachedMediaAccessToken = cachedRecording?.mediaAccessToken;
       const res = await fetch(url.toString(), {
         headers:
           typeof cachedMediaAccessToken === "string" && cachedMediaAccessToken
             ? { "x-clips-media-token": cachedMediaAccessToken }
             : undefined,
       });
-      const data = await res.json().catch(() => ({}));
-      return { ok: res.ok, status: res.status, data };
+      return readPublicRecording(res, Boolean(cachedRecording));
     },
     enabled: !!shareId,
     refetchInterval: (q) => {

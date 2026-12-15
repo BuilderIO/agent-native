@@ -233,7 +233,7 @@ describe("Fusion Builder authorization", () => {
   it.each([
     [500, 503],
     [429, 503],
-    [404, 502],
+    [404, 409],
   ])(
     "reports a Builder credit service %i as a typed upstream outage (%i)",
     async (upstreamStatus, statusCode) => {

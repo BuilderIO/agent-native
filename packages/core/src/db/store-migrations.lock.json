@@ -621,6 +621,12 @@
       "checksum": null
     }
   ],
+  "framework_cache": [
+    {
+      "name": "baseline",
+      "checksum": null
+    }
+  ],
   "identity_links": [
     {
       "name": "baseline",

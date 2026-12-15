@@ -3,15 +3,38 @@
 All notable user-facing changes to Clips are documented here. Open it any time
 from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-11
+
+### Fixed
+
+- A clip opened from a share link stays on screen after a brief server error, and retrying a comment no longer posts it twice.
+- Recording saved notifications fit their text and Copy link button again.
+
+## 2026-12-10
+
+### Fixed
+
+- The meeting pill in Clips desktop stays where you drag it and stays closed when you collapse it, and its chat answers questions instead of always saying it couldn't confirm AI is ready.
+
 ## 2026-12-08
 
 ### Improved
 
 - Clips links to the Agent-Native desktop app for macOS.
 
+### Fixed
+
+- When the network drops while you record, live upload keeps retrying until it's back instead of giving up after a few tries, and if it still can't finish after you press Stop, the clip is kept so you can retry it from the Clips menu.
+
 ### Changed
 
 - Asking for access to a private clip now works the way it does in Content. A link you can't open says whether you don't have access, the clip doesn't exist, or it's in the trash. Signed in, you can request access with an optional note; signed out, you sign in first and come back to the link. The owner gets one notification and one email, and approves from the email, the notification or the Share dialog; your open page then turns into the clip. Approval links from emails sent before this change open the clip instead.
+
+## 2026-12-03
+
+### Fixed
+
+- Capture hosts no longer report an error when disarmed during an in-flight poll.
 
 ## 2026-11-30
 
@@ -24,6 +47,10 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 - A brief server error from the upload service at the start or end of an upload is now retried instead of failing the recording.
 
 ## 2026-11-28
+
+### Improved
+
+- The Mac desktop app records at up to 1080p, instead of 720p, when your Clips server keeps recordings in its own storage, and captures regions and scaled displays at the pixels the screen draws them with, so small text stays sharp.
 
 ### Fixed
 
@@ -174,6 +201,7 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Fixed
 
+- Dictation falls back to the default microphone when the saved microphone is unplugged
 - Recording thumbnails show hours for longer clips.
 
 ## 2026-11-04
@@ -184,6 +212,7 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Fixed
 
+- The recording timer no longer jumps ahead by the length of the pause when you resume.
 - When saving part of a clip is slow after a pause or during a recording longer than five minutes, Clips now waits up to two minutes for it to finish instead of giving up after ten seconds.
 
 ## 2026-11-03
@@ -1279,33 +1308,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 ### Fixed
 
 - The desktop app now opens directly beneath its tray icon on first launch.
-
-## 2026-08-01
-
-### Fixed
-
-- Email notifications for comments and reactions now actually send, and General settings is one Preferences card instead of five
-- Recordings stored in private S3-compatible buckets finalize and play correctly.
-
-## 2026-07-31
-
-### Added
-
-- Editor timeline now shows video frames behind the waveform, generated server-side as a single sprite image
-- Email notifications now go out when someone comments on or reacts to your recording, following your Settings preference.
-- You can now set a default visibility for new recordings in Settings, so clips no longer default to public unless you choose that.
-
-### Improved
-
-- Agent views now show the agent's name from the link it was given, and unidentified agents are labeled Unknown agent with their user-agent on hover.
-- Clip cards and the watch/share page header now show agent views next to human views without opening view details.
-- The Agent-Native logo stays visible when the sidebar is collapsed and toggles the sidebar when clicked.
-
-## 2026-07-30
-
-### Fixed
-
-- Meeting microphone transcription works reliably from the first start.
-- Workflow generation now stops retrying after repeated failures instead of remaining active indefinitely.
 
 For the full list of updates, see the [changelog folder](./changelog/).

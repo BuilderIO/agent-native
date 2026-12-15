@@ -3,7 +3,40 @@
 All notable user-facing changes to Design are documented here. Open it any time
 from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-11
+
+### Added
+
+- Design picks a visual style from your prompt, and you can turn on Diverge for bolder layouts and interactions.
+
+### Improved
+
+- Interact no longer has the style toolbar; use Copy to design to tweak styles.
+- Layout guide and shadow type pickers in popover headers are a single dropdown.
+- The Design home now uses a static backdrop to stay responsive
+- Width and height show the measured size while a layer hugs or fills its contents.
+- Minimal layout shows a page menu under the file name and docks the inspector while something is selected
+
+### Fixed
+
+- Chat errors now explain how to recover when an attachment URL can't be read.
+- Creating an organization preserves the current organization so you can switch when you are ready.
+- Restoring a version no longer leaves screens blank or mixed with older content when the agent or another tab writes to the design at the same time
+- Selection outlines, handles and the size badge stay crisp and the right size at every canvas zoom.
+- Switch organizations or create a new one from your profile menu at the top of the sidebar.
+
+## 2026-12-10
+
+### Fixed
+
+- Pinching the trackpad over the editor's panels no longer zooms the whole browser page and cuts off the side panels.
+- The reference copy and snapshot toolbar on web page frames now appears only while the frame is selected, instead of staying on screen after you click away.
+
 ## 2026-12-09
+
+### Improved
+
+- The editor chat greets you with a pick-up prompt when your design already has screens
 
 ### Fixed
 
@@ -95,6 +128,8 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Fixed
 
+- Canvas hover and marquee selection stay responsive on dense boards, and interrupted transforms restore the previous geometry.
+- Presentation mode opens large boards one screen at a time.
 - Dragging a resize handle on a centered control keeps the opposite edge or corner in place.
 - Design home greets returning users with a new prompt
 
@@ -2178,21 +2213,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 - Selecting another object keeps the Scale tool armed instead of dropping you back to Move.
 - The shape tool now stays on the shape you picked — drawing an ellipse no longer resets the toolbar button to Rectangle.
 - Pen paths, lines, arrows, polygons and stars drawn inside a frame now land where you drew them instead of jumping by the frame's position.
-
-## 2026-08-20
-
-### Improved
-
-- Deleting or editing an element patches the canvas in place instead of rebuilding the frame, so scroll position, focus and running component state survive the edit.
-
-## 2026-08-18
-
-### Improved
-
-- Design chat keeps context out of the composer and uses shorter completion summaries.
-
-### Changed
-
-- Advanced Design editor panels are hidden by default while they are refined.
 
 For the full list of updates, see the [changelog folder](./changelog/).

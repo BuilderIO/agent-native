@@ -615,6 +615,8 @@ function isTerminalRunEvent(event: AgentChatEvent): boolean {
 
 interface PendingRunEventPublication {
   runEvent: RunEvent;
+  bumpsProgress: boolean;
+  progressCarried?: boolean;
   resolve: () => void;
   reject: (error: unknown) => void;
   settled: boolean;
@@ -628,6 +630,7 @@ interface PendingRunEventWrite {
 interface RunEventBatch {
   events: Array<{ seq: number; eventAt: number; eventData: string }>;
   pendingWrite: PendingRunEventWrite;
+  bumpsProgress: boolean;
 }
 
 function isBatchableRunEvent(event: AgentChatEvent): boolean {
@@ -1243,7 +1246,10 @@ export function startRun(
         }
         pendingEventWrites.shift();
         for (const publication of pending.publications) {
-          publishRunEvent(publication.runEvent);
+          publishRunEvent(publication.runEvent, {
+            bumpsProgress: publication.bumpsProgress,
+            carried: publication.progressCarried === true,
+          });
           if (publication.settled) continue;
           publication.settled = true;
           publication.resolve();
@@ -1339,6 +1345,7 @@ export function startRun(
     if (
       !progressWritePending ||
       progressWriteInFlight ||
+      openEventBatch ||
       run.status !== "running"
     ) {
       return;
@@ -1382,6 +1389,22 @@ export function startRun(
   const bumpProgressIfDue = () => {
     progressWritePending = true;
     scheduleProgressWrite();
+  };
+  const takeProgressBumpForFlush = (batchBumpsProgress: boolean): boolean => {
+    if (
+      (!batchBumpsProgress && !progressWritePending) ||
+      progressWriteInFlight ||
+      run.status !== "running" ||
+      Date.now() - lastProgressBumpAt < PROGRESS_BUMP_INTERVAL_MS
+    ) {
+      return false;
+    }
+    if (progressWriteTimer) clearTimeout(progressWriteTimer);
+    progressWriteTimer = null;
+    progressWritePending = false;
+    lastProgressBumpAt = Date.now();
+    progressWriteAttempts += 1;
+    return true;
   };
   const shouldBumpProgressForEvent = (event: AgentChatEvent): boolean => {
     if (event.type === "clear") {
@@ -1820,7 +1843,7 @@ export function startRun(
       !abort.signal.aborted &&
       !ownTerminalStatusEstablished
     ) {
-      status = await getRunStatus(runId);
+      status = state.status;
       if (status !== null && status !== "running") {
         const pendingStatusWrite = terminalStatusWrite;
         if (pendingStatusWrite) {
@@ -2107,7 +2130,10 @@ export function startRun(
     );
   };
 
-  const publishRunEvent = (runEvent: RunEvent) => {
+  const publishRunEvent = (
+    runEvent: RunEvent,
+    progress?: { bumpsProgress: boolean; carried: boolean },
+  ) => {
     const retainedEvent =
       runEvent.event.omitFromPersistedHistory === true
         ? {
@@ -2141,11 +2167,15 @@ export function startRun(
       }
     }
     trackInFlightWork(runEvent.event);
-    if (shouldBumpProgressForEvent(runEvent.event)) {
+    if (
+      progress
+        ? progress.bumpsProgress
+        : shouldBumpProgressForEvent(runEvent.event)
+    ) {
       lastRealProgressAt = Date.now();
       consecutiveEmptyModelCalls = 0;
       modelCallHadProgress = true;
-      bumpProgressIfDue();
+      if (!progress?.carried) bumpProgressIfDue();
     } else if (runEvent.event.type === "model_stream") {
       if (runEvent.event.status === "start") {
         modelCallHadProgress = false;
@@ -2159,6 +2189,7 @@ export function startRun(
   const queueRunEvent = (
     pendingWrite: PendingRunEventWrite,
     runEvent: RunEvent,
+    bumpsProgress: boolean,
   ): Promise<void> => {
     let resolve!: () => void;
     let reject!: (error: unknown) => void;
@@ -2168,6 +2199,7 @@ export function startRun(
     });
     const pendingPublication: PendingRunEventPublication = {
       runEvent,
+      bumpsProgress,
       resolve,
       reject,
       settled: false,
@@ -2206,6 +2238,7 @@ export function startRun(
         ? persistedRunEventData(eventData)
         : eventData;
     const eventAt = Date.now();
+    const bumpsProgress = shouldBumpProgressForEvent(runEvent.event);
     const retryOnce = async (write: () => Promise<void>) => {
       try {
         await write();
@@ -2231,16 +2264,34 @@ export function startRun(
       if (!openEventBatch) {
         const batch: RunEventBatch = {
           events: [],
+          bumpsProgress: false,
           pendingWrite: {
             publications: [],
             write: () => {
               if (openEventBatch === batch) openEventBatch = null;
               return (async () => {
-                await waitForRunInsert();
-                if (servicePrincipalStartRefused) return;
-                await retryOnce(() =>
-                  withWorkerFence(() => insertRunEvents(runId, batch.events)),
-                );
+                let bumpProgress = false;
+                try {
+                  await waitForRunInsert();
+                  if (servicePrincipalStartRefused) return;
+                  bumpProgress = takeProgressBumpForFlush(batch.bumpsProgress);
+                  await retryOnce(() =>
+                    withWorkerFence(() =>
+                      insertRunEvents(runId, batch.events, { bumpProgress }),
+                    ),
+                  );
+                  if (bumpProgress) {
+                    for (const publication of batch.pendingWrite.publications) {
+                      publication.progressCarried = true;
+                    }
+                    consecutiveProgressWriteFailures = 0;
+                  }
+                } catch (error) {
+                  if (bumpProgress) progressWritePending = true;
+                  throw error;
+                } finally {
+                  scheduleProgressWrite();
+                }
               })();
             },
           },
@@ -2253,7 +2304,12 @@ export function startRun(
         eventAt,
         eventData: persistedEventData,
       });
-      publication = queueRunEvent(openEventBatch.pendingWrite, runEvent);
+      if (bumpsProgress) openEventBatch.bumpsProgress = true;
+      publication = queueRunEvent(
+        openEventBatch.pendingWrite,
+        runEvent,
+        bumpsProgress,
+      );
     } else {
       // Anything emitted after this event must not persist before it.
       openEventBatch = null;
@@ -2265,7 +2321,7 @@ export function startRun(
           ),
       };
       pendingEventWrites.push(pendingWrite);
-      publication = queueRunEvent(pendingWrite, runEvent);
+      publication = queueRunEvent(pendingWrite, runEvent, bumpsProgress);
     }
 
     if (!options?.surfacePersistenceError) publication.catch(() => {});
