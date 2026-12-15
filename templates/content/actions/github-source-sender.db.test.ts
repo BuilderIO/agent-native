@@ -394,6 +394,14 @@ vi.mock("../server/lib/github-source-client.js", async (importOriginal) => {
   };
 });
 
+const changes = vi.hoisted(() => [] as Array<Record<string, unknown>>);
+vi.mock("@agent-native/core/server", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@agent-native/core/server")>()),
+  recordChange: (event: Record<string, unknown>) => {
+    changes.push(event);
+  },
+}));
+
 vi.mock("@agent-native/core/private-blob", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@agent-native/core/private-blob")>()),
   isPrivateBlobConfiguredForRequest: async () => false,
@@ -411,6 +419,8 @@ const FOLDER_URL = "https://github.com/acme/site/tree/main/docs";
 let getDb: typeof import("../server/db/index.js").getDb;
 let schema: typeof import("../server/db/schema.js");
 let createDatabase: typeof import("./create-content-database.js").default;
+let getDatabase: typeof import("./get-content-database.js").default;
+let getDocument: typeof import("./get-document.js").default;
 let linkFolder: typeof import("./link-github-folder.js").default;
 let syncFolder: typeof import("./sync-github-folder.js").default;
 let editDocument: typeof import("./edit-document.js").default;
@@ -443,6 +453,8 @@ beforeAll(async () => {
   schema = db.schema;
   await (await import("../server/plugins/db.js")).default(undefined as never);
   createDatabase = (await import("./create-content-database.js")).default;
+  getDatabase = (await import("./get-content-database.js")).default;
+  getDocument = (await import("./get-document.js")).default;
   linkFolder = (await import("./link-github-folder.js")).default;
   syncFolder = (await import("./sync-github-folder.js")).default;
   editDocument = (await import("./edit-document.js")).default;
@@ -713,6 +725,11 @@ async function storedFor(databaseId: string) {
   return JSON.stringify(parts);
 }
 
+async function writeBack(documentId: string) {
+  const page = await as(() => getDocument.run({ id: documentId }));
+  return page.source?.githubWriteBack;
+}
+
 function onlyPull() {
   expect(github.state.pulls).toHaveLength(1);
   const pull = github.state.pulls[0];
@@ -721,6 +738,32 @@ function onlyPull() {
 }
 
 describe("Content's bot sending a review link's edits to GitHub", () => {
+  it("links only the row the pull request carries, in both the collection and the open page", async () => {
+    const { database, sourceId, guide, faq } = await linkForReview();
+    await edit(guide.documentId, "Second paragraph.", "Second, edited.");
+    expect(await writeBack(guide.documentId)).toBeUndefined();
+    tick(QUIET);
+    await send(sourceId);
+    const expected = {
+      pullRequest: { number: 1, url: "https://github.com/acme/site/pull/1" },
+    };
+    expect(await writeBack(guide.documentId)).toEqual(expected);
+    expect(await writeBack(faq.documentId)).toBeUndefined();
+    const collection = await as(() =>
+      getDatabase.run({ databaseId: database.id, compactRows: true }),
+    );
+    assert("items" in collection);
+    const byPage = new Map(
+      collection.items.map(
+        ({ document }) =>
+          [document.id, document.source?.githubWriteBack] as const,
+      ),
+    );
+    expect(byPage.get(guide.documentId)).toEqual(expected);
+    expect(byPage.has(faq.documentId)).toBe(true);
+    expect(byPage.get(faq.documentId)).toBeUndefined();
+  });
+
   it("commits a page a minute after its edits stop, changing only the edited line, and opens a pull request", async () => {
     const { database, sourceId, guide } = await linkForReview();
     const linkedAt = github.state.refs.get("main");
@@ -915,8 +958,17 @@ describe("Content's bot sending a review link's edits to GitHub", () => {
     await send(sourceId);
     github.mergePull(onlyPull().number);
     tick(1_000);
+    changes.length = 0;
     await sync(database.id);
     expect(await rowState(guide.documentId)).not.toHaveProperty("sent");
+    expect(changes).toContainEqual(
+      expect.objectContaining({
+        key: "sync-github-folder",
+        resourceType: "document",
+        resourceId: guide.documentId,
+      }),
+    );
+    expect(await writeBack(guide.documentId)).toBeUndefined();
 
     tick(QUIET);
     const before = github.state.requests.length;
@@ -957,6 +1009,20 @@ describe("Content's bot sending a review link's edits to GitHub", () => {
         message: expect.stringContaining("published"),
       },
     });
+    expect(await writeBack(guide.documentId)).toEqual({
+      note: {
+        reason: "refused",
+        message: expect.stringContaining("published"),
+      },
+    });
+    const table = await as(() =>
+      getDatabase.run({ databaseId: database.id, compactRows: true }),
+    );
+    assert("items" in table);
+    expect(
+      table.items.find(({ document }) => document.id === guide.documentId)
+        ?.document.source?.githubWriteBack,
+    ).toEqual(await writeBack(guide.documentId));
 
     tick(QUIET);
     const before = github.state.requests.length;
@@ -965,8 +1031,12 @@ describe("Content's bot sending a review link's edits to GitHub", () => {
 
     // Put back, the page matches its file and the reason goes.
     await setValue(database.id, guide.documentId, "published", published);
+    expect(await writeBack(guide.documentId)).toBeUndefined();
     tick(QUIET);
-    expect(await send(sourceId)).toMatchObject({ state: "idle" });
+    expect(await send(sourceId)).toMatchObject({
+      state: "idle",
+      changedDocumentIds: [guide.documentId],
+    });
     expect(github.state.requests).toHaveLength(before);
     expect(await rowState(guide.documentId)).not.toHaveProperty("sendNote");
 
@@ -1031,6 +1101,63 @@ describe("Content's bot sending a review link's edits to GitHub", () => {
     );
   });
 
+  it("retires a wait on an earlier pull request even when the file on main stays the same", async () => {
+    const { database, sourceId, guide, faq } = await linkForReview();
+    await edit(guide.documentId, "Second paragraph.", "Second, edited.");
+    tick(QUIET);
+    await send(sourceId);
+    const first = onlyPull();
+    github.commitMain({
+      ...FILES,
+      "docs/faq.md": "# Questions\n\nAsk away, please.\n",
+    });
+    tick(1_000);
+    await sync(database.id);
+    await edit(faq.documentId, "Ask away, please.", "Ask away, anytime.");
+    tick(QUIET);
+    await send(sourceId);
+    expect(await writeBack(faq.documentId)).toMatchObject({
+      note: { reason: "waiting" },
+    });
+    github.closePull(first.number);
+    await edit(guide.documentId, "Third paragraph.", "Third, edited.");
+    tick(QUIET);
+    expect(await send(sourceId)).toMatchObject({
+      pullRequest: { number: 2 },
+      changedDocumentIds: expect.arrayContaining([
+        faq.documentId,
+        guide.documentId,
+      ]),
+    });
+    expect(await writeBack(faq.documentId)).toBeUndefined();
+    expect(await send(sourceId)).toMatchObject({ committed: 1 });
+    expect(await writeBack(faq.documentId)).toMatchObject({
+      pullRequest: { number: 2 },
+    });
+  });
+
+  it("refreshes a newly sent page even when updating the pull request description fails", async () => {
+    const { sourceId, guide, faq } = await linkForReview();
+    await edit(guide.documentId, "Second paragraph.", "Second, edited.");
+    tick(QUIET);
+    await send(sourceId);
+    const pull = onlyPull();
+    await edit(faq.documentId, "Ask away.", "Ask anytime.");
+    tick(QUIET);
+    github.state.faults.push({
+      method: "PATCH",
+      path: `/pulls/${pull.number}`,
+      mode: "fail",
+    });
+    expect(await send(sourceId)).toMatchObject({
+      state: "error",
+      changedDocumentIds: [faq.documentId],
+    });
+    expect(await writeBack(faq.documentId)).toMatchObject({
+      pullRequest: { number: pull.number },
+    });
+  });
+
   it("puts main's exact file back on the branch when someone undoes their edit", async () => {
     const { sourceId, guide } = await linkForReview();
     await edit(guide.documentId, "Second paragraph.", "Second, edited.");
@@ -1044,6 +1171,7 @@ describe("Content's bot sending a review link's edits to GitHub", () => {
     expect(await send(sourceId)).toMatchObject({ state: "sent", committed: 1 });
     expect(github.fileOn(pull.head, "docs/guide.md")).toBe(GUIDE);
     expect(pull.body).not.toContain("guide.md");
+    expect(await writeBack(guide.documentId)).toBeUndefined();
   });
 
   it("holds back a page someone changed on the pull request's branch", async () => {
@@ -1157,6 +1285,7 @@ describe("Content's bot sending a review link's edits to GitHub", () => {
     github.state.faults.push({ method: "POST", path: "/pulls", mode: "fail" });
     expect(await send(sourceId)).toMatchObject({ state: "error" });
     expect(github.state.pulls).toEqual([]);
+    expect(await writeBack(guide.documentId)).toBeUndefined();
     const { branch } = await outgoing(sourceId);
     const commit = github.headCommit(branch).sha;
     expect(github.headCommit(branch).message).toContain(`<${owner}>`);
@@ -1169,6 +1298,9 @@ describe("Content's bot sending a review link's edits to GitHub", () => {
     });
     const pull = onlyPull();
     expect(pull.head).toBe(branch);
+    expect((await writeBack(guide.documentId))?.pullRequest?.number).toBe(
+      pull.number,
+    );
     expect(github.headCommit(branch).sha).toBe(commit);
     expect(pull.body).toContain("- `guide.md`");
   });
@@ -1303,6 +1435,25 @@ describe("Content's bot sending a review link's edits to GitHub", () => {
     });
   });
 
+  it("keeps the pull request beside a conflict when a push changes the same line", async () => {
+    const { database, sourceId, guide } = await linkForReview();
+    await edit(guide.documentId, "Second paragraph.", "Second, edited.");
+    tick(QUIET);
+    await send(sourceId);
+    github.commitMain({
+      ...FILES,
+      "docs/guide.md": GUIDE.replace("Second paragraph.", "Second, on main."),
+    });
+    tick(1_000);
+    await sync(database.id);
+    expect(
+      (await as(() => getDocument.run({ id: guide.documentId }))).source,
+    ).toMatchObject({
+      syncState: "conflicted",
+      githubWriteBack: { pullRequest: { number: onlyPull().number } },
+    });
+  });
+
   it("holds back a page it already sent when its file changes on main", async () => {
     const { database, sourceId, guide } = await linkForReview();
     await edit(guide.documentId, "Second paragraph.", "Second, edited.");
@@ -1327,6 +1478,16 @@ describe("Content's bot sending a review link's edits to GitHub", () => {
     expect(github.fileOn(pull.head, "docs/guide.md")).toBe(sentFile);
     expect(await rowState(guide.documentId)).toMatchObject({
       sendNote: { reason: "waiting" },
+    });
+    expect(await writeBack(guide.documentId)).toEqual({
+      pullRequest: {
+        number: pull.number,
+        url: "https://github.com/acme/site/pull/1",
+      },
+      note: {
+        reason: "waiting",
+        message: expect.stringContaining("changed on GitHub"),
+      },
     });
   });
 
@@ -1463,7 +1624,12 @@ describe("Content's bot sending a review link's edits to GitHub", () => {
       .update(schema.contentDatabaseSources)
       .set({ lastRefreshedAt: new Date().toISOString() })
       .where(eq(schema.contentDatabaseSources.id, sourceId));
+    changes.length = 0;
     await runGitHubSourceSweep({ deadlineAt: Date.now() + 90_000 });
+    expect(changes.map((event) => event.resourceId)).toEqual([
+      database.documentId,
+      guide.documentId,
+    ]);
     expect(
       changedLines(GUIDE, github.fileOn(onlyPull().head, "docs/guide.md")),
     ).toEqual([["Second paragraph.", "Second, edited."]]);

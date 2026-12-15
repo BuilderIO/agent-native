@@ -14,7 +14,7 @@ import {
   PrivateMediaValidationError,
   putPrivateMedia,
 } from "@agent-native/core/private-media";
-import { runWithRequestContext } from "@agent-native/core/server";
+import { recordChange, runWithRequestContext } from "@agent-native/core/server";
 import { getRequestOrgId } from "@agent-native/core/server/request-context";
 import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 
@@ -24,6 +24,7 @@ import {
   type CreatedContentRecord,
 } from "../server/lib/content-record-events.js";
 import { lockLegacyBodyWrites } from "../server/lib/document-body-revision.js";
+import { documentChangeResource } from "../server/lib/document-change-resource.js";
 import {
   recordCreatedDocumentsHistory,
   recordDocumentHistoryTransition,
@@ -921,6 +922,7 @@ export interface RowSent {
  * it looked at.
  */
 export interface RowSendNote {
+  round?: number;
   reason: "refused" | "waiting" | "unchanged";
   message: string | null;
   line?: number;
@@ -1123,6 +1125,7 @@ function sendNoteState(value: unknown): Pick<RowState, "sendNote"> {
   return {
     sendNote: {
       reason: note.reason,
+      ...(typeof note.round === "number" ? { round: note.round } : {}),
       message: typeof note.message === "string" ? note.message : null,
       ...(typeof note.line === "number" ? { line: note.line } : {}),
       blobSha: note.blobSha,
@@ -2237,6 +2240,19 @@ function withAppendPositions<T>(run: SyncRun, write: () => Promise<T>) {
   );
 }
 
+export function announceGitHubSyncChange(
+  documentId: string,
+  owner: string | null,
+) {
+  recordChange({
+    source: "action",
+    type: "change",
+    key: "sync-github-folder",
+    ...(owner ? { owner } : {}),
+    ...documentChangeResource(documentId),
+  });
+}
+
 /**
  * Reads one file and makes its row match it, in one transaction. A file
  * that can't become a page is skipped with its reason, and its row, if it
@@ -2249,6 +2265,20 @@ async function applyFile(
   const built = await buildFile(run, file);
   if ("skipped" in built) return built;
   const { outcome, created } = await saveFile(run, built);
+  const row = file.row ?? file.renamedFrom;
+  if (row && typeof outcome === "string" && outcome !== "created") {
+    const previous = rowState(row);
+    if (previous?.sendNote?.message || (previous?.sent && !built.state.sent)) {
+      try {
+        announceGitHubSyncChange(row.documentId, run.state.linkedBy);
+      } catch (error) {
+        console.warn(
+          "[github-source] couldn't announce a saved page's status",
+          error instanceof Error ? error.message : String(error),
+        );
+      }
+    }
+  }
   await announceContentRecordsCreated(created, "sync");
   countSavedImages(built);
   return outcome;
