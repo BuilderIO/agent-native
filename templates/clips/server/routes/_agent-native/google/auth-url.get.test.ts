@@ -93,7 +93,11 @@ describe("Clips Google sign-in start from Desktop", () => {
       "flow-1",
       "verifier",
     );
-    for (const [state] of vi.mocked(core.encodeOAuthState).mock.calls) {
+    const calls = vi.mocked(core.encodeOAuthState).mock.calls as unknown as [
+      Record<string, unknown>,
+    ][];
+    expect(calls).toHaveLength(2);
+    for (const [state] of calls) {
       expect(state.handoffScheme).toBeUndefined();
       expect(state.desktopBrowserBindingHash).toBeUndefined();
     }
