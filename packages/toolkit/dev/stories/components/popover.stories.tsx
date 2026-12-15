@@ -6,6 +6,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import * as React from "react";
 import { expect, waitFor, within } from "storybook/test";
 
+import { Badge } from "../../../src/ui/base-ui/badge.js";
 import { Button } from "../../../src/ui/base-ui/button.js";
 import { IconButton } from "../../../src/ui/base-ui/button.js";
 import {
@@ -38,7 +39,7 @@ function PopoverSample({
 }: PopoverProps & { container?: HTMLElement | null; label?: string }) {
   const [width, setWidth] = React.useState("100%");
   return (
-    <Popover>
+    <Popover defaultOpen={Boolean(container)}>
       <PopoverTrigger render={<Button variant="surface" color="gray" />}>
         {label}
       </PopoverTrigger>
@@ -63,7 +64,7 @@ function CustomContainer(props: PopoverProps) {
   const [container, setContainer] = React.useState<HTMLDivElement | null>(null);
   return (
     <div className="p-4">
-      <PopoverSample {...props} container={container} />
+      {container && <PopoverSample {...props} container={container} />}
       <div ref={setContainer} />
     </div>
   );
@@ -116,7 +117,7 @@ export const WithHeader: Story = {
         <PopoverPopup {...args} width={256}>
           <PopoverHeader
             icon={<span aria-hidden>◐</span>}
-            accessory={<span>2</span>}
+            accessory={<Badge color="gray">2</Badge>}
             actions={
               <IconButton variant="ghost" color="gray" aria-label="Close">
                 ×
@@ -165,5 +166,12 @@ export const InsideDialog: Story = {
     await waitFor(() => expect(trigger).toHaveFocus());
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(opener).toHaveFocus());
+    await userEvent.click(opener);
+    await userEvent.click(
+      await page.findByRole("button", { name: "Dimensions" }),
+    );
+    await waitFor(() =>
+      expect(page.getByRole("textbox", { name: "Width" })).toBeVisible(),
+    );
   },
 };

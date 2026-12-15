@@ -14,7 +14,7 @@ import {
   FileCardTitle,
   FileCardTrailing,
 } from "@agent-native/toolkit/ui/base-ui/file-card";
-import { type ReactNode } from "react";
+import type { KeyboardEvent, ReactNode } from "react";
 
 import { DesignThumbnail } from "@/components/design/DesignThumbnail";
 import {
@@ -43,6 +43,7 @@ export function DesignRecentGrid<T extends DesignRecentGridItem>({
   onIntent,
   presence,
   renderMenu,
+  onItemKeyDown,
 }: {
   items: readonly T[];
   selectedIds: ReadonlySet<string>;
@@ -53,6 +54,7 @@ export function DesignRecentGrid<T extends DesignRecentGridItem>({
     | Readonly<Record<string, readonly DesignActivePerson[]>>
     | undefined;
   renderMenu: (targets: T[]) => ReactNode;
+  onItemKeyDown: (targets: T[], event: KeyboardEvent) => void;
 }) {
   const t = useT();
   const { locale } = useLocale();
@@ -79,6 +81,7 @@ export function DesignRecentGrid<T extends DesignRecentGridItem>({
                   onPointerEnter={() => onIntent?.(item.id)}
                   onPointerDown={() => onIntent?.(item.id)}
                   onFocus={() => onIntent?.(item.id)}
+                  onKeyDown={(event) => onItemKeyDown(targetsFor(item), event)}
                 />
               }
             >

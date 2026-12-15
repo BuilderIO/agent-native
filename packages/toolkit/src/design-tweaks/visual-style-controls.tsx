@@ -1,4 +1,5 @@
-import { IconChevronDown, IconColorPicker } from "@tabler/icons-react";
+import { ChevronDownIcon } from "@radix-ui/react-icons";
+import { IconColorPicker } from "@tabler/icons-react";
 import {
   useEffect,
   useRef,
@@ -571,7 +572,7 @@ export function VisualColorPicker({
             <span className="min-w-0 flex-1 truncate text-left font-medium tabular-nums text-foreground">
               {displayValue}
             </span>
-            <IconChevronDown
+            <ChevronDownIcon
               aria-hidden="true"
               className="size-3 shrink-0 text-muted-foreground"
             />

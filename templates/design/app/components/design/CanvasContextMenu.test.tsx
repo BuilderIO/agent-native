@@ -108,7 +108,11 @@ vi.mock("@agent-native/toolkit/ui/base-ui/tooltip", () => ({
   ),
 }));
 
-import { CanvasContextMenu, dispatchContextMenuAt } from "./CanvasContextMenu";
+import {
+  CanvasContextMenu,
+  type CanvasContextMenuHandle,
+  dispatchContextMenuAt,
+} from "./CanvasContextMenu";
 
 async function renderContextMenu(
   props: Omit<React.ComponentProps<typeof CanvasContextMenu>, "children">,
@@ -138,6 +142,38 @@ async function renderContextMenu(
 }
 
 describe("CanvasContextMenu imperative placement", () => {
+  it("exposes editing and ordering for a target and clears them over empty canvas", async () => {
+    const ref = React.createRef<CanvasContextMenuHandle>();
+    const onAction = vi.fn();
+    const view = await renderContextMenu({
+      ref,
+      selectedCount: 1,
+      hasClipboard: true,
+      onAction,
+    });
+    const point = { clientX: 20, clientY: 80 };
+    await act(async () => ref.current?.openAt(point));
+    expect(view.findButton("Arrange")).toBeUndefined();
+    for (const [label, action] of [
+      ["Cut", "cut"],
+      ["Paste", "paste"],
+      ["Duplicate", "duplicate"],
+      ["Bring forward", "bring-forward"],
+      ["Delete", "delete"],
+    ] as const) {
+      await act(async () => view.findButton(label)?.click());
+      expect(onAction).toHaveBeenLastCalledWith(
+        action,
+        expect.objectContaining({ selectedCount: 1 }),
+      );
+    }
+    await act(async () => ref.current?.openAt({ ...point, emptyCanvas: true }));
+    expect(view.findButton("Bring forward")).toBeUndefined();
+    expect(view.findButton("Delete")).toBeUndefined();
+    expect(view.findButton("Duplicate")).toBeUndefined();
+    await view.cleanup();
+  });
+
   it("dispatches the pointer location through the context menu trigger", () => {
     const target = document.createElement("div");
     const onContextMenu = vi.fn();
@@ -383,7 +419,10 @@ describe("CanvasContextMenu multiple layers layout", () => {
     const order = [
       "Edit with Agent",
       "Copy link",
-      "Copy",
+      "Cut",
+      "CopyCtrl+C",
+      "PasteCtrl+V",
+      "Duplicate",
       "Paste to replace",
       "Copy/Paste as",
       "Group selection",
@@ -392,8 +431,12 @@ describe("CanvasContextMenu multiple layers layout", () => {
       "Boolean operations",
       "Hide",
       "Lock",
-      "Arrange",
+      "Bring to front",
+      "Bring forward",
+      "Send backward",
+      "Send to back",
       "Transform",
+      "Delete",
     ].map((label) => text.indexOf(label));
     expect(order.every((index) => index >= 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
@@ -432,16 +475,23 @@ describe("CanvasContextMenu component instance layout", () => {
     const order = [
       "Edit with Agent",
       "Copy link",
-      "Copy",
+      "Cut",
+      "CopyCtrl+C",
+      "PasteCtrl+V",
+      "Duplicate",
       "Paste to replace",
       "Go to main component",
-      "Swap instance",
+      "Swap instance…",
       "Detach instance",
       "Frame selection",
       "Hide",
       "Lock",
-      "Arrange",
+      "Bring to front",
+      "Bring forward",
+      "Send backward",
+      "Send to back",
       "Transform",
+      "Delete",
     ].map((label) => text.indexOf(label));
     expect(order.every((index) => index >= 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
@@ -458,7 +508,7 @@ describe("CanvasContextMenu component instance layout", () => {
 });
 
 describe("CanvasContextMenu single layer layout", () => {
-  it("places Arrange and Transform at the end of the menu", async () => {
+  it("places the four ordering actions and Transform before Delete", async () => {
     const view = await renderContextMenu({
       selectedCount: 1,
       onAction: vi.fn(),
@@ -467,7 +517,10 @@ describe("CanvasContextMenu single layer layout", () => {
     const order = [
       "Edit with Agent",
       "Copy link",
-      "Copy",
+      "Cut",
+      "CopyCtrl+C",
+      "PasteCtrl+V",
+      "Duplicate",
       "Paste to replace",
       "Copy/Paste as",
       "Rename",
@@ -476,8 +529,12 @@ describe("CanvasContextMenu single layer layout", () => {
       "Create component",
       "Hide",
       "Lock",
-      "Arrange",
+      "Bring to front",
+      "Bring forward",
+      "Send backward",
+      "Send to back",
       "Transform",
+      "Delete",
     ].map((label) => text.indexOf(label));
     expect(order.every((index) => index >= 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
@@ -590,7 +647,7 @@ describe("CanvasContextMenu instance cluster (Go to main / Swap / Detach)", () =
     });
 
     expect(view.findButton("Go to main component")).toBeUndefined();
-    expect(view.findButton("Swap instance")).toBeUndefined();
+    expect(view.findButton("Swap instance…")).toBeUndefined();
     expect(view.findButton("Detach instance")).toBeUndefined();
     await view.cleanup();
   });
@@ -616,7 +673,7 @@ describe("CanvasContextMenu instance cluster (Go to main / Swap / Detach)", () =
       expect.objectContaining({ action: "detach-instance", selectedCount: 1 }),
     );
 
-    const swapButton = view.findButton("Swap instance");
+    const swapButton = view.findButton("Swap instance…");
     await act(async () => swapButton?.click());
     expect(onSwapInstance).toHaveBeenCalledTimes(1);
 
@@ -653,6 +710,14 @@ describe("CanvasContextMenu shortcut hints", () => {
 
     expect(view.findButton("Frame selection")?.textContent).toContain(
       "Ctrl+Alt+G",
+    );
+    expect(view.findButton("Cut")?.textContent).toBe("CutCtrl+X");
+    expect(view.findButton("Duplicate")?.textContent).toBe("DuplicateCtrl+D");
+    expect(view.findButton("Bring forward")?.textContent).toBe(
+      "Bring forwardCtrl+]",
+    );
+    expect(view.findButton("Send backward")?.textContent).toBe(
+      "Send backwardCtrl+[",
     );
     expect(view.container.textContent).not.toContain("⌘");
     expect(view.container.textContent).not.toContain("⇧");

@@ -159,7 +159,9 @@ vi.mock("./run-store.js", () => ({
   markTurnAborted: vi.fn(() => Promise.resolve()),
   getRunTurnRef: vi.fn(() => Promise.resolve(null)),
   isRunAborted: vi.fn(() => Promise.resolve(false)),
-  getRunAbortState: vi.fn(() => Promise.resolve({ aborted: false })),
+  getRunAbortState: vi.fn(() =>
+    Promise.resolve({ aborted: false, status: "running" }),
+  ),
   getRunEventsSince: vi.fn(() => Promise.resolve([])),
   getCurrentTurnEventsForThread: vi.fn(() => Promise.resolve([])),
   getCurrentTurnRunEventsForThread: vi.fn(() => Promise.resolve([])),
@@ -311,7 +313,6 @@ import {
   resolveCompletedRunRetentionMs,
   resolveErroredRunRetentionMs,
   resolveRunSoftTimeoutMs,
-  readAbortStateBeforeDeadline,
   replayCompletedTurn,
   nextSqlSubscriptionEmptyPolls,
   resolveSqlSubscriptionPollMs,
@@ -365,6 +366,24 @@ import {
   persistRunCheckpointEvent,
   setRunInFlightMarker,
 } from "./run-store.js";
+
+function durableProgressWrites(): string[] {
+  const separate = vi.mocked(bumpRunProgress).mock;
+  const carried = vi.mocked(insertRunEvents).mock;
+  return [
+    ...separate.calls.map(([runId], index) => ({
+      runId,
+      order: separate.invocationCallOrder[index] ?? 0,
+    })),
+    ...carried.calls.flatMap(([runId, , options], index) =>
+      options?.bumpProgress
+        ? [{ runId, order: carried.invocationCallOrder[index] ?? 0 }]
+        : [],
+    ),
+  ]
+    .sort((a, b) => a.order - b.order)
+    .map(({ runId }) => runId);
+}
 
 const originalTimeoutEnv = process.env.AGENT_RUN_SOFT_TIMEOUT_MS;
 const originalRetentionEnv = process.env.AGENT_RUN_RETENTION_MS;
@@ -435,7 +454,10 @@ describe("run manager soft timeout", () => {
     vi.useFakeTimers();
     runStoreTestState.runRecordMissingGraceMs = 0;
     clearHostedEnvForTest();
-    vi.mocked(getRunAbortState).mockResolvedValue({ aborted: false });
+    vi.mocked(getRunAbortState).mockResolvedValue({
+      aborted: false,
+      status: "running",
+    });
     vi.mocked(getRunStatus).mockResolvedValue("running");
     vi.mocked(getRunById).mockImplementation(async (runId) => ({
       id: runId,
@@ -466,6 +488,7 @@ describe("run manager soft timeout", () => {
     vi.mocked(cleanupOldRuns).mockClear();
     vi.mocked(bumpRunProgress).mockReset();
     vi.mocked(bumpRunProgress).mockResolvedValue(true);
+    vi.mocked(insertRunEvents).mockClear();
     vi.mocked(setRunError).mockClear();
     vi.mocked(setRunTerminalReason).mockClear();
     vi.mocked(setRunTerminalReasonIfStatus).mockReset();
@@ -2094,7 +2117,7 @@ describe("run manager soft timeout", () => {
     );
 
     const send = await sendReady.promise;
-    await send({ type: "text", text: "Progress" });
+    await send({ type: "tool_start", tool: "progress-tool", input: {} });
     await vi.waitFor(() => expect(bumpRunProgress).toHaveBeenCalledOnce());
     expect(observedFence).toEqual(fence);
 
@@ -4164,7 +4187,8 @@ describe("run manager soft timeout", () => {
       { softTimeoutMs: 0 },
     );
 
-    expect(bumpRunProgress).not.toHaveBeenCalled();
+    // oracle-change: progress also rides in event batches now, so these tests compare the ordered list of durable progress writes from both paths instead of counting bumpRunProgress calls.
+    expect(durableProgressWrites()).toEqual([]);
 
     expect(abortRun("run-empty-prep-progress")).toBe(true);
     await vi.waitFor(() => expect(run.status).toBe("aborted"));
@@ -4208,9 +4232,10 @@ describe("run manager soft timeout", () => {
       { softTimeoutMs: 0 },
     );
 
-    await vi.waitFor(() => expect(bumpRunProgress).toHaveBeenCalledTimes(1));
-    expect(bumpRunProgress).toHaveBeenCalledWith(
-      "run-identified-empty-prep-progress",
+    await vi.waitFor(() =>
+      expect(durableProgressWrites()).toEqual([
+        "run-identified-empty-prep-progress",
+      ]),
     );
 
     expect(abortRun("run-identified-empty-prep-progress")).toBe(true);
@@ -4328,8 +4353,7 @@ describe("run manager soft timeout", () => {
         { softTimeoutMs: 0 },
       );
       await vi.advanceTimersByTimeAsync(5_000);
-      const serverPersistsProgress =
-        vi.mocked(bumpRunProgress).mock.calls.length > 0;
+      const serverPersistsProgress = durableProgressWrites().length > 0;
       expect(isDurableProgressEvent(event as never)).toBe(
         serverPersistsProgress,
       );
@@ -4393,14 +4417,11 @@ describe("run manager soft timeout", () => {
       { softTimeoutMs: 0 },
     );
 
-    await vi.waitFor(() => expect(bumpRunProgress).toHaveBeenCalledTimes(2));
-    expect(bumpRunProgress).toHaveBeenNthCalledWith(
-      1,
-      "run-clear-not-progress",
-    );
-    expect(bumpRunProgress).toHaveBeenNthCalledWith(
-      2,
-      "run-clear-not-progress",
+    await vi.waitFor(() =>
+      expect(durableProgressWrites()).toEqual([
+        "run-clear-not-progress",
+        "run-clear-not-progress",
+      ]),
     );
 
     expect(abortRun("run-clear-not-progress")).toBe(true);
@@ -4444,14 +4465,11 @@ describe("run manager soft timeout", () => {
       { softTimeoutMs: 0 },
     );
 
-    await vi.waitFor(() => expect(bumpRunProgress).toHaveBeenCalledTimes(2));
-    expect(bumpRunProgress).toHaveBeenNthCalledWith(
-      1,
-      "run-clear-no-id-progress",
-    );
-    expect(bumpRunProgress).toHaveBeenNthCalledWith(
-      2,
-      "run-clear-no-id-progress",
+    await vi.waitFor(() =>
+      expect(durableProgressWrites()).toEqual([
+        "run-clear-no-id-progress",
+        "run-clear-no-id-progress",
+      ]),
     );
 
     expect(abortRun("run-clear-no-id-progress")).toBe(true);
@@ -4502,14 +4520,11 @@ describe("run manager soft timeout", () => {
       { softTimeoutMs: 0 },
     );
 
-    await vi.waitFor(() => expect(bumpRunProgress).toHaveBeenCalledTimes(2));
-    expect(bumpRunProgress).toHaveBeenNthCalledWith(
-      1,
-      "run-streaming-prep-progress",
-    );
-    expect(bumpRunProgress).toHaveBeenNthCalledWith(
-      2,
-      "run-streaming-prep-progress",
+    await vi.waitFor(() =>
+      expect(durableProgressWrites()).toEqual([
+        "run-streaming-prep-progress",
+        "run-streaming-prep-progress",
+      ]),
     );
 
     expect(abortRun("run-streaming-prep-progress")).toBe(true);
@@ -4546,14 +4561,11 @@ describe("run manager soft timeout", () => {
       { softTimeoutMs: 0 },
     );
 
-    await vi.waitFor(() => expect(bumpRunProgress).toHaveBeenCalledTimes(2));
-    expect(bumpRunProgress).toHaveBeenNthCalledWith(
-      1,
-      "run-parallel-prep-progress",
-    );
-    expect(bumpRunProgress).toHaveBeenNthCalledWith(
-      2,
-      "run-parallel-prep-progress",
+    await vi.waitFor(() =>
+      expect(durableProgressWrites()).toEqual([
+        "run-parallel-prep-progress",
+        "run-parallel-prep-progress",
+      ]),
     );
 
     expect(abortRun("run-parallel-prep-progress")).toBe(true);
@@ -4588,17 +4600,46 @@ describe("run manager soft timeout", () => {
       { softTimeoutMs: 0 },
     );
 
-    await vi.waitFor(() => expect(bumpRunProgress).toHaveBeenCalledTimes(2));
-    expect(bumpRunProgress).toHaveBeenNthCalledWith(
-      1,
-      "run-no-id-prep-progress",
-    );
-    expect(bumpRunProgress).toHaveBeenNthCalledWith(
-      2,
-      "run-no-id-prep-progress",
+    await vi.waitFor(() =>
+      expect(durableProgressWrites()).toEqual([
+        "run-no-id-prep-progress",
+        "run-no-id-prep-progress",
+      ]),
     );
 
     expect(abortRun("run-no-id-prep-progress")).toBe(true);
+    await vi.waitFor(() => expect(run.status).toBe("aborted"));
+  });
+
+  it("carries a streamed progress bump in its event batch instead of a separate write", async () => {
+    vi.setSystemTime(10_000);
+
+    const run = startRun(
+      "run-carried-progress",
+      "thread-carried-progress",
+      async (send, signal) => {
+        await send({ type: "text", text: "first" });
+        vi.setSystemTime(10_500);
+        await send({ type: "text", text: "within the interval" });
+        vi.setSystemTime(11_500);
+        await send({ type: "text", text: "after the interval" });
+        await new Promise<void>((resolve) => {
+          signal.addEventListener("abort", () => resolve(), { once: true });
+        });
+      },
+      undefined,
+      { softTimeoutMs: 0 },
+    );
+
+    await vi.waitFor(() =>
+      expect(durableProgressWrites()).toEqual([
+        "run-carried-progress",
+        "run-carried-progress",
+      ]),
+    );
+    expect(bumpRunProgress).not.toHaveBeenCalled();
+
+    expect(abortRun("run-carried-progress")).toBe(true);
     await vi.waitFor(() => expect(run.status).toBe("aborted"));
   });
 
@@ -4622,7 +4663,7 @@ describe("run manager soft timeout", () => {
         });
       },
       undefined,
-      { softTimeoutMs: 0 },
+      { softTimeoutMs: 0, persistEvent: async (write) => write() },
     );
 
     await Promise.resolve();
@@ -4659,7 +4700,7 @@ describe("run manager soft timeout", () => {
           });
         },
         undefined,
-        { softTimeoutMs: 0 },
+        { softTimeoutMs: 0, persistEvent: async (write) => write() },
       );
 
       await vi.waitFor(() =>
@@ -4703,7 +4744,7 @@ describe("run manager soft timeout", () => {
           });
         },
         undefined,
-        { softTimeoutMs: 0 },
+        { softTimeoutMs: 0, persistEvent: async (write) => write() },
       );
 
       await vi.waitFor(() => expect(run.status).toBe("aborted"));
@@ -4735,7 +4776,7 @@ describe("run manager soft timeout", () => {
           });
         },
         undefined,
-        { softTimeoutMs: 0 },
+        { softTimeoutMs: 0, persistEvent: async (write) => write() },
       );
 
       await vi.waitFor(() =>
@@ -4793,7 +4834,7 @@ describe("run manager soft timeout", () => {
         });
       },
       undefined,
-      { softTimeoutMs: 0 },
+      { softTimeoutMs: 0, persistEvent: async (write) => write() },
     );
 
     await vi.advanceTimersByTimeAsync(0);
@@ -4912,13 +4953,22 @@ describe("run manager soft timeout", () => {
             { eventAt: expect.any(Number), requireInserted: true },
           );
         } else {
-          expect(insertRunEvents).toHaveBeenCalledWith(run.runId, [
-            {
-              seq: 0,
-              eventAt: expect.any(Number),
-              eventData: JSON.stringify({ type: "text", text: "early event" }),
-            },
-          ]);
+          // oxlint-disable-next-line vitest/no-conditional-expect -- it.each picks which writer this case checks.
+          expect(insertRunEvents).toHaveBeenCalledWith(
+            run.runId,
+            [
+              {
+                seq: 0,
+                // oxlint-disable-next-line vitest/no-conditional-expect -- it.each picks which writer this case checks.
+                eventAt: expect.any(Number),
+                eventData: JSON.stringify({
+                  type: "text",
+                  text: "early event",
+                }),
+              },
+            ],
+            { bumpProgress: true },
+          );
         }
       } finally {
         releaseInsert();
@@ -8980,7 +9030,10 @@ describe("run manager soft timeout", () => {
   });
 
   it("self-aborts and does not overwrite status when the SQL row is no longer running", async () => {
-    vi.mocked(getRunStatus).mockResolvedValueOnce("errored");
+    vi.mocked(getRunAbortState).mockResolvedValue({
+      aborted: false,
+      status: "errored",
+    });
 
     let abortFired = false;
     const run = startRun(
@@ -9006,7 +9059,10 @@ describe("run manager soft timeout", () => {
 
   it("does not treat its own terminal status write as displacement", async () => {
     vi.mocked(updateRunStatusIfRunning).mockImplementationOnce(async () => {
-      vi.mocked(getRunStatus).mockResolvedValue("completed");
+      vi.mocked(getRunAbortState).mockResolvedValue({
+        aborted: false,
+        status: "completed",
+      });
       await new Promise((resolve) => setTimeout(resolve, 5_000));
       return true;
     });
@@ -9041,7 +9097,10 @@ describe("run manager soft timeout", () => {
     );
 
     await completionStarted.promise;
-    vi.mocked(getRunStatus).mockResolvedValue("completed");
+    vi.mocked(getRunAbortState).mockResolvedValue({
+      aborted: false,
+      status: "completed",
+    });
     await vi.advanceTimersByTimeAsync(3001);
 
     expect(run.abortReason).toBe("displaced");
@@ -9056,6 +9115,10 @@ describe("run manager soft timeout", () => {
 
   it("uses the atomic abort write so a reaped row is not overwritten", async () => {
     vi.mocked(updateRunStatusIfRunning).mockResolvedValue(false);
+    vi.mocked(getRunAbortState).mockResolvedValue({
+      aborted: false,
+      status: "errored",
+    });
     vi.mocked(getRunStatus).mockResolvedValue("errored");
     vi.mocked(markRunAborted).mockResolvedValueOnce(false);
 
@@ -9083,9 +9146,8 @@ describe("run manager soft timeout", () => {
 
   it("keeps running to completion when a background abort-state poll fails", async () => {
     vi.mocked(getRunAbortState)
-      .mockResolvedValueOnce({ aborted: false })
+      .mockResolvedValueOnce({ aborted: false, status: "running" })
       .mockRejectedValue(new Error("read timeout"));
-    vi.mocked(getRunStatus).mockRejectedValue(new Error("read timeout"));
 
     let abortFired = false;
     const run = startRun(
@@ -11783,6 +11845,7 @@ describe("run manager soft timeout", () => {
   });
 });
 
+// oracle-change: moved abort-state assertions into a focused test file.
 describe("engineRequestShapeTags", () => {
   it("reports what was sent as searchable string tags", () => {
     expect(
@@ -11802,68 +11865,5 @@ describe("engineRequestShapeTags", () => {
 
   it("emits nothing when the failure happened before a request was built", () => {
     expect(engineRequestShapeTags(undefined)).toEqual({});
-  });
-});
-
-describe("readAbortStateBeforeDeadline", () => {
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
-  it("retries a failed read until one succeeds", async () => {
-    const read = vi
-      .fn<() => Promise<{ aborted: boolean }>>()
-      .mockRejectedValueOnce(new Error("connection reset"))
-      .mockResolvedValueOnce({ aborted: true });
-
-    await expect(readAbortStateBeforeDeadline(read, 2_000)).resolves.toEqual({
-      aborted: true,
-    });
-    expect(read).toHaveBeenCalledTimes(2);
-  });
-
-  it("gives up on a read still pending at the deadline", async () => {
-    vi.useFakeTimers();
-    const result = readAbortStateBeforeDeadline(
-      () => new Promise<{ aborted: boolean }>(() => {}),
-      2_000,
-    );
-
-    await vi.advanceTimersByTimeAsync(2_000);
-
-    await expect(result).resolves.toBeNull();
-  });
-
-  it("gives up when every read fails until the deadline", async () => {
-    vi.useFakeTimers();
-    const read = vi
-      .fn<() => Promise<{ aborted: boolean }>>()
-      .mockRejectedValue(new Error("database unavailable"));
-    const result = readAbortStateBeforeDeadline(read, 1_000);
-
-    await vi.advanceTimersByTimeAsync(1_000);
-
-    await expect(result).resolves.toBeNull();
-    expect(read.mock.calls.length).toBeGreaterThan(1);
-  });
-
-  it("hands each failed read's error to the caller", async () => {
-    vi.useFakeTimers();
-    const first = new Error("connection reset");
-    const last = new Error("database unavailable");
-    const read = vi
-      .fn<() => Promise<{ aborted: boolean }>>()
-      .mockRejectedValueOnce(first)
-      .mockRejectedValue(last);
-    const failures: unknown[] = [];
-    const result = readAbortStateBeforeDeadline(read, 1_000, (error) =>
-      failures.push(error),
-    );
-
-    await vi.advanceTimersByTimeAsync(1_000);
-
-    await expect(result).resolves.toBeNull();
-    expect(failures[0]).toBe(first);
-    expect(failures.at(-1)).toBe(last);
   });
 });

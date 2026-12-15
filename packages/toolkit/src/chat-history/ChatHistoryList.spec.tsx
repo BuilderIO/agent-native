@@ -31,13 +31,7 @@ function typeIntoInput(input: HTMLInputElement, value: string) {
 
 async function openMenu(trigger: HTMLButtonElement) {
   await act(async () => {
-    trigger.dispatchEvent(
-      new PointerEvent("pointerdown", {
-        bubbles: true,
-        button: 0,
-        pointerType: "mouse",
-      }),
-    );
+    trigger.click();
     await Promise.resolve();
   });
 }
@@ -577,12 +571,15 @@ describe("ChatHistoryList", () => {
     const shareItem = getMenuItems().find(
       (element) => element.textContent === "Share",
     );
-    act(() => {
+    await act(async () => {
       (shareItem as HTMLButtonElement).click();
     });
     expect(onShare).toHaveBeenCalledWith("thread-1");
+    expect(trigger?.getAttribute("aria-expanded")).toBe("false");
     expect(
-      document.body.querySelector(".an-chat-history-row__menu-content"),
+      document.body.querySelector(
+        ".an-chat-history-row__menu-content:not([data-closed])",
+      ),
     ).toBeNull();
 
     await openMenu(trigger!);
@@ -814,11 +811,7 @@ describe("ChatHistoryList", () => {
         ".an-chat-history-row__menu-trigger",
       )!,
     );
-    expect(
-      deleteItem()?.classList.contains(
-        "an-chat-history-row__menu-item--danger",
-      ),
-    ).toBe(true);
+    expect(deleteItem()?.getAttribute("data-color")).toBe("danger");
 
     renderWithTone("archive");
     await openMenu(
@@ -826,11 +819,7 @@ describe("ChatHistoryList", () => {
         ".an-chat-history-row__menu-trigger",
       )!,
     );
-    expect(
-      deleteItem()?.classList.contains(
-        "an-chat-history-row__menu-item--danger",
-      ),
-    ).toBe(false);
+    expect(deleteItem()?.getAttribute("data-color")).not.toBe("danger");
   });
 
   it("renders a plain row without a hover card, so hover never repeats the row", () => {
@@ -850,7 +839,7 @@ describe("ChatHistoryList", () => {
       row.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
     });
     expect(
-      document.body.querySelector("[data-radix-popper-content-wrapper]"),
+      document.body.querySelector("[role=tooltip], [role=dialog]"),
     ).toBeNull();
   });
   it("marks only unread rows with a named dot", () => {

@@ -97,7 +97,7 @@ const { createProgressHandler } = await import("./routes.js");
 const localA = { sourceAppId: "app-a" };
 
 beforeAll(async () => {
-  db = await createTestPglite();
+  db = await createTestPglite({ reuseEmptyBootstrap: true });
   await db.exec(`CREATE TABLE progress_runs (
     id TEXT PRIMARY KEY, owner TEXT NOT NULL, title TEXT NOT NULL,
     step TEXT, percent BIGINT, status TEXT NOT NULL DEFAULT 'running',

@@ -23,6 +23,7 @@ const mocks = vi.hoisted(() => {
     deleteOrg: mutation(),
     setVisualIdentity: mutation(),
     members: [] as Array<{ email: string; role: string; name?: string }>,
+    isWorkspace: false,
   };
 });
 
@@ -35,6 +36,7 @@ const ENGLISH: Record<string, string> = {
   "agentChat.settingsOrg.members.roleFor": "Role for {{name}}",
   "agentChat.settingsOrg.members.moreActions": "More actions for {{name}}",
   "agentChat.settingsOrg.auth.view": "View",
+  "agentChat.chatFirst.createApp": "Create app",
 };
 
 vi.mock("@agent-native/core/client/i18n", () => ({
@@ -89,7 +91,7 @@ vi.mock("../AppsAccessSection.js", () => ({
 
 vi.mock("../workspace-app-links.js", () => ({
   useOrgSwitcherAppLinks: () => ({
-    isWorkspace: false,
+    isWorkspace: mocks.isWorkspace,
     dispatchAllAppsHref: "/apps",
   }),
 }));
@@ -155,7 +157,12 @@ function orgInfo(overrides: Partial<OrgInfo> = {}): OrgInfo {
     allowedDomain: "example.test",
     workspaceUrl: null,
     requiredAuthProvider: null,
-    signInMethods: { emailPassword: true, google: true, github: false },
+    signInMethods: {
+      emailPassword: true,
+      google: true,
+      github: false,
+      chatgpt: false,
+    },
     a2aSecretSet: true,
     ...overrides,
   };
@@ -171,6 +178,7 @@ describe("Organization settings pages", () => {
     document.body.appendChild(container);
     root = createRoot(container);
     mocks.members = [];
+    mocks.isWorkspace = false;
   });
 
   afterEach(() => {
@@ -194,22 +202,28 @@ describe("Organization settings pages", () => {
     it("names only the methods the deployment has", () => {
       expect(
         describeSignInMethods(
-          { emailPassword: true, google: false, github: false },
+          { emailPassword: true, google: false, github: false, chatgpt: false },
           t as never,
         ),
       ).toBe("Email and password.");
       expect(
         describeSignInMethods(
-          { emailPassword: true, google: true, github: false },
+          { emailPassword: true, google: true, github: false, chatgpt: false },
           t as never,
         ),
       ).toBe("Email and password, and Google.");
       expect(
         describeSignInMethods(
-          { emailPassword: true, google: true, github: true },
+          { emailPassword: true, google: true, github: true, chatgpt: false },
           t as never,
         ),
       ).toBe("Email and password, Google, and GitHub.");
+      expect(
+        describeSignInMethods(
+          { emailPassword: true, google: true, github: true, chatgpt: true },
+          t as never,
+        ),
+      ).toBe("Email and password, Google, GitHub, and ChatGPT.");
     });
   });
 
@@ -467,6 +481,17 @@ describe("Organization settings pages", () => {
   });
 
   describe("Apps", () => {
+    it("offers app creation from the empty workspace app list", () => {
+      mocks.org = orgInfo({ role: "admin" });
+      mocks.isWorkspace = true;
+      render(<OrgAppsPage />);
+
+      const createApp = Array.from(container.querySelectorAll("a")).find(
+        (link) => link.textContent.includes("Create app"),
+      );
+      expect(createApp.getAttribute("href")).toBe("/apps");
+    });
+
     it("renders an app's extra groups after Defaults", () => {
       mocks.org = orgInfo({ role: "admin" });
       render(

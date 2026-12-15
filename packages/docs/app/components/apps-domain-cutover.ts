@@ -1,31 +1,32 @@
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router";
 
 import { isBetaDocsDeployment } from "./deployment-links";
 
 const ENV_OVERRIDE =
   import.meta.env.VITE_APPS_DOMAIN_CUTOVER?.trim().toLowerCase();
 
-const APP_ROUTES: Record<string, string> = {
-  slides: "decks",
-  clips: "meeting-notes",
-  dispatch: "slack",
-};
+const APP_ROUTES = new Map([
+  ["analytics", "analytics-2"],
+  ["calendar", "calendar-2"],
+  ["content", "content-2"],
+  ["dispatch", "dispatch"],
+  ["forms", "forms-2"],
+  ["mail", "mail-2"],
+  ["slides", "decks-2"],
+  ["team-chat", "chat"],
+]);
 
-export const LEGACY_APP_SLUGS = [
-  "design",
-  "slides",
-  "clips",
-  "plan",
-  "content",
-  "analytics",
+export const LAUNCH_APP_SLUGS = [
   "mail",
-  "forms",
-  "assets",
   "calendar",
-  "dispatch",
-  "chat",
-  "tasks",
+  "content",
+  "team-chat",
+  "design",
+  "clips",
 ] as const;
+
+export type LaunchAppSlug = (typeof LAUNCH_APP_SLUGS)[number];
 
 export function isAppsDomainCutoverEnabled({
   hostname,
@@ -48,24 +49,32 @@ export function isAppsDomainCutoverEnabled({
 }
 
 export function useAppsDomainCutover() {
-  const [enabled, setEnabled] = useState(false);
+  const [hostname, setHostname] = useState<string>();
+  const [searchParams] = useSearchParams();
 
   useEffect(() => {
-    setEnabled(
-      isAppsDomainCutoverEnabled({
-        hostname: window.location.hostname,
-        search: window.location.search,
-      }),
-    );
+    setHostname(window.location.hostname);
   }, []);
 
-  return enabled;
+  return isAppsDomainCutoverEnabled({
+    hostname: hostname ?? "",
+    search: hostname === undefined ? "" : searchParams.toString(),
+  });
+}
+
+export function appsDomainCutoverPreviewQuery(searchParams: URLSearchParams) {
+  return ENV_OVERRIDE !== "true" &&
+    ENV_OVERRIDE !== "false" &&
+    searchParams.get("appsCutover") === "1"
+    ? "?appsCutover=1"
+    : "";
 }
 
 export function appsDomainUrl(slug: string) {
-  return `https://apps.agent-native.com/${APP_ROUTES[slug] ?? slug}`;
+  const route = APP_ROUTES.get(slug);
+  return route ? `https://apps.agent-native.com/${route}` : legacyAppUrl(slug);
 }
 
 export function legacyAppUrl(slug: string) {
-  return `https://${slug === "plan" ? "plan" : slug}.agent-native.com`;
+  return `https://${slug}.agent-native.com`;
 }

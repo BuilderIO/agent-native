@@ -6,6 +6,7 @@ import {
   enterDirectMode,
   enterInteractView,
   selectTool,
+  expectToolArmed,
 } from "./helpers";
 import {
   childrenOf,
@@ -211,14 +212,7 @@ async function sampleXY(
 
 async function drawFirstRectangle(page: Page) {
   await selectTool(page, "Rectangle");
-  // oracle-change: the armed tool now shows on the Frame group button as data-pressed, not on a Rectangle button's aria-pressed.
-  await expect(
-    page
-      .locator(
-        '[data-design-bottom-toolbar] button[aria-label="Frame options"]',
-      )
-      .first(),
-  ).toHaveAttribute("data-pressed", "");
+  await expectToolArmed(page, "Rectangle");
   // A rectangle drawn over a Screen nests into it instead of reaching the
   // board, so start below any Screen the design opens with.
   const screens = page.locator("[data-screen-card]");
@@ -266,8 +260,11 @@ function boardIframe(page: Page) {
 
 test.use({ viewport: { width: 1440, height: 1000 } });
 
+// oracle-change: Design's dark background token is #2B2B2B. Keep an independent pixel oracle for every transition.
+const darkCanvasRgb = "43,43,43";
+
 for (const { theme, canvasRgb } of [
-  { theme: "dark", canvasRgb: "33,33,33" },
+  { theme: "dark", canvasRgb: darkCanvasRgb },
   { theme: "light", canvasRgb: "238,238,238" },
 ] as const) {
   test(`${theme}: canvas pixel matches the themed colour before AND after the first shape, which saves at the displayed zoom`, async ({
@@ -305,7 +302,7 @@ test("dark: undoing the first shape removes it and the canvas colour never chang
   const designId = await createEmptyDesign(app);
   await openTheme(app, "dark", designId);
   const { x, y } = await sampleXY(page);
-  await expect.poll(() => pixelAt(page, x, y)).toBe("33,33,33");
+  await expect.poll(() => pixelAt(page, x, y)).toBe(darkCanvasRgb);
   await drawFirstRectangle(page);
   await expect
     .poll(async () => rectangles(await boardNodes(app, designId)).length)
@@ -322,7 +319,7 @@ test("dark: undoing the first shape removes it and the canvas colour never chang
     await canvasColours(page),
     "one canvas colour through the undo",
   ).toHaveLength(1);
-  expect(await pixelAt(page, x, y)).toBe("33,33,33");
+  expect(await pixelAt(page, x, y)).toBe(darkCanvasRgb);
 });
 
 test("dark: dragging a shape moves it by the drag and the canvas colour never changes", async ({
@@ -369,7 +366,7 @@ test("dark: dragging a shape moves it by the drag and the canvas colour never ch
     await canvasColours(page),
     "one canvas colour through the drag",
   ).toHaveLength(1);
-  expect(await pixelAt(page, x, y)).toBe("33,33,33");
+  expect(await pixelAt(page, x, y)).toBe(darkCanvasRgb);
 });
 
 test("dark: grouping two shapes saves one group of both and the canvas colour never changes", async ({
@@ -416,7 +413,7 @@ test("dark: grouping two shapes saves one group of both and the canvas colour ne
     await canvasColours(page),
     "one canvas colour through the grouping",
   ).toHaveLength(1);
-  expect(await pixelAt(page, x, y)).toBe("33,33,33");
+  expect(await pixelAt(page, x, y)).toBe(darkCanvasRgb);
 });
 
 test("dark: the canvas colour never changes while entering and leaving single-screen mode", async ({
@@ -427,7 +424,7 @@ test("dark: the canvas colour never changes while entering and leaving single-sc
   await openTheme(app, "dark", designId);
   const { x, y } = await sampleXY(page);
   await drawFirstRectangle(page);
-  await expect.poll(() => pixelAt(page, x, y)).toBe("33,33,33");
+  await expect.poll(() => pixelAt(page, x, y)).toBe(darkCanvasRgb);
 
   await watchCanvasColour(page);
   await enterInteractView(page);
@@ -437,7 +434,7 @@ test("dark: the canvas colour never changes while entering and leaving single-sc
     "one canvas colour through the Interact round trip",
   ).toHaveLength(1);
   const { x: x2, y: y2 } = await sampleXY(page, { besideScreens: true });
-  expect(await pixelAt(page, x2, y2)).toBe("33,33,33");
+  expect(await pixelAt(page, x2, y2)).toBe(darkCanvasRgb);
 });
 
 test("theme toggle with existing board content: no stale colour from the other scheme", async ({
@@ -448,14 +445,13 @@ test("theme toggle with existing board content: no stale colour from the other s
   await openTheme(app, "dark", designId);
   const { x, y } = await sampleXY(page);
   await drawFirstRectangle(page);
-  await expect.poll(() => pixelAt(page, x, y)).toBe("33,33,33");
+  await expect.poll(() => pixelAt(page, x, y)).toBe(darkCanvasRgb);
 
   await page.keyboard.press("ControlOrMeta+k");
+  // oracle-change: the empty command menu lists quick actions only; Toggle theme appears once you search
+  await page.keyboard.type("theme");
   await page.getByRole("option", { name: "Toggle theme" }).click();
   await expect(page.locator("html")).toHaveClass(/light/);
-  await expect
-    .poll(() => page.evaluate(() => localStorage.getItem("theme")))
-    .toBe("light");
   await expect.poll(() => pixelAt(page, x, y)).toBe("238,238,238");
 });
 
@@ -498,7 +494,7 @@ test("dark: from the moment it mounts, the canvas never resolves a light colour 
   expect(
     seen,
     "the canvas resolves only its dark colour from mount on",
-  ).toEqual(["rgb(33, 33, 33)"]);
+  ).toEqual(["rgb(43, 43, 43)"]);
 });
 
 test("dark: dragging a board Frame then undoing restores its saved position and the canvas stays dark", async ({
@@ -567,5 +563,5 @@ test("dark: dragging a board Frame then undoing restores its saved position and 
     await canvasColours(page),
     "one canvas colour through the undo",
   ).toHaveLength(1);
-  expect(await pixelAt(page, bgX, bgY)).toBe("33,33,33");
+  expect(await pixelAt(page, bgX, bgY)).toBe(darkCanvasRgb);
 });

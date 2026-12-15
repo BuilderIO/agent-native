@@ -23,13 +23,7 @@ export function useUntilFoundContent(
   const ref = useRef<HTMLDivElement>(null);
   const revealRef = useRef(onReveal);
   revealRef.current = onReveal;
-  const deferClosed = useContext(AgentKitDeferClosedContentContext);
-  const [contentMounted, setContentMounted] = useState(open || !deferClosed);
-  if (open && !contentMounted) setContentMounted(true);
-  useEffect(() => {
-    if (contentMounted) return;
-    return scheduleIdleMount(() => setContentMounted(true));
-  }, [contentMounted]);
+  const mounted = useDeferredDisclosureContent(open);
   useEffect(() => {
     const element = ref.current;
     if (!element || open) return;
@@ -38,5 +32,17 @@ export function useUntilFoundContent(
     element.addEventListener("beforematch", reveal);
     return () => element.removeEventListener("beforematch", reveal);
   }, [open]);
-  return { ref, mounted: contentMounted || open };
+  return { ref, mounted };
+}
+
+/** Defers the contents of closed, findable panels during history hydration. */
+export function useDeferredDisclosureContent(open: boolean): boolean {
+  const deferClosed = useContext(AgentKitDeferClosedContentContext);
+  const [contentMounted, setContentMounted] = useState(open || !deferClosed);
+  if (open && !contentMounted) setContentMounted(true);
+  useEffect(() => {
+    if (contentMounted) return;
+    return scheduleIdleMount(() => setContentMounted(true));
+  }, [contentMounted]);
+  return contentMounted || open;
 }

@@ -230,7 +230,7 @@ vi.mock("@agent-native/core/client/i18n", () => ({
     ({
       "home.googleSlidesReferenceUrl": "Paste a Google Slides link",
       "onboarding.fileStorage.title": "Connect storage to upload files",
-      "onboarding.fileStorage.custom": "Custom keys",
+      "onboarding.fileStorage.setUp": "Set up storage",
       "composer.connectBuilder": "Use Builder.io",
       "raw.uploadFailed": "Upload failed",
       "raw.uploadAttachedFailed": "Upload failed",
@@ -992,7 +992,7 @@ describe("uploadPromptFiles", () => {
       }),
     ).toBeTruthy();
     expect(screen.getByRole("button", { name: "Use Builder.io" })).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Custom keys" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Set up storage" })).toBeTruthy();
   });
 
   it("renders the large home composer with dictation", () => {

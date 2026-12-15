@@ -364,6 +364,54 @@ describe("Dispatch direct app actions", () => {
     expect(mocks.listRemoteServers).not.toHaveBeenCalled();
   });
 
+  it("refuses a write action before forwarding when the MCP grant is read-only", async () => {
+    defineAppConfig({ dispatch: { directAppActions: true } });
+    mocks.managerGetTool.mockReturnValue({
+      name: "mcp__target__send-email",
+      annotations: { readOnlyHint: false },
+    });
+
+    await expect(
+      runWithRequestContext(
+        {
+          userEmail: "reader@example.test",
+          requestOrigin: "http://localhost:8092",
+          mcpOAuthScopes: ["mcp:read"],
+        },
+        () => callGrantedDispatchMcpAppAction("analytics", "send-email", {}),
+      ),
+    ).rejects.toMatchObject({
+      errorCode: "insufficient_scope",
+      statusCode: 403,
+    });
+
+    expect(mocks.managerCallTool).not.toHaveBeenCalled();
+  });
+
+  it.each([null, undefined])(
+    "allows a write action when MCP OAuth scopes are %s",
+    async (mcpOAuthScopes) => {
+      defineAppConfig({ dispatch: { directAppActions: true } });
+      mocks.managerGetTool.mockReturnValue({
+        name: "mcp__target__send-email",
+        annotations: { readOnlyHint: false },
+      });
+      mocks.managerCallTool.mockResolvedValueOnce({ content: [] });
+      await runWithRequestContext(
+        {
+          userEmail: "owner@example.test",
+          requestOrigin: "http://localhost:8092",
+          ...(mcpOAuthScopes === undefined ? {} : { mcpOAuthScopes }),
+        },
+        () => callGrantedDispatchMcpAppAction("analytics", "send-email", {}),
+      );
+      expect(mocks.managerCallTool).toHaveBeenCalledWith(
+        "mcp__target__send-email",
+        {},
+      );
+    },
+  );
+
   it("keeps first-party assertion connections independent of the OAuth store", async () => {
     defineAppConfig({ dispatch: { directAppActions: true } });
     mocks.discoverAgents.mockResolvedValue([
@@ -724,6 +772,31 @@ describe("Dispatch direct app actions", () => {
     expect(mocks.signA2AOrgMemberDelegationToken).toHaveBeenCalledTimes(1);
     expect(mocks.managerConstructor).toHaveBeenCalledTimes(2);
     expect(mocks.managerCallTool).not.toHaveBeenCalled();
+  });
+
+  it("does not pass the caller credential issue time into org-member delegation", async () => {
+    defineAppConfig({ dispatch: { directAppActions: true } });
+    mocks.getOrgDomain.mockResolvedValue("builder.io");
+    mocks.getOrgA2ASecret.mockResolvedValue("org-specific-secret");
+    mocks.managerGetConnectErrorStatus.mockReturnValue(401);
+    const sourceIssuedAtMs = Date.now() - 10 * 60_000;
+    await expect(
+      runWithRequestContext(
+        {
+          userEmail: "owner@example.test",
+          orgId: "org-1",
+          requestOrigin: "http://localhost:8092",
+          mcpCredentialIssuedAtMs: sourceIssuedAtMs,
+        },
+        () => callGrantedDispatchMcpAppAction("analytics", "get-project", {}),
+      ),
+    ).rejects.toMatchObject({ errorCode: "authorization_required" });
+    expect(mocks.signA2AOrgMemberDelegationToken).toHaveBeenCalledWith(
+      "owner@example.test",
+      "builder.io",
+      "org-specific-secret",
+      expect.any(String),
+    );
   });
 
   it("reports a refusal raised before sending as not run, not as an uncertain write", async () => {
@@ -2691,6 +2764,52 @@ describe("openGrantedDispatchMcpApp", () => {
     });
   });
 
+  it("does not mint an embed session for a read-only OAuth grant", async () => {
+    await expect(
+      runWithRequestContext(
+        {
+          userEmail: "reader@example.test",
+          requestOrigin: "http://localhost:8092",
+          mcpOAuthScopes: ["mcp:read"],
+        },
+        () =>
+          createGrantedDispatchMcpEmbedSession({
+            url: "http://localhost:8092/analytics/dashboards",
+          }),
+      ),
+    ).rejects.toMatchObject({
+      message: "This MCP grant does not allow embed sessions.",
+      errorCode: "insufficient_scope",
+      statusCode: 403,
+    });
+    expect(mocks.managerCallTool).not.toHaveBeenCalled();
+    expect(mocks.createEmbedSessionTicket).not.toHaveBeenCalled();
+  });
+
+  it("returns an app link with a typed embed refusal for a read-only OAuth grant", async () => {
+    const result = await runWithRequestContext(
+      {
+        userEmail: "reader@example.test",
+        requestOrigin: "http://localhost:8092",
+        mcpOAuthScopes: ["mcp:read"],
+      },
+      () =>
+        openGrantedDispatchMcpApp({
+          app: "analytics",
+          path: "/dashboards",
+          embed: true,
+        }),
+    );
+
+    expect(result).toMatchObject({
+      app: "analytics",
+      url: "http://localhost:8086/dashboards",
+      embedUnavailable: expect.stringContaining(
+        "This MCP grant does not allow embed sessions.",
+      ),
+    });
+  });
+
   it("hands off first-party opens within one second and shares the pending mint with the pane", async () => {
     vi.useFakeTimers();
     const asOwner = <T>(run: () => Promise<T>) =>
@@ -4355,7 +4474,11 @@ describe("createGrantedDispatchMcpEmbedSession", () => {
         },
         () => createWorkspaceSsoEmbedSession({ app: "clips", path: "/" }),
       ),
-    ).rejects.toThrow("Workspace organization domain is unavailable.");
+    ).rejects.toMatchObject({
+      message: "Workspace organization domain is unavailable.",
+      errorCode: "workspace_organization_domain_unavailable",
+      statusCode: 409,
+    });
     expect(mocks.managerConstructor).not.toHaveBeenCalled();
   });
 
@@ -5306,7 +5429,11 @@ it("grants first-party MCP claims for granted document embeds to canonical works
           path: "/",
         }),
     ),
-  ).rejects.toThrow("Workspace organization domain is unavailable.");
+  ).rejects.toMatchObject({
+    message: "Workspace organization domain is unavailable.",
+    errorCode: "workspace_organization_domain_unavailable",
+    statusCode: 409,
+  });
   expect(mocks.managerConstructor).not.toHaveBeenCalled();
 });
 

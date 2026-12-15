@@ -32,14 +32,13 @@ import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
-  IconCircleCheck,
-  IconDeviceFloppy,
-  IconFolderOpen,
-  IconInfoCircle,
-  IconLock,
-  IconLogin2,
-  IconMessage,
-} from "@tabler/icons-react";
+  ChatBubbleIcon,
+  CheckCircledIcon,
+  EnterIcon,
+  InfoCircledIcon,
+  LockClosedIcon,
+} from "@radix-ui/react-icons";
+import { IconDeviceFloppy, IconFolderOpen } from "@tabler/icons-react";
 import {
   useCallback,
   useEffect,
@@ -278,7 +277,7 @@ export function LocalhostWriteConsentDialog({
           {blocked ? (
             <Callout role="alert" variant="surface" color="warning">
               <CalloutIcon>
-                <IconLock />
+                <LockClosedIcon />
               </CalloutIcon>
               <CalloutText>
                 {blocked === "sign-in"
@@ -310,7 +309,7 @@ export function LocalhostWriteConsentDialog({
               aria-disabled={preparingSignIn || undefined}
               onClick={(event) => void handleSignIn(event)}
             >
-              {preparingSignIn ? <Spinner /> : <IconLogin2 />}
+              {preparingSignIn ? <Spinner /> : <EnterIcon />}
               {t("localhostWrite.signIn")}
             </ButtonLink>
           ) : blocked === "denied" ? null : (
@@ -600,7 +599,7 @@ function LocalhostWriteConsentNoticeDialog({
       <DialogPopup>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            {approved ? <IconCircleCheck /> : <IconInfoCircle />}
+            {approved ? <CheckCircledIcon /> : <InfoCircledIcon />}
             {approved
               ? t("designEditor.localhostConsent.approvedTitle")
               : t("designEditor.localhostConsent.unavailableTitle")}
@@ -628,7 +627,7 @@ function LocalhostWriteConsentNoticeDialog({
                 onClose();
               }}
             >
-              <IconMessage />
+              <ChatBubbleIcon />
               {t("designEditor.localhostConsent.retryInChat")}
             </Button>
           ) : null}

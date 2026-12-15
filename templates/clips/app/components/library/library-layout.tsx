@@ -75,6 +75,7 @@ import {
   clipsChromeExtensionUrl,
   useClipsChromeExtensionEnabled,
 } from "@/lib/capture-install-options";
+import { desktopDownloadPath } from "@/lib/desktop-download";
 import { useRecordingSection } from "@/lib/recording-section";
 import { cn } from "@/lib/utils";
 
@@ -356,7 +357,7 @@ export function LibraryLayout({ children }: LibraryLayoutProps) {
           {
             id: "desktop-app",
             label: t("navigation.desktopCta"),
-            href: appPath("/download"),
+            href: appPath(desktopDownloadPath),
             icon: <IconDownload />,
           },
         ]

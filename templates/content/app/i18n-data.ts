@@ -4,10 +4,12 @@ import { creativeContextMessagesByLocale } from "@agent-native/creative-context/
 import { commentAttributionMessagesByLocale } from "../shared/comment-attribution-messages";
 import { agentContextMessagesByLocale } from "./agent-context-messages";
 import { analyticsChartMessagesByLocale } from "./analytics-chart-messages";
+import { analyticsSourceMessagesByLocale } from "./analytics-source-messages";
 import { backlinkMessagesByLocale } from "./backlink-messages";
 import { builderAutosaveMessagesByLocale } from "./builder-autosave-messages";
 import { clipEmbedMessagesByLocale } from "./clip-embed-messages";
 import { contentRulesMessagesByLocale } from "./content-rules-messages";
+import { databaseWebhookMessagesByLocale } from "./database-webhook-messages";
 import { designScreenMessagesByLocale } from "./design-screen-messages";
 import {
   discussionMessages,
@@ -38,16 +40,46 @@ const databaseMessages = {
   failedToTurnOnSubItems: "Couldn’t turn on sub-items",
   searchForAParent: "Search for a parent",
   removeParent: "Remove parent",
+  dependencies: "Dependencies",
+  dependenciesBlockedByColumnName: "Blocked by",
+  dependenciesBlockingColumnName: "Blocking",
+  dependencyLoop:
+    "A row can't be blocked by itself, or by a row it already blocks directly or through other rows.",
+  dependencyRowNotEditable:
+    "You can’t edit one of those rows, so its Blocked by can’t change.",
+  dependencyChanged: "Those rows changed while this was saving. Try again.",
+  failedToTurnOnDependencies: "Couldn’t turn on Dependencies",
+  turnOffDependenciesQuestion: "Turn off Dependencies?",
+  turnOffDependenciesDescription:
+    "This deletes the Blocked by and Blocking columns and every link in them. It can’t be undone.",
+  turnOff: "Turn off",
+  failedToTurnOffDependencies: "Couldn’t turn off Dependencies",
+  searchForABlocker: "Search for a row that blocks these",
+  clearBlockedBy: "Clear Blocked by",
   githubLinkTitle: "Link a GitHub folder",
   githubNewCollectionTitle: "New collection from a GitHub folder",
   githubLinkDescription:
-    "Its documents show up here as read-only pages and update on their own when the files change on GitHub.",
+    "Its documents show up here as pages and update on their own when the files change on GitHub.",
   githubNewCollectionDescription:
-    "Content makes a collection named after the folder. Its documents show up there as read-only pages and update on their own when the files change on GitHub.",
+    "Content makes a collection named after the folder. Its documents show up there as pages and update on their own when the files change on GitHub.",
   githubLinkUrlLabel: "GitHub folder link",
   githubLinkUrlHelp:
     "On GitHub, open the folder and copy the address from your browser.",
   githubLinkCheck: "Check folder",
+  githubModeHeading: "Editing",
+  githubModeViewOnly: "View only",
+  githubModeViewOnlyHelp: "To change a page, edit its file on GitHub.",
+  githubModeReview: "Review before write-back",
+  githubModeReviewHelp:
+    "People edit pages here, and each push merges with their edits.",
+  githubModeBotNotInstalled:
+    "Editing here needs Content's GitHub bot on this repository.",
+  githubModeInstallBot: "Install the bot on GitHub",
+  githubModeCheckAgain: "Check again",
+  githubModeBotSuspended:
+    "Content's GitHub bot is suspended on this repository. Someone who manages the repository can turn it back on in GitHub's settings.",
+  githubModeBotUnreachable:
+    "Couldn't check Content's GitHub bot on this repository.",
   githubLinkReading: "Reading the folder on GitHub…",
   githubConnectChecking: "Checking your GitHub connection…",
   githubConnectPrompt:
@@ -196,6 +228,8 @@ const databaseMessages = {
   sourceNoDetailsChosen: "No details chosen yet.",
   sourceLoadingPageContent: "Loading page content, {{done}} of {{total}}",
   sourceEditingGitHub: "You can’t edit these pages here. Edit them on GitHub.",
+  sourceEditingGitHubReview:
+    "Edit these pages here. Edits stay in Content, and each push to GitHub merges with them.",
   sourceEditingNotion:
     "You can’t edit Notion’s details here. Edit them in Notion.",
   sourceEditingBuilderDetails:
@@ -1709,6 +1743,12 @@ const enUS = {
     labSubItems: "Sub-items",
     labSubItemsDescription:
       "Nest a collection’s rows under a parent row in Table and List views, and list each row’s sub-items on its page.",
+    labDependencies: "Dependencies",
+    labDependenciesDescription:
+      "Give a collection Blocked by and Blocking columns, so a row can say which rows it waits on.",
+    labSaveCheck: "Page saving check",
+    labSaveCheckDescription:
+      "Compare what Content saves as you type with what its new way of saving would save. Your pages save as usual, and the results never include your writing.",
     labSlashAdvancedCode: "Advanced code blocks",
     labSlashAdvancedCodeDescription:
       "Add structured code and code-tabs blocks to the slash menu.",
@@ -1772,6 +1812,13 @@ const enUS = {
     suggestionRejectFailed: "Couldn't reject this suggestion",
     proposalAcceptFailed: "Couldn't accept these suggestions",
     proposalRejectFailed: "Couldn't reject these suggestions",
+    suggestionUndoAcceptFailed: "Couldn't undo accepting this suggestion",
+    suggestionUndoAcceptEdited:
+      "Its words were edited after you accepted it, so it's still accepted. Edit the text back yourself.",
+    suggestionUndoAcceptDecidedAgain:
+      "It was reopened or accepted again since, so it's left as it is.",
+    suggestionRedoAcceptChanged:
+      "It changed after you undid accepting it, so it's left as it is.",
     suggestionDecisionReverted:
       "It's back to pending. Anything you typed since is kept.",
     proposalDecisionReverted:
@@ -1904,6 +1951,21 @@ const enUS = {
     githubSourceReadOnly:
       "View only. This page follows a file in GitHub and updates after each push.",
     githubSourceOpenFile: "Open in GitHub",
+    githubSourceReview:
+      "This page follows a file in GitHub. Edits here stay in Content, and each push merges with them.",
+    githubSourceConflict:
+      "A push to GitHub changed something that was also edited here, so this page kept its edits and skipped that version of the file.",
+    githubSourceUseFile: "Use GitHub's version",
+    githubSourceUseFileConfirmTitle: "Use GitHub's version of this page?",
+    githubSourceUseFileConfirmBody:
+      "The page's text, title and columns become the file's. Earlier text and the title stay in History; earlier column values don't.",
+    githubSourceTakingFile: "Taking GitHub's version…",
+    githubSourceUseFileFailed: "Couldn't take GitHub's version. Try again.",
+    githubSourceUseFileQueued:
+      "Content will take GitHub's version at the next sync, unless someone edits the page first.",
+    githubSourceTryAgain: "Try again",
+    githubSourceUseFileHeldAgain:
+      "The page was edited after you asked, so Content kept those edits and didn't take GitHub's version.",
     syncedPageBuilder: "This page comes from the {{name}} model in Builder.",
     syncedPageBuilderReadOnly: "Edits here aren’t sent to Builder.",
     syncedPageBuilderStageOnly:
@@ -2259,6 +2321,7 @@ const enUS = {
     t3NewThread: "New thread",
     t3PickedThread: "Picked thread",
     t3LastAnsweredHere: "Last answered on this page",
+    t3AnsweringThisDiscussion: "Answering this discussion",
     t3OtherThreads: "Recent threads",
     t3NoThreads: "No threads match.",
     t3ThreadsLoadFailed: "Couldn't reach T3 Code to list threads.",
@@ -2432,6 +2495,13 @@ const enUS = {
     suggestionRemoveText: "Remove “{{text}}”",
     suggestionAddParagraph: "Add paragraph “{{text}}”",
     suggestionRemoveParagraph: "Remove paragraph “{{text}}”",
+    suggestionFormat: "Format “{{text}}”: {{formats}}",
+    suggestionRemoveFormat: "Remove formatting from “{{text}}”: {{formats}}",
+    suggestionAddLineBreak: "Add a line break after “{{text}}”",
+    suggestionRemoveLineBreak: "Remove the line break after “{{text}}”",
+    suggestionAddParagraphBreak: "Add a paragraph break after “{{text}}”",
+    suggestionRemoveParagraphBreak:
+      "Remove the paragraph break after “{{text}}”",
     suggestionDetails: "Suggestion details",
     moreActions: "More actions",
     addReaction: "Add reaction",
@@ -2679,6 +2749,7 @@ const enUS = {
   contentImport: importMessagesByLocale["en-US"],
   clipEmbed: clipEmbedMessagesByLocale["en-US"],
   analyticsChart: analyticsChartMessagesByLocale["en-US"],
+  analyticsSource: analyticsSourceMessagesByLocale["en-US"],
   linkCard: linkCardMessagesByLocale["en-US"],
   formCanvas: formCanvasMessagesByLocale["en-US"],
   formShare: formShareMessagesByLocale["en-US"],
@@ -2689,6 +2760,7 @@ const enUS = {
   designScreen: designScreenMessagesByLocale["en-US"],
   builderAutosave: builderAutosaveMessagesByLocale["en-US"],
   agentContext: agentContextMessagesByLocale["en-US"],
+  databaseWebhooks: databaseWebhookMessagesByLocale["en-US"],
 };
 
 type Messages = typeof enUS;
@@ -2755,6 +2827,7 @@ function mergeMessages(overrides: PartialMessages): Messages {
     contentImport: enUS.contentImport,
     clipEmbed: enUS.clipEmbed,
     analyticsChart: enUS.analyticsChart,
+    analyticsSource: enUS.analyticsSource,
     linkCard: enUS.linkCard,
     formCanvas: enUS.formCanvas,
     formShare: enUS.formShare,
@@ -2765,6 +2838,7 @@ function mergeMessages(overrides: PartialMessages): Messages {
     designScreen: enUS.designScreen,
     builderAutosave: enUS.builderAutosave,
     agentContext: enUS.agentContext,
+    databaseWebhooks: enUS.databaseWebhooks,
     creativeContext: {
       ...enUS.creativeContext,
       ...overrides.creativeContext,
@@ -3289,6 +3363,7 @@ function mergeMessagesForLocale(
     contentImport: importMessagesByLocale[locale],
     clipEmbed: clipEmbedMessagesByLocale[locale],
     analyticsChart: analyticsChartMessagesByLocale[locale],
+    analyticsSource: analyticsSourceMessagesByLocale[locale],
     linkCard: linkCardMessagesByLocale[locale],
     formCanvas: formCanvasMessagesByLocale[locale],
     formShare: formShareMessagesByLocale[locale],
@@ -3299,6 +3374,7 @@ function mergeMessagesForLocale(
     designScreen: designScreenMessagesByLocale[locale],
     builderAutosave: builderAutosaveMessagesByLocale[locale],
     agentContext: agentContextMessagesByLocale[locale],
+    databaseWebhooks: databaseWebhookMessagesByLocale[locale],
   };
 }
 

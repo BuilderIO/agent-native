@@ -17,18 +17,18 @@
  * field has beyond it. The scrub area is a leading slot that drags the
  * value sideways, with the resize cursor; while the pointer is locked to
  * scrub, the cursor part stands in for it. The steppers are ghost icon
- * buttons after the text, set in from the end as far as from the top and
- * bottom, gray in a surface field and the field's color in a soft one,
+ * buttons after the text, gray in a surface field and the field's color in a soft one,
  * and drawn disabled while the field is read only.
  */
 
 @layer components {
-  .number-field {
-    --_stepper: var(--control-height-1);
-  }
-
   .number-field .input-control {
     font-variant-numeric: tabular-nums;
+  }
+
+  .number-field:has(.number-field-scrub-area[data-scrubbing]) {
+    outline: var(--focus-ring-width) solid var(--line-focus);
+    outline-offset: -1px;
   }
 
   /* Give the raised degree ring optical clearance at compact control sizes. */
@@ -53,13 +53,9 @@
     gap: var(--control-gap);
   }
 
-  .number-field-scrub-area:has(> label > svg) {
-    --_edge: calc((var(--_height) - var(--_icon)) / 2);
-  }
-
   @media (hover: hover) {
-    .number-field-scrub-area:hover {
-      color: var(--fg-default);
+    .number-field-scrub-area:not([data-readonly]):hover {
+      color: var(--fg-brand);
     }
 
     .number-field[data-variant="soft"] .number-field-scrub-area:hover {
@@ -68,7 +64,7 @@
   }
 
   .number-field-scrub-area[data-scrubbing] {
-    color: var(--fg-default);
+    color: var(--fg-brand);
   }
 
   .number-field[data-variant="soft"] .number-field-scrub-area[data-scrubbing] {
@@ -112,7 +108,7 @@
   }
 
   .number-field:has(> .number-field-decrement, > .number-field-increment) {
-    padding-inline-end: calc((var(--_height) - var(--_stepper)) / 2);
+    padding-inline-end: var(--_padding);
   }
 
   .number-field

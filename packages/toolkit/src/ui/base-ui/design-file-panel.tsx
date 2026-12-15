@@ -1,4 +1,4 @@
-import { IconChevronDown, IconFile } from "@tabler/icons-react";
+import { ChevronDownIcon, FileIcon } from "@radix-ui/react-icons";
 import * as React from "react";
 
 import {
@@ -138,7 +138,7 @@ export function DesignFileSection({
           aria-controls={id}
           onClick={() => onExpandedChange(!expanded)}
         >
-          <IconChevronDown className="disclosure-chevron" aria-hidden />
+          <ChevronDownIcon className="disclosure-chevron" aria-hidden />
           {label}
         </button>
         {actions && (
@@ -175,6 +175,15 @@ export interface DesignFilePageListProps {
   onRenameRequest?: ((id: string) => void) | undefined;
   onRenameSubmit?: ((id: string, name: string) => void) | undefined;
   onRenameCancel?: (() => void) | undefined;
+  /** Drag a page to a zero-based index in the final list. */
+  onPageMove?: ((id: string, index: number) => void) | undefined;
+  /** Accept an item from outside the page list onto a page. */
+  canDropOnPage?: (id: string) => boolean;
+  onDropOnPage?: (id: string) => void;
+  /** Handles shortcuts on a focused page, outside its rename field. */
+  onPageKeyDown?:
+    | ((id: string, event: React.KeyboardEvent<HTMLButtonElement>) => void)
+    | undefined;
   /** Items of the menu a page opens on right-click. */
   renderMenu?: ((page: { id: string }) => React.ReactNode) | undefined;
 }
@@ -188,14 +197,58 @@ export function DesignFilePageList({
   onRenameRequest,
   onRenameSubmit,
   onRenameCancel,
+  onPageMove,
+  canDropOnPage,
+  onDropOnPage,
+  onPageKeyDown,
   renderMenu,
 }: DesignFilePageListProps) {
+  const source = React.useRef<string | null>(null);
+  const [drop, setDrop] = React.useState<{
+    id: string;
+    edge: "before" | "after" | "inside";
+  } | null>(null);
+  const draggable = Boolean(
+    onPageMove && pages.length > 1 && renamingId === null,
+  );
+  function endDrag() {
+    source.current = null;
+    setDrop(null);
+  }
+  const inside = drop?.edge === "inside";
+  React.useEffect(() => {
+    if (!inside) return;
+    const clear = () => setDrop(null);
+    window.addEventListener("dragend", clear);
+    return () => window.removeEventListener("dragend", clear);
+  }, [inside]);
+  function acceptsItem(id: string) {
+    return (
+      source.current === null &&
+      renamingId === null &&
+      id !== value &&
+      onDropOnPage &&
+      canDropOnPage?.(id)
+    );
+  }
+  function destination(
+    event: React.DragEvent<HTMLButtonElement>,
+    index: number,
+  ) {
+    if (!draggable || source.current === null) return null;
+    const from = pages.findIndex((page) => page.id === source.current);
+    if (from < 0 || from === index) return null;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const after = event.clientY >= rect.top + rect.height / 2;
+    const to = index + Number(after) - Number(from < index);
+    return to === from ? null : { id: source.current, to, after };
+  }
   return (
     <nav aria-label={label} className="design-file-panel-pages">
-      {pages.map((page) => {
+      {pages.map((page, index) => {
         const icon = (
           <span className="design-file-panel-page-icon" aria-hidden>
-            {page.icon ?? <IconFile />}
+            {page.icon ?? <FileIcon />}
           </span>
         );
         if (renamingId === page.id) {
@@ -222,7 +275,56 @@ export function DesignFilePageList({
           <button
             type="button"
             className="design-file-panel-page"
+            draggable={draggable}
+            data-drop={drop?.id === page.id ? drop.edge : undefined}
+            onDragStart={(event) => {
+              if (!draggable || event.target !== event.currentTarget) return;
+              source.current = page.id;
+              event.dataTransfer.effectAllowed = "move";
+              event.dataTransfer.setData("application/x-design-page", page.id);
+            }}
+            onDragOver={(event) => {
+              const target = destination(event, index);
+              if (!target && !acceptsItem(page.id)) {
+                setDrop(null);
+                return;
+              }
+              event.preventDefault();
+              event.dataTransfer.dropEffect = "move";
+              const edge = !target
+                ? "inside"
+                : target.after
+                  ? "after"
+                  : "before";
+              if (drop?.id !== page.id || drop.edge !== edge)
+                setDrop({ id: page.id, edge });
+            }}
+            onDragLeave={(event) => {
+              if (
+                !event.currentTarget.contains(
+                  event.relatedTarget as Node | null,
+                )
+              )
+                setDrop(null);
+            }}
+            onDragEnd={endDrag}
+            onDrop={(event) => {
+              if (source.current === null) {
+                setDrop(null);
+                if (!acceptsItem(page.id)) return;
+                event.preventDefault();
+                onDropOnPage?.(page.id);
+                return;
+              }
+              event.preventDefault();
+              const target = destination(event, index);
+              endDrag();
+              if (target) onPageMove?.(target.id, target.to);
+            }}
             aria-current={value === page.id ? current : undefined}
+            onKeyDown={
+              onPageKeyDown && ((event) => onPageKeyDown(page.id, event))
+            }
             onClick={() => onValueChange(page.id)}
             onDoubleClick={
               onRenameRequest ? () => onRenameRequest(page.id) : undefined

@@ -1,6 +1,9 @@
+import { useActionMutation } from "@agent-native/core/client/hooks";
 import { openCommandMenu } from "@agent-native/toolkit/app/shared";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { isBoardFile } from "@shared/board-file";
+import { BUILD_FRAME_CHANGES_KEY } from "@shared/build-status";
+import { JUST_THIS_ONE_ATTRIBUTE } from "@shared/code-layer";
 import type { MotionPrototypeTransitionDecodeResult } from "@shared/motion-prototype-transition";
 import { isRunningAppSourceType } from "@shared/source-mode";
 import { visualEditPreviewForViewer } from "@shared/visual-edit-preview";
@@ -242,6 +245,7 @@ export function useEditorScreenRendering({
     canEditLiveScreen,
     designFusionUrl,
     fusionAppStarting,
+    fusionRunReloadNonce,
   } = editorLiveEditsAndPresence;
   const {
     hoveredCanvasSelectorCandidates,
@@ -321,6 +325,20 @@ export function useEditorScreenRendering({
     editorSourceAndSync;
 
   const [applyToSourcePending, setApplyToSourcePending] = useState(false);
+  const buildFrames = useActionMutation("build-frame-changes", {
+    mutationKey: BUILD_FRAME_CHANGES_KEY,
+  });
+  const retryBuildFrame = useCallback(
+    () =>
+      buildFrames.mutate(
+        { designId: editorCore.id ?? "" },
+        {
+          onError: (error) =>
+            toast.add({ type: "error", title: error.message }),
+        },
+      ),
+    [buildFrames.mutate, editorCore.id],
+  );
 
   const handleScreenElementClear = useCallback(
     (screenId: string, breakpointWidthPx?: number) => {
@@ -565,6 +583,7 @@ export function useEditorScreenRendering({
       const STRIP_ATTRS = [
         "data-agent-native-node-id",
         "data-code-layer-id",
+        JUST_THIS_ONE_ATTRIBUTE,
       ] as const;
       for (const attr of STRIP_ATTRS) {
         doc.querySelectorAll(`[${attr}]`).forEach((el) => {
@@ -911,7 +930,9 @@ export function useEditorScreenRendering({
             screenSnapshotOnly ? undefined : handleLiveRoutePathChange
           }
           previewColorScheme={screenIsActive ? previewColorScheme : null}
-          previewReloadNonce={screenReloadNonces[screen.id] ?? 0}
+          previewReloadNonce={
+            (screenReloadNonces[screen.id] ?? 0) + fusionRunReloadNonce
+          }
           onPreviewThemeStatus={handlePreviewThemeStatus}
           onPrototypeNavigate={
             mode === "interact" && screenIsActive
@@ -952,6 +973,7 @@ export function useEditorScreenRendering({
           onBootStart={renderOptions?.onBootStart}
           onBootReady={renderOptions?.onBootReady}
           onRuntimeReload={renderOptions?.onRuntimeReload}
+          onReviewPanToReveal={renderOptions?.onReviewPanToReveal}
           onExternalContentSnapshot={
             screenSnapshotOnly
               ? undefined
@@ -1216,6 +1238,7 @@ export function useEditorScreenRendering({
       getRuntimeVerificationSnapshotCallback,
       designFusionUrl,
       fusionAppStarting,
+      fusionRunReloadNonce,
       handleComponentSourceJump,
       inScreenGradientEditTarget,
       handleInScreenGradientEditChange,
@@ -1386,6 +1409,8 @@ export function useEditorScreenRendering({
 
   return {
     applyToSourcePending,
+    retryBuildFrame,
+    buildRetryPending: buildFrames.isPending,
     handleIframeHotkey,
     handleKScaleStyleBatchChange,
     handleApplyToSource,

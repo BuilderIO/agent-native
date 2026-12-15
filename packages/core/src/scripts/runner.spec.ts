@@ -69,9 +69,13 @@ const tsxIsBinShim = !tsxCli.endsWith(".mjs") && !tsxCli.endsWith(".js");
 const tsxCommand = tsxIsBinShim ? tsxCli : process.execPath;
 const tsxLeadingArgs = tsxIsBinShim ? [] : [tsxCli];
 const spawnTimeoutMs = 30_000;
+const runnerDatabaseDir = path.join(
+  fs.mkdtempSync(path.join(os.tmpdir(), "an-runner-db-")),
+  "pglite",
+);
 
 beforeEach(() => {
-  vi.stubEnv("DATABASE_URL", "pglite:./data/pglite");
+  vi.stubEnv("DATABASE_URL", `pglite:${runnerDatabaseDir}`);
 });
 
 afterEach(() => {
@@ -79,6 +83,11 @@ afterEach(() => {
 });
 
 describe("runScript CLI approval", () => {
+  beforeEach(() => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+    vi.stubEnv("AGENT_ORG_SCOPE", "personal");
+  });
+
   const originalArgv = process.argv;
   const stdinTty = Object.getOwnPropertyDescriptor(process.stdin, "isTTY");
   const stdoutTty = Object.getOwnPropertyDescriptor(process.stdout, "isTTY");
@@ -162,7 +171,7 @@ describe("runScript CLI approval", () => {
     expect(run).not.toHaveBeenCalled();
   });
 
-  it("refuses a flat gate with a copy-pasteable command and never runs", async () => {
+  it("refuses a flat gate in personal scope without org tables", async () => {
     await expect(invoke(true, ['{"action":"delete"}'])).rejects.toThrow(
       "exit:1",
     );
@@ -427,61 +436,6 @@ describe("runScript package actions", () => {
     expect(result.stdout).toContain("Fixture package actions:");
     expect(result.stdout).toContain("package-action");
   }, 40_000);
-
-  it.each([false, true])(
-    "enforces approval for a local defineAction (approved=%j)",
-    (approved) => {
-      fs.writeFileSync(
-        path.join(tmpDir, "actions", "gated-local.ts"),
-        `
-      import { writeFileSync } from "node:fs";
-      import { defineAction } from ${JSON.stringify(pathToFileURL(path.resolve(__dirname, "../action.ts")).href)};
-      export default defineAction({
-        needsApproval: true,
-        audit: { enabled: false },
-        run: async (args) => { writeFileSync("local-output.json", JSON.stringify(args)); return "local-ok"; },
-      });
-    `,
-      );
-      const result = spawnSync(
-        tsxCommand,
-        [
-          ...tsxLeadingArgs,
-          "actions/run.ts",
-          "gated-local",
-          "--label",
-          "test value",
-          ...(approved ? ["--approved"] : []),
-        ],
-        {
-          cwd: tmpDir,
-          encoding: "utf8",
-          env: {
-            ...process.env,
-            AGENT_USER_EMAIL: "owner@example.test",
-            AGENT_NATIVE_AUDIT_ENABLED: "false",
-          },
-          timeout: spawnTimeoutMs,
-        },
-      );
-      expect(result.status).toBe(approved ? 0 : 1);
-      if (approved)
-        expect(
-          JSON.parse(
-            fs.readFileSync(path.join(tmpDir, "local-output.json"), "utf8"),
-          ),
-        ).toEqual({ label: "test value" });
-      else {
-        expect(result.stderr).toContain(
-          "pnpm action gated-local --label 'test value' --approved",
-        );
-        expect(fs.existsSync(path.join(tmpDir, "local-output.json"))).toBe(
-          false,
-        );
-      }
-    },
-    40_000,
-  );
 
   it("exits non-zero when a local script rejects during dispatch", () => {
     fs.writeFileSync(
@@ -848,61 +802,6 @@ describe("runScript package actions", () => {
     expect(result.stderr).not.toContain("/_agent-native/embed/start");
   }, 40_000);
 
-  it("exits nonzero with an actionable diagnostic when handoff has no app base URL", () => {
-    const env = { ...process.env };
-    delete env.AGENT_NATIVE_NO_OPEN;
-    delete env.APP_URL;
-    delete env.WORKSPACE_GATEWAY_URL;
-    delete env.VITE_WORKSPACE_GATEWAY_URL;
-    delete env.BETTER_AUTH_URL;
-
-    const result = spawnSync(
-      tsxCommand,
-      [...tsxLeadingArgs, "actions/run.ts", "package-handoff"],
-      {
-        cwd: tmpDir,
-        encoding: "utf8",
-        env,
-        timeout: spawnTimeoutMs,
-      },
-    );
-
-    expect(result.status).toBe(1);
-    expect(result.stderr).toContain(
-      "Secure browser handoff needs APP_URL or WORKSPACE_GATEWAY_URL",
-    );
-    expect(`${result.stdout}${result.stderr}`).not.toContain("terminal-secret");
-    expect(`${result.stdout}${result.stderr}`).not.toContain(
-      "/_agent-native/embed/start",
-    );
-  }, 40_000);
-
-  it("exits nonzero with an actionable diagnostic for an invalid app base URL", () => {
-    const result = spawnSync(
-      tsxCommand,
-      [...tsxLeadingArgs, "actions/run.ts", "package-handoff"],
-      {
-        cwd: tmpDir,
-        encoding: "utf8",
-        env: {
-          ...process.env,
-          AGENT_NATIVE_NO_OPEN: "0",
-          APP_URL: "not a URL",
-        },
-        timeout: spawnTimeoutMs,
-      },
-    );
-
-    expect(result.status).toBe(1);
-    expect(result.stderr).toContain(
-      "Secure browser handoff found an invalid app URL",
-    );
-    expect(`${result.stdout}${result.stderr}`).not.toContain("terminal-secret");
-    expect(`${result.stdout}${result.stderr}`).not.toContain(
-      "/_agent-native/embed/start",
-    );
-  }, 40_000);
-
   it("redacts an embed handoff credential from runner error output", () => {
     const result = spawnSync(
       tsxCommand,
@@ -1044,6 +943,46 @@ describe("runScript package actions", () => {
     });
     expect(JSON.stringify(result)).not.toContain("trusted-only");
     expect(JSON.stringify(result)).not.toContain("/_agent-native/embed/start");
+  });
+
+  // oracle-change: the approval and bad-URL spawn assertions moved to the in-process invoke and openCliHandoff tests above.
+  it("reports a handoff with no app base URL without the credential", () => {
+    const result = openCliHandoff(
+      "/_agent-native/embed/start?ticket=trusted-only",
+      { env: {}, platform: "linux", spawn: () => ({ status: 0 }) },
+    );
+
+    expect(result).toEqual({
+      ok: false,
+      reason: "missing-base",
+      message:
+        "Secure browser handoff needs APP_URL or WORKSPACE_GATEWAY_URL. Start the app locally or set its URL, then rerun this action.",
+    });
+    expect(JSON.stringify(result)).not.toContain("trusted-only");
+  });
+
+  it("reports a handoff with an invalid app base URL without opening it", () => {
+    const calls: Array<{ command: string; args: string[] }> = [];
+    const result = openCliHandoff(
+      "/_agent-native/embed/start?ticket=trusted-only",
+      {
+        env: { APP_URL: "not a URL" },
+        platform: "linux",
+        spawn: (command, args) => {
+          calls.push({ command, args });
+          return { status: 0 };
+        },
+      },
+    );
+
+    expect(result).toEqual({
+      ok: false,
+      reason: "invalid-url",
+      message:
+        "Secure browser handoff found an invalid app URL. Fix APP_URL or WORKSPACE_GATEWAY_URL, then rerun this action.",
+    });
+    expect(calls).toEqual([]);
+    expect(JSON.stringify(result)).not.toContain("trusted-only");
   });
 
   it("runs a package action with a positional JSON object", () => {

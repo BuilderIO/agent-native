@@ -31,6 +31,7 @@ import {
 import { appBasePath, appPath } from "@agent-native/core/client/api-path";
 import {
   readClientAppState,
+  setClientAppState,
   writeClientAppState,
 } from "@agent-native/core/client/application-state";
 import { getBrowserTabId } from "@agent-native/core/client/browser-tab-id";
@@ -86,8 +87,6 @@ import {
   IconLayoutSidebarLeftExpand,
   IconSettings,
   IconShield,
-  IconPlugConnected,
-  IconClock,
   IconWorld,
   IconDeviceDesktop,
 } from "@tabler/icons-react";
@@ -124,6 +123,11 @@ import {
   resolveDispatchChatFirstAppTarget,
   visibleChatFirstSurfaceTabId,
 } from "../../lib/chat-first-pane";
+import {
+  readChatHistoryIncludesExternal,
+  useChatHistoryIncludesExternal,
+  writeChatHistoryIncludesExternal,
+} from "../../lib/chat-history-source";
 import { getDispatchRunThreadContext } from "../../lib/dispatch-run-thread.js";
 import {
   chatFirstExternalApps,
@@ -323,7 +327,6 @@ const CHAT_FIRST_PANE_READ_TIMEOUT_MS = 450;
 const NO_CHAT_FIRST_APPS: ChatFirstAppItem[] = [];
 const NO_CHAT_APP_MARKS: ReadonlyMap<string, string> = new Map();
 const SIDEBAR_COLLAPSE_KEY = "dispatch.sidebar.collapsed";
-const CHAT_HISTORY_SOURCE_KEY = "dispatch.chat-history.source";
 export const CHAT_FIRST_SURFACE_PANEL_TOGGLE_CLASS_NAME =
   "absolute right-3 top-2 z-20";
 
@@ -600,16 +603,6 @@ function threadSourceIcon(platform: string | undefined): ReactNode {
   return <IconWorld size={13} aria-hidden="true" />;
 }
 
-function readChatHistoryIncludesExternal(): boolean {
-  if (typeof window === "undefined") return false;
-  try {
-    return localStorage.getItem(CHAT_HISTORY_SOURCE_KEY) === "all";
-  } catch {
-    // coercion-ok: localStorage is optional browser persistence.
-    return false;
-  }
-}
-
 function DispatchChatsSection({
   onNavigate,
 }: {
@@ -697,12 +690,7 @@ function DispatchChatsSection({
 
   useEffect(() => {
     if (!historyPreferenceReady) return;
-    try {
-      localStorage.setItem(
-        CHAT_HISTORY_SOURCE_KEY,
-        includeExternal ? "all" : "local",
-      );
-    } catch {} // coercion-ok: localStorage is optional browser persistence.
+    writeChatHistoryIncludesExternal(includeExternal);
   }, [historyPreferenceReady, includeExternal]);
 
   function openThread(threadId: string, options?: { isNew?: boolean }) {
@@ -825,6 +813,7 @@ function DispatchChatFirstNav({
   onNewChat,
   onOpenApp,
   onRefreshApps,
+  utilityLinks,
 }: {
   brandName: ReactNode;
   brandIcon?: ReactNode;
@@ -842,19 +831,11 @@ function DispatchChatFirstNav({
   onNewChat?: (() => void) | undefined;
   onOpenApp?: ((app: ChatFirstAppItem) => void) | undefined;
   onRefreshApps?: (() => void) | undefined;
+  utilityLinks?: readonly AccountMenuUtilityLink[] | undefined;
 }) {
   const location = useLocation();
   const localPathname = localDispatchPath(location.pathname);
-  const [includeExternal, setIncludeExternal] = useState(false);
-  useEffect(() => {
-    setIncludeExternal(readChatHistoryIncludesExternal());
-  }, []);
-  const changeIncludeExternal = (next: boolean) => {
-    setIncludeExternal(next);
-    try {
-      localStorage.setItem(CHAT_HISTORY_SOURCE_KEY, next ? "all" : "local");
-    } catch {} // coercion-ok: localStorage is optional browser persistence.
-  };
+  const includeExternal = useChatHistoryIncludesExternal();
   const chats = useSidebarChats({
     routeThreadId: threadIdFromPath(localPathname),
     onNewChatRoute: localPathname === "/chat",
@@ -863,28 +844,6 @@ function DispatchChatFirstNav({
     onNavigate,
   });
   const appMarks = useChatAppMarks();
-  const t = useT();
-  const chatFirstCopy = useMemo(() => createDispatchChatFirstCopy(t), [t]);
-  const footerLinks = [
-    {
-      id: "integrations",
-      label: chatFirstCopy("integrations"),
-      to: dispatchNavLinkTarget("/admin/integrations"),
-      icon: <IconPlugConnected aria-hidden="true" />,
-    },
-    {
-      id: "scheduled",
-      label: chatFirstCopy("scheduled"),
-      to: dispatchNavLinkTarget("/admin/automations"),
-      icon: <IconClock aria-hidden="true" />,
-    },
-    {
-      id: "admin",
-      label: t("dispatch.nav.admin", { defaultValue: "Admin" }),
-      to: dispatchNavLinkTarget("/admin"),
-      icon: <IconShield aria-hidden="true" />,
-    },
-  ];
   return (
     <DispatchSidebar
       brandName={brandName}
@@ -925,10 +884,6 @@ function DispatchChatFirstNav({
       onTogglePinned={onTogglePinned}
       onRefreshApps={() => onRefreshApps?.()}
       navTarget={dispatchNavLinkTarget}
-      includeExternal={includeExternal}
-      onIncludeExternalChange={changeIncludeExternal}
-      footerLinks={footerLinks}
-      allAppsLabel={chatFirstCopy("allApps")}
       notifications={
         <NotificationsBell
           pollMs={30_000}
@@ -941,6 +896,7 @@ function DispatchChatFirstNav({
           compact
           reserveSpace
           currentAppId="dispatch"
+          utilityLinks={utilityLinks}
           className="dispatch-side-account"
         />
       }
@@ -988,6 +944,7 @@ export function NavContent({
         onNewChat={onChatFirstNewChat}
         onOpenApp={onChatFirstAppOpen}
         onRefreshApps={onChatFirstAppsRetry}
+        utilityLinks={extensions?.utilityLinks}
       />
     );
   }
@@ -1786,7 +1743,7 @@ function DispatchLayout({
   const persistChatFirstPane = useCallback(
     (pane: DispatchChatFirstPane | null) => {
       setChatFirstPane(pane);
-      void writeClientAppState(CHAT_FIRST_PANE_STATE_KEY, pane).catch(() => {
+      void setClientAppState(CHAT_FIRST_PANE_STATE_KEY, pane).catch(() => {
         setChatFirstNotice(
           "The app pane opened locally, but its focus could not be synced.",
         );

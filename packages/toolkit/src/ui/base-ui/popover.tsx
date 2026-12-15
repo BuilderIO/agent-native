@@ -58,6 +58,8 @@ type PopoverPopupProps = BasePopover.Popup.Props &
     container?: BasePopover.Portal.Props["container"];
     /** Keep the popup in the DOM while closed. */
     keepMounted?: boolean;
+    /** Hides the popup when its anchor is clipped. */
+    hideWhenDetached?: boolean;
     /** The panel's width: pixels, or a CSS length such as `var(--anchor-width)`. */
     width?: number | string;
   };
@@ -72,7 +74,15 @@ const PopoverPopup = React.forwardRef<HTMLDivElement, PopoverPopupProps>(
   (props, ref) => {
     const [
       attributes,
-      { className, container, keepMounted, width, style, ...rest },
+      {
+        className,
+        container,
+        hideWhenDetached,
+        keepMounted,
+        width,
+        style,
+        ...rest
+      },
     ] = splitProps(popoverPopupProps, props);
     const [positioner, popup] = splitPositionerProps(rest);
     const widthStyle =
@@ -94,6 +104,7 @@ const PopoverPopup = React.forwardRef<HTMLDivElement, PopoverPopupProps>(
       <PopoverPortal container={container} keepMounted={keepMounted}>
         <BasePopover.Positioner
           className="popover-positioner"
+          data-hide-when-detached={hideWhenDetached ? "" : undefined}
           align="center"
           sideOffset={4}
           {...positioner}

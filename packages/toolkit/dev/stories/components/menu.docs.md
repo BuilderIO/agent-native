@@ -1,6 +1,7 @@
 A menu groups commands that act on the same target. Use it for actions such as duplicating, locking, or exporting a layer.
 
 ```tsx
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import {
   Menu,
   MenuTrigger,
@@ -8,20 +9,27 @@ import {
   MenuItem,
   MenuCheckboxItem,
 } from "@agent-native/toolkit/ui/base-ui/menu";
-import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import { useState } from "react";
 
-<Menu>
-  <MenuTrigger render={<Button variant="surface" />}>Layer actions</MenuTrigger>
-  <MenuPopup>
-    <MenuItem onClick={duplicate}>Duplicate</MenuItem>
-    <MenuCheckboxItem checked={locked} onCheckedChange={setLocked}>
-      Locked
-    </MenuCheckboxItem>
-  </MenuPopup>
-</Menu>;
+export function MenuExample({ duplicate }: { duplicate: () => void }) {
+  const [locked, setLocked] = useState(false);
+  return (
+    <Menu>
+      <MenuTrigger render={<Button variant="surface" />}>
+        Layer actions
+      </MenuTrigger>
+      <MenuPopup>
+        <MenuItem onClick={duplicate}>Duplicate</MenuItem>
+        <MenuCheckboxItem checked={locked} onCheckedChange={setLocked}>
+          Locked
+        </MenuCheckboxItem>
+      </MenuPopup>
+    </Menu>
+  );
+}
 ```
 
-## Usage
+## Menu items and sizing
 
 - Use `MenuItem` for a command, `MenuCheckboxItem` for a flag, and `MenuRadioGroup` for mutually exclusive choices.
 - Use `MenuLinkItem` with an `href` for navigation. Pass `closeOnClick` to dismiss the menu after following the link.

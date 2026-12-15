@@ -23,6 +23,7 @@ import {
   readDesignPages,
 } from "../server/lib/design-pages.js";
 import { isHumanCaller, trackDesign } from "../server/lib/design-tracking.js";
+import { isDesignFirstPromptNoQuestionsEnabled } from "../server/lib/first-prompt-intake.js";
 import "../server/db/index.js";
 import { getDesignSchema } from "./get-design.schema.js";
 
@@ -102,14 +103,21 @@ function trackDesignView(
 
 export default defineAction({
   description:
-    "Get a design project by ID. Returns the full design data. By default, returns all associated files; pass `includeFileContent=false` for file metadata only, then pass a `fileId` to read just one file.",
+    "Read a design by ID. For large boards, pass `includeFileContent=false` for the file index, then pass `fileId` to read one file. Pass `includeDesignData=false` when you only need file data. By default, returns the board data and all associated files.",
   schema: getDesignSchema,
   readOnly: true,
   requiresAuth: false,
   publicAgent: { expose: true, readOnly: true, requiresAuth: true },
   http: { method: "GET" },
   run: async (
-    { id, fileId, includeFileContent, reviewPreview, reviewOrgId },
+    {
+      id,
+      fileId,
+      includeFileContent,
+      includeDesignData,
+      reviewPreview,
+      reviewOrgId,
+    },
     ctx,
   ) => {
     const db = getDb();
@@ -251,13 +259,17 @@ export default defineAction({
       description: row.description,
       projectType: row.projectType,
       liveCollaborationEnabled: row.liveCollaborationEnabled === true,
-      data: designDataForAccessRole(row.data ?? null, access.role, {
-        liveCollaborationEnabled: row.liveCollaborationEnabled === true,
-      }),
+      data:
+        includeDesignData === false
+          ? null
+          : designDataForAccessRole(row.data ?? null, access.role, {
+              liveCollaborationEnabled: row.liveCollaborationEnabled === true,
+            }),
       visibility: row.visibility,
       createdAt: row.createdAt,
       updatedAt: row.updatedAt,
       accessRole: access.role,
+      skipIntakeQuestions: isDesignFirstPromptNoQuestionsEnabled(),
       canPersistSource,
       files: files.map((f) => {
         const metadata = {

@@ -143,4 +143,23 @@ describe("ColorSlider", () => {
     fireEvent.pointerUp(document, { pointerId: 2, clientX: 150, clientY: 8 });
     expect(calls.filter((c) => c.startsWith("commit"))).toHaveLength(0);
   });
+
+  it("cancels a held drag on undo and keeps the chord from reaching the editor", async () => {
+    const onCancel = vi.fn();
+    const onWindowKeyDown = vi.fn();
+    window.addEventListener("keydown", onWindowKeyDown);
+    const { container } = render(
+      <ColorSlider channel="hue" label="Hue" value={0} onCancel={onCancel} />,
+    );
+    const control = container.querySelector(".color-slider-control");
+    if (!control) throw new Error("Missing slider control");
+    const thumb = await screen.findByRole("slider");
+    fireEvent.keyDown(thumb, { key: "z", metaKey: true });
+    expect(onCancel).not.toHaveBeenCalled();
+    fireEvent.pointerDown(control, { buttons: 1, pointerId: 3, button: 0 });
+    fireEvent.keyDown(thumb, { key: "z", metaKey: true });
+    window.removeEventListener("keydown", onWindowKeyDown);
+    expect(onCancel).toHaveBeenCalledTimes(1);
+    expect(onWindowKeyDown).toHaveBeenCalledTimes(1);
+  });
 });

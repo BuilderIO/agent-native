@@ -61,13 +61,16 @@ function textElement(fontSize: string): ElementInfo {
   };
 }
 
-function renderTypography(fontSize: string) {
+function renderTypography(
+  fontSize: string,
+  content: Pick<ElementInfo, "textContent" | "htmlContent"> = {},
+) {
   const onStyleChange = vi.fn<StyleChangeHandler>();
   act(() =>
     root.render(
       <TooltipProvider>
         <TypographyProperties
-          element={textElement(fontSize)}
+          element={{ ...textElement(fontSize), ...content }}
           onStyleChange={onStyleChange}
         />
       </TooltipProvider>,
@@ -80,13 +83,13 @@ function renderTypography(fontSize: string) {
   return { onStyleChange, input };
 }
 
-// oracle-change: ENG-14616 makes Size a token combobox; its chevron opens one list, which falls back to the type scale when the design has no font-size tokens.
+// oracle-change: ENG-14616 makes Size a token combobox; a click on the field opens its one list (the chevron is decoration), which falls back to the type scale when the design has no font-size tokens.
 function openSizes() {
-  const trigger = container.querySelector<HTMLButtonElement>(
-    "button[data-property-token-chevron]",
+  const input = container.querySelector<HTMLInputElement>(
+    'input[aria-label="editPanel.labels.size"]',
   );
-  if (!trigger) throw new Error("missing size list trigger");
-  act(() => trigger.click());
+  if (!input) throw new Error("missing size field");
+  act(() => input.click());
   return Array.from(document.querySelectorAll<HTMLElement>('[role="option"]'));
 }
 
@@ -253,51 +256,65 @@ describe("typography font size field", () => {
   });
 });
 
-describe("Text resize mode on several layers", () => {
-  it.each([
-    [
-      "differing widths",
-      { width: MIXED_VALUE, height: "20px" },
-      "editPanel.textResize.autoHeight",
-      { height: "auto", whiteSpace: "normal" },
-    ],
-    [
-      "auto widths",
-      { width: "auto", height: "auto" },
-      "editPanel.textResize.fixed",
-      { whiteSpace: "normal" },
-    ],
-  ])(
-    "leaves each layer its own width with %s",
-    (_name, size, mode, expected) => {
-      const onStylesChange = vi.fn();
-      const element = textElement("16px");
-      act(() =>
-        root.render(
-          <TooltipProvider>
-            <TypographyProperties
-              element={{
-                ...element,
-                computedStyles: { ...element.computedStyles, ...size },
-              }}
-              onStyleChange={vi.fn()}
-              onStylesChange={onStylesChange}
-              isMultiSelection
-            />
-          </TooltipProvider>,
-        ),
+// oracle-change: the Basics/Details tabs became one Formatting settings dialog, so the tab test is replaced by one that covers every row
+// oracle-change: Alignment lives in the inspector only, so the dialog no longer has its row
+// oracle-change: the Keep words toggle became the Word break and Overflow wrap segments, Whitespace is its own select, and Text box moved to the Layout section
+describe("Formatting dialog", () => {
+  it("stacks every row in one dialog and writes case, word break and overflow wrap", async () => {
+    const { onStyleChange } = renderTypography("18px", {
+      textContent: "Forms inMotion",
+      htmlContent: "Forms in<br><em>Motion</em>",
+    });
+    function control(selector: string) {
+      const node = document.querySelector<HTMLElement>(selector);
+      if (!node) throw new Error(`Missing typography control: ${selector}`);
+      return node;
+    }
+    const trigger = control('[aria-label="editPanel.typographyDetails.label"]');
+    await act(async () => trigger.click());
+    const dialog = control('[role="dialog"]');
+    expect(dialog.querySelector('[role="tablist"]')).toBeNull();
+    expect(dialog.textContent).toContain("Forms in Motion");
+    for (const row of [
+      "caseLabel",
+      "decorationLabel",
+      "wrapLabel",
+      "whiteSpaceLabel",
+      "wordBreakLabel",
+      "overflowWrapLabel",
+      "truncation",
+    ]) {
+      expect(dialog.textContent).toContain(
+        `editPanel.typographyDetails.${row}`,
       );
-      const click = (label: string) => {
-        const button = document.querySelector<HTMLButtonElement>(
-          `button[aria-label="${label}"]`,
-        );
-        if (!button) throw new Error(`missing button: ${label}`);
-        act(() => button.click());
-      };
-      click("editPanel.typographyDetails.label");
-      click(mode);
-
-      expect(onStylesChange.mock.calls[0]?.[0]).toEqual(expected);
-    },
-  );
+    }
+    expect(onStyleChange).not.toHaveBeenCalled();
+    act(() => control('[aria-label="editPanel.textCases.uppercase"]').click());
+    expect(onStyleChange).toHaveBeenLastCalledWith(
+      "textTransform",
+      "uppercase",
+    );
+    async function choose(labelKey: string, optionKey: string) {
+      const label = Array.from(
+        dialog.querySelectorAll<HTMLElement>("span[id]"),
+      ).find(
+        (node) =>
+          node.textContent === `editPanel.typographyDetails.${labelKey}`,
+      );
+      if (!label) throw new Error(`Missing row label: ${labelKey}`);
+      const group = control(`[aria-labelledby="${label.id}"]`);
+      const option = Array.from(
+        group.querySelectorAll<HTMLElement>("button"),
+      ).find(
+        (node) =>
+          node.textContent === `editPanel.typographyDetails.${optionKey}`,
+      );
+      if (!option) throw new Error(`Missing option: ${optionKey}`);
+      await act(async () => option.click());
+    }
+    await choose("wordBreakLabel", "wordBreak.keep-all");
+    expect(onStyleChange).toHaveBeenLastCalledWith("wordBreak", "keep-all");
+    await choose("overflowWrapLabel", "overflowWrap.anywhere");
+    expect(onStyleChange).toHaveBeenLastCalledWith("overflowWrap", "anywhere");
+  });
 });

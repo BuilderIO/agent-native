@@ -175,6 +175,16 @@ async function handleGoogleSignInCallback(
       );
     }
 
+    if (state.handoffScheme) {
+      // The system browser finished consent and Desktop reopened this callback in its own view,
+      // so the session cookie is already set here: go back to the app, not the legacy deep-link page.
+      return oauthCallbackResponse(
+        event,
+        email,
+        state.returnUrl ? { returnUrl: state.returnUrl } : {},
+      );
+    }
+
     return oauthCallbackResponse(event, email, {
       sessionToken,
       desktop,

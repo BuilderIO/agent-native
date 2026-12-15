@@ -8,7 +8,10 @@ import {
 } from "../../../../scripts/guard-no-new-read-app-views.js";
 import {
   LOAD_TIMEOUT_MS,
+  catalogBaselineForApps,
+  catalogTemplateScope,
   loadAppCatalogs,
+  templateIdsWithAgentChat,
   readActionsOpeningWholeApp,
   type AppCatalog,
 } from "./advertised-catalog.harness.js";
@@ -34,7 +37,15 @@ describe("read-only actions show a piece of the app or nothing", () => {
     apps = await loadAppCatalogs();
   }, LOAD_TIMEOUT_MS);
 
-  it("finds every app's catalog", () => {
+  it("finds every eligible app's catalog", () => {
+    expect(apps.map((app) => app.appId)).toEqual(templateIdsWithAgentChat());
+  });
+
+  it("finds the full app catalog inventory", ({ skip }) => {
+    skip(
+      catalogTemplateScope.isScoped,
+      "The full catalog count requires an unscoped run",
+    );
     expect(apps.length).toBeGreaterThan(10);
   });
 
@@ -59,7 +70,11 @@ describe("read-only actions show a piece of the app or nothing", () => {
 
   it("keeps the baseline limited to read-only actions that still open the whole app", () => {
     const opening = openingIds();
-    const stale = Object.entries(VIEWS).flatMap(([section, names]) =>
+    const baseline = catalogBaselineForApps(
+      VIEWS,
+      apps.map((app) => app.appId),
+    );
+    const stale = Object.entries(baseline).flatMap(([section, names]) =>
       names
         .filter((name) => !opening.has(`${section}/${name}`))
         .map((name) => `${section}/${name}`),

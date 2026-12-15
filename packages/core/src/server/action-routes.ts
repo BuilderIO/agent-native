@@ -48,6 +48,7 @@ import { assertActionAccess } from "../authorization/check-action.js";
 import { isTransientDatabaseError } from "../db/client.js";
 import { declaresFeatureFlagDelegation } from "../feature-flags/a2a-action-route.js";
 import { isFeatureFlagAdminEmail } from "../feature-flags/permissions.js";
+import { parseRequestLocale } from "../localization/shared.js";
 import { mcpCallAttribution } from "../mcp/call-attribution.js";
 import {
   hasForbiddenOrgScope,
@@ -180,6 +181,7 @@ import {
   registerAuthPublicPaths,
 } from "./auth.js";
 import { getH3App } from "./framework-request-handler.js";
+import { ensureActionEntryLoaded } from "./lazy-actions.js";
 import { isDirectLoopbackRequest } from "./loopback.js";
 import {
   getVerifiedMcpCredentialFromEvent,
@@ -408,7 +410,7 @@ function handleOptionsRequest(event: any): string {
       corsAllowHeadersFor(
         getHeader(event, "access-control-request-headers"),
         cors.credentials
-          ? `Content-Type,Authorization,X-Requested-With,X-Request-Source,X-Content-Save-Origin,X-Agent-Native-Browser-Tab,X-Agent-Native-CSRF,X-User-Timezone,X-Agent-Native-Session-Id,X-Agent-Native-Client-Platform,X-Agent-Native-Tool-Bridge,X-Agent-Native-Tool-Id,X-Agent-Native-Frontend,X-Agent-Native-Interactive,X-Agent-Native-Client-Compatibility,X-Agent-Native-Build-Id,${EMBED_TARGET_HEADER}`
+          ? `Content-Type,Authorization,X-Requested-With,X-Request-Source,X-Content-Save-Origin,X-Agent-Native-Browser-Tab,X-Agent-Native-CSRF,X-User-Timezone,X-User-Locale,X-Agent-Native-Session-Id,X-Agent-Native-Client-Platform,X-Agent-Native-Tool-Bridge,X-Agent-Native-Tool-Id,X-Agent-Native-Frontend,X-Agent-Native-Interactive,X-Agent-Native-Client-Compatibility,X-Agent-Native-Build-Id,${EMBED_TARGET_HEADER}`
           : `${MCP_EMBED_CORS_ALLOW_HEADERS},X-Agent-Native-Tool-Bridge,X-Agent-Native-Tool-Id,X-Agent-Native-Frontend,X-Agent-Native-Interactive,X-Agent-Native-Client-Compatibility,X-Agent-Native-Build-Id`,
       ),
     );
@@ -1433,6 +1435,7 @@ function mountActionRoutesInternal(
         }
         if (privateScope !== undefined && !orgId) orgScope = "personal";
         const timezone = readTimezoneHeader(event);
+        const locale = parseRequestLocale(getHeader(event, "x-user-locale"));
         const browserSessionId = readBrowserSessionIdHeader(event);
         const clientPlatform = readAnalyticsClientPlatformHeader(event);
         const isSyntheticTraffic = readSyntheticTrafficHeader(event);
@@ -1451,6 +1454,7 @@ function mountActionRoutesInternal(
         const verifiedServiceIdentity =
           getVerifiedServiceIdentityFromEvent(event);
 
+        await ensureActionEntryLoaded(entry);
         const requestId = getHttpRequestTelemetryId(event);
         return runWithRequestContext(
           {
@@ -1482,6 +1486,7 @@ function mountActionRoutesInternal(
               ? { capabilitySessionId: embedSession.sessionId }
               : {}),
             timezone,
+            ...(locale ? { locale } : {}),
             browserSessionId,
             clientPlatform,
             ...(browserTabId || requestWaitUntil

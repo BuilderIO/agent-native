@@ -6,7 +6,7 @@ import {
   CalloutIcon,
   CalloutText,
 } from "@agent-native/toolkit/ui/base-ui/callout";
-import { IconAlertTriangle } from "@tabler/icons-react";
+import { ExclamationTriangleIcon } from "@radix-ui/react-icons";
 
 export function QueryErrorState({
   onRetry,
@@ -20,7 +20,7 @@ export function QueryErrorState({
   return (
     <Callout color="warning" role="alert">
       <CalloutIcon>
-        <IconAlertTriangle />
+        <ExclamationTriangleIcon />
       </CalloutIcon>
       <CalloutText>{t("common.genericError")}</CalloutText>
       <CalloutActions>

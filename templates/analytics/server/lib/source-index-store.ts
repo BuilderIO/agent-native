@@ -388,7 +388,7 @@ export function sourceIndexDictionaryEntries(
       sourceIndexFreshnessUnknown: entryFreshness === null,
       sourceIndex: true,
       approved: false,
-      aiGenerated: true,
+      aiGenerated: entry.sourceKind !== "dbt",
     };
   });
 }

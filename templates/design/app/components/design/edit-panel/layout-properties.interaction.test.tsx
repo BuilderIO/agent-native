@@ -34,10 +34,8 @@ vi.mock("@agent-native/toolkit/ui/base-ui/tooltip", () => ({
 
 import type { ElementInfo } from "../types";
 import { isContainerElement } from "./element-classification";
-import {
-  LayoutContextProperties,
-  LayoutGuideProperties,
-} from "./layout-properties";
+import { LayoutGuideProperties } from "./layout-guide-properties";
+import { LayoutContextProperties } from "./layout-properties";
 import { LayoutSection } from "./layout-section";
 
 function InspectorLayout(
@@ -914,8 +912,15 @@ describe("LayoutContextProperties interactions", () => {
       );
     });
 
-    const section = container.querySelector(
-      "section.design-property-inspector-section",
+    // oracle-change: Position now comes first, so find the Layout section by its title
+    const section = [
+      ...container.querySelectorAll(
+        "section.design-property-inspector-section",
+      ),
+    ].find(
+      (candidate) =>
+        candidate.querySelector(".inspector-section-header h3")?.textContent ===
+        "editPanel.sections.layout",
     );
     const heading = section?.querySelector(".inspector-section-header h3");
     expect(heading?.textContent).toBe("editPanel.sections.layout");
@@ -964,7 +969,7 @@ describe("LayoutContextProperties interactions", () => {
 
     await act(async () => {
       root.render(
-        <LayoutGuideProperties element={element} onStyleChange={vi.fn()} />,
+        <LayoutGuideProperties element={element} onStylesChange={vi.fn()} />,
       );
     });
 

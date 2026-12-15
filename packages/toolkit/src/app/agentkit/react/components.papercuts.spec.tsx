@@ -828,16 +828,13 @@ describe("Activity and task rows", () => {
     expect(
       summary?.querySelector(".agentkit-activities-failed")?.textContent,
     ).toBe(", 1 failed");
-    // The failure reads in place, as its own line with its short reason.
     const failure = container.querySelector<HTMLElement>(
       '.agentkit-work-group[data-failed="true"]',
     );
     expect(
       failure?.querySelector(".agentkit-work-group-label")?.textContent,
     ).toBe("1 failed");
-    expect(
-      failure?.querySelector(".agentkit-work-failure-reason")?.textContent,
-    ).toBe("ENOENT: no such file or directory, open 'missing.ts'");
+    expect(failure?.querySelector(".agentkit-work-failure-reason")).toBeNull();
     expect(
       failure?.querySelector(
         ".agentkit-disclosure-icon-slot .tabler-icon-alert-triangle",

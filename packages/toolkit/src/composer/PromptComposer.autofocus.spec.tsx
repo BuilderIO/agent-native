@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 
+import { waitFor } from "@testing-library/react";
 import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -91,11 +92,8 @@ describe("autoFocus", () => {
     await render(composerRef);
     expect(document.activeElement).not.toBe(editor());
 
-    firstRunGate.update(false);
-    await act(async () => {
-      await new Promise((resolve) => setTimeout(resolve, 100));
-    });
-    expect(document.activeElement).toBe(editor());
+    await act(async () => firstRunGate.update(false));
+    await waitFor(() => expect(document.activeElement).toBe(editor()));
   });
 
   it("runs the cleanup a callback ref returns", async () => {

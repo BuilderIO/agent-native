@@ -218,6 +218,7 @@ function BuilderCreditMeter({
       enabled: Boolean(org?.email),
       staleTime: 30_000,
       refetchInterval: 60_000,
+      priority: "low",
       // The 60s poll is the retry; retrying a Builder outage multiplies it.
       retry: false,
     },

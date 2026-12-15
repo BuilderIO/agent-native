@@ -20,10 +20,14 @@ import {
   type QaEmailLinkFailureStage,
   type SignInStage,
 } from "./qa-email-link.ts";
-import { runQaHistoryNavigation } from "./qa-history-navigation.ts";
+import {
+  runQaHistoryNavigation,
+  waitForQaUrl,
+} from "./qa-history-navigation.ts";
 import {
   assertReadOnlyQaTarget,
   allowsReadOnlyQaRequest,
+  resolveReadOnlyQaPath,
 } from "./qa-read-only.ts";
 import { runSharedObject } from "./qa-shared-object.ts";
 import { validateSharedObjectTarget } from "./qa-shared-target.ts";
@@ -513,8 +517,9 @@ async function runStep(page: Page, step: Step): Promise<void> {
   }
   const s = interpolate(step);
   if ("goto" in s) {
+    const gotoPath = s.goto.startsWith("/") ? s.goto : `/${s.goto}`;
     await page.goto(
-      `${appBase}${s.goto.startsWith("/") ? s.goto : `/${s.goto}`}`,
+      `${appBase}${readOnlyMode ? resolveReadOnlyQaPath(target, gotoPath) : gotoPath}`,
       {
         waitUntil: "domcontentloaded",
         timeout: 60_000,
@@ -530,10 +535,7 @@ async function runStep(page: Page, step: Step): Promise<void> {
     await repeatSignIn(page);
   } else if ("reload" in s)
     await page.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
-  else if ("expectUrl" in s)
-    await page.waitForURL((url) => url.href.includes(s.expectUrl), {
-      timeout: 20_000,
-    });
+  else if ("expectUrl" in s) await waitForQaUrl(page, target.app, s.expectUrl);
   else if ("fill" in s)
     await page.locator(s.fill).first().fill(s.value, { timeout: 20_000 });
   else if ("expectText" in s)
@@ -785,10 +787,13 @@ async function main() {
     identityVerified = true;
     signingIn = false;
     await timed("open app", async () => {
-      await page.goto(`${appBase}${target.path ?? "/"}`, {
-        waitUntil: "domcontentloaded",
-        timeout: 60_000,
-      });
+      await page.goto(
+        `${appBase}${readOnlyMode ? resolveReadOnlyQaPath(target, target.path) : (target.path ?? "/")}`,
+        {
+          waitUntil: "domcontentloaded",
+          timeout: 60_000,
+        },
+      );
       await page
         .waitForLoadState("networkidle", { timeout: 20_000 })
         .catch(() => undefined);

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { Button } from "@/components/ui/button";
+import { isCommentKeyUsed, newCommentKey } from "@/lib/comment-key";
 import { cn } from "@/lib/utils";
 
 import { COMMENT_ACCESS_TOKEN_HEADER } from "../../../shared/comment-access";
@@ -44,6 +45,7 @@ type AddCommentVars = {
   recordingId: string;
   content: string;
   videoTimestampMs: number;
+  idempotencyKey: string;
 };
 
 type FailedSend = { key: number; vars: AddCommentVars };
@@ -98,6 +100,7 @@ export function TimestampedCommentBar({
   const [failed, setFailed] = useState(false);
   const [failedSends, setFailedSends] = useState<FailedSend[]>([]);
   const failedSendKeyRef = useRef(0);
+  const unsentRef = useRef<AddCommentVars | null>(null);
   // Every mutate() posts again, and isPending reaches render a tick late.
   const sendingRef = useRef(false);
   const addComment = useActionMutation("add-comment", {
@@ -112,7 +115,8 @@ export function TimestampedCommentBar({
         );
       }
     },
-    onError: () => {
+    onError: (error) => {
+      if (isCommentKeyUsed(error)) return;
       refusedCommentAccessTokenRef.current = commentAccessTokenRef.current;
     },
     onSettled: () => {
@@ -125,9 +129,22 @@ export function TimestampedCommentBar({
     if (!content || sendingRef.current) return;
     sendingRef.current = true;
     setFailed(false);
-    const vars = { recordingId, content, videoTimestampMs: atMs };
+    const unsent = unsentRef.current;
+    const vars =
+      unsent?.recordingId === recordingId &&
+      unsent.content === content &&
+      unsent.videoTimestampMs === atMs
+        ? unsent
+        : {
+            recordingId,
+            content,
+            videoTimestampMs: atMs,
+            idempotencyKey: newCommentKey(),
+          };
+    unsentRef.current = vars;
     addComment.mutate(vars, {
       onSuccess: () => {
+        if (unsentRef.current === vars) unsentRef.current = null;
         onAdded?.();
         // The textarea stays editable while this sends, so newer text is
         // the next draft, not this posted one.
@@ -137,11 +154,20 @@ export function TimestampedCommentBar({
       },
       // Newer text keeps the composer, so this one waits beside it, at the
       // time it was written for.
-      onError: () => {
+      onError: (error) => {
+        if (isCommentKeyUsed(error)) {
+          if (unsentRef.current === vars) unsentRef.current = null;
+          onAdded?.();
+          if (draftRef.current.trim() !== content) return;
+          setDraft("");
+          onClose();
+          return;
+        }
         if (draftRef.current.trim() === content) {
           setFailed(true);
           return;
         }
+        if (unsentRef.current === vars) unsentRef.current = null;
         failedSendKeyRef.current += 1;
         const failedSend = { key: failedSendKeyRef.current, vars };
         setFailedSends((list) => [...list, failedSend]);
@@ -155,10 +181,14 @@ export function TimestampedCommentBar({
   const retry = (failedSend: FailedSend) => {
     if (sendingRef.current) return;
     sendingRef.current = true;
+    const posted = () => {
+      onAdded?.();
+      dropFailedSend(failedSend);
+    };
     addComment.mutate(failedSend.vars, {
-      onSuccess: () => {
-        onAdded?.();
-        dropFailedSend(failedSend);
+      onSuccess: posted,
+      onError: (error) => {
+        if (isCommentKeyUsed(error)) posted();
       },
     });
   };

@@ -1,0 +1,53 @@
+---
+title: "Design Harness"
+description: "`@agent-native/core/design-harness`가 제공하는 스타일 프리셋, 계획 스키마, 가이드, 페이지 내 렌더링 검사."
+---
+
+# Design Harness
+
+`@agent-native/core/design-harness`는 Design 앱이 화면을 생성할 때 사용하는 계획 및 검증 구성 요소를 모아 둔 패키지입니다. 63개의 스타일 프리셋, 브리프에서 스타일을 고르는 선택기, 주제별 가이드, Diverge 방향, 페이지 내 렌더링 검사기가 들어 있습니다. HTML 화면을 작성하는 모든 에이전트가 가져다 쓸 수 있습니다. 진입점은 순수한 데이터와 함수로만 이루어져 있고 의존성은 `zod` 하나뿐이므로, 데이터베이스, 서버, 액션 런타임 없이도 모든 Node 서비스나 브라우저 번들에서 실행됩니다.
+
+## 스타일
+
+`listStyles()`는 모든 프리셋에 대해 `{ id, name, composition }`을 반환합니다. `getStyle(id)`는 프리셋의 기본값과 각 역할의 옵션을 반환합니다. `getStyle(id, params)`는 스타일을 CSS 사용자 지정 속성으로 해석합니다. 프리셋의 기본값을 그대로 사용하려면 `{}`를 전달하세요.
+
+```ts
+import { getStyle, listStyles } from "@agent-native/core/design-harness";
+
+listStyles().length; // 63
+const style = getStyle("signal-board", { palette: "cobalt" });
+style.tokens["--color-primary"]; // palette, font, radius and shadow tokens
+style.imagery; // image direction for the selected imagery role
+```
+
+`params`로 `palette`, `typography`, `corners`, `depth`, `imagery`를 재정의할 수 있습니다. 알 수 없는 스타일 ID, 알 수 없는 키, 각 역할의 옵션을 벗어난 값은 오류를 발생시키므로, 외부 호출자의 입력으로 임의의 CSS를 주입할 수 없습니다.
+
+## 브리프에서 스타일 고르기
+
+`chooseDesignStyle(visualIntent, guides)`는 `visualIntent`(`layout`, `tone`, 선택 사항인 `colors`)를 하나의 해석된 스타일에 대응시킵니다. `visualIntent`가 없으면 가이드가 레이아웃을 고릅니다. 모델에게 `visualIntent`를 요청하고, 프리셋 선택은 이 함수에 맡기세요.
+
+## 스키마
+
+계획 및 스타일 스키마는 도구의 입력 또는 출력 스키마로 사용할 수 있도록 내보내집니다. `visualIntentSchema`, `guideIdSchema`, `styleIdSchema`, `styleParamsSchema`, `styleSummarySchema`, `styleOptionsSchema`, `resolvedStyleSchema`, `captureTarget`, `captureWidth`, `captureHeight`.
+
+## 가이드와 Diverge
+
+`designGuides`는 `guideIdSchema`의 각 값을 `charts`, `mobile`, `interaction` 같은 해당 주제의 짧은 안내에 대응시킵니다. 이 텍스트에는 제품 도구 이름이 들어 있지 않습니다. 어떤 항목에 대해 자체 도구를 가진 호스트(예: Design의 `edit` 및 `multi-screen` 안내)는 `designGuides`를 펼쳐서 해당 항목을 교체할 수 있습니다.
+
+`experimentDirection(planningStep?)`는 하나의 생성 요청에 대한 Diverge 지침을 반환합니다. `planningStep`은 호스트의 계획 호출을 지칭하는 선택적 텍스트이며, `direction`과 `outline`을 채우는 문장 앞에 삽입됩니다.
+
+## 렌더링 검사
+
+`collectPageDiagnostics(targetNodeIds)`는 렌더링된 페이지 안에서 실행되며, 잘린 텍스트, 가로 및 컨테이너 오버플로, 대비가 낮은 텍스트, 깨진 이미지, 크기가 0이거나 화면 밖에 있는 텍스트, 각 대상의 경계를 보고합니다. 대상은 `data-agent-native-node-id` 또는 `id`로 해석됩니다. 이 함수 자체를 Playwright 또는 Puppeteer의 `page.evaluate`에 전달하면 페이지 안으로 직렬화됩니다.
+
+```ts
+import { collectPageDiagnostics } from "@agent-native/core/design-harness";
+
+const diagnostics = await page.evaluate(collectPageDiagnostics, ["hero"]);
+```
+
+대비는 페이지가 실제로 그리는 색으로 측정됩니다. 반투명 색, CSS `opacity`, 모든 CSS 색 공간은 조상 요소 체인을 따라 합성됩니다. 배경 이미지나 그라디언트가 비쳐 보이거나 색을 해석할 수 없어 대비를 측정할 수 없는 텍스트는 통과로 처리되지 않고, `reason`이 `background-image` 또는 `unresolved-color`인 항목으로 `unmeasuredContrastText`에 나열됩니다.
+
+esbuild의 `keepNames`로 함수 이름을 유지하는 번들러(예: `tsx`)는 직렬화된 소스에 `__name()` 호출을 삽입합니다. 평가하기 전에 페이지에서 `globalThis.__name ??= (fn) => fn`을 정의하세요. 예를 들어 `page.addInitScript`를 사용합니다.
+
+`verificationTarget(fileId, width, height, breakpoints, fixed)`는 스크린샷 한도 안에서 캡처 너비와 높이를 제안합니다. 캔버스가 그 한도를 벗어나면 `manualReview` 메모를 반환합니다.

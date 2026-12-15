@@ -59,7 +59,7 @@ const { abortRunAndTurnDurably, startRun } = await import("./run-manager.js");
 const errorCapture = await import("../server/capture-error.js");
 
 beforeAll(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   await ensureRunTables();
 });
 

@@ -5,6 +5,7 @@ Set `side` on `Drawer`. The root coordinates the placement and swipe direction. 
 For a form, keep the drawer open until submission succeeds. A Save button in `DrawerFooter` can reference the form by ID. Use `DrawerClose` for Cancel. Both `DrawerHeader` and `DrawerFooter` accept a custom element through `render`. [Try the drawer form](?path=/story/components-drawer--playground)
 
 ```tsx
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import {
   Drawer,
   DrawerTrigger,
@@ -14,7 +15,6 @@ import {
   DrawerFooter,
   DrawerClose,
 } from "@agent-native/toolkit/ui/base-ui/drawer";
-import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 
 export function FrameHistory() {
   return (

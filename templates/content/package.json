@@ -84,7 +84,7 @@
     "y-protocols": "catalog:",
     "yaml": "^2.9.0",
     "yjs": "catalog:",
-    "zod": "^4.3.6"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@radix-ui/react-dialog": "catalog:",

@@ -215,12 +215,12 @@ export const Playground: Story = {
 /** The highlighted row in each variant and color, then in high contrast. */
 export const Variants: Story = {
   render: () => (
-    <div className="flex flex-col gap-6 p-8">
+    <div className="grid gap-6 p-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr))]">
       {[false, true].map((highContrast) =>
         menuPopupProps.variant.values.map((variant) => (
           <div
             key={`${variant}-${String(highContrast)}`}
-            className="flex flex-wrap items-start gap-4"
+            className="flex flex-wrap items-start gap-2"
           >
             {COLORS.map((color) => (
               <HighlightSample
@@ -230,7 +230,7 @@ export const Variants: Story = {
                 highContrast={highContrast}
               />
             ))}
-            <span className="text-xs text-fg-muted">
+            <span className="order-first w-full text-xs text-fg-muted">
               {variant}
               {highContrast ? ", high contrast" : ""}
             </span>
@@ -338,7 +338,7 @@ export const Overflow: Story = {
   render: () => (
     <div className="flex h-72 items-start p-8">
       <Menu open modal={false} onOpenChange={() => {}}>
-        <MenuTrigger render={trigger}>Mode</MenuTrigger>
+        <MenuTrigger render={trigger}>Blend mode</MenuTrigger>
         <MenuPopup
           size="sm"
           finalFocus={false}
@@ -346,8 +346,25 @@ export const Overflow: Story = {
             { "--menu-compact-max-height": "12rem" } as React.CSSProperties
           }
         >
-          {Array.from({ length: 24 }, (_, index) => (
-            <MenuItem key={index}>Row {index + 1}</MenuItem>
+          {[
+            "Normal",
+            "Darken",
+            "Multiply",
+            "Color burn",
+            "Lighten",
+            "Screen",
+            "Color dodge",
+            "Overlay",
+            "Soft light",
+            "Hard light",
+            "Difference",
+            "Exclusion",
+            "Hue",
+            "Saturation",
+            "Color",
+            "Luminosity",
+          ].map((mode) => (
+            <MenuItem key={mode}>{mode}</MenuItem>
           ))}
         </MenuPopup>
       </Menu>
@@ -421,6 +438,8 @@ export const Interactive: Story = {
     await waitFor(() => expect(pdf).not.toBeInTheDocument());
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(trigger).toHaveFocus());
+    await userEvent.keyboard("{ArrowDown}");
+    await waitFor(() => expect(page.getByRole("menu")).toBeVisible());
   },
 };
 
@@ -457,6 +476,10 @@ export const TabFromSubmenu: Story = {
       ).toHaveFocus(),
     );
     await waitFor(() => expect(page.queryByRole("menu")).toBeNull());
+    await userEvent.click(trigger);
+    await waitFor(() =>
+      expect(page.getByRole("menuitem", { name: "Export" })).toBeVisible(),
+    );
   },
 };
 
@@ -498,5 +521,7 @@ export const Links: Story = {
     );
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(trigger).toHaveFocus());
+    await userEvent.keyboard("{ArrowDown}");
+    await waitFor(() => expect(page.getByRole("menu")).toBeVisible());
   },
 };

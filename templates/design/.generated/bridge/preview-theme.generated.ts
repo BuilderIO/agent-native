@@ -132,6 +132,8 @@ export const previewThemeBridgeScript: string = `"use strict";
     var originalMedia = /* @__PURE__ */ new WeakMap();
     var rootBefore = null;
     var darkAttributeNames = [];
+    var prefersDarkStyles = false;
+    var authored = "light";
     var lastReport = "";
     var nativeMatchMedia = window.matchMedia ? window.matchMedia.bind(window) : null;
     function visitMediaList(list) {
@@ -247,15 +249,28 @@ export const previewThemeBridgeScript: string = `"use strict";
     function measureDarkStyles() {
       var scan = scanStyles();
       darkAttributeNames = findDarkAttributeNames(scan.css);
-      var support = detectDarkStyleSupport({
+      var result = detectDarkStyleSupport({
         css: scan.css,
         html: classSample(),
         unreadableStylesheets: scan.unreadable,
         // Sheets that have not loaded yet are not in document.styleSheets, so
         // an empty result before the document settles proves nothing.
         truncated: scan.truncated || document.readyState !== "complete"
-      }).support;
-      return support;
+      });
+      prefersDarkStyles = result.signals.indexOf("prefers-color-scheme") !== -1;
+      return result.support;
+    }
+    function readAuthoredScheme() {
+      var root = document.documentElement;
+      if (root.classList.contains("dark")) return "dark";
+      var dark = darkAttributeNames.concat(["data-theme"]).some(function(name) {
+        return root.getAttribute(name) === "dark";
+      });
+      if (dark) return "dark";
+      if (prefersDarkStyles && nativeMatchMedia && nativeMatchMedia("(prefers-color-scheme: dark)").matches) {
+        return "dark";
+      }
+      return "light";
     }
     function applyRoot() {
       var root = document.documentElement;
@@ -413,6 +428,7 @@ export const previewThemeBridgeScript: string = `"use strict";
       var message = {
         type: STATE_MESSAGE,
         scheme: forced,
+        authored,
         darkStyles
       };
       var serialized = JSON.stringify(message);
@@ -425,10 +441,17 @@ export const previewThemeBridgeScript: string = `"use strict";
       }
     }
     var darkStyles = "unknown";
+    var browserDark = nativeMatchMedia ? nativeMatchMedia("(prefers-color-scheme: dark)") : null;
+    browserDark?.addEventListener("change", function() {
+      if (forced) return;
+      authored = readAuthoredScheme();
+      report();
+    });
     function sync() {
       rewriteStylesheets();
       darkStyles = measureDarkStyles();
       applyRoot();
+      if (!forced) authored = readAuthoredScheme();
       notifyMatchMedia();
       report();
     }

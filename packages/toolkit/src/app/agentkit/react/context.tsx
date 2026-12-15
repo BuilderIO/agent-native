@@ -335,6 +335,7 @@ export interface AgentKitLabels {
   questionOwnResponse: string;
   questionAnswer: string;
   questionSkip: string;
+  questionBack?: string;
   questionNext: string;
   questionSend: string;
   questionRecommended: string;
@@ -469,6 +470,11 @@ export interface AgentKitLabels {
   codeBlockLanguage: string;
   table: string;
   runStopped: string;
+  runPeerBlocked: string;
+  runPeerBlockedHint: string;
+  runFailureDetails: string;
+  callPeerTool: string;
+  toolNotRun: string;
   responseReady: string;
   responseFailed: string;
   waitingForApproval: string;
@@ -594,6 +600,7 @@ export const defaultAgentKitLabels: ResolvedAgentKitLabels = {
   questionOwnResponse: "Or write your own response",
   questionAnswer: "Write your answer",
   questionSkip: "Skip",
+  questionBack: "Back",
   questionNext: "Next",
   questionSend: "Send",
   questionRecommended: "Recommended",
@@ -723,6 +730,12 @@ export const defaultAgentKitLabels: ResolvedAgentKitLabels = {
   codeBlockLanguage: "{{language}} code",
   table: "Table",
   runStopped: "Stopped",
+  runPeerBlocked: "Peer connection blocked",
+  runPeerBlockedHint:
+    "Network policy blocked the peer agent’s configured address. A workspace administrator can review the connection.",
+  runFailureDetails: "Details",
+  callPeerTool: "Call {{agent}}",
+  toolNotRun: "Not run",
   responseReady: "Response ready",
   responseFailed: "Response failed",
   waitingForApproval: "Waiting for approval",
@@ -856,6 +869,7 @@ export interface AgentKitThreadLoadState {
 }
 
 export interface ResolvedAgentKitLabels extends AgentKitLabels {
+  questionBack: string;
   toolInput: string;
   toolResult: string;
   queueSendNow: string;
@@ -1038,6 +1052,7 @@ export function AgentKitProvider({
     () => ({
       ...defaultAgentKitLabels,
       ...labels,
+      questionBack: labels?.questionBack ?? defaultAgentKitLabels.questionBack,
       toolInput: labels?.toolInput ?? defaultAgentKitLabels.toolInput,
       toolResult: labels?.toolResult ?? defaultAgentKitLabels.toolResult,
       queueSteer:

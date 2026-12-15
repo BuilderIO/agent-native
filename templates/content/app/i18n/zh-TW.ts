@@ -89,6 +89,12 @@ const comments = {
   suggestionRemoveText: "刪除「{{text}}」",
   suggestionAddParagraph: "新增段落「{{text}}」",
   suggestionRemoveParagraph: "刪除段落「{{text}}」",
+  suggestionFormat: "設定「{{text}}」的格式：{{formats}}",
+  suggestionRemoveFormat: "清除「{{text}}」的格式：{{formats}}",
+  suggestionAddLineBreak: "在「{{text}}」後新增換行",
+  suggestionRemoveLineBreak: "刪除「{{text}}」後的換行",
+  suggestionAddParagraphBreak: "在「{{text}}」後另起一段",
+  suggestionRemoveParagraphBreak: "將「{{text}}」與下一段合併",
   suggestionDetails: "建議詳細資料",
   typeFilter: "類型",
   statusFilter: "狀態",
@@ -371,6 +377,12 @@ const overrides = {
     labSubItems: "子項目",
     labSubItemsDescription:
       "在表格和清單檢視中將集合的行巢狀置於父行之下，並在每一行的頁面上列出其子項目。",
+    labDependencies: "相依性",
+    labDependenciesDescription:
+      "為集合加入「受阻於」和「阻擋」欄，讓每一行都能標示它在等待哪些行。",
+    labSaveCheck: "頁面儲存檢查",
+    labSaveCheckDescription:
+      "比較您輸入時 Content 儲存的內容與新儲存方式會儲存的內容。頁面照常儲存，結果中絕不包含您寫的內容。",
     labSlashAdvancedCode: "進階程式碼區塊",
     labSlashAdvancedCodeDescription: "在斜線選單中加入程式碼和程式碼分頁區塊。",
     labSlashLayouts: "版面配置區塊",
@@ -431,6 +443,12 @@ const overrides = {
     suggestionRejectFailed: "無法拒絕此建議",
     proposalAcceptFailed: "無法接受這些建議",
     proposalRejectFailed: "無法拒絕這些建議",
+    suggestionUndoAcceptFailed: "無法撤銷接受此建議",
+    suggestionUndoAcceptEdited:
+      "接受後其文字已被編輯，因此仍維持已接受。請自行改回文字。",
+    suggestionUndoAcceptDecidedAgain:
+      "此後它已被重新開啟或再次接受，因此維持現狀。",
+    suggestionRedoAcceptChanged: "復原接受後它已被變更，因此維持現狀。",
     suggestionDecisionReverted: "它已恢復為待處理。之後輸入的內容都已保留。",
     proposalDecisionReverted: "它們已恢復為待處理。之後輸入的內容都已保留。",
     suggestionAmendmentFailed: "無法儲存建議",
@@ -556,6 +574,21 @@ const overrides = {
     githubSourceReadOnly:
       "僅供檢視。此頁面跟隨 GitHub 中的檔案，每次推送後都會更新。",
     githubSourceOpenFile: "在 GitHub 中開啟",
+    githubSourceReview:
+      "此頁面跟隨 GitHub 中的一個檔案。在這裡的編輯會保留在 Content 中，每次推送都會與它們合併。",
+    githubSourceConflict:
+      "一次推送到 GitHub 的變更與這裡的編輯衝突，所以此頁面保留了自己的編輯，跳過了該版本的檔案。",
+    githubSourceUseFile: "使用 GitHub 版本",
+    githubSourceUseFileConfirmTitle: "為此頁面使用 GitHub 版本？",
+    githubSourceUseFileConfirmBody:
+      "頁面的文字、標題和欄位會變成檔案中的內容。之前的文字和標題會保留在歷史記錄中，之前的欄位值不會。",
+    githubSourceTakingFile: "正在使用 GitHub 版本…",
+    githubSourceUseFileFailed: "無法使用 GitHub 版本。請重試。",
+    githubSourceUseFileQueued:
+      "下次同步時將使用 GitHub 版本，除非在此之前有人編輯了頁面。",
+    githubSourceTryAgain: "重試",
+    githubSourceUseFileHeldAgain:
+      "你提出請求後頁面又被編輯過，因此保留了這些編輯，沒有使用 GitHub 版本。",
     syncedPageBuilder: "此頁面來自 Builder 中的 {{name}} 模型。",
     syncedPageBuilderReadOnly: "在這裡所做的編輯不會傳送到 Builder。",
     syncedPageBuilderStageOnly:
@@ -1358,6 +1391,7 @@ const overrides = {
     t3NewThread: "新對話",
     t3PickedThread: "已選對話",
     t3LastAnsweredHere: "上次在此頁面回覆的對話",
+    t3AnsweringThisDiscussion: "正在回覆此討論的對話",
     t3OtherThreads: "最近的對話",
     t3NoThreads: "沒有相符的對話。",
     t3ThreadsLoadFailed: "無法連線 T3 Code 來列出對話。",
@@ -1503,6 +1537,12 @@ const overrides = {
     suggestionRemoveText: "刪除「{{text}}」",
     suggestionAddParagraph: "新增段落「{{text}}」",
     suggestionRemoveParagraph: "刪除段落「{{text}}」",
+    suggestionFormat: "設定「{{text}}」的格式：{{formats}}",
+    suggestionRemoveFormat: "清除「{{text}}」的格式：{{formats}}",
+    suggestionAddLineBreak: "在「{{text}}」後新增換行",
+    suggestionRemoveLineBreak: "刪除「{{text}}」後的換行",
+    suggestionAddParagraphBreak: "在「{{text}}」後另起一段",
+    suggestionRemoveParagraphBreak: "將「{{text}}」與下一段合併",
     suggestionDetails: "建議詳細資料",
     proposalEditCount_other: "{{count}} 項編輯",
     acceptRemaining: "接受其餘編輯",
@@ -1571,15 +1611,43 @@ const overrides = {
     failedToTurnOnSubItems: "無法開啟子項目",
     searchForAParent: "搜尋父項目",
     removeParent: "移除父項目",
+    dependencies: "相依性",
+    dependenciesBlockedByColumnName: "受阻於",
+    dependenciesBlockingColumnName: "阻擋",
+    dependencyLoop:
+      "一行不能受阻於自身，也不能受阻於它已直接或透過其他行阻擋的行。",
+    dependencyRowNotEditable:
+      "你無法編輯其中一行，因此無法變更它的「受阻於」。",
+    dependencyChanged: "儲存時這些行已變更。請再試一次。",
+    failedToTurnOnDependencies: "無法開啟相依性",
+    turnOffDependenciesQuestion: "要關閉相依性嗎？",
+    turnOffDependenciesDescription:
+      "這會刪除「受阻於」和「阻擋」欄及其中的所有連結，且無法復原。",
+    turnOff: "關閉",
+    failedToTurnOffDependencies: "無法關閉相依性",
+    searchForABlocker: "搜尋阻擋這些行的行",
+    clearBlockedBy: "清除「受阻於」",
     githubLinkTitle: "連結 GitHub 資料夾",
     githubNewCollectionTitle: "從 GitHub 資料夾建立新集合",
     githubLinkDescription:
-      "資料夾中的文件會以唯讀頁面顯示在這裡，GitHub 上的檔案有變更時會自動更新。",
+      "資料夾中的文件會以頁面顯示在這裡，GitHub 上的檔案有變更時會自動更新。",
     githubNewCollectionDescription:
-      "Content 會建立一個以資料夾命名的集合。資料夾中的文件會以唯讀頁面顯示在那裡，GitHub 上的檔案有變更時會自動更新。",
+      "Content 會建立一個以資料夾命名的集合。資料夾中的文件會以頁面顯示在那裡，GitHub 上的檔案有變更時會自動更新。",
     githubLinkUrlLabel: "GitHub 資料夾連結",
     githubLinkUrlHelp: "在 GitHub 上開啟該資料夾，然後複製瀏覽器中的網址。",
     githubLinkCheck: "檢查資料夾",
+    githubModeHeading: "編輯",
+    githubModeViewOnly: "僅供檢視",
+    githubModeViewOnlyHelp: "要修改頁面，請在 GitHub 上編輯對應檔案。",
+    githubModeReview: "寫回前審閱",
+    githubModeReviewHelp: "頁面在這裡編輯，每次推送都會與這些編輯合併。",
+    githubModeBotNotInstalled:
+      "要在這裡編輯，此儲存庫需要安裝 Content 的 GitHub 機器人。",
+    githubModeInstallBot: "在 GitHub 上安裝機器人",
+    githubModeCheckAgain: "重新檢查",
+    githubModeBotSuspended:
+      "Content 的 GitHub 機器人在此儲存庫中已被暫停。管理此儲存庫的人可以在 GitHub 設定中重新啟用它。",
+    githubModeBotUnreachable: "無法檢查此儲存庫中 Content 的 GitHub 機器人。",
     githubLinkReading: "正在讀取 GitHub 上的資料夾…",
     githubConnectChecking: "正在檢查你的 GitHub 連接…",
     githubConnectPrompt: "連接你的 GitHub 帳戶，Content 才能讀取你的資料夾。",
@@ -1721,6 +1789,8 @@ const overrides = {
     sourceNoDetailsChosen: "尚未選擇詳細資料。",
     sourceLoadingPageContent: "正在載入頁面內容：{{done}}/{{total}}",
     sourceEditingGitHub: "無法在這裡編輯這些頁面。請在 GitHub 中編輯。",
+    sourceEditingGitHubReview:
+      "可以在這裡編輯這些頁面。編輯會保留在 Content 中，每次推送到 GitHub 都會與它們合併。",
     sourceEditingNotion:
       "無法在這裡編輯 Notion 的詳細資料。請在 Notion 中編輯。",
     sourceEditingBuilderDetails:

@@ -6,10 +6,14 @@ import {
 import { Autocomplete as BaseAutocomplete } from "@base-ui/react/autocomplete";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
-import { IconChevronDown, IconX } from "@tabler/icons-react";
+import { ChevronDownIcon, Cross2Icon } from "@radix-ui/react-icons";
 import * as React from "react";
 
 import type { AccessibleName } from "./accessible-name.js";
+import {
+  AutocompleteHighlightContext,
+  useAutocompleteHighlight,
+} from "./autocomplete-highlight.js";
 import {
   createListboxList,
   listboxIconButton,
@@ -35,10 +39,12 @@ export type AutocompleteProps<Item> = Omit<
   AccessibleName & {
     items?: SuggestionItems<Item>;
     filteredItems?: SuggestionItems<Item>;
+    /** Identifies an item across list refreshes when its object identity changes. */
+    getItemId?: (item: Item) => string | number;
   };
 
 const AutocompleteRoot: <Item>(
-  props: Omit<AutocompleteProps<Item>, keyof AccessibleName>,
+  props: Omit<AutocompleteProps<Item>, keyof AccessibleName | "getItemId">,
 ) => React.JSX.Element = BaseAutocomplete.Root;
 
 /**
@@ -52,12 +58,19 @@ const AutocompleteRoot: <Item>(
 function Autocomplete<ItemValue>({
   "aria-label": label,
   "aria-labelledby": labelledBy,
+  getItemId,
   ...props
 }: AutocompleteProps<ItemValue>) {
+  const highlight = useAutocompleteHighlight({
+    ...props,
+    getItemId,
+    observeMountedRows:
+      props.items === undefined && props.filteredItems === undefined,
+  });
   const localActions = React.useRef<BaseAutocomplete.Root.Actions>(null);
   const actionsRef = props.actionsRef ?? localActions;
   const { closeRequests, positionerRef, onOpenChange } = useListboxOpenChange(
-    props.onOpenChange,
+    highlight.onOpenChange,
     actionsRef,
   );
   return (
@@ -69,11 +82,16 @@ function Autocomplete<ItemValue>({
       closeRequests={closeRequests}
       positionerRef={positionerRef}
     >
-      <AutocompleteRoot<ItemValue>
-        {...props}
-        actionsRef={actionsRef}
-        onOpenChange={onOpenChange}
-      />
+      <AutocompleteHighlightContext.Provider value={highlight.context}>
+        <AutocompleteRoot<ItemValue>
+          {...props}
+          actionsRef={actionsRef}
+          highlightItemOnHover={highlight.hoverEnabled}
+          onItemHighlighted={highlight.onItemHighlighted}
+          onOpenChange={onOpenChange}
+          onValueChange={highlight.onValueChange}
+        />
+      </AutocompleteHighlightContext.Provider>
     </ListboxRootProvider>
   );
 }
@@ -142,7 +160,7 @@ const AutocompleteTrigger = React.forwardRef<
       {...listboxActionName(children, props, "Show suggestions", render)}
       className={partClassName("autocomplete-trigger", className)}
     >
-      {children ?? <IconChevronDown aria-hidden />}
+      {children ?? <ChevronDownIcon aria-hidden />}
     </BaseAutocomplete.Trigger>
   );
 });
@@ -165,7 +183,7 @@ const AutocompleteClear = React.forwardRef<
       {...listboxActionName(children, props, "Clear", render)}
       className={partClassName("autocomplete-clear", className)}
     >
-      {children ?? <IconX aria-hidden />}
+      {children ?? <Cross2Icon aria-hidden />}
     </BaseAutocomplete.Clear>
   );
 });
@@ -205,14 +223,96 @@ const AutocompleteList = createListboxList(
 const AutocompleteItem = React.forwardRef<
   HTMLDivElement,
   BaseAutocomplete.Item.Props
->(({ className, ...props }, ref) => (
-  <BaseAutocomplete.Item
-    ref={ref}
-    {...props}
-    className={partClassName("autocomplete-item", className)}
-  />
-));
+>(({ className, render, onMouseMove, onPointerLeave, ...props }, ref) => {
+  const highlight = React.useContext(AutocompleteHighlightContext);
+  return (
+    <BaseAutocomplete.Item
+      ref={ref}
+      {...props}
+      className={partClassName("autocomplete-item", className)}
+      onMouseMove={highlight ? undefined : onMouseMove}
+      onPointerLeave={highlight ? undefined : onPointerLeave}
+      render={
+        highlight
+          ? (dom, state) => (
+              <AutocompleteItemElement
+                dom={dom}
+                state={state}
+                item={props.value}
+                highlight={highlight}
+                render={render}
+                onMouseMove={onMouseMove}
+                onPointerLeave={onPointerLeave}
+              />
+            )
+          : render
+      }
+    />
+  );
+});
 AutocompleteItem.displayName = "AutocompleteItem";
+
+type ItemRender = Extract<
+  BaseAutocomplete.Item.Props["render"],
+  (...args: never[]) => unknown
+>;
+
+function AutocompleteItemElement({
+  dom: { ref, onMouseMove: navigate, onPointerLeave: leave, ...dom },
+  state,
+  item,
+  highlight,
+  render,
+  onMouseMove,
+  onPointerLeave,
+}: {
+  dom: Parameters<ItemRender>[0];
+  state: Parameters<ItemRender>[1];
+  item: unknown;
+  highlight: NonNullable<
+    React.ContextType<typeof AutocompleteHighlightContext>
+  >;
+  render: BaseAutocomplete.Item.Props["render"];
+  onMouseMove: BaseAutocomplete.Item.Props["onMouseMove"];
+  onPointerLeave: BaseAutocomplete.Item.Props["onPointerLeave"];
+}) {
+  const { register, hover } = highlight;
+  const attach = React.useCallback(
+    (element: HTMLDivElement | null) => {
+      if (!element || !navigate || state.disabled) return;
+      return register({
+        item,
+        highlighted: state.highlighted,
+        restore: () => {
+          if (
+            !element.isConnected ||
+            element.getAttribute("aria-disabled") === "true"
+          )
+            return;
+          navigate({
+            currentTarget: element,
+            type: "highlight-restore",
+          } as React.MouseEvent<HTMLDivElement>);
+        },
+      });
+    },
+    [item, navigate, register, state.disabled, state.highlighted],
+  );
+  return useRender({
+    defaultTagName: "div",
+    ref: [ref ?? null, attach],
+    render:
+      typeof render === "function" ? (props) => render(props, state) : render,
+    props: mergeProps<"div">(
+      {
+        ...dom,
+        onMouseMove: hover ? navigate : undefined,
+        onPointerLeave: hover ? leave : undefined,
+      },
+      { onMouseMove, onPointerLeave },
+    ),
+  });
+}
 
 function createSlot(className: string, tag: "span" | "div" = "span") {
   return function Slot({ render, ...props }: useRender.ComponentProps<"span">) {

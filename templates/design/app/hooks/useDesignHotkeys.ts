@@ -5,6 +5,7 @@ import { createDesignCanvasInteractionAdapter } from "@/components/design/canvas
 import { cancelActiveScrubInputs } from "@/components/design/inspector/ScrubInput";
 import {
   hasOpenOverlay,
+  isArrowKeyOwnedByTarget,
   isOverlayPopupOpen,
   OVERLAY_POPUP_SELECTOR,
 } from "@/pages/design-editor/dom-guards";
@@ -89,13 +90,18 @@ export type DesignHotkeyDistributeHandler = (
   details: DesignHotkeyDistributeDetails,
 ) => void;
 
-export interface UseDesignHotkeysProps {
+interface DesignHotkeyOptions {
   enabled?: boolean;
   capture?: boolean;
   target?: DesignHotkeyTarget | null;
   preventDefault?: boolean;
   ignoreEditableTargets?: boolean;
   shouldHandleEvent?: (event: KeyboardEvent) => boolean;
+  opacitySelectionKey?: string | null;
+  canClaimBoundChords?: boolean;
+}
+
+interface DesignHotkeyHandlers {
   onToolChange?: DesignHotkeyToolHandler;
   onMoveTool?: DesignHotkeyHandler;
   onFrameTool?: DesignHotkeyHandler;
@@ -147,7 +153,6 @@ export interface UseDesignHotkeysProps {
   onCreateComponent?: DesignHotkeyHandler;
   onDetachInstance?: DesignHotkeyHandler;
   onOpacityChange?: DesignHotkeyOpacityHandler;
-  opacitySelectionKey?: string | null;
   onToggleHidden?: DesignHotkeyHandler;
   onToggleLocked?: DesignHotkeyHandler;
   onToggleUnderline?: DesignHotkeyHandler;
@@ -164,7 +169,6 @@ export interface UseDesignHotkeysProps {
   onTidyUp?: DesignHotkeyHandler;
   onAddAutoLayout?: DesignHotkeyHandler;
   onRemoveAutoLayout?: DesignHotkeyHandler;
-  canClaimBoundChords?: boolean;
   onToggleUi?: DesignHotkeyHandler;
   onToggleMinimalUi?: DesignHotkeyHandler;
   onToggleLayoutGrids?: DesignHotkeyHandler;
@@ -172,6 +176,10 @@ export interface UseDesignHotkeysProps {
   onToggleComments?: DesignHotkeyHandler;
   onShowKeyboardShortcuts?: DesignHotkeyHandler;
 }
+
+export type UseDesignHotkeysProps = DesignHotkeyOptions & {
+  [Key in keyof DesignHotkeyHandlers]: DesignHotkeyHandlers[Key] | undefined;
+};
 
 const OPACITY_SEQUENCE_WINDOW_MS = 1000;
 
@@ -611,6 +619,7 @@ export function handleDesignHotkey(
   }
 
   if (event.key.startsWith("Arrow") && !primary && !event.altKey) {
+    if (isArrowKeyOwnedByTarget(event)) return false;
     return runSharedCanvasCommand();
   }
 

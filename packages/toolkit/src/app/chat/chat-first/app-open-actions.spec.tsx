@@ -23,6 +23,35 @@ describe("AppOpenActions", () => {
     vi.unstubAllGlobals();
   });
 
+  it("offers inline opening and preserves a separate new-tab link", async () => {
+    const onOpenInline = vi.fn();
+    await act(async () => {
+      root.render(
+        <AppOpenActions
+          name="Clips"
+          href="/clips"
+          showInlineOption
+          showNewTabOption
+          onOpenInline={onOpenInline}
+        />,
+      );
+    });
+    const trigger = container.querySelector<HTMLButtonElement>(
+      'button[aria-label="Open options for Clips"]',
+    );
+    await act(async () => trigger?.click());
+    const items = Array.from(
+      document.querySelectorAll<HTMLElement>('[role="menuitem"]'),
+    );
+    const link = items.find((item) => item.textContent === "Open in new tab");
+    expect(link?.getAttribute("href")).toBe("/clips");
+    expect(link?.getAttribute("target")).toBe("_blank");
+    await act(async () =>
+      items.find((item) => item.textContent === "Open inline")?.click(),
+    );
+    expect(onOpenInline).toHaveBeenCalledOnce();
+  });
+
   it.each([
     ["link", { href: "https://clips.example.test", external: true }],
     ["button", { onOpen: () => {} }],

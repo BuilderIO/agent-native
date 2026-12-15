@@ -31,14 +31,14 @@ import {
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import {
-  IconCamera,
-  IconDeviceDesktop,
-  IconDeviceMobile,
-  IconDeviceTablet,
-  IconDots,
-  IconPlus,
-  IconRefresh,
-} from "@tabler/icons-react";
+  CameraIcon,
+  DesktopIcon,
+  DotsHorizontalIcon,
+  MobileIcon,
+  PlusIcon,
+  ReloadIcon,
+} from "@radix-ui/react-icons";
+import { IconDeviceTablet } from "@tabler/icons-react";
 import { useState } from "react";
 
 import type {
@@ -73,9 +73,9 @@ export interface StatesPanelProps {
 }
 
 function BreakpointIcon({ widthPx }: { widthPx: number }) {
-  if (widthPx >= 1024) return <IconDeviceDesktop aria-hidden="true" />;
+  if (widthPx >= 1024) return <DesktopIcon aria-hidden="true" />;
   if (widthPx >= 600) return <IconDeviceTablet aria-hidden="true" />;
-  return <IconDeviceMobile aria-hidden="true" />;
+  return <MobileIcon aria-hidden="true" />;
 }
 
 const KIND_LABELS: Record<DesignStateKind, string> = {
@@ -110,23 +110,19 @@ function StateRow({
   onDelete: () => void;
 }) {
   return (
-    <Item
-      role="button"
-      tabIndex={0}
-      variant={isActive ? "soft" : "ghost"}
-      aria-current={isActive ? "true" : undefined}
-      onClick={onSelect}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") onSelect();
-      }}
-      className="group"
-    >
-      <ItemContent>
-        <ItemTitle>{row.name}</ItemTitle>
-      </ItemContent>
-
-      <KindBadge kind={row.kind} />
-
+    <div className="flex items-center gap-1">
+      <Item
+        render={<button type="button" />}
+        variant={isActive ? "soft" : "ghost"}
+        aria-current={isActive ? "true" : undefined}
+        onClick={onSelect}
+        className="min-w-0 flex-1"
+      >
+        <ItemContent>
+          <ItemTitle>{row.name}</ItemTitle>
+        </ItemContent>
+        <KindBadge kind={row.kind} />
+      </Item>
       <Menu>
         <MenuTrigger
           render={
@@ -135,29 +131,22 @@ function StateRow({
               variant="ghost"
               size="sm"
               className="shrink-0"
-              onClick={(e) => e.stopPropagation()}
               aria-label={`Options for ${row.name}`}
               color="gray"
             />
           }
         >
-          <IconDots />
+          <DotsHorizontalIcon />
         </MenuTrigger>
         <MenuPopup size="sm" align="end">
           <MenuItem onClick={onSelect}>Apply state</MenuItem>
           <MenuSeparator />
-          <MenuItem
-            onClick={(e) => {
-              e.stopPropagation();
-              onDelete();
-            }}
-            color="danger"
-          >
+          <MenuItem onClick={onDelete} color="danger">
             Delete
           </MenuItem>
         </MenuPopup>
       </Menu>
-    </Item>
+    </div>
   );
 }
 
@@ -282,7 +271,7 @@ export function StatesPanel({
                     />
                   }
                 >
-                  <IconCamera />
+                  <CameraIcon />
                 </TooltipTrigger>
                 <TooltipPopup>Capture from running app</TooltipPopup>
               </Tooltip>
@@ -297,7 +286,7 @@ export function StatesPanel({
                   disabled={isLoading}
                   color="gray"
                 >
-                  {isLoading ? <Spinner /> : <IconRefresh />}
+                  {isLoading ? <Spinner /> : <ReloadIcon />}
                 </IconButton>
               </TooltipTrigger>
               <TooltipPopup>Refresh</TooltipPopup>
@@ -314,7 +303,7 @@ export function StatesPanel({
                   />
                 }
               >
-                <IconPlus />
+                <PlusIcon />
               </TooltipTrigger>
               <TooltipPopup>Add state</TooltipPopup>
             </Tooltip>
@@ -322,14 +311,10 @@ export function StatesPanel({
         </div>
 
         <Item
-          role="button"
-          tabIndex={0}
+          render={<button type="button" />}
           variant={activeStateId === null ? "soft" : "ghost"}
           aria-current={activeStateId === null ? "true" : undefined}
           onClick={() => onStateSelect(null)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") onStateSelect(null);
-          }}
         >
           <ItemContent>
             <ItemTitle>Default</ItemTitle>

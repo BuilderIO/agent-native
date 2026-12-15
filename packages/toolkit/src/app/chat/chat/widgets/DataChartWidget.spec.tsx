@@ -139,13 +139,7 @@ async function openActionsMenu(container: HTMLElement) {
   expect(trigger).not.toBeNull();
 
   await act(async () => {
-    trigger?.dispatchEvent(
-      new PointerEvent("pointerdown", {
-        bubbles: true,
-        button: 0,
-        pointerType: "mouse",
-      }),
-    );
+    trigger?.click();
     await Promise.resolve();
   });
 
@@ -284,7 +278,7 @@ describe("DataChartWidget display contract", () => {
     expect(title?.style.fontSize).toBe("14px");
     expect(title?.style.fontWeight).toBe("400");
     expect(title?.style.lineHeight).toBe("20px");
-    expect(title?.classList.contains("text-muted-foreground")).toBe(true);
+    expect(title?.classList.contains("text-fg-muted")).toBe(true);
     expect(chart?.dataset.layoutLabelFontFamily).toBe("IBM Plex Sans");
     expect(chart?.dataset.layoutLabelFontSize).toBe("14");
     expect(primary?.classList.contains("border")).toBe(false);

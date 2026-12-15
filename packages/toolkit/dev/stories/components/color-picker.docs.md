@@ -8,10 +8,28 @@ The eyedropper is disabled where the browser has no EyeDropper API; `eyeDropper=
 
 ```tsx
 import { ColorPicker } from "@agent-native/toolkit/ui/base-ui/color-picker";
+import { useState } from "react";
 
-<ColorPicker
-  value={color}
-  onValueChange={(next, { phase }) => update(next, phase)}
-  previousValue={original}
-/>;
+export function ColorPickerExample({
+  original,
+  save,
+}: {
+  original: string;
+  save: (css: string) => void;
+}) {
+  const [color, setColor] = useState(original);
+  return (
+    <ColorPicker
+      value={color}
+      onValueChange={(next, { phase }) => {
+        setColor(next);
+        if (phase === "commit") save(next);
+      }}
+      previousValue={original}
+      onCancel={() => setColor(original)}
+    />
+  );
+}
 ```
+
+For editing color stops on a gradient ramp or canvas, see [Paint Editor](?path=/docs/patterns-paint-editor--docs).

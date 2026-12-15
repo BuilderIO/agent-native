@@ -16,16 +16,47 @@ const database = {
   failedToTurnOnSubItems: "하위 항목을 켜지 못했습니다",
   searchForAParent: "상위 항목 검색",
   removeParent: "상위 항목 제거",
+  dependencies: "종속성",
+  dependenciesBlockedByColumnName: "차단 원인",
+  dependenciesBlockingColumnName: "차단 대상",
+  dependencyLoop:
+    "행은 자기 자신이나, 이미 직접 또는 다른 행을 거쳐 차단하고 있는 행에 의해 차단될 수 없습니다.",
+  dependencyRowNotEditable:
+    "이 행 중 하나를 편집할 수 없어 해당 행의 ‘차단 원인’을 바꿀 수 없습니다.",
+  dependencyChanged: "저장하는 동안 이 행들이 변경되었습니다. 다시 시도하세요.",
+  failedToTurnOnDependencies: "종속성을 켜지 못했습니다",
+  turnOffDependenciesQuestion: "종속성을 끌까요?",
+  turnOffDependenciesDescription:
+    "‘차단 원인’ 및 ‘차단 대상’ 열과 그 안의 모든 링크가 삭제됩니다. 되돌릴 수 없습니다.",
+  turnOff: "끄기",
+  failedToTurnOffDependencies: "종속성을 끄지 못했습니다",
+  searchForABlocker: "이 행들을 차단하는 행 검색",
+  clearBlockedBy: "‘차단 원인’ 비우기",
   fitToWidth: "너비에 맞추기",
   githubLinkTitle: "GitHub 폴더 연결",
   githubNewCollectionTitle: "GitHub 폴더로 새 컬렉션 만들기",
   githubLinkDescription:
-    "폴더의 문서가 여기에 보기 전용 페이지로 표시되며, GitHub에서 파일이 바뀌면 자동으로 업데이트됩니다.",
+    "폴더의 문서가 여기에 페이지로 표시되며, GitHub에서 파일이 바뀌면 자동으로 업데이트됩니다.",
   githubNewCollectionDescription:
-    "Content가 폴더 이름으로 컬렉션을 만듭니다. 폴더의 문서가 그 컬렉션에 보기 전용 페이지로 표시되며, GitHub에서 파일이 바뀌면 자동으로 업데이트됩니다.",
+    "Content가 폴더 이름으로 컬렉션을 만듭니다. 폴더의 문서가 그 컬렉션에 페이지로 표시되며, GitHub에서 파일이 바뀌면 자동으로 업데이트됩니다.",
   githubLinkUrlLabel: "GitHub 폴더 링크",
   githubLinkUrlHelp: "GitHub에서 폴더를 연 다음 브라우저의 주소를 복사하세요.",
   githubLinkCheck: "폴더 확인",
+  githubModeHeading: "편집",
+  githubModeViewOnly: "보기 전용",
+  githubModeViewOnlyHelp:
+    "페이지를 바꾸려면 GitHub에서 해당 파일을 편집하세요.",
+  githubModeReview: "되쓰기 전 검토",
+  githubModeReviewHelp:
+    "페이지를 여기서 편집하고, 푸시할 때마다 그 편집과 병합됩니다.",
+  githubModeBotNotInstalled:
+    "여기서 편집하려면 이 저장소에 Content의 GitHub 봇이 필요합니다.",
+  githubModeInstallBot: "GitHub에서 봇 설치",
+  githubModeCheckAgain: "다시 확인",
+  githubModeBotSuspended:
+    "이 저장소에서 Content의 GitHub 봇이 일시 중지되었습니다. 저장소 관리자가 GitHub 설정에서 다시 켤 수 있습니다.",
+  githubModeBotUnreachable:
+    "이 저장소의 Content GitHub 봇을 확인하지 못했습니다.",
   githubLinkReading: "GitHub에서 폴더를 읽는 중…",
   githubConnectChecking: "GitHub 연동 상태를 확인하는 중…",
   githubConnectPrompt:
@@ -179,6 +210,8 @@ const database = {
     "페이지 내용 불러오는 중: {{total}}개 중 {{done}}개",
   sourceEditingGitHub:
     "이 페이지는 여기서 편집할 수 없습니다. GitHub에서 편집하세요.",
+  sourceEditingGitHubReview:
+    "이 페이지는 여기서 편집할 수 있습니다. 편집 내용은 Content에 남고, GitHub에 푸시할 때마다 병합됩니다.",
   sourceEditingNotion:
     "Notion의 세부 정보는 여기서 편집할 수 없습니다. Notion에서 편집하세요.",
   sourceEditingBuilderDetails:
@@ -805,6 +838,22 @@ const editor = {
   githubSourceReadOnly:
     "보기 전용. 이 페이지는 GitHub의 파일을 따르며 푸시할 때마다 업데이트됩니다.",
   githubSourceOpenFile: "GitHub에서 열기",
+  githubSourceReview:
+    "이 페이지는 GitHub의 파일을 따릅니다. 여기서 한 편집은 Content에 남고, 푸시할 때마다 병합됩니다.",
+  githubSourceConflict:
+    "GitHub 푸시가 여기서도 편집된 부분을 바꿔서, 이 페이지는 편집 내용을 유지하고 해당 버전의 파일을 건너뛰었습니다.",
+  githubSourceUseFile: "GitHub 버전 사용",
+  githubSourceUseFileConfirmTitle: "이 페이지에 GitHub 버전을 사용할까요?",
+  githubSourceUseFileConfirmBody:
+    "페이지의 텍스트, 제목, 열이 파일의 내용으로 바뀝니다. 이전 텍스트와 제목은 기록에 남지만 이전 열 값은 남지 않습니다.",
+  githubSourceTakingFile: "GitHub 버전을 가져오는 중…",
+  githubSourceUseFileFailed:
+    "GitHub 버전을 가져오지 못했습니다. 다시 시도하세요.",
+  githubSourceUseFileQueued:
+    "다음 동기화 때 GitHub 버전을 사용합니다. 그 전에 누군가 페이지를 편집하면 사용하지 않습니다.",
+  githubSourceTryAgain: "다시 시도",
+  githubSourceUseFileHeldAgain:
+    "요청 후 페이지가 편집되어 그 편집을 유지했고 GitHub 버전은 사용하지 않았습니다.",
   syncedPageBuilder: "이 페이지는 Builder의 {{name}} 모델에서 가져왔습니다.",
   syncedPageBuilderReadOnly:
     "여기서 편집한 내용은 Builder로 보내지지 않습니다.",
@@ -1590,6 +1639,12 @@ const comments = {
   suggestionRemoveText: "“{{text}}” 삭제",
   suggestionAddParagraph: "단락 “{{text}}” 추가",
   suggestionRemoveParagraph: "단락 “{{text}}” 삭제",
+  suggestionFormat: "“{{text}}” 서식 지정: {{formats}}",
+  suggestionRemoveFormat: "“{{text}}” 서식 제거: {{formats}}",
+  suggestionAddLineBreak: "“{{text}}” 뒤에 줄바꿈 추가",
+  suggestionRemoveLineBreak: "“{{text}}” 뒤의 줄바꿈 제거",
+  suggestionAddParagraphBreak: "“{{text}}” 뒤에 단락 나누기 추가",
+  suggestionRemoveParagraphBreak: "“{{text}}” 뒤의 단락 나누기 제거",
   suggestionDetails: "제안 세부정보",
   proposalEditCount_other: "편집 {{count}}개",
   acceptRemaining: "나머지 수락",
@@ -1700,6 +1755,13 @@ const exactEnglish = {
     suggestionRejectFailed: "제안을 거부하지 못했습니다",
     proposalAcceptFailed: "이 제안들을 수락하지 못했습니다",
     proposalRejectFailed: "이 제안들을 거부하지 못했습니다",
+    suggestionUndoAcceptFailed: "이 제안의 수락을 취소하지 못했습니다",
+    suggestionUndoAcceptEdited:
+      "수락한 뒤 해당 텍스트가 수정되어 수락 상태로 유지됩니다. 텍스트를 직접 되돌려 주세요.",
+    suggestionUndoAcceptDecidedAgain:
+      "그 이후 다시 열리거나 다시 수락되어 현재 상태 그대로 유지됩니다.",
+    suggestionRedoAcceptChanged:
+      "수락을 취소한 뒤 변경되어 현재 상태 그대로 유지됩니다.",
     suggestionDecisionReverted:
       "다시 대기 중입니다. 그 이후에 입력한 내용은 유지됩니다.",
     proposalDecisionReverted:
@@ -2065,6 +2127,12 @@ const overrides = {
     labSubItems: "하위 항목",
     labSubItemsDescription:
       "표 보기와 목록 보기에서 컬렉션의 행을 상위 행 아래에 중첩하고, 각 행의 페이지에 하위 항목을 나열합니다.",
+    labDependencies: "종속성",
+    labDependenciesDescription:
+      "컬렉션에 ‘차단 원인’과 ‘차단 대상’ 열을 추가해 각 행이 어떤 행을 기다리는지 표시할 수 있게 합니다.",
+    labSaveCheck: "페이지 저장 확인",
+    labSaveCheckDescription:
+      "입력하는 동안 Content가 저장하는 내용을 새로운 저장 방식이 저장할 내용과 비교합니다. 페이지는 평소대로 저장되며 결과에는 작성한 내용이 포함되지 않습니다.",
     labSlashAdvancedCode: "고급 코드 블록",
     labSlashAdvancedCodeDescription:
       "슬래시 메뉴에 코드 및 코드 탭 블록을 추가합니다.",
@@ -2233,6 +2301,7 @@ const overrides = {
     t3NewThread: "새 스레드",
     t3PickedThread: "선택한 스레드",
     t3LastAnsweredHere: "이 페이지에서 마지막으로 답한 스레드",
+    t3AnsweringThisDiscussion: "이 토론에 답하고 있는 스레드",
     t3OtherThreads: "최근 스레드",
     t3NoThreads: "일치하는 스레드가 없습니다.",
     t3ThreadsLoadFailed:

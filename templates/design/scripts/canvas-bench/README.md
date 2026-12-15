@@ -50,6 +50,17 @@ pnpm perf:canvas-bench --base-url http://localhost:<port> --action pan,idle,zoom
 
 `--action` takes comma-separated names or repeated flags. The default is `pan`. Within a run, actions execute in the order given.
 
+To measure paint-suppression bookkeeping on 180 and 500 shells against the
+pre-optimization implementation, run from the repo root:
+
+```sh
+pnpm --filter design exec tsx scripts/canvas-bench/paint-suppression-bench.ts 413db6dc2f
+```
+
+The microbenchmark checks that both implementations suppress the same shells
+at every camera position. It measures synchronous JS and DOM work, excluding
+layout, rasterization, and frame pacing.
+
 ## One run at a time
 
 Two benchmarks on one machine ruin each other's frame timings and nothing in the result shows it, so the harness takes a lock before it seeds or launches anything: `agent-native-canvas-bench.lock` in the OS temp dir, shared by every checkout on the machine. It holds the pid, the process start time, the working directory and the command line. A second invocation prints who holds the lock and exits 2. A lock whose process is gone, or whose pid now belongs to a different process, is replaced with a warning. A lock file that is not valid JSON is never treated as stale: the run refuses and asks you to delete it. The lock is released on exit, including `Ctrl-C`, a failed run and a thrown error. It only guards benchmarks; builds and other browsers still contaminate a run.
@@ -71,6 +82,8 @@ Wheels vertically (120 delta, 16 ms between ticks) from the top of the board to 
 `frameP95Ms` and `frameWorstMs` cover every sampled frame. `extra` splits them: `steadyP50Ms`, `steadyP95Ms` and `steadyWorstMs` exclude the first and last 300 ms of each leg; `gestureEdgeWorstMs` and `gestureEdgeFrames` cover those edges; `framesOver100Ms` counts frames over 100 ms across everything (`jiraWorstFrameBarMs` is that bar).
 
 `extra`: `panMethod` (3; `compare` refuses results with different or missing values), `cameraDistancePx` (sum of every leg's `travelPx`), `liveIframesAtEnd`, `wheelElapsedMs`, `legFrameCounts`, `pan` (board and viewport size, travel, `pxPerTick`, `ticks`), `legs` (dx/dy per leg, and `travelPx`, the distance the camera moved including reversals inside the sustained leg), and the steady and edge fields above.
+
+Process memory is read once after the legs and the end checkpoint, with the same fields as `load` (`pageHeapUsedMb`, `screensHeapUsedMb`, `<group>RssMb`, `<group>FootprintMb`, `memory`). It is the memory after every screen was swept through, so it reflects images decoded along the way; `sweep.ts` medians it per step, and a step's median is null when any run's reading was null. The sampler is stopped by then, so reading it does not touch the frames.
 
 Fails when: the board extends less than half a canvas area past the view, a leg needs more than 1500 ticks, calibration does not move and return the camera, a leg moves the camera under 100 px or under 80% of ticks x `pxPerTick`, the camera ends the back leg more than 10% of the forward leg from where it started (`returnedErrorPx`), or no frames were sampled.
 
@@ -130,9 +143,20 @@ Fails when: the camera moved more than 1 px or changed scale, or no frames were 
 
 Cold page load (`ownsNavigation`). Milestones are timed in the page against navigation start. The page is probed on a 100 ms timer, not per frame, and the clear area is cached and revalidated with a handful of hit tests per probe, so the probing does not show up in the frames. The resolution is therefore 100 ms: `canvasMountedMs` is exact (a mutation observer), the other milestones can be up to 100 ms late. `allVisibleReadyMs` is stamped at the start of the first period in which every visible screen was loaded and stayed loaded, with the same set of visible screens, for 1.5 s (`READY_STABLE_MS`). Sampled: from navigation to the start of that period plus two frames; the 1.5 s hold is not in the numbers.
 
-`extra`: `domContentLoadedMs`, `canvasMountedMs`, `firstScreenDrawnMs`, `allVisibleReadyMs`, `visibleScreenCount`, `heapUsedMb`. The `ready` checkpoint is taken after sampling.
+`extra`: `domContentLoadedMs`, `canvasMountedMs`, `firstScreenDrawnMs`, `allVisibleReadyMs`, `visibleScreenCount`, `heapUsedMb` (the top page's `performance.memory`, which Chromium buckets coarsely), and process memory read once after sampling stops: `pageHeapUsedMb` and `screensHeapUsedMb` (`JSHeapUsedSize` from `Performance.getMetrics` on the page and summed over every out-of-process iframe), `<group>RssMb` (`ps` resident set, shared pages included) and `<group>FootprintMb` (macOS `footprint` `phys_footprint`, closest to Activity Monitor's Memory; null elsewhere) for `page`, `screens`, `gpu`, `browser` and `total` (every Chromium process except the tracing service the probe starts), and `memory` with the detail. A value that could not be read is `null`, never 0; its group in `memory` says `found: false` and `reason`. A footprint that could not be read carries `footprintReason` on its group and process row (`footprint is macOS-only`, `footprint failed: ...` or no `phys_footprint` line). The page renderer and screen renderers are told apart by a `performance.mark` written in each and read from a short browser trace, as in Presented frames; `memory.frames` counts iframes out of process (own CDP session) and in process (counted in the page's numbers), and `screens` is not found when no iframe has its own process. Live editor iframes carry `allow-same-origin`, so they run in the page renderer and count under `page`; only sandboxed static previews get their own process. A board whose visible screens are all live therefore reports `screens` as not found, with that reason. `memory.processes` lists every pid with its role (`other` is spare renderers and services), and `memory.frameHeaps` lists each screen iframe's heap and pid. The `ready` checkpoint is taken after sampling.
 
-Fails when: the watcher is not armed, ready (stable for 1.5 s) is not reached within 60 s, zero visible screens, or a milestone or the heap reading is missing.
+Fails when: the watcher is not armed, ready (stable for 1.5 s) is not reached within 60 s, zero visible screens, or a milestone or the heap reading is missing. Unreadable process memory does not fail it: `collectProcessMemory` never throws, and each part it cannot read (trace, page heap, process list, `ps`) is `null` with a reason on its group (`reason`) or heap (`pageJsHeapReason`, `screensJsHeapReason`). A `ps` that exits 1 because a pid vanished still reports the other pids. `screensHeapUsedMb` is `null` when any screen frame has no pid in the trace, because frames sharing a renderer cannot be told apart and would double count. `footprint` runs at most 8 at a time.
+
+### present-load
+
+Opens Present in a fresh browser context, waits for the first slide's iframe to load, and presses ArrowRight. It confirms that a different slide loads and reports time to the first and second slides, decoded `get-design` response bytes, and the largest response.
+
+To reproduce a board whose combined HTML exceeds 125 MiB on a local production server:
+
+```sh
+pnpm exec tsx scripts/canvas-bench/make-sweep-source.ts --screens 496 --dom 100 --html-padding-kib 270 --out ../../.tmp/present-496.json
+pnpm perf:canvas-bench --base-url http://localhost:<port> --source ../../.tmp/present-496.json --action present-load --runs 3
+```
 
 ### drag
 
@@ -224,14 +248,34 @@ Top-level JSON fields: `timestamp`, `debug`, `injectedJank`, `breakInput`, `fram
 
 ## Sweeping one design property
 
-`make-sweep-source.ts` writes a `--source` export from a few knobs, with locally generated images and no network: `--screens`, `--dom` (nodes per screen), `--height`, `--image-mp`, `--images-per-screen`, `--loops` (rAF loops per screen), `--out`. Rows are spread so a small board still extends past the view at 10%.
+`make-sweep-source.ts` writes a `--source` export from a few knobs, with locally generated images and no network: `--screens`, `--dom` (nodes per screen), `--height`, `--image-mp`, `--images-per-screen`, `--loops` (rAF loops per screen), `--style` (see below), `--unique-images`, `--text-kb`, `--text-screens`, `--html-padding-kib` (source bytes in an HTML comment per screen), and `--out`. Rows are spread so a small board still extends past the view at 10%.
 
 ```sh
 pnpm exec tsx scripts/canvas-bench/make-sweep-source.ts --screens 300 --out .tmp/sweep/screens-300.json
 pnpm exec tsx scripts/canvas-bench/canvas-bench.ts --base-url http://127.0.0.1:9444 --source .tmp/sweep/screens-300.json --action pan
 ```
 
-`sweep.ts` runs one axis at a time (`--axis screens|dom|height|image-mp|loops --steps 100,300,500`), calls `canvas-bench.ts` per step, and appends a summary line to `results.jsonl` in `--out`. It waits while another benchmark runs and stops an axis after two broken steps in a row (`--keep-going` to continue). A step is broken when a pan, zoom or pan-zoomed p95 is over 33.4 ms or an action failed.
+`sweep.ts` runs one axis at a time (`--axis screens|dom|height|image-mp|loops|text-kb --steps 100,300,500`), calls `canvas-bench.ts` per step, and appends a summary line to `results.jsonl` in `--out`. It waits while another benchmark runs and stops an axis after two broken steps in a row (`--keep-going` to continue). A step is broken when a pan, zoom or pan-zoomed p95 is over 33.4 ms or an action failed. Each step's summary carries the per-process memory medians (`pageRssMb`, `screensRssMb`, `gpuRssMb`, `browserRssMb`, `totalRssMb`, the `...FootprintMb` and heap equivalents above) and `crashed`. Each step's generated source is deleted once the step finishes, since it can be regenerated from the knobs in `results.jsonl`; `--keep-sources` keeps them in `<out>/sources`.
+
+`--axis style --steps none,shadow,gradient` sweeps `--style` instead of a number. Each step is a style name: `none` (default), `shadow` (box-shadow on `.c`), `blur` (blur filter on `.c`), `gradient` (linear gradient on `.c`, radial on `.s`), `radius` (2px border and border-radius on both), or `all`. `none` output is byte-identical to earlier sources, so earlier baselines stay comparable. An unknown style name, or a non-numeric step on any other axis, fails before anything runs. Style lines in `results.jsonl` record `axis: "style"` and the name as `step`.
+
+```sh
+pnpm exec tsx scripts/canvas-bench/sweep.ts --base-url http://127.0.0.1:9444 --axis style --steps none,shadow,gradient --out .tmp/sweep/style
+```
+
+`--until-broken` (`--axis screens` only) keeps going past `--steps`: each further step is the last one times `--growth` (default 2, rounded up), at most `--max-grown-steps` (default 12) of them and never above `--max-screens` (default 16000, about 100 MB of source at the default `--dom`; the generator builds the whole source in memory). It stops at the first broken step, not the second, and appends `{ kind: "ceiling", lastGood, firstBroken, reason }` to `results.jsonl`; `reason` is `source generation failed` (the generator exited non-zero, for example out of memory or disk, and the reason adds `(killed by <signal>)` when a signal stopped it; the step is recorded as broken), `renderer crash`, `action failed`, `run did not produce valid numbers` or `p95 over 33.4 ms`, and `firstBroken` is null when no step broke (`reason` then says which cap stopped the growth). A renderer crash is detected in `canvas-bench.ts` from the page's `crash` event and the browser's `Target.targetCrashed` (which covers screen iframe processes); the failure message starts with `renderer crashed` and the failure has `crashed: true` in `canvas-bench.json`. A crash fails the action even when the action itself completed and passed its checkpoints, and when the action also threw, the message keeps the original error after the crash list.
+
+`--unique-images` gives every `<img>` across all screens different pixels, so the browser cannot decode one image and share it. By default one PNG is reused for every image, which understates image memory against a design with many distinct screenshots. Each image keeps the same size and MP; the red channel of its first 4 pixels holds the image index (32 bits), so the PNG bytes and decoded bitmap differ and the data URLs are unique for any count; the generator hashes every image and fails if two match. Default output is byte-identical to earlier sources. Generation takes about 25 ms per 1 MP image (300 screens at 2 images each is about 15 s), and the file size is about the same as without the flag. The title and console line mention `unique-images` only when it is on. It is a bare flag, so sweep it with `--fixed="--unique-images"`:
+
+```sh
+pnpm exec tsx scripts/canvas-bench/sweep.ts --base-url http://127.0.0.1:9444 --axis screens --steps 50,100,200 --fixed="--image-mp 1 --images-per-screen 2 --unique-images" --out .tmp/sweep/unique
+```
+
+`--text-kb <n>` (default 0, off) puts one block of about n KB of plain prose into a screen, as one `<div>` with `white-space: pre-wrap` and blank-line paragraph breaks. This is what pasting a long document into a single text box produces: one element holding the whole text, which the editor's text edit turns `contenteditable` in place. The text is pseudo-random words from a small list with a fixed seed, so it is identical on every run and machine, with no network and no book text. `--text-screens <k>` (default all screens) gives only the first k screens the block, capped at `--screens`. Every screen is the default because a screen's iframe loads only while it is in view, and the board opens at 10% showing a middle slice, so a block in screen 1 alone may never load. The cost is source size: 1300 KB over 10 screens is a 13 MB source, so use `--text-screens` to shrink it. Both values fail loudly when negative or not numbers (`--text-screens` must be at least 1). The block is not height-limited; the screen clips it, so layout still pays for the full text. Default output is byte-identical to earlier sources, and the title and console line mention the text only when `--text-kb` is over 0. Sweep it with `--axis text-kb --steps 0,200,1300`, and pass `--text-screens` through `--fixed`:
+
+```sh
+pnpm exec tsx scripts/canvas-bench/sweep.ts --base-url http://127.0.0.1:9444 --axis text-kb --steps 0,200,1300 --fixed="--screens 10" --out .tmp/sweep/text
+```
 
 ## Known limitations
 

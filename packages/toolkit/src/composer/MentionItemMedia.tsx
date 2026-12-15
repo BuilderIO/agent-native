@@ -16,7 +16,7 @@ import { createContext, useContext, type ReactNode } from "react";
 import { useComposerRuntimeAdapters } from "./runtime-adapters.js";
 import type { MentionItemMedia as MentionItemMediaValue } from "./types.js";
 
-const iconProps = { size: 14, className: "shrink-0 text-muted-foreground" };
+const iconProps = { size: 14, className: "shrink-0 text-fg-muted" };
 
 const FRAME_SIZE = { sm: "size-4", md: "size-5", lg: "size-8" } as const;
 const TEXT_SIZE = {
@@ -56,9 +56,7 @@ function LegacyMentionIcon({
   fallbackIcon = "file",
 }: Pick<MentionItemMediaProps, "icon" | "fallbackIcon">) {
   if (!icon && fallbackIcon === "clipboard") {
-    return (
-      <IconClipboardList className="size-3 shrink-0 text-muted-foreground" />
-    );
+    return <IconClipboardList className="size-3 shrink-0 text-fg-muted" />;
   }
   switch (icon) {
     case "integration":

@@ -207,11 +207,18 @@ async function installRecorder(page: Page): Promise<void> {
           );
           const remounts: string[] = [];
           const screens: any[] = [];
+          // oracle-change: an empty board mounts only for drops. Track replacements while mounted and keep screen identities across gestures.
+          const board = document.querySelector(
+            "[data-board-surface-layer] iframe[data-design-preview-iframe]",
+          );
+          if (!board) this.seenIframes.delete("(board)");
           document
             .querySelectorAll("iframe[data-design-preview-iframe]")
             .forEach((el) => {
               const screenId =
-                el.getAttribute("data-screen-iframe-id") ?? "(active)";
+                el === board
+                  ? "(board)"
+                  : (el.getAttribute("data-screen-iframe-id") ?? "(active)");
               const prev = this.seenIframes.get(screenId);
               if (prev && prev !== el) remounts.push(screenId);
               this.seenIframes.set(screenId, el);
@@ -440,10 +447,10 @@ async function openDarkDesign(app: App, screenOne: string, screenTwo: string) {
   )!.id;
   await installRecorder(page);
   const canvasPoint = await canvasSamplePoint(page);
-  // oracle-change: the dark canvas now paints the design system's --surface-canvas token (#10501), 33,33,33 instead of 26,26,26.
+  // oracle-change: Design's dark --surface-canvas now resolves to #2B2B2B.
   await expect
     .poll(() => pixelAt(page, canvasPoint.x, canvasPoint.y))
-    .toBe("33,33,33");
+    .toBe("43,43,43");
   const zoomControl = page.getByRole("button", { name: /^\d+%$/ }).first();
   await zoomControl.click();
   const zoomInput = page.getByRole("textbox", { name: "Zoom percentage" });
@@ -569,79 +576,11 @@ function namedNodes(nodes: Map<string, SavedNode>, name: string) {
 
 test.use({ viewport: { width: 1600, height: 1000 } });
 
-test("flash color detection recognizes CSS and screenshot samples", () => {
-  expect(isLightRgb("255,255,255")).toBe(true);
-  expect(isLightRgb("rgb(255, 255, 255)")).toBe(true);
-  expect(isLightRgb("rgba(255, 255, 255, 1)")).toBe(true);
-  expect(isLightRgb("rgba(255, 255, 255, 0)")).toBe(false);
-  expect(isLightRgb("rgb(26, 26, 26)")).toBe(false);
-  expect(isLightRgb(null)).toBe(false);
-});
-
-test("frame recorder continues while a preview document has no root", async ({
-  page,
-}) => {
-  const errors: string[] = [];
-  page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto("about:blank");
-  await page.evaluate(() => {
-    const iframe = document.createElement("iframe");
-    iframe.dataset.designPreviewIframe = "true";
-    iframe.dataset.screenIframeId = "recorder-transition";
-    iframe.srcdoc = "<html><body>Preview</body></html>";
-    document.body.append(iframe);
-  });
-  await expect
-    .poll(() =>
-      page.evaluate(
-        () =>
-          !!document.querySelector<HTMLIFrameElement>("iframe")?.contentDocument
-            ?.body,
-      ),
-    )
-    .toBe(true);
-  await installRecorder(page);
-  await page.evaluate(() =>
-    document
-      .querySelector<HTMLIFrameElement>("iframe")!
-      .contentDocument!.documentElement.remove(),
-  );
-  await startRecorder(page, "document-root-transition");
-  await page.evaluate(async () => {
-    for (let i = 0; i < 4; i += 1)
-      await new Promise<void>((resolve) =>
-        requestAnimationFrame(() => resolve()),
-      );
-    const doc =
-      document.querySelector<HTMLIFrameElement>("iframe")!.contentDocument!;
-    doc.open();
-    doc.write(
-      '<html><body style="background: #fff">Restored preview</body></html>',
-    );
-    doc.close();
-    for (let i = 0; i < 4; i += 1)
-      await new Promise<void>((resolve) =>
-        requestAnimationFrame(() => resolve()),
-      );
-  });
-  const frames = await stopRecorder(page);
-  expect(errors).toEqual([]);
-  expect(frames.length).toBeGreaterThanOrEqual(4);
-  const screens = frames.flatMap((frame) => frame.screens);
-  expect(screens.some((screen) => screen.documentRootPresent === false)).toBe(
-    true,
-  );
-  expect(screens.some((screen) => screen.documentRootPresent === true)).toBe(
-    true,
-  );
-  expect(
-    screens.some(
-      (screen) =>
-        screen.documentRootPresent === true && isLightRgb(screen.bodyBg),
-    ),
-  ).toBe(true);
-});
-
+// oracle-change: removed the flash color helper test and the frame-recorder test, which exercised only this file's own helper on about:blank
+// oracle-change(templates/design/shared/drag-reflow.test.ts): the module has no importer outside its test, so both are deleted
+// oracle-change(templates/design/app/lib/design-authors.test.ts): the module has no importer outside its test, so both are deleted
+// oracle-change(templates/design/app/pages/design-editor/source-location.test.ts): the module has no importer outside its test, so both are deleted
+// oracle-change(templates/design/e2e/helpers-screen-routing.spec.ts): the spec tested the e2e helpers against a fake iframe, not the product
 test.describe("canvas flash — transient capture, dark theme, multi-screen", () => {
   test("overview canvas never paints a light/white frame across drag-into-container, undo x2, alt-drag-out, new shape, single-screen round trip, and resize", async ({
     app,

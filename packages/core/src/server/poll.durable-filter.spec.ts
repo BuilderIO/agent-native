@@ -46,7 +46,7 @@ describe("access check bookkeeping", () => {
 // oracle-change: Malformed JSON uses a parsed-row fallback; stored-row and settings-scope tests cover normalization and public visibility across both paths.
 describe("durable read filter against stored rows", () => {
   it("matches a stored owner with mixed case and padding", async () => {
-    const db = await createTestPglite();
+    const db = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await db.exec(`CREATE TABLE sync_events (
         id TEXT PRIMARY KEY, version BIGINT NOT NULL, event_json TEXT NOT NULL,

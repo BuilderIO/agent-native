@@ -166,7 +166,7 @@ describe("AgentKitChat header", () => {
   });
 
   it("drops the divider and keeps the header in the first grid row", () => {
-    const styles = readFileSync(join(__dirname, "styles.css"), "utf8");
+    const styles = readFileSync(join(__dirname, "chat.css"), "utf8");
     const rule = styles.match(/\n {2}\.agentkit-chat-header \{([^}]*)\}/)?.[1];
     expect(rule).toBeDefined();
     expect(rule).not.toContain("border-block-end");
@@ -249,7 +249,7 @@ describe("built-in follow-up row", () => {
   });
 
   it("fades chips in and skips the fade under reduced motion", () => {
-    const styles = readFileSync(join(__dirname, "styles.css"), "utf8");
+    const styles = readFileSync(join(__dirname, "chat.css"), "utf8");
     expect(styles).toMatch(
       /\.agentkit-suggestions-row \{[^}]*min-block-size: 2\.5rem;/,
     );

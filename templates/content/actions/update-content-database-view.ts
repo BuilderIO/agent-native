@@ -28,6 +28,7 @@ import {
   runReplaceContentDatabaseViews,
   runUpdateContentDatabaseView,
   updateContentDatabaseViewAgentSchema,
+  viewConfigBlockingFilterError,
   viewConfigDateFilterError,
   withSavableItemLayout,
 } from "./_database-view-setup.js";
@@ -257,6 +258,13 @@ export default defineAction({
       );
       if (dateError) {
         fail(dateError, { statusCode: 400, errorCode: "invalid_filter" });
+      }
+      const blockingError = viewConfigBlockingFilterError(
+        parseDatabaseViewConfig(nextViewConfigJson),
+        definitions,
+      );
+      if (blockingError) {
+        fail(blockingError, { statusCode: 400, errorCode: "invalid_filter" });
       }
 
       const userEmail = getRequestUserEmail();

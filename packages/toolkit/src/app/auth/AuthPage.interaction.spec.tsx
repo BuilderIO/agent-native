@@ -348,6 +348,93 @@ describe("AuthPage interactions", () => {
     },
   );
 
+  it("joins the app terms and Builder's into one short sentence under the card", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => ({
+        ok: true,
+        status: 200,
+        json: async () =>
+          String(input).includes("builder-signup-experiment")
+            ? {
+                status: "assigned",
+                id: "a".repeat(32),
+                variant: "automatic",
+                policy: "builder-signup-2026-11-06",
+              }
+            : { available: false },
+      })),
+    );
+    await act(async () => {
+      root.render(
+        <AuthPage
+          {...propsFromHtml(
+            getOnboardingHtml({
+              requestHost: "127.0.0.1",
+              requestPath: "/signup",
+              authMode: "magic-link",
+              builderSignupEnabled: true,
+            }),
+          )}
+          trackingApp="dispatch"
+          showGoogle
+          signupLegalNotice={{
+            termsUrl: "https://example.com/terms",
+            privacyUrl: "https://example.com/privacy",
+          }}
+          identitySsoEnabled={false}
+        />,
+      );
+    });
+    expect(container.querySelector(".legal-note")?.textContent).toBe(
+      "By signing up, you accept our Terms and Privacy Policy and Builder.io’s Terms and Privacy Policy.",
+    );
+  });
+
+  it("keeps a configured legal suffix when joining the app terms and Builder's", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => ({
+        ok: true,
+        status: 200,
+        json: async () =>
+          String(input).includes("builder-signup-experiment")
+            ? {
+                status: "assigned",
+                id: "a".repeat(32),
+                variant: "automatic",
+                policy: "builder-signup-2026-11-06",
+              }
+            : { available: false },
+      })),
+    );
+    await act(async () => {
+      root.render(
+        <AuthPage
+          {...propsFromHtml(
+            getOnboardingHtml({
+              requestHost: "127.0.0.1",
+              requestPath: "/signup",
+              authMode: "magic-link",
+              builderSignupEnabled: true,
+            }),
+          )}
+          trackingApp="dispatch"
+          showGoogle
+          signupLegalNotice={{
+            termsUrl: "https://example.com/terms",
+            privacyUrl: "https://example.com/privacy",
+            suffix: " (custom).",
+          }}
+          identitySsoEnabled={false}
+        />,
+      );
+    });
+    expect(container.querySelector(".legal-note")?.textContent).toBe(
+      "By signing up, you accept our Terms and Privacy Policy and Builder.io’s Terms and Privacy Policy (custom).",
+    );
+  });
+
   it("never asks for a Builder assignment when the server has not enabled it", async () => {
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => ({
       ok: true,
@@ -584,7 +671,7 @@ describe("AuthPage interactions", () => {
         ?.click();
     });
     const button = within(container).getByRole<HTMLButtonElement>("button", {
-      name: "Sign in with Google",
+      name: "Continue with Google",
     });
     expect(button.disabled).toBe(false);
     await act(async () => button.click());
@@ -679,7 +766,7 @@ describe("AuthPage interactions", () => {
 
     const page = within(container);
     const googleButton = page.getByRole<HTMLButtonElement>("button", {
-      name: "Sign in with Google",
+      name: "Continue with Google",
     });
     expect(googleButton.disabled).toBe(false);
 
@@ -688,7 +775,7 @@ describe("AuthPage interactions", () => {
     expect(googleButton.disabled).toBe(true);
     expect(googleButton.getAttribute("aria-busy")).toBe("true");
     expect(googleButton.hasAttribute("data-loading")).toBe(true);
-    expect(page.getByRole("button", { name: "Sign in with Google" })).toBe(
+    expect(page.getByRole("button", { name: "Continue with Google" })).toBe(
       googleButton,
     );
   });
@@ -1418,5 +1505,84 @@ describe("AuthPage interactions", () => {
     } finally {
       delete window.__agentNativeMobileOAuth;
     }
+  });
+  describe("signin_provider deep link", () => {
+    const desktopUserAgent = "Mozilla/5.0 AgentNativeDesktop/1.0";
+    const realUserAgent = window.navigator.userAgent;
+    const socialCalls = vi.fn();
+
+    function stubSocialFetch() {
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+          const url = String(input);
+          if (url.endsWith("/_agent-native/auth/ba/sign-in/social")) {
+            socialCalls(JSON.parse(String(init?.body)));
+            return Response.json({ error: "stop" }, { status: 400 });
+          }
+          if (url.endsWith("/_agent-native/auth/local-dev")) {
+            return Response.json({ available: false });
+          }
+          return Response.json({ error: "Not authenticated" });
+        }),
+      );
+    }
+
+    function setUserAgent(value: string) {
+      Object.defineProperty(window.navigator, "userAgent", {
+        value,
+        configurable: true,
+      });
+    }
+
+    async function renderWithHint(provider: string) {
+      window.history.replaceState(
+        {},
+        "",
+        `/sign-in?c=%2Fhome&signin_provider=${provider}`,
+      );
+      const prev = process.env.OPENAI_CLIENT_ID;
+      process.env.OPENAI_CLIENT_ID = "oaiapp_test123";
+      try {
+        const props = propsFromHtml(
+          getOnboardingHtml({
+            authMode: "magic-link",
+            requestPath: "/sign-in?c=%2Fhome",
+          }),
+        );
+        await act(async () => {
+          root.render(<AuthPage {...props} identitySsoEnabled={false} />);
+        });
+      } finally {
+        if (prev === undefined) delete process.env.OPENAI_CLIENT_ID;
+        else process.env.OPENAI_CLIENT_ID = prev;
+      }
+    }
+
+    afterEach(() => {
+      setUserAgent(realUserAgent);
+      socialCalls.mockClear();
+    });
+
+    it("starts ChatGPT once inside Desktop and strips the hint", async () => {
+      stubSocialFetch();
+      setUserAgent(desktopUserAgent);
+      await renderWithHint("chatgpt");
+      expect(socialCalls).toHaveBeenCalledTimes(1);
+      expect(window.location.search).not.toContain("signin_provider");
+      expect(window.location.search).toContain("c=%2Fhome");
+    });
+
+    it("ignores the hint outside Desktop and for unknown providers", async () => {
+      stubSocialFetch();
+      await renderWithHint("chatgpt");
+      expect(socialCalls).not.toHaveBeenCalled();
+      expect(window.location.search).toContain("signin_provider=chatgpt");
+      act(() => root.unmount());
+      root = createRoot(container);
+      setUserAgent(desktopUserAgent);
+      await renderWithHint("github");
+      expect(socialCalls).not.toHaveBeenCalled();
+    });
   });
 });

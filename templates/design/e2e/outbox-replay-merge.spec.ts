@@ -468,7 +468,8 @@ test("a refused frame resize shows Not saved at once and saves itself once the s
       body: JSON.stringify({ error: "Internal server error" }),
     }),
   );
-  const width = page.getByRole("textbox", { name: /^W(?: size in pixels)?$/ });
+  // oracle-change: W/H are token fields with a mode list, so they are comboboxes
+  const width = page.getByRole("combobox", { name: "W size in pixels" });
   await width.fill("900");
   await width.press("Enter");
   // Shorter than the first 5 s retry, so the chip comes from the failed save

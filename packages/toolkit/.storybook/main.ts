@@ -15,6 +15,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const config: StorybookConfig & {
   experimental_manifests?: (manifests: Manifests) => Manifests;
 } = {
+  staticDirs: [{ from: "../../design-system-react/dist", to: "/" }],
   stories: ["../dev/stories/**/*.mdx", "../dev/stories/**/*.stories.tsx"],
   addons: [
     {

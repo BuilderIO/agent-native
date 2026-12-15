@@ -5756,22 +5756,25 @@ export function extractThreadMeta(repo: any): {
   preview: string;
 } {
   const titleOverride = normalizeThreadTitle(repo?._titleOverride);
-  const msgs = repo?.messages;
-  if (!Array.isArray(msgs) || msgs.length === 0)
-    return { title: titleOverride, preview: "" };
+  const msgs =
+    Array.isArray(repo?.messages) && repo.messages.length
+      ? repo.messages
+      : repo?.agentKit?.messages;
+  if (!Array.isArray(msgs)) return { title: titleOverride, preview: "" };
 
   let title = "";
   let preview = "";
   for (const entry of msgs) {
     const msg = entry?.message ?? entry;
-    if (msg.role !== "user") continue;
-    const textParts = Array.isArray(msg.content)
-      ? msg.content
-          .filter((p: any) => p.type === "text")
-          .map((p: any) => p.text)
+    if (msg?.role !== "user" || msg.status === "streaming") continue;
+    const content = msg.content ?? msg.parts;
+    const textParts = Array.isArray(content)
+      ? content
+          .filter((p) => p?.type === "text" && typeof p.text === "string")
+          .map((p) => p.text)
           .join(" ")
-      : typeof msg.content === "string"
-        ? msg.content
+      : typeof content === "string"
+        ? content
         : "";
     const visiblePrompt = stripAgentChatContextFromMessage(textParts)
       .replace(/@\[([^\]|]+)\|[^\]]*\]/g, "@$1")

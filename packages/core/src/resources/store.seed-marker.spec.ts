@@ -82,7 +82,7 @@ afterAll(() => {
 });
 
 beforeEach(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   writes = [];
   failLearnSharedApprovalMigration = false;
   failBuiltinAgentSeed = false;
