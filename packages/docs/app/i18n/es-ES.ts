@@ -2420,7 +2420,8 @@ const esES = {
   downloadPage: {
     title: "Descargar Agent-Native",
     body: "Disponible para Mac con chip de Apple. Apúntate a la lista de espera de Windows o Linux para recibir un correo cuando tu versión esté disponible.",
-    bodyWithIntel: "Disponible para Mac con chip de Apple o Intel. Apúntate a la lista de espera de Windows o Linux para recibir un correo cuando tu versión esté disponible.",
+    bodyWithIntel:
+      "Disponible para Mac con chip de Apple o Intel. Apúntate a la lista de espera de Windows o Linux para recibir un correo cuando tu versión esté disponible.",
     joined:
       "Ya estás en la lista. Te avisaremos por correo cuando esté disponible.",
     openDesktop: "Abrir Agent-Native",

@@ -457,9 +457,7 @@ export default function DownloadPage() {
     option: MacDownloadOption,
   ) {
     const label =
-      placement === "grid"
-        ? t(option.gridLabelKey)
-        : t(option.primaryLabelKey);
+      placement === "grid" ? t(option.gridLabelKey) : t(option.primaryLabelKey);
     setConfirmedDownload({ url: option.asset.url, placement });
     trackEvent("desktop download", {
       channel,
@@ -554,9 +552,7 @@ export default function DownloadPage() {
           </div>
           <p className="m-0 max-w-[560px] font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-paragraph-1)] leading-[1.4] text-[var(--b-text-secondary)]">
             {t(
-              intelOption
-                ? "downloadPage.bodyWithIntel"
-                : "downloadPage.body",
+              intelOption ? "downloadPage.bodyWithIntel" : "downloadPage.body",
             )}
           </p>
 
@@ -591,9 +587,7 @@ export default function DownloadPage() {
                 macOptions.map((option, index) => (
                   <Button
                     key={option.kind}
-                    variant={
-                      isDesktopApp || index > 0 ? "secondary" : "cta"
-                    }
+                    variant={isDesktopApp || index > 0 ? "secondary" : "cta"}
                     icon={null}
                     href={option.asset.url}
                     target="_blank"
@@ -698,9 +692,7 @@ export default function DownloadPage() {
                             href={intelOption.asset.url}
                             target="_blank"
                             rel="noreferrer"
-                            onClick={() =>
-                              handleDownload("grid", intelOption)
-                            }
+                            onClick={() => handleDownload("grid", intelOption)}
                             className={`${GRID_ROW_CLASS} text-[var(--b-text-secondary)] hover:text-[var(--b-text-primary)]`}
                           >
                             <span className={GRID_LABEL_CLASS}>

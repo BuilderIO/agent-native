@@ -2381,7 +2381,8 @@ const enUS = {
   downloadPage: {
     title: "Download Agent-Native",
     body: "Available for Mac with Apple silicon. Join the Windows or Linux waitlist below to get an email when your version is ready.",
-    bodyWithIntel: "Available for Mac with Apple silicon or Intel. Join the Windows or Linux waitlist below to get an email when your version is ready.",
+    bodyWithIntel:
+      "Available for Mac with Apple silicon or Intel. Join the Windows or Linux waitlist below to get an email when your version is ready.",
     joined: "You're on the waitlist. We'll email you when it's ready.",
     openDesktop: "Open Agent-Native",
     downloadInstaller: "Download installer",

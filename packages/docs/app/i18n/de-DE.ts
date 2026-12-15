@@ -2423,7 +2423,8 @@ const deDE = {
   downloadPage: {
     title: "Agent-Native herunterladen",
     body: "Verfügbar für Macs mit Apple Chip. Trag dich unten für Windows oder Linux ein, um zum Start eine E-Mail zu erhalten.",
-    bodyWithIntel: "Verfügbar für Macs mit Apple Chip oder Intel. Trag dich unten für Windows oder Linux ein, um zum Start eine E-Mail zu erhalten.",
+    bodyWithIntel:
+      "Verfügbar für Macs mit Apple Chip oder Intel. Trag dich unten für Windows oder Linux ein, um zum Start eine E-Mail zu erhalten.",
     joined:
       "Du stehst auf der Warteliste. Wir melden uns per E-Mail, sobald es so weit ist.",
     openDesktop: "Agent-Native öffnen",

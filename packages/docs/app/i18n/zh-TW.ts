@@ -2310,7 +2310,8 @@ const messages = {
   downloadPage: {
     title: "下載 Agent-Native",
     body: "目前支援搭載 Apple 晶片的 Mac。加入下方的 Windows 或 Linux 候補名單，版本推出時我們會以電子郵件通知你。",
-    bodyWithIntel: "目前支援搭載 Apple 晶片或 Intel 晶片的 Mac。加入下方的 Windows 或 Linux 候補名單，版本推出時我們會以電子郵件通知你。",
+    bodyWithIntel:
+      "目前支援搭載 Apple 晶片或 Intel 晶片的 Mac。加入下方的 Windows 或 Linux 候補名單，版本推出時我們會以電子郵件通知你。",
     joined: "已加入候補名單。版本推出時我們會以電子郵件通知你。",
     openDesktop: "開啟 Agent-Native",
     downloadInstaller: "下載安裝程式",

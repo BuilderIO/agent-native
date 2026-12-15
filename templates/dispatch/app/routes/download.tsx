@@ -99,9 +99,7 @@ async function fetchRelease(): Promise<DesktopRelease> {
 export default function DownloadPage() {
   const t = useT();
   const [detected, setDetected] = useState<PlatformId | null>(null);
-  const [startedAssetName, setStartedAssetName] = useState<string | null>(
-    null,
-  );
+  const [startedAssetName, setStartedAssetName] = useState<string | null>(null);
   const {
     data: release,
     isError,
