@@ -15920,6 +15920,11 @@ const Screen = memo(function Screen({
                     frameId: screen.id,
                   }}
                   onView={() => onOpenAppFrame(screen.id)}
+                  onRefresh={
+                    appFrameBadge === "code-changed" && onRefreshAppFrame
+                      ? (choice) => onRefreshAppFrame(screen.id, choice)
+                      : undefined
+                  }
                 />
               ) : typeof appFramePending === "number" && appFramePending > 0 ? (
                 <span
