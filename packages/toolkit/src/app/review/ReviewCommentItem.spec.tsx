@@ -85,6 +85,7 @@ describe("ReviewCommentItem", () => {
       />,
     );
     const name = container.querySelector("span.truncate");
+    expect(name?.closest('[data-review-comment-row="thread"]')).toBeTruthy();
     expect(name?.className).toContain("font-semibold");
     expect(reactButton()).not.toBeNull();
     expect(container.querySelector("[data-review-comment-clock]")).toBeNull();
