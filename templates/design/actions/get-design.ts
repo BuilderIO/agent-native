@@ -31,6 +31,19 @@ const DESIGN_VIEW_TRACK_WINDOW_MS = 30 * 60 * 1000;
 const DESIGN_VIEW_TRACK_MAX_KEYS = 5000;
 const lastDesignViewTrackedAt = new Map<string, number>();
 
+// The container's preview URL is for the UI and server only; the model repeats whatever it reads.
+function previewUrlOf(data: unknown): string | undefined {
+  try {
+    const parsed = typeof data === "string" ? JSON.parse(data) : data;
+    const url = (parsed as { fusionApp?: { previewUrl?: unknown } } | null)
+      ?.fusionApp?.previewUrl;
+    return typeof url === "string" && url ? url.replace(/\/+$/, "") : undefined;
+  } catch (err) {
+    console.warn("[get-design] could not read fusionApp.previewUrl", err);
+    return undefined;
+  }
+}
+
 const ANALYTICS_ANONYMOUS_ID_PATTERN = /^[A-Za-z0-9_-]{1,128}$/;
 
 // Mirrors core's `readAnalyticsAnonymousId` (server/attribution.ts), which no
@@ -252,6 +265,19 @@ export default defineAction({
     const pages = canPersistSource
       ? await ensureDesignPages(id)
       : await readDesignPages(id);
+    const previewUrl = previewUrlOf(row.data);
+    const withoutPreviewUrl = <T extends string | null | undefined>(
+      text: T,
+    ): T =>
+      previewUrl && typeof text === "string"
+        ? (text.split(previewUrl).join("") as T)
+        : text;
+    const designData =
+      includeDesignData === false
+        ? null
+        : designDataForAccessRole(row.data ?? null, access.role, {
+            liveCollaborationEnabled: row.liveCollaborationEnabled === true,
+          });
     return {
       id: row.id,
       pages,
@@ -260,11 +286,9 @@ export default defineAction({
       projectType: row.projectType,
       liveCollaborationEnabled: row.liveCollaborationEnabled === true,
       data:
-        includeDesignData === false
-          ? null
-          : designDataForAccessRole(row.data ?? null, access.role, {
-              liveCollaborationEnabled: row.liveCollaborationEnabled === true,
-            }),
+        typeof designData === "string"
+          ? withoutPreviewUrl(designData)
+          : designData,
       visibility: row.visibility,
       createdAt: row.createdAt,
       updatedAt: row.updatedAt,
@@ -285,7 +309,10 @@ export default defineAction({
         if (!("content" in f)) {
           throw new Error("File content was requested but not selected");
         }
-        return { ...metadata, content: f.content };
+        return {
+          ...metadata,
+          content: withoutPreviewUrl(f.content as string | null),
+        };
       }),
     };
   },

@@ -729,6 +729,9 @@ describe("queued submission inbox recurring sweep", () => {
     vi.mocked(runRecurringSweepHandlers).mockResolvedValueOnce({
       registered: 1,
       failed: ["mail-background-jobs"],
+      failureDetails: [
+        { handlerId: "mail-background-jobs", steps: ["processJobs"] },
+      ],
     });
     const sweep = await createSweepHandler();
     const response = await sweep();
@@ -737,7 +740,12 @@ describe("queued submission inbox recurring sweep", () => {
     await expect(response.json()).resolves.toMatchObject({
       ok: false,
       incompleteSteps: ["appSweepHandlers"],
-      appSweepHandlers: { failed: ["mail-background-jobs"] },
+      appSweepHandlers: {
+        failed: ["mail-background-jobs"],
+        failureDetails: [
+          { handlerId: "mail-background-jobs", steps: ["processJobs"] },
+        ],
+      },
     });
   });
 

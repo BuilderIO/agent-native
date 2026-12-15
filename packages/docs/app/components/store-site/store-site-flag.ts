@@ -1,10 +1,36 @@
-import { data } from "react-router";
+import { useEffect } from "react";
+import { data, useLocation, useNavigate } from "react-router";
 
 import { useShellSettled } from "../../shell-ready";
 
-export const STORE_SITE_ENABLED = import.meta.env.VITE_STORE_SITE === "true";
+// Render the same site on the server and client in local development, even
+// through forwarded ports. Production still requires an explicit opt-in.
+export const STORE_SITE_ENABLED =
+  (import.meta.env.VITE_STORE_SITE ??
+    (import.meta.env.MODE === "development" ? "true" : "false")) === "true";
 
-function isPreview(search: string) {
+// The prerendered header is visible before React Router handles clicks.
+// Forward this visit's opt-in on native navigation until the shell takes over.
+export const STORE_PREVIEW_INIT_SCRIPT = String.raw`(() => {
+  if (new URLSearchParams(location.search).get("preview") !== "store") return;
+  function preserve(event) {
+    const link = event.target.closest?.("a[href]");
+    if (!link || event.defaultPrevented || link.hasAttribute("download")) return;
+    const url = new URL(link.getAttribute("href"), document.baseURI);
+    if (url.origin !== location.origin || url.searchParams.has("preview")) return;
+    if (!/^\/(?:[a-z]{2}-[a-z]{2}\/)?(?:(?:apps|docs|download|framework)\/?)?$/i.test(url.pathname)) return;
+    url.searchParams.set("preview", "store");
+    link.setAttribute("href", url.pathname + url.search + url.hash);
+  }
+  document.addEventListener("click", preserve);
+  document.addEventListener("auxclick", preserve);
+  document.addEventListener("store-router-ready", () => {
+    document.removeEventListener("click", preserve);
+    document.removeEventListener("auxclick", preserve);
+  }, { once: true });
+})();`;
+
+export function isPreview(search: string) {
   return new URLSearchParams(search).get("preview") === "store";
 }
 
@@ -12,6 +38,29 @@ function isPreview(search: string) {
 // changing the experience, and a fresh load never inherits a previous visit.
 const previewDocument =
   typeof window !== "undefined" && isPreview(window.location.search);
+
+// Detail pages are gated on a fresh request too (including open in new tab).
+export function storeDetailPath(path: string) {
+  return previewDocument && !STORE_SITE_ENABLED
+    ? path + (path.includes("?") ? "&" : "?") + "preview=store"
+    : path;
+}
+
+// A preview document keeps ?preview=store in the address bar, so reload, Back
+// after a reload, and a link opened in a new tab stay in the Store.
+export function useKeepStorePreview() {
+  const { pathname, search, hash } = useLocation();
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (!previewDocument || STORE_SITE_ENABLED || isPreview(search)) return;
+    const params = new URLSearchParams(search);
+    params.set("preview", "store");
+    void navigate(
+      { pathname, search: "?" + params, hash },
+      { replace: true, preventScrollReset: true },
+    );
+  }, [pathname, search, hash, navigate]);
+}
 
 export function useStoreSite() {
   // Match prerendered HTML until the router has hydrated.

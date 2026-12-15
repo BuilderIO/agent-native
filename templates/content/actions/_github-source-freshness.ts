@@ -3,13 +3,14 @@ import {
   runWithRequestContext,
   type RecurringSweepContext,
 } from "@agent-native/core/server";
-import { and, asc, eq, inArray, isNull, lt, or, sql } from "drizzle-orm";
+import { and, asc, eq, gte, inArray, isNull, lt, or, sql } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
 import { documentChangeResource } from "../server/lib/document-change-resource.js";
 import { GITHUB_PULL_REQUESTS_SOURCE_TYPE } from "../shared/github-pull-requests.js";
 import { GITHUB_SOURCE_TYPE } from "../shared/github-source.js";
 import { refreshGitHubPullRequestsBeforeRead } from "./_github-pull-requests-freshness.js";
+import { sendGitHubSourceEdits } from "./_github-sender.js";
 import { readGitHubSourceState } from "./_github-source-metadata.js";
 import {
   syncGitHubSource,
@@ -34,6 +35,11 @@ const SWEEP_SYNC_BUDGET_MS = 20_000;
  * finds the link free and carries the push on.
  */
 const SWEEP_PUSH_BUDGET_MS = 50_000;
+/**
+ * The share of a link for review in which Content's bot commits the edits
+ * people made, after its sync.
+ */
+const SWEEP_SEND_BUDGET_MS = 20_000;
 /** Links the background sync checks at once. */
 const SWEEP_CONCURRENCY = 4;
 /** The background sync skips links a read or another sync checked this recently. */
@@ -148,7 +154,14 @@ async function statusChanged(link: GitHubLink) {
 }
 
 export function githubSyncChangedRows(result: GitHubSyncResult) {
-  return result.created + result.updated + result.renamed + result.trashed > 0;
+  return (
+    result.created +
+      result.updated +
+      result.renamed +
+      result.trashed +
+      result.conflicted >
+    0
+  );
 }
 
 /**
@@ -321,30 +334,75 @@ export async function runGitHubSourceSweep(context: RecurringSweepContext) {
       .map(({ link }) => link),
   );
   const order = [...due.filter((link) => !carrying.has(link)), ...carrying];
-  let next = 0;
+  // A link people keep reading is checked by their reads and never comes due
+  // here, so links for review that aren't due still get their edits sent.
+  const sendOnly = (
+    await getDb()
+      .select(linkColumns)
+      .from(schema.contentDatabaseSources)
+      .innerJoin(schema.contentDatabases, sourceDatabase)
+      .innerJoin(
+        schema.documents,
+        eq(schema.documents.id, schema.contentDatabases.documentId),
+      )
+      .where(
+        and(
+          eq(schema.contentDatabaseSources.sourceType, GITHUB_SOURCE_TYPE),
+          isNull(schema.contentDatabases.deletedAt),
+          isNull(schema.documents.trashedAt),
+          gte(schema.contentDatabaseSources.lastRefreshedAt, checkedBefore),
+        ),
+      )
+      .limit(SWEEP_MAX_LINKS)
+  ).filter((link) => linkState(link.metadataJson)?.mode === "review");
+  const jobs = [
+    ...order.map((link) => ({ link, sync: true })),
+    ...sendOnly.map((link) => ({ link, sync: false })),
+  ];
   const worker = async () => {
-    while (next < order.length) {
-      const link = order[next++]!;
+    for (let job = jobs.shift(); job; job = jobs.shift()) {
+      const { link } = job;
       const remaining = context.deadlineAt - Date.now();
       if (context.signal?.aborted || remaining < 2_000) return;
       const owner = linkedBy(link);
       if (!owner) continue;
       try {
-        const result = await runWithRequestContext(
-          { userEmail: owner, orgId: link.orgId ?? undefined },
-          () =>
-            syncGitHubSource({
-              sourceId: link.sourceId,
-              budgetMs: Math.min(
-                carrying.has(link)
-                  ? SWEEP_PUSH_BUDGET_MS
-                  : SWEEP_SYNC_BUDGET_MS,
-                remaining - 1_000,
-              ),
-              signal: context.signal,
-            }),
-        );
-        await announceSync(link, owner, result);
+        let synced = !job.sync;
+        if (job.sync) {
+          const result = await runWithRequestContext(
+            { userEmail: owner, ...(link.orgId ? { orgId: link.orgId } : {}) },
+            () =>
+              syncGitHubSource({
+                sourceId: link.sourceId,
+                budgetMs: Math.min(
+                  carrying.has(link)
+                    ? SWEEP_PUSH_BUDGET_MS
+                    : SWEEP_SYNC_BUDGET_MS,
+                  remaining - 1_000,
+                ),
+                ...(context.signal ? { signal: context.signal } : {}),
+              }),
+          );
+          await announceSync(link, owner, result);
+          synced = result.state === "synced" || result.state === "unchanged";
+        }
+        const left = context.deadlineAt - Date.now();
+        if (
+          linkState(link.metadataJson)?.mode === "review" &&
+          synced &&
+          !context.signal?.aborted &&
+          left >= 2_000
+        ) {
+          await runWithRequestContext(
+            { userEmail: owner, ...(link.orgId ? { orgId: link.orgId } : {}) },
+            () =>
+              sendGitHubSourceEdits({
+                sourceId: link.sourceId,
+                budgetMs: Math.min(SWEEP_SEND_BUDGET_MS, left - 1_000),
+                signal: context.signal,
+              }),
+          );
+        }
       } catch (error) {
         // coercion-ok: one link's failure is recorded on that link by the sync; the rest still run.
         console.warn(
@@ -355,6 +413,6 @@ export async function runGitHubSourceSweep(context: RecurringSweepContext) {
     }
   };
   await Promise.all(
-    Array.from({ length: Math.min(SWEEP_CONCURRENCY, order.length) }, worker),
+    Array.from({ length: Math.min(SWEEP_CONCURRENCY, jobs.length) }, worker),
   );
 }

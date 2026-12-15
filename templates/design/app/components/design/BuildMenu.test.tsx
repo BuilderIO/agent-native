@@ -18,7 +18,19 @@ vi.mock("@agent-native/toolkit/ui/base-ui/toast", () => ({
 }));
 vi.mock("@agent-native/core/client/hooks", () => ({
   useActionMutation: () => ({ mutate: mocks.mutate, isPending: false }),
-  useActionQuery: () => ({ data: { batch: mocks.batch } }),
+  useActionQuery: () => {
+    const batch = mocks.batch as {
+      changes: { key: string; status: string }[];
+    } | null;
+    return {
+      data: {
+        batch,
+        statusByKey: Object.fromEntries(
+          (batch?.changes ?? []).map((c) => [c.key, c.status]),
+        ),
+      },
+    };
+  },
 }));
 vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
@@ -38,6 +50,7 @@ const change: PendingChange = {
 async function openMenu(
   dismiss: (change: PendingChange) => boolean,
   row: PendingChange = change,
+  agentBusy = false,
 ) {
   (
     globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
@@ -49,9 +62,11 @@ async function openMenu(
     root.render(
       <BuildMenu
         designId="d1"
+        agentBusy={agentBusy}
         pending={{
           changes: [row],
           countsByFrame: { [change.frameId]: 1 },
+          titleByFrame: { [change.frameId]: "Checkout" },
           status: "ready",
           truncated: false,
           dismiss,
@@ -81,6 +96,13 @@ async function openMenu(
   };
 }
 
+const clickRun = () =>
+  act(async () => {
+    Array.from(document.querySelectorAll("button"))
+      .find((button) => button.textContent === "designEditor.build.run")
+      ?.click();
+  });
+
 const clickDismiss = () =>
   act(async () => {
     document
@@ -91,6 +113,7 @@ const clickDismiss = () =>
 describe("BuildMenu", () => {
   afterEach(() => {
     toastError.mockClear();
+    mocks.mutate.mockClear();
     mocks.batch = null;
   });
 
@@ -133,6 +156,31 @@ describe("BuildMenu", () => {
     await close();
   });
 
+  it("hides Retry while the agent works and asks to check the app before retrying an unconfirmed change", async () => {
+    const unconfirmed = {
+      status: "unconfirmed",
+      file: "src/Card.tsx",
+      property: "color",
+      frameId: "f1",
+    };
+    mocks.batch = { batchId: "b1", changedFiles: null, changes: [unconfirmed] };
+    const closeBusy = await openMenu(() => true, change, true);
+    expect(document.body.textContent).not.toContain("designEditor.build.retry");
+    await closeBusy();
+
+    const close = await openMenu(() => true);
+    await act(async () => {
+      [...document.querySelectorAll("button")]
+        .find((b) => b.textContent === "designEditor.build.retry")
+        ?.click();
+    });
+    expect(document.body.textContent).toContain(
+      "designEditor.build.checkAppDescription",
+    );
+    expect(mocks.mutate).not.toHaveBeenCalled();
+    await close();
+  });
+
   it("lists a variant switch with the variant before and after", async () => {
     const close = await openMenu(
       vi.fn(() => true),
@@ -154,17 +202,24 @@ describe("BuildMenu", () => {
     await close();
   });
 
-  it("builds the design's changes from the menu", async () => {
+  it("builds the frames that are checked, all of them by default", async () => {
     const close = await openMenu(() => true);
-    await act(async () => {
-      Array.from(document.querySelectorAll("button"))
-        .find((button) => button.textContent === "designEditor.build.run")
-        ?.click();
-    });
+    expect(document.body.textContent).toContain("Checkout");
+    await clickRun();
     expect(mocks.mutate).toHaveBeenCalledWith(
-      { designId: "d1" },
+      { designId: "d1", frameIds: ["f1"] },
       expect.any(Object),
     );
+    await close();
+  });
+
+  it("leaves out a frame that is unchecked", async () => {
+    const close = await openMenu(() => true);
+    await act(async () => {
+      document.querySelector<HTMLElement>("label")?.click();
+    });
+    await clickRun();
+    expect(mocks.mutate).not.toHaveBeenCalled();
     await close();
   });
 

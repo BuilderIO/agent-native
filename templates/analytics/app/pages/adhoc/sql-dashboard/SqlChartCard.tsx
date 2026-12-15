@@ -429,7 +429,7 @@ export function SqlChartCard({
   }, [queryKey]);
 
   const handleExportToGoogleSheets = useCallback(async () => {
-    if (!dashboardId || panel.chartType !== "table") return;
+    if (!dashboardId) return;
 
     try {
       const result = (await exportToGoogleSheets.mutateAsync({
@@ -996,9 +996,9 @@ export function SqlChartCard({
                       {t("sqlDashboard.copyTable")}
                     </DropdownMenuItem>
                   )}
-                  {panel.chartType === "table" && dashboardId ? (
+                  {dashboardId ? (
                     <DropdownMenuItem
-                      disabled={exportToGoogleSheets.isPending}
+                      disabled={!exportCsv || exportToGoogleSheets.isPending}
                       onSelect={() => void handleExportToGoogleSheets()}
                     >
                       <IconBrandGoogle className="h-4 w-4 mr-2" />

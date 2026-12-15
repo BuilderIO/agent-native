@@ -12,37 +12,72 @@ export type SequenceRegion =
 
 const MAX_LCS_CELLS = 4_000_000;
 
+/**
+ * Whether `a[i]` and `b[j]`, alike by key, are also written alike. Of the
+ * ways to keep the most items, the diff keeps the most written alike.
+ */
+export type ExactMatch = (i: number, j: number) => boolean;
+
 function matchedPairs(
   a: readonly string[],
   b: readonly string[],
+  exact?: ExactMatch,
 ): Array<[number, number]> {
   const n = a.length;
   const m = b.length;
   if (n === 0 || m === 0 || (n + 1) * (m + 1) > MAX_LCS_CELLS) return [];
   const width = m + 1;
-  const table = new Uint32Array((n + 1) * width);
+  // Per cell, the most items kept from there on and, of those ways, the most
+  // written alike. Neither count passes the shorter side, at most 2,000.
+  const kept = new Uint32Array((n + 1) * width);
+  const alike = exact ? new Uint16Array((n + 1) * width) : null;
+  const better = (cell: number, other: number) =>
+    orZero(kept[cell]) - orZero(kept[other]) ||
+    (alike ? orZero(alike[cell]) - orZero(alike[other]) : 0);
+  const matchKept = (i: number, j: number) =>
+    orZero(kept[(i + 1) * width + j + 1]) + 1;
+  const matchAlike = (i: number, j: number) =>
+    alike
+      ? orZero(alike[(i + 1) * width + j + 1]) + (exact?.(i, j) ? 1 : 0)
+      : 0;
+  // Which of skipping `a[i]` or `b[j]` keeps more; ties skip `a[i]`.
+  const skip = (i: number, j: number) => {
+    const down = (i + 1) * width + j;
+    const right = i * width + j + 1;
+    return better(down, right) >= 0 ? down : right;
+  };
   for (let i = n - 1; i >= 0; i--) {
     for (let j = m - 1; j >= 0; j--) {
-      table[i * width + j] =
-        a[i] === b[j]
-          ? orZero(table[(i + 1) * width + j + 1]) + 1
-          : Math.max(
-              orZero(table[(i + 1) * width + j]),
-              orZero(table[i * width + j + 1]),
-            );
+      const cell = i * width + j;
+      const skipped = skip(i, j);
+      let count = orZero(kept[skipped]);
+      let same = alike ? orZero(alike[skipped]) : 0;
+      if (a[i] === b[j]) {
+        const matchCount = matchKept(i, j);
+        const matchSame = matchAlike(i, j);
+        if (matchCount > count || (matchCount === count && matchSame >= same)) {
+          count = matchCount;
+          same = matchSame;
+        }
+      }
+      kept[cell] = count;
+      if (alike) alike[cell] = same;
     }
   }
   const pairs: Array<[number, number]> = [];
   let i = 0;
   let j = 0;
   while (i < n && j < m) {
-    if (a[i] === b[j]) {
+    const cell = i * width + j;
+    if (
+      a[i] === b[j] &&
+      matchKept(i, j) === orZero(kept[cell]) &&
+      matchAlike(i, j) === (alike ? orZero(alike[cell]) : 0)
+    ) {
       pairs.push([i, j]);
       i++;
       j++;
-    } else if (
-      orZero(table[(i + 1) * width + j]) >= orZero(table[i * width + j + 1])
-    ) {
+    } else if (skip(i, j) === (i + 1) * width + j) {
       i++;
     } else {
       j++;
@@ -54,6 +89,7 @@ function matchedPairs(
 export function diffSequences(
   a: readonly string[],
   b: readonly string[],
+  exact?: ExactMatch,
 ): SequenceRegion[] {
   let prefix = 0;
   while (prefix < a.length && prefix < b.length && a[prefix] === b[prefix]) {
@@ -70,6 +106,7 @@ export function diffSequences(
   const middle = matchedPairs(
     a.slice(prefix, a.length - suffix),
     b.slice(prefix, b.length - suffix),
+    exact && ((i, j) => exact(i + prefix, j + prefix)),
   ).map(([i, j]): [number, number] => [i + prefix, j + prefix]);
 
   const matches: Array<[number, number]> = [];

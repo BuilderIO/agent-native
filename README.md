@@ -8,12 +8,32 @@
     srcset="https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F7628600bc10a4940b78f42c5df7628b0"
   />
   <img
-    alt="Agent-Native: The agentic application framework"
+    alt="Agent-Native"
     src="https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F7628600bc10a4940b78f42c5df7628b0"
   />
 </picture>
 
 # Agent-Native
+
+**Apps that adapt to every person.**
+
+Start with a free, open-source app. Ask an agent like Claude to change how it works, or install a mod someone else built.
+
+[Download Agent-Native for macOS](https://www.agent-native.com/download?utm_source=github&utm_medium=referral&utm_content=readme) · [Browse the Store](https://www.agent-native.com/apps/?preview=store&utm_source=github&utm_medium=referral&utm_content=readme)
+
+## Make an app your own
+
+- **Try a mod without connecting an AI account.** In the Store, add Code Window to Excalidraw to put editable code beside a diagram.
+- **Combine mods.** In T3 Code, pair Simple Sidebar with Inbox to keep the thread list compact and see which chats need you.
+- **Ask for a change.** Connect your agent, open a supported app’s source editor, and describe what you want. Try “Add a one-click PNG export button next to Share.” Review the preview before you keep it.
+
+Source editing is in preview. Support varies by app and currently requires an Apple silicon Mac.
+
+![PhotoCraft’s Layers and Properties panels beside a poster as the editor toggles between blue and teal](.github/readme/photocraft.gif)
+
+_Manual edit in PhotoCraft 0.24.6 using its built-in tools._
+
+## Build your own app
 
 Agent-Native is an open-source TypeScript framework for building agents that pair autonomous work with a purpose-built UI. Define each capability once as an [action](https://agent-native.com/docs/actions-overview?utm_source=github&utm_medium=referral&utm_content=readme): the agent uses it as a tool, and the UI calls it from code.
 
@@ -62,7 +82,7 @@ export default defineAction({
 
 The agent receives `hello` as a tool. React calls the same function with `useActionQuery("hello", { name: "Alex" })`. Agent-Native also exposes it through HTTP, MCP, A2A, and the CLI.
 
-Actions may set `persistInChatHistory: false` for sensitive results. Live tool calls and the current UI retain their values, while durable chat, trace and audit payloads omit the private content and its derived assistant output. Later requests use the server's sanitized thread history; unavailable projections return a retryable error. Browser caching is controlled separately with `persistInBrowser: false`. The current model invocation still receives the tool result. Private turns skip Context Xray transformation and manifest persistence. This policy does not erase historical records.
+Actions may set `persistInChatHistory: false` for sensitive results. Live tool calls and the current UI retain their values, while durable chat, trace and audit payloads omit private tool inputs and results. Visible assistant prose is saved in chat history and may quote data from the action. Private-turn prose remains excluded from traces and sanitized model history. Later requests use the server's sanitized thread history; unavailable projections return a retryable error. Browser caching is controlled separately with `persistInBrowser: false`. The current model invocation still receives the tool result. Private turns skip Context Xray transformation and manifest persistence. This policy does not erase historical records.
 
 Private approvals retain an opaque server approval ID, with server-keyed argument checks. Pending approvals created before this format or before a server encryption-key rotation require a new approval. An interrupted turn that already dispatched a private tool cannot safely reconstruct its omitted input and result, so automatic recovery stops and requires a new turn. A verified approval-only pause that did not execute remains resumable.
 

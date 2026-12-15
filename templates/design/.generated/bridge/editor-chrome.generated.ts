@@ -4841,7 +4841,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (el instanceof HTMLIFrameElement && !isSourceOwned(el) && el.getAttribute("aria-hidden") === "true" && el.offsetWidth === 0 && el.offsetHeight === 0) {
         return false;
       }
-      return !(isOverlayElement(el) || el.closest("[data-agent-native-edit-overlay]"));
+      return !(isOverlayElement(el) || el.closest("[data-agent-native-edit-overlay]") || // Sonner's toast region is app chrome, not a screen layer.
+      el.matches('section[aria-label^="Notifications"][aria-live]'));
     }
     function serializeRuntimeLayerSnapshot2(excludedRoot, preparedImageSources, unavailableImageSources) {
       var snapshot = serializeRuntimeLayerSnapshot(
@@ -25665,6 +25666,12 @@ export const editorChromeBridgeScript: string = `"use strict";
       var programmaticFlag = !!e && e.agentNativeProgrammaticTextEdit === true;
       var rawTargetFallback = programmaticFlag && !isRejectedRawTextEditTarget(eventTarget) ? eventTarget : null;
       var target = programmaticFlag ? rawTargetFallback || findTextEditTarget(eventTarget) : findTextEditTarget(elementFromEditorPoint(e.clientX, e.clientY)) || findTextEditTarget(eventTarget) || rawTargetFallback;
+      if (!target && !programmaticFlag && eventTarget) {
+        var dataTextHost = eventTarget.closest(
+          "[" + TEXT_FROM_DATA_ATTRIBUTE + "]"
+        );
+        if (dataTextHost && hasTextContent(dataTextHost)) target = dataTextHost;
+      }
       if (!target || target.nodeType !== 1) {
         if (!programmaticFlag) {
           var descendHit = elementFromEditorPoint(e.clientX, e.clientY);
@@ -25697,15 +25704,6 @@ export const editorChromeBridgeScript: string = `"use strict";
               postElementSelect(selectedEl, e);
             }
           }
-        }
-        return;
-      }
-      if (target.closest("[" + TEXT_FROM_DATA_ATTRIBUTE + "]") || target.querySelector("[" + TEXT_FROM_DATA_ATTRIBUTE + "]")) {
-        var dataTextFallback = selectionTargetForHit(target);
-        if (dataTextFallback && !isLayerInteractionBlocked(dataTextFallback)) {
-          selectedEl = dataTextFallback;
-          positionOverlay(selectionOverlay, selectedEl);
-          postElementSelect(selectedEl, e);
         }
         return;
       }

@@ -1553,7 +1553,6 @@ export const parityMatrix: ParityRow[] = [
     uiEntrypoints: [
       "app/components/editor/DocumentDatabase.tsx",
       "app/components/editor/DocumentProperties.tsx",
-      "app/components/editor/database/AnalyticsSourcePanels.tsx",
       "app/components/editor/database/DatabaseView.tsx",
       "app/components/editor/database/GitHubLinkDialog.tsx",
       "app/components/editor/database/GitHubSourcePanel.tsx",
@@ -1593,7 +1592,6 @@ export const parityMatrix: ParityRow[] = [
     testCoverage: "covered",
     followUpPR: null,
     coverageRefs: [
-      "actions/_analytics-panel-source-adapter.test.ts",
       "actions/bind-content-database-source-field.db.test.ts",
       "actions/content-database-source-actions.test.ts",
       "actions/github-pull-requests-source.db.test.ts",
@@ -2009,7 +2007,7 @@ export const parityMatrix: ParityRow[] = [
       "app/components/editor/CommentReactions.tsx",
     ],
     durableEffect:
-      "One row per person, emoji, and comment in document_comment_reactions; list-comments returns per-comment counts with the viewer's own reactions, and deleting a comment removes its reactions.",
+      "One row per person, emoji, and comment in agent_review_comment_reactions; list-comments returns per-comment counts with the viewer's own reactions, and deleting a comment removes its reactions.",
     uiImplementation:
       "The reaction chips and add-reaction picker call react-to-comment with an optimistic update, and agents use the same action.",
     status: "action-backed",

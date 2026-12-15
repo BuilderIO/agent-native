@@ -4236,6 +4236,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.chartPointLimitNewest":
     "Mostrando os {{shown}} pontos mais recentes de {{total}}",
   "sqlDashboard.waterfallTotal": "Total",
+  "sqlDashboard.subtotalLabel": "Total",
   "sqlDashboard.waterfallSubtotal": "Subtotal",
   "sqlDashboard.waterfallIncrease": "Aumento",
   "sqlDashboard.waterfallDecrease": "Redução",
@@ -4252,6 +4253,11 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.rowsNotDrawnMissingEndpoint":
     "Linhas não desenhadas (sem colunas de origem e destino): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "Recolher descrição",
+  "sqlDashboard.columnConditionalFormat": "Colorir pelo valor",
+  "sqlDashboard.columnConditionalFormatOff": "Desativado",
+  "sqlDashboard.columnConditionalFormatHigherBetter": "Maior é melhor",
+  "sqlDashboard.columnConditionalFormatLowerBetter": "Menor é melhor",
+  "sqlDashboard.columnConditionalFormatRules": "Regras personalizadas",
   "sqlDashboard.columnFormat": "Formato",
   "sqlDashboard.columnFormatCurrency": "Moeda",
   "sqlDashboard.columnFormatDate": "Data",

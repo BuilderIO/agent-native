@@ -1,0 +1,53 @@
+---
+title: "Design Harness"
+description: "來自 `@agent-native/core/design-harness` 的樣式預設、規劃 schema、指南與頁面內轉譯檢查。"
+---
+
+# Design Harness
+
+`@agent-native/core/design-harness` 包含 Design 應用程式產生畫面時使用的規劃與驗證元件：63 個樣式預設、根據簡報選擇樣式的選擇器、依主題劃分的指南、Diverge 方向，以及頁面內轉譯檢查器。任何撰寫 HTML 畫面的代理程式都可以匯入它。進入點只包含純資料與函式，唯一的相依套件是 `zod`，因此不需要資料庫、伺服器或 action 執行環境，即可在任何 Node 服務或瀏覽器 bundle 中執行。
+
+## 樣式
+
+`listStyles()` 會為每個預設傳回 `{ id, name, composition }`。`getStyle(id)` 會傳回預設的預設值與每個角色的選項。`getStyle(id, params)` 會將樣式解析為 CSS 自訂屬性。傳入 `{}` 即可接受預設的預設值。
+
+```ts
+import { getStyle, listStyles } from "@agent-native/core/design-harness";
+
+listStyles().length; // 63
+const style = getStyle("signal-board", { palette: "cobalt" });
+style.tokens["--color-primary"]; // palette, font, radius and shadow tokens
+style.imagery; // image direction for the selected imagery role
+```
+
+`params` 可以覆寫 `palette`、`typography`、`corners`、`depth` 與 `imagery`。未知的樣式 ID、未知的鍵，以及超出各角色選項範圍的值都會擲出錯誤，因此外部呼叫端的輸入無法注入任意 CSS。
+
+## 根據簡報選擇樣式
+
+`chooseDesignStyle(visualIntent, guides)` 會將 `visualIntent`（`layout`、`tone` 與選用的 `colors`）對應到一個已解析的樣式。缺少 `visualIntent` 時，由指南選擇版面配置。請模型輸出 `visualIntent`，再由這個函式選擇預設。
+
+## Schema
+
+規劃與樣式 schema 已匯出，可用作工具的輸入或輸出 schema：`visualIntentSchema`、`guideIdSchema`、`styleIdSchema`、`styleParamsSchema`、`styleSummarySchema`、`styleOptionsSchema`、`resolvedStyleSchema`、`captureTarget`、`captureWidth`、`captureHeight`。
+
+## 指南與 Diverge
+
+`designGuides` 會將每個 `guideIdSchema` 值對應到針對該主題的簡短指引，例如 `charts`、`mobile` 或 `interaction`。文字中不會出現任何產品工具的名稱。如果主機對某個項目有自己的工具，例如 Design 的 `edit` 與 `multi-screen` 指引，可以展開 `designGuides` 並取代這些項目。
+
+`experimentDirection(planningStep?)` 會傳回針對一次建立請求的 Diverge 指令。`planningStep` 是選用文字，用來指出主機的規劃呼叫，並插入在填寫其 `direction` 與 `outline` 的句子之前。
+
+## 轉譯檢查
+
+`collectPageDiagnostics(targetNodeIds)` 會在已轉譯的頁面中執行，回報被裁切的文字、水平與容器溢位、低對比文字、損壞的圖片、尺寸為零或位於畫面外的文字，以及每個目標的邊界。目標會透過 `data-agent-native-node-id` 或 `id` 解析。將函式本身傳給 Playwright 或 Puppeteer 的 `page.evaluate`，它會將該函式序列化到頁面中：
+
+```ts
+import { collectPageDiagnostics } from "@agent-native/core/design-harness";
+
+const diagnostics = await page.evaluate(collectPageDiagnostics, ["hero"]);
+```
+
+對比度以頁面實際繪製的顏色測量：半透明顏色、CSS `opacity` 以及任何 CSS 色彩空間都會沿著祖先鏈合成。因背景圖片或漸層透出、或顏色無法解析而無法測量對比度的文字不會被視為通過，而是列在 `unmeasuredContrastText` 中，其 `reason` 為 `background-image` 或 `unresolved-color`。
+
+使用 esbuild 的 `keepNames` 保留函式名稱的打包工具（例如 `tsx`）會在序列化後的原始碼中插入 `__name()` 呼叫。在求值之前，請在頁面中定義 `globalThis.__name ??= (fn) => fn`，例如使用 `page.addInitScript`。
+
+`verificationTarget(fileId, width, height, breakpoints, fixed)` 會在截圖限制範圍內建議擷取的寬度與高度。當畫布超出這些限制時，它會傳回一則 `manualReview` 說明。

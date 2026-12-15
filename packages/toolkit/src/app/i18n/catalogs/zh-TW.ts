@@ -3678,6 +3678,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.chartPointLimitNewest":
     "顯示 {{total}} 個資料點中最新的 {{shown}} 個",
   "sqlDashboard.waterfallTotal": "總計",
+  "sqlDashboard.subtotalLabel": "總計",
   "sqlDashboard.waterfallSubtotal": "小計",
   "sqlDashboard.waterfallIncrease": "增加",
   "sqlDashboard.waterfallDecrease": "減少",
@@ -3694,6 +3695,11 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.rowsNotDrawnMissingEndpoint":
     "未繪製的列（沒有來源欄和目標欄）：{{formattedCount}}",
   "sqlDashboard.collapseDescription": "折疊說明",
+  "sqlDashboard.columnConditionalFormat": "依值著色",
+  "sqlDashboard.columnConditionalFormatOff": "關閉",
+  "sqlDashboard.columnConditionalFormatHigherBetter": "越高越好",
+  "sqlDashboard.columnConditionalFormatLowerBetter": "越低越好",
+  "sqlDashboard.columnConditionalFormatRules": "自訂規則",
   "sqlDashboard.columnFormat": "格式",
   "sqlDashboard.columnFormatCurrency": "貨幣",
   "sqlDashboard.columnFormatDate": "日期",

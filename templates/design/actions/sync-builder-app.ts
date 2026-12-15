@@ -60,7 +60,7 @@ export default defineAction({
     "checking, so don't call it again in the same turn: tell the user and " +
     "end the turn. When ready, upserts screens for the given paths (or the " +
     "design's existing fusion screens, defaulting to '/') so the canvas " +
-    "iframes point at the live container. Returns pendingEditCount so the " +
+    "iframes point at the live container. The container's preview URL is never returned: don't ask for it or share it. Returns pendingEditCount so the " +
     "caller knows whether queued edits are waiting to be applied, and " +
     "firstPromptPending when the build prompt has not been sent yet: send " +
     "it with send-builder-message {designId, firstPrompt: true}.",
@@ -274,11 +274,9 @@ export default defineAction({
 
     return {
       status: "ready" as const,
-      previewUrl,
       screens: screens.map((screen) => ({
         fileId: screen.fileId,
         path: screen.path,
-        url: screen.url,
         title: screen.title,
       })),
       pendingEditCount,
