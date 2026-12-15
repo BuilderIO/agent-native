@@ -885,7 +885,7 @@ const CREATIVE_CONTEXT_QUERY_BUDGET_APPS = [
 
 // The query budget splits its apps across this many jobs. Each job pays for
 // its own checkout, install, and dist restore, so a third shard buys less.
-export const QUERY_BUDGET_SHARD_COUNT = 2;
+export const QUERY_BUDGET_SHARD_COUNT = 4;
 
 // Apps the SSR cold-start smoke builds and imports. Shared packages rebuild
 // every one; a template change rebuilds only that template.
