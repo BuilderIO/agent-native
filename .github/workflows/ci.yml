@@ -2140,7 +2140,7 @@ jobs:
     name: Build artifacts
     needs: change-scope
     if: needs.change-scope.result == 'success' && needs.change-scope.outputs.build == 'true'
-    runs-on: builder_internal_runner
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
       contents: read
