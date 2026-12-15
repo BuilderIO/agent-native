@@ -22,7 +22,11 @@ import {
   sitePathForLocale,
 } from "../docs-locale";
 import MobileDocsNav from "../MobileDocsNav";
-import { useStoreSite } from "../store-site/store-site-flag";
+import {
+  storeDetailPath,
+  useKeepStorePreview,
+  useStoreSite,
+} from "../store-site/store-site-flag";
 import { useSearchModal } from "../use-search-modal";
 import { Button } from "./ds/button";
 import { IconButton, ThemeIconButton } from "./ds/icon-button";
@@ -147,6 +151,7 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
   const [searchParams] = useSearchParams();
   const appsCutover = useAppsDomainCutover();
   const storeSite = useStoreSite();
+  useKeepStorePreview();
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -164,10 +169,13 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
   }
 
   const localizedPath = (path: string) => sitePathForLocale(path, locale);
+  // After hydration only, so server and client markup match.
+  const storePath = (path: string) =>
+    storeSite ? storeDetailPath(localizedPath(path)) : localizedPath(path);
 
   const apps = {
     label: storeSite ? t("store.apps") : t("header.templates"),
-    href: localizedPath("/apps"),
+    href: storePath("/apps"),
     analyticsEvent: "nav_apps_click",
   };
   const download = {
@@ -178,7 +186,7 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
   };
   const docs = {
     label: t("header.docs"),
-    href: localizedPath(storeSite ? "/docs/desktop" : "/docs"),
+    href: storePath(storeSite ? "/docs/desktop" : "/docs"),
     analyticsEvent: "nav_docs_click",
   };
   const navLinks: (typeof apps & {
@@ -191,7 +199,7 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
           download,
           {
             label: t("homepage.footer.framework"),
-            href: localizedPath("/framework"),
+            href: storePath("/framework"),
             analyticsEvent: "nav_framework_click",
           },
           docs,
@@ -219,7 +227,7 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
           <div className="flex items-center gap-[var(--spacing-8)]">
             <LogoContextMenu brandHref={localizedPath("/brand")}>
               <Link
-                to={localizedPath("/")}
+                to={storePath("/")}
                 aria-label="Agent-Native"
                 className="flex text-[var(--b-text-primary)]"
               >

@@ -1,4 +1,5 @@
-import { data } from "react-router";
+import { useEffect } from "react";
+import { data, useLocation, useNavigate } from "react-router";
 
 import { useShellSettled } from "../../shell-ready";
 
@@ -22,6 +23,22 @@ export function storeDetailPath(path: string) {
   return previewDocument && !STORE_SITE_ENABLED
     ? path + (path.includes("?") ? "&" : "?") + "preview=store"
     : path;
+}
+
+// A preview document keeps ?preview=store in the address bar, so reload, Back
+// after a reload, and a link opened in a new tab stay in the Store.
+export function useKeepStorePreview() {
+  const { pathname, search, hash } = useLocation();
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (!previewDocument || STORE_SITE_ENABLED || isPreview(search)) return;
+    const params = new URLSearchParams(search);
+    params.set("preview", "store");
+    void navigate(
+      { pathname, search: "?" + params, hash },
+      { replace: true, preventScrollReset: true },
+    );
+  }, [pathname, search, hash, navigate]);
 }
 
 export function useStoreSite() {

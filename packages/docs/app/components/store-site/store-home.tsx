@@ -9,6 +9,7 @@ import { InstallDemo } from "./store-demo-hero";
 import { AgentDemo, PromptDemo } from "./store-demo-scenes";
 import { FreeApps, ModsShelf } from "./store-home-shelves";
 import { StoreCtas } from "./store-parts";
+import { storeDetailPath } from "./store-site-flag";
 
 const section =
   "flex flex-col gap-[var(--spacing-8)] px-[var(--b-hero-px)] py-[var(--spacing-16)]";
@@ -46,7 +47,10 @@ export function StoreHome() {
               </h2>
               <p className={body}>{t("store.start")}</p>
             </div>
-            <Link className={link} to={sitePathForLocale("/apps", locale)}>
+            <Link
+              className={link}
+              to={storeDetailPath(sitePathForLocale("/apps", locale))}
+            >
               {t("store.browseAll")} <IconArrowRight size={18} aria-hidden />
             </Link>
           </div>
