@@ -109,16 +109,13 @@ export async function buildPrompt(
       ),
     );
   const sections: string[] = [];
-  for (const frameId of frameIds) {
+  for (const [index, frameId] of frameIds.entries()) {
     const frame = frames.find((row) => row.id === frameId);
     const read = await readFrameCapture(designId, frameId);
     if (!frame || !read) {
       throw new Error(`Frame ${frameId} changed while its build was prepared.`);
     }
     const { location } = read.capture;
-    const state = location.state
-      ? `, state ${capped(location.state, MAX_VALUE_LENGTH)}`
-      : "";
     const html = capped(frame.content, MAX_FRAME_HTML_LENGTH);
     // The fence must be longer than any backtick run in the HTML, or the page could close it early.
     const fence = "`".repeat(
@@ -126,19 +123,30 @@ export async function buildPrompt(
     );
     sections.push(
       [
-        `### Frame "${capped(frame.filename, MAX_VALUE_LENGTH)}"`,
-        `Source page: route ${capped(location.route, MAX_VALUE_LENGTH)}${state}, width ${location.width}px.`,
-        `Frame HTML${frame.content.length > MAX_FRAME_HTML_LENGTH ? ` (truncated to ${MAX_FRAME_HTML_LENGTH} characters)` : ""}:`,
+        `### Frame ${index + 1}`,
         `${fence}html`,
         html,
         fence,
+        frame.content.length > MAX_FRAME_HTML_LENGTH
+          ? `Frame HTML was cut to ${MAX_FRAME_HTML_LENGTH} characters for this prompt; the rest of the frame was cut from the prompt, not removed.`
+          : "",
         "Edits made on this frame (hints; code locations may be stale):",
         "```json",
+        JSON.stringify({
+          frame: capped(frame.filename, MAX_VALUE_LENGTH),
+          route: capped(location.route, MAX_VALUE_LENGTH),
+          state: location.state
+            ? capped(location.state, MAX_VALUE_LENGTH)
+            : null,
+          width: location.width,
+        }),
         ...changes
           .filter((change) => change.frameId === frameId)
           .map(describeChange),
         "```",
-      ].join("\n"),
+      ]
+        .filter(Boolean)
+        .join("\n"),
     );
   }
   return [
