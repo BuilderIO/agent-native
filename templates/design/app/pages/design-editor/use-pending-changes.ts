@@ -26,6 +26,7 @@ interface Baseline {
 export interface PendingChangesState {
   changes: readonly PendingChange[];
   countsByFrame: Readonly<Record<string, number>>;
+  titleByFrame: Readonly<Record<string, string>>;
   status: "loading" | "error" | "ready";
   truncated: boolean;
   elementsByFrame: Readonly<Record<string, AppFrameCapture["elements"]>>;
@@ -76,6 +77,15 @@ export function usePendingChanges({
   const frameIds = useMemo(
     () => htmlFileIds.slice(0, MAX_PENDING_FRAMES),
     [htmlFileIds],
+  );
+  const titleByFrame = useMemo(
+    () =>
+      Object.fromEntries(
+        files
+          .filter((file) => file.fileType === "html")
+          .map((file) => [file.id, file.filename]),
+      ),
+    [files],
   );
   const active = enabled && !!designId && frameIds.length > 0;
   const { data, isPending, isError } = useActionQuery<{
@@ -282,6 +292,7 @@ export function usePendingChanges({
   return {
     changes,
     countsByFrame,
+    titleByFrame,
     designSystemMarks,
     setVariant,
     elementsByFrame,

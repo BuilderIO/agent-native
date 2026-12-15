@@ -1333,6 +1333,7 @@ export default {
       originWidth: "{{width}} px wide",
       askAgent: "Ask the agent",
       openInInteract: "Open in Interact",
+      buildFrame: "Build this frame",
       refreshKeep: "Keep my edits",
       refreshReplace: "Replace with the new capture",
       refreshNew: "Capture as a new frame",
@@ -1695,6 +1696,7 @@ export default {
       justThisOneFailed: "Couldn't change this setting",
       run: "Build changes",
       finished: "Build finished",
+      nothingToBuild: "No pending changes to build",
       result:
         "{{landed}} landed, {{missed}} missed, {{waiting}} waiting for refresh",
       files: "Changed files: {{files}}",

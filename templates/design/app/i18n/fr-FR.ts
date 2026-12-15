@@ -1429,6 +1429,7 @@ export default {
       originWidth: "{{width}} px de large",
       askAgent: "Demander à l'agent",
       openInInteract: "Ouvrir dans Interact",
+      buildFrame: "Compiler ce cadre",
       refreshKeep: "Conserver mes modifications",
       refreshReplace: "Remplacer par la nouvelle capture",
       refreshNew: "Capturer comme nouveau cadre",
@@ -1795,6 +1796,7 @@ export default {
       justThisOneFailed: "Impossible de modifier ce réglage",
       run: "Lancer le Build",
       finished: "Build terminé",
+      nothingToBuild: "Aucune modification en attente à compiler",
       result:
         "{{landed}} appliqués, {{missed}} manqués, {{waiting}} en attente d'actualisation",
       files: "Fichiers modifiés : {{files}}",

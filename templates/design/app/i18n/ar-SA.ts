@@ -1411,6 +1411,7 @@ export default {
       originWidth: "بعرض {{width}} بكسل",
       askAgent: "اسأل الوكيل",
       openInInteract: "فتح في Interact",
+      buildFrame: "بناء هذا الإطار",
       refreshKeep: "الاحتفاظ بتعديلاتي",
       refreshReplace: "الاستبدال بالالتقاط الجديد",
       refreshNew: "التقاط كإطار جديد",
@@ -1761,6 +1762,7 @@ export default {
       justThisOneFailed: "تعذّر تغيير هذا الإعداد",
       run: "بناء التغييرات",
       finished: "اكتمل البناء",
+      nothingToBuild: "لا توجد تغييرات معلقة للبناء",
       result:
         "{{landed}} تم تطبيقها، {{missed}} لم تُطبَّق، {{waiting}} بانتظار التحديث",
       files: "الملفات المتغيرة: {{files}}",

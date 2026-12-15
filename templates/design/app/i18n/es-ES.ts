@@ -1424,6 +1424,7 @@ export default {
       originWidth: "{{width}} px de ancho",
       askAgent: "Preguntar al agente",
       openInInteract: "Abrir en Interact",
+      buildFrame: "Compilar este marco",
       refreshKeep: "Conservar mis ediciones",
       refreshReplace: "Reemplazar con la nueva captura",
       refreshNew: "Capturar como marco nuevo",
@@ -1789,6 +1790,7 @@ export default {
       justThisOneFailed: "No se pudo cambiar este ajuste",
       run: "Ejecutar Build",
       finished: "Build terminado",
+      nothingToBuild: "No hay cambios pendientes para compilar",
       result:
         "{{landed}} aplicados, {{missed}} fallidos, {{waiting}} esperando actualización",
       files: "Archivos modificados: {{files}}",

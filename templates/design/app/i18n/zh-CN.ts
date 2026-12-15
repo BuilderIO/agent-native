@@ -1369,6 +1369,7 @@ export default {
       originWidth: "宽 {{width}} px",
       askAgent: "询问智能体",
       openInInteract: "在 Interact 中打开",
+      buildFrame: "构建此画框",
       refreshKeep: "保留我的编辑",
       refreshReplace: "用新截取内容替换",
       refreshNew: "截取为新画面",
@@ -1711,6 +1712,7 @@ export default {
       justThisOneFailed: "无法更改此设置",
       run: "构建更改",
       finished: "构建完成",
+      nothingToBuild: "没有待构建的更改",
       result:
         "{{landed}} 项已生效，{{missed}} 项未生效，{{waiting}} 项等待刷新",
       files: "已更改的文件：{{files}}",

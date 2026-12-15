@@ -1427,6 +1427,7 @@ export default {
       originWidth: "{{width}} px breit",
       askAgent: "Agent fragen",
       openInInteract: "In Interact öffnen",
+      buildFrame: "Dieses Frame bauen",
       refreshKeep: "Meine Änderungen behalten",
       refreshReplace: "Durch die neue Aufnahme ersetzen",
       refreshNew: "Als neuen Frame aufnehmen",
@@ -1794,6 +1795,7 @@ export default {
       justThisOneFailed: "Diese Einstellung konnte nicht geändert werden",
       run: "Build starten",
       finished: "Build abgeschlossen",
+      nothingToBuild: "Keine ausstehenden Änderungen zum Bauen",
       result:
         "{{landed}} übernommen, {{missed}} verfehlt, {{waiting}} warten auf Aktualisierung",
       files: "Geänderte Dateien: {{files}}",

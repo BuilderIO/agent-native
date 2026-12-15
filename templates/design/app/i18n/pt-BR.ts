@@ -1417,6 +1417,7 @@ export default {
       originWidth: "{{width}} px de largura",
       askAgent: "Perguntar ao agente",
       openInInteract: "Abrir no Interact",
+      buildFrame: "Compilar este quadro",
       refreshKeep: "Manter minhas edições",
       refreshReplace: "Substituir pela nova captura",
       refreshNew: "Capturar como novo frame",
@@ -1782,6 +1783,7 @@ export default {
       justThisOneFailed: "Não foi possível alterar esta configuração",
       run: "Executar Build",
       finished: "Build concluído",
+      nothingToBuild: "Nenhuma mudança pendente para compilar",
       result:
         "{{landed}} aplicadas, {{missed}} perdidas, {{waiting}} aguardando atualização",
       files: "Arquivos alterados: {{files}}",
