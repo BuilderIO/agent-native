@@ -1,5 +1,12 @@
 # @agent-native/creative-context
 
+## 0.8.93
+
+### Patch Changes
+
+- 0bd09e7: Removing a member no longer fails in apps that mount Creative Context: its audit tables now declare how `actor_email` is handled.
+- Release all public npm packages with a patch version bump.
+
 ## 0.8.92
 
 ### Patch Changes
@@ -628,13 +635,6 @@
 
 - 345fcd7: Allow signed Creative Context background processors to bypass session auth and
   cover both processor HMAC routes.
-- Release all public npm packages with a patch version bump.
-
-## 0.7.19
-
-### Patch Changes
-
-- 56404c7: Restore Creative context as a Share tab and compact its submission controls.
 - Release all public npm packages with a patch version bump.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).
