@@ -51,6 +51,18 @@ it("shows each app once and accepts a localized category in search", () => {
   expect(links()).not.toContain("/fr-fr/apps/store/mail/");
 });
 
+it("opens the localized installer chooser from the selected mod", () => {
+  render(
+    <MemoryRouter initialEntries={["/fr-fr/apps/?tab=mods&mod=simple-sidebar"]}>
+      <StoreApps />
+    </MemoryRouter>,
+  );
+
+  expect(
+    screen.getByRole("link", { name: "store.download" }).getAttribute("href"),
+  ).toBe("/fr-fr/download/");
+});
+
 it("links workspace listings to a localized template and its public source", () => {
   const mail = apps.find((app) => app.id === "mail");
   if (!mail) throw new Error("Missing Mail listing");
