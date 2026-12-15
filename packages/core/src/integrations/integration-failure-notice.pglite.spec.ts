@@ -240,6 +240,7 @@ describe("stalled integration requests", () => {
     expect(await storedPayload()).toEqual({
       kind: "response-delivery",
       incoming,
+      userHistoryText: "look into it",
       message: {
         text: expect.stringContaining("I couldn’t finish this request"),
         platformContext: {},
@@ -247,6 +248,25 @@ describe("stalled integration requests", () => {
       principalType: "service",
       campaignTerminalStatus: "failed",
       failureReason: "stalled twice",
+    });
+  });
+
+  it("keeps the file lines of a request without text for the history of its failure notice", async () => {
+    const photo = {
+      ...incoming,
+      text: "",
+      files: [{ id: "photo-7", mimetype: "image/jpeg" }],
+    };
+    await seedTask({ incoming: photo });
+
+    await expect(
+      queueIntegrationFailureNotice(TASK_ID, "stalled twice"),
+    ).resolves.toBe("queued");
+
+    expect(await storedPayload()).toMatchObject({
+      kind: "response-delivery",
+      incoming: photo,
+      userHistoryText: "[file] photo-7 (image/jpeg)",
     });
   });
 

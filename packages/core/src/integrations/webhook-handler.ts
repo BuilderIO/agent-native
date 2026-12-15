@@ -77,6 +77,7 @@ import {
   setIntegrationAwaitingInput,
 } from "./awaiting-input-store.js";
 import { integrationConnectionRequiredReply } from "./connection-required-reply.js";
+import { fileReferenceLine, historyUserText } from "./history-text.js";
 import { continuesFromSavedHistory } from "./integration-campaign-continuation.js";
 import {
   claimIntegrationCampaignDeliveryForTask,
@@ -101,7 +102,10 @@ import {
   INTEGRATION_STALLED_MESSAGE,
 } from "./integration-failure-notice.js";
 import { loadIntegrationMemoryPrompt } from "./integration-memory.js";
-import { collectMessageGroup } from "./message-group.js";
+import {
+  collectMessageGroup,
+  MessageGroupStateUnknownError,
+} from "./message-group.js";
 import {
   insertPendingTask,
   isDuplicateEventError,
@@ -119,7 +123,6 @@ import { getThreadMapping, saveThreadMapping } from "./thread-mapping-store.js";
 import type {
   PlatformAdapter,
   IncomingMessage,
-  IntegrationFileReference,
   OutgoingMessage,
   PlatformDeliveryOptions,
   PlatformDeliveryReceipt,
@@ -579,6 +582,7 @@ export async function processIntegrationTask(
       options.adapter,
       (incoming) => JSON.stringify({ ...parsed, incoming }),
     ).catch((err) => {
+      if (err instanceof MessageGroupStateUnknownError) throw err;
       console.error(
         `[integrations] Could not fold the message group into task ${task.id}; its other updates keep their own turns:`,
         err,
@@ -2024,15 +2028,6 @@ async function runIncomingMessage(
       runOptions,
     );
   });
-}
-
-function fileReferenceLine(file: IntegrationFileReference): string {
-  return `[file] ${file.name || file.id}${file.mimetype ? ` (${file.mimetype})` : ""}${file.permalink ? ` ${file.permalink}` : ""}`;
-}
-
-function historyUserText(incoming: IncomingMessage): string {
-  const fileLines = (incoming.files ?? []).slice(0, 20).map(fileReferenceLine);
-  return [incoming.text, ...fileLines].filter((line) => line.trim()).join("\n");
 }
 
 function buildProviderConversationContext(incoming: IncomingMessage): string {

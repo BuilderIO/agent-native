@@ -1,4 +1,5 @@
 import { getA2AContinuationTaskOutcome } from "./a2a-continuations-store.js";
+import { historyUserText } from "./history-text.js";
 import { getIntegrationCampaignForTask } from "./integration-campaigns-store.js";
 import {
   getPendingTask,
@@ -63,6 +64,7 @@ export async function queueIntegrationFailureNotice(
   const notice: IntegrationResponseDeliveryTaskPayload = {
     kind: "response-delivery",
     incoming: request.incoming,
+    userHistoryText: historyUserText(request.incoming),
     message: { text: INTEGRATION_STALLED_MESSAGE, platformContext: {} },
     principalType: request.principalType ?? "user",
     ...(request.orgScope ? { orgScope: request.orgScope } : {}),

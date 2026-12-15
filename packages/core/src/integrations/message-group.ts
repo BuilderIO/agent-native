@@ -40,6 +40,20 @@ function waitingGroupMembers(
   });
 }
 
+export class MessageGroupStateUnknownError extends Error {
+  constructor(taskId: string, foldError: unknown, readError: unknown) {
+    super(
+      `Could not tell whether the message group was saved on task ${taskId}: the fold failed (${errorText(foldError)}) and reading the task back failed (${errorText(readError)}).`,
+      { cause: foldError },
+    );
+    this.name = "MessageGroupStateUnknownError";
+  }
+}
+
+function errorText(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
 /**
  * Fold the waiting updates of a message group (a Telegram album) into the
  * task being processed, so the group gets one agent turn. Waits until no new
@@ -115,11 +129,7 @@ export async function collectMessageGroup(
     );
   } catch (err) {
     const saved = await savedMergedMessage(task).catch((readError) => {
-      console.warn(
-        `[integrations] Could not read task ${task.id} back to see whether its message group was saved:`,
-        readError,
-      );
-      return null;
+      throw new MessageGroupStateUnknownError(task.id, err, readError);
     });
     if (!saved) throw err;
     console.warn(

@@ -4494,6 +4494,69 @@ describe("integration webhook handler engine resolution", () => {
     expect(text).not.toContain("photo-11");
     expect(text).not.toContain("receipts for March");
   });
+  it("retries the album task instead of answering when it cannot tell whether the fold was saved", async () => {
+    const { processIntegrationTask } = await import("./webhook-handler.js");
+    const { MessageGroupStateUnknownError } =
+      await import("./message-group.js");
+    const { telegramAdapter } = await import("./adapters/telegram.js");
+    const albumPhoto = async (messageId: number) =>
+      telegramAdapter().parseIncomingMessage({
+        context: {
+          __rawBody: {
+            update_id: messageId,
+            message: {
+              message_id: messageId,
+              date: 1_700_000_000,
+              chat: { id: 4242, type: "private" },
+              from: { id: 99, first_name: "QA" },
+              media_group_id: "13579",
+              photo: [
+                { file_id: `photo-${messageId}`, width: 1280, height: 853 },
+              ],
+            },
+          },
+        },
+      } as unknown as H3Event);
+    const queued = [
+      pendingTask({
+        id: "album-2",
+        status: "pending",
+        payload: JSON.stringify({ incoming: await albumPhoto(11) }),
+      }),
+    ];
+    listPendingTasksForThreadMock.mockImplementation(async () => queued);
+    absorbPendingTasksIntoTaskMock.mockRejectedValueOnce(
+      new Error("connection lost after COMMIT"),
+    );
+    getPendingTaskMock.mockRejectedValueOnce(new Error("connection lost"));
+    const adapter = {
+      ...createAdapter(),
+      mergeMessageGroup: telegramAdapter().mergeMessageGroup,
+    };
+
+    try {
+      await expect(
+        processIntegrationTask(
+          pendingTask({
+            id: "album-1",
+            payload: JSON.stringify({ incoming: await albumPhoto(10) }),
+          }),
+          {
+            adapter,
+            systemPrompt: "system",
+            actions: {},
+            model: "claude-sonnet-4-6",
+            apiKey: "",
+            ownerEmail: "dispatch+qa@integration.local",
+          },
+        ),
+      ).rejects.toBeInstanceOf(MessageGroupStateUnknownError);
+    } finally {
+      listPendingTasksForThreadMock.mockImplementation(async () => []);
+    }
+
+    expect(runAgentLoopMock).not.toHaveBeenCalled();
+  });
   it("saves a photo sent without a caption to history as its file line, not an empty message", async () => {
     const { processIntegrationTask } = await import("./webhook-handler.js");
     const { telegramAdapter } = await import("./adapters/telegram.js");

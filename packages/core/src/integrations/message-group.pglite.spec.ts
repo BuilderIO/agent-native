@@ -68,7 +68,8 @@ const {
   getPendingTask,
   insertPendingTask,
 } = await import("./pending-tasks-store.js");
-const { collectMessageGroup } = await import("./message-group.js");
+const { collectMessageGroup, MessageGroupStateUnknownError } =
+  await import("./message-group.js");
 const { telegramAdapter } = await import("./adapters/telegram.js");
 
 const THREAD = "chat:4242";
@@ -432,30 +433,34 @@ describe("Telegram albums in the integration task queue", () => {
     expect((await stored("album-3")).status).toBe("completed");
   });
 
-  it("throws the fold error when the saved album cannot be read back", async () => {
+  it("reports an unknown album state when the saved album cannot be read back", async () => {
     await queue("album-1", await albumPhoto(110));
     await queue("album-2", await albumPhoto(111));
     const leader = await claimed("album-1");
     connection.dropAfterNextCommit = true;
     connection.staysDown = true;
-    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
 
-    try {
-      await expect(
-        collectMessageGroup(
-          leader,
-          incomingOf(leader),
-          telegramAdapter(),
-          savePayload,
-          { sleep: instant },
-        ),
-      ).rejects.toThrow(/^connection lost after COMMIT$/);
-      expect(warn).toHaveBeenCalledWith(
-        expect.stringContaining("Could not read task album-1 back"),
-        expect.objectContaining({ message: "connection lost" }),
-      );
-    } finally {
-      warn.mockRestore();
-    }
+    const failure = await collectMessageGroup(
+      leader,
+      incomingOf(leader),
+      telegramAdapter(),
+      savePayload,
+      { sleep: instant },
+    ).then(
+      () => null,
+      (error: unknown) => error,
+    );
+
+    expect(failure).toBeInstanceOf(MessageGroupStateUnknownError);
+    expect(failure).toMatchObject({
+      message: expect.stringContaining("connection lost after COMMIT"),
+      cause: expect.objectContaining({
+        message: "connection lost after COMMIT",
+      }),
+    });
+    connection.down = false;
+    expect(
+      incomingOf(await stored("album-1")).files?.map((file) => file.id),
+    ).toEqual(["photo-110", "photo-111"]);
   });
 });
