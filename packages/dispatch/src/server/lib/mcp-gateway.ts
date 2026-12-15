@@ -3042,7 +3042,8 @@ async function createEmbedSessionForResolvedApp(input: {
       if (
         mcpToolCallWasNotSent(error) &&
         error instanceof Error &&
-        error.message.includes('does not expose tool "create_embed_session"')
+        error.message ===
+          'MCP server "target" does not expose tool "create_embed_session"'
       ) {
         throw new NoWriteError(
           `App "${targetDetails.app}" does not offer embed sessions to Dispatch (${error.message}).`,
