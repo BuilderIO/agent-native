@@ -31,6 +31,8 @@ export default defineAction({
         "Which saved key to check when key is omitted: the personal or the organization row. org is for owners and admins only. Defaults to the key in effect.",
       ),
   }),
+  // Without a key it sends the saved one.
+  privileged: (args) => !args.key?.trim(),
   readOnly: true,
   grounding: true,
   mcpTool: false,

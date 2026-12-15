@@ -30,6 +30,7 @@ import {
   oauthErrorPage,
   resolveOAuthRedirectUri,
 } from "../server/google-oauth.js";
+import { privilegedRequestRefusal } from "../server/privileged-operation.js";
 import { queryEchoSafeRedirect } from "../server/query-echo-safe-redirect.js";
 import { runWithRequestContext } from "../server/request-context.js";
 import { isWorkspaceOAuthCallbackRelayEnabled } from "../server/workspace-oauth.js";
@@ -54,7 +55,6 @@ import {
   readMcpOAuthFlowCookiePayload,
 } from "./oauth-flow-cookie.js";
 import { normalizeMcpPrincipal, type McpPrincipal } from "./principal.js";
-import { privilegedRequestRefusal } from "../server/privileged-operation.js";
 import {
   addOAuthRemoteServer,
   listRemoteServers,

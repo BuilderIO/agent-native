@@ -659,8 +659,8 @@ import {
   parseSkillFrontmatter,
 } from "./agent-chat/skill-frontmatter.js";
 import { authorizeSweepTrigger } from "./agent-chat/sweep-trigger-auth.js";
-import { shouldDisableInProcessSweeps } from "./sweep-runtime.js";
 import { privilegedSessionRefusal } from "./privileged-operation.js";
+import { shouldDisableInProcessSweeps } from "./sweep-runtime.js";
 
 export { loadResourcesForPrompt };
 export { _agentChatPromptSectionsForTests };

@@ -619,6 +619,8 @@ export function mountMcpServersRoutes(
           return handleMcpAppListTools(event, scopedManager);
         }
         if (parts.length === 1 && parts[0] === "read-resource") {
+          const refusal = privilegedRequestRefusal(event, principal.userEmail);
+          if (refusal) return refusal;
           return handleMcpAppReadResource(event, scopedManager);
         }
 

@@ -7,7 +7,10 @@ import {
 } from "h3";
 
 import { fail, type ActionRunContext } from "../action.js";
-import { isAnonymousWaitlistSessionEmail } from "./anonymous-identity.js";
+import {
+  isAnonymousPublicViewerEmail,
+  isAnonymousWaitlistSessionEmail,
+} from "./anonymous-identity.js";
 import {
   refusesLocalDevCredential,
   type LocalDevCredentialRequest,
@@ -33,7 +36,12 @@ export function refusesPrivilegedOperation(
   request: LocalDevCredentialRequest,
 ): boolean {
   if (!email?.trim()) return true;
-  if (isAnonymousWaitlistSessionEmail(email)) return true;
+  if (
+    isAnonymousWaitlistSessionEmail(email) ||
+    isAnonymousPublicViewerEmail(email)
+  ) {
+    return true;
+  }
   return refusesLocalDevCredential(email, request);
 }
 
@@ -92,13 +100,14 @@ export function assertPrivilegedActionCaller(
  * `run` with `assertPrivilegedActionCaller` in front of the calls
  * `isPrivileged` names, for a framework entry built without `defineAction`.
  */
-export function guardPrivilegedRun<
-  TRun extends (args: any, ctx?: ActionRunContext) => any,
->(run: TRun, isPrivileged: (args: any) => boolean): TRun {
-  return (async (args: any, ctx?: ActionRunContext) => {
+export function guardPrivilegedRun<TArgs, TResult>(
+  run: (args: TArgs, ctx?: ActionRunContext) => Promise<TResult>,
+  isPrivileged: (args: TArgs) => boolean,
+): (args: TArgs, ctx?: ActionRunContext) => Promise<TResult> {
+  return async (args, ctx) => {
     if (isPrivileged(args)) assertPrivilegedActionCaller(ctx);
     return run(args, ctx);
-  }) as TRun;
+  };
 }
 
 const isWriteMethod = (event: H3Event) => {

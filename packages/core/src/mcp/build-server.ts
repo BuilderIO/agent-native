@@ -75,7 +75,7 @@ import {
   validateEmbedRequestOrigin,
 } from "../server/embed-request-origin.js";
 import { publicFrameworkPath } from "../server/framework-route-prefix.js";
-import { refusesLocalDevCredential } from "../server/local-dev-identity.js";
+import { refusesPrivilegedOperation } from "../server/privileged-operation.js";
 import {
   getRequestContext,
   getRequestOrgId,
@@ -6530,7 +6530,7 @@ export async function verifyAuth(
         );
       }
       if (issued) {
-        if (refusesLocalDevCredential(issued.userEmail, options.event)) {
+        if (refusesPrivilegedOperation(issued.userEmail, options.event)) {
           return { authed: false, refusal: "local-dev-identity" };
         }
         return admitIssuedMcpCredential(issued, options.requestOrigin);

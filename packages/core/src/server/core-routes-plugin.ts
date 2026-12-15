@@ -191,12 +191,6 @@ import {
 } from "./agent-chat-ai-setup.js";
 import { createAgentEngineApiKeyHandler } from "./agent-engine-api-key-route.js";
 import { createAgentEngineDisconnectHandler } from "./agent-engine-default-model-route.js";
-import {
-  everyRequest,
-  privilegedRequestRefusal,
-  privilegedRouteHandler,
-  privilegedSessionRefusal,
-} from "./privileged-operation.js";
 import { createAgentEngineOllamaModelsHandler } from "./agent-engine-ollama-models-route.js";
 import { memoizeAgentEngineStatus } from "./agent-engine-status-cache.js";
 import {
@@ -378,6 +372,12 @@ import {
   validateSseMaxDurationMs,
 } from "./poll-events.js";
 import { createPollHandler } from "./poll.js";
+import {
+  everyRequest,
+  privilegedRequestRefusal,
+  privilegedRouteHandler,
+  privilegedSessionRefusal,
+} from "./privileged-operation.js";
 import {
   isHostedRealtimeTransport,
   realtimeRegistrationUnavailable,
@@ -6397,16 +6397,6 @@ export function createCoreRoutesPlugin(
               setResponseStatus(event, 405);
               return { error: "Method not allowed" };
             }
-            const session = await getSession(event);
-            if (!session?.email) {
-              setResponseStatus(event, 401);
-              return { error: "Sign in to save keys" };
-            }
-            const privilegedRefusal = privilegedRequestRefusal(
-              event,
-              session.email,
-            );
-            if (privilegedRefusal) return privilegedRefusal;
 
             const body = await readBody(event);
             const { vars, scope } = body as {

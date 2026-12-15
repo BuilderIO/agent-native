@@ -93,6 +93,23 @@ describe("refusesPrivilegedOperation", () => {
     ).toBe(true);
   });
 
+  it("refuses the cookie identities public Content and Plan pages give visitors", () => {
+    for (const email of [
+      "public-0f8fad5b-d9cb-469f-a165-70867728950e@agent-native.local",
+      "guest-0f8fad5b-d9cb-469f-a165-70867728950e@agent-native.guest",
+    ]) {
+      expect(
+        refusesPrivilegedOperation(
+          email,
+          routeEvent("POST", { loopback: true }),
+        ),
+      ).toBe(true);
+    }
+    expect(
+      refusesPrivilegedOperation("local@agent-native.local", undefined),
+    ).toBe(false);
+  });
+
   it("allows a signed-in account wherever the request comes from", () => {
     expect(
       refusesPrivilegedOperation(

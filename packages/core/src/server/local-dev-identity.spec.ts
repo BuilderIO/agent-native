@@ -166,11 +166,11 @@ describe("refusesLocalDevCredential outside a local development server", () => {
     expect(refusesLocalDevCredential("dev@local.test", loopbackEvent)).toBe(
       true,
     );
-    runWithRequestContext({ isLoopbackRequest: true }, () => {
-      expect(
+    expect(
+      runWithRequestContext({ isLoopbackRequest: true }, () =>
         refusesLocalDevCredential("dev@local.test", "request-context"),
-      ).toBe(true);
-    });
+      ),
+    ).toBe(true);
     expect(refusesLocalDevCredential("person@example.com", loopbackEvent)).toBe(
       false,
     );

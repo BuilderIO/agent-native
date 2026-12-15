@@ -85,6 +85,21 @@ describe("check-provider-key action", () => {
     ).rejects.toThrow("Not authenticated.");
     expect(mockCheckProviderKey).not.toHaveBeenCalled();
   });
+  it("lets the shared AUTH_DISABLED identity check a pasted key, but not send the saved one", async () => {
+    const asDev = (args: { provider: string; key?: string }) =>
+      runWithRequestContext(
+        { userEmail: "dev@local.test", isLoopbackRequest: false },
+        () => action.run(args, { userEmail: "dev@local.test", caller: "http" }),
+      );
+    await expect(asDev({ provider: "openai" })).rejects.toMatchObject({
+      errorCode: "privileged_operation_refused",
+      statusCode: 403,
+    });
+    expect(mockCheckProviderKey).not.toHaveBeenCalled();
+    await expect(
+      asDev({ provider: "openai", key: "sk-fake-placeholder" }),
+    ).resolves.toMatchObject({ ok: true });
+  });
 });
 
 describe("check-provider-key action: saved keys stay put", () => {

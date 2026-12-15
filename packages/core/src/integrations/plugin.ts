@@ -6,7 +6,6 @@ import {
   getQuery,
   sendRedirect,
 } from "h3";
-import { privilegedRequestRefusal } from "../server/privileged-operation.js";
 import { createError, getRequestHeader, isError } from "h3";
 import type { EventHandler } from "h3";
 
@@ -55,6 +54,7 @@ import {
   type IntervalJobHandle,
 } from "../server/interval-job.js";
 import { readOrgMemberRole } from "../server/personal-provider-key-policy.js";
+import { privilegedRequestRefusal } from "../server/privileged-operation.js";
 import { runWithRequestContext } from "../server/request-context.js";
 import { resolveSelfDispatchBaseUrl } from "../server/self-dispatch.js";
 import { sessionResolutionFailure } from "../server/session-resolution-errors.js";

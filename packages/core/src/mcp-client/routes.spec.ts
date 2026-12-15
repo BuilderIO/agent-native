@@ -1700,9 +1700,10 @@ describe("MCP server routes under the AUTH_DISABLED identity", () => {
       getStatus: vi.fn(() => ({ state: "connected", toolCount: 0 })),
       getToolsForServer: vi.fn(() => []),
       callTool: vi.fn(),
+      readResource: vi.fn(),
     };
     const app = createNitroApp();
-    mountMcpServersRoutes(app, manager as any);
+    mountMcpServersRoutes(app, manager as never);
     return { app, manager };
   }
 
@@ -1726,6 +1727,11 @@ describe("MCP server routes under the AUTH_DISABLED identity", () => {
       "POST",
       { serverId: "demo", name: "ping" },
     ],
+    [
+      "/_agent-native/mcp/apps/read-resource",
+      "POST",
+      { serverId: "demo", uri: "ui://demo/widget" },
+    ],
   ] as const)("refuses %s %s off loopback", async (path, method, body) => {
     const { app, manager } = arrangeDevIdentity();
     const response = await dispatchMountedRoute(app, path, method, body);
@@ -1735,6 +1741,7 @@ describe("MCP server routes under the AUTH_DISABLED identity", () => {
     });
     expect(manager.reconfigure).not.toHaveBeenCalled();
     expect(manager.callTool).not.toHaveBeenCalled();
+    expect(manager.readResource).not.toHaveBeenCalled();
   });
 
   it("still lists servers", async () => {

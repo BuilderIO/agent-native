@@ -1,5 +1,9 @@
 import type { H3Event } from "h3";
 
+import {
+  isAnonymousPublicViewerEmail,
+  isAnonymousWaitlistSessionEmail,
+} from "./anonymous-identity.js";
 import { isLoopbackRequest, isPublicDevContainer } from "./loopback.js";
 import { isDevEnvironment } from "./oauth-return-url.js";
 import {
@@ -58,7 +62,7 @@ export function refusesLocalDevCredential(
 }
 
 export const LOCAL_DEV_CREDENTIAL_REFUSED_MESSAGE =
-  "Credentials are not issued to the local development identity outside local development. Configure authentication for this deployment, or connect from this machine over localhost.";
+  "Credentials are not issued to anonymous visitors, or to the local development identity outside local development. Sign in, configure authentication for this deployment, or connect from this machine over localhost.";
 
 export class LocalDevCredentialRefusedError extends Error {
   readonly statusCode = 403;
@@ -73,7 +77,11 @@ export function assertLocalDevCredentialIssuable(
   email: string | undefined,
   request: LocalDevCredentialRequest,
 ): void {
-  if (refusesLocalDevCredential(email, request)) {
+  if (
+    isAnonymousWaitlistSessionEmail(email) ||
+    isAnonymousPublicViewerEmail(email) ||
+    refusesLocalDevCredential(email, request)
+  ) {
     throw new LocalDevCredentialRefusedError();
   }
 }

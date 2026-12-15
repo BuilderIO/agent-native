@@ -956,7 +956,7 @@ describe("agent engine api-key route under the AUTH_DISABLED identity", () => {
       const event = keyRequest(method, body);
 
       await expect(
-        createAgentEngineApiKeyHandler()(event as any),
+        createAgentEngineApiKeyHandler()(event as never),
       ).resolves.toMatchObject({ error: expect.stringContaining("signed-in") });
       expect(event.res.status).toBe(403);
       expect(fetchMock).not.toHaveBeenCalled();

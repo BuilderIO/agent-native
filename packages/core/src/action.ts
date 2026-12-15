@@ -2854,12 +2854,20 @@ function callIsPrivileged(
   }
 }
 
-function wrapRunWithPrivilegedCaller(
-  run: (args: any, ctx?: ActionRunContext, gateArgs?: () => unknown) => any,
+function wrapRunWithPrivilegedCaller<TArgs, TResult>(
+  run: (
+    args: TArgs,
+    ctx?: ActionRunContext,
+    gateArgs?: () => unknown,
+  ) => Promise<TResult>,
   privileged: boolean | ((input: unknown) => boolean),
-): (args: any, ctx?: ActionRunContext, gateArgs?: () => unknown) => any {
+): (
+  args: TArgs,
+  ctx?: ActionRunContext,
+  gateArgs?: () => unknown,
+) => Promise<TResult> {
   return async function privilegeCheckedRun(
-    args: any,
+    args: TArgs,
     ctx?: ActionRunContext,
     gateArgs: () => unknown = () => args,
   ) {
