@@ -68,6 +68,10 @@ import {
 } from "./components/docs-seo";
 import { DocsSections } from "./components/store-site/desktop-guides";
 import { STORE_META } from "./components/store-site/store-meta";
+import {
+  STORE_PREVIEW_INIT_SCRIPT,
+  STORE_SITE_ENABLED,
+} from "./components/store-site/store-site-flag";
 import { SnackbarProvider } from "./components/website-redesign/ds/snackbar";
 import { Footer } from "./components/website-redesign/footer";
 import { SiteHeader } from "./components/website-redesign/site-header";
@@ -530,6 +534,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
             hydrated head agree. */}
         {isBetaDocsBuild() ? <meta name="robots" content="noindex" /> : null}
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        {!STORE_SITE_ENABLED && (
+          <script
+            dangerouslySetInnerHTML={{ __html: STORE_PREVIEW_INIT_SCRIPT }}
+          />
+        )}
         <script
           data-agent-native-locale-init
           suppressHydrationWarning
@@ -562,6 +571,7 @@ export default function Root() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    document.dispatchEvent(new Event("store-router-ready"));
     setMounted(true);
   }, []);
 

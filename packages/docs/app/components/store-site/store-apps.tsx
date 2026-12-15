@@ -1,12 +1,10 @@
 import { useLocale, useT } from "@agent-native/core/client/i18n";
 import {
   IconArrowLeft,
-  IconChevronLeft,
-  IconChevronRight,
   IconArrowUpRight,
   IconSearch,
 } from "@tabler/icons-react";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
 
 import { sitePathForLocale } from "../docs-locale";
@@ -14,7 +12,11 @@ import { Button } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import {
   type App,
-  type AppGroupId,
+  appGroups,
+  featuredApps,
+  morePicks,
+  groupForApp,
+  relatedApps,
   appScreenshots,
   apps,
   appsInGroup,
@@ -22,6 +24,7 @@ import {
 import { ModTile, ModsBrowser, StoreMods, mods } from "./store-mods";
 import { storeDetailPath } from "./store-site-flag";
 import {
+  AppIcon,
   AppRow,
   PromoTile,
   Shelf,
@@ -30,209 +33,17 @@ import {
   tint,
 } from "./store-tiles";
 
-const asset = "/store-preview";
-const features = {
-  excalidraw: "from-[#e8e6ff] to-[#b7b0ff] text-[#262054]",
-  t3: "from-[#41247a] to-[#9470ed] text-white",
-  figcraft: "from-[#d2f7ed] to-[#86d6e4] text-[#133950]",
-  mermaid: "from-[#502145] to-[#aa4481] text-white",
-  stackedit: "from-[#ffeacd] to-[#f8b797] text-[#492018]",
-  photocraft: "from-[#09343e] to-[#168283] text-white",
-};
-const featured = Object.keys(features);
-const gallery = [...apps].sort((a, b) => {
-  const rank = (app: App) =>
-    featured.includes(app.id) ? featured.indexOf(app.id) : featured.length;
-  return rank(a) - rank(b);
-});
-const palettes = Object.values(features);
 const title =
   "m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]";
 const muted = "m-0 text-[15px] leading-[1.45] text-[var(--b-text-secondary)]";
 const panel =
   "flex flex-col gap-6 px-[var(--b-hero-px)] py-[var(--spacing-12)]";
-const tile =
-  "group flex min-w-0 cursor-pointer gap-4 text-[var(--b-text-primary)] no-underline hover:no-underline";
-
-function Icon({ app }: { app: App }) {
-  return (
-    <img
-      loading="lazy"
-      decoding="async"
-      src={asset + "/icons/" + app.icon}
-      width={42}
-      height={42}
-      alt=""
-      className="size-[42px] shrink-0 rounded-[10px] object-contain"
-    />
-  );
-}
-
-function AppCard({
-  app,
-  large = false,
-  palette,
-}: {
-  app: App;
-  large?: boolean;
-  palette?: string | undefined;
-}) {
-  const t = useT();
-  const { locale } = useLocale();
-  const to = storeDetailPath(
-    sitePathForLocale("/apps/store/" + app.id, locale),
-  );
-  const shots = appScreenshots(app);
-  if (large)
-    return (
-      <Link
-        to={to}
-        className={`group relative grid h-full min-h-[225px] snap-start cursor-pointer grid-cols-[46%_54%] overflow-hidden rounded-2xl bg-linear-to-br no-underline hover:no-underline ${palette ?? features[app.id as keyof typeof features]}`}
-      >
-        <div className="flex min-w-0 flex-col items-start gap-3 p-[clamp(16px,2vw,30px)] pr-2">
-          <h3 className="m-0 [overflow-wrap:anywhere] text-[clamp(20px,2.2vw,32px)] font-semibold tracking-[-0.04em] leading-tight">
-            {app.name}
-          </h3>
-          <p className="m-0 mb-3 text-[15px] leading-snug text-pretty">
-            {t(`store.summaries.${app.id}`)}
-          </p>
-          <span className="mt-auto inline-flex items-center gap-1 rounded-full bg-white px-4 py-2 text-sm font-medium text-[#19203b]">
-            {t("store.view")} <IconArrowUpRight size={15} aria-hidden />
-          </span>
-        </div>
-        {shots[0] ? (
-          <div className="relative mt-7">
-            <img
-              loading="lazy"
-              decoding="async"
-              src={shots[0].src}
-              width={shots[0].width}
-              height={shots[0].height}
-              alt=""
-              className="absolute inset-0 size-full rounded-tl-lg object-cover object-left-top shadow-xl motion-safe:transition-transform motion-safe:duration-300 group-hover:translate-y-[-3px]"
-            />
-          </div>
-        ) : (
-          <img
-            src={asset + "/icons/" + app.icon}
-            width={144}
-            height={144}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className="aspect-square w-2/3 max-w-36 place-self-center object-contain drop-shadow-xl"
-          />
-        )}
-      </Link>
-    );
-  return (
-    <Link
-      to={to}
-      className={
-        tile + " rounded-xl p-3 transition-colors hover:bg-[var(--b-bg-raised)]"
-      }
-    >
-      <div className="flex items-start gap-3">
-        <Icon app={app} />
-        <div className="min-w-0">
-          <h3 className="m-0 mb-1 text-[18px] font-medium leading-tight tracking-[-0.02em]">
-            {app.name}
-          </h3>
-          <p className={muted}>{t(`store.summaries.${app.id}`)}</p>
-        </div>
-      </div>
-    </Link>
-  );
-}
-
-export function AppCarousel() {
-  const t = useT();
-  const rail = useRef<HTMLDivElement>(null);
-  const [atStart, setAtStart] = useState(true);
-  const [atEnd, setAtEnd] = useState(false);
-  useEffect(() => {
-    const node = rail.current;
-    if (!node) return;
-    function update() {
-      if (!node) return;
-      const offset = Math.abs(node.scrollLeft);
-      setAtStart(offset < 1);
-      setAtEnd(offset + node.clientWidth >= node.scrollWidth - 1);
-    }
-    const resize = new ResizeObserver(update);
-    resize.observe(node);
-    node.addEventListener("scroll", update);
-    return () => {
-      resize.disconnect();
-      node.removeEventListener("scroll", update);
-    };
-  }, []);
-  function move(direction: number) {
-    const node = rail.current;
-    if (!node) return;
-    const first = node.children.item(0);
-    const next = node.children.item(2);
-    if (!first || !next) return;
-    const step =
-      next.getBoundingClientRect().left - first.getBoundingClientRect().left;
-    node.scrollBy({ left: direction * step });
-  }
-  const control =
-    "grid size-10 cursor-pointer place-items-center rounded-full border border-solid border-[var(--b-border-default)] bg-transparent text-[var(--b-text-primary)] hover:bg-[var(--b-bg-raised)] disabled:cursor-default disabled:opacity-30";
-  return (
-    <div className="min-w-0">
-      <div
-        ref={rail}
-        className="grid snap-x snap-mandatory auto-cols-[88%] grid-flow-col grid-rows-2 gap-4 overflow-x-auto overscroll-x-contain py-1 motion-safe:scroll-smooth sm:auto-cols-[62%] lg:auto-cols-[44%] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {gallery.map((app, index) => (
-          <AppCard
-            key={app.id}
-            app={app}
-            large
-            palette={palettes[index % palettes.length]}
-          />
-        ))}
-      </div>
-      <div className="mt-4 flex justify-end gap-2">
-        <button
-          className={control}
-          type="button"
-          aria-label={t("docs.previous")}
-          disabled={atStart}
-          onClick={() => move(-1)}
-        >
-          <IconChevronLeft className="rtl:rotate-180" size={20} aria-hidden />
-        </button>
-        <button
-          className={control}
-          type="button"
-          aria-label={t("docs.next")}
-          disabled={atEnd}
-          onClick={() => move(1)}
-        >
-          <IconChevronRight className="rtl:rotate-180" size={20} aria-hidden />
-        </button>
-      </div>
-    </div>
-  );
-}
 const tabs = ["discover", "apps", "mods"] as const;
 type Tab = (typeof tabs)[number];
-const promoRows: [string[], string[]] = [
-  ["t3", "figcraft", "excalidraw"],
-  ["photocraft", "mermaid", "stackedit"],
-];
-const groupIds: AppGroupId[] = ["creative", "productivity", "develop"];
-
-function byId(ids: string[]) {
-  return ids.flatMap((id) => apps.find((app) => app.id === id) ?? []);
-}
-
-function PromoRow({ ids }: { ids: string[] }) {
+function PromoRow({ list }: { list: App[] }) {
   return (
     <div className={tileGrid}>
-      {byId(ids).map((app, index) => (
+      {list.map((app, index) => (
         <PromoTile key={app.id} app={app} tintClass={tint(index)} />
       ))}
     </div>
@@ -246,7 +57,7 @@ function ModTiles() {
         "simple-sidebar",
         "mail-priority-inbox",
         "calendar-conflict-preview",
-        "merge-review-draft-tray",
+        "excalidraw-code-window",
       ]
         .flatMap((id) => mods.find((mod) => mod.id === id) ?? [])
         .map((mod, index) => (
@@ -284,23 +95,25 @@ export function StoreApps() {
   const term = query.trim().toLowerCase();
   const results = apps
     .filter((app) =>
-      [app.name, t(`store.summaries.${app.id}`), app.category]
+      [
+        app.name,
+        t(`store.summaries.${app.id}`),
+        app.category,
+        t(`store.${groupForApp(app)}`),
+      ]
         .join(" ")
         .toLowerCase()
         .includes(term),
     )
     .sort((a, b) => a.name.localeCompare(b.name));
-  const unfeatured = apps.filter((app) => !promoRows.flat().includes(app.id));
-  const unpromoted = apps.filter((app) => !promoRows[0].includes(app.id));
+  const unfeatured = apps.filter(
+    (app) => !featuredApps.includes(app) && !morePicks.includes(app),
+  );
+  const unpromoted = apps.filter((app) => !featuredApps.includes(app));
   const labels: Record<Tab, string> = {
     discover: t("store.discover"),
     apps: t("store.apps"),
     mods: t("guides.mods"),
-  };
-  const groupTitle: Record<AppGroupId, string> = {
-    creative: t("store.creative"),
-    productivity: t("store.productivity"),
-    develop: t("store.develop"),
   };
   function onKeyDown(event: React.KeyboardEvent, index: number) {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
@@ -387,15 +200,10 @@ export function StoreApps() {
             ) : tab === "discover" ? (
               <>
                 <Shelf title={t("store.featured")}>
-                  <PromoRow ids={promoRows.at(0) ?? []} />
+                  <PromoRow list={featuredApps} />
                 </Shelf>
-                <Shelf
-                  title={t("store.creative")}
-                  onSeeAll={() => setTab("apps")}
-                >
-                  <AppRows
-                    list={appsInGroup("creative", unfeatured).slice(0, 6)}
-                  />
+                <Shelf title={t("store.communication")}>
+                  <AppRows list={appsInGroup("communication", unfeatured)} />
                 </Shelf>
                 <Shelf
                   title={t("store.modsShelf")}
@@ -403,12 +211,16 @@ export function StoreApps() {
                 >
                   <ModTiles />
                 </Shelf>
-                <PromoRow ids={promoRows.at(1) ?? []} />
-                {groupIds.slice(1).map((id) => (
+                <PromoRow list={morePicks} />
+                {appGroups.slice(1).map(({ id }) => (
                   <Shelf
                     key={id}
-                    title={groupTitle[id]}
-                    onSeeAll={() => setTab("apps")}
+                    title={t(`store.${id}`)}
+                    onSeeAll={
+                      appsInGroup(id, unfeatured).length > 6
+                        ? () => setTab("apps")
+                        : undefined
+                    }
                   >
                     <AppRows list={appsInGroup(id, unfeatured).slice(0, 6)} />
                   </Shelf>
@@ -416,9 +228,9 @@ export function StoreApps() {
               </>
             ) : tab === "apps" ? (
               <>
-                <PromoRow ids={promoRows[0]} />
-                {groupIds.map((id) => (
-                  <Shelf key={id} title={groupTitle[id]}>
+                <PromoRow list={featuredApps} />
+                {appGroups.map(({ id }) => (
+                  <Shelf key={id} title={t(`store.${id}`)}>
                     <AppRows list={appsInGroup(id, unpromoted)} />
                   </Shelf>
                 ))}
@@ -439,7 +251,7 @@ export function StoreApps() {
             <a href="/apps/design">Design</a>.
           </p>
           <Link
-            to={sitePathForLocale("/framework", locale)}
+            to={storeDetailPath(sitePathForLocale("/framework", locale))}
             className="self-start underline"
           >
             {t("store.begin")}
@@ -467,14 +279,14 @@ export function AppDetail({ app }: { app: App }) {
             {t("store.all")}
           </Link>
           <div className="flex items-center gap-4">
-            <Icon app={app} />
-            <h1 className="m-0 text-[length:var(--b-hero-title-size)] font-medium leading-tight tracking-[-0.035em]">
+            <AppIcon app={app} size={56} />
+            <h1 className="min-w-0 [overflow-wrap:anywhere] m-0 text-[length:var(--b-hero-title-size)] font-medium leading-tight tracking-[-0.035em]">
               {app.name}
             </h1>
           </div>
           <p className="m-0 text-xl">{t(`store.summaries.${app.id}`)}</p>
           <p className={muted}>
-            {app.category} ·{" "}
+            {t(`store.${groupForApp(app)}`)} ·{" "}
             {app.version
               ? t("store.desktop") + " · " + app.version
               : app.url
@@ -484,13 +296,20 @@ export function AppDetail({ app }: { app: App }) {
                   : t("store.project")}
           </p>
           <div className="flex flex-wrap items-center gap-6">
-            {app.url ? (
+            {app.url.startsWith("/") ? (
+              <Button
+                href={storeDetailPath(sitePathForLocale(app.url, locale))}
+                variant="cta"
+              >
+                {t("store.view")}
+              </Button>
+            ) : app.url ? (
               <Button href={app.url} variant="cta">
                 {t("store.open", { app: app.name })}
               </Button>
             ) : app.version || app.id === "t3" ? (
               <Button
-                href={sitePathForLocale("/download", locale)}
+                href={storeDetailPath(sitePathForLocale("/download", locale))}
                 variant="cta"
                 icon={null}
               >
@@ -529,19 +348,7 @@ export function AppDetail({ app }: { app: App }) {
           )}
           <StoreMods appId={app.id} />
           <h2 className={title}>{t("store.explore")}</h2>
-          <div className="grid gap-6 md:grid-cols-3">
-            {apps
-              .filter((a) => a.id !== app.id)
-              .sort(
-                (a, b) =>
-                  Number(b.category === app.category) -
-                  Number(a.category === app.category),
-              )
-              .slice(0, 3)
-              .map((a) => (
-                <AppCard key={a.id} app={a} />
-              ))}
-          </div>
+          <PromoRow list={relatedApps(app)} />
         </GridInner>
       </PageSection>
     </div>

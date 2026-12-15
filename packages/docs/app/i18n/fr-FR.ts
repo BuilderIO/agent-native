@@ -39,6 +39,8 @@ const frFR = {
     seeAll: "Tout voir",
     featured: "Apps en vedette",
     creative: "Création",
+    communication: "Communication",
+    data: "Données et analyses",
     productivity: "Productivité",
     develop: "Développement",
     modsShelf: "Mods gratuits",
@@ -48,7 +50,7 @@ const frFR = {
     demo: "Installez deux mods dans FigCraft et demandez à Claude un outil pour ne modifier que le texte.",
     steps: "Toute une boutique d’applis gratuites.",
     start:
-      "De la première esquisse au montage final, trouvez des outils à personnaliser.",
+      "Triez vos e-mails, planifiez votre semaine, codez ou esquissez une maquette.",
     browseAll: "Voir toutes les applications",
     mods: "Mods gratuits",
     create: "Créez votre application.",
@@ -92,6 +94,14 @@ const frFR = {
     cornersMod: "Réduisez l’arrondi des boutons et des champs.",
     scrollMod: "Saisissez plus facilement les barres de défilement.",
     summaries: {
+      mail: "Triez vos e-mails, résumez les échanges et préparez vos réponses.",
+      calendar:
+        "Organisez vos réunions et réservez du temps pour vous concentrer.",
+      chat: "Suivez les canaux et répondez dans les fils de discussion.",
+      "super-productivity": "Planifiez vos tâches et suivez le temps passé.",
+      readest: "Lisez des livres numériques, surlignez et prenez des notes.",
+      marimo: "Explorez vos données dans un notebook Python réactif.",
+      drawdb: "Concevez des tables et générez du SQL.",
       figcraft: "Créez des interfaces et prototypes interactifs.",
       photocraft: "Retouchez photos, masques et calques PSD.",
       vectorcraft: "Dessinez des vecteurs et ajustez les tracés.",

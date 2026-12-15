@@ -13,6 +13,7 @@ import {
 } from "../apps-domain-cutover";
 import { firstPartyAppUrl } from "../deployment-links";
 import { sitePathForLocale } from "../docs-locale";
+import { storeDetailPath, useStoreSite } from "../store-site/store-site-flag";
 import { controlSurfaceClassName, ThemeIconButton } from "./ds/icon-button";
 import { LanguagePicker } from "./ds/language-picker";
 import { Logo } from "./ds/logo";
@@ -189,7 +190,10 @@ export function Footer() {
   const apps = downloadPage
     ? FOOTER_APPS.filter(({ slug }) => slug !== "dispatch")
     : FOOTER_APPS;
-  const columns = footerColumns(t, localizedPath, apps, showLaunchApps);
+  const storeSite = useStoreSite();
+  const storePath = (path: string) =>
+    storeSite ? storeDetailPath(localizedPath(path)) : localizedPath(path);
+  const columns = footerColumns(t, storePath, apps, showLaunchApps);
   const legalTitle = t("homepage.footer.legal");
   const cookieSettingsLabel = t("consentBanner.cookieSettings"); // i18n-key-ignore: a core catalog key, translated with the banner
 
@@ -203,7 +207,7 @@ export function Footer() {
         <GridInner className="flex flex-wrap items-start gap-[var(--spacing-12)] px-[var(--spacing-20)] py-[var(--spacing-16)]">
           <div className="flex w-[320px] flex-[1_1_240px] flex-col items-start gap-[var(--spacing-4)]">
             <Link
-              to={localizedPath("/")}
+              to={storePath("/")}
               aria-label="Agent-Native"
               className="flex text-[var(--b-text-primary)]"
             >
