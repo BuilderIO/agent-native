@@ -160,7 +160,7 @@ const mocks = vi.hoisted(() => {
     insertValues,
     updateChain,
     setExistingRows: (rows: Array<Record<string, unknown>>) => {
-      existingRows = rows;
+      existingRows = rows.map((row) => ({ content: "", ...row }));
     },
     setRestoreClaimRows: (rows: Array<Record<string, unknown>>) => {
       restoreClaimRows = rows.map((row) => ({
@@ -430,7 +430,7 @@ describe("create-file: node-id annotation", () => {
     ).toMatchObject({ frameType: "web" });
   });
 
-  // oracle-change(templates/design/app/pages/design-editor/use-background-build.test.tsx): the 3s auto-build was removed; Build now runs only on a user click
+  // oracle-change: a duplicate now carries its source capture, so Build can diff the copy
   it("copies the source's capture onto a duplicate", async () => {
     mocks.setExistingRows([
       {
@@ -441,7 +441,13 @@ describe("create-file: node-id annotation", () => {
       },
     ]);
     mocks.setCaptureRows([
-      { id: "cap-1", designId: "design-1", frameId: "source", html: "<p/>" },
+      {
+        id: "cap-1",
+        designId: "design-1",
+        frameId: "source",
+        html: "<p/>",
+        elements: {},
+      },
     ]);
     mocks.insertValues.mockClear();
 
@@ -456,8 +462,45 @@ describe("create-file: node-id annotation", () => {
     expect(mocks.insertValues).toHaveBeenCalledWith(
       expect.objectContaining({
         frameId: result.id,
-        sourceScreenId: "source",
         html: "<p/>",
+      }),
+    );
+  });
+
+  it("remaps the copied capture onto the duplicate's fresh node ids", async () => {
+    mocks.setExistingRows([
+      {
+        id: "source",
+        designId: "design-1",
+        filename: "a.html",
+        fileType: "html",
+        content: '<p data-agent-native-node-id="old1">x</p>',
+      },
+    ]);
+    mocks.setCaptureRows([
+      {
+        id: "cap-1",
+        designId: "design-1",
+        frameId: "source",
+        html: '<p data-agent-native-node-id="old1">x</p>',
+        elements: { old1: { tag: "p" } },
+      },
+    ]);
+    mocks.insertValues.mockClear();
+
+    const result = await action.run({
+      designId: "design-1",
+      filename: "a copy.html",
+      content: '<p data-agent-native-node-id="copy1">x</p>',
+      fileType: "html",
+      duplicateSourceFileId: "source",
+    });
+
+    expect(mocks.insertValues).toHaveBeenCalledWith(
+      expect.objectContaining({
+        frameId: result.id,
+        html: '<p data-agent-native-node-id="copy1">x</p>',
+        elements: { copy1: { tag: "p" } },
       }),
     );
   });

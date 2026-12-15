@@ -112,6 +112,10 @@ function screenRestoreSnapshotMatches(
     : null;
 }
 
+const NODE_ID_ATTR = /data-agent-native-node-id=(['"])([^'"]*)\1/g;
+const nodeIdsInOrder = (html: string): string[] =>
+  [...html.matchAll(NODE_ID_ATTR)].map((m) => String(m[2]));
+
 export default defineAction({
   description:
     "Add a new file to a design project. Validates that the design exists and " +
@@ -402,6 +406,7 @@ export default defineAction({
 
         let duplicateDesignData: string | undefined;
         let copiedDesignData: Record<string, unknown> | undefined;
+        let duplicateSourceContent = "";
         if (duplicateSourceFileId) {
           if (fileType !== "html" && fileType !== "jsx") {
             fail("Only a Screen can be duplicated.", {
@@ -413,6 +418,7 @@ export default defineAction({
             .select({
               id: schema.designFiles.id,
               fileType: schema.designFiles.fileType,
+              content: schema.designFiles.content,
             })
             .from(schema.designFiles)
             .where(
@@ -432,6 +438,7 @@ export default defineAction({
               statusCode: 404,
             });
           }
+          duplicateSourceContent = sourceFile.content;
 
           const [design] = await tx
             .select({ data: schema.designs.data })
@@ -542,12 +549,35 @@ export default defineAction({
             )
             .orderBy(desc(schema.designFrameCaptures.capturedAt))
             .limit(1);
+          // The client gives a copy fresh node ids; the capture must follow or
+          // nothing in the copy matches it and Build reports the whole frame removed.
+          const oldIds = nodeIdsInOrder(duplicateSourceContent);
+          const newIds = nodeIdsInOrder(annotatedContent);
+          const idMap =
+            oldIds.length === newIds.length
+              ? new Map(
+                  oldIds.flatMap((old, i) => {
+                    const next = newIds[i];
+                    return next ? [[old, next] as const] : [];
+                  }),
+                )
+              : new Map<string, string>();
           for (const sourceCapture of sourceCaptures) {
             await tx.insert(schema.designFrameCaptures).values({
               ...sourceCapture,
               id: nanoid(),
               frameId: id,
-              sourceScreenId: duplicateSourceFileId,
+              html: sourceCapture.html.replace(NODE_ID_ATTR, (m, q, old) =>
+                idMap.has(old)
+                  ? `data-agent-native-node-id=${q}${idMap.get(old)}${q}`
+                  : m,
+              ),
+              elements: Object.fromEntries(
+                Object.entries(sourceCapture.elements).map(([key, el]) => [
+                  idMap.get(key) ?? key,
+                  el,
+                ]),
+              ),
             });
           }
         }

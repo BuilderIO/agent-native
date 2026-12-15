@@ -92,10 +92,8 @@ export function BuildMenu({
     error: t("designEditor.build.statusFailed"),
   };
   const statusOf = (change: PendingChange) => {
-    const sent = batch?.changes.find((c) => c.key === changeKey(change));
-    return sent
-      ? statusLabel[sent.status]
-      : t("designEditor.build.statusNotSent");
+    const sent = buildQuery?.statusByKey[changeKey(change)];
+    return sent ? statusLabel[sent] : t("designEditor.build.statusNotSent");
   };
   const dismiss = (change: PendingChange) => {
     if (!pending.dismiss(change))
