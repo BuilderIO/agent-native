@@ -103,6 +103,7 @@ export interface SettledBatch {
   landed: number;
   missed: number;
   reapplied: number;
+  unplaced: PendingChange[];
 }
 
 export async function settleBuildBatch(
@@ -110,7 +111,10 @@ export async function settleBuildBatch(
   batchId: string | undefined,
   frameId: string,
   context: Parameters<typeof updateFile.run>[1] | undefined,
-  { reapply }: { reapply: readonly PendingChange[] },
+  {
+    reapply,
+    keepMissed = true,
+  }: { reapply: readonly PendingChange[]; keepMissed?: boolean },
 ): Promise<SettledBatch> {
   await assertAccess("design", designId, "editor");
   const db = getDb();
@@ -133,7 +137,7 @@ export async function settleBuildBatch(
             ),
           );
   if (waiting.length === 0 && reapply.length === 0) {
-    return { landed: 0, missed: 0, reapplied: 0 };
+    return { landed: 0, missed: 0, reapplied: 0, unplaced: [] };
   }
 
   const refreshed = await readFrameCapture(designId, frameId);
@@ -145,6 +149,7 @@ export async function settleBuildBatch(
   const missedIds: string[] = [];
   let content = refreshed.html;
   let reapplied = 0;
+  const unplaced: PendingChange[] = [];
   for (const row of waiting) {
     const change = JSON.parse(row.change ?? "null") as PendingChange | null;
     if (!change) continue;
@@ -153,15 +158,20 @@ export async function settleBuildBatch(
       continue;
     }
     missedIds.push(row.id);
+    if (!keepMissed) continue;
     const next = reapplyChange(content, change, elements);
-    if (next !== null) {
+    if (next === null) {
+      unplaced.push(change);
+    } else {
       content = next;
       reapplied += 1;
     }
   }
   for (const change of reapply) {
     const next = reapplyChange(content, change, elements);
-    if (next !== null) {
+    if (next === null) {
+      unplaced.push(change);
+    } else {
       content = next;
       reapplied += 1;
     }
@@ -170,7 +180,7 @@ export async function settleBuildBatch(
     await updateFile.run({ id: frameId, content }, context);
   }
   if (batchId === undefined || waiting.length === 0) {
-    return { landed: 0, missed: 0, reapplied };
+    return { landed: 0, missed: 0, reapplied, unplaced };
   }
 
   const now = new Date().toISOString();
@@ -211,5 +221,10 @@ export async function settleBuildBatch(
       ms: finished - started,
     });
   }
-  return { landed: landedIds.length, missed: missedIds.length, reapplied };
+  return {
+    landed: landedIds.length,
+    missed: missedIds.length,
+    reapplied,
+    unplaced,
+  };
 }

@@ -1370,9 +1370,16 @@ export default {
       originWidth: "宽 {{width}} px",
       askAgent: "询问智能体",
       openInInteract: "在 Interact 中打开",
-      refreshFrame: "从应用刷新",
-      refreshFrameWarning:
-        "用应用的当前页面替换此画框。在画布副本上所做的编辑可能会丢失。",
+      refreshKeep: "保留我的编辑",
+      refreshReplace: "用新截取内容替换",
+      refreshNew: "截取为新画面",
+      replaceConfirmTitle: "移除此画面上的编辑？",
+      replaceConfirmDescription:
+        "用新截图替换会丢弃你在此处所做的编辑，且无法撤销。",
+      refreshReplaceAction: "替换",
+      refreshUnplaced: "{{name}} 的部分编辑无法沿用，智能体正在应用。",
+      refreshUnplacedPrompt:
+        "刷新 {{name}} 时，下列编辑无法应用到新截取内容。请用 edit-design 把每项编辑应用到该画面，并告诉我你做了什么：\n{{edits}}",
       deleteFrame: "删除画框",
       captured: "已捕获到画布，名称为 {{name}}",
       showOnCanvas: "在画布上显示",
