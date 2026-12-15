@@ -1459,6 +1459,10 @@ const messages = {
     restartShortcut: "다시 시작 (⌥⇧R)",
     restartQuestion: "이 녹화를 삭제하고 다시 시작할까요?",
     restartConfirm: "다시 시작",
+    microphoneOff: "마이크가 꺼져 있습니다",
+    microphoneOffShort: "마이크 꺼짐",
+    microphoneSilent: "마이크 오디오가 감지되지 않습니다",
+    microphoneSilentShort: "마이크 소리 없음",
   },
   countdownOverlay: {
     startsIn: "{{count}} 후 녹화 시작",

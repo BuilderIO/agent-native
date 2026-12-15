@@ -1480,6 +1480,10 @@ const messages = {
     restartShortcut: "やり直す (⌥⇧R)",
     restartQuestion: "この録画を削除してやり直しますか？",
     restartConfirm: "やり直す",
+    microphoneOff: "マイクはオフです",
+    microphoneOffShort: "マイクオフ",
+    microphoneSilent: "マイクの音声が検出されません",
+    microphoneSilentShort: "マイク音声なし",
   },
   countdownOverlay: {
     startsIn: "録画は {{count}} で開始します",

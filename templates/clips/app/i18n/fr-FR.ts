@@ -1516,6 +1516,10 @@ const messages = {
     restartShortcut: "Redémarrer (⌥⇧R)",
     restartQuestion: "Supprimer cet enregistrement et recommencer ?",
     restartConfirm: "Redémarrer",
+    microphoneOff: "Le micro est désactivé",
+    microphoneOffShort: "Micro désactivé",
+    microphoneSilent: "Aucun son de micro détecté",
+    microphoneSilentShort: "Pas de son du micro",
   },
   countdownOverlay: {
     startsIn: "L’enregistrement commence dans {{count}}",
