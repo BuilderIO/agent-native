@@ -882,3 +882,13 @@ describe("run outcomes the browser reads from the server's record", () => {
     }
   });
 });
+
+describe("AN Studio daily cap", () => {
+  it("shows the reset time instead of the provider rate-limit text", () => {
+    const raw =
+      "Daily credit limit reached. It resets at 2026-12-16T00:00:00.000Z.";
+    expect(normalizeChatError(raw, "an_studio_limit_reached").message).toBe(
+      raw,
+    );
+  });
+});

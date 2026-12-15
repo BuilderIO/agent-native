@@ -548,6 +548,10 @@ export function normalizeChatError(
     };
   }
 
+  if (code === "an_studio_limit_reached") {
+    return { message: text };
+  }
+
   if (
     isProviderRateLimit(text, code) ||
     providerPayload?.errorCode === "overloaded_error"
