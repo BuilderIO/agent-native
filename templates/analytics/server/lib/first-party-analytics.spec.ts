@@ -1181,6 +1181,14 @@ describe("validateFirstPartyAnalyticsSql", () => {
     ).not.toThrow();
   });
 
+  it("allows GROUP BY ROLLUP with GROUPING levels for table subtotals", () => {
+    expect(() =>
+      validateFirstPartyAnalyticsSql(
+        "SELECT app, event_name, SUM(event_count) AS events, GROUPING(app) + GROUPING(event_name) AS subtotal_level FROM analytics_event_daily_rollups GROUP BY ROLLUP(app, event_name) ORDER BY app NULLS LAST, subtotal_level, event_name",
+      ),
+    ).not.toThrow();
+  });
+
   it("rejects unapproved SQL functions that can escape tenant scoping", () => {
     for (const sql of [
       "SELECT Σ.sum(event_count) FROM analytics_event_daily_rollups",

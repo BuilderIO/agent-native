@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import {
   chmodSync,
+  copyFileSync,
   mkdirSync,
   mkdtempSync,
   readdirSync,
@@ -20,6 +21,7 @@ import {
   DEFAULT_NPM_AVAILABILITY_TIMEOUT_MS,
   NPM_PUBLISH_PACKAGE_NAMES,
   installDependencyNames,
+  isAlreadyPublished,
   isAlreadyStaged,
   isTransientRegistryError,
   planDistTagMove,
@@ -1359,7 +1361,134 @@ esac
   });
 
   it("allows npm propagation to settle before failing a publish", () => {
-    assert.equal(DEFAULT_NPM_AVAILABILITY_TIMEOUT_MS, 30 * 60_000);
+    assert.equal(DEFAULT_NPM_AVAILABILITY_TIMEOUT_MS, 60 * 60_000);
+  });
+
+  const publishedConflict = `npm error You cannot publish over the previously published versions: 0.242.0.
+{"error":{"summary":"You cannot publish over the previously published versions: 0.242.0.","detail":""}}`;
+
+  it("recognizes npm's already-published error with or without E403", () => {
+    assert.equal(isAlreadyPublished(publishedConflict), true);
+    assert.equal(
+      isAlreadyPublished(`npm error code E403\n${publishedConflict}`),
+      true,
+    );
+    assert.equal(isAlreadyPublished(publishedConflict.toUpperCase()), true);
+    assert.equal(
+      isAlreadyPublished("npm error code E403\nnpm error 403 Forbidden"),
+      false,
+    );
+    assert.equal(
+      isAlreadyPublished("npm error code E404\nnpm error 404 Not Found"),
+      false,
+    );
+  });
+
+  it("recovers a published version after a stale npm read without duplicating an origin tag", () => {
+    const dir = mkdtempSync(path.join(tmpdir(), "agent-native-publish-retry-"));
+    const pkg = { name: "@agent-native/core", version: "0.242.0" };
+    const tag = `${pkg.name}@${pkg.version}`;
+    try {
+      for (const subdir of ["scripts", "bin", ".changeset", "packages/core"]) {
+        mkdirSync(path.join(dir, subdir), { recursive: true });
+      }
+      for (const file of [
+        "changeset-publish-sequential.ts",
+        "public-package-names.ts",
+      ]) {
+        copyFileSync(
+          path.join("scripts", file),
+          path.join(dir, "scripts", file),
+        );
+      }
+      writeFileSync(path.join(dir, ".changeset/config.json"), "{}");
+      writeFileSync(
+        path.join(dir, "packages/core/package.json"),
+        JSON.stringify(pkg),
+      );
+      writeFileSync(
+        path.join(dir, "bin/npm"),
+        `#!/bin/sh
+case "$1:$2:$3" in
+  --version::) echo 11.21.0 ;;
+  view:${tag}:version) echo 'npm error code E404' >&2; exit 1 ;;
+  view:${pkg.name}:version) echo '"0.241.0"' ;;
+  publish:*)
+    cat >&2 <<'EOF'
+${publishedConflict}
+EOF
+    exit 1 ;;
+  pack:${tag}:*) echo fetch >> calls ;;
+  view:${pkg.name}:dist-tags) echo '{"dist-tags":{}}' ;;
+  dist-tag:add:${tag}) echo promote >> calls ;;
+  view:${pkg.name}:dist-tags.latest) echo '"${pkg.version}"' ;;
+  *) echo "Unexpected npm call: $*" >&2; exit 2 ;;
+esac
+`,
+        { mode: 0o755 },
+      );
+      writeFileSync(
+        path.join(dir, "bin/git"),
+        `#!/bin/sh
+case "$1" in
+  ls-remote)
+    if [ "$ORIGIN_HAS_TAG" = true ]; then echo "fake-sha refs/tags/$4"; fi ;;
+  rev-parse) exit 1 ;;
+  tag) echo "tag $2" >> calls ;;
+  *) echo "Unexpected git call: $*" >&2; exit 2 ;;
+esac
+`,
+        { mode: 0o755 },
+      );
+
+      for (const originHasTag of [false, true]) {
+        const calls = path.join(dir, "calls");
+        const output = path.join(dir, "output");
+        writeFileSync(calls, "");
+        writeFileSync(output, "");
+        const result = spawnSync(
+          process.execPath,
+          ["scripts/changeset-publish-sequential.ts"],
+          {
+            cwd: dir,
+            encoding: "utf8",
+            env: {
+              ...process.env,
+              PATH: `${path.join(dir, "bin")}${path.delimiter}${process.env.PATH}`,
+              ORIGIN_HAS_TAG: String(originHasTag),
+              GITHUB_OUTPUT: output,
+              AGENT_NATIVE_NPM_DIST_TAG: "latest",
+            },
+            timeout: 30_000,
+          },
+        );
+        assert.equal(
+          result.status,
+          0,
+          `${result.error ?? ""}\n${result.stdout}${result.stderr}`,
+        );
+        assert.match(
+          result.stderr,
+          /You cannot publish over the previously published versions/,
+        );
+        assert.equal(
+          readFileSync(calls, "utf8"),
+          originHasTag ? "" : `fetch\npromote\ntag ${tag}\n`,
+        );
+        assert.deepEqual(
+          result.stdout
+            .split("\n")
+            .filter((line) => line.startsWith("New tag:")),
+          originHasTag ? [] : [`New tag:  ${tag}`],
+        );
+        assert.equal(
+          readFileSync(output, "utf8"),
+          `published-packages=${JSON.stringify(originHasTag ? [] : [pkg])}\n`,
+        );
+      }
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   it("waits for npm staged versions to become fetchable before tagging", () => {

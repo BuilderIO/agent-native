@@ -46,6 +46,8 @@ import { collectPageDiagnostics } from "@agent-native/core/design-harness";
 const diagnostics = await page.evaluate(collectPageDiagnostics, ["hero"]);
 ```
 
+對比度以頁面實際繪製的顏色測量：半透明顏色、CSS `opacity` 以及任何 CSS 色彩空間都會沿著祖先鏈合成。因背景圖片或漸層透出、或顏色無法解析而無法測量對比度的文字不會被視為通過，而是列在 `unmeasuredContrastText` 中，其 `reason` 為 `background-image` 或 `unresolved-color`。
+
 使用 esbuild 的 `keepNames` 保留函式名稱的打包工具（例如 `tsx`）會在序列化後的原始碼中插入 `__name()` 呼叫。在求值之前，請在頁面中定義 `globalThis.__name ??= (fn) => fn`，例如使用 `page.addInitScript`。
 
 `verificationTarget(fileId, width, height, breakpoints, fixed)` 會在截圖限制範圍內建議擷取的寬度與高度。當畫布超出這些限制時，它會傳回一則 `manualReview` 說明。

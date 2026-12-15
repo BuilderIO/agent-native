@@ -183,6 +183,7 @@ export const analyticsCaptureChartConfigSchema = z.object({
   stacked: z.boolean().optional(),
   legend: z.boolean().optional(),
   sortable: z.boolean().optional(),
+  subtotalKey: columnKeySchema.optional(),
   comparison: z
     .object({
       previousKey: columnKeySchema.optional(),

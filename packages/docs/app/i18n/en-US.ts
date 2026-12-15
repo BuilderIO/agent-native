@@ -13,7 +13,7 @@ const enUS = {
     save: "Save and reopen",
     saveBody:
       "Press ⌘S, choose a folder and confirm Save. If you cancel, press ⌘S again. Close the file and use File → Open to check your drawing.",
-    modTitle: "Try a mod and roll it back",
+    modTitle: "Customize an app with mods",
     modIntro:
       "A mod changes the app itself. Try Squarer controls in T3 Code without signing in.",
     review: "Review the change",
@@ -30,15 +30,25 @@ const enUS = {
       "In a supported app, choose Make your own mod and describe a change. Connect AI before sending. If a tool is missing, follow the provider’s installation instructions and choose Retry. Review the changes before you keep them.",
   },
   store: {
-    title: "Describe a change. See it in the app.",
+    storeName: "Store",
+    discover: "Discover",
+    appsAndMods: "Apps and mods",
+    seeAllMods: "See all mods",
+    seeAll: "See all",
+    featured: "Featured apps",
+    creative: "Creative tools",
+    productivity: "Productivity",
+    develop: "Developer tools",
+    modsShelf: "Free mods",
+    title: "Apps that adapt to every person.",
     tagline:
-      "Download free, open-source apps. Customize them with a prompt or install mods from the community.",
-    demo: "Move FigCraft’s toolbar to the top and fit more layers in the sidebar.",
-    steps: "Explore {{total}} open-source apps.",
+      "Start with free, open-source apps. Install mods from the community or tell your agent what to change.",
+    demo: "Install two FigCraft mods, then ask Claude for a tool that edits text without moving the artwork.",
+    steps: "A whole store of free apps.",
     start:
-      "Sketch a flow in Excalidraw, edit photos in PhotoCraft, or build software with T3 Code.",
+      "From your first sketch to the final cut, find tools you can make your own.",
     browseAll: "Browse all apps",
-    mods: "Mod Store preview",
+    mods: "Free mods",
     create: "Create your own app.",
     framework:
       "Build with the Agent-Native framework so people and agents can use the same tools, work on the same data, and customize the app together.",
@@ -46,7 +56,7 @@ const enUS = {
     download: "Download for macOS",
     browse: "Browse apps",
     apps: "Apps",
-    intro: "Explore {{total}} open-source apps. Desktop support varies by app.",
+    intro: "Explore free, open-source apps you can customize any part of.",
     search: "Search apps",
     results: "Results",
     more: "More apps",
@@ -66,12 +76,15 @@ const enUS = {
     pause: "Pause {{app}} demo",
     play: "Play {{app}} demo",
     view: "View app",
-    selectionTitle: "Edit with a comment.",
+    promptTitle: "Describe a change. See it happen.",
+    promptBody:
+      "Tell your agent what you want in plain words. Watch it change the app.",
+    selectionTitle: "One agent across your apps.",
     selectionBody:
-      "Select the sun in FigCraft and ask @Claude to turn it violet. The rest of the poster stays the same.",
-    installTitle: "Install mods other people made.",
+      "Tag @Claude in a FigCraft comment to change the poster and add it to your slide deck. No exporting or uploading.",
+    installTitle: "Install mods from others.",
     installBody:
-      "Add Simple Sidebar to T3 Code to pin your favorite chats and see which ones need a reply.",
+      "Find a mod someone else made and make it yours. Simple Sidebar puts your pinned chats and replies in one place.",
     sidebarMod: "Pin your chats and spot replies at a glance.",
     pickerMod: "Point to a page element to show your agent what to change.",
     cornersMod: "Give buttons and fields sharper corners.",
@@ -690,7 +703,7 @@ const enUS = {
       body: "The agent and UI share the same capabilities. Bring your own LLM and deploy anywhere.",
     },
     footer: {
-      tagline: "The agentic application framework.",
+      tagline: "Apps that adapt to every person.",
       framework: "Framework",
       ecosystem: "Ecosystem",
       community: "Community",

@@ -1,7 +1,7 @@
 ---
 name: dashboard-management
 description: >-
-  Create, lay out, organize, or share Analytics dashboards and panels: sources, placement, folders, verification, chart markers. Use to create a dashboard, to move, reorder, or lay out panels, or to add a key date or data note; a small edit of one existing panel needs no skill.
+  Create, lay out, organize, or share Analytics dashboards and panels: sources, placement, folders, verification, chart markers. Use to create a dashboard, to move, reorder, or lay out panels, to add a key date or data note, or to give a table subtotals or totals; a small edit of one existing panel needs no skill.
 ---
 
 # Dashboard Management
@@ -900,6 +900,32 @@ To color table cells by value, set `config.columns[].conditionalFormat`:
 For example, `{ "key": "margin", "format": "percent", "conditionalFormat":
 { "rules": [{ "op": "<", "value": 0, "tone": "negative" }] } }`. Editors can
 also set a scale from the column header's right-click menu.
+
+For subtotals or a totals row, or a "pivot with subtotals", compute them in
+SQL with `GROUP BY ROLLUP` on BigQuery, Postgres, or first-party sources. Then
+set `config.subtotalKey` to a column holding each row's level: the sum of
+`GROUPING()` over the rolled-up columns, so 0 is a detail row and the highest
+level is the grand total. Order the rows so each subtotal follows its group.
+The table hides that column, labels a subtotal's first rolled-up column
+"Total", draws subtotal rows in bold, leaves them out of color scales, and
+turns off header sorting so totals stay under their groups:
+
+```sql
+SELECT region, product, SUM(revenue) AS revenue,
+  GROUPING(region) + GROUPING(product) AS subtotal_level
+FROM orders
+GROUP BY ROLLUP(region, product)
+ORDER BY region NULLS LAST, subtotal_level, product NULLS LAST
+```
+
+with `config: { "subtotalKey": "subtotal_level" }`. The table takes a
+subtotal's first empty cell for its label, so give a rolled-up column that
+can hold a real NULL a stand-in: use `COALESCE(region, '(none)')` in the
+select list, `ROLLUP(...)`, and `GROUPING(...)` alike. Coalescing only in the
+select list would turn the rollup's own NULLs into `(none)` too. Totals only
+make sense for measures that add up: roll up `SUM` and `COUNT`, and
+recompute a ratio from summed parts rather than averaging rows. Sources without SQL, such as GA4 and
+dbt metrics, have no rollup; say so rather than summing rows by hand.
 
 For a time span (time to merge, CI run time, session length), return a number
 of **seconds** and use `"duration"`. It shows "45 sec", "16 min", "7.4 hours"

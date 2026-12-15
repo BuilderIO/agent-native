@@ -48,7 +48,9 @@ const availabilityPollIntervalMs = 10_000;
 const distTagReadBackTimeoutMs = 10 * 60_000;
 const distTagMoveAttempts = 3;
 const distTagMoveRetryDelayMs = 5_000;
-export const DEFAULT_NPM_AVAILABILITY_TIMEOUT_MS = 30 * 60_000;
+// The coordinator's 120-minute stable publish wait also covers the deploy
+// gate, package builds, and dist-tag readback.
+export const DEFAULT_NPM_AVAILABILITY_TIMEOUT_MS = 60 * 60_000;
 const availabilityTimeoutMs = Number(
   process.env.AGENT_NATIVE_NPM_AVAILABILITY_TIMEOUT_MS ??
     DEFAULT_NPM_AVAILABILITY_TIMEOUT_MS,
@@ -319,14 +321,8 @@ function firstPublishToken(): string | null {
   );
 }
 
-function isAlreadyPublished(output: string): boolean {
-  return (
-    output.includes("E403") &&
-    (output.includes("cannot publish over the previously published versions") ||
-      output.includes(
-        "You cannot publish over the previously published versions",
-      ))
-  );
+export function isAlreadyPublished(output: string): boolean {
+  return /cannot publish over the previously published versions/i.test(output);
 }
 
 export function isAlreadyStaged(output: string): boolean {
@@ -405,7 +401,7 @@ function tagName(pkg: PublishPackage): string {
 }
 
 async function pollRegistry(
-  messages: { pending: string; timedOut: string },
+  messages: { pending: string; timedOut: string; timeoutHint?: string },
   timeoutMs: number,
   check: (tmpRoot: string) => Promise<{ done: boolean; output: string }>,
 ): Promise<number> {
@@ -439,7 +435,8 @@ async function pollRegistry(
   }
 
   throw new Error(
-    `${messages.timedOut} within ${Math.ceil(timeoutMs / 1000)}s:\n${lastOutput}`,
+    `${messages.timedOut} within ${Math.ceil(timeoutMs / 1000)}s:\n${lastOutput}` +
+      (messages.timeoutHint ? `\n${messages.timeoutHint}` : ""),
   );
 }
 
@@ -448,6 +445,8 @@ async function waitForPackageAvailability(pkg: PublishPackage): Promise<void> {
     {
       pending: `${tagName(pkg)} is published but not fetchable yet`,
       timedOut: `${tagName(pkg)} was published but npm could not fetch it`,
+      timeoutHint:
+        "The registry may still be propagating a version that npm accepted (npm publish exit 0). Re-running the failed job is safe.",
     },
     availabilityTimeoutMs,
     async (tmpRoot) => {
@@ -848,9 +847,9 @@ async function publishPackage(pkg: PublishPackage): Promise<boolean> {
 
   if (isAlreadyPublished(output)) {
     console.warn(
-      `${pkg.name}@${pkg.version} was already published by the time npm responded; skipping tag creation.`,
+      `${tagName(pkg)} was already published on npm. Checking whether dist-tag promotion and git tagging are still needed.`,
     );
-    return false;
+    return true;
   }
 
   throw makePublishError(
@@ -897,7 +896,7 @@ async function main() {
       `${pkg.name} is being published because local version ${pkg.version} has not been published on npm`,
     );
     try {
-      if (await publishPackage(pkg)) {
+      if ((await publishPackage(pkg)) && !(await hasRemoteTag(pkg))) {
         packagesNeedingTags.push(pkg);
       }
     } catch (error) {

@@ -223,6 +223,13 @@ export interface SqlPanelConfig {
   valueLabels?: Record<string, string>;
   comparison?: MetricComparisonConfig;
   sortable?: boolean;
+  /**
+   * Table only: a column holding each row's rollup level, such as
+   * `GROUPING(region) + GROUPING(product)` from a `GROUP BY ROLLUP` query.
+   * Rows above 0 draw as subtotals in query order, the highest as the grand
+   * total; the column itself is hidden and header sorting is off.
+   */
+  subtotalKey?: string;
   columns?: TableColumnConfig[];
   /** Table only: columns a clicked row can be split by in the side panel. */
   breakdowns?: PanelBreakdown[];

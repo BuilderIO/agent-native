@@ -121,6 +121,10 @@ import {
   tableQuantity,
 } from "../../dashboard/table-columns.js";
 import {
+  labelSubtotalRows,
+  subtotalLevel,
+} from "../../dashboard/table-subtotals.js";
+import {
   FUNNEL_OUTCOME_FILLS,
   FUNNEL_OUTCOME_SEGMENTS,
   type FunnelOutcomeSegment,
@@ -2227,7 +2231,10 @@ export function TableRenderer({
   const { sessionReplays } = useDashboardPanelChartHost();
   const t = useT();
   const config = panel.config;
-  const sortable = config?.sortable !== false;
+  const subtotalKey = config?.subtotalKey || undefined;
+  // A rollup query orders each subtotal after its group; a header sort would
+  // scatter them.
+  const sortable = config?.sortable !== false && !subtotalKey;
   const editable = onSaveColumns !== undefined;
   const personalResize = onColumnWidthChange !== undefined;
   const resizable = editable || personalResize;
@@ -2236,12 +2243,14 @@ export function TableRenderer({
   const savedColumns = useMemo<TableColumnConfig[]>(() => {
     if (config?.columns?.length) {
       const configured = config.columns.filter(
-        (c) => !c.hidden && rowKeys.has(c.key),
+        (c) => !c.hidden && c.key !== subtotalKey && rowKeys.has(c.key),
       );
       if (configured.length > 0) return configured;
     }
-    return Object.keys(rows[0]).map((key) => ({ key }));
-  }, [config?.columns, rows, rowKeys]);
+    return Object.keys(rows[0] ?? {})
+      .filter((key) => key !== subtotalKey)
+      .map((key) => ({ key }));
+  }, [config?.columns, rows, rowKeys, subtotalKey]);
 
   // A viewer's own widths are drawn over the saved ones but never saved:
   // edits start from `editableColumns`, which reads the panel config.
@@ -2643,14 +2652,59 @@ export function TableRenderer({
     return limit != null && rows.length > limit ? rows.slice(0, limit) : rows;
   }, [rows, config?.limit]);
 
+  // Number columns and color scales read detail rows only: a grand total
+  // would set every scale's top, and its label is text in a number column.
+  const detailRows = useMemo(
+    () =>
+      subtotalKey
+        ? limitedRows.filter((row) => subtotalLevel(row, subtotalKey) === 0)
+        : limitedRows,
+    [limitedRows, subtotalKey],
+  );
+  const subtotalLabel = t("sqlDashboard.subtotalLabel");
+  const labeledRows = useMemo(
+    () =>
+      subtotalKey
+        ? labelSubtotalRows(
+            limitedRows,
+            subtotalKey,
+            savedColumns.map((col) => col.key),
+            subtotalLabel,
+          )
+        : limitedRows,
+    [limitedRows, subtotalKey, savedColumns, subtotalLabel],
+  );
+  const grandTotalLevel = useMemo(
+    () =>
+      subtotalKey
+        ? Math.max(
+            0,
+            ...limitedRows.map((row) => subtotalLevel(row, subtotalKey)),
+          )
+        : 0,
+    [limitedRows, subtotalKey],
+  );
+  const rowLevel = (row: Record<string, unknown>) =>
+    subtotalKey ? subtotalLevel(row, subtotalKey) : 0;
+  // A subtotal row has no single record to open.
+  const rowClickable = (row: Record<string, unknown>) =>
+    onRowClick !== undefined && rowLevel(row) === 0;
+  // Muted matches the card in dark mode, so subtotals tint from the
+  // foreground instead.
+  const subtotalRowClass = (level: number) =>
+    level > 0 &&
+    (level === grandTotalLevel
+      ? "bg-foreground/10 font-semibold"
+      : "bg-foreground/5 font-semibold");
+
   const [sortColumns, setSortColumns] = useState<TableSort[]>([]);
   const [requestedPage, setPage] = useState(0);
   const [pageSize, setPageSize] = useState(DEFAULT_TABLE_PAGE_SIZE);
 
   // Formats, not widths, decide these, so resizing a column doesn't redo it.
   const numberColumns = useMemo(
-    () => numberTableColumns(savedColumns, limitedRows),
-    [savedColumns, limitedRows],
+    () => numberTableColumns(savedColumns, detailRows),
+    [savedColumns, detailRows],
   );
 
   // Scales read every row, not just the page, so a band means the same thing
@@ -2660,17 +2714,34 @@ export function TableRenderer({
     const ranges = new Map<string, ColumnRange | null>();
     for (const col of savedColumns) {
       if (col.conditionalFormat?.scale && numberColumns.has(col.key)) {
-        ranges.set(col.key, conditionalColumnRange(limitedRows, col.key));
+        ranges.set(col.key, conditionalColumnRange(detailRows, col.key));
       }
     }
     return ranges;
-  }, [savedColumns, limitedRows, numberColumns]);
+  }, [savedColumns, detailRows, numberColumns]);
 
   const sortedRows = useMemo(() => {
     return sortable
-      ? sortTableRows(limitedRows, sortColumns, savedColumns, numberColumns)
-      : limitedRows;
-  }, [limitedRows, sortColumns, sortable, savedColumns, numberColumns]);
+      ? sortTableRows(labeledRows, sortColumns, savedColumns, numberColumns)
+      : labeledRows;
+  }, [labeledRows, sortColumns, sortable, savedColumns, numberColumns]);
+
+  // A breakdown sums the result's rows, so subtotals would count twice.
+  const detailResultRows = useMemo(
+    () =>
+      subtotalKey
+        ? rows.filter((row) => subtotalLevel(row, subtotalKey) === 0)
+        : rows,
+    [rows, subtotalKey],
+  );
+  // The breakdown sheet steps through these; a subtotal has no record to open.
+  const navigableRows = useMemo(
+    () =>
+      subtotalKey
+        ? sortedRows.filter((row) => subtotalLevel(row, subtotalKey) === 0)
+        : sortedRows,
+    [sortedRows, subtotalKey],
+  );
 
   const pageCount = Math.ceil(sortedRows.length / pageSize);
   // A refresh can return fewer rows than the page a viewer was on; show the
@@ -2705,19 +2776,24 @@ export function TableRenderer({
   };
   const bodyCellStyle = (col: TableColumnConfig) =>
     columnStyle(col.key, col.width, "body");
-  const bodyCellClass = (col: TableColumnConfig, raw: unknown) =>
+  const bodyCellClass = (
+    col: TableColumnConfig,
+    raw: unknown,
+    subtotal: boolean,
+  ) =>
     cn(
       TABLE_BODY_CELL_CLASS,
       sizedColumnClass(col),
       col.key === pinnedKey && PINNED_BODY_CELL_CLASS,
-      conditionalTintClass(
-        conditionalCellTint(
-          raw,
-          col.conditionalFormat,
-          conditionalRanges.get(col.key) ?? null,
+      !subtotal &&
+        conditionalTintClass(
+          conditionalCellTint(
+            raw,
+            col.conditionalFormat,
+            conditionalRanges.get(col.key) ?? null,
+          ),
+          col.key === pinnedKey,
         ),
-        col.key === pinnedKey,
-      ),
     );
   const textSpanClass = (col: TableColumnConfig) =>
     cn(
@@ -2854,15 +2930,16 @@ export function TableRenderer({
                 key={i}
                 className={cn(
                   "[&>td]:border-b [&>td]:border-border/50 [&:last-child>td]:border-b-0",
-                  onRowClick
+                  subtotalRowClass(rowLevel(row)),
+                  rowClickable(row)
                     ? "cursor-pointer focus-visible:outline-none"
-                    : "hover:bg-muted/40",
+                    : rowLevel(row) === 0 && "hover:bg-muted/40",
                   isRowActive?.(row)
                     ? "bg-foreground/10"
-                    : onRowClick &&
+                    : rowClickable(row) &&
                         "hover:bg-accent/60 focus-visible:bg-accent/60",
                 )}
-                {...(onRowClick
+                {...(onRowClick && rowLevel(row) === 0
                   ? {
                       tabIndex: 0,
                       "data-no-panel-chat-select": "",
@@ -2873,14 +2950,14 @@ export function TableRenderer({
                         ) {
                           return;
                         }
-                        onRowClick(row, sortedRows, rows);
+                        onRowClick(row, navigableRows, detailResultRows);
                       },
                       onKeyDown: (event: KeyboardEvent<HTMLElement>) => {
                         // Keys on a link or button inside the row are theirs.
                         if (event.target !== event.currentTarget) return;
                         if (event.key === "Enter" || event.key === " ") {
                           event.preventDefault();
-                          onRowClick(row, sortedRows, rows);
+                          onRowClick(row, navigableRows, detailResultRows);
                           return;
                         }
                         if (
@@ -2889,16 +2966,23 @@ export function TableRenderer({
                         )
                           return;
                         const offset = event.key === "ArrowDown" ? 1 : -1;
-                        const next = displayRows[i + offset];
-                        const sibling =
+                        // Subtotal rows take no focus; step over them.
+                        const ahead =
                           offset === 1
-                            ? event.currentTarget.nextElementSibling
-                            : event.currentTarget.previousElementSibling;
-                        if (!next || !(sibling instanceof HTMLElement)) return;
+                            ? displayRows.slice(i + 1)
+                            : displayRows.slice(0, i).reverse();
+                        const next = ahead.find(
+                          (candidate) => rowLevel(candidate) === 0,
+                        );
+                        if (next === undefined) return;
+                        const target = displayRows.indexOf(next);
+                        const sibling =
+                          event.currentTarget.parentElement?.children[target];
+                        if (!(sibling instanceof HTMLElement)) return;
                         event.preventDefault();
                         sibling.focus();
                         if (isRowActive?.(row))
-                          onRowClick(next, sortedRows, rows);
+                          onRowClick(next, navigableRows, detailResultRows);
                       },
                     }
                   : {})}
@@ -2914,7 +2998,7 @@ export function TableRenderer({
                     return (
                       <td
                         key={col.key}
-                        className={bodyCellClass(col, raw)}
+                        className={bodyCellClass(col, raw, rowLevel(row) > 0)}
                         style={bodyCellStyle(col)}
                         data-table-pinned={col.key === pinnedKey || undefined}
                       >
@@ -2967,7 +3051,7 @@ export function TableRenderer({
                     <td
                       key={col.key}
                       className={cn(
-                        bodyCellClass(col, raw),
+                        bodyCellClass(col, raw, rowLevel(row) > 0),
                         numeric && "text-right tabular-nums",
                       )}
                       style={bodyCellStyle(col)}
