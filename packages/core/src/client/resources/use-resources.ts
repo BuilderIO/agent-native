@@ -263,9 +263,9 @@ async function fetchJson<T>(url: string): Promise<T> {
   return res.json();
 }
 
-export function resourceDownloadUrl(id: string): string {
+export function resourceDownloadUrl(id: string, format?: "skill-zip"): string {
   return agentNativePath(
-    `/_agent-native/resources/${encodeURIComponent(id)}?download=1`,
+    `/_agent-native/resources/${encodeURIComponent(id)}?download=${format ?? "1"}`,
   );
 }
 

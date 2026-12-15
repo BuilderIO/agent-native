@@ -99,6 +99,7 @@ export interface SkillImportSkippedFile {
 }
 
 export interface SkillImportBundle {
+  requestedTools?: string[];
   slug: string;
   name: string;
   description: string;
@@ -124,6 +125,13 @@ export function skillImportAddLimitError(
     );
   }
   const files = skills.flatMap((skill) => skill.files);
+  return skillFileLimitError(files, limits);
+}
+
+export function skillFileLimitError(
+  files: readonly { path: string; size: number }[],
+  limits: SkillImportLimits = DEFAULT_SKILL_IMPORT_LIMITS,
+): SkillImportLimitError | null {
   if (files.length > limits.maxFiles) {
     return new SkillImportLimitError("maxFiles", limits.maxFiles, files.length);
   }
@@ -495,6 +503,9 @@ export function bundleSkillImport(
     ];
     skills.push({
       slug,
+      ...(meta.allowedTools?.length
+        ? { requestedTools: meta.allowedTools }
+        : {}),
       name: meta.name?.trim() || slug,
       description: meta.description?.trim() || summary || "",
       folder: root,

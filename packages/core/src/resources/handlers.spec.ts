@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
 const mockResourceGet = vi.fn();
+const mockResourceGetMany = vi.fn();
 const mockResourceGetByPath = vi.fn();
 const mockResourcePut = vi.fn();
 const mockResourcePutIfAbsent = vi.fn();
@@ -53,6 +54,7 @@ vi.mock("./store.js", () => ({
     mockIsLegacyOrganizationWorkspaceFile(...args),
   isLegacySharedResourceVisibleToOrganization: () => true,
   resourceGet: (...args: any[]) => mockResourceGet(...args),
+  resourceGetMany: (...args: unknown[]) => mockResourceGetMany(...args),
   resourceGetByPath: (...args: any[]) => mockResourceGetByPath(...args),
   resourcePut: (...args: any[]) => mockResourcePut(...args),
   resourcePutIfAbsent: (...args: any[]) => mockResourcePutIfAbsent(...args),
@@ -171,6 +173,8 @@ import {
   handleExportResourcePack,
   handleImportResourcePack,
 } from "./handlers.js";
+import { readSkillZip } from "./skill-import-sources.js";
+import { bundleSkillImport } from "./skill-import.js";
 
 /** Makes the exact stored-path check report these paths as taken. */
 function holdPaths(...held: string[]) {
@@ -551,6 +555,130 @@ Legacy webhook.`,
       expect(lastStatus).toBe(404);
       expect(result).toEqual({ error: "Resource not found" });
       expect(mockCanUpdateAutomationResource).toHaveBeenCalled();
+    });
+
+    describe("skill downloads", () => {
+      const skill = {
+        id: "guide",
+        owner: "test@test.com",
+        path: "skills/guide/SKILL.md",
+        content:
+          "---\nname: guide\ndescription: A guide\n---\n\nRead the notes.",
+        mimeType: "text/markdown",
+        size: 58,
+      };
+      const notes = {
+        ...skill,
+        id: "notes",
+        path: "skills/guide/ref/notes.md",
+        content: "café 🍎",
+      };
+      const event = {
+        _params: { id: skill.id },
+        _query: { download: "skill-zip" },
+        context: {},
+      };
+      beforeEach(() => {
+        mockResourceGet.mockResolvedValue(skill);
+        mockResourceList.mockResolvedValue([skill, notes]);
+        mockResourceGetMany.mockResolvedValue([notes]);
+      });
+
+      it("round trips the folder without picking up another skill or owner", async () => {
+        const { setResponseHeader } = await import("h3");
+        mockResourceList.mockResolvedValue([
+          skill,
+          notes,
+          { ...notes, id: "neighbor", path: "skills/guide-2/extra.md" },
+          { ...notes, id: "other", owner: "other@test.com" },
+          { ...notes, id: "nested", path: "skills/guide/sub/SKILL.md" },
+          { ...notes, id: "extra", path: "skills/guide/sub/example.txt" },
+          { ...notes, id: "scratch", visibility: "agent_scratch" },
+        ]);
+        const response = (await handleGetResource(event)) as Response;
+        expect(mockResourceGetMany).toHaveBeenCalledWith(["notes"], {
+          userEmail: skill.owner,
+          orgId: null,
+        });
+        expect(setResponseHeader).toHaveBeenCalledWith(
+          event,
+          "Content-Type",
+          "application/zip",
+        );
+        expect(setResponseHeader).toHaveBeenCalledWith(
+          event,
+          "Content-Disposition",
+          expect.stringContaining('filename="guide.zip"'),
+        );
+        const files = await readSkillZip(
+          new Uint8Array(await response.arrayBuffer()),
+        );
+        expect(files.map((file) => file.path)).toEqual([
+          "guide/SKILL.md",
+          "guide/ref/notes.md",
+        ]);
+        expect(bundleSkillImport(files)).toMatchObject({
+          skipped: [],
+          skills: [
+            {
+              slug: "guide",
+              files: [
+                { path: "SKILL.md", content: skill.content },
+                { path: "ref/notes.md", content: notes.content },
+              ],
+            },
+          ],
+        });
+      });
+
+      it("wraps a one-file skill without reading a similarly named folder", async () => {
+        mockResourceGet.mockResolvedValue({
+          ...skill,
+          path: "skills/guide.md",
+        });
+        const response = (await handleGetResource(event)) as Response;
+        expect(mockResourceList).not.toHaveBeenCalled();
+        const files = await readSkillZip(
+          new Uint8Array(await response.arrayBuffer()),
+        );
+        expect(files.map((file) => file.path)).toEqual(["guide/SKILL.md"]);
+      });
+
+      it("keeps the original single-file download available", async () => {
+        const response = (await handleGetResource({
+          ...event,
+          _query: { download: "1" },
+        })) as Response;
+        expect(await response.text()).toBe(skill.content);
+        expect(mockResourceList).not.toHaveBeenCalled();
+      });
+
+      it("refuses to package a file moved between the listing and read", async () => {
+        mockResourceGetMany.mockResolvedValue([{ ...notes, path: "other.md" }]);
+        await expect(handleGetResource(event)).rejects.toMatchObject({
+          statusCode: 409,
+        });
+      });
+
+      it("rejects unsafe relative paths", async () => {
+        const invalid = { ...notes, path: "skills/guide/../notes.md" };
+        mockResourceList.mockResolvedValue([skill, invalid]);
+        mockResourceGetMany.mockResolvedValue([invalid]);
+        await expect(handleGetResource(event)).rejects.toMatchObject({
+          statusCode: 422,
+        });
+      });
+
+      it("checks file sizes before fetching the folder contents", async () => {
+        mockResourceList.mockResolvedValue([
+          skill,
+          { ...notes, size: 1_000_001 },
+        ]);
+        await expect(handleGetResource(event)).rejects.toMatchObject({
+          statusCode: 413,
+        });
+        expect(mockResourceGetMany).not.toHaveBeenCalled();
+      });
     });
 
     it("downloads empty content with a sanitized attachment filename", async () => {

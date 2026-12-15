@@ -88,6 +88,10 @@ export interface BrowserTabTargetSlot {
 }
 
 export interface RequestRunContext {
+  recordSkillUse?: (
+    source: import("../resources/skill-choice-rules.js").SkillSource,
+    path: string,
+  ) => Promise<void>;
   waitUntil?: (promise: Promise<unknown>) => void;
   requestOrigin?: string;
   /** The browser tab the request came from. */

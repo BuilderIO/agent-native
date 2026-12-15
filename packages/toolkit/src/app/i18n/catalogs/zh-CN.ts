@@ -2825,6 +2825,10 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.import.connectGithub": "连接 GitHub",
   "settingsResources.skills.flagged_one": "{{count}} 个标记",
   "settingsResources.skills.flagged_other": "{{count}} 个标记",
+  "settingsResources.skills.yourUses": "你在过去 30 天的使用次数 · {{uses}}",
+  "settingsResources.skills.orgUses": "组织在过去 30 天的使用次数 · {{uses}}",
+  "settingsResources.skills.toolRequest":
+    "此技能请求无需确认即可使用 {{tools}}。添加后会保留你当前的审批设置。",
   "settingsResources.skills.flaggedHint":
     "添加时被标记。依赖这个技能前，请检查这些行。",
   "settingsResources.skills.offFor_other": "{{count}} 人中有 {{off}} 人关闭",

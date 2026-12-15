@@ -467,6 +467,7 @@ describe("Skills page", () => {
               description: "Answer review comments",
               folder: "",
               fingerprint: "fp-1",
+              requestedTools: ["read-page", "find-page"],
               files: [{ path: "SKILL.md", size: 40 }],
               flags: [],
             };
@@ -524,6 +525,9 @@ describe("Skills page", () => {
       expect(
         document.querySelector("[data-skill-preview]")?.textContent,
       ).toContain("Answer review comments");
+      expect(
+        document.querySelector("[data-skill-preview]")?.textContent,
+      ).toContain("read-page, find-page");
 
       const primary = scope === "shared" ? "Add for everyone" : "Add for me";
       await act(async () => {
@@ -866,6 +870,7 @@ describe("Skills page", () => {
       canMark: true,
       counts: {
         members: 5,
+        uses: { "workspace:skills/release-notes/SKILL.md": 7 },
         counts: {
           "workspace:skills/release-notes/SKILL.md": {
             off: 2,
@@ -881,6 +886,9 @@ describe("Skills page", () => {
     expect(dispatch.textContent).toContain("For everyone");
     expect(dispatch.textContent).toContain("For you");
     expect(dispatch.textContent).toContain("Off for 2 of 5 people");
+    expect(dispatch.textContent).toContain(
+      "Organization uses in the last 30 days · 7",
+    );
     // Its name says the current mark too, since the label replaces the
     // value a screen reader would otherwise hear.
     expect(

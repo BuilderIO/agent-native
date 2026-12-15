@@ -3033,6 +3033,10 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.import.connectGithub": "GitHub कनेक्ट करें",
   "settingsResources.skills.flagged_one": "{{count}} चेतावनी",
   "settingsResources.skills.flagged_other": "{{count}} चेतावनियां",
+  "settingsResources.skills.yourUses": "पिछले 30 दिनों में आपके उपयोग · {{uses}}",
+  "settingsResources.skills.orgUses": "पिछले 30 दिनों में संगठन के उपयोग · {{uses}}",
+  "settingsResources.skills.toolRequest":
+    "यह स्किल बिना पूछे {{tools}} का उपयोग करना चाहती है। इसे जोड़ने से आपकी मंज़ूरी की सेटिंग नहीं बदलेगी।",
   "settingsResources.skills.flaggedHint":
     "जोड़ते समय चिह्नित की गई। इस पर भरोसा करने से पहले ये पंक्तियां जांच लें।",
   "settingsResources.skills.offFor_one": "{{count}} व्यक्ति में से {{off}} के लिए बंद",

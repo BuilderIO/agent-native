@@ -121,26 +121,41 @@ export function SkillRowNotes({
   const { locale } = useLocale();
   const { state, orgName } = context;
   if (!state.isLoaded) return null;
+  const key = skillChoiceKey(skill.source, skill.path);
+  const lines: string[] = [];
+  const sharedTotal = isMarkable(skill.source, context);
+  const uses = sharedTotal ? state.counts?.uses : state.uses;
+  if (uses && (!state.canMark || state.counts?.members)) {
+    lines.push(
+      t(
+        sharedTotal
+          ? "agentChat.settingsResources.skills.orgUses"
+          : "agentChat.settingsResources.skills.yourUses",
+        {
+          uses: (uses[key] ?? 0).toLocaleString(locale),
+        },
+      ),
+    );
+  }
   if (skill.source === "personal") {
-    // Only its owner decides, so it needs no reason unless a Required
-    // shared skill at the same path, or with the same name, is used instead.
     if (
-      !context.requiredPaths.has(skill.path) &&
-      !context.requiredNames.has(skill.name)
+      context.requiredPaths.has(skill.path) ||
+      context.requiredNames.has(skill.name)
     ) {
-      return null;
+      lines.push(
+        t("agentChat.settingsResources.skills.requiredHidesOwn", {
+          org: orgName ?? "",
+        }),
+      );
     }
+    if (!lines.length) return null;
     return (
       <span className="mt-0.5 block truncate text-xs text-muted-foreground">
-        {t("agentChat.settingsResources.skills.requiredHidesOwn", {
-          org: orgName ?? "",
-        })}
+        {lines.join(" · ")}
       </span>
     );
   }
   const mark = skillMarkFor(state.choices, skill.source, skill.path);
-  const key = skillChoiceKey(skill.source, skill.path);
-  const lines: string[] = [];
 
   if (isMarkable(skill.source, context)) {
     const count = state.counts?.counts[key];

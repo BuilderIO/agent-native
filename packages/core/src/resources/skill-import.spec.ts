@@ -59,6 +59,18 @@ describe("skillImportSlug", () => {
 });
 
 describe("bundleSkillImport", () => {
+  it("previews a requested tool list without changing the skill", () => {
+    const content =
+      "---\nname: report\nallowed-tools: [read-page, find-page]\n---\nSummarize.";
+    const result = bundleSkillImport([file("SKILL.md", content)]);
+    expect(result.skills).toMatchObject([
+      {
+        requestedTools: ["read-page", "find-page"],
+        files: [{ path: "SKILL.md", content }],
+      },
+    ]);
+  });
+
   it("makes one skill from a folder with SKILL.md and its files", () => {
     const result = bundleSkillImport([
       file("pdf/SKILL.md", skillMd("pdf")),

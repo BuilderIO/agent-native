@@ -3257,6 +3257,12 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.import.connectGithub": "GitHub verbinden",
   "settingsResources.skills.flagged_one": "{{count}} Hinweis",
   "settingsResources.skills.flagged_other": "{{count}} Hinweise",
+  "settingsResources.skills.yourUses":
+    "Deine Nutzungen in den letzten 30 Tagen · {{uses}}",
+  "settingsResources.skills.orgUses":
+    "Nutzungen in der Organisation in den letzten 30 Tagen · {{uses}}",
+  "settingsResources.skills.toolRequest":
+    "Dieser Skill möchte {{tools}} ohne Rückfrage verwenden. Beim Hinzufügen bleiben deine Freigaben unverändert.",
   "settingsResources.skills.flaggedHint":
     "Beim Hinzufügen markiert. Prüfe diese Zeilen, bevor du dich auf den Skill verlässt.",
   "settingsResources.skills.offFor_one": "Aus für {{off}} von {{count}} Person",

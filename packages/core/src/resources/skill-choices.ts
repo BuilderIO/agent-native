@@ -8,6 +8,7 @@ import {
   mutateUserSetting,
 } from "../settings/user-settings.js";
 import { mapWithConcurrency } from "./actions/map-with-concurrency.js";
+import { isSkillPath } from "./metadata.js";
 import {
   isSkillMark,
   isSkillOn,
@@ -37,6 +38,8 @@ export * from "./skill-choice-rules.js";
 export const SKILL_SWITCHES_SETTING_KEY = "skill-switches";
 /** An organization's marks other than Recommended: `{ [stored key]: mark }`. */
 export const SKILL_MARKS_SETTING_KEY = "skill-marks";
+const SKILL_USES = "skill-uses-by-day";
+const DAY_MS = 86_400_000;
 
 const skillSwitchSchema = z.object({ on: z.boolean(), at: z.number() });
 
@@ -49,6 +52,7 @@ export const skillChoicesSchema = z.object({
 /** How the organization's members chose, as `get-skill-choice-counts` returns it. */
 export const skillChoiceCountsSchema = z.object({
   members: z.number(),
+  uses: z.record(z.string(), z.number()).optional(),
   counts: z.record(
     z.string(),
     z.object({ off: z.number(), on: z.number(), ownVersions: z.number() }),
@@ -94,6 +98,77 @@ function isSkillSwitch(value: unknown): value is SkillSwitch {
   if (!value || typeof value !== "object") return false;
   const { on, at } = value as Record<string, unknown>;
   return typeof on === "boolean" && typeof at === "number";
+}
+
+function recentUsage(value: Record<string, unknown> | null, today: number) {
+  const days: Record<string, Record<string, number>> = {};
+  for (const [day, bucket] of Object.entries(value ?? {})) {
+    if (
+      !/^\d+$/.test(day) ||
+      Number(day) <= today - 30 ||
+      Number(day) > today ||
+      !bucket ||
+      typeof bucket !== "object" ||
+      Array.isArray(bucket)
+    )
+      continue;
+    const counts: Record<string, number> = Object.create(null);
+    for (const [key, count] of Object.entries(bucket)) {
+      if (typeof count === "number" && Number.isSafeInteger(count) && count > 0)
+        counts[key] = count;
+    }
+    days[day] = counts;
+  }
+  return days;
+}
+
+export function skillUsageRecorder(email: string, orgId: string | null) {
+  const counted = new Set<string>();
+  return async (source: SkillSource, path: string) => {
+    if (!isSkillPath(path)) return;
+    const key = storedSwitchKey(source, path, orgId);
+    if (counted.has(key)) return;
+    counted.add(key);
+    const today = Math.floor(Date.now() / DAY_MS);
+    try {
+      await mutateUserSetting(email, SKILL_USES, (value) => {
+        const days = recentUsage(value, today);
+        const bucket = (days[today] ??= {});
+        bucket[key] = (bucket[key] ?? 0) + 1;
+        return days;
+      });
+    } catch {
+      counted.delete(key);
+    }
+  };
+}
+
+function skillUses(
+  value: Record<string, unknown> | null,
+  orgId: string | null,
+) {
+  const uses: Record<string, number> = {};
+  const prefix = orgId ? `${orgId}/` : "";
+  for (const day of Object.values(
+    recentUsage(value, Math.floor(Date.now() / DAY_MS)),
+  )) {
+    for (const [stored, count] of Object.entries(day)) {
+      const key = stored.startsWith("personal:")
+        ? stored
+        : stored.startsWith(prefix)
+          ? choiceKey(stored.slice(prefix.length))
+          : null;
+      if (key) uses[key] = (uses[key] ?? 0) + count;
+    }
+  }
+  return uses;
+}
+
+export async function readPersonalSkillUses(
+  email: string,
+  orgId: string | null,
+) {
+  return skillUses(await getUserSetting(email, SKILL_USES), orgId);
 }
 
 /** A person's switches as they apply in one organization, or in none. */
@@ -320,6 +395,7 @@ export async function readSkillReference<T extends ReferencedSkill>(
   choices: SkillChoices,
   readSkill: (path: string) => Promise<T | null>,
   orderSkills: (skills: T[]) => T[],
+  onRead?: (skill: T) => void,
 ): Promise<string | null> {
   const skill = await readSkill(path);
   if (!skill) return null;
@@ -337,7 +413,9 @@ export async function readSkillReference<T extends ReferencedSkill>(
   // A Required skill the prompt can't list still holds its name there, so
   // the person's same-named one stays unread here too.
   const read = replacement ?? skill;
-  return read.visible ? read.content : null;
+  if (!read.visible) return null;
+  onRead?.(read);
+  return read.content;
 }
 
 async function listOrgMemberEmails(orgId: string): Promise<string[]> {
@@ -353,10 +431,12 @@ export async function readSkillChoiceCounts(
   orgId: string,
 ): Promise<SkillChoiceCounts> {
   const members = await listOrgMemberEmails(orgId);
-  const [settings, orgSkills, dispatchSkills] = await Promise.all([
+  if (members.length < 5) return { members: 0, counts: {} };
+  const [settings, orgSkills, dispatchSkills, usage] = await Promise.all([
     getUserSettings(members, SKILL_SWITCHES_SETTING_KEY),
     resourceListOrganization(orgId, "skills/"),
     resourceList(WORKSPACE_OWNER, "skills/", { orgId }),
+    getUserSettings(members, SKILL_USES),
   ]);
   const orgPaths = new Set(orgSkills.map((skill) => skill.path));
   const dispatchPaths = new Set(dispatchSkills.map((skill) => skill.path));
@@ -368,11 +448,17 @@ export async function readSkillChoiceCounts(
     ...[...dispatchPaths].map((path) => skillChoiceKey("workspace", path)),
   ]);
   const counts: Record<string, SkillChoiceCount> = {};
+  const uses: Record<string, number> = {};
   const bump = (key: string, field: keyof SkillChoiceCount) => {
     counts[key] ??= { off: 0, on: 0, ownVersions: 0 };
     counts[key][field] += 1;
   };
   for (const email of members) {
+    for (const [key, total] of Object.entries(
+      skillUses(usage.get(email) ?? null, orgId),
+    )) {
+      if (counted.has(key)) uses[key] = (uses[key] ?? 0) + total;
+    }
     const switches = readSwitches(settings.get(email) ?? null, orgId);
     for (const [key, choice] of Object.entries(switches)) {
       if (counted.has(key)) bump(key, choice.on ? "on" : "off");
@@ -391,5 +477,5 @@ export async function readSkillChoiceCounts(
       bump(skillChoiceKey("workspace", path), "ownVersions");
     }
   }
-  return { members: members.length, counts };
+  return { members: members.length, counts, uses };
 }

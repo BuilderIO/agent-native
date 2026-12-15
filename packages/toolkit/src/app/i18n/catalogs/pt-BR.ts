@@ -3273,6 +3273,12 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.flagged_one": "{{count}} alerta",
   "settingsResources.skills.flagged_many": "{{count}} alertas",
   "settingsResources.skills.flagged_other": "{{count}} alertas",
+  "settingsResources.skills.yourUses":
+    "Seus usos nos últimos 30 dias · {{uses}}",
+  "settingsResources.skills.orgUses":
+    "Usos da organização nos últimos 30 dias · {{uses}}",
+  "settingsResources.skills.toolRequest":
+    "Esta habilidade pede para usar {{tools}} sem perguntar. Adicioná-la mantém suas regras de aprovação.",
   "settingsResources.skills.flaggedHint":
     "Sinalizada ao ser adicionada. Confira estas linhas antes de confiar nela.",
   "settingsResources.skills.offFor_one":

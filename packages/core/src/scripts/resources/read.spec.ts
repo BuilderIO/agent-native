@@ -52,6 +52,29 @@ describe("resource action paging", () => {
     );
   });
 
+  it("reports a shared skill read only after a successful first page", async () => {
+    const recordSkillUse = vi.fn(async () => {});
+    const skillPath = "skills/guide/SKILL.md";
+    addResource({
+      owner: "__shared__",
+      path: skillPath,
+      content: "A guide with two pages",
+    });
+    const action = (await createResourceScriptEntries()).resources;
+    const run = (path: string, offset: string) =>
+      runWithRequestContext({ userEmail: owner, run: { recordSkillUse } }, () =>
+        action.run(
+          { action: "read", path, scope: "shared", offset, length: "8" },
+          { caller: "tool" },
+        ),
+      );
+    await run(skillPath, "0");
+    await run(skillPath, "8");
+    await run("skills/missing/SKILL.md", "0");
+    expect(recordSkillUse).toHaveBeenCalledTimes(1);
+    expect(recordSkillUse).toHaveBeenCalledWith("organization", skillPath);
+  });
+
   it.each([40_000, 20_000, 128, 90])(
     "reconstructs Unicode within a %i-character page under the revision line",
     async (pageCap) => {

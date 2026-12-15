@@ -651,7 +651,13 @@ function ResourceSettingsRow({
           </DropdownMenuItem>
           {isTextResource(resource) && (
             <DropdownMenuItem asChild>
-              <a href={resourceDownloadUrl(resource.id)} download>
+              <a
+                href={resourceDownloadUrl(
+                  resource.id,
+                  node.kind === "skill" ? "skill-zip" : undefined,
+                )}
+                download
+              >
                 <IconDownload className="size-4" />
                 {t("agentChat.settingsResources.download")}
               </a>

@@ -3320,6 +3320,12 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.flagged_one": "{{count}} signalement",
   "settingsResources.skills.flagged_many": "{{count}} signalements",
   "settingsResources.skills.flagged_other": "{{count}} signalements",
+  "settingsResources.skills.yourUses":
+    "Vos utilisations sur 30 jours · {{uses}}",
+  "settingsResources.skills.orgUses":
+    "Utilisations de l’organisation sur 30 jours · {{uses}}",
+  "settingsResources.skills.toolRequest":
+    "Cette compétence demande à utiliser {{tools}} sans confirmation. L’ajout conserve vos règles d’approbation.",
   "settingsResources.skills.flaggedHint":
     "Signalé lors de l'ajout. Vérifiez ces lignes avant de vous y fier.",
   "settingsResources.skills.offFor_one":

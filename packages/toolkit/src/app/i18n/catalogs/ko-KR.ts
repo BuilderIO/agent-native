@@ -3056,6 +3056,10 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.import.connectGithub": "GitHub 연결",
   "settingsResources.skills.flagged_one": "경고 {{count}}개",
   "settingsResources.skills.flagged_other": "경고 {{count}}개",
+  "settingsResources.skills.yourUses": "지난 30일간 내 사용 횟수 · {{uses}}",
+  "settingsResources.skills.orgUses": "지난 30일간 조직 사용 횟수 · {{uses}}",
+  "settingsResources.skills.toolRequest":
+    "이 스킬은 확인 없이 {{tools}} 사용을 요청합니다. 추가해도 기존 승인 설정은 유지됩니다.",
   "settingsResources.skills.flaggedHint":
     "추가할 때 경고가 표시되었습니다. 이 스킬을 쓰기 전에 이 줄들을 확인하세요.",
   "settingsResources.skills.offFor_other": "{{count}}명 중 {{off}}명이 끔",

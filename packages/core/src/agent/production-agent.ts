@@ -4241,6 +4241,10 @@ async function isRuntimeVisibleSkillContent(
 
 export async function resolveSkillReferenceContent(
   ref: AgentChatReference,
+  onRead?: (
+    source: import("../resources/skill-choice-rules.js").SkillSource,
+    path: string,
+  ) => void,
 ): Promise<string | null> {
   if (!ref.path && !ref.name) return null;
 
@@ -4281,12 +4285,16 @@ export async function resolveSkillReferenceContent(
           ? await resourceGet(chosen.id, { ...resourceOptions })
           : null;
         if (!chosen || !full?.content) return null;
+        const scope = effective.layers.find(
+          (layer) => layer.resource?.id === chosen.id,
+        )?.scope;
         const name =
           parseSkillFrontmatter(full.content).name ||
           getSkillNameFromPath(chosen.path);
         return {
           name,
           content: full.content,
+          scope,
           owner: chosen.owner,
           path: chosen.path,
           updatedAt: chosen.updatedAt,
@@ -4295,11 +4303,22 @@ export async function resolveSkillReferenceContent(
         };
       };
       // Same-named Required skills in the order the prompt keeps them.
-      return await readSkillReference(ref.path, choices, readSkill, (skills) =>
-        sortResourceSkills(skills, {
-          owner: ownerEmail,
-          orgId: resourceOptions.orgId,
-        }),
+      return await readSkillReference(
+        ref.path,
+        choices,
+        readSkill,
+        (skills) =>
+          sortResourceSkills(skills, {
+            owner: ownerEmail,
+            orgId: resourceOptions.orgId,
+          }),
+        (read) => {
+          if (read.scope)
+            onRead?.(
+              read.scope === "shared" ? "organization" : read.scope,
+              read.path,
+            );
+        },
       );
     } catch {
       return null;
@@ -4563,12 +4582,14 @@ function extractConnectedAgentProgressDetail(task: Task): string | undefined {
 
 async function resolveAppliedSkillContents(
   references: AgentChatReference[],
+  onRead: Parameters<typeof resolveSkillReferenceContent>[1],
 ): Promise<Map<AgentChatReference, string | null>> {
   const skillRefs = references.filter((r) => r.type === "skill");
   return new Map(
     await Promise.all(
       skillRefs.map(
-        async (ref) => [ref, await resolveSkillReferenceContent(ref)] as const,
+        async (ref) =>
+          [ref, await resolveSkillReferenceContent(ref, onRead)] as const,
       ),
     ),
   );
@@ -16988,8 +17009,13 @@ export function createProductionAgentHandler(
     }
     workerStep("engine_done");
 
-    const appliedSkillContents =
-      await resolveAppliedSkillContents(requestReferences);
+    const appliedSkills: Array<
+      [import("../resources/skill-choice-rules.js").SkillSource, string]
+    > = [];
+    const appliedSkillContents = await resolveAppliedSkillContents(
+      requestReferences,
+      (source, path) => appliedSkills.push([source, path]),
+    );
     const skillRunSettings = mergeSkillRunSettings(
       [...appliedSkillContents.values()].map((content) =>
         content ? parseSkillFrontmatter(content) : {},
@@ -19195,6 +19221,20 @@ export function createProductionAgentHandler(
             runId,
             effectiveTurnId,
           );
+        }
+
+        const skillRun = getRequestRunContext();
+        const skillUser = getRequestUserEmail();
+        if (skillRun && skillUser) {
+          const { skillUsageRecorder } =
+            await import("../resources/skill-choices.js");
+          const record = skillUsageRecorder(
+            skillUser,
+            getRequestOrgId() ?? null,
+          );
+          skillRun.recordSkillUse = record;
+          for (const [source, path] of appliedSkills)
+            await record(source, path);
         }
 
         const unknownOutcomes = noUnknownOutcomes();

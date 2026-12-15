@@ -25,9 +25,13 @@ export {
   type SkillSwitch,
 } from "../../resources/skill-choice-rules.js";
 
-type SkillChoicesAnswer = SkillChoices & { canMark: boolean };
+type SkillChoicesAnswer = SkillChoices & {
+  canMark: boolean;
+  uses?: Record<string, number>;
+};
 
 export interface SkillChoicesState {
+  uses?: Record<string, number> | undefined;
   /** The viewer's switches and the organization's marks, changes included. */
   choices: SkillChoices;
   /** Whether the viewer is an organization admin who can mark skills. */
@@ -207,6 +211,7 @@ export function useSkillChoices(
 
   return {
     choices,
+    uses: data?.uses,
     canMark,
     isLoaded: data !== undefined,
     isError: query.isError,
