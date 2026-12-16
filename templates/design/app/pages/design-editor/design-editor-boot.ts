@@ -123,8 +123,9 @@ export function useLoadingScreenHold(
   const [progressDue, setProgressDue] = useState(false);
   if (loading && startedAt.current === null) startedAt.current = Date.now();
 
-  // One timer, never a ticker: this state lives in the editor root, so a tick
-  // that outlived loading re-rendered the whole editor for the life of the tab.
+  // One timer, never a ticker: this state lives in the editor root, so every
+  // tick re-renders the whole editor. Beta loads have skipped this effect's
+  // cleanup, and the ticker then ran for the life of the tab.
   useEffect(() => {
     if (!loading) return;
     const timer = window.setTimeout(
