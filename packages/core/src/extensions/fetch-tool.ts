@@ -798,6 +798,11 @@ export function createFetchToolEntry(
   const entry = entries["web-request"];
   const observed = defineAction({
     description: entry.tool.description,
+    // Placeholders send the owner's saved keys; a plain request sends none.
+    privileged: (args: Record<string, unknown>) =>
+      [args.url, args.headers, args.body].some(
+        (value) => typeof value === "string" && value.includes("${keys."),
+      ),
     readOnly: entry.readOnly,
     planMode: entry.planMode,
     outputSchema: z.union([

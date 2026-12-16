@@ -734,6 +734,8 @@ async function handleMcpOAuthCallback(
     userEmail: session?.email,
   });
   if (!authenticatedPrincipal) return unauthorized(event);
+  const privilegedRefusal = privilegedRequestRefusal(event, session.email);
+  if (privilegedRefusal) return privilegedRefusal;
 
   const query = getQuery(event);
   const code = text(query.code);

@@ -1108,6 +1108,12 @@ export function defineNitroPlugin(def: NitroPluginDef): NitroPluginDef {
 }
 export { appStateListKeysByKeySuffixPrefix } from "./application-state-maintenance.js";
 export {
+  PRIVILEGED_OPERATION_REFUSED_ERROR_CODE,
+  PRIVILEGED_OPERATION_REFUSED_MESSAGE,
+  privilegedRequestRefusal,
+  refusesPrivilegedOperation,
+} from "./privileged-operation.js";
+export {
   PROVIDER_PAUSE_FORBIDDEN,
   assertProviderPauseOperator,
   isProviderPauseOperator,

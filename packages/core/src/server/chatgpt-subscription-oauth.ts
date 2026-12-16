@@ -53,6 +53,10 @@ import {
 import { getSession, redirectWithStagedCookies } from "./auth.js";
 import { oauthErrorPage } from "./google-oauth.js";
 import { isDirectLoopbackRequest } from "./loopback.js";
+import {
+  PRIVILEGED_OPERATION_REFUSED_MESSAGE,
+  refusesPrivilegedOperation,
+} from "./privileged-operation.js";
 import { getRequestContext, getRequestRunContext } from "./request-context.js";
 
 export const CHATGPT_SUBSCRIPTION_OAUTH_PROVIDER =
@@ -1724,6 +1728,9 @@ export function createChatGPTSubscriptionOAuthCallbackHandler() {
       return failure(event, 500, "Unable to read authentication session.");
     }
     if (!session?.email) return failure(event, 401, "Authentication required.");
+    if (refusesPrivilegedOperation(session.email, event)) {
+      return failure(event, 403, PRIVILEGED_OPERATION_REFUSED_MESSAGE);
+    }
     const flow = flowFromCookie(event);
     if (!flow) {
       return failure(event, 400, "The ChatGPT sign-in expired. Start again.");
