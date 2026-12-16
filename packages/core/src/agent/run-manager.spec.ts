@@ -305,6 +305,7 @@ import {
   DEFAULT_ERRORED_RUN_RETENTION_MS,
   DEFAULT_HOSTED_RUN_SOFT_TIMEOUT_MS,
   HOSTED_SOFT_TIMEOUT_CEILING_MS,
+  LONG_RUNNING_HOST_RUN_SOFT_TIMEOUT_MS,
   resolveRunNoProgressTimeoutMs,
   resolveRunToolTimeoutCeilingMs,
   getActiveRunForThreadAsync,
@@ -2275,7 +2276,37 @@ describe("run manager soft timeout", () => {
     );
   });
 
-  it("raises the hosted foreground ceiling when configured", () => {
+  it.each<[string, () => void]>([
+    ["Cloud Run", () => (process.env.K_SERVICE = "cloud-run-app")],
+    ["Fly", () => (process.env.FLY_APP_NAME = "fly-app")],
+    ["Render", () => (process.env.RENDER = "true")],
+  ])(
+    "does not slice foreground runs at 40s on a streaming host (%s)",
+    (_host, markHost) => {
+      markHost();
+      expect(
+        resolveRunSoftTimeoutMs(undefined, { useHostedDefault: true }),
+      ).toBe(LONG_RUNNING_HOST_RUN_SOFT_TIMEOUT_MS);
+      expect(resolveRunSoftTimeoutMs(13 * 60_000)).toBe(13 * 60_000);
+      expect(resolveRunSoftTimeoutMs(60 * 60_000)).toBe(
+        LONG_RUNNING_HOST_RUN_SOFT_TIMEOUT_MS,
+      );
+    },
+  );
+
+  it("keeps the 40s ceiling when a streaming-host marker is set inside Lambda", () => {
+    process.env.K_SERVICE = "cloud-run-app";
+    process.env.AWS_LAMBDA_FUNCTION_NAME = "analytics-agent-chat";
+    try {
+      expect(
+        resolveRunSoftTimeoutMs(undefined, { useHostedDefault: true }),
+      ).toBe(DEFAULT_HOSTED_RUN_SOFT_TIMEOUT_MS);
+    } finally {
+      delete process.env.K_SERVICE;
+    }
+  });
+
+  it("uses the configured hosted foreground ceiling as the streaming-host limit", () => {
     process.env.K_SERVICE = "cloud-run-app";
     process.env.AGENT_HOSTED_RUN_SOFT_TIMEOUT_CEILING_MS = "240000";
     try {
@@ -2283,14 +2314,22 @@ describe("run manager soft timeout", () => {
       expect(resolveRunSoftTimeoutMs(300_000)).toBe(240_000);
       expect(
         resolveRunSoftTimeoutMs(undefined, { useHostedDefault: true }),
-      ).toBe(DEFAULT_HOSTED_RUN_SOFT_TIMEOUT_MS);
-      process.env.AGENT_HOSTED_RUN_SOFT_TIMEOUT_CEILING_MS = "20000";
+      ).toBe(240_000);
+    } finally {
+      delete process.env.AGENT_HOSTED_RUN_SOFT_TIMEOUT_CEILING_MS;
+      delete process.env.K_SERVICE;
+    }
+  });
+
+  it("lowers the serverless foreground default when the ceiling is configured below it", () => {
+    process.env.NETLIFY = "true";
+    process.env.AGENT_HOSTED_RUN_SOFT_TIMEOUT_CEILING_MS = "20000";
+    try {
       expect(
         resolveRunSoftTimeoutMs(undefined, { useHostedDefault: true }),
       ).toBe(20_000);
     } finally {
       delete process.env.AGENT_HOSTED_RUN_SOFT_TIMEOUT_CEILING_MS;
-      delete process.env.K_SERVICE;
     }
   });
 
