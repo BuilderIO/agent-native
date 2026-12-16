@@ -59,7 +59,9 @@ jobs:
           REQUESTED_HANDOFF: ${{ inputs.handoff }}
         with:
           script: |
-            if (process.env.REQUESTED_HANDOFF === 'true' && process.env.REQUESTED_SITES.trim()) {
+            // Untrimmed to match the concurrency group, which isolates any
+            // non-empty sites value from the shared handoff lane.
+            if (process.env.REQUESTED_HANDOFF === 'true' && process.env.REQUESTED_SITES !== '') {
               core.setFailed('sites cannot be combined with handoff; a handoff republishes every site.');
               return;
             }

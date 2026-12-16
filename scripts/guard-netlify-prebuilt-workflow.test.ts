@@ -1539,12 +1539,15 @@ describe("production Netlify site concurrency guard", () => {
       });
       return { failures, outputs };
     };
-    const rejected = await resolveSource("true", "design");
-    assert.match(
-      rejected.failures[0] ?? "",
-      /sites cannot be combined with handoff/,
-    );
-    assert.equal(rejected.outputs.source_sha, undefined);
+    for (const sites of ["design", "  "]) {
+      const rejected = await resolveSource("true", sites);
+      assert.match(
+        rejected.failures[0] ?? "",
+        /sites cannot be combined with handoff/,
+        JSON.stringify(sites),
+      );
+      assert.equal(rejected.outputs.source_sha, undefined);
+    }
     for (const [handoff, sites] of [
       ["true", ""],
       ["false", "design"],
