@@ -5,7 +5,7 @@ import path from "node:path";
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { AN_VAULT_ENV, runAnVault } from "./an-vault.js";
+import { AN_VAULT_ENV, runVault } from "./vault.js";
 
 const ADMIN = "https://admin.vault.example.test";
 const DATA = "https://vault.example.test";
@@ -222,7 +222,7 @@ afterEach(() => {
 });
 
 function run(...argv: string[]) {
-  return runAnVault(argv, {
+  return runVault(argv, {
     cwd: dir,
     fetchImpl: vault.fetch,
     sleep: async () => {},
@@ -248,7 +248,7 @@ const connectArgs = [
   "acme",
 ];
 
-describe("an-vault connect", () => {
+describe("vault connect", () => {
   it("sends only the public key, opens the approval page and enrolls once approved", async () => {
     vault.pollAnswers.push(
       { status: "pending", expiresAt: later(60_000) },
@@ -294,7 +294,7 @@ describe("an-vault connect", () => {
     expect(env()).toContain(
       `${AN_VAULT_ENV.enrollmentCode}=anv_ec_placeholder`,
     );
-    expect(out.join("\n")).toContain("agent-native an-vault status");
+    expect(out.join("\n")).toContain("agent-native vault status");
 
     now = new Date(NOW.getTime() + 86_400_000);
     out = [];
@@ -338,7 +338,7 @@ describe("an-vault connect", () => {
   });
 });
 
-describe("an-vault items", () => {
+describe("vault items", () => {
   beforeEach(async () => {
     vault.pollAnswers.push(APPROVED);
     await run("connect", ...connectArgs);

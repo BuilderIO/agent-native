@@ -32,7 +32,7 @@ export const AN_VAULT_ENV = {
 const STATE_FILE = path.join(".agent-native", "an-vault.json");
 const REFRESH_MARGIN_MS = 60_000;
 
-export interface AnVaultDeps {
+export interface VaultDeps {
   cwd?: string;
   fetchImpl?: typeof fetch;
   sleep?: (ms: number) => Promise<void>;
@@ -90,7 +90,7 @@ function parseFlags(argv: string[]): Flags {
 
 class UsageError extends Error {}
 
-const HELP = `Usage: agent-native an-vault <command>
+const HELP = `Usage: agent-native vault <command>
 
 Connects this app to AN Vault, the hosted secrets service, and tries it out.
 
@@ -114,9 +114,9 @@ Commands:
 The private key never leaves this machine. Tokens are kept in ${STATE_FILE}.
 For a self-signed test certificate, point NODE_EXTRA_CA_CERTS at it.`;
 
-export async function runAnVault(
+export async function runVault(
   argv: string[],
-  deps: AnVaultDeps = {},
+  deps: VaultDeps = {},
 ): Promise<void> {
   const r: Resolved = {
     cwd: path.resolve(deps.cwd ?? process.cwd()),
@@ -153,7 +153,7 @@ export async function runAnVault(
         r.out(HELP);
         return;
       default:
-        throw new UsageError(`Unknown an-vault command: ${command}`);
+        throw new UsageError(`Unknown vault command: ${command}`);
     }
   } catch (error) {
     if (error instanceof UsageError) {
@@ -228,7 +228,7 @@ function readState(cwd: string): Partial<TokenState> | undefined {
     return JSON.parse(fs.readFileSync(file, "utf8")) as Partial<TokenState>;
   } catch {
     throw new Error(
-      `${file} isn't valid JSON. Delete it and run \`agent-native an-vault connect --reenroll\`.`,
+      `${file} isn't valid JSON. Delete it and run \`agent-native vault connect --reenroll\`.`,
     );
   }
 }
@@ -377,12 +377,12 @@ async function connect(r: Resolved, flags: Flags): Promise<void> {
       `  It activates ${result.activatesAt}, unless an owner approves it sooner under Pending changes.`,
     );
     r.out(
-      `  Run \`agent-native an-vault status\` after that to enroll; the code expires ${result.enrollmentCodeExpiresAt}.`,
+      `  Run \`agent-native vault status\` after that to enroll; the code expires ${result.enrollmentCodeExpiresAt}.`,
     );
     return;
   }
   await session(r);
-  r.out("  Enrolled. Try `agent-native an-vault set HELLO world`.");
+  r.out("  Enrolled. Try `agent-native vault set HELLO world`.");
 }
 
 function pollFailure(
@@ -396,7 +396,7 @@ function pollFailure(
     case "delivered":
       return "This request's code was already redeemed. Run connect again.";
     case "exhausted":
-      return `This request handed out all its codes; re-enroll ${result.deploymentId} with \`agent-native an-vault connect --reenroll\`.`;
+      return `This request handed out all its codes; re-enroll ${result.deploymentId} with \`agent-native vault connect --reenroll\`.`;
     case "pending":
       return "The request is still pending.";
   }
@@ -463,7 +463,7 @@ async function session(r: Resolved): Promise<Session> {
   const privateKeyB64 = env[AN_VAULT_ENV.deploymentKey];
   if (!deploymentId || !privateKeyB64) {
     throw new Error(
-      `No AN Vault deployment in ${path.basename(file)}. Run \`agent-native an-vault connect\`.`,
+      `No AN Vault deployment in ${path.basename(file)}. Run \`agent-native vault connect\`.`,
     );
   }
   const publicKey = publicKeyOf(privateKeyB64);
@@ -488,7 +488,7 @@ async function session(r: Resolved): Promise<Session> {
     if (!code) {
       throw new Error(
         `No tokens for this deployment key and no ${AN_VAULT_ENV.enrollmentCode} to enroll with. ` +
-          "Run `agent-native an-vault connect --reenroll`.",
+          "Run `agent-native vault connect --reenroll`.",
       );
     }
     tokens = await client.enroll(code);
@@ -565,7 +565,7 @@ async function item(
   const s = await session(r);
   if (!s.appId) {
     throw new Error(
-      `${STATE_FILE} doesn't name the app. Run \`agent-native an-vault connect --reenroll --app <id>\`.`,
+      `${STATE_FILE} doesn't name the app. Run \`agent-native vault connect --reenroll --app <id>\`.`,
     );
   }
   const call = <T>(method: string, p: string, json?: unknown) =>
