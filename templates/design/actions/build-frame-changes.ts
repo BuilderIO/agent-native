@@ -48,7 +48,7 @@ export default defineAction({
     openWorldHint: true,
   },
   description:
-    "Builds the pending canvas edits of the chosen captured frames (or all when frameIds is omitted) and asks the app's coding agent to apply them and report what it did. Returns how many changes were sent and which files changed (null when the run's files are unknown). Never build into the live frame: it is the running app. Edits made on a copy stay there until the user builds them.",
+    "Builds the pending canvas edits of the chosen captured frames (or all when frameIds is omitted) and asks the app's coding agent to apply them and report what it did. Returns how many changes were sent and which files changed (null when the run's files are unknown). Only copies carry edits; the live frame is the running app and has none.",
   schema: z.object({
     designId: z.string().describe("Design project ID backed by a Builder app."),
     frameIds: z
