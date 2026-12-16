@@ -6197,6 +6197,9 @@ describe("run manager soft timeout", () => {
             type: "error",
             error: message,
             errorCode: code,
+            ...(code === RUN_BUDGET_EXHAUSTED_ERROR_CODE
+              ? { recoverable: true }
+              : {}),
           }),
         );
       } finally {
