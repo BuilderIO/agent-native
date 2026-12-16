@@ -135,11 +135,10 @@ export default {
     loadError: "चेकलिस्ट लोड नहीं हो सकी",
     retry: "फिर कोशिश करें",
     steps: {
-      createDesign: "अपना पहला डिज़ाइन बनाएँ",
-      useRealData: "अपना असली डेटा इस्तेमाल करें",
+      buildApp: "अपना पहला ऐप बनाएं",
+      makeEdits: "अपने पहले संपादन करें",
       shareFeedback: "फ़ीडबैक के लिए शेयर करें",
       inviteTeammate: "टीम के किसी सदस्य को आमंत्रित करें",
-      saveTemplate: "डिज़ाइन को टेम्पलेट के रूप में सेव करें",
     },
   },
   settings: {
@@ -1393,6 +1392,7 @@ export default {
       originWidth: "{{width}} px चौड़ा",
       askAgent: "एजेंट से पूछें",
       openInInteract: "Interact में खोलें",
+      buildFrame: "इस फ़्रेम को बनाएं",
       refreshKeep: "मेरे संपादन रखें",
       refreshReplace: "नए कैप्चर से बदलें",
       refreshNew: "नए फ़्रेम के रूप में कैप्चर करें",
@@ -1747,6 +1747,7 @@ export default {
       justThisOneFailed: "यह सेटिंग बदली नहीं जा सकी",
       run: "बदलाव बिल्ड करें",
       finished: "बिल्ड पूरा हुआ",
+      nothingToBuild: "बनाने के लिए कोई बदलाव लंबित नहीं है",
       result:
         "{{landed}} लागू हुए, {{missed}} छूटे, {{waiting}} रीफ़्रेश की प्रतीक्षा में",
       files: "बदली गई फ़ाइलें: {{files}}",

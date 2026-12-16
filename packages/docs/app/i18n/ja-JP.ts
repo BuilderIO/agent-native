@@ -48,7 +48,7 @@ const jaJP = {
     tagline:
       "無料のオープンソースアプリにコミュニティの Mod を入れたり、エージェントに変更を頼んだりできます。",
     demo: "FigCraft に Mod を2つ入れ、Claude に文字だけを編集するツールを頼みます。",
-    steps: "無料アプリがそろうストア。",
+    steps: "自由自在にカスタマイズできる無料アプリがそろうストア。",
     start: "メールの整理から週の計画、コーディング、デザインの下書きまで。",
     browseAll: "すべてのアプリを見る",
     mods: "無料のモッド",
@@ -123,6 +123,7 @@ const jaJP = {
       fontcraft: "フォントを比較、整理。",
       loopcraft: "ビートを組み曲をアレンジ。",
       stencilcraft: "カット用の型紙を作成。",
+      opencode: "好みの AI モデルでコードを作成・編集できます。",
       t3: "コーディングエージェントとプロジェクトを管理。",
       excalidraw: "共有ホワイトボードに描画。",
       mermaid: "文章をフローチャートやシーケンス図に変換。",
@@ -2386,7 +2387,10 @@ const jaJP = {
   },
   downloadPage: {
     title: "Agent-Native をダウンロード",
-    body: "会議、デザイン、プレゼンテーション、データ、スケジューリング、メールなど向けのエージェント型アプリを、1 つのデスクトップアプリでお試しください。",
+    body: "Appleシリコン搭載のMacで利用できます。Windows版またはLinux版のリリース通知を受け取るには、下のウェイティングリストに登録してください。",
+    bodyWithIntel:
+      "AppleシリコンまたはIntel搭載のMacで利用できます。Windows版またはLinux版のリリース通知を受け取るには、下のウェイティングリストに登録してください。",
+    joined: "登録が完了しました。リリース時にメールでお知らせします。",
     openDesktop: "Agent-Native を開く",
     downloadInstaller: "インストーラーをダウンロード",
     downloadStarted: "ダウンロードを開始しました",
@@ -2409,6 +2413,7 @@ const jaJP = {
     platforms: {
       mac: {
         primary: "Apple Silicon 向けをダウンロード",
+        primaryIntel: "Intel 向けをダウンロード",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
       },

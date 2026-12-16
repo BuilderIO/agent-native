@@ -47,7 +47,7 @@ const zhCN = {
     title: "为每个人量身定制的应用。",
     tagline: "从免费开源应用开始。安装社区模组，或告诉智能体你想怎么改。",
     demo: "安装两个 FigCraft 模组，然后让 Claude 添加只编辑文字的工具。",
-    steps: "满满一商店的免费应用。",
+    steps: "满满一商店的免费应用，随你无限定制。",
     start: "整理收件箱、规划一周、编写代码或绘制设计草图。",
     browseAll: "浏览所有应用",
     mods: "免费模组",
@@ -120,6 +120,7 @@ const zhCN = {
       fontcraft: "比较和管理字体。",
       loopcraft: "编排节拍和歌曲。",
       stencilcraft: "设计切割模板。",
+      opencode: "用你选择的 AI 模型编写和编辑代码。",
       t3: "管理编程智能体和项目。",
       excalidraw: "在共享白板上绘图。",
       mermaid: "将文字转换为流程图和时序图。",
@@ -2309,7 +2310,10 @@ const zhCN = {
   },
   downloadPage: {
     title: "下载 Agent-Native",
-    body: "试用面向会议、设计、演示文稿、数据、日程安排、邮件等场景的智能体应用，全部集成在一个桌面应用中。",
+    body: "目前支持搭载 Apple 芯片的 Mac。加入下方的 Windows 或 Linux 候补名单，版本发布时我们会通过邮件通知你。",
+    bodyWithIntel:
+      "目前支持搭载 Apple 芯片或 Intel 芯片的 Mac。加入下方的 Windows 或 Linux 候补名单，版本发布时我们会通过邮件通知你。",
+    joined: "已加入候补名单。版本发布时我们会发送邮件通知你。",
     openDesktop: "打开 Agent-Native",
     downloadInstaller: "下载安装程序",
     downloadStarted: "下载已开始",
@@ -2332,6 +2336,7 @@ const zhCN = {
     platforms: {
       mac: {
         primary: "下载 Apple Silicon 版本",
+        primaryIntel: "下载 Intel 版本",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
       },

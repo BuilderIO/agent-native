@@ -77,7 +77,7 @@ const databaseMessages = {
   githubModeViewOnlyHelp: "To change a page, edit its file on GitHub.",
   githubModeReview: "Review before write-back",
   githubModeReviewHelp:
-    "People edit pages here, and each push merges with their edits.",
+    "People edit pages here. Content's GitHub bot proposes their edits in a pull request, and each push merges with them.",
   githubModeBotNotInstalled:
     "Editing here needs Content's GitHub bot on this repository.",
   githubModeInstallBot: "Install the bot on GitHub",
@@ -235,7 +235,7 @@ const databaseMessages = {
   sourceLoadingPageContent: "Loading page content, {{done}} of {{total}}",
   sourceEditingGitHub: "You can’t edit these pages here. Edit them on GitHub.",
   sourceEditingGitHubReview:
-    "Edit these pages here. Edits stay in Content, and each push to GitHub merges with them.",
+    "Edit these pages here. If Content's GitHub bot is installed on this repository, it proposes those edits in a pull request. Each push to GitHub merges with them.",
   sourceEditingNotion:
     "You can’t edit Notion’s details here. Edit them in Notion.",
   sourceEditingBuilderDetails:
@@ -1177,6 +1177,8 @@ const editorMediaMessages = {
   imageAdded: "Image added",
   imagesAdded: "Images added",
   imageBroken: "Image could not be loaded",
+  audioBroken: "Audio could not be loaded",
+  videoBroken: "Video could not be loaded",
   imageCopied: "Image copied.",
   imageDownloadStarted: "Image download started.",
   imageLinkHint: "Works with any image from the web",
@@ -1961,7 +1963,7 @@ const enUS = {
       "View only. This page follows a file in GitHub and updates after each push.",
     githubSourceOpenFile: "Open in GitHub",
     githubSourceReview:
-      "This page follows a file in GitHub. Edits here stay in Content, and each push merges with them.",
+      "This page follows a file in GitHub. If Content's GitHub bot is installed on the repository, it proposes edits made here in a pull request. Each push merges with those edits.",
     githubSourceConflict:
       "A push to GitHub changed something that was also edited here, so this page kept its edits and skipped that version of the file.",
     githubSourceUseFile: "Use GitHub's version",
@@ -1975,6 +1977,16 @@ const enUS = {
     githubSourceTryAgain: "Try again",
     githubSourceUseFileHeldAgain:
       "The page was edited after you asked, so Content kept those edits and didn't take GitHub's version.",
+    githubSourceReviewSends:
+      "This page follows a file in GitHub. Edits here go to a pull request, and each push merges with them.",
+    githubWriteBackInPullRequest: "In PR #{{number}}",
+    githubWriteBackWaiting: "New edits waiting",
+    githubWriteBackWaitingReason:
+      "New edits to this page are waiting to be sent to GitHub.",
+    githubWriteBackRefused: "New edits not sent",
+    githubWriteBackRefusedReason:
+      "New edits to this page can't be sent to GitHub.",
+    githubWriteBackLine: "See line {{line}} of the file.",
     syncedPageBuilder: "This page comes from the {{name}} model in Builder.",
     syncedPageBuilderReadOnly: "Edits here aren’t sent to Builder.",
     syncedPageBuilderStageOnly:
@@ -2549,10 +2561,12 @@ const enUS = {
   publicDocument: {
     chat: "Chat",
     freeAndOpenSource: "Free and open source on GitHub",
+    openToRead: "Open this page in Content to read it.",
     pagePath: "Page path",
     privateDescription:
       "Ask the owner to share it with your account or workspace before opening this link.",
     privateTitle: "This document is private",
+    restInContent: "This is the start of the page. The rest is in Content.",
     signIn: "Sign in",
     signUp: "Sign up",
     signUpFree: "Sign up free",

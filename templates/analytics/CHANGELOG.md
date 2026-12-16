@@ -7,12 +7,20 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Added
 
+- Color dashboard table cells by value, with a green-to-red scale or rules such as red below zero.
+- Give dashboard tables subtotal and grand-total rows from a rollup query.
 - Click a KPI tile to see the records behind its number, or its own query result when the tile has no record query.
 - Every chart's panel menu now has Download CSV, which exports the chart's query rows.
 
 ### Improved
 
+- Export any dashboard panel, not just tables, to Google Sheets, with up to 100,000 rows per export.
+- On a dashboard with tabs, the filter bar now shows only the filters that the open tab's charts use.
 - Dashboard results now refresh after an hour instead of 24 hours, so panels pick up new warehouse data the same morning it lands.
+
+### Fixed
+
+- Removing a member and transferring their work to someone else no longer fails with a server error.
 
 ## 2026-12-11
 

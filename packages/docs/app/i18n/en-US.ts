@@ -46,7 +46,7 @@ const enUS = {
     tagline:
       "Start with free, open-source apps. Install mods from the community or tell your agent what to change.",
     demo: "Install two FigCraft mods, then ask Claude for a tool that edits text without moving the artwork.",
-    steps: "A whole store of free apps.",
+    steps: "A whole store of free, infinitely customizable apps.",
     start: "Clear your inbox, plan your week, write code or sketch a design.",
     browseAll: "Browse all apps",
     mods: "Free mods",
@@ -122,6 +122,7 @@ const enUS = {
       fontcraft: "Browse, compare and organize fonts.",
       loopcraft: "Sequence beats and arrange songs.",
       stencilcraft: "Design stencils and prepare cuts.",
+      opencode: "Write and edit code with your choice of AI model.",
       t3: "Manage coding agents and projects in one workspace.",
       excalidraw: "Sketch ideas and diagrams on a shared whiteboard.",
       mermaid: "Turn text into flowcharts and sequence diagrams.",
@@ -2380,7 +2381,10 @@ const enUS = {
   },
   downloadPage: {
     title: "Download Agent-Native",
-    body: "Try agentic apps for meetings, design, presentations, data, scheduling, email, and more, all in one desktop app.",
+    body: "Available for Mac with Apple silicon. Join the Windows or Linux waitlist below to get an email when your version is ready.",
+    bodyWithIntel:
+      "Available for Mac with Apple silicon or Intel. Join the Windows or Linux waitlist below to get an email when your version is ready.",
+    joined: "You're on the waitlist. We'll email you when it's ready.",
     openDesktop: "Open Agent-Native",
     downloadInstaller: "Download installer",
     downloadStarted: "Download started",
@@ -2403,6 +2407,7 @@ const enUS = {
     platforms: {
       mac: {
         primary: "Download for Apple Silicon",
+        primaryIntel: "Download for Intel",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
       },

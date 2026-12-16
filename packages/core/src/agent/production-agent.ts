@@ -263,6 +263,7 @@ import {
   stripInlineBytes,
   stripInlineDataUrls,
 } from "../shared/inline-bytes.js";
+import { shouldOmitChatEventFromHistory } from "../shared/private-snapshot.js";
 import {
   isGPTReasoningModel,
   isReasoningEffort,
@@ -1577,7 +1578,7 @@ function createHistoryPrivacySender(
         actions[actionName]?.persistInChatHistory === false);
     if (privateAction) privacyState.private = true;
     return send(
-      privacyState.private || privateAction
+      shouldOmitChatEventFromHistory(event, privacyState.private)
         ? { ...event, omitFromPersistedHistory: true }
         : event,
     );
@@ -1587,6 +1588,21 @@ function createHistoryPrivacySender(
     privacyState.private = true;
   };
   return sendWithPrivacy;
+}
+
+function assistantTextEvent(
+  text: string,
+  omitFromPersistedHistory: boolean,
+): AgentChatEvent {
+  return {
+    type: "text",
+    text,
+    ...(omitFromPersistedHistory ? { omitFromPersistedHistory: true } : {}),
+  };
+}
+
+function sendTurnNotice(send: HistoryPrivacySender, text: string) {
+  return send(assistantTextEvent(text, send.isPrivateTurn()));
 }
 
 function isPrivateContinuation(messages: EngineMessage[]): boolean {
@@ -8844,7 +8860,7 @@ async function runAgentLoopInternal(opts: {
       stop.errorCode === "needs-approval" ||
       stop.errorCode === "awaiting-user-input"
     ) {
-      send({ type: "text", text: stop.transcriptMessage ?? stop.message });
+      void sendTurnNotice(send, stop.transcriptMessage ?? stop.message);
       return;
     }
     send({
@@ -8868,10 +8884,7 @@ async function runAgentLoopInternal(opts: {
         ? { type: "clear", allText: true }
         : { type: "clear" },
     );
-    await send({
-      type: "text",
-      text: `${keptDraft.prefix}\n\n${keptDraft.draft}`,
-    });
+    await sendTurnNotice(send, `${keptDraft.prefix}\n\n${keptDraft.draft}`);
     reportOutcome({
       state: "failed",
       code: failure.errorCode ?? "engine_error",
@@ -9580,7 +9593,7 @@ async function runAgentLoopInternal(opts: {
     if (terminalStopReason === "refusal") {
       if (completingFollowUpSuggestions) break;
       if (streamedAssistantText) await send({ type: "clear" });
-      await send({ type: "text", text: MODEL_REFUSAL_MESSAGE });
+      await sendTurnNotice(send, MODEL_REFUSAL_MESSAGE);
       messages.push({
         role: "assistant",
         content: [{ type: "text", text: MODEL_REFUSAL_MESSAGE }],
@@ -9779,11 +9792,24 @@ async function runAgentLoopInternal(opts: {
       };
     });
 
-    if (loopBreakerCloseout && toolCallParts.length > 0) {
-      const finalText = collectTextParts(assistantContentForHistory);
-      if (!streamedAssistantText && finalText) {
-        send({ type: "text", text: finalText });
+    const flushUnstreamedAssistantText = () => {
+      if (streamedAssistantText) return;
+      const text = collectTextParts(assistantContent);
+      if (text) {
+        void send(
+          assistantTextEvent(
+            text,
+            assistantContent.some(
+              (part) =>
+                part.type === "text" && part.omitFromPersistedHistory === true,
+            ),
+          ),
+        );
       }
+    };
+
+    if (loopBreakerCloseout && toolCallParts.length > 0) {
+      flushUnstreamedAssistantText();
       loopBreakerStopped = true;
       break;
     }
@@ -9819,12 +9845,6 @@ async function runAgentLoopInternal(opts: {
         failFollowUpCompletion("invalid_or_missing");
       break;
     }
-
-    const flushUnstreamedAssistantText = () => {
-      if (streamedAssistantText) return;
-      const text = collectTextParts(assistantContentForHistory);
-      if (text) send({ type: "text", text });
-    };
 
     if (toolCallParts.length === 0) {
       await deferSteeredMessagesPastFinalResponse();
@@ -10070,15 +10090,14 @@ async function runAgentLoopInternal(opts: {
           ? finalGuardKeptDraft.current
           : undefined;
         finalGuardKeptDraft.current = undefined;
-        send({
-          type: "text",
-          text:
-            exhaustedDraftPrefix && finalResponseDraftText.trim()
-              ? `${exhaustedDraftPrefix}\n\n${finalResponseDraftText}`
-              : keptDraft
-                ? `${keptDraft.prefix}\n\n${keptDraft.draft}`
-                : (fallbackMessage ?? retryMessage),
-        });
+        void sendTurnNotice(
+          send,
+          exhaustedDraftPrefix && finalResponseDraftText.trim()
+            ? `${exhaustedDraftPrefix}\n\n${finalResponseDraftText}`
+            : keptDraft
+              ? `${keptDraft.prefix}\n\n${keptDraft.draft}`
+              : (fallbackMessage ?? retryMessage),
+        );
       } else {
         finalGuardKeptDraft.current = undefined;
         flushUnstreamedAssistantText();
@@ -10926,13 +10945,12 @@ async function runAgentLoopInternal(opts: {
           const waitingMessage = `Waiting for your approval to run ${toolCall.name}.`;
           if (!sentApprovalTranscriptTexts.has(waitingMessage)) {
             sentApprovalTranscriptTexts.add(waitingMessage);
-            await send({
-              type: "text",
-              text:
-                opts.hasVisibleTurnText?.() || attemptHasText()
-                  ? `\n\n${waitingMessage}`
-                  : waitingMessage,
-            });
+            await sendTurnNotice(
+              send,
+              opts.hasVisibleTurnText?.() || attemptHasText()
+                ? `\n\n${waitingMessage}`
+                : waitingMessage,
+            );
           }
           await send({
             type: "tool_start",
@@ -12806,7 +12824,7 @@ async function runAgentLoopInternal(opts: {
       const stop = requestedActionStop as TerminalActionStop;
       if (isLoopBreakerStop(stop)) {
         if (!hasActionStopTranscript())
-          await send({ type: "text", text: `${stop.message}\n\n` });
+          await sendTurnNotice(send, `${stop.message}\n\n`);
         loopBreakerCloseout = stop;
         messages.push({
           role: "user",
@@ -13337,10 +13355,10 @@ export async function runAgentLoopWithMainChatInternalContinuations(
               : { type: "clear" },
           );
           await send(keptGuardDraftRecordEvent(failure));
-          await send({
-            type: "text",
-            text: `${keptDraft.prefix}\n\n${keptDraft.draft}`,
-          });
+          await sendTurnNotice(
+            send,
+            `${keptDraft.prefix}\n\n${keptDraft.draft}`,
+          );
           if (!isSilentAfterKeptDraft(err)) throw err;
           await send({ type: "done" });
           try {
@@ -13434,14 +13452,14 @@ export async function runAgentLoopWithMainChatInternalContinuations(
       if (event.type !== "tool_done") continue;
       (event.isError === true ? failedTools : completedTools).push(event.tool);
     }
-    await send({
-      type: "text",
-      text: stoppedRunSummary({
+    await sendTurnNotice(
+      send,
+      stoppedRunSummary({
         completedTools,
         failedTools,
         reason: failure.message,
       }),
-    });
+    );
     throw new IncompleteAgentRunError(failure, usage);
   }
   return usage;

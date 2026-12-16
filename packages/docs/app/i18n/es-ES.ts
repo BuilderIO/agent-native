@@ -48,7 +48,8 @@ const esES = {
     tagline:
       "Empieza con apps gratuitas de código abierto. Instala mods de la comunidad o dile a tu agente qué cambiar.",
     demo: "Instala dos mods en FigCraft y pide a Claude una herramienta para editar solo el texto.",
-    steps: "Una tienda llena de apps gratuitas.",
+    steps:
+      "Una tienda llena de apps gratuitas que puedes personalizar sin límites.",
     start:
       "Organiza tu correo, planifica la semana, programa o dibuja un diseño.",
     browseAll: "Ver todas las aplicaciones",
@@ -126,6 +127,7 @@ const esES = {
       fontcraft: "Compara y organiza fuentes.",
       loopcraft: "Programa ritmos y arregla canciones.",
       stencilcraft: "Diseña plantillas de corte.",
+      opencode: "Escribe y edita código con el modelo de IA que elijas.",
       t3: "Gestiona agentes de programación y proyectos.",
       excalidraw: "Dibuja en una pizarra compartida.",
       mermaid: "Convierte texto en diagramas de flujo y secuencia.",
@@ -2419,7 +2421,11 @@ const esES = {
   },
   downloadPage: {
     title: "Descargar Agent-Native",
-    body: "Prueba apps agénticas para reuniones, diseño, presentaciones, datos, programación, correo y más, todo en una sola app de escritorio.",
+    body: "Disponible para Mac con chip de Apple. Apúntate a la lista de espera de Windows o Linux para recibir un correo cuando tu versión esté disponible.",
+    bodyWithIntel:
+      "Disponible para Mac con chip de Apple o Intel. Apúntate a la lista de espera de Windows o Linux para recibir un correo cuando tu versión esté disponible.",
+    joined:
+      "Ya estás en la lista. Te avisaremos por correo cuando esté disponible.",
     openDesktop: "Abrir Agent-Native",
     downloadInstaller: "Descargar instalador",
     downloadStarted: "Descarga iniciada",
@@ -2442,6 +2448,7 @@ const esES = {
     platforms: {
       mac: {
         primary: "Descargar para Apple Silicon",
+        primaryIntel: "Descargar para Intel",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
       },

@@ -23,7 +23,11 @@ export const clientLoader = loadApp;
 export const meta: MetaFunction<typeof loader> = ({ loaderData: data }) =>
   data
     ? [
-        { title: data.app.name + " · Agent-Native" },
+        {
+          title: data.app.name.startsWith("Agent-Native ")
+            ? data.app.name
+            : data.app.name + " · Agent-Native",
+        },
         {
           name: "description",
           content:

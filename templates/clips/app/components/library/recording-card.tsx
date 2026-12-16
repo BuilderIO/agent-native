@@ -60,6 +60,7 @@ import {
 import { isStorageSetupFailureReason } from "@/lib/storage-failures";
 import { cn } from "@/lib/utils";
 
+import { AddToSpaceMenu, type SpaceActions } from "./add-to-space-menu";
 import type { BulkMoveTarget } from "./bulk-action-toolbar";
 import { FolderMoveItems, type FolderMenuParts } from "./folder-move-items";
 
@@ -112,6 +113,7 @@ interface RecordingCardProps {
   onShare?: (rec: RecordingSummary) => void;
   onMove?: (rec: RecordingSummary, folderId: string | null) => void;
   moveTargets?: BulkMoveTarget[];
+  spaceActions?: SpaceActions;
   isMovePending?: boolean;
   onCreateFolder?: () => void;
   onArchive?: (rec: RecordingSummary) => void;
@@ -129,6 +131,7 @@ export function RecordingCard({
   onShare,
   onMove,
   moveTargets = [],
+  spaceActions,
   isMovePending = false,
   onCreateFolder,
   onArchive,
@@ -283,7 +286,9 @@ export function RecordingCard({
   );
   const canMove = Boolean(onMove && moveTargets.length > 0);
   const canSelect = Boolean(onToggleSelect) && !readOnly;
-  const showActions = Boolean(onShare || onMove || onArchive || onTrash);
+  const showActions = Boolean(
+    onShare || onMove || spaceActions || onArchive || onTrash,
+  );
   // In Trash, onArchive restores the clip and onTrash deletes it forever.
   const archiveLabel = recording.trashedAt
     ? t("trashRoute.restore")
@@ -620,6 +625,13 @@ export function RecordingCard({
                         {t("recordingPage.share")}
                       </DropdownMenuItem>
                     )}
+                    {spaceActions && (
+                      <AddToSpaceMenu
+                        actions={spaceActions}
+                        recordings={[recording]}
+                        parts={DROPDOWN_FOLDER_PARTS}
+                      />
+                    )}
                     {canMove ? (
                       <DropdownMenuSub>
                         <DropdownMenuSubTrigger>
@@ -785,6 +797,13 @@ export function RecordingCard({
           >
             {t("recordingPage.share")}
           </ContextMenuItem>
+        )}
+        {spaceActions && (
+          <AddToSpaceMenu
+            actions={spaceActions}
+            recordings={[recording]}
+            parts={CONTEXT_FOLDER_PARTS}
+          />
         )}
         {canMove ? (
           <ContextMenuSub>

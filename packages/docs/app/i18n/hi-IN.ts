@@ -48,7 +48,7 @@ const hiIN = {
     tagline:
       "मुफ़्त ओपन सोर्स ऐप से शुरू करें। समुदाय के मॉड इंस्टॉल करें या एजेंट को बताएं कि क्या बदलना है।",
     demo: "FigCraft में दो मॉड इंस्टॉल करें और Claude से सिर्फ़ टेक्स्ट बदलने का टूल बनवाएं।",
-    steps: "मुफ़्त ऐप से भरा स्टोर।",
+    steps: "मुफ़्त ऐप का स्टोर, जिन्हें आप बिना किसी सीमा के अपने हिसाब से बदल सकते हैं।",
     start: "इनबॉक्स व्यवस्थित करें, हफ़्ते की योजना बनाएँ, कोड लिखें या डिज़ाइन बनाएँ।",
     browseAll: "सभी ऐप देखें",
     mods: "मुफ़्त मॉड",
@@ -123,6 +123,7 @@ const hiIN = {
       fontcraft: "फ़ॉन्ट की तुलना और व्यवस्था करें।",
       loopcraft: "बीट और गाने तैयार करें।",
       stencilcraft: "कटाई के लिए स्टेंसिल बनाएँ।",
+      opencode: "अपनी पसंद के AI मॉडल से कोड लिखें और बदलें।",
       t3: "कोडिंग एजेंट और प्रोजेक्ट सँभालें।",
       excalidraw: "साझा बोर्ड पर चित्र बनाएँ।",
       mermaid: "टेक्स्ट से फ़्लोचार्ट और क्रम आरेख बनाएँ।",
@@ -2369,7 +2370,10 @@ const hiIN = {
   },
   downloadPage: {
     title: "Agent-Native डाउनलोड करें",
-    body: "meetings, design, presentations, data, scheduling, email और बहुत कुछ के लिए agentic apps आज़माएं — सब एक ही desktop app में।",
+    body: "Apple सिलिकॉन वाले Mac के लिए उपलब्ध है। Windows या Linux का वर्शन तैयार होने पर ईमेल पाने के लिए नीचे वेटलिस्ट में शामिल हों।",
+    bodyWithIntel:
+      "Apple सिलिकॉन या Intel वाले Mac के लिए उपलब्ध है। Windows या Linux का वर्शन तैयार होने पर ईमेल पाने के लिए नीचे वेटलिस्ट में शामिल हों।",
+    joined: "आप वेटलिस्ट में हैं। वर्शन तैयार होने पर हम आपको ईमेल करेंगे।",
     openDesktop: "Agent-Native खोलें",
     downloadInstaller: "Installer डाउनलोड करें",
     downloadStarted: "डाउनलोड शुरू हो गया",
@@ -2392,6 +2396,7 @@ const hiIN = {
     platforms: {
       mac: {
         primary: "Apple Silicon के लिए डाउनलोड करें",
+        primaryIntel: "Intel के लिए डाउनलोड करें",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
       },

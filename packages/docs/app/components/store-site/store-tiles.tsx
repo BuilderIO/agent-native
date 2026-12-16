@@ -1,12 +1,11 @@
-import { useLocale, useT } from "@agent-native/core/client/i18n";
+import { useT } from "@agent-native/core/client/i18n";
 import { IconChevronRight } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 
-import { sitePathForLocale } from "../docs-locale";
 import { type App, appScreenshots, groupForApp } from "./store-content";
 import { CodeLight } from "./store-demo-hero";
-import { storeDetailPath } from "./store-site-flag";
+import { useStorePath } from "./store-site-flag";
 
 // Pastel tile tints from the desktop Store. Cycled by position in a row.
 export const tints = [
@@ -23,10 +22,6 @@ const asset = "/store-preview/icons/";
 const pill =
   "hidden @min-[330px]:inline-flex shrink-0 items-center rounded-full px-3.5 py-1.5 text-sm font-medium";
 
-export function appPath(app: App, locale: string) {
-  return storeDetailPath(sitePathForLocale("/apps/store/" + app.id, locale));
-}
-
 export function AppIcon({ app, size }: { app: App; size: number }) {
   return (
     <img
@@ -36,7 +31,7 @@ export function AppIcon({ app, size }: { app: App; size: number }) {
       width={size}
       height={size}
       alt=""
-      className="shrink-0 rounded-[22%] object-contain"
+      className="shrink-0 object-contain"
       style={{ width: size, height: size }}
     />
   );
@@ -93,11 +88,11 @@ export function TileFrame({
 
 export function PromoTile({ app, tintClass }: { app: App; tintClass: string }) {
   const t = useT();
-  const { locale } = useLocale();
+  const storePath = useStorePath();
   const shot = appScreenshots(app).at(0);
   return (
     <TileFrame
-      to={appPath(app, locale)}
+      to={storePath("/apps/store/" + app.id)}
       tintClass={tintClass}
       preview={
         app.id === "t3" ? (
@@ -136,20 +131,15 @@ export function PromoTile({ app, tintClass }: { app: App; tintClass: string }) {
   );
 }
 
-// Compact row: pastel icon tile, name, one-line summary, light-blue pill.
-export function AppRow({ app, index }: { app: App; index: number }) {
+export function AppRow({ app }: { app: App }) {
   const t = useT();
-  const { locale } = useLocale();
+  const storePath = useStorePath();
   return (
     <Link
-      to={appPath(app, locale)}
+      to={storePath("/apps/store/" + app.id)}
       className="group @container flex min-w-0 items-center gap-3 rounded-xl p-2.5 text-[var(--b-text-primary)] no-underline transition-colors hover:bg-[var(--b-bg-raised)] hover:no-underline"
     >
-      <span
-        className={`grid size-14 shrink-0 place-items-center rounded-xl bg-linear-to-br ${tint(index)}`}
-      >
-        <AppIcon app={app} size={36} />
-      </span>
+      <AppIcon app={app} size={52} />
       <span className="min-w-0 flex-1">
         <span className="block [overflow-wrap:anywhere] text-[15px] font-semibold tracking-[-0.01em]">
           {app.name}

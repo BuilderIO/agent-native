@@ -137,11 +137,10 @@ export default {
     loadError: "No se pudo cargar tu lista",
     retry: "Reintentar",
     steps: {
-      createDesign: "Crea tu primer diseño",
-      useRealData: "Usa tus datos reales",
+      buildApp: "Crea tu primera aplicación",
+      makeEdits: "Haz tus primeras ediciones",
       shareFeedback: "Comparte para recibir comentarios",
       inviteTeammate: "Invita a un compañero",
-      saveTemplate: "Guarda un diseño como plantilla",
     },
   },
   settings: {
@@ -1425,6 +1424,7 @@ export default {
       originWidth: "{{width}} px de ancho",
       askAgent: "Preguntar al agente",
       openInInteract: "Abrir en Interact",
+      buildFrame: "Compilar este marco",
       refreshKeep: "Conservar mis ediciones",
       refreshReplace: "Reemplazar con la nueva captura",
       refreshNew: "Capturar como marco nuevo",
@@ -1790,6 +1790,7 @@ export default {
       justThisOneFailed: "No se pudo cambiar este ajuste",
       run: "Ejecutar Build",
       finished: "Build terminado",
+      nothingToBuild: "No hay cambios pendientes para compilar",
       result:
         "{{landed}} aplicados, {{missed}} fallidos, {{waiting}} esperando actualización",
       files: "Archivos modificados: {{files}}",

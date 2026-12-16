@@ -13,6 +13,18 @@ import {
 } from "./store-content";
 
 describe("Store categories", () => {
+  it("keeps both coding apps in the first developer rows alongside featured apps", () => {
+    expect(featuredApps.map((app) => app.id)).toEqual([
+      "excalidraw",
+      "t3",
+      "figcraft",
+    ]);
+    expect(
+      appsInGroup("develop")
+        .slice(0, 2)
+        .map((app) => app.id),
+    ).toEqual(["t3", "opencode"]);
+  });
   it("features every store section on the home page with distinct apps and artwork", () => {
     const shown = [...featuredApps, ...morePicks, ...homeRows];
     expect(new Set(shown.map(groupForApp))).toEqual(

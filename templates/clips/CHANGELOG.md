@@ -3,6 +3,12 @@
 All notable user-facing changes to Clips are documented here. Open it any time
 from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-14
+
+### Fixed
+
+- In Trash, a clip's menu now says Restore and Delete forever instead of Archive and Move to trash.
+
 ## 2026-12-11
 
 ### Fixed
@@ -1292,21 +1298,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 - Save settings now matches the other Clips settings buttons.
 - Signing out now takes effect immediately after verifying a new account.
-
-## 2026-08-03
-
-### Added
-
-- Get a monthly recap email showing how many people and AI agents watched your Clips.
-- Get an email the first time an AI agent reads one of your Clips.
-
-### Improved
-
-- Clip cleanup, titles, and meeting summaries now use Luna by default when Builder is connected.
-- Restart during a recording now immediately starts a fresh take instead of cancelling.
-
-### Fixed
-
-- The desktop app now opens directly beneath its tray icon on first launch.
 
 For the full list of updates, see the [changelog folder](./changelog/).

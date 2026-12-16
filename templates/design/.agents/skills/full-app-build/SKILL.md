@@ -73,10 +73,10 @@ asks for a full/real app.
    `{designId, firstPrompt: true}`, which sends the saved prompt and streams
    Builder's work into the chat. Call
    `sync-builder-app` `{designId, paths?}` at most once per turn (e.g. when
-   the user asks about it); once `ready`, it updates `previewUrl` and upserts
+   the user asks about it); once `ready`, it updates the app's preview URL (never returned or shared) and upserts
    URL-backed screens (default path `"/"` when `paths` is omitted).
 4. **Screens appear as URL-backed artboards** in the overview canvas, same
-   as localhost screens: iframe of `previewUrl` + route, not copied HTML.
+   as localhost screens: iframe of the preview URL + route, not copied HTML.
 5. **Iterate** using the editing rules below, then push and publish when
    ready.
 
@@ -127,7 +127,7 @@ screen to see it land.
 
 ## Adding More Routes As Screens
 
-Once `previewUrl` is known (after `sync-builder-app` reports `ready`), use
+Once the preview URL is set (after `sync-builder-app` reports `ready`), use
 **`add-builder-screens`** `{designId, paths, width?, height?}` to place
 additional routes as screens on the overview canvas — the fusion equivalent
 of `add-localhost-screens`.

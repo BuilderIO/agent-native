@@ -48,7 +48,7 @@ const koKR = {
     tagline:
       "무료 오픈 소스 앱으로 시작하세요. 커뮤니티 모드를 설치하거나 에이전트에게 원하는 변경을 요청하세요.",
     demo: "FigCraft에 모드 두 개를 설치하고 Claude에게 텍스트만 편집하는 도구를 요청합니다.",
-    steps: "무료 앱으로 가득한 스토어.",
+    steps: "마음껏 맞춤 설정할 수 있는 무료 앱으로 가득한 스토어.",
     start:
       "메일을 정리하고 주간 계획을 세우거나 코드를 작성하고 디자인을 스케치하세요.",
     browseAll: "모든 앱 보기",
@@ -124,6 +124,7 @@ const koKR = {
       fontcraft: "글꼴 비교 및 관리.",
       loopcraft: "비트 제작과 편곡.",
       stencilcraft: "절단용 도안 제작.",
+      opencode: "원하는 AI 모델로 코드를 작성하고 편집하세요.",
       t3: "코딩 에이전트와 프로젝트 관리.",
       excalidraw: "공유 화이트보드에 그리기.",
       mermaid: "텍스트로 순서도와 시퀀스 다이어그램 만들기.",
@@ -2364,7 +2365,10 @@ const koKR = {
   },
   downloadPage: {
     title: "Agent-Native 다운로드",
-    body: "회의, 디자인, 프레젠테이션, 데이터, 일정 관리, 이메일 등을 위한 에이전틱 앱을 하나의 데스크톱 앱에서 사용해 보세요.",
+    body: "Apple Silicon이 탑재된 Mac에서 사용할 수 있습니다. 아래에서 Windows 또는 Linux 대기자 명단에 등록하면 출시 시 이메일로 알려드립니다.",
+    bodyWithIntel:
+      "Apple Silicon 또는 Intel이 탑재된 Mac에서 사용할 수 있습니다. 아래에서 Windows 또는 Linux 대기자 명단에 등록하면 출시 시 이메일로 알려드립니다.",
+    joined: "대기자 명단에 등록되었습니다. 출시 시 이메일로 알려드립니다.",
     openDesktop: "Agent-Native 열기",
     downloadInstaller: "설치 프로그램 다운로드",
     downloadStarted: "다운로드가 시작되었습니다",
@@ -2387,6 +2391,7 @@ const koKR = {
     platforms: {
       mac: {
         primary: "Apple Silicon용 다운로드",
+        primaryIntel: "Intel용 다운로드",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
       },

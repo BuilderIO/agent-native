@@ -136,11 +136,10 @@ export default {
     loadError: "チェックリストを読み込めませんでした",
     retry: "再試行",
     steps: {
-      createDesign: "最初のデザインを作成",
-      useRealData: "実際のデータを使う",
+      buildApp: "最初のアプリを作成",
+      makeEdits: "最初の編集を行う",
       shareFeedback: "フィードバックのために共有",
       inviteTeammate: "チームメイトを招待",
-      saveTemplate: "デザインをテンプレートとして保存",
     },
   },
   settings: {
@@ -1410,6 +1409,7 @@ export default {
       originWidth: "幅 {{width}} px",
       askAgent: "エージェントに質問",
       openInInteract: "Interact で開く",
+      buildFrame: "このフレームをビルド",
       refreshKeep: "自分の編集を残す",
       refreshReplace: "新しいキャプチャで置き換える",
       refreshNew: "新しいフレームとしてキャプチャ",
@@ -1775,6 +1775,7 @@ export default {
       justThisOneFailed: "この設定を変更できませんでした",
       run: "変更をビルド",
       finished: "ビルドが完了しました",
+      nothingToBuild: "ビルドする保留中の変更はありません",
       result:
         "{{landed}} 件反映、{{missed}} 件未反映、{{waiting}} 件は更新待ち",
       files: "変更されたファイル: {{files}}",

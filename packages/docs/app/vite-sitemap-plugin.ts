@@ -496,11 +496,12 @@ function buildDocsSitePages(rootDir: string): DocsSitePage[] {
     {
       path: "/",
       title: "Agent-Native",
-      description:
-        "Framework for building agentic apps where AI agents and UI share the same database and state.",
+      description: enUS.store.tagline,
       markdown: `# Agent-Native
 
-Agent-Native is an open source framework for building apps where AI agents and UI share the same database, actions, and application state.
+${enUS.store.title} ${enUS.store.tagline}
+
+[Browse apps](/apps/) · [Browse mods](/apps/?tab=mods) · [Framework](/framework/)
 `,
       lastmod: gitLastmod(path.resolve(rootDir, "app/routes/_index.tsx")),
     },
@@ -589,10 +590,11 @@ Agent-Native is an open source framework for building apps where AI agents and U
     {
       path: sitePathForLocale("/apps"),
       title: "Agent-Native Apps",
-      description: "Cloneable SaaS apps built with Agent-Native.",
-      markdown:
-        "# Agent-Native Apps\n\nCloneable SaaS apps built with Agent-Native.\n",
-      lastmod: gitLastmod(path.resolve(rootDir, "app/routes/templates.tsx")),
+      description: enUS.store.tagline,
+      markdown: `# Agent-Native Apps\n\n${enUS.store.tagline}\n`,
+      lastmod: gitLastmod(
+        path.resolve(rootDir, "app/components/store-site/store-content.ts"),
+      ),
     },
     {
       path: sitePathForLocale("/pricing"),

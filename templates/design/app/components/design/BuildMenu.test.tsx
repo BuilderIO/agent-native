@@ -66,6 +66,7 @@ async function openMenu(
         pending={{
           changes: [row],
           countsByFrame: { [change.frameId]: 1 },
+          titleByFrame: { [change.frameId]: "Checkout" },
           status: "ready",
           truncated: false,
           dismiss,
@@ -95,6 +96,13 @@ async function openMenu(
   };
 }
 
+const clickRun = () =>
+  act(async () => {
+    Array.from(document.querySelectorAll("button"))
+      .find((button) => button.textContent === "designEditor.build.run")
+      ?.click();
+  });
+
 const clickDismiss = () =>
   act(async () => {
     document
@@ -105,6 +113,7 @@ const clickDismiss = () =>
 describe("BuildMenu", () => {
   afterEach(() => {
     toastError.mockClear();
+    mocks.mutate.mockClear();
     mocks.batch = null;
   });
 
@@ -193,17 +202,24 @@ describe("BuildMenu", () => {
     await close();
   });
 
-  it("builds the design's changes from the menu", async () => {
+  it("builds the frames that are checked, all of them by default", async () => {
     const close = await openMenu(() => true);
-    await act(async () => {
-      Array.from(document.querySelectorAll("button"))
-        .find((button) => button.textContent === "designEditor.build.run")
-        ?.click();
-    });
+    expect(document.body.textContent).toContain("Checkout");
+    await clickRun();
     expect(mocks.mutate).toHaveBeenCalledWith(
-      { designId: "d1" },
+      { designId: "d1", frameIds: ["f1"] },
       expect.any(Object),
     );
+    await close();
+  });
+
+  it("leaves out a frame that is unchecked", async () => {
+    const close = await openMenu(() => true);
+    await act(async () => {
+      document.querySelector<HTMLElement>("label")?.click();
+    });
+    await clickRun();
+    expect(mocks.mutate).not.toHaveBeenCalled();
     await close();
   });
 

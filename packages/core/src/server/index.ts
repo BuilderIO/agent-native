@@ -954,6 +954,7 @@ export {
   deleteFusionProject,
   getFusionBranchEditorUrl,
   getFusionHostingUrl,
+  getBuilderCreditUsage,
   type FusionBranchRef,
   type EnsureFusionContainerResult,
   type SendFusionMessageResult,

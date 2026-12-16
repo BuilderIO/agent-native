@@ -138,11 +138,10 @@ export default {
     loadError: "Checkliste konnte nicht geladen werden",
     retry: "Erneut versuchen",
     steps: {
-      createDesign: "Erstelle dein erstes Design",
-      useRealData: "Nutze deine echten Daten",
+      buildApp: "Erstelle deine erste App",
+      makeEdits: "Nimm deine ersten Änderungen vor",
       shareFeedback: "Für Feedback teilen",
       inviteTeammate: "Teammitglied einladen",
-      saveTemplate: "Design als Vorlage speichern",
     },
   },
   settings: {
@@ -1428,6 +1427,7 @@ export default {
       originWidth: "{{width}} px breit",
       askAgent: "Agent fragen",
       openInInteract: "In Interact öffnen",
+      buildFrame: "Dieses Frame bauen",
       refreshKeep: "Meine Änderungen behalten",
       refreshReplace: "Durch die neue Aufnahme ersetzen",
       refreshNew: "Als neuen Frame aufnehmen",
@@ -1795,6 +1795,7 @@ export default {
       justThisOneFailed: "Diese Einstellung konnte nicht geändert werden",
       run: "Build starten",
       finished: "Build abgeschlossen",
+      nothingToBuild: "Keine ausstehenden Änderungen zum Bauen",
       result:
         "{{landed}} übernommen, {{missed}} verfehlt, {{waiting}} warten auf Aktualisierung",
       files: "Geänderte Dateien: {{files}}",

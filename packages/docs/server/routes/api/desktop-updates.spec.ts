@@ -64,6 +64,54 @@ function mockProductionRelease(...assetNames: string[]) {
   );
 }
 
+const latestReleaseUrl =
+  "https://github.com/BuilderIO/agent-native-desktop-releases/releases/download/v1.4.1";
+const taggedReleaseUrl =
+  "https://github.com/BuilderIO/agent-native-desktop-releases/releases/download/v1.4.0";
+
+function ghAssets(base: string, names: string[]) {
+  return names.map((name) => ({
+    name,
+    browser_download_url: `${base}/${name}`,
+    size: 123,
+  }));
+}
+
+function mockLatestAndPinnedRelease(
+  pinnedAssetNames: string[],
+): ReturnType<typeof vi.fn> {
+  const fetchMock = vi.fn(async (input: unknown) => {
+    const url = String(input);
+    if (url.includes("/releases/tags/")) {
+      return Response.json({
+        tag_name: "v1.4.0",
+        name: "v1.4.0",
+        published_at: "2026-12-01T00:00:00Z",
+        draft: false,
+        prerelease: false,
+        assets: ghAssets(taggedReleaseUrl, pinnedAssetNames),
+      });
+    }
+    return Response.json([
+      {
+        tag_name: "v1.4.1",
+        name: "v1.4.1",
+        published_at: "2026-12-15T00:00:00Z",
+        draft: false,
+        prerelease: false,
+        assets: ghAssets(latestReleaseUrl, [
+          "Agent-Native-1.4.1-arm64.dmg",
+          "Agent-Native-1.4.1-arm64.zip",
+          "Agent-Native-1.4.1-x64.zip",
+          "latest-mac.yml",
+        ]),
+      },
+    ]);
+  });
+  vi.stubGlobal("fetch", fetchMock);
+  return fetchMock;
+}
+
 describe("desktop update asset route", () => {
   beforeEach(() => {
     resetDesktopDownloadManifestCacheForTests();
@@ -352,5 +400,61 @@ describe("desktop update asset route", () => {
       "netlify-cdn-cache-control":
         "public, durable, s-maxage=300, stale-while-revalidate=86400, stale-if-error=86400",
     });
+  });
+
+  it.each(["arm64", "x64"])(
+    "resolves the pinned v1.4.0 %s ZIP from its tagged release after latest moves on",
+    async (arch) => {
+      const fetchMock = mockLatestAndPinnedRelease([
+        "Agent-Native-1.4.0-arm64.dmg",
+        "Agent-Native-1.4.0-x64.dmg",
+        "Agent-Native-1.4.0-arm64.zip",
+        "Agent-Native-1.4.0-x64.zip",
+      ]);
+      const zip = `Agent-Native-1.4.0-${arch}.zip`;
+      const event = createEvent(zip);
+
+      await handle(event);
+
+      expect(mockSendRedirect).toHaveBeenCalledWith(
+        event,
+        `${taggedReleaseUrl}/${zip}`,
+        302,
+      );
+      expect(
+        fetchMock.mock.calls.some(([input]) =>
+          String(input).includes("/releases/tags/v1.4.0"),
+        ),
+      ).toBe(true);
+    },
+  );
+
+  it("does not substitute another architecture from the pinned release", async () => {
+    mockLatestAndPinnedRelease([
+      "Agent-Native-1.4.0-arm64.dmg",
+      "Agent-Native-1.4.0-arm64.zip",
+    ]);
+    const event = createEvent("Agent-Native-1.4.0-x64.zip");
+
+    await expect(handle(event)).resolves.toMatchObject({
+      error: { code: "desktop_update_asset_not_found" },
+    });
+    expect(event.status).toBe(404);
+    expect(mockSendRedirect).not.toHaveBeenCalled();
+  });
+
+  it("serves a ZIP in the latest release without a pinned tag fetch", async () => {
+    const fetchMock = mockLatestAndPinnedRelease([]);
+    const zip = "Agent-Native-1.4.1-arm64.zip";
+    const event = createEvent(zip);
+
+    await handle(event);
+
+    expect(mockSendRedirect).toHaveBeenCalledWith(
+      event,
+      `${latestReleaseUrl}/${zip}`,
+      302,
+    );
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });

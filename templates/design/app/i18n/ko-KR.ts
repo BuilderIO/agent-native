@@ -135,11 +135,10 @@ export default {
     loadError: "체크리스트를 불러오지 못했습니다",
     retry: "다시 시도",
     steps: {
-      createDesign: "첫 디자인 만들기",
-      useRealData: "실제 데이터 사용",
+      buildApp: "첫 앱 만들기",
+      makeEdits: "첫 편집 하기",
       shareFeedback: "피드백을 위해 공유",
       inviteTeammate: "팀원 초대",
-      saveTemplate: "디자인을 템플릿으로 저장",
     },
   },
   settings: {
@@ -1392,6 +1391,7 @@ export default {
       originWidth: "너비 {{width}}px",
       askAgent: "에이전트에게 묻기",
       openInInteract: "Interact에서 열기",
+      buildFrame: "이 프레임 빌드",
       refreshKeep: "내 편집 유지",
       refreshReplace: "새 캡처로 바꾸기",
       refreshNew: "새 프레임으로 캡처",
@@ -1753,6 +1753,7 @@ export default {
       justThisOneFailed: "이 설정을 변경하지 못했습니다",
       run: "변경 사항 빌드",
       finished: "빌드 완료",
+      nothingToBuild: "빌드할 보류 중인 변경 사항이 없습니다",
       result:
         "{{landed}}개 반영됨, {{missed}}개 누락됨, {{waiting}}개 새로 고침 대기 중",
       files: "변경된 파일: {{files}}",

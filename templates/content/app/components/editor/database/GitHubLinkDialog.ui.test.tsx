@@ -571,6 +571,9 @@ describe("GitHub link dialog", () => {
     const choice = document.querySelector("[data-github-mode-choice]");
     expect(choice?.textContent).toContain("View only");
     expect(choice?.textContent).toContain("Review before write-back");
+    expect(choice?.textContent).toContain(
+      "People edit pages here. Content's GitHub bot proposes their edits in a pull request, and each push merges with them.",
+    );
     expect(radio("review").getAttribute("aria-checked")).toBe("true");
 
     await click(button("Link 4 pages"));

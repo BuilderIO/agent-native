@@ -216,7 +216,11 @@ Notion or Builder, a shared copy of a local file, and a row of a collection
 that another source fills or a row migration is changing stay on the legacy
 writer. A page that follows a GitHub file takes it too. In a folder linked view
 only, just its folder's sync writes its body; in one linked for review, people
-and agents edit it too, and each push merges with their edits. A push that
+and agents edit it too, and each push merges with their edits. When installed,
+Content's GitHub bot proposes those edits in a pull request. Read
+`source.githubWriteBack` on `get-document` or the row's `document.source`
+in `get-content-database`. Its `pullRequest` links to the proposal and its
+`note` explains why newer edits may still be waiting. A push that
 changes the same part someone edited holds that page back with their edits;
 `resolve-github-sync-conflict` gives it the file's version instead, and the
 dropped edits stay in History. `edit-document` writes those

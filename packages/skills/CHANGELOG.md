@@ -1,5 +1,30 @@
 # @agent-native/skills
 
+## 0.4.28
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [cb91dda]
+- Updated dependencies [0bd09e7]
+- Updated dependencies [24ddf7f]
+- Updated dependencies [d036b1b]
+- Updated dependencies [c58e609]
+- Updated dependencies [6bfde0b]
+- Updated dependencies [9c5b5f8]
+- Updated dependencies [912f56a]
+- Updated dependencies [dcf1a9c]
+- Updated dependencies [a7ee769]
+- Updated dependencies [e3b4f8f]
+- Updated dependencies
+- Updated dependencies [41360c9]
+- Updated dependencies [b692ee9]
+- Updated dependencies [ac856ca]
+- Updated dependencies [3838da5]
+- Updated dependencies [2018843]
+- Updated dependencies [0c648b5]
+  - @agent-native/core@0.243.0
+
 ## 0.4.27
 
 ### Patch Changes
@@ -3238,42 +3263,5 @@
 - Updated dependencies [4071795]
 - Updated dependencies [f44279a]
   - @agent-native/core@0.176.5
-
-## 0.2.719
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [24c0a3e]
-- Updated dependencies [afea78a]
-- Updated dependencies [56404c7]
-- Updated dependencies [afea78a]
-- Updated dependencies [3e4a129]
-- Updated dependencies [9a1011e]
-- Updated dependencies [9de6cb9]
-- Updated dependencies [63dfbc8]
-- Updated dependencies [c9ed8ff]
-- Updated dependencies [3275e6f]
-- Updated dependencies [1cd665a]
-- Updated dependencies [8b060aa]
-- Updated dependencies [6d5f99a]
-- Updated dependencies [79861ce]
-- Updated dependencies [ea7c5f3]
-- Updated dependencies [0566ce9]
-- Updated dependencies [485642e]
-- Updated dependencies
-- Updated dependencies [9c047e3]
-- Updated dependencies [ee3a826]
-- Updated dependencies [5404eca]
-- Updated dependencies [a5686be]
-- Updated dependencies [5eeee8d]
-- Updated dependencies [1aad450]
-- Updated dependencies [8b393d4]
-- Updated dependencies [08aa90d]
-- Updated dependencies [d75ca12]
-- Updated dependencies [c9aa273]
-- Updated dependencies [b9fd516]
-- Updated dependencies [65abfdd]
-  - @agent-native/core@0.176.4
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

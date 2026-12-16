@@ -1,4 +1,9 @@
-import type { ActionMcpAppResourceConfig } from "../action.js";
+import type {
+  ActionMcpAppResourceConfig,
+  ActionMcpAppResultView,
+  ActionMcpAppResultViewRead,
+} from "../action.js";
+import { AGENT_NATIVE_OPEN_PATH } from "../shared/agent-sidebar-url.js";
 import {
   FETCH_TRANSPORT_CHANGED_EVENT,
   FETCH_TRANSPORT_SYMBOL_KEY,
@@ -16,6 +21,12 @@ import {
 } from "../shared/mcp-app-widget-embed.js";
 import { EXTERNAL_EMBED_WINDOW_KEY } from "../shared/route-chunk-recovery-bootstrap.js";
 import { HIDDEN_EMBED_URL } from "./embed-redaction.js";
+import {
+  RESULT_VIEW_INITIAL_HEIGHT,
+  RESULT_VIEW_MIN_HEIGHT,
+  RESULT_VIEW_SHELL_STYLE,
+  resultViewShellScript,
+} from "./result-view-shell.js";
 
 const MCP_APP_IMPORT =
   "https://esm.sh/@modelcontextprotocol/ext-apps@1.7.5/app-with-deps";
@@ -49,6 +60,27 @@ export interface EmbedAppOptions {
    * mcp-read-app-views.spec.ts).
    */
   display?: EmbedAppDisplay;
+  /** `"result"` takes `EmbedResultViewOptions` instead. */
+  source?: "app";
+}
+
+/**
+ * A view that draws the tool's own answer and never starts a sign-in: one
+ * read-only piece of the app at its own height, with one Open button.
+ */
+export interface EmbedResultViewOptions extends Omit<
+  EmbedAppOptions,
+  "source" | "display" | "embedByDefault" | "startToolName"
+> {
+  source: "result";
+  /**
+   * The app's public route that draws the answer with
+   * `@agent-native/core/client/mcp-result-view`, such as `/view/page`. It must
+   * answer signed out and hold no data of its own.
+   */
+  route: string;
+  data: ActionMcpAppResultView["data"];
+  read?: ActionMcpAppResultViewRead;
 }
 
 export type EmbedAppDisplay = "fullscreen" | "inline";
@@ -65,19 +97,51 @@ function attr(value: string | undefined): string {
 }
 
 export function embedApp(
-  options: EmbedAppOptions = {},
+  options: EmbedAppOptions | EmbedResultViewOptions = {},
 ): ActionMcpAppResourceConfig {
+  if (options.source !== "result") return embedShell(options);
+  const { source: _source, route, data, read, ...appOptions } = options;
+  if (!route.startsWith("/") || route.startsWith("//")) {
+    throw new Error(
+      `embedApp({ source: "result" }) needs an app route that starts with one "/", not "${route}".`,
+    );
+  }
+  return {
+    ...embedShell({ ...appOptions, display: "inline" }, { route, read }),
+    requiresEmbedSession: false,
+    resultView: {
+      data,
+      ...(read ? { read } : {}),
+      directoryResource: embedShell(appOptions),
+    },
+  };
+}
+
+function embedShell(
+  options: Omit<EmbedAppOptions, "source">,
+  resultView?: {
+    route: string;
+    read: ActionMcpAppResultViewRead | undefined;
+  },
+): ActionMcpAppResourceConfig {
+  const inResultView = (code: string) => (resultView ? code : "");
+  const inAppView = (code: string) => (resultView ? "" : code);
   const title = options.title ?? "Open app";
   const iframeTitle = options.iframeTitle ?? "Agent-Native app";
   const openLabel = options.openLabel ?? "Open in app";
   const startToolName = options.startToolName ?? "create_embed_session";
   const embedByDefault = options.embedByDefault !== false;
   const display = options.display ?? DEFAULT_EMBED_APP_DISPLAY;
+  const minHeight = resultView ? RESULT_VIEW_MIN_HEIGHT : 320;
   const height = Math.max(
-    320,
+    minHeight,
     Math.min(900, options.height ?? DEFAULT_MCP_APP_SHELL_HEIGHT),
   );
-  const viewportHeight = height - MCP_APP_WRAPPER_CHROME_HEIGHT;
+  const openUrlFromResult = resultView
+    ? "resultViewOpenUrlFrom(data)"
+    : "openLinkFrom(params, data)";
+  const chromeHeight = resultView ? 0 : MCP_APP_WRAPPER_CHROME_HEIGHT;
+  const viewportHeight = height - chromeHeight;
   const frameDomains = [
     MCP_APP_REQUEST_ORIGIN_CSP_SOURCE,
     ...(options.frameDomains ?? []),
@@ -96,6 +160,20 @@ export function embedApp(
       const remoteBridgeFallbackEnabled = ctx.catalogMode !== "directory";
       const fillsPane =
         display === "fullscreen" && ctx.catalogMode === "directory";
+      let resultViewScript = "";
+      if (resultView) {
+        if (!ctx.requestOrigin) {
+          throw new Error(
+            `The result view of ${ctx.actionName} needs the app's origin.`,
+          );
+        }
+        resultViewScript = resultViewShellScript({
+          src: `${ctx.requestOrigin}${ctx.basePath ?? ""}${resultView.route}`,
+          openUrl: `${ctx.requestOrigin}${ctx.basePath ?? ""}${ctx.resultView?.openPath ?? AGENT_NATIVE_OPEN_PATH}`,
+          openLabel,
+          read: ctx.resultView?.canRead === false ? undefined : resultView.read,
+        });
+      }
       return `<!doctype html>
 <html lang="en">
 <head>
@@ -132,13 +210,13 @@ export function embedApp(
     html[${MCP_APP_HOST_FILL_ATTRIBUTE}] .bar { display: none; }
     html[${MCP_APP_HOST_FILL_ATTRIBUTE}] .stage { flex: 1 1 auto; min-height: 0; }
     html[${MCP_APP_HOST_FILL_ATTRIBUTE}] iframe, html[${MCP_APP_HOST_FILL_ATTRIBUTE}] .message, html[${MCP_APP_HOST_FILL_ATTRIBUTE}] .fallback { height: 100% !important; min-height: 0; }
-  </style>
+${inResultView(RESULT_VIEW_SHELL_STYLE)}  </style>
 </head>
 <body
   data-app-title="${attr(title)}"
   data-iframe-title="${attr(iframeTitle)}"
-  data-open-label="${attr(openLabel)}"
-  data-start-tool="${attr(ctx.startToolName ?? startToolName)}"
+  data-open-label="${attr(openLabel)}"${inAppView(`
+  data-start-tool="${attr(ctx.startToolName ?? startToolName)}"`)}
   data-catalog-mode="${attr(ctx.catalogMode)}"
   data-widget-mode="${fillsPane ? "inline" : "content"}"
   data-embed-default="${embedByDefault ? "1" : "0"}"
@@ -161,13 +239,13 @@ export function embedApp(
     const stage = document.querySelector("[data-stage]");
     const titleEl = document.querySelector("[data-title-label]");
     const openButton = document.querySelector("[data-open]");
-    const displayButton = document.querySelector("[data-display]");
-    const startTool = body.dataset.startTool || "create_embed_session";
+    const displayButton = document.querySelector("[data-display]");${inAppView(`
+    const startTool = body.dataset.startTool || "create_embed_session";`)}
     const embedByDefault = body.dataset.embedDefault !== "0";
     const chatBridgeParam = ${JSON.stringify(MCP_APP_CHAT_BRIDGE_QUERY_PARAM)};
     const hiddenEmbedUrl = ${JSON.stringify(HIDDEN_EMBED_URL)};
     const defaultIntrinsicHeight = ${height};
-    const chromeHeight = ${MCP_APP_WRAPPER_CHROME_HEIGHT};
+    const chromeHeight = ${chromeHeight};
     const hostFillAttribute = ${JSON.stringify(MCP_APP_HOST_FILL_ATTRIBUTE)};
     const fillsPane = ${fillsPane};
     const paneFillMaxHeight = ${MCP_APP_PANE_FILL_MAX_HEIGHT};
@@ -206,7 +284,7 @@ export function embedApp(
     let lastFrameSrc = "";
     const appFrameDocumentState = { loadGeneration: 0 };
     let embedSessionRefreshAttempts = 0;
-    let reportedContentHeight = 0;
+    let reportedContentHeight = ${resultView ? RESULT_VIEW_INITIAL_HEIGHT : 0};
     let directoryWidgetOpenRequested = false;
     let lastHostDisplayMode = "";
 
@@ -365,7 +443,7 @@ export function embedApp(
         defaultIntrinsicHeight,
         Math.floor(nextHeight || defaultIntrinsicHeight)
       );
-      const height = Math.max(320, boundedHeight);
+      const height = Math.max(${minHeight}, boundedHeight);
       const viewportHeight = Math.max(0, height - chromeHeight);
       document.documentElement.style.setProperty("--agent-native-shell-height", height + "px");
       document.documentElement.style.setProperty("--agent-native-viewport-height", viewportHeight + "px");
@@ -508,7 +586,7 @@ export function embedApp(
         version: app && app.getHostVersion ? app.getHostVersion() : undefined
       };
     }
-
+${inAppView(`
     function appFrameTargetOrigin() {
       if (body.dataset.catalogMode !== "directory") return "*";
       const candidates = [openStartUrl, openUrl];
@@ -530,7 +608,7 @@ export function embedApp(
         (!!origin && origin === appFrameTargetOrigin())
       );
     }
-
+`)}
     function sendToAppFrame(message) {
       if (!appFrame || !appFrame.contentWindow) return;
       // ChatGPT sandboxes nested app frames to opaque origins. Only non-secret bridge data is sent here.
@@ -542,7 +620,7 @@ export function embedApp(
         window.parent.postMessage({ type: "agentNative.embeddedAppReady" }, "*");
       } catch {}
     }
-
+${inAppView(`
     function nextWrapperRequestId() {
       wrapperRequestId += 1;
       return "mcp-wrapper-" + Date.now() + "-" + wrapperRequestId;
@@ -599,7 +677,7 @@ export function embedApp(
       }
       return true;
     }
-
+`)}
     function sendHostContext() {
       sendToAppFrame({ type: "agentNative.mcpHostContext", data: hostStateForApp() });
     }
@@ -627,7 +705,7 @@ export function embedApp(
         return value;
       }
     }
-
+${inAppView(`
     function embedTicketFromStartUrl(value) {
       if (typeof value !== "string" || !value) return null;
       const url = new URL(value, window.location.href);
@@ -681,7 +759,7 @@ export function embedApp(
         ? { path: value, chrome }
         : { url: value, chrome };
     }
-
+`)}
     // The link's parsed spelling, or "" when it is not one a person may be sent to.
     function webUrl(value) {
       if (typeof value !== "string" || !value || value.length > 8192) return "";
@@ -763,7 +841,7 @@ export function embedApp(
         appConfig
       };
     }
-
+${inAppView(`
     function externalOpenUrlForAppUrl(appUrl) {
       if (openUrl) return openUrl;
       try {
@@ -806,7 +884,7 @@ export function embedApp(
       }
       document.body.appendChild(host);
     }
-
+`)}
     function installReactRefreshPreambleFallback() {
       window.__vite_plugin_react_preamble_installed__ = true;
       if (typeof window.$RefreshReg$ !== "function") {
@@ -1477,8 +1555,8 @@ export function embedApp(
       const scripts = Array.from(parsed.querySelectorAll("script"));
       copyDocumentElementAttributes(parsed.documentElement);
       importHeadChildrenWithBase(parsed.head, config.baseHref);
-      importChildren(parsed.body, document.body);
-      installExternalOpenControl(appUrl);
+      importChildren(parsed.body, document.body);${inAppView(`
+      installExternalOpenControl(appUrl);`)}
       for (const script of scripts) {
         if (isRunnableClassicScript(script)) runClassicScript(script);
       }
@@ -1523,10 +1601,10 @@ export function embedApp(
       };
     }
 
-    async function transplantAppDocument(src) {
+    async function transplantAppDocument(src) {${inAppView(`
       window[${JSON.stringify(EMBED_SESSION_RENEWAL_WINDOW_KEY)}] =
         renewTransplantedEmbedSession;
-      rememberActiveEmbedSessionTicket(src);
+      rememberActiveEmbedSessionTicket(src);`)}
       clearFrameReadyTimer();
       clearFrameLoadTimer();
       appFrame = null;
@@ -1538,7 +1616,7 @@ export function embedApp(
         redirect: "follow",
         headers: { Accept: "text/html" }
       });
-      if (!response.ok) {
+      if (!response.ok) {${inAppView(`
         if (response.status === 401 && isEmbedStartUrl(src)) {
           reportEmbedError(
             "transplant-auth",
@@ -1548,7 +1626,7 @@ export function embedApp(
           );
           refreshExpiredEmbedSession();
           return;
-        }
+        }`)}
         reportEmbedError(
           "transplant-http",
           "Embedded app returned HTTP " + response.status + ".",
@@ -1568,22 +1646,23 @@ export function embedApp(
       // resolved app route (/plans/<id>) the router can actually match.
       const appUrl = new URL(
         response.url || (source.url ? source.url.href : src),
-      );
+      );${inResultView(`
+      admitTransplantedResultView(response);`)}
       try {
         window.history.replaceState(window.history.state, "", localPathFromUrl(appUrl, false));
       } catch {}
-      await mountTransplantedHtml(html, appUrl);
-      watchPageTools();
+      await mountTransplantedHtml(html, appUrl);${inAppView(`
+      watchPageTools();`)}
       embedSessionRefreshAttempts = 0;
       notifyHostHeightRepeatedly();
     }
-
+${inAppView(`
     function wantsEmbed() {
       if (toolInput.embed === false || toolInput.embed === "false") return false;
       if (embedByDefault) return true;
       return toolInput.embed === true || toolInput.embed === "true";
     }
-
+`)}
     function renderModeSource() {
       const input = objectValue(toolInput);
       const result = objectValue(toolResultData);
@@ -1688,14 +1767,14 @@ export function embedApp(
       clearTimeout(appFrameLoadTimer);
       appFrameLoadTimer = null;
     }
-
+${inAppView(`
     function startFrameReadyTimer(frame) {
       clearFrameReadyTimer();
       appFrameReadyTimer = setTimeout(() => {
         if (!appFrameReady && appFrame === frame) renderFrameFallback();
       }, frameReadyTimeoutMs);
     }
-
+`)}
     // Best-effort telemetry sink so inline-embed failures are visible in
     // Sentry (handshake timeout, transplant fetch status/CORS, auth, CSP).
     // The shell is a sandboxed opaque-origin iframe, so it POSTs to the app's
@@ -1808,7 +1887,7 @@ export function embedApp(
         })();
       } catch {}
     }
-
+${inAppView(`
     function clearFallbackOverlay() {
       stage.querySelector("[data-fallback-overlay]")?.remove();
     }
@@ -1956,9 +2035,9 @@ export function embedApp(
       }
       await openHostLink({ url });
     }
-
-    function renderFrame(src) {
-      rememberActiveEmbedSessionTicket(src);
+`)}
+    function renderFrame(src) {${inAppView(`
+      rememberActiveEmbedSessionTicket(src);`)}
       clearFrameReadyTimer();
       clearFrameLoadTimer();
       const frame = document.createElement("iframe");
@@ -1966,8 +2045,8 @@ export function embedApp(
       frame.src = src;
       ${ctx.catalogMode === "directory" ? "" : 'frame.allow = "clipboard-read; clipboard-write";'}
       appFrame = frame;
-      appFrameReady = false;
-      notifyViewToolsChanged();
+      appFrameReady = false;${inAppView(`
+      notifyViewToolsChanged();`)}
       lastFrameSrc = src;
       appFrameDocumentState.loadGeneration += 1;
       frame.addEventListener("load", () => {
@@ -1976,7 +2055,7 @@ export function embedApp(
         clearFrameLoadTimer();
         notifyOuterMcpAppReady();
         sendFrameReadyMessages(frame);
-        startFrameReadyTimer(frame);
+        ${resultView ? "resultViewFrameLoaded" : "startFrameReadyTimer"}(frame);
       });
       frame.addEventListener("error", () => {
         if (appFrame !== frame) return;
@@ -1988,7 +2067,7 @@ export function embedApp(
         if (!appFrameReady && appFrame === frame) renderFrameFallback();
       }, frameLoadTimeoutMs);
     }
-
+${inAppView(`
     function refreshExpiredEmbedSession() {
       clearFrameReadyTimer();
       clearFrameLoadTimer();
@@ -2118,7 +2197,7 @@ export function embedApp(
       if (render.nested || render.frame === "iframe") return false;
       return true;
     }
-
+`)}
     function shouldTransplantAppDocument() {
       const render = renderModeSource();
       const mode = render.mode;
@@ -2142,7 +2221,7 @@ export function embedApp(
         return false;
       }
     }
-
+${inAppView(`
     function isChatGptSandboxHost() {
       try {
         const host = window.location.hostname || "";
@@ -2212,7 +2291,7 @@ export function embedApp(
     function nativeAppUsable() {
       return !!app && !openAiBridge;
     }
-
+`)}
     async function ensureHostAppConnected() {
       if (!app || typeof app.connect !== "function") return;
       if (!appConnectPromise) {
@@ -2230,7 +2309,7 @@ export function embedApp(
       }
       await appConnectPromise;
     }
-
+${inAppView(`
     async function updateHostModelContext(data) {
       const params = {};
       if (Array.isArray(data && data.content)) params.content = data.content;
@@ -2266,7 +2345,7 @@ export function embedApp(
       if (extraText.length) sections.push("Additional text:\\n" + extraText.join("\\n\\n"));
       return sections.filter(Boolean).join("\\n\\n");
     }
-
+`)}
     // "noopener" would hide whether the browser blocked the tab, so it's cleared
     // on the tab instead.
     function openBlankTab(url) {
@@ -2310,7 +2389,7 @@ export function embedApp(
         console.warn("[agent-native] ChatGPT rejected intrinsic height update", err);
       }
     }
-
+${inAppView(`
     function respondToAppFrame(requestId, work) {
       if (!requestId) return;
       Promise.resolve(work)
@@ -2588,7 +2667,7 @@ export function embedApp(
         respondToAppFrame(data.requestId, requestHostDisplayMode(data.mode));
       }
     });
-
+`)}
     function notifyHostHeightSoon() {
       requestAnimationFrame(() => notifyHostHeight());
     }
@@ -2604,7 +2683,7 @@ export function embedApp(
     if (window.visualViewport) {
       window.visualViewport.addEventListener("resize", notifyHostHeightSoon, { passive: true });
     }
-
+${inAppView(`
     async function launchEmbed() {
       updateDirectoryWidgetLayout();
       if (isCompactDirectoryWidget()) {
@@ -2685,7 +2764,7 @@ export function embedApp(
       }
       return await app.callServerTool({ name: startTool, arguments: args });
     }
-
+`)}
     function updateHostOpenInAppUrl() {
       if (!openAiBridge || !openUrl || typeof openAiBridge.setOpenInAppUrl !== "function") {
         return;
@@ -2700,7 +2779,7 @@ export function embedApp(
     function updateOpenButton() {
       const buttonUrl = openUrl;
       openButton.disabled = !buttonUrl;
-      openButton.textContent = body.dataset.openLabel || "Open in app";
+      openButton.textContent = body.dataset.openLabel || "Open in app";${inAppView(`
       openButton.onclick = () => {
         if (!buttonUrl) return;
         if (fillsPane) {
@@ -2708,7 +2787,7 @@ export function embedApp(
         } else {
           void openHostLink({ url: buttonUrl });
         }
-      };
+      };`)}
       updateHostOpenInAppUrl();
     }
 
@@ -2825,11 +2904,12 @@ export function embedApp(
       if (!bridge) return false;
       openAiBridge = bridge;
       toolInput = objectValue(bridge.toolInput);
-      const params = openAiToolResultParams(bridge);
+      const params = openAiToolResultParams(bridge);${inResultView(`
+      noteResultViewParams(params);`)}
       toolResponseMetadata = toolResultMeta(params);
       const data = parseToolResult(params);
       toolResultData = objectValue(data);
-      openUrl = openLinkFrom(params, data);
+      openUrl = ${openUrlFromResult};
       openStartUrl = embedStartUrlFrom(params, data);
       const openLinkLabel = objectValue(
         toolResponseMetadata["agent-native/openLink"],
@@ -2849,7 +2929,8 @@ export function embedApp(
           openLinkLabel,
           bridge.displayMode,
           bridge.theme,
-          bridge.locale
+          bridge.locale${inResultView(`,
+          ...resultViewSignature(bridge)`)}
         ]);
       } catch {
         signature = null;
@@ -2864,7 +2945,7 @@ export function embedApp(
       updateDisplayButton();
       notifyHostHeight();
       sendHostContext();
-      if (openUrl || openStartUrl) {
+      if (${resultView ? "resultViewArrived(bridge)" : "openUrl || openStartUrl"}) {
         void launchEmbed();
       } else if (!appFrame) {
         // No open URL yet — a content-less result no longer reaches the host as
@@ -2912,7 +2993,7 @@ export function embedApp(
       if (bridge && (!appFrame || openAiBridge)) syncOpenAiBridge(bridge);
     }
     window.addEventListener("openai:set_globals", onOpenAiGlobals, { passive: true });
-
+${inAppView(`
     // App tools: the host calls these on this open view, so a "filter it" or
     // "open that one" turn changes the panel in place instead of opening a new view.
     const readViewToolName = "read_view";
@@ -3151,12 +3232,12 @@ export function embedApp(
       const poll = setInterval(check, 500);
       check();
     }
-
+`)}
     function createNativeMcpAppsBridge() {
       let rpcId = 0;
       let connectPromise = null;
-      let initialized = false;
-      let toolListChangedPending = false;
+      let initialized = false;${inAppView(`
+      let toolListChangedPending = false;`)}
       let hostContext = {};
       let hostContextFields = {};
       const pendingRequests = new Map();
@@ -3258,8 +3339,8 @@ export function embedApp(
               {
                 appInfo: { name: "Agent-Native Embed", version: "1.0.0" },
                 appCapabilities: {
-                  availableDisplayModes: ["inline", "fullscreen"],
-                  tools: { listChanged: true }
+                  availableDisplayModes: ["inline", "fullscreen"]${inAppView(`,
+                  tools: { listChanged: true }`)}
                 },
                 protocolVersion: "2026-01-26"
               },
@@ -3267,11 +3348,11 @@ export function embedApp(
             );
             setHostContext(result, true);
             rpcNotify("ui/notifications/initialized", {});
-            initialized = true;
+            initialized = true;${inAppView(`
             if (toolListChangedPending) {
               toolListChangedPending = false;
               rpcNotify("notifications/tools/list_changed", {});
-            }
+            }`)}
             if (typeof nativeApp.onhostcontextchanged === "function") {
               nativeApp.onhostcontextchanged(hostContextFields);
             }
@@ -3290,11 +3371,11 @@ export function embedApp(
             name: record.name,
             arguments: objectValue(record.arguments)
           });
-        },
+        },${inAppView(`
         async updateModelContext(params) {
           await nativeApp.connect();
           return await rpcRequest("ui/update-model-context", objectValue(params));
-        },
+        },`)}
         async openLink(params) {
           const url = typeof (params && params.url) === "string" ? params.url : "";
           if (!url) return { isError: true };
@@ -3311,25 +3392,27 @@ export function embedApp(
         },
         sendSizeChanged(params) {
           if (initialized) rpcNotify("ui/notifications/size-changed", objectValue(params));
-        },
+        },${inAppView(`
         sendToolListChanged() {
           if (initialized) rpcNotify("notifications/tools/list_changed", {});
           else toolListChangedPending = true;
-        },
+        },`)}${inAppView(`
         async sendMessage(params) {
           await nativeApp.connect();
           return await rpcRequest("ui/message", objectValue(params));
-        }
+        }`)}
       };
 
       async function answerHostRequest(message) {
         let reply;
-        try {
+        try {${inResultView(`
+          if (message.method === "ui/resource-teardown") closeResultView();
+          `)}${inAppView(`
           if (message.method === "tools/list") {
             reply = { result: { tools: await listViewTools() } };
           } else if (message.method === "tools/call") {
             reply = { result: await callViewTool(message.params) };
-          } else if (message.method === "ping" || message.method === "ui/resource-teardown") {
+          } else`)} if (message.method === "ping" || message.method === "ui/resource-teardown") {
             reply = { result: {} };
           } else {
             reply = { error: { code: -32601, message: "Method not found: " + message.method } };
@@ -3388,11 +3471,12 @@ export function embedApp(
       app.ontoolinput = (params) => {
         toolInput = params.arguments || {};
       };
-      app.ontoolresult = (params) => {
+      app.ontoolresult = (params) => {${inResultView(`
+        noteResultViewParams(params);`)}
         const data = parseToolResult(params);
         toolResponseMetadata = objectValue(metadataRecord(params));
         toolResultData = objectValue(data);
-        openUrl = openLinkFrom(params, data);
+        openUrl = ${openUrlFromResult};
         openStartUrl = embedStartUrlFrom(params, data);
         updateTitle(data);
         updateDirectoryWidgetLayout();
@@ -3430,20 +3514,25 @@ export function embedApp(
       const { App } = await import("${MCP_APP_IMPORT}");
       app = new App(
         { name: "Agent-Native Embed", version: "1.0.0" },
-        { availableDisplayModes: ["inline", "fullscreen"], tools: { listChanged: true } },
+        { availableDisplayModes: ["inline", "fullscreen"]${inAppView(", tools: { listChanged: true }")} },
         { autoResize: false }
-      );
+      );${inAppView(`
       app.onlisttools = async () => ({ tools: await listViewTools() });
-      app.oncalltool = async (params) => await callViewTool(params);
+      app.oncalltool = async (params) => await callViewTool(params);`)}${inResultView(`
+      app.onteardown = async () => {
+        closeResultView();
+        return {};
+      };`)}
       appConnectPromise = null;
       app.ontoolinput = (params) => {
         toolInput = params.arguments || {};
       };
-      app.ontoolresult = (params) => {
+      app.ontoolresult = (params) => {${inResultView(`
+        noteResultViewParams(params);`)}
         const data = parseToolResult(params);
         toolResponseMetadata = objectValue(metadataRecord(params));
         toolResultData = objectValue(data);
-        openUrl = openLinkFrom(params, data);
+        openUrl = ${openUrlFromResult};
         openStartUrl = embedStartUrlFrom(params, data);
         updateTitle(data);
         updateDirectoryWidgetLayout();
@@ -3462,7 +3551,7 @@ export function embedApp(
     }`
         : ""
     }
-
+${resultViewScript}
     try {
       const nativeStartup = startNativeMcpAppsBridge();
       // ChatGPT may leave ui/initialize unanswered; the pane must not wait out

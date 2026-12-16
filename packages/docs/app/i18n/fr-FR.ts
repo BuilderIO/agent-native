@@ -48,7 +48,8 @@ const frFR = {
     tagline:
       "Partez d’applis libres et gratuites. Installez des mods de la communauté ou dites à votre agent quoi changer.",
     demo: "Installez deux mods dans FigCraft et demandez à Claude un outil pour ne modifier que le texte.",
-    steps: "Toute une boutique d’applis gratuites.",
+    steps:
+      "Toute une boutique d’applis gratuites et personnalisables à l’infini.",
     start:
       "Triez vos e-mails, planifiez votre semaine, codez ou esquissez une maquette.",
     browseAll: "Voir toutes les applications",
@@ -127,6 +128,8 @@ const frFR = {
       fontcraft: "Comparez et organisez les polices.",
       loopcraft: "Programmez des rythmes et arrangez des morceaux.",
       stencilcraft: "Dessinez des pochoirs à découper.",
+      opencode:
+        "Écrivez et modifiez du code avec le modèle d’IA de votre choix.",
       t3: "Gérez agents de programmation et projets.",
       excalidraw: "Dessinez sur un tableau blanc partagé.",
       mermaid:
@@ -2431,7 +2434,11 @@ const frFR = {
   },
   downloadPage: {
     title: "Télécharger Agent-Native",
-    body: "Essayez des applications agentiques pour les réunions, le design, les présentations, les données, la planification, l'e-mail et plus encore, le tout dans une seule application de bureau.",
+    body: "Disponible sur Mac avec puce Apple. Inscrivez-vous ci-dessous pour recevoir un e-mail dès la sortie de la version Windows ou Linux.",
+    bodyWithIntel:
+      "Disponible sur Mac avec puce Apple ou Intel. Inscrivez-vous ci-dessous pour recevoir un e-mail dès la sortie de la version Windows ou Linux.",
+    joined:
+      "Vous êtes sur la liste d’attente. Nous vous préviendrons par e-mail dès la sortie.",
     openDesktop: "Ouvrir Agent-Native",
     downloadInstaller: "Télécharger l'installateur",
     downloadStarted: "Téléchargement démarré",
@@ -2454,6 +2461,7 @@ const frFR = {
     platforms: {
       mac: {
         primary: "Télécharger pour Apple Silicon",
+        primaryIntel: "Télécharger pour Intel",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
       },

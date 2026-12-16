@@ -1,5 +1,21 @@
 # @agent-native/dispatch
 
+## 0.43.17
+
+### Patch Changes
+
+- 73fc96c: Keep custom Dispatch workspaces focused on their own apps and direct connections. Offer the desktop download from the account menu and hide public app catalogs.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [05e6b13]
+- Updated dependencies
+- Updated dependencies [6723853]
+- Updated dependencies [3838da5]
+- Updated dependencies [c58e609]
+- Updated dependencies [0c648b5]
+  - @agent-native/toolkit@0.243.0
+  - @agent-native/agentkit@0.243.0
+  - @agent-native/design-system@0.243.0
+
 ## 0.43.16
 
 ### Patch Changes
@@ -1949,15 +1965,5 @@
 - Updated dependencies
 - Updated dependencies [760d108]
   - @agent-native/toolkit@0.19.3
-
-## 0.33.1
-
-### Patch Changes
-
-- 485642e: Keep hosted Dispatch app launches inline outside Builder editor sessions.
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-- Updated dependencies [0566ce9]
-  - @agent-native/toolkit@0.19.2
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

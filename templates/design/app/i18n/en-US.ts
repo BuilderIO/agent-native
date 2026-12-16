@@ -65,11 +65,10 @@ export default {
     loadError: "Couldn't load your checklist",
     retry: "Retry",
     steps: {
-      createDesign: "Create your first design",
-      useRealData: "Use your real data",
+      buildApp: "Build your first app",
+      makeEdits: "Make your first edits",
       shareFeedback: "Share for feedback",
       inviteTeammate: "Invite a teammate",
-      saveTemplate: "Save a design as a template",
     },
   },
   settings: {
@@ -1334,6 +1333,7 @@ export default {
       originWidth: "{{width}} px wide",
       askAgent: "Ask the agent",
       openInInteract: "Open in Interact",
+      buildFrame: "Build this frame",
       refreshKeep: "Keep my edits",
       refreshReplace: "Replace with the new capture",
       refreshNew: "Capture as a new frame",
@@ -1696,6 +1696,7 @@ export default {
       justThisOneFailed: "Couldn't change this setting",
       run: "Build changes",
       finished: "Build finished",
+      nothingToBuild: "No pending changes to build",
       result:
         "{{landed}} landed, {{missed}} missed, {{waiting}} waiting for refresh",
       files: "Changed files: {{files}}",

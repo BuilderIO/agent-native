@@ -130,11 +130,10 @@ export default {
     loadError: "無法載入清單",
     retry: "重試",
     steps: {
-      createDesign: "建立你的第一個設計",
-      useRealData: "使用你的真實資料",
+      buildApp: "建立你的第一個應用程式",
+      makeEdits: "進行首次編輯",
       shareFeedback: "分享以取得意見回饋",
       inviteTeammate: "邀請隊友",
-      saveTemplate: "將設計儲存為範本",
     },
   },
   settings: {
@@ -1570,6 +1569,7 @@ export default {
       originWidth: "寬 {{width}} px",
       askAgent: "詢問代理程式",
       openInInteract: "在 Interact 中開啟",
+      buildFrame: "建置此畫框",
       refreshKeep: "保留我的編輯",
       refreshReplace: "以新擷取內容取代",
       refreshNew: "擷取為新畫面",
@@ -1927,6 +1927,7 @@ export default {
       justThisOneFailed: "無法變更此設定",
       run: "建置變更",
       finished: "建置完成",
+      nothingToBuild: "沒有待建置的變更",
       result:
         "{{landed}} 項已生效，{{missed}} 項未生效，{{waiting}} 項等待重新整理",
       files: "已變更的檔案：{{files}}",

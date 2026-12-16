@@ -45,7 +45,7 @@ const messages = {
     title: "為每個人量身打造的應用程式。",
     tagline: "從免費開源應用程式開始。安裝社群模組，或告訴代理你想怎麼改。",
     demo: "安裝兩個 FigCraft 模組，再請 Claude 加入只編輯文字的工具。",
-    steps: "探索商店裡的免費應用程式。",
+    steps: "整間商店的免費應用程式，都能隨心自訂。",
     start: "整理收件匣、規劃一週、撰寫程式碼或繪製設計草圖。",
     browseAll: "瀏覽所有應用程式",
     mods: "免費模組",
@@ -118,6 +118,7 @@ const messages = {
       fontcraft: "比較和管理字型。",
       loopcraft: "編排節拍和歌曲。",
       stencilcraft: "設計切割範本。",
+      opencode: "用你選擇的 AI 模型撰寫與編輯程式碼。",
       t3: "管理程式設計代理和專案。",
       excalidraw: "在共用白板上繪圖。",
       mermaid: "將文字轉換成流程圖和循序圖。",
@@ -2309,7 +2310,10 @@ const messages = {
   },
   downloadPage: {
     title: "下載 Agent-Native",
-    body: "試用適用於會議、設計、簡報、資料、排程、郵件等場景的智能體應用程式，全部整合在一個桌面應用程式中。",
+    body: "目前支援搭載 Apple 晶片的 Mac。加入下方的 Windows 或 Linux 候補名單，版本推出時我們會以電子郵件通知你。",
+    bodyWithIntel:
+      "目前支援搭載 Apple 晶片或 Intel 晶片的 Mac。加入下方的 Windows 或 Linux 候補名單，版本推出時我們會以電子郵件通知你。",
+    joined: "已加入候補名單。版本推出時我們會以電子郵件通知你。",
     openDesktop: "開啟 Agent-Native",
     downloadInstaller: "下載安裝程式",
     downloadStarted: "已開始下載",
@@ -2332,6 +2336,7 @@ const messages = {
     platforms: {
       mac: {
         primary: "下載 Apple Silicon 版本",
+        primaryIntel: "下載 Intel 版本",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
       },

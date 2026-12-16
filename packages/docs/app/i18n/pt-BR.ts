@@ -48,7 +48,8 @@ const ptBR = {
     tagline:
       "Comece com apps gratuitos de código aberto. Instale mods da comunidade ou diga ao agente o que mudar.",
     demo: "Instale dois mods no FigCraft e peça ao Claude uma ferramenta para editar só o texto.",
-    steps: "Uma loja cheia de apps gratuitos.",
+    steps:
+      "Uma loja cheia de apps gratuitos que você pode personalizar sem limites.",
     start:
       "Organize a caixa de entrada, planeje a semana, programe ou esboce um design.",
     browseAll: "Ver todos os aplicativos",
@@ -125,6 +126,7 @@ const ptBR = {
       fontcraft: "Compare e organize fontes.",
       loopcraft: "Programe batidas e arranje músicas.",
       stencilcraft: "Crie moldes para corte.",
+      opencode: "Escreva e edite código com o modelo de IA que preferir.",
       t3: "Gerencie agentes de programação e projetos.",
       excalidraw: "Desenhe em um quadro compartilhado.",
       mermaid: "Transforme texto em fluxogramas e diagramas de sequência.",
@@ -2408,7 +2410,11 @@ const ptBR = {
   },
   downloadPage: {
     title: "Baixar Agent-Native",
-    body: "Experimente apps agênticos para reuniões, design, apresentações, dados, agendamento, e-mail e muito mais, tudo em um único app de desktop.",
+    body: "Disponível para Mac com chip da Apple. Entre na lista de espera do Windows ou Linux abaixo para receber um e-mail quando sua versão estiver pronta.",
+    bodyWithIntel:
+      "Disponível para Mac com chip da Apple ou Intel. Entre na lista de espera do Windows ou Linux abaixo para receber um e-mail quando sua versão estiver pronta.",
+    joined:
+      "Você está na lista de espera. Avisaremos por e-mail quando estiver disponível.",
     openDesktop: "Abrir Agent-Native",
     downloadInstaller: "Baixar instalador",
     downloadStarted: "Download iniciado",
@@ -2431,6 +2437,7 @@ const ptBR = {
     platforms: {
       mac: {
         primary: "Baixar para Apple Silicon",
+        primaryIntel: "Baixar para Intel",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
       },
