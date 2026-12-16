@@ -280,9 +280,8 @@ function batchChunks(chunks: readonly Chunk[]): Chunk[][] {
   const batches: Chunk[][] = [];
   let characters = 0;
   for (const chunk of chunks) {
-    const batch = batches[batches.length - 1];
+    const batch = batches.at(-1);
     if (
-      // oxlint-disable-next-line typescript/no-unnecessary-condition -- toolkit tsconfig does not enable noUncheckedIndexedAccess, so the type hides a value that is undefined at runtime
       !batch ||
       batch.length >= QUESTIONS_PER_BATCH ||
       characters + chunk.text.length > CHARACTERS_PER_BATCH
@@ -423,8 +422,7 @@ export async function visibleDemoModeItems(
   for (const index of recalled)
     if (cached.get(versions.get(index) ?? "") === false) shown.add(index);
   for (const index of markedHidden) {
-    const itemId = items[index]?.id;
-    // oxlint-disable-next-line typescript/no-unnecessary-condition -- toolkit tsconfig does not enable noUncheckedIndexedAccess, so the type hides a value that is undefined at runtime
+    const itemId = items.at(index)?.id;
     if (itemId !== undefined) remember(versions.get(index), itemId, true);
   }
   const pending: typeof asked = [];
@@ -456,8 +454,11 @@ export async function visibleDemoModeItems(
     Array.from(
       { length: Math.min(input.concurrency ?? 6, batches.length) },
       async () => {
-        // oxlint-disable-next-line typescript/no-unnecessary-condition -- toolkit tsconfig does not enable noUncheckedIndexedAccess, so the type hides a value that is undefined at runtime
-        for (let batch = batches[next++]; batch; batch = batches[next++]) {
+        for (
+          let batch = batches.at(next++);
+          batch;
+          batch = batches.at(next++)
+        ) {
           const remaining = deadline - Date.now();
           if (remaining < MIN_DECISION_MS) return;
           for (const [name, hidden] of await decideBatch(
