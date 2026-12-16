@@ -49,7 +49,7 @@
     "build": "tsc && tsc-alias --resolve-full-paths",
     "dev": "tsc --watch & tsc-alias --watch --resolve-full-paths",
     "typecheck": "tsgo --noEmit",
-    "//": "oracle-change: --dir src makes explicit shard files the only ones that run; passWithNoTests is unchanged",
+    "//": "// oracle-change: --dir src makes explicit shard files the only ones that run; passWithNoTests is unchanged",
     "test": "vitest --run --dir src --passWithNoTests",
     "prepack": "npm run build",
     "prepublishOnly": "npm run build"
