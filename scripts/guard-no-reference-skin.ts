@@ -54,7 +54,9 @@ function readCandidateFiles(): ReferenceSkinFile[] {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (existsSync("PUBLIC_PIN")) {
-    console.log("guard:no-reference-skin: skipped in the private overlay checkout");
+    console.log(
+      "guard:no-reference-skin: skipped in the private overlay checkout",
+    );
     process.exit(0);
   }
   const violations = findReferenceSkinViolations(readCandidateFiles());

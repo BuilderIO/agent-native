@@ -8,8 +8,14 @@ describe("no reference skin guard", () => {
       findReferenceSkinViolations([
         { path: "templates/x/app/skins/reference/theme.css", text: "" },
         { path: "templates/x/app/a.ts", text: 'import "@/skins/reference/a"' },
-        { path: "templates/x/vite.config.ts", text: "import './reference-skin.ts'" },
-        { path: "templates/x/b.ts", text: "AGENT_NATIVE_INCLUDE_REFERENCE_SKIN" },
+        {
+          path: "templates/x/vite.config.ts",
+          text: "import './reference-skin.ts'",
+        },
+        {
+          path: "templates/x/b.ts",
+          text: "AGENT_NATIVE_INCLUDE_REFERENCE_SKIN",
+        },
       ]),
     ).toEqual([
       "templates/x/app/skins/reference/theme.css",
