@@ -2364,6 +2364,7 @@ const koKR = {
     },
   },
   downloadPage: {
+    getNotified: "알림 받기",
     title: "Agent-Native 다운로드",
     body: "Apple Silicon이 탑재된 Mac에서 사용할 수 있습니다. 아래에서 Windows 또는 Linux 대기자 명단에 등록하면 출시 시 이메일로 알려드립니다.",
     bodyWithIntel:

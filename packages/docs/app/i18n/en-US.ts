@@ -2380,6 +2380,7 @@ const enUS = {
     },
   },
   downloadPage: {
+    getNotified: "Get notified",
     title: "Download Agent-Native",
     body: "Available for Mac with Apple silicon. Join the Windows or Linux waitlist below to get an email when your version is ready.",
     bodyWithIntel:

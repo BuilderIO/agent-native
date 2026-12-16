@@ -2309,6 +2309,7 @@ const messages = {
     },
   },
   downloadPage: {
+    getNotified: "接收通知",
     title: "下載 Agent-Native",
     body: "目前支援搭載 Apple 晶片的 Mac。加入下方的 Windows 或 Linux 候補名單，版本推出時我們會以電子郵件通知你。",
     bodyWithIntel:

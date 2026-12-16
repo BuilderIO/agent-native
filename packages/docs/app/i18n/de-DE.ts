@@ -2422,6 +2422,7 @@ const deDE = {
     },
   },
   downloadPage: {
+    getNotified: "Benachrichtigen lassen",
     title: "Agent-Native herunterladen",
     body: "Verfügbar für Macs mit Apple Chip. Trag dich unten für Windows oder Linux ein, um zum Start eine E-Mail zu erhalten.",
     bodyWithIntel:

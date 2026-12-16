@@ -2409,6 +2409,7 @@ const ptBR = {
     },
   },
   downloadPage: {
+    getNotified: "Receber aviso",
     title: "Baixar Agent-Native",
     body: "Disponível para Mac com chip da Apple. Entre na lista de espera do Windows ou Linux abaixo para receber um e-mail quando sua versão estiver pronta.",
     bodyWithIntel:
