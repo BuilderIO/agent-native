@@ -106,8 +106,8 @@ describe("starter tool availability", () => {
   });
 });
 
-describe("namespaced action discovery", () => {
-  it("names actions in a subfolder with the folder as a prefix", () => {
+void describe("namespaced action discovery", () => {
+  void it("names actions in a subfolder with the folder as a prefix", () => {
     const root = mkdtempSync(path.join(tmpdir(), "agent-chat-context-"));
     try {
       const pluginDir = path.join(root, "templates/example/server/plugins");
