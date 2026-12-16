@@ -168,10 +168,19 @@ function frameworkActionNames(repoRoot: string): Set<string> {
   return names;
 }
 
-function collectActionNames(dir: string, names: Set<string>): void {
+function collectActionNames(
+  dir: string,
+  names: Set<string>,
+  prefix = "",
+): void {
   if (!existsSync(dir)) return;
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    if (entry.isDirectory()) continue;
+    if (entry.isDirectory()) {
+      if (prefix === "" && !entry.name.startsWith("_")) {
+        collectActionNames(path.join(dir, entry.name), names, `${entry.name}-`);
+      }
+      continue;
+    }
     if (
       !/\.(?:ts|tsx)$/.test(entry.name) ||
       /\.(?:spec|test)\.(?:ts|tsx)$/.test(entry.name)
@@ -179,8 +188,9 @@ function collectActionNames(dir: string, names: Set<string>): void {
       continue;
     }
     if (entry.name.startsWith("_")) continue;
-    const name = entry.name.replace(/\.(?:ts|tsx)$/, "");
-    if (ACTION_DISCOVERY_SKIP_FILES.has(name)) continue;
+    const baseName = entry.name.replace(/\.(?:ts|tsx)$/, "");
+    const name = `${prefix}${baseName}`;
+    if (ACTION_DISCOVERY_SKIP_FILES.has(baseName)) continue;
     const source = readFileSync(path.join(dir, entry.name), "utf8");
     const isActionSource =
       source.includes("defineAction") ||

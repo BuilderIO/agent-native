@@ -4,9 +4,9 @@ const INBOX_SNIPPET_SCRUB_BATCH_SIZE = 256;
 
 async function scrubInboxSnippets(exec: DbExec): Promise<void> {
   while (true) {
-    // guard:allow-unbounded-read - the CTE is bounded by its own WHERE and LIMIT.
     // raw-sql-ok: the only interpolated value is the module constant above.
     const result = await exec.execute({
+      // guard:allow-unbounded-read - the CTE is bounded by its own WHERE and LIMIT.
       sql: `WITH batch AS (
         SELECT ctid FROM mail2_inbox_threads
         WHERE snippet <> ''

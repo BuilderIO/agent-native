@@ -106,6 +106,37 @@ describe("starter tool availability", () => {
   });
 });
 
+describe("namespaced action discovery", () => {
+  it("names actions in a subfolder with the folder as a prefix", () => {
+    const root = mkdtempSync(path.join(tmpdir(), "agent-chat-context-"));
+    try {
+      const pluginDir = path.join(root, "templates/example/server/plugins");
+      const nestedDir = path.join(root, "templates/example/actions/mods");
+      mkdirSync(path.join(root, "packages/core/src"), { recursive: true });
+      mkdirSync(pluginDir, { recursive: true });
+      mkdirSync(nestedDir, { recursive: true });
+      writeFileSync(
+        path.join(root, "packages/core/src/framework-tools.ts"),
+        "",
+      );
+      writeFileSync(
+        path.join(nestedDir, "create-draft.ts"),
+        "defineAction({})",
+      );
+      writeFileSync(
+        path.join(pluginDir, "agent-chat.ts"),
+        'createAgentChatPlugin({ initialToolNames: ["mods-create-draft", "create-draft"] });',
+      );
+
+      const { errors } = checkAgentChatContextPolicies(root);
+      assert.equal(errors.length, 1);
+      assert.match(errors[0] ?? "", /"create-draft"/);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+});
+
 describe("agent instruction size guard", () => {
   const repoRoot = path.resolve(import.meta.dirname, "..");
 
