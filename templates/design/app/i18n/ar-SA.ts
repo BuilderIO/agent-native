@@ -3468,9 +3468,14 @@ export default {
   fusionApp: {
     banner: {
       starting: "جارٍ تشغيل تطبيقك…",
-      building: "جارٍ إنشاء تطبيقك…",
       buildFailed: "تعذّر إنشاء تطبيقك",
       retry: "إعادة المحاولة",
+    },
+    setup: {
+      title: "جارٍ إعداد تطبيقك",
+      project: "جارٍ إعداد مشروعك",
+      install: "جارٍ تثبيت ما يحتاجه",
+      start: "جارٍ تشغيل تطبيقك",
     },
     menu: {
       previewOrPublish: "معاينة التطبيق أو نشره",

@@ -155,6 +155,7 @@ import {
 import { CanvasRulers, type CanvasRulersHandle } from "./CanvasRulers";
 import { ANIMATION_PAUSE_BRIDGE_SCRIPT } from "./design-canvas/animation-pause";
 import {
+  canvasImageProxyOrigin,
   withCanvasImageBootstrap,
   withCanvasRenderSources,
 } from "./design-canvas/canvas-image-sources";
@@ -4557,7 +4558,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
           ).find((iframe) => iframe.contentWindow === event.source)
         : undefined;
       if (!sourcePreviewIframe) return;
-      restoreCanvasImageUrlsInMessage(event.data, window.location.origin);
+      restoreCanvasImageUrlsInMessage(event.data, canvasImageProxyOrigin());
       if (event.data.type === "agent-native:cross-screen-modifier-snapshot") {
         const requestId = event.data.requestId;
         const pending =

@@ -10166,6 +10166,99 @@ describe("server/auth", () => {
       ).resolves.toBeNull();
     });
 
+    it("keeps normal sign-in separate and binds review callbacks to the opted-in QA login", async () => {
+      vi.stubEnv("GOOGLE_SIGN_IN_CLIENT_ID", "normal");
+      vi.stubEnv("GOOGLE_SIGN_IN_CLIENT_SECRET", "normal-test");
+      vi.stubEnv("BETTER_AUTH_SECRET", "test-state-key");
+      vi.stubEnv("GOOGLE_VERIFICATION_EMAIL", cookieOwner);
+      vi.stubEnv("GOOGLE_VERIFICATION_ORIGIN", "https://example.test");
+      vi.stubEnv("GOOGLE_VERIFICATION_CLIENT_ID", "review");
+      vi.stubEnv("GOOGLE_VERIFICATION_CLIENT_SECRET", "review-test");
+      vi.stubEnv("GOOGLE_VERIFICATION_MODE", "workspace");
+      const { autoMountAuth } = await import("./auth.js");
+      const app = createMockApp();
+      await autoMountAuth(app);
+      const route = (path: string) =>
+        app.use.mock.calls.find(
+          (call: unknown[]) => call[0] === "/_agent-native/google/" + path,
+        )?.[1];
+      const headers = {
+        host: "example.test",
+        "x-forwarded-proto": "https",
+        cookie: "__Secure-an.session_token=cookie%2Flogin",
+      };
+      const start = (query: Record<string, string>) =>
+        route("auth-url")(
+          createMockEvent({
+            headers,
+            path: "/_agent-native/google/auth-url",
+            query,
+          }),
+        );
+      expect(new URL((await start({})).url).searchParams.get("client_id")).toBe(
+        "normal",
+      );
+      expect((await start({ verification: "1" })).status).toBe(403);
+      const login = {
+        user: { id: "cookie-user", email: cookieOwner, emailVerified: true },
+        session: { token: "cookie/login" },
+      };
+      getSessionApi.mockResolvedValue(login);
+      const result = await start({ verification: "1" });
+      expect(result.status).toBe(302);
+      const params = new URL(result.headers.get("location")).searchParams;
+      expect(params.get("client_id")).toBe("review");
+      expect(params.get("access_type")).toBe("online");
+      const state = params.get("state");
+      if (!state) throw new Error("Missing verification state");
+      const callback = () =>
+        route("callback")(
+          createMockEvent({
+            headers,
+            path: "/_agent-native/google/callback",
+            query: { state, code: "test-code" },
+          }),
+        );
+      const request = vi
+        .spyOn(globalThis, "fetch")
+        .mockClear()
+        .mockRejectedValue(new Error("Unexpected fetch"));
+      try {
+        getSessionApi.mockResolvedValue({
+          ...login,
+          session: { token: "other" },
+        });
+        expect((await callback()).status).toBe(403);
+        expect(request).not.toHaveBeenCalled();
+        getSessionApi.mockResolvedValue(login);
+        for (const email of [credentialOwner, cookieOwner]) {
+          request
+            .mockResolvedValueOnce(
+              Response.json({
+                access_token: "synthetic",
+                scope: params.get("scope"),
+                expires_in: 3600,
+              }),
+            )
+            .mockResolvedValueOnce(
+              Response.json({ email, verified_email: true }),
+            );
+          const response = await callback();
+          expect(response.status).toBe(email === cookieOwner ? 303 : 403);
+          expect(response.headers.has("set-cookie")).toBe(
+            email === cookieOwner,
+          );
+        }
+        expect(
+          new URLSearchParams(String(request.mock.calls[0][1]?.body)).get(
+            "client_id",
+          ),
+        ).toBe("review");
+      } finally {
+        request.mockRestore();
+      }
+    });
+
     it("reads only the Better Auth cookie even when a bearer and embed identity are present", async () => {
       getSessionApi.mockImplementation(
         async ({ headers }: { headers: Headers }) => {

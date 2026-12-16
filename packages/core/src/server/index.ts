@@ -115,6 +115,8 @@ export {
   recordBuilderSignupBinding,
   getSession,
   getBrowserCookieSession,
+  startGoogleVerification,
+  completeGoogleVerification,
   isSessionResolutionUnavailable,
   getMcpOAuthBearerSession,
   logout,

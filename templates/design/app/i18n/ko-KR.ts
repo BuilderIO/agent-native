@@ -3408,9 +3408,14 @@ export default {
   fusionApp: {
     banner: {
       starting: "앱을 시작하는 중…",
-      building: "앱을 빌드하는 중…",
       buildFailed: "앱을 빌드하지 못했습니다",
       retry: "다시 시도",
+    },
+    setup: {
+      title: "앱을 설정하는 중",
+      project: "프로젝트 준비 중",
+      install: "필요한 항목 설치 중",
+      start: "앱 시작 중",
     },
     menu: {
       previewOrPublish: "앱 미리 보기 또는 게시",

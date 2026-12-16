@@ -1240,19 +1240,21 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     });
     var next = document.createElement("head");
     next.innerHTML = nextSourceHtml || "";
-    var present: Record<string, number> = {};
+    var present: Record<string, Element[] | undefined> = {};
     Array.prototype.forEach.call(
       document.head.children,
       function (node: Element) {
         var key = node.outerHTML;
-        present[key] = (present[key] || 0) + 1;
+        (present[key] || (present[key] = [])).push(node);
       },
     );
-    var anchor = document.head.firstChild;
+    // Insert after the previous source node so later CSS keeps winning the cascade.
+    var cursor: Node | null = null;
     Array.prototype.slice.call(next.children).forEach(function (node: Element) {
       var key = node.outerHTML;
-      if (present[key]) {
-        present[key] -= 1;
+      var match = present[key] && present[key].shift();
+      if (match) {
+        cursor = match;
         return;
       }
       var signature =
@@ -1260,13 +1262,18 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       if (signature) {
         var existing = findHeadNodeBySignature(signature);
         if (existing) {
-          var nextAnchor = existing.nextSibling;
-          document.head.replaceChild(document.importNode(node, true), existing);
-          if (anchor === existing) anchor = nextAnchor;
+          var replacement = document.importNode(node, true);
+          document.head.replaceChild(replacement, existing);
+          cursor = replacement;
           return;
         }
       }
-      document.head.insertBefore(document.importNode(node, true), anchor);
+      var inserted = document.importNode(node, true);
+      document.head.insertBefore(
+        inserted,
+        cursor ? (cursor as Node).nextSibling : document.head.firstChild,
+      );
+      cursor = inserted;
     });
     scheduleScreenRootStyleSnapshot();
   }
