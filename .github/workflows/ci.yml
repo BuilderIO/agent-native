@@ -2154,6 +2154,7 @@ jobs:
       packages: read
     env:
       DATABASE_URL: postgresql://postgres@127.0.0.1:5432/agent_native_build
+      DOCS_PRERENDER_SAMPLE_EVERY: "20"
     services:
       postgres:
         image: ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine
