@@ -126,6 +126,9 @@ const COMBOBOX_ATTRIBUTES = [
 
 export interface ReviewComposerEditorProps {
   trackChips?: boolean;
+  resolvePastedMention?:
+    | ((id: string) => ReviewMention | undefined)
+    | undefined;
   preserveMarkdown?: boolean;
   initialCaret?: "start" | "end" | undefined;
   value: string;
@@ -156,6 +159,7 @@ export interface ReviewComposerEditorProps {
 export const ReviewComposerEditor = forwardRef(function ReviewComposerEditor(
   {
     trackChips = false,
+    resolvePastedMention,
     preserveMarkdown = false,
     initialCaret,
     value,
@@ -178,6 +182,7 @@ export const ReviewComposerEditor = forwardRef(function ReviewComposerEditor(
   const latest = useRef({
     placeholder,
     mentions,
+    resolvePastedMention,
     onTextChange,
     onCaretChange,
     onSelectionChange,
@@ -188,6 +193,7 @@ export const ReviewComposerEditor = forwardRef(function ReviewComposerEditor(
   latest.current = {
     placeholder,
     mentions,
+    resolvePastedMention,
     onTextChange,
     onCaretChange,
     onSelectionChange,
@@ -382,6 +388,7 @@ export const ReviewComposerEditor = forwardRef(function ReviewComposerEditor(
               slice,
               view.state.schema,
               latest.current.mentions,
+              latest.current.resolvePastedMention,
             )
           : slice,
       clipboardTextParser: (text, _context, plain, view) => {
@@ -787,17 +794,28 @@ function resolvePastedChips(
   slice: Slice,
   schema: Schema,
   mentions: readonly ReviewMention[],
+  resolveMention: ((id: string) => ReviewMention | undefined) | undefined,
 ) {
-  const known = new Map(mentions.map(({ id, label }) => [id, label]));
+  const known = new Map(mentions.map((mention) => [mention.id, mention]));
   const resolve = (fragment: Fragment): Fragment => {
     const nodes: ProseMirrorNode[] = [];
     fragment.forEach((node) => {
+      const id: unknown = node.attrs.id;
       if (
         node.type.name === REVIEW_MENTION_NODE_NAME &&
-        node.attrs.id &&
-        known.get(node.attrs.id) !== node.attrs.label
+        typeof id === "string" &&
+        id
       ) {
-        nodes.push(schema.text(reviewMentionLeafText(node), node.marks));
+        const mention = resolveMention ? resolveMention(id) : known.get(id);
+        nodes.push(
+          mention && mention.id === id && mention.label === node.attrs.label
+            ? node.type.create(
+                { id, label: mention.label, email: mention.email ?? null },
+                null,
+                node.marks,
+              )
+            : schema.text(reviewMentionLeafText(node), node.marks),
+        );
       } else {
         nodes.push(node.isLeaf ? node : node.copy(resolve(node.content)));
       }

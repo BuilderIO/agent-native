@@ -1170,6 +1170,10 @@ export const CommentComposer = forwardRef<
         commentToolsEnd={toolbar}
         attachments={imageStrip}
         mentionTracking="chips"
+        resolvePastedMention={(id) => {
+          const reference = agents.current.get(id);
+          return reference && reviewChip(reference);
+        }}
         preserveMarkdown={editing}
         mentionOptions={members.map((member) => ({
           label: mentionLabel(member),

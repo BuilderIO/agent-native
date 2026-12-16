@@ -28,11 +28,14 @@ export function serializeReviewComposerDoc(
   return (content.content ?? [])
     .map((line) =>
       (line.content ?? [])
-        .map((child) =>
-          child.type === REVIEW_MENTION_NODE_NAME
-            ? `@${String(child.attrs?.label)}`
-            : (child.text ?? ""),
-        )
+        .map((child) => {
+          if (child.type !== REVIEW_MENTION_NODE_NAME) return child.text ?? "";
+          if (!child.attrs?.mailto) return `@${String(child.attrs?.label)}`;
+          return commentDocToMarkdown({
+            type: "doc",
+            content: [{ type: "paragraph", content: [child] }],
+          });
+        })
         .join(""),
     )
     .join("\n");

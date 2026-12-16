@@ -108,6 +108,9 @@ export interface ReviewCommentComposerProps {
   onSubmit: (resolutionTarget: ReviewResolutionTarget) => void;
   mentions?: readonly CommentMentionCandidate[] | undefined;
   mentionTracking?: "list" | "chips";
+  resolvePastedMention?:
+    | ((id: string) => ReviewMention | undefined)
+    | undefined;
   preserveMarkdown?: boolean;
   onMentionsChange?: ((mentions: ReviewMention[]) => void) | undefined;
   mentionOptions?: readonly ReviewMentionOption[] | undefined;
@@ -212,6 +215,7 @@ export function ReviewCommentComposer({
   onSubmit,
   mentions = [],
   mentionTracking = "list",
+  resolvePastedMention,
   preserveMarkdown = false,
   onMentionsChange,
   mentionOptions = [],
@@ -687,6 +691,7 @@ export function ReviewCommentComposer({
               <ReviewMentionAttributes.Provider value={mentionAttributes}>
                 <ReviewComposerEditor
                   trackChips={mentionTracking === "chips"}
+                  resolvePastedMention={resolvePastedMention}
                   preserveMarkdown={preserveMarkdown}
                   initialCaret={initialCaret}
                   ref={editorRef}

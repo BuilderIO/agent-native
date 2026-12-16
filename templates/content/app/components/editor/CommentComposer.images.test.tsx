@@ -109,16 +109,14 @@ describe("CommentComposer images", () => {
       );
     });
 
-  it("edits a sentence without losing Markdown images, checklist state, tables or recipients", async () => {
-    const body =
-      "Before @Sam\n\n![chart](https://example.com/chart.png)\n\n- [x] done\n- [ ] open\n\n| A | B |\n| --- | --- |\n| 1 | 2 |";
-    const sam = { name: "Sam", email: "sam@example.com" };
-    function EditSource() {
+  async function renderEdit(body: string, recipients: MentionEntry[]) {
+    function EditDraft() {
       const [text, setText] = useState(body);
-      const [entries, setEntries] = useState<MentionEntry[]>([sam]);
+      const [entries, setEntries] = useState(recipients);
       return (
         <TestCommentComposer
           editing
+          t3Agents={false}
           value={text}
           onChange={setText}
           onSubmit={() => submit(text, entries)}
@@ -127,7 +125,63 @@ describe("CommentComposer images", () => {
         />
       );
     }
-    await act(async () => root.render(<EditSource />));
+    await act(async () => root.render(<EditDraft />));
+  }
+
+  async function clipboard(type: "cut" | "paste", clipboardData: DataTransfer) {
+    await act(async () => {
+      editor().dispatchEvent(
+        new ClipboardEvent(type, {
+          clipboardData,
+          bubbles: true,
+          cancelable: true,
+        }),
+      );
+    });
+  }
+
+  it("pastes a mail link into Markdown source without redirecting a namesake", async () => {
+    const sam = { name: "Sam", email: "second@example.com" };
+    const body = " and @Sam\n\n- [x] done";
+    await renderEdit(body, [sam]);
+    await setRichEditorSelection(editor(), 0, 0);
+    const data = new DataTransfer();
+    data.setData(
+      "text/html",
+      '<p><span data-review-mention label="Sam" email="first@example.com" mailto="first%40example.com"></span></p>',
+    );
+    await clipboard("paste", data);
+    await pressEnter();
+    expect(submit).toHaveBeenCalledWith(
+      "@[Sam](mailto:first%40example.com)" + body,
+      [sam],
+    );
+  });
+
+  it("keeps the thread when the only T3 chip is cut and pasted back", async () => {
+    const agent = {
+      kind: "agent" as const,
+      name: "Sam",
+      model: "codex",
+      engine: "t3-code",
+      thread: "existing",
+    };
+    await renderEdit("@Sam please review", [agent]);
+    await setRichEditorSelection(editor(), 0, 1);
+    const data = new DataTransfer();
+    await clipboard("cut", data);
+    expect(data.getData("text/html")).toContain("data-review-mention");
+    expect(container.querySelector("[data-review-mention-chip]")).toBeNull();
+    await clipboard("paste", data);
+    await pressEnter();
+    expect(submit).toHaveBeenCalledWith("@Sam please review", [agent]);
+  });
+
+  it("edits a sentence without losing Markdown images, checklist state, tables or recipients", async () => {
+    const body =
+      "Before @Sam\n\n![chart](https://example.com/chart.png)\n\n- [x] done\n- [ ] open\n\n| A | B |\n| --- | --- |\n| 1 | 2 |";
+    const sam = { name: "Sam", email: "sam@example.com" };
+    await renderEdit(body, [sam]);
     await setRichEditorSelection(editor(), 0, 6);
     await typeRichEditorText(editor(), "After");
     await pressEnter();
