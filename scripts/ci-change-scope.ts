@@ -855,20 +855,22 @@ const CORE_INTEGRATION_TEST_FILES = new Set([
 // Every first-party template the cold-request query budget builds and
 // measures. A template change measures only that template; anything the
 // templates share measures all of them.
+// The four slowest builds come first: shards are dealt round-robin by index, so
+// each shard gets exactly one of them instead of analytics+design+mail sharing one.
 export const QUERY_BUDGET_APPS = [
   "analytics",
+  "design",
+  "content",
+  "mail",
   "assets",
   "brain",
   "calendar",
   "chat",
   "clips",
-  "content",
   "crm",
-  "design",
   "dispatch",
   "factory",
   "forms",
-  "mail",
   "plan",
   "slides",
   "tasks",

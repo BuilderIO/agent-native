@@ -973,9 +973,9 @@ test("runs cold-request query budgets for framework and template changes", () =>
   assert.equal(creativeContextTest.checks.neon_query_budget, false);
   assert.deepEqual(creativeContext.queryBudgetApps, [
     "analytics",
-    "assets",
-    "content",
     "design",
+    "content",
+    "assets",
     "slides",
   ]);
   assert.equal(template.checks.neon_query_budget, true);
@@ -1025,7 +1025,7 @@ test("measures only the changed templates for a template-only change", () => {
 
   assert.equal(scope.full, false);
   assert.equal(scope.checks.neon_query_budget, true);
-  assert.deepEqual(scope.queryBudgetApps, ["forms", "mail"]);
+  assert.deepEqual(scope.queryBudgetApps, ["mail", "forms"]);
 });
 
 test("measures every template for database runtime and budget changes, and Creative Context consumers", () => {
@@ -1048,9 +1048,9 @@ test("measures every template for database runtime and budget changes, and Creat
   assert.equal(creativeContext.checks.neon_query_budget, true);
   assert.deepEqual(creativeContext.queryBudgetApps, [
     "analytics",
-    "assets",
-    "content",
     "design",
+    "content",
+    "assets",
     "slides",
   ]);
   assert.equal(budget.checks.neon_query_budget, true);
