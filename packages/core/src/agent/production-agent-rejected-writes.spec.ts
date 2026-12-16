@@ -617,7 +617,7 @@ describeEachForm("a write whose outcome is really unknown", () => {
         },
       },
       readOnly: false,
-      timeoutMs: 250,
+      timeoutMs: 20,
       run,
     };
   }
