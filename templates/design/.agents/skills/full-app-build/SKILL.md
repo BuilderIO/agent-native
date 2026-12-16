@@ -165,13 +165,22 @@ taken there keeps the state name.
 `read-app-frame-status` `{designId}` lists the captured frames that show
 `Code changed`: an agent run since the capture changed a file behind the
 frame, a shared style or config file, or used tools whose files can't be
-listed. A refresh re-captures a frame from the running app. It can run any
-time and keeps that frame's unbuilt edits.
+listed. A refresh captures a new copy from the running app and keeps the old
+copy, with its unbuilt edits, next to it.
+
+### Live Frame And Copies
+
+Each route has one live frame: the running app. It can't be edited. When the
+user asks to change the live frame, make a copy first with
+`capture-screen-to-canvas`, then edit the copy with `edit-design`. Copies never
+update on their own.
 
 ### Building Edits Made On Captured Frames
 
-Frame edits stay on the frame until the user asks to build them. Build is per
-frame: `build-frame-changes` `{designId, frameIds}` sends that frame's unbuilt
+Frame edits stay on the frame until the user asks to build them. The user
+asks from the selection composer: the message carries the copies' `frameIds`.
+When a copy shows `Code changed`, the message says whether to build on the
+latest app or refresh the copy first. Build is per frame: `build-frame-changes` `{designId, frameIds}` sends that frame's unbuilt
 edits to the app's agent in one run and returns the files the run changed
 (`null` means unknown, not none). One Build runs at a time per design.
 `read-build-batch` `{designId}` shows each change as sent (waiting for a
