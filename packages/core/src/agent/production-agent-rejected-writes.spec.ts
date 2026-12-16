@@ -146,6 +146,7 @@ async function runCalls(
       ...(resumed?.history ?? []),
     ],
     actions,
+    toolLimits: { timeoutMs: 250 },
     ...(approveCalls
       ? {
           approvedToolCalls: calls.map(({ name, input }) =>
@@ -616,7 +617,7 @@ describeEachForm("a write whose outcome is really unknown", () => {
         },
       },
       readOnly: false,
-      timeoutMs: 20,
+      timeoutMs: 250,
       run,
     };
   }
