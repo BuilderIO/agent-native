@@ -6,9 +6,7 @@ import type { AppFramePreview } from "@shared/live-patch";
 
 import { getInteractFrameCornerClass } from "@/components/design/interact-frame-corners";
 import { shouldRenderOverviewReviewCanvas } from "@/components/design/multi-screen/board-surface-html";
-import type {
-  AppFrameLabel,
-} from "@/components/design/multi-screen/types";
+import type { AppFrameLabel } from "@/components/design/multi-screen/types";
 import { MultiScreenCanvas } from "@/components/design/MultiScreenCanvas";
 import { ReviewCanvasPins } from "@/components/visual-editor";
 
@@ -341,6 +339,8 @@ export function renderOverviewCanvas({
           appFramePreview,
         )}
         liveBuilding={editorModes.liveBuilding}
+        liveFrameId={editorModes.appScreenId}
+        onEditLiveFrame={editorModes.editLiveFrame}
         pixelGridEnabled={pixelGrid}
         snapToPixelGrid={snapToPixelGrid}
         showRulers={rulers}

@@ -896,6 +896,8 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
   lockedScreenIds = EMPTY_SCREEN_IDS,
   appFrameLabels,
   liveBuilding = false,
+  liveFrameId = null,
+  onEditLiveFrame,
   review: {
     pendingReviewScreenIds = EMPTY_SCREEN_IDS,
     onReviewPendingScreen,
@@ -5949,6 +5951,10 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         "shiftKey" | "metaKey" | "ctrlKey"
       >,
     ) => {
+      if (id === liveFrameId && onEditLiveFrame) {
+        onEditLiveFrame();
+        return;
+      }
       const point = getCanvasPoint(clientX, clientY);
       const previousKey =
         drillInTargetRef.current?.screenId === id
@@ -6006,6 +6012,8 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     [
       collectLayerMarqueeCandidates,
       getCanvasPoint,
+      liveFrameId,
+      onEditLiveFrame,
       onLayerMarqueeSelectionChange,
       updateSelectedDraftIds,
       updateSelectedIds,

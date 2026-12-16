@@ -698,6 +698,16 @@ export function useEditorModes({
     setPendingRefreshFrameId(appScreenId);
     navigateInteractToScreen(appScreenId);
   }, [appScreenId, navigateInteractToScreen]);
+  const editLiveFrame = useCallback(() => {
+    toast.add({
+      id: "live-frame-locked",
+      title: t("designEditor.liveFrame.locked"),
+      actionProps: {
+        children: t("designEditor.liveFrame.makeCopy"),
+        onClick: copyLiveFrame,
+      },
+    });
+  }, [copyLiveFrame, t]);
   const capturedFrames = useMemo(
     () =>
       interactLocationEnabled
@@ -1550,6 +1560,7 @@ export function useEditorModes({
     pendingRefreshFrameId,
     clearPendingRefreshFrame,
     copyLiveFrame,
+    editLiveFrame,
     liveBuilding: designBuild.running,
     appFrameRefresh,
     appFrameLabels,

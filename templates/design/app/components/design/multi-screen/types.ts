@@ -198,6 +198,8 @@ export interface MultiScreenCanvasProps {
   onReviewPendingScreen?: (screenId: string) => void;
   appFrameLabels?: Record<string, AppFrameLabel>;
   liveBuilding?: boolean;
+  liveFrameId?: string | null;
+  onEditLiveFrame?: () => void;
   interactMode?: boolean;
   interactScreenId?: string | null;
   focusedInteractViewport?: { width: number; height: number } | null;
@@ -1104,7 +1106,6 @@ export type {
   RuntimeStructureInsertRequest,
   RuntimeStructureRollbackRequest,
 };
-
 
 export interface AppFrameLabel {
   page: string;
