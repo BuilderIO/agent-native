@@ -40,8 +40,8 @@ const f = (file: string, n = 1) =>
   Array.from({ length: n }, (_, line) => ({ file, line }));
 const fileOf = (finding: { file: string }) => finding.file;
 
-describe("graduated baselines", () => {
-  it("only names the graduated templates", () => {
+void describe("graduated baselines", () => {
+  void it("only names the graduated templates", () => {
     assert.equal(
       graduatedTemplateOf("templates/mail-2/app/a.ts"),
       "templates/mail-2",
@@ -50,7 +50,7 @@ describe("graduated baselines", () => {
     assert.equal(graduatedTemplateOf("templates/mail-22/a.ts"), null);
   });
 
-  it("rejects a malformed baseline", () => {
+  void it("rejects a malformed baseline", () => {
     assert.throws(() => parseGraduatedBaselines("[]"));
     assert.throws(() => parseGraduatedBaselines('{"templates/mail":{}}'));
     assert.throws(() =>
@@ -65,7 +65,7 @@ describe("graduated baselines", () => {
     );
   });
 
-  it("tolerates a file up to its count and nothing else", () => {
+  void it("tolerates a file up to its count and nothing else", () => {
     const root = repo({
       "templates/mail-2": { g: { "templates/mail-2/a.ts": 2 } },
     });
@@ -84,7 +84,7 @@ describe("graduated baselines", () => {
     );
   });
 
-  it("asks for a lower record after a full scan measures less", () => {
+  void it("asks for a lower record after a full scan measures less", () => {
     const root = repo({
       "templates/mail-2": {
         g: { "templates/mail-2/a.ts": 2, "templates/mail-2/gone.ts": 1 },
@@ -113,7 +113,7 @@ describe("graduated baselines", () => {
     assert.equal(full.stale.length, 2);
   });
 
-  it("writes measured counts when asked to update", () => {
+  void it("writes measured counts when asked to update", () => {
     const root = repo({
       "templates/mail-2": { keep: { "templates/mail-2/k.ts": 4 } },
     });
@@ -141,7 +141,7 @@ describe("graduated baselines", () => {
     );
   });
 
-  it("lets a graduating branch write a new template and then only lower it", () => {
+  void it("lets a graduating branch write a new template and then only lower it", () => {
     const base = { "templates/mail-2": { g: { "templates/mail-2/a.ts": 3 } } };
     assert.deepEqual(compareGraduatedBaselines({}, base), []);
     assert.deepEqual(
