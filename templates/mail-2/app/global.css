@@ -479,8 +479,7 @@
   --mail-thread-unsubscribe-color: hsl(var(--muted-foreground));
 }
 
-:root[data-mail-palette="snow"],
-html[data-replica-theme][data-mail-palette="snow"] {
+:root[data-mail-palette="snow"] {
   --background: 210 40% 99%;
   --foreground: 215 25% 14%;
   --card: 0 0% 100%;
@@ -500,8 +499,7 @@ html[data-replica-theme][data-mail-palette="snow"] {
   --ring: 212 80% 42%;
 }
 
-:root[data-mail-palette="carbon"].dark,
-html[data-replica-theme][data-mail-palette="carbon"].dark {
+:root[data-mail-palette="carbon"].dark {
   --background: 220 8% 7%;
   --foreground: 220 10% 92%;
   --card: 220 8% 10%;

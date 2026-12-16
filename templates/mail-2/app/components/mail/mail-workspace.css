@@ -899,7 +899,6 @@
     min-height: 32px;
   }
 
-  html[data-replica-theme] .mail-workspace .mail-row-actions,
   .mail-workspace .mail-message-hover-actions {
     display: none;
   }

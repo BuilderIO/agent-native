@@ -1,4 +1,3 @@
-[data-replica-theme="agent-native"] .mail-thread-summary,
 [data-theme-family="agent-native"] .mail-thread-summary,
 .mail-thread-summary {
   --thread-summary-font-family: var(--ui-font-primary);
@@ -38,7 +37,6 @@
 }
 
 @media (max-resolution: 1dppx) {
-  [data-replica-theme="agent-native"] .mail-thread-summary,
   [data-theme-family="agent-native"] .mail-thread-summary,
   .mail-thread-summary {
     --thread-summary-font-size: 13px;

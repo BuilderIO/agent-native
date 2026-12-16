@@ -178,9 +178,6 @@
     display: none;
   }
 
-  html[data-replica-theme]
-    .mail-workspace:has(> .mail-floating-nav)
-    .mail-inbox-header:not(:has(.mail-search-query-input)),
   .mail-workspace:has(> .mail-floating-nav) .mail-drafts-header {
     height: var(--mail-touch-section-header);
     align-items: center;

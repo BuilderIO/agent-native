@@ -15,7 +15,6 @@ import {
   useLocation,
   useMatches,
   useRouteError,
-  useRouteLoaderData,
   type ShouldRevalidateFunction,
 } from "react-router";
 
@@ -224,8 +223,6 @@ function errorCopy() {
 }
 
 export function Layout({ children }: { children: React.ReactNode }) {
-  const referenceAvailable =
-    useRouteLoaderData<typeof loader>("root")?.canUseReference;
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -256,9 +253,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           data-mail-visual-theme-init
           suppressHydrationWarning
           dangerouslySetInnerHTML={{
-            __html: referenceAvailable
-              ? VISUAL_THEME_INIT_SCRIPT
-              : 'document.documentElement.dataset.themeFamily = "agent-native"',
+            __html: VISUAL_THEME_INIT_SCRIPT,
           }}
         />
         <script

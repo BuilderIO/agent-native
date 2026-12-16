@@ -211,26 +211,6 @@ body:has(.mail-sample-search-list)
   white-space: pre;
 }
 
-html.dark[data-replica-theme]
-  .mail-inbox-search-control:not(:focus-within):has(
-    textarea.mail-search-token-input--committed
-  )
-  .mail-search-token-value--committed {
-  background-color: rgb(31 30 29);
-  box-shadow: 0 0 0 2px rgb(71 69 67);
-  color: rgb(159 156 153);
-}
-
-html:not(.dark)[data-replica-theme]
-  .mail-inbox-search-control:not(:focus-within):has(
-    textarea.mail-search-token-input--committed
-  )
-  .mail-search-token-value--committed {
-  background-color: hsl(var(--mail-search-token-background));
-  box-shadow: 0 0 0 2px hsl(var(--border));
-  color: hsl(var(--mail-search-token-foreground));
-}
-
 html
   .mail-inbox-search-control:has(textarea.mail-search-token-input--committed)
   .mail-search-token-underlay
@@ -247,14 +227,6 @@ html
   )
   textarea.mail-search-token-input--committed {
   color: hsl(var(--foreground));
-}
-
-html.dark[data-replica-theme]
-  .mail-inbox-search-control:not(:focus-within):has(
-    textarea.mail-search-token-input--committed
-  )
-  .mail-search-token-remainder--committed {
-  color: rgb(159 156 153);
 }
 
 .mail-inbox-search-control:has(
@@ -515,15 +487,6 @@ body:has(.mail-search-query-input:placeholder-shown)
 
 html body .mail-inbox-header .mail-search-token.mail-search-token--focused {
   left: 0;
-}
-
-html[data-replica-theme]
-  body
-  .mail-inbox-header:has(.mail-search-query-input)
-  > [data-split-toolbar] {
-  position: static;
-  top: auto;
-  right: auto;
 }
 
 .mail-inbox-header .mail-search-query-input {

@@ -20,11 +20,7 @@ export function MailExperienceProvider({ children }: { children: ReactNode }) {
     root.dataset.experienceProfile = experience.data.profile;
     if (native) root.dataset.mailNative = "true";
     else delete root.dataset.mailNative;
-    applyVisualTheme(
-      root,
-      native ? "agent-native" : "original",
-      experience.data.referenceAvailable,
-    );
+    applyVisualTheme(root);
     return () => {
       delete root.dataset.experienceProfile;
       delete root.dataset.mailNative;

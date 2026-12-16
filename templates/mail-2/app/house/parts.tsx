@@ -28,31 +28,21 @@ function HouseStylesheets({
 function HouseThemeFamily() {
   useLayoutEffect(() => {
     const root = document.documentElement;
-    const prior = {
-      family: root.getAttribute("data-theme-family"),
-      replica: root.getAttribute("data-replica-theme"),
-    };
+    const prior = root.getAttribute("data-theme-family");
     const apply = () => {
       if (root.getAttribute("data-theme-family") !== "agent-native")
         root.setAttribute("data-theme-family", "agent-native");
-      if (root.hasAttribute("data-replica-theme"))
-        root.removeAttribute("data-replica-theme");
     };
     apply();
     const observer = new MutationObserver(apply);
     observer.observe(root, {
       attributes: true,
-      attributeFilter: ["data-theme-family", "data-replica-theme"],
+      attributeFilter: ["data-theme-family"],
     });
     return () => {
       observer.disconnect();
-      for (const [name, value] of [
-        ["data-theme-family", prior.family],
-        ["data-replica-theme", prior.replica],
-      ] as const) {
-        if (value === null) root.removeAttribute(name);
-        else root.setAttribute(name, value);
-      }
+      if (prior === null) root.removeAttribute("data-theme-family");
+      else root.setAttribute("data-theme-family", prior);
     };
   }, []);
   return null;
