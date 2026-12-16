@@ -13793,6 +13793,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
               onReviewPendingScreen={onReviewPendingScreen}
               appFramePage={appFrameLabels?.[screen.id]?.page}
               appFramePreview={appFrameLabels?.[screen.id]?.preview}
+              isLive={screen.id === liveFrameId}
               liveBuilding={liveBuilding}
               isDirectlyHovered={screen.id === directlyHoveredScreenId}
               isFileDragOver={
@@ -15342,6 +15343,7 @@ interface ScreenProps {
   onReviewPendingScreen?: (screenId: string) => void;
   appFramePage?: string | undefined;
   appFramePreview?: AppFramePreview | undefined;
+  isLive?: boolean;
   liveBuilding?: boolean;
   readOnly: boolean;
   isDirectlyHovered: boolean;
@@ -15438,6 +15440,7 @@ const Screen = memo(function Screen({
   onReviewPendingScreen,
   appFramePage,
   appFramePreview,
+  isLive = false,
   liveBuilding = false,
   readOnly,
   isDirectlyHovered,
@@ -15810,7 +15813,7 @@ const Screen = memo(function Screen({
                 transition: getChromeLabelTransition(chromeSettling),
               }}
             >
-              {metadata.source === "fusion" ? (
+              {isLive ? (
                 <span
                   data-frame-live-badge
                   className="flex shrink-0 items-center text-agent-kit-positive"
@@ -15851,7 +15854,7 @@ const Screen = memo(function Screen({
                   data-frame-title
                   className={cn(
                     "block min-w-0 flex-1 truncate",
-                    metadata.source === "fusion"
+                    isLive
                       ? "font-semibold text-agent-kit-positive"
                       : !labelEmphasized &&
                           (activeOrEmphasized ? "text-fg" : "text-fg-muted"),
@@ -16302,6 +16305,7 @@ export function areScreenPropsEqual(prev: ScreenProps, next: ScreenProps) {
     ) &&
     prev.onSourceRetry === next.onSourceRetry &&
     prev.liveBuilding === next.liveBuilding &&
+    prev.isLive === next.isLive &&
     prev.screenContent === next.screenContent &&
     prev.bootDeferred === next.bootDeferred &&
     prev.staticPreview === next.staticPreview &&
