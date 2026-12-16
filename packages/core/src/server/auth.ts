@@ -2042,6 +2042,29 @@ const AUTH_GOOGLE_START_FALLBACK =
   "We couldn't start Google sign-in. Please try again.";
 const AUTH_GOOGLE_LINK_EXPIRED =
   "This sign-in link is invalid or has expired. Start the sign-in process again.";
+const AUTH_GOOGLE_RESTART_HINT =
+  "Sign-in needs to restart from this app. Go back to sign in and try again.";
+
+/**
+ * A browser Google sign-in that cannot be completed (for example a return
+ * from a flow started outside this app) can only be restarted from the app's
+ * own sign-in page, so that page is the one prominent action here. Desktop
+ * and mobile callbacks keep the plain status page: they read the exchange
+ * error and close their window themselves.
+ */
+function googleBrowserErrorPage(
+  message: string,
+  status = 400,
+  returnUrl?: string | null,
+): Response {
+  return oauthErrorPage(message, status, {
+    backHref: signInReturnHref(returnUrl),
+    backLabel: "Back to sign in",
+    description: AUTH_GOOGLE_RESTART_HINT,
+    prominentBackAction: true,
+    clearQueryFromUrl: true,
+  });
+}
 
 function isTechnicalAuthErrorMessage(message: string): boolean {
   return /failed query|\bselect\b.*\bfrom\b|\binsert\b.*\binto\b|\bupdate\b.*\bset\b|\bdelete\b.*\bfrom\b|\bsql\b|database|relation .* does not exist|column .* does not exist|syntax error|constraint|connection refused|econn|timeout/i.test(
@@ -6420,6 +6443,7 @@ async function mountBetterAuthRoutes(
         let callbackFlowId: string | undefined;
         let callbackDesktop = false;
         let callbackMobile = false;
+        let callbackReturnUrl: string | undefined;
         try {
           const query = getQuery(event);
           const code = query.code as string;
@@ -6438,7 +6462,7 @@ async function mountBetterAuthRoutes(
               message: msg,
               code: state.reason,
             });
-            return oauthErrorPage(msg);
+            return googleBrowserErrorPage(msg);
           }
           const {
             redirectUri,
@@ -6457,6 +6481,7 @@ async function mountBetterAuthRoutes(
           callbackFlowId = flowId;
           callbackDesktop = desktop ?? false;
           callbackMobile = mobile ?? false;
+          callbackReturnUrl = returnUrl;
           logGoogleOAuthDebug(event, "callback-start", {
             flowId,
             desktop,
@@ -6495,10 +6520,7 @@ async function mountBetterAuthRoutes(
             // error and close the window themselves. A browser sign-in goes
             // back to the app's own sign-in page with the continuation intact.
             if (flowId || desktop || mobile) return oauthErrorPage(msg);
-            return oauthErrorPage(msg, 400, {
-              backHref: signInReturnHref(returnUrl),
-              backLabel: "Back to sign in",
-            });
+            return googleBrowserErrorPage(msg, 400, returnUrl);
           }
           // Defence in depth: the state is HMAC-signed, but if the signing
           // key ever leaked an attacker could mint state with their own
@@ -6522,7 +6544,8 @@ async function mountBetterAuthRoutes(
               desktop,
               message: msg,
             });
-            return oauthErrorPage(msg);
+            if (flowId || desktop || mobile) return oauthErrorPage(msg);
+            return googleBrowserErrorPage(msg, 400, returnUrl);
           }
 
           if (flowId) {
@@ -6547,10 +6570,11 @@ async function mountBetterAuthRoutes(
           );
           const requiredProvider = await requiredAuthProviderForEmail(email);
           if (requiredProvider && requiredProvider !== "google") {
-            return oauthErrorPage(
-              authProviderRequiredMessage(requiredProvider),
-              403,
-            );
+            const providerMessage =
+              authProviderRequiredMessage(requiredProvider);
+            if (flowId || desktop || mobile)
+              return oauthErrorPage(providerMessage, 403);
+            return googleBrowserErrorPage(providerMessage, 403, returnUrl);
           }
           const googleAccountId =
             typeof user.id === "string" ? user.id.trim() : "";
@@ -6663,7 +6687,13 @@ async function mountBetterAuthRoutes(
             mobile: callbackMobile,
             message: error?.message || msg,
           });
-          return oauthErrorPage(msg, authError.statusCode ?? 400);
+          if (callbackFlowId || callbackDesktop || callbackMobile)
+            return oauthErrorPage(msg, authError.statusCode ?? 400);
+          return googleBrowserErrorPage(
+            msg,
+            authError.statusCode ?? 400,
+            callbackReturnUrl,
+          );
         }
       }),
     );

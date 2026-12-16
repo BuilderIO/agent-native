@@ -19,6 +19,7 @@ import {
   OAUTH_STATE_MAX_AGE_SECONDS,
   oauthCallbackOwner,
   oauthCallbackResponse,
+  oauthErrorPage,
   resolveOAuthOwner,
   workspaceOAuthFlowCookieName,
 } from "./google-oauth.js";
@@ -30,6 +31,48 @@ const sessionMock = vi.hoisted(() => ({
 vi.mock("./auth.js", () => sessionMock);
 
 const FALLBACK_URI = "https://app.example.com/_agent-native/google/callback";
+
+describe("oauthErrorPage", () => {
+  it("keeps the plain small back link by default", async () => {
+    const html = await oauthErrorPage("Nope.").text();
+    expect(html).toContain("Nope.");
+    expect(html).toContain("Back to login");
+    expect(html).not.toContain("history.replaceState");
+    expect(html).not.toContain("display:inline-block");
+  });
+
+  it("renders a prominent restart action and clears the callback query when asked (#11142)", async () => {
+    const html = await oauthErrorPage(
+      "We couldn't start Google sign-in.",
+      400,
+      {
+        backHref: "/slides/sign-in",
+        backLabel: "Back to sign in",
+        description: "Sign-in needs to restart from this app.",
+        prominentBackAction: true,
+        clearQueryFromUrl: true,
+      },
+    ).text();
+    expect(html).toContain("Sign-in needs to restart from this app.");
+    expect(html).toContain('href="/slides/sign-in"');
+    expect(html).toContain("Back to sign in");
+    expect(html).toContain("display:inline-block;padding:10px 22px");
+    expect(html).toContain(
+      'history.replaceState(null,"",window.location.pathname)',
+    );
+    expect(html).not.toContain("Back to login");
+  });
+
+  it("escapes the description and label", async () => {
+    const html = await oauthErrorPage("Nope.", 400, {
+      description: "<script>alert(1)</script>",
+      backLabel: "<b>Back</b>",
+    }).text();
+    expect(html).not.toContain("<script>alert(1)</script>");
+    expect(html).toContain("&lt;script&gt;alert(1)&lt;/script&gt;");
+    expect(html).not.toContain("<b>Back</b>");
+  });
+});
 
 it("allows zoom on the mobile OAuth completion page", async () => {
   const response = oauthCallbackResponse(
