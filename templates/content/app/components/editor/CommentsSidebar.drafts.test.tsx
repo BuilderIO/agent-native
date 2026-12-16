@@ -337,7 +337,17 @@ vi.mock("@agent-native/toolkit/app/review", async (importOriginal) => ({
   ...(await importOriginal<
     typeof import("@agent-native/toolkit/app/review")
   >()),
-  CommentBody: ({ body }: { body: string }) => <>{body.trimEnd()}</>,
+  CommentBody: ({
+    body,
+    mentions,
+  }: {
+    body: string;
+    mentions?: { kind: string }[];
+  }) => (
+    <span data-mention-kinds={mentions?.map(({ kind }) => kind).join(",")}>
+      {body.trimEnd()}
+    </span>
+  ),
 }));
 vi.mock("@agent-native/core/client/review", () => ({
   useReviewComments: ({ targetId }: { targetId: string }) => ({
@@ -372,8 +382,11 @@ vi.mock("@agent-native/core/client/review", () => ({
                     authorName: "Reviewer",
                     createdAt: "2026-09-06T12:01:00.000Z",
                     createdBy: "reviewer@example.test",
-                    body: `existing reply ${targetId}`,
-                    mentions: [],
+                    body: `existing reply ${targetId} @Sam and @Sam`,
+                    mentions: [
+                      { label: "Sam", id: "agent:codex:t3-code:T3 Code" },
+                      { label: "Sam", email: "sam@example.test" },
+                    ],
                   },
                 ]
               : []),
@@ -2483,6 +2496,9 @@ it("keeps decided suggestion history readable and replies only to pending thread
     expect(container.textContent).toContain(
       "existing reply accepted-suggestion",
     );
+    expect(
+      container.querySelector('[data-mention-kinds="agent,person"]'),
+    ).toBeTruthy();
     expect(container.textContent).toContain(
       "existing reply rejected-suggestion",
     );
@@ -2701,7 +2717,7 @@ it("closes a saved suggestion reply's box in Discussion and hands focus to Reply
   }
 });
 
-it("mentions only the people a suggestion reply names as a whole @name", async () => {
+it("keeps whole person and agent tags in suggestion replies without sending private threads", async () => {
   replyMutateAsync.mockClear();
   const suggestions = [
     suggestionFixture({
@@ -2749,11 +2765,19 @@ it("mentions only the people a suggestion reply names as a whole @name", async (
     await act(async () => {
       drafts.setText(
         "thread-pending-suggestion",
-        "Ask @Samantha, not `@Sam`, and @Samantha again",
+        "Ask @Samantha, not `@Sam`, and @Samantha again with @Codex",
       );
       drafts.setMentions("thread-pending-suggestion", [
         { email: "sam@example.test", name: "Sam" },
         { email: "samantha@example.test", name: "Samantha" },
+        {
+          kind: "agent",
+          model: "codex",
+          name: "Codex",
+          engine: "t3-code",
+          provider: "T3 Code",
+          thread: "private",
+        },
       ]);
     });
     const submit = container.querySelector<HTMLButtonElement>(
@@ -2764,7 +2788,9 @@ it("mentions only the people a suggestion reply names as a whole @name", async (
     expect(replyMutateAsync).toHaveBeenCalledTimes(1);
     expect(lastReply().request.mentions).toEqual([
       { email: "samantha@example.test", label: "Samantha" },
+      { id: "agent:codex:t3-code:T3 Code", label: "Codex" },
     ]);
+    expect(JSON.stringify(lastReply().request)).not.toContain("private");
   } finally {
     await act(async () => root.unmount());
     container.remove();

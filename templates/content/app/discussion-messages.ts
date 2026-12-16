@@ -4,6 +4,7 @@ import type { BuiltinLocaleCode } from "@agent-native/core/client/i18n";
 // the comment strings they always had.
 const en = {
   noMentionMatches: "No people found",
+  agentTagOnly: "This tag won’t start an agent run.",
   formatToolbar: "Formatting",
   linkAddress: "Link address",
   applyLink: "Apply link",
@@ -48,6 +49,7 @@ const translations: Record<
 > = {
   "es-ES": {
     noMentionMatches: "No se encontraron personas",
+    agentTagOnly: "Esta mención no pondrá en marcha al agente.",
     formatToolbar: "Formato",
     linkAddress: "Dirección del enlace",
     applyLink: "Aplicar enlace",
@@ -82,6 +84,7 @@ const translations: Record<
   },
   "fr-FR": {
     noMentionMatches: "Aucune personne trouvée",
+    agentTagOnly: "Cette mention ne lancera pas l’agent.",
     formatToolbar: "Mise en forme",
     linkAddress: "Adresse du lien",
     applyLink: "Appliquer le lien",
@@ -116,6 +119,7 @@ const translations: Record<
   },
   "de-DE": {
     noMentionMatches: "Keine Personen gefunden",
+    agentTagOnly: "Diese Erwähnung startet den Agenten nicht.",
     formatToolbar: "Formatierung",
     linkAddress: "Linkadresse",
     applyLink: "Link übernehmen",
@@ -149,6 +153,7 @@ const translations: Record<
   },
   "pt-BR": {
     noMentionMatches: "Nenhuma pessoa encontrada",
+    agentTagOnly: "Esta menção não iniciará o agente.",
     formatToolbar: "Formatação",
     linkAddress: "Endereço do link",
     applyLink: "Aplicar link",
@@ -183,6 +188,7 @@ const translations: Record<
   },
   "zh-CN": {
     noMentionMatches: "未找到人员",
+    agentTagOnly: "此提及不会启动智能体。",
     formatToolbar: "格式",
     linkAddress: "链接地址",
     applyLink: "应用链接",
@@ -214,6 +220,7 @@ const translations: Record<
   },
   "zh-TW": {
     noMentionMatches: "找不到人員",
+    agentTagOnly: "這則提及不會啟動代理程式。",
     formatToolbar: "格式",
     linkAddress: "連結網址",
     applyLink: "套用連結",
@@ -246,6 +253,7 @@ const translations: Record<
   },
   "ja-JP": {
     noMentionMatches: "該当するユーザーがいません",
+    agentTagOnly: "このメンションではエージェントは起動しません。",
     formatToolbar: "書式",
     linkAddress: "リンクのアドレス",
     applyLink: "リンクを適用",
@@ -279,6 +287,7 @@ const translations: Record<
   },
   "ko-KR": {
     noMentionMatches: "사용자를 찾을 수 없음",
+    agentTagOnly: "이 멘션으로는 에이전트가 실행되지 않습니다.",
     formatToolbar: "서식",
     linkAddress: "링크 주소",
     applyLink: "링크 적용",
@@ -311,6 +320,7 @@ const translations: Record<
   },
   "hi-IN": {
     noMentionMatches: "कोई व्यक्ति नहीं मिला",
+    agentTagOnly: "इस टैग से एजेंट शुरू नहीं होगा।",
     formatToolbar: "फ़ॉर्मैटिंग",
     linkAddress: "लिंक का पता",
     applyLink: "लिंक लागू करें",
@@ -344,6 +354,7 @@ const translations: Record<
   },
   "ar-SA": {
     noMentionMatches: "لم يتم العثور على أشخاص",
+    agentTagOnly: "لن تؤدي هذه الإشارة إلى تشغيل الوكيل.",
     formatToolbar: "التنسيق",
     linkAddress: "عنوان الرابط",
     applyLink: "تطبيق الرابط",

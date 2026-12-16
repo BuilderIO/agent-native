@@ -158,6 +158,7 @@ interface CommentComposerProps {
   onAiDraftChange?: (draft: CommentAiDraft | null) => void;
   aiModelStorageKey?: string;
   t3Agents?: boolean;
+  t3TagOnly?: boolean;
   t3Discussion?: string;
   /**
    * The AI can reply or suggest changes but not apply them, as in a Blocks
@@ -410,6 +411,7 @@ export const CommentComposer = forwardRef<
     aiModelStorageKey,
     aiSuggestOnly,
     t3Agents: t3AgentsEnabled = true,
+    t3TagOnly = false,
     editing = false,
     t3Discussion,
     onEscape,
@@ -675,14 +677,17 @@ export const CommentComposer = forwardRef<
       };
     });
     const t3Items = t3Agents.map((agent) => {
-      const last =
-        discussionThread(t3Requests, agent.kind, t3Discussion) ??
-        lastAnsweredThread(t3Requests, agent.kind);
+      const last = t3TagOnly
+        ? undefined
+        : (discussionThread(t3Requests, agent.kind, t3Discussion) ??
+          lastAnsweredThread(t3Requests, agent.kind));
       const mention = t3Mention(agent, last?.threadId);
       return {
         ...t3Reference(mention),
         id: `t3:${agent.kind}`,
-        description: t("comments.t3AgentDescription"),
+        description: t3TagOnly
+          ? t("comments.agentTagOnly")
+          : t("comments.t3AgentDescription"),
         replaceExisting: true,
         section: t("comments.mentionYourAgents"),
       };
@@ -783,6 +788,7 @@ export const CommentComposer = forwardRef<
     connectedModels,
     members,
     t3Agents,
+    t3TagOnly,
     t3Discussion,
     t3Requests,
     models.availableModels,
@@ -1230,7 +1236,14 @@ export const CommentComposer = forwardRef<
           </button>
         </div>
       ) : null}
-      {taggedT3Agent ? (
+      {taggedT3Agent && t3TagOnly ? (
+        <span
+          role="status"
+          className="mt-1 block text-xs text-muted-foreground"
+        >
+          {t("comments.agentTagOnly")}
+        </span>
+      ) : taggedT3Agent ? (
         <div className="mt-1 flex min-w-0" data-t3-thread-choice>
           <T3ThreadPicker
             mention={taggedT3Agent}
