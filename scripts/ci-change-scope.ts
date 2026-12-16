@@ -996,6 +996,7 @@ export type ChangeScope = {
   designCanvasE2eSpecCount: number;
   designCanvasBroadWorkflowShards: string[];
   docsOnly: boolean;
+  docsChanged: boolean;
   full: boolean;
   nonDocsPaths: string[];
   checks: CheckSelection;
@@ -2993,6 +2994,7 @@ export function classifyChangedPaths(
     designCanvasE2eSpecCount: designCanvasE2eSpecs.length,
     designCanvasBroadWorkflowShards,
     docsOnly,
+    docsChanged: changedPaths.some(isDocsPath),
     full,
     nonDocsPaths,
     checks,
@@ -3243,6 +3245,7 @@ function writeOutputs(scope: ChangeScope, changelogOnly: boolean): void {
   if (outputPath) {
     const lines = [
       `docs_only=${scope.docsOnly ? "true" : "false"}`,
+      `docs_changed=${scope.docsChanged ? "true" : "false"}`,
       `changelog_only=${changelogOnly ? "true" : "false"}`,
       `full=${scope.full ? "true" : "false"}`,
       `changed_count=${scope.changedPaths.length}`,

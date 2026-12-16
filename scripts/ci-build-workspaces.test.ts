@@ -119,6 +119,13 @@ test("refuses missing or malformed workspace filters", () => {
   assert.deepEqual(parseWorkspaceFilters('["a...", "b"]'), ["a...", "b"]);
 });
 
+test("without docs every shard shares the workspaces", () => {
+  assert.deepEqual(
+    [1, 2].map((index) => shardNames(["a", "b", "c"], { index, total: 2 })),
+    [["a", "c"], ["b"]],
+  );
+});
+
 test("shards cover every workspace exactly once", () => {
   const names = ["d", "a", "@agent-native/docs", "c", "b", "e"];
   const parts = [1, 2, 3].map((index) =>
