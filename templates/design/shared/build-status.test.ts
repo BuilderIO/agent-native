@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { buildStatusView } from "./build-status.js";
+import { ALREADY_BUILT_STATUSES, buildStatusView } from "./build-status.js";
 import { changeKey, type PendingChange } from "./pending-changes.js";
 
 const change = (nodeId: string): PendingChange => ({
@@ -26,5 +26,13 @@ describe("buildStatusView", () => {
     expect(view.stateOf(sent)).toBe("building");
     expect(view.stateOf(missed)).toBe("missed");
     expect(view.stateOf(change("unbuilt"))).toBe("queued");
+  });
+});
+
+describe("ALREADY_BUILT_STATUSES", () => {
+  it("keeps changes that may not be in the app buildable", () => {
+    expect(ALREADY_BUILT_STATUSES).toContain("sent");
+    expect(ALREADY_BUILT_STATUSES).not.toContain("unconfirmed");
+    expect(ALREADY_BUILT_STATUSES).not.toContain("missed");
   });
 });
