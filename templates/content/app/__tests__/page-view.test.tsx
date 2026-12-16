@@ -406,6 +406,14 @@ describe("the page view", () => {
         },
       }),
     );
+    // The blocks are lazy chunks; a cold CI lane can need longer than settle().
+    await vi.waitFor(
+      async () => {
+        await act(async () => {});
+        expect(container.textContent).not.toContain("Loading");
+      },
+      { timeout: 5000 },
+    );
 
     expect(container.textContent).toContain("clips.example.test/r/launch");
     expect(container.textContent).toContain("Welcome");
