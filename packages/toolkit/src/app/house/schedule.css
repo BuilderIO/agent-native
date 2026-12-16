@@ -78,6 +78,7 @@
   }
 }
 
+/* guard:allow-part-class weekday toggle reuses the checkbox part for state and focus behavior */
 .house-weekday-choice.checkbox {
   display: inline-grid;
   place-items: center;
@@ -94,24 +95,30 @@
   font-weight: var(--font-weight-medium);
   box-shadow: none;
 }
+/* guard:allow-part-class weekday toggle reuses the checkbox part for state and focus behavior */
 .house-weekday-choice.checkbox:enabled:hover {
   background: var(--gray-a4);
 }
+/* guard:allow-part-class weekday toggle reuses the checkbox part for state and focus behavior */
 .house-weekday-choice.checkbox[data-checked] {
   background: var(--accent-a3);
   color: var(--accent-12);
 }
+/* guard:allow-part-class weekday toggle reuses the checkbox part for state and focus behavior */
 .house-weekday-choice.checkbox[data-checked]:enabled:hover {
   background: var(--accent-a4);
 }
+/* guard:allow-part-class weekday toggle reuses the checkbox part for state and focus behavior */
 .house-weekday-choice.checkbox:focus-visible {
   outline: 2px solid var(--line-focus);
   outline-offset: 2px;
 }
+/* guard:allow-part-class weekday toggle reuses the checkbox part for state and focus behavior */
 .house-weekday-choice.checkbox:disabled {
   opacity: 0.55;
 }
 @media (forced-colors: active) {
+  /* guard:allow-part-class weekday toggle reuses the checkbox part for state and focus behavior */
   .house-weekday-choice.checkbox[data-checked] {
     outline: 2px solid Highlight;
     outline-offset: -3px;

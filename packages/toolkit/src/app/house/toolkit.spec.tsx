@@ -36,10 +36,13 @@ it.each(["house", "plain"])(
       });
       host.querySelector("form")?.addEventListener("submit", submit);
       const [save, preview] = host.querySelectorAll("button");
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- toolkit tsconfig does not enable noUncheckedIndexedAccess, so the type hides a value that is undefined at runtime
       expect(save?.classList.contains("button")).toBe(name === "house");
       expect(host.querySelector("a")?.getAttribute("href")).toBe("/help");
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- toolkit tsconfig does not enable noUncheckedIndexedAccess, so the type hides a value that is undefined at runtime
       save?.click();
       expect(submit).toHaveBeenCalledTimes(1);
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- toolkit tsconfig does not enable noUncheckedIndexedAccess, so the type hides a value that is undefined at runtime
       preview?.click();
       expect(submit).toHaveBeenCalledTimes(1);
     } finally {

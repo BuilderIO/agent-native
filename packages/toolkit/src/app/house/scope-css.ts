@@ -69,7 +69,9 @@ function rewriteSelector(selector: string, target: string): string {
 
   const appearanceMatch = /^(\.(?:dark|light))(.*)$/.exec(selector);
   if (appearanceMatch) {
+    // oxlint-disable-next-line typescript/no-unnecessary-condition -- toolkit tsconfig does not enable noUncheckedIndexedAccess, so the type hides a value that is undefined at runtime
     const cls = appearanceMatch[1] ?? "";
+    // oxlint-disable-next-line typescript/no-unnecessary-condition -- toolkit tsconfig does not enable noUncheckedIndexedAccess, so the type hides a value that is undefined at runtime
     const rest = appearanceMatch[2] ?? "";
     const suffix = rest.trimStart();
     if (!suffix) {
