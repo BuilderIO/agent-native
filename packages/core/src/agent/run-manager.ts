@@ -573,6 +573,11 @@ function isLongRunningHostedRuntime(): boolean {
   );
 }
 
+/** The hosted runtimes whose foreground runs get the 40s ceiling. */
+export function isShortRequestWallRuntime(): boolean {
+  return isHostedRuntime() && !isLongRunningHostedRuntime();
+}
+
 export function resolveRunSoftTimeoutMs(
   overrideMs?: number,
   options?: ResolveRunSoftTimeoutOptions,

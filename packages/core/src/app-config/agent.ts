@@ -171,7 +171,7 @@ export const agentConfig = z.object({
     .optional()
     .meta({
       env: ["AGENT_HOSTED_RUN_SOFT_TIMEOUT_CEILING_MS"],
-      doc: "Longest foreground run soft timeout on a hosted runtime, in milliseconds, and the default there when runSoftTimeoutMs is unset. Unset keeps 40000 on Netlify, AWS Lambda, Vercel, and Cloudflare, and 1500000 on Cloud Run, Fly, and Render, which stream long requests. Keep it below the host's own request timeout.",
+      doc: "Longest foreground run soft timeout on a hosted runtime, in milliseconds, and the default there when runSoftTimeoutMs is unset. Unset keeps 40000 on Netlify, AWS Lambda, Vercel, and Cloudflare, and 1500000 on Cloud Run, Fly, and Render, which stream long requests. Keep it below the host's own request timeout: Cloud Run defaults to 300 seconds, so raise the service timeout to at least 1800 or set this below it.",
     }),
   maxAutoContinuesPerTurn: z
     .number()

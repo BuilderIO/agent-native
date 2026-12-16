@@ -488,7 +488,7 @@ import {
   abortTurnDurably,
   getSlotHoldingRunId,
   tryClaimRunSlot,
-  isHostedRuntime,
+  isShortRequestWallRuntime,
   resolveRunSoftTimeoutMs,
   resolveRunToolTimeoutCeilingMs,
   carriesAssistantText,
@@ -2590,8 +2590,8 @@ const VISIBLE_RETRY_THRESHOLD_MS = 10_000;
 /**
  * FIX 2 (durable-background incident): tighter no-progress deadline for ONLY
  * the FIRST engine-stream event of a model call, and ONLY on the clamped
- * HOSTED foreground runtime — `isHostedRuntime()` (run-manager.ts, the same
- * predicate that selects the 40s soft budget) AND NOT proven to be running
+ * HOSTED foreground runtime — `isShortRequestWallRuntime()` (run-manager.ts,
+ * the same predicate that selects the 40s soft budget) AND NOT proven to be running
  * inside a Netlify background function (`isInBackgroundFunctionRuntime`). A
  * hung first model event previously rode the full
  * `MODEL_STREAM_NO_PROGRESS_TIMEOUT_MS` (90s) before the in-loop watchdog
@@ -2607,11 +2607,11 @@ const VISIBLE_RETRY_THRESHOLD_MS = 10_000;
  *
  * ORDERING INVARIANT (each bound must stay strictly smaller than the next —
  * do not change one without re-checking the others). This cap exists ONLY
- * where the 40s ceiling exists: off hosted runtimes (local dev, self-hosted
- * long-lived Node) `resolveRunSoftTimeoutMs` resolves to 0 (no soft-timeout
- * regime, no platform wall), a genuinely slow first token — large local
- * contexts, slow local providers — is legitimate, and the full 90s window
- * applies unchanged:
+ * where the 40s ceiling exists. Off hosted runtimes (local dev, self-hosted
+ * long-lived Node) and on streaming hosts (Cloud Run, Fly, Render) there is
+ * no ~40s platform wall, a genuinely slow first token — large contexts, slow
+ * providers, long extended thinking — is legitimate, and no first-event cap
+ * applies. Where it does apply:
  *   FOREGROUND_FIRST_MODEL_EVENT_TIMEOUT_MS (25s, here)
  * < HOSTED_SOFT_TIMEOUT_CEILING_MS           (40s, run-manager.ts)
  * < MODEL_STREAM_NO_PROGRESS_TIMEOUT_MS      (90s, above)
@@ -9171,7 +9171,7 @@ async function runAgentLoopInternal(opts: {
         let lastModelStreamProgressAt = Date.now();
         let hasReceivedFirstEngineEvent = false;
         const isClampedForegroundRuntimeForThisCall =
-          isHostedRuntime() && !isInBackgroundFunctionRuntime();
+          isShortRequestWallRuntime() && !isInBackgroundFunctionRuntime();
         const sendToolInputActivity = (
           toolName: string | undefined,
           toolInputId?: string,

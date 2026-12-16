@@ -15140,6 +15140,43 @@ describe("runAgentLoop", () => {
     }
   });
 
+  it.each<[string, () => void]>([
+    ["Cloud Run", () => vi.stubEnv("K_SERVICE", "analytics-api")],
+    ["Fly", () => vi.stubEnv("FLY_APP_NAME", "analytics")],
+    ["Render", () => vi.stubEnv("RENDER", "true")],
+  ])(
+    "a hung FIRST model event has NO in-loop bound on a streaming host (%s)",
+    async (_host, markHost) => {
+      const restoreEnv = snapshotAndClearRuntimePredicateEnv();
+      markHost();
+      vi.useFakeTimers({ now: 1_000_000 });
+      const events: AgentChatEvent[] = [];
+      const controller = new AbortController();
+
+      try {
+        const run = runAgentLoop({
+          engine: abortableHangingEngine(),
+          model: "test-model",
+          systemPrompt: "system",
+          tools: [],
+          messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+          actions: {},
+          send: (event) => events.push(event),
+          signal: controller.signal,
+        });
+        void run.catch(() => undefined);
+
+        await vi.advanceTimersByTimeAsync(10 * 60_000);
+        expect(events).toEqual([{ type: "model_stream", status: "start" }]);
+        controller.abort();
+        await run.catch(() => undefined);
+      } finally {
+        vi.useRealTimers();
+        restoreEnv();
+      }
+    },
+  );
+
   it("a gap AFTER the first event is NEVER bounded in-loop, even on hosted foreground", async () => {
     const restoreEnv = snapshotAndClearRuntimePredicateEnv();
     process.env.AWS_LAMBDA_FUNCTION_NAME = "server";
