@@ -86,7 +86,8 @@ export function ComposeEmojiPicker({
   const searchLabel = t("mail.emoji.search");
   const closeLabel = t("mail.emoji.close");
   const noResultsLabel = t(
-    "mail.emoji.noResults", // i18n-key-ignore
+    // i18n-key-ignore
+    "mail.emoji.noResults",
     { defaultValue: "No matching emoji" },
   );
 

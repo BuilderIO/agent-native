@@ -1,10 +1,10 @@
+import { appPath } from "@agent-native/core/client/api-path";
+import { useT } from "@agent-native/core/client/i18n";
 import {
   demoModeEpoch,
   type DemoModeChange,
   type DemoModeSettings,
 } from "@agent-native/toolkit/app/house/demo-mode";
-import { appPath } from "@agent-native/core/client/api-path";
-import { useT } from "@agent-native/core/client/i18n";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   createContext,

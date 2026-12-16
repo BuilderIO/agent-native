@@ -1,6 +1,6 @@
+import { getAppConfig } from "@agent-native/core/app-config";
 import { modStorePermissions } from "@agent-native/toolkit/app/house/mod-store-server";
 import { createModStore } from "@agent-native/toolkit/app/house/mods-store";
-import { getAppConfig } from "@agent-native/core/app-config";
 
 import {
   MOD_APP,

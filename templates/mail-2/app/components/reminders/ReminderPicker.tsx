@@ -43,7 +43,7 @@ export interface ReminderPickerOption {
 
 export interface ReminderPickerLabels {
   title: string;
-  hint: string;
+  hint?: string;
   ifNoReply: string;
   regardless: string;
   noResults: string;

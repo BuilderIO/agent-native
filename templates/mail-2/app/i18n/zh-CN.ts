@@ -1,3 +1,5 @@
+import { withMailMessages } from "./messages/with-mail-messages";
+
 const messages = {
   bulkActions: {
     history: "查看过去一周执行的批量操作。",
@@ -2356,7 +2358,7 @@ const messages = {
       tryAgain: "重试",
       setThemeLight: "Set Theme: Light",
       setThemeDark: "Set Theme: Dark",
-      signOut: "Sign Out",
+      signOut: "退出登录",
       addAccount: "添加账号",
       chooseGmailAccount: "选择 Gmail 账号",
       account: "账号",
@@ -2521,7 +2523,7 @@ const messages = {
       copySubject: "复制主题",
       copySubjectError: "无法复制主题",
       copyMessageContents: "复制邮件内容",
-      copyRecipients: "Copy Recipients",
+      copyRecipients: "复制收件人",
       copiedSubject: "主题已复制到剪贴板。",
       copiedRecipients: "收件人已复制到剪贴板。",
       copiedMessage: "邮件已复制到剪贴板。",
@@ -2530,7 +2532,7 @@ const messages = {
       copiedAttachments: "附件已复制到剪贴板。",
       copiedLink: "“{{link}}”已复制到剪贴板。",
       copyFailed: "剪贴板访问被拒绝。请允许访问并重试。",
-      phishingReported: "Phishing Reported.",
+      phishingReported: "已举报网络钓鱼。",
       commandThreadTitle: "邮件命令",
       paletteSplitInboxAdd: "添加到拆分收件箱",
       paletteSplitInboxNew: "新建拆分收件箱",
@@ -2813,8 +2815,6 @@ const messages = {
       paletteReminderGoTo: "前往提醒事项",
       paletteReminderSettings: "提醒事项设置",
       paletteCandidateNewAskAiConversation: "新建 Ask AI 对话",
-      paletteCandidateAttendMobileWebinarMobileTraining:
-        "参加移动网络研讨会（移动培训）",
       paletteCandidateCreateEvent: "创建活动",
       paletteCandidateCreateEmptyEvent: "创建空活动",
       paletteCandidateNotificationSettingsEventNotifications:
@@ -2866,7 +2866,6 @@ const messages = {
       paletteCandidateGoToSnippets: "前往片段",
       paletteGoToLabel: "前往{{name}}",
       paletteCandidateAddToTeam: "添加到团队",
-      paletteCandidateUpdatePaymentMethod: "更新付款方式",
       sampleSnippetName: "示例回复",
       sampleSnippetBody: "示例内容",
       noMatchingCommand: "没有匹配的命令。",
@@ -3235,4 +3234,4 @@ const messages = {
   },
 };
 
-export default messages;
+export default withMailMessages(messages, "zh-CN");

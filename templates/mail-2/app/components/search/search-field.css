@@ -1130,7 +1130,6 @@ body:has(.mail-search-query-input:placeholder-shown)
 }
 
 @media (min-width: 768px) and (max-width: 1199px) and (pointer: fine) {
-
   .mail-workspace
     .mail-inbox-header:has(.mail-search-query-input)
     .mail-inbox-toolbar

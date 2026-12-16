@@ -1,8 +1,4 @@
 import {
-  customViewIdSchema,
-  customViewItemIds,
-} from "@agent-native/toolkit/app/house/custom-views";
-import {
   currentActionApproval,
   defineAction,
   fail,
@@ -12,6 +8,10 @@ import {
   getRequestContext,
   getRequestUserEmail,
 } from "@agent-native/core/server";
+import {
+  customViewIdSchema,
+  customViewItemIds,
+} from "@agent-native/toolkit/app/house/custom-views";
 import { z } from "zod";
 
 import {

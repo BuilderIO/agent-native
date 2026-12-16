@@ -4,9 +4,9 @@ import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { agentNative } from "@agent-native/core/vite";
 import { scopeHouseKitStyles } from "@agent-native/toolkit/app/house/scope-css";
 import { scopeSettingsStyles } from "@agent-native/toolkit/app/house/settings-scope-css";
-import { agentNative } from "@agent-native/core/vite";
 import { reactRouter } from "@react-router/dev/vite";
 import { defineConfig, type Plugin } from "vite";
 

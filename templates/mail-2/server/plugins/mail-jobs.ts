@@ -195,6 +195,7 @@ export default function registerMailJobs(): void {
     "mail2-split-classification",
     async ({ signal, deadlineAt }) => {
       await ensureMail2Database();
+      // guard:allow-unbounded-read - one row per connected mailbox, and the sweep visits every account.
       const accounts = await getDb()
         .select({
           ownerEmail: mailSyncAccounts.ownerEmail,

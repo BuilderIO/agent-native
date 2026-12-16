@@ -1,4 +1,3 @@
-import { DRAFT_STYLE_USE } from "@agent-native/toolkit/app/house/draft-style";
 import {
   getCurrentRequestBrowserTabId,
   readAppStateForCurrentTab,
@@ -12,6 +11,7 @@ import {
   loadActionsFromStaticRegistry,
   mergeCoreSharingActions,
 } from "@agent-native/core/server";
+import { DRAFT_STYLE_USE } from "@agent-native/toolkit/app/house/draft-style";
 
 import actionsRegistry from "../../.generated/actions-registry.js";
 import { mailPendingDecision } from "../../shared/mail-pending-change.js";
@@ -38,9 +38,9 @@ const pendingDecisions = new WeakMap<
 >();
 
 const INITIAL_TOOL_NAMES = [
-  CONFIRM_CHANGE,
+  "confirm-mail-chat-change",
   "list-mail-for-chat",
-  CREATE_MOD_DRAFT,
+  "mods-create-draft",
   "search-mail-contacts",
   "reply-to-person",
   "remember-mail-contact",

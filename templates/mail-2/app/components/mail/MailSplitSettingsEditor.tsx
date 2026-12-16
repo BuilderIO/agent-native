@@ -1,6 +1,4 @@
 import { useFormatters, useT } from "@agent-native/core/client/i18n";
-import { Checkbox } from "@agent-native/toolkit/ui/checkbox";
-import { Switch } from "@agent-native/toolkit/ui/switch";
 import {
   IconArrowLeft,
   IconCheck,
@@ -17,6 +15,9 @@ import {
   useState,
 } from "react";
 import { toast } from "sonner";
+
+import { Checkbox } from "@/components/ui/checkbox";
+import { Switch } from "@/components/ui/switch";
 
 import type { InboxThreadItem } from "../../../shared/inbox-threads.js";
 import type { MailAutoLabelSettings } from "../../../shared/mail-auto-label-settings.js";

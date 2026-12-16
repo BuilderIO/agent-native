@@ -16,7 +16,9 @@ export function MailSignOutDialog({
   t: MailSignOutTranslator;
   control: MailSignOutControl;
 }) {
-  const label = t("mail.settingsCopy.signOut", { defaultValue: "Sign Out" });
+  const label = t("mail.settingsCopy.signOut" /* i18n-key-ignore */, {
+    defaultValue: "Sign Out",
+  });
   return (
     <Dialog
       open={control.confirmOpen}
@@ -63,7 +65,9 @@ export function MailSignOutRow({
   t: MailSignOutTranslator;
   control: MailSignOutControl;
 }) {
-  const label = t("mail.settingsCopy.signOut", { defaultValue: "Sign Out" });
+  const label = t("mail.settingsCopy.signOut" /* i18n-key-ignore */, {
+    defaultValue: "Sign Out",
+  });
   return (
     <>
       <button

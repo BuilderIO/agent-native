@@ -5226,7 +5226,7 @@ export const ThreadDetail = memo(function ThreadDetail({
               <button
                 type="button"
                 ref={attachmentPreviewCloseRef}
-                aria-label={t("mail.thread.closePreview")}
+                aria-label={t("mail.thread.closePreview" /* i18n-key-ignore */)}
                 onClick={closeAttachmentPreview}
                 className="mail-attachment-preview-action"
               >
@@ -5245,7 +5245,10 @@ export const ThreadDetail = memo(function ThreadDetail({
               <button
                 type="button"
                 className="mail-attachment-preview-nav mail-attachment-preview-nav-prev"
-                aria-label={t("mail.thread.previousAttachments")}
+                aria-label={t(
+                  /* i18n-key-ignore */
+                  "mail.thread.previousAttachments" /* i18n-key-ignore */,
+                )}
                 disabled={attachmentPreview.index === 0}
                 onClick={() =>
                   void loadAttachmentPreview(
@@ -5318,7 +5321,10 @@ export const ThreadDetail = memo(function ThreadDetail({
               <button
                 type="button"
                 className="mail-attachment-preview-nav mail-attachment-preview-nav-next"
-                aria-label={t("mail.thread.nextAttachments")}
+                aria-label={t(
+                  /* i18n-key-ignore */
+                  "mail.thread.nextAttachments" /* i18n-key-ignore */,
+                )}
                 disabled={
                   attachmentPreview.index ===
                   attachmentPreview.attachments.length - 1

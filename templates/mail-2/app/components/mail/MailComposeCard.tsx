@@ -443,7 +443,7 @@ export function MailComposeCard() {
     return (
       <div className="p-4" role="alert">
         <Link to="/home" target="_top">
-          {t("mail.accounts.connectGmail")}
+          {t("mail.accounts.connectGmail" /* i18n-key-ignore */)}
         </Link>
       </div>
     );
@@ -486,7 +486,7 @@ export function MailComposeCard() {
     return (
       <div className="p-4" role="alert">
         <Link to="/home" target="_top">
-          {t("mail.accounts.connectGmail")}
+          {t("mail.accounts.connectGmail" /* i18n-key-ignore */)}
         </Link>
       </div>
     );

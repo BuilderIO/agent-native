@@ -79,7 +79,7 @@ function KnowledgeEditor({
     event.preventDefault();
     if (busy.current) return;
     if (!name.trim() || (kind !== "file" && !content.trim())) {
-      setError(t("mail.knowledge.blank"));
+      setError(t("mail.knowledge.blank" /* i18n-key-ignore */));
       return;
     }
     busy.current = true;
@@ -96,7 +96,10 @@ function KnowledgeEditor({
           kind,
           fileName: file.name,
           mediaType: file.type || "application/octet-stream",
-          data: await readFile(file, t("mail.knowledge.readFailed")),
+          data: await readFile(
+            file,
+            t("mail.knowledge.readFailed" /* i18n-key-ignore */),
+          ),
         };
       } else if (kind === "link")
         draft = { ...base, kind, url: content.trim() };

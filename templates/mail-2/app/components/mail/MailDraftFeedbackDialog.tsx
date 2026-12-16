@@ -1,7 +1,8 @@
 import { agentNativePath } from "@agent-native/core/client/api-path";
 import { useT } from "@agent-native/core/client/i18n";
-import { Checkbox } from "@agent-native/toolkit/ui/checkbox";
 import { useEffect, useId, useState } from "react";
+
+import { Checkbox } from "@/components/ui/checkbox";
 
 import { Button } from "../ui/button";
 import { Dialog, DialogContent, DialogTitle } from "../ui/dialog";

@@ -1,6 +1,6 @@
-import type { ExperienceMod } from "@agent-native/toolkit/app/house/experience-mods";
 import type { ExperienceDeviation } from "@agent-native/core/experience-profiles";
 import { defineFeatureFlag } from "@agent-native/core/feature-flags/registry";
+import type { ExperienceMod } from "@agent-native/toolkit/app/house/experience-mods";
 
 import { MAIL_BOT_WHISPER } from "./feature-flags.js";
 import {

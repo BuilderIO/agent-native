@@ -51,7 +51,7 @@ export function SettingsPage() {
       ),
       {
         id: MAIL_DELIVERY_SETTINGS_PAGE,
-        label: t("mail.delivery.title", {
+        label: t("mail.delivery.title" /* i18n-key-ignore */, {
           defaultValue: "Forwarding and POP/IMAP",
         }),
         content: <MailDeliverySettings />,

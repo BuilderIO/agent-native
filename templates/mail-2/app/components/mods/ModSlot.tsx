@@ -1,13 +1,13 @@
 import {
-  useModStoreAvailable,
-  useModStoreLayout,
-} from "@agent-native/toolkit/app/house/mod-store-ui";
-import { useModsOn } from "@agent-native/toolkit/app/house/mods-provider";
-import {
   useActionMutation,
   useActionQuery,
 } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
+import {
+  useModStoreAvailable,
+  useModStoreLayout,
+} from "@agent-native/toolkit/app/house/mod-store-ui";
+import { useModsOn } from "@agent-native/toolkit/app/house/mods-provider";
 import { useState } from "react";
 
 import { MOD_SLOT_CAPACITY, type ModManifest } from "../../../shared/mods";

@@ -1561,9 +1561,13 @@ export function MailCommandRegion({
           paletteId="main:compose-popout"
           highlightedPaletteId={highlightedPaletteId}
           className="mail-palette-result-row mail-palette-selected-thread-action"
-          value={t("mail.workspace.palettePopOutCompose", {
-            defaultValue: "Pop Out Compose",
-          })}
+          value={t(
+            /* i18n-key-ignore */
+            "mail.workspace.palettePopOutCompose" /* i18n-key-ignore */,
+            {
+              defaultValue: "Pop Out Compose",
+            },
+          )}
           onSelect={() => {
             closeCommandPalette();
             openComposePopoutWindow();
@@ -1571,9 +1575,13 @@ export function MailCommandRegion({
         >
           <PaletteRowContent
             icon={IconWindowMaximize}
-            label={t("mail.workspace.palettePopOutCompose", {
-              defaultValue: "Pop Out Compose",
-            })}
+            label={t(
+              /* i18n-key-ignore */
+              "mail.workspace.palettePopOutCompose" /* i18n-key-ignore */,
+              {
+                defaultValue: "Pop Out Compose",
+              },
+            )}
             shortcut="Shift+C"
           />
         </MailPaletteCommandItem>
@@ -2897,9 +2905,11 @@ export function MailCommandRegion({
                           "mail.workspace.paletteCandidateCreateSnippet",
                         ),
                         createSnippetFromDraft: t(
+                          /* i18n-key-ignore */
                           "mail.workspace.paletteActionCreateSnippetFromDraft",
                         ),
                         discardDraft: t(
+                          /* i18n-key-ignore */
                           "mail.workspace.paletteActionDiscardDraft",
                         ),
                         markNotDone: t("mail.thread.markNotDoneAction"),

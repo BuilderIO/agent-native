@@ -1,6 +1,7 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { useIsHouseSkin } from "@agent-native/toolkit/app/house";
-import { Button as HouseButton } from "@agent-native/toolkit/ui/base-ui/button";
+
+import { Button as HouseButton } from "@/components/ui/house-button";
 
 import type { MailPriority } from "../../../shared/mail-priority.js";
 import { Button } from "../ui/button";

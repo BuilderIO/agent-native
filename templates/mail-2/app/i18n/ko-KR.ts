@@ -1,3 +1,5 @@
+import { withMailMessages } from "./messages/with-mail-messages";
+
 const messages = {
   bulkActions: {
     history: "지난 일주일간 실행한 일괄 작업을 확인하세요.",
@@ -2475,7 +2477,7 @@ const messages = {
       tryAgain: "다시 시도",
       setThemeLight: "Set Theme: Light",
       setThemeDark: "Set Theme: Dark",
-      signOut: "Sign Out",
+      signOut: "로그아웃",
       addAccount: "계정 추가",
       chooseGmailAccount: "Gmail 계정 선택",
       account: "계정",
@@ -2651,7 +2653,7 @@ const messages = {
       copySubject: "제목 복사",
       copySubjectError: "제목을 복사하지 못했습니다",
       copyMessageContents: "메시지 내용 복사",
-      copyRecipients: "Copy Recipients",
+      copyRecipients: "수신자 복사",
       copiedSubject: "제목을 클립보드에 복사했습니다.",
       copiedRecipients: "받는사람을 클립보드에 복사했습니다.",
       copiedMessage: "메시지를 클립보드에 복사했습니다.",
@@ -2662,7 +2664,7 @@ const messages = {
       copiedLink: '"{{link}}"을(를) 클립보드에 복사했습니다.',
       copyFailed:
         "클립보드 접근이 거부되었습니다. 접근을 허용하고 다시 시도하세요.",
-      phishingReported: "Phishing Reported.",
+      phishingReported: "피싱으로 신고했습니다.",
       commandThreadTitle: "메일 명령",
       paletteSplitInboxAdd: "분할 받은편지함에 추가",
       paletteSplitInboxNew: "새 분할 받은편지함",
@@ -2967,8 +2969,6 @@ const messages = {
       paletteReminderGoTo: "리마인더로 이동",
       paletteReminderSettings: "리마인더 설정",
       paletteCandidateNewAskAiConversation: "Ask AI 새 대화",
-      paletteCandidateAttendMobileWebinarMobileTraining:
-        "모바일 웨비나 참석 (모바일 교육)",
       paletteCandidateCreateEvent: "이벤트 만들기",
       paletteCandidateCreateEmptyEvent: "빈 이벤트 만들기",
       paletteCandidateNotificationSettingsEventNotifications:
@@ -3022,7 +3022,6 @@ const messages = {
       paletteCandidateGoToSnippets: "스니펫으로 이동",
       paletteGoToLabel: "{{name}}(으)로 이동",
       paletteCandidateAddToTeam: "팀에 추가",
-      paletteCandidateUpdatePaymentMethod: "결제 수단 업데이트",
       sampleSnippetName: "예시 답장",
       sampleSnippetBody: "예시 문구",
       noMatchingCommand: "일치하는 명령이 없습니다.",
@@ -3404,4 +3403,4 @@ const messages = {
   },
 };
 
-export default messages;
+export default withMailMessages(messages, "ko-KR");

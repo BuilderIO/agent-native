@@ -233,7 +233,7 @@ export function PhoneHomeActions({
         <button
           type="button"
           className="mail-inbox-scroll-top"
-          aria-label={t("mail.navigation.scrollToTop", {
+          aria-label={t("mail.navigation.scrollToTop" /* i18n-key-ignore */, {
             defaultValue: "Scroll to top",
           })}
           disabled={scrollHidden}

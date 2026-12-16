@@ -54,7 +54,9 @@ function MailFooterSettingsSkeleton({
       ))}
       <section className="mb-5">
         <h3 className="mail-settings-section-heading mb-1 text-[12px] font-bold text-foreground">
-          {t("mail.settingsCopy.myAccount", { defaultValue: "My Account" })}
+          {t("mail.settingsCopy.myAccount" /* i18n-key-ignore */, {
+            defaultValue: "My Account",
+          })}
         </h3>
         <button
           className="flex w-full items-center pb-2 text-left text-xs leading-4 text-muted-foreground hover:text-foreground max-md:min-h-11"

@@ -1,9 +1,9 @@
-import { ModsProvider } from "@agent-native/toolkit/app/house/mods-provider";
 import { configureTracking } from "@agent-native/core/client/analytics";
 import {
   createAgentNativeQueryClient,
   useDbSync,
 } from "@agent-native/core/client/hooks";
+import { ModsProvider } from "@agent-native/toolkit/app/house/mods-provider";
 import { AppProviders } from "@agent-native/toolkit/app/providers";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";

@@ -1,9 +1,10 @@
-import { InlineFrame } from "@agent-native/toolkit/app/house/inline-embed";
 import { appBasePath } from "@agent-native/core/client/api-path";
 import { useLocale, useT } from "@agent-native/core/client/i18n";
-import { Alert, AlertDescription } from "@agent-native/toolkit/ui/alert";
+import { InlineFrame } from "@agent-native/toolkit/app/house/inline-embed";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useLocation, useSearchParams } from "react-router";
+
+import { Alert, AlertDescription } from "@/components/ui/alert";
 
 import {
   MailChatFolderSchema,
@@ -229,7 +230,7 @@ export default function MailDigestCardRoute() {
         <div className="p-4" role="alert">
           <Button variant="outline" size="sm" asChild>
             <a href={appBasePath() + "/home"} target="_top">
-              {t("mail.accounts.connectGmail")}
+              {t("mail.accounts.connectGmail" /* i18n-key-ignore */)}
             </a>
           </Button>
         </div>

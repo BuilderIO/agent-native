@@ -29,7 +29,9 @@ export const mailSyncAccounts = pgTable(
     accountEmail: text("account_email").notNull(),
     connectionId: text("connection_id"),
     historyId: text("history_id"),
+    // guard:allow-plaintext-secret-column - a Gmail paging cursor, not a credential
     historyPageToken: text("history_page_token"),
+    // guard:allow-plaintext-secret-column - a Gmail paging cursor, not a credential
     initialPageToken: text("initial_page_token"),
     pendingHistoryId: text("pending_history_id"),
     readStateRepairAfter: bigint("read_state_repair_after", {
@@ -624,6 +626,7 @@ export const mailSharedConversations = pgTable(
   "mail2_shared_conversations",
   {
     id: text("id").primaryKey(),
+    // guard:allow-plaintext-secret-column - revocable read-only share link id the owner can copy again
     token: text("token").notNull(),
     ownerEmail: text("owner_email").notNull(),
     accountEmail: text("account_email").notNull(),

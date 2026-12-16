@@ -1,3 +1,5 @@
+import { withMailMessages } from "./messages/with-mail-messages";
+
 const messages = {
   bulkActions: {
     history: "Revisa las acciones masivas que hiciste la última semana.",
@@ -2622,7 +2624,7 @@ const messages = {
       tryAgain: "Intentar de nuevo",
       setThemeLight: "Set Theme: Light",
       setThemeDark: "Set Theme: Dark",
-      signOut: "Sign Out",
+      signOut: "Cerrar sesión",
       addAccount: "Añadir cuenta",
       chooseGmailAccount: "Elige una cuenta de Gmail",
       account: "Cuenta",
@@ -2818,7 +2820,7 @@ const messages = {
       copySubject: "Copiar asunto",
       copySubjectError: "No se pudo copiar el asunto",
       copyMessageContents: "Copiar contenido del mensaje",
-      copyRecipients: "Copy Recipients",
+      copyRecipients: "Copiar destinatarios",
       copiedSubject: "Asunto copiado al portapapeles.",
       copiedRecipients: "Destinatarios copiados al portapapeles.",
       copiedMessage: "Mensaje copiado al portapapeles.",
@@ -2829,7 +2831,7 @@ const messages = {
       copiedLink: "«{{link}}» copiado al portapapeles.",
       copyFailed:
         "Se denegó el acceso al portapapeles. Permite el acceso e inténtalo de nuevo.",
-      phishingReported: "Phishing Reported.",
+      phishingReported: "Phishing denunciado.",
       commandThreadTitle: "Comandos de Mail",
       paletteSplitInboxAdd: "Añadir a la bandeja de entrada dividida",
       paletteSplitInboxNew: "Nueva bandeja de entrada dividida",
@@ -3166,8 +3168,6 @@ const messages = {
       paletteReminderGoTo: "Ir a recordatorios",
       paletteReminderSettings: "Ajustes de recordatorios",
       paletteCandidateNewAskAiConversation: "Nueva conversación de Ask AI",
-      paletteCandidateAttendMobileWebinarMobileTraining:
-        "Asistir al seminario web móvil (formación móvil)",
       paletteCandidateCreateEvent: "Crear evento",
       paletteCandidateCreateEmptyEvent: "Crear evento vacío",
       paletteCandidateNotificationSettingsEventNotifications:
@@ -3229,7 +3229,6 @@ const messages = {
       paletteCandidateGoToSnippets: "Ir a fragmentos",
       paletteGoToLabel: "Ir a {{name}}",
       paletteCandidateAddToTeam: "Añadir al equipo",
-      paletteCandidateUpdatePaymentMethod: "Actualizar método de pago",
       sampleSnippetName: "Respuesta de ejemplo",
       sampleSnippetBody: "Texto de ejemplo",
       noMatchingCommand: "No hay ningún comando que coincida.",
@@ -3621,4 +3620,4 @@ const messages = {
   },
 };
 
-export default messages;
+export default withMailMessages(messages, "es-ES");

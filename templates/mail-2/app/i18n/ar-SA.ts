@@ -1,3 +1,5 @@
+import { withMailMessages } from "./messages/with-mail-messages";
+
 const messages = {
   bulkActions: {
     history: "راجع الإجراءات الجماعية التي نفّذتها في الأسبوع الماضي.",
@@ -2556,7 +2558,7 @@ const messages = {
       tryAgain: "حاول مرة أخرى",
       setThemeLight: "Set Theme: Light",
       setThemeDark: "Set Theme: Dark",
-      signOut: "Sign Out",
+      signOut: "تسجيل الخروج",
       addAccount: "إضافة حساب",
       chooseGmailAccount: "اختر حساب Gmail",
       account: "الحساب",
@@ -2763,7 +2765,7 @@ const messages = {
       copySubject: "نسخ الموضوع",
       copySubjectError: "تعذر نسخ الموضوع",
       copyMessageContents: "نسخ محتوى الرسالة",
-      copyRecipients: "Copy Recipients",
+      copyRecipients: "نسخ المستلمين",
       copiedSubject: "تم نسخ الموضوع إلى الحافظة.",
       copiedRecipients: "تم نسخ المستلمين إلى الحافظة.",
       copiedMessage: "تم نسخ الرسالة إلى الحافظة.",
@@ -2773,7 +2775,7 @@ const messages = {
       copiedAttachments: "تم نسخ المرفقات إلى الحافظة.",
       copiedLink: 'تم نسخ "{{link}}" إلى الحافظة.',
       copyFailed: "تم رفض الوصول إلى الحافظة. اسمح بالوصول وحاول مرة أخرى.",
-      phishingReported: "Phishing Reported.",
+      phishingReported: "تم الإبلاغ عن التصيد الاحتيالي.",
       commandThreadTitle: "أوامر البريد",
       paletteSplitInboxAdd: "إضافة إلى صندوق وارد مقسّم",
       paletteSplitInboxNew: "صندوق وارد مقسّم جديد",
@@ -3088,8 +3090,6 @@ const messages = {
       paletteReminderGoTo: "الانتقال إلى التذكيرات",
       paletteReminderSettings: "إعدادات التذكيرات",
       paletteCandidateNewAskAiConversation: "محادثة جديدة مع Ask AI",
-      paletteCandidateAttendMobileWebinarMobileTraining:
-        "حضور ندوة الويب على الهاتف (تدريب الهاتف)",
       paletteCandidateCreateEvent: "إنشاء حدث",
       paletteCandidateCreateEmptyEvent: "إنشاء حدث فارغ",
       paletteCandidateNotificationSettingsEventNotifications:
@@ -3147,7 +3147,6 @@ const messages = {
       paletteCandidateGoToSnippets: "الانتقال إلى المقتطفات",
       paletteGoToLabel: "الانتقال إلى {{name}}",
       paletteCandidateAddToTeam: "إضافة إلى الفريق",
-      paletteCandidateUpdatePaymentMethod: "تحديث طريقة الدفع",
       sampleSnippetName: "رد نموذجي",
       sampleSnippetBody: "نص نموذجي",
       noMatchingCommand: "لا يوجد أمر مطابق.",
@@ -3526,4 +3525,4 @@ const messages = {
   },
 };
 
-export default messages;
+export default withMailMessages(messages, "ar-SA");

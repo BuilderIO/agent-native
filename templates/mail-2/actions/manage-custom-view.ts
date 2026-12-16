@@ -1,8 +1,8 @@
+import { defineAction } from "@agent-native/core/action";
 import {
   manageCustomViewInputSchema,
   manageCustomViewResultSchema,
 } from "@agent-native/toolkit/app/house/custom-views";
-import { defineAction } from "@agent-native/core/action";
 
 import {
   mailCustomViews,

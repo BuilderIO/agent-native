@@ -1,3 +1,5 @@
+import { withMailMessages } from "./messages/with-mail-messages";
+
 const messages = {
   bulkActions: {
     history: "過去1週間の一括操作を確認できます。",
@@ -2512,7 +2514,7 @@ const messages = {
       tryAgain: "もう一度試す",
       setThemeLight: "Set Theme: Light",
       setThemeDark: "Set Theme: Dark",
-      signOut: "Sign Out",
+      signOut: "サインアウト",
       addAccount: "アカウントを追加",
       chooseGmailAccount: "Gmailアカウントを選択",
       account: "アカウント",
@@ -2694,7 +2696,7 @@ const messages = {
       copySubject: "件名をコピー",
       copySubjectError: "件名をコピーできませんでした",
       copyMessageContents: "メッセージの内容をコピー",
-      copyRecipients: "Copy Recipients",
+      copyRecipients: "宛先をコピー",
       copiedSubject: "件名をクリップボードにコピーしました。",
       copiedRecipients: "受信者をクリップボードにコピーしました。",
       copiedMessage: "メッセージをクリップボードにコピーしました。",
@@ -2705,7 +2707,7 @@ const messages = {
       copiedLink: "「{{link}}」をクリップボードにコピーしました。",
       copyFailed:
         "クリップボードへのアクセスが拒否されました。アクセスを許可して、もう一度お試しください。",
-      phishingReported: "Phishing Reported.",
+      phishingReported: "フィッシングを報告しました。",
       commandThreadTitle: "メールコマンド",
       paletteSplitInboxAdd: "分割受信トレイに追加",
       paletteSplitInboxNew: "新しい分割受信トレイ",
@@ -3019,8 +3021,6 @@ const messages = {
       paletteReminderGoTo: "リマインダーを開く",
       paletteReminderSettings: "リマインダーの設定",
       paletteCandidateNewAskAiConversation: "Ask AIの新しい会話",
-      paletteCandidateAttendMobileWebinarMobileTraining:
-        "モバイルウェビナーに参加（モバイルトレーニング）",
       paletteCandidateCreateEvent: "イベントを作成",
       paletteCandidateCreateEmptyEvent: "空のイベントを作成",
       paletteCandidateNotificationSettingsEventNotifications:
@@ -3077,7 +3077,6 @@ const messages = {
       paletteCandidateGoToSnippets: "スニペットに移動",
       paletteGoToLabel: "{{name}}に移動",
       paletteCandidateAddToTeam: "チームに追加",
-      paletteCandidateUpdatePaymentMethod: "支払い方法を更新",
       sampleSnippetName: "返信の例",
       sampleSnippetBody: "文面の例",
       noMatchingCommand: "一致するコマンドはありません。",
@@ -3465,4 +3464,4 @@ const messages = {
   },
 };
 
-export default messages;
+export default withMailMessages(messages, "ja-JP");

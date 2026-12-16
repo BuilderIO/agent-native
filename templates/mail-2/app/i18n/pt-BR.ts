@@ -1,3 +1,5 @@
+import { withMailMessages } from "./messages/with-mail-messages";
+
 const messages = {
   bulkActions: {
     history: "Veja as ações em massa que você fez nos últimos sete dias.",
@@ -1634,7 +1636,7 @@ const messages = {
       autoDraftResponses: "Respostas",
       autoDraftResponsesDescription:
         "Deixe o Mail começar uma resposta quando a mensagem pedir retorno.",
-      autoDraftFollowUps: "Follow-ups",
+      autoDraftFollowUps: "Acompanhamentos",
       autoDraftFollowUpsDescription:
         "Envie lembretes quando não responderem aos seus e-mails.",
       autoDraftMockLabel: "Rascunho de resposta",
@@ -2604,7 +2606,7 @@ const messages = {
       tryAgain: "Tentar novamente",
       setThemeLight: "Set Theme: Light",
       setThemeDark: "Set Theme: Dark",
-      signOut: "Sign Out",
+      signOut: "Sair",
       addAccount: "Adicionar conta",
       chooseGmailAccount: "Escolha uma conta do Gmail",
       account: "Conta",
@@ -2802,7 +2804,7 @@ const messages = {
       copySubject: "Copiar assunto",
       copySubjectError: "Não foi possível copiar o assunto",
       copyMessageContents: "Copiar conteúdo da mensagem",
-      copyRecipients: "Copy Recipients",
+      copyRecipients: "Copiar destinatários",
       copiedSubject: "Assunto copiado para a área de transferência.",
       copiedRecipients: "Destinatários copiados para a área de transferência.",
       copiedMessage: "Mensagem copiada para a área de transferência.",
@@ -2813,7 +2815,7 @@ const messages = {
       copiedLink: '"{{link}}" copiado para a área de transferência.',
       copyFailed:
         "O acesso à área de transferência foi negado. Permita o acesso e tente novamente.",
-      phishingReported: "Phishing Reported.",
+      phishingReported: "Phishing denunciado.",
       commandThreadTitle: "Comandos do Mail",
       paletteSplitInboxAdd: "Adicionar à caixa de entrada dividida",
       paletteSplitInboxNew: "Nova caixa de entrada dividida",
@@ -3141,8 +3143,6 @@ const messages = {
       paletteReminderGoTo: "Ir para lembretes",
       paletteReminderSettings: "Configurações de lembretes",
       paletteCandidateNewAskAiConversation: "Nova conversa do Ask AI",
-      paletteCandidateAttendMobileWebinarMobileTraining:
-        "Participar do webinar móvel (treinamento móvel)",
       paletteCandidateCreateEvent: "Criar evento",
       paletteCandidateCreateEmptyEvent: "Criar evento vazio",
       paletteCandidateNotificationSettingsEventNotifications:
@@ -3203,7 +3203,6 @@ const messages = {
       paletteCandidateGoToSnippets: "Ir para snippets",
       paletteGoToLabel: "Ir para {{name}}",
       paletteCandidateAddToTeam: "Adicionar à equipe",
-      paletteCandidateUpdatePaymentMethod: "Atualizar forma de pagamento",
       sampleSnippetName: "Resposta de exemplo",
       sampleSnippetBody: "Texto de exemplo",
       noMatchingCommand: "Nenhum comando correspondente.",
@@ -3591,4 +3590,4 @@ const messages = {
   },
 };
 
-export default messages;
+export default withMailMessages(messages, "pt-BR");

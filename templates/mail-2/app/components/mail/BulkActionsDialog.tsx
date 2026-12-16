@@ -240,7 +240,7 @@ export function BulkActionsDialog({
           onKeyDown={onRowKeyDown}
         >
           <DialogTitle className="text-base font-semibold">
-            {t("bulkActions.header", {
+            {t("bulkActions.header" /* i18n-key-ignore */, {
               defaultValue: BULK_ACTIONS_COPY.header,
             })}
           </DialogTitle>
@@ -274,7 +274,7 @@ export function BulkActionsDialog({
               data-bulk-actions-subheader
             >
               {actions.length === 0
-                ? t("bulkActions.empty", {
+                ? t("bulkActions.empty" /* i18n-key-ignore */, {
                     defaultValue: BULK_ACTIONS_COPY.empty,
                   })
                 : t("bulkActions.history", {
@@ -365,7 +365,7 @@ export function BulkActionsDialog({
             <kbd className="rounded border border-border px-1 font-sans">
               ⌘K
             </kbd>{" "}
-            {t("bulkActions.footerTail", {
+            {t("bulkActions.footerTail" /* i18n-key-ignore */, {
               defaultValue: BULK_ACTIONS_COPY.footerTail,
             })}
           </p>

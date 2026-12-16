@@ -116,6 +116,240 @@ templates/crm/app/routes/tasks.tsx|Task update failed.
 templates/crm/app/routes/tasks.tsx|Tasks are local by default and never write to the provider silently.
 templates/design/app/pages/design-editor/commands/confirm-make-real.ts|Migration failed
 templates/design/app/pages/design-editor/domains/use-editor-generation-and-access.ts|Could not open component source
+templates/mail-2/app/components/compose/ComposeAvailability.tsx|Could not create booking link.
+templates/mail-2/app/components/compose/ComposeRichBody.tsx|mail.compose.blockQuote
+templates/mail-2/app/components/compose/ComposeRichBody.tsx|mail.compose.bulletedList
+templates/mail-2/app/components/compose/ComposeRichBody.tsx|mail.compose.formatBold
+templates/mail-2/app/components/compose/ComposeRichBody.tsx|mail.compose.formatItalic
+templates/mail-2/app/components/compose/ComposeRichBody.tsx|mail.compose.formatStrikethrough
+templates/mail-2/app/components/compose/ComposeRichBody.tsx|mail.compose.formatUnderline
+templates/mail-2/app/components/compose/ComposeRichBody.tsx|mail.compose.numberedList
+templates/mail-2/app/components/compose/text-color.ts|Conscientious Blue
+templates/mail-2/app/components/compose/text-color.ts|Irascible Orange
+templates/mail-2/app/components/compose/text-color.ts|Lava Red
+templates/mail-2/app/components/compose/text-color.ts|No color
+templates/mail-2/app/components/compose/text-color.ts|Pretty In Pink
+templates/mail-2/app/components/compose/text-color.ts|Seafoam Green
+templates/mail-2/app/components/mail/CalendarInviteRsvp.tsx|mail.thread.rsvpAnswerMaybe
+templates/mail-2/app/components/mail/CalendarInviteRsvp.tsx|mail.thread.rsvpAnswerNo
+templates/mail-2/app/components/mail/CalendarInviteRsvp.tsx|mail.thread.rsvpAnswerYes
+templates/mail-2/app/components/mail/CalendarWeekSurface.tsx|mail.thread.rsvpAnswerMaybe
+templates/mail-2/app/components/mail/CalendarWeekSurface.tsx|mail.thread.rsvpAnswerNo
+templates/mail-2/app/components/mail/CalendarWeekSurface.tsx|mail.thread.rsvpAnswerYes
+templates/mail-2/app/components/mail/InboxList.tsx|Inbox Zero
+templates/mail-2/app/components/mail/InboxList.tsx|Loading split settings…
+templates/mail-2/app/components/mail/MailCommandRegion.tsx|mail.thread.movingTo
+templates/mail-2/app/components/mail/MailInboxSelectAll.tsx|shift A
+templates/mail-2/app/components/mail/MailNotification.tsx|Dismiss notification
+templates/mail-2/app/components/mail/MailNotification.tsx|Mail notification
+templates/mail-2/app/components/mail/MailSplitSettingsEditor.tsx|Select up to three additional splits.
+templates/mail-2/app/components/mail/MailSplitSettingsRemote.tsx|Loading split settings…
+templates/mail-2/app/components/mail/MailSplitSettingsRemote.tsx|Try again
+templates/mail-2/app/components/mail/MailSplitSettingsRemote.tsx|Unable to load split settings. Please try again.
+templates/mail-2/app/components/mail/MailSummaryConsentDialog.tsx|Mail AI
+templates/mail-2/app/components/mail/ThreadDetail.tsx|Quoted text
+templates/mail-2/app/components/mail/command-palette/CopyConversation.tsx|Copy Conversation Contents
+templates/mail-2/app/components/mail/command-palette/MessageOpenChooser.tsx|Open Link
+templates/mail-2/app/components/mail/command-palette/calendar-event-commands.ts|Edit Date & Time
+templates/mail-2/app/components/mail/command-palette/calendar-event-commands.ts|Edit Description
+templates/mail-2/app/components/mail/command-palette/calendar-event-commands.ts|Edit Location
+templates/mail-2/app/components/mail/command-palette/calendar-event-commands.ts|Edit Title
+templates/mail-2/app/components/mail/command-palette/calendar-event-commands.ts|Save Event
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Account Settings
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Add Account
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Advanced Search
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Ask AI
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Auto Advance Settings
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Auto Archive Settings
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Auto Bcc Settings
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Auto Draft Settings
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Backtick as Escape
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Block Domain
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Block Sender
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Blocked Senders
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Bulk Actions
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Calendar Settings
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Change BCC
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Change CC
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Change From
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Change Subject
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Change To
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Check for Updates
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Close Calendar
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Contact Us
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Convert Hyphen to Bulleted List
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Copy Attachments
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Copy Conversation Contents
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Copy Link to Shared Conversation
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Copy Message Contents
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Copy Message to new Draft
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Copy Private Link to Conversation
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Copy Private Link to Current Location
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Copy Recipients
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Copy Subject
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Create Empty Event
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Create Event
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Create Snippet
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Create Snippet from Draft
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Create Snippet from Message
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Custom Agent Builder
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Developer: Baseline Grid
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Developer: Force Calendar Sync
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Disable Read Statuses
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Discard Draft
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Discard Snippet
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Download Settings
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Email Notifications
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Emoji Settings
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Filter Conversations
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Forward, Pop Out Draft
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Get Me To Zero
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Help Center
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Hide Empty Split Inboxes
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Image Settings
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Insert Image
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Instant Intro Settings
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Mark Done
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Mark Read
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Mark Spam
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Meet With
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Move to Important
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Move to Other
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|New Ask AI Conversation
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Next Split Inbox
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|No reply
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Note to self
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Notification Settings
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Open Day
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Open Link
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Open Week
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Open action
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Out of Office Reply Settings
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Pop In
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Pop Out Compose
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Pop Out Draft & Search
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Quick Tips
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|RSVP + Mark Done
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|RSVP: Maybe
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|RSVP: No
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|RSVP: Yes
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Recurring Availability
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Remind Me
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Reminder Settings
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Remove External Recipients
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Remove Internal Recipients
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Remove Recipients from
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Remove Reminder
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Remove all Labels
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Remove from Label
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Reply All
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Reply All, Pop Out Draft
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Reply, Pop Out Draft
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Report Phishing
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Save as PDF
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Scheduling Settings
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Select All
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Select All From Here
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Send & Mark Done
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Send + Mark Done
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Send Later
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Share Conversation
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Share Feedback
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Show Declined Events
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Show Sender Full Names
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Show Weekends
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Sign Out
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Split Inbox Library
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Split Inbox Settings
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Start Tutorial
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Stop Sharing Conversation
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Switch Accounts
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Theme Settings
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Unsubscribe, and Mark Done all
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Unsubscribe, and Trash all
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Use Snippet
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Use Snippet Inline
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|View Raw Email Data
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|Write with AI
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|go to All Mail
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|go to Done
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|go to Drafts
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|go to Inbox
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|go to Muted
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|go to Other
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|go to Reminders
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|go to Scheduled
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|go to Sent Mail
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|go to Spam
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|go to Starred
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|go to Trash
+templates/mail-2/app/components/mail/command-palette/command-registry.ts|open Outlook
+templates/mail-2/app/components/mail/mail-thread-selection-sync.ts|Gmail asked us to slow down. Try again shortly.
+templates/mail-2/app/components/mail/move-transition.ts|mail.thread.markingAsSpam
+templates/mail-2/app/components/mail/use-current-location-copy.ts|Open a mail view before copying its location.
+templates/mail-2/app/components/reminders/ReminderPicker.tsx|Close Remind Me
+templates/mail-2/app/components/reminders/ReminderPicker.tsx|Reminder condition
+templates/mail-2/app/components/search/MailWorkspaceSearchInput.tsx|Search history unavailable
+templates/mail-2/app/components/settings/MailReminderSettingsDialogBody.tsx|All messages that need a follow-up
+templates/mail-2/app/components/settings/MailReminderSettingsDialogBody.tsx|All messages with an external recipient
+templates/mail-2/app/components/settings/MailReminderSettingsDialogBody.tsx|No messages
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Add Accounts
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Advanced options
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|All messages that need a follow-up
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|All messages with an external recipient
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Apply your reminder to every draft addressed to someone outside your organization.
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Ask each time
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Auto Archive
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Auto Label Library
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Auto Labels
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Automatic Reminders
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Block all known tracking pixels
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Block all remote images
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Blocked addresses
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Bulk Actions
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Calendar connections
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Calendar display
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Calendar notifications
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Choose where to download attachments.
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Clear Out My Inbox
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Continue in this app
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Default Reminder
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Download Apps
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Email notifications
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Enable follow-up drafts
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Filters and Blocked Addresses
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Have a follow-up ready when a reminder brings a conversation back.
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Inbox templates
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Keep typing while Mail fixes common mistakes, including misspelled words, missing punctuation, and unexpected capitalization.
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Keyboard shortcuts
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Label rules
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Libraries and tools
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Mail for Sales
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Medium dark
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Medium light
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Open Mail
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Other…
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Out of Office Reply
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Pick the skin tone your emoji will use by default.
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Pick what images Mail loads on this device and on mobile.
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Portuguese - Brazil
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Portuguese - Portugal
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Priority instructions
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Return to the conversation list
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Show all images
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Show the newer conversation
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Show the older conversation
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Skip weekends when a reminder is measured in days. Turn this on and a two-day reminder set on Friday comes back on Tuesday.
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Split Inbox
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Split Inbox Library
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Time zones
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Workflow options
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Working hours
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Writing assistant
+templates/mail-2/app/components/settings/MailSettingsPages.tsx|Writing options
+templates/mail-2/app/components/settings/MailSplitSettingsPage.tsx|Loading split settings…
+templates/mail-2/app/components/settings/MailSplitSettingsPage.tsx|Try again
+templates/mail-2/app/routes/shared.$token.tsx|Shared conversation
 templates/mail/app/components/agent-engine-picker.tsx|Connected —
 templates/mail/app/components/agent-engine-picker.tsx|Install: pnpm add
 templates/mail/app/components/agent-engine-picker.tsx|Requires:

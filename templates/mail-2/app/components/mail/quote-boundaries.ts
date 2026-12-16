@@ -8,7 +8,7 @@
  * boundary; nothing in this module touches the DOM or the app state.
  */
 
-import { isLocalizedReplyAttribution } from "../../i18n/forwarded-message-labels";
+import { isLocalizedReplyAttribution } from "../../i18n/messages/forwarded-message-labels";
 
 export function isQuoteAttribution(value: string) {
   const text = value.trim().replace(/\s*([:：])$/, "$1");

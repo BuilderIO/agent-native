@@ -1,5 +1,5 @@
-import { useModsCommand } from "@agent-native/toolkit/app/house/mods-provider";
 import { useT } from "@agent-native/core/client/i18n";
+import { useModsCommand } from "@agent-native/toolkit/app/house/mods-provider";
 import { toast } from "sonner";
 
 import { PaletteCommandItem } from "../mail/command-palette/PaletteCommandItem";

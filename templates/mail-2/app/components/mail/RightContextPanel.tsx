@@ -116,7 +116,7 @@ export function MailSettingsRegionFallback({
       {onAddAccountsOpenChange ? (
         <section className="mb-5 mt-4">
           <h3 className="mb-1 text-[12px] font-bold text-foreground">
-            {t("mail.settingsCopy.myAccount", {
+            {t("mail.settingsCopy.myAccount" /* i18n-key-ignore */, {
               defaultValue: "My Account",
             })}
           </h3>

@@ -226,7 +226,7 @@ export function AskAiDock({
     () =>
       groupHistoryByDate(
         threads.filter((thread) => thread.messageCount > 0),
-        t("agentChat.common.newChat"),
+        t("agentChat.common.newChat" /* i18n-key-ignore */),
         locale,
       ),
     [threads, t, locale],

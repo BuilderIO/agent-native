@@ -1,4 +1,3 @@
-import { actionReceipt } from "@agent-native/toolkit/app/house/custom-views";
 import {
   type ActionRunContext,
   currentActionApproval,
@@ -11,6 +10,7 @@ import {
   getRequestOrgId,
   isIntegrationCallerRequest,
 } from "@agent-native/core/server";
+import { actionReceipt } from "@agent-native/toolkit/app/house/custom-views";
 import { z } from "zod";
 
 import {

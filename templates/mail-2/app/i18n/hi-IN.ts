@@ -1,3 +1,5 @@
+import { withMailMessages } from "./messages/with-mail-messages";
+
 const messages = {
   bulkActions: {
     history: "पिछले हफ़्ते की गई सामूहिक कार्रवाइयाँ देखें।",
@@ -2455,7 +2457,7 @@ const messages = {
       tryAgain: "फिर से कोशिश करें",
       setThemeLight: "Set Theme: Light",
       setThemeDark: "Set Theme: Dark",
-      signOut: "Sign Out",
+      signOut: "साइन आउट",
       addAccount: "खाता जोड़ें",
       chooseGmailAccount: "Gmail खाता चुनें",
       account: "खाता",
@@ -2633,7 +2635,7 @@ const messages = {
       copySubject: "विषय कॉपी करें",
       copySubjectError: "विषय कॉपी नहीं हो सका",
       copyMessageContents: "संदेश की सामग्री कॉपी करें",
-      copyRecipients: "Copy Recipients",
+      copyRecipients: "प्राप्तकर्ताओं को कॉपी करें",
       copiedSubject: "विषय क्लिपबोर्ड पर कॉपी किया गया।",
       copiedRecipients: "प्राप्तकर्ता क्लिपबोर्ड पर कॉपी किए गए।",
       copiedMessage: "संदेश क्लिपबोर्ड पर कॉपी किया गया।",
@@ -2644,7 +2646,7 @@ const messages = {
       copiedLink: '"{{link}}" क्लिपबोर्ड पर कॉपी किया गया।',
       copyFailed:
         "क्लिपबोर्ड तक पहुँच अस्वीकार कर दी गई। पहुँच की अनुमति दें और फिर से प्रयास करें।",
-      phishingReported: "Phishing Reported.",
+      phishingReported: "फ़िशिंग की रिपोर्ट की गई।",
       commandThreadTitle: "मेल कमांड",
       paletteSplitInboxAdd: "विभाजित इनबॉक्स में जोड़ें",
       paletteSplitInboxNew: "नया विभाजित इनबॉक्स",
@@ -2940,8 +2942,6 @@ const messages = {
       paletteReminderGoTo: "रिमाइंडर पर जाएँ",
       paletteReminderSettings: "रिमाइंडर सेटिंग",
       paletteCandidateNewAskAiConversation: "नई Ask AI बातचीत",
-      paletteCandidateAttendMobileWebinarMobileTraining:
-        "मोबाइल वेबिनार में शामिल हों (मोबाइल प्रशिक्षण)",
       paletteCandidateCreateEvent: "इवेंट बनाएं",
       paletteCandidateCreateEmptyEvent: "खाली इवेंट बनाएं",
       paletteCandidateNotificationSettingsEventNotifications:
@@ -2994,7 +2994,6 @@ const messages = {
       paletteCandidateGoToSnippets: "स्निपेट पर जाएं",
       paletteGoToLabel: "{{name}} पर जाएं",
       paletteCandidateAddToTeam: "टीम में जोड़ें",
-      paletteCandidateUpdatePaymentMethod: "भुगतान विधि अपडेट करें",
       sampleSnippetName: "नमूना जवाब",
       sampleSnippetBody: "नमूना संदेश",
       noMatchingCommand: "कोई मेल खाता कमांड नहीं मिला।",
@@ -3371,4 +3370,4 @@ const messages = {
   },
 };
 
-export default messages;
+export default withMailMessages(messages, "hi-IN");

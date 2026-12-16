@@ -793,7 +793,6 @@ html.dark .mail-compose-attachment-cards .mail-message-attachment-name {
  * column sits outside it.
  */
 @media (min-width: 768px) {
-
   /* The Ask AI dock narrows the column below the measured 806px layout. The overlay
      reaches 45.57px left of the pane, so the form needs that much padding or its
      card bleed slides under the empty list gutter and clips To and Send. */

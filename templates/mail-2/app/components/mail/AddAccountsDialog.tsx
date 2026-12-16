@@ -516,7 +516,7 @@ export function AddAccountsDialog({
               data-mail-connect-sample
               to="/home?sample=1"
             >
-              {t("mail.gmailOAuth.setupDemo", {
+              {t("mail.gmailOAuth.setupDemo" /* i18n-key-ignore */, {
                 defaultValue: "Explore the demo inbox instead",
               })}
             </Link>

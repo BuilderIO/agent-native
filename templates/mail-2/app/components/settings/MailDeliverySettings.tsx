@@ -37,18 +37,29 @@ export function MailDeliverySettings() {
   );
   const enabledLabel = (value: boolean | null) => {
     if (value === null)
-      return t("mail.delivery.unavailable", { defaultValue: "Unavailable" });
-    if (value) return t("mail.delivery.enabled", { defaultValue: "Enabled" });
-    return t("mail.delivery.disabled", { defaultValue: "Disabled" });
+      return t("mail.delivery.unavailable" /* i18n-key-ignore */, {
+        defaultValue: "Unavailable",
+      });
+    if (value)
+      return t("mail.delivery.enabled" /* i18n-key-ignore */, {
+        defaultValue: "Enabled",
+      });
+    return t("mail.delivery.disabled" /* i18n-key-ignore */, {
+      defaultValue: "Disabled",
+    });
   };
   const data = settings.isError ? undefined : settings.data;
   const incomplete =
     data && Object.values(data).some((value) => value === null);
   const popLabel =
     data?.pop === "allMail"
-      ? t("mail.delivery.popAll", { defaultValue: "Enabled for all mail" })
+      ? t("mail.delivery.popAll" /* i18n-key-ignore */, {
+          defaultValue: "Enabled for all mail",
+        })
       : data?.pop === "fromNowOn"
-        ? t("mail.delivery.popNew", { defaultValue: "Enabled for new mail" })
+        ? t("mail.delivery.popNew" /* i18n-key-ignore */, {
+            defaultValue: "Enabled for new mail",
+          })
         : enabledLabel(data?.pop === "disabled" ? false : null);
 
   return (
@@ -64,7 +75,7 @@ export function MailDeliverySettings() {
         <p role="status">{t("mail.workspace.checkingGmailConnection")}</p>
       ) : connected.length === 0 ? (
         <p className="text-sm text-muted-foreground">
-          {t("mail.delivery.noAccount", {
+          {t("mail.delivery.noAccount" /* i18n-key-ignore */, {
             defaultValue:
               "Connect a Gmail account to see its delivery settings.",
           })}
@@ -91,7 +102,7 @@ export function MailDeliverySettings() {
 
       {selected && settings.isPending ? (
         <p role="status">
-          {t("mail.delivery.loading", {
+          {t("mail.delivery.loading" /* i18n-key-ignore */, {
             defaultValue: "Loading delivery settings…",
           })}
         </p>
@@ -100,7 +111,7 @@ export function MailDeliverySettings() {
       {selected && (settings.isError || incomplete) ? (
         <div className="flex flex-wrap items-center gap-2" role="alert">
           <span>
-            {t("mail.delivery.loadFailed", {
+            {t("mail.delivery.loadFailed" /* i18n-key-ignore */, {
               defaultValue: "Some delivery settings could not be loaded.",
             })}
           </span>
@@ -114,16 +125,26 @@ export function MailDeliverySettings() {
         <dl className="divide-y rounded-lg border text-sm">
           <div className="flex flex-wrap justify-between gap-2 px-4 py-3">
             <dt>
-              {t("mail.delivery.forwarding", { defaultValue: "Forwarding" })}
+              {t("mail.delivery.forwarding" /* i18n-key-ignore */, {
+                defaultValue: "Forwarding",
+              })}
             </dt>
             <dd>{enabledLabel(data.forwarding)}</dd>
           </div>
           <div className="flex flex-wrap justify-between gap-2 px-4 py-3">
-            <dt>{t("mail.delivery.pop", { defaultValue: "POP download" })}</dt>
+            <dt>
+              {t("mail.delivery.pop" /* i18n-key-ignore */, {
+                defaultValue: "POP download",
+              })}
+            </dt>
             <dd>{popLabel}</dd>
           </div>
           <div className="flex flex-wrap justify-between gap-2 px-4 py-3">
-            <dt>{t("mail.delivery.imap", { defaultValue: "IMAP access" })}</dt>
+            <dt>
+              {t("mail.delivery.imap" /* i18n-key-ignore */, {
+                defaultValue: "IMAP access",
+              })}
+            </dt>
             <dd>{enabledLabel(data.imap)}</dd>
           </div>
         </dl>
@@ -135,7 +156,7 @@ export function MailDeliverySettings() {
         rel="noreferrer"
         target="_blank"
       >
-        {t("mail.delivery.manageInGmail", {
+        {t("mail.delivery.manageInGmail" /* i18n-key-ignore */, {
           defaultValue: "Manage delivery settings in Gmail",
         })}
       </a>

@@ -23,6 +23,7 @@ export function useMailSyncState(accountEmail: string | null | undefined) {
     { accountEmail: accountEmail ?? "" },
     {
       enabled,
+      // request-storm-allow: one query per signed-in mailbox, at most once a minute while the tab is visible.
       refetchOnWindowFocus: true,
       refetchOnReconnect: true,
       refetchInterval: surfaceHidden

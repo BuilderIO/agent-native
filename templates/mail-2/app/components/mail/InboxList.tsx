@@ -3107,7 +3107,11 @@ export function InboxList({
                         })
                       : t("mail.inbox.failedWriteGroup", {
                           count: group.count,
-                          kind: t("mail.inbox.writeKind." + group.kind),
+                          kind: t(
+                            /* i18n-key-ignore */
+                            "mail.inbox.writeKind." /* i18n-key-ignore */ +
+                              group.kind,
+                          ),
                           age: failedWriteAge(group.oldestAt, t),
                         })}
                   </p>

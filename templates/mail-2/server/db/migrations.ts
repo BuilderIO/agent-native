@@ -4,6 +4,8 @@ const INBOX_SNIPPET_SCRUB_BATCH_SIZE = 256;
 
 async function scrubInboxSnippets(exec: DbExec): Promise<void> {
   while (true) {
+    // guard:allow-unbounded-read - the CTE is bounded by its own WHERE and LIMIT.
+    // raw-sql-ok: the only interpolated value is the module constant above.
     const result = await exec.execute({
       sql: `WITH batch AS (
         SELECT ctid FROM mail2_inbox_threads
@@ -27,7 +29,9 @@ export const MAIL2_GMAIL_SYNC_MIGRATIONS = [
     account_email TEXT NOT NULL,
     connection_id TEXT,
     history_id TEXT,
+    -- guard:allow-plaintext-secret-column - a Gmail paging cursor, not a credential
     history_page_token TEXT,
+    -- guard:allow-plaintext-secret-column - a Gmail paging cursor, not a credential
     initial_page_token TEXT,
     pending_history_id TEXT,
     pending_thread_ids JSONB NOT NULL DEFAULT '[]'::jsonb,
@@ -427,6 +431,7 @@ CREATE INDEX IF NOT EXISTS mail2_scheduled_sends_owner_account_idx
     name: "mail2-shared-conversations",
     sql: `CREATE TABLE IF NOT EXISTS mail2_shared_conversations (
     id TEXT PRIMARY KEY,
+    -- guard:allow-plaintext-secret-column - revocable read-only share link id the owner can copy again
     token TEXT NOT NULL,
     owner_email TEXT NOT NULL,
     account_email TEXT NOT NULL,

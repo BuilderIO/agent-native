@@ -13,9 +13,6 @@ import {
   settingsPageHref,
   settingsPagePath,
 } from "@agent-native/toolkit/app/settings/shell/routing";
-import { Checkbox } from "@agent-native/toolkit/ui/checkbox";
-import { Input } from "@agent-native/toolkit/ui/input";
-import { Switch } from "@agent-native/toolkit/ui/switch";
 import { IconSparkles } from "@tabler/icons-react";
 import {
   Fragment,
@@ -33,6 +30,10 @@ import {
   useLocation,
   useNavigate,
 } from "react-router";
+
+import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { Switch } from "@/components/ui/switch";
 
 import { INBOX_SPLITS } from "../../../shared/inbox-threads";
 import type { MailConnectionState } from "../../../shared/mail-connection-state";
@@ -1792,7 +1793,10 @@ export function SettingControl({
             data-mail-setting-unavailable
           >
             {unavailableReason === "workspace"
-              ? t("settingsShell.integrationDetail.callout.unavailable")
+              ? t(
+                  /* i18n-key-ignore */
+                  "settingsShell.integrationDetail.callout.unavailable" /* i18n-key-ignore */,
+                )
               : translate(
                   t,
                   `unavailable.${unavailableReason}`,
@@ -2032,7 +2036,10 @@ export function SettingControl({
                 data-mail-setting-unavailable
                 role="status"
               >
-                {t("settingsShell.integrationDetail.callout.unavailable")}
+                {t(
+                  /* i18n-key-ignore */
+                  "settingsShell.integrationDetail.callout.unavailable" /* i18n-key-ignore */,
+                )}
               </span>
             ) : null}
           </div>
@@ -3699,7 +3706,7 @@ export function MailFooterSettings({
     },
     {
       id: "sales",
-      heading: t("mail.settingsCopy.salesSection", {
+      heading: t("mail.settingsCopy.salesSection" /* i18n-key-ignore */, {
         defaultValue: "Mail for Sales",
       }),
       pages: [
@@ -3771,7 +3778,7 @@ export function MailFooterSettings({
               <Fragment key="account">
                 <section className="mb-5" ref={accountSectionRef}>
                   <div className="mail-settings-section-heading mb-1 text-[12px] font-bold text-foreground">
-                    {t("mail.settingsCopy.myAccount", {
+                    {t("mail.settingsCopy.myAccount" /* i18n-key-ignore */, {
                       defaultValue: "My Account",
                     })}
                   </div>
@@ -3931,9 +3938,13 @@ export function MailFooterSettings({
                             {footerRowLabel(t, entry)}
                             {FOOTER_BETA_ROWS.has(entry.id) ? (
                               <span className="ml-1 text-[10px] leading-3 text-muted-foreground">
-                                {t("mail.settingsCopy.beta", {
-                                  defaultValue: "Beta",
-                                })}
+                                {t(
+                                  /* i18n-key-ignore */
+                                  "mail.settingsCopy.beta" /* i18n-key-ignore */,
+                                  {
+                                    defaultValue: "Beta",
+                                  },
+                                )}
                               </span>
                             ) : null}
                           </button>

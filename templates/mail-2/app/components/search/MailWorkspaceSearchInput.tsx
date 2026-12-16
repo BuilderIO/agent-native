@@ -1,8 +1,8 @@
-import { useHousePart } from "@agent-native/toolkit/app/house";
 import {
   compareAndSetClientAppState,
   readClientAppState,
 } from "@agent-native/core/client/application-state";
+import { useHousePart } from "@agent-native/toolkit/app/house";
 import { IconSparkles } from "@tabler/icons-react";
 import {
   startTransition,

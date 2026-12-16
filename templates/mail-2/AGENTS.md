@@ -2,8 +2,14 @@
 
 Keyboard-first Mail with the House skin. The UI and agent share actions and application state.
 
+## Framework Docs
+
+Use local framework docs, not web research: `pnpm action docs-search --query "<topic>"` searches; `pnpm action docs-search --slug "<slug>"` reads a page.
+
 ## Rules
 
+- UI feedback: target 100 ms, never exceed 400 ms; acknowledge before network work.
+- For external integrations, inspect the workspace/provider connection catalog first; reuse its scoped resolver.
 - Read the user's accounts only with `list-mail-for-chat` (metadata), `view-screen` (open thread and composer), and `read-mail-thread` (bodies). The sample mailbox uses fictional IDs and `source: "sample"`. Report `source`, `syncedAt`, and any status other than `ok`.
 - Distinguish provider failure, incomplete coverage, missing connection and an empty inbox. Use sample rows only when the result says `source: "sample"`; never use them to mask a provider error.
 - Never tell the user you can't see something the pane shows; read it with `view-screen` or `read-mail-thread`.
@@ -27,3 +33,7 @@ For "what's important?", open the Priority View with `navigate({ splitId: "impor
 ## Approvals
 
 When an action returns an in-app review, use its message as the entire chat reply. The user can approve in Mail or answer yes in the same chat. Only the server opens the confirmation action for that answer; the reply cannot supply new recipients, messages, thread IDs, or rule criteria. A negative answer dismisses the pending change. A prepared rule stays off until approved.
+
+Before building common workspace or agent UI, read `agent-native-toolkit`; for supported customization, read `customizing-agent-native`.
+
+Search with `rg --hidden --follow`; read the exact linked guide before deeper work.

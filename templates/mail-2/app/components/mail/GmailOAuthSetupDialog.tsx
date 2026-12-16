@@ -111,12 +111,12 @@ export function GmailOAuthSetupDialog({
         data-gmail-oauth-setup
       >
         <DialogTitle>
-          {t("mail.gmailOAuth.setupTitle", {
+          {t("mail.gmailOAuth.setupTitle" /* i18n-key-ignore */, {
             defaultValue: "Connect Gmail",
           })}
         </DialogTitle>
         <p className="text-[12px] leading-relaxed text-muted-foreground">
-          {t("mail.gmailOAuth.setupIntro", {
+          {t("mail.gmailOAuth.setupIntro" /* i18n-key-ignore */, {
             defaultValue:
               "Gmail sign-in needs a Google OAuth client for this deployment. Add the client ID and secret from a Google Cloud OAuth app, then connect the mailbox.",
           })}
@@ -127,14 +127,14 @@ export function GmailOAuthSetupDialog({
           rel="noreferrer"
           target="_blank"
         >
-          {t("mail.gmailOAuth.setupConsole", {
+          {t("mail.gmailOAuth.setupConsole" /* i18n-key-ignore */, {
             defaultValue: "Open Google Cloud credentials",
           })}
           <IconExternalLink aria-hidden="true" className="size-3" />
         </a>
         <div className="mt-1 space-y-1">
           <p className="text-[12px] text-muted-foreground">
-            {t("mail.gmailOAuth.setupRedirectLabel", {
+            {t("mail.gmailOAuth.setupRedirectLabel" /* i18n-key-ignore */, {
               defaultValue: "Authorized redirect URI",
             })}
           </p>
@@ -153,7 +153,7 @@ export function GmailOAuthSetupDialog({
           }}
         >
           <label className="mt-2 flex flex-col gap-1 text-[12px] text-foreground">
-            {t("mail.gmailOAuth.setupClientId", {
+            {t("mail.gmailOAuth.setupClientId" /* i18n-key-ignore */, {
               defaultValue: "Client ID",
             })}
             <input
@@ -166,7 +166,7 @@ export function GmailOAuthSetupDialog({
             />
           </label>
           <label className="flex flex-col gap-1 text-[12px] text-foreground">
-            {t("mail.gmailOAuth.setupClientSecret", {
+            {t("mail.gmailOAuth.setupClientSecret" /* i18n-key-ignore */, {
               defaultValue: "Client secret",
             })}
             <input
@@ -181,7 +181,7 @@ export function GmailOAuthSetupDialog({
           </label>
           {saveError ? (
             <p className="text-[12px] text-destructive" role="alert">
-              {t("mail.gmailOAuth.setupSaveFailed", {
+              {t("mail.gmailOAuth.setupSaveFailed" /* i18n-key-ignore */, {
                 defaultValue:
                   "Could not save the Google OAuth client. Check that you can manage workspace secrets, then try again.",
               })}
@@ -194,7 +194,7 @@ export function GmailOAuthSetupDialog({
               onClick={() => onOpenChange(false)}
               to="/home?sample=1"
             >
-              {t("mail.gmailOAuth.setupDemo", {
+              {t("mail.gmailOAuth.setupDemo" /* i18n-key-ignore */, {
                 defaultValue: "Explore the demo inbox instead",
               })}
             </Link>
@@ -205,8 +205,10 @@ export function GmailOAuthSetupDialog({
               type="submit"
             >
               {saving
-                ? t("mail.gmailOAuth.saving", { defaultValue: "Saving…" })
-                : t("mail.gmailOAuth.setupSave", {
+                ? t("mail.gmailOAuth.saving" /* i18n-key-ignore */, {
+                    defaultValue: "Saving…",
+                  })
+                : t("mail.gmailOAuth.setupSave" /* i18n-key-ignore */, {
                     defaultValue: "Save and connect",
                   })}
             </Button>

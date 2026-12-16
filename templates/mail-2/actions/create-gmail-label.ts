@@ -1,3 +1,4 @@
+// guard:allow-result-contract - a Gmail label has no page of its own to link to.
 import { defineAction, fail } from "@agent-native/core/action";
 import { getRequestUserEmail } from "@agent-native/core/server";
 import { z } from "zod";

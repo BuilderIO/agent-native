@@ -79,7 +79,7 @@ export function ComposeRecipientContext({ email }: { email: string }) {
       <footer className="compose-recipient-context-footer" aria-hidden="true">
         <span className="mail-search-examples__team">
           <span className="mail-search-examples__team-label">
-            {t("mail.searchExamples.createTeam")}
+            {t("mail.searchExamples.createTeam" /* i18n-key-ignore */)}
           </span>
           <IconUserPlus
             aria-hidden="true"

@@ -1,11 +1,10 @@
+import { setClientAppState } from "@agent-native/core/client/application-state";
+import { useT } from "@agent-native/core/client/i18n";
 import type { ModStoreTab } from "@agent-native/toolkit/app/house/mod-store";
 import {
   ModStore,
   useModStoreAvailable,
 } from "@agent-native/toolkit/app/house/mod-store-ui";
-import { setClientAppState } from "@agent-native/core/client/application-state";
-import { useT } from "@agent-native/core/client/i18n";
-import { Badge } from "@agent-native/toolkit/ui/badge";
 import {
   IconCheck,
   IconCircleDot,
@@ -15,6 +14,8 @@ import {
 } from "@tabler/icons-react";
 import { useEffect, useState, type CSSProperties } from "react";
 import { useSearchParams } from "react-router";
+
+import { Badge } from "@/components/ui/badge";
 
 import {
   checkModManifest,

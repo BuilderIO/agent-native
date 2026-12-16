@@ -1,3 +1,5 @@
+import { withMailMessages } from "./messages/with-mail-messages";
+
 const messages = {
   bulkActions: {
     history: "Sieh dir die Sammelaktionen der letzten Woche an.",
@@ -2614,7 +2616,7 @@ const messages = {
       tryAgain: "Erneut versuchen",
       setThemeLight: "Set Theme: Light",
       setThemeDark: "Set Theme: Dark",
-      signOut: "Sign Out",
+      signOut: "Abmelden",
       addAccount: "Konto hinzufügen",
       chooseGmailAccount: "Gmail-Konto auswählen",
       account: "Konto",
@@ -2808,7 +2810,7 @@ const messages = {
       copySubject: "Betreff kopieren",
       copySubjectError: "Betreff konnte nicht kopiert werden",
       copyMessageContents: "Nachrichteninhalt kopieren",
-      copyRecipients: "Copy Recipients",
+      copyRecipients: "Empfänger kopieren",
       copiedSubject: "Betreff in die Zwischenablage kopiert.",
       copiedRecipients: "Empfänger in die Zwischenablage kopiert.",
       copiedMessage: "Nachricht in die Zwischenablage kopiert.",
@@ -2819,7 +2821,7 @@ const messages = {
       copiedLink: "„{{link}}“ in die Zwischenablage kopiert.",
       copyFailed:
         "Der Zugriff auf die Zwischenablage wurde verweigert. Erlaube den Zugriff und versuche es erneut.",
-      phishingReported: "Phishing Reported.",
+      phishingReported: "Phishing gemeldet.",
       commandThreadTitle: "Mail-Befehle",
       paletteSplitInboxAdd: "Zum geteilten Posteingang hinzufügen",
       paletteSplitInboxNew: "Neuer geteilter Posteingang",
@@ -3156,8 +3158,6 @@ const messages = {
       paletteReminderGoTo: "Zu Erinnerungen",
       paletteReminderSettings: "Erinnerungseinstellungen",
       paletteCandidateNewAskAiConversation: "Neue Ask-AI-Unterhaltung",
-      paletteCandidateAttendMobileWebinarMobileTraining:
-        "Am mobilen Webinar teilnehmen (mobiles Training)",
       paletteCandidateCreateEvent: "Ereignis erstellen",
       paletteCandidateCreateEmptyEvent: "Leeres Ereignis erstellen",
       paletteCandidateNotificationSettingsEventNotifications:
@@ -3218,7 +3218,6 @@ const messages = {
       paletteCandidateGoToSnippets: "Zu Snippets",
       paletteGoToLabel: "Zu {{name}}",
       paletteCandidateAddToTeam: "Zum Team hinzufügen",
-      paletteCandidateUpdatePaymentMethod: "Zahlungsmethode aktualisieren",
       sampleSnippetName: "Beispielantwort",
       sampleSnippetBody: "Beispieltext",
       noMatchingCommand: "Kein passender Befehl.",
@@ -3616,4 +3615,4 @@ const messages = {
   },
 };
 
-export default messages;
+export default withMailMessages(messages, "de-DE");

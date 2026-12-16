@@ -1,11 +1,11 @@
-import {
-  customViewInputSchema,
-  customViewReceiptSchema,
-} from "@agent-native/toolkit/app/house/custom-views";
 import { defineAction, fail } from "@agent-native/core/action";
 import { navigationIntentSchema } from "@agent-native/core/application-state";
 import { buildSettingsRoute } from "@agent-native/core/navigation";
 import { getRequestUserEmail } from "@agent-native/core/server";
+import {
+  customViewInputSchema,
+  customViewReceiptSchema,
+} from "@agent-native/toolkit/app/house/custom-views";
 import { z } from "zod";
 
 import { resolveDefaultMailAccount } from "../server/lib/mail-default-account.js";

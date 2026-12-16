@@ -2,7 +2,7 @@ import { NOTE_TO_SELF_SUBJECT } from "../../../shared/mail-draft-collaboration.j
 import {
   forwardedMessageLabelsFor,
   isForwardedMessageMarker,
-} from "../../i18n/forwarded-message-labels.js";
+} from "../../i18n/messages/forwarded-message-labels.js";
 import { sanitizeClipboardBodyHtml } from "../mail/command-palette/message-copy.js";
 
 export function normalizeMailBody(value: string): string {

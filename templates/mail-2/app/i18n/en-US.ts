@@ -1,3 +1,5 @@
+import { withMailMessages } from "./messages/with-mail-messages";
+
 const messages = {
   bulkActions: {
     history: "See the bulk actions you took in the past week.",
@@ -3443,4 +3445,4 @@ const messages = {
   },
 };
 
-export default messages;
+export default withMailMessages(messages, "en-US");

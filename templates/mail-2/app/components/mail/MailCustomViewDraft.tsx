@@ -35,7 +35,7 @@ export function MailCustomViewReplied() {
       className="mx-4 my-1 inline-flex items-center gap-1 text-xs text-[color:var(--success-9,hsl(var(--foreground)))]"
     >
       <IconCheck size={14} aria-hidden />
-      {t("mail.snippetSurface.replied")}
+      {t("mail.snippetSurface.replied" /* i18n-key-ignore */)}
     </span>
   );
 }

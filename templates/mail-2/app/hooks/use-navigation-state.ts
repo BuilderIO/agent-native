@@ -1,4 +1,3 @@
-import { customViewIdSchema } from "@agent-native/toolkit/app/house/custom-views";
 import { appBasePath, appPath } from "@agent-native/core/client/api-path";
 import {
   readClientAppState,
@@ -9,6 +8,7 @@ import {
   type AgentRouteLocation,
 } from "@agent-native/core/client/navigation";
 import { buildSettingsRoute } from "@agent-native/core/navigation";
+import { customViewIdSchema } from "@agent-native/toolkit/app/house/custom-views";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import {

@@ -1,3 +1,5 @@
+import { withMailMessages } from "./messages/with-mail-messages";
+
 const messages = {
   bulkActions: {
     history: "查看過去一週執行的批次操作。",
@@ -2356,7 +2358,7 @@ const messages = {
       tryAgain: "再試一次",
       setThemeLight: "Set Theme: Light",
       setThemeDark: "Set Theme: Dark",
-      signOut: "Sign Out",
+      signOut: "登出",
       addAccount: "新增帳號",
       chooseGmailAccount: "選擇 Gmail 帳戶",
       account: "帳戶",
@@ -2521,7 +2523,7 @@ const messages = {
       copySubject: "複製主旨",
       copySubjectError: "無法複製主旨",
       copyMessageContents: "複製郵件內容",
-      copyRecipients: "Copy Recipients",
+      copyRecipients: "複製收件人",
       copiedSubject: "主旨已複製到剪貼簿。",
       copiedRecipients: "收件者已複製到剪貼簿。",
       copiedMessage: "郵件已複製到剪貼簿。",
@@ -2530,7 +2532,7 @@ const messages = {
       copiedAttachments: "附件已複製到剪貼簿。",
       copiedLink: "「{{link}}」已複製到剪貼簿。",
       copyFailed: "剪貼簿存取遭拒。請允許存取並再試一次。",
-      phishingReported: "Phishing Reported.",
+      phishingReported: "已回報網路釣魚。",
       commandThreadTitle: "郵件命令",
       paletteSplitInboxAdd: "加入分割收件匣",
       paletteSplitInboxNew: "新增分割收件匣",
@@ -2816,8 +2818,6 @@ const messages = {
       paletteReminderGoTo: "前往提醒事項",
       paletteReminderSettings: "提醒事項設定",
       paletteCandidateNewAskAiConversation: "新增 Ask AI 對話",
-      paletteCandidateAttendMobileWebinarMobileTraining:
-        "參加行動網路研討會（行動訓練）",
       paletteCandidateCreateEvent: "建立活動",
       paletteCandidateCreateEmptyEvent: "建立空白活動",
       paletteCandidateNotificationSettingsEventNotifications:
@@ -2869,7 +2869,6 @@ const messages = {
       paletteCandidateGoToSnippets: "前往片段",
       paletteGoToLabel: "前往{{name}}",
       paletteCandidateAddToTeam: "加入團隊",
-      paletteCandidateUpdatePaymentMethod: "更新付款方式",
       sampleSnippetName: "範例回覆",
       sampleSnippetBody: "範例內容",
       noMatchingCommand: "沒有相符的指令。",
@@ -3238,4 +3237,4 @@ const messages = {
   },
 };
 
-export default messages;
+export default withMailMessages(messages, "zh-TW");

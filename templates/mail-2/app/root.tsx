@@ -1,8 +1,8 @@
-import { modsPinnedOff } from "@agent-native/toolkit/app/house/experience-mods";
 import { appPath } from "@agent-native/core/client/api-path";
 import { getLocaleInitScript } from "@agent-native/core/client/i18n";
 import { signOut } from "@agent-native/core/client/sign-out";
 import { getThemeInitScript } from "@agent-native/core/client/ui";
+import { modsPinnedOff } from "@agent-native/toolkit/app/house/experience-mods";
 import { lazy, Suspense, useEffect } from "react";
 import {
   Links,

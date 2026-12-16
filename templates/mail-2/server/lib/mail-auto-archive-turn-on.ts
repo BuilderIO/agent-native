@@ -1,5 +1,5 @@
-import { actionReceipt } from "@agent-native/toolkit/app/house/custom-views";
 import { fail } from "@agent-native/core/action";
+import { actionReceipt } from "@agent-native/toolkit/app/house/custom-views";
 
 import type { AutoArchiveApprovalCard } from "../../shared/mail-auto-archive.js";
 import { withAutoArchiveErrors } from "./mail-auto-archive-actions.js";

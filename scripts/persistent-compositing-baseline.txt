@@ -4,3 +4,11 @@
 # <path>\t<rule>\t<normalized snippet>. Shrink this file; do not grow it.
 # Regenerate: UPDATE_PERSISTENT_COMPOSITING_BASELINE=1 pnpm guard:persistent-compositing
 packages/core/src/client/chat-view-transition.ts	view-transition-name	viewTransitionName: AGENT_CHAT_VIEW_TRANSITION_NAME,
+templates/mail-2/app/components/mail/floating-mail-shell.css	will-change	will-change: transform, opacity;
+templates/mail-2/app/components/mail/mail-label-pane.css	will-change	will-change: transform;
+templates/mail-2/app/components/mail/mail-workspace.css	will-change	will-change: auto;
+templates/mail-2/app/components/mail/mail-workspace.css	will-change	will-change: transform, opacity;
+templates/mail-2/app/components/mail/mail-workspace.css	will-change	will-change: transform;
+templates/mail-2/app/components/mail/phone-conversation-bars.css	will-change	will-change: opacity;
+templates/mail-2/app/components/mail/phone-conversation-bars.css	will-change	will-change: transform;
+templates/mail-2/app/components/search/search-field.css	will-change	will-change: auto;

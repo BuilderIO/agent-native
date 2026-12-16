@@ -1,7 +1,8 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { Checkbox } from "@agent-native/toolkit/ui/checkbox";
 import { IconCheck } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
+
+import { Checkbox } from "@/components/ui/checkbox";
 
 import {
   buildGetMeToZeroQuery,

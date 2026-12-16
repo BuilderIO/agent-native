@@ -1,4 +1,4 @@
-import { Switch } from "@agent-native/toolkit/ui/switch";
+import { Switch } from "@/components/ui/switch";
 
 import messages from "../../i18n/en-US";
 import { RadioGroup, RadioGroupItem } from "../ui/radio-group";

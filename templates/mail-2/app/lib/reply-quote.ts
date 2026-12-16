@@ -1,6 +1,6 @@
 import { OUTGOING_BODY_MAX_CHARS } from "../../shared/gmail-outbox.js";
 import { sanitizeClipboardBodyHtml } from "../components/mail/command-palette/message-copy.js";
-import { forwardedMessageLabelsFor } from "../i18n/forwarded-message-labels.js";
+import { forwardedMessageLabelsFor } from "../i18n/messages/forwarded-message-labels.js";
 
 export interface ReplyQuote {
   html: string;

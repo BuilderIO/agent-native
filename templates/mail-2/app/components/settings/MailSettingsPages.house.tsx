@@ -315,7 +315,10 @@ export function MailHouseSettingsPage({
           dom: { anchorId: anchor },
           value:
             entry.reason === "workspace"
-              ? t("settingsShell.integrationDetail.callout.unavailable")
+              ? t(
+                  /* i18n-key-ignore */
+                  "settingsShell.integrationDetail.callout.unavailable" /* i18n-key-ignore */,
+                )
               : translate(
                   t,
                   `unavailable.${entry.reason}`,
@@ -590,6 +593,7 @@ export function MailHouseSettingsPage({
                 ? {
                     condition: {
                       disabledReason: t(
+                        /* i18n-key-ignore */
                         "settingsShell.integrationDetail.callout.unavailable",
                       ),
                     },

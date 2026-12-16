@@ -1,4 +1,10 @@
 import {
+  decide,
+  JEV_DECISIONS_MODEL,
+  OPENAI_DECISIONS_MODEL,
+} from "@agent-native/core/decisions";
+import { getUserSetting, mutateUserSetting } from "@agent-native/core/settings";
+import {
   createDemoModeStore,
   filterDemoModeItems,
   visibleDemoModeItems,
@@ -7,12 +13,6 @@ import {
   type DemoModeItem,
   type DemoModeSettings,
 } from "@agent-native/toolkit/app/house/demo-mode";
-import {
-  decide,
-  JEV_DECISIONS_MODEL,
-  OPENAI_DECISIONS_MODEL,
-} from "@agent-native/core/decisions";
-import { getUserSetting, mutateUserSetting } from "@agent-native/core/settings";
 import { and, eq, inArray, ne, sql } from "drizzle-orm";
 
 import type { InboxThreadDetailResult } from "../../shared/thread-detail.js";

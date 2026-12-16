@@ -1,3 +1,9 @@
+import { fail } from "@agent-native/core/action";
+import {
+  compareAndSetAppState,
+  readAppState,
+} from "@agent-native/core/application-state";
+import { getRequestUserEmail } from "@agent-native/core/server";
 import {
   createCustomView,
   customViewReceipt,
@@ -5,12 +11,6 @@ import {
   customViewItemIds,
   type CustomViewInput,
 } from "@agent-native/toolkit/app/house/custom-views";
-import { fail } from "@agent-native/core/action";
-import {
-  compareAndSetAppState,
-  readAppState,
-} from "@agent-native/core/application-state";
-import { getRequestUserEmail } from "@agent-native/core/server";
 
 import type { InboxThreadItem } from "../../shared/inbox-threads.js";
 import {

@@ -1,9 +1,9 @@
+import { getThread } from "@agent-native/core/chat-threads/store";
+import { getSession } from "@agent-native/core/server";
 import {
   predatesDemoMode,
   type DemoModeSettings,
 } from "@agent-native/toolkit/app/house/demo-mode";
-import { getThread } from "@agent-native/core/chat-threads/store";
-import { getSession } from "@agent-native/core/server";
 import type { H3Event } from "h3";
 import { z } from "zod";
 

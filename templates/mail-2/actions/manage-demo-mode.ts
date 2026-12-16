@@ -1,10 +1,10 @@
+import { defineAction, fail } from "@agent-native/core/action";
+import { getRequestUserEmail } from "@agent-native/core/server";
 import {
   demoModeChangeReveals,
   demoModeChangeSchema,
   demoModeSettingsSchema,
 } from "@agent-native/toolkit/app/house/demo-mode";
-import { defineAction, fail } from "@agent-native/core/action";
-import { getRequestUserEmail } from "@agent-native/core/server";
 
 import { mailDemoModeStore } from "../server/lib/mail-demo-mode.js";
 
