@@ -87,14 +87,14 @@ export function privilegedRequestRefusal(
 }
 
 /**
- * Refuses a privileged action call unless every identity it runs under may
- * run one. The CLI is a process on this machine, or the dev action bridge,
- * which demands a token only such a process can read.
+ * Why a privileged action call is refused, or `null` when every identity it
+ * runs under may run one. The CLI is a process on this machine, or the dev
+ * action bridge, which demands a token only such a process can read.
  */
-export function assertPrivilegedActionCaller(
+function privilegedActionCallerRefusal(
   ctx: ActionRunContext | undefined,
-): void {
-  if (ctx?.caller === "cli") return;
+): "unauthenticated" | "refused" | null {
+  if (ctx?.caller === "cli") return null;
   const anonymousRun = getRequestContext()?.agentRunAnonymous === true;
   const emails = [ctx?.userEmail, getRequestUserEmail()].filter(
     (email): email is string => Boolean(email?.trim()),
@@ -106,9 +106,25 @@ export function assertPrivilegedActionCaller(
       (email) => !refusesPrivilegedOperation(email, "request-context"),
     )
   ) {
-    return;
+    return null;
   }
-  if (emails.length === 0 && !anonymousRun) {
+  return emails.length === 0 && !anonymousRun ? "unauthenticated" : "refused";
+}
+
+/** Whether `assertPrivilegedActionCaller` would let this call through. */
+export function mayRunPrivilegedAction(
+  ctx: ActionRunContext | undefined,
+): boolean {
+  return privilegedActionCallerRefusal(ctx) === null;
+}
+
+/** Refuses a privileged action call unless `mayRunPrivilegedAction`. */
+export function assertPrivilegedActionCaller(
+  ctx: ActionRunContext | undefined,
+): void {
+  const refusal = privilegedActionCallerRefusal(ctx);
+  if (!refusal) return;
+  if (refusal === "unauthenticated") {
     fail("Not authenticated.", { errorCode: "unauthorized", statusCode: 401 });
   }
   fail(PRIVILEGED_OPERATION_REFUSED_MESSAGE, {

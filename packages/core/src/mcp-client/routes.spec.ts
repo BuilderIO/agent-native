@@ -1744,7 +1744,7 @@ describe("MCP server routes under the AUTH_DISABLED identity", () => {
     expect(manager.readResource).not.toHaveBeenCalled();
   });
 
-  it.each(["call-tool", "read-resource"])(
+  it.each(["call-tool", "list-tools", "read-resource"])(
     "refuses apps/%s before resolving the caller's MCP manager",
     async (route) => {
       arrangeDevIdentity();

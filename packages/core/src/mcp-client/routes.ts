@@ -623,7 +623,11 @@ export function mountMcpServersRoutes(
         if (!principal) return { error: "Authentication required" };
         const route = parts.length === 1 ? parts[0] : undefined;
         // Resolving the manager connects the principal's stored servers.
-        if (route === "call-tool" || route === "read-resource") {
+        if (
+          route === "call-tool" ||
+          route === "list-tools" ||
+          route === "read-resource"
+        ) {
           const refusal = privilegedRequestRefusal(event, principal.userEmail);
           if (refusal) return refusal;
         }

@@ -6,6 +6,7 @@ import {
   PROVIDER_KEY_CHECK_PROVIDERS,
   ProviderKeyCheckRequestError,
 } from "../../server/agent-engine-provider-models-route.js";
+import { mayRunPrivilegedAction } from "../../server/privileged-operation.js";
 
 export default defineAction({
   description:
@@ -40,12 +41,21 @@ export default defineAction({
   mcpTool: false,
   run: async (args, ctx) => {
     if (!ctx?.userEmail) fail("Not authenticated.", { statusCode: 401 });
+    const baseUrl = args.baseUrl?.trim();
+    // The saved gateway is the owner's configuration, so a shared identity's
+    // pasted key goes to the provider's default endpoint instead.
+    const savedEndpointRefused =
+      args.provider === "openai" && !baseUrl && !mayRunPrivilegedAction(ctx);
     try {
       return await checkProviderKey({
         provider:
           args.provider as (typeof PROVIDER_KEY_CHECK_PROVIDERS)[number],
         ...(args.key?.trim() ? { key: args.key.trim() } : {}),
-        ...(args.baseUrl?.trim() ? { baseUrl: args.baseUrl.trim() } : {}),
+        ...(baseUrl
+          ? { baseUrl }
+          : savedEndpointRefused
+            ? { baseUrl: null }
+            : {}),
         ...(args.scope ? { scope: args.scope } : {}),
       });
     } catch (err) {

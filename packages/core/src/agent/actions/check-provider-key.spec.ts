@@ -68,6 +68,17 @@ describe("check-provider-key action", () => {
     });
   });
 
+  it("checks a signed-in caller's pasted OpenAI key against the saved endpoint", async () => {
+    await action.run(
+      { provider: "openai", key: "sk-fake-placeholder" },
+      { userEmail: "alice@example.test", caller: "agent" },
+    );
+    expect(mockCheckProviderKey).toHaveBeenCalledWith({
+      provider: "openai",
+      key: "sk-fake-placeholder",
+    });
+  });
+
   it("checks the saved key at a scope when no key is passed", async () => {
     await action.run({ provider: "openai", scope: "org" }, {
       userEmail: "alice@example.test",
@@ -107,6 +118,12 @@ describe("check-provider-key action", () => {
     await expect(
       asDev({ provider: "openai", key: "sk-fake-placeholder" }),
     ).resolves.toMatchObject({ ok: true });
+    // The owner's saved gateway stays out of reach: null is the default.
+    expect(mockCheckProviderKey).toHaveBeenLastCalledWith({
+      provider: "openai",
+      key: "sk-fake-placeholder",
+      baseUrl: null,
+    });
     await expect(
       asDev({ provider: "anthropic", key: "sk-ant-fake-placeholder" }),
     ).resolves.toMatchObject({ ok: true });

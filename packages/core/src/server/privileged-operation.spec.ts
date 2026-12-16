@@ -20,6 +20,7 @@ import {
   PRIVILEGED_OPERATION_REFUSED_ERROR_CODE,
   everyRequest,
   guardPrivilegedRun,
+  mayRunPrivilegedAction,
   privilegedRouteHandler,
   refusesPrivilegedOAuthCallback,
   refusesPrivilegedOperation,
@@ -429,6 +430,33 @@ describe("guardPrivilegedRun", () => {
       asCaller(DEV, {}, () => guarded({ action: "set" }, ctx(DEV, "tool"))),
     ).rejects.toMatchObject({ statusCode: 403 });
     expect(run).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("mayRunPrivilegedAction", () => {
+  it("answers what assertPrivilegedActionCaller enforces, without throwing", async () => {
+    await expect(
+      asCaller(OWNER, {}, async () => mayRunPrivilegedAction(ctx(OWNER))),
+    ).resolves.toBe(true);
+    await expect(
+      asCaller(DEV, {}, async () => mayRunPrivilegedAction(ctx(DEV))),
+    ).resolves.toBe(false);
+    await expect(
+      asCaller(ANON, {}, async () => mayRunPrivilegedAction(ctx(ANON))),
+    ).resolves.toBe(false);
+    await expect(
+      asCaller(undefined, {}, async () =>
+        mayRunPrivilegedAction(ctx(undefined)),
+      ),
+    ).resolves.toBe(false);
+    await expect(
+      asCaller(OWNER, { anonymousRun: true }, async () =>
+        mayRunPrivilegedAction(ctx(OWNER)),
+      ),
+    ).resolves.toBe(false);
+    await expect(
+      asCaller(DEV, {}, async () => mayRunPrivilegedAction(ctx(DEV, "cli"))),
+    ).resolves.toBe(true);
   });
 });
 
