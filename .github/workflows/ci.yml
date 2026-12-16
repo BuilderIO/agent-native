@@ -2594,21 +2594,31 @@ jobs:
           pnpm --filter @agent-native/toolkit build
           pnpm --filter @agent-native/creative-context build
 
-      - name: Build Content template (Cloudflare Workers preset)
-        if: contains(fromJSON(env.SSR_BOOT_APPS), 'content')
-        run: NITRO_PRESET=cloudflare_module pnpm --filter content build
-
-      - name: Build and import the affected Netlify SSR handlers
+      - name: Build Content (Cloudflare Workers) and the affected Netlify SSR handlers
         if: >-
+          contains(fromJSON(env.SSR_BOOT_APPS), 'content') ||
           contains(fromJSON(env.SSR_BOOT_APPS), 'plan') ||
           contains(fromJSON(env.SSR_BOOT_APPS), 'clips') ||
           contains(fromJSON(env.SSR_BOOT_APPS), 'assets')
         run: |
+          content_pid=
+          if jq -e 'index("content")' <<< "$SSR_BOOT_APPS" > /dev/null; then
+            NITRO_PRESET=cloudflare_module pnpm --filter content build > "$RUNNER_TEMP/content-build.log" 2>&1 &
+            content_pid=$!
+          fi
+          status=0
           mapfile -t apps < <(jq -r '.[] | select(. != "content")' <<< "$SSR_BOOT_APPS")
-          filters=()
-          for app in "${apps[@]}"; do filters+=(--filter "$app"); done
-          NITRO_PRESET=netlify pnpm "${filters[@]}" build
-          NETLIFY=true timeout 180 node scripts/ssr-boot-smoke.mjs "${apps[@]}"
+          if [ "${#apps[@]}" -gt 0 ]; then
+            filters=()
+            for app in "${apps[@]}"; do filters+=(--filter "$app"); done
+            NITRO_PRESET=netlify pnpm "${filters[@]}" build &&
+              NETLIFY=true timeout 180 node scripts/ssr-boot-smoke.mjs "${apps[@]}" || status=1
+          fi
+          if [ -n "$content_pid" ]; then
+            wait "$content_pid" || status=1
+            echo "::group::content build log"; cat "$RUNNER_TEMP/content-build.log"; echo "::endgroup::"
+          fi
+          exit "$status"
 
       - name: Build and import Plan SSR handlers (Vercel and AWS Lambda)
         if: contains(fromJSON(env.SSR_BOOT_APPS), 'plan')
