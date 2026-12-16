@@ -113,8 +113,8 @@
     padding: 8px 20px 12px;
   }
 
-  /* Doubled class: the Gmail-source and long-subject rules in
-     thread-view-original-theme.css would otherwise win on source order. */
+  /* Doubled class: the source and long-subject rules would otherwise win on
+     source order. */
   .mail-workspace
     .mail-thread-pane[data-phone-bars]
     .mail-thread-subject.mail-thread-subject {

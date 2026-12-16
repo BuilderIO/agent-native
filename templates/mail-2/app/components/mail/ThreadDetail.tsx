@@ -1360,26 +1360,20 @@ export function RichMessageBody({
     root.addEventListener("pointerdown", focusMessage);
     const syncStyle = () => {
       const style = getComputedStyle(host.parentElement ?? host);
-      const originalTheme =
-        document.documentElement.dataset.replicaTheme === "original";
       const dark = document.documentElement.classList.contains("dark");
-      htmlElement.toggleAttribute("data-original-theme", originalTheme);
       htmlElement.toggleAttribute("data-mail-dark", dark);
       htmlElement.style.colorScheme = dark ? "dark" : "light";
       body.style.color = style.color;
       body.style.fontFamily = style.fontFamily;
       body.style.fontSize = style.fontSize;
-      body.style.lineHeight =
-        originalTheme && host.dataset.designed === "true"
-          ? "1.7142857143"
-          : style.lineHeight;
+      body.style.lineHeight = style.lineHeight;
       reconcileMessageContrast(body, host, dark, colorOverrides);
     };
     syncStyle();
     const themeObserver = new MutationObserver(syncStyle);
     themeObserver.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ["class", "data-replica-theme", "style"],
+      attributeFilter: ["class", "style"],
     });
     const workspace = host.closest(".mail-workspace");
     if (workspace) {
