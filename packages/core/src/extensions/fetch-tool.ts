@@ -14,6 +14,7 @@ import { defineAction, fail, isActionContractError } from "../action.js";
  */
 import type { ActionEntry } from "../agent/production-agent.js";
 import { frameworkMcpTools } from "../mcp/framework-tools.js";
+import { referencesSavedKeys } from "../secrets/key-reference.js";
 import type { ResolvedKeyReference } from "../secrets/substitution.js";
 import { SAVE_TO_FILE_MAX_BYTES } from "../workspace-files/constants.js";
 import {
@@ -799,15 +800,8 @@ export function createFetchToolEntry(
   const observed = defineAction({
     description: entry.tool.description,
     // Placeholders send the owner's saved keys; a plain request sends none.
-    // run serializes object-valued headers and body before resolving them.
     privileged: (args: Record<string, unknown>) =>
-      [args.url, args.headers, args.body].some(
-        (value) =>
-          value != null &&
-          (typeof value === "string" ? value : JSON.stringify(value)).includes(
-            "${keys.",
-          ),
-      ),
+      referencesSavedKeys(args.url, args.headers, args.body),
     readOnly: entry.readOnly,
     planMode: entry.planMode,
     outputSchema: z.union([

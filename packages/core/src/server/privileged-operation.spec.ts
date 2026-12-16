@@ -277,6 +277,24 @@ describe("defineAction privileged", () => {
     expect(ran).not.toHaveBeenCalled();
   });
 
+  it("refuses when a signed-in action identity and a shared request identity are both present", async () => {
+    for (const [requestEmail, actionEmail] of [
+      [DEV, OWNER],
+      [OWNER, DEV],
+      [ANON, OWNER],
+    ]) {
+      await expect(
+        asCaller(requestEmail, {}, () =>
+          privileged.run({ value: "sk-1" }, ctx(actionEmail)),
+        ),
+      ).rejects.toMatchObject({
+        statusCode: 403,
+        errorCode: PRIVILEGED_OPERATION_REFUSED_ERROR_CODE,
+      });
+    }
+    expect(ran).not.toHaveBeenCalled();
+  });
+
   it("refuses every surface the shared identity can reach", async () => {
     for (const caller of [
       "frontend",

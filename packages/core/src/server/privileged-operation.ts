@@ -102,8 +102,8 @@ export function assertPrivilegedActionCaller(
   if (
     !anonymousRun &&
     emails.length > 0 &&
-    !emails.some((email) =>
-      refusesPrivilegedOperation(email, "request-context"),
+    emails.every(
+      (email) => !refusesPrivilegedOperation(email, "request-context"),
     )
   ) {
     return;

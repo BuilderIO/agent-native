@@ -3049,6 +3049,13 @@ export function createIntegrationsPlugin(
           setResponseStatus(event, 401);
           return { error: "unauthorized" };
         }
+        if (method === "POST") {
+          const privilegedRefusal = privilegedRequestRefusal(
+            event,
+            session.email,
+          );
+          if (privilegedRefusal) return privilegedRefusal;
+        }
         const org = await getIntegrationOrgContext(event);
         const actor = {
           userEmail: session.email,

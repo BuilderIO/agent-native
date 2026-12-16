@@ -604,23 +604,25 @@ export function mountMcpServersRoutes(
 
         const principal = await authenticate(event);
         if (!principal) return { error: "Authentication required" };
+        const route = parts.length === 1 ? parts[0] : undefined;
+        // Resolving the manager connects the principal's stored servers.
+        if (route === "call-tool" || route === "read-resource") {
+          const refusal = privilegedRequestRefusal(event, principal.userEmail);
+          if (refusal) return refusal;
+        }
         const scopedManager = await resolveManager(principal);
         if (!scopedManager) {
           setResponseStatus(event, 503);
           return { error: "MCP client is not configured" };
         }
 
-        if (parts.length === 1 && parts[0] === "call-tool") {
-          const refusal = privilegedRequestRefusal(event, principal.userEmail);
-          if (refusal) return refusal;
+        if (route === "call-tool") {
           return handleMcpAppCallTool(event, scopedManager);
         }
-        if (parts.length === 1 && parts[0] === "list-tools") {
+        if (route === "list-tools") {
           return handleMcpAppListTools(event, scopedManager);
         }
-        if (parts.length === 1 && parts[0] === "read-resource") {
-          const refusal = privilegedRequestRefusal(event, principal.userEmail);
-          if (refusal) return refusal;
+        if (route === "read-resource") {
           return handleMcpAppReadResource(event, scopedManager);
         }
 

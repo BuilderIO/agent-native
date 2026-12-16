@@ -871,6 +871,32 @@ describe("integrations plugin routes", () => {
     expect(resolveSecretMock).not.toHaveBeenCalled();
   });
 
+  it.each(["disconnect", "test"])(
+    "refuses to %s a Slack installation for the AUTH_DISABLED identity off loopback",
+    async (action) => {
+      getSessionMock.mockResolvedValue({ email: "dev@local.test" });
+      isLoopbackRequestMock.mockReturnValue(false);
+      onTestFinished(() => {
+        isLoopbackRequestMock.mockReturnValue(true);
+      });
+      const nitroApp = createNitroApp();
+      await createIntegrationsPlugin({ adapters: [] })(nitroApp);
+
+      const result = await dispatch(
+        nitroApp,
+        "/_agent-native/integrations/installations",
+        "POST",
+        { id: "install-1", action },
+      );
+
+      expect(result.status).toBe(403);
+      expect(result.body).toMatchObject({
+        errorCode: "privileged_operation_refused",
+      });
+      expect(getOrgContextMock).not.toHaveBeenCalled();
+    },
+  );
+
   it("resolves Slack OAuth credentials inside the signed-in request context", async () => {
     getSessionMock.mockResolvedValue({
       email: "alice+qa@agent-native.test",

@@ -1744,6 +1744,26 @@ describe("MCP server routes under the AUTH_DISABLED identity", () => {
     expect(manager.readResource).not.toHaveBeenCalled();
   });
 
+  it.each(["call-tool", "read-resource"])(
+    "refuses apps/%s before resolving the caller's MCP manager",
+    async (route) => {
+      arrangeDevIdentity();
+      const resolveManager = vi.fn(async () => {
+        throw new Error("Unexpected manager selection");
+      });
+      const app = createNitroApp();
+      mountMcpServersRoutes(app, null, { resolveManager });
+      const response = await dispatchMountedRoute(
+        app,
+        `/_agent-native/mcp/apps/${route}`,
+        "POST",
+        { serverId: "demo", name: "ping", uri: "ui://demo/widget" },
+      );
+      expect(response.status).toBe(403);
+      expect(resolveManager).not.toHaveBeenCalled();
+    },
+  );
+
   it("still lists servers", async () => {
     const { app } = arrangeDevIdentity();
     const response = await dispatchMountedRoute(
