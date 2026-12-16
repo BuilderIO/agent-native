@@ -3,6 +3,13 @@
 All notable user-facing changes to Design are documented here. Open it any time
 from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-16
+
+### Fixed
+
+- Style changes the agent makes to a frame now show in the open canvas without a reload.
+- The open editor no longer re-renders several times a second after it loads, which cut idle CPU and session-replay traffic.
+
 ## 2026-12-15
 
 ### Improved
@@ -2192,11 +2199,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 - Paste over a copied layer now lands next to the original instead of creating an invisible extra layer.
 - Dragging a layer out of its screen now shows a proxy the size of that layer following your cursor, instead of a small dot that made the layer look like it had vanished. A release the canvas cannot place no longer drops the layer in the top-left corner, and a drag interrupted by switching windows restores the layer where it started.
 - Design no longer asks users to confirm guided questions they have already answered.
-
-## 2026-08-25
-
-### Fixed
-
-- Rubber-band selection now works when you start the drag on empty space inside a screen, instead of picking the whole screen up and moving it. The band also catches layers it used to skip: elements with no id of their own, hairline rules, and zero-height rows. Clicking a horizontal line selects the line itself with a grabbable outline rather than a two-pixel sliver, and clicking into a screen that is already selected now selects the element under your cursor on the first click.
 
 For the full list of updates, see the [changelog folder](./changelog/).
