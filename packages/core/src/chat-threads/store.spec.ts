@@ -530,15 +530,20 @@ describe("chat thread store", () => {
           if (row) row = { ...row, updated_at: row.updated_at + 1 };
           return { rows: [], rowsAffected: 0 };
         }
+        const hasSnapshotPredicate =
+          /AND thread_data = \? AND title = \? AND preview = \? AND message_count = \?/i.test(
+            sql,
+          );
         if (
           !row ||
           row.id !== args[5] ||
           row.updated_at !== args[6] ||
           row.owner_email.toLowerCase() !== String(args[7]).toLowerCase() ||
-          row.thread_data !== args[8] ||
-          row.title !== args[9] ||
-          row.preview !== args[10] ||
-          row.message_count !== args[11]
+          (hasSnapshotPredicate &&
+            (row.thread_data !== args[8] ||
+              row.title !== args[9] ||
+              row.preview !== args[10] ||
+              row.message_count !== args[11]))
         ) {
           return { rows: [], rowsAffected: 0 };
         }
