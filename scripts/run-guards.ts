@@ -47,6 +47,7 @@ const rootScripts: Record<string, string> = (() => {
 const guards = [
   "guard:hooks-registered",
   "guard:agent-native-brand",
+  "guard:no-reference-skin",
   "guard:readme-link-tags",
   "guard:no-drizzle-push",
   "guard:mcp-registry",
