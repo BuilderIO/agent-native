@@ -1240,20 +1240,21 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     });
     var next = document.createElement("head");
     next.innerHTML = nextSourceHtml || "";
-    var present: Record<string, Element[]> = {};
+    var present: Record<string, Element[] | undefined> = {};
     Array.prototype.forEach.call(
       document.head.children,
       function (node: Element) {
         var key = node.outerHTML;
-        (present[key] = present[key] || []).push(node);
+        (present[key] || (present[key] = [])).push(node);
       },
     );
     // Insert after the previous source node so later CSS keeps winning the cascade.
     var cursor: Node | null = null;
     Array.prototype.slice.call(next.children).forEach(function (node: Element) {
       var key = node.outerHTML;
-      if (present[key] && present[key].length) {
-        cursor = present[key].shift() as Element;
+      var match = present[key] && present[key].shift();
+      if (match) {
+        cursor = match;
         return;
       }
       var signature =

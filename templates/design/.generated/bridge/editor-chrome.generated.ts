@@ -4517,14 +4517,15 @@ export const editorChromeBridgeScript: string = `"use strict";
         document.head.children,
         function(node) {
           var key = node.outerHTML;
-          (present[key] = present[key] || []).push(node);
+          (present[key] || (present[key] = [])).push(node);
         }
       );
       var cursor = null;
       Array.prototype.slice.call(next.children).forEach(function(node) {
         var key = node.outerHTML;
-        if (present[key] && present[key].length) {
-          cursor = present[key].shift();
+        var match = present[key] && present[key].shift();
+        if (match) {
+          cursor = match;
           return;
         }
         var signature = previousSourceHtml === null ? headNodeSignature(node) : "";
