@@ -18,7 +18,6 @@ import type { AppFramePreview } from "@shared/live-patch";
 import { maxPenCornerRadius } from "@shared/pen-path";
 import { IconLayoutSidebar, IconDeviceFloppy } from "@tabler/icons-react";
 
-import { BuildMenu } from "@/components/design/BuildMenu";
 import { DesignEditorSkeleton } from "@/components/design/DesignEditorSkeleton";
 import { AskAgentDock } from "@/components/design/editor/AskAgentBar";
 import { DesignBottomToolbar } from "@/components/design/editor/DesignBottomToolbar";
@@ -49,7 +48,7 @@ import { SaveStatusIndicator } from "@/components/visual-editor/SaveStatusIndica
 import { useDesignViewers } from "@/hooks/use-design-viewers";
 import { useSpotlight } from "@/hooks/use-spotlight";
 import { getDesignHostChannel } from "@/host/design-host-channel";
-import { isDesignHostChatEmbed } from "@/lib/agent-chat";
+import { isDesignHostChatEmbed, sendToDesignAgentChat } from "@/lib/agent-chat";
 import {
   DESIGN_IMPORT_FORMATS,
   importFormatsAccept,
@@ -779,15 +778,6 @@ export function useDesignEditorView(editor: {
         {anStudioEnabled && fusionApp && design.accessRole === "editor" ? (
           <InviteCommenterButton designId={id} />
         ) : null}
-        {anStudioEnabled &&
-        (pendingChanges.changes.length > 0 ||
-          pendingChanges.status === "error") ? (
-          <BuildMenu
-            designId={id}
-            pending={pendingChanges}
-            agentBusy={generating}
-          />
-        ) : null}
         <ShareControl
           editorCore={editorCore}
           resourceType="design"
@@ -1056,6 +1046,26 @@ export function useDesignEditorView(editor: {
     anStudioEnabled && fullAppBuildingEnabled && copiesFrameId && copiesNodeId
       ? pendingChanges.anchorOf(copiesFrameId, copiesNodeId)
       : null;
+  const selectedScreenIds = editorToolsAndVectors.selectedScreenIds;
+  const buildFrames = editorModes.capturedFrames
+    .filter(
+      (frame) =>
+        selectedScreenIds.includes(frame.id) &&
+        frame.id !== editorModes.appScreenId,
+    )
+    .map((frame) => ({
+      id: frame.id,
+      name: frame.name,
+      route: frame.route,
+      ...(frame.capturedAt ? { capturedAt: frame.capturedAt } : {}),
+      stale: Boolean(editorModes.appFrameLabels[frame.id]?.stale),
+      places: new Set(
+        pendingChanges.changes
+          .filter((change) => change.frameId === frame.id)
+          .map((change) => change.nodeId),
+      ).size,
+    }))
+    .filter((frame) => frame.places > 0);
   const editPanelProps = {
     designSystem,
     codeSource:
@@ -1067,8 +1077,14 @@ export function useDesignEditorView(editor: {
       selectedScreenId: selectedScreenGeometry?.id,
       capturedFrames: editorModes.capturedFrames,
       appScreenId: editorModes.appScreenId,
+      liveRoute: editorModes.appScreenId
+        ? liveRoutePathsByScreenId[editorModes.appScreenId]
+        : undefined,
+      changes: pendingChanges.changes,
+      elements: pendingChanges.elementsByFrame,
       canEditDesign,
       openInInteract: editorModes.openAppFrameInInteract,
+      makeCopy: editorModes.copyLiveFrame,
       deleteFrame: () => {
         const screenId = selectedScreenGeometry?.id;
         if (screenId)
@@ -1371,6 +1387,15 @@ export function useDesignEditorView(editor: {
                   !isDesignHostChatEmbed()
                 }
                 selectedLayers={editorLayerModels.selectedLayerTargets}
+                buildFrames={buildFrames}
+                onRefreshFrame={editorModes.refreshAppFrame}
+                onBuild={(message, frames) =>
+                  sendToDesignAgentChat({
+                    message,
+                    context: `Build these copies into the app with build-frame-changes: designId ${id}, frameIds ${JSON.stringify(frames.map((frame) => frame.id))}`,
+                    submit: true,
+                  })
+                }
                 onSubmit={(prompt, layers, image) =>
                   runAskAgentSubmit(
                     {
@@ -1419,7 +1444,6 @@ export function useDesignEditorView(editor: {
                     {...(canEditDesign
                       ? {
                           onCapture: interactCapture.capture,
-                          refreshFrameName: interactCapture.refreshFrameName,
                         }
                       : {})}
                     onModeChange={handleToolbarModeChange}
@@ -1585,12 +1609,6 @@ export function useDesignEditorView(editor: {
             rightSidebarVisible,
             chromeInsetLeft,
             appFramePreview,
-            pendingCounts:
-              pendingChanges.status === "error"
-                ? "unknown"
-                : pendingChanges.status === "ready"
-                  ? pendingChanges.countsByFrame
-                  : undefined,
           })
         )}
 

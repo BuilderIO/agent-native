@@ -2,6 +2,7 @@ import { assertAccess } from "@agent-native/core/sharing";
 import { and, eq, inArray, isNotNull } from "drizzle-orm";
 
 import updateFile from "../../actions/update-file.js";
+import { ALREADY_BUILT_STATUSES } from "../../shared/build-status.js";
 import {
   changeKey,
   changeLanded,
@@ -50,11 +51,7 @@ export async function collectPendingChanges(
     .where(
       and(
         eq(schema.designFusionEdits.designId, designId),
-        inArray(schema.designFusionEdits.status, [
-          "unconfirmed",
-          "sent",
-          "missed",
-        ]),
+        inArray(schema.designFusionEdits.status, [...ALREADY_BUILT_STATUSES]),
       ),
     );
   const sentOrMissed = new Set(
