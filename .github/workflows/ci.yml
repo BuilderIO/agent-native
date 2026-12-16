@@ -1632,11 +1632,14 @@ jobs:
           key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
           restore-keys: playwright-${{ runner.os }}-
 
-      # Killing pnpm with `timeout` orphans apt-get, which keeps the dpkg lock and fails the retry; bound apt's own network stalls instead.
+      # A slow apt mirror (120 kB/s, 5 min for 36 MB) is not a stall, so apt's own timeouts never fire. Run the deps install as root so `timeout` can kill apt-get itself, and retry to land on another mirror.
       - name: Install Playwright Chromium
         run: |
-          printf 'Acquire::http::Timeout "15";\nAcquire::Retries "3";\n' | sudo tee /etc/apt/apt.conf.d/99ci-fast-fail >/dev/null
-          pnpm exec playwright install --only-shell --with-deps chromium
+          pnpm exec playwright install --only-shell chromium
+          for attempt in 1 2; do
+            sudo env "PATH=$PATH" timeout --kill-after=5 90 pnpm exec playwright install-deps chromium && exit 0
+          done
+          sudo env "PATH=$PATH" pnpm exec playwright install-deps chromium
 
       - name: Build and migrate Content for the convergence lane
         id: convergence-build
