@@ -108,6 +108,7 @@ export interface ReviewCommentComposerProps {
   onSubmit: (resolutionTarget: ReviewResolutionTarget) => void;
   mentions?: readonly CommentMentionCandidate[] | undefined;
   mentionTracking?: "list" | "chips";
+  preserveMarkdown?: boolean;
   onMentionsChange?: ((mentions: ReviewMention[]) => void) | undefined;
   mentionOptions?: readonly ReviewMentionOption[] | undefined;
   /**
@@ -211,6 +212,7 @@ export function ReviewCommentComposer({
   onSubmit,
   mentions = [],
   mentionTracking = "list",
+  preserveMarkdown = false,
   onMentionsChange,
   mentionOptions = [],
   onMentionQueryChange,
@@ -330,12 +332,13 @@ export function ReviewCommentComposer({
     let attempts = 0;
     let frame = 0;
     const focusEditor = () => {
-      if (editorRef.current?.focus("end")) return;
+      if (editorRef.current?.focus(initialCaret === "end" ? "keep" : "end"))
+        return;
       if (++attempts < 10) frame = requestAnimationFrame(focusEditor);
     };
     focusEditor();
     return () => cancelAnimationFrame(frame);
-  }, [autoFocus, editorReady]);
+  }, [autoFocus, editorReady, initialCaret]);
 
   // A host that searches server-side can answer a typed query with no one at
   // all; the picker then says so instead of closing under the caret.
@@ -684,6 +687,7 @@ export function ReviewCommentComposer({
               <ReviewMentionAttributes.Provider value={mentionAttributes}>
                 <ReviewComposerEditor
                   trackChips={mentionTracking === "chips"}
+                  preserveMarkdown={preserveMarkdown}
                   initialCaret={initialCaret}
                   ref={editorRef}
                   value={value}

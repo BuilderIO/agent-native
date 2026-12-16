@@ -3,7 +3,13 @@ import type { ReviewMention } from "@agent-native/core/review/types";
 import type { Editor } from "@tiptap/core";
 import Code from "@tiptap/extension-code";
 import Placeholder from "@tiptap/extension-placeholder";
-import { Slice, type NodeType, type Schema } from "@tiptap/pm/model";
+import {
+  Fragment,
+  Slice,
+  type Node as ProseMirrorNode,
+  type NodeType,
+  type Schema,
+} from "@tiptap/pm/model";
 import { Selection, TextSelection } from "@tiptap/pm/state";
 import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
@@ -18,6 +24,7 @@ import {
 
 import { isComposingKey } from "./comment-send-key.js";
 import {
+  needsMarkdownSource,
   parseReviewComposerText,
   REVIEW_MENTION_NODE_NAME,
   reviewMentionLeafText,
@@ -119,6 +126,7 @@ const COMBOBOX_ATTRIBUTES = [
 
 export interface ReviewComposerEditorProps {
   trackChips?: boolean;
+  preserveMarkdown?: boolean;
   initialCaret?: "start" | "end" | undefined;
   value: string;
   mentions: readonly CommentMentionCandidate[];
@@ -148,6 +156,7 @@ export interface ReviewComposerEditorProps {
 export const ReviewComposerEditor = forwardRef(function ReviewComposerEditor(
   {
     trackChips = false,
+    preserveMarkdown = false,
     initialCaret,
     value,
     mentions,
@@ -233,10 +242,14 @@ export const ReviewComposerEditor = forwardRef(function ReviewComposerEditor(
     }
   };
 
+  const [source] = useState(
+    () => preserveMarkdown && needsMarkdownSource(value, mentions),
+  );
   const editor = useEditor({
     immediatelyRender: false,
     editable: !disabled,
-    content: parseReviewComposerText(value, mentions),
+    content: parseReviewComposerText(value, mentions, source),
+    enableInputRules: !source,
     // Copied text keeps its lines, the way a paste of it reads them.
     coreExtensionOptions: { clipboardTextSerializer: { blockSeparator: "\n" } },
     // A paste reads Markdown once, below. Paste rules would also bold the
@@ -246,25 +259,43 @@ export const ReviewComposerEditor = forwardRef(function ReviewComposerEditor(
       // What a comment can show: bold, italic, struck, code and links, with
       // lists, quotes and code blocks. Markdown typed as you go formats.
       StarterKit.configure({
+        ...(source
+          ? ({
+              bold: false,
+              italic: false,
+              strike: false,
+              codeBlock: false,
+              blockquote: false,
+              bulletList: false,
+              orderedList: false,
+              listItem: false,
+              listKeymap: false,
+            } as const)
+          : {}),
         code: false,
         dropcursor: false,
         gapcursor: false,
         hardBreak: false,
         heading: false,
         horizontalRule: false,
-        link: {
-          openOnClick: false,
-          autolink: true,
-          linkOnPaste: true,
-          defaultProtocol: "https",
-          HTMLAttributes: { rel: "noopener noreferrer nofollow", target: null },
-        },
+        link: source
+          ? false
+          : {
+              openOnClick: false,
+              autolink: true,
+              linkOnPaste: true,
+              defaultProtocol: "https",
+              HTMLAttributes: {
+                rel: "noopener noreferrer nofollow",
+                target: null,
+              },
+            },
         trailingNode: false,
         underline: false,
       }),
       // In a comment, code can be bold or a link, as **`x`** and [`x`](url)
       // are; TipTap's code mark takes no other mark.
-      Code.extend({ excludes: "code" }),
+      ...(source ? [] : [Code.extend({ excludes: "code" })]),
       Placeholder.configure({
         placeholder: () => latest.current.placeholder ?? "",
         emptyEditorClass: "is-editor-empty",
@@ -282,16 +313,35 @@ export const ReviewComposerEditor = forwardRef(function ReviewComposerEditor(
         ...attributes,
         ...(className ? { class: className } : {}),
       },
-      handleKeyDown: (_view, event) => {
+      handleKeyDown: (view, event) => {
         if (replayingEnterRef.current) return false;
         if (latest.current.onKeyDown?.(event)) return true;
         if (isComposingKey(event)) return false;
+        if (
+          event.ctrlKey &&
+          !event.metaKey &&
+          !event.altKey &&
+          (event.key === "Home" || event.key === "End")
+        ) {
+          event.preventDefault();
+          const { state } = view;
+          const edge =
+            event.key === "Home"
+              ? Selection.atStart(state.doc)
+              : Selection.atEnd(state.doc);
+          const selection = event.shiftKey
+            ? TextSelection.between(state.selection.$anchor, edge.$head)
+            : edge;
+          view.dispatch(state.tr.setSelection(selection).scrollIntoView());
+          return true;
+        }
         if (event.key === "Enter" && event.shiftKey) {
           event.preventDefault();
           pressEnter();
           return true;
         }
         if (
+          !source &&
           (event.metaKey || event.ctrlKey) &&
           !event.altKey &&
           !event.shiftKey &&
@@ -326,10 +376,19 @@ export const ReviewComposerEditor = forwardRef(function ReviewComposerEditor(
       },
       // Pasted text reads as the Markdown it shows as; Shift pastes it as
       // plain lines. Rich text from a page comes as HTML and skips this.
+      transformPasted: (slice, view) =>
+        trackChips
+          ? resolvePastedChips(
+              slice,
+              view.state.schema,
+              latest.current.mentions,
+            )
+          : slice,
       clipboardTextParser: (text, _context, plain, view) => {
-        const doc = plain
-          ? plainLinesDoc(text)
-          : parseReviewComposerText(text, latest.current.mentions);
+        const doc =
+          plain || source
+            ? plainLinesDoc(text)
+            : parseReviewComposerText(text, latest.current.mentions);
         return Slice.maxOpen(view.state.schema.nodeFromJSON(doc).content);
       },
     },
@@ -349,7 +408,7 @@ export const ReviewComposerEditor = forwardRef(function ReviewComposerEditor(
     },
     onUpdate: ({ editor: instance, transaction }) => {
       if (transaction.getMeta(SILENT_META)) return;
-      const text = serializeReviewComposerDoc(instance.state.doc);
+      const text = serializeReviewComposerDoc(instance.state.doc, source);
       lastValueRef.current = text;
       latest.current.onTextChange(text);
       latest.current.onCaretChange?.();
@@ -373,14 +432,14 @@ export const ReviewComposerEditor = forwardRef(function ReviewComposerEditor(
     lastControlledValue.current = value;
     if (value === lastValueRef.current) {
       if (mentionsChanged && !(trackChips && bodyChanged))
-        showMentionChips(editor, value, mentions);
+        showMentionChips(editor, value, mentions, source);
       return;
     }
     lastValueRef.current = value;
-    if (serializeReviewComposerDoc(editor.state.doc) === value) return;
+    if (serializeReviewComposerDoc(editor.state.doc, source) === value) return;
     editor
       .chain()
-      .setContent(parseReviewComposerText(value, mentions), {
+      .setContent(parseReviewComposerText(value, mentions, source), {
         emitUpdate: false,
       })
       .command(({ tr }) => {
@@ -388,7 +447,7 @@ export const ReviewComposerEditor = forwardRef(function ReviewComposerEditor(
         return true;
       })
       .run();
-  }, [editor, value, mentions, mentionsKey, trackChips]);
+  }, [editor, value, mentions, mentionsKey, trackChips, source]);
 
   useEffect(() => {
     if (editor && !editor.isDestroyed) editor.setEditable(!disabled, false);
@@ -482,7 +541,8 @@ export const ReviewComposerEditor = forwardRef(function ReviewComposerEditor(
         const chips: ReviewMention[] = [];
         if (!instance || instance.isDestroyed) return chips;
         instance.state.doc.descendants((node) => {
-          if (node.type.name !== REVIEW_MENTION_NODE_NAME) return;
+          if (node.type.name !== REVIEW_MENTION_NODE_NAME || node.attrs.mailto)
+            return;
           const { label, email, id }: Record<string, unknown> = node.attrs;
           if (typeof label !== "string") return;
           chips.push({
@@ -581,7 +641,7 @@ export const ReviewComposerEditor = forwardRef(function ReviewComposerEditor(
         tr.setMeta(SILENT_META, true);
         view.dispatch(tr);
         view.focus();
-        const text = serializeReviewComposerDoc(tr.doc);
+        const text = serializeReviewComposerDoc(tr.doc, source);
         lastValueRef.current = text;
         return text;
       },
@@ -639,13 +699,15 @@ export const ReviewComposerEditor = forwardRef(function ReviewComposerEditor(
   return (
     <>
       <EditorContent editor={editor} />
-      <ReviewComposerToolbar
-        editor={editor}
-        labels={formatLabels}
-        linkDraft={linkDraft}
-        onLinkDraftChange={setLinkDraft}
-        onOpenLink={openLinkField}
-      />
+      {!source && (
+        <ReviewComposerToolbar
+          editor={editor}
+          labels={formatLabels}
+          linkDraft={linkDraft}
+          onLinkDraftChange={setLinkDraft}
+          onOpenLink={openLinkField}
+        />
+      )}
     </>
   );
 });
@@ -688,10 +750,11 @@ function showMentionChips(
   editor: Editor,
   value: string,
   mentions: readonly ReviewMention[],
+  source: boolean,
 ) {
   const { state } = editor;
   const next = state.schema.nodeFromJSON(
-    parseReviewComposerText(value, mentions),
+    parseReviewComposerText(value, mentions, source),
   );
   const start = state.doc.content.findDiffStart(next.content);
   const end = state.doc.content.findDiffEnd(next.content);
@@ -718,6 +781,30 @@ function plainLinesDoc(text: string) {
           : { type: "paragraph" },
       ),
   };
+}
+
+function resolvePastedChips(
+  slice: Slice,
+  schema: Schema,
+  mentions: readonly ReviewMention[],
+) {
+  const known = new Map(mentions.map(({ id, label }) => [id, label]));
+  const resolve = (fragment: Fragment): Fragment => {
+    const nodes: ProseMirrorNode[] = [];
+    fragment.forEach((node) => {
+      if (
+        node.type.name === REVIEW_MENTION_NODE_NAME &&
+        node.attrs.id &&
+        known.get(node.attrs.id) !== node.attrs.label
+      ) {
+        nodes.push(schema.text(reviewMentionLeafText(node), node.marks));
+      } else {
+        nodes.push(node.isLeaf ? node : node.copy(resolve(node.content)));
+      }
+    });
+    return Fragment.fromArray(nodes);
+  };
+  return new Slice(resolve(slice.content), slice.openStart, slice.openEnd);
 }
 
 function imageFiles(files: FileList | null | undefined): File[] {

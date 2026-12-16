@@ -1170,6 +1170,7 @@ export const CommentComposer = forwardRef<
         commentToolsEnd={toolbar}
         attachments={imageStrip}
         mentionTracking="chips"
+        preserveMarkdown={editing}
         mentionOptions={members.map((member) => ({
           label: mentionLabel(member),
           email: member.email,

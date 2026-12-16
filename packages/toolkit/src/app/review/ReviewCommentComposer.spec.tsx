@@ -1751,6 +1751,122 @@ describe("ReviewCommentComposer", () => {
     expect(onChange).toHaveBeenCalledWith("Hi,@");
   });
 
+  it("moves and extends a selection to either end of a multiline comment", async () => {
+    const onState = vi.fn();
+    await render(
+      <Harness
+        initialValue={"Intro\n\n- [x] done"}
+        preserveMarkdown
+        onState={onState}
+      />,
+    );
+    const { editor } = editorDom();
+    const end = editor.state.doc.content.size - 1;
+    focusEditor();
+    placeCaret(3);
+    expect(
+      keydown("Home", { ctrlKey: true, shiftKey: true }).defaultPrevented,
+    ).toBe(true);
+    expect(editor.state.selection).toMatchObject({ anchor: 3, head: 1 });
+    keydown("End", { ctrlKey: true, shiftKey: true });
+    expect(editor.state.selection).toMatchObject({ anchor: 3, head: end });
+    keydown("End", { ctrlKey: true });
+    expect(editor.state.selection).toMatchObject({ anchor: end, head: end });
+    keydown("Home", { ctrlKey: true, isComposing: true });
+    expect(editor.state.selection.head).toBe(end);
+    keydown("Home", { ctrlKey: true });
+    expect(editor.state.selection).toMatchObject({ anchor: 1, head: 1 });
+    typeText("New ");
+    expect(onState).toHaveBeenLastCalledWith({
+      value: "New Intro\n\n- [x] done",
+      mentions: [],
+    });
+  });
+
+  it("keeps a caret placed before automatic focus in a Markdown edit", async () => {
+    const onState = vi.fn();
+    const draft = (autoFocus: boolean) => (
+      <Harness
+        initialValue={"Intro\n\n- [x] done"}
+        onState={onState}
+        initialCaret="end"
+        preserveMarkdown
+        autoFocus={autoFocus}
+      />
+    );
+    await render(draft(false));
+    focusEditor();
+    placeCaret(1);
+    await render(draft(true));
+    typeText("New ");
+    expect(editorDom().editor.state.doc.firstChild?.textContent).toBe(
+      "New Intro",
+    );
+    expect(onState).toHaveBeenLastCalledWith({
+      value: "New Intro\n\n- [x] done",
+      mentions: [],
+    });
+  });
+
+  it("keeps a mail link out of the ordered recipients for a same-name tag", async () => {
+    const prefix = "@[Sam](mailto:first@example.com) and ";
+    const second = { label: "Sam", email: "second@example.com" };
+    const positioned = { ...second, at: prefix.length };
+    const onMentionsChange = vi.fn();
+    const onChange = vi.fn();
+    await render(
+      <Harness
+        initialValue={prefix + "@Sam"}
+        initialMentions={[positioned]}
+        mentionTracking="chips"
+        onChange={onChange}
+        onMentionsChange={onMentionsChange}
+      />,
+    );
+    placeCaret(editorDom().editor.state.doc.content.size - 1);
+    typeText("!");
+    expect(onChange).toHaveBeenLastCalledWith(prefix + "@Sam!");
+    expect(onMentionsChange).toHaveBeenLastCalledWith([second]);
+  });
+
+  it("separates adjacent chips for a person and a T3 agent after deleting the space", async () => {
+    const agent = { label: "Bob", id: "agent:t3:codex:thread", email: null };
+    const onChange = vi.fn();
+    const onMentionsChange = vi.fn();
+    await render(
+      <Harness
+        initialValue="@Alice @Bob"
+        initialMentions={[alice, agent]}
+        mentionTracking="chips"
+        onChange={onChange}
+        onMentionsChange={onMentionsChange}
+      />,
+    );
+    act(() => {
+      const { view, state } = editorDom().editor;
+      view.dispatch(state.tr.delete(2, 3));
+    });
+    expect(onChange).toHaveBeenLastCalledWith("@Alice @Bob");
+    expect(onMentionsChange).toHaveBeenLastCalledWith([alice, agent]);
+  });
+
+  it("pastes an unknown T3 agent as text alongside a working person chip", async () => {
+    const onState = vi.fn();
+    await render(<Harness mentionTracking="chips" onState={onState} />);
+    await act(async () => {
+      editorDom().editor.view.pasteHTML(
+        '<p><span data-review-mention label="Bob" id="agent:t3:codex:thread"></span> and <span data-review-mention label="Alice" email="alice@example.com"></span></p>',
+      );
+    });
+    expect(onState).toHaveBeenLastCalledWith({
+      value: "@Bob and @Alice",
+      mentions: [alice],
+    });
+    const chips = container.querySelectorAll("[data-review-mention-chip]");
+    expect(chips).toHaveLength(1);
+    expect(chips.item(0).textContent).toBe("@Alice");
+  });
+
   it("keeps the second Sam when deleting the first chip with the same name", async () => {
     const onMentionsChange = vi.fn();
     const first = { label: "Sam", email: "first@example.com", at: 0 };

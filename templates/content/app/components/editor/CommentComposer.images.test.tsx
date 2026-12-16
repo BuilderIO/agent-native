@@ -109,6 +109,31 @@ describe("CommentComposer images", () => {
       );
     });
 
+  it("edits a sentence without losing Markdown images, checklist state, tables or recipients", async () => {
+    const body =
+      "Before @Sam\n\n![chart](https://example.com/chart.png)\n\n- [x] done\n- [ ] open\n\n| A | B |\n| --- | --- |\n| 1 | 2 |";
+    const sam = { name: "Sam", email: "sam@example.com" };
+    function EditSource() {
+      const [text, setText] = useState(body);
+      const [entries, setEntries] = useState<MentionEntry[]>([sam]);
+      return (
+        <TestCommentComposer
+          editing
+          value={text}
+          onChange={setText}
+          onSubmit={() => submit(text, entries)}
+          mentions={entries}
+          onMentionsChange={setEntries}
+        />
+      );
+    }
+    await act(async () => root.render(<EditSource />));
+    await setRichEditorSelection(editor(), 0, 6);
+    await typeRichEditorText(editor(), "After");
+    await pressEnter();
+    expect(submit).toHaveBeenCalledWith(body.replace("Before", "After"), [sam]);
+  });
+
   beforeEach(() => {
     submit.mockClear();
     uploads.finish = [];
