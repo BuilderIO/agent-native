@@ -1,0 +1,102 @@
+@import "../../house/summary-layer.css";
+
+.mail-thread-summary-shell {
+  position: relative;
+  --mail-thread-summary-education-width: 200px;
+  --mail-thread-summary-education-gap: 12px;
+  --mail-thread-summary-education-top-offset: -4px;
+  --mail-thread-summary-education-font: var(
+    --ui-font-primary,
+    var(--font-sans, sans-serif)
+  );
+  --mail-thread-summary-education-title-color: hsl(var(--foreground));
+  --mail-thread-summary-education-text-color: hsl(var(--muted-foreground));
+  --mail-thread-summary-education-surface: hsl(var(--popover));
+  --mail-thread-summary-education-surface-foreground: hsl(
+    var(--popover-foreground)
+  );
+  --mail-thread-summary-education-border: hsl(var(--border));
+  --mail-thread-summary-education-hover: hsl(var(--accent));
+  --mail-thread-summary-education-focus-ring: hsl(var(--ring));
+}
+
+html .mail-thread-summary-education {
+  box-sizing: border-box;
+  position: absolute;
+  z-index: 30;
+  width: var(--mail-thread-summary-education-width);
+  padding: 8px 10px;
+  border: 1px solid var(--mail-thread-summary-education-border);
+  border-radius: var(--radius);
+  background: var(--mail-thread-summary-education-surface);
+  box-shadow:
+    0 8px 20px hsl(var(--mail-shadow-color)),
+    0 2px 6px hsl(var(--mail-shadow-color));
+  color: var(--mail-thread-summary-education-surface-foreground);
+  font-family: var(--mail-thread-summary-education-font);
+  font-size: 12px;
+  line-height: 16px;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+
+html .mail-thread-summary-education-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+html .mail-thread-summary-education-title {
+  color: var(--mail-thread-summary-education-title-color);
+  font-weight: 700;
+}
+
+html .mail-thread-summary-education-content {
+  margin-top: 4px;
+  color: var(--mail-thread-summary-education-text-color);
+}
+
+html .mail-thread-summary-education-copy {
+  margin: 0;
+}
+
+html .mail-thread-summary-education .mail-thread-summary-key {
+  position: relative;
+  top: 1px;
+  margin-right: 4px;
+}
+
+html .mail-thread-summary-education-dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+html .mail-thread-summary-education-dismiss svg {
+  width: 14px;
+  height: 14px;
+}
+
+html .mail-thread-summary-education-dismiss:hover,
+html .mail-thread-summary-education-dismiss:focus-visible {
+  outline: none;
+  background: var(--mail-thread-summary-education-hover);
+  color: var(--mail-thread-summary-education-title-color);
+}
+
+html .mail-thread-summary-education-dismiss:focus-visible {
+  box-shadow: 0 0 0 1px var(--mail-thread-summary-education-focus-ring);
+}
+
+@media (max-resolution: 1dppx) {
+}

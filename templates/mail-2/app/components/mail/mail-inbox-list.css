@@ -1,0 +1,995 @@
+.mail-inbox-list-shell {
+  container: mail-inbox / inline-size;
+}
+
+.mail-inbox-header {
+  height: var(--mail-shell-inbox-header-height);
+  gap: var(--mail-shell-inbox-header-flow-gap);
+  padding-inline: var(--mail-shell-inbox-header-padding-left)
+    var(--mail-shell-inbox-header-padding-right);
+}
+
+.mail-inbox-scroll-shadow {
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 8px;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    hsl(var(--mail-shadow-color) / 0.32),
+    transparent
+  );
+}
+
+.mail-inbox-nav-button {
+  width: var(--mail-shell-inbox-menu-width);
+  height: var(--mail-shell-inbox-menu-height);
+  padding: 0;
+}
+
+.mail-inbox-nav-button svg {
+  width: var(--mail-shell-inbox-menu-glyph-width);
+  height: var(--mail-shell-inbox-menu-glyph-height);
+}
+
+.mail-inbox-split-controls {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  align-items: center;
+  gap: var(--mail-shell-inbox-header-flow-gap);
+}
+
+.mail-inbox-split-tabs {
+  gap: var(--mail-shell-inbox-header-label-gap);
+  font-size: var(--mail-shell-inbox-header-label-size);
+}
+
+.mail-inbox-split-tab {
+  height: var(--mail-shell-inbox-header-label-height);
+  gap: 0;
+  padding: 0;
+  color: hsl(var(--muted-foreground));
+  font-family: var(--ui-font-primary);
+  font-size: var(--mail-shell-inbox-header-label-size);
+  line-height: var(--mail-shell-inbox-header-label-leading);
+}
+
+.mail-inbox-toolbar-slot {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+.mail-inbox-selection-slot {
+  width: var(--mail-shell-inbox-menu-width);
+  height: var(--mail-shell-inbox-menu-height);
+  flex: none;
+}
+
+.mail-inbox-select-all {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: transparent;
+}
+
+.mail-inbox-select-all svg {
+  width: 15px;
+  height: 15px;
+}
+
+.mail-inbox-selection-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mail-inbox-selection-action {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  color: hsl(var(--muted-foreground));
+}
+
+@media (max-width: 1152px) {
+}
+
+/* Keep the settings hit area outside the split label's line box. */
+
+.mail-row-shell > .mail-row-select-glyph,
+.mail-row-hit > .mail-row-select-glyph {
+  z-index: 3;
+}
+
+.mail-inbox-split-count {
+  color: var(--mail-shell-folder-count-foreground);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0.085px;
+  margin-left: var(--mail-shell-inbox-tab-count-gap);
+  text-align: left;
+  --split-count-char: 8px;
+  min-width: var(--split-count-char);
+  white-space: nowrap;
+  transition: min-width 100ms 250ms ease-in-out;
+}
+
+/* Reserve the digits (and the "+") up front so a growing scan count does not move the tabs.
+   min-width, not width: at 17px a count like "259+" is wider than its reservation and
+   would otherwise spill into the next tab's name. */
+.mail-inbox-split-count--double-digit {
+  min-width: calc(var(--split-count-char) * 2);
+}
+
+.mail-inbox-split-count--triple-digit {
+  min-width: calc(var(--split-count-char) * 3);
+}
+
+.mail-inbox-split-count[data-count-incomplete] {
+  min-width: calc(var(--split-count-char) * 2);
+}
+
+.mail-inbox-split-count--double-digit[data-count-incomplete] {
+  min-width: calc(var(--split-count-char) * 3);
+}
+
+.mail-inbox-split-count--triple-digit[data-count-incomplete] {
+  min-width: calc(var(--split-count-char) * 4);
+}
+
+.mail-inbox-split-count-plus {
+  position: relative;
+  top: 0;
+  margin: 0 1px;
+}
+
+.mail-date-separator {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  padding: 12px 30px 0 63px;
+  color: hsl(var(--muted-foreground));
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.mail-priority-section {
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 0;
+  padding: 8px 16px;
+  color: hsl(var(--muted-foreground));
+  font-size: 12px;
+}
+
+.mail-priority-list-section > .mail-priority-section {
+  background-color: hsl(var(--background));
+  background-image: none;
+  opacity: 1;
+}
+
+.mail-priority-list-section {
+  position: relative;
+  isolation: isolate;
+  margin-top: 8px;
+}
+
+.mail-priority-list-section:first-child {
+  margin-top: 0;
+}
+
+@media (max-width: 767px), (pointer: coarse) and (width < 1200px) {
+  .mail-priority-section,
+  .mail-priority-list-section > .mail-priority-section {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background-color: hsl(var(--background) / 0.8);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+}
+
+.mail-priority-section:first-child {
+  margin-top: 0;
+}
+
+.mail-priority-section-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.mail-priority-section-count {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+
+.mail-priority-section-action {
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0;
+  transition:
+    color 120ms,
+    background-color 120ms,
+    opacity 120ms;
+}
+
+.mail-priority-section:hover .mail-priority-section-action,
+.mail-priority-section:focus-within .mail-priority-section-action {
+  opacity: 1;
+}
+
+@media (pointer: coarse), (max-width: 767px) {
+  .mail-priority-section-action {
+    opacity: 1;
+  }
+}
+
+.mail-priority-section-action:hover {
+  background: hsl(var(--muted));
+  color: hsl(var(--foreground));
+}
+
+.mail-row-status {
+  position: absolute;
+  left: 38px;
+  top: 50%;
+  display: flex;
+  width: 21px;
+  height: 15px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  transform: translateY(-50%);
+  pointer-events: auto;
+}
+
+.mail-row-status-unread {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: rgb(114 192 234);
+}
+
+.mail-row-status-unread.mail-row-status-reminder,
+:root[data-mail-native="true"]
+  .mail-row-status-unread.mail-row-status-reminder {
+  background: rgb(var(--mail-row-reminder));
+}
+
+.mail-row-status-star {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  color: rgb(255 203 51);
+  fill: currentColor;
+}
+
+.mail-row-metadata {
+  display: inline-flex;
+  flex: none;
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.mail-row-attachment {
+  flex: none;
+  color: hsl(var(--muted-foreground));
+}
+
+.mail-row-done {
+  display: flex;
+  flex: none;
+  width: 16px;
+  height: 14px;
+  margin-left: 4px;
+  color: #8892b9;
+}
+
+.mail-row-done svg {
+  width: 16px;
+  height: 14px;
+  transform: translateY(-1px) scale(1.7);
+}
+
+/* Measured on the running app at 1280x800 DPR1 in the hover state: the row's
+   select affordance is a 42px hit box starting 2.25px left of the row, with its
+   15px glyph 11px in (x54.75 on a row at x46). Ours put the glyph at x73.75, so
+   the hover checkbox appeared 19px too far right. */
+/* The wide hit box belongs to the hover/selected state, where the select
+   affordance replaces the resting marker: a 42px box starting 2.25px left of the
+   row with its 15px glyph 11px in (x54.75 on a row at x46). Applied to every
+   state it also dragged the resting marker there, so a row at rest no longer put
+   its marker next to the sender (x73.3) - the affordance and the resting marker
+   are two different slots. */
+
+/* Measured on the running app at 1280x800 DPR1 and confirmed from 4x clips of
+   the same unread row on both sides: the unread marker occupies a 15px box 27.25px
+   from the row's left edge with its dot centred (dot at x77.25 on a row at x46),
+   which leaves a visible gap before the sender at x93.25. Ours sat in a 21px box
+   at 26px, right-aligned, so the dot landed at x86 and touched the sender text. */
+
+@media (min-width: 768px) {
+}
+
+@media (max-width: 767px) {
+  .mail-row-status {
+    left: 19px;
+  }
+
+  .mail-row-slot {
+    left: 4px;
+  }
+
+  /* Keep the phone hit target 24px wide without widening the layout box,
+     which would push it over the unread/star status beside it. */
+  .mail-row-select-glyph::after {
+    content: "";
+    position: absolute;
+    inset: 0 -4.5px 0 0;
+  }
+
+  .mail-inbox-header {
+    gap: 4px;
+  }
+
+  .mail-inbox-split-tabs {
+    gap: 0;
+  }
+
+  .mail-inbox-split-tab {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+.mail-inbox-offline-status {
+  padding: 10px 32px 10px 56px;
+  color: hsl(var(--muted-foreground));
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* The list header is a fixed 76px box with 32px/20px block padding and a single
+   24px label line; measured at 1280x800 DPR1 on the plain inbox: header height
+   76, padding-top 32, padding-bottom 20, first tab y 32 height 24, first row
+   y 78. Height auto let the header grow to its tallest control (84px) and wrap
+   the label line, which pushed every row down 8px. Keep the token height and
+   keep the label line single-row; the label and tab rules below already shrink
+   and ellipsize instead of wrapping. */
+
+@media (max-resolution: 1dppx) {
+}
+
+@media (min-width: 1153px) {
+}
+
+@media (min-width: 768px) {
+}
+
+@media (min-width: 768px) and (pointer: fine), (min-width: 1366px) {
+}
+
+@media (max-width: 767px),
+  (min-width: 768px) and (pointer: fine),
+  (min-width: 1366px) {
+}
+
+@media (max-width: 767px) {
+}
+
+@media (max-width: 1152px) {
+  .mail-inbox-offline-status {
+    padding-left: 44px;
+  }
+}
+
+.mail-density-list {
+  padding-top: 2px;
+}
+
+.mail-density-list .mail-row-shell {
+  width: calc(100% - 12px);
+  border-radius: 2px;
+}
+
+.dark .mail-density-list .mail-row-shell {
+  background: transparent;
+}
+
+.mail-density-list .mail-row-shell .mail-row-hit {
+  padding-inline: var(--mail-shell-list-inset-left, 47.25px)
+    var(--mail-shell-list-inset-right, 21px);
+}
+
+.mail-density-list .mail-row-sender-group {
+  padding-right: 30px;
+  font-size: 15px;
+}
+
+.mail-density-list .mail-row-sender {
+  color: hsl(var(--mail-row-sender-foreground, var(--mail-row-foreground)));
+  font-size: var(--mail-generated-sender-font-size);
+  font-weight: var(--mail-list-sender-weight, 400);
+}
+
+.mail-density-list .mail-row-draft {
+  color: hsl(var(--mail-list-draft-foreground, var(--agent-kit-positive)));
+}
+
+.mail-density-list .mail-row-subject,
+.mail-density-list .mail-row-preview {
+  font-size: var(--mail-generated-subject-font-size);
+  line-height: var(--mail-generated-subject-line-height);
+  transform: none;
+}
+
+.mail-density-list .mail-row-subject {
+  font-weight: 400;
+}
+
+.mail-density-list .mail-row-shell[data-unread="true"] .mail-row-subject {
+  font-weight: 600;
+}
+
+@media (pointer: fine) {
+}
+
+@media (pointer: fine) and (min-width: 1200px) and (max-resolution: 1dppx) {
+}
+
+.mail-density-list .mail-row-select-glyph {
+  left: 1.5px;
+  width: 42px;
+  height: 37px;
+  justify-content: flex-start;
+  padding-left: 11px;
+}
+
+@media (max-width: 1152px) {
+  .mail-density-list .mail-row-shell .mail-row-hit {
+    padding-inline: 44px 14px;
+  }
+
+  .mail-density-list .mail-row-sender-group {
+    padding-right: 20px;
+    font-size: 10px;
+  }
+
+  .mail-density-list .mail-row-select-glyph {
+    left: -2px;
+  }
+}
+
+.mail-density-list .mail-row-status {
+  left: 26px;
+}
+
+@media (max-width: 1152px) {
+  .mail-density-list .mail-row-status {
+    left: 17.5px;
+  }
+}
+
+@media (max-width: 767px) {
+  .mail-density-list .mail-row-status {
+    left: 22px;
+    width: 19px;
+  }
+}
+
+.mail-density-list .mail-row-preview:not(:empty) {
+  flex: 1 1 0;
+  max-width: max-content;
+  margin-left: var(--mail-layout-unit);
+}
+
+.mail-density-list .mail-row-content {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  align-items: center;
+  overflow: hidden;
+}
+
+.mail-density-list .mail-row-content .mail-row-subject {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: calc(100% - 24px);
+  overflow: hidden;
+}
+
+.mail-density-list .mail-row-content .mail-row-preview {
+  min-width: 0;
+}
+
+.mail-density-list .mail-row-label {
+  max-width: 100px;
+  text-transform: lowercase;
+}
+
+@media (min-width: 768px) {
+}
+
+@media (min-width: 768px) and (max-width: 1152px) {
+}
+
+@media (min-width: 1200px) {
+
+  @media (max-resolution: 1dppx) {
+  }
+
+  @media (max-resolution: 1dppx) {
+  }
+}
+
+@media (min-width: 1366px) {
+}
+
+.mail-density-list
+  .mail-row-shell[data-highlighted="true"]
+  .mail-row-select-glyph,
+.mail-density-list
+  .mail-row-shell[data-selected="true"]
+  .mail-row-select-glyph {
+  height: 37px;
+}
+
+/* The cursor row's fill and 3px bar share one 2px corner in the replicated
+   app (its own row element computes border-radius 2px in this theme, and the
+   same-state capture shows the fill already at full width on the row's first
+   scanline); a 4px corner left 3 rows of antialiasing there. */
+.mail-density-list .mail-row-shell[data-highlighted="true"]::before {
+  border-left: 3px solid rgb(var(--mail-row-focus-edge));
+  border-radius: 2px;
+  opacity: 1;
+}
+
+.mail-density-list
+  .mail-row-shell[data-highlighted="true"]:not(:hover)
+  .mail-row-actions {
+  --mail-row-actions-inset: 18px;
+}
+
+.mail-row-time[data-tone="offline"],
+.mail-row-time[data-tone="failure"] {
+  width: auto;
+  text-transform: none;
+}
+
+.mail-row-time[data-tone="failure"] {
+  color: hsl(var(--destructive));
+}
+
+.mail-density-list .mail-row-time[data-tone="reminder"] {
+  margin-left: 2px;
+  text-transform: none;
+  color: rgb(var(--mail-row-reminder));
+  font-weight: bolder;
+  letter-spacing: 0;
+}
+
+.mail-density-list :is(.mail-row-time, .mail-row-send-status) {
+  min-inline-size: 52px;
+}
+
+.mail-row-send-status {
+  color: hsl(var(--muted-foreground));
+}
+
+.mail-density-list .mail-row-time {
+  width: auto;
+  overflow: visible;
+  font-size: var(--mail-generated-date-font-size);
+  letter-spacing: 0.017em;
+  text-overflow: clip;
+  transform: none;
+}
+
+.mail-density-list
+  .mail-row-metadata
+  > .mail-row-time:not([data-tone]):only-child {
+  margin-left: 4px;
+}
+
+@media (max-resolution: 1dppx) {
+  .mail-density-list .mail-row-sender,
+  .mail-density-list .mail-row-subject,
+  .mail-density-list .mail-row-preview,
+  .mail-density-list .mail-row-time {
+    font-size: calc(var(--mail-generated-subject-font-size) + 1px);
+  }
+
+  .mail-density-list .mail-row-subject,
+  .mail-density-list .mail-row-preview {
+    line-height: 20px;
+    transform: translateY(-1px);
+  }
+}
+
+.mail-row-shell[data-highlighted="true"]:not([data-selected="true"])
+  .mail-row-actions
+  > .mail-row-action:not(:first-child) {
+  display: inline-flex;
+}
+
+.mail-row-shell[data-highlighted="true"]:not([data-selected="true"]):not(
+    [data-standalone-draft="true"]
+  )
+  .mail-row-time:not([data-tone="failure"]),
+.mail-row-shell[data-highlighted="true"]:not([data-selected="true"]):not(
+    [data-standalone-draft="true"]
+  )
+  .mail-row-attachment,
+.mail-row-shell[data-highlighted="true"]:not([data-selected="true"]):not(
+    [data-standalone-draft="true"]
+  )
+  .mail-row-done {
+  visibility: hidden;
+}
+
+.mail-row-shell[data-standalone-draft="true"]:hover .mail-row-time,
+.mail-row-shell[data-standalone-draft="true"][data-highlighted="true"]
+  .mail-row-time {
+  visibility: inherit;
+}
+
+/* The list row hides its time and glyphs on the cursor row, so the content
+   cell keeps an inline inset to stop the preview running under them. Measured
+   on both sides at 1280x800 DPR1 on the same matched row: the app being
+   replicated leaves 19px there (its preview measures 405.88 wide), a 36px
+   inset measured 388.84, and no inset measures 424.84 - so 19px is the
+   replicated value, not a compensation of ours. */
+.mail-density-list
+  .mail-row-shell[data-highlighted="true"]:not([data-selected="true"])
+  .mail-row-content {
+  padding-right: 19px;
+}
+
+.mail-density-list
+  .mail-row-shell[data-standalone-draft="true"][data-highlighted="true"]:not(
+    [data-selected="true"]
+  )
+  .mail-row-content {
+  padding-right: 0;
+}
+
+@media (min-width: 768px) and (pointer: fine), (min-width: 1200px) {
+  .mail-density-list
+    .mail-row-shell:is(
+      :hover,
+      [data-highlighted="true"],
+      [data-priority-feedback-open="true"],
+      :has(> .mail-row-actions:focus-within)
+    ):has(> .mail-row-actions) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+
+    > .mail-row-hit {
+      grid-column: 1;
+      grid-row: 1;
+      min-width: 0;
+    }
+
+    > .mail-row-actions {
+      grid-column: 2;
+      grid-row: 1;
+      position: relative;
+      right: auto;
+      width: max-content;
+      margin-inline-end: var(--mail-row-actions-inset);
+    }
+
+    > .mail-row-attachments {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .mail-density-list
+    .mail-row-shell:is(:hover, [data-highlighted="true"]):has(
+      > .mail-row-actions
+    )
+    .mail-row-time:not([data-tone="failure"]) {
+    position: absolute;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1152px) and (pointer: fine) {
+}
+
+@media (min-width: 768px) {
+}
+
+@media (max-width: 767px) {
+  .mail-row-hit:has(.mail-row-time[data-tone="failure"])
+    .mail-row-sender-group {
+    flex-basis: 65px;
+    padding-right: 8px;
+  }
+
+  .mail-density-list
+    .mail-row-shell
+    .mail-row-hit:has(.mail-row-time[data-tone="failure"])
+    .mail-row-content {
+    max-width: max(0px, calc(100vw - 355px));
+    padding-right: 0;
+  }
+
+  .mail-row-hit:has(.mail-row-time[data-tone="failure"]) .mail-row-preview,
+  .mail-row-hit:has(.mail-row-time[data-tone="failure"]) .mail-row-attachment,
+  .mail-row-hit:has(.mail-row-time[data-tone="failure"]) .mail-row-done {
+    display: none;
+  }
+
+  .mail-row-time[data-tone="failure"] {
+    position: absolute;
+    right: max(14px, calc(100% - 100vw + 60px));
+    max-width: calc(100vw - 150px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* Measured on the running app at 1280x800 DPR1: its two trailing controls
+   (compose then search, 30x34 each, no gap) end 13px from the header's right
+   edge - compose x877.8, search x907.8, cluster right 937.8 on a header whose
+   border box ends at 949.79. The slot is absolutely positioned, so this offset
+   is what places the cluster; the header's own padding does not move it. */
+
+@media (min-width: 768px) and (max-width: 1152px) {
+}
+
+@media (min-width: 768px) and (max-width: 1152px) {
+}
+
+@media (max-width: 767px) {
+}
+
+@media (max-width: 1152px) {
+}
+
+@container mail-inbox (600px <= width <= 968px) {
+  @media (pointer: fine) {
+    .mail-workspace
+      .mail-inbox-header[data-split-header]:has(
+        > [data-split-nav-button] ~ .mail-inbox-split-controls
+      ):not(:has(.mail-search-query-input)) {
+      align-items: center;
+      gap: 8px;
+      padding-block: 0;
+      padding-inline: var(--mail-shell-inbox-header-padding-left)
+        var(--mail-shell-inbox-header-padding-right);
+
+      > [data-split-nav-button] {
+        position: static;
+        width: 36px;
+        justify-content: center;
+        padding: 0;
+        align-self: flex-start;
+        margin-block-start: 27px;
+        margin-inline-start: -12px;
+      }
+
+      > .mail-inbox-split-controls {
+        position: static;
+        flex: 1 1 0;
+        width: auto;
+        max-width: none;
+        height: auto;
+        gap: 8px;
+      }
+
+      > .mail-inbox-split-controls > [data-split-tabs] {
+        margin-inline: 0;
+        padding-inline: 0 8px;
+      }
+
+      > .mail-inbox-split-controls > .mail-inbox-settings-button {
+        margin: 0;
+      }
+
+      > [data-split-toolbar] {
+        position: static;
+        flex: none;
+        height: auto;
+        margin-right: -7px;
+        pointer-events: auto;
+      }
+    }
+  }
+}
+
+.mail-row-bulk-status {
+  margin-left: 1rem;
+  color: #f67b7b;
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.mail-row-shell[data-with-attachments="true"] {
+  height: auto;
+}
+
+.mail-row-attachments {
+  position: relative;
+  z-index: 1;
+  height: 32px;
+  overflow: hidden;
+  padding-inline: var(--mail-shell-list-inset-left, 47.25px)
+    var(--mail-shell-list-inset-right, 21px);
+}
+
+.mail-row-attachments-inner {
+  display: flex;
+  width: max-content;
+  transition: transform 256ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.mail-row-attachment-card {
+  display: inline-flex;
+  height: 24px;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 4px;
+  background: transparent;
+  color: hsl(var(--mail-row-foreground));
+  font-size: 12px;
+  text-align: left;
+}
+
+.mail-row-attachment-card:hover {
+  background: hsl(var(--mail-row-hover));
+}
+
+.mail-row-attachments-arrow {
+  position: absolute;
+  top: 0;
+  display: flex;
+  width: 24px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid hsl(var(--border));
+  border-radius: 9999px;
+  background: hsl(var(--background));
+  color: hsl(var(--mail-row-foreground));
+}
+
+.mail-row-attachments-arrow[data-side="left"] {
+  left: 52px;
+}
+
+.mail-row-attachments-arrow[data-side="right"] {
+  right: 24px;
+}
+
+@media (max-width: 767px) {
+}
+
+@media (min-width: 768px) {
+}
+
+@media (max-resolution: 1dppx) {
+}
+
+@media (max-width: 1152px) {
+}
+
+.mail-command-glyph-original {
+  display: none;
+}
+
+@media (max-width: 1152px) {
+}
+
+.mail-inbox-split-tabs {
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 8px;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    var(--mail-mask-opaque, currentColor) calc(100% - 24px),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    var(--mail-mask-opaque, currentColor) calc(100% - 24px),
+    transparent
+  );
+}
+
+.mail-inbox-split-tabs > [data-split-tab] {
+  scroll-snap-align: start;
+}
+
+.mail-custom-view-sections .mail-priority-section-action {
+  opacity: 1;
+}
+
+.mail-custom-view-sections .mail-row-shell .mail-row-status {
+  inset-inline-start: 18px !important;
+}
+
+.mail-row-shell[data-point="highlighted"] {
+  --house-point-outline: none;
+  --house-point-tint: hsl(var(--mail-row-selected));
+  --house-point-shadow: inset 3px 0 rgb(var(--mail-row-focus-edge));
+}
+
+@container mail-split-inbox (width <= 370px) {
+  .mail-thread-inbox .mail-density-list .mail-row-shell .mail-row-hit {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: repeat(2, 16px);
+    align-content: center;
+    column-gap: 8px;
+    padding-block: 0;
+  }
+
+  .mail-thread-inbox .mail-density-list .mail-row-shell .mail-row-status {
+    inset-inline-start: 22px;
+    top: calc(50% - 8px);
+    width: 15px;
+    justify-content: center;
+  }
+
+  .mail-thread-inbox .mail-density-list .mail-row-sender-group {
+    grid-column: 1;
+    grid-row: 1;
+    padding-inline-end: 0;
+  }
+
+  .mail-thread-inbox .mail-density-list .mail-row-metadata {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .mail-thread-inbox .mail-density-list .mail-row-content {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    height: auto;
+    padding: 0;
+    inset: auto;
+  }
+
+  .mail-thread-inbox .mail-density-list .mail-row-content .mail-row-subject {
+    flex: 1 1 auto;
+    max-width: none;
+  }
+
+  .mail-thread-inbox .mail-density-list .mail-row-content .mail-row-preview {
+    display: none;
+  }
+
+  .mail-thread-inbox
+    .mail-density-list
+    .mail-row-shell:not(:hover, [data-highlighted="true"], :focus-within)
+    > .mail-row-actions {
+    visibility: hidden;
+  }
+}

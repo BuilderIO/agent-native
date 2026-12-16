@@ -1,0 +1,25 @@
+@import "@agent-native/design-system/tokens.css";
+@import "../../../../packages/design-system/css/parts/button.css";
+@import "../../../../packages/design-system/css/parts/input.css";
+@import "../../../../packages/design-system/css/parts/checkbox.css";
+@import "../../../../packages/design-system/css/parts/select.css";
+@import "../../../../packages/design-system/css/parts/menu.css";
+@import "../../../../packages/design-system/css/parts/popover.css";
+@import "../../../../packages/design-system/css/parts/dialog.css";
+@import "../../../../packages/design-system/css/parts/alert-dialog.css";
+@import "../../../../packages/design-system/css/parts/separator.css";
+@import "../../../../packages/design-system/css/parts/badge.css";
+@import "../../../../packages/design-system/css/parts/tooltip.css";
+@import "@agent-native/design-system/themes/agent-native.css";
+
+[data-house-mail][data-app-theme="mail"] {
+  --accent-text: var(--fg-default);
+  --accent-11: var(--fg-default);
+  --accent-12: var(--fg-default);
+  --control-font-size: var(--font-size-2);
+  --control-font-size-3: var(--font-size-2);
+  --control-line-height: var(--line-height-2);
+  --control-line-height-3: var(--line-height-2);
+  color: var(--fg-default);
+  font-family: var(--font-family-sans);
+}

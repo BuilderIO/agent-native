@@ -1,0 +1,71 @@
+.mail-workspace[data-mail-inline="true"] {
+  display: block;
+  height: auto;
+  max-height: 100dvh;
+  overflow: auto;
+}
+
+.mail-workspace[data-mail-inline="true"] .mail-workspace-main {
+  display: block;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  height: auto;
+}
+
+.mail-workspace[data-mail-inline="true"]
+  .mail-workspace-main
+  :is(
+    .mail-thread-layout,
+    .mail-thread-detail-region,
+    .mail-thread-pane,
+    .mail-thread-content-region,
+    .mail-message-stack,
+    .mail-density-list
+  ) {
+  position: relative;
+  inset: auto;
+  height: auto;
+  max-height: none;
+  min-height: 0;
+  overflow: visible;
+}
+
+.mail-workspace[data-mail-inline="true"]
+  .mail-workspace-main[data-thread-open]
+  :is(.mail-thread-layout, .mail-thread-detail-region, .mail-thread-pane) {
+  display: block;
+  width: 100%;
+  max-width: none;
+}
+
+.mail-workspace[data-mail-inline="true"] .mail-inline-compose {
+  padding: 0.75rem;
+}
+
+html
+  body
+  .mail-workspace[data-mail-inline="true"]
+  .mail-inline-compose
+  .mail-compose-overlay:not(#house) {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html
+  body
+  .mail-workspace[data-mail-inline="true"]
+  .mail-inline-compose
+  .mail-compose-overlay:not(#house)
+  .mail-compose-root {
+  width: 100% !important;
+  max-width: 640px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+}

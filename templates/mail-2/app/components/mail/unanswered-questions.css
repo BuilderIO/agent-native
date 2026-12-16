@@ -1,0 +1,234 @@
+.mail-unanswered-questions {
+  margin: 0 0 12px;
+  padding: 12px 16px;
+  border: 1px solid hsl(var(--border) / 0.75);
+  border-radius: 6px;
+  background: var(--mail-thread-expanded-card-background, hsl(var(--card)));
+  color: hsl(var(--foreground));
+  font-family: var(--ui-font-primary);
+}
+
+.mail-thread-reply-slot > .mail-unanswered-questions {
+  margin: 0;
+  border-radius: 0;
+  border-inline: 0;
+  border-bottom: 0;
+  padding: 12px calc(2 * var(--mail-thread-layout-unit, 16px));
+  box-shadow: var(--message-elevated-shadow);
+  clip-path: inset(0 -100vw 0);
+}
+
+.mail-unanswered-questions__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.mail-unanswered-questions__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mail-unanswered-questions__title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  color: hsl(var(--foreground));
+}
+
+.mail-unanswered-questions__summary {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.mail-unanswered-questions__summary[data-status="pending"] {
+  background: hsl(var(--mail-search-match));
+  color: hsl(var(--mail-search-match-foreground, var(--foreground)));
+  border: 1px solid hsl(var(--border) / 0.8);
+}
+
+.dark .mail-unanswered-questions__summary[data-status="pending"] {
+  background: hsl(var(--accent));
+  color: hsl(var(--foreground));
+  border-color: hsl(var(--primary) / 0.5);
+}
+
+.mail-unanswered-questions__summary[data-status="complete"] {
+  background: hsl(var(--agent-kit-positive, var(--primary)) / 0.14);
+  color: hsl(var(--agent-kit-positive, var(--primary)));
+}
+
+.mail-unanswered-questions__header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mail-unanswered-questions__badge {
+  font-size: 11px;
+  line-height: 16px;
+  color: hsl(var(--muted-foreground));
+}
+
+.mail-unanswered-questions__undo {
+  height: 26px;
+  padding-inline: 8px;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mail-unanswered-questions__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mail-unanswered-questions__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 8px;
+  border: 1px solid hsl(var(--border) / 0.45);
+  border-radius: 5px;
+  background: hsl(var(--muted) / 0.35);
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.mail-unanswered-questions__row[data-answered="false"] {
+  background: hsl(var(--mail-search-match) / 0.55);
+  border-color: hsl(var(--border));
+}
+
+.dark .mail-unanswered-questions__row[data-answered="false"] {
+  background: hsl(var(--accent) / 0.55);
+  border-color: hsl(var(--primary) / 0.4);
+}
+
+.mail-unanswered-questions__row[data-active="true"] {
+  border-color: hsl(var(--primary) / 0.75);
+  background: hsl(var(--primary) / 0.08);
+}
+
+.mail-unanswered-questions__cite {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mail-unanswered-questions__cite:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.mail-unanswered-questions__status-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  margin-top: 2px;
+}
+
+.mail-unanswered-questions__status-icon[data-answered="true"] {
+  color: hsl(var(--agent-kit-positive, var(--primary)));
+}
+
+.mail-unanswered-questions__status-icon[data-answered="false"] {
+  color: hsl(var(--primary));
+}
+
+.mail-unanswered-questions__text-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.mail-unanswered-questions__question {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  color: hsl(var(--foreground));
+}
+
+.mail-unanswered-questions__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  line-height: 16px;
+  color: hsl(var(--muted-foreground));
+}
+
+.mail-unanswered-questions__sender {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 500;
+}
+
+.mail-unanswered-questions__pin {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+
+.mail-unanswered-questions__match {
+  color: hsl(var(--muted-foreground));
+}
+
+.mail-unanswered-questions__missing {
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+.mail-unanswered-questions__insert {
+  flex: none;
+  height: 26px;
+  padding-inline: 10px;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.mail-question-source-highlight {
+  padding: 1px 3px;
+  border-radius: 3px;
+  background: hsl(var(--mail-search-match));
+  color: hsl(var(--mail-search-match-foreground, var(--foreground)));
+  box-shadow: 0 0 0 1px hsl(var(--primary) / 0.55);
+}
+
+.dark .mail-question-source-highlight {
+  background: hsl(var(--primary) / 0.28);
+  color: hsl(var(--foreground));
+  box-shadow: 0 0 0 1px hsl(var(--primary) / 0.7);
+}

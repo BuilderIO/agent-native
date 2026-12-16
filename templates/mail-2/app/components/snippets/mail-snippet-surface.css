@@ -1,0 +1,412 @@
+/* The Snippets destination in the workspace: the source's two-pane library.
+   Geometry measured on the live original (11-05 12:2x, 1200x953 CSS): the
+   list pane is the whole 850px content column, snippet rows and group rows are
+   36px tall and inset 6px, their text starts 53px into the pane, the section
+   titles are "Private Snippets" / "Team Snippets" with their actions starting
+   the body column, and the metric headers sit at 538/596/664/732px from the
+   row's left edge (text widths 50/60/60/92). The selected row paints
+   --mail-shell-highlight-background (rgb(70,75,83)) with a 3px --primary
+   (rgb(175,177,217)) bar at the row's left edge. */
+
+.mail2-snippet-surface {
+  /* Metric column widths, shared by the header labels and the row grid so they
+     cannot drift apart. The source's own widths (58/68/68/92 on an 838px row)
+     need a wide list; below that the header's title + action + labels no longer
+     fit, so the columns narrow together. */
+  --snp-sends: 58px;
+  --snp-open: 68px;
+  --snp-repl: 68px;
+  --snp-author: 92px;
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  color: hsl(var(--foreground));
+}
+
+@media (max-width: 1400px) {
+  .mail2-snippet-surface {
+    --snp-sends: 44px;
+    --snp-open: 48px;
+    --snp-repl: 48px;
+    --snp-author: 56px;
+  }
+}
+
+.mail2-snippet-surface-list {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  overflow-y: auto;
+  padding-bottom: 24px;
+}
+
+.mail2-snippet-surface-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 0 24px 0 53px;
+}
+
+.mail2-snippet-surface-header h1 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 26px;
+  letter-spacing: 0.01em;
+}
+
+.mail2-snippet-surface-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mail2-snippet-surface-icon {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: hsl(var(--muted-foreground));
+  cursor: pointer;
+}
+
+.mail2-snippet-surface-icon:hover:not(:disabled) {
+  background: var(--mail-shell-highlight-background);
+  color: hsl(var(--foreground));
+}
+
+.mail2-snippet-surface-icon:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.mail2-snippet-surface-search {
+  flex: none;
+  padding: 0 24px 8px 53px;
+}
+
+.mail2-snippet-surface-group {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+}
+
+.mail2-snippet-surface-group + .mail2-snippet-surface-group {
+  margin-top: 26px;
+}
+
+/* The header row is a flex line, not the row grid: at our 510px list the source's
+   183/308 name-and-body columns collapse to about 60/100px, which wrapped
+   "Private Snippets" onto two lines and ran "NEW PRIVATE SNIPPET" into "Sends".
+   The labels keep the row's own metric widths (58/68/68/92) and right-align, so
+   the header still lines up with the columns below it. */
+.mail2-snippet-surface-group-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 6px;
+  min-height: 36px;
+  padding: 0 14px 0 47px;
+}
+
+.mail2-snippet-surface-group-title {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: hsl(var(--muted-foreground));
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.mail2-snippet-surface-link {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--mail-invite-link, #54acdc);
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.mail2-snippet-surface-columns {
+  display: flex;
+  flex: none;
+  margin-left: auto;
+  color: hsl(var(--muted-foreground));
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.mail2-snippet-surface-columns > button,
+.mail2-snippet-surface-columns > span {
+  flex: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mail2-snippet-surface-sort {
+  min-width: 0;
+  height: 24px;
+  justify-content: flex-start;
+  gap: 2px;
+  padding: 0;
+  color: hsl(var(--muted-foreground));
+  font: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  white-space: nowrap;
+}
+
+.mail2-snippet-surface-sort[aria-pressed="true"] {
+  color: hsl(var(--foreground));
+}
+
+.mail2-snippet-surface-sort-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mail2-snippet-surface-columns > button:nth-child(1) {
+  width: var(--snp-sends);
+}
+
+.mail2-snippet-surface-columns > button:nth-child(2) {
+  width: var(--snp-open);
+}
+
+.mail2-snippet-surface-columns > button:nth-child(3) {
+  width: var(--snp-repl);
+}
+
+.mail2-snippet-surface-columns > span:nth-child(4) {
+  width: var(--snp-author);
+}
+
+.mail2-snippet-surface-rows {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mail2-snippet-surface-row {
+  display: grid;
+  /* No width:100% - with the 6px inset that overran the list by 6px and left the
+     row's metric columns 12px right of the header's. */
+  min-height: 36px;
+  align-items: center;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  gap: 0;
+  grid-template-columns:
+    minmax(0, 1fr) minmax(0, 1.68fr) var(--snp-sends) var(--snp-open)
+    var(--snp-repl) var(--snp-author);
+  margin: 0 6px;
+  padding: 0 14px 0 47px;
+  position: relative;
+  text-align: left;
+}
+
+.mail2-snippet-surface-row.is-active {
+  background: var(--mail-shell-highlight-background);
+}
+
+.mail2-snippet-surface-row.is-active::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  border-radius: 1.5px;
+  background: hsl(var(--primary));
+  content: "";
+}
+
+.mail2-snippet-surface-row:hover:not(.is-active) {
+  background: color-mix(
+    in srgb,
+    var(--mail-shell-highlight-background) 55%,
+    transparent
+  );
+}
+
+.mail2-snippet-surface-name {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  padding-right: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mail2-snippet-surface-body {
+  overflow: hidden;
+  color: hsl(var(--muted-foreground));
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  padding-right: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mail2-snippet-surface-metric {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mail2-snippet-surface-empty,
+.mail2-snippet-surface-team-empty {
+  margin: 0;
+  color: hsl(var(--muted-foreground));
+  font-size: 13px;
+  line-height: 18px;
+  padding: 10px 24px 0 45px;
+}
+
+.mail2-snippet-surface-detail {
+  /* The source splits its 1160px content column 700 list / 460 detail (60/40).
+     Our workspace keeps a right context panel outside this surface, so the
+     detail takes the same 40% share rather than a fixed width that would
+     squeeze the table at 1200px. */
+  flex: 0 0 40%;
+  max-width: 460px;
+  min-width: 300px;
+  overflow-y: auto;
+  border-left: 1px solid
+    var(--mail-shell-rail-border, rgba(255, 255, 255, 0.08));
+  padding: 44px 30px 32px;
+}
+
+.mail2-snippet-surface-detail-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 28px;
+  overflow-wrap: anywhere;
+}
+
+.mail2-snippet-surface-detail-body {
+  margin: 18px 0 0;
+  color: hsl(var(--muted-foreground));
+  font-size: 13px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.mail2-snippet-surface-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 26px 0 0;
+}
+
+.mail2-snippet-surface-meta dt {
+  color: hsl(var(--muted-foreground));
+  font-size: 11.5px;
+  line-height: 16px;
+}
+
+.mail2-snippet-surface-meta dd {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.mail2-snippet-surface-rule {
+  margin: 26px 0 0;
+  border: 0;
+  border-top: 1px solid var(--mail-shell-rail-border, rgba(255, 255, 255, 0.08));
+}
+
+.mail2-snippet-surface-description {
+  margin: 22px 0 0;
+  color: hsl(var(--muted-foreground));
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.mail2-snippet-surface-shortcuts {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mail2-snippet-surface-shortcuts li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  line-height: 18px;
+}
+
+.mail2-snippet-surface-shortcuts li > span {
+  flex: 1;
+}
+
+.mail2-snippet-surface-shortcuts kbd {
+  display: inline-flex;
+  min-width: 19px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  background: #555b64;
+  color: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 0 4px;
+}
+
+@media (max-width: 480px) {
+  .mail2-snippet-surface-group-head {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+
+  .mail2-snippet-surface-columns {
+    flex-basis: 100%;
+    justify-content: flex-end;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .mail2-snippet-surface-detail {
+    display: none;
+  }
+}

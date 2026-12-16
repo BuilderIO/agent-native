@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "onboarding": {
+    "firstRun": "off"
+  },
+  "doctor": {
+    "failOnBuild": true,
+    "dbToolScopingDenylist": {
+      "mail2_gmail_read_budget": "One deployment-wide row per five-minute window, shared by every account and worker so a sweep tick cannot overspend; the provider boundary is the tenant boundary and there is no per-user scope to add.",
+      "mail2_contact_profile_cache": "Provider-side contact profile cache keyed by connection, scope key and contact email; the connection and scope key are the tenant boundary and rows hold only public profile fields, so there is no owner/org column to add."
+    },
+    "testEnvKeys": [
+      "MAIL_2_AGENT_WRITES",
+      "MAIL_2_STORAGE_STATE",
+      "MAIL_DAILY_PORT_OFFSET",
+      "MAIL_FROZEN_ORACLE_SERVER",
+      "MAIL_FROZEN_ORACLE_SERVERS"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+[data-agent-native-tooltip],
+.mail-tooltip-layer {
+  z-index: 3100 !important;
+  max-width: calc(100vw - 16px);
+  overflow: visible;
+}

@@ -1,0 +1,273 @@
+@media (max-width: 767px) {
+  .mail-density-list .mail-row-shell,
+  .mail-density-list .mail-row-hit {
+    height: 36px;
+  }
+
+  .mail-density-list .mail-row-slot {
+    height: 36px;
+  }
+
+  .mail-density-list .mail-row-shell .mail-row-select-glyph {
+    width: 19.5px;
+    padding-left: 2px;
+  }
+
+  .mail-density-list .mail-row-shell .mail-row-hit {
+    padding-inline: 44px 26px;
+  }
+
+  .mail-density-list .mail-row-sender-group {
+    min-width: 0;
+    padding-right: 8px;
+  }
+}
+
+/* Phone rows follow the original's three lines: sender and date, then subject,
+   then preview. The extra attribute selectors out-rank the 36px density and
+   max-width: 1152px rules above and in mail-inbox-list.css. */
+@media (max-width: 767px) {
+  .mail-density-list .mail-row-shell[data-has-label],
+  .mail-density-list .mail-row-shell[data-has-label] .mail-row-hit,
+  .mail-density-list .mail-row-shell[data-has-label] .mail-row-slot {
+    height: 64px;
+  }
+
+  /* The repeated attribute out-ranks the five-column grids in
+     mail-list-view.css, with or without a list-view item around the row. */
+  .mail-density-list
+    .mail-row-shell[data-has-label][data-has-label][data-has-label][data-has-label]
+    .mail-row-hit {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 18px 32px;
+    align-content: center;
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 0;
+  }
+
+  .mail-density-list .mail-row-shell[data-has-label] .mail-row-sender-group {
+    align-self: start;
+    grid-column: 1;
+    grid-row: 1;
+    flex: none;
+    min-height: 18px;
+    padding-right: 0;
+  }
+
+  .mail-density-list .mail-row-shell[data-has-label] .mail-row-metadata {
+    align-self: start;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .mail-density-list .mail-row-shell[data-has-label] .mail-row-content {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: 16px 16px;
+    min-width: 0;
+    max-width: none;
+    padding-right: 0;
+  }
+
+  .mail-density-list .mail-row-shell[data-has-label] .mail-row-label-slot {
+    grid-column: 1;
+    grid-row: 1;
+    margin-right: 4px;
+  }
+
+  .mail-density-list .mail-row-shell[data-has-label] .mail-row-subject {
+    min-width: 0;
+    grid-column: 2;
+    grid-row: 1;
+    max-width: none;
+  }
+
+  .mail-density-list .mail-row-shell[data-has-label] .mail-row-preview {
+    min-width: 0;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-width: none;
+    margin-left: 0;
+  }
+
+  .mail-density-list .mail-row-shell[data-has-label] .mail-row-layout-gap,
+  .mail-density-list .mail-row-shell[data-has-label] .mail-row-spacer {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .mail-density-list {
+    padding-top: 0;
+  }
+
+  .mail-density-list .mail-row-shell[data-has-label] {
+    width: 100%;
+    height: auto;
+    min-height: 64px;
+    border-radius: 0;
+    border-bottom: 0.5px solid hsl(var(--border));
+  }
+
+  .dark .mail-density-list .mail-row-shell[data-has-label] {
+    background: hsl(var(--background));
+  }
+
+  .mail-density-list .mail-row-shell[data-has-label]::before {
+    display: none;
+  }
+
+  .mail-density-list
+    .mail-row-shell[data-has-label][data-has-label][data-has-label][data-has-label]
+    .mail-row-hit {
+    height: auto;
+    min-height: 64px;
+    grid-template-rows: auto auto;
+    align-content: start;
+    padding: 14px 16px 14px 44px;
+    row-gap: 2px;
+  }
+
+  .mail-density-list .mail-row-shell[data-has-label] .mail-row-slot {
+    height: 100%;
+  }
+
+  .mail-density-list .mail-row-shell[data-has-label] .mail-row-metadata {
+    grid-row: 1 / span 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
+  .mail-density-list .mail-row-shell[data-has-label] .mail-row-time {
+    order: -1;
+  }
+
+  .mail-density-list .mail-row-shell[data-has-label] .mail-row-content {
+    grid-column: 1;
+    grid-row: 2;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    row-gap: 2px;
+    align-items: start;
+  }
+
+  .mail-density-list .mail-row-shell[data-has-label] .mail-row-subject {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 20px;
+    line-height: 20px;
+  }
+
+  .mail-density-list .mail-row-shell[data-has-label] .mail-row-preview {
+    grid-column: 1;
+    grid-row: 2;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    white-space: normal;
+    line-height: 18px;
+    overflow: hidden;
+  }
+
+  .mail-density-list .mail-row-shell[data-has-label] .mail-row-label-slot {
+    grid-column: 1;
+    grid-row: 3;
+    margin: 4px 0 0;
+  }
+}
+
+@media (hover: none) {
+  .mail-density-list
+    .mail-row-shell[data-row-focused="true"]:not(
+      [data-selected="true"]
+    )::before,
+  .mail-density-list
+    .mail-row-shell[data-highlighted="true"]:not(
+      [data-selected="true"]
+    )::before {
+    opacity: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .mail-density-list .mail-row-shell {
+    border-bottom: 0.5px solid hsl(var(--border));
+  }
+
+  .mail-density-list .mail-row-shell .mail-row-hit,
+  .mail-density-list
+    .mail-row-shell[data-has-label][data-has-label][data-has-label][data-has-label]
+    .mail-row-hit {
+    padding-right: 16px;
+  }
+
+  .mail-density-list .mail-row-shell .mail-row-sender {
+    color: hsl(var(--foreground));
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+
+  .mail-density-list .mail-row-shell .mail-row-subject {
+    color: hsl(var(--foreground));
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+
+  .mail-density-list .mail-row-shell .mail-row-preview {
+    color: hsl(var(--muted-foreground));
+    font-size: 14px;
+    line-height: 18px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    white-space: normal;
+    overflow: hidden;
+  }
+
+  .mail-density-list .mail-row-shell .mail-row-time,
+  .mail-density-list .mail-row-shell .mail-row-time:not([data-tone]) {
+    min-width: 0;
+    color: hsl(var(--muted-foreground));
+    font-size: 13px;
+    text-transform: none;
+    visibility: inherit;
+  }
+
+  .mail-density-list
+    .mail-row-shell[data-highlighted="true"]:not([data-selected="true"])
+    :is(.mail-row-time, .mail-row-attachment) {
+    visibility: inherit;
+  }
+
+  .mail-density-list .mail-row-shell[data-has-label] .mail-row-metadata {
+    align-items: flex-end;
+  }
+
+  .mail-density-list .mail-row-shell .mail-row-attachment {
+    display: block;
+    color: hsl(var(--muted-foreground));
+  }
+}
+
+@media (max-width: 767px) {
+}
+
+@media (min-width: 768px) {
+}
+
+@media (min-width: 768px) {
+}
+
+@media (min-width: 1366px) {
+}

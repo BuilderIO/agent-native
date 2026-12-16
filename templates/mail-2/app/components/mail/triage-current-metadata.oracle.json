@@ -1,0 +1,58 @@
+[
+  {
+    "listInInbox": false,
+    "currentInInbox": false,
+    "requestedArchive": false,
+    "expectedEnqueue": true,
+    "expectedUndoArchived": true
+  },
+  {
+    "listInInbox": false,
+    "currentInInbox": false,
+    "requestedArchive": true,
+    "expectedEnqueue": false,
+    "expectedUndoArchived": true
+  },
+  {
+    "listInInbox": false,
+    "currentInInbox": true,
+    "requestedArchive": false,
+    "expectedEnqueue": false,
+    "expectedUndoArchived": false
+  },
+  {
+    "listInInbox": false,
+    "currentInInbox": true,
+    "requestedArchive": true,
+    "expectedEnqueue": true,
+    "expectedUndoArchived": false
+  },
+  {
+    "listInInbox": true,
+    "currentInInbox": false,
+    "requestedArchive": false,
+    "expectedEnqueue": true,
+    "expectedUndoArchived": true
+  },
+  {
+    "listInInbox": true,
+    "currentInInbox": false,
+    "requestedArchive": true,
+    "expectedEnqueue": false,
+    "expectedUndoArchived": true
+  },
+  {
+    "listInInbox": true,
+    "currentInInbox": true,
+    "requestedArchive": false,
+    "expectedEnqueue": false,
+    "expectedUndoArchived": false
+  },
+  {
+    "listInInbox": true,
+    "currentInInbox": true,
+    "requestedArchive": true,
+    "expectedEnqueue": true,
+    "expectedUndoArchived": false
+  }
+]

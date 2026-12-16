@@ -1,0 +1,174 @@
+.mail2-snippet-library {
+  display: flex;
+  width: 100%;
+  max-width: 960px;
+  flex-direction: column;
+  gap: 16px;
+  color: hsl(var(--foreground));
+}
+
+.mail2-snippet-library-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.mail2-snippet-library-header h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.mail2-snippet-library-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.mail2-snippet-library-search > svg {
+  position: absolute;
+  left: 12px;
+  color: hsl(var(--muted-foreground));
+  pointer-events: none;
+}
+
+.mail2-snippet-library-search > input {
+  padding-left: 36px;
+}
+
+.mail2-snippet-library-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  border: 1px solid hsl(var(--border));
+  border-radius: 10px;
+  list-style: none;
+}
+
+.mail2-snippet-library-item {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+}
+
+.mail2-snippet-library-item + .mail2-snippet-library-item {
+  border-top: 1px solid hsl(var(--border));
+}
+
+.mail2-snippet-library-preview {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.mail2-snippet-library-preview > svg {
+  margin-top: 2px;
+  color: hsl(var(--muted-foreground));
+}
+
+.mail2-snippet-library-copy {
+  min-width: 0;
+}
+
+.mail2-snippet-library-copy h2,
+.mail2-snippet-library-copy p {
+  overflow: hidden;
+  margin: 0;
+  text-overflow: ellipsis;
+}
+
+.mail2-snippet-library-copy h2 {
+  color: hsl(var(--foreground));
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.mail2-snippet-library-copy p {
+  display: -webkit-box;
+  margin-top: 3px;
+  color: hsl(var(--muted-foreground));
+  font-size: 13px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.mail2-snippet-library-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+}
+
+.mail2-snippet-library-empty {
+  margin: 0;
+  padding: 28px 16px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 10px;
+  color: hsl(var(--muted-foreground));
+  text-align: center;
+}
+
+.mail2-snippet-editor {
+  display: flex;
+  max-width: min(560px, calc(100vw - 32px));
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mail2-snippet-editor-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mail2-snippet-editor-form label {
+  margin-top: 8px;
+  color: hsl(var(--foreground));
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.mail2-snippet-editor-form textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+.mail2-snippet-variable-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.mail2-snippet-editor-error {
+  margin: 0;
+  color: hsl(var(--destructive));
+  font-size: 13px;
+}
+
+.mail2-snippet-editor-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+@media (max-width: 640px) {
+  .mail2-snippet-library-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mail2-snippet-library-actions {
+    align-self: flex-end;
+  }
+}

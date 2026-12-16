@@ -1,0 +1,308 @@
+/* Touch phones: small controls get a 44x44 hit area. Controls that sit side by
+   side are widened to 44px in layout so neighbours never steal each other's
+   taps; the rest keep their drawn size and expand with a centred ::before box.
+   Split tabs grow in layout too, since a pseudo-element outside a clipping
+   scroller is not hittable. */
+@media (pointer: coarse) and (max-width: 767px) {
+  .mail-drafts-nav-button,
+  .mail-inbox-toolbar > button,
+  .mail-row-action,
+  .mail-compose-icon-action,
+  .mail-compose-recipient-toggle,
+  .mail-thread-detail-back > button,
+  .mail-inbox-settings-button,
+  .mail-inbox-add-split,
+  .mail-drafts-header > button,
+  .mail-state-action,
+  .mail-split-settings-dialog [data-dialog-title-row] > button,
+  button[role="switch"] {
+    position: relative;
+  }
+
+  .mail-drafts-nav-button::before,
+  .mail-inbox-toolbar > button::before,
+  .mail-row-action::before,
+  .mail-compose-icon-action::before,
+  .mail-compose-recipient-toggle::before,
+  .mail-thread-detail-back > button::before,
+  .mail-inbox-settings-button::before,
+  .mail-inbox-add-split::before,
+  .mail-drafts-header > button::before,
+  .mail-state-action::before,
+  .mail-split-settings-dialog [data-dialog-title-row] > button::before,
+  button[role="switch"]::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+  }
+
+  /* Widen in layout so neighbours' 44px boxes abut instead of overlapping;
+     the extra height comes from the ::before box above. */
+  html:root .mail-inbox-toolbar > button {
+    min-width: 44px;
+  }
+
+  html:root .mail-inbox-selection-toolbar .mail-inbox-selection-action {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  html:root .mail-inbox-toolbar-slot .mail-inbox-sort-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  html:root .mail-thread-toolbar-button,
+  html:root .mail-thread-toolbar-nav-button,
+  html:root .mail-thread-detail-back > button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  html:root .mail-workspace .mail-search-query-input {
+    min-height: 44px;
+  }
+
+  html:root .mail-split-settings-dialog [data-dialog-title-row] > button {
+    min-width: 44px;
+    min-height: 44px;
+    margin: -12px;
+  }
+
+  /* The settings button is invisible until hover, which a touch screen never
+     gives it, but its -8px margin still overlaps the last tab's trailing edge
+     and takes taps meant for the tab. */
+  html:root .mail-inbox-settings-button {
+    min-width: 44px;
+    min-height: 44px;
+    margin-inline-start: 0;
+    opacity: 1;
+  }
+
+  /* The triage icons sit 5px apart inside the row's title hit area: widening
+     them would cover the row's centre and swallow taps meant to open the
+     thread, so they get full height and the gap as width instead. */
+  .mail-row-action::before {
+    width: 29px;
+  }
+
+  html:root .mail-compose-text-actions button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  :root[data-mail-native="true"] .mail-compose-text-actions button {
+    min-height: 44px;
+  }
+
+  html:root .mail-new-draft-dock-close {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  html:root .mail-inbox-reconnect-button,
+  html:root .mail-inbox-connect-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  html:root [data-mail-settings-close] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  html:root .mail-compose-footer {
+    height: auto;
+    min-height: 52px;
+    align-content: center;
+    flex-wrap: wrap;
+  }
+
+  html:root .mail-compose-text-actions,
+  html:root .mail-compose-icon-actions {
+    min-height: 44px;
+    transform: none;
+  }
+
+  html:root .mail-message-actions {
+    height: auto;
+  }
+  html:root .mail-message-actions button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  html:root .mail-thread-pane button.mail-message-toggle,
+  html:root .mail-thread-pane .mail-message-heading-sender > button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  html:root .mail-thread-pane .mail-message-heading,
+  html:root .mail-thread-pane .mail-message-heading-sender {
+    min-height: 44px;
+  }
+
+  html:root .mail-thread-pane .mail-message-header-expand,
+  html:root .mail-thread-pane .mail-message-header-details-toggle,
+  html:root .mail-message-header-details-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  html:root .mail-context-panel footer button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  html:root .mail-context-panel [data-mail-contact-email] {
+    min-height: 44px;
+  }
+
+  .mail-ask-ai-dock .agentkit-composer [data-agent-composer-slot="plus-button"],
+  .mail-ask-ai-dock
+    .agentkit-composer
+    [data-agent-composer-slot="voice-button"],
+  .mail-ask-ai-dock .agentkit-composer [data-agent-composer-slot="send-button"],
+  .mail-ask-ai-dock .agentkit-composer [data-context-key] button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .mail-label-row {
+    min-height: 44px;
+  }
+
+  /* The row's label chips are 22x16 and clip their overflow, so a ::before
+     box would not be hittable. Grow them with a transparent border instead,
+     cancelled by negative margins so the row layout and the painted chip stay
+     put; the background is clipped to the padding box. */
+  html:root .mail-density-list .mail-row-label {
+    box-sizing: border-box;
+    height: 44px;
+    margin: -14px -15px;
+    border: 14px solid transparent;
+    border-inline-width: 15px;
+    background-clip: padding-box !important;
+    max-width: calc(100px + 30px);
+  }
+}
+
+@media (max-width: 767px) {
+  html:root .mail-inbox-split-tabs [data-split-tab] {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  html:root .mail-inbox-add-split,
+  html:root .mail-inbox-settings-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  html:root
+    .mail-inbox-split-controls:has(> [data-inbox-add-split])
+    > .mail-inbox-split-tabs {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  html:root .mail-inbox-split-controls > .mail-inbox-add-split {
+    max-inline-size: 50%;
+  }
+}
+
+@media (pointer: coarse) and (min-width: 768px) {
+  html:root .mail-thread-toolbar-button,
+  html:root .mail-thread-toolbar-nav-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  html:root .mail-inbox-toolbar > button,
+  html:root .mail-inbox-nav-button,
+  html:root .mail-inbox-toolbar-slot .mail-inbox-sort-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .mail-row-actions {
+    width: max-content;
+    height: 44px;
+    gap: 0;
+  }
+
+  .mail-row-actions > .mail-row-action {
+    top: 0;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (pointer: coarse) and (min-width: 768px) and (max-width: 1023px) {
+  html:root .mail-workspace .mail-left-rail {
+    --mail-shell-rail-group-width: 38px;
+    --mail-shell-rail-group-height: 76px;
+    --mail-shell-sample-button-size: 32px;
+  }
+
+  html:root .mail-workspace .mail-left-rail .mail-left-rail-nav-group {
+    width: 38px;
+    height: 76px;
+  }
+
+  html:root .mail-workspace .mail-left-rail button {
+    min-width: 32px;
+    min-height: 32px;
+  }
+
+  html:root .mail-workspace .mail-inbox-split-tabs [data-split-tab] {
+    min-width: 32px;
+    min-height: 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  html:root .mail-thread-pane .mail-message-header-expand,
+  html:root .mail-thread-pane .mail-message-header-details-toggle,
+  html:root .mail-thread-pane .mail-message-hover-actions > button,
+  html:root .mail-message-actions button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .mail-compose-overlay:not(#house)
+    .mail-compose-icon-actions
+    .mail-compose-icon-action {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    margin: 0;
+    transform: none;
+  }
+
+  .mail-compose-overlay:not(#house) .mail-compose-icon-actions {
+    gap: 0;
+  }
+
+  .mail-compose-recipient-toggle {
+    position: relative;
+    z-index: 1;
+  }
+
+  .mail-compose-recipient-toggle::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+  }
+}

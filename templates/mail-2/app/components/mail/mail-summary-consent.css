@@ -1,0 +1,218 @@
+/*
+ * Mail summary consent surface.
+ *
+ * Source-derived layout for the legacy two-action consent gate: a 340px card,
+ * 12px/24px/20px/16px padding, a two-level shadow and a right-aligned action
+ * pair. All source metrics live in component-scoped custom properties so the
+ * shared token files stay untouched.
+ *
+ * Two theme families are covered. The modern family reads the app's own design
+ * tokens for surface, text, radius and action colors so this surface never
+ * forces the legacy white card onto it. The legacy family uses the source's
+ * literal values, including a white card in every legacy darkness. Fonts only
+ * resolve through the app's existing font token, never a source font name.
+ *
+ * The overlay behind the card comes from the shared dialog toolkit; its
+ * treatment is independent of this component and is not a source-derived claim.
+ */
+
+html .mail-summary-consent {
+  /* Geometry taken from the legacy source card (340px, 12/24/20/16 padding). */
+  --mail-summary-consent-width: 340px;
+  --mail-summary-consent-padding: 12px 24px 20px 16px;
+  --mail-summary-consent-shadow:
+    0 15px 20px rgba(0, 0, 0, 0.04), 0 8px 20px rgba(0, 0, 0, 0.1);
+  --mail-summary-consent-title-size: 14px;
+  --mail-summary-consent-text-size: 14px;
+  --mail-summary-consent-action-size: 14px;
+  --mail-summary-consent-title-line-height: 20px;
+  --mail-summary-consent-text-line-height: 20px;
+  --mail-summary-consent-action-line-height: 20px;
+  --mail-summary-consent-title-weight: 700;
+  --mail-summary-consent-text-weight: 400;
+  --mail-summary-consent-title-offset: 3px;
+  --mail-summary-consent-text-offset: 3px;
+  --mail-summary-consent-action-offset: 3px;
+  --mail-summary-consent-paragraph-gap: 8px;
+  --mail-summary-consent-tracking: normal;
+  --mail-summary-consent-actions-height: 28px;
+  --mail-summary-consent-action-padding: 8px 12px 4px 12px;
+  --mail-summary-consent-action-bottom-margin: -4px;
+  --mail-summary-consent-action-primary-right-margin: -12px;
+  --mail-summary-consent-action-secondary-right-margin: 8px;
+  --mail-summary-consent-transition:
+    color 150ms ease, background 150ms ease, box-shadow 150ms ease,
+    border-radius 150ms ease;
+  --mail-summary-consent-icon-size: 14px;
+  --mail-summary-consent-icon-offset: 1px;
+
+  /* Modern family reads the app tokens; the legacy family overrides below. */
+  --mail-summary-consent-surface: hsl(var(--background));
+  --mail-summary-consent-radius: var(--radius);
+  --mail-summary-consent-title-color: hsl(var(--foreground));
+  --mail-summary-consent-text-color: hsl(var(--foreground) / 0.75);
+  --mail-summary-consent-action-color: hsl(var(--muted-foreground));
+  --mail-summary-consent-action-content: hsl(var(--primary-foreground));
+  --mail-summary-consent-action-fill: hsl(var(--primary));
+  --mail-summary-consent-action-fill-hover: hsl(var(--primary) / 0.9);
+  --mail-summary-consent-action-fill-active: hsl(var(--primary) / 0.8);
+  --mail-summary-consent-action-disabled-color: hsl(
+    var(--muted-foreground) / 0.5
+  );
+  --mail-summary-consent-action-disabled-opacity: 0.5;
+  --mail-summary-consent-action-weight: 500;
+  --mail-summary-consent-action-transform: none;
+  --mail-summary-consent-action-radius: var(--radius);
+  --mail-summary-consent-action-glow: none;
+  --mail-summary-consent-focus-ring: hsl(var(--ring));
+  --mail-summary-consent-font-family: var(
+    --ui-font-primary,
+    var(--font-sans, sans-serif)
+  );
+}
+
+/* Lower-resolution screens get the source's +1px bump and zeroed tracking. */
+@media (max-resolution: 1dppx) {
+  html .mail-summary-consent {
+    --mail-summary-consent-title-size: 15px;
+    --mail-summary-consent-text-size: 15px;
+    --mail-summary-consent-action-size: 15px;
+    --mail-summary-consent-tracking: 0;
+  }
+}
+
+html .mail-summary-consent {
+  box-sizing: border-box;
+  display: block;
+  gap: 0;
+  width: var(--mail-summary-consent-width);
+  padding: var(--mail-summary-consent-padding);
+  border: 0;
+  border-radius: var(--mail-summary-consent-radius);
+  background: var(--mail-summary-consent-surface);
+  box-shadow: var(--mail-summary-consent-shadow);
+  color: var(--mail-summary-consent-text-color);
+  font-family: var(--mail-summary-consent-font-family);
+  -webkit-font-smoothing: antialiased;
+}
+
+html .mail-summary-consent__title {
+  position: relative;
+  top: var(--mail-summary-consent-title-offset);
+  margin: 0;
+  color: var(--mail-summary-consent-title-color);
+  font-family: inherit;
+  font-size: var(--mail-summary-consent-title-size);
+  font-weight: var(--mail-summary-consent-title-weight);
+  letter-spacing: var(--mail-summary-consent-tracking);
+  line-height: var(--mail-summary-consent-title-line-height);
+}
+
+html .mail-summary-consent__text {
+  position: relative;
+  top: var(--mail-summary-consent-text-offset);
+  margin: var(--mail-summary-consent-paragraph-gap) 0;
+  color: var(--mail-summary-consent-text-color);
+  font-size: var(--mail-summary-consent-text-size);
+  font-weight: var(--mail-summary-consent-text-weight);
+  letter-spacing: var(--mail-summary-consent-tracking);
+  line-height: var(--mail-summary-consent-text-line-height);
+  overflow-wrap: break-word;
+}
+
+html .mail-summary-consent__text p {
+  margin: 0;
+}
+
+html .mail-summary-consent__text p + p {
+  margin-top: var(--mail-summary-consent-paragraph-gap);
+}
+
+html .mail-summary-consent__link {
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+html .mail-summary-consent__link:focus-visible {
+  outline: 2px solid var(--mail-summary-consent-focus-ring);
+  outline-offset: 2px;
+}
+
+/* The action row clears its right floats and holds the 28px source footprint. */
+html .mail-summary-consent__actions {
+  display: block;
+  height: var(--mail-summary-consent-actions-height);
+}
+
+html .mail-summary-consent__actions::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+html .mail-summary-consent__action {
+  position: relative;
+  top: var(--mail-summary-consent-action-offset);
+  float: right;
+  margin-bottom: var(--mail-summary-consent-action-bottom-margin);
+  margin-right: var(--mail-summary-consent-action-primary-right-margin);
+  padding: var(--mail-summary-consent-action-padding);
+  border: 0;
+  border-radius: var(--mail-summary-consent-action-radius);
+  background: transparent;
+  color: var(--mail-summary-consent-action-color);
+  font-family: inherit;
+  font-size: var(--mail-summary-consent-action-size);
+  font-weight: var(--mail-summary-consent-action-weight);
+  letter-spacing: var(--mail-summary-consent-tracking);
+  line-height: var(--mail-summary-consent-action-line-height);
+  text-align: center;
+  text-transform: var(--mail-summary-consent-action-transform);
+  cursor: pointer;
+  transition: var(--mail-summary-consent-transition);
+}
+
+html .mail-summary-consent__action--secondary {
+  margin-right: var(--mail-summary-consent-action-secondary-right-margin);
+}
+
+html .mail-summary-consent__action--primary {
+  background: var(--mail-summary-consent-action-fill);
+  box-shadow: var(--mail-summary-consent-action-glow);
+  color: var(--mail-summary-consent-action-content);
+}
+
+html .mail-summary-consent__action:hover,
+html .mail-summary-consent__action:focus-visible {
+  background: var(--mail-summary-consent-action-fill-hover);
+  box-shadow: var(--mail-summary-consent-action-glow);
+  color: var(--mail-summary-consent-action-content);
+}
+
+html .mail-summary-consent__action:active {
+  background: var(--mail-summary-consent-action-fill-active);
+  box-shadow: var(--mail-summary-consent-action-glow);
+  color: var(--mail-summary-consent-action-content);
+}
+
+html .mail-summary-consent__action:focus-visible {
+  outline: 2px solid var(--mail-summary-consent-focus-ring);
+  outline-offset: 2px;
+}
+
+html .mail-summary-consent__action:disabled {
+  background: unset;
+  box-shadow: unset;
+  color: var(--mail-summary-consent-action-disabled-color);
+  cursor: default;
+  opacity: var(--mail-summary-consent-action-disabled-opacity);
+}
+
+html .mail-summary-consent__icon {
+  position: relative;
+  top: var(--mail-summary-consent-icon-offset);
+  width: var(--mail-summary-consent-icon-size);
+  height: var(--mail-summary-consent-icon-size);
+  vertical-align: top;
+}

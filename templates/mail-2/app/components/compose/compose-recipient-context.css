@@ -1,0 +1,141 @@
+.compose-recipient-context {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  height: 100%;
+  flex: 1;
+  flex-direction: column;
+  padding: 0 27px 29px;
+  box-sizing: border-box;
+  color: hsl(var(--mail-thread-subject));
+  font-feature-settings: normal;
+}
+
+.compose-recipient-context-header {
+  display: flex;
+  height: 80px;
+  min-width: 0;
+  align-items: center;
+  margin: 0 -27px;
+  padding: 32px 27px 24px;
+  box-sizing: border-box;
+}
+
+.compose-recipient-context-title {
+  min-width: 0;
+  overflow: hidden;
+  color: hsl(var(--mail-thread-subject));
+  font-family: var(--ui-font-primary);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 24px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.compose-recipient-context-copy {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  margin-left: 4px;
+  padding: 0;
+  border-radius: 3px;
+  color: hsl(var(--muted-foreground));
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.compose-recipient-context-header:hover .compose-recipient-context-copy,
+.compose-recipient-context-header:focus-within .compose-recipient-context-copy,
+.compose-recipient-context-row:hover .compose-recipient-context-copy,
+.compose-recipient-context-row:focus-within .compose-recipient-context-copy {
+  opacity: 1;
+}
+
+.compose-recipient-context-copy:hover {
+  background: hsl(var(--accent));
+  color: hsl(var(--foreground));
+}
+
+.compose-recipient-context-details {
+  padding: 4px 0 0;
+}
+
+.compose-recipient-context-row {
+  display: flex;
+  height: 20px;
+  align-items: center;
+}
+
+.compose-recipient-context-address {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  margin-top: 2px;
+  font-family: var(--ui-font-primary);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: 0.065px;
+  color: hsl(var(--mail-thread-subject) / 0.65);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.compose-recipient-context-network {
+  display: flex;
+  height: 20px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  color: hsl(var(--mail-thread-subject) / 0.85);
+}
+
+.compose-recipient-context-domain {
+  overflow: hidden;
+  font-family: var(--ui-font-primary);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: 0.065px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.compose-recipient-context-footer {
+  position: relative;
+  display: flex;
+  flex: none;
+  height: 102px;
+  align-items: center;
+  justify-content: space-between;
+  margin: auto -27px -29px;
+  padding: 62px 27px 12px;
+  box-sizing: border-box;
+}
+
+.compose-recipient-context-footer .mail-search-examples__team-label {
+  color: hsl(var(--mail-thread-subject) / 0.55);
+  font-family: var(--ui-font-primary);
+  font-size: 13px;
+  letter-spacing: 0.065px;
+}
+
+.compose-recipient-context .compose-recipient-context-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  width: 16px;
+  height: 16px;
+  place-items: center;
+  padding: 0;
+  border-radius: 20px;
+  background-color: rgb(239 142 142);
+  color: rgb(255 255 255);
+  font-size: 11px;
+  line-height: 11px;
+}

@@ -1,0 +1,544 @@
+@import "@fontsource-variable/inter";
+@import "./house/empty-layer.css";
+@import "./theme/ui-primitives.css";
+@import "./theme/native-checkbox.css";
+
+@import "tailwindcss";
+@import "@agent-native/toolkit/styles.css";
+
+@source "./**/*.{ts,tsx}";
+/* Shared dialogs, popovers and tooltips size and stack themselves with classes
+   that live only in the toolkit build; without this line they render
+   shrink-to-fit and behind the app. */
+@source "../node_modules/@agent-native/toolkit/dist";
+@source inline("z-[500]");
+
+@theme {
+  --color-selected-option: #7c5cff;
+}
+
+:root {
+  --mail-move-selection-rgb: 114, 192, 234;
+  --background: 0 0% 100%;
+  --foreground: 0 0% 10%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 10%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 10%;
+  --primary: 0 0% 15%;
+  --mail-accent: 262 83% 58%;
+  --mail-reply-avatar-background: 7 61% 82%;
+  --mail-reply-avatar-foreground: 30 3% 14%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 95%;
+  --secondary-foreground: 0 0% 15%;
+  --muted: 0 0% 95%;
+  --muted-foreground: 0 0% 45%;
+  --accent: 0 0% 95%;
+  --accent-foreground: 0 0% 15%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 0 0% 90%;
+  --input: 0 0% 90%;
+  --ring: 0 0% 40%;
+  --radius: 0.5rem;
+  --mail-row-hover: 30 2.8986% 27.0588%;
+  --mail-row-foreground: var(--foreground);
+  --mail-row-muted: var(--muted-foreground);
+  --mail-label-foreground: 45.5556 100% 89.4118%;
+  --mail-label-background: 30.6294 100% 28.0392%;
+  --mail-search-highlight: 45.6585 91.1111% 55.8824%;
+  --mail-search-match: 47 100% 93%;
+  --mail-search-match-foreground: 0 0% 0% / 0.85;
+  --mail-thread-background: var(--background);
+  --mail-message-card-background: var(--card);
+  --mail-contact-background: var(--background);
+  --mail-row-selected: var(--primary);
+  --mail-thread-subject: var(--foreground);
+  --mail-dialog-surface: var(--popover);
+  --mail-dialog-foreground: var(--popover-foreground);
+  --mail-command-foreground: var(--foreground);
+  --mail-command-highlight: var(--foreground);
+  --mail-key-badge-fill: var(--muted);
+  --mail-search-token-background: var(--popover);
+  --mail-search-token-foreground: var(--muted-foreground);
+  --mail-search-token-focus: var(--ring);
+  --mail-search-operator-fill: #d9ecfa;
+  --mail-search-operator-ink: #0a476d;
+  --mail-search-operator-pink-fill: #fedbf2;
+  --mail-search-operator-pink-ink: #602639;
+  --mail-thread-sample-accent: var(--primary);
+  --mail-thread-sample-title: var(--foreground);
+  --mail-shadow-color: 0 0% 0%;
+  --mail-command-palette-shadow:
+    hsl(var(--mail-shadow-color) / 0.2) 0 15px 50px 0,
+    hsl(var(--mail-shadow-color) / 0.08) 0 19px 90px 0,
+    hsl(var(--mail-shadow-color) / 0.1) 0.15px 0.5px 0 0 inset;
+  --mail-calendar-grid: hsl(var(--background));
+  --mail-calendar-chip-text: rgb(255 255 255 / 90%);
+  --mail-toast-surface: hsl(var(--popover));
+  --mail-toast-shadow: 0 4px 16px hsl(var(--mail-shadow-color) / 0.24);
+  --mail-preview-scrim: rgba(0, 0, 0, 0.9);
+  --mail-preview-ink: #ffffff;
+  --mail-preview-ink-muted: rgba(255, 255, 255, 0.72);
+  --mail-preview-surface: rgba(255, 255, 255, 0.12);
+  --mail-preview-surface-hover: rgba(255, 255, 255, 0.22);
+  --mail-preview-border: rgba(255, 255, 255, 0.16);
+  --mail-preview-toolbar-bg: rgba(20, 20, 22, 0.88);
+  --mail-preview-badge-bg: #ffffff;
+  --mail-preview-badge-ink: #1a1a1a;
+  --mail-preview-badge-pdf-ink: #c83e3e;
+  --mail-preview-page-bg: #ffffff;
+  --mail-preview-page-shadow:
+    0 15px 12px 0 hsl(var(--mail-shadow-color) / 0.22),
+    0 19px 38px 0 hsl(var(--mail-shadow-color) / 0.3);
+  --sidebar-background: 0 0% 97%;
+  --sidebar-foreground: 0 0% 45%;
+  --sidebar-primary: 0 0% 15%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 0 0% 95%;
+  --sidebar-accent-foreground: 0 0% 15%;
+  --sidebar-border: 0 0% 90%;
+  --sidebar-ring: 0 0% 40%;
+  --mail-left-rail-group-background: var(--sidebar-background);
+  --mail-left-rail-divider: var(--border);
+  --mail-shell-body-background: hsl(var(--background));
+  --mail-shell-rail-background: hsl(var(--background));
+  --mail-shell-list-background: hsl(var(--background));
+  --mail-shell-header-background: transparent;
+  --mail-shell-contact-background: hsl(var(--card));
+  --mail-shell-highlight-background: hsl(var(--accent));
+  --mail-shell-switcher-background: hsl(var(--sidebar-accent));
+  --mail-shell-switcher-active-background: hsl(var(--accent));
+  --mail-shell-rail-border: hsl(var(--border));
+  --mail-shell-contact-border: hsl(var(--border));
+  --mail-shell-folder-active-foreground: hsl(var(--foreground));
+  --mail-shell-folder-inactive-foreground: hsl(var(--muted-foreground));
+  --mail-shell-folder-count-foreground: hsl(var(--muted-foreground));
+  --mail-shell-rail-width: 40px;
+  --mail-shell-rail-group-left: 4.5px;
+  --mail-shell-rail-group-top: 80px;
+  --mail-shell-rail-group-width: 30px;
+  --mail-shell-rail-group-height: 60px;
+  --mail-shell-rail-group-radius: 15px;
+  --mail-shell-rail-group-padding: 4px;
+  --mail-shell-rail-group-gap: 4px;
+  --mail-shell-rail-group-margin-top: 18px;
+  --mail-shell-sample-button-size: 24px;
+  --mail-shell-sample-button-radius: 12px;
+  --mail-shell-ai-button-width: 36px;
+  --mail-shell-ai-button-height: 42px;
+  --mail-shell-ai-button-top-gap: 0px;
+  --mail-shell-ai-glyph-width: 18px;
+  --mail-shell-ai-glyph-height: 18px;
+  --mail-shell-ai-glyph-offset-y: 0px;
+  --mail-shell-app-button-size: 36px;
+  --mail-shell-app-button-height: 32px;
+  --mail-shell-app-button-radius: 4px;
+  --mail-shell-app-mail-gap: 16px;
+  --mail-shell-app-calendar-gap: 0px;
+  --mail-shell-app-active-icon-offset-y: 0px;
+  --mail-shell-app-active-highlight-top: 0px;
+  --mail-shell-app-icon-width: 17px;
+  --mail-shell-app-icon-height: 17px;
+  --mail-shell-rail-icon-width: 17px;
+  --mail-shell-rail-icon-height: 17px;
+  --mail-shell-inbox-gutter: 6px;
+  --mail-shell-inbox-header-height: 78px;
+  --mail-shell-inbox-header-flow-gap: 22px;
+  --mail-shell-inbox-header-padding-left: 19px;
+  --mail-shell-inbox-header-padding-right: 20px;
+  --mail-shell-folder-active-count-foreground: rgba(0, 0, 0, 0.35);
+  --mail-shell-inbox-header-margin-inline: 0px;
+  --mail-shell-inbox-header-label-top: 26px;
+  --mail-shell-inbox-header-label-left: 0px;
+  --mail-shell-inbox-header-label-height: 78px;
+  --mail-shell-inbox-header-label-size: 26px;
+  --mail-shell-inbox-header-label-leading: 32px;
+  --mail-shell-inbox-header-label-gap: 27px;
+  --mail-shell-inbox-tab-count-gap: 5px;
+  --mail-shell-inbox-count-one-width: 8px;
+  --mail-shell-inbox-count-two-width: 16px;
+  --mail-shell-inbox-count-three-width: 24px;
+  --mail-shell-inbox-header-label-offset-y: 5px;
+  --mail-shell-inbox-menu-left: 19px;
+  --mail-shell-inbox-menu-top: 25px;
+  --mail-shell-inbox-menu-width: 28px;
+  --mail-shell-inbox-menu-height: 28px;
+  --mail-shell-inbox-menu-glyph-width: 16px;
+  --mail-shell-inbox-menu-glyph-height: 16px;
+  --mail-shell-inbox-row-height: 36px;
+  --mail-shell-inbox-row-list-offset: 0px;
+  --mail-shell-inbox-row-padding: 0px 30px 0px 63px;
+  --mail-shell-inbox-row-radius: 4px;
+  --mail-shell-inbox-row-meta-width: 52px;
+  --mail-density-condensed-mobile-height: 120px;
+  --mail-thread-summary-hint-width: 117.32px;
+  --mail-thread-expanded-header-foreground: hsl(var(--muted-foreground));
+  --mail-thread-expanded-header-contact: hsl(var(--foreground));
+  --mail-thread-expanded-header-icon: hsl(var(--muted-foreground));
+  --mail-thread-trash-notice-margin-top: 12px;
+  --mail-thread-trash-notice-margin-bottom: 12px;
+  --mail-thread-trash-notice-padding: 8px 12px;
+  --mail-thread-trash-notice-radius: 4px;
+  --mail-thread-trash-notice-background: hsl(var(--muted));
+  --mail-thread-trash-notice-foreground: hsl(var(--muted-foreground));
+  --mail-thread-trash-notice-font-size: 12px;
+  --mail-thread-trash-notice-font-weight: 400;
+  --mail-thread-trash-notice-line-height: 16px;
+  --mail-thread-trash-notice-letter-spacing: normal;
+  --mail-thread-trash-notice-text-align: center;
+  --mail-thread-trash-notice-offset-y: 0;
+  --mail-thread-action-button-color: rgb(0, 0, 0);
+  --mail-row-action-svg-color: rgba(0, 0, 0, 0.3);
+  --mail-row-action-svg-hover-color: rgba(0, 0, 0, 0.5);
+  --mail-row-action-svg-archived-color: #8892b9;
+  --mail-palette-inner-foreground: rgb(250, 250, 250);
+}
+
+.dark {
+  --mail-calendar-grid: #27292d;
+  --mail-toast-surface: #464b53;
+  --background: 0 0% 13%;
+  --foreground: 0 0% 90%;
+  --mail-row-foreground: var(--foreground);
+  --mail-row-muted: var(--muted-foreground);
+  --card: 0 0% 15%;
+  --card-foreground: 0 0% 90%;
+  --popover: 0 0% 15%;
+  --popover-foreground: 0 0% 90%;
+  --primary: 0 0% 75%;
+  --primary-foreground: 0 0% 10%;
+  --secondary: 0 0% 18%;
+  --secondary-foreground: 0 0% 90%;
+  --muted: 0 0% 16%;
+  --muted-foreground: 0 0% 60%;
+  --accent: 0 0% 18%;
+  --accent-foreground: 0 0% 90%;
+  --destructive: 0 91% 71%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 0 0% 24%;
+  --input: 0 0% 24%;
+  --ring: 0 0% 60%;
+  --radius: 0.5rem;
+  --mail-command-result-rgb: 255, 255, 255;
+  --mail-dialog-surface: 40 2.7523% 21.3725%;
+  --mail-command-surface: 220 6.6667% 43.7255%;
+  --mail-dialog-foreground: 0 0% 98.0392%;
+  --mail-command-foreground: 0 0% 100%;
+  --mail-command-highlight: 0 0% 100%;
+  --mail-key-badge-fill: 40 2.6786% 43.9216%;
+  --mail-search-token-background: 30 3.3333% 11.7647%;
+  --mail-search-token-foreground: 30 3.0303% 61.1765%;
+  --mail-search-token-focus: 260.7143 80.7692% 79.6078%;
+  --mail-thread-sample-accent: 257.9221 70.6422% 78.6275%;
+  --mail-thread-sample-title: 0 0% 100%;
+  --mail-command-palette-shadow:
+    hsl(var(--mail-shadow-color) / 0.7) 0 15px 50px 0,
+    hsl(var(--mail-shadow-color)) 0 19px 90px 0,
+    hsl(var(--mail-shadow-color) / 0.1) 0.15px 0.5px 0 0 inset;
+  --sidebar-background: 0 0% 10%;
+  --sidebar-foreground: 0 0% 60%;
+  --sidebar-primary: 0 0% 75%;
+  --sidebar-primary-foreground: 0 0% 10%;
+  --sidebar-accent: 0 0% 16%;
+  --sidebar-accent-foreground: 0 0% 90%;
+  --sidebar-border: 0 0% 20%;
+  --sidebar-ring: 0 0% 60%;
+  --mail-left-rail-group-background: 60 2.5641% 7.6471%;
+  --mail-left-rail-divider: 30 2.8986% 27.0588%;
+  --mail-thread-background: 30 2.5% 15.7%;
+  --mail-message-card-background: 40 2.7% 21.4%;
+  --conversation-message-accent: 255 76.5% 76.7%;
+  --mail-contact-background: 30 3.3% 11.8%;
+  --mail-row-selected: 201.3 81.8% 36.3%;
+  --mail-thread-subject: 0 0% 100%;
+  --row-text-primary: #ffffff;
+  --row-text-muted: #bfbcb6;
+  --row-label-fill: #8f4900;
+  --row-label-text: #fff2c9;
+  --mail-source-tooltip-dark-surface: #46494e;
+  --mail-source-tooltip-dark-foreground: #ebeef2;
+  --row-selected-label-fill: #ffffff;
+  --row-selected-label-text: #73716d;
+  --row-surface: rgba(0, 0, 0, 0);
+  --conversation-surface: #292827;
+  --conversation-search-field-border: #474543;
+  --message-surface-expanded: hsl(var(--mail-dialog-surface));
+  --message-metadata: #bfbcb6;
+  --conversation-context-surface: #1f1e1d;
+  --compose-action-strong: rgba(255, 255, 255, 0.8);
+  --mail-thread-action-button-color: rgb(255, 255, 255);
+  --mail-row-action-svg-color: rgba(255, 255, 255, 0.3);
+  --mail-row-action-svg-hover-color: rgba(255, 255, 255, 0.5);
+  --mail-row-action-svg-archived-color: #e0bfe0;
+  --compose-action-muted: rgba(255, 255, 255, 0.35);
+  --compose-surface: transparent;
+  --compose-icon-gap: 16px;
+  --compose-action-size: 13px;
+  --compose-action-weight: 700;
+  --conversation-title-size: 22px;
+  --conversation-title-leading: 32px;
+  --message-metadata-size: 13px;
+  --message-metadata-leading: 16px;
+  --message-metadata-tracking: 0.221px;
+  --comment-editor-size: 15px;
+  --comment-editor-leading: 20px;
+  --message-radius: 4px;
+  --message-elevated-shadow:
+    rgba(0, 0, 0, 0.03) 0px 0px 20px 0px, rgba(0, 0, 0, 0.1) 0px 6px 32px 0px,
+    rgba(0, 0, 0, 0.1) 0.15px 0.5px 0px 0px inset;
+  --motion-message-expand: box-shadow 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --mail-thread-expanded-header-foreground: hsl(var(--muted-foreground));
+  --mail-thread-expanded-header-contact: hsl(var(--foreground));
+  --mail-thread-expanded-header-icon: hsl(var(--muted-foreground));
+  --mail-thread-trash-notice-margin-top: 12px;
+  --mail-thread-trash-notice-margin-bottom: 12px;
+  --mail-thread-trash-notice-padding: 8px 12px;
+  --mail-thread-trash-notice-radius: 4px;
+  --mail-thread-trash-notice-background: hsl(var(--muted));
+  --mail-thread-trash-notice-foreground: hsl(var(--muted-foreground));
+  --mail-thread-trash-notice-font-size: 12px;
+  --mail-thread-trash-notice-font-weight: 400;
+  --mail-thread-trash-notice-line-height: 16px;
+  --mail-thread-trash-notice-letter-spacing: normal;
+  --mail-thread-trash-notice-text-align: center;
+  --mail-thread-trash-notice-offset-y: 0;
+}
+
+@layer base {
+  body {
+    background: var(--mail-shell-body-background);
+    color: hsl(var(--foreground));
+    font-family: "Inter Variable", "Inter", sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.22);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.34);
+}
+
+:root {
+  --mail-generated-header-height: 76px;
+  --mail-generated-list-top-inset: 2px;
+  --mail-generated-row-height: 36px;
+  --mail-generated-list-inset: 6px;
+  --mail-generated-header-left: 53.25px;
+  --mail-generated-header-top: 32px;
+  --mail-generated-tab-gap: 20.25px;
+  --mail-generated-tab-count-gap: 5px;
+  --mail-generated-row-left: 47.25px;
+  --mail-generated-sender-width: 173.16px;
+  --mail-generated-row-right: 21px;
+  --mail-generated-row-radius: 2px;
+  --mail-generated-highlight-bar-width: hsl(var(--foreground));
+  --mail-generated-label-gap: 6px;
+  --mail-generated-snippet-gap: 14px;
+  --mail-generated-search-width: 30px;
+  --mail-generated-search-height: 34px;
+  --mail-generated-search-top: 25px;
+  --mail-generated-search-right: 18.13px;
+  --mail-generated-action-width: 23px;
+  --mail-generated-action-height: 24px;
+  --mail-generated-action-gap: 5px;
+  --mail-generated-icon-size: 14px;
+  --mail-generated-label-height: 16px;
+  --mail-generated-label-padding: 3px 4px 1px;
+  --mail-generated-date-width: 52px;
+  --mail-generated-date-text-align: right;
+  --mail-generated-font-family: var(--font-sans);
+  --mail-generated-list-surface: hsl(var(--background));
+  --mail-generated-row-highlight-background: hsl(var(--background));
+  --mail-generated-tab-font-size: 16px;
+  --mail-generated-tab-font-weight: 400;
+  --mail-generated-tab-line-height: 24px;
+  --mail-generated-tab-letter-spacing: normal;
+  --mail-generated-tab-color: hsl(var(--foreground));
+  --mail-generated-sender-font-size: 12px;
+  --mail-generated-sender-font-weight: 700;
+  --mail-generated-sender-line-height: 16px;
+  --mail-generated-sender-letter-spacing: normal;
+  --mail-generated-sender-color: hsl(var(--foreground));
+  --mail-generated-subject-font-size: 12px;
+  --mail-generated-subject-font-weight: 400;
+  --mail-generated-subject-line-height: 16px;
+  --mail-generated-subject-letter-spacing: normal;
+  --mail-generated-subject-color: hsl(var(--foreground));
+  --mail-generated-snippet-font-size: 12px;
+  --mail-generated-snippet-font-weight: 400;
+  --mail-generated-snippet-line-height: 16px;
+  --mail-generated-snippet-letter-spacing: normal;
+  --mail-generated-snippet-color: hsl(var(--foreground));
+  --mail-generated-date-font-size: 12px;
+  --mail-generated-date-font-weight: 400;
+  --mail-generated-date-line-height: 16px;
+  --mail-generated-date-letter-spacing: 0.204px;
+  --mail-generated-date-color: hsl(var(--foreground));
+  --mail-generated-label-font-size: 10px;
+  --mail-generated-label-font-weight: 700;
+  --mail-generated-label-line-height: 12px;
+  --mail-generated-label-letter-spacing: normal;
+  --mail-generated-label-color: hsl(var(--foreground));
+  --mail-generated-tab-muted-color: hsl(var(--muted-foreground));
+  --mail-generated-tab-count-color: hsl(var(--foreground));
+  --mail-generated-label-background: hsl(var(--background));
+  --mail-inbox-desktop-fyi-bg: #adcd98;
+  --mail-inbox-desktop-fyi-fg: #1e422f;
+  --mail-contact-desktop-placeholder-bg: #dddbd6;
+  --mail-contact-desktop-placeholder-fg: #eeedea;
+  --mail-auto-label-fyi-bg: rgb(213, 247, 221);
+  --mail-auto-label-fyi-fg: rgb(12, 67, 45);
+  --mail-auto-label-notifications-bg: rgb(239, 242, 235);
+  --mail-auto-label-notifications-fg: rgb(40, 41, 39);
+  --mail-label-auto-heading-color: rgb(0, 0, 0);
+  --mail-thread-unsubscribe-color: rgb(121, 118, 114);
+}
+.dark {
+  --mail-generated-header-height: 76px;
+  --mail-generated-list-top-inset: 2px;
+  --mail-generated-row-height: 36px;
+  --mail-generated-list-inset: 6px;
+  --mail-generated-header-left: 53.25px;
+  --mail-generated-header-top: 32px;
+  --mail-generated-tab-gap: 20.25px;
+  --mail-generated-tab-count-gap: 5px;
+  --mail-generated-row-left: 47.25px;
+  --mail-generated-sender-width: 173.16px;
+  --mail-generated-row-right: 21px;
+  --mail-generated-row-radius: 2px;
+  --mail-generated-highlight-bar-width: hsl(var(--foreground));
+  --mail-generated-label-gap: 6px;
+  --mail-generated-snippet-gap: 14px;
+  --mail-generated-search-width: 30px;
+  --mail-generated-search-height: 34px;
+  --mail-generated-search-top: 25px;
+  --mail-generated-search-right: 18.13px;
+  --mail-generated-action-width: 23px;
+  --mail-generated-action-height: 24px;
+  --mail-generated-action-gap: 5px;
+  --mail-generated-icon-size: 14px;
+  --mail-generated-label-height: 16px;
+  --mail-generated-label-padding: 3px 4px 1px;
+  --mail-generated-date-width: 52px;
+  --mail-generated-date-text-align: right;
+  --mail-generated-font-family: var(--font-sans);
+  --mail-generated-list-surface: hsl(var(--background));
+  --mail-generated-row-highlight-background: hsl(var(--background));
+  --mail-generated-tab-font-size: 16px;
+  --mail-generated-tab-font-weight: 400;
+  --mail-generated-tab-line-height: 24px;
+  --mail-generated-tab-letter-spacing: normal;
+  --mail-generated-tab-color: hsl(var(--foreground));
+  --mail-generated-sender-font-size: 12px;
+  --mail-generated-sender-font-weight: 700;
+  --mail-generated-sender-line-height: 16px;
+  --mail-generated-sender-letter-spacing: normal;
+  --mail-generated-sender-color: hsl(var(--foreground));
+  --mail-generated-subject-font-size: 12px;
+  --mail-generated-subject-font-weight: 400;
+  --mail-generated-subject-line-height: 16px;
+  --mail-generated-subject-letter-spacing: normal;
+  --mail-generated-subject-color: hsl(var(--foreground));
+  --mail-generated-snippet-font-size: 12px;
+  --mail-generated-snippet-font-weight: 400;
+  --mail-generated-snippet-line-height: 16px;
+  --mail-generated-snippet-letter-spacing: normal;
+  --mail-generated-snippet-color: hsl(var(--foreground));
+  --mail-generated-date-font-size: 12px;
+  --mail-generated-date-font-weight: 400;
+  --mail-generated-date-line-height: 16px;
+  --mail-generated-date-letter-spacing: 0.204px;
+  --mail-generated-date-color: hsl(var(--foreground));
+  --mail-generated-label-font-size: 10px;
+  --mail-generated-label-font-weight: 700;
+  --mail-generated-label-line-height: 12px;
+  --mail-generated-label-letter-spacing: normal;
+  --mail-generated-label-color: hsl(var(--foreground));
+  --mail-generated-tab-muted-color: hsl(var(--muted-foreground));
+  --mail-generated-tab-count-color: hsl(var(--foreground));
+  --mail-generated-label-background: hsl(var(--background));
+  --mail-inbox-desktop-fyi-bg: #adcd98;
+  --mail-inbox-desktop-fyi-fg: #1e422f;
+  --mail-auto-label-fyi-bg: rgb(12, 67, 45);
+  --mail-auto-label-fyi-fg: rgb(213, 247, 221);
+  --mail-auto-label-notifications-bg: rgb(40, 41, 39);
+  --mail-auto-label-notifications-fg: rgb(239, 242, 235);
+  --mail-label-auto-heading-color: hsl(var(--foreground));
+  --mail-thread-unsubscribe-color: hsl(var(--muted-foreground));
+}
+
+:root[data-mail-palette="snow"],
+html[data-replica-theme][data-mail-palette="snow"] {
+  --background: 210 40% 99%;
+  --foreground: 215 25% 14%;
+  --card: 0 0% 100%;
+  --card-foreground: 215 25% 14%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 215 25% 14%;
+  --primary: 212 80% 42%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 210 40% 95%;
+  --secondary-foreground: 215 25% 14%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 14% 40%;
+  --accent: 210 60% 94%;
+  --accent-foreground: 215 25% 14%;
+  --border: 214 25% 88%;
+  --input: 214 25% 88%;
+  --ring: 212 80% 42%;
+}
+
+:root[data-mail-palette="carbon"].dark,
+html[data-replica-theme][data-mail-palette="carbon"].dark {
+  --background: 220 8% 7%;
+  --foreground: 220 10% 92%;
+  --card: 220 8% 10%;
+  --card-foreground: 220 10% 92%;
+  --popover: 220 8% 10%;
+  --popover-foreground: 220 10% 92%;
+  --primary: 195 70% 62%;
+  --primary-foreground: 220 8% 7%;
+  --secondary: 220 8% 14%;
+  --secondary-foreground: 220 10% 92%;
+  --muted: 220 8% 12%;
+  --muted-foreground: 220 8% 62%;
+  --accent: 220 10% 16%;
+  --accent-foreground: 220 10% 92%;
+  --border: 220 8% 20%;
+  --input: 220 8% 20%;
+  --ring: 195 70% 62%;
+}
+
+@media (max-width: 600px) {
+  [data-sonner-toaster] {
+    --width: min(36rem, calc(100vw - 2rem)) !important;
+  }
+
+  [data-sonner-toaster] [data-sonner-toast] {
+    width: fit-content !important;
+    min-width: 0 !important;
+    max-width: calc(100vw - 2rem) !important;
+  }
+
+  [data-sonner-toast] [data-content] {
+    min-width: 0 !important;
+    overflow-wrap: break-word !important;
+  }
+
+  [data-sonner-toast] [data-title],
+  [data-sonner-toast] [data-description] {
+    overflow-wrap: break-word !important;
+  }
+}

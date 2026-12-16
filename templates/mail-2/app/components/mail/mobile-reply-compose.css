@@ -1,0 +1,28 @@
+.mail-compose-overlay[data-mobile-reply="dock"] .mail-compose-collapsed-header {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+}
+
+.mail-compose-overlay[data-mobile-reply="dock"]
+  .mail-compose-collapsed-header
+  svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.mail-compose-overlay[data-mobile-reply="dock"]
+  .mail-compose-collapsed-header
+  svg:last-child {
+  margin-inline-start: auto;
+}
+
+@media (min-width: 768px) and (orientation: landscape) {
+}
+
+@media (width <= 1280px) and (pointer: coarse) {
+}

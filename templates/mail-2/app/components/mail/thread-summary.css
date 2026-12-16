@@ -1,0 +1,286 @@
+[data-replica-theme="agent-native"] .mail-thread-summary,
+[data-theme-family="agent-native"] .mail-thread-summary,
+.mail-thread-summary {
+  --thread-summary-font-family: var(--ui-font-primary);
+  --thread-summary-font-size: 12px;
+  --thread-summary-line-height: 16px;
+  --thread-summary-letter-spacing: normal;
+  --thread-summary-hint-width: 117.32px;
+  --thread-summary-hint-line-height: var(--thread-summary-line-height);
+  --thread-summary-hint-offset: 0px;
+  --thread-summary-hint-text-offset: -1px;
+  --thread-summary-summary-line-height: var(--thread-summary-line-height);
+  --thread-summary-summary-offset: 0px;
+  --thread-summary-summary-weight: 400;
+  --thread-summary-label-line-height: var(--thread-summary-line-height);
+  --thread-summary-label-offset: 0px;
+  --thread-summary-hint-weight: 700;
+  --thread-summary-label-weight: 600;
+  --thread-summary-foreground: hsl(var(--muted-foreground) / 0.75);
+  --thread-summary-label-foreground: hsl(var(--muted-foreground));
+  --thread-summary-body-foreground: hsl(var(--foreground));
+  --thread-summary-surface: hsl(var(--background));
+  --thread-summary-hover-background: hsl(var(--accent));
+  --thread-summary-focus-ring: hsl(var(--ring));
+  --thread-summary-key-background: hsl(var(--foreground) / 0.1);
+  --thread-summary-key-foreground: hsl(var(--foreground));
+  --thread-summary-button-height: 24px;
+  --thread-summary-button-radius: var(--radius);
+  --thread-summary-icon-size: 15px;
+  --thread-summary-toggle-icon-width: var(--thread-summary-icon-size);
+  --thread-summary-toggle-icon-height: var(--thread-summary-icon-size);
+  --thread-summary-copy-icon-width: var(--thread-summary-icon-size);
+  --thread-summary-copy-icon-height: var(--thread-summary-icon-size);
+  --thread-summary-copy-icon-vertical-align: middle;
+  --thread-summary-copy-offset: 0px;
+  --thread-summary-body-max-height: 269px;
+  --thread-summary-body-inline-padding: 14px;
+}
+
+@media (max-resolution: 1dppx) {
+  [data-replica-theme="agent-native"] .mail-thread-summary,
+  [data-theme-family="agent-native"] .mail-thread-summary,
+  .mail-thread-summary {
+    --thread-summary-font-size: 13px;
+    --thread-summary-letter-spacing: 0.065px;
+  }
+}
+
+.mail-thread-summary {
+  box-sizing: border-box;
+  float: left;
+  clear: left;
+  position: relative;
+  font-family: var(--thread-summary-font-family);
+  font-size: var(--thread-summary-font-size);
+  font-weight: var(--thread-summary-summary-weight);
+  letter-spacing: var(--thread-summary-letter-spacing);
+  line-height: var(--thread-summary-summary-line-height);
+  top: var(--thread-summary-summary-offset);
+  color: var(--thread-summary-foreground);
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.mail-thread-summary--hint {
+  width: var(--thread-summary-hint-width);
+  margin: 0 0 3px;
+  padding: 8px 0 1px;
+  border: 0;
+  background: transparent;
+  color: var(--thread-summary-foreground);
+  font-weight: var(--thread-summary-hint-weight);
+  line-height: var(--thread-summary-hint-line-height);
+  top: var(--thread-summary-hint-offset);
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.mail-thread-summary--hint:hover,
+.mail-thread-summary--hint:focus-visible {
+  outline: none;
+  color: var(--thread-summary-label-foreground);
+}
+
+.mail-thread-summary--hint:focus-visible {
+  box-shadow: 0 0 0 1px var(--thread-summary-focus-ring);
+}
+
+.mail-thread-summary-hint-text {
+  position: relative;
+  top: var(--thread-summary-hint-text-offset);
+}
+
+.mail-thread-summary-key {
+  box-sizing: border-box;
+  display: inline-block;
+  max-height: 18px;
+  min-width: 19px;
+  margin: 0 0 0 4px;
+  padding: 1px 5px 5px;
+  border-radius: 3px;
+  background: var(
+    --thread-summary-key-background,
+    hsl(var(--foreground) / 0.1)
+  );
+  color: var(--thread-summary-key-foreground, hsl(var(--foreground)));
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-align: center;
+}
+
+.mail-thread-summary-key-inner {
+  position: relative;
+  top: 3px;
+  font-weight: 700;
+  line-height: 12px;
+}
+
+.mail-thread-summary--loading {
+  width: 100%;
+  margin-bottom: 0;
+  padding-top: 4px;
+}
+
+.mail-thread-summary--loading .mail-thread-summary-header {
+  margin: 0 0 3px;
+}
+
+.mail-thread-summary--ready {
+  width: 100%;
+  margin-bottom: 0;
+  padding-top: 0;
+}
+
+.mail-thread-summary-header {
+  display: flex;
+  align-items: center;
+  margin: 1px 0 2px;
+}
+
+.mail-thread-summary-button {
+  display: flex;
+  align-items: center;
+  height: var(--thread-summary-button-height);
+  max-width: calc(100% + 16px);
+  margin-left: -8px;
+  padding: 2px 8px;
+  border: 0;
+  border-radius: var(--thread-summary-button-radius);
+  background: transparent;
+  color: var(--thread-summary-label-foreground);
+  font: inherit;
+  letter-spacing: inherit;
+  font-weight: var(--thread-summary-label-weight);
+  text-align: left;
+  cursor: pointer;
+}
+
+.mail-thread-summary-button:hover,
+.mail-thread-summary-button:focus-visible {
+  outline: none;
+  background: var(--thread-summary-hover-background);
+}
+
+.mail-thread-summary-button:focus-visible {
+  box-shadow: 0 0 0 1px var(--thread-summary-focus-ring);
+}
+
+.mail-thread-summary-label {
+  position: relative;
+  top: var(--thread-summary-label-offset);
+  font-weight: var(--thread-summary-label-weight);
+  line-height: var(--thread-summary-label-line-height);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mail-thread-summary-toggle {
+  display: none;
+  align-items: center;
+  margin-left: 4px;
+  font-size: 0;
+  line-height: 0;
+}
+
+.mail-thread-summary-toggle svg {
+  width: var(--thread-summary-toggle-icon-width);
+  height: var(--thread-summary-toggle-icon-height);
+}
+
+.mail-thread-summary:is(:hover, :focus-within) .mail-thread-summary-toggle,
+.mail-thread-summary--ready.is-expanded .mail-thread-summary-toggle {
+  display: inline-flex;
+}
+
+.mail-thread-summary-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  top: var(--thread-summary-copy-offset);
+  width: var(--thread-summary-button-height);
+  height: var(--thread-summary-button-height);
+  margin-left: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--thread-summary-button-radius);
+  background: transparent;
+  color: var(--thread-summary-label-foreground);
+  cursor: pointer;
+  opacity: 0;
+}
+
+.mail-thread-summary-copy svg {
+  width: var(--thread-summary-copy-icon-width);
+  height: var(--thread-summary-copy-icon-height);
+  vertical-align: var(--thread-summary-copy-icon-vertical-align);
+}
+
+.mail-thread-summary:is(:hover, :focus-within) .mail-thread-summary-copy,
+.mail-thread-summary-copy:focus-visible {
+  opacity: 1;
+}
+
+.mail-thread-summary-copy:hover,
+.mail-thread-summary-copy:focus-visible {
+  outline: none;
+  background: var(--thread-summary-hover-background);
+  color: var(--thread-summary-body-foreground);
+}
+
+.mail-thread-summary-multiline {
+  width: 100%;
+  max-height: var(--thread-summary-body-max-height);
+  overflow-y: auto;
+  background: var(--thread-summary-surface);
+  z-index: 2;
+}
+
+.mail-thread-summary-body {
+  padding-top: 1px;
+  padding-left: var(--thread-summary-body-inline-padding);
+  color: var(--thread-summary-body-foreground);
+  font-weight: 400;
+  white-space: normal;
+  -webkit-user-select: text;
+  user-select: text;
+  cursor: text;
+}
+
+.mail-thread-summary-paragraph {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.mail-thread-summary-body ul,
+.mail-thread-summary-body ol {
+  margin: 0;
+  padding: 0;
+  list-style-position: outside;
+}
+
+.mail-thread-summary-body ul {
+  list-style: disc;
+}
+
+.mail-thread-summary-body ol {
+  list-style: decimal;
+}
+
+.mail-thread-summary-body .mail-thread-summary-list .mail-thread-summary-list {
+  margin-left: 16px;
+}
+
+.mail-thread-summary-link {
+  color: var(--ui-content-link, inherit);
+}
+
+.mail-thread-summary-image-alt {
+  color: inherit;
+}

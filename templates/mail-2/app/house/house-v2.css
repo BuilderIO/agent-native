@@ -1,0 +1,442 @@
+@import "@agent-native/toolkit/app/house/styles.css";
+
+[data-an-house-app="mail-2"] [data-an-part="mail.list-pane"],
+[data-an-house-app="mail-2"] [data-an-part="mail.thread-pane"] {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+@media (min-width: 768px) {
+  [data-an-house-app="mail-2"] .mail-thread-layout.mail-thread-layout {
+    gap: 0;
+    padding: 0;
+    background-color: var(--surface-canvas);
+  }
+
+  [data-an-house-app="mail-2"]
+    .mail-workspace-main
+    .mail-thread-layout.mail-thread-layout
+    .mail-thread-inbox.mail-thread-inbox[data-an-part="mail.list-pane"] {
+    border: 0;
+    border-inline-end: 1px solid var(--line-subtle);
+    border-radius: 0;
+    background-color: var(--surface-canvas);
+    box-shadow: none;
+  }
+
+  [data-an-house-app="mail-2"]
+    .mail-workspace-main
+    .mail-thread-layout.mail-thread-layout
+    .mail-thread-detail-region.mail-thread-detail-region[data-an-part="mail.thread-pane"] {
+    border: 0;
+    border-radius: 0;
+    background-color: var(--surface-canvas);
+    box-shadow: none;
+  }
+
+  [data-an-house-app="mail-2"]
+    .mail-thread-title-region.mail-thread-title-region {
+    padding-right: 228px;
+  }
+}
+
+@media (min-width: 1100px) {
+  [data-an-house-app="mail-2"]
+    .mail-workspace-main
+    .mail-thread-layout.mail-thread-layout
+    .mail-thread-inbox.mail-thread-inbox[data-an-part="mail.list-pane"] {
+    flex: 0 0 340px;
+    min-width: 320px;
+  }
+
+  [data-an-house-app="mail-2"]
+    .mail-workspace-main
+    .mail-thread-layout.mail-thread-layout
+    .mail-thread-detail-region.mail-thread-detail-region[data-an-part="mail.thread-pane"] {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+[data-an-house-app="mail-2"] [data-an-part="shell.sidebar-header"] {
+  border-bottom: 0;
+  font-weight: inherit;
+}
+
+[data-an-house-app="mail-2"] [data-an-part="shell.sidebar-section"] {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+[data-an-house-app="mail-2"] [data-an-part="shell.sidebar-item"] {
+  border-radius: var(--radius-full);
+}
+
+[data-an-house-app="mail-2"] [data-an-part="shell.sidebar-item"]:hover {
+  background-color: var(--fill-hover);
+}
+
+[data-an-house-app="mail-2"]
+  [data-an-part="shell.sidebar-item"]:is(
+    [data-an-active="true"],
+    [aria-current="page"],
+    [data-active="true"]
+  ) {
+  background-color: var(--accent-a3);
+  color: var(--accent-text);
+  box-shadow: none;
+}
+
+[data-an-house-app="mail-2"] [data-an-part="shell.topbar"] {
+  font-weight: inherit;
+  letter-spacing: normal;
+}
+
+[data-an-house-app="mail-2"] [data-an-part="shell.toolbar"] {
+  border-bottom: 0;
+  background-color: transparent;
+  font-weight: inherit;
+  letter-spacing: normal;
+}
+
+[data-an-house-app="mail-2"] [data-an-part="nav.segmented"] {
+  gap: var(--mail-shell-inbox-header-label-gap);
+  padding: 0;
+  border-radius: 0;
+  background-color: transparent;
+}
+
+[data-an-house-app="mail-2"]
+  [data-an-part="nav.segmented-item"][data-an-active="true"] {
+  box-shadow: none;
+}
+
+[data-an-house-app="mail-2"] [data-an-part="search.bar"],
+[data-an-house-app="mail-2"] [data-an-part="search.bar"]:hover,
+[data-an-house-app="mail-2"] [data-an-part="search.bar"]:focus-within {
+  border-width: 0 0 1px;
+  border-style: solid;
+  border-color: var(--line-default);
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+[data-an-house-app="mail-2"] [data-an-part="search.bar"]:focus-within {
+  border-color: var(--house-brand);
+}
+
+[data-an-house-app="mail-2"] [data-an-part="control.input"],
+[data-an-house-app="mail-2"] [data-an-part="control.input"]:hover,
+[data-an-house-app="mail-2"] [data-an-part="control.input"]:focus-within,
+[data-an-house-app="mail-2"] [data-an-part="control.input"]:focus-visible {
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+[data-an-house-app="mail-2"] [data-an-part="list.row"],
+[data-an-house-app="mail-2"] [data-an-part="list.row"]:hover,
+[data-an-house-app="mail-2"]
+  [data-an-part="list.row"]:is(
+    [data-an-active="true"],
+    [aria-selected="true"]
+  ) {
+  border-bottom: 0;
+  background-color: transparent;
+  box-shadow: none;
+  transition: none;
+}
+
+[data-an-house-app="mail-2"]
+  .mail-density-list.mail-density-list
+  .mail-row-shell[data-an-part="list.row"]:is(
+    [data-highlighted="true"],
+    [data-row-focused="true"]
+  )::before {
+  box-shadow: none;
+}
+
+@media (max-width: 767px) {
+  [data-an-house-app="mail-2"] [data-an-part="nav.segmented"] {
+    gap: 0;
+  }
+
+  [data-an-house-app="mail-2"]
+    .mail-density-list
+    .mail-row-shell[data-an-part="list.row"] {
+    border-bottom: 0.5px solid var(--line-default);
+  }
+}
+
+[data-an-house-app="mail-2"] [data-an-part="mail.message-card"] {
+  border: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+[data-an-house-app="mail-2"]
+  .mail-thread-message.mail-thread-message[data-an-part="mail.message-card"] {
+  border-radius: var(--radius-3);
+}
+
+[data-an-house-app="mail-2"]
+  [data-an-part="control.secondary"][data-variant="soft"] {
+  border-color: transparent;
+  background-color: var(--house-field-bg);
+  box-shadow: none;
+}
+
+[data-an-house-app="mail-2"]
+  [data-an-part="control.secondary"][data-variant="soft"]:hover {
+  background-color: var(--house-field-hover-bg);
+}
+
+[data-an-house-app="mail-2"]
+  [data-an-part="control.primary"][data-color="danger"] {
+  background-color: var(--fill-danger);
+  color: var(--fg-on-danger);
+}
+
+[data-an-house-app="mail-2"]
+  [data-an-part="control.primary"][data-color="danger"]:hover {
+  background-color: var(--fill-danger-hover);
+}
+
+[data-an-house-app="mail-2"]
+  :is(
+    [data-an-part="control.primary"],
+    [data-an-part="control.secondary"]
+  )[data-an-part]:is(:disabled, [data-disabled]) {
+  border-color: transparent;
+  background-color: var(--gray-a3);
+  box-shadow: none;
+  color: var(--fg-disabled);
+  cursor: not-allowed;
+}
+
+[data-an-house-app="mail-2"]
+  [data-an-part="control.secondary"][data-variant="outline"]:is(
+    :disabled,
+    [data-disabled]
+  ) {
+  border-color: var(--gray-a6);
+  background-color: transparent;
+}
+
+[data-an-house-app="mail-2"].mail-command-dialog-portal {
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+[data-an-house-app="mail-2"] .mail-message-body {
+  font-weight: var(--font-weight-regular);
+}
+
+[data-an-house-app="mail-2"].mail-workspace .mail-label-pane-docked {
+  min-width: 240px;
+  width: 240px;
+}
+
+[data-an-house-app="mail-2"] .mail-label-row .mail-label-name {
+  font-size: var(--font-size-2);
+  font-weight: var(--font-weight-regular);
+}
+
+[data-an-house-app="mail-2"]
+  .mail-label-row[aria-current="page"]
+  .mail-label-name {
+  font-weight: var(--font-weight-strong);
+}
+
+[data-an-house-app="mail-2"] [data-inbox-sublabel] {
+  display: none;
+}
+
+[data-an-house-app="mail-2"] .mail-label-account-avatar {
+  color: var(--fg-default);
+  border-color: var(--line-subtle);
+}
+
+[data-an-house-app="mail-2"]:is(
+  .mail-command-dialog-content,
+  [data-an-part="popover.surface"]
+) {
+  border: 1px solid var(--line-subtle);
+  background: var(--surface-raised);
+  color: var(--fg-default);
+}
+
+[data-an-house-app="mail-2"].mail-compose-overlay[data-an-surface="dialog"] {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+[data-an-house-app="mail-2"]
+  :is(.mail-house-settings-slot, .mail-house-shortcuts)
+  .agent-native-settings-row
+  + .agent-native-settings-row {
+  border-top: 1px solid var(--line-subtle);
+}
+
+@media (max-width: 767px) {
+  [data-an-house-app="mail-2"]
+    :is([data-an-part="mail.list-pane"], [data-an-part="mail.thread-pane"]) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-x: clip;
+  }
+
+  [data-an-house-app="mail-2"] .mail-inbox-header {
+    min-inline-size: 0;
+    padding-inline-end: var(--space-2);
+  }
+
+  [data-an-house-app="mail-2"] [data-split-tabs] {
+    min-inline-size: 0;
+    overflow-x: auto;
+  }
+
+  [data-an-house-app="mail-2"]
+    [data-split-tabs]:is(
+      [data-split-many="true"],
+      :has([data-inbox-add-split])
+    ) {
+    padding-inline-end: var(--space-3);
+    mask-image: linear-gradient(
+      to right,
+      var(--fg-default) 0 calc(100% - var(--space-3)),
+      transparent
+    );
+  }
+
+  [data-an-house-app="mail-2"] .mail-phone-top-button {
+    border-color: transparent;
+    border-radius: var(--radius-3);
+    background: var(--surface-canvas);
+    box-shadow: none;
+  }
+
+  [data-an-house-app="mail-2"].mail-workspace
+    > .mail-floating-actions
+    .mail-floating-action {
+    border-color: transparent;
+    border-radius: var(--radius-3);
+    background: transparent;
+    box-shadow: none;
+  }
+
+  [data-an-house-app="mail-2"].mail-workspace
+    > .mail-floating-actions:has(.mail-floating-title) {
+    gap: var(--space-1);
+  }
+
+  [data-an-house-app="mail-2"].mail-workspace
+    > .mail-floating-actions:has(.mail-floating-title)
+    > :first-child {
+    margin-inline-end: 0;
+  }
+
+  [data-an-house-app="mail-2"] .mail-floating-title {
+    flex: 1 1 auto;
+    font-size: var(--font-size-3);
+    font-weight: var(--font-weight-strong);
+  }
+
+  [data-an-house-app="mail-2"].mail-workspace
+    > .mail-floating-nav
+    .mail-phone-home-avatar,
+  [data-an-house-app="mail-2"] .mail-phone-home-avatar {
+    border-radius: var(--radius-full);
+    background: var(--fill-neutral);
+    color: var(--fg-default);
+  }
+
+  [data-an-house-app="mail-2"] [data-split-tab] {
+    flex-shrink: 0;
+    font-size: var(--font-size-2);
+  }
+
+  [data-an-house-app="mail-2"] .mail-inbox-add-split {
+    inline-size: 44px;
+    justify-content: center;
+  }
+
+  [data-an-house-app="mail-2"] .mail-inbox-add-split-label {
+    display: none;
+  }
+
+  [data-an-house-app="mail-2"]
+    :is(.mail-phone-contact-pill, .mail-phone-home-pill) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+}
+
+@media (max-width: 767px) and (pointer: fine) {
+  [data-an-house-app="mail-2"].mail-workspace
+    .mail-thread-pane[data-phone-bars]
+    .mail-thread-message.is-expanded.is-expanded {
+    padding: var(--space-4);
+  }
+}
+
+@media (max-width: 767px) and (pointer: coarse) {
+  [data-an-house-app="mail-2"].mail-workspace
+    .mail-thread-pane[data-phone-bars]
+    .mail-thread-message.is-expanded.is-expanded {
+    padding: 18px 0 24px;
+    border: 0;
+    border-bottom: 1px solid var(--line-subtle);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  [data-an-house-app="mail-2"].mail-workspace
+    .mail-thread-pane[data-phone-bars]
+    .mail-thread-message.is-expanded::after {
+    content: none;
+  }
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  [data-an-house-app="mail-2"]
+    :is(
+      [data-split-tab],
+      .mail-phone-top-button,
+      .mail-phone-contact-pill,
+      .mail-phone-pill-button,
+      .mail-phone-home-tab,
+      .mail-phone-home-avatar,
+      .mail-phone-ask-ai--compact,
+      .mail-new-draft-dock-close,
+      .mail-inbox-header button,
+      [data-an-part="search.bar"] button
+    ) {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+}
+
+[data-an-house-app] [data-an-part="mail.list-pane"],
+[data-an-house-app] [data-an-part="mail.thread-pane"] {
+  background-color: var(--house-sheet-bg);
+}
+
+[data-an-house-app] [data-an-part="mail.message-card"],
+[data-an-house-app] [data-an-part="mail.compose"] {
+  background-color: var(--house-card-bg);
+  border: 1px solid var(--house-border);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-1);
+}

@@ -1,0 +1,559 @@
+[data-house-mail="onboarding"] {
+  --responsive-font-size-label-md: 14px;
+  --control-font-size: var(--responsive-font-size-label-md);
+  --control-font-size-2: var(--responsive-font-size-label-md);
+  --control-font-size-3: var(--responsive-font-size-label-md);
+  --accent-text: var(--fg-default);
+  --accent-11: var(--fg-default);
+  --accent-12: var(--fg-default);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--responsive-font-size-label-md);
+}
+
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail].mail-onboarding {
+  background: var(--surface-canvas);
+  color: var(--fg-default);
+  font-family: var(--font-family-sans);
+}
+
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-progress {
+  column-gap: var(--space-4);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-chapter-label {
+  color: var(--fg-muted);
+  font-size: var(--responsive-font-size-label-md);
+  line-height: var(--line-height-3);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-chapter--active
+  .mail-onboarding-chapter-label,
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-chapter--completed
+  .mail-onboarding-chapter-label {
+  color: var(--fg-default);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-chapter-block {
+  background: var(--fill-neutral);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-chapter-block--filled {
+  background: var(--fill-brand);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-chapter-check {
+  color: var(--fill-brand);
+}
+
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-welcome::before,
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-complete::before {
+  background: var(--surface-canvas);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-welcome-title {
+  color: var(--fg-default);
+  font-size: var(--font-size-6);
+  font-weight: 600;
+  line-height: var(--line-height-6);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-welcome-subtitle {
+  color: var(--fg-muted);
+  font-size: var(--font-size-3);
+  font-weight: 400;
+  line-height: var(--line-height-3);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-welcome-spinner {
+  inline-size: var(--size-7);
+  block-size: var(--size-7);
+  background: conic-gradient(
+    var(--fill-brand) 0deg,
+    var(--fill-brand) 270deg,
+    transparent 270deg
+  );
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 4px),
+    var(--fg-default) calc(100% - 4px)
+  );
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 4px),
+    var(--fg-default) calc(100% - 4px)
+  );
+  margin-block-end: var(--space-8);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-welcome-step {
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-color: var(--line-subtle);
+  border-radius: var(--shape-control);
+  background: transparent;
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-welcome-step.is-complete {
+  background: var(--fill-selected);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-welcome-step-label {
+  color: var(--fg-subtle);
+  font-size: var(--responsive-font-size-label-md);
+  line-height: var(--line-height-3);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-welcome-step.is-complete
+  .mail-onboarding-welcome-step-label {
+  color: var(--fg-default);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-welcome-step-check {
+  color: var(--fill-brand);
+}
+
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-shell-pane--right {
+  background: var(--surface-sunken);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-shell-footer {
+  gap: var(--space-3);
+}
+
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  :is(
+    .mail-onboarding-continue,
+    .mail-onboarding-start-button,
+    .mail-onboarding-mock-button
+  ) {
+  block-size: var(--size-4);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--shape-control);
+  background: var(--fill-brand);
+  color: var(--fg-on-brand);
+  font-size: var(--responsive-font-size-label-md);
+  font-weight: 500;
+  line-height: var(--line-height-3);
+  letter-spacing: 0;
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  :is(.mail-onboarding-continue, .mail-onboarding-start-button):hover:not(
+    :disabled
+  ) {
+  background: var(--fill-brand-hover);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-continue:disabled {
+  background: var(--fill-neutral);
+  color: var(--fg-disabled);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-start-button {
+  align-items: center;
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-mock-button {
+  block-size: var(--size-3);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-or {
+  color: var(--fg-subtle);
+  font-size: var(--responsive-font-size-label-md);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-inbox-button {
+  padding: 0 var(--space-3);
+  border-radius: var(--shape-control);
+  color: var(--fg-muted);
+  font-size: var(--responsive-font-size-label-md);
+  font-weight: 500;
+  line-height: var(--line-height-3);
+  letter-spacing: 0;
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-inbox-button:hover,
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-inbox-button:focus {
+  background: var(--fill-hover);
+  color: var(--fg-default);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-skip {
+  border-radius: var(--shape-control);
+  color: var(--fg-muted);
+  font-size: var(--responsive-font-size-label-md);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-skip:hover {
+  background: var(--fill-hover);
+  color: var(--fg-default);
+}
+
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-step-title {
+  gap: var(--space-2);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-step-heading {
+  color: var(--fg-default);
+  font-size: var(--font-size-5);
+  font-weight: 600;
+  line-height: var(--line-height-5);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-step-subtitle {
+  color: var(--fg-muted);
+  font-size: var(--responsive-font-size-label-md);
+  line-height: var(--line-height-3);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-step-cards {
+  gap: var(--space-3);
+  margin-block-start: var(--space-4);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-step-intro {
+  color: var(--fg-muted);
+  font-size: var(--responsive-font-size-label-md);
+  line-height: var(--line-height-3);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-labels
+  .mail-onboarding-step-heading {
+  color: var(--fg-default);
+}
+
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  :is(
+    .mail-onboarding-archive-card,
+    .mail-onboarding-option-card,
+    .mail-onboarding-split-row
+  ) {
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--shape-control);
+  background: var(--surface-canvas);
+  box-shadow: none;
+  outline: 0;
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  :is(
+    .mail-onboarding-archive-card,
+    .mail-onboarding-option-card.is-clickable,
+    .mail-onboarding-split-row--toggleable
+  ):hover {
+  background: var(--fill-hover);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  :is(.mail-onboarding-archive-card, .mail-onboarding-option-card).is-selected {
+  border-color: var(--line-strong);
+  background: var(--fill-selected);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-option-card:focus-visible {
+  background: var(--fill-hover);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-archive-card-text,
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-option-card-text {
+  gap: var(--space-1);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-split-row-info {
+  gap: var(--space-1);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-option-card-title,
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-split-row-name {
+  color: var(--fg-default);
+  font-size: var(--responsive-font-size-label-md);
+  line-height: var(--line-height-3);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-split-row-name {
+  font-weight: 600;
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  :is(
+    .mail-onboarding-archive-card-description,
+    .mail-onboarding-option-card-description,
+    .mail-onboarding-split-row-description
+  ) {
+  color: var(--fg-muted);
+  font-size: var(--responsive-font-size-label-md);
+  line-height: var(--line-height-3);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-split-list {
+  gap: var(--space-2);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-split-list-footer {
+  color: var(--fg-subtle);
+  font-size: var(--font-size-1);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-archive-chip {
+  background: var(--fill-neutral);
+  color: var(--fg-default);
+  font-size: var(--font-size-1);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-archive-card-status {
+  color: var(--fg-muted);
+  font-size: var(--responsive-font-size-label-md);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  :is(.mail-onboarding-split-row-tag, .mail-onboarding-option-card-tag) {
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-2);
+  background: var(--fill-neutral);
+  color: var(--fg-muted);
+  font-size: var(--font-size-1);
+  line-height: var(--line-height-1);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-checkbox {
+  border-color: var(--line-strong);
+  border-radius: var(--radius-2);
+  color: var(--fg-on-brand);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-checkbox.is-checked {
+  border-color: var(--fill-brand);
+  background: var(--fill-brand);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-toggle {
+  background: var(--line-strong);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-toggle.is-enabled {
+  background: var(--fill-brand);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-toggle-thumb {
+  background: var(--surface-canvas);
+  box-shadow: var(--shadow-1);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-split-choices {
+  border-color: var(--line-subtle);
+  border-radius: var(--shape-control);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-split-choices
+  legend {
+  color: var(--fg-muted);
+  font-size: var(--responsive-font-size-label-md);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-split-choices
+  input {
+  accent-color: var(--fill-brand);
+}
+
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-split-list-footer {
+  margin-block: var(--space-2);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-split-list-footer
+  ~ :is(.mail-onboarding-continue, .mail-onboarding-step-intro) {
+  margin-block-end: var(--space-2);
+}
+
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  :is(.mail-onboarding-preview-window, .mail-onboarding-mock-card) {
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--shape-card);
+  background: var(--surface-canvas);
+  box-shadow: var(--shadow-3);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-preview-chrome {
+  background: var(--surface-sunken);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-preview-dot {
+  border-color: var(--line-strong);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-preview-tab {
+  border-radius: var(--shape-control);
+  color: var(--fg-muted);
+  font-size: var(--responsive-font-size-label-md);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-preview-tab.is-active {
+  color: var(--fg-default);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-preview-from {
+  color: var(--fg-default);
+  font-size: var(--responsive-font-size-label-md);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-preview-subject {
+  color: var(--fg-muted);
+  font-size: var(--responsive-font-size-label-md);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-preview-date {
+  color: var(--fg-subtle);
+  font-size: var(--font-size-1);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-preview-empty {
+  color: var(--fg-muted);
+  font-size: var(--responsive-font-size-label-md);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-mock-label {
+  color: var(--fg-muted);
+  font-size: var(--font-size-1);
+  letter-spacing: 0;
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-mock-body {
+  color: var(--fg-default);
+  font-size: var(--responsive-font-size-label-md);
+  line-height: var(--line-height-3);
+}
+
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-complete-card {
+  border-color: var(--line-subtle);
+  border-radius: var(--shape-card);
+  background: var(--surface-canvas);
+  box-shadow: var(--shadow-3);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-key {
+  border-color: var(--line-default);
+  border-radius: var(--shape-control);
+  background: var(--surface-raised);
+  box-shadow: 0 1px 0 var(--line-default);
+  color: var(--fg-default);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-1);
+  font-weight: 500;
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-tutorial-label {
+  color: var(--fg-default);
+  font-size: var(--responsive-font-size-label-md);
+  line-height: var(--line-height-3);
+}
+
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-label-list
+  li {
+  border-color: var(--line-subtle);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-label-list
+  li
+  span:first-child {
+  color: var(--fg-default);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  :is(
+    .mail-onboarding-label-list li span,
+    .mail-onboarding-labels-state,
+    .mail-onboarding-labels-explanation
+  ) {
+  color: var(--fg-muted);
+  font-size: var(--responsive-font-size-label-md);
+  line-height: var(--line-height-3);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-labels-explanation {
+  border-color: var(--line-subtle);
+  border-radius: var(--shape-card);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-labels-explanation
+  h2 {
+  color: var(--fg-default);
+  font-size: var(--font-size-3);
+  font-weight: 600;
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-archive-preview {
+  border-color: var(--line-subtle);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-archive-preview
+  summary {
+  border-radius: var(--shape-control);
+  color: var(--fg-muted);
+  font-size: var(--responsive-font-size-label-md);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-save-error {
+  border-color: var(--line-subtle);
+  background: var(--surface-raised);
+  color: var(--fg-default);
+  font-size: var(--responsive-font-size-label-md);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-save-error
+  p {
+  color: var(--fg-danger);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  .mail-onboarding-saving {
+  border-color: var(--line-subtle);
+  background: var(--surface-raised);
+  color: var(--fg-muted);
+  font-size: var(--responsive-font-size-label-md);
+}
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail].mail-onboarding-read-state,
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail].fixed[data-floating-window] {
+  border-color: var(--line-default);
+  border-radius: var(--shape-card);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-3);
+  color: var(--fg-default);
+  font-size: var(--responsive-font-size-label-md);
+  font-family: var(--font-family-sans);
+}
+
+[data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+  :is(button, summary, input, [role="button"], [tabindex]):focus-visible {
+  outline: var(--focus-ring-width, 2px) solid var(--line-focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+@media (min-width: 601px) {
+  [data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+    .mail-onboarding-shell-pane--left {
+    padding-inline: var(--space-6);
+  }
+}
+@media (max-width: 900px) {
+  [data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+    .mail-onboarding-skip {
+    position: static;
+    flex-shrink: 0;
+    align-self: flex-end;
+    margin-block: var(--space-2) 0;
+    margin-inline-end: var(--space-3);
+  }
+  [data-house-mail="onboarding"][data-app-theme="mail"][data-house-mail]
+    .mail-onboarding-welcome-title {
+    font-size: var(--font-size-5);
+    line-height: var(--line-height-5);
+  }
+}

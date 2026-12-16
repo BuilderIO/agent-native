@@ -1,0 +1,20 @@
+{
+  "name": "Mail",
+  "short_name": "Mail",
+  "description": "A keyboard-first mail workspace.",
+  "start_url": "./home",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "icons": [
+    {
+      "src": "./icon-192.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "./icon-512.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

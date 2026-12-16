@@ -1,0 +1,27 @@
+.mobile-inbox-shell {
+  --mi-surface: rgb(255 255 255);
+  --mi-divider: rgb(242 242 242);
+  --mi-strong: rgb(13 13 13);
+  --mi-snippet: rgb(127 127 127);
+  --mi-date: rgb(140 140 140);
+  --mi-chip-bg: rgb(239 238 240);
+  --mi-chip-fg: rgb(17 17 17);
+  --mi-chip-fyi-bg: rgb(235 243 230);
+  --mi-yellow: rgb(255 203 51);
+  --mi-blue: rgb(114 192 234);
+  --mi-selected: rgb(246 244 246);
+  --mi-check: rgb(113 75 183);
+}
+
+html.dark .mobile-inbox-shell {
+  --mi-surface: rgb(41 40 39);
+  --mi-divider: rgb(52 51 50);
+  --mi-strong: rgb(234 234 234);
+  --mi-snippet: rgb(148 148 147);
+  --mi-date: rgb(138 137 136);
+  --mi-chip-bg: rgb(76 74 76);
+  --mi-chip-fg: rgb(245 245 245);
+  --mi-chip-fyi-bg: rgb(72 79 66);
+  --mi-selected: rgb(47 40 41);
+  --mi-check: rgb(146 112 214);
+}

@@ -1,0 +1,66 @@
+/* Phone presentation of Ask AI: a bottom sheet over a scrim. Desktop and tablet keep the side dock. */
+.mail-ask-ai-scrim,
+.mail-ask-ai-handle {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .mail-ask-ai-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 59;
+    border: 0;
+    padding: 0;
+    background: rgb(0 0 0 / 0.4);
+  }
+
+  aside.mail-ask-ai-dock {
+    position: fixed;
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: var(--mail-ask-ai-bottom, 0px);
+    z-index: 60;
+    width: 100%;
+    max-width: calc(100vw - 40px);
+    margin-inline: auto;
+    height: var(--mail-ask-ai-height, 85dvh);
+    max-height: 85dvh;
+    border-right: 0;
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -8px 32px rgb(0 0 0 / 0.25);
+    padding-bottom: env(safe-area-inset-bottom);
+    overflow: hidden;
+  }
+
+  .mail-ask-ai-handle {
+    display: flex;
+    flex: none;
+    height: 44px;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    touch-action: none;
+    cursor: grab;
+  }
+
+  .mail-ask-ai-handle::before {
+    content: "";
+    width: 36px;
+    height: 4px;
+    border-radius: 2px;
+    background: hsl(var(--muted-foreground) / 0.4);
+  }
+
+  aside.mail-ask-ai-dock > header {
+    height: 56px;
+  }
+}
+
+/* The header controls are always visible; nothing inherited may hover-reveal them. */
+.mail-ask-ai-header-controls > button {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}

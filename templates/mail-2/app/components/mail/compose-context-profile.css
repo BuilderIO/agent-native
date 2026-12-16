@@ -1,0 +1,74 @@
+.mail-context-panel-compose .mail-compose-profile-header {
+  padding-top: 8px;
+}
+
+.mail-context-panel-compose .mail-context-body {
+  padding-right: 0px;
+  padding-left: 0px;
+  font-size: 18px;
+}
+
+.mail-context-panel-compose:not([data-house-mail]) .mail-context-body {
+  margin-inline: 36px;
+}
+
+@media (max-width: 1199px) {
+  .mail-context-panel-compose:not([data-house-mail]) .mail-context-body {
+    margin-inline: 20px;
+  }
+}
+
+.mail-context-panel-compose .mail-compose-profile-email {
+  padding-top: 0px;
+  margin-top: 6px;
+}
+
+@media (min-width: 1024px) {
+}
+
+.mail-context-panel-compose .mail-compose-profile-edit {
+  height: 27px;
+  margin-top: 2px;
+  padding: 13px 9px 10px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--mail-shell-folder-focus-underline);
+  color: hsl(var(--background));
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 4px;
+  text-transform: uppercase;
+  box-shadow: none;
+}
+
+.mail-context-panel-compose .mail-compose-profile-website {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 20px;
+  margin-top: 24px;
+  font-size: 18px;
+  font-weight: 400;
+  color: LinkText;
+}
+
+.mail-compose-profile-website svg {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--mail-contact-muted);
+}
+
+.mail-compose-profile-website span {
+  overflow: hidden;
+  color: var(--mail-contact-name-foreground);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mail-compose-profile-website:hover span {
+  text-decoration: underline;
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "input": "Bob Lee(via document service)",
+    "expected": "Bob Lee"
+  },
+  {
+    "input": "Bob Lee (via document service)",
+    "expected": "Bob Lee"
+  },
+  {
+    "input": "Bob Lee  (team)",
+    "expected": "Bob Lee "
+  },
+  {
+    "input": "Bob Lee (nested (note))",
+    "expected": "Bob Lee"
+  },
+  {
+    "input": "Ada(via document service)",
+    "expected": "Ada"
+  },
+  {
+    "input": "Ada (via document service)",
+    "expected": "Ada"
+  },
+  {
+    "input": "Ada  (team)",
+    "expected": "Ada "
+  },
+  {
+    "input": "Ada (nested (note))",
+    "expected": "Ada"
+  },
+  {
+    "input": "René(via document service)",
+    "expected": "René"
+  },
+  {
+    "input": "René (via document service)",
+    "expected": "René"
+  },
+  {
+    "input": "René  (team)",
+    "expected": "René "
+  },
+  {
+    "input": "René (nested (note))",
+    "expected": "René"
+  },
+  {
+    "input": "山田(via document service)",
+    "expected": "山田"
+  },
+  {
+    "input": "山田 (via document service)",
+    "expected": "山田"
+  },
+  {
+    "input": "山田  (team)",
+    "expected": "山田 "
+  },
+  {
+    "input": "山田 (nested (note))",
+    "expected": "山田"
+  },
+  {
+    "input": "A B(via document service)",
+    "expected": "A B"
+  },
+  {
+    "input": "A B (via document service)",
+    "expected": "A B"
+  },
+  {
+    "input": "A B  (team)",
+    "expected": "A B "
+  },
+  {
+    "input": "A B (nested (note))",
+    "expected": "A B"
+  }
+]

@@ -1,0 +1,2838 @@
+{
+  "matcher": [
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 187,
+        "code": "Equal",
+        "key": "=",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": [
+        {
+          "effect": "week",
+          "direction": "forward"
+        }
+      ]
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 187,
+        "code": "Equal",
+        "key": "+",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": [
+        {
+          "effect": "week",
+          "direction": "forward"
+        }
+      ]
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 187,
+        "code": "Equal",
+        "key": "=",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 187,
+        "code": "Equal",
+        "key": "=",
+        "shiftKey": false,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 187,
+        "code": "Equal",
+        "key": "=",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 187,
+        "code": "Equal",
+        "key": "+",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": [
+        {
+          "effect": "week",
+          "direction": "forward"
+        }
+      ]
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 187,
+        "code": "Equal",
+        "key": "+",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 187,
+        "code": "Equal",
+        "key": "+",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 187,
+        "code": "Equal",
+        "key": "+",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 189,
+        "code": "Minus",
+        "key": "-",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": [
+        {
+          "effect": "week",
+          "direction": "back"
+        }
+      ]
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 189,
+        "code": "Minus",
+        "key": "_",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": [
+        {
+          "effect": "week",
+          "direction": "back"
+        }
+      ]
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 189,
+        "code": "Minus",
+        "key": "-",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 189,
+        "code": "Minus",
+        "key": "-",
+        "shiftKey": false,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 189,
+        "code": "Minus",
+        "key": "-",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 189,
+        "code": "Minus",
+        "key": "_",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": [
+        {
+          "effect": "week",
+          "direction": "back"
+        }
+      ]
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 189,
+        "code": "Minus",
+        "key": "_",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 189,
+        "code": "Minus",
+        "key": "_",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 189,
+        "code": "Minus",
+        "key": "_",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 107,
+        "code": "NumpadAdd",
+        "key": "+",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": [
+        {
+          "effect": "week",
+          "direction": "forward"
+        }
+      ]
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 107,
+        "code": "NumpadAdd",
+        "key": "+",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 107,
+        "code": "NumpadAdd",
+        "key": "+",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 107,
+        "code": "NumpadAdd",
+        "key": "+",
+        "shiftKey": false,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 107,
+        "code": "NumpadAdd",
+        "key": "+",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 107,
+        "code": "NumpadAdd",
+        "key": "+",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 107,
+        "code": "NumpadAdd",
+        "key": "+",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 107,
+        "code": "NumpadAdd",
+        "key": "+",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 107,
+        "code": "NumpadAdd",
+        "key": "+",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 74,
+        "code": "KeyJ",
+        "key": "j",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": [
+        {
+          "effect": "week",
+          "direction": "forward"
+        }
+      ]
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 74,
+        "code": "KeyJ",
+        "key": "J",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 74,
+        "code": "KeyJ",
+        "key": "j",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 74,
+        "code": "KeyJ",
+        "key": "j",
+        "shiftKey": false,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 74,
+        "code": "KeyJ",
+        "key": "j",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 74,
+        "code": "KeyJ",
+        "key": "J",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 74,
+        "code": "KeyJ",
+        "key": "J",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 74,
+        "code": "KeyJ",
+        "key": "J",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 74,
+        "code": "KeyJ",
+        "key": "J",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 78,
+        "code": "KeyN",
+        "key": "n",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": [
+        {
+          "effect": "week",
+          "direction": "forward"
+        }
+      ]
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 78,
+        "code": "KeyN",
+        "key": "N",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 78,
+        "code": "KeyN",
+        "key": "n",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 78,
+        "code": "KeyN",
+        "key": "n",
+        "shiftKey": false,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 78,
+        "code": "KeyN",
+        "key": "n",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 78,
+        "code": "KeyN",
+        "key": "N",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 78,
+        "code": "KeyN",
+        "key": "N",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 78,
+        "code": "KeyN",
+        "key": "N",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 78,
+        "code": "KeyN",
+        "key": "N",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 75,
+        "code": "KeyK",
+        "key": "k",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": [
+        {
+          "effect": "week",
+          "direction": "back"
+        }
+      ]
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 75,
+        "code": "KeyK",
+        "key": "K",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 75,
+        "code": "KeyK",
+        "key": "k",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 75,
+        "code": "KeyK",
+        "key": "k",
+        "shiftKey": false,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 75,
+        "code": "KeyK",
+        "key": "k",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 75,
+        "code": "KeyK",
+        "key": "K",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 75,
+        "code": "KeyK",
+        "key": "K",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 75,
+        "code": "KeyK",
+        "key": "K",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 75,
+        "code": "KeyK",
+        "key": "K",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 80,
+        "code": "KeyP",
+        "key": "p",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": [
+        {
+          "effect": "week",
+          "direction": "back"
+        }
+      ]
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 80,
+        "code": "KeyP",
+        "key": "P",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 80,
+        "code": "KeyP",
+        "key": "p",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 80,
+        "code": "KeyP",
+        "key": "p",
+        "shiftKey": false,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 80,
+        "code": "KeyP",
+        "key": "p",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 80,
+        "code": "KeyP",
+        "key": "P",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 80,
+        "code": "KeyP",
+        "key": "P",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 80,
+        "code": "KeyP",
+        "key": "P",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 80,
+        "code": "KeyP",
+        "key": "P",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 39,
+        "code": "ArrowRight",
+        "key": "ArrowRight",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": [
+        {
+          "effect": "week",
+          "direction": "forward"
+        }
+      ]
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 39,
+        "code": "ArrowRight",
+        "key": "ArrowRight",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 39,
+        "code": "ArrowRight",
+        "key": "ArrowRight",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 39,
+        "code": "ArrowRight",
+        "key": "ArrowRight",
+        "shiftKey": false,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 39,
+        "code": "ArrowRight",
+        "key": "ArrowRight",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 39,
+        "code": "ArrowRight",
+        "key": "ArrowRight",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 39,
+        "code": "ArrowRight",
+        "key": "ArrowRight",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 39,
+        "code": "ArrowRight",
+        "key": "ArrowRight",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 39,
+        "code": "ArrowRight",
+        "key": "ArrowRight",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 37,
+        "code": "ArrowLeft",
+        "key": "ArrowLeft",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": [
+        {
+          "effect": "week",
+          "direction": "back"
+        }
+      ]
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 37,
+        "code": "ArrowLeft",
+        "key": "ArrowLeft",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 37,
+        "code": "ArrowLeft",
+        "key": "ArrowLeft",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 37,
+        "code": "ArrowLeft",
+        "key": "ArrowLeft",
+        "shiftKey": false,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 37,
+        "code": "ArrowLeft",
+        "key": "ArrowLeft",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 37,
+        "code": "ArrowLeft",
+        "key": "ArrowLeft",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 37,
+        "code": "ArrowLeft",
+        "key": "ArrowLeft",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 37,
+        "code": "ArrowLeft",
+        "key": "ArrowLeft",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "MacIntel",
+        "type": "keydown",
+        "which": 37,
+        "code": "ArrowLeft",
+        "key": "ArrowLeft",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 187,
+        "code": "Equal",
+        "key": "=",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": [
+        {
+          "effect": "week",
+          "direction": "forward"
+        }
+      ]
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 187,
+        "code": "Equal",
+        "key": "+",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": [
+        {
+          "effect": "week",
+          "direction": "forward"
+        }
+      ]
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 187,
+        "code": "Equal",
+        "key": "=",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 187,
+        "code": "Equal",
+        "key": "=",
+        "shiftKey": false,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 187,
+        "code": "Equal",
+        "key": "=",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 187,
+        "code": "Equal",
+        "key": "+",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 187,
+        "code": "Equal",
+        "key": "+",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": [
+        {
+          "effect": "week",
+          "direction": "forward"
+        }
+      ]
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 187,
+        "code": "Equal",
+        "key": "+",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 187,
+        "code": "Equal",
+        "key": "+",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 189,
+        "code": "Minus",
+        "key": "-",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": [
+        {
+          "effect": "week",
+          "direction": "back"
+        }
+      ]
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 189,
+        "code": "Minus",
+        "key": "_",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": [
+        {
+          "effect": "week",
+          "direction": "back"
+        }
+      ]
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 189,
+        "code": "Minus",
+        "key": "-",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 189,
+        "code": "Minus",
+        "key": "-",
+        "shiftKey": false,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 189,
+        "code": "Minus",
+        "key": "-",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 189,
+        "code": "Minus",
+        "key": "_",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 189,
+        "code": "Minus",
+        "key": "_",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": [
+        {
+          "effect": "week",
+          "direction": "back"
+        }
+      ]
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 189,
+        "code": "Minus",
+        "key": "_",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 189,
+        "code": "Minus",
+        "key": "_",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 107,
+        "code": "NumpadAdd",
+        "key": "+",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": [
+        {
+          "effect": "week",
+          "direction": "forward"
+        }
+      ]
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 107,
+        "code": "NumpadAdd",
+        "key": "+",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 107,
+        "code": "NumpadAdd",
+        "key": "+",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 107,
+        "code": "NumpadAdd",
+        "key": "+",
+        "shiftKey": false,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 107,
+        "code": "NumpadAdd",
+        "key": "+",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 107,
+        "code": "NumpadAdd",
+        "key": "+",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 107,
+        "code": "NumpadAdd",
+        "key": "+",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 107,
+        "code": "NumpadAdd",
+        "key": "+",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 107,
+        "code": "NumpadAdd",
+        "key": "+",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 74,
+        "code": "KeyJ",
+        "key": "j",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": [
+        {
+          "effect": "week",
+          "direction": "forward"
+        }
+      ]
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 74,
+        "code": "KeyJ",
+        "key": "J",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 74,
+        "code": "KeyJ",
+        "key": "j",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 74,
+        "code": "KeyJ",
+        "key": "j",
+        "shiftKey": false,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 74,
+        "code": "KeyJ",
+        "key": "j",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 74,
+        "code": "KeyJ",
+        "key": "J",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 74,
+        "code": "KeyJ",
+        "key": "J",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 74,
+        "code": "KeyJ",
+        "key": "J",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 74,
+        "code": "KeyJ",
+        "key": "J",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 78,
+        "code": "KeyN",
+        "key": "n",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": [
+        {
+          "effect": "week",
+          "direction": "forward"
+        }
+      ]
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 78,
+        "code": "KeyN",
+        "key": "N",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 78,
+        "code": "KeyN",
+        "key": "n",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 78,
+        "code": "KeyN",
+        "key": "n",
+        "shiftKey": false,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 78,
+        "code": "KeyN",
+        "key": "n",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 78,
+        "code": "KeyN",
+        "key": "N",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 78,
+        "code": "KeyN",
+        "key": "N",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 78,
+        "code": "KeyN",
+        "key": "N",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 78,
+        "code": "KeyN",
+        "key": "N",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 75,
+        "code": "KeyK",
+        "key": "k",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": [
+        {
+          "effect": "week",
+          "direction": "back"
+        }
+      ]
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 75,
+        "code": "KeyK",
+        "key": "K",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 75,
+        "code": "KeyK",
+        "key": "k",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 75,
+        "code": "KeyK",
+        "key": "k",
+        "shiftKey": false,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 75,
+        "code": "KeyK",
+        "key": "k",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 75,
+        "code": "KeyK",
+        "key": "K",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 75,
+        "code": "KeyK",
+        "key": "K",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 75,
+        "code": "KeyK",
+        "key": "K",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 75,
+        "code": "KeyK",
+        "key": "K",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 80,
+        "code": "KeyP",
+        "key": "p",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": [
+        {
+          "effect": "week",
+          "direction": "back"
+        }
+      ]
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 80,
+        "code": "KeyP",
+        "key": "P",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 80,
+        "code": "KeyP",
+        "key": "p",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 80,
+        "code": "KeyP",
+        "key": "p",
+        "shiftKey": false,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 80,
+        "code": "KeyP",
+        "key": "p",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 80,
+        "code": "KeyP",
+        "key": "P",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 80,
+        "code": "KeyP",
+        "key": "P",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 80,
+        "code": "KeyP",
+        "key": "P",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 80,
+        "code": "KeyP",
+        "key": "P",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 39,
+        "code": "ArrowRight",
+        "key": "ArrowRight",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": [
+        {
+          "effect": "week",
+          "direction": "forward"
+        }
+      ]
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 39,
+        "code": "ArrowRight",
+        "key": "ArrowRight",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 39,
+        "code": "ArrowRight",
+        "key": "ArrowRight",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 39,
+        "code": "ArrowRight",
+        "key": "ArrowRight",
+        "shiftKey": false,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 39,
+        "code": "ArrowRight",
+        "key": "ArrowRight",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 39,
+        "code": "ArrowRight",
+        "key": "ArrowRight",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 39,
+        "code": "ArrowRight",
+        "key": "ArrowRight",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 39,
+        "code": "ArrowRight",
+        "key": "ArrowRight",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 39,
+        "code": "ArrowRight",
+        "key": "ArrowRight",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 37,
+        "code": "ArrowLeft",
+        "key": "ArrowLeft",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": [
+        {
+          "effect": "week",
+          "direction": "back"
+        }
+      ]
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 37,
+        "code": "ArrowLeft",
+        "key": "ArrowLeft",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 37,
+        "code": "ArrowLeft",
+        "key": "ArrowLeft",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 37,
+        "code": "ArrowLeft",
+        "key": "ArrowLeft",
+        "shiftKey": false,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 37,
+        "code": "ArrowLeft",
+        "key": "ArrowLeft",
+        "shiftKey": false,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 37,
+        "code": "ArrowLeft",
+        "key": "ArrowLeft",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 37,
+        "code": "ArrowLeft",
+        "key": "ArrowLeft",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 37,
+        "code": "ArrowLeft",
+        "key": "ArrowLeft",
+        "shiftKey": true,
+        "ctrlKey": false,
+        "altKey": true,
+        "metaKey": false
+      },
+      "effects": []
+    },
+    {
+      "input": {
+        "platform": "Win32",
+        "type": "keydown",
+        "which": 37,
+        "code": "ArrowLeft",
+        "key": "ArrowLeft",
+        "shiftKey": true,
+        "ctrlKey": true,
+        "altKey": false,
+        "metaKey": true
+      },
+      "effects": []
+    }
+  ],
+  "timers": [
+    {
+      "name": "tap",
+      "events": [
+        [0, "down"],
+        [100, "up"],
+        [1000, "observe"]
+      ],
+      "observations": [
+        {
+          "time": 0,
+          "type": "down",
+          "prevented": true,
+          "steps": [0]
+        },
+        {
+          "time": 100,
+          "type": "up",
+          "prevented": null,
+          "steps": [0]
+        },
+        {
+          "time": 1000,
+          "type": "observe",
+          "prevented": null,
+          "steps": [0]
+        }
+      ]
+    },
+    {
+      "name": "hold thresholds",
+      "events": [
+        [0, "down"],
+        [249, "observe"],
+        [250, "observe"],
+        [314, "observe"],
+        [315, "observe"],
+        [380, "observe"],
+        [381, "up"],
+        [1000, "observe"]
+      ],
+      "observations": [
+        {
+          "time": 0,
+          "type": "down",
+          "prevented": true,
+          "steps": [0]
+        },
+        {
+          "time": 249,
+          "type": "observe",
+          "prevented": null,
+          "steps": [0]
+        },
+        {
+          "time": 250,
+          "type": "observe",
+          "prevented": null,
+          "steps": [0]
+        },
+        {
+          "time": 314,
+          "type": "observe",
+          "prevented": null,
+          "steps": [0]
+        },
+        {
+          "time": 315,
+          "type": "observe",
+          "prevented": null,
+          "steps": [0, 315]
+        },
+        {
+          "time": 380,
+          "type": "observe",
+          "prevented": null,
+          "steps": [0, 315, 380]
+        },
+        {
+          "time": 381,
+          "type": "up",
+          "prevented": null,
+          "steps": [0, 315, 380]
+        },
+        {
+          "time": 1000,
+          "type": "observe",
+          "prevented": null,
+          "steps": [0, 315, 380]
+        }
+      ]
+    },
+    {
+      "name": "native repeat is not a step",
+      "events": [
+        [0, "down"],
+        [100, "down"],
+        [200, "down"],
+        [315, "observe"],
+        [320, "up"],
+        [1000, "observe"]
+      ],
+      "observations": [
+        {
+          "time": 0,
+          "type": "down",
+          "prevented": true,
+          "steps": [0]
+        },
+        {
+          "time": 100,
+          "type": "down",
+          "prevented": true,
+          "steps": [0]
+        },
+        {
+          "time": 200,
+          "type": "down",
+          "prevented": true,
+          "steps": [0]
+        },
+        {
+          "time": 315,
+          "type": "observe",
+          "prevented": null,
+          "steps": [0, 315]
+        },
+        {
+          "time": 320,
+          "type": "up",
+          "prevented": null,
+          "steps": [0, 315]
+        },
+        {
+          "time": 1000,
+          "type": "observe",
+          "prevented": null,
+          "steps": [0, 315]
+        }
+      ]
+    },
+    {
+      "name": "release before timer",
+      "events": [
+        [0, "down"],
+        [249, "up"],
+        [1000, "observe"]
+      ],
+      "observations": [
+        {
+          "time": 0,
+          "type": "down",
+          "prevented": true,
+          "steps": [0]
+        },
+        {
+          "time": 249,
+          "type": "up",
+          "prevented": null,
+          "steps": [0]
+        },
+        {
+          "time": 1000,
+          "type": "observe",
+          "prevented": null,
+          "steps": [0]
+        }
+      ]
+    },
+    {
+      "name": "release then fresh press",
+      "events": [
+        [0, "down"],
+        [50, "up"],
+        [100, "down"],
+        [415, "observe"],
+        [420, "up"],
+        [1000, "observe"]
+      ],
+      "observations": [
+        {
+          "time": 0,
+          "type": "down",
+          "prevented": true,
+          "steps": [0]
+        },
+        {
+          "time": 50,
+          "type": "up",
+          "prevented": null,
+          "steps": [0]
+        },
+        {
+          "time": 100,
+          "type": "down",
+          "prevented": true,
+          "steps": [0, 100]
+        },
+        {
+          "time": 415,
+          "type": "observe",
+          "prevented": null,
+          "steps": [0, 100, 415]
+        },
+        {
+          "time": 420,
+          "type": "up",
+          "prevented": null,
+          "steps": [0, 100, 415]
+        },
+        {
+          "time": 1000,
+          "type": "observe",
+          "prevented": null,
+          "steps": [0, 100, 415]
+        }
+      ]
+    },
+    {
+      "name": "failsafe stops lost keyup",
+      "events": [
+        [0, "down"],
+        [2000, "observe"],
+        [3000, "observe"]
+      ],
+      "observations": [
+        {
+          "time": 0,
+          "type": "down",
+          "prevented": true,
+          "steps": [0]
+        },
+        {
+          "time": 2000,
+          "type": "observe",
+          "prevented": null,
+          "steps": [
+            0, 315, 380, 445, 510, 575, 640, 705, 770, 835, 900, 965, 1030,
+            1095, 1160, 1225, 1290, 1355, 1420, 1485, 1550, 1615, 1680, 1745,
+            1810, 1875, 1940
+          ]
+        },
+        {
+          "time": 3000,
+          "type": "observe",
+          "prevented": null,
+          "steps": [
+            0, 315, 380, 445, 510, 575, 640, 705, 770, 835, 900, 965, 1030,
+            1095, 1160, 1225, 1290, 1355, 1420, 1485, 1550, 1615, 1680, 1745,
+            1810, 1875, 1940
+          ]
+        }
+      ]
+    },
+    {
+      "name": "failsafe leaves latch until release",
+      "events": [
+        [0, "down"],
+        [2000, "observe"],
+        [2100, "down"],
+        [2500, "observe"],
+        [2600, "up"],
+        [2700, "down"],
+        [3015, "observe"],
+        [3020, "up"]
+      ],
+      "observations": [
+        {
+          "time": 0,
+          "type": "down",
+          "prevented": true,
+          "steps": [0]
+        },
+        {
+          "time": 2000,
+          "type": "observe",
+          "prevented": null,
+          "steps": [
+            0, 315, 380, 445, 510, 575, 640, 705, 770, 835, 900, 965, 1030,
+            1095, 1160, 1225, 1290, 1355, 1420, 1485, 1550, 1615, 1680, 1745,
+            1810, 1875, 1940
+          ]
+        },
+        {
+          "time": 2100,
+          "type": "down",
+          "prevented": true,
+          "steps": [
+            0, 315, 380, 445, 510, 575, 640, 705, 770, 835, 900, 965, 1030,
+            1095, 1160, 1225, 1290, 1355, 1420, 1485, 1550, 1615, 1680, 1745,
+            1810, 1875, 1940
+          ]
+        },
+        {
+          "time": 2500,
+          "type": "observe",
+          "prevented": null,
+          "steps": [
+            0, 315, 380, 445, 510, 575, 640, 705, 770, 835, 900, 965, 1030,
+            1095, 1160, 1225, 1290, 1355, 1420, 1485, 1550, 1615, 1680, 1745,
+            1810, 1875, 1940
+          ]
+        },
+        {
+          "time": 2600,
+          "type": "up",
+          "prevented": null,
+          "steps": [
+            0, 315, 380, 445, 510, 575, 640, 705, 770, 835, 900, 965, 1030,
+            1095, 1160, 1225, 1290, 1355, 1420, 1485, 1550, 1615, 1680, 1745,
+            1810, 1875, 1940
+          ]
+        },
+        {
+          "time": 2700,
+          "type": "down",
+          "prevented": true,
+          "steps": [
+            0, 315, 380, 445, 510, 575, 640, 705, 770, 835, 900, 965, 1030,
+            1095, 1160, 1225, 1290, 1355, 1420, 1485, 1550, 1615, 1680, 1745,
+            1810, 1875, 1940, 2700
+          ]
+        },
+        {
+          "time": 3015,
+          "type": "observe",
+          "prevented": null,
+          "steps": [
+            0, 315, 380, 445, 510, 575, 640, 705, 770, 835, 900, 965, 1030,
+            1095, 1160, 1225, 1290, 1355, 1420, 1485, 1550, 1615, 1680, 1745,
+            1810, 1875, 1940, 2700, 3015
+          ]
+        },
+        {
+          "time": 3020,
+          "type": "up",
+          "prevented": null,
+          "steps": [
+            0, 315, 380, 445, 510, 575, 640, 705, 770, 835, 900, 965, 1030,
+            1095, 1160, 1225, 1290, 1355, 1420, 1485, 1550, 1615, 1680, 1745,
+            1810, 1875, 1940, 2700, 3015
+          ]
+        }
+      ]
+    },
+    {
+      "name": "native repeat extends failsafe",
+      "events": [
+        [0, "down"],
+        [1900, "down"],
+        [2500, "observe"],
+        [3900, "observe"],
+        [4000, "up"]
+      ],
+      "observations": [
+        {
+          "time": 0,
+          "type": "down",
+          "prevented": true,
+          "steps": [0]
+        },
+        {
+          "time": 1900,
+          "type": "down",
+          "prevented": true,
+          "steps": [
+            0, 315, 380, 445, 510, 575, 640, 705, 770, 835, 900, 965, 1030,
+            1095, 1160, 1225, 1290, 1355, 1420, 1485, 1550, 1615, 1680, 1745,
+            1810, 1875
+          ]
+        },
+        {
+          "time": 2500,
+          "type": "observe",
+          "prevented": null,
+          "steps": [
+            0, 315, 380, 445, 510, 575, 640, 705, 770, 835, 900, 965, 1030,
+            1095, 1160, 1225, 1290, 1355, 1420, 1485, 1550, 1615, 1680, 1745,
+            1810, 1875, 1940, 2005, 2070, 2135, 2200, 2265, 2330, 2395, 2460
+          ]
+        },
+        {
+          "time": 3900,
+          "type": "observe",
+          "prevented": null,
+          "steps": [
+            0, 315, 380, 445, 510, 575, 640, 705, 770, 835, 900, 965, 1030,
+            1095, 1160, 1225, 1290, 1355, 1420, 1485, 1550, 1615, 1680, 1745,
+            1810, 1875, 1940, 2005, 2070, 2135, 2200, 2265, 2330, 2395, 2460,
+            2525, 2590, 2655, 2720, 2785, 2850, 2915, 2980, 3045, 3110, 3175,
+            3240, 3305, 3370, 3435, 3500, 3565, 3630, 3695, 3760, 3825, 3890
+          ]
+        },
+        {
+          "time": 4000,
+          "type": "up",
+          "prevented": null,
+          "steps": [
+            0, 315, 380, 445, 510, 575, 640, 705, 770, 835, 900, 965, 1030,
+            1095, 1160, 1225, 1290, 1355, 1420, 1485, 1550, 1615, 1680, 1745,
+            1810, 1875, 1940, 2005, 2070, 2135, 2200, 2265, 2330, 2395, 2460,
+            2525, 2590, 2655, 2720, 2785, 2850, 2915, 2980, 3045, 3110, 3175,
+            3240, 3305, 3370, 3435, 3500, 3565, 3630, 3695, 3760, 3825, 3890
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dispose terminates hold",
+      "events": [
+        [0, "down"],
+        [320, "dispose"],
+        [1000, "observe"]
+      ],
+      "observations": [
+        {
+          "time": 0,
+          "type": "down",
+          "prevented": true,
+          "steps": [0]
+        },
+        {
+          "time": 320,
+          "type": "dispose",
+          "prevented": null,
+          "steps": [0, 315]
+        },
+        {
+          "time": 1000,
+          "type": "observe",
+          "prevented": null,
+          "steps": [0, 315]
+        }
+      ]
+    }
+  ]
+}

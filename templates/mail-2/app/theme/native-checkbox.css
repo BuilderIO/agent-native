@@ -1,0 +1,42 @@
+@layer base {
+  input[type="checkbox"] {
+    appearance: none;
+    display: inline-grid;
+    place-content: center;
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    border: 1px solid hsl(var(--muted-foreground) / 0.7);
+    border-radius: 0.25rem;
+    background-color: transparent;
+    color: hsl(var(--primary-foreground));
+    cursor: pointer;
+  }
+
+  input[type="checkbox"]:checked,
+  input[type="checkbox"]:indeterminate {
+    border-color: var(--mail-native-checkbox-accent, hsl(var(--primary)));
+    background-color: var(--mail-native-checkbox-accent, hsl(var(--primary)));
+  }
+
+  input[type="checkbox"]:checked::after {
+    content: "";
+    width: 0.5rem;
+    height: 0.25rem;
+    margin-top: -0.125rem;
+    border-left: 2px solid hsl(var(--primary-foreground));
+    border-bottom: 2px solid hsl(var(--primary-foreground));
+    transform: rotate(-45deg);
+  }
+
+  input[type="checkbox"]:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  input[type="checkbox"]:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}

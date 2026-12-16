@@ -1,0 +1,662 @@
+[data-house-mail="inspector"] {
+  --responsive-breakpoint-min-width: 768px;
+  --responsive-font-size-label-md: 14px;
+  --responsive-font-size-body-sm: var(--responsive-font-size-label-md);
+  --control-font-size: var(--responsive-font-size-label-md);
+  --control-font-size-1: var(--responsive-font-size-label-md);
+  --control-font-size-2: var(--responsive-font-size-label-md);
+  --control-font-size-3: var(--responsive-font-size-label-md);
+  --control-font-size-4: var(--responsive-font-size-label-md);
+  --accent-text: var(--fg-default);
+  --accent-11: var(--fg-default);
+  --accent-12: var(--fg-default);
+  --mail-contact-muted: var(--fg-muted);
+  --mail-contact-name-foreground: var(--fg-default);
+  --mail-inspector-inline: var(--space-5);
+  font-variant-numeric: tabular-nums;
+  min-inline-size: 0;
+  color: var(--fg-default);
+  font-family: var(--font-family-sans);
+  font-size: var(--responsive-font-size-body-sm);
+}
+
+aside.mail-context-panel[data-house-mail="inspector"] {
+  container: mail-inspector / inline-size;
+  background: var(--surface-canvas);
+  border-color: var(--line-subtle);
+}
+aside.mail-context-panel-background-only[data-house-mail="inspector"] {
+  container-type: normal;
+}
+
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  .mail-context-header {
+  block-size: var(--size-7);
+  padding-inline: var(--mail-inspector-inline);
+  border-color: var(--line-subtle);
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  .mail-context-header
+  h2 {
+  color: var(--fg-default);
+  font-size: var(--responsive-font-size-label-md);
+  font-weight: 600;
+  line-height: var(--line-height-3);
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  :is(
+    [data-mail-context-panel="contact"] .mail-context-header h2,
+    .mail-compose-profile-header h2
+  ) {
+  font-size: var(--font-size-3);
+  font-weight: 500;
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  .mail-context-copy {
+  inline-size: var(--size-3);
+  block-size: var(--size-3);
+  padding: 0;
+  border-radius: var(--shape-control);
+  background: var(--surface-canvas);
+  color: var(--fg-muted);
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  .mail-context-copy:hover {
+  background: var(--fill-hover);
+  color: var(--fg-default);
+}
+
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  .mail-context-body {
+  padding-inline: var(--mail-inspector-inline);
+  padding-block-start: var(--space-2);
+  color: var(--fg-default);
+}
+
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  [data-testid="contact-profile-identity"] {
+  column-gap: var(--space-3);
+  padding-block-end: var(--space-4);
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  [data-testid="contact-profile-avatar"] {
+  inline-size: var(--size-6);
+  block-size: var(--size-6);
+  margin-block-start: 0;
+  background: var(--fill-neutral);
+  color: var(--fg-muted);
+  font-size: var(--font-size-3);
+  font-weight: 500;
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  div:has(> .group > button[data-mail-contact-email]) {
+  block-size: auto;
+  min-block-size: var(--size-3);
+  padding-block-start: 0;
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  .group:has(> button[data-mail-contact-email]) {
+  padding-block-start: 0;
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  button[data-mail-contact-email] {
+  block-size: auto;
+  min-block-size: var(--size-3);
+  border-radius: var(--shape-control);
+  color: var(--fg-default);
+  font-size: var(--responsive-font-size-body-sm);
+  font-weight: 600;
+  line-height: var(--line-height-3);
+  letter-spacing: 0;
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  .group:has(> button[data-mail-contact-email])
+  > button:not([data-mail-contact-email]) {
+  inline-size: var(--size-3);
+  block-size: var(--size-3);
+  border-radius: var(--shape-control);
+  color: var(--fg-muted);
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  div:has(> a[href^="https://maps.google.com/maps"]) {
+  padding-block-start: 0;
+  color: var(--fg-muted);
+  font-size: var(--responsive-font-size-body-sm);
+  line-height: var(--line-height-3);
+}
+
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  [data-testid="contact-about"] {
+  gap: var(--space-1);
+  margin-block-end: var(--space-4);
+  color: var(--fg-muted);
+  font-size: var(--responsive-font-size-body-sm);
+  line-height: var(--line-height-3);
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  [data-testid="contact-about"]
+  button {
+  border-radius: var(--shape-control);
+}
+
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  section[aria-label]:not(.mail-calendar-panel) {
+  max-inline-size: none;
+  margin-block-start: var(--space-3);
+  padding-block-end: var(--space-3);
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  section[aria-label]:not(.mail-calendar-panel)
+  h3 {
+  margin-block-end: var(--space-1);
+  color: var(--fg-default);
+  font-size: var(--responsive-font-size-label-md);
+  font-weight: 600;
+  line-height: var(--line-height-3);
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  section[aria-label]:not(.mail-calendar-panel)
+  h3
+  button {
+  min-block-size: var(--size-3);
+  border-radius: var(--shape-control);
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  section[aria-label]:not(.mail-calendar-panel)
+  ul {
+  gap: var(--space-1);
+  margin-block-end: 0;
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  section[aria-label]:not(.mail-calendar-panel)
+  li {
+  block-size: auto;
+  min-block-size: var(--size-3);
+  color: var(--fg-muted);
+  font-size: var(--responsive-font-size-body-sm);
+  line-height: var(--line-height-3);
+  letter-spacing: 0;
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  section[aria-label]:not(.mail-calendar-panel)
+  li
+  > button {
+  block-size: auto;
+  min-block-size: var(--size-3);
+  margin-inline: calc(-1 * var(--space-1));
+  padding-inline: var(--space-1);
+  border-radius: var(--shape-control);
+  color: var(--fg-muted);
+  font-size: var(--responsive-font-size-body-sm);
+  line-height: var(--line-height-3);
+  letter-spacing: 0;
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  section[aria-label]:not(.mail-calendar-panel)
+  li
+  > button:hover {
+  background: var(--fill-hover);
+  color: var(--fg-default);
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  section[aria-label]:not(.mail-calendar-panel)
+  li
+  > time {
+  font-size: var(--responsive-font-size-body-sm);
+}
+
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  [data-testid="contact-links"] {
+  gap: var(--space-1);
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  [data-testid="contact-links"]
+  a {
+  align-items: center;
+  min-block-size: var(--size-3);
+  color: var(--fg-default);
+  font-size: var(--responsive-font-size-body-sm);
+  font-weight: 500;
+  line-height: var(--line-height-3);
+  letter-spacing: 0;
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  [data-testid="contact-links"]
+  svg {
+  color: var(--fg-muted);
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  :is(
+    [data-testid="contact-details-access"],
+    .mail-contact-edit-profile,
+    .mail-compose-profile-edit
+  ) {
+  block-size: var(--size-4);
+  padding-inline: var(--space-2);
+  border-radius: var(--shape-control);
+  color: var(--fg-muted);
+  font-size: var(--responsive-font-size-body-sm);
+  font-weight: 500;
+  line-height: var(--line-height-3);
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  :is(
+    [data-testid="contact-details-access"],
+    .mail-contact-edit-profile
+  ):hover {
+  background: var(--fill-hover);
+  color: var(--fg-default);
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  :is([data-testid="contact-details-access"], .mail-contact-edit-profile) {
+  margin-inline-start: calc(-1 * var(--space-2));
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  .mail-context-body
+  p[role="alert"] {
+  color: var(--fg-danger);
+  font-size: var(--responsive-font-size-body-sm);
+  line-height: var(--line-height-3);
+}
+
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  .mail-compose-profile-email {
+  margin-block-start: 0;
+  color: var(--fg-default);
+  font-size: var(--responsive-font-size-body-sm);
+  font-weight: 600;
+  line-height: var(--line-height-3);
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  .mail-compose-profile-edit {
+  border: 1px solid var(--line-strong);
+  margin-block-start: 0;
+  background: transparent;
+  color: var(--fg-default);
+  line-height: var(--line-height-3);
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  .mail-compose-profile-header {
+  padding-block-start: 0;
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  .mail-compose-profile-website {
+  block-size: auto;
+  min-block-size: var(--size-3);
+  margin-block-start: var(--space-4);
+  color: var(--fg-default);
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  .mail-compose-profile-website
+  span {
+  font-size: var(--responsive-font-size-body-sm);
+  font-weight: 500;
+  line-height: var(--line-height-3);
+}
+
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  .mail-sync-status {
+  padding-inline: var(--mail-inspector-inline);
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  .mail-sync-status-message {
+  color: var(--fg-muted);
+  font-size: var(--font-size-1);
+}
+
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail] > footer {
+  block-size: auto;
+  min-block-size: var(--size-7);
+  gap: var(--space-1);
+  padding-block: var(--space-2);
+  padding-inline: var(--space-4);
+  border-block-start: 1px solid var(--line-subtle);
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  > footer
+  .mail-footer-team {
+  block-size: var(--size-4);
+  min-inline-size: 0;
+  padding-inline: var(--space-1);
+  border-radius: var(--shape-control);
+  color: var(--fg-default);
+  font-size: var(--responsive-font-size-label-md);
+  font-weight: 500;
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  > footer
+  .mail-footer-team-label {
+  margin-block-start: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  > footer
+  button[aria-label] {
+  inline-size: var(--size-4);
+  block-size: var(--size-4);
+  padding: 0;
+  border-radius: var(--shape-control);
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  > footer
+  button[aria-label]:hover {
+  background: var(--fill-hover);
+}
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  > footer
+  .mail-footer-settings-notice {
+  inset-block-start: var(--space-1);
+  inset-inline-end: var(--space-1);
+}
+
+[data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+  :is(
+    a,
+    button,
+    [role="button"],
+    input,
+    select,
+    textarea,
+    summary,
+    [tabindex]
+  ):focus-visible {
+  outline: var(--focus-ring-width, 2px) solid var(--line-focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+@container mail-inspector (width < 22rem) {
+  [data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+    .mail-context-header,
+  [data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+    .mail-context-body,
+  [data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+    .mail-sync-status {
+    padding-inline: var(--space-3);
+  }
+  [data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+    > footer {
+    padding-inline: var(--space-2);
+  }
+}
+@container mail-inspector (width < 18rem) {
+  [data-house-mail="inspector"][data-app-theme="mail"][data-house-mail]
+    [data-testid="contact-profile-avatar"] {
+    display: none;
+  }
+}
+
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  section[aria-label]:has(> header h1):not(.mail-calendar-panel) {
+  padding: var(--space-5);
+  color: var(--fg-default);
+  font-size: var(--responsive-font-size-body-sm, 14px);
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  section[aria-label]:has(> header h1):not(.mail-calendar-panel)
+  h1 {
+  font-size: var(--font-size-3);
+  font-weight: 600;
+  line-height: var(--line-height-3);
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  section[aria-label]:has(> header h1):not(.mail-calendar-panel)
+  :is(p, li, button, span) {
+  font-size: var(--responsive-font-size-body-sm, 14px);
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  section[aria-label]:has(> header h1):not(.mail-calendar-panel)
+  .text-muted-foreground {
+  color: var(--fg-muted);
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  section[aria-label]:has(> header h1):not(.mail-calendar-panel)
+  .text-destructive {
+  color: var(--fg-danger);
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  section[aria-label]:has(> header h1):not(.mail-calendar-panel)
+  ul.divide-y
+  > li {
+  border-color: var(--line-subtle);
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  section[aria-label]:has(> header h1):not(.mail-calendar-panel)
+  ul.divide-y
+  > li
+  > button:not([data-variant]) {
+  border-radius: var(--shape-control);
+  line-height: var(--line-height-3);
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  section[aria-label]:has(> header h1):not(.mail-calendar-panel)
+  ul.divide-y
+  > li
+  > button:not([data-variant]):focus-visible {
+  outline: var(--focus-ring-width, 2px) solid var(--line-focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  .mail2-snippet-surface.mail2-snippet-surface {
+  --snp-sends: 56px;
+  --snp-open: 64px;
+  --snp-repl: 64px;
+  --snp-author: 72px;
+  color: var(--fg-default);
+  font-size: var(--responsive-font-size-body-sm, 14px);
+  font-variant-numeric: tabular-nums;
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  .mail2-snippet-surface
+  .mail2-snippet-surface-header {
+  min-block-size: var(--size-7);
+  padding-inline: var(--space-5);
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  .mail2-snippet-surface
+  .mail2-snippet-surface-header
+  h1 {
+  font-size: var(--font-size-3);
+  font-weight: 600;
+  line-height: var(--line-height-3);
+  letter-spacing: 0;
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  .mail2-snippet-surface
+  .mail2-snippet-surface-search {
+  padding-inline: var(--space-5);
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  .mail2-snippet-surface
+  .mail2-snippet-surface-icon {
+  inline-size: var(--size-4);
+  block-size: var(--size-4);
+  border-radius: var(--shape-control);
+  color: var(--fg-muted);
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  .mail2-snippet-surface
+  .mail2-snippet-surface-icon:hover:not(:disabled) {
+  background: var(--fill-hover);
+  color: var(--fg-default);
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  .mail2-snippet-surface
+  .mail2-snippet-surface-group-head {
+  margin-inline: var(--space-2);
+  padding-inline: var(--space-5) var(--space-3);
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  .mail2-snippet-surface
+  .mail2-snippet-surface-group-title {
+  color: var(--fg-muted);
+  font-size: var(--responsive-font-size-body-sm, 14px);
+  line-height: var(--line-height-3);
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  .mail2-snippet-surface
+  .mail2-snippet-surface-link {
+  border-radius: var(--shape-control);
+  color: var(--fg-default);
+  font-size: var(--responsive-font-size-body-sm, 14px);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: var(--line-height-3);
+  text-transform: none;
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  .mail2-snippet-surface
+  .mail2-snippet-surface-columns {
+  color: var(--fg-subtle);
+  font-size: var(--font-size-1);
+  line-height: var(--line-height-1);
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  .mail2-snippet-surface
+  .mail2-snippet-surface-row {
+  border-radius: var(--shape-control);
+  font-size: var(--responsive-font-size-body-sm, 14px);
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  .mail2-snippet-surface
+  .mail2-snippet-surface-row:hover:not(.is-active) {
+  background: var(--fill-hover);
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  .mail2-snippet-surface
+  .mail2-snippet-surface-row.is-active {
+  background: var(--fill-selected);
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  .mail2-snippet-surface
+  .mail2-snippet-surface-row.is-active::before {
+  background: var(--fill-brand);
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  .mail2-snippet-surface
+  :is(
+    .mail2-snippet-surface-name,
+    .mail2-snippet-surface-body,
+    .mail2-snippet-surface-metric,
+    .mail2-snippet-surface-team-empty,
+    .mail2-snippet-surface-description,
+    .mail2-snippet-surface-detail-body,
+    .mail2-snippet-surface-meta dd
+  ) {
+  font-size: var(--responsive-font-size-body-sm, 14px);
+  line-height: var(--line-height-3);
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  .mail2-snippet-surface
+  :is(
+    .mail2-snippet-surface-body,
+    .mail2-snippet-surface-metric,
+    .mail2-snippet-surface-team-empty,
+    .mail2-snippet-surface-description,
+    .mail2-snippet-surface-meta dt,
+    .mail2-snippet-surface-meta dd
+  ) {
+  color: var(--fg-muted);
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  .mail2-snippet-surface
+  .mail2-snippet-surface-detail-title {
+  color: var(--fg-default);
+  font-size: var(--font-size-3);
+  font-weight: 600;
+  line-height: var(--line-height-3);
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  .mail2-snippet-surface
+  .mail2-snippet-surface-shortcuts
+  kbd {
+  border-radius: var(--radius-2);
+  background: var(--fill-neutral);
+  color: var(--fg-default);
+  font-size: var(--font-size-1);
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  .mail2-snippet-surface
+  :is(button, a, [role="button"], [tabindex]):focus-visible {
+  outline: var(--focus-ring-width, 2px) solid var(--line-focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  .mail-calendar-panel.mail-calendar-panel {
+  background: var(--surface-canvas);
+  color: var(--fg-default);
+  font-size: var(--responsive-font-size-body-sm, 14px);
+  font-variant-numeric: tabular-nums;
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  .mail-calendar-panel
+  header {
+  min-block-size: var(--size-7);
+  block-size: auto;
+  padding-block: 0;
+  padding-inline: var(--space-5);
+  border-block-end: 1px solid var(--line-subtle);
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  .mail-calendar-panel
+  .mail-calendar-title {
+  color: var(--fg-default);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-3);
+  font-weight: 600;
+  line-height: var(--line-height-3);
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  .mail-calendar-panel
+  header
+  :is(button, a) {
+  inline-size: auto;
+  min-inline-size: var(--size-4);
+  block-size: var(--size-4);
+  padding-inline: var(--space-2);
+  border-radius: var(--shape-control);
+  color: var(--fg-muted);
+  font-size: var(--responsive-font-size-body-sm, 14px);
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  .mail-calendar-panel
+  header
+  :is(button, a):hover {
+  background: var(--fill-hover);
+  color: var(--fg-default);
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  .mail-calendar-panel
+  :is([role="status"], [data-testid*="connect-state"]) {
+  font-size: var(--responsive-font-size-body-sm, 14px);
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  .mail-calendar-panel
+  :is([role="status"], [data-testid*="connect-state"], .text-center)
+  :is(p, span, button) {
+  font-size: var(--responsive-font-size-body-sm, 14px);
+  line-height: var(--line-height-3);
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  .mail-calendar-panel
+  .text-muted-foreground {
+  color: var(--fg-muted);
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  .mail-calendar-panel
+  :is([role="status"], .text-center)
+  button:not([data-variant]) {
+  border-radius: var(--shape-control);
+}
+[data-house-mail][data-app-theme="mail"][data-house-mail]
+  .mail-calendar-panel
+  :is(a, button, [role="button"], [tabindex]):focus-visible {
+  outline: var(--focus-ring-width, 2px) solid var(--line-focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}

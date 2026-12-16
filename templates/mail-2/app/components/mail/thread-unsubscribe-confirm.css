@@ -1,0 +1,180 @@
+/*
+ * Thread unsubscribe confirmation surface.
+ *
+ * The legacy confirmation card geometry: a 340px card, 12px/24px/20px/16px
+ * padding, a two-level shadow and a right-aligned action pair. All metrics live
+ * in component-scoped custom properties so shared token files stay untouched.
+ *
+ * Two theme families are covered. The modern family reads the app's own design
+ * tokens for surface, text, radius and action colors so this surface never
+ * forces the legacy white card onto it. The legacy family uses the source's
+ * literal values. Fonts only resolve through the app's existing font token.
+ *
+ * The overlay behind the card comes from the shared dialog toolkit; its
+ * treatment is independent of this component.
+ */
+
+html .mail-thread-unsubscribe {
+  --mail-thread-unsubscribe-width: 340px;
+  --mail-thread-unsubscribe-padding: 12px 24px 20px 16px;
+  --mail-thread-unsubscribe-shadow:
+    0 15px 20px rgba(0, 0, 0, 0.04), 0 8px 20px rgba(0, 0, 0, 0.1);
+  --mail-thread-unsubscribe-title-size: 14px;
+  --mail-thread-unsubscribe-text-size: 14px;
+  --mail-thread-unsubscribe-action-size: 14px;
+  --mail-thread-unsubscribe-title-line-height: 20px;
+  --mail-thread-unsubscribe-text-line-height: 20px;
+  --mail-thread-unsubscribe-action-line-height: 20px;
+  --mail-thread-unsubscribe-title-weight: 700;
+  --mail-thread-unsubscribe-text-weight: 400;
+  --mail-thread-unsubscribe-title-offset: 3px;
+  --mail-thread-unsubscribe-text-offset: 3px;
+  --mail-thread-unsubscribe-action-offset: 3px;
+  --mail-thread-unsubscribe-paragraph-gap: 8px;
+  --mail-thread-unsubscribe-tracking: normal;
+  --mail-thread-unsubscribe-actions-height: 28px;
+  --mail-thread-unsubscribe-action-padding: 8px 12px 4px 12px;
+  --mail-thread-unsubscribe-action-bottom-margin: -4px;
+  --mail-thread-unsubscribe-action-primary-right-margin: -12px;
+  --mail-thread-unsubscribe-action-secondary-right-margin: 8px;
+  --mail-thread-unsubscribe-transition:
+    color 150ms ease, background 150ms ease, box-shadow 150ms ease,
+    border-radius 150ms ease;
+
+  /* Modern family reads the app tokens; the legacy family overrides below. */
+  --mail-thread-unsubscribe-surface: hsl(var(--background));
+  --mail-thread-unsubscribe-radius: var(--radius);
+  --mail-thread-unsubscribe-title-color: hsl(var(--foreground));
+  --mail-thread-unsubscribe-text-color: hsl(var(--foreground) / 0.75);
+  --mail-thread-unsubscribe-action-color: hsl(var(--muted-foreground));
+  --mail-thread-unsubscribe-action-content: hsl(var(--primary-foreground));
+  --mail-thread-unsubscribe-action-fill: hsl(var(--primary));
+  --mail-thread-unsubscribe-action-fill-hover: hsl(var(--primary) / 0.9);
+  --mail-thread-unsubscribe-action-fill-active: hsl(var(--primary) / 0.8);
+  --mail-thread-unsubscribe-action-weight: 500;
+  --mail-thread-unsubscribe-action-transform: none;
+  --mail-thread-unsubscribe-action-radius: var(--radius);
+  --mail-thread-unsubscribe-action-glow: none;
+  --mail-thread-unsubscribe-focus-ring: hsl(var(--ring));
+  --mail-thread-unsubscribe-font-family: var(
+    --ui-font-primary,
+    var(--font-sans, sans-serif)
+  );
+}
+
+/* Lower-resolution screens get the source's +1px bump and zeroed tracking. */
+@media (max-resolution: 1dppx) {
+  html .mail-thread-unsubscribe {
+    --mail-thread-unsubscribe-title-size: 15px;
+    --mail-thread-unsubscribe-text-size: 15px;
+    --mail-thread-unsubscribe-action-size: 15px;
+    --mail-thread-unsubscribe-tracking: 0;
+  }
+}
+
+html .mail-thread-unsubscribe {
+  box-sizing: border-box;
+  display: block;
+  gap: 0;
+  width: var(--mail-thread-unsubscribe-width);
+  padding: var(--mail-thread-unsubscribe-padding);
+  border: 0;
+  border-radius: var(--mail-thread-unsubscribe-radius);
+  background: var(--mail-thread-unsubscribe-surface);
+  box-shadow: var(--mail-thread-unsubscribe-shadow);
+  color: var(--mail-thread-unsubscribe-text-color);
+  font-family: var(--mail-thread-unsubscribe-font-family);
+  -webkit-font-smoothing: antialiased;
+}
+
+html .mail-thread-unsubscribe__title {
+  position: relative;
+  top: var(--mail-thread-unsubscribe-title-offset);
+  margin: 0;
+  color: var(--mail-thread-unsubscribe-title-color);
+  font-family: inherit;
+  font-size: var(--mail-thread-unsubscribe-title-size);
+  font-weight: var(--mail-thread-unsubscribe-title-weight);
+  letter-spacing: var(--mail-thread-unsubscribe-tracking);
+  line-height: var(--mail-thread-unsubscribe-title-line-height);
+}
+
+html .mail-thread-unsubscribe__text {
+  position: relative;
+  top: var(--mail-thread-unsubscribe-text-offset);
+  margin: var(--mail-thread-unsubscribe-paragraph-gap) 0;
+  color: var(--mail-thread-unsubscribe-text-color);
+  font-size: var(--mail-thread-unsubscribe-text-size);
+  font-weight: var(--mail-thread-unsubscribe-text-weight);
+  letter-spacing: var(--mail-thread-unsubscribe-tracking);
+  line-height: var(--mail-thread-unsubscribe-text-line-height);
+  overflow-wrap: break-word;
+}
+
+html .mail-thread-unsubscribe__actions {
+  display: block;
+  height: var(--mail-thread-unsubscribe-actions-height);
+}
+
+html .mail-thread-unsubscribe__actions::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+html .mail-thread-unsubscribe__action {
+  position: relative;
+  top: var(--mail-thread-unsubscribe-action-offset);
+  float: right;
+  margin-bottom: var(--mail-thread-unsubscribe-action-bottom-margin);
+  margin-right: var(--mail-thread-unsubscribe-action-primary-right-margin);
+  padding: var(--mail-thread-unsubscribe-action-padding);
+  border: 0;
+  border-radius: var(--mail-thread-unsubscribe-action-radius);
+  background: transparent;
+  color: var(--mail-thread-unsubscribe-action-color);
+  font-family: inherit;
+  font-size: var(--mail-thread-unsubscribe-action-size);
+  font-weight: var(--mail-thread-unsubscribe-action-weight);
+  letter-spacing: var(--mail-thread-unsubscribe-tracking);
+  line-height: var(--mail-thread-unsubscribe-action-line-height);
+  text-align: center;
+  text-transform: var(--mail-thread-unsubscribe-action-transform);
+  cursor: pointer;
+  transition: var(--mail-thread-unsubscribe-transition);
+}
+
+html .mail-thread-unsubscribe__action--secondary {
+  margin-right: var(--mail-thread-unsubscribe-action-secondary-right-margin);
+}
+
+html .mail-thread-unsubscribe__action--primary {
+  background: var(--mail-thread-unsubscribe-action-fill);
+  box-shadow: var(--mail-thread-unsubscribe-action-glow);
+  color: var(--mail-thread-unsubscribe-action-content);
+}
+
+html .mail-thread-unsubscribe__action:hover,
+html .mail-thread-unsubscribe__action:focus-visible {
+  background: var(--mail-thread-unsubscribe-action-fill-hover);
+  box-shadow: var(--mail-thread-unsubscribe-action-glow);
+  color: var(--mail-thread-unsubscribe-action-content);
+}
+
+html .mail-thread-unsubscribe__action:active {
+  background: var(--mail-thread-unsubscribe-action-fill-active);
+  box-shadow: var(--mail-thread-unsubscribe-action-glow);
+  color: var(--mail-thread-unsubscribe-action-content);
+}
+
+html .mail-thread-unsubscribe__action:focus-visible {
+  outline: 2px solid var(--mail-thread-unsubscribe-focus-ring);
+  outline-offset: 2px;
+}
+
+html
+  .mail-thread-unsubscribe
+  [data-mail-thread-unsubscribe="menu"]
+  .mail-thread-unsubscribe__action {
+  text-transform: none;
+}

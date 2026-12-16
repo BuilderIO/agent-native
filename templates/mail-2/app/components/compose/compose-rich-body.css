@@ -1,0 +1,123 @@
+.mail-compose-rich-body {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.mail-compose-rich-body .mail-compose-editor {
+  overflow-y: auto;
+  outline: none;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.mail-compose-rich-body .mail-compose-editor p {
+  margin: 0;
+}
+
+.mail-compose-rich-body .mail-compose-editor ul,
+.mail-compose-rich-body .mail-compose-editor ol {
+  margin: 0;
+  padding-inline-start: 24px;
+}
+
+.mail-compose-rich-body .mail-compose-editor ul {
+  list-style: disc;
+}
+
+.mail-compose-rich-body .mail-compose-editor ol {
+  list-style: decimal;
+}
+
+.mail-compose-rich-body .mail-compose-editor a {
+  color: hsl(var(--primary));
+  text-decoration: underline;
+}
+
+.mail-compose-rich-body .mail-compose-editor img,
+.mail-compose-rich-signature img {
+  max-width: 100%;
+  height: auto;
+}
+
+.mail-compose-rich-signature {
+  margin-top: 12px;
+  font-family: var(--ui-font-primary);
+  font-size: 14px;
+  line-height: 24px;
+  color: hsl(var(--foreground));
+}
+
+.mail-compose-rich-signature a {
+  color: hsl(var(--primary));
+  text-decoration: underline;
+}
+
+.mail-compose-rich-body
+  .mail-compose-editor
+  p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: inline-start;
+  height: 0;
+  color: hsl(var(--foreground));
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.mail-compose-format-toolbar {
+  display: inline-flex;
+  width: max-content;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 6px;
+  background: hsl(var(--popover));
+  color: hsl(var(--popover-foreground));
+  box-shadow: 0 2px 8px hsl(var(--mail-shadow-color) / 0.08);
+}
+
+.mail-compose-format-button {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  color: hsl(var(--muted-foreground));
+}
+
+.mail-compose-format-button:hover,
+.mail-compose-format-button[aria-pressed="true"] {
+  background: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+}
+
+.mail-compose-link-input {
+  width: 240px;
+  height: 28px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  font-size: 13px;
+  outline: none;
+}
+
+.mail-compose-rich-body .mail-compose-editor blockquote {
+  margin: 0;
+  padding-left: 12px;
+  border-left: 2px solid hsl(var(--border));
+}
+
+.mail-compose-color-swatch {
+  width: 20px;
+  height: 20px;
+  margin: 4px;
+  border-radius: 9999px;
+  border: 1px solid hsl(var(--border));
+}
+
+.mail-compose-color-swatch[aria-pressed="true"] {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}

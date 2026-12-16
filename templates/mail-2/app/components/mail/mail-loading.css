@@ -1,0 +1,474 @@
+/* Loading, progress and status surfaces shared across Mail. */
+.mail-workspace,
+.mail-loading-scope {
+  --mail-status-text-accent: #797672;
+  --mail-status-text-subdued: #73716d;
+  --mail-status-text-default: #141413;
+  --mail-loader-dot: #141413;
+  --mail-skeleton-base: rgba(0, 0, 0, 0.08);
+  --mail-skeleton-shine-mid: rgba(255, 255, 255, 0.2);
+  --mail-skeleton-shine-peak: rgba(255, 255, 255, 0.5);
+  --mail-status-bar-bg: #8dcaf2;
+  --mail-status-bar-critical-bg: #cd0037;
+}
+
+.dark .mail-workspace,
+.dark .mail-loading-scope {
+  --mail-status-text-accent: #9f9c99;
+  --mail-status-text-subdued: #bfbcb6;
+  --mail-status-text-default: #ffffff;
+  --mail-loader-dot: #ffffff;
+  --mail-skeleton-base: rgba(255, 255, 255, 0.08);
+  --mail-skeleton-shine-mid: rgba(255, 255, 255, 0.06);
+  --mail-skeleton-shine-peak: rgba(255, 255, 255, 0.14);
+  --mail-status-bar-critical-bg: #ff565e;
+}
+
+/* Shimmer placeholder: a highlight sweeping left to right over a flat block. */
+.mail-skeleton {
+  background-color: var(--mail-skeleton-base);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0,
+    var(--mail-skeleton-shine-mid) 20%,
+    var(--mail-skeleton-shine-peak) 60%,
+    rgba(255, 255, 255, 0)
+  );
+  background-size: 100px 100%;
+  background-repeat: no-repeat;
+  background-position: left -100px top 0;
+  animation: mail-skeleton-shine 2s ease infinite;
+  border-radius: 4px;
+  height: 16px;
+  width: 100%;
+}
+
+@keyframes mail-skeleton-shine {
+  to {
+    background-position: right -100px top 0;
+  }
+}
+
+/* Six-dot circular loader. */
+.mail-circular-loader {
+  --mail-loader-size: 16px;
+  --mail-loader-duration: 1.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: var(--mail-loader-size);
+  height: var(--mail-loader-size);
+  animation: mail-circular-loader-spin calc(var(--mail-loader-duration) * 1.6)
+    linear infinite;
+}
+
+.mail-circular-loader[data-size="medium"] {
+  --mail-loader-size: 20px;
+}
+
+.mail-circular-loader[data-size="large"] {
+  --mail-loader-size: 24px;
+}
+
+.mail-circular-loader[data-tone="inherit"] .mail-circular-loader-dot {
+  fill: currentColor;
+}
+
+.mail-circular-loader-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mail-circular-loader-dot {
+  fill: var(--mail-loader-dot);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation:
+    mail-circular-loader-fade var(--mail-loader-duration) ease-in-out infinite,
+    mail-circular-loader-pulse 1s ease-in-out infinite;
+  animation-delay:
+    calc(var(--mail-loader-index) * var(--mail-loader-duration) / 6 * -1),
+    calc(var(--mail-loader-index) * 0.1666666667s * -1);
+}
+
+@keyframes mail-circular-loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mail-circular-loader-fade {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes mail-circular-loader-pulse {
+  0%,
+  100% {
+    transform: scale(0.86);
+  }
+  50% {
+    transform: scale(1.14);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mail-circular-loader {
+    animation: none;
+  }
+  .mail-circular-loader-dot {
+    animation: mail-circular-loader-pulse-opacity 2s ease-in-out infinite;
+    animation-delay: 0s;
+  }
+  @keyframes mail-circular-loader-pulse-opacity {
+    0%,
+    100% {
+      opacity: 0.4;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+}
+
+/* Inbox list loading indicator: one small loader centred under the header. */
+.mail-list-loading {
+  padding-top: 8px;
+  padding-bottom: 12px;
+}
+
+.mail-list-spinner {
+  margin: auto;
+  width: 16px;
+  height: 16px;
+}
+
+.mail-list-spinner:not([data-visible="true"]) .mail-circular-loader,
+.mail-list-spinner:not([data-visible="true"]) .mail-circular-loader-dot {
+  animation: none;
+}
+
+/* Single-line list status keeps rows stable while loading. */
+.mail-list-status {
+  position: relative;
+  top: 1px;
+  padding: 10px 32px 10px 56px;
+  font-size: 12px;
+  font-weight: normal;
+  line-height: 16px;
+  color: var(--mail-status-text-subdued);
+}
+
+.mail-list-status a,
+.mail-list-status button {
+  color: hsl(var(--primary));
+}
+
+@media (max-width: 1152px) {
+  .mail-list-status {
+    padding-left: 44px;
+  }
+}
+
+/* Footer sync line: a 40px band at the bottom of the right panel. */
+.mail-sync-status {
+  position: relative;
+  flex-shrink: 0;
+  height: 40px;
+  padding: 0 2rem;
+}
+
+.mail-sync-status[data-collapsed="true"] {
+  height: 0;
+}
+
+.mail-sync-status-message {
+  position: absolute;
+  bottom: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--mail-status-text-accent);
+  opacity: 1;
+  transition: opacity 200ms ease-in-out;
+}
+
+.mail-sync-status-message[data-leaving="true"],
+.mail-sync-status-message[data-entering="true"] {
+  opacity: 0;
+}
+
+.mail-sync-status-block {
+  display: inline-block;
+}
+
+@media (max-width: 960px) {
+  .mail-sync-status-block {
+    display: block;
+  }
+}
+
+/* Bottom status bar (offline and provider notices). */
+.mail-status-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  max-height: 32px;
+  padding: 4px 2rem 4px 56px;
+  color: #fff;
+  background: var(--mail-status-bar-bg);
+  backface-visibility: hidden;
+  transition: background 0.25s ease;
+}
+
+.mail-status-bar[data-fatal="true"] {
+  background: var(--mail-status-bar-critical-bg);
+}
+
+@media (max-width: 1152px) {
+  .mail-status-bar {
+    padding-left: 44px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mail-status-bar {
+    right: var(--mail-contact-panel-width, 403px);
+  }
+}
+
+.mail-status-bar-title {
+  position: relative;
+  top: 1px;
+  flex: 0 0 auto;
+  padding-right: 24px;
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 24px;
+  text-transform: uppercase;
+}
+
+.mail-status-bar-description {
+  position: relative;
+  top: 1px;
+  display: flex;
+  min-width: 0;
+  padding-right: 32px;
+  font-size: 12px;
+  line-height: 24px;
+  white-space: nowrap;
+  -webkit-mask-image: linear-gradient(90deg, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, #000 93%, transparent);
+}
+
+/* Attachment download: byte progress is not available, so the bar sweeps. */
+.mail-message-attachment[aria-busy="true"] {
+  position: relative;
+}
+
+.mail-attachment-progress {
+  position: absolute;
+  right: 6px;
+  bottom: 2px;
+  left: 6px;
+  z-index: 2;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: #fff;
+}
+
+.mail-attachment-progress-inner {
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: 2px;
+  background: #72c0ea;
+  animation: mail-attachment-progress-sweep 1.2s ease-in-out infinite;
+}
+
+@keyframes mail-attachment-progress-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mail-attachment-progress-inner {
+    width: 100%;
+    animation: none;
+  }
+}
+
+/* Boot skeleton: header band, one loader, empty right pane. */
+.mail-boot-skeleton {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--mail-shell-body-background, #fff);
+}
+
+.mail-boot-skeleton-list {
+  flex: 1 1 0;
+  min-width: 0;
+  background: var(--mail-shell-list-background, #fff);
+}
+
+.mail-boot-skeleton-header {
+  height: 76px;
+}
+
+.mail-boot-skeleton-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.mail-boot-skeleton-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 36px;
+  padding: 0 16px 0 56px;
+}
+
+.mail-boot-skeleton-sender {
+  flex: 0 0 112px;
+}
+
+.mail-boot-skeleton-subject {
+  flex: 1 1 auto;
+}
+
+.mail-boot-skeleton-time {
+  flex: 0 0 42px;
+}
+
+.mail-boot-skeleton-right {
+  flex: 0 0 var(--mail-contact-panel-width, 403px);
+  background: var(--mail-shell-contact-background, #fafcff);
+}
+
+@media (max-width: 900px) {
+  .mail-boot-skeleton-right {
+    display: none;
+  }
+}
+
+/* Quick Tips bar (original MessageBar color="gradient", align center).
+   The original keeps the bar in the layout flow (MessageBar is
+   `position: relative`, max-height 32px), so the workspace reserves the same
+   32px while it is showing; without this the fixed bar covers the
+   context-pane footer and compose controls beneath it. */
+.mail-workspace[data-mail-quick-tips-visible="true"] {
+  padding-bottom: 32px;
+}
+
+.mail-quick-tips {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  max-height: 32px;
+  padding: 4px 2rem;
+  color: #fff;
+  background-color: #4a4440;
+  background-image: linear-gradient(
+    90deg,
+    #2f2b28 0%,
+    #4a4440 50%,
+    #2f2b28 100%
+  );
+  backface-visibility: hidden;
+}
+
+body:has(.mail-settings-dialog-overlay) .mail-quick-tips,
+body:has(.mail-keyboard-help-backdrop) .mail-quick-tips {
+  display: none;
+}
+
+@media (max-width: 1199px) {
+}
+
+.mail-quick-tips-description {
+  position: relative;
+  top: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: safe center;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 24px;
+  white-space: nowrap;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, #000 93%, transparent);
+}
+
+.mail-quick-tips-description > * {
+  flex-shrink: 0;
+}
+
+.mail-quick-tips-description > :last-child {
+  margin-right: 32px;
+}
+
+.mail-quick-tips-word {
+  padding: 0 1px;
+}
+
+.mail-quick-tips-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  margin: 0 3px;
+  padding: 0 4px;
+  font-family: inherit;
+  font-size: 11px;
+  line-height: 1;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 3px;
+}
+
+.mail-quick-tips-keyword {
+  padding: 0 1px;
+  font-weight: 400;
+}
+
+.mail-quick-tips-dot {
+  padding: 0 6px;
+  opacity: 0.55;
+}
+
+.mail-quick-tips-close {
+  position: absolute;
+  right: 1.5rem;
+  width: 24px;
+  height: 24px;
+  color: #fff;
+}
+
+.mail-quick-tips-close:hover {
+  background: rgba(255, 255, 255, 0.16);
+}

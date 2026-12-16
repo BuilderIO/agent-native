@@ -1,0 +1,117 @@
+/*
+ * Transient keyboard selection tip, portalled to <body> and pinned above the
+ * bottom of the viewport. It never participates in list layout, so showing or
+ * hiding it cannot shift the inbox.
+ */
+
+.mail-inbox-selection-hint {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 100;
+  /* The wrapper is inert; only the inner card accepts pointer events. */
+  pointer-events: none;
+}
+
+.mail-inbox-selection-hint[data-mail-inbox-selection-hint="action"] {
+  bottom: calc(49px + env(safe-area-inset-bottom));
+}
+
+.mail-inbox-selection-hint-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 6px 7px 3px;
+  border-radius: 4px;
+  background: hsl(var(--popover));
+  color: hsl(var(--popover-foreground));
+  font-family: var(--ui-font-primary, var(--font-sans, sans-serif));
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: 700;
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.1),
+    0 2px 12px rgba(0, 0, 0, 0.05);
+  transform: translateX(-50%);
+  pointer-events: auto;
+  opacity: 1;
+  transition: opacity 500ms ease-in-out;
+}
+
+.mail-inbox-selection-hint[data-state="closed"]
+  .mail-inbox-selection-hint-inner {
+  opacity: 0;
+}
+
+@media (max-resolution: 1dppx) {
+  .mail-inbox-selection-hint-inner {
+    font-size: calc(12px + 1px);
+    letter-spacing: 0.005em;
+  }
+}
+
+.mail-inbox-selection-hint-text {
+  margin-left: 4px;
+}
+
+.mail-inbox-selection-hint-keys {
+  display: flex;
+  flex: none;
+}
+
+.mail-inbox-selection-hint-key {
+  display: inline-block;
+  min-width: 19px;
+  max-height: 18px;
+  margin-left: 4px;
+  padding: 1px 5px 5px;
+  border-radius: 3px;
+  background: hsl(var(--mail-key-badge-fill, var(--muted)));
+  text-align: center;
+}
+
+.mail-inbox-selection-hint-key:first-child {
+  margin-left: 0;
+}
+
+.mail-inbox-selection-hint-key-inner {
+  position: relative;
+  top: 3px;
+  color: hsl(var(--popover-foreground));
+  font-size: 12px;
+  line-height: 12px;
+  font-weight: 700;
+}
+
+@media (max-resolution: 1dppx) {
+  .mail-inbox-selection-hint-key-inner {
+    font-size: calc(12px + 1px);
+    letter-spacing: 0.005em;
+  }
+}
+
+.mail-inbox-selection-hint-close {
+  display: flex;
+  align-items: center;
+  min-height: 18px;
+  padding: 20px;
+  margin: -20px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: opacity 150ms ease;
+}
+
+.mail-inbox-selection-hint-close-icon {
+  position: relative;
+  top: -1px;
+  width: 12px;
+  height: 13px;
+  margin-left: 12.5px;
+  margin-top: 4px;
+}
+
+/* Classic dark: light card on the dark default replica. */
+
+/* Classic inverse: dark card on the light original theme. */

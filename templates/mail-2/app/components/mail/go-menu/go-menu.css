@@ -1,0 +1,16 @@
+.mail-go-menu-title {
+  margin: 0;
+  color: hsl(var(--foreground));
+  font-family: var(--ui-font-primary);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 28px;
+  transform: translateY(3px);
+}
+
+.mail-go-menu-then {
+  margin-inline-start: 4px;
+  color: hsl(var(--foreground));
+  font-size: 12px;
+  line-height: 20px;
+}

@@ -1,0 +1,51 @@
+.mail-list-view__item {
+  font-feature-settings: var(--mail-font-feature-settings, normal);
+}
+
+.mail-list-view__item[data-unread="true"] .mail-row-shell .mail-row-sender,
+.mail-list-view__item[data-unread="true"] .mail-row-shell .mail-row-subject {
+  font-weight: 700;
+}
+
+.mail-list-view__item .mail-row-subject {
+  max-width: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mail-list-view__item
+  .mail-row-shell[data-highlighted="true"][data-has-label="false"]:not(
+    [data-has-thread-count]
+  )
+  .mail-row-subject {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mail-list-view__item
+  .mail-row-shell[data-has-label="false"]:not([data-has-thread-count="true"])
+  .mail-row-hit {
+  grid-template-columns:
+    minmax(0, 22.338%) minmax(0, 325.5px) 18px 43% minmax(0, 1fr)
+    52px;
+}
+
+.mail-list-view__item
+  .mail-row-shell[data-has-thread-count="true"][data-has-label="false"]
+  .mail-row-hit {
+  grid-template-columns:
+    minmax(0, 22.338%) minmax(0, 325.5px) 18px minmax(0, 1fr)
+    52px;
+}
+
+.mail-list-view__item .mail-row-actions {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mail-list-view__item:hover .mail-row-actions,
+.mail-list-view__item:focus-within .mail-row-actions,
+.mail-list-view__item .mail-row-actions[data-visible="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}

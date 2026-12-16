@@ -1,0 +1,360 @@
+.mail-compose-options-dialog--remind-me .mail-compose-options-title {
+  translate: 0 -1px;
+  color: hsl(var(--mail-dialog-foreground) / 100%);
+  font-family: var(
+    --ui-font-primary,
+    "Avenir Next",
+    "Inter Variable",
+    "Inter",
+    sans-serif
+  );
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 20px;
+  opacity: 0.7;
+}
+
+.mail-reminder-mobile-rules {
+  display: none;
+}
+
+.mail-compose-options-dialog--thread-remind-me .mail-compose-options-title {
+  font-size: 14px;
+}
+
+@media (max-width: 480px) {
+  .mail-compose-options-dialog--thread-remind-me .mail-compose-options-heading {
+    height: auto;
+    min-height: 24px;
+    margin-inline: 16px;
+    gap: 8px;
+  }
+
+  .mail-compose-options-dialog--thread-remind-me .mail-compose-options-title {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .mail-compose-options-dialog--thread-remind-me .mail-thread-clear-reminder {
+    height: auto;
+    min-width: 0;
+    line-height: 1.25;
+    text-align: right;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 360px) {
+  .mail-compose-options-dialog--thread-remind-me .mail-compose-options-item {
+    padding-inline: 16px;
+  }
+
+  .mail-compose-options-dialog--thread-remind-me .mail-compose-options-date {
+    max-width: none;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 768px) {
+  .mail-compose-options-dialog.mail-compose-options-dialog--thread-remind-me {
+    left: 50%;
+    top: calc(50% - 199px);
+    transform: translateX(-50%);
+  }
+}
+
+.mail-compose-options-dialog--remind-me
+  :is(
+    .mail-compose-options-input,
+    .mail-compose-options-condition,
+    .mail-compose-options-item,
+    .mail-compose-options-date
+  ) {
+  font-family: ui-monospace, monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mail-compose-options-dialog--remind-me .mail-compose-options-input {
+  color: hsl(var(--mail-dialog-foreground) / 100%);
+  height: 28px;
+  transform: translateY(2px) scaleX(0.911);
+  transform-origin: left center;
+  font-size: 21px;
+  font-weight: 400;
+  letter-spacing: -0.4725px;
+  line-height: 28px;
+}
+
+.mail-compose-options-dialog--remind-me .mail-compose-options-query--remind-me {
+  gap: 36px;
+}
+
+.mail-compose-options-dialog--remind-me
+  .mail-compose-options-input::placeholder {
+  color: hsl(var(--mail-dialog-foreground) / 32%);
+}
+
+.mail-compose-options-dialog--remind-me .mail-compose-options-condition {
+  color: hsl(var(--mail-dialog-foreground) / 100%);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: -0.14px;
+  line-height: 20px;
+  opacity: 0.5;
+}
+
+.mail-compose-options-dialog--remind-me:not(
+    .mail-compose-options-dialog--thread-remind-me
+  )
+  .mail-compose-options-condition {
+  opacity: 1;
+}
+
+.mail-compose-options-dialog--remind-me .mail-compose-options-condition-icon {
+  width: 10px;
+  height: 6px;
+  stroke-width: 1px;
+}
+
+.mail-compose-options-dialog--remind-me .mail-compose-options-condition-label {
+  display: inline-block;
+  margin-right: -8px;
+  transform: translate(-2.27px, -1px) scaleX(0.915);
+  transform-origin: left center;
+}
+
+.mail-compose-options-dialog--remind-me .mail-compose-options-item {
+  color: hsl(var(--mail-command-foreground) / 50%);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: -0.16px;
+  line-height: 20px;
+}
+
+.mail-compose-options-dialog--thread-remind-me .mail-compose-options-list {
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.mail-compose-options-dialog--remind-me
+  .mail-compose-options-item:is(
+    [data-highlighted="true"],
+    :hover,
+    :focus-visible
+  ) {
+  background-color: hsl(var(--mail-command-highlight) / 10%);
+  color: hsl(var(--mail-command-foreground) / 90%);
+}
+
+.mail-compose-options-dialog--remind-me
+  .mail-compose-options-item
+  > span:first-child {
+  display: inline-block;
+  letter-spacing: -0.16px;
+  transform: translateY(1px) scaleX(0.911);
+  transform-origin: left center;
+}
+
+.mail-compose-options-dialog--remind-me
+  .mail-compose-options-item[data-highlighted="true"]
+  > span:first-child {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.mail-compose-options-dialog--remind-me
+  .mail-compose-options-item:not([data-highlighted="true"])
+  .mail-compose-options-date {
+  color: hsl(var(--mail-command-foreground) / 50%);
+  transform: translateY(0.5px);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: -0.14px;
+  line-height: 20px;
+}
+
+.mail-compose-options-dialog--remind-me
+  .mail-compose-options-item[data-highlighted="true"]
+  .mail-compose-options-date {
+  transform: translateY(0.5px);
+  color: hsl(var(--mail-command-foreground) / 90%);
+}
+
+.mail-compose-options-dialog--remind-me:not(
+  .mail-compose-options-dialog--thread-remind-me
+) {
+  height: 376px;
+  padding-bottom: 0;
+}
+
+.mail-compose-options-dialog.mail-compose-options-dialog--remind-me {
+  --mail-dialog-foreground: var(--mail-command-foreground);
+  border-radius: var(--mail-reminder-radius, 12px);
+  background: var(
+    --mail-reminder-surface,
+    var(--command-menu-surface, hsl(var(--mail-dialog-surface)))
+  );
+}
+
+@media (max-width: 767px) {
+  .mail-compose-options-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .mail-compose-options-dialog.mail-compose-options-dialog--thread-remind-me {
+    position: fixed;
+    inset: auto 0 0;
+    display: flex;
+    width: 100%;
+    max-width: none;
+    max-height: min(86dvh, 760px);
+    flex-direction: column;
+    gap: 12px;
+    overflow: auto;
+    padding: 12px 16px calc(20px + env(safe-area-inset-bottom));
+    border: 1px solid hsl(var(--border));
+    border-bottom: 0;
+    border-radius: 22px 22px 0 0;
+    background: hsl(var(--card));
+    color: hsl(var(--foreground));
+    box-shadow: 0 -12px 40px hsl(var(--background) / 0.6);
+    transform: translate3d(0, 0, 0);
+    animation: mail-reminder-sheet-enter 320ms cubic-bezier(0.32, 0.72, 0, 1)
+      both;
+    touch-action: pan-y;
+  }
+
+  .mail-compose-options-dialog--thread-remind-me .mail-compose-options-heading {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    min-height: 44px;
+    margin: 0;
+    gap: 0;
+    touch-action: pan-y;
+  }
+
+  .mail-compose-options-dialog--thread-remind-me .mail-compose-options-title {
+    grid-column: 2;
+    justify-self: center;
+    color: hsl(var(--foreground));
+    font-size: 17px;
+    font-weight: 600;
+    opacity: 1;
+  }
+
+  .mail-reminder-close {
+    grid-column: 1;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 999px;
+    background: hsl(var(--muted));
+    color: hsl(var(--foreground));
+  }
+
+  .mail-reminder-heading-spacer {
+    grid-column: 3;
+  }
+
+  .mail-compose-options-dialog--thread-remind-me .mail-compose-options-query {
+    display: contents;
+  }
+
+  .mail-compose-options-dialog--thread-remind-me .mail-compose-options-input {
+    display: none;
+  }
+
+  .mail-compose-options-dialog--thread-remind-me
+    .mail-compose-options-condition {
+    display: none;
+  }
+
+  .mail-reminder-mobile-rules {
+    order: 2;
+    display: flex;
+    flex-direction: column;
+    padding: 4px 12px;
+    border: 1px solid hsl(var(--border));
+    border-radius: 16px;
+    background: hsl(var(--muted) / 35%);
+  }
+
+  .mail-reminder-mobile-rule {
+    display: flex;
+    min-height: 48px;
+    justify-content: space-between;
+    padding: 0 4px;
+    border-bottom: 1px solid hsl(var(--border) / 70%);
+    border-radius: 0;
+    color: hsl(var(--foreground));
+  }
+
+  .mail-reminder-mobile-rule:last-child {
+    border-bottom: 0;
+  }
+
+  .mail-reminder-mobile-rule[aria-pressed="true"] svg {
+    color: hsl(var(--primary));
+  }
+
+  .mail-compose-options-dialog--thread-remind-me .mail-compose-options-list {
+    order: 1;
+    max-height: 48dvh;
+    padding: 4px 12px;
+    overflow-y: auto;
+    border: 1px solid hsl(var(--border));
+    border-radius: 16px;
+    background: hsl(var(--muted) / 35%);
+    overscroll-behavior: contain;
+  }
+
+  .mail-compose-options-dialog--thread-remind-me .mail-compose-options-item {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) auto 18px;
+    min-height: 48px;
+    gap: 8px;
+    padding: 0 4px;
+    border-bottom: 1px solid hsl(var(--border) / 70%);
+    color: hsl(var(--foreground));
+    font-size: 15px;
+  }
+
+  .mail-compose-options-dialog--thread-remind-me
+    .mail-compose-options-item:last-child {
+    border-bottom: 0;
+  }
+
+  .mail-reminder-option-icon,
+  .mail-reminder-option-chevron {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .mail-compose-options-dialog--thread-remind-me .mail-compose-options-date {
+    max-width: 112px;
+    color: hsl(var(--muted-foreground));
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+
+@keyframes mail-reminder-sheet-enter {
+  from {
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mail-compose-options-dialog.mail-compose-options-dialog--thread-remind-me {
+    animation-duration: 1ms;
+  }
+}

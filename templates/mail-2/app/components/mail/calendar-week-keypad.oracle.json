@@ -1,0 +1,254 @@
+[
+  {
+    "input": {
+      "platform": "MacIntel",
+      "type": "keydown",
+      "which": 109,
+      "code": "NumpadSubtract",
+      "key": "-",
+      "shiftKey": false,
+      "ctrlKey": false,
+      "altKey": false,
+      "metaKey": false
+    },
+    "matched": true
+  },
+  {
+    "input": {
+      "platform": "MacIntel",
+      "type": "keydown",
+      "which": 109,
+      "code": "NumpadSubtract",
+      "key": "-",
+      "shiftKey": true,
+      "ctrlKey": false,
+      "altKey": false,
+      "metaKey": false
+    },
+    "matched": true
+  },
+  {
+    "input": {
+      "platform": "MacIntel",
+      "type": "keydown",
+      "which": 109,
+      "code": "NumpadSubtract",
+      "key": "-",
+      "shiftKey": false,
+      "ctrlKey": false,
+      "altKey": false,
+      "metaKey": true
+    },
+    "matched": false
+  },
+  {
+    "input": {
+      "platform": "MacIntel",
+      "type": "keydown",
+      "which": 109,
+      "code": "NumpadSubtract",
+      "key": "-",
+      "shiftKey": false,
+      "ctrlKey": true,
+      "altKey": false,
+      "metaKey": false
+    },
+    "matched": false
+  },
+  {
+    "input": {
+      "platform": "MacIntel",
+      "type": "keydown",
+      "which": 109,
+      "code": "NumpadSubtract",
+      "key": "-",
+      "shiftKey": false,
+      "ctrlKey": false,
+      "altKey": true,
+      "metaKey": false
+    },
+    "matched": false
+  },
+  {
+    "input": {
+      "platform": "MacIntel",
+      "type": "keydown",
+      "which": 109,
+      "code": "NumpadSubtract",
+      "key": "-",
+      "shiftKey": true,
+      "ctrlKey": false,
+      "altKey": false,
+      "metaKey": true
+    },
+    "matched": true
+  },
+  {
+    "input": {
+      "platform": "MacIntel",
+      "type": "keydown",
+      "which": 109,
+      "code": "NumpadSubtract",
+      "key": "-",
+      "shiftKey": true,
+      "ctrlKey": true,
+      "altKey": false,
+      "metaKey": false
+    },
+    "matched": false
+  },
+  {
+    "input": {
+      "platform": "MacIntel",
+      "type": "keydown",
+      "which": 109,
+      "code": "NumpadSubtract",
+      "key": "-",
+      "shiftKey": true,
+      "ctrlKey": false,
+      "altKey": true,
+      "metaKey": false
+    },
+    "matched": false
+  },
+  {
+    "input": {
+      "platform": "MacIntel",
+      "type": "keydown",
+      "which": 109,
+      "code": "NumpadSubtract",
+      "key": "-",
+      "shiftKey": true,
+      "ctrlKey": true,
+      "altKey": false,
+      "metaKey": true
+    },
+    "matched": false
+  },
+  {
+    "input": {
+      "platform": "Win32",
+      "type": "keydown",
+      "which": 109,
+      "code": "NumpadSubtract",
+      "key": "-",
+      "shiftKey": false,
+      "ctrlKey": false,
+      "altKey": false,
+      "metaKey": false
+    },
+    "matched": true
+  },
+  {
+    "input": {
+      "platform": "Win32",
+      "type": "keydown",
+      "which": 109,
+      "code": "NumpadSubtract",
+      "key": "-",
+      "shiftKey": true,
+      "ctrlKey": false,
+      "altKey": false,
+      "metaKey": false
+    },
+    "matched": true
+  },
+  {
+    "input": {
+      "platform": "Win32",
+      "type": "keydown",
+      "which": 109,
+      "code": "NumpadSubtract",
+      "key": "-",
+      "shiftKey": false,
+      "ctrlKey": false,
+      "altKey": false,
+      "metaKey": true
+    },
+    "matched": false
+  },
+  {
+    "input": {
+      "platform": "Win32",
+      "type": "keydown",
+      "which": 109,
+      "code": "NumpadSubtract",
+      "key": "-",
+      "shiftKey": false,
+      "ctrlKey": true,
+      "altKey": false,
+      "metaKey": false
+    },
+    "matched": false
+  },
+  {
+    "input": {
+      "platform": "Win32",
+      "type": "keydown",
+      "which": 109,
+      "code": "NumpadSubtract",
+      "key": "-",
+      "shiftKey": false,
+      "ctrlKey": false,
+      "altKey": true,
+      "metaKey": false
+    },
+    "matched": false
+  },
+  {
+    "input": {
+      "platform": "Win32",
+      "type": "keydown",
+      "which": 109,
+      "code": "NumpadSubtract",
+      "key": "-",
+      "shiftKey": true,
+      "ctrlKey": false,
+      "altKey": false,
+      "metaKey": true
+    },
+    "matched": false
+  },
+  {
+    "input": {
+      "platform": "Win32",
+      "type": "keydown",
+      "which": 109,
+      "code": "NumpadSubtract",
+      "key": "-",
+      "shiftKey": true,
+      "ctrlKey": true,
+      "altKey": false,
+      "metaKey": false
+    },
+    "matched": true
+  },
+  {
+    "input": {
+      "platform": "Win32",
+      "type": "keydown",
+      "which": 109,
+      "code": "NumpadSubtract",
+      "key": "-",
+      "shiftKey": true,
+      "ctrlKey": false,
+      "altKey": true,
+      "metaKey": false
+    },
+    "matched": false
+  },
+  {
+    "input": {
+      "platform": "Win32",
+      "type": "keydown",
+      "which": 109,
+      "code": "NumpadSubtract",
+      "key": "-",
+      "shiftKey": true,
+      "ctrlKey": true,
+      "altKey": false,
+      "metaKey": true
+    },
+    "matched": false
+  }
+]
