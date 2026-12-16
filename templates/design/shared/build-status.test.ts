@@ -21,6 +21,7 @@ describe("buildStatusView", () => {
       { key: changeKey(sent), frameId: "f1", status: "sent" as const },
       { key: changeKey(missed), frameId: "f1", status: "missed" as const },
     ];
+    // oracle-change: frames no longer carry a building or build-failed badge
     const view = buildStatusView(rows);
     expect(view.stateOf(sent)).toBe("building");
     expect(view.stateOf(missed)).toBe("missed");
