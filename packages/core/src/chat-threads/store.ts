@@ -1618,7 +1618,9 @@ export async function resolveThreadsAccess(
   return threads;
 }
 
-export async function getThread(id: string): Promise<ChatThread | null> {
+async function getThreadRecord(
+  id: string,
+): Promise<{ thread: ChatThread; storedMessageCount: number } | null> {
   await ensureTable();
   const client = getDbExec();
   // guard:allow-unscoped — internal lookup; request handlers validate owner/share access before returning or mutating data
@@ -1627,7 +1629,14 @@ export async function getThread(id: string): Promise<ChatThread | null> {
     args: [id],
   });
   if (rows.length === 0) return null;
-  return rowToThread(rows[0]);
+  return {
+    thread: rowToThread(rows[0]),
+    storedMessageCount: Number(rows[0].message_count),
+  };
+}
+
+export async function getThread(id: string): Promise<ChatThread | null> {
+  return (await getThreadRecord(id))?.thread ?? null;
 }
 
 /**
@@ -2615,6 +2624,52 @@ function parseThreadData(value: string): any {
   }
 }
 
+function threadConversationSignature(
+  threadData: Record<string, unknown>,
+): string {
+  const agentKit =
+    threadData.agentKit &&
+    typeof threadData.agentKit === "object" &&
+    !Array.isArray(threadData.agentKit)
+      ? (threadData.agentKit as Record<string, unknown>)
+      : {};
+  const runs = Array.isArray(agentKit.runs)
+    ? agentKit.runs.map((value) => {
+        const run =
+          value && typeof value === "object" && !Array.isArray(value)
+            ? (value as Record<string, unknown>)
+            : {};
+        return {
+          id: run.id,
+          status: run.status,
+          lastSequence: run.lastSequence,
+          startedAt: run.startedAt,
+          completedAt: run.completedAt,
+          activeMessageId: run.activeMessageId,
+        };
+      })
+    : [];
+
+  return JSON.stringify(
+    {
+      messages: Array.isArray(threadData.messages) ? threadData.messages : [],
+      agentKit: {
+        messages: Array.isArray(agentKit.messages) ? agentKit.messages : [],
+        toolCalls: Array.isArray(agentKit.toolCalls) ? agentKit.toolCalls : [],
+        runs,
+      },
+    },
+    (_key, value) =>
+      value && typeof value === "object" && !Array.isArray(value)
+        ? Object.fromEntries(
+            Object.entries(value).sort(([left], [right]) =>
+              left < right ? -1 : left > right ? 1 : 0,
+            ),
+          )
+        : value,
+  );
+}
+
 /**
  * Replace a thread's data through the same compare-and-set write `renameThread`
  * uses, without the client-save merge.
@@ -2719,8 +2774,9 @@ export async function updateThreadData(
 
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
     try {
-      const current = await getThread(id);
-      if (!current) return false;
+      const currentRecord = await getThreadRecord(id);
+      if (!currentRecord) return false;
+      const { thread: current, storedMessageCount } = currentRecord;
 
       const safeCurrentThreadData = stripInlineBytes(
         parseThreadData(current.threadData),
@@ -2768,7 +2824,12 @@ export async function updateThreadData(
       assertPersistableThreadData(nextThreadData, "thread_data");
       nextMessageCount = countThreadMessages(merged, messageCount);
 
-      const nextUpdatedAt = Math.max(Date.now(), current.updatedAt + 1);
+      const conversationChanged =
+        threadConversationSignature(safeCurrentThreadData) !==
+        threadConversationSignature(merged);
+      const nextUpdatedAt = conversationChanged
+        ? Math.max(Date.now(), current.updatedAt + 1)
+        : current.updatedAt;
       // Completion persistence can race the separate generated-title save.
       // Keep a title already committed by that save when this caller only has
       // its stale empty snapshot.
@@ -2798,6 +2859,19 @@ export async function updateThreadData(
           : typeof transformed === "object" && transformed.preview !== undefined
             ? transformed.preview
             : preview;
+      if (
+        nextThreadData === current.threadData &&
+        nextTitle === current.title &&
+        nextPreview === current.preview &&
+        (options.preserveCurrentMetadata ||
+          nextMessageCount === storedMessageCount) &&
+        !options.beforeUpdate &&
+        !options.afterUpdate &&
+        annotationConflicts.length === 0
+      ) {
+        return true;
+      }
+
       let beforeUpdateRejected = false;
       const write = async (tx: DbExec) => {
         if (options.beforeUpdate && !(await options.beforeUpdate(tx))) {
@@ -2805,7 +2879,7 @@ export async function updateThreadData(
           return { rows: [], rowsAffected: 0 };
         }
         const result = await tx.execute({
-          sql: `UPDATE chat_threads SET thread_data = ?, title = ?, preview = ?, message_count = COALESCE(?, message_count), updated_at = ? WHERE id = ? AND updated_at = ? AND LOWER(owner_email) = LOWER(?)`,
+          sql: `UPDATE chat_threads SET thread_data = ?, title = ?, preview = ?, message_count = COALESCE(?, message_count), updated_at = ? WHERE id = ? AND updated_at = ? AND LOWER(owner_email) = LOWER(?) AND thread_data = ? AND title = ? AND preview = ? AND message_count = ?`,
           args: [
             nextThreadData,
             nextTitle,
@@ -2815,6 +2889,10 @@ export async function updateThreadData(
             id,
             current.updatedAt,
             current.ownerEmail,
+            current.threadData,
+            current.title,
+            current.preview,
+            storedMessageCount,
           ],
         });
         if (result.rowsAffected > 0) await options.afterUpdate?.(tx);
