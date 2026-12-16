@@ -81,6 +81,13 @@
       "import": "./dist/app/agent-page/index.js",
       "default": "./dist/app/agent-page/index.js"
     },
+    "./app/house": {
+      "types": "./dist/app/house/index.d.ts",
+      "browser": "./dist/app/house/index.js",
+      "development": "./dist/app/house/index.js",
+      "import": "./dist/app/house/index.js",
+      "default": "./dist/app/house/index.js"
+    },
     "./app/*.css": "./dist/app/*.css",
     "./app/*": {
       "types": "./dist/app/*.d.ts",
@@ -821,7 +828,9 @@
     "@xterm/addon-fit": ">=0.11",
     "@xterm/addon-web-links": ">=0.12",
     "@xterm/xterm": ">=6",
+    "drizzle-orm": ">=0.45.2",
     "mermaid": ">=11",
+    "postcss": ">=8",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router": "^8.1.0"
@@ -846,6 +855,12 @@
       "optional": true
     },
     "mermaid": {
+      "optional": true
+    },
+    "drizzle-orm": {
+      "optional": true
+    },
+    "postcss": {
       "optional": true
     }
   },

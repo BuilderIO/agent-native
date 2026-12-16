@@ -1,0 +1,119 @@
+[data-house-schedule] {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  overflow: hidden;
+  font-family: var(--font-family-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--schedule-ink, var(--fg-default));
+}
+
+[data-house-schedule] [data-schedule-title] {
+  overflow: hidden;
+  font-size: var(--font-size-1);
+  line-height: var(--line-height-1);
+  font-weight: var(--font-weight-strong);
+  text-overflow: ellipsis;
+}
+
+[data-house-schedule="stacked"] [data-schedule-title] {
+  display: -webkit-box;
+  -webkit-line-clamp: var(--schedule-lines, 1);
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}
+
+[data-house-schedule] [data-schedule-time] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-size-0);
+  line-height: var(--line-height-0);
+  font-weight: var(--font-weight-medium);
+  color: var(--schedule-secondary, var(--fg-muted));
+}
+[data-house-schedule="inline"] {
+  align-items: center;
+  flex-direction: row;
+  gap: var(--space-1);
+  white-space: nowrap;
+}
+[data-house-schedule="inline"] [data-schedule-title] {
+  min-inline-size: 0;
+  flex: 1 1 auto;
+}
+[data-house-schedule="inline"] [data-schedule-time] {
+  flex: 0 0 auto;
+  max-inline-size: 50%;
+}
+[data-house-schedule] [data-schedule-time]:only-child {
+  max-inline-size: 100%;
+}
+
+/* Measure the usable text box, independent of rail width and day count.
+   Inline meetings reserve one complete line for their name. */
+[data-house-schedule] {
+  container: schedule / inline-size;
+  inline-size: 100%;
+}
+[data-house-schedule] [data-schedule-start] {
+  display: none;
+}
+@container schedule (width < 112px) {
+  [data-house-schedule="inline"] [data-schedule-title] + [data-schedule-time] {
+    display: none;
+  }
+}
+@container schedule (width < 88px) {
+  [data-house-schedule] [data-schedule-range] {
+    display: none;
+  }
+  [data-house-schedule] [data-schedule-start] {
+    display: inline;
+  }
+}
+@container schedule (width < 68px) {
+  [data-house-schedule] [data-schedule-title] {
+    overflow-wrap: normal;
+  }
+}
+
+.house-weekday-choice.checkbox {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--space-6);
+  block-size: var(--space-6);
+  border: 0;
+  border-radius: var(--radius-3);
+  color: var(--gray-11);
+  background: var(--gray-a3);
+  font: inherit;
+  font-size: var(--font-size-2);
+  line-height: var(--line-height-2);
+  font-weight: var(--font-weight-medium);
+  box-shadow: none;
+}
+.house-weekday-choice.checkbox:enabled:hover {
+  background: var(--gray-a4);
+}
+.house-weekday-choice.checkbox[data-checked] {
+  background: var(--accent-a3);
+  color: var(--accent-12);
+}
+.house-weekday-choice.checkbox[data-checked]:enabled:hover {
+  background: var(--accent-a4);
+}
+.house-weekday-choice.checkbox:focus-visible {
+  outline: 2px solid var(--line-focus);
+  outline-offset: 2px;
+}
+.house-weekday-choice.checkbox:disabled {
+  opacity: 0.55;
+}
+@media (forced-colors: active) {
+  .house-weekday-choice.checkbox[data-checked] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+}
