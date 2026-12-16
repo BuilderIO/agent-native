@@ -20,6 +20,7 @@ import {
   oauthCallbackOwner,
   oauthCallbackResponse,
   oauthErrorPage,
+  googleCallbackErrorPage,
   resolveOAuthOwner,
   workspaceOAuthFlowCookieName,
 } from "./google-oauth.js";
@@ -41,18 +42,38 @@ describe("oauthErrorPage", () => {
     expect(html).not.toContain("display:inline-block");
   });
 
-  it("renders a prominent restart action and clears the callback query when asked (#11142)", async () => {
-    const html = await oauthErrorPage(
+  it.each([
+    { flowId: "desktop-flow", desktop: false, mobile: false },
+    { flowId: undefined, desktop: true, mobile: false },
+    { flowId: undefined, desktop: false, mobile: true },
+  ])(
+    "keeps native callbacks on the plain status page for %o",
+    async (flags) => {
+      const signInHref = vi.fn(() => "/slides/sign-in");
+      const response = googleCallbackErrorPage("Connection failed", 403, {
+        ...flags,
+        signInHref,
+      });
+      expect(response.status).toBe(403);
+      expect(signInHref).not.toHaveBeenCalled();
+      expect(await response.text()).toBe(
+        await oauthErrorPage("Connection failed", 403).text(),
+      );
+    },
+  );
+
+  it("lets a browser restart from the app and clears callback parameters", async () => {
+    const response = googleCallbackErrorPage(
       "We couldn't start Google sign-in.",
-      400,
+      403,
       {
-        backHref: "/slides/sign-in",
-        backLabel: "Back to sign in",
-        description: "Sign-in needs to restart from this app.",
-        prominentBackAction: true,
-        clearQueryFromUrl: true,
+        desktop: false,
+        mobile: false,
+        signInHref: () => "/slides/sign-in",
       },
-    ).text();
+    );
+    expect(response.status).toBe(403);
+    const html = await response.text();
     expect(html).toContain("Sign-in needs to restart from this app.");
     expect(html).toContain('href="/slides/sign-in"');
     expect(html).toContain("Back to sign in");
@@ -63,9 +84,8 @@ describe("oauthErrorPage", () => {
     expect(html).not.toContain("Back to login");
   });
 
-  it("escapes the description and label", async () => {
-    const html = await oauthErrorPage("Nope.", 400, {
-      description: "<script>alert(1)</script>",
+  it("escapes the error and label", async () => {
+    const html = await oauthErrorPage("<script>alert(1)</script>", 400, {
       backLabel: "<b>Back</b>",
     }).text();
     expect(html).not.toContain("<script>alert(1)</script>");

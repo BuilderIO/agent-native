@@ -1277,30 +1277,48 @@ export function oauthCallbackResponse(
   return response;
 }
 
+// Native clients consume the exchange error and close their own window.
+export function googleCallbackErrorPage(
+  message: string,
+  status: number,
+  context: {
+    flowId?: string | undefined;
+    desktop: boolean;
+    mobile: boolean;
+    signInHref: () => string;
+  },
+): Response {
+  if (context.flowId || context.desktop || context.mobile)
+    return oauthErrorPage(message, status);
+  return oauthErrorPage(message, status, {
+    backHref: context.signInHref(),
+    backLabel: "Back to sign in",
+    restartSignIn: true,
+  });
+}
+
 export function oauthErrorPage(
   message: string,
   status = 400,
   options?: {
     backHref?: string;
     backLabel?: string;
-    description?: string;
-    prominentBackAction?: boolean;
-    clearQueryFromUrl?: boolean;
+    restartSignIn?: boolean;
   },
 ): Response {
   const safe = escapeHtml(message);
   const backHref = escapeHtml(options?.backHref ?? "/");
   const backLabel = escapeHtml(options?.backLabel ?? "Back to login");
-  const description = options?.description
-    ? `<p style="font-size:14px;color:GrayText;margin:0 0 18px;max-width:420px;line-height:1.5">${escapeHtml(options.description)}</p>`
+  const description = options?.restartSignIn
+    ? `<p style="font-size:14px;color:GrayText;margin:0 0 18px;max-width:420px;line-height:1.5">Sign-in needs to restart from this app. Go back to sign in and try again.</p>`
     : "";
-  const backAction = options?.prominentBackAction
+  const backAction = options?.restartSignIn
     ? `<p style="margin:0"><a href="${backHref}" style="display:inline-block;padding:10px 22px;background:CanvasText;color:Canvas;border-radius:8px;text-decoration:none;font-size:15px;font-weight:600">${backLabel}</a></p>`
     : `<p style="font-size:13px;color:GrayText;margin:0"><a href="${backHref}" style="color:inherit;text-decoration:underline;text-underline-offset:3px">${backLabel}</a></p>`;
   // A callback URL carries the one-time code and state. Drop the query from
   // the address bar as soon as this page loads so a screenshot of it is safe
   // to share. Only the pathname survives; the page itself needs nothing else.
-  const clearQuery = options?.clearQueryFromUrl
+  const clearQuery = options?.restartSignIn
     ? `<script>if(window.history&&window.history.replaceState){window.history.replaceState(null,"",window.location.pathname)}</script>`
     : "";
   return htmlResponse(
