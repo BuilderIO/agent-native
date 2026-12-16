@@ -10,17 +10,19 @@ export function appSetupStep(message: string | undefined): number {
   return 0;
 }
 
-let current: { message?: string } | null = null;
+let current: { message: string | undefined } | null = null;
 const listeners = new Set<() => void>();
 
-export function setAppSetupProgress(next: { message?: string } | null): void {
+export function setAppSetupProgress(
+  next: { message: string | undefined } | null,
+): void {
   if (current === next || (current && next && current.message === next.message))
     return;
   current = next;
   listeners.forEach((l) => l());
 }
 
-export function useAppSetupProgress(): { message?: string } | null {
+export function useAppSetupProgress(): { message: string | undefined } | null {
   return useSyncExternalStore(
     (l) => {
       listeners.add(l);
