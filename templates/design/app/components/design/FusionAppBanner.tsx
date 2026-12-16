@@ -25,6 +25,8 @@ export interface FusionAppBannerProps {
   built?: boolean;
   /** Checking the app takes edit access; viewers see the saved status. */
   canSync?: boolean;
+  /** Only wake the app on open: no notice, polling or build prompt. */
+  quiet?: boolean;
 }
 
 /** Canvas notice while a Builder app is building or failed to build. */
@@ -34,6 +36,7 @@ export function FusionAppBanner({
   statusMessage,
   built = false,
   canSync = true,
+  quiet = false,
 }: FusionAppBannerProps) {
   const t = useT();
   const syncMutation = useActionMutation("sync-builder-app", {
@@ -50,6 +53,7 @@ export function FusionAppBanner({
       {
         onSuccess: (result) => {
           if (
+            quiet ||
             result.status !== "ready" ||
             !("firstPrompt" in result) ||
             !result.firstPrompt
@@ -70,21 +74,21 @@ export function FusionAppBanner({
         },
       },
     );
-  }, [designId]);
+  }, [designId, quiet]);
   // A container saved as ready may have gone to sleep since: check it once
   // on open. One that is starting is then polled until it is up.
   useEffect(() => {
     if (canSync) runSync();
   }, [canSync, runSync]);
   useEffect(() => {
-    if (!canSync || status !== "building") return;
+    if (quiet || !canSync || status !== "building") return;
     runSync();
     const interval = window.setInterval(() => {
       if (document.hidden) return;
       runSync();
     }, SYNC_POLL_INTERVAL_MS);
     return () => window.clearInterval(interval);
-  }, [canSync, runSync, status]);
+  }, [canSync, quiet, runSync, status]);
 
   // A check that failed for this editor (e.g. no Builder access) isn't saved
   // to the app, so it shows only in this editor's banner.
@@ -93,7 +97,7 @@ export function FusionAppBanner({
 
   // A first build shows its progress in the Agent sidebar instead.
   const firstBuild = status === "building" && !built;
-  const showSetupCard = firstBuild && !checkError;
+  const showSetupCard = !quiet && firstBuild && !checkError;
   useEffect(() => {
     if (!showSetupCard) return;
     setAppSetupProgress(statusMessage);
@@ -104,7 +108,7 @@ export function FusionAppBanner({
     return () => setAppSetupProgress(null);
   }, [showSetupCard]);
 
-  if (showSetupCard) return null;
+  if (quiet || showSetupCard) return null;
 
   if (status === "building" && !firstBuild) {
     return (
