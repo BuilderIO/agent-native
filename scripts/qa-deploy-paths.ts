@@ -366,8 +366,8 @@ async function runLive(
       child.once("close", (code, signal) => resolve({ code, signal }));
     });
     // The thrown message is what writeResult persists, so it carries the
-    // already-redacted tail of the child's output.
-    const outputTail = () => formatOutputTail(output.join(""));
+    // redacted tail of the child's output.
+    const outputTail = () => formatOutputTail(output.join(""), secretValues);
     if (timedOut) {
       throw new Error(
         `${options.label} exceeded ${options.timeoutMs}ms.${outputTail()}`,
