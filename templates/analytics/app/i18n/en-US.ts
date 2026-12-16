@@ -2205,6 +2205,12 @@ export default {
   semanticLayer: {
     addDefinition: "Add definition",
     adminOnlyNote: "Only organization admins can change definitions.",
+    dbtEmpty: "No dbt metrics yet.",
+    dbtLoadFailed: "Couldn't load dbt metrics. Try again.",
+    dbtNotConnected:
+      "Connect dbt Cloud in Settings › Integrations to list its metrics here.",
+    dbtPartial: "Some dbt metrics couldn't be read.",
+    dbtSection: "dbt Semantic Layer",
     definitionsSection: "Definitions",
     edit: "Edit",
     editNamed: "Edit {{name}}",
