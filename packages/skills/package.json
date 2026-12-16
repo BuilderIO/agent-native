@@ -33,7 +33,7 @@
   "scripts": {
     "build": "tsc",
     "typecheck": "tsgo --noEmit",
-    "test": "vitest --run src --passWithNoTests",
+    "test": "vitest --run --dir src --passWithNoTests",
     "prepublishOnly": "npm run build"
   },
   "dependencies": {

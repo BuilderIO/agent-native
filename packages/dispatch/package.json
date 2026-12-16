@@ -49,7 +49,7 @@
     "build": "tsc && tsc-alias --resolve-full-paths",
     "dev": "tsc --watch & tsc-alias --watch --resolve-full-paths",
     "typecheck": "tsgo --noEmit",
-    "test": "vitest --run src --passWithNoTests",
+    "test": "vitest --run --dir src --passWithNoTests",
     "prepack": "npm run build",
     "prepublishOnly": "npm run build"
   },
