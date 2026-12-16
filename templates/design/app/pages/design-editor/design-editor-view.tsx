@@ -1056,8 +1056,8 @@ export function useDesignEditorView(editor: {
     .map((frame) => ({
       id: frame.id,
       name: frame.name,
-      route: frame.route ?? frame.page,
-      capturedAt: frame.capturedAt,
+      route: frame.route,
+      ...(frame.capturedAt ? { capturedAt: frame.capturedAt } : {}),
       stale: Boolean(editorModes.appFrameLabels[frame.id]?.stale),
       places: new Set(
         pendingChanges.changes

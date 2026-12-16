@@ -529,7 +529,7 @@ export function useInteractCapture({
     pendingRefreshMode !== null &&
     Boolean(activeScreen && readyScreenIds.has(activeScreen.id));
   useEffect(() => {
-    if (!readyForPendingRefresh || !pendingRefreshMode) return;
+    if (!readyForPendingRefresh) return;
     onPendingRefreshStarted?.();
     capture(pendingRefreshMode);
   }, [
