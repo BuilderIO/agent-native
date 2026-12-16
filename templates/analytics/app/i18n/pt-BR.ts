@@ -749,7 +749,7 @@ export default {
     uploadFile: "Carregar arquivo",
     googleSheetsExport: "Exportação para o Google Sheets",
     googleSheetsExportDescription:
-      "Exporte relatórios do painel para o Google Sheets por meio de uma conexão Google compartilhada.",
+      "Exporte relatórios do painel para o Google Sheets no seu próprio Google Drive.",
     connected: "Conectado",
     googleSheets: "Google Sheets",
     open: "Abrir",
@@ -1403,6 +1403,10 @@ export default {
     collapseDescription: "Recolher descrição",
     expandDescription: "Expandir descrição",
     drilldownChartPoints: "Pontos do gráfico",
+    drilldownMetricAggregateOnly:
+      "Este bloco não tem consulta de registros, então aqui aparece o resultado da consulta do próprio bloco.",
+    chartCsvIncomplete:
+      "Exportação incompleta: a consulta retornou apenas parte das linhas.",
     drilldownPreviousPage: "Página anterior dos pontos do gráfico",
     drilldownNextPage: "Página seguinte dos pontos do gráfico",
     drilldownPageRange: "Exibindo {{start}}–{{end}} de {{total}}",

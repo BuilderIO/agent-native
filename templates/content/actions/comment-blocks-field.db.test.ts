@@ -119,11 +119,11 @@ async function seedCollection(suffix: string) {
 }
 
 async function storedComment(id: string) {
-  const [row] = await getDb()
-    .select()
-    .from(schema.documentComments)
-    .where(eq(schema.documentComments.id, id));
-  return row;
+  const fixture =
+    await import("../server/lib/document-comment-mirror.test-fixture.js");
+  const comment = await fixture.storedComment(id);
+  if (!comment) throw new Error(`Comment ${id} isn't stored`);
+  return comment;
 }
 
 describe("document_comments migration", () => {
@@ -417,7 +417,7 @@ describe("listing comments by tab", () => {
         authorEmail: OWNER,
       });
     const { copyDocumentComments } =
-      await import("../server/lib/document-comment-mirror.js");
+      await import("../server/lib/document-comment-mirror.test-fixture.js");
     await copyDocumentComments(fixture.row);
 
     const listed = await as(() =>

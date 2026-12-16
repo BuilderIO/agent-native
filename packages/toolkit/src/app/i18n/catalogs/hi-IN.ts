@@ -3024,6 +3024,8 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.import.oneZip":
     "एक बार में एक ही ZIP या .skill फ़ाइल जोड़ें।",
   "settingsResources.skills.import.readFailed": "{{name}} पढ़ी नहीं जा सकी।",
+  "settingsResources.skills.import.timedOut":
+    "पढ़ने में बहुत देर लगी। फिर से कोशिश करें, या किसी एक स्किल के फ़ोल्डर का लिंक दें।",
   "settingsResources.skills.import.tooManyFiles":
     "ये {{files}} फ़ाइलें हैं, जो 300 फ़ाइलों की सीमा से ज़्यादा हैं।",
   "settingsResources.skills.import.tooLarge":
@@ -3924,6 +3926,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.chartPointLimitNewest":
     "{{total}} में से नवीनतम {{shown}} बिंदु दिखाए जा रहे हैं",
   "sqlDashboard.waterfallTotal": "कुल",
+  "sqlDashboard.subtotalLabel": "कुल",
   "sqlDashboard.waterfallSubtotal": "उप-योग",
   "sqlDashboard.waterfallIncrease": "वृद्धि",
   "sqlDashboard.waterfallDecrease": "कमी",
@@ -3940,6 +3943,11 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.rowsNotDrawnMissingEndpoint":
     "पंक्तियाँ नहीं बनाई गईं (स्रोत और लक्ष्य कॉलम नहीं): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "विवरण संक्षिप्त करें",
+  "sqlDashboard.columnConditionalFormat": "मान के अनुसार रंग",
+  "sqlDashboard.columnConditionalFormatOff": "बंद",
+  "sqlDashboard.columnConditionalFormatHigherBetter": "अधिक बेहतर है",
+  "sqlDashboard.columnConditionalFormatLowerBetter": "कम बेहतर है",
+  "sqlDashboard.columnConditionalFormatRules": "कस्टम नियम",
   "sqlDashboard.columnFormat": "प्रारूप",
   "sqlDashboard.columnFormatCurrency": "मुद्रा",
   "sqlDashboard.columnFormatDate": "तारीख",
@@ -3954,6 +3962,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.columnShow": '"{{name}}" दिखाएँ',
   "sqlDashboard.columnShowHidden": "छिपे हुए कॉलम दिखाएँ",
   "sqlDashboard.drilldownChartPoints": "चार्ट के बिंदु",
+  "sqlDashboard.metricShowRows": "इस संख्या का डेटा दिखाएँ",
   "sqlDashboard.drilldownNextPage": "चार्ट बिंदुओं का अगला पृष्ठ",
   "sqlDashboard.drilldownPageRange":
     "कुल {{total}} में से {{start}}–{{end}} दिखाए जा रहे हैं",

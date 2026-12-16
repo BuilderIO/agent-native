@@ -689,7 +689,7 @@ export default {
     uploadFile: "上傳檔案",
     googleSheetsExport: "Google Sheets 匯出",
     googleSheetsExportDescription:
-      "透過共用的 Google 連線將儀表板報告匯出至 Google Sheets。",
+      "將儀表板報告匯出至您自己 Google 雲端硬碟中的 Google Sheets。",
     connected: "已連線",
     googleSheets: "Google Sheets",
     open: "開啟",
@@ -1401,6 +1401,9 @@ export default {
     collapseDescription: "折疊說明",
     expandDescription: "展開說明",
     drilldownChartPoints: "圖表資料點",
+    drilldownMetricAggregateOnly:
+      "此卡片沒有記錄查詢，因此這裡顯示的是卡片本身查詢的結果。",
+    chartCsvIncomplete: "匯出不完整：查詢僅傳回部分列。",
     drilldownPreviousPage: "上一頁圖表資料點",
     drilldownNextPage: "下一頁圖表資料點",
     drilldownPageRange: "顯示第 {{start}}–{{end}} 項，共 {{total}} 項",

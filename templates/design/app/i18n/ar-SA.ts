@@ -134,11 +134,10 @@ export default {
     loadError: "تعذّر تحميل القائمة",
     retry: "إعادة المحاولة",
     steps: {
-      createDesign: "أنشئ تصميمك الأول",
-      useRealData: "استخدم بياناتك الحقيقية",
+      buildApp: "أنشئ تطبيقك الأول",
+      makeEdits: "أجرِ أولى تعديلاتك",
       shareFeedback: "شارك للحصول على ملاحظات",
       inviteTeammate: "ادعُ زميلًا",
-      saveTemplate: "احفظ تصميمًا كقالب",
     },
   },
   settings: {
@@ -1398,8 +1397,7 @@ export default {
       refreshedBuild:
         "تم تحديث {{name}}: {{landed}} تم تطبيقها، {{missed}} لم تُطبَّق",
       pending: "{{count}} معلّقة",
-      pendingHint:
-        "تعديلات على هذا الإطار لم تُضف إلى الكود بعد. أنشئها من قائمة الإنشاء.",
+      pendingHint: "تم التعديل على اللوحة. هذه التعديلات ليست في كود التطبيق.",
       codeChanged: "تغيّر الكود",
       codeChangedHint:
         "غيّر وكيل شيفرة هذا الإطار. افتحه في Interact أو حدّث نسخة اللوحة.",
@@ -1413,9 +1411,17 @@ export default {
       originWidth: "بعرض {{width}} بكسل",
       askAgent: "اسأل الوكيل",
       openInInteract: "فتح في Interact",
-      refreshFrame: "التحديث من التطبيق",
-      refreshFrameWarning:
-        "يستبدل هذا الإطار بالصفحة الحالية في التطبيق. قد تُفقد التعديلات التي أُجريت على نسخة اللوحة.",
+      buildFrame: "بناء هذا الإطار",
+      refreshKeep: "الاحتفاظ بتعديلاتي",
+      refreshReplace: "الاستبدال بالالتقاط الجديد",
+      refreshNew: "التقاط كإطار جديد",
+      replaceConfirmTitle: "إزالة تعديلاتك على هذا الإطار؟",
+      replaceConfirmDescription:
+        "سيؤدي الاستبدال بالالتقاط الجديد إلى تجاهل التعديلات التي أجريتها هنا. لا يمكن التراجع عن ذلك.",
+      refreshReplaceAction: "استبدال",
+      refreshUnplaced: "تعذّر نقل بعض تعديلات {{name}}. يقوم الوكيل بتطبيقها.",
+      refreshUnplacedPrompt:
+        "تعذّر تطبيق هذه التعديلات على الالتقاط الجديد عند تحديث {{name}}. طبّق كل تعديل على ذلك الإطار باستخدام edit-design، ثم أخبرني بما فعلته:\n{{edits}}",
       deleteFrame: "حذف الإطار",
       captured: "تم الالتقاط إلى اللوحة باسم {{name}}",
       showOnCanvas: "إظهار على اللوحة",
@@ -1756,20 +1762,23 @@ export default {
       justThisOneFailed: "تعذّر تغيير هذا الإعداد",
       run: "بناء التغييرات",
       finished: "اكتمل البناء",
+      nothingToBuild: "لا توجد تغييرات معلقة للبناء",
       result:
         "{{landed}} تم تطبيقها، {{missed}} لم تُطبَّق، {{waiting}} بانتظار التحديث",
       files: "الملفات المتغيرة: {{files}}",
       filesUnknown: "الملفات التي تغيرت غير معروفة",
-      statusLanded: "تم التطبيق",
-      statusMissed: "لم يصل",
-      statusSent: "بانتظار التحديث",
+      statusLanded: "في الكود",
+      statusMissed: "غير موجود",
+      statusSent: "أُرسل",
+      statusNotSent: "لم يُرسل",
       statusFailed: "لم يُطبَّق",
-      switchTitle: "المغادرة مع تغييرات غير مبنية؟",
-      switchDescription: "التغييرات التي ليست في كود التطبيق بعد: {{count}}.",
-      stay: "البقاء",
       discard: "تجاهل",
-      textFromData: "هذا النص يأتي من البيانات. اطلب من الوكيل تغييره.",
-      askAgent: "اسأل الوكيل",
+      checkAppTitle: "إعادة محاولة هذا التغيير؟",
+      checkAppDescription:
+        "قد يكون Builder ما زال يطبّق هذا التغيير. تحقّق من التطبيق أولاً.",
+      checkAppCancel: "إلغاء",
+      textFromData:
+        "هذا النص يأتي من البيانات. سيغيّره Build حيث تُعرَّف هذه البيانات.",
     },
     signUpToSave: "سجل",
     signUpToSaveDescription:
@@ -1810,6 +1819,10 @@ export default {
       askAgent: "اسأل الوكيل",
       more: "أدوات أخرى",
       options: "خيارات {{tool}}",
+    },
+    orgAutoSwitch: {
+      switched: "تم التبديل إلى {{org}}",
+      failed: "تعذّر تبديل المؤسسة",
     },
     toolHint: {
       done: "تم",
@@ -2630,6 +2643,8 @@ export default {
     decideDescription: "استخدم الحكم واستمر.",
   },
   promptDialog: {
+    experiment: "استكشاف",
+    experimentHint: "استكشف تخطيطات وتفاعلات أكثر جرأة مع الالتزام بمتطلباتك.",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets منتقي الصور",
     loadingAssetsPicker: "تحميل منتقي Assets",

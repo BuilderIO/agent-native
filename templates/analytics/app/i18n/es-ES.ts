@@ -748,7 +748,7 @@ export default {
     uploadFile: "Subir archivo",
     googleSheetsExport: "Exportación a Google Sheets",
     googleSheetsExportDescription:
-      "Exporte informes del panel a Google Sheets mediante una conexión de Google compartida.",
+      "Exporte informes del panel a Google Sheets en su propio Google Drive.",
     connected: "Conectado",
     googleSheets: "Google Sheets",
     open: "Abierto",
@@ -1407,6 +1407,10 @@ export default {
     collapseDescription: "Contraer descripción",
     expandDescription: "Ampliar descripción",
     drilldownChartPoints: "Puntos del gráfico",
+    drilldownMetricAggregateOnly:
+      "Este mosaico no tiene una consulta de registros, así que aquí se muestra el resultado de su propia consulta.",
+    chartCsvIncomplete:
+      "Exportación incompleta: la consulta devolvió solo parte de sus filas.",
     drilldownPreviousPage: "Página anterior de puntos del gráfico",
     drilldownNextPage: "Página siguiente de puntos del gráfico",
     drilldownPageRange: "Mostrando {{start}}–{{end}} de {{total}}",

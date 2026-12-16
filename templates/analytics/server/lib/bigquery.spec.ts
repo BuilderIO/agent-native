@@ -1695,7 +1695,7 @@ describe("runQuery cancellation", () => {
     vi.stubGlobal("fetch", fetchMock);
 
     await runQuery("SELECT CURRENT_DATE() AS day");
-    vi.setSystemTime(new Date("2026-09-08T18:00:00Z"));
+    vi.setSystemTime(new Date("2026-09-08T10:30:00Z"));
     const second = await runQuery("SELECT CURRENT_DATE() AS day");
 
     expect(fetchMock).toHaveBeenCalledTimes(2);
@@ -1915,7 +1915,7 @@ describe("runQuery cancellation", () => {
       vi.stubGlobal("fetch", fetchMock);
 
       await runQuery(sql);
-      vi.setSystemTime(new Date("2026-09-08T18:00:00Z"));
+      vi.setSystemTime(new Date("2026-09-08T10:30:00Z"));
       await expect(runQuery(sql)).resolves.toMatchObject({ cached: true });
       expect(fetchMock).toHaveBeenCalledTimes(2);
       expect(
@@ -2197,7 +2197,7 @@ describe("runQuery cancellation", () => {
     const sql = "SELECT 1 AS app_cache_metadata";
 
     await runQuery(sql);
-    vi.setSystemTime(new Date("2026-10-14T13:00:00Z"));
+    vi.setSystemTime(new Date("2026-10-14T12:30:00Z"));
     const l1Hit = await runQuery(sql);
     // A newer generation drops the in-process copy, so the next read comes
     // from the shared database row.
@@ -2341,7 +2341,7 @@ describe("runQuery cancellation", () => {
       entry.createdAt = "2026-10-13T08:30:00.000Z";
       entry.generation++;
     }
-    vi.setSystemTime(new Date("2026-10-14T18:00:00Z"));
+    vi.setSystemTime(new Date("2026-10-14T12:30:00Z"));
 
     await expect(runQuery(sql)).resolves.toMatchObject({
       cached: true,

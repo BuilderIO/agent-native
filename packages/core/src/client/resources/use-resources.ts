@@ -453,13 +453,27 @@ export function useUpdateResource() {
   });
 }
 
-export function useDeleteResource(opts?: { trashSkill?: boolean }) {
+/**
+ * Deletes one resource by id. `skillFolder` deletes a skill with every file in
+ * its folder when the id is its `SKILL.md`, and `trashSkill` moves the same
+ * files to Trash instead.
+ */
+export function useDeleteResource(opts?: {
+  trashSkill?: boolean;
+  skillFolder?: boolean;
+}) {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (id: string) => {
       const res = await fetch(
         agentNativePath(
-          `/_agent-native/resources/${id}${opts?.trashSkill ? "?trashSkill=true" : ""}`,
+          `/_agent-native/resources/${id}${
+            opts?.trashSkill
+              ? "?trashSkill=true"
+              : opts?.skillFolder
+                ? "?skillFolder=true"
+                : ""
+          }`,
         ),
         {
           method: "DELETE",
@@ -521,6 +535,14 @@ export function useExportResourcePack() {
   });
 }
 
+// A gateway's own error page carries no message, and HTTP/2 sends no status
+// text, so name the status. The Add skill box words a 504 itself.
+export function skillImportFailure(
+  res: Pick<Response, "status" | "statusText">,
+): string {
+  return `Skill import failed (HTTP ${res.status}${res.statusText ? ` ${res.statusText}` : ""}).`;
+}
+
 async function postSkillImport<T>(body: SkillImportRequest): Promise<T> {
   const res = await fetch(
     agentNativePath("/_agent-native/resources/skills-import"),
@@ -531,10 +553,7 @@ async function postSkillImport<T>(body: SkillImportRequest): Promise<T> {
     },
   );
   if (!res.ok) {
-    throw await resourceWriteError(
-      res,
-      `Skill import failed: ${res.statusText}`,
-    );
+    throw await resourceWriteError(res, skillImportFailure(res));
   }
   return res.json() as Promise<T>;
 }

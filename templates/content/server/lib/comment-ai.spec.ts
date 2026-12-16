@@ -67,7 +67,9 @@ beforeAll(async () => {
 
 beforeEach(async () => {
   await getDb().delete(schema.commentAiRequests);
-  await getDb().delete(schema.documentComments);
+  const { clearComments } =
+    await import("./document-comment-mirror.test-fixture.js");
+  await clearComments();
   await getDb().delete(schema.documents);
 
   const now = new Date().toISOString();

@@ -3047,6 +3047,8 @@ const messages: ToolkitAgentChatTranslation = {
     "ZIP 또는 .skill 파일은 한 번에 하나씩 추가하세요.",
   "settingsResources.skills.import.readFailed":
     "{{name}}을(를) 읽지 못했습니다.",
+  "settingsResources.skills.import.timedOut":
+    "읽는 데 시간이 너무 오래 걸렸습니다. 다시 시도하거나 스킬 하나의 폴더 링크를 붙여 넣으세요.",
   "settingsResources.skills.import.tooManyFiles":
     "파일이 {{files}}개로, 최대 300개를 넘습니다.",
   "settingsResources.skills.import.tooLarge":
@@ -3943,6 +3945,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.chartPointLimitNewest":
     "{{total}}개 중 최신 {{shown}}개 포인트 표시 중",
   "sqlDashboard.waterfallTotal": "합계",
+  "sqlDashboard.subtotalLabel": "합계",
   "sqlDashboard.waterfallSubtotal": "소계",
   "sqlDashboard.waterfallIncrease": "증가",
   "sqlDashboard.waterfallDecrease": "감소",
@@ -3959,6 +3962,11 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.rowsNotDrawnMissingEndpoint":
     "그려지지 않은 행(소스 및 대상 열 없음): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "설명 접기",
+  "sqlDashboard.columnConditionalFormat": "값에 따라 색상 지정",
+  "sqlDashboard.columnConditionalFormatOff": "끄기",
+  "sqlDashboard.columnConditionalFormatHigherBetter": "높을수록 좋음",
+  "sqlDashboard.columnConditionalFormatLowerBetter": "낮을수록 좋음",
+  "sqlDashboard.columnConditionalFormatRules": "사용자 지정 규칙",
   "sqlDashboard.columnFormat": "형식",
   "sqlDashboard.columnFormatCurrency": "통화",
   "sqlDashboard.columnFormatDate": "날짜",
@@ -3973,6 +3981,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.columnShow": '"{{name}}" 표시',
   "sqlDashboard.columnShowHidden": "숨긴 열 표시",
   "sqlDashboard.drilldownChartPoints": "차트 데이터 포인트",
+  "sqlDashboard.metricShowRows": "이 숫자의 데이터 보기",
   "sqlDashboard.drilldownNextPage": "차트 데이터 포인트 다음 페이지",
   "sqlDashboard.drilldownPageRange":
     "총 {{total}}개 중 {{start}}–{{end}}개 표시",

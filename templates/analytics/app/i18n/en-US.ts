@@ -963,6 +963,10 @@ export default {
     collapseDescription: "Collapse description",
     expandDescription: "Expand description",
     drilldownChartPoints: "Chart points",
+    drilldownMetricAggregateOnly:
+      "This tile has no record query, so this shows the tile's own query result.",
+    chartCsvIncomplete:
+      "Incomplete export: the query returned only part of its rows.",
     drilldownPreviousPage: "Previous page of chart points",
     drilldownNextPage: "Next page of chart points",
     drilldownPageRange: "Showing {{start}}–{{end}} of {{total}}",
@@ -1364,7 +1368,7 @@ export default {
     uploadFile: "Upload file",
     googleSheetsExport: "Google Sheets export",
     googleSheetsExportDescription:
-      "Export dashboard reports to Google Sheets through a shared Google connection.",
+      "Export dashboard reports to Google Sheets in your own Google Drive.",
     connected: "Connected",
     googleSheets: "Google Sheets",
     open: "Open",

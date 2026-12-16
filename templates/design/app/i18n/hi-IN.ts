@@ -135,11 +135,10 @@ export default {
     loadError: "चेकलिस्ट लोड नहीं हो सकी",
     retry: "फिर कोशिश करें",
     steps: {
-      createDesign: "अपना पहला डिज़ाइन बनाएँ",
-      useRealData: "अपना असली डेटा इस्तेमाल करें",
+      buildApp: "अपना पहला ऐप बनाएं",
+      makeEdits: "अपने पहले संपादन करें",
       shareFeedback: "फ़ीडबैक के लिए शेयर करें",
       inviteTeammate: "टीम के किसी सदस्य को आमंत्रित करें",
-      saveTemplate: "डिज़ाइन को टेम्पलेट के रूप में सेव करें",
     },
   },
   settings: {
@@ -1379,7 +1378,7 @@ export default {
       refreshed: "{{name}} को ऐप से रीफ़्रेश किया गया",
       refreshedBuild: "{{name}} रीफ़्रेश हुआ: {{landed}} लागू हुए, {{missed}} छूटे",
       pending: "{{count}} लंबित",
-      pendingHint: "इस फ़्रेम के बदलाव जो अभी कोड में नहीं हैं। उन्हें Build मेनू से बनाएँ।",
+      pendingHint: "कैनवास पर संपादित। ये संपादन ऐप के कोड में नहीं हैं।",
       codeChanged: "कोड बदला",
       codeChangedHint:
         "एजेंट ने इस फ़्रेम का कोड बदल दिया। इसे Interact में खोलें या कैनवास कॉपी रीफ़्रेश करें।",
@@ -1393,9 +1392,18 @@ export default {
       originWidth: "{{width}} px चौड़ा",
       askAgent: "एजेंट से पूछें",
       openInInteract: "Interact में खोलें",
-      refreshFrame: "ऐप से रीफ़्रेश करें",
-      refreshFrameWarning:
-        "यह फ़्रेम ऐप के मौजूदा पेज से बदल जाएगा। कैनवास कॉपी में किए गए संपादन खो सकते हैं।",
+      buildFrame: "इस फ़्रेम को बनाएं",
+      refreshKeep: "मेरे संपादन रखें",
+      refreshReplace: "नए कैप्चर से बदलें",
+      refreshNew: "नए फ़्रेम के रूप में कैप्चर करें",
+      replaceConfirmTitle: "इस फ़्रेम पर आपके संपादन हटाएँ?",
+      replaceConfirmDescription:
+        "नए कैप्चर से बदलने पर यहाँ किए गए संपादन हट जाएँगे। इसे पूर्ववत नहीं किया जा सकता।",
+      refreshReplaceAction: "बदलें",
+      refreshUnplaced:
+        "{{name}} के कुछ संपादन आगे नहीं लाए जा सके। एजेंट उन्हें लगा रहा है।",
+      refreshUnplacedPrompt:
+        "{{name}} को रीफ़्रेश करने पर ये संपादन नए कैप्चर पर नहीं लग सके। edit-design से हर संपादन उस फ़्रेम पर लगाएँ, फिर बताएँ कि आपने क्या किया:\n{{edits}}",
       deleteFrame: "फ़्रेम हटाएँ",
       captured: "{{name}} नाम से कैनवास पर कैप्चर किया गया",
       showOnCanvas: "कैनवास पर दिखाएँ",
@@ -1739,20 +1747,23 @@ export default {
       justThisOneFailed: "यह सेटिंग बदली नहीं जा सकी",
       run: "बदलाव बिल्ड करें",
       finished: "बिल्ड पूरा हुआ",
+      nothingToBuild: "बनाने के लिए कोई बदलाव लंबित नहीं है",
       result:
         "{{landed}} लागू हुए, {{missed}} छूटे, {{waiting}} रीफ़्रेश की प्रतीक्षा में",
       files: "बदली गई फ़ाइलें: {{files}}",
       filesUnknown: "कौन-सी फ़ाइलें बदलीं, यह पता नहीं है",
-      statusLanded: "लागू हुआ",
-      statusMissed: "पहुँचा नहीं",
-      statusSent: "रीफ़्रेश की प्रतीक्षा में",
+      statusLanded: "कोड में",
+      statusMissed: "नहीं मिला",
+      statusSent: "भेजा गया",
+      statusNotSent: "नहीं भेजा गया",
       statusFailed: "लागू नहीं हुआ",
-      switchTitle: "बिना बिल्ड किए बदलावों के साथ छोड़ें?",
-      switchDescription: "ऐप के कोड में अभी न आए बदलाव: {{count}}।",
-      stay: "रुकें",
       discard: "छोड़ें",
-      textFromData: "यह टेक्स्ट डेटा से आता है। इसे बदलने के लिए एजेंट से कहें।",
-      askAgent: "एजेंट से पूछें",
+      checkAppTitle: "इस बदलाव को फिर से आज़माएँ?",
+      checkAppDescription:
+        "Builder अभी भी यह बदलाव लागू कर रहा हो सकता है। पहले ऐप देखें।",
+      checkAppCancel: "रद्द करें",
+      textFromData:
+        "यह टेक्स्ट डेटा से आता है। Build इसे वहीं बदलेगा जहाँ यह डेटा परिभाषित है।",
     },
     signUpToSave: "साइन अप करें",
     signUpToSaveDescription:
@@ -1794,6 +1805,10 @@ export default {
       askAgent: "एजेंट से पूछें",
       more: "अन्य टूल",
       options: "{{tool}} विकल्प",
+    },
+    orgAutoSwitch: {
+      switched: "{{org}} पर स्विच किया गया",
+      failed: "संगठन नहीं बदला जा सका",
     },
     toolHint: {
       done: "हो गया",
@@ -2590,6 +2605,8 @@ export default {
     decideDescription: "निर्णय लेकर आगे बढ़ें।",
   },
   promptDialog: {
+    experiment: "नए विकल्प",
+    experimentHint: "अपने निर्देशों के मुताबिक कुछ अलग लेआउट और इंटरैक्शन आज़माएँ।",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets छवि पिकर",
     loadingAssetsPicker: "Assets पिकर लोड हो रहा है",

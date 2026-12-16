@@ -1254,6 +1254,9 @@ const messages = {
     clear: "फ़िल्टर हटाएँ",
   },
   libraryGrid: {
+    addToSpace: "स्पेस में जोड़ें",
+    addedToSpace: "स्पेस में जोड़े गए ({{count}})",
+    addToSpaceFailed: "स्पेस में नहीं जोड़े जा सके ({{count}})",
     spaceRoot: "स्पेस रूट",
     libraryRoot: "लाइब्रेरी रूट",
     engagement: "एंगेजमेंट",
@@ -1476,6 +1479,7 @@ const messages = {
     transcript: "प्रतिलेख",
     comment: "टिप्पणी",
     titleOrDescription: "शीर्षक या विवरण",
+    meaning: "अर्थ से संबंधित",
     matchAt: "वीडियो में {{time}} पर मिलान",
   },
   organizationSwitcher: {

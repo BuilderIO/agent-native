@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import {
   getWorkspaceConnectionProvider,
+  isOwnerBoundOAuthProvider,
   listWorkspaceConnectionProviders,
   type WorkspaceConnectionCapability,
   type WorkspaceConnectionProvider,
@@ -693,6 +694,19 @@ async function filterWorkspaceConnectionsForUser(
       (connection): connection is SerializedWorkspaceConnection =>
         connection !== null,
     ),
+  );
+}
+
+// Another member's grant of an owner-bound OAuth provider stays theirs even
+// when shared with the org: using it would act as them.
+function usableByCaller(
+  connection: SerializedWorkspaceConnection,
+  scope: ReturnType<typeof requireWorkspaceConnectionScope>,
+): boolean {
+  return (
+    !isOwnerBoundOAuthProvider(connection.provider) ||
+    connection.config.credentialMode !== "oauth" ||
+    connection.ownerEmail.trim().toLowerCase() === scope.ownerEmail
   );
 }
 
@@ -1604,10 +1618,9 @@ export async function resolveWorkspaceConnectionForApp({
     includeDisabled:
       includeDisabled || Boolean(normalizedConnectionId || normalizedAccountId),
   });
-  const userConnections = await filterWorkspaceConnectionsForUser(
-    requestedConnections,
-    scope,
-  );
+  const userConnections = (
+    await filterWorkspaceConnectionsForUser(requestedConnections, scope)
+  ).filter((connection) => usableByCaller(connection, scope));
   const normalizedConnectionOwnerEmail = connectionOwnerEmail
     ?.trim()
     .toLowerCase();
@@ -1747,10 +1760,9 @@ export async function resolveWorkspaceConnectionsForApp({
     provider,
     includeDisabled,
   });
-  const userConnections = await filterWorkspaceConnectionsForUser(
-    requestedConnections,
-    scope,
-  );
+  const userConnections = (
+    await filterWorkspaceConnectionsForUser(requestedConnections, scope)
+  ).filter((connection) => usableByCaller(connection, scope));
   const grants = await listWorkspaceConnectionGrants({
     provider,
     appId: normalizedAppId,

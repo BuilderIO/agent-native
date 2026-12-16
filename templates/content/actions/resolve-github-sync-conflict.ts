@@ -32,12 +32,13 @@ const resolveGitHubSyncConflictOutput = z.object({
   databaseDocumentId: z.string(),
   syncState: z.enum(["unchanged", "synced", "partial", "busy", "error"]),
   applied: z.boolean(),
+  pageStatus: z.enum(["synced", "taking-file", "conflicted", "not-linked"]),
   summary: z.string(),
 });
 
 export default defineAction({
   description:
-    "Resolve a GitHub sync conflict on a page by taking the file's version from GitHub: the page's text, title and columns become the file's, dropping the edits that overlapped the push. The page's earlier text and title stay in its History; earlier column values don't. `applied` is false when a sync already running kept this one from taking the file, which the next sync then does.",
+    "Resolve a GitHub sync conflict on a page by taking the file's version from GitHub: the page's text, title and columns become the file's, dropping the edits that overlapped the push. The page's earlier text and title stay in its History; earlier column values don't. `applied` is false when a sync already running kept this one from taking the file, which the next sync then does. `pageStatus` is the page's state afterwards: `synced` when it took the file, `taking-file` while it waits for the next sync, `conflicted` when someone edited the page after the request (those edits stay, nothing is taken, and the page is held for a new choice; asking again on a waiting page keeps the first request's time), or `not-linked` when the file left the folder first.",
   mcpTool: "search",
   mcpAnnotations: {
     readOnlyHint: false,
@@ -76,7 +77,8 @@ export default defineAction({
       await waitForGitHubSync(taken.sourceId, Date.now() + SYNC_BUDGET_MS);
       sync = await syncNow();
     }
-    const applied = (await readGitHubRowStatus(documentId)) === "synced";
+    const pageStatus = await readGitHubRowStatus(documentId);
+    const applied = pageStatus === "synced";
     await writeAppState("refresh-signal", { ts: Date.now() }).catch(
       (error: unknown) => {
         console.warn(
@@ -90,11 +92,16 @@ export default defineAction({
       databaseDocumentId: taken.databaseDocumentId,
       syncState: sync.state,
       applied,
+      pageStatus,
       summary: applied
         ? `The page took GitHub's version. ${githubSyncSummary("The collection", sync)}`
-        : sync.state === "busy"
-          ? "The page takes GitHub's version when the sync already running finishes."
-          : `The page takes GitHub's version at the next sync, since this one didn't get to it. ${githubSyncSummary("The collection", sync)}`,
+        : pageStatus === "conflicted"
+          ? "Someone edited the page after the request, so it kept those edits and took nothing from GitHub. It's held until someone chooses again."
+          : pageStatus === "not-linked"
+            ? "The page is no longer linked to a file in the GitHub folder, so there was nothing to take."
+            : sync.state === "busy"
+              ? "The page takes GitHub's version when the sync already running finishes."
+              : `The page takes GitHub's version at the next sync, since this one didn't get to it. ${githubSyncSummary("The collection", sync)}`,
     };
   },
   changeResource: (_input, result) =>

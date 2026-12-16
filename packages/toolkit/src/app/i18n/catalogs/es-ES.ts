@@ -3276,6 +3276,8 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.import.oneZip":
     "Añade un solo archivo ZIP o .skill cada vez.",
   "settingsResources.skills.import.readFailed": "No se pudo leer {{name}}.",
+  "settingsResources.skills.import.timedOut":
+    "La lectura tardó demasiado. Vuelve a intentarlo o enlaza la carpeta de una sola habilidad.",
   "settingsResources.skills.import.tooManyFiles":
     "Son {{files}} archivos, más del límite de 300.",
   "settingsResources.skills.import.tooLarge":
@@ -4248,6 +4250,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.chartPointLimitNewest":
     "Se muestran los {{shown}} puntos más recientes de {{total}}",
   "sqlDashboard.waterfallTotal": "Total",
+  "sqlDashboard.subtotalLabel": "Total",
   "sqlDashboard.waterfallSubtotal": "Subtotal",
   "sqlDashboard.waterfallIncrease": "Aumento",
   "sqlDashboard.waterfallDecrease": "Disminución",
@@ -4264,6 +4267,11 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.rowsNotDrawnMissingEndpoint":
     "Filas sin dibujar (sin columnas de origen y destino): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "Contraer descripción",
+  "sqlDashboard.columnConditionalFormat": "Colorear según el valor",
+  "sqlDashboard.columnConditionalFormatOff": "Desactivado",
+  "sqlDashboard.columnConditionalFormatHigherBetter": "Más alto es mejor",
+  "sqlDashboard.columnConditionalFormatLowerBetter": "Más bajo es mejor",
+  "sqlDashboard.columnConditionalFormatRules": "Reglas personalizadas",
   "sqlDashboard.columnFormat": "Formato",
   "sqlDashboard.columnFormatCurrency": "Moneda",
   "sqlDashboard.columnFormatDate": "Fecha",
@@ -4278,6 +4286,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.columnShow": 'Mostrar "{{name}}"',
   "sqlDashboard.columnShowHidden": "Mostrar columnas ocultas",
   "sqlDashboard.drilldownChartPoints": "Puntos del gráfico",
+  "sqlDashboard.metricShowRows": "Mostrar los datos de este número",
   "sqlDashboard.drilldownNextPage": "Página siguiente de puntos del gráfico",
   "sqlDashboard.drilldownPageRange": "Mostrando {{start}}–{{end}} de {{total}}",
   "sqlDashboard.drilldownPreviousPage": "Página anterior de puntos del gráfico",

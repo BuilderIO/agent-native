@@ -1685,10 +1685,9 @@ export function useEditorActiveScreenAndGeometry({
 
   // Resolve the design-level source type + capability map so the inspector can
   // gate the real-app affordances (jump-to-source, prop write-back).
-  const activeCanvasSourceType = resolveOverviewScreenSourceType(
-    activeOverviewScreen,
-    designSourceType,
-  );
+  const activeCanvasSourceType = activeOverviewScreen
+    ? resolveOverviewScreenSourceType(activeOverviewScreen, designSourceType)
+    : "inline";
 
   const handleZoomIn = useCallback(() => {
     trace("tool", "zoom-in", {});

@@ -1,6 +1,144 @@
 import type { PluralLocaleMessages } from "./en-US";
 
 const esES = {
+  guides: {
+    mods: "Mods",
+    appTitle: "Usa tu primera aplicación de escritorio",
+    appIntro:
+      "Prueba FigCraft en un Mac con chip de Apple. Puedes dibujar y guardar sin conectar un proveedor de IA.",
+    install: "Instala Agent-Native",
+    installBody:
+      "Abre el DMG, arrastra Agent-Native a Aplicaciones y ábrelo desde allí. Para omitir la configuración, elige Set up later y luego Start without an agent.",
+    open: "Abre FigCraft",
+    openBody:
+      "Busca FigCraft en App Store y pulsa Get. Ábrelo en My Apps, crea un archivo y dibuja un rectángulo.",
+    save: "Guarda y vuelve a abrir",
+    saveBody:
+      "Pulsa ⌘S, elige una carpeta y confirma con Guardar. Si cancelas, vuelve a pulsar ⌘S. Cierra el archivo y comprueba el dibujo con File → Open.",
+    modTitle: "Personaliza una app con mods",
+    modIntro:
+      "Un mod modifica la propia aplicación. Prueba Squarer controls en T3 Code sin iniciar sesión.",
+    review: "Revisa el cambio",
+    reviewBody:
+      "En Mod Store, pulsa Refresh y luego Get junto a Squarer controls. Abre View code para ver qué estilos cambiarán.",
+    preview: "Genera una vista previa",
+    previewBody:
+      "Elige Build preview. La primera compilación puede requerir pnpm y unos 6 GB libres. Si cancelas, vuelve a la revisión e inténtalo de nuevo. Fíjate en las esquinas menos redondeadas de New thread.",
+    keep: "Conserva o deshaz",
+    keepBody:
+      "Pulsa Keep y vuelve a abrir T3 Code desde My Apps. Para recuperar el aspecto anterior, abre Mods, elige Roll back y confirma.",
+    custom: "Crea tu propio mod",
+    customBody:
+      "En una aplicación compatible, elige Make your own mod y describe el cambio. Conecta la IA con Connect AI antes de enviar. Si falta una herramienta, sigue las instrucciones del proveedor y pulsa Retry. Revisa los cambios antes de conservarlos.",
+  },
+  store: {
+    storeName: "Tienda",
+    discover: "Descubrir",
+    appsAndMods: "Apps y mods",
+    seeAllMods: "Ver todos los mods",
+    seeAll: "Ver todo",
+    featured: "Apps destacadas",
+    creative: "Herramientas creativas",
+    communication: "Comunicación",
+    data: "Datos y análisis",
+    productivity: "Productividad",
+    develop: "Desarrollo",
+    modsShelf: "Mods gratis",
+    title: "Apps que se adaptan a ti.",
+    tagline:
+      "Empieza con apps gratuitas de código abierto. Instala mods de la comunidad o dile a tu agente qué cambiar.",
+    demo: "Instala dos mods en FigCraft y pide a Claude una herramienta para editar solo el texto.",
+    steps:
+      "Una tienda llena de apps gratuitas que puedes personalizar sin límites.",
+    start:
+      "Organiza tu correo, planifica la semana, programa o dibuja un diseño.",
+    browseAll: "Ver todas las aplicaciones",
+    mods: "Mods gratuitos",
+    create: "Crea tu propia aplicación.",
+    framework:
+      "Con el framework de Agent-Native, personas y agentes usan las mismas herramientas y datos para personalizar la aplicación juntos.",
+    build: "Empieza a crear",
+    download: "Descargar para macOS",
+    browse: "Explorar aplicaciones",
+    apps: "Aplicaciones",
+    intro: "Explora apps gratuitas de código abierto.",
+    search: "Buscar aplicaciones",
+    results: "Resultados",
+    more: "Más aplicaciones",
+    clear: "Borrar búsqueda",
+    make: "Crea una aplicación con el framework",
+    templates: "Empieza con una plantilla funcional",
+    begin: "Primeros pasos",
+    all: "Todas las aplicaciones",
+    get: "Descargar Agent-Native",
+    source: "Ver código fuente",
+    concept: "Vista conceptual",
+    explore: "Más por descubrir",
+    open: "Abrir {{app}}",
+    desktop: "Vista previa de escritorio",
+    web: "Aplicación web",
+    project: "Proyecto original",
+    pause: "Pausar demo de {{app}}",
+    play: "Reproducir demo de {{app}}",
+    view: "Ver app",
+    promptTitle: "Describe un cambio y mira el resultado.",
+    promptBody:
+      "Dile a tu agente lo que quieres con tus propias palabras y observa cómo modifica la app.",
+    selectionTitle: "Un agente para todas tus apps.",
+    selectionBody:
+      "Menciona a @Claude en FigCraft para cambiar el cartel y añadirlo a tu presentación sin exportar archivos.",
+    installTitle: "Elige tus mods e instálalos juntos.",
+    installBody:
+      "Añade a T3 Code una barra lateral sencilla y una bandeja de chats pendientes en una sola instalación.",
+    sidebarMod: "Fija chats y detecta respuestas de un vistazo.",
+    pickerMod: "Señala al agente qué elemento de la página debe cambiar.",
+    cornersMod: "Redondea menos las esquinas de botones y campos.",
+    scrollMod: "Agarra las barras de desplazamiento con facilidad.",
+    summaries: {
+      mail: "Organiza el correo, resume conversaciones y redacta respuestas.",
+      calendar: "Organiza reuniones y reserva tiempo para concentrarte.",
+      chat: "Sigue canales y responde en hilos.",
+      "super-productivity": "Planifica tareas y registra tu tiempo.",
+      readest: "Lee libros digitales, subraya y toma notas.",
+      marimo: "Explora datos en un cuaderno reactivo de Python.",
+      drawdb: "Diseña tablas de bases de datos y genera SQL.",
+      figcraft: "Diseña interfaces y prototipos interactivos.",
+      photocraft: "Edita fotos, máscaras y archivos PSD con capas.",
+      vectorcraft: "Dibuja vectores y ajusta trazados.",
+      filmcraft: "Monta vídeos y ajusta color y sonido.",
+      lightcraft: "Revela fotos RAW y ajusta luz y color.",
+      pdfcraft: "Lee, organiza y protege PDF.",
+      effectcraft: "Crea gráficos animados y efectos visuales.",
+      designcraft: "Maqueta páginas para impresión.",
+      wordcraft: "Redacta y formatea documentos.",
+      soundcraft: "Graba y edita audio.",
+      deckcraft: "Crea presentaciones.",
+      cadcraft: "Traza planos técnicos.",
+      gridcraft: "Organiza datos y fórmulas en hojas de cálculo.",
+      texturecraft: "Pinta texturas sobre modelos 3D.",
+      materialcraft: "Crea materiales procedurales en 3D.",
+      solidcraft: "Modela piezas 3D paramétricas.",
+      notecraft:
+        "Importa OneNote. Los cambios se pierden al cerrar la pestaña.",
+      mailcraft:
+        "Explora correo, calendarios y contactos de muestra sin conexión.",
+      artcraft: "Crea imágenes y vídeos con IA.",
+      anicraft: "Anima vectores 2D.",
+      fontcraft: "Compara y organiza fuentes.",
+      loopcraft: "Programa ritmos y arregla canciones.",
+      stencilcraft: "Diseña plantillas de corte.",
+      opencode: "Escribe y edita código con el modelo de IA que elijas.",
+      t3: "Gestiona agentes de programación y proyectos.",
+      excalidraw: "Dibuja en una pizarra compartida.",
+      mermaid: "Convierte texto en diagramas de flujo y secuencia.",
+      squoosh: "Comprime imágenes y compara la calidad.",
+      jsoncrack: "Explora JSON como gráfico interactivo.",
+      stackedit: "Escribe Markdown con vista previa en vivo.",
+      svgedit: "Dibuja iconos y edita SVG.",
+      jspaint: "Pinta con pinceles de píxeles clásicos.",
+      graphviz: "Renderiza grafos DOT y exporta diagramas.",
+    },
+  },
   siteContent: {
     recipeWhen: "Cuándo",
     howOften: "Con qué frecuencia",
@@ -585,7 +723,7 @@ const esES = {
       body: "El agente y la UI comparten las mismas capacidades. Usa tu propio LLM y despliega donde quieras.",
     },
     footer: {
-      tagline: "El framework de aplicaciones agentic.",
+      tagline: "Apps que se adaptan a ti.",
       framework: "Framework",
       ecosystem: "Ecosistema",
       community: "Comunidad",
@@ -2283,10 +2421,16 @@ const esES = {
   },
   downloadPage: {
     title: "Descargar Agent-Native",
-    body: "Prueba apps agénticas para reuniones, diseño, presentaciones, datos, programación, correo y más, todo en una sola app de escritorio.",
+    body: "Disponible para Mac con chip de Apple. Apúntate a la lista de espera de Windows o Linux para recibir un correo cuando tu versión esté disponible.",
+    bodyWithIntel:
+      "Disponible para Mac con chip de Apple o Intel. Apúntate a la lista de espera de Windows o Linux para recibir un correo cuando tu versión esté disponible.",
+    joined:
+      "Ya estás en la lista. Te avisaremos por correo cuando esté disponible.",
     openDesktop: "Abrir Agent-Native",
     downloadInstaller: "Descargar instalador",
     downloadStarted: "Descarga iniciada",
+    installMac:
+      "Abre el archivo .dmg descargado, arrastra Agent-Native a Aplicaciones y ábrelo desde allí.",
     downloadAgain: "¿No funcionó? Intenta descargar de nuevo",
     loadError: "No se pudo cargar el instalador de escritorio más reciente.",
     mountError:
@@ -2304,6 +2448,7 @@ const esES = {
     platforms: {
       mac: {
         primary: "Descargar para Apple Silicon",
+        primaryIntel: "Descargar para Intel",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
       },

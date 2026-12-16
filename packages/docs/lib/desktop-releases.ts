@@ -206,6 +206,78 @@ async function findLatestDesktopRelease(
   return best;
 }
 
+export function parsePinnedDesktopReleaseTag(
+  assetName: string,
+  channel: DesktopReleaseChannel,
+): string | null {
+  const match =
+    channel === "nightly"
+      ? /(\d+\.\d+\.\d+-nightly(?:[.+-][A-Za-z0-9.-]+)?)/i.exec(assetName)
+      : /(\d+\.\d+\.\d+)-/.exec(assetName);
+  const version = match?.[1];
+  return version ? `v${version}` : null;
+}
+
+const pinnedReleaseCache = new Map<string, GhRelease>();
+
+async function fetchReleaseByTag(tag: string): Promise<GhRelease | null> {
+  const cached = pinnedReleaseCache.get(tag);
+  if (cached) return cached;
+  const res = await fetch(
+    `${RELEASES_URL_BASE}/tags/${encodeURIComponent(tag)}`,
+    {
+      headers: {
+        accept: "application/vnd.github+json",
+        "user-agent": "agent-native-docs-download-page",
+      },
+      signal: AbortSignal.timeout(10_000),
+    },
+  );
+  if (res.status === 404) return null;
+  if (!res.ok) {
+    throw new UpstreamError(
+      res.status,
+      `Upstream release fetch failed (${res.status})`,
+    );
+  }
+  const release = (await res.json()) as GhRelease;
+  pinnedReleaseCache.set(tag, release);
+  return release;
+}
+
+export async function resolveDesktopUpdaterAssetUrl(
+  channel: DesktopReleaseChannel,
+  assetName: string,
+  legacyName?: string,
+): Promise<string | null> {
+  const manifest = await getDesktopDownloadManifest(channel);
+  const current =
+    manifest.assets.find((item) => item.name === assetName) ??
+    (legacyName
+      ? manifest.assets.find((item) => item.name === legacyName)
+      : undefined);
+  if (current) return current.url;
+
+  // The asset may be pinned to an older release than the latest manifest
+  // (an updater still referencing the release it was built from). Resolve
+  // that exact tagged release instead of 404ing, but only on an exact
+  // asset-name match in a release that belongs to this channel, so a
+  // missing architecture is never substituted with another one.
+  if (!isAgentNativeAsset(assetName)) return null;
+  const tag =
+    parsePinnedDesktopReleaseTag(assetName, channel) ??
+    (legacyName ? parsePinnedDesktopReleaseTag(legacyName, channel) : null);
+  if (!tag) return null;
+  const release = await fetchReleaseByTag(tag);
+  if (!release || !belongsToChannel(release, channel)) return null;
+  const pinned =
+    release.assets.find((item) => item.name === assetName) ??
+    (legacyName
+      ? release.assets.find((item) => item.name === legacyName)
+      : undefined);
+  return pinned?.browser_download_url ?? null;
+}
+
 async function buildManifest(
   channel: DesktopReleaseChannel,
 ): Promise<DesktopDownloadManifest> {
@@ -292,4 +364,5 @@ export function getDesktopReleaseError(error: unknown): {
 export function resetDesktopDownloadManifestCacheForTests(): void {
   cache.clear();
   inFlight.clear();
+  pinnedReleaseCache.clear();
 }

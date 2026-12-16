@@ -725,7 +725,7 @@ export default {
     uploadFile: "파일 업로드",
     googleSheetsExport: "Google Sheets 내보내기",
     googleSheetsExportDescription:
-      "공유 Google 연결을 통해 대시보드 보고서를 Google Sheets로 내보냅니다.",
+      "대시보드 보고서를 내 Google 드라이브의 Google Sheets로 내보냅니다.",
     connected: "연결됨",
     googleSheets: "Google Sheets",
     open: "열려 있는",
@@ -1364,6 +1364,9 @@ export default {
     collapseDescription: "설명 접기",
     expandDescription: "설명 펼치기",
     drilldownChartPoints: "차트 데이터 포인트",
+    drilldownMetricAggregateOnly:
+      "이 타일에는 레코드 쿼리가 없으므로 타일 자체 쿼리의 결과를 표시합니다.",
+    chartCsvIncomplete: "불완전한 내보내기: 쿼리가 행의 일부만 반환했습니다.",
     drilldownPreviousPage: "차트 데이터 포인트 이전 페이지",
     drilldownNextPage: "차트 데이터 포인트 다음 페이지",
     drilldownPageRange: "총 {{total}}개 중 {{start}}–{{end}}개 표시",

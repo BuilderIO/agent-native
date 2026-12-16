@@ -2816,6 +2816,8 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.import.oneZip":
     "一次只能添加一个 ZIP 或 .skill 文件。",
   "settingsResources.skills.import.readFailed": "无法读取 {{name}}。",
+  "settingsResources.skills.import.timedOut":
+    "读取时间太长。请重试，或者粘贴单个技能文件夹的链接。",
   "settingsResources.skills.import.tooManyFiles":
     "共有 {{files}} 个文件，超过了 300 个的上限。",
   "settingsResources.skills.import.tooLarge":
@@ -3657,6 +3659,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.chartPointLimitNewest":
     "显示 {{total}} 个数据点中最新的 {{shown}} 个",
   "sqlDashboard.waterfallTotal": "总计",
+  "sqlDashboard.subtotalLabel": "总计",
   "sqlDashboard.waterfallSubtotal": "小计",
   "sqlDashboard.waterfallIncrease": "增加",
   "sqlDashboard.waterfallDecrease": "减少",
@@ -3673,6 +3676,11 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.rowsNotDrawnMissingEndpoint":
     "未绘制的行（没有来源列和目标列）：{{formattedCount}}",
   "sqlDashboard.collapseDescription": "折叠说明",
+  "sqlDashboard.columnConditionalFormat": "按值着色",
+  "sqlDashboard.columnConditionalFormatOff": "关闭",
+  "sqlDashboard.columnConditionalFormatHigherBetter": "越高越好",
+  "sqlDashboard.columnConditionalFormatLowerBetter": "越低越好",
+  "sqlDashboard.columnConditionalFormatRules": "自定义规则",
   "sqlDashboard.columnFormat": "格式",
   "sqlDashboard.columnFormatCurrency": "货币",
   "sqlDashboard.columnFormatDate": "日期",
@@ -3687,6 +3695,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.columnShow": '显示"{{name}}"',
   "sqlDashboard.columnShowHidden": "显示隐藏的列",
   "sqlDashboard.drilldownChartPoints": "图表数据点",
+  "sqlDashboard.metricShowRows": "显示此数字的数据",
   "sqlDashboard.drilldownNextPage": "下一页图表数据点",
   "sqlDashboard.drilldownPageRange":
     "显示第 {{start}}–{{end}} 项，共 {{total}} 项",

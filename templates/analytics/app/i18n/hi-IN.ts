@@ -714,7 +714,7 @@ export default {
     uploadFile: "फ़ाइल अपलोड करें",
     googleSheetsExport: "Google Sheets निर्यात",
     googleSheetsExportDescription:
-      "साझा Google कनेक्शन के माध्यम से डैशबोर्ड रिपोर्ट को Google Sheets में निर्यात करें।",
+      "डैशबोर्ड रिपोर्ट को अपने Google Drive में Google Sheets के रूप में निर्यात करें।",
     connected: "कनेक्टेड",
     googleSheets: "Google Sheets",
     open: "खुला",
@@ -1346,6 +1346,10 @@ export default {
     collapseDescription: "विवरण संक्षिप्त करें",
     expandDescription: "विवरण का विस्तार करें",
     drilldownChartPoints: "चार्ट के बिंदु",
+    drilldownMetricAggregateOnly:
+      "इस टाइल में कोई रिकॉर्ड क्वेरी नहीं है, इसलिए यहाँ टाइल की अपनी क्वेरी का नतीजा दिखाया गया है।",
+    chartCsvIncomplete:
+      "अधूरा निर्यात: क्वेरी ने अपनी पंक्तियों का केवल एक हिस्सा लौटाया।",
     drilldownPreviousPage: "चार्ट बिंदुओं का पिछला पृष्ठ",
     drilldownNextPage: "चार्ट बिंदुओं का अगला पृष्ठ",
     drilldownPageRange: "कुल {{total}} में से {{start}}–{{end}} दिखाए जा रहे हैं",

@@ -757,7 +757,7 @@ export default {
     uploadFile: "Datei hochladen",
     googleSheetsExport: "Google-Sheets-Export",
     googleSheetsExportDescription:
-      "Exportieren Sie Dashboard-Berichte über eine gemeinsame Google-Verbindung nach Google Sheets.",
+      "Exportieren Sie Dashboard-Berichte nach Google Sheets in Ihrem eigenen Google Drive.",
     connected: "Verbunden",
     googleSheets: "Google Sheets",
     open: "Offen",
@@ -1418,6 +1418,10 @@ export default {
     collapseDescription: "Beschreibung einklappen",
     expandDescription: "Beschreibung erweitern",
     drilldownChartPoints: "Diagrammpunkte",
+    drilldownMetricAggregateOnly:
+      "Diese Kachel hat keine Datensatzabfrage, daher wird hier das Ergebnis ihrer eigenen Abfrage angezeigt.",
+    chartCsvIncomplete:
+      "Unvollständiger Export: Die Abfrage hat nur einen Teil ihrer Zeilen zurückgegeben.",
     drilldownPreviousPage: "Vorherige Seite der Diagrammpunkte",
     drilldownNextPage: "Nächste Seite der Diagrammpunkte",
     drilldownPageRange: "{{start}}–{{end}} von {{total}} werden angezeigt",
