@@ -1225,9 +1225,6 @@ class SyncTransport {
     });
     this.eventSource = source;
     source.onopen = () => {
-      // The local stream replays nothing it missed while down; the hosted
-      // gateway reconnects from its cursor.
-      const reopenedLocal = this.mode === "local" && this.localSseOpened;
       if (this.mode === "local") {
         this.localSseOpened = true;
         this.localRefusalAttempts = 0;
@@ -1244,10 +1241,12 @@ class SyncTransport {
       if (this.mode === "hosted") {
         this.consecutiveFailures = 0;
       }
-      // A read already in flight may predate the reconnect.
-      if (reopenedLocal && this.inFlight) this.refreshRequested = true;
-      else if (reopenedLocal) this.pollNow();
-      else this.schedulePoll();
+      // The local stream replays nothing written before it opened, and a read
+      // already in flight may predate the open; the hosted gateway resumes
+      // from its cursor.
+      if (this.mode === "hosted") this.schedulePoll();
+      else if (this.inFlight) this.refreshRequested = true;
+      else this.pollNow();
     };
     source.onerror = () => {
       if (this.eventSource !== source) return;

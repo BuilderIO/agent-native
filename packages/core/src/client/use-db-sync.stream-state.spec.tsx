@@ -116,6 +116,26 @@ describe("sync stream state", () => {
     unsub();
   });
 
+  it("reads again after the startup read when the local stream first opens", async () => {
+    let release = () => {};
+    heldPoll = new Promise((resolve) => {
+      release = resolve;
+    });
+    const unsub = subscribeSyncEvents({
+      onEvents: () => {},
+      interval: 600_000,
+      fallbackInterval: 600_000,
+    });
+    await vi.advanceTimersByTimeAsync(50);
+    const startup = polls.length;
+    FakeEventSource.instances[0]?.open();
+    heldPoll = null;
+    release();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(polls.length).toBe(startup + 1);
+    unsub();
+  });
+
   it("reads again after a read that was in flight when the local stream reopened", async () => {
     const unsub = subscribeSyncEvents({
       onEvents: () => {},
