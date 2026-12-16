@@ -23,6 +23,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   _resetSyncTransportRegistryForTests,
+  isSyncStreamConnected,
   REALTIME_CAP_POLL_LIVE,
   subscribeSyncEvents,
 } from "./use-db-sync";
@@ -160,6 +161,24 @@ describe("local SSE refusal (serverless 204)", () => {
     expect(FakeEventSource.instances).toHaveLength(2);
 
     unsub();
+  });
+
+  it("reports the tab as live only while a stream is open", async () => {
+    const unsub = subscribeSyncEvents({ onEvents: () => {}, interval: 500 });
+    await vi.advanceTimersByTimeAsync(50);
+    const first = FakeEventSource.instances[0];
+    first.readyState = FakeEventSource.CLOSED;
+    first.onerror?.();
+    expect(isSyncStreamConnected()).toBe(false);
+
+    await vi.advanceTimersByTimeAsync(1_000);
+    const second = FakeEventSource.instances[1];
+    second.readyState = FakeEventSource.OPEN;
+    second.onopen?.();
+    expect(isSyncStreamConnected()).toBe(true);
+
+    unsub();
+    expect(isSyncStreamConnected()).toBe(false);
   });
 
   it("keeps reconnecting when a reconnect attempt (not the first one) is refused before opening", async () => {

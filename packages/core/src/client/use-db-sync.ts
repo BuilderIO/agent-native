@@ -12,6 +12,10 @@ import {
 } from "../realtime-protocol.js";
 
 export { REALTIME_CAP_POLL_LIVE } from "../realtime-protocol.js";
+export {
+  isSyncStreamConnected,
+  useSyncStreamConnected,
+} from "./sync-stream-state.js";
 import {
   addSurfaceVisibilityListener,
   isHostSurfaceHidden,
@@ -28,6 +32,10 @@ import {
   ensureEmbedAuthFetchInterceptor,
   isEmbedAuthActive,
 } from "./embed-auth.js";
+import {
+  reportStreamConnected,
+  resetStreamConnectedForTests,
+} from "./sync-stream-state.js";
 import { registerDbSyncQueryClient } from "./tool-done-refresh.js";
 import {
   bumpChangeVersion,
@@ -961,6 +969,7 @@ class SyncTransport {
   private setSseConnected(connected: boolean): void {
     if (this.sseConnected === connected) return;
     this.sseConnected = connected;
+    reportStreamConnected(this, connected);
     this.notifySseState();
     this.broadcast({
       type: "sse-state",
@@ -1537,6 +1546,7 @@ class SyncTransport {
 
   private teardown(): void {
     this.stopped = true;
+    reportStreamConnected(this, false);
     this.activeChatIds.clear();
     this.closeEvents();
     this.dropLeadership();
@@ -1603,6 +1613,7 @@ export function _resetSyncTransportRegistryForTests(): void {
     transport["teardown"]();
   }
   transportRegistry.clear();
+  resetStreamConnectedForTests();
   collabBoostLeases = 0;
   collabBoostActivityAt = 0;
   collabActivityUntilByResource.clear();

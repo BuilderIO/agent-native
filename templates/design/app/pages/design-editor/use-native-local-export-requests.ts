@@ -2,6 +2,8 @@ import {
   callAction,
   getBrowserTabId,
   readClientAppState,
+  useChangeVersion,
+  useSyncStreamConnected,
 } from "@agent-native/core/client/hooks";
 import { agentNativeApiDisabledReason } from "@agent-native/core/client/host";
 import {
@@ -291,6 +293,9 @@ export class NativeLocalExportReportError extends Error {
   }
 }
 
+const POLL_MS = 2000;
+const STREAM_BACKSTOP_POLL_MS = 20_000;
+
 export function useNativeLocalExportRequests(args: {
   designId: string | undefined;
   isSignedIn: boolean;
@@ -300,6 +305,20 @@ export function useNativeLocalExportRequests(args: {
 }): void {
   const handlers = useRef({ onExport: args.onExport, onError: args.onError });
   handlers.current = { onExport: args.onExport, onError: args.onError };
+  // With the stream connected the request's own app-state event wakes the
+  // poll; the slower backstop still fits inside the 90 s pending window. An
+  // unregistered tab keeps the fast tick, which also retries registration.
+  const streamConnected = useRef(false);
+  streamConnected.current = useSyncStreamConnected();
+  const requestVersion = useChangeVersion(
+    args.designId
+      ? `app-state:${nativeLocalExportStateKey(args.designId, getBrowserTabId())}`
+      : "",
+  );
+  const pollNow = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    if (requestVersion > 0) pollNow.current?.();
+  }, [requestVersion]);
   useEffect(() => {
     const designId = args.designId;
     if (
@@ -396,19 +415,27 @@ export function useNativeLocalExportRequests(args: {
         busy = false;
       }
     };
-    void poll();
-    void register();
-    const timer = window.setInterval(() => {
+    let timer: number | undefined;
+    const tick = () => {
       void poll();
       if (!registered) void register();
-    }, 2000);
+      timer = window.setTimeout(
+        tick,
+        registered && streamConnected.current
+          ? STREAM_BACKSTOP_POLL_MS
+          : POLL_MS,
+      );
+    };
+    pollNow.current = () => void poll();
+    tick();
     const registrationTimer = window.setInterval(() => {
       registered = false;
       void register();
     }, 15000);
     return () => {
       controller.abort();
-      window.clearInterval(timer);
+      pollNow.current = null;
+      window.clearTimeout(timer);
       window.clearInterval(registrationTimer);
     };
   }, [args.designId, args.enabled, args.isSignedIn]);

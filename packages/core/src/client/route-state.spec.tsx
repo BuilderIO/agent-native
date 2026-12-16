@@ -25,6 +25,11 @@ import {
   currentSessionIdentity,
   recordSessionIdentity,
 } from "./session-identity.js";
+import {
+  reportStreamConnected,
+  resetStreamConnectedForTests,
+} from "./sync-stream-state.js";
+import { bumpChangeVersion } from "./use-change-version.js";
 import { AGENT_NATIVE_WORKSPACE_APP_ROUTE_MESSAGE_TYPE } from "./workspace-app-navigation.js";
 
 function jsonResponse(body: unknown): Response {
@@ -851,6 +856,61 @@ describe("route-state client helpers", () => {
     expect(commands).toEqual([{ path: "/settings" }]);
     expect(state["navigate:tab-local-refresh"]).toBeUndefined();
     expect(state["navigate:other-tab"]).toEqual({ path: "/other" });
+  });
+
+  it("stops polling for a navigation command while the sync stream is connected and follows its event", async () => {
+    vi.useFakeTimers();
+    const { fetchMock, state } = makeAppStateFetch({});
+    vi.stubGlobal("fetch", fetchMock);
+    const commandReads = () =>
+      fetchMock.mock.calls.filter(
+        ([url, init]) =>
+          (init?.method ?? "GET") === "GET" &&
+          (batchedKeys(url) ?? [appStateKey(url)]).includes(
+            "navigate:tab-stream",
+          ),
+      ).length;
+    const commands: unknown[] = [];
+    function Harness() {
+      useSemanticNavigationState({
+        state: { view: "editor" },
+        browserTabId: "tab-stream",
+        commandRefetchInterval: 1_000,
+        onCommand: (command) => commands.push(command),
+      });
+      return null;
+    }
+    const stream = {};
+    const rendered = renderWithQueryClient(<Harness />);
+    try {
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(10);
+      });
+      const afterMount = commandReads();
+      await act(async () => {
+        reportStreamConnected(stream, true);
+        await vi.advanceTimersByTimeAsync(10_000);
+      });
+      expect(commandReads()).toBe(afterMount);
+
+      state["navigate:tab-stream"] = { path: "/settings" };
+      await act(async () => {
+        bumpChangeVersion("app-state:navigate:tab-stream", 1);
+        await vi.advanceTimersByTimeAsync(10);
+      });
+      expect(commands).toEqual([{ path: "/settings" }]);
+
+      await act(async () => {
+        reportStreamConnected(stream, false);
+        await vi.advanceTimersByTimeAsync(3_000);
+      });
+      expect(commandReads()).toBeGreaterThan(afterMount + 1);
+    } finally {
+      act(() => rendered.root.unmount());
+      rendered.container.remove();
+      resetStreamConnectedForTests();
+      vi.useRealTimers();
+    }
   });
 
   it("reads the first available command key and deletes the consumed command", async () => {
