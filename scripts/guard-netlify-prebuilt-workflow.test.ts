@@ -1308,6 +1308,7 @@ describe("Netlify API rate-limit guard", () => {
     );
     assert(step);
     assert.match(String(step.run), /requestNetlifyApi\(url, \{ headers \}\)/);
+    assert.match(String(step.run), /const update = await requestNetlifyApi\(/);
     const command = String(step.run).match(
       /node --experimental-strip-types --input-type=module <<'NODE'\n([\s\S]*?)\n\s*NODE/,
     )?.[1];

@@ -266,7 +266,7 @@ jobs:
               ],
               is_secret: true,
             };
-            const update = await fetch(
+            const update = await requestNetlifyApi(
               existingVariable
                 ? `${endpoint}/${encodeURIComponent(key)}?${query}`
                 : `${endpoint}?${query}`,
