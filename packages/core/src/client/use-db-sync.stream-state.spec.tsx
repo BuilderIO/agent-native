@@ -44,17 +44,22 @@ class FakeEventSource {
 describe("sync stream state", () => {
   const polls: string[] = [];
 
+  let heldPoll: Promise<void> | null = null;
+
   beforeEach(() => {
     vi.useFakeTimers();
     FakeEventSource.instances = [];
     polls.length = 0;
+    heldPoll = null;
     _resetSyncTransportRegistryForTests();
     vi.stubGlobal("EventSource", FakeEventSource);
     vi.stubGlobal(
       "fetch",
       vi.fn(async (input: RequestInfo | URL) => {
-        if (String(input).includes("/_agent-native/poll"))
+        if (String(input).includes("/_agent-native/poll")) {
           polls.push(String(input));
+          if (heldPoll) await heldPoll;
+        }
         return Response.json({ version: 0, events: [] });
       }),
     );
@@ -108,6 +113,35 @@ describe("sync stream state", () => {
     FakeEventSource.instances[1]?.open();
     await vi.advanceTimersByTimeAsync(0);
     expect(polls.length).toBe(beforeReopen + 1);
+    unsub();
+  });
+
+  it("reads again after a read that was in flight when the local stream reopened", async () => {
+    const unsub = subscribeSyncEvents({
+      onEvents: () => {},
+      interval: 600_000,
+      fallbackInterval: 600_000,
+    });
+    await vi.advanceTimersByTimeAsync(50);
+    FakeEventSource.instances[0]?.open();
+    FakeEventSource.instances[0]?.drop();
+    await vi.advanceTimersByTimeAsync(2_000);
+
+    let release = () => {};
+    heldPoll = new Promise((resolve) => {
+      release = resolve;
+    });
+    window.dispatchEvent(new Event("focus"));
+    await vi.advanceTimersByTimeAsync(0);
+    const inFlight = polls.length;
+    FakeEventSource.instances[1]?.open();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(polls.length).toBe(inFlight);
+
+    heldPoll = null;
+    release();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(polls.length).toBe(inFlight + 1);
     unsub();
   });
 });

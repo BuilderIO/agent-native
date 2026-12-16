@@ -2309,7 +2309,7 @@ export function MultiTabAssistantChat({
 
   const agentTeamActive =
     runningThreads.size > 0 ||
-    Object.values(subAgentStatuses).some((status) => status === "running");
+    Object.values(subAgentStatuses).some(isActiveAgentTeamStatus);
   const agentTeamActiveRef = useRef(agentTeamActive);
   agentTeamActiveRef.current = agentTeamActive;
   const agentTeamPollInterval = useCallback(

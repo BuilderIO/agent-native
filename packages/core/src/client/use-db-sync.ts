@@ -1244,7 +1244,9 @@ class SyncTransport {
       if (this.mode === "hosted") {
         this.consecutiveFailures = 0;
       }
-      if (reopenedLocal) this.pollNow();
+      // A read already in flight may predate the reconnect.
+      if (reopenedLocal && this.inFlight) this.refreshRequested = true;
+      else if (reopenedLocal) this.pollNow();
       else this.schedulePoll();
     };
     source.onerror = () => {
