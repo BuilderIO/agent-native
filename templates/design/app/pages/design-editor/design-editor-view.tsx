@@ -48,7 +48,7 @@ import { SaveStatusIndicator } from "@/components/visual-editor/SaveStatusIndica
 import { useDesignViewers } from "@/hooks/use-design-viewers";
 import { useSpotlight } from "@/hooks/use-spotlight";
 import { getDesignHostChannel } from "@/host/design-host-channel";
-import { isDesignHostChatEmbed } from "@/lib/agent-chat";
+import { isDesignHostChatEmbed, sendToDesignAgentChat } from "@/lib/agent-chat";
 import {
   DESIGN_IMPORT_FORMATS,
   importFormatsAccept,
@@ -1046,6 +1046,26 @@ export function useDesignEditorView(editor: {
     anStudioEnabled && fullAppBuildingEnabled && copiesFrameId && copiesNodeId
       ? pendingChanges.anchorOf(copiesFrameId, copiesNodeId)
       : null;
+  const selectedScreenIds = editorToolsAndVectors.selectedScreenIds;
+  const buildFrames = editorModes.capturedFrames
+    .filter(
+      (frame) =>
+        selectedScreenIds.includes(frame.id) &&
+        frame.id !== editorModes.appScreenId,
+    )
+    .map((frame) => ({
+      id: frame.id,
+      name: frame.name,
+      route: frame.route ?? frame.page,
+      capturedAt: frame.capturedAt,
+      stale: Boolean(editorModes.appFrameLabels[frame.id]?.stale),
+      places: new Set(
+        pendingChanges.changes
+          .filter((change) => change.frameId === frame.id)
+          .map((change) => change.nodeId),
+      ).size,
+    }))
+    .filter((frame) => frame.places > 0);
   const editPanelProps = {
     designSystem,
     codeSource:
@@ -1367,6 +1387,15 @@ export function useDesignEditorView(editor: {
                   !isDesignHostChatEmbed()
                 }
                 selectedLayers={editorLayerModels.selectedLayerTargets}
+                buildFrames={buildFrames}
+                onRefreshFrame={editorModes.refreshAppFrame}
+                onBuild={(message, frames) =>
+                  sendToDesignAgentChat({
+                    message,
+                    context: `Build these copies into the app with build-frame-changes: designId ${id}, frameIds ${JSON.stringify(frames.map((frame) => frame.id))}`,
+                    submit: true,
+                  })
+                }
                 onSubmit={(prompt, layers, image) =>
                   runAskAgentSubmit(
                     {
