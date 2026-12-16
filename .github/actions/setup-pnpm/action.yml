@@ -8,9 +8,9 @@ description: >-
 
   Deliberately does NOT cache node_modules: the installed tree is 3.5 GB here,
   so restoring it is slower than the 14-55s `pnpm install` it would replace.
-  The pnpm store is restored (setup-node `cache: pnpm`); the workflow-level
-  SEGMENT_DOWNLOAD_TIMEOUT_MINS bounds a stalled download, which a step
-  timeout cannot do inside a composite action.
+  Do not restore the pnpm store here: a stalled cache download cannot be
+  bounded by a step timeout inside a composite action. A cold install keeps
+  cache service failures from blocking every dependent job.
 
 inputs:
   node-version:
@@ -68,7 +68,6 @@ runs:
     - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
       with:
         node-version: ${{ inputs.node-version }}
-        cache: pnpm
 
     - name: Restore dist + tsBuildInfo cache
       if: inputs.restore-dist-cache == 'true'
