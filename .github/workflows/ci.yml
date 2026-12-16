@@ -13,6 +13,10 @@ concurrency:
 permissions:
   contents: read
 
+# A stalled cache segment otherwise blocks a lane for the action's 10 min default; a miss falls back to a fresh install.
+env:
+  SEGMENT_DOWNLOAD_TIMEOUT_MINS: "1"
+
 jobs:
   change-scope:
     name: Determine change scope
