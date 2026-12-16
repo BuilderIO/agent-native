@@ -18,7 +18,7 @@ describe("listPersonalProviderKeyHolders", () => {
     vi.doUnmock("./builder-oauth.js");
   });
 
-  it("finds keys stored under a member's subject_id and under their email", async () => {
+  it("finds keys under a member's subject_id, and under their email only when they have no subject", async () => {
     const db = await createTestPglite({ reuseEmptyBootstrap: true });
     pglite = db;
     const exec = {
@@ -80,9 +80,16 @@ describe("listPersonalProviderKeyHolders", () => {
       scopeId: "legacy@example.test",
       value: "example-legacy-value",
     });
+    await writeAppSecret({
+      key: "GEMINI_API_KEY",
+      scope: "user",
+      scopeId: "subject@example.test",
+      value: "example-stale-value",
+    });
     await db.exec(`
       UPDATE app_secrets SET scope_id = 'legacy@example.test' WHERE key = 'ANTHROPIC_API_KEY';
       DELETE FROM identity_subjects WHERE email = 'legacy@example.test';
+      UPDATE app_secrets SET scope_id = 'subject@example.test' WHERE key = 'GEMINI_API_KEY';
     `);
 
     const { listPersonalProviderKeyHolders } =
