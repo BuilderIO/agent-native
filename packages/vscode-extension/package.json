@@ -30,7 +30,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsgo --noEmit -p tsconfig.json",
-    "test": "vitest --run --dir src --passWithNoTests",
+    "test": "vitest --run src --passWithNoTests",
     "test:e2e": "pnpm run build && node dist/test/runTest.js",
     "vscode:prepublish": "pnpm run build"
   },
