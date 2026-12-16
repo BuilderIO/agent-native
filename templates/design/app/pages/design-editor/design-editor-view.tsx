@@ -18,7 +18,6 @@ import type { AppFramePreview } from "@shared/live-patch";
 import { maxPenCornerRadius } from "@shared/pen-path";
 import { IconLayoutSidebar, IconDeviceFloppy } from "@tabler/icons-react";
 
-import { BuildMenu } from "@/components/design/BuildMenu";
 import { DesignEditorSkeleton } from "@/components/design/DesignEditorSkeleton";
 import { AskAgentDock } from "@/components/design/editor/AskAgentBar";
 import { DesignBottomToolbar } from "@/components/design/editor/DesignBottomToolbar";
@@ -779,15 +778,6 @@ export function useDesignEditorView(editor: {
         {anStudioEnabled && fusionApp && design.accessRole === "editor" ? (
           <InviteCommenterButton designId={id} />
         ) : null}
-        {anStudioEnabled &&
-        (pendingChanges.changes.length > 0 ||
-          pendingChanges.status === "error") ? (
-          <BuildMenu
-            designId={id}
-            pending={pendingChanges}
-            agentBusy={generating}
-          />
-        ) : null}
         <ShareControl
           editorCore={editorCore}
           resourceType="design"
@@ -1419,7 +1409,6 @@ export function useDesignEditorView(editor: {
                     {...(canEditDesign
                       ? {
                           onCapture: interactCapture.capture,
-                          refreshFrameName: interactCapture.refreshFrameName,
                         }
                       : {})}
                     onModeChange={handleToolbarModeChange}
@@ -1585,12 +1574,6 @@ export function useDesignEditorView(editor: {
             rightSidebarVisible,
             chromeInsetLeft,
             appFramePreview,
-            pendingCounts:
-              pendingChanges.status === "error"
-                ? "unknown"
-                : pendingChanges.status === "ready"
-                  ? pendingChanges.countsByFrame
-                  : undefined,
           })
         )}
 

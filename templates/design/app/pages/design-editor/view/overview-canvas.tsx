@@ -8,7 +8,6 @@ import { getInteractFrameCornerClass } from "@/components/design/interact-frame-
 import { shouldRenderOverviewReviewCanvas } from "@/components/design/multi-screen/board-surface-html";
 import type {
   AppFrameLabel,
-  PendingCounts,
 } from "@/components/design/multi-screen/types";
 import { MultiScreenCanvas } from "@/components/design/MultiScreenCanvas";
 import { ReviewCanvasPins } from "@/components/visual-editor";
@@ -84,10 +83,8 @@ export function renderOverviewCanvas({
   chromeInsetLeft,
   chromeInsetRight,
   selectedPenPathNodeId,
-  pendingCounts,
   appFramePreview,
 }: {
-  pendingCounts: PendingCounts | undefined;
   appFramePreview: Readonly<Record<string, AppFramePreview>>;
   editorCore: EditorCore;
   editorHistory: EditorHistory;
@@ -289,8 +286,6 @@ export function renderOverviewCanvas({
         screens={overviewScreens}
         onSourceDemandChange={onSourceDemandChange}
         onSourceRetry={retrySources}
-        onRetryBuild={editorScreenRendering.retryBuildFrame}
-        buildRetryPending={editorScreenRendering.buildRetryPending}
         zoom={
           responsiveInteractActive && overviewInteractScreenId
             ? interactZoom
@@ -345,9 +340,7 @@ export function renderOverviewCanvas({
           editorModes.appFrameLabels,
           appFramePreview,
         )}
-        pendingCountsByScreenId={pendingCounts}
-        onOpenAppFrame={editorModes.openAppFrameInInteract}
-        onRefreshAppFrame={editorModes.refreshAppFrame}
+        liveBuilding={editorModes.liveBuilding}
         pixelGridEnabled={pixelGrid}
         snapToPixelGrid={snapToPixelGrid}
         showRulers={rulers}

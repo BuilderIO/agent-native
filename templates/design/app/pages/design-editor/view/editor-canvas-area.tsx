@@ -10,7 +10,6 @@ import type { AppFramePreview } from "@shared/live-patch";
 import { CanvasContextMenu } from "@/components/design/CanvasContextMenu";
 import { FusionAppBanner } from "@/components/design/FusionAppBanner";
 import { GenerationStatusCard } from "@/components/design/GenerationStatusCard";
-import type { PendingCounts } from "@/components/design/multi-screen/types";
 import { ReadOnlyDesignBanner } from "@/components/design/ReadOnlyDesignBanner";
 import { readSystemClipboard } from "@/lib/design-clipboard";
 import { hasExplicitOverviewZoomCommand as hasExplicitOverviewZoomCommandFromSearchParams } from "@/lib/design-editor-route";
@@ -73,10 +72,8 @@ export function renderEditorCanvasArea({
   leftChromeOverlayInset,
   rightSidebarVisible,
   chromeInsetLeft,
-  pendingCounts,
   appFramePreview,
 }: {
-  pendingCounts: PendingCounts | undefined;
   appFramePreview: Readonly<Record<string, AppFramePreview>>;
   editorCore: EditorCore;
   editorHistory: EditorHistory;
@@ -789,7 +786,6 @@ export function renderEditorCanvasArea({
                   overviewScreenContentRenderKey,
                   chromeInsetLeft,
                   chromeInsetRight,
-                  pendingCounts,
                   appFramePreview,
                   selectedPenPathNodeId,
                 })}
