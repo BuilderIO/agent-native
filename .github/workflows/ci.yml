@@ -2459,27 +2459,22 @@ jobs:
         with:
           restore-dist-cache: "true"
 
-      - name: Headless scaffold — pnpm install + typecheck + action
+      # The three scaffolds install into separate temp dirs, so they run side by side instead of one after another.
+      - name: Headless, onboarding and Chat scaffolds — install + typecheck
         if: needs.change-scope.outputs.scaffold_cli == 'true'
-        run: pnpm --filter @agent-native/core exec vitest run src/cli/create-e2e.spec.ts
-
-      - name: Headless onboarding — local core install + typecheck + action
-        if: needs.change-scope.outputs.scaffold_cli == 'true'
-        env:
-          AGENT_NATIVE_CREATE_USE_LOCAL_CORE: "1"
-        run: >-
-          pnpm --filter @agent-native/core exec vitest run
-          src/cli/create-e2e.spec.ts
-          -t "pnpm install, pnpm typecheck, and pnpm action hello all succeed"
-
-      - name: Chat onboarding — local core install + typecheck
-        if: needs.change-scope.outputs.scaffold_cli == 'true'
-        env:
-          AGENT_NATIVE_CREATE_USE_LOCAL_CORE: "1"
-        run: >-
-          pnpm --filter @agent-native/core exec vitest run
-          src/cli/create-e2e.spec.ts
-          -t "a freshly created chat app passes pnpm typecheck"
+        run: |
+          spec=src/cli/create-e2e.spec.ts
+          run() { pnpm --filter @agent-native/core exec vitest run "$spec" "$@" > "$RUNNER_TEMP/$LOG.log" 2>&1; }
+          LOG=headless run &
+          p1=$!
+          LOG=onboarding AGENT_NATIVE_CREATE_USE_LOCAL_CORE=1 run -t "pnpm install, pnpm typecheck, and pnpm action hello all succeed" &
+          p2=$!
+          LOG=chat AGENT_NATIVE_CREATE_USE_LOCAL_CORE=1 run -t "a freshly created chat app passes pnpm typecheck" &
+          p3=$!
+          status=0
+          for p in $p1 $p2 $p3; do wait "$p" || status=1; done
+          for f in headless onboarding chat; do echo "::group::$f"; cat "$RUNNER_TEMP/$f.log"; echo "::endgroup::"; done
+          exit $status
 
       - name: Builder Code starter — materialize + pnpm install + typecheck
         if: needs.change-scope.outputs.builder_code_starter_scaffold == 'true'
