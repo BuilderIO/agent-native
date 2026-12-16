@@ -1,14 +1,16 @@
 /*
  * Part: comment-pin
  *
- *   <button class="comment-pin" [data-unread] [data-selected] [data-resolved]>
+ *   <button class="comment-pin" [data-unread] [data-selected] [data-resolved] [data-peeking]>
  *     <span class="comment-pin-avatar">      one person, ringed in the pin's fill; overlaps the next
  *     <span class="comment-pin-count">       replies, after the avatars
  *
  * A comment's marker on a canvas: a 28px capsule with a square bottom-start
  * corner that points at the spot. Unread pins fill with the brand; read and
  * resolved pins sit on the raised surface. `data-selected` draws the open
- * thread's double ring.
+ * thread's double ring. `data-peeking` marks a pin whose comment-peek is open
+ * under it: the pin paints nothing but its focus ring and keeps taking the
+ * pointer over its own spot.
  */
 
 @layer components {
@@ -21,6 +23,7 @@
     --_edge: var(--line-subtle);
 
     position: relative;
+    isolation: isolate;
     display: inline-flex;
     align-items: center;
     box-sizing: border-box;
@@ -62,6 +65,15 @@
       var(--shadow-2);
   }
 
+  .comment-pin[data-peeking] {
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .comment-pin[data-peeking] > * {
+    visibility: hidden;
+  }
+
   @media (hover: hover) {
     .comment-pin[data-unread]:hover {
       --_fill: var(--fill-brand-hover);
@@ -80,6 +92,7 @@
   }
 
   .comment-pin-avatar {
+    position: relative;
     display: inline-flex;
     flex-shrink: 0;
     overflow: hidden;
@@ -89,6 +102,15 @@
 
   .comment-pin-avatar + .comment-pin-avatar {
     margin-inline-start: calc(var(--space-2) * -1);
+  }
+
+  /* The first author sits on top of the ones after. */
+  .comment-pin-avatar:nth-child(1) {
+    z-index: 3;
+  }
+
+  .comment-pin-avatar:nth-child(2) {
+    z-index: 2;
   }
 
   .comment-pin-count {

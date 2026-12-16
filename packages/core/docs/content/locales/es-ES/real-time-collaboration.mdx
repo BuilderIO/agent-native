@@ -101,11 +101,11 @@ el mismo resultado independientemente del orden.
 ### 2. Contenido canónico SQL (fuente de verdad duradera)
 
 El estado de Yjs persiste en una tabla `_collab_docs` como binario codificado en base64.
-La tabla está administrada por el marco y es independiente del proveedor (uso PGlite y Postgres
-esquemas idénticos). Cada fila lleva una columna de versión de simultaneidad optimista
-para evitar carreras de escritura simultáneas. La compactación de Tombstone se realiza de forma oportunista
-cuando el blob almacenado excede 4 veces el estado recién codificado: sin trabajo en segundo plano
-obligatorio.
+La tabla la gestiona el framework y usa PostgreSQL. Cada fila lleva una columna
+de versión. Las ediciones del servidor bloquean la fila, la cargan, aplican su
+cambio y guardan una copia recién codificada del documento completo antes de
+confirmar, así que las escrituras simultáneas se turnan y el estado almacenado
+nunca necesita un trabajo de compactación aparte.
 
 ### 3. Conciliación controlada por `updatedAt` (propagación de edición de agente)
 
@@ -603,8 +603,7 @@ complemento:
 | Frecuencia de recuperación del vector de estado | Al volver a conectarse, en la brecha del búfer circular o cada 15.° ciclo de sondeo |
 | Retroceso en caso de error                      | Exponencial con fluctuación, límite ~15 s                                           |
 | Carga útil máxima (escrituras)                  | 2 MB predeterminado, configurable a través de `maxPayloadBytes`                     |
-| Umbral de compactación                          | Blob almacenado > 4× codificación nueva activa el compacto de desecho               |
-| Lecturas de base de datos por escritura         | 1 (versión CAS leída dentro de `persistMergedState` únicamente)                     |
+| Trabajo de base de datos por escritura          | Una transacción: bloquear la fila, cargarla, guardarla                              |
 
 ## Puerta de enlace de sincronización en tiempo real alojada {#hosted-gateway}
 
@@ -897,11 +896,20 @@ Propiedades clave:
   La instantánea del cliente principal puede sobrescribir los cambios en vuelo del ser humano. Edita en
   Diferentes regiones se fusionan correctamente a través del CRDT. Fusión granular del lado del servidor
   (ver arriba) evita esto en documentos estructurados.
-- **Bloqueos de escritura en proceso en servidores sin servidor**: el mapa `_writeLocks` es
-  proceso-local. Solicitudes simultáneas que llegan a diferentes servidores sin servidor
-  las invocaciones se serializan en la capa SQL CAS (simultaneidad optimista) en lugar de
-  que el bloqueo en memoria. Esto es seguro pero implica escenarios de alto rendimiento en
-  Es posible que sin servidor se produzcan más reintentos de CAS.
+- **Bloqueos de escritura en proceso en entornos sin servidor**: el mapa
+  `_writeLocks` es local al proceso, así que las ediciones del servidor de
+  distintas invocaciones sin servidor se turnan en la fila del documento en la
+  base de datos. `applyText`, `applyJson`, `applyPatchOps`, `searchAndReplace` y
+  `applyUpdate` bloquean cada uno la fila (`SELECT … FOR UPDATE`), la
+  cargan, aplican su cambio y guardan antes de confirmar; las lecturas nunca
+  esperan. Una edición espera como máximo cinco segundos a otra edición del
+  mismo documento y luego lanza `CollabWriteBusyError` sin guardar nada;
+  reinténtala poco después (las rutas HTTP de colaboración responden 503). Estas
+  ediciones se niegan a ejecutarse dentro de una transacción de base de datos
+  del llamador y lanzan `CollabWriteInTransactionError`; llámalas después de que
+  se confirme la transacción. La siembra inicial, la adopción de instantáneas y
+  `withPreparedYDocMutation` mantienen sus propios guardados con comprobación de
+  versión.
 - **El reconocimiento es por proceso**: el almacenamiento en memoria del reconocimiento es
   proceso-local. Las implementaciones sin servidor/multiproceso obtienen un conocimiento parcial
   estado por invocación. Los clientes siguen recibiendo instantáneas de conocimiento completo de cada

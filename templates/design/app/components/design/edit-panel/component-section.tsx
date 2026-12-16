@@ -14,6 +14,7 @@ import {
   ButtonLink,
   IconButton,
 } from "@agent-native/toolkit/ui/base-ui/button";
+import { SelectionLabel } from "@agent-native/toolkit/ui/base-ui/canvas-selection";
 import { Code } from "@agent-native/toolkit/ui/base-ui/code";
 import { DesignPropertySection } from "@agent-native/toolkit/ui/base-ui/design-property-inspector";
 import { Input } from "@agent-native/toolkit/ui/base-ui/input";
@@ -42,6 +43,14 @@ import {
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import {
+  ArrowRightIcon,
+  CodeIcon,
+  Component1Icon,
+  ExternalLinkIcon,
+  LinkBreak2Icon,
+  ReloadIcon,
+} from "@radix-ui/react-icons";
+import {
   buildCodeLayerProjection,
   type CodeLayerNode,
   type CodeLayerProjection,
@@ -54,18 +63,11 @@ import {
   COMPONENT_ID_ATTR,
   COMPONENT_OVERRIDES_ATTR,
   COMPONENT_REF_ATTR,
+  componentSelectionTone,
   componentNodeIdMatches,
   propNameToDataAttribute,
 } from "@shared/component-model";
-import {
-  IconArrowRight,
-  IconArrowsLeftRight,
-  IconCode,
-  IconComponents,
-  IconExternalLink,
-  IconRefresh,
-  IconUnlink,
-} from "@tabler/icons-react";
+import { IconArrowsLeftRight } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
@@ -214,7 +216,7 @@ function MakeItRealCard({
           className="shrink-0"
         >
           {t("designEditor.makeItRealCard.open")}
-          <IconExternalLink />
+          <ExternalLinkIcon />
         </ButtonLink>
       </div>
     );
@@ -230,7 +232,7 @@ function MakeItRealCard({
       : t("designEditor.makeItRealCard.connect");
 
   return (
-    <div className="space-y-1">
+    <div className="flex flex-col gap-1">
       <div className="flex items-center gap-2 rounded-control border border-dashed border-line bg-fill-neutral px-2 py-1.5">
         <span
           className="size-1.5 shrink-0 rounded-full bg-fill-brand"
@@ -251,7 +253,7 @@ function MakeItRealCard({
               className="shrink-0"
             >
               {primaryLabel}
-              <IconArrowRight />
+              <ArrowRightIcon />
             </Button>
           </BuilderConnectPopover>
         ) : (
@@ -263,7 +265,7 @@ function MakeItRealCard({
             className="shrink-0"
           >
             {primaryLabel}
-            <IconArrowRight />
+            <ArrowRightIcon />
           </Button>
         )}
 
@@ -314,6 +316,8 @@ interface ComponentDetailsResult {
     alpineData?: string | null;
     nodeId?: string;
     selector?: string;
+    componentId?: string;
+    componentRef?: string;
   } | null;
   capabilities: {
     canResolveToFile: boolean;
@@ -1065,6 +1069,12 @@ export function ComponentSection({
     capabilities,
     canRestore: serverCanRestore,
   } = data;
+  const selectionTone = componentSelectionTone({
+    componentId: instance?.componentId,
+    componentName: name,
+    componentRef: instance?.componentRef,
+    variant: observedProps.find(({ name }) => name === "variant")?.value,
+  });
   const canRestore =
     sourceRestoreState === "unreadable"
       ? serverCanRestore
@@ -1136,10 +1146,15 @@ export function ComponentSection({
       data-testid="component-section"
       title={
         <span className="flex min-w-0 items-center gap-2">
-          <span
-            className="size-2 shrink-0 rotate-45 bg-[var(--canvas-component)]"
+          <SelectionLabel
+            variant="ghost"
+            showTone
+            tone={selectionTone}
+            className="shrink-0"
             aria-hidden="true"
-          />
+          >
+            <span className="block size-2 rotate-45 bg-current" />
+          </SelectionLabel>
           <span className="min-w-0 flex-1 truncate">{name}</span>
         </span>
       }
@@ -1171,7 +1186,7 @@ export function ComponentSection({
                       />
                     }
                   >
-                    {canRestore ? <IconRefresh /> : <IconComponents />}
+                    {canRestore ? <ReloadIcon /> : <Component1Icon />}
                   </TooltipTrigger>
                   <TooltipPopup>
                     {t(
@@ -1273,7 +1288,7 @@ export function ComponentSection({
                       />
                     }
                   >
-                    <IconUnlink />
+                    <LinkBreak2Icon />
                   </TooltipTrigger>
                   <TooltipPopup>
                     {t("designEditor.componentInstances.detach")}
@@ -1300,7 +1315,7 @@ export function ComponentSection({
                         />
                       }
                     >
-                      <IconRefresh />
+                      <ReloadIcon />
                     </TooltipTrigger>
                     <TooltipPopup>
                       {t("editPanel.interactionStates.resetOverride")}
@@ -1328,7 +1343,7 @@ export function ComponentSection({
                   />
                 }
               >
-                <IconExternalLink />
+                <ExternalLinkIcon />
               </TooltipTrigger>
               <TooltipPopup>
                 {canJumpToSource
@@ -1347,7 +1362,7 @@ export function ComponentSection({
             className="flex items-center gap-1 rounded-control bg-fill-neutral px-2 py-1"
             title={sourceChip}
           >
-            <IconCode className="size-3 shrink-0 text-fg-subtle" />
+            <CodeIcon className="size-3 shrink-0 text-fg-subtle" />
             <Code className="min-w-0 flex-1 truncate text-fg-muted">
               {sourceChip}
             </Code>

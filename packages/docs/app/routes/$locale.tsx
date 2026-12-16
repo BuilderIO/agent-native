@@ -13,8 +13,10 @@ export function loader({ params, url }: LoaderFunctionArgs) {
     throw new Response("Not Found", { status: 404 });
   }
   if (locale === DEFAULT_DOCS_LOCALE) {
+    const pathname = sitePathForLocale(url.pathname, DEFAULT_DOCS_LOCALE);
     throw withSsrHtmlContentType(
-      redirect(sitePathForLocale(url.pathname, DEFAULT_DOCS_LOCALE), 301),
+      redirect(`${pathname}${url.search}${url.hash}`, 301),
+      { varyByQuery: true },
     );
   }
   return null;

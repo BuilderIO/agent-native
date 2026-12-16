@@ -120,7 +120,7 @@
      padding, so its hover fill spans the popup. */
   .item[data-size="xs"] {
     gap: var(--space-2);
-    min-height: var(--size-5);
+    min-height: var(--item-min-height, var(--size-5));
     padding: var(--space-1) var(--space-2);
     border-radius: calc(var(--shape-control) * var(--corner-scale, 1));
     font-size: var(--font-size-1);

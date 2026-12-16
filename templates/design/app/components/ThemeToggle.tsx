@@ -5,7 +5,7 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import { IconMoon, IconSun } from "@tabler/icons-react";
+import { MoonIcon, SunIcon } from "@radix-ui/react-icons";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 
@@ -30,7 +30,7 @@ export function ThemeToggle({ className }: { className?: string }) {
           />
         }
       >
-        {mounted && isDark ? <IconSun /> : <IconMoon />}
+        {mounted && isDark ? <SunIcon /> : <MoonIcon />}
       </TooltipTrigger>
       <TooltipPopup>{t("root.toggleTheme")}</TooltipPopup>
     </Tooltip>

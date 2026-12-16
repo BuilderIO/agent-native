@@ -11816,6 +11816,8 @@ export default function SlideEditor({
                   initialData={slide.excalidrawData}
                   onChange={(data) => onUpdateSlide({ excalidrawData: data })}
                   readOnly={readOnly}
+                  deckId={deckId}
+                  slideId={slideId || slide.id}
                 />
               </div>
             </div>

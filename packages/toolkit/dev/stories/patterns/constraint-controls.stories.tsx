@@ -113,7 +113,12 @@ export const MixedSelection: StoryObj = {
   },
 };
 export const InPopover: StoryObj = {
-  render: () => <Example popup />,
+  render: () => (
+    <div className="flex max-w-64 items-center justify-between gap-3 rounded-card border border-line p-3">
+      <span className="type-label">Frame constraints</span>
+      <Example popup />
+    </div>
+  ),
   play: async ({ canvas, canvasElement, userEvent }) => {
     const trigger = canvas.getByRole("button", { name: "Constraints" });
     await userEvent.click(trigger);

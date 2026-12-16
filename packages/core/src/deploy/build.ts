@@ -131,6 +131,11 @@ import {
   IMMUTABLE_ASSET_CACHE_HEADERS,
   prefixAssetPath,
 } from "./immutable-assets.js";
+import {
+  assertLazyActionRegistryUsed,
+  buildLazyActionRegistry,
+  lazyActionRegistryPlugin,
+} from "./lazy-action-registry.js";
 import { writeNetlifyStaticHeaders } from "./netlify-static-headers.js";
 import {
   discoverPlugins,
@@ -2630,7 +2635,7 @@ async function getHandler() {
         headers: {
           "Access-Control-Allow-Origin": "*",
           "Access-Control-Allow-Methods": "GET,HEAD,POST,PUT,PATCH,DELETE,OPTIONS",
-          "Access-Control-Allow-Headers": "Content-Type,Authorization,X-Requested-With,X-Request-Source,X-Content-Save-Origin,X-Agent-Native-CSRF,X-User-Timezone,X-Agent-Native-Session-Id,X-Agent-Native-Client-Platform,X-Agent-Native-Desktop-Verifier,X-Agent-Native-Test-Traffic,X-Agent-Native-Tool-Bridge,X-Agent-Native-Tool-Id,X-Agent-Native-Frontend,X-Agent-Native-Client-Compatibility,X-Agent-Native-Build-Id,X-Agent-Native-Embed-Target",
+          "Access-Control-Allow-Headers": "Content-Type,Authorization,X-Requested-With,X-Request-Source,X-Content-Save-Origin,X-Agent-Native-CSRF,X-User-Timezone,X-User-Locale,X-Agent-Native-Session-Id,X-Agent-Native-Client-Platform,X-Agent-Native-Desktop-Verifier,X-Agent-Native-Test-Traffic,X-Agent-Native-Tool-Bridge,X-Agent-Native-Tool-Id,X-Agent-Native-Frontend,X-Agent-Native-Client-Compatibility,X-Agent-Native-Build-Id,X-Agent-Native-Embed-Target",
         },
       });
     }
@@ -3933,6 +3938,37 @@ export function isKeepWarmBackgroundDeployEnabled(): boolean {
   );
 }
 
+const DEFAULT_KEEP_WARM_CONCURRENCY = 1;
+const MAX_KEEP_WARM_CONCURRENCY = 50;
+
+/**
+ * How many server instances keep-warm holds warm per app.
+ *
+ * A Netlify function instance serves one request at a time, and opening an app
+ * sends a burst of parallel framework reads (session, application state, org,
+ * agent status, and so on). Every request in that burst that finds no idle
+ * instance starts a cold one, so one warm instance barely helps. Warming several
+ * instances at once keeps a pool that the first burst can land on.
+ */
+export function resolveKeepWarmConcurrency(
+  env: NodeJS.ProcessEnv = process.env,
+): number {
+  const raw = env.AGENT_NATIVE_KEEP_WARM_CONCURRENCY?.trim();
+  if (!raw) return DEFAULT_KEEP_WARM_CONCURRENCY;
+  const parsed = Number(raw);
+  if (
+    !Number.isInteger(parsed) ||
+    parsed < 1 ||
+    parsed > MAX_KEEP_WARM_CONCURRENCY
+  ) {
+    throw new Error(
+      `AGENT_NATIVE_KEEP_WARM_CONCURRENCY must be a whole number from 1 to ` +
+        `${MAX_KEEP_WARM_CONCURRENCY}; got "${raw}".`,
+    );
+  }
+  return parsed;
+}
+
 const DEFAULT_KEEP_WARM_SCHEDULE = "* * * * *";
 
 export function resolveKeepWarmSchedule(): string {
@@ -4091,6 +4127,7 @@ export function emitSingleTemplateNetlifyKeepWarmFunction(
     return;
   }
   const keepWarmSchedule = resolveKeepWarmSchedule();
+  const keepWarmConcurrency = resolveKeepWarmConcurrency();
   const internalDir = path.join(projectCwd, ".netlify", "functions-internal");
   const serverBundle = path.join(internalDir, "server", "main.mjs");
   if (!fs.existsSync(serverBundle)) {
@@ -4118,6 +4155,7 @@ export function emitSingleTemplateNetlifyKeepWarmFunction(
       : "null";
   const entry = `const HEALTH_PATH = "/_agent-native/health";
 const BACKGROUND_WARM_PATH = ${backgroundWarmPath};
+const CONCURRENCY = ${JSON.stringify(keepWarmConcurrency)};
 const REQUEST_TIMEOUT_MS = 25_000;
 
 function siteOrigin(request) {
@@ -4145,23 +4183,13 @@ async function warmBackgroundFunction(origin) {
   }
 }
 
-export default async function handler(request) {
-  const origin = siteOrigin(request);
-  const backgroundWarm = warmBackgroundFunction(origin);
-  const url = new URL(HEALTH_PATH, origin);
-  let response;
-  try {
-    response = await fetch(url, {
-      headers: { "user-agent": "agent-native-netlify-keep-warm" },
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-    });
-  } catch (error) {
-    console.error("[agent-native-keep-warm] Health request failed:", url.toString(), error);
-    throw error;
-  }
-
+async function warmServerInstance(url) {
+  const response = await fetch(url, {
+    headers: { "user-agent": "agent-native-netlify-keep-warm" },
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+  });
+  const body = await response.text();
   if (!response.ok) {
-    const body = await response.text();
     throw new Error(
       "[agent-native-keep-warm] Health request failed with " +
         response.status +
@@ -4169,9 +4197,30 @@ export default async function handler(request) {
         body.slice(0, 500),
     );
   }
+}
 
+export default async function handler(request) {
+  const origin = siteOrigin(request);
+  const backgroundWarm = warmBackgroundFunction(origin);
+  const url = new URL(HEALTH_PATH, origin);
+  // Overlapping requests land on separate instances, so this many stay warm.
+  const results = await Promise.allSettled(
+    Array.from({ length: CONCURRENCY }, () => warmServerInstance(url)),
+  );
+  const failed = results.filter((result) => result.status === "rejected");
   await backgroundWarm;
-  console.log("[agent-native-keep-warm] Warmed", url.toString());
+  if (failed.length === CONCURRENCY) {
+    console.error("[agent-native-keep-warm] Health request failed:", url.toString(), failed[0].reason);
+    throw failed[0].reason;
+  }
+  if (failed.length > 0) {
+    console.warn(
+      "[agent-native-keep-warm] Pool below target:",
+      CONCURRENCY - failed.length + "/" + CONCURRENCY,
+      String(failed[0].reason),
+    );
+  }
+  console.log("[agent-native-keep-warm] Warmed", url.toString(), CONCURRENCY - failed.length + "/" + CONCURRENCY);
   return new Response(null, { status: 204 });
 }
 
@@ -4190,6 +4239,7 @@ export const config = {
   console.log(
     `[build] Emitted Netlify scheduled keep-warm function ` +
       `"${NETLIFY_KEEP_WARM_FUNCTION_NAME}" (schedule "${keepWarmSchedule}", ` +
+      `${keepWarmConcurrency} instance(s), ` +
       `background warm ${backgroundWarmPath === "null" ? "off" : "on"}).`,
   );
 }
@@ -5160,6 +5210,12 @@ export function nitroServerCodeSplittingGroupsForPreset(targetPreset: string) {
           // nothing else claims part of the package.
           priority: 20,
         })),
+        {
+          name: () => "server-initial",
+          debugName: "server-initial",
+          tags: ["$initial" as const],
+          priority: 10,
+        },
         {
           test: NITRO_AGENT_NATIVE_SERVER_CHUNK_RE,
           name: () => "agent-native-core",
@@ -6737,6 +6793,11 @@ export default bundle;
   const pathAliases: Record<string, string> = {};
   if (fs.existsSync(appDir)) pathAliases["@"] = appDir;
   if (fs.existsSync(sharedDir)) pathAliases["@shared"] = sharedDir;
+  const lazyActionRegistryPath = await buildLazyActionRegistry(
+    cwd,
+    pathAliases,
+  );
+  let lazyActionRegistrySwapped = false;
 
   const providedPluginsNitroPlugin = await writeProvidedPluginsNitroPlugin();
   const awsLambdaStreaming = isAwsLambdaStreamingBuild(
@@ -6823,6 +6884,13 @@ export default bundle;
         ? { external: ["yjs", ...optionalPeerExternals] }
         : {}),
       plugins: [
+        ...(lazyActionRegistryPath
+          ? [
+              lazyActionRegistryPlugin(cwd, lazyActionRegistryPath, () => {
+                lazyActionRegistrySwapped = true;
+              }),
+            ]
+          : []),
         ...(preset.startsWith("cloudflare")
           ? [createCloudflareModuleStubPlugin()]
           : []),
@@ -6868,6 +6936,10 @@ export default bundle;
     cwd,
     includeImmutableAssetRouteRules: !isCloudflareModulePreset(preset),
   });
+  assertLazyActionRegistryUsed(
+    lazyActionRegistryPath,
+    lazyActionRegistrySwapped,
+  );
 
   const drizzleMigrationFiles = copyDrizzleMigrationAssets(
     cwd,

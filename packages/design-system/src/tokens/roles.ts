@@ -109,7 +109,7 @@ export const STANDARD_ROLES: Record<RoleToken, string> = {
 
   "--fg-default": "var(--gray-12)",
   "--fg-muted": "var(--gray-11)",
-  "--fg-subtle": "var(--gray-a10)",
+  "--fg-subtle": "var(--gray-11)",
   "--fg-disabled": "var(--gray-a8)",
   "--fg-on-brand": "var(--brand-contrast)",
   "--fg-on-danger": "var(--danger-contrast)",
@@ -120,7 +120,7 @@ export const STANDARD_ROLES: Record<RoleToken, string> = {
   "--line-default": "var(--gray-a6)",
   "--line-subtle": "var(--gray-a5)",
   "--line-strong": "var(--gray-a7)",
-  "--line-focus": "var(--brand-8)",
+  "--line-focus": "var(--brand-text)",
 
   "--fill-hover": "var(--gray-a3)",
   "--fill-pressed": "var(--gray-a4)",

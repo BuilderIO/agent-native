@@ -20,9 +20,12 @@ export function chatTitleSourceText(message: string): string {
 }
 
 export function fallbackChatTitle(message: string): string {
-  return stripAgentChatContextFromMessage(message)
+  const title = stripAgentChatContextFromMessage(message)
     .replace(/@\[([^\]|]+)\|[^\]]*\]/g, "@$1")
     .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, 80);
+    .trim();
+  const characters = Array.from(title);
+  return characters.length > 80
+    ? `${characters.slice(0, 79).join("").trimEnd()}…`
+    : title;
 }

@@ -7,8 +7,12 @@ import {
   IconX,
 } from "@tabler/icons-react";
 
-import { Button } from "../ui/button.js";
-import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip.js";
+import { Button, IconButton } from "../ui/base-ui/button.js";
+import {
+  Tooltip,
+  TooltipPopup,
+  TooltipTrigger,
+} from "../ui/base-ui/tooltip.js";
 import { realtimeVoiceToolLabel } from "./realtime-voice-transcript.js";
 import type { RealtimeVoiceModeApi } from "./useRealtimeVoiceMode.js";
 import { VoiceLevelWaveform } from "./voice-waveform.js";
@@ -99,9 +103,6 @@ export interface RealtimeVoiceModeInlineSettings {
   voiceStyle: RealtimeVoiceModeSelectSetting;
 }
 
-const TOOLBAR_CONTROL_CLASS =
-  "flex size-[var(--agentkit-composer-toolbar-control-size,1.5rem)] shrink-0 items-center justify-center rounded-[var(--agentkit-composer-control-radius,var(--radius-md))] text-muted-foreground transition-colors duration-150 hover:bg-accent/50 hover:text-foreground disabled:cursor-not-allowed disabled:opacity-30 aria-pressed:bg-accent aria-pressed:text-foreground";
-
 /**
  * The composer's voice chat controls, in the mic's toolbar slot: who is
  * speaking, and speaker and microphone mute toggles. Voice device, language
@@ -136,20 +137,20 @@ export function RealtimeVoiceComposerControls({
           <span
             role="status"
             aria-live="polite"
-            className="min-w-0 truncate ps-1 agent-kit-caption-copy text-foreground"
+            className="min-w-0 truncate ps-1 agent-kit-caption-copy text-fg"
           >
             {copy.approval.question(realtimeVoiceToolLabel(approval.toolName))}
           </span>
           <Button
             type="button"
-            size="xs"
+            size="sm"
             onClick={() => void voice.resolveApproval(approval.callId, true)}
           >
             {copy.approval.approve}
           </Button>
           <Button
             type="button"
-            size="xs"
+            size="sm"
             variant="ghost"
             onClick={() => void voice.resolveApproval(approval.callId, false)}
           >
@@ -166,20 +167,18 @@ export function RealtimeVoiceComposerControls({
                 ? "user"
                 : "idle"
           }
-          className="flex h-[var(--agentkit-composer-toolbar-control-size,1.5rem)] min-w-0 shrink items-center gap-1.5 overflow-hidden rounded-[var(--agent-kit-radius-xs,0.25rem)] bg-muted ps-2 pe-2.5 transition-[width,background-color] duration-150 ease-out starting:bg-transparent motion-reduce:transition-none"
+          className="flex h-[var(--agentkit-composer-toolbar-control-size,1.5rem)] min-w-0 shrink items-center gap-1.5 overflow-hidden rounded-control bg-fill-neutral ps-2 pe-2.5 transition-[width,background-color] duration-150 ease-out starting:bg-transparent motion-reduce:transition-none"
         >
           {state === "connecting" ? (
             <IconLoader2
               aria-hidden="true"
-              className="size-3.5 shrink-0 animate-spin text-muted-foreground motion-reduce:animate-none"
+              className="size-3.5 shrink-0 animate-spin text-fg-muted motion-reduce:animate-none"
             />
           ) : (
             <VoiceLevelWaveform
               // The assistant's reply shows in muted bars so the two voices
               // read apart at a glance.
-              className={
-                assistantSpeaking ? "text-muted-foreground" : "text-foreground"
-              }
+              className={assistantSpeaking ? "text-fg-muted" : "text-fg"}
               read={() => {
                 const levels = voice.audioLevels.getSnapshot();
                 return assistantSpeaking ? levels.output : levels.input;
@@ -194,7 +193,7 @@ export function RealtimeVoiceComposerControls({
           <span
             role="status"
             aria-live="polite"
-            className="min-w-0 truncate agent-kit-caption-copy text-muted-foreground"
+            className="min-w-0 truncate agent-kit-caption-copy text-fg-muted"
           >
             {state === "working"
               ? voice.currentToolName
@@ -205,44 +204,54 @@ export function RealtimeVoiceComposerControls({
         </div>
       ) : null}
       <Tooltip>
-        <TooltipTrigger asChild>
-          <button
-            type="button"
-            data-agent-composer-slot="voice-chat-speaker"
-            aria-label={copy.muteSpeaker}
-            aria-pressed={voice.outputMuted}
-            disabled={ending}
-            onClick={() => voice.setOutputMuted(!voice.outputMuted)}
-            className={TOOLBAR_CONTROL_CLASS}
-          >
-            {voice.outputMuted ? (
-              <IconVolumeOff aria-hidden="true" className="size-4" />
-            ) : (
-              <IconVolume aria-hidden="true" className="size-4" />
-            )}
-          </button>
-        </TooltipTrigger>
-        <TooltipContent>{speakerLabel}</TooltipContent>
+        <TooltipTrigger
+          render={
+            <IconButton
+              type="button"
+              size="md"
+              variant="ghost"
+              color="gray"
+              data-agent-composer-slot="voice-chat-speaker"
+              aria-label={copy.muteSpeaker}
+              aria-pressed={voice.outputMuted}
+              disabled={ending}
+              onClick={() => voice.setOutputMuted(!voice.outputMuted)}
+              className="shrink-0"
+            >
+              {voice.outputMuted ? (
+                <IconVolumeOff aria-hidden="true" className="size-4" />
+              ) : (
+                <IconVolume aria-hidden="true" className="size-4" />
+              )}
+            </IconButton>
+          }
+        />
+        <TooltipPopup>{speakerLabel}</TooltipPopup>
       </Tooltip>
       <Tooltip>
-        <TooltipTrigger asChild>
-          <button
-            type="button"
-            data-agent-composer-slot="voice-chat-microphone"
-            aria-label={copy.muteMicrophone}
-            aria-pressed={voice.inputMuted}
-            disabled={ending}
-            onClick={() => voice.setInputMuted(!voice.inputMuted)}
-            className={TOOLBAR_CONTROL_CLASS}
-          >
-            {voice.inputMuted ? (
-              <IconMicrophoneOff aria-hidden="true" className="size-4" />
-            ) : (
-              <IconMicrophone aria-hidden="true" className="size-4" />
-            )}
-          </button>
-        </TooltipTrigger>
-        <TooltipContent>{microphoneLabel}</TooltipContent>
+        <TooltipTrigger
+          render={
+            <IconButton
+              type="button"
+              size="md"
+              variant="ghost"
+              color="gray"
+              data-agent-composer-slot="voice-chat-microphone"
+              aria-label={copy.muteMicrophone}
+              aria-pressed={voice.inputMuted}
+              disabled={ending}
+              onClick={() => voice.setInputMuted(!voice.inputMuted)}
+              className="shrink-0"
+            >
+              {voice.inputMuted ? (
+                <IconMicrophoneOff aria-hidden="true" className="size-4" />
+              ) : (
+                <IconMicrophone aria-hidden="true" className="size-4" />
+              )}
+            </IconButton>
+          }
+        />
+        <TooltipPopup>{microphoneLabel}</TooltipPopup>
       </Tooltip>
     </>
   );
@@ -259,32 +268,41 @@ export function RealtimeVoiceEndButton({
   const settling = voice.state === "connecting" || voice.state === "ending";
   return (
     <Tooltip>
-      <TooltipTrigger asChild>
-        <button
-          type="button"
-          data-agent-composer-slot="send-button"
-          data-composer-primary="end-voice-chat"
-          aria-label={copy.endVoiceMode}
-          aria-busy={settling || undefined}
-          disabled={voice.state === "ending"}
-          onClick={() =>
-            voice.state === "error" ? voice.dismissError() : voice.end()
-          }
-          className="agent-composer-send-button shrink-0 flex size-[var(--agentkit-composer-primary-control-size,1.75rem)] items-center justify-center rounded-[var(--agent-kit-radius-sm,0.5rem)] bg-primary text-primary-foreground hover:opacity-90 transition-[opacity,transform] duration-150 active:scale-[0.97] disabled:opacity-30 disabled:cursor-not-allowed"
-        >
-          <span
-            key={settling ? "settling" : "end"}
-            className="flex items-center justify-center transition-[opacity,scale] duration-150 ease-out starting:scale-75 starting:opacity-0 motion-reduce:transition-none"
+      <TooltipTrigger
+        render={
+          <IconButton
+            type="button"
+            size="md"
+            style={{
+              inlineSize:
+                "var(--agentkit-composer-primary-control-size, 1.75rem)",
+              blockSize:
+                "var(--agentkit-composer-primary-control-size, 1.75rem)",
+            }}
+            data-agent-composer-slot="send-button"
+            data-composer-primary="end-voice-chat"
+            aria-label={copy.endVoiceMode}
+            aria-busy={settling || undefined}
+            disabled={voice.state === "ending"}
+            onClick={() =>
+              voice.state === "error" ? voice.dismissError() : voice.end()
+            }
+            className="agent-composer-send-button shrink-0"
           >
-            {settling ? (
-              <IconLoader2 className="size-[var(--agentkit-composer-primary-icon-size,0.875rem)] animate-spin motion-reduce:animate-none" />
-            ) : (
-              <IconX className="size-[var(--agentkit-composer-primary-icon-size,0.875rem)]" />
-            )}
-          </span>
-        </button>
-      </TooltipTrigger>
-      <TooltipContent>{copy.endVoiceMode}</TooltipContent>
+            <span
+              key={settling ? "settling" : "end"}
+              className="flex items-center justify-center transition-[opacity,scale] duration-150 ease-out starting:scale-75 starting:opacity-0 motion-reduce:transition-none"
+            >
+              {settling ? (
+                <IconLoader2 className="size-[var(--agentkit-composer-primary-icon-size,0.875rem)] animate-spin motion-reduce:animate-none" />
+              ) : (
+                <IconX className="size-[var(--agentkit-composer-primary-icon-size,0.875rem)]" />
+              )}
+            </span>
+          </IconButton>
+        }
+      />
+      <TooltipPopup>{copy.endVoiceMode}</TooltipPopup>
     </Tooltip>
   );
 }

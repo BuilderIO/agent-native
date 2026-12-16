@@ -55,7 +55,7 @@
     "tailwindcss": "^4.1.18",
     "unified": "^11.0.5",
     "yjs": "catalog:",
-    "zod": "^4.3.6"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@sentry/vite-plugin": "^5.4.0",

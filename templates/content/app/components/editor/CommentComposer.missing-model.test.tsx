@@ -10,7 +10,8 @@ import { T3AgentRequestsContext } from "@/hooks/use-t3-agents";
 import { messagesByLocale } from "@/i18n-data";
 
 import { typeRichEditorText } from "./comment-composer-test-utils";
-import { CommentComposer, type CommentAiDraft } from "./CommentComposer";
+import type { CommentAiDraft } from "./CommentComposer";
+import { TestCommentComposer } from "./CommentComposer.fixture";
 
 vi.mock("@/hooks/use-mention-members", () => ({
   useMentionMembers: () => ({ data: [], isError: false, refetch: vi.fn() }),
@@ -133,7 +134,7 @@ describe("CommentComposer with a saved AI model that is no longer connected", ()
         persistPreference={false}
         catalog={{ sourceLocale: "en-US", messages: messagesByLocale["en-US"] }}
       >
-        <CommentComposer
+        <TestCommentComposer
           ref={(next) => {
             handle = next;
           }}

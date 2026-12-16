@@ -95,11 +95,22 @@ async function sessionEmail(jar: Jar): Promise<string | undefined> {
   return (JSON.parse(r.text) as { email?: string }).email?.toLowerCase();
 }
 
-async function signIn(jar: Jar, email: string, password: string) {
+async function signInOnce(jar: Jar, email: string, password: string) {
   const r = await call(jar, "POST", ba("/sign-in/email"), { email, password });
   if (r.status >= 500) fail("sign-in", r);
   const ok = r.status === 200 && (await sessionEmail(jar)) === email;
   return { ok, r };
+}
+
+async function signIn(jar: Jar, email: string, password: string) {
+  try {
+    return await signInOnce(jar, email, password);
+  } catch (err) {
+    if (!(err instanceof TypeError) || err.message !== "fetch failed") {
+      throw err;
+    }
+    return signInOnce(jar, email, password);
+  }
 }
 
 function unescapeHtml(value: string): string {

@@ -517,6 +517,7 @@ export {
   type CollabPluginOptions,
   type CollabResourceIdResolver,
 } from "./collab-plugin.js";
+export type { CollabUnwrittenSeeder } from "../collab/routes.js";
 
 export {
   spawnTask,
@@ -567,7 +568,15 @@ export {
   loadActionsFromStaticRegistry,
   mergeCoreSharingActions,
   registerPackageActions,
+  deployShapedActionModule,
 } from "./action-discovery.js";
+export {
+  ensureActionEntryLoaded,
+  LazyActionNotLoadedError,
+  lazyActionModule,
+  loadAllLazyActions,
+  preloadedActionModuleSource,
+} from "./lazy-actions.js";
 export {
   attachToolSearch,
   createToolSearchEntry,
@@ -707,6 +716,8 @@ export {
   oauthCallbackResponse,
   oauthErrorPage,
   oauthDesktopExchangePage,
+  DESKTOP_OAUTH_HANDOFF_HEADER,
+  desktopOAuthHandoffScheme,
   type OAuthStatePayload,
   type OAuthStateDecodeFailureReason,
   type DecodeOAuthStateResult,
@@ -934,12 +945,31 @@ export {
   reserveFusionHostingSlug,
   deployFusionProject,
   getFusionDeploys,
+  createFusionProject,
+  createFusionBranch,
+  abortFusionBranchRun,
+  createFusionPreviewBranch,
+  archiveFusionBranch,
+  mergeFusionBranch,
+  deleteFusionProject,
   getFusionBranchEditorUrl,
   getFusionHostingUrl,
+  getBuilderCreditUsage,
   type FusionBranchRef,
   type EnsureFusionContainerResult,
   type SendFusionMessageResult,
 } from "./fusion-app.js";
+export {
+  isAnStudioFlagEnabled,
+  registerAnStudioChatHooks,
+} from "./an-studio-service-account.js";
+export {
+  AnStudioAccountError,
+  getAnStudioKey,
+  linkAnStudioKey,
+  removeAnStudioMember,
+  type AnStudioOwner,
+} from "./an-studio-account.js";
 
 export {
   sendEmail,
@@ -997,6 +1027,8 @@ export {
   registerRecurringSweepHandler,
   runRecurringSweepHandlers,
   type RecurringSweepContext,
+  type RecurringSweepFailureDetail,
+  type RecurringSweepFailureSteps,
   type RecurringSweepHandler,
   type RecurringSweepHandlerOptions,
 } from "../jobs/sweep-hooks.js";
@@ -1075,6 +1107,12 @@ export function defineNitroPlugin(def: NitroPluginDef): NitroPluginDef {
   return def;
 }
 export { appStateListKeysByKeySuffixPrefix } from "./application-state-maintenance.js";
+export {
+  PRIVILEGED_OPERATION_REFUSED_ERROR_CODE,
+  PRIVILEGED_OPERATION_REFUSED_MESSAGE,
+  privilegedRequestRefusal,
+  refusesPrivilegedOperation,
+} from "./privileged-operation.js";
 export {
   PROVIDER_PAUSE_FORBIDDEN,
   assertProviderPauseOperator,

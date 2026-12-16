@@ -954,7 +954,8 @@ async function resolveScopedBuilderCredentials(
   let scopeAttempted = "user";
   let orgLookupCause: unknown;
   try {
-    const { readAppSecrets } = await import("../secrets/storage.js");
+    const { prefetchAppSecrets, readAppSecrets } =
+      await import("../secrets/storage.js");
     const traceScope = async (
       creds: BuilderResolvedCredentials,
       scopeId: string,
@@ -1051,6 +1052,19 @@ async function resolveScopedBuilderCredentials(
     if (orgLookupCause !== undefined) {
       return { creds: null, lookupFailed: true, cause: orgLookupCause };
     }
+    await prefetchAppSecrets({
+      keys: BUILDER_CREDENTIAL_KEYS,
+      scopes: [
+        { scope: "user", scopeId: email },
+        ...(orgId
+          ? [
+              { scope: "org" as const, scopeId: orgId },
+              { scope: "workspace" as const, scopeId: orgId },
+            ]
+          : []),
+        { scope: "workspace", scopeId: `solo:${email}` },
+      ],
+    }).catch(() => undefined);
     let personal: BuilderResolvedCredentials | null = null;
     let personalReadError: AppSecretDecryptionError | undefined;
     try {
@@ -1144,8 +1158,9 @@ export async function resolveHasBuilderPrivateKey(): Promise<boolean> {
 }
 
 export async function resolveHasCompleteBuilderConnection(): Promise<boolean> {
-  const creds = await resolveBuilderCredentials();
-  return !!(creds.privateKey && creds.publicKey);
+  const { hasUsableBuilderConnection } =
+    await import("../agent/engine/registry.js");
+  return hasUsableBuilderConnection();
 }
 
 /**
@@ -2374,22 +2389,22 @@ export async function getBuilderKeyConnections(
 // ---------------------------------------------------------------------------
 
 /**
- * Warm this request's secret memo for many keys with one read per scope.
+ * Warm this request's secret memo for many keys with one statement.
  *
  * `resolveSecret` walks four scopes per key, so a status endpoint asking about
- * a dozen keys costs ~50 round trips against a remote database. Reading each
- * scope once for the whole key set collapses that to four, and the subsequent
- * `resolveSecret` calls answer from the per-request memo — same precedence,
- * same identity scoping, no new cache to invalidate.
+ * a dozen keys costs ~50 round trips against a remote database. Reading every
+ * scope for the whole key set at once collapses that to one, and the
+ * subsequent `resolveSecret` calls answer from the per-request memo — same
+ * precedence, same identity scoping, no new cache to invalidate.
  *
- * Best-effort on purpose: `readAppSecrets` only memoizes keys a statement
- * actually covered, so a failure here leaves each key's own lookup to run and
- * report the failure. It must never turn an unreadable store into "not set".
+ * Best-effort on purpose: a failed statement memoizes nothing, so each key's
+ * own lookup runs and reports the failure. It must never turn an unreadable
+ * store into "not set".
  */
 export async function prefetchSecrets(keys: readonly string[]): Promise<void> {
   const email = getRequestUserEmail();
   if (!email || keys.length === 0) return;
-  const { readAppSecrets } = await import("../secrets/storage.js");
+  const { prefetchAppSecrets } = await import("../secrets/storage.js");
   const syntheticTraffic = getRequestContext()?.isSyntheticTraffic === true;
   const orgId = syntheticTraffic
     ? undefined
@@ -2407,9 +2422,7 @@ export async function prefetchSecrets(keys: readonly string[]): Promise<void> {
   if (!syntheticTraffic) {
     scopes.push({ scope: "workspace", scopeId: `solo:${email}` });
   }
-  await Promise.all(
-    scopes.map((s) => readAppSecrets({ keys, ...s }).catch(() => undefined)),
-  );
+  await prefetchAppSecrets({ keys, scopes }).catch(() => undefined);
 }
 
 /**
@@ -2480,6 +2493,7 @@ export async function resolveSecretPairs(
 
   const email = getRequestUserEmail();
   if (!email) return readEnvironmentPairs();
+  await prefetchSecrets(keyPairs.flat());
 
   let lookupFailed = false;
   let cause: unknown;
@@ -2675,6 +2689,7 @@ export async function resolveSecretDetailed(
   let lookupFailed = false;
   let cause: unknown;
   if (email) {
+    await prefetchSecrets([key]);
     try {
       const { readAppSecret } = await import("../secrets/storage.js");
       // A restricted member's own provider keys stay stored but unused: skip

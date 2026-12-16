@@ -102,9 +102,18 @@ describe("generateActionRegistryForProject", () => {
         path.join(root, ".generated", "actions-registry.ts"),
         "utf-8",
       );
-      expect(registry).toContain('"real-action": a_real_action');
-      expect(registry).toContain('"factory-action": a_factory_action');
-      expect(registry).toContain('"wrapped-action": a_wrapped_action');
+      expect(registry).toContain(
+        '"real-action": deployShapedActionModule("real-action", a_real_action)',
+      );
+      expect(registry).toContain(
+        '"factory-action": deployShapedActionModule("factory-action", a_factory_action)',
+      );
+      expect(registry).toContain(
+        '"wrapped-action": deployShapedActionModule("wrapped-action", a_wrapped_action)',
+      );
+      expect(registry).toContain(
+        'import { deployShapedActionModule } from "@agent-native/core/server";',
+      );
       expect(registry).toContain('"get-localization-preference"');
       expect(registry).toContain('"set-localization-preference"');
       expect(registry).toContain('"get-observability-review-app"');
@@ -119,6 +128,10 @@ describe("generateActionRegistryForProject", () => {
       expect(registry).toContain('"update-review-comment"');
       expect(registry).toContain('"set-review-threads-unread"');
       expect(registry).toContain('"update-resource-suggestion"');
+      expect(registry).toContain('"reopen-resource-suggestion"');
+      expect(registry).toContain(
+        'from "@agent-native/core/review/suggestions/actions/reopen-resource-suggestion"',
+      );
       expect(registry).not.toContain("real-action.spec");
       expect(registry).not.toContain("other.test");
 
@@ -141,6 +154,9 @@ describe("generateActionRegistryForProject", () => {
       expect(types).toContain('"update-review-comment"');
       expect(types).toContain('"set-review-threads-unread"');
       expect(types).toContain('"update-resource-suggestion"');
+      expect(types).toContain(
+        '"reopen-resource-suggestion": ActionEntry<typeof import("@agent-native/core/review/suggestions/actions/reopen-resource-suggestion")>',
+      );
     } finally {
       fs.rmSync(root, { recursive: true, force: true });
     }

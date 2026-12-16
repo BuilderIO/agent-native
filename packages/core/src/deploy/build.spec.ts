@@ -246,10 +246,10 @@ describe("nitroServerCodeSplittingGroupsForPreset", () => {
 
     expect(
       config.output?.codeSplitting?.groups.map((group) => group.name("")),
-    ).toEqual(["_libs/drizzle-orm", "agent-native-core"]);
+    ).toEqual(["_libs/drizzle-orm", "server-initial", "agent-native-core"]);
     expect(
       config.output?.codeSplitting?.groups.map((group) => group.debugName),
-    ).toEqual(["drizzle-orm", "agent-native-core"]);
+    ).toEqual(["drizzle-orm", "server-initial", "agent-native-core"]);
   });
 });
 
@@ -4608,6 +4608,7 @@ export default {
     expect(allowHeaders).toContain("X-Agent-Native-Client-Compatibility");
     expect(allowHeaders).toContain("X-Agent-Native-Build-Id");
     expect(allowHeaders).toContain("X-User-Timezone");
+    expect(allowHeaders).toContain("X-User-Locale");
   });
 
   it("mounts an action under its custom http.path, not its name", async () => {
@@ -7566,6 +7567,7 @@ describe("durable-background Netlify function emit (single-template, default-on)
       "AGENT_NATIVE_DISABLE_KEEP_WARM",
       "AGENT_NATIVE_DISABLE_KEEP_WARM_BACKGROUND",
       "AGENT_NATIVE_KEEP_WARM_SCHEDULE",
+      "AGENT_NATIVE_KEEP_WARM_CONCURRENCY",
     ] as const;
     let saved: Record<string, string | undefined> = {};
 
@@ -7673,6 +7675,36 @@ describe("durable-background Netlify function emit (single-template, default-on)
       ]) {
         process.env.AGENT_NATIVE_KEEP_WARM_SCHEDULE = good;
         expect(resolveKeepWarmSchedule()).toBe(good);
+      }
+    });
+
+    it("warms as many server instances as the concurrency setting asks for", async () => {
+      process.env.AGENT_NATIVE_ENABLE_KEEP_WARM = "1";
+      process.env.AGENT_NATIVE_KEEP_WARM_CONCURRENCY = "3";
+      const cwd = setupNetlifyOutput();
+      emitSingleTemplateNetlifyKeepWarmFunction(cwd);
+      const entryPath = path.join(
+        keepWarmDir(cwd),
+        "agent-native-keep-warm.mjs",
+      );
+      const { default: handler } = (await import(
+        pathToFileURL(entryPath).href
+      )) as { default: (request: Request) => Promise<Response> };
+      const fetchMock = vi.fn(async () => new Response("ok"));
+      vi.stubGlobal("fetch", fetchMock);
+      try {
+        const response = await handler(new Request("https://app.test/cron"));
+        expect(response.status).toBe(204);
+        expect(fetchMock).toHaveBeenCalledTimes(3);
+
+        fetchMock.mockImplementation(
+          async () => new Response("down", { status: 503 }),
+        );
+        await expect(
+          handler(new Request("https://app.test/cron")),
+        ).rejects.toThrow(/Health request failed with 503/);
+      } finally {
+        vi.unstubAllGlobals();
       }
     });
 

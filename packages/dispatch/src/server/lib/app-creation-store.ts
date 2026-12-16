@@ -18,6 +18,7 @@ import { getAppConfig } from "@agent-native/core/app-config";
 import { getDbExec } from "@agent-native/core/db";
 import { and, eq, inArray } from "@agent-native/core/db/schema";
 import {
+  checkWorkspaceAppAccessFromRows,
   getOrgA2ASecret,
   getOrgDomain,
   isWorkspaceAppAccessAllowed,
@@ -1671,7 +1672,10 @@ function appRecordTimestamp(value: string | null | undefined): number {
 
 async function ensureWorkspaceAppRecords(
   apps: WorkspaceAppSummary[],
-  options: { persist?: boolean } = {},
+  options: {
+    persist?: boolean;
+    recordOrgIds?: Map<string, string | null>;
+  } = {},
 ): Promise<WorkspaceAppSummary[]> {
   const readyApps = apps.filter(
     (app) => app.status !== "pending" && !app.isDispatch,
@@ -1849,6 +1853,10 @@ async function ensureWorkspaceAppRecords(
     return apps;
   }
 
+  for (const [id, record] of records) {
+    options.recordOrgIds?.set(id, record.orgId);
+  }
+
   return apps.map((app) => {
     const record = records.get(app.id);
     const owner = record?.ownerEmail.trim() || null;
@@ -1865,6 +1873,7 @@ async function ensureWorkspaceAppRecords(
 
 async function filterWorkspaceAppsByAccess(
   apps: WorkspaceAppSummary[],
+  recordOrgIds: ReadonlyMap<string, string | null>,
 ): Promise<WorkspaceAppSummary[]> {
   let userEmail: string;
   try {
@@ -1876,9 +1885,18 @@ async function filterWorkspaceAppsByAccess(
     return [];
   }
   const orgId = currentOrgId() ?? undefined;
+  const hasOtherOrgRecord = (app: WorkspaceAppSummary) => {
+    const recordOrgId = recordOrgIds.get(app.id);
+    return !!recordOrgId && recordOrgId !== orgId;
+  };
   const visibleIds = new Set<string>();
   const candidates: WorkspaceAppSummary[] = [];
+  const otherOrgApps: WorkspaceAppSummary[] = [];
   for (const app of apps) {
+    if (hasOtherOrgRecord(app)) {
+      otherOrgApps.push(app);
+      continue;
+    }
     if (app.orgEnabled === false) {
       if (app.owner?.trim().toLowerCase() === userEmail.toLowerCase()) {
         visibleIds.add(app.id);
@@ -1925,7 +1943,32 @@ async function filterWorkspaceAppsByAccess(
     }
   }
 
-  return apps.filter((app) => visibleIds.has(app.id));
+  const admittedFromRows = await Promise.all(
+    otherOrgApps.map(async (app) => {
+      try {
+        return (await checkWorkspaceAppAccessFromRows(app.id, {
+          email: userEmail,
+          ...(orgId ? { orgId } : {}),
+        }))
+          ? app.id
+          : null;
+      } catch (error) {
+        console.warn("[dispatch] workspace app row access check failed", error);
+        return null;
+      }
+    }),
+  );
+  for (const id of admittedFromRows) {
+    if (id) visibleIds.add(id);
+  }
+
+  return apps
+    .filter((app) => visibleIds.has(app.id))
+    .map((app) =>
+      hasOtherOrgRecord(app)
+        ? { ...app, orgEnabled: true, owner: null, createdBy: null }
+        : app,
+    );
 }
 
 async function filterOrganizationVisibleWorkspaceApps(
@@ -2617,8 +2660,10 @@ async function listWorkspaceAppsWithPrincipal(
     { persist = true }: FinalizeWorkspaceAppsOptions = {},
   ) => {
     const annotated = await applyArchivedAndPending(apps);
+    const recordOrgIds = new Map<string, string | null>();
     const recorded = await ensureWorkspaceAppRecords(annotated, {
       persist: persist && currentOrgId() !== null,
+      recordOrgIds,
     });
     const listed = options.includeArchived
       ? recorded
@@ -2630,7 +2675,7 @@ async function listWorkspaceAppsWithPrincipal(
             candidates,
             requireWorkspaceAppOrgId(),
           )
-        : await filterWorkspaceAppsByAccess(candidates);
+        : await filterWorkspaceAppsByAccess(candidates, recordOrgIds);
     return maybeIncludeAgentCards(visible, options);
   };
   let gatewayDenial: WorkspaceAppsGatewayAuthorizationError | null = null;

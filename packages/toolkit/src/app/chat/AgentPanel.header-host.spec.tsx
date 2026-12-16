@@ -105,12 +105,15 @@ describe("AgentPanel in a host's panel head", () => {
 
     const picker = head.querySelector("[data-agent-thread-switcher]");
     expect(picker?.textContent).toContain("Current thread");
-    expect(picker?.className).toContain("h-8");
+    expect(picker?.getAttribute("data-size")).toBe("md");
     const buttons = ["New chat", "All chats", "Agent panel options"].map(
       (label) =>
         head.querySelector<HTMLButtonElement>(`[aria-label="${label}"]`),
     );
-    for (const button of buttons) expect(button?.className).toContain("size-8");
+    for (const button of buttons) {
+      expect(button?.classList.contains("icon-button")).toBe(true);
+      expect(button?.dataset.size).toBe("md");
+    }
     expect(
       container.querySelector(
         "[data-agent-thread-switcher], [aria-label='Agent panel options']",
@@ -182,7 +185,7 @@ describe("AgentPanel in a host's panel head", () => {
 
     const picker = head.querySelector("[data-agent-thread-switcher]");
     expect(picker?.textContent).toContain("Terminal 1");
-    expect(picker?.className).toContain("h-8");
+    expect(picker?.getAttribute("data-size")).toBe("md");
   });
 
   it("keeps a picker back to chat there in Workspace mode", async () => {
@@ -201,7 +204,7 @@ describe("AgentPanel in a host's panel head", () => {
 
     const picker = head.querySelector("[data-agent-thread-switcher]");
     expect(picker?.textContent).toContain("Current thread");
-    expect(picker?.className).toContain("h-8");
+    expect(picker?.getAttribute("data-size")).toBe("md");
   });
 
   it("leaves focus that has moved on when the list closes", async () => {

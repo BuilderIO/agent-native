@@ -400,13 +400,14 @@ describe("menu trailing slot", () => {
 });
 
 describe("menu props", () => {
-  it("writes soft and gray on the popup by default", async () => {
+  // oracle-change: menus default to the solid accent highlight
+  it("writes solid and accent on the popup by default", async () => {
     render(<BasicMenu />);
     const menu = await openMenu(
       screen.getByRole("button", { name: "Actions" }),
     );
-    expect(menu.dataset.variant).toBe("soft");
-    expect(menu.dataset.color).toBe("gray");
+    expect(menu.dataset.variant).toBe("solid");
+    expect(menu.dataset.color).toBe("accent");
     expect(menu.dataset.highContrast).toBeUndefined();
   });
 

@@ -441,10 +441,16 @@ test("Frame rename, flow conversion, and auto layout preserve its live identity"
 
   await page.keyboard.press("Shift+a");
   const layoutHeading = page.getByRole("heading", {
-    name: "Auto layout",
+    // oracle-change: Auto layout merged into the Layout section, whose Flow control shows Flex once auto layout is on
+    name: "Layout",
     exact: true,
   });
   await expect(layoutHeading).toBeVisible();
+  await expect(
+    page
+      .getByRole("group", { name: "Flow" })
+      .getByRole("button", { name: "Flex", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
   await expect
     .poll(
       async () =>

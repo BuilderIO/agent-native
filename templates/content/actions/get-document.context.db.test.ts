@@ -4,7 +4,7 @@ import { join } from "node:path";
 
 import { getDbExec } from "@agent-native/core/db";
 import { runWithRequestContext } from "@agent-native/core/server";
-import { eq } from "drizzle-orm";
+import { eq, inArray } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 const onScreen = vi.hoisted(() => ({
@@ -135,7 +135,7 @@ async function addCollection(args: {
   documentId: string;
   ownerEmail?: string;
   parentId?: string | null;
-  systemRole?: "files";
+  systemRole?: "files" | "favorites";
 }) {
   await addDocument({
     id: args.documentId,
@@ -672,6 +672,100 @@ describe("get-document context and properties", () => {
         .set({ description: "" })
         .where(eq(schema.documents.id, "list-files-page"));
       expect(await listedWithPagesAboveLeftOut()).toContain("list-files-page");
+    } finally {
+      onScreen.navigation = null;
+    }
+  });
+
+  it("lists the pages in a space, and still counts a collection's rows without naming them", async () => {
+    await addCollection({
+      id: "inspace-files",
+      documentId: "inspace-files-page",
+      systemRole: "files",
+    });
+    await addCollection({
+      id: "inspace-favorites",
+      documentId: "inspace-favorites-page",
+      systemRole: "favorites",
+    });
+    await getDb()
+      .update(schema.documents)
+      .set({ description: "" })
+      .where(
+        inArray(schema.documents.id, [
+          "inspace-files-page",
+          "inspace-favorites-page",
+        ]),
+      );
+    await addDocument({ id: "inspace-page" });
+    await addDocument({ id: "inspace-child", parentId: "inspace-page" });
+    await addCollection({
+      id: "inspace-tracker",
+      documentId: "inspace-tracker-page",
+      parentId: "inspace-page",
+    });
+    await addDocument({ id: "inspace-row", parentId: "inspace-tracker-page" });
+    await addDocument({ id: "inspace-row-child", parentId: "inspace-row" });
+    const createdAt = "2026-02-01T00:00:00.000Z";
+    await addItem({
+      id: "inspace-page-item",
+      databaseId: "inspace-files",
+      documentId: "inspace-page",
+      position: 0,
+      createdAt,
+    });
+    await addItem({
+      id: "inspace-page-favorite",
+      databaseId: "inspace-favorites",
+      documentId: "inspace-page",
+      position: 0,
+      createdAt,
+    });
+    await addItem({
+      id: "inspace-row-item",
+      databaseId: "inspace-tracker",
+      documentId: "inspace-row",
+      position: 0,
+      createdAt,
+    });
+    type PageList = {
+      count: number;
+      containedDatabaseItemCount: number;
+      items: { id: string }[];
+    };
+    const pageListWith = async (contextLeaveOut: string[]) => {
+      const screen = (await runWithRequestContext(
+        {
+          userEmail: OWNER,
+          run: { contextLeaveOut: new Set(contextLeaveOut) },
+        },
+        () => viewScreenAction.run({}),
+      )) as { documentTree: PageList };
+      return screen.documentTree;
+    };
+
+    try {
+      onScreen.navigation = { documentId: "inspace-row" };
+      const everything = await pageListWith([]);
+      const listed = everything.items.map((item) => item.id);
+      expect(listed).toEqual(
+        expect.arrayContaining([
+          "inspace-files-page",
+          "inspace-page",
+          "inspace-child",
+          "inspace-tracker-page",
+        ]),
+      );
+      expect(listed).not.toContain("inspace-row");
+      expect(listed).not.toContain("inspace-row-child");
+      expect(everything.containedDatabaseItemCount).toBeGreaterThanOrEqual(2);
+
+      const leftOut = await pageListWith(["pages-above"]);
+      expect(leftOut.items.map((item) => item.id)).toEqual(
+        listed.filter(
+          (id) => id !== "inspace-page" && id !== "inspace-tracker-page",
+        ),
+      );
     } finally {
       onScreen.navigation = null;
     }

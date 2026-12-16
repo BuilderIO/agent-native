@@ -635,6 +635,7 @@ export function resolveOAuthRedirectUri(
  * session (which holds the flow cookie) finishes it.
  */
 export const DESKTOP_OAUTH_HANDOFF_SCHEMES = [
+  "agentnative-app",
   "t3code",
   "t3code-dev",
   "agent-native-proof",

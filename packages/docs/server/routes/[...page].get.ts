@@ -96,6 +96,7 @@ function responseWithVaryAccept(response: Response, requestUrl: URL): Response {
   appendVary(headers, ["Accept", "Accept-Encoding"]);
   const isLegacyRecovery = isLegacyChunkRecoveryRequest(requestUrl);
   applyDocsSsrCacheKeyHeaders(headers, {
+    pathname: requestUrl.pathname,
     varyByQuery: isCloudGettingStartedPath(requestUrl),
     varyByLegacyRecovery: isLegacyRecovery,
   });

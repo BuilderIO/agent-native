@@ -194,6 +194,8 @@ export function importFromFigma(
   sources: TokenFiles,
 ): ImportResult {
   const problems: string[] = [];
+  if (exported.size === 0)
+    throw new TokenImportError(["No token files were supplied"]);
   const byFolder = new Map<string, Map<string, unknown>>();
   for (const [path, group] of exported) {
     const [folder, fileName, ...nested] = path.split("/");
@@ -216,7 +218,12 @@ export function importFromFigma(
       continue;
     }
     const modes = byFolder.get(collection.folder) ?? new Map<string, unknown>();
-    modes.set(fileName.slice(0, -SUFFIX.length).toLowerCase(), group);
+    const modeName = fileName.slice(0, -SUFFIX.length).toLowerCase();
+    if (modes.has(modeName)) {
+      problems.push(`${path}: duplicate mode in ${collection.folder}`);
+      continue;
+    }
+    modes.set(modeName, group);
     byFolder.set(collection.folder, modes);
   }
 

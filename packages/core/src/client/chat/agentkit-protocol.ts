@@ -3034,6 +3034,7 @@ export function createAgentKitProtocolAdapter(
                   ? { allowPersistentApproval: false }
                   : {}),
                 ...(event.askId ? { approvalAskId: event.askId } : {}),
+                ...(event.actionQuestion ? { actionQuestion: true } : {}),
               },
             } satisfies AgentApprovalRequest,
           },

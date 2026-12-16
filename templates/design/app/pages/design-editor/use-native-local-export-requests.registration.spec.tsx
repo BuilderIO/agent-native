@@ -1,7 +1,10 @@
 // @vitest-environment happy-dom
 
 import { setAgentNativeApiDisabled } from "@agent-native/core/client/host";
-import type { NativeLocalExportState } from "@shared/native-local-export";
+import {
+  nativeLocalExportStateKey,
+  type NativeLocalExportState,
+} from "@shared/native-local-export";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -13,6 +16,8 @@ import {
 
 const client = vi.hoisted(() => ({
   navigation: null as unknown,
+  streamConnected: false,
+  requestVersion: 0,
   callAction: vi.fn(async (_name?: string): Promise<unknown> => undefined),
   readClientAppState: vi.fn(async (key: string) =>
     key === "navigation:tab-1" ? client.navigation : null,
@@ -23,6 +28,8 @@ vi.mock("@agent-native/core/client/hooks", () => ({
   callAction: client.callAction,
   getBrowserTabId: () => "tab-1",
   readClientAppState: client.readClientAppState,
+  useChangeVersion: () => client.requestVersion,
+  useSyncStreamConnected: () => client.streamConnected,
 }));
 
 (
@@ -36,6 +43,8 @@ describe("native render-context registration", () => {
     client.callAction.mockClear();
     client.readClientAppState.mockClear();
     client.navigation = null;
+    client.streamConnected = false;
+    client.requestVersion = 0;
   });
 
   it("does not read or register exports on a surface without agent-native API access", async () => {
@@ -430,6 +439,102 @@ describe("native render-context registration", () => {
     } finally {
       await act(async () => root.unmount());
       container.remove();
+    }
+  });
+
+  it("follows the request's stream event instead of the 2-second poll once registered", async () => {
+    vi.useFakeTimers();
+    client.navigation = { view: "editor", designId: "design-a" };
+    client.streamConnected = true;
+    const requestKey = nativeLocalExportStateKey("design-a", "tab-1");
+    const requestReads = () =>
+      client.readClientAppState.mock.calls.filter(([key]) => key === requestKey)
+        .length;
+    const container = document.createElement("div");
+    document.body.append(container);
+    const root = createRoot(container);
+    const Probe = ({ version }: { version: number }) => {
+      client.requestVersion = version;
+      useNativeLocalExportRequests({
+        designId: "design-a",
+        isSignedIn: true,
+        enabled: true,
+        onError: () => {},
+        onExport: async () => ({ attachmentRef: "ref", bytes: 1 }),
+      });
+      return null;
+    };
+    try {
+      await act(async () => root.render(<Probe version={0} />));
+      await act(async () => vi.advanceTimersByTimeAsync(2000));
+      expect(client.callAction).toHaveBeenCalledWith(
+        "register-native-render-context",
+        expect.anything(),
+        expect.anything(),
+      );
+      const settled = requestReads();
+      await act(async () => vi.advanceTimersByTimeAsync(10_000));
+      expect(requestReads()).toBe(settled);
+
+      await act(async () => root.render(<Probe version={1} />));
+      expect(requestReads()).toBe(settled + 1);
+
+      await act(async () => vi.advanceTimersByTimeAsync(10_000));
+      expect(requestReads()).toBe(settled + 2);
+    } finally {
+      await act(async () => root.unmount());
+      container.remove();
+    }
+  });
+
+  it("reads again after a busy read when the request's event wakes it meanwhile", async () => {
+    vi.useFakeTimers();
+    client.navigation = { view: "editor", designId: "design-a" };
+    client.streamConnected = true;
+    const requestKey = nativeLocalExportStateKey("design-a", "tab-1");
+    let releaseRead: () => void = () => {};
+    let held = true;
+    client.readClientAppState.mockImplementation(async (key: string) => {
+      if (key === requestKey && held) {
+        held = false;
+        await new Promise<void>((resolve) => (releaseRead = resolve));
+        return null;
+      }
+      return key === "navigation:tab-1" ? client.navigation : null;
+    });
+    const requestReads = () =>
+      client.readClientAppState.mock.calls.filter(([key]) => key === requestKey)
+        .length;
+    const container = document.createElement("div");
+    document.body.append(container);
+    const root = createRoot(container);
+    const Probe = ({ version }: { version: number }) => {
+      client.requestVersion = version;
+      useNativeLocalExportRequests({
+        designId: "design-a",
+        isSignedIn: true,
+        enabled: true,
+        onError: () => {},
+        onExport: async () => ({ attachmentRef: "ref", bytes: 1 }),
+      });
+      return null;
+    };
+    try {
+      await act(async () => root.render(<Probe version={0} />));
+      expect(requestReads()).toBe(1);
+      await act(async () => root.render(<Probe version={1} />));
+      expect(requestReads()).toBe(1);
+      await act(async () => {
+        releaseRead();
+        await vi.advanceTimersByTimeAsync(0);
+      });
+      expect(requestReads()).toBe(2);
+    } finally {
+      await act(async () => root.unmount());
+      container.remove();
+      client.readClientAppState.mockImplementation(async (key: string) =>
+        key === "navigation:tab-1" ? client.navigation : null,
+      );
     }
   });
 

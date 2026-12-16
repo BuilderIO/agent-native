@@ -11,13 +11,13 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import type { TweakDefinition } from "@shared/api";
 import {
-  IconX,
-  IconGripHorizontal,
-  IconPlus,
-  IconAdjustmentsHorizontal,
-} from "@tabler/icons-react";
+  Cross2Icon,
+  DragHandleHorizontalIcon,
+  MixerHorizontalIcon,
+  PlusIcon,
+} from "@radix-ui/react-icons";
+import type { TweakDefinition } from "@shared/api";
 import { useState, useRef, useCallback } from "react";
 
 import { cn } from "@/lib/utils";
@@ -54,7 +54,7 @@ export function TweaksPanelContent({
         <TweakControls tweaks={tweaks} values={values} onChange={onChange} />
       ) : (
         <div className="flex flex-col items-center gap-2 py-6 text-center">
-          <IconAdjustmentsHorizontal className="text-fg-subtle" />
+          <MixerHorizontalIcon className="text-fg-subtle" />
           <Text as="p" textStyle="caption" color="gray">
             {t("designEditor.noTweakControls")}
           </Text>
@@ -65,7 +65,7 @@ export function TweaksPanelContent({
               onClick={(e) => onRequestTweaks(e.currentTarget)}
               color="gray"
             >
-              <IconPlus />
+              <PlusIcon />
               {t("designEditor.addTweakControls")}
             </Button>
           )}
@@ -168,7 +168,7 @@ export function TweaksPanel({
         onMouseDown={handleMouseDown}
       >
         <div className="flex items-center gap-1">
-          <IconGripHorizontal className="text-fg-subtle" />
+          <DragHandleHorizontalIcon className="text-fg-subtle" />
           <Button
             type="button"
             variant="ghost"
@@ -197,7 +197,7 @@ export function TweaksPanel({
                   />
                 }
               >
-                <IconPlus />
+                <PlusIcon />
               </TooltipTrigger>
               <TooltipPopup>{t("designEditor.addTweaks")}</TooltipPopup>
             </Tooltip>
@@ -213,7 +213,7 @@ export function TweaksPanel({
             }}
             aria-label={t("designEditor.closeTweaks")}
           >
-            <IconX />
+            <Cross2Icon />
           </IconButton>
         </div>
       </div>

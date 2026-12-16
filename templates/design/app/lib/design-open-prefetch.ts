@@ -31,7 +31,19 @@ function firstScreenFile(
   );
 }
 
+const creating = new Set<string>();
+
+export function holdWarmUntilCreated(
+  designId: string,
+  created: Promise<unknown>,
+): void {
+  creating.add(designId);
+  const release = () => void creating.delete(designId);
+  created.then(release, release);
+}
+
 export function warmDesignOpen(designId: string): void {
+  if (creating.has(designId)) return;
   const lastStarted = started.get(designId);
   if (lastStarted !== undefined && Date.now() - lastStarted < WARM_TTL_MS) {
     return;

@@ -7,6 +7,7 @@ import { AppSecretDecryptionError } from "../secrets/errors.js";
 import { GEMINI_API_KEY, secretKeyNames } from "../secrets/key-aliases.js";
 import {
   assertCredentialStoreReadable,
+  prefetchSecrets,
   readDeployCredentialEnv,
   resolveSecret,
   resolveSecretDetailed,
@@ -83,8 +84,7 @@ export async function resolveSecretWithAliasesDetailed(
     const detail = await resolveSecretDetailed(key, options);
     return detail.value ? { ...detail, key } : detail;
   }
-  // One name at a time so a personal row under the canonical name, the common
-  // case once Settings writes it, answers without reading the older name.
+  await prefetchSecrets(names);
   const details: { name: string; detail: ResolvedSecretDetail }[] = [];
   for (const name of names) {
     const detail = await resolveSecretDetailed(name, options);

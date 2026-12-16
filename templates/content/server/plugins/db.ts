@@ -6,6 +6,8 @@ import {
 } from "@agent-native/core/search";
 
 import { documentSearchIndex } from "../db/index.js";
+import { stopDocumentCommentCopy } from "../lib/document-comment-copy.js";
+import { prepareDocumentCommentMirror } from "../lib/document-comment-mirror.js";
 import { scheduleStartupMaintenance } from "../lib/startup-maintenance.js";
 
 /**
@@ -1091,7 +1093,7 @@ const contentMigrations = [
   },
 ];
 
-export const runContentMigrations = runMigrations(
+const runContentSchemaMigrations = runMigrations(
   [
     ...contentMigrations,
     {
@@ -2135,6 +2137,31 @@ export const runContentMigrations = runMigrations(
         ON content_column_fills (rule_id, created_at)
         WHERE rule_id IS NOT NULL`,
     },
+    {
+      version: 156,
+      name: "content-t3-agent-request-runs",
+      sql: `ALTER TABLE t3_agent_requests ADD COLUMN IF NOT EXISTS t3_run_id TEXT`,
+    },
+    {
+      version: 157,
+      name: "content-comments-copy-changed-to-review-kit",
+      sql: {},
+    },
+    {
+      version: 158,
+      name: "content-document-source-write-mode",
+      sql: `ALTER TABLE documents ADD COLUMN IF NOT EXISTS source_write_mode TEXT`,
+    },
+    semanticSearchMigration(documentSearchIndex, {
+      version: 159,
+      name: "search-embeddings-documents-text-model",
+    }),
+    {
+      version: 160,
+      name: "content-comments-stop-copying-to-review-kit",
+      sql: {},
+      run: () => stopDocumentCommentCopy(),
+    },
   ],
   { table: "content_migrations" },
 );
@@ -2161,9 +2188,22 @@ export const runContentSourceMigrations = runMigrations(
       version: 5,
       sql: `ALTER TABLE documents ADD COLUMN IF NOT EXISTS source_updated_at TEXT`,
     },
+    {
+      version: 6,
+      sql: `ALTER TABLE documents ADD COLUMN IF NOT EXISTS source_write_mode TEXT`,
+    },
   ],
   { table: "content_source_migrations" },
 );
+
+export async function runContentMigrations(
+  nitroApp: Parameters<typeof runContentSchemaMigrations>[0],
+): Promise<void> {
+  // guard:allow-boot-data-work — boot already awaited these migrations, under this function's name
+  await runContentSchemaMigrations(nitroApp);
+  // guard:allow-boot-data-work — a Page save copies comment anchors in its own transaction, which can't create the kit's tables
+  await prepareDocumentCommentMirror();
+}
 
 /**
  * The migration lists above are the authoritative source for tables, indexes,

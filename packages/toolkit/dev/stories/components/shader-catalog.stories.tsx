@@ -38,9 +38,16 @@ const presets = [
   },
 ];
 
-function Catalog(props: React.ComponentProps<typeof ShaderCatalog>) {
-  const [query, setQuery] = React.useState("");
-  const [selected, setSelected] = React.useState("wave");
+function Catalog({
+  initialQuery = "",
+  initialSelection = "wave",
+  ...props
+}: React.ComponentProps<typeof ShaderCatalog> & {
+  initialQuery?: string;
+  initialSelection?: string;
+}) {
+  const [query, setQuery] = React.useState(initialQuery);
+  const [selected, setSelected] = React.useState(initialSelection);
   const shown = presets.filter((preset) =>
     preset.name.toLowerCase().includes(query.toLowerCase()),
   );
@@ -84,7 +91,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /** The catalog with the props from the controls. */
-export const Playground: Story = { render: (args) => <Catalog {...args} /> };
+export const Playground: Story = {
+  render: (args) => <Catalog {...args} initialSelection="noise" />,
+};
 
 /** Choosing a preset moves the pressed state and the ring. */
 export const Selection: Story = {
@@ -104,13 +113,21 @@ export const Selection: Story = {
 
 /** Typing in the search field narrows the presets. */
 export const Search: Story = {
-  render: (args) => <Catalog {...args} />,
+  render: (args) => <Catalog {...args} initialQuery="Water" />,
   play: async ({ canvas, userEvent }) => {
+    await expect(
+      canvas.getByRole("button", { name: "Water Caustics" }),
+    ).toBeVisible();
+    await userEvent.clear(
+      canvas.getByRole("searchbox", { name: "Search shaders" }),
+    );
     await userEvent.type(
       canvas.getByRole("searchbox", { name: "Search shaders" }),
       "wave",
     );
-    await expect(canvas.queryByRole("button", { name: "Nebula" })).toBeNull();
+    await expect(
+      canvas.queryByRole("button", { name: "Water Caustics" }),
+    ).toBeNull();
     await expect(
       canvas.getByRole("button", { name: "Glowing Wave" }),
     ).toBeInTheDocument();

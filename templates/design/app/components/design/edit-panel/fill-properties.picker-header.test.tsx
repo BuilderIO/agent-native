@@ -143,6 +143,7 @@ function openBasePicker() {
       )!
       .click();
   });
+  act(() => tab("editPanel.colorPicker.custom").click());
 }
 
 describe("FillProperties — the picker header through the paint types", () => {
@@ -167,6 +168,7 @@ describe("FillProperties — the picker header through the paint types", () => {
     expect(tabs()).toHaveLength(2);
 
     act(() => paint("Solid").click());
+    act(() => tab("editPanel.colorPicker.custom").click());
     expect(document.querySelector('input[aria-label="Hex"]')).not.toBeNull();
     expect(tabs()).toHaveLength(2);
   });

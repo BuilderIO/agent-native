@@ -8,9 +8,9 @@ import {
 
 import {
   DESKTOP_RELEASE_CACHE_HEADERS,
-  getDesktopDownloadManifest,
   getDesktopReleaseError,
   isDesktopUpdaterAsset,
+  resolveDesktopUpdaterAssetUrl,
   type DesktopReleaseChannel,
 } from "../../../../lib/desktop-releases";
 import { publicApiError } from "../../../../lib/public-api-errors";
@@ -31,12 +31,10 @@ function safeAssetName(value: string | undefined): string {
   return asset;
 }
 
-function assetNameCandidates(assetName: string): string[] {
-  const candidates = [assetName];
-  if (/^Agent-Native-.+-mac\.zip\.blockmap$/i.test(assetName)) {
-    candidates.push(assetName.replace(/^Agent-Native-/i, "Agent.Native-"));
+function legacyZipBlockmapName(assetName: string): string | undefined {
+  if (/^Agent-Native-.+\.zip\.blockmap$/i.test(assetName)) {
+    return assetName.replace(/^Agent-Native-/i, "Agent.Native-");
   }
-  return candidates;
 }
 
 function parseUpdatePath(value: string | undefined): {
@@ -61,12 +59,12 @@ export default defineEventHandler(async (event) => {
       });
     }
 
-    const manifest = await getDesktopDownloadManifest(request.channel);
-    const candidateNames = assetNameCandidates(assetName);
-    const asset = manifest.assets.find((item) =>
-      candidateNames.includes(item.name),
+    const assetUrl = await resolveDesktopUpdaterAssetUrl(
+      request.channel,
+      assetName,
+      legacyZipBlockmapName(assetName),
     );
-    if (!asset) {
+    if (!assetUrl) {
       throw createError({
         statusCode: 404,
         statusMessage: "Desktop update asset not found",
@@ -74,7 +72,7 @@ export default defineEventHandler(async (event) => {
     }
 
     setResponseHeaders(event, DESKTOP_RELEASE_CACHE_HEADERS);
-    return sendRedirect(event, asset.url, 302);
+    return sendRedirect(event, assetUrl, 302);
   } catch (error) {
     const e = getDesktopReleaseError(error);
     const statusCode = e.statusCode;

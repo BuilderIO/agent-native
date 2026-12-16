@@ -143,6 +143,10 @@ export {
   type EmbedVisibility,
 } from "./embed-audience.js";
 export {
+  EMBED_COPY_REFRESH_INTERVAL_MS,
+  isEmbedCopyDue,
+} from "./embed-refresh.js";
+export {
   MAX_USER_REGEX_INPUT_LENGTH,
   MAX_USER_REGEX_LENGTH,
   analyzeRegexSource,
@@ -317,6 +321,7 @@ export {
   isAutozQaEmail,
   isQaTestEmail,
   isTestIdentityEmail,
+  legacyStoredTestIdentityEmailSql,
   testIdentityEmailSql,
 } from "./qa-test-email.js";
 export {

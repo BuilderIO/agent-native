@@ -103,7 +103,7 @@ async function withThreadOrgDb(
   seed: string,
   run: (pg: Awaited<ReturnType<typeof createTestPglite>>) => Promise<void>,
 ): Promise<void> {
-  const pg = await createTestPglite();
+  const pg = await createTestPglite({ reuseEmptyBootstrap: true });
   const capturingExecute = vi.mocked(mockDb.execute).getMockImplementation()!;
   try {
     await pg.exec(`
@@ -230,7 +230,7 @@ describe("observability store: per-user isolation", () => {
     });
 
     it("rolls recurring automation runs up by resource without crossing orgs", async () => {
-      const pg = await createTestPglite();
+      const pg = await createTestPglite({ reuseEmptyBootstrap: true });
       try {
         await pg.exec(`
           CREATE TABLE agent_trace_summaries (
@@ -474,7 +474,7 @@ describe("observability store: per-user isolation", () => {
     });
 
     it("makes a NULL-org thread reviewable by its trace org only, and only for its owner", async () => {
-      const pg = await createTestPglite();
+      const pg = await createTestPglite({ reuseEmptyBootstrap: true });
       const capturingExecute = vi
         .mocked(mockDb.execute)
         .getMockImplementation()!;
@@ -546,7 +546,7 @@ describe("observability store: per-user isolation", () => {
     });
 
     it("adopts a NULL-org thread only when the owner's runs on it name a single org", async () => {
-      const pg = await createTestPglite();
+      const pg = await createTestPglite({ reuseEmptyBootstrap: true });
       const capturingExecute = vi
         .mocked(mockDb.execute)
         .getMockImplementation()!;
@@ -905,7 +905,7 @@ describe("observability store: per-user isolation", () => {
     });
 
     it("keeps scoped threads from summary runs without exposing those runs", async () => {
-      const pg = await createTestPglite();
+      const pg = await createTestPglite({ reuseEmptyBootstrap: true });
       try {
         await pg.exec(`
           CREATE TABLE agent_trace_summaries (
@@ -1855,7 +1855,7 @@ describe("promoted eval datasets on Postgres", () => {
   it.each([["alice@example.com"], [null]])(
     "finds and claims a dataset for owner %s",
     async (userId) => {
-      const pg = await createTestPglite();
+      const pg = await createTestPglite({ reuseEmptyBootstrap: true });
       const capturingExecute = vi
         .mocked(mockDb.execute)
         .getMockImplementation()!;

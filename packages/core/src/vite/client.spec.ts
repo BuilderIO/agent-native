@@ -882,6 +882,41 @@ describe("client optional peer stubs", () => {
   });
 });
 
+const AGENTKIT_NESTED_PACKAGES = [
+  "ajv",
+  "lowlight",
+  "highlight.js",
+  "@assistant-ui/react",
+  "assistant-stream",
+  "secure-json-parse",
+  "react-markdown",
+  "void-elements",
+  "unified",
+  "extend",
+  "hast-util-to-jsx-runtime",
+  "style-to-js",
+  "remark-parse",
+  "mdast-util-from-markdown",
+  "micromark",
+  "debug",
+  "recharts",
+  "decimal.js-light",
+  "eventemitter3",
+  "react-is",
+  "@tiptap/react",
+  "use-sync-external-store",
+  "tiptap-markdown",
+  "markdown-it-task-lists",
+];
+
+function installStubPackages(root: string, names: readonly string[]): void {
+  for (const name of names) {
+    const dir = path.join(root, "node_modules", ...name.split("/"));
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "package.json"), JSON.stringify({ name }));
+  }
+}
+
 function findPlugin(name: string) {
   const plugins = (defineConfig().plugins ?? [])
     .flat()
@@ -5384,7 +5419,7 @@ describe("local-core dev aliases and router dedupe", () => {
     expect(deps).toContain("@agent-native/toolkit > @codemirror/lang-sql");
     expect(deps).not.toContain("@agent-native/core > @codemirror/lang-sql");
     expect(deps).not.toContain("@agent-native/core > @sentry/browser");
-    expect(deps).toContain(
+    expect(deps).not.toContain(
       "@agent-native/toolkit > @shadcn/react/message-scroller",
     );
     expect(deps).not.toContain("@agent-native/core > @tiptap/react");
@@ -5510,6 +5545,10 @@ describe("local-core dev aliases and router dedupe", () => {
       }),
     );
     fs.writeFileSync(path.join(corePackageDir, "index.js"), "export {};\n");
+    installStubPackages(tmpDir, [
+      "@agent-native/toolkit",
+      ...AGENTKIT_NESTED_PACKAGES,
+    ]);
 
     try {
       process.chdir(tmpDir);
@@ -5624,6 +5663,46 @@ describe("local-core dev aliases and router dedupe", () => {
         ]),
       );
       expect(include).not.toEqual(expect.arrayContaining(["recharts"]));
+    } finally {
+      process.chdir(previousCwd);
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it("drops nested Chat prebundle entries the installed tree cannot resolve", () => {
+    const previousCwd = process.cwd();
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "an-vite-npm-tree-"));
+    fs.writeFileSync(
+      path.join(tmpDir, "package.json"),
+      JSON.stringify({
+        dependencies: {
+          "@agent-native/agentkit": "^0.1.0",
+          "@agent-native/agentkit-react": "^0.1.0",
+          "@agent-native/core": "^0.176.0",
+          "@agent-native/toolkit": "^0.19.0",
+          react: "^19.2.0",
+        },
+      }),
+    );
+    installStubPackages(tmpDir, [
+      "@agent-native/core",
+      "@agent-native/toolkit",
+      ...AGENTKIT_NESTED_PACKAGES.filter((name) => name !== "style-to-js"),
+      "style-to-object",
+    ]);
+
+    try {
+      process.chdir(tmpDir);
+      const include =
+        (defineConfig().optimizeDeps as { include?: string[] } | undefined)
+          ?.include ?? [];
+
+      expect(include).not.toContain(
+        "@agent-native/toolkit > react-markdown > hast-util-to-jsx-runtime > style-to-js",
+      );
+      expect(include).toContain(
+        "@agent-native/toolkit > react-markdown > unified > extend",
+      );
     } finally {
       process.chdir(previousCwd);
       fs.rmSync(tmpDir, { recursive: true, force: true });

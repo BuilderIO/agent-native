@@ -73,3 +73,14 @@ describe("normalizeScrubNumber rounding", () => {
     expect(normalizeScrubNumber(-0.004, { ...away, precision: 2 })).toBe(0);
   });
 });
+
+it.each(["1px2", "px12", "12pxpx", "12px.3", "2+*3", "2*/3", "1+(/2)"])(
+  "rejects malformed expression %s without repairing it",
+  (text) => {
+    expect(parseScrubExpression(text, 0, { unit: "px" })).toBeNull();
+  },
+);
+
+it("keeps large finite results finite when rounding", () => {
+  expect(parseScrubExpression("10^308", 0)?.value).toBe(1e308);
+});

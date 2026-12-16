@@ -21,6 +21,10 @@ export {
   bumpChangeVersion,
 } from "../use-change-version.js";
 export {
+  isSyncStreamConnected,
+  useSyncStreamConnected,
+} from "../sync-stream-state.js";
+export {
   useDemoModeStatus,
   type DemoModeStatus,
 } from "../use-demo-mode-status.js";
@@ -105,6 +109,7 @@ export {
   type UsePollLoopHandle,
 } from "../use-poll-loop.js";
 export { useAfterPaint, scheduleAfterPaint } from "../use-after-paint.js";
+export { useDelayedLoading } from "../use-delayed-loading.js";
 export {
   LocalModelStore,
   type CollectionSnapshot,

@@ -1,4 +1,4 @@
-import { IconSearch } from "@tabler/icons-react";
+import { MagnifyingGlassIcon } from "@radix-ui/react-icons";
 import * as React from "react";
 
 import {
@@ -125,13 +125,12 @@ function SidebarSearch({
         aria-label={label}
         placeholder={placeholder ?? label}
         size="lg"
-        radius="large"
         className="sidebar-search"
         maxLength={maxLength}
         onFocus={openOnFocus ? () => setOpen(true) : undefined}
       >
         <InputSlot side="left">
-          <IconSearch aria-hidden />
+          <MagnifyingGlassIcon aria-hidden />
         </InputSlot>
         {shortcut ? (
           <InputSlot side="right">

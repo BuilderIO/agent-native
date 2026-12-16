@@ -59,12 +59,13 @@ describe("SizingField token menu", () => {
         </DesignColorTokensProvider>,
       ),
     );
-    const trigger = container.querySelector<HTMLButtonElement>(
-      'button[aria-label^="W sizing mode"]',
+    // oracle-change: the W field is the combobox (its chevron is decoration), so a click on the field opens the list
+    const field = container.querySelector<HTMLInputElement>(
+      'input[aria-label="W size in pixels"]',
     );
-    if (!trigger) throw new Error("missing sizing trigger");
+    if (!field) throw new Error("missing W field");
     await act(async () => {
-      trigger.click();
+      field.click();
     });
 
     expect(document.body.textContent).toContain(

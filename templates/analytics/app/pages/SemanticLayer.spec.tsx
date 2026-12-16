@@ -3,6 +3,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
+import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type {
@@ -16,6 +17,11 @@ const SOURCE_INDEX_WARNING =
 const mocks = vi.hoisted(() => {
   const state = {
     entries: [] as DictionaryEntry[],
+    dbtMetrics: {
+      status: "available",
+      metrics: [] as Array<{ name: string; description?: string }>,
+    },
+    dictionaryArgs: [] as Array<Record<string, unknown>>,
     sources: [] as Array<{ id: string; label: string; status: string }>,
     sourceIndexStatus: "available" as SourceIndexStatus,
     scanCoverage: {
@@ -38,15 +44,19 @@ const mocks = vi.hoisted(() => {
 });
 
 vi.mock("@agent-native/core/client/hooks", () => ({
-  callAction: async (name: string) => {
+  callAction: async (name: string, args: Record<string, unknown>) => {
     if (name !== "list-data-dictionary") {
       throw new Error(`Unexpected action: ${name}`);
     }
+    mocks.dictionaryArgs.push(args);
     return mocks.page();
   },
   useActionQuery: (name: string) => {
     if (name === "list-data-dictionary") {
       return { data: mocks.page(), isLoading: false, isError: false };
+    }
+    if (name === "list-dbt-semantic-metrics") {
+      return { data: mocks.dbtMetrics, isLoading: false, isError: false };
     }
     if (name === "get-brain-overview") {
       return {
@@ -179,6 +189,8 @@ describe("SemanticLayer", () => {
         aiGenerated: true,
       },
     ];
+    mocks.dbtMetrics = { status: "available", metrics: [] };
+    mocks.dictionaryArgs = [];
     mocks.mutateAsync.mockClear();
     queryClient = new QueryClient({
       defaultOptions: { queries: { retry: false } },
@@ -199,9 +211,11 @@ describe("SemanticLayer", () => {
   async function renderPage() {
     await act(async () => {
       root.render(
-        <QueryClientProvider client={queryClient}>
-          <SemanticLayer />
-        </QueryClientProvider>,
+        <MemoryRouter>
+          <QueryClientProvider client={queryClient}>
+            <SemanticLayer />
+          </QueryClientProvider>
+        </MemoryRouter>,
       );
     });
     for (let attempt = 0; attempt < 50; attempt += 1) {
@@ -229,6 +243,31 @@ describe("SemanticLayer", () => {
     if (!button) throw new Error(`No button labelled ${text}`);
     return button;
   }
+
+  it("lists live dbt metrics read-only and leaves dbt index entries out of definitions", async () => {
+    mocks.dbtMetrics = {
+      status: "available",
+      metrics: [
+        { name: "nbms_created", description: "New business meetings." },
+      ],
+    };
+    await renderPage();
+
+    const dbtRow = row("nbms_created");
+    expect(dbtRow.textContent).toContain("New business meetings.");
+    expect(dbtRow.querySelector("button")).toBeNull();
+    expect(mocks.dictionaryArgs[0]).toMatchObject({
+      excludeSourceKind: "dbt",
+    });
+  });
+
+  it("says dbt metrics failed to load instead of showing an empty list", async () => {
+    mocks.dbtMetrics = { status: "failed", metrics: [] };
+    await renderPage();
+
+    expect(container.textContent).toContain("semanticLayer.dbtLoadFailed");
+    expect(container.textContent).not.toContain("semanticLayer.dbtEmpty");
+  });
 
   it("labels deprecated entries with the deprecated status", async () => {
     await renderPage();
@@ -267,7 +306,7 @@ describe("SemanticLayer", () => {
     expect(container.textContent).toContain("2");
   });
 
-  it("labels the dbt status toggle when its connection state is unknown", async () => {
+  it("sends the dbt row to its Settings › Integrations page, labelled Manage while its state is unknown", async () => {
     mocks.sources = [{ id: "dbt", label: "dbt Cloud", status: "unknown" }];
     await renderPage();
 
@@ -279,18 +318,12 @@ describe("SemanticLayer", () => {
         ?.click();
     });
 
-    const manageDbtButton = container.querySelector<HTMLButtonElement>(
-      'button[aria-expanded="false"]',
+    // oracle-change: the dbt row no longer expands a form in place; it links to Settings › Integrations.
+    const manageDbt = container.querySelector<HTMLAnchorElement>(
+      'a[href="/settings/integrations/dbt"]',
     );
-    expect(manageDbtButton).toBeDefined();
-    expect(manageDbtButton?.textContent?.trim()).toBe("dataSources.manage");
-    expect(manageDbtButton?.getAttribute("aria-expanded")).toBe("false");
-
-    await act(async () => {
-      manageDbtButton?.click();
-    });
-
-    expect(manageDbtButton?.getAttribute("aria-expanded")).toBe("true");
+    if (!manageDbt) throw new Error("No dbt Manage link");
+    expect(manageDbt.textContent.trim()).toBe("dataSources.manage");
   });
 
   it("shows legacy unresolved tracking coverage as unavailable", async () => {

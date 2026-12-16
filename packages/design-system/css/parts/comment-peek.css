@@ -1,106 +1,151 @@
 /*
  * Part: comment-peek
  *
- *   <div class="comment-peek" role="tooltip" [data-open]>
- *     <span class="comment-peek-header">
- *       <span class="comment-peek-avatar">     the first author
- *       <span class="comment-peek-author">     their name
- *       <span class="comment-peek-time">       when they wrote it
- *     <span class="comment-peek-body">         the first comment, two lines at most
+ *   <div class="comment-peek" role="tooltip" [data-open] [data-unread] [data-align-end] [data-measured]>
+ *     <div class="comment-peek-frame">
+ *       <div class="comment-peek-content">
+ *         <span class="comment-peek-avatars">    the thread's authors, as on the pin
+ *           <span class="comment-peek-avatar">
+ *         <span class="comment-peek-header">
+ *           <span class="comment-peek-author">   the first author's name
+ *           <span class="comment-peek-time">     when they wrote it
+ *         <span class="comment-peek-body">       the first comment, two lines at most
+ *         <span class="comment-peek-meta">       the reply count
  *
- * A comment pin's preview: a card that reads the thread's first comment. The
- * owner positions it with the same box as the pin's open thread card, so the
- * pin-side corner stays put when the thread opens in its place. The part
- * sizes to its content and sits on the pin side of that box:
- * `data-align-end` pushes it to the inline end, and `data-below` marks a card
- * that opens downward. The square corner is the one nearest the pin.
- * `data-open` shows it and makes it a click target that opens the thread; the
- * owner decides when, on hover and on keyboard focus alike. Mount it only
- * while shown; it opens from its closed state with `@starting-style`.
+ * A comment pin's hover state: the pin's own frame gets bigger. The owner
+ * puts the part over the pin with its bottom-start corner on the pin's and
+ * passes the pin's size as `--comment-peek-pin-width` and
+ * `--comment-peek-pin-height`. Closed, the frame is exactly the pin, with its
+ * avatars where the pin's sit. Open, the frame grows up and toward the inline
+ * end to the content's measured size (`--comment-peek-width` and
+ * `--comment-peek-height`, which the component sets), keeping the pin's square
+ * bottom-start corner. The content is laid out at full size from the frame's
+ * top-start corner, so it rides the rising top edge and the growing frame
+ * uncovers it. Nothing fades. `data-align-end` mirrors it for a pin with no
+ * room past it and no canvas to pan: the owner puts its bottom-end corner on
+ * the pin's, and it grows up and toward the inline start with its square
+ * corner at the bottom end. It takes the pin's fill:
+ * brand when unread, the raised surface when read. `data-open` shows it and
+ * makes it a click target that opens the thread. The component sets
+ * `data-measured` once it knows the content's size; until then nothing
+ * transitions, so the grow always starts from the pin.
  */
 
 @layer components {
   .comment-peek {
+    --_pin-h: var(
+      --comment-peek-pin-height,
+      calc(var(--control-height-3) + var(--space-1))
+    );
+    --_pin-w: var(--comment-peek-pin-width, var(--_pin-h));
+    --_pin-r: calc(var(--_pin-h) / 2);
+    --_pin-pad: calc(var(--space-1) / 2);
+    --_w: var(--comment-peek-width, var(--_pin-w));
+    --_h: var(--comment-peek-height, var(--_pin-h));
+    --_pad-x: var(--space-4);
+    --_pad-y: var(--space-4);
+    --_r: var(--radius-6);
+    --_fill: var(--surface-raised);
+    --_fg: var(--fg-default);
+    --_fg-muted: var(--fg-muted);
+    --_edge: var(--line-subtle);
+    --_duration: var(--duration-1);
+    --_closed-x: calc(var(--_pin-pad) - var(--_pad-x));
+    --_closed-y: calc(var(--_pin-pad) - var(--_pad-y));
+    --_open-radius: var(--_r) var(--_r) var(--_r) 0;
+
+    pointer-events: none;
+    cursor: pointer;
+    visibility: hidden;
+    transition: visibility 0s linear var(--_duration);
+  }
+
+  .comment-peek[data-unread] {
+    --_fill: var(--fill-brand);
+    --_fg: var(--fg-on-brand);
+    --_fg-muted: color-mix(in srgb, var(--fg-on-brand) 75%, transparent);
+    --_edge: transparent;
+  }
+
+  .comment-peek[data-align-end] {
+    --_closed-x: calc(
+      var(--_w) - var(--_pin-w) + var(--_pin-pad) - var(--_pad-x)
+    );
+    --_open-radius: var(--_r) var(--_r) 0 var(--_r);
+  }
+
+  .comment-peek-frame {
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+    inline-size: var(--_pin-w);
+    block-size: var(--_pin-h);
+    border-radius: var(--_pin-r) var(--_pin-r) var(--_pin-r) 0;
+    corner-shape: var(--corner-shape, round);
+    background-color: var(--_fill);
+    box-shadow:
+      0 0 0 1px var(--_edge),
+      var(--shadow-4);
+    color: var(--_fg);
+    font-size: var(--font-size-2);
+    line-height: var(--line-height-2);
+    transition-property: inline-size, block-size, border-radius;
+    transition-duration: var(--_duration);
+    transition-timing-function: var(--ease-exit);
+  }
+
+  .comment-peek-content {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
     box-sizing: border-box;
     inline-size: max-content;
     min-inline-size: calc(var(--space-9) * 4);
     max-inline-size: calc(var(--space-9) * 5);
-    padding: var(--space-3) var(--space-4);
-    border-radius: var(--radius-6) var(--radius-6) var(--radius-6) 0;
-    corner-shape: var(--corner-shape, round);
-    background-color: var(--surface-raised);
-    box-shadow:
-      0 0 0 1px var(--line-subtle),
-      var(--shadow-4);
-    color: var(--fg-default);
-    font-size: var(--font-size-2);
-    line-height: var(--line-height-2);
-    pointer-events: none;
-    cursor: pointer;
-    opacity: 0;
-    visibility: hidden;
-    transform: scale(0.85);
-    transform-origin: bottom left;
-    transition:
-      opacity var(--duration-1) var(--ease-exit),
-      transform var(--duration-1) var(--ease-exit),
-      visibility 0s linear var(--duration-1);
+    padding: var(--_pad-y) var(--_pad-x);
+    translate: var(--_closed-x) var(--_closed-y);
+    transition: translate var(--_duration) var(--ease-exit);
   }
 
-  .comment-peek[data-align-end] {
-    margin-inline-start: auto;
-    border-radius: var(--radius-6) var(--radius-6) 0 var(--radius-6);
-    transform-origin: bottom right;
+  .comment-peek[data-align-end] .comment-peek-content {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
   }
 
-  .comment-peek[data-below] {
-    border-end-start-radius: var(--radius-6);
-    border-start-start-radius: 0;
-    transform-origin: top left;
-  }
-
-  .comment-peek[data-below][data-align-end] {
-    border-start-start-radius: var(--radius-6);
-    border-start-end-radius: 0;
-    border-end-end-radius: var(--radius-6);
-    border-end-start-radius: var(--radius-6);
-    transform-origin: top right;
-  }
-
-  .comment-peek[data-open] {
-    pointer-events: auto;
-    opacity: 1;
-    visibility: visible;
-    transform: scale(1);
-    transition:
-      opacity var(--duration-1) var(--ease-enter),
-      transform var(--duration-1) var(--ease-enter),
-      visibility 0s;
-  }
-
-  /* A peek mounts only while shown, so it opens from the closed state. */
-  @starting-style {
-    .comment-peek[data-open] {
-      opacity: 0;
-      transform: scale(0.85);
-    }
-  }
-
-  .comment-peek-header {
+  .comment-peek-avatars {
     display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    min-inline-size: 0;
+    margin-block-end: var(--space-3);
   }
 
   .comment-peek-avatar {
+    position: relative;
     display: inline-flex;
     flex-shrink: 0;
     overflow: hidden;
     border-radius: 50%;
+    box-shadow: 0 0 0 calc(var(--space-1) / 2) var(--_fill);
+  }
+
+  .comment-peek-avatar + .comment-peek-avatar {
+    margin-inline-start: calc(var(--space-1) * -1);
+  }
+
+  /* The first author sits on top, as on the pin. */
+  .comment-peek-avatar:nth-child(1) {
+    z-index: 3;
+  }
+
+  .comment-peek-avatar:nth-child(2) {
+    z-index: 2;
+  }
+
+  .comment-peek-header {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    min-inline-size: 0;
   }
 
   .comment-peek-author {
@@ -111,13 +156,19 @@
     font-weight: var(--font-weight-strong);
   }
 
-  .comment-peek-time {
+  .comment-peek-time,
+  .comment-peek-meta {
     flex-shrink: 0;
-    color: var(--fg-muted);
+    color: var(--_fg-muted);
     white-space: nowrap;
   }
 
+  .comment-peek-meta {
+    margin-block-start: var(--space-2);
+  }
+
   .comment-peek-body {
+    margin-block-start: var(--space-1);
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
@@ -126,16 +177,40 @@
     overflow-wrap: anywhere;
   }
 
+  .comment-peek[data-open] {
+    pointer-events: auto;
+    visibility: visible;
+    transition: visibility 0s;
+  }
+
+  .comment-peek[data-open] .comment-peek-frame {
+    inline-size: var(--_w);
+    block-size: var(--_h);
+    border-radius: var(--_open-radius);
+    transition-timing-function: var(--ease-enter);
+  }
+
+  .comment-peek[data-open] .comment-peek-content {
+    translate: 0 0;
+    transition-timing-function: var(--ease-enter);
+  }
+
+  .comment-peek:not([data-measured])
+    :is(.comment-peek-frame, .comment-peek-content) {
+    transition: none;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .comment-peek,
-    .comment-peek[data-open] {
-      transform: none;
+    .comment-peek *,
+    .comment-peek[data-open],
+    .comment-peek[data-open] * {
       transition: none;
     }
   }
 
   @media (forced-colors: active) {
-    .comment-peek {
+    .comment-peek-frame {
       border: 1px solid CanvasText;
     }
   }

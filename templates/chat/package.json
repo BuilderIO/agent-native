@@ -40,7 +40,7 @@
     "react-dom": "catalog:",
     "react-router": "^8.1.0",
     "use-sync-external-store": "^1.6.0",
-    "zod": "^4.4.3",
+    "zod": "^4.6.7",
     "zustand": "^5.0.15"
   },
   "devDependencies": {

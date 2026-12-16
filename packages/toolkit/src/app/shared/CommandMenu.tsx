@@ -314,7 +314,12 @@ function CommandShortcut({ children, className }: CommandShortcutProps) {
 }
 
 function CommandSeparator({ className }: { className?: string }) {
-  return <CommandSeparatorPrimitive className={cn("my-1", className)} />;
+  return (
+    <CommandSeparatorPrimitive
+      aria-hidden="true"
+      className={cn("my-1", className)}
+    />
+  );
 }
 
 export interface CommandMenuDoc {
@@ -1047,12 +1052,12 @@ export function CommandMenu<TAppContext = unknown>({
         ? (renderResultsHasItems?.(search) ?? hasCommandItems(renderedResults))
         : hasCommandItems(renderedResults));
     const hasResults = hasCommandResults || hasDynamicItems;
+    const hasSystemResults =
+      !activeAppPage &&
+      (showSettingsRow || showChangelogRow || showAboutRow || showSignOutRow);
     const noMatchSuggestions =
       !hasResults && search.trim() ? noMatchSuggestionsSlot?.(search) : null;
-    const list = (
-      // Fit the menu's own content instead of a fixed number of rows: a fixed height cut the lower rows ("Log out",
-      // "Ask AI anything...") below the fold. A viewport-relative cap keeps the whole menu visible when it fits and still
-      // bounds a long list on a short window, where the list scrolls rather than overflowing.
+    const optionsList = (
       <CommandListPrimitive className="max-h-[min(420px,60vh)]">
         {activeAppPage ? (
           <CommandGroup heading={activeAppPage.title}>
@@ -1134,25 +1139,7 @@ export function CommandMenu<TAppContext = unknown>({
 
         {renderResultsPosition === "after" ? renderedResults : null}
 
-        {!hasResults && (emptyState != null || noMatchSuggestions != null) ? (
-          <div
-            role="status"
-            aria-live="polite"
-            className="px-3 py-6 text-center text-sm text-muted-foreground"
-          >
-            {emptyState}
-            {noMatchSuggestions != null ? (
-              <div className="mt-3">{noMatchSuggestions}</div>
-            ) : null}
-          </div>
-        ) : null}
-
-        {!activeAppPage &&
-        (showSettingsRow ||
-          showChangelogRow ||
-          showAboutRow ||
-          showSignOutRow ||
-          showAgentFallback) ? (
+        {!activeAppPage && (hasSystemResults || showAgentFallback) ? (
           <>
             {hasResults ? <CommandSeparator /> : null}
             {/* One group, one heading, an icon on every row, and the same row rhythm as the app command groups above. */}
@@ -1284,6 +1271,26 @@ export function CommandMenu<TAppContext = unknown>({
           </>
         ) : null}
       </CommandListPrimitive>
+    );
+    const list = (
+      <>
+        {!hasResults &&
+        !(search.trim() && hasSystemResults) &&
+        (emptyState != null || noMatchSuggestions != null) ? (
+          <div
+            role="status"
+            aria-live="polite"
+            className="px-3 py-6 text-center text-sm text-muted-foreground"
+          >
+            {emptyState}
+            {noMatchSuggestions != null ? (
+              <div className="mt-3">{noMatchSuggestions}</div>
+            ) : null}
+          </div>
+        ) : null}
+
+        {optionsList}
+      </>
     );
 
     if (!activeAppPage && appCommandGroups === undefined && !embeddedChatSlot) {
@@ -1452,7 +1459,10 @@ export function CommandMenu<TAppContext = unknown>({
                 leading={
                   inputAdornment != null ? (
                     <>
-                      <IconSearch className="me-2 h-4 w-4 shrink-0 opacity-50" />
+                      <IconSearch
+                        aria-hidden="true"
+                        className="me-2 h-4 w-4 shrink-0 opacity-50"
+                      />
                       {inputAdornment}
                     </>
                   ) : undefined
