@@ -467,3 +467,11 @@ export function secretsInUrl(value: string): string[] {
     return [value];
   }
 }
+
+export const OUTPUT_TAIL_CHARS = 4_000;
+
+/** The bounded end of a child's output, ready to append to an error message. */
+export function formatOutputTail(output: string): string {
+  const tail = output.trim().slice(-OUTPUT_TAIL_CHARS);
+  return tail ? `\n${tail}` : "";
+}
