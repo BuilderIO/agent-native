@@ -99,7 +99,7 @@ Commands:
                Writes ${AN_VAULT_ENV.url}, ${AN_VAULT_ENV.deploymentId}
                and ${AN_VAULT_ENV.deploymentKey} to the env file.
     --app <id>          App id (default: package.json name)
-    --workspace <name>  Workspace, the vault's issuer (default: workspace folder name)
+    --workspace <name>  Workspace name in the vault (default: workspace folder name)
     --reenroll          Give the connected deployment a new key instead
     --url <url>         Data plane (default: ${AN_VAULT_DEFAULT_URL})
     --admin-url <url>   Approval host (default: ${AN_VAULT_DEFAULT_ADMIN_URL})
