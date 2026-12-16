@@ -5,6 +5,7 @@ import { pathToFileURL } from "node:url";
 
 import { findStrictTestIssues } from "./guard-strict-test-lint.ts";
 import { GUARD_EXIT_COULD_NOT_RUN } from "./lib/changed-lines.mjs";
+import { applyGraduatedBaseline } from "./lib/graduated-baselines.mjs";
 import {
   isGeneratedSource,
   isHandwrittenSource,
@@ -260,6 +261,13 @@ function main() {
     findings.push(...result.findings);
   }
 
+  const { remaining } = applyGraduatedBaseline(
+    "strict-lint",
+    findings,
+    (finding) => finding.file,
+    { root: rootDir },
+  );
+  findings.splice(0, findings.length, ...remaining);
   if (findings.length === 0) {
     console.log(
       `${GUARD_NAME}: OK (${fileCount} changed file(s), no strict-lint findings on added lines)`,
