@@ -1632,11 +1632,11 @@ jobs:
           key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
           restore-keys: playwright-${{ runner.os }}-
 
-      # An occasional apt/CDN stall turns a 12 s install into 8+ min; a bounded retry beats waiting it out.
+      # Killing pnpm with `timeout` orphans apt-get, which keeps the dpkg lock and fails the retry; bound apt's own network stalls instead.
       - name: Install Playwright Chromium
         run: |
-          timeout 120 pnpm exec playwright install --only-shell --with-deps chromium ||
-            timeout 180 pnpm exec playwright install --only-shell --with-deps chromium
+          printf 'Acquire::http::Timeout "15";\nAcquire::Retries "3";\n' | sudo tee /etc/apt/apt.conf.d/99ci-fast-fail >/dev/null
+          pnpm exec playwright install --only-shell --with-deps chromium
 
       - name: Build and migrate Content for the convergence lane
         id: convergence-build
