@@ -913,6 +913,61 @@ describe("route-state client helpers", () => {
     }
   });
 
+  it("reads a navigation command whose event lands while the first read is in flight", async () => {
+    vi.useFakeTimers();
+    const { fetchMock, state } = makeAppStateFetch({});
+    let releaseFirstRead: () => void = () => {};
+    let firstRead = true;
+    vi.stubGlobal(
+      "fetch",
+      async (url: RequestInfo | URL, init?: RequestInit) => {
+        const keys = batchedKeys(url) ?? [appStateKey(url)];
+        if (
+          firstRead &&
+          (init?.method ?? "GET") === "GET" &&
+          keys.includes("navigate:tab-race")
+        ) {
+          firstRead = false;
+          const response = await fetchMock(url, init);
+          await new Promise<void>((resolve) => (releaseFirstRead = resolve));
+          return response;
+        }
+        return fetchMock(url, init);
+      },
+    );
+    const commands: unknown[] = [];
+    function Harness() {
+      useSemanticNavigationState({
+        state: { view: "editor" },
+        browserTabId: "tab-race",
+        onCommand: (command) => commands.push(command),
+      });
+      return null;
+    }
+    reportStreamConnected("race-stream", true);
+    const rendered = renderWithQueryClient(<Harness />);
+    try {
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(10);
+      });
+      state["navigate:tab-race"] = { path: "/settings" };
+      await act(async () => {
+        bumpChangeVersion("app-state:navigate:tab-race", 1);
+        await vi.advanceTimersByTimeAsync(10);
+      });
+      await act(async () => {
+        releaseFirstRead();
+        await vi.advanceTimersByTimeAsync(10);
+      });
+      expect(commands).toEqual([{ path: "/settings" }]);
+    } finally {
+      act(() => rendered.root.unmount());
+      rendered.container.remove();
+      resetStreamConnectedForTests();
+      vi.useRealTimers();
+    }
+  });
+
   it("reads the first available command key and deletes the consumed command", async () => {
     const { deletes, fetchMock } = makeAppStateFetch({
       "navigate:tab-1": { view: "thread", threadId: "thread-2", _writeId: "a" },

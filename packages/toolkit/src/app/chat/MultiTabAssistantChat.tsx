@@ -2409,7 +2409,13 @@ export function MultiTabAssistantChat({
         // Best effort: task cards and manual history still work if this poll fails.
       }
     },
-    { intervalMs: agentTeamPollInterval, pauseWhenHidden: true },
+    {
+      intervalMs: agentTeamPollInterval,
+      // The idle interval would otherwise stretch the timeout to four minutes,
+      // holding back the first fast poll after a chat starts.
+      timeoutMs: Math.max(10_000, agentTeamPollMs * 4),
+      pauseWhenHidden: true,
+    },
   );
   const pollAgentTeamNow = useRef(agentTeamPoll.pollNow);
   pollAgentTeamNow.current = agentTeamPoll.pollNow;

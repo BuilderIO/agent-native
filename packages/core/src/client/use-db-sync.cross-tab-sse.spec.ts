@@ -4,7 +4,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   _resetSyncTransportRegistryForTests,
-  isSyncStreamConnected,
   REALTIME_CAP_POLL_LIVE,
   subscribeSyncEvents,
   type SyncEvent,
@@ -178,20 +177,6 @@ describe("cross-tab SSE sharing", () => {
     expect(received.at(-1)).toEqual(CHANGE);
     expect(FakeEventSource.instances).toHaveLength(0);
     unsub();
-  });
-
-  it("counts a follower as live while its leader streams, and not after it leaves", async () => {
-    FakeLockManager.grant = false;
-    const unsub = subscribeSyncEvents({ onEvents: () => {} });
-    await vi.advanceTimersByTimeAsync(50);
-
-    FakeBroadcastChannel.instances.at(-1)?.onmessage?.({
-      data: { type: "sse-state", connected: true, capabilities: [] },
-    });
-    expect(isSyncStreamConnected()).toBe(true);
-
-    unsub();
-    expect(isSyncStreamConnected()).toBe(false);
   });
 
   it("promotes a follower to leader when the holder releases", async () => {

@@ -420,7 +420,11 @@ export function useSemanticNavigationState<
 
   useEffect(() => {
     if (!enabled || commandVersion === 0) return;
-    void queryClient.invalidateQueries({ queryKey: commandQueryKey });
+    // Invalidating joins a first read still in flight, which may predate the
+    // write; cancel it so the refetch reads after the event.
+    void queryClient
+      .cancelQueries({ queryKey: commandQueryKey })
+      .then(() => queryClient.invalidateQueries({ queryKey: commandQueryKey }));
   }, [enabled, queryClient, commandQueryKey, commandVersion]);
 
   useEffect(() => {

@@ -969,7 +969,6 @@ class SyncTransport {
   private setSseConnected(connected: boolean): void {
     if (this.sseConnected === connected) return;
     this.sseConnected = connected;
-    reportStreamConnected(this, connected);
     this.notifySseState();
     this.broadcast({
       type: "sse-state",
@@ -1226,6 +1225,9 @@ class SyncTransport {
     });
     this.eventSource = source;
     source.onopen = () => {
+      // The local stream replays nothing it missed while down; the hosted
+      // gateway reconnects from its cursor.
+      const reopenedLocal = this.mode === "local" && this.localSseOpened;
       if (this.mode === "local") {
         this.localSseOpened = true;
         this.localRefusalAttempts = 0;
@@ -1242,7 +1244,8 @@ class SyncTransport {
       if (this.mode === "hosted") {
         this.consecutiveFailures = 0;
       }
-      this.schedulePoll();
+      if (reopenedLocal) this.pollNow();
+      else this.schedulePoll();
     };
     source.onerror = () => {
       if (this.eventSource !== source) return;
@@ -1546,7 +1549,6 @@ class SyncTransport {
 
   private teardown(): void {
     this.stopped = true;
-    reportStreamConnected(this, false);
     this.activeChatIds.clear();
     this.closeEvents();
     this.dropLeadership();
@@ -2364,6 +2366,7 @@ export function useDbSync(
             },
           });
         },
+        onSseStateChange: (connected) => reportStreamConnected(id, connected),
         pauseWhenHidden,
         interval,
         idleInterval,
@@ -2386,6 +2389,7 @@ export function useDbSync(
       }
       pendingTrailingRefreshes.length = 0;
       if (transport) {
+        reportStreamConnected(id, false);
         transport.remove(id);
         if (!transport["subscribers"].size) {
           releaseTransport(pollUrl, sseUrl);

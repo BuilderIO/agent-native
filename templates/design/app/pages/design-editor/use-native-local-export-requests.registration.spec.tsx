@@ -487,6 +487,57 @@ describe("native render-context registration", () => {
     }
   });
 
+  it("reads again after a busy read when the request's event wakes it meanwhile", async () => {
+    vi.useFakeTimers();
+    client.navigation = { view: "editor", designId: "design-a" };
+    client.streamConnected = true;
+    const requestKey = nativeLocalExportStateKey("design-a", "tab-1");
+    let releaseRead: () => void = () => {};
+    let held = true;
+    client.readClientAppState.mockImplementation(async (key: string) => {
+      if (key === requestKey && held) {
+        held = false;
+        await new Promise<void>((resolve) => (releaseRead = resolve));
+        return null;
+      }
+      return key === "navigation:tab-1" ? client.navigation : null;
+    });
+    const requestReads = () =>
+      client.readClientAppState.mock.calls.filter(([key]) => key === requestKey)
+        .length;
+    const container = document.createElement("div");
+    document.body.append(container);
+    const root = createRoot(container);
+    const Probe = ({ version }: { version: number }) => {
+      client.requestVersion = version;
+      useNativeLocalExportRequests({
+        designId: "design-a",
+        isSignedIn: true,
+        enabled: true,
+        onError: () => {},
+        onExport: async () => ({ attachmentRef: "ref", bytes: 1 }),
+      });
+      return null;
+    };
+    try {
+      await act(async () => root.render(<Probe version={0} />));
+      expect(requestReads()).toBe(1);
+      await act(async () => root.render(<Probe version={1} />));
+      expect(requestReads()).toBe(1);
+      await act(async () => {
+        releaseRead();
+        await vi.advanceTimersByTimeAsync(0);
+      });
+      expect(requestReads()).toBe(2);
+    } finally {
+      await act(async () => root.unmount());
+      container.remove();
+      client.readClientAppState.mockImplementation(async (key: string) =>
+        key === "navigation:tab-1" ? client.navigation : null,
+      );
+    }
+  });
+
   it("registers while signed in, stops after sign-out, and tracks navigation", async () => {
     vi.useFakeTimers();
     const container = document.createElement("div");

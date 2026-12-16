@@ -1,20 +1,23 @@
 import { useSyncExternalStore } from "react";
 
-const connectedStreams = new Set<object>();
+const connectedStreams = new Set<unknown>();
 const listeners = new Set<() => void>();
 
+// Reported by `useDbSync()` subscriptions, the only subscribers that turn sync
+// events into change versions: a stream opened by another subscriber alone
+// (the collab client) wakes nothing that follows a change version.
 export function reportStreamConnected(
-  transport: object,
+  subscription: unknown,
   connected: boolean,
 ): void {
-  if (connected === connectedStreams.has(transport)) return;
-  if (connected) connectedStreams.add(transport);
-  else connectedStreams.delete(transport);
+  if (connected === connectedStreams.has(subscription)) return;
+  if (connected) connectedStreams.add(subscription);
+  else connectedStreams.delete(subscription);
   for (const listener of listeners) listener();
 }
 
 /**
- * Whether this tab is receiving sync events live, from its own stream or a
+ * Whether this tab's change versions are fed live, from its own stream or a
  * sibling tab's. A loop that only exists to notice a change can stop polling
  * while this is true and follow `useChangeVersion("<source>:<key>")` instead.
  */

@@ -332,6 +332,7 @@ export function useNativeLocalExportRequests(args: {
     const documentId = nativeLocalExportDocumentId(document);
     const controller = new AbortController();
     let busy = false;
+    let pollAgain = false;
     let registering = false;
     let registered = false;
     let registrationFailures = 0;
@@ -368,7 +369,11 @@ export function useNativeLocalExportRequests(args: {
       }
     };
     const poll = async () => {
-      if (busy || controller.signal.aborted) return;
+      if (controller.signal.aborted) return;
+      if (busy) {
+        pollAgain = true;
+        return;
+      }
       busy = true;
       let readingState = true;
       try {
@@ -413,6 +418,10 @@ export function useNativeLocalExportRequests(args: {
         handlers.current.onError(error);
       } finally {
         busy = false;
+        if (pollAgain) {
+          pollAgain = false;
+          void poll();
+        }
       }
     };
     let timer: number | undefined;
