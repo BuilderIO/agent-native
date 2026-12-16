@@ -21,6 +21,7 @@ import {
   everyRequest,
   guardPrivilegedRun,
   privilegedRouteHandler,
+  refusesPrivilegedOAuthCallback,
   refusesPrivilegedOperation,
 } from "./privileged-operation.js";
 import { runWithRequestContext } from "./request-context.js";
@@ -193,6 +194,56 @@ describe("refusesPrivilegedOperation", () => {
     expect(
       refusesPrivilegedOperation(DEV, routeEvent("POST", { loopback: true })),
     ).toBe(true);
+  });
+});
+
+describe("refusesPrivilegedOAuthCallback", () => {
+  const providerRedirect = {
+    "sec-fetch-site": "cross-site",
+    referer: "https://slack.com/",
+  };
+
+  it("lets the AUTH_DISABLED identity finish a provider redirect on loopback", () => {
+    expect(
+      refusesPrivilegedOAuthCallback(
+        DEV,
+        routeEvent("GET", { loopback: true, headers: providerRedirect }),
+      ),
+    ).toBe(false);
+  });
+
+  it("still refuses it off loopback, on a production server and in a cloud dev container", () => {
+    expect(
+      refusesPrivilegedOAuthCallback(
+        DEV,
+        routeEvent("GET", { loopback: false, headers: providerRedirect }),
+      ),
+    ).toBe(true);
+    vi.stubEnv("NODE_ENV", "production");
+    expect(
+      refusesPrivilegedOAuthCallback(
+        DEV,
+        routeEvent("GET", { loopback: true, headers: providerRedirect }),
+      ),
+    ).toBe(true);
+    vi.stubEnv("NODE_ENV", "development");
+    vi.stubEnv("FUSION_POD_UID", "pod-uid");
+    expect(
+      refusesPrivilegedOAuthCallback(
+        DEV,
+        routeEvent("GET", { loopback: true, headers: providerRedirect }),
+      ),
+    ).toBe(true);
+  });
+
+  it("refuses anonymous sessions and allows an owner", () => {
+    const event = routeEvent("GET", {
+      loopback: true,
+      headers: providerRedirect,
+    });
+    expect(refusesPrivilegedOAuthCallback(undefined, event)).toBe(true);
+    expect(refusesPrivilegedOAuthCallback(ANON, event)).toBe(true);
+    expect(refusesPrivilegedOAuthCallback(OWNER, event)).toBe(false);
   });
 });
 

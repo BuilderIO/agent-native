@@ -85,7 +85,7 @@ describe("check-provider-key action", () => {
     ).rejects.toThrow("Not authenticated.");
     expect(mockCheckProviderKey).not.toHaveBeenCalled();
   });
-  it("lets the shared AUTH_DISABLED identity check only a pasted key and endpoint, never saved ones", async () => {
+  it("lets the shared AUTH_DISABLED identity check only a pasted key, never a saved key or Ollama server", async () => {
     const asDev = (args: {
       provider: string;
       key?: string;
@@ -101,12 +101,12 @@ describe("check-provider-key action", () => {
     });
     expect(mockCheckProviderKey).not.toHaveBeenCalled();
     await expect(
-      asDev({ provider: "openai", key: "sk-fake-placeholder" }),
-    ).rejects.toMatchObject({ errorCode: "privileged_operation_refused" });
-    await expect(
       asDev({ provider: "ollama", key: "ignored" }),
     ).rejects.toMatchObject({ errorCode: "privileged_operation_refused" });
     expect(mockCheckProviderKey).not.toHaveBeenCalled();
+    await expect(
+      asDev({ provider: "openai", key: "sk-fake-placeholder" }),
+    ).resolves.toMatchObject({ ok: true });
     await expect(
       asDev({ provider: "anthropic", key: "sk-ant-fake-placeholder" }),
     ).resolves.toMatchObject({ ok: true });

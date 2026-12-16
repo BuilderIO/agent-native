@@ -60,6 +60,7 @@ export type LocalDevCredentialRequest = H3Event | "request-context" | undefined;
 export function refusesLocalDevCredential(
   email: string | undefined,
   request: LocalDevCredentialRequest,
+  options: { providerRedirect?: boolean } = {},
 ): boolean {
   if (
     !isLocalDevIdentityEmail(email) &&
@@ -70,7 +71,10 @@ export function refusesLocalDevCredential(
   if (!isDevEnvironment() || isPublicDevContainer()) return true;
   if (getRequestRunContext()?.isBackgroundWorker === true) return true;
   if (request === "request-context") return !getRequestIsLoopback();
-  return !request || !isLocalDevLoopbackRequest(request);
+  if (!request) return true;
+  return options.providerRedirect
+    ? !isLoopbackRequest(request)
+    : !isLocalDevLoopbackRequest(request);
 }
 
 /**

@@ -31,12 +31,10 @@ export default defineAction({
         "Which saved key to check when key is omitted: the personal or the organization row. org is for owners and admins only. Defaults to the key in effect.",
       ),
   }),
-  // It sends the saved key when none is passed, and openai and ollama call the
-  // saved endpoint when no baseUrl is passed. Ollama takes no key.
+  // It sends the saved key when none is passed. Ollama takes no key, so
+  // without a baseUrl it probes the owner's saved server instead.
   privileged: (args) =>
-    ((args.provider === "openai" || args.provider === "ollama") &&
-      !args.baseUrl?.trim()) ||
-    (args.provider !== "ollama" && !args.key?.trim()),
+    args.provider === "ollama" ? !args.baseUrl?.trim() : !args.key?.trim(),
   readOnly: true,
   grounding: true,
   mcpTool: false,

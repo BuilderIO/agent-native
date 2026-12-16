@@ -30,7 +30,11 @@ import {
   oauthErrorPage,
   resolveOAuthRedirectUri,
 } from "../server/google-oauth.js";
-import { privilegedRequestRefusal } from "../server/privileged-operation.js";
+import {
+  PRIVILEGED_OPERATION_REFUSED_MESSAGE,
+  privilegedRequestRefusal,
+  refusesPrivilegedOAuthCallback,
+} from "../server/privileged-operation.js";
 import { queryEchoSafeRedirect } from "../server/query-echo-safe-redirect.js";
 import { runWithRequestContext } from "../server/request-context.js";
 import { isWorkspaceOAuthCallbackRelayEnabled } from "../server/workspace-oauth.js";
@@ -734,8 +738,9 @@ async function handleMcpOAuthCallback(
     userEmail: session?.email,
   });
   if (!authenticatedPrincipal) return unauthorized(event);
-  const privilegedRefusal = privilegedRequestRefusal(event, session.email);
-  if (privilegedRefusal) return privilegedRefusal;
+  if (refusesPrivilegedOAuthCallback(session.email, event)) {
+    return refuse(event, 403, PRIVILEGED_OPERATION_REFUSED_MESSAGE);
+  }
 
   const query = getQuery(event);
   const code = text(query.code);

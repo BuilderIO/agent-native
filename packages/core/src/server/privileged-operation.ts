@@ -46,6 +46,27 @@ export function refusesPrivilegedOperation(
 }
 
 /**
+ * `refusesPrivilegedOperation` for an OAuth provider's redirect back to the
+ * app. That redirect is a cross-site navigation by design, so the dev identity
+ * is not held to the same-origin half of the loopback rule here. The flow
+ * state the start route bound, and that route does hold it to that half, is
+ * what ties the callback to the developer.
+ */
+export function refusesPrivilegedOAuthCallback(
+  email: string | null | undefined,
+  event: H3Event,
+): boolean {
+  if (!email?.trim()) return true;
+  if (
+    isAnonymousWaitlistSessionEmail(email) ||
+    isAnonymousPublicViewerEmail(email)
+  ) {
+    return true;
+  }
+  return refusesLocalDevCredential(email, event, { providerRedirect: true });
+}
+
+/**
  * The refusal body for a privileged route, with its status set, or `null`
  * when `email` may proceed.
  */

@@ -57,7 +57,7 @@ import { readOrgMemberRole } from "../server/personal-provider-key-policy.js";
 import {
   PRIVILEGED_OPERATION_REFUSED_MESSAGE,
   privilegedRequestRefusal,
-  refusesPrivilegedOperation,
+  refusesPrivilegedOAuthCallback,
 } from "../server/privileged-operation.js";
 import { runWithRequestContext } from "../server/request-context.js";
 import { resolveSelfDispatchBaseUrl } from "../server/self-dispatch.js";
@@ -3455,7 +3455,7 @@ export function createIntegrationsPlugin(
         }
         // The start refuses an identity every visitor shares; a state minted
         // before that check must not install either.
-        if (refusesPrivilegedOperation(session.email, event)) {
+        if (refusesPrivilegedOAuthCallback(session.email, event)) {
           return oauthErrorPage(PRIVILEGED_OPERATION_REFUSED_MESSAGE);
         }
         const code = typeof query.code === "string" ? query.code : null;
