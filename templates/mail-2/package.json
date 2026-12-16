@@ -33,7 +33,7 @@
     "@typesafe-ai/sdk": "0.6.0",
     "dexie": "4.4.7",
     "dompurify": "3.4.18",
-    "drizzle-orm": "0.45.4",
+    "drizzle-orm": "^0.45.2",
     "h3": "^2.0.1",
     "isbot": "^5",
     "jose": "^6.2.2",
