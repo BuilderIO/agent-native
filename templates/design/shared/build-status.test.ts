@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { buildStatusView } from "./build-status.js";
+import { buildStatusView, isAlreadyBuilt } from "./build-status.js";
 import { changeKey, type PendingChange } from "./pending-changes.js";
 
 const change = (nodeId: string): PendingChange => ({
@@ -22,9 +22,18 @@ describe("buildStatusView", () => {
       { key: changeKey(missed), frameId: "f1", status: "missed" as const },
     ];
     // oracle-change: frames no longer carry a building or build-failed badge
-    const view = buildStatusView(rows);
+    const view = buildStatusView(rows, false);
     expect(view.stateOf(sent)).toBe("building");
     expect(view.stateOf(missed)).toBe("missed");
     expect(view.stateOf(change("unbuilt"))).toBe("queued");
+  });
+});
+
+describe("isAlreadyBuilt", () => {
+  it("holds a running build's unconfirmed changes and frees them once it ends", () => {
+    expect(isAlreadyBuilt("sent", false)).toBe(true);
+    expect(isAlreadyBuilt("unconfirmed", true)).toBe(true);
+    expect(isAlreadyBuilt("unconfirmed", false)).toBe(false);
+    expect(isAlreadyBuilt("missed", true)).toBe(false);
   });
 });

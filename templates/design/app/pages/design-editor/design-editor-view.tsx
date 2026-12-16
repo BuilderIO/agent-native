@@ -1060,7 +1060,7 @@ export function useDesignEditorView(editor: {
       ...(frame.capturedAt ? { capturedAt: frame.capturedAt } : {}),
       stale: Boolean(editorModes.appFrameLabels[frame.id]?.stale),
       places: new Set(
-        pendingChanges.changes
+        pendingChanges.buildableChanges
           .filter((change) => change.frameId === frame.id)
           .map((change) => change.nodeId),
       ).size,

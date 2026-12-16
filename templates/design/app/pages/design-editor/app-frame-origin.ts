@@ -43,7 +43,7 @@ export function appFrameOriginFor({
     return {
       live: true,
       page: liveRoute ?? "/",
-      onMakeCopy: makeCopy,
+      onMakeCopy: canEditDesign ? makeCopy : undefined,
       onOpenInInteract: () => openInInteract(appScreenId),
     };
   }

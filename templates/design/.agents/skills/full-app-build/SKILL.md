@@ -167,8 +167,9 @@ taken there keeps the state name.
 `read-app-frame-status` `{designId}` lists the captured frames that show
 `Code changed`: an agent run since the capture changed a file behind the
 frame, a shared style or config file, or used tools whose files can't be
-listed. A refresh captures a new copy from the running app and keeps the old
-copy, with its unbuilt edits, next to it.
+listed. Refreshing such a copy captures a new copy from the running app and
+keeps the old copy, with its unbuilt edits, next to it, except right after
+the copy's own Build (see the leans below).
 
 ### Live Frame And Copies
 
@@ -186,15 +187,21 @@ picks: building on the latest app sends it as usual; refreshing the copy first
 drops it from the message. Build is per frame: `build-frame-changes` `{designId, frameIds}` sends that frame's unbuilt
 edits to the app's agent in one run and returns the files the run changed
 (`null` means unknown, not none). One Build runs at a time per design.
-`read-build-batch` `{designId}` shows each change as sent (waiting for a
-refresh), landed or missed. A change counts as landed only when the refreshed
-capture shows its inline value or text. Missed changes return to the frame as
-unbuilt edits, to build again or drop.
+`read-build-batch` `{designId}` shows each change as unconfirmed, sent
+(waiting for a refresh), landed or missed. While a Build runs, its changes
+are unconfirmed: they stay on the frame marked building but can't be built
+again until the run ends. A change counts as landed only when the refreshed
+capture shows its inline value or text. Missed changes, and changes from a run
+that timed out or couldn't be confirmed, stay on the frame as unbuilt edits.
+A timed-out run may still be applying them, so check the running app before
+building them again; build again only what it doesn't show.
 
 By default, a sync follows these leans:
 
-- Code to frame: keep the user's frame edits; refresh takes the code's
-  version everywhere else.
+- Code to frame: the refresh that follows a copy's own Build replaces that
+  copy in place with the code's version and puts its unbuilt edits back on
+  top, even though the copy shows `Code changed`. Any other refresh of a copy
+  that shows `Code changed` makes a new copy and keeps the old one next to it.
 - Frame to code: the frame wins for what the user edited; code wins
   elsewhere.
 
