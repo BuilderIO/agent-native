@@ -34,7 +34,6 @@ import {
   isDesignHotkeyBlockedByOpenLayer,
   isDesignHotkeyEditableTarget,
 } from "@/hooks/useDesignHotkeys";
-import { sendToDesignAgentChat } from "@/lib/agent-chat";
 import { trackDesignRelay } from "@/lib/design-relay-tracking";
 import { resolveCodeLayerTargetFromBridge } from "@/pages/design-editor/code-layer-state";
 
