@@ -1,4 +1,4 @@
-import { randomBytes, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 
 import { and, eq, inArray, isNull } from "drizzle-orm";
 
@@ -16,6 +16,12 @@ import { getDb } from "../db/index.js";
 import { mailSharedConversations } from "../db/schema.js";
 import { GmailReadError } from "./gmail-connection.js";
 import { getGmailThread } from "./gmail-inbox.js";
+import {
+  hashShareToken,
+  newShareToken,
+  openShareToken,
+  sealShareToken,
+} from "./shared-conversation-token.js";
 import {
   addThreadComment,
   listSharedThreadComments,
@@ -148,11 +154,6 @@ export function buildSharedConversationSnapshot(input: {
   });
 }
 
-function newToken(): string {
-  // 24 random bytes encode to exactly 32 base64url characters.
-  return randomBytes(24).toString("base64url");
-}
-
 function postgresCode(error: unknown): string | undefined {
   let current = error;
   for (let depth = 0; depth < 4; depth += 1) {
@@ -197,9 +198,10 @@ async function activeShare(
 
 function toRecord(
   row: typeof mailSharedConversations.$inferSelect,
-): ShareRecord {
+): ShareRecord | null {
+  if (!row.encryptedToken) return null;
   return {
-    token: row.token,
+    token: openShareToken(row.encryptedToken),
     kind: row.kind,
     createdAt: new Date(row.createdAt).toISOString(),
   };
@@ -246,16 +248,22 @@ export async function ensureShare(input: {
         ...new Set([...input.snapshot.participants, ...previous.participants]),
       ].slice(0, LIMITS.participants),
     };
+    const sealed = existing.encryptedToken
+      ? null
+      : sealShareToken(newShareToken());
     await getDb()
       .update(mailSharedConversations)
-      .set({ snapshot })
+      .set({ snapshot, ...sealed })
       .where(eq(mailSharedConversations.id, existing.id));
-    return { record: toRecord(existing), created: false };
+    const record = toRecord({ ...existing, ...sealed });
+    if (!record) throw new Error("Shared conversation link could not be read.");
+    return { record, created: false };
   }
   try {
+    const token = newShareToken();
     const row = {
       id: randomUUID(),
-      token: newToken(),
+      ...sealShareToken(token),
       ownerEmail: input.ownerEmail,
       accountEmail: input.accountEmail,
       kind: input.kind,
@@ -266,7 +274,14 @@ export async function ensureShare(input: {
       revokedAt: null,
     } satisfies typeof mailSharedConversations.$inferInsert;
     await getDb().insert(mailSharedConversations).values(row);
-    return { record: toRecord({ ...row }), created: true };
+    return {
+      record: {
+        token,
+        kind: row.kind,
+        createdAt: new Date(row.createdAt).toISOString(),
+      },
+      created: true,
+    };
   } catch (error) {
     // 23505: a concurrent share won the live-link index; return its link.
     if (postgresCode(error) !== "23505") throw error;
@@ -276,8 +291,9 @@ export async function ensureShare(input: {
       input.kind,
       input.targetId,
     );
-    if (!winner) throw error;
-    return { record: toRecord(winner), created: false };
+    const record = winner ? toRecord(winner) : null;
+    if (!record) throw error;
+    return { record, created: false };
   }
 }
 
@@ -321,7 +337,7 @@ async function loadStoredShare(token: string): Promise<StoredShare> {
   const [row] = await getDb()
     .select()
     .from(mailSharedConversations)
-    .where(eq(mailSharedConversations.token, token))
+    .where(eq(mailSharedConversations.tokenHash, hashShareToken(token)))
     .limit(1);
   if (!row) return { status: "not-found" };
   if (row.revokedAt !== null) return { status: "revoked" };
@@ -434,7 +450,7 @@ export async function postSharedConversationComment(input: {
   const [row] = await getDb()
     .select()
     .from(mailSharedConversations)
-    .where(eq(mailSharedConversations.token, input.token))
+    .where(eq(mailSharedConversations.tokenHash, hashShareToken(input.token)))
     .limit(1);
   if (!row) return { status: "not-found" };
   if (row.revokedAt !== null) return { status: "revoked" };

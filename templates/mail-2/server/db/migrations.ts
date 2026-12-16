@@ -431,7 +431,7 @@ CREATE INDEX IF NOT EXISTS mail2_scheduled_sends_owner_account_idx
     name: "mail2-shared-conversations",
     sql: `CREATE TABLE IF NOT EXISTS mail2_shared_conversations (
     id TEXT PRIMARY KEY,
-    -- guard:allow-plaintext-secret-column - revocable read-only share link id the owner can copy again
+    -- guard:allow-plaintext-secret-column - legacy column from the first release of this table; version 52 hashes it, the app seals and clears it, and nothing writes it again
     token TEXT NOT NULL,
     owner_email TEXT NOT NULL,
     account_email TEXT NOT NULL,
@@ -759,5 +759,14 @@ CREATE INDEX IF NOT EXISTS mail2_demo_mode_decisions_rules_idx
     version: 51,
     name: "mail2-archive-review-outcome",
     sql: `ALTER TABLE mail2_pending_changes ADD COLUMN IF NOT EXISTS archive_outcome TEXT;`,
+  },
+  {
+    version: 52,
+    name: "mail2-shared-conversation-token-hash",
+    sql: `ALTER TABLE mail2_shared_conversations ADD COLUMN IF NOT EXISTS token_hash TEXT;
+    ALTER TABLE mail2_shared_conversations ADD COLUMN IF NOT EXISTS encrypted_token TEXT;
+    ALTER TABLE mail2_shared_conversations ALTER COLUMN token DROP NOT NULL;
+    UPDATE mail2_shared_conversations SET token_hash = encode(sha256(convert_to(token, 'UTF8')), 'hex') WHERE token IS NOT NULL AND token_hash IS NULL;
+    CREATE UNIQUE INDEX IF NOT EXISTS mail2_shared_conversations_token_hash_key ON mail2_shared_conversations (token_hash);`,
   },
 ] as const;

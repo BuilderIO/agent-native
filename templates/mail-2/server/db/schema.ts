@@ -626,8 +626,8 @@ export const mailSharedConversations = pgTable(
   "mail2_shared_conversations",
   {
     id: text("id").primaryKey(),
-    // guard:allow-plaintext-secret-column - revocable read-only share link id the owner can copy again
-    token: text("token").notNull(),
+    tokenHash: text("token_hash"),
+    encryptedToken: text("encrypted_token"),
     ownerEmail: text("owner_email").notNull(),
     accountEmail: text("account_email").notNull(),
     kind: text("kind", { enum: ["thread", "draft"] }).notNull(),
@@ -638,7 +638,7 @@ export const mailSharedConversations = pgTable(
     revokedAt: bigint("revoked_at", { mode: "number" }),
   },
   (table) => [
-    unique("mail2_shared_conversations_token_key").on(table.token),
+    unique("mail2_shared_conversations_token_hash_key").on(table.tokenHash),
     index("mail2_shared_conversations_owner_target_idx").on(
       table.ownerEmail,
       table.kind,

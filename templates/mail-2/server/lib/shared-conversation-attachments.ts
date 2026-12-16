@@ -14,6 +14,7 @@ import {
   GMAIL_MIME_PARTS_DEPTH,
   getGmailThread,
 } from "./gmail-inbox.js";
+import { hashShareToken } from "./shared-conversation-token.js";
 
 const MAX_RESPONSE_BYTES = 4 * 1024 * 1024;
 const MAX_ATTACHMENT_BYTES = 3 * 1024 * 1024 - 1024;
@@ -77,7 +78,7 @@ export async function readSharedConversationAttachment(input: {
   const [share] = await getDb()
     .select()
     .from(mailSharedConversations)
-    .where(eq(mailSharedConversations.token, input.token))
+    .where(eq(mailSharedConversations.tokenHash, hashShareToken(input.token)))
     .limit(1);
   if (!share) return { status: "not-found" };
   if (share.revokedAt !== null) return { status: "revoked" };

@@ -7,6 +7,7 @@ import {
 import { MAIL2_GMAIL_SYNC_MIGRATIONS } from "../db/migrations.js";
 import * as schema from "../db/schema.js";
 import { GmailReadError } from "./gmail-connection.js";
+import { sealLegacyShareTokens } from "./shared-conversation-token.js";
 
 function isDrizzleTable(value: unknown): value is object {
   return (
@@ -67,6 +68,7 @@ async function initializeMail2Database(): Promise<void> {
       "Mail-2 database additive-column verification failed",
     );
   }
+  await sealLegacyShareTokens(getDbExec());
 }
 
 export async function ensureMail2Database(): Promise<void> {
