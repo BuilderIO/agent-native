@@ -759,7 +759,7 @@ export function useEditorModes({
     if (!finished) return;
     const landed = new Set(
       designBuild.changes
-        ?.filter((row) => row.status === "landed")
+        ?.filter((row) => row.status === "sent" || row.status === "landed")
         .map((row) => row.frameId),
     );
     for (const frame of capturedFrames) {
