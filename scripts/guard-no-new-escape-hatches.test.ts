@@ -205,7 +205,7 @@ describe("escape hatch guard in a repository", () => {
     assert.equal(runEscapeHatchGuard(root).code, 1);
   });
 
-  it("tolerates a graduated template file up to its recorded count", () => {
+  void it("tolerates a graduated template file up to its recorded count", () => {
     const root = repo({ "src/a.ts": BEFORE });
     write(root, "templates/mail-2/app/new.ts", "export const n = maybe!;\n");
     assert.equal(runEscapeHatchGuard(root).code, 1);
