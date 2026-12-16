@@ -5,6 +5,11 @@ import { join } from "node:path";
 import type { ActionRunContext } from "@agent-native/core/action";
 import { getDbExec } from "@agent-native/core/db";
 import {
+  listFileUploadProviders,
+  registerFileUploadProvider,
+  unregisterFileUploadProvider,
+} from "@agent-native/core/file-upload";
+import {
   getReviewCommentById,
   mirrorReviewComments,
 } from "@agent-native/core/review";
@@ -223,6 +228,57 @@ describe("Clips comments in the review kit", () => {
     url: "https://cdn.builder.io/api/v1/image/second",
     name: "Second frame",
   };
+
+  it("posts and lists a same-site Clips image from the configured S3 public path", async () => {
+    const recordingId = "rec-s3-image";
+    await createRecording(recordingId);
+    const { s3FileUploadProvider } = await import("./s3-upload-provider.js");
+    const previous = listFileUploadProviders().find(
+      (provider) => provider.id === s3FileUploadProvider.id,
+    );
+    const requestOrigin = "https://clips.example.test";
+    const base = `${requestOrigin}/orbit-images`;
+    const image = {
+      ...firstImage,
+      provider: "s3",
+      url: `${base}/clips/orbit/1735000000000-822188a4-a807-4372-837f-aeabf0c279a1.png`,
+    };
+    vi.stubEnv("S3_BUCKET", "orbit");
+    vi.stubEnv("S3_ENDPOINT", "https://storage.example.test");
+    vi.stubEnv("S3_PUBLIC_BASE_URL", base);
+    vi.stubEnv("S3_ACCESS_KEY_ID", "fake-access");
+    vi.stubEnv("S3_SECRET_ACCESS_KEY", "fake-secret");
+    registerFileUploadProvider(s3FileUploadProvider);
+    try {
+      await runWithRequestContext(
+        { userEmail: OWNER, orgId: ORG, requestOrigin },
+        async () => {
+          const { id } = await addComment.run({
+            recordingId,
+            attachments: [image],
+          });
+          const listed = await listComments.run({ recordingId });
+          expect(listed.comments).toMatchObject([
+            { id, content: "", attachments: [image] },
+          ]);
+          for (const url of [
+            image.url.replace("/orbit-images/", "/other/"),
+            image.url.replace("/clips/", "/other/"),
+            image.url.replace(base, "https://storage.example.test/orbit"),
+          ]) {
+            await expect(
+              updateComment.run({ id, attachments: [{ ...image, url }] }),
+            ).rejects.toMatchObject({ errorCode: "invalid_comment_image" });
+          }
+          expect((await stored(id))?.metadata?.attachments).toEqual([image]);
+        },
+      );
+    } finally {
+      vi.unstubAllEnvs();
+      if (previous) registerFileUploadProvider(previous);
+      else unregisterFileUploadProvider(s3FileUploadProvider.id);
+    }
+  });
 
   it("lists image-only threads and replies at the original frame and checks images on retry", async () => {
     const recordingId = "rec-images";
