@@ -1,6 +1,6 @@
 import { useActionQuery } from "@agent-native/core/client/hooks";
 import type { AppFrameCapture, SourceAnchor } from "@shared/app-frames";
-import { ALREADY_BUILT_STATUSES, type BuildRow } from "@shared/build-status";
+import { isAlreadyBuilt, type BuildRow } from "@shared/build-status";
 import {
   changeKey,
   copiesOf,
@@ -100,8 +100,10 @@ export function usePendingChanges({
   const baselines = data?.baselines;
   const { data: builds } = useActionQuery<{
     statusByKey: Record<string, BuildRow["status"]>;
+    running: boolean;
   }>("read-build-batch", { designId: designId ?? "" }, { enabled: active });
   const statusByKey = builds?.statusByKey;
+  const running = builds?.running ?? false;
 
   const diffCache = useRef(
     new Map<
@@ -126,9 +128,9 @@ export function usePendingChanges({
     () =>
       diffed.filter((change) => {
         const status = statusByKey?.[changeKey(change)];
-        return !status || !ALREADY_BUILT_STATUSES.includes(status);
+        return !status || !isAlreadyBuilt(status, running);
       }),
-    [diffed, statusByKey],
+    [diffed, statusByKey, running],
   );
 
   const countsByFrame = useMemo(() => {

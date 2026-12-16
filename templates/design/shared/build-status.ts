@@ -16,10 +16,19 @@ export const ALREADY_BUILT_STATUSES: readonly BuildRow["status"][] = [
   "landed",
 ];
 
-export function buildStatusView(rows: readonly BuildRow[]) {
+// A build marks its rows unconfirmed when it starts, so they only become buildable again once it ends.
+export function isAlreadyBuilt(status: BuildRow["status"], running: boolean) {
+  return (
+    ALREADY_BUILT_STATUSES.includes(status) ||
+    (running && status === "unconfirmed")
+  );
+}
+
+export function buildStatusView(rows: readonly BuildRow[], running: boolean) {
   const stateByKey = new Map<string, LivePatchState>();
   for (const row of rows) {
-    if (row.status === "sent") stateByKey.set(row.key, "building");
+    if (row.status === "sent" || (running && row.status === "unconfirmed"))
+      stateByKey.set(row.key, "building");
     else if (row.status === "missed") stateByKey.set(row.key, "missed");
   }
   return {
