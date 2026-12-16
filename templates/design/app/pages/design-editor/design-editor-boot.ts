@@ -64,7 +64,7 @@ export function useDesignEditorProgress(input: {
   activeFileId: string | null;
   sourceLoader: SourceHydration | null;
   loading: boolean;
-  visibleForMs: number;
+  progressDue: boolean;
 }): number | undefined {
   const target = firstScreenSource(input.sourceMetadata, input.activeFileId);
   const downloaded = useSourceDownloadFraction(
@@ -75,7 +75,7 @@ export function useDesignEditorProgress(input: {
     target !== undefined &&
     input.sourceLoader?.get(target.id).status === "ready";
   const large = (target?.contentBytes ?? 0) >= PROGRESS_BAR_MIN_BYTES;
-  if (!large && input.visibleForMs < PROGRESS_BAR_AFTER_MS) return undefined;
+  if (!large && !input.progressDue) return undefined;
   let progress = 0;
   if (!input.designLoading) progress += 20;
   if (input.canvasImagesReady) progress += 5;
@@ -104,7 +104,7 @@ export function useDesignEditorBoot(
     activeFileId: input.activeFileId,
     sourceLoader: input.sourceLoader,
     loading,
-    visibleForMs: hold.visibleForMs,
+    progressDue: hold.progressDue,
   });
   return { loading, screenUp: hold.up, progress };
 }
@@ -114,25 +114,24 @@ export function useLoadingScreenHold(
   expectFrame = true,
 ): {
   up: boolean;
-  visibleForMs: number;
+  progressDue: boolean;
 } {
   const startedAt = useRef<number | null>(null);
   const [phase, setPhase] = useState<"loading" | "holding" | "done">(
     loading ? "loading" : "done",
   );
-  const [visibleForMs, setVisibleForMs] = useState(0);
+  const [progressDue, setProgressDue] = useState(false);
   if (loading && startedAt.current === null) startedAt.current = Date.now();
 
+  // One timer, never a ticker: this state lives in the editor root, so a tick
+  // that outlived loading re-rendered the whole editor for the life of the tab.
   useEffect(() => {
     if (!loading) return;
-    const tick = window.setInterval(() => {
-      if (startedAt.current !== null) {
-        setVisibleForMs(
-          Math.max(0, Date.now() - startedAt.current - LOADING_REVEAL_MS),
-        );
-      }
-    }, 250);
-    return () => window.clearInterval(tick);
+    const timer = window.setTimeout(
+      () => setProgressDue(true),
+      LOADING_REVEAL_MS + PROGRESS_BAR_AFTER_MS,
+    );
+    return () => window.clearTimeout(timer);
   }, [loading]);
 
   useEffect(() => {
@@ -187,5 +186,5 @@ export function useLoadingScreenHold(
     };
   }, [phase]);
 
-  return { up: loading || phase !== "done", visibleForMs };
+  return { up: loading || phase !== "done", progressDue };
 }
