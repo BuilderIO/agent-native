@@ -8326,9 +8326,16 @@ describe("server/auth", () => {
         }),
       );
       expect(response).toBeInstanceOf(Response);
-      await expect((response as Response).text()).resolves.toContain(
+      const desktopBody = await (response as Response).text();
+      expect(desktopBody).toContain(
         "Google sign-in was cancelled. Try again when you&#39;re ready.",
       );
+      // Native flows keep the plain status page: no browser recovery copy,
+      // no prominent restart button, and no URL clearing (#11142).
+      expect(desktopBody).toContain("Back to login");
+      expect(desktopBody).not.toContain("Back to sign in");
+      expect(desktopBody).not.toContain("Sign-in needs to restart");
+      expect(desktopBody).not.toContain("history.replaceState");
 
       const result = await exchangeHandler(
         createMockEvent({
@@ -8397,6 +8404,167 @@ describe("server/auth", () => {
       expect(href).toContain("/mail-app/sign-in");
       expect(href).toContain("c=");
       expect(href).not.toBe("/");
+      // Recovery copy: a browser sign-in that cannot finish must restart
+      // from the app, the action is a prominent button, and the callback
+      // query (code and state) is cleared from the visible URL.
+      expect(body).toContain(
+        "Sign-in needs to restart from this app. Go back to sign in and try again.",
+      );
+      expect(body).toContain("Back to sign in");
+      expect(body).toContain("display:inline-block;padding:10px 22px");
+      expect(body).toContain("history.replaceState");
+      expect(body).toContain("window.location.pathname");
+    });
+
+    it("offers a restart from the app sign-in page when Google returns without a usable state (#11142)", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("GOOGLE_CLIENT_ID", "google-client");
+      vi.stubEnv("GOOGLE_CLIENT_SECRET", "google-secret");
+      vi.stubEnv("BETTER_AUTH_SECRET", "state-secret");
+      vi.stubEnv("APP_BASE_PATH", "/slides");
+      vi.doMock("./better-auth-instance.js", () => ({
+        getBetterAuth: vi.fn(async () => ({
+          handler: vi.fn(async () => new Response(null, { status: 200 })),
+          api: {
+            getSession: vi.fn(async () => null),
+            signInEmail: vi.fn(),
+            signInMagicLink: vi.fn(),
+            signUpEmail: vi.fn(),
+            signOut: vi.fn(),
+          },
+        })),
+        getBetterAuthSync: vi.fn(() => undefined),
+      }));
+
+      const { autoMountAuth } = await import("./auth.js");
+      const app = createMockApp();
+      await autoMountAuth(app);
+
+      const callbackHandler = app.use.mock.calls.find(
+        (call: unknown[]) => call[0] === "/_agent-native/google/callback",
+      )?.[1];
+      // Dummy data only: a return from a flow started outside this app
+      // arrives with a code but no state this app minted.
+      const response = await callbackHandler(
+        createMockEvent({
+          path: "/_agent-native/google/callback",
+          query: { code: "dummy-auth-code", scope: "email profile openid" },
+          headers: {
+            host: "slides.example.test",
+            "x-forwarded-proto": "https",
+          },
+        }),
+      );
+      const body = await (response as Response).text();
+      expect(body).toContain(
+        "We couldn&#39;t start Google sign-in. Please try again.",
+      );
+      expect(body).toContain(
+        "Sign-in needs to restart from this app. Go back to sign in and try again.",
+      );
+      const href = /href="([^"]*sign-in[^"]*)"/.exec(body)?.[1];
+      expect(href).toBeDefined();
+      expect(href).toContain("/slides/sign-in");
+      expect(href).not.toBe("/");
+      expect(body).toContain("Back to sign in");
+      expect(body).not.toContain("Back to login");
+      expect(body).toContain("history.replaceState");
+    });
+
+    it("completes a valid app-initiated browser sign-in with dummy provider data (#11142)", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("GOOGLE_CLIENT_ID", "google-client");
+      vi.stubEnv("GOOGLE_CLIENT_SECRET", "google-secret");
+      vi.stubEnv("BETTER_AUTH_SECRET", "state-secret");
+      delete process.env.ACCESS_TOKEN;
+      delete process.env.ACCESS_TOKENS;
+
+      const sessions = new Map<string, string>();
+      const execute = vi.fn(
+        async (query: string | { sql: string; args?: unknown[] }) => {
+          const sql = typeof query === "string" ? query : query.sql;
+          const args = typeof query === "string" ? [] : (query.args ?? []);
+          const ledger = storeLedgerResult(sql);
+          if (ledger) return ledger;
+          const key = String(args[0]);
+          if (sql.includes("INSERT INTO sessions"))
+            sessions.set(key, String(args[1]));
+          const email = sessions.get(key);
+          if (sql.includes("SELECT email FROM sessions")) {
+            return { rows: email ? [{ email }] : [] };
+          }
+          return { rows: [] };
+        },
+      );
+      vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
+        getDbExec: () => ({ execute }),
+        isLocalDatabase: () => true,
+        retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
+      }));
+      vi.doMock("./better-auth-instance.js", () => ({
+        getBetterAuth: vi.fn(async () => ({
+          handler: vi.fn(async () => new Response("{}")),
+          api: {
+            getSession: vi.fn(async () => null),
+            signInEmail: vi.fn(),
+            signUpEmail: vi.fn(),
+            signOut: vi.fn(),
+          },
+        })),
+        getBetterAuthSync: vi.fn(() => undefined),
+        ensureGoogleAuthIdentity: vi.fn(async () => false),
+        getAuthSecret: vi.fn(() => "qa-fixture-signing-secret"),
+      }));
+      const providerFetch = vi
+        .fn()
+        .mockResolvedValueOnce(
+          Response.json({ access_token: "qa-fixture-token" }),
+        )
+        .mockResolvedValueOnce(
+          Response.json({
+            id: "qa-fixture-account",
+            email: "browser-google-qa@example.test",
+            verified_email: true,
+          }),
+        );
+      vi.stubGlobal("fetch", providerFetch);
+
+      const { autoMountAuth } = await import("./auth.js");
+      const app = createMockApp();
+      await autoMountAuth(app);
+      const authUrlHandler = app.use.mock.calls.find(
+        (call: unknown[]) => call[0] === "/_agent-native/google/auth-url",
+      )?.[1];
+      const callbackHandler = app.use.mock.calls.find(
+        (call: unknown[]) => call[0] === "/_agent-native/google/callback",
+      )?.[1];
+
+      const authStart = await authUrlHandler(
+        createMockEvent({
+          path: "/_agent-native/google/auth-url",
+          query: { return: "/home" },
+        }),
+      );
+      const consentUrl = new URL(authStart.url);
+      const stateValue = consentUrl.searchParams.get("state");
+      expect(stateValue).toBeTypeOf("string");
+
+      const response = await callbackHandler(
+        createMockEvent({
+          path: "/_agent-native/google/callback",
+          query: { code: "dummy-auth-code", state: stateValue as string },
+        }),
+      );
+      expect(response.status).toBe(302);
+      const location = response.headers.get("location") ?? "";
+      expect(location.startsWith("/home")).toBe(true);
+      expect(location).not.toContain("dummy-auth-code");
+      expect(location).not.toContain("state=");
+      expect(providerFetch).toHaveBeenCalledTimes(2);
+      expect(String(providerFetch.mock.calls[0][1].body)).toContain(
+        "dummy-auth-code",
+      );
     });
 
     it("surfaces a stale or consumed sign-in link with a specific message", async () => {

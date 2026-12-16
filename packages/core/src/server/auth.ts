@@ -288,6 +288,7 @@ import {
   oauthCallbackResponse,
   oauthDesktopExchangePage,
   oauthErrorPage,
+  googleCallbackErrorPage,
   resolveOAuthRedirectUri,
   isAllowedOAuthRedirectUri,
   decodeNetlifyPreviewGoogleOAuthRelayState,
@@ -6420,6 +6421,14 @@ async function mountBetterAuthRoutes(
         let callbackFlowId: string | undefined;
         let callbackDesktop = false;
         let callbackMobile = false;
+        let callbackReturnUrl: string | undefined;
+        const callbackError = (message: string, status = 400) =>
+          googleCallbackErrorPage(message, status, {
+            flowId: callbackFlowId,
+            desktop: callbackDesktop,
+            mobile: callbackMobile,
+            signInHref: () => signInReturnHref(callbackReturnUrl),
+          });
         try {
           const query = getQuery(event);
           const code = query.code as string;
@@ -6438,7 +6447,7 @@ async function mountBetterAuthRoutes(
               message: msg,
               code: state.reason,
             });
-            return oauthErrorPage(msg);
+            return callbackError(msg);
           }
           const {
             redirectUri,
@@ -6457,6 +6466,7 @@ async function mountBetterAuthRoutes(
           callbackFlowId = flowId;
           callbackDesktop = desktop ?? false;
           callbackMobile = mobile ?? false;
+          callbackReturnUrl = returnUrl;
           logGoogleOAuthDebug(event, "callback-start", {
             flowId,
             desktop,
@@ -6494,11 +6504,7 @@ async function mountBetterAuthRoutes(
             // Desktop and mobile keep the status page: they read the exchange
             // error and close the window themselves. A browser sign-in goes
             // back to the app's own sign-in page with the continuation intact.
-            if (flowId || desktop || mobile) return oauthErrorPage(msg);
-            return oauthErrorPage(msg, 400, {
-              backHref: signInReturnHref(returnUrl),
-              backLabel: "Back to sign in",
-            });
+            return callbackError(msg);
           }
           // Defence in depth: the state is HMAC-signed, but if the signing
           // key ever leaked an attacker could mint state with their own
@@ -6522,7 +6528,7 @@ async function mountBetterAuthRoutes(
               desktop,
               message: msg,
             });
-            return oauthErrorPage(msg);
+            return callbackError(msg);
           }
 
           if (flowId) {
@@ -6547,7 +6553,7 @@ async function mountBetterAuthRoutes(
           );
           const requiredProvider = await requiredAuthProviderForEmail(email);
           if (requiredProvider && requiredProvider !== "google") {
-            return oauthErrorPage(
+            return callbackError(
               authProviderRequiredMessage(requiredProvider),
               403,
             );
@@ -6663,7 +6669,7 @@ async function mountBetterAuthRoutes(
             mobile: callbackMobile,
             message: error?.message || msg,
           });
-          return oauthErrorPage(msg, authError.statusCode ?? 400);
+          return callbackError(msg, authError.statusCode ?? 400);
         }
       }),
     );
