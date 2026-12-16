@@ -13,21 +13,6 @@ const enUS = {
     save: "Save and reopen",
     saveBody:
       "Press ⌘S, choose a folder and confirm Save. If you cancel, press ⌘S again. Close the file and use File → Open to check your drawing.",
-    modTitle: "Customize an app with mods",
-    modIntro:
-      "A mod changes the app itself. Try Squarer controls in T3 Code without signing in.",
-    review: "Review the change",
-    reviewBody:
-      "In Mod Store, choose Refresh, then Get beside Squarer controls. Open View code to see which styles will change.",
-    preview: "Build a preview",
-    previewBody:
-      "Choose Build preview. The first build may need pnpm and about 6 GB of free space. If you cancel, return to the review and try again. Look for tighter corners on New thread.",
-    keep: "Keep or undo",
-    keepBody:
-      "Choose Keep and reopen T3 Code from My Apps. To restore the previous look, open Mods, select Roll back and confirm.",
-    custom: "Make your own mod",
-    customBody:
-      "In a supported app, choose Make your own mod and describe a change. Connect AI before sending. If a tool is missing, follow the provider’s installation instructions and choose Retry. Review the changes before you keep them.",
   },
   store: {
     storeName: "Store",

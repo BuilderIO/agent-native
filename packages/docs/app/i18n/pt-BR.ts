@@ -15,21 +15,6 @@ const ptBR = {
     save: "Salve e abra de novo",
     saveBody:
       "Pressione ⌘S, escolha uma pasta e confirme em Salvar. Se cancelar, pressione ⌘S de novo. Feche o arquivo e confira o desenho em File → Open.",
-    modTitle: "Personalize um app com mods",
-    modIntro:
-      "Um mod altera o próprio aplicativo. Experimente Squarer controls no T3 Code sem fazer login.",
-    review: "Confira a alteração",
-    reviewBody:
-      "Na Mod Store, escolha Refresh e depois Get ao lado de Squarer controls. Abra View code para ver quais estilos serão alterados.",
-    preview: "Gere uma prévia",
-    previewBody:
-      "Selecione Build preview. A primeira compilação pode exigir pnpm e cerca de 6 GB livres. Se cancelar, volte à revisão e tente novamente. Veja os cantos menos arredondados de New thread.",
-    keep: "Mantenha ou desfaça",
-    keepBody:
-      "Escolha Keep e reabra o T3 Code em My Apps. Para restaurar o visual anterior, abra Mods, selecione Roll back e confirme.",
-    custom: "Crie seu próprio mod",
-    customBody:
-      "Em um aplicativo compatível, escolha Make your own mod e descreva a alteração. Use Connect AI antes de enviar. Se faltar uma ferramenta, siga as instruções de instalação do provedor e selecione Retry. Confira as alterações antes de mantê-las.",
   },
   store: {
     storeName: "Loja",
