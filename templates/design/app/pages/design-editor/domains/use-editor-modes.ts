@@ -753,8 +753,17 @@ export function useEditorModes({
   );
   const designBuild = useDesignBuildBatch(id ?? "", anStudioEnabled);
   const wasBuilding = useRef(false);
+  const seenBatchId = useRef<string | null | undefined>(undefined);
   useEffect(() => {
-    const finished = wasBuilding.current && !designBuild.running;
+    if (designBuild.batchId === undefined) return;
+    const previousBatchId = seenBatchId.current;
+    seenBatchId.current = designBuild.batchId;
+    // A short build can start and finish between two polls, so a new settled batch counts too.
+    const newBatch =
+      previousBatchId !== undefined &&
+      Boolean(designBuild.batchId) &&
+      designBuild.batchId !== previousBatchId;
+    const finished = !designBuild.running && (wasBuilding.current || newBatch);
     wasBuilding.current = designBuild.running;
     if (!finished) return;
     if (designBuild.changes?.some((row) => row.status === "error")) {
@@ -780,7 +789,13 @@ export function useEditorModes({
         }),
       });
     }
-  }, [designBuild.running, designBuild.changes, capturedFrames, t]);
+  }, [
+    designBuild.running,
+    designBuild.batchId,
+    designBuild.changes,
+    capturedFrames,
+    t,
+  ]);
   const appFrameLabels = useMemo(
     () =>
       Object.fromEntries(
