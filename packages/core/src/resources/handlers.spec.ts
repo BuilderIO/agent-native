@@ -631,6 +631,21 @@ Legacy webhook.`,
         });
       });
 
+      it.each(["skills/guide.md", "skills/guide/SKILL.md"])(
+        "excludes scratch roots from skill downloads at %s",
+        async (path) => {
+          mockResourceGet.mockResolvedValue({
+            ...skill,
+            path,
+            visibility: "agent_scratch",
+          });
+          await expect(handleGetResource(event)).rejects.toMatchObject({
+            statusCode: 404,
+          });
+          expect(mockResourceList).not.toHaveBeenCalled();
+          expect(mockResourceGetMany).not.toHaveBeenCalled();
+        },
+      );
       it("wraps a one-file skill without reading a similarly named folder", async () => {
         mockResourceGet.mockResolvedValue({
           ...skill,

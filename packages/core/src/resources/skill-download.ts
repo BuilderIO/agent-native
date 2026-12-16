@@ -86,6 +86,12 @@ export async function downloadSkill(
   userEmail: string,
   orgId: string | null,
 ) {
+  if (
+    skill.visibility === "agent_scratch" ||
+    !isLegacySharedResourceVisibleToOrganization(skill, orgId)
+  ) {
+    throw createError({ statusCode: 404, message: "Resource not found" });
+  }
   const folder = skillFolderFromPath(skill.path);
   const name = skillImportSlug(getSkillNameFromPath(skill.path));
   const files = folder

@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+
 import { z } from "zod";
 
 import { getDbExec } from "../db/client.js";
@@ -122,20 +124,47 @@ function recentUsage(value: Record<string, unknown> | null, today: number) {
   return days;
 }
 
-export function skillUsageRecorder(email: string, orgId: string | null) {
+function recentSkillTurns(value: unknown, today: number) {
+  const recent: Record<string, number> = Object.create(null);
+  if (value && typeof value === "object" && !Array.isArray(value)) {
+    for (const [hash, day] of Object.entries(value)) {
+      if (
+        typeof day === "number" &&
+        Number.isSafeInteger(day) &&
+        day > today - 30 &&
+        day <= today
+      )
+        recent[hash] = day;
+    }
+  }
+  return recent;
+}
+
+export function skillUsageRecorder(
+  email: string,
+  orgId: string | null,
+  run: { threadId: string; turnId: string },
+) {
   const counted = new Set<string>();
   return async (source: SkillSource, path: string) => {
     if (!isSkillPath(path)) return;
     const key = storedSwitchKey(source, path, orgId);
     if (counted.has(key)) return;
     counted.add(key);
+    const fingerprint = createHash("sha256")
+      .update(JSON.stringify([run.threadId, run.turnId, key]))
+      .digest("base64url");
     const today = Math.floor(Date.now() / DAY_MS);
     try {
       await mutateUserSetting(email, SKILL_USES, (value) => {
         const days = recentUsage(value, today);
-        const bucket = (days[today] ??= {});
-        bucket[key] = (bucket[key] ?? 0) + 1;
-        return days;
+        const turns = recentSkillTurns(value?.turns, today);
+        if (turns[fingerprint] === undefined) {
+          const bucket = (days[today] ??= {});
+          bucket[key] = (bucket[key] ?? 0) + 1;
+          turns[fingerprint] = today;
+        }
+        return { ...days, turns };
       });
     } catch {
       counted.delete(key);

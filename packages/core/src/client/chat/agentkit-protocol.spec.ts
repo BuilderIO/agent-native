@@ -422,7 +422,10 @@ describe("createAgentKitProtocolAdapter", () => {
                 name: "get_document",
                 input: { documentId: "doc-1" },
                 approvalKey: "get_document:approved",
-                approvalAskId: "agent-tool-approval-doc-1",
+                approvalAskId:
+                  "agent-tool-approval-11111111-2222-4333-8444-555555555555",
+                offerSkillRead: true,
+                allowPersistentApproval: false,
               },
             },
             {
@@ -433,7 +436,8 @@ describe("createAgentKitProtocolAdapter", () => {
                 name: "get_document",
                 resultText: "Document title: Project Brief",
                 approvalPause: true,
-                approvalAskId: "agent-tool-approval-doc-1",
+                approvalAskId:
+                  "agent-tool-approval-11111111-2222-4333-8444-555555555555",
               },
             },
             {
@@ -498,7 +502,10 @@ describe("createAgentKitProtocolAdapter", () => {
               input: { documentId: "doc-1" },
               approval: {
                 approvalKey: "get_document:approved",
-                askId: "agent-tool-approval-doc-1",
+                askId:
+                  "agent-tool-approval-11111111-2222-4333-8444-555555555555",
+                offerSkillRead: true,
+                allowPersistentApproval: false,
               },
             },
             {
@@ -507,7 +514,8 @@ describe("createAgentKitProtocolAdapter", () => {
               toolName: "get_document",
               resultText: "Document title: Project Brief",
               approvalPause: true,
-              approvalAskId: "agent-tool-approval-doc-1",
+              approvalAskId:
+                "agent-tool-approval-11111111-2222-4333-8444-555555555555",
             },
             {
               type: "tool-call",
@@ -2151,6 +2159,8 @@ describe("createAgentKitProtocolAdapter", () => {
               approval: {
                 approvalKey: "send-large-data:approved",
                 askId,
+                offerSkillRead: true,
+                allowPersistentApproval: false,
               },
             },
             {
@@ -2189,6 +2199,8 @@ describe("createAgentKitProtocolAdapter", () => {
               input: { payload: "large" },
               approvalKey: askId,
               approvalAskId: askId,
+              offerSkillRead: true,
+              allowPersistentApproval: false,
             },
           },
           {

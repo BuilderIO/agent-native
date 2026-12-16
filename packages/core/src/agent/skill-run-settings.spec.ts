@@ -153,17 +153,39 @@ describe("skill read scopes", () => {
   };
   const content =
     "---\nname: notes\nallowed-tools: [read-page, read-secret, 'read-*', 'Bash(foo)']\ndisallowed-tools: [read-sec*]\n---\nRead notes";
-  it("accepts only exact names in one explicitly applied imported skill", () => {
-    const scopes = requestedSkillToolScopes(new Map([[ref, content]]));
-    expect([...scopes.keys()]).toEqual(["read-page"]);
+  const resource = { id: "resource-a", path: ref.path };
+  const scopesFor = (refs: Map<typeof ref, string | null>) =>
+    requestedSkillToolScopes(refs, resource);
+  it("only trusts selected skill resources and separates same-content replacements", () => {
+    const refs = new Map([[ref, content]]);
+    const notes = { ...resource, path: "skills/notes/ref/other.md" };
+    expect(requestedSkillToolScopes(refs, notes).size).toBe(0);
+    expect(requestedSkillToolScopes(refs, undefined).size).toBe(0);
     expect(
-      requestedSkillToolScopes(new Map([[ref, content + "!"]])).get(
+      scopesFor(new Map([[{ ...ref, path: notes.path }, content]])).size,
+    ).toBe(0);
+    const selected = scopesFor(refs).get("read-page");
+    expect(
+      requestedSkillToolScopes(refs, { ...resource, id: "required" }).get(
         "read-page",
       ),
-    ).not.toBe(scopes.get("read-page"));
-    expect(requestedSkillToolScopes(new Map([[ref, null]])).size).toBe(0);
+    ).not.toBe(selected);
     expect(
-      requestedSkillToolScopes(
+      requestedSkillToolScopes(refs, {
+        ...resource,
+        path: "skills/renamed.md",
+      }).get("read-page"),
+    ).not.toBe(selected);
+  });
+  it("accepts only exact names in one explicitly applied imported skill", () => {
+    const scopes = scopesFor(new Map([[ref, content]]));
+    expect([...scopes.keys()]).toEqual(["read-page"]);
+    expect(
+      scopesFor(new Map([[ref, content + "!"]])).get("read-page"),
+    ).not.toBe(scopes.get("read-page"));
+    expect(scopesFor(new Map([[ref, null]])).size).toBe(0);
+    expect(
+      scopesFor(
         new Map([
           [ref, content],
           [{ ...ref }, content],
@@ -171,12 +193,10 @@ describe("skill read scopes", () => {
       ).size,
     ).toBe(0);
     expect(
-      requestedSkillToolScopes(
-        new Map([[{ ...ref, source: "codebase" }, content]]),
-      ).size,
+      scopesFor(new Map([[{ ...ref, source: "codebase" }, content]])).size,
     ).toBe(0);
     expect(
-      requestedSkillToolScopes(
+      scopesFor(
         new Map([
           [ref, content.replace("name: notes", "user-invocable: false")],
         ]),

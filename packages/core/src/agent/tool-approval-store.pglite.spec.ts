@@ -826,6 +826,7 @@ describe("skill read approvals", () => {
         name: "check-page",
         input: { page },
         callId: "call-" + page,
+        importedSkillRun: true,
         skillToolScopes: new Map([["check-page", "scope"]]),
         ...(approved
           ? {
@@ -855,6 +856,33 @@ describe("skill read approvals", () => {
     expect((await invoke("three", false)).status).toBe("approval_required");
     expect(run).toHaveBeenCalledTimes(2);
   });
+  it.each([true, false])(
+    "asks before an unlisted write even with a saved approval (normally asks: %s)",
+    async (needsApproval) => {
+      const run = vi.fn(async () => ({ ok: true }));
+      const always = vi.fn(async () => true);
+      const action = defineAction({
+        description: "Make a change.",
+        schema: z.object({}),
+        readOnly: false,
+        needsApproval,
+        run,
+      }) as unknown as ActionEntry;
+      const result = await executeAgentToolCall({
+        ...scope,
+        actions: { "make-change": action },
+        name: "make-change",
+        input: {},
+        callId: "write",
+        importedSkillRun: true,
+        skillToolScopes: new Map(),
+        isToolAlwaysAllowed: always,
+      });
+      expect(result.status).toBe("approval_required");
+      expect(always).not.toHaveBeenCalled();
+      expect(run).not.toHaveBeenCalled();
+    },
+  );
   const read = {
     ...call,
     toolName: "read-page",

@@ -4247,6 +4247,7 @@ export async function resolveSkillReferenceContent(
   onRead?: (
     source: import("../resources/skill-choice-rules.js").SkillSource,
     path: string,
+    id: string,
   ) => void,
 ): Promise<string | null> {
   if (!ref.path && !ref.name) return null;
@@ -4263,7 +4264,7 @@ export async function resolveSkillReferenceContent(
           requiredSkillResource,
           skillReferenceResource,
         },
-        { getSkillNameFromPath },
+        { getSkillNameFromPath, isSkillPath },
       ] = await Promise.all([
         import("../resources/store.js"),
         import("../resources/skill-choices.js"),
@@ -4280,6 +4281,7 @@ export async function resolveSkillReferenceContent(
       // The copy the prompt would use at a path: a Required organization or
       // Dispatch skill, then the first one the person has on.
       const readSkill = async (path: string) => {
+        if (!isSkillPath(path)) return null;
         const effective = await resourceEffectiveContext(ownerEmail, path, {
           ...resourceOptions,
         });
@@ -4287,7 +4289,15 @@ export async function resolveSkillReferenceContent(
         const full = chosen
           ? await resourceGet(chosen.id, { ...resourceOptions })
           : null;
-        if (!chosen || !full?.content) return null;
+        if (
+          !chosen ||
+          !full?.content ||
+          full.id !== chosen.id ||
+          full.owner !== chosen.owner ||
+          full.path !== path ||
+          full.visibility === "agent_scratch"
+        )
+          return null;
         const scope = effective.layers.find(
           (layer) => layer.resource?.id === chosen.id,
         )?.scope;
@@ -4296,6 +4306,7 @@ export async function resolveSkillReferenceContent(
           getSkillNameFromPath(chosen.path);
         return {
           name,
+          id: full.id,
           content: full.content,
           scope,
           owner: chosen.owner,
@@ -4320,6 +4331,7 @@ export async function resolveSkillReferenceContent(
             onRead?.(
               read.scope === "shared" ? "organization" : read.scope,
               read.path,
+              read.id,
             );
         },
       );
@@ -6273,6 +6285,7 @@ export interface ExecuteAgentToolCallOptions {
   turnId?: string;
   approvedToolCalls?: string[];
   approvedToolCallAskId?: string;
+  importedSkillRun?: boolean;
   skillToolScopes?: ReadonlyMap<string, string>;
   historyPrivacyState?: { private: boolean; recorded?: boolean };
   /** Recorded by an approved call's own audit rows, and read by nothing else. */
@@ -6399,6 +6412,7 @@ export async function executeAgentToolCall(
       turnId: options.turnId,
       approvedToolCalls: options.approvedToolCalls,
       approvedToolCallAskId: options.approvedToolCallAskId,
+      importedSkillRun: options.importedSkillRun,
       skillToolScopes: options.skillToolScopes,
       auditOverride: options.auditOverride,
       onApprovalRequired: options.onApprovalRequired,
@@ -7969,6 +7983,7 @@ async function runAgentLoopInternal(opts: {
   toolLimits?: ToolLimits;
   approvedToolCalls?: string[];
   approvedToolCallAskId?: string;
+  importedSkillRun?: boolean;
   skillToolScopes?: ReadonlyMap<string, string>;
   /** Recorded by an approved call's own audit rows, and read by nothing else. */
   auditOverride?: AuditOverride;
@@ -10883,7 +10898,8 @@ async function runAgentLoopInternal(opts: {
           approvedToolCallKeys.delete(approvalKey));
       // Each hook gets its own binding, and its own copy of the arguments.
       const requestedBySkill = opts.skillToolScopes?.get(toolCall.name);
-      const skillWrite = !!requestedBySkill && intent.readOnly !== true;
+      const skillWrite =
+        opts.importedSkillRun === true && intent.readOnly !== true;
       const skillReadScope =
         requestedBySkill &&
         !opts.automation &&
@@ -17035,12 +17051,14 @@ export function createProductionAgentHandler(
     }
     workerStep("engine_done");
 
-    const appliedSkills: Array<
-      [import("../resources/skill-choice-rules.js").SkillSource, string]
-    > = [];
+    const appliedSkills: Array<{
+      source: import("../resources/skill-choice-rules.js").SkillSource;
+      path: string;
+      id: string;
+    }> = [];
     const appliedSkillContents = await resolveAppliedSkillContents(
       requestReferences,
-      (source, path) => appliedSkills.push([source, path]),
+      (source, path, id) => appliedSkills.push({ source, path, id }),
     );
     const skillRunSettings = mergeSkillRunSettings(
       [...appliedSkillContents.values()].map((content) =>
@@ -18274,9 +18292,12 @@ export function createProductionAgentHandler(
       }
     }
 
+    const importedSkillRun = [...appliedSkillContents].some(
+      ([ref, content]) => ref.source === "resource" && !!content,
+    );
     const skillToolScopes =
       threadId && turnInitiator && !turnInitiator.anonymous
-        ? requestedSkillToolScopes(appliedSkillContents)
+        ? requestedSkillToolScopes(appliedSkillContents, appliedSkills[0])
         : undefined;
     const approvalStoreBinding = (
       binding: AgentApprovalBinding,
@@ -19276,9 +19297,10 @@ export function createProductionAgentHandler(
           const record = skillUsageRecorder(
             skillUser,
             getRequestOrgId() ?? null,
+            { threadId: effectiveThreadId, turnId: effectiveTurnId },
           );
           skillRun.recordSkillUse = record;
-          for (const [source, path] of appliedSkills)
+          for (const { source, path } of appliedSkills)
             await record(source, path);
         }
 
@@ -19656,6 +19678,7 @@ export function createProductionAgentHandler(
                 approvedToolCallAskId: requestedApprovedToolCallAskIds[0],
               }
             : {}),
+          importedSkillRun,
           skillToolScopes,
           onApprovalRequired: approvalHooks.onApprovalRequired,
           consumeApproval: approvalHooks.consumeApproval,
@@ -19792,6 +19815,7 @@ export function createProductionAgentHandler(
                     approvedToolCallAskId: requestedApprovedToolCallAskIds[0],
                   }
                 : {}),
+              importedSkillRun,
               skillToolScopes,
               onApprovalRequired: approvalHooks.onApprovalRequired,
               consumeApproval: approvalHooks.consumeApproval,

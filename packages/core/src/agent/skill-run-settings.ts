@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 
+import { isSkillPath } from "../resources/metadata.js";
 import {
   parseSkillFrontmatter,
   type SkillFrontmatter,
@@ -145,6 +146,7 @@ export function requestedSkillToolScopes(
     { type: string; source?: string; path?: string },
     string | null
   >,
+  selected: { id: string; path: string } | undefined,
 ): Map<string, string> {
   const scopes = new Map<string, string>();
   if (skills.size !== 1) return scopes;
@@ -153,13 +155,16 @@ export function requestedSkillToolScopes(
     ref.type !== "skill" ||
     ref.source !== "resource" ||
     !ref.path ||
+    !isSkillPath(ref.path) ||
+    !selected?.id ||
+    !isSkillPath(selected.path) ||
     !content
   )
     return scopes;
   const meta = parseSkillFrontmatter(content);
   if (meta.userInvocable === false || !meta.allowedTools?.length) return scopes;
   const scope = createHash("sha256")
-    .update(JSON.stringify([ref.path, content]))
+    .update(JSON.stringify([selected.id, selected.path, content]))
     .digest("hex");
   for (const name of meta.allowedTools) {
     if (
