@@ -146,7 +146,7 @@ async function runCalls(
       ...(resumed?.history ?? []),
     ],
     actions,
-    toolLimits: { timeoutMs: 250 },
+    toolLimits: { timeoutMs: 1000 },
     ...(approveCalls
       ? {
           approvedToolCalls: calls.map(({ name, input }) =>
