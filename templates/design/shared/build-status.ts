@@ -10,10 +10,10 @@ export type BuildRow = {
 export const BUILD_FRAME_CHANGES_KEY = ["build-frame-changes"] as const;
 
 // Copies never refresh, so a built change keeps diffing against the copy's old baseline.
+// Unconfirmed and missed changes may not be in the app, so they stay buildable.
 export const ALREADY_BUILT_STATUSES: readonly BuildRow["status"][] = [
-  "unconfirmed",
   "sent",
-  "missed",
+  "landed",
 ];
 
 export function buildStatusView(rows: readonly BuildRow[]) {
