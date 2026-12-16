@@ -8150,6 +8150,176 @@ describe("createProductionAgentHandler", () => {
     }
   });
 
+  it.each(["missing", "omitted"])(
+    "keeps writes gated after resuming with a %s skill",
+    async (missing) => {
+      authorizePublicThreadHistory();
+      const approvalId = "ask-skill";
+      const approvalKey = toolCallCacheKey("first-write", {});
+      const resolve = vi
+        .spyOn(toolApprovalStore, "resolveAgentToolApprovalTurnId")
+        .mockImplementation(async (binding) => {
+          if (missing === "omitted") binding.onImportedSkillRun?.();
+          return "turn-skill";
+        });
+      const create = vi
+        .spyOn(toolApprovalStore, "createAgentToolApproval")
+        .mockResolvedValue("ask-next");
+      const consume = vi
+        .spyOn(toolApprovalStore, "consumeAgentToolApproval")
+        .mockResolvedValue(true);
+      const aborted = vi
+        .spyOn(runStore, "isTurnAborted")
+        .mockResolvedValue(false);
+      const agents = await import("../resources/agents.js");
+      const connected = vi
+        .spyOn(await import("../a2a/caller-auth.js"), "resolveA2ACallerAuth")
+        .mockRejectedValue(new Error("No external calls in this test"));
+      const profile = vi
+        .spyOn(agents, "findAccessibleCustomAgent")
+        .mockResolvedValue({
+          id: "editor",
+          path: "agents/editor.md",
+          name: "Editor",
+          instructions: "Edit.",
+          model: "editor-model",
+        });
+      const first = vi.fn(async () => "done");
+      const next = vi.fn(async () => "changed");
+      const calls = new Set<string>();
+      const modelMessages: EngineMessage[][] = [];
+      const engine: AgentEngine = {
+        ...engineWithUncalledStream(),
+        defaultModel: "claude-sonnet-5",
+        supportedModels: ["claude-sonnet-5", "editor-model"],
+        async *stream(opts: EngineStreamOptions): AsyncIterable<EngineEvent> {
+          const requestWrite = !calls.has(opts.model);
+          calls.add(opts.model);
+          if (opts.model === "claude-sonnet-5")
+            modelMessages.push(structuredClone(opts.messages));
+          yield {
+            type: "assistant-content",
+            parts: requestWrite
+              ? [
+                  {
+                    type: "tool-call",
+                    id: "next-" + opts.model,
+                    name: "next-write",
+                    input: {},
+                  },
+                ]
+              : [{ type: "text", text: "Done." }],
+          };
+          yield {
+            type: "stop",
+            reason: requestWrite ? "tool_use" : "end_turn",
+          };
+        },
+      };
+      const handler = createProductionAgentHandler({
+        systemPrompt: "Test",
+        engine,
+        actions: {
+          "first-write": {
+            ...actionEntry({ readOnly: false }),
+            needsApproval: true,
+            run: first,
+          },
+          "next-write": { ...actionEntry({ readOnly: false }), run: next },
+        },
+      });
+      const event = mockEvent(
+        new Request("http://app.example.com/_agent-native/agent-chat", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            message: "Approved. Continue.",
+            threadId: "thread-skill-" + missing,
+            turnId: "turn-skill",
+            references: [
+              {
+                type: "agent",
+                name: "Remote",
+                path: "https://example.invalid",
+              },
+              { type: "custom-agent", name: "Editor", refId: "editor" },
+              ...(missing === "missing"
+                ? [
+                    {
+                      type: "skill",
+                      source: "resource",
+                      name: "guide",
+                      path: "skills/guide/SKILL.md",
+                    },
+                  ]
+                : []),
+            ],
+            approvedToolCalls: [approvalKey],
+            approvedToolCallAskIds: [approvalId],
+            structuredHistory: [
+              {
+                role: "assistant",
+                content: [
+                  {
+                    type: "tool-call",
+                    id: "call-first",
+                    name: "first-write",
+                    input: {},
+                    approvalKey,
+                    approvalAskId: approvalId,
+                  },
+                ],
+              },
+              {
+                role: "user",
+                content: [
+                  {
+                    type: "tool-result",
+                    toolCallId: "call-first",
+                    toolName: "first-write",
+                    toolInput: "{}",
+                    content: "Awaiting human approval.",
+                    approvalPause: true,
+                    approvalAskId: approvalId,
+                  },
+                ],
+              },
+            ],
+          }),
+        }),
+      );
+      try {
+        const response = await runWithRequestContext(
+          { userEmail: "owner@example.com", orgId: "acme", run: {} },
+          () => handler(event),
+        );
+        expect(response).toBeInstanceOf(ReadableStream);
+        if (response instanceof ReadableStream)
+          await new Response(response).text();
+        expect(calls.has("editor-model")).toBe(true);
+        expect(connected).not.toHaveBeenCalled();
+        expect(first).toHaveBeenCalledOnce();
+        expect(next).not.toHaveBeenCalled();
+        expect(create).toHaveBeenCalledWith(
+          expect.objectContaining({
+            toolName: "next-write",
+            importedSkillRun: true,
+          }),
+        );
+        expect(JSON.stringify(modelMessages)).toContain(
+          "profile did not run next-write",
+        );
+      } finally {
+        connected.mockRestore();
+        profile.mockRestore();
+        resolve.mockRestore();
+        create.mockRestore();
+        consume.mockRestore();
+        aborted.mockRestore();
+      }
+    },
+  );
+
   it("continues the foreground model with the completed approved tool result", async () => {
     authorizePublicThreadHistory();
     const approvalId = "ask-foreground-approval";

@@ -161,6 +161,7 @@ export interface AgentToolApprovalBinding {
   argumentsHash?: string | null;
   approvalId?: string;
   expiresAt?: number;
+  importedSkillRun?: boolean;
   skillReadScope?: string;
   approveSkillRead?: boolean;
 }
@@ -458,6 +459,7 @@ export async function resolveAgentToolApprovalTurnId(binding: {
   requestedTurnId?: string | null;
   approvalKeys: readonly string[];
   approvalId?: string;
+  onImportedSkillRun?: () => void;
 }): Promise<string | null> {
   const approvalKeys = [...new Set(binding.approvalKeys)].slice(0, 200);
   if (!binding.threadId || approvalKeys.length === 0) return null;
@@ -471,7 +473,7 @@ export async function resolveAgentToolApprovalTurnId(binding: {
   const exactApprovalFilter = binding.approvalId ? "AND id = ?" : "";
   const approvalIdArgs = binding.approvalId ? [binding.approvalId] : [];
   const result = await getDbExec().execute({
-    sql: `SELECT turn_id FROM agent_tool_approvals
+    sql: `SELECT turn_id, skill_read_scope FROM agent_tool_approvals
       WHERE owner_email = ?
         AND ((org_id IS NULL AND CAST(? AS TEXT) IS NULL) OR org_id = CAST(? AS TEXT))
         AND ((thread_id IS NULL AND CAST(? AS TEXT) IS NULL) OR thread_id = CAST(? AS TEXT))
@@ -504,9 +506,10 @@ export async function resolveAgentToolApprovalTurnId(binding: {
   if (binding.approvalId) {
     if (turnIds.size !== 1) return null;
     const exactTurnId = [...turnIds][0]!;
-    return requestedTurnId && requestedTurnId !== exactTurnId
-      ? null
-      : exactTurnId;
+    if (requestedTurnId && requestedTurnId !== exactTurnId) return null;
+    if (result.rows.some((row) => typeof row.skill_read_scope === "string"))
+      binding.onImportedSkillRun?.();
+    return exactTurnId;
   }
   if (requestedTurnId && turnIds.has(requestedTurnId)) return requestedTurnId;
   return turnIds.size === 1 ? [...turnIds][0]! : null;
@@ -544,7 +547,11 @@ export async function createAgentToolApproval(
           binding.argumentsHash
             ? approvalGrantDigest("arguments", binding.argumentsHash)
             : null,
-          binding.skillReadScope ? "offered:" + binding.skillReadScope : null,
+          binding.skillReadScope
+            ? "offered:" + binding.skillReadScope
+            : binding.importedSkillRun
+              ? "single-call"
+              : null,
         ],
       }),
     {

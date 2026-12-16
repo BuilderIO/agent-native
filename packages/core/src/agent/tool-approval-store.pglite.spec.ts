@@ -809,6 +809,43 @@ describe("saved choices the Approvals list reads", () => {
 });
 
 describe("skill read approvals", () => {
+  it.each([true, false])(
+    "restores the original write requirement only for its pending ask (skill run: %s)",
+    async (importedSkillRun) => {
+      const approvalId = await createAgentToolApproval({
+        ...call,
+        importedSkillRun,
+      });
+      const onImportedSkillRun = vi.fn();
+      const resume = {
+        ...scope,
+        approvalKeys: [call.approvalKey],
+        approvalId,
+        onImportedSkillRun,
+      };
+      expect(
+        await resolveAgentToolApprovalTurnId({
+          ...resume,
+          requestedTurnId: "other",
+        }),
+      ).toBeNull();
+      expect(onImportedSkillRun).not.toHaveBeenCalled();
+      expect(await resolveAgentToolApprovalTurnId(resume)).toBe(scope.turnId);
+      expect(onImportedSkillRun).toHaveBeenCalledTimes(
+        importedSkillRun ? 1 : 0,
+      );
+      expect(
+        await consumeAgentToolApproval({
+          ...call,
+          approvalId,
+          approveSkillRead: true,
+        }),
+      ).toBe(true);
+      expect(
+        await isSkillReadApproved({ ...call, skillReadScope: "single-call" }),
+      ).toBe(false);
+    },
+  );
   it("offers one-run approval on a requested read and keeps prompting for writes", async () => {
     const run = vi.fn(async () => ({ ok: true }));
     const action = (readOnly: boolean) =>

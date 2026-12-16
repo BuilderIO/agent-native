@@ -16455,6 +16455,7 @@ export function createProductionAgentHandler(
           ),
         ]
       : requestedApprovedToolCalls;
+    let resumingImportedSkill = false;
     const resolvedApprovalTurnId =
       ownerEmail && threadId && approvedToolCallsForExecution?.length
         ? await resolveAgentToolApprovalTurnId({
@@ -16463,6 +16464,9 @@ export function createProductionAgentHandler(
             threadId,
             requestedTurnId: requestTurnId,
             approvalKeys: approvedToolCallsForExecution,
+            onImportedSkillRun: () => {
+              resumingImportedSkill = true;
+            },
             ...(requestedApprovedToolCallAskIds
               ? { approvalId: requestedApprovedToolCallAskIds[0] }
               : {}),
@@ -18090,14 +18094,21 @@ export function createProductionAgentHandler(
         ? `${systemPrompt}\n\n${PLAN_MODE_SYSTEM_PROMPT}`
         : systemPrompt;
 
+    const importedSkillRun =
+      resumingImportedSkill ||
+      requestReferences.some(
+        (ref) => ref.type === "skill" && ref.source === "resource",
+      );
     const agentRefs = requestReferences.filter((r) => r.type === "agent");
     const customAgentRefs = requestReferences.filter(
       (r) => r.type === "custom-agent",
     );
-    const planModeAgentNote =
-      requestMode === "plan" && agentRefs.length > 0
-        ? "\n\n<plan-mode-note>Connected external agent mentions were not called because Plan mode is read-only. Mention that they can be called after the user switches to Act mode if the plan needs them.</plan-mode-note>"
-        : "";
+    const connectedAgentNote =
+      importedSkillRun && agentRefs.length > 0
+        ? "\n\nConnected agents were skipped because they cannot ask this chat for approval before each write. Handle the requested work in this chat."
+        : requestMode === "plan" && agentRefs.length > 0
+          ? "\n\n<plan-mode-note>Connected external agent mentions were not called because Plan mode is read-only. Mention that they can be called after the user switches to Act mode if the plan needs them.</plan-mode-note>"
+          : "";
 
     const userContent = buildUserContentWithAttachments({
       text:
@@ -18106,7 +18117,7 @@ export function createProductionAgentHandler(
         prefetchNote +
         priorConnectionContextNote(priorConnection) +
         filesContext +
-        planModeAgentNote +
+        connectedAgentNote +
         (requestContextAttachments.length > 0
           ? "\n\n<prior-chat-image-context>Images attached in earlier turns of this chat are included after the current text, in chronological order. Use them as prior references when relevant.</prior-chat-image-context>"
           : "") +
@@ -18292,9 +18303,6 @@ export function createProductionAgentHandler(
       }
     }
 
-    const importedSkillRun = [...appliedSkillContents].some(
-      ([ref, content]) => ref.source === "resource" && !!content,
-    );
     const skillToolScopes =
       threadId && turnInitiator && !turnInitiator.anonymous
         ? requestedSkillToolScopes(appliedSkillContents, appliedSkills[0])
@@ -18317,6 +18325,7 @@ export function createProductionAgentHandler(
         callId: binding.callId,
         approvalKey: binding.approvalKey,
         argumentsHash: binding.argumentsHash,
+        ...(importedSkillRun ? { importedSkillRun: true } : {}),
         ...(binding.skillReadScope
           ? { skillReadScope: binding.skillReadScope }
           : {}),
@@ -19397,6 +19406,7 @@ export function createProductionAgentHandler(
                   runId,
                   threadId: effectiveThreadId,
                   turnId: effectiveTurnId,
+                  importedSkillRun,
                   durableStepIdForToolCall: namespacedDurableStepId,
                   beforeModelDispatch,
                   beforeWrite,
@@ -19406,7 +19416,15 @@ export function createProductionAgentHandler(
                     ? { recoverCompletedExecutionSteps: true }
                     : {}),
                   send: (event) => {
-                    if (event.type === "text") {
+                    if (
+                      importedSkillRun &&
+                      event.type === "approval_required"
+                    ) {
+                      responseText +=
+                        "\nThe profile did not run " +
+                        event.tool +
+                        ". If this action is needed, request it in the main chat for approval.";
+                    } else if (event.type === "text") {
                       responseText += event.text;
                       send({
                         type: "agent_call_text",
@@ -19514,7 +19532,11 @@ export function createProductionAgentHandler(
           }
         }
 
-        if (agentRefs.length > 0 && requestMode !== "plan") {
+        if (
+          agentRefs.length > 0 &&
+          requestMode !== "plan" &&
+          !importedSkillRun
+        ) {
           const [{ callAgent }, { resolveA2ACallerAuth }] = await Promise.all([
             import("../a2a/client.js"),
             import("../a2a/caller-auth.js"),
