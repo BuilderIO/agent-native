@@ -271,6 +271,11 @@ import {
 } from "./desktop-sso.js";
 import { getDeploymentEmailReadiness } from "./email.js";
 import type { GoogleAuthMode } from "./google-auth-mode.js";
+import {
+  verificationConfig,
+  finishVerification,
+  bindVerificationGrant,
+} from "./google-verification.js";
 import { resolveGoogleSignInCredentials } from "./google-oauth-credentials.js";
 import {
   isElectron as isElectronRequest,
@@ -5444,6 +5449,8 @@ export async function getSession(event: H3Event): Promise<AuthSession | null> {
         ? await backfillSessionOrg(session, event)
         : session;
       if (resolved?.email) await resumeIdentityRekeyForSession(resolved.email);
+      if (resolved && process.env.GOOGLE_VERIFICATION_MODE === "workspace")
+        bindVerificationGrant(event, resolved, getOrigin(event));
       return resolved;
     })();
   }
@@ -6149,6 +6156,43 @@ async function mountBetterAuthRoutes(
             return { error: "Invalid desktop exchange challenge." };
           }
         }
+        if (q.verification === "1") {
+          const config =
+            method === "GET" &&
+            !desktop &&
+            !mobile &&
+            redirectUri ===
+              getOrigin(event) + "/_agent-native/google/callback" &&
+            process.env.GOOGLE_VERIFICATION_EMAIL
+              ? verificationConfig(
+                  await getBrowserCookieSession(event),
+                  getOrigin(event),
+                )
+              : null;
+          if (!config) return new Response(null, { status: 403 });
+          const params = new URLSearchParams({
+            client_id: config.clientId,
+            redirect_uri: redirectUri,
+            response_type: "code",
+            scope: config.scopes.join(" "),
+            access_type: "online",
+            prompt: "consent select_account",
+            state: encodeOAuthState({
+              redirectUri,
+              app: getOAuthStateAppId(),
+              provider: "google-verification",
+              oauthTargetId: config.binding,
+            }),
+          });
+          return new Response(null, {
+            status: 302,
+            headers: {
+              Location:
+                "https://accounts.google.com/o/oauth2/v2/auth?" + params,
+              "Cache-Control": "no-store",
+            },
+          });
+        }
         const returnQuery = q.return;
         const validated =
           typeof returnQuery === "string"
@@ -6400,6 +6444,22 @@ async function mountBetterAuthRoutes(
             }
           }
 
+          const verification = state.provider === "google-verification";
+          const config = verification
+            ? verificationConfig(
+                await getBrowserCookieSession(event),
+                getOrigin(event),
+              )
+            : null;
+          if (
+            verification &&
+            (!config ||
+              config.binding !== state.oauthTargetId ||
+              redirectUri !==
+                getOrigin(event) + "/_agent-native/google/callback")
+          )
+            return oauthErrorPage(AUTH_GOOGLE_LINK_EXPIRED, 403);
+          const credentials = config ?? googleSignInCredentials;
           const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
             method: "POST",
             headers: {
@@ -6407,8 +6467,8 @@ async function mountBetterAuthRoutes(
             },
             body: new URLSearchParams({
               code,
-              client_id: googleSignInCredentials.clientId,
-              client_secret: googleSignInCredentials.clientSecret,
+              client_id: credentials.clientId,
+              client_secret: credentials.clientSecret,
               redirect_uri: redirectUri,
               grant_type: "authorization_code",
             }),
@@ -6439,6 +6499,14 @@ async function mountBetterAuthRoutes(
             return oauthErrorPage(
               authProviderRequiredMessage(requiredProvider),
               403,
+            );
+          }
+          if (config) {
+            if (!userRes.ok || email.toLowerCase() !== config.email)
+              return oauthErrorPage(AUTH_GOOGLE_FALLBACK, 403);
+            return (
+              finishVerification(event, config, tokens) ??
+              oauthErrorPage(AUTH_GOOGLE_FALLBACK, 403)
             );
           }
           const googleAccountId =
