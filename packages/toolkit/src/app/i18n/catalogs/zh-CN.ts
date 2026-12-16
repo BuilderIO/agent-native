@@ -90,6 +90,8 @@ const messages: ToolkitAgentChatTranslation = {
   "approvals.askLabel": "运行 {{action}} 前询问",
   "approval.alwaysAllow": "始终允许",
   "approval.alwaysAllowHint": "批准并始终允许此完全相同的命令",
+  "approval.skillRead": "本次运行允许使用 {{tool}} 读取数据",
+  "approval.skillReadHint": "本次运行结束前，技能可以使用此工具读取其他数据。",
   "approval.alwaysAllowAction": "始终允许此操作",
   "approval.alwaysAllowActionHint": "批准并始终允许此操作",
   "approval.approve": "批准",

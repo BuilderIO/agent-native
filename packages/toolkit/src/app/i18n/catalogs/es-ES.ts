@@ -97,6 +97,9 @@ const messages: ToolkitAgentChatTranslation = {
   "approvals.askLabel": "Preguntar antes de ejecutar {{action}}",
   "approval.alwaysAllow": "Permitir siempre",
   "approval.alwaysAllowHint": "Aprobar y permitir siempre este comando exacto",
+  "approval.skillRead": "Permitir lecturas con {{tool}} en esta ejecución",
+  "approval.skillReadHint":
+    "La habilidad podrá leer otros datos con esta herramienta hasta que termine la ejecución.",
   "approval.alwaysAllowAction": "Permitir siempre esta acción",
   "approval.alwaysAllowActionHint": "Aprobar y permitir siempre esta acción",
   "approval.approve": "Aprobar",

@@ -26,6 +26,7 @@ import {
   AGENT_TOOL_APPROVAL_POLICY_TABLE_SQL,
   AGENT_TOOL_APPROVAL_RECOVERY_INDEX_SQL,
   AGENT_TOOL_APPROVAL_REVISION_COLUMN_SQL,
+  AGENT_TOOL_APPROVAL_SKILL_READ_COLUMN_SQL,
   AGENT_TOOL_APPROVAL_TABLE_SQL,
 } from "./tool-approval-migrations.js";
 
@@ -92,6 +93,16 @@ export const agentToolApprovalsStore = defineStore({
         );
       },
     },
+    {
+      name: "skill-read-scope",
+      run: async () => {
+        await ensureColumnExists(
+          "agent_tool_approvals",
+          "skill_read_scope",
+          AGENT_TOOL_APPROVAL_SKILL_READ_COLUMN_SQL,
+        );
+      },
+    },
   ],
 });
 
@@ -150,6 +161,8 @@ export interface AgentToolApprovalBinding {
   argumentsHash?: string | null;
   approvalId?: string;
   expiresAt?: number;
+  skillReadScope?: string;
+  approveSkillRead?: boolean;
 }
 
 export interface AgentToolApprovalPolicyBinding {
@@ -512,8 +525,8 @@ export async function createAgentToolApproval(
         sql: `INSERT INTO agent_tool_approvals
           (id, owner_email, org_id, thread_id, turn_id, tool_name, tool_revision,
            call_id, approval_key_hash, status, expires_at, consumed_at, created_at,
-           updated_at, arguments_hash)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?)`,
+           updated_at, arguments_hash, skill_read_scope)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?, ?)`,
         args: [
           id,
           binding.ownerEmail,
@@ -531,6 +544,7 @@ export async function createAgentToolApproval(
           binding.argumentsHash
             ? approvalGrantDigest("arguments", binding.argumentsHash)
             : null,
+          binding.skillReadScope ? "offered:" + binding.skillReadScope : null,
         ],
       }),
     {
@@ -570,13 +584,20 @@ export async function consumeAgentToolApproval(
   const exactApprovalFilter = binding.approvalId
     ? sql`AND id = ${sql.value(binding.approvalId)}`
     : sql``;
+  const scope =
+    binding.approvalId &&
+    binding.approveSkillRead === true &&
+    binding.argumentsHash
+      ? binding.skillReadScope
+      : undefined;
   const argumentsDigest = binding.argumentsHash
     ? approvalGrantDigest("arguments", binding.argumentsHash)
     : null;
   const result = await withFencedExecutionWrite(
     (tx) =>
       tx.execute(sql`UPDATE agent_tool_approvals
-          SET status = ${sql.value(agentToolApprovalMachine.transition(agentToolApprovalMachine.initial, "consume"))}, consumed_at = ${sql.value(now)}, updated_at = ${sql.value(now)}
+          SET status = ${sql.value(agentToolApprovalMachine.transition(agentToolApprovalMachine.initial, "consume"))}, consumed_at = ${sql.value(now)}, updated_at = ${sql.value(now)},
+          skill_read_scope = CASE WHEN skill_read_scope = ${sql.value(scope ? "offered:" + scope : null)} THEN CAST(${sql.value(scope ? "approved:" + scope : null)} AS TEXT) ELSE NULL END
           WHERE id = (
         SELECT MIN(id) FROM agent_tool_approvals
         WHERE owner_email = ${sql.value(binding.ownerEmail)}
@@ -599,4 +620,31 @@ export async function consumeAgentToolApproval(
     },
   );
   return result.rowsAffected === 1;
+}
+
+export async function isSkillReadApproved(
+  binding: AgentToolApprovalBinding,
+): Promise<boolean> {
+  if (!binding.skillReadScope || !binding.threadId || !binding.turnId)
+    return false;
+  await ensureAgentToolApprovalTable();
+  const { rows } = await getDbExec().execute({
+    sql: `SELECT 1 FROM agent_tool_approvals
+      WHERE owner_email = ? AND org_id IS NOT DISTINCT FROM CAST(? AS TEXT)
+        AND thread_id = ? AND turn_id = ? AND tool_name = ?
+        AND tool_revision IS NOT DISTINCT FROM CAST(? AS TEXT)
+        AND skill_read_scope = ? AND status = 'consumed' AND expires_at > ?
+      LIMIT 1`,
+    args: [
+      binding.ownerEmail,
+      binding.orgId ?? null,
+      binding.threadId,
+      binding.turnId,
+      binding.toolName,
+      binding.toolRevision ?? null,
+      "approved:" + binding.skillReadScope,
+      Date.now(),
+    ],
+  });
+  return (rows ?? []).length > 0;
 }

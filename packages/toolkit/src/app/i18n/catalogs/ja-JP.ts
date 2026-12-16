@@ -96,6 +96,9 @@ const messages: ToolkitAgentChatTranslation = {
   "approval.alwaysAllow": "常に許可",
   "approval.alwaysAllowHint":
     "この完全に同じコマンドを承認し、今後も常に許可します",
+  "approval.skillRead": "今回の実行中は {{tool}} での読み取りを許可",
+  "approval.skillReadHint":
+    "実行が終わるまで、スキルはこのツールで他のデータも読み取れます。",
   "approval.alwaysAllowAction": "このアクションを常に許可",
   "approval.alwaysAllowActionHint": "承認してこのアクションを常に許可します",
   "approval.approve": "承認",

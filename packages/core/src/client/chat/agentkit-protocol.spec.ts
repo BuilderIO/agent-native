@@ -5763,6 +5763,79 @@ describe("createAgentKitProtocolAdapter", () => {
     },
   );
 
+  it("relays a skill read offer and the matching one-run decision", async () => {
+    async function* approvalEvents(): AsyncIterable<AgentChatRuntimeEvent> {
+      yield {
+        type: "approval-request",
+        approvalId: "read-ask",
+        askId: "read-ask",
+        toolName: "read-page",
+        message: "Read this page?",
+        offerSkillRead: true,
+      };
+    }
+    const runtime = createRuntime(approvalEvents, {
+      capabilities: {
+        messages: { streaming: true },
+        tools: { events: true, approvals: true },
+      },
+    });
+    const continueTurn = vi.fn(async () => ({
+      id: "turn-2",
+      sessionId: "thread-1",
+      events: (async function* (): AsyncIterable<AgentChatRuntimeEvent> {
+        yield { type: "done", reason: "complete" };
+      })(),
+    }));
+    runtime.createSession = async () => ({
+      id: "thread-1",
+      runtimeId: runtime.id,
+      startTurn: async () => ({
+        id: "turn-1",
+        sessionId: "thread-1",
+        events: approvalEvents(),
+      }),
+      continueTurn,
+    });
+    const transport = createAgentKitProtocolAdapter(runtime);
+    const threadId = "thread-1";
+    const { runId } = await transport.startRun({
+      threadId,
+      messages: [userMessage("/notes")],
+    });
+    const events = await drain(transport.subscribeToRun({ threadId, runId }));
+    expect(
+      events.find((event) => event.type === "approval.requested"),
+    ).toMatchObject({
+      request: { id: "read-ask", metadata: { offerSkillRead: true } },
+    });
+    const next = await transport.resumeRun!({
+      threadId,
+      runId,
+      resume: [
+        resumeEntryFromApproval({
+          approvalId: "read-ask",
+          response: {
+            decision: "approve",
+            optionIds: ["approve"],
+            input: { approveSkillRead: true },
+          },
+        }),
+      ],
+    });
+    await drain(transport.subscribeToRun({ threadId, runId: next!.runId }));
+    expect(continueTurn).toHaveBeenCalledWith(
+      expect.objectContaining({
+        approval: expect.objectContaining({
+          id: "read-ask",
+          approved: true,
+          metadata: { approveSkillRead: true },
+        }),
+      }),
+    );
+    await transport.dispose();
+  });
+
   it("binds approval decisions to the exact pending request and fails closed", async () => {
     const continueTurn = vi.fn(
       async (input?: {

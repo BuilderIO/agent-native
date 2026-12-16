@@ -95,6 +95,9 @@ const messages: ToolkitAgentChatTranslation = {
   "approvals.askLabel": "اسأل قبل تشغيل {{action}}",
   "approval.alwaysAllow": "السماح دائمًا",
   "approval.alwaysAllowHint": "الموافقة على هذا الأمر المحدد والسماح به دائمًا",
+  "approval.skillRead": "السماح بالقراءة باستخدام {{tool}} لهذا التشغيل",
+  "approval.skillReadHint":
+    "يمكن للمهارة قراءة بيانات أخرى باستخدام هذه الأداة حتى ينتهي التشغيل.",
   "approval.alwaysAllowAction": "السماح بهذا الإجراء دائمًا",
   "approval.alwaysAllowActionHint": "الموافقة والسماح بهذا الإجراء دائمًا",
   "approval.approve": "موافقة",

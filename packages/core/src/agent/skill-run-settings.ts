@@ -1,4 +1,9 @@
-import type { SkillFrontmatter } from "../server/agent-chat/skill-frontmatter.js";
+import { createHash } from "node:crypto";
+
+import {
+  parseSkillFrontmatter,
+  type SkillFrontmatter,
+} from "../server/agent-chat/skill-frontmatter.js";
 import {
   isNewerVersionedModel,
   normalizeModelForEngine,
@@ -133,4 +138,51 @@ export function withoutSkillDisallowedActions(
     kept[TOOL_SEARCH_ACTION_NAME] = createToolSearchEntry(() => kept);
   }
   return kept;
+}
+
+export function requestedSkillToolScopes(
+  skills: ReadonlyMap<
+    { type: string; source?: string; path?: string },
+    string | null
+  >,
+): Map<string, string> {
+  const scopes = new Map<string, string>();
+  if (skills.size !== 1) return scopes;
+  const [ref, content] = [...skills][0]!;
+  if (
+    ref.type !== "skill" ||
+    ref.source !== "resource" ||
+    !ref.path ||
+    !content
+  )
+    return scopes;
+  const meta = parseSkillFrontmatter(content);
+  if (meta.userInvocable === false || !meta.allowedTools?.length) return scopes;
+  const scope = createHash("sha256")
+    .update(JSON.stringify([ref.path, content]))
+    .digest("hex");
+  for (const name of meta.allowedTools) {
+    if (
+      /^[\w.-]+$/.test(name) &&
+      !meta.disallowedTools?.some((rule) => matchesSkillToolRule(name, rule))
+    )
+      scopes.set(name, scope);
+  }
+  return scopes;
+}
+
+export function canApproveSkillRead(
+  entry: Pick<
+    ActionEntry,
+    "readOnly" | "allowPersistentApproval" | "approvalProof" | "approvalNotice"
+  >,
+  readOnly: boolean | undefined,
+): boolean {
+  return (
+    readOnly === true &&
+    entry.readOnly === true &&
+    entry.allowPersistentApproval !== false &&
+    !entry.approvalProof &&
+    !entry.approvalNotice
+  );
 }

@@ -6581,6 +6581,81 @@ describe("createAgentNativeChatRuntime", () => {
     );
   });
 
+  it.each([true, false])(
+    "binds the skill read choice (%s) to the resumed ask only",
+    async (approveSkillRead) => {
+      const ref = {
+        type: "skill" as const,
+        source: "resource",
+        name: "notes",
+        path: "skills/notes/SKILL.md",
+      };
+      const fetchMock = vi
+        .fn()
+        .mockResolvedValueOnce(
+          sseResponse([
+            { type: "tool_start", id: "read-1", tool: "read-page", input: {} },
+            {
+              type: "approval_required",
+              tool: "read-page",
+              input: {},
+              approvalKey: "read-page:{}",
+              askId: "ask-read",
+              toolCallId: "read-1",
+              offerSkillRead: true,
+            },
+            {
+              type: "tool_done",
+              id: "read-1",
+              tool: "read-page",
+              result: "Awaiting human approval. This action did NOT execute.",
+            },
+            { type: "done" },
+          ]),
+        )
+        .mockImplementation(async () => sseResponse([{ type: "done" }]));
+      const runtime = createAgentNativeChatRuntime({
+        apiUrl: "/_agent-native/agent-chat",
+        threadId: "read-thread",
+        fetch: fetchMock as typeof fetch,
+      });
+      const session = await runtime.createSession({
+        id: "read-thread",
+        threadId: "read-thread",
+      });
+      const first = await session.startTurn({
+        prompt: "/notes",
+        references: [ref],
+      });
+      const events = await drain(first.events);
+      expect(
+        events.find((event) => event.type === "approval-request"),
+      ).toMatchObject({ offerSkillRead: true, askId: "ask-read" });
+      const resumed = await session.continueTurn!({
+        turnId: first.id,
+        approval: {
+          id: "ask-read",
+          approved: true,
+          ...(approveSkillRead ? { metadata: { approveSkillRead: true } } : {}),
+        },
+      });
+      await drain(resumed.events);
+      const request = JSON.parse(String(fetchMock.mock.calls[1]?.[1]?.body));
+      expect(request.references).toEqual([ref]);
+      expect(request.approvedSkillReadAskId).toBe(
+        approveSkillRead ? "ask-read" : undefined,
+      );
+      const next = await session.startTurn({
+        prompt: "/notes",
+        references: [ref],
+      });
+      await drain(next.events);
+      expect(
+        JSON.parse(String(fetchMock.mock.calls[2]?.[1]?.body)),
+      ).not.toHaveProperty("approvedSkillReadAskId");
+    },
+  );
+
   it("keeps large approved inputs within the structured-history budget", async () => {
     const input = { payload: "x".repeat(140 * 1024) };
     const approvalKey = `send-large-data:${JSON.stringify(input)}`;

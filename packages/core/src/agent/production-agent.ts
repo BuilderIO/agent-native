@@ -541,6 +541,8 @@ import {
   setupResumeRefusedRunId,
 } from "./setup-resume-claim.js";
 import {
+  canApproveSkillRead,
+  requestedSkillToolScopes,
   mergeSkillRunSettings,
   resolveSkillModelForEngine,
   withoutSkillDisallowedActions,
@@ -553,6 +555,7 @@ import {
   ensureAgentToolApprovalTable,
   hasPendingCurrentTurnApproval,
   isAgentToolAlwaysAllowed,
+  isSkillReadApproved,
   resolveAgentToolApprovalTurnId,
 } from "./tool-approval-store.js";
 import type { AgentToolApprovalBinding } from "./tool-approval-store.js";
@@ -6270,6 +6273,7 @@ export interface ExecuteAgentToolCallOptions {
   turnId?: string;
   approvedToolCalls?: string[];
   approvedToolCallAskId?: string;
+  skillToolScopes?: ReadonlyMap<string, string>;
   historyPrivacyState?: { private: boolean; recorded?: boolean };
   /** Recorded by an approved call's own audit rows, and read by nothing else. */
   auditOverride?: AuditOverride;
@@ -6284,6 +6288,7 @@ export interface ExecuteAgentToolCallOptions {
 }
 
 export interface AgentApprovalBinding {
+  skillReadScope?: string;
   toolName: string;
   /** The entry's `revision` when the call was made; null when it has none. */
   toolRevision: string | null;
@@ -6394,6 +6399,7 @@ export async function executeAgentToolCall(
       turnId: options.turnId,
       approvedToolCalls: options.approvedToolCalls,
       approvedToolCallAskId: options.approvedToolCallAskId,
+      skillToolScopes: options.skillToolScopes,
       auditOverride: options.auditOverride,
       onApprovalRequired: options.onApprovalRequired,
       consumeApproval: options.consumeApproval,
@@ -7963,6 +7969,7 @@ async function runAgentLoopInternal(opts: {
   toolLimits?: ToolLimits;
   approvedToolCalls?: string[];
   approvedToolCallAskId?: string;
+  skillToolScopes?: ReadonlyMap<string, string>;
   /** Recorded by an approved call's own audit rows, and read by nothing else. */
   auditOverride?: AuditOverride;
   /**
@@ -10875,7 +10882,18 @@ async function runAgentLoopInternal(opts: {
         (opts.consumeApproval !== undefined &&
           approvedToolCallKeys.delete(approvalKey));
       // Each hook gets its own binding, and its own copy of the arguments.
+      const requestedBySkill = opts.skillToolScopes?.get(toolCall.name);
+      const skillWrite = !!requestedBySkill && intent.readOnly !== true;
+      const skillReadScope =
+        requestedBySkill &&
+        !opts.automation &&
+        !opts.requireWriteApproval &&
+        !isPrivateCall() &&
+        canApproveSkillRead(actionEntry, intent.readOnly)
+          ? requestedBySkill
+          : undefined;
       const approvalBinding = (): AgentApprovalBinding => ({
+        ...(skillReadScope ? { skillReadScope } : {}),
         toolName: toolCall.name,
         toolRevision: actionEntry.revision ?? null,
         input: preparedCallArguments(intent),
@@ -10891,7 +10909,8 @@ async function runAgentLoopInternal(opts: {
           ? await opts.consumeApproval(approvalBinding())
           : requestedApproval;
       const requiresWriteApproval =
-        opts.requireWriteApproval === true && intent.readOnly !== true;
+        skillWrite ||
+        (opts.requireWriteApproval === true && intent.readOnly !== true);
       if (
         (actionEntry.needsApproval || requiresWriteApproval) &&
         !wasApproved
@@ -10928,6 +10947,7 @@ async function runAgentLoopInternal(opts: {
           ));
         if (
           mustApprove &&
+          !skillWrite &&
           opts.requireWriteApproval !== true &&
           actionEntry.allowPersistentApproval !== false &&
           opts.isToolAlwaysAllowed
@@ -10986,7 +11006,12 @@ async function runAgentLoopInternal(opts: {
             approvalKey,
             argumentsHash,
             ...(approvalLabel ? { label: approvalLabel } : {}),
-            ...(actionEntry.allowPersistentApproval === false
+            ...(askId && skillReadScope
+              ? { offerSkillRead: true as const }
+              : {}),
+            ...(skillReadScope ||
+            skillWrite ||
+            actionEntry.allowPersistentApproval === false
               ? { allowPersistentApproval: false }
               : {}),
             ...(askId ? { askId } : {}),
@@ -14806,6 +14831,7 @@ export async function chainServerDrivenContinuation(opts: {
   // Approval selectors apply only to the request that consumes their one-shot grants.
   delete continuationBody.approvedToolCalls;
   delete continuationBody.approvedToolCallAskIds;
+  delete continuationBody.approvedSkillReadAskId;
   // The initial admission consumed this one-time queued-message claim.
   delete continuationBody.queuedMessageClaimId;
   delete continuationBody[AGENT_CHAT_BACKGROUND_RUN_FIELD];
@@ -18248,6 +18274,10 @@ export function createProductionAgentHandler(
       }
     }
 
+    const skillToolScopes =
+      threadId && turnInitiator && !turnInitiator.anonymous
+        ? requestedSkillToolScopes(appliedSkillContents)
+        : undefined;
     const approvalStoreBinding = (
       binding: AgentApprovalBinding,
     ): AgentToolApprovalBinding => {
@@ -18266,7 +18296,16 @@ export function createProductionAgentHandler(
         callId: binding.callId,
         approvalKey: binding.approvalKey,
         argumentsHash: binding.argumentsHash,
-        ...(binding.approvalId ? { approvalId: binding.approvalId } : {}),
+        ...(binding.skillReadScope
+          ? { skillReadScope: binding.skillReadScope }
+          : {}),
+        ...(binding.approvalId
+          ? {
+              approvalId: binding.approvalId,
+              approveSkillRead:
+                body.approvedSkillReadAskId === binding.approvalId,
+            }
+          : {}),
       };
     };
     const approvalHooks = {
@@ -18279,6 +18318,12 @@ export function createProductionAgentHandler(
       },
       isToolAlwaysAllowed: async (binding: AgentApprovalBinding) => {
         if (!ownerEmail) return false;
+        if (
+          binding.skillReadScope &&
+          (resolvedApprovalTurnId || shouldRecoverCompletedExecutionSteps) &&
+          (await isSkillReadApproved(approvalStoreBinding(binding)))
+        )
+          return true;
         return isAgentToolAlwaysAllowed({
           ownerEmail,
           orgId: getRequestOrgId() ?? null,
@@ -19611,6 +19656,7 @@ export function createProductionAgentHandler(
                 approvedToolCallAskId: requestedApprovedToolCallAskIds[0],
               }
             : {}),
+          skillToolScopes,
           onApprovalRequired: approvalHooks.onApprovalRequired,
           consumeApproval: approvalHooks.consumeApproval,
           isToolAlwaysAllowed: approvalHooks.isToolAlwaysAllowed,
@@ -19746,6 +19792,7 @@ export function createProductionAgentHandler(
                     approvedToolCallAskId: requestedApprovedToolCallAskIds[0],
                   }
                 : {}),
+              skillToolScopes,
               onApprovalRequired: approvalHooks.onApprovalRequired,
               consumeApproval: approvalHooks.consumeApproval,
               isToolAlwaysAllowed: approvalHooks.isToolAlwaysAllowed,

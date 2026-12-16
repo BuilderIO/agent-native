@@ -94,6 +94,7 @@ export type ContentPart =
         label?: string;
         dismissed?: boolean;
         askId?: string;
+        offerSkillRead?: true;
         allowPersistentApproval?: false;
       };
       /**
@@ -146,6 +147,7 @@ export interface SSEEvent {
   toolCallId?: string;
   /** Identifies this `approval_required` gate hit (mirrors AgentChatEvent). */
   askId?: string;
+  offerSkillRead?: true;
   /** False when this action requires a fresh approval for every call. */
   allowPersistentApproval?: false;
   /** Host-resolved connection request. URLs and scopes are never streamed. */
@@ -2072,6 +2074,9 @@ export function processEvent(
             approvalKey,
             ...(ev.label ? { label: ev.label } : {}),
             ...(ev.askId ? { askId: ev.askId } : {}),
+            ...(ev.offerSkillRead === true
+              ? { offerSkillRead: true as const }
+              : {}),
             ...(ev.allowPersistentApproval === false
               ? { allowPersistentApproval: false }
               : {}),

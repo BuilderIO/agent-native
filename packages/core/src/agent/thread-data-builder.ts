@@ -92,6 +92,7 @@ interface ContentPart {
     approvalKey: string;
     dismissed?: boolean;
     askId?: string;
+    offerSkillRead?: true;
     allowPersistentApproval?: false;
   };
 }
@@ -492,6 +493,9 @@ export function buildAssistantMessage(
           part.approval = {
             approvalKey: historyKey,
             ...(event.askId ? { askId: event.askId } : {}),
+            ...(event.offerSkillRead === true
+              ? { offerSkillRead: true as const }
+              : {}),
             ...(event.allowPersistentApproval === false
               ? { allowPersistentApproval: false }
               : {}),

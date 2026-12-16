@@ -96,6 +96,10 @@ const messages: ToolkitAgentChatTranslation = {
   "approval.alwaysAllow": "Immer erlauben",
   "approval.alwaysAllowHint":
     "Diesen exakten Befehl genehmigen und immer erlauben",
+  "approval.skillRead":
+    "Lesezugriffe mit {{tool}} für diesen Durchlauf erlauben",
+  "approval.skillReadHint":
+    "Dieser Skill kann bis zum Ende des Durchlaufs weitere Daten mit diesem Tool lesen.",
   "approval.alwaysAllowAction": "Diese Aktion immer erlauben",
   "approval.alwaysAllowActionHint":
     "Genehmigen und diese Aktion immer erlauben",

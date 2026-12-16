@@ -6920,6 +6920,10 @@ function AgentKitApproval({
       : (value.description ?? "");
   const exactCommandScope = actions?.alwaysAllowScope === "exact-command";
   const allowPersistentApproval = metadata?.allowPersistentApproval !== false;
+  const offerSkillRead =
+    metadata?.offerSkillRead === true &&
+    !exactCommandScope &&
+    metadata.approvalAskId === value.id;
   if (
     approvalRequestKind(value) !== "approval" ||
     value.options?.length ||
@@ -6927,13 +6931,17 @@ function AgentKitApproval({
   ) {
     return <AgentApprovalPrompt request={value} runId={runId} />;
   }
-  const resolve = async (decision: "approve" | "deny") => {
+  const resolve = async (
+    decision: "approve" | "deny",
+    approveSkillRead = false,
+  ) => {
     setPending(true);
     setSaveFailed(false);
     try {
       await control.resolveApproval(runId, value.id, {
         decision,
         optionIds: [decision],
+        ...(approveSkillRead ? { input: { approveSkillRead: true } } : {}),
       });
       if (decision === "deny") actions?.onDeny?.(value.id);
     } catch {
@@ -6974,16 +6982,24 @@ function AgentKitApproval({
       approveLabel={t("agentChat.approval.approve")}
       denyLabel={t("agentChat.approval.deny")}
       moreOptionsLabel={t("agentChat.approval.moreOptions")}
-      alwaysAllowLabel={t(
-        exactCommandScope
-          ? "agentChat.approval.alwaysAllow"
-          : "agentChat.approval.alwaysAllowAction",
-      )}
-      alwaysAllowHint={t(
-        exactCommandScope
-          ? "agentChat.approval.alwaysAllowHint"
-          : "agentChat.approval.alwaysAllowActionHint",
-      )}
+      alwaysAllowLabel={
+        offerSkillRead
+          ? t("agentChat.approval.skillRead", { tool: toolName })
+          : t(
+              exactCommandScope
+                ? "agentChat.approval.alwaysAllow"
+                : "agentChat.approval.alwaysAllowAction",
+            )
+      }
+      alwaysAllowHint={
+        offerSkillRead
+          ? t("agentChat.approval.skillReadHint")
+          : t(
+              exactCommandScope
+                ? "agentChat.approval.alwaysAllowHint"
+                : "agentChat.approval.alwaysAllowActionHint",
+            )
+      }
       saveFailedLabel={
         saveFailed ? t("agentChat.common.saveFailed") : undefined
       }
@@ -6991,10 +7007,12 @@ function AgentKitApproval({
       onApprove={() => void resolve("approve")}
       onDeny={() => void resolve("deny")}
       onAlwaysAllow={
-        allowPersistentApproval &&
-        (actions?.onAlwaysAllow || !exactCommandScope)
-          ? alwaysAllow
-          : undefined
+        offerSkillRead
+          ? () => resolve("approve", true)
+          : allowPersistentApproval &&
+              (actions?.onAlwaysAllow || !exactCommandScope)
+            ? alwaysAllow
+            : undefined
       }
     />
   );

@@ -480,6 +480,7 @@ export interface AgentChatRuntimeApprovalRequestEvent extends AgentChatRuntimeEv
   /** The action wrote `message`, so it says what is being approved. */
   readonly actionQuestion?: true;
   readonly input?: unknown;
+  readonly offerSkillRead?: true;
   readonly allowPersistentApproval?: false;
   /** The server's approval row, when the agent-native store created one. */
   readonly askId?: string;
@@ -4866,6 +4867,9 @@ function mapAgentNativeEvent(
           approvalKey,
           ...(ev.label ? { label: ev.label } : {}),
           ...(ev.askId ? { askId: ev.askId } : {}),
+          ...(ev.offerSkillRead === true
+            ? { offerSkillRead: true as const }
+            : {}),
           ...(ev.allowPersistentApproval === false
             ? { allowPersistentApproval: false }
             : {}),
@@ -4888,6 +4892,9 @@ function mapAgentNativeEvent(
         message: ev.label ?? "Approve this tool call?",
         ...(ev.label ? { actionQuestion: true as const } : {}),
         input: ev.input,
+        ...(ev.offerSkillRead === true
+          ? { offerSkillRead: true as const }
+          : {}),
         ...(ev.allowPersistentApproval === false
           ? { allowPersistentApproval: false }
           : {}),
@@ -5805,6 +5812,10 @@ export function createAgentNativeChatRuntime(
           : {}),
         ...(approvedToolCalls ? { approvedToolCalls } : {}),
         ...(approvedToolCallAskIds ? { approvedToolCallAskIds } : {}),
+        ...(approvedToolCallAskIds?.length === 1 &&
+        turn.metadata?.agentNativeSkillReadAskId === approvedToolCallAskIds[0]
+          ? { approvedSkillReadAskId: approvedToolCallAskIds[0] }
+          : {}),
         ...(options.mode ? { mode: options.mode } : {}),
         ...((turn.model ?? options.model)
           ? { model: turn.model ?? options.model }
@@ -5951,9 +5962,11 @@ export function createAgentNativeChatRuntime(
         [AGENT_NATIVE_APPROVED_TOOL_CALLS_METADATA_KEY]: _approvedToolCalls,
         [AGENT_NATIVE_APPROVED_TOOL_CALL_ASK_IDS_METADATA_KEY]:
           _approvedToolCallAskIds,
+        agentNativeSkillReadAskId: _skillReadAskId,
         ...previousMetadata
       } = previousTurn?.metadata ?? {};
       const continuationMetadata = { ...continuation.metadata };
+      delete continuationMetadata.agentNativeSkillReadAskId;
       const continuationTurnId =
         metadataString(
           previousTurn?.metadata,
@@ -6107,6 +6120,9 @@ export function createAgentNativeChatRuntime(
           [AGENT_NATIVE_APPROVED_TOOL_CALLS_METADATA_KEY]: [approvalKey],
           ...(approvalAskId
             ? {
+                ...(approval.metadata?.approveSkillRead === true
+                  ? { agentNativeSkillReadAskId: approvalAskId }
+                  : {}),
                 [AGENT_NATIVE_APPROVED_TOOL_CALL_ASK_IDS_METADATA_KEY]: [
                   approvalAskId,
                 ],

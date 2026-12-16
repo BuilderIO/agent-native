@@ -89,6 +89,9 @@ const messages = {
   "approvals.askLabel": "Ask before {{action}} runs",
   "approval.alwaysAllow": "Always allow",
   "approval.alwaysAllowHint": "Approve and always allow this exact command",
+  "approval.skillRead": "Allow {{tool}} reads for this run",
+  "approval.skillReadHint":
+    "This skill can read other data with this tool until the run ends.",
   "approval.alwaysAllowAction": "Always allow this action",
   "approval.alwaysAllowActionHint": "Approve and always allow this action",
   "approval.approve": "Approve",

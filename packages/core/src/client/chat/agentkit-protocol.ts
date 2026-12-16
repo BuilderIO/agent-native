@@ -3030,6 +3030,9 @@ export function createAgentKitProtocolAdapter(
                 ...(event.toolCallId ? { toolCallId: event.toolCallId } : {}),
                 ...(event.toolName ? { toolName: event.toolName } : {}),
                 ...(event.input === undefined ? {} : { input: event.input }),
+                ...(event.offerSkillRead === true
+                  ? { offerSkillRead: true as const }
+                  : {}),
                 ...(event.allowPersistentApproval === false
                   ? { allowPersistentApproval: false }
                   : {}),
@@ -4723,6 +4726,10 @@ export function createAgentKitProtocolAdapter(
           approval: {
             id: entry.interruptId,
             approved: decision === "approve",
+            ...(decision === "approve" &&
+            response.input?.approveSkillRead === true
+              ? { metadata: { approveSkillRead: true } }
+              : {}),
             message: serializeValue(approvalInput),
           },
           abortSignal: readers.signal,

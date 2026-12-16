@@ -8,6 +8,8 @@ vi.mock("./tool-search.js", () => ({
 }));
 
 import {
+  canApproveSkillRead,
+  requestedSkillToolScopes,
   matchesSkillToolRule,
   mergeSkillRunSettings,
   resolveSkillModelForEngine,
@@ -140,5 +142,62 @@ describe("withoutSkillDisallowedActions", () => {
     expect(withoutSkillDisallowedActions(actions, ["Bash(rm *)"])).toBe(
       actions,
     );
+  });
+});
+
+describe("skill read scopes", () => {
+  const ref = {
+    type: "skill",
+    source: "resource",
+    path: "skills/notes/SKILL.md",
+  };
+  const content =
+    "---\nname: notes\nallowed-tools: [read-page, read-secret, 'read-*', 'Bash(foo)']\ndisallowed-tools: [read-sec*]\n---\nRead notes";
+  it("accepts only exact names in one explicitly applied imported skill", () => {
+    const scopes = requestedSkillToolScopes(new Map([[ref, content]]));
+    expect([...scopes.keys()]).toEqual(["read-page"]);
+    expect(
+      requestedSkillToolScopes(new Map([[ref, content + "!"]])).get(
+        "read-page",
+      ),
+    ).not.toBe(scopes.get("read-page"));
+    expect(requestedSkillToolScopes(new Map([[ref, null]])).size).toBe(0);
+    expect(
+      requestedSkillToolScopes(
+        new Map([
+          [ref, content],
+          [{ ...ref }, content],
+        ]),
+      ).size,
+    ).toBe(0);
+    expect(
+      requestedSkillToolScopes(
+        new Map([[{ ...ref, source: "codebase" }, content]]),
+      ).size,
+    ).toBe(0);
+    expect(
+      requestedSkillToolScopes(
+        new Map([
+          [ref, content.replace("name: notes", "user-invocable: false")],
+        ]),
+      ).size,
+    ).toBe(0);
+  });
+  it("keeps writes, mixed tools and mandatory prompts out of the offer", () => {
+    expect(canApproveSkillRead({ readOnly: true }, true)).toBe(true);
+    expect(canApproveSkillRead({ readOnly: true }, false)).toBe(false);
+    expect(canApproveSkillRead({}, true)).toBe(false);
+    expect(
+      canApproveSkillRead(
+        { readOnly: true, allowPersistentApproval: false },
+        true,
+      ),
+    ).toBe(false);
+    expect(
+      canApproveSkillRead(
+        { readOnly: true, approvalProof: "review-page" },
+        true,
+      ),
+    ).toBe(false);
   });
 });
