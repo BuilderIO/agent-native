@@ -1377,7 +1377,6 @@ export default {
       failed: "कैनवास पर कैप्चर नहीं हो सका।",
       notInPreview: "पूर्वावलोकन में नहीं",
       notInPreviewAtWidth: "इस चौड़ाई पर पूर्वावलोकन में नहीं",
-      origin: "यहाँ से कैप्चर किया गया",
       originWidth: "{{width}} px चौड़ा",
       askAgent: "एजेंट से पूछें",
       openInInteract: "Interact में खोलें",

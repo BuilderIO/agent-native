@@ -1395,7 +1395,6 @@ export default {
       failed: "تعذّر الالتقاط إلى اللوحة.",
       notInPreview: "غير معروض في المعاينة",
       notInPreviewAtWidth: "غير معروض في المعاينة بهذا العرض",
-      origin: "تم الالتقاط من",
       originWidth: "بعرض {{width}} بكسل",
       askAgent: "اسأل الوكيل",
       openInInteract: "فتح في Interact",

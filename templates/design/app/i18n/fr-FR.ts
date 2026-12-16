@@ -1411,7 +1411,6 @@ export default {
       failed: "Impossible de capturer sur le canevas.",
       notInPreview: "Absent de l'aperçu",
       notInPreviewAtWidth: "Absent de l'aperçu à cette largeur",
-      origin: "Capturé depuis",
       originWidth: "{{width}} px de large",
       askAgent: "Demander à l'agent",
       openInInteract: "Ouvrir dans Interact",

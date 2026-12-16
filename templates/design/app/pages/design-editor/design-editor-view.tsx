@@ -1057,8 +1057,14 @@ export function useDesignEditorView(editor: {
       selectedScreenId: selectedScreenGeometry?.id,
       capturedFrames: editorModes.capturedFrames,
       appScreenId: editorModes.appScreenId,
+      liveRoute: editorModes.appScreenId
+        ? liveRoutePathsByScreenId[editorModes.appScreenId]
+        : undefined,
+      changes: pendingChanges.changes,
+      elements: pendingChanges.elementsByFrame,
       canEditDesign,
       openInInteract: editorModes.openAppFrameInInteract,
+      makeCopy: editorModes.copyLiveFrame,
       deleteFrame: () => {
         const screenId = selectedScreenGeometry?.id;
         if (screenId)

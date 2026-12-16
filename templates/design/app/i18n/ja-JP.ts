@@ -1391,7 +1391,6 @@ export default {
       failed: "キャンバスへのキャプチャに失敗しました。",
       notInPreview: "プレビューにありません",
       notInPreviewAtWidth: "この幅ではプレビューにありません",
-      origin: "キャプチャ元",
       originWidth: "幅 {{width}} px",
       askAgent: "エージェントに質問",
       openInInteract: "Interact で開く",

@@ -1353,7 +1353,6 @@ export default {
       failed: "无法捕获到画布。",
       notInPreview: "不在预览中",
       notInPreviewAtWidth: "此宽度下不在预览中",
-      origin: "捕获来源",
       originWidth: "宽 {{width}} px",
       askAgent: "询问智能体",
       openInInteract: "在 Interact 中打开",

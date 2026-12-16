@@ -1553,7 +1553,6 @@ export default {
       failed: "無法擷取到畫布。",
       notInPreview: "不在預覽中",
       notInPreviewAtWidth: "此寬度下不在預覽中",
-      origin: "擷取來源",
       originWidth: "寬 {{width}} px",
       askAgent: "詢問代理程式",
       openInInteract: "在 Interact 中開啟",

@@ -1409,7 +1409,6 @@ export default {
       failed: "Konnte nicht auf die Zeichenfläche erfassen.",
       notInPreview: "Nicht in der Vorschau",
       notInPreviewAtWidth: "Bei dieser Breite nicht in der Vorschau",
-      origin: "Erfasst von",
       originWidth: "{{width}} px breit",
       askAgent: "Agent fragen",
       openInInteract: "In Interact öffnen",

@@ -1316,7 +1316,6 @@ export default {
       failed: "Couldn't capture to the canvas.",
       notInPreview: "Not in preview",
       notInPreviewAtWidth: "Not in preview at this width",
-      origin: "Captured from",
       originWidth: "{{width}} px wide",
       askAgent: "Ask the agent",
       openInInteract: "Open in Interact",

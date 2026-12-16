@@ -1406,7 +1406,6 @@ export default {
       failed: "No se pudo capturar en el lienzo.",
       notInPreview: "No está en la vista previa",
       notInPreviewAtWidth: "No está en la vista previa con este ancho",
-      origin: "Capturado de",
       originWidth: "{{width}} px de ancho",
       askAgent: "Preguntar al agente",
       openInInteract: "Abrir en Interact",

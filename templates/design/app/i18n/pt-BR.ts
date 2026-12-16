@@ -1399,7 +1399,6 @@ export default {
       failed: "Não foi possível capturar no canvas.",
       notInPreview: "Não está na prévia",
       notInPreviewAtWidth: "Não está na prévia nesta largura",
-      origin: "Capturado de",
       originWidth: "{{width}} px de largura",
       askAgent: "Perguntar ao agente",
       openInInteract: "Abrir no Interact",

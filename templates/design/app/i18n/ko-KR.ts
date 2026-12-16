@@ -1375,7 +1375,6 @@ export default {
       failed: "캔버스에 캡처하지 못했습니다.",
       notInPreview: "미리보기에 없음",
       notInPreviewAtWidth: "이 너비에서는 미리보기에 없음",
-      origin: "캡처 위치",
       originWidth: "너비 {{width}}px",
       askAgent: "에이전트에게 묻기",
       openInInteract: "Interact에서 열기",
