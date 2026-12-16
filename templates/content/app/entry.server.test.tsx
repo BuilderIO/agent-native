@@ -26,17 +26,19 @@ async function render(path: string) {
   return response.text();
 }
 
-it("omits tracking scripts from chat previews and keeps them on editor pages", async () => {
+it("omits tracking scripts only from the chat preview", async () => {
   vi.stubEnv("GTM_CONTAINER_ID", "GTM-TEST");
   vi.stubEnv("GA_MEASUREMENT_ID", "G-TEST");
   vi.stubEnv("AGENT_NATIVE_ANALYTICS_PUBLIC_KEY", "anpk_test");
-  for (const path of ["/view/page", "/content/view/page/?embedded=1"]) {
+  for (const path of ["/view/page", "/view/page/?embedded=1"]) {
     const html = await render(path);
     expect(html).toContain("data-agent-native-chunk-recovery-bootstrap");
     expect(html).not.toContain("googletagmanager.com");
     expect(html).not.toContain("data-agent-native-analytics-config");
   }
-  const editor = await render("/page/doc-1");
-  expect(editor).toContain("googletagmanager.com/gtm.js");
-  expect(editor).toContain("data-agent-native-analytics-config");
+  for (const path of ["/page/doc-1", "/settings/view/table"]) {
+    const html = await render(path);
+    expect(html).toContain("googletagmanager.com/gtm.js");
+    expect(html).toContain("data-agent-native-analytics-config");
+  }
 });

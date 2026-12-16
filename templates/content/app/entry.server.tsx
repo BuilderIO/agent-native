@@ -4,10 +4,8 @@ import {
 } from "@agent-native/core/server/entry-server";
 import { ServerRouter } from "react-router";
 
-import { isPageViewPath } from "./lib/page-view-route";
-
 const handleDocumentRequest = createDocumentRequestHandler(ServerRouter, {
-  includeAnalytics: (pathname) => !isPageViewPath(pathname),
+  includeAnalytics: (pathname) => !/^\/view\/page\/*$/i.test(pathname),
 });
 
 export { streamTimeout };

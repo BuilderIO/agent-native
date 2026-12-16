@@ -1,14 +1,14 @@
 import { configureTracking } from "@agent-native/core/client/analytics";
 
-import { isPageViewPath } from "./page-view-route";
 import { isWorkingCopyRoute } from "./working-copies";
 
 const FORM_LINK_PATH = /(?:^|\/)form\/[^/]+\/?$/;
+const PAGE_VIEW_PATH = /(?:^|\/)view\/[^/]+\/?$/;
 
 export function shouldCaptureContentPath(pathname: string): boolean {
   return (
     !FORM_LINK_PATH.test(pathname) &&
-    !isPageViewPath(pathname) &&
+    !PAGE_VIEW_PATH.test(pathname) &&
     !isWorkingCopyRoute(pathname)
   );
 }
