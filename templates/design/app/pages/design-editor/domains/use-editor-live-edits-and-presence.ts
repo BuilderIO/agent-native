@@ -931,7 +931,7 @@ export function useEditorLiveEditsAndPresence({
   // Only editors check the app, so only they wait for it: a viewer's saved
   // status may never move, and loading the URL wakes the container anyway.
   const fusionAppStarting = Boolean(
-    fullAppBuildingEnabled && canEditDesign && fusionApp?.status === "building",
+    canEditDesign && fusionApp?.status === "building",
   );
   const fusionRunReloadNonce = fusionApp?.lastRunFinishedAt
     ? Date.parse(fusionApp.lastRunFinishedAt)

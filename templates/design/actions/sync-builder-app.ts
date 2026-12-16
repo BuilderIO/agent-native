@@ -12,7 +12,6 @@ import { trackAppRunning } from "../server/lib/app-events.js";
 import "../server/db/index.js";
 import { surfaceFirstPrompt } from "../server/lib/create-design-app-project.js";
 import { mutateDesignData } from "../server/lib/design-data-mutation.js";
-import { isFullAppBuildingEnabled } from "../server/lib/full-app-lab.js";
 import {
   DEFAULT_FUSION_SCREEN_HEIGHT,
   DEFAULT_FUSION_SCREEN_WIDTH,
@@ -76,14 +75,7 @@ export default defineAction({
   }),
   mcpTool: "search",
   // oracle-change(templates/design/actions/sync-builder-app.spec.ts): the wake option it covered was removed, so every sync wakes the container
-  run: async ({ designId, paths }, ctx) => {
-    if (!(await isFullAppBuildingEnabled(ctx))) {
-      fail("Full app building is not enabled", {
-        errorCode: "full_app_building_disabled",
-        statusCode: 412,
-      });
-    }
-
+  run: async ({ designId, paths }) => {
     const access = await assertAccess("design", designId, "editor");
     const design = access.resource as typeof schema.designs.$inferSelect;
     const data = parseDesignDataBlob(design.data);
