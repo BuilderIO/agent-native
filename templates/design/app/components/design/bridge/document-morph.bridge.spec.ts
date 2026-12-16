@@ -1317,6 +1317,39 @@ describe("morph findings from the third review round", () => {
   );
 });
 
+describe("head style order", () => {
+  it(
+    "inserts a new head style after the existing ones so it wins the cascade",
+    { timeout: 30_000 },
+    async () => {
+      const base = `<style>.card{color:red}</style>`;
+      const added = `<style>.card{color:green}</style>`;
+      const browser = await chromium.launch({ headless: true });
+      try {
+        const page = await browser.newPage();
+        await page.setContent(documentHtml(BASE_BODY, base));
+        await page.addScriptTag({
+          content: hydratedEditorChromeBridgeScript(
+            `<style>.card{padding:4px}</style>${base}`,
+          ),
+        });
+
+        await replaceDocument(page, documentHtml(BASE_BODY, base + added));
+
+        expect(
+          await page.evaluate(() =>
+            Array.from(document.querySelectorAll("head style"))
+              .map((node) => node.textContent ?? "")
+              .filter((text) => text.includes(".card{color:")),
+          ),
+        ).toEqual([".card{color:red}", ".card{color:green}"]);
+      } finally {
+        await browser.close();
+      }
+    },
+  );
+});
+
 describe("morph findings from the fourth review round", () => {
   it(
     "leaves an unchanged head script node in place across a head edit",
