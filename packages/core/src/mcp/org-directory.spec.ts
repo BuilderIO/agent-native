@@ -1238,6 +1238,42 @@ describe("fetchOrgApps", () => {
     vi.useRealTimers();
   });
 
+  it("never answers a service-org trust lookup from a shared or hour-old directory", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    getOrgWorkspaceUrlMock.mockResolvedValue("https://workspace.example");
+    const directory = () =>
+      new Response(
+        JSON.stringify({
+          apps: [{ id: "calendar", name: "Cal", url: "https://c.acme.com" }],
+        }),
+        { status: 200 },
+      );
+    const refused = () => new Response("forbidden", { status: 403 });
+    const fetchSpy = vi
+      .fn<(input: unknown) => Promise<Response>>()
+      .mockResolvedValueOnce(directory())
+      .mockResolvedValueOnce(refused())
+      .mockResolvedValueOnce(directory())
+      .mockResolvedValueOnce(refused());
+    vi.stubGlobal("fetch", fetchSpy);
+    const refusedResult = { status: "unavailable", reason: "authorization" };
+
+    await fetchOrgAppsResult({ serviceOrgId: "org-123" });
+    await _settleOrgDirectoryRefreshes();
+    _resetOrgDirectoryCache();
+    await expect(
+      fetchOrgAppsResult({ serviceOrgId: "org-123" }),
+    ).resolves.toEqual(refusedResult);
+
+    await fetchOrgAppsResult({ serviceOrgId: "org-123" });
+    vi.setSystemTime(Date.now() + 6 * 60_000);
+    await expect(
+      fetchOrgAppsResult({ serviceOrgId: "org-123" }),
+    ).resolves.toEqual(refusedResult);
+    expect(fetchSpy).toHaveBeenCalledTimes(4);
+    vi.useRealTimers();
+  });
+
   it("drops a refused caller's shared last directory for new instances too", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     process.env.AGENT_NATIVE_ORG_DIRECTORY_URL = "https://dispatch.acme.com";
