@@ -1,5 +1,17 @@
 # @agent-native/dispatch
 
+## 0.43.18
+
+### Patch Changes
+
+- d16d1ed: `send-platform-message` and `create-pylon-ticket` send with stored credentials, so they now refuse identities every visitor shares, such as the `AUTH_DISABLED` identity outside local development.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+- Updated dependencies [ceb29db]
+  - @agent-native/agentkit@0.244.0
+  - @agent-native/design-system@0.244.0
+  - @agent-native/toolkit@0.244.0
+
 ## 0.43.17
 
 ### Patch Changes
@@ -1953,17 +1965,5 @@
 - Updated dependencies
 - Updated dependencies [73c36ce]
   - @agent-native/toolkit@0.19.4
-
-## 0.33.2
-
-### Patch Changes
-
-- 1466345: Nudge users toward their host agent chat from prompt popovers and shared
-  sidebar surfaces.
-- 9c3eded: Keep the Dispatch Open app action usable for mounted web apps.
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-- Updated dependencies [760d108]
-  - @agent-native/toolkit@0.19.3
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

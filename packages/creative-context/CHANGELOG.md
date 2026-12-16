@@ -1,5 +1,12 @@
 # @agent-native/creative-context
 
+## 0.8.94
+
+### Patch Changes
+
+- d16d1ed: `get-google-picker-session` hands the caller a Google access token, so it now refuses identities every visitor shares, such as the `AUTH_DISABLED` identity outside local development.
+- Release all public npm packages with a patch version bump.
+
 ## 0.8.93
 
 ### Patch Changes
@@ -628,13 +635,5 @@
 - cc2a915: Standardize framework persistence on PostgreSQL. Local development uses PGlite,
   hosted deployments use PostgreSQL, and the database client, schema, migrations,
   templates, docs, and tooling now target PostgreSQL directly.
-
-## 0.7.20
-
-### Patch Changes
-
-- 345fcd7: Allow signed Creative Context background processors to bypass session auth and
-  cover both processor HMAC routes.
-- Release all public npm packages with a patch version bump.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).
