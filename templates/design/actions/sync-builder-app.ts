@@ -55,8 +55,10 @@ export default defineAction({
     openWorldHint: true,
   },
   description:
-    "Check the fusion app's container status and refresh its URL-backed " +
-    "screens once ready. While it reports 'building', the open canvas keeps " +
+    "Without the full-app building lab this only wakes the container and " +
+    "returns status 'unknown': never tell the user the app is running. " +
+    "Otherwise check the fusion app's container status and refresh its " +
+    "URL-backed screens once ready. While it reports 'building', the open canvas keeps " +
     "checking, so don't call it again in the same turn: tell the user and " +
     "end the turn. When ready, upserts screens for the given paths (or the " +
     "design's existing fusion screens, defaulting to '/') so the canvas " +
@@ -102,7 +104,11 @@ export default defineAction({
           }),
         ).catch(() => undefined);
       }
-      return { status: "ready" as const, pendingEditCount: 0 };
+      return {
+        status: "unknown" as const,
+        message:
+          "App status isn't checked for this account: the full-app building lab is off.",
+      };
     }
 
     // A local session's app runs on the user's machine, not in a container.
