@@ -810,9 +810,15 @@ export function useEditorModes({
     [capturedFrames, frameStatus.data],
   );
   const appFrameRefresh = useMemo(() => {
-    const frame = capturedFrames.find(
+    const atPage = capturedFrames.find(
       (captured) => captured.id === capturedFrameAtPage,
     );
+    // Several copies can share a page; refresh the one that was asked for.
+    const pending = capturedFrames.find(
+      (captured) => captured.id === pendingRefreshFrameId,
+    );
+    const frame =
+      pending && atPage && pending.page === atPage.page ? pending : atPage;
     const scope = frame ? appFrameScope(screenMetadata[frame.id]) : null;
     if (!frame || (scope !== "page" && scope !== "viewport")) return null;
     return {
@@ -821,7 +827,12 @@ export function useEditorModes({
       mode: scope === "page" ? ("page" as const) : ("visible" as const),
       route: frame.route,
     };
-  }, [capturedFrameAtPage, capturedFrames, screenMetadata]);
+  }, [
+    capturedFrameAtPage,
+    capturedFrames,
+    pendingRefreshFrameId,
+    screenMetadata,
+  ]);
   const requestDarkStyles = useCallback(() => {
     runRequestDarkStyles({
       designId: id,
