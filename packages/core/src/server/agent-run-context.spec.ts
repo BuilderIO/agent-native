@@ -8,6 +8,7 @@ const getOrgScopeResolutionErrorMock = vi.hoisted(() => vi.fn());
 const hasForbiddenOrgScopeMock = vi.hoisted(() => vi.fn());
 const getTurnInitiatorByRunMock = vi.hoisted(() => vi.fn());
 const isLoopbackRequestMock = vi.hoisted(() => vi.fn());
+const isSameOriginRequestMock = vi.hoisted(() => vi.fn(() => true));
 const isDirectLoopbackRequestMock = vi.hoisted(() => vi.fn());
 const getForwardedRequestOriginMock = vi.hoisted(() => vi.fn());
 const isOrgMemberMock = vi.hoisted(() => vi.fn(async () => true));
@@ -24,6 +25,7 @@ vi.mock("./loopback.js", () => ({
 
 vi.mock("./request-origin.js", () => ({
   getForwardedRequestOrigin: getForwardedRequestOriginMock,
+  isSameOriginRequest: isSameOriginRequestMock,
 }));
 
 vi.mock("../org/context.js", () => ({
@@ -588,6 +590,23 @@ describe("server/agent-run-context", () => {
     });
     expect(isLoopbackRequestMock).toHaveBeenCalledWith(event);
     expect(isDirectLoopbackRequestMock).toHaveBeenCalledWith(event);
+  });
+
+  it("does not mark a cross-site chat request to localhost as loopback", async () => {
+    const event = makeEvent({
+      origin: "https://attacker.example",
+      "sec-fetch-site": "cross-site",
+    });
+    isLoopbackRequestMock.mockReturnValue(true);
+    isSameOriginRequestMock.mockReturnValueOnce(false);
+
+    const requestContext = await resolveAgentRunRequestContext({
+      event,
+      ownerContext: { owner: "dev@local.test", anonymous: false },
+    });
+
+    expect(requestContext.isLoopbackRequest).toBe(false);
+    expect(isSameOriginRequestMock).toHaveBeenCalledWith(event);
   });
 
   it("restores the browser session captured in a durable run payload", async () => {

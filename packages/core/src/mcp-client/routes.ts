@@ -35,7 +35,10 @@ import type { ActionRunContext } from "../action.js";
 import { AppSecretDecryptionError } from "../secrets/errors.js";
 import { getH3App } from "../server/framework-request-handler.js";
 import { readBody } from "../server/h3-helpers.js";
-import { privilegedRequestRefusal } from "../server/privileged-operation.js";
+import {
+  privilegedRequestRefusal,
+  refusesPrivilegedOperation,
+} from "../server/privileged-operation.js";
 import { runWithRequestContext } from "../server/request-context.js";
 import { getOrgSetting } from "../settings/org-settings.js";
 import { getUserSetting } from "../settings/user-settings.js";
@@ -196,7 +199,11 @@ type ServerStatus =
   | { state: "error"; error: string }
   | { state: "unknown" };
 
-function statusFor(manager: McpClientManager, mergedId: string): ServerStatus {
+function statusFor(
+  manager: McpClientManager | null,
+  mergedId: string,
+): ServerStatus {
+  if (!manager) return { state: "unknown" };
   const snap = manager.getStatus();
   if (snap.connectedServers.includes(mergedId)) {
     const toolCount = snap.tools.filter((t) => t.source === mergedId).length;
@@ -497,6 +504,12 @@ export function mountMcpServersRoutes(
         if (method !== "GET") {
           const refusal = privilegedRequestRefusal(event, principal.userEmail);
           if (refusal) return refusal;
+        } else if (refusesPrivilegedOperation(principal.userEmail, event)) {
+          // Resolving the manager connects the caller's stored servers, so a
+          // shared identity gets the list without connection status.
+          if (parts.length === 0) return handleList(event, null);
+          setResponseStatus(event, 404);
+          return { error: "Not found" };
         }
 
         if (method === "POST" && parts.length === 1 && parts[0] === "test") {
@@ -564,6 +577,10 @@ export function mountMcpServersRoutes(
         if (method !== "GET") {
           const refusal = privilegedRequestRefusal(event, principal.userEmail);
           if (refusal) return refusal;
+        } else if (refusesPrivilegedOperation(principal.userEmail, event)) {
+          if (parts.length === 0) return handleBuiltinList(event, null);
+          setResponseStatus(event, 404);
+          return { error: "Not found" };
         }
         const scopedManager = await resolveManager(principal);
         if (!scopedManager) {
@@ -822,7 +839,7 @@ async function handleMcpAppReadResource(
 
 async function handleBuiltinList(
   event: H3Event,
-  manager: McpClientManager,
+  manager: McpClientManager | null,
 ): Promise<{
   capabilities: ClientBuiltinCapability[];
   user: { enabledIds: BuiltinMcpCapabilityId[] };
@@ -1006,7 +1023,7 @@ function validateBuiltinCapabilityForEnable(id: string): string | null {
 
 async function handleList(
   event: H3Event,
-  manager: McpClientManager,
+  manager: McpClientManager | null,
 ): Promise<{
   user: ClientServer[];
   org: ClientServer[];
