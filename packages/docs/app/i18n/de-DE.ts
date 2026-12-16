@@ -94,9 +94,9 @@ const deDE = {
     cornersMod: "Weniger abgerundete Schaltflächen und Felder.",
     scrollMod: "Scrollleisten leichter greifen.",
     summaries: {
-      mail: "Sortiere E-Mails, fasse Unterhaltungen zusammen und entwirf Antworten.",
-      calendar: "Plane Termine und finde Zeit für konzentriertes Arbeiten.",
-      chat: "Folge Kanälen und antworte in Threads.",
+      mail: "Lies und beantworte E-Mails in deinem Gmail-Postfach.",
+      calendar: "Synchronisiere deinen bestehenden Google Kalender.",
+      chat: "Verbinde den Slack-Workspace deines Teams.",
       "super-productivity": "Plane Aufgaben und erfasse deine Zeit.",
       readest: "Lies E-Books, markiere Textstellen und mache Notizen.",
       marimo: "Untersuche Daten in einem reaktiven Python-Notebook.",
@@ -760,19 +760,19 @@ const deDE = {
     launchApps: {
       mail: {
         name: "Mail",
-        description: "E-Mails lesen, organisieren und beantworten.",
+        description: "Lies und beantworte E-Mails in deinem Gmail-Postfach.",
       },
       calendar: {
         name: "Kalender",
-        description: "Die Woche planen und Termine vereinbaren.",
+        description: "Synchronisiere deinen bestehenden Google Kalender.",
       },
       content: {
         name: "Dokumente",
-        description: "Gemeinsame Dokumente schreiben und organisieren.",
+        description: "Synchronisiere Seiten aus deinem Notion-Workspace.",
       },
       "team-chat": {
         name: "Teamchat",
-        description: "Teamgespräche in Kanälen und Threads führen.",
+        description: "Verbinde den Slack-Workspace deines Teams.",
       },
       design: {
         name: "Design",

@@ -88,9 +88,9 @@ const messages = {
     cornersMod: "減少按鈕和輸入欄的圓角。",
     scrollMod: "讓捲軸更容易拖曳。",
     summaries: {
-      mail: "整理收件匣、摘要郵件對話並草擬回覆。",
-      calendar: "安排會議，預留專注工作的時間。",
-      chat: "追蹤頻道並在討論串中回覆。",
+      mail: "在原有的 Gmail 收件匣中閱讀及回覆郵件。",
+      calendar: "與現有的 Google 日曆同步。",
+      chat: "連結團隊現有的 Slack 工作區。",
       "super-productivity": "規劃工作並記錄所花時間。",
       readest: "閱讀電子書、標記段落並做筆記。",
       marimo: "在響應式 Python 筆記本中探索資料。",
@@ -731,12 +731,15 @@ const messages = {
   },
   templatesPage: {
     launchApps: {
-      mail: { name: "郵件", description: "閱讀、整理及回覆郵件。" },
-      calendar: { name: "行事曆", description: "規劃一週行程並安排會議。" },
-      content: { name: "文件", description: "撰寫及整理共享文件。" },
+      mail: {
+        name: "郵件",
+        description: "在原有的 Gmail 收件匣中閱讀及回覆郵件。",
+      },
+      calendar: { name: "行事曆", description: "與現有的 Google 日曆同步。" },
+      content: { name: "文件", description: "同步 Notion 工作區中的頁面。" },
       "team-chat": {
         name: "團隊聊天",
-        description: "在頻道和討論串中與團隊交流。",
+        description: "連結團隊現有的 Slack 工作區。",
       },
       design: { name: "設計", description: "將點子做成互動式原型。" },
       clips: { name: "螢幕錄影", description: "錄製螢幕並分享操作示範。" },

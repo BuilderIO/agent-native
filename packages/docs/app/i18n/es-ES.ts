@@ -95,9 +95,9 @@ const esES = {
     cornersMod: "Redondea menos las esquinas de botones y campos.",
     scrollMod: "Agarra las barras de desplazamiento con facilidad.",
     summaries: {
-      mail: "Organiza el correo, resume conversaciones y redacta respuestas.",
-      calendar: "Organiza reuniones y reserva tiempo para concentrarte.",
-      chat: "Sigue canales y responde en hilos.",
+      mail: "Lee y responde correos desde tu bandeja de Gmail.",
+      calendar: "Sincroniza el Calendario de Google que ya usas.",
+      chat: "Conecta el espacio de Slack de tu equipo.",
       "super-productivity": "Planifica tareas y registra tu tiempo.",
       readest: "Lee libros digitales, subraya y toma notas.",
       marimo: "Explora datos en un cuaderno reactivo de Python.",
@@ -762,20 +762,19 @@ const esES = {
     launchApps: {
       mail: {
         name: "Correo",
-        description: "Lee, organiza y responde a tus correos.",
+        description: "Lee y responde correos desde tu bandeja de Gmail.",
       },
       calendar: {
         name: "Calendario",
-        description: "Planifica tu semana y programa reuniones.",
+        description: "Sincroniza el Calendario de Google que ya usas.",
       },
       content: {
         name: "Documentos",
-        description: "Escribe y organiza documentos compartidos.",
+        description: "Sincroniza páginas de tu espacio de Notion.",
       },
       "team-chat": {
         name: "Chat de equipo",
-        description:
-          "Organiza las conversaciones del equipo en canales e hilos.",
+        description: "Conecta el espacio de Slack de tu equipo.",
       },
       design: {
         name: "Diseño",

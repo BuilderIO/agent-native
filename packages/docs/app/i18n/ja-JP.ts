@@ -93,9 +93,9 @@ const jaJP = {
     cornersMod: "ボタンや入力欄の角を四角くします。",
     scrollMod: "スクロールバーをつかみやすくします。",
     summaries: {
-      mail: "受信トレイを整理し、スレッドの要約や返信の下書きを作成。",
-      calendar: "会議を予定し、作業に集中する時間を確保。",
-      chat: "チャンネルをフォローしてスレッドで返信。",
+      mail: "いつもの Gmail でメールを読んで返信できます。",
+      calendar: "お使いの Google カレンダーと同期できます。",
+      chat: "チームの Slack ワークスペースに接続できます。",
       "super-productivity": "タスクを計画し、作業時間を記録。",
       readest: "電子書籍を読み、ハイライトやメモを追加。",
       marimo: "リアクティブな Python ノートブックでデータを分析。",
@@ -750,19 +750,19 @@ const jaJP = {
     launchApps: {
       mail: {
         name: "メール",
-        description: "メールを読み、整理し、返信できます。",
+        description: "いつもの Gmail でメールを読んで返信できます。",
       },
       calendar: {
         name: "カレンダー",
-        description: "週の予定を立て、会議を設定できます。",
+        description: "お使いの Google カレンダーと同期できます。",
       },
       content: {
         name: "ドキュメント",
-        description: "共有ドキュメントを作成して整理できます。",
+        description: "Notion ワークスペースのページを同期できます。",
       },
       "team-chat": {
         name: "チームチャット",
-        description: "チャンネルやスレッドでチームと会話できます。",
+        description: "チームの Slack ワークスペースに接続できます。",
       },
       design: {
         name: "デザイン",

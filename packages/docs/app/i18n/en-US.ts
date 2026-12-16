@@ -91,9 +91,9 @@ const enUS = {
     cornersMod: "Give buttons and fields sharper corners.",
     scrollMod: "Make scrollbars easier to grab.",
     summaries: {
-      mail: "Sort your inbox, summarize threads and draft replies.",
-      calendar: "Plan meetings and find time for focused work.",
-      chat: "Follow channels and reply in threads.",
+      mail: "Read and reply from your existing Gmail inbox.",
+      calendar: "Sync with your existing Google Calendar.",
+      chat: "Connect your team’s Slack workspace.",
       "super-productivity": "Plan tasks and track your time.",
       readest: "Read ebooks, highlight passages and take notes.",
       marimo: "Explore data in a reactive Python notebook.",
@@ -752,19 +752,19 @@ const enUS = {
     launchApps: {
       mail: {
         name: "Mail",
-        description: "Read, organize, and reply to email.",
+        description: "Read and reply from your existing Gmail inbox.",
       },
       calendar: {
         name: "Calendar",
-        description: "Plan your week and schedule meetings.",
+        description: "Sync with your existing Google Calendar.",
       },
       content: {
         name: "Docs",
-        description: "Write and organize shared documents.",
+        description: "Sync pages from your Notion workspace.",
       },
       "team-chat": {
         name: "Team Chat",
-        description: "Keep team conversations in channels and threads.",
+        description: "Connect your team’s Slack workspace.",
       },
       design: {
         name: "Design",

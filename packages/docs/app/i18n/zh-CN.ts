@@ -90,9 +90,9 @@ const zhCN = {
     cornersMod: "减少按钮和输入框的圆角。",
     scrollMod: "让滚动条更容易拖动。",
     summaries: {
-      mail: "整理收件箱、总结邮件会话并起草回复。",
-      calendar: "安排会议，预留专注工作的时间。",
-      chat: "关注频道，在讨论串中回复。",
+      mail: "在现有的 Gmail 收件箱中阅读和回复邮件。",
+      calendar: "与现有的 Google 日历同步。",
+      chat: "连接团队现有的 Slack 工作区。",
       "super-productivity": "规划任务并记录用时。",
       readest: "阅读电子书，标记段落并记笔记。",
       marimo: "在响应式 Python 笔记本中探索数据。",
@@ -732,12 +732,15 @@ const zhCN = {
   },
   templatesPage: {
     launchApps: {
-      mail: { name: "邮件", description: "阅读、整理和回复邮件。" },
-      calendar: { name: "日历", description: "规划一周的日程并安排会议。" },
-      content: { name: "文档", description: "编写和整理共享文档。" },
+      mail: {
+        name: "邮件",
+        description: "在现有的 Gmail 收件箱中阅读和回复邮件。",
+      },
+      calendar: { name: "日历", description: "与现有的 Google 日历同步。" },
+      content: { name: "文档", description: "同步 Notion 工作区中的页面。" },
       "team-chat": {
         name: "团队聊天",
-        description: "在频道和话题中与团队交流。",
+        description: "连接团队现有的 Slack 工作区。",
       },
       design: { name: "设计", description: "将创意变成交互式原型。" },
       clips: { name: "录屏", description: "录制屏幕并分享操作演示。" },
