@@ -226,6 +226,14 @@ export const DEFAULT_HOSTED_RUN_SOFT_TIMEOUT_MS = 40_000;
 
 export const HOSTED_SOFT_TIMEOUT_CEILING_MS = 40_000;
 
+/**
+ * Foreground soft timeout on hosts that stream a response for as long as it
+ * runs (Cloud Run, Fly, Render). It is a checkpoint just under a 30-minute
+ * service request timeout, not a slice: Cloud Run's timeout caps the whole
+ * streamed request, so a run past it would die without a checkpoint.
+ */
+export const LONG_RUNNING_HOST_RUN_SOFT_TIMEOUT_MS = 25 * 60_000;
+
 export const DEFAULT_BACKGROUND_NO_PROGRESS_TIMEOUT_MS =
   RUN_NO_PROGRESS_HARD_TIMEOUT_MS;
 
@@ -543,15 +551,40 @@ export function isHostedRuntime(): boolean {
   );
 }
 
+/**
+ * A hosted runtime without a short request wall. Netlify, Lambda, Vercel and
+ * Cloudflare end a synchronous request within about a minute, which is what
+ * the 40s foreground ceiling exists for; these hosts do not.
+ */
+function isLongRunningHostedRuntime(): boolean {
+  if (!isHostedRuntime()) return false;
+  if (
+    process.env.SITE_ID || // guard:allow-env-credential -- Netlify's read-only public site identifier is a runtime host marker, not a user credential.
+    (process.env.NETLIFY && process.env.NETLIFY !== "false") ||
+    process.env.AWS_LAMBDA_FUNCTION_NAME ||
+    process.env.CF_PAGES ||
+    process.env.VERCEL ||
+    process.env.VERCEL_ENV
+  ) {
+    return false;
+  }
+  return Boolean(
+    process.env.K_SERVICE || process.env.FLY_APP_NAME || process.env.RENDER,
+  );
+}
+
 export function resolveRunSoftTimeoutMs(
   overrideMs?: number,
   options?: ResolveRunSoftTimeoutOptions,
 ): number {
   const hosted = isHostedRuntime();
+  const longRunningHost = isLongRunningHostedRuntime();
   const background = options?.backgroundFunction === true;
   const hostedForegroundCeilingMs =
     getAppConfig().agent.hostedRunSoftTimeoutCeilingMs ??
-    HOSTED_SOFT_TIMEOUT_CEILING_MS;
+    (longRunningHost
+      ? LONG_RUNNING_HOST_RUN_SOFT_TIMEOUT_MS
+      : HOSTED_SOFT_TIMEOUT_CEILING_MS);
   const ceiling = background
     ? BACKGROUND_SOFT_TIMEOUT_CEILING_MS
     : hostedForegroundCeilingMs;
@@ -566,9 +599,10 @@ export function resolveRunSoftTimeoutMs(
   if (background) {
     return hosted ? BACKGROUND_SOFT_TIMEOUT_CEILING_MS : 0;
   }
-  return options?.useHostedDefault && hosted
-    ? Math.min(DEFAULT_HOSTED_RUN_SOFT_TIMEOUT_MS, hostedForegroundCeilingMs)
-    : 0;
+  if (!options?.useHostedDefault || !hosted) return 0;
+  return longRunningHost
+    ? hostedForegroundCeilingMs
+    : Math.min(DEFAULT_HOSTED_RUN_SOFT_TIMEOUT_MS, hostedForegroundCeilingMs);
 }
 
 export function resolveCompletedRunRetentionMs(): number {
