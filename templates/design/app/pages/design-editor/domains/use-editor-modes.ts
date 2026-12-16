@@ -702,12 +702,14 @@ export function useEditorModes({
     toast.add({
       id: "live-frame-locked",
       title: t("designEditor.liveFrame.locked"),
-      actionProps: {
-        children: t("designEditor.liveFrame.makeCopy"),
-        onClick: copyLiveFrame,
-      },
+      actionProps: canEditDesign
+        ? {
+            children: t("designEditor.liveFrame.makeCopy"),
+            onClick: copyLiveFrame,
+          }
+        : undefined,
     });
-  }, [copyLiveFrame, t]);
+  }, [canEditDesign, copyLiveFrame, t]);
   const capturedFrames = useMemo(
     () =>
       interactLocationEnabled
