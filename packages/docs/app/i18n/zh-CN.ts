@@ -2309,6 +2309,7 @@ const zhCN = {
     },
   },
   downloadPage: {
+    getNotified: "接收通知",
     title: "下载 Agent-Native",
     body: "目前支持搭载 Apple 芯片的 Mac。加入下方的 Windows 或 Linux 候补名单，版本发布时我们会通过邮件通知你。",
     bodyWithIntel:

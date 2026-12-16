@@ -2386,6 +2386,7 @@ const jaJP = {
     },
   },
   downloadPage: {
+    getNotified: "通知を受け取る",
     title: "Agent-Native をダウンロード",
     body: "Appleシリコン搭載のMacで利用できます。Windows版またはLinux版のリリース通知を受け取るには、下のウェイティングリストに登録してください。",
     bodyWithIntel:

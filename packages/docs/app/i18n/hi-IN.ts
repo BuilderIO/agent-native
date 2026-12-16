@@ -2369,6 +2369,7 @@ const hiIN = {
     },
   },
   downloadPage: {
+    getNotified: "सूचना पाएँ",
     title: "Agent-Native डाउनलोड करें",
     body: "Apple सिलिकॉन वाले Mac के लिए उपलब्ध है। Windows या Linux का वर्शन तैयार होने पर ईमेल पाने के लिए नीचे वेटलिस्ट में शामिल हों।",
     bodyWithIntel:

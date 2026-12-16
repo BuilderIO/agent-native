@@ -2375,6 +2375,7 @@ const arSA = {
     },
   },
   downloadPage: {
+    getNotified: "أعلمني",
     title: "تنزيل Agent-Native",
     body: "متاح لأجهزة Mac المزودة بشرائح Apple. انضم أدناه إلى قائمة انتظار Windows أو Linux لتلقي رسالة بريد إلكتروني عند توفر إصدارك.",
     bodyWithIntel:

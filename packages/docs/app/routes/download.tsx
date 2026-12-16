@@ -18,6 +18,11 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { isBetaDocsDeployment } from "../components/deployment-links";
 import { trackEvent } from "../components/TemplateCard";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "../components/ui/popover";
 import { AppStatusBadge } from "../components/website-redesign/ds/app-status-badge";
 import { Button } from "../components/website-redesign/ds/button";
 import { Input } from "../components/website-redesign/ds/input";
@@ -159,26 +164,18 @@ interface MacDownloadOption {
   gridLabelKey: string;
 }
 
-function DesktopWaitlist({ platform }: { platform: "Windows" | "Linux" }) {
-  const t = useT();
+function useDesktopWaitlist(platform: "Windows" | "Linux") {
+  const [email, setEmail] = useState("");
   const [state, setState] = useState<
     "idle" | "saving" | "joined" | "error" | "invalid"
   >("idle");
-  if (state === "joined") {
-    return (
-      <p role="status" className="m-0 text-sm text-[var(--b-text-secondary)]">
-        {t("downloadPage.joined")}
-      </p>
-    );
-  }
   const saving = state === "saving";
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (saving) return;
-    const value = new FormData(event.currentTarget).get("email");
-    const email = typeof value === "string" ? value.trim() : "";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    const trimmed = email.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
       setState("invalid");
       return;
     }
@@ -191,7 +188,7 @@ function DesktopWaitlist({ platform }: { platform: "Windows" | "Linux" }) {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            email,
+            email: trimmed,
             source: "desktop_" + os + "_waitlist",
             template: "desktop-" + os,
             useCase: "docs_build_online_waitlist",
@@ -210,37 +207,89 @@ function DesktopWaitlist({ platform }: { platform: "Windows" | "Linux" }) {
     }
   }
 
+  return { platform, state, saving, email, setEmail, handleSubmit };
+}
+
+function DesktopWaitlist({
+  waitlist,
+  hero = false,
+}: {
+  waitlist: ReturnType<typeof useDesktopWaitlist>;
+  hero?: boolean;
+}) {
+  const t = useT();
+  const { platform, state, saving, email, setEmail, handleSubmit } = waitlist;
+  const label = t("downloadPage.getNotified");
   return (
-    <form
-      aria-label={platform}
-      className="flex flex-col items-stretch gap-3 [&>input]:min-w-0"
-      onSubmit={(event) => {
-        void handleSubmit(event);
-      }}
-    >
-      <Input
-        type="email"
-        name="email"
-        autoComplete="email"
-        required
-        maxLength={320}
-        disabled={saving}
-        aria-label={platform + " · " + t("buildFromScratch.emailLabel")}
-        placeholder={t("buildFromScratch.emailPlaceholder")}
-      />
-      <Button variant="secondary" type="submit" disabled={saving} icon={null}>
-        {saving
-          ? t("buildFromScratch.joining")
-          : t("buildFromScratch.joinWaitlist")}
-      </Button>
-      {(state === "error" || state === "invalid") && (
-        <span role="alert" className="text-sm">
-          {state === "invalid"
-            ? t("buildFromScratch.invalidEmail")
-            : t("buildFromScratch.submitError")}
-        </span>
-      )}
-    </form>
+    <Popover>
+      <PopoverTrigger asChild>
+        <Button
+          variant={hero ? "cta" : "secondary"}
+          aria-label={
+            hero ? platform + " · " + label : label + " · " + platform
+          }
+          icon={null}
+        >
+          {hero && platform + " · "}
+          {label}
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent
+        aria-label={platform + " · " + label}
+        collisionPadding={16}
+        className="builder-brand-tokens w-[min(100vw-32px,320px)] p-4 font-[family-name:var(--b-font-sans)]"
+      >
+        <p className="m-0 mb-3 text-sm font-medium">
+          {platform} · {t("downloadPage.comingSoon")}
+        </p>
+        {state === "joined" ? (
+          <p
+            role="status"
+            className="m-0 text-sm text-[var(--b-text-secondary)]"
+          >
+            {t("downloadPage.joined")}
+          </p>
+        ) : (
+          <form
+            aria-label={platform}
+            className="flex flex-col items-stretch gap-3 [&>input]:min-w-0"
+            onSubmit={(event) => {
+              void handleSubmit(event);
+            }}
+          >
+            <Input
+              type="email"
+              name="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              autoComplete="email"
+              required
+              maxLength={320}
+              disabled={saving}
+              aria-label={platform + " · " + t("buildFromScratch.emailLabel")}
+              placeholder={t("buildFromScratch.emailPlaceholder")}
+            />
+            <Button
+              variant="secondary"
+              type="submit"
+              disabled={saving}
+              icon={null}
+            >
+              {saving
+                ? t("buildFromScratch.joining")
+                : t("buildFromScratch.joinWaitlist")}
+            </Button>
+            {(state === "error" || state === "invalid") && (
+              <span role="alert" className="text-sm">
+                {state === "invalid"
+                  ? t("buildFromScratch.invalidEmail")
+                  : t("buildFromScratch.submitError")}
+              </span>
+            )}
+          </form>
+        )}
+      </PopoverContent>
+    </Popover>
   );
 }
 
@@ -336,6 +385,10 @@ export default function DownloadPage() {
   const [manifestRequest, setManifestRequest] = useState(0);
   const [confirmedDownload, setConfirmedDownload] =
     useState<ConfirmedDownload | null>(null);
+  const waitlists = {
+    Windows: useDesktopWaitlist("Windows"),
+    Linux: useDesktopWaitlist("Linux"),
+  };
   const [waitlistOS, setWaitlistOS] = useState<"Windows" | "Linux">();
   const [isDesktopApp, setIsDesktopApp] = useState(false);
 
@@ -566,18 +619,7 @@ export default function DownloadPage() {
               )}
 
               {waitlistOS && !isDesktopApp ? (
-                <Button
-                  variant="cta"
-                  icon={null}
-                  onClick={() => {
-                    const card = document.getElementById(
-                      waitlistOS.toLowerCase(),
-                    );
-                    card?.querySelector("input")?.focus();
-                  }}
-                >
-                  {waitlistOS} · {t("buildFromScratch.joinWaitlist")}
-                </Button>
+                <DesktopWaitlist waitlist={waitlists[waitlistOS]} hero />
               ) : macOptions.length > 0 ? (
                 macOptions.map((option, index) => (
                   <Button
@@ -712,7 +754,7 @@ export default function DownloadPage() {
                     </>
                   ) : (
                     <div className="px-[var(--spacing-3)]">
-                      <DesktopWaitlist platform={name} />
+                      <DesktopWaitlist waitlist={waitlists[name]} />
                     </div>
                   )}
                 </div>
