@@ -1335,7 +1335,7 @@ describe("head style order", () => {
           await page.evaluate(() =>
             Array.from(document.querySelectorAll("head style"))
               .map((node) => node.textContent)
-              .filter((text) => text?.includes(".card{color:")),
+              .filter((text) => text.includes(".card{color:")),
           ),
         ).toEqual([".card{color:red}", ".card{color:green}"]);
       });
