@@ -90,14 +90,19 @@ function rewriteSelector(selector: string, target: string): string {
 
 export function scopeHouseKitStyles(
   appId?: string,
-  entry = "house-v2.css",
+  entry: string | readonly string[] = "house-v2.css",
 ): Plugin {
   const target = scopeTarget(appId);
+  const entries = typeof entry === "string" ? [entry] : entry;
   return {
     postcssPlugin: "house-kit-scope",
     Once(root, { AtRule: AtRuleCtor }) {
       const file = root.source?.input.file;
-      if (!file || (!file.includes(entry) && !houseStylesheet.test(file)))
+      if (
+        !file ||
+        (!entries.some((name) => file.includes(name)) &&
+          !houseStylesheet.test(file))
+      )
         return;
       root.walkComments((comment) => {
         comment.remove();
