@@ -92,14 +92,12 @@ export function FusionAppBanner({
 
   // A check that failed for this editor (e.g. no Builder access) isn't saved
   // to the app, so it shows only in this editor's banner.
-  if (quiet) return null;
-
   const checkError =
     syncMutation.data?.status === "error" ? syncMutation.data.message : null;
 
   // A first build shows its progress in the Agent sidebar instead.
   const firstBuild = status === "building" && !built;
-  const showSetupCard = firstBuild && !checkError;
+  const showSetupCard = !quiet && firstBuild && !checkError;
   useEffect(() => {
     if (!showSetupCard) return;
     setAppSetupProgress(statusMessage);
@@ -110,7 +108,7 @@ export function FusionAppBanner({
     return () => setAppSetupProgress(null);
   }, [showSetupCard]);
 
-  if (showSetupCard) return null;
+  if (quiet || showSetupCard) return null;
 
   if (status === "building" && !firstBuild) {
     return (
