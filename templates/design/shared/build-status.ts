@@ -9,6 +9,13 @@ export type BuildRow = {
 
 export const BUILD_FRAME_CHANGES_KEY = ["build-frame-changes"] as const;
 
+// Copies never refresh, so a built change keeps diffing against the copy's old baseline.
+export const ALREADY_BUILT_STATUSES: readonly BuildRow["status"][] = [
+  "unconfirmed",
+  "sent",
+  "missed",
+];
+
 export function buildStatusView(rows: readonly BuildRow[]) {
   const stateByKey = new Map<string, LivePatchState>();
   for (const row of rows) {
