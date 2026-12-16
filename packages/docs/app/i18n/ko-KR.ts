@@ -94,9 +94,9 @@ const koKR = {
     cornersMod: "버튼과 입력란의 모서리를 각지게 만드세요.",
     scrollMod: "스크롤 막대를 더 쉽게 잡으세요.",
     summaries: {
-      mail: "받은편지함을 정리하고 대화를 요약하고 답장을 작성하세요.",
-      calendar: "회의를 계획하고 집중할 시간을 확보하세요.",
-      chat: "채널을 팔로우하고 스레드에 답장하세요.",
+      mail: "기존 Gmail 받은편지함에서 메일을 읽고 답장하세요.",
+      calendar: "사용 중인 Google Calendar와 동기화하세요.",
+      chat: "팀의 Slack 워크스페이스를 연결하세요.",
       "super-productivity": "작업을 계획하고 소요 시간을 기록하세요.",
       readest: "전자책을 읽고 구절을 강조하거나 메모하세요.",
       marimo: "반응형 Python 노트북에서 데이터를 살펴보세요.",
@@ -747,18 +747,21 @@ const koKR = {
   },
   templatesPage: {
     launchApps: {
-      mail: { name: "메일", description: "이메일을 읽고 정리하고 답장하세요." },
+      mail: {
+        name: "메일",
+        description: "기존 Gmail 받은편지함에서 메일을 읽고 답장하세요.",
+      },
       calendar: {
         name: "캘린더",
-        description: "한 주를 계획하고 회의 일정을 잡으세요.",
+        description: "사용 중인 Google Calendar와 동기화하세요.",
       },
       content: {
         name: "문서",
-        description: "공유 문서를 작성하고 정리하세요.",
+        description: "Notion 워크스페이스의 페이지를 동기화하세요.",
       },
       "team-chat": {
         name: "팀 채팅",
-        description: "채널과 스레드에서 팀 대화를 이어가세요.",
+        description: "팀의 Slack 워크스페이스를 연결하세요.",
       },
       design: {
         name: "디자인",

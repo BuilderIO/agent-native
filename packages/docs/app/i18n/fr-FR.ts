@@ -95,10 +95,9 @@ const frFR = {
     cornersMod: "Réduisez l’arrondi des boutons et des champs.",
     scrollMod: "Saisissez plus facilement les barres de défilement.",
     summaries: {
-      mail: "Triez vos e-mails, résumez les échanges et préparez vos réponses.",
-      calendar:
-        "Organisez vos réunions et réservez du temps pour vous concentrer.",
-      chat: "Suivez les canaux et répondez dans les fils de discussion.",
+      mail: "Lisez vos messages et répondez depuis votre boîte Gmail.",
+      calendar: "Synchronisez votre agenda Google existant.",
+      chat: "Connectez l’espace Slack de votre équipe.",
       "super-productivity": "Planifiez vos tâches et suivez le temps passé.",
       readest: "Lisez des livres numériques, surlignez et prenez des notes.",
       marimo: "Explorez vos données dans un notebook Python réactif.",
@@ -765,20 +764,19 @@ const frFR = {
     launchApps: {
       mail: {
         name: "Messagerie",
-        description: "Lisez, classez et traitez vos e-mails.",
+        description: "Lisez vos messages et répondez depuis votre boîte Gmail.",
       },
       calendar: {
         name: "Agenda",
-        description: "Planifiez votre semaine et vos réunions.",
+        description: "Synchronisez votre agenda Google existant.",
       },
       content: {
         name: "Documents",
-        description: "Rédigez et organisez des documents partagés.",
+        description: "Synchronisez les pages de votre espace Notion.",
       },
       "team-chat": {
         name: "Chat d’équipe",
-        description:
-          "Échangez en équipe dans des canaux et des fils de discussion.",
+        description: "Connectez l’espace Slack de votre équipe.",
       },
       design: {
         name: "Design",

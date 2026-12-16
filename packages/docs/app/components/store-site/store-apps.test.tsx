@@ -5,14 +5,22 @@ import { renderToString } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 
+import frFR from "../../i18n/fr-FR";
 import { AppDetail, StoreApps } from "./store-apps";
 import { apps } from "./store-content";
 
 vi.mock("@agent-native/core/client/i18n", async (original) => ({
   ...(await original<typeof import("@agent-native/core/client/i18n")>()),
   useLocale: () => ({ locale: "fr-FR" }),
-  useT: () => (key: string) =>
-    key === "store.develop" ? "Développement" : key,
+  useT: () => (key: string) => {
+    if (key.startsWith("store.summaries.")) {
+      const id = key.slice(
+        "store.summaries.".length,
+      ) as keyof typeof frFR.store.summaries;
+      return frFR.store.summaries[id];
+    }
+    return key === "store.develop" ? "Développement" : key;
+  },
 }));
 
 afterEach(cleanup);
@@ -49,6 +57,16 @@ it("shows each app once and accepts a localized category in search", () => {
   expect(links()).toContain("/fr-fr/apps/store/opencode/");
   expect(links()).toContain("/fr-fr/apps/store/drawdb/");
   expect(links()).not.toContain("/fr-fr/apps/store/mail/");
+  for (const [provider, id] of [
+    ["Gmail", "mail"],
+    ["Google", "calendar"],
+    ["Slack", "chat"],
+  ]) {
+    fireEvent.change(screen.getByRole("searchbox"), {
+      target: { value: provider },
+    });
+    expect(links()).toContain(`/fr-fr/apps/store/${id}/`);
+  }
 });
 
 it("opens the localized installer chooser from the selected mod", () => {
