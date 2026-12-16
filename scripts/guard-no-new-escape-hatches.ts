@@ -75,6 +75,27 @@ const SKIPPED_DIR =
   /(?:^|\/)(?:node_modules|dist|build|\.output|\.generated|prototypes|__tests__|e2e)\//;
 const TEST_FILE = /\.(?:spec|test)\.[cm]?tsx?$|\.test-d\.ts$/;
 
+/**
+ * Templates graduated from the private workspace arrive as whole new trees that
+ * were written before this guard. Only a file first added under one of these
+ * folders counts from its own baseline; edits to an existing file are checked
+ * as usual.
+ */
+export const GRADUATED_TEMPLATE_ROOTS = [
+  "templates/mail-2/",
+  "templates/calendar-2/",
+] as const;
+
+export function isGraduatedNewFile(
+  relPath: string,
+  basePath: string | null,
+): boolean {
+  return (
+    basePath === null &&
+    GRADUATED_TEMPLATE_ROOTS.some((root) => relPath.startsWith(root))
+  );
+}
+
 export function isInScope(relPath: string): boolean {
   return (
     SOURCE_FILE.test(relPath) &&
@@ -256,7 +277,10 @@ export function runEscapeHatchGuard(cwd: string): GuardOutcome {
       .split("\0")
       .filter(Boolean)
       .map((file) => ({ path: file, basePath: null })),
-  ].filter((file) => isInScope(file.path));
+  ].filter(
+    (file) =>
+      isInScope(file.path) && !isGraduatedNewFile(file.path, file.basePath),
+  );
 
   const grown: string[] = [];
   for (const file of changed) {
