@@ -205,6 +205,28 @@ describe("escape hatch guard in a repository", () => {
     assert.equal(runEscapeHatchGuard(root).code, 1);
   });
 
+  it("tolerates a graduated template file up to its recorded count", () => {
+    const root = repo({ "src/a.ts": BEFORE });
+    write(root, "templates/mail-2/app/new.ts", "export const n = maybe!;\n");
+    assert.equal(runEscapeHatchGuard(root).code, 1);
+    write(
+      root,
+      "scripts/graduated-baselines.json",
+      JSON.stringify({
+        "templates/mail-2": {
+          "no-new-escape-hatches": { "templates/mail-2/app/new.ts": 1 },
+        },
+      }),
+    );
+    assert.equal(runEscapeHatchGuard(root).code, 0);
+    write(
+      root,
+      "templates/mail-2/app/new.ts",
+      "export const n = maybe!;\nexport const m = other!;\n",
+    );
+    assert.equal(runEscapeHatchGuard(root).code, 1);
+  });
+
   it("ignores a new spec file", () => {
     const root = repo({ "src/a.ts": BEFORE });
     write(root, "src/new.spec.ts", "export const n = x as any;\n");

@@ -18,7 +18,7 @@ export function useDesignBuildBatch(designId: string, enabled: boolean) {
   const running = query.data?.running ?? false;
   const changes = query.data?.batch?.changes;
   return useMemo(
-    () => buildStatusView(changes ?? [], running),
+    () => ({ ...buildStatusView(changes ?? []), running, changes }),
     [changes, running],
   );
 }

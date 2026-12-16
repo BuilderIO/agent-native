@@ -6,7 +6,6 @@ import { useT } from "@agent-native/core/client/i18n";
 import { injectDocumentMarkup } from "@agent-native/core/shared";
 import { selectionOutlineProps } from "@agent-native/design-system";
 import { constrainCanvasDragDelta } from "@agent-native/toolkit/canvas-interactions";
-import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
 import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import {
   type CanvasSelectionTone,
@@ -21,7 +20,7 @@ import {
   GradientStop,
   GradientTrack,
 } from "@agent-native/toolkit/ui/base-ui/paint-editor";
-import { CopyIcon } from "@radix-ui/react-icons";
+import { CopyIcon, DotFilledIcon, UpdateIcon } from "@radix-ui/react-icons";
 import { restoreCanvasImageUrlsInMessage } from "@shared/canvas-image-url";
 import {
   CANVAS_FIT_PADDING_PX,
@@ -228,7 +227,6 @@ import type {
   ScreenProjectionNodeIdentity,
   TransformBadge,
   VectorEditOverlayState,
-  AppFrameLabel,
 } from "./multi-screen/types";
 import { PIXEL_GRID_BACKGROUND_IMAGE, PIXEL_GRID_ZOOM } from "./pixel-grid";
 import {
@@ -624,7 +622,6 @@ const VECTOR_EDIT_HIT_RADIUS_SCREEN_PX = 8;
 
 import { GENERATED_FRAME_GAP } from "@shared/canvas-dimensions";
 
-import { FrameChangeMenu, type RefreshChoice } from "./FrameChangeMenu";
 import { GENERATING_PREVIEW_DEFAULT_SIZE } from "./GeneratingDesignPreview";
 import {
   GeneratingScreenGhost,
@@ -876,8 +873,6 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
   screens,
   onSourceDemandChange,
   onSourceRetry,
-  onRetryBuild,
-  buildRetryPending,
   zoom,
   activeId,
   selection: {
@@ -898,9 +893,9 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
   hiddenScreenIds = EMPTY_SCREEN_IDS,
   lockedScreenIds = EMPTY_SCREEN_IDS,
   appFrameLabels,
-  pendingCountsByScreenId,
-  onOpenAppFrame,
-  onRefreshAppFrame,
+  liveBuilding = false,
+  liveFrameId = null,
+  onEditLiveFrame,
   review: {
     pendingReviewScreenIds = EMPTY_SCREEN_IDS,
     onReviewPendingScreen,
@@ -5954,6 +5949,10 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         "shiftKey" | "metaKey" | "ctrlKey"
       >,
     ) => {
+      if (id === liveFrameId && onEditLiveFrame) {
+        onEditLiveFrame();
+        return;
+      }
       const point = getCanvasPoint(clientX, clientY);
       const previousKey =
         drillInTargetRef.current?.screenId === id
@@ -6011,6 +6010,8 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     [
       collectLayerMarqueeCandidates,
       getCanvasPoint,
+      liveFrameId,
+      onEditLiveFrame,
       onLayerMarqueeSelectionChange,
       updateSelectedDraftIds,
       updateSelectedIds,
@@ -13738,8 +13739,6 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
               layoutGridBoardSize={layoutGridBoardSizeById[screen.id] ?? 0}
               screen={screen}
               onSourceRetry={onSourceRetry}
-              onRetryBuild={onRetryBuild}
-              buildRetryPending={buildRetryPending}
               metadata={metadata}
               screenRootComputedStylesById={screenRootComputedStylesById}
               screenRootComputedStyles={
@@ -13791,17 +13790,9 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
               pendingReview={pendingReviewScreenIdSet.has(screen.id)}
               onReviewPendingScreen={onReviewPendingScreen}
               appFramePage={appFrameLabels?.[screen.id]?.page}
-              appFrameBadge={appFrameLabels?.[screen.id]?.badge}
               appFramePreview={appFrameLabels?.[screen.id]?.preview}
-              appFramePending={
-                appFrameLabels?.[screen.id] && pendingCountsByScreenId
-                  ? pendingCountsByScreenId === "unknown"
-                    ? "unknown"
-                    : (pendingCountsByScreenId[screen.id] ?? "unknown")
-                  : undefined
-              }
-              onOpenAppFrame={onOpenAppFrame}
-              onRefreshAppFrame={onRefreshAppFrame}
+              isLive={screen.id === liveFrameId}
+              liveBuilding={liveBuilding}
               isDirectlyHovered={screen.id === directlyHoveredScreenId}
               isFileDragOver={
                 fileDragOverFrameId !== null &&
@@ -15331,8 +15322,6 @@ type StaticPreviewHandoff = "over-editor" | "under-editor";
 interface ScreenProps {
   screen: ScreenFile;
   onSourceRetry?: (screenId: string) => void;
-  onRetryBuild?: (screenId: string) => void;
-  buildRetryPending?: boolean;
   metadata: ResolvedScreenMetadata;
   screenRootComputedStylesById?: Record<string, Record<string, string>>;
   screenRootComputedStyles?: Record<string, string>;
@@ -15351,13 +15340,9 @@ interface ScreenProps {
   pendingReview: boolean;
   onReviewPendingScreen?: (screenId: string) => void;
   appFramePage?: string | undefined;
-  appFrameBadge?: AppFrameLabel["badge"];
   appFramePreview?: AppFramePreview | undefined;
-  appFramePending?: number | "unknown" | undefined;
-  onOpenAppFrame?: ((screenId: string) => void) | undefined;
-  onRefreshAppFrame?:
-    | ((screenId: string, choice: RefreshChoice) => void)
-    | undefined;
+  isLive?: boolean;
+  liveBuilding?: boolean;
   readOnly: boolean;
   isDirectlyHovered: boolean;
   isFileDragOver: boolean;
@@ -15434,8 +15419,6 @@ const Screen = memo(function Screen({
   layoutGridBoardSize = 0,
   screen,
   onSourceRetry,
-  onRetryBuild,
-  buildRetryPending = false,
   metadata,
   screenRootComputedStylesById,
   screenRootComputedStyles,
@@ -15454,11 +15437,9 @@ const Screen = memo(function Screen({
   pendingReview,
   onReviewPendingScreen,
   appFramePage,
-  appFrameBadge,
   appFramePreview,
-  appFramePending,
-  onOpenAppFrame,
-  onRefreshAppFrame,
+  isLive = false,
+  liveBuilding = false,
   readOnly,
   isDirectlyHovered,
   isFileDragOver,
@@ -15830,6 +15811,28 @@ const Screen = memo(function Screen({
                 transition: getChromeLabelTransition(chromeSettling),
               }}
             >
+              {isLive ? (
+                <span
+                  data-frame-live-badge
+                  className="flex shrink-0 items-center text-agent-kit-positive"
+                  title={t(
+                    liveBuilding
+                      ? "designEditor.liveFrame.building"
+                      : "designEditor.liveFrame.badge",
+                  )}
+                  aria-label={t(
+                    liveBuilding
+                      ? "designEditor.liveFrame.building"
+                      : "designEditor.liveFrame.badge",
+                  )}
+                >
+                  {liveBuilding ? (
+                    <UpdateIcon className="size-3 animate-spin" />
+                  ) : (
+                    <DotFilledIcon className="size-4" />
+                  )}
+                </span>
+              ) : null}
               {renamingTitle && onRename ? (
                 <ScreenTitleRenameInput
                   initialName={display}
@@ -15849,8 +15852,10 @@ const Screen = memo(function Screen({
                   data-frame-title
                   className={cn(
                     "block min-w-0 flex-1 truncate",
-                    !labelEmphasized &&
-                      (activeOrEmphasized ? "text-fg" : "text-fg-muted"),
+                    isLive
+                      ? "font-semibold text-agent-kit-positive"
+                      : !labelEmphasized &&
+                          (activeOrEmphasized ? "text-fg" : "text-fg-muted"),
                   )}
                   title={screen.filename}
                 >
@@ -15876,90 +15881,6 @@ const Screen = memo(function Screen({
                     : t("designEditor.interactCapture.notInPreview")}
                 </span>
               ) : null}
-              {appFrameBadge === "building" ? (
-                <span
-                  data-frame-building-badge
-                  className="flex h-5 shrink-0 items-center gap-1 rounded-full border border-border bg-background/95 px-1.5 type-label-small text-foreground shadow-sm"
-                >
-                  <span className="size-1.5 animate-pulse rounded-full bg-primary" />
-                  {t("designEditor.interactCapture.building")}
-                </span>
-              ) : appFrameBadge === "build-failed" && designId ? (
-                <span
-                  data-frame-build-failed-badge
-                  className="flex h-5 shrink-0 items-center gap-1 rounded-full border border-destructive/40 bg-background/95 pl-1.5 type-label-small text-destructive shadow-sm"
-                >
-                  {t("designEditor.interactCapture.buildFailed")}
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant="ghost"
-                    radius="full"
-                    loading={buildRetryPending}
-                    onClick={(event) => {
-                      event.preventDefault();
-                      event.stopPropagation();
-                      onRetryBuild?.(screen.id);
-                    }}
-                    onMouseDown={(event) => {
-                      event.preventDefault();
-                      event.stopPropagation();
-                    }}
-                  >
-                    {t("designEditor.build.retry")}
-                  </Button>
-                </span>
-              ) : typeof appFramePending === "number" &&
-                appFramePending > 0 &&
-                designId &&
-                onOpenAppFrame ? (
-                <FrameChangeMenu
-                  unknown={false}
-                  pending={{
-                    count: appFramePending,
-                    designId,
-                    frameId: screen.id,
-                  }}
-                  onView={() => onOpenAppFrame(screen.id)}
-                  onRefresh={
-                    appFrameBadge === "code-changed" && onRefreshAppFrame
-                      ? (choice) => onRefreshAppFrame(screen.id, choice)
-                      : undefined
-                  }
-                />
-              ) : typeof appFramePending === "number" && appFramePending > 0 ? (
-                <span
-                  data-frame-pending-badge
-                  className="flex h-5 shrink-0 items-center gap-1 rounded-full border border-border bg-background/95 px-1.5 type-label-small text-foreground shadow-sm"
-                  title={t("designEditor.interactCapture.pendingHint")}
-                >
-                  <span className="size-1.5 rounded-full bg-primary" />
-                  {t("designEditor.interactCapture.pending", {
-                    count: appFramePending,
-                  })}
-                </span>
-              ) : (appFrameBadge === "code-changed" ||
-                  appFrameBadge === "status-unknown") &&
-                onOpenAppFrame ? (
-                <FrameChangeMenu
-                  unknown={appFrameBadge === "status-unknown"}
-                  onView={() => onOpenAppFrame(screen.id)}
-                  onRefresh={
-                    onRefreshAppFrame
-                      ? (choice) => onRefreshAppFrame(screen.id, choice)
-                      : undefined
-                  }
-                />
-              ) : appFrameBadge === "status-unknown" ||
-                appFramePending === "unknown" ? (
-                <span
-                  data-frame-status-unknown-badge
-                  className="shrink-0 rounded-full border border-border px-1.5 type-label-small text-muted-foreground"
-                  title={t("designEditor.interactCapture.statusUnknownHint")}
-                >
-                  {t("designEditor.interactCapture.statusUnknown")}
-                </span>
-              ) : null}
               {pendingReview && onReviewPendingScreen ? (
                 <Button
                   type="button"
@@ -15983,20 +15904,6 @@ const Screen = memo(function Screen({
                   <span className="size-1.5 rounded-full bg-fill-brand" />
                   {t("designEditor.nodeRewrite.reviewCandidate")}
                 </Button>
-              ) : null}
-              {metadata.source === "fusion" ? (
-                <Badge
-                  color="gray"
-                  data-frame-source-badge="fusion"
-                  className="shrink-0 uppercase"
-                  title={
-                    "Backed by a running app" /* i18n-ignore short frame badge, mirrors other frame-chrome literals in this file */
-                  }
-                >
-                  {
-                    "App" /* i18n-ignore short frame badge, mirrors other frame-chrome literals in this file */
-                  }
-                </Badge>
               ) : null}
             </div>
           </>
@@ -16395,8 +16302,8 @@ export function areScreenPropsEqual(prev: ScreenProps, next: ScreenProps) {
       next.measuredIframeHeights,
     ) &&
     prev.onSourceRetry === next.onSourceRetry &&
-    prev.onRetryBuild === next.onRetryBuild &&
-    prev.buildRetryPending === next.buildRetryPending &&
+    prev.liveBuilding === next.liveBuilding &&
+    prev.isLive === next.isLive &&
     prev.screenContent === next.screenContent &&
     prev.bootDeferred === next.bootDeferred &&
     prev.staticPreview === next.staticPreview &&
