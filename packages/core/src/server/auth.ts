@@ -271,11 +271,6 @@ import {
 } from "./desktop-sso.js";
 import { getDeploymentEmailReadiness } from "./email.js";
 import type { GoogleAuthMode } from "./google-auth-mode.js";
-import {
-  verificationConfig,
-  finishVerification,
-  bindVerificationGrant,
-} from "./google-verification.js";
 import { resolveGoogleSignInCredentials } from "./google-oauth-credentials.js";
 import {
   isElectron as isElectronRequest,
@@ -300,6 +295,12 @@ import {
   isNetlifyPreviewGoogleOAuthRelayState,
   wrapNetlifyPreviewGoogleOAuthState,
 } from "./google-oauth.js";
+import {
+  verificationConfig,
+  finishVerification,
+  bindVerificationGrant,
+  googleVerificationCookie,
+} from "./google-verification.js";
 import { clearIdentityGoogleAuthCookie } from "./identity-auth-provider.js";
 import {
   isCanonicalAgentNativeAppRequest,
@@ -5449,7 +5450,7 @@ export async function getSession(event: H3Event): Promise<AuthSession | null> {
         ? await backfillSessionOrg(session, event)
         : session;
       if (resolved?.email) await resumeIdentityRekeyForSession(resolved.email);
-      if (resolved && process.env.GOOGLE_VERIFICATION_MODE === "workspace")
+      if (resolved && getCookie(event, googleVerificationCookie))
         bindVerificationGrant(event, resolved, getOrigin(event));
       return resolved;
     })();
@@ -6163,13 +6164,14 @@ async function mountBetterAuthRoutes(
             !mobile &&
             redirectUri ===
               getOrigin(event) + "/_agent-native/google/callback" &&
-            process.env.GOOGLE_VERIFICATION_EMAIL
+            getAppConfig().auth.googleVerificationEmail
               ? verificationConfig(
                   await getBrowserCookieSession(event),
                   getOrigin(event),
                 )
               : null;
           if (!config) return new Response(null, { status: 403 });
+          const appId = getOAuthStateAppId();
           const params = new URLSearchParams({
             client_id: config.clientId,
             redirect_uri: redirectUri,
@@ -6179,7 +6181,7 @@ async function mountBetterAuthRoutes(
             prompt: "consent select_account",
             state: encodeOAuthState({
               redirectUri,
-              app: getOAuthStateAppId(),
+              ...(appId ? { app: appId } : {}),
               provider: "google-verification",
               oauthTargetId: config.binding,
             }),

@@ -41,8 +41,8 @@ import {
   saveOAuthTokens,
 } from "../oauth-tokens/index.js";
 import { resolveSecret } from "../server/credential-provider.js";
-import { verificationAccessToken } from "../server/google-verification.js";
 import { resolveGoogleProviderCredentialCandidates } from "../server/google-oauth-credentials.js";
+import { verificationAccessToken } from "../server/google-verification.js";
 import { getCredentialContext } from "../server/request-context.js";
 import { mergeDefinitionsById } from "../shared/merge-by-id.js";
 import { parseRetryAfterMs } from "../shared/retry-after.js";
@@ -5641,17 +5641,15 @@ async function resolveOAuthBearerToken(options: {
     Boolean(options.auth.workspaceProvider);
   let token: string;
   try {
-    const verification =
-      preserveSharedGoogleGrant &&
-      process.env.GOOGLE_VERIFICATION_MODE === "workspace"
-        ? verificationAccessToken(
-            options.auth.workspaceProvider,
-            options.ctx.userEmail,
-            ownerEmail,
-            account.accountId,
-            options.requiredScopes,
-          )
-        : undefined;
+    const verification = preserveSharedGoogleGrant
+      ? verificationAccessToken(
+          options.auth.workspaceProvider,
+          options.ctx.userEmail,
+          ownerEmail,
+          account.accountId,
+          options.requiredScopes,
+        )
+      : undefined;
     token =
       verification ??
       (await getValidOAuthAccessToken({
@@ -5659,9 +5657,13 @@ async function resolveOAuthBearerToken(options: {
         accountId: account.accountId,
         ownerEmail,
         tokens,
-        requiredScopes: options.requiredScopes,
+        ...(options.requiredScopes
+          ? { requiredScopes: options.requiredScopes }
+          : {}),
         preserveTokensOnPermanentFailure: preserveSharedGoogleGrant,
-        salesforceLoginUrl: options.salesforceLoginUrl,
+        ...(options.salesforceLoginUrl !== undefined
+          ? { salesforceLoginUrl: options.salesforceLoginUrl }
+          : {}),
       }));
   } catch (error) {
     if (error instanceof PersonalOAuthReauthorizationError) {

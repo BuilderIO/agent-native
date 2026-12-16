@@ -10180,7 +10180,7 @@ describe("server/auth", () => {
       await autoMountAuth(app);
       const route = (path: string) =>
         app.use.mock.calls.find(
-          (call: any[]) => call[0] === "/_agent-native/google/" + path,
+          (call: unknown[]) => call[0] === "/_agent-native/google/" + path,
         )?.[1];
       const headers = {
         host: "example.test",
@@ -10209,12 +10209,14 @@ describe("server/auth", () => {
       const params = new URL(result.headers.get("location")).searchParams;
       expect(params.get("client_id")).toBe("review");
       expect(params.get("access_type")).toBe("online");
+      const state = params.get("state");
+      if (!state) throw new Error("Missing verification state");
       const callback = () =>
         route("callback")(
           createMockEvent({
             headers,
             path: "/_agent-native/google/callback",
-            query: { state: params.get("state")!, code: "test-code" },
+            query: { state, code: "test-code" },
           }),
         );
       const request = vi

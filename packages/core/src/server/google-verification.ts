@@ -1,5 +1,8 @@
 import { createHmac } from "node:crypto";
-import { getCookie, setCookie, type H3Event } from "h3";
+
+import { deleteCookie, getCookie, setCookie, type H3Event } from "h3";
+
+import { getAppConfig } from "../app-config/index.js";
 import { getWorkspaceConnectionProvider } from "../connections/catalog.js";
 import {
   decryptSharedSecretValue,
@@ -8,12 +11,19 @@ import {
 import type { AuthSession } from "./auth.js";
 import { getRequestContext } from "./request-context.js";
 
-const cookie = "__Host-an-google-verification";
+export const googleVerificationCookie = "__Host-an-google-verification";
 const lifetime = 1800;
 const grants = new WeakMap<
   object,
   { accessToken: string; expires: number; email: string }
 >();
+
+function providerScopes(id: string) {
+  const scopes = getWorkspaceConnectionProvider(id)?.oauth?.scopes;
+  if (!scopes?.length)
+    throw new Error("Missing Google OAuth scope configuration for " + id);
+  return scopes;
+}
 
 // Only an already authenticated browser can opt in. Bind the signed OAuth
 // state and temporary grant to that login, deployment and client.
@@ -21,9 +31,15 @@ export function verificationConfig(
   session: AuthSession | null,
   origin: string,
 ) {
-  const email = process.env.GOOGLE_VERIFICATION_EMAIL?.trim().toLowerCase();
-  const clientId = process.env.GOOGLE_VERIFICATION_CLIENT_ID;
-  const clientSecret = process.env.GOOGLE_VERIFICATION_CLIENT_SECRET;
+  const {
+    googleVerificationEmail,
+    googleVerificationMode: mode,
+    googleVerificationClientId: clientId,
+    googleVerificationClientSecret: clientSecret,
+    googleVerificationOrigin,
+  } = getAppConfig().auth;
+  const email = googleVerificationEmail?.toLowerCase();
+
   if (
     !clientId ||
     !clientSecret ||
@@ -32,17 +48,15 @@ export function verificationConfig(
     session.emailVerified !== true ||
     session.email.toLowerCase() !== email ||
     !origin.startsWith("https://") ||
-    origin !== process.env.GOOGLE_VERIFICATION_ORIGIN
+    origin !== googleVerificationOrigin
   )
     return null;
-  const data = process.env.GOOGLE_VERIFICATION_MODE === "workspace";
-  if (!data && process.env.GOOGLE_VERIFICATION_MODE !== "identity") return null;
+  const data = mode === "workspace";
+  if (!data && mode !== "identity") return null;
   const scopes = data
     ? [
         ...new Set(
-          ["gmail", "google_calendar"].flatMap(
-            (id) => getWorkspaceConnectionProvider(id)!.oauth!.scopes,
-          ),
+          ["gmail", "google_calendar"].flatMap((id) => providerScopes(id)),
         ),
       ]
     : ["openid", "email", "profile"];
@@ -93,7 +107,7 @@ export function finishVerification(
         expires: Date.now() + maxAge * 1000,
       }),
     );
-    setCookie(event, cookie, value, {
+    setCookie(event, googleVerificationCookie, value, {
       httpOnly: true,
       secure: true,
       path: "/",
@@ -121,7 +135,7 @@ export function bindVerificationGrant(
   origin: string,
 ) {
   const memo = getRequestContext()?.requestMemo;
-  const value = getCookie(event, cookie);
+  const value = getCookie(event, googleVerificationCookie);
   if (!memo || !value) return;
   const config = verificationConfig(session, origin);
   if (!config?.data) return;
@@ -139,7 +153,12 @@ export function bindVerificationGrant(
         email: config.email,
       });
   } catch {
-    /* Ignore a damaged cookie or a rotated encryption key. */
+    deleteCookie(event, googleVerificationCookie, {
+      path: "/",
+      secure: true,
+      httpOnly: true,
+      sameSite: "lax",
+    });
   }
 }
 
@@ -157,12 +176,11 @@ export function verificationAccessToken(
     !grant ||
     grant.expires <= Date.now() ||
     ![user, owner, account].every(
-      (value) => value?.toLowerCase() === grant.email,
+      (value) => value.toLowerCase() === grant.email,
     )
   )
     return;
-  const scopes: readonly string[] =
-    getWorkspaceConnectionProvider(provider)!.oauth!.scopes;
+  const scopes: readonly string[] = providerScopes(provider);
   if (required.some((scope) => !scopes.includes(scope)))
     throw new Error("Missing Google verification scope");
   return grant.accessToken;

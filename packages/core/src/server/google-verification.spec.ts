@@ -1,5 +1,6 @@
 import { H3Event } from "h3";
 import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
+
 import {
   bindVerificationGrant,
   finishVerification,
@@ -47,7 +48,8 @@ describe("isolated Google verification", () => {
   });
   it("identity-only clients never retain a grant", () => {
     vi.stubEnv("GOOGLE_VERIFICATION_MODE", "identity");
-    const config = verificationConfig(session, origin)!;
+    const config = verificationConfig(session, origin);
+    if (!config) throw new Error("Expected verification config");
     expect(config.scopes).toEqual(["openid", "email", "profile"]);
     const e = event();
     expect(
@@ -60,9 +62,10 @@ describe("isolated Google verification", () => {
     ).toBe(303);
     expect(e.res.headers.has("set-cookie")).toBe(false);
   });
-  it("binds the complete grant to one browser request and account until expiry", () => {
+  it("binds the complete grant to one browser request and account until expiry", async () => {
     vi.useFakeTimers();
-    const config = verificationConfig(session, origin)!;
+    const config = verificationConfig(session, origin);
+    if (!config) throw new Error("Expected verification config");
     expect(config.scopes).toHaveLength(11);
     const e = event();
     const tokens = {
@@ -76,38 +79,42 @@ describe("isolated Google verification", () => {
       ...tokens,
       scope: config.scopes.join(" "),
     });
-    const header = e.res.headers.get("set-cookie")!;
+    const header = e.res.headers.get("set-cookie");
+    if (!header) throw new Error("Missing grant cookie");
     expect(header).not.toContain(tokens.access_token);
     for (const part of ["Secure", "HttpOnly", "Max-Age=1800", "SameSite=Lax"])
       expect(header).toContain(part);
     const request = event(header.split(";")[0]);
-    runWithRequestContext({ requestMemo: createRequestMemo() }, () => {
-      bindVerificationGrant(
-        request,
-        { ...session, token: "different" },
-        origin,
-      );
-      expect(read()).toBeUndefined();
-      bindVerificationGrant(request, session, origin);
-      expect(read()).toBe(tokens.access_token);
-      expect(read("other@example.test")).toBeUndefined();
-      expect(
-        verificationAccessToken("google_calendar", email, email, email),
-      ).toBe(tokens.access_token);
-      expect(
-        verificationAccessToken("google_sheets", email, email, email),
-      ).toBeUndefined();
-      expect(
-        verificationAccessToken("gmail", "other@example.test", email, email),
-      ).toBeUndefined();
-      expect(() =>
-        verificationAccessToken("gmail", email, email, email, ["drive"]),
-      ).toThrow();
-      runWithRequestContext({ requestMemo: createRequestMemo() }, () =>
-        expect(read()).toBeUndefined(),
-      );
-      vi.advanceTimersByTime(1800001);
-      expect(read()).toBeUndefined();
-    });
+    await runWithRequestContext(
+      { requestMemo: createRequestMemo() },
+      async () => {
+        bindVerificationGrant(
+          request,
+          { ...session, token: "different" },
+          origin,
+        );
+        expect(read()).toBeUndefined();
+        bindVerificationGrant(request, session, origin);
+        expect(read()).toBe(tokens.access_token);
+        expect(read("other@example.test")).toBeUndefined();
+        expect(
+          verificationAccessToken("google_calendar", email, email, email),
+        ).toBe(tokens.access_token);
+        expect(
+          verificationAccessToken("google_sheets", email, email, email),
+        ).toBeUndefined();
+        expect(
+          verificationAccessToken("gmail", "other@example.test", email, email),
+        ).toBeUndefined();
+        expect(() =>
+          verificationAccessToken("gmail", email, email, email, ["drive"]),
+        ).toThrow();
+        await runWithRequestContext({ requestMemo: createRequestMemo() }, () =>
+          expect(read()).toBeUndefined(),
+        );
+        vi.advanceTimersByTime(1800001);
+        expect(read()).toBeUndefined();
+      },
+    );
   });
 });
