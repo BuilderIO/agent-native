@@ -6202,6 +6202,10 @@ describe("run manager soft timeout", () => {
               : {}),
           }),
         );
+        if (code !== RUN_BUDGET_EXHAUSTED_ERROR_CODE) {
+          const terminalError = events.find((event) => event.type === "error");
+          expect(terminalError).not.toHaveProperty("recoverable");
+        }
       } finally {
         unregister();
       }
