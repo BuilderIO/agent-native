@@ -1,6 +1,10 @@
 import { useActionQuery } from "@agent-native/core/client/hooks";
 import type { AppFrameCapture, SourceAnchor } from "@shared/app-frames";
-import { isAlreadyBuilt, type BuildRow } from "@shared/build-status";
+import {
+  ALREADY_BUILT_STATUSES,
+  isAlreadyBuilt,
+  type BuildRow,
+} from "@shared/build-status";
 import {
   changeKey,
   copiesOf,
@@ -27,6 +31,7 @@ interface Baseline {
 
 export interface PendingChangesState {
   changes: readonly PendingChange[];
+  buildableChanges: readonly PendingChange[];
   countsByFrame: Readonly<Record<string, number>>;
   titleByFrame: Readonly<Record<string, string>>;
   status: "loading" | "error" | "ready";
@@ -128,9 +133,17 @@ export function usePendingChanges({
     () =>
       diffed.filter((change) => {
         const status = statusByKey?.[changeKey(change)];
+        return !status || !ALREADY_BUILT_STATUSES.includes(status);
+      }),
+    [diffed, statusByKey],
+  );
+  const buildableChanges = useMemo(
+    () =>
+      changes.filter((change) => {
+        const status = statusByKey?.[changeKey(change)];
         return !status || !isAlreadyBuilt(status, running);
       }),
-    [diffed, statusByKey, running],
+    [changes, statusByKey, running],
   );
 
   const countsByFrame = useMemo(() => {
@@ -307,6 +320,7 @@ export function usePendingChanges({
 
   return {
     changes,
+    buildableChanges,
     countsByFrame,
     titleByFrame,
     designSystemMarks,
