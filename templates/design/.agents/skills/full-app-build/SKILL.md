@@ -35,7 +35,9 @@ invent it.
 This feature is gated by the `full-app-building` lab (a host such as Builder
 can turn it on for its users). Trust that the fusion actions are unavailable
 or erroring when it is off, and tell the user full app building isn't
-enabled yet instead of attempting the actions.
+enabled yet instead of attempting the actions. `sync-builder-app` is the
+exception: with the lab off it only wakes the container and returns status
+`unknown`, which is not a build result.
 
 When a design already has a `fusionApp`, every app code change goes to its
 branch through `send-builder-message` (or `apply-builder-edits` for queued

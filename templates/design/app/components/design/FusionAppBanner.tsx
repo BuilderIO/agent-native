@@ -27,6 +27,7 @@ export interface FusionAppBannerProps {
   canSync?: boolean;
   /** Only wake the app on open: no notice, polling or build prompt. */
   quiet?: boolean;
+  onQuietWake?: () => void;
 }
 
 /** Canvas notice while a Builder app is building or failed to build. */
@@ -37,6 +38,7 @@ export function FusionAppBanner({
   built = false,
   canSync = true,
   quiet = false,
+  onQuietWake,
 }: FusionAppBannerProps) {
   const t = useT();
   const syncMutation = useActionMutation("sync-builder-app", {
@@ -52,8 +54,11 @@ export function FusionAppBanner({
       { designId },
       {
         onSuccess: (result) => {
+          if (quiet) {
+            onQuietWake?.();
+            return;
+          }
           if (
-            quiet ||
             result.status !== "ready" ||
             !("firstPrompt" in result) ||
             !result.firstPrompt
@@ -74,7 +79,7 @@ export function FusionAppBanner({
         },
       },
     );
-  }, [designId, quiet]);
+  }, [designId, quiet, onQuietWake]);
   // A container saved as ready may have gone to sleep since: check it once
   // on open. One that is starting is then polled until it is up.
   useEffect(() => {
