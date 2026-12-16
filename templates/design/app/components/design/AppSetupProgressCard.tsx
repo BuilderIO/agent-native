@@ -2,17 +2,12 @@ import { useT } from "@agent-native/core/client/i18n";
 import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
 import { IconCheck, IconCircle } from "@tabler/icons-react";
 
-import {
-  APP_SETUP_STEP_KEYS,
-  appSetupStep,
-  useAppSetupProgress,
-} from "./app-setup-progress";
+import { APP_SETUP_STEP_KEYS, useAppSetupProgress } from "./app-setup-progress";
 
 export function AppSetupProgressCard() {
   const t = useT();
-  const progress = useAppSetupProgress();
-  if (!progress) return null;
-  const active = appSetupStep(progress.message);
+  const active = useAppSetupProgress();
+  if (active === null) return null;
   return (
     <div
       role="status"

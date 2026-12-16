@@ -92,10 +92,11 @@ export function FusionAppBanner({
     syncMutation.data?.status === "error" ? syncMutation.data.message : null;
 
   // A first build shows its progress in the Agent sidebar instead.
-  const showSetupCard = status === "building" && !built;
+  const firstBuild = status === "building" && !built;
+  const showSetupCard = firstBuild && !checkError;
   useEffect(() => {
     if (!showSetupCard) return;
-    setAppSetupProgress({ message: statusMessage });
+    setAppSetupProgress(statusMessage);
   }, [showSetupCard, statusMessage]);
   useEffect(() => {
     if (!showSetupCard) return;
@@ -105,7 +106,7 @@ export function FusionAppBanner({
 
   if (showSetupCard) return null;
 
-  if (status === "building") {
+  if (status === "building" && !firstBuild) {
     return (
       <div className="pointer-events-auto absolute left-1/2 top-2 z-30 max-w-[calc(100%-2rem)] -translate-x-1/2">
         <Callout variant="surface" color="gray">
