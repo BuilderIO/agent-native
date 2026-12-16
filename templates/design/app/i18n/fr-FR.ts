@@ -3509,9 +3509,14 @@ export default {
   fusionApp: {
     banner: {
       starting: "Démarrage de votre app…",
-      building: "Création de votre app…",
       buildFailed: "Impossible de créer votre app",
       retry: "Réessayer",
+    },
+    setup: {
+      title: "Configuration de votre app",
+      project: "Préparation de votre projet",
+      install: "Installation du nécessaire",
+      start: "Démarrage de votre app",
     },
     menu: {
       previewOrPublish: "Prévisualiser ou publier l'app",

@@ -3308,9 +3308,14 @@ export default {
   fusionApp: {
     banner: {
       starting: "正在啟動你的應用程式…",
-      building: "正在建置你的應用程式…",
       buildFailed: "無法建置你的應用程式",
       retry: "重試",
+    },
+    setup: {
+      title: "正在設定你的應用程式",
+      project: "正在設定專案",
+      install: "正在安裝所需內容",
+      start: "正在啟動應用程式",
     },
     menu: {
       previewOrPublish: "預覽或發布應用程式",

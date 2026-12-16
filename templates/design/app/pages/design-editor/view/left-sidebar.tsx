@@ -13,6 +13,7 @@ import {
 import { ClipboardIcon, MagnifyingGlassIcon } from "@radix-ui/react-icons";
 import { memo, type ReactElement } from "react";
 
+import { AppSetupProgressCard } from "@/components/design/AppSetupProgressCard";
 import {
   AssetLibraryPanel,
   DesignExtensionsPanel,
@@ -416,12 +417,15 @@ export function renderLeftSidebar({
                   }
                   composerHeaderSlot={agentComposerHeader}
                   composerSlot={
-                    detectedFigmaComposerLink ? (
-                      <FigmaLinkComposerBubble
-                        link={detectedFigmaComposerLink}
-                        designId={id}
-                      />
-                    ) : null
+                    <>
+                      <AppSetupProgressCard />
+                      {detectedFigmaComposerLink ? (
+                        <FigmaLinkComposerBubble
+                          link={detectedFigmaComposerLink}
+                          designId={id}
+                        />
+                      ) : null}
+                    </>
                   }
                 />
               ) : isVisualEditSurface &&

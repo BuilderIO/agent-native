@@ -3443,9 +3443,14 @@ export default {
   fusionApp: {
     banner: {
       starting: "アプリを起動しています…",
-      building: "アプリをビルドしています…",
       buildFailed: "アプリをビルドできませんでした",
       retry: "再試行",
+    },
+    setup: {
+      title: "アプリを設定しています",
+      project: "プロジェクトを準備中",
+      install: "必要なものをインストール中",
+      start: "アプリを起動中",
     },
     menu: {
       previewOrPublish: "アプリをプレビューまたは公開",
