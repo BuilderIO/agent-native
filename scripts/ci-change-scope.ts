@@ -855,20 +855,22 @@ const CORE_INTEGRATION_TEST_FILES = new Set([
 // Every first-party template the cold-request query budget builds and
 // measures. A template change measures only that template; anything the
 // templates share measures all of them.
+// The four slowest builds come first: shards are dealt round-robin by index, so
+// each shard gets exactly one of them instead of analytics+design+mail sharing one.
 export const QUERY_BUDGET_APPS = [
   "analytics",
+  "design",
+  "content",
+  "mail",
   "assets",
   "brain",
   "calendar",
   "chat",
   "clips",
-  "content",
   "crm",
-  "design",
   "dispatch",
   "factory",
   "forms",
-  "mail",
   "plan",
   "slides",
   "tasks",
@@ -996,6 +998,7 @@ export type ChangeScope = {
   designCanvasE2eSpecCount: number;
   designCanvasBroadWorkflowShards: string[];
   docsOnly: boolean;
+  docsChanged: boolean;
   full: boolean;
   nonDocsPaths: string[];
   checks: CheckSelection;
@@ -2993,6 +2996,7 @@ export function classifyChangedPaths(
     designCanvasE2eSpecCount: designCanvasE2eSpecs.length,
     designCanvasBroadWorkflowShards,
     docsOnly,
+    docsChanged: changedPaths.some(isDocsPath),
     full,
     nonDocsPaths,
     checks,
@@ -3243,6 +3247,7 @@ function writeOutputs(scope: ChangeScope, changelogOnly: boolean): void {
   if (outputPath) {
     const lines = [
       `docs_only=${scope.docsOnly ? "true" : "false"}`,
+      `docs_changed=${scope.docsChanged ? "true" : "false"}`,
       `changelog_only=${changelogOnly ? "true" : "false"}`,
       `full=${scope.full ? "true" : "false"}`,
       `changed_count=${scope.changedPaths.length}`,
