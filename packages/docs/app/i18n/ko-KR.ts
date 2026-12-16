@@ -15,21 +15,6 @@ const koKR = {
     save: "저장 후 다시 열기",
     saveBody:
       "⌘S를 누르고 폴더를 선택한 다음 저장하세요. 취소했다면 ⌘S를 다시 누르세요. 파일을 닫고 File → Open으로 그림을 확인하세요.",
-    modTitle: "모드로 앱 맞춤 설정하기",
-    modIntro:
-      "모드는 앱 자체를 변경합니다. 로그인 없이 T3 Code에서 Squarer controls를 사용해 보세요.",
-    review: "변경 사항 확인",
-    reviewBody:
-      "Mod Store에서 Refresh를 누르고 Squarer controls 옆의 Get을 선택하세요. View code로 변경될 스타일을 확인하세요.",
-    preview: "미리보기 빌드",
-    previewBody:
-      "Build preview를 선택하세요. 처음에는 pnpm과 약 6 GB의 여유 공간이 필요할 수 있습니다. 취소한 경우 검토 화면에서 다시 시도하세요. New thread 버튼의 모서리가 덜 둥글어집니다.",
-    keep: "유지 또는 복원",
-    keepBody:
-      "Keep을 선택하고 My Apps에서 T3 Code를 다시 여세요. 원래 모양으로 복원하려면 Mods에서 Roll back을 선택하고 확인하세요.",
-    custom: "나만의 모드 만들기",
-    customBody:
-      "지원되는 앱에서 Make your own mod를 선택하고 원하는 변경 사항을 설명하세요. 보내기 전에 Connect AI로 연결하세요. 도구가 없으면 제공업체의 안내에 따라 설치한 후 Retry를 선택하세요. 유지하기 전에 변경 사항을 확인하세요.",
   },
   store: {
     storeName: "스토어",
