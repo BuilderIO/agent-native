@@ -1,4 +1,5 @@
 import {
+  completeGoogleVerification,
   createOAuthSession,
   recordBuilderSignupBinding,
   decodeOAuthState,
@@ -213,6 +214,8 @@ export default defineEventHandler(async (event: H3Event) => {
   }
   const state = decoded;
 
+  if (state.provider === "google-verification")
+    return completeGoogleVerification(event, state);
   if (isCalendarConnectState(state)) {
     return handleGoogleCalendarCallback(event, state);
   }
