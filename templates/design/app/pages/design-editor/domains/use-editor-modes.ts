@@ -752,6 +752,28 @@ export function useEditorModes({
     { enabled: Boolean(id) && capturedFrames.length > 0 },
   );
   const designBuild = useDesignBuildBatch(id ?? "", anStudioEnabled);
+  const wasBuilding = useRef(false);
+  useEffect(() => {
+    const finished = wasBuilding.current && !designBuild.running;
+    wasBuilding.current = designBuild.running;
+    if (!finished) return;
+    const landed = new Set(
+      designBuild.changes
+        ?.filter((row) => row.status === "landed")
+        .map((row) => row.frameId),
+    );
+    for (const frame of capturedFrames) {
+      if (!landed.has(frame.id)) continue;
+      toast.add({
+        id: `built-${frame.id}`,
+        type: "success",
+        title: t("designEditor.liveFrame.built", {
+          name: frame.name,
+          route: frame.route,
+        }),
+      });
+    }
+  }, [designBuild.running, designBuild.changes, capturedFrames, t]);
   const appFrameLabels = useMemo(
     () =>
       Object.fromEntries(
