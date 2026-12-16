@@ -158,6 +158,8 @@ export function renderEditorCanvasArea({
     handleCanvasPointerMove,
     inspectorPopoverOpen,
     fullAppBuildingEnabled,
+    fullAppBuildingResolved,
+    handleFusionWoke,
     fusionApp,
   } = editorLiveEditsAndPresence;
   // Only a building or failed app shows a canvas notice.
@@ -703,7 +705,9 @@ export function renderEditorCanvasArea({
             {/* The lab still gates the notice, messaging, publish and menus.
                 Without it an editor only gets a silent wake on open, so a
                 stopped app's frame loads instead of staying blank. */}
-            {id && fusionApp && (
+            {/* The server hands out the one-time build prompt to lab users, so a
+                quiet banner must not mount while the lab is still loading. */}
+            {id && fusionApp && fullAppBuildingResolved && (
               <FusionAppBanner
                 designId={id}
                 status={fusionApp.status}
@@ -711,6 +715,7 @@ export function renderEditorCanvasArea({
                 built={Boolean(fusionApp.previewUrl)}
                 canSync={canEditDesign}
                 quiet={!fullAppBuildingEnabled}
+                onQuietWake={handleFusionWoke}
               />
             )}
             {pendingVisualEditPublicationFailed ? (
