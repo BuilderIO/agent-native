@@ -236,7 +236,7 @@ export function AskAgentBar({
   };
 
   const handleSubmit = (text: string) => {
-    if (attached.length > 0 && onBuild) {
+    if (!imageMode && attached.length > 0 && onBuild) {
       onBuild(text.trim() || attached.map(buildLabel).join("\n"), attached);
       onClose();
       return;

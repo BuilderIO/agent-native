@@ -757,6 +757,13 @@ export function useEditorModes({
     const finished = wasBuilding.current && !designBuild.running;
     wasBuilding.current = designBuild.running;
     if (!finished) return;
+    if (designBuild.changes?.some((row) => row.status === "error")) {
+      toast.add({
+        id: "build-failed",
+        type: "error",
+        title: t("fusionApp.banner.buildFailed"),
+      });
+    }
     const landed = new Set(
       designBuild.changes
         ?.filter((row) => row.status === "sent" || row.status === "landed")
