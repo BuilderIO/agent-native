@@ -23,6 +23,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { requestScopedMap } from "../cache/index.js";
 import {
   getDbExec,
+  getEnclosingTransactionDbExec,
   getRuntimeDatabaseUrl,
   isLocalDatabase,
 } from "../db/client.js";
@@ -506,6 +507,9 @@ export function isMissingAppSecretsTableError(error: unknown): boolean {
 }
 
 async function executeAppSecretsRead(query: AppSecretsReadQuery) {
+  const readsSubjects = query.sql.includes("identity_");
+  if (readsSubjects && getEnclosingTransactionDbExec({ allowUnscoped: true }))
+    await ensureIdentitySubjectsTable();
   const client = getDbExec();
   try {
     return await client.execute(query);
@@ -516,8 +520,7 @@ async function executeAppSecretsRead(query: AppSecretsReadQuery) {
       isMissingRelationError(error, "identity_rekeys");
     if (!subjectsMissing && !isMissingAppSecretsTableError(error)) throw error;
     await ensureTable();
-    if (subjectsMissing || query.sql.includes("identity_subjects"))
-      await ensureIdentitySubjectsTable();
+    if (readsSubjects) await ensureIdentitySubjectsTable();
     return client.execute(query);
   }
 }

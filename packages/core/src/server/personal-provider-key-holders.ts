@@ -99,7 +99,9 @@ export async function listPersonalProviderKeyHolders(
          WHERE s.key IN ${sql.in(keys)}
            AND ((s.scope = 'user'
                  AND (i.email IN ${sql.in(members)}
-                   OR LOWER(s.scope_id) IN ${sql.in(members)}))
+                   OR (LOWER(s.scope_id) IN ${sql.in(members)}
+                     AND NOT EXISTS (SELECT 1 FROM identity_subjects j
+                                      WHERE j.email = LOWER(s.scope_id)))))
              OR (s.scope = 'workspace' AND LOWER(s.scope_id) IN ${sql.in(soloIds)}))`,
   );
 

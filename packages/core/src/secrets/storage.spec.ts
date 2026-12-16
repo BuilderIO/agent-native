@@ -132,6 +132,33 @@ describe("secrets storage bootstrap", () => {
     );
   });
 
+  it("reads a user secret inside a transaction before the subject tables exist", async () => {
+    const { pglite, exec } = await createPgliteExec();
+    let transaction: { execute: typeof exec.execute } | undefined;
+    vi.doMock("../db/client.js", async (importOriginal) => ({
+      ...(await importOriginal<typeof import("../db/client.js")>()),
+      getEnclosingTransactionDbExec: () => transaction,
+      getDbExec: () => transaction ?? exec,
+      isProductionServerlessFunctionRuntime: () => false,
+      isLocalDatabase: () => true,
+    }));
+    const mod = await import("./storage.js");
+    await mod.ensureTable();
+    await pglite.exec(`
+      DROP TABLE identity_subjects, identity_retired_emails, identity_rekeys;
+      DELETE FROM _an_store_migrations
+        WHERE store_id IN ('identity_subjects', 'identity_retired_emails', 'identity_rekeys');
+    `);
+
+    await expect(
+      pglite.transaction(async (tx) => {
+        transaction = { execute: (input) => tx.execute(input) };
+        return mod.readAppSecret(userRef);
+      }),
+    ).resolves.toBeNull();
+    await pglite.close();
+  });
+
   it("does not bootstrap for unrelated database failures", async () => {
     const execute = vi.fn(async () => {
       throw Object.assign(new Error("connection timed out"), {
