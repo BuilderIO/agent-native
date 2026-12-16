@@ -1,5 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import {
+  defineAppConfig,
+  resetAppConfigForTests,
+} from "../app-config/index.js";
+import { createMemoryCacheDriver } from "../cache/index.js";
 import { runWithRequestContext } from "../server/request-context.js";
 import {
   _resetOrgDirectoryCache,
@@ -35,6 +40,9 @@ function resetEnv() {
 beforeEach(() => {
   resetEnv();
   _resetOrgDirectoryCache();
+  defineAppConfig({
+    cache: { driver: createMemoryCacheDriver({ maxEntries: 100 }) },
+  });
   vi.clearAllMocks();
   getOrgDomainMock.mockResolvedValue("acme.com");
   getOrgA2ASecretMock.mockResolvedValue("org-secret");
@@ -52,6 +60,7 @@ beforeEach(() => {
 
 afterEach(() => {
   process.env = ORIGINAL_ENV;
+  resetAppConfigForTests();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
@@ -1166,7 +1175,7 @@ describe("fetchOrgApps", () => {
     });
   });
 
-  it("stops answering from the last directory five minutes after it was fetched", async () => {
+  it("stops answering from the last directory a day after it was fetched", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     process.env.AGENT_NATIVE_ORG_DIRECTORY_URL = "https://dispatch.acme.com";
     const fetchSpy = vi
@@ -1184,15 +1193,76 @@ describe("fetchOrgApps", () => {
     const fetchedAt = Date.now();
 
     await fetchOrgAppsResult({ selfId: "mail" });
-    vi.setSystemTime(fetchedAt + 4 * 60_000);
+    vi.setSystemTime(fetchedAt + 23 * 60 * 60_000);
     await expect(fetchOrgAppsResult({ selfId: "mail" })).resolves.toMatchObject(
       { status: "available" },
     );
 
-    vi.setSystemTime(fetchedAt + 5 * 60_000 + 1);
+    vi.setSystemTime(fetchedAt + 24 * 60 * 60_000 + 1);
     await expect(fetchOrgAppsResult({ selfId: "mail" })).resolves.toEqual({
       status: "unavailable",
       reason: "server-error",
+    });
+    vi.useRealTimers();
+  });
+
+  it("answers a new instance from the shared last directory and refreshes behind it", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    process.env.AGENT_NATIVE_ORG_DIRECTORY_URL = "https://dispatch.acme.com";
+    const directory = (id: string) =>
+      new Response(
+        JSON.stringify({
+          apps: [{ id, name: id, url: `https://${id}.acme.com` }],
+        }),
+        { status: 200 },
+      );
+    const fetchSpy = vi
+      .fn<(input: unknown) => Promise<Response>>()
+      .mockResolvedValueOnce(directory("calendar"))
+      .mockResolvedValueOnce(directory("slides"));
+    vi.stubGlobal("fetch", fetchSpy);
+
+    await fetchOrgApps({ selfId: "mail" });
+    await _settleOrgDirectoryRefreshes();
+    _resetOrgDirectoryCache();
+    vi.setSystemTime(Date.now() + 2 * 60 * 60_000);
+
+    expect(
+      (await fetchOrgApps({ selfId: "mail" })).map((app) => app.id),
+    ).toEqual(["calendar"]);
+    await _settleOrgDirectoryRefreshes();
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+    expect(
+      (await fetchOrgApps({ selfId: "mail" })).map((app) => app.id),
+    ).toEqual(["slides"]);
+    vi.useRealTimers();
+  });
+
+  it("drops a refused caller's shared last directory for new instances too", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    process.env.AGENT_NATIVE_ORG_DIRECTORY_URL = "https://dispatch.acme.com";
+    const fetchSpy = vi
+      .fn<(input: unknown) => Promise<Response>>()
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            apps: [{ id: "calendar", name: "Cal", url: "https://c.acme.com" }],
+          }),
+          { status: 200 },
+        ),
+      )
+      .mockResolvedValue(new Response("forbidden", { status: 403 }));
+    vi.stubGlobal("fetch", fetchSpy);
+
+    await fetchOrgAppsResult({ selfId: "mail" });
+    vi.setSystemTime(Date.now() + 61_000);
+    await fetchOrgAppsResult({ selfId: "mail" });
+    await _settleOrgDirectoryRefreshes();
+    _resetOrgDirectoryCache();
+
+    expect(await fetchOrgAppsResult({ selfId: "mail" })).toEqual({
+      status: "unavailable",
+      reason: "authorization",
     });
     vi.useRealTimers();
   });
