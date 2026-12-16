@@ -21,7 +21,7 @@ const rowSchema = z.object({
 
 export default defineAction({
   description:
-    "Read the design's latest Build: each change's status (sent = waiting for its frame to be refreshed, landed, missed) and the files the run changed (null when unknown).",
+    "Read the design's latest Build: each change's status (unconfirmed = in the running Build, or not confirmed after it ended; sent = waiting for its frame to be refreshed; landed; missed) and the files the run changed (null when unknown).",
   schema: z.object({ designId: z.string(), frameId: z.string().optional() }),
   outputSchema: z.object({
     batch: z

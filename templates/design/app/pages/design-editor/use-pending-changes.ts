@@ -1,6 +1,10 @@
 import { useActionQuery } from "@agent-native/core/client/hooks";
 import type { AppFrameCapture, SourceAnchor } from "@shared/app-frames";
-import { ALREADY_BUILT_STATUSES, type BuildRow } from "@shared/build-status";
+import {
+  ALREADY_BUILT_STATUSES,
+  isAlreadyBuilt,
+  type BuildRow,
+} from "@shared/build-status";
 import {
   changeKey,
   copiesOf,
@@ -27,6 +31,7 @@ interface Baseline {
 
 export interface PendingChangesState {
   changes: readonly PendingChange[];
+  buildableChanges: readonly PendingChange[];
   countsByFrame: Readonly<Record<string, number>>;
   titleByFrame: Readonly<Record<string, string>>;
   status: "loading" | "error" | "ready";
@@ -100,8 +105,10 @@ export function usePendingChanges({
   const baselines = data?.baselines;
   const { data: builds } = useActionQuery<{
     statusByKey: Record<string, BuildRow["status"]>;
+    running: boolean;
   }>("read-build-batch", { designId: designId ?? "" }, { enabled: active });
   const statusByKey = builds?.statusByKey;
+  const running = builds?.running ?? false;
 
   const diffCache = useRef(
     new Map<
@@ -129,6 +136,14 @@ export function usePendingChanges({
         return !status || !ALREADY_BUILT_STATUSES.includes(status);
       }),
     [diffed, statusByKey],
+  );
+  const buildableChanges = useMemo(
+    () =>
+      changes.filter((change) => {
+        const status = statusByKey?.[changeKey(change)];
+        return !status || !isAlreadyBuilt(status, running);
+      }),
+    [changes, statusByKey, running],
   );
 
   const countsByFrame = useMemo(() => {
@@ -305,6 +320,7 @@ export function usePendingChanges({
 
   return {
     changes,
+    buildableChanges,
     countsByFrame,
     titleByFrame,
     designSystemMarks,

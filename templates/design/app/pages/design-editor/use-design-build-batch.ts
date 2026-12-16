@@ -24,7 +24,12 @@ export function useDesignBuildBatch(designId: string, enabled: boolean) {
   const batchId = query.data ? (query.data.batch?.batchId ?? null) : undefined;
   const changes = query.data?.batch?.changes;
   return useMemo(
-    () => ({ ...buildStatusView(changes ?? []), running, batchId, changes }),
+    () => ({
+      ...buildStatusView(changes ?? [], running),
+      running,
+      batchId,
+      changes,
+    }),
     [batchId, changes, running],
   );
 }
