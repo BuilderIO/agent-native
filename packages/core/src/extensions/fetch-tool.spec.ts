@@ -52,6 +52,27 @@ describe("createFetchToolEntry", () => {
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
+  it("refuses saved-key placeholders inside object-valued headers and body", async () => {
+    vi.stubEnv("AGENT_USER_EMAIL", "dev@local.test");
+    const resolveKeys = vi.fn();
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const tool = createFetchToolEntry({ resolveKeys })["web-request"];
+    for (const args of [
+      { headers: { Authorization: "Bearer ${keys.API_TOKEN}" } },
+      { body: { token: "${keys.API_TOKEN}" } },
+    ]) {
+      await expect(
+        tool.run({
+          url: "https://hooks.example.com/digest",
+          method: "POST",
+          ...args,
+        }),
+      ).rejects.toMatchObject({ errorCode: "privileged_operation_refused" });
+    }
+    expect(resolveKeys).not.toHaveBeenCalled();
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
   it.each([undefined, "exports/digest.json", "scratch/digest.json"])(
     "rejects a provider failure inside HTTP 200 before saving (%s)",
     async (saveToFile) => {
