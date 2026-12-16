@@ -4911,8 +4911,6 @@ export function createCoreRoutesPlugin(
             setResponseStatus(event, 401);
             return { error: "Authentication required" };
           }
-          const privilegedRefusal = privilegedRequestRefusal(event, ownerEmail);
-          if (privilegedRefusal) return privilegedRefusal;
           if (
             ownerContext.anonymous ||
             isAnonymousWaitlistSessionEmail(ownerEmail)
@@ -4928,6 +4926,23 @@ export function createCoreRoutesPlugin(
               {
                 title: "Sign in required",
                 body: "Builder OAuth is tied to a signed-in account. Sign in, then start Builder.io setup again.",
+                parentOrigin: getBuilderBrowserOriginForEvent(event),
+                ...(connectAttemptId ? { attemptId: connectAttemptId } : {}),
+              },
+            );
+          }
+          const privilegedRefusal = privilegedRequestRefusal(event, ownerEmail);
+          if (privilegedRefusal) {
+            setResponseHeader(
+              event,
+              "Content-Type",
+              "text/html; charset=utf-8",
+            );
+            return createBuilderBrowserCallbackErrorPage(
+              "Sign in to use Builder.io.",
+              {
+                title: "Sign in required",
+                body: privilegedRefusal.error,
                 parentOrigin: getBuilderBrowserOriginForEvent(event),
                 ...(connectAttemptId ? { attemptId: connectAttemptId } : {}),
               },

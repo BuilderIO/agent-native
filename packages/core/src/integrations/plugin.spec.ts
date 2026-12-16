@@ -1,6 +1,14 @@
 import { createHmac } from "node:crypto";
 
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi,
+} from "vitest";
 
 import { resetAppConfigForTests } from "../app-config/index.js";
 import { decodeOAuthState, encodeOAuthState } from "../server/google-oauth.js";
@@ -839,6 +847,28 @@ describe("integrations plugin routes", () => {
         },
       },
     });
+  });
+
+  it("refuses a Slack install from the AUTH_DISABLED identity off loopback", async () => {
+    getSessionMock.mockResolvedValue({ email: "dev@local.test" });
+    getOrgContextMock.mockResolvedValue({ orgId: null, role: null });
+    isLoopbackRequestMock.mockReturnValue(false);
+    onTestFinished(() => {
+      isLoopbackRequestMock.mockReturnValue(true);
+    });
+    const nitroApp = createNitroApp();
+    await createIntegrationsPlugin({ adapters: [] })(nitroApp);
+
+    const result = await dispatch(
+      nitroApp,
+      "/_agent-native/integrations/slack/oauth/install?return=%2Fmessaging",
+    );
+
+    expect(result.status).toBe(403);
+    expect(result.body).toMatchObject({
+      errorCode: "privileged_operation_refused",
+    });
+    expect(resolveSecretMock).not.toHaveBeenCalled();
   });
 
   it("resolves Slack OAuth credentials inside the signed-in request context", async () => {

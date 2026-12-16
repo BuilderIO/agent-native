@@ -33,6 +33,12 @@ export function isLocalDevIdentityEmail(email: string | undefined): boolean {
 }
 
 /**
+ * The owner Plan's local mode gives every request without a session. Like the
+ * dev identity, it is whoever reaches the server.
+ */
+const LOCAL_PLAN_OWNER_EMAIL = "local@agent-native.local";
+
+/**
  * Where to read whether the request is loopback: the H3 event, for a route
  * handler, or `"request-context"`, for code running inside the request context
  * (actions and the helpers they call). `undefined` means there is no request to
@@ -54,7 +60,12 @@ export function refusesLocalDevCredential(
   email: string | undefined,
   request: LocalDevCredentialRequest,
 ): boolean {
-  if (!isLocalDevIdentityEmail(email)) return false;
+  if (
+    !isLocalDevIdentityEmail(email) &&
+    email?.trim().toLowerCase() !== LOCAL_PLAN_OWNER_EMAIL
+  ) {
+    return false;
+  }
   if (!isDevEnvironment() || isPublicDevContainer()) return true;
   if (getRequestRunContext()?.isBackgroundWorker === true) return true;
   if (request === "request-context") return !getRequestIsLoopback();

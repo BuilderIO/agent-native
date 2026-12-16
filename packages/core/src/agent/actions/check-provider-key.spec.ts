@@ -85,8 +85,12 @@ describe("check-provider-key action", () => {
     ).rejects.toThrow("Not authenticated.");
     expect(mockCheckProviderKey).not.toHaveBeenCalled();
   });
-  it("lets the shared AUTH_DISABLED identity check a pasted key, but not send the saved one", async () => {
-    const asDev = (args: { provider: string; key?: string }) =>
+  it("lets the shared AUTH_DISABLED identity check only a pasted key and endpoint, never saved ones", async () => {
+    const asDev = (args: {
+      provider: string;
+      key?: string;
+      baseUrl?: string;
+    }) =>
       runWithRequestContext(
         { userEmail: "dev@local.test", isLoopbackRequest: false },
         () => action.run(args, { userEmail: "dev@local.test", caller: "http" }),
@@ -98,6 +102,26 @@ describe("check-provider-key action", () => {
     expect(mockCheckProviderKey).not.toHaveBeenCalled();
     await expect(
       asDev({ provider: "openai", key: "sk-fake-placeholder" }),
+    ).rejects.toMatchObject({ errorCode: "privileged_operation_refused" });
+    await expect(
+      asDev({ provider: "ollama", key: "ignored" }),
+    ).rejects.toMatchObject({ errorCode: "privileged_operation_refused" });
+    expect(mockCheckProviderKey).not.toHaveBeenCalled();
+    await expect(
+      asDev({ provider: "anthropic", key: "sk-ant-fake-placeholder" }),
+    ).resolves.toMatchObject({ ok: true });
+    await expect(
+      asDev({
+        provider: "openai",
+        key: "sk-fake-placeholder",
+        baseUrl: "https://gateway.example.test/v1",
+      }),
+    ).resolves.toMatchObject({ ok: true });
+    await expect(
+      asDev({
+        provider: "ollama",
+        baseUrl: "http://ollama.example.test:11434",
+      }),
     ).resolves.toMatchObject({ ok: true });
   });
 });

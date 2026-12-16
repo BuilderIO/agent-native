@@ -6546,6 +6546,8 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
             setResponseStatus(event, 405);
             return { error: "Method not allowed" };
           }
+          const privilegedRefusal = await privilegedSessionRefusal(event);
+          if (privilegedRefusal) return privilegedRefusal;
 
           const ctx = await resolveModelDefaultsContext(event);
           if (ctx.ok === false) {

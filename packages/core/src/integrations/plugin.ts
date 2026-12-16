@@ -54,7 +54,11 @@ import {
   type IntervalJobHandle,
 } from "../server/interval-job.js";
 import { readOrgMemberRole } from "../server/personal-provider-key-policy.js";
-import { privilegedRequestRefusal } from "../server/privileged-operation.js";
+import {
+  PRIVILEGED_OPERATION_REFUSED_MESSAGE,
+  privilegedRequestRefusal,
+  refusesPrivilegedOperation,
+} from "../server/privileged-operation.js";
 import { runWithRequestContext } from "../server/request-context.js";
 import { resolveSelfDispatchBaseUrl } from "../server/self-dispatch.js";
 import { sessionResolutionFailure } from "../server/session-resolution-errors.js";
@@ -1482,6 +1486,13 @@ export function createIntegrationsPlugin(
         }
         const ctx = await requireSessionContext(event);
         if (!ctx) return { error: "unauthorized" };
+        if (method !== "GET") {
+          const privilegedRefusal = privilegedRequestRefusal(
+            event,
+            ctx.ownerEmail,
+          );
+          if (privilegedRefusal) return privilegedRefusal;
+        }
         const parts = mountedPathParts(event, "remote/devices");
 
         if (method === "GET") {
@@ -1578,6 +1589,11 @@ export function createIntegrationsPlugin(
         }
         const ctx = await requireSessionContext(event);
         if (!ctx) return { error: "unauthorized" };
+        const privilegedRefusal = privilegedRequestRefusal(
+          event,
+          ctx.ownerEmail,
+        );
+        if (privilegedRefusal) return privilegedRefusal;
         const body = (await readBody(event)) as Record<string, unknown>;
         const token = readString(body.token);
         if (!token) {
@@ -1631,6 +1647,11 @@ export function createIntegrationsPlugin(
         }
         const ctx = await requireSessionContext(event);
         if (!ctx) return { error: "unauthorized" };
+        const privilegedRefusal = privilegedRequestRefusal(
+          event,
+          ctx.ownerEmail,
+        );
+        if (privilegedRefusal) return privilegedRefusal;
         const body = (await readBody(event)) as Record<string, unknown>;
         const removed = await unregisterRemotePushRegistrationForOwner({
           ownerEmail: ctx.ownerEmail,
@@ -1741,6 +1762,13 @@ export function createIntegrationsPlugin(
         }
         const ctx = await requireSessionContext(event);
         if (!ctx) return { error: "unauthorized" };
+        if (method !== "GET") {
+          const privilegedRefusal = privilegedRequestRefusal(
+            event,
+            ctx.ownerEmail,
+          );
+          if (privilegedRefusal) return privilegedRefusal;
+        }
         const parts = mountedPathParts(event, "remote/computer/approvals");
         if (method === "GET") {
           if (parts.length > 0) {
@@ -1819,6 +1847,11 @@ export function createIntegrationsPlugin(
         }
         const ctx = await requireSessionContext(event);
         if (!ctx) return { error: "unauthorized" };
+        const privilegedRefusal = privilegedRequestRefusal(
+          event,
+          ctx.ownerEmail,
+        );
+        if (privilegedRefusal) return privilegedRefusal;
         const body = (await readBody(event)) as Record<string, unknown>;
         const deviceId = readString(body.deviceId);
         if (!deviceId || !body.envelope) {
@@ -1849,6 +1882,11 @@ export function createIntegrationsPlugin(
         }
         const ctx = await requireSessionContext(event);
         if (!ctx) return { error: "unauthorized" };
+        const privilegedRefusal = privilegedRequestRefusal(
+          event,
+          ctx.ownerEmail,
+        );
+        if (privilegedRefusal) return privilegedRefusal;
         const body = (await readBody(event)) as {
           deviceId?: unknown;
           kind?: unknown;
@@ -3259,6 +3297,11 @@ export function createIntegrationsPlugin(
           setResponseStatus(event, 401);
           return { error: "Sign in before connecting Slack." };
         }
+        const privilegedRefusal = privilegedRequestRefusal(
+          event,
+          session.email,
+        );
+        if (privilegedRefusal) return privilegedRefusal;
         const org = await getIntegrationOrgContext(event);
         const userOnlyRequest = getQuery(event).mode === "user";
         try {
@@ -3409,6 +3452,11 @@ export function createIntegrationsPlugin(
           return oauthErrorPage(
             "Your Slack install session expired or changed. Sign in and start again.",
           );
+        }
+        // The start refuses an identity every visitor shares; a state minted
+        // before that check must not install either.
+        if (refusesPrivilegedOperation(session.email, event)) {
+          return oauthErrorPage(PRIVILEGED_OPERATION_REFUSED_MESSAGE);
         }
         const code = typeof query.code === "string" ? query.code : null;
         if (!code) return oauthErrorPage("Slack did not return an OAuth code.");

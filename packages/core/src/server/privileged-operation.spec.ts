@@ -105,9 +105,20 @@ describe("refusesPrivilegedOperation", () => {
         ),
       ).toBe(true);
     }
+  });
+
+  it("treats Plan's shared local owner like the AUTH_DISABLED identity", () => {
+    const LOCAL = "local@agent-native.local";
     expect(
-      refusesPrivilegedOperation("local@agent-native.local", undefined),
+      refusesPrivilegedOperation(LOCAL, routeEvent("POST", { loopback: true })),
     ).toBe(false);
+    expect(
+      refusesPrivilegedOperation(
+        LOCAL,
+        routeEvent("POST", { loopback: false }),
+      ),
+    ).toBe(true);
+    expect(refusesPrivilegedOperation(LOCAL, undefined)).toBe(true);
   });
 
   it("allows a signed-in account wherever the request comes from", () => {
