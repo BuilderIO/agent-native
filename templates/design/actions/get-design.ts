@@ -266,10 +266,11 @@ export default defineAction({
       ? await ensureDesignPages(id)
       : await readDesignPages(id);
     const previewUrl = previewUrlOf(row.data);
+    // The editor loads through this action and needs the URL; only the agent's view is scrubbed.
     const withoutPreviewUrl = <T extends string | null | undefined>(
       text: T,
     ): T =>
-      previewUrl && typeof text === "string"
+      previewUrl && typeof text === "string" && !isHumanCaller(ctx)
         ? (text.split(previewUrl).join("") as T)
         : text;
     const designData =
