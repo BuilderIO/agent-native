@@ -470,6 +470,22 @@ describe("chat thread store", () => {
         });
         return { rows: [], rowsAffected: 1 };
       }
+      if (
+        /SELECT 1 FROM chat_threads WHERE id = \? AND updated_at = \?/i.test(
+          sql,
+        )
+      ) {
+        const unchanged =
+          row &&
+          row.id === args[0] &&
+          row.updated_at === args[1] &&
+          row.owner_email.toLowerCase() === String(args[2]).toLowerCase() &&
+          row.thread_data === args[3] &&
+          row.title === args[4] &&
+          row.preview === args[5] &&
+          row.message_count === args[6];
+        return { rows: unchanged ? [{ 1: 1 }] : [], rowsAffected: 0 };
+      }
       if (/SELECT id, owner_email, thread_data, message_count/i.test(sql)) {
         return { rows: [], rowsAffected: 0 };
       }
@@ -1484,6 +1500,43 @@ describe("chat thread store", () => {
     expect(emitChatThreadChangeMock).not.toHaveBeenCalled();
   });
 
+  it("remerges an unchanged snapshot after a concurrent metadata write", async () => {
+    const repository = {
+      headId: userMessage.id,
+      messages: [{ message: userMessage, parentId: null }],
+    };
+    row!.thread_data = JSON.stringify(repository);
+    row!.updated_at = 100;
+    const execute = executeMock.getMockImplementation()!;
+    let raced = false;
+    executeMock.mockImplementation(async (query: any) => {
+      if (!raced && /SELECT 1 FROM chat_threads/.test(query.sql)) {
+        raced = true;
+        row = {
+          ...row!,
+          thread_data: JSON.stringify({
+            ...repository,
+            concurrentMetadata: true,
+          }),
+        };
+      }
+      return execute(query);
+    });
+
+    await updateThreadData(
+      "thread-1",
+      JSON.stringify(repository),
+      row!.title,
+      row!.preview,
+      row!.message_count,
+    );
+
+    expect(JSON.parse(row!.thread_data)).toMatchObject({
+      concurrentMetadata: true,
+    });
+    expect(row!.updated_at).toBe(100);
+  });
+
   it("keeps thread metadata updates out of conversation ordering", async () => {
     const repository = { messages: [{ message: userMessage, parentId: null }] };
     row!.thread_data = JSON.stringify(repository);
@@ -1545,6 +1598,37 @@ describe("chat thread store", () => {
         agentKit: {
           runs: [{ id: "run-1", status: "completed", lastSequence: 2 }],
         },
+      },
+    ],
+    [
+      "active conversation head",
+      {
+        headId: "assistant-1",
+        messages: [
+          { message: userMessage, parentId: null },
+          {
+            message: { ...assistantMessage, id: "assistant-1", createdAt: 1 },
+            parentId: userMessage.id,
+          },
+          {
+            message: { ...assistantMessage, id: "assistant-2", createdAt: 2 },
+            parentId: userMessage.id,
+          },
+        ],
+      },
+      {
+        headId: "assistant-2",
+        messages: [
+          { message: userMessage, parentId: null },
+          {
+            message: { ...assistantMessage, id: "assistant-1", createdAt: 1 },
+            parentId: userMessage.id,
+          },
+          {
+            message: { ...assistantMessage, id: "assistant-2", createdAt: 2 },
+            parentId: userMessage.id,
+          },
+        ],
       },
     ],
   ])(
