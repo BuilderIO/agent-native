@@ -211,13 +211,13 @@ export function AskAgentBar({
 
   const { formatDate } = useFormatters();
   const [attachedIds, setAttachedIds] = useState<string[]>([]);
-  const [staleAccepted, setStaleAccepted] = useState(false);
+  const [staleAcceptedIds, setStaleAcceptedIds] = useState<string[]>([]);
   const attached = buildFrames.filter((frame) =>
     attachedIds.includes(frame.id),
   );
-  const staleFrame = staleAccepted
-    ? undefined
-    : attached.find((frame) => frame.stale);
+  const staleFrame = attached.find(
+    (frame) => frame.stale && !staleAcceptedIds.includes(frame.id),
+  );
   const overlapRoute = attached.find((frame, index) =>
     attached.some((other, i) => i < index && other.route === frame.route),
   )?.route;
@@ -237,6 +237,7 @@ export function AskAgentBar({
 
   const handleSubmit = (text: string) => {
     if (!imageMode && attached.length > 0 && onBuild) {
+      if (staleFrame) return;
       onBuild(text.trim() || attached.map(buildLabel).join("\n"), attached);
       onClose();
       return;
@@ -361,7 +362,9 @@ export function AskAgentBar({
               size="sm"
               variant="ghost"
               color="gray"
-              onClick={() => setStaleAccepted(true)}
+              onClick={() =>
+                setStaleAcceptedIds((ids) => [...ids, staleFrame.id])
+              }
             >
               {t("designEditor.buildChip.buildOnLatest")}
             </Button>

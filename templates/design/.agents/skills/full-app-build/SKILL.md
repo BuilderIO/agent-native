@@ -179,8 +179,9 @@ update on their own.
 
 Frame edits stay on the frame until the user asks to build them. The user
 asks from the selection composer: the message carries the copies' `frameIds`.
-When a copy shows `Code changed`, the message says whether to build on the
-latest app or refresh the copy first. Build is per frame: `build-frame-changes` `{designId, frameIds}` sends that frame's unbuilt
+When a copy shows `Code changed`, the composer holds the send until the user
+picks: building on the latest app sends it as usual; refreshing the copy first
+drops it from the message. Build is per frame: `build-frame-changes` `{designId, frameIds}` sends that frame's unbuilt
 edits to the app's agent in one run and returns the files the run changed
 (`null` means unknown, not none). One Build runs at a time per design.
 `read-build-batch` `{designId}` shows each change as sent (waiting for a
