@@ -31,14 +31,17 @@ const ANON = "anon-1234@agent-native.com";
 
 function routeEvent(
   method: string,
-  { loopback }: { loopback: boolean },
+  {
+    loopback,
+    headers = {},
+  }: { loopback: boolean; headers?: Record<string, string> },
 ): H3Event & { res: { status: number } } {
   const host = loopback ? "127.0.0.1:3000" : "app.example.com";
   return {
     node: {
       req: {
         method,
-        headers: { host },
+        headers: { host, ...headers },
         socket: {
           remoteAddress: loopback ? "127.0.0.1" : "203.0.113.7",
           localAddress: "127.0.0.1",
@@ -47,7 +50,10 @@ function routeEvent(
         },
       },
     },
-    req: new Request(`http://${host}/_agent-native/x`, { method }),
+    req: new Request(`http://${host}/_agent-native/x`, {
+      method,
+      headers: { host, ...headers },
+    }),
     res: { headers: new Headers(), status: 200 },
   } as unknown as H3Event & { res: { status: number } };
 }
@@ -139,6 +145,32 @@ describe("refusesPrivilegedOperation", () => {
       refusesPrivilegedOperation(DEV, routeEvent("POST", { loopback: false })),
     ).toBe(true);
     expect(refusesPrivilegedOperation(DEV, undefined)).toBe(true);
+  });
+
+  it("refuses the AUTH_DISABLED identity on loopback when another site's page sent the request", () => {
+    for (const headers of [
+      { origin: "https://attacker.example", "sec-fetch-site": "cross-site" },
+      { origin: "https://attacker.example" },
+    ]) {
+      expect(
+        refusesPrivilegedOperation(
+          DEV,
+          routeEvent("POST", { loopback: true, headers }),
+        ),
+      ).toBe(true);
+    }
+    expect(
+      refusesPrivilegedOperation(
+        DEV,
+        routeEvent("POST", {
+          loopback: true,
+          headers: {
+            origin: "http://127.0.0.1:3000",
+            "sec-fetch-site": "same-origin",
+          },
+        }),
+      ),
+    ).toBe(false);
   });
 
   it.each([

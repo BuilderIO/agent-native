@@ -62,6 +62,14 @@ describe("framework actions that write credentials or config, or send stored cre
       () => import("../agent/actions/disconnect-t3-code.js"),
     ],
     [
+      "search-t3-code-threads",
+      () => import("../agent/actions/search-t3-code-threads.js"),
+    ],
+    [
+      "get-t3-code-status",
+      () => import("../agent/actions/get-t3-code-status.js"),
+    ],
+    [
       "create-org-service-token",
       () => import("../mcp/actions/create-org-service-token.js"),
     ],

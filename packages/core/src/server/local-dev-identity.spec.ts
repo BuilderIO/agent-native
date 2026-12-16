@@ -9,6 +9,11 @@ vi.mock("./loopback.js", () => ({
   isPublicDevContainer: () => publicDevContainer.value,
 }));
 
+vi.mock("./request-origin.js", () => ({
+  isSameOriginRequest: (event: H3Event) =>
+    (event as { crossSite?: boolean }).crossSite !== true,
+}));
+
 const { runWithRequestContext } = await import("./request-context.js");
 const {
   assertLocalDevCredentialIssuable,
@@ -46,6 +51,19 @@ describe("isLocalDevIdentityEmail", () => {
 });
 
 describe("refusesLocalDevCredential", () => {
+  it("refuses a loopback request another site's page sent", () => {
+    const crossSiteLoopback = {
+      loopback: true,
+      crossSite: true,
+    } as unknown as H3Event;
+    expect(refusesLocalDevCredential("dev@local.test", crossSiteLoopback)).toBe(
+      true,
+    );
+    expect(refusesLocalDevCredential("dev@local.test", loopbackEvent)).toBe(
+      false,
+    );
+  });
+
   it("allows the dev identity on a loopback request", () => {
     expect(refusesLocalDevCredential("dev@local.test", loopbackEvent)).toBe(
       false,

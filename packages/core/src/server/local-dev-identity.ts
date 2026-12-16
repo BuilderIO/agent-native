@@ -10,6 +10,7 @@ import {
   getRequestIsLoopback,
   getRequestRunContext,
 } from "./request-context.js";
+import { isSameOriginRequest } from "./request-origin.js";
 
 /**
  * The identity every request gets under `AUTH_DISABLED`, which is also the
@@ -69,7 +70,17 @@ export function refusesLocalDevCredential(
   if (!isDevEnvironment() || isPublicDevContainer()) return true;
   if (getRequestRunContext()?.isBackgroundWorker === true) return true;
   if (request === "request-context") return !getRequestIsLoopback();
-  return !request || !isLoopbackRequest(request);
+  return !request || !isLocalDevLoopbackRequest(request);
+}
+
+/**
+ * A loopback request that a page on another site could not have sent. The dev
+ * identity rides no cookie, so cookie rules never stop another site's form
+ * from posting to the developer's localhost server: only its origin does. The
+ * CLI and other local tools send no Origin, and pass.
+ */
+export function isLocalDevLoopbackRequest(event: H3Event): boolean {
+  return isLoopbackRequest(event) && isSameOriginRequest(event);
 }
 
 export const LOCAL_DEV_CREDENTIAL_REFUSED_MESSAGE =

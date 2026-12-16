@@ -45,6 +45,10 @@ vi.mock("../server/auth.js", () => ({
   getConfiguredLoginHtml: (...a: any[]) => getConfiguredLoginHtmlMock(...a),
   isLoopbackRequest: (...a: any[]) => isLoopbackRequestMock(...a),
 }));
+vi.mock("../server/request-origin.js", async (importActual) => ({
+  ...(await importActual<typeof import("../server/request-origin.js")>()),
+  isSameOriginRequest: () => true,
+}));
 vi.mock("../server/loopback.js", () => ({
   isLoopbackRequest: (event: { headers?: Record<string, string> }) =>
     isLoopbackRequestMock(event),
