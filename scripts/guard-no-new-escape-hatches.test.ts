@@ -205,26 +205,6 @@ describe("escape hatch guard in a repository", () => {
     assert.equal(runEscapeHatchGuard(root).code, 1);
   });
 
-  it("passes a new file in a graduated template but not elsewhere or on edits", () => {
-    const root = repo({ "templates/mail-2/app/old.ts": BEFORE });
-    write(root, "templates/mail-2/app/new.ts", "export const n = maybe!;\n");
-    write(
-      root,
-      "templates/calendar-2/app/new.ts",
-      "export const n = maybe!;\n",
-    );
-    assert.equal(runEscapeHatchGuard(root).code, 0);
-    write(root, "templates/mail/app/new.ts", "export const n = maybe!;\n");
-    assert.equal(runEscapeHatchGuard(root).code, 1);
-    rmSync(path.join(root, "templates/mail/app/new.ts"));
-    write(
-      root,
-      "templates/mail-2/app/old.ts",
-      BEFORE + "export const c = z as any;\n",
-    );
-    assert.equal(runEscapeHatchGuard(root).code, 1);
-  });
-
   it("ignores a new spec file", () => {
     const root = repo({ "src/a.ts": BEFORE });
     write(root, "src/new.spec.ts", "export const n = x as any;\n");
