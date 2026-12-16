@@ -57,6 +57,7 @@ const KNOWN_CLI_COMMANDS: ReadonlySet<string> = new Set([
   "agent",
   "agents",
   "amplify-stream",
+  "an-vault",
   "app-skill",
   "audit-agent-web",
   "build",

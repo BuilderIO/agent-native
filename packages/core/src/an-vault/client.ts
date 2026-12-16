@@ -1,0 +1,218 @@
+import {
+  createHash,
+  createPrivateKey,
+  createPublicKey,
+  generateKeyPairSync,
+  randomBytes,
+  sign,
+  type KeyObject,
+} from "node:crypto";
+
+export const AN_VAULT_DEFAULT_URL = "https://vault.agent-native.com";
+export const AN_VAULT_DEFAULT_ADMIN_URL =
+  "https://admin.vault.agent-native.com";
+
+/** Ids the vault accepts for apps, orgs and item keys. */
+export const AN_VAULT_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
+
+export interface DeploymentKey {
+  /** Raw 32-byte Ed25519 public key, standard base64: the only half the vault sees. */
+  publicKeyB64: string;
+  /** PKCS#8 DER, standard base64: what goes in the env. */
+  privateKeyB64: string;
+}
+
+export function generateDeploymentKey(): DeploymentKey {
+  const { publicKey, privateKey } = generateKeyPairSync("ed25519");
+  return {
+    publicKeyB64: rawPublicKey(publicKey),
+    privateKeyB64: privateKey
+      .export({ format: "der", type: "pkcs8" })
+      .toString("base64"),
+  };
+}
+
+export function importDeploymentKey(privateKeyB64: string): KeyObject {
+  const key = createPrivateKey({
+    key: Buffer.from(privateKeyB64, "base64"),
+    format: "der",
+    type: "pkcs8",
+  });
+  if (key.asymmetricKeyType !== "ed25519") {
+    throw new Error("The AN Vault deployment key must be an Ed25519 key");
+  }
+  return key;
+}
+
+export function publicKeyOf(privateKeyB64: string): string {
+  return rawPublicKey(createPublicKey(importDeploymentKey(privateKeyB64)));
+}
+
+function rawPublicKey(key: KeyObject): string {
+  const { x } = key.export({ format: "jwk" });
+  if (!x) throw new Error("Ed25519 key export returned no public key");
+  return Buffer.from(x, "base64url").toString("base64");
+}
+
+/** `SHA256:` and the unpadded base64 of the raw key's hash, as the approval page shows it. */
+export function publicKeyFingerprint(publicKeyB64: string): string {
+  const digest = createHash("sha256")
+    .update(Buffer.from(publicKeyB64, "base64"))
+    .digest("base64");
+  return `SHA256:${digest.replace(/=+$/, "")}`;
+}
+
+export interface VaultClaims {
+  subjectId?: string;
+  org?: string;
+  role?: string;
+}
+
+const sha256Hex = (data: string | Uint8Array) =>
+  createHash("sha256").update(data).digest("hex");
+
+/**
+ * Headers for one data-plane request, signed as AN-VAULT-SIG-V1: the method, path and query,
+ * deployment id, timestamp, nonce, body hash, claims header and bearer-token hash, one per line.
+ */
+export function signRequest(input: {
+  deploymentId: string;
+  privateKey: KeyObject;
+  method: string;
+  pathAndQuery: string;
+  body?: string;
+  claims?: VaultClaims;
+  accessToken?: string;
+  now: Date;
+  nonce?: string;
+}): Record<string, string> {
+  const timestamp = String(Math.floor(input.now.getTime() / 1000));
+  const nonce = input.nonce ?? randomBytes(18).toString("base64url");
+  const claims = input.claims
+    ? Buffer.from(JSON.stringify(input.claims), "utf8").toString("base64url")
+    : "";
+  const canonical = [
+    "AN-VAULT-SIG-V1",
+    input.method.toUpperCase(),
+    input.pathAndQuery,
+    input.deploymentId,
+    timestamp,
+    nonce,
+    sha256Hex(input.body ?? ""),
+    claims,
+    input.accessToken ? sha256Hex(input.accessToken) : "",
+  ].join("\n");
+  const headers: Record<string, string> = {
+    "AN-Vault-Deployment": input.deploymentId,
+    "AN-Vault-Timestamp": timestamp,
+    "AN-Vault-Nonce": nonce,
+    "AN-Vault-Signature": sign(
+      null,
+      Buffer.from(canonical, "utf8"),
+      input.privateKey,
+    ).toString("base64url"),
+  };
+  if (claims) headers["AN-Vault-Claims"] = claims;
+  if (input.accessToken) headers.authorization = `Bearer ${input.accessToken}`;
+  return headers;
+}
+
+export class AnVaultError extends Error {
+  constructor(
+    readonly status: number,
+    readonly code: string,
+    message: string,
+  ) {
+    super(message);
+    this.name = "AnVaultError";
+  }
+}
+
+export async function readVaultResponse<T>(response: Response): Promise<T> {
+  const text = await response.text();
+  let json: unknown;
+  try {
+    json = text ? JSON.parse(text) : undefined;
+  } catch {
+    throw new AnVaultError(
+      response.status,
+      "invalid_response",
+      `AN Vault returned HTTP ${response.status} with a body that isn't JSON`,
+    );
+  }
+  if (!response.ok) {
+    const error = (
+      json as { error?: { code?: string; message?: string } } | undefined
+    )?.error;
+    throw new AnVaultError(
+      response.status,
+      error?.code ?? "http_error",
+      error?.message ?? `AN Vault returned HTTP ${response.status}`,
+    );
+  }
+  return json as T;
+}
+
+export interface DeploymentTokens {
+  accessToken: string;
+  accessTokenExpiresAt: string;
+  refreshToken: string;
+  refreshTokenExpiresAt: string;
+}
+
+export interface DeploymentCredential {
+  url: string;
+  deploymentId: string;
+  privateKeyB64: string;
+}
+
+/** Signed calls to the data plane as one deployment. */
+export class DeploymentClient {
+  private readonly privateKey: KeyObject;
+
+  constructor(
+    private readonly credential: DeploymentCredential,
+    private readonly deps: { fetchImpl: typeof fetch; now: () => Date },
+  ) {
+    this.privateKey = importDeploymentKey(credential.privateKeyB64);
+  }
+
+  async request<T>(
+    method: string,
+    path: string,
+    options: {
+      json?: unknown;
+      claims?: VaultClaims;
+      accessToken?: string;
+    } = {},
+  ): Promise<T> {
+    const url = new URL(path, this.credential.url);
+    const signing: Parameters<typeof signRequest>[0] = {
+      deploymentId: this.credential.deploymentId,
+      privateKey: this.privateKey,
+      method,
+      pathAndQuery: url.pathname + url.search,
+      now: this.deps.now(),
+    };
+    if (options.claims) signing.claims = options.claims;
+    if (options.accessToken) signing.accessToken = options.accessToken;
+    const init: RequestInit = { method, signal: AbortSignal.timeout(30_000) };
+    if (options.json !== undefined) {
+      signing.body = JSON.stringify(options.json);
+      init.body = signing.body;
+    }
+    const headers = signRequest(signing);
+    if (init.body !== undefined) headers["content-type"] = "application/json";
+    init.headers = headers;
+    const response = await this.deps.fetchImpl(url, init);
+    return readVaultResponse<T>(response);
+  }
+
+  enroll(code: string): Promise<DeploymentTokens> {
+    return this.request("POST", "/v1/auth/enroll", { json: { code } });
+  }
+
+  refresh(refreshToken: string): Promise<DeploymentTokens> {
+    return this.request("POST", "/v1/auth/refresh", { json: { refreshToken } });
+  }
+}
