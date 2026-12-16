@@ -157,12 +157,12 @@ export function renderEditorCanvasArea({
     canvasContainerRef,
     handleCanvasPointerMove,
     inspectorPopoverOpen,
+    fullAppBuildingEnabled,
     fusionApp,
   } = editorLiveEditsAndPresence;
-  // Only a building or failed app shows a canvas notice; a ready app's
-  // controls are in the top-right app menu.
+  // Only a building or failed app shows a canvas notice.
   const showFusionAppBar = Boolean(
-    id && fusionApp && fusionApp.status !== "ready",
+    fullAppBuildingEnabled && id && fusionApp && fusionApp.status !== "ready",
   );
   const {
     selectedElementAlreadyComponent,
@@ -700,8 +700,9 @@ export function renderEditorCanvasArea({
                   }
                 />
               )}
-            {/* Not behind the full-app lab: it gates creating apps, and an
-                existing app's editor still needs the wake and the notice. */}
+            {/* The lab still gates the notice, messaging, publish and menus.
+                Without it an editor only gets a silent wake on open, so a
+                stopped app's frame loads instead of staying blank. */}
             {id && fusionApp && (
               <FusionAppBanner
                 designId={id}
@@ -709,6 +710,7 @@ export function renderEditorCanvasArea({
                 statusMessage={fusionApp.statusMessage}
                 built={Boolean(fusionApp.previewUrl)}
                 canSync={canEditDesign}
+                quiet={!fullAppBuildingEnabled}
               />
             )}
             {pendingVisualEditPublicationFailed ? (

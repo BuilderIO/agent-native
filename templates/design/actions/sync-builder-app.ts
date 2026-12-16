@@ -12,6 +12,7 @@ import { trackAppRunning } from "../server/lib/app-events.js";
 import "../server/db/index.js";
 import { surfaceFirstPrompt } from "../server/lib/create-design-app-project.js";
 import { mutateDesignData } from "../server/lib/design-data-mutation.js";
+import { isFullAppBuildingEnabled } from "../server/lib/full-app-lab.js";
 import {
   DEFAULT_FUSION_SCREEN_HEIGHT,
   DEFAULT_FUSION_SCREEN_WIDTH,
@@ -75,7 +76,7 @@ export default defineAction({
   }),
   mcpTool: "search",
   // oracle-change(templates/design/actions/sync-builder-app.spec.ts): the wake option it covered was removed, so every sync wakes the container
-  run: async ({ designId, paths }) => {
+  run: async ({ designId, paths }, ctx) => {
     const access = await assertAccess("design", designId, "editor");
     const design = access.resource as typeof schema.designs.$inferSelect;
     const data = parseDesignDataBlob(design.data);
@@ -85,6 +86,23 @@ export default defineAction({
         errorCode: "builder_app_missing",
         statusCode: 412,
       });
+    }
+
+    // Without the lab this only wakes a stopped container. Anything saved or
+    // sent (status, screens, the one-time build prompt) is the lab's, and a
+    // failed wake must look like nothing happened: the frame loads the app
+    // address either way.
+    if (!(await isFullAppBuildingEnabled(ctx))) {
+      if (fusionApp.projectId !== "local") {
+        await withOwnerBuilderAccess(designId, () =>
+          ensureFusionContainer({
+            projectId: fusionApp.projectId,
+            branchName: fusionApp.branchName,
+            timeoutMs: 20_000,
+          }),
+        ).catch(() => undefined);
+      }
+      return { status: "ready" as const, pendingEditCount: 0 };
     }
 
     // A local session's app runs on the user's machine, not in a container.
