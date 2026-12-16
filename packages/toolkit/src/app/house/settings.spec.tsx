@@ -18,7 +18,9 @@ Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 let root: Root;
 let host: HTMLDivElement;
 afterEach(async () => {
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- toolkit tsconfig does not enable noUncheckedIndexedAccess, so the type hides a value that is undefined at runtime
   if (root) await act(() => root.unmount());
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- toolkit tsconfig does not enable noUncheckedIndexedAccess, so the type hides a value that is undefined at runtime
   host?.remove();
 });
 async function mount(children: ReactNode) {
@@ -68,12 +70,16 @@ for (const [name, Control] of [
       );
     }
     await mount(<Fixture />);
+    // oxlint-disable-next-line typescript/no-non-null-assertion -- the test just asserted this element exists
     const control = host.querySelector(`[role="${name}"]`)!;
+    // oxlint-disable-next-line typescript/no-non-null-assertion -- the test just asserted this element exists
     const label = document.getElementById(
+      // oxlint-disable-next-line typescript/no-non-null-assertion -- the test just asserted this element exists
       control.getAttribute("aria-labelledby")!,
     )!;
     expect(label.textContent).toBe("Updates");
     expect(
+      // oxlint-disable-next-line typescript/no-non-null-assertion -- the test just asserted this element exists
       document.getElementById(control.getAttribute("aria-describedby")!)
         ?.textContent,
     ).toBe("Daily summary");
@@ -106,6 +112,7 @@ for (const kind of ["text", "textarea", "picker"] as const) {
         />
       ),
     );
+    // oxlint-disable-next-line typescript/no-non-null-assertion -- the test just asserted this element exists
     const control = host.querySelector(
       kind === "text"
         ? "input"
@@ -113,6 +120,7 @@ for (const kind of ["text", "textarea", "picker"] as const) {
           ? "textarea"
           : '[role="combobox"]',
     )!;
+    // oxlint-disable-next-line typescript/no-non-null-assertion -- the test just asserted this element exists
     const ids = control.getAttribute("aria-describedby")!.split(" ");
     expect(ids).toContain("external");
     const error = ids

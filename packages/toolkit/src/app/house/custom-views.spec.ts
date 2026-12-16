@@ -77,6 +77,7 @@ test("bounds concurrent writes to the last twenty-five views", async () => {
   await Promise.all(views.slice(0, 5).map((view) => store.create(view, now)));
   for (const view of views.slice(5, 25)) await store.create(view, now);
   const last = views[25];
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- toolkit tsconfig does not enable noUncheckedIndexedAccess, so the type hides a value that is undefined at runtime
   if (!last) throw new Error("Expected twenty-six views");
   await store.create(last, now);
   const reads = await Promise.all(

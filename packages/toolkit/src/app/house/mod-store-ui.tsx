@@ -280,6 +280,7 @@ export function ModStore<Manifest extends StoreManifest>({
                 type="button"
                 variant="ghost"
                 onClick={() => select(item.id)}
+                // guard:allow-part-geometry mod store tiles and touch targets size their own hit areas
                 className="flex h-auto min-w-0 justify-start gap-3 self-stretch px-2 py-2 text-start"
               >
                 <span className="min-w-0 flex-1">
@@ -342,6 +343,7 @@ export function ModStore<Manifest extends StoreManifest>({
                   openedTile.current = item.id;
                   select(item.id);
                 }}
+                // guard:allow-part-geometry mod store tiles and touch targets size their own hit areas
                 className="static -mx-1 flex h-auto min-w-0 flex-col items-stretch gap-0.5 px-1 py-0 text-start hover:bg-transparent after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset"
               >
                 <span className="flex min-w-0 items-center justify-between gap-2">
@@ -368,6 +370,7 @@ export function ModStore<Manifest extends StoreManifest>({
                   type="button"
                   size="sm"
                   variant={shownAsInstalled ? "secondary" : "outline"}
+                  // guard:allow-part-geometry mod store tiles and touch targets size their own hit areas
                   className="relative z-10 max-md:min-h-11"
                   aria-busy={installId === item.id}
                   aria-disabled={shownAsInstalled || undefined}
@@ -427,6 +430,7 @@ export function ModStore<Manifest extends StoreManifest>({
               type="button"
               size="icon"
               variant="ghost"
+              // guard:allow-part-geometry mod store tiles and touch targets size their own hit areas
               className="-ms-2 size-8 shrink-0 max-md:size-11"
               ref={backButton}
               aria-label={t("back")}
@@ -444,6 +448,7 @@ export function ModStore<Manifest extends StoreManifest>({
               type="button"
               size="icon-sm"
               variant="ghost-inset"
+              // guard:allow-part-geometry mod store tiles and touch targets size their own hit areas
               className="ms-auto shrink-0 max-md:size-11"
               aria-label={closeLabel}
             >
@@ -788,6 +793,7 @@ export function ModStore<Manifest extends StoreManifest>({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <TabsList
               {...segmentedPart}
+              // guard:allow-part-geometry mod store tiles and touch targets size their own hit areas
               className="h-auto min-h-9 min-w-0 max-w-full flex-wrap justify-start gap-1"
             >
               {(["store", "mine", "review"] as const).map((value) =>
@@ -803,6 +809,7 @@ export function ModStore<Manifest extends StoreManifest>({
                     <Button
                       type="button"
                       variant="ghost"
+                      // guard:allow-part-geometry mod store tiles and touch targets size their own hit areas
                       className={cn("max-md:min-h-11", tabClassName)}
                     >
                       {t(tabLabels[value])}

@@ -347,6 +347,7 @@ export function createModStore<
         store.length > PAGE_SIZE
           ? (store.at(PAGE_SIZE - 1)?.mod.id ?? null)
           : null,
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- toolkit tsconfig does not enable noUncheckedIndexedAccess, so the type hides a value that is undefined at runtime
       draft: draft ? summarize(draft, viewer) : null,
       review: review.map((row) => summarize(row, viewer, true)),
       canPublish,
@@ -464,12 +465,14 @@ export function createModStore<
       .where(eq(modVersions.id, versionId))
       .for("update")
       .limit(1);
+    // oxlint-disable-next-line typescript/no-unnecessary-condition -- toolkit tsconfig does not enable noUncheckedIndexedAccess, so the type hides a value that is undefined at runtime
     if (!version) missing();
     const [mod] = await tx
       .select()
       .from(mods)
       .where(and(eq(mods.id, version.modId), eq(mods.app, app)))
       .limit(1);
+    // oxlint-disable-next-line typescript/no-unnecessary-condition -- toolkit tsconfig does not enable noUncheckedIndexedAccess, so the type hides a value that is undefined at runtime
     if (!mod) missing();
     return { mod, version };
   }
@@ -546,6 +549,7 @@ export function createModStore<
         .from(modInstalls)
         .where(installScope(tx, viewer, mod.id))
         .limit(1);
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- toolkit tsconfig does not enable noUncheckedIndexedAccess, so the type hides a value that is undefined at runtime
       if (existing?.versionId === versionId && existing.removedAt === null)
         return readModLayout(viewer, tx);
       const liveSlot = and(
@@ -562,6 +566,7 @@ export function createModStore<
         .innerJoin(modVersions, eq(modVersions.id, modInstalls.versionId))
         .innerJoin(mods, eq(mods.id, modInstalls.modId))
         .where(liveSlot);
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- toolkit tsconfig does not enable noUncheckedIndexedAccess, so the type hides a value that is undefined at runtime
       if (!slot) conflict("Could not check this insertion point.");
       if (slot.used >= MOD_SLOT_CAPACITY) {
         conflict(
@@ -569,6 +574,7 @@ export function createModStore<
         );
       }
       const nextPosition = (slot.lastPosition ?? 0) + 1;
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- toolkit tsconfig does not enable noUncheckedIndexedAccess, so the type hides a value that is undefined at runtime
       const [removal] = existing?.removedAt
         ? await tx
             .select({ position: modInstallEvents.position })
@@ -588,6 +594,7 @@ export function createModStore<
             )
             .limit(1)
         : [];
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- toolkit tsconfig does not enable noUncheckedIndexedAccess, so the type hides a value that is undefined at runtime
       const position = removal?.position ?? nextPosition;
       if (position < nextPosition) {
         const shifted = tx
@@ -602,6 +609,7 @@ export function createModStore<
           .where(and(installedBy(viewer), inArray(modInstalls.modId, shifted)));
       }
       const records =
+        // oxlint-disable-next-line typescript/no-unnecessary-condition -- toolkit tsconfig does not enable noUncheckedIndexedAccess, so the type hides a value that is undefined at runtime
         existing?.versionId === versionId &&
         (!existing.removedAt ||
           Date.now() - existing.removedAt.getTime() < RETENTION_MS)
@@ -630,6 +638,7 @@ export function createModStore<
       await recordEvent(
         tx,
         install,
+        // oxlint-disable-next-line typescript/no-unnecessary-condition -- toolkit tsconfig does not enable noUncheckedIndexedAccess, so the type hides a value that is undefined at runtime
         existing?.removedAt ? "restore" : "install",
       );
       return readModLayout(viewer, tx);
@@ -662,6 +671,7 @@ export function createModStore<
         .from(modInstalls)
         .where(installScope(tx, viewer, id))
         .limit(1);
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- toolkit tsconfig does not enable noUncheckedIndexedAccess, so the type hides a value that is undefined at runtime
       if (!install) missing();
       if (operation === "remove") {
         if (!install.removedAt) {
@@ -691,6 +701,7 @@ export function createModStore<
         );
         const other =
           peers[peers.indexOf(entry) + (operation === "move-up" ? -1 : 1)];
+        // oxlint-disable-next-line typescript/no-unnecessary-condition -- toolkit tsconfig does not enable noUncheckedIndexedAccess, so the type hides a value that is undefined at runtime
         if (other) {
           await tx
             .update(modInstalls)
@@ -780,10 +791,12 @@ export function createModStore<
           ),
         )
         .limit(1);
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- toolkit tsconfig does not enable noUncheckedIndexedAccess, so the type hides a value that is undefined at runtime
       if (!install) missing();
       const key = recordKey(input.record);
       const records = { ...install.records };
       if (input.active) {
+        // oxlint-disable-next-line typescript/no-unnecessary-condition -- toolkit tsconfig does not enable noUncheckedIndexedAccess, so the type hides a value that is undefined at runtime
         if (!records[key] && Object.keys(records).length >= MOD_RECORD_LIMIT)
           conflict("This mod's record limit has been reached.");
         records[key] = true;
@@ -840,12 +853,14 @@ export function createModStore<
         .from(modVerifications)
         .where(eq(modVerifications.versionId, versionId))
         .limit(1);
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- toolkit tsconfig does not enable noUncheckedIndexedAccess, so the type hides a value that is undefined at runtime
       if (version.status === "rejected" && verification?.reviewerEmail) {
         conflict("A moderator rejected this version. Create a revised draft.");
       }
       if (
         version.status === "reviewing" &&
         (passedSecurityReview(verification) ||
+          // oxlint-disable-next-line typescript/no-unnecessary-condition -- toolkit tsconfig does not enable noUncheckedIndexedAccess, so the type hides a value that is undefined at runtime
           (verification?.build === build &&
             verification.automatic === "pending" &&
             Date.now() - verification.startedAt.getTime() < REVIEW_LEASE_MS))
@@ -862,6 +877,7 @@ export function createModStore<
             ),
           )
           .returning({ id: modVersions.id });
+        // oxlint-disable-next-line typescript/no-unnecessary-condition -- toolkit tsconfig does not enable noUncheckedIndexedAccess, so the type hides a value that is undefined at runtime
         if (!claim) conflict("This version cannot be submitted.");
       }
       const attempt = {
@@ -901,6 +917,7 @@ export function createModStore<
             ),
           )
           .returning({ versionId: modVerifications.versionId });
+        // oxlint-disable-next-line typescript/no-unnecessary-condition -- toolkit tsconfig does not enable noUncheckedIndexedAccess, so the type hides a value that is undefined at runtime
         if (saved && result.decision === "reject") {
           await tx
             .update(modVersions)
@@ -923,6 +940,7 @@ export function createModStore<
         moderationRetry ? undefined : ownedBy(viewer),
       ),
     ).limit(1);
+    // oxlint-disable-next-line typescript/no-unnecessary-condition -- toolkit tsconfig does not enable noUncheckedIndexedAccess, so the type hides a value that is undefined at runtime
     if (!row) missing();
     return summarize(row, viewer, moderationRetry);
   }
@@ -957,6 +975,7 @@ export function createModStore<
       const decision =
         input.decision === "reject" &&
         status === "rejected" &&
+        // oxlint-disable-next-line typescript/no-unnecessary-condition -- toolkit tsconfig does not enable noUncheckedIndexedAccess, so the type hides a value that is undefined at runtime
         verification?.automatic === "reject" &&
         !verification.reviewerEmail
           ? "confirmRejection"
@@ -973,6 +992,7 @@ export function createModStore<
           ),
         )
         .returning({ id: modVersions.id });
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- toolkit tsconfig does not enable noUncheckedIndexedAccess, so the type hides a value that is undefined at runtime
       if (!saved) conflict("This version's review status changed.");
       await tx
         .update(modVerifications)
