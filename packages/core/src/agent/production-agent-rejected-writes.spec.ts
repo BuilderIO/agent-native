@@ -1,4 +1,12 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi,
+} from "vitest";
 import { z } from "zod";
 
 const currentTurnEvents = vi.hoisted(() =>
@@ -191,6 +199,9 @@ function patchAction(written: string[]) {
 beforeEach(() => {
   vi.clearAllMocks();
   currentTurnEvents.mockResolvedValue([]);
+  // web-request with ${keys.NAME} placeholders needs a signed-in caller.
+  vi.stubEnv("AGENT_USER_EMAIL", "owner@example.com");
+  onTestFinished(() => vi.unstubAllEnvs());
 });
 
 describe("web-request write outcomes", () => {

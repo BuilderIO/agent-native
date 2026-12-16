@@ -346,11 +346,7 @@ import {
   reconcileStaleAgentTeamRuns,
   reconcileAgentTeamRunsForOwner,
 } from "./agent-teams.js";
-import {
-  getSession,
-  isLoopbackRequest,
-  registerAuthPublicPaths,
-} from "./auth.js";
+import { getSession, registerAuthPublicPaths } from "./auth.js";
 import { captureError } from "./capture-error.js";
 import { chatTitleRequestFromBody, generateChatTitle } from "./chat-title.js";
 import type { CliWrapperFlags } from "./cli-wrapper-flags.js";
@@ -369,6 +365,7 @@ import { getOrigin } from "./google-oauth.js";
 import { readBody } from "./h3-helpers.js";
 import { loadHostedHarnessConfig } from "./hosted-harness-policy.js";
 import { startIntervalJob } from "./interval-job.js";
+import { isLocalDevLoopbackRequest } from "./local-dev-identity.js";
 import {
   isDirectLoopbackRequest,
   isLoopbackTrustedEnvironment,
@@ -659,6 +656,7 @@ import {
   parseSkillFrontmatter,
 } from "./agent-chat/skill-frontmatter.js";
 import { authorizeSweepTrigger } from "./agent-chat/sweep-trigger-auth.js";
+import { privilegedSessionRefusal } from "./privileged-operation.js";
 import { shouldDisableInProcessSweeps } from "./sweep-runtime.js";
 
 export { loadResourcesForPrompt };
@@ -6448,7 +6446,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               ? { orgScope: "personal" as const }
               : {}),
             requestOrigin: getForwardedRequestOrigin(event),
-            isLoopbackRequest: isLoopbackRequest(event),
+            isLoopbackRequest: isLocalDevLoopbackRequest(event),
             isDirectLoopbackRequest: isDirectLoopbackRequest(event),
           },
           async () => {
@@ -6545,6 +6543,8 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
             setResponseStatus(event, 405);
             return { error: "Method not allowed" };
           }
+          const privilegedRefusal = await privilegedSessionRefusal(event);
+          if (privilegedRefusal) return privilegedRefusal;
 
           const ctx = await resolveModelDefaultsContext(event);
           if (ctx.ok === false) {
@@ -6623,7 +6623,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                   ? { orgScope: "personal" as const }
                   : {}),
                 requestOrigin: getForwardedRequestOrigin(event),
-                isLoopbackRequest: isLoopbackRequest(event),
+                isLoopbackRequest: isLocalDevLoopbackRequest(event),
                 isDirectLoopbackRequest: isDirectLoopbackRequest(event),
               },
               () => listChatGPTSubscriptionModels(ctx.userEmail),
@@ -6674,6 +6674,8 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
             setResponseStatus(event, 405);
             return { error: "Method not allowed" };
           }
+          const privilegedRefusal = await privilegedSessionRefusal(event);
+          if (privilegedRefusal) return privilegedRefusal;
 
           const body = await readBody(event);
           const { key, provider: rawProvider } = body as {
@@ -7504,7 +7506,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               : {}),
             ...orgScope,
             requestOrigin: getForwardedRequestOrigin(event),
-            isLoopbackRequest: isLoopbackRequest(event),
+            isLoopbackRequest: isLocalDevLoopbackRequest(event),
             isDirectLoopbackRequest: isDirectLoopbackRequest(event),
           };
           await runWithRequestContext(titleRequestContext, () =>
@@ -9079,7 +9081,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                     userEmail: owner,
                     ...orgScope,
                     requestOrigin: getForwardedRequestOrigin(event),
-                    isLoopbackRequest: isLoopbackRequest(event),
+                    isLoopbackRequest: isLocalDevLoopbackRequest(event),
                     isDirectLoopbackRequest: isDirectLoopbackRequest(event),
                   },
                   () => requireAgentChatAiSetup(),
