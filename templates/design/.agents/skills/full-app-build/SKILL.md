@@ -189,13 +189,15 @@ edits to the app's agent in one run and returns the files the run changed
 `read-build-batch` `{designId}` shows each change as sent (waiting for a
 refresh), landed or missed. A change counts as landed only when the refreshed
 capture shows its inline value or text. Missed changes, and changes from a run
-that timed out or couldn't be confirmed, stay on the frame as unbuilt edits, to
-build again or drop.
+that timed out or couldn't be confirmed, stay on the frame as unbuilt edits.
+A timed-out run may still be applying them, so check the running app before
+building them again; build again only what it doesn't show.
 
 By default, a sync follows these leans:
 
-- Code to frame: refresh makes a new copy with the code's version; the old
-  copy keeps the user's frame edits.
+- Code to frame: a refresh after a build replaces the copy in place with the
+  code's version and puts its unbuilt edits back on top. A refresh of a copy
+  that shows `Code changed` makes a new copy and keeps the old one next to it.
 - Frame to code: the frame wins for what the user edited; code wins
   elsewhere.
 
