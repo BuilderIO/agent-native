@@ -1661,7 +1661,8 @@ export default {
       locked: "This is the live app. It can't be edited.",
       makeCopy: "Make a copy",
       inspectorTitle: "Live · {{route}}",
-      inspectorBody: "The running app. It updates whenever the app changes. Click through it in Interact; it can't be edited.",
+      inspectorBody:
+        "The running app. It updates whenever the app changes. Click through it in Interact; it can't be edited.",
       built: "Built {{name}} into {{route}}",
       copyOf: "Copy of {{route}}",
       made: "Made",
@@ -1676,7 +1677,8 @@ export default {
       places_one: "{{count}} place",
       places_other: "{{count}} places",
       overlap: "Both change {{route}}. The agent will combine them.",
-      stale: "This copy is based on {{route}} from {{time}}. The app has changed since.",
+      stale:
+        "This copy is based on {{route}} from {{time}}. The app has changed since.",
       buildOnLatest: "Build on latest",
       refreshFirst: "Refresh copy first",
       send: "Send",

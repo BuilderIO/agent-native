@@ -1759,7 +1759,8 @@ export default {
       locked: "Das ist die Live-App. Sie kann nicht bearbeitet werden.",
       makeCopy: "Kopie erstellen",
       inspectorTitle: "Live · {{route}}",
-      inspectorBody: "Die laufende App. Sie aktualisiert sich, sobald sich die App ändert. Klick dich im Interaktionsmodus durch; bearbeiten lässt sie sich nicht.",
+      inspectorBody:
+        "Die laufende App. Sie aktualisiert sich, sobald sich die App ändert. Klick dich im Interaktionsmodus durch; bearbeiten lässt sie sich nicht.",
       built: "{{name}} in {{route}} gebaut",
       copyOf: "Kopie von {{route}}",
       made: "Erstellt",
@@ -1774,7 +1775,8 @@ export default {
       places_one: "{{count}} Stelle",
       places_other: "{{count}} Stellen",
       overlap: "Beide ändern {{route}}. Der Agent führt sie zusammen.",
-      stale: "Diese Kopie basiert auf {{route}} vom {{time}}. Die App hat sich seitdem geändert.",
+      stale:
+        "Diese Kopie basiert auf {{route}} vom {{time}}. Die App hat sich seitdem geändert.",
       buildOnLatest: "Auf neuestem Stand bauen",
       refreshFirst: "Erst Kopie aktualisieren",
       send: "Senden",

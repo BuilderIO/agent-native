@@ -1679,7 +1679,8 @@ export default {
       locked: "这是实时应用，无法编辑。",
       makeCopy: "创建副本",
       inspectorTitle: "实时 · {{route}}",
-      inspectorBody: "正在运行的应用。应用每次变更时都会更新。可在交互模式中操作，但无法编辑。",
+      inspectorBody:
+        "正在运行的应用。应用每次变更时都会更新。可在交互模式中操作，但无法编辑。",
       built: "已将 {{name}} 构建到 {{route}}",
       copyOf: "{{route}} 的副本",
       made: "创建于",

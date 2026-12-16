@@ -1739,7 +1739,8 @@ export default {
       locked: "これはライブアプリです。編集できません。",
       makeCopy: "コピーを作成",
       inspectorTitle: "ライブ · {{route}}",
-      inspectorBody: "実行中のアプリです。アプリが変わるたびに更新されます。インタラクトで操作できますが、編集はできません。",
+      inspectorBody:
+        "実行中のアプリです。アプリが変わるたびに更新されます。インタラクトで操作できますが、編集はできません。",
       built: "{{name}} を {{route}} にビルドしました",
       copyOf: "{{route}} のコピー",
       made: "作成日時",
@@ -1752,7 +1753,8 @@ export default {
       label: "{{name}} をビルド · {{detail}}",
       places_other: "{{count}} か所",
       overlap: "どちらも {{route}} を変更します。エージェントがまとめます。",
-      stale: "このコピーは {{time}} 時点の {{route}} に基づいています。その後アプリが変更されました。",
+      stale:
+        "このコピーは {{time}} 時点の {{route}} に基づいています。その後アプリが変更されました。",
       buildOnLatest: "最新版にビルド",
       refreshFirst: "先にコピーを更新",
       send: "送信",

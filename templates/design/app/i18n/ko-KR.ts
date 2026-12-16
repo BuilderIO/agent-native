@@ -1719,7 +1719,8 @@ export default {
       locked: "라이브 앱입니다. 편집할 수 없습니다.",
       makeCopy: "사본 만들기",
       inspectorTitle: "라이브 · {{route}}",
-      inspectorBody: "실행 중인 앱입니다. 앱이 바뀔 때마다 업데이트됩니다. 인터랙트에서 둘러볼 수 있지만 편집할 수는 없습니다.",
+      inspectorBody:
+        "실행 중인 앱입니다. 앱이 바뀔 때마다 업데이트됩니다. 인터랙트에서 둘러볼 수 있지만 편집할 수는 없습니다.",
       built: "{{name}}을(를) {{route}}에 빌드했습니다",
       copyOf: "{{route}}의 사본",
       made: "생성",
@@ -1732,7 +1733,8 @@ export default {
       label: "{{name}} 빌드 · {{detail}}",
       places_other: "{{count}}곳",
       overlap: "둘 다 {{route}}을(를) 변경합니다. 에이전트가 합칩니다.",
-      stale: "이 사본은 {{time}}의 {{route}}을(를) 기반으로 합니다. 그 이후 앱이 바뀌었습니다.",
+      stale:
+        "이 사본은 {{time}}의 {{route}}을(를) 기반으로 합니다. 그 이후 앱이 바뀌었습니다.",
       buildOnLatest: "최신 버전에 빌드",
       refreshFirst: "먼저 사본 새로 고침",
       send: "보내기",

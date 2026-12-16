@@ -1747,7 +1747,8 @@ export default {
       locked: "Este é o app ao vivo. Ele não pode ser editado.",
       makeCopy: "Fazer uma cópia",
       inspectorTitle: "Ao vivo · {{route}}",
-      inspectorBody: "O app em execução. Ele se atualiza sempre que o app muda. Navegue por ele em Interagir; ele não pode ser editado.",
+      inspectorBody:
+        "O app em execução. Ele se atualiza sempre que o app muda. Navegue por ele em Interagir; ele não pode ser editado.",
       built: "{{name}} construído em {{route}}",
       copyOf: "Cópia de {{route}}",
       made: "Criada",
@@ -1764,7 +1765,8 @@ export default {
       places_many: "{{count}} lugares",
       places_other: "{{count}} lugares",
       overlap: "Ambos alteram {{route}}. O agente vai combiná-los.",
-      stale: "Esta cópia é baseada em {{route}} de {{time}}. O app mudou desde então.",
+      stale:
+        "Esta cópia é baseada em {{route}} de {{time}}. O app mudou desde então.",
       buildOnLatest: "Construir sobre o mais recente",
       refreshFirst: "Atualizar a cópia primeiro",
       send: "Enviar",

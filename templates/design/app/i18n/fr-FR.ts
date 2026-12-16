@@ -1760,7 +1760,8 @@ export default {
       locked: "C'est l'app en direct. Elle ne peut pas être modifiée.",
       makeCopy: "Faire une copie",
       inspectorTitle: "En direct · {{route}}",
-      inspectorBody: "L'app en cours d'exécution. Elle se met à jour à chaque changement de l'app. Parcourez-la dans Interagir ; elle ne peut pas être modifiée.",
+      inspectorBody:
+        "L'app en cours d'exécution. Elle se met à jour à chaque changement de l'app. Parcourez-la dans Interagir ; elle ne peut pas être modifiée.",
       built: "{{name}} construit dans {{route}}",
       copyOf: "Copie de {{route}}",
       made: "Créée",
@@ -1777,7 +1778,8 @@ export default {
       places_many: "{{count}} endroits",
       places_other: "{{count}} endroits",
       overlap: "Les deux modifient {{route}}. L'agent les combinera.",
-      stale: "Cette copie est basée sur {{route}} du {{time}}. L'app a changé depuis.",
+      stale:
+        "Cette copie est basée sur {{route}} du {{time}}. L'app a changé depuis.",
       buildOnLatest: "Construire sur la dernière version",
       refreshFirst: "Actualiser la copie d'abord",
       send: "Envoyer",

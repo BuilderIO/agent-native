@@ -1754,7 +1754,8 @@ export default {
       locked: "Esta es la app en vivo. No se puede editar.",
       makeCopy: "Hacer una copia",
       inspectorTitle: "En vivo · {{route}}",
-      inspectorBody: "La app en ejecución. Se actualiza cada vez que cambia la app. Navégala en Interactuar; no se puede editar.",
+      inspectorBody:
+        "La app en ejecución. Se actualiza cada vez que cambia la app. Navégala en Interactuar; no se puede editar.",
       built: "{{name}} compilado en {{route}}",
       copyOf: "Copia de {{route}}",
       made: "Creada",
@@ -1771,7 +1772,8 @@ export default {
       places_many: "{{count}} lugares",
       places_other: "{{count}} lugares",
       overlap: "Ambos cambian {{route}}. El agente los combinará.",
-      stale: "Esta copia se basa en {{route}} de {{time}}. La app ha cambiado desde entonces.",
+      stale:
+        "Esta copia se basa en {{route}} de {{time}}. La app ha cambiado desde entonces.",
       buildOnLatest: "Compilar sobre lo último",
       refreshFirst: "Actualizar la copia primero",
       send: "Enviar",
