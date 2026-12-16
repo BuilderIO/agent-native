@@ -324,7 +324,6 @@
 }
 
 @media (pointer: coarse) and (min-width: 768px) and (max-width: 1280px) {
-
   .mail-density-list {
     padding-top: 7.5px;
   }
@@ -348,7 +347,6 @@
 }
 
 @media (pointer: coarse) and (768px <= width < 1200px) {
-
   html:root
     .mail-density-list
     .mail-row-shell[data-mail-thread-id][data-mail-thread-id][data-mail-thread-id][data-mail-thread-id][data-mail-thread-id]

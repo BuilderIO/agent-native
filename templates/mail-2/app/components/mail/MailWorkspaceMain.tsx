@@ -1,5 +1,5 @@
-import { useHousePart, useIsHouseSkin } from "@agent-native/toolkit/app/house";
 import { useT } from "@agent-native/core/client/i18n";
+import { useHousePart, useIsHouseSkin } from "@agent-native/toolkit/app/house";
 import { IconArrowLeft, IconX } from "@tabler/icons-react";
 import {
   lazy,

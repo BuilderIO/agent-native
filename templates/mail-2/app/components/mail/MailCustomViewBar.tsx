@@ -1,5 +1,5 @@
-import { CustomViewChip } from "@agent-native/toolkit/app/house/custom-view-ui";
 import { useT } from "@agent-native/core/client/i18n";
+import { CustomViewChip } from "@agent-native/toolkit/app/house/custom-view-ui";
 
 import "@agent-native/toolkit/app/house/custom-view-ui.css";
 import type { MailCustomViewState } from "./use-mail-custom-view";

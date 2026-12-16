@@ -1,10 +1,3 @@
-import {
-  useHouseAppRoot,
-  useHousePart,
-  useHousePortalSurface,
-  useIsHouseSkin,
-} from "@agent-native/toolkit/app/house";
-import { isInlineEmbed } from "@agent-native/toolkit/app/house/inline-embed";
 import { sendToAgentChat } from "@agent-native/core/client/agent-chat";
 import {
   actionErrorCode,
@@ -15,6 +8,13 @@ import {
 import { useT } from "@agent-native/core/client/i18n";
 import { settingsPagePath } from "@agent-native/core/client/use-settings-shortcut";
 import { readConnectionOAuthCallbackError } from "@agent-native/core/connections/oauth-callback-error";
+import {
+  useHouseAppRoot,
+  useHousePart,
+  useHousePortalSurface,
+  useIsHouseSkin,
+} from "@agent-native/toolkit/app/house";
+import { isInlineEmbed } from "@agent-native/toolkit/app/house/inline-embed";
 import { LazyChunkErrorBoundary } from "@agent-native/toolkit/app/shared/LazyChunkErrorBoundary";
 
 import "./command-palette/palette-results.css";

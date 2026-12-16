@@ -1,8 +1,3 @@
-import {
-  housePartProps,
-  useHousePart,
-  useIsHouseSkin,
-} from "@agent-native/toolkit/app/house";
 import { useT } from "@agent-native/core/client/i18n";
 import {
   AppSidebar,
@@ -10,6 +5,11 @@ import {
   AppSidebarHeader,
   useAppSidebar,
 } from "@agent-native/toolkit/app-shell";
+import {
+  housePartProps,
+  useHousePart,
+  useIsHouseSkin,
+} from "@agent-native/toolkit/app/house";
 import { AppSidebar as WorkspaceSidebar } from "@agent-native/toolkit/app/shared/AppSidebar";
 import {
   IconArrowLeft,

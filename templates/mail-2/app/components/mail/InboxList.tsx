@@ -1,11 +1,14 @@
-import { housePartProps, useIsHouseSkin } from "@agent-native/toolkit/app/house";
+import { callAction } from "@agent-native/core/client/hooks";
+import { useFormatters, useT } from "@agent-native/core/client/i18n";
+import {
+  housePartProps,
+  useIsHouseSkin,
+} from "@agent-native/toolkit/app/house";
 import {
   pointState,
   usePointScroll,
 } from "@agent-native/toolkit/app/house/custom-view-ui";
 import { useModsOn } from "@agent-native/toolkit/app/house/mods-provider";
-import { callAction } from "@agent-native/core/client/hooks";
-import { useFormatters, useT } from "@agent-native/core/client/i18n";
 import { LazyChunkErrorBoundary } from "@agent-native/toolkit/app/shared/LazyChunkErrorBoundary";
 import { LazyChunkRetryFallback } from "@agent-native/toolkit/app/shared/LazyChunkRetryFallback";
 import { FALLBACK_READER_LOCALE } from "@agent-native/toolkit/app/shared/reader-locale";
@@ -362,7 +365,8 @@ export interface InboxListProps {
 }
 
 const sameYearDateFormats = new Map<string, Intl.DateTimeFormat>();
-const desktopInboxRowStyles = "\n  @media (min-width: 1200px) and (max-resolution: 1dppx) {\n  }\n";
+const desktopInboxRowStyles =
+  "\n  @media (min-width: 1200px) and (max-resolution: 1dppx) {\n  }\n";
 const THREAD_LIST_HEADER_HEIGHT = 32 + 20 + 24;
 const THREAD_LIST_ITEM_HEIGHT = 36;
 function originalMountedRowCount() {
@@ -2163,7 +2167,6 @@ export function InboxList({
               },
               primaryTimeZone,
             ),
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- dayKey stands in for the clock read inside
     [
       formatDateInZone,
       locale,

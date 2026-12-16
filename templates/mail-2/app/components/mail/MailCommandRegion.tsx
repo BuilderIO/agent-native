@@ -1,9 +1,9 @@
-import { useIsHouseSkin } from "@agent-native/toolkit/app/house";
-import { useModsPinnedOff } from "@agent-native/toolkit/app/house/mods-provider";
 import { appBasePath } from "@agent-native/core/client/api-path";
 import { useSession } from "@agent-native/core/client/hooks";
 import { openSettingsPage } from "@agent-native/core/client/use-settings-shortcut";
 import { docsUrl } from "@agent-native/core/shared/docs-url";
+import { useIsHouseSkin } from "@agent-native/toolkit/app/house";
+import { useModsPinnedOff } from "@agent-native/toolkit/app/house/mods-provider";
 import { writeClipboardText } from "@agent-native/toolkit/clipboard";
 import {
   IconAlertOctagon,

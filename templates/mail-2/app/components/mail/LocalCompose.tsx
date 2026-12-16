@@ -1,9 +1,9 @@
+import { useLocale, useT } from "@agent-native/core/client/i18n";
 import {
   useHousePart,
   useHousePortalSurface,
   useIsHouseSkin,
 } from "@agent-native/toolkit/app/house";
-import { useLocale, useT } from "@agent-native/core/client/i18n";
 import { writeClipboardText } from "@agent-native/toolkit/clipboard";
 import {
   IconArrowBackUpDouble,

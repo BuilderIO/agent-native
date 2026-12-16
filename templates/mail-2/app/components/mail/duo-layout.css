@@ -510,10 +510,7 @@
     display: none;
   }
 
-  .mail-workspace:where(
-      [data-floating-mail-shell],
-      :root *
-    )
+  .mail-workspace:where([data-floating-mail-shell], :root *)
     .mail-thread-detail-region
     .mail-thread-detail-back
     > button {
@@ -525,10 +522,7 @@
     z-index: 4;
   }
 
-  .mail-workspace:where(
-      [data-floating-mail-shell],
-      :root *
-    )
+  .mail-workspace:where([data-floating-mail-shell], :root *)
     .mail-thread-pane
     .mail-thread-toolbar {
     position: absolute;
@@ -540,16 +534,10 @@
     gap: 2px;
   }
 
-  .mail-workspace:where(
-      [data-floating-mail-shell],
-      :root *
-    )
+  .mail-workspace:where([data-floating-mail-shell], :root *)
     .mail-thread-pane
     .mail-thread-toolbar-button,
-      .mail-workspace:where(
-      [data-floating-mail-shell],
-      :root *
-    )
+  .mail-workspace:where([data-floating-mail-shell], :root *)
     .mail-thread-pane
     .mail-thread-toolbar-nav-button {
     width: 34px;
@@ -558,10 +546,7 @@
     border-radius: 8px;
   }
 
-  .mail-workspace:where(
-      [data-floating-mail-shell],
-      :root *
-    )
+  .mail-workspace:where([data-floating-mail-shell], :root *)
     .mail-thread-pane
     .mail-thread-toolbar-nav {
     margin-top: 0;

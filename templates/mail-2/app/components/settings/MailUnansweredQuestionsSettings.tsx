@@ -1,7 +1,7 @@
-import { useModsOn } from "@agent-native/toolkit/app/house/mods-provider";
 import { useFeatureFlagState } from "@agent-native/core/client/feature-flags";
 import { callAction } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
+import { useModsOn } from "@agent-native/toolkit/app/house/mods-provider";
 import { useQueryClient } from "@tanstack/react-query";
 import { useId, useState } from "react";
 
@@ -38,10 +38,7 @@ export function MailUnansweredQuestionsSettings() {
   }
 
   return (
-    <div
-      className="space-y-2"
-      data-testid="mail-unanswered-questions-settings"
-    >
+    <div className="space-y-2" data-testid="mail-unanswered-questions-settings">
       <div className="flex items-center justify-between gap-4 border-b border-border/60 py-2">
         <div className="space-y-0.5">
           <label id={labelId} className="text-sm font-medium">

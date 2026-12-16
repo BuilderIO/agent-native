@@ -1,6 +1,9 @@
-import { housePartProps, useIsHouseSkin } from "@agent-native/toolkit/app/house";
 import { useDelayedLoading } from "@agent-native/core/client/hooks";
 import { useLocale, useT } from "@agent-native/core/client/i18n";
+import {
+  housePartProps,
+  useIsHouseSkin,
+} from "@agent-native/toolkit/app/house";
 import { LazyChunkErrorBoundary } from "@agent-native/toolkit/app/shared/LazyChunkErrorBoundary";
 import { LazyChunkRetryFallback } from "@agent-native/toolkit/app/shared/LazyChunkRetryFallback";
 import { writeClipboardText } from "@agent-native/toolkit/clipboard";

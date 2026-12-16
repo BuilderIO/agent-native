@@ -4,7 +4,8 @@ import { registerKeyHandler } from "../../lib/key-dispatcher";
 import { Button } from "../ui/button";
 import { MailNotification } from "./MailNotification";
 
-const markDoneNoticeStyles = "\n  @media (min-width: 768px) and (pointer: fine) {\n  }\n\n  @media (pointer: coarse) and (max-width: 700px) and (orientation: portrait) {\n  }\n";
+const markDoneNoticeStyles =
+  "\n  @media (min-width: 768px) and (pointer: fine) {\n  }\n\n  @media (pointer: coarse) and (max-width: 700px) and (orientation: portrait) {\n  }\n";
 
 export function ArchiveUndoNotification({
   title,

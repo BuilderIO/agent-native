@@ -1,10 +1,10 @@
+import { callAction, useActionQuery } from "@agent-native/core/client/hooks";
+import { useT } from "@agent-native/core/client/i18n";
 import {
   customViewIdSchema,
   customViewItemIds,
   type CustomViewSection,
 } from "@agent-native/toolkit/app/house/custom-views";
-import { callAction, useActionQuery } from "@agent-native/core/client/hooks";
-import { useT } from "@agent-native/core/client/i18n";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";

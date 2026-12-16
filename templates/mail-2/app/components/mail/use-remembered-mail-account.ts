@@ -220,8 +220,8 @@ export function useRememberedMailAccount(input: {
             setRemembered({ viewerKey, accountEmail: result.accountEmail });
             setFailure(null);
           }
-          // oxlint-disable-next-line typescript/no-unnecessary-condition -- mounted.current can change across await
-          if (mounted.current && result.accountEmail)
+          const isMounted = () => mounted.current;
+          if (isMounted() && result.accountEmail)
             setConfirmed({
               viewerKey,
               accountEmail: result.accountEmail,

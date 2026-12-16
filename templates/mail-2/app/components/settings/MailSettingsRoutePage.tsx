@@ -1,6 +1,6 @@
-import { useModsPinnedOff } from "@agent-native/toolkit/app/house/mods-provider";
 import { useSession } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
+import { useModsPinnedOff } from "@agent-native/toolkit/app/house/mods-provider";
 import {
   AccountSettingsCard,
   type SettingsAppArea,
@@ -59,7 +59,6 @@ export function SettingsPage() {
         keywords: "gmail forwarding pop imap delivery",
       },
     ],
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [t, labsKey, scoring],
   );
   const navigationSections = useMemo(

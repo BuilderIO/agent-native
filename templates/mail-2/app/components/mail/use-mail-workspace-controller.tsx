@@ -1,9 +1,3 @@
-import { useIsHouseSkin } from "@agent-native/toolkit/app/house";
-import {
-  useModsConfirmedOff,
-  useModsOn,
-} from "@agent-native/toolkit/app/house/mods-provider";
-import { subscribeStarterMods } from "@agent-native/toolkit/app/house/starter-mods";
 import { sendToAgentChat } from "@agent-native/core/client/agent-chat";
 import {
   readClientAppState,
@@ -12,6 +6,12 @@ import {
 import { useFeatureFlagState } from "@agent-native/core/client/feature-flags";
 import { useLocale, useT } from "@agent-native/core/client/i18n";
 import { usePersistentSidebarCollapsed } from "@agent-native/toolkit/app-shell";
+import { useIsHouseSkin } from "@agent-native/toolkit/app/house";
+import {
+  useModsConfirmedOff,
+  useModsOn,
+} from "@agent-native/toolkit/app/house/mods-provider";
+import { subscribeStarterMods } from "@agent-native/toolkit/app/house/starter-mods";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTheme } from "next-themes";
 import {

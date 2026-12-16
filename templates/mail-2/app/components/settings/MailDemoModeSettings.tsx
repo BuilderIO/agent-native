@@ -1,5 +1,5 @@
-import { demoModeChangeSchema } from "@agent-native/toolkit/app/house/demo-mode";
 import { useT } from "@agent-native/core/client/i18n";
+import { demoModeChangeSchema } from "@agent-native/toolkit/app/house/demo-mode";
 import { IconPlus, IconX } from "@tabler/icons-react";
 import { useId, useState } from "react";
 

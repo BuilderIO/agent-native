@@ -1,9 +1,9 @@
+import { useActionQuery } from "@agent-native/core/client/hooks";
+import { useT } from "@agent-native/core/client/i18n";
 import {
   matchBots,
   typedBotMention,
 } from "@agent-native/toolkit/app/house/bot-mentions";
-import { useActionQuery } from "@agent-native/core/client/hooks";
-import { useT } from "@agent-native/core/client/i18n";
 import { useEffect, useId, useState } from "react";
 
 import type { WhisperBot } from "../../../shared/bot-whisper";

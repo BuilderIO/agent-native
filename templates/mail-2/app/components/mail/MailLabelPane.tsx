@@ -69,11 +69,11 @@ import {
   rememberedFolderRowIndex,
   useFolderPaneDockable,
 } from "./folder-pane-layout";
-import { gmailLabelQuery } from "./mail-workspace-route";
 import {
   inboxCategoryForFolder,
   MAIL_INBOX_CATEGORIES,
 } from "./mail-inbox-categories";
+import { gmailLabelQuery } from "./mail-workspace-route";
 import { MailAccountAvatar } from "./MailAccountAvatar";
 import { MailLabelDeleteDialog } from "./MailLabelDeleteDialog";
 import { ThreadActionKeycap } from "./ThreadActionKeycapTooltip";

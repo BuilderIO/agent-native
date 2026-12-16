@@ -43,7 +43,6 @@ export function QuickTipsBar({
           if (part.kind === "dot")
             return (
               <span
-                // eslint-disable-next-line react/no-array-index-key
                 key={`dot-${index}`}
                 className="mail-quick-tips-dot MessageBar-dot"
                 aria-hidden="true"
@@ -54,7 +53,6 @@ export function QuickTipsBar({
           if (part.kind === "key")
             return (
               <span
-                // eslint-disable-next-line react/no-array-index-key
                 key={`key-${index}`}
                 className="mail-quick-tips-key Key Key-status-bar Key-quick-tips-bar"
               >
@@ -64,7 +62,6 @@ export function QuickTipsBar({
           if (part.kind === "keyword")
             return (
               <span
-                // eslint-disable-next-line react/no-array-index-key
                 key={`keyword-${index}`}
                 className="mail-quick-tips-keyword"
               >
@@ -73,7 +70,6 @@ export function QuickTipsBar({
             );
           return (
             <span
-              // eslint-disable-next-line react/no-array-index-key
               key={`text-${index}`}
               className="mail-quick-tips-word"
               data-scoring-mask={
