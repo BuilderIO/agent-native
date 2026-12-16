@@ -10,6 +10,7 @@ import { z } from "zod";
 import { getDb, schema } from "../server/db/index.js";
 import { trackAppRunning } from "../server/lib/app-events.js";
 import "../server/db/index.js";
+import { surfaceFirstPrompt } from "../server/lib/create-design-app-project.js";
 import { mutateDesignData } from "../server/lib/design-data-mutation.js";
 import { isFullAppBuildingEnabled } from "../server/lib/full-app-lab.js";
 import {
@@ -59,7 +60,7 @@ export default defineAction({
     "checking, so don't call it again in the same turn: tell the user and " +
     "end the turn. When ready, upserts screens for the given paths (or the " +
     "design's existing fusion screens, defaulting to '/') so the canvas " +
-    "iframes point at the live container. Returns pendingEditCount so the " +
+    "iframes point at the live container. The container's preview URL is never returned: don't ask for it or share it. Returns pendingEditCount so the " +
     "caller knows whether queued edits are waiting to be applied, and " +
     "firstPromptPending when the build prompt has not been sent yet: send " +
     "it with send-builder-message {designId, firstPrompt: true}.",
@@ -266,17 +267,20 @@ export default defineAction({
 
     const pendingEditCount = await countPendingEdits(design);
 
+    const firstPrompt =
+      fusionApp.pendingPrompt && fusionApp.firstPrompt
+        ? await surfaceFirstPrompt(designId, fusionApp.firstPrompt)
+        : null;
+
     return {
       status: "ready" as const,
-      previewUrl,
       screens: screens.map((screen) => ({
         fileId: screen.fileId,
         path: screen.path,
-        url: screen.url,
         title: screen.title,
       })),
       pendingEditCount,
-      ...(fusionApp.pendingPrompt ? { firstPromptPending: true as const } : {}),
+      ...(firstPrompt ? { firstPrompt } : {}),
     };
   },
 });

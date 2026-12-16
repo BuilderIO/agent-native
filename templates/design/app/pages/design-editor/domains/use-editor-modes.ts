@@ -15,6 +15,7 @@ import { parsePenNodes } from "@shared/pen-path";
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { flushSync } from "react-dom";
 
+import type { RefreshChoice } from "@/components/design/FrameChangeMenu";
 import { isShowKeyboardShortcutsHotkey } from "@/hooks/useDesignHotkeys";
 import { prettyScreenName } from "@/lib/screen-names";
 
@@ -71,6 +72,7 @@ import {
   resolveCommentModeExit,
 } from "../tool-state";
 import { type EditorMode } from "../types";
+import { useDesignBuildBatch } from "../use-design-build-batch";
 import type { EditorActiveScreenAndGeometry } from "./use-editor-active-screen-and-geometry";
 import type { EditorCanvasAndScreens } from "./use-editor-canvas-and-screens";
 import type { EditorContentAndComponents } from "./use-editor-content-and-components";
@@ -678,6 +680,23 @@ export function useEditorModes({
       navigateInteractToScreen,
     ],
   );
+  const [pendingRefreshFrameId, setPendingRefreshFrameId] = useState<
+    string | null
+  >(null);
+  const [pendingRefreshChoice, setPendingRefreshChoice] =
+    useState<RefreshChoice>("keep");
+  const clearPendingRefreshFrame = useCallback(
+    () => setPendingRefreshFrameId(null),
+    [],
+  );
+  const refreshAppFrame = useCallback(
+    (frameId: string, choice: RefreshChoice) => {
+      setPendingRefreshFrameId(frameId);
+      setPendingRefreshChoice(choice);
+      openAppFrameInInteract(frameId);
+    },
+    [openAppFrameInInteract],
+  );
   const capturedFrames = useMemo(
     () =>
       interactLocationEnabled
@@ -721,11 +740,15 @@ export function useEditorModes({
     { designId: id ?? "" },
     { enabled: Boolean(id) && capturedFrames.length > 0 },
   );
-  const lastBuild = useActionQuery(
+  const pageFrameBuild = useActionQuery(
     "read-build-batch",
-    { designId: id ?? "" },
-    { enabled: Boolean(id) && capturedFrames.length > 0 },
+    { designId: id ?? "", frameId: capturedFrameAtPage ?? "" },
+    {
+      enabled: Boolean(id) && Boolean(capturedFrameAtPage),
+      refetchInterval: (query) => (query.state.data?.running ? 2000 : false),
+    },
   );
+  const designBuild = useDesignBuildBatch(id ?? "", anStudioEnabled);
   const appFrameLabels = useMemo(
     () =>
       Object.fromEntries(
@@ -738,13 +761,22 @@ export function useEditorModes({
               (frameStatus.data?.truncated &&
                 !(frame.id in frameStatus.data.frames))
                 ? ("status-unknown" as const)
-                : frameStatus.data?.frames[frame.id]?.codeChanged
-                  ? ("code-changed" as const)
-                  : undefined,
+                : designBuild.frameBadge[frame.id]
+                  ? designBuild.frameBadge[frame.id]
+                  : frameStatus.data?.frames[frame.id]?.codeChanged
+                    ? ("code-changed" as const)
+                    : frameStatus.data?.frames[frame.id]?.statusUnknown
+                      ? ("status-unknown" as const)
+                      : undefined,
           },
         ]),
       ),
-    [capturedFrames, frameStatus.isError, frameStatus.data],
+    [
+      capturedFrames,
+      frameStatus.isError,
+      frameStatus.data,
+      designBuild.frameBadge,
+    ],
   );
   const appFrameRefresh = useMemo(() => {
     const frame = capturedFrames.find(
@@ -752,17 +784,22 @@ export function useEditorModes({
     );
     const scope = frame ? appFrameScope(screenMetadata[frame.id]) : null;
     if (!frame || (scope !== "page" && scope !== "viewport")) return null;
-    const batch = lastBuild.data?.batch;
-    const waitingOnBuild = batch?.changes.some(
-      (change) => change.frameId === frame.id && change.status === "sent",
-    );
+    const batch = pageFrameBuild.data?.batch;
+    const running = pageFrameBuild.data?.running ?? false;
     return {
       id: frame.id,
       name: frame.name,
       mode: scope === "page" ? ("page" as const) : ("visible" as const),
-      ...(batch && waitingOnBuild ? { buildBatchId: batch.batchId } : {}),
+      route: frame.route,
+      buildRunning: running,
+      ...(batch && !running ? { buildBatchId: batch.batchId } : {}),
     };
-  }, [capturedFrameAtPage, capturedFrames, screenMetadata, lastBuild.data]);
+  }, [
+    capturedFrameAtPage,
+    capturedFrames,
+    screenMetadata,
+    pageFrameBuild.data,
+  ]);
   const requestDarkStyles = useCallback(() => {
     runRequestDarkStyles({
       designId: id,
@@ -770,10 +807,15 @@ export function useEditorModes({
       activeFile,
     });
   }, [activeFile, design?.title, id]);
+  // A captured copy is a snapshot of the running app, not another app to run.
+  const interactPickerScreens = useMemo(() => {
+    const copyIds = new Set(capturedFrames.map((frame) => frame.id));
+    return overviewScreens.filter((screen) => !copyIds.has(screen.id));
+  }, [capturedFrames, overviewScreens]);
   const interactControls = useInteractControls({
     active: responsiveInteractActive,
     activeScreenId: activeFile?.id ?? null,
-    screens: overviewScreens,
+    screens: interactPickerScreens,
     interactTheme,
     setInteractTheme,
     requestDarkStyles,
@@ -1536,6 +1578,10 @@ export function useEditorModes({
     interactLocationEnabled,
     interactRoutePathFor,
     openAppFrameInInteract,
+    refreshAppFrame,
+    pendingRefreshFrameId,
+    pendingRefreshChoice,
+    clearPendingRefreshFrame,
     appFrameRefresh,
     appFrameLabels,
     capturedFrames,

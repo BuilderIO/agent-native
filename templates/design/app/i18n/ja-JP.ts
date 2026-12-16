@@ -120,6 +120,7 @@ export default {
     planPro: "Pro",
     planEnterprise: "Enterprise",
     workspacePlan: "ワークスペースのプラン: {{plan}}。プランを管理",
+    organizations: "組織",
     inviteCardTitle: "チームにメンバーを追加",
     inviteCardDescription: "チームメイトを招待して、一緒にデザインしましょう。",
     dismissInviteCard: "招待カードを閉じる",
@@ -135,11 +136,10 @@ export default {
     loadError: "チェックリストを読み込めませんでした",
     retry: "再試行",
     steps: {
-      createDesign: "最初のデザインを作成",
-      useRealData: "実際のデータを使う",
+      buildApp: "最初のアプリを作成",
+      makeEdits: "最初の編集を行う",
       shareFeedback: "フィードバックのために共有",
       inviteTeammate: "チームメイトを招待",
-      saveTemplate: "デザインをテンプレートとして保存",
     },
   },
   settings: {
@@ -225,6 +225,7 @@ export default {
     },
   },
   common: {
+    cancel: "キャンセル",
     loading: "読み込み中...",
     genericError: "何か問題が発生しました",
     notifications: "通知",
@@ -1291,6 +1292,7 @@ export default {
       hideFilePanel: "ファイルパネルを非表示",
       showFilePanel: "ファイルパネルを表示",
       switchPage: "ページを切り替え",
+      newPage: "新規ページ",
     },
     responsiveInteract: {
       deviceCustom: "カスタム · {{width}}×{{height}}",
@@ -1380,6 +1382,11 @@ export default {
       tooLarge:
         "このページは大きすぎてキャプチャできません。What's on screen または Pick a part を試してください。",
       nothingPicked: "先にページの一部を選択してください。",
+      liveMenu: {
+        selectForAgent: "エージェント用に選択",
+        comment: "コメント",
+        copyToDesign: "デザインにコピー",
+      },
       unreadable: "キャプチャするためのページを読み取れませんでした。",
       failed: "キャンバスへのキャプチャに失敗しました。",
       refreshed: "{{name}} をアプリから更新しました",
@@ -1387,17 +1394,33 @@ export default {
         "{{name}} を更新しました: {{landed}} 件反映、{{missed}} 件未反映",
       pending: "保留中 {{count}} 件",
       pendingHint:
-        "まだコードに反映されていないこのフレームの編集です。Build メニューから反映してください。",
+        "キャンバスで編集済み。これらの編集はアプリのコードにはありません。",
       codeChanged: "コード変更あり",
       codeChangedHint:
-        "エージェントがこのフレームのコードを変更しました。このページでアプリを開き、キャプチャから更新を選んでください。",
+        "エージェントがこのフレームのコードを変更しました。Interact で開くか、キャンバスのコピーを更新してください。",
+      building: "ビルド中",
+      buildFailed: "ビルド失敗",
       statusUnknown: "状態不明",
+      notInPreview: "プレビューにありません",
+      notInPreviewAtWidth: "この幅ではプレビューにありません",
       statusUnknownHint:
         "このフレームのコードが変更されたか確認できませんでした。",
       origin: "キャプチャ元",
       originWidth: "幅 {{width}} px",
       askAgent: "エージェントに質問",
       openInInteract: "Interact で開く",
+      buildFrame: "このフレームをビルド",
+      refreshKeep: "自分の編集を残す",
+      refreshReplace: "新しいキャプチャで置き換える",
+      refreshNew: "新しいフレームとしてキャプチャ",
+      replaceConfirmTitle: "このフレームの編集を削除しますか？",
+      replaceConfirmDescription:
+        "新しいキャプチャに置き換えると、ここでの編集は破棄されます。元に戻せません。",
+      refreshReplaceAction: "置き換える",
+      refreshUnplaced:
+        "{{name}}の一部の編集を引き継げませんでした。エージェントが適用しています。",
+      refreshUnplacedPrompt:
+        "{{name}}の更新で、次の編集を新しいキャプチャに適用できませんでした。edit-designで各編集をそのフレームに適用し、行った内容を教えてください:\n{{edits}}",
       deleteFrame: "フレームを削除",
       captured: "{{name}} としてキャンバスにキャプチャしました",
       showOnCanvas: "キャンバスに表示",
@@ -1740,6 +1763,7 @@ export default {
     build: {
       trigger: "ビルド",
       dismiss: "変更を破棄",
+      retry: "再試行",
       text: "テキスト",
       loadError: "変更を読み込めませんでした",
       truncated: "変更の確認は最初の50フレームのみです",
@@ -1751,24 +1775,23 @@ export default {
       justThisOneFailed: "この設定を変更できませんでした",
       run: "変更をビルド",
       finished: "ビルドが完了しました",
+      nothingToBuild: "ビルドする保留中の変更はありません",
       result:
         "{{landed}} 件反映、{{missed}} 件未反映、{{waiting}} 件は更新待ち",
       files: "変更されたファイル: {{files}}",
       filesUnknown: "変更されたファイルは不明です",
-      statusLanded: "反映済み",
-      statusMissed: "未反映",
-      statusSent: "更新待ち",
+      statusLanded: "コードに反映済み",
+      statusMissed: "見つからず",
+      statusSent: "送信済み",
+      statusNotSent: "未送信",
       statusFailed: "適用されていません",
-      switchTitle: "ビルドしていない変更を残して移動しますか？",
-      switchDescription: "まだアプリのコードにない変更: {{count}} 件。",
-      stay: "とどまる",
       discard: "破棄",
+      checkAppTitle: "この変更を再試行しますか?",
+      checkAppDescription:
+        "Builder がまだこの変更を適用している可能性があります。先にアプリを確認してください。",
+      checkAppCancel: "キャンセル",
       textFromData:
-        "このテキストはデータから来ています。変更はエージェントに依頼してください。",
-      askAgent: "エージェントに依頼",
-      turnTitle: "エージェントに依頼する前に変更をビルドしますか？",
-      turnDescription: "アプリのコードにまだ入っていない変更: {{count}} 件。",
-      cancel: "キャンセル",
+        "このテキストはデータから来ています。Buildは、そのデータが定義されている場所で変更します。",
     },
     signUpToSave: "登録",
     signUpToSaveDescription:
@@ -1810,6 +1833,10 @@ export default {
       askAgent: "エージェントに質問",
       more: "その他のツール",
       options: "{{tool}}のオプション",
+    },
+    orgAutoSwitch: {
+      switched: "{{org}} に切り替えました",
+      failed: "組織を切り替えられませんでした",
     },
     toolHint: {
       done: "完了",
@@ -2629,6 +2656,9 @@ export default {
     decideDescription: "判断して進めてください。",
   },
   promptDialog: {
+    experiment: "発想を広げる",
+    experimentHint:
+      "要件を守りながら、より大胆なレイアウトや操作方法を探ります。",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets 画像ピッカー",
     loadingAssetsPicker: "Assets ピッカーをロード中",
@@ -2988,6 +3018,8 @@ export default {
     openingDesign: "デザインを開いています...",
     skipToEditor: "エディターに移動",
     failedToCreateDesign: "デザインを作成できませんでした",
+    anStudioFlagUnavailable:
+      "デザイン設定を読み込めませんでした。しばらくしてから再試行してください。",
     describeBuild: "作成したいものを説明してください...",
     selected: "{{count}} が選択されました",
     clearVisibleSelection: "表示されている選択範囲をクリアします",
@@ -3413,7 +3445,6 @@ export default {
       starting: "アプリを起動しています…",
       building: "アプリをビルドしています…",
       buildFailed: "アプリをビルドできませんでした",
-      firstPromptChat: "アプリが起動しました。Builder にビルドさせてください。",
       retry: "再試行",
     },
     menu: {

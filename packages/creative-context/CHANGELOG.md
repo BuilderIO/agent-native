@@ -1,5 +1,30 @@
 # @agent-native/creative-context
 
+## 0.8.93
+
+### Patch Changes
+
+- 0bd09e7: Removing a member no longer fails in apps that mount Creative Context: its audit tables now declare how `actor_email` is handled.
+- Release all public npm packages with a patch version bump.
+
+## 0.8.92
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.8.91
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.8.90
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
 ## 0.8.89
 
 ### Patch Changes
@@ -610,32 +635,6 @@
 
 - 345fcd7: Allow signed Creative Context background processors to bypass session auth and
   cover both processor HMAC routes.
-- Release all public npm packages with a patch version bump.
-
-## 0.7.19
-
-### Patch Changes
-
-- 56404c7: Restore Creative context as a Share tab and compact its submission controls.
-- Release all public npm packages with a patch version bump.
-
-## 0.7.18
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.7.17
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.7.16
-
-### Patch Changes
-
-- 1f8e13c: Route managed Google OAuth through the provider-aware root callback on standalone apps.
 - Release all public npm packages with a patch version bump.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

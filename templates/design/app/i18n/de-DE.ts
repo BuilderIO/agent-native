@@ -122,6 +122,7 @@ export default {
     planPro: "Pro",
     planEnterprise: "Enterprise",
     workspacePlan: "Workspace-Tarif: {{plan}}. Tarif verwalten",
+    organizations: "Organisationen",
     inviteCardTitle: "Mitglieder zu deinem Team hinzufügen",
     inviteCardDescription: "Lade Teammitglieder ein, gemeinsam zu gestalten.",
     dismissInviteCard: "Einladungskarte schließen",
@@ -137,11 +138,10 @@ export default {
     loadError: "Checkliste konnte nicht geladen werden",
     retry: "Erneut versuchen",
     steps: {
-      createDesign: "Erstelle dein erstes Design",
-      useRealData: "Nutze deine echten Daten",
+      buildApp: "Erstelle deine erste App",
+      makeEdits: "Nimm deine ersten Änderungen vor",
       shareFeedback: "Für Feedback teilen",
       inviteTeammate: "Teammitglied einladen",
-      saveTemplate: "Design als Vorlage speichern",
     },
   },
   settings: {
@@ -228,6 +228,7 @@ export default {
     },
   },
   common: {
+    cancel: "Abbrechen",
     loading: "Wird geladen...",
     genericError: "Etwas ist schief gelaufen",
     notifications: "Benachrichtigungen",
@@ -1304,6 +1305,7 @@ export default {
       hideFilePanel: "Dateibereich ausblenden",
       showFilePanel: "Dateibereich einblenden",
       switchPage: "Seite wechseln",
+      newPage: "Neue Seite",
     },
     responsiveInteract: {
       deviceCustom: "Benutzerdefiniert · {{width}}×{{height}}",
@@ -1398,6 +1400,11 @@ export default {
       tooLarge:
         "Diese Seite ist zu groß zum Erfassen. Probiere What's on screen oder Pick a part.",
       nothingPicked: "Wähle zuerst einen Teil der Seite aus.",
+      liveMenu: {
+        selectForAgent: "Für Agent auswählen",
+        comment: "Kommentar",
+        copyToDesign: "In Design kopieren",
+      },
       unreadable: "Die Seite konnte zum Erfassen nicht gelesen werden.",
       failed: "Konnte nicht auf die Zeichenfläche erfassen.",
       refreshed: "{{name}} aus der App aktualisiert",
@@ -1405,17 +1412,33 @@ export default {
         "{{name}} aktualisiert: {{landed}} übernommen, {{missed}} verfehlt",
       pending: "{{count}} ausstehend",
       pendingHint:
-        "Änderungen an diesem Frame, die noch nicht im Code sind. Übernimm sie über das Build-Menü.",
+        "Auf der Arbeitsfläche bearbeitet. Diese Änderungen sind noch nicht im Code der App.",
       codeChanged: "Code geändert",
       codeChangedHint:
-        "Ein Agent hat den Code dieses Frames geändert. Öffne die App auf dieser Seite und wähle dann unter Erfassen Aktualisieren.",
+        "Ein Agent hat den Code dieses Frames geändert. Öffne ihn in Interact oder aktualisiere die Canvas-Kopie.",
+      building: "Wird erstellt",
+      buildFailed: "Build fehlgeschlagen",
       statusUnknown: "Status unbekannt",
+      notInPreview: "Nicht in der Vorschau",
+      notInPreviewAtWidth: "Bei dieser Breite nicht in der Vorschau",
       statusUnknownHint:
         "Konnte nicht prüfen, ob sich der Code dieses Frames geändert hat.",
       origin: "Erfasst von",
       originWidth: "{{width}} px breit",
       askAgent: "Agent fragen",
       openInInteract: "In Interact öffnen",
+      buildFrame: "Dieses Frame bauen",
+      refreshKeep: "Meine Änderungen behalten",
+      refreshReplace: "Durch die neue Aufnahme ersetzen",
+      refreshNew: "Als neuen Frame aufnehmen",
+      replaceConfirmTitle: "Deine Änderungen an diesem Frame entfernen?",
+      replaceConfirmDescription:
+        "Beim Ersetzen durch die neue Aufnahme werden deine Änderungen hier verworfen. Das lässt sich nicht rückgängig machen.",
+      refreshReplaceAction: "Ersetzen",
+      refreshUnplaced:
+        "Einige Änderungen an {{name}} konnten nicht übernommen werden. Der Agent wendet sie an.",
+      refreshUnplacedPrompt:
+        "Beim Aktualisieren von {{name}} konnten diese Änderungen nicht auf die neue Aufnahme angewendet werden. Wende jede mit edit-design auf diesen Frame an und sag mir, was du getan hast:\n{{edits}}",
       deleteFrame: "Rahmen löschen",
       captured: "Auf die Zeichenfläche erfasst als {{name}}",
       showOnCanvas: "Auf der Zeichenfläche zeigen",
@@ -1760,6 +1783,7 @@ export default {
     build: {
       trigger: "Build",
       dismiss: "Änderung verwerfen",
+      retry: "Erneut versuchen",
       text: "Text",
       loadError: "Deine Änderungen konnten nicht geladen werden",
       truncated: "Nur die ersten 50 Frames werden auf Änderungen geprüft",
@@ -1771,26 +1795,23 @@ export default {
       justThisOneFailed: "Diese Einstellung konnte nicht geändert werden",
       run: "Build starten",
       finished: "Build abgeschlossen",
+      nothingToBuild: "Keine ausstehenden Änderungen zum Bauen",
       result:
         "{{landed}} übernommen, {{missed}} verfehlt, {{waiting}} warten auf Aktualisierung",
       files: "Geänderte Dateien: {{files}}",
       filesUnknown: "Welche Dateien geändert wurden, ist nicht bekannt",
-      statusLanded: "Übernommen",
-      statusMissed: "Verfehlt",
-      statusSent: "Wartet auf Aktualisierung",
+      statusLanded: "Im Code",
+      statusMissed: "Nicht gefunden",
+      statusSent: "Gesendet",
+      statusNotSent: "Nicht gesendet",
       statusFailed: "Nicht angewendet",
-      switchTitle: "Mit nicht gebauten Änderungen verlassen?",
-      switchDescription:
-        "Änderungen, die noch nicht im Code der App sind: {{count}}.",
-      stay: "Bleiben",
       discard: "Verwerfen",
+      checkAppTitle: "Diese Änderung erneut versuchen?",
+      checkAppDescription:
+        "Builder wendet diese Änderung möglicherweise noch an. Prüfe zuerst die App.",
+      checkAppCancel: "Abbrechen",
       textFromData:
-        "Dieser Text stammt aus Daten. Bitte den Agenten, ihn zu ändern.",
-      askAgent: "Agent fragen",
-      turnTitle: "Änderungen bauen, bevor du den Agenten fragst?",
-      turnDescription:
-        "Änderungen, die noch nicht im Code der App sind: {{count}}.",
-      cancel: "Abbrechen",
+        "Dieser Text stammt aus Daten. Build ändert ihn dort, wo die Daten definiert sind.",
     },
     signUpToSave: "Registrieren",
     signUpToSaveDescription:
@@ -1833,6 +1854,10 @@ export default {
       askAgent: "Agent fragen",
       more: "Weitere Werkzeuge",
       options: "Optionen für {{tool}}",
+    },
+    orgAutoSwitch: {
+      switched: "Zu {{org}} gewechselt",
+      failed: "Organisation konnte nicht gewechselt werden",
     },
     toolHint: {
       done: "Fertig",
@@ -2672,6 +2697,9 @@ export default {
     decideDescription: "Urteilsvermögen nutzen und weitermachen.",
   },
   promptDialog: {
+    experiment: "Neue Wege",
+    experimentHint:
+      "Erkunde mutigere Layouts und Interaktionen, die zu deinen Vorgaben passen.",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets-Bildauswahl",
     loadingAssetsPicker: "Assets-Auswahl wird geladen",
@@ -3038,6 +3066,8 @@ export default {
     openingDesign: "Design wird geöffnet...",
     skipToEditor: "Direkt zum Editor",
     failedToCreateDesign: "Design konnte nicht erstellt werden",
+    anStudioFlagUnavailable:
+      "Design-Einstellungen konnten nicht geladen werden. Versuche es gleich noch einmal.",
     describeBuild: "Beschreiben Sie, was Sie erstellen möchten...",
     selected: "{{count}} ausgewählt",
     clearVisibleSelection: "Klare sichtbare Auswahl",
@@ -3475,7 +3505,6 @@ export default {
       starting: "Deine App wird gestartet…",
       building: "Deine App wird erstellt…",
       buildFailed: "Deine App konnte nicht erstellt werden",
-      firstPromptChat: "Die App läuft. Lass Builder sie bauen.",
       retry: "Erneut versuchen",
     },
     menu: {

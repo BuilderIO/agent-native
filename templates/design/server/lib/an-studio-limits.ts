@@ -1,12 +1,20 @@
 import { fail } from "@agent-native/core/action";
 import {
   defineAppConfigSection,
+  getAnStudioKey,
   getBuilderBranchStatus,
+  getBuilderCreditUsage,
 } from "@agent-native/core/server";
+import {
+  getRequestContext,
+  getRequestUserEmail,
+  runWithRequestContext,
+} from "@agent-native/core/server/request-context";
 import { and, count, eq, like, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../db/index.js";
+import { trackDesign } from "./design-tracking.js";
 
 const AN_STUDIO_LIMIT_CODE = "an_studio_limit_reached";
 
@@ -19,7 +27,7 @@ export const anStudioLimitsConfigSchema = z.object({
     .default(15)
     .meta({
       env: ["DESIGN_AN_STUDIO_DAILY_CREDITS"],
-      doc: "Credits an app owner can spend on AN Studio runs per UTC day.",
+      doc: "Credits an app owner can spend on AN Studio runs per UTC day, unless their Builder plan allows more.",
     }),
   appsPerOwner: z
     .number()
@@ -63,15 +71,46 @@ function firstRow<T>(rows: T[]): T {
 }
 
 function limitReached(
+  owner: LimitOwner,
   kind: AnStudioLimitKind,
   message: string,
   extra: Record<string, string | number>,
 ): never {
+  trackDesign(
+    "an_studio_limit_hit",
+    { limit: kind },
+    getRequestUserEmail() ? undefined : { userId: owner.email },
+  );
   fail(message, {
     errorCode: AN_STUDIO_LIMIT_CODE,
     statusCode: 429,
     details: { kind, ...extra },
   });
+}
+
+// Chat runs carry the chatting user's login, not the owner's, so the owner's
+// Studio key is scoped in here to match app runs.
+async function planAllowsMore(
+  owner: LimitOwner,
+  spentToday: number,
+): Promise<boolean> {
+  try {
+    const context = getRequestContext();
+    const usage = context?.anStudio
+      ? await getBuilderCreditUsage()
+      : await runWithRequestContext(
+          { ...context, anStudio: { owner, ...(await getAnStudioKey(owner)) } },
+          getBuilderCreditUsage,
+        );
+    const quota = usage?.quota;
+    if (!quota) return false;
+    return quota.period === "daily"
+      ? spentToday < quota.limit
+      : quota.remaining > 0;
+  } catch {
+    // coercion-ok: a failed plan lookup falls back to the env cap by design
+    return false;
+  }
 }
 
 export async function assertWithinCreditLimits(
@@ -96,10 +135,14 @@ export async function assertWithinCreditLimits(
         ),
       ),
   );
-  if (Number(today) >= limits.dailyCreditsPerOwner) {
+  if (
+    Number(today) >= limits.dailyCreditsPerOwner &&
+    !(await planAllowsMore(owner, Number(today)))
+  ) {
     const resetsAt = new Date(`${day}T00:00:00Z`);
     resetsAt.setUTCDate(resetsAt.getUTCDate() + 1);
     limitReached(
+      owner,
       "daily",
       `Daily credit limit reached. It resets at ${resetsAt.toISOString()}.`,
       { resetsAt: resetsAt.toISOString() },
@@ -124,6 +167,7 @@ export async function assertWithinCreditLimits(
     const resetsAt = new Date(`${month}-01T00:00:00Z`);
     resetsAt.setUTCMonth(resetsAt.getUTCMonth() + 1);
     limitReached(
+      owner,
       "monthly",
       `This workspace's monthly credit limit is reached. It resets at ${resetsAt.toISOString()}.`,
       { resetsAt: resetsAt.toISOString() },
@@ -150,6 +194,7 @@ export async function reserveAnStudioApp(
     );
     if (apps >= appsPerOwner) {
       limitReached(
+        owner,
         "apps",
         `App limit reached: you can have ${appsPerOwner} apps. Delete one to create another.`,
         { count: appsPerOwner },

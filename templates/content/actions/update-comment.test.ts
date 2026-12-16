@@ -12,7 +12,11 @@ type Row = {
   updatedAt: string;
 };
 
-const state = vi.hoisted(() => ({ rows: [] as Row[], locked: [] as string[] }));
+const state = vi.hoisted(() => ({
+  rows: [] as Row[],
+  locked: [] as string[],
+  saved: [] as [string, string[]][],
+}));
 const mockAssertAccess = vi.hoisted(() => vi.fn());
 const mockGetUserEmail = vi.hoisted(() => vi.fn(() => "author@example.com"));
 const mockGetUserName = vi.hoisted(() =>
@@ -20,7 +24,6 @@ const mockGetUserName = vi.hoisted(() =>
 );
 const mockWriteAppState = vi.hoisted(() => vi.fn());
 const mockNotifyMentions = vi.hoisted(() => vi.fn());
-const mockMirrorComments = vi.hoisted(() => vi.fn());
 
 vi.mock("@agent-native/core/sharing", () => ({
   assertAccess: (...args: unknown[]) => mockAssertAccess(...args),
@@ -35,11 +38,15 @@ vi.mock("@agent-native/core/application-state", () => ({
   writeAppState: (...args: unknown[]) => mockWriteAppState(...args),
 }));
 
-vi.mock("../server/lib/document-comment-mirror.js", () => ({
-  prepareDocumentCommentMirror: vi.fn(),
-  mirrorDocumentComments: (...args: unknown[]) => mockMirrorComments(...args),
-  deleteMirroredDocumentComments: vi.fn(),
-}));
+vi.mock("../server/lib/document-comment-store.js", async () => {
+  const { commentStoreInMemory } =
+    await import("../server/lib/document-comment-store.test-fixture.js");
+  return commentStoreInMemory({
+    rows: () => state.rows,
+    locked: (ids) => state.locked.push(...ids),
+    saved: (documentId, ids) => state.saved.push([documentId, ids]),
+  });
+});
 vi.mock("./_content-webhooks.js", () => ({
   contentChangeActor: () => ({ kind: "human", email: "author@example.com" }),
   enqueueCommentWebhooks: vi.fn(async () => 0),
@@ -50,82 +57,12 @@ vi.mock("../server/lib/comment-notifications.js", () => ({
     mockNotifyMentions(...args),
 }));
 
-vi.mock("drizzle-orm", () => ({
-  and: (...conds: unknown[]) => ({ __and: conds }),
-  eq: (col: unknown, value: unknown) => ({ __eq: [col, value] }),
-  sql: vi.fn((strings: TemplateStringsArray, ...values: unknown[]) => ({
-    strings,
-    values,
-  })),
-}));
-
-function matches(row: Row, cond: any): boolean {
-  if (cond.__and) return cond.__and.every((c: any) => matches(row, c));
-  if (cond.__eq) {
-    const [col, value] = cond.__eq;
-    const key = String(col).split(".").pop() as keyof Row;
-    return row[key] === value;
-  }
-  return true;
-}
-
 vi.mock("../server/db/index.js", () => {
-  const col = (name: string) => `documentComments.${name}`;
-  const schema = {
-    documentComments: {
-      id: col("id"),
-      documentId: col("documentId"),
-      threadId: col("threadId"),
-      parentId: col("parentId"),
-      content: col("content"),
-      mentionsJson: col("mentionsJson"),
-      authorEmail: col("authorEmail"),
-      resolved: col("resolved"),
-      updatedAt: col("updatedAt"),
-    },
-  };
-
   const db = {
-    transaction: async (callback: (tx: any) => Promise<unknown>) =>
+    transaction: async (callback: (tx: unknown) => Promise<unknown>) =>
       callback(db),
-    select: (projection?: Record<string, unknown>) => ({
-      from: () => ({
-        where: (cond: any) => ({
-          limit: (n: number) => {
-            const matched = state.rows.filter((r) => matches(r, cond));
-            const project = (row: Row) => {
-              if (!projection) return row;
-              const out: Record<string, unknown> = {};
-              for (const key of Object.keys(projection)) {
-                out[key] = (row as any)[key];
-              }
-              return out;
-            };
-            const result = matched.slice(0, n).map(project);
-            return Object.assign(Promise.resolve(result), {
-              for: async () => {
-                state.locked.push(...matched.map((row) => row.id));
-                return result;
-              },
-            });
-          },
-        }),
-      }),
-    }),
-    update: () => ({
-      set: (patch: Partial<Row>) => ({
-        where: (cond: any) => {
-          const updated = state.rows.filter((row) => matches(row, cond));
-          for (const row of updated) Object.assign(row, patch);
-          return Object.assign(Promise.resolve(), {
-            returning: async () => updated.map(({ id }) => ({ id })),
-          });
-        },
-      }),
-    }),
   };
-
-  return { getDb: () => db, schema };
+  return { getDb: () => db, schema: {} };
 });
 
 import action from "./update-comment";
@@ -155,6 +92,7 @@ beforeEach(() => {
     failed: [],
   });
   state.locked = [];
+  state.saved = [];
   state.rows = [
     {
       id: "c-1",
@@ -244,7 +182,7 @@ describe("update-comment (action) — reopen permission", () => {
       "doc-1",
       "editor",
     );
-    expect(state.locked).toEqual(["c-1"]);
+    expect(state.locked).toEqual(["c-1", "c-1", "c-2"]);
     expect(state.rows[1].resolved).toBe(1);
     expect(state.rows[2].resolved).toBe(0);
   });
@@ -267,10 +205,7 @@ describe("update-comment (action) — reopen permission", () => {
     expect(state.rows[1].content).toBe("A reply");
     expect(state.rows[1].resolved).toBe(1);
     expect(state.rows[2].resolved).toBe(0);
-    expect(mockMirrorComments.mock.lastCall?.slice(1)).toEqual([
-      "doc-1",
-      ["c-1", "c-2"],
-    ]);
+    expect(state.saved).toEqual([["doc-1", ["c-1", "c-2"]]]);
   });
 
   it("returns the same resolved state when an already-resolved thread is resolved again", async () => {

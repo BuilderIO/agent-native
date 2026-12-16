@@ -1,13 +1,19 @@
 import { createRequire } from "node:module";
 
+import {
+  registerTrackingProvider,
+  unregisterTrackingProvider,
+} from "@agent-native/core/tracking";
 import { drizzle } from "drizzle-orm/pglite";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import * as schema from "../db/schema.js";
 
 const status = vi.hoisted(() => ({
   creditsBilled: null as number | null,
   unreadable: false,
+  planDailyLimit: null as number | null,
+  planMonthly: false,
 }));
 
 vi.mock("@agent-native/core/server", async (importOriginal) => ({
@@ -16,6 +22,18 @@ vi.mock("@agent-native/core/server", async (importOriginal) => ({
     if (status.unreadable) throw new Error("fusion down");
     return { creditsBilled: status.creditsBilled };
   }),
+  getBuilderCreditUsage: vi.fn(async () => {
+    if (status.planDailyLimit === null) throw new Error("usage down");
+    return {
+      quota: status.planMonthly
+        ? { period: "monthly", limit: 5000, remaining: 100 }
+        : { period: "daily", limit: status.planDailyLimit },
+    };
+  }),
+  getAnStudioKey: vi.fn(async () => ({
+    key: { privateKey: "k", spaceId: "s", builderUserId: "b" },
+    anUserId: "u",
+  })),
 }));
 
 const { resetAppConfigForTests } = await import("@agent-native/core/server");
@@ -54,10 +72,29 @@ async function setup() {
   return { pglite, db: drizzle(pglite, { schema }) as never };
 }
 
+const limitHits: unknown[] = [];
+const limitUsers: unknown[] = [];
+
 describe("AN Studio limits", () => {
   beforeEach(() => {
     status.creditsBilled = null;
     status.unreadable = false;
+    status.planDailyLimit = null;
+    status.planMonthly = false;
+    limitHits.length = 0;
+    limitUsers.length = 0;
+    registerTrackingProvider({
+      name: "an-studio-limit-hits",
+      track(event) {
+        if (event.name !== "an_studio_limit_hit") return;
+        limitHits.push(event.properties?.limit);
+        limitUsers.push(event.properties?.user_id);
+      },
+    });
+  });
+
+  afterEach(() => {
+    unregisterTrackingProvider("an-studio-limit-hits");
   });
 
   it("counts a branch's credit growth once, even when two runs read at the same time", async () => {
@@ -93,6 +130,7 @@ describe("AN Studio limits", () => {
     await expect(
       assertWithinCreditLimits(owner, { db, now }),
     ).resolves.toBeUndefined();
+    expect(limitHits).toEqual([]);
 
     await pglite.exec("UPDATE design_credit_usage SET credits = 15");
     await expect(
@@ -101,6 +139,31 @@ describe("AN Studio limits", () => {
       errorCode: "an_studio_limit_reached",
       details: { kind: "daily", resetsAt: "2026-12-03T00:00:00.000Z" },
     });
+    expect(limitHits).toEqual(["daily"]);
+    expect(limitUsers).toEqual([owner.email]);
+    await pglite.close();
+  });
+
+  it("lets a larger Builder plan allowance raise the daily cap, and falls back to the env cap when the lookup fails", async () => {
+    const { pglite, db } = await setup();
+    await pglite.exec(
+      "INSERT INTO design_credit_usage VALUES ('owner@example.com', 'org-1', '2026-12-02', 20)",
+    );
+    status.planDailyLimit = 5000;
+    await expect(
+      assertWithinCreditLimits(owner, { db, now }),
+    ).resolves.toBeUndefined();
+
+    status.planMonthly = true;
+    await expect(
+      assertWithinCreditLimits(owner, { db, now }),
+    ).resolves.toBeUndefined();
+
+    status.planMonthly = false;
+    status.planDailyLimit = null;
+    await expect(
+      assertWithinCreditLimits(owner, { db, now }),
+    ).rejects.toMatchObject({ errorCode: "an_studio_limit_reached" });
     await pglite.close();
   });
 
@@ -135,6 +198,7 @@ describe("AN Studio limits", () => {
       errorCode: "an_studio_limit_reached",
       details: { kind: "apps", count: 5 },
     });
+    expect(limitHits).toEqual(["apps"]);
 
     await releaseAnStudioApp("d0", { db });
     await expect(
@@ -180,6 +244,7 @@ describe("AN Studio limits", () => {
         { db, now },
       ),
     ).rejects.toMatchObject({ details: { kind: "monthly" } });
+    expect(limitHits).toEqual(["monthly"]);
     vi.unstubAllEnvs();
     resetAppConfigForTests();
     await pglite.close();

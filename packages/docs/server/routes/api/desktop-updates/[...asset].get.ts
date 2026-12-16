@@ -8,9 +8,9 @@ import {
 
 import {
   DESKTOP_RELEASE_CACHE_HEADERS,
-  getDesktopDownloadManifest,
   getDesktopReleaseError,
   isDesktopUpdaterAsset,
+  resolveDesktopUpdaterAssetUrl,
   type DesktopReleaseChannel,
 } from "../../../../lib/desktop-releases";
 import { publicApiError } from "../../../../lib/public-api-errors";
@@ -59,12 +59,12 @@ export default defineEventHandler(async (event) => {
       });
     }
 
-    const manifest = await getDesktopDownloadManifest(request.channel);
-    const legacyName = legacyZipBlockmapName(assetName);
-    const asset =
-      manifest.assets.find((item) => item.name === assetName) ??
-      manifest.assets.find((item) => item.name === legacyName);
-    if (!asset) {
+    const assetUrl = await resolveDesktopUpdaterAssetUrl(
+      request.channel,
+      assetName,
+      legacyZipBlockmapName(assetName),
+    );
+    if (!assetUrl) {
       throw createError({
         statusCode: 404,
         statusMessage: "Desktop update asset not found",
@@ -72,7 +72,7 @@ export default defineEventHandler(async (event) => {
     }
 
     setResponseHeaders(event, DESKTOP_RELEASE_CACHE_HEADERS);
-    return sendRedirect(event, asset.url, 302);
+    return sendRedirect(event, assetUrl, 302);
   } catch (error) {
     const e = getDesktopReleaseError(error);
     const statusCode = e.statusCode;

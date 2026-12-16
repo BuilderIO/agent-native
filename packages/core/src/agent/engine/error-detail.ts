@@ -261,6 +261,8 @@ const PROVIDER_ATTACHMENT_REJECTION_PATTERN =
 // image they refused. Specific enough to classify without a status code.
 const PROVIDER_IMAGE_REJECTION_PATTERN =
   /\bimage exceeds \d+(?:\.\d+)?\s*mb\b|\b(?:could not|unable to) process (?:the )?(?:input )?image\b|\binvalid image\b|\bunsupported image\b|\bimage (?:is )?too (?:large|big)\b|\bprovided image is not valid\b/i;
+const PROVIDER_ATTACHMENT_DOWNLOAD_FAILURE_PATTERN =
+  /\bfailed to download (?:the )?(?:file|image)\b/i;
 
 export function isInvalidAttachmentProviderMessage(message: string): boolean {
   if (PROVIDER_IMAGE_REJECTION_PATTERN.test(message)) return true;
@@ -273,6 +275,31 @@ export function isInvalidAttachmentProviderMessage(message: string): boolean {
     }
   }
   return false;
+}
+
+function isInvalidAttachmentProviderError(
+  error: { message?: unknown; data?: unknown } | null,
+): boolean {
+  if (
+    typeof error?.message === "string" &&
+    isInvalidAttachmentProviderMessage(error.message)
+  ) {
+    return true;
+  }
+  if (error?.data === null || typeof error?.data !== "object") return false;
+  const providerError = (error.data as { error?: unknown }).error;
+  if (providerError === null || typeof providerError !== "object") return false;
+  const details = providerError as {
+    code?: unknown;
+    message?: unknown;
+    param?: unknown;
+  };
+  return (
+    details.code === "invalid_value" &&
+    details.param === "url" &&
+    typeof details.message === "string" &&
+    PROVIDER_ATTACHMENT_DOWNLOAD_FAILURE_PATTERN.test(details.message)
+  );
 }
 
 export function extractRetryAfterMs(err: unknown): number | undefined {
@@ -330,6 +357,10 @@ function wrappedHttpStatus(err: unknown): number | undefined {
   return undefined;
 }
 
+// A 429 from our own daily cap must not be retagged `http_429`: the client
+// renders that as a provider rate limit and hides the reset time.
+const AN_STUDIO_LIMIT_ERROR_CODE = "an_studio_limit_reached";
+
 export function classifyProviderError(
   err: unknown,
   timedOut = false,
@@ -341,6 +372,7 @@ export function classifyProviderError(
     statusCode?: unknown;
     isRetryable?: unknown;
     message?: unknown;
+    data?: unknown;
   } | null;
 
   const statusCode =
@@ -350,8 +382,7 @@ export function classifyProviderError(
 
   const invalidAttachment =
     (statusCode === 400 || statusCode === 422) &&
-    typeof providerError?.message === "string" &&
-    isInvalidAttachmentProviderMessage(providerError.message);
+    isInvalidAttachmentProviderError(providerError);
 
   const described = describeErrorWithCauses(err);
   const isConnectionError =
@@ -383,6 +414,14 @@ export function classifyProviderError(
         : undefined;
 
   const retryAfterMs = extractRetryAfterMs(err);
+
+  const explicitCode = (err as { errorCode?: unknown } | null)?.errorCode;
+  if (explicitCode === AN_STUDIO_LIMIT_ERROR_CODE) {
+    return {
+      errorCode: explicitCode,
+      ...(statusCode !== undefined ? { statusCode } : {}),
+    };
+  }
 
   return {
     // Tag every known status as `http_<status>` (not just 401) so a rate limit

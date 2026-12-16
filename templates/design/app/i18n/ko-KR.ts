@@ -119,6 +119,7 @@ export default {
     planPro: "Pro",
     planEnterprise: "Enterprise",
     workspacePlan: "워크스페이스 요금제: {{plan}}. 요금제 관리",
+    organizations: "조직",
     inviteCardTitle: "팀에 멤버 추가",
     inviteCardDescription: "팀원을 초대해 함께 디자인하세요.",
     dismissInviteCard: "초대 카드 닫기",
@@ -134,11 +135,10 @@ export default {
     loadError: "체크리스트를 불러오지 못했습니다",
     retry: "다시 시도",
     steps: {
-      createDesign: "첫 디자인 만들기",
-      useRealData: "실제 데이터 사용",
+      buildApp: "첫 앱 만들기",
+      makeEdits: "첫 편집 하기",
       shareFeedback: "피드백을 위해 공유",
       inviteTeammate: "팀원 초대",
-      saveTemplate: "디자인을 템플릿으로 저장",
     },
   },
   settings: {
@@ -222,6 +222,7 @@ export default {
     },
   },
   common: {
+    cancel: "취소",
     loading: "불러오는 중...",
     genericError: "문제가 발생했습니다.",
     notifications: "알림",
@@ -1276,6 +1277,7 @@ export default {
       hideFilePanel: "파일 패널 숨기기",
       showFilePanel: "파일 패널 표시",
       switchPage: "페이지 전환",
+      newPage: "새 페이지",
     },
     responsiveInteract: {
       deviceCustom: "사용자 지정 · {{width}}×{{height}}",
@@ -1364,23 +1366,43 @@ export default {
       tooLarge:
         "이 페이지는 너무 커서 캡처할 수 없습니다. What's on screen 또는 Pick a part를 사용해 보세요.",
       nothingPicked: "먼저 페이지의 일부를 선택하세요.",
+      liveMenu: {
+        selectForAgent: "에이전트용으로 선택",
+        comment: "댓글",
+        copyToDesign: "디자인으로 복사",
+      },
       unreadable: "캡처하려고 페이지를 읽지 못했습니다.",
       failed: "캔버스에 캡처하지 못했습니다.",
       refreshed: "앱에서 {{name}}을(를) 새로 고침했습니다",
       refreshedBuild:
         "{{name}}을(를) 새로 고쳤습니다: {{landed}}개 반영됨, {{missed}}개 누락됨",
       pending: "대기 중 {{count}}개",
-      pendingHint:
-        "아직 코드에 반영되지 않은 이 프레임의 편집입니다. Build 메뉴에서 반영하세요.",
+      pendingHint: "캔버스에서 편집됨. 이 편집 내용은 아직 앱 코드에 없습니다.",
       codeChanged: "코드 변경됨",
       codeChangedHint:
-        "에이전트가 이 프레임의 코드를 변경했습니다. 이 페이지에서 앱을 연 다음 캡처에서 새로 고침을 선택하세요.",
+        "에이전트가 이 프레임의 코드를 변경했습니다. Interact에서 열거나 캔버스 사본을 새로고침하세요.",
+      building: "빌드 중",
+      buildFailed: "빌드 실패",
       statusUnknown: "상태 알 수 없음",
+      notInPreview: "미리보기에 없음",
+      notInPreviewAtWidth: "이 너비에서는 미리보기에 없음",
       statusUnknownHint: "이 프레임의 코드가 변경되었는지 확인할 수 없습니다.",
       origin: "캡처 위치",
       originWidth: "너비 {{width}}px",
       askAgent: "에이전트에게 묻기",
       openInInteract: "Interact에서 열기",
+      buildFrame: "이 프레임 빌드",
+      refreshKeep: "내 편집 유지",
+      refreshReplace: "새 캡처로 바꾸기",
+      refreshNew: "새 프레임으로 캡처",
+      replaceConfirmTitle: "이 프레임의 편집 내용을 삭제할까요?",
+      replaceConfirmDescription:
+        "새 캡처로 바꾸면 여기서 한 편집이 삭제됩니다. 되돌릴 수 없습니다.",
+      refreshReplaceAction: "바꾸기",
+      refreshUnplaced:
+        "{{name}}의 일부 편집을 옮기지 못했습니다. 에이전트가 적용하고 있습니다.",
+      refreshUnplacedPrompt:
+        "{{name}}을(를) 새로고침하면서 아래 편집을 새 캡처에 적용하지 못했습니다. edit-design으로 각 편집을 해당 프레임에 적용한 뒤 한 작업을 알려 주세요:\n{{edits}}",
       deleteFrame: "프레임 삭제",
       captured: "캔버스에 캡처됨: {{name}}",
       showOnCanvas: "캔버스에 표시",
@@ -1719,6 +1741,7 @@ export default {
     build: {
       trigger: "빌드",
       dismiss: "변경 취소",
+      retry: "다시 시도",
       text: "텍스트",
       loadError: "변경 사항을 불러오지 못했습니다",
       truncated: "처음 50개 프레임만 변경 사항을 확인합니다",
@@ -1730,24 +1753,23 @@ export default {
       justThisOneFailed: "이 설정을 변경하지 못했습니다",
       run: "변경 사항 빌드",
       finished: "빌드 완료",
+      nothingToBuild: "빌드할 보류 중인 변경 사항이 없습니다",
       result:
         "{{landed}}개 반영됨, {{missed}}개 누락됨, {{waiting}}개 새로 고침 대기 중",
       files: "변경된 파일: {{files}}",
       filesUnknown: "어떤 파일이 변경되었는지 알 수 없습니다",
-      statusLanded: "반영됨",
-      statusMissed: "누락됨",
-      statusSent: "새로 고침 대기 중",
+      statusLanded: "코드에 반영됨",
+      statusMissed: "찾을 수 없음",
+      statusSent: "보냄",
+      statusNotSent: "보내지 않음",
       statusFailed: "적용되지 않음",
-      switchTitle: "빌드하지 않은 변경 사항이 있는 채로 나갈까요?",
-      switchDescription: "아직 앱 코드에 없는 변경 사항: {{count}}개.",
-      stay: "머무르기",
       discard: "삭제",
+      checkAppTitle: "이 변경을 다시 시도할까요?",
+      checkAppDescription:
+        "Builder가 아직 이 변경을 적용하고 있을 수 있습니다. 먼저 앱을 확인하세요.",
+      checkAppCancel: "취소",
       textFromData:
-        "이 텍스트는 데이터에서 온 것입니다. 에이전트에게 변경을 요청하세요.",
-      askAgent: "에이전트에게 요청",
-      turnTitle: "에이전트에게 요청하기 전에 변경 사항을 빌드할까요?",
-      turnDescription: "아직 앱 코드에 없는 변경 사항: {{count}}개.",
-      cancel: "취소",
+        "이 텍스트는 데이터에서 온 것입니다. Build가 해당 데이터가 정의된 곳에서 변경합니다.",
     },
     signUpToSave: "가입",
     signUpToSaveDescription:
@@ -1789,6 +1811,10 @@ export default {
       askAgent: "에이전트에게 질문",
       more: "더 많은 도구",
       options: "{{tool}} 옵션",
+    },
+    orgAutoSwitch: {
+      switched: "{{org}}(으)로 전환했습니다",
+      failed: "조직을 전환하지 못했습니다",
     },
     toolHint: {
       done: "완료",
@@ -2599,6 +2625,9 @@ export default {
     decideDescription: "판단해서 계속 진행하세요.",
   },
   promptDialog: {
+    experiment: "발상 확장",
+    experimentHint:
+      "요청 사항을 지키면서 더 과감한 레이아웃과 상호작용을 탐색합니다.",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets 이미지 선택기",
     loadingAssetsPicker: "Assets 선택기 로드 중",
@@ -2955,6 +2984,8 @@ export default {
     openingDesign: "디자인을 여는 중...",
     skipToEditor: "편집기로 이동",
     failedToCreateDesign: "디자인을 만들지 못했습니다",
+    anStudioFlagUnavailable:
+      "디자인 설정을 불러오지 못했습니다. 잠시 후 다시 시도하세요.",
     describeBuild: "만들고 싶은 것을 설명하세요...",
     selected: "{{count}} 선택됨",
     clearVisibleSelection: "보이는 선택 항목 지우기",
@@ -3379,7 +3410,6 @@ export default {
       starting: "앱을 시작하는 중…",
       building: "앱을 빌드하는 중…",
       buildFailed: "앱을 빌드하지 못했습니다",
-      firstPromptChat: "앱이 실행되었습니다. Builder에게 빌드를 맡기세요.",
       retry: "다시 시도",
     },
     menu: {

@@ -2,7 +2,7 @@
 name: data-querying
 description: >-
   General guidance on querying data sources, using existing scripts vs ad-hoc
-  queries, filtering patterns, and generating charts for the analytics app.
+  queries, filtering patterns, and generating charts.
 ---
 
 # Data Querying
@@ -22,6 +22,8 @@ The analytics app connects to multiple data sources. This skill covers general p
 For a question about something an owner-defined dbt metric measures, even without its exact name (for example, a question about weekly active users), resolve the exact dbt name with `find-data` before using `query-dbt-semantic-metric`. If no dbt candidate appears, retry `find-data` once with concept words from the question (synonyms or likely definition terms). If it still has none, call `get-dbt-connection` and inspect both `readiness` and `connections[]`. Use normal source selection only when a successful result has `readiness: "not_connected"` and an empty `connections[]`. If any row is ready, keep dbt as the source even when top-level readiness is null. If rows exist but none is ready, report or resolve their readiness and do not fall back. A failed or unreadable result, `connected: false`, or null readiness is not evidence dbt is absent. When dbt is configured but no candidate exists, ask one business-definition question only when a wrong guess would change the numbers; otherwise say no owner-defined metric matched without claiming it is missing or silently sending the same question to saved SQL or a warehouse metric.
 
 Use `tool-search` to load `query-dbt-semantic-metric` for a matched metric and pass its exact name. Use dbt as the definition and grain source; Sigma and Amplitude are examples or cross-checks.
+
+For a question answered with warehouse SQL, start from `find-data`'s `dbtModels.matches`: deployed dbt models with their `relation` (the table) and owner-written column descriptions. They describe tables, not metrics, so they never replace a matching dbt metric. When the org has a ready dbt connection, the agent also has dbt's read-only MCP tools for full model details, lineage, and sources; use them before guessing joins. A `pending`, `partial`, or `unavailable` `dbtModels` status means a model missing there may still exist.
 
 Pass a listed `connectionId` on `connection_selection_required`. Call `get-dbt-connection` only on `connection_error`, `connection_unavailable`, a connection-required error, or the no-candidate case above, and report its actual readiness or error, keeping unknown distinct from disconnected. Resume results that carry `queryId` and `nextPage` with their `metricName`, `queryId`, and `nextPage`, and no query scope. `pending` resumes while it stays pending, up to five resumes in one turn; then stop and report it as still running, with its `queryId`. A truncated `success` resumes while `nextPage` is present, stopping after five resumes in one turn or when a resume returns the same `nextPage` again; then report it as partial. A recoverable error that carries them (`connection_error`, `provider_error`, `empty_semantic_manifest`, `permission_denied`, or `deployment_not_ready`) gets one resume before other handling; if the resume fails again, report it as returned, and for `connection_error` also call `get-dbt-connection`. Handle the other statuses:
 

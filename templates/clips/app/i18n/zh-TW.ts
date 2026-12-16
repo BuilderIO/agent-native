@@ -1211,6 +1211,9 @@ const messages = {
     clear: "清除篩選條件",
   },
   libraryGrid: {
+    addToSpace: "加入空間",
+    addedToSpace: "已將 {{count}} 個項目加入空間",
+    addToSpaceFailed: "無法將 {{count}} 個項目加入空間",
     spaceRoot: "空間根目錄",
     libraryRoot: "資料庫根目錄",
     engagement: "互動",
@@ -1428,6 +1431,7 @@ const messages = {
     transcript: "轉錄",
     comment: "評論",
     titleOrDescription: "標題或描述",
+    meaning: "含義相關",
     matchAt: "影片中 {{time}} 處比對",
   },
   organizationSwitcher: {

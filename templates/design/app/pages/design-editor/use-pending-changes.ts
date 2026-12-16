@@ -18,17 +18,26 @@ interface Baseline {
   html: string;
   capturedAt: string;
   capturedAfterRunId: string | null;
+  sourceScreenId?: string;
+  location: AppFrameCapture["location"];
   elements: AppFrameCapture["elements"];
 }
 
 export interface PendingChangesState {
   changes: readonly PendingChange[];
   countsByFrame: Readonly<Record<string, number>>;
+  titleByFrame: Readonly<Record<string, string>>;
   status: "loading" | "error" | "ready";
   truncated: boolean;
-  elementsByFrame?: Readonly<Record<string, AppFrameCapture["elements"]>>;
-  captureRunIdByFrame?: Readonly<Record<string, string | null>>;
-  capturedAtByFrame?: Readonly<Record<string, string>>;
+  elementsByFrame: Readonly<Record<string, AppFrameCapture["elements"]>>;
+  captureRunIdByFrame: Readonly<Record<string, string | null>>;
+  capturedAtByFrame: Readonly<Record<string, string>>;
+  captureByFrame: Readonly<
+    Record<
+      string,
+      Pick<AppFrameCapture, "location"> & { sourceScreenId?: string }
+    >
+  >;
   dismiss: (change: PendingChange) => boolean;
   designSystemMarks: (
     frameId: string,
@@ -68,6 +77,15 @@ export function usePendingChanges({
   const frameIds = useMemo(
     () => htmlFileIds.slice(0, MAX_PENDING_FRAMES),
     [htmlFileIds],
+  );
+  const titleByFrame = useMemo(
+    () =>
+      Object.fromEntries(
+        files
+          .filter((file) => file.fileType === "html")
+          .map((file) => [file.id, file.filename]),
+      ),
+    [files],
   );
   const active = enabled && !!designId && frameIds.length > 0;
   const { data, isPending, isError } = useActionQuery<{
@@ -244,6 +262,22 @@ export function usePendingChanges({
     [baselines],
   );
 
+  const captureByFrame = useMemo(
+    () =>
+      Object.fromEntries(
+        Object.entries(baselines ?? {}).map(([frameId, baseline]) => [
+          frameId,
+          {
+            location: baseline.location,
+            ...(baseline.sourceScreenId
+              ? { sourceScreenId: baseline.sourceScreenId }
+              : {}),
+          },
+        ]),
+      ),
+    [baselines],
+  );
+
   const captureRunIdByFrame = useMemo(
     () =>
       Object.fromEntries(
@@ -258,11 +292,13 @@ export function usePendingChanges({
   return {
     changes,
     countsByFrame,
+    titleByFrame,
     designSystemMarks,
     setVariant,
     elementsByFrame,
     captureRunIdByFrame,
     capturedAtByFrame,
+    captureByFrame,
     copiesOf: copiesForNode,
     setJustThisOne: markJustThisOne,
     anchorFileOf: (frameId: string, nodeId: string) =>

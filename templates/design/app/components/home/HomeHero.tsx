@@ -1,6 +1,5 @@
-import { useEffect, useState, type ReactNode } from "react";
-
-import { HomeShaderBackdrop } from "./HomeShaderBackdrop";
+import { GridBackdrop } from "@agent-native/toolkit/ui/base-ui/grid-backdrop";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 
 let homeHasMounted = false;
 
@@ -17,7 +16,11 @@ export function HomeHeroFrame({
         className ? `${className} relative isolate` : "relative isolate"
       }
     >
-      <HomeShaderBackdrop />
+      <GridBackdrop
+        style={
+          { "--grid-backdrop-extent": "min(100vh, 56rem)" } as CSSProperties
+        }
+      />
       {children}
     </div>
   );

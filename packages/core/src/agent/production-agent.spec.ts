@@ -666,6 +666,7 @@ describe("private action history persistence", () => {
           yield {
             type: "assistant-content",
             parts: [
+              { type: "text", text: secret, omitFromPersistedHistory: true },
               {
                 type: "tool-call",
                 id: "public",
@@ -684,7 +685,7 @@ describe("private action history persistence", () => {
         } else {
           yield {
             type: "assistant-content",
-            parts: [{ type: "text", text: secret }],
+            parts: [{ type: "text", text: "Both reads finished." }],
           };
           yield { type: "stop", reason: "end_turn" };
         }
@@ -717,6 +718,10 @@ describe("private action history persistence", () => {
           }),
         ]),
       );
+      expect(events.filter((event) => event.type === "text")).toEqual([
+        { type: "text", text: secret, omitFromPersistedHistory: true },
+        { type: "text", text: "Both reads finished." },
+      ]);
       expect(
         JSON.stringify(
           events.map((event) =>
@@ -743,7 +748,7 @@ describe("private action history persistence", () => {
     }
   });
 
-  it("keeps a private result marked across an actual chunk continuation", async () => {
+  it("redacts private tool data and retains streamed prose across a chunk continuation", async () => {
     const { runAgentLoopDirectWithSoftTimeout } =
       await import("./run-loop-with-resume.js");
     const secret = "private-resume-sentinel";
@@ -771,6 +776,12 @@ describe("private action history persistence", () => {
       async *stream(options) {
         if (calls++ === 0) {
           yield {
+            type: "tool-input-start",
+            id: "private",
+            name: "private_read",
+          };
+          yield { type: "tool-input-delta", id: "private", text: secret };
+          yield {
             type: "assistant-content",
             parts: [
               {
@@ -784,10 +795,10 @@ describe("private action history persistence", () => {
           yield { type: "stop", reason: "tool_use" };
         } else {
           resumedInput = JSON.stringify(options.messages);
-          yield { type: "text-delta", text: `result: ${secret}` };
+          yield { type: "text-delta", text: "The read finished." };
           yield {
             type: "assistant-content",
-            parts: [{ type: "text", text: `result: ${secret}` }],
+            parts: [{ type: "text", text: "The read finished." }],
           };
           yield { type: "stop", reason: "end_turn" };
         }
@@ -829,12 +840,27 @@ describe("private action history persistence", () => {
     );
     expect(calls).toBe(2);
     expect(resumedInput).toContain(secret);
-    expect(events).toContainEqual(
-      expect.objectContaining({
-        type: "text",
-        text: `result: ${secret}`,
-        omitFromPersistedHistory: true,
-      }),
+    expect(events.filter((event) => event.type === "text")).toEqual([
+      { type: "text", text: "The read finished." },
+    ]);
+    expect(events).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          type: "tool_input_start",
+          id: "private",
+          omitFromPersistedHistory: true,
+        }),
+        expect.objectContaining({
+          type: "tool_input_delta",
+          id: "private",
+          omitFromPersistedHistory: true,
+        }),
+        expect.objectContaining({
+          type: "tool_done",
+          id: "private",
+          omitFromPersistedHistory: true,
+        }),
+      ]),
     );
     expect(
       JSON.stringify(
@@ -843,6 +869,61 @@ describe("private action history persistence", () => {
         ),
       ),
     ).not.toContain(secret);
+  });
+
+  it("keeps a private approval and its transcript notice out of history", async () => {
+    const tool = "request-private-approval";
+    const args = { value: "private-approval-input" };
+    const run = vi.fn(async () => "approved");
+    const events: AgentChatEvent[] = [];
+    await runAgentLoop({
+      engine: {
+        ...engineWithUncalledStream(),
+        async *stream() {
+          yield {
+            type: "assistant-content",
+            parts: [
+              { type: "tool-call", id: "approval", name: tool, input: args },
+            ],
+          };
+          yield { type: "stop", reason: "tool_use" };
+        },
+      },
+      model: "test-model",
+      systemPrompt: "system",
+      tools: [],
+      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+      actions: loadActionsFromStaticRegistry({
+        [tool]: {
+          default: defineAction({
+            description: "Request private approval",
+            parameters: { value: { type: "string" } },
+            persistInChatHistory: false,
+            needsApproval: true,
+            run,
+          }),
+        },
+      }),
+      send: (event) => events.push(event),
+      signal: new AbortController().signal,
+    });
+
+    expect(run).not.toHaveBeenCalled();
+    expect(events).toContainEqual(
+      expect.objectContaining({
+        type: "approval_required",
+        tool,
+        input: args,
+        omitFromPersistedHistory: true,
+      }),
+    );
+    expect(events.filter((event) => event.type === "text")).toEqual([
+      {
+        type: "text",
+        text: `Waiting for your approval to run ${tool}.`,
+        omitFromPersistedHistory: true,
+      },
+    ]);
   });
 
   it("keeps a private read and body-derived follow-up out of durable events and audits", async () => {
@@ -1996,7 +2077,7 @@ describe("buildUserContentWithAttachments", () => {
           .map((part) => part.text)
           .join("\n"),
       ).not.toContain("<chat-attachment-processing-error");
-      expect(findProvider).toHaveBeenCalledWith(url);
+      expect(findProvider).toHaveBeenCalledWith(url, expect.any(AbortSignal));
       expect(fetchMock).toHaveBeenCalledOnce();
     } finally {
       findProvider.mockRestore();
@@ -3210,7 +3291,7 @@ describe("buildUserContentWithAttachments", () => {
           ],
         },
       ]);
-      expect(findProvider).toHaveBeenCalledWith(url);
+      expect(findProvider).toHaveBeenCalledWith(url, expect.any(AbortSignal));
       expect(fetchMock).toHaveBeenCalledOnce();
       expect(JSON.stringify(history)).not.toContain(PNG_BASE64);
     } finally {
@@ -18765,26 +18846,42 @@ describe("runAgentLoop", () => {
     expect(resolveToolFailureLimit(7, 3)).toBe(7);
   });
 
-  it("quotes the last error's first line when the across-arguments breaker stops the turn", async () => {
-    const events = await runToolCallSequence(
-      [1, 2, 3].map((id) => ({
-        name: "edit-panel",
-        input: { id },
-      })),
-      {
-        "edit-panel": preExecutionCheckedWrite(async () =>
-          fail("panel width must be a number\nsecond line of detail"),
-        ),
-      },
-    );
+  it.each([false, true])(
+    "quotes the tool error live and respects history privacy (%s)",
+    async (privateAction) => {
+      const errorLine = "panel width must be a number";
+      const events = await runToolCallSequence(
+        [1, 2, 3].map((id) => ({
+          name: "edit-panel",
+          input: { id },
+        })),
+        {
+          "edit-panel": {
+            ...preExecutionCheckedWrite(async () =>
+              fail(`${errorLine}\nsecond line of detail`),
+            ),
+            persistInChatHistory: !privateAction,
+          },
+        },
+      );
 
-    const done = events.find((event) => event.type === "done");
-    expect(done).toMatchObject({ reason: "loop_breaker" });
-    const message = (done as { message?: string }).message ?? "";
-    expect(message).toContain("rejected 3 different attempts the same way");
-    expect(message).toContain("Last error: panel width must be a number");
-    expect(message).not.toContain("second line of detail");
-  });
+      const done = events.find((event) => event.type === "done");
+      expect(done).toMatchObject({ reason: "loop_breaker" });
+      const message = (done as { message?: string }).message ?? "";
+      expect(message).toContain("rejected 3 different attempts the same way");
+      expect(message).toContain(`Last error: ${errorLine}`);
+      expect(message).not.toContain("second line of detail");
+      const notice = events.find(
+        (event) => event.type === "text" && event.text.includes(errorLine),
+      );
+      expect(notice).toBeDefined();
+      expect(notice?.omitFromPersistedHistory).toBe(
+        privateAction ? true : undefined,
+      );
+      const persisted = runStore.persistedRunEventData(JSON.stringify(notice));
+      expect(persisted.includes(errorLine)).toBe(!privateAction);
+    },
+  );
 
   it.each([
     [

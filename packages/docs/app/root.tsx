@@ -66,12 +66,17 @@ import {
   docsAlternateLinksForPath,
   docsMarkdownPathForPath,
 } from "./components/docs-seo";
+import { DocsSections } from "./components/store-site/desktop-guides";
+import { STORE_META } from "./components/store-site/store-meta";
+import {
+  STORE_PREVIEW_INIT_SCRIPT,
+  STORE_SITE_ENABLED,
+} from "./components/store-site/store-site-flag";
 import { SnackbarProvider } from "./components/website-redesign/ds/snackbar";
 import { Footer } from "./components/website-redesign/footer";
 import { SiteHeader } from "./components/website-redesign/site-header";
 import { isStaleDocsChunkError } from "./docs-error-classification.js";
 import { docsI18nCatalog, loadDocsMessages } from "./i18n";
-import { defaultSocialImageMeta } from "./seo";
 import {
   AssistantLoadingProvider,
   AssistantReadyProvider,
@@ -269,25 +274,7 @@ export const links = () => [
   { rel: "apple-touch-icon", href: "/logo192.png", type: "image/png" },
 ];
 
-export const meta = () => [
-  { title: "Agent-Native — The Agentic Application Framework" },
-  {
-    name: "description",
-    content:
-      "Build autonomous agents with intuitive UIs. Define each capability once for the agent, UI, APIs, and integrations. Open-source TypeScript.",
-  },
-  ...defaultSocialImageMeta(),
-  {
-    property: "og:title",
-    content: "Agent-Native — The Agentic Application Framework",
-  },
-  {
-    property: "og:description",
-    content:
-      "Build autonomous agents with intuitive UIs. Define each capability once for the agent, UI, APIs, and integrations. Open-source TypeScript.",
-  },
-  { property: "og:type", content: "website" },
-];
+export const meta = () => STORE_META.home;
 
 function DocsChrome({ children }: { children: React.ReactNode }) {
   const { starCount } = useRootLocaleData();
@@ -361,6 +348,7 @@ function DocsChrome({ children }: { children: React.ReactNode }) {
       <GithubStarCountRevalidator starCount={starCount} />
       <SnackbarProvider>
         <SiteHeader starCount={starCount} />
+        <DocsSections />
         {children}
         <Footer />
         <ConsentBanner privacyPolicyHref="/privacy" />
@@ -546,6 +534,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
             hydrated head agree. */}
         {isBetaDocsBuild() ? <meta name="robots" content="noindex" /> : null}
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        {!STORE_SITE_ENABLED && (
+          <script
+            dangerouslySetInnerHTML={{ __html: STORE_PREVIEW_INIT_SCRIPT }}
+          />
+        )}
         <script
           data-agent-native-locale-init
           suppressHydrationWarning
@@ -578,6 +571,7 @@ export default function Root() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    document.dispatchEvent(new Event("store-router-ready"));
     setMounted(true);
   }, []);
 

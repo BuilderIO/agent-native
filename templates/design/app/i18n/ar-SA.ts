@@ -118,6 +118,7 @@ export default {
     planPro: "احترافي",
     planEnterprise: "للمؤسسات",
     workspacePlan: "خطة مساحة العمل: {{plan}}. إدارة الخطة",
+    organizations: "المنظمات",
     inviteCardTitle: "أضف أعضاء إلى فريقك",
     inviteCardDescription: "ادعُ زملاءك للتصميم معًا.",
     dismissInviteCard: "إغلاق بطاقة الدعوة",
@@ -133,11 +134,10 @@ export default {
     loadError: "تعذّر تحميل القائمة",
     retry: "إعادة المحاولة",
     steps: {
-      createDesign: "أنشئ تصميمك الأول",
-      useRealData: "استخدم بياناتك الحقيقية",
+      buildApp: "أنشئ تطبيقك الأول",
+      makeEdits: "أجرِ أولى تعديلاتك",
       shareFeedback: "شارك للحصول على ملاحظات",
       inviteTeammate: "ادعُ زميلًا",
-      saveTemplate: "احفظ تصميمًا كقالب",
     },
   },
   settings: {
@@ -220,6 +220,7 @@ export default {
     },
   },
   common: {
+    cancel: "إلغاء",
     loading: "جارٍ التحميل...",
     genericError: "حدث خطأ ما",
     notifications: "الإشعارات",
@@ -1277,6 +1278,7 @@ export default {
       hideFilePanel: "إخفاء لوحة الملفات",
       showFilePanel: "إظهار لوحة الملفات",
       switchPage: "تبديل الصفحة",
+      newPage: "صفحة جديدة",
     },
     responsiveInteract: {
       deviceCustom: "مخصص · {{width}}×{{height}}",
@@ -1384,23 +1386,42 @@ export default {
       tooLarge:
         "هذه الصفحة كبيرة جدًا على الالتقاط. جرّب What's on screen أو Pick a part.",
       nothingPicked: "اختر جزءًا من الصفحة أولًا.",
+      liveMenu: {
+        selectForAgent: "اختيار للوكيل",
+        comment: "تعليق",
+        copyToDesign: "نسخ إلى التصميم",
+      },
       unreadable: "تعذّرت قراءة الصفحة لالتقاطها.",
       failed: "تعذّر الالتقاط إلى اللوحة.",
       refreshed: "تم تحديث {{name}} من التطبيق",
       refreshedBuild:
         "تم تحديث {{name}}: {{landed}} تم تطبيقها، {{missed}} لم تُطبَّق",
       pending: "{{count}} معلّقة",
-      pendingHint:
-        "تعديلات على هذا الإطار لم تُضف إلى الكود بعد. أنشئها من قائمة الإنشاء.",
+      pendingHint: "تم التعديل على اللوحة. هذه التعديلات ليست في كود التطبيق.",
       codeChanged: "تغيّر الكود",
       codeChangedHint:
-        "غيّر وكيل كود هذا الإطار. افتح التطبيق على هذه الصفحة، ثم اختر تحديث من الالتقاط.",
+        "غيّر وكيل شيفرة هذا الإطار. افتحه في Interact أو حدّث نسخة اللوحة.",
+      building: "جارٍ البناء",
+      buildFailed: "فشل البناء",
       statusUnknown: "الحالة غير معروفة",
+      notInPreview: "غير معروض في المعاينة",
+      notInPreviewAtWidth: "غير معروض في المعاينة بهذا العرض",
       statusUnknownHint: "تعذّر التحقق مما إذا كان كود هذا الإطار قد تغيّر.",
       origin: "تم الالتقاط من",
       originWidth: "بعرض {{width}} بكسل",
       askAgent: "اسأل الوكيل",
       openInInteract: "فتح في Interact",
+      buildFrame: "بناء هذا الإطار",
+      refreshKeep: "الاحتفاظ بتعديلاتي",
+      refreshReplace: "الاستبدال بالالتقاط الجديد",
+      refreshNew: "التقاط كإطار جديد",
+      replaceConfirmTitle: "إزالة تعديلاتك على هذا الإطار؟",
+      replaceConfirmDescription:
+        "سيؤدي الاستبدال بالالتقاط الجديد إلى تجاهل التعديلات التي أجريتها هنا. لا يمكن التراجع عن ذلك.",
+      refreshReplaceAction: "استبدال",
+      refreshUnplaced: "تعذّر نقل بعض تعديلات {{name}}. يقوم الوكيل بتطبيقها.",
+      refreshUnplacedPrompt:
+        "تعذّر تطبيق هذه التعديلات على الالتقاط الجديد عند تحديث {{name}}. طبّق كل تعديل على ذلك الإطار باستخدام edit-design، ثم أخبرني بما فعلته:\n{{edits}}",
       deleteFrame: "حذف الإطار",
       captured: "تم الالتقاط إلى اللوحة باسم {{name}}",
       showOnCanvas: "إظهار على اللوحة",
@@ -1729,6 +1750,7 @@ export default {
     build: {
       trigger: "تنفيذ",
       dismiss: "تجاهل التغيير",
+      retry: "إعادة المحاولة",
       text: "النص",
       loadError: "تعذّر تحميل تغييراتك",
       truncated: "يتم فحص أول 50 إطارًا فقط بحثًا عن التغييرات",
@@ -1740,23 +1762,23 @@ export default {
       justThisOneFailed: "تعذّر تغيير هذا الإعداد",
       run: "بناء التغييرات",
       finished: "اكتمل البناء",
+      nothingToBuild: "لا توجد تغييرات معلقة للبناء",
       result:
         "{{landed}} تم تطبيقها، {{missed}} لم تُطبَّق، {{waiting}} بانتظار التحديث",
       files: "الملفات المتغيرة: {{files}}",
       filesUnknown: "الملفات التي تغيرت غير معروفة",
-      statusLanded: "تم التطبيق",
-      statusMissed: "لم يُطبَّق",
-      statusSent: "بانتظار التحديث",
+      statusLanded: "في الكود",
+      statusMissed: "غير موجود",
+      statusSent: "أُرسل",
+      statusNotSent: "لم يُرسل",
       statusFailed: "لم يُطبَّق",
-      switchTitle: "المغادرة مع تغييرات غير مبنية؟",
-      switchDescription: "التغييرات التي ليست في كود التطبيق بعد: {{count}}.",
-      stay: "البقاء",
       discard: "تجاهل",
-      textFromData: "هذا النص يأتي من البيانات. اطلب من الوكيل تغييره.",
-      askAgent: "اسأل الوكيل",
-      turnTitle: "هل تريد بناء تغييراتك قبل سؤال الوكيل؟",
-      turnDescription: "تغييرات ليست في كود التطبيق بعد: {{count}}.",
-      cancel: "إلغاء",
+      checkAppTitle: "إعادة محاولة هذا التغيير؟",
+      checkAppDescription:
+        "قد يكون Builder ما زال يطبّق هذا التغيير. تحقّق من التطبيق أولاً.",
+      checkAppCancel: "إلغاء",
+      textFromData:
+        "هذا النص يأتي من البيانات. سيغيّره Build حيث تُعرَّف هذه البيانات.",
     },
     signUpToSave: "سجل",
     signUpToSaveDescription:
@@ -1797,6 +1819,10 @@ export default {
       askAgent: "اسأل الوكيل",
       more: "أدوات أخرى",
       options: "خيارات {{tool}}",
+    },
+    orgAutoSwitch: {
+      switched: "تم التبديل إلى {{org}}",
+      failed: "تعذّر تبديل المؤسسة",
     },
     toolHint: {
       done: "تم",
@@ -2617,6 +2643,8 @@ export default {
     decideDescription: "استخدم الحكم واستمر.",
   },
   promptDialog: {
+    experiment: "استكشاف",
+    experimentHint: "استكشف تخطيطات وتفاعلات أكثر جرأة مع الالتزام بمتطلباتك.",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets منتقي الصور",
     loadingAssetsPicker: "تحميل منتقي Assets",
@@ -2977,6 +3005,8 @@ export default {
     openingDesign: "جارٍ فتح التصميم...",
     skipToEditor: "الانتقال إلى المحرر",
     failedToCreateDesign: "تعذر إنشاء التصميم",
+    anStudioFlagUnavailable:
+      "تعذر تحميل إعدادات التصميم. حاول مرة أخرى بعد قليل.",
     describeBuild: "صف ما تريد إنشاءه...",
     selected: "تم تحديد {{count}}",
     clearVisibleSelection: "مسح التحديد المرئي",
@@ -3440,7 +3470,6 @@ export default {
       starting: "جارٍ تشغيل تطبيقك…",
       building: "جارٍ إنشاء تطبيقك…",
       buildFailed: "تعذّر إنشاء تطبيقك",
-      firstPromptChat: "التطبيق يعمل الآن. اطلب من Builder بناءه.",
       retry: "إعادة المحاولة",
     },
     menu: {

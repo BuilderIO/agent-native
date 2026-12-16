@@ -1059,16 +1059,19 @@ test("measures every template for database runtime and budget changes, and Creat
   assert.deepEqual(full.queryBudgetApps, [...QUERY_BUDGET_APPS]);
 });
 
-test("splits every query budget template across two shards", () => {
+test("splits every query budget template across four shards", () => {
   const scope = classifyChangedPaths(["packages/core/src/db/client.ts"]);
 
   assert.deepEqual(
     scope.queryBudgetShards.map((shard) => shard.shard),
-    ["1/2", "2/2"],
+    ["1/4", "2/4", "3/4", "4/4"],
   );
-  const [first, second] = scope.queryBudgetShards.map((shard) => shard.apps);
-  assert.ok(Math.abs(first.length - second.length) <= 1);
-  assert.deepEqual([...first, ...second].sort(), [...QUERY_BUDGET_APPS].sort());
+  const sizes = scope.queryBudgetShards.map((shard) => shard.apps.length);
+  assert.ok(Math.max(...sizes) - Math.min(...sizes) <= 1);
+  assert.deepEqual(
+    scope.queryBudgetShards.flatMap((shard) => shard.apps).sort(),
+    [...QUERY_BUDGET_APPS].sort(),
+  );
 });
 
 test("runs one query budget job for a one-template change and none when off", () => {
@@ -4136,6 +4139,9 @@ test("selects Core integration E2E for its runtime dependencies and specs", () =
     "packages/core/src/provider-api/write-queue.ts",
     "packages/core/src/provider-api/provider-budget.ts",
     "packages/core/src/provider-api/write-queue.postgres.integration.test.ts",
+    "packages/core/src/collab/ydoc-manager.ts",
+    "packages/core/src/collab/storage.ts",
+    "packages/core/src/collab/ydoc-manager.postgres.integration.test.ts",
     "packages/core/src/agent/engine/translate-ai-sdk.ts",
     "packages/core/src/db/client.ts",
     "packages/core/src/scripts/db/postgres-client.ts",
@@ -4169,6 +4175,7 @@ test("selects Core integration E2E for its runtime dependencies and specs", () =
   for (const path of [
     "packages/core/src/feature-flags/registry.ts",
     "packages/core/src/localization/server.spec.ts",
+    "packages/core/src/collab/client.ts",
     "packages/toolkit/src/index.ts",
   ]) {
     assert.equal(

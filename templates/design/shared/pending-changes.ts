@@ -23,9 +23,19 @@ export interface PendingChange {
   scope: "all-copies" | { copyIndex: number };
   placedAfter?: SourceAnchor;
   lookalikes?: number;
+  fromData?: boolean;
 }
 
+export const MAX_CHANGES_PER_BUILD = 200;
+
+export const changeKey = (
+  change: Pick<PendingChange, "frameId" | "nodeId" | "property" | "after">,
+): string =>
+  `${change.frameId}|${change.nodeId}|${change.property}|${change.after}`;
+
 const NODE_ID_ATTRIBUTE = "data-agent-native-node-id";
+// Mirrors app/components/design/bridge/data-bound-text.ts; shared code can't import the bridge module.
+const TEXT_FROM_DATA_ATTRIBUTE = "data-agent-native-text-from-data";
 export const VARIANT_ATTRIBUTE = "data-variant";
 const NOT_CONTENT_TAGS = new Set([
   "script",
@@ -99,7 +109,7 @@ export function diffFrameAgainstCapture(
     before: string,
     after: string,
     scope: PendingChange["scope"] = "all-copies",
-    extra?: Pick<PendingChange, "placedAfter" | "lookalikes">,
+    extra?: Pick<PendingChange, "placedAfter" | "lookalikes" | "fromData">,
   ) =>
     changes.push({
       frameId: frame.id,
@@ -124,8 +134,19 @@ export function diffFrameAgainstCapture(
     const scope = copyIndex === -1 ? "all-copies" : { copyIndex };
     const textBefore = ownText(base);
     const textAfter = ownText(current);
+    const fromData = attribute(base, TEXT_FROM_DATA_ATTRIBUTE) !== undefined;
     if (textBefore !== textAfter)
-      emit(id, anchor, "text", textBefore, textAfter, scope);
+      emit(
+        id,
+        anchor,
+        "text",
+        textBefore,
+        textAfter,
+        fromData && copies.length > 1
+          ? { copyIndex: copies.indexOf(id) }
+          : scope,
+        fromData ? { fromData: true } : undefined,
+      );
     const variantBefore = attribute(base, VARIANT_ATTRIBUTE) ?? "";
     const variantAfter = attribute(current, VARIANT_ATTRIBUTE) ?? "";
     if (variantBefore !== variantAfter) {

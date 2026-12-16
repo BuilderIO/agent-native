@@ -123,6 +123,7 @@ export default {
     planPro: "Pro",
     planEnterprise: "Enterprise",
     workspacePlan: "Offre de l’espace de travail : {{plan}}. Gérer l’offre",
+    organizations: "Organisations",
     inviteCardTitle: "Ajoutez des membres à votre équipe",
     inviteCardDescription: "Invitez votre équipe à concevoir ensemble.",
     dismissInviteCard: "Fermer la carte d'invitation",
@@ -138,11 +139,10 @@ export default {
     loadError: "Impossible de charger votre liste",
     retry: "Réessayer",
     steps: {
-      createDesign: "Créez votre premier design",
-      useRealData: "Utilisez vos données réelles",
+      buildApp: "Créez votre première application",
+      makeEdits: "Faites vos premières modifications",
       shareFeedback: "Partagez pour recueillir des retours",
       inviteTeammate: "Invitez un collègue",
-      saveTemplate: "Enregistrez un design comme modèle",
     },
   },
   settings: {
@@ -227,6 +227,7 @@ export default {
     },
   },
   common: {
+    cancel: "Annuler",
     loading: "Chargement...",
     genericError: "Quelque chose s'est mal passé",
     notifications: "Notifications",
@@ -1303,6 +1304,7 @@ export default {
       hideFilePanel: "Masquer le panneau des fichiers",
       showFilePanel: "Afficher le panneau des fichiers",
       switchPage: "Changer de page",
+      newPage: "Nouvelle page",
     },
     responsiveInteract: {
       deviceCustom: "Personnalisé · {{width}}×{{height}}",
@@ -1400,6 +1402,11 @@ export default {
       tooLarge:
         "Cette page est trop volumineuse pour être capturée. Essayez What's on screen ou Pick a part.",
       nothingPicked: "Sélectionnez d’abord une partie de la page.",
+      liveMenu: {
+        selectForAgent: "Sélectionner pour l’agent",
+        comment: "Commenter",
+        copyToDesign: "Copier dans Design",
+      },
       unreadable: "Impossible de lire la page pour la capturer.",
       failed: "Impossible de capturer sur le canevas.",
       refreshed: "{{name}} actualisé depuis l'app",
@@ -1407,17 +1414,33 @@ export default {
         "{{name}} actualisé : {{landed}} appliqués, {{missed}} manqués",
       pending: "{{count}} en attente",
       pendingHint:
-        "Modifications de ce cadre qui ne sont pas encore dans le code. Appliquez-les depuis le menu Build.",
+        "Modifié sur le canevas. Ces modifications ne figurent pas dans le code de l'application.",
       codeChanged: "Code modifié",
       codeChangedHint:
-        "Un agent a modifié le code de ce cadre. Ouvrez l'app sur cette page, puis choisissez Actualiser dans Capturer.",
+        "Un agent a modifié le code de ce cadre. Ouvrez-le dans Interact ou actualisez la copie du canevas.",
+      building: "Construction en cours",
+      buildFailed: "Échec de la construction",
       statusUnknown: "Statut inconnu",
+      notInPreview: "Absent de l'aperçu",
+      notInPreviewAtWidth: "Absent de l'aperçu à cette largeur",
       statusUnknownHint:
         "Impossible de vérifier si le code de ce cadre a changé.",
       origin: "Capturé depuis",
       originWidth: "{{width}} px de large",
       askAgent: "Demander à l'agent",
       openInInteract: "Ouvrir dans Interact",
+      buildFrame: "Compiler ce cadre",
+      refreshKeep: "Conserver mes modifications",
+      refreshReplace: "Remplacer par la nouvelle capture",
+      refreshNew: "Capturer comme nouveau cadre",
+      replaceConfirmTitle: "Supprimer vos modifications sur ce cadre ?",
+      replaceConfirmDescription:
+        "Le remplacer par la nouvelle capture supprime les modifications faites ici. Cette action est irréversible.",
+      refreshReplaceAction: "Remplacer",
+      refreshUnplaced:
+        "Certaines modifications de {{name}} n'ont pas pu être conservées. L'agent les applique.",
+      refreshUnplacedPrompt:
+        "L'actualisation de {{name}} n'a pas pu appliquer ces modifications à la nouvelle capture. Applique chacune sur ce cadre avec edit-design, puis dis-moi ce que tu as fait :\n{{edits}}",
       deleteFrame: "Supprimer le cadre",
       captured: "Capturé sur le canevas sous le nom {{name}}",
       showOnCanvas: "Afficher sur le canevas",
@@ -1761,6 +1784,7 @@ export default {
     build: {
       trigger: "Build",
       dismiss: "Ignorer la modification",
+      retry: "Réessayer",
       text: "Texte",
       loadError: "Impossible de charger vos modifications",
       truncated: "Seuls les 50 premiers frames sont vérifiés",
@@ -1772,26 +1796,23 @@ export default {
       justThisOneFailed: "Impossible de modifier ce réglage",
       run: "Lancer le Build",
       finished: "Build terminé",
+      nothingToBuild: "Aucune modification en attente à compiler",
       result:
         "{{landed}} appliqués, {{missed}} manqués, {{waiting}} en attente d'actualisation",
       files: "Fichiers modifiés : {{files}}",
       filesUnknown: "Les fichiers modifiés ne sont pas connus",
-      statusLanded: "Appliqué",
-      statusMissed: "Manqué",
-      statusSent: "En attente d'actualisation",
+      statusLanded: "Dans le code",
+      statusMissed: "Introuvable",
+      statusSent: "Envoyé",
+      statusNotSent: "Non envoyé",
       statusFailed: "Non appliqué",
-      switchTitle: "Quitter avec des modifications non construites ?",
-      switchDescription:
-        "Modifications pas encore dans le code de l'app : {{count}}.",
-      stay: "Rester",
       discard: "Annuler les modifications",
+      checkAppTitle: "Réessayer ce changement ?",
+      checkAppDescription:
+        "Builder applique peut-être encore ce changement. Vérifiez d'abord l'application.",
+      checkAppCancel: "Annuler",
       textFromData:
-        "Ce texte provient de données. Demandez à l'agent de le modifier.",
-      askAgent: "Demander à l'agent",
-      turnTitle: "Construire vos modifications avant de solliciter l'agent ?",
-      turnDescription:
-        "Modifications pas encore dans le code de l'app : {{count}}.",
-      cancel: "Annuler",
+        "Ce texte provient de données. Build le modifiera là où ces données sont définies.",
     },
     signUpToSave: "S'inscrire",
     signUpToSaveDescription:
@@ -1834,6 +1855,10 @@ export default {
       askAgent: "Demander à l’agent",
       more: "Plus d’outils",
       options: "Options de {{tool}}",
+    },
+    orgAutoSwitch: {
+      switched: "Vous êtes maintenant dans {{org}}",
+      failed: "Impossible de changer d'organisation",
     },
     toolHint: {
       done: "Terminé",
@@ -2674,6 +2699,9 @@ export default {
     decideDescription: "Faites preuve de jugement et continuez.",
   },
   promptDialog: {
+    experiment: "Explorer",
+    experimentHint:
+      "Explorez des mises en page et des interactions plus audacieuses en respectant vos consignes.",
     assetsTitle: "Assets",
     assetsImagePicker: "Sélecteur d'images Assets",
     loadingAssetsPicker: "Chargement du sélecteur Assets",
@@ -3037,6 +3065,8 @@ export default {
     openingDesign: "Ouverture du design...",
     skipToEditor: "Accéder à l’éditeur",
     failedToCreateDesign: "Impossible de créer le design",
+    anStudioFlagUnavailable:
+      "Impossible de charger les paramètres du design. Réessayez dans un instant.",
     describeBuild: "Décrivez ce que vous voulez créer...",
     selected: "{{count}} sélectionné",
     clearVisibleSelection: "Effacer la sélection visible",
@@ -3481,7 +3511,6 @@ export default {
       starting: "Démarrage de votre app…",
       building: "Création de votre app…",
       buildFailed: "Impossible de créer votre app",
-      firstPromptChat: "L’app est lancée. Demande à Builder de la construire.",
       retry: "Réessayer",
     },
     menu: {

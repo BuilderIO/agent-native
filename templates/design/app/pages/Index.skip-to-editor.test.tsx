@@ -58,7 +58,9 @@ const mocks = vi.hoisted(() => ({
   trackDesignRelay: vi.fn(),
 }));
 
-vi.mock("../lib/an-studio", () => ({ useAnStudioEnabled: () => false }));
+vi.mock("../lib/an-studio", () => ({
+  useAnStudioFlag: () => ({ value: false, status: "ready" }),
+}));
 vi.mock("@/lib/design-relay-tracking", () => ({
   trackDesignRelay: (...args: unknown[]) => mocks.trackDesignRelay(...args),
   runWhenTabVisible: (callback: () => void) => (callback(), () => {}),
