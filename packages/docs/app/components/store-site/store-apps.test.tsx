@@ -332,12 +332,12 @@ it.each(["marimo", "readest"])(
       </MemoryRouter>,
     );
     expect(document.querySelector('a[href^="agentnative-app:"]')).toBeNull();
+    expect(screen.queryByRole("link", { name: "store.download" })).toBeNull();
     expect(
-      screen
-        .getByRole("link", {
-          name: "store.open",
-        })
-        .getAttribute("href"),
+      screen.getByRole("link", { name: "store.source" }).getAttribute("href"),
+    ).toBe(retired.source);
+    expect(
+      screen.getByRole("link", { name: "store.open" }).getAttribute("href"),
     ).toBe(retired.url);
   },
 );
