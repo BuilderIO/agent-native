@@ -1,0 +1,205 @@
+div.calendar-month-scroll {
+  overflow: hidden;
+  font-family: var(--calendar-content-font);
+}
+
+div.calendar-month {
+  height: 100%;
+  grid-template-columns: repeat(var(--column-count), minmax(0, 1fr));
+  grid-template-rows: 29px repeat(var(--week-count), minmax(0, 1fr));
+}
+
+.calendar-toolbar-title {
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+}
+
+.calendar-month .calendar-month-weekday {
+  position: relative;
+  z-index: 1;
+  align-self: start;
+  align-items: flex-start;
+  justify-content: center;
+  height: 47px;
+  margin-top: 6px;
+  padding: 0.5px 0 0;
+  color: var(--calendar-text-muted, hsl(var(--muted-foreground)));
+  font-size: 13px;
+  font-feature-settings: normal;
+  line-height: 18px;
+  text-transform: none;
+}
+
+.calendar-month .calendar-month-weekday[data-today="true"] {
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+  font-weight: 500;
+}
+
+.calendar-month .calendar-month-day {
+  display: grid;
+  grid-auto-rows: min-content;
+  row-gap: 2px;
+  align-content: start;
+  position: relative;
+  padding: 24px 5px 5px;
+  border: 0;
+  border-top: 1px solid hsl(var(--border) / 0.2);
+  border-right: 1px solid hsl(var(--border) / 0.36);
+  background: hsl(var(--background));
+}
+
+.calendar-month .calendar-month-day[data-outside="true"] {
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+  background: hsl(var(--background));
+}
+
+.calendar-month
+  .calendar-month-day[data-outside="true"]
+  .calendar-month-day-number-label {
+  
+  color: var(--calendar-text-muted, hsl(var(--muted-foreground)));
+  opacity: 1;
+}
+
+.calendar-month .calendar-month-day[data-weekend="true"] {
+  background: hsl(var(--calendar-weekend-cell-background, var(--background)));
+}
+
+.calendar-month .calendar-month-day[data-last-column="true"] {
+  border-right: 0;
+}
+
+.calendar-month .calendar-month-day .calendar-month-day-number {
+  position: absolute;
+  z-index: 2;
+  top: 4px;
+  right: 4px;
+  width: auto;
+  height: 18px;
+  display: block;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+  background: transparent;
+  font-size: 13px;
+  font-weight: 400;
+  font-feature-settings: var(
+    --calendar-reference-date-font-feature-settings,
+    "ss01",
+    "ss02"
+  );
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.calendar-month .calendar-month-day-number-label {
+  display: block;
+  pointer-events: none;
+}
+
+.calendar-month
+  .calendar-month-day[data-today="true"]
+  .calendar-month-day-number {
+  border-radius: 4px;
+  background: hsl(var(--calendar-red));
+  color: hsl(var(--primary-foreground));
+  font-weight: 500;
+}
+
+/* The reference's today square is 21x21 when the number stands alone; the
+ * first-of-month label keeps its own width and 18px height. */
+
+.calendar-month
+  .calendar-month-day-number:not(
+    :has(.calendar-month-day-number-label[data-month-start="true"])
+  ) {
+  right: 4px;
+  width: 17px;
+  text-align: center;
+}
+
+.calendar-month
+  .calendar-month-day[data-last-column="true"]
+  .calendar-month-day-number {
+  right: 5px;
+}
+
+.calendar-month-loading {
+  grid-template-columns: repeat(var(--column-count), minmax(0, 1fr));
+}
+
+.calendar-month .calendar-month-event {
+  display: flex;
+  align-items: center;
+  font-weight: 400;
+}
+
+.calendar-month .calendar-month-event-time {
+  flex: 0 0 auto;
+}
+
+.calendar-month .calendar-month-event-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  :root
+    .calendar-month
+    .calendar-month-event[data-all-day="false"]
+    .calendar-month-event-time {
+    display: none;
+  }
+}
+
+.calendar-month .calendar-month-event[data-span-position] {
+  min-height: 18px;
+}
+
+.calendar-month .calendar-month-event[data-span-position="start"],
+.calendar-month .calendar-month-event[data-span-position="middle"] {
+  width: calc(100% + 10px);
+}
+
+.calendar-month .calendar-month-event[data-span-position="end"] {
+  width: calc(100% + 10px);
+  margin-left: -10px;
+}
+
+.calendar-month
+  .calendar-month-day-number-label[data-month-start="true"]
+  .calendar-month-day-number-month {
+  font-weight: 700;
+}
+
+.calendar-month
+  .calendar-month-day-number-label[data-month-start="true"]
+  .calendar-month-day-number-value {
+  font-weight: 400;
+}
+
+.calendar-month .calendar-month-overflow {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  height: 16px;
+  font-size: 12px;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+@media (max-width: 700px) {
+  .calendar-month .calendar-month-overflow {
+    box-sizing: border-box;
+    min-height: 44px;
+    margin-block: -14px;
+  }
+}

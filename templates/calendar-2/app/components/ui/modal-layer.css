@@ -1,0 +1,70 @@
+/* Selects, menus and popovers opened inside a dialog portal to the body at the toolkit's 290, which is
+   under the calendar modal layer (420). Lift them to the editor layer. The floating
+   event card keeps its own 404 so dialogs still cover it. */
+[data-radix-popper-content-wrapper]
+  > :is(
+    [role="listbox"],
+    [role="menu"],
+    [role="dialog"]:not(.calendar-event-popover)
+  ) {
+  z-index: var(--calendar-editor-layer, 430);
+}
+
+[role="dialog"]:not([data-calendar-modal]):has(> [cmdk-root]) {
+  z-index: var(--calendar-editor-layer, 430);
+}
+
+[data-state]:has(
+  + [role="dialog"]:not([data-calendar-modal]):has(> [cmdk-root])
+) {
+  z-index: calc(var(--calendar-editor-layer, 430) - 1);
+}
+
+[data-calendar-modal] > button.absolute {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  color: var(--calendar-reference-text-faint, hsl(var(--muted-foreground)));
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 1;
+}
+
+[data-calendar-modal] > button.absolute:hover,
+[data-calendar-modal] > button.absolute:focus-visible {
+  background: transparent;
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+}
+
+@media (max-width: 639.98px) {
+  [data-calendar-modal],
+  [data-calendar-confirmation] {
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 32px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+@media (pointer: coarse) {
+  [data-calendar-confirmation] {
+    max-height: calc(100dvh - 32px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  [data-calendar-confirmation] button:not([role="radio"]),
+  .calendar-rsvp-response-dialog button:not([role="radio"]) {
+    min-height: 44px;
+  }
+
+  [data-calendar-confirmation] .calendar-guest-updates-send-menu {
+    width: 44px;
+    min-width: 44px;
+  }
+}

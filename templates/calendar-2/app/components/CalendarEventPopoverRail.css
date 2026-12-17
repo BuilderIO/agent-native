@@ -1,0 +1,48 @@
+.calendar-event-popover {
+  --calendar-popover-inset-x: 16px;
+  --calendar-popover-rail-gutter: 18px;
+  --calendar-popover-rail-gap: 10px;
+  --calendar-popover-rail-content-offset: calc(
+    var(--calendar-popover-rail-gutter) + var(--calendar-popover-rail-gap)
+  );
+}
+
+.calendar-popover-rail-row {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: var(--calendar-popover-rail-gutter, 18px) minmax(
+      0,
+      1fr
+    );
+  align-items: center;
+  column-gap: var(--calendar-popover-rail-gap, 10px);
+  min-width: 0;
+  padding-inline: var(--calendar-popover-inset-x, 16px);
+}
+
+.calendar-popover-rail-row--start {
+  align-items: start;
+}
+
+.calendar-popover-rail-row--divided {
+  border-bottom: 1px solid hsl(var(--border) / 0.66);
+}
+
+.calendar-popover-rail-icon {
+  grid-column: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--calendar-popover-rail-gutter, 18px);
+  min-height: 18px;
+  color: var(--calendar-text-quiet, hsl(var(--muted-foreground)));
+}
+
+.calendar-popover-rail-row--start > .calendar-popover-rail-icon {
+  padding-top: 1px;
+}
+
+.calendar-popover-rail-content {
+  grid-column: 2;
+  min-width: 0;
+}

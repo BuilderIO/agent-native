@@ -94,6 +94,7 @@
   "assets": [],
   "brain": [],
   "calendar": [],
+  "calendar-2": [],
   "chat": [],
   "clips": [],
   "content": [],
@@ -149,7 +150,9 @@
     "update-crm-record"
   ],
   "design": [],
-  "dispatch": ["list-workspace-connections"],
+  "dispatch": [
+    "list-workspace-connections"
+  ],
   "factory": [
     "create-factory",
     "create-factory-automation",

@@ -1,0 +1,29 @@
+.scheduling-provider-calendar-fields {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0;
+  font-size: 13px;
+  line-height: 18px;
+}
+.scheduling-provider-destination,
+.scheduling-provider-conflict-toggle {
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 8px;
+  gap: 8px;
+}
+.scheduling-provider-destination > button {
+  flex: 1;
+}
+.scheduling-provider-conflict-picker {
+  justify-content: flex-start;
+  min-height: 30px;
+  margin-left: 34px;
+  gap: 6px;
+  padding: 0 8px;
+  font-size: inherit;
+}
+.scheduling-provider-conflict-detail {
+  color: var(--calendar-text-muted);
+}

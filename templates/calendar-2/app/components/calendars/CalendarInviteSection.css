@@ -1,0 +1,105 @@
+/* Zero-state invite section. The reference keeps it in the context panel under the welcome
+   checklist: a section header with a dismiss control, then a card whose title is secondary text and
+   whose body is the invite button or the suggested people. */
+.calendar-invite {
+  padding: 10px 8px;
+  border-bottom: 1px solid hsl(var(--border));
+}
+.calendar-invite-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 8px;
+}
+.calendar-invite-header h3 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+.calendar-invite-dismiss {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.calendar-invite-dismiss:hover {
+  background: hsl(var(--accent));
+}
+.calendar-invite-card {
+  margin-top: 4px;
+  padding: 10px 10px 12px;
+  border-radius: var(--radius-l, 12px);
+  background: hsl(var(--muted));
+}
+.calendar-invite-card-title {
+  margin: 0 0 10px;
+  color: hsl(var(--muted-foreground));
+  font-size: 12px;
+  line-height: 18px;
+}
+.calendar-invite-generic {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 4px 10px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 6px;
+  background: hsl(var(--background));
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.calendar-invite-generic:hover {
+  background: hsl(var(--accent));
+}
+.calendar-invite-contacts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.calendar-invite-contact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+}
+.calendar-invite-contact-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.calendar-invite-contact-invite,
+.calendar-invite-contact-dismiss {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.calendar-invite-contact-invite {
+  padding: 2px 8px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 6px;
+}
+.calendar-invite-contact-invite:hover,
+.calendar-invite-contact-dismiss:hover {
+  background: hsl(var(--accent));
+}
+.calendar-invite-contact-dismiss {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+}

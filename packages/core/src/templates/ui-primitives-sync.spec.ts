@@ -65,6 +65,41 @@ const ALLOW_LIST: Array<[string, string, string]> = [
     "factory",
     "app-specific textarea behavior for factory forms",
   ],
+  [
+    "alert-dialog.tsx",
+    "calendar-2",
+    "wraps the Toolkit primitive with the House surface parts",
+  ],
+  [
+    "context-menu.tsx",
+    "calendar-2",
+    "wraps the Toolkit primitive with the House surface parts",
+  ],
+  [
+    "dialog.tsx",
+    "calendar-2",
+    "wraps the Toolkit primitive with the House surface parts",
+  ],
+  [
+    "dropdown-menu.tsx",
+    "calendar-2",
+    "wraps the Toolkit primitive with the House surface parts",
+  ],
+  [
+    "popover.tsx",
+    "calendar-2",
+    "wraps the Toolkit primitive with the House surface parts",
+  ],
+  [
+    "select.tsx",
+    "calendar-2",
+    "wraps the Toolkit primitive with the House surface parts",
+  ],
+  [
+    "toolkit-provider.tsx",
+    "calendar-2",
+    "registers the House design system and its stylesheets",
+  ],
 ];
 
 // oracle-change: Design has no local UI implementations after the Base UI rebuild
@@ -111,6 +146,36 @@ const LOCAL_IMPLEMENTATION_ALLOW_LIST: Array<
     "uses the shadcn line variant with an underline active state for Slides home filters and library tabs",
   ],
   ["slides", "tabs.tsx", "uses line-variant tabs in the Slides home library"],
+  [
+    "calendar-2",
+    "alert-dialog.tsx",
+    "wraps the Toolkit primitive with the House surface parts",
+  ],
+  [
+    "calendar-2",
+    "context-menu.tsx",
+    "wraps the Toolkit primitive with the House surface parts",
+  ],
+  [
+    "calendar-2",
+    "dialog.tsx",
+    "wraps the Toolkit primitive with the House surface parts",
+  ],
+  [
+    "calendar-2",
+    "dropdown-menu.tsx",
+    "wraps the Toolkit primitive with the House surface parts",
+  ],
+  [
+    "calendar-2",
+    "popover.tsx",
+    "wraps the Toolkit primitive with the House surface parts",
+  ],
+  [
+    "calendar-2",
+    "select.tsx",
+    "wraps the Toolkit primitive with the House surface parts",
+  ],
 ];
 
 const scope = readTemplateScope();
@@ -120,6 +185,7 @@ const EXPECTED_ACTIVE_TEMPLATES = [
   "assets",
   "brain",
   "calendar",
+  "calendar-2",
   "chat",
   "clips",
   "content",

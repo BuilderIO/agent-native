@@ -1,0 +1,67 @@
+@import "../../../packages/design-system/css/tokens.css";
+@import "../../../packages/design-system/css/direction.css";
+@import "../../../packages/design-system/css/text-styles.css";
+@import "../../../packages/design-system/css/parts/button.css";
+@import "../../../packages/design-system/css/parts/checkbox.css";
+@import "../../../packages/design-system/css/parts/switch.css";
+@import "../../../packages/design-system/css/parts/select.css";
+@import "../../../packages/design-system/css/parts/input.css";
+@import "../../../packages/design-system/css/parts/field.css";
+@import "../../../packages/design-system/css/parts/popover.css";
+@import "../../../packages/design-system/css/parts/menu.css";
+@import "../../../packages/design-system/css/parts/dialog.css";
+@import "../../../packages/design-system/css/parts/alert-dialog.css";
+@import "../../../packages/design-system/css/parts/tooltip.css";
+@import "../../../packages/design-system/css/parts/skeleton.css";
+@import "../../../packages/design-system/css/themes/agent-native.css";
+@import "./house/main.css";
+@import "./house/inspector.css";
+@import "./house/settings.css";
+@import "./house/dialogs.css";
+@import "./house/onboarding.css";
+
+[data-house-calendar] {
+  --responsive-breakpoint-min-width: 768px;
+  --responsive-font-size-label-md: 14px;
+  --responsive-font-size-body-sm: var(--responsive-font-size-label-md);
+  --control-height-3: var(--control-height-4);
+  --control-font-size: var(--responsive-font-size-label-md);
+  --control-font-size-1: var(--responsive-font-size-label-md);
+  --control-font-size-2: var(--responsive-font-size-label-md);
+  --control-font-size-3: var(--responsive-font-size-label-md);
+  --control-font-size-4: var(--responsive-font-size-label-md);
+  --accent-text: var(--fg-default);
+  --accent-11: var(--fg-default);
+  --accent-12: var(--fg-default);
+  --calendar-popover-surface: var(--surface-raised);
+  --calendar-popover-border: var(--line-subtle);
+  --calendar-popover-shadow: var(--shadow-4);
+  --calendar-popover-radius: var(--shape-popup);
+  --calendar-text-primary: var(--fg-default);
+  --calendar-text-muted: var(--fg-muted);
+  --calendar-text-quiet: var(--fg-subtle);
+  --calendar-control-accent: var(--fill-brand);
+  color: var(--fg-default);
+  font-family: var(--font-family-sans);
+  font-size: var(--responsive-font-size-body-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fallback for native controls. Design draws focus on the input frame
+   (including its slots) and on the TextArea itself. */
+[data-house-calendar]
+  :is(
+    button,
+    a,
+    input:not([type="checkbox"]):not([type="radio"]),
+    textarea,
+    select,
+    [role="menuitem"],
+    [role="option"],
+    [role="checkbox"],
+    [role="switch"],
+    [tabindex]
+  ):not(:where(.input-control, .text-area)):focus-visible {
+  outline: var(--focus-ring-width) solid var(--line-focus);
+  outline-offset: 2px;
+}

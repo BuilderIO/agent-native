@@ -1,0 +1,548 @@
+@import "@agent-native/toolkit/app/house/styles.css";
+@import "@agent-native/design-system/styles.css";
+@import "@agent-native/design-system/themes/design.css";
+@import "@agent-native/toolkit/app/house/schedule.css";
+@import "./workspace.css";
+@import "./overlays.css";
+@import "./forms.css";
+@import "./event-fields.css";
+@import "./availability.css";
+@import "./week.css";
+@import "./event-layout.css";
+
+[data-an-house-app="calendar-2"].calendar-shell,
+.dark [data-an-house-app="calendar-2"].calendar-shell {
+  --background: var(--theme-background);
+  --foreground: var(--theme-foreground);
+  --sidebar-background: var(--theme-sidebar-background);
+}
+
+[data-an-house-app="calendar-2"] [data-an-part="shell.canvas"].calendar-main {
+  background-color: var(--surface-canvas);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+[data-an-house-app="calendar-2"] [data-an-part="shell.topbar"].calendar-toolbar,
+[data-an-house-app="calendar-2"]
+  [data-an-part="shell.toolbar"].calendar-toolbar-controls {
+  background-color: transparent;
+  border-bottom: 0;
+}
+
+[data-an-house-app="calendar-2"]
+  [data-an-part="shell.canvas"]
+  [data-an-part="calendar.grid"] {
+  background-color: var(--surface-canvas);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-an-house-app="calendar-2"] .calendar-mini-day,
+[data-an-house-app="calendar-2"] .calendar-time-label {
+  font-variant-numeric: tabular-nums;
+}
+
+[data-an-house-app="calendar-2"]
+  [data-an-part="shell.inspector"].calendar-right-rail {
+  background-color: var(--surface-canvas);
+  border: 0;
+  border-radius: 0;
+  box-shadow: -12px 0 32px var(--calendar-overlay-shadow);
+}
+
+[data-an-house-app="calendar-2"] .calendar-toolbar[data-app-theme="design"] {
+  --calendar-ui-font: var(--font-family-sans);
+}
+
+[data-an-house-app="calendar-2"]
+  .calendar-toolbar[data-app-theme="design"]
+  :is(.calendar-view-trigger, .calendar-icon-button)
+  > svg {
+  width: revert-layer;
+  height: revert-layer;
+}
+
+/* Tabler paths use a 24-unit viewBox, even on the smaller control icons. */
+[data-an-house-app="calendar-2"]
+  .calendar-toolbar[data-app-theme="design"]
+  :is(.calendar-view-trigger, .calendar-icon-button)
+  svg
+  path {
+  stroke-width: 1.25;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Drop Calendar's unlayered surface defaults so the toolkit's compact
+   Menu owns the popup, highlight, separator and shortcut geometry. */
+[data-an-house-app="calendar-2"][data-an-surface="menu"][data-an-part]:is(
+    .calendar-house-toolbar-menu,
+    [data-calendar-action-menu]
+  ) {
+  --accent-a3: var(--gray-a3);
+  border: revert-layer;
+  border-radius: revert-layer;
+  padding: revert-layer;
+  box-shadow: revert-layer;
+  font-size: var(--font-size-3);
+  line-height: var(--line-height-3);
+}
+
+[data-an-house-app="calendar-2"]:is(
+    .calendar-house-toolbar-menu,
+    [data-calendar-action-menu]
+  )[data-an-surface]
+  [role^="menuitem"] {
+  border-radius: revert-layer;
+}
+
+[data-an-house-app="calendar-2"][data-calendar-editor-menu] {
+  .calendar-event-picker-list {
+    max-height: min(320px, max(96px, var(--available-height) - 128px));
+  }
+  .calendar-destination-label {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .calendar-event-picker-colors {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    padding: 0;
+    gap: 0;
+    .calendar-event-picker-colors-divider {
+      display: none;
+    }
+    .calendar-event-picker-color-item {
+      width: 100%;
+      height: var(--control-height-4);
+      padding: 0;
+      justify-content: center;
+    }
+    @media (min-width: 701px) {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      .calendar-event-picker-color-item {
+        height: var(--control-height-3);
+      }
+    }
+  }
+  .calendar-menu-detail,
+  .calendar-event-editor-menu-info {
+    color: var(--fg-muted);
+  }
+  [data-highlighted] .calendar-event-editor-menu-info {
+    opacity: 1;
+  }
+  svg.tabler-icon path {
+    stroke-width: 1.25;
+    vector-effect: non-scaling-stroke;
+  }
+}
+
+/* Bound both account portals so a long address leaves room for the other. */
+[data-an-house-app="calendar-2"][data-an-surface="menu"].calendar-house-toolbar-menu:is(
+    .calendar-toolbar-profile-popup,
+    :has(.calendar-account-menu-current)
+  ) {
+  max-inline-size: min(20rem, 36vi);
+}
+
+/* Keep Design's account link in Calendar's existing toolbar slot. */
+[data-an-house-app="calendar-2"]
+  .calendar-toolbar[data-house-desktop]
+  .calendar-profile-nav {
+  --control-font-size: var(--font-size-1);
+  --control-line-height: var(--line-height-1);
+  min-inline-size: 0;
+  max-inline-size: min(14rem, 22vi);
+}
+
+[data-an-house-app="calendar-2"]
+  .calendar-profile-nav
+  .calendar-toolbar-account-trigger {
+  flex: revert-layer;
+  width: revert-layer;
+  height: revert-layer;
+  margin: revert-layer;
+  padding: revert-layer;
+  border-radius: revert-layer;
+  font-weight: var(--font-weight-medium);
+}
+
+/* The two MenuGroupLabels provide their own insets. */
+[data-an-house-app="calendar-2"].calendar-toolbar-profile-popup
+  .calendar-account-menu-profile {
+  padding: 0;
+}
+
+.calendar-house-toolbar-menu .calendar-account-menu-current svg path,
+.calendar-profile-nav svg path {
+  stroke-width: 1.25;
+  vector-effect: non-scaling-stroke;
+}
+
+@media (min-width: 701px) {
+  [data-an-house-app="calendar-2"] .calendar-toolbar-controls {
+    transform: none;
+    gap: var(--space-1);
+  }
+
+  [data-an-house-app="calendar-2"] .calendar-toolbar-group {
+    gap: var(--space-1);
+  }
+
+  [data-an-house-app="calendar-2"]
+    .calendar-toolbar-group
+    .calendar-toolbar-button {
+    margin-inline-end: 0;
+  }
+
+  [data-an-house-app="calendar-2"]
+    :is(.calendar-toolbar, .calendar-left-rail-header)
+    :is(
+      .calendar-toolbar-button,
+      .calendar-view-trigger,
+      .calendar-icon-button
+    ) {
+    height: revert-layer;
+    width: revert-layer;
+    min-width: revert-layer;
+    padding: revert-layer;
+    border: revert-layer;
+    border-radius: revert-layer;
+    background-color: revert-layer;
+    box-shadow: revert-layer;
+    font-size: revert-layer;
+    line-height: revert-layer;
+    font-weight: revert-layer;
+    color: revert-layer;
+    gap: revert-layer;
+  }
+
+  [data-an-house-app="calendar-2"] .calendar-toolbar-account-trigger {
+    margin-inline-end: 0;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+  }
+
+  [data-an-house-app="calendar-2"] .calendar-left-rail-toggle-control {
+    top: 10px;
+  }
+
+  [data-an-house-app="calendar-2"] .calendar-left-rail-toggle,
+  [data-an-house-app="calendar-2"] .calendar-details-rail-toggle {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+  }
+
+  [data-an-house-app="calendar-2"].calendar-shell
+    .calendar-toolbar[data-house-desktop]
+    .calendar-toolbar-group
+    .calendar-icon-button
+    + .calendar-icon-button {
+    margin-inline-start: 0;
+  }
+
+  [data-an-house-app="calendar-2"]
+    [data-an-part="shell.canvas"]
+    [data-an-part="calendar.grid"] {
+    margin: 0;
+    border: 0;
+    border-top: 1px solid var(--line-subtle);
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  [data-an-house-app="calendar-2"].calendar-shell:not(
+      [data-pane-hides-context-panel="true"]
+    )
+    > [data-an-part="shell.inspector"].calendar-right-rail {
+    margin: 0;
+    border: 0;
+    border-inline-start: 1px solid var(--line-subtle);
+    border-radius: 0;
+    background-color: var(--surface-canvas);
+    box-shadow: none;
+  }
+
+  [data-an-house-app="calendar-2"].calendar-shell:not(
+      [data-pane-hides-context-panel="true"]
+    )
+    > [data-an-part="shell.inspector"].calendar-right-rail::before {
+    content: none;
+  }
+}
+
+[data-an-house-app="calendar-2"]
+  .calendar-day-header[data-an-part="calendar.header"] {
+  background-color: transparent;
+  border-bottom: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-medium);
+}
+
+[data-an-house-app="calendar-2"]
+  .calendar-month-weekday[data-an-part="calendar.header"] {
+  background-color: var(--house-studio-bg);
+  border-bottom: 1px solid var(--house-border-subtle);
+}
+
+[data-an-house-app="calendar-2"] .calendar-event[data-an-part="calendar.event"],
+[data-an-house-app="calendar-2"]
+  .calendar-month-event[data-an-part="calendar.event"] {
+  border-radius: var(--radius-2);
+  border-inline-start-width: 3px;
+  box-shadow: var(--shadow-1);
+  font-weight: 450;
+}
+
+[data-an-house-app="calendar-2"]
+  .calendar-month-event[data-an-part="calendar.event"][data-span-position] {
+  box-shadow: none;
+}
+
+[data-an-house-app="calendar-2"]
+  .calendar-month-event[data-an-part="calendar.event"]:is(
+    [data-span-position="start"],
+    [data-span-position="middle"]
+  ) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+[data-an-house-app="calendar-2"]
+  .calendar-month-event[data-an-part="calendar.event"]:is(
+    [data-span-position="middle"],
+    [data-span-position="end"]
+  ) {
+  border-inline-start-width: 0;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+[data-an-house-app="calendar-2"]
+  :is(
+    .calendar-event,
+    .calendar-month-event
+  )[data-an-part="calendar.event"][data-selected="true"] {
+  box-shadow:
+    inset 0 0 0 1px hsl(var(--foreground) / 0.55),
+    var(--shadow-2);
+}
+
+[data-an-house-app="calendar-2"]
+  :is(
+    .calendar-event,
+    .calendar-month-event
+  )[data-an-part="calendar.event"][data-chip-status]:not(
+    [data-selected="true"]
+  ) {
+  box-shadow: none;
+}
+
+[data-an-house-app="calendar-2"]
+  .calendar-month-event[data-all-day="false"][data-an-part="calendar.event"] {
+  gap: var(--space-1);
+}
+
+[data-an-house-app="calendar-2"] .calendar-mini-sidebar {
+  --sidebar-background: var(--theme-sidebar-background);
+  background-color: var(--house-studio-bg);
+}
+
+[data-an-house-app="calendar-2"]
+  .calendar-mini-sidebar
+  .calendar-mini-day[data-in-week="true"] {
+  background: var(--house-brand-soft);
+}
+
+[data-an-house-app="calendar-2"]
+  .calendar-mini-sidebar
+  .calendar-mini-day[data-today="true"]:not([data-outside="true"]) {
+  color: var(--house-brand-ink);
+  font-weight: var(--font-weight-strong);
+}
+
+[data-an-house-app="calendar-2"]
+  .calendar-mini-day[data-selected="true"]:not([data-in-week="true"]),
+[data-an-house-app="calendar-2"]
+  .calendar-mini-sidebar
+  .calendar-mini-day[data-selected="true"]:not([data-in-week="true"]) {
+  background: var(--brand-9);
+  color: var(--brand-contrast);
+}
+
+[data-an-house-app="calendar-2"]
+  .calendar-list-heading[data-an-part="shell.sidebar-section"] {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+[data-an-house-app="calendar-2"]
+  .calendar-left-rail-header[data-an-part="shell.sidebar-header"] {
+  border-bottom: 0;
+}
+
+[data-an-house-app="calendar-2"]
+  .calendar-list-row[data-an-part="shell.sidebar-item"] {
+  border-radius: var(--radius-3);
+  color: var(--house-ink);
+}
+
+[data-an-house-app="calendar-2"]
+  [data-an-part="shell.inspector-section"]:first-child {
+  border-top: 0;
+}
+
+[data-an-house-app="calendar-2"]
+  .calendar-right-rail
+  .calendar-details-content
+  > .calendar-panel-group
+  ~ [data-an-part="shell.inspector-section"] {
+  border-top: 1px solid var(--house-border-subtle);
+}
+
+[data-an-house-app="calendar-2"]
+  .calendar-panel-row[data-an-part="shell.inspector-row"] {
+  font-size: var(--responsive-font-size-body-sm);
+}
+
+[data-an-house-app="calendar-2"] .calendar-search[data-an-part="search.bar"] {
+  border-radius: var(--radius-3);
+}
+
+[data-an-house-app="calendar-2"]
+  .calendar-search[data-an-part="search.bar"]
+  input[data-an-part="control.input"],
+[data-an-house-app="calendar-2"]
+  .calendar-search[data-an-part="search.bar"]
+  input[data-an-part="control.input"]:hover,
+[data-an-house-app="calendar-2"]
+  .calendar-search[data-an-part="search.bar"]
+  input[data-an-part="control.input"]:focus,
+[data-an-house-app="calendar-2"]
+  .calendar-search[data-an-part="search.bar"]
+  input[data-an-part="control.input"]:focus-visible {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  outline: none;
+}
+
+[data-an-house-app="calendar-2"][data-an-surface][data-an-part] {
+  border-radius: var(--radius-4);
+}
+
+[data-an-house-app="calendar-2"][data-an-surface]
+  :is(
+    [role="menuitem"],
+    [role="option"],
+    [role="menuitemradio"],
+    [role="menuitemcheckbox"]
+  ) {
+  border-radius: var(--radius-2);
+}
+
+[data-an-house-app="calendar-2"][data-an-part="dialog.surface"] {
+  border: 1px solid var(--line-subtle);
+  background: var(--surface-raised);
+  color: var(--fg-default);
+}
+
+[data-an-house-app="calendar-2"].calendar-command-portal {
+  display: contents;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+[data-an-house-app="calendar-2"].calendar-command-portal > [role="dialog"] {
+  border: 1px solid var(--line-subtle);
+  background: var(--surface-raised);
+  color: var(--fg-default);
+}
+
+@media (max-width: 767px) {
+  [data-an-house-app="calendar-2"]
+    :is(.calendar-main, .calendar-view-header, .calendar-grid-surface) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  [data-an-house-app="calendar-2"] .calendar-view-header .calendar-toolbar {
+    min-inline-size: 0;
+    block-size: auto;
+    flex-wrap: wrap;
+  }
+
+  [data-an-house-app="calendar-2"]
+    .calendar-toolbar
+    .calendar-toolbar-controls {
+    min-inline-size: 0;
+    flex-wrap: wrap;
+    transform: none;
+  }
+
+  [data-an-house-app="calendar-2"]
+    [data-an-part="shell.canvas"]
+    [data-an-part="calendar.grid"] {
+    margin: 0;
+    border: 0;
+    border-block-start: 1px solid var(--line-subtle);
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  [data-an-house-app="calendar-2"].calendar-shell
+    > .calendar-right-rail[data-mobile-open="true"] {
+    inline-size: 100%;
+    max-inline-size: 100%;
+    margin: 0;
+    border: 0;
+    border-block-start: 1px solid var(--line-subtle);
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  [data-an-house-app="calendar-2"].calendar-settings-dialog {
+    inline-size: 100%;
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  [data-an-house-app="calendar-2"]
+    :is(
+      .calendar-toolbar button,
+      .calendar-phone-month-trigger,
+      .calendar-left-rail-toggle,
+      .calendar-details-rail-toggle,
+      .calendar-mobile-panel-toggle,
+      .calendar-event-editor-header-close,
+      button:has(.calendar-event-popover-close-icon),
+      .calendar-right-rail button[data-slot="icon-button"]
+    ) {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+}
+
+[data-an-house-app] [data-an-part="calendar.grid"] {
+  background-color: var(--house-sheet-bg);
+}
+
+[data-an-house-app] [data-an-part="calendar.header"] {
+  background-color: var(--house-studio-bg);
+  border-bottom: 1px solid var(--house-border-subtle);
+  font-weight: var(--font-weight-strong, 550);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-an-house-app] [data-an-part="calendar.event"] {
+  border-radius: var(--radius-2);
+  border-inline-start-width: 3px;
+  font-weight: var(--font-weight-medium, 450);
+  box-shadow: var(--shadow-1);
+}

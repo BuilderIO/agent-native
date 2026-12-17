@@ -1,0 +1,14 @@
+@media (pointer: coarse) {
+  .calendar-recurring-scope-choices > label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding-inline: 8px;
+    cursor: pointer;
+  }
+
+  .calendar-recurring-scope-choices [role="radio"] {
+    flex-shrink: 0;
+  }
+}

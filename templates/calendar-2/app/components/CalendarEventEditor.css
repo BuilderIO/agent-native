@@ -1,0 +1,795 @@
+/* Rules shared by every surface the event editor opens in (floating card and
+   side rail). Nothing here keys on the surface; the surface only decides how
+   wide the editor is. Selectors carry the editor's own attributes so they win
+   over the older per-row rules without relying on source order. */
+
+.calendar-event-editor[data-calendar-event-editor][data-mode] {
+  --calendar-editor-field-fill-active: var(
+    --calendar-input-highlight-background,
+    rgba(255, 255, 255, 0.05)
+  );
+}
+
+/* Fields read as plain text at rest and ring on hover and fill on focus, as the
+   original does: no border box at all, a 6px radius and a 5% white fill. */
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  :is(
+    .calendar-event-editor-title,
+    .calendar-event-editor-participant-input input,
+    .calendar-event-editor-location input,
+    .calendar-event-editor-attachments-input input,
+    .calendar-event-editor-description .calendar-description-input,
+    .calendar-event-editor-reminders-input,
+    .calendar-event-editor-timezone-input
+  ) {
+  border-width: 0;
+  border-radius: var(--calendar-control-radius, 6px);
+  background-color: transparent;
+  outline: none;
+  box-shadow: none;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  :is(
+    .calendar-event-editor-title,
+    .calendar-event-editor-participant-input input,
+    .calendar-event-editor-attachments-input input,
+    .calendar-event-editor-description .calendar-description-input,
+    .calendar-event-editor-reminders-input,
+    .calendar-event-editor-timezone-input
+  ):focus-visible {
+  background-color: var(--calendar-editor-field-fill-active);
+  outline: none;
+  box-shadow: none;
+}
+
+/* Hover rings the field; only keyboard focus fills it. */
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  :is(
+    .calendar-event-editor-title,
+    .calendar-event-editor-participant-input input,
+    .calendar-event-editor-attachments-input input,
+    .calendar-event-editor-description .calendar-description-input,
+    .calendar-event-editor-reminders-input,
+    .calendar-event-editor-timezone-input
+  ):hover:not(:focus-visible) {
+  outline: none;
+  box-shadow: var(--calendar-input-highlight-border);
+}
+
+/* The schedule collapses to one line of quiet text buttons until one is used. */
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-schedule-compact {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 32px;
+  padding: 6px 8px 6px 42px;
+  border-radius: 6px;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-schedule-compact
+  > button {
+  height: 30px;
+  padding: 0;
+  color: var(--calendar-text-tertiary, hsl(var(--muted-foreground)));
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+/* "Created by" sits in the participants block as an icon and one line. */
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-created-by {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  margin-bottom: 5px;
+  padding: 0 0 0 2px;
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-created-by
+  > svg {
+  flex: none;
+  color: var(--calendar-text-quiet, hsl(var(--muted-foreground)));
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-created-by
+  > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-created-by
+  > svg {
+  width: 18px;
+  height: 18px;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode] {
+  --calendar-editor-divider: var(
+    --calendar-popover-border,
+    rgba(255, 255, 255, 0.055)
+  );
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-title-wrap {
+  padding-bottom: 8px;
+}
+
+.calendar-event-editor-title-display {
+  display: none;
+}
+
+/* One hairline per section break, drawn edge to edge of the surface. The
+   schedule block owns the line above participants, so participants keep the
+   border's height but not its colour. */
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  :is(
+    .calendar-event-editor-guests,
+    .calendar-event-editor-meeting,
+    .calendar-event-editor-attachments-input,
+    .calendar-event-editor-description,
+    .calendar-event-editor-calendar
+  ) {
+  padding-top: 8px;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-form
+  :is(
+    .calendar-event-editor-guests,
+    .calendar-event-editor-meeting,
+    .calendar-event-editor-attachments-input,
+    .calendar-event-editor-description,
+    .calendar-event-editor-calendar
+  ) {
+  position: relative;
+  border-top: 1px solid transparent;
+}
+
+/* Participants, conferencing, the notes row and location read as one group:
+   a rule shows only above conferencing when the event has guests or a join
+   link, and above location only after a join link. */
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-form
+  .calendar-event-editor-location--divided {
+  position: relative;
+  margin-top: 8px;
+  padding-top: 8px;
+}
+
+/* The links row clips to its box; its hairline lives outside it. */
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-form
+  .calendar-event-editor-attachments-input {
+  overflow: visible;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-form
+  :is(
+    .calendar-event-editor-meeting--divided,
+    .calendar-event-editor-location--divided,
+    .calendar-event-editor-attachments-input,
+    .calendar-event-editor-description,
+    .calendar-event-editor-calendar
+  )::before {
+  position: absolute;
+  top: -1px;
+  right: -8px;
+  left: -8px;
+  border-top: 1px solid var(--calendar-editor-divider);
+  content: "";
+  pointer-events: none;
+}
+
+/* The hairline sits 6px under the last row and the participants block starts
+   on it, so its transparent top border overlaps this one instead of adding. */
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-schedule-options {
+  margin-bottom: -10px;
+  padding-bottom: 6px;
+  border-bottom-color: var(--calendar-editor-divider);
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-created-by-name {
+  color: var(--calendar-text-quiet, hsl(var(--muted-foreground)));
+}
+
+/* Rows stack at their natural height; the older per-row nudges are gone. */
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  :is(
+    .calendar-event-editor-location,
+    .calendar-event-editor-description,
+    .calendar-event-editor-placeholder-row,
+    .calendar-event-editor-attachments-placeholder,
+    .calendar-event-editor-calendar
+  ) {
+  transform: none;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-form
+  > .calendar-event-editor-calendar {
+  margin-top: -7px;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  :is(.calendar-event-editor-guests, .calendar-event-editor-meeting) {
+  
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-participant-input
+  input {
+  padding-left: 3px;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-description
+  .calendar-description-input {
+  min-height: 36px;
+}
+
+/* Calendar, availability and visibility share one 32px rhythm. */
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-google-settings
+  .calendar-dialog-row {
+  grid-template-columns: 101.5px max-content;
+  align-items: center;
+}
+
+/* Reminders: one 30px field with the bell inside it, no divider above. */
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-reminders {
+  padding: 0;
+  border-top: 0;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-reminders-field {
+  display: block;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-reminders-field
+  > svg {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  width: 18px;
+  height: 18px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-reminders-input {
+  height: 30px;
+  padding: 6px 8px 6px 34px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-date-range {
+  margin-left: 18px;
+  margin-right: 8px;
+}
+
+/* Links, location and conferencing share one icon column and one text column. */
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-attachments-input {
+  position: relative;
+  gap: 8px;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-attachments-input
+  > svg {
+  position: absolute;
+  top: 12.5px;
+  left: 8px;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+/* An attached link is one more row of that column: its icon sits where the links field's icon
+   does and its label starts where the field's text does, not at the popover row's own 18px inset. */
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-attachment {
+  position: relative;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-attachment
+  > a
+  > svg:first-child {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-meeting
+  .calendar-event-editor-section-title {
+  color: var(--calendar-text-quiet, hsl(var(--muted-foreground)));
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-location
+  input {
+  padding-left: 34px;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-google-settings
+  button[aria-label="Visibility"] {
+  margin-top: 2px;
+}
+
+/* An empty links field is quiet text like the other add-rows. */
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-attachments-input
+  input {
+  padding-left: 34px;
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-attachment
+  > a {
+  padding: 0 8px;
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-add-meeting {
+  height: 30px;
+  padding: 6px 8px;
+  color: var(--calendar-text-tertiary, hsl(var(--muted-foreground)));
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-meeting--compact:not(
+    .calendar-event-editor-meeting--divided
+  ) {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-header-actions
+  .calendar-icon-button {
+  color: var(--calendar-text-quiet, hsl(var(--muted-foreground)));
+}
+
+.calendar-event-editor
+  .calendar-event-editor-description
+  .calendar-description-input {
+  border-radius: 0;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-attachments-input
+  input::placeholder {
+  color: var(--calendar-text-tertiary, hsl(var(--muted-foreground)));
+  opacity: 1;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  :is(
+    .calendar-event-editor-participant-input input,
+    .calendar-event-editor-reminders-field input
+  ) {
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-attachments-input
+  input:placeholder-shown {
+  color: var(--calendar-text-quiet, hsl(var(--muted-foreground)));
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  :is(
+    .calendar-event-editor-meeting .calendar-event-editor-section-title,
+    .calendar-event-editor-add-meeting > span,
+    .calendar-event-editor-calendar :is(button, span),
+    .calendar-event-editor-google-settings :is(button, span)
+  ) {
+  line-height: 18px;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-guest-add--compact
+  input {
+  margin-left: -6px;
+  padding: 6px 8px;
+}
+
+/* The time zone search takes over the row under the globe, as one filled
+   field; the offset it replaces is not repeated beside it. */
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-timezone-row
+  > svg {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-timezone-row
+  .calendar-event-editor-timezone-expanded {
+  background: transparent;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-timezone-expanded
+  .calendar-event-editor-timezone-offset {
+  display: none;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-timezone-row
+  .calendar-event-editor-timezone-input {
+  padding-left: 34px;
+  background-color: var(--calendar-editor-field-fill-active);
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-timezone-expanded
+  .calendar-event-editor-timezone-swap {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  z-index: 3;
+  transform: translateY(-50%);
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-timezone-row:has(
+    .calendar-event-editor-timezone-expanded
+  )
+  > .calendar-event-editor-timezone-reset {
+  position: absolute;
+  top: 1px;
+  right: 8px;
+  z-index: 3;
+  transform: none;
+}
+
+.calendar-editor-layer .calendar-event-editor-repeat-item {
+  min-height: 28px;
+  gap: 10px;
+  padding: 0 10px 0 8px;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.calendar-editor-layer
+  .calendar-event-editor-repeat-item
+  > :is(svg, span:first-child:empty) {
+  width: 14px;
+  flex: none;
+}
+
+.calendar-editor-layer .calendar-event-editor-choice-item {
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+}
+
+.calendar-editor-layer
+  .calendar-event-editor-choice-item:is([data-highlighted], :focus) {
+  background: var(--calendar-menu-hover, hsl(var(--foreground) / 0.08));
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+}
+
+.dark
+  .calendar-editor-layer
+  .calendar-event-editor-choice-item:is([data-highlighted], :focus) {
+  background: var(--calendar-menu-hover, rgba(255, 255, 255, 0.1));
+  color: #fff;
+}
+
+.calendar-editor-layer .calendar-event-editor-repeat-item small {
+  margin-left: 8px;
+  color: var(--calendar-text-quiet, hsl(var(--muted-foreground)));
+  font-size: 13px;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  input.calendar-event-editor-date-trigger:hover:not(:focus) {
+  background: transparent;
+  box-shadow: var(--calendar-input-highlight-border);
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-guest-add--compact {
+  position: relative;
+  gap: 0;
+  padding: 0;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-guest-add--compact
+  > svg {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-guest-add--compact
+  input {
+  width: 100%;
+  height: 30px;
+  min-height: 30px;
+  margin-left: 0;
+  padding: 6px 8px 6px 34px;
+  border-radius: 6px;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-reminders-field {
+  position: relative;
+  display: block;
+  gap: 0;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-reminders-field
+  > svg {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-reminders-field
+  .calendar-event-editor-reminders-input {
+  width: 100%;
+  padding: 6px 8px 6px 34px;
+  border-radius: 6px;
+}
+
+/* The participants block keeps the panel's icon column: its icon and avatars centre on x=25 (8 row +
+   34px column), and every name, summary and the add field start on the 42px text column. */
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-participant-header {
+  gap: 11px;
+  padding-left: 8px;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-guest {
+  gap: 7px;
+  padding-left: 7px;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-guest-add:not(
+    .calendar-event-editor-guest-add--compact
+  )
+  .calendar-event-editor-participant-input
+  input {
+  padding-left: 34px;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  section.calendar-event-editor-meeting
+  button.calendar-event-editor-add-meeting {
+  gap: 8px;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-location
+  input {
+  padding-left: 34px;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-derived-link {
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 8px;
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-derived-link
+  a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-derived-link
+  a
+  > svg {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-derived-link
+  a
+  > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-draft-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 12px 0 4px;
+  border-top: 1px solid var(--calendar-border-subtle, hsl(var(--border)));
+}
+
+.calendar-join-menu-item {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.calendar-join-menu-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.calendar-join-menu-copy:hover {
+  opacity: 1;
+}
+
+.calendar-event-editor[data-mode].calendar-event-editor
+  .calendar-event-editor-google-fields
+  + .calendar-event-editor-location {
+  margin-top: 0;
+}
+
+.calendar-event-editor[data-calendar-event-editor][data-mode]
+  .calendar-event-editor-date-range[data-all-day="true"] {
+  grid-template-columns: 1fr 1fr;
+  margin: 8px 0 0;
+}
+
+@media (min-width: 701px) {
+  .calendar-event-editor[data-calendar-event-editor][data-mode]
+    .calendar-event-editor-date-range[data-all-day="true"]
+    ~ .calendar-event-editor-google-fields
+    > .calendar-event-editor-meeting:not(
+      .calendar-event-editor-meeting--divided
+    ):has(> .calendar-event-editor-add-meeting) {
+    margin-block: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .calendar-event-editor[data-calendar-event-editor][data-mode]
+    .calendar-event-editor-date-range[data-all-day="true"]
+    ~ .calendar-event-editor-google-fields:has(
+      > .calendar-event-editor-meeting:not(
+          .calendar-event-editor-meeting--divided
+        )
+        > .calendar-event-editor-add-meeting
+    )
+    ~ .calendar-event-editor-location {
+    margin-top: -8px;
+  }
+
+  .calendar-event-editor[data-calendar-event-editor][data-mode]
+    .calendar-event-editor-date-range[data-all-day="true"]
+    ~ .calendar-event-editor-google-fields:has(
+      > .calendar-event-editor-meeting:not(
+          .calendar-event-editor-meeting--divided
+        )
+        > .calendar-event-editor-add-meeting
+    )
+    ~ .calendar-event-editor-description {
+    margin-top: 1px;
+  }
+
+  .calendar-event-editor[data-calendar-event-editor][data-mode]
+    .calendar-event-editor-date-range[data-all-day="true"]
+    ~ .calendar-event-editor-google-fields:has(
+      > .calendar-event-editor-meeting:not(
+          .calendar-event-editor-meeting--divided
+        )
+        > .calendar-event-editor-add-meeting
+    )
+    ~ .calendar-event-editor-calendar {
+    margin-top: -1px;
+  }
+
+  .calendar-event-editor[data-calendar-event-editor][data-mode]
+    .calendar-event-editor-date-range[data-all-day="true"]
+    ~ .calendar-event-editor-google-fields:has(
+      > .calendar-event-editor-meeting:not(
+          .calendar-event-editor-meeting--divided
+        )
+        > .calendar-event-editor-add-meeting
+    )
+    ~ .calendar-event-editor-calendar
+    [data-slot="select-trigger"] {
+    transform: translateX(2.5px);
+  }
+
+  .calendar-event-editor[data-calendar-event-editor][data-mode]
+    .calendar-event-editor-date-range[data-all-day="true"]
+    ~ .calendar-event-editor-google-fields:has(
+      > .calendar-event-editor-meeting:not(
+          .calendar-event-editor-meeting--divided
+        )
+        > .calendar-event-editor-add-meeting
+    )
+    ~ .calendar-event-editor-google-settings {
+    margin-top: -7px;
+  }
+}
+
+@media (max-width: 700px) {
+  .calendar-event-editor[data-calendar-event-editor][data-mode]
+    .calendar-event-editor-header-actions
+    .calendar-event-editor-header-close {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    flex: 0 0 44px;
+  }
+}

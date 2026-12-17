@@ -1,0 +1,37 @@
+.calendar-event-guest-avatar-initials {
+  font-family: var(--calendar-ui-font);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.calendar-event-guest-avatar:has(> .calendar-event-guest-avatar-photo) {
+  position: relative;
+}
+.calendar-event-guest-avatar-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  pointer-events: none;
+}
+.calendar-event-guest-avatar-photo[data-loaded="false"] {
+  opacity: 0;
+}
+
+.calendar-event-guest-avatar.calendar-event-editor-guest-avatar {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+}
+
+.calendar-event-popover
+  .calendar-event-guest-avatar.calendar-event-editor-guest-avatar {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}

@@ -1,0 +1,58 @@
+const messages = {
+  calendarSilentPrep: {
+    mods: "Mods",
+    brief: "Prep brief",
+    privacy: "Private · Not sent to attendees",
+    chooseBot: "Choose a bot",
+    generate: "Generate prep brief",
+    generating: "Generating…",
+    refresh: "Refresh",
+    attribution: "{{name}} BOT · Private",
+    dismiss: "Dismiss",
+    loadBriefFailed: "Couldn’t load the prep brief.",
+    generateFailed: "Couldn’t generate the prep brief.",
+    dismissFailed: "Couldn’t dismiss the prep brief.",
+    bots: "Bots",
+    addBot: "Add bot",
+    botName: "Bot name",
+    botHandle: "Bot handle",
+    loadBotsFailed: "Couldn’t load bots.",
+    addBotFailed: "Couldn’t add the bot. Check its name and handle.",
+    loadSettingFailed: "Couldn’t load the setting.",
+    saveSettingFailed: "Couldn’t save the setting.",
+  },
+  calendarStudio: {
+    addDatabase: "Add {{provider}} database",
+    settingsPageTitle: {
+      silentPrepBot: "Silent Prep Bot",
+    },
+    appName: "Calendar",
+    myCalendars: "My calendars",
+    defaultCalendar: "Default",
+    today: "Today",
+    day: "Day",
+    week: "Week",
+    weekHeaderLabel: "Wk",
+    month: "Month",
+    addCalendarAccount: "Add Calendar account",
+    addCalendarAccountTitle: "Add Calendar account",
+    commandMeetWith: "Meet with…",
+    shortcutMeetWith: "Meet with",
+    allDay: "All-day",
+    miniMonthSelectedDate: "Selected date",
+    miniMonthKeyboardHelp: "Use arrow keys to move between dates.",
+    scheduling: {
+      schedulingLinkCopiedToastTitle: "Scheduling link copied to clipboard",
+      title: "Scheduling",
+    },
+    settings: {
+      labs: {
+        silentPrepBot: "Silent Prep Bot",
+        silentPrepBotDescription: "Generate private event prep briefs.",
+      },
+      addCalendarAccount: "Add Calendar account",
+    },
+  },
+};
+
+export default messages;

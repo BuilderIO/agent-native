@@ -1,0 +1,79 @@
+/* Ink on a fixed-colour swatch: the colour behind it is the same in every appearance, so this
+   value does not vary by theme; it lives in a token so a light page cannot inherit a stray dark
+   tone from a literal. */
+:root {
+  --calendar-event-picker-swatch-ink: #1d1d1d;
+}
+
+.calendar-event-picker {
+  min-width: 220px;
+}
+
+.calendar-event-picker-list {
+  max-height: min(
+    320px,
+    calc(var(--radix-dropdown-menu-content-available-height, 100vh) - 96px)
+  );
+  overflow-y: auto;
+}
+
+.calendar-event-editor-calendar-swatches {
+  display: inline-flex;
+  align-items: center;
+}
+
+.calendar-event-editor-calendar-swatches
+  > .calendar-event-editor-calendar-swatch:first-child:not(:last-child) {
+  transform: translateX(3px);
+}
+
+.calendar-event-editor-calendar-swatches
+  > .calendar-event-editor-calendar-swatch:last-child:not(:first-child) {
+  transform: translateX(-3px);
+}
+
+.calendar-event-picker-colors {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px 8px;
+}
+
+.calendar-event-picker-disabled-reason {
+  display: inline-flex;
+  margin-inline-start: auto;
+  padding-inline-start: 6px;
+  align-items: center;
+  color: hsl(var(--muted-foreground));
+  /* The disabled row sets pointer-events: none; keep the reason hoverable. */
+  pointer-events: auto;
+}
+
+.calendar-event-picker-color-item {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  min-height: 16px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.calendar-event-picker-color-swatch {
+  display: flex;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  color: var(--calendar-event-picker-swatch-ink);
+}
+
+.calendar-event-picker-colors-divider {
+  width: 2px;
+  height: 16px;
+  margin-inline: 0 2px;
+  background: hsl(var(--border));
+}

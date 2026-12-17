@@ -1,0 +1,35 @@
+/* One layer for every editor popover: above the floating event card (404) and
+   the rail, so suggestions are never painted behind the surface that opened
+   them. */
+.calendar-editor-layer.calendar-editor-layer {
+  z-index: var(--calendar-editor-layer, 430);
+}
+
+/* House portals supply their own surface, focus and touch density. */
+.calendar-editor-layer.calendar-editor-layer:where(:not([data-an-house-app])) {
+  backdrop-filter: blur(12px);
+}
+
+.dark
+  .calendar-editor-layer.calendar-editor-layer:where(
+    :not([data-an-house-app])
+  ) {
+  backdrop-filter: blur(12px) brightness(120%);
+  background-color: rgb(37, 37, 37);
+}
+
+.calendar-editor-layer.calendar-editor-layer:where(:not([data-an-house-app]))
+  [role^="menuitem"] {
+  min-height: 30px;
+  font-size: 13px;
+}
+
+.calendar-editor-layer.calendar-event-date-picker {
+  border-radius: 10px;
+}
+
+.calendar-event-date-picker .calendar-mini-sidebar {
+  width: 100%;
+  padding: 0;
+  background: transparent;
+}

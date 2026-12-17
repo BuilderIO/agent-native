@@ -1,0 +1,440 @@
+.google-permissions-page {
+  --google-permissions-panel: hsl(var(--card));
+  --google-permissions-muted: hsl(var(--muted-foreground));
+  --google-permissions-blue: hsl(var(--primary));
+  --google-permissions-check: hsl(var(--primary-foreground));
+  --google-permissions-bar: hsl(var(--muted-foreground) / 0.35);
+  --google-permissions-shadow:
+    0 4px 8px 0 hsl(var(--foreground) / 0.06),
+    0 8px 16px 0 hsl(var(--foreground) / 0.06),
+    0 16px 32px 0 hsl(var(--foreground) / 0.08),
+    0 32px 64px 0 hsl(var(--foreground) / 0.1),
+    0 64px 128px 0 hsl(var(--foreground) / 0.12);
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 16px;
+  background: transparent;
+  color: hsl(var(--foreground));
+  font-family: var(--calendar-ui-font);
+}
+
+.google-permissions-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(600px, 100%);
+  min-height: 580px;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  border: 1px solid hsl(var(--border));
+  background: var(--google-permissions-panel);
+  border-radius: 16px;
+  box-shadow: var(--google-permissions-shadow);
+}
+
+.google-permissions-status-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+  height: auto;
+  min-height: 212px;
+  padding: 32px;
+}
+
+.google-permissions-connected-panel {
+  align-items: center;
+  text-align: center;
+}
+
+.google-permissions-connected-title {
+  margin: 0;
+  color: hsl(var(--card-foreground));
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 28px;
+}
+
+.google-permissions-connected-accounts {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  color: var(--google-permissions-muted);
+  font-size: 14px;
+  line-height: 20px;
+  list-style: none;
+}
+
+.google-permissions-status-skeleton {
+  width: 100%;
+  height: 72px;
+  border-radius: 8px;
+  background: linear-gradient(
+    90deg,
+    var(--google-permissions-bar) 0%,
+    color-mix(in srgb, var(--google-permissions-bar), transparent 45%) 50%,
+    var(--google-permissions-bar) 100%
+  );
+  background-size: 200% 100%;
+  animation: google-permissions-status-pulse 1.4s ease-in-out infinite;
+}
+
+.google-permissions-status-message {
+  margin: 0;
+  color: var(--google-permissions-muted);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.google-permissions-status-footer {
+  width: 100%;
+}
+
+.google-permissions-recovery-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: min(600px, 100%);
+  min-height: 0;
+  height: auto;
+  max-height: calc(100dvh - 32px);
+  padding: 32px 0;
+  overflow-y: auto;
+}
+
+.google-permissions-recovery-panel .google-permissions-copy {
+  padding: 0 32px;
+}
+
+.google-permissions-recovery-panel .google-permissions-copy h1 {
+  height: auto;
+}
+
+.google-permissions-recovery-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0 32px 24px;
+}
+
+.google-permissions-recovery-panel .google-permissions-recovery-list {
+  padding: 0 32px;
+}
+
+.google-permissions-recovery-account {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 10px;
+  background: hsl(var(--background));
+}
+
+.google-permissions-recovery-account-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.google-permissions-recovery-account-header h2,
+.google-permissions-recovery-account-header p {
+  margin: 0;
+}
+
+.google-permissions-recovery-account-header h2 {
+  overflow: hidden;
+  color: hsl(var(--foreground));
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  text-overflow: ellipsis;
+}
+
+.google-permissions-recovery-account-header p {
+  margin-top: 3px;
+  color: var(--google-permissions-muted);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.google-permissions-page .google-permissions-reconnect {
+  flex: 0 0 auto;
+}
+
+.google-permissions-admin-hint {
+  max-width: 248px;
+  text-align: end;
+}
+
+.google-permissions-scopes {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid hsl(var(--border));
+  border-radius: 8px;
+  list-style: none;
+}
+
+.google-permissions-scope {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+  padding: 8px 10px;
+  background: hsl(var(--card));
+  color: var(--google-permissions-muted);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.google-permissions-scope > :last-child {
+  color: hsl(var(--foreground));
+  font-weight: 500;
+}
+
+.google-permissions-scope-hint {
+  margin: 0;
+  padding: 0 32px;
+  color: var(--google-permissions-muted);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.google-permissions-copy {
+  padding: 24px 32px;
+}
+
+.google-permissions-copy h1 {
+  min-height: 32px;
+  margin: 0;
+  color: hsl(var(--card-foreground));
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 32px;
+}
+
+.google-permissions-copy p {
+  margin: 0;
+  padding-top: 24px;
+  color: var(--google-permissions-muted);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.google-permissions-copy strong {
+  font-weight: 700;
+}
+
+.google-permissions-help-link {
+  color: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.google-permissions-help-link:focus-visible {
+  border-radius: 1px;
+  outline: none;
+  box-shadow:
+    0 0 0 1px hsl(var(--ring)),
+    0 0 0 4px hsl(var(--ring) / 0.14);
+}
+
+.google-permissions-help-icon {
+  display: inline-block;
+  margin-inline-start: 4px;
+  vertical-align: -2px;
+}
+
+.google-permissions-illustration {
+  display: flex;
+  flex: 1 0 auto;
+  justify-content: center;
+  width: 100%;
+  min-height: 292px;
+  padding: 0 88px;
+}
+
+.google-permissions-illustration-inner {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 424px;
+  min-height: 292px;
+  padding: 16px 32px;
+  opacity: 0.33;
+  animation: google-permissions-illustration-enter 1175ms
+    cubic-bezier(0.55, 0.085, 0.68, 0.53) 250ms both;
+}
+
+.google-permissions-row {
+  display: flex;
+  flex: 0 0 52px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 360px;
+  height: 52px;
+}
+
+.google-permissions-row-bar {
+  display: block;
+  height: 18px;
+  max-width: calc(100% - 36px);
+  border-radius: 2px;
+  background: var(--google-permissions-bar);
+}
+
+.google-permissions-row-check {
+  display: flex;
+  flex: 0 0 20px;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--google-permissions-blue);
+  color: var(--google-permissions-check);
+}
+
+.google-permissions-row-check svg {
+  width: 20px;
+  height: 20px;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--google-permissions-blue);
+  opacity: 0;
+  animation-name: google-permissions-check-enter;
+  animation-duration: 0.25s;
+  animation-fill-mode: forwards;
+}
+
+.google-permissions-row:nth-child(1) .google-permissions-row-check svg {
+  animation-delay: 0.95s;
+}
+
+.google-permissions-row:nth-child(2) .google-permissions-row-check svg {
+  animation-delay: 1.15s;
+}
+
+.google-permissions-row:nth-child(3) .google-permissions-row-check svg {
+  animation-delay: 1.35s;
+}
+
+.google-permissions-row:nth-child(4) .google-permissions-row-check svg {
+  animation-delay: 1.55s;
+}
+
+.google-permissions-row:nth-child(5) .google-permissions-row-check svg {
+  animation-delay: 1.75s;
+}
+
+.google-permissions-footer {
+  padding: 32px;
+}
+
+.google-permissions-page .google-permissions-continue {
+  width: 100%;
+  height: 48px;
+  padding: 15px 20px;
+  border-radius: 24px;
+  background: var(--google-permissions-blue);
+  color: var(--google-permissions-check);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+@keyframes google-permissions-illustration-enter {
+  from {
+    opacity: 0;
+    transform: translateY(1px);
+  }
+
+  to {
+    opacity: 0.33;
+    transform: translateY(0);
+  }
+}
+
+@keyframes google-permissions-check-enter {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .google-permissions-illustration-inner {
+    animation: none;
+    opacity: 0.33;
+  }
+
+  .google-permissions-row-check svg {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+@keyframes google-permissions-status-pulse {
+  from {
+    background-position: 100% 50%;
+  }
+
+  to {
+    background-position: -100% 50%;
+  }
+}
+
+@media (max-width: 720px) {
+  .google-permissions-page {
+    padding: 0;
+  }
+
+  .google-permissions-panel,
+  .google-permissions-recovery-panel {
+    width: 100%;
+    min-height: 100%;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .google-permissions-recovery-account-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .google-permissions-admin-hint {
+    max-width: none;
+    text-align: start;
+  }
+
+  .google-permissions-page .google-permissions-reconnect {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .google-permissions-illustration {
+    padding: 0 32px;
+  }
+
+  .google-permissions-illustration-inner {
+    padding: 16px 0;
+  }
+}

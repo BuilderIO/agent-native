@@ -1,0 +1,43 @@
+.calendar-mini-sidebar .calendar-mini-grid[data-week-numbers="true"] {
+  grid-template-columns: 28px repeat(7, minmax(0, 1fr));
+}
+
+.calendar-mini-week-number {
+  display: grid;
+  place-items: center;
+  height: 28px;
+  color: hsl(var(--foreground) / 0.443);
+  font-family: var(--calendar-content-font);
+  font-size: 10px;
+  font-weight: 500;
+  font-feature-settings:
+    "tnum" on,
+    "lnum" on,
+    "ss01" on,
+    "ss02" on,
+    "ss03" on,
+    "ss04" on;
+}
+
+@media (max-width: 700px) {
+  .calendar-shell > aside.calendar-left-rail {
+    width: min(360px, calc(100vw - 12px));
+    flex-basis: min(360px, calc(100vw - 12px));
+  }
+
+  :root:root:root:root .calendar-left-rail-content .calendar-mini-sidebar {
+    width: 100%;
+  }
+
+  .calendar-mini-sidebar .calendar-mini-day {
+    height: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 700px) and (pointer: coarse) {
+  .calendar-mini-sidebar .calendar-mini-day {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

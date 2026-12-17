@@ -1,0 +1,49 @@
+.calendar-blocking-connect-dialog,
+.calendar-connect-calendar-dialog {
+  width: min(calc(100vw - 24px), 420px);
+  max-width: calc(100vw - 24px);
+  overflow-wrap: anywhere;
+}
+
+.calendar-blocking-connect-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.calendar-blocking-connect-actions > button {
+  width: 100%;
+  justify-content: center;
+  gap: 8px;
+}
+
+@media (max-width: 480px) {
+  .calendar-blocking-connect-actions > button:first-child {
+    position: relative;
+  }
+
+  .calendar-blocking-connect-actions > button:first-child::after {
+    display: block;
+    position: absolute;
+    inset: -6px;
+    background: transparent;
+    content: "";
+    z-index: 1;
+    pointer-events: auto;
+  }
+}
+
+.calendar-blocking-connect-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.calendar-connect-calendar-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 4px;
+}

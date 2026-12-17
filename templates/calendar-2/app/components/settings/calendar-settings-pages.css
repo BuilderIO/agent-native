@@ -1,0 +1,1681 @@
+.calendar-settings-shell {
+  --calendar-settings-muted-light: 45 1.7% 42%;
+  --calendar-settings-muted-dark: 0 0% 100% / 56%;
+  --calendar-settings-error-color: 0 67% 40%;
+  --calendar-settings-nav-color: var(
+    --calendar-reference-settings-nav-color,
+    0 0% 100% / 55%
+  );
+  --calendar-settings-provider-accent: 209.84 76.7% 51.2%;
+  --calendar-settings-divider: hsl(var(--border));
+  --calendar-settings-control-border: hsl(var(--border));
+  --calendar-settings-text-muted: hsl(var(--calendar-settings-muted-light));
+  --calendar-settings-text-primary: hsl(var(--foreground));
+  --calendar-settings-outer-surface: var(--muted);
+}
+
+/* Shell geometry and chrome matched to the reference settings dialog:
+   954x650 at 40% of the free vertical space, transparent overlay, no
+   search box, no page-title bar, plain sectioned navigation. */
+.calendar-settings-dialog {
+  --tw-translate-y: calc(-50% + 65px - 10dvh);
+  background-clip: padding-box;
+  border-color: var(--calendar-reference-section-rule);
+  box-shadow: var(--shadow-lg);
+}
+
+.dark .calendar-settings-shell {
+  --calendar-settings-divider: rgb(255 255 255 / 5.5%);
+  --calendar-settings-text-primary: rgb(255 255 255 / 0.81);
+  background: rgb(37 37 37);
+}
+
+.calendar-settings-shell > aside {
+  display: flex;
+  width: 253px;
+  border-inline-end: 0;
+}
+
+.dark .calendar-settings-shell > aside {
+  background: rgb(32 32 32);
+}
+
+.calendar-settings-shell
+  > aside:not(.calendar-settings-agent)
+  > div
+  > div:first-child
+  > a {
+  display: none;
+}
+
+.calendar-settings-shell:not(.calendar-settings-search-enabled)
+  > aside:not(.calendar-settings-agent)
+  > div
+  > div:first-child {
+  display: none;
+}
+
+.calendar-settings-shell > aside nav {
+  padding: 8px;
+}
+
+.calendar-settings-shell > aside nav > div {
+  gap: 2px;
+  margin-top: 12px;
+}
+
+.calendar-settings-shell > aside nav > div:first-child {
+  margin-top: 0;
+}
+
+.calendar-settings-shell > aside nav [class*="text-[11.5px]"] {
+  margin: 6px 8px;
+  padding: 0;
+  color: var(--calendar-settings-nav-section-label);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.dark .calendar-settings-shell > aside nav [class*="text-[11.5px]"] {
+  color: rgb(255 255 255 / 28.2%);
+}
+
+.calendar-settings-shell > aside nav :is(a, button) {
+  height: 28px;
+  gap: 8px;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.calendar-settings-shell > aside nav :is(a, button) svg {
+  width: 20px;
+  height: 20px;
+  margin: 2px;
+}
+
+.calendar-settings-shell
+  > aside
+  nav
+  :is(a, button)
+  > span:has(.calendar-settings-nav-account-row) {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: visible;
+}
+
+.calendar-settings-nav-account-row {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.calendar-settings-nav-account-label {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar-settings-nav-account-warning {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  color: var(--calendar-settings-text-muted);
+}
+
+.calendar-settings-nav-account-warning:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+.calendar-settings-shell
+  > aside
+  nav
+  :is(a, button)
+  .calendar-settings-nav-account-warning
+  svg {
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin: 0;
+}
+
+.dark .calendar-settings-shell > aside nav :is(a, button) {
+  color: hsl(var(--calendar-settings-nav-color));
+}
+
+.dark .calendar-settings-shell > aside nav :is(a, button):hover {
+  background: rgb(255 255 255 / 5%);
+  color: hsl(var(--primary-foreground) / 0.81);
+}
+
+.dark .calendar-settings-shell > aside nav :is(a, button)[aria-current],
+.dark .calendar-settings-shell > aside nav :is(a, button)[data-active],
+.dark .calendar-settings-shell > aside nav :is(a, button)[data-state="active"] {
+  background: rgb(255 255 255 / 5%);
+  color: hsl(var(--primary-foreground) / 0.81);
+}
+
+.calendar-settings-shell header.sticky {
+  display: contents;
+}
+
+.calendar-settings-shell header.sticky > div:first-child {
+  display: none;
+}
+
+.calendar-settings-shell header.sticky > div:last-child {
+  top: 13px;
+  inset-inline-end: 13px;
+}
+
+.calendar-settings-shell header.sticky > div:last-child > button:last-child {
+  width: 24px;
+  height: 24px;
+  padding: 2px;
+  border-radius: 6px;
+}
+
+.dark
+  .calendar-settings-shell
+  header.sticky
+  > div:last-child
+  > button:last-child {
+  color: rgb(255 255 255 / 28.2%);
+}
+
+.calendar-settings-shell header.sticky + div {
+  padding: 24px 32px;
+}
+
+.calendar-settings-field-label kbd,
+.calendar-settings-description kbd {
+  display: inline-flex;
+  min-width: 16px;
+  height: 16px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3px;
+  border-radius: 2px;
+  background: var(--calendar-settings-kbd-bg);
+  color: var(--calendar-settings-kbd-color);
+  font-family: var(--calendar-content-font);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  vertical-align: middle;
+}
+
+.calendar-settings-shortcut-keys > kbd + kbd {
+  margin-inline-start: 3px;
+}
+
+.dark .calendar-settings-field-label kbd,
+.dark .calendar-settings-description kbd {
+  background: rgb(255 255 255 / 8%);
+  color: hsl(var(--primary-foreground) / 0.55);
+}
+
+.calendar-settings-dialog .calendar-settings-agent-toggle {
+  margin-inline-end: 40px;
+}
+
+.dark .calendar-settings-shell {
+  --calendar-settings-text-muted: hsl(var(--calendar-settings-muted-dark));
+  --calendar-settings-error-color: 0 75% 70%;
+  --calendar-settings-outer-surface: var(--muted);
+}
+
+.calendar-settings-capture-backdrop {
+  --calendar-settings-capture-background: 0 0% 96.86%;
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background: hsl(var(--calendar-settings-capture-background));
+}
+
+.calendar-settings-capture-backdrop > .calendar-settings-shell {
+  pointer-events: auto;
+}
+
+.calendar-settings-capture-backdrop[data-settings-capture-backdrop="dark"] {
+  --calendar-settings-capture-background: 0 0% 7.84%;
+}
+
+.calendar-settings-page {
+  width: 100%;
+  min-width: 0;
+  color: var(--calendar-settings-text-primary);
+  font-family: var(--calendar-content-font);
+}
+
+.calendar-settings-conferencing-content {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.calendar-settings-conferencing-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.calendar-settings-conferencing-intro .calendar-settings-heading {
+  min-height: 20px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.calendar-settings-conferencing-intro .calendar-settings-description {
+  min-height: 0;
+  padding: 0;
+}
+
+.calendar-settings-conferencing-providers {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.calendar-settings-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--calendar-settings-divider);
+}
+
+.calendar-settings-section + .calendar-settings-section {
+  margin-top: 8px;
+}
+
+#calendar-settings-meetings-section,
+#calendar-settings-time-format-section,
+#calendar-settings-map-provider-section {
+  padding-bottom: 16px;
+}
+
+.calendar-settings-section-last {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.calendar-settings-heading {
+  display: flex;
+  min-height: 30px;
+  align-items: center;
+  margin: 0 0 8px;
+  color: var(--calendar-settings-text-primary);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.calendar-settings-heading-muted {
+  min-height: 18px;
+  margin: 0;
+  color: var(--calendar-settings-text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.calendar-settings-switch-list {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+}
+
+.calendar-settings-switch-row {
+  --settings-switch-active: 210 63.636% 52.549%;
+  --settings-switch-inactive: 37.143 14.894% 27.647% / 0.32;
+  display: flex;
+  min-height: 30px;
+  align-items: center;
+  color: var(--calendar-settings-text-primary);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.dark .calendar-settings-switch-row {
+  --settings-switch-inactive: 0 0% 100% / 0.282;
+}
+
+.calendar-settings-switch-row [data-slot="switch"][aria-checked="true"] {
+  background-color: hsl(var(--settings-switch-active));
+}
+
+.calendar-settings-switch-row [data-slot="switch"][aria-checked="false"] {
+  background-color: hsl(var(--settings-switch-inactive));
+}
+
+.calendar-settings-switch-row [data-slot="switch-thumb"] {
+  background-color: hsl(var(--primary-foreground));
+  box-shadow: none;
+}
+
+.calendar-settings-switch-row label {
+  margin-left: 8px;
+  cursor: pointer;
+}
+
+.calendar-settings-field {
+  display: flex;
+  width: min(100%, 288px);
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.calendar-settings-field-spaced {
+  margin-top: 8px;
+}
+
+.calendar-settings-meeting-notes-page {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.calendar-settings-meeting-notes-database-row {
+  display: flex;
+  width: min(100%, 360px);
+  align-items: center;
+  gap: 8px;
+}
+
+.calendar-settings-meeting-notes-database-row > [data-slot="select-trigger"] {
+  min-width: 0;
+  flex: 1;
+}
+
+.calendar-settings-page[data-settings-page="general"] .calendar-settings-field {
+  width: 100%;
+}
+
+.calendar-settings-field-label {
+  min-height: 30px;
+  padding: 6px 0;
+  color: var(--calendar-settings-text-primary);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+/* The source's field label detail: a muted secondary caption 4px after the
+   label, e.g. "Primary account to log in to Calendar". */
+.calendar-settings-field-label-detail {
+  margin-left: 4px;
+  color: var(--calendar-settings-text-muted);
+  font-weight: 400;
+}
+
+.calendar-settings-select:where(:not(.select-trigger)) {
+  width: 100%;
+  height: 30px;
+  min-height: 30px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--calendar-settings-control-border);
+  color: var(--calendar-settings-text-primary);
+  font-family: var(--calendar-content-font);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.calendar-settings-page[data-settings-page="general"]
+  .calendar-settings-select:where(:not(.select-trigger)) {
+  width: fit-content;
+  min-width: min(100%, 190px);
+  max-width: 100%;
+}
+
+.calendar-settings-page[data-settings-page="general"]
+  #calendar-settings-meeting-threshold:where(:not(.select-trigger)) {
+  width: 190px;
+  white-space: nowrap;
+}
+
+.calendar-settings-select-menu {
+  min-width: var(--radix-select-trigger-width);
+}
+
+.calendar-settings-select:where(:not(.select-trigger))[data-state="open"] {
+  background: rgb(0 0 0 / 4%);
+  box-shadow: none;
+}
+
+.dark
+  .calendar-settings-select:where(:not(.select-trigger))[data-state="open"] {
+  background: hsl(var(--primary-foreground) / 0.05);
+}
+
+.calendar-settings-week-start-menu {
+  --calendar-settings-control-border: rgba(84, 72, 49, 0.08);
+  width: 200px;
+  min-width: 200px;
+  height: 220px;
+  max-height: none;
+  overflow: auto;
+  border: 1px solid var(--calendar-settings-control-border);
+  border-radius: 10px;
+  background: hsl(var(--calendar-details-tooltip-background, var(--popover)));
+  outline: none;
+  box-shadow:
+    0 14px 28px -6px rgb(0 0 0 / 10%),
+    0 2px 4px -1px rgb(0 0 0 / 6%);
+  color: var(--calendar-settings-text-primary, hsl(var(--popover-foreground)));
+}
+
+.dark .calendar-settings-week-start-menu {
+  --calendar-settings-control-border: rgba(255, 255, 255, 0.055);
+  box-shadow:
+    0 14px 28px -6px rgb(0 0 0 / 20%),
+    0 2px 4px -1px rgb(0 0 0 / 12%);
+  color: hsl(var(--primary-foreground));
+}
+
+.calendar-settings-week-start-menu [role="listbox"] {
+  width: 198px;
+  min-width: 198px;
+  height: 218px;
+  padding: 4px;
+}
+
+.calendar-settings-week-start-menu [role="option"] {
+  height: 30px;
+  min-height: 30px;
+  padding: 5px 6px 5px 28px;
+  border-radius: 6px;
+  color: var(--calendar-text-primary, hsl(var(--popover-foreground)));
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.calendar-settings-week-start-menu [role="option"][data-highlighted],
+.calendar-settings-week-start-menu [role="option"][data-state="checked"] {
+  background: hsl(var(--foreground) / 0.05);
+  color: var(--calendar-settings-text-primary, hsl(var(--popover-foreground)));
+}
+
+.dark .calendar-settings-week-start-menu [role="option"][data-highlighted],
+.dark .calendar-settings-week-start-menu [role="option"][data-state="checked"] {
+  background: hsl(var(--primary-foreground) / 0.05);
+  color: hsl(var(--primary-foreground));
+}
+
+.calendar-settings-description {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 30px;
+  margin: 0;
+  padding: 6px 0;
+  color: var(--calendar-settings-text-muted);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.calendar-settings-description-spaced {
+  margin-top: 8px;
+}
+
+.calendar-settings-reserved-shortcut-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.calendar-settings-reserved-shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.calendar-settings-shortcut-link,
+.calendar-settings-action-link,
+.calendar-settings-external-link {
+  display: inline-flex;
+  min-height: 30px;
+  height: 30px;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--calendar-settings-text-muted);
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.calendar-settings-shortcut-link {
+  height: auto;
+  min-width: 0;
+  max-width: 100%;
+  padding: 6px 0;
+  border-radius: 0;
+  white-space: normal;
+  color: var(--calendar-settings-description);
+  text-decoration: none;
+}
+
+.calendar-settings-shortcut-link:hover {
+  text-decoration: none;
+}
+
+.calendar-settings-shortcut-link:hover,
+.calendar-settings-action-link:hover,
+.calendar-settings-external-link:hover {
+  color: var(--calendar-settings-text-primary);
+}
+
+.calendar-settings-reminder-link {
+  min-height: 18px;
+  gap: 1px;
+  font-weight: 500;
+}
+
+.calendar-settings-shortcut-link:focus-visible,
+.calendar-settings-action-link:focus-visible,
+.calendar-settings-external-link:focus-visible,
+.calendar-settings-theme-option:focus-within,
+.calendar-settings-username-input:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+.calendar-settings-action-link:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.calendar-settings-theme-group {
+  --calendar-settings-theme-active: 210 63.636% 52.549%;
+  --calendar-settings-theme-off: 0 0% 0% / 0.04;
+  --calendar-settings-theme-center: 0 0% 100%;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.calendar-settings-theme-group legend {
+  margin-bottom: 8px;
+  padding: 0;
+}
+
+.calendar-settings-ai-workspace-row {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 320px) 225px;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 4px;
+}
+
+.calendar-settings-ai-workspace-section {
+  border-bottom: 0;
+  padding-bottom: 17px;
+}
+
+.calendar-settings-page[data-settings-page="general"]
+  #calendar-settings-ai-title {
+  margin-top: 25px;
+}
+
+.calendar-settings-ai-workspace-copy {
+  min-width: 0;
+}
+
+.calendar-settings-ai-workspace-label {
+  display: block;
+  color: var(--calendar-settings-text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.calendar-settings-ai-workspace-description {
+  margin: 4px 0 0;
+  color: var(--calendar-settings-text-muted);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.calendar-settings-page[data-settings-page="general"]
+  .calendar-settings-ai-workspace-row
+  .calendar-settings-select:where(:not(.select-trigger)) {
+  width: 225px;
+}
+
+.calendar-settings-time-format-value {
+  display: inline-flex;
+  white-space: nowrap;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.calendar-settings-time-format-current {
+  color: var(--calendar-settings-text-muted);
+}
+
+.calendar-settings-checkbox-row .calendar-settings-zone-checkbox {
+  width: 14px;
+  min-width: 14px;
+  height: 14px;
+  min-height: 14px;
+  border-color: var(--calendar-settings-divider);
+  border-radius: 4px;
+  background: hsl(var(--foreground) / 0.04);
+}
+
+.calendar-settings-checkbox-row
+  .calendar-settings-zone-checkbox[aria-checked="true"] {
+  --calendar-settings-checked-fill: 210 63.636% 52.549%;
+  --calendar-settings-checked-ink: 0 0% 100%;
+  border-color: hsl(var(--calendar-settings-checked-fill));
+  background: hsl(var(--calendar-settings-checked-fill));
+  color: hsl(var(--calendar-settings-checked-ink));
+}
+
+.calendar-settings-theme-option {
+  display: flex;
+  min-height: 30px;
+  align-items: center;
+  gap: 8px;
+  color: var(--calendar-settings-text-primary);
+  font-size: 13px;
+  line-height: 18px;
+  cursor: pointer;
+}
+
+.calendar-settings-theme-option input {
+  appearance: none;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1px solid var(--calendar-settings-control-border);
+  border-radius: 50%;
+  background-color: hsl(var(--calendar-settings-theme-off));
+  cursor: pointer;
+}
+
+.calendar-settings-theme-option input:checked {
+  border: 5px solid hsl(var(--calendar-settings-theme-active));
+  background-color: hsl(var(--calendar-settings-theme-center));
+}
+
+.dark .calendar-settings-theme-option input {
+  --calendar-settings-theme-off: 0 0% 100% / 0.05;
+}
+
+.calendar-settings-theme-option input:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+.calendar-settings-profile-page {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  flex-direction: column;
+  color: var(--calendar-settings-text-primary);
+  font-family: var(--calendar-content-font);
+}
+
+.calendar-settings-profile-body {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 0;
+}
+
+.calendar-settings-profile-section {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--calendar-settings-divider);
+}
+
+.calendar-settings-profile-section-username {
+  padding-bottom: 16px;
+}
+
+.calendar-settings-profile-section-last {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.calendar-settings-profile-section > .agent-native-settings-row {
+  width: 100%;
+}
+
+.calendar-settings-profile-identity {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  gap: 12px;
+}
+
+.calendar-settings-profile-avatar {
+  display: flex;
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.calendar-settings-profile-photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.calendar-settings-profile-photo-actions .calendar-settings-error {
+  flex: 0 0 100%;
+  margin: 0;
+}
+
+.calendar-settings-profile-avatar-fallback {
+  background: hsl(var(--calendar-settings-outer-surface, var(--muted)));
+  color: var(--calendar-settings-text-muted);
+  font-size: 16px;
+  font-weight: 500;
+  outline: 1px solid hsl(var(--foreground) / 0.11);
+  outline-offset: 3px;
+}
+
+.dark .calendar-settings-profile-avatar-fallback {
+  outline-color: hsl(var(--primary-foreground) / 0.095);
+}
+
+.calendar-settings-profile-name {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.calendar-settings-profile-name-label {
+  color: var(--calendar-settings-text-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.calendar-settings-profile-section .calendar-settings-heading {
+  margin-bottom: 0;
+}
+
+.calendar-settings-account-calendar-list {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+}
+
+.calendar-settings-account-calendar-row {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--calendar-settings-divider);
+  color: var(--calendar-settings-text-primary);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.calendar-settings-account-calendar-row:last-child {
+  border-bottom: 0;
+}
+
+.calendar-settings-account-calendar-color {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  border-radius: 50%;
+}
+
+.calendar-settings-account-calendar-name {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar-settings-username-input {
+  box-sizing: border-box;
+  width: min(100%, 256px);
+  height: 30px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--calendar-settings-control-border);
+  color: var(--calendar-settings-text-primary);
+  font-family: var(--calendar-content-font);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.calendar-settings-username-input:focus-visible {
+  border-color: hsl(var(--ring));
+}
+
+.calendar-settings-profile-page .calendar-settings-external-link {
+  font-weight: 500;
+}
+
+.calendar-settings-profile-page
+  .calendar-settings-delete-button:where(:not(.button)) {
+  --calendar-settings-delete-text: 3.3871 48.8189% 49.8039%;
+  --calendar-settings-delete-surface-start: 0 0% 98.824%;
+  --calendar-settings-delete-surface-end: 0 0% 96.863%;
+  height: 30px;
+  min-height: 30px;
+  border: 0;
+  border-radius: 6px;
+  background-image: linear-gradient(
+    hsl(var(--calendar-settings-delete-surface-start)),
+    hsl(var(--calendar-settings-delete-surface-end))
+  );
+  box-shadow: inset 0 0 0 1px var(--calendar-settings-control-border);
+  color: hsl(var(--calendar-settings-delete-text));
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.dark
+  .calendar-settings-profile-page
+  .calendar-settings-delete-button:where(:not(.button)) {
+  --calendar-settings-delete-text: 1.92 62.8141% 60.9804%;
+  --calendar-settings-delete-surface-start: 0 0% 20%;
+  --calendar-settings-delete-surface-end: 0 0% 18.039%;
+}
+
+.calendar-settings-profile-page
+  .calendar-settings-delete-button:where(:not(.button)):hover {
+  background-image: none;
+  background-color: hsl(var(--calendar-settings-delete-text) / 0.08);
+  color: hsl(var(--calendar-settings-delete-text));
+}
+
+.calendar-settings-profile-footer {
+  display: flex;
+  min-height: 62px;
+  flex: 0 0 62px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 0 32px;
+  border-top: 1px solid var(--calendar-settings-divider);
+}
+
+.calendar-settings-profile-footer button {
+  height: 30px;
+  min-height: 30px;
+  border: 0;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px var(--calendar-settings-control-border);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.calendar-settings-profile-footer button:not(:last-child) {
+  --calendar-settings-footer-button-start: 0 0% 98.824%;
+  --calendar-settings-footer-button-end: 0 0% 96.863%;
+  background-image: linear-gradient(
+    hsl(var(--calendar-settings-footer-button-start)),
+    hsl(var(--calendar-settings-footer-button-end))
+  );
+}
+
+.dark .calendar-settings-profile-footer button:not(:last-child) {
+  --calendar-settings-footer-button-start: 0 0% 20%;
+  --calendar-settings-footer-button-end: 0 0% 18.039%;
+}
+
+.calendar-settings-profile-footer button:last-child {
+  --calendar-settings-footer-primary: 210 63.636% 52.549%;
+  --calendar-settings-footer-primary-outline: 0 0% 100% / 0.13;
+  background-color: hsl(var(--calendar-settings-footer-primary));
+  background-image: none;
+  box-shadow: inset 0 0 0 1px
+    hsl(var(--calendar-settings-footer-primary-outline));
+}
+
+.calendar-settings-profile-confirmation-title {
+  flex: 1;
+  color: var(--calendar-settings-text-muted);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.calendar-settings-provider-list {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  margin-top: 8px;
+  border-top: 1px solid var(--calendar-settings-divider);
+}
+
+.calendar-settings-provider-row {
+  position: relative;
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  gap: 10px;
+  margin: 0 -12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.calendar-settings-provider-row:not(:last-child)::after {
+  position: absolute;
+  right: 12px;
+  bottom: 0;
+  left: 12px;
+  height: 1px;
+  background: hsl(var(--border));
+  content: "";
+  pointer-events: none;
+}
+
+.calendar-settings-provider-row-with-status {
+  min-height: 62px;
+}
+
+.calendar-settings-provider-select,
+.calendar-settings-provider-readonly {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--calendar-settings-text-primary);
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  text-align: left;
+}
+
+.calendar-settings-provider-select {
+  cursor: pointer;
+}
+
+.calendar-settings-provider-icon {
+  display: flex;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  align-items: center;
+  justify-content: center;
+  color: var(--calendar-settings-text-muted);
+}
+
+.calendar-settings-provider-icon-zoom {
+  color: hsl(var(--primary-foreground));
+  position: relative;
+}
+
+.calendar-settings-provider-icon-zoom::before {
+  position: absolute;
+  inset: 2px;
+  border-radius: 4px;
+  background: hsl(var(--calendar-settings-provider-accent));
+  content: "";
+}
+
+.calendar-settings-provider-icon-zoom svg {
+  position: relative;
+  color: hsl(var(--primary-foreground));
+}
+
+.calendar-settings-provider-meet-mark {
+  --calendar-settings-meet-red: 6.6 65.6% 54.1%;
+  --calendar-settings-meet-yellow: 41.9 90.2% 61.2%;
+  --calendar-settings-meet-green: 123.9 37.4% 48.2%;
+  --calendar-settings-meet-blue: 220.1 88.6% 61.4%;
+  position: relative;
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+}
+
+.calendar-settings-provider-meet-body {
+  position: absolute;
+  top: 3px;
+  left: 2px;
+  width: 13px;
+  height: 14px;
+  border-radius: 2px;
+  background:
+    linear-gradient(
+        hsl(var(--primary-foreground)),
+        hsl(var(--primary-foreground))
+      )
+      3px 5px / 6px 5px no-repeat,
+    linear-gradient(
+      to bottom,
+      hsl(var(--calendar-settings-meet-red)) 0 24%,
+      hsl(var(--calendar-settings-meet-yellow)) 24% 40%,
+      hsl(var(--calendar-settings-meet-green)) 40% 74%,
+      hsl(var(--calendar-settings-meet-blue)) 74% 100%
+    );
+}
+
+.calendar-settings-provider-meet-lens {
+  position: absolute;
+  top: 5px;
+  right: 1px;
+  width: 7px;
+  height: 10px;
+  background: linear-gradient(
+    to bottom,
+    hsl(var(--calendar-settings-meet-red)) 0 28%,
+    hsl(var(--calendar-settings-meet-yellow)) 28% 45%,
+    hsl(var(--calendar-settings-meet-green)) 45% 100%
+  );
+  clip-path: polygon(0 25%, 100% 0, 100% 100%, 0 75%);
+}
+
+.calendar-settings-provider-name {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.calendar-settings-provider-name > span:first-child {
+  font-weight: 500;
+}
+
+.calendar-settings-provider-status {
+  color: var(--calendar-settings-text-muted);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.calendar-settings-provider-status-placeholder {
+  min-height: 18px;
+}
+
+.calendar-settings-provider-selected {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: hsl(var(--calendar-settings-provider-accent));
+  font-size: 18px;
+  line-height: 20px;
+}
+
+.calendar-settings-provider-selected span {
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.calendar-settings-provider-learn-more {
+  display: flex;
+  width: 24px;
+  height: 28px;
+  flex: 0 0 24px;
+  align-items: center;
+  justify-content: center;
+  color: var(--calendar-settings-text-muted);
+}
+
+.calendar-settings-provider-connect,
+.calendar-settings-provider-disconnect {
+  flex: 0 0 auto;
+}
+
+.calendar-settings-provider-configure,
+.calendar-settings-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--calendar-settings-text-muted);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.calendar-settings-provider-row .calendar-settings-provider-configure,
+.calendar-settings-custom-link-actions > .calendar-settings-provider-configure {
+  text-decoration: none;
+}
+
+.calendar-settings-provider-configure:hover,
+.calendar-settings-inline-link:hover {
+  color: var(--calendar-settings-text-primary);
+}
+
+.calendar-settings-inline-link {
+  vertical-align: baseline;
+}
+
+.calendar-settings-custom-link-card {
+  display: flex;
+  min-height: 50px;
+  align-items: center;
+  gap: 10px;
+  margin: 0 -12px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  box-shadow:
+    0 2px 4px rgb(0 0 0 / 4%),
+    0 0 0 1px rgb(84 72 49 / 8%);
+}
+
+.dark .calendar-settings-custom-link-card {
+  box-shadow:
+    0 2px 4px rgb(0 0 0 / 8%),
+    0 0 0 1px rgb(255 255 255 / 5.5%);
+}
+
+.calendar-settings-custom-link-icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  color: var(--calendar-settings-text-primary);
+}
+
+.calendar-settings-custom-link-content {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.calendar-settings-custom-link-title {
+  min-width: 0;
+  color: var(--calendar-settings-text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.calendar-settings-custom-link-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.calendar-settings-custom-link-actions > .calendar-settings-provider-configure {
+  gap: 1px;
+  margin-right: 8px;
+}
+
+.calendar-settings-custom-link-actions
+  > .calendar-settings-custom-link-add:where(:not(.button)) {
+  width: 48.7px;
+  min-width: 48.7px;
+  height: 30px;
+  min-height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background-image: linear-gradient(rgb(252 252 252), rgb(247 247 247));
+  box-shadow: inset 0 0 0 1px rgb(84 72 49 / 8%);
+  color: var(--calendar-settings-text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.dark
+  .calendar-settings-custom-link-actions
+  > .calendar-settings-custom-link-add:where(:not(.button)) {
+  background-image: linear-gradient(rgb(48 48 48), rgb(42 42 42));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 5.5%);
+}
+
+.calendar-settings-custom-link-form {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 256px minmax(0, 1fr);
+  align-items: center;
+  gap: 2px 12px;
+}
+
+.calendar-settings-custom-link-input {
+  box-sizing: border-box;
+  min-width: 0;
+  height: 30px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--calendar-settings-text-primary);
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.calendar-settings-custom-link-input:first-child {
+  background: hsl(var(--foreground) / 0.04);
+  font-weight: 500;
+}
+
+.calendar-settings-custom-link-input:focus-visible {
+  border-color: hsl(var(--ring));
+  outline: 2px solid hsl(var(--ring) / 0.28);
+  outline-offset: 1px;
+}
+
+.calendar-settings-custom-link-actions {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  justify-content: flex-end;
+}
+
+.calendar-settings-custom-link-list {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.calendar-settings-custom-link-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 6px;
+}
+
+.calendar-settings-custom-link-details {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.calendar-settings-custom-link-name,
+.calendar-settings-custom-link-url {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar-settings-custom-link-name {
+  color: var(--calendar-settings-text-primary);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.calendar-settings-custom-link-url {
+  color: var(--calendar-settings-text-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.calendar-settings-provider-disconnect {
+  --calendar-settings-disconnect-color: 3.3871 48.8189% 49.8039%;
+  color: hsl(var(--calendar-settings-disconnect-color));
+}
+
+.dark .calendar-settings-provider-disconnect {
+  color: var(--calendar-status-error, #da615d);
+}
+
+.calendar-settings-error {
+  margin: 0;
+  color: hsl(var(--calendar-settings-error-color));
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.calendar-settings-profile-field-status {
+  margin: 0;
+  color: var(--calendar-settings-text-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+@media (max-width: 759px),
+  (max-width: 960px) and (pointer: fine),
+  (max-width: 1100px) and (orientation: portrait) and (pointer: coarse),
+  (max-width: 1100px) and (orientation: landscape) and (pointer: coarse) {
+  .calendar-settings-shell > aside {
+    display: none;
+  }
+
+  /* The toolkit drawer is portaled beside the settings dialog at layer 420. */
+  body:has(.calendar-settings-dialog)
+    [role="dialog"]:not(
+      .calendar-settings-dialog,
+      .calendar-preferences-mobile
+    ):has([data-settings-nav-item]) {
+    display: flex;
+    z-index: 422;
+    &[data-state="closed"] {
+      pointer-events: none;
+    }
+  }
+
+  body:has(.calendar-settings-dialog)
+    [data-state]:has(
+      + [role="dialog"]:not(
+          .calendar-settings-dialog,
+          .calendar-preferences-mobile
+        ):has([data-settings-nav-item])
+    ) {
+    display: block;
+    z-index: 421;
+    &[data-state="closed"] {
+      pointer-events: none;
+    }
+  }
+
+  .calendar-settings-dialog > button {
+    z-index: 20;
+  }
+
+  .calendar-settings-shell header.sticky {
+    display: block;
+  }
+
+  .calendar-settings-shell header.sticky > div:first-child {
+    display: flex;
+  }
+
+  .calendar-settings-shell [data-settings-nav-toggle] {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+  }
+
+  .calendar-settings-shell header.sticky + div {
+    padding: 8px 16px 32px;
+  }
+}
+
+@media (max-width: 700px) {
+  #calendar-settings-week-start {
+    min-height: 44px;
+  }
+
+  .calendar-settings-custom-link-content {
+    align-items: flex-start;
+  }
+
+  .calendar-settings-custom-link-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .calendar-settings-custom-link-actions {
+    grid-column: 1;
+    grid-row: auto;
+    justify-content: flex-end;
+  }
+
+  .calendar-settings-ai-workspace-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 8px;
+  }
+
+  .calendar-settings-page[data-settings-page="general"]
+    .calendar-settings-ai-workspace-row
+    .calendar-settings-select {
+    width: 100%;
+  }
+}
+
+.calendar-settings-entry-group {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.calendar-settings-entry-link,
+.calendar-settings-entry-add {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--calendar-settings-text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.calendar-settings-entry-link:hover,
+.calendar-settings-entry-add:hover,
+.calendar-settings-entry-link-active {
+  color: hsl(var(--primary));
+}
+
+.calendar-settings-entry-link:focus-visible,
+.calendar-settings-entry-add:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+.calendar-settings-entry-icon,
+.calendar-settings-entry-add-icon {
+  display: flex;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  align-items: center;
+  justify-content: center;
+}
+
+.calendar-settings-entry-add-icon {
+  font-size: 23px;
+  font-weight: 300;
+  line-height: 24px;
+}
+
+.calendar-settings-entry-text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.calendar-settings-entry-primary {
+  color: var(--calendar-settings-text-muted);
+  font-size: 12px;
+  line-height: 15px;
+}
+
+.calendar-settings-unavailable-status {
+  color: var(--calendar-settings-text-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.calendar-settings-global-shortcut-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 12px;
+  color: var(--calendar-settings-text-primary);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.calendar-settings-global-shortcut-label {
+  min-width: 0;
+}
+
+.calendar-settings-global-shortcut-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.calendar-settings-global-shortcut-row > .calendar-settings-unavailable-status,
+.calendar-settings-global-shortcut-row > .calendar-settings-error {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 700px) {
+  .calendar-settings-global-shortcut-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .calendar-settings-global-shortcut-controls {
+    justify-content: flex-start;
+  }
+}
+
+.calendar-settings-dialog,
+.calendar-settings-shell {
+  --calendar-settings-ink: rgb(50 48 44);
+  --calendar-settings-nav-label: rgb(95 94 89);
+  --calendar-settings-nav-section-label: rgba(70, 68, 64, 0.45);
+  --calendar-settings-description: rgb(120 119 116);
+  --calendar-settings-dismiss: rgba(81, 73, 60, 0.32);
+  --calendar-settings-kbd-bg: rgba(0, 0, 0, 0.07);
+  --calendar-settings-kbd-color: rgba(0, 0, 0, 0.45);
+  --calendar-settings-switch-radius: 7px;
+}
+.dark .calendar-settings-dialog,
+.dark .calendar-settings-shell {
+  --calendar-settings-description: hsl(var(--calendar-settings-muted-dark));
+  --calendar-settings-nav-section-label: rgb(255 255 255 / 28.2%);
+  --calendar-settings-kbd-bg: rgb(255 255 255 / 8%);
+  --calendar-settings-kbd-color: hsl(var(--primary-foreground) / 0.55);
+}
+.calendar-settings-dialog > .calendar-settings-shell {
+  background: transparent;
+}
+.dark .calendar-settings-dialog > .calendar-settings-shell {
+  background: rgb(37 37 37);
+}
+.calendar-settings-shell > aside nav :is(a, button) {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--calendar-settings-ink);
+}
+.calendar-settings-shell > aside nav :is(a, button) > span {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--calendar-settings-nav-label);
+}
+.calendar-settings-shell > aside nav :is(a, button)[aria-current] > span,
+.calendar-settings-shell > aside nav :is(a, button)[data-active] > span,
+.calendar-settings-shell
+  > aside
+  nav
+  :is(a, button)[data-state="active"]
+  > span {
+  color: var(--calendar-settings-ink);
+}
+.calendar-settings-shell > aside nav :is(a, button)[aria-current],
+.calendar-settings-shell > aside nav :is(a, button)[data-active] {
+  background: rgba(0, 0, 0, 0.04);
+}
+.calendar-settings-description {
+  color: var(--calendar-settings-description);
+}
+.calendar-settings-inline-info {
+  display: inline-flex;
+  margin-left: 4px;
+  vertical-align: text-bottom;
+}
+.calendar-settings-shell button[role="switch"]:where(:not(.switch)) {
+  font-size: 16px;
+  padding: 1px;
+  border-radius: var(--calendar-settings-switch-radius);
+}
+.calendar-settings-shell button[role="switch"]:where(:not(.switch)) > span {
+  font-size: 16px;
+  border-radius: 50%;
+}
+.calendar-settings-section > .calendar-settings-heading {
+  display: block;
+  width: 100%;
+}
+
+.dark .calendar-settings-dialog,
+.dark .calendar-settings-shell {
+  --calendar-settings-ink: hsl(var(--primary-foreground) / 0.81);
+  --calendar-settings-nav-label: hsl(var(--primary-foreground) / 0.55);
+}
+.dark .calendar-settings-theme-option input:not(:checked) {
+  border-color: hsl(var(--primary-foreground) / 0.32);
+}
+
+.calendar-settings-select:where(:not(.select-trigger)):focus-visible,
+.calendar-settings-select:where(:not(.select-trigger))[data-state="open"] {
+  outline: none;
+  box-shadow: inset 0 0 0 2px hsl(var(--ring));
+}
+.dark .calendar-settings-zone-checkbox[aria-checked="false"] {
+  border-color: hsl(var(--primary-foreground) / 0.32);
+}
+
+.calendar-settings-shell > aside nav [class*="text-[11.5px]"] {
+  align-self: flex-start;
+  max-width: calc(100% - 16px);
+  font-weight: 500;
+}

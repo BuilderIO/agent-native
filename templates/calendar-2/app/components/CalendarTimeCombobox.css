@@ -1,0 +1,243 @@
+.calendar-time-combobox,
+.calendar-zone-combobox {
+  z-index: 406;
+  width: 200px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--calendar-popover-border, rgba(255, 255, 255, 0.055));
+  border-radius: 10px;
+  background: var(--calendar-popover-surface, hsl(var(--popover)));
+  box-shadow: var(--calendar-popover-shadow, 0 8px 24px rgba(0, 0, 0, 0.32));
+}
+
+.calendar-zone-combobox {
+  width: 380px;
+  max-width: calc(100vw - 12px);
+}
+
+.calendar-time-combobox-list {
+  position: relative;
+  width: 100%;
+  max-height: 216px;
+  padding: 4px;
+  overflow: hidden auto;
+}
+
+.calendar-time-combobox-item {
+  display: flex;
+  align-items: center;
+  padding: 5px 6px;
+  border-radius: 6px;
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+  font-family: var(--calendar-content-font);
+  font-size: 13px;
+  line-height: 18px;
+  list-style: none;
+  background: transparent;
+  cursor: default;
+  user-select: none;
+}
+
+.calendar-time-combobox-item[data-highlighted="true"] {
+  background: var(--calendar-menu-hover, rgba(255, 255, 255, 0.1));
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+}
+
+.calendar-time-combobox-title {
+  min-width: 0;
+  word-break: break-all;
+}
+
+.calendar-time-combobox-detail {
+  margin-left: 4px;
+  color: var(--calendar-text-muted, hsl(var(--muted-foreground)));
+}
+
+.calendar-time-combobox-divider {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  pointer-events: none;
+}
+
+.calendar-time-combobox-divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -4px;
+  left: -4px;
+  height: 1px;
+  background: var(--calendar-popover-border, rgba(255, 255, 255, 0.055));
+  transform: translateY(-0.5px);
+}
+
+.calendar-zone-combobox-offset {
+  margin-right: 8px;
+  color: var(--calendar-text-muted, hsl(var(--muted-foreground)));
+  font-feature-settings:
+    "tnum" on,
+    "lnum" on;
+  white-space: nowrap;
+}
+
+.calendar-zone-combobox-title {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar-zone-combobox-title[data-dimmed="true"] {
+  color: var(--calendar-text-muted, hsl(var(--muted-foreground)));
+}
+
+.calendar-zone-combobox-title strong {
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+  font-weight: inherit;
+}
+
+.calendar-zone-combobox-remove {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  margin-left: 8px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--calendar-text-muted, hsl(var(--muted-foreground)));
+}
+
+.calendar-zone-combobox-remove:hover {
+  background: var(--calendar-menu-hover, rgba(255, 255, 255, 0.1));
+}
+
+.calendar-zone-combobox-remove-hover,
+.calendar-zone-combobox-remove:hover .calendar-zone-combobox-remove-recent {
+  display: none;
+}
+
+.calendar-zone-combobox-remove:hover .calendar-zone-combobox-remove-hover {
+  display: block;
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+}
+
+.calendar-time-combobox-item[data-highlighted="true"]
+  .calendar-zone-combobox-remove-recent {
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+}
+
+.calendar-event-editor-timezone-field {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 6px;
+}
+
+.calendar-event-editor-timezone-field > .calendar-event-editor-timezone-offset {
+  flex: none;
+  font-feature-settings:
+    "tnum" on,
+    "lnum" on;
+}
+
+.calendar-event-editor-timezone-swap svg {
+  transition: transform 150ms ease;
+}
+
+.calendar-event-editor-series-arrows {
+  display: flex;
+  flex: none;
+  gap: 1px;
+  padding-right: 2px;
+}
+
+.calendar-event-editor-series-arrows {
+  margin-left: 8px;
+}
+
+.calendar-event-editor-series-arrow {
+  color: var(--calendar-text-muted, hsl(var(--muted-foreground)));
+}
+
+.calendar-event-editor-recurrence-row:has(
+    > .calendar-event-editor-series-arrows
+  )
+  .calendar-event-editor-field-chevron {
+  display: none;
+}
+
+.calendar-event-editor-series-arrow:hover:not(:disabled) {
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+}
+
+.calendar-event-editor-series-arrow:disabled {
+  opacity: 0.4;
+}
+
+/* The rule text gives way to the arrows: it truncates instead of running
+   under them. */
+.calendar-event-editor
+  .calendar-event-editor-recurrence-row:has(
+    > .calendar-event-editor-series-arrows
+  )
+  > .calendar-event-editor-property-button {
+  min-width: 0;
+  max-width: 100%;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.calendar-event-editor
+  .calendar-event-editor-recurrence-row
+  > .calendar-event-editor-property-button
+  > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar-event-editor
+  .calendar-event-editor-recurrence-row:has(
+    > .calendar-event-editor-series-arrows
+  ) {
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+}
+
+.calendar-event-editor-date-field {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+.calendar-event-editor-date-field > svg {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+}
+input.calendar-event-editor-date-trigger {
+  cursor: text;
+  outline: none;
+  text-overflow: ellipsis;
+}
+.calendar-event-editor .calendar-event-editor-time-input::selection,
+.calendar-event-editor .calendar-event-editor-date-trigger::selection {
+  background-color: color-mix(
+    in srgb,
+    var(--calendar-control-accent, hsl(var(--primary))) 27%,
+    hsl(var(--calendar-reference-page-surface, var(--background)))
+  );
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+}
+
+input.calendar-event-editor-date-trigger:hover,
+input.calendar-event-editor-date-trigger:focus {
+  background: var(--calendar-control-hover, hsl(var(--accent)));
+}

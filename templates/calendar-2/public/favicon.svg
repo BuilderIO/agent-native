@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Calendar</title>
+  <rect width="64" height="64" rx="14" fill="#26384a" />
+  <g fill="none" stroke="#eaf5f7" stroke-width="4" stroke-linecap="round">
+    <rect x="14" y="20" width="36" height="30" rx="5" />
+    <path d="M20 14v10M44 14v10M14 30h36" />
+  </g>
+  <g fill="#77d9cf">
+    <rect x="22" y="37" width="7" height="7" rx="1.5" />
+    <rect x="35" y="37" width="7" height="7" rx="1.5" />
+  </g>
+</svg>

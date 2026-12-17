@@ -1,0 +1,58 @@
+const messages = {
+  calendarSilentPrep: {
+    mods: "ส่วนเสริม",
+    brief: "บันทึกเตรียมงาน",
+    privacy: "ส่วนตัว · ไม่ส่งให้ผู้เข้าร่วม",
+    chooseBot: "เลือกบอต",
+    generate: "สร้างบันทึกเตรียมงาน",
+    generating: "กำลังสร้าง…",
+    refresh: "รีเฟรช",
+    attribution: "{{name}} บอต · ส่วนตัว",
+    dismiss: "ปิด",
+    loadBriefFailed: "โหลดบันทึกเตรียมงานไม่ได้",
+    generateFailed: "สร้างบันทึกเตรียมงานไม่ได้",
+    dismissFailed: "ปิดบันทึกเตรียมงานไม่ได้",
+    bots: "บอต",
+    addBot: "เพิ่มบอต",
+    botName: "ชื่อบอต",
+    botHandle: "ชื่อผู้ใช้ของบอต",
+    loadBotsFailed: "โหลดบอตไม่ได้",
+    addBotFailed: "เพิ่มบอตไม่ได้ โปรดตรวจสอบชื่อและชื่อผู้ใช้",
+    loadSettingFailed: "โหลดการตั้งค่าไม่ได้",
+    saveSettingFailed: "บันทึกการตั้งค่าไม่ได้",
+  },
+  calendarStudio: {
+    addDatabase: "เพิ่มฐานข้อมูล {{provider}}",
+    settingsPageTitle: {
+      silentPrepBot: "บอตเตรียมงานแบบเงียบ",
+    },
+    appName: "ปฏิทิน",
+    myCalendars: "ปฏิทินของฉัน",
+    defaultCalendar: "ค่าเริ่มต้น",
+    today: "วันนี้",
+    day: "วัน",
+    week: "สัปดาห์",
+    weekHeaderLabel: "สัปดาห์",
+    month: "เดือน",
+    addCalendarAccount: "เพิ่มบัญชีปฏิทิน",
+    addCalendarAccountTitle: "เพิ่มบัญชีปฏิทิน",
+    commandMeetWith: "นัดพบ…",
+    shortcutMeetWith: "นัดพบ",
+    allDay: "ตลอดทั้งวัน",
+    miniMonthSelectedDate: "วันที่เลือก",
+    miniMonthKeyboardHelp: "ใช้ปุ่มลูกศรเพื่อเลื่อนไปมาระหว่างวันที่",
+    scheduling: {
+      schedulingLinkCopiedToastTitle: "คัดลอกลิงค์การจัดตารางเวลาไปยังคลิปบอร์ดแล้ว",
+      title: "การจัดตารางเวลา",
+    },
+    settings: {
+      labs: {
+        silentPrepBot: "บอตเตรียมงานแบบเงียบ",
+        silentPrepBotDescription: "สร้างบันทึกส่วนตัวเพื่อเตรียมพร้อมสำหรับกิจกรรม",
+      },
+      addCalendarAccount: "เพิ่มบัญชีปฏิทิน",
+    },
+  },
+};
+
+export default messages;

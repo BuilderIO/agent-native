@@ -1,0 +1,34 @@
+.calendar-day-event-attention {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  margin-right: 2px;
+  pointer-events: auto;
+  vertical-align: text-bottom;
+}
+.calendar-day-event-attention svg {
+  width: 13px;
+  height: 13px;
+  color: inherit;
+}
+.calendar-day-event-attention-tooltip {
+  min-height: 24px;
+  padding: 6px 8px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 6px;
+  background: hsl(var(--popover));
+  color: hsl(var(--popover-foreground));
+  box-shadow: var(--shadow-md);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  pointer-events: none;
+  animation: none;
+}
+.calendar-day-event-attention-tooltip > span:not([role="tooltip"]) {
+  max-width: 224px;
+  text-overflow: ellipsis;
+}

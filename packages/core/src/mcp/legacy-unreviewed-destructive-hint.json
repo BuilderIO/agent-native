@@ -157,8 +157,13 @@
     "update-source",
     "write-knowledge"
   ],
-  "calendar": ["navigate"],
-  "chat": ["navigate"],
+  "calendar": [
+    "navigate"
+  ],
+  "calendar-2": [],
+  "chat": [
+    "navigate"
+  ],
   "clips": [
     "accept-invite",
     "add-comment",

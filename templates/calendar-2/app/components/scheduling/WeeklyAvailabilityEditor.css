@@ -1,0 +1,204 @@
+.weekly-availability-editor {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.weekly-availability-editor legend {
+  margin-bottom: 4px;
+  color: hsl(var(--muted-foreground));
+  font-size: 11px;
+}
+
+.weekly-availability-days {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  padding-inline: 8px;
+}
+
+.weekly-availability-day {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 4px;
+  padding: 0 2px 0 7px;
+}
+
+.weekly-availability-day-toggle {
+  position: relative;
+  display: flex;
+  min-height: 30px;
+  align-items: center;
+  cursor: pointer;
+}
+
+.weekly-availability-day-toggle > span {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 6px;
+  color: var(--calendar-text-quiet, hsl(var(--foreground) / 0.283));
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 13px;
+}
+
+.weekly-availability-day[data-active="true"]
+  .weekly-availability-day-toggle
+  > span {
+  color: hsl(var(--primary));
+}
+
+.weekly-availability-ranges {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.weekly-availability-range-actions {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.weekly-availability-range-action-spacer {
+  display: block;
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+
+.weekly-availability-range {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 72px) minmax(0, 1fr) 61px;
+  align-items: center;
+  gap: 0;
+}
+
+.weekly-availability-range > input {
+  min-width: 0;
+  height: 30px;
+  min-height: 30px;
+  padding-inline: 4px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.weekly-availability-range > .weekly-availability-time {
+  width: 100%;
+  height: 30px;
+}
+
+.weekly-availability-time .calendar-event-editor-time-input {
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.weekly-availability-empty-time {
+  min-width: 0;
+  height: 30px;
+  padding-inline: 8px;
+  color: hsl(var(--muted-foreground));
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.weekly-availability-end-control {
+  position: relative;
+  min-width: 0;
+  margin-left: 2px;
+}
+
+.weekly-availability-end-control > input {
+  height: 30px;
+  min-height: 30px;
+  width: 100%;
+  padding: 6px 6px 6px 26px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.weekly-availability-end-control
+  > .weekly-availability-time
+  .calendar-event-editor-time-input {
+  padding-left: 34px;
+}
+
+.weekly-availability-end-arrow {
+  position: absolute;
+  top: 8px;
+  left: 6px;
+  width: 14px;
+  height: 14px;
+  scale: 1.15 1.1;
+  color: var(
+    --calendar-reference-text-faint,
+    var(--calendar-text-quiet, hsl(var(--foreground) / 0.283))
+  );
+  pointer-events: none;
+}
+
+.dark .weekly-availability-end-arrow {
+  color: var(
+    --calendar-reference-popover-kind-icon-color,
+    var(--calendar-text-quiet, hsl(var(--foreground) / 0.283))
+  );
+}
+
+.weekly-availability-end-arrow {
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+}
+
+.weekly-availability-add-glyph {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.weekly-availability-range .weekly-availability-add,
+.weekly-availability-range .weekly-availability-menu-trigger,
+.weekly-availability-range .weekly-availability-remove {
+  width: 30px;
+  height: 30px;
+  padding: 2px;
+}
+
+.weekly-availability-menu-trigger {
+  opacity: 0;
+}
+
+.weekly-availability-range:hover .weekly-availability-menu-trigger,
+.weekly-availability-range:focus-within .weekly-availability-menu-trigger,
+.weekly-availability-menu-trigger[data-state="open"] {
+  opacity: 1;
+}
+
+.weekly-availability-day-toggle button[role="checkbox"] {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  opacity: 0;
+}
+
+.weekly-availability-error {
+  margin: 0;
+  color: hsl(var(--destructive));
+  font-size: 10px;
+  line-height: 1.4;
+}

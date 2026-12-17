@@ -1,0 +1,109 @@
+/*
+ * Layout-matching skeleton for the lazily loaded scheduling panel. It reuses
+ * the panel's own structural classes (header, layout, list, detail) so the
+ * details rail keeps its geometry while the panel chunk downloads.
+ *
+ * Those container rules live in CalendarSchedulingPanel.css, which is part of
+ * the deferred CalendarSchedulingPanel chunk and is NOT present while this
+ * fallback is on screen. The fallback therefore carries its own eager copies
+ * of the structural rules, scoped to .calendar-scheduling-skeleton so they
+ * never apply to the real panel. Keep them in step with CalendarSchedulingPanel.css.
+ */
+.calendar-scheduling-skeleton {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  color: hsl(var(--foreground));
+  font-size: 12px;
+}
+
+.calendar-scheduling-skeleton .calendar-scheduling-header {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border-bottom: 1px solid hsl(var(--border) / 0.7);
+  padding-bottom: 12px;
+}
+
+.calendar-scheduling-skeleton .calendar-scheduling-heading-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.calendar-scheduling-skeleton .calendar-scheduling-layout {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.calendar-scheduling-skeleton .calendar-scheduling-list {
+  display: flex;
+  max-height: 210px;
+  flex-direction: column;
+  gap: 3px;
+  overflow-y: auto;
+}
+
+.calendar-scheduling-skeleton .calendar-scheduling-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 13px;
+  border: 1px solid hsl(var(--border) / 0.8);
+  border-radius: 8px;
+  background: hsl(var(--card) / 0.45);
+}
+
+.calendar-scheduling-skeleton .calendar-scheduling-skeleton-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+}
+
+.calendar-scheduling-skeleton .calendar-scheduling-skeleton-title {
+  width: 96px;
+  height: 16px;
+}
+
+.calendar-scheduling-skeleton .calendar-scheduling-skeleton-create {
+  width: 92px;
+  height: 32px;
+  margin-inline-start: auto;
+  border-radius: 6px;
+}
+
+.calendar-scheduling-skeleton .calendar-scheduling-skeleton-row {
+  width: 100%;
+  height: 46px;
+  border-radius: 6px;
+}
+
+.calendar-scheduling-skeleton .calendar-scheduling-skeleton-heading {
+  width: 132px;
+  height: 16px;
+}
+
+.calendar-scheduling-skeleton .calendar-scheduling-skeleton-line {
+  width: 100%;
+  height: 12px;
+}
+
+.calendar-scheduling-skeleton .calendar-scheduling-skeleton-line.is-short {
+  width: 62%;
+}
+
+.calendar-scheduling-skeleton .calendar-scheduling-skeleton-block {
+  width: 100%;
+  height: 120px;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calendar-scheduling-skeleton {
+    animation: none;
+  }
+}

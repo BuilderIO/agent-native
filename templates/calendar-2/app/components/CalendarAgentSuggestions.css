@@ -1,0 +1,37 @@
+.calendar-agent-chat
+  .agentkit-empty-suggestions
+  [data-agent-suggestion-track="true"] {
+  align-items: stretch;
+  gap: 4px;
+}
+
+.calendar-agent-chat
+  .agentkit-empty-suggestions
+  [data-agent-suggestion-chip="true"] {
+  min-height: 32px;
+  height: auto;
+  justify-content: flex-start;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 8px;
+  text-align: left;
+  white-space: normal;
+}
+
+.calendar-agent-suggestion-content {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  white-space: normal;
+}
+
+.calendar-agent-suggestion-content > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.calendar-agent-suggestion-content > svg {
+  flex: 0 0 auto;
+}

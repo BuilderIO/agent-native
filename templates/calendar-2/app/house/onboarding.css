@@ -1,0 +1,53 @@
+/* Design's compact Getting Started card, pinned above Help. The account
+   list and the checklist can scroll independently in a short drawer. */
+[data-house-calendar="onboarding"].calendar-setup-card {
+  margin: var(--space-2);
+  flex: none;
+  @media (min-width: 961px) {
+    padding: var(--space-2);
+    .layout-inline:has(> .collapsible-trigger) {
+      margin-inline-end: calc(-1 * var(--space-1));
+      gap: var(--space-1);
+    }
+    .calendar-welcome-list .calendar-welcome-row {
+      padding-inline: 0;
+      gap: var(--space-3);
+    }
+  }
+  min-width: 0;
+  .icon-button[aria-expanded="false"] svg {
+    transform: rotate(180deg);
+  }
+  .calendar-welcome-list {
+    max-height: 28dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  .calendar-welcome-row {
+    font: var(--font-weight-medium) var(--font-size-2)/var(--line-height-2)
+      var(--font-family-sans);
+    border-radius: var(--radius-2);
+    padding-inline: var(--space-1);
+    gap: var(--space-2);
+    color: var(--fg-default);
+    &:hover {
+      background-color: var(--fill-hover);
+    }
+  }
+  .calendar-welcome-action {
+    min-height: var(--control-height-4);
+    padding: var(--space-1) 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: start;
+    &:focus-visible {
+      outline: none;
+    }
+    &:focus-visible::after {
+      outline: var(--focus-ring-width) solid var(--line-focus);
+      outline-offset: calc(-1 * var(--focus-ring-width));
+      border-radius: var(--radius-2);
+    }
+  }
+}

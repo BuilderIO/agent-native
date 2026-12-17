@@ -1,0 +1,249 @@
+.calendar-shortcut-help-layer {
+  width: var(--calendar-docked-width, 284px);
+  height: 100%;
+  overflow: hidden;
+  background-color: hsl(var(--background));
+}
+
+.calendar-shortcut-help-backdrop {
+  position: fixed;
+  inset: 0;
+}
+
+.calendar-shortcut-help-panel {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--calendar-text-primary, hsl(var(--foreground) / 0.81));
+  background-color: hsl(var(--background));
+  font-family: var(--calendar-content-font);
+  font-feature-settings: normal;
+  -webkit-font-smoothing: antialiased;
+}
+
+.calendar-shortcut-help-search-header {
+  display: flex;
+  height: 82px;
+  flex: 0 0 82px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 8px 44px;
+}
+
+.calendar-shortcut-help-close {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  color: hsl(var(--foreground) / 0.55);
+}
+
+.calendar-shortcut-help-search-wrap {
+  position: relative;
+  width: 268px;
+  height: 30px;
+  flex: 1 1 auto;
+}
+
+.calendar-shortcut-help-search-wrap .calendar-shortcut-help-search-field {
+  width: 100%;
+  height: 30px;
+  margin: 0;
+  padding: 6px 8px 6px 34px;
+  color: hsl(var(--foreground) / 0.81);
+  background-color: hsl(var(--foreground) / 0.05);
+  border: 0;
+  border-radius: 6px;
+  box-shadow: none;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.calendar-shortcut-help-search-wrap
+  .calendar-shortcut-help-search-field::placeholder {
+  color: var(--calendar-text-quiet, hsl(var(--muted-foreground) / 0.65));
+  opacity: 1;
+}
+
+.calendar-shortcut-help-search-glyph {
+  position: absolute;
+  top: 9px;
+  left: 12px;
+  z-index: 1;
+  color: hsl(var(--foreground) / 0.28);
+  pointer-events: none;
+}
+
+.calendar-shortcut-help-content {
+  flex: 1 1 auto;
+  overflow: auto;
+  padding: 0 16px 16px;
+  scrollbar-width: none;
+}
+
+.calendar-shortcut-help-content::-webkit-scrollbar {
+  display: none;
+}
+
+.calendar-shortcut-help-no-results {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 10px;
+  color: var(--calendar-text-muted, hsl(var(--muted-foreground)));
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.calendar-shortcut-help-no-results p {
+  margin: 0;
+}
+
+.calendar-shortcut-help-setup {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.calendar-shortcut-help-settings-link {
+  display: inline-flex;
+  align-items: center;
+  height: auto;
+  min-height: 0;
+  gap: 2px;
+  border-radius: 0;
+  padding: 0;
+  color: var(--calendar-text-primary, hsl(var(--foreground) / 0.81));
+  background: transparent;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.calendar-shortcut-help-settings-link:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+.calendar-shortcut-help-content > section + section {
+  margin-top: 20px;
+}
+
+.calendar-shortcut-help-content
+  > .calendar-shortcut-help-section
+  + .calendar-shortcut-help-section--primary {
+  margin-top: 40px;
+}
+
+.calendar-shortcut-help-panel .calendar-shortcut-help-section-label {
+  width: 100%;
+  height: 18px;
+  overflow: hidden;
+  margin: 0;
+  color: var(--calendar-text-primary, hsl(var(--foreground) / 0.81));
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar-shortcut-help-panel
+  .calendar-shortcut-help-section-label--contextual {
+  height: 16px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.calendar-shortcut-help-panel .calendar-shortcut-help-rows {
+  width: 100%;
+  gap: 0;
+}
+
+.calendar-shortcut-help-rows .calendar-shortcut-row {
+  display: flex;
+  width: 100%;
+  height: 16px;
+  min-height: 16px;
+  align-items: center;
+  justify-content: space-between;
+  gap: normal;
+  margin-top: 10px;
+  color: var(--calendar-text-muted, hsl(var(--muted-foreground)));
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.calendar-shortcut-help-rows .calendar-shortcut-row > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar-shortcut-help-rows .calendar-shortcut-row-subheading {
+  height: 18px;
+  color: var(--calendar-text-primary, hsl(var(--foreground) / 0.81));
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.calendar-shortcut-hint {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  white-space: pre;
+  font-family: var(--calendar-content-font);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.calendar-shortcut-hint-text {
+  color: var(--calendar-text-muted, hsl(var(--muted-foreground)));
+}
+
+.calendar-shortcut-hint .calendar-shortcut-key {
+  display: inline-flex;
+  min-width: 16px;
+  height: 16px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3px;
+  color: hsl(var(--foreground) / 0.55);
+  background: hsl(var(--foreground) / 0.08);
+  border: 0;
+  border-radius: 2px;
+  box-shadow: none;
+  font-family: var(--calendar-content-font);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: -0.11px;
+  line-height: 11px;
+}
+
+@media (max-width: 700px) {
+  .calendar-shortcut-help-rows .calendar-shortcut-row {
+    height: auto;
+    min-height: 16px;
+    gap: 8px;
+  }
+
+  .calendar-shortcut-help-rows .calendar-shortcut-row > span:first-child {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+  }
+}

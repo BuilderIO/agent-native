@@ -1,0 +1,120 @@
+.calendar-welcome {
+  padding: 10px 8px;
+  border-bottom: 1px solid hsl(var(--border));
+}
+.calendar-welcome-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 8px;
+}
+.calendar-welcome-header h3 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+.calendar-welcome-dismiss {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.calendar-welcome-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.calendar-welcome-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  border-radius: 8px;
+}
+.calendar-welcome-row:hover,
+.calendar-welcome-dismiss:hover {
+  background: hsl(var(--accent));
+}
+.calendar-welcome-checkbox-wrap {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+.calendar-welcome-check-icon {
+  position: absolute;
+  pointer-events: none;
+  color: hsl(var(--primary-foreground));
+}
+.calendar-welcome-row input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: hsl(var(--primary));
+}
+
+/* The source draws the completion mark as a circle, not a square box. */
+.calendar-welcome-action {
+  flex: 1;
+  min-width: 0;
+  min-height: 32px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.calendar-welcome-action::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.calendar-welcome-row input:checked + .calendar-welcome-action,
+.calendar-welcome-row
+  .calendar-welcome-checkbox-wrap:has(input:checked)
+  + .calendar-welcome-action {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+.calendar-welcome-error {
+  padding: 6px 8px;
+  color: hsl(var(--destructive));
+  font-size: 12px;
+}
+.calendar-welcome-error button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.calendar-welcome-flashing {
+  animation: calendar-welcome-flash 1.6s ease-in-out 1;
+}
+@keyframes calendar-welcome-flash {
+  0%,
+  100% {
+    background: transparent;
+  }
+  30% {
+    background: hsl(var(--primary) / 0.12);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .calendar-welcome-flashing {
+    animation: none;
+  }
+}

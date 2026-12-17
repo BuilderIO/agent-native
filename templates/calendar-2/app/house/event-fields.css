@@ -1,0 +1,246 @@
+/* The floating event card and the rail editor share the same field components.
+   Keep Calendar's sheet handle and scroll container as gesture owners. */
+:is(
+  [data-an-house-app="calendar-2"]
+    .calendar-event-editor[data-calendar-event-editor],
+  [data-an-house-app="calendar-2"] .calendar-selected-event,
+  [data-an-house-app="calendar-2"]#calendar-event-popover
+) {
+  --calendar-text-primary: var(--gray-12);
+  --calendar-text-muted: var(--gray-11);
+  --calendar-text-quiet: var(--gray-10);
+  --calendar-editor-divider: var(--gray-a5);
+  --calendar-content-font: var(--font-family-sans);
+  font: var(--font-weight-medium) var(--font-size-2)/var(--line-height-2)
+    var(--font-family-sans);
+  color: var(--gray-12);
+  /* A Base UI input gains a frame. Size the outer row to the same box so
+     the schedule divider always follows the focus ring. */
+  .calendar-event-editor-title-wrap {
+    height: auto;
+    min-height: 36px;
+    flex: 0 0 auto;
+    padding-block: 0;
+  }
+  .calendar-event-editor-guest-role {
+    font-size: var(--font-size-1);
+    line-height: var(--line-height-1);
+    color: var(--gray-11);
+  }
+  .calendar-field-frame {
+    width: 100%;
+    min-width: 0;
+    height: 32px;
+    align-items: center;
+    background: transparent;
+    padding: 0;
+  }
+  .calendar-field-frame:not(:focus-within):not(:hover) {
+    box-shadow: none;
+  }
+  .calendar-field-frame > input.input-control {
+    height: 100%;
+    background: transparent;
+    box-shadow: none;
+    line-height: var(--line-height-2);
+  }
+  .calendar-field-frame:has(
+    :is(.calendar-event-editor-title, .calendar-selected-title)
+  ) {
+    height: 36px;
+    input.input-control {
+      font: var(--font-weight-strong) var(--font-size-3)/var(--line-height-3)
+        var(--font-family-sans);
+      color: var(--gray-12);
+    }
+  }
+  .calendar-event-guest-avatar:has(.avatar) {
+    position: relative;
+    overflow: visible;
+    background: none;
+    width: 24px;
+    height: 24px;
+    flex: none;
+    .avatar {
+      width: 100%;
+      height: 100%;
+      font: var(--font-weight-medium) var(--font-size-1)/var(--line-height-1)
+        var(--font-family-sans);
+      color: var(--accent-11);
+      background: var(--accent-a3);
+      border-radius: 50%;
+    }
+  }
+  :is(.calendar-event-guest-name, .calendar-event-editor-guest-name) {
+    font: var(--font-weight-medium) var(--font-size-2)/var(--line-height-2)
+      var(--font-family-sans);
+  }
+  .calendar-event-guest-heading-text,
+  .calendar-event-field-detail,
+  .calendar-event-guest-summary {
+    line-height: var(--line-height-1);
+  }
+  :is(.calendar-event-guest-row, .calendar-event-editor-guest) {
+    min-height: 36px;
+  }
+  svg:not([fill="currentColor"]) {
+    stroke-width: 1.25;
+  }
+}
+@media (max-width: 700px) {
+  [data-an-house-app="calendar-2"] .calendar-mobile-fab.icon-button {
+    width: 52px;
+    height: 52px;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    border-radius: 50%;
+    background: var(--accent-9);
+    color: var(--accent-contrast);
+    box-shadow: var(--shadow-4);
+    svg {
+      stroke-width: 1.25;
+    }
+  }
+  [data-an-house-app="calendar-2"]#calendar-event-popover[data-mobile-sheet="true"],
+  [data-an-house-app="calendar-2"]
+    .calendar-event-editor[data-calendar-event-editor][data-mode] {
+    background: var(--surface-raised);
+    .calendar-field-frame:has(.calendar-event-editor-title) {
+      height: 48px;
+      input.input-control {
+        font-size: var(--font-size-4);
+        line-height: var(--line-height-4);
+      }
+    }
+    .calendar-field-frame:has(.calendar-event-editor-title) {
+      background: var(--gray-a2);
+    }
+    .calendar-field-frame:has(.calendar-selected-title) {
+      height: 32px;
+      background: transparent;
+      box-shadow: none;
+      .calendar-selected-title.input-control {
+        font-size: var(--font-size-4);
+        line-height: var(--line-height-4);
+        transform: none;
+      }
+    }
+    :is(
+        .calendar-event-editor-header-commit,
+        .calendar-event-editor-header-actions
+      )
+      :is(.button, .icon-button) {
+      min-height: 40px;
+    }
+    .calendar-event-editor-header {
+      min-height: 48px;
+    }
+    .calendar-event-editor-header .icon-button {
+      min-width: 40px;
+    }
+    :is(.calendar-event-guest-row, .calendar-event-editor-guest) {
+      min-height: 44px;
+    }
+    .calendar-event-guest-summary,
+    .calendar-event-field-detail {
+      font-size: var(--font-size-1);
+      line-height: var(--line-height-1);
+    }
+    :is(.calendar-event-guest-name, .calendar-event-editor-guest-name) {
+      font-size: var(--font-size-2);
+      line-height: var(--line-height-2);
+    }
+    .calendar-event-editor-property-button,
+    .calendar-event-editor-date-trigger,
+    .calendar-event-popover-find-new-time {
+      min-height: 40px;
+    }
+    .calendar-event-editor-date-trigger,
+    .calendar-event-editor-time-input,
+    .calendar-field-frame input.input-control {
+      line-height: var(--line-height-3);
+    }
+    .calendar-event-editor-form,
+    .calendar-details-content {
+      padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom));
+    }
+  }
+  [data-an-house-app="calendar-2"].calendar-custom-recurrence.dialog-popup {
+    padding: var(--space-4);
+    .calendar-custom-recurrence-label[data-wide] {
+      flex-basis: 100%;
+    }
+    .house-weekday-choice.checkbox,
+    .calendar-custom-recurrence-option,
+    .dialog-footer .button {
+      min-height: 40px;
+    }
+    .calendar-custom-recurrence-option [data-fixed] {
+      width: 56px;
+    }
+    .calendar-custom-recurrence-option {
+      column-gap: var(--space-2);
+    }
+    .calendar-custom-recurrence-row .calendar-field-frame {
+      width: 60px;
+    }
+  }
+  [data-an-house-app="calendar-2"][data-calendar-confirmation] {
+    padding: var(--space-4);
+    .calendar-recurring-scope-choices label,
+    .alert-dialog-footer .button {
+      min-height: 44px;
+    }
+  }
+}
+
+[data-an-house-app="calendar-2"] .calendar-join-split {
+  .calendar-join-button.button {
+    border-radius: var(--radius-3) 0 0 var(--radius-3);
+  }
+  .calendar-join-menu-trigger.button {
+    border-radius: 0 var(--radius-3) var(--radius-3) 0;
+    min-width: 36px;
+    padding: 0;
+  }
+  &[data-all-day] .calendar-join-button.button {
+    border-radius: var(--radius-3);
+  }
+}
+@media (max-width: 700px) {
+  [data-an-house-app="calendar-2"] .calendar-join-split .button {
+    min-height: 40px;
+  }
+  [data-an-house-app="calendar-2"]
+    .calendar-join-split
+    .calendar-join-menu-trigger.button {
+    min-width: 44px;
+  }
+}
+
+@media (max-width: 700px) {
+  [data-an-house-app="calendar-2"]#calendar-event-popover.calendar-event-popover[data-state="open"][data-mobile-sheet="true"]
+    .calendar-event-editor[data-mode="edit"],
+  [data-an-house-app="calendar-2"]
+    .calendar-right-rail[data-event-editor-open="true"]
+    .calendar-event-editor[data-mode="edit"] {
+    .calendar-event-editor-title-wrap {
+      padding: var(--space-2) 0;
+      min-height: 0;
+      height: auto;
+      flex: 0 0 auto;
+    }
+    .calendar-field-frame:has(.calendar-event-editor-title) {
+      height: 40px;
+      &:not(:focus-within) {
+        background: transparent;
+      }
+    }
+    .calendar-event-editor-guest {
+      min-height: 40px;
+    }
+    .calendar-event-editor-guest-details {
+      justify-content: center;
+      min-height: 40px;
+    }
+  }
+}

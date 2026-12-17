@@ -1,0 +1,259 @@
+.calendar-day-timezone-trigger {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: right;
+  cursor: pointer;
+}
+
+.calendar-day-timezone-trigger > .calendar-timezone-name,
+.calendar-day-timezone-trigger.calendar-timezone-name {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 13px;
+}
+
+.calendar-timezone-ruler-track--header.calendar-day-timezone-trigger {
+  display: block;
+  flex: 1 1 0%;
+  min-width: 0;
+  align-self: stretch;
+  text-align: right;
+  white-space: normal;
+}
+
+.calendar-day-timezone-menu,
+.calendar-day-timezone-rename {
+  --calendar-day-timezone-surface: hsl(var(--popover));
+  --calendar-day-timezone-caret: hsl(var(--primary));
+  --calendar-day-timezone-text: hsl(var(--popover-foreground));
+  --calendar-day-timezone-detail: hsl(var(--muted-foreground));
+  --calendar-day-timezone-stroke: hsl(var(--border));
+  --calendar-day-timezone-hover: hsl(var(--accent));
+  --calendar-day-timezone-destructive: hsl(var(--destructive));
+  --calendar-day-timezone-highlight-text: hsl(var(--accent-foreground));
+  width: 260px;
+  min-width: 260px;
+  padding: 0;
+  border: 1px solid var(--calendar-day-timezone-stroke);
+  border-radius: 10px;
+  outline: 0;
+  background: var(--calendar-day-timezone-surface);
+  color: var(--calendar-day-timezone-text);
+  box-shadow: var(--shadow-md);
+  animation: none;
+}
+
+.calendar-day-timezone-menu .calendar-day-timezone-menu-group {
+  position: relative;
+  padding: 4px 0;
+}
+
+.calendar-day-timezone-menu-group + .calendar-day-timezone-menu-group {
+  border-top: 1px solid transparent;
+}
+
+.calendar-day-timezone-menu-group + .calendar-day-timezone-menu-group::before {
+  position: absolute;
+  top: -1px;
+  right: 10px;
+  left: 10px;
+  height: 1px;
+  background: var(--calendar-day-timezone-stroke);
+  content: "";
+}
+
+.calendar-day-timezone-menu .calendar-day-timezone-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  height: 30px;
+  margin: 0 4px;
+  padding: 5px 6px;
+  border-radius: 6px;
+  color: var(--calendar-day-timezone-text);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: -0.01em;
+  transition: none;
+}
+
+.calendar-day-timezone-menu .calendar-day-timezone-menu-item[data-highlighted] {
+  background: var(--calendar-day-timezone-hover);
+}
+
+.calendar-day-timezone-menu-item[data-highlighted]
+  .calendar-day-timezone-menu-title {
+  color: var(
+    --calendar-day-timezone-highlight-text,
+    hsl(var(--accent-foreground))
+  );
+}
+
+.calendar-day-timezone-menu-item[data-highlighted]
+  .calendar-day-timezone-menu-detail {
+  color: var(--calendar-day-timezone-text);
+}
+
+.calendar-day-timezone-menu .calendar-day-timezone-menu-item[data-destructive] {
+  color: var(--calendar-day-timezone-destructive);
+}
+
+.calendar-day-timezone-menu .calendar-day-timezone-menu-item[data-disabled] {
+  opacity: 1;
+}
+
+.calendar-day-timezone-menu-item[data-disabled]
+  :is(.calendar-day-timezone-menu-icon, .calendar-day-timezone-menu-title) {
+  opacity: 0.5;
+}
+
+.calendar-day-timezone-menu-icon {
+  display: flex;
+  flex: 0 0 18px;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  color: inherit;
+}
+
+.calendar-day-timezone-menu-title {
+  flex: 1;
+  margin-right: 4px;
+}
+
+.calendar-day-timezone-menu-detail {
+  flex-shrink: 0;
+  color: var(--calendar-day-timezone-detail);
+}
+
+.calendar-day-timezone-rename {
+  padding: 4px;
+  border: 1px solid var(--calendar-day-timezone-stroke);
+  outline: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.calendar-day-timezone-rename input {
+  display: block;
+  width: 100%;
+  height: 28px;
+  padding: 8px;
+  border: 0;
+  border-radius: 6px;
+  outline: 0;
+  background: var(--calendar-day-timezone-hover);
+  color: var(--calendar-day-timezone-text);
+  caret-color: var(--calendar-day-timezone-caret);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  box-shadow: none;
+}
+
+.calendar-day-timezone-rename input::placeholder {
+  color: var(--calendar-day-timezone-detail);
+}
+
+.calendar-day-timezone-picker-divider {
+  height: 8px;
+  position: relative;
+  pointer-events: none;
+}
+.calendar-day-timezone-picker-divider::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 50%;
+  height: 1px;
+  transform: translateY(-0.5px);
+  background: hsl(var(--accent));
+}
+
+.calendar-day-timezone-close {
+  position: absolute;
+  z-index: 3;
+  top: -4px;
+  right: -4px;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 1px solid var(--calendar-day-temporary-zone-frame);
+  border-radius: 50%;
+  background: var(--calendar-day-temporary-zone-background);
+  color: var(--calendar-day-temporary-zone-foreground);
+}
+
+.calendar-day-timezone-trigger[data-temporary="true"] {
+  background: var(--calendar-day-temporary-zone-background);
+  color: var(--calendar-day-temporary-zone-foreground);
+}
+
+.calendar-day-timezone-trigger[data-temporary="true"]::before {
+  display: none;
+}
+
+.calendar-day-timezone-close-tooltip {
+  --calendar-day-timezone-tooltip-background: hsl(var(--popover));
+  --calendar-day-timezone-tooltip-text: hsl(var(--popover-foreground));
+  --calendar-day-timezone-tooltip-border: hsl(var(--border));
+  --calendar-day-timezone-tooltip-shadow: var(--shadow-md);
+  --calendar-day-timezone-tooltip-key-background: hsl(var(--muted));
+  --calendar-day-timezone-tooltip-key-text: hsl(var(--muted-foreground));
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 6px 6px 6px 8px;
+  border: 1px solid var(--calendar-day-timezone-tooltip-border);
+  border-radius: 6px;
+  background: var(--calendar-day-timezone-tooltip-background);
+  color: var(--calendar-day-timezone-tooltip-text);
+  box-shadow: var(--calendar-day-timezone-tooltip-shadow);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  pointer-events: none;
+  animation: none;
+}
+
+.calendar-day-timezone-tooltip-label {
+  max-width: 224px;
+  text-overflow: ellipsis;
+}
+
+.calendar-day-timezone-close-tooltip > kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  margin-left: 8px;
+  padding: 0 3px;
+  border-radius: 2px;
+  background: var(--calendar-day-timezone-tooltip-key-background);
+  color: var(--calendar-day-timezone-tooltip-key-text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: -0.01em;
+}

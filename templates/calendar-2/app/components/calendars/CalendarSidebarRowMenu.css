@@ -1,0 +1,60 @@
+.calendar-row-menu-colors {
+  display: grid;
+  gap: 8px;
+  padding: 8px 10px;
+}
+
+.calendar-row-menu-color-label {
+  color: hsl(var(--muted-foreground));
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.calendar-row-menu-color-swatches {
+  display: grid;
+  grid-template-columns: repeat(8, 22px);
+  gap: 4px;
+}
+
+.calendar-row-menu-color-option {
+  position: relative;
+  display: flex;
+  width: 22px;
+  height: 22px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+}
+
+.calendar-row-menu-color-option[data-highlighted],
+.calendar-row-menu-color-option:focus-visible {
+  background: hsl(var(--accent));
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 1px;
+}
+
+.calendar-row-menu-color-option[data-state="checked"] {
+  box-shadow: inset 0 0 0 1px hsl(var(--ring));
+}
+
+.calendar-row-menu-color-option > span:first-child {
+  inset-inline-start: auto;
+  inset-inline-end: 1px;
+  inset-block-start: auto;
+  inset-block-end: 1px;
+  width: 10px;
+  height: 10px;
+}
+
+.calendar-row-menu-color-option > span:first-child svg {
+  width: 9px;
+  height: 9px;
+}
+
+.calendar-row-menu-color-option .calendar-color-picker-swatch {
+  width: 14px;
+  height: 14px;
+}

@@ -1,0 +1,55 @@
+
+.calendar-agent-card-host {
+  position: fixed;
+  z-index: var(--z-index-popover, 50);
+  right: calc(16px + var(--calendar-visible-context-panel-width, 0px));
+  bottom: 16px;
+  transform-origin: 100% 100%;
+  width: 450px;
+  max-width: calc(100vw - 32px);
+  max-height: min(70vh, 528px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 22px 22px 32px 32px;
+  background: var(--calendar-popover-surface);
+  box-shadow:
+    var(--calendar-popover-shadow),
+    0 0 0 1px var(--calendar-reference-section-rule, hsl(var(--border)));
+}
+
+/* The panel inside brings its own padding and scroll region; the card only bounds it. */
+.calendar-agent-card-host > * {
+  min-height: 0;
+}
+
+/*
+ * The dismiss surface is the card's only child and a plain block by default, so the panel root's
+ * `flex-1` had no effect and its height came from the transcript: a long answer grew the panel to
+ * 2007px inside a 528px card, pushing the composer to y=2560 where the card's `overflow: hidden`
+ * clipped it. The transcript scrolled nowhere (no scroll region measured), so a completed answer
+ * left no follow-up input on screen (tracker row 566). Making the surface a bounded flex column
+ * gives the panel a fixed height, so the chat's own transcript region scrolls and the composer
+ * stays at the card's bottom edge. Measured on the served build: composer y 1048 -> 841 with the
+ * transcript as the scroll region (820px content in 277px).
+ */
+.calendar-agent-panel-surface {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.calendar-agent-panel-surface > * {
+  min-height: 0;
+}
+
+/* On a phone the panel offset would push the card past the left edge; the card spans the screen. */
+@media (max-width: 700px) {
+  .calendar-agent-card-host {
+    right: 16px;
+    left: 16px;
+    width: auto;
+    max-width: none;
+  }
+}

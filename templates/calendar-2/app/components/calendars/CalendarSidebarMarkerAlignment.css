@@ -1,0 +1,22 @@
+@media (max-width: 700px) and (pointer: coarse) {
+  :root:root:root:root
+    .calendar-sidebar-list
+    .calendar-list-row
+    .calendar-color-dot,
+  :root:root:root:root
+    .calendar-sidebar-list
+    .calendar-list-row
+    > .calendar-list-name {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  :root:root:root:root
+    .calendar-sidebar-list
+    .calendar-list-row
+    .calendar-color-dot {
+    min-width: 44px;
+    justify-content: center;
+  }
+}

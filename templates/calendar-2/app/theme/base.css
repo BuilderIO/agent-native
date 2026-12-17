@@ -1,0 +1,6 @@
+:root {
+  --calendar-date-flash-color: #f04842;
+  --calendar-date-flash-opacity: 0.33;
+  --calendar-dark-ink-channels: 255, 255, 255;
+  --calendar-dark-text-muted: rgba(var(--calendar-dark-ink-channels), 0.445);
+}

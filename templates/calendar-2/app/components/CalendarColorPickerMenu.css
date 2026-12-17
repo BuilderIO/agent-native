@@ -1,0 +1,145 @@
+/* The menu surface follows the appearance. The reference (dark) value stays exactly as measured,
+   and a light page (the app's root, i.e. not `.dark`) takes the app's own popover token, so one
+   appearance can never inherit the other's surface. */
+:root {
+  --calendar-color-picker-menu-surface: #252525;
+}
+
+:root:not(.dark) {
+  --calendar-color-picker-menu-surface: hsl(var(--popover));
+}
+
+.calendar-color-picker-menu {
+  width: 222px;
+  min-width: 222px;
+  padding: 0 0 4px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--calendar-color-picker-menu-surface);
+  color: #d1d1d1;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 28%);
+}
+
+.calendar-color-picker-menu .calendar-color-picker-option {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 30px;
+  min-height: 30px;
+  align-items: center;
+  gap: 8.5px;
+  padding: 0 8.5px;
+  border-radius: 6px;
+  background: transparent;
+  color: #d1d1d1;
+  font-family: var(--calendar-ui-font, inherit);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.calendar-color-picker-menu .calendar-color-picker-option:hover {
+  background: rgb(255 255 255 / 6%);
+}
+
+.calendar-color-picker-menu .calendar-color-picker-option:focus-visible {
+  outline: 2px solid rgb(255 255 255 / 72%);
+  outline-offset: -2px;
+}
+
+.calendar-color-picker-menu .calendar-color-picker-option > span:first-child {
+  inset-inline-start: auto;
+  inset-inline-end: 6.5px;
+  width: 16px;
+  height: 16px;
+}
+
+.calendar-color-picker-menu
+  .calendar-color-picker-option
+  > span:first-child
+  svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2;
+}
+
+.calendar-color-picker-swatch {
+  display: block;
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+  border-radius: 4px;
+  transform: translate(0.5px, -0.5px);
+}
+
+.calendar-color-picker-option > span:last-child {
+  transform: translateY(0.5px);
+}
+
+.calendar-color-picker-swatch[data-color="red"] {
+  background: #da3a2d;
+}
+
+.calendar-color-picker-swatch[data-color="coral"] {
+  background: #c37069;
+}
+
+.calendar-color-picker-swatch[data-color="orange"] {
+  background: #ec804f;
+}
+
+.calendar-color-picker-swatch[data-color="yellow"] {
+  background: #ecc059;
+}
+
+.calendar-color-picker-swatch[data-color="lime"] {
+  background: #bbdb7b;
+}
+
+.calendar-color-picker-swatch[data-color="grass"] {
+  background: #8fcf5d;
+}
+
+.calendar-color-picker-swatch[data-color="green"] {
+  background: #7bca8f;
+}
+
+.calendar-color-picker-swatch[data-color="mint"] {
+  background: #a4dfc3;
+}
+
+.calendar-color-picker-swatch[data-color="blue"] {
+  background: #65a6da;
+}
+
+.calendar-color-picker-swatch[data-color="sapphire"] {
+  background: #5884e1;
+}
+
+.calendar-color-picker-swatch[data-color="indigo"] {
+  background: #9a9cf7;
+}
+
+.calendar-color-picker-swatch[data-color="violet"] {
+  background: #b49bf7;
+}
+
+.calendar-color-picker-swatch[data-color="purple"] {
+  background: #9060ee;
+}
+
+.calendar-color-picker-swatch[data-color="pink"] {
+  background: #e896b2;
+}
+
+.calendar-color-picker-swatch[data-color="blush"] {
+  background: #c6a7ad;
+}
+
+.calendar-color-picker-swatch[data-color="brown"] {
+  background: #a47562;
+}
+
+.calendar-color-picker-swatch[data-color="gray"] {
+  background: #b8b8b8;
+}

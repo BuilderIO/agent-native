@@ -1,0 +1,211 @@
+/* Layout of the repeat dialog's rows: a 12px label column, 60px number field,
+   80px unit select, circles for weekdays and one radio row per ending. */
+
+.calendar-custom-recurrence {
+  width: 340px;
+  max-width: calc(100vw - 32px);
+}
+
+.calendar-custom-recurrence-body {
+  display: flex;
+  flex-direction: column;
+  row-gap: 16px;
+}
+
+.calendar-custom-recurrence-row {
+  display: flex;
+  align-items: center;
+  column-gap: 8px;
+}
+
+.calendar-custom-recurrence-label {
+  width: auto;
+  font-size: 12px;
+  line-height: 16px;
+  color: hsl(var(--foreground));
+}
+
+.calendar-custom-recurrence-label[data-wide] {
+  width: 32px;
+}
+
+.calendar-custom-recurrence-label[data-fixed] {
+  width: 78px;
+  padding: 6px 0;
+}
+
+.calendar-custom-recurrence-label[data-ends] {
+  padding: 4px 0;
+}
+
+.calendar-custom-recurrence-label[data-disabled] {
+  opacity: 0.5;
+}
+
+.calendar-custom-recurrence-number,
+.calendar-custom-recurrence-date,
+.calendar-custom-recurrence-select {
+  height: 28px;
+  border: 0;
+  border-radius: var(--calendar-control-radius, 6px);
+  background-color: hsl(var(--foreground) / 0.06);
+  color: hsl(var(--foreground));
+  font-size: 13px;
+  outline: none;
+}
+
+.dark .calendar-custom-recurrence-number,
+.dark .calendar-custom-recurrence-date,
+.dark .calendar-custom-recurrence-select {
+  background-color: hsl(var(--primary-foreground) / 0.05);
+}
+
+.calendar-custom-recurrence-number {
+  width: 60px;
+  padding: 0 8px;
+}
+
+.calendar-custom-recurrence-date {
+  width: 132px;
+  padding: 0 8px;
+}
+
+.dark .calendar-custom-recurrence-date {
+  color-scheme: dark;
+}
+
+.calendar-custom-recurrence-select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  box-shadow: none;
+}
+
+.calendar-custom-recurrence-option .calendar-event-editor-date-field {
+  width: 132px;
+}
+
+.calendar-custom-recurrence-select[data-width="unit"] {
+  width: 80px;
+}
+
+.calendar-custom-recurrence-select[data-width="month"] {
+  flex: 1;
+  max-width: 192px;
+}
+
+.calendar-custom-recurrence-select[data-width="auto"] {
+  flex: 1;
+}
+
+.calendar-custom-recurrence-number:hover:not(:disabled),
+.calendar-custom-recurrence-date:hover:not(:disabled),
+.calendar-custom-recurrence-select:hover {
+  box-shadow: inset 0 0 0 1px hsl(var(--foreground) / 0.14);
+}
+
+.dark .calendar-custom-recurrence-number:hover:not(:disabled),
+.dark .calendar-custom-recurrence-date:hover:not(:disabled),
+.dark .calendar-custom-recurrence-select:hover {
+  box-shadow: inset 0 0 0 1px hsl(var(--primary-foreground) / 0.13);
+}
+
+.calendar-custom-recurrence-number:focus-visible,
+.calendar-custom-recurrence-date:focus-visible,
+.calendar-custom-recurrence-select:focus-visible {
+  box-shadow: inset 0 0 0 1px hsl(var(--ring));
+}
+
+.calendar-custom-recurrence-number:disabled,
+.calendar-custom-recurrence-date:disabled {
+  opacity: 0.5;
+}
+
+.calendar-custom-recurrence-number[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 1px hsl(var(--destructive));
+}
+
+.calendar-custom-recurrence-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.calendar-custom-recurrence-day {
+  position: relative;
+  display: flex;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+}
+
+.calendar-custom-recurrence-day input {
+  appearance: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 50%;
+  background-color: hsl(var(--foreground) / 0.1);
+  cursor: pointer;
+  outline: none;
+}
+
+.dark .calendar-custom-recurrence-day input {
+  background-color: hsl(var(--primary-foreground) / 0.1);
+}
+
+.calendar-custom-recurrence-day:hover input,
+.calendar-custom-recurrence-day input:focus-visible {
+  background-color: hsl(var(--foreground) / 0.18);
+}
+
+.dark .calendar-custom-recurrence-day:hover input,
+.dark .calendar-custom-recurrence-day input:focus-visible {
+  background-color: hsl(var(--primary-foreground) / 0.18);
+}
+
+.calendar-custom-recurrence-day input:checked {
+  background-color: hsl(var(--primary));
+}
+
+.calendar-custom-recurrence-day input:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 1px;
+}
+
+.calendar-custom-recurrence-day span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.calendar-custom-recurrence-day[data-selected] span {
+  color: hsl(var(--primary-foreground));
+}
+
+.calendar-custom-recurrence-ends {
+  display: flex;
+  flex-direction: column;
+  row-gap: 8px;
+}
+
+.calendar-custom-recurrence-option {
+  display: flex;
+  align-items: center;
+  column-gap: 8px;
+}
+
+.calendar-custom-recurrence-option > input[type="radio"] {
+  margin: 0;
+}
+
+.calendar-custom-recurrence-error {
+  margin: -8px 0 0;
+  font-size: 12px;
+  color: hsl(var(--destructive));
+}

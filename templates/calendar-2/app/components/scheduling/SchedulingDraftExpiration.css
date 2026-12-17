@@ -1,0 +1,306 @@
+.scheduling-draft-expiration-fields {
+  position: absolute;
+  top: 176px;
+  left: 34px;
+  display: flex;
+  gap: 4px;
+}
+
+.scheduling-draft-expiration-fields input.scheduling-draft-expiration-input {
+  box-sizing: border-box;
+  width: 119px;
+  height: 30px;
+  padding: 6px 8px;
+  border-color: var(--calendar-control-border, hsl(var(--border)));
+  border-radius: 6px;
+  background-color: var(--calendar-popover-surface, hsl(var(--popover)));
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.scheduling-draft-expiration-timezone {
+  position: absolute;
+  top: 32px;
+  left: -34px;
+  display: flex;
+  width: 284px;
+  height: 30px;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px 0 42px;
+}
+
+.scheduling-draft-expiration-timezone-input {
+  min-width: 0;
+  height: 30px;
+  flex: 1;
+  padding: 6px 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  opacity: 0.33;
+  overflow: clip;
+}
+
+.scheduling-draft-expiration-timezone > span {
+  order: -1;
+  flex: none;
+  color: var(--calendar-text-muted, hsl(var(--muted-foreground)));
+  font-size: 13px;
+  line-height: 18px;
+  opacity: 0.33;
+}
+
+.scheduling-draft-expiration-fields
+  input.scheduling-draft-expiration-input:focus-visible {
+  outline: none;
+  border-color: var(--calendar-control-border, hsl(var(--border)));
+  box-shadow: none;
+}
+
+.scheduling-draft-expiration-fields
+  input.scheduling-draft-expiration-input:disabled {
+  opacity: 0.33;
+}
+
+.scheduling-draft-expiration-picker {
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.scheduling-draft-expiration-picker .scheduling-draft-expiration-calendar {
+  --cell-size: 28px;
+  background-color: transparent;
+}
+
+.scheduling-draft-expiration-picker
+  .scheduling-draft-expiration-calendar
+  .rdp-month_caption {
+  height: 30px;
+  justify-content: flex-start;
+  padding: 0 4px 0 9px;
+}
+
+.scheduling-draft-expiration-picker
+  .scheduling-draft-expiration-calendar
+  .rdp-caption_label {
+  color: var(--calendar-reference-text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  font-feature-settings: "ss01", "ss02";
+  line-height: 18px;
+}
+
+.scheduling-draft-expiration-picker
+  .scheduling-draft-expiration-calendar
+  .rdp-nav {
+  inset: 3px 4px auto auto;
+  width: 24px;
+  height: 24px;
+  gap: 0;
+}
+
+.scheduling-draft-expiration-picker
+  .scheduling-draft-expiration-calendar-at-start
+  .rdp-button_previous {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.scheduling-draft-expiration-picker
+  .scheduling-draft-expiration-calendar
+  .rdp-button_next {
+  width: 24px;
+  height: 24px;
+}
+
+.scheduling-draft-expiration-picker
+  .scheduling-draft-expiration-calendar
+  .rdp-button_next
+  svg {
+  width: 16px;
+  height: 16px;
+}
+
+.scheduling-draft-expiration-picker
+  .scheduling-draft-expiration-calendar
+  .rdp-weekdays {
+  height: 21px;
+}
+
+.scheduling-draft-expiration-picker
+  .scheduling-draft-expiration-calendar
+  .rdp-weekdays
+  > :nth-child(1),
+.scheduling-draft-expiration-picker
+  .scheduling-draft-expiration-calendar
+  .rdp-week
+  > :nth-child(1) {
+  flex: 0 0 29.79px;
+  width: 29.79px;
+}
+
+.scheduling-draft-expiration-picker
+  .scheduling-draft-expiration-calendar
+  .rdp-weekdays
+  > :nth-child(2),
+.scheduling-draft-expiration-picker
+  .scheduling-draft-expiration-calendar
+  .rdp-weekdays
+  > :nth-child(3),
+.scheduling-draft-expiration-picker
+  .scheduling-draft-expiration-calendar
+  .rdp-weekdays
+  > :nth-child(5),
+.scheduling-draft-expiration-picker
+  .scheduling-draft-expiration-calendar
+  .rdp-week
+  > :nth-child(2),
+.scheduling-draft-expiration-picker
+  .scheduling-draft-expiration-calendar
+  .rdp-week
+  > :nth-child(3),
+.scheduling-draft-expiration-picker
+  .scheduling-draft-expiration-calendar
+  .rdp-week
+  > :nth-child(5) {
+  flex: 0 0 30.42px;
+  width: 30.42px;
+}
+
+.scheduling-draft-expiration-picker
+  .scheduling-draft-expiration-calendar
+  .rdp-weekdays
+  > :nth-child(4),
+.scheduling-draft-expiration-picker
+  .scheduling-draft-expiration-calendar
+  .rdp-weekdays
+  > :nth-child(6),
+.scheduling-draft-expiration-picker
+  .scheduling-draft-expiration-calendar
+  .rdp-week
+  > :nth-child(4),
+.scheduling-draft-expiration-picker
+  .scheduling-draft-expiration-calendar
+  .rdp-week
+  > :nth-child(6) {
+  flex: 0 0 30.69px;
+  width: 30.69px;
+}
+
+.scheduling-draft-expiration-picker
+  .scheduling-draft-expiration-calendar
+  .rdp-weekdays
+  > :nth-child(7),
+.scheduling-draft-expiration-picker
+  .scheduling-draft-expiration-calendar
+  .rdp-week
+  > :nth-child(7) {
+  flex: 0 0 29.57px;
+  width: 29.57px;
+}
+
+.scheduling-draft-expiration-picker
+  .scheduling-draft-expiration-calendar
+  .rdp-weekday {
+  height: 21px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--calendar-reference-grid-label-color);
+  font-size: 10px;
+  font-weight: 500;
+  font-feature-settings: "lnum", "ss01", "ss02", "ss03", "ss04", "tnum";
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 13px;
+}
+
+.scheduling-draft-expiration-picker
+  .scheduling-draft-expiration-calendar
+  .rdp-month {
+  gap: 0;
+}
+
+.scheduling-draft-expiration-picker
+  .scheduling-draft-expiration-calendar
+  .rdp-week {
+  margin-top: 0;
+  height: 28px;
+}
+
+.scheduling-draft-expiration-picker
+  .scheduling-draft-expiration-calendar
+  .rdp-day {
+  height: 28px;
+}
+
+.scheduling-draft-expiration-picker
+  .scheduling-draft-expiration-calendar
+  .rdp-disabled:not(.rdp-outside) {
+  opacity: 0.5;
+}
+
+.scheduling-draft-expiration-picker
+  .scheduling-draft-expiration-calendar
+  .rdp-disabled:not(.rdp-outside)
+  .rdp-day_button {
+  opacity: 0.25;
+}
+
+.scheduling-draft-expiration-picker
+  .scheduling-draft-expiration-calendar
+  .rdp-outside {
+  opacity: 1;
+}
+
+.scheduling-draft-expiration-picker
+  .scheduling-draft-expiration-calendar
+  .rdp-outside
+  .rdp-day_button {
+  opacity: 0.33;
+}
+
+.scheduling-draft-expiration-picker
+  .scheduling-draft-expiration-calendar
+  .rdp-day_button {
+  height: 28px;
+  min-width: 0;
+  padding: 0;
+  color: var(--calendar-reference-text-primary);
+  font-size: 12px;
+  font-weight: 500;
+  font-feature-settings: "ss01", "ss02";
+  line-height: 16px;
+}
+
+.scheduling-draft-expiration-picker
+  .scheduling-draft-expiration-calendar
+  .rdp-day_button[data-selected-single="true"] {
+  position: relative;
+  isolation: isolate;
+  border-radius: 8px;
+  background-color: var(--calendar-reference-selection-surface);
+}
+
+.scheduling-draft-expiration-picker
+  .scheduling-draft-expiration-calendar
+  .rdp-day_button[data-selected-single="true"]::before {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: 83.3333%;
+  height: 83.3333%;
+  border-radius: 6px;
+  background-color: var(--calendar-reference-current-time-label-color);
+  content: "";
+  transform: translate(-50%, -50%);
+}

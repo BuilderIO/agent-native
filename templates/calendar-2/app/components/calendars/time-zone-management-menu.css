@@ -1,0 +1,9 @@
+.calendar-time-zone-picker {
+  overflow: hidden;
+}
+
+.calendar-time-zone-search-input {
+  background: color(
+    from var(--calendar-popover-surface, hsl(var(--card))) srgb r g b / 1
+  );
+}

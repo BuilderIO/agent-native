@@ -1,0 +1,1411 @@
+#calendar-event-popover.calendar-event-popover[data-state] {
+  animation: none;
+}
+
+:root {
+  --calendar-panel-text-primary: rgb(50, 48, 44);
+  --calendar-panel-text-secondary: #787774;
+}
+
+.dark {
+  --calendar-panel-text-primary: rgba(255, 255, 255, 0.81);
+  --calendar-panel-text-secondary: #a6a6a6;
+}
+
+:is(.calendar-event-popover, .calendar-right-rail) {
+  --calendar-text-primary: var(--calendar-panel-text-primary);
+  --calendar-text-muted: var(--calendar-panel-text-secondary);
+  --calendar-text-quiet: var(--calendar-panel-text-secondary);
+  --calendar-reference-text-muted: var(--calendar-panel-text-secondary);
+  --calendar-reference-popover-text-muted: var(--calendar-panel-text-secondary);
+  --calendar-reference-popover-text-quiet: var(--calendar-panel-text-secondary);
+}
+
+.calendar-event-popover[data-state] {
+  backdrop-filter: blur(12px);
+}
+
+.dark .calendar-event-popover[data-state] {
+  backdrop-filter: blur(12px) brightness(120%);
+}
+
+.calendar-event-popover-schedule-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  /* Source step between option rows is 32px; with the 30px field rows the gap
+     is 2px (was 4px against the old 28px rows). */
+  gap: 2px;
+  padding: 1px 18px 9px 16px;
+  border-bottom: 1px solid hsl(var(--border) / 0.66);
+}
+
+.dark #calendar-event-popover[data-state="open"].calendar-event-popover {
+  background-color: var(--calendar-popover-surface);
+  border-left-color: transparent;
+  border-top-color: transparent;
+}
+
+.calendar-event-popover-property {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 34px;
+  min-height: 34px;
+  justify-content: flex-start;
+  gap: 10px;
+  overflow: hidden;
+  padding: 0 8px;
+  border-radius: 0;
+  color: var(--calendar-text-muted, hsl(var(--muted-foreground)));
+  font-family: var(--calendar-content-font);
+  font-size: var(--calendar-control-font-size);
+  font-weight: var(--calendar-reference-detail-font-weight, 400);
+  text-align: left;
+}
+
+.calendar-event-popover-property > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar-event-popover-property > svg {
+  flex: 0 0 auto;
+  color: var(--calendar-text-muted, hsl(var(--muted-foreground)));
+}
+
+.calendar-event-popover-property-trailing-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.calendar-event-popover .calendar-event-popover-header-row {
+  box-sizing: border-box;
+  padding-top: 7px;
+  padding-right: 11px;
+  padding-left: 7px;
+}
+
+.calendar-event-popover .calendar-event-popover-header {
+  border-bottom: 0;
+}
+
+/* The source's recurrence cadence and day list are block boxes 18px tall (the
+   line box), not inline spans that collapse to the 14.7px font box. */
+
+/* Read-only cards show a plain title row, not the editable kind chip. */
+
+.calendar-event-popover .calendar-event-popover-actions {
+  gap: 2px;
+  transform: translateY(-4px);
+}
+
+.calendar-event-popover-more-icon {
+  transform: translateY(-1px);
+}
+
+.calendar-event-popover-open-panel-icon {
+  stroke-width: 1.5px;
+  transform: translateY(-1px);
+}
+
+.calendar-event-popover-close-icon {
+  transform: translateY(-1px);
+}
+
+.calendar-event-popover-repeat-icon {
+  stroke-width: 1.4px;
+  transform: rotate(24deg) scale(-1.2);
+  transform-origin: center;
+}
+
+.calendar-event-popover-timezone-icon {
+  transform: scale(1.085, 1.01);
+  transform-origin: center;
+}
+
+.calendar-event-popover-timezone
+  .calendar-event-popover-property-trailing-icon
+  > svg {
+  transform: translateY(0.25px) scale(1.05, 1.1);
+  transform-origin: center;
+}
+
+/* The selected-event (title) row carried 13px of bottom padding on top of the
+   14px top padding, so the whole panel below it sat 13px too low: measured in the
+   open popover, the reference's "13 participants" row is at y=394 and ours was at
+   407, the organizer row 438 vs 452. Dropping the bottom padding to 0 puts the
+   participants row at 394 (exact) and the organizer at 439 (1px) while the title
+   text itself does not move (bottom padding is below the text). */
+.calendar-event-popover .calendar-selected-event {
+  padding-block: 14px 0;
+  padding-inline-start: 15.5px;
+}
+
+.calendar-event-popover .calendar-event-clock {
+  transform: translateX(0.5px) scale(1.05);
+  transform-origin: center;
+}
+
+.calendar-event-popover .calendar-event-popover-schedule-options {
+  padding-inline-start: 15.5px;
+}
+
+/* The base gap (14px) was tuned for the old 18px rows; with the source's 30px
+   field rows (R82) the step between them must be the source's 32px (gap 2px). */
+.calendar-event-popover .calendar-event-schedule-summary {
+  gap: 2px;
+}
+
+.calendar-event-popover .calendar-event-date-value {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: max-content;
+  min-height: 30px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 12.8px;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+/* The source renders the date as a 30px field; keep the text nudge on an
+   inner span so the field box itself measures the source's height. */
+.calendar-event-popover .calendar-event-date-value > span {
+  transform: scaleY(0.95);
+  transform-origin: center;
+}
+
+.calendar-event-popover .calendar-selected-title {
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+  font-size: 13px;
+  font-weight: 400;
+  transform: translate(-0.135px, -0.0625px) scaleY(0.97);
+  transform-origin: left top;
+}
+
+.calendar-event-popover .calendar-selected-title-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+}
+
+.calendar-event-popover .calendar-selected-title-row .calendar-selected-title {
+  min-width: 0;
+  flex: 1;
+}
+
+.calendar-event-popover .calendar-selected-emoji-trigger {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  padding: 0;
+  color: hsl(var(--muted-foreground));
+}
+
+/*
+ * The picker is portalled to the body, so it is a sibling of this popover, not
+ * a descendant: style it on its own class and put it one layer above the event
+ * popover layer (404) or it paints underneath the dialog it was opened from.
+ */
+.calendar-selected-emoji-content {
+  z-index: calc(var(--calendar-popover-layer, 404) + 1);
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.calendar-event-popover .calendar-event-popover-property {
+  box-sizing: border-box;
+  height: 30px;
+  min-height: 30px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: var(--calendar-reference-detail-font-weight, 400);
+  letter-spacing: normal;
+}
+
+/* The reference draws the row icon at the row's left edge (its 18px icon sits
+   at popover+16, the content padding), not inset by the row's own 8px padding.
+   Measured: reference timezone icon x=1005, label x=1031; ours icon x=1012,
+   label x=1038. Dropping the row's left padding lands both. */
+
+.calendar-event-popover .calendar-event-clock,
+.calendar-event-popover .calendar-event-time-arrow,
+.calendar-event-popover-schedule-options
+  .calendar-event-popover-property
+  > svg {
+  color: var(--calendar-text-quiet, hsl(var(--muted-foreground)));
+}
+
+.calendar-event-popover .calendar-event-popover-property--quiet {
+  color: var(--calendar-text-quiet, hsl(var(--muted-foreground)));
+}
+
+.calendar-event-popover
+  .calendar-event-popover-timezone
+  > span:not(.calendar-event-popover-property-trailing-icon) {
+  font-weight: 400;
+  transform: translateX(-1px) scale(0.98, 0.95);
+  transform-origin: left bottom;
+}
+
+.calendar-event-popover-timezone-city {
+  display: inline-block;
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+  transform: translateX(0.625px) scaleX(1);
+  transform-origin: left center;
+}
+
+.calendar-event-popover
+  :is(
+    .calendar-event-popover-property--toggle,
+    .calendar-event-popover-property--quiet
+  ) {
+  font-weight: 250;
+}
+
+.calendar-event-popover .calendar-event-popover-property--toggle {
+  font-weight: 400;
+}
+
+.calendar-event-popover
+  .calendar-event-popover-property--toggle
+  > span:last-child {
+  transform: translate(-0.5px, 0) scaleY(0.96);
+  transform-origin: left center;
+}
+
+.calendar-event-popover
+  .calendar-event-popover-property--quiet
+  > span:last-child {
+  font-weight: 400;
+  transform: translate(-0.5px, 0) scaleY(0.98);
+  transform-origin: left center;
+}
+
+.calendar-event-popover-property--active {
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+}
+
+.calendar-event-popover-schedule-options .calendar-event-popover-property {
+  box-sizing: border-box;
+  height: 30px;
+  min-height: 30px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: var(--calendar-control-font-size);
+  line-height: 18px;
+}
+
+.calendar-event-popover-schedule-options
+  .calendar-event-popover-property--toggle {
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+}
+
+.calendar-event-popover-switch {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 10px;
+  border-radius: 999px;
+  background: hsl(var(--muted-foreground) / 0.5);
+  transform: translateX(-1px);
+}
+
+.calendar-event-popover-switch > span {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: hsl(var(--primary-foreground));
+}
+
+.calendar-event-popover-switch[data-state="checked"] {
+  background: hsl(var(--primary));
+}
+
+.calendar-event-popover-switch[data-state="checked"] > span {
+  left: 7px;
+}
+
+.calendar-event-popover-kind-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  color: var(
+    --calendar-reference-popover-kind-icon-color,
+    var(--calendar-text-quiet, hsl(var(--muted-foreground)))
+  );
+}
+
+.calendar-event-popover .calendar-event-duration {
+  margin-left: 0;
+}
+
+.calendar-event-popover-property--section {
+  width: 100%;
+  border-bottom: 1px solid hsl(var(--border) / 0.66);
+}
+
+.calendar-event-popover-participant-rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  padding: 8px 0 10px;
+  border-bottom: 1px solid hsl(var(--border) / 0.66);
+}
+
+.calendar-event-popover-participant-rows .calendar-event-popover-property {
+  width: 100%;
+}
+
+.calendar-event-popover .calendar-event-note-placeholder {
+  box-sizing: border-box;
+  height: 35.5px;
+  min-height: 35.5px;
+  padding-block: 0;
+}
+
+.calendar-event-popover .calendar-event-attachments-placeholder {
+  box-sizing: border-box;
+  height: 46.5px;
+  min-height: 46.5px;
+  padding-block: 0;
+}
+
+.calendar-event-popover-property:hover {
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+}
+
+.calendar-event-popover-property:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: -2px;
+}
+
+.calendar-event-popover .calendar-event-add-participant {
+  width: calc(100% - 20px);
+  box-sizing: border-box;
+  min-height: 30px;
+  margin: 6px 10px;
+  padding: 6px 8px;
+  border: 1px dashed hsl(var(--border));
+  border-radius: 6px;
+  background: transparent;
+  font-size: 13px;
+}
+
+.calendar-event-popover .calendar-event-location {
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+  font-size: var(--calendar-control-font-size);
+}
+
+/* A location with no spaces (a pasted URL) otherwise runs past the panel's right edge. */
+.calendar-event-location > a,
+.calendar-event-location > span,
+.calendar-event-location .calendar-popover-rail-content,
+.calendar-event-location .calendar-popover-rail-content > a,
+.calendar-event-location .calendar-popover-rail-content > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.calendar-event-popover .calendar-event-location > span {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.calendar-event-popover .calendar-event-location {
+  box-sizing: border-box;
+  height: 35.5px;
+  min-height: 35.5px;
+  padding-block: 0;
+}
+
+.calendar-event-popover .calendar-event-calendar {
+  box-sizing: border-box;
+  height: 40.5px;
+  min-height: 40.5px;
+  padding-block: 0;
+}
+
+.calendar-event-popover .calendar-event-availability {
+  box-sizing: border-box;
+  height: 23px;
+  min-height: 23px;
+  padding-block: 0;
+}
+
+.calendar-event-description :is(p, h1, h2, h3, ul, ol) {
+  margin: 0;
+}
+
+.calendar-event-description :is(h1, h2, h3) {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.calendar-event-description :is(ul, ol) {
+  padding-left: 16px;
+  list-style-position: outside;
+}
+
+.calendar-event-description ul {
+  list-style-type: disc;
+}
+
+.calendar-event-description ol {
+  list-style-type: decimal;
+}
+
+.calendar-event-description :is(b, strong) {
+  font-weight: 550;
+}
+
+.calendar-event-popover .calendar-event-reminders {
+  box-sizing: border-box;
+  min-height: 41px;
+  padding-block: 4px;
+}
+
+.calendar-event-popover .calendar-event-reminder-placeholder {
+  box-sizing: border-box;
+  height: 47px;
+  min-height: 47px;
+  padding-block: 0;
+}
+
+.calendar-event-popover .calendar-event-reminders .calendar-panel-heading {
+  margin-bottom: 0;
+}
+
+.calendar-event-popover
+  :is(
+    .calendar-selected-title,
+    .calendar-selected-meta,
+    .calendar-event-date-value,
+    .calendar-event-popover-property,
+    .calendar-event-popover-kind
+  ) {
+  font-family: var(
+    --calendar-content-font,
+    ui-sans-serif,
+    system-ui,
+    sans-serif
+  );
+  font-feature-settings: normal;
+  -webkit-font-smoothing: antialiased;
+}
+
+:is(.calendar-event-popover, .calendar-right-rail)
+  .calendar-selected-meta
+  > span:nth-of-type(1) {
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+}
+
+.calendar-event-popover .calendar-event-duration {
+  color: var(--calendar-text-muted, hsl(var(--muted-foreground)));
+  font-weight: 400;
+}
+
+.calendar-event-popover .calendar-event-date-value {
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+}
+
+.calendar-event-popover-property--toggle > span:last-child {
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+}
+
+.calendar-event-popover-timezone
+  > span:not(.calendar-event-popover-property-trailing-icon) {
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+}
+
+.calendar-event-popover-timezone .calendar-event-popover-timezone-city {
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+}
+
+.calendar-event-popover-property--quiet > span:last-child {
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+}
+
+.calendar-event-popover .calendar-event-popover-timezone-icon {
+  color: var(--calendar-text-quiet, hsl(var(--muted-foreground)));
+  stroke-width: 1.4px;
+  transform: scale(1.085, 1.06) !important;
+}
+
+.calendar-event-popover
+  :is(
+    .calendar-selected-title,
+    .calendar-selected-meta > span,
+    .calendar-event-date-value,
+    .calendar-event-popover-property
+      > span:not(.calendar-event-popover-property-trailing-icon)
+  ) {
+  translate: 0 -0.5px;
+}
+
+.calendar-event-popover
+  .calendar-event-editor-schedule-options[data-compact="true"]
+  :is(
+    .calendar-event-editor-all-day-row,
+    .calendar-event-editor-timezone-row,
+    .calendar-event-editor-recurrence-row
+  ) {
+  position: relative;
+  min-height: 32px;
+  padding: 0;
+}
+
+.calendar-event-popover
+  :is(
+    .calendar-event-editor-reminders-heading,
+    .calendar-event-editor-reminder-label
+  ) {
+  font-family: var(--calendar-content-font);
+  font-size: 13px;
+}
+
+.calendar-event-popover
+  .calendar-event-editor-schedule-options[data-compact="true"]
+  :is(
+    .calendar-event-editor-timezone-row > svg,
+    .calendar-event-editor-recurrence-row > svg,
+    .calendar-event-editor-timezone-reset
+  ) {
+  display: none;
+}
+
+.calendar-event-popover
+  .calendar-event-editor-schedule-options[data-compact="true"]
+  :is(
+    label,
+    .calendar-event-editor-timezone,
+    .calendar-event-editor-property-button
+  ) {
+  min-width: 0;
+  height: 32px;
+  padding: 0;
+  color: var(--calendar-text-quiet, hsl(var(--muted-foreground)));
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.calendar-event-popover
+  .calendar-event-editor-schedule-options[data-compact="true"]
+  :is(.calendar-event-editor-timezone, .calendar-event-editor-property-button) {
+  transform: translateY(-7px);
+}
+
+.calendar-event-popover
+  .calendar-event-editor-schedule-options[data-compact="true"]
+  .calendar-event-editor-recurrence-row
+  .calendar-event-editor-property-button[data-has-rule="true"] {
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+}
+
+.calendar-event-popover
+  :is(
+    .calendar-event-editor-calendar [data-slot="select-trigger"],
+    .calendar-event-editor-availability-trigger,
+    .calendar-event-editor-google-settings [data-slot="select-trigger"]
+  ) {
+  height: 32px;
+  min-height: 32px;
+  justify-content: flex-start;
+  gap: 10px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+  font-family: var(--calendar-content-font);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.calendar-event-popover
+  :is(
+    .calendar-event-editor-calendar [data-slot="select-trigger"],
+    .calendar-event-editor-availability-trigger,
+    .calendar-event-editor-google-settings [data-slot="select-trigger"]
+  ):not(:hover):not(:focus-visible)
+  > svg {
+  opacity: 0;
+}
+
+@media (max-width: 700px) {
+  .calendar-right-rail .calendar-event-editor-schedule-options {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .calendar-right-rail .calendar-event-editor-all-day-row,
+  .calendar-right-rail .calendar-event-editor-timezone-row,
+  .calendar-right-rail .calendar-event-editor-recurrence-row {
+    display: flex;
+    min-width: 0;
+    min-height: 32px;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .calendar-right-rail .calendar-event-editor-all-day-row label {
+    white-space: nowrap;
+  }
+
+  .calendar-right-rail .calendar-event-editor-all-day-row {
+    min-height: 44px;
+  }
+}
+
+.calendar-event-popover .calendar-event-popover-timezone:disabled {
+  opacity: 1;
+}
+
+.calendar-event-popover .calendar-selected-title {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+@media (max-width: 700px) {
+  /* The row stays one line here, so the stacked layout's lift would only
+     misalign Time zone and Repeat against All-day. */
+  #calendar-event-popover:not([data-readonly-placement="true"])
+    .calendar-event-editor-schedule-options[data-compact="true"]
+    :is(
+      .calendar-event-editor-timezone,
+      .calendar-event-editor-property-button
+    ) {
+    transform: none;
+  }
+}
+
+.calendar-event-popover .calendar-event-guests .calendar-panel-heading {
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.calendar-event-popover .calendar-event-guest-heading-text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.calendar-event-popover .calendar-event-guest-summary {
+  display: block;
+  overflow: hidden;
+  color: var(--calendar-text-muted, hsl(var(--muted-foreground)));
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar-event-popover .calendar-event-see-all-participants {
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 30px;
+  color: var(--calendar-text-muted, hsl(var(--muted-foreground)));
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.calendar-event-popover .calendar-event-guest {
+  font-size: 13px;
+}
+
+.calendar-event-popover .calendar-event-guest-avatar {
+  position: relative;
+}
+
+.calendar-event-popover .calendar-event-guest-badge {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  display: grid;
+  width: 10px;
+  height: 10px;
+  place-items: center;
+  border: 1px solid var(--calendar-popover-surface);
+  border-radius: 50%;
+  color: white;
+  font-size: 7px;
+  line-height: 1;
+}
+
+.calendar-event-popover .calendar-event-guest-badge[data-response="accepted"] {
+  background: hsl(var(--calendar-green));
+}
+
+.calendar-event-popover .calendar-event-guest-badge[data-response="tentative"] {
+  background: hsl(var(--calendar-yellow));
+}
+
+.calendar-event-popover .calendar-event-guest-badge[data-response="declined"] {
+  background: hsl(var(--calendar-red));
+}
+
+.calendar-event-popover .calendar-propose-time {
+  margin-bottom: 5px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Keep the source's full-size (30px, bordered) propose-new-time affordance
+   even when the popover is constrained to the grid; the measure pair shows
+   the source at 232x30 against our old 231.5x18 plain row. */
+
+.calendar-event-popover .calendar-event-see-all-participants > span {
+  width: 100%;
+  text-align: left;
+  /* The reference row uses an 18px line box (--input-line-height); without it the
+     span inherits the font's normal metric (measured 17.3333px) and the pair's
+     line-height fails. */
+  line-height: 18px;
+}
+
+.calendar-event-popover .calendar-event-derived-link {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 18px;
+  border-bottom: 1px solid hsl(var(--border) / 0.66);
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+  font-size: 13px;
+}
+
+.calendar-event-popover .calendar-event-derived-link svg {
+  flex: 0 0 auto;
+  color: var(--calendar-text-muted, hsl(var(--muted-foreground)));
+}
+
+/* The icon sits inside the row's anchor (the reference's attachment row is one <a> holding the
+   icon and the label), so the anchor itself must lay the two out as a row. */
+.calendar-event-popover .calendar-event-derived-link a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.calendar-event-popover .calendar-event-derived-link a > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar-event-popover .calendar-event-conference-row {
+  align-items: center;
+  gap: 8px;
+  min-height: 43px;
+  padding: 0 18px;
+  border-bottom: 1px solid hsl(var(--border) / 0.66);
+  font-size: 13px;
+}
+
+.calendar-event-popover .calendar-event-conference-row a {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  text-decoration: none;
+}
+
+.calendar-event-popover .calendar-event-conference-row svg {
+  flex: 0 0 auto;
+  color: #438bd4;
+}
+
+/* The reference separates the field groups with a 1px section divider carrying
+   8px of margin above and below (the shipped source, "margin:8px 0"). Our
+   sections already draw the 1px line as a border-bottom, so only the 8px margins
+   are missing; without them the conferencing rows and everything below sat 19px
+   high (Join Zoom at 578 against the reference's 597, measured in the open
+   popover). */
+.calendar-event-popover .calendar-event-guests {
+  margin-bottom: 8px;
+}
+
+.calendar-event-popover .calendar-event-join {
+  margin-top: 8px;
+}
+
+.calendar-event-popover .calendar-event-conference-row span {
+  overflow: hidden;
+  color: var(--calendar-text-muted, hsl(var(--muted-foreground)));
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#calendar-event-popover[data-state="open"]
+  .calendar-event-popover-kind[data-static="true"] {
+  width: auto;
+  padding-left: 10px;
+}
+
+/* Participant list in the event card */
+.calendar-event-popover .calendar-event-guests .calendar-panel-heading > svg {
+  width: 16px;
+  height: 16px;
+  margin-left: -2px;
+  flex: 0 0 auto;
+}
+
+.calendar-event-popover .calendar-event-guests .calendar-panel-heading {
+  gap: 10px;
+}
+
+.calendar-event-popover .calendar-event-guests .calendar-panel-heading > svg {
+  color: var(--calendar-text-quiet);
+}
+
+.calendar-event-popover .calendar-event-guest-email {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  place-items: center;
+  margin: -6px -4px -6px auto;
+  border-radius: 6px;
+  color: var(--calendar-text-muted);
+}
+
+.calendar-event-popover .calendar-event-guest-email:hover {
+  /* guard:allow-raw-color — measured original-mode invitation card */
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+}
+
+.calendar-event-popover .calendar-event-guests {
+  margin-top: -6px;
+}
+
+.calendar-event-popover .calendar-event-guest-list {
+  margin: -6px -10px 0;
+}
+
+.calendar-event-popover .calendar-event-guest {
+  width: 100%;
+  gap: 10px;
+  padding: 0 2px 0 8px;
+  border-radius: 6px;
+  color: var(--calendar-text-primary);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.calendar-event-popover .calendar-event-guest-avatar {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  /* guard:allow-raw-color — measured original-mode invitation card */
+  background: rgba(255, 255, 255, 0.4);
+  /* guard:allow-raw-color — measured original-mode invitation card */
+  color: #fff;
+  font-size: 8px;
+  font-weight: 600;
+}
+
+.calendar-event-popover .calendar-event-guest-name {
+  line-height: 18px;
+}
+
+.calendar-event-popover .calendar-event-guest-name small {
+  color: var(--calendar-text-quiet);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.calendar-event-popover .calendar-event-guest-optional {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  place-items: center;
+  margin-block: -6px;
+  color: var(--calendar-text-muted);
+}
+
+.calendar-event-popover .calendar-event-guest-optional svg {
+  transform: scale(1.15, 0.82);
+}
+
+.calendar-event-popover
+  .calendar-event-guest-optional[data-optional="true"]
+  svg {
+  fill: currentColor;
+}
+
+.calendar-event-popover .calendar-event-see-all-participants {
+  width: 100%;
+  gap: 10px;
+  padding: 0 8px;
+  color: var(--calendar-text-muted);
+}
+
+.calendar-event-popover .calendar-event-see-all-participants > svg {
+  width: 18px;
+  height: 16px;
+  flex: 0 0 18px;
+}
+
+.calendar-event-popover .calendar-event-see-all-participants > span {
+  width: auto;
+  flex: 1;
+}
+
+.calendar-event-popover .calendar-event-conference-row span {
+  color: var(--calendar-text-quiet);
+}
+
+.calendar-event-popover
+  .calendar-event-popover-property--quiet.calendar-event-popover-property--active {
+  /* guard:allow-raw-color — measured original-mode invitation card */
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+}
+
+.calendar-event-popover .calendar-event-popover-property--active:disabled {
+  opacity: 1;
+}
+
+/* The source's propose-new-time row is a full-width flex line (208x18) with the
+   icon inside the label, not a shrink-to-fit right-aligned link. */
+
+.calendar-event-popover[data-dragging="true"] {
+  user-select: none;
+  transition: none;
+}
+
+.calendar-event-popover-snap {
+  position: fixed;
+  z-index: 289;
+  pointer-events: none;
+  border: 1px solid hsl(var(--border));
+  border-radius: 12px;
+  background: hsl(var(--accent) / 0.5);
+  transition:
+    background-color 0.1s ease-out,
+    border-color 0.1s ease-out;
+}
+
+.calendar-event-popover-snap[data-active="true"] {
+  border-color: hsl(var(--primary));
+  background: hsl(var(--primary) / 0.25);
+}
+
+.calendar-event-popover .calendar-event-popover-header-row {
+  cursor: grab;
+  transition: background-color 0.15s ease;
+}
+
+.calendar-event-popover .calendar-event-popover-header-row:hover {
+  background-color: hsl(var(--accent) / 0.4);
+}
+
+.calendar-event-popover
+  .calendar-event-popover-header-row[data-dragging="true"] {
+  cursor: grabbing;
+}
+
+/* Participants header options menu (beside the email button) */
+.calendar-event-popover .calendar-event-guest-menu {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  margin: -6px -4px -6px auto;
+  padding: 0;
+  border-radius: 6px;
+  color: var(--calendar-text-muted);
+}
+
+.calendar-event-popover
+  .calendar-event-guest-email
+  + .calendar-event-guest-menu {
+  margin-left: 1px;
+}
+
+.calendar-event-popover
+  .calendar-event-guest-email:has(+ .calendar-event-guest-menu) {
+  margin-right: 0;
+}
+
+/* Recurrence row with previous/next occurrence buttons */
+.calendar-event-popover-recurrence-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+}
+
+.calendar-event-popover-recurrence-row > .calendar-event-popover-property {
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  min-height: 30px;
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+
+.calendar-event-popover-series-nav {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 1px;
+  padding-right: 2px;
+  margin-right: -6px;
+}
+
+.calendar-event-popover-series-nav > button {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 6px;
+  color: var(--calendar-text-muted, hsl(var(--muted-foreground)));
+}
+
+.calendar-event-popover-series-nav > button:disabled {
+  opacity: 0.4;
+}
+
+.calendar-event-editor-participant-header {
+  align-items: center;
+}
+
+.calendar-event-editor-participant-header .calendar-event-guest-menu {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  margin: -6px -4px -6px auto;
+  padding: 0;
+  border-radius: 6px;
+  color: var(--calendar-text-muted, hsl(var(--muted-foreground)));
+}
+
+/* Shared panel text owns its color even when a field uses a toolkit button. */
+:is(.calendar-event-popover, .calendar-right-rail)
+  :is(
+    .calendar-event-guest-name small,
+    .calendar-event-availability,
+    .calendar-event-calendar > span
+  ) {
+  color: var(--calendar-panel-text-secondary);
+}
+
+.calendar-event-popover .calendar-event-schedule-summary {
+  gap: 2px;
+  padding: 10px 0 4px;
+}
+
+.calendar-event-popover .calendar-event-when-row {
+  min-height: 28px;
+  padding-inline: var(--calendar-popover-inset-x);
+}
+
+.calendar-event-popover .calendar-event-time-range {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 6px;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.calendar-event-popover
+  .calendar-event-when-date-row
+  .calendar-event-date-value {
+  margin-left: 0;
+  min-height: 24px;
+  padding: 2px 0;
+}
+
+.calendar-event-popover .calendar-event-popover-schedule-options {
+  padding: 2px 0 8px;
+}
+
+.calendar-event-popover .calendar-event-popover-property {
+  display: grid;
+  grid-template-columns: var(--calendar-popover-rail-gutter) minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--calendar-popover-rail-gap);
+  width: 100%;
+  min-width: 0;
+  padding: 0 var(--calendar-popover-inset-x);
+}
+
+.calendar-event-popover
+  .calendar-event-popover-property
+  > .calendar-popover-rail-content {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar-event-popover .calendar-event-popover-recurrence-row {
+  padding-inline-end: 10px;
+}
+
+.calendar-event-popover
+  .calendar-event-popover-recurrence-row
+  > .calendar-event-popover-property {
+  padding-inline: var(--calendar-popover-inset-x) 4px;
+}
+
+.calendar-event-popover .calendar-event-guests {
+  margin: 0;
+  padding: 8px 0;
+  border-bottom: 0;
+}
+
+.calendar-event-popover .calendar-event-guests .calendar-panel-heading {
+  display: grid;
+  grid-template-columns:
+    var(--calendar-popover-rail-gutter) minmax(0, 1fr)
+    auto auto;
+  align-items: start;
+  column-gap: var(--calendar-popover-rail-gap);
+  padding: 4px var(--calendar-popover-inset-x);
+}
+
+.calendar-event-popover .calendar-event-guests .calendar-panel-heading > svg {
+  margin-left: 0;
+  justify-self: center;
+}
+
+.calendar-event-popover .calendar-event-guest-list {
+  margin: 0;
+  padding: 0;
+}
+
+.calendar-event-popover .calendar-event-guest {
+  display: grid;
+  grid-template-columns: var(--calendar-popover-rail-gutter) minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--calendar-popover-rail-gap);
+  padding: 2px var(--calendar-popover-inset-x);
+  min-height: 30px;
+}
+
+.calendar-event-popover .calendar-event-guest-details {
+  margin-left: calc(
+    var(--calendar-popover-inset-x) +
+      var(--calendar-popover-rail-content-offset)
+  );
+  margin-right: var(--calendar-popover-inset-x);
+}
+
+.calendar-event-popover .calendar-event-rsvp {
+  margin-top: 8px;
+  padding-inline: calc(
+      var(--calendar-popover-inset-x) +
+        var(--calendar-popover-rail-content-offset)
+    )
+    var(--calendar-popover-inset-x);
+}
+
+.calendar-event-popover .calendar-event-see-all-participants {
+  display: grid;
+  grid-template-columns: var(--calendar-popover-rail-gutter) minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--calendar-popover-rail-gap);
+  padding: 0 var(--calendar-popover-inset-x);
+}
+
+.calendar-event-popover .calendar-event-creator {
+  min-height: 28px;
+  height: auto;
+  padding-block: 4px;
+  color: var(--calendar-text-muted, hsl(var(--muted-foreground)));
+}
+
+.calendar-event-popover .calendar-event-add-participant-row,
+.calendar-event-popover .calendar-event-guest-invite-row {
+  padding-block: 2px;
+}
+
+.calendar-event-popover .calendar-event-add-participant {
+  width: 100%;
+  min-height: 30px;
+  margin: 0;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--calendar-text-muted, hsl(var(--muted-foreground)));
+  font-size: 13px;
+}
+
+.calendar-event-popover .calendar-event-guest-invite {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.calendar-event-popover .calendar-event-guest-invite input {
+  width: 100%;
+  min-height: 30px;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+  font-size: 13px;
+}
+
+.calendar-event-popover .calendar-details-content section.calendar-event-join {
+  margin-top: 0;
+  padding: 8px var(--calendar-popover-inset-x) 4px;
+  border-bottom: 0;
+}
+
+.calendar-event-popover .calendar-join-button {
+  border-radius: 6px 0 0 6px;
+}
+
+.calendar-event-popover .calendar-join-menu-trigger {
+  border-radius: 0 6px 6px 0;
+}
+
+.calendar-event-popover .calendar-event-conference-row {
+  min-height: 36px;
+  padding-block: 4px;
+  border-bottom: 1px solid hsl(var(--border) / 0.66);
+}
+
+.calendar-event-popover .calendar-event-conference-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.calendar-event-popover .calendar-event-location {
+  min-height: 34px;
+  height: auto;
+  padding-block: 7px;
+  border-bottom: 1px solid hsl(var(--border) / 0.66);
+}
+
+.calendar-event-popover .calendar-event-derived-link {
+  min-height: 36px;
+  padding: 6px var(--calendar-popover-inset-x);
+}
+
+.calendar-event-popover .calendar-event-derived-link a {
+  display: grid;
+  grid-template-columns: var(--calendar-popover-rail-gutter) minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--calendar-popover-rail-gap);
+  width: 100%;
+}
+
+.calendar-event-popover .calendar-event-attachment-row {
+  padding: 0;
+}
+
+.calendar-event-popover
+  .calendar-event-attachment-row
+  > .calendar-event-attachment-link {
+  display: grid;
+  grid-template-columns: var(--calendar-popover-rail-gutter) minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--calendar-popover-rail-gap);
+  padding: 6px var(--calendar-popover-inset-x);
+  height: auto;
+  min-height: 34px;
+}
+
+.calendar-event-popover .calendar-event-description-section {
+  padding-block: 8px;
+  background: transparent;
+  border-bottom: 1px solid hsl(var(--border) / 0.66);
+}
+
+.calendar-event-popover .calendar-event-description,
+.calendar-event-popover
+  .calendar-event-inline-field--description
+  .calendar-description-input {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.calendar-event-popover .calendar-event-calendar {
+  min-height: 36px;
+  height: auto;
+  padding-block: 6px;
+  border-bottom: 0;
+}
+
+.calendar-event-popover .calendar-event-calendar-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.calendar-event-popover .calendar-event-availability {
+  min-height: 28px;
+  height: auto;
+  padding-block: 2px 8px;
+  border-bottom: 1px solid hsl(var(--border) / 0.66);
+}
+
+.calendar-event-popover .calendar-event-availability-items {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  min-width: 0;
+}
+
+.calendar-event-popover .calendar-event-reminders {
+  padding-block: 6px;
+}
+
+.calendar-event-popover .calendar-event-reminders-field {
+  min-height: 30px;
+}
+
+.calendar-event-popover .calendar-event-reminder-input {
+  width: 100%;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+  font-size: 13px;
+}
+
+.calendar-event-popover .calendar-event-reminder-list {
+  margin: 4px 0 0;
+  padding-inline: calc(
+      var(--calendar-popover-inset-x) +
+        var(--calendar-popover-rail-content-offset)
+    )
+    var(--calendar-popover-inset-x);
+  gap: 4px;
+}

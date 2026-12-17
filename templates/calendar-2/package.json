@@ -1,0 +1,60 @@
+{
+  "name": "calendar-2",
+  "displayName": "Calendar",
+  "private": true,
+  "description": "Calendar: events and meetings by day, week, or month; schedule, move, and cancel events; availability and invites.",
+  "type": "module",
+  "scripts": {
+    "migrate:production": "tsx scripts/migrate-production.ts",
+    "dev": "agent-native dev",
+    "build": "agent-native build",
+    "start": "agent-native start",
+    "typecheck": "agent-native typecheck",
+    "action": "agent-native action",
+    "test": "vitest --run"
+  },
+  "dependencies": {
+    "@agent-native/agentkit": "workspace:*",
+    "@agent-native/core": "workspace:*",
+    "@agent-native/design-system": "workspace:*",
+    "@agent-native/otel": "workspace:*",
+    "@agent-native/toolkit": "workspace:*",
+    "@electric-sql/pglite": "^0.5.8",
+    "@fontsource-variable/inter": "^5.2.8",
+    "@fontsource-variable/roboto": "5.3.1",
+    "@tabler/icons-react": "catalog:",
+    "@tanstack/react-query": "^5.99.2",
+    "d3-cam02": "0.1.5",
+    "drizzle-orm": "^0.45.2",
+    "fast-xml-parser": "5.11.1",
+    "h3": "catalog:",
+    "isbot": "^5",
+    "parse5": "8.0.1",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-router": "catalog:",
+    "rrule": "^2.8.1",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@react-router/dev": "8.1.0",
+    "@tailwindcss/vite": "catalog:",
+    "@tanstack/oracles": "0.0.1",
+    "@types/node": "^24.2.1",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "fast-check": "4.10.2",
+    "next-themes": "^0.4.6",
+    "oxfmt": "catalog:",
+    "postcss": "8.5.32",
+    "tailwindcss": "catalog:",
+    "tsx": "^4.20.3",
+    "typescript-7": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  },
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "packageManager": "pnpm@10.29.1"
+}

@@ -1,0 +1,48 @@
+[data-house-calendar="inspector"] {
+  background-color: var(--surface-canvas);
+  color: var(--fg-default);
+  border-color: var(--line-subtle);
+  font-size: var(--responsive-font-size-body-sm);
+}
+
+[data-house-calendar="inspector"]#calendar-event-popover {
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--shape-popup);
+  background-color: var(--surface-raised);
+  box-shadow: var(--shadow-4);
+}
+
+[data-house-calendar="inspector"] :is(h2, h3, [role="heading"]) {
+  color: var(--fg-default);
+  font-weight: var(--font-weight-semibold);
+}
+
+[data-house-calendar="inspector"]
+  :is(input, textarea):not([type="checkbox"]):not([type="radio"]) {
+  border-radius: var(--shape-control);
+  font-size: var(--responsive-font-size-body-sm);
+}
+
+[data-house-calendar="inspector"] .text-muted-foreground,
+[data-house-calendar="inspector"] [class*="text-muted"] {
+  color: var(--fg-muted);
+}
+
+[data-house-calendar="inspector"] [role="separator"],
+[data-house-calendar="inspector"] hr {
+  border-color: var(--line-subtle);
+}
+
+[data-house-calendar="inspector"]
+  [role="radiogroup"]
+  [role="radio"][aria-checked="true"],
+[data-house-calendar="inspector"] [role="radiogroup"] [data-state="on"] {
+  background-color: var(--fill-selected);
+  color: var(--fg-default);
+}
+
+[data-house-calendar="inspector"] kbd {
+  border-radius: var(--shape-control);
+  background-color: var(--fill-neutral);
+  color: var(--fg-muted);
+}

@@ -1,0 +1,48 @@
+@media print {
+  body:has(> .calendar-print-dialog) > :not(.calendar-print-dialog) {
+    display: none !important;
+  }
+
+  body > .calendar-print-dialog {
+    position: static !important;
+    transform: none !important;
+    translate: none !important;
+    display: block !important;
+    inline-size: auto !important;
+    max-inline-size: none !important;
+    max-block-size: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+  }
+
+  .calendar-print-dialog > :not(.calendar-print-content) {
+    display: none !important;
+  }
+
+  .calendar-print-dialog .calendar-print-content {
+    overflow: visible !important;
+  }
+
+  .calendar-print-pages {
+    border: 0 !important;
+    padding: 0 !important;
+  }
+
+  .calendar-print-pages * {
+    color: black !important;
+    border-color: color-mix(in srgb, currentColor 33%, transparent) !important;
+  }
+
+  .calendar-print-pages h3 {
+    break-after: avoid;
+  }
+
+  .calendar-print-event {
+    break-inside: avoid;
+  }
+}

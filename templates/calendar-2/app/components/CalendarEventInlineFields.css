@@ -1,0 +1,38 @@
+.calendar-event-inline-field {
+  min-width: 0;
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+  font: inherit;
+}
+
+.calendar-event-inline-field .calendar-event-editor-attachments-input,
+.calendar-event-inline-field .calendar-event-editor-attachment {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 0 8px;
+}
+
+.calendar-event-inline-field .calendar-event-editor-attachments-input > input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  box-shadow: none;
+}
+
+.calendar-event-inline-field
+  .calendar-event-editor-attachments-input
+  > input::placeholder {
+  color: var(--calendar-text-muted, hsl(var(--muted-foreground)));
+}
+
+.calendar-event-inline-field--description[data-empty="true"]:not(:focus-within)
+  .calendar-description-input {
+  min-height: 30px;
+}

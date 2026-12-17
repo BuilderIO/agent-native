@@ -1,0 +1,43 @@
+.calendar-details-rail-tooltip.calendar-day-panel-tooltip {
+  width: max-content;
+  min-height: 24px;
+  height: auto;
+  border: 1px solid hsl(var(--border));
+  font-weight: 500;
+}
+.calendar-panel-shortcut-keys {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-inline-start: 8px;
+  white-space: nowrap;
+}
+.calendar-day-panel-tooltip .calendar-panel-shortcut-keys kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  border: 0;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.2);
+  color: rgb(255 255 255 / 0.8);
+  font: 500 12px/16px var(--calendar-content-font);
+  letter-spacing: -0.01em;
+  pointer-events: none;
+}
+.calendar-panel-shortcut-keys kbd:not(:last-child) {
+  margin-inline-end: 3px;
+}
+
+#calendar-left-rail-toggle-tooltip.calendar-day-panel-tooltip,
+#calendar-details-rail-toggle-tooltip.calendar-day-panel-tooltip {
+  opacity: 0;
+  visibility: hidden;
+}
+#calendar-left-rail-toggle-tooltip.calendar-day-panel-tooltip[data-day-tooltip-open="true"],
+#calendar-details-rail-toggle-tooltip.calendar-day-panel-tooltip[data-day-tooltip-open="true"] {
+  opacity: 1;
+  visibility: visible;
+}

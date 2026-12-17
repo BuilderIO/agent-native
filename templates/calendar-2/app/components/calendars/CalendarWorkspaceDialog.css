@@ -1,0 +1,15 @@
+.calendar-workspace-dialog {
+  width: min(420px, calc(100vw - 32px));
+  padding: 20px;
+  gap: 12px;
+}
+
+.calendar-workspace-dialog .calendar-workspace-connect {
+  width: 100%;
+  position: relative;
+}
+
+.calendar-workspace-connect svg {
+  position: absolute;
+  left: 8px;
+}

@@ -1,0 +1,121 @@
+.calendar-event-editor-reminders {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+}
+
+.calendar-event-editor-reminders-field {
+  position: relative;
+  display: grid;
+  grid-template-columns: 15px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.calendar-event-editor-reminders-input {
+  min-width: 0;
+  width: 100%;
+}
+
+.calendar-event-editor-reminders-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.calendar-event-editor-reminders-list .calendar-event-editor-reminder-label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 28px;
+  min-height: 28px;
+  padding: 6px 6px 6px 34px;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+  font-family: var(--calendar-content-font);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 16px;
+  list-style: none;
+  text-align: left;
+}
+
+.calendar-event-editor-reminders-list
+  .calendar-event-editor-reminder-label[data-disabled="true"] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.calendar-event-editor-reminders-list
+  .calendar-event-editor-reminder-label:hover {
+  background: var(--calendar-state-hover, hsl(var(--accent) / 0.6));
+}
+
+.calendar-event-editor-reminder-remove[data-slot="button"] {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.calendar-event-editor-reminder-label:hover
+  .calendar-event-editor-reminder-remove[data-slot="button"],
+.calendar-event-editor-reminder-label:focus-within
+  .calendar-event-editor-reminder-remove[data-slot="button"],
+.calendar-event-editor-reminder-remove[data-slot="button"]:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .calendar-event-editor-reminder-remove[data-slot="button"] {
+    opacity: 1;
+  }
+}
+
+.calendar-event-editor-reminder-default {
+  color: var(--calendar-text-muted, hsl(var(--muted-foreground)));
+}
+
+.calendar-event-editor-reminders-menu {
+  width: 200px;
+  max-height: 216px;
+  padding: 4px;
+  overflow: auto;
+  border: 1px solid var(--calendar-popover-border, hsl(var(--border) / 0.72));
+  border-radius: 10px;
+  background: var(--calendar-popover-surface, hsl(var(--popover) / 0.94));
+  box-shadow: var(--calendar-popover-shadow, 0 8px 24px rgb(0 0 0 / 0.32));
+  color: var(--calendar-text-primary, hsl(var(--popover-foreground)));
+  font-family: var(--calendar-ui-font, inherit);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.dark .calendar-event-editor-reminders-menu {
+  background: hsl(var(--calendar-details-tooltip-background) / 1);
+}
+
+.calendar-event-editor-reminders-option {
+  display: flex;
+  align-items: center;
+  padding: 5px 6px;
+  border-radius: 6px;
+  background: transparent;
+  cursor: default;
+  word-break: break-all;
+}
+
+.calendar-event-editor-reminders-option[data-highlighted="true"] {
+  background: var(--calendar-state-hover, hsl(var(--accent)));
+}

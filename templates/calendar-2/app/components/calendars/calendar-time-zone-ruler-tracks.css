@@ -1,0 +1,104 @@
+.calendar-timezone-ruler {
+  width: max-content;
+  height: 100%;
+  display: flex;
+}
+
+.calendar-timezone-ruler--hours {
+  grid-column: 1 / span var(--time-zone-count, 1);
+  grid-row: 1 / -1;
+  align-self: stretch;
+  color: var(--calendar-text-muted, hsl(var(--muted-foreground)));
+  pointer-events: none;
+}
+
+.calendar-timezone-ruler--header {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 24px;
+  margin-top: 4px;
+  border-top: 1px solid transparent;
+  border-right: 1px solid transparent;
+  align-items: stretch;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.calendar-timezone-ruler--header:has([data-temporary="true"]) {
+  overflow: visible;
+}
+
+.calendar-timezone-ruler-add {
+  box-sizing: border-box;
+  flex: 0 0 26px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 1px;
+}
+
+.calendar-timezone-ruler-track {
+  box-sizing: border-box;
+  min-width: 0;
+  flex: 0 0 var(--calendar-time-zone-ruler-track-width, 72px);
+}
+
+.calendar-timezone-ruler-track--header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--calendar-text-muted, hsl(var(--muted-foreground)));
+  font-size: 10px;
+  line-height: 13px;
+  white-space: nowrap;
+}
+
+.calendar-timezone-ruler-track--hours {
+  position: relative;
+  display: grid;
+  grid-template-rows: repeat(var(--hour-count, 24), var(--hour-height, 48px));
+}
+
+.calendar-timezone-ruler-track--hours .calendar-time-label {
+  box-sizing: border-box;
+  height: 13px;
+  align-self: start;
+  justify-self: end;
+  position: relative;
+  top: -6.5px;
+  margin-right: 7px;
+  padding-right: 0;
+  color: var(--calendar-text-muted, hsl(var(--muted-foreground)));
+  text-align: right;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 13px;
+}
+
+.calendar-timezone-ruler-track--hours:first-child {
+  flex-basis: var(
+    --calendar-time-zone-ruler-leading-track-width,
+    var(--calendar-time-zone-ruler-track-width, 72px)
+  );
+}
+
+.calendar-grid-surface:is([data-mode="day"], [data-mode="week"]) {
+  --calendar-day-temporary-zone-background: hsl(var(--calendar-red));
+  --calendar-day-temporary-zone-foreground: hsl(var(--primary-foreground));
+  --calendar-day-temporary-zone-frame: hsl(var(--background));
+}
+
+.calendar-grid-surface:is([data-mode="day"], [data-mode="week"])
+  .calendar-timezone-ruler-track--hours[data-temporary="true"] {
+  background: var(--calendar-day-temporary-zone-background);
+  color: var(--calendar-day-temporary-zone-foreground);
+}
+
+.calendar-grid-surface:is([data-mode="day"], [data-mode="week"])
+  .calendar-timezone-ruler-track--hours[data-temporary="true"]
+  .calendar-time-label {
+  color: var(--calendar-day-temporary-zone-foreground);
+}

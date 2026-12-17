@@ -1,0 +1,387 @@
+
+[data-an-house-app="calendar-2"][data-house-calendar="dialogs"][data-an-surface] {
+  --calendar-text-primary: var(--fg-default);
+  --calendar-text-muted: var(--fg-muted);
+  --calendar-menu-divider: var(--line-subtle);
+  --calendar-menu-destructive: var(--status-danger-fg);
+  --calendar-context-menu-surface: var(--surface-raised);
+  --calendar-context-menu-text: var(--fg-default);
+  --calendar-context-menu-border: var(--line-subtle);
+  font: var(--font-weight-medium) var(--font-size-1)/var(--line-height-1)
+    var(--font-family-sans);
+}
+[data-an-house-app="calendar-2"][data-house-calendar="dialogs"]
+  :is(
+    [role^="menuitem"],
+    [role="option"],
+    .calendar-event-context-menu-shortcut
+  ) {
+  font: var(--font-weight-medium) var(--font-size-1)/var(--line-height-1)
+    var(--font-family-sans);
+}
+
+[data-an-house-app="calendar-2"][data-calendar-action-menu] {
+  &:is(.calendar-empty-grid-context-menu, .calendar-day-timezone-menu) {
+    height: auto;
+    max-width: calc(100dvw - var(--space-4));
+  }
+  :is(
+    .calendar-event-context-menu-item,
+    .calendar-day-timezone-menu-item,
+    .calendar-empty-grid-context-menu-item
+  ) {
+    margin: 0;
+    padding: revert-layer;
+    width: 100%;
+    height: revert-layer;
+    min-height: revert-layer;
+    font: revert-layer;
+    letter-spacing: revert-layer;
+    gap: revert-layer;
+    background: revert-layer;
+    color: revert-layer;
+    &[data-keyboard-highlighted] {
+      background: var(--fill-hover);
+    }
+    &:not([data-disabled]) > span {
+      opacity: 1;
+    }
+    &:is([data-destructive], .calendar-event-context-menu-delete):not(
+        [data-disabled],
+        [data-highlighted]
+      ) {
+      color: var(--status-danger-fg);
+    }
+  }
+  :is(
+    .calendar-day-timezone-menu-detail,
+    .calendar-event-context-menu-shortcut
+  ) {
+    color: var(--fg-muted);
+    font: inherit;
+  }
+  :is(.calendar-event-context-menu-group, .calendar-day-timezone-menu-group) {
+    border: 0;
+    padding-block: 0;
+    &:last-child {
+      padding-bottom: 0;
+    }
+    &::before {
+      content: none;
+    }
+    &:is(
+      .calendar-event-context-menu-colors + *,
+      .calendar-event-context-menu-group + *,
+      .calendar-day-timezone-menu-group + *
+    ) {
+      margin-top: var(--space-2);
+      &::before {
+        content: "";
+        position: absolute;
+        inset: calc(-1 * var(--space-1)) var(--space-2) auto;
+        height: 1px;
+        transform: none;
+        background: var(--line-subtle);
+      }
+    }
+  }
+}
+[data-an-house-app="calendar-2"].calendar-command-portal
+  :is([cmdk-item], [cmdk-input], [cmdk-group-heading], kbd) {
+  font: var(--font-weight-medium) var(--font-size-1)/var(--line-height-1)
+    var(--font-family-sans);
+}
+[data-an-house-app="calendar-2"]
+  .calendar-scheduling-manager
+  :is(
+    .calendar-scheduling-manager-intro p,
+    .calendar-scheduling-manager-row,
+    .calendar-scheduling-manager-link,
+    .calendar-scheduling-manager-actions button
+  ) {
+  font: var(--font-weight-medium) var(--font-size-1)/var(--line-height-1)
+    var(--font-family-sans);
+}
+[data-an-house-app="calendar-2"]
+  .calendar-scheduling-manager
+  .calendar-scheduling-manager-header
+  h2 {
+  border-color: var(--line-subtle);
+  font: var(--font-weight-strong) var(--font-size-1)/var(--line-height-1)
+    var(--font-family-sans);
+}
+
+[data-an-house-app="calendar-2"][data-an-surface].calendar-event-context-menu {
+  max-height: min(
+    var(--available-height, 100dvh),
+    calc(100dvh - var(--space-4))
+  );
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  width: min(264px, calc(100vi - 16px));
+  max-width: calc(100vi - 16px);
+}
+[data-an-house-app="calendar-2"].calendar-event-context-menu
+  .calendar-event-context-menu-colors {
+  height: 36px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-2);
+}
+[data-an-house-app="calendar-2"].calendar-event-context-menu
+  .calendar-event-context-menu-color-item {
+  margin: 0;
+}
+/* The manager overlays the drawer on phones. A desktop rail offset would
+   push both actions and the close button off the right edge. */
+[data-an-house-app="calendar-2"].calendar-shell .calendar-scheduling-manager {
+  --manager-control: var(--control-height-4);
+  background: var(--surface-canvas);
+  color: var(--fg-default);
+  padding-block-start: 0;
+  .calendar-scheduling-manager-header {
+    padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+    height: auto;
+    min-height: calc(var(--manager-control) + var(--space-4));
+    border-bottom: 1px solid var(--line-subtle);
+    h2 {
+      font: var(--font-weight-strong) var(--font-size-3)/var(--line-height-3)
+        var(--font-family-sans);
+    }
+    button {
+      height: var(--manager-control);
+      width: var(--manager-control);
+      padding: 0;
+      color: var(--fg-muted);
+    }
+    button > svg {
+      width: 16px;
+      height: 16px;
+      stroke-width: 1.25;
+    }
+  }
+  .calendar-scheduling-manager-intro {
+    padding: var(--space-4);
+    p {
+      font: var(--font-weight-medium) var(--font-size-2)/var(--line-height-3)
+        var(--font-family-sans);
+      color: var(--fg-muted);
+    }
+  }
+  .calendar-scheduling-manager-actions .button {
+    min-height: var(--manager-control);
+    height: auto;
+    padding-block: var(--space-1);
+    white-space: normal;
+    font: var(--font-weight-medium) var(--font-size-2)/var(--line-height-2)
+      var(--font-family-sans);
+  }
+  @media (max-width: 700px) {
+    --manager-control: 44px;
+    &[data-sidebar-visible] {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100dvh;
+      padding-block-start: env(safe-area-inset-top);
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+    .calendar-scheduling-manager-header h2 {
+      font-size: var(--font-size-4);
+    }
+    .calendar-scheduling-manager-actions .button,
+    .calendar-scheduling-manager-intro p {
+      font-size: var(--font-size-3);
+      line-height: var(--line-height-3);
+    }
+  }
+}
+[data-an-house-app="calendar-2"].calendar-time-zone-picker {
+  max-width: calc(100dvw - 2 * var(--space-2));
+  border-radius: var(--radius-4);
+  background: var(--surface-raised);
+  color: var(--fg-default);
+  [cmdk-input-wrapper] {
+    margin: var(--space-2);
+    padding: 0;
+    height: var(--control-height-4);
+  }
+  [cmdk-input-wrapper] input.calendar-time-zone-search-input {
+    width: 100%;
+    height: 100%;
+    padding: 0 var(--space-2);
+    font: var(--font-weight-medium) var(--font-size-2)/var(--line-height-2)
+      var(--font-family-sans);
+    background: var(--gray-a3);
+    color: var(--fg-default);
+    border: 0;
+    border-radius: var(--radius-3);
+    box-shadow: none;
+    &:focus {
+      outline: 2px solid var(--line-focus);
+      outline-offset: -1px;
+    }
+  }
+  [data-time-zone-option] {
+    min-height: var(--control-height-4);
+    height: auto;
+    padding-inline: var(--space-2);
+    font: var(--font-weight-medium) var(--font-size-2)/var(--line-height-2)
+      var(--font-family-sans);
+    .calendar-time-zone-option-offset {
+      font-variant-numeric: tabular-nums;
+      color: var(--fg-muted);
+    }
+    &[aria-selected="true"] {
+      background: var(--fill-hover);
+      color: var(--fg-default);
+    }
+  }
+  @media (max-width: 700px) {
+    [cmdk-input-wrapper] {
+      min-height: 40px;
+    }
+    [cmdk-input-wrapper] input.calendar-time-zone-search-input {
+      font-size: 16px;
+    }
+    [data-time-zone-option] {
+      min-height: 44px;
+    }
+    .calendar-time-zone-option-label {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+  }
+}
+@media (max-width: 700px) {
+  [data-an-house-app="calendar-2"].calendar-command-portal {
+    [role="dialog"] {
+      width: calc(100dvw - var(--space-6));
+      max-width: calc(100dvw - var(--space-6));
+      max-height: calc(100dvh - var(--space-6));
+      border-radius: var(--radius-4);
+      overflow: hidden;
+    }
+    [cmdk-list] {
+      max-height: min(52dvh, 400px);
+      overscroll-behavior: contain;
+    }
+    [cmdk-item] {
+      min-height: 44px;
+      height: auto;
+      line-height: var(--line-height-3);
+      font-size: var(--font-size-3);
+    }
+    [cmdk-group-heading] {
+      color: var(--fg-muted);
+      font-weight: var(--font-weight-strong);
+    }
+  }
+  [data-an-house-app="calendar-2"].calendar-shortcut-help-layer {
+    width: min(100dvw, 420px);
+    .calendar-shortcut-help-search-header {
+      align-items: center;
+      .calendar-shortcut-help-search-wrap,
+      .calendar-field-frame {
+        height: 40px;
+      }
+      .icon-button {
+        width: 40px;
+        height: 40px;
+        flex: none;
+      }
+    }
+    .calendar-shortcut-help-content .calendar-shortcut-row {
+      min-height: 40px;
+      font-size: var(--font-size-2);
+      line-height: var(--line-height-2);
+    }
+  }
+}
+
+/* A swatch palette is a grid, separate from the text commands below. */
+[data-an-house-app="calendar-2"][data-calendar-action-menu] {
+  &:has(.calendar-row-menu-colors) {
+    --_leading-column: 0px;
+    width: min(17rem, calc(100dvw - var(--space-4)));
+    .calendar-row-menu-colors {
+      padding: var(--space-1) var(--space-2);
+      gap: var(--space-1);
+    }
+    .calendar-row-menu-color-label {
+      font: var(--font-weight-medium) var(--font-size-1)/var(--line-height-1)
+        var(--font-family-sans);
+      color: var(--fg-muted);
+    }
+    .calendar-row-menu-color-swatches {
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+      gap: 0;
+      margin-inline: calc(-1 * var(--space-1));
+    }
+    .calendar-row-menu-color-option {
+      position: relative;
+      width: 100%;
+      height: var(--control-height-3);
+      padding: 0;
+      margin: 0;
+      justify-content: center;
+      box-shadow: none;
+      outline: none;
+      .menu-item-leading {
+        display: none;
+      }
+      .calendar-color-picker-swatch {
+        width: var(--space-4);
+        height: var(--space-4);
+        border-radius: var(--radius-2);
+      }
+      &[aria-checked="true"] .calendar-color-picker-swatch {
+        outline: 1px solid var(--fg-default);
+        outline-offset: 2px;
+      }
+    }
+    @media (max-width: 700px) {
+      .calendar-row-menu-color-swatches {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+      .calendar-row-menu-color-option {
+        min-height: var(--control-height-4);
+      }
+    }
+  }
+  .menu-item[data-color="danger"]:not([data-highlighted]) {
+    color: var(--status-danger-fg);
+  }
+}
+
+/* Command labels stand on their own. Preserve checks, navigation arrows,
+   shortcut text, color choices and independently interactive controls. */
+[data-an-house-app="calendar-2"][role="menu"] {
+  :is(.menu-item, .menu-link-item, .menu-submenu-trigger, [role="menuitem"])
+    > :is(
+      svg.tabler-icon:not(
+          .tabler-icon-check,
+          .tabler-icon-chevron-right,
+          .tabler-icon-chevron-left
+        ),
+      .calendar-account-rename-symbol,
+      .calendar-day-timezone-menu-icon,
+      .calendar-event-context-menu-icon:not(
+        .calendar-event-context-menu-response-icon
+      ),
+      .calendar-event-context-menu-duplicate-icon,
+      .calendar-event-context-menu-block-help-icon
+    ) {
+    display: none;
+  }
+}
+
+[data-an-house-app="calendar-2"].popover-popup.calendar-account-rename-popover {
+  border: 0;
+  box-shadow: revert-layer;
+  border-radius: revert-layer;
+  .calendar-field-frame {
+    width: 100%;
+  }
+}

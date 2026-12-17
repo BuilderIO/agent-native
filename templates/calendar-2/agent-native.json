@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "onboarding": {
+    "firstRun": "off"
+  },
+  "doctor": {
+    "failOnBuild": false,
+    "dbToolScopingDenylist": {
+      "calendar_studio_provider_call_counts": "hashed aggregate provider call telemetry read through the scoped calendar-provider-callers action"
+    },
+    "testEnvKeys": [
+      "CALENDAR_AGENDA_CAPTURE_PATH",
+      "CALENDAR_EVENTFUL_CAPTURE_DIR",
+      "CALENDAR_EVENTFUL_CAPTURE_SHELL",
+      "CALENDAR_EVENTFUL_CAPTURE_STATES",
+      "CALENDAR_EVENTFUL_CAPTURE_STYLES_DIR",
+      "CALENDAR_NEW_EVENT_CAPTURE_DIR",
+      "CALENDAR_RESTART_DATABASE",
+      "CALENDAR_RESTART_PHASE",
+      "CALENDAR_SEARCH_NO_RESULTS_CAPTURE_PATH",
+      "CALENDAR_SEARCH_NO_RESULTS_QUERY",
+      "CALENDAR_STUDIO_FIXTURE_PATH",
+      "CALENDAR_SYNC_PG_TEST_ID",
+      "CALENDAR_SYNC_PG_WORKER",
+      "CALENDAR_SYNC_POSTGRES_TEST_URL",
+      "HOME",
+      "MODULE_TRANSFER_PORT",
+      "TZ"
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+.calendar-description-editor {
+  min-width: 0;
+  width: 100%;
+  font: inherit;
+}
+
+.calendar-description-input {
+  min-height: 66px;
+  width: 100%;
+  border: 0;
+  border-radius: var(--calendar-control-radius, 6px);
+  padding: 6px 8px;
+  color: inherit;
+  outline: none;
+  line-height: 22px;
+  overflow-wrap: anywhere;
+}
+
+.calendar-description-preview {
+  position: relative;
+  cursor: text;
+  white-space: pre-wrap;
+}
+
+.calendar-description-placeholder {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  color: var(--calendar-text-tertiary, hsl(var(--muted-foreground)));
+  font: inherit;
+  line-height: 18px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.calendar-description-input:focus-visible {
+  background: var(--calendar-editor-field-fill-active);
+}
+
+.calendar-description-input p,
+.calendar-description-input blockquote {
+  margin: 0;
+}
+
+.calendar-description-input ul,
+.calendar-description-input ol {
+  margin: 0;
+  padding-inline-start: 22px;
+}
+
+.calendar-description-input ul {
+  list-style: disc;
+}
+
+.calendar-description-input ol {
+  list-style: decimal;
+}
+
+.calendar-description-input a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+}
+
+.calendar-description-input .is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: var(--calendar-text-tertiary, hsl(var(--muted-foreground)));
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+.calendar-description-editor .an-rich-md-bubble-toolbar,
+.calendar-description-editor .an-rich-md-slash-menu {
+  display: none;
+}

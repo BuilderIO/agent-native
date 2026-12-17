@@ -1,0 +1,52 @@
+.calendar-hold-panel {
+  padding: 15px 16px 14px;
+}
+
+.calendar-hold-panel-title {
+  margin: 0 0 12px;
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.calendar-hold-panel-duration {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 30px;
+  color: var(--calendar-text-muted, hsl(var(--muted-foreground)));
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.calendar-hold-panel-duration > svg {
+  position: absolute;
+  left: 11px;
+  pointer-events: none;
+}
+
+.calendar-hold-panel-duration > span {
+  position: absolute;
+  right: 11px;
+  pointer-events: none;
+}
+
+.calendar-hold-panel-duration .calendar-hold-panel-duration-input {
+  width: 100%;
+  height: 30px;
+  padding: 6px 80px 6px 34px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--calendar-text-primary, hsl(var(--foreground)));
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.calendar-hold-panel-duration
+  .calendar-hold-panel-duration-input:focus-visible {
+  border-color: hsl(var(--border));
+  outline: none;
+}
