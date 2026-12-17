@@ -112,6 +112,8 @@ export function ModsBrowser() {
   const query = selected ? "" : (params.get("q") ?? "");
   const appId =
     selected?.app ?? modAppIds.find((id) => id === params.get("app")) ?? "all";
+  // Desktop excludes Team Chat and Tasks from both its filters and mod listings.
+  const availableOnDesktop = appId !== "chat" && appId !== "tasks";
   function setAppId(id: string) {
     const next = new URLSearchParams(params);
     next.delete("mod");
@@ -156,15 +158,16 @@ export function ModsBrowser() {
               className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-[var(--b-text-secondary)]"
             />
           </span>
-          {selected ? (
-            <OpenInApp type="mod" id={selected.id} />
-          ) : (
-            <OpenInApp
-              type="mods"
-              app={appId === "all" ? undefined : appId}
-              query={query}
-            />
-          )}
+          {availableOnDesktop &&
+            (selected ? (
+              <OpenInApp type="mod" id={selected.id} />
+            ) : (
+              <OpenInApp
+                type="mods"
+                app={appId === "all" ? undefined : appId}
+                query={query}
+              />
+            ))}
         </div>
       </div>
       {term && (

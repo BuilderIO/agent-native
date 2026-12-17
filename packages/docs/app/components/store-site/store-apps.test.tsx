@@ -183,6 +183,22 @@ it.each([
   },
 );
 
+it.each([
+  ["app=chat", "chat"],
+  ["app=tasks", "tasks"],
+  ["mod=slack-priority-feed&app=mail", "chat"],
+  ["mod=slack-new-replies", "chat"],
+  ["mod=tasks-meeting-follow-ups", "tasks"],
+])("keeps %s on the website when Desktop hides that app", (query, app) => {
+  render(
+    <MemoryRouter initialEntries={["/apps/?tab=mods&" + query]}>
+      <StoreApps />
+    </MemoryRouter>,
+  );
+  expect((screen.getByRole("combobox") as HTMLSelectElement).value).toBe(app);
+  expect(screen.queryByRole("link", { name: "store.openInApp" })).toBeNull();
+});
+
 it("uses the app slug in the desktop link, retaining the browser download option", () => {
   const app = apps.find((app) => app.id === "posthog");
   if (!app) throw new Error("Missing PostHog listing");
