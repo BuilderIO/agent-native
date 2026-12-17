@@ -1392,6 +1392,8 @@ const BUILDER_WAITLIST_USE_CASES = new Set([
 ]);
 const BUILDER_WAITLIST_USE_CASE_GROUPS = new Map([
   ["design_make_real_waitlist", "design_publish_app"],
+  ["design_more_apps_waitlist", "design_publish_app"],
+  ["design_more_credits_waitlist", "design_publish_app"],
   ["design_system_workflows_waitlist", "design_publish_app"],
   ["design_system_waitlist", "design_publish_app"],
 ]);

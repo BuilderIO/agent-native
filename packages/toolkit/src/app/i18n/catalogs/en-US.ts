@@ -793,6 +793,10 @@ const messages = {
   "errorMessages.providerTransientRejection":
     "The AI provider temporarily refused this request. This usually clears within a minute — retry.",
   "errorMessages.startNewChat": "Start new chat",
+  "errorMessages.outOfCreditsUntil":
+    "You're out of credits until {{time}}. Messages to the agent need credits.",
+  "errorMessages.workspaceOutOfCreditsUntil":
+    "Your workspace is out of credits until {{time}}. The agent needs credits to reply.",
   "errorMessages.addCreditsInBuilder": "Add credits in Builder",
   "feedback.inaccurate": "Inaccurate",
   "feedback.keyboardHint": "{{shortcut}} Enter to send",
