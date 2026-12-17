@@ -1,12 +1,18 @@
 export const DESIGN_STEERING_SKILL_NAME = "design-steering";
 
-// The first ~500 chars carry the steering: Codex weighs the start of server
-// instructions most and Claude Code truncates them at 4,096 chars. The rest is
-// the original guidance, kept as written.
+export const DESIGN_MCP_KEY_TOOLS = [
+  "start-design-task",
+  "get-visual-edit-pending",
+  "clear-edits",
+];
+
+// Served after ~2,250 chars of framework preamble (agentNativeMcpInstructions),
+// and Claude Code truncates the whole string at 4,096 chars: keep tool-specific
+// rules in the tool descriptions.
 export const DESIGN_MCP_INSTRUCTIONS =
-  `Design defaults (override any): plan new inline screens with start-design-task and a brief naming the audience, the job, a one-line visual idea, which brand or tokens to follow and any references. 8px grid. View every screenshot and fix problems before finishing. Say "untested" for interactions nothing exercised. Guide: skill://${DESIGN_STEERING_SKILL_NAME}/SKILL.md (read as a resource if no skills).\n\n` +
+  `Design defaults (override any): plan new inline screens with start-design-task and a brief naming the audience, the job, a one-line visual idea, which brand or tokens to follow and any references. New screens: 8px grid. View every screenshot and fix problems before finishing. Say "untested" for interactions nothing exercised.\n\n` +
   "Infer visualIntent from the brief and use the returned style where the user leaves choices open. Use get-design-style only to refine parameters. Inspect saved screens with take-design-screenshot where available. Resolve a named template or prior design first with list-design-templates / list-designs; copy with create-design-from-template, then adapt with edit-design — never regenerate a copied screen with generate-design. For new-design exploration use create-design then present-design-variants (2-5 variants) and surface the returned open link; do not navigate. Hand-off goes through export-png for a screen image or export-coding-handoff for code. The coding handoff requires approval because its raw and ZIP URLs grant bearer access for seven days. Persist early: create or update the design and its files as soon as a coherent candidate exists. " +
-  "Read back the saved file after every visual mutation. For a running localhost app, use open-visual-edit and keep each route/state/viewport as its own URL-backed screen. FULL APP DESIGNS: when the open design has a fusionApp (its screens are a live Builder branch container), the app code lives in that branch. Make every app code change (styles, components, copy in source, data, routes) by calling send-builder-message with the designId and a precise prompt; it delegates to Builder on that branch, streams its work into this chat, and returns when the change is done and the screens reload. When the canvas reports a Builder app is up and waiting for its build prompt, call send-builder-message with the designId and firstPrompt: true. Use apply-builder-edits only for edits already queued from the canvas (queue-builder-edit); one delegation per request, then report what changed. Never answer an app code change on a Builder app design by asking the user to connect Builder or to copy a prompt. On a Builder app design, pending live visual edits (text, styles, hidden or layer state) are app code changes too: call get-visual-edit-pending, then pass its prompt to send-builder-message with visualEditRevision set to that revision; send-builder-message clears the handoff when Builder finishes. Never route them through the localhost source tools or write consent, which only exist for connected localhost apps. Canvas annotations (strokes and notes from Annotate) on a Builder app design are the user describing changes to the app: work out what each mark points at and asks for, and delegate that change with send-builder-message. The annotation strokes are not part of the app or the design, so never try to edit or delete them. Update a selected screen with update-screen-source, and use add-localhost-screens for additional canvas frames. KEY VISUAL HANDOFF: after the user edits a live screen, call get-visual-edit-pending with the visual-edit designId before asking for copy/paste. It returns the latest source prompt and revision even when the Design tab is closed; apply that prompt to the connected app, then call acknowledge-visual-edit-pending with the same designId and revision only after the source change is verified, and call get-visual-edit-pending again to confirm it cleared. Never acknowledge a handoff you did not apply. To discard the handoff, call clear-edits with the exact revision and publisherId, and pass its tweakSelectionsRevision as expectedTweakSelectionsRevision; it stops if another collaborator has since changed the tweak selection revision. The page-local get-visual-edit-prompt tool is an equivalent fallback only for browser-capable hosts.";
+  "Read back the saved file after every visual mutation. For a running localhost app, use open-visual-edit and keep each route/state/viewport as its own URL-backed screen.";
 
 const STEERING_SKILL_MD = `---
 name: ${DESIGN_STEERING_SKILL_NAME}
@@ -61,8 +67,7 @@ See [references/quality.md](references/quality.md) for anti-slop lists and layou
 1. Call \`take-design-screenshot\` for each screen and viewport you built (desktop and mobile for responsive UI; the exact size for fixed artwork).
 2. Look at every image. Check hierarchy, overflow, contrast, spacing, and that requested content is all present.
 3. Fix confirmed problems with \`edit-design\` and re-screenshot the same viewport.
-4. Click through the primary links and buttons. Controls that look interactive must work; otherwise render them as plain content.
-5. Report plainly what you verified and what you could not. Never claim an interaction or size you did not test.
+4. Report plainly what you verified and what you could not. Never claim an interaction or size you did not test; say untested rather than installing test tools.
 
 ## 4. Diverge (only when the user wants something unexpected)
 
@@ -81,15 +86,15 @@ Fallback heuristics for prompts that leave the look open. Supplied tokens, refer
 
 - **Fonts.** Don't default to Inter, Roboto, Arial, Open Sans or system-ui. Do pick a distinctive pairing matched to the aesthetic: an editorial serif, a grotesk display with a mono, or one variable font pushed across weight extremes.
 - **Color.** Don't use the indigo/violet palette, a purple gradient on white, or all default grays. Do anchor on one non-default family (clay and terracotta, ink and bone with mustard, charcoal and lime, oxblood and cream, navy and copper, warm paper over pure white) with one decisive accent used for hierarchy, not decoration.
-- **Layout.** Don't ship a centered hero with one CTA over three icon cards, rounded-everything, faint 0.1-opacity shadows, blanket glassmorphism, or a badge above the headline. Do use asymmetric 60/40 or 70/30 splits, uneven visual weight, one clear focal point and flat confident surfaces.
-- **Background.** Don't use a single flat fill. Do layer gradients, a geometric pattern, grain or a texture that fits the theme.
+- **Layout.** Don't ship a centered hero with one CTA over three icon cards, rounded-everything, faint 0.1-opacity shadows, blanket glassmorphism, or a badge above the headline. Do use asymmetric 60/40 or 70/30 splits, uneven visual weight, one clear focal point and solid, confident panels.
+- **Background.** Don't leave the page background a single flat fill. Do layer a gradient, geometric pattern, grain or texture that fits the theme behind solid panels.
 - **Copy.** Don't write lorem ipsum or filler ("empower", "seamless", "leverage", "revolutionize"). Do write realistic domain content in a specific voice.
 
 Even "creative" picks converge (the same grotesk, teal accent, blinking dot). Vary across designs you had to invent, but never vary away from tokens the user supplied.
 
 ## Layout rules
 
-- Spacing on an 8px grid: padding, margins and gaps in multiples of 4 or 8.
+- Spacing on an 8px grid (4px only for tight detail): padding, margins and gaps.
 - Every px length is a whole number (position, size, padding, gap, radius, font size).
 - Group with spacing: gaps inside a card or cluster visibly smaller than gaps between groups.
 - One section padding value repeated for every top-level section (about 96-128px desktop, 48-64px mobile).

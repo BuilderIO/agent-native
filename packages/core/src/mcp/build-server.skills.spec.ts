@@ -257,6 +257,30 @@ describe("MCP skills extension", () => {
     }
   });
 
+  it("names readable skills in the instructions only for callers it serves skills to", async () => {
+    const cfg: Partial<MCPConfig> = {
+      skills: [
+        "assets",
+        {
+          name: "org-a-playbook",
+          skillMd: orgASkillMd,
+          references: { "references/rules.md": orgARefMd },
+          orgIds: ["org-a"],
+        },
+      ],
+    };
+    const served = (await connect(cfg, aliceOrgA)).getInstructions() ?? "";
+    expect(served).toContain("Skills: skill://assets/SKILL.md (read as");
+    expect(served).not.toContain("org-a-playbook");
+
+    const orgKey = await connect(cfg, {
+      ...aliceOrgA,
+      identityAssurance: "organization",
+    });
+    expect(orgKey.getInstructions()).not.toContain("skill://");
+    expect((await connect({})).getInstructions()).not.toContain("skill://");
+  });
+
   it("preserves skill://an/SKILL.md on Dispatch unchanged with digest parity", async () => {
     const client = await connect({ servesAnSkill: true });
     const list = (await call(client, "skills/list")) as SkillsList;

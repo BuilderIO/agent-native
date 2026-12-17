@@ -1,16 +1,33 @@
-import { buildSkill } from "@agent-native/core/mcp";
+import { buildSkill, withMcpSkillsPointer } from "@agent-native/core/mcp";
+import { agentNativeMcpInstructions } from "@agent-native/core/shared";
 import { describe, expect, it } from "vitest";
 
 import {
   DESIGN_MCP_INSTRUCTIONS,
+  DESIGN_MCP_KEY_TOOLS,
   DESIGN_STEERING_SKILL,
   DESIGN_STEERING_SKILL_NAME,
 } from "./mcp-steering.js";
 
 describe("design MCP steering", () => {
-  it("fits Claude Code's 4,096 char instruction limit and leads with the rules", () => {
-    expect(DESIGN_MCP_INSTRUCTIONS.length).toBeLessThanOrEqual(4_000);
-    const head = DESIGN_MCP_INSTRUCTIONS.slice(0, 512);
+  it("serves the rules within Claude Code's 4,096 char instruction limit", () => {
+    const built = buildSkill(
+      DESIGN_STEERING_SKILL.name,
+      DESIGN_STEERING_SKILL.skillMd,
+      {
+        references: DESIGN_STEERING_SKILL.references,
+        requireExportedVisibility: true,
+      },
+    );
+    const served = withMcpSkillsPointer(
+      agentNativeMcpInstructions(
+        DESIGN_MCP_INSTRUCTIONS,
+        DESIGN_MCP_KEY_TOOLS,
+        true,
+      ),
+      [built],
+    );
+    expect(served.length).toBeLessThanOrEqual(4_096);
     for (const rule of [
       "start-design-task",
       "untested",
@@ -19,7 +36,7 @@ describe("design MCP steering", () => {
       "override",
       `skill://${DESIGN_STEERING_SKILL_NAME}/SKILL.md`,
     ]) {
-      expect(head).toContain(rule);
+      expect(served).toContain(rule);
     }
   });
 

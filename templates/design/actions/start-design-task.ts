@@ -1,7 +1,7 @@
 import { defineAction } from "@agent-native/core/action";
 import {
   chooseDesignStyle,
-  experimentDirection,
+  plannedExperimentDirection,
   getStyle,
   guideIdSchema,
   resolvedStyleSchema,
@@ -25,9 +25,7 @@ const outline = z
   .array(z.string().trim().min(1).max(240))
   .min(1)
   .max(64)
-  .describe(
-    "Name each screen, section or state, a few words each.",
-  );
+  .describe("Name each screen, section or state, a few words each.");
 
 const routes = {
   new: "Use the current project or create-design if none exists. Save the complete screen with generate-design. For multiple requested screens reserve targets with generate-screens first.",
@@ -94,7 +92,7 @@ export default defineAction({
           ? "Use --color-on-accent for labels on accent fills and --color-accent-text for accent ink on neutral surfaces. Unless the brief or the returned style says otherwise, space on an 8px grid (4px for tight detail) and avoid indigo/violet palettes, default Inter/Roboto/system fonts, a centered hero over three icon cards, and lorem ipsum or buzzword copy. "
           : "") +
         routes[task] +
-        (experiment ? `\n\n${experimentDirection()}` : ""),
+        (experiment ? `\n\n${plannedExperimentDirection()}` : ""),
       review: renderReview,
     };
   },

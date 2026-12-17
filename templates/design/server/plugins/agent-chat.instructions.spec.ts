@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
-import { DESIGN_MCP_INSTRUCTIONS } from "../mcp-steering.js";
+import getVisualEditPending from "../../actions/get-visual-edit-pending.js";
+import { DESIGN_MCP_KEY_TOOLS } from "../mcp-steering.js";
 
 const agentChatSource = readFileSync(
   new URL("./agent-chat.ts", import.meta.url),
@@ -62,14 +63,12 @@ describe("external design authoring catalog", () => {
       "connectorCatalog: EXTERNAL_CONNECTOR_TOOL_NAMES",
     );
     // oracle-change: planning joins the advertised MCP tools alongside the visual handoff.
-    const keyTools = agentChatSource.match(/keyToolNames: \[([^\]]+)\]/)?.[1];
-    for (const key of [
+    expect(DESIGN_MCP_KEY_TOOLS).toEqual([
       "start-design-task",
       "get-visual-edit-pending",
       "clear-edits",
-    ]) {
-      expect(keyTools).toContain(key);
-    }
+    ]);
+    expect(agentChatSource).toContain("keyToolNames: DESIGN_MCP_KEY_TOOLS");
     const connectorCatalog = agentChatSource.slice(
       agentChatSource.indexOf("const EXTERNAL_CONNECTOR_TOOL_NAMES = ["),
       agentChatSource.indexOf("const INITIAL_TOOL_NAMES = ["),
@@ -86,8 +85,8 @@ describe("external design authoring catalog", () => {
     expect(agentChatSource).toContain(
       'externalAgents: { writes: "allowlisted" }',
     );
-    expect(DESIGN_MCP_INSTRUCTIONS).toContain(
-      "tweakSelectionsRevision as expectedTweakSelectionsRevision",
+    expect(getVisualEditPending.tool.description).toContain(
+      "tweakSelectionsRevision",
     );
   });
 

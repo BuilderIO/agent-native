@@ -30,6 +30,7 @@ describe("design planning", () => {
     expect(plan.guides.map((g) => g.id)).toEqual(["table", "expressive"]);
     expect(plan.next).toContain("two distinct states");
     expect(plan.next).toContain("Experiment is on at full strength");
+    expect(plan.next).not.toContain("the first gesture and its consequence");
     const normal = await start.run({ ...board, styleId: "signal-board" });
     expect(normal.next).toContain("Apply the resolved composition");
     expect(normal.next).not.toContain("two distinct states");

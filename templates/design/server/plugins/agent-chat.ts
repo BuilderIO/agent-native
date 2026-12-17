@@ -21,6 +21,7 @@ import {
 } from "../lib/review-agent-surface.js";
 import {
   DESIGN_MCP_INSTRUCTIONS,
+  DESIGN_MCP_KEY_TOOLS,
   DESIGN_STEERING_SKILL,
 } from "../mcp-steering.js";
 import "../register-secrets.js";
@@ -321,11 +322,7 @@ export default createAgentChatPlugin({
   mcp: {
     appApprovalPage: true,
     connectorCatalog: EXTERNAL_CONNECTOR_TOOL_NAMES,
-    keyToolNames: [
-      "start-design-task",
-      "get-visual-edit-pending",
-      "clear-edits",
-    ],
+    keyToolNames: DESIGN_MCP_KEY_TOOLS,
     instructions: DESIGN_MCP_INSTRUCTIONS,
     skills: [DESIGN_STEERING_SKILL],
     directoryProfile: {
