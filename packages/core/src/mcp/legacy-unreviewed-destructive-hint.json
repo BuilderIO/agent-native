@@ -434,6 +434,7 @@
     "untrash-email",
     "update-queued-draft"
   ],
+  "mail-2": [],
   "plan": [
     "consume-plan-feedback",
     "convert-visual-plan-to-prototype",

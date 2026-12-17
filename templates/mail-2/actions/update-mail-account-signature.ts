@@ -23,6 +23,7 @@ export default defineAction({
     destructiveHint: true,
     openWorldHint: false,
   },
+  mcpTool: false, // changes an in-app setting
   run: async ({ accountId, signature }) => {
     const email = getRequestUserEmail();
     if (!email) {

@@ -19,6 +19,12 @@ export default defineAction({
   needsApproval: true,
   allowPersistentApproval: false,
   retrySafe: true,
+  mcpTool: false, // part of the in-app mod store flow, which needs the open screen and the user's approval
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    openWorldHint: true,
+  },
   run: async ({ versionId }, ctx) => {
     const result = await retryModReview(modViewer(), versionId);
     return ctx?.caller === "frontend"

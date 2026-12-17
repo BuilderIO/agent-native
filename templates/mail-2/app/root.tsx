@@ -25,6 +25,7 @@ const ErrorReportActions = lazy(() =>
 );
 
 import { isMalformedThreadUrl } from "../shared/malformed-thread-url.js";
+import { AppToolkitProvider } from "./components/ui/toolkit-provider";
 import { getPaletteInitScript } from "./lib/palette-theme";
 import { referenceSkinAvailable } from "./lib/skin-access";
 import { getVisualThemeInitScript } from "./lib/visual-theme";
@@ -305,7 +306,13 @@ export default function Root() {
   const workspace = useMatches()
     .map(({ handle }) => handle)
     .find(isWorkspaceRouteHandle);
-  if (!workspace) return <Outlet />;
+  if (!workspace) {
+    return (
+      <AppToolkitProvider>
+        <Outlet />
+      </AppToolkitProvider>
+    );
+  }
   const AppProviders = workspace.mailWorkspaceAppProviders;
   return (
     <AppProviders>

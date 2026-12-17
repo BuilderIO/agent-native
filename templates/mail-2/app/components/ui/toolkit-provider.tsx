@@ -8,10 +8,10 @@ import { SettingsPartRenderer } from "./settings-part-renderer";
 import houseSettingsStylesheet from "../../house-settings.css?url";
 
 export function AppToolkitProvider({ children }: { children: ReactNode }) {
-  const activeDesignSystem = useAppDesignSystem();
+  const designSystem = useAppDesignSystem();
   return (
-    <MailToolkitProvider>
-      {activeDesignSystem.name === "house" ? (
+    <MailToolkitProvider designSystem={designSystem}>
+      {designSystem.name === "house" ? (
         <link
           rel="stylesheet"
           href={houseSettingsStylesheet}

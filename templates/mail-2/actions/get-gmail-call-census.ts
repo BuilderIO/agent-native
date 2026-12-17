@@ -65,6 +65,7 @@ export default defineAction({
   http: { method: "GET" },
   readOnly: true,
   persistInBrowser: false,
+  mcpTool: false, // maintenance tooling that reports Gmail call counts
   run: async ({ accountEmail, hours }) => {
     const ownerEmail = getRequestUserEmail();
     if (!ownerEmail) {

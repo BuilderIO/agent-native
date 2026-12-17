@@ -65,6 +65,51 @@ const ALLOW_LIST: Array<[string, string, string]> = [
     "factory",
     "app-specific textarea behavior for factory forms",
   ],
+  [
+    "alert-dialog.tsx",
+    "mail-2",
+    "wraps the Toolkit primitive with the House surface parts",
+  ],
+  [
+    "button.tsx",
+    "mail-2",
+    "wraps the Toolkit primitive with the House surface parts",
+  ],
+  [
+    "dialog.tsx",
+    "mail-2",
+    "wraps the Toolkit primitive with the House surface parts",
+  ],
+  [
+    "dropdown-menu.tsx",
+    "mail-2",
+    "wraps the Toolkit primitive with the House surface parts",
+  ],
+  [
+    "popover.tsx",
+    "mail-2",
+    "wraps the Toolkit primitive with the House surface parts",
+  ],
+  [
+    "select.tsx",
+    "mail-2",
+    "wraps the Toolkit primitive with the House surface parts",
+  ],
+  [
+    "sheet.tsx",
+    "mail-2",
+    "wraps the Toolkit primitive with the House surface parts",
+  ],
+  [
+    "toolkit-provider.tsx",
+    "mail-2",
+    "registers the House design system and its dialog parts",
+  ],
+  [
+    "tooltip.tsx",
+    "mail-2",
+    "wraps the Toolkit primitive with the House surface parts",
+  ],
 ];
 
 // oracle-change: Design has no local UI implementations after the Base UI rebuild
@@ -111,6 +156,62 @@ const LOCAL_IMPLEMENTATION_ALLOW_LIST: Array<
     "uses the shadcn line variant with an underline active state for Slides home filters and library tabs",
   ],
   ["slides", "tabs.tsx", "uses line-variant tabs in the Slides home library"],
+  [
+    "mail-2",
+    "alert-dialog.tsx",
+    "wraps the Toolkit primitive with the House surface parts",
+  ],
+  [
+    "mail-2",
+    "button.tsx",
+    "wraps the Toolkit primitive with the House surface parts",
+  ],
+  ["mail-2", "dialog-title-row.tsx", "lays out the House dialog title row"],
+  [
+    "mail-2",
+    "dialog.tsx",
+    "wraps the Toolkit primitive with the House surface parts",
+  ],
+  [
+    "mail-2",
+    "dropdown-menu.tsx",
+    "wraps the Toolkit primitive with the House surface parts",
+  ],
+  [
+    "mail-2",
+    "house-button.tsx",
+    "adapts the House button to Mail's button variants",
+  ],
+  [
+    "mail-2",
+    "mail-toolkit-provider.tsx",
+    "mounts the Toolkit and House providers for Mail",
+  ],
+  [
+    "mail-2",
+    "popover.tsx",
+    "wraps the Toolkit primitive with the House surface parts",
+  ],
+  [
+    "mail-2",
+    "select.tsx",
+    "wraps the Toolkit primitive with the House surface parts",
+  ],
+  [
+    "mail-2",
+    "settings-part-renderer.tsx",
+    "supplies the House settings sections renderer",
+  ],
+  [
+    "mail-2",
+    "sheet.tsx",
+    "wraps the Toolkit primitive with the House surface parts",
+  ],
+  [
+    "mail-2",
+    "tooltip.tsx",
+    "wraps the Toolkit primitive with the House surface parts",
+  ],
 ];
 
 const scope = readTemplateScope();
@@ -129,6 +230,7 @@ const EXPECTED_ACTIVE_TEMPLATES = [
   "factory",
   "forms",
   "mail",
+  "mail-2",
   "plan",
   "slides",
   "tasks",

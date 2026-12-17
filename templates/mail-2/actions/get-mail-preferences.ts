@@ -12,6 +12,7 @@ export default defineAction({
   http: { method: "GET" },
   readOnly: true,
   persistInBrowser: false,
+  mcpTool: false, // an in-app setting read by the open screen
   run: async () => {
     const email = getRequestUserEmail();
     if (!email) {

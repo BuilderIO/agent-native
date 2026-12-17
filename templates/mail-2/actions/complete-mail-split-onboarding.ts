@@ -34,6 +34,7 @@ export default defineAction({
     destructiveHint: false,
     openWorldHint: false,
   },
+  mcpTool: false, // an in-app onboarding step that needs the open screen
   run: async ({
     accountEmail,
     expectedRevision,

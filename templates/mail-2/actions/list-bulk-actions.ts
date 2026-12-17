@@ -11,6 +11,7 @@ export default defineAction({
   http: { method: "GET" },
   readOnly: true,
   persistInBrowser: false,
+  mcpTool: false, // lists bulk actions for the open screen
   run: async () => {
     const owner = getRequestUserEmail();
     if (!owner)

@@ -54,6 +54,7 @@ export default defineAction({
     destructiveHint: true,
     openWorldHint: false,
   },
+  mcpTool: false, // changes an in-app Calendar setting
   run: async (args) => {
     if (args.attendees === undefined && args.findTime === undefined) {
       fail("Provide attendees or findTime to update the Meet With state.", {

@@ -20,6 +20,7 @@ export default defineAction({
   outputSchema: mailExperienceStateSchema,
   http: { method: "GET" },
   readOnly: true,
+  mcpTool: false, // an in-app setting read by the open screen
   run: async (args, ctx) => {
     const selected = await selectedProfile.run(args, ctx);
     if (!ctx?.userEmail)

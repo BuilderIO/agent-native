@@ -15,6 +15,7 @@ export default defineAction({
     destructiveHint: false,
     openWorldHint: false,
   },
+  mcpTool: false, // changes an in-app setting
   run: async ({ accountOrder, accountColors }) => {
     const email = getRequestUserEmail();
     if (!email) {

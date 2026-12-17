@@ -19,6 +19,12 @@ export default defineAction({
   agentTool: true,
   mcpTool: "search",
   persistInBrowser: false,
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    idempotentHint: true,
+    openWorldHint: false,
+  },
   run: (draft) =>
     withKnowledgeErrors(() => saveKnowledge(knowledgeScope(), draft)),
 });

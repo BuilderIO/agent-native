@@ -30,6 +30,12 @@ export default defineAction({
   agentTool: true,
   mcpTool: "search",
   persistInBrowser: false,
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: true,
+    idempotentHint: true,
+    openWorldHint: false,
+  },
   run: async ({ draftId, operation }) => {
     const by = getRequestUserEmail();
     if (!by) {

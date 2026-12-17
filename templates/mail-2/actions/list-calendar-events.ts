@@ -15,6 +15,7 @@ export default defineAction({
   readOnly: true,
   persistInBrowser: false,
   userTurn: "read",
+  mcpTool: false, // reads Calendar through the in-app Calendar peer
   run: async ({
     timeMin,
     timeMax,

@@ -18,6 +18,7 @@ export default defineAction({
     destructiveHint: false,
     openWorldHint: false,
   },
+  mcpTool: false, // changes an in-app setting
   run: async ({ accountEmail, reduceMotion }) => {
     const ownerEmail = getRequestUserEmail();
     if (!ownerEmail)

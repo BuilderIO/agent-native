@@ -19,6 +19,7 @@ export default defineAction({
   }),
   readOnly: true,
   agentTool: true,
+  mcpTool: false, // an in-app setting read by the open screen
   run: async ({ accountId }) => {
     const email = getRequestUserEmail();
     if (!email) {

@@ -26,5 +26,11 @@ export default defineAction({
   needsApproval: true,
   allowPersistentApproval: false,
   agentTool: true,
+  mcpTool: false, // part of the in-app mod store flow, which needs the open screen and the user's approval
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: true,
+    openWorldHint: false,
+  },
   run: async (input) => moderateMod(modViewer(), input),
 });

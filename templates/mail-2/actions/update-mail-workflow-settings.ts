@@ -40,6 +40,7 @@ export default defineAction({
     destructiveHint: false,
     openWorldHint: false,
   },
+  mcpTool: false, // changes an in-app setting
   run: async ({ sendAndDone, includeSignatureOnReplies }) => {
     const email = getRequestUserEmail();
     if (!email) {

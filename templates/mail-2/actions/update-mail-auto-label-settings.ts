@@ -22,6 +22,7 @@ export default defineAction({
     destructiveHint: true,
     openWorldHint: false,
   },
+  mcpTool: false, // changes an in-app setting
   run: async ({ accountEmail, config }): Promise<MailAutoLabelSettings> => {
     const ownerEmail = getRequestUserEmail();
     if (!ownerEmail) {

@@ -20,6 +20,13 @@ export default defineAction({
   needsApproval: true,
   allowPersistentApproval: false,
   retrySafe: true,
+  mcpTool: false, // part of the in-app mod store flow, which needs the open screen and the user's approval
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    idempotentHint: true,
+    openWorldHint: false,
+  },
   run: async (input, ctx) => {
     const result = await installMod(await activeModViewer(), input.versionId);
     return ctx?.caller === "frontend" ? result : frameModLayoutForAgent(result);

@@ -29,6 +29,12 @@ export default defineAction({
   }),
   outputSchema: modSummaryOutputSchema.extend({ urlPath: z.string() }),
 
+  mcpTool: false, // part of the in-app mod store flow, which needs the open screen and the user's approval
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    openWorldHint: false,
+  },
   run: async (input, ctx) => {
     const draft = await createModDraft(modViewer(), input);
     const urlPath = `/home?mod=${draft.id}`;

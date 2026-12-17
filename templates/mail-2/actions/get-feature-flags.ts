@@ -36,6 +36,7 @@ export default defineAction({
   schema: z.object({}),
   outputSchema: z.record(z.string(), z.boolean()),
   http: { method: "GET" },
+  mcpTool: false, // an in-app setting read by the open screen
   run: async (args, ctx) => {
     const [values, experience, preferences, whisper] = await Promise.all([
       baseFlags.run(args, ctx),

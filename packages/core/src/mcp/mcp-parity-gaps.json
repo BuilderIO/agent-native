@@ -197,6 +197,7 @@
   ],
   "forms": [],
   "mail": [],
+  "mail-2": [],
   "plan": [
     "create-edition",
     "delete-visual-plan",

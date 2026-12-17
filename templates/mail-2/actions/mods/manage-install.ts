@@ -24,6 +24,12 @@ export default defineAction({
   outputSchema: modLayoutOutputSchema,
   needsApproval: (input) => input.operation === "delete-data",
   allowPersistentApproval: false,
+  mcpTool: false, // part of the in-app mod store flow, which needs the open screen and the user's approval
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: true,
+    openWorldHint: false,
+  },
   run: async (input, ctx) => {
     const result = await manageModInstall(
       modViewer(),

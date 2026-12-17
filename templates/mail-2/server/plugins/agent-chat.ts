@@ -170,7 +170,11 @@ export default createAgentChatPlugin({
     return viewScopeNote ? { contextNote: viewScopeNote } : undefined;
   },
   nativeActionsInDev: true,
-  mcp: { appApprovalPage: true, instructions: DRAFT_STYLE_USE },
+  mcp: {
+    appApprovalPage: true,
+    connectorCatalog: [],
+    instructions: DRAFT_STYLE_USE,
+  },
   finalResponseGuard: mailFinalResponseGuard,
   initialToolNames: INITIAL_TOOL_NAMES,
   resolveOrgId: async (event) => (await getOrgContext(event)).orgId,

@@ -19,6 +19,7 @@ export default defineAction({
     destructiveHint: false,
     openWorldHint: true,
   },
+  mcpTool: false, // maintenance tooling that registers Gmail push watches
   run: async () => {
     // guard:allow-env-credential — deployment-level Pub/Sub topic config, shared by all users, not a user credential
     if (!process.env.GMAIL_WATCH_TOPIC) {

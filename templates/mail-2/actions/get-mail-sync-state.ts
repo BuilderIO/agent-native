@@ -26,6 +26,7 @@ export default defineAction({
   http: { method: "GET" },
   readOnly: true,
   persistInBrowser: false,
+  mcpTool: false, // sync status shown on the open screen
   run: async ({ accountEmail }) => {
     const ownerEmail = getRequestUserEmail();
     if (!ownerEmail) {

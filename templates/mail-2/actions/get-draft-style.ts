@@ -41,7 +41,7 @@ export default defineAction({
   http: { method: "POST" },
   readOnly: true,
   userTurn: "read",
-  mcpTool: "search",
+  mcpTool: true,
   mcpAnnotations: {
     readOnlyHint: true,
     destructiveHint: false,

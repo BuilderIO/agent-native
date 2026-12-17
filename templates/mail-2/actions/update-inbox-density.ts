@@ -22,6 +22,7 @@ export default defineAction({
     destructiveHint: false,
     openWorldHint: false,
   },
+  mcpTool: false, // changes an in-app setting
   run: async ({ density }) => {
     const email = getRequestUserEmail();
     if (!email) {

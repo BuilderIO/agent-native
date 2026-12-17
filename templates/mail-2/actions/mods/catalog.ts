@@ -24,6 +24,7 @@ export default defineAction({
   http: { method: "GET" },
   readOnly: true,
   persistInBrowser: false,
+  mcpTool: false, // part of the in-app mod store flow, which needs the open screen and the user's approval
   run: async (input, ctx) => {
     const result = await listMods(modViewer(), input);
     return ctx?.caller === "frontend"

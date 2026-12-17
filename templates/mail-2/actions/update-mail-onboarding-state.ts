@@ -33,6 +33,7 @@ export default defineAction({
     destructiveHint: false,
     openWorldHint: false,
   },
+  mcpTool: false, // changes an in-app setting
   run: async (patch) => {
     for (let attempt = 0; attempt < MAX_COMPARE_ATTEMPTS; attempt += 1) {
       const previous = await readAppState(MAIL_ONBOARDING_STATE_KEY);

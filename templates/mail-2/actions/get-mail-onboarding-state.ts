@@ -16,6 +16,7 @@ export default defineAction({
   schema: z.object({}).strict(),
   http: { method: "GET" },
   readOnly: true,
+  mcpTool: false, // an in-app setting read by the open screen
   run: async () => {
     const stored = await readAppState(MAIL_ONBOARDING_STATE_KEY);
     if (stored === null) return { state: null };
