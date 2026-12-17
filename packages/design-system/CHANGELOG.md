@@ -1,5 +1,12 @@
 # @agent-native/design-system
 
+## 0.245.0
+
+### Patch Changes
+
+- 0d06a35: Export `direction.css` and `text-styles.css` so apps can import a subset of part styles.
+- Release all public npm packages with a patch version bump.
+
 ## 0.244.0
 
 ### Patch Changes

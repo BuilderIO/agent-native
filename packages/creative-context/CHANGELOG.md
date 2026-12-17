@@ -1,5 +1,11 @@
 # @agent-native/creative-context
 
+## 0.8.95
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
 ## 0.8.94
 
 ### Patch Changes
@@ -625,15 +631,5 @@
 ### Patch Changes
 
 - Release all public npm packages with a patch version bump.
-
-## 0.7.21
-
-### Patch Changes
-
-- cb3a95f: Add opt-in canonical organization federation across Agent-Native app deployments.
-- Release all public npm packages with a patch version bump.
-- cc2a915: Standardize framework persistence on PostgreSQL. Local development uses PGlite,
-  hosted deployments use PostgreSQL, and the database client, schema, migrations,
-  templates, docs, and tooling now target PostgreSQL directly.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).
