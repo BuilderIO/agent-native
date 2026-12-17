@@ -743,6 +743,10 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerTransientRejection":
     "AI 提供商暂时拒绝了此请求。这种情况通常在一分钟内自行恢复,请重试。",
   "errorMessages.startNewChat": "开始新聊天",
+  "errorMessages.outOfCreditsUntil":
+    "你的积分已用完，将于 {{time}} 恢复。向智能体发送消息需要积分。",
+  "errorMessages.workspaceOutOfCreditsUntil":
+    "你的工作区积分已用完，将于 {{time}} 恢复。智能体需要积分才能回复。",
   "errorMessages.addCreditsInBuilder": "在 Builder 中添加积分",
   "feedback.inaccurate": "不准确",
   "feedback.keyboardHint": "{{shortcut}} Enter 发送",
