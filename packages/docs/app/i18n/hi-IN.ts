@@ -21,6 +21,7 @@ const hiIN = {
     discover: "खोजें",
     appsAndMods: "ऐप और मॉड",
     openInApp: "ऐप में खोलें",
+    openInAgentNative: "Agent-Native में खोलें",
     seeAllMods: "सभी मॉड देखें",
     seeAll: "सभी देखें",
     featured: "चुनिंदा ऐप्स",

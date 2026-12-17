@@ -21,6 +21,7 @@ const ptBR = {
     discover: "Descobrir",
     appsAndMods: "Apps e mods",
     openInApp: "Abrir no aplicativo",
+    openInAgentNative: "Abrir no Agent-Native",
     seeAllMods: "Ver todos os mods",
     seeAll: "Ver tudo",
     featured: "Apps em destaque",

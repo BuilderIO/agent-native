@@ -21,6 +21,7 @@ const frFR = {
     discover: "Découvrir",
     appsAndMods: "Applications et mods",
     openInApp: "Ouvrir dans l’application",
+    openInAgentNative: "Ouvrir dans Agent-Native",
     seeAllMods: "Voir tous les mods",
     seeAll: "Tout voir",
     featured: "Apps en vedette",

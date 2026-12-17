@@ -5,6 +5,8 @@ export type App = {
   source: string;
   url: string;
   version?: string;
+  /** Available by direct link, without a public catalog listing. */
+  linkOnly?: boolean;
   icon: string;
 };
 export const firstPartyNames = {

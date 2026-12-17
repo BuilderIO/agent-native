@@ -21,6 +21,7 @@ const zhCN = {
     discover: "发现",
     appsAndMods: "应用和模组",
     openInApp: "在应用中打开",
+    openInAgentNative: "在 Agent-Native 中打开",
     seeAllMods: "查看所有模组",
     seeAll: "查看全部",
     featured: "精选应用",

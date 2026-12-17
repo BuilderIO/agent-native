@@ -19,6 +19,7 @@ const enUS = {
     discover: "Discover",
     appsAndMods: "Apps and mods",
     openInApp: "Open in app",
+    openInAgentNative: "Open in Agent-Native",
     seeAllMods: "See all mods",
     seeAll: "See all",
     featured: "Featured apps",

@@ -21,6 +21,7 @@ const jaJP = {
     discover: "見つける",
     appsAndMods: "アプリと Mod",
     openInApp: "アプリで開く",
+    openInAgentNative: "Agent-Native で開く",
     seeAllMods: "すべての Mod を見る",
     seeAll: "すべて表示",
     featured: "注目のアプリ",
