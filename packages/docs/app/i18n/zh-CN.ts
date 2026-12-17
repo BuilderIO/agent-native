@@ -85,6 +85,8 @@ const zhCN = {
     cornersMod: "减少按钮和输入框的圆角。",
     scrollMod: "让滚动条更容易拖动。",
     summaries: {
+      docs: "记录笔记并协作编辑文档。",
+      merge: "审查 GitHub 拉取请求并评论更改。",
       appflowy: "用笔记和数据库规划项目。",
       dbeaver: "查询数据库并查看表格。",
       posthog: "浏览 PostHog 项目中的仪表板。",

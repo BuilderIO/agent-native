@@ -23,6 +23,25 @@ export const firstPartyNames = {
 } as const;
 
 export const apps: App[] = [
+  // Shared workspace links remain openable without listing these apps.
+  {
+    id: "docs",
+    name: firstPartyNames.docs,
+    category: "Productivity",
+    source: "",
+    url: "",
+    icon: "app-docs.png",
+    linkOnly: true,
+  },
+  {
+    id: "merge",
+    name: firstPartyNames.merge,
+    category: "Development",
+    source: "",
+    url: "",
+    icon: "app-merge.png",
+    linkOnly: true,
+  },
   {
     id: "design",
     name: firstPartyNames.design,
@@ -544,7 +563,9 @@ export function appsInGroup(id: AppGroupId) {
   return appsById(appGroups.find((g) => g.id === id)?.ids ?? []);
 }
 export const storeApps = appGroups.flatMap((g) => appsInGroup(g.id));
-const archivedGroups: Partial<Record<string, AppGroupId>> = {
+const unlistedGroups: Partial<Record<string, AppGroupId>> = {
+  docs: "productivity",
+  merge: "develop",
   chat: "communication",
   readest: "productivity",
   marimo: "data",
@@ -554,7 +575,7 @@ const archivedGroups: Partial<Record<string, AppGroupId>> = {
 export function groupForApp(app: App) {
   return (
     appGroups.find((group) => group.ids.some((id) => id === app.id))?.id ??
-    archivedGroups[app.id] ??
+    unlistedGroups[app.id] ??
     "creative"
   );
 }

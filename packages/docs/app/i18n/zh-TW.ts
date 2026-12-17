@@ -83,6 +83,8 @@ const messages = {
     cornersMod: "減少按鈕和輸入欄的圓角。",
     scrollMod: "讓捲軸更容易拖曳。",
     summaries: {
+      docs: "撰寫筆記並協同編輯文件。",
+      merge: "審查 GitHub 提取要求並針對變更留言。",
       appflowy: "用筆記和資料庫規劃專案。",
       dbeaver: "查詢資料庫並查看資料表。",
       posthog: "瀏覽 PostHog 專案的儀表板。",
