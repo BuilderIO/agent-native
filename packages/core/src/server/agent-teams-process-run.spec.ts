@@ -792,6 +792,7 @@ vi.mock("../org/context.js", () => ({
 vi.mock("./request-context.js", () => ({
   getRequestUserEmail: () => requestContextStorage.getStore()?.userEmail,
   getRequestOrgId: () => requestContextStorage.getStore()?.orgId,
+  hasRequestContext: () => requestContextStorage.getStore() !== undefined,
   getRequestRunContext: () => requestContextStorage.getStore()?.run,
   runWithRequestContext: (ctx: any, fn: () => any) => {
     requestContexts.push(ctx);
@@ -1918,6 +1919,84 @@ describe("processAgentTeamRun (durable serverless execution)", () => {
     expect(actionsToEngineToolsMock).not.toHaveBeenCalledWith(
       expect.objectContaining({ denied: expect.any(Object) }),
     );
+  });
+
+  it("runs a spawned task with the prompt and actions it was spawned with", async () => {
+    actionsToEngineToolsMock.mockImplementation((actions: any) =>
+      Object.keys(actions).map((name) => ({ name })),
+    );
+    runAgentLoopMock.mockImplementation(async () => {});
+    const entry = (description: string) => ({
+      tool: { description, parameters: {} },
+      run: async () => description,
+    });
+    const { spawnTask } = await import("./agent-teams.js");
+
+    const task = await runWithRequestContext(
+      {
+        userEmail: OWNER,
+        run: { allowedActionNames: ["allowed", "parent-only"] },
+      },
+      () =>
+        spawnTask({
+          description: "do the thing",
+          instructions: "task-specific",
+          ownerEmail: OWNER,
+          systemPrompt: "SPAWN-TIME PROMPT",
+          actions: { allowed: entry("allowed"), outside: entry("outside") },
+          parentSend: () => {},
+        }),
+    );
+    await processAgentTeamRun({
+      taskId: task.taskId,
+      mode: "start",
+      resolveConfig: async () => ({
+        ...resolveConfig(),
+        baseSystemPrompt: "DEPLOYMENT DEFAULT PROMPT",
+        resourcePrompt: "<resource>OWNER RESOURCES</resource>",
+        actions: {
+          allowed: entry("allowed"),
+          outside: entry("outside"),
+          "parent-only": entry("parent-only"),
+        },
+      }),
+    });
+
+    const loopOpts = runAgentLoopMock.mock.calls[0]?.[0];
+    expect(loopOpts.systemPrompt).toContain("SPAWN-TIME PROMPT");
+    expect(loopOpts.systemPrompt).toContain("OWNER RESOURCES");
+    expect(loopOpts.systemPrompt).toContain("task-specific");
+    expect(loopOpts.systemPrompt).not.toContain("DEPLOYMENT DEFAULT PROMPT");
+    expect(loopOpts.tools.map((tool: { name: string }) => tool.name)).toEqual([
+      "allowed",
+    ]);
+  });
+
+  it("runs a spawned task on the deployment prompt plus the owner's resources by default", async () => {
+    runAgentLoopMock.mockImplementation(async () => {});
+    const { spawnTask } = await import("./agent-teams.js");
+
+    const task = await runWithRequestContext({ userEmail: OWNER }, () =>
+      spawnTask({
+        description: "do the thing",
+        ownerEmail: OWNER,
+        allowedActionNames: [],
+        parentSend: () => {},
+      }),
+    );
+    await processAgentTeamRun({
+      taskId: task.taskId,
+      mode: "start",
+      resolveConfig: async () => ({
+        ...resolveConfig(),
+        baseSystemPrompt: "DEPLOYMENT DEFAULT PROMPT",
+        resourcePrompt: "<resource>OWNER RESOURCES</resource>",
+      }),
+    });
+
+    const { systemPrompt } = runAgentLoopMock.mock.calls[0]?.[0];
+    expect(systemPrompt).toContain("DEPLOYMENT DEFAULT PROMPT");
+    expect(systemPrompt).toContain("OWNER RESOURCES");
   });
 
   it("restores the persisted surface inside the durable agent loop context", async () => {

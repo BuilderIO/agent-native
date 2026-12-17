@@ -1838,7 +1838,17 @@ export interface SpawnTaskOptions {
   instructions?: string;
   model?: string;
   ownerEmail: string;
+  /**
+   * Custom base prompt for the sub-agent, persisted with the queued run. It
+   * replaces the deployment's sub-agent prompt; the task owner's app resources
+   * are still appended when the run executes.
+   */
   systemPrompt?: string;
+  /**
+   * The sub-agent's action surface. Only the names are persisted; the run
+   * resolves them from the deployment's action registry, so each must be
+   * registered there.
+   */
   actions?: Record<string, ActionEntry>;
   engine?: AgentEngine;
   apiKey?: string;
@@ -1954,24 +1964,34 @@ export async function spawnTask(opts: SpawnTaskOptions): Promise<AgentTask> {
     status: "running",
   });
 
+  // The child can never hold more than the parent run could call. A declared
+  // `actions` surface is narrowed by `allowedActionNames` when both are given.
+  const declaredActionNames =
+    opts.actions !== undefined
+      ? Object.keys(opts.actions).filter(
+          (name) =>
+            opts.allowedActionNames === undefined ||
+            opts.allowedActionNames.includes(name),
+        )
+      : opts.allowedActionNames && [...opts.allowedActionNames];
+  const childActionNames =
+    parentAllowedActionNames === undefined
+      ? declaredActionNames
+      : (declaredActionNames ?? []).filter((name) =>
+          parentAllowedActionNames.includes(name),
+        );
+
   const payload: AgentTeamRunPayload = {
     description: opts.description,
     instructions: opts.instructions,
     model: opts.model,
+    ...(opts.systemPrompt ? { systemPrompt: opts.systemPrompt } : {}),
     ...(opts.parentThreadId ? { parentThreadId: opts.parentThreadId } : {}),
     ...(opts.parentRunId ? { parentRunId: opts.parentRunId } : {}),
     ...(opts.name ? { name: opts.name } : {}),
-    ...(opts.allowedActionNames !== undefined
-      ? {
-          allowedActionNames: opts.allowedActionNames.filter(
-            (name) =>
-              parentAllowedActionNames === undefined ||
-              parentAllowedActionNames.includes(name),
-          ),
-        }
-      : parentAllowedActionNames !== undefined
-        ? { allowedActionNames: Object.keys(opts.actions ?? {}) }
-        : {}),
+    ...(childActionNames !== undefined
+      ? { allowedActionNames: childActionNames }
+      : {}),
     turnId: runId,
   };
 
@@ -2291,6 +2311,8 @@ async function finalizeAgentTeamRun(
 
 export interface AgentTeamRunConfig {
   baseSystemPrompt: string;
+  /** The task owner's app resources, appended to the base or custom prompt. */
+  resourcePrompt?: string;
   actions: Record<string, ActionEntry>;
   engine: AgentEngine;
   model: string;
@@ -2513,7 +2535,8 @@ export async function processAgentTeamRun(
         opts.mode ?? (claimed.continuationCount > 0 ? "continue" : "start");
 
       const systemPrompt = buildSubAgentSystemPrompt(
-        config.baseSystemPrompt,
+        (payload.systemPrompt ?? config.baseSystemPrompt) +
+          (config.resourcePrompt ?? ""),
         config.actions,
         payload.instructions,
       );

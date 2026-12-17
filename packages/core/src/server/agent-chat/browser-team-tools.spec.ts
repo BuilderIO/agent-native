@@ -27,6 +27,7 @@ const mocks = vi.hoisted(() => ({
   resolveBuilderHandoffProjectId: vi.fn(),
   resolveBuilderCredentials: vi.fn(),
   resolveBuilderRequestAuthorization: vi.fn(),
+  spawnTask: vi.fn(),
 }));
 
 vi.mock("../../sharing/access.js", () => ({
@@ -58,6 +59,7 @@ vi.mock("../credential-provider.js", async (importOriginal) => ({
 vi.mock("../agent-teams.js", () => ({
   getTask: mocks.getTask,
   listTasks: mocks.listTasks,
+  spawnTask: mocks.spawnTask,
 }));
 
 vi.mock("../agent-teams-run-queue.js", () => ({
@@ -410,7 +412,6 @@ describe("createTeamTools Plan-mode effects", () => {
   it("allows task observation but blocks delegation and messages", () => {
     const entry = createTeamTools({
       getOwner: () => "owner@example.test",
-      getSystemPrompt: () => "",
       getActions: () => ({}),
       getEngine: () => ({}) as any,
       getModel: () => "test-model",
@@ -429,6 +430,40 @@ describe("createTeamTools Plan-mode effects", () => {
   });
 });
 
+describe("createTeamTools spawn", () => {
+  it("leaves the sub-agent prompt to the run processor and spawns the surface-filtered actions", async () => {
+    const entry = (name: string) => ({
+      tool: { description: name, parameters: {} },
+      run: async () => name,
+    });
+    mocks.spawnTask.mockResolvedValue({
+      taskId: "task-1",
+      threadId: "thread-1",
+      runId: "run-1",
+      status: "running",
+      description: "do the thing",
+    });
+    mocks.getAgentTeamRunDispatchState.mockResolvedValue(null);
+    const tools = createTeamTools({
+      getOwner: () => "owner@example.test",
+      getActions: () => ({
+        reader: entry("reader"),
+        "agent-teams": entry("x"),
+      }),
+      getEngine: () => ({}) as any,
+      getModel: () => "test-model",
+      getParentThreadId: () => "thread-1",
+      getSend: () => null,
+    });
+
+    await tools["agent-teams"].run({ action: "spawn", task: "do the thing" });
+
+    const options = mocks.spawnTask.mock.calls[0][0];
+    expect(options).not.toHaveProperty("systemPrompt");
+    expect(Object.keys(options.actions)).toEqual(["reader"]);
+  });
+});
+
 describe("createTeamTools bounded task reads", () => {
   const task = {
     taskId: "task-1",
@@ -442,7 +477,6 @@ describe("createTeamTools bounded task reads", () => {
   function teamTool(send: ((event: unknown) => void) | null = null) {
     return createTeamTools({
       getOwner: () => "owner@example.test",
-      getSystemPrompt: () => "",
       getActions: () => ({}),
       getEngine: () => ({}) as AgentEngine,
       getModel: () => "test-model",
@@ -652,7 +686,6 @@ describe("createTeamTools progress cards", () => {
   it("projects only task progress results from visible coordination actions", async () => {
     const entry = createTeamTools({
       getOwner: () => "owner@example.test",
-      getSystemPrompt: () => "",
       getActions: () => ({}),
       getEngine: () => ({}) as any,
       getModel: () => "test-model",
@@ -756,7 +789,6 @@ describe("createTeamTools progress cards", () => {
 
     const entry = createTeamTools({
       getOwner: () => "owner@example.test",
-      getSystemPrompt: () => "",
       getActions: () => ({}),
       getEngine: () => ({}) as any,
       getModel: () => "test-model",
@@ -810,7 +842,6 @@ describe("createTeamTools progress cards", () => {
   it("keeps the overflow count when the last visible task step is long", async () => {
     const entry = createTeamTools({
       getOwner: () => "owner@example.test",
-      getSystemPrompt: () => "",
       getActions: () => ({}),
       getEngine: () => ({}) as any,
       getModel: () => "test-model",
@@ -853,7 +884,6 @@ describe("createTeamTools progress cards", () => {
 
     const entry = createTeamTools({
       getOwner: () => "owner@example.test",
-      getSystemPrompt: () => "",
       getActions: () => ({}),
       getEngine: () => ({}) as any,
       getModel: () => "test-model",
