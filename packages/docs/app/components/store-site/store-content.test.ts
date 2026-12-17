@@ -65,7 +65,6 @@ describe("Store categories", () => {
   });
   it("keeps retired entries out of browsing while preserving detail URLs", () => {
     for (const id of [
-      "chat",
       "marimo",
       "readest",
       "fontcraft",
@@ -88,6 +87,8 @@ it("ships every advertised screenshot and unique mod destination", () => {
       .map((shot) => shot.src)
       .concat("/store-preview/icons/" + app.icon),
   );
+  const targets = new Set(storeApps.map((app) => app.id));
+  for (const mod of mods) expect(targets).toContain(mod.app);
   for (const mod of featuredMods) expect(modImage(mod)).toBeTruthy();
   expect(new Set(mods.map((m) => m.id)).size).toBe(mods.length);
   for (const path of [

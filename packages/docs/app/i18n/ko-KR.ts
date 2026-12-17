@@ -89,8 +89,6 @@ const koKR = {
     cornersMod: "버튼과 입력란의 모서리를 각지게 만드세요.",
     scrollMod: "스크롤 막대를 더 쉽게 잡으세요.",
     summaries: {
-      docs: "메모를 작성하고 문서를 공동 편집하세요.",
-      merge: "GitHub 풀 리퀘스트를 검토하고 변경 사항에 댓글을 남기세요.",
       appflowy: "노트와 데이터베이스로 프로젝트를 계획하세요.",
       dbeaver: "데이터베이스를 쿼리하고 테이블을 확인하세요.",
       posthog: "PostHog 프로젝트의 대시보드를 살펴보세요.",
@@ -100,7 +98,6 @@ const koKR = {
       design: "무한 캔버스에서 앱을 만드세요.",
       mail: "기존 Gmail 받은편지함에서 메일을 읽고 답장하세요.",
       calendar: "사용 중인 Google Calendar와 동기화하세요.",
-      chat: "팀의 Slack 워크스페이스를 연결하세요.",
       "super-productivity": "작업을 계획하고 소요 시간을 기록하세요.",
       readest: "전자책을 읽고 구절을 강조하거나 메모하세요.",
       marimo: "반응형 Python 노트북에서 데이터를 살펴보세요.",

@@ -83,8 +83,6 @@ const messages = {
     cornersMod: "減少按鈕和輸入欄的圓角。",
     scrollMod: "讓捲軸更容易拖曳。",
     summaries: {
-      docs: "撰寫筆記並協同編輯文件。",
-      merge: "審查 GitHub 提取要求並針對變更留言。",
       appflowy: "用筆記和資料庫規劃專案。",
       dbeaver: "查詢資料庫並查看資料表。",
       posthog: "瀏覽 PostHog 專案的儀表板。",
@@ -94,7 +92,6 @@ const messages = {
       design: "在無限畫布上建構應用程式。",
       mail: "在原有的 Gmail 收件匣中閱讀及回覆郵件。",
       calendar: "與現有的 Google 日曆同步。",
-      chat: "連結團隊現有的 Slack 工作區。",
       "super-productivity": "規劃工作並記錄所花時間。",
       readest: "閱讀電子書、標記段落並做筆記。",
       marimo: "在響應式 Python 筆記本中探索資料。",

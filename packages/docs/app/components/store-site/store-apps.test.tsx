@@ -42,6 +42,7 @@ it("shows each app once and accepts a localized category in search", () => {
     mail: "Agent-Native Mail",
     calendar: "Agent-Native Calendar",
     clips: "Agent-Native Clips",
+    design: "Agent-Native Design",
     mailcraft: "MailCraft",
   })) {
     const listing = container.querySelector(
@@ -82,21 +83,26 @@ it("opens the localized installer chooser from the selected mod", () => {
   ).toBe("/fr-fr/download/");
 });
 
-it("links workspace listings to a localized template and its public source", () => {
-  const mail = apps.find((app) => app.id === "mail");
-  if (!mail) throw new Error("Missing Mail listing");
-  render(
-    <MemoryRouter>
-      <AppDetail app={mail} />
-    </MemoryRouter>,
-  );
-  expect(
-    screen.getByRole("link", { name: "store.view" }).getAttribute("href"),
-  ).toBe("/fr-fr/apps/mail/");
-  expect(
-    screen.getByRole("link", { name: "store.source" }).getAttribute("href"),
-  ).toBe(mail.source);
-});
+it.each(["design", "clips"])(
+  "links %s to its localized page and public source",
+  (id) => {
+    const listing = apps.find((app) => app.id === id);
+    if (!listing) throw new Error("Missing listing");
+    render(
+      <MemoryRouter>
+        <AppDetail app={listing} />
+      </MemoryRouter>,
+    );
+    expect(
+      screen.getByRole("link", { name: "store.view" }).getAttribute("href"),
+    ).toBe("/fr-fr/apps/" + id + "/");
+    expect(
+      screen.getByRole("link", { name: "store.source" }).getAttribute("href"),
+    ).toBe(
+      "https://github.com/BuilderIO/agent-native/tree/main/templates/" + id,
+    );
+  },
+);
 
 it.each([true, false])(
   "hydrates localized app links with Store enabled=%s",
@@ -189,6 +195,8 @@ it("leads Discover with apps and links directly into a category", () => {
 });
 
 it.each([
+  ["mail-compose-dock", "mail"],
+  ["calendar-conflict-preview", "calendar"],
   ["excalidraw-slides", "excalidraw"],
   ["photocraft-darkroom", "photocraft"],
   ["excalidraw-code-window", "excalidraw"],
@@ -222,7 +230,7 @@ it.each([
   },
 );
 
-it.each(["excalidraw", "posthog", "figcraft", "mail"])(
+it.each(["excalidraw", "posthog", "figcraft", "design", "clips"])(
   "prioritizes Agent-Native and offers a localized Mac download for %s",
   (id) => {
     const app = storeApps.find((app) => app.id === id);
@@ -313,7 +321,7 @@ it("uses the selected mod for the link preview and ignores arbitrary query text"
   );
 });
 
-it.each(["chat", "readest"])(
+it.each(["marimo", "readest"])(
   "keeps retired %s links accessible without a Desktop action",
   (id) => {
     const retired = apps.find((app) => app.id === id);
@@ -324,37 +332,12 @@ it.each(["chat", "readest"])(
       </MemoryRouter>,
     );
     expect(document.querySelector('a[href^="agentnative-app:"]')).toBeNull();
+    expect(screen.queryByRole("link", { name: "store.download" })).toBeNull();
     expect(
-      screen
-        .getByRole("link", {
-          name: id === "chat" ? "store.view" : "store.open",
-        })
-        .getAttribute("href"),
-    ).toBe(id === "chat" ? "/fr-fr/apps/chat/" : retired.url);
+      screen.getByRole("link", { name: "store.source" }).getAttribute("href"),
+    ).toBe(retired.source);
+    expect(
+      screen.getByRole("link", { name: "store.open" }).getAttribute("href"),
+    ).toBe(retired.url);
   },
 );
-
-it("opens a link-only listing without exposing an empty source link", () => {
-  const listing = apps.find((app) => app.id === "chat");
-  if (!listing) throw new Error("Missing unlisted app fixture");
-  render(
-    <MemoryRouter>
-      <AppDetail
-        app={{
-          ...listing,
-          id: "docs",
-          name: "Docs",
-          linkOnly: true,
-          source: "",
-          url: "",
-        }}
-      />
-    </MemoryRouter>,
-  );
-  expect(screen.queryByRole("link", { name: "store.source" })).toBeNull();
-  expect(
-    screen
-      .getByRole("link", { name: "store.openInAgentNative" })
-      .getAttribute("href"),
-  ).toBe("agentnative-app://store/app/docs");
-});

@@ -5,43 +5,16 @@ export type App = {
   source: string;
   url: string;
   version?: string;
-  /** Available by direct link, without a public catalog listing. */
-  linkOnly?: boolean;
   icon: string;
 };
 export const firstPartyNames = {
   mail: "Agent-Native Mail",
   calendar: "Agent-Native Calendar",
-  chat: "Agent-Native Team Chat",
-  meetings: "Agent-Native Meetings",
-  tasks: "Agent-Native Tasks",
-  merge: "Agent-Native Merge",
-  docs: "Agent-Native Docs",
-  content: "Agent-Native Content",
   design: "Agent-Native Design",
   clips: "Agent-Native Clips",
 } as const;
 
 export const apps: App[] = [
-  // Shared workspace links remain openable without listing these apps.
-  {
-    id: "docs",
-    name: firstPartyNames.docs,
-    category: "Productivity",
-    source: "",
-    url: "",
-    icon: "app-docs.png",
-    linkOnly: true,
-  },
-  {
-    id: "merge",
-    name: firstPartyNames.merge,
-    category: "Development",
-    source: "",
-    url: "",
-    icon: "app-merge.png",
-    linkOnly: true,
-  },
   {
     id: "design",
     name: firstPartyNames.design,
@@ -120,28 +93,17 @@ export const apps: App[] = [
     id: "mail",
     name: firstPartyNames.mail,
     category: "Communication",
-    source:
-      "https://github.com/BuilderIO/agent-native/tree/main/templates/mail",
-    url: "/apps/mail",
+    source: "",
+    url: "",
     icon: "app-mail.png",
   },
   {
     id: "calendar",
     name: firstPartyNames.calendar,
     category: "Communication",
-    source:
-      "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar",
-    url: "/apps/calendar",
+    source: "",
+    url: "",
     icon: "app-calendar.png",
-  },
-  {
-    id: "chat",
-    name: firstPartyNames.chat,
-    category: "Communication",
-    source:
-      "https://github.com/BuilderIO/agent-native/tree/main/templates/chat",
-    url: "/apps/chat",
-    icon: "app-team-chat.png",
   },
   {
     id: "super-productivity",
@@ -450,7 +412,6 @@ const shotSizes: Partial<Record<string, readonly [number, number]>> = {
   dbeaver: [1600, 1034],
   mail: [960, 600],
   calendar: [960, 600],
-  chat: [720, 450],
   "super-productivity": [2880, 1800],
   readest: [1440, 930],
   marimo: [1440, 930],
@@ -564,9 +525,6 @@ export function appsInGroup(id: AppGroupId) {
 }
 export const storeApps = appGroups.flatMap((g) => appsInGroup(g.id));
 const unlistedGroups: Partial<Record<string, AppGroupId>> = {
-  docs: "productivity",
-  merge: "develop",
-  chat: "communication",
   readest: "productivity",
   marimo: "data",
   anicraft: "media",

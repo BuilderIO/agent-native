@@ -86,8 +86,6 @@ const enUS = {
     cornersMod: "Give buttons and fields sharper corners.",
     scrollMod: "Make scrollbars easier to grab.",
     summaries: {
-      docs: "Write notes and collaborate on documents.",
-      merge: "Review GitHub pull requests and comment on changes.",
       appflowy: "Plan projects with notes and databases.",
       dbeaver: "Query databases and inspect tables.",
       posthog: "Explore dashboards from your PostHog project.",
@@ -97,7 +95,6 @@ const enUS = {
       design: "Build apps on an infinite canvas.",
       mail: "Read and reply from your existing Gmail inbox.",
       calendar: "Sync with your existing Google Calendar.",
-      chat: "Connect your team’s Slack workspace.",
       "super-productivity": "Plan tasks and track your time.",
       readest: "Read ebooks, highlight passages and take notes.",
       marimo: "Explore data in a reactive Python notebook.",

@@ -90,8 +90,6 @@ const ptBR = {
     cornersMod: "Deixe os cantos de botões e campos mais retos.",
     scrollMod: "Agarre as barras de rolagem com mais facilidade.",
     summaries: {
-      docs: "Escreva notas e colabore em documentos.",
-      merge: "Revise pull requests do GitHub e comente as alterações.",
       appflowy: "Planeje projetos com notas e bancos de dados.",
       dbeaver: "Consulte bancos de dados e examine tabelas.",
       posthog: "Explore os painéis do seu projeto PostHog.",
@@ -101,7 +99,6 @@ const ptBR = {
       design: "Crie apps em uma tela infinita.",
       mail: "Leia e responda e-mails na sua caixa do Gmail.",
       calendar: "Sincronize o Google Agenda que você já usa.",
-      chat: "Conecte o workspace do Slack da sua equipe.",
       "super-productivity": "Planeje tarefas e acompanhe seu tempo.",
       readest: "Leia livros digitais, destaque trechos e faça anotações.",
       marimo: "Explore dados em um notebook Python reativo.",
