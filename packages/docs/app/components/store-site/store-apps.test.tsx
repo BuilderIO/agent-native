@@ -190,7 +190,9 @@ it("leads Discover with apps and links directly into a category", () => {
   const button = screen.getAllByRole("button", { name: "store.seeAll" }).at(0);
   if (!button) throw new Error("Missing category link");
   fireEvent.click(button);
-  expect(container.querySelector('[href*="/store/super-productivity/"]')).toBeTruthy();
+  expect(
+    container.querySelector('[href*="/store/super-productivity/"]'),
+  ).toBeTruthy();
   expect(container.querySelector('[href*="/store/photocraft/"]')).toBeNull();
 });
 
