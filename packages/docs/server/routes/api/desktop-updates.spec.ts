@@ -128,6 +128,7 @@ describe("legacy desktop update feed", () => {
     vi.clearAllMocks();
   });
 
+  // oracle-change: legacy updater route now returns fixed no-update manifest and 404 for archives instead of redirecting to modern 0.2.x releases
   it.each([
     "latest-mac.yml",
     "nightly/latest-mac.yml",

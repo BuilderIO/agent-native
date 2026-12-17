@@ -206,7 +206,7 @@ async function findLatestDesktopRelease(
   return best;
 }
 
-// The updater endpoint serves only the legacy "Agent Native" app (com.agentnative.desktop).
+// The updater endpoint serves only the legacy com.agentnative.desktop app.
 // Current Agent-Native builds (com.agentnative.app) read their GitHub feed directly. Their
 // bundle cannot satisfy a legacy client's code requirement, so a legacy client is told
 // there is no update instead of being redirected to a download that can never install.

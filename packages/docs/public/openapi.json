@@ -61,7 +61,7 @@
       "get": {
         "tags": ["Desktop"],
         "summary": "Legacy desktop updater feed",
-        "description": "Feed for the legacy Agent Native desktop app. Update metadata files always report that no update is available, and update archives return 404, so legacy clients are never offered a bundle they cannot install. Current Agent-Native builds update from their own GitHub release feed. A nightly/ prefix is accepted.",
+        "description": "Feed for the legacy com.agentnative.desktop app. Update metadata files always report that no update is available, and update archives return 404, so legacy clients are never offered a bundle they cannot install. Current Agent-Native builds update from their own GitHub release feed. A nightly/ prefix is accepted.",
         "operationId": "resolveDesktopUpdaterAsset",
         "parameters": [
           {
