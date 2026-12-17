@@ -15,6 +15,8 @@ import { getDb } from "../../db/index.js";
 import "../app-config.js";
 import { reviewMod } from "./review.js";
 
+type ModStoreOptions = Parameters<typeof createModStore>[0];
+
 export const {
   modStoreAvailable,
   modViewer,
@@ -35,7 +37,8 @@ export const {
   appName: "Mail",
   build: MOD_BUILD,
   recordPermission: MOD_WRITE,
-  getDb,
+  // The toolkit resolves its own drizzle-orm peer copy, so the same database type is not identical across the package boundary.
+  getDb: getDb as unknown as ModStoreOptions["getDb"],
   permissionsFor: (email) => {
     const config = getAppConfig();
     const publishers = config.mail2.modPublisherEmails;
