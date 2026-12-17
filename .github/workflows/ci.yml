@@ -540,7 +540,6 @@ jobs:
       - uses: ./.github/actions/setup-pnpm
         with:
           restore-dist-cache: "true"
-          filter: ${{ matrix.installFilter }}
 
       - name: Restore Playwright browser cache
         if: matrix.browser
