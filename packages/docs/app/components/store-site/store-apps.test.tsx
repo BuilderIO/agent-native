@@ -233,6 +233,28 @@ it("resolves an incoming search and strips unknown parameters before returning t
   expect(screen.queryByText("FigCraft")).toBeNull();
 });
 
+it.each(["tab=apps&category=develop", "tab=mods&app=t3"])(
+  "keeps %s when the encoded query exceeds the Desktop URL limit",
+  (filter) => {
+    const base = "agentnative-app://store/?" + filter;
+    const query = "図".repeat(256);
+    render(
+      <MemoryRouter
+        initialEntries={[
+          "/apps/?" + filter + "&q=" + encodeURIComponent(query),
+        ]}
+      >
+        <StoreApps />
+      </MemoryRouter>,
+    );
+    expect(
+      screen
+        .getByRole("link", { name: "store.openInApp" })
+        .getAttribute("href"),
+    ).toBe(base);
+  },
+);
+
 it("never forwards an unrecognized mod or invokes an action", () => {
   render(
     <MemoryRouter

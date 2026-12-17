@@ -24,6 +24,10 @@ function storeLink(target: Destination) {
   const query = target.query.trim();
   if (query && query.length <= 256 && !/\p{Cc}/u.test(query))
     params.set("q", query);
+  // Desktop measures the full protocol URL after percent encoding.
+  const link = root + "?" + params;
+  if (link.length <= 2048) return link;
+  params.delete("q");
   return root + "?" + params;
 }
 
