@@ -22,6 +22,7 @@ import {
   sitePathForLocale,
 } from "../docs-locale";
 import MobileDocsNav from "../MobileDocsNav";
+import { MacDownload } from "../store-site/store-parts";
 import {
   useStorePath,
   useKeepStorePreview,
@@ -120,9 +121,15 @@ function SearchTrigger({
       aria-label={label}
       className={`${storeSite ? "w-10 xl:w-[280px]" : "w-[280px]"} inline-flex h-10 shrink-0 cursor-pointer items-center justify-between gap-[var(--spacing-2)] rounded-[var(--b-radius)] border border-solid border-[var(--b-action-secondary-border-dim)] bg-[var(--b-bg-raised)] px-[var(--spacing-3)] py-0 font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-1)] text-[var(--b-text-secondary)] outline-none transition-[background,border-color] duration-150 ease-[ease] hover:bg-[var(--b-action-secondary-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--b-text-primary)]`}
     >
-      <span className="inline-flex items-center gap-[var(--spacing-2)]">
-        <IconSearch size={16} stroke={1.75} />
-        <span className={storeSite ? "hidden xl:inline" : "hidden sm:inline"}>
+      <span className="inline-flex min-w-0 items-center gap-[var(--spacing-2)]">
+        <IconSearch size={16} stroke={1.75} className="shrink-0" />
+        <span
+          className={
+            storeSite
+              ? "hidden truncate xl:inline"
+              : "hidden truncate sm:inline"
+          }
+        >
           {label}
         </span>
       </span>
@@ -181,6 +188,16 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
     href: storePath("/download", appsDomainCutoverPreviewQuery(searchParams)),
     analyticsEvent: "nav_download_click",
   };
+  const downloadButton = (
+    <MacDownload
+      compact
+      to={download.href}
+      onClick={() => {
+        sendAhrefsEvent(download.analyticsEvent);
+        setMobileOpen(false);
+      }}
+    />
+  );
   const docs = {
     label: t("header.docs"),
     href: storePath(storeSite ? "/docs/desktop" : "/docs"),
@@ -193,7 +210,11 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
     ...(storeSite
       ? [
           apps,
-          download,
+          {
+            label: t("guides.mods"),
+            href: storePath("/apps", "?tab=mods"),
+            analyticsEvent: "nav_mods_click",
+          },
           {
             label: t("homepage.footer.framework"),
             href: storePath("/framework"),
@@ -248,13 +269,16 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
           </div>
 
           <div className="flex items-center gap-3">
-            {/* Language and theme moved to the footer; the header keeps only
-              search, GitHub, and Ask AI. The mobile panel below still carries
-              all of them, since it is the only nav on small screens. */}
             <div className="hidden items-stretch gap-3 lg:flex">
               <SearchTrigger onClick={openSearch} label={searchLabel} />
-              <GithubStarsButton starCount={starCount} />
-              <AskAiIconButton />
+              {storeSite ? (
+                downloadButton
+              ) : (
+                <>
+                  <GithubStarsButton starCount={starCount} />
+                  <AskAiIconButton />
+                </>
+              )}
             </div>
 
             <div className="flex items-center gap-2 lg:hidden">
@@ -294,8 +318,11 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
                 {link.label}
               </NavLink>
             ))}
+            {storeSite && downloadButton}
             <div className="mt-[var(--spacing-2)] flex items-center gap-[var(--spacing-3)]">
-              <GithubStarsButton starCount={starCount} className="h-10" />
+              {!storeSite && (
+                <GithubStarsButton starCount={starCount} className="h-10" />
+              )}
               <LanguagePicker dimBorder />
               <ThemeIconButton dimBorder />
               <AskAiIconButton />
