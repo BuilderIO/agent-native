@@ -18,7 +18,12 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
 }));
 vi.mock("@agent-native/toolkit/app/chat", () => ({
-  AgentChatSurface: () => <div data-test-agent-chat-surface />,
+  AgentChatSurface: ({ suggestionLayout }: { suggestionLayout?: string }) => (
+    <div
+      data-test-agent-chat-surface
+      data-suggestion-layout={suggestionLayout}
+    />
+  ),
 }));
 vi.mock("@agent-native/toolkit/app/feedback", () => ({
   FeedbackButton: () => null,
@@ -100,6 +105,9 @@ async function renderSidebar(hostChat: boolean, mode = "edit") {
       tab.getAttribute("data-design-left-tab"),
     ),
     agentChat: container.querySelector("[data-test-agent-chat-surface]"),
+    suggestionLayout: container
+      .querySelector("[data-test-agent-chat-surface]")
+      ?.getAttribute("data-suggestion-layout"),
     agentPanelShown: container
       .querySelector("[data-design-agent-panel]")
       ?.classList.contains("flex"),
@@ -111,6 +119,7 @@ describe("left column agent chat", () => {
     const sidebar = await renderSidebar(false);
     expect(sidebar.tabs).toEqual(["agent", "file", "library"]);
     expect(sidebar.agentChat).not.toBeNull();
+    expect(sidebar.suggestionLayout).toBe("wrap");
     expect(sidebar.agentPanelShown).toBe(true);
   });
 

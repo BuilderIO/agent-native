@@ -381,6 +381,7 @@ export function renderLeftSidebar({
                   }
                   mode="panel"
                   className="min-h-0 min-w-0 flex-1 border-0 bg-transparent shadow-none"
+                  suggestionLayout="wrap"
                   chatOnly={true}
                   onCollapse={collapseLeftPanel}
                   showCollapseButton={false}
