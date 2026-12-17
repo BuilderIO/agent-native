@@ -1,14 +1,18 @@
-import type { H3Event } from "h3";
-
 import { DISABLED_SSR_CACHE_HEADERS } from "../shared/cache-control.js";
+
+// Narrower than H3Event: dev-server and test adapters hand the SSR handler
+// event-like objects that carry no staged response.
+interface CookieStagingEvent {
+  res?: { headers?: Headers };
+}
 
 /**
  * Cookies an earlier middleware staged on the event (a session refresh, say).
  * h3 appends them to any returned 2xx/3xx response after the handler runs, so
  * stripping `set-cookie` from the handler's own Response does not remove them.
  */
-export function stagedSetCookies(event: H3Event): string[] {
-  return event.res.headers.getSetCookie();
+export function stagedSetCookies(event: CookieStagingEvent): string[] {
+  return event.res?.headers?.getSetCookie() ?? [];
 }
 
 /**
@@ -17,7 +21,7 @@ export function stagedSetCookies(event: H3Event): string[] {
  * keeps them for its own viewer and is marked uncacheable instead.
  */
 export function withoutSharedCacheWhenCookiesStaged(
-  event: H3Event,
+  event: CookieStagingEvent,
   headers: Headers,
 ): void {
   if (stagedSetCookies(event).length === 0) return;

@@ -47,3 +47,9 @@ describe("withoutSharedCacheWhenCookiesStaged", () => {
     expect(headers.get("netlify-vary")).toBeNull();
   });
 });
+
+describe("stagedSetCookies", () => {
+  it("treats an event-like object without a response as having no cookies", () => {
+    expect(stagedSetCookies({})).toEqual([]);
+  });
+});
