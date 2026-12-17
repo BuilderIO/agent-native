@@ -184,6 +184,7 @@ export function useEditorModes({
   } = editorGenerationAndAccess;
   const {
     files,
+    overviewFiles,
     pendingNodeRewriteByFile,
     canvasFrameGeometryById,
     boardFileId,
@@ -362,7 +363,7 @@ export function useEditorModes({
 
   const focusOverviewScreen = useCallback(
     (screenId: string, options?: { fromPrototypeNavigation?: boolean }) => {
-      if (!files.some((file) => file.id === screenId)) return;
+      if (!overviewFiles.some((file) => file.id === screenId)) return;
       if (!options?.fromPrototypeNavigation) {
         cancelPrototypeNavigationTransition();
       }
@@ -416,7 +417,7 @@ export function useEditorModes({
       cameraCommandNonceRef,
       clearPendingOverviewLayerSelectionTimer,
       exportCanvasFrameGeometryById,
-      files,
+      overviewFiles,
       handleBreakpointBarSelect,
       lastOverviewSelectedScreenIdsRef,
       overviewInteractScreenIdRef,
@@ -695,6 +696,7 @@ export function useEditorModes({
   );
   const copyLiveFrame = useCallback(() => {
     if (!appScreenId) return;
+    toast.close("live-frame-locked");
     setPendingRefreshFrameId(appScreenId);
     navigateInteractToScreen(appScreenId);
   }, [appScreenId, navigateInteractToScreen]);
@@ -870,21 +872,21 @@ export function useEditorModes({
   const pendingShowOnCanvasRef = useRef<string | null>(null);
   const showScreenOnCanvas = useCallback(
     (screenId: string) => {
-      if (files.some((file) => file.id === screenId)) {
+      if (overviewFiles.some((file) => file.id === screenId)) {
         pendingShowOnCanvasRef.current = null;
         focusOverviewScreen(screenId);
       } else {
         pendingShowOnCanvasRef.current = screenId;
       }
     },
-    [files, focusOverviewScreen],
+    [overviewFiles, focusOverviewScreen],
   );
   useEffect(() => {
     const pending = pendingShowOnCanvasRef.current;
-    if (!pending || !files.some((file) => file.id === pending)) return;
+    if (!pending || !overviewFiles.some((file) => file.id === pending)) return;
     pendingShowOnCanvasRef.current = null;
     focusOverviewScreen(pending);
-  }, [files, focusOverviewScreen]);
+  }, [overviewFiles, focusOverviewScreen]);
   useEffect(() => {
     if (!responsiveInteractActive) return;
     const handleKeyDown = (event: KeyboardEvent) => {
