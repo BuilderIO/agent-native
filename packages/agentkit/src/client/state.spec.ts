@@ -257,11 +257,15 @@ describe("AgentKit lifecycle projections", () => {
     (status) => {
       const replayed = [
         event(1, { type: "run.started" }),
-        event(2, {
+        event(2, { type: "run.status", status: "awaiting_approval" }),
+        event(3, {
           type: "approval.requested",
           request: { id: "approval-1", title: "Continue?" },
         }),
-        event(3, { type: "run.status", status }),
+        event(4, { type: "run.status", status }),
+        ...(status === "cancelled"
+          ? [event(5, { type: "run.cancelled" })]
+          : []),
       ].reduce(reduceAgentEvent, createAgentThreadState("thread-1"));
 
       expect(replayed.approvals).toEqual({});
@@ -272,11 +276,12 @@ describe("AgentKit lifecycle projections", () => {
   it("keeps approvals when a run completes while awaiting the user", () => {
     const replayed = [
       event(1, { type: "run.started" }),
-      event(2, {
+      event(2, { type: "run.status", status: "awaiting_approval" }),
+      event(3, {
         type: "approval.requested",
         request: { id: "approval-1", title: "Continue?" },
       }),
-      event(3, { type: "run.status", status: "completed" }),
+      event(4, { type: "run.status", status: "completed" }),
     ].reduce(reduceAgentEvent, createAgentThreadState("thread-1"));
 
     expect(replayed.approvals).toEqual({

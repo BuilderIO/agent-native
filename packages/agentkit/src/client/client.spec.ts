@@ -5713,6 +5713,13 @@ describe("AgentKitClient", () => {
           },
           {
             ...protocolEvent(2, {
+              type: "run.status",
+              status: "awaiting_approval",
+            }),
+            runId: "run-approval",
+          },
+          {
+            ...protocolEvent(3, {
               type: "approval.requested",
               request: { id: "approval-1", title: "Continue?" },
             }),
@@ -5724,7 +5731,7 @@ describe("AgentKitClient", () => {
             id: "run-approval",
             threadId: "thread-1",
             status,
-            lastSequence: 2,
+            lastSequence: 3,
             completedAt: "2026-08-29T00:00:01.000Z",
           },
         ],
@@ -5732,7 +5739,6 @@ describe("AgentKitClient", () => {
           {
             request: { id: "approval-1", title: "Continue?" },
             status: "pending",
-            runId: "run-approval",
           },
         ],
         activeRunIds: [],
