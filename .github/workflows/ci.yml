@@ -2158,6 +2158,7 @@ jobs:
       contents: read
       packages: read
     env:
+      DOCS_PRERENDER_DEFAULT_LOCALE_ONLY: ${{ github.event_name == 'pull_request' }}
       DATABASE_URL: postgresql://postgres@127.0.0.1:5432/agent_native_build
     services:
       postgres:
