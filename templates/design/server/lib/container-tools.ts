@@ -51,7 +51,7 @@ export function isContainerToolsEnabled(): boolean {
 }
 
 export const CONTAINER_TOOLS_INSTRUCTIONS =
-  "CONTAINER TOOLS: on a Builder app design (it has a fusionApp), change the app's code yourself with container-read, container-write, container-edit and container-bash (run grep, rg or find through container-bash to search; load these tools with tool-search first), check it with container-screenshot and container-logs, and end every turn that touched the container with container-commit and a one-line summary. If container-commit reports a failure, fix it and call container-commit again. Wherever an instruction or tool result says to send a prompt to send-builder-message or to delegate a change to Builder, make that change yourself with these tools instead. send-builder-message is only for firstPrompt: true.";
+  "CONTAINER TOOLS: on a Builder app design (it has a fusionApp), change the app's code yourself with container-read, container-write, container-edit and container-bash (run grep, rg or find through container-bash to search; load these tools with tool-search first), check it with container-screenshot and container-logs, and end every turn that touched the container with container-commit and a one-line summary. If container-commit reports a failure, fix it and call container-commit again. Wherever an instruction or tool result says to send a prompt to send-builder-message or to delegate a change to Builder, make that change yourself with these tools instead. For a pending visual-edit handoff, pass its revision as visualEditRevision to container-commit. send-builder-message is only for firstPrompt: true.";
 
 export const toolResultSchema = z.object({
   isError: z.boolean(),

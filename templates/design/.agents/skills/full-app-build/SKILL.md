@@ -136,8 +136,9 @@ prompts to Builder: `container-read`, `container-edit`, `container-write`,
 `container-screenshot` and `container-logs`. The turn's first call returns the
 project's own instructions; follow them. End every turn that touched the
 container with `container-commit` and a one-line summary; if it reports
-`failed`, fix the reason and commit again. `send-builder-message` then only
-takes `firstPrompt: true`.
+`failed`, fix the reason and commit again. A pending visual-edit handoff is
+applied the same way; pass its revision as `visualEditRevision` to
+`container-commit`. `send-builder-message` then only takes `firstPrompt: true`.
 
 ## Adding More Routes As Screens
 
