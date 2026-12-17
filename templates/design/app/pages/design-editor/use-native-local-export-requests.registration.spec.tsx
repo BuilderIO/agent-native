@@ -442,7 +442,7 @@ describe("native render-context registration", () => {
     }
   });
 
-  it("follows the request's stream event instead of the 2-second poll once registered", async () => {
+  it("follows the request's stream event instead of polling once registered, and polls again without the stream", async () => {
     vi.useFakeTimers();
     client.navigation = { view: "editor", designId: "design-a" };
     client.streamConnected = true;
@@ -479,7 +479,12 @@ describe("native render-context registration", () => {
       await act(async () => root.render(<Probe version={1} />));
       expect(requestReads()).toBe(settled + 1);
 
-      await act(async () => vi.advanceTimersByTimeAsync(10_000));
+      await act(async () => vi.advanceTimersByTimeAsync(60_000));
+      expect(requestReads()).toBe(settled + 1);
+
+      client.streamConnected = false;
+      await act(async () => root.render(<Probe version={1} />));
+      await act(async () => vi.advanceTimersByTimeAsync(2000));
       expect(requestReads()).toBe(settled + 2);
     } finally {
       await act(async () => root.unmount());

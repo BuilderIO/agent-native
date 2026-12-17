@@ -3,8 +3,7 @@ import { IconChevronRight } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 
-import { type App, appScreenshots, groupForApp } from "./store-content";
-import { CodeLight } from "./store-demo-hero";
+import { type App, appScreenshots } from "./store-content";
 import { useStorePath } from "./store-site-flag";
 
 // Pastel tile tints from the desktop Store. Cycled by position in a row.
@@ -37,100 +36,80 @@ export function AppIcon({ app, size }: { app: App; size: number }) {
   );
 }
 
-// Tile frame: gradient preview on top, icon + caption + name + action below.
-export function TileFrame({
+const tones: Record<string, string> = {
+  photocraft: "from-[#07303e] to-[#196e7d] text-white",
+  figcraft: "from-[#c8efeb] to-[#94d9ed] text-[#0e3c56]",
+  hyperframes: "from-[#ffdfb5] to-[#ffaf94] text-[#4c251f]",
+  calendar: "from-[#ffe5cb] to-[#ffae9b] text-[#581b21]",
+  mail: "from-[#dbefff] to-[#8fbcff] text-[#092858]",
+  t3: "from-[#43267a] to-[#9779f5] text-white",
+  opencode: "from-[#173672] to-[#3675b3] text-white",
+  dbeaver: "from-[#28224c] to-[#5255a9] text-white",
+  "super-productivity": "from-[#baf5df] to-[#6cd7c7] text-[#073c36]",
+  plannotator: "from-[#d4f5ff] to-[#7ac5fb] text-[#103354]",
+};
+export function FeatureCard({
   to,
-  tintClass,
-  preview,
-  icon,
-  caption,
+  art,
   name,
+  summary,
+  image,
+  badge,
   action,
-  children,
 }: {
   to: string;
-  tintClass: string;
-  preview: ReactNode;
-  icon: ReactNode;
-  caption: string;
+  art: string;
   name: string;
-  action?: ReactNode;
-  children: ReactNode;
+  summary: string;
+  image: string;
+  badge?: ReactNode;
+  action: string;
 }) {
   return (
     <Link
       to={to}
-      className="group @container flex min-w-0 flex-col overflow-hidden rounded-2xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] text-[var(--b-text-primary)] no-underline transition-shadow hover:no-underline hover:shadow-lg"
+      className={`group @container block h-full overflow-hidden rounded-2xl bg-linear-to-br no-underline hover:no-underline ${tones[art] ?? "from-[#dedcff] to-[#aca5fa] text-[#242052]"}`}
     >
-      <div
-        className={`relative aspect-[16/10] overflow-hidden bg-linear-to-br ${tintClass}`}
-      >
-        {preview}
-      </div>
-      <div className="flex items-center gap-3 px-4 pt-4">
-        {icon}
-        <div className="min-w-0 flex-1">
-          <p className="m-0 truncate text-xs text-[var(--b-text-secondary)]">
-            {caption}
-          </p>
-          <h3 className="m-0 [overflow-wrap:anywhere] text-base leading-tight font-semibold tracking-[-0.01em]">
+      <div className="flex h-full min-h-[215px] items-center justify-between gap-[3cqw] p-[5cqw] @min-[470px]:min-h-[255px]">
+        <div className="flex w-[44%] min-w-min flex-col items-start gap-3">
+          <h3 className="m-0 text-[clamp(14px,5.5cqw,32px)] font-bold leading-[1.08] tracking-[-0.035em] break-normal hyphens-none">
             {name}
           </h3>
+          <p className="m-0 text-[clamp(13px,3cqw,16px)] leading-snug">
+            {summary}
+          </p>
+          <span className="mt-1 rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-black">
+            {action}
+          </span>
         </div>
-        {action}
+        <div className="relative w-[53%] min-w-0 motion-safe:transition-transform motion-safe:group-hover:scale-[1.025]">
+          <img
+            src={image}
+            loading="lazy"
+            decoding="async"
+            alt=""
+            className="mx-auto block max-h-[40cqw] max-w-full rounded-lg shadow-xl"
+          />
+          {badge && <div className="absolute -bottom-3 -start-2">{badge}</div>}
+        </div>
       </div>
-      <p className="m-0 line-clamp-2 px-4 pb-4 pt-3 text-sm leading-snug text-[var(--b-text-secondary)]">
-        {children}
-      </p>
     </Link>
   );
 }
-
-export function PromoTile({ app, tintClass }: { app: App; tintClass: string }) {
+export function PromoTile({ app }: { app: App }) {
   const t = useT();
-  const storePath = useStorePath();
-  const shot = appScreenshots(app).at(0);
+  const path = useStorePath();
   return (
-    <TileFrame
-      to={storePath("/apps/store/" + app.id)}
-      tintClass={tintClass}
-      preview={
-        app.id === "t3" ? (
-          <div className="wt-mini" aria-hidden>
-            <CodeLight installed />
-          </div>
-        ) : shot ? (
-          <img
-            loading="lazy"
-            decoding="async"
-            src={shot.src}
-            width={shot.width}
-            height={shot.height}
-            alt=""
-            className="absolute inset-0 top-6 left-6 h-[calc(100%-1.5rem)] w-[calc(100%-1.5rem)] rounded-tl-lg object-cover object-left-top shadow-xl motion-safe:transition-transform motion-safe:duration-300 group-hover:-translate-y-0.5"
-          />
-        ) : (
-          <div className="absolute inset-0 grid place-items-center">
-            <AppIcon app={app} size={96} />
-          </div>
-        )
-      }
-      icon={<AppIcon app={app} size={40} />}
-      caption={t(`store.${groupForApp(app)}`)}
+    <FeatureCard
+      to={path("/apps/store/" + app.id)}
+      art={app.id}
       name={app.name}
-      action={
-        <span
-          className={`${pill} bg-[color-mix(in_srgb,currentColor_9%,transparent)] text-[var(--b-text-primary)]`}
-        >
-          {t("store.view")}
-        </span>
-      }
-    >
-      {t(`store.summaries.${app.id}`)}
-    </TileFrame>
+      summary={t(`store.summaries.${app.id}`)}
+      image={appScreenshots(app)[0]?.src ?? asset + app.icon}
+      action={t("store.view")}
+    />
   );
 }
-
 export function AppRow({ app }: { app: App }) {
   const t = useT();
   const storePath = useStorePath();
@@ -141,7 +120,7 @@ export function AppRow({ app }: { app: App }) {
     >
       <AppIcon app={app} size={52} />
       <span className="min-w-0 flex-1">
-        <span className="block [overflow-wrap:anywhere] text-[15px] font-semibold tracking-[-0.01em]">
+        <span className="block break-normal hyphens-none text-[15px] font-semibold tracking-[-0.01em]">
           {app.name}
         </span>
         <span className="line-clamp-2 text-sm leading-snug text-[var(--b-text-secondary)]">
@@ -163,7 +142,7 @@ export function Shelf({
   children,
 }: {
   title: string;
-  onSeeAll?: () => void;
+  onSeeAll?: (() => void) | undefined;
   children: ReactNode;
 }) {
   const t = useT();
@@ -193,5 +172,4 @@ export function Shelf({
   );
 }
 
-export const tileGrid = "grid gap-4 sm:grid-cols-2 lg:grid-cols-3";
 export const rowGrid = "grid gap-x-4 gap-y-1 sm:grid-cols-2 lg:grid-cols-3";

@@ -192,7 +192,13 @@ export function buildPrerenderPaths(): string[] {
         !draftSlugs.has(page.docSlug) &&
         page.docSlug !== "getting-started" &&
         !isRedirectedDocsPath(page.path) &&
-        !isDynamicCommunityPath(page.path),
+        !isDynamicCommunityPath(page.path) &&
+        // Translated pages are ~90% of the prerender; deploys still build them.
+        !(
+          process.env.AGENT_NATIVE_DOCS_PRERENDER_DEFAULT_LOCALE_ONLY ===
+            "true" &&
+          normalizeLocaleCode(page.path.split("/").filter(Boolean)[0])
+        ),
     )
     .map((page) => page.path);
 }

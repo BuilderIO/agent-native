@@ -11,6 +11,10 @@ import {
   useAgentDynamicSuggestionsResult,
 } from "./dynamic-suggestions.js";
 import {
+  reportStreamConnected,
+  resetStreamConnectedForTests,
+} from "./sync-stream-state.js";
+import {
   _resetChangeVersionStoreForTests,
   bumpChangeVersion,
 } from "./use-change-version.js";
@@ -262,6 +266,36 @@ describe("useAgentDynamicSuggestionsResult", () => {
 
     write("navigation:tab-1", 2);
     expect(loading).toBe(true);
+    await vi.waitFor(() => expect(loading).toBe(false));
+  });
+
+  it("reloads on a timer only while no sync stream is connected", async () => {
+    vi.useFakeTimers();
+    const stream = {};
+    try {
+      reportStreamConnected(stream, true);
+      act(() => {
+        root.render(React.createElement(SuggestionsProbe));
+      });
+      releaseFetches();
+      await act(() => vi.advanceTimersByTimeAsync(0));
+      const reads = () => vi.mocked(fetch).mock.calls.length;
+      const afterMount = reads();
+      expect(afterMount).toBeGreaterThan(0);
+
+      await act(() => vi.advanceTimersByTimeAsync(90_000));
+      expect(reads()).toBe(afterMount);
+
+      act(() => reportStreamConnected(stream, false));
+      await act(() => vi.advanceTimersByTimeAsync(31_000));
+      expect(reads()).toBeGreaterThan(afterMount);
+    } finally {
+      resetStreamConnectedForTests();
+      act(() => root.unmount());
+      root = createRoot(container);
+      await vi.runAllTimersAsync();
+      vi.useRealTimers();
+    }
   });
 
   it("refreshes suggestions when scoped context changes", async () => {

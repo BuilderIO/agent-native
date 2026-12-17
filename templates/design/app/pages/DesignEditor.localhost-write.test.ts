@@ -93,6 +93,7 @@ describe("localhostConsentRequestDisposition", () => {
         requestKey: null,
         failedClearKey: null,
         queryFailed: false,
+        noLocalhostConnection: false,
       }),
     ).toBe(10_000);
     expect(
@@ -100,6 +101,7 @@ describe("localhostConsentRequestDisposition", () => {
         requestKey: "design:requested-at",
         failedClearKey: null,
         queryFailed: false,
+        noLocalhostConnection: false,
       }),
     ).toBe(false);
     expect(
@@ -107,8 +109,28 @@ describe("localhostConsentRequestDisposition", () => {
         requestKey: "design:requested-at",
         failedClearKey: "design:requested-at",
         queryFailed: false,
+        noLocalhostConnection: false,
       }),
     ).toBe(1_000);
+  });
+
+  it("checks rarely while the user has no localhost connection", () => {
+    expect(
+      localhostConsentRequestRefetchInterval({
+        requestKey: null,
+        failedClearKey: null,
+        queryFailed: false,
+        noLocalhostConnection: true,
+      }),
+    ).toBe(60_000);
+    expect(
+      localhostConsentRequestRefetchInterval({
+        requestKey: null,
+        failedClearKey: null,
+        queryFailed: true,
+        noLocalhostConnection: true,
+      }),
+    ).toBe(10_000);
   });
 });
 

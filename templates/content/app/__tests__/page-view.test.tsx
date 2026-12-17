@@ -406,6 +406,14 @@ describe("the page view", () => {
         },
       }),
     );
+    // The blocks are lazy chunks; a cold CI lane can need longer than settle().
+    await vi.waitFor(
+      async () => {
+        await act(async () => {});
+        expect(container.textContent).not.toContain("Loading");
+      },
+      { timeout: 5000 },
+    );
 
     // The editor can mount its nodes before the saved block data reaches them.
     await vi.waitFor(async () => {

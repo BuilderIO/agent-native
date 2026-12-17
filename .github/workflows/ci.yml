@@ -13,6 +13,10 @@ concurrency:
 permissions:
   contents: read
 
+# A stalled cache segment otherwise blocks a lane for the action's 10 min default; a miss falls back to a fresh install.
+env:
+  SEGMENT_DOWNLOAD_TIMEOUT_MINS: "1"
+
 jobs:
   change-scope:
     name: Determine change scope
@@ -20,6 +24,7 @@ jobs:
     timeout-minutes: 15
     outputs:
       docs_only: ${{ steps.scope.outputs.docs_only }}
+      docs_changed: ${{ steps.scope.outputs.docs_changed }}
       changelog_only: ${{ steps.scope.outputs.changelog_only }}
       full: ${{ steps.scope.outputs.full }}
       lint: ${{ steps.scope.outputs.lint }}
@@ -1632,11 +1637,10 @@ jobs:
           key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
           restore-keys: playwright-${{ runner.os }}-
 
-      # Killing pnpm with `timeout` orphans apt-get, which keeps the dpkg lock and fails the retry; bound apt's own network stalls instead.
       - name: Install Playwright Chromium
         run: |
-          printf 'Acquire::http::Timeout "15";\nAcquire::Retries "3";\n' | sudo tee /etc/apt/apt.conf.d/99ci-fast-fail >/dev/null
-          pnpm exec playwright install --only-shell --with-deps chromium
+          pnpm exec playwright install --only-shell chromium
+          sudo env "PATH=$PATH" pnpm exec playwright install-deps chromium
 
       - name: Build and migrate Content for the convergence lane
         id: convergence-build
@@ -2153,8 +2157,8 @@ jobs:
       contents: read
       packages: read
     env:
+      AGENT_NATIVE_DOCS_PRERENDER_DEFAULT_LOCALE_ONLY: ${{ github.event_name == 'pull_request' }}
       DATABASE_URL: postgresql://postgres@127.0.0.1:5432/agent_native_build
-      AGENT_NATIVE_DOCS_PRERENDER_SAMPLE_EVERY: "20"
     services:
       postgres:
         image: ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine
@@ -2191,6 +2195,7 @@ jobs:
         if: needs.change-scope.outputs.build == 'true' && needs.change-scope.outputs.full != 'true'
         env:
           CI_WORKSPACE_FILTERS: ${{ needs.change-scope.outputs.workspace_filters }}
+          CI_SKIP_DOCS: ${{ needs.change-scope.outputs.docs_changed != 'true' }}
         run: node --experimental-strip-types scripts/ci-build-workspaces.ts --shard=${{ matrix.shard }}/4
 
   docs-build:
@@ -2199,6 +2204,8 @@ jobs:
     if: needs.change-scope.result == 'success' && needs.change-scope.outputs.docs_only == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      AGENT_NATIVE_DOCS_PRERENDER_DEFAULT_LOCALE_ONLY: ${{ github.event_name == 'pull_request' }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
@@ -2460,27 +2467,22 @@ jobs:
         with:
           restore-dist-cache: "true"
 
-      - name: Headless scaffold — pnpm install + typecheck + action
+      # The three scaffolds install into separate temp dirs, so they run side by side instead of one after another.
+      - name: Headless, onboarding and Chat scaffolds — install + typecheck
         if: needs.change-scope.outputs.scaffold_cli == 'true'
-        run: pnpm --filter @agent-native/core exec vitest run src/cli/create-e2e.spec.ts
-
-      - name: Headless onboarding — local core install + typecheck + action
-        if: needs.change-scope.outputs.scaffold_cli == 'true'
-        env:
-          AGENT_NATIVE_CREATE_USE_LOCAL_CORE: "1"
-        run: >-
-          pnpm --filter @agent-native/core exec vitest run
-          src/cli/create-e2e.spec.ts
-          -t "pnpm install, pnpm typecheck, and pnpm action hello all succeed"
-
-      - name: Chat onboarding — local core install + typecheck
-        if: needs.change-scope.outputs.scaffold_cli == 'true'
-        env:
-          AGENT_NATIVE_CREATE_USE_LOCAL_CORE: "1"
-        run: >-
-          pnpm --filter @agent-native/core exec vitest run
-          src/cli/create-e2e.spec.ts
-          -t "a freshly created chat app passes pnpm typecheck"
+        run: |
+          spec=src/cli/create-e2e.spec.ts
+          run() { pnpm --filter @agent-native/core exec vitest run "$spec" "$@" > "$RUNNER_TEMP/$LOG.log" 2>&1; }
+          LOG=headless run &
+          p1=$!
+          LOG=onboarding AGENT_NATIVE_CREATE_USE_LOCAL_CORE=1 run -t "pnpm install, pnpm typecheck, and pnpm action hello all succeed" &
+          p2=$!
+          LOG=chat AGENT_NATIVE_CREATE_USE_LOCAL_CORE=1 run -t "a freshly created chat app passes pnpm typecheck" &
+          p3=$!
+          status=0
+          for p in $p1 $p2 $p3; do wait "$p" || status=1; done
+          for f in headless onboarding chat; do echo "::group::$f"; cat "$RUNNER_TEMP/$f.log"; echo "::endgroup::"; done
+          exit $status
 
       - name: Builder Code starter — materialize + pnpm install + typecheck
         if: needs.change-scope.outputs.builder_code_starter_scaffold == 'true'

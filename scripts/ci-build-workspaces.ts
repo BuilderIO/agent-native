@@ -108,12 +108,16 @@ export function selectedPrerenderPackages(
 // The docs site alone takes ~5 min, as long as every other shard combined.
 const SOLO_SHARD_PACKAGE = "@agent-native/docs";
 
-/** Shard 1 builds only the docs site; the rest are dealt across shards 2..n. */
+/** Shard 1 builds only the docs site; the rest are dealt across shards 2..n. Without docs, every shard shares the rest. */
 export function shardNames(
   names: readonly string[],
   shard: { index: number; total: number },
 ): string[] {
   if (shard.total < 2) return [...names].sort();
+  if (!names.includes(SOLO_SHARD_PACKAGE))
+    return [...names]
+      .sort()
+      .filter((_, position) => position % shard.total === shard.index - 1);
   if (shard.index === 1) return names.filter((n) => n === SOLO_SHARD_PACKAGE);
   return [...names]
     .sort()
@@ -144,11 +148,13 @@ function main(): void {
     : parseWorkspaceFilters(process.env.CI_WORKSPACE_FILTERS);
   const rootPackage = JSON.parse(readFileSync("package.json", "utf8")).name;
   const shard = parseShard(process.argv);
+  const skipDocs = process.env.CI_SKIP_DOCS === "true";
   if (shard) {
     const mine = shardNames(
       listWorkspaces(full ? ["!./community-templates/**"] : filters)
         .map((pkg) => pkg.name)
-        .filter((name): name is string => !!name && name !== rootPackage),
+        .filter((name): name is string => !!name && name !== rootPackage)
+        .filter((name) => !skipDocs || name !== SOLO_SHARD_PACKAGE),
       shard,
     );
     if (!mine.length) process.exit(0);

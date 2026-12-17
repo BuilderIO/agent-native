@@ -404,6 +404,7 @@ import {
   type ScopedKeySaveRequestScope,
 } from "./scoped-key-storage.js";
 import { createSpeakHandler } from "./speak.js";
+import { withoutSharedCacheWhenCookiesStaged } from "./staged-cookie-cache-guard.js";
 import { shouldDisableInProcessSweeps } from "./sweep-runtime.js";
 import { createTranscribeVoiceHandler } from "./transcribe-voice.js";
 import { mountUiActionCapabilityRoute } from "./ui-action-capability.js";
@@ -3596,6 +3597,7 @@ export function createCoreRoutesPlugin(
           )) {
             setResponseHeader(event, name, value);
           }
+          withoutSharedCacheWhenCookiesStaged(event, event.res.headers);
           return EMPTY_SPECULATION_RULES;
         }),
       );
