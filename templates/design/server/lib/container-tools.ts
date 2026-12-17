@@ -1,13 +1,16 @@
 import { setTimeout as delay } from "node:timers/promises";
 
 import { fail, type ActionRunContext } from "@agent-native/core/action";
+import { isLaunchDarklyFlagEnabled } from "@agent-native/core/launchdarkly";
 import {
-  defineAppConfigSection,
   FusionToolSocketError,
   openFusionToolSocket,
   type FusionToolSocket,
 } from "@agent-native/core/server";
-import { getRequestUserEmail } from "@agent-native/core/server/request-context";
+import {
+  getRequestOrgId,
+  getRequestUserEmail,
+} from "@agent-native/core/server/request-context";
 import { assertAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
@@ -16,26 +19,7 @@ import { schema } from "../db/index.js";
 import { getAnStudioOwner } from "./an-studio.js";
 import { markRunFinished } from "./app-runs.js";
 
-const containerToolsConfigSchema = z.object({
-  enabled: z
-    .boolean()
-    .default(false)
-    .meta({
-      env: ["AN_STUDIO_CONTAINER_TOOLS"],
-      doc: "Let Design's agent edit a Builder app's code directly in its branch container instead of handing each change to Builder's agent.",
-    }),
-});
-
-export const containerToolsConfig = defineAppConfigSection(
-  "designContainerTools",
-  containerToolsConfigSchema,
-);
-
-declare module "@agent-native/core/server" {
-  interface AppConfigSections {
-    designContainerTools: typeof containerToolsConfigSchema;
-  }
-}
+export const CONTAINER_TOOLS_FLAG_KEY = "an-studio-container-tools";
 
 export const CONTAINER_TOOL_NAMES = [
   "container-read",
@@ -47,8 +31,15 @@ export const CONTAINER_TOOL_NAMES = [
   "container-commit",
 ] as const;
 
-export function isContainerToolsEnabled(): boolean {
-  return containerToolsConfig.read().enabled;
+export function isContainerToolsEnabled(): Promise<boolean> {
+  return isLaunchDarklyFlagEnabled(
+    CONTAINER_TOOLS_FLAG_KEY,
+    {
+      userEmail: getRequestUserEmail() ?? null,
+      orgId: getRequestOrgId() ?? null,
+    },
+    false,
+  );
 }
 
 export const CONTAINER_TOOLS_INSTRUCTIONS =
@@ -91,7 +82,7 @@ async function loadProjectContext(socket: FusionToolSocket): Promise<string> {
 }
 
 async function requireBranch(designId: string) {
-  if (!isContainerToolsEnabled()) {
+  if (!(await isContainerToolsEnabled())) {
     fail("Container tools are off in this environment.", {
       errorCode: "container_tools_disabled",
       statusCode: 412,

@@ -91,8 +91,8 @@ export default defineAction({
 
     if (
       !firstPrompt &&
-      isContainerToolsEnabled() &&
       !isOutsideAgentCall(ctx) &&
+      (await isContainerToolsEnabled()) &&
       !(await getAnStudioOwner(designId))
     ) {
       fail(
