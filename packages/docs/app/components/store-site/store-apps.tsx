@@ -2,12 +2,12 @@ import { useT } from "@agent-native/core/client/i18n";
 import {
   IconArrowLeft,
   IconArrowUpRight,
+  IconBrandAppleFilled,
   IconSearch,
 } from "@tabler/icons-react";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
 
-import { Button } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import {
   type App,
@@ -340,8 +340,10 @@ export function AppDetail({ app }: { app: App }) {
   const storePath = useStorePath();
   const t = useT();
   const shots = appScreenshots(app);
-  const inStore = storeApps.some((entry) => entry.id === app.id);
-  const isDesktopApp = !app.url && inStore;
+  const canOpenInDesktop =
+    app.linkOnly || storeApps.some((entry) => entry.id === app.id);
+  const template = app.url.startsWith("/") ? storePath(app.url) : undefined;
+  const legacyUrl = !canOpenInDesktop && !template && app.url;
 
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
@@ -355,7 +357,15 @@ export function AppDetail({ app }: { app: App }) {
               <IconArrowLeft size={16} />
               {t("store.all")}
             </Link>
-            {inStore && <OpenInApp type="app" id={app.id} />}
+            {app.source && (
+              <a
+                className="ms-auto inline-flex items-center gap-1.5 text-sm text-[var(--b-text-secondary)] hover:text-[var(--b-text-primary)]"
+                href={app.source}
+              >
+                {t("store.source")}{" "}
+                <IconArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            )}
           </div>
           <div className="@container flex items-center gap-4">
             <AppIcon app={app} size={56} />
@@ -364,34 +374,32 @@ export function AppDetail({ app }: { app: App }) {
             </h1>
           </div>
           <p className="m-0 text-xl">{t(`store.summaries.${app.id}`)}</p>
-          <p className={muted}>
-            {t(`store.${groupForApp(app)}`)} ·{" "}
-            {app.version
-              ? t("store.desktop") + " · " + app.version
-              : app.url
-                ? t("store.web")
-                : isDesktopApp
-                  ? t("store.desktop")
-                  : t("store.project")}
-          </p>
-          <div className="flex flex-wrap items-center gap-6">
-            {app.url.startsWith("/") ? (
-              <Button href={storePath(app.url)} variant="cta">
-                {t("store.view")}
-              </Button>
-            ) : app.url ? (
-              <Button href={app.url} variant="cta">
-                {t("store.open", { app: app.name })}
-              </Button>
-            ) : app.version || isDesktopApp ? (
-              <Button href={storePath("/download")} variant="cta" icon={null}>
-                {t("store.get")}
-              </Button>
-            ) : null}
-            <a className="inline-flex gap-2 items-center" href={app.source}>
-              {t("store.source")} <IconArrowUpRight size={16} />
-            </a>
-          </div>
+          {(canOpenInDesktop || template || legacyUrl) && (
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              {canOpenInDesktop && (
+                <>
+                  <OpenInApp type="app" id={app.id} />
+                  <Link
+                    className="inline-flex items-center gap-2 text-sm font-medium hover:underline"
+                    to={storePath("/download")}
+                  >
+                    <IconBrandAppleFilled size={16} aria-hidden="true" />
+                    {t("store.download")}
+                  </Link>
+                </>
+              )}
+              {legacyUrl && (
+                <a className="text-sm hover:underline" href={legacyUrl}>
+                  {t("store.open", { app: app.name })}
+                </a>
+              )}
+              {template && (
+                <Link className="text-sm hover:underline" to={template}>
+                  {t("store.view")}
+                </Link>
+              )}
+            </div>
+          )}
           {shots.length > 0 && (
             <div
               className={
