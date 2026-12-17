@@ -34,7 +34,7 @@ style.imagery; // image direction for the selected imagery role
 
 تربط `designGuides` كل قيمة من `guideIdSchema` بإرشادات موجزة لذلك الموضوع، مثل `charts` أو `mobile` أو `interaction`. لا يذكر النص أي أدوات خاصة بالمنتج. يمكن للمضيف الذي يملك أدواته الخاصة لأحد المدخلات، مثل إرشادات `edit` و`multi-screen` في Design، نشر `designGuides` بصيغة spread واستبدال تلك المدخلات.
 
-تعيد `experimentDirection(planningStep?)` تعليمات Diverge لطلب إنشاء واحد. و`planningStep` نص اختياري يسمّي استدعاء التخطيط الخاص بالمضيف ويُدرَج قبل الجملة التي تملأ `direction` و`outline`.
+تعيد `experimentDirection(planningStep?)` تعليمات Diverge لطلب إنشاء واحد. و`planningStep` نص اختياري يسمّي استدعاء التخطيط الخاص بالمضيف ويُدرَج قبل الجملة التي تملأ `direction` و`outline`. وتعيد `plannedExperimentDirection()` النص نفسه لنتيجة استدعاء التخطيط ذاته، من دون الجملة التي تملأ `direction` و`outline`.
 
 ## فحوص العرض
 

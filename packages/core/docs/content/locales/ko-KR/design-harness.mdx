@@ -34,7 +34,7 @@ style.imagery; // image direction for the selected imagery role
 
 `designGuides`는 `guideIdSchema`의 각 값을 `charts`, `mobile`, `interaction` 같은 해당 주제의 짧은 안내에 대응시킵니다. 이 텍스트에는 제품 도구 이름이 들어 있지 않습니다. 어떤 항목에 대해 자체 도구를 가진 호스트(예: Design의 `edit` 및 `multi-screen` 안내)는 `designGuides`를 펼쳐서 해당 항목을 교체할 수 있습니다.
 
-`experimentDirection(planningStep?)`는 하나의 생성 요청에 대한 Diverge 지침을 반환합니다. `planningStep`은 호스트의 계획 호출을 지칭하는 선택적 텍스트이며, `direction`과 `outline`을 채우는 문장 앞에 삽입됩니다.
+`experimentDirection(planningStep?)`는 하나의 생성 요청에 대한 Diverge 지침을 반환합니다. `planningStep`은 호스트의 계획 호출을 지칭하는 선택적 텍스트이며, `direction`과 `outline`을 채우는 문장 앞에 삽입됩니다. `plannedExperimentDirection()`은 계획 호출 자체의 결과에 같은 텍스트를 반환하되, `direction`과 `outline`을 채우는 문장은 제외합니다.
 
 ## 렌더링 검사
 

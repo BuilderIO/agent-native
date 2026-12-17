@@ -130,6 +130,7 @@ import {
   createMcpSkillCatalog,
   filterAuthorizedMcpSkills,
   resolveConfiguredMcpSkills,
+  withMcpSkillsPointer,
   type McpSkillAuthContext,
   type McpSkillCatalog,
   type McpSkillConfig,
@@ -4169,19 +4170,22 @@ export async function createMCPServerForRequest(
     configuredSkills.length > 0 &&
     hasEligibleMcpSkillsIdentity(effectiveIdentity);
   const server = new Server(mcpServerInfo(config, requestMeta), {
-    instructions: directoryCatalog
-      ? config.directoryProfile?.instructions
-      : scriptCatalog
-        ? mcpScriptInstructions({ writes: scriptWrites })
-        : withMcpScriptCatalogPointer(
-            agentNativeMcpInstructions(
-              config.instructions,
-              servedKeyToolNames,
-              TOOL_SEARCH_TOOL_NAME in advertisedActions &&
-                isAdvertisable(TOOL_SEARCH_TOOL_NAME),
+    instructions: withMcpSkillsPointer(
+      directoryCatalog
+        ? config.directoryProfile?.instructions
+        : scriptCatalog
+          ? mcpScriptInstructions({ writes: scriptWrites })
+          : withMcpScriptCatalogPointer(
+              agentNativeMcpInstructions(
+                config.instructions,
+                servedKeyToolNames,
+                TOOL_SEARCH_TOOL_NAME in advertisedActions &&
+                  isAdvertisable(TOOL_SEARCH_TOOL_NAME),
+              ),
+              pointedScriptCatalog,
             ),
-            pointedScriptCatalog,
-          ),
+      servesSkills ? configuredSkills : [],
+    ),
     capabilities: {
       tools: {},
       ...(supportsMcpApps || servesSkills
