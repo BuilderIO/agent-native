@@ -41,6 +41,7 @@ export default defineAction({
         width: z.number(),
         // null when file storage is not configured.
         url: z.string().nullable(),
+        uploadError: z.string().optional(),
       }),
     ),
     _agentImages: z.array(
@@ -58,13 +59,22 @@ export default defineAction({
     const ownerEmail = getRequestUserEmail();
     const screenshots = await Promise.all(
       result.images.map(async (image) => {
-        const uploaded = await uploadFile({
-          data: Buffer.from(image.data, "base64"),
-          mimeType: image.mediaType,
-          filename: `design-${designId}-app-${image.width}.${image.mediaType.split("/")[1] ?? "png"}`,
-          ...(ownerEmail ? { ownerEmail } : {}),
-        });
-        return { width: image.width, url: uploaded?.url ?? null };
+        try {
+          const uploaded = await uploadFile({
+            data: Buffer.from(image.data, "base64"),
+            mimeType: image.mediaType,
+            filename: `design-${designId}-app-${image.width}.${image.mediaType.split("/")[1] ?? "png"}`,
+            ...(ownerEmail ? { ownerEmail } : {}),
+          });
+          return { width: image.width, url: uploaded?.url ?? null };
+        } catch (error) {
+          // The agent still sees the images inline; only the saved copy is lost.
+          return {
+            width: image.width,
+            url: null,
+            uploadError: error instanceof Error ? error.message : String(error),
+          };
+        }
       }),
     );
     return {
