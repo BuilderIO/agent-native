@@ -219,6 +219,25 @@ describe("interact capture bridge", () => {
     await page.close();
   });
 
+  it("waits for a still-loading app to render before copying its page", async () => {
+    const page = await browser.newPage();
+    const frame = await openInteractFrame(page);
+    await waitForMessage(page, INTERACT_READY);
+    await frame.evaluate(() => {
+      document.body.innerHTML =
+        '<div role="status" aria-label="Loading application">Loading</div>';
+      setTimeout(() => {
+        document.body.innerHTML = "<main>Snow report</main>";
+      }, 400);
+    });
+    await post(page, { type: INTERACT_CAPTURE, requestId: 10, mode: "page" });
+    const result = await waitForMessage(page, INTERACT_CAPTURE_RESULT);
+    expect(result).toMatchObject({ requestId: 10, ok: true });
+    expect(String(result.html)).toContain("Snow report");
+    expect(String(result.html)).not.toContain("Loading application");
+    await page.close();
+  });
+
   it("leaves the app's empty toast region out of a copy", async () => {
     const page = await browser.newPage();
     const frame = await openInteractFrame(page);

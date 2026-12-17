@@ -2142,6 +2142,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
     var MAX_CHAIN = 64;
     var INLINE_RESOURCE_BUDGET_BYTES = 5e6;
     var SOURCE_MAP_WAIT_MS = 3e3;
+    var PAGE_SETTLE_WAIT_MS = 8e3;
     var STATE_PARAM = "an-state";
     var selecting = false;
     var altPickOn = false;
@@ -2959,6 +2960,19 @@ export const interactCaptureBridgeScript: string = `"use strict";
         width: window.innerWidth
       };
     }
+    function pageIsLoading() {
+      return document.readyState !== "complete" || document.querySelector(
+        '[aria-busy="true"], [role="status"][aria-label*="loading" i]'
+      ) !== null;
+    }
+    async function waitForPageToSettle() {
+      var deadline = Date.now() + PAGE_SETTLE_WAIT_MS;
+      while (pageIsLoading() && Date.now() < deadline) {
+        await new Promise(function(resolve) {
+          setTimeout(resolve, 200);
+        });
+      }
+    }
     async function capture(requestId, mode, inlineResources, withCodeLocations) {
       if (capturing) {
         captureFailure(requestId, "busy");
@@ -2971,6 +2985,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
       }
       capturing = true;
       try {
+        if (mode === "page") await waitForPageToSettle();
         var snapshot;
         var partRect = null;
         var partNodeId = "";

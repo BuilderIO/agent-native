@@ -71,6 +71,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   var MAX_CHAIN = 64;
   var INLINE_RESOURCE_BUDGET_BYTES = 5_000_000;
   var SOURCE_MAP_WAIT_MS = 3_000;
+  var PAGE_SETTLE_WAIT_MS = 8_000;
   var STATE_PARAM = "an-state";
 
   var selecting = false;
@@ -1045,6 +1046,24 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     };
   }
 
+  function pageIsLoading(): boolean {
+    return (
+      document.readyState !== "complete" ||
+      document.querySelector(
+        '[aria-busy="true"], [role="status"][aria-label*="loading" i]',
+      ) !== null
+    );
+  }
+
+  async function waitForPageToSettle(): Promise<void> {
+    var deadline = Date.now() + PAGE_SETTLE_WAIT_MS;
+    while (pageIsLoading() && Date.now() < deadline) {
+      await new Promise(function (resolve) {
+        setTimeout(resolve, 200);
+      });
+    }
+  }
+
   async function capture(
     requestId: number,
     mode: unknown,
@@ -1062,6 +1081,8 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     }
     capturing = true;
     try {
+      // The bridge reports ready before the app renders; copying then saves its loading screen.
+      if (mode === "page") await waitForPageToSettle();
       var snapshot: RuntimeLayerSnapshot;
       var partRect: DOMRect | null = null;
       var partNodeId = "";
