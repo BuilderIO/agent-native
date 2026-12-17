@@ -149,13 +149,19 @@ it.each([true, false])(
   },
 );
 
-it.each(["excalidraw-slides", "photocraft-darkroom", "excalidraw-code-window"])(
-  "opens only the named mod in Desktop for %s",
-  (mod) => {
+it.each([
+  ["excalidraw-slides", "excalidraw"],
+  ["photocraft-darkroom", "photocraft"],
+  ["excalidraw-code-window", "excalidraw"],
+])(
+  "shows and opens the named mod %s even with stale catalog filters",
+  (mod, app) => {
     render(
       <MemoryRouter
         initialEntries={[
-          "/apps/?tab=mods&mod=" + mod + "&install=true&app=mail&preview=store",
+          "/apps/?tab=mods&mod=" +
+            mod +
+            "&install=true&app=mail&q=stale&preview=store",
         ]}
       >
         <StoreApps />
@@ -166,6 +172,14 @@ it.each(["excalidraw-slides", "photocraft-darkroom", "excalidraw-code-window"])(
         .getByRole("link", { name: "store.openInApp" })
         .getAttribute("href"),
     ).toBe("agentnative-app://store/mod/" + mod);
+    expect((screen.getByRole("combobox") as HTMLSelectElement).value).toBe(app);
+    expect(screen.queryByText(/stale/)).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "store.seeAllMods" }));
+    expect(
+      screen
+        .getByRole("link", { name: "store.openInApp" })
+        .getAttribute("href"),
+    ).toBe("agentnative-app://store/?tab=mods");
   },
 );
 

@@ -108,9 +108,10 @@ export function ModsBrowser() {
   const copy = useModCopy();
   const appName = copy.appName;
   const [params, setParams] = useSearchParams();
-  const query = params.get("q") ?? "";
   const selected = mods.find((mod) => mod.id === params.get("mod"));
-  const appId = modAppIds.find((id) => id === params.get("app")) ?? "all";
+  const query = selected ? "" : (params.get("q") ?? "");
+  const appId =
+    selected?.app ?? modAppIds.find((id) => id === params.get("app")) ?? "all";
   function setAppId(id: string) {
     const next = new URLSearchParams(params);
     next.delete("mod");
