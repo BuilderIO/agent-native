@@ -129,7 +129,8 @@ screen to see it land.
 
 ### Container tools
 
-When the `container-*` tools are present (the environment turned them on),
+When your context has the CONTAINER TOOLS instructions (a per-user flag turned
+them on),
 make code changes yourself in the app's branch container instead of sending
 prompts to Builder: `container-read`, `container-edit`, `container-write`,
 `container-bash` (search with grep, rg or find through it),
@@ -140,7 +141,8 @@ container with `container-commit` and a one-line summary; if it reports
 applied the same way; pass its revision as `visualEditRevision` to
 `container-commit`. `send-builder-message` then only takes `firstPrompt: true`,
 except on designs that use the Studio key, where container tools refuse and
-the Builder hand-off stays.
+the Builder hand-off stays. Without those instructions, or if a container tool
+says they are off, use `send-builder-message` as usual.
 
 ## Adding More Routes As Screens
 

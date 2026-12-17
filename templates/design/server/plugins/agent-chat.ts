@@ -154,7 +154,6 @@ const INITIAL_TOOL_NAMES = [
   "navigate",
 ];
 
-const containerToolsEnabled = isContainerToolsEnabled();
 const containerToolNames = new Set<string>(CONTAINER_TOOL_NAMES);
 
 const DESIGN_EDIT_TOOLS = new Set([
@@ -314,25 +313,31 @@ export default createAgentChatPlugin({
   appId: "design",
   onAgentTurnStart: autosaveDesignBeforeAgentTurn,
   onAgentTurnComplete: autosaveDesignAfterAgentTurn,
-  resolveActionSurface: resolveReviewAgentActionSurface,
+  resolveActionSurface: async (details) => {
+    const surface = await resolveReviewAgentActionSurface(details);
+    if ("allowedActionNames" in surface || (await isContainerToolsEnabled())) {
+      return surface;
+    }
+    return {
+      allowedActionNames: details.availableActionNames.filter(
+        (name) => !containerToolNames.has(name),
+      ),
+    };
+  },
   onAgentRunComplete: finalizeReviewAgentRun,
   prepareRequest: () => {
     applyDesignFirstPromptIntakePolicy();
   },
-  extraContext: () =>
+  extraContext: async () =>
     [
       designFirstPromptIntakeInstructions(),
-      containerToolsEnabled ? CONTAINER_TOOLS_INSTRUCTIONS : null,
+      (await isContainerToolsEnabled()) ? CONTAINER_TOOLS_INSTRUCTIONS : null,
     ]
       .filter(Boolean)
       .join("\n\n") || null,
   actions: guardRepromptActionRegistry(
     guardDesignFirstPromptActions(
-      Object.fromEntries(
-        Object.entries(loadActionsFromStaticRegistry(actionsRegistry)).filter(
-          ([name]) => containerToolsEnabled || !containerToolNames.has(name),
-        ),
-      ),
+      loadActionsFromStaticRegistry(actionsRegistry),
     ),
   ),
   initialToolNames: INITIAL_TOOL_NAMES,
