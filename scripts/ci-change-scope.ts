@@ -1295,6 +1295,9 @@ export function scriptTestsForPaths(
 }
 
 const STORYBOOK_TEST_PREFIXES = [
+  "templates/design/app/components/design/edit-panel/",
+  "templates/design/app/components/design/inspector/",
+  "templates/design/storybook/",
   "packages/design-system/",
   "packages/design-system-react/",
   "packages/toolkit/src/",
@@ -1303,6 +1306,10 @@ const STORYBOOK_TEST_PREFIXES = [
 ] as const;
 
 const STORYBOOK_TEST_FILES = new Set([
+  "templates/design/app/components/design/EditPanel.tsx",
+  "templates/design/app/global.css",
+  "templates/design/app/i18n/en-US.ts",
+  "templates/design/shared/layout-model.ts",
   "packages/toolkit/vitest.storybook.config.ts",
   "packages/toolkit/package.json",
   ".github/workflows/storybook-tests.yml",

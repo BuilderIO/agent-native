@@ -674,9 +674,9 @@
     "prepublishOnly": "npm run build",
     "typecheck": "tsgo --noEmit",
     "typecheck:spec": "tsgo -p tsconfig.spec.json",
-    "storybook": "storybook dev --port 6006 --no-open",
-    "storybook:build": "storybook build --output-dir ../../.tmp/storybook-static",
-    "test:storybook": "vitest run --config vitest.storybook.config.ts",
+    "storybook": "pnpm --filter design codegen:bridge && storybook dev --port 6006 --no-open",
+    "storybook:build": "pnpm --filter design codegen:bridge && storybook build --output-dir ../../.tmp/storybook-static",
+    "test:storybook": "pnpm --filter design codegen:bridge && vitest run --config vitest.storybook.config.ts",
     "test": "vitest --run --dir src --passWithNoTests"
   },
   "dependencies": {
