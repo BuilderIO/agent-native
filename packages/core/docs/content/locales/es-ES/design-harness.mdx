@@ -34,7 +34,7 @@ Los esquemas de planificación y de estilo se exportan para usarse como esquemas
 
 `designGuides` asigna a cada valor de `guideIdSchema` una breve guía sobre ese tema, como `charts`, `mobile` o `interaction`. El texto no nombra herramientas del producto. Un host con herramientas propias para una entrada, como la guía `edit` y `multi-screen` de Design, puede extender `designGuides` con spread y reemplazar esas entradas.
 
-`experimentDirection(planningStep?)` devuelve las instrucciones de Diverge para una solicitud de creación. `planningStep` es texto opcional que nombra la llamada de planificación del host y se inserta antes de la frase que rellena su `direction` y `outline`.
+`experimentDirection(planningStep?)` devuelve las instrucciones de Diverge para una solicitud de creación. `planningStep` es texto opcional que nombra la llamada de planificación del host y se inserta antes de la frase que rellena su `direction` y `outline`. `plannedExperimentDirection()` devuelve el mismo texto para el resultado de la propia llamada de planificación, sin la frase que rellena `direction` y `outline`.
 
 ## Comprobaciones de renderizado
 
