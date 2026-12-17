@@ -138,7 +138,9 @@ project's own instructions; follow them. End every turn that touched the
 container with `container-commit` and a one-line summary; if it reports
 `failed`, fix the reason and commit again. A pending visual-edit handoff is
 applied the same way; pass its revision as `visualEditRevision` to
-`container-commit`. `send-builder-message` then only takes `firstPrompt: true`.
+`container-commit`. `send-builder-message` then only takes `firstPrompt: true`,
+except on designs that use the Studio key, where container tools refuse and
+the Builder hand-off stays.
 
 ## Adding More Routes As Screens
 

@@ -11,6 +11,7 @@ import { nanoid } from "nanoid";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { getAnStudioOwner } from "../server/lib/an-studio.js";
 import { runFusionAgent } from "../server/lib/app-runs.js";
 import { isContainerToolsEnabled } from "../server/lib/container-tools.js";
 import { sendPendingFirstPrompt } from "../server/lib/create-design-app-project.js";
@@ -75,7 +76,12 @@ export default defineAction({
       });
     }
 
-    if (!firstPrompt && isContainerToolsEnabled() && !isOutsideAgentCall(ctx)) {
+    if (
+      !firstPrompt &&
+      isContainerToolsEnabled() &&
+      !isOutsideAgentCall(ctx) &&
+      !(await getAnStudioOwner(designId))
+    ) {
       fail(
         "Make this change yourself with container-read, container-edit, container-write and container-bash, then call container-commit.",
         { errorCode: "use_container_tools", statusCode: 409 },

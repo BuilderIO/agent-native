@@ -13,6 +13,7 @@ import { z } from "zod";
 
 import { readFusionApp } from "../../shared/full-app.js";
 import { schema } from "../db/index.js";
+import { getAnStudioOwner } from "./an-studio.js";
 import { markRunFinished } from "./app-runs.js";
 
 const containerToolsConfigSchema = z.object({
@@ -51,7 +52,7 @@ export function isContainerToolsEnabled(): boolean {
 }
 
 export const CONTAINER_TOOLS_INSTRUCTIONS =
-  "CONTAINER TOOLS: on a Builder app design (it has a fusionApp), change the app's code yourself with container-read, container-write, container-edit and container-bash (run grep, rg or find through container-bash to search; load these tools with tool-search first), check it with container-screenshot and container-logs, and end every turn that touched the container with container-commit and a one-line summary. If container-commit reports a failure, fix it and call container-commit again. Wherever an instruction or tool result says to send a prompt to send-builder-message or to delegate a change to Builder, make that change yourself with these tools instead. For a pending visual-edit handoff, pass its revision as visualEditRevision to container-commit. send-builder-message is only for firstPrompt: true.";
+  "CONTAINER TOOLS: on a Builder app design (it has a fusionApp), change the app's code yourself with container-read, container-write, container-edit and container-bash (run grep, rg or find through container-bash to search; load these tools with tool-search first), check it with container-screenshot and container-logs, and end every turn that touched the container with container-commit and a one-line summary. If container-commit reports a failure, fix it and call container-commit again. Wherever an instruction or tool result says to send a prompt to send-builder-message or to delegate a change to Builder, make that change yourself with these tools instead. For a pending visual-edit handoff, pass its revision as visualEditRevision to container-commit. send-builder-message is only for firstPrompt: true, or when a container tool says the design uses the Studio key.";
 
 export const toolResultSchema = z.object({
   isError: z.boolean(),
@@ -104,6 +105,13 @@ async function requireBranch(designId: string) {
       errorCode: "builder_app_missing",
       statusCode: 412,
     });
+  }
+  // The tool-session route only accepts a user sign-in, never the Studio key.
+  if (await getAnStudioOwner(designId)) {
+    fail(
+      "This design's app uses the Studio key. Use send-builder-message instead.",
+      { errorCode: "studio_owned_design", statusCode: 412 },
+    );
   }
   const email = getRequestUserEmail();
   if (!email) {
