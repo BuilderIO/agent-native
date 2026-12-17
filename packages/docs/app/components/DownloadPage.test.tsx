@@ -283,11 +283,12 @@ describe("DownloadPage", () => {
       const [path, options] = lastCall;
       expect(path).toBe("/_agent-native/builder/branch-waitlist");
       expect(options.method).toBe("POST");
-      expect(JSON.parse(options.body)).toMatchObject({
+      const body = JSON.parse(options.body);
+      expect(body).toMatchObject({
         email: "reader@example.com",
         source: "desktop_" + platform.toLowerCase() + "_waitlist",
-        template: "desktop-" + platform.toLowerCase(),
       });
+      expect(body).not.toHaveProperty("template");
       await screen.findByText("You're on the waitlist.");
       expect(screen.queryByRole("textbox")).toBeNull();
       fireEvent.click(trigger);
