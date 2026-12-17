@@ -7,9 +7,24 @@ import type { ModAppId } from "./store-mods-data";
 // original T3 mods keep their existing store.sidebarMod and store.pickerMod
 // summaries so translated locales stay intact.
 const names: Record<string, string> = {
+  "photocraft-agent-mentions": "Agent mentions",
+  "figcraft-agent-mentions": "Agent mentions",
+  "appflowy-assistant": "Ask an assistant",
+  "figcraft-original-tabs": "Original tabs",
+  "photocraft-comments": "Layer comments",
+  "photocraft-darkroom": "Darkroom Layout",
+  "opencode-review": "Review progress",
+  "posthog-dense": "Dense dashboards",
+  "last-project": "New Chat in Last Project",
+  inbox: "Inbox",
+  "excalidraw-dark": "Fixed Dark Mode",
+  "excalidraw-slides": "Slides sidebar",
+  "dbeaver-assistant": "Ask an assistant about SQL",
+  "super-productivity-focus3": "Daily Focus 3",
+  "super-productivity-freshstart": "Overdue Fresh Start",
+  "super-productivity-alltasks": "All Tasks",
   "simple-sidebar": "Simple Sidebar",
   "browser-element-picker": "Browser Element Picker",
-  inbox: "Inbox",
   "local-assistant-mentions": "Assistant Mentions",
   "calendar-focus-blocks": "Focus Blocks",
   "calendar-meeting-briefs": "Pre-Meeting Briefs",
@@ -19,12 +34,9 @@ const names: Record<string, string> = {
   "mail-split-pane": "Split Reading Pane",
   "mail-compose-dock": "Docked Compose",
   "mail-unanswered-questions": "Unanswered Questions",
-  "slack-priority-feed": "Priority Feed",
-  "slack-new-replies": "Reply Catch-up",
-  "tasks-meeting-follow-ups": "Meeting Follow-ups",
   "merge-review-draft-tray": "Review Draft Tray",
   "content-promise-checklist": "Reviewed Promise Checklist",
-  "figcraft-classic-tools": "Classic Layout",
+  "figcraft-classic-tools": "Classic UI",
   "photocraft-history-wipe": "History Wipe",
   "pdfcraft-compare-ocr": "Compare OCR",
   "hyperframes-linked-narration": "Linked Narration",
@@ -33,7 +45,25 @@ const names: Record<string, string> = {
 };
 
 const summaries: Record<string, string> = {
-  inbox: "See chats waiting on you.",
+  "photocraft-agent-mentions": "Tag Claude or Codex in a comment.",
+  "figcraft-agent-mentions": "Tag Claude or Codex in a comment.",
+  "appflowy-assistant": "Ask about selected text on a page.",
+  "figcraft-original-tabs": "Open each design file in its own tab.",
+  "photocraft-comments": "Leave a note on the selected layer.",
+  "photocraft-darkroom":
+    "Edit photos edge to edge with the controls tucked away.",
+  "opencode-review": "Mark a file reviewed and jump to the next diff.",
+  "posthog-dense": "Fit more charts on each dashboard.",
+  "last-project": "Press ⌘N to start a chat in your current or last project.",
+  inbox: "Find chats that need a response.",
+  "excalidraw-dark": "Keep ink and photo colors true.",
+  "excalidraw-slides": "Sort slides left to right.",
+  "dbeaver-assistant": "Ask about selected SQL without running it.",
+  "super-productivity-focus3":
+    "Pin three tasks for today and fold the rest away.",
+  "super-productivity-freshstart":
+    "Reschedule overdue tasks without moving deadlines.",
+  "super-productivity-alltasks": "Search tasks across all your projects.",
   "local-assistant-mentions":
     "Tag a named desktop assistant in a Docs comment or Team Chat thread.",
   "calendar-focus-blocks":
@@ -50,16 +80,11 @@ const summaries: Record<string, string> = {
   "mail-compose-dock": "Keep your inbox in view while writing a new message.",
   "mail-unanswered-questions":
     "Check every question in a message before you reply.",
-  "slack-priority-feed": "Sort unread team activity by importance.",
-  "slack-new-replies":
-    "Compare new replies with your unsent draft and add a sentence you can undo.",
-  "tasks-meeting-follow-ups":
-    "Review agent-proposed tasks and edits from meetings before applying them.",
   "merge-review-draft-tray": "Keep your pending review comments in one tray.",
   "content-promise-checklist":
     "Find promises in your own note, jump to each one, and add a checklist.",
   "figcraft-classic-tools":
-    "Move labeled tools above the canvas with flyouts that open below.",
+    "Dock tools across the top, with Layers on the left and Design on the right.",
   "photocraft-history-wipe":
     "Drag a divider to compare the canvas with a pinned history state.",
   "pdfcraft-compare-ocr":
@@ -92,6 +117,11 @@ const appNames: Record<Exclude<ModAppId, "t3">, string> = {
   excalidraw: "Excalidraw",
   squoosh: "Squoosh",
   hyperframes: "HyperFrames",
+  appflowy: "AppFlowy",
+  dbeaver: "DBeaver",
+  posthog: "PostHog",
+  opencode: "OpenCode",
+  "super-productivity": "Super Productivity",
 };
 
 export function useModCopy() {
