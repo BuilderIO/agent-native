@@ -37,6 +37,8 @@ const frFR = {
     stars: "Étoiles GitHub",
     name: "Nom",
     productivity: "Productivité",
+    documents: "Documents et notes",
+    utilities: "Navigateurs et utilitaires",
     develop: "Développement",
     modsShelf: "Mods gratuits",
     title: "Des applis qui s’adaptent à vous.",

@@ -37,6 +37,8 @@ const zhCN = {
     stars: "GitHub 星标",
     name: "名称",
     productivity: "效率",
+    documents: "文档和笔记",
+    utilities: "浏览器和实用工具",
     develop: "开发工具",
     modsShelf: "免费模组",
     title: "为每个人量身定制的应用。",

@@ -58,7 +58,7 @@ it("shows each app once and accepts a localized category in search", () => {
   });
   expect(links()).toContain("/fr-fr/apps/store/t3/");
   expect(links()).toContain("/fr-fr/apps/store/opencode/");
-  expect(links()).toContain("/fr-fr/apps/store/drawdb/");
+  expect(links()).toContain("/fr-fr/apps/store/plannotator/");
   expect(links()).not.toContain("/fr-fr/apps/store/mail/");
   for (const [provider, id] of [
     ["Gmail", "mail"],
@@ -190,7 +190,7 @@ it("leads Discover with apps and links directly into a category", () => {
   const button = screen.getAllByRole("button", { name: "store.seeAll" }).at(0);
   if (!button) throw new Error("Missing category link");
   fireEvent.click(button);
-  expect(container.querySelector('[href*="/store/appflowy/"]')).toBeTruthy();
+  expect(container.querySelector('[href*="/store/super-productivity/"]')).toBeTruthy();
   expect(container.querySelector('[href*="/store/photocraft/"]')).toBeNull();
 });
 

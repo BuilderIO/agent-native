@@ -35,6 +35,8 @@ const enUS = {
     stars: "GitHub stars",
     name: "Name",
     productivity: "Productivity",
+    documents: "Documents and notes",
+    utilities: "Browsers and utilities",
     develop: "Developer tools",
     modsShelf: "Free mods",
     title: "Apps that adapt to every person.",

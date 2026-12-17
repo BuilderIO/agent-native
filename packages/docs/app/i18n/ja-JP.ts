@@ -37,6 +37,8 @@ const jaJP = {
     stars: "GitHubスター数",
     name: "名前",
     productivity: "仕事効率化",
+    documents: "ドキュメントとメモ",
+    utilities: "ブラウザとユーティリティ",
     develop: "開発ツール",
     modsShelf: "無料のMod",
     title: "一人ひとりに合わせて変わるアプリ。",

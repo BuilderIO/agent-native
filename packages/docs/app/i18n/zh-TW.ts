@@ -35,6 +35,8 @@ const messages = {
     stars: "GitHub 星號",
     name: "名稱",
     productivity: "生產力",
+    documents: "文件和筆記",
+    utilities: "瀏覽器與公用程式",
     develop: "開發工具",
     modsShelf: "免費模組",
     title: "為每個人量身打造的應用程式。",

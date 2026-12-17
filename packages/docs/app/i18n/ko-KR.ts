@@ -37,6 +37,8 @@ const koKR = {
     stars: "GitHub 스타",
     name: "이름",
     productivity: "생산성",
+    documents: "문서와 메모",
+    utilities: "브라우저 및 유틸리티",
     develop: "개발 도구",
     modsShelf: "무료 모드",
     title: "나에게 맞춰지는 앱.",

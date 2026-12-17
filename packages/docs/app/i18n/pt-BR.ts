@@ -37,6 +37,8 @@ const ptBR = {
     stars: "Estrelas no GitHub",
     name: "Nome",
     productivity: "Produtividade",
+    documents: "Documentos e notas",
+    utilities: "Navegadores e utilitários",
     develop: "Desenvolvimento",
     modsShelf: "Mods grátis",
     title: "Apps que se adaptam a você.",

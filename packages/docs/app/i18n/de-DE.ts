@@ -37,6 +37,8 @@ const deDE = {
     stars: "GitHub-Sterne",
     name: "Name",
     productivity: "Produktivität",
+    documents: "Dokumente und Notizen",
+    utilities: "Browser und Hilfsprogramme",
     develop: "Entwicklertools",
     modsShelf: "Kostenlose Mods",
     title: "Apps, die sich dir anpassen.",

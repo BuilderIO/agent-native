@@ -37,6 +37,8 @@ const hiIN = {
     stars: "GitHub स्टार",
     name: "नाम",
     productivity: "उत्पादकता",
+    documents: "दस्तावेज़ और नोट्स",
+    utilities: "ब्राउज़र और उपयोगिताएँ",
     develop: "डेवलपर टूल",
     modsShelf: "मुफ़्त मॉड",
     title: "ऐप जो आपके हिसाब से बदलें।",

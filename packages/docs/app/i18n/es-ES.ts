@@ -37,6 +37,8 @@ const esES = {
     stars: "Estrellas de GitHub",
     name: "Nombre",
     productivity: "Productividad",
+    documents: "Documentos y notas",
+    utilities: "Navegadores y utilidades",
     develop: "Desarrollo",
     modsShelf: "Mods gratis",
     title: "Apps que se adaptan a ti.",

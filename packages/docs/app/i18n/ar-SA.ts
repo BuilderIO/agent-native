@@ -37,6 +37,8 @@ const arSA = {
     stars: "نجوم GitHub",
     name: "الاسم",
     productivity: "الإنتاجية",
+    documents: "المستندات والملاحظات",
+    utilities: "المتصفحات والأدوات",
     develop: "أدوات التطوير",
     modsShelf: "تعديلات مجانية",
     title: "تطبيقات تتكيّف معك.",
