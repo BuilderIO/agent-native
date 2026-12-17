@@ -125,4 +125,4 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 For the unmodified hosted icons for Super Productivity, Pixelorama, Readest,
-marimo, drawDB, DBeaver, Memos, Syncthing, OpenClaw, Open WebUI and ComfyUI, see “Store screenshots and app icons” for sources and license terms. The Syncthing icon is original Agent Native artwork.
+marimo, drawDB, DBeaver, Memos, Syncthing, OpenClaw, Open WebUI and ComfyUI, see “Store screenshots and app icons” for sources and license terms. The Syncthing icon is original Agent-Native artwork.

@@ -53,32 +53,32 @@ https://github.com/blender/blender/blob/65e671d5b7e7198bdb40477437bfc4c13d74ef59
 Memos (MIT), copyright (c) 2025 Memos. Memos is a trademark of its authors.
 The unmodified application icon identifies Memos and is web/public/android-chrome-192x192.png at release 26.11.3.
 https://github.com/usememos/memos/blob/26.11.3/web/public/android-chrome-192x192.png
-Agent Native downloads and runs the published release binary unchanged: https://github.com/usememos/memos/releases/tag/26.11.3
+Agent-Native downloads and runs the published release binary unchanged: https://github.com/usememos/memos/releases/tag/26.11.3
 The MIT license text appears below under "Memos".
 
 OpenClaw (MIT), copyright (c) 2026 OpenClaw Foundation. OpenClaw is a trademark of OpenClaw Foundation.
 The unmodified application icon identifies OpenClaw and is ui/public/apple-touch-icon.png at release v2026.12.13 (f3484c090a2a9d18b6ab08360751fb5777898882).
 https://github.com/openclaw/openclaw/blob/v2026.12.13/ui/public/apple-touch-icon.png
-Agent Native downloads and runs the published release runtime unchanged: https://github.com/openclaw/openclaw/releases/tag/v2026.12.13
+Agent-Native downloads and runs the published release runtime unchanged: https://github.com/openclaw/openclaw/releases/tag/v2026.12.13
 The MIT license text appears below under "OpenClaw".
 Open WebUI (Open WebUI License), copyright (c) 2023- Open WebUI Inc. Open WebUI is a trademark of its authors.
 The unmodified application icon identifies Open WebUI and is static/static/web-app-manifest-512x512.png at v0.14.0.
 https://github.com/open-webui/open-webui/blob/v0.14.0/static/static/web-app-manifest-512x512.png
-The license keeps the Open WebUI name and logo in place wherever the software is distributed, and so does Agent Native.
-Agent Native downloads the published Open WebUI release and its pinned dependencies and runs them unchanged: https://github.com/open-webui/open-webui/releases/tag/v0.14.0
+The license keeps the Open WebUI name and logo in place wherever the software is distributed, and so does Agent-Native.
+Agent-Native downloads the published Open WebUI release and its pinned dependencies and runs them unchanged: https://github.com/open-webui/open-webui/releases/tag/v0.14.0
 The license text appears below under "Open WebUI".
 
 ComfyUI (GPL-3.0), copyright (c) ComfyUI contributors. ComfyUI is a trademark of its authors.
 The application icon is assets/images/comfy-logo-single.svg in the comfyui-frontend-package 1.61.21 wheel, from the ComfyUI frontend (GPL-3.0), used unmodified.
 https://github.com/Comfy-Org/ComfyUI_frontend
-Agent Native downloads the pinned ComfyUI source and its hash-locked packages, applies one small patch on your Mac that lets it listen on a private connection, and keeps its name and logo unchanged: https://github.com/Comfy-Org/ComfyUI/tree/4cd0211e433881c7b939b136c1286b103988e991
+Agent-Native downloads the pinned ComfyUI source and its hash-locked packages, applies one small patch on your Mac that lets it listen on a private connection, and keeps its name and logo unchanged: https://github.com/Comfy-Org/ComfyUI/tree/4cd0211e433881c7b939b136c1286b103988e991
 The GPL-3.0 license text appears below under "ComfyUI".
 
 DBeaver Community (Apache-2.0), copyright DBeaver Corp. and contributors. DBeaver is a trademark of DBeaver Corp.
 The unmodified application icon identifies DBeaver and is plugins/org.jkiss.dbeaver.ui.app.standalone/icons/dbeaver256.png.
 https://github.com/dbeaver/dbeaver/blob/152768e134fedc4c03c0a5c6e8181343e39a914b/plugins/org.jkiss.dbeaver.ui.app.standalone/icons/dbeaver256.png
 The Apache License, Version 2.0 text appears below under "HyperFrames, StackEdit and JSON Crack". DBeaver and its source are
-downloaded from upstream when the user asks for them and are not redistributed here. The Agent Native assistant bundle
+downloaded from upstream when the user asks for them and are not redistributed here. The Agent-Native assistant bundle
 for DBeaver is original work under this repository's MIT license.
 
 Zed (GPL-3.0-or-later / Apache-2.0), copyright Zed Industries, Inc. and contributors. Zed is a trademark of Zed Industries, Inc.
@@ -102,7 +102,7 @@ with synthetic field guide, exhibition launch and home studio tasks and before/a
 Copyright (c) 2018 Johannes Millan
 https://github.com/super-productivity/super-productivity/tree/6b023e11b87c2e5087950ac203eea941e4d79ade
 https://github.com/super-productivity/super-productivity/blob/201c1cbf9874533c44151bedfbff2e6f991bce27/build/icon.png
-Unofficial local build. Super Productivity is not affiliated with or endorsing Agent Native.
+Unofficial local build. Super Productivity is not affiliated with or endorsing Agent-Native.
 
 Pixelorama (MIT), original pixel landscape imported into the web editor
 Copyright (c) 2019-present Orama Interactive and contributors
@@ -131,7 +131,7 @@ Copyright (c) 2025 opencode
 https://opencode.ai/brand
 https://opencode.ai/brand/files/opencode-logo-light-square.png
 The logo identifies the listed software. No endorsement or trademark license is implied.
-Agent Native runs the OpenCode 2.5.1 release, source pinned at
+Agent-Native runs the OpenCode 2.5.1 release, source pinned at
 https://github.com/anomalyco/opencode/tree/d98c6c183c72d0f9aa66108721b2a27c04936df2
 
 Code OSS powered by coder/code-server (MIT), unmodified pwa-icon-maskable-192.png from v4.150.0
@@ -139,10 +139,10 @@ Copyright (c) 2019 Coder Technologies, Inc. and contributors
 https://github.com/coder/code-server/blob/v4.150.0/src/browser/media/pwa-icon-maskable-192.png
 The icon identifies the listed open-source software. No endorsement or trademark license is implied.
 Unofficial local edition; not affiliated with Microsoft Corporation or Coder Technologies, Inc.
-Agent Native runs the pinned coder/code-server v4.150.0 release with Open VSX extensions.
+Agent-Native runs the pinned coder/code-server v4.150.0 release with Open VSX extensions.
 
 Original examples
-Agent Native workspaces and mod comparisons use synthetic documents and QA data.
+Agent-Native workspaces and mod comparisons use synthetic documents and QA data.
 T3 guest and mod captures use a disposable workspace at base 38bf07b48706.
 Excalidraw shows an original diagram rendered with @excalidraw/excalidraw 0.17.6.
 HyperFrames Studio 0.10.42 shows local video projects.
@@ -1259,13 +1259,13 @@ Telegram is a trademark of its owner, and Skyline is not made or endorsed by Tel
 AppFlowy (AGPL-3.0) is a trademark of AppFlowy.IO. Its unmodified application icon, taken from the signed 0.15.3 release, identifies the app. https://github.com/AppFlowy-IO/AppFlowy
 Edited AppFlowy builds are labelled as modified. This listing is not made or endorsed by AppFlowy.
 
-Agent Native Git
-The tile icon is the rebranded icon of the Agent Native Git fork, unchanged. It ships in this repository as
+Agent-Native Git
+The tile icon is the rebranded icon of the Agent-Native Git fork, unchanged. It ships in this repository as
 app/static/logos/prod/icon-logo-legacy.icns inside agent-native/mods/github-desktop/002-rebrand-and-gates.patch,
 released under the MIT license of this repository. It does not use GitHub's logo or mascot.
 The card artwork (previews/agent-native-git.webp) is an original illustration made for this project under the same
 license. It shows abstract added and removed lines and a comment bubble, not a capture of the app.
-Agent Native Git is an unofficial fork of GitHub Desktop (MIT, https://github.com/desktop/desktop). It is not made or
+Agent-Native Git is an unofficial fork of GitHub Desktop (MIT, https://github.com/desktop/desktop). It is not made or
 endorsed by GitHub.
 
 Mailspring
@@ -1295,11 +1295,11 @@ Original artwork drawn for this listing. It does not use the PostHog logo or mas
 Univer Sheets icon
 Original artwork drawn for this listing. It does not use the Univer logo.
 
-Univer 1.6.3, the software Agent Native downloads and runs, and its modifiable source
+Univer 1.6.3, the software Agent-Native downloads and runs, and its modifiable source
 https://github.com/dream-num/univer/blob/fbd23961232b6704a14c4ff91ab567f20d89023e/LICENSE
 Apache License 2.0, Copyright 2023-present DreamNum Co., Ltd.
 
-OpenCode 2.5.1, the software Agent Native downloads and runs, and its modifiable source
+OpenCode 2.5.1, the software Agent-Native downloads and runs, and its modifiable source
 https://github.com/anomalyco/opencode/blob/d98c6c183c72d0f9aa66108721b2a27c04936df2/LICENSE
 MIT License
 
@@ -1323,7 +1323,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Memos 26.11.3, the software Agent Native downloads and runs
+Memos 26.11.3, the software Agent-Native downloads and runs
 https://github.com/usememos/memos/blob/26.11.3/LICENSE
 MIT License
 
@@ -1347,7 +1347,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-OpenClaw 2026.12.13, the software Agent Native downloads and runs
+OpenClaw 2026.12.13, the software Agent-Native downloads and runs
 https://github.com/openclaw/openclaw/blob/v2026.12.13/LICENSE
 MIT License
 
@@ -1372,13 +1372,13 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 Syncthing (MPL-2.0), copyright (c) the Syncthing Authors. Syncthing is a trademark of its authors.
-The Store icon is original Agent Native artwork (a folder with exchange arrows). It does not use the
+The Store icon is original Agent-Native artwork (a folder with exchange arrows). It does not use the
 Syncthing logo, which its maintainers ask commercial apps to avoid.
-Agent Native downloads and runs the published release binary unchanged: https://github.com/syncthing/syncthing/releases/tag/v2.2.0
+Agent-Native downloads and runs the published release binary unchanged: https://github.com/syncthing/syncthing/releases/tag/v2.2.0
 The Source Code Form of Syncthing is available at https://github.com/syncthing/syncthing/tree/v2.2.0 and its license text at
 https://github.com/syncthing/syncthing/blob/v2.2.0/LICENSE
 
-Open WebUI v0.14.0, the software Agent Native downloads and runs
+Open WebUI v0.14.0, the software Agent-Native downloads and runs
 https://github.com/open-webui/open-webui/blob/v0.14.0/LICENSE
 Open WebUI License
 
@@ -1432,7 +1432,7 @@ CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-ComfyUI v0.49.0 (commit 4cd0211e433881c7b939b136c1286b103988e991), the software Agent Native downloads and runs
+ComfyUI v0.49.0 (commit 4cd0211e433881c7b939b136c1286b103988e991), the software Agent-Native downloads and runs
 https://github.com/Comfy-Org/ComfyUI/blob/4cd0211e433881c7b939b136c1286b103988e991/LICENSE
                     GNU GENERAL PUBLIC LICENSE
                        Version 3, 29 June 2007

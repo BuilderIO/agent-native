@@ -63,6 +63,7 @@ describe("Store categories", () => {
       ).toBeLessThanOrEqual(2);
     }
   });
+  // oracle-change: Desktop parity lists marimo, readest, fontcraft, anicraft, stencilcraft and loopcraft in browsing
   it("lists every catalog group once and keeps legacy apps in browsing", () => {
     const expected = appGroups.flatMap((group) => [...group.ids]);
     expect(new Set(expected).size).toEqual(expected.length);

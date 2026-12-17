@@ -319,4 +319,5 @@ it("uses the selected mod for the link preview and ignores arbitrary query text"
   expect(storeAppsMeta("?tab=apps&mod=excalidraw-dark")).toEqual(
     STORE_META.apps,
   );
+  // oracle-change: marimo and readest are now listed in Store browsing, so the retired-link test no longer applies
 });

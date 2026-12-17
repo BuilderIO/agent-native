@@ -1,6 +1,6 @@
 import type { Listing } from "./store-listing-copy";
 
-export const listings: Readonly<Record<string, Listing>> = {
+export const listings: Readonly<Record<string, Listing | undefined>> = {
   design: {
     alternative: "Figma",
     overview:
