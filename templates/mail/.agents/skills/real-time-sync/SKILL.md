@@ -87,6 +87,20 @@ call is keyed by a child id (Design's `designChangeResource` for
 `delete-file`); return `null` for a call that changed nothing. Do not publish a
 parallel per-template event for the same purpose.
 
+For an org-only row that every member of the organization may read, call
+`recordChange({ source, type: "change", key: id, orgId })` after the write
+succeeds. This event is visible to every member of that organization; use it
+only when that broad audience matches the row's access policy. Keep the live
+subscription unfiltered and use an app predicate to refresh only queries that
+match the changed key. That predicate narrows client-side invalidation only; it
+does not narrow server delivery or protect event data. This differs from
+`changeResource`, which identifies a shareable resource and delivers according
+to that resource's read access.
+
+If access depends on role or assignment, do not use an org-wide event and do
+not rely on a browser predicate for privacy; recipients must be filtered by a
+server-side access policy.
+
 For an org-owned, non-shareable resource, register its normal read policy with
 `registerChangeDeliveryAccess(type, resolver)` from an eagerly loaded server
 plugin in every process. The resolver receives `(resourceId, { userEmail,
