@@ -8,7 +8,7 @@ import { DISABLED_SSR_CACHE_HEADERS } from "../shared/cache-control.js";
  * stripping `set-cookie` from the handler's own Response does not remove them.
  */
 export function stagedSetCookies(event: H3Event): string[] {
-  return event.res?.headers?.getSetCookie?.() ?? [];
+  return event.res.headers.getSetCookie();
 }
 
 /**

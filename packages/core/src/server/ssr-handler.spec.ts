@@ -78,6 +78,7 @@ function createEvent(pathname: string, method = "GET", init: RequestInit = {}) {
   return {
     url: new URL(url),
     req: new Request(url, { method, ...init }),
+    res: { headers: new Headers() },
   };
 }
 
@@ -634,7 +635,10 @@ describe("createH3SSRHandler", () => {
       setCookie(event, "an_session", "viewer-session-token", { path: "/" });
       return next();
     });
-    app.all("/**", createH3SSRHandler(() => ({})) as any);
+    app.all(
+      "/**",
+      createH3SSRHandler(() => ({})),
+    );
 
     const response = await app.fetch(new Request("http://example.test/fleet"));
 
