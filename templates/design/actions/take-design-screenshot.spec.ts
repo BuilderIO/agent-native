@@ -354,6 +354,39 @@ describe("screenshot image handoff", () => {
     expect(result.message).toContain("file_upload_failed");
   });
 
+  it("says the JPEG re-encode failed instead of calling the image too large", async () => {
+    const png = Buffer.alloc(1_600_000);
+    const screenshot = vi.fn(async (options: { type: string }) => {
+      if (options.type === "jpeg") throw new Error("encoder crashed");
+      return png;
+    });
+    mockBrowser(screenshot);
+
+    const result = await action.run(
+      { fileId: "file_1", widths: [600] },
+      { caller: "mcp", actionName: "take-design-screenshot" },
+    );
+
+    expect(result).not.toHaveProperty("_agentImages");
+    expect(result.message).toContain("re-encoding it as JPEG failed");
+    expect(result.message).not.toContain("too large");
+    expect(result.message).toContain("open its url to view it");
+  });
+
+  it.each(["a2a", "webmcp"] as const)(
+    "sends no inline image to %s, whose response path drops it",
+    async (caller) => {
+      mockBrowser(vi.fn().mockResolvedValue(Buffer.from("test png bytes")));
+
+      const result = await action.run(
+        { fileId: "file_1", widths: [600] },
+        { caller, actionName: "take-design-screenshot" },
+      );
+
+      expect(result).not.toHaveProperty("_agentImages");
+    },
+  );
+
   it("counts contrast pairs and broken images once for the page, not per width", async () => {
     const { page } = mockBrowser(vi.fn().mockResolvedValue(Buffer.from("png")));
     const pair = {

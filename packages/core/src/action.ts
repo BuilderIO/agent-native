@@ -106,7 +106,7 @@ import { ACTION_EXECUTION_FAILED_ERROR_CODE } from "./shared/action-error-codes.
 import type { AgentNativeActionKind } from "./shared/analytics-events.js";
 import { wrapRunWithActionTracking } from "./tracking/action-lifecycle.js";
 
-export { isAgentCaller, isOutsideAgentCall } from "./action-caller.js";
+export { isOutsideAgentCall } from "./action-caller.js";
 export {
   ACTION_RECEIPT_SCHEMA_VERSION,
   DOMAIN_EVENT_CONTENT_TYPE,

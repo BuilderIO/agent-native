@@ -1,4 +1,4 @@
-import { defineAction, fail, isAgentCaller } from "@agent-native/core/action";
+import { defineAction, fail } from "@agent-native/core/action";
 import {
   MAX_TOOL_RESULT_IMAGE_BASE64_CHARS,
   MAX_TOOL_RESULT_IMAGES,
@@ -146,6 +146,45 @@ async function liveContent(
       updatedAt: null,
     })
   ).content;
+}
+
+interface NotAttached {
+  screenshot: ScreenshotResult;
+  reason: "too_large" | "jpeg_failed";
+}
+
+function widthsOf(screenshots: ScreenshotResult[]): string {
+  return screenshots.map((s) => `${s.viewport.widthPx}px`).join(", ");
+}
+
+/** Tells the agent which screenshots it did not get inline or were not saved. */
+function describeUndelivered(
+  screenshots: ScreenshotResult[],
+  notAttached: NotAttached[],
+): string | undefined {
+  const sentences: string[] = [];
+  for (const reason of ["too_large", "jpeg_failed"] as const) {
+    const shots = notAttached
+      .filter((entry) => entry.reason === reason)
+      .map((entry) => entry.screenshot);
+    if (shots.length === 0) continue;
+    const why =
+      reason === "too_large"
+        ? "was too large to attach inline"
+        : "could not be attached inline because re-encoding it as JPEG failed";
+    const hint = shots.some((s) => s.url) ? "; open its url to view it" : "";
+    sentences.push(`The ${widthsOf(shots)} screenshot ${why}${hint}.`);
+  }
+  const codes = new Set(
+    screenshots.flatMap((s) => (s.uploadError ? [s.uploadError.code] : [])),
+  );
+  for (const code of codes) {
+    const shots = screenshots.filter((s) => s.uploadError?.code === code);
+    sentences.push(
+      `The ${widthsOf(shots)} screenshot was not saved (${code}), so it has no url.`,
+    );
+  }
+  return sentences.length > 0 ? sentences.join(" ") : undefined;
 }
 
 export default defineAction({
@@ -379,10 +418,13 @@ export default defineAction({
     // limit, so the agent's capture is 1x. export-png runs this action with its
     // own ctx and returns no inline image to the model: its file is for a
     // person, so it keeps the 2x export scale even when the agent asked.
+    // Only the in-app loop and the MCP server turn `_agentImages` into image
+    // blocks; A2A and WebMCP would get an unreadable note or raw base64.
     const exportingPng = ctx?.actionName === "export-png";
-    const forAgent = isAgentCaller(ctx) && !exportingPng;
+    const forAgent =
+      (ctx?.caller === "tool" || ctx?.caller === "mcp") && !exportingPng;
     const inlineAgentImages = new Map<ScreenshotResult, InlineAgentImage>();
-    const oversizeForAgent: number[] = [];
+    const notAttached: NotAttached[] = [];
 
     try {
       for (const viewport of viewports) {
@@ -500,29 +542,35 @@ export default defineAction({
           if (forAgent && inlineAgentImages.size < MAX_TOOL_RESULT_IMAGES) {
             const inline = await measure(
               "agent-image",
-              async (): Promise<InlineAgentImage | undefined> => {
+              async (): Promise<InlineAgentImage | NotAttached["reason"]> => {
                 if (png.byteLength <= MAX_INLINE_AGENT_IMAGE_BYTES) {
                   return {
                     data: png.toString("base64"),
                     mediaType: "image/png",
                   };
                 }
-                const jpeg = await page
-                  .screenshot({
+                let jpeg: Buffer;
+                try {
+                  jpeg = await page.screenshot({
                     type: "jpeg",
                     quality: 80,
                     fullPage: true,
                     timeout: 30_000,
-                  })
-                  .catch(() => undefined);
-                return jpeg && jpeg.byteLength <= MAX_INLINE_AGENT_IMAGE_BYTES
+                  });
+                } catch {
+                  return "jpeg_failed";
+                }
+                return jpeg.byteLength <= MAX_INLINE_AGENT_IMAGE_BYTES
                   ? { data: jpeg.toString("base64"), mediaType: "image/jpeg" }
-                  : undefined;
+                  : "too_large";
               },
               viewport.widthPx,
             );
-            if (inline) inlineAgentImages.set(screenshot, inline);
-            else oversizeForAgent.push(viewport.widthPx);
+            if (typeof inline === "string") {
+              notAttached.push({ screenshot, reason: inline });
+            } else {
+              inlineAgentImages.set(screenshot, inline);
+            }
           }
           if (
             screenshots.length === 1 &&
@@ -610,7 +658,7 @@ export default defineAction({
       "Review resource loading and console errors before judging the layout.",
     );
 
-    const notSaved = screenshots.filter((screenshot) => screenshot.uploadError);
+    const message = describeUndelivered(screenshots, notAttached);
 
     return {
       ok: true as const,
@@ -635,33 +683,7 @@ export default defineAction({
             }),
           }
         : {}),
-      ...(!forAgent &&
-      ctx?.caller === "mcp" &&
-      screenshots.some((screenshot) => screenshot.url.startsWith("https://"))
-        ? {
-            _agentImages: screenshots
-              .filter((screenshot) => screenshot.url.startsWith("https://"))
-              .slice(0, MAX_TOOL_RESULT_IMAGES)
-              .map((screenshot) => ({
-                url: screenshot.url,
-                label: `${file.filename} (${screenshot.viewport.widthPx}px)`,
-              })),
-          }
-        : {}),
-      ...(oversizeForAgent.length > 0 || notSaved.length > 0
-        ? {
-            message: [
-              oversizeForAgent.length > 0
-                ? `The ${oversizeForAgent.map((w) => `${w}px`).join(", ")} screenshot was too large to attach inline${screenshots.some((s) => oversizeForAgent.includes(s.viewport.widthPx) && s.url) ? "; open its url to view it" : ""}.`
-                : "",
-              notSaved.length > 0
-                ? `The ${notSaved.map((s) => `${s.viewport.widthPx}px`).join(", ")} screenshot was not saved (${notSaved[0]?.uploadError?.code}), so it has no url.`
-                : "",
-            ]
-              .filter(Boolean)
-              .join(" "),
-          }
-        : {}),
+      ...(message ? { message } : {}),
       screenshots,
       summary: {
         viewportsRendered: screenshots.length,
