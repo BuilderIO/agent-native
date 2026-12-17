@@ -75,6 +75,13 @@ export default defineAction({
       });
     }
 
+    if (!firstPrompt && isContainerToolsEnabled()) {
+      fail(
+        "Make this change yourself with container-read, container-edit, container-write and container-bash, then call container-commit.",
+        { errorCode: "use_container_tools", statusCode: 409 },
+      );
+    }
+
     const ownerEmail = getRequestUserEmail();
     // Delegate to the Builder coding agent as a sub-agent: its reasoning,
     // tools and file edits stream into this chat as they happen, and the
@@ -111,12 +118,6 @@ export default defineAction({
       }
       result = sent;
     } else {
-      if (isContainerToolsEnabled()) {
-        fail(
-          "Make this change yourself with container-read, container-edit, container-write and container-bash, then call container-commit.",
-          { errorCode: "use_container_tools", statusCode: 409 },
-        );
-      }
       if (!prompt) {
         fail("Pass prompt, or firstPrompt: true for the saved build prompt.", {
           errorCode: "prompt_missing",
