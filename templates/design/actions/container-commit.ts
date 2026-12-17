@@ -30,7 +30,7 @@ export default defineAction({
   run: async ({ designId, summary, visualEditRevision }, ctx) => {
     const result = await commitContainerTurn(designId, summary, ctx);
     const visualEditHandoff =
-      visualEditRevision !== undefined && result.status !== "failed"
+      visualEditRevision !== undefined && result.status === "committed"
         ? await settleVisualEditHandoff(designId, visualEditRevision)
         : undefined;
     return { ...result, visualEditHandoff };
