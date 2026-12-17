@@ -26,7 +26,7 @@ describe("design MCP steering", () => {
         true,
       ),
       [built],
-    );
+    ) as string;
     expect(served.length).toBeLessThanOrEqual(4_096);
     for (const rule of [
       "start-design-task",
@@ -34,6 +34,7 @@ describe("design MCP steering", () => {
       "8px",
       "screenshot",
       "override",
+      "send-builder-message",
       `skill://${DESIGN_STEERING_SKILL_NAME}/SKILL.md`,
     ]) {
       expect(served).toContain(rule);

@@ -4170,12 +4170,12 @@ export async function createMCPServerForRequest(
     configuredSkills.length > 0 &&
     hasEligibleMcpSkillsIdentity(effectiveIdentity);
   const server = new Server(mcpServerInfo(config, requestMeta), {
-    instructions: directoryCatalog
-      ? config.directoryProfile?.instructions
-      : scriptCatalog
-        ? mcpScriptInstructions({ writes: scriptWrites })
-        : withMcpSkillsPointer(
-            withMcpScriptCatalogPointer(
+    instructions: withMcpSkillsPointer(
+      directoryCatalog
+        ? config.directoryProfile?.instructions
+        : scriptCatalog
+          ? mcpScriptInstructions({ writes: scriptWrites })
+          : withMcpScriptCatalogPointer(
               agentNativeMcpInstructions(
                 config.instructions,
                 servedKeyToolNames,
@@ -4184,8 +4184,8 @@ export async function createMCPServerForRequest(
               ),
               pointedScriptCatalog,
             ),
-            servesSkills ? configuredSkills : [],
-          ),
+      servesSkills ? configuredSkills : [],
+    ),
     capabilities: {
       tools: {},
       ...(supportsMcpApps || servesSkills

@@ -281,6 +281,62 @@ describe("MCP skills extension", () => {
     expect((await connect({})).getInstructions()).not.toContain("skill://");
   });
 
+  const directoryAction: MCPConfig["actions"][string] = {
+    tool: {
+      description: "Read a document.",
+      parameters: { type: "object", properties: {} },
+    },
+    http: { method: "GET" },
+    readOnly: true,
+    mcpTool: true,
+    mcpAnnotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      openWorldHint: false,
+    },
+    run: async () => ({}),
+  } as MCPConfig["actions"][string];
+
+  it("names skills in directory and script catalog instructions too", async () => {
+    const directory = await connect(
+      {
+        skills: ["assets"],
+        catalogMode: "directory",
+        widgetDomain: "https://docs.example",
+        directoryProfile: {
+          instructions: "Directory base.",
+          connectorCatalog: ["get-document"],
+        },
+        actions: { "get-document": directoryAction },
+      },
+      aliceOrgA,
+    );
+    expect(directory.getInstructions()).toMatch(
+      /^Directory base\.\n\nSkills: skill:\/\/assets\/SKILL\.md/,
+    );
+
+    const bareDirectory = await connect(
+      {
+        skills: ["assets"],
+        catalogMode: "directory",
+        widgetDomain: "https://docs.example",
+        connectorCatalog: ["get-document"],
+        actions: { "get-document": directoryAction },
+      },
+      aliceOrgA,
+    );
+    expect(bareDirectory.getInstructions()).toMatch(
+      /^Skills: skill:\/\/assets\/SKILL\.md/,
+    );
+
+    const script = await connect({ skills: ["assets"] }, aliceOrgA, {
+      scriptCatalog: true,
+    });
+    expect(script.getInstructions()).toContain(
+      "Skills: skill://assets/SKILL.md",
+    );
+  });
+
   it("preserves skill://an/SKILL.md on Dispatch unchanged with digest parity", async () => {
     const client = await connect({ servesAnSkill: true });
     const list = (await call(client, "skills/list")) as SkillsList;
