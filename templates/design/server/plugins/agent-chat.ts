@@ -7,6 +7,11 @@ import { eq } from "drizzle-orm";
 
 import actionsRegistry from "../../.generated/actions-registry.js";
 import { CHATGPT_DIRECTORY_PROFILE } from "../lib/chatgpt-directory-tools.js";
+import {
+  CONTAINER_TOOL_NAMES,
+  CONTAINER_TOOLS_INSTRUCTIONS,
+  isContainerToolsEnabled,
+} from "../lib/container-tools.js";
 import { designFinalResponseGuard } from "../lib/design-response-guard.js";
 import {
   applyDesignFirstPromptIntakePolicy,
@@ -148,6 +153,9 @@ const INITIAL_TOOL_NAMES = [
   "export-png",
   "navigate",
 ];
+
+const containerToolsEnabled = isContainerToolsEnabled();
+const containerToolNames = new Set<string>(CONTAINER_TOOL_NAMES);
 
 const DESIGN_EDIT_TOOLS = new Set([
   "add-localhost-screens",
@@ -311,10 +319,20 @@ export default createAgentChatPlugin({
   prepareRequest: () => {
     applyDesignFirstPromptIntakePolicy();
   },
-  extraContext: () => designFirstPromptIntakeInstructions(),
+  extraContext: () =>
+    [
+      designFirstPromptIntakeInstructions(),
+      containerToolsEnabled ? CONTAINER_TOOLS_INSTRUCTIONS : null,
+    ]
+      .filter(Boolean)
+      .join("\n\n") || null,
   actions: guardRepromptActionRegistry(
     guardDesignFirstPromptActions(
-      loadActionsFromStaticRegistry(actionsRegistry),
+      Object.fromEntries(
+        Object.entries(loadActionsFromStaticRegistry(actionsRegistry)).filter(
+          ([name]) => containerToolsEnabled || !containerToolNames.has(name),
+        ),
+      ),
     ),
   ),
   initialToolNames: INITIAL_TOOL_NAMES,
