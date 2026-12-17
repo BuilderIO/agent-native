@@ -3,10 +3,14 @@ import path from "node:path";
 
 import { type Locator, type Page } from "@playwright/test";
 
-import { checkInspectorGrid } from "../storybook/inspector-geometry";
 import { e2eBaseURL } from "./base-url";
 import { appPath, cdpScreenshot, expandAllLayers, gotoEditor } from "./helpers";
 import { expect, test } from "./rails";
+import {
+  STUDIO_CARD,
+  assertStudioInspector,
+  resizeInspector,
+} from "./studio-inspector";
 
 const CHROME_FIXTURE = `<!doctype html>
 <html lang="en">
@@ -541,67 +545,15 @@ test("keeps Design chrome geometry stable at compact and wide inspector widths",
   await assertLeftPanelWidth(page);
 });
 
-async function resizeInspector(
-  page: Page,
-  rightPanel: Locator,
-  targetPanelWidth: number,
-) {
-  const separator = page.locator(
-    '[data-design-chrome-region="right-panel"] > [role="separator"]',
-  );
-  const separatorGeometry = await readGeometry(separator);
-  const currentPanelGeometry = await readGeometry(rightPanel);
-  const dragStartX = separatorGeometry.x + separatorGeometry.width / 2;
-  await page.mouse.move(
-    dragStartX,
-    separatorGeometry.y + separatorGeometry.height / 2,
-  );
-  await page.mouse.down();
-  await page.mouse.move(
-    dragStartX - (targetPanelWidth - currentPanelGeometry.width),
-    separatorGeometry.y + separatorGeometry.height / 2,
-    { steps: 8 },
-  );
-  await page.mouse.up();
-  await expect
-    .poll(async () => (await readGeometry(rightPanel, ["width"])).styles.width)
-    .toBe(`${targetPanelWidth}px`);
-}
-
 test("Studio grid keeps position and min/max values aligned as the inspector resizes", async ({
   app,
   page,
 }) => {
-  await app.open(
-    await app.seed(`<!doctype html><html lang="en"><body>
-    <section data-agent-native-node-id="card" data-agent-native-layer-name="Grid card"
-      style="position:absolute;left:128px;top:64px;display:flex;flex-direction:column;gap:8px;width:320px;min-width:200px;max-width:1440px;height:220px;min-height:100px;max-height:1080px;padding:16px">
-      <h2>Card heading</h2>
-    </section>
-  </body></html>`),
-  );
+  await app.open(await app.seed(STUDIO_CARD));
   await expandAllLayers(page);
   await selectLayer(page, "Grid card");
-  const panel = page
-    .locator('[data-design-chrome-region="right-panel"]')
-    .first();
-  const maxWidth = panel.getByRole("combobox", {
-    name: "Max width",
-    exact: true,
-  });
-  await expect(maxWidth).toHaveValue("1440");
-  await page.evaluate(async () => {
-    await document.fonts.ready;
-  });
-  for (const width of [280, 240, 320]) {
-    if (width !== 280) await resizeInspector(page, panel, width);
-    await panel
-      .locator(".design-property-inspector")
-      .evaluate(checkInspectorGrid, width);
-    if (width === 240) {
-      await maxWidth.click();
-      await expect(page.getByRole("option", { name: /Remove/i })).toBeVisible();
-      await page.keyboard.press("Escape");
-    }
-  }
+  await expect(
+    page.getByRole("combobox", { name: "W size in pixels" }),
+  ).toHaveValue("320");
+  await assertStudioInspector(page);
 });
