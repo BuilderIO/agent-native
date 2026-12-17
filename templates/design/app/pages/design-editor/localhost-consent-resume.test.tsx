@@ -202,6 +202,7 @@ describe("localhost write consent across sign-in", () => {
   let requestHold: Promise<void> | null;
   let calls: Array<{ name: string; body: Record<string, unknown> }>;
   let chatMessages: Array<Record<string, unknown>>;
+  let connections: Array<{ id: string; rootPath: string }>;
 
   const onChatMessage = (event: MessageEvent) => {
     if (event.data?.type === "agentNative.submitChat") {
@@ -219,6 +220,7 @@ describe("localhost write consent across sign-in", () => {
     requestHold = null;
     calls = [];
     chatMessages = [];
+    connections = [{ id: CONNECTION_ID, rootPath: "/repo" }];
     latest = null;
     routerLocation = null;
     window.addEventListener("message", onChatMessage);
@@ -237,6 +239,9 @@ describe("localhost write consent across sign-in", () => {
             ? Object.fromEntries(url.searchParams)
             : (JSON.parse(String(init.body)) as Record<string, unknown>);
         calls.push({ name, body });
+        if (name === "list-localhost-connections") {
+          return Response.json({ connections });
+        }
         if (name === "grant-localhost-write-consent") {
           if (grantHold) await grantHold;
           if (grantStatus === 500) {
@@ -451,6 +456,40 @@ describe("localhost write consent across sign-in", () => {
   }
 
   const copy = () => enUSMessages.designEditor.localhostConsent;
+
+  it("checks for agent requests once a minute while the user has no localhost connection", async () => {
+    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] });
+    try {
+      const checksOverFiftySeconds = async () => {
+        const before = callsTo("get-localhost-write-consent-request").length;
+        for (let second = 0; second < 50; second += 10) {
+          act(() => {
+            vi.advanceTimersByTime(10_000);
+          });
+          await settle();
+        }
+        return callsTo("get-localhost-write-consent-request").length - before;
+      };
+
+      await mountAt(`/design/${DESIGN_ID}`);
+      expect(await checksOverFiftySeconds()).toBe(5);
+      unmount();
+
+      connections = [];
+      await mountAt(`/design/${DESIGN_ID}`);
+      expect(await checksOverFiftySeconds()).toBe(0);
+      act(() => {
+        vi.advanceTimersByTime(10_000);
+      });
+      await settle();
+      expect(callsTo("get-localhost-write-consent-request").length).toBe(
+        // Two mounts' first reads, five checks, then the one-minute check.
+        2 + 5 + 1,
+      );
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 
   it("reopens an agent's request after sign-in and offers an explicit retry", async () => {
     await requestAction.run({
