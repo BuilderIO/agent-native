@@ -155,7 +155,9 @@ Events `analytics.agent-native.com` पर Agent-Native की अपनी anal
 इन दो fields में केवल ये वैल्यू होती हैं:
 
 - `exceptionTags`: `source` (CLI का वह हिस्सा जो विफल हुआ), `buildStep` (हमारे build step नामों में से एक), `template` (केवल हमारे अपने template नामों में से एक), `command` और `handled` (रिपोर्ट करने वाली जाँच का लेबल)।
-- `exceptionExtra`: `exitCode` और `signal` (build step कैसे समाप्त हुआ), `stage` और `durationMs`।
+- `exceptionExtra`: `exitCode` और `signal` (build step कैसे समाप्त हुआ), `outputClass` (जब विफल build step का output ज्ञात संदेशों की एक छोटी निश्चित सूची में से किसी से मेल खाता है, जैसे `typescript-error` या `out-of-memory`, तब मेल खाने वाला लेबल), `tsCode` (`TS` के बाद चार या पाँच अंक, जैसे `TS2307`, जब उस output में TypeScript diagnostic हो), `outputDrainTimedOut` (`true` जब रिपोर्ट भेजे जाने से पहले step का output पूरा पढ़ा नहीं जा सका), `stage` और `durationMs`।
+
+Output स्वयं कभी नहीं भेजा जाता। आपकी मशीन पर CLI विफल build step के output के अंतिम 8,192 अक्षर केवल `outputClass` और `tsCode` चुनने के लिए पढ़ता है, और जो मान इन सटीक रूपों में से किसी में नहीं है, उसे हटा दिया जाता है।
 
 संकेत संदेश की शुरुआत है, इसलिए आपके सादे शब्दों, जैसे project के नाम, से शुरू होने वाला संदेश उन्हें ले जा सकता है। अंक, underscore, slash या कोई अन्य चिह्न संकेत को वहीं समाप्त कर देता है, और बहुत लंबा शब्द भी, इसलिए paths, URLs, emails और ज़्यादातर tokens नहीं जा सकते।
 

@@ -526,6 +526,50 @@ describe("CLI telemetry", () => {
       });
     });
 
+    it("sends a build's output class and TypeScript code, and no output text", async () => {
+      const cli = await newRun();
+      const { buildStepFailureReport } =
+        await import("./build-failure-report.js");
+      const report = buildStepFailureReport({
+        label: "react-router-build",
+        exitCode: 1,
+        signal: null,
+        output: {
+          stdout: "",
+          stderr:
+            "/home/ada/acme-secret/app/root.tsx(3,1): error TS2307: Cannot find module './acme-secret'.",
+        },
+      });
+
+      cli.captureException(report.error, {
+        handled: false,
+        tags: report.tags,
+        extra: report.extra,
+      });
+
+      const properties = sentExceptions(fetchMock)[0].properties;
+      expect(properties.exceptionExtra).toEqual({
+        exitCode: 1,
+        outputClass: "typescript-error",
+        tsCode: "TS2307",
+      });
+      expect(JSON.stringify(properties)).not.toMatch(/acme|ada|root\.tsx/);
+    });
+
+    it("drops an output class or TypeScript code outside the approved shapes", async () => {
+      (await newRun()).captureException(new Error("boom"), {
+        extra: {
+          outputClass: "acme-secret",
+          tsCode: "TS2307 acme",
+          outputDrainTimedOut: "acme",
+        },
+      });
+
+      expect(sentExceptions(fetchMock)[0].properties.exceptionExtra).toBe(
+        undefined,
+      );
+    });
+
     it.each([
       [
         "/home/ada/node_modules/.pnpm/@agent-native+core@1.0.0/node_modules/@agent-native/core/dist/cli/index.js",

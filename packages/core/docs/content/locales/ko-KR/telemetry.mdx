@@ -155,7 +155,9 @@ AGENT_NATIVE_TELEMETRY_DEBUG=1 npx @agent-native/core --version
 이 두 필드에는 다음 값만 들어 있습니다.
 
 - `exceptionTags`: `source`(실패한 CLI 부분), `buildStep`(저희 빌드 단계 이름 중 하나), `template`(저희 템플릿 이름만), `command`, `handled`(보고한 검사의 레이블).
-- `exceptionExtra`: `exitCode`와 `signal`(빌드 단계가 종료된 방식), `stage`, `durationMs`.
+- `exceptionExtra`: `exitCode`와 `signal`(빌드 단계가 종료된 방식), `outputClass`(실패한 빌드 단계의 출력이 `typescript-error`나 `out-of-memory`처럼 알려진 메시지로 이루어진 짧은 고정 목록 중 하나와 일치할 때 해당 레이블), `tsCode`(`TS` 뒤에 4자리 또는 5자리 숫자가 붙은 값, 예: `TS2307`. 해당 출력에 TypeScript 진단이 있을 때), `outputDrainTimedOut`(보고서를 보내기 전에 단계의 출력을 끝까지 읽지 못했을 때의 `true`), `stage`, `durationMs`.
+
+출력 자체는 절대 전송되지 않습니다. 내 컴퓨터에서 CLI는 실패한 빌드 단계 출력의 마지막 8,192자를 `outputClass`와 `tsCode`를 고르는 데에만 읽으며, 이 정확한 형식이 아닌 값은 버려집니다.
 
 힌트는 메시지의 시작 부분이므로, 프로젝트 이름처럼 사용자의 평범한 단어로 시작하는 메시지는 그 단어를 포함할 수 있습니다. 숫자, 밑줄, 슬래시 또는 기타 기호가 나오면 힌트가 끝나고 너무 긴 단어에서도 끝나므로, 경로, URL, 이메일, 대부분의 토큰은 포함될 수 없습니다.
 
