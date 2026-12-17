@@ -68,7 +68,9 @@ async function initializeMail2Database(): Promise<void> {
       "Mail-2 database additive-column verification failed",
     );
   }
-  await sealLegacyShareTokens(getDbExec());
+  if (summary.mode !== "skipped-serverless") {
+    await sealLegacyShareTokens(getDbExec());
+  }
 }
 
 export async function ensureMail2Database(): Promise<void> {
