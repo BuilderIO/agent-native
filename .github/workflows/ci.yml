@@ -405,15 +405,15 @@ jobs:
 
       - name: Restore Playwright browser cache
         if: matrix.browser
-        id: pw_cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-unit-v2-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: playwright-unit-v2-${{ runner.os }}-
+          key: playwright-unit-v3-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: playwright-unit-v3-${{ runner.os }}-
 
       - name: Install Playwright Chromium for browser-backed unit tests
-        if: matrix.browser && steps.pw_cache.outputs.cache-hit != 'true'
+        # A filtered lane can populate the shared cache with only one browser revision.
+        if: matrix.browser
         run: |
           pnpm exec playwright install --only-shell chromium
           pnpm --filter @agent-native/creative-context exec playwright install --only-shell chromium
@@ -544,15 +544,15 @@ jobs:
 
       - name: Restore Playwright browser cache
         if: matrix.browser
-        id: pw_cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-unit-v2-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: playwright-unit-v2-${{ runner.os }}-
+          key: playwright-unit-v3-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: playwright-unit-v3-${{ runner.os }}-
 
       - name: Install Playwright Chromium for browser-backed unit tests
-        if: matrix.browser && steps.pw_cache.outputs.cache-hit != 'true'
+        # A filtered lane can populate the shared cache with only one browser revision.
+        if: matrix.browser
         run: |
           pnpm exec playwright install --only-shell chromium
           pnpm --filter @agent-native/creative-context exec playwright install --only-shell chromium
