@@ -6,9 +6,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   sendToDesignAgentChat: vi.fn(() => "design-tab"),
+  hostChat: { current: null as "desktop" | "mcp-app" | null },
 }));
 
-vi.mock("@/lib/agent-chat", () => mocks);
+vi.mock("@/lib/agent-chat", () => ({
+  sendToDesignAgentChat: mocks.sendToDesignAgentChat,
+}));
+vi.mock("@agent-native/core/client/host-chat", () => ({
+  getHostChat: () => mocks.hostChat.current,
+}));
 
 import { useAgentGenerating } from "./use-agent-generating";
 
@@ -41,6 +47,7 @@ describe("useAgentGenerating", () => {
   beforeEach(() => {
     vi.useFakeTimers();
     mocks.sendToDesignAgentChat.mockClear();
+    mocks.hostChat.current = null;
     latest = null;
   });
 
@@ -82,6 +89,301 @@ describe("useAgentGenerating", () => {
 
     await act(async () => root.unmount());
     container.remove();
+  });
+
+  describe("in the Desktop host chat", () => {
+    const chatRunning = (detail: Record<string, unknown>) =>
+      window.dispatchEvent(
+        new CustomEvent("agentNative.chatRunning", { detail }),
+      );
+
+    async function mount(handlers: {
+      onComplete: () => void;
+      onStale: () => void;
+      onStopped: () => void;
+    }) {
+      const fetchMock = vi.fn();
+      vi.stubGlobal("fetch", fetchMock);
+      const container = document.createElement("div");
+      document.body.appendChild(container);
+      const root = createRoot(container);
+      await act(async () => {
+        root.render(<Probe {...handlers} />);
+      });
+      await act(async () => {
+        latest!.submit("Make a landing page", "Design id: design-1");
+      });
+      return {
+        fetchMock,
+        cleanup: async () => {
+          await act(async () => root.unmount());
+          container.remove();
+        },
+      };
+    }
+
+    it("completes on the host's running-to-idle report without the app's run endpoints", async () => {
+      mocks.hostChat.current = "desktop";
+      const handlers = {
+        onComplete: vi.fn(),
+        onStale: vi.fn(),
+        onStopped: vi.fn(),
+      };
+      const { fetchMock, cleanup } = await mount(handlers);
+
+      await act(async () => {
+        chatRunning({ isRunning: true, tabId: "design-tab" });
+        await vi.advanceTimersByTimeAsync(120_000);
+      });
+      // A minute-plus run is not stale once the host reported it running.
+      expect(handlers.onStale).not.toHaveBeenCalled();
+      expect(latest!.generating).toBe(true);
+
+      await act(async () => {
+        chatRunning({ isRunning: false, tabId: "design-tab" });
+      });
+      expect(handlers.onComplete).toHaveBeenCalledWith("design-tab");
+      expect(handlers.onStopped).not.toHaveBeenCalled();
+      expect(latest!.generating).toBe(false);
+      expect(fetchMock).not.toHaveBeenCalled();
+      await cleanup();
+    });
+
+    it("completes a resumed run when the host's first state is already idle", async () => {
+      mocks.hostChat.current = "desktop";
+      const handlers = {
+        onComplete: vi.fn(),
+        onStale: vi.fn(),
+        onStopped: vi.fn(),
+      };
+      const container = document.createElement("div");
+      document.body.appendChild(container);
+      const root = createRoot(container);
+      await act(async () => {
+        root.render(<Probe {...handlers} />);
+      });
+      await act(async () => {
+        latest!.track("design-tab", {
+          resumingStoredRun: true,
+          hostManaged: true,
+        });
+        chatRunning({ isRunning: false, tabId: "design-tab" });
+      });
+
+      expect(handlers.onComplete).toHaveBeenCalledWith("design-tab");
+      expect(latest!.generating).toBe(false);
+      await act(async () => root.unmount());
+      container.remove();
+    });
+
+    it("marks an unresolved resumed host run stale after the status-resolution window", async () => {
+      mocks.hostChat.current = "desktop";
+      const handlers = {
+        onComplete: vi.fn(),
+        onStale: vi.fn(),
+        onStopped: vi.fn(),
+      };
+      const container = document.createElement("div");
+      document.body.appendChild(container);
+      const root = createRoot(container);
+      await act(async () => {
+        root.render(<Probe {...handlers} />);
+      });
+      await act(async () => {
+        latest!.track("design-tab", {
+          resumingStoredRun: true,
+          hostManaged: true,
+        });
+        await vi.advanceTimersByTimeAsync(5 * 60_000);
+      });
+
+      expect(handlers.onStale).toHaveBeenCalledWith("design-tab");
+      expect(handlers.onComplete).not.toHaveBeenCalled();
+      await act(async () => root.unmount());
+      container.remove();
+    });
+
+    it("keeps a resumed host run active after the host confirms it is running", async () => {
+      mocks.hostChat.current = "desktop";
+      const handlers = {
+        onComplete: vi.fn(),
+        onStale: vi.fn(),
+        onStopped: vi.fn(),
+      };
+      const { cleanup } = await mount(handlers);
+
+      await act(async () => {
+        latest!.track("design-tab", {
+          resumingStoredRun: true,
+          hostManaged: true,
+        });
+        chatRunning({ isRunning: true, tabId: "design-tab" });
+        await vi.advanceTimersByTimeAsync(5 * 60_000);
+      });
+
+      expect(handlers.onStale).not.toHaveBeenCalled();
+      expect(latest!.generating).toBe(true);
+      await act(async () => {
+        chatRunning({ isRunning: false, tabId: "design-tab" });
+      });
+      expect(handlers.onComplete).toHaveBeenCalledWith("design-tab");
+      await cleanup();
+    });
+
+    it.each(["failed", "run.failed", "run.cancelled"])(
+      "routes the host's %s report to failure",
+      async (reason) => {
+        mocks.hostChat.current = "desktop";
+        const handlers = {
+          onComplete: vi.fn(),
+          onFailed: vi.fn(),
+          onStale: vi.fn(),
+          onStopped: vi.fn(),
+        };
+        const { cleanup } = await mount(handlers);
+
+        await act(async () => {
+          chatRunning({ isRunning: true, tabId: "design-tab" });
+          chatRunning({ isRunning: false, tabId: "design-tab", reason });
+        });
+
+        expect(handlers.onFailed).toHaveBeenCalledWith("design-tab");
+        expect(handlers.onComplete).not.toHaveBeenCalled();
+        await cleanup();
+      },
+    );
+
+    it("routes a host start failure before running to failure", async () => {
+      mocks.hostChat.current = "desktop";
+      const handlers = {
+        onComplete: vi.fn(),
+        onFailed: vi.fn(),
+        onStale: vi.fn(),
+        onStopped: vi.fn(),
+      };
+      const { cleanup } = await mount(handlers);
+
+      await act(async () => {
+        chatRunning({
+          isRunning: false,
+          tabId: "design-tab",
+          reason: "start_failed",
+        });
+      });
+
+      expect(handlers.onFailed).toHaveBeenCalledWith("design-tab");
+      expect(handlers.onComplete).not.toHaveBeenCalled();
+      await cleanup();
+    });
+
+    it("ignores an idle report from before the host reported this run, and other tabs", async () => {
+      mocks.hostChat.current = "desktop";
+      const handlers = {
+        onComplete: vi.fn(),
+        onStale: vi.fn(),
+        onStopped: vi.fn(),
+      };
+      const { cleanup } = await mount(handlers);
+
+      await act(async () => {
+        chatRunning({ isRunning: false, tabId: "design-tab" });
+        chatRunning({ isRunning: true, tabId: "other-tab" });
+        chatRunning({ isRunning: false, tabId: "other-tab" });
+        chatRunning({ isRunning: false });
+      });
+      expect(handlers.onComplete).not.toHaveBeenCalled();
+      expect(latest!.generating).toBe(true);
+      await cleanup();
+    });
+
+    it("keeps a queued submission pending until the host reports terminal idle", async () => {
+      mocks.hostChat.current = "desktop";
+      const handlers = {
+        onComplete: vi.fn(),
+        onStale: vi.fn(),
+        onStopped: vi.fn(),
+      };
+      const { cleanup } = await mount(handlers);
+
+      await act(async () => {
+        chatRunning({ isRunning: true, tabId: "design-tab" });
+        chatRunning({
+          isRunning: false,
+          tabId: "design-tab",
+          reason: "submission_queued",
+        });
+      });
+      expect(handlers.onComplete).not.toHaveBeenCalled();
+      expect(latest!.generating).toBe(true);
+
+      await act(async () => {
+        chatRunning({ isRunning: false, tabId: "design-tab" });
+      });
+      expect(handlers.onComplete).toHaveBeenCalledWith("design-tab");
+      await cleanup();
+    });
+
+    it("ignores status events for other tabs while Desktop-managed", async () => {
+      mocks.hostChat.current = "desktop";
+      const handlers = {
+        onComplete: vi.fn(),
+        onFailed: vi.fn(),
+        onStale: vi.fn(),
+        onStopped: vi.fn(),
+      };
+      const { cleanup } = await mount(handlers);
+
+      await act(async () => {
+        chatRunning({ isRunning: true, tabId: "design-tab" });
+        chatRunning({ isRunning: false, tabId: "other-tab", reason: "failed" });
+        chatRunning({ isRunning: false, reason: "start_failed" });
+      });
+      expect(handlers.onComplete).not.toHaveBeenCalled();
+      expect(handlers.onFailed).not.toHaveBeenCalled();
+      expect(latest!.generating).toBe(true);
+
+      await act(async () => {
+        chatRunning({ isRunning: false, tabId: "design-tab" });
+      });
+      expect(handlers.onComplete).toHaveBeenCalledWith("design-tab");
+      await cleanup();
+    });
+
+    it("still goes stale when the host never reports the run", async () => {
+      mocks.hostChat.current = "desktop";
+      const handlers = {
+        onComplete: vi.fn(),
+        onStale: vi.fn(),
+        onStopped: vi.fn(),
+      };
+      const { cleanup } = await mount(handlers);
+
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(60_000);
+      });
+      expect(handlers.onStale).toHaveBeenCalledWith("design-tab");
+      expect(handlers.onComplete).not.toHaveBeenCalled();
+      await cleanup();
+    });
+
+    it("keeps polling the app's run endpoints outside the Desktop host", async () => {
+      const handlers = {
+        onComplete: vi.fn(),
+        onStale: vi.fn(),
+        onStopped: vi.fn(),
+      };
+      const { fetchMock, cleanup } = await mount(handlers);
+      fetchMock.mockResolvedValue({ ok: false });
+
+      await act(async () => {
+        chatRunning({ isRunning: true, tabId: "design-tab" });
+        chatRunning({ isRunning: false, tabId: "design-tab" });
+        await vi.advanceTimersByTimeAsync(3_000);
+      });
+      expect(handlers.onComplete).not.toHaveBeenCalled();
+      expect(fetchMock).toHaveBeenCalled();
+      await cleanup();
+    });
   });
 
   it("recovers when the chat completion event is lost", async () => {

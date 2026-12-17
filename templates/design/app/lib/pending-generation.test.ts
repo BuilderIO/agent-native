@@ -21,6 +21,26 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+describe("generation attempt token", () => {
+  it("survives the pending record so a resume reuses it", () => {
+    const values = new Map<string, string>();
+    vi.stubGlobal("window", {
+      sessionStorage: {
+        getItem: (key: string) => values.get(key) ?? null,
+        setItem: (key: string, value: string) => values.set(key, value),
+        removeItem: (key: string) => values.delete(key),
+      },
+    });
+    writePendingGeneration("design-new", {
+      prompt: "First design",
+      generationAttemptId: "attempt_1234567890abcdef",
+    });
+    expect(readPendingGeneration("design-new")?.generationAttemptId).toBe(
+      "attempt_1234567890abcdef",
+    );
+  });
+});
+
 describe("missing image payload cleanup", () => {
   it("preserves structured references through the home-to-editor handoff and rejects unreadable reference payloads", () => {
     const values = new Map<string, string>();

@@ -140,6 +140,20 @@ describe("generate-design action tool schema", () => {
     }
   });
 
+  it("accepts only a well-formed generationAttemptId", () => {
+    const schema = (action as any).schema;
+    expect(
+      schema.safeParse({
+        ...validInput(),
+        generationAttemptId: "5f0c2d4e-8a1b-4c3d-9e7f-1a2b3c4d5e6f",
+      }).success,
+    ).toBe(true);
+    expect(
+      schema.safeParse({ ...validInput(), generationAttemptId: "short" })
+        .success,
+    ).toBe(false);
+  });
+
   it("still accepts structured fields sent as JSON strings", () => {
     const parsed = (action as any).schema.safeParse({
       ...validInput(),
@@ -1085,6 +1099,36 @@ describe("generate-design: new-file creation path", () => {
       lastPrompt: "New landing page",
       fileCount: 1,
     });
+    const attemptId = new URL(
+      result.urlPath,
+      "http://design.invalid",
+    ).searchParams.get("generation_attempt_id");
+    expect(attemptId).toBeTruthy();
+    expect(mocks.getDesignData()).toMatchObject({
+      lastGenerationAttemptId: attemptId,
+    });
+  });
+
+  it("persists the supplied generationAttemptId as the marker", async () => {
+    const generationAttemptId = "5f0c2d4e-8a1b-4c3d-9e7f-1a2b3c4d5e6f";
+    const result = await action.run({
+      designId: "design-1",
+      prompt: "New landing page",
+      generationAttemptId,
+      files: [
+        {
+          filename: "index.html",
+          fileType: "html",
+          content: "<!doctype html><html><body>Hello</body></html>",
+        },
+      ],
+    });
+
+    expect(mocks.getDesignData()).toMatchObject({
+      lastGenerationAttemptId: generationAttemptId,
+    });
+    // Telemetry keeps its own id.
+    expect(result.urlPath).not.toContain(generationAttemptId);
   });
 
   it("replaces a placeholder title from the generation prompt", async () => {

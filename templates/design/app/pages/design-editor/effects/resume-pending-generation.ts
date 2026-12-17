@@ -20,6 +20,7 @@ import {
   designTemplateRefinementDirectives,
   designVariantGenerationDirectives,
   formatUploadedFileContext,
+  generationAttemptDirectives,
   imageAttachmentsFromUploadedFiles,
   promptRequestsVariantExploration,
 } from "@/pages/design-editor/generation-prompt-directives";
@@ -161,6 +162,7 @@ export function runResumePendingGeneration({
       fileContext,
       "",
       ...generationDirectives,
+      ...generationAttemptDirectives(pending.generationAttemptId),
       ...figmaReferenceDirectives(pending.contextItems),
     ].join("\n");
 

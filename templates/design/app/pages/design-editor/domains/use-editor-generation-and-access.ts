@@ -11,6 +11,7 @@ import {
   useAvatarUrl,
 } from "@agent-native/core/client/hooks";
 import { getEmbedAuthToken } from "@agent-native/core/client/host";
+import { getHostChat } from "@agent-native/core/client/host-chat";
 import { useIsMcpDirectoryWidgetWriteEmbed } from "@agent-native/core/client/mcp-app-host";
 import {
   useReviewComments,
@@ -125,19 +126,32 @@ type MarqueeSelectionSnapshot = GeometryHistorySelection & {
   selectedElement: ElementInfo | null;
 };
 
-/** Whether the tracked run saved design output, from its persisted turn. */
+/**
+ * Whether the tracked run saved design output, from its persisted turn. A
+ * Desktop-hosted run has no turn here, so it is judged by whether the design's
+ * generation attempt marker is the token this submission asked for.
+ */
 function readGenerationOutput(
   designId: string,
-  pending: { currentRunId?: string; currentTurnId?: string } | null,
+  pending: Pick<
+    PendingGeneration,
+    "currentRunId" | "currentTurnId" | "generationAttemptId"
+  > | null,
 ): Promise<"has_output" | "no_output" | "unknown"> {
   const runId = pending?.currentRunId;
   const turnId = pending?.currentTurnId;
-  if (!runId || !turnId) return Promise.resolve("unknown");
-  return callAction(
-    "get-design-generation-output",
-    { designId, runId, turnId },
-    { method: "GET", uiOnly: true },
-  )
+  const generationAttemptId = pending?.generationAttemptId;
+  const params =
+    runId && turnId
+      ? { designId, runId, turnId }
+      : !runId && !turnId && generationAttemptId && getHostChat() === "desktop"
+        ? { designId, generationAttemptId }
+        : null;
+  if (!params) return Promise.resolve("unknown");
+  return callAction("get-design-generation-output", params, {
+    method: "GET",
+    uiOnly: true,
+  })
     .then((result) =>
       result.status === "has_output" || result.status === "no_output"
         ? result.status
@@ -643,6 +657,7 @@ export function useEditorGenerationAndAccess({
       });
       setHasPendingGeneration(true);
       trackAgentGeneration(runTabId, {
+        hostManaged: getHostChat() === "desktop",
         ignorePreviousRun: true,
         previousRunId,
         previousRunBaselineVerified,
@@ -685,6 +700,7 @@ export function useEditorGenerationAndAccess({
       contextItems: pending.contextItems,
       designOptions: pending.designOptions,
       uploadedFileContext: formatUploadedFileContext(files),
+      generationAttemptId: pending.generationAttemptId,
     };
   }, [id, t]);
   const {
@@ -1166,6 +1182,7 @@ export function useEditorGenerationAndAccess({
       );
       trackAgentGeneration(pending.runTabId, {
         resumingStoredRun: true,
+        hostManaged: getHostChat() === "desktop",
         ...(ignorePreviousRun
           ? {
               ignorePreviousRun: true,
@@ -1821,7 +1838,7 @@ export function useEditorGenerationAndAccess({
 
   const retryInFlightRef = useRef(false);
   const startRetryGeneration = useCallback(
-    async (
+    (
       promptState: NonNullable<typeof retryablePrompt>,
       attempt: number,
       mode: "manual" | "auto",

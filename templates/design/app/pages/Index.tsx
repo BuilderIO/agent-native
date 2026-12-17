@@ -1175,6 +1175,7 @@ export default function Index() {
           title,
           skipQuestions: pendingOptions?.skipQuestions ?? false,
           outputBaselineFiles: [],
+          generationAttemptId: crypto.randomUUID(),
           ...options,
         });
         try {

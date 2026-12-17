@@ -34,6 +34,11 @@ export interface PendingGeneration {
   currentTurnId?: string;
   outputBaselineFiles?: Array<{ id: string; contentHash: string }>;
   templateBaselineFiles?: Array<{ id: string; contentHash: string }>;
+  /**
+   * The token this submission asked `generate-design` to record, minted once per
+   * submission. A resume reuses it; only a new submission mints another.
+   */
+  generationAttemptId?: string;
 }
 
 export interface PreviousRunBaseline {

@@ -466,6 +466,9 @@ it("offers the reference sources and creates designs with no system link", async
   expect(mocks.writePendingGeneration.mock.calls[0]?.[1]).not.toHaveProperty(
     "designSystemId",
   );
+  expect(mocks.writePendingGeneration.mock.calls[0]?.[1]).toMatchObject({
+    generationAttemptId: expect.stringMatching(/^[A-Za-z0-9_-]{16,128}$/),
+  });
 });
 
 // oracle-change: replace generator loading, cache and timeout states with fixed prompt pools.
