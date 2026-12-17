@@ -83,10 +83,13 @@ async function loadProjectContext(socket: FusionToolSocket): Promise<string> {
 
 async function requireBranch(designId: string) {
   if (!(await isContainerToolsEnabled())) {
-    fail("Container tools are off in this environment.", {
-      errorCode: "container_tools_disabled",
-      statusCode: 412,
-    });
+    fail(
+      "Container tools are off for this user. Send the change to Builder with send-builder-message instead.",
+      {
+        errorCode: "container_tools_disabled",
+        statusCode: 412,
+      },
+    );
   }
   const access = await assertAccess("design", designId, "editor");
   const design = access.resource as typeof schema.designs.$inferSelect;
