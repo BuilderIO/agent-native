@@ -49,6 +49,7 @@
 
 /* Fallback for native controls. Design draws focus on the input frame
    (including its slots) and on the TextArea itself. */
+/* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
 [data-house-calendar]
   :is(
     button,

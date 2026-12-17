@@ -639,6 +639,7 @@ export function CalendarEventEditor({
   const openedTextRef = useRef<{
     title: string;
     location: string;
+    // guard:allow-required-description - calendar event body field tracked for dirty comparison, not UI chrome
     description: string;
   } | null>(null);
   const openedTitleRef = useRef<{ title: string } | null>(null);

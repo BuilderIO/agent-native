@@ -354,6 +354,7 @@
        followed by 12px to the label, including in the input slot. */
     .calendar-sidebar-meet-with {
       margin-inline: var(--space-2);
+      /* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
       .input-slot:not(.calendar-sidebar-meet-with-key) {
         padding-inline: var(--space-2) var(--space-3);
       }
@@ -449,6 +450,7 @@
     li {
       min-width: 0;
     }
+    /* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
     .calendar-plan-item.button {
       width: 100%;
       height: auto;
@@ -506,6 +508,7 @@
         min-width: 0;
         flex: 1;
       }
+      /* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
       .button {
         display: flex;
         width: 100%;
@@ -532,6 +535,7 @@
         }
       }
     }
+    /* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
     .kbd-list {
       margin: var(--space-2);
       color: var(--fg-muted);

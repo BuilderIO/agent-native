@@ -119,6 +119,7 @@ export interface EventEditorValues {
   /** The status-event switch's choice; only sent for a focus-time / out-of-office create. */
   autoDeclineMode?: CalendarEventAutoDeclineMode;
   location: string;
+  // guard:allow-required-description - calendar event payload description field, not UI chrome
   description: string;
   /** False when an open event's field still holds the text it opened with; the save then omits it
  * so a stale copy cannot overwrite a newer one. Undefined means send it. */

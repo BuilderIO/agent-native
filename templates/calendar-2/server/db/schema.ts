@@ -132,6 +132,7 @@ export const calendarSyncStates = table(
     ownerEmail: text("owner_email").notNull(),
     connectionId: text("connection_id").notNull(),
     calendarId: text("calendar_id").notNull(),
+    // guard:allow-plaintext-secret-column - Google Calendar incremental sync cursor (nextSyncToken), not a credential
     syncToken: text("sync_token"),
     revision: text("revision").notNull().default("legacy"),
     eventsJson: text("events_json"),

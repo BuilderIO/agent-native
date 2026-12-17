@@ -411,6 +411,7 @@ export const runCalendarStudioMigrations = runMigrations(
           owner_email TEXT NOT NULL,
           connection_id TEXT NOT NULL,
           calendar_id TEXT NOT NULL,
+          -- guard:allow-plaintext-secret-column - Google Calendar incremental sync cursor (nextSyncToken), not a credential
           sync_token TEXT,
           updated_at TEXT NOT NULL DEFAULT now()
         );

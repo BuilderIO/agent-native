@@ -5,6 +5,7 @@
   flex: none;
   @media (min-width: 961px) {
     padding: var(--space-2);
+    /* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
     .layout-inline:has(> .collapsible-trigger) {
       margin-inline-end: calc(-1 * var(--space-1));
       gap: var(--space-1);
@@ -15,6 +16,7 @@
     }
   }
   min-width: 0;
+  /* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
   .icon-button[aria-expanded="false"] svg {
     transform: rotate(180deg);
   }

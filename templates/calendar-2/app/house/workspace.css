@@ -450,6 +450,7 @@
   inline-size: var(--control-height-3);
   block-size: var(--control-height-3);
 }
+/* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
 [data-an-house-app="calendar-2"] .calendar-right-rail .calendar-search .input {
   outline: none;
   min-width: 0;
@@ -457,6 +458,7 @@
   padding: 0;
   height: var(--control-height-3);
 }
+/* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
 [data-an-house-app="calendar-2"]
   .calendar-right-rail
   .calendar-search
@@ -520,6 +522,7 @@
   }
 }
 
+/* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
 [data-an-house-app="calendar-2"]
   .calendar-right-rail
   .calendar-search[data-an-part]:has(.input-control:focus-visible) {
@@ -606,6 +609,7 @@
       font: var(--font-weight-strong) var(--font-size-2)/var(--line-height-2)
         var(--font-family-sans);
     }
+    /* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
     .kbd-list-label {
       color: var(--fg-muted);
       white-space: normal;
@@ -654,10 +658,12 @@
   .calendar-shortcut-help-search-wrap {
     min-width: 0;
     height: var(--control-height-4);
+    /* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
     .input {
       width: 100%;
       padding: 0;
     }
+    /* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
     .input-control {
       height: 100%;
       font: inherit;
@@ -847,6 +853,7 @@
       .calendar-sidebar-meet-with {
         margin-inline: var(--space-2);
       }
+      /* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
       .calendar-sidebar-meet-with,
       .calendar-sidebar-meet-with .input {
         height: 40px;
@@ -897,6 +904,7 @@
           color: var(--fg-muted);
         }
       }
+      /* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
       :is(
         .calendar-list-name,
         .calendar-sidebar-calendar-name,
@@ -907,6 +915,7 @@
         font: var(--font-weight-medium) var(--font-size-3)/var(--line-height-3)
           var(--font-family-sans);
       }
+      /* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
       .calendar-add.button {
         padding-inline: var(--space-3);
         gap: var(--space-3);

@@ -476,6 +476,7 @@ export function EventConferencingMenu({
   onPendingLinkChange?: (link: PendingMeetingLink | undefined) => void;
   readOnly: boolean;
   location: string;
+  // guard:allow-required-description - calendar event description passed for conference link parsing, not UI chrome
   description: string;
   /** Marks the trigger so the editor can focus this field from a chord.
  * The catalog binds `e j` to edit conferencing; without a stable hook on the

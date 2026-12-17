@@ -144,6 +144,7 @@ type Draft = {
   oneOffEnd: string;
   expiresAt: string;
   weeklyAvailability: SchedulingWindow[];
+  // guard:allow-required-description - scheduling link event description field, not UI chrome
   description: string;
   location: string;
   phoneCall: boolean;

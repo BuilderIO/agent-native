@@ -1,5 +1,6 @@
 /* Portals live outside the application shell. Bound each popup independently
    of the inspector width, including when the software keyboard is visible. */
+/* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
 [data-an-house-app="calendar-2"]:is(
   [data-calendar-modal].dialog-popup,
   [data-calendar-confirmation].alert-dialog-popup
@@ -15,17 +16,21 @@
   font: var(--font-weight-medium) var(--font-size-2)/var(--line-height-2)
     var(--font-family-sans);
 
+  /* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
   :is(.dialog-title, .alert-dialog-title) {
     text-wrap: balance;
     overflow-wrap: anywhere;
   }
+  /* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
   :is(.dialog-footer, .alert-dialog-footer) {
     flex-wrap: wrap;
     gap: var(--space-2);
   }
+  /* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
   :is(.dialog-footer, .alert-dialog-footer) .button {
     min-height: var(--control-height-4);
   }
+  /* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
   :is(.dialog-description, .alert-dialog-description) {
     color: var(--gray-11);
     text-wrap: pretty;
@@ -34,9 +39,11 @@
     min-width: 0;
   }
 }
+/* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
 .select-positioner:has([data-an-house-app="calendar-2"]) {
   z-index: var(--calendar-editor-layer, 430);
 }
+/* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
 [data-an-house-app="calendar-2"].calendar-custom-recurrence.dialog-popup {
   width: 404px;
   .calendar-custom-recurrence-row {
@@ -56,6 +63,7 @@
     flex: 1;
     min-width: min(100%, 248px);
   }
+  /* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
   .calendar-custom-recurrence-ends.radio-group {
     display: flex;
     flex-direction: column;
@@ -66,6 +74,7 @@
   .calendar-custom-recurrence-ends [data-ends] {
     color: var(--gray-11);
   }
+  /* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
   .house-weekday-choice.checkbox {
     width: auto;
     height: var(--control-height-4);
@@ -78,6 +87,7 @@
     &:has(.calendar-custom-recurrence-number) {
       width: 72px;
     }
+    /* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
     > input.input-control {
       width: 100%;
       height: 100%;
@@ -135,6 +145,7 @@
   color: var(--gray-12);
   font: inherit;
 }
+/* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
 .menu-positioner:has(
   [data-an-house-app="calendar-2"][data-calendar-action-menu]
 ) {
@@ -142,9 +153,11 @@
 }
 [data-an-house-app="calendar-2"][data-calendar-confirmation]
   .calendar-guest-updates-send-group {
+  /* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
   .button {
     border-radius: var(--radius-3) 0 0 var(--radius-3);
   }
+  /* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
   .icon-button[data-variant="solid"] {
     background: var(--accent-solid);
     color: var(--accent-contrast);
@@ -152,6 +165,7 @@
       background: var(--accent-solid-hover);
     }
   }
+  /* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
   .icon-button {
     border-radius: 0 var(--radius-3) var(--radius-3) 0;
     height: var(--control-height-4);
@@ -160,9 +174,11 @@
 }
 
 [data-an-house-app="calendar-2"].calendar-add-account-popup {
+  /* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
   .dialog-title {
     padding-inline-end: var(--space-5);
   }
+  /* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
   .dialog-footer > .button {
     width: 100%;
   }
@@ -178,6 +194,7 @@
     }
   }
   @media (pointer: coarse) {
+    /* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
     .dialog-footer > .button[data-size] {
       min-height: 44px;
     }

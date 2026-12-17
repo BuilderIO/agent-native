@@ -97,6 +97,7 @@ export interface SchedulingAvailabilityDraft {
   minimumNoticeMinutes: number | null;
   maximumWindowDays: number | null;
   bookingWindowExpanded?: boolean;
+  // guard:allow-required-description - scheduling availability draft description field, not UI chrome
   description: string;
 }
 

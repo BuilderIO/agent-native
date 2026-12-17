@@ -134,7 +134,9 @@ const toolkitI18nCatalog = createToolkitI18nCatalog({
 function loadAdditionalCalendarLocale(locale: string) {
   switch (locale) {
     case "da-DK":
-      return import("./da-DK").then(({ default: messages }) => messages);
+      return import("../lib/calendar-locale-overrides/da-DK").then(
+        ({ default: messages }) => messages,
+      );
     case "en-GB":
       return import("../lib/calendar-locale-overrides/en-GB").then(
         ({ default: messages }) => messages,

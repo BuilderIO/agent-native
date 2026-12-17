@@ -2381,6 +2381,7 @@ export function CalendarAccountSettingsPage({
     key: CalendarMeetingNotesShortcutFilter;
     id: string;
     label: string;
+    // guard:allow-required-description - settings radio option subtitle from i18n catalog
     description: string;
   }> = [
     {

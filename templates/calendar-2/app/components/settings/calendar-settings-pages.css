@@ -427,6 +427,7 @@
   font-weight: 400;
 }
 
+/* guard:allow-part-class selector excludes design-system part classes via :where(:not(...)) */
 .calendar-settings-select:where(:not(.select-trigger)) {
   width: 100%;
   height: 30px;
@@ -442,6 +443,7 @@
   line-height: 18px;
 }
 
+/* guard:allow-part-class selector excludes design-system part classes via :where(:not(...)) */
 .calendar-settings-page[data-settings-page="general"]
   .calendar-settings-select:where(:not(.select-trigger)) {
   width: fit-content;
@@ -449,6 +451,7 @@
   max-width: 100%;
 }
 
+/* guard:allow-part-class selector excludes design-system part classes via :where(:not(...)) */
 .calendar-settings-page[data-settings-page="general"]
   #calendar-settings-meeting-threshold:where(:not(.select-trigger)) {
   width: 190px;
@@ -459,11 +462,13 @@
   min-width: var(--radix-select-trigger-width);
 }
 
+/* guard:allow-part-class selector excludes design-system part classes via :where(:not(...)) */
 .calendar-settings-select:where(:not(.select-trigger))[data-state="open"] {
   background: rgb(0 0 0 / 4%);
   box-shadow: none;
 }
 
+/* guard:allow-part-class selector excludes design-system part classes via :where(:not(...)) */
 .dark
   .calendar-settings-select:where(:not(.select-trigger))[data-state="open"] {
   background: hsl(var(--primary-foreground) / 0.05);
@@ -669,6 +674,7 @@
   line-height: 18px;
 }
 
+/* guard:allow-part-class selector excludes design-system part classes via :where(:not(...)) */
 .calendar-settings-page[data-settings-page="general"]
   .calendar-settings-ai-workspace-row
   .calendar-settings-select:where(:not(.select-trigger)) {
@@ -909,6 +915,7 @@
   font-weight: 500;
 }
 
+/* guard:allow-part-class selector excludes design-system part classes via :where(:not(...)) */
 .calendar-settings-profile-page
   .calendar-settings-delete-button:where(:not(.button)) {
   --calendar-settings-delete-text: 3.3871 48.8189% 49.8039%;
@@ -928,6 +935,7 @@
   line-height: 18px;
 }
 
+/* guard:allow-part-class selector excludes design-system part classes via :where(:not(...)) */
 .dark
   .calendar-settings-profile-page
   .calendar-settings-delete-button:where(:not(.button)) {
@@ -936,6 +944,7 @@
   --calendar-settings-delete-surface-end: 0 0% 18.039%;
 }
 
+/* guard:allow-part-class selector excludes design-system part classes via :where(:not(...)) */
 .calendar-settings-profile-page
   .calendar-settings-delete-button:where(:not(.button)):hover {
   background-image: none;
@@ -1262,6 +1271,7 @@
   margin-right: 8px;
 }
 
+/* guard:allow-part-class selector excludes design-system part classes via :where(:not(...)) */
 .calendar-settings-custom-link-actions
   > .calendar-settings-custom-link-add:where(:not(.button)) {
   width: 48.7px;
@@ -1279,6 +1289,7 @@
   line-height: 18px;
 }
 
+/* guard:allow-part-class selector excludes design-system part classes via :where(:not(...)) */
 .dark
   .calendar-settings-custom-link-actions
   > .calendar-settings-custom-link-add:where(:not(.button)) {
@@ -1642,11 +1653,13 @@
   margin-left: 4px;
   vertical-align: text-bottom;
 }
+/* guard:allow-part-class selector excludes design-system part classes via :where(:not(...)) */
 .calendar-settings-shell button[role="switch"]:where(:not(.switch)) {
   font-size: 16px;
   padding: 1px;
   border-radius: var(--calendar-settings-switch-radius);
 }
+/* guard:allow-part-class selector excludes design-system part classes via :where(:not(...)) */
 .calendar-settings-shell button[role="switch"]:where(:not(.switch)) > span {
   font-size: 16px;
   border-radius: 50%;
@@ -1665,6 +1678,7 @@
   border-color: hsl(var(--primary-foreground) / 0.32);
 }
 
+/* guard:allow-part-class selector excludes design-system part classes via :where(:not(...)) */
 .calendar-settings-select:where(:not(.select-trigger)):focus-visible,
 .calendar-settings-select:where(:not(.select-trigger))[data-state="open"] {
   outline: none;

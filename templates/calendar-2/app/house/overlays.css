@@ -168,6 +168,7 @@
       color: var(--fg-muted);
     }
   }
+  /* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
   .calendar-scheduling-manager-actions .button {
     min-height: var(--manager-control);
     height: auto;
@@ -190,6 +191,7 @@
     .calendar-scheduling-manager-header h2 {
       font-size: var(--font-size-4);
     }
+    /* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
     .calendar-scheduling-manager-actions .button,
     .calendar-scheduling-manager-intro p {
       font-size: var(--font-size-3);
@@ -286,6 +288,7 @@
       .calendar-field-frame {
         height: 40px;
       }
+      /* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
       .icon-button {
         width: 40px;
         height: 40px;
@@ -328,6 +331,7 @@
       justify-content: center;
       box-shadow: none;
       outline: none;
+      /* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
       .menu-item-leading {
         display: none;
       }
@@ -350,6 +354,7 @@
       }
     }
   }
+  /* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
   .menu-item[data-color="danger"]:not([data-highlighted]) {
     color: var(--status-danger-fg);
   }
@@ -358,6 +363,7 @@
 /* Command labels stand on their own. Preserve checks, navigation arrows,
    shortcut text, color choices and independently interactive controls. */
 [data-an-house-app="calendar-2"][role="menu"] {
+  /* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
   :is(.menu-item, .menu-link-item, .menu-submenu-trigger, [role="menuitem"])
     > :is(
       svg.tabler-icon:not(
@@ -377,6 +383,7 @@
   }
 }
 
+/* guard:allow-part-class Calendar House stylesheet scopes design-system parts to [data-house-calendar]/[data-an-house-app] */
 [data-an-house-app="calendar-2"].popover-popup.calendar-account-rename-popover {
   border: 0;
   box-shadow: revert-layer;

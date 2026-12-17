@@ -1,3 +1,4 @@
+// guard:allow-result-contract - returns a standalone Zoom meeting joinUrl to attach to an event rather than a standalone app route
 import { defineAction, fail } from "@agent-native/core/action";
 import {
   createProviderApiRuntime,
