@@ -357,9 +357,9 @@ export function AppDetail({ app }: { app: App }) {
             </Link>
             {inStore && <OpenInApp type="app" id={app.id} />}
           </div>
-          <div className="flex items-center gap-4">
+          <div className="@container flex items-center gap-4">
             <AppIcon app={app} size={56} />
-            <h1 className="min-w-0 [overflow-wrap:anywhere] m-0 text-[length:var(--b-hero-title-size)] font-medium leading-tight tracking-[-0.035em]">
+            <h1 className="min-w-0 break-normal hyphens-none m-0 text-[length:min(var(--b-hero-title-size),calc((100cqw-72px)/7.5))] font-medium leading-tight tracking-[-0.035em]">
               {app.name}
             </h1>
           </div>

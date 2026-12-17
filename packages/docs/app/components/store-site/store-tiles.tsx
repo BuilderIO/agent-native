@@ -71,8 +71,8 @@ export function FeatureCard({
       className={`group @container block h-full overflow-hidden rounded-2xl bg-linear-to-br no-underline hover:no-underline ${tones[art] ?? "from-[#dedcff] to-[#aca5fa] text-[#242052]"}`}
     >
       <div className="flex h-full min-h-[215px] items-center justify-between gap-[3cqw] p-[5cqw] @min-[470px]:min-h-[255px]">
-        <div className="flex w-[44%] flex-col items-start gap-3">
-          <h3 className="m-0 text-[clamp(18px,5.5cqw,32px)] font-bold leading-[1.08] tracking-[-0.035em] [overflow-wrap:anywhere]">
+        <div className="flex w-[44%] min-w-min flex-col items-start gap-3">
+          <h3 className="m-0 text-[clamp(14px,5.5cqw,32px)] font-bold leading-[1.08] tracking-[-0.035em] break-normal hyphens-none">
             {name}
           </h3>
           <p className="m-0 text-[clamp(13px,3cqw,16px)] leading-snug">
@@ -82,7 +82,7 @@ export function FeatureCard({
             {action}
           </span>
         </div>
-        <div className="relative w-[53%] motion-safe:transition-transform motion-safe:group-hover:scale-[1.025]">
+        <div className="relative w-[53%] min-w-0 motion-safe:transition-transform motion-safe:group-hover:scale-[1.025]">
           <img
             src={image}
             loading="lazy"
@@ -120,7 +120,7 @@ export function AppRow({ app }: { app: App }) {
     >
       <AppIcon app={app} size={52} />
       <span className="min-w-0 flex-1">
-        <span className="block [overflow-wrap:anywhere] text-[15px] font-semibold tracking-[-0.01em]">
+        <span className="block break-normal hyphens-none text-[15px] font-semibold tracking-[-0.01em]">
           {app.name}
         </span>
         <span className="line-clamp-2 text-sm leading-snug text-[var(--b-text-secondary)]">
