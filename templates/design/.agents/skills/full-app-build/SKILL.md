@@ -115,7 +115,7 @@ Instead:
   "sent" and returns immediately, it does not wait for the app agent to
   finish.
 - **`send-builder-message`** `{designId, prompt}` (or `{designId,
-  firstPrompt: true}` for the saved build prompt) — for larger freeform
+firstPrompt: true}` for the saved build prompt) — for larger freeform
   requests that don't fit the "queue small edits, batch them" model (new
   features, structural changes, "wire up the backend for X"), relay a
   message straight to the app's coding agent instead of queuing edits.
@@ -191,8 +191,10 @@ the copy's own Build (see the leans below).
 ### Live Frame And Copies
 
 Each route has one live frame: the running app. It can't be edited. When the
-user asks to change the live frame, make a copy first with
-`capture-screen-to-canvas`, then edit the copy with `edit-design`. Copies never
+user asks to change what a live frame shows, call `navigate` with
+`view: "editor"`, the design id and `copyLiveFrame: true`, wait for the new copy
+in `get-design-snapshot`, then edit the copy with `edit-design`. Don't edit the
+app code for a visual change unless the user asks to build it. Copies never
 update on their own.
 
 ### Building Edits Made On Captured Frames

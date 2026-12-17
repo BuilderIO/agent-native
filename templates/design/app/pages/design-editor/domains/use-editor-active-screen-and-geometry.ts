@@ -374,6 +374,7 @@ export function useEditorActiveScreenAndGeometry({
   } = editorFilesAndSaving;
 
   const [screenZoom, setScreenZoom] = useState(FOCUSED_SCREEN_ZOOM);
+  const [liveFrameCopyRequested, setLiveFrameCopyRequested] = useState(false);
   const [cameraCommand, setCameraCommand] = useState<{
     fitBounds: FrameBounds;
     canvasZoom?: number;
@@ -1666,6 +1667,7 @@ export function useEditorActiveScreenAndGeometry({
                 });
               },
           selectTargetScreen: !widgetEmbed,
+          requestLiveFrameCopy: () => setLiveFrameCopyRequested(true),
         },
         command,
       ),
@@ -1812,6 +1814,8 @@ export function useEditorActiveScreenAndGeometry({
     overviewZoom,
     setZoom,
     applyDesignEditorCommand,
+    liveFrameCopyRequested,
+    setLiveFrameCopyRequested,
     activeCanvasSourceType,
     handleZoomIn,
     handleZoomOut,
