@@ -216,6 +216,8 @@ export function useEditorModes({
     exportCanvasFrameGeometryById,
     activeFile,
     handleBreakpointBarSelect,
+    liveFrameCopyRequested,
+    setLiveFrameCopyRequested,
   } = editorActiveScreenAndGeometry;
   const {
     setOverviewClearSelectionRequest,
@@ -698,6 +700,17 @@ export function useEditorModes({
     setPendingRefreshFrameId(appScreenId);
     navigateInteractToScreen(appScreenId);
   }, [appScreenId, navigateInteractToScreen]);
+  // The agent's request can land before the overview screens load, so it waits for the live frame.
+  useEffect(() => {
+    if (!liveFrameCopyRequested || !appScreenId) return;
+    setLiveFrameCopyRequested(false);
+    copyLiveFrame();
+  }, [
+    liveFrameCopyRequested,
+    appScreenId,
+    copyLiveFrame,
+    setLiveFrameCopyRequested,
+  ]);
   const editLiveFrame = useCallback(() => {
     toast.add({
       id: "live-frame-locked",
