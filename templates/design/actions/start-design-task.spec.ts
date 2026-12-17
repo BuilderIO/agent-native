@@ -29,9 +29,14 @@ describe("design planning", () => {
     });
     expect(plan.guides.map((g) => g.id)).toEqual(["table", "expressive"]);
     expect(plan.next).toContain("two distinct states");
+    expect(plan.next).toContain("Experiment is on at full strength");
     const normal = await start.run({ ...board, styleId: "signal-board" });
     expect(normal.next).toContain("Apply the resolved composition");
     expect(normal.next).not.toContain("two distinct states");
+    expect(normal.next).not.toContain("Experiment is on");
+    expect(normal.next).toContain("8px grid");
+    const edit = await start.run({ ...board, task: "edit" });
+    expect(edit.next).not.toContain("8px grid");
     expect(plan.style?.tokens["--font-data"]).toBeTruthy();
     expect(plan.styles).toBeUndefined();
     expect(start.outputSchema?.parse(plan)).toEqual(plan);
@@ -131,6 +136,7 @@ describe("design planning", () => {
       { visualIntent: { layout: "unknown", tone: "bold" } },
       { outline: [] },
       { direction: "  " },
+      { direction: "x".repeat(1201) },
     ]) {
       expect(start.schema.safeParse({ ...board, ...invalid }).success).toBe(
         false,

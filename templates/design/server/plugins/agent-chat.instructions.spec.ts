@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
+import { DESIGN_MCP_INSTRUCTIONS } from "../mcp-steering.js";
+
 const agentChatSource = readFileSync(
   new URL("./agent-chat.ts", import.meta.url),
   "utf8",
@@ -84,7 +86,7 @@ describe("external design authoring catalog", () => {
     expect(agentChatSource).toContain(
       'externalAgents: { writes: "allowlisted" }',
     );
-    expect(agentChatSource).toContain(
+    expect(DESIGN_MCP_INSTRUCTIONS).toContain(
       "tweakSelectionsRevision as expectedTweakSelectionsRevision",
     );
   });
