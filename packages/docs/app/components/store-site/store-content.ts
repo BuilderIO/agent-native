@@ -2,9 +2,10 @@ export type App = {
   id: string;
   name: string;
   category: string;
-  source: string;
+  source?: string;
   url: string;
   version?: string;
+  availability?: "web-only" | "source";
   icon: string;
 };
 export const firstPartyNames = {
@@ -16,7 +17,8 @@ export const firstPartyNames = {
   merge: "Agent-Native Merge",
   docs: "Agent-Native Docs",
   content: "Agent-Native Content",
-  design: "Agent-Native Design",
+  design: "Agent-Native Studio",
+  clips: "Agent-Native Clips",
 } as const;
 
 export const apps: App[] = [
@@ -56,6 +58,7 @@ export const apps: App[] = [
   },
   {
     id: "chat",
+    availability: "web-only",
     name: firstPartyNames.chat,
     category: "Communication",
     source:
@@ -259,6 +262,7 @@ export const apps: App[] = [
   },
   {
     id: "anicraft",
+    availability: "source",
     name: "AniCraft",
     category: "Video",
     source: "https://github.com/storytold/anicraft",
@@ -267,6 +271,7 @@ export const apps: App[] = [
   },
   {
     id: "fontcraft",
+    availability: "source",
     name: "FontCraft",
     category: "Design",
     source: "https://github.com/storytold/fontcraft",
@@ -275,6 +280,7 @@ export const apps: App[] = [
   },
   {
     id: "loopcraft",
+    availability: "source",
     name: "LoopCraft",
     category: "Audio",
     source: "https://github.com/storytold/loopcraft",
@@ -283,6 +289,7 @@ export const apps: App[] = [
   },
   {
     id: "stencilcraft",
+    availability: "source",
     name: "StencilCraft",
     category: "Design",
     source: "https://github.com/storytold/stencilcraft",
@@ -352,6 +359,80 @@ export const apps: App[] = [
     source: "https://github.com/dreampuf/GraphvizOnline",
     url: "https://dreampuf.github.io/GraphvizOnline/",
     icon: "graphviz.svg",
+  },
+  {
+    id: "hyperframes",
+    name: "HyperFrames", // i18n-ignore: upstream product name
+    category: "Video",
+    source: "https://github.com/heygen-com/hyperframes",
+    url: "",
+    icon: "app-hyperframes.png",
+  },
+  {
+    id: "posthog",
+    name: "PostHog", // i18n-ignore: upstream product name
+    category: "Data",
+    source: "https://github.com/PostHog/posthog",
+    url: "",
+    icon: "posthog.svg",
+  },
+  {
+    id: "plannotator",
+    name: "Plannotator", // i18n-ignore: upstream product name
+    category: "Development",
+    source: "https://github.com/backnotprop/plannotator",
+    url: "",
+    icon: "plannotator.png",
+  },
+  {
+    id: "appflowy",
+    name: "AppFlowy", // i18n-ignore: upstream product name
+    category: "Writing",
+    source: "https://github.com/AppFlowy-IO/AppFlowy",
+    url: "",
+    icon: "appflowy.png",
+  },
+  {
+    id: "dbeaver",
+    name: "DBeaver", // i18n-ignore: upstream product name
+    category: "Data",
+    source: "https://github.com/dbeaver/dbeaver",
+    url: "",
+    icon: "dbeaver.png",
+  },
+  {
+    id: "docs",
+    name: firstPartyNames.docs,
+    category: "Writing",
+    source:
+      "https://github.com/BuilderIO/agent-native/tree/main/templates/content",
+    url: "/apps/content",
+    icon: "app-docs.png",
+  },
+  {
+    id: "clips",
+    name: firstPartyNames.clips,
+    category: "Video",
+    source:
+      "https://github.com/BuilderIO/agent-native/tree/main/templates/clips",
+    url: "/apps/clips",
+    icon: "app-clips.png",
+  },
+  {
+    id: "design",
+    name: firstPartyNames.design,
+    category: "Design",
+    source:
+      "https://github.com/BuilderIO/agent-native/tree/main/templates/design",
+    url: "/apps/design",
+    icon: "app-design.png",
+  },
+  {
+    id: "merge",
+    name: firstPartyNames.merge,
+    category: "Development",
+    url: "",
+    icon: "app-merge.png",
   },
 ];
 

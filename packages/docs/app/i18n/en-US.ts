@@ -15,6 +15,7 @@ const enUS = {
       "Press ⌘S, choose a folder and confirm Save. If you cancel, press ⌘S again. Close the file and use File → Open to check your drawing.",
   },
   store: {
+    openInApp: "Open in app",
     storeName: "Store",
     discover: "Discover",
     appsAndMods: "Apps and mods",
@@ -75,7 +76,40 @@ const enUS = {
     pickerMod: "Point to a page element to show your agent what to change.",
     cornersMod: "Give buttons and fields sharper corners.",
     scrollMod: "Make scrollbars easier to grab.",
+    modDescriptions: {
+      "excalidraw-dark":
+        "Follow the desktop theme while keeping ink and photo colors accurate.",
+      "excalidraw-slides":
+        "Sort slides from left to right without moving frames on the canvas.",
+      "photocraft-darkroom": "Keep floating controls over a full-screen photo.",
+      "last-project": "Start a chat in your current or last project with ⌘N.",
+      "super-productivity-freshstart":
+        "Reschedule overdue tasks without moving deadlines.",
+      "super-productivity-focus3":
+        "Pin three tasks for today and fold the rest away.",
+      "super-productivity-alltasks": "Search tasks across all your projects.",
+      "posthog-dense": "Fit more charts on each dashboard.",
+      "opencode-review": "Mark a file as reviewed and jump to the next diff.",
+      "figcraft-agent-mentions":
+        "Ask your assistant about a shape in a pinned comment.",
+      "photocraft-agent-mentions":
+        "Ask your assistant about an image layer in a comment.",
+      "photocraft-comments":
+        "Keep feedback attached to the layer it describes.",
+      "dbeaver-assistant": "Ask about the SQL you are working on.",
+      "appflowy-assistant": "Discuss a passage selected in your document.",
+      "figcraft-original-tabs": "Keep open documents in the desktop tab bar.",
+    },
     summaries: {
+      hyperframes: "Create videos with HTML and CSS.",
+      posthog: "Explore product usage in dashboards.",
+      plannotator: "Review Markdown plans and share feedback.",
+      appflowy: "Organize notes and documents on your Mac.",
+      dbeaver: "Browse databases and run SQL queries.",
+      docs: "Write and edit documents together.",
+      clips: "Record and share short videos.",
+      design: "Design and edit interactive prototypes.",
+      merge: "Review code changes and pull requests.",
       mail: "Read and reply from your existing Gmail inbox.",
       calendar: "Sync with your existing Google Calendar.",
       chat: "Connect your team’s Slack workspace.",

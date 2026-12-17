@@ -839,7 +839,19 @@ const previews: Partial<Record<string, () => ReactNode>> = {
   "excalidraw-code-window": CodeWindowPreview,
 };
 
-export function ModPreview({ mod }: { mod: Mod }) {
+export function ModPreview({
+  mod,
+  fallback,
+}: {
+  mod: Mod;
+  fallback: ReactNode;
+}) {
   const Preview = previews[mod.id];
-  return Preview ? <Preview /> : null;
+  return Preview ? (
+    <Preview />
+  ) : (
+    <div className="absolute inset-0 grid place-items-center" aria-hidden>
+      {fallback}
+    </div>
+  );
 }

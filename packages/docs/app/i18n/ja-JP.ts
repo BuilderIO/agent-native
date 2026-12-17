@@ -17,6 +17,7 @@ const jaJP = {
       "⌘S を押し、フォルダを選んで保存します。キャンセルしたら再度 ⌘S を押します。ファイルを閉じ、File → Open で図形を確認します。",
   },
   store: {
+    openInApp: "アプリで開く",
     storeName: "ストア",
     discover: "見つける",
     appsAndMods: "アプリと Mod",
@@ -77,7 +78,41 @@ const jaJP = {
     pickerMod: "ページ上で変更したい要素をエージェントに指定。",
     cornersMod: "ボタンや入力欄の角を四角くします。",
     scrollMod: "スクロールバーをつかみやすくします。",
+    modDescriptions: {
+      "excalidraw-dark":
+        "ペンや写真の色を保ち、デスクトップのテーマに合わせます。",
+      "excalidraw-slides": "フレームを動かさずにスライドを左から右へ並べます。",
+      "photocraft-darkroom": "全画面写真の上に操作パネルを浮かべます。",
+      "last-project":
+        "⌘N で現在または前回のプロジェクトにチャットを作成します。",
+      "super-productivity-freshstart":
+        "期限を変えずに期限切れのタスクを再計画します。",
+      "super-productivity-focus3":
+        "今日のタスクを 3 件固定し、残りを折りたたみます。",
+      "super-productivity-alltasks":
+        "すべてのプロジェクトでタスクを検索します。",
+      "posthog-dense": "各ダッシュボードにより多くのグラフを表示します。",
+      "opencode-review": "ファイルを確認済みにして次の差分へ移ります。",
+      "figcraft-agent-mentions":
+        "固定コメントで図形についてアシスタントに質問します。",
+      "photocraft-agent-mentions":
+        "画像のレイヤーについてコメントでアシスタントに質問します。",
+      "photocraft-comments": "フィードバックを対象のレイヤーに紐付けます。",
+      "dbeaver-assistant": "作成中の SQL について質問します。",
+      "appflowy-assistant": "文書で選択した箇所について話し合います。",
+      "figcraft-original-tabs":
+        "開いた文書をデスクトップのタブバーに表示します。",
+    },
     summaries: {
+      hyperframes: "HTML と CSS で動画を作成します。",
+      posthog: "ダッシュボードで製品の利用状況を分析します。",
+      plannotator: "Markdown の計画書を確認し、フィードバックを共有します。",
+      appflowy: "Mac 上でメモや文書を整理します。",
+      dbeaver: "データベースを閲覧し、SQL クエリを実行します。",
+      docs: "文書を共同で作成、編集します。",
+      clips: "短い動画を録画して共有します。",
+      design: "操作可能なプロトタイプを設計、編集します。",
+      merge: "コードの変更とプルリクエストを確認します。",
       mail: "いつもの Gmail でメールを読んで返信できます。",
       calendar: "お使いの Google カレンダーと同期できます。",
       chat: "チームの Slack ワークスペースに接続できます。",

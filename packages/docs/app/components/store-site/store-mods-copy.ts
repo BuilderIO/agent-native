@@ -1,12 +1,13 @@
 import { useT } from "@agent-native/core/client/i18n";
 
-import { firstPartyNames } from "./store-content";
+import enUS from "../../i18n/en-US";
+import { apps, firstPartyNames } from "./store-content";
 import type { ModAppId } from "./store-mods-data";
 
 // English defaults for the Mods catalog. Keys live under store.mods.*; the two
 // original T3 mods keep their existing store.sidebarMod and store.pickerMod
 // summaries so translated locales stay intact.
-const names: Record<string, string> = {
+const names: Partial<Record<string, string>> = {
   "simple-sidebar": "Simple Sidebar",
   "browser-element-picker": "Browser Element Picker",
   inbox: "Inbox",
@@ -30,9 +31,24 @@ const names: Record<string, string> = {
   "hyperframes-linked-narration": "Linked Narration",
   "squoosh-batch-compression": "Batch Compression",
   "excalidraw-code-window": "Code Window",
+  "excalidraw-dark": "Fixed Dark Mode",
+  "excalidraw-slides": "Slides sidebar",
+  "photocraft-darkroom": "Darkroom Layout",
+  "last-project": "New Chat in Last Project",
+  "super-productivity-freshstart": "Overdue Fresh Start",
+  "super-productivity-focus3": "Daily Focus 3",
+  "super-productivity-alltasks": "All Tasks",
+  "posthog-dense": "Dense dashboards",
+  "opencode-review": "Review progress",
+  "figcraft-agent-mentions": "Agent mentions for FigCraft",
+  "photocraft-agent-mentions": "Agent mentions for PhotoCraft",
+  "photocraft-comments": "Layer comments",
+  "dbeaver-assistant": "Ask an assistant about SQL",
+  "appflowy-assistant": "Ask an assistant about selected text",
+  "figcraft-original-tabs": "Use Agent-Native tabs",
 };
 
-const summaries: Record<string, string> = {
+const summaries: Partial<Record<string, string>> = {
   inbox: "See chats waiting on you.",
   "local-assistant-mentions":
     "Tag a named desktop assistant in a Docs comment or Team Chat thread.",
@@ -73,41 +89,48 @@ const summaries: Record<string, string> = {
 };
 
 // The existing localized summaries.
-const legacySummaryKeys: Record<string, string> = {
+const legacySummaryKeys: Partial<Record<string, string>> = {
   "simple-sidebar": "store.sidebarMod",
   "browser-element-picker": "store.pickerMod",
 };
-const legacySummaries: Record<string, string> = {
+const legacySummaries: Partial<Record<string, string>> = {
   "simple-sidebar": "Pin your chats and spot replies at a glance.",
   "browser-element-picker":
     "Point to a page element to show your agent what to change.",
 };
 
-const appNames: Record<Exclude<ModAppId, "t3">, string> = {
-  "agent-native": "Agent-Native",
-  ...firstPartyNames,
-  figcraft: "FigCraft",
-  photocraft: "PhotoCraft",
-  pdfcraft: "PdfCraft",
-  excalidraw: "Excalidraw",
-  squoosh: "Squoosh",
-  hyperframes: "HyperFrames",
-};
+const appNames = new Map([
+  ...Object.entries(firstPartyNames),
+  ...apps.map(({ id, name }) => [id, name] as const),
+  ["agent-native", "Agent-Native"] as const,
+]);
+
+export function modName(id: string) {
+  return names[id] ?? id;
+}
+
+const descriptions: Partial<Record<string, string>> =
+  enUS.store.modDescriptions;
+export function modSummary(id: string) {
+  return legacySummaries[id] ?? descriptions[id] ?? summaries[id] ?? "";
+}
 
 export function useModCopy() {
   const t = useT();
   const s = (key: string, defaultValue: string) =>
     t(`store.mods.${key}`, { defaultValue });
   return {
-    allApps: s("allApps", "All apps"),
+    allApps: t("store.all"),
     filterByApp: s("filterByApp", "Filter mods by app"),
-    appName: (id: Exclude<ModAppId, "t3">) => s(`app.${id}`, appNames[id]),
-    name: (id: string) => s(`${id}.name`, names[id] ?? id),
+    appName: (id: ModAppId) => s(`app.${id}`, appNames.get(id) ?? id),
+    name: (id: string) => s(`${id}.name`, modName(id)),
     summary: (id: string) => {
-      const legacy = legacySummaryKeys[id];
-      return legacy
-        ? t(legacy, { defaultValue: legacySummaries[id] })
-        : s(`${id}.summary`, summaries[id] ?? "");
+      const key =
+        legacySummaryKeys[id] ??
+        (descriptions[id]
+          ? `store.modDescriptions.${id}`
+          : `store.mods.${id}.summary`);
+      return t(key, { defaultValue: modSummary(id) });
     },
   };
 }

@@ -8,6 +8,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import frFR from "../../i18n/fr-FR";
 import { AppDetail, StoreApps } from "./store-apps";
 import { apps } from "./store-content";
+import { STORE_META, storeAppsMeta } from "./store-meta";
 
 vi.mock("@agent-native/core/client/i18n", async (original) => ({
   ...(await original<typeof import("@agent-native/core/client/i18n")>()),
@@ -147,3 +148,83 @@ it.each([true, false])(
     }
   },
 );
+
+it.each(["excalidraw-slides", "photocraft-darkroom", "excalidraw-code-window"])(
+  "opens only the named mod in Desktop for %s",
+  (mod) => {
+    render(
+      <MemoryRouter
+        initialEntries={[
+          "/apps/?tab=mods&mod=" + mod + "&install=true&app=mail&preview=store",
+        ]}
+      >
+        <StoreApps />
+      </MemoryRouter>,
+    );
+    expect(
+      screen
+        .getByRole("link", { name: "store.openInApp" })
+        .getAttribute("href"),
+    ).toBe("agentnative-app://store/mod/" + mod);
+  },
+);
+
+it("uses the app slug in the desktop link, retaining the browser download option", () => {
+  const app = apps.find((app) => app.id === "posthog");
+  if (!app) throw new Error("Missing PostHog listing");
+  render(
+    <MemoryRouter>
+      <AppDetail app={app} />
+    </MemoryRouter>,
+  );
+  expect(
+    screen.getByRole("link", { name: "store.openInApp" }).getAttribute("href"),
+  ).toBe("agentnative-app://store/app/posthog");
+  expect(
+    screen.getByRole("link", { name: "store.get" }).getAttribute("href"),
+  ).toBe("/fr-fr/download/");
+});
+
+it("resolves an incoming search and strips unknown parameters before returning to the app", () => {
+  render(
+    <MemoryRouter
+      initialEntries={[
+        "/apps/?tab=apps&category=develop&q=T3%20Code&install=true&mod=wrong",
+      ]}
+    >
+      <StoreApps />
+    </MemoryRouter>,
+  );
+  expect(screen.getByRole("searchbox").getAttribute("value")).toBe("T3 Code");
+  expect(
+    screen.getByRole("link", { name: "store.openInApp" }).getAttribute("href"),
+  ).toBe("agentnative-app://store/?tab=apps&category=develop&q=T3+Code");
+  expect(screen.getByText("T3 Code")).toBeTruthy();
+  expect(screen.queryByText("FigCraft")).toBeNull();
+});
+
+it("never forwards an unrecognized mod or invokes an action", () => {
+  render(
+    <MemoryRouter
+      initialEntries={["/apps/?tab=mods&mod=..%2Finstall&app=t3&run=yes"]}
+    >
+      <StoreApps />
+    </MemoryRouter>,
+  );
+  expect(
+    screen.getByRole("link", { name: "store.openInApp" }).getAttribute("href"),
+  ).toBe("agentnative-app://store/?tab=mods&app=t3");
+});
+
+it("uses the selected mod for the link preview and ignores arbitrary query text", () => {
+  const meta = storeAppsMeta("?tab=mods&mod=excalidraw-dark&q=private-text");
+  expect(meta).toContainEqual({
+    property: "og:title",
+    content: "Fixed Dark Mode · Agent-Native",
+  });
+  expect(JSON.stringify(meta)).not.toContain("private-text");
+  expect(storeAppsMeta("?tab=mods&mod=unknown")).toEqual(STORE_META.apps);
+  expect(storeAppsMeta("?tab=apps&mod=excalidraw-dark")).toEqual(
+    STORE_META.apps,
+  );
+});

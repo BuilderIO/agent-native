@@ -17,6 +17,7 @@ const koKR = {
       "⌘S를 누르고 폴더를 선택한 다음 저장하세요. 취소했다면 ⌘S를 다시 누르세요. 파일을 닫고 File → Open으로 그림을 확인하세요.",
   },
   store: {
+    openInApp: "앱에서 열기",
     storeName: "스토어",
     discover: "둘러보기",
     appsAndMods: "앱과 모드",
@@ -78,7 +79,40 @@ const koKR = {
     pickerMod: "에이전트에게 바꿀 페이지 요소를 알려 주세요.",
     cornersMod: "버튼과 입력란의 모서리를 각지게 만드세요.",
     scrollMod: "스크롤 막대를 더 쉽게 잡으세요.",
+    modDescriptions: {
+      "excalidraw-dark":
+        "잉크와 사진 색상을 유지하며 데스크톱 테마를 따르세요.",
+      "excalidraw-slides":
+        "프레임을 옮기지 않고 슬라이드를 왼쪽부터 정렬하세요.",
+      "photocraft-darkroom": "전체 화면 사진 위에 도구를 띄우세요.",
+      "last-project": "⌘N으로 현재 또는 마지막 프로젝트에서 채팅을 시작하세요.",
+      "super-productivity-freshstart":
+        "마감일을 바꾸지 않고 기한이 지난 작업의 일정을 조정하세요.",
+      "super-productivity-focus3":
+        "오늘의 작업 세 개를 고정하고 나머지를 접으세요.",
+      "super-productivity-alltasks": "모든 프로젝트에서 작업을 검색하세요.",
+      "posthog-dense": "대시보드에 더 많은 차트를 표시하세요.",
+      "opencode-review":
+        "파일을 검토한 것으로 표시하고 다음 차이점으로 이동하세요.",
+      "figcraft-agent-mentions":
+        "고정 댓글에서 어시스턴트에게 도형에 관해 질문하세요.",
+      "photocraft-agent-mentions":
+        "댓글로 이미지 레이어에 관해 어시스턴트에게 질문하세요.",
+      "photocraft-comments": "해당 레이어에 피드백을 연결하세요.",
+      "dbeaver-assistant": "작성 중인 SQL에 관해 질문하세요.",
+      "appflowy-assistant": "문서에서 선택한 부분에 관해 이야기하세요.",
+      "figcraft-original-tabs": "열린 문서를 데스크톱 탭 표시줄에 유지하세요.",
+    },
     summaries: {
+      hyperframes: "HTML과 CSS로 동영상을 만드세요.",
+      posthog: "대시보드에서 제품 사용 현황을 살펴보세요.",
+      plannotator: "Markdown 계획을 검토하고 의견을 공유하세요.",
+      appflowy: "Mac에서 메모와 문서를 정리하세요.",
+      dbeaver: "데이터베이스를 탐색하고 SQL 쿼리를 실행하세요.",
+      docs: "함께 문서를 작성하고 편집하세요.",
+      clips: "짧은 동영상을 녹화하고 공유하세요.",
+      design: "대화형 프로토타입을 설계하고 편집하세요.",
+      merge: "코드 변경 사항과 풀 리퀘스트를 검토하세요.",
       mail: "기존 Gmail 받은편지함에서 메일을 읽고 답장하세요.",
       calendar: "사용 중인 Google Calendar와 동기화하세요.",
       chat: "팀의 Slack 워크스페이스를 연결하세요.",

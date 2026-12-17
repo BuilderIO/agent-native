@@ -4,7 +4,6 @@ import {
   IconArrowUpRight,
   IconSearch,
 } from "@tabler/icons-react";
-import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
 
 import { Button } from "../website-redesign/ds/button";
@@ -23,6 +22,7 @@ import {
   appsInGroup,
 } from "./store-content";
 import { ModTile, ModsBrowser, StoreMods, mods } from "./store-mods";
+import { OpenInApp } from "./store-open";
 import { useStorePath } from "./store-site-flag";
 import {
   AppIcon,
@@ -81,20 +81,31 @@ function AppRows({ list }: { list: App[] }) {
 export function StoreApps() {
   const storePath = useStorePath();
   const t = useT();
-  const [query, setQuery] = useState("");
   const [params, setParams] = useSearchParams();
   const tab = tabs.find((id) => id === params.get("tab")) ?? "discover";
+  const query = params.get("q") ?? "";
+  const category =
+    tab === "apps"
+      ? appGroups.find(({ id }) => id === params.get("category"))?.id
+      : undefined;
+  function setQuery(value: string) {
+    const updated = new URLSearchParams(params);
+    if (value) updated.set("q", value);
+    else updated.delete("q");
+    setParams(updated, { replace: true, preventScrollReset: true });
+  }
   function setTab(next: Tab) {
     const updated = new URLSearchParams(params);
     updated.delete("mod");
     updated.delete("app");
     if (next === "discover") updated.delete("tab");
     else updated.set("tab", next);
-    setQuery("");
+    updated.delete("q");
+    updated.delete("category");
     setParams(updated, { preventScrollReset: true });
   }
   const term = query.trim().toLowerCase();
-  const results = apps
+  const results = (category ? appsInGroup(category) : apps)
     .filter((app) =>
       [
         app.name,
@@ -137,17 +148,24 @@ export function StoreApps() {
               <p className={muted}>{t("store.intro")}</p>
             </div>
             {tab !== "mods" && (
-              <label className="flex w-full items-center gap-3 rounded-lg border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] px-4 py-3 focus-within:ring-2 sm:w-[320px]">
-                <IconSearch size={20} aria-hidden />
-                <input
-                  aria-label={t("store.search")}
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder={t("store.search")}
-                  className="w-full border-0 bg-transparent text-base outline-none"
-                />
-              </label>
+              <div className="flex max-w-full flex-wrap items-center gap-3">
+                <label className="flex w-full items-center gap-3 rounded-lg border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] px-4 py-3 focus-within:ring-2 sm:w-[320px]">
+                  <IconSearch size={20} aria-hidden />
+                  <input
+                    aria-label={t("store.search")}
+                    type="search"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder={t("store.search")}
+                    className="w-full border-0 bg-transparent text-base outline-none"
+                  />
+                </label>
+                {tab === "discover" && !query ? (
+                  <OpenInApp type="discover" />
+                ) : (
+                  <OpenInApp type="apps" category={category} query={query} />
+                )}
+              </div>
             )}
           </div>
           <div
@@ -183,7 +201,19 @@ export function StoreApps() {
             aria-labelledby={"store-tab-" + tab}
             className="flex flex-col gap-10"
           >
-            {term && tab !== "mods" ? (
+            {category && (
+              <div className="flex items-center gap-4">
+                <h2 className={title}>{t(`store.${category}`)}</h2>
+                <button
+                  type="button"
+                  className="cursor-pointer bg-transparent underline"
+                  onClick={() => setTab("apps")}
+                >
+                  {t("store.all")}
+                </button>
+              </div>
+            )}
+            {(term || category) && tab !== "mods" ? (
               <section className="flex flex-col gap-4">
                 <h2 aria-live="polite" className={title}>
                   {t("store.results") + " · " + results.length}
@@ -273,19 +303,22 @@ export function AppDetail({ app }: { app: App }) {
   const storePath = useStorePath();
   const t = useT();
   const shots = appScreenshots(app);
-  const isDesktopApp = app.id === "t3" || app.id === "opencode";
+  const isDesktopApp = !app.url && app.availability !== "source";
 
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges">
         <GridInner className={panel}>
-          <Link
-            className="inline-flex items-center gap-2 self-start text-sm"
-            to={storePath("/apps")}
-          >
-            <IconArrowLeft size={16} />
-            {t("store.all")}
-          </Link>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Link
+              className="inline-flex items-center gap-2 text-sm"
+              to={storePath("/apps")}
+            >
+              <IconArrowLeft size={16} />
+              {t("store.all")}
+            </Link>
+            {!app.availability && <OpenInApp type="app" id={app.id} />}
+          </div>
           <div className="flex items-center gap-4">
             <AppIcon app={app} size={56} />
             <h1 className="min-w-0 [overflow-wrap:anywhere] m-0 text-[length:var(--b-hero-title-size)] font-medium leading-tight tracking-[-0.035em]">
@@ -317,9 +350,11 @@ export function AppDetail({ app }: { app: App }) {
                 {t("store.get")}
               </Button>
             ) : null}
-            <a className="inline-flex gap-2 items-center" href={app.source}>
-              {t("store.source")} <IconArrowUpRight size={16} />
-            </a>
+            {app.source && (
+              <a className="inline-flex gap-2 items-center" href={app.source}>
+                {t("store.source")} <IconArrowUpRight size={16} />
+              </a>
+            )}
           </div>
           {shots.length > 0 && (
             <div

@@ -13,6 +13,7 @@ import {
   mods,
   modsForApp,
 } from "./store-mods-data";
+import { OpenInApp } from "./store-open";
 import { MacDownload } from "./store-parts";
 import { useStorePath } from "./store-site-flag";
 import { AppIcon, TileFrame, tint } from "./store-tiles";
@@ -24,18 +25,7 @@ export { mods };
 const desktopIcons: Partial<Record<ModAppId, string>> = {
   meetings: "meetings",
   tasks: "tasks",
-  merge: "merge",
-  docs: "docs",
-  hyperframes: "hyperframes",
 };
-
-const t3 = apps.find((app) => app.id === "t3");
-
-function useAppName() {
-  const copy = useModCopy();
-  return (id: ModAppId) =>
-    id === "t3" ? (t3?.name ?? "T3 Code") : copy.appName(id);
-}
 
 function AppBadge({ app, size }: { app: ModAppId; size: number }) {
   const desktopIcon = desktopIcons[app];
@@ -66,7 +56,7 @@ function AppBadge({ app, size }: { app: ModAppId; size: number }) {
 export function ModTile({ mod, index }: { mod: Mod; index: number }) {
   const storePath = useStorePath();
   const copy = useModCopy();
-  const appName = useAppName();
+  const appName = copy.appName;
   return (
     <TileFrame
       to={storePath("/apps", "?tab=mods&mod=" + mod.id)}
@@ -87,7 +77,10 @@ export function ModTile({ mod, index }: { mod: Mod; index: number }) {
             className="absolute inset-4 size-[calc(100%-2rem)] rounded-lg border border-solid border-black/5 bg-white object-cover object-left-top shadow-lg motion-safe:transition-transform motion-safe:duration-300 group-hover:-translate-y-0.5"
           />
         ) : (
-          <ModPreview mod={mod} />
+          <ModPreview
+            mod={mod}
+            fallback={<AppBadge app={mod.app} size={84} />}
+          />
         )
       }
       icon={<AppBadge app={mod.app} size={40} />}
@@ -113,45 +106,80 @@ function ModGrid({ list, cols }: { list: readonly Mod[]; cols: string }) {
 export function ModsBrowser() {
   const t = useT();
   const copy = useModCopy();
-  const appName = useAppName();
+  const appName = copy.appName;
   const [params, setParams] = useSearchParams();
+  const query = params.get("q") ?? "";
   const selected = mods.find((mod) => mod.id === params.get("mod"));
   const appId = modAppIds.find((id) => id === params.get("app")) ?? "all";
   function setAppId(id: string) {
     const next = new URLSearchParams(params);
     next.delete("mod");
+    next.delete("q");
     if (id === "all") next.delete("app");
     else next.set("app", id);
     setParams(next, { preventScrollReset: true });
   }
-  const list = appId === "all" ? mods : modsForApp(appId);
+  const term = query.trim().toLowerCase();
+  const list = (appId === "all" ? mods : modsForApp(appId)).filter(
+    (mod) =>
+      !term ||
+      [copy.name(mod.id), copy.summary(mod.id), appName(mod.app)]
+        .join(" ")
+        .toLowerCase()
+        .includes(term),
+  );
   return (
     <section className="flex flex-col gap-4">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <h2 className="m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]">
           {t("store.modsShelf")}
         </h2>
-        <span className="relative inline-flex shrink-0">
-          <select
-            aria-label={copy.filterByApp}
-            value={appId}
-            onChange={(event) => setAppId(event.target.value)}
-            className="cursor-pointer appearance-none rounded-full border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] py-1.5 pr-9 pl-3.5 text-sm font-medium text-[var(--b-text-primary)]"
-          >
-            <option value="all">{copy.allApps}</option>
-            {modAppIds.map((id) => (
-              <option key={id} value={id}>
-                {appName(id)}
-              </option>
-            ))}
-          </select>
-          <IconChevronDown
-            size={16}
-            aria-hidden
-            className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-[var(--b-text-secondary)]"
-          />
-        </span>
+        <div className="flex max-w-full flex-wrap items-center gap-3">
+          <span className="relative inline-flex max-w-full">
+            <select
+              aria-label={copy.filterByApp}
+              value={appId}
+              onChange={(event) => setAppId(event.target.value)}
+              className="max-w-full cursor-pointer appearance-none rounded-full border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] py-1.5 pr-9 pl-3.5 text-sm font-medium text-[var(--b-text-primary)]"
+            >
+              <option value="all">{copy.allApps}</option>
+              {modAppIds.map((id) => (
+                <option key={id} value={id}>
+                  {appName(id)}
+                </option>
+              ))}
+            </select>
+            <IconChevronDown
+              size={16}
+              aria-hidden
+              className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-[var(--b-text-secondary)]"
+            />
+          </span>
+          {selected ? (
+            <OpenInApp type="mod" id={selected.id} />
+          ) : (
+            <OpenInApp
+              type="mods"
+              app={appId === "all" ? undefined : appId}
+              query={query}
+            />
+          )}
+        </div>
       </div>
+      {term && (
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="break-all">
+            {t("store.results")} · {list.length} · {query}
+          </span>
+          <button
+            type="button"
+            className="cursor-pointer bg-transparent underline"
+            onClick={() => setAppId(appId)}
+          >
+            {t("store.clear")}
+          </button>
+        </div>
+      )}
       {selected && (
         <article className="grid gap-6 rounded-2xl border border-solid border-[var(--b-border-default)] p-5 md:grid-cols-2">
           <div
@@ -168,7 +196,10 @@ export function ModsBrowser() {
                 className="absolute inset-0 size-full object-contain"
               />
             ) : (
-              <ModPreview mod={selected} />
+              <ModPreview
+                mod={selected}
+                fallback={<AppBadge app={selected.app} size={104} />}
+              />
             )}
           </div>
           <div className="flex flex-col items-start justify-center gap-4">

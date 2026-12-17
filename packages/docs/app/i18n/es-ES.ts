@@ -17,6 +17,7 @@ const esES = {
       "Pulsa ⌘S, elige una carpeta y confirma con Guardar. Si cancelas, vuelve a pulsar ⌘S. Cierra el archivo y comprueba el dibujo con File → Open.",
   },
   store: {
+    openInApp: "Abrir en la aplicación",
     storeName: "Tienda",
     discover: "Descubrir",
     appsAndMods: "Apps y mods",
@@ -79,7 +80,42 @@ const esES = {
     pickerMod: "Señala al agente qué elemento de la página debe cambiar.",
     cornersMod: "Redondea menos las esquinas de botones y campos.",
     scrollMod: "Agarra las barras de desplazamiento con facilidad.",
+    modDescriptions: {
+      "excalidraw-dark":
+        "Usa el tema del escritorio y conserva los colores de los trazos y las fotos.",
+      "excalidraw-slides":
+        "Ordena las diapositivas de izquierda a derecha sin mover los marcos.",
+      "photocraft-darkroom":
+        "Mantén los controles flotantes sobre la foto a pantalla completa.",
+      "last-project": "Inicia un chat en el proyecto actual o anterior con ⌘N.",
+      "super-productivity-freshstart":
+        "Reprograma las tareas atrasadas sin cambiar las fechas límite.",
+      "super-productivity-focus3":
+        "Fija tres tareas para hoy y contrae las demás.",
+      "super-productivity-alltasks": "Busca tareas en todos tus proyectos.",
+      "posthog-dense": "Muestra más gráficos en cada panel.",
+      "opencode-review":
+        "Marca un archivo como revisado y ve a la siguiente diferencia.",
+      "figcraft-agent-mentions":
+        "Pregunta al asistente por una forma en un comentario fijado.",
+      "photocraft-agent-mentions":
+        "Pregunta al asistente por una capa de la imagen en un comentario.",
+      "photocraft-comments": "Vincula cada comentario a su capa.",
+      "dbeaver-assistant": "Haz preguntas sobre tu consulta SQL.",
+      "appflowy-assistant": "Comenta un pasaje seleccionado en el documento.",
+      "figcraft-original-tabs":
+        "Mantén los documentos abiertos en la barra de pestañas del escritorio.",
+    },
     summaries: {
+      hyperframes: "Crea vídeos con HTML y CSS.",
+      posthog: "Analiza el uso del producto en paneles.",
+      plannotator: "Revisa planes en Markdown y comparte comentarios.",
+      appflowy: "Organiza notas y documentos en tu Mac.",
+      dbeaver: "Explora bases de datos y ejecuta consultas SQL.",
+      docs: "Escribe y edita documentos en equipo.",
+      clips: "Graba y comparte vídeos cortos.",
+      design: "Diseña y edita prototipos interactivos.",
+      merge: "Revisa cambios de código y solicitudes de incorporación.",
       mail: "Lee y responde correos desde tu bandeja de Gmail.",
       calendar: "Sincroniza el Calendario de Google que ya usas.",
       chat: "Conecta el espacio de Slack de tu equipo.",
