@@ -705,7 +705,12 @@ export function useEditorModes({
     if (!liveFrameCopyRequested || !appScreenId) return;
     setLiveFrameCopyRequested(false);
     copyLiveFrame();
-  }, [liveFrameCopyRequested, appScreenId, copyLiveFrame, setLiveFrameCopyRequested]);
+  }, [
+    liveFrameCopyRequested,
+    appScreenId,
+    copyLiveFrame,
+    setLiveFrameCopyRequested,
+  ]);
   const editLiveFrame = useCallback(() => {
     toast.add({
       id: "live-frame-locked",
