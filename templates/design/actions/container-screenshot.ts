@@ -1,8 +1,4 @@
 import { defineAction } from "@agent-native/core/action";
-import {
-  MAX_TOOL_RESULT_IMAGE_BASE64_CHARS,
-  MAX_TOOL_RESULT_IMAGES,
-} from "@agent-native/core/agent/tool-result-images";
 import { uploadFile } from "@agent-native/core/file-upload";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { z } from "zod";
@@ -81,16 +77,11 @@ export default defineAction({
       output: result.toolResult,
       projectInstructions,
       screenshots,
-      _agentImages: result.images
-        .filter(
-          (image) => image.data.length <= MAX_TOOL_RESULT_IMAGE_BASE64_CHARS,
-        )
-        .slice(0, MAX_TOOL_RESULT_IMAGES)
-        .map((image) => ({
-          data: image.data,
-          mediaType: image.mediaType,
-          label: `${params.path} (${image.width}px)`,
-        })),
+      _agentImages: result.images.map((image) => ({
+        data: image.data,
+        mediaType: image.mediaType,
+        label: `${params.path} (${image.width}px)`,
+      })),
     };
   },
 });

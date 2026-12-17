@@ -1131,3 +1131,56 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+AppFlowy: the project's welcome document, from its desktop listing on Flathub.
+https://flathub.org/apps/io.appflowy.AppFlowy
+https://github.com/AppFlowy-IO/AppFlowy/blob/main/doc/imgs/welcome.png
+
+PostHog: the HogFlix demo dashboard from PostHog's dashboard documentation.
+https://posthog.com/docs/product-analytics/dashboards
+https://res.cloudinary.com/dmukukwp6/image/upload/dashboard_light_61b3bab3b6.png
+
+SolidCraft: sample plate and assembly timeline from the project's example models.
+https://github.com/tangency-labs/solidcraft/blob/main/docs/screenshots/sample-plate.png
+https://github.com/tangency-labs/solidcraft/blob/main/docs/screenshots/timeline-2d-assembly.png
+
+Squoosh: local capture of the single-image editor with its built-in Large photo sample.
+https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/shared/prerendered-app/Intro/imgs/demos/demo-large-photo.jpg
+
+PhotoCraft Darkroom Layout screenshots, captured in PhotoCraft 0.24.6.
+Photographs used under the Unsplash License (https://unsplash.com/license).
+Moraine Lake by Andrew Svk, https://unsplash.com/photos/00VPCxkLBbo
+Kingfisher by Boris Smokrovic, https://unsplash.com/photos/Ori_JWlqVpc
+DBeaver Community (Apache-2.0), copyright DBeaver Corp. and contributors. DBeaver is a trademark of DBeaver Corp.
+The unmodified application icon identifies DBeaver and is plugins/org.jkiss.dbeaver.ui.app.standalone/icons/dbeaver256.png.
+https://github.com/dbeaver/dbeaver/blob/152768e134fedc4c03c0a5c6e8181343e39a914b/plugins/org.jkiss.dbeaver.ui.app.standalone/icons/dbeaver256.png
+HyperFrames Studio 0.10.42 shows local video projects.
+OpenCode shows its stock web interface in a disposable profile with no accounts. The conversation is a scripted example imported into an invented project; no model produced it, and the review is that project's real uncommitted git changes.
+DBeaver (screenshot converted to WebP)
+Captured from DBeaver Community 26.3.0 (Apache-2.0) running locally with a synthetic SQLite database created for the screenshot.
+
+Plannotator, annotate and guided-review from https://github.com/backnotprop/plannotator/tree/ce32bf3046a9ce0f835013e313f39c86193eb368/.github/assets
+MIT License
+
+Copyright (c) 2025 backnotprop
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+AppFlowy (AGPL-3.0) is a trademark of AppFlowy.IO. Its unmodified application icon, taken from the signed 0.15.3 release, identifies the app. https://github.com/AppFlowy-IO/AppFlowy
+PostHog icon
+Original artwork drawn for this listing. It does not use the PostHog logo or mascot.

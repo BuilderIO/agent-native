@@ -540,7 +540,6 @@ jobs:
       - uses: ./.github/actions/setup-pnpm
         with:
           restore-dist-cache: "true"
-          filter: ${{ matrix.installFilter }}
 
       - name: Restore Playwright browser cache
         if: matrix.browser
@@ -2158,6 +2157,7 @@ jobs:
       contents: read
       packages: read
     env:
+      AGENT_NATIVE_DOCS_PRERENDER_DEFAULT_LOCALE_ONLY: ${{ github.event_name == 'pull_request' }}
       DATABASE_URL: postgresql://postgres@127.0.0.1:5432/agent_native_build
     services:
       postgres:
@@ -2204,6 +2204,8 @@ jobs:
     if: needs.change-scope.result == 'success' && needs.change-scope.outputs.docs_only == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      AGENT_NATIVE_DOCS_PRERENDER_DEFAULT_LOCALE_ONLY: ${{ github.event_name == 'pull_request' }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
