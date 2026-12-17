@@ -872,6 +872,16 @@ function toLanes(bins: LaneBin[], coreMode: "changed" | "full"): Lane[] {
         ...(b.coreShard ? [CORE] : []),
         ...b.items.map((item) => item.name),
       ];
+      // These Core specs load template registries and plugins dynamically, outside Core's
+      // dependency graph. Expand installation only, leaving the test selection unchanged.
+      if (
+        b.coreFiles?.some(
+          (file) =>
+            file === TOOL_SEARCH_BENCHMARK_CORE_SPEC ||
+            CATALOG_CONTRACT_CORE_SPECS.some((spec) => spec === file),
+        )
+      )
+        installed.push("{templates/*}");
       return {
         lane: `lane-${i + 1}`,
         filters: packages.map((p) => `--filter ${p}`).join(" "),
