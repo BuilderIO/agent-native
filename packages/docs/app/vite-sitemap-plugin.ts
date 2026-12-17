@@ -195,7 +195,8 @@ export function buildPrerenderPaths(): string[] {
         !isDynamicCommunityPath(page.path) &&
         // Translated pages are ~90% of the prerender; deploys still build them.
         !(
-          process.env.DOCS_PRERENDER_DEFAULT_LOCALE_ONLY === "true" &&
+          process.env.AGENT_NATIVE_DOCS_PRERENDER_DEFAULT_LOCALE_ONLY ===
+            "true" &&
           normalizeLocaleCode(page.path.split("/").filter(Boolean)[0])
         ),
     )
