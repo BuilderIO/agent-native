@@ -1,16 +1,30 @@
 import { useT } from "@agent-native/core/client/i18n";
 
-import enUS from "../../i18n/en-US";
-import { apps, firstPartyNames } from "./store-content";
+import { firstPartyNames } from "./store-content";
 import type { ModAppId } from "./store-mods-data";
 
 // English defaults for the Mods catalog. Keys live under store.mods.*; the two
 // original T3 mods keep their existing store.sidebarMod and store.pickerMod
 // summaries so translated locales stay intact.
-const names: Partial<Record<string, string>> = {
+const names: Record<string, string> = {
+  "photocraft-agent-mentions": "Agent mentions",
+  "figcraft-agent-mentions": "Agent mentions",
+  "appflowy-assistant": "Ask an assistant",
+  "figcraft-original-tabs": "Original tabs",
+  "photocraft-comments": "Layer comments",
+  "photocraft-darkroom": "Darkroom Layout",
+  "opencode-review": "Review progress",
+  "posthog-dense": "Dense dashboards",
+  "last-project": "New Chat in Last Project",
+  inbox: "Inbox",
+  "excalidraw-dark": "Fixed Dark Mode",
+  "excalidraw-slides": "Slides sidebar",
+  "dbeaver-assistant": "Ask an assistant about SQL",
+  "super-productivity-focus3": "Daily Focus 3",
+  "super-productivity-freshstart": "Overdue Fresh Start",
+  "super-productivity-alltasks": "All Tasks",
   "simple-sidebar": "Simple Sidebar",
   "browser-element-picker": "Browser Element Picker",
-  inbox: "Inbox",
   "local-assistant-mentions": "Assistant Mentions",
   "calendar-focus-blocks": "Focus Blocks",
   "calendar-meeting-briefs": "Pre-Meeting Briefs",
@@ -20,36 +34,36 @@ const names: Partial<Record<string, string>> = {
   "mail-split-pane": "Split Reading Pane",
   "mail-compose-dock": "Docked Compose",
   "mail-unanswered-questions": "Unanswered Questions",
-  "slack-priority-feed": "Priority Feed",
-  "slack-new-replies": "Reply Catch-up",
-  "tasks-meeting-follow-ups": "Meeting Follow-ups",
   "merge-review-draft-tray": "Review Draft Tray",
   "content-promise-checklist": "Reviewed Promise Checklist",
-  "figcraft-classic-tools": "Classic Layout",
+  "figcraft-classic-tools": "Classic UI",
   "photocraft-history-wipe": "History Wipe",
   "pdfcraft-compare-ocr": "Compare OCR",
   "hyperframes-linked-narration": "Linked Narration",
   "squoosh-batch-compression": "Batch Compression",
   "excalidraw-code-window": "Code Window",
-  "excalidraw-dark": "Fixed Dark Mode",
-  "excalidraw-slides": "Slides sidebar",
-  "photocraft-darkroom": "Darkroom Layout",
-  "last-project": "New Chat in Last Project",
-  "super-productivity-freshstart": "Overdue Fresh Start",
-  "super-productivity-focus3": "Daily Focus 3",
-  "super-productivity-alltasks": "All Tasks",
-  "posthog-dense": "Dense dashboards",
-  "opencode-review": "Review progress",
-  "figcraft-agent-mentions": "Agent mentions for FigCraft",
-  "photocraft-agent-mentions": "Agent mentions for PhotoCraft",
-  "photocraft-comments": "Layer comments",
-  "dbeaver-assistant": "Ask an assistant about SQL",
-  "appflowy-assistant": "Ask an assistant about selected text",
-  "figcraft-original-tabs": "Use Agent-Native tabs",
 };
 
-const summaries: Partial<Record<string, string>> = {
-  inbox: "See chats waiting on you.",
+const summaries: Record<string, string> = {
+  "photocraft-agent-mentions": "Tag Claude or Codex in a comment.",
+  "figcraft-agent-mentions": "Tag Claude or Codex in a comment.",
+  "appflowy-assistant": "Ask about selected text on a page.",
+  "figcraft-original-tabs": "Open each design file in its own tab.",
+  "photocraft-comments": "Leave a note on the selected layer.",
+  "photocraft-darkroom":
+    "Edit photos edge to edge with the controls tucked away.",
+  "opencode-review": "Mark a file reviewed and jump to the next diff.",
+  "posthog-dense": "Fit more charts on each dashboard.",
+  "last-project": "Press ⌘N to start a chat in your current or last project.",
+  inbox: "Find chats that need a response.",
+  "excalidraw-dark": "Keep ink and photo colors true.",
+  "excalidraw-slides": "Sort slides left to right.",
+  "dbeaver-assistant": "Ask about selected SQL without running it.",
+  "super-productivity-focus3":
+    "Pin three tasks for today and fold the rest away.",
+  "super-productivity-freshstart":
+    "Reschedule overdue tasks without moving deadlines.",
+  "super-productivity-alltasks": "Search tasks across all your projects.",
   "local-assistant-mentions":
     "Tag a named desktop assistant in a Docs comment or Team Chat thread.",
   "calendar-focus-blocks":
@@ -66,16 +80,11 @@ const summaries: Partial<Record<string, string>> = {
   "mail-compose-dock": "Keep your inbox in view while writing a new message.",
   "mail-unanswered-questions":
     "Check every question in a message before you reply.",
-  "slack-priority-feed": "Sort unread team activity by importance.",
-  "slack-new-replies":
-    "Compare new replies with your unsent draft and add a sentence you can undo.",
-  "tasks-meeting-follow-ups":
-    "Review agent-proposed tasks and edits from meetings before applying them.",
   "merge-review-draft-tray": "Keep your pending review comments in one tray.",
   "content-promise-checklist":
     "Find promises in your own note, jump to each one, and add a checklist.",
   "figcraft-classic-tools":
-    "Move labeled tools above the canvas with flyouts that open below.",
+    "Dock tools across the top, with Layers on the left and Design on the right.",
   "photocraft-history-wipe":
     "Drag a divider to compare the canvas with a pinned history state.",
   "pdfcraft-compare-ocr":
@@ -89,30 +98,38 @@ const summaries: Partial<Record<string, string>> = {
 };
 
 // The existing localized summaries.
-const legacySummaryKeys: Partial<Record<string, string>> = {
+const legacySummaryKeys: Record<string, string> = {
   "simple-sidebar": "store.sidebarMod",
   "browser-element-picker": "store.pickerMod",
 };
-const legacySummaries: Partial<Record<string, string>> = {
+const legacySummaries: Record<string, string> = {
   "simple-sidebar": "Pin your chats and spot replies at a glance.",
   "browser-element-picker":
     "Point to a page element to show your agent what to change.",
 };
 
-const appNames = new Map([
-  ...Object.entries(firstPartyNames),
-  ...apps.map(({ id, name }) => [id, name] as const),
-  ["agent-native", "Agent-Native"] as const,
-]);
+const appNames: Record<Exclude<ModAppId, "t3">, string> = {
+  "agent-native": "Agent-Native",
+  ...firstPartyNames,
+  figcraft: "FigCraft",
+  photocraft: "PhotoCraft",
+  pdfcraft: "PdfCraft",
+  excalidraw: "Excalidraw",
+  squoosh: "Squoosh",
+  hyperframes: "HyperFrames",
+  appflowy: "AppFlowy",
+  dbeaver: "DBeaver",
+  posthog: "PostHog",
+  opencode: "OpenCode",
+  "super-productivity": "Super Productivity",
+};
 
 export function modName(id: string) {
   return names[id] ?? id;
 }
 
-const descriptions: Partial<Record<string, string>> =
-  enUS.store.modDescriptions;
 export function modSummary(id: string) {
-  return legacySummaries[id] ?? descriptions[id] ?? summaries[id] ?? "";
+  return legacySummaries[id] ?? summaries[id] ?? "";
 }
 
 export function useModCopy() {
@@ -120,17 +137,15 @@ export function useModCopy() {
   const s = (key: string, defaultValue: string) =>
     t(`store.mods.${key}`, { defaultValue });
   return {
-    allApps: t("store.all"),
+    allApps: s("allApps", "All apps"),
     filterByApp: s("filterByApp", "Filter mods by app"),
-    appName: (id: ModAppId) => s(`app.${id}`, appNames.get(id) ?? id),
+    appName: (id: Exclude<ModAppId, "t3">) => s(`app.${id}`, appNames[id]),
     name: (id: string) => s(`${id}.name`, modName(id)),
     summary: (id: string) => {
-      const key =
-        legacySummaryKeys[id] ??
-        (descriptions[id]
-          ? `store.modDescriptions.${id}`
-          : `store.mods.${id}.summary`);
-      return t(key, { defaultValue: modSummary(id) });
+      const legacy = legacySummaryKeys[id];
+      return legacy
+        ? t(legacy, { defaultValue: modSummary(id) })
+        : s(`${id}.summary`, modSummary(id));
     },
   };
 }

@@ -4,8 +4,11 @@ export type ModAppId =
   | "calendar"
   | "mail"
   | "meetings"
-  | "chat"
-  | "tasks"
+  | "super-productivity"
+  | "appflowy"
+  | "dbeaver"
+  | "opencode"
+  | "posthog"
   | "merge"
   | "docs"
   | "figcraft"
@@ -13,63 +16,76 @@ export type ModAppId =
   | "pdfcraft"
   | "excalidraw"
   | "squoosh"
-  | "hyperframes"
-  | "posthog"
-  | "appflowy"
-  | "dbeaver"
-  | "opencode"
-  | "super-productivity";
+  | "hyperframes";
 
-// shot: true when /store-preview/mods/<id>.webp holds a real feature crop.
 export const mods = [
-  { id: "simple-sidebar", app: "t3", shot: true },
-  { id: "mail-priority-inbox", app: "mail", shot: true },
-  { id: "figcraft-classic-tools", app: "figcraft", shot: false },
-  { id: "calendar-conflict-preview", app: "calendar", shot: true },
-  { id: "browser-element-picker", app: "t3", shot: true },
-  { id: "mail-split-pane", app: "mail", shot: false },
-  { id: "excalidraw-code-window", app: "excalidraw", shot: false },
-  { id: "slack-priority-feed", app: "chat", shot: false },
-  { id: "inbox", app: "t3", shot: false },
-  { id: "photocraft-history-wipe", app: "photocraft", shot: false },
-  { id: "calendar-focus-blocks", app: "calendar", shot: false },
-  { id: "merge-review-draft-tray", app: "merge", shot: true },
-  { id: "mail-compose-dock", app: "mail", shot: true },
-  { id: "mail-unanswered-questions", app: "mail", shot: true },
-  { id: "calendar-meeting-briefs", app: "calendar", shot: false },
-  { id: "meetings-to-tasks", app: "meetings", shot: false },
-  { id: "slack-new-replies", app: "chat", shot: false },
-  { id: "tasks-meeting-follow-ups", app: "tasks", shot: false },
-  { id: "content-promise-checklist", app: "docs", shot: false },
-  { id: "local-assistant-mentions", app: "agent-native", shot: false },
-  { id: "pdfcraft-compare-ocr", app: "pdfcraft", shot: false },
-  { id: "hyperframes-linked-narration", app: "hyperframes", shot: false },
-  { id: "squoosh-batch-compression", app: "squoosh", shot: false },
-  { id: "excalidraw-dark", app: "excalidraw", shot: true },
-  { id: "excalidraw-slides", app: "excalidraw", shot: true },
-  { id: "photocraft-darkroom", app: "photocraft", shot: true },
-  { id: "last-project", app: "t3", shot: false },
-  {
-    id: "super-productivity-freshstart",
-    app: "super-productivity",
-    shot: true,
-  },
-  { id: "super-productivity-focus3", app: "super-productivity", shot: true },
-  { id: "super-productivity-alltasks", app: "super-productivity", shot: true },
-  { id: "posthog-dense", app: "posthog", shot: false },
-  { id: "opencode-review", app: "opencode", shot: true },
-  { id: "figcraft-agent-mentions", app: "figcraft", shot: true },
-  { id: "photocraft-agent-mentions", app: "photocraft", shot: true },
-  { id: "photocraft-comments", app: "photocraft", shot: true },
-  { id: "dbeaver-assistant", app: "dbeaver", shot: false },
-  { id: "appflowy-assistant", app: "appflowy", shot: false },
-  { id: "figcraft-original-tabs", app: "figcraft", shot: false },
-] as const satisfies readonly { id: string; app: ModAppId; shot: boolean }[];
-
+  { id: "simple-sidebar", app: "t3" },
+  { id: "mail-priority-inbox", app: "mail" },
+  { id: "figcraft-classic-tools", app: "figcraft" },
+  { id: "calendar-conflict-preview", app: "calendar" },
+  { id: "browser-element-picker", app: "t3" },
+  { id: "mail-split-pane", app: "mail" },
+  { id: "excalidraw-code-window", app: "excalidraw" },
+  { id: "inbox", app: "t3" },
+  { id: "photocraft-history-wipe", app: "photocraft" },
+  { id: "calendar-focus-blocks", app: "calendar" },
+  { id: "merge-review-draft-tray", app: "merge" },
+  { id: "mail-compose-dock", app: "mail" },
+  { id: "mail-unanswered-questions", app: "mail" },
+  { id: "calendar-meeting-briefs", app: "calendar" },
+  { id: "meetings-to-tasks", app: "meetings" },
+  { id: "content-promise-checklist", app: "docs" },
+  { id: "local-assistant-mentions", app: "agent-native" },
+  { id: "pdfcraft-compare-ocr", app: "pdfcraft" },
+  { id: "hyperframes-linked-narration", app: "hyperframes" },
+  { id: "squoosh-batch-compression", app: "squoosh" },
+  { id: "super-productivity-alltasks", app: "super-productivity" },
+  { id: "super-productivity-freshstart", app: "super-productivity" },
+  { id: "super-productivity-focus3", app: "super-productivity" },
+  { id: "dbeaver-assistant", app: "dbeaver" },
+  { id: "excalidraw-slides", app: "excalidraw" },
+  { id: "excalidraw-dark", app: "excalidraw" },
+  { id: "last-project", app: "t3" },
+  { id: "posthog-dense", app: "posthog" },
+  { id: "opencode-review", app: "opencode" },
+  { id: "photocraft-darkroom", app: "photocraft" },
+  { id: "photocraft-comments", app: "photocraft" },
+  { id: "figcraft-original-tabs", app: "figcraft" },
+  { id: "appflowy-assistant", app: "appflowy" },
+  { id: "figcraft-agent-mentions", app: "figcraft" },
+  { id: "photocraft-agent-mentions", app: "photocraft" },
+] as const satisfies readonly { id: string; app: ModAppId }[];
 export type Mod = (typeof mods)[number];
 
+export function modImage(mod: Mod) {
+  if (mod.id === "meetings-to-tasks" || mod.id === "appflowy-assistant")
+    return undefined;
+  const extension =
+    mod.id === "last-project" || mod.id === "posthog-dense" ? "svg" : "webp";
+  return "/store-preview/mods/" + mod.id + "." + extension;
+}
+export const featuredMods = [
+  "photocraft-darkroom",
+  "figcraft-classic-tools",
+  "excalidraw-dark",
+  "excalidraw-code-window",
+  "simple-sidebar",
+  "browser-element-picker",
+  "photocraft-history-wipe",
+  "mail-priority-inbox",
+  "calendar-conflict-preview",
+].flatMap((id) => mods.find((mod) => mod.id === id) ?? []);
 // Apps that have at least one mod, in catalog order.
 export const modAppIds = [...new Set(mods.map((mod) => mod.app))] as ModAppId[];
 
 export const modsForApp = (app: string) =>
   mods.filter((mod) => mod.app === app);
+
+export function modIcon(mod: Mod) {
+  const id = mod.id.endsWith("-agent-mentions")
+    ? "agent-mentions"
+    : mod.id === "figcraft-original-tabs"
+      ? "original-tabs"
+      : mod.id;
+  return "/store-preview/mods/icons/" + id + ".svg";
+}

@@ -310,8 +310,14 @@ const modeSelection = modeTargets[mode].map((id) => {
   if (!target) throw new Error(`Unknown prebuild target: ${id}`);
   return target;
 });
-const isInstalled = (target: PackageTarget) =>
-  existsSync(path.join(target.dir, "node_modules"));
+// The CI dist cache restores node_modules/.cache, so that alone doesn't mean pnpm installed the package.
+const isInstalled = (target: PackageTarget) => {
+  const modules = path.join(target.dir, "node_modules");
+  return (
+    existsSync(modules) &&
+    readdirSync(modules).some((entry) => entry !== ".cache")
+  );
+};
 const selectedTargets =
   mode === "postinstall" ? modeSelection.filter(isInstalled) : modeSelection;
 const skippedTargets = modeSelection.filter(

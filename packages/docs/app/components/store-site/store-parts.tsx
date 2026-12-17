@@ -4,15 +4,24 @@ import { Link } from "react-router";
 
 import { useDesktopDownloadPath, useStorePath } from "./store-site-flag";
 
-export function MacDownload() {
+export function MacDownload({
+  compact,
+  to,
+  onClick,
+}: {
+  compact?: boolean;
+  to?: string;
+  onClick?: () => void;
+}) {
   const t = useT();
   const downloadPath = useDesktopDownloadPath();
   return (
     <Link
-      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--fg)] px-5 text-[15px] font-semibold !text-[var(--bg)] !no-underline transition-opacity hover:opacity-85"
-      to={downloadPath}
+      className={`inline-flex items-center justify-center gap-2 rounded-full bg-[var(--fg)] font-semibold !text-[var(--bg)] !no-underline transition-opacity hover:opacity-85 ${compact ? "min-h-10 px-4 text-sm" : "min-h-11 px-5 text-[15px]"}`}
+      to={to ?? downloadPath}
+      onClick={onClick}
     >
-      <IconBrandAppleFilled size={19} aria-hidden="true" />
+      <IconBrandAppleFilled size={compact ? 16 : 19} aria-hidden="true" />
       {t("store.download")}
     </Link>
   );

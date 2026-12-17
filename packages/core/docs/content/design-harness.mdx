@@ -34,7 +34,7 @@ The planning and style schemas are exported for use as tool input or output sche
 
 `designGuides` maps each `guideIdSchema` value to short guidance for that subject, such as `charts`, `mobile` or `interaction`. The text names no product tools. A host with its own tools for an entry, such as Design's `edit` and `multi-screen` guidance, can spread `designGuides` and replace those entries.
 
-`experimentDirection(planningStep?)` returns the Diverge instructions for one creation request. `planningStep` is optional text that names the host's planning call and is inserted before the sentence that fills its `direction` and `outline`.
+`experimentDirection(planningStep?)` returns the Diverge instructions for one creation request. `planningStep` is optional text that names the host's planning call and is inserted before the sentence that fills its `direction` and `outline`. `plannedExperimentDirection()` returns the same text for the result of the planning call itself, without the sentence that fills `direction` and `outline`.
 
 ## Render checks
 

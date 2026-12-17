@@ -17,16 +17,24 @@ const deDE = {
       "Drücke ⌘S, wähle einen Ordner und bestätige mit Speichern. Nach einem Abbruch drücke erneut ⌘S. Schließe die Datei und prüfe deine Zeichnung über File → Open.",
   },
   store: {
-    openInApp: "In der App öffnen",
     storeName: "Store",
     discover: "Entdecken",
     appsAndMods: "Apps und Mods",
+    openInApp: "In der App öffnen",
     seeAllMods: "Alle Mods ansehen",
     seeAll: "Alle anzeigen",
     featured: "Empfohlene Apps",
     creative: "Kreativtools",
     communication: "Kommunikation",
-    data: "Daten und Analysen",
+    data: "Daten und Diagramme",
+    media: "Audio und Video",
+    popularMods: "Beliebte Mods",
+    searchMods: "Mods suchen",
+    viewMod: "Mod ansehen",
+    sort: "Sortieren nach",
+    category: "Kategorie",
+    stars: "GitHub-Sterne",
+    name: "Name",
     productivity: "Produktivität",
     develop: "Entwicklertools",
     modsShelf: "Kostenlose Mods",
@@ -79,43 +87,14 @@ const deDE = {
     pickerMod: "Zeige deinem Agenten das Seitenelement, das er ändern soll.",
     cornersMod: "Weniger abgerundete Schaltflächen und Felder.",
     scrollMod: "Scrollleisten leichter greifen.",
-    modDescriptions: {
-      "excalidraw-dark":
-        "Übernimm das Desktop-Design und behalte die Farben von Stiften und Fotos bei.",
-      "excalidraw-slides":
-        "Sortiere Folien von links nach rechts, ohne Rahmen zu verschieben.",
-      "photocraft-darkroom":
-        "Zeige schwebende Steuerelemente über dem Foto im Vollbild an.",
-      "last-project":
-        "Starte mit ⌘N einen Chat im aktuellen oder letzten Projekt.",
-      "super-productivity-freshstart":
-        "Plane überfällige Aufgaben neu, ohne Fristen zu ändern.",
-      "super-productivity-focus3":
-        "Fixiere drei Aufgaben für heute und klappe die übrigen ein.",
-      "super-productivity-alltasks": "Durchsuche alle Projekte nach Aufgaben.",
-      "posthog-dense": "Zeige mehr Diagramme pro Dashboard an.",
-      "opencode-review":
-        "Markiere eine Datei als geprüft und gehe zum nächsten Unterschied.",
-      "figcraft-agent-mentions":
-        "Frage deinen Assistenten in einem angehefteten Kommentar nach einer Form.",
-      "photocraft-agent-mentions":
-        "Frage deinen Assistenten in einem Kommentar nach einer Bildebene.",
-      "photocraft-comments": "Ordne Feedback der passenden Ebene zu.",
-      "dbeaver-assistant": "Stelle Fragen zu deiner SQL-Abfrage.",
-      "appflowy-assistant": "Besprich einen markierten Textabschnitt.",
-      "figcraft-original-tabs":
-        "Zeige geöffnete Dokumente in der Desktop-Tableiste an.",
-    },
     summaries: {
-      hyperframes: "Videos mit HTML und CSS erstellen.",
-      posthog: "Produktnutzung in Dashboards analysieren.",
-      plannotator: "Markdown-Pläne prüfen und Feedback geben.",
-      appflowy: "Notizen und Dokumente auf dem Mac organisieren.",
-      dbeaver: "Datenbanken durchsuchen und SQL-Abfragen ausführen.",
-      docs: "Dokumente gemeinsam erstellen und bearbeiten.",
-      clips: "Kurze Videos aufnehmen und teilen.",
-      design: "Interaktive Prototypen gestalten und bearbeiten.",
-      merge: "Codeänderungen und Pull Requests prüfen.",
+      appflowy: "Plane Projekte mit Notizen und Datenbanken.",
+      dbeaver: "Frage Datenbanken ab und prüfe Tabellen.",
+      posthog: "Erkunde Dashboards aus deinem PostHog-Projekt.",
+      plannotator: "Kommentiere Pläne und prüfe Änderungen.",
+      hyperframes: "Zeige mit HTML erstellte Animationen an.",
+      clips: "Nimm deinen Bildschirm auf und teile eine Anleitung.",
+      design: "Erstelle Apps auf einer unendlichen Leinwand.",
       mail: "Lies und beantworte E-Mails in deinem Gmail-Postfach.",
       calendar: "Synchronisiere deinen bestehenden Google Kalender.",
       chat: "Verbinde den Slack-Workspace deines Teams.",

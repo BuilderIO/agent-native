@@ -17,16 +17,24 @@ const frFR = {
       "Appuyez sur ⌘S, choisissez un dossier puis confirmez avec Enregistrer. Si vous annulez, répétez ⌘S. Fermez le fichier et vérifiez votre dessin avec File → Open.",
   },
   store: {
-    openInApp: "Ouvrir dans l’application",
     storeName: "Boutique",
     discover: "Découvrir",
     appsAndMods: "Applications et mods",
+    openInApp: "Ouvrir dans l’application",
     seeAllMods: "Voir tous les mods",
     seeAll: "Tout voir",
     featured: "Apps en vedette",
     creative: "Création",
     communication: "Communication",
-    data: "Données et analyses",
+    data: "Données et diagrammes",
+    media: "Audio et vidéo",
+    popularMods: "Mods populaires",
+    searchMods: "Rechercher des mods",
+    viewMod: "Voir le mod",
+    sort: "Trier par",
+    category: "Catégorie",
+    stars: "Étoiles GitHub",
+    name: "Nom",
     productivity: "Productivité",
     develop: "Développement",
     modsShelf: "Mods gratuits",
@@ -80,46 +88,14 @@ const frFR = {
     pickerMod: "Indiquez à votre agent quel élément modifier sur la page.",
     cornersMod: "Réduisez l’arrondi des boutons et des champs.",
     scrollMod: "Saisissez plus facilement les barres de défilement.",
-    modDescriptions: {
-      "excalidraw-dark":
-        "Suivez le thème du bureau en préservant les couleurs des traits et des photos.",
-      "excalidraw-slides":
-        "Triez les diapositives de gauche à droite sans déplacer les cadres.",
-      "photocraft-darkroom":
-        "Gardez les commandes flottantes sur la photo en plein écran.",
-      "last-project":
-        "Lancez un chat dans le projet actuel ou précédent avec ⌘N.",
-      "super-productivity-freshstart":
-        "Replanifiez les tâches en retard sans modifier les échéances.",
-      "super-productivity-focus3":
-        "Épinglez trois tâches du jour et repliez les autres.",
-      "super-productivity-alltasks":
-        "Recherchez des tâches dans tous vos projets.",
-      "posthog-dense": "Affichez plus de graphiques par tableau de bord.",
-      "opencode-review":
-        "Marquez un fichier comme vérifié et passez à la différence suivante.",
-      "figcraft-agent-mentions":
-        "Interrogez votre assistant sur une forme dans un commentaire épinglé.",
-      "photocraft-agent-mentions":
-        "Interrogez votre assistant sur un calque dans un commentaire.",
-      "photocraft-comments": "Liez les commentaires au calque concerné.",
-      "dbeaver-assistant": "Posez des questions sur votre requête SQL.",
-      "appflowy-assistant":
-        "Discutez d’un passage sélectionné dans votre document.",
-      "figcraft-original-tabs":
-        "Gardez vos documents ouverts dans la barre d’onglets du bureau.",
-    },
     summaries: {
-      hyperframes: "Créez des vidéos en HTML et CSS.",
-      posthog:
-        "Analysez l’utilisation de votre produit dans des tableaux de bord.",
-      plannotator: "Relisez des plans Markdown et donnez votre avis.",
-      appflowy: "Organisez vos notes et documents sur votre Mac.",
-      dbeaver: "Parcourez des bases de données et lancez des requêtes SQL.",
-      docs: "Rédigez et modifiez des documents à plusieurs.",
-      clips: "Enregistrez et partagez des vidéos courtes.",
-      design: "Créez et modifiez des prototypes interactifs.",
-      merge: "Examinez les modifications de code et les demandes de fusion.",
+      appflowy: "Planifiez vos projets avec des notes et des bases de données.",
+      dbeaver: "Interrogez des bases de données et examinez des tables.",
+      posthog: "Explorez les tableaux de bord de votre projet PostHog.",
+      plannotator: "Annotez des plans et examinez les modifications.",
+      hyperframes: "Prévisualisez des animations créées en HTML.",
+      clips: "Enregistrez votre écran et partagez un tutoriel.",
+      design: "Créez des apps sur un canevas infini.",
       mail: "Lisez vos messages et répondez depuis votre boîte Gmail.",
       calendar: "Synchronisez votre agenda Google existant.",
       chat: "Connectez l’espace Slack de votre équipe.",
