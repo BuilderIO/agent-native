@@ -4519,6 +4519,23 @@ describe("buildUserContentWithAttachments", () => {
     expect(initialTools).not.toContain("ordinary-rare-tool");
   });
 
+  it("does not promote default tools when automatic context prefetch is disabled", () => {
+    const tools = actionsToEngineTools(
+      attachToolSearch({
+        starter: actionEntry({ readOnly: true }),
+        resources: actionEntry({ readOnly: true }),
+        "web-request": actionEntry({ readOnly: true }),
+        "rare-tool": actionEntry({ readOnly: true }),
+      }),
+    );
+
+    expect(
+      filterInitialEngineTools(tools, ["starter"], false).map(
+        (tool) => tool.name,
+      ),
+    ).toEqual(["starter", "tool-search"]);
+  });
+
   it("adds universal discovery tools to a configured starter list", () => {
     const tools = actionsToEngineTools(
       attachToolSearch({
@@ -13996,9 +14013,7 @@ describe("runAgentLoop", () => {
       },
     });
     const allTools = actionsToEngineTools(actions);
-    const initialTools = allTools.filter((tool) =>
-      ["starter", "tool-search"].includes(tool.name),
-    );
+    const initialTools = filterInitialEngineTools(allTools, ["starter"], false);
     const seenTools: string[][] = [];
     let streamCalls = 0;
 
