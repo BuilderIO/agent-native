@@ -27,6 +27,73 @@ templates/analytics/app/components/monitoring/UptimeTimelineBars.tsx|uptime ·
 templates/analytics/app/pages/adhoc/sql-dashboard/index.tsx|⌘⇧Z
 templates/assets/app/components/library/LibraryPresetGrid.tsx|Try:
 templates/assets/app/routes/brand-kits.$id.tsx|Add to context
+templates/calendar-2/app/components/CalendarSchedulingPanel.tsx|Title is required
+templates/calendar-2/app/components/CalendarStudio.tsx|Apple Maps
+templates/calendar-2/app/components/CalendarStudio.tsx|Google Maps
+templates/calendar-2/app/components/EventConferencingMenu.tsx|Meeting ID
+templates/calendar-2/app/components/EventConferencingMenu.tsx|Meeting code
+templates/calendar-2/app/components/calendar-scheduling-field-error.ts|calendarStudio.scheduling.description
+templates/calendar-2/app/components/calendar-scheduling-field-error.ts|calendarStudio.scheduling.title
+templates/calendar-2/app/components/calendars/CalendarStudioToolbarSurface.tsx|Fewer days
+templates/calendar-2/app/components/calendars/CalendarStudioToolbarSurface.tsx|More days
+templates/calendar-2/app/components/shortcuts/Calendar2CommandMenuProvider.tsx|Search people and calendars
+templates/calendar-2/app/components/shortcuts/day-travel-time-zone-command.ts|All time zones
+templates/calendar-2/app/components/shortcuts/day-travel-time-zone-command.ts|Travel to time zone…
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Align today in view
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Commit instantly
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Copy scheduling link
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Copy snippet
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Default hour size
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Display 2\u2009–\u20099 days
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Display day view
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Display month view
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Display week view
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Edit calendar\u2009/\u2009color
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Edit conferencing
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Edit day
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Edit description
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Edit docs and links
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Edit end time
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Edit location
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Edit meeting duration
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Edit participants
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Edit reminders
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Edit repeat pattern
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Edit start time
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Edit time zone
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Edit title
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Email participants
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Expand\u2009/\u2009collapse all-day
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Go to date
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Go to feedback
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Go to scheduling links
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Go to settings
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Go to today
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Hide teammate calendars
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Join conferencing
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Move view down
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Move view left
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Move view right
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Move view up
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Respond maybe
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Respond no
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Respond yes
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Save or confirm
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Search\u2009/\u2009Find
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Select next
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Select previous
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Show teammate calendar
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Show this view
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Show\u2009/\u2009hide declined events
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Show\u2009/\u2009hide participant overlays
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Show\u2009/\u2009hide weekends
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Toggle all-day
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Travel back home
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Update instantly no email
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Zoom hours in
+templates/calendar-2/app/components/shortcuts/shortcut-catalog.ts|Zoom hours out
+templates/calendar-2/app/components/views/CalendarStudioViews.tsx|Syncing calendar events
+templates/calendar-2/app/routes/google-permissions.tsx|Calendar | Google permissions
 templates/calendar/app/components/calendar/IntegrationsSidebar.tsx|Est.
 templates/clips/app/components/editor/timeline.tsx|Recording began after the countdown ·
 templates/clips/app/routes/_app.meetings._index.tsx|. You can reconnect it again from the Meetings page.

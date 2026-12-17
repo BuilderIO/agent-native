@@ -211,24 +211,6 @@ templates/assets/app/i18n/zh-TW|brandKitDetail.searchLibraryImages|Search librar
 templates/assets/app/i18n/zh-TW|brandKitDetail.subjectReferenceModelTip|Tip: gemini-3-pro-image holds up to 5 people consistent — best for photo references.
 templates/assets/app/i18n/zh-TW|brandKitDetail.uploadReferenceImage|Upload image
 templates/assets/app/i18n/zh-TW|brandKitDetail.uploadingReferenceImage|Uploading...
-templates/calendar/app/i18n/ar-SA|bookingLinks.googleMeet|Google Meet
-templates/calendar/app/i18n/ar-SA|eventForm.googleMeet|Google Meet
-templates/calendar/app/i18n/de-DE|bookingLinks.googleMeet|Google Meet
-templates/calendar/app/i18n/de-DE|eventForm.googleMeet|Google Meet
-templates/calendar/app/i18n/fr-FR|bookingLinks.googleMeet|Google Meet
-templates/calendar/app/i18n/fr-FR|eventForm.googleMeet|Google Meet
-templates/calendar/app/i18n/hi-IN|bookingLinks.googleMeet|Google Meet
-templates/calendar/app/i18n/hi-IN|eventForm.googleMeet|Google Meet
-templates/calendar/app/i18n/ja-JP|bookingLinks.googleMeet|Google Meet
-templates/calendar/app/i18n/ja-JP|eventForm.googleMeet|Google Meet
-templates/calendar/app/i18n/ko-KR|bookingLinks.googleMeet|Google Meet
-templates/calendar/app/i18n/ko-KR|eventForm.googleMeet|Google Meet
-templates/calendar/app/i18n/pt-BR|bookingLinks.googleMeet|Google Meet
-templates/calendar/app/i18n/pt-BR|eventForm.googleMeet|Google Meet
-templates/calendar/app/i18n/zh-CN|bookingLinks.googleMeet|Google Meet
-templates/calendar/app/i18n/zh-CN|eventForm.googleMeet|Google Meet
-templates/calendar/app/i18n/zh-TW|bookingLinks.googleMeet|Google Meet
-templates/calendar/app/i18n/zh-TW|eventForm.googleMeet|Google Meet
 templates/clips/app/i18n/es-ES|captureInstall.chromePendingDescription|Browser logs option is ready, pending the Chrome Web Store URL.
 templates/clips/app/i18n/es-ES|captureInstall.chromeTitle|Chrome extension
 templates/clips/app/i18n/es-ES|captureInstall.description|Use Chrome when you need browser logs, or desktop for the smoothest everyday capture.
