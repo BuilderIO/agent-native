@@ -7,7 +7,7 @@ import {
   sitePathForLocale,
 } from "../components/docs-locale";
 
-export function loader({ params, url }: LoaderFunctionArgs) {
+function loadLocale({ params, url }: LoaderFunctionArgs) {
   const locale = docsLocaleFromSegment(params.locale);
   if (!locale) {
     throw new Response("Not Found", { status: 404 });
@@ -22,7 +22,8 @@ export function loader({ params, url }: LoaderFunctionArgs) {
   return null;
 }
 
-export const clientLoader = loader;
+export const loader = loadLocale;
+export const clientLoader = loadLocale;
 
 export default function LocalizedSiteLayout() {
   return <Outlet />;
