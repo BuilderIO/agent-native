@@ -230,11 +230,34 @@ describe("interact capture bridge", () => {
         document.body.innerHTML = "<main>Snow report</main>";
       }, 400);
     });
-    await post(page, { type: INTERACT_CAPTURE, requestId: 10, mode: "page" });
+    await post(page, {
+      type: INTERACT_CAPTURE,
+      requestId: 10,
+      mode: "visible",
+    });
     const result = await waitForMessage(page, INTERACT_CAPTURE_RESULT);
     expect(result).toMatchObject({ requestId: 10, ok: true });
     expect(String(result.html)).toContain("Snow report");
     expect(String(result.html)).not.toContain("Loading application");
+
+    await frame.evaluate(() => {
+      document.body.insertAdjacentHTML(
+        "beforeend",
+        '<div role="status" aria-label="Loading results">Loading</div>',
+      );
+      setTimeout(() => {
+        document.querySelector('[aria-label="Loading results"]')?.remove();
+      }, 3_000);
+    });
+    await post(page, { type: INTERACT_CAPTURE, requestId: 11, mode: "page" });
+    await page.waitForFunction(() =>
+      (window as unknown as { __messages: Message[] }).__messages.some(
+        (message) => message.requestId === 11,
+      ),
+    );
+    const loaded = await waitForMessage(page, INTERACT_CAPTURE_RESULT);
+    expect(loaded).toMatchObject({ requestId: 11, ok: true });
+    expect(String(loaded.html)).toContain("Loading results");
     await page.close();
   });
 

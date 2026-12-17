@@ -2961,17 +2961,17 @@ export const interactCaptureBridgeScript: string = `"use strict";
       };
     }
     function pageIsLoading() {
-      return document.readyState !== "complete" || document.querySelector(
-        '[aria-busy="true"], [role="status"][aria-label*="loading" i]'
-      ) !== null;
+      return document.readyState !== "complete" || document.querySelector('[role="status"][aria-label*="loading" i]') !== null;
     }
+    var pageSettled = false;
     async function waitForPageToSettle() {
       var deadline = Date.now() + PAGE_SETTLE_WAIT_MS;
-      while (pageIsLoading() && Date.now() < deadline) {
+      while (!pageSettled && pageIsLoading() && Date.now() < deadline) {
         await new Promise(function(resolve) {
           setTimeout(resolve, 200);
         });
       }
+      if (!pageIsLoading()) pageSettled = true;
     }
     async function capture(requestId, mode, inlineResources, withCodeLocations) {
       if (capturing) {
@@ -2985,7 +2985,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
       }
       capturing = true;
       try {
-        if (mode === "page") await waitForPageToSettle();
+        if (!part) await waitForPageToSettle();
         var snapshot;
         var partRect = null;
         var partNodeId = "";

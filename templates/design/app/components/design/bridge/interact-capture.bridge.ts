@@ -1049,19 +1049,21 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   function pageIsLoading(): boolean {
     return (
       document.readyState !== "complete" ||
-      document.querySelector(
-        '[aria-busy="true"], [role="status"][aria-label*="loading" i]',
-      ) !== null
+      document.querySelector('[role="status"][aria-label*="loading" i]') !==
+        null
     );
   }
 
+  // Only the first load matters; a loaded app's own spinners must not stall every pick.
+  var pageSettled = false;
   async function waitForPageToSettle(): Promise<void> {
     var deadline = Date.now() + PAGE_SETTLE_WAIT_MS;
-    while (pageIsLoading() && Date.now() < deadline) {
+    while (!pageSettled && pageIsLoading() && Date.now() < deadline) {
       await new Promise(function (resolve) {
         setTimeout(resolve, 200);
       });
     }
+    if (!pageIsLoading()) pageSettled = true;
   }
 
   async function capture(
@@ -1082,7 +1084,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     capturing = true;
     try {
       // The bridge reports ready before the app renders; copying then saves its loading screen.
-      if (mode === "page") await waitForPageToSettle();
+      if (!part) await waitForPageToSettle();
       var snapshot: RuntimeLayerSnapshot;
       var partRect: DOMRect | null = null;
       var partNodeId = "";
