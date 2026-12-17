@@ -203,11 +203,12 @@ export async function runContainerTool<T extends typeof toolResultSchema>(
   ctx: ActionRunContext | undefined,
   resultSchema: T = toolResultSchema as T,
 ) {
+  // Error results carry only the message, so the tool's own fields are checked after isError.
   const { result, projectInstructions } = await callContainerTool(
     designId,
     method,
     params,
-    resultSchema,
+    toolResultSchema.passthrough(),
     ctx,
   );
   if (result.isError) {
@@ -218,5 +219,8 @@ export async function runContainerTool<T extends typeof toolResultSchema>(
       { errorCode: "container_tool_error" },
     );
   }
-  return { result, projectInstructions };
+  return {
+    result: resultSchema.parse(result),
+    projectInstructions,
+  };
 }
