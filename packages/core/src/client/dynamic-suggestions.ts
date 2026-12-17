@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { readClientAppState } from "./application-state.js";
 import { getBrowserTabId } from "./browser-tab-id.js";
+import { useSyncStreamConnected } from "./sync-stream-state.js";
 import { useChangeVersions } from "./use-change-version.js";
 import type { ChatThreadScope } from "./use-chat-threads.js";
 import { usePollLoop } from "./use-poll-loop.js";
@@ -436,10 +437,12 @@ export function useAgentDynamicSuggestionsResult(
     void load(true);
   }, [appStateVersion, enabled, load, scopeKey, config]);
 
+  // A live stream already reloads on every context-key change above.
+  const streamConnected = useSyncStreamConnected();
   usePollLoop(() => load(false), {
     intervalMs: config.pollMs,
     leading: false,
-    enabled: enabled && config.pollMs > 0,
+    enabled: enabled && config.pollMs > 0 && !streamConnected,
   });
 
   const suggestions = useMemo(() => {
