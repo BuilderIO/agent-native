@@ -33,9 +33,16 @@ function storeLink(target: Destination) {
 
 export function OpenInApp(target: Destination) {
   const t = useT();
+  const detail = target.type === "app";
   return (
-    <Button variant="secondary" href={storeLink(target)}>
-      {t("store.openInApp")}
+    <Button
+      variant={detail ? "cta" : "secondary"}
+      href={storeLink(target)}
+      className={
+        detail ? "max-w-full whitespace-normal! text-center" : undefined
+      }
+    >
+      {detail ? t("store.openInAgentNative") : t("store.openInApp")}
     </Button>
   );
 }

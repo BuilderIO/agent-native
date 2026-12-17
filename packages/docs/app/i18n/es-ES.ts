@@ -21,6 +21,7 @@ const esES = {
     discover: "Descubrir",
     appsAndMods: "Apps y mods",
     openInApp: "Abrir en la aplicación",
+    openInAgentNative: "Abrir en Agent-Native",
     seeAllMods: "Ver todos los mods",
     seeAll: "Ver todo",
     featured: "Apps destacadas",

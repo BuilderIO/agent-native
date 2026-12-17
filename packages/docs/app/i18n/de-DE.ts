@@ -21,6 +21,7 @@ const deDE = {
     discover: "Entdecken",
     appsAndMods: "Apps und Mods",
     openInApp: "In der App öffnen",
+    openInAgentNative: "In Agent-Native öffnen",
     seeAllMods: "Alle Mods ansehen",
     seeAll: "Alle anzeigen",
     featured: "Empfohlene Apps",

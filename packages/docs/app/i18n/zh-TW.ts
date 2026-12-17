@@ -19,6 +19,7 @@ const messages = {
     discover: "探索",
     appsAndMods: "應用程式和模組",
     openInApp: "在應用程式中開啟",
+    openInAgentNative: "在 Agent-Native 中開啟",
     seeAllMods: "查看所有模組",
     seeAll: "查看全部",
     featured: "精選應用程式",

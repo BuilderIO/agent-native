@@ -222,21 +222,30 @@ it.each([
   },
 );
 
-it("uses the app slug in the desktop link, retaining the browser download option", () => {
-  const app = apps.find((app) => app.id === "posthog");
-  if (!app) throw new Error("Missing PostHog listing");
-  render(
-    <MemoryRouter>
-      <AppDetail app={app} />
-    </MemoryRouter>,
-  );
-  expect(
-    screen.getByRole("link", { name: "store.openInApp" }).getAttribute("href"),
-  ).toBe("agentnative-app://store/app/posthog");
-  expect(
-    screen.getByRole("link", { name: "store.get" }).getAttribute("href"),
-  ).toBe("/fr-fr/download/");
-});
+it.each(["excalidraw", "posthog", "figcraft", "mail"])(
+  "prioritizes Agent-Native and offers a localized Mac download for %s",
+  (id) => {
+    const app = storeApps.find((app) => app.id === id);
+    if (!app) throw new Error("Missing Store listing");
+    render(
+      <MemoryRouter>
+        <AppDetail app={app} />
+      </MemoryRouter>,
+    );
+    const source = screen.getByRole("link", { name: "store.source" });
+    expect(source.getAttribute("href")).toBe(app.source);
+    expect(source.parentElement).toBe(
+      screen.getByRole("link", { name: "store.all" }).parentElement,
+    );
+    const open = screen.getByRole("link", { name: "store.openInAgentNative" });
+    expect(open.getAttribute("href")).toBe("agentnative-app://store/app/" + id);
+    const download = screen.getByRole("link", { name: "store.download" });
+    expect(download.getAttribute("href")).toBe("/fr-fr/download/");
+    expect(open.nextElementSibling).toBe(download);
+    expect(screen.queryByText(/store\.(web|desktop|project)\b/)).toBeNull();
+    expect(screen.queryByRole("link", { name: "store.open" })).toBeNull();
+  },
+);
 
 it("resolves an incoming search and strips unknown parameters before returning to the app", () => {
   render(
@@ -304,13 +313,48 @@ it("uses the selected mod for the link preview and ignores arbitrary query text"
   );
 });
 
-it("keeps retired detail URLs accessible without a Desktop action", () => {
-  const chat = apps.find((app) => app.id === "chat");
-  if (!chat) throw new Error("Missing legacy listing");
+it.each(["chat", "readest"])(
+  "keeps retired %s links accessible without a Desktop action",
+  (id) => {
+    const retired = apps.find((app) => app.id === id);
+    if (!retired) throw new Error("Missing legacy listing");
+    render(
+      <MemoryRouter>
+        <AppDetail app={retired} />
+      </MemoryRouter>,
+    );
+    expect(document.querySelector('a[href^="agentnative-app:"]')).toBeNull();
+    expect(
+      screen
+        .getByRole("link", {
+          name: id === "chat" ? "store.view" : "store.open",
+        })
+        .getAttribute("href"),
+    ).toBe(id === "chat" ? "/fr-fr/apps/chat/" : retired.url);
+  },
+);
+
+it("opens a link-only listing without exposing an empty source link", () => {
+  const listing = apps.find((app) => app.id === "chat");
+  if (!listing) throw new Error("Missing unlisted app fixture");
   render(
     <MemoryRouter>
-      <AppDetail app={chat} />
+      <AppDetail
+        app={{
+          ...listing,
+          id: "docs",
+          name: "Docs",
+          linkOnly: true,
+          source: "",
+          url: "",
+        }}
+      />
     </MemoryRouter>,
   );
-  expect(screen.queryByRole("link", { name: "store.openInApp" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "store.source" })).toBeNull();
+  expect(
+    screen
+      .getByRole("link", { name: "store.openInAgentNative" })
+      .getAttribute("href"),
+  ).toBe("agentnative-app://store/app/docs");
 });

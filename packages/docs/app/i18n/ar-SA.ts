@@ -21,6 +21,7 @@ const arSA = {
     discover: "اكتشف",
     appsAndMods: "التطبيقات والتعديلات",
     openInApp: "فتح في التطبيق",
+    openInAgentNative: "فتح في Agent-Native",
     seeAllMods: "عرض كل التعديلات",
     seeAll: "عرض الكل",
     featured: "تطبيقات مميزة",
