@@ -15,14 +15,14 @@ export const AN_VAULT_DEFAULT_ADMIN_URL =
 /** Ids the vault accepts for apps, orgs and item keys. */
 export const AN_VAULT_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
 
-export interface DeploymentKey {
+export interface AppKey {
   /** Raw 32-byte Ed25519 public key, standard base64: the only half the vault sees. */
   publicKeyB64: string;
   /** PKCS#8 DER, standard base64: what goes in the env. */
   privateKeyB64: string;
 }
 
-export function generateDeploymentKey(): DeploymentKey {
+export function generateAppKey(): AppKey {
   const { publicKey, privateKey } = generateKeyPairSync("ed25519");
   return {
     publicKeyB64: rawPublicKey(publicKey),
@@ -32,20 +32,20 @@ export function generateDeploymentKey(): DeploymentKey {
   };
 }
 
-export function importDeploymentKey(privateKeyB64: string): KeyObject {
+export function importAppKey(privateKeyB64: string): KeyObject {
   const key = createPrivateKey({
     key: Buffer.from(privateKeyB64, "base64"),
     format: "der",
     type: "pkcs8",
   });
   if (key.asymmetricKeyType !== "ed25519") {
-    throw new Error("The AN Vault deployment key must be an Ed25519 key");
+    throw new Error("The AN Vault app key must be an Ed25519 key");
   }
   return key;
 }
 
 export function publicKeyOf(privateKeyB64: string): string {
-  return rawPublicKey(createPublicKey(importDeploymentKey(privateKeyB64)));
+  return rawPublicKey(createPublicKey(importAppKey(privateKeyB64)));
 }
 
 function rawPublicKey(key: KeyObject): string {
@@ -73,10 +73,11 @@ const sha256Hex = (data: string | Uint8Array) =>
 
 /**
  * Headers for one data-plane request, signed as AN-VAULT-SIG-V1: the method, path and query,
- * deployment id, timestamp, nonce, body hash, claims header and bearer-token hash, one per line.
+ * workspace id, app id, timestamp, nonce, body hash, claims header and bearer-token hash, one per line.
  */
 export function signRequest(input: {
-  deploymentId: string;
+  workspaceId: string;
+  appId: string;
   privateKey: KeyObject;
   method: string;
   pathAndQuery: string;
@@ -95,7 +96,8 @@ export function signRequest(input: {
     "AN-VAULT-SIG-V1",
     input.method.toUpperCase(),
     input.pathAndQuery,
-    input.deploymentId,
+    input.workspaceId,
+    input.appId,
     timestamp,
     nonce,
     sha256Hex(input.body ?? ""),
@@ -103,7 +105,8 @@ export function signRequest(input: {
     input.accessToken ? sha256Hex(input.accessToken) : "",
   ].join("\n");
   const headers: Record<string, string> = {
-    "AN-Vault-Deployment": input.deploymentId,
+    "AN-Vault-Workspace": input.workspaceId,
+    "AN-Vault-App": input.appId,
     "AN-Vault-Timestamp": timestamp,
     "AN-Vault-Nonce": nonce,
     "AN-Vault-Signature": sign(
@@ -153,28 +156,29 @@ export async function readVaultResponse<T>(response: Response): Promise<T> {
   return json as T;
 }
 
-export interface DeploymentTokens {
+export interface AppTokens {
   accessToken: string;
   accessTokenExpiresAt: string;
   refreshToken: string;
   refreshTokenExpiresAt: string;
 }
 
-export interface DeploymentCredential {
+export interface AppCredential {
   url: string;
-  deploymentId: string;
+  workspaceId: string;
+  appId: string;
   privateKeyB64: string;
 }
 
-/** Signed calls to the data plane as one deployment. */
-export class DeploymentClient {
+/** Signed calls to the data plane as one app. */
+export class AppClient {
   private readonly privateKey: KeyObject;
 
   constructor(
-    private readonly credential: DeploymentCredential,
+    private readonly credential: AppCredential,
     private readonly deps: { fetchImpl: typeof fetch; now: () => Date },
   ) {
-    this.privateKey = importDeploymentKey(credential.privateKeyB64);
+    this.privateKey = importAppKey(credential.privateKeyB64);
   }
 
   async request<T>(
@@ -188,7 +192,8 @@ export class DeploymentClient {
   ): Promise<T> {
     const url = new URL(path, this.credential.url);
     const signing: Parameters<typeof signRequest>[0] = {
-      deploymentId: this.credential.deploymentId,
+      workspaceId: this.credential.workspaceId,
+      appId: this.credential.appId,
       privateKey: this.privateKey,
       method,
       pathAndQuery: url.pathname + url.search,
@@ -208,11 +213,11 @@ export class DeploymentClient {
     return readVaultResponse<T>(response);
   }
 
-  enroll(code: string): Promise<DeploymentTokens> {
+  enroll(code: string): Promise<AppTokens> {
     return this.request("POST", "/v1/auth/enroll", { json: { code } });
   }
 
-  refresh(refreshToken: string): Promise<DeploymentTokens> {
+  refresh(refreshToken: string): Promise<AppTokens> {
     return this.request("POST", "/v1/auth/refresh", { json: { refreshToken } });
   }
 }

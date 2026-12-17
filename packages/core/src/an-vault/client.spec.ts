@@ -10,9 +10,9 @@ import { describe, expect, it } from "vitest";
 import {
   AN_VAULT_ID_PATTERN,
   AnVaultError,
-  DeploymentClient,
-  generateDeploymentKey,
-  importDeploymentKey,
+  AppClient,
+  generateAppKey,
+  importAppKey,
   publicKeyFingerprint,
   publicKeyOf,
   readVaultResponse,
@@ -64,23 +64,21 @@ describe("AN_VAULT_ID_PATTERN", () => {
   });
 });
 
-describe("deployment keys", () => {
+describe("app keys", () => {
   it("generates an Ed25519 pair whose public half is the raw 32-byte key", () => {
-    const key = generateDeploymentKey();
+    const key = generateAppKey();
     expect(Buffer.from(key.publicKeyB64, "base64")).toHaveLength(32);
     expect(publicKeyOf(key.privateKeyB64)).toBe(key.publicKeyB64);
-    expect(importDeploymentKey(key.privateKeyB64).asymmetricKeyType).toBe(
-      "ed25519",
-    );
-    expect(generateDeploymentKey().publicKeyB64).not.toBe(key.publicKeyB64);
+    expect(importAppKey(key.privateKeyB64).asymmetricKeyType).toBe("ed25519");
+    expect(generateAppKey().publicKeyB64).not.toBe(key.publicKeyB64);
   });
 
   it("refuses a private key that isn't Ed25519", () => {
     const p256 = generateKeyPairSync("ec", { namedCurve: "P-256" })
       .privateKey.export({ format: "der", type: "pkcs8" })
       .toString("base64");
-    expect(() => importDeploymentKey(p256)).toThrow(
-      "The AN Vault deployment key must be an Ed25519 key",
+    expect(() => importAppKey(p256)).toThrow(
+      "The AN Vault app key must be an Ed25519 key",
     );
   });
 
@@ -92,14 +90,15 @@ describe("deployment keys", () => {
 });
 
 describe("signRequest", () => {
-  const key = generateDeploymentKey();
-  const privateKey = importDeploymentKey(key.privateKeyB64);
+  const key = generateAppKey();
+  const privateKey = importAppKey(key.privateKeyB64);
 
   it("signs every field of AN-VAULT-SIG-V1 and sends the claims and bearer", () => {
     const body = JSON.stringify({ value: "placeholder" });
     const claims = { subjectId: "subj-1", org: "acme", role: "member" };
     const headers = signRequest({
-      deploymentId: "dep_1",
+      workspaceId: "ws_1",
+      appId: "mail",
       privateKey,
       method: "put",
       pathAndQuery: "/v1/items/KEY?version=2",
@@ -113,17 +112,20 @@ describe("signRequest", () => {
       "base64url",
     );
     expect(headers).toMatchObject({
-      "AN-Vault-Deployment": "dep_1",
+      "AN-Vault-Workspace": "ws_1",
+      "AN-Vault-App": "mail",
       "AN-Vault-Timestamp": String(NOW.getTime() / 1000),
       "AN-Vault-Nonce": "nonce-1",
       "AN-Vault-Claims": claimsHeader,
       authorization: "Bearer access-placeholder",
     });
+    expect(headers["AN-Vault-Deployment"]).toBeUndefined();
     const canonical = [
       "AN-VAULT-SIG-V1",
       "PUT",
       "/v1/items/KEY?version=2",
-      "dep_1",
+      "ws_1",
+      "mail",
       String(NOW.getTime() / 1000),
       "nonce-1",
       sha256Hex(body),
@@ -141,11 +143,21 @@ describe("signRequest", () => {
         key.publicKeyB64,
       ),
     ).toBe(false);
+    expect(
+      verifyCanonical(
+        canonical.map((line, i) =>
+          i === 3 ? "mail" : i === 4 ? "ws_1" : line,
+        ),
+        signature,
+        key.publicKeyB64,
+      ),
+    ).toBe(false);
   });
 
   it("signs empty claims and token fields and omits their headers when absent", () => {
     const headers = signRequest({
-      deploymentId: "dep_1",
+      workspaceId: "ws_1",
+      appId: "mail",
       privateKey,
       method: "GET",
       pathAndQuery: "/v1/items",
@@ -162,7 +174,8 @@ describe("signRequest", () => {
           "AN-VAULT-SIG-V1",
           "GET",
           "/v1/items",
-          "dep_1",
+          "ws_1",
+          "mail",
           String(NOW.getTime() / 1000),
           nonce,
           sha256Hex(""),
@@ -225,8 +238,8 @@ describe("readVaultResponse", () => {
   });
 });
 
-describe("DeploymentClient", () => {
-  const key = generateDeploymentKey();
+describe("AppClient", () => {
+  const key = generateAppKey();
   const tokens = {
     accessToken: "access-placeholder",
     accessTokenExpiresAt: "2027-01-04T10:15:00.000Z",
@@ -236,10 +249,11 @@ describe("DeploymentClient", () => {
 
   function client() {
     const calls: Array<{ request: Request; body: string }> = [];
-    const deployment = new DeploymentClient(
+    const app = new AppClient(
       {
         url: "https://vault.example.test",
-        deploymentId: "dep_1",
+        workspaceId: "ws_1",
+        appId: "mail",
         privateKeyB64: key.privateKeyB64,
       },
       {
@@ -251,7 +265,7 @@ describe("DeploymentClient", () => {
         },
       },
     );
-    return { deployment, calls };
+    return { app, calls };
   }
 
   function signedOver(request: Request, body: string): string[] {
@@ -262,7 +276,8 @@ describe("DeploymentClient", () => {
       "AN-VAULT-SIG-V1",
       request.method,
       url.pathname + url.search,
-      h("AN-Vault-Deployment"),
+      h("AN-Vault-Workspace"),
+      h("AN-Vault-App"),
       h("AN-Vault-Timestamp"),
       h("AN-Vault-Nonce"),
       sha256Hex(body),
@@ -272,16 +287,16 @@ describe("DeploymentClient", () => {
   }
 
   it("trades an enrollment code with a signed JSON request", async () => {
-    const { deployment, calls } = client();
-    await expect(deployment.enroll("anv_ec_placeholder")).resolves.toEqual(
-      tokens,
-    );
+    const { app, calls } = client();
+    await expect(app.enroll("anv_ec_placeholder")).resolves.toEqual(tokens);
     expect(calls).toHaveLength(1);
     const [call] = calls;
     expect(call.request.method).toBe("POST");
     expect(call.request.url).toBe("https://vault.example.test/v1/auth/enroll");
     expect(call.request.headers.get("content-type")).toBe("application/json");
     expect(JSON.parse(call.body)).toEqual({ code: "anv_ec_placeholder" });
+    expect(call.request.headers.get("AN-Vault-Workspace")).toBe("ws_1");
+    expect(call.request.headers.get("AN-Vault-App")).toBe("mail");
     expect(
       verifyCanonical(
         signedOver(call.request, call.body),
@@ -292,8 +307,8 @@ describe("DeploymentClient", () => {
   });
 
   it("refreshes with the refresh token", async () => {
-    const { deployment, calls } = client();
-    await deployment.refresh("refresh-placeholder");
+    const { app, calls } = client();
+    await app.refresh("refresh-placeholder");
     expect(calls[0]?.request.url).toBe(
       "https://vault.example.test/v1/auth/refresh",
     );
@@ -303,8 +318,8 @@ describe("DeploymentClient", () => {
   });
 
   it("signs the query, claims and bearer of a request without a body", async () => {
-    const { deployment, calls } = client();
-    await deployment.request("GET", "/v1/items?prefix=A", {
+    const { app, calls } = client();
+    await app.request("GET", "/v1/items?prefix=A", {
       claims: { org: "acme" },
       accessToken: "access-placeholder",
     });
@@ -330,8 +345,8 @@ describe("DeploymentClient", () => {
   });
 
   it("sends a body for a JSON value even when it is falsy", async () => {
-    const { deployment, calls } = client();
-    await deployment.request("POST", "/v1/echo", { json: 0 });
+    const { app, calls } = client();
+    await app.request("POST", "/v1/echo", { json: 0 });
     expect(calls[0]?.body).toBe("0");
     expect(calls[0]?.request.headers.get("content-type")).toBe(
       "application/json",

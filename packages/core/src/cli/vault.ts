@@ -8,12 +8,12 @@ import {
   AN_VAULT_DEFAULT_URL,
   AN_VAULT_ID_PATTERN,
   AnVaultError,
-  DeploymentClient,
-  generateDeploymentKey,
+  AppClient,
+  generateAppKey,
   publicKeyFingerprint,
   publicKeyOf,
   readVaultResponse,
-  type DeploymentTokens,
+  type AppTokens,
 } from "../an-vault/client.js";
 import { findWorkspaceRoot } from "../mcp/workspace-resolve.js";
 import {
@@ -24,8 +24,9 @@ import { openUrlInBrowser } from "./open-url.js";
 
 export const AN_VAULT_ENV = {
   url: "AGENT_NATIVE_VAULT_URL",
-  deploymentId: "AGENT_NATIVE_VAULT_DEPLOYMENT_ID",
-  deploymentKey: "AGENT_NATIVE_VAULT_DEPLOYMENT_KEY",
+  workspaceId: "AGENT_NATIVE_VAULT_WORKSPACE_ID",
+  appId: "AGENT_NATIVE_VAULT_APP_ID",
+  appKey: "AGENT_NATIVE_VAULT_APP_KEY",
   enrollmentCode: "AGENT_NATIVE_VAULT_ENROLLMENT_CODE",
 } as const;
 
@@ -95,16 +96,18 @@ const HELP = `Usage: agent-native vault <command>
 Connects this app to AN Vault, the hosted secrets service, and tries it out.
 
 Commands:
-  connect      Request a deployment for this app and approve it in the browser.
-               Writes ${AN_VAULT_ENV.url}, ${AN_VAULT_ENV.deploymentId}
-               and ${AN_VAULT_ENV.deploymentKey} to the env file.
+  connect      Request this app in AN Vault and approve it in the browser. Run it
+               from apps/<app-id>, not the workspace root. If the workspace
+               already has the app, approving replaces the app's key.
+               Writes ${AN_VAULT_ENV.url}, ${AN_VAULT_ENV.workspaceId},
+               ${AN_VAULT_ENV.appId} and ${AN_VAULT_ENV.appKey} to the env file.
     --app <id>          App id (default: package.json name)
     --workspace <name>  Workspace name in the vault (default: workspace folder name)
-    --reenroll          Give the connected deployment a new key instead
+    --reenroll          Give the connected app a new key instead
     --url <url>         Data plane (default: ${AN_VAULT_DEFAULT_URL})
     --admin-url <url>   Approval host (default: ${AN_VAULT_DEFAULT_ADMIN_URL})
     --no-open           Print the approval link without opening a browser
-  status       Enroll if needed, refresh the tokens and show the deployment.
+  status       Enroll if needed, refresh the tokens and show the app.
   set <key> [value]    Write an app item (value from stdin when omitted).
   get <key>            Print an app item's value.
   list                 List app item keys.
@@ -211,10 +214,10 @@ function writeEnv(file: string, changes: Record<string, string | undefined>) {
   );
 }
 
-interface TokenState extends DeploymentTokens {
-  deploymentId: string;
+interface TokenState extends AppTokens {
+  workspaceId: string;
+  appId: string;
   publicKey: string;
-  appId: string | undefined;
 }
 
 function stateFile(cwd: string): string {
@@ -257,10 +260,6 @@ function defaultAppId(cwd: string): string | undefined {
   return id || undefined;
 }
 
-function defaultWorkspace(cwd: string): string {
-  return path.basename(findWorkspaceRoot(cwd) ?? cwd);
-}
-
 interface RequestStart {
   requestId: string;
   userCode: string;
@@ -273,10 +272,11 @@ interface RequestStart {
 type PollResult =
   | { status: "pending"; expiresAt: string }
   | { status: "expired" | "denied" | "delivered" }
-  | { status: "exhausted"; deploymentId: string }
+  | { status: "exhausted"; workspaceId: string; appId: string }
   | {
       status: "approved";
-      deploymentId: string;
+      workspaceId: string;
+      appId: string;
       activatesAt: string;
       enrollmentCode: string;
       enrollmentCodeExpiresAt: string;
@@ -285,29 +285,45 @@ type PollResult =
 const POLL_INTERVAL_MS = 3_000;
 
 async function connect(r: Resolved, flags: Flags): Promise<void> {
+  const workspaceRoot = findWorkspaceRoot(r.cwd);
+  if (workspaceRoot === r.cwd) {
+    throw new Error(
+      "This folder is the agent-native workspace root. Run `agent-native vault connect` from the app's folder, apps/<app-id>.",
+    );
+  }
   const file = envFile(r.cwd);
   const env = readEnv(file);
   const reenroll = flags.switches.has("reenroll");
-  const existingId = env[AN_VAULT_ENV.deploymentId];
-  if (reenroll && !existingId) {
+  const connectedWorkspaceId = env[AN_VAULT_ENV.workspaceId];
+  const connectedAppId = env[AN_VAULT_ENV.appId];
+  const connected =
+    connectedWorkspaceId && connectedAppId
+      ? { workspaceId: connectedWorkspaceId, appId: connectedAppId }
+      : undefined;
+  if (reenroll && !connected) {
     throw new UsageError(
-      `--reenroll needs ${AN_VAULT_ENV.deploymentId} in ${path.basename(file)}; run connect without it first.`,
+      `--reenroll needs ${AN_VAULT_ENV.workspaceId} and ${AN_VAULT_ENV.appId} in ${path.basename(file)}; run connect without it first.`,
     );
   }
-  if (!reenroll && existingId) {
+  if (!reenroll && connected) {
     throw new UsageError(
-      `This app is already connected as ${existingId}. Use --reenroll to give it a new key.`,
+      `This app is already connected as ${connected.appId} in ${connected.workspaceId}. Use --reenroll to give it a new key.`,
     );
   }
-  const state = readState(r.cwd);
-  const appId = flags.values.get("app") ?? state?.appId ?? defaultAppId(r.cwd);
+  const flagAppId = flags.values.get("app");
+  if (connected && flagAppId !== undefined && flagAppId !== connected.appId) {
+    throw new UsageError(
+      `--reenroll keeps the connected app id ${connected.appId}; drop --app ${flagAppId}.`,
+    );
+  }
+  const appId = connected?.appId ?? flagAppId ?? defaultAppId(r.cwd);
   if (!appId || !AN_VAULT_ID_PATTERN.test(appId)) {
     throw new UsageError(
       `Pass --app with letters, digits, ".", "_" or "-"${appId ? `; "${appId}" won't do` : ""}.`,
     );
   }
   const workspace = (
-    flags.values.get("workspace") ?? defaultWorkspace(r.cwd)
+    flags.values.get("workspace") ?? path.basename(workspaceRoot ?? r.cwd)
   ).trim();
   const url = trimSlash(
     flags.values.get("url") ?? env[AN_VAULT_ENV.url] ?? AN_VAULT_DEFAULT_URL,
@@ -316,17 +332,13 @@ async function connect(r: Resolved, flags: Flags): Promise<void> {
     flags.values.get("admin-url") ?? AN_VAULT_DEFAULT_ADMIN_URL,
   );
 
-  const key = generateDeploymentKey();
-  const start = await postJson<RequestStart>(
-    r,
-    `${adminUrl}/v1/deployment-requests`,
-    {
-      appId,
-      workspace,
-      publicKey: key.publicKeyB64,
-      ...(reenroll ? { deploymentId: existingId } : {}),
-    },
-  );
+  const key = generateAppKey();
+  const start = await postJson<RequestStart>(r, `${adminUrl}/v1/app-requests`, {
+    appId,
+    workspace,
+    publicKey: key.publicKeyB64,
+    ...(connected ? { workspaceId: connected.workspaceId } : {}),
+  });
   const fingerprint = publicKeyFingerprint(key.publicKeyB64);
   if (start.fingerprint !== fingerprint) {
     throw new Error(
@@ -337,11 +349,14 @@ async function connect(r: Resolved, flags: Flags): Promise<void> {
     start.verificationUri ??
     `${adminUrl}/#/approve?code=${encodeURIComponent(start.userCode)}`;
   r.out("");
-  r.out(
-    reenroll
-      ? `  Re-enrolling ${existingId} (${appId} in ${workspace})`
-      : `  Connecting ${appId} in workspace ${workspace} to AN Vault`,
-  );
+  if (connected) {
+    r.out(`  Re-enrolling ${appId} in workspace ${workspace}`);
+  } else {
+    r.out(`  Connecting ${appId} in workspace ${workspace} to AN Vault`);
+    r.out(
+      `  If ${workspace} already has ${appId}, approving replaces its key and the old key stops working.`,
+    );
+  }
   r.out("");
   r.out(`  Code:         ${start.userCode}`);
   r.out(`  Fingerprint:  ${fingerprint}`);
@@ -354,22 +369,26 @@ async function connect(r: Resolved, flags: Flags): Promise<void> {
   if (result.status !== "approved") {
     throw new Error(pollFailure(result));
   }
-  if (reenroll && result.deploymentId !== existingId) {
+  if (
+    result.appId !== appId ||
+    (connected && result.workspaceId !== connected.workspaceId)
+  ) {
     throw new Error(
-      `AN Vault approved ${result.deploymentId}, not ${existingId}. Nothing was written.`,
+      `AN Vault approved ${result.appId} in ${result.workspaceId}, not ${appId}${connected ? ` in ${connected.workspaceId}` : ""}. Nothing was written.`,
     );
   }
 
   writeEnv(file, {
     [AN_VAULT_ENV.url]: url === AN_VAULT_DEFAULT_URL ? undefined : url,
-    [AN_VAULT_ENV.deploymentId]: result.deploymentId,
-    [AN_VAULT_ENV.deploymentKey]: key.privateKeyB64,
+    [AN_VAULT_ENV.workspaceId]: result.workspaceId,
+    [AN_VAULT_ENV.appId]: result.appId,
+    [AN_VAULT_ENV.appKey]: key.privateKeyB64,
     [AN_VAULT_ENV.enrollmentCode]: result.enrollmentCode,
   });
-  writeState(r.cwd, { appId });
+  writeState(r.cwd, {});
   r.out("");
   r.out(
-    `  Approved. Wrote ${result.deploymentId}, its key and an enrollment code to ${path.basename(file)}.`,
+    `  Approved. Wrote ${result.appId}'s ids, key and an enrollment code to ${path.basename(file)}.`,
   );
 
   if (new Date(result.activatesAt) > r.now()) {
@@ -390,13 +409,13 @@ function pollFailure(
 ): string {
   switch (result.status) {
     case "denied":
-      return "The request was denied, or its deployment was blocked or revoked. Nothing was written.";
+      return "The request was denied, or its app was blocked or revoked. Nothing was written.";
     case "expired":
       return "The request expired before it was approved. Run connect again.";
     case "delivered":
       return "This request's code was already redeemed. Run connect again.";
     case "exhausted":
-      return `This request handed out all its codes; re-enroll ${result.deploymentId} with \`agent-native vault connect --reenroll\`.`;
+      return `This request handed out all its codes; re-enroll ${result.appId} with \`agent-native vault connect --reenroll\`.`;
     case "pending":
       return "The request is still pending.";
   }
@@ -415,7 +434,7 @@ async function pollUntilDecided(
     try {
       result = await postJson<PollResult>(
         r,
-        `${adminUrl}/v1/deployment-requests/poll`,
+        `${adminUrl}/v1/app-requests/poll`,
         { requestId: start.requestId, pollSecret: start.pollSecret },
       );
     } catch (error) {
@@ -449,80 +468,73 @@ function trimSlash(url: string): string {
 }
 
 interface Session {
-  client: DeploymentClient;
+  client: AppClient;
   accessToken: string;
-  deploymentId: string;
-  appId: string | undefined;
-  tokens: DeploymentTokens;
+  workspaceId: string;
+  appId: string;
+  tokens: AppTokens;
 }
 
 async function session(r: Resolved): Promise<Session> {
   const file = envFile(r.cwd);
   const env = readEnv(file);
-  const deploymentId = env[AN_VAULT_ENV.deploymentId];
-  const privateKeyB64 = env[AN_VAULT_ENV.deploymentKey];
-  if (!deploymentId || !privateKeyB64) {
+  const workspaceId = env[AN_VAULT_ENV.workspaceId];
+  const appId = env[AN_VAULT_ENV.appId];
+  const privateKeyB64 = env[AN_VAULT_ENV.appKey];
+  if (!workspaceId || !appId || !privateKeyB64) {
     throw new Error(
-      `No AN Vault deployment in ${path.basename(file)}. Run \`agent-native vault connect\`.`,
+      `No AN Vault app in ${path.basename(file)}. Run \`agent-native vault connect\`.`,
     );
   }
   const publicKey = publicKeyOf(privateKeyB64);
-  const client = new DeploymentClient(
+  const client = new AppClient(
     {
       url: trimSlash(env[AN_VAULT_ENV.url] ?? AN_VAULT_DEFAULT_URL),
-      deploymentId,
+      workspaceId,
+      appId,
       privateKeyB64,
     },
     { fetchImpl: r.fetchImpl, now: r.now },
   );
   const state = readState(r.cwd) ?? {};
-  const appId = state.appId;
   const current =
-    state.deploymentId === deploymentId && state.publicKey === publicKey
+    state.workspaceId === workspaceId &&
+    state.appId === appId &&
+    state.publicKey === publicKey
       ? (state as TokenState)
       : undefined;
 
-  let tokens: DeploymentTokens;
+  let tokens: AppTokens;
   if (!current) {
     const code = env[AN_VAULT_ENV.enrollmentCode];
     if (!code) {
       throw new Error(
-        `No tokens for this deployment key and no ${AN_VAULT_ENV.enrollmentCode} to enroll with. ` +
+        `No tokens for this app key and no ${AN_VAULT_ENV.enrollmentCode} to enroll with. ` +
           "Run `agent-native vault connect --reenroll`.",
       );
     }
     tokens = await client.enroll(code);
-    writeState(r.cwd, {
-      appId,
-      deploymentId,
-      publicKey,
-      ...pickTokens(tokens),
-    });
+    writeState(r.cwd, { workspaceId, appId, publicKey, ...pickTokens(tokens) });
     writeEnv(file, { [AN_VAULT_ENV.enrollmentCode]: undefined });
   } else if (
     new Date(current.accessTokenExpiresAt).getTime() - REFRESH_MARGIN_MS <=
     r.now().getTime()
   ) {
     tokens = await client.refresh(current.refreshToken);
-    writeState(r.cwd, {
-      appId,
-      deploymentId,
-      publicKey,
-      ...pickTokens(tokens),
-    });
+    writeState(r.cwd, { workspaceId, appId, publicKey, ...pickTokens(tokens) });
   } else {
     tokens = current;
   }
   return {
     client,
     accessToken: tokens.accessToken,
-    deploymentId,
+    workspaceId,
     appId,
     tokens,
   };
 }
 
-function pickTokens(tokens: DeploymentTokens): DeploymentTokens {
+function pickTokens(tokens: AppTokens): AppTokens {
   return {
     accessToken: tokens.accessToken,
     accessTokenExpiresAt: tokens.accessTokenExpiresAt,
@@ -533,9 +545,8 @@ function pickTokens(tokens: DeploymentTokens): DeploymentTokens {
 
 async function status(r: Resolved): Promise<void> {
   const s = await session(r);
-  r.out(
-    `  Deployment:      ${s.deploymentId}${s.appId ? ` (${s.appId})` : ""}`,
-  );
+  r.out(`  App:             ${s.appId}`);
+  r.out(`  Workspace:       ${s.workspaceId}`);
   r.out(`  Access token:    valid until ${s.tokens.accessTokenExpiresAt}`);
   r.out(`  Refresh token:   valid until ${s.tokens.refreshTokenExpiresAt}`);
 }
@@ -563,11 +574,6 @@ async function item(
     );
   }
   const s = await session(r);
-  if (!s.appId) {
-    throw new Error(
-      `${STATE_FILE} doesn't name the app. Run \`agent-native vault connect --reenroll --app <id>\`.`,
-    );
-  }
   const call = <T>(method: string, p: string, json?: unknown) =>
     s.client.request<T>(method, p, {
       json,

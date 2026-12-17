@@ -23,7 +23,8 @@ function verifySignature(request: Request, body: string, publicKeyB64: string) {
     "AN-VAULT-SIG-V1",
     request.method,
     url.pathname + url.search,
-    h("AN-Vault-Deployment"),
+    h("AN-Vault-Workspace"),
+    h("AN-Vault-App"),
     h("AN-Vault-Timestamp"),
     h("AN-Vault-Nonce"),
     sha256Hex(body),
@@ -85,7 +86,7 @@ function fakeVault(): FakeVault {
 
       if (url.origin === ADMIN) {
         vault.requests.push({ path: url.pathname, body: json });
-        if (url.pathname === "/v1/deployment-requests") {
+        if (url.pathname === "/v1/app-requests") {
           vault.publicKey = json.publicKey as string;
           const digest = createHash("sha256")
             .update(Buffer.from(vault.publicKey, "base64"))
@@ -100,7 +101,7 @@ function fakeVault(): FakeVault {
             verificationUri: `${ADMIN}/#/approve?code=BCDF-GHJK`,
           });
         }
-        if (url.pathname === "/v1/deployment-requests/poll") {
+        if (url.pathname === "/v1/app-requests/poll") {
           return reply(200, vault.pollAnswers.shift() ?? { status: "pending" });
         }
       }
@@ -188,7 +189,8 @@ function fakeVault(): FakeVault {
 
 const APPROVED = {
   status: "approved",
-  deploymentId: "dep_1",
+  workspaceId: "ws_1",
+  appId: "mail",
   activatesAt: NOW.toISOString(),
   enrollmentCode: "anv_ec_placeholder",
   enrollmentCodeExpiresAt: later(3_600_000),
@@ -222,8 +224,12 @@ afterEach(() => {
 });
 
 function run(...argv: string[]) {
+  return runIn(dir, ...argv);
+}
+
+function runIn(cwd: string, ...argv: string[]) {
   return runVault(argv, {
-    cwd: dir,
+    cwd,
     fetchImpl: vault.fetch,
     sleep: async () => {},
     now: () => now,
@@ -258,26 +264,30 @@ describe("vault connect", () => {
 
     expect(err).toEqual([]);
     expect(vault.requests[0]).toEqual({
-      path: "/v1/deployment-requests",
+      path: "/v1/app-requests",
       body: { appId: "mail", workspace: "acme", publicKey: vault.publicKey },
     });
     expect(opened).toEqual([`${ADMIN}/#/approve?code=BCDF-GHJK`]);
     expect(out.join("\n")).toContain("BCDF-GHJK");
     expect(out.join("\n")).toMatch(/Fingerprint: +SHA256:/);
+    expect(out.join("\n")).toContain(
+      "If acme already has mail, approving replaces its key",
+    );
 
     const written = env();
     expect(written).toMatch(/^OTHER=kept$/m);
-    expect(written).toContain(`${AN_VAULT_ENV.deploymentId}=dep_1`);
-    expect(written).toContain(`${AN_VAULT_ENV.url}=${DATA}`);
     expect(written).toMatch(
-      new RegExp(`^${AN_VAULT_ENV.deploymentKey}=\\S+$`, "m"),
+      new RegExp(`^${AN_VAULT_ENV.workspaceId}=ws_1$`, "m"),
     );
+    expect(written).toMatch(new RegExp(`^${AN_VAULT_ENV.appId}=mail$`, "m"));
+    expect(written).toContain(`${AN_VAULT_ENV.url}=${DATA}`);
+    expect(written).toMatch(new RegExp(`^${AN_VAULT_ENV.appKey}=\\S+$`, "m"));
     expect(written).not.toContain(AN_VAULT_ENV.enrollmentCode);
     expect(written).not.toContain(String(vault.publicKey));
 
     expect(vault.enrollments).toBe(1);
     expect(state()).toMatchObject({
-      deploymentId: "dep_1",
+      workspaceId: "ws_1",
       appId: "mail",
       accessToken: "access-1",
     });
@@ -287,7 +297,7 @@ describe("vault connect", () => {
     ).toBe(0o600);
   });
 
-  it("leaves the code in the env when the deployment waits out the delay, and enrolls later", async () => {
+  it("leaves the code in the env when the app waits out the delay, and enrolls later", async () => {
     vault.pollAnswers.push({ ...APPROVED, activatesAt: later(86_400_000) });
     await run("connect", ...connectArgs);
     expect(vault.enrollments).toBe(0);
@@ -302,7 +312,8 @@ describe("vault connect", () => {
     expect(err).toEqual([]);
     expect(vault.enrollments).toBe(1);
     expect(env()).not.toContain(AN_VAULT_ENV.enrollmentCode);
-    expect(out.join("\n")).toContain("dep_1 (mail)");
+    expect(out.join("\n")).toMatch(/App: +mail$/m);
+    expect(out.join("\n")).toMatch(/Workspace: +ws_1$/m);
   });
 
   it("writes nothing when the request is denied", async () => {
@@ -313,15 +324,15 @@ describe("vault connect", () => {
     expect(env()).toBe("OTHER=kept\n");
   });
 
-  it("refuses to connect twice, and re-enrolls the connected deployment with a new key", async () => {
+  it("refuses to connect twice, and re-enrolls the connected app with a new key", async () => {
     vault.pollAnswers.push(APPROVED);
     await run("connect", ...connectArgs);
-    const firstKey = /DEPLOYMENT_KEY=(\S+)/.exec(env())?.[1];
+    const firstKey = /APP_KEY=(\S+)/.exec(env())?.[1];
     expect(firstKey).toMatch(/\S/);
 
     await run("connect", ...connectArgs);
     expect(process.exitCode).toBe(1);
-    expect(err.join("\n")).toContain("already connected as dep_1");
+    expect(err.join("\n")).toContain("already connected as mail in ws_1");
 
     process.exitCode = undefined;
     err = [];
@@ -329,12 +340,62 @@ describe("vault connect", () => {
     await run("connect", "--reenroll", ...connectArgs);
     expect(err).toEqual([]);
     expect(vault.requests.at(-2)?.body).toMatchObject({
-      deploymentId: "dep_1",
+      appId: "mail",
+      workspaceId: "ws_1",
     });
-    const secondKey = /DEPLOYMENT_KEY=(\S+)/.exec(env())?.[1];
+    expect(out.join("\n")).toContain("Re-enrolling mail in workspace acme");
+    const secondKey = /APP_KEY=(\S+)/.exec(env())?.[1];
     expect(secondKey).not.toBe(firstKey);
     expect(vault.enrollments).toBe(2);
     expect(state().accessToken).toBe("access-2");
+  });
+});
+
+describe("vault connect in a workspace", () => {
+  let root: string;
+  let appDir: string;
+
+  beforeEach(() => {
+    root = path.join(dir, "acme-workspace");
+    appDir = path.join(root, "apps", "mail");
+    fs.mkdirSync(appDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(root, "package.json"),
+      JSON.stringify({
+        name: "acme-workspace",
+        "agent-native": { workspaceCore: "@acme/core" },
+      }),
+    );
+    fs.writeFileSync(path.join(root, ".env"), "OTHER=kept\n");
+    fs.writeFileSync(
+      path.join(appDir, "package.json"),
+      JSON.stringify({ name: "mail" }),
+    );
+  });
+
+  it("refuses to run at the workspace root and sends nothing", async () => {
+    await runIn(root, "connect", "--admin-url", ADMIN, "--url", DATA);
+    expect(process.exitCode).toBe(1);
+    expect(err).toEqual([
+      "This folder is the agent-native workspace root. Run `agent-native vault connect` from the app's folder, apps/<app-id>.",
+    ]);
+    expect(vault.requests).toEqual([]);
+    expect(fs.readFileSync(path.join(root, ".env"), "utf8")).toBe(
+      "OTHER=kept\n",
+    );
+  });
+
+  it("connects from apps/<app-id>, naming the workspace after its root folder", async () => {
+    vault.pollAnswers.push(APPROVED);
+    await runIn(appDir, "connect", "--admin-url", ADMIN, "--url", DATA);
+    expect(err).toEqual([]);
+    expect(vault.requests[0]?.body).toMatchObject({
+      appId: "mail",
+      workspace: "acme-workspace",
+    });
+    expect(fs.readFileSync(path.join(appDir, ".env"), "utf8")).toMatch(
+      new RegExp(`^${AN_VAULT_ENV.appId}=mail$`, "m"),
+    );
   });
 });
 
