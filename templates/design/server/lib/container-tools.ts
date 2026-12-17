@@ -66,6 +66,8 @@ interface TurnSocket {
   branchName: string;
   socket: FusionToolSocket;
   ready: Promise<string>;
+  // Held until a call succeeds, so a failed first call does not lose them.
+  instructions?: string | undefined;
 }
 
 // One socket per user and design, replaced each turn so each turn's first call takes the branch lock with `context`.
@@ -127,7 +129,6 @@ export async function callContainerTool<T extends z.ZodType>(
   const { app, key } = await requireBranch(designId);
   const turn = ctx?.turnId ?? ctx?.runId ?? "";
   let entry = sockets.get(key);
-  let projectInstructions: string | undefined;
   if (!entry || entry.turn !== turn || entry.branchName !== app.branchName) {
     entry?.socket.close();
     const socket = openFusionToolSocket({
@@ -143,7 +144,7 @@ export async function callContainerTool<T extends z.ZodType>(
     sockets.set(key, created);
     entry = created;
     try {
-      projectInstructions = await created.ready;
+      created.instructions = await created.ready;
     } catch (error) {
       socket.close();
       if (sockets.get(key) === created) sockets.delete(key);
@@ -153,6 +154,8 @@ export async function callContainerTool<T extends z.ZodType>(
     await entry.ready;
   }
   const result = resultSchema.parse(await entry.socket.call(method, [params]));
+  const projectInstructions = entry.instructions;
+  entry.instructions = undefined;
   return {
     result,
     ...(projectInstructions ? { projectInstructions } : {}),
@@ -208,7 +211,12 @@ export async function runContainerTool<T extends typeof toolResultSchema>(
     ctx,
   );
   if (result.isError) {
-    fail(result.toolResult, { errorCode: "container_tool_error" });
+    fail(
+      projectInstructions
+        ? `${result.toolResult}\n\n${projectInstructions}`
+        : result.toolResult,
+      { errorCode: "container_tool_error" },
+    );
   }
   return { result, projectInstructions };
 }
