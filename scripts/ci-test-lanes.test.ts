@@ -172,6 +172,31 @@ void test("includes disk-referenced CLI tests for Core source and launcher chang
   assert.equal(requiresFullCoreFastTests(["packages/core/package.json"]), true);
 });
 
+test("Clips installs the extension only where its tests can run", () => {
+  const dir = "templates/clips";
+  const extension = "chrome-extension/src/popup-state.test.ts";
+  const app = "app/lib/utils.test.ts";
+  const tests = weighTests(dir, [extension, app], null);
+  const clips = { name: "clips", dir, tests, files: 2, shardable: true };
+  const plan = (count: number) =>
+    partitionTargetedWeighted([clips], count, 0, "changed");
+  const [whole] = plan(1);
+  assert.ok(whole);
+  assert.deepEqual(whole.packages, ["clips"]);
+  assert.equal(whole.installFilter, "{.} clips... clips-chrome-extension...");
+
+  const shards = plan(2);
+  assert.equal(shards.length, 2);
+  for (const lane of shards) {
+    const file = lane.packageShards[0]?.tests?.[0];
+    assert.equal(
+      lane.installFilter.split(" ").includes("clips-chrome-extension..."),
+      file === `${dir}/${extension}`,
+      file,
+    );
+  }
+});
+
 test("installs dynamic template dependencies only on lanes that load the templates", () => {
   const files = [
     ...catalogContractCoreSpecs(["packages/docs/app/routes/apps._index.tsx"]),

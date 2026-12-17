@@ -872,6 +872,17 @@ function toLanes(bins: LaneBin[], coreMode: "changed" | "full"): Lane[] {
         ...(b.coreShard ? [CORE] : []),
         ...b.items.map((item) => item.name),
       ];
+      if (
+        b.items.some(
+          (item) =>
+            item.name === "clips" &&
+            (!item.tests ||
+              item.tests.some((file) =>
+                file.startsWith("templates/clips/chrome-extension/"),
+              )),
+        )
+      )
+        installed.push("clips-chrome-extension");
       // These Core specs load template registries and plugins dynamically, outside Core's
       // dependency graph. Expand installation only, leaving the test selection unchanged.
       if (
