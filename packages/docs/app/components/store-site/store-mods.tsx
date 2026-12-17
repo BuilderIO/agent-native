@@ -93,6 +93,7 @@ export function ModRows({ list }: { list: readonly Mod[] }) {
     <div className="grid gap-x-5 gap-y-1 sm:grid-cols-2">
       {list.map((mod) => (
         <Link
+          data-an-prefetch="viewport"
           key={mod.id}
           to={path("/apps", "?tab=mods&mod=" + mod.id)}
           className="flex min-w-0 items-center gap-3 rounded-xl p-2.5 text-[var(--b-text-primary)] no-underline hover:bg-[var(--b-bg-raised)] hover:no-underline"
@@ -253,6 +254,7 @@ export function StoreMods({ appId }: { appId: string }) {
     <section className="flex flex-col gap-4">
       <h3 className="m-0 text-xl font-medium tracking-tight">
         <Link
+          data-an-prefetch="viewport"
           to={storePath("/apps", "?tab=mods&app=" + appId)}
           className="inline-flex items-center gap-2.5 text-[var(--b-text-primary)] no-underline hover:no-underline"
         >

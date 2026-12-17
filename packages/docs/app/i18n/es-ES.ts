@@ -271,9 +271,10 @@ const esES = {
     translationViewOriginal: "Ver el original en inglés",
   },
   search: {
-    dialogLabel: "Buscar documentación",
-    placeholder: "Buscar documentación...",
-    empty: "Escribe para buscar en toda la documentación",
+    dialogLabel: "Buscar",
+    placeholder: "Buscar…",
+    empty: "Busca apps, mods y documentación",
+    loading: "Buscando en la documentación…",
     toggleChatSidebar: "Alternar barra lateral del chat",
     loadError: "No se pudo cargar la búsqueda. Inténtalo de nuevo.",
     retry: "Intentar de nuevo",

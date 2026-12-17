@@ -268,9 +268,10 @@ const deDE = {
     translationViewOriginal: "Original auf Englisch ansehen",
   },
   search: {
-    dialogLabel: "Dokumentation durchsuchen",
-    placeholder: "Dokumentation durchsuchen...",
-    empty: "Tippe, um die gesamte Dokumentation zu durchsuchen",
+    dialogLabel: "Suche",
+    placeholder: "Suche…",
+    empty: "Apps, Mods und Dokumentation durchsuchen",
+    loading: "Dokumentation wird durchsucht…",
     toggleChatSidebar: "Chat-Seitenleiste umschalten",
     loadError: "Die Suche konnte nicht geladen werden. Erneut versuchen.",
     retry: "Erneut versuchen",

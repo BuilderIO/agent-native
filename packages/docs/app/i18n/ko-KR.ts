@@ -259,9 +259,10 @@ const koKR = {
     translationViewOriginal: "영어 원문 보기",
   },
   search: {
-    dialogLabel: "문서 검색",
-    placeholder: "문서 검색...",
-    empty: "입력해서 모든 문서를 검색하세요",
+    dialogLabel: "검색",
+    placeholder: "검색…",
+    empty: "앱, 모드 및 문서 검색",
+    loading: "문서 검색 중…",
     toggleChatSidebar: "채팅 사이드바 전환",
     loadError: "검색을 불러오지 못했습니다. 다시 시도해 주세요.",
     retry: "다시 시도",

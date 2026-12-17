@@ -36,6 +36,7 @@ export function ModsShelf() {
           {t("store.mods")}
         </h2>
         <Link
+          data-an-prefetch="viewport"
           to={storePath("/apps", "?tab=mods")}
           className="inline-flex items-center gap-2 rounded-full bg-[var(--b-text-primary)] px-5 py-2.5 font-medium text-[var(--b-bg-page)]! no-underline hover:no-underline hover:opacity-85"
         >

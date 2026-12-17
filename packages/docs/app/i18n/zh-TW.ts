@@ -251,9 +251,10 @@ const messages = {
     translationViewOriginal: "查看英文原文",
   },
   search: {
-    dialogLabel: "搜尋檔案",
-    placeholder: "搜尋檔案...",
-    empty: "輸入內容以搜尋所有檔案",
+    dialogLabel: "搜尋",
+    placeholder: "搜尋…",
+    empty: "搜尋應用程式、模組和文件",
+    loading: "正在搜尋文件…",
     toggleChatSidebar: "切換聊天側邊欄",
     loadError: "搜尋無法載入。請再試一次。",
     retry: "再試一次",

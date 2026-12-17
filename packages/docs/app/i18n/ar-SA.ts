@@ -270,9 +270,10 @@ const arSA = {
     translationViewOriginal: "عرض النسخة الأصلية بالإنجليزية",
   },
   search: {
-    dialogLabel: "البحث في الوثائق",
-    placeholder: "ابحث في الوثائق...",
-    empty: "اكتب للبحث في كل الوثائق",
+    dialogLabel: "بحث",
+    placeholder: "بحث…",
+    empty: "ابحث في التطبيقات والإضافات والوثائق",
+    loading: "جارٍ البحث في الوثائق…",
     toggleChatSidebar: "تبديل الشريط الجانبي للدردشة",
     loadError: "تعذر تحميل البحث. حاول مرة أخرى.",
     retry: "حاول مرة أخرى",

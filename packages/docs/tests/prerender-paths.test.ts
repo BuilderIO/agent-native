@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { isRedirectedDocsPath } from "../app/components/docs-slug-redirects";
 import {
   buildPrerenderPaths,
-  isDynamicCommunityPath,
+  isRequestRenderedAppPath,
 } from "../app/vite-sitemap-plugin";
 
 describe("isRedirectedDocsPath", () => {
@@ -35,8 +35,8 @@ describe("isRedirectedDocsPath", () => {
 describe("buildPrerenderPaths", () => {
   const paths = buildPrerenderPaths();
 
-  it("prerenders the seeded community catalog while leaving detail pages dynamic", () => {
-    expect(paths).toContain("/apps/");
+  it("renders Store URLs per request so shared filters and mod links retain their query", () => {
+    expect(paths.filter((page) => /\/apps\/$/.test(page))).toEqual([]);
     expect(paths.some((path) => path.startsWith("/apps/community/"))).toBe(
       false,
     );
@@ -66,11 +66,12 @@ describe("buildPrerenderPaths", () => {
   // 404 into a 200 static file) while still appearing in `sitemapPaths`.
 });
 
-describe("isDynamicCommunityPath", () => {
-  it("recognizes localized community routes", () => {
-    expect(isDynamicCommunityPath("/es-es/apps/community/nomad/")).toBe(true);
-    expect(isDynamicCommunityPath("/apps/community/nomad/")).toBe(true);
-    expect(isDynamicCommunityPath("/apps/")).toBe(false);
-    expect(isDynamicCommunityPath("/es-es/apps/calendar/")).toBe(false);
+describe("isRequestRenderedAppPath", () => {
+  it("recognizes localized Store and community routes", () => {
+    expect(isRequestRenderedAppPath("/es-es/apps/community/nomad/")).toBe(true);
+    expect(isRequestRenderedAppPath("/apps/community/nomad/")).toBe(true);
+    expect(isRequestRenderedAppPath("/apps/")).toBe(true);
+    expect(isRequestRenderedAppPath("/es-es/apps/")).toBe(true);
+    expect(isRequestRenderedAppPath("/es-es/apps/calendar/")).toBe(false);
   });
 });

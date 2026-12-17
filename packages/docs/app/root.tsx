@@ -48,7 +48,9 @@ import {
   useRouteError,
   useLocation,
   useRevalidator,
+  type ClientLoaderFunctionArgs,
   type LoaderFunctionArgs,
+  type ShouldRevalidateFunctionArgs,
 } from "react-router";
 
 import { getGithubStarCount } from "../server/lib/github-star-count.server";
@@ -152,19 +154,46 @@ async function initialMessagesForLocale(locale: DocsLocale) {
   return loadDocsMessages(locale);
 }
 
-export async function loader({ request, url }: LoaderFunctionArgs) {
-  const requestUrl = url ?? new URL(request.url);
-  const locale = resolveLayoutLocale(requestUrl.pathname);
-  const [messages, starCount] = await Promise.all([
-    initialMessagesForLocale(locale),
-    STORE_SITE_ENABLED ? null : getGithubStarCount(),
-  ]);
+async function loadRootLocale(locale: DocsLocale) {
   return {
     locale,
     preference: { locale },
-    messages,
-    starCount,
+    messages: await initialMessagesForLocale(locale),
   };
+}
+
+export async function loader({ url }: LoaderFunctionArgs) {
+  const locale = resolveLayoutLocale(url.pathname);
+  const [localeData, starCount] = await Promise.all([
+    loadRootLocale(locale),
+    STORE_SITE_ENABLED ? null : getGithubStarCount(),
+  ]);
+  return { ...localeData, starCount };
+}
+
+export async function clientLoader({
+  request,
+  serverLoader,
+}: ClientLoaderFunctionArgs) {
+  if (!STORE_SITE_ENABLED) return serverLoader<typeof loader>();
+  return {
+    ...(await loadRootLocale(
+      resolveLayoutLocale(new URL(request.url).pathname),
+    )),
+    starCount: null,
+  };
+}
+
+export function shouldRevalidate({
+  currentUrl,
+  nextUrl,
+  defaultShouldRevalidate,
+}: ShouldRevalidateFunctionArgs) {
+  if (!STORE_SITE_ENABLED) return defaultShouldRevalidate;
+  return (
+    resolveLayoutLocale(currentUrl.pathname) !==
+    resolveLayoutLocale(nextUrl.pathname)
+  );
 }
 
 function DocsWebMcpNavigationRegistration() {

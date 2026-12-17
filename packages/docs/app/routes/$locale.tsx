@@ -22,6 +22,8 @@ export function loader({ params, url }: LoaderFunctionArgs) {
   return null;
 }
 
+export const clientLoader = loader;
+
 export default function LocalizedSiteLayout() {
   return <Outlet />;
 }
