@@ -6,7 +6,7 @@ import {
   publicBookingManagementActionSchema,
   publicBookingManagementTokenSchema,
   type GuestBookingInput,
-} from "@shared/calendar-booking";
+} from "../../shared/calendar-booking.js";
 import { defineEventHandler, readBody } from "h3";
 
 import { createPublicSchedulingBooking } from "../scheduling-link-store.js";

@@ -1,13 +1,13 @@
-import type { CalendarHourCycle } from "@shared/calendar-view-settings";
+import type { CalendarHourCycle } from "../../shared/calendar-view-settings";
 import {
   calendarWallTimeAt,
   formatWallDateKey,
   type CalendarWallTime,
-} from "@shared/zoned-wall-time";
+} from "../../shared/zoned-wall-time";
 
 import { calendarPreferredLocale } from "../lib/calendar-dates";
 
-export type { CalendarWallTime } from "@shared/zoned-wall-time";
+export type { CalendarWallTime } from "../../shared/zoned-wall-time";
 
 export interface ZonedEventPlacement {
   dayStartAt: number;

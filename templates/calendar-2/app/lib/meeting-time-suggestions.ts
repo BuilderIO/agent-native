@@ -1,9 +1,9 @@
-import type { CalendarWorkingHours } from "@shared/calendar-view-settings";
+import type { CalendarWorkingHours } from "../../shared/calendar-view-settings";
 
 import {
   dateKeyAtTimeZone,
   zonedWallTimeToTimestamp,
-} from "@/components/calendar-grid-time-zone";
+} from "../components/calendar-grid-time-zone";
 
 import { cachedDateTimeFormat } from "./cached-intl";
 
