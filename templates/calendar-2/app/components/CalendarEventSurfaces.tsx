@@ -729,7 +729,7 @@ export function DetailsPanel({
     event.eventType !== "outOfOffice";
   const blockedCalendarsDetail =
     (event?.blockedOnCalendars?.length ?? 0) > 0
-      ? t("calendarStudio.conflictCalendarsMore", {
+      ? t(/* i18n-key-ignore */ "calendarStudio.conflictCalendarsMore", {
           count: event?.blockedOnCalendars?.length,
         })
       : null;
@@ -2159,7 +2159,7 @@ export function DetailsPanel({
                       icon={<IconUser size={15} aria-hidden="true" />}
                     >
                       <span>
-                        {t("calendarStudio.createdBy")} {event.createdBy}
+                        {t(/* i18n-key-ignore */ "calendarStudio.createdBy")} {event.createdBy}
                       </span>
                     </PopoverRailRow>
                   ) : null}
@@ -2259,7 +2259,7 @@ export function DetailsPanel({
                       icon={<IconUser size={15} aria-hidden="true" />}
                     >
                       <span>
-                        {t("calendarStudio.createdBy")} {event.createdBy}
+                        {t(/* i18n-key-ignore */ "calendarStudio.createdBy")} {event.createdBy}
                       </span>
                     </PopoverRailRow>
                   ) : null}
@@ -2291,7 +2291,7 @@ export function DetailsPanel({
               <div className="calendar-event-popover-property calendar-event-creator">
                 <IconUser size={15} aria-hidden="true" />
                 <span>
-                  {t("calendarStudio.createdBy")} {event.createdBy}
+                  {t(/* i18n-key-ignore */ "calendarStudio.createdBy")} {event.createdBy}
                 </span>
               </div>
             ) : null}

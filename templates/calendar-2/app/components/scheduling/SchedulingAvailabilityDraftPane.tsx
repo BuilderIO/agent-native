@@ -74,7 +74,6 @@ import {
 
 import "./SchedulingAvailabilityDraftPane.css";
 import "./SchedulingDraftExpiration.css";
-import "./SchedulingExpirationPanelFixture.css";
 
 /** The zone label keeps the fixed `GMT±h City` shape the label code splits and matches on. */
 const OFFSET_LABEL_LOCALE = "en-US";

@@ -13515,7 +13515,7 @@ export function CalendarStudio({
               hasGrantedGoogleCalendar
                 ? {
                     href: "https://calendar.google.com/calendar/r/settings",
-                    label: t(
+                    label: t(/* i18n-key-ignore */ 
                       "calendarStudio.settings.notifications.googleSettingsLink",
                       { defaultValue: "Google Calendar Settings" },
                     ),

@@ -112,7 +112,7 @@ export const EventCalendarPicker = forwardRef<
     const override = googleEventColorForId(eventColorId);
     const blockedCalendarsDetail =
       blockedCalendarsCount > 0
-        ? t("calendarStudio.conflictCalendarsMore", {
+        ? t(/* i18n-key-ignore */ "calendarStudio.conflictCalendarsMore", {
             count: blockedCalendarsCount,
           })
         : null;

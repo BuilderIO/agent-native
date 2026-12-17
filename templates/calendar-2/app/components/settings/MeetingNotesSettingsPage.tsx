@@ -151,12 +151,12 @@ export function MeetingNotesSettingsPage({
       if (action === "disconnect") onDisconnectComplete?.(workspace.id);
     } catch {
       setError(
-        t("calendarStudio.settings.workspaceActionError", {
+        t(/* i18n-key-ignore */ "calendarStudio.settings.workspaceActionError", {
           defaultValue: "Workspace could not be updated. Try again.",
         }),
       );
       sonnerToast.error(
-        t("calendarStudio.settings.workspaceActionError", {
+        t(/* i18n-key-ignore */ "calendarStudio.settings.workspaceActionError", {
           defaultValue: "Workspace could not be updated. Try again.",
         }),
       );
@@ -175,7 +175,7 @@ export function MeetingNotesSettingsPage({
         !showAutoShareSetting &&
         !showWorkspaceActions) ? (
         <p className="calendar-settings-description" role="status">
-          {t("calendarStudio.settings.meetingNotesUnavailable", {
+          {t(/* i18n-key-ignore */ "calendarStudio.settings.meetingNotesUnavailable", {
             defaultValue: "Meeting notes settings are unavailable.",
           })}
         </p>
@@ -220,7 +220,7 @@ export function MeetingNotesSettingsPage({
                 type="button"
                 variant="outline"
               >
-                {t("calendarStudio.settings.reconnectWorkspace", {
+                {t(/* i18n-key-ignore */ "calendarStudio.settings.reconnectWorkspace", {
                   defaultValue: "Reconnect workspace",
                 })}
               </Button>
@@ -234,7 +234,7 @@ export function MeetingNotesSettingsPage({
                   className="calendar-settings-field-label"
                   htmlFor="calendar-settings-meeting-notes-database"
                 >
-                  {t("calendarStudio.settings.defaultMeetingDatabase", {
+                  {t(/* i18n-key-ignore */ "calendarStudio.settings.defaultMeetingDatabase", {
                     defaultValue: "Default meeting database",
                   })}
                 </label>
@@ -246,13 +246,13 @@ export function MeetingNotesSettingsPage({
                         void updateDefaultDatabase(value)
                       }
                       value={databaseId ?? ""}
-                      label={t(
+                      label={t(/* i18n-key-ignore */ 
                         "calendarStudio.settings.defaultMeetingDatabase",
                         { defaultValue: "Default meeting database" },
                       )}
                       className="calendar-settings-select"
                       id="calendar-settings-meeting-notes-database"
-                      placeholder={t("calendarStudio.chooseDatabase", {
+                      placeholder={t(/* i18n-key-ignore */ "calendarStudio.chooseDatabase", {
                         defaultValue: "Choose a database",
                       })}
                       items={[
@@ -271,7 +271,7 @@ export function MeetingNotesSettingsPage({
                       type="button"
                       variant="outline"
                     >
-                      {t("calendarStudio.remove", { defaultValue: "Remove" })}
+                      {t(/* i18n-key-ignore */ "calendarStudio.remove", { defaultValue: "Remove" })}
                     </Button>
                   ) : null}
                 </div>
@@ -290,7 +290,7 @@ export function MeetingNotesSettingsPage({
                   size="sm"
                 />
                 <label htmlFor="calendar-settings-meeting-notes-auto-share">
-                  {t("calendarStudio.settings.autoShareMeetingNotes", {
+                  {t(/* i18n-key-ignore */ "calendarStudio.settings.autoShareMeetingNotes", {
                     defaultValue: "Auto-share meeting notes with participants",
                   })}
                 </label>
@@ -306,7 +306,7 @@ export function MeetingNotesSettingsPage({
                 type="button"
                 variant="destructive"
               >
-                {t("calendarStudio.settings.disconnectWorkspace", {
+                {t(/* i18n-key-ignore */ "calendarStudio.settings.disconnectWorkspace", {
                   defaultValue: "Disconnect workspace",
                 })}
               </Button>

@@ -1,17 +1,5 @@
-import { existsSync } from "node:fs";
-import { resolve } from "node:path";
-import { pathToFileURL } from "node:url";
-
-import {
-  getDbExec,
-  getRuntimeDatabaseUrl,
-  runMigrations,
-  sql,
-} from "@agent-native/core/db";
+import { runMigrations } from "@agent-native/core/db";
 import { registerIdentityColumns } from "@agent-native/core/org";
-
-import type { DatabaseFixtureHost } from "../../../../scripts/filmstrip-seed/database.ts";
-import { enableCalendarCaptureFixture } from "../capture-fixture.js";
 
 registerIdentityColumns([
   {
@@ -598,33 +586,8 @@ export const runCalendarStudioMigrations = runMigrations(
 );
 
 export default async function calendarStudioDatabasePlugin(
-  nitroApp: DatabaseFixtureHost,
+  nitroApp: Parameters<typeof runCalendarStudioMigrations>[0],
 ): Promise<void> {
   // guard:allow-boot-data-work - Event reads and writes require the color column and block relation table.
   await runCalendarStudioMigrations(nitroApp);
-  if (
-    process.env.AGENT_NATIVE_DEPLOYMENT_ENVIRONMENT === "local" &&
-    process.env.HOST === "127.0.0.1" &&
-    process.env.NITRO_HOST === "127.0.0.1"
-  ) {
-    const path = resolve("../../scripts/filmstrip-seed/database.ts");
-    if (existsSync(path)) {
-      const fixture = (await import(
-        pathToFileURL(path).href
-      )) as typeof import("../../../../scripts/filmstrip-seed/database.ts");
-      const stop = await fixture.startDatabaseFilmstripFixture(
-        "calendar-2",
-        getRuntimeDatabaseUrl(),
-        getDbExec,
-        sql,
-      );
-      if (stop) {
-        const disable = enableCalendarCaptureFixture();
-        nitroApp?.hooks?.hook("close", async () => {
-          disable();
-          await stop();
-        });
-      }
-    }
-  }
 }

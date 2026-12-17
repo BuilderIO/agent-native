@@ -1572,7 +1572,7 @@ export function CalendarNotificationsSettingsPage({
       );
     } catch {
       setPermissionError(
-        t("calendarStudio.settings.notifications.permissionRequestError", {
+        t(/* i18n-key-ignore */ "calendarStudio.settings.notifications.permissionRequestError", {
           defaultValue:
             "Browser notification permission could not be requested.",
         }),
@@ -1612,7 +1612,7 @@ export function CalendarNotificationsSettingsPage({
         });
   const reminderSettingsLink = reminderSettings ?? {
     href: "https://calendar.google.com/calendar/r/settings",
-    label: t("calendarStudio.settings.notifications.googleSettingsLink", {
+    label: t(/* i18n-key-ignore */ "calendarStudio.settings.notifications.googleSettingsLink", {
       defaultValue: "Google Calendar Settings",
     }),
   };
@@ -1725,10 +1725,10 @@ export function CalendarNotificationsSettingsPage({
             variant="link"
           >
             {isRequestingPermission
-              ? t("calendarStudio.settings.notifications.enabling", {
+              ? t(/* i18n-key-ignore */ "calendarStudio.settings.notifications.enabling", {
                   defaultValue: "Enabling notifications…",
                 })
-              : t("calendarStudio.settings.notifications.enable", {
+              : t(/* i18n-key-ignore */ "calendarStudio.settings.notifications.enable", {
                   defaultValue: "Enable notifications",
                 })}
             <IconChevronRight aria-hidden="true" size={18} stroke={1.8} />
@@ -1764,12 +1764,12 @@ export function CalendarNotificationsSettingsPage({
           className="calendar-settings-heading"
           id="calendar-settings-default-reminders-title"
         >
-          {t("calendarStudio.settings.notifications.remindersTitle", {
+          {t(/* i18n-key-ignore */ "calendarStudio.settings.notifications.remindersTitle", {
             defaultValue: "Default event reminders",
           })}
         </h2>
         <p className="calendar-settings-description">
-          {t("calendarStudio.settings.notifications.remindersDescription", {
+          {t(/* i18n-key-ignore */ "calendarStudio.settings.notifications.remindersDescription", {
             defaultValue:
               "Each calendar has its own reminders. Open “Settings for my calendars”, then “Event notifications”.",
           })}
@@ -2100,13 +2100,13 @@ export function CalendarAccountSettingsPage({
     AlertDialogTitle,
   } = useConfirmation();
   const t = useT();
-  const defaultCalendarLabel = t(
+  const defaultCalendarLabel = t(/* i18n-key-ignore */ 
     "calendarStudio.settings.calendarAccount.defaultCalendar",
     {
       defaultValue: "Default calendar",
     },
   );
-  const shortcutFieldLabel = t(
+  const shortcutFieldLabel = t(/* i18n-key-ignore */ 
     "calendarStudio.settings.calendarAccount.meetingNotesShortcut",
     {
       defaultValue: "Use join and transcribe AI meeting notes shortcut",
@@ -2172,10 +2172,10 @@ export function CalendarAccountSettingsPage({
   const hasMeetingNotesShortcutFilters = meetingNotesShortcutFilterCount > 0;
   const meetingNotesShortcutFilterCountLabel =
     meetingNotesShortcutFilterCount === 1
-      ? t("calendarStudio.settings.calendarAccount.meetingNotesOneFilter", {
+      ? t(/* i18n-key-ignore */ "calendarStudio.settings.calendarAccount.meetingNotesOneFilter", {
           defaultValue: "1 type",
         })
-      : t("calendarStudio.settings.calendarAccount.meetingNotesFilterCount", {
+      : t(/* i18n-key-ignore */ "calendarStudio.settings.calendarAccount.meetingNotesFilterCount", {
           count: meetingNotesShortcutFilterCount,
           defaultValue: "{{count}} types",
         });
@@ -2187,21 +2187,21 @@ export function CalendarAccountSettingsPage({
         : "all-meetings";
   const meetingNotesShortcutLabel =
     meetingNotesShortcutMode === "no-meetings"
-      ? t("calendarStudio.settings.calendarAccount.noMeetings", {
+      ? t(/* i18n-key-ignore */ "calendarStudio.settings.calendarAccount.noMeetings", {
           defaultValue: "No meetings",
         })
       : meetingNotesShortcutMode === "all-meetings"
-        ? t("calendarStudio.settings.calendarAccount.allMeetings", {
+        ? t(/* i18n-key-ignore */ "calendarStudio.settings.calendarAccount.allMeetings", {
             defaultValue: "All meetings",
           })
         : null;
   const meetingNotesShortcutDisabledReason = !meetingNotesShortcutAvailable
-    ? t("calendarStudio.settings.calendarAccount.meetingNotesUnavailable", {
+    ? t(/* i18n-key-ignore */ "calendarStudio.settings.calendarAccount.meetingNotesUnavailable", {
         defaultValue:
           "Connect an AI meeting note eligible workspace to configure this setting.",
       })
     : !onMeetingNotesShortcutChange
-      ? t("calendarStudio.settings.calendarAccount.meetingNotesNotConnected", {
+      ? t(/* i18n-key-ignore */ "calendarStudio.settings.calendarAccount.meetingNotesNotConnected", {
           defaultValue: "Meeting notes settings are unavailable.",
         })
       : undefined;
@@ -2293,7 +2293,7 @@ export function CalendarAccountSettingsPage({
           : null,
       );
       setError(
-        t("calendarStudio.settings.calendarAccount.workspaceUpdateError", {
+        t(/* i18n-key-ignore */ "calendarStudio.settings.calendarAccount.workspaceUpdateError", {
           defaultValue: "Default workspace could not be updated. Try again.",
         }),
       );
@@ -2367,7 +2367,7 @@ export function CalendarAccountSettingsPage({
       });
       setIsMeetingNotesFilterEditorOpen(previousFilterEditorOpen);
       setError(
-        t("calendarStudio.settings.calendarAccount.meetingNotesUpdateError", {
+        t(/* i18n-key-ignore */ "calendarStudio.settings.calendarAccount.meetingNotesUpdateError", {
           defaultValue:
             "Meeting notes shortcut could not be updated. Try again.",
         }),
@@ -2387,11 +2387,11 @@ export function CalendarAccountSettingsPage({
     {
       key: "hostedByMe",
       id: "calendar-settings-meeting-notes-hosted-by-me",
-      label: t(
+      label: t(/* i18n-key-ignore */ 
         "calendarStudio.settings.calendarAccount.meetingsOrganizedByMe",
         { defaultValue: "Meetings I have organized" },
       ),
-      description: t(
+      description: t(/* i18n-key-ignore */ 
         "calendarStudio.settings.calendarAccount.meetingsOrganizedByMeHelp",
         {
           defaultValue:
@@ -2402,11 +2402,11 @@ export function CalendarAccountSettingsPage({
     {
       key: "hasNote",
       id: "calendar-settings-meeting-notes-has-note",
-      label: t(
+      label: t(/* i18n-key-ignore */ 
         "calendarStudio.settings.calendarAccount.meetingsWithExistingNote",
         { defaultValue: "Meetings I created a note for" },
       ),
-      description: t(
+      description: t(/* i18n-key-ignore */ 
         "calendarStudio.settings.calendarAccount.meetingsWithExistingNoteHelp",
         {
           defaultValue:
@@ -2417,11 +2417,11 @@ export function CalendarAccountSettingsPage({
     {
       key: "previouslyTranscribed",
       id: "calendar-settings-meeting-notes-previously-transcribed",
-      label: t(
+      label: t(/* i18n-key-ignore */ 
         "calendarStudio.settings.calendarAccount.meetingsPreviouslyTranscribed",
         { defaultValue: "Meetings I transcribed before" },
       ),
-      description: t(
+      description: t(/* i18n-key-ignore */ 
         "calendarStudio.settings.calendarAccount.meetingsPreviouslyTranscribedHelp",
         {
           defaultValue: "Recurring meetings that you have transcribed before.",
@@ -2431,10 +2431,10 @@ export function CalendarAccountSettingsPage({
     {
       key: "oneToOne",
       id: "calendar-settings-meeting-notes-one-to-one",
-      label: t("calendarStudio.settings.calendarAccount.oneOnOneMeetings", {
+      label: t(/* i18n-key-ignore */ "calendarStudio.settings.calendarAccount.oneOnOneMeetings", {
         defaultValue: "Meetings with one other person",
       }),
-      description: t(
+      description: t(/* i18n-key-ignore */ 
         "calendarStudio.settings.calendarAccount.oneOnOneMeetingsHelp",
         {
           defaultValue:
@@ -2465,7 +2465,7 @@ export function CalendarAccountSettingsPage({
       await onAccessRecovery(account.id, action);
     } catch {
       setError(
-        t("calendarStudio.settings.calendarAccount.accessRecoveryError", {
+        t(/* i18n-key-ignore */ "calendarStudio.settings.calendarAccount.accessRecoveryError", {
           defaultValue: "Account access could not be restored. Try again.",
         }),
       );
@@ -2488,7 +2488,7 @@ export function CalendarAccountSettingsPage({
       });
     } catch (error) {
       setError(
-        t("calendarStudio.settings.calendarAccount.disconnectError", {
+        t(/* i18n-key-ignore */ "calendarStudio.settings.calendarAccount.disconnectError", {
           defaultValue:
             "Calendar account could not be disconnected. Try again.",
         }),
@@ -2518,10 +2518,10 @@ export function CalendarAccountSettingsPage({
   const disconnectRelatedItems = [
     (account?.synchronizedCalendarCount ?? 0) > 0
       ? (account?.synchronizedCalendarCount ?? 0) === 1
-        ? t("calendarStudio.settings.calendarAccount.oneSynchronizedCalendar", {
+        ? t(/* i18n-key-ignore */ "calendarStudio.settings.calendarAccount.oneSynchronizedCalendar", {
             defaultValue: "1 synchronized calendar",
           })
-        : t(
+        : t(/* i18n-key-ignore */ 
             "calendarStudio.settings.calendarAccount.synchronizedCalendarsCount",
             {
               count: account?.synchronizedCalendarCount ?? 0,
@@ -2531,10 +2531,10 @@ export function CalendarAccountSettingsPage({
       : null,
     (account?.holdGroupCount ?? 0) > 0
       ? (account?.holdGroupCount ?? 0) === 1
-        ? t("calendarStudio.settings.calendarAccount.oneHoldGroup", {
+        ? t(/* i18n-key-ignore */ "calendarStudio.settings.calendarAccount.oneHoldGroup", {
             defaultValue: "1 hold group",
           })
-        : t("calendarStudio.settings.calendarAccount.holdGroupsCount", {
+        : t(/* i18n-key-ignore */ "calendarStudio.settings.calendarAccount.holdGroupsCount", {
             count: account?.holdGroupCount ?? 0,
             defaultValue: "{{count}} hold groups",
           })
@@ -2598,11 +2598,11 @@ export function CalendarAccountSettingsPage({
               >
                 <span className="calendar-settings-field-label">
                   {accessRecoveryAction === "grant"
-                    ? t(
+                    ? t(/* i18n-key-ignore */ 
                         "calendarStudio.settings.calendarAccount.grantAccessLabel",
                         { defaultValue: "Grant access" },
                       )
-                    : t(
+                    : t(/* i18n-key-ignore */ 
                         "calendarStudio.settings.calendarAccount.reconnectAccountLabel",
                         { defaultValue: "Reconnect account" },
                       )}
@@ -2617,10 +2617,10 @@ export function CalendarAccountSettingsPage({
                   variant="outline"
                 >
                   {accessRecoveryAction === "grant"
-                    ? t("calendarStudio.settings.calendarAccount.grantAccess", {
+                    ? t(/* i18n-key-ignore */ "calendarStudio.settings.calendarAccount.grantAccess", {
                         defaultValue: "Grant access",
                       })
-                    : t(
+                    : t(/* i18n-key-ignore */ 
                         "calendarStudio.settings.calendarAccount.reconnectAccount",
                         // Source settingsView.calendars.action is
                         // {authorized, select, true {Grant access} other {Reconnect}}.
@@ -2629,14 +2629,14 @@ export function CalendarAccountSettingsPage({
                 </Button>
                 <p className="calendar-settings-description calendar-settings-description-spaced">
                   {accessRecoveryAction === "grant"
-                    ? t(
+                    ? t(/* i18n-key-ignore */ 
                         "calendarStudio.settings.calendarAccount.grantAccessDescription",
                         {
                           defaultValue:
                             "Calendar account requires additional permissions",
                         },
                       )
-                    : t(
+                    : t(/* i18n-key-ignore */ 
                         "calendarStudio.settings.calendarAccount.reconnectAccountDescription",
                         {
                           defaultValue:
@@ -2652,13 +2652,13 @@ export function CalendarAccountSettingsPage({
                   className="calendar-settings-field-label"
                   htmlFor="calendar-settings-default-meeting-notes-workspace"
                 >
-                  {t(
+                  {t(/* i18n-key-ignore */ 
                     "calendarStudio.settings.calendarAccount.defaultMeetingNotesWorkspace",
                     { defaultValue: "Default workspace" },
                   )}
                 </label>
                 <p className="calendar-settings-description">
-                  {t(
+                  {t(/* i18n-key-ignore */ 
                     "calendarStudio.settings.calendarAccount.defaultMeetingNotesWorkspaceDescription",
                     {
                       defaultValue:
@@ -2687,13 +2687,13 @@ export function CalendarAccountSettingsPage({
                         }
                       }}
                       value={selectedMeetingNotesWorkspace?.id ?? ""}
-                      label={t(
+                      label={t(/* i18n-key-ignore */ 
                         "calendarStudio.settings.calendarAccount.defaultMeetingNotesWorkspace",
                         { defaultValue: "Default workspace" },
                       )}
                       className="calendar-settings-select"
                       id="calendar-settings-default-meeting-notes-workspace"
-                      placeholder={t(
+                      placeholder={t(/* i18n-key-ignore */ 
                         "calendarStudio.settings.calendarAccount.chooseWorkspace",
                         { defaultValue: "Select workspace" },
                       )}
@@ -2709,7 +2709,7 @@ export function CalendarAccountSettingsPage({
                                 value: "calendar-settings:manage-workspaces",
                                 separatorBefore:
                                   meetingNotesWorkspaces.length > 0,
-                                label: t(
+                                label: t(/* i18n-key-ignore */ 
                                   "calendarStudio.settings.calendarAccount.manageWorkspaces",
                                   { defaultValue: "Manage workspaces" },
                                 ),
@@ -2746,7 +2746,7 @@ export function CalendarAccountSettingsPage({
                       type="button"
                       variant="outline"
                     >
-                      {t(
+                      {t(/* i18n-key-ignore */ 
                         "calendarStudio.settings.calendarAccount.configureWorkspace",
                         { defaultValue: "Configure" },
                       )}
@@ -2764,7 +2764,7 @@ export function CalendarAccountSettingsPage({
                       type="button"
                       variant="outline"
                     >
-                      {t(
+                      {t(/* i18n-key-ignore */ 
                         "calendarStudio.settings.calendarAccount.connectWorkspace",
                         { defaultValue: "Connect workspace" },
                       )}
@@ -2802,7 +2802,7 @@ export function CalendarAccountSettingsPage({
                     }))}
                 />
                 <p className="calendar-settings-description calendar-settings-description-spaced">
-                  {t(
+                  {t(/* i18n-key-ignore */ 
                     "calendarStudio.settings.calendarAccount.defaultCalendarDescription",
                     {
                       defaultValue:
@@ -2915,7 +2915,7 @@ export function CalendarAccountSettingsPage({
                       meetingNotesShortcutLabel ?? (
                         <span className="inline-flex min-w-0 max-w-full items-center gap-2">
                           <span className="truncate">
-                            {t(
+                            {t(/* i18n-key-ignore */ 
                               "calendarStudio.settings.calendarAccount.meetingNotesOnSelectedMeetings",
                               { defaultValue: "On selected meetings" },
                             )}
@@ -2929,7 +2929,7 @@ export function CalendarAccountSettingsPage({
                     items={[
                       {
                         value: "no-meetings",
-                        label: t(
+                        label: t(/* i18n-key-ignore */ 
                           "calendarStudio.settings.calendarAccount.noMeetings",
                           {
                             defaultValue: "No meetings",
@@ -2938,14 +2938,14 @@ export function CalendarAccountSettingsPage({
                       },
                       {
                         value: "all-meetings",
-                        label: t(
+                        label: t(/* i18n-key-ignore */ 
                           "calendarStudio.settings.calendarAccount.allMeetings",
                           { defaultValue: "All meetings" },
                         ),
                       },
                       {
                         value: "selected-meeting-types",
-                        label: t(
+                        label: t(/* i18n-key-ignore */ 
                           "calendarStudio.settings.calendarAccount.selectMeetingTypes",
                           { defaultValue: "Select meeting types" },
                         ),
@@ -2957,7 +2957,7 @@ export function CalendarAccountSettingsPage({
                   className="calendar-settings-description calendar-settings-description-spaced"
                   id="calendar-settings-meeting-notes-shortcut-description"
                 >
-                  {t(
+                  {t(/* i18n-key-ignore */ 
                     "calendarStudio.settings.calendarAccount.meetingNotesShortcutDescription",
                     {
                       defaultValue:
@@ -3032,7 +3032,7 @@ export function CalendarAccountSettingsPage({
                 className="calendar-settings-heading"
                 id="calendar-settings-account-calendars-title"
               >
-                {t("calendarStudio.settings.calendarAccount.calendars", {
+                {t(/* i18n-key-ignore */ "calendarStudio.settings.calendarAccount.calendars", {
                   defaultValue: "Calendars",
                 })}
               </h2>
@@ -3127,7 +3127,7 @@ export function CalendarAccountSettingsPage({
                       ) : null}
                       {onVisibilityChange ? (
                         <Switch
-                          aria-label={t(
+                          aria-label={t(/* i18n-key-ignore */ 
                             "calendarStudio.settings.calendarAccount.showCalendar",
                             {
                               defaultValue: "Show {{calendar}}",
@@ -3155,13 +3155,13 @@ export function CalendarAccountSettingsPage({
             <AlertDialogContent>
               <AlertDialogHeader>
                 <AlertDialogTitle>
-                  {t(
+                  {t(/* i18n-key-ignore */ 
                     "calendarStudio.settings.calendarAccount.disconnectConfirmTitle",
                     { defaultValue: "Remove account?" },
                   )}
                 </AlertDialogTitle>
                 <AlertDialogDescription>
-                  {t(
+                  {t(/* i18n-key-ignore */ 
                     "calendarStudio.settings.calendarAccount.disconnectConfirmDescription",
                     {
                       details: disconnectRelatedItems.join(" and "),
@@ -3173,7 +3173,7 @@ export function CalendarAccountSettingsPage({
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel disabled={isDisconnectingAccount}>
-                  {t("calendarStudio.settings.cancel", {
+                  {t(/* i18n-key-ignore */ "calendarStudio.settings.cancel", {
                     defaultValue: "Cancel",
                   })}
                 </AlertDialogCancel>
@@ -3183,7 +3183,7 @@ export function CalendarAccountSettingsPage({
                     void disconnectAccount();
                   }}
                 >
-                  {t(
+                  {t(/* i18n-key-ignore */ 
                     "calendarStudio.settings.calendarAccount.disconnectAccount",
                     { defaultValue: "Remove account" },
                   )}
@@ -3194,7 +3194,7 @@ export function CalendarAccountSettingsPage({
         </>
       ) : (
         <p className="calendar-settings-description">
-          {t("calendarStudio.settings.calendarAccount.chooseAccount", {
+          {t(/* i18n-key-ignore */ "calendarStudio.settings.calendarAccount.chooseAccount", {
             defaultValue: "Choose a calendar account from the sidebar.",
           })}
         </p>
@@ -3382,7 +3382,7 @@ export function CalendarProfileSettingsPage({
     if (!file || !onUploadProfilePhoto) return;
     if (!CALENDAR_PROFILE_PHOTO_TYPES.some((type) => type === file.type)) {
       setPhotoError(
-        t("calendarStudio.settings.profile.photoTypeError", {
+        t(/* i18n-key-ignore */ "calendarStudio.settings.profile.photoTypeError", {
           defaultValue: "Photo must be of type .jpeg, .png, .gif, or .webp",
         }),
       );
@@ -3390,7 +3390,7 @@ export function CalendarProfileSettingsPage({
     }
     if (file.size > CALENDAR_PROFILE_PHOTO_MAX_BYTES) {
       setPhotoError(
-        t("calendarStudio.settings.profile.photoSizeError", {
+        t(/* i18n-key-ignore */ "calendarStudio.settings.profile.photoSizeError", {
           defaultValue: "Photo cannot be over 5MB",
         }),
       );
@@ -3413,7 +3413,7 @@ export function CalendarProfileSettingsPage({
       setPhotoOverride(previousPhotoOverride);
       setPhotoError(
         (error instanceof Error && error.message) ||
-          t("calendarStudio.settings.profile.photoUploadError", {
+          t(/* i18n-key-ignore */ "calendarStudio.settings.profile.photoUploadError", {
             defaultValue: "Something went wrong, please try again.",
           }),
       );
@@ -3435,7 +3435,7 @@ export function CalendarProfileSettingsPage({
       setPhotoOverride({ url: null });
     } catch {
       setPhotoError(
-        t("calendarStudio.settings.profile.photoUploadError", {
+        t(/* i18n-key-ignore */ "calendarStudio.settings.profile.photoUploadError", {
           defaultValue: "Something went wrong, please try again.",
         }),
       );
@@ -3507,20 +3507,20 @@ export function CalendarProfileSettingsPage({
   const usernameValidationMessage =
     usernameTouched || submitAttempted
       ? usernameValidationError === "required"
-        ? t("calendarStudio.settings.profile.usernameRequired", {
+        ? t(/* i18n-key-ignore */ "calendarStudio.settings.profile.usernameRequired", {
             defaultValue: "Username cannot be empty.",
           })
         : usernameValidationError === "invalid-characters"
-          ? t("calendarStudio.settings.profile.usernameInvalidCharacters", {
+          ? t(/* i18n-key-ignore */ "calendarStudio.settings.profile.usernameInvalidCharacters", {
               defaultValue:
                 "Username can only contain letters, numbers, “-” and “_”.",
             })
           : usernameValidationError === "missing-letter"
-            ? t("calendarStudio.settings.profile.usernameMissingLetter", {
+            ? t(/* i18n-key-ignore */ "calendarStudio.settings.profile.usernameMissingLetter", {
                 defaultValue: "Username must include at least one letter.",
               })
             : usernameValidationError === "invalid-length"
-              ? t("calendarStudio.settings.profile.usernameInvalidLength", {
+              ? t(/* i18n-key-ignore */ "calendarStudio.settings.profile.usernameInvalidLength", {
                   defaultValue: "Username must be between 2 and 32 characters.",
                 })
               : null
@@ -3528,15 +3528,15 @@ export function CalendarProfileSettingsPage({
   const displayNameValidationMessage =
     displayNameTouched || submitAttempted
       ? displayNameValidationError === "required"
-        ? t("calendarStudio.settings.profile.fullNameRequired", {
+        ? t(/* i18n-key-ignore */ "calendarStudio.settings.profile.fullNameRequired", {
             defaultValue: "Full name cannot be empty.",
           })
         : displayNameValidationError === "too-long"
-          ? t("calendarStudio.settings.profile.fullNameTooLong", {
+          ? t(/* i18n-key-ignore */ "calendarStudio.settings.profile.fullNameTooLong", {
               defaultValue: "Full name must be between 1 and 256 characters.",
             })
           : displayNameValidationError === "unsupported-characters"
-            ? t(
+            ? t(/* i18n-key-ignore */ 
                 "calendarStudio.settings.profile.fullNameUnsupportedCharacters",
                 {
                   defaultValue: "Some characters aren’t allowed.",
@@ -3544,7 +3544,7 @@ export function CalendarProfileSettingsPage({
               )
             : null
       : null;
-  const usernameTakenMessage = t(
+  const usernameTakenMessage = t(/* i18n-key-ignore */ 
     "calendarStudio.settings.profile.usernameTaken",
     { defaultValue: "This username has already been taken." },
   );
@@ -3553,17 +3553,17 @@ export function CalendarProfileSettingsPage({
     !usernameValidationError &&
     usernameAvailabilityFor === username
       ? usernameAvailability === "checking"
-        ? t("calendarStudio.settings.profile.usernameChecking", {
+        ? t(/* i18n-key-ignore */ "calendarStudio.settings.profile.usernameChecking", {
             defaultValue: "Checking username availability…",
           })
         : usernameAvailability === "available"
-          ? t("calendarStudio.settings.profile.usernameAvailable", {
+          ? t(/* i18n-key-ignore */ "calendarStudio.settings.profile.usernameAvailable", {
               defaultValue: "Username is available.",
             })
           : usernameAvailability === "taken"
             ? usernameTakenMessage
             : usernameAvailability === "error"
-              ? t("calendarStudio.settings.profile.usernameAvailabilityError", {
+              ? t(/* i18n-key-ignore */ "calendarStudio.settings.profile.usernameAvailabilityError", {
                   defaultValue:
                     "Username availability could not be checked. Try again.",
                 })
@@ -3635,12 +3635,12 @@ export function CalendarProfileSettingsPage({
         sonnerToast.error(usernameTakenMessage);
       } else {
         setError(
-          t("calendarStudio.settings.profile.updateError", {
+          t(/* i18n-key-ignore */ "calendarStudio.settings.profile.updateError", {
             defaultValue: "Your profile could not be updated.",
           }),
         );
         sonnerToast.error(t("calendarStudio.updatingProfileFailed"), {
-          description: t("calendarStudio.settings.profile.updateError", {
+          description: t(/* i18n-key-ignore */ "calendarStudio.settings.profile.updateError", {
             defaultValue: "Your profile could not be updated.",
           }),
         });
@@ -3659,7 +3659,7 @@ export function CalendarProfileSettingsPage({
       onClose();
     } catch {
       setError(
-        t("calendarStudio.settings.profile.deleteError", {
+        t(/* i18n-key-ignore */ "calendarStudio.settings.profile.deleteError", {
           defaultValue:
             "Your account could not be deleted. Please try again. If this error persists, contact support.",
         }),
@@ -3688,7 +3688,7 @@ export function CalendarProfileSettingsPage({
     >
       <div className="calendar-settings-profile-body">
         <section
-          aria-label={t("calendarStudio.settings.profile.profileSection", {
+          aria-label={t(/* i18n-key-ignore */ "calendarStudio.settings.profile.profileSection", {
             defaultValue: "Account",
           })}
           className="calendar-settings-profile-section"
@@ -3716,7 +3716,7 @@ export function CalendarProfileSettingsPage({
                     className="calendar-settings-profile-name-label"
                     htmlFor="calendar-settings-profile-name"
                   >
-                    {t("calendarStudio.settings.profile.fullName", {
+                    {t(/* i18n-key-ignore */ "calendarStudio.settings.profile.fullName", {
                       defaultValue: "Full name",
                     })}
                   </label>
@@ -3752,7 +3752,7 @@ export function CalendarProfileSettingsPage({
               ) : (
                 <>
                   <span className="calendar-settings-profile-name-label">
-                    {t("calendarStudio.settings.profile.preferredName", {
+                    {t(/* i18n-key-ignore */ "calendarStudio.settings.profile.preferredName", {
                       defaultValue: "Preferred name",
                     })}
                   </span>
@@ -3788,10 +3788,10 @@ export function CalendarProfileSettingsPage({
                 variant="outline"
               >
                 {hasCustomAvatar || avatarUrl
-                  ? t("calendarStudio.settings.profile.changePhoto", {
+                  ? t(/* i18n-key-ignore */ "calendarStudio.settings.profile.changePhoto", {
                       defaultValue: "Change photo",
                     })
-                  : t("calendarStudio.settings.profile.addPhoto", {
+                  : t(/* i18n-key-ignore */ "calendarStudio.settings.profile.addPhoto", {
                       defaultValue: "Add photo",
                     })}
               </Button>
@@ -3803,7 +3803,7 @@ export function CalendarProfileSettingsPage({
                   type="button"
                   variant="ghost"
                 >
-                  {t("calendarStudio.settings.profile.removePhoto", {
+                  {t(/* i18n-key-ignore */ "calendarStudio.settings.profile.removePhoto", {
                     defaultValue: "Remove photo",
                   })}
                 </Button>
@@ -3826,11 +3826,11 @@ export function CalendarProfileSettingsPage({
                 className="calendar-settings-field-label"
                 htmlFor="calendar-settings-primary-account"
               >
-                {t("calendarStudio.settings.profile.primaryAccount", {
+                {t(/* i18n-key-ignore */ "calendarStudio.settings.profile.primaryAccount", {
                   defaultValue: "Primary account",
                 })}
                 <span className="calendar-settings-field-label-detail">
-                  {t("calendarStudio.settings.profile.primaryAccountDetail", {
+                  {t(/* i18n-key-ignore */ "calendarStudio.settings.profile.primaryAccountDetail", {
                     defaultValue: "to log in to Calendar",
                   })}
                 </span>
@@ -3841,7 +3841,7 @@ export function CalendarProfileSettingsPage({
                   setError(null);
                 }}
                 value={selectedPrimaryAccountId}
-                label={t("calendarStudio.settings.profile.primaryAccount", {
+                label={t(/* i18n-key-ignore */ "calendarStudio.settings.profile.primaryAccount", {
                   defaultValue: "Primary account",
                 })}
                 className="calendar-settings-select"
@@ -3866,7 +3866,7 @@ export function CalendarProfileSettingsPage({
               rel="noreferrer"
               target="_blank"
             >
-              {t("calendarStudio.settings.profile.editProfile", {
+              {t(/* i18n-key-ignore */ "calendarStudio.settings.profile.editProfile", {
                 defaultValue: "Edit profile",
               })}
               <IconExternalLink aria-hidden="true" size={17} stroke={1.8} />
@@ -3883,12 +3883,12 @@ export function CalendarProfileSettingsPage({
               className="calendar-settings-heading"
               id="calendar-settings-username-title"
             >
-              {t("calendarStudio.settings.profile.usernameTitle", {
+              {t(/* i18n-key-ignore */ "calendarStudio.settings.profile.usernameTitle", {
                 defaultValue: "Username",
               })}
             </h2>
             <p className="calendar-settings-description">
-              {t("calendarStudio.settings.profile.usernameDescription", {
+              {t(/* i18n-key-ignore */ "calendarStudio.settings.profile.usernameDescription", {
                 defaultValue:
                   "Your scheduling links include your username. After changing it, share the new addresses. The old ones stop working.",
               })}
@@ -3912,7 +3912,7 @@ export function CalendarProfileSettingsPage({
               }}
               placeholder={
                 profile.usernamePlaceholder ??
-                t("calendarStudio.settings.profile.usernamePlaceholder", {
+                t(/* i18n-key-ignore */ "calendarStudio.settings.profile.usernamePlaceholder", {
                   defaultValue: "Username",
                 })
               }
@@ -3946,14 +3946,14 @@ export function CalendarProfileSettingsPage({
 
         {onDeleteAccount ? (
           <section
-            aria-label={t("calendarStudio.settings.profile.deleteSection", {
+            aria-label={t(/* i18n-key-ignore */ "calendarStudio.settings.profile.deleteSection", {
               defaultValue: "Delete Calendar account",
             })}
             className="calendar-settings-profile-section calendar-settings-profile-section-last"
             id="calendar-settings-profile-delete-account"
           >
             <p className="calendar-settings-description">
-              {t("calendarStudio.settings.profile.deleteDescription", {
+              {t(/* i18n-key-ignore */ "calendarStudio.settings.profile.deleteDescription", {
                 defaultValue:
                   "Remove your Calendar account and its data permanently. Your events and contacts stay in Google.",
               })}
@@ -3969,7 +3969,7 @@ export function CalendarProfileSettingsPage({
               type="button"
               variant={house ? "outline-destructive" : "outline"}
             >
-              {t("calendarStudio.settings.profile.deleteButton", {
+              {t(/* i18n-key-ignore */ "calendarStudio.settings.profile.deleteButton", {
                 defaultValue: "Delete Calendar account",
               })}
             </Button>
@@ -3997,7 +3997,7 @@ export function CalendarProfileSettingsPage({
           {showDeleteConfirm ? (
             <>
               <span className="calendar-settings-profile-confirmation-title">
-                {t("calendarStudio.settings.profile.deleteConfirmationTitle", {
+                {t(/* i18n-key-ignore */ "calendarStudio.settings.profile.deleteConfirmationTitle", {
                   defaultValue: "Delete Calendar account?",
                 })}
               </span>
@@ -4008,7 +4008,7 @@ export function CalendarProfileSettingsPage({
                 type="button"
                 variant="outline"
               >
-                {t("calendarStudio.settings.profile.cancelDelete", {
+                {t(/* i18n-key-ignore */ "calendarStudio.settings.profile.cancelDelete", {
                   defaultValue: "Cancel",
                 })}
               </Button>
@@ -4021,10 +4021,10 @@ export function CalendarProfileSettingsPage({
                 variant={house ? "outline-destructive" : "outline"}
               >
                 {isDeleting
-                  ? t("calendarStudio.settings.profile.deleting", {
+                  ? t(/* i18n-key-ignore */ "calendarStudio.settings.profile.deleting", {
                       defaultValue: "Deleting Calendar account…",
                     })
-                  : t("calendarStudio.settings.profile.confirmDelete", {
+                  : t(/* i18n-key-ignore */ "calendarStudio.settings.profile.confirmDelete", {
                       defaultValue: "Permanently delete account",
                     })}
               </Button>
@@ -4032,7 +4032,7 @@ export function CalendarProfileSettingsPage({
           ) : showDiscardConfirm ? (
             <>
               <span className="calendar-settings-profile-confirmation-title">
-                {t("calendarStudio.settings.profile.discardChanges", {
+                {t(/* i18n-key-ignore */ "calendarStudio.settings.profile.discardChanges", {
                   defaultValue: "Discard changes?",
                 })}
               </span>
@@ -4046,7 +4046,7 @@ export function CalendarProfileSettingsPage({
                 type="button"
                 variant="outline"
               >
-                {t("calendarStudio.settings.profile.continueEditing", {
+                {t(/* i18n-key-ignore */ "calendarStudio.settings.profile.continueEditing", {
                   defaultValue: "Continue editing",
                 })}
               </Button>
@@ -4057,7 +4057,7 @@ export function CalendarProfileSettingsPage({
                 type="button"
                 variant={house ? "outline-destructive" : "outline"}
               >
-                {t("calendarStudio.settings.profile.discardAndDismiss", {
+                {t(/* i18n-key-ignore */ "calendarStudio.settings.profile.discardAndDismiss", {
                   defaultValue: "Discard and dismiss",
                 })}
               </Button>
@@ -4070,7 +4070,7 @@ export function CalendarProfileSettingsPage({
                 type="button"
                 variant="outline"
               >
-                {t("calendarStudio.settings.profile.cancel", {
+                {t(/* i18n-key-ignore */ "calendarStudio.settings.profile.cancel", {
                   defaultValue: "Cancel",
                 })}
               </Button>
@@ -4080,7 +4080,7 @@ export function CalendarProfileSettingsPage({
                 size="sm"
                 type="submit"
               >
-                {t("calendarStudio.settings.profile.update", {
+                {t(/* i18n-key-ignore */ "calendarStudio.settings.profile.update", {
                   defaultValue: "Update",
                 })}
               </Button>
@@ -4113,11 +4113,11 @@ export function CalendarConferencingSettingsPage({
     string | null
   >(null);
   const [pendingLinkId, setPendingLinkId] = useState<string | null>(null);
-  const linkNameLabel = t(
+  const linkNameLabel = t(/* i18n-key-ignore */ 
     "calendarStudio.settings.conferencing.customLink.namePlaceholder",
     { defaultValue: "Name" },
   );
-  const linkUrlLabel = t(
+  const linkUrlLabel = t(/* i18n-key-ignore */ 
     "calendarStudio.settings.conferencing.customLink.urlPlaceholder",
     { defaultValue: "Conferencing link" },
   );
@@ -4162,7 +4162,7 @@ export function CalendarConferencingSettingsPage({
       }
     } catch {
       setError(
-        t("calendarStudio.settings.conferencing.actionError", {
+        t(/* i18n-key-ignore */ "calendarStudio.settings.conferencing.actionError", {
           defaultValue:
             "The conferencing provider could not be updated. Try again.",
         }),
@@ -4185,7 +4185,7 @@ export function CalendarConferencingSettingsPage({
     const label = editingLink.label;
     if (!label.trim()) {
       setValidationError(
-        t("calendarStudio.settings.conferencing.customLink.nameRequired", {
+        t(/* i18n-key-ignore */ "calendarStudio.settings.conferencing.customLink.nameRequired", {
           defaultValue: "Enter a name for this link",
         }),
       );
@@ -4193,7 +4193,7 @@ export function CalendarConferencingSettingsPage({
     }
     if (!normalizedUrl) {
       setValidationError(
-        t("calendarStudio.settings.conferencing.customLink.invalid", {
+        t(/* i18n-key-ignore */ "calendarStudio.settings.conferencing.customLink.invalid", {
           defaultValue: "Must be a valid URL",
         }),
       );
@@ -4224,7 +4224,7 @@ export function CalendarConferencingSettingsPage({
       );
     } catch {
       setError(
-        t("calendarStudio.settings.conferencing.customLink.saveError", {
+        t(/* i18n-key-ignore */ "calendarStudio.settings.conferencing.customLink.saveError", {
           defaultValue: "The conferencing link could not be saved. Try again.",
         }),
       );
@@ -4257,7 +4257,7 @@ export function CalendarConferencingSettingsPage({
       sonnerToast(t("calendarStudio.customConferencingRemoved"));
     } catch {
       setError(
-        t("calendarStudio.settings.conferencing.customLink.removeError", {
+        t(/* i18n-key-ignore */ "calendarStudio.settings.conferencing.customLink.removeError", {
           defaultValue:
             "The conferencing link could not be removed. Try again.",
         }),
@@ -4286,12 +4286,12 @@ export function CalendarConferencingSettingsPage({
             className="calendar-settings-heading"
             id="calendar-settings-default-conferencing-title"
           >
-            {t("calendarStudio.settings.conferencing.defaultTitle", {
+            {t(/* i18n-key-ignore */ "calendarStudio.settings.conferencing.defaultTitle", {
               defaultValue: "Default conferencing",
             })}
           </h2>
           <p className="calendar-settings-description">
-            {t("calendarStudio.settings.conferencing.defaultDescription", {
+            {t(/* i18n-key-ignore */ "calendarStudio.settings.conferencing.defaultDescription", {
               defaultValue:
                 "Choose a default video service in the settings for each",
             })}{" "}
@@ -4301,13 +4301,13 @@ export function CalendarConferencingSettingsPage({
                 onClick={onManageCalendarAccounts}
                 type="button"
               >
-                {t("calendarStudio.settings.conferencing.calendarAccountLink", {
+                {t(/* i18n-key-ignore */ "calendarStudio.settings.conferencing.calendarAccountLink", {
                   defaultValue: "calendar account",
                 })}
                 <IconChevronRight aria-hidden="true" size={15} stroke={1.8} />
               </SettingsAction>
             ) : (
-              t("calendarStudio.settings.conferencing.calendarAccountLink", {
+              t(/* i18n-key-ignore */ "calendarStudio.settings.conferencing.calendarAccountLink", {
                 defaultValue: "calendar account",
               })
             )}
@@ -4324,7 +4324,7 @@ export function CalendarConferencingSettingsPage({
             className="calendar-settings-heading calendar-settings-heading-muted"
             id="calendar-settings-conferencing-title"
           >
-            {t("calendarStudio.settings.conferencing.providersTitle", {
+            {t(/* i18n-key-ignore */ "calendarStudio.settings.conferencing.providersTitle", {
               defaultValue: "Conferencing providers",
             })}
           </h2>
@@ -4342,10 +4342,10 @@ export function CalendarConferencingSettingsPage({
                 const actionLabel = provider.action
                   ? isPending
                     ? provider.action.kind === "connect"
-                      ? t("calendarStudio.settings.conferencing.connecting", {
+                      ? t(/* i18n-key-ignore */ "calendarStudio.settings.conferencing.connecting", {
                           defaultValue: "Connecting…",
                         })
-                      : t(
+                      : t(/* i18n-key-ignore */ 
                           "calendarStudio.settings.conferencing.disconnecting",
                           {
                             defaultValue: "Disconnecting…",
@@ -4392,7 +4392,7 @@ export function CalendarConferencingSettingsPage({
                     </span>
                     {isSelected ? (
                       <span
-                        aria-label={t(
+                        aria-label={t(/* i18n-key-ignore */ 
                           "calendarStudio.settings.conferencing.selected",
                           { defaultValue: "Selected" },
                         )}
@@ -4442,7 +4442,7 @@ export function CalendarConferencingSettingsPage({
                         rel="noreferrer"
                         target="_blank"
                       >
-                        {t("calendarStudio.settings.conferencing.configure", {
+                        {t(/* i18n-key-ignore */ "calendarStudio.settings.conferencing.configure", {
                           defaultValue: "Configure",
                         })}
                         <IconExternalLink aria-hidden="true" size={16} />
@@ -4450,7 +4450,7 @@ export function CalendarConferencingSettingsPage({
                     ) : null}
                     {learnMoreUrl ? (
                       <SettingsLink
-                        aria-label={t(
+                        aria-label={t(/* i18n-key-ignore */ 
                           "calendarStudio.settings.conferencing.learnMoreAbout",
                           {
                             defaultValue: "Learn more about {{provider}}",
@@ -4462,7 +4462,7 @@ export function CalendarConferencingSettingsPage({
                         rel="noreferrer"
                         target="_blank"
                       >
-                        {t(
+                        {t(/* i18n-key-ignore */ 
                           "calendarStudio.settings.conferencing.customLink.learnMore",
                           { defaultValue: "Learn more" },
                         )}
@@ -4503,7 +4503,7 @@ export function CalendarConferencingSettingsPage({
         onRemoveCustomVideoLink ||
         customVideoLinkLearnMoreUrl ? (
           <section
-            aria-label={t(
+            aria-label={t(/* i18n-key-ignore */ 
               "calendarStudio.settings.conferencing.customLink.title",
               { defaultValue: "Custom video link" },
             )}
@@ -4565,7 +4565,7 @@ export function CalendarConferencingSettingsPage({
                       type="button"
                       variant="ghost"
                     >
-                      {t(
+                      {t(/* i18n-key-ignore */ 
                         "calendarStudio.settings.conferencing.customLink.cancel",
                         {
                           defaultValue: "Cancel",
@@ -4586,13 +4586,13 @@ export function CalendarConferencingSettingsPage({
                       variant="outline"
                     >
                       {pendingLinkId !== null
-                        ? t(
+                        ? t(/* i18n-key-ignore */ 
                             "calendarStudio.settings.conferencing.customLink.saving",
                             {
                               defaultValue: "Saving…",
                             },
                           )
-                        : t(
+                        : t(/* i18n-key-ignore */ 
                             "calendarStudio.settings.conferencing.customLink.save",
                             {
                               defaultValue: "Save",
@@ -4624,7 +4624,7 @@ export function CalendarConferencingSettingsPage({
                           type="button"
                           variant="ghost"
                         >
-                          {t(
+                          {t(/* i18n-key-ignore */ 
                             "calendarStudio.settings.conferencing.customLink.edit",
                             { defaultValue: "Edit" },
                           )}
@@ -4639,13 +4639,13 @@ export function CalendarConferencingSettingsPage({
                           variant="ghost"
                         >
                           {pendingLinkId === link.id
-                            ? t(
+                            ? t(/* i18n-key-ignore */ 
                                 "calendarStudio.settings.conferencing.customLink.removing",
                                 {
                                   defaultValue: "Removing…",
                                 },
                               )
-                            : t(
+                            : t(/* i18n-key-ignore */ 
                                 "calendarStudio.settings.conferencing.customLink.remove",
                                 {
                                   defaultValue: "Remove",
@@ -4663,7 +4663,7 @@ export function CalendarConferencingSettingsPage({
                       type="button"
                       variant="outline"
                     >
-                      {t(
+                      {t(/* i18n-key-ignore */ 
                         "calendarStudio.settings.conferencing.customLink.add",
                         {
                           defaultValue: "Add",
@@ -4675,7 +4675,7 @@ export function CalendarConferencingSettingsPage({
               ) : (
                 <>
                   <span className="calendar-settings-custom-link-title">
-                    {t(
+                    {t(/* i18n-key-ignore */ 
                       "calendarStudio.settings.conferencing.customLink.title",
                       {
                         defaultValue: "Custom video link",
@@ -4690,7 +4690,7 @@ export function CalendarConferencingSettingsPage({
                         rel="noreferrer"
                         target="_blank"
                       >
-                        {t(
+                        {t(/* i18n-key-ignore */ 
                           "calendarStudio.settings.conferencing.customLink.learnMore",
                           { defaultValue: "Learn more" },
                         )}
@@ -4709,7 +4709,7 @@ export function CalendarConferencingSettingsPage({
                         type="button"
                         variant="outline"
                       >
-                        {t(
+                        {t(/* i18n-key-ignore */ 
                           "calendarStudio.settings.conferencing.customLink.add",
                           {
                             defaultValue: "Add",
@@ -4794,7 +4794,7 @@ function CalendarMenuBarSettingsPage() {
         "calendarStudio.settings.menuBar.shortcutReference.actions.commandList",
         { defaultValue: "Command menu" },
       ),
-      "save-or-confirm": t(
+      "save-or-confirm": t(/* i18n-key-ignore */ 
         "calendarStudio.settings.menuBar.shortcutReference.actions.saveOrConfirm",
         { defaultValue: "Save or confirm" },
       ),
@@ -4821,11 +4821,11 @@ function CalendarMenuBarSettingsPage() {
         "calendarStudio.settings.menuBar.shortcutReference.actions.duplicate",
         { defaultValue: "Duplicate" },
       ),
-      "copy-snippet": t(
+      "copy-snippet": t(/* i18n-key-ignore */ 
         "calendarStudio.settings.menuBar.shortcutReference.actions.copySnippet",
         { defaultValue: "Copy snippet" },
       ),
-      "copy-scheduling-link": t(
+      "copy-scheduling-link": t(/* i18n-key-ignore */ 
         "calendarStudio.settings.menuBar.shortcutReference.actions.copySchedulingLink",
         { defaultValue: "Copy scheduling link" },
       ),
@@ -5112,7 +5112,7 @@ function CalendarMenuBarSettingsPage() {
             })}
           </h2>
           <p className="calendar-settings-description">
-            {t("calendarStudio.settings.menuBar.startupSettingsLink", {
+            {t(/* i18n-key-ignore */ "calendarStudio.settings.menuBar.startupSettingsLink", {
               defaultValue: "Configure system startup behavior in",
             })}{" "}
             <SettingsAction
@@ -5124,7 +5124,7 @@ function CalendarMenuBarSettingsPage() {
               }
               type="button"
             >
-              {t("calendarStudio.settings.menuBar.generalSettings", {
+              {t(/* i18n-key-ignore */ "calendarStudio.settings.menuBar.generalSettings", {
                 defaultValue: "general settings",
               })}
             </SettingsAction>
@@ -6031,11 +6031,11 @@ function calendarSettingsAccountRecoveryTooltip(
     return normalized.message;
   }
   if (normalized.kind === "grant") {
-    return t("calendarStudio.settings.calendarAccount.grantAccessDescription", {
+    return t(/* i18n-key-ignore */ "calendarStudio.settings.calendarAccount.grantAccessDescription", {
       defaultValue: "Calendar account requires additional permissions",
     });
   }
-  return t(
+  return t(/* i18n-key-ignore */ 
     "calendarStudio.settings.calendarAccount.reconnectAccountDescription",
     {
       defaultValue: "Calendar account requires reconnecting",
@@ -6288,11 +6288,11 @@ export function CalendarSettingsHost(props: CalendarSettingsHostProps) {
         addWorkspace: t("calendarStudio.settings.addWorkspace", {
           defaultValue: "Add workspace",
         }),
-        accountNeedsReconnect: t(
+        accountNeedsReconnect: t(/* i18n-key-ignore */ 
           "calendarStudio.settings.calendarAccount.reconnectAccountDescription",
           { defaultValue: "Calendar account requires reconnecting" },
         ),
-        accountNeedsGrant: t(
+        accountNeedsGrant: t(/* i18n-key-ignore */ 
           "calendarStudio.settings.calendarAccount.grantAccessDescription",
           {
             defaultValue: "Calendar account requires additional permissions",

@@ -24,7 +24,7 @@ export default defineAction({
     ),
   outputSchema: profileStateSchema,
   http: { method: "POST" },
-  annotations: {
+  mcpAnnotations: {
     readOnlyHint: false,
     destructiveHint: false,
     openWorldHint: false,

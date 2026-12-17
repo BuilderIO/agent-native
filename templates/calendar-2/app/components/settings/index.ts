@@ -1,4 +1,3 @@
-export { CalendarSettingsCaptureFixture } from "./settings-capture-fixture.js";
 export {
   CALENDAR_SETTINGS_DEFAULT_PAGE_ID,
   CALENDAR_SETTINGS_PAGE_IDS,

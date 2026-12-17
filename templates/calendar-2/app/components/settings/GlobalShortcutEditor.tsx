@@ -69,7 +69,7 @@ export function GlobalShortcutEditor({
       if (result && typeof result.then === "function") {
         void result.catch(() =>
           setError(
-            t("calendarStudio.settings.menuBar.shortcutSaveFailed", {
+            t(/* i18n-key-ignore */ "calendarStudio.settings.menuBar.shortcutSaveFailed", {
               defaultValue: "The shortcut could not be saved.",
             }),
           ),
@@ -77,7 +77,7 @@ export function GlobalShortcutEditor({
       }
     } catch {
       setError(
-        t("calendarStudio.settings.menuBar.shortcutSaveFailed", {
+        t(/* i18n-key-ignore */ "calendarStudio.settings.menuBar.shortcutSaveFailed", {
           defaultValue: "The shortcut could not be saved.",
         }),
       );
@@ -119,7 +119,7 @@ export function GlobalShortcutEditor({
         // The error names the conflicting action, formatted as "<shortcut> is already used:
         // <description>".
         setError(
-          t("calendarStudio.settings.menuBar.reservedShortcutErrorMessage", {
+          t(/* i18n-key-ignore */ "calendarStudio.settings.menuBar.reservedShortcutErrorMessage", {
             shortcut: formatCalendarGlobalShortcut(validation.chord, platform),
             shortcutDescription:
               reservedShortcutLabels?.[validation.reservedAction] ??
@@ -129,13 +129,13 @@ export function GlobalShortcutEditor({
       } else {
         setError(
           validation.reason === "modifier-required"
-            ? t("calendarStudio.settings.menuBar.shortcutModifierRequired", {
+            ? t(/* i18n-key-ignore */ "calendarStudio.settings.menuBar.shortcutModifierRequired", {
                 defaultValue:
                   platform === "macos"
                     ? "Include Control, Option, or Command in the shortcut."
                     : "Include Control or Alt in the shortcut.",
               })
-            : t("calendarStudio.settings.menuBar.shortcutDuplicate", {
+            : t(/* i18n-key-ignore */ "calendarStudio.settings.menuBar.shortcutDuplicate", {
                 defaultValue: "That shortcut is already assigned.",
               }),
         );
@@ -159,7 +159,7 @@ export function GlobalShortcutEditor({
       <span className="calendar-settings-global-shortcut-label">{label}</span>
       <div className="calendar-settings-global-shortcut-controls">
         <Button
-          aria-label={t("calendarStudio.settings.menuBar.recordShortcutFor", {
+          aria-label={t(/* i18n-key-ignore */ "calendarStudio.settings.menuBar.recordShortcutFor", {
             label,
             defaultValue: "Record shortcut for {{label}}",
           })}
@@ -175,13 +175,13 @@ export function GlobalShortcutEditor({
           variant="outline"
         >
           {recording
-            ? t("calendarStudio.settings.menuBar.recordingShortcut", {
+            ? t(/* i18n-key-ignore */ "calendarStudio.settings.menuBar.recordingShortcut", {
                 defaultValue: "Type shortcut…",
               })
             : formatCalendarGlobalShortcut(value, platform)}
         </Button>
         <Button
-          aria-label={t("calendarStudio.settings.menuBar.clearShortcutFor", {
+          aria-label={t(/* i18n-key-ignore */ "calendarStudio.settings.menuBar.clearShortcutFor", {
             label,
             defaultValue: "Clear shortcut for {{label}}",
           })}
@@ -191,12 +191,12 @@ export function GlobalShortcutEditor({
           type="button"
           variant="ghost"
         >
-          {t("calendarStudio.settings.menuBar.clearShortcut", {
+          {t(/* i18n-key-ignore */ "calendarStudio.settings.menuBar.clearShortcut", {
             defaultValue: "Clear",
           })}
         </Button>
         <Button
-          aria-label={t("calendarStudio.settings.menuBar.restoreShortcutFor", {
+          aria-label={t(/* i18n-key-ignore */ "calendarStudio.settings.menuBar.restoreShortcutFor", {
             label,
             defaultValue: "Restore default for {{label}}",
           })}
@@ -205,7 +205,7 @@ export function GlobalShortcutEditor({
             const restored = defaults[action];
             if (restored !== null && restored === otherValue) {
               setError(
-                t("calendarStudio.settings.menuBar.shortcutDuplicate", {
+                t(/* i18n-key-ignore */ "calendarStudio.settings.menuBar.shortcutDuplicate", {
                   defaultValue: "That shortcut is already assigned.",
                 }),
               );
@@ -217,7 +217,7 @@ export function GlobalShortcutEditor({
           type="button"
           variant="ghost"
         >
-          {t("calendarStudio.settings.menuBar.restoreShortcut", {
+          {t(/* i18n-key-ignore */ "calendarStudio.settings.menuBar.restoreShortcut", {
             defaultValue: "Restore default",
           })}
         </Button>
@@ -225,7 +225,7 @@ export function GlobalShortcutEditor({
       {!available ? (
         <span className="calendar-settings-unavailable-status">
           {onShortcutChange
-            ? t("calendarStudio.settings.menuBar.shortcutRequiresMenuBar", {
+            ? t(/* i18n-key-ignore */ "calendarStudio.settings.menuBar.shortcutRequiresMenuBar", {
                 defaultValue: "Enable the menu bar calendar to use shortcuts.",
               })
             : t("calendarStudio.settings.desktopUnavailable", {

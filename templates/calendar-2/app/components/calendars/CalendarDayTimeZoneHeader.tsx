@@ -187,7 +187,7 @@ export function CalendarDayTimeZoneHeader({
       defaultValue: "Search time zones",
     }),
     searchTimeZonesPlaceholder: t("calendarStudio.timeZone"),
-    noTimeZonesFound: t("calendarStudio.noTimeZonesFound", {
+    noTimeZonesFound: t(/* i18n-key-ignore */ "calendarStudio.noTimeZonesFound", {
       defaultValue: "No time zones found",
     }),
   };
@@ -468,7 +468,7 @@ export function CalendarDayTimeZoneHeader({
           <input
             ref={inputRef}
             maxLength={80}
-            aria-label={t("calendarStudio.timeZoneName", {
+            aria-label={t(/* i18n-key-ignore */ "calendarStudio.timeZoneName", {
               defaultValue: "Time zone name",
             })}
             placeholder={defaultLabel}

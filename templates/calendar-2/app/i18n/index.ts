@@ -45,7 +45,7 @@ export const calendarLocales = [
   "vi-VN",
 ] as const;
 
-const toolkitI18nCatalog = createToolkitI18nCatalog({
+export const i18nCatalog = createToolkitI18nCatalog({
   messages: enUS,
   locales: [
     {
@@ -128,63 +128,16 @@ const toolkitI18nCatalog = createToolkitI18nCatalog({
     "pt-BR": () => import("./pt-BR"),
     "hi-IN": () => import("./hi-IN"),
     "ar-SA": () => import("./ar-SA"),
+    "da-DK": () => import("../lib/calendar-locale-overrides/da-DK"),
+    "en-GB": () => import("../lib/calendar-locale-overrides/en-GB"),
+    "es-LA": () => import("../lib/calendar-locale-overrides/es-LA"),
+    "fi-FI": () => import("../lib/calendar-locale-overrides/fi-FI"),
+    "id-ID": () => import("../lib/calendar-locale-overrides/id-ID"),
+    "it-IT": () => import("../lib/calendar-locale-overrides/it-IT"),
+    "nl-NL": () => import("../lib/calendar-locale-overrides/nl-NL"),
+    "no-NO": () => import("../lib/calendar-locale-overrides/no-NO"),
+    "sv-SE": () => import("../lib/calendar-locale-overrides/sv-SE"),
+    "th-TH": () => import("../lib/calendar-locale-overrides/th-TH"),
+    "vi-VN": () => import("../lib/calendar-locale-overrides/vi-VN"),
   },
 });
-
-function loadAdditionalCalendarLocale(locale: string) {
-  switch (locale) {
-    case "da-DK":
-      return import("../lib/calendar-locale-overrides/da-DK").then(
-        ({ default: messages }) => messages,
-      );
-    case "en-GB":
-      return import("../lib/calendar-locale-overrides/en-GB").then(
-        ({ default: messages }) => messages,
-      );
-    case "es-LA":
-      return import("../lib/calendar-locale-overrides/es-LA").then(
-        ({ default: messages }) => messages,
-      );
-    case "fi-FI":
-      return import("../lib/calendar-locale-overrides/fi-FI").then(
-        ({ default: messages }) => messages,
-      );
-    case "id-ID":
-      return import("../lib/calendar-locale-overrides/id-ID").then(
-        ({ default: messages }) => messages,
-      );
-    case "it-IT":
-      return import("../lib/calendar-locale-overrides/it-IT").then(
-        ({ default: messages }) => messages,
-      );
-    case "nl-NL":
-      return import("../lib/calendar-locale-overrides/nl-NL").then(
-        ({ default: messages }) => messages,
-      );
-    case "no-NO":
-      return import("../lib/calendar-locale-overrides/no-NO").then(
-        ({ default: messages }) => messages,
-      );
-    case "sv-SE":
-      return import("../lib/calendar-locale-overrides/sv-SE").then(
-        ({ default: messages }) => messages,
-      );
-    case "th-TH":
-      return import("../lib/calendar-locale-overrides/th-TH").then(
-        ({ default: messages }) => messages,
-      );
-    case "vi-VN":
-      return import("../lib/calendar-locale-overrides/vi-VN").then(
-        ({ default: messages }) => messages,
-      );
-    default:
-      return undefined;
-  }
-}
-
-export const i18nCatalog = {
-  ...toolkitI18nCatalog,
-  loadMessages: (locale: string) =>
-    loadAdditionalCalendarLocale(locale) ??
-    toolkitI18nCatalog.loadMessages(locale),
-};

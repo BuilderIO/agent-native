@@ -9,8 +9,7 @@ import {
   GoogleCalendarPausedError,
   isGoogleCalendarPausedNow,
   runWithGoogleCalendarInteractiveScope,
-} from "@agent-native/core/provider-api/google-calendar-call-gate";
-import { isLabsDurableForegroundCall } from "@agent-native/core/provider-api/labs-foreground";
+} from "./google-calendar-call-gate.js";
 import {
   ProviderDeferredError,
   providerWorkStore,
@@ -591,7 +590,7 @@ async function queueCalendarEventOperationInWriteScope(
     operation: "calendar-event",
     idempotencyKey: retry ? `retry:${retry.rejectedId}` : key,
     input,
-    metadata: { foreground: isLabsDurableForegroundCall() },
+    metadata: { foreground: false },
   });
   recordCalendarDraftProgress(receipt.progress);
   const queued = receipt.progress;
@@ -635,7 +634,7 @@ async function queueCalendarEventOperationInWriteScope(
   ) {
     await cancelQueuedProviderWriteForCaller(caller(ownerEmail), queued.id);
     return runWithCalendarWriteAdmission(
-      { foreground: isLabsDurableForegroundCall() },
+      { foreground: false },
       () =>
         runWithCalendarProviderWriteKey(queued.id, async () =>
           normalizeResult(await runOperation(input, ownerEmail)),
@@ -698,7 +697,7 @@ function isStalledHead(row: { status: string; reason: string | null }) {
 
 function admittedNow() {
   return runWithCalendarWriteAdmission(
-    { foreground: isLabsDurableForegroundCall() },
+    { foreground: false },
     () => admitGoogleCalendarScope({ fresh: true }),
   ).then(
     () => true,

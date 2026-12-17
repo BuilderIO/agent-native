@@ -633,7 +633,7 @@ export function EventParticipantInput({
                 <span className="calendar-suggest-menu-detail">
                   {
                     // i18n-key-ignore
-                    t("calendarStudio.contactsSearchFailed", {
+                    t(/* i18n-key-ignore */ "calendarStudio.contactsSearchFailed", {
                       defaultValue:
                         "Could not search contacts. Type a full email address to invite.",
                     })

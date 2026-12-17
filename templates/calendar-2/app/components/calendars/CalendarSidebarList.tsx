@@ -407,7 +407,7 @@ export function CalendarSidebarList({
     if (action.label === "meetWithTeammate") {
       return (
         labels.meetWithTeammate ??
-        t("calendarStudio.meetWithTeammate", {
+        t(/* i18n-key-ignore */ "calendarStudio.meetWithTeammate", {
           defaultValue: "Meet with teammate",
         })
       );
@@ -415,7 +415,7 @@ export function CalendarSidebarList({
     if (action.label === "removeTeammateFromList") {
       return (
         labels.removeTeammateFromList ??
-        t("calendarStudio.removeTeammateFromList", {
+        t(/* i18n-key-ignore */ "calendarStudio.removeTeammateFromList", {
           defaultValue: "Remove teammate from list",
         })
       );

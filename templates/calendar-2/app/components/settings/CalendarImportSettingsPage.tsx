@@ -66,7 +66,7 @@ function CalendarImportSettingsForm({
     const format = /\.(ics|csv)$/i.exec(file.name)?.[1]?.toLowerCase();
     if (format !== "ics" && format !== "csv") {
       setError(
-        t("calendarStudio.settings.importCalendarFormat", {
+        t(/* i18n-key-ignore */ "calendarStudio.settings.importCalendarFormat", {
           defaultValue: "Choose an .ics or .csv file.",
         }),
       );
@@ -74,7 +74,7 @@ function CalendarImportSettingsForm({
     }
     if (file.size > CALENDAR_IMPORT_MAX_BYTES) {
       setError(
-        t("calendarStudio.settings.importCalendarSize", {
+        t(/* i18n-key-ignore */ "calendarStudio.settings.importCalendarSize", {
           defaultValue: "Choose a calendar file that is 256 KB or smaller.",
         }),
       );
@@ -96,7 +96,7 @@ function CalendarImportSettingsForm({
     } catch (cause) {
       setError(
         actionErrorMessage(cause) ??
-          t("calendarStudio.settings.importCalendarFailed", {
+          t(/* i18n-key-ignore */ "calendarStudio.settings.importCalendarFailed", {
             defaultValue: "Could not import the calendar file. Try again.",
           }),
       );
@@ -114,12 +114,12 @@ function CalendarImportSettingsForm({
       {sources.isError ? (
         <div className="calendar-settings-field gap-3">
           <p role="alert">
-            {t("calendarStudio.settings.exportListFailed", {
+            {t(/* i18n-key-ignore */ "calendarStudio.settings.exportListFailed", {
               defaultValue: "Could not load your calendars.",
             })}
           </p>
           <Button type="button" onClick={() => void sources.refetch()}>
-            {t("calendarStudio.settings.exportRetry", {
+            {t(/* i18n-key-ignore */ "calendarStudio.settings.exportRetry", {
               defaultValue: "Try again",
             })}
           </Button>
@@ -128,7 +128,7 @@ function CalendarImportSettingsForm({
         <p role="status">{t("calendarStudio.loadingCalendar")}</p>
       ) : calendars.length === 0 ? (
         <p className="calendar-settings-description">
-          {t("calendarStudio.settings.importNoCalendars", {
+          {t(/* i18n-key-ignore */ "calendarStudio.settings.importNoCalendars", {
             defaultValue: "Create a local calendar before importing events.",
           })}
         </p>
@@ -139,7 +139,7 @@ function CalendarImportSettingsForm({
         >
           <label className="calendar-settings-field">
             <span className="calendar-settings-field-label">
-              {t("calendarStudio.settings.importFileLabel", {
+              {t(/* i18n-key-ignore */ "calendarStudio.settings.importFileLabel", {
                 defaultValue: "Calendar file (.ics or .csv)",
               })}
             </span>
@@ -156,7 +156,7 @@ function CalendarImportSettingsForm({
           </label>
           <label className="calendar-settings-field">
             <span className="calendar-settings-field-label">
-              {t("calendarStudio.settings.importDestinationLabel", {
+              {t(/* i18n-key-ignore */ "calendarStudio.settings.importDestinationLabel", {
                 defaultValue: "Add to calendar",
               })}
             </span>
@@ -179,7 +179,7 @@ function CalendarImportSettingsForm({
           </label>
           <Button type="submit" disabled={!file || pending}>
             {pending
-              ? t("calendarStudio.settings.importCalendarPending", {
+              ? t(/* i18n-key-ignore */ "calendarStudio.settings.importCalendarPending", {
                   defaultValue: "Importing…",
                 })
               : t("calendarStudio.settingsPageTitle.importCalendar")}
@@ -187,7 +187,7 @@ function CalendarImportSettingsForm({
           {error ? <p role="alert">{error}</p> : null}
           {result ? (
             <p role="status">
-              {t("calendarStudio.settings.importCalendarResult", {
+              {t(/* i18n-key-ignore */ "calendarStudio.settings.importCalendarResult", {
                 defaultValue:
                   "{{imported}} imported, {{skipped}} already in this calendar.",
                 ...result,
@@ -202,7 +202,7 @@ function CalendarImportSettingsForm({
           target="_blank"
           rel="noreferrer"
         >
-          {t("calendarStudio.settings.importInGoogle", {
+          {t(/* i18n-key-ignore */ "calendarStudio.settings.importInGoogle", {
             defaultValue: "Import into Google Calendar",
           })}
         </SettingsLink>

@@ -3,7 +3,7 @@ import {
   GOOGLE_CALENDAR_PAUSE_SETTING_KEY,
   isDeploymentGoogleCalendarPaused,
   isGoogleCalendarPausedNow,
-} from "@agent-native/core/provider-api/google-calendar-call-gate";
+} from "../server/google-calendar-call-gate.js";
 import { assertProviderPauseOperator } from "@agent-native/core/server";
 import {
   deleteSetting,
@@ -30,7 +30,7 @@ export default defineAction({
   // operator-switch: a deployment-wide pause reachable over HTTP only, by the operator this deployment declares.
   agentTool: false,
   mcpTool: false, // deployment operator switch reachable over HTTP only
-  annotations: {
+  mcpAnnotations: {
     readOnlyHint: false,
     destructiveHint: true,
     openWorldHint: false,

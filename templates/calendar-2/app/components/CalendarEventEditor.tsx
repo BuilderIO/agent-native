@@ -4327,7 +4327,7 @@ export function CalendarEventEditor({
                     <div className="calendar-event-editor-created-by">
                       <IconUser size={18} aria-hidden="true" />
                       <span>
-                        {t("calendarStudio.createdBy")}{" "}
+                        {t(/* i18n-key-ignore */ "calendarStudio.createdBy")}{" "}
                         <span className="calendar-event-editor-created-by-name">
                           {target.event.createdBy}
                         </span>

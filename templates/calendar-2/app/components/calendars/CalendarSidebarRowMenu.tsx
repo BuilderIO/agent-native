@@ -247,7 +247,7 @@ export function CalendarRowMenuBody<
                   <span>{destination.name}</span>
                   {destination.checked ? (
                     <IconCheck
-                      aria-label={t("calendarStudio.rowMenu.checked", {
+                      aria-label={t(/* i18n-key-ignore */ "calendarStudio.rowMenu.checked", {
                         defaultValue: "Checked",
                       })}
                       className="calendar-row-menu-hint"

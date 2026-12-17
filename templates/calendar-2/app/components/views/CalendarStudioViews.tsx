@@ -1741,7 +1741,7 @@ export function DayCountPickerDialog({
               >
                 {
                   // i18n-key-ignore
-                  t("calendarStudio.dayCountPickerEmpty", {
+                  t(/* i18n-key-ignore */ "calendarStudio.dayCountPickerEmpty", {
                     defaultValue: "Enter a number of days from 1 to 31.",
                   })
                 }

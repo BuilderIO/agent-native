@@ -584,7 +584,7 @@ export function CustomRecurrenceDialog({
             <p role="alert" className="calendar-custom-recurrence-error">
               {
                 // i18n-key-ignore
-                t("calendarStudio.invalidRepeatEndDate", {
+                t(/* i18n-key-ignore */ "calendarStudio.invalidRepeatEndDate", {
                   defaultValue: "End date must be on or after the start date.",
                 })
               }

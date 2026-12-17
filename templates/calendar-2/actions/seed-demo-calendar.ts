@@ -10,7 +10,7 @@ import { isKnownTimeZone } from "../shared/zoned-wall-time.js";
 export default defineAction({
   description:
     "Agent-only: no browser control. Add fictional sample calendars and events only when the user has no calendars and no connected calendar provider; requires anchorDate (YYYY-MM-DD) and timeZone (IANA) from view-screen. This never overwrites existing calendar data. An account with a connected provider is a real account, so it is refused (created false, refused connected-account) rather than seeded: fictional calendars and events must never mix into a reader's own calendars. Agent and QA use only: the app has no control for it, and its empty state does not offer it.",
-  annotations: {
+  mcpAnnotations: {
     readOnlyHint: false,
     destructiveHint: false,
     openWorldHint: false,

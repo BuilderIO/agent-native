@@ -21,7 +21,7 @@ export default defineAction({
     "Stop future attempts for a queued calendar change only when the person explicitly chooses to cancel it. This does not undo earlier provider effects. An active or completed change cannot be cancelled here; verify the calendar before retrying.",
   schema: z.object({ id: z.string().regex(/^[a-f0-9]{64}$/) }),
   outputSchema: z.record(z.string(), z.unknown()),
-  annotations: {
+  mcpAnnotations: {
     readOnlyHint: false,
     destructiveHint: true,
     openWorldHint: false,

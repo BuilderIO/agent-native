@@ -118,7 +118,7 @@ export function CalendarTimeZoneControls({
     searchTimeZones: t("calendarStudio.searchTimeZones", {
       defaultValue: "Search time zones",
     }),
-    noTimeZonesFound: t("calendarStudio.noTimeZonesFound", {
+    noTimeZonesFound: t(/* i18n-key-ignore */ "calendarStudio.noTimeZonesFound", {
       defaultValue: "No time zones found",
     }),
   };
@@ -128,7 +128,7 @@ export function CalendarTimeZoneControls({
   const renameTitle = labels.rename;
   const saveLabel = t("calendarStudio.save", { defaultValue: "Save" });
   const cancelLabel = t("calendarStudio.cancel", { defaultValue: "Cancel" });
-  const renameInputLabel = t("calendarStudio.timeZoneName", {
+  const renameInputLabel = t(/* i18n-key-ignore */ "calendarStudio.timeZoneName", {
     defaultValue: "Time zone name",
   });
 

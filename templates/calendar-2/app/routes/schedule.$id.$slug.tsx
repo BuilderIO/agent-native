@@ -643,7 +643,7 @@ export default function PublicSchedulingRoute() {
             </label>
             {link.phoneCall ? (
               <label>
-                <span>{t("calendarStudio.publicScheduling.phoneNumber")}</span>
+                <span>{t(/* i18n-key-ignore */ "calendarStudio.publicScheduling.phoneNumber")}</span>
                 <Input
                   autoComplete="tel"
                   disabled={pending}

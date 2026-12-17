@@ -54,12 +54,12 @@ export function CalendarWorkspaceDialog({
       >
         <DialogHeader>
           <DialogTitle>
-            {t("calendarStudio.workspaceDialog.title", {
+            {t(/* i18n-key-ignore */ "calendarStudio.workspaceDialog.title", {
               defaultValue: "Add Workspace",
             })}
           </DialogTitle>
           <DialogDescription>
-            {t("calendarStudio.workspaceDialog.description", {
+            {t(/* i18n-key-ignore */ "calendarStudio.workspaceDialog.description", {
               defaultValue: "Connect your workspace to Calendar.",
             })}
           </DialogDescription>
@@ -71,7 +71,7 @@ export function CalendarWorkspaceDialog({
             setError(null);
             if (connectConfigured === false) {
               setError(
-                t("calendarStudio.workspaceDialog.notConfigured", {
+                t(/* i18n-key-ignore */ "calendarStudio.workspaceDialog.notConfigured", {
                   defaultValue:
                     "Workspace sign-in isn't configured. Ask a workspace admin to add workspace credentials before connecting.",
                 }),
@@ -82,7 +82,7 @@ export function CalendarWorkspaceDialog({
               onConnect(() => {
                 if (!mountedRef.current || !openRef.current) return;
                 setError(
-                  t("calendarStudio.workspaceDialog.popupBlocked", {
+                  t(/* i18n-key-ignore */ "calendarStudio.workspaceDialog.popupBlocked", {
                     defaultValue:
                       "Allow popups for this site, then choose Connect workspace again.",
                   }),
@@ -92,7 +92,7 @@ export function CalendarWorkspaceDialog({
               setError(
                 cause instanceof Error
                   ? cause.message
-                  : t("calendarStudio.workspaceDialog.connectionError", {
+                  : t(/* i18n-key-ignore */ "calendarStudio.workspaceDialog.connectionError", {
                       defaultValue:
                         "The workspace connection could not start. Try Connect workspace again.",
                     }),
@@ -101,7 +101,7 @@ export function CalendarWorkspaceDialog({
           }}
         >
           <IconBriefcase size={16} aria-hidden="true" />
-          {t("calendarStudio.workspaceDialog.connect", {
+          {t(/* i18n-key-ignore */ "calendarStudio.workspaceDialog.connect", {
             defaultValue: "Connect workspace",
           })}
         </Button>

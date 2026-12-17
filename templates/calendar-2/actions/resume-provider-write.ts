@@ -34,7 +34,7 @@ export default defineAction({
       .describe("The queued provider write id."),
   }),
   outputSchema: z.record(z.string(), z.unknown()),
-  annotations: {
+  mcpAnnotations: {
     readOnlyHint: false,
     destructiveHint: false,
     openWorldHint: true,

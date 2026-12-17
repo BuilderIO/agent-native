@@ -1,4 +1,4 @@
-import { useCommandMenuShortcut } from "@agent-native/toolkit/hooks/use-command-menu-shortcut";
+import { useCommandMenuShortcut } from "@agent-native/toolkit/app/shared/CommandMenu";
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { useMatches } from "react-router";
 

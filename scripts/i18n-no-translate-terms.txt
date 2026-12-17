@@ -163,3 +163,13 @@ Z → A
 Docs Components
 Microsoft Foundry
 Gemini Enterprise
+Google Meet
+⇧ ⌘ D
+⇧ ⌘ E
+⌘ C
+⌘ D
+⌘ J
+⌘ V
+⌘ X
+⌘. / Ctrl+.
+⌘⌥. / Ctrl+Alt+.

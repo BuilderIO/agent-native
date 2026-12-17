@@ -9,7 +9,7 @@ import {
   GoogleCalendarPausedError,
   admitGoogleCalendarScope,
   isGoogleCalendarPausedNow,
-} from "@agent-native/core/provider-api/google-calendar-call-gate";
+} from "./google-calendar-call-gate.js";
 import {
   ProviderBudgetUnavailableError,
   ProviderDeferredError,

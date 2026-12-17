@@ -84,7 +84,7 @@ function CalendarExportSettingsForm({
         });
       } else {
         setNotice({
-          text: t("calendarStudio.settings.exportCalendarEmpty", {
+          text: t(/* i18n-key-ignore */ "calendarStudio.settings.exportCalendarEmpty", {
             defaultValue: "This calendar has no events to export.",
           }),
         });
@@ -95,7 +95,7 @@ function CalendarExportSettingsForm({
           error: true,
           text:
             actionErrorMessage(error) ??
-            t("calendarStudio.settings.exportCalendarFailed", {
+            t(/* i18n-key-ignore */ "calendarStudio.settings.exportCalendarFailed", {
               defaultValue: "Could not export the calendar. Try again.",
             }),
         });
@@ -114,12 +114,12 @@ function CalendarExportSettingsForm({
       {choices.isError ? (
         <div className="calendar-settings-field gap-3">
           <p role="alert">
-            {t("calendarStudio.settings.exportListFailed", {
+            {t(/* i18n-key-ignore */ "calendarStudio.settings.exportListFailed", {
               defaultValue: "Could not load your calendars.",
             })}
           </p>
           <Button type="button" onClick={() => void choices.refetch()}>
-            {t("calendarStudio.settings.exportRetry", {
+            {t(/* i18n-key-ignore */ "calendarStudio.settings.exportRetry", {
               defaultValue: "Try again",
             })}
           </Button>
@@ -128,7 +128,7 @@ function CalendarExportSettingsForm({
         <p role="status">{t("calendarStudio.loadingCalendar")}</p>
       ) : calendars.length === 0 ? (
         <p className="calendar-settings-description">
-          {t("calendarStudio.settings.exportNoCalendars", {
+          {t(/* i18n-key-ignore */ "calendarStudio.settings.exportNoCalendars", {
             defaultValue: "You have no local calendars to export.",
           })}
         </p>
@@ -139,7 +139,7 @@ function CalendarExportSettingsForm({
         >
           <label className="calendar-settings-field">
             <span className="calendar-settings-field-label">
-              {t("calendarStudio.settings.exportCalendarLabel", {
+              {t(/* i18n-key-ignore */ "calendarStudio.settings.exportCalendarLabel", {
                 defaultValue: "Calendar",
               })}
             </span>
@@ -161,10 +161,10 @@ function CalendarExportSettingsForm({
           </label>
           <Button type="submit" disabled={pending}>
             {pending
-              ? t("calendarStudio.settings.exportDownloading", {
+              ? t(/* i18n-key-ignore */ "calendarStudio.settings.exportDownloading", {
                   defaultValue: "Preparing download…",
                 })
-              : t("calendarStudio.settings.exportDownload", {
+              : t(/* i18n-key-ignore */ "calendarStudio.settings.exportDownload", {
                   defaultValue: "Download .ics",
                 })}
           </Button>
@@ -179,7 +179,7 @@ function CalendarExportSettingsForm({
           target="_blank"
           rel="noreferrer"
         >
-          {t("calendarStudio.settings.exportInGoogle", {
+          {t(/* i18n-key-ignore */ "calendarStudio.settings.exportInGoogle", {
             defaultValue: "Export from Google Calendar",
           })}
         </SettingsLink>

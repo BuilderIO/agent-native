@@ -1,4 +1,4 @@
-import { runWithGoogleCalendarInteractiveScope } from "@agent-native/core/provider-api/google-calendar-call-gate";
+import { runWithGoogleCalendarInteractiveScope } from "../google-calendar-call-gate.js";
 import { getConfiguredAppBasePath } from "@agent-native/core/server";
 import {
   bookingQuestionAnswersRecordSchema,

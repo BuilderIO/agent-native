@@ -22,7 +22,7 @@ export default defineAction({
     "Stop tracking an uncertain calendar change only when the person explicitly chooses to abandon it after verifying the calendar. This releases later queued changes. It does not undo or retry the provider operation.",
   schema: z.object({ id: z.string().regex(/^[a-f0-9]{64}$/) }),
   outputSchema: z.record(z.string(), z.unknown()),
-  annotations: {
+  mcpAnnotations: {
     readOnlyHint: false,
     destructiveHint: true,
     openWorldHint: false,
