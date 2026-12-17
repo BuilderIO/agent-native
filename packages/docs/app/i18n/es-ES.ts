@@ -20,6 +20,7 @@ const esES = {
     storeName: "Tienda",
     discover: "Descubrir",
     appsAndMods: "Apps y mods",
+    openInApp: "Abrir en la aplicación",
     seeAllMods: "Ver todos los mods",
     seeAll: "Ver todo",
     featured: "Apps destacadas",

@@ -8,6 +8,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import frFR from "../../i18n/fr-FR";
 import { AppDetail, StoreApps } from "./store-apps";
 import { apps, storeApps } from "./store-content";
+import { STORE_META, storeAppsMeta } from "./store-meta";
 
 vi.mock("@agent-native/core/client/i18n", async (original) => ({
   ...(await original<typeof import("@agent-native/core/client/i18n")>()),
@@ -185,4 +186,131 @@ it("leads Discover with apps and links directly into a category", () => {
   fireEvent.click(button);
   expect(container.querySelector('[href*="/store/appflowy/"]')).toBeTruthy();
   expect(container.querySelector('[href*="/store/photocraft/"]')).toBeNull();
+});
+
+it.each([
+  ["excalidraw-slides", "excalidraw"],
+  ["photocraft-darkroom", "photocraft"],
+  ["excalidraw-code-window", "excalidraw"],
+])(
+  "shows and opens the named mod %s even with stale catalog filters",
+  (mod, app) => {
+    render(
+      <MemoryRouter
+        initialEntries={[
+          "/apps/?tab=mods&mod=" +
+            mod +
+            "&install=true&app=mail&q=stale&preview=store",
+        ]}
+      >
+        <StoreApps />
+      </MemoryRouter>,
+    );
+    expect(
+      screen
+        .getByRole("link", { name: "store.openInApp" })
+        .getAttribute("href"),
+    ).toBe("agentnative-app://store/mod/" + mod);
+    expect((screen.getByRole("combobox") as HTMLSelectElement).value).toBe(app);
+    expect(screen.queryByText(/stale/)).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "store.seeAllMods" }));
+    expect(
+      screen
+        .getByRole("link", { name: "store.openInApp" })
+        .getAttribute("href"),
+    ).toBe("agentnative-app://store/?tab=mods");
+  },
+);
+
+it("uses the app slug in the desktop link, retaining the browser download option", () => {
+  const app = apps.find((app) => app.id === "posthog");
+  if (!app) throw new Error("Missing PostHog listing");
+  render(
+    <MemoryRouter>
+      <AppDetail app={app} />
+    </MemoryRouter>,
+  );
+  expect(
+    screen.getByRole("link", { name: "store.openInApp" }).getAttribute("href"),
+  ).toBe("agentnative-app://store/app/posthog");
+  expect(
+    screen.getByRole("link", { name: "store.get" }).getAttribute("href"),
+  ).toBe("/fr-fr/download/");
+});
+
+it("resolves an incoming search and strips unknown parameters before returning to the app", () => {
+  render(
+    <MemoryRouter
+      initialEntries={[
+        "/apps/?tab=apps&category=develop&q=T3%20Code&install=true&mod=wrong",
+      ]}
+    >
+      <StoreApps />
+    </MemoryRouter>,
+  );
+  expect(screen.getByRole("searchbox").getAttribute("value")).toBe("T3 Code");
+  expect(
+    screen.getByRole("link", { name: "store.openInApp" }).getAttribute("href"),
+  ).toBe("agentnative-app://store/?tab=apps&category=develop&q=T3+Code");
+  expect(screen.getByText("T3 Code")).toBeTruthy();
+  expect(screen.queryByText("FigCraft")).toBeNull();
+});
+
+it.each(["tab=apps&category=media", "tab=mods&app=t3"])(
+  "keeps %s when the encoded query exceeds the Desktop URL limit",
+  (filter) => {
+    const base = "agentnative-app://store/?" + filter;
+    const query = "図".repeat(256);
+    render(
+      <MemoryRouter
+        initialEntries={[
+          "/apps/?" + filter + "&q=" + encodeURIComponent(query),
+        ]}
+      >
+        <StoreApps />
+      </MemoryRouter>,
+    );
+    expect(
+      screen
+        .getByRole("link", { name: "store.openInApp" })
+        .getAttribute("href"),
+    ).toBe(base);
+  },
+);
+
+it("never forwards an unrecognized mod or invokes an action", () => {
+  render(
+    <MemoryRouter
+      initialEntries={["/apps/?tab=mods&mod=..%2Finstall&app=t3&run=yes"]}
+    >
+      <StoreApps />
+    </MemoryRouter>,
+  );
+  expect(
+    screen.getByRole("link", { name: "store.openInApp" }).getAttribute("href"),
+  ).toBe("agentnative-app://store/?tab=mods&app=t3");
+});
+
+it("uses the selected mod for the link preview and ignores arbitrary query text", () => {
+  const meta = storeAppsMeta("?tab=mods&mod=excalidraw-dark&q=private-text");
+  expect(meta).toContainEqual({
+    property: "og:title",
+    content: "Fixed Dark Mode · Agent-Native",
+  });
+  expect(JSON.stringify(meta)).not.toContain("private-text");
+  expect(storeAppsMeta("?tab=mods&mod=unknown")).toEqual(STORE_META.apps);
+  expect(storeAppsMeta("?tab=apps&mod=excalidraw-dark")).toEqual(
+    STORE_META.apps,
+  );
+});
+
+it("keeps retired detail URLs accessible without a Desktop action", () => {
+  const chat = apps.find((app) => app.id === "chat");
+  if (!chat) throw new Error("Missing legacy listing");
+  render(
+    <MemoryRouter>
+      <AppDetail app={chat} />
+    </MemoryRouter>,
+  );
+  expect(screen.queryByRole("link", { name: "store.openInApp" })).toBeNull();
 });

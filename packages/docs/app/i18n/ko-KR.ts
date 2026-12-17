@@ -20,6 +20,7 @@ const koKR = {
     storeName: "스토어",
     discover: "둘러보기",
     appsAndMods: "앱과 모드",
+    openInApp: "앱에서 열기",
     seeAllMods: "모든 모드 보기",
     seeAll: "모두 보기",
     featured: "추천 앱",

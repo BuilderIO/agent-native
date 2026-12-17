@@ -6,7 +6,7 @@ import type { ModAppId } from "./store-mods-data";
 // English defaults for the Mods catalog. Keys live under store.mods.*; the two
 // original T3 mods keep their existing store.sidebarMod and store.pickerMod
 // summaries so translated locales stay intact.
-const names: Record<string, string> = {
+const names: Partial<Record<string, string>> = {
   "photocraft-agent-mentions": "Agent mentions",
   "figcraft-agent-mentions": "Agent mentions",
   "appflowy-assistant": "Ask an assistant",
@@ -44,7 +44,7 @@ const names: Record<string, string> = {
   "excalidraw-code-window": "Code Window",
 };
 
-const summaries: Record<string, string> = {
+const summaries: Partial<Record<string, string>> = {
   "photocraft-agent-mentions": "Tag Claude or Codex in a comment.",
   "figcraft-agent-mentions": "Tag Claude or Codex in a comment.",
   "appflowy-assistant": "Ask about selected text on a page.",
@@ -98,11 +98,11 @@ const summaries: Record<string, string> = {
 };
 
 // The existing localized summaries.
-const legacySummaryKeys: Record<string, string> = {
+const legacySummaryKeys: Partial<Record<string, string>> = {
   "simple-sidebar": "store.sidebarMod",
   "browser-element-picker": "store.pickerMod",
 };
-const legacySummaries: Record<string, string> = {
+const legacySummaries: Partial<Record<string, string>> = {
   "simple-sidebar": "Pin your chats and spot replies at a glance.",
   "browser-element-picker":
     "Point to a page element to show your agent what to change.",
@@ -124,6 +124,14 @@ const appNames: Record<Exclude<ModAppId, "t3">, string> = {
   "super-productivity": "Super Productivity",
 };
 
+export function modName(id: string) {
+  return names[id] ?? id;
+}
+
+export function modSummary(id: string) {
+  return legacySummaries[id] ?? summaries[id] ?? "";
+}
+
 export function useModCopy() {
   const t = useT();
   const s = (key: string, defaultValue: string) =>
@@ -132,12 +140,12 @@ export function useModCopy() {
     allApps: s("allApps", "All apps"),
     filterByApp: s("filterByApp", "Filter mods by app"),
     appName: (id: Exclude<ModAppId, "t3">) => s(`app.${id}`, appNames[id]),
-    name: (id: string) => s(`${id}.name`, names[id] ?? id),
+    name: (id: string) => s(`${id}.name`, modName(id)),
     summary: (id: string) => {
       const legacy = legacySummaryKeys[id];
       return legacy
-        ? t(legacy, { defaultValue: legacySummaries[id] })
-        : s(`${id}.summary`, summaries[id] ?? "");
+        ? t(legacy, { defaultValue: modSummary(id) })
+        : s(`${id}.summary`, modSummary(id));
     },
   };
 }

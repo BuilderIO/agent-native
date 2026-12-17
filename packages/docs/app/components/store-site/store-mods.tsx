@@ -121,16 +121,23 @@ export function ModRows({ list }: { list: readonly Mod[] }) {
   );
 }
 // Store Mods tab: every real mod, filtered by app with the All apps dropdown.
-export function ModsBrowser({ term }: { term: string }) {
+export function ModsBrowser({
+  term,
+  selected,
+  appId,
+}: {
+  term: string;
+  selected: Mod | undefined;
+  appId: ModAppId | "all";
+}) {
   const t = useT();
   const copy = useModCopy();
   const appName = useAppName();
   const [params, setParams] = useSearchParams();
-  const selected = mods.find((mod) => mod.id === params.get("mod"));
-  const appId = modAppIds.find((id) => id === params.get("app")) ?? "all";
   function setAppId(id: string) {
     const next = new URLSearchParams(params);
     next.delete("mod");
+    if (selected) next.delete("q");
     if (id === "all") next.delete("app");
     else next.set("app", id);
     setParams(next, { preventScrollReset: true });

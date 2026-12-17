@@ -20,6 +20,7 @@ const frFR = {
     storeName: "Boutique",
     discover: "Découvrir",
     appsAndMods: "Applications et mods",
+    openInApp: "Ouvrir dans l’application",
     seeAllMods: "Voir tous les mods",
     seeAll: "Tout voir",
     featured: "Apps en vedette",

@@ -18,6 +18,7 @@ const enUS = {
     storeName: "Store",
     discover: "Discover",
     appsAndMods: "Apps and mods",
+    openInApp: "Open in app",
     seeAllMods: "See all mods",
     seeAll: "See all",
     featured: "Featured apps",

@@ -24,7 +24,8 @@ import {
   appsInGroup,
 } from "./store-content";
 import { ModRail, ModRows, ModsBrowser, StoreMods } from "./store-mods";
-import { featuredMods } from "./store-mods-data";
+import { featuredMods, mods, modAppIds } from "./store-mods-data";
+import { OpenInApp } from "./store-open";
 import { Rail } from "./store-rail";
 import { useStorePath } from "./store-site-flag";
 import snapshot from "./store-stars.json";
@@ -75,7 +76,13 @@ export function StoreApps() {
   const [sort, setSort] = useState("category");
   const [params, setParams] = useSearchParams();
   const tab = tabs.find((id) => id === params.get("tab")) ?? "discover";
-  const query = params.get("q") ?? "";
+  const selected =
+    tab === "mods"
+      ? mods.find((mod) => mod.id === params.get("mod"))
+      : undefined;
+  const modApp =
+    selected?.app ?? modAppIds.find((id) => id === params.get("app"));
+  const query = selected ? "" : (params.get("q") ?? "");
   function setQuery(value: string) {
     const next = new URLSearchParams(params);
     next.delete("mod");
@@ -137,21 +144,32 @@ export function StoreApps() {
               </h1>
               <p className={muted}>{t("store.intro")}</p>
             </div>
-            <label className="flex w-full items-center gap-3 rounded-lg border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] px-4 py-3 focus-within:ring-2 sm:w-[320px]">
-              <IconSearch size={20} aria-hidden />
-              <input
-                aria-label={t(
-                  tab === "mods" ? "store.searchMods" : "store.search",
-                )}
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={t(
-                  tab === "mods" ? "store.searchMods" : "store.search",
-                )}
-                className="w-full border-0 bg-transparent text-base outline-none"
-              />
-            </label>
+            <div className="flex max-w-full flex-wrap items-center gap-3">
+              <label className="flex w-full items-center gap-3 rounded-lg border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] px-4 py-3 focus-within:ring-2 sm:w-[320px]">
+                <IconSearch size={20} aria-hidden />
+                <input
+                  aria-label={t(
+                    tab === "mods" ? "store.searchMods" : "store.search",
+                  )}
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={t(
+                    tab === "mods" ? "store.searchMods" : "store.search",
+                  )}
+                  className="w-full border-0 bg-transparent text-base outline-none"
+                />
+              </label>
+              {selected ? (
+                <OpenInApp type="mod" id={selected.id} />
+              ) : tab === "mods" ? (
+                <OpenInApp type="mods" app={modApp} query={query} />
+              ) : tab === "discover" && !term ? (
+                <OpenInApp type="discover" />
+              ) : (
+                <OpenInApp type="apps" category={category?.id} query={query} />
+              )}
+            </div>
           </div>
           <div
             role="tablist"
@@ -203,7 +221,11 @@ export function StoreApps() {
                 )}
               </section>
             ) : tab === "mods" ? (
-              <ModsBrowser term={term} />
+              <ModsBrowser
+                term={term}
+                selected={selected}
+                appId={modApp ?? "all"}
+              />
             ) : (
               <>
                 {!category && (
@@ -318,23 +340,26 @@ export function AppDetail({ app }: { app: App }) {
   const storePath = useStorePath();
   const t = useT();
   const shots = appScreenshots(app);
-  const isDesktopApp =
-    !app.url && storeApps.some((entry) => entry.id === app.id);
+  const inStore = storeApps.some((entry) => entry.id === app.id);
+  const isDesktopApp = !app.url && inStore;
 
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges">
         <GridInner className={panel}>
-          <Link
-            className="inline-flex items-center gap-2 self-start text-sm"
-            to={storePath("/apps")}
-          >
-            <IconArrowLeft size={16} />
-            {t("store.all")}
-          </Link>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Link
+              className="inline-flex items-center gap-2 text-sm"
+              to={storePath("/apps")}
+            >
+              <IconArrowLeft size={16} />
+              {t("store.all")}
+            </Link>
+            {inStore && <OpenInApp type="app" id={app.id} />}
+          </div>
+          <div className="@container flex items-center gap-4">
             <AppIcon app={app} size={56} />
-            <h1 className="min-w-0 [overflow-wrap:anywhere] m-0 text-[length:var(--b-hero-title-size)] font-medium leading-tight tracking-[-0.035em]">
+            <h1 className="min-w-0 break-normal hyphens-none m-0 text-[length:min(var(--b-hero-title-size),calc((100cqw-72px)/7.5))] font-medium leading-tight tracking-[-0.035em]">
               {app.name}
             </h1>
           </div>

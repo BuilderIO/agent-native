@@ -20,6 +20,7 @@ const jaJP = {
     storeName: "ストア",
     discover: "見つける",
     appsAndMods: "アプリと Mod",
+    openInApp: "アプリで開く",
     seeAllMods: "すべての Mod を見る",
     seeAll: "すべて表示",
     featured: "注目のアプリ",

@@ -20,6 +20,7 @@ const ptBR = {
     storeName: "Loja",
     discover: "Descobrir",
     appsAndMods: "Apps e mods",
+    openInApp: "Abrir no aplicativo",
     seeAllMods: "Ver todos os mods",
     seeAll: "Ver tudo",
     featured: "Apps em destaque",

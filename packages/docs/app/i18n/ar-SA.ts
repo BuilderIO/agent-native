@@ -20,6 +20,7 @@ const arSA = {
     storeName: "المتجر",
     discover: "اكتشف",
     appsAndMods: "التطبيقات والتعديلات",
+    openInApp: "فتح في التطبيق",
     seeAllMods: "عرض كل التعديلات",
     seeAll: "عرض الكل",
     featured: "تطبيقات مميزة",
