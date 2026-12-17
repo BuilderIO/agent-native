@@ -424,6 +424,27 @@ describe("stripInlineBytes", () => {
     expect(stripInlineBytesFromJson(json, "placeholder")).toBe(json);
   });
 
+  it("replaces NUL escapes with a replacement character and keeps escaped backslashes intact", () => {
+    expect(
+      stripInlineBytesFromJson('{"result":"\\u0000"}', "placeholder"),
+    ).toBe('{"result":"\\ufffd"}');
+    expect(
+      stripInlineBytesFromJson('{"result":"\\\\u0000"}', "placeholder"),
+    ).toBe('{"result":"\\\\u0000"}');
+    expect(
+      stripInlineBytesFromJson(
+        '{"a":"\\u0000\\u0000","data":"x"}',
+        "placeholder",
+      ),
+    ).toBe('{"a":"\\ufffd\\ufffd","data":"x"}');
+    const mixed = stripInlineBytesFromJson(
+      JSON.stringify({ a: "\\\u0000" }),
+      "placeholder",
+    );
+    expect(JSON.parse(mixed)).toEqual({ a: "\\\ufffd" });
+    expect(mixed).not.toContain("\\u0000");
+  });
+
   it("preserves non-attachment byte-size metadata in serialized JSON", () => {
     const stored = stripInlineBytesFromJson(
       '{"metadata":{"bytes":"1.2 MB"}}',

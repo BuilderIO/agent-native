@@ -5822,22 +5822,42 @@ export async function getThreadPrivateHistoryState(threadId: string): Promise<{
   privateRunIds: string[];
 }> {
   await ensureRunTables();
+  // Keep the jsonb cast join-dependent so Postgres cannot push it into a scan
+  // of every stored event row before the thread filter applies.
   const { rows } = await getDbExec().execute({
     sql: `SELECT
       EXISTS (
         SELECT 1 FROM agent_thread_private_runs p WHERE p.thread_id = ?
         UNION ALL
         SELECT 1 FROM agent_runs r JOIN agent_run_events e ON e.run_id = r.id
-        WHERE r.thread_id = ? AND e.event_data::jsonb @> '{"omitFromPersistedHistory":true}'::jsonb
+        WHERE r.thread_id = ?
+          AND CASE
+            WHEN r.thread_id = ?
+            THEN replace(e.event_data, '\\u0000', '\\ufffd')::jsonb @> '{"omitFromPersistedHistory":true}'::jsonb
+            ELSE false
+          END
       ) AS has_private_history,
       ARRAY(SELECT p.run_id FROM agent_thread_private_runs p WHERE p.thread_id = ?
         UNION SELECT r.id FROM agent_runs r JOIN agent_run_events e ON e.run_id = r.id
-        WHERE r.thread_id = ? AND e.event_data::jsonb @> '{"omitFromPersistedHistory":true}'::jsonb) AS private_run_ids,
+        WHERE r.thread_id = ?
+          AND CASE
+            WHEN r.thread_id = ?
+            THEN replace(e.event_data, '\\u0000', '\\ufffd')::jsonb @> '{"omitFromPersistedHistory":true}'::jsonb
+            ELSE false
+          END) AS private_run_ids,
       EXISTS (
         SELECT 1 FROM agent_runs r WHERE r.thread_id = ?
         AND (r.thread_projection_pending IS TRUE OR r.thread_projection_error_code IS NOT NULL)
       ) AS projection_pending`,
-    args: [threadId, threadId, threadId, threadId, threadId],
+    args: [
+      threadId,
+      threadId,
+      threadId,
+      threadId,
+      threadId,
+      threadId,
+      threadId,
+    ],
   });
   const row = rows[0] as
     | {
