@@ -120,6 +120,55 @@ describe("desktop OAuth handoff", () => {
     }
   });
 
+  it("returns browser-bound GET account sign-in without a flowId to the signed desktop app", async () => {
+    const binding = "g".repeat(43);
+    const getAccountOptions = {
+      provider: undefined,
+      flowId: undefined,
+      desktop: true,
+      desktopVerifierHash: undefined,
+      desktopBrowserBindingHash: createHash("sha256")
+        .update(binding)
+        .digest("base64url"),
+      handoffScheme: "agentnative-app",
+    };
+    const search = query(state(getAccountOptions));
+    const detached = desktopOAuthHandoffResponse(callbackEvent(search));
+    expect(detached?.status).toBe(200);
+    expect(detached?.headers.get("Cache-Control")).toBe("no-store");
+    expect(await detached?.text()).toContain(
+      "agentnative-app://app/oauth-callback?",
+    );
+    expect(
+      desktopOAuthHandoffResponse(
+        callbackEvent(search, {
+          cookie: `an_desktop_oauth_binding=${binding}`,
+        }),
+      ),
+    ).toBeUndefined();
+    const wrongCookie = desktopOAuthHandoffResponse(
+      callbackEvent(search, {
+        cookie: `an_desktop_oauth_binding=${"x".repeat(43)}`,
+      }),
+    );
+    expect(wrongCookie?.status).toBe(200);
+
+    for (const changes of [
+      { provider: "jira" },
+      { desktop: false },
+      { mobile: true },
+      { desktopVerifierHash: "v".repeat(43) },
+      { desktopBrowserBindingHash: undefined },
+      { handoffScheme: undefined },
+    ]) {
+      expect(
+        desktopOAuthHandoffResponse(
+          callbackEvent(query(state({ ...getAccountOptions, ...changes }))),
+        ),
+      ).toBeUndefined();
+    }
+  });
+
   it("answers only on the shared Google callback", () => {
     expect(
       desktopOAuthHandoffResponse(
