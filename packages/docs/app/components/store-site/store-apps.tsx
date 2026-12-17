@@ -12,27 +12,23 @@ import { GridInner, PageSection } from "../website-redesign/page-grid";
 import {
   type App,
   appGroups,
-  categoryPromos,
+  highlights,
+  mixApps,
+  appsTabPicks,
   featuredApps,
   firstPartyNames,
-  morePicks,
   groupForApp,
   relatedApps,
   appScreenshots,
-  apps,
+  storeApps,
   appsInGroup,
 } from "./store-content";
-import { ModTile, ModsBrowser, StoreMods, mods } from "./store-mods";
+import { ModRail, ModRows, ModsBrowser, StoreMods } from "./store-mods";
+import { featuredMods } from "./store-mods-data";
+import { Rail } from "./store-rail";
 import { useStorePath } from "./store-site-flag";
-import {
-  AppIcon,
-  AppRow,
-  PromoTile,
-  Shelf,
-  rowGrid,
-  tileGrid,
-  tint,
-} from "./store-tiles";
+import snapshot from "./store-stars.json";
+import { AppIcon, AppRow, PromoTile, Shelf } from "./store-tiles";
 
 const title =
   "m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]";
@@ -41,36 +37,31 @@ const panel =
   "flex flex-col gap-6 px-[var(--b-hero-px)] py-[var(--spacing-12)]";
 const tabs = ["discover", "apps", "mods"] as const;
 type Tab = (typeof tabs)[number];
+
+const stars: Record<string, number> = snapshot.stars;
+function count(app: App) {
+  return (
+    stars[
+      app.id === "t3"
+        ? "t3"
+        : app.source
+            .replace("https://github.com/", "")
+            .replace(/\/tree\/.*$/, "")
+    ] ?? 0
+  );
+}
 function PromoRow({ list }: { list: App[] }) {
   return (
-    <div className={tileGrid}>
-      {list.map((app, index) => (
-        <PromoTile key={app.id} app={app} tintClass={tint(index)} />
+    <Rail>
+      {list.map((app) => (
+        <PromoTile key={app.id} app={app} />
       ))}
-    </div>
+    </Rail>
   );
 }
-
-function ModTiles() {
-  return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {[
-        "simple-sidebar",
-        "mail-priority-inbox",
-        "calendar-conflict-preview",
-        "excalidraw-code-window",
-      ]
-        .flatMap((id) => mods.find((mod) => mod.id === id) ?? [])
-        .map((mod, index) => (
-          <ModTile key={mod.id} mod={mod} index={index} />
-        ))}
-    </div>
-  );
-}
-
 function AppRows({ list }: { list: App[] }) {
   return (
-    <div className={rowGrid}>
+    <div data-app-rows="" className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
       {list.map((app) => (
         <AppRow key={app.id} app={app} />
       ))}
@@ -81,20 +72,35 @@ function AppRows({ list }: { list: App[] }) {
 export function StoreApps() {
   const storePath = useStorePath();
   const t = useT();
-  const [query, setQuery] = useState("");
+  const [sort, setSort] = useState("category");
   const [params, setParams] = useSearchParams();
   const tab = tabs.find((id) => id === params.get("tab")) ?? "discover";
-  function setTab(next: Tab) {
+  const query = params.get("q") ?? "";
+  function setQuery(value: string) {
+    const next = new URLSearchParams(params);
+    next.delete("mod");
+    if (value) next.set("q", value);
+    else next.delete("q");
+    setParams(next, { replace: true, preventScrollReset: true });
+  }
+  const category =
+    tab === "apps"
+      ? appGroups.find((group) => group.id === params.get("category"))
+      : undefined;
+  function setTab(next: Tab, group?: string) {
     const updated = new URLSearchParams(params);
     updated.delete("mod");
     updated.delete("app");
     if (next === "discover") updated.delete("tab");
     else updated.set("tab", next);
-    setQuery("");
-    setParams(updated, { preventScrollReset: true });
+    updated.delete("q");
+    if (group) updated.set("category", group);
+    else updated.delete("category");
+    setSort("category");
+    setParams(updated);
   }
   const term = query.trim().toLowerCase();
-  const results = apps
+  const results = (category ? appsInGroup(category.id) : storeApps)
     .filter((app) =>
       [
         app.name,
@@ -107,11 +113,6 @@ export function StoreApps() {
         .includes(term),
     )
     .sort((a, b) => a.name.localeCompare(b.name));
-  const discoverRows = apps.filter(
-    (app) =>
-      app.id === "t3" ||
-      (!featuredApps.includes(app) && !morePicks.includes(app)),
-  );
   const labels: Record<Tab, string> = {
     discover: t("store.discover"),
     apps: t("store.apps"),
@@ -136,19 +137,21 @@ export function StoreApps() {
               </h1>
               <p className={muted}>{t("store.intro")}</p>
             </div>
-            {tab !== "mods" && (
-              <label className="flex w-full items-center gap-3 rounded-lg border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] px-4 py-3 focus-within:ring-2 sm:w-[320px]">
-                <IconSearch size={20} aria-hidden />
-                <input
-                  aria-label={t("store.search")}
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder={t("store.search")}
-                  className="w-full border-0 bg-transparent text-base outline-none"
-                />
-              </label>
-            )}
+            <label className="flex w-full items-center gap-3 rounded-lg border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] px-4 py-3 focus-within:ring-2 sm:w-[320px]">
+              <IconSearch size={20} aria-hidden />
+              <input
+                aria-label={t(
+                  tab === "mods" ? "store.searchMods" : "store.search",
+                )}
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={t(
+                  tab === "mods" ? "store.searchMods" : "store.search",
+                )}
+                className="w-full border-0 bg-transparent text-base outline-none"
+              />
+            </label>
           </div>
           <div
             role="tablist"
@@ -199,53 +202,95 @@ export function StoreApps() {
                   </button>
                 )}
               </section>
-            ) : tab === "discover" ? (
-              <>
-                <Shelf title={t("store.featured")}>
-                  <PromoRow list={featuredApps} />
-                </Shelf>
-                <Shelf title={t("store.communication")}>
-                  <AppRows list={appsInGroup("communication", discoverRows)} />
-                </Shelf>
-                <Shelf
-                  title={t("store.modsShelf")}
-                  onSeeAll={() => setTab("mods")}
-                >
-                  <ModTiles />
-                </Shelf>
-                <PromoRow list={morePicks} />
-                {appGroups.slice(1).map(({ id }) => (
-                  <Shelf
-                    key={id}
-                    title={t(`store.${id}`)}
-                    onSeeAll={
-                      appsInGroup(id, discoverRows).length > 6
-                        ? () => setTab("apps")
-                        : undefined
-                    }
-                  >
-                    <AppRows list={appsInGroup(id, discoverRows).slice(0, 6)} />
-                  </Shelf>
-                ))}
-              </>
-            ) : tab === "apps" ? (
-              appGroups.map(({ id }) => {
-                const promos =
-                  id === "develop" || id === "creative"
-                    ? categoryPromos[id]
-                    : [];
-                const rows = appsInGroup(id).filter(
-                  (app) => !promos.includes(app),
-                );
-                return (
-                  <Shelf key={id} title={t(`store.${id}`)}>
-                    {promos.length > 0 && <PromoRow list={promos} />}
-                    <AppRows list={rows} />
-                  </Shelf>
-                );
-              })
+            ) : tab === "mods" ? (
+              <ModsBrowser term={term} />
             ) : (
-              <ModsBrowser />
+              <>
+                {!category && (
+                  <PromoRow
+                    key={tab}
+                    list={tab === "apps" ? appsTabPicks : featuredApps}
+                  />
+                )}
+                {tab === "apps" && (
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    {category ? (
+                      <button
+                        className="inline-flex cursor-pointer items-center gap-2 border-0 bg-transparent text-sm"
+                        onClick={() => setTab("apps")}
+                      >
+                        <IconArrowLeft size={16} aria-hidden />
+                        {t("store.all")}
+                      </button>
+                    ) : (
+                      <h2 className={title}>{t("store.all")}</h2>
+                    )}
+                    <select
+                      aria-label={t("store.sort")}
+                      value={sort}
+                      onChange={(e) => setSort(e.target.value)}
+                      className="rounded-full border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] px-3 py-2 text-sm text-[var(--b-text-primary)]"
+                    >
+                      <option value="category">{t("store.category")}</option>
+                      <option value="stars">{t("store.stars")}</option>
+                      <option value="name">{t("store.name")}</option>
+                    </select>
+                  </div>
+                )}
+                {tab === "apps" && sort !== "category" ? (
+                  <AppRows
+                    list={results.sort((a, b) =>
+                      sort === "stars"
+                        ? count(b) - count(a)
+                        : a.name.localeCompare(b.name),
+                    )}
+                  />
+                ) : (
+                  (category ? [category] : appGroups).map(({ id }) => {
+                    const group = appsInGroup(id);
+                    const list =
+                      tab === "discover"
+                        ? group
+                            .filter(
+                              (app) =>
+                                !featuredApps.slice(0, 4).includes(app) ||
+                                app.url.startsWith("https:"),
+                            )
+                            .slice(0, 8)
+                        : group;
+                    const promos = highlights(list, group);
+                    return (
+                      <Shelf
+                        key={id}
+                        title={t(`store.${id}`)}
+                        onSeeAll={
+                          tab === "discover"
+                            ? () => setTab("apps", id)
+                            : undefined
+                        }
+                      >
+                        {!category && promos.length >= 2 && (
+                          <PromoRow list={promos} />
+                        )}
+                        <AppRows
+                          list={mixApps(
+                            tab === "discover" ? list.slice(0, 6) : list,
+                          )}
+                        />
+                      </Shelf>
+                    );
+                  })
+                )}
+                {tab === "discover" && (
+                  <Shelf
+                    title={t("store.popularMods")}
+                    onSeeAll={() => setTab("mods")}
+                  >
+                    <ModRail />
+                    <ModRows list={featuredMods.slice(0, 6)} />
+                  </Shelf>
+                )}
+              </>
             )}
           </div>
         </GridInner>
@@ -273,7 +318,8 @@ export function AppDetail({ app }: { app: App }) {
   const storePath = useStorePath();
   const t = useT();
   const shots = appScreenshots(app);
-  const isDesktopApp = app.id === "t3" || app.id === "opencode";
+  const isDesktopApp =
+    !app.url && storeApps.some((entry) => entry.id === app.id);
 
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
