@@ -81,12 +81,14 @@ vi.mock("./upload-recording-media.js", () => ({
 }));
 
 vi.mock("./video-remux.js", () => ({
-  isFfmpegAvailable: () => true,
+  isFfmpegAvailable: vi.fn(() => true),
   resolveFfmpegCommand: () => "ffmpeg",
   withRemuxSlot: (...args: unknown[]) => mockWithRemuxSlot(...args),
 }));
 
+import { clearAudioLevelRepairPending } from "./audio-level-repair-state.js";
 import { ensureRecordingAudioLevel } from "./audio-level.js";
+import { isFfmpegAvailable } from "./video-remux.js";
 
 describe("ensureRecordingAudioLevel", () => {
   beforeEach(() => {
@@ -146,7 +148,7 @@ describe("ensureRecordingAudioLevel", () => {
     );
   });
 
-  it("records the leveled file for Builder compression", async () => {
+  function prepareBoost() {
     mockFetchProviderBytes.mockResolvedValue({
       ok: true,
       bytes: new Uint8Array([1, 2, 3]),
@@ -162,7 +164,29 @@ describe("ensureRecordingAudioLevel", () => {
       provider: "builder",
       id: "asset-1",
     });
+  }
 
+  it("keeps the repair pending until a retry with ffmpeg succeeds", async () => {
+    const request = { recordingId: "rec-1", ownerEmail: "owner@example.test" };
+    vi.mocked(isFfmpegAvailable).mockReturnValueOnce(false);
+    await expect(ensureRecordingAudioLevel(request)).resolves.toMatchObject({
+      status: "skipped-no-ffmpeg",
+      changed: false,
+    });
+    expect(mockFetchProviderBytes).not.toHaveBeenCalled();
+    expect(clearAudioLevelRepairPending).not.toHaveBeenCalled();
+
+    prepareBoost();
+    await expect(ensureRecordingAudioLevel(request)).resolves.toMatchObject({
+      status: "boosted",
+      changed: true,
+    });
+    expect(clearAudioLevelRepairPending).toHaveBeenCalledTimes(1);
+    expect(clearAudioLevelRepairPending).toHaveBeenCalledWith("rec-1");
+  });
+
+  it("records the leveled file for Builder compression", async () => {
+    prepareBoost();
     const result = await ensureRecordingAudioLevel({
       recordingId: "rec-1",
       ownerEmail: "owner@example.test",

@@ -101,6 +101,7 @@ export type AudioLevelStatus =
 /** Statuses a later attempt can fix (network, storage, a busy ffmpeg). */
 export const RETRYABLE_AUDIO_LEVEL_STATUSES: ReadonlySet<AudioLevelStatus> =
   new Set<AudioLevelStatus>([
+    "skipped-no-ffmpeg",
     "skipped-fetch-failed",
     "skipped-measure-failed",
     "skipped-boost-failed",
