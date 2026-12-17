@@ -72,10 +72,7 @@
             "schema": {
               "type": "string",
               "pattern": "^(nightly/)?[A-Za-z0-9._ -]+$",
-              "examples": [
-                "latest-mac.yml",
-                "nightly/latest-mac.yml"
-              ]
+              "examples": ["latest-mac.yml", "nightly/latest-mac.yml"]
             }
           }
         ],
