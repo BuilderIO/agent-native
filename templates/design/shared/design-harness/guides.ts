@@ -14,4 +14,4 @@ export const designGuides = {
 } satisfies Record<DesignGuideId, string>;
 
 export const renderReview =
-  "Inspect the saved screen via take-design-screenshot. Compare the render with the outline, verify the data and exercise the primary interaction. Inspect clipping and repairHints. If ok is false, report the verification gap. Otherwise fix confirmed defects with scoped edit-design changes and recheck at the same dimensions. Never equate a saved file with a clean render.";
+  "Inspect the saved screen via take-design-screenshot. Compare the render with the outline, verify the data and exercise the primary interaction. Inspect clipping and repairHints. If ok is false, report the verification gap. Otherwise fix confirmed defects with scoped edit-design changes and recheck at the same dimensions. Look at every screenshot and fix what is wrong before finishing. Never equate a saved file with a clean render, and never claim controls, audio or interactions were tested unless something exercised them; say untested rather than installing test tools.";

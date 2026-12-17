@@ -15,32 +15,27 @@ const jaJP = {
     save: "保存して開き直す",
     saveBody:
       "⌘S を押し、フォルダを選んで保存します。キャンセルしたら再度 ⌘S を押します。ファイルを閉じ、File → Open で図形を確認します。",
-    modTitle: "モッドでアプリをカスタマイズ",
-    modIntro:
-      "Mod はアプリ自体を変更します。T3 Code でログインせずに Squarer controls を試しましょう。",
-    review: "変更を確認",
-    reviewBody:
-      "Mod Store で Refresh を選び、Squarer controls の横の Get を選びます。View code で変更されるスタイルを確認します。",
-    preview: "プレビューをビルド",
-    previewBody:
-      "Build preview を選びます。初回は pnpm と約 6 GB の空き容量が必要な場合があります。キャンセルした場合は確認画面から再試行できます。New thread の角が少し四角くなります。",
-    keep: "保持または取り消し",
-    keepBody:
-      "Keep を選び、My Apps から T3 Code を開き直します。元の表示に戻すには Mods で Roll back を選んで確定します。",
-    custom: "自分の Mod を作る",
-    customBody:
-      "対応アプリで Make your own mod を選び、変更内容を入力します。送信前に Connect AI で接続します。ツールが不足している場合はプロバイダーの手順でインストールし、Retry を選びます。保持する前に変更を確認してください。",
   },
   store: {
     storeName: "ストア",
     discover: "見つける",
     appsAndMods: "アプリと Mod",
+    openInApp: "アプリで開く",
+    openInAgentNative: "Agent-Native で開く",
     seeAllMods: "すべての Mod を見る",
     seeAll: "すべて表示",
     featured: "注目のアプリ",
     creative: "クリエイティブツール",
     communication: "コミュニケーション",
-    data: "データ分析",
+    data: "データと図表",
+    media: "音声と動画",
+    popularMods: "人気のMod",
+    searchMods: "Modを検索",
+    viewMod: "Modを見る",
+    sort: "並べ替え",
+    category: "カテゴリ",
+    stars: "GitHubスター数",
+    name: "名前",
     productivity: "仕事効率化",
     develop: "開発ツール",
     modsShelf: "無料のMod",
@@ -93,9 +88,15 @@ const jaJP = {
     cornersMod: "ボタンや入力欄の角を四角くします。",
     scrollMod: "スクロールバーをつかみやすくします。",
     summaries: {
-      mail: "受信トレイを整理し、スレッドの要約や返信の下書きを作成。",
-      calendar: "会議を予定し、作業に集中する時間を確保。",
-      chat: "チャンネルをフォローしてスレッドで返信。",
+      appflowy: "ノートとデータベースでプロジェクトを計画。",
+      dbeaver: "データベースを検索してテーブルを確認。",
+      posthog: "PostHogのダッシュボードを表示。",
+      plannotator: "計画に注釈を付けて変更をレビュー。",
+      hyperframes: "HTMLで作ったアニメーションをプレビュー。",
+      clips: "画面を録画して手順を共有。",
+      design: "無限のキャンバスでアプリを作成。",
+      mail: "いつもの Gmail でメールを読んで返信できます。",
+      calendar: "お使いの Google カレンダーと同期できます。",
       "super-productivity": "タスクを計画し、作業時間を記録。",
       readest: "電子書籍を読み、ハイライトやメモを追加。",
       marimo: "リアクティブな Python ノートブックでデータを分析。",
@@ -750,19 +751,19 @@ const jaJP = {
     launchApps: {
       mail: {
         name: "メール",
-        description: "メールを読み、整理し、返信できます。",
+        description: "いつもの Gmail でメールを読んで返信できます。",
       },
       calendar: {
         name: "カレンダー",
-        description: "週の予定を立て、会議を設定できます。",
+        description: "お使いの Google カレンダーと同期できます。",
       },
       content: {
         name: "ドキュメント",
-        description: "共有ドキュメントを作成して整理できます。",
+        description: "Notion ワークスペースのページを同期できます。",
       },
       "team-chat": {
         name: "チームチャット",
-        description: "チャンネルやスレッドでチームと会話できます。",
+        description: "チームの Slack ワークスペースに接続できます。",
       },
       design: {
         name: "デザイン",
@@ -2386,6 +2387,7 @@ const jaJP = {
     },
   },
   downloadPage: {
+    getNotified: "通知を受け取る",
     title: "Agent-Native をダウンロード",
     body: "Appleシリコン搭載のMacで利用できます。Windows版またはLinux版のリリース通知を受け取るには、下のウェイティングリストに登録してください。",
     bodyWithIntel:

@@ -15,32 +15,27 @@ const deDE = {
     save: "Speichern und erneut öffnen",
     saveBody:
       "Drücke ⌘S, wähle einen Ordner und bestätige mit Speichern. Nach einem Abbruch drücke erneut ⌘S. Schließe die Datei und prüfe deine Zeichnung über File → Open.",
-    modTitle: "Eine App mit Mods anpassen",
-    modIntro:
-      "Ein Mod verändert die App selbst. Teste Squarer controls in T3 Code ohne Anmeldung.",
-    review: "Änderung prüfen",
-    reviewBody:
-      "Wähle im Mod Store zuerst Refresh und dann Get neben Squarer controls. Unter View code siehst du die betroffenen Stile.",
-    preview: "Vorschau erstellen",
-    previewBody:
-      "Wähle Build preview. Der erste Build benötigt eventuell pnpm und etwa 6 GB freien Speicher. Nach einem Abbruch kannst du es in der Prüfung erneut versuchen. Die Ecken von New thread sind jetzt weniger rund.",
-    keep: "Behalten oder zurücksetzen",
-    keepBody:
-      "Wähle Keep und öffne T3 Code erneut über My Apps. Um das frühere Aussehen wiederherzustellen, wähle unter Mods die Option Roll back und bestätige.",
-    custom: "Eigenen Mod erstellen",
-    customBody:
-      "Wähle in einer unterstützten App Make your own mod und beschreibe die Änderung. Verbinde vor dem Senden die KI über Connect AI. Fehlt ein Werkzeug, folge der Installationsanleitung des Anbieters und wähle Retry. Prüfe die Änderungen vor dem Übernehmen.",
   },
   store: {
     storeName: "Store",
     discover: "Entdecken",
     appsAndMods: "Apps und Mods",
+    openInApp: "In der App öffnen",
+    openInAgentNative: "In Agent-Native öffnen",
     seeAllMods: "Alle Mods ansehen",
     seeAll: "Alle anzeigen",
     featured: "Empfohlene Apps",
     creative: "Kreativtools",
     communication: "Kommunikation",
-    data: "Daten und Analysen",
+    data: "Daten und Diagramme",
+    media: "Audio und Video",
+    popularMods: "Beliebte Mods",
+    searchMods: "Mods suchen",
+    viewMod: "Mod ansehen",
+    sort: "Sortieren nach",
+    category: "Kategorie",
+    stars: "GitHub-Sterne",
+    name: "Name",
     productivity: "Produktivität",
     develop: "Entwicklertools",
     modsShelf: "Kostenlose Mods",
@@ -94,9 +89,15 @@ const deDE = {
     cornersMod: "Weniger abgerundete Schaltflächen und Felder.",
     scrollMod: "Scrollleisten leichter greifen.",
     summaries: {
-      mail: "Sortiere E-Mails, fasse Unterhaltungen zusammen und entwirf Antworten.",
-      calendar: "Plane Termine und finde Zeit für konzentriertes Arbeiten.",
-      chat: "Folge Kanälen und antworte in Threads.",
+      appflowy: "Plane Projekte mit Notizen und Datenbanken.",
+      dbeaver: "Frage Datenbanken ab und prüfe Tabellen.",
+      posthog: "Erkunde Dashboards aus deinem PostHog-Projekt.",
+      plannotator: "Kommentiere Pläne und prüfe Änderungen.",
+      hyperframes: "Zeige mit HTML erstellte Animationen an.",
+      clips: "Nimm deinen Bildschirm auf und teile eine Anleitung.",
+      design: "Erstelle Apps auf einer unendlichen Leinwand.",
+      mail: "Lies und beantworte E-Mails in deinem Gmail-Postfach.",
+      calendar: "Synchronisiere deinen bestehenden Google Kalender.",
       "super-productivity": "Plane Aufgaben und erfasse deine Zeit.",
       readest: "Lies E-Books, markiere Textstellen und mache Notizen.",
       marimo: "Untersuche Daten in einem reaktiven Python-Notebook.",
@@ -760,19 +761,19 @@ const deDE = {
     launchApps: {
       mail: {
         name: "Mail",
-        description: "E-Mails lesen, organisieren und beantworten.",
+        description: "Lies und beantworte E-Mails in deinem Gmail-Postfach.",
       },
       calendar: {
         name: "Kalender",
-        description: "Die Woche planen und Termine vereinbaren.",
+        description: "Synchronisiere deinen bestehenden Google Kalender.",
       },
       content: {
         name: "Dokumente",
-        description: "Gemeinsame Dokumente schreiben und organisieren.",
+        description: "Synchronisiere Seiten aus deinem Notion-Workspace.",
       },
       "team-chat": {
         name: "Teamchat",
-        description: "Teamgespräche in Kanälen und Threads führen.",
+        description: "Verbinde den Slack-Workspace deines Teams.",
       },
       design: {
         name: "Design",
@@ -2422,6 +2423,7 @@ const deDE = {
     },
   },
   downloadPage: {
+    getNotified: "Benachrichtigen lassen",
     title: "Agent-Native herunterladen",
     body: "Verfügbar für Macs mit Apple Chip. Trag dich unten für Windows oder Linux ein, um zum Start eine E-Mail zu erhalten.",
     bodyWithIntel:

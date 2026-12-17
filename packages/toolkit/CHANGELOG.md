@@ -1,5 +1,31 @@
 # @agent-native/toolkit
 
+## 0.245.0
+
+### Minor Changes
+
+- 0d06a35: Add the House app toolkit under `@agent-native/toolkit/app/house/*`: mods, custom views, demo mode, inline embeds, draft style, account navigation, weekday choice, schedule labels, taxonomy, change proposals, bot helpers, the mod store, the scoped House stylesheet, and the House settings sections.
+
+  Also add the drag gesture, fluid gesture physics, pointer-down prefetch and haptics hooks.
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [0d06a35]
+- Updated dependencies
+  - @agent-native/design-system@0.245.0
+  - @agent-native/agentkit@0.245.0
+
+## 0.244.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- ceb29db: Background checks that only watch for a change stop polling while the sync stream is connected. The navigate-command check now follows its app-state event instead of reading every 15 seconds, and a new `useSyncStreamConnected()` hook tells other loops when they can do the same. The multi-tab chat checks agent-team runs every 3 seconds only while a chat or sub-agent is running, and once a minute otherwise.
+- Updated dependencies
+  - @agent-native/agentkit@0.244.0
+  - @agent-native/design-system@0.244.0
+
 ## 0.243.0
 
 ### Minor Changes
@@ -2148,21 +2174,5 @@
 
 - Release all public npm packages with a patch version bump.
 - 58d9dc3: Allow callers to keep the AI presence avatar display-only.
-
-## 0.19.4
-
-### Patch Changes
-
-- e29fee8: Add a shared hook for browser-persisted sidebar collapse preferences.
-- cef8c06: Route Clips' shadcn UI primitives through the shared Toolkit while preserving its intentional line-tab variant.
-- Release all public npm packages with a patch version bump.
-- 73c36ce: Preserve non-overlapping local edits when a newer authoritative rich-document revision arrives, and report overlapping changes without replacing the local draft.
-
-## 0.19.3
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- 760d108: Add an opt-in DataGrid edge affordance that reveals horizontally scrollable content without replacing the native scroll surface.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

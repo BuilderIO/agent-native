@@ -21,6 +21,10 @@ export {
   bumpChangeVersion,
 } from "../use-change-version.js";
 export {
+  isSyncStreamConnected,
+  useSyncStreamConnected,
+} from "../sync-stream-state.js";
+export {
   useDemoModeStatus,
   type DemoModeStatus,
 } from "../use-demo-mode-status.js";

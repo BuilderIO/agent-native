@@ -15,32 +15,27 @@ const hiIN = {
     save: "सहेजें और फिर खोलें",
     saveBody:
       "⌘S दबाएँ, फ़ोल्डर चुनें और Save दबाएँ। रद्द करने पर फिर से ⌘S दबाएँ। फ़ाइल बंद करें और File → Open से अपना चित्र जाँचें।",
-    modTitle: "मॉड से ऐप को अपना बनाएँ",
-    modIntro:
-      "मॉड ऐप को ही बदलता है। बिना साइन इन किए T3 Code में Squarer controls आज़माएँ।",
-    review: "बदलाव जाँचें",
-    reviewBody:
-      "Mod Store में Refresh चुनें और फिर Squarer controls के पास Get चुनें। View code से देखें कि किन शैलियों में बदलाव होगा।",
-    preview: "पूर्वावलोकन बनाएँ",
-    previewBody:
-      "Build preview चुनें। पहली बार pnpm और लगभग 6 GB खाली जगह की ज़रूरत हो सकती है। रद्द करने पर समीक्षा में लौटकर फिर कोशिश करें। New thread के कोने अब कम गोल हैं।",
-    keep: "रखें या वापस लें",
-    keepBody:
-      "Keep चुनें और My Apps से T3 Code फिर खोलें। पहले जैसा रूप पाने के लिए Mods में Roll back चुनकर पुष्टि करें।",
-    custom: "अपना मॉड बनाएँ",
-    customBody:
-      "समर्थित ऐप में Make your own mod चुनें और बदलाव बताएँ। भेजने से पहले Connect AI से जुड़ें। कोई टूल न मिले तो प्रदाता के निर्देशों से इंस्टॉल करें और Retry चुनें। बदलाव रखने से पहले उन्हें जाँचें।",
   },
   store: {
     storeName: "स्टोर",
     discover: "खोजें",
     appsAndMods: "ऐप और मॉड",
+    openInApp: "ऐप में खोलें",
+    openInAgentNative: "Agent-Native में खोलें",
     seeAllMods: "सभी मॉड देखें",
     seeAll: "सभी देखें",
     featured: "चुनिंदा ऐप्स",
     creative: "रचनात्मक टूल",
     communication: "संचार",
-    data: "डेटा और विश्लेषण",
+    data: "डेटा और आरेख",
+    media: "ऑडियो और वीडियो",
+    popularMods: "लोकप्रिय मॉड",
+    searchMods: "मॉड खोजें",
+    viewMod: "मॉड देखें",
+    sort: "क्रम बदलें",
+    category: "श्रेणी",
+    stars: "GitHub स्टार",
+    name: "नाम",
     productivity: "उत्पादकता",
     develop: "डेवलपर टूल",
     modsShelf: "मुफ़्त मॉड",
@@ -93,9 +88,15 @@ const hiIN = {
     cornersMod: "बटन और फ़ील्ड के कोने कम गोल करें।",
     scrollMod: "स्क्रोलबार आसानी से पकड़ें।",
     summaries: {
-      mail: "इनबॉक्स व्यवस्थित करें, बातचीत का सार देखें और जवाब लिखें।",
-      calendar: "मीटिंग तय करें और ध्यान से काम करने के लिए समय निकालें।",
-      chat: "चैनल फ़ॉलो करें और थ्रेड में जवाब दें।",
+      appflowy: "नोट और डेटाबेस के साथ प्रोजेक्ट की योजना बनाएँ।",
+      dbeaver: "डेटाबेस में क्वेरी करें और टेबल देखें।",
+      posthog: "अपने PostHog प्रोजेक्ट के डैशबोर्ड देखें।",
+      plannotator: "योजनाओं पर टिप्पणी करें और बदलावों की समीक्षा करें।",
+      hyperframes: "HTML से बने मोशन ग्राफ़िक्स देखें।",
+      clips: "स्क्रीन रिकॉर्ड करें और ट्यूटोरियल शेयर करें।",
+      design: "अनंत कैनवास पर ऐप बनाएँ।",
+      mail: "अपने मौजूदा Gmail इनबॉक्स में ईमेल पढ़ें और जवाब दें।",
+      calendar: "अपने मौजूदा Google Calendar से सिंक करें।",
       "super-productivity": "काम की योजना बनाएँ और समय का हिसाब रखें।",
       readest: "ई-बुक पढ़ें, अंश हाइलाइट करें और नोट बनाएँ।",
       marimo: "रिऐक्टिव Python नोटबुक में डेटा देखें।",
@@ -749,19 +750,19 @@ const hiIN = {
     launchApps: {
       mail: {
         name: "मेल",
-        description: "ईमेल पढ़ें, व्यवस्थित करें और जवाब दें।",
+        description: "अपने मौजूदा Gmail इनबॉक्स में ईमेल पढ़ें और जवाब दें।",
       },
       calendar: {
         name: "कैलेंडर",
-        description: "अपने हफ़्ते की योजना बनाएँ और मीटिंग तय करें।",
+        description: "अपने मौजूदा Google Calendar से सिंक करें।",
       },
       content: {
         name: "दस्तावेज़",
-        description: "साझा दस्तावेज़ लिखें और व्यवस्थित करें।",
+        description: "अपने Notion वर्कस्पेस के पेज सिंक करें।",
       },
       "team-chat": {
         name: "टीम चैट",
-        description: "चैनलों और थ्रेड में टीम से बातचीत करें।",
+        description: "अपनी टीम का Slack वर्कस्पेस कनेक्ट करें।",
       },
       design: {
         name: "डिज़ाइन",
@@ -2369,6 +2370,7 @@ const hiIN = {
     },
   },
   downloadPage: {
+    getNotified: "सूचना पाएँ",
     title: "Agent-Native डाउनलोड करें",
     body: "Apple सिलिकॉन वाले Mac के लिए उपलब्ध है। Windows या Linux का वर्शन तैयार होने पर ईमेल पाने के लिए नीचे वेटलिस्ट में शामिल हों।",
     bodyWithIntel:

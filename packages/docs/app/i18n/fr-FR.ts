@@ -15,32 +15,27 @@ const frFR = {
     save: "Enregistrer et rouvrir",
     saveBody:
       "Appuyez sur ⌘S, choisissez un dossier puis confirmez avec Enregistrer. Si vous annulez, répétez ⌘S. Fermez le fichier et vérifiez votre dessin avec File → Open.",
-    modTitle: "Personnaliser une app avec des mods",
-    modIntro:
-      "Un mod transforme l’application elle-même. Essayez Squarer controls dans T3 Code sans vous connecter.",
-    review: "Vérifier le changement",
-    reviewBody:
-      "Dans Mod Store, cliquez sur Refresh puis sur Get à côté de Squarer controls. Ouvrez View code pour voir les styles concernés.",
-    preview: "Créer un aperçu",
-    previewBody:
-      "Choisissez Build preview. La première compilation peut nécessiter pnpm et environ 6 Go libres. En cas d’annulation, revenez à la vérification et réessayez. Les coins de New thread sont moins arrondis.",
-    keep: "Conserver ou annuler",
-    keepBody:
-      "Choisissez Keep puis rouvrez T3 Code depuis My Apps. Pour rétablir l’apparence précédente, ouvrez Mods, sélectionnez Roll back et confirmez.",
-    custom: "Créer votre mod",
-    customBody:
-      "Dans une application compatible, choisissez Make your own mod et décrivez le changement. Utilisez Connect AI avant l’envoi. Si un outil manque, suivez les instructions du fournisseur puis cliquez sur Retry. Vérifiez les modifications avant de les conserver.",
   },
   store: {
     storeName: "Boutique",
     discover: "Découvrir",
     appsAndMods: "Applications et mods",
+    openInApp: "Ouvrir dans l’application",
+    openInAgentNative: "Ouvrir dans Agent-Native",
     seeAllMods: "Voir tous les mods",
     seeAll: "Tout voir",
     featured: "Apps en vedette",
     creative: "Création",
     communication: "Communication",
-    data: "Données et analyses",
+    data: "Données et diagrammes",
+    media: "Audio et vidéo",
+    popularMods: "Mods populaires",
+    searchMods: "Rechercher des mods",
+    viewMod: "Voir le mod",
+    sort: "Trier par",
+    category: "Catégorie",
+    stars: "Étoiles GitHub",
+    name: "Nom",
     productivity: "Productivité",
     develop: "Développement",
     modsShelf: "Mods gratuits",
@@ -95,10 +90,15 @@ const frFR = {
     cornersMod: "Réduisez l’arrondi des boutons et des champs.",
     scrollMod: "Saisissez plus facilement les barres de défilement.",
     summaries: {
-      mail: "Triez vos e-mails, résumez les échanges et préparez vos réponses.",
-      calendar:
-        "Organisez vos réunions et réservez du temps pour vous concentrer.",
-      chat: "Suivez les canaux et répondez dans les fils de discussion.",
+      appflowy: "Planifiez vos projets avec des notes et des bases de données.",
+      dbeaver: "Interrogez des bases de données et examinez des tables.",
+      posthog: "Explorez les tableaux de bord de votre projet PostHog.",
+      plannotator: "Annotez des plans et examinez les modifications.",
+      hyperframes: "Prévisualisez des animations créées en HTML.",
+      clips: "Enregistrez votre écran et partagez un tutoriel.",
+      design: "Créez des apps sur un canevas infini.",
+      mail: "Lisez vos messages et répondez depuis votre boîte Gmail.",
+      calendar: "Synchronisez votre agenda Google existant.",
       "super-productivity": "Planifiez vos tâches et suivez le temps passé.",
       readest: "Lisez des livres numériques, surlignez et prenez des notes.",
       marimo: "Explorez vos données dans un notebook Python réactif.",
@@ -765,20 +765,19 @@ const frFR = {
     launchApps: {
       mail: {
         name: "Messagerie",
-        description: "Lisez, classez et traitez vos e-mails.",
+        description: "Lisez vos messages et répondez depuis votre boîte Gmail.",
       },
       calendar: {
         name: "Agenda",
-        description: "Planifiez votre semaine et vos réunions.",
+        description: "Synchronisez votre agenda Google existant.",
       },
       content: {
         name: "Documents",
-        description: "Rédigez et organisez des documents partagés.",
+        description: "Synchronisez les pages de votre espace Notion.",
       },
       "team-chat": {
         name: "Chat d’équipe",
-        description:
-          "Échangez en équipe dans des canaux et des fils de discussion.",
+        description: "Connectez l’espace Slack de votre équipe.",
       },
       design: {
         name: "Design",
@@ -2433,6 +2432,7 @@ const frFR = {
     },
   },
   downloadPage: {
+    getNotified: "Me prévenir",
     title: "Télécharger Agent-Native",
     body: "Disponible sur Mac avec puce Apple. Inscrivez-vous ci-dessous pour recevoir un e-mail dès la sortie de la version Windows ou Linux.",
     bodyWithIntel:

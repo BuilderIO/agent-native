@@ -1,6 +1,14 @@
 import { createRequire } from "node:module";
 
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterAll,
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 function must<T>(value: T | null | undefined, message = "Expected a value"): T {
   if (value === null || value === undefined) throw new Error(message);
@@ -142,16 +150,22 @@ async function needsNow(bytes: number) {
   return needsAllowanceApproval(read.budget, bytes);
 }
 
+const pglite = await PGlite.create("memory://");
+for (const statement of [
+  ...BIGQUERY_AGENT_BUDGET_MIGRATION_SQL,
+  ...BIGQUERY_AGENT_CREDENTIAL_FINGERPRINT_MIGRATION_SQL,
+]) {
+  await pglite.exec(statement);
+}
+
 beforeEach(async () => {
   vi.useFakeTimers({ toFake: ["Date"] });
   vi.setSystemTime(NOON);
-  database.client = await PGlite.create("memory://");
-  for (const statement of [
-    ...BIGQUERY_AGENT_BUDGET_MIGRATION_SQL,
-    ...BIGQUERY_AGENT_CREDENTIAL_FINGERPRINT_MIGRATION_SQL,
-  ]) {
-    await database.client.exec(statement);
-  }
+  // A fresh PGlite per test cost ~3.5s each on CI; these tables are all the spec touches.
+  await pglite.exec(
+    `TRUNCATE analytics_bigquery_agent_jobs, analytics_bigquery_agent_budget_locks, analytics_bigquery_agent_allowance_approvals, analytics_bigquery_agent_executions`,
+  );
+  database.client = pglite;
   orgSettings.clear();
   approval.value = undefined;
   approval.askedAt = undefined;
@@ -167,8 +181,11 @@ beforeEach(async () => {
 afterEach(async () => {
   vi.unstubAllGlobals();
   vi.useRealTimers();
-  await database.client?.close();
   database.client = null;
+});
+
+afterAll(async () => {
+  await pglite.close();
 });
 
 describe("asking past the no-ask allowance", () => {

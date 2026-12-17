@@ -13,32 +13,27 @@ const enUS = {
     save: "Save and reopen",
     saveBody:
       "Press ⌘S, choose a folder and confirm Save. If you cancel, press ⌘S again. Close the file and use File → Open to check your drawing.",
-    modTitle: "Customize an app with mods",
-    modIntro:
-      "A mod changes the app itself. Try Squarer controls in T3 Code without signing in.",
-    review: "Review the change",
-    reviewBody:
-      "In Mod Store, choose Refresh, then Get beside Squarer controls. Open View code to see which styles will change.",
-    preview: "Build a preview",
-    previewBody:
-      "Choose Build preview. The first build may need pnpm and about 6 GB of free space. If you cancel, return to the review and try again. Look for tighter corners on New thread.",
-    keep: "Keep or undo",
-    keepBody:
-      "Choose Keep and reopen T3 Code from My Apps. To restore the previous look, open Mods, select Roll back and confirm.",
-    custom: "Make your own mod",
-    customBody:
-      "In a supported app, choose Make your own mod and describe a change. Connect AI before sending. If a tool is missing, follow the provider’s installation instructions and choose Retry. Review the changes before you keep them.",
   },
   store: {
     storeName: "Store",
     discover: "Discover",
     appsAndMods: "Apps and mods",
+    openInApp: "Open in app",
+    openInAgentNative: "Open in Agent-Native",
     seeAllMods: "See all mods",
     seeAll: "See all",
     featured: "Featured apps",
     creative: "Creative tools",
     communication: "Communication",
-    data: "Data & analytics",
+    data: "Data and diagrams",
+    media: "Audio and video",
+    popularMods: "Popular mods",
+    searchMods: "Search mods",
+    viewMod: "View mod",
+    sort: "Sort by",
+    category: "Category",
+    stars: "GitHub stars",
+    name: "Name",
     productivity: "Productivity",
     develop: "Developer tools",
     modsShelf: "Free mods",
@@ -91,9 +86,15 @@ const enUS = {
     cornersMod: "Give buttons and fields sharper corners.",
     scrollMod: "Make scrollbars easier to grab.",
     summaries: {
-      mail: "Sort your inbox, summarize threads and draft replies.",
-      calendar: "Plan meetings and find time for focused work.",
-      chat: "Follow channels and reply in threads.",
+      appflowy: "Plan projects with notes and databases.",
+      dbeaver: "Query databases and inspect tables.",
+      posthog: "Explore dashboards from your PostHog project.",
+      plannotator: "Annotate plans and review changes.",
+      hyperframes: "Preview motion graphics built with HTML.",
+      clips: "Record your screen and share a walkthrough.",
+      design: "Build apps on an infinite canvas.",
+      mail: "Read and reply from your existing Gmail inbox.",
+      calendar: "Sync with your existing Google Calendar.",
       "super-productivity": "Plan tasks and track your time.",
       readest: "Read ebooks, highlight passages and take notes.",
       marimo: "Explore data in a reactive Python notebook.",
@@ -752,19 +753,19 @@ const enUS = {
     launchApps: {
       mail: {
         name: "Mail",
-        description: "Read, organize, and reply to email.",
+        description: "Read and reply from your existing Gmail inbox.",
       },
       calendar: {
         name: "Calendar",
-        description: "Plan your week and schedule meetings.",
+        description: "Sync with your existing Google Calendar.",
       },
       content: {
         name: "Docs",
-        description: "Write and organize shared documents.",
+        description: "Sync pages from your Notion workspace.",
       },
       "team-chat": {
         name: "Team Chat",
-        description: "Keep team conversations in channels and threads.",
+        description: "Connect your team’s Slack workspace.",
       },
       design: {
         name: "Design",
@@ -2380,6 +2381,7 @@ const enUS = {
     },
   },
   downloadPage: {
+    getNotified: "Get notified",
     title: "Download Agent-Native",
     body: "Available for Mac with Apple silicon. Join the Windows or Linux waitlist below to get an email when your version is ready.",
     bodyWithIntel:

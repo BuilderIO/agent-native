@@ -4517,27 +4517,33 @@ export const editorChromeBridgeScript: string = `"use strict";
         document.head.children,
         function(node) {
           var key = node.outerHTML;
-          present[key] = (present[key] || 0) + 1;
+          (present[key] || (present[key] = [])).push(node);
         }
       );
-      var anchor = document.head.firstChild;
+      var cursor = null;
       Array.prototype.slice.call(next.children).forEach(function(node) {
         var key = node.outerHTML;
-        if (present[key]) {
-          present[key] -= 1;
+        var match = present[key] && present[key].shift();
+        if (match) {
+          cursor = match;
           return;
         }
         var signature = previousSourceHtml === null ? headNodeSignature(node) : "";
         if (signature) {
           var existing = findHeadNodeBySignature(signature);
           if (existing) {
-            var nextAnchor = existing.nextSibling;
-            document.head.replaceChild(document.importNode(node, true), existing);
-            if (anchor === existing) anchor = nextAnchor;
+            var replacement = document.importNode(node, true);
+            document.head.replaceChild(replacement, existing);
+            cursor = replacement;
             return;
           }
         }
-        document.head.insertBefore(document.importNode(node, true), anchor);
+        var inserted = document.importNode(node, true);
+        document.head.insertBefore(
+          inserted,
+          cursor ? cursor.nextSibling : document.head.firstChild
+        );
+        cursor = inserted;
       });
       scheduleScreenRootStyleSnapshot();
     }

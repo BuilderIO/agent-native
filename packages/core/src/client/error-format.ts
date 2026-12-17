@@ -14,6 +14,7 @@ import {
   isContextOverflowMessage,
   isProviderTokenRateLimitMessage,
   isRejectedRequestErrorCode,
+  isStudioLimitMessage,
   PROVIDER_TRANSIENT_REJECTION_ERROR_CODE,
 } from "../agent/engine/error-detail.js";
 import {
@@ -158,15 +159,9 @@ export interface NormalizedChatError {
   details?: string;
 }
 
-// A 429 body can arrive coded as plain `rate_limited` (the status fallback),
-// so the Studio cap is recognised by its server-authored text as well.
-const STUDIO_LIMIT_PATTERN =
-  /^(Daily credit limit reached\.|This workspace's monthly credit limit is reached\.)/;
-
 function isServerChosenVisitorMessage(text: string): boolean {
   return (
-    text === GATEWAY_UNAVAILABLE_VISITOR_MESSAGE ||
-    STUDIO_LIMIT_PATTERN.test(text)
+    text === GATEWAY_UNAVAILABLE_VISITOR_MESSAGE || isStudioLimitMessage(text)
   );
 }
 

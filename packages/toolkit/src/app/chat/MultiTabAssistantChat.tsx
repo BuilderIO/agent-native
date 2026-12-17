@@ -793,6 +793,8 @@ function chatTabStatusFromAgentTeamStatus(
 
 const STALE_THREAD_THRESHOLD_MS = 12 * 60 * 60 * 1000;
 const DEFAULT_AGENT_TEAM_POLL_MS = 3000;
+// Sub-agents are only spawned by a running chat, so an idle tab checks rarely.
+const IDLE_AGENT_TEAM_POLL_MS = 60_000;
 const DEFAULT_THREAD_URL_PARAM = "thread";
 const MODEL_CATALOG_RETRY_DELAYS_MS = [250, 1_000] as const;
 const THREAD_URL_CHANGED_EVENT = "agent-chat:url-thread-changed";
@@ -1021,7 +1023,7 @@ export type MultiTabAssistantChatProps = Omit<
   composerAutoFocus?: boolean;
   /** @deprecated Scope context is now rendered in the composer. */
   showScopeBadge?: boolean;
-  /** Cadence for hydrating agent-team sub-agent tab status. Default: 3000. */
+  /** Cadence for hydrating agent-team sub-agent tab status while a chat or sub-agent runs. Default: 3000. */
   agentTeamPollMs?: number;
   /** Reports the exact model engine selected for the active thread. */
   onActiveModelEngineChange?: (engine: ModelEngineConfig | null) => void;
@@ -2305,7 +2307,17 @@ export function MultiTabAssistantChat({
     }
   }, [isLoading, openTabIds, activeThreadId, createThread, writeThreadUrl]);
 
-  usePollLoop(
+  const agentTeamActive =
+    runningThreads.size > 0 ||
+    Object.values(subAgentStatuses).some(isActiveAgentTeamStatus);
+  const agentTeamActiveRef = useRef(agentTeamActive);
+  agentTeamActiveRef.current = agentTeamActive;
+  const agentTeamPollInterval = useCallback(
+    () =>
+      agentTeamActiveRef.current ? agentTeamPollMs : IDLE_AGENT_TEAM_POLL_MS,
+    [agentTeamPollMs],
+  );
+  const agentTeamPoll = usePollLoop(
     async (signal) => {
       const runsUrl = `${apiUrl.replace(/\/$/, "")}/runs/list?goalId=agent-team`;
       try {
@@ -2397,8 +2409,19 @@ export function MultiTabAssistantChat({
         // Best effort: task cards and manual history still work if this poll fails.
       }
     },
-    { intervalMs: agentTeamPollMs, pauseWhenHidden: true },
+    {
+      intervalMs: agentTeamPollInterval,
+      // The idle interval would otherwise stretch the timeout to four minutes,
+      // holding back the first fast poll after a chat starts.
+      timeoutMs: Math.max(10_000, agentTeamPollMs * 4),
+      pauseWhenHidden: true,
+    },
   );
+  const pollAgentTeamNow = useRef(agentTeamPoll.pollNow);
+  pollAgentTeamNow.current = agentTeamPoll.pollNow;
+  useEffect(() => {
+    if (agentTeamActive) pollAgentTeamNow.current();
+  }, [agentTeamActive]);
 
   // Focus the composer when the user switches tabs.
   useEffect(() => {

@@ -211,7 +211,7 @@ export async function runFusionAgent(
   return result;
 }
 
-async function markRunFinished(designId: string): Promise<void> {
+export async function markRunFinished(designId: string): Promise<void> {
   const at = new Date().toISOString();
   try {
     await mutateDesignData({

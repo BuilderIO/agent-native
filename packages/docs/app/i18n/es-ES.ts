@@ -15,32 +15,27 @@ const esES = {
     save: "Guarda y vuelve a abrir",
     saveBody:
       "Pulsa ⌘S, elige una carpeta y confirma con Guardar. Si cancelas, vuelve a pulsar ⌘S. Cierra el archivo y comprueba el dibujo con File → Open.",
-    modTitle: "Personaliza una app con mods",
-    modIntro:
-      "Un mod modifica la propia aplicación. Prueba Squarer controls en T3 Code sin iniciar sesión.",
-    review: "Revisa el cambio",
-    reviewBody:
-      "En Mod Store, pulsa Refresh y luego Get junto a Squarer controls. Abre View code para ver qué estilos cambiarán.",
-    preview: "Genera una vista previa",
-    previewBody:
-      "Elige Build preview. La primera compilación puede requerir pnpm y unos 6 GB libres. Si cancelas, vuelve a la revisión e inténtalo de nuevo. Fíjate en las esquinas menos redondeadas de New thread.",
-    keep: "Conserva o deshaz",
-    keepBody:
-      "Pulsa Keep y vuelve a abrir T3 Code desde My Apps. Para recuperar el aspecto anterior, abre Mods, elige Roll back y confirma.",
-    custom: "Crea tu propio mod",
-    customBody:
-      "En una aplicación compatible, elige Make your own mod y describe el cambio. Conecta la IA con Connect AI antes de enviar. Si falta una herramienta, sigue las instrucciones del proveedor y pulsa Retry. Revisa los cambios antes de conservarlos.",
   },
   store: {
     storeName: "Tienda",
     discover: "Descubrir",
     appsAndMods: "Apps y mods",
+    openInApp: "Abrir en la aplicación",
+    openInAgentNative: "Abrir en Agent-Native",
     seeAllMods: "Ver todos los mods",
     seeAll: "Ver todo",
     featured: "Apps destacadas",
     creative: "Herramientas creativas",
     communication: "Comunicación",
-    data: "Datos y análisis",
+    data: "Datos y diagramas",
+    media: "Audio y vídeo",
+    popularMods: "Mods populares",
+    searchMods: "Buscar mods",
+    viewMod: "Ver mod",
+    sort: "Ordenar por",
+    category: "Categoría",
+    stars: "Estrellas de GitHub",
+    name: "Nombre",
     productivity: "Productividad",
     develop: "Desarrollo",
     modsShelf: "Mods gratis",
@@ -95,9 +90,15 @@ const esES = {
     cornersMod: "Redondea menos las esquinas de botones y campos.",
     scrollMod: "Agarra las barras de desplazamiento con facilidad.",
     summaries: {
-      mail: "Organiza el correo, resume conversaciones y redacta respuestas.",
-      calendar: "Organiza reuniones y reserva tiempo para concentrarte.",
-      chat: "Sigue canales y responde en hilos.",
+      appflowy: "Planifica proyectos con notas y bases de datos.",
+      dbeaver: "Consulta bases de datos y examina tablas.",
+      posthog: "Explora los paneles de tu proyecto de PostHog.",
+      plannotator: "Anota planes y revisa cambios.",
+      hyperframes: "Previsualiza animaciones hechas con HTML.",
+      clips: "Graba tu pantalla y comparte un tutorial.",
+      design: "Crea apps en un lienzo infinito.",
+      mail: "Lee y responde correos desde tu bandeja de Gmail.",
+      calendar: "Sincroniza el Calendario de Google que ya usas.",
       "super-productivity": "Planifica tareas y registra tu tiempo.",
       readest: "Lee libros digitales, subraya y toma notas.",
       marimo: "Explora datos en un cuaderno reactivo de Python.",
@@ -762,20 +763,19 @@ const esES = {
     launchApps: {
       mail: {
         name: "Correo",
-        description: "Lee, organiza y responde a tus correos.",
+        description: "Lee y responde correos desde tu bandeja de Gmail.",
       },
       calendar: {
         name: "Calendario",
-        description: "Planifica tu semana y programa reuniones.",
+        description: "Sincroniza el Calendario de Google que ya usas.",
       },
       content: {
         name: "Documentos",
-        description: "Escribe y organiza documentos compartidos.",
+        description: "Sincroniza páginas de tu espacio de Notion.",
       },
       "team-chat": {
         name: "Chat de equipo",
-        description:
-          "Organiza las conversaciones del equipo en canales e hilos.",
+        description: "Conecta el espacio de Slack de tu equipo.",
       },
       design: {
         name: "Diseño",
@@ -2420,6 +2420,7 @@ const esES = {
     },
   },
   downloadPage: {
+    getNotified: "Recibir un aviso",
     title: "Descargar Agent-Native",
     body: "Disponible para Mac con chip de Apple. Apúntate a la lista de espera de Windows o Linux para recibir un correo cuando tu versión esté disponible.",
     bodyWithIntel:

@@ -268,6 +268,25 @@ describe("get-design", () => {
     expect(JSON.stringify(result)).not.toContain(preview);
   });
 
+  it("keeps the container preview URL for the editor", async () => {
+    const preview = "https://abc123.builder.my";
+    mocks.resolveAccess.mockResolvedValueOnce({
+      role: "editor",
+      resource: {
+        ...mocks.state.reviewResource,
+        data: JSON.stringify({ fusionApp: { previewUrl: preview } }),
+      },
+    });
+
+    const result = await action.run({ id: "design_123" }, {
+      userEmail: "editor@example.com",
+      orgId: "org-a",
+      caller: "frontend",
+    } as never);
+
+    expect(JSON.stringify(result)).toContain(preview);
+  });
+
   it.each([
     { userEmail: undefined, sourceRole: "viewer", canPersistSource: false },
     {

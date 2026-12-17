@@ -26,6 +26,7 @@ import {
   getFusionDeploys,
   isFusionDevServerServing,
   mergeFusionBranch,
+  mintFusionToolSession,
   pushFusionBranch,
   sendFusionBranchMessage,
 } from "./fusion-app.js";
@@ -365,6 +366,62 @@ describe("Fusion Builder authorization", () => {
       errorCode: "builder_credit_usage_unavailable",
       statusCode: 502,
       details: { upstreamStatus: 200 },
+    });
+  });
+});
+
+describe("mintFusionToolSession", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.stubGlobal("fetch", vi.fn());
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("refuses a private-key connection before calling Builder", async () => {
+    resolveBuilderRequestAuthorizationMock.mockResolvedValue({
+      token: "bpk-example",
+      authorization: "Bearer bpk-example",
+      source: "legacy",
+      legacyPublicKey: "public-key",
+      userId: "user-1",
+    });
+
+    await expect(
+      mintFusionToolSession({ projectId: "project-1", branchName: "b" }),
+    ).rejects.toThrow("Sign in to Builder.io");
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it("returns the ready session minted over OAuth", async () => {
+    resolveBuilderRequestAuthorizationMock.mockResolvedValue({
+      token: "<OAUTH_TOKEN_EXAMPLE>",
+      authorization: "Bearer <OAUTH_TOKEN_EXAMPLE>",
+      source: "oauth",
+      oauthScope: "user",
+    });
+    const session = {
+      status: "ready",
+      socketUrl: "wss://container.example.test/tools",
+      token: "<TOOL_TOKEN_EXAMPLE>",
+      expiresAt: "2026-12-17T15:15:00.000Z",
+    };
+    vi.mocked(fetch).mockResolvedValue(
+      new Response(JSON.stringify(session), { status: 200 }),
+    );
+
+    await expect(
+      mintFusionToolSession({ projectId: "project-1", branchName: "b" }),
+    ).resolves.toEqual(session);
+    const [input, init] = vi.mocked(fetch).mock.calls[0] ?? [];
+    expect(new URL(String(input)).pathname).toBe(
+      "/projects/branch/tool-session",
+    );
+    expect(JSON.parse(String(init?.body))).toEqual({
+      projectId: "project-1",
+      branchName: "b",
     });
   });
 });

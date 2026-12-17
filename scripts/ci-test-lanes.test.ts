@@ -172,6 +172,31 @@ void test("includes disk-referenced CLI tests for Core source and launcher chang
   assert.equal(requiresFullCoreFastTests(["packages/core/package.json"]), true);
 });
 
+test("installs dynamic template dependencies only on lanes that load the templates", () => {
+  const files = [
+    ...catalogContractCoreSpecs(["packages/docs/app/routes/apps._index.tsx"]),
+    "src/agent/tool-search.benchmark.spec.ts",
+    "src/example.test.ts",
+  ];
+  const lanes = partitionWeighted(
+    [],
+    files.length,
+    files.length,
+    undefined,
+    weighTests("packages/core", files, null),
+  );
+  assert.ok(files.includes("src/action-conformance-inventory.spec.ts"));
+  for (const lane of lanes) {
+    const file = lane.coreFiles?.[0];
+    assert.equal(
+      lane.installFilter.split(" ").includes("{templates/*}..."),
+      file !== "src/example.test.ts",
+      file,
+    );
+    assert.deepEqual(lane.packages, []);
+  }
+});
+
 test("runs the catalog contract specs for any workspace source change", (t) => {
   const root = mkdtempSync(join(tmpdir(), "standalone-e2e-catalog-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
@@ -320,11 +345,12 @@ test("refuses lanes that skip or repeat a core shard", () => {
   const lane = (coreShard: string, packages: string[] = []) => ({
     lane: "lane",
     filters: "",
+    installFilter: "",
     packages,
     packageShards: [],
     files: 1,
     coreShard,
-    coreMode: coreShard ? "full" : "",
+    coreMode: coreShard ? ("full" as const) : ("" as const),
   });
   assert.throws(
     () => assertFullCoverage([lane("1/2"), lane("1/2")], [], true),
@@ -545,6 +571,7 @@ test("refuses lanes that skip, repeat, or also run a sharded package whole", () 
   ) => ({
     lane: "lane",
     filters: "",
+    installFilter: "",
     packages,
     packageShards,
     files: 1,

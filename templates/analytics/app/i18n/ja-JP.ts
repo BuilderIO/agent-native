@@ -2263,6 +2263,13 @@ export default {
   semanticLayer: {
     addDefinition: "定義を追加",
     adminOnlyNote: "組織の管理者のみが定義を変更できます。",
+    dbtEmpty: "dbt のメトリクスはまだありません。",
+    dbtLoadFailed:
+      "dbt のメトリクスを読み込めませんでした。もう一度お試しください。",
+    dbtNotConnected:
+      "設定 › 連携 で dbt Cloud を接続すると、ここにメトリクスが表示されます。",
+    dbtPartial: "一部の dbt メトリクスを読み取れませんでした。",
+    dbtSection: "dbt Semantic Layer",
     definitionsSection: "定義",
     edit: "編集",
     editNamed: "{{name}} を編集",

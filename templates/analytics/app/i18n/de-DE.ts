@@ -2299,6 +2299,13 @@ export default {
     addDefinition: "Definition hinzufügen",
     adminOnlyNote:
       "Nur Organisationsadministratoren können Definitionen ändern.",
+    dbtEmpty: "Noch keine dbt-Metriken.",
+    dbtLoadFailed:
+      "dbt-Metriken konnten nicht geladen werden. Versuche es erneut.",
+    dbtNotConnected:
+      "Verbinde dbt Cloud unter Einstellungen › Integrationen, um seine Metriken hier aufzulisten.",
+    dbtPartial: "Einige dbt-Metriken konnten nicht gelesen werden.",
+    dbtSection: "dbt Semantic Layer",
     definitionsSection: "Definitionen",
     edit: "Bearbeiten",
     editNamed: "{{name}} bearbeiten",

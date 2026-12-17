@@ -15,32 +15,27 @@ const koKR = {
     save: "저장 후 다시 열기",
     saveBody:
       "⌘S를 누르고 폴더를 선택한 다음 저장하세요. 취소했다면 ⌘S를 다시 누르세요. 파일을 닫고 File → Open으로 그림을 확인하세요.",
-    modTitle: "모드로 앱 맞춤 설정하기",
-    modIntro:
-      "모드는 앱 자체를 변경합니다. 로그인 없이 T3 Code에서 Squarer controls를 사용해 보세요.",
-    review: "변경 사항 확인",
-    reviewBody:
-      "Mod Store에서 Refresh를 누르고 Squarer controls 옆의 Get을 선택하세요. View code로 변경될 스타일을 확인하세요.",
-    preview: "미리보기 빌드",
-    previewBody:
-      "Build preview를 선택하세요. 처음에는 pnpm과 약 6 GB의 여유 공간이 필요할 수 있습니다. 취소한 경우 검토 화면에서 다시 시도하세요. New thread 버튼의 모서리가 덜 둥글어집니다.",
-    keep: "유지 또는 복원",
-    keepBody:
-      "Keep을 선택하고 My Apps에서 T3 Code를 다시 여세요. 원래 모양으로 복원하려면 Mods에서 Roll back을 선택하고 확인하세요.",
-    custom: "나만의 모드 만들기",
-    customBody:
-      "지원되는 앱에서 Make your own mod를 선택하고 원하는 변경 사항을 설명하세요. 보내기 전에 Connect AI로 연결하세요. 도구가 없으면 제공업체의 안내에 따라 설치한 후 Retry를 선택하세요. 유지하기 전에 변경 사항을 확인하세요.",
   },
   store: {
     storeName: "스토어",
     discover: "둘러보기",
     appsAndMods: "앱과 모드",
+    openInApp: "앱에서 열기",
+    openInAgentNative: "Agent-Native에서 열기",
     seeAllMods: "모든 모드 보기",
     seeAll: "모두 보기",
     featured: "추천 앱",
     creative: "창작 도구",
     communication: "커뮤니케이션",
-    data: "데이터 분석",
+    data: "데이터 및 다이어그램",
+    media: "오디오 및 동영상",
+    popularMods: "인기 모드",
+    searchMods: "모드 검색",
+    viewMod: "모드 보기",
+    sort: "정렬 기준",
+    category: "카테고리",
+    stars: "GitHub 스타",
+    name: "이름",
     productivity: "생산성",
     develop: "개발 도구",
     modsShelf: "무료 모드",
@@ -94,9 +89,15 @@ const koKR = {
     cornersMod: "버튼과 입력란의 모서리를 각지게 만드세요.",
     scrollMod: "스크롤 막대를 더 쉽게 잡으세요.",
     summaries: {
-      mail: "받은편지함을 정리하고 대화를 요약하고 답장을 작성하세요.",
-      calendar: "회의를 계획하고 집중할 시간을 확보하세요.",
-      chat: "채널을 팔로우하고 스레드에 답장하세요.",
+      appflowy: "노트와 데이터베이스로 프로젝트를 계획하세요.",
+      dbeaver: "데이터베이스를 쿼리하고 테이블을 확인하세요.",
+      posthog: "PostHog 프로젝트의 대시보드를 살펴보세요.",
+      plannotator: "계획에 주석을 달고 변경 사항을 검토하세요.",
+      hyperframes: "HTML로 만든 모션 그래픽을 미리 보세요.",
+      clips: "화면을 녹화해 사용법을 공유하세요.",
+      design: "무한 캔버스에서 앱을 만드세요.",
+      mail: "기존 Gmail 받은편지함에서 메일을 읽고 답장하세요.",
+      calendar: "사용 중인 Google Calendar와 동기화하세요.",
       "super-productivity": "작업을 계획하고 소요 시간을 기록하세요.",
       readest: "전자책을 읽고 구절을 강조하거나 메모하세요.",
       marimo: "반응형 Python 노트북에서 데이터를 살펴보세요.",
@@ -747,18 +748,21 @@ const koKR = {
   },
   templatesPage: {
     launchApps: {
-      mail: { name: "메일", description: "이메일을 읽고 정리하고 답장하세요." },
+      mail: {
+        name: "메일",
+        description: "기존 Gmail 받은편지함에서 메일을 읽고 답장하세요.",
+      },
       calendar: {
         name: "캘린더",
-        description: "한 주를 계획하고 회의 일정을 잡으세요.",
+        description: "사용 중인 Google Calendar와 동기화하세요.",
       },
       content: {
         name: "문서",
-        description: "공유 문서를 작성하고 정리하세요.",
+        description: "Notion 워크스페이스의 페이지를 동기화하세요.",
       },
       "team-chat": {
         name: "팀 채팅",
-        description: "채널과 스레드에서 팀 대화를 이어가세요.",
+        description: "팀의 Slack 워크스페이스를 연결하세요.",
       },
       design: {
         name: "디자인",
@@ -2364,6 +2368,7 @@ const koKR = {
     },
   },
   downloadPage: {
+    getNotified: "알림 받기",
     title: "Agent-Native 다운로드",
     body: "Apple Silicon이 탑재된 Mac에서 사용할 수 있습니다. 아래에서 Windows 또는 Linux 대기자 명단에 등록하면 출시 시 이메일로 알려드립니다.",
     bodyWithIntel:

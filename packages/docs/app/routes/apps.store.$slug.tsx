@@ -7,6 +7,7 @@ import {
 
 import { AppDetail } from "../components/store-site/store-apps";
 import { apps } from "../components/store-site/store-content";
+import { pageMeta } from "../components/store-site/store-meta";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import enUS from "../i18n/en-US";
 
@@ -22,20 +23,13 @@ export const loader = loadApp;
 export const clientLoader = loadApp;
 export const meta: MetaFunction<typeof loader> = ({ loaderData: data }) =>
   data
-    ? [
-        {
-          title: data.app.name.startsWith("Agent-Native ")
-            ? data.app.name
-            : data.app.name + " · Agent-Native",
-        },
-        {
-          name: "description",
-          content:
-            enUS.store.summaries[
-              data.app.id as keyof typeof enUS.store.summaries
-            ],
-        },
-      ]
+    ? pageMeta(
+        data.app.name.startsWith("Agent-Native ")
+          ? data.app.name
+          : data.app.name + " · Agent-Native",
+        data.app.name,
+        enUS.store.summaries[data.app.id as keyof typeof enUS.store.summaries],
+      )
     : [];
 export default function Detail() {
   const result = useLoaderData<typeof loader>();

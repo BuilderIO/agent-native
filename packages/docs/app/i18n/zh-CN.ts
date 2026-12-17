@@ -15,32 +15,27 @@ const zhCN = {
     save: "保存并重新打开",
     saveBody:
       "按 ⌘S，选择文件夹并确认保存。若取消，请再按 ⌘S。关闭文件，通过 File → Open 查看刚才的图形。",
-    modTitle: "使用模组自定义应用",
-    modIntro:
-      "模组能改变应用本身。无需登录即可在 T3 Code 中试用 Squarer controls。",
-    review: "检查改动",
-    reviewBody:
-      "在 Mod Store 中选择 Refresh，再选择 Squarer controls 旁的 Get。打开 View code 查看哪些样式会改变。",
-    preview: "构建预览",
-    previewBody:
-      "选择 Build preview。首次构建可能需要 pnpm 和约 6 GB 可用空间。若取消，可返回审核页面重试。留意 New thread 按钮的圆角变小了。",
-    keep: "保留或撤销",
-    keepBody:
-      "选择 Keep，从 My Apps 重新打开 T3 Code。要恢复原来的外观，请打开 Mods，选择 Roll back 并确认。",
-    custom: "制作自己的模组",
-    customBody:
-      "在支持的应用中选择 Make your own mod 并描述改动。发送前通过 Connect AI 连接服务。若缺少工具，请按服务商的说明安装并选择 Retry。保留前请检查改动。",
   },
   store: {
     storeName: "商店",
     discover: "发现",
     appsAndMods: "应用和模组",
+    openInApp: "在应用中打开",
+    openInAgentNative: "在 Agent-Native 中打开",
     seeAllMods: "查看所有模组",
     seeAll: "查看全部",
     featured: "精选应用",
     creative: "创意工具",
     communication: "沟通协作",
-    data: "数据分析",
+    data: "数据和图表",
+    media: "音频和视频",
+    popularMods: "热门模组",
+    searchMods: "搜索模组",
+    viewMod: "查看模组",
+    sort: "排序方式",
+    category: "分类",
+    stars: "GitHub 星标",
+    name: "名称",
     productivity: "效率",
     develop: "开发工具",
     modsShelf: "免费模组",
@@ -90,9 +85,15 @@ const zhCN = {
     cornersMod: "减少按钮和输入框的圆角。",
     scrollMod: "让滚动条更容易拖动。",
     summaries: {
-      mail: "整理收件箱、总结邮件会话并起草回复。",
-      calendar: "安排会议，预留专注工作的时间。",
-      chat: "关注频道，在讨论串中回复。",
+      appflowy: "用笔记和数据库规划项目。",
+      dbeaver: "查询数据库并查看表格。",
+      posthog: "浏览 PostHog 项目中的仪表板。",
+      plannotator: "批注计划并审核更改。",
+      hyperframes: "预览用 HTML 制作的动态图形。",
+      clips: "录制屏幕并分享教程。",
+      design: "在无限画布上构建应用。",
+      mail: "在现有的 Gmail 收件箱中阅读和回复邮件。",
+      calendar: "与现有的 Google 日历同步。",
       "super-productivity": "规划任务并记录用时。",
       readest: "阅读电子书，标记段落并记笔记。",
       marimo: "在响应式 Python 笔记本中探索数据。",
@@ -732,12 +733,15 @@ const zhCN = {
   },
   templatesPage: {
     launchApps: {
-      mail: { name: "邮件", description: "阅读、整理和回复邮件。" },
-      calendar: { name: "日历", description: "规划一周的日程并安排会议。" },
-      content: { name: "文档", description: "编写和整理共享文档。" },
+      mail: {
+        name: "邮件",
+        description: "在现有的 Gmail 收件箱中阅读和回复邮件。",
+      },
+      calendar: { name: "日历", description: "与现有的 Google 日历同步。" },
+      content: { name: "文档", description: "同步 Notion 工作区中的页面。" },
       "team-chat": {
         name: "团队聊天",
-        description: "在频道和话题中与团队交流。",
+        description: "连接团队现有的 Slack 工作区。",
       },
       design: { name: "设计", description: "将创意变成交互式原型。" },
       clips: { name: "录屏", description: "录制屏幕并分享操作演示。" },
@@ -2309,6 +2313,7 @@ const zhCN = {
     },
   },
   downloadPage: {
+    getNotified: "接收通知",
     title: "下载 Agent-Native",
     body: "目前支持搭载 Apple 芯片的 Mac。加入下方的 Windows 或 Linux 候补名单，版本发布时我们会通过邮件通知你。",
     bodyWithIntel:

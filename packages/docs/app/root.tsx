@@ -157,7 +157,7 @@ export async function loader({ request, url }: LoaderFunctionArgs) {
   const locale = resolveLayoutLocale(requestUrl.pathname);
   const [messages, starCount] = await Promise.all([
     initialMessagesForLocale(locale),
-    getGithubStarCount(),
+    STORE_SITE_ENABLED ? null : getGithubStarCount(),
   ]);
   return {
     locale,
@@ -345,7 +345,9 @@ function DocsChrome({ children }: { children: React.ReactNode }) {
       onClick={handleClick}
     >
       <ScrollManager />
-      <GithubStarCountRevalidator starCount={starCount} />
+      {!STORE_SITE_ENABLED && (
+        <GithubStarCountRevalidator starCount={starCount} />
+      )}
       <SnackbarProvider>
         <SiteHeader starCount={starCount} />
         <DocsSections />

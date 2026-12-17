@@ -53,6 +53,7 @@ vi.mock("@agent-native/core/client/i18n", () => ({
       "buildFromScratch.joinWaitlist": "Join waitlist",
       "buildFromScratch.emailLabel": "Email",
       "buildFromScratch.submitError": "Please try again",
+      "downloadPage.getNotified": "Get notified",
       "downloadPage.joined": "You're on the waitlist.",
       "downloadPage.comingSoon": "Coming soon",
       "common.copyCommand": "Copy command",
@@ -231,11 +232,14 @@ describe("DownloadPage", () => {
       ).toBe(productionManifest.assets[0]?.url),
     );
     fireEvent.click(
-      screen.getByRole("button", { name: "Windows · Join waitlist" }),
+      screen.getByRole("button", { name: "Windows · Get notified" }),
     );
-    expect(document.activeElement).toBe(
-      screen.getByRole("textbox", { name: "Windows · Email" }),
-    );
+    const email = await screen.findByRole("textbox", {
+      name: "Windows · Email",
+    });
+    await waitFor(() => expect(document.activeElement).toBe(email));
+    fireEvent.keyDown(email, { key: "Escape" });
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(
       screen
         .getAllByRole("link")
@@ -250,6 +254,12 @@ describe("DownloadPage", () => {
     async (platform) => {
       render(<DownloadPage />);
       await screen.findByRole("link", { name: "Download for Apple Silicon" });
+      expect(screen.queryByRole("textbox")).toBeNull();
+      const trigger = screen.getByRole("button", {
+        name: "Get notified · " + platform,
+      });
+      fireEvent.click(trigger);
+      expect(screen.getAllByRole("textbox")).toHaveLength(1);
       const input = screen.getByRole("textbox", {
         name: platform + " · Email",
       });
@@ -279,7 +289,10 @@ describe("DownloadPage", () => {
         template: "desktop-" + platform.toLowerCase(),
       });
       await screen.findByText("You're on the waitlist.");
-      expect(screen.getAllByRole("textbox")).toHaveLength(1);
+      expect(screen.queryByRole("textbox")).toBeNull();
+      fireEvent.click(trigger);
+      fireEvent.click(trigger);
+      await screen.findByText("You're on the waitlist.");
       expect(JSON.stringify(trackEvent.mock.calls)).not.toContain(
         "reader@example.com",
       );

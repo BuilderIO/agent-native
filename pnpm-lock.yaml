@@ -4169,6 +4169,9 @@ importers:
       date-fns:
         specifier: ^4.4.0
         version: 4.4.0
+      drizzle-orm:
+        specifier: '>=0.45.2'
+        version: 0.45.3(@electric-sql/pglite@0.5.9)(@libsql/client@0.15.15)(@neondatabase/serverless@1.1.0)(@opentelemetry/api@1.9.1)(@types/better-sqlite3@7.6.13)(better-sqlite3@12.11.1)(kysely@0.28.17)(pg@8.22.0)(postgres@3.4.9)
       embla-carousel-react:
         specifier: ^8.6.0
         version: 8.6.0(react@19.2.7)
@@ -4193,6 +4196,9 @@ importers:
       openai:
         specifier: ^7.43.0
         version: 7.43.0(google-auth-library@10.7.0)(undici@7.28.0)(ws@8.23.0)(zod@4.6.7)
+      postcss:
+        specifier: '>=8'
+        version: 8.5.32
       qrcode.react:
         specifier: 4.2.0
         version: 4.2.0(react@19.2.7)
