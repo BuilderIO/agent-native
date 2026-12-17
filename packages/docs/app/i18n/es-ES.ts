@@ -90,6 +90,8 @@ const esES = {
     cornersMod: "Redondea menos las esquinas de botones y campos.",
     scrollMod: "Agarra las barras de desplazamiento con facilidad.",
     summaries: {
+      docs: "Escribe notas y colabora en documentos.",
+      merge: "Revisa pull requests de GitHub y comenta los cambios.",
       appflowy: "Planifica proyectos con notas y bases de datos.",
       dbeaver: "Consulta bases de datos y examina tablas.",
       posthog: "Explora los paneles de tu proyecto de PostHog.",

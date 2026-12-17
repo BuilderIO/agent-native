@@ -86,6 +86,8 @@ const enUS = {
     cornersMod: "Give buttons and fields sharper corners.",
     scrollMod: "Make scrollbars easier to grab.",
     summaries: {
+      docs: "Write notes and collaborate on documents.",
+      merge: "Review GitHub pull requests and comment on changes.",
       appflowy: "Plan projects with notes and databases.",
       dbeaver: "Query databases and inspect tables.",
       posthog: "Explore dashboards from your PostHog project.",

@@ -11,7 +11,7 @@ import {
   featuredMods,
   modImage,
   modIcon,
-  mods,
+  listedMods,
   modsForApp,
 } from "./store-mods-data";
 import { MacDownload } from "./store-parts";
@@ -19,15 +19,10 @@ import { Rail } from "./store-rail";
 import { useStorePath } from "./store-site-flag";
 import { AppIcon, FeatureCard, tint } from "./store-tiles";
 
-export { mods };
-
 // The desktop app's own launcher icons for the apps the website has no Store
 // entry for.
 const desktopIcons: Partial<Record<ModAppId, string>> = {
   meetings: "meetings",
-
-  merge: "merge",
-  docs: "docs",
   hyperframes: "hyperframes",
 };
 
@@ -142,11 +137,12 @@ export function ModsBrowser({
     else next.set("app", id);
     setParams(next, { preventScrollReset: true });
   }
-  const list = (appId === "all" ? mods : modsForApp(appId)).filter((mod) =>
-    [appName(mod.app), copy.name(mod.id), copy.summary(mod.id)]
-      .join(" ")
-      .toLowerCase()
-      .includes(term),
+  const list = (appId === "all" ? listedMods : modsForApp(appId)).filter(
+    (mod) =>
+      [appName(mod.app), copy.name(mod.id), copy.summary(mod.id)]
+        .join(" ")
+        .toLowerCase()
+        .includes(term),
   );
   const promos = featuredMods.filter((mod) => list.includes(mod));
   return (
@@ -164,6 +160,9 @@ export function ModsBrowser({
             className="cursor-pointer appearance-none rounded-full border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] py-1.5 pr-9 pl-3.5 text-sm font-medium text-[var(--b-text-primary)]"
           >
             <option value="all">{copy.allApps}</option>
+            {selected && !modAppIds.includes(selected.app) && (
+              <option value={selected.app}>{appName(selected.app)}</option>
+            )}
             {modAppIds.map((id) => (
               <option key={id} value={id}>
                 {appName(id)}
@@ -228,7 +227,9 @@ export function ModsBrowser({
           </div>
         </article>
       )}
-      {!list.length && <p role="status">{t("store.results")} · 0</p>}
+      {!selected && !list.length && (
+        <p role="status">{t("store.results")} · 0</p>
+      )}
       {modAppIds.map((id) => {
         const items = list.filter((mod) => mod.app === id);
         if (!items.length) return null;

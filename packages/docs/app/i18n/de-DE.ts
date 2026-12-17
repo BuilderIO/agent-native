@@ -89,6 +89,8 @@ const deDE = {
     cornersMod: "Weniger abgerundete Schaltflächen und Felder.",
     scrollMod: "Scrollleisten leichter greifen.",
     summaries: {
+      docs: "Schreibe Notizen und arbeite gemeinsam an Dokumenten.",
+      merge: "Prüfe Pull Requests auf GitHub und kommentiere Änderungen.",
       appflowy: "Plane Projekte mit Notizen und Datenbanken.",
       dbeaver: "Frage Datenbanken ab und prüfe Tabellen.",
       posthog: "Erkunde Dashboards aus deinem PostHog-Projekt.",

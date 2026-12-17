@@ -29,12 +29,12 @@ export const mods = [
   { id: "inbox", app: "t3" },
   { id: "photocraft-history-wipe", app: "photocraft" },
   { id: "calendar-focus-blocks", app: "calendar" },
-  { id: "merge-review-draft-tray", app: "merge" },
+  { id: "merge-review-draft-tray", linkOnly: true, app: "merge" },
   { id: "mail-compose-dock", app: "mail" },
   { id: "mail-unanswered-questions", app: "mail" },
   { id: "calendar-meeting-briefs", app: "calendar" },
   { id: "meetings-to-tasks", app: "meetings" },
-  { id: "content-promise-checklist", app: "docs" },
+  { id: "content-promise-checklist", linkOnly: true, app: "docs" },
   { id: "local-assistant-mentions", app: "agent-native" },
   { id: "pdfcraft-compare-ocr", app: "pdfcraft" },
   { id: "hyperframes-linked-narration", app: "hyperframes" },
@@ -54,8 +54,17 @@ export const mods = [
   { id: "appflowy-assistant", app: "appflowy" },
   { id: "figcraft-agent-mentions", app: "figcraft" },
   { id: "photocraft-agent-mentions", app: "photocraft" },
-] as const satisfies readonly { id: string; app: ModAppId }[];
+] as const satisfies readonly {
+  id: string;
+  app: ModAppId;
+  linkOnly?: boolean;
+}[];
 export type Mod = (typeof mods)[number];
+
+// Direct links and their metadata resolve against the full catalog.
+export const listedMods: readonly Mod[] = mods.filter(
+  (mod) => !("linkOnly" in mod),
+);
 
 export function modImage(mod: Mod) {
   if (mod.id === "meetings-to-tasks" || mod.id === "appflowy-assistant")
@@ -74,12 +83,14 @@ export const featuredMods = [
   "photocraft-history-wipe",
   "mail-priority-inbox",
   "calendar-conflict-preview",
-].flatMap((id) => mods.find((mod) => mod.id === id) ?? []);
+].flatMap((id) => listedMods.find((mod) => mod.id === id) ?? []);
 // Apps that have at least one mod, in catalog order.
-export const modAppIds = [...new Set(mods.map((mod) => mod.app))] as ModAppId[];
+export const modAppIds = [
+  ...new Set(listedMods.map((mod) => mod.app)),
+] as ModAppId[];
 
 export const modsForApp = (app: string) =>
-  mods.filter((mod) => mod.app === app);
+  listedMods.filter((mod) => mod.app === app);
 
 export function modIcon(mod: Mod) {
   const id = mod.id.endsWith("-agent-mentions")

@@ -88,6 +88,8 @@ const jaJP = {
     cornersMod: "ボタンや入力欄の角を四角くします。",
     scrollMod: "スクロールバーをつかみやすくします。",
     summaries: {
+      docs: "メモを取り、ドキュメントを共同編集できます。",
+      merge: "GitHub のプルリクエストをレビューし、変更にコメントできます。",
       appflowy: "ノートとデータベースでプロジェクトを計画。",
       dbeaver: "データベースを検索してテーブルを確認。",
       posthog: "PostHogのダッシュボードを表示。",
