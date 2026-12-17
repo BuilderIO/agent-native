@@ -3757,10 +3757,11 @@ export function desktopOAuthHandoffResponse(
     new URLSearchParams(query).get("state") ?? undefined,
     "",
   );
-  if (!state.ok || !state.handoffScheme || !state.flowId) return undefined;
+  if (!state.ok || !state.handoffScheme) return undefined;
 
   if (isWorkspaceGoogleOAuthProvider(state.provider)) {
     if (
+      !state.flowId ||
       getCookie(
         event,
         workspaceOAuthFlowCookieName(state.provider, state.flowId),
@@ -3772,7 +3773,9 @@ export function desktopOAuthHandoffResponse(
     state.provider !== undefined ||
     !state.desktop ||
     state.mobile ||
-    !isValidDesktopFlowVerifierHash(state.desktopVerifierHash) ||
+    (state.flowId !== undefined
+      ? !isValidDesktopFlowVerifierHash(state.desktopVerifierHash)
+      : state.desktopVerifierHash !== undefined) ||
     !isValidDesktopFlowVerifierHash(state.desktopBrowserBindingHash) ||
     matchesDesktopOAuthBrowserBinding(event, state.desktopBrowserBindingHash)
   ) {
@@ -6291,6 +6294,15 @@ async function mountBetterAuthRoutes(
         }
         if (q.verification === "1")
           return startGoogleVerification(event, redirectUri);
+        const requestedHandoffScheme =
+          desktop && !mobile
+            ? desktopOAuthHandoffScheme(
+                getHeader(event, DESKTOP_OAUTH_HANDOFF_HEADER),
+              )
+            : undefined;
+        if (requestedHandoffScheme && !desktopBrowserBindingHash) {
+          desktopBrowserBindingHash = prepareDesktopOAuthBrowserBinding(event);
+        }
         const returnQuery = q.return;
         const validated =
           typeof returnQuery === "string"
@@ -6339,10 +6351,10 @@ async function mountBetterAuthRoutes(
           desktopVerifierHash,
           desktopBrowserBindingHash,
           handoffScheme:
-            !mobile && desktopVerifierHash && desktopBrowserBindingHash
-              ? desktopOAuthHandoffScheme(
-                  getHeader(event, DESKTOP_OAUTH_HANDOFF_HEADER),
-                )
+            requestedHandoffScheme &&
+            desktopBrowserBindingHash &&
+            (!flowId || desktopVerifierHash)
+              ? requestedHandoffScheme
               : undefined,
           builderSignupAttemptId:
             typeof q.builder_signup_attempt === "string" &&
@@ -6354,16 +6366,11 @@ async function mountBetterAuthRoutes(
           signupSessionId,
           mcpSignupAttribution: mcpSignupAttribution ?? undefined,
         });
-        const mcpSignupCookie = hasMcpSignupAttributionCookie(
-          signupCookieHeader,
-        )
-          ? (() => {
-              deleteCookie(event, MCP_SIGNUP_ATTRIBUTION_COOKIE_NAME, {
-                path: "/",
-              });
-              return event.res.headers.getSetCookie().at(-1);
-            })()
-          : undefined;
+        if (hasMcpSignupAttributionCookie(signupCookieHeader)) {
+          deleteCookie(event, MCP_SIGNUP_ATTRIBUTION_COOKIE_NAME, {
+            path: "/",
+          });
+        }
         const oauthState = wrapNetlifyPreviewGoogleOAuthState(event, state);
         logGoogleOAuthDebug(event, "auth-url", {
           flowId,
@@ -6396,7 +6403,9 @@ async function mountBetterAuthRoutes(
           // Google sign-in in production. Web `Response` is the proven idiom
           // here — `oauthCallbackResponse`/`oauthErrorPage` use it and work.
           const headers = new Headers({ Location: authUrl });
-          if (mcpSignupCookie) headers.append("Set-Cookie", mcpSignupCookie);
+          for (const cookie of event.res.headers.getSetCookie()) {
+            headers.append("Set-Cookie", cookie);
+          }
           return new Response(null, {
             status: 302,
             headers,
@@ -6545,6 +6554,11 @@ async function mountBetterAuthRoutes(
             ) {
               throw new Error("Desktop OAuth browser binding is invalid.");
             }
+          } else if (
+            desktopBrowserBindingHash &&
+            !matchesDesktopOAuthBrowserBinding(event, desktopBrowserBindingHash)
+          ) {
+            throw new Error("Desktop OAuth browser binding is invalid.");
           }
 
           if (state.provider === "google-verification")
