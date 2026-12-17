@@ -60,36 +60,32 @@
     "/api/desktop-updates/{asset}": {
       "get": {
         "tags": ["Desktop"],
-        "summary": "Resolve a desktop updater asset",
-        "description": "Resolves a supported updater asset to the signed release URL. Prefix the asset with nightly/ to use the nightly release channel.",
+        "summary": "Legacy desktop updater feed",
+        "description": "Feed for the legacy Agent Native desktop app. Update metadata files always report that no update is available, and update archives return 404, so legacy clients are never offered a bundle they cannot install. Current Agent-Native builds update from their own GitHub release feed. A nightly/ prefix is accepted.",
         "operationId": "resolveDesktopUpdaterAsset",
         "parameters": [
           {
             "name": "asset",
             "in": "path",
-            "description": "Supported updater or release asset filename, such as latest-mac.yml, nightly/latest-mac.yml, a macOS ZIP listed in the update metadata, or its blockmap.",
+            "description": "Update metadata filename, such as latest-mac.yml or nightly/latest-mac.yml. Archive and blockmap names return 404.",
             "required": true,
             "schema": {
               "type": "string",
               "pattern": "^(nightly/)?[A-Za-z0-9._ -]+$",
               "examples": [
                 "latest-mac.yml",
-                "nightly/latest-mac.yml",
-                "Agent-Native-0.2.786-arm64.zip",
-                "Agent-Native-0.2.786-arm64.zip.blockmap"
+                "nightly/latest-mac.yml"
               ]
             }
           }
         ],
         "responses": {
-          "302": {
-            "description": "Redirects to the signed release asset.",
-            "headers": {
-              "Location": {
-                "description": "Signed release asset URL.",
+          "200": {
+            "description": "Update metadata that reports no available update.",
+            "content": {
+              "text/yaml": {
                 "schema": {
-                  "type": "string",
-                  "format": "uri"
+                  "type": "string"
                 }
               }
             }
