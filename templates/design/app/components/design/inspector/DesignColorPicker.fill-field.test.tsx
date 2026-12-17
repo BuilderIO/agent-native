@@ -297,11 +297,10 @@ describe("the swatch", () => {
       onOpenChange,
     });
 
-    act(() =>
-      container
-        .querySelector<HTMLElement>(".property-token-badge > span")
-        ?.click(),
+    const chip = must(
+      container.querySelector<HTMLElement>(".property-token-badge > span"),
     );
+    act(() => chip.click());
 
     expect(onOpenChange).toHaveBeenCalledWith(true);
   });
@@ -317,11 +316,10 @@ describe("the swatch", () => {
       disabled: true,
     });
 
-    act(() =>
-      container
-        .querySelector<HTMLElement>(".property-token-badge > span")
-        ?.click(),
+    const chip = must(
+      container.querySelector<HTMLElement>(".property-token-badge > span"),
     );
+    act(() => chip.click());
 
     expect(onOpenChange).not.toHaveBeenCalled();
   });
