@@ -127,6 +127,18 @@ call. Screens reflect the change once the in-container agent finishes and the
 dev server updates; call `sync-builder-app` again or have the user reload the
 screen to see it land.
 
+### Container tools
+
+When the `container-*` tools are present (the environment turned them on),
+make code changes yourself in the app's branch container instead of sending
+prompts to Builder: `container-read`, `container-edit`, `container-write`,
+`container-bash` (search with grep, rg or find through it),
+`container-screenshot` and `container-logs`. The turn's first call returns the
+project's own instructions; follow them. End every turn that touched the
+container with `container-commit` and a one-line summary; if it reports
+`failed`, fix the reason and commit again. `send-builder-message` then only
+takes `firstPrompt: true`.
+
 ## Adding More Routes As Screens
 
 Once the preview URL is set (after `sync-builder-app` reports `ready`), use

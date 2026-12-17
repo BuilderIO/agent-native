@@ -960,7 +960,14 @@ export {
   type FusionBranchRef,
   type EnsureFusionContainerResult,
   type SendFusionMessageResult,
+  mintFusionToolSession,
+  type FusionToolSession,
 } from "./fusion-app.js";
+export {
+  openFusionToolSocket,
+  FusionToolSocketError,
+  type FusionToolSocket,
+} from "./fusion-tool-socket.js";
 export {
   isAnStudioFlagEnabled,
   registerAnStudioChatHooks,

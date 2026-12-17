@@ -12,6 +12,7 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { runFusionAgent } from "../server/lib/app-runs.js";
+import { isContainerToolsEnabled } from "../server/lib/container-tools.js";
 import { sendPendingFirstPrompt } from "../server/lib/create-design-app-project.js";
 import { isFullAppBuildingEnabled } from "../server/lib/full-app-lab.js";
 import "../server/db/index.js";
@@ -110,6 +111,12 @@ export default defineAction({
       }
       result = sent;
     } else {
+      if (isContainerToolsEnabled()) {
+        fail(
+          "Make this change yourself with container-read, container-edit, container-write and container-bash, then call container-commit.",
+          { errorCode: "use_container_tools", statusCode: 409 },
+        );
+      }
       if (!prompt) {
         fail("Pass prompt, or firstPrompt: true for the saved build prompt.", {
           errorCode: "prompt_missing",
@@ -155,7 +162,7 @@ export default defineAction({
   },
 });
 
-async function settleVisualEditHandoff(
+export async function settleVisualEditHandoff(
   designId: string,
   revision: number,
 ): Promise<"cleared" | "stale"> {
