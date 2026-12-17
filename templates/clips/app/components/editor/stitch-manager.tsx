@@ -54,6 +54,7 @@ interface RecordingLite {
   hasCamera?: boolean;
   pendingRedactions?: number;
   cuts?: CutRange[];
+  mediaUpdatedAt?: string;
 }
 
 interface UploadTarget {
@@ -180,7 +181,9 @@ export function StitchManager({
       const rows = (fresh.data?.recordings ?? []) as RecordingLite[];
       const sources = queue.map((queued) => {
         const row = rows.find((r) => r.id === queued.id);
-        if (!row?.videoUrl) throw new Error(t("stitchManager.videoUrlMissing"));
+        if (!row?.videoUrl || !row.mediaUpdatedAt) {
+          throw new Error(t("stitchManager.videoUrlMissing"));
+        }
         if ((row.pendingRedactions ?? 0) > 0) {
           throw new Error(
             t("stitchManager.redactionsPending", { title: row.title }),
@@ -238,6 +241,10 @@ export function StitchManager({
       await stitch.mutateAsync({
         recordingId: target.id,
         sourceRecordingIds: sources.map((r) => r.id),
+        sourceSnapshots: sources.map((r) => ({
+          recordingId: r.id,
+          mediaUpdatedAt: r.mediaUpdatedAt!,
+        })),
       });
       await uploadBlobInChunks({
         blob,

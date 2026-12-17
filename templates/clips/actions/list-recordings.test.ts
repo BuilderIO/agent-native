@@ -647,6 +647,7 @@ describe("list-recordings cuts", () => {
       height: 720,
       videoUrl: "/api/video/rec-1",
       videoFormat: "webm",
+      mediaUpdatedAt: "2026-11-20T00:00:01.000Z",
     },
     transcriptStatus: null,
     transcriptHasText: 0,
@@ -660,6 +661,7 @@ describe("list-recordings cuts", () => {
 
     expect(result.recordings[0]).toMatchObject({
       cuts: [{ startMs: 4000, endMs: 7000 }],
+      mediaUpdatedAt: "2026-11-20T00:00:01.000Z",
     });
     expect(JSON.stringify(result)).not.toContain("private-box");
   });
@@ -669,6 +671,7 @@ describe("list-recordings cuts", () => {
     const result = await action.run(action.schema.parse({ view: "library" }));
 
     expect(result.recordings[0]).not.toHaveProperty("cuts");
+    expect(result.recordings[0]).not.toHaveProperty("mediaUpdatedAt");
   });
 });
 

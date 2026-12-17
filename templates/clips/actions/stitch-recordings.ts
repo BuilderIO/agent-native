@@ -27,6 +27,46 @@ import { assertNativeRecordingMedia } from "./lib/native-media.js";
 
 type RecordingRow = typeof schema.recordings.$inferSelect;
 
+const sourceSnapshotSchema = z.object({
+  recordingId: z.string().min(1).max(128),
+  mediaUpdatedAt: z.string().min(1).max(64),
+});
+type SourceSnapshot = z.infer<typeof sourceSnapshotSchema>;
+
+/**
+ * The export copied the bytes each source had when its snapshot was taken. A
+ * redaction burned meanwhile replaces that media and moves mediaUpdatedAt, so
+ * a source whose revision differs was not what got exported.
+ */
+function assertSourcesUnchanged(
+  sources: RecordingRow[],
+  snapshots: SourceSnapshot[] | undefined,
+) {
+  const snapshotById = new Map(
+    (snapshots ?? []).map((snapshot) => [
+      snapshot.recordingId,
+      snapshot.mediaUpdatedAt,
+    ]),
+  );
+  const aligned =
+    snapshots !== undefined &&
+    snapshotById.size === snapshots.length &&
+    snapshots.length === sources.length &&
+    sources.every((source) => snapshotById.has(source.id));
+  if (!aligned) {
+    fail(
+      "Pass the media revision of every source that was exported so the stitch can confirm none of them changed.",
+      { errorCode: "stitch_source_revisions_required", statusCode: 400 },
+    );
+  }
+  if (sources.some((s) => s.mediaUpdatedAt !== snapshotById.get(s.id))) {
+    fail(
+      "A source recording changed while it was being stitched, for example a redaction was applied. Stitch it again.",
+      { errorCode: "stitch_source_changed", statusCode: 409 },
+    );
+  }
+}
+
 /**
  * Records the sources of a stitched upload that create-recording already
  * reserved and configured storage for. The row keeps its upload lifecycle;
@@ -38,8 +78,10 @@ async function markStitched(
   uploaded: RecordingRow,
   sources: RecordingRow[],
   ids: string[],
+  snapshots: SourceSnapshot[] | undefined,
   ownerEmail: string,
 ) {
+  assertSourcesUnchanged(sources, snapshots);
   const sameOrganization = sources.every(
     (source) => source.organizationId === uploaded.organizationId,
   );
@@ -100,7 +142,7 @@ async function markStitched(
 
 export default defineAction({
   description:
-    "Stitch multiple recordings into a new recording. The client-side editor concats the video files via ffmpeg.wasm and uploads the result with create-recording plus the chunk upload; pass that recording's id as recordingId (and no videoUrl) to record the sources it was stitched from. Sources with pending redactions are refused. Returns the new recording id.",
+    "Stitch multiple recordings into a new recording. The client-side editor concats the video files via ffmpeg.wasm and uploads the result with create-recording plus the chunk upload; pass that recording's id as recordingId (and no videoUrl) to record the sources it was stitched from. Sources with pending redactions are refused, and so is an upload whose sources changed after the export (pass sourceSnapshots). Returns the new recording id.",
   schema: z.object({
     recordingId: z
       .string()
@@ -132,6 +174,13 @@ export default defineAction({
     width: z.coerce.number().int().optional(),
     height: z.coerce.number().int().optional(),
     folderId: z.string().nullish(),
+    sourceSnapshots: z
+      .array(sourceSnapshotSchema)
+      .max(100)
+      .optional()
+      .describe(
+        "Required when recordingId marks an existing upload as stitched: each source's mediaUpdatedAt from the list-recordings (includeMedia) response the export was built from. Refused if a source's media changed since.",
+      ),
   }),
   needsApproval: (args, ctx) =>
     isOutsideAgentCall(ctx) && args.visibility !== "private",
@@ -204,7 +253,14 @@ export default defineAction({
           )
       ).find((row) => row.id === args.recordingId);
       if (uploaded) {
-        return await markStitched(db, uploaded, ordered, ids, ownerEmail);
+        return await markStitched(
+          db,
+          uploaded,
+          ordered,
+          ids,
+          args.sourceSnapshots,
+          ownerEmail,
+        );
       }
     }
     const visibility = await getDefaultRecordingVisibility(

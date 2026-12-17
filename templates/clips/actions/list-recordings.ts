@@ -673,8 +673,11 @@ export default defineAction({
         width: r.width,
         height: r.height,
         ...resolveListRecordingMedia(r, args.includeMedia),
-        // Stitching re-encodes the stored media, so it needs the cuts too.
-        ...(args.includeMedia ? { cuts: cutRangesOf(edits) } : {}),
+        // Stitching re-encodes the stored media, so it needs the cuts and the
+        // media revision it can prove the export still matches.
+        ...(args.includeMedia
+          ? { cuts: cutRangesOf(edits), mediaUpdatedAt: r.mediaUpdatedAt }
+          : {}),
         transcriptStatus: row.transcriptStatus ?? null,
         transcriptHasText: Number(row.transcriptHasText ?? 0) > 0,
         ...(contentPages.has(r.id)

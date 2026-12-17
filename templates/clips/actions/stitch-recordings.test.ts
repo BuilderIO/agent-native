@@ -71,10 +71,18 @@ function source(id: string, extra: Record<string, unknown> = {}) {
     id,
     organizationId: "org-1",
     editsJson: "{}",
+    mediaUpdatedAt: "rev-1",
     videoUrl: `/api/video/${id}`,
     durationMs: 5000,
     ...extra,
   };
+}
+
+function snapshots(mediaUpdatedAt = "rev-1") {
+  return sourceRecordingIds.map((recordingId) => ({
+    recordingId,
+    mediaUpdatedAt,
+  }));
 }
 
 function run(args: Record<string, unknown> = {}) {
@@ -82,6 +90,7 @@ function run(args: Record<string, unknown> = {}) {
     action.schema.parse({
       recordingId: "stitched-upload",
       sourceRecordingIds,
+      sourceSnapshots: snapshots(),
       ...args,
     }),
     undefined as never,
@@ -141,6 +150,61 @@ describe("stitch-recordings provenance", () => {
     });
     expect(updated.set).toBeNull();
     expect(insertValues).not.toHaveBeenCalled();
+  });
+
+  it("refuses sources whose media was replaced after the export snapshot", async () => {
+    selectResults.queue = [
+      [
+        source("recording-one"),
+        source("recording-two", { mediaUpdatedAt: "rev-2" }),
+      ],
+      [
+        {
+          id: "stitched-upload",
+          organizationId: "org-1",
+          status: "uploading",
+          editsJson: "{}",
+        },
+      ],
+    ];
+
+    await expect(run()).rejects.toMatchObject({
+      errorCode: "stitch_source_changed",
+    });
+    expect(updated.set).toBeNull();
+    expect(insertValues).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["missing", { sourceSnapshots: undefined }],
+    ["incomplete", { sourceSnapshots: snapshots().slice(0, 1) }],
+    ["duplicated", { sourceSnapshots: [snapshots()[0], snapshots()[0]] }],
+    [
+      "for other recordings",
+      {
+        sourceSnapshots: [
+          snapshots()[0],
+          { recordingId: "recording-three", mediaUpdatedAt: "rev-1" },
+        ],
+      },
+    ],
+  ])("refuses an upload when the source snapshots are %s", async (_, args) => {
+    selectResults.queue = [
+      [source("recording-one"), source("recording-two")],
+      [
+        {
+          id: "stitched-upload",
+          organizationId: "org-1",
+          status: "uploading",
+          editsJson: "{}",
+        },
+      ],
+    ];
+
+    await expect(run(args)).rejects.toMatchObject({
+      errorCode: "stitch_source_revisions_required",
+    });
+    expect(updated.set).toBeNull();
   });
 
   it("refuses a source whose edits cannot be read", async () => {
