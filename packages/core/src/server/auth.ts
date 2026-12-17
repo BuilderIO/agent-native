@@ -361,6 +361,7 @@ import {
   markSessionResolutionUnavailable,
   reportSessionResolutionUnavailable,
 } from "./session-resolution-unavailable.js";
+import { withoutSharedCacheWhenCookiesStaged } from "./staged-cookie-cache-guard.js";
 import { isTestIdentity } from "./test-identity.js";
 import { uiReturnHandler } from "./ui-return.js";
 import { isWorkspaceOAuthCallbackRelayEnabled } from "./workspace-oauth.js";
@@ -4421,7 +4422,7 @@ function loginHtmlResponse(
       ),
     );
   }
-  return new Response(injectAnalyticsIntoHtml(html), {
+  const response = new Response(injectAnalyticsIntoHtml(html), {
     status: 200,
     headers: {
       "Content-Type": "text/html; charset=utf-8",
@@ -4438,6 +4439,8 @@ function loginHtmlResponse(
       "X-Robots-Tag": "noindex, nofollow",
     },
   });
+  withoutSharedCacheWhenCookiesStaged(event, response.headers);
+  return response;
 }
 
 function isHtmlDocumentRequest(event: H3Event, pathname: string): boolean {
