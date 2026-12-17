@@ -158,4 +158,18 @@ describe("openFusionToolSocket", () => {
       socket.close();
     }
   });
+
+  it("drops an idle socket when the token refresh fails", async () => {
+    mintReady(60_000);
+    const socket = openFusionToolSocket({ projectId: "p", branchName: "b" });
+    try {
+      await socket.call("read", []);
+      mintMock.mockRejectedValueOnce(new Error("auth down"));
+      await vi.waitFor(() => expect(mintMock).toHaveBeenCalledTimes(2));
+      await socket.call("read", []);
+      expect(protocols).toEqual(["tool-token", "tool-token"]);
+    } finally {
+      socket.close();
+    }
+  });
 });
