@@ -362,8 +362,13 @@ export function useEditorModes({
   }, []);
 
   const focusOverviewScreen = useCallback(
-    (screenId: string, options?: { fromPrototypeNavigation?: boolean }) => {
-      if (!overviewFiles.some((file) => file.id === screenId)) return;
+    (
+      screenId: string,
+      options?: { fromPrototypeNavigation?: boolean; allowUnloaded?: boolean },
+    ) => {
+      // A fresh copy has no loaded source yet; only Show on canvas may focus it.
+      const known = options?.allowUnloaded ? overviewFiles : files;
+      if (!known.some((file) => file.id === screenId)) return;
       if (!options?.fromPrototypeNavigation) {
         cancelPrototypeNavigationTransition();
       }
@@ -417,6 +422,7 @@ export function useEditorModes({
       cameraCommandNonceRef,
       clearPendingOverviewLayerSelectionTimer,
       exportCanvasFrameGeometryById,
+      files,
       overviewFiles,
       handleBreakpointBarSelect,
       lastOverviewSelectedScreenIdsRef,
@@ -874,7 +880,7 @@ export function useEditorModes({
     (screenId: string) => {
       if (overviewFiles.some((file) => file.id === screenId)) {
         pendingShowOnCanvasRef.current = null;
-        focusOverviewScreen(screenId);
+        focusOverviewScreen(screenId, { allowUnloaded: true });
       } else {
         pendingShowOnCanvasRef.current = screenId;
       }
@@ -885,7 +891,7 @@ export function useEditorModes({
     const pending = pendingShowOnCanvasRef.current;
     if (!pending || !overviewFiles.some((file) => file.id === pending)) return;
     pendingShowOnCanvasRef.current = null;
-    focusOverviewScreen(pending);
+    focusOverviewScreen(pending, { allowUnloaded: true });
   }, [overviewFiles, focusOverviewScreen]);
   useEffect(() => {
     if (!responsiveInteractActive) return;
