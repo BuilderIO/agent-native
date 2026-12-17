@@ -2,6 +2,7 @@ import { APIError } from "better-auth/api";
 
 import { getAppConfig } from "../app-config/index.js";
 import { getDbExec } from "../db/client.js";
+import { readEmailRetiredAt } from "../identity/retired-emails.js";
 import {
   AUTH_SIGNUP_DOMAIN_NOT_ALLOWED_CODE,
   AUTH_SIGNUP_INVITE_ONLY_CODE,
@@ -119,6 +120,11 @@ export async function enforceSignupAdmission(
       message: AUTH_SIGNUP_DOMAIN_NOT_ALLOWED_CODE,
     });
   if (!isDeploymentEmailAllowed(user))
+    throw new APIError("FORBIDDEN", { message: INVITE_ONLY_SIGNUP_CODE });
+  if (
+    user.email &&
+    (await readEmailRetiredAt(getDbExec(), user.email)) !== null
+  )
     throw new APIError("FORBIDDEN", { message: INVITE_ONLY_SIGNUP_CODE });
   if (
     getAppConfig().access.scim.enabled &&

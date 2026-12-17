@@ -310,6 +310,7 @@ export const IDENTITY_REKEY_COLUMNS: readonly IdentityColumn[] = [
     column: "author_email",
   },
   { table: "agent_team_run_queue", column: "owner_email" },
+  { table: "agent_audit_log", column: "owner_email", offboard: "retain" },
   // Expired presence state is cleared while its client ownership is retained.
   {
     table: "_collab_awareness",
@@ -343,7 +344,6 @@ const OPTIONAL_TABLES = new Set(
 
 export const IDENTITY_REKEY_IGNORED_COLUMNS = new Set([
   "agent_audit_log.actor_email",
-  "agent_audit_log.owner_email",
   "tool_history.actor_email",
   "tool_history.owner_email",
   "agent_resource_versions.created_by",

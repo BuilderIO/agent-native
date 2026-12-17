@@ -1,5 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+const retired = vi.hoisted(() =>
+  vi.fn(async (): Promise<number | null> => null),
+);
+vi.mock("../identity/retired-emails.js", () => ({
+  readEmailRetiredAt: retired,
+}));
+
 const mockExecute = vi.hoisted(() => vi.fn());
 vi.mock("../db/client.js", () => ({
   getEnclosingTransactionDbExec: () => undefined,
@@ -28,6 +35,17 @@ beforeEach(() => {
 });
 
 describe("invite-only signup admission", () => {
+  it("keeps retired addresses unavailable even for open signup", async () => {
+    process.env.AUTH_SIGNUP = "open";
+    retired.mockResolvedValueOnce(123);
+    await expect(
+      enforceSignupAdmission({
+        email: "old@example.test",
+        emailVerified: true,
+      }),
+    ).rejects.toMatchObject({ status: "FORBIDDEN" });
+  });
+
   it("allows a pending invitation regardless of email case", async () => {
     mockExecute.mockResolvedValueOnce({ rows: [{ 1: 1 }] });
 

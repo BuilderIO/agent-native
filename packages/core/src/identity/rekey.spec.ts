@@ -122,6 +122,7 @@ async function seed(db: Awaited<ReturnType<typeof createTestPglite>>) {
       actor_email TEXT, target_type TEXT, target_id TEXT, status TEXT, summary TEXT,
       input TEXT, owner_email TEXT, visibility TEXT
     );
+    INSERT INTO agent_audit_log (id, actor_email, owner_email) VALUES ('original', 'old@example.test', 'old@example.test');
     INSERT INTO "user" VALUES ('u1', 'old@example.test');
     INSERT INTO "session" VALUES ('s1', 'u1');
     INSERT INTO org_members VALUES ('m1', 'OLD@example.test');
@@ -846,8 +847,20 @@ describe("rekeyIdentity", () => {
           )
           .get(),
       ).toEqual({ count: 1 });
+      expect(
+        await pg
+          .prepare(
+            "SELECT owner_email, actor_email FROM agent_audit_log WHERE id = 'original'",
+          )
+          .get(),
+      ).toEqual({
+        owner_email: "new@example.test",
+        actor_email: "old@example.test",
+      });
       const audit = await pg
-        .prepare("SELECT action, input FROM agent_audit_log")
+        .prepare(
+          "SELECT action, input FROM agent_audit_log WHERE action = 'identity.rekeyed'",
+        )
         .get();
       expect(audit.action).toBe("identity.rekeyed");
       expect(JSON.parse(audit.input)).toEqual({
