@@ -17,9 +17,68 @@ export const firstPartyNames = {
   docs: "Agent-Native Docs",
   content: "Agent-Native Content",
   design: "Agent-Native Design",
+  clips: "Agent-Native Clips",
 } as const;
 
 export const apps: App[] = [
+  {
+    id: "design",
+    name: firstPartyNames.design,
+    source:
+      "https://github.com/BuilderIO/agent-native/tree/main/templates/design",
+    category: "Design",
+    url: "/apps/design",
+    icon: "design.png",
+  },
+  {
+    id: "clips",
+    name: firstPartyNames.clips,
+    source:
+      "https://github.com/BuilderIO/agent-native/tree/main/templates/clips",
+    category: "Communication",
+    url: "/apps/clips",
+    icon: "clips.png",
+  },
+  {
+    id: "plannotator",
+    name: "Plannotator",
+    source: "https://github.com/backnotprop/plannotator",
+    category: "Development",
+    url: "",
+    icon: "plannotator.png",
+  },
+  {
+    id: "posthog",
+    name: "PostHog",
+    source: "https://github.com/PostHog/posthog",
+    category: "Data",
+    url: "",
+    icon: "posthog.svg",
+  },
+  {
+    id: "dbeaver",
+    name: "DBeaver",
+    source: "https://github.com/dbeaver/dbeaver",
+    category: "Data",
+    url: "",
+    icon: "dbeaver.png",
+  },
+  {
+    id: "appflowy",
+    name: "AppFlowy",
+    source: "https://github.com/AppFlowy-IO/AppFlowy",
+    category: "Productivity",
+    url: "",
+    icon: "appflowy.png",
+  },
+  {
+    id: "hyperframes",
+    name: "HyperFrames",
+    source: "https://github.com/heygen-com/hyperframes",
+    category: "Video",
+    url: "",
+    icon: "hyperframes.svg",
+  },
   {
     id: "t3",
     name: "T3 Code", // i18n-ignore: upstream product name
@@ -359,22 +418,31 @@ export const apps: App[] = [
 // image can reserve its space before it loads. Apps without an entry have no
 // screenshot. Apps listed in `extraShots` also ship an `{id}-2.webp`.
 const shotSizes: Partial<Record<string, readonly [number, number]>> = {
+  solidcraft: [1600, 1000],
+  squoosh: [1240, 820],
+  hyperframes: [2880, 1800],
+  appflowy: [1248, 756],
+  clips: [544, 340],
+  design: [960, 600],
+  plannotator: [1996, 1252],
+  posthog: [1644, 1164],
+  dbeaver: [1600, 1034],
   mail: [960, 600],
   calendar: [960, 600],
   chat: [720, 450],
-  "super-productivity": [1440, 930],
+  "super-productivity": [2880, 1800],
   readest: [1440, 930],
   marimo: [1440, 930],
   drawdb: [1918, 911],
-  figcraft: [1280, 800],
+  figcraft: [1440, 900],
   photocraft: [2400, 1500],
   vectorcraft: [2240, 1400],
-  filmcraft: [1280, 800],
-  lightcraft: [1280, 800],
+  filmcraft: [2400, 1285],
+  lightcraft: [3200, 2000],
   pdfcraft: [1600, 1000],
-  effectcraft: [1280, 800],
-  designcraft: [1280, 800],
-  wordcraft: [1280, 800],
+  effectcraft: [2400, 1457],
+  designcraft: [1600, 1000],
+  wordcraft: [2880, 1800],
   soundcraft: [2400, 1500],
   deckcraft: [1600, 1000],
   cadcraft: [1600, 1000],
@@ -419,66 +487,139 @@ export function appScreenshots(app: App): Screenshot[] {
   }));
 }
 
-// Store sections, grouped by the categories above. Every app lands in one.
+// Keep old detail links working without offering retired apps in browse or search.
 export const appGroups = [
-  { id: "communication", categories: ["Communication"] },
-  { id: "productivity", categories: ["Productivity", "Writing", "Reading"] },
-  { id: "develop", categories: ["Development", "Diagrams"] },
-  { id: "data", categories: ["Data"] },
+  {
+    id: "productivity",
+    ids: [
+      "appflowy",
+      "calendar",
+      "super-productivity",
+      "stackedit",
+      "pdfcraft",
+      "notecraft",
+      "wordcraft",
+      "gridcraft",
+      "deckcraft",
+    ],
+  },
+  { id: "communication", ids: ["mail", "clips", "mailcraft"] },
+  // The web catalog also links to the T3 host for visitors without Desktop.
+  {
+    id: "develop",
+    ids: ["t3", "opencode", "drawdb", "plannotator", "jsoncrack"],
+  },
+  { id: "data", ids: ["dbeaver", "posthog", "mermaid", "graphviz"] },
   {
     id: "creative",
-    categories: ["Design", "Photography", "Video", "Audio", "3D", "Drawing"],
+    ids: [
+      "excalidraw",
+      "figcraft",
+      "design",
+      "photocraft",
+      "squoosh",
+      "svgedit",
+      "jspaint",
+      "vectorcraft",
+      "lightcraft",
+      "designcraft",
+      "cadcraft",
+      "texturecraft",
+      "materialcraft",
+      "solidcraft",
+    ],
+  },
+  {
+    id: "media",
+    ids: ["hyperframes", "filmcraft", "soundcraft", "effectcraft"],
   },
 ] as const;
-
 export type AppGroupId = (typeof appGroups)[number]["id"];
-
-export function appsInGroup(id: AppGroupId, list: readonly App[] = apps) {
-  return mixApps(list.filter((app) => groupForApp(app) === id));
-}
-
-export function mixApps(matching: readonly App[]) {
-  const craft = matching.filter((app) => app.id.endsWith("craft"));
-  const others = matching.filter((app) => !app.id.endsWith("craft"));
-  const mixed: App[] = [];
-  for (let i = 0; i < Math.max(craft.length, others.length); i++) {
-    const first = craft.at(i);
-    const second = others.at(i);
-    if (first) mixed.push(first);
-    if (second) mixed.push(second);
-  }
-  return mixed;
-}
-
 function appsById(ids: readonly string[]) {
   return ids.flatMap((id) => apps.find((app) => app.id === id) ?? []);
 }
-
-export const featuredApps = appsById(["excalidraw", "t3", "figcraft"]);
-export const morePicks = appsById(["super-productivity", "drawdb", "marimo"]);
-export const categoryPromos = {
-  develop: appsById(["t3", "opencode", "drawdb"]),
-  creative: appsById(["figcraft", "excalidraw", "photocraft"]),
+export function appsInGroup(id: AppGroupId) {
+  return appsById(appGroups.find((g) => g.id === id)?.ids ?? []);
+}
+export const storeApps = appGroups.flatMap((g) => appsInGroup(g.id));
+const archivedGroups: Partial<Record<string, AppGroupId>> = {
+  chat: "communication",
+  readest: "productivity",
+  marimo: "data",
+  anicraft: "media",
+  loopcraft: "media",
 };
-export const homeRows = appsById([
-  "calendar",
-  "mail",
-  "readest",
-  "chat",
-  "stackedit",
+export function groupForApp(app: App) {
+  return (
+    appGroups.find((group) => group.ids.some((id) => id === app.id))?.id ??
+    archivedGroups[app.id] ??
+    "creative"
+  );
+}
+export const featuredApps = appsById([
+  "excalidraw",
   "photocraft",
+  "hyperframes",
+  "figcraft",
+  "mail",
+  "calendar",
+  "clips",
+  "design",
+]);
+export const appsTabPicks = appsById([
+  "calendar",
+  "excalidraw",
+  "mail",
+  "photocraft",
+  "hyperframes",
+  "figcraft",
+  "clips",
+  "design",
+]);
+export const homeRows = appsById([
+  "super-productivity",
+  "t3",
+  "dbeaver",
+  "appflowy",
+  "opencode",
+  "squoosh",
 ]);
 
-export function groupForApp(app: App) {
-  return appGroups.find((group) =>
-    group.categories.some((category) => category === app.category),
-  )?.id;
+const craft = (app: App) => app.id.endsWith("craft");
+export function mixApps(list: App[]) {
+  const others = list.filter((app) => !craft(app));
+  if (
+    !others.length ||
+    !list.some((app, i) => craft(app) && list[i + 1]?.id.endsWith("craft"))
+  )
+    return list;
+  const mixed = list.filter(craft);
+  const interval = Math.max(2, list.length / (others.length + 1));
+  others.forEach((app, i) =>
+    mixed.splice(1 + Math.floor(i * interval), 0, app),
+  );
+  return mixed;
 }
-
+export function highlights(list: App[], group = list) {
+  let crafts = 0;
+  const cards = list.filter(
+    (app) =>
+      !featuredApps.includes(app) &&
+      appScreenshots(app).length &&
+      (!craft(app) || ++crafts <= 2),
+  );
+  if (cards.length >= 2 && cards.every(craft)) {
+    const alternate = group.find(
+      (app) => !craft(app) && appScreenshots(app).length,
+    );
+    if (alternate) cards.push(alternate);
+  }
+  return mixApps(cards).slice(0, 4);
+}
 export function relatedApps(app: App) {
   const group = groupForApp(app);
-  const picks = [...featuredApps, ...morePicks, ...homeRows];
-  const sibling = [...picks, ...apps].find(
+  const picks = [...featuredApps, ...homeRows];
+  const sibling = [...picks, ...storeApps].find(
     (candidate) =>
       candidate.id !== app.id &&
       groupForApp(candidate) === group &&
