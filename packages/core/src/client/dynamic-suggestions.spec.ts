@@ -266,6 +266,7 @@ describe("useAgentDynamicSuggestionsResult", () => {
 
     write("navigation:tab-1", 2);
     expect(loading).toBe(true);
+    await vi.waitFor(() => expect(loading).toBe(false));
   });
 
   it("reloads on a timer only while no sync stream is connected", async () => {
