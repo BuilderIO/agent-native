@@ -32,6 +32,7 @@ export default defineAction({
     destructiveHint: true,
     openWorldHint: false,
   },
+  mcpTool: false, // changes an in-app setting
   run: async (input, ctx) => {
     const userEmail = requireUserEmail(ctx?.userEmail);
     const args = calendarConferencingSettingsUpdateSchema.parse(input);

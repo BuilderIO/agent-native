@@ -45,6 +45,7 @@ export default defineAction({
     destructiveHint: false,
     openWorldHint: true,
   },
+  mcpTool: false, // in-app event composer helper for Zoom links
   run: async (args, ctx) => {
     const ownerEmail = requireUserEmail(ctx?.userEmail);
     const { accessToken } = await withCallerOrgContext(ownerEmail, () =>

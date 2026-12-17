@@ -51,6 +51,12 @@ export default defineAction({
   }),
   http: { method: "POST" },
   toolCallable: false,
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    openWorldHint: true,
+  },
+  mcpTool: false, // maintenance tooling that registers Google Calendar push channels
   run: async ({ calendarIds }, ctx) => {
     const ownerEmail = requireUserEmail(ctx?.userEmail);
     const calendars = [...new Set(calendarIds)].flatMap((calendarId) => {

@@ -18,6 +18,7 @@ export default defineAction({
   http: { method: "GET" },
   readOnly: true,
   persistInBrowser: false,
+  mcpTool: false, // in-app account connection discovery helper
   run: async ({ connectionId }, ctx) => {
     const ownerEmail = requireUserEmail(ctx?.userEmail);
     return withCallerOrgContext(ownerEmail, () =>

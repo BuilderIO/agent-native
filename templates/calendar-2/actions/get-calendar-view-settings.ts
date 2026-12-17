@@ -14,6 +14,7 @@ export default defineAction({
   schema: z.object({}),
   http: { method: "GET" },
   readOnly: true,
+  mcpTool: false, // reads an in-app setting
   run: async (_args, ctx) => {
     const userEmail = requireUserEmail(ctx?.userEmail);
     const settings = await getUserSetting(

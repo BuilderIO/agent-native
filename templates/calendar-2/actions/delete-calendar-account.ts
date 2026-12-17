@@ -28,6 +28,7 @@ export default defineAction({
     destructiveHint: true,
     openWorldHint: true,
   },
+  mcpTool: false, // changes account credentials and deletes the calendar account
   run: async (_args, ctx) => {
     const userEmail = requireUserEmail(ctx?.userEmail).trim().toLowerCase();
     const prefix = `u:${userEmail}:`;

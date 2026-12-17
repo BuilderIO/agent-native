@@ -29,6 +29,7 @@ export default defineAction({
     destructiveHint: true,
     openWorldHint: false,
   },
+  mcpTool: false, // changes an in-app profile setting
   run: async ({ username }, ctx) => {
     const userEmail = requireUserEmail(ctx?.userEmail).trim().toLowerCase();
     const previous = await getUserSetting(userEmail, CALENDAR_USERNAME_KEY);

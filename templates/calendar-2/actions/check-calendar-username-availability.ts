@@ -19,6 +19,7 @@ export default defineAction({
   outputSchema: z.object({ available: z.boolean() }),
   http: { method: "GET" },
   readOnly: true,
+  mcpTool: false, // in-app settings helper for username checks
   run: async ({ username }, ctx) => {
     const userEmail = requireUserEmail(ctx?.userEmail).trim().toLowerCase();
     const claim = await getSetting(calendarUsernameClaimKey(username));

@@ -18,6 +18,7 @@ export default defineAction({
     destructiveHint: true,
     openWorldHint: false,
   },
+  mcpTool: false, // changes an in-app profile setting
   run: async ({ url }, ctx) => {
     const userEmail = requireUserEmail(ctx?.userEmail);
     if (url === null) {

@@ -16,6 +16,7 @@ export default defineAction({
     destructiveHint: false,
     openWorldHint: false,
   },
+  mcpTool: false, // changes an in-app sidebar visibility setting
   run: async ({ updates }, ctx) => {
     const ownerEmail = requireUserEmail(ctx?.userEmail);
     await withCallerOrgContext(ownerEmail, () =>

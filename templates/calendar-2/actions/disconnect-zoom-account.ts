@@ -35,6 +35,7 @@ export default defineAction({
     destructiveHint: true,
     openWorldHint: true,
   },
+  mcpTool: false, // changes account credentials and provider connections
   run: async (_args, ctx) => {
     const userEmail = requireUserEmail(ctx?.userEmail);
     return withCallerOrgContext(userEmail, async () => {

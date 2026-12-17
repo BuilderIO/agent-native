@@ -18,6 +18,7 @@ export default defineAction({
   http: { method: "GET" },
   readOnly: true,
   requiresAuth: false,
+  mcpTool: false, // reads in-app client runtime config
   run: async () => ({
     ...readCalendarRemoteConfigFromEnv(process.env),
     googlePush: currentPushAvailability().kind === "available",

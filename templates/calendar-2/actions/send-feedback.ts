@@ -51,6 +51,7 @@ export default defineAction({
     destructiveHint: false,
     openWorldHint: false,
   },
+  mcpTool: false, // submits in-app feedback dialog form
   run: async (args, ctx) => {
     const userEmail = requireUserEmail(ctx?.userEmail);
     const entry: CalendarFeedbackEntry = {

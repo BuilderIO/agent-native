@@ -23,6 +23,7 @@ export default defineAction({
   http: { method: "POST" },
   readOnly: true,
   maxBodyBytes: CALENDAR_SNAPSHOT_INPUT_BYTES + 1024,
+  mcpTool: false, // maintenance tooling for in-app ICS snapshot export
   run: ({ snapshot }, ctx) =>
     calendarSnapshotFile(
       snapshot,

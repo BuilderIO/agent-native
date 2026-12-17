@@ -50,6 +50,7 @@ export default defineAction({
   http: { method: "GET" },
   readOnly: true,
   persistInBrowser: false,
+  mcpTool: false, // autocomplete helper for the in-app location input
   run: async ({ query }, ctx) => {
     const user = requireUserEmail(ctx?.userEmail);
     const key = placesKey();

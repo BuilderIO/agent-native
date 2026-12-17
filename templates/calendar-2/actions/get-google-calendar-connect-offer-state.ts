@@ -13,6 +13,7 @@ export default defineAction({
   schema: z.object({}),
   http: { method: "GET" },
   readOnly: true,
+  mcpTool: false, // reads in-app onboarding banner state
   run: async (_args, ctx) => {
     const userEmail = requireUserEmail(ctx?.userEmail);
     const state = await getUserSetting(

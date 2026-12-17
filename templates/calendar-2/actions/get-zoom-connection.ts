@@ -20,6 +20,7 @@ export default defineAction({
   http: { method: "GET" },
   readOnly: true,
   persistInBrowser: false,
+  mcpTool: false, // reads account connection status for the in-app UI
   run: async (_args, ctx) => {
     const userEmail = requireUserEmail(ctx?.userEmail);
     return withCallerOrgContext(userEmail, async () => {

@@ -44,6 +44,7 @@ export default defineAction({
     destructiveHint: true,
     openWorldHint: false,
   },
+  mcpTool: false, // changes in-app calendar sidebar settings
   run: async (args, ctx) => {
     const ownerEmail = requireUserEmail(ctx?.userEmail);
     const target = await resolveCalendarTarget(ownerEmail, args.calendarId);

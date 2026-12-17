@@ -18,6 +18,7 @@ export default defineAction({
     destructiveHint: false,
     openWorldHint: false,
   },
+  mcpTool: false, // updates in-app onboarding banner state
   run: async (_args, ctx) => {
     await putUserSetting(
       requireUserEmail(ctx?.userEmail),

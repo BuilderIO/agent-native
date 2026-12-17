@@ -21,6 +21,7 @@ export default defineAction({
     destructiveHint: false,
     openWorldHint: false,
   },
+  mcpTool: false, // changes an in-app setting
   run: async (patch, ctx) => {
     const userEmail = requireUserEmail(ctx?.userEmail);
     const requestSource =

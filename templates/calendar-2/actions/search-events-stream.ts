@@ -30,6 +30,7 @@ export default defineAction({
   }),
   http: { method: "POST" },
   readOnly: true,
+  mcpTool: false, // streaming endpoint for the in-app search screen
   run: async (args, ctx) => {
     const ownerEmail = requireUserEmail(ctx?.userEmail);
     const anchor = normalizeTimestamp(args.anchor, "anchor");

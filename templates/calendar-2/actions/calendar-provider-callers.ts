@@ -41,6 +41,7 @@ export default defineAction({
   outputSchema,
   http: { method: "GET" },
   readOnly: true,
+  mcpTool: false, // maintenance tooling for provider call diagnostics
   run: () => {
     instanceTag ??= Math.random().toString(36).slice(2, 10);
     return {
