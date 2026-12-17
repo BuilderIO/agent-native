@@ -1,10 +1,47 @@
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const selectResults = vi.hoisted(() => ({ queue: [] as unknown[][] }));
+const updated = vi.hoisted(() => ({
+  set: null as Record<string, unknown> | null,
+  rows: [{ id: "stitched-upload" }] as unknown[],
+}));
+const insertValues = vi.hoisted(() => vi.fn());
+
+vi.mock("../server/db/index.js", async () => ({
+  schema: await vi.importActual("../server/db/schema.js"),
+  getDb: () => ({
+    select: () => ({
+      from: () => ({ where: async () => selectResults.queue.shift() ?? [] }),
+    }),
+    update: () => ({
+      set: (values: Record<string, unknown>) => {
+        updated.set = values;
+        return { where: () => ({ returning: async () => updated.rows }) };
+      },
+    }),
+    insert: () => ({ values: insertValues }),
+  }),
+}));
+vi.mock("../server/lib/recordings.js", () => ({
+  getCurrentOwnerEmail: () => "owner@example.com",
+  getDefaultRecordingVisibility: async () => "private",
+  ownerEmailMatches: () => undefined,
+}));
+vi.mock("@agent-native/core/application-state", () => ({
+  writeAppState: vi.fn(async () => {}),
+}));
+vi.mock("../server/lib/post-finalize-dispatch.js", () => ({
+  dispatchPostFinalizeJob: vi.fn(),
+}));
+vi.mock("../server/lib/s3-upload-provider.js", () => ({
+  isS3ObjectUrlBoundToRecording: vi.fn(async () => null),
+}));
 
 import action from "./stitch-recordings.js";
 
-describe("stitch-recordings schema", () => {
-  const sourceRecordingIds = ["recording-one", "recording-two"];
+const sourceRecordingIds = ["recording-one", "recording-two"];
 
+describe("stitch-recordings schema", () => {
   it("keeps recordingId optional for existing action callers", () => {
     const parsed = action.schema.parse({ sourceRecordingIds });
 
@@ -18,5 +55,158 @@ describe("stitch-recordings schema", () => {
     });
 
     expect(parsed.recordingId).toBe("reserved-recording-id");
+  });
+});
+
+const redactionBox = {
+  id: "box-1",
+  kind: "redact",
+  startMs: 0,
+  endMs: 1000,
+  keys: [{ atMs: 0, x: 0.1, y: 0.1, w: 0.3, h: 0.3 }],
+};
+
+function source(id: string, extra: Record<string, unknown> = {}) {
+  return {
+    id,
+    organizationId: "org-1",
+    editsJson: "{}",
+    videoUrl: `/api/video/${id}`,
+    durationMs: 5000,
+    ...extra,
+  };
+}
+
+function run(args: Record<string, unknown> = {}) {
+  return action.run(
+    action.schema.parse({
+      recordingId: "stitched-upload",
+      sourceRecordingIds,
+      ...args,
+    }),
+    undefined as never,
+  );
+}
+
+describe("stitch-recordings provenance", () => {
+  beforeEach(() => {
+    selectResults.queue = [];
+    updated.set = null;
+    updated.rows = [{ id: "stitched-upload" }];
+    insertValues.mockClear();
+  });
+
+  it("records the ordered sources on the uploaded recording without replacing its edits", async () => {
+    selectResults.queue = [
+      [source("recording-two"), source("recording-one")],
+      [
+        {
+          id: "stitched-upload",
+          organizationId: "org-1",
+          status: "uploading",
+          editsJson: JSON.stringify({
+            version: 1,
+            trims: [{ startMs: 1, endMs: 2, excluded: true }],
+            blurs: [],
+          }),
+        },
+      ],
+    ];
+
+    await expect(run()).resolves.toMatchObject({
+      id: "stitched-upload",
+      sourceRecordingIds,
+      status: "uploading",
+    });
+
+    expect(JSON.parse(String(updated.set?.editsJson))).toMatchObject({
+      stitchedFrom: sourceRecordingIds,
+      trims: [{ startMs: 1, endMs: 2, excluded: true }],
+    });
+    expect(insertValues).not.toHaveBeenCalled();
+  });
+
+  it("refuses a source that still has pending redaction boxes", async () => {
+    selectResults.queue = [
+      [
+        source("recording-one"),
+        source("recording-two", {
+          editsJson: JSON.stringify({ overlays: [redactionBox] }),
+        }),
+      ],
+    ];
+
+    await expect(run()).rejects.toMatchObject({
+      errorCode: "redactions_pending",
+    });
+    expect(updated.set).toBeNull();
+    expect(insertValues).not.toHaveBeenCalled();
+  });
+
+  it("refuses a source whose edits cannot be read", async () => {
+    selectResults.queue = [
+      [source("recording-one"), source("recording-two", { editsJson: "{" })],
+    ];
+
+    await expect(run()).rejects.toMatchObject({
+      errorCode: "redactions_pending",
+    });
+  });
+
+  it("refuses sources from another organization than the upload", async () => {
+    selectResults.queue = [
+      [source("recording-one"), source("recording-two")],
+      [
+        {
+          id: "stitched-upload",
+          organizationId: "org-2",
+          status: "uploading",
+          editsJson: "{}",
+        },
+      ],
+    ];
+
+    await expect(run()).rejects.toMatchObject({
+      errorCode: "stitch_organization_mismatch",
+    });
+    expect(updated.set).toBeNull();
+  });
+
+  it("does not rewrite provenance already recorded from other sources", async () => {
+    selectResults.queue = [
+      [source("recording-one"), source("recording-two")],
+      [
+        {
+          id: "stitched-upload",
+          organizationId: "org-1",
+          status: "ready",
+          editsJson: JSON.stringify({ stitchedFrom: ["other-a", "other-b"] }),
+        },
+      ],
+    ];
+
+    await expect(run()).rejects.toMatchObject({
+      errorCode: "stitch_sources_conflict",
+    });
+    expect(updated.set).toBeNull();
+  });
+
+  it("reports an update that did not land", async () => {
+    updated.rows = [];
+    selectResults.queue = [
+      [source("recording-one"), source("recording-two")],
+      [
+        {
+          id: "stitched-upload",
+          organizationId: "org-1",
+          status: "uploading",
+          editsJson: "{}",
+        },
+      ],
+    ];
+
+    await expect(run()).rejects.toMatchObject({
+      errorCode: "stitch_update_failed",
+    });
   });
 });
