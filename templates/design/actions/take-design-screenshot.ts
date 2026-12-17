@@ -1,4 +1,4 @@
-import { defineAction, fail } from "@agent-native/core/action";
+import { defineAction, fail, isAgentCaller } from "@agent-native/core/action";
 import {
   MAX_TOOL_RESULT_IMAGE_BASE64_CHARS,
   MAX_TOOL_RESULT_IMAGES,
@@ -158,7 +158,7 @@ export default defineAction({
     "the diagnostics are actionable immediately, and screenshots are saved " +
     "at durable URLs for review. Requires a headless Chromium binary; in hosted/serverless " +
     "deploys where one isn't available, returns `{ ok: false, reason }` " +
-    "instead of throwing — fall back to a manual by-eye pass in that case. Agent/MCP calls include screenshot image attachments for visual inspection. Prefer one call with widths [600,375] for the HubSpot desktop/mobile completion pass. Optional templatePreview=hubspot-email renders documented tokens with fake sample values/contact defaults for browser-layout checks only, not HubSpot compilation or inbox proof; source and HTML export stay unchanged.",
+    "instead of throwing — fall back to a manual by-eye pass in that case. Agent calls (in-app and MCP) receive the screenshots inline as images; a screenshot that could not be saved has an empty url and a top-level message. Prefer one call with widths [600,375] for the HubSpot desktop/mobile completion pass. Optional templatePreview=hubspot-email renders documented tokens with fake sample values/contact defaults for browser-layout checks only, not HubSpot compilation or inbox proof; source and HTML export stay unchanged.",
   schema: z
     .object({
       designId: z
@@ -380,7 +380,7 @@ export default defineAction({
     // own ctx and returns no inline image to the model: its file is for a
     // person, so it keeps the 2x export scale even when the agent asked.
     const exportingPng = ctx?.actionName === "export-png";
-    const forAgent = ctx?.caller === "tool" && !exportingPng;
+    const forAgent = isAgentCaller(ctx) && !exportingPng;
     const inlineAgentImages = new Map<ScreenshotResult, InlineAgentImage>();
     const oversizeForAgent: number[] = [];
 
@@ -610,6 +610,8 @@ export default defineAction({
       "Review resource loading and console errors before judging the layout.",
     );
 
+    const notSaved = screenshots.filter((screenshot) => screenshot.uploadError);
+
     return {
       ok: true as const,
       designId: file.designId,
@@ -633,7 +635,8 @@ export default defineAction({
             }),
           }
         : {}),
-      ...(ctx?.caller === "mcp" &&
+      ...(!forAgent &&
+      ctx?.caller === "mcp" &&
       screenshots.some((screenshot) => screenshot.url.startsWith("https://"))
         ? {
             _agentImages: screenshots
@@ -645,9 +648,18 @@ export default defineAction({
               })),
           }
         : {}),
-      ...(oversizeForAgent.length > 0
+      ...(oversizeForAgent.length > 0 || notSaved.length > 0
         ? {
-            message: `The ${oversizeForAgent.map((w) => `${w}px`).join(", ")} screenshot was too large to attach inline; open its url to view it.`,
+            message: [
+              oversizeForAgent.length > 0
+                ? `The ${oversizeForAgent.map((w) => `${w}px`).join(", ")} screenshot was too large to attach inline${screenshots.some((s) => oversizeForAgent.includes(s.viewport.widthPx) && s.url) ? "; open its url to view it" : ""}.`
+                : "",
+              notSaved.length > 0
+                ? `The ${notSaved.map((s) => `${s.viewport.widthPx}px`).join(", ")} screenshot was not saved (${notSaved[0]?.uploadError?.code}), so it has no url.`
+                : "",
+            ]
+              .filter(Boolean)
+              .join(" "),
           }
         : {}),
       screenshots,

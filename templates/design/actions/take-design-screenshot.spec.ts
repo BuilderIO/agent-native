@@ -307,9 +307,51 @@ describe("screenshot image handoff", () => {
 
     expect(result).not.toHaveProperty("_agentImages");
     expect(result.message).toContain("600px screenshot was too large");
+    expect(result.message).toContain("open its url to view it");
     expect(result.screenshots[0].url).toBe(
       "https://files.example.test/screen.png",
     );
+  });
+
+  it("gives MCP callers the pixels inline at 1x, even without file storage", async () => {
+    const png = Buffer.from("test png bytes");
+    const { browser } = mockBrowser(vi.fn().mockResolvedValue(png));
+    vi.mocked(uploadFile).mockResolvedValue(null as never);
+
+    const result = await action.run(
+      { fileId: "file_1", widths: [600] },
+      { caller: "mcp", actionName: "take-design-screenshot" },
+    );
+
+    expect(result._agentImages).toEqual([
+      {
+        data: png.toString("base64"),
+        mediaType: "image/png",
+        label: "index.html (600px)",
+      },
+    ]);
+    expect(browser.newContext.mock.calls[0]?.[0].deviceScaleFactor).toBe(1);
+    expect(result.screenshots[0]).toMatchObject({
+      url: "",
+      persisted: false,
+      uploadError: { code: "file_storage_not_configured" },
+    });
+    expect(result.message).toContain("600px screenshot was not saved");
+    expect(result.message).toContain("file_storage_not_configured");
+  });
+
+  it("reports a rejected upload at the top level and still sends the image", async () => {
+    const png = Buffer.from("test png bytes");
+    mockBrowser(vi.fn().mockResolvedValue(png));
+    vi.mocked(uploadFile).mockRejectedValue(new Error("boom"));
+
+    const result = await action.run(
+      { fileId: "file_1", widths: [600] },
+      { caller: "mcp", actionName: "take-design-screenshot" },
+    );
+
+    expect(result._agentImages).toHaveLength(1);
+    expect(result.message).toContain("file_upload_failed");
   });
 
   it("counts contrast pairs and broken images once for the page, not per width", async () => {
