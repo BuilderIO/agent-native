@@ -78,7 +78,6 @@ export type SharedConversationComment = z.infer<
 
 export type SharedConversationKind = "thread" | "draft";
 
-/** Where a shared conversation is viewed, relative to the app base path. */
 export function sharedConversationPath(token: string): string {
   return `/shared/${encodeURIComponent(token)}`;
 }

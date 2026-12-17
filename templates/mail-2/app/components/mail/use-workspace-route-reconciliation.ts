@@ -82,6 +82,7 @@ export function useWorkspaceRouteReconciliation({
   searchOpen,
   searchCommitted = false,
   searchResultsPending = false,
+  firstResultIndexed = false,
   listPending = false,
   searchQuery = "",
   draftsFolderOpen,
@@ -111,6 +112,7 @@ export function useWorkspaceRouteReconciliation({
   searchOpen: boolean;
   searchCommitted?: boolean;
   searchResultsPending?: boolean;
+  firstResultIndexed?: boolean;
   listPending?: boolean;
   searchQuery?: string;
   draftsFolderOpen: boolean;
@@ -259,6 +261,8 @@ export function useWorkspaceRouteReconciliation({
     };
   }, [filteredItems, selectedId, viewKey]);
 
+  const canPreviewSearchResult =
+    searchOpen && searchCommitted && searchResultsPending && firstResultIndexed;
   const firstThreadId = unseededCursorThreadId({
     destination,
     composeOpen,
@@ -267,13 +271,16 @@ export function useWorkspaceRouteReconciliation({
     searchOpen,
     searchCommitted,
     draftsFolderOpen,
-    hasData: Boolean(data) && !searchResultsPending && !pendingLeadingRow,
+    hasData:
+      !pendingLeadingRow &&
+      ((Boolean(data) && !searchResultsPending) || canPreviewSearchResult),
     firstThreadId: filteredItems[0]?.threadId ?? null,
   });
   useEffect(() => {
     if (
       isNavigating ||
       isModalHistoryEntryCurrent() ||
+      searchResultsPending ||
       !firstThreadId ||
       (cursorSeededFor.current?.viewKey === viewKey &&
         cursorSeededFor.current.threadId === firstThreadId)
@@ -293,12 +300,16 @@ export function useWorkspaceRouteReconciliation({
     isNavigating,
     searchCommitted,
     searchOpen,
+    searchResultsPending,
     selectedId,
     threadId,
     updateParams,
   ]);
   // Show the cursor on the same paint as its row while the URL catches up.
-  return isNavigating || listPending || !firstThreadId
+  // An indexed result can take a visual cursor before the provider settles.
+  return isNavigating ||
+    (listPending && !canPreviewSearchResult) ||
+    !firstThreadId
     ? null
     : filteredItems[0];
 }

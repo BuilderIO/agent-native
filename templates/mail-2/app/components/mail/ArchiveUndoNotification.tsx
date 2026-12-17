@@ -15,6 +15,7 @@ export function ArchiveUndoNotification({
   onDismiss,
   disabled = false,
   plainMarkDone = false,
+  archiveReceipt = false,
   autoDismissMs = 8000,
   retryLabel,
   onRetry,
@@ -26,6 +27,7 @@ export function ArchiveUndoNotification({
   onDismiss: () => void;
   disabled?: boolean;
   plainMarkDone?: boolean;
+  archiveReceipt?: boolean;
   autoDismissMs?: number;
   retryLabel?: string;
   onRetry?: () => void;
@@ -110,7 +112,13 @@ export function ArchiveUndoNotification({
         </style>
       ) : null}
       <MailNotification
-        className={plainMarkDone ? "mail-mark-done-notice" : ""}
+        className={
+          archiveReceipt
+            ? "mail-mark-done-notice mail-archive-receipt"
+            : plainMarkDone
+              ? "mail-mark-done-notice"
+              : ""
+        }
         title={title}
         message={message}
         archiveUndo

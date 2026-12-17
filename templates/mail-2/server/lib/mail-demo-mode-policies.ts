@@ -359,6 +359,12 @@ const FILTERS = {
     ...result,
     items: await keepItems(gate, text(args.accountEmail), result.items),
   }),
+  "get-draft-contact-recent-threads": async (
+    result: { items: InboxThreadItem[] },
+    { args, gate },
+  ) => ({
+    items: await keepItems(gate, text(args.accountEmail), result.items),
+  }),
   "get-contact-profile": async (result: object, { args, gate }) => {
     const email = text(args.contactEmail).toLowerCase();
     const [kept] = await gate.keep([result], () => ({

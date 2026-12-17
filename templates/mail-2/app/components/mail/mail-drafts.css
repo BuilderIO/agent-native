@@ -15,6 +15,30 @@
   border-bottom: 1px solid hsl(var(--border) / 0.45);
 }
 
+.mail-draft-leading-exit {
+  height: 84px;
+  overflow: hidden;
+  pointer-events: none;
+  animation: mail-draft-leading-collapse 110ms 330ms ease-in-out both;
+}
+
+.mail-draft-leading-exit-space {
+  height: 36px;
+}
+
+@keyframes mail-draft-leading-collapse {
+  to {
+    height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mail-draft-leading-exit {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+  }
+}
+
 .mail-draft-row-shell::before {
   position: absolute;
   z-index: 0;

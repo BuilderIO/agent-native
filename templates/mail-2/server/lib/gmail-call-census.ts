@@ -67,7 +67,7 @@ export function gmailCallOutcome(
 export type GmailCallRecord = {
   ownerEmail: string;
   accountEmail: string;
-  /** Census label from classifyGmailCall: `read:<action>`, `worker:sync`, ... */
+  /** Census label from classifyGmailCall: `read:<action>`, `worker:sync`,... */
   source: string;
   endpoint: string;
   outcome: string;

@@ -275,6 +275,7 @@ export function RightContextPanel({
   item: selectedItem,
   ownAliases,
   contactFolder,
+  contactDraftId,
   contactMessageId,
   backgroundOnly = false,
   onPanelChange,
@@ -312,6 +313,7 @@ export function RightContextPanel({
   item: InboxThreadItem | null;
   ownAliases?: readonly MailIdentityAlias[] | undefined;
   contactFolder?: "spam" | "trash" | undefined;
+  contactDraftId?: string | null | undefined;
   contactMessageId?: string | null | undefined;
   backgroundOnly?: boolean | undefined;
   connection?: InboxThreadsResult["connection"] | undefined;
@@ -445,7 +447,7 @@ export function RightContextPanel({
   const aliasesReady = Boolean(
     storedAliases || aliasQuery.isSuccess || aliasQuery.isError,
   );
-  const recentQuery = useActionQuery<{
+  const threadRecentQuery = useActionQuery<{
     items: InboxThreadItem[];
     contact?: { email: string; name: string };
   }>(
@@ -474,7 +476,7 @@ export function RightContextPanel({
   );
   const contact = aliasAccessDenied
     ? undefined
-    : (local?.contact ?? recentQuery.data?.contact);
+    : (local?.contact ?? threadRecentQuery.data?.contact);
   const item =
     selectedItem && contact && !isSampleContact
       ? { ...selectedItem, from: contact.name, fromEmail: contact.email }
@@ -494,6 +496,31 @@ export function RightContextPanel({
     composeContact &&
     Boolean(composeEmail) &&
     settledComposeEmail === composeEmail;
+  const draftRecentQuery = useActionQuery<{ items: InboxThreadItem[] }>(
+    "get-draft-contact-recent-threads",
+    {
+      accountEmail: selectedAccount,
+      draftId: contactDraftId ?? "",
+      contactEmail: composeEmail,
+    },
+    {
+      uiOnly: true,
+      method: "POST",
+      enabled:
+        activePanel === "contact" &&
+        contactPanelVisible &&
+        !backgroundOnly &&
+        !isSampleContact &&
+        Boolean(
+          contactDraftId && composeEmail && selectedAccount && session?.email,
+        ),
+      staleTime: 60_000,
+      retry: contactReadRetry,
+      retryDelay: contactReadRetryDelay,
+      queryKeyScope: [session?.email ?? ""],
+    },
+  );
+  const recentQuery = contactDraftId ? draftRecentQuery : threadRecentQuery;
   const profileWanted =
     contactPanelVisible &&
     activePanel === "contact" &&
@@ -520,13 +547,13 @@ export function RightContextPanel({
   );
   // A sync event refetches these reads as background work, and a paused mailbox
   // answers a background read with 503. The person is looking at this panel, so
-  // retry once as their own foreground read (refetch() is claimed foreground).
+  // retry once as their own foreground read (refetch is claimed foreground).
   const pausedRetryKeys = useRef(new Set<string>());
   const refetchRecent = recentQuery.refetch;
   const refetchProfileOnPause = profileQuery.refetch;
   const recentPaused = hasPausedCode(recentQuery.error);
   const profilePaused = hasPausedCode(profileQuery.error);
-  const pausedRetryScope = `${selectedAccount}|${selectedThreadId ?? ""}|${item?.fromEmail ?? ""}`;
+  const pausedRetryScope = `${selectedAccount}|${selectedThreadId ?? contactDraftId ?? ""}|${item?.fromEmail ?? ""}`;
   useEffect(() => {
     if (!contactReadEnabled && !composeReadEnabled) return;
     if (recentPaused && !pausedRetryKeys.current.has(`r|${pausedRetryScope}`)) {
@@ -1118,12 +1145,12 @@ function RecentContactMessages({
                 event.preventDefault();
                 onOpenRelatedMessage?.(recent.threadId, recent.item);
               }}
-              className="ContactPane-data flex h-4 min-w-0 cursor-pointer items-center text-[13px] leading-4 tracking-[0.065px] text-[color:var(--mail-contact-muted)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              className="mail-contact-data flex h-4 min-w-0 cursor-pointer items-center text-[13px] leading-4 tracking-[0.065px] text-[color:var(--mail-contact-muted)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
             >
-              <div className="ContactPane-data-title min-w-0 flex-1 truncate text-left text-[13px] font-normal leading-4 tracking-[0.065px] text-[color:var(--mail-contact-muted)] group-hover:text-foreground">
+              <div className="mail-contact-data-title min-w-0 flex-1 truncate text-left text-[13px] font-normal leading-4 tracking-[0.065px] text-[color:var(--mail-contact-muted)] group-hover:text-foreground">
                 {recent.subject || t("mail.inbox.noSubject")}
               </div>
-              <time className="ContactPane-data-timestamp ml-auto hidden shrink-0 pl-2 text-muted-foreground group-hover:block group-focus-within:block">
+              <time className="mail-contact-data-timestamp ml-auto hidden shrink-0 pl-2 text-muted-foreground group-hover:block group-focus-within:block">
                 {recent.dateLabel}
               </time>
             </div>

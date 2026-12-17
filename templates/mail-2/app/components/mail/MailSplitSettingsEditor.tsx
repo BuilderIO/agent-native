@@ -424,39 +424,40 @@ export function addMailSplitFromSearch(
   };
 }
 
-export function splitAutoLabelQuery(raw: string) {
+export function splitSplitLabelQuery(raw: string) {
   const match = raw
     .trim()
     .match(
-      /^(?:\((.*)\)\s+(AND|OR)\s+)?\((autolabel:[a-z0-9_]+(?:\s+OR\s+autolabel:[a-z0-9_]+)*)\)$/i,
+      /^(?:\((.*)\)\s+(AND|OR)\s+)?\(((?:splitlabel|autolabel):[a-z0-9_]+(?:\s+OR\s+(?:splitlabel|autolabel):[a-z0-9_]+)*)\)$/i,
     );
   if (!match)
-    return /\bautolabel:/i.test(raw)
+    return /\b(?:splitlabel|autolabel):/i.test(raw)
       ? null
       : { query: raw, ids: [] as string[], join: "or" as const };
+  const labelGroup = match[3] ?? "";
   return {
     query: match[1] ?? "",
-    ids: [...match[3]!.matchAll(/autolabel:([a-z0-9_]+)/gi)].map(
-      (item) => item[1]!,
-    ),
+    ids: [
+      ...labelGroup.matchAll(/(?:splitlabel|autolabel):([a-z0-9_]+)/gi),
+    ].map((item) => item[1]!),
     join:
       match[2]?.toLowerCase() === "and" ? ("and" as const) : ("or" as const),
   };
 }
 
-export function combineAutoLabelQuery(
+export function combineSplitLabelQuery(
   query: string,
   ids: readonly string[],
   join: "and" | "or",
 ) {
   if (!ids.length) return query;
-  const labels = `(${ids.map((id) => `autolabel:${id}`).join(" OR ")})`;
+  const labels = `(${ids.map((id) => `splitlabel:${id}`).join(" OR ")})`;
   return query.trim()
     ? `(${query.trim()}) ${join.toUpperCase()} ${labels}`
     : labels;
 }
 
-function AutoLabelsHeading() {
+function SplitLabelsHeading() {
   const t = useT();
   return (
     <span className="flex items-center gap-1.5" data-split-auto-labels-heading>
@@ -474,7 +475,7 @@ function UnavailableAutoLabels() {
   const t = useT();
   return (
     <div className="grid gap-2 text-sm" data-split-auto-labels-unavailable>
-      <AutoLabelsHeading />
+      <SplitLabelsHeading />
       <div className="flex items-center gap-2">
         <select
           aria-label={t(
@@ -519,7 +520,7 @@ function AutoLabelPicker({
     },
   );
   const settings = labels.data as MailAutoLabelSettings | undefined;
-  const parsed = splitAutoLabelQuery(value);
+  const parsed = splitSplitLabelQuery(value);
   const joinRef = useRef<"and" | "or">(parsed?.join ?? "or");
   const retryingRef = useRef(false);
   useEffect(() => {
@@ -591,7 +592,7 @@ function AutoLabelPicker({
   if (!available.length)
     return (
       <div className="grid gap-2 text-sm">
-        <AutoLabelsHeading />
+        <SplitLabelsHeading />
         <p className="text-xs text-muted-foreground">
           {t("mail.workspace.splitEditor.noAutoLabelsAvailable")}
         </p>
@@ -602,7 +603,7 @@ function AutoLabelPicker({
     .map((label) => label.name);
   return (
     <div className="grid gap-2 text-sm">
-      <AutoLabelsHeading />
+      <SplitLabelsHeading />
       <div className="flex items-center gap-2">
         <select
           aria-label={t(
@@ -613,7 +614,7 @@ function AutoLabelPicker({
           onChange={(event) => {
             const join = event.target.value === "and" ? "and" : "or";
             joinRef.current = join;
-            onChange(combineAutoLabelQuery(parsed.query, parsed.ids, join));
+            onChange(combineSplitLabelQuery(parsed.query, parsed.ids, join));
           }}
         >
           <option value="or">OR</option>
@@ -642,7 +643,7 @@ function AutoLabelPicker({
                       ? [...parsed.ids, label.id!]
                       : parsed.ids.filter((id) => id !== label.id);
                   onChange(
-                    combineAutoLabelQuery(parsed.query, ids, joinRef.current),
+                    combineSplitLabelQuery(parsed.query, ids, joinRef.current),
                     checked === true ? label.name : undefined,
                   );
                 }}
@@ -2315,10 +2316,10 @@ export function MailSplitSettingsEditor({
                     {t("mail.workspace.splitEditor.cancel")}
                   </Button>
                   {/* Save is offered for a turned-off split too: with three
-                      splits already on, adding a fourth created a definition
-                      whose editor had no way to keep it, and every close path
-                      asked to discard it (CEN-mail-2-030). Saving keeps the
-                      definition turned off; Turn On still needs a free slot. */}
+ splits already on, adding a fourth created a definition
+ whose editor had no way to keep it, and every close path
+ asked to discard it (CEN-mail-2-030). Saving keeps the
+ definition turned off; Turn On still needs a free slot. */}
                   <Button
                     disabled={saving}
                     onClick={async () => {

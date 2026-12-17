@@ -19,7 +19,7 @@ export interface SplitFolderTooltip {
   shortcut: SplitFolderShortcut;
 }
 
-export interface SplitAutoLabelQuery {
+export interface SplitLabelQuery {
   /** The part of the split query that is not an auto-label reference. */
   residue: string;
   /** Auto-label ids referenced by the query, in order. */
@@ -28,16 +28,16 @@ export interface SplitAutoLabelQuery {
   joinType: "AND" | "OR" | null;
 }
 
-const AUTO_LABEL_TOKEN = /autolabel:([a-zA-Z0-9_]+)/gi;
-// The editor's canonical combined form: `(plain query) AND|OR (autolabel:a OR
-// autolabel:b)`, or a bare `(autolabel:a OR autolabel:b)` group. Reading the
+const SPLIT_LABEL_TOKEN = /(?:splitlabel|autolabel):([a-zA-Z0-9_]+)/gi;
+// The editor's canonical combined form: `(plain query) AND|OR (splitlabel:a OR
+// splitlabel:b)`, or a bare `(splitlabel:a OR splitlabel:b)` group. Reading the
 // join positionally keeps a literal `AND`/`OR` inside the plain query or a
 // field value from being mistaken for the join.
-const AUTO_LABEL_QUERY =
-  /^(?:\((.*)\)\s+(AND|OR)\s+)?\(((?:autolabel:[a-zA-Z0-9_]+(?:\s+(?:AND|OR)\s+autolabel:[a-zA-Z0-9_]+)*))\)$/i;
+const SPLIT_LABEL_QUERY =
+  /^(?:\((.*)\)\s+(AND|OR)\s+)?\(((?:(?:splitlabel|autolabel):[a-zA-Z0-9_]+(?:\s+(?:AND|OR)\s+(?:splitlabel|autolabel):[a-zA-Z0-9_]+)*))\)$/i;
 const TEMPLATE_LABEL_PREFIX = "autoLabelTemplate";
 
-interface ParsedAutoLabelQuery {
+interface ParsedSplitLabelQuery {
   residue: string;
   ids: string[];
   /** Join between the plain query and the label group, when both are present. */
@@ -48,12 +48,12 @@ interface ParsedAutoLabelQuery {
 
 /**
  * Parse only the editor's canonical combined form. Label ids come from the
- * matched label group (group 3), so an `autolabel:` token quoted inside the
+ * matched label group (group 3), so an `splitlabel:` token quoted inside the
  * plain query or a field value is never mistaken for a referenced label.
  */
-function parseAutoLabelQuery(query: string): ParsedAutoLabelQuery {
+function parseLabelGroupQuery(query: string): ParsedSplitLabelQuery {
   const trimmed = query.trim();
-  const combined = trimmed.match(AUTO_LABEL_QUERY);
+  const combined = trimmed.match(SPLIT_LABEL_QUERY);
   if (!combined)
     return {
       residue: trimmed,
@@ -61,7 +61,7 @@ function parseAutoLabelQuery(query: string): ParsedAutoLabelQuery {
       residueJoinType: null,
       labelJoinType: null,
     };
-  const ids = [...(combined[3] ?? "").matchAll(AUTO_LABEL_TOKEN)].map(
+  const ids = [...(combined[3] ?? "").matchAll(SPLIT_LABEL_TOKEN)].map(
     (match) => match[1]!,
   );
   if (ids.length === 0)
@@ -90,9 +90,9 @@ function parseAutoLabelQuery(query: string): ParsedAutoLabelQuery {
  * it references. A query with no auto-label reference, or one that does not
  * use the editor's canonical combined form, is returned unchanged.
  */
-export function parseSplitAutoLabelQuery(query: string): SplitAutoLabelQuery {
+export function parseSplitLabelQuery(query: string): SplitLabelQuery {
   const { residue, ids, residueJoinType, labelJoinType } =
-    parseAutoLabelQuery(query);
+    parseLabelGroupQuery(query);
   return {
     residue,
     ids,
@@ -194,7 +194,7 @@ export function splitFolderDescription({
   const query = definition?.query.trim() ?? "";
   if (!query) return splitName;
   const { residue, ids, residueJoinType, labelJoinType } =
-    parseAutoLabelQuery(query);
+    parseLabelGroupQuery(query);
   if (ids.length === 0) return query;
   if (ids.every((id) => id.startsWith(TEMPLATE_LABEL_PREFIX)))
     return translate("mail.inbox.splitTooltipIssue");
@@ -227,7 +227,7 @@ export function splitOwnLabelIds(
   autoLabels: readonly MailAutoLabelMapping[] | undefined,
 ): string[] {
   const query = definition?.query.trim() ?? "";
-  const autoLabelIds = query ? parseAutoLabelQuery(query).ids : [];
+  const autoLabelIds = query ? parseLabelGroupQuery(query).ids : [];
   return [
     ...(definition?.labelIds ?? []),
     ...autoLabelIds.flatMap((id) => {

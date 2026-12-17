@@ -157,7 +157,7 @@ export function scopeMailActions<T extends Record<string, unknown>>(
 }
 
 export type GmailCallClass = {
-  /** Census label: `read:<action>`, `open:thread:<action>`, `worker:sync`, ... */
+  /** Census label: `read:<action>`, `open:thread:<action>`, `worker:sync`,... */
   label: string;
   /** True when this call must not reach Gmail. */
   refuse: boolean;

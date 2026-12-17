@@ -3981,7 +3981,10 @@ export class MailLocalStore {
         const split = this.configuration.settings.splits.find(
           (item) => item.externalId === listId,
         );
-        if (split && /(?:^|[^a-z0-9_])autolabel:/i.test(split.query)) {
+        if (
+          split &&
+          /(?:^|[^a-z0-9_])(?:splitlabel|autolabel):/i.test(split.query)
+        ) {
           const pageKey = this.autoLabelKey({
             ...this.configuration,
             autoLabels: result.autoLabels ?? [],

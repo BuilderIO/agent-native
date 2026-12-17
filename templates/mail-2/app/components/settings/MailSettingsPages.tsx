@@ -903,7 +903,7 @@ const ALL_PAGES: readonly MailSettingsPageDefinition[] = [
         settings: [
           setting("emoji", "Emoji", "radio", "emojiTone", {
             description: "Pick the skin tone your emoji will use by default.",
-            footer: "To use an emoji, just type : then the emoji's name!",
+            footer: "Insert an emoji by typing : followed by its name.",
             options: [
               { value: "none", label: "Default" },
               { value: "light", label: "Light" },
@@ -1511,10 +1511,6 @@ function SettingsNavigateLink({
   search?: string | undefined;
   t: MailSettingsTranslator;
 }) {
-  // `settingsPageHref` already carries the app mount, so handing it to a router
-  // Link applied the basename twice (/mail-2/mail-2/... -> 404). The
-  // router-relative path keeps the mounted URL in the rendered href, so
-  // cmd-click/new-tab still opens the right page.
   return (
     <Link
       className={NAVIGATE_LINK_CLASS}
@@ -3226,7 +3222,7 @@ export function MailKeyboardHelpSettingsPage({
                   ))}
                 </div>
               }
-              className="ShortcutsHelp-shortcut-row h-6 py-0 sm:py-0 [&_.agent-native-settings-row__layout]:h-full [&_.agent-native-settings-row__layout]:flex-row [&_.agent-native-settings-row__layout]:items-center [&_.agent-native-settings-row__layout]:justify-between"
+              className="mail-shortcuts-help-shortcut-row h-6 py-0 sm:py-0 [&_.agent-native-settings-row__layout]:h-full [&_.agent-native-settings-row__layout]:flex-row [&_.agent-native-settings-row__layout]:items-center [&_.agent-native-settings-row__layout]:justify-between"
               id={`mail-setting-keyboard-${row.id}`}
               key={row.id}
               label={row.label}

@@ -26,7 +26,7 @@ export const TEXT_COLORS = [
 /** The first swatch means "remove the color mark". */
 export const NO_TEXT_COLOR = 0;
 
-// Only plain rgb() reaches the mark, so pasted or restored markup cannot
+// Only plain rgb reaches the mark, so pasted or restored markup cannot
 // smuggle any other declaration into the style attribute.
 const RGB_COLOR = /^rgb\(\s*\d{1,3},\s*\d{1,3},\s*\d{1,3}\s*\)$/;
 

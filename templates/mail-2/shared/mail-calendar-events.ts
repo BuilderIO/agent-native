@@ -68,7 +68,7 @@ const CalendarEventSchema = z
     declined: z.boolean().optional(),
     /** The viewer organized the event, so they may edit or delete it. */
     canModify: z.boolean().optional(),
-    /** Provider event type when it is not an ordinary event (birthday, focusTime, ...). */
+    /** Provider event type when it is not an ordinary event (birthday, focusTime,...). */
     eventType: z.string().min(1).optional(),
     /** The event's iCalUID, which `respond-to-calendar-invite` identifies it by. */
     iCalUid: z.string().min(1).optional(),

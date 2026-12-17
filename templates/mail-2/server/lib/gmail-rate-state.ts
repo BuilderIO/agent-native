@@ -4,9 +4,9 @@
  * Two independent pieces, both in process memory (a cold start forgets them,
  * which only costs one more attempt):
  * - `lastExceededQuotaAt`: the next sync fans out serially until a sync
- *   finishes without a quota error.
+ * finishes without a quota error.
  * - the rate breaker: while open, background Gmail calls are refused before
- *   any network request. Foreground calls never consult it.
+ * any network request. Foreground calls never consult it.
  */
 // Original: A:136395 runSerially after quota; A:132185 RATE_LIMITING breaker.
 export const GMAIL_BREAKER_MIN_MS = 5_000;

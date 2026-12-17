@@ -180,9 +180,6 @@ export function useWorkspaceItemNavigation({
         updateParams(updates, true);
         return;
       }
-      // Move the visible highlight with the key, not with the debounced route
-      // write: the reference highlights the next row on the first J press
-      // (thread-list-folder-and-search-bar _moveDownHandler.highlightThread).
       setKeyboardSelection({ viewKey, threadId: item.threadId });
       setKeyboardPending(true);
       focusInboxItem(item.threadId, { keyboardNavigation: true });

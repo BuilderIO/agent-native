@@ -1208,7 +1208,7 @@ export function MailCommandRegion({
       ? () => updateParams({ getMeToZero: "1" })
       : null,
     // The dialog lives in this region, which only mounts while the palette is
-    // open; a local flag would be lost when `run()` closes the palette first.
+    // open; a local flag would be lost when `run` closes the palette first.
     // The URL parameter keeps the dialog mounted for its own open state.
     openBulkActions: canEditMail
       ? () => updateParams({ bulkActions: "1" })
@@ -3112,7 +3112,7 @@ export function MailCommandRegion({
                     </>
                   )}
                   {/* The Starred filter lives in the registry group, which lists it
-                    only inside the Filter Conversations chooser. */}
+ only inside the Filter Conversations chooser. */}
                   {sharingLab && (sampleMode || collaborationDraftId) ? (
                     <PaletteLocalSharingResults
                       labels={{

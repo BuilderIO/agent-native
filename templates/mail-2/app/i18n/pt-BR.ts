@@ -135,7 +135,7 @@ const messages = {
       },
     },
     footer: {
-      emoji: "Para usar um emoji, digite : seguido do nome do emoji.",
+      emoji: "Insira um emoji digitando : seguido do nome.",
       "remote-image-policy":
         "Para ver as imagens de uma mensagem, pressione ⌘ K e selecione Mostrar imagens.",
     },
@@ -1708,7 +1708,7 @@ const messages = {
       archivePreviewOnly:
         "Apenas prévia. Continuar não cria regras de arquivamento nem altera seus e-mails.",
       splitsReviewSubtitle:
-        "As caixas divididas agrupam as mensagens assim que chegam, facilitando ver o que pede atenção.",
+        "As caixas divididas filtram as mensagens recebidas em listas separadas conforme suas regras salvas.",
       splitsNoAccount:
         "Nenhuma caixa de e-mail conectada está selecionada. Continue sem alterar as configurações de split.",
       splitsUnavailable:
@@ -2295,7 +2295,7 @@ const messages = {
       draft: "Rascunho",
       autoDraft: "Rascunho automático",
       contextHint:
-        "Referindo-se à última conversa? Pressione {{shortcut}} para destacar este rascunho!",
+        "Respondendo à mensagem mais recente? Pressione {{shortcut}} para abrir o rascunho em uma janela separada.",
       writeANote: "Escreva uma nota",
       aiHint: "Dica: pressione ⌘J para usar a IA",
       sayHello: "Diga olá",
@@ -3095,7 +3095,7 @@ const messages = {
         saveFailed: "Não foi possível salvar o trecho.",
         invalid: "Adicione um nome e o texto do trecho.",
         missingBody: "Adicione o texto do trecho.",
-        empty: "Você ainda não tem Trechos. Pressione C para criar um Trecho!",
+        empty: "Nenhum trecho ainda. Pressione C para criar o primeiro.",
         noMatches: "Nenhum trecho correspondente",
       },
       signaturePreferences: {
@@ -3565,6 +3565,8 @@ const messages = {
     },
     navigation: {
       switchFolders: "Trocar de pasta",
+      appMail: "Mail",
+      inviteToMail: "Convidar para o Mail",
       folders: "Pastas",
       compose: "Escrever",
       search: "Pesquisar",

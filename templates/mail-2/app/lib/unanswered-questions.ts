@@ -221,7 +221,7 @@ export function stripQuotedHistory(rawText: string): {
       cutOffset = offset;
       break;
     }
-    // Multi-line "On ... \n ... wrote:" attribution header
+    // Multi-line "On... \n... wrote:" attribution header
     if (
       /^On\s+.+$/i.test(trimmed) &&
       i + 1 < lines.length &&
@@ -395,7 +395,7 @@ export function extractIncomingQuestions(
       return true;
     });
 
-    // If a message has an intro line like "Before I lock ..., could you confirm
+    // If a message has an intro line like "Before I lock..., could you confirm
     // three quick details?" followed by the actual numbered/explicit questions,
     // skip the meta lead-in so the checklist cites the real questions cleanly.
     const hasSpecificFollowUps = candidateQuestions.some(

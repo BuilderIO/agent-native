@@ -57,8 +57,13 @@ export function inboxRowPendingStatuses(
   for (const { status, operation } of entries) {
     if (!IN_FLIGHT.has(status) || !operation.threadIds) continue;
     if (changesRowPresence(operation)) continue;
-    for (const threadId of operation.threadIds)
-      statuses.set(threadId, "update");
+    for (const threadId of operation.threadIds) {
+      if (operation.type !== "set-unread") {
+        statuses.set(threadId, "update");
+      } else if (!statuses.has(threadId)) {
+        statuses.set(threadId, "read-state");
+      }
+    }
   }
   if (sample && !sample.archiving) statuses.set(sample.threadId, "update");
   return statuses;

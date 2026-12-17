@@ -546,8 +546,6 @@
   flex: 5.25 0 0;
 }
 
-/* The original keeps its list visible beside an open conversation; on narrow
-   screens the aside collapses to the back rail and the list stays hidden. */
 .mail-thread-inbox-list {
   display: flex;
   flex-direction: column;

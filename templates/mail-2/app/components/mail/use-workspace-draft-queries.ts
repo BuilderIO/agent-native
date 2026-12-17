@@ -253,17 +253,14 @@ export function useWorkspaceDraftQueries({
     firstPage: gmailDraftsQuery.data ?? cachedDraftsPage,
     viewerScope: [...viewerQueryKeyScope, destination],
   });
-  const recipient =
+  const contactDraft =
     providerReady &&
     !draftSessionState.firstPageError &&
     !composeOpen &&
     gmailDraftsQuery.data
-      ? composeRecipientContactItem(
-          highlightedDraft(
-            filterVisibleDrafts(draftPagination.drafts, queryText),
-            selectedDraftId,
-          )?.to,
-          gmailAccountEmail,
+      ? highlightedDraft(
+          filterVisibleDrafts(draftPagination.drafts, queryText),
+          selectedDraftId,
         )
       : null;
   const gmailDraftQuery = useActionQuery(
@@ -403,7 +400,11 @@ export function useWorkspaceDraftQueries({
       },
     },
     draftPagination,
-    draftContact: recipient,
+    draftContact: composeRecipientContactItem(
+      contactDraft?.to,
+      gmailAccountEmail,
+    ),
+    contactDraftId: contactDraft?.draftId ?? null,
     recentDraft: draftSessionState.recentDraft,
     // A saved edit invalidates the detail while the list can still use its
     // cached rows. The composer hydrates once per draft ID, so giving it the

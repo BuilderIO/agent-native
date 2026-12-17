@@ -126,7 +126,7 @@ const messages = {
       },
     },
     footer: {
-      emoji: "若要使用表情符號，請輸入 : 再輸入表情符號的名稱。",
+      emoji: "輸入 : 再加上名稱即可插入表情符號。",
       "remote-image-policy": "若要查看郵件中的圖片，請按 ⌘ K，再選擇顯示圖片。",
     },
     description: {
@@ -1574,7 +1574,7 @@ const messages = {
       archivePreviewOnly:
         "僅供預覽。繼續不會建立封存規則，也不會變更你的郵件。",
       splitsReviewSubtitle:
-        "分欄收件匣會將新郵件分類，讓你更容易看見哪些郵件需要處理。",
+        "分欄收件匣依你儲存的規則將新郵件篩選到不同列表中。",
       splitsNoAccount: "尚未選取已連接的信箱。請繼續，不變更任何分割設定。",
       splitsUnavailable: "此信箱無法使用分割設定。請繼續，不變更你的分割設定。",
       splitsLoading: "正在載入你的分割收件匣…",
@@ -2105,7 +2105,7 @@ const messages = {
       simulatedSendNotice: "僅模擬傳送，未透過 Gmail 傳送郵件。",
       draft: "草稿",
       autoDraft: "自動草稿",
-      contextHint: "引用上一段對話？按下 {{shortcut}} 在獨立視窗中開啟此草稿！",
+      contextHint: "正在回覆最新郵件？按下 {{shortcut}} 在獨立視窗中開啟草稿。",
       writeANote: "寫一則筆記",
       aiHint: "提示：按 ⌘J 使用 AI",
       sayHello: "打個招呼",
@@ -2773,7 +2773,7 @@ const messages = {
         saveFailed: "無法儲存片段。",
         invalid: "請新增名稱與片段文字。",
         missingBody: "請新增片段文字。",
-        empty: "你目前沒有片段。按 C 建立片段！",
+        empty: "尚無片段。按下 C 建立第一個片段。",
         noMatches: "沒有符合的片段",
       },
       signaturePreferences: {
@@ -3213,6 +3213,8 @@ const messages = {
     },
     navigation: {
       switchFolders: "切換資料夾",
+      appMail: "Mail",
+      inviteToMail: "邀請加入 Mail",
       folders: "資料夾",
       compose: "撰寫",
       search: "搜尋",

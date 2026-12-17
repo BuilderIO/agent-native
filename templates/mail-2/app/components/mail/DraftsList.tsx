@@ -13,6 +13,7 @@ import {
   Fragment,
   memo,
   useCallback,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -359,9 +360,11 @@ DraftRow.displayName = "DraftRow";
 
 function DesktopDraftGroups({
   drafts,
+  getRowsContainer,
   children: renderDraft,
 }: {
   drafts: GmailDraftListItem[];
+  getRowsContainer: () => HTMLDivElement | null;
   children: (draft: GmailDraftListItem) => ReactNode;
 }) {
   const t = useT();
@@ -382,20 +385,66 @@ function DesktopDraftGroups({
       earlierIn: (month) => t("mail.inbox.dateEarlierIn", { month }),
     },
     timeZone,
+    true,
   );
-  return drafts.map((draft, index) => {
-    const label = groups.get(index);
-    return (
-      <Fragment key={draft.draftId}>
-        {label && (
-          <div className="mail-date-separator" data-date-group>
-            {label}
-          </div>
-        )}
-        {renderDraft(draft)}
-      </Fragment>
-    );
-  });
+  const firstId = drafts[0]?.draftId;
+  const secondId = drafts[1]?.draftId;
+  const secondGroup = groups.get(1);
+  const previous = useRef({ firstId, secondId, secondGroup });
+  const [leaving, setLeaving] = useState<{
+    draftId: string;
+    nextId: string;
+    nextGroup: string;
+  } | null>(null);
+  useLayoutEffect(() => {
+    const last = previous.current;
+    previous.current = { firstId, secondId, secondGroup };
+    if (
+      last.firstId &&
+      firstId &&
+      firstId === last.secondId &&
+      last.secondGroup &&
+      !drafts.some(({ draftId }) => draftId === last.firstId) &&
+      getRowsContainer()?.scrollTop === 0
+    ) {
+      setLeaving({
+        draftId: last.firstId,
+        nextId: firstId,
+        nextGroup: last.secondGroup,
+      });
+    } else {
+      setLeaving((current) => (current?.nextId === firstId ? current : null));
+    }
+  }, [drafts, firstId, secondId, secondGroup, getRowsContainer]);
+  return (
+    <>
+      {leaving && leaving.nextId === firstId ? (
+        <div
+          aria-hidden="true"
+          className="mail-draft-leading-exit"
+          data-draft-list-leading-exit=""
+          key={leaving.draftId}
+          onAnimationEnd={() => setLeaving(null)}
+        >
+          <div className="mail-draft-leading-exit-space" />
+          <div className="mail-date-separator">{leaving.nextGroup}</div>
+        </div>
+      ) : null}
+      {drafts.map((draft, index) => {
+        const label = groups.get(index);
+        return (
+          <Fragment key={draft.draftId}>
+            {label && (
+              <div className="mail-date-separator" data-date-group>
+                {label}
+              </div>
+            )}
+            {renderDraft(draft)}
+          </Fragment>
+        );
+      })}
+    </>
+  );
 }
 
 export function DraftsList({
@@ -728,7 +777,11 @@ export function DraftsList({
 
         {showRows &&
           (groupByDate ? (
-            <DesktopDraftGroups drafts={visibleDrafts}>
+            <DesktopDraftGroups
+              key={accountEmail}
+              drafts={visibleDrafts}
+              getRowsContainer={getRowsContainer}
+            >
               {renderDraft}
             </DesktopDraftGroups>
           ) : (

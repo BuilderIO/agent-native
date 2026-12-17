@@ -129,7 +129,7 @@ const messages = {
       },
     },
     footer: {
-      emoji: "이모지를 사용하려면 : 다음에 이모지 이름을 입력하세요!",
+      emoji: "이모지를 삽입하려면 : 다음에 이름을 입력하세요.",
       "remote-image-policy":
         "메일의 이미지가 보이게 하려면 ⌘ K를 누르고 이미지 표시를 선택하세요.",
     },
@@ -1639,7 +1639,7 @@ const messages = {
       archivePreviewOnly:
         "미리보기 전용입니다. 계속해도 보관처리 규칙이 생성되거나 메일이 변경되지 않습니다.",
       splitsReviewSubtitle:
-        "분할 받은편지함은 새 메일을 받는 즉시 분류해 확인할 메일을 쉽게 찾도록 도와줘요.",
+        "분할 받은편지함은 저장한 규칙에 따라 새 메일을 별도 목록으로 필터링합니다.",
       splitsNoAccount:
         "연결된 메일함이 선택되지 않았습니다. 분할 설정을 변경하지 않고 계속하세요.",
       splitsUnavailable:
@@ -2205,7 +2205,7 @@ const messages = {
       draft: "임시보관함",
       autoDraft: "자동 초안",
       contextHint:
-        "이전 대화를 참조하나요? {{shortcut}} 키를 눌러 이 초안을 별도 창으로 여세요.",
+        "가장 최근 메시지에 답장 중인가요? 초안을 별도 창으로 열려면 {{shortcut}} 키를 누르세요.",
       writeANote: "메모 작성",
       aiHint: "팁: AI를 사용하려면 ⌘J를 누르세요",
       sayHello: "인사말을 입력하세요",
@@ -2922,7 +2922,7 @@ const messages = {
         saveFailed: "스니펫을 저장할 수 없습니다.",
         invalid: "이름과 스니펫 텍스트를 입력하세요.",
         missingBody: "스니펫 텍스트를 입력하세요.",
-        empty: "스니펫이 아직 없습니다. C를 눌러 스니펫을 만들어 보세요!",
+        empty: "스니펫이 아직 없습니다. C를 눌러 처음 스니펫을 만드세요.",
         noMatches: "일치하는 스니펫 없음",
       },
       signaturePreferences: {
@@ -3378,6 +3378,8 @@ const messages = {
     },
     navigation: {
       switchFolders: "폴더 전환",
+      appMail: "Mail",
+      inviteToMail: "Mail에 초대",
       folders: "폴더",
       compose: "작성",
       search: "검색",

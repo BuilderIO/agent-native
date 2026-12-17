@@ -258,19 +258,19 @@ export function KeyboardHelpPanel({
           ref={panelRef}
           aria-label={t("mail.keyboardHelp.title")}
           aria-modal="true"
-          className="mail-keyboard-help ShortcutsHelp-inner flex max-w-[calc(100vw-40px)] shrink-0 flex-col"
+          className="mail-keyboard-help mail-shortcuts-help-inner flex max-w-[calc(100vw-40px)] shrink-0 flex-col"
           data-mail-keyboard-help
           onClick={focusSearch}
           role="dialog"
         >
-          <div className="mail-keyboard-help-header ShortcutsHelp-header">
-            <div className="ShortcutsHelp-input-container">
+          <div className="mail-keyboard-help-header mail-shortcuts-help-header">
+            <div className="mail-shortcuts-help-input-container">
               <Input
                 ref={searchRef}
                 aria-label={t("mail.keyboardHelp.searchLabel")}
                 title={t("mail.keyboardHelp.searchLabel")}
                 autoComplete="off"
-                className="mail-keyboard-help-search ShortcutsHelp-input"
+                className="mail-keyboard-help-search mail-shortcuts-help-input"
                 onChange={(event) => setQuery(event.currentTarget.value)}
                 placeholder={t("mail.keyboardHelp.searchPlaceholder")}
                 spellCheck={false}
@@ -280,7 +280,7 @@ export function KeyboardHelpPanel({
             </div>
             <button
               aria-label={t("mail.keyboardHelp.close")}
-              className="mail-keyboard-help-close ShortcutsHelp-close"
+              className="mail-keyboard-help-close mail-shortcuts-help-close"
               onClick={close}
               type="button"
             >
@@ -290,12 +290,12 @@ export function KeyboardHelpPanel({
 
           <div
             aria-hidden="true"
-            className="mail-keyboard-help-header-gradient ShortcutsHelp-header-gradient"
+            className="mail-keyboard-help-header-gradient mail-shortcuts-help-header-gradient"
             data-show={scrolled ? "true" : "false"}
           />
           <div
             aria-label={t("mail.keyboardHelp.listLabel")}
-            className="mail-keyboard-help-scroll ShortcutsHelp-column"
+            className="mail-keyboard-help-scroll mail-shortcuts-help-column"
             data-mail-keyboard-help-scroll
             onScroll={(event) => setScrolled(event.currentTarget.scrollTop > 0)}
             role="region"
@@ -317,9 +317,9 @@ export function KeyboardHelpPanel({
                     data-mail-keyboard-help-group={group.id}
                     key={group.id}
                   >
-                    <table className="mail-keyboard-help-rows ShortcutsHelp-subtable-table">
-                      <caption className="mail-keyboard-help-heading ShortcutsHelp-shortcut-row">
-                        <span className="ShortcutsHelp-subtable-title">
+                    <table className="mail-keyboard-help-rows mail-shortcuts-help-subtable-table">
+                      <caption className="mail-keyboard-help-heading mail-shortcuts-help-shortcut-row">
+                        <span className="mail-shortcuts-help-subtable-title">
                           {group.label}
                         </span>
                       </caption>
@@ -330,7 +330,7 @@ export function KeyboardHelpPanel({
                       <tbody>
                         {group.rows.map((row) => (
                           <tr
-                            className="mail-keyboard-help-row ShortcutsHelp-shortcut-row"
+                            className="mail-keyboard-help-row mail-shortcuts-help-shortcut-row"
                             data-highlighted={
                               query.trim() !== ""
                                 ? String(row.highlighted)
@@ -340,7 +340,7 @@ export function KeyboardHelpPanel({
                           >
                             <th scope="row">
                               <span
-                                className="mail-keyboard-help-label ShortcutsHelp-shortcut-name"
+                                className="mail-keyboard-help-label mail-shortcuts-help-shortcut-name"
                                 data-scoring-mask={
                                   row.productName ? "product-name" : undefined
                                 }

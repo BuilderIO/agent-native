@@ -131,7 +131,7 @@ const messages = {
       },
     },
     footer: {
-      emoji: "To use an emoji, just type : then the emoji's name!",
+      emoji: "Insert an emoji by typing : followed by its name.",
       "remote-image-policy":
         "To reveal a message’s images, press ⌘ K and choose Show Images.",
     },
@@ -1589,7 +1589,7 @@ const messages = {
         "Messages from social networks and online communities.",
       autoArchived: "Auto archived",
       splitsReviewSubtitle:
-        "Split Inboxes group new mail as it arrives, making it easier to see what needs your attention.",
+        "Split Inboxes filter incoming mail into separate lists that follow your saved rules.",
       splitsNoAccount:
         "No connected mailbox is selected. Continue without changing any split settings.",
       splitsUnavailable:
@@ -2212,7 +2212,7 @@ const messages = {
       draft: "Draft",
       autoDraft: "Auto Draft",
       contextHint:
-        "Referring to the last conversation? Hit {{shortcut}} to pop out this draft!",
+        "Replying to the most recent message? Press {{shortcut}} to open the draft in a separate window.",
       writeANote: "Jot a note",
       aiHint: "Tip: Hit ⌘J for AI",
       sayHello: "Say hello",
@@ -2955,7 +2955,7 @@ const messages = {
         saveFailed: "Couldn’t save the snippet.",
         invalid: "Add a name and snippet text.",
         missingBody: "Add snippet text.",
-        empty: "You currently have no Snippets. Hit C to create a Snippet!",
+        empty: "You have no snippets yet. Press C to create a snippet.",
         noMatches: "No matching snippets",
       },
       signaturePreferences: {
@@ -3432,6 +3432,8 @@ const messages = {
       mail: "Mail",
       calendar: "Calendar",
       workspace: "Mail workspace",
+      appMail: "Mail",
+      inviteToMail: "Invite to Mail",
     },
   },
   error: {

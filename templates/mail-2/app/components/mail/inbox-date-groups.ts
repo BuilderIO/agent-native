@@ -68,6 +68,7 @@ export function inboxDateGroups(
   locale = "en-US",
   labels: DateGroupLabels = englishLabels,
   timeZone?: string,
+  groupEarlierWeek = false,
 ): Map<number, string> {
   const dayNumber = ({ year, month, day }: ZoneDateParts) =>
     Date.UTC(year, month - 1, day) / 86_400_000;
@@ -168,6 +169,8 @@ export function inboxDateGroups(
     if (group.key === "future") continue;
     if (!group.day) break;
     if (group.key === `day:${today}`) continue;
+    if (mergeFrom < 0 && groupEarlierWeek && group.key !== `day:${today - 1}`)
+      mergeFrom = i;
     if (mergeFrom < 0 && previousDay >= 0 && groups[previousDay]!.count <= 2)
       mergeFrom = previousDay;
     previousDay = i;

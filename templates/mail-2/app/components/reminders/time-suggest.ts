@@ -2,7 +2,6 @@ import {
   listIanaZones,
   PLACE_SHORTHANDS,
   PLACE_ZONES,
-  PREFERRED_ZONE_TOKENS,
   ZONE_ABBREVIATIONS,
 } from "./time-suggest-zones";
 
@@ -26,2164 +25,2076 @@ export interface TimeSuggestion {
   someday: boolean;
 }
 
-interface Token {
-  type: string;
-  value: string;
-  parsed: number;
-  confidence?: number | undefined;
-  guessed?: boolean | undefined;
-  suggested?: boolean | undefined;
-  optional?: boolean | undefined;
-  tag?: string | undefined;
-}
-
-interface Slot {
-  type: string;
-  optional: boolean;
-  forceSuggest: boolean;
-  disableSuggest: boolean;
-  tag: string | undefined;
-}
-
-type Interpreter = "relative" | "subsequent" | "absolute";
-
-interface Rule {
-  interpreter: Interpreter;
-  confidence: number;
-  skipTimeUpgrade?: boolean;
-}
-
-interface Parse {
-  rule: string;
-  tokens: Token[];
-}
-
-interface Interpretation {
-  label: string;
-  date: Date;
-  confidence: number;
-  rule: string;
-  tokens: Token[];
-  timezoneConverted: boolean;
-  someday: boolean;
-}
-
-interface RelativeAmount {
-  quantity: number;
-  unit: Intl.RelativeTimeFormatUnit;
-}
-
-interface ResolvedOptions {
-  locale: string;
-  defaultTime: { hours: number; minutes: number };
-  monthBeforeDay: boolean;
-  businessDaysOnly: boolean;
-  skipPrepositions: boolean;
-  allowPastDates: boolean;
-  hideSuffixes: boolean;
-  minuteResolution: number;
-}
-
-const DAY_NAMES = [
-  "Sunday",
-  "Monday",
-  "Tuesday",
-  "Wednesday",
-  "Thursday",
-  "Friday",
-  "Saturday",
-];
-
-const MONTH_NAMES = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
-
-const ORDINAL_SUFFIX: Readonly<Record<number, string>> = {
-  1: "st",
-  2: "nd",
-  3: "rd",
-  21: "st",
-  22: "nd",
-  23: "rd",
-  31: "st",
-};
-
-const INPUT_REWRITES: ReadonlyArray<readonly [string, string]> = [
-  ["12 noon", "noon"],
-  ["12 midnight", "midnight"],
-  ["0000", "midnight"],
-  ["000", "midnight"],
-  ["q1", "qone"],
-  ["q2", "qtwo"],
-  ["q3", "qthree"],
-  ["q4", "qfour"],
-];
-
-const NUMBER_WORDS = words(
-  "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty",
-);
-const TENS_WORDS = words(
-  "ten twenty thirty forty fifty sixty seventy eighty ninety hundred",
-);
-const NAMED_TIMES: ReadonlyArray<readonly [string, string]> = [
-  ["dawn", "0600"],
-  ["breakfast", "0800"],
-  ["midday", "1200"],
-  ["noon", "1200"],
-  ["lunch", "1200"],
-  ["teatime", "1500"],
-  ["dinner", "1900"],
-  ["dusk", "2100"],
-  ["midnight", "2400"],
-];
-const ORDINAL_WORDS = words(
-  "first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth",
-);
-const MONTH_NUMBERS = words(
-  "1 2 3 4 5 6 7 8 9 10 11 12 01 02 03 04 05 06 07 08 09",
-);
-const HOUR_NUMBERS = words(
-  "1 2 3 4 5 6 7 8 9 00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24",
-);
-const DAY_NUMBERS = words(
-  "1 2 3 4 5 6 7 8 9 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31",
-);
-
-const VOCABULARY: ReadonlyArray<readonly [string, readonly string[]]> = [
-  ["unit", words("minutes mins hours hrs days weeks fortnights months years")],
-  ["timespan", ["week", "month", "quarter", "year"]],
-  ["dayname", DAY_NAMES.map((name) => name.toLowerCase())],
-  ["monthname", MONTH_NAMES.map((name) => name.toLowerCase())],
-  ["quartername", ["qone", "qtwo", "qthree", "qfour"]],
-  ["am", ["am", "pm"]],
-  ["th", ["st", "nd", "rd", "th"]],
-  ["this", ["this"]],
-  ["a", ["a", "an"]],
-  ["and", ["and", "&"]],
-  ["the", ["the"]],
-  ["next", ["next"]],
-  ["tomorrow", ["tomorrow", "tomorow", "tmrw"]],
-  ["today", ["today"]],
-  ["tonight", ["tonight"]],
-  ["daylight", ["morning", "afternoon", "evening", "night"]],
-  ["colon", [":"]],
-  ["of", ["of"]],
-  ["time", ["time"]],
-  ["someday", ["whenever", "meh", "shrug"]],
-  ["slash", ["/", "\\", "-", "–"]],
-  ["on", ["on", "this", "until", "to"]],
-  ["at", ["at", "@"]],
-  ["in", ["in", "after", "for"]],
-];
-
-const UNIT_ALIASES: Readonly<Record<string, string>> = {
-  hrs: "hours",
-  mins: "minutes",
-};
-
-const COMPATIBLE_UNIT_PAIRS = new Set([
-  "hours:minutes",
-  "days:hours",
-  "weeks:days",
-  "months:days",
-  "months:weeks",
-  "years:weeks",
-  "years:months",
-]);
-
-const RELATIVE_UNITS: Readonly<Record<string, Intl.RelativeTimeFormatUnit>> = {
-  minutes: "minute",
-  hours: "hour",
-  days: "day",
-  weeks: "week",
-  months: "month",
-  years: "year",
-};
-
-const BASE_RULES: ReadonlyArray<
-  readonly [string, (monthBeforeDay: boolean) => Rule]
-> = [
-  [
-    "in? quantity unit and? quantity?> unit? time?",
-    () => ({ interpreter: "relative", confidence: 0.9 }),
-  ],
-  [
-    "in? quantity unit and?> a> unit",
-    () => ({ interpreter: "relative", confidence: 0.9 }),
-  ],
-  [
-    "in? a? unit and? quantity unit",
-    () => ({ interpreter: "relative", confidence: 0.9 }),
-  ],
-  [
-    "in? a? unit and?> a?> unit?",
-    () => ({ interpreter: "relative", confidence: 0.9 }),
-  ],
-  [
-    "on? next? dayname daylight?",
-    () => ({ interpreter: "subsequent", confidence: 0.95 }),
-  ],
-  [
-    "tomorrow daylight?",
-    () => ({ interpreter: "subsequent", confidence: 1.2 }),
-  ],
-  ["this?> daylight?", () => ({ interpreter: "subsequent", confidence: 0.3 })],
-  ["today>", () => ({ interpreter: "subsequent", confidence: 1 })],
-  ["tonight", () => ({ interpreter: "subsequent", confidence: 0.8 })],
-  [
-    "at?> hour> am?> today",
-    () => ({ interpreter: "subsequent", confidence: 1, skipTimeUpgrade: true }),
-  ],
-  [
-    "next monthname",
-    () => ({
-      interpreter: "subsequent",
-      confidence: 0.4,
-      skipTimeUpgrade: true,
-    }),
-  ],
-  [
-    "next quartername",
-    () => ({
-      interpreter: "subsequent",
-      confidence: 0.4,
-      skipTimeUpgrade: true,
-    }),
-  ],
-  ["someday", () => ({ interpreter: "subsequent", confidence: 0.5 })],
-  [
-    "next timespan",
-    () => ({
-      interpreter: "subsequent",
-      confidence: 0.9,
-      skipTimeUpgrade: true,
-    }),
-  ],
-  [
-    "in? monthname? year",
-    () => ({
-      interpreter: "subsequent",
-      confidence: 0.1,
-      skipTimeUpgrade: true,
-    }),
-  ],
-  [
-    "in? quartername> year?",
-    () => ({
-      interpreter: "subsequent",
-      confidence: 0.1,
-      skipTimeUpgrade: true,
-    }),
-  ],
-  [
-    "on? dayname? the? day th? slash? of? month slash?> year?",
-    (monthBeforeDay) => ({
-      interpreter: "absolute",
-      confidence: monthBeforeDay ? 0.05 : 0.5,
-    }),
-  ],
-  [
-    "on? dayname? month slash? day th? slash?> year?",
-    (monthBeforeDay) => ({
-      interpreter: "absolute",
-      confidence: monthBeforeDay ? 0.5 : 0.05,
-    }),
-  ],
-  [
-    "on? year slash? month slash? day th?",
-    () => ({ interpreter: "absolute", confidence: 0.01 }),
-  ],
-];
-
-const SOMEDAY_TIME = 4e12;
 const MINUTE = 60_000;
-const HOUR = 60 * MINUTE;
-const DAY = 24 * HOUR;
+const HOUR = 3_600_000;
+const DAY = 86_400_000;
+const MAX_RESULTS = 3;
+const SOMEDAY = { y: 2096, m: 9, d: 2 };
 
-function words(value: string) {
-  return value.split(" ");
+const WEEKDAY_WORDS = [
+  ["sunday", "sun"],
+  ["monday", "mon"],
+  ["tuesday", "tues", "tue"],
+  ["wednesday", "weds", "wed"],
+  ["thursday", "thurs", "thur", "thu"],
+  ["friday", "fri"],
+  ["saturday", "sat"],
+];
+const NEXT_SHIFT_LIMIT = [6, 3, 3, 3, 4, 5, 5];
+const MONTH_WORDS = [
+  "january",
+  "february",
+  "march",
+  "april",
+  "may",
+  "june",
+  "july",
+  "august",
+  "september",
+  "october",
+  "november",
+  "december",
+];
+const EN_WEEKDAYS = WEEKDAY_WORDS.map((w) => cap(defined(w[0])));
+const EN_MONTHS = MONTH_WORDS.map(cap);
+const SINGLE_LETTER_MONTHS = new Set(["j", "n"]);
+
+type Unit = "minute" | "hour" | "day" | "week" | "month" | "year";
+const UNITS: Array<{ unit: Unit; words: string[]; prior: number }> = [
+  {
+    unit: "minute",
+    words: ["minute", "minutes", "mins", "min", "m"],
+    prior: 0.72,
+  },
+  { unit: "hour", words: ["hour", "hours", "hrs", "hr", "h"], prior: 0.716 },
+  { unit: "day", words: ["day", "days", "d"], prior: 0.68 },
+  { unit: "week", words: ["week", "weeks", "wks", "wk", "w"], prior: 0.486 },
+  { unit: "month", words: ["month", "months", "mo"], prior: 0.404 },
+  { unit: "year", words: ["year", "years", "yrs", "yr", "y"], prior: 0.108 },
+];
+const UNIT_MS: Partial<Record<Unit, number>> = {
+  minute: MINUTE,
+  hour: HOUR,
+};
+
+const NUMBER_WORDS: Array<[string, number]> = [
+  ["one", 1],
+  ["two", 2],
+  ["three", 3],
+  ["four", 4],
+  ["five", 5],
+  ["six", 6],
+  ["seven", 7],
+  ["eight", 8],
+  ["nine", 9],
+  ["ten", 10],
+  ["eleven", 11],
+  ["twelve", 12],
+  ["thirteen", 13],
+  ["fourteen", 14],
+  ["fifteen", 15],
+  ["sixteen", 16],
+  ["seventeen", 17],
+  ["eighteen", 18],
+  ["nineteen", 19],
+  ["twenty", 20],
+  ["thirty", 30],
+  ["forty", 40],
+  ["fifty", 50],
+  ["sixty", 60],
+  ["seventy", 70],
+  ["eighty", 80],
+  ["ninety", 90],
+];
+
+const PERIODS = [
+  { word: "morning", hour: 8 },
+  { word: "afternoon", hour: 13 },
+  { word: "evening", hour: 20 },
+];
+
+const NAMED_CLOCKS: Array<{
+  words: string[];
+  h: number;
+  mi: number;
+  text: string;
+}> = [
+  { words: ["noon", "midday"], h: 12, mi: 0, text: "at 12 pm" },
+  { words: ["midnight"], h: 23, mi: 59, text: "at midnight" },
+  { words: ["lunch"], h: 12, mi: 0, text: "at 12 pm" },
+  { words: ["dinner"], h: 19, mi: 0, text: "at 7 pm" },
+];
+
+function defined<T>(value: T | null | undefined): T {
+  if (value === undefined || value === null)
+    throw new TypeError("expected a value");
+  return value;
 }
 
-function capitalize(value: string) {
-  return value.replace(/[a-z]/, (letter) => letter.toUpperCase());
+function cap(word: string) {
+  return defined(word[0]).toUpperCase() + word.slice(1);
 }
 
-function titleCase(value: string) {
-  return value.replace(
-    /\w\S*/g,
-    (word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase(),
-  );
+interface Ctx {
+  now: number;
+  locale: string;
+  english: boolean;
+  monthFirst: boolean;
+  deftH: number;
+  deftM: number;
+  business: boolean;
+  skipPrep: boolean;
+  allowPast: boolean;
+  hideSuffix: boolean;
 }
 
-function prefixFilter(prefix: string, list: readonly string[]) {
-  return list.filter((item) => item.startsWith(prefix));
+interface Wall {
+  y: number;
+  m: number;
+  d: number;
+  h: number;
+  mi: number;
 }
 
-function addDays(date: Date, amount: number) {
-  const result = new Date(date);
-  result.setDate(result.getDate() + amount);
-  return result;
-}
+type Tk = { s: string; k: "n" | "w" | "o" };
 
-function dateKey(date: Date) {
-  const time = date.getTime();
-  return Number.isNaN(time) ? "invalid" : String(Math.floor(time / 1000));
-}
-
-function uniqueBy<T>(items: readonly T[], key: (item: T) => string) {
-  const seen = new Set<string>();
-  const result: T[] = [];
-  for (const item of items) {
-    const value = key(item);
-    if (seen.has(value)) continue;
-    seen.add(value);
-    result.push(item);
+const zoneFormatters = new Map<string, Intl.DateTimeFormat>();
+function wallIn(zone: string, at: number): Wall {
+  let f = zoneFormatters.get(zone);
+  if (!f) {
+    f = new Intl.DateTimeFormat("en-US", {
+      timeZone: zone,
+      hourCycle: "h23",
+      year: "numeric",
+      month: "numeric",
+      day: "numeric",
+      hour: "numeric",
+      minute: "numeric",
+    });
+    zoneFormatters.set(zone, f);
   }
-  return result;
-}
-
-interface ZoneTables {
-  zoneTokens: string[];
-  namedZoneTokens: string[];
-  preferredZoneTokens: string[];
-  multiWordZones: Map<string, string[]>;
-  zoneByCity: Map<string, string>;
-  placeZones: Map<string, string>;
-  spelledOutZones: Map<string, string>;
-}
-
-let zoneTables: ZoneTables | null = null;
-
-function getZoneTables(): ZoneTables {
-  if (zoneTables) return zoneTables;
-  const abbreviationTokens = Object.keys(ZONE_ABBREVIATIONS).map((key) =>
-    key.toLowerCase(),
-  );
-  const shorthandTokens = Object.keys(PLACE_SHORTHANDS).map((key) =>
-    key.toLowerCase(),
-  );
-  const placeTokens = Object.keys(PLACE_ZONES).map((key) =>
-    key.replace(/ /g, "_").toLowerCase(),
-  );
-  const zoneByCity = new Map<string, string>();
-  for (const zone of listIanaZones()) {
-    const city = zone.match(/\/([^/]*)$/)?.[1];
-    if (!city || zone.startsWith("Etc/")) continue;
-    zoneByCity.set(city.replace("-", "_").toLowerCase(), zone);
-  }
-  const namedZoneTokens = [
-    ...shorthandTokens,
-    ...placeTokens,
-    ...zoneByCity.keys(),
-  ];
-  const zoneTokens = [...abbreviationTokens, ...namedZoneTokens];
-  const multiWordZones = new Map<string, string[]>();
-  for (const token of zoneTokens) {
-    if (!token.includes("_")) continue;
-    const [first = ""] = token.split("_");
-    const list = multiWordZones.get(first) ?? [];
-    list.push(token);
-    multiWordZones.set(first, list);
-  }
-  const placeZones = new Map<string, string>();
-  for (const [name, zone] of Object.entries(PLACE_ZONES)) {
-    placeZones.set(name.toLowerCase(), zone);
-  }
-  const spelledOutZones = new Map<string, string>();
-  for (const [name, zone] of Object.entries(ZONE_ABBREVIATIONS)) {
-    if (name !== name.toUpperCase())
-      spelledOutZones.set(name.toLowerCase(), zone);
-  }
-  zoneTables = {
-    spelledOutZones,
-    zoneTokens,
-    namedZoneTokens,
-    preferredZoneTokens: [
-      ...PREFERRED_ZONE_TOKENS,
-      ...abbreviationTokens,
-      ...shorthandTokens,
-    ],
-    multiWordZones,
-    zoneByCity,
-    placeZones,
-  };
-  return zoneTables;
-}
-
-function resolveZone(token: string) {
-  const tables = getZoneTables();
-  const upper = token.toUpperCase();
-  const abbreviation = ZONE_ABBREVIATIONS[upper];
-  if (abbreviation) {
-    return { zone: abbreviation, placeName: false, placeShorthand: false };
-  }
-  const spelledOut = tables.spelledOutZones.get(token);
-  if (spelledOut) {
-    return { zone: spelledOut, placeName: true, placeShorthand: false };
-  }
-  const city = tables.zoneByCity.get(token);
-  if (city) return { zone: city, placeName: true, placeShorthand: false };
-  const shorthand = PLACE_SHORTHANDS[upper];
-  if (shorthand) {
-    return {
-      zone: PLACE_ZONES[shorthand],
-      placeName: false,
-      placeShorthand: true,
-    };
-  }
+  const v: Record<string, number> = {};
+  for (const p of f.formatToParts(new Date(at)))
+    if (p.type !== "literal") v[p.type] = Number(p.value);
   return {
-    zone: tables.placeZones.get(token.replace(/_/g, " ").toLowerCase()),
-    placeName: true,
-    placeShorthand: false,
+    y: defined(v.year),
+    m: defined(v.month) - 1,
+    d: defined(v.day),
+    h: defined(v.hour) % 24,
+    mi: defined(v.minute),
   };
 }
 
-const INTL_CACHE_LIMIT = 64;
-const wallClockFormatters = new Map<string, Intl.DateTimeFormat>();
-const localeDateFormatters = new Map<string, Intl.DateTimeFormat>();
-const relativeTimeFormatters = new Map<string, Intl.RelativeTimeFormat>();
-const unitFormatters = new Map<string, Intl.NumberFormat>();
-const listFormatters = new Map<string, Intl.ListFormat>();
-const monthBeforeDayCache = new Map<string, boolean>();
-const localizedDigitsCache = new Map<string, ReadonlyMap<string, string>>();
+const utcOfWall = (w: Wall) => Date.UTC(w.y, w.m, w.d, w.h, w.mi);
 
-function localizedDigitsFor(locale: string) {
-  const cached = localizedDigitsCache.get(locale);
-  if (cached) return cached;
-  const formatter = new Intl.NumberFormat(locale, { useGrouping: false });
-  const digits = new Map<string, string>();
-  for (let digit = 0; digit < 10; digit += 1) {
-    const localized = formatter.format(digit);
-    if (localized !== String(digit)) digits.set(localized, String(digit));
-  }
-  if (localizedDigitsCache.size >= INTL_CACHE_LIMIT) {
-    const oldest = localizedDigitsCache.keys().next().value;
-    if (oldest !== undefined) localizedDigitsCache.delete(oldest);
-  }
-  localizedDigitsCache.set(locale, digits);
-  return digits;
+function instantOf(zone: string | null, w: Wall): number {
+  if (zone === null) return new Date(w.y, w.m, w.d, w.h, w.mi).getTime();
+  const guess = utcOfWall(w);
+  const skew = (t: number) => utcOfWall(wallIn(zone, t)) - t;
+  return guess - skew(guess - skew(guess));
 }
 
-function normalizeLocalizedDigits(value: string, locale: string) {
-  const digits = localizedDigitsFor(locale);
-  if (digits.size === 0) return value;
-  return Array.from(
-    value,
-    (character) => digits.get(character) ?? character,
-  ).join("");
+function wallOf(zone: string | null, at: number): Wall {
+  if (zone !== null) return wallIn(zone, at);
+  const d = new Date(at);
+  return {
+    y: d.getFullYear(),
+    m: d.getMonth(),
+    d: d.getDate(),
+    h: d.getHours(),
+    mi: d.getMinutes(),
+  };
 }
 
-function relativeTimeFormatterFor(
-  locale: string,
-  numeric: "always" | "auto" = "always",
-): Intl.RelativeTimeFormat {
-  const key = `${locale}|${numeric}`;
-  const cached = relativeTimeFormatters.get(key);
-  if (cached) return cached;
-  const formatter = new Intl.RelativeTimeFormat(locale, {
-    numeric,
-    style: "long",
+function shiftDays(w: Wall, n: number): Wall {
+  const d = new Date(Date.UTC(w.y, w.m, w.d + n));
+  return { ...w, y: d.getUTCFullYear(), m: d.getUTCMonth(), d: d.getUTCDate() };
+}
+
+const monthLength = (y: number, m: number) =>
+  new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+const dayIndex = (w: Wall) => Math.round(Date.UTC(w.y, w.m, w.d) / DAY);
+const weekdayOf = (w: Wall) => new Date(Date.UTC(w.y, w.m, w.d)).getUTCDay();
+
+function ordinal(n: number) {
+  const t = n % 100;
+  if (t >= 11 && t <= 13) return `${n}th`;
+  return `${n}${["th", "st", "nd", "rd"][n % 10 > 3 ? 0 : n % 10]}`;
+}
+
+function asciiDigits(text: string) {
+  return text.replace(/\p{Nd}/gu, (ch) => {
+    const cp = defined(ch.codePointAt(0));
+    let zero = cp;
+    while (/\p{Nd}/u.test(String.fromCodePoint(zero - 1))) zero -= 1;
+    return String((cp - zero) % 10);
   });
-  if (relativeTimeFormatters.size >= INTL_CACHE_LIMIT) {
-    const oldest = relativeTimeFormatters.keys().next().value;
-    if (oldest !== undefined) relativeTimeFormatters.delete(oldest);
+}
+
+function tokenize(input: string) {
+  const text = asciiDigits(input.toLowerCase());
+  const trimmed = text.replace(/^ +| +$/g, "");
+  const toks: Tk[] = [];
+  const re =
+    /(\d+)(?:st|nd|rd|th)(?![\p{L}])|q[1-4](?!\d)|\d+(?:[./:-]\d+)*[./:-]?|[\p{L}\p{M}]+|@/gu;
+  for (const m of trimmed.matchAll(re)) {
+    if (m[1] !== undefined) toks.push({ s: m[1], k: "o" });
+    else
+      toks.push({
+        s: m[0] === "@" ? "at" : m[0],
+        k: /^\d/.test(m[0]) ? "n" : "w",
+      });
   }
-  relativeTimeFormatters.set(key, formatter);
-  return formatter;
+  if (toks.length > 1)
+    for (const tok of toks)
+      if (tok.k === "n" && /^\d{1,2}\.$/.test(tok.s))
+        tok.s = tok.s.slice(0, -1);
+  return { toks, blank: trimmed === "", spaced: /\s$/.test(text) };
 }
 
-function localizeRelativeDayPrefix(label: string, locale: string) {
-  const day = label.match(/^(today|tomorrow)(?=\s|$)/)?.[0];
-  if (!day) return label;
-  return label.replace(
-    day,
-    relativeTimeFormatterFor(locale, "auto").format(
-      day === "today" ? 0 : 1,
-      "day",
-    ),
-  );
-}
+const prefixOf = (word: string, tok: string, min = 1) =>
+  tok.length >= min && word.startsWith(tok);
 
-function unitFormatterFor(
-  locale: string,
-  unit: Intl.RelativeTimeFormatUnit,
-): Intl.NumberFormat {
-  const key = `${locale}|${unit}`;
-  const cached = unitFormatters.get(key);
-  if (cached) return cached;
-  const formatter = new Intl.NumberFormat(locale, {
-    style: "unit",
-    unit,
-    unitDisplay: "long",
-  });
-  if (unitFormatters.size >= INTL_CACHE_LIMIT) {
-    const oldest = unitFormatters.keys().next().value;
-    if (oldest !== undefined) unitFormatters.delete(oldest);
-  }
-  unitFormatters.set(key, formatter);
-  return formatter;
-}
-
-function listFormatterFor(locale: string): Intl.ListFormat {
-  const cached = listFormatters.get(locale);
-  if (cached) return cached;
-  const formatter = new Intl.ListFormat(locale, {
-    style: "long",
-    type: "conjunction",
-  });
-  if (listFormatters.size >= INTL_CACHE_LIMIT) {
-    const oldest = listFormatters.keys().next().value;
-    if (oldest !== undefined) listFormatters.delete(oldest);
-  }
-  listFormatters.set(locale, formatter);
-  return formatter;
-}
-
-function localeDateFormatterFor(
-  locale: string,
-  options?: Intl.DateTimeFormatOptions,
-): Intl.DateTimeFormat {
-  const key = options ? `${locale}|${JSON.stringify(options)}` : locale;
-  const cached = localeDateFormatters.get(key);
-  if (cached) return cached;
-  const formatter = new Intl.DateTimeFormat(locale, options);
-  if (localeDateFormatters.size >= INTL_CACHE_LIMIT) {
-    const oldest = localeDateFormatters.keys().next().value;
-    if (oldest !== undefined) localeDateFormatters.delete(oldest);
-  }
-  localeDateFormatters.set(key, formatter);
-  return formatter;
-}
-
-function wallClockFormatterFor(zone: string): Intl.DateTimeFormat {
-  const cached = wallClockFormatters.get(zone);
-  if (cached) return cached;
-  const formatter = new Intl.DateTimeFormat("en-US", {
-    timeZone: zone,
-    hourCycle: "h23",
-    year: "numeric",
-    month: "numeric",
-    day: "numeric",
-    hour: "numeric",
-    minute: "numeric",
-    second: "numeric",
-  });
-  if (wallClockFormatters.size >= INTL_CACHE_LIMIT) {
-    const oldest = wallClockFormatters.keys().next().value;
-    if (oldest !== undefined) wallClockFormatters.delete(oldest);
-  }
-  wallClockFormatters.set(zone, formatter);
-  return formatter;
-}
-
-function wallClockUtcIn(instant: number, zone: string) {
-  const parts = wallClockFormatterFor(zone).formatToParts(instant);
-  const part = (type: Intl.DateTimeFormatPartTypes) =>
-    Number(parts.find((entry) => entry.type === type)?.value ?? 0);
-  return Date.UTC(
-    part("year"),
-    part("month") - 1,
-    part("day"),
-    part("hour") % 24,
-    part("minute"),
-    part("second"),
-  );
-}
-
-function instantInZone(wall: number, zone: string) {
-  const offsetAt = (instant: number) => wallClockUtcIn(instant, zone) - instant;
-  const before = offsetAt(wall - DAY);
-  const after = offsetAt(wall + DAY);
-  if (offsetAt(wall - before) === before) return wall - before;
-  if (offsetAt(wall - after) === after) return wall - after;
-  return wall - before;
-}
-
-export function monthBeforeDayFor(locale: string) {
-  const cached = monthBeforeDayCache.get(locale);
+const formatOrderCache = new Map<string, boolean>();
+export function monthBeforeDayFor(locale: string): boolean {
+  const cached = formatOrderCache.get(locale);
   if (cached !== undefined) return cached;
   let result: boolean;
   try {
-    const parts = localeDateFormatterFor(locale).formatToParts(
+    const parts = new Intl.DateTimeFormat(locale).formatToParts(
       new Date(2025, 1, 3),
     );
     result =
-      parts.findIndex((part) => part.type === "month") <
-      parts.findIndex((part) => part.type === "day");
+      parts.findIndex((p) => p.type === "month") <
+      parts.findIndex((p) => p.type === "day");
   } catch {
     result = locale === "en-US";
   }
-  if (monthBeforeDayCache.size >= INTL_CACHE_LIMIT) {
-    const oldest = monthBeforeDayCache.keys().next().value;
-    if (oldest !== undefined) monthBeforeDayCache.delete(oldest);
-  }
-  monthBeforeDayCache.set(locale, result);
+  formatOrderCache.set(locale, result);
   return result;
 }
 
-interface LocalizedVocabulary {
-  monthNames: readonly string[];
-  monthIndexByName: ReadonlyMap<string, number>;
-  dayNames: readonly string[];
-  dayIndexByName: ReadonlyMap<string, number>;
-  unitWords: ReadonlyArray<readonly [string, string]>;
+const nearness = (days: number) => 1 / (1 + Math.max(0, days) / 60);
+
+function dayCompletions(token: string, final: boolean): number[] {
+  const n = Number(token);
+  const out = [n];
+  if (final && token.length === 1 && n >= 1 && n <= 3)
+    for (let k = 0; k <= 9; k += 1) out.push(n * 10 + k);
+  return out.filter((d) => d >= 1 && d <= 31);
 }
 
-const localizedVocabularyCache = new Map<string, LocalizedVocabulary>();
-
-function lettersOnly(value: string) {
-  return value
-    .toLowerCase()
-    .normalize("NFKD")
-    .replace(/\p{M}/gu, "")
-    .replace(/[^\p{L}]+/gu, "");
-}
-
-function uniqueLetterNames(names: readonly string[]): string[] | null {
-  const letters = names.map(lettersOnly);
-  if (letters.some((name) => !name)) return null;
-  return new Set(letters).size === letters.length ? letters : null;
-}
-
-function buildLocalizedVocabulary(locale: string): LocalizedVocabulary {
-  let monthNames: string[] | null = null;
-  let dayNames: string[] | null = null;
-  let sharedMonthMarker: string | null = null;
-  try {
-    const monthFormatter = new Intl.DateTimeFormat(locale, { month: "long" });
-    const formattedMonths = Array.from({ length: 12 }, (_, index) =>
-      monthFormatter.format(new Date(2025, index, 15)),
-    );
-    const monthLetters = formattedMonths.map(lettersOnly);
-    monthNames = uniqueLetterNames(formattedMonths);
-    if (
-      !monthNames &&
-      monthLetters[0] &&
-      monthLetters.every((m) => m === monthLetters[0])
-    )
-      sharedMonthMarker = monthLetters[0];
-    const dayFormatter = new Intl.DateTimeFormat(locale, { weekday: "long" });
-    dayNames = uniqueLetterNames(
-      Array.from({ length: 7 }, (_, index) =>
-        dayFormatter.format(new Date(2025, 0, 5 + index)),
-      ),
-    );
-  } catch {
-    monthNames = null;
-    dayNames = null;
+function monthDayList(
+  ctx: Ctx,
+  today: Wall,
+  m: number,
+  days: number[],
+  dayFirst: boolean,
+  year: number | null,
+): DayPick[] {
+  const picks: DayPick[] = [];
+  for (const d of days) {
+    let w = upcomingFor(today, m, d);
+    if (year !== null) {
+      const typed = {
+        y: year,
+        m,
+        d: Math.min(d, monthLength(year, m)),
+        h: 0,
+        mi: 0,
+      };
+      if (dayIndex(typed) >= dayIndex(today)) w = typed;
+    }
+    if (d > monthLength(w.y, m) && d !== days[0]) continue;
+    picks.push({
+      w,
+      text: dateText(ctx, w, today, dayFirst, false),
+      score:
+        0.25 *
+        nearness(dayIndex(w) - dayIndex(today)) *
+        (d === days[0] ? 1 : 0.9),
+    });
   }
-  const unitWords: Array<readonly [string, string]> = [];
-  const canonicalByUnit: Readonly<Record<string, string>> = {
-    minute: "minutes",
-    hour: "hours",
-    day: "days",
-    week: "weeks",
-    month: "months",
-    year: "years",
+  return picks;
+}
+
+function weekdayNumberDates(
+  ctx: Ctx,
+  today: Wall,
+  wd: number,
+  n: number,
+): DayPick[] {
+  const picks: DayPick[] = [];
+  const add = (w: Wall) => {
+    const text = ctx.english
+      ? `${ctx.skipPrep ? "" : "on "}${EN_WEEKDAYS[wd]} ${ctx.hideSuffix ? w.d : ordinal(w.d)} ${EN_MONTHS[w.m]}${w.y !== today.y ? ` ${w.y}` : ""}`
+      : dateText(ctx, w, today, true, true);
+    picks.push({ w, text, score: 0.045 - dayIndex(w) * 1e-9 });
   };
-  for (const [unit, canonical] of Object.entries(canonicalByUnit)) {
-    for (const unitDisplay of ["long", "short", "narrow"] as const) {
-      try {
-        const parts = new Intl.NumberFormat(locale, {
-          style: "unit",
-          unit: unit as Intl.NumberFormatOptions["unit"],
-          unitDisplay,
-        }).formatToParts(3);
-        const word = lettersOnly(
-          parts.find((part) => part.type === "unit")?.value ?? "",
-        );
-        if (word && !unitWords.some(([existing]) => existing === word))
-          unitWords.push([word, canonical]);
-      } catch {
-        continue;
+  if (ctx.monthFirst) {
+    if (n < 1 || n > 12) return picks;
+    const year = today.m < n - 1 ? today.y : today.y + 1;
+    for (let d = 1; d <= monthLength(year, n - 1); d += 1) {
+      const w = { y: year, m: n - 1, d, h: 0, mi: 0 };
+      if (weekdayOf(w) === wd && dayIndex(w) > dayIndex(today)) add(w);
+    }
+  } else if (n >= 1 && n <= 31) {
+    for (let k = 0; k < 24 && picks.length < 3; k += 1) {
+      const total = today.y * 12 + today.m + k;
+      const y = Math.floor(total / 12);
+      const m = total - y * 12;
+      if (n > monthLength(y, m)) continue;
+      const w = { y, m, d: n, h: 0, mi: 0 };
+      if (weekdayOf(w) === wd && dayIndex(w) > dayIndex(today)) add(w);
+    }
+  }
+  return picks;
+}
+
+function domList(ctx: Ctx, days: number[]): DaySel {
+  return (today) => {
+    const picks: DayPick[] = [];
+    for (const d of days)
+      for (let k = 0, found = 0; k < 14 && found < 3; k += 1) {
+        const total = today.y * 12 + today.m + k;
+        const y = Math.floor(total / 12);
+        const m = total - y * 12;
+        if (d > monthLength(y, m)) continue;
+        const w = { y, m, d, h: 0, mi: 0 };
+        if (dayIndex(w) <= dayIndex(today)) continue;
+        found += 1;
+        picks.push({
+          w,
+          text: dateText(ctx, w, today, true, false),
+          score:
+            0.1 *
+            nearness(dayIndex(w) - dayIndex(today)) *
+            (d === days[0] ? 1 : 0.9),
+        });
+      }
+    return picks;
+  };
+}
+
+interface DayPick {
+  w: Wall;
+  text: string;
+  score: number;
+  auto?: boolean;
+  tonight?: boolean;
+  period?: boolean;
+  someday?: boolean;
+}
+type DaySel = (today: Wall) => DayPick[];
+
+interface ClockPick {
+  h: number;
+  mi: number;
+  text: string;
+  score: number;
+  single?: boolean;
+}
+interface ZonePick {
+  zone: string | null;
+  text: string;
+  score: number;
+}
+
+interface Slots {
+  day?: DaySel;
+  clock?: ClockPick[];
+  period?: { hour: number; word: string };
+  zone?: ZonePick[];
+  weight: number;
+  atOnly?: boolean;
+}
+
+interface Hit {
+  parts: string[];
+  at: number;
+  score: number;
+  zoned: boolean;
+  someday?: boolean;
+  tier?: number;
+}
+
+const formatterCache = new Map<string, Intl.DateTimeFormat>();
+function dtf(locale: string, key: string, opts: Intl.DateTimeFormatOptions) {
+  const k = `${locale}|${key}`;
+  let f = formatterCache.get(k);
+  if (!f) {
+    f = new Intl.DateTimeFormat(locale, opts);
+    formatterCache.set(k, f);
+  }
+  return f;
+}
+const rtfCache = new Map<string, Intl.RelativeTimeFormat>();
+function rtf(locale: string, numeric: "auto" | "always") {
+  const k = `${locale}|${numeric}`;
+  let f = rtfCache.get(k);
+  if (!f) {
+    f = new Intl.RelativeTimeFormat(locale, { numeric });
+    rtfCache.set(k, f);
+  }
+  return f;
+}
+
+function relativeDayText(ctx: Ctx, offset: number, english: string) {
+  if (ctx.english) return english;
+  return rtf(ctx.locale, "auto").format(offset, "day");
+}
+
+function weekdayText(ctx: Ctx, wd: number) {
+  if (ctx.english) return defined(EN_WEEKDAYS[wd]);
+  return dtf(ctx.locale, "wd", { weekday: "long", timeZone: "UTC" }).format(
+    new Date(Date.UTC(2023, 0, 1 + wd)),
+  );
+}
+
+function dateText(
+  ctx: Ctx,
+  w: Wall,
+  today: Wall,
+  dayFirst: boolean,
+  withWeekday: boolean,
+) {
+  const year = w.y !== today.y;
+  const suffix = ctx.hideSuffix;
+  if (ctx.english) {
+    const day = suffix ? String(w.d) : ordinal(w.d);
+    const base = dayFirst
+      ? `${day} ${EN_MONTHS[w.m]}`
+      : `${EN_MONTHS[w.m]} ${day}`;
+    const head = withWeekday ? `${EN_WEEKDAYS[weekdayOf(w)]} ` : "";
+    return `${ctx.skipPrep ? "" : withWeekday ? "" : "on "}${head}${base}${year ? ` ${w.y}` : ""}`.trim();
+  }
+  const f = dtf(ctx.locale, `date${year}${withWeekday}`, {
+    ...(withWeekday ? { weekday: "long" as const } : {}),
+    day: "numeric",
+    month: "long",
+    ...(year ? { year: "numeric" as const } : {}),
+  });
+  return f.format(
+    new Date(Date.UTC(w.y, w.m, w.d, 12)).getTime()
+      ? new Date(w.y, w.m, w.d, 12)
+      : new Date(),
+  );
+}
+
+function clockText(
+  ctx: Ctx,
+  h: number,
+  mi: number,
+  showMinutes: boolean,
+  english: string,
+) {
+  if (ctx.english) return english;
+  const f = dtf(ctx.locale, `clock${showMinutes}`, {
+    hour: "numeric",
+    ...(showMinutes ? { minute: "2-digit" as const } : {}),
+  });
+  return f.format(new Date(2000, 0, 1, h === 23 && mi === 59 ? 0 : h, mi));
+}
+
+function meridiemClock(
+  ctx: Ctx,
+  h: number,
+  mi: number,
+  ampm: "am" | "pm" | null,
+  showMinutes: boolean,
+  weight: number,
+  digitsForm = false,
+): ClockPick[] {
+  const out: ClockPick[] = [];
+  if (mi > 59) return out;
+  const mm = showMinutes ? `:${String(mi).padStart(2, "0")}` : "";
+  const add = (hour: number, minute: number, english: string, score: number) =>
+    out.push({
+      h: hour,
+      mi: minute,
+      text: clockText(
+        ctx,
+        hour,
+        minute,
+        showMinutes && !(hour === 23 && minute === 59),
+        english,
+      ),
+      score,
+    });
+  if (ampm) {
+    if (h === 0) h = 12;
+    if (h < 1 || h > 12) return out;
+    add(
+      (h % 12) + (ampm === "pm" ? 12 : 0),
+      mi,
+      `at ${h}${mm} ${ampm}`,
+      weight,
+    );
+    return out;
+  }
+  if (h > 24) return out;
+  if (h === 24 || (h === 0 && mi === 0 && digitsForm)) {
+    if (mi !== 0) return out;
+    add(23, 59, "at midnight", weight * 0.5);
+    return out;
+  }
+  if (h === 0 || h === 24) {
+    add(0, mi, `at 12${mm} am`, weight);
+    return out;
+  }
+  if (h > 12) {
+    add(h, mi, `at ${h - 12}${mm} pm`, weight);
+    return out;
+  }
+  if (h === 12) {
+    add(12, mi, `at 12${mm} pm`, weight);
+    add(23, 59, "at midnight", weight * 0.5);
+    return out;
+  }
+  if (h >= 7) add(h, mi, `at ${h}${mm} am`, weight * (h === 7 ? 1.04 : 1));
+  add(h + 12, mi, `at ${h}${mm} pm`, weight * (h >= 8 ? 0.5 : 1));
+  return out;
+}
+
+function readClock(
+  ctx: Ctx,
+  toks: Tk[],
+  i: number,
+  final: boolean,
+  afterDay: boolean,
+): Array<[ClockPick[], number]> {
+  const t = defined(toks[i]);
+  const n = toks[i + 1];
+  const out: Array<[ClockPick[], number]> = [];
+  const mer = (tok: Tk | undefined): "am" | "pm" | null =>
+    tok && tok.k === "w" && (tok.s === "am" || tok.s === "a")
+      ? "am"
+      : tok && tok.k === "w" && (tok.s === "pm" || tok.s === "p")
+        ? "pm"
+        : null;
+  if (t.k === "w") {
+    const picks: ClockPick[] = [];
+    for (const named of NAMED_CLOCKS) {
+      const min = named.words[0] === "lunch" ? 1 : 3;
+      if (named.words.some((w) => (final ? prefixOf(w, t.s, min) : w === t.s)))
+        picks.push({
+          h: named.h,
+          mi: named.mi,
+          text: clockText(ctx, named.h, named.mi, false, named.text),
+          score: named.h === 23 ? 0.5 : 1,
+        });
+    }
+    if (picks.length) out.push([picks, 1]);
+    return out;
+  }
+  if (t.k !== "n") return out;
+  const m = /^(\d+)(?:([:.])(\d*))?$/.exec(t.s);
+  if (!m) return out;
+  const dot = m[2] === ".";
+  const hasMin = m[3] !== undefined && m[3] !== "";
+  if (m[3] === "" && final) {
+    const h = Number(m[1]);
+    const list: ClockPick[] = [];
+    for (const mi of [0, 30])
+      list.push(...meridiemClock(ctx, h, mi, mer(n), true, 1));
+    if (list.length) out.push([list.slice(0, 3), 1]);
+    return out;
+  }
+  const meridiem = mer(n);
+  if (hasMin && defined(m[3]).length === 1 && final) {
+    const h = Number(m[1]);
+    const tails: Record<string, number[]> = {
+      "0": [0],
+      "1": [15],
+      "3": [30],
+      "4": [45],
+      "5": [50, 55],
+    };
+    const list: ClockPick[] = [];
+    for (const mi of tails[defined(m[3])] ?? [])
+      list.push(...meridiemClock(ctx, h, mi, mer(n), true, 1));
+    if (list.length) out.push([list, mer(n) ? 2 : 1]);
+    return out;
+  }
+  if (hasMin && defined(m[3]).length === 2) {
+    const h = Number(m[1]);
+    const mi = Number(m[3]);
+    if (meridiem) out.push([meridiemClock(ctx, h, mi, meridiem, true, 1), 2]);
+    else
+      out.push([
+        meridiemClock(ctx, h, mi, null, true, 1).filter(
+          (c) => !dot || c.h >= 12,
+        ),
+        1,
+      ]);
+    return out;
+  }
+  if (!hasMin) {
+    const digits = defined(m[1]);
+    if (digits.length <= 2) {
+      const h = Number(digits);
+      if (meridiem) out.push([meridiemClock(ctx, h, 0, meridiem, false, 1), 2]);
+      else if (afterDay && digits.length <= 2 && h >= 1 && h <= 12)
+        out.push([meridiemClock(ctx, h, 0, null, false, 1), 1]);
+    } else if (digits.length === 3 || digits.length === 4) {
+      const h = Number(digits.slice(0, digits.length - 2));
+      const mi = Number(digits.slice(-2));
+      if (digits !== "1000") {
+        if (meridiem)
+          out.push([meridiemClock(ctx, h, mi, meridiem, true, 1, true), 2]);
+        else {
+          const picks = meridiemClock(ctx, h, mi, null, true, 1, true);
+          for (const pick of picks) if (h >= 7 && h <= 12) pick.single = true;
+          out.push([picks, 1]);
+        }
       }
     }
   }
+  return out;
+}
+
+function weekdayMatches(tok: string, final: boolean): number[] {
+  const out: number[] = [];
+  WEEKDAY_WORDS.forEach((words, wd) => {
+    if (words.some((w) => (final ? prefixOf(w, tok) : w === tok))) out.push(wd);
+  });
+  return out;
+}
+
+function monthMatches(tok: string, final: boolean): number[] {
+  if (tok.length === 1 && !SINGLE_LETTER_MONTHS.has(tok)) return [];
+  const out: number[] = [];
+  MONTH_WORDS.forEach((word, m) => {
+    const short = word.slice(0, 3);
+    if (
+      final
+        ? prefixOf(word, tok)
+        : tok === word || tok === short || (m === 8 && tok === "sept")
+    )
+      out.push(m);
+  });
+  return out;
+}
+
+function upcomingFor(
+  today: Wall,
+  m: number,
+  d: number,
+  strictFuture = true,
+): Wall {
+  let y = today.y;
+  const make = (year: number) => ({
+    y: year,
+    m,
+    d: Math.min(d, monthLength(year, m)),
+    h: 0,
+    mi: 0,
+  });
+  let w = make(y);
   if (
-    sharedMonthMarker &&
-    !unitWords.some(([existing]) => existing === sharedMonthMarker)
-  )
-    unitWords.push([sharedMonthMarker, "months"]);
-  const monthIndexByName = new Map<string, number>();
-  for (const [index, name] of (monthNames ?? []).entries())
-    monthIndexByName.set(name, index);
-  const dayIndexByName = new Map<string, number>();
-  for (const [index, name] of (dayNames ?? []).entries())
-    dayIndexByName.set(name, index);
-  return {
-    monthNames: monthNames ?? [],
-    monthIndexByName,
-    dayNames: dayNames ?? [],
-    dayIndexByName,
-    unitWords,
+    strictFuture
+      ? dayIndex(w) <= dayIndex(today)
+      : dayIndex(w) < dayIndex(today)
+  ) {
+    y += 1;
+    w = make(y);
+  }
+  return w;
+}
+
+function dateDay(
+  ctx: Ctx,
+  m: number,
+  d: number,
+  dayFirst: boolean,
+  year: number | null,
+  score: number,
+): DaySel {
+  return (today) => {
+    const w =
+      year === null
+        ? upcomingFor(today, m, d)
+        : { y: year, m, d: Math.min(d, monthLength(year, m)), h: 0, mi: 0 };
+    const away = dayIndex(w) - dayIndex(today);
+    return [
+      {
+        w,
+        text: dateText(ctx, w, today, dayFirst, false),
+        score: score * nearness(away) * 0.25,
+      },
+    ];
   };
 }
 
-function localizedVocabularyFor(locale: string): LocalizedVocabulary {
-  const cached = localizedVocabularyCache.get(locale);
-  if (cached) return cached;
-  const vocabulary = buildLocalizedVocabulary(locale);
-  if (localizedVocabularyCache.size >= INTL_CACHE_LIMIT) {
-    const oldest = localizedVocabularyCache.keys().next().value;
-    if (oldest !== undefined) localizedVocabularyCache.delete(oldest);
-  }
-  localizedVocabularyCache.set(locale, vocabulary);
-  return vocabulary;
+function monthSpan(
+  ctx: Ctx,
+  m: number,
+  from: number,
+  dayFirst: boolean,
+): DaySel {
+  return (today) => {
+    const picks: DayPick[] = [];
+    let first = upcomingFor(today, m, from, false);
+    if (m === today.m) {
+      const todayAhead =
+        instantOf(null, { ...today, h: ctx.deftH, mi: ctx.deftM }) > ctx.now;
+      const start = todayAhead ? today.d : today.d + 1;
+      first =
+        start <= monthLength(today.y, m)
+          ? { y: today.y, m, d: start, h: 0, mi: 0 }
+          : { y: today.y + 1, m, d: 1, h: 0, mi: 0 };
+    }
+    for (let k = 0; k < 3; k += 1) {
+      const d = first.d + k;
+      if (d > monthLength(first.y, m)) break;
+      const w = { ...first, d };
+      picks.push({
+        w,
+        text: dateText(ctx, w, today, dayFirst, false),
+        score: 0.25 * nearness(dayIndex(w) - dayIndex(today)),
+      });
+    }
+    return picks;
+  };
 }
 
-const ruleCache = new Map<boolean, Map<string, Rule>>();
+function nextWeekdayPick(
+  ctx: Ctx,
+  today: Wall,
+  wd: number,
+  next: boolean,
+): DayPick {
+  const delta = ((wd - weekdayOf(today) + 6) % 7) + 1;
+  const jump =
+    next && delta <= defined(NEXT_SHIFT_LIMIT[wd]) ? delta + 7 : delta;
+  const w = shiftDays(today, jump);
+  const name = weekdayText(ctx, wd);
+  const text = ctx.english
+    ? next
+      ? `next ${name}`
+      : ctx.skipPrep
+        ? name
+        : `on ${name}`
+    : next
+      ? dateText(ctx, w, today, false, true)
+      : name;
+  return { w, text, score: (next ? 0.4 : 0.8) * 0.92 ** (jump - 1) };
+}
 
-function grammarFor(monthBeforeDay: boolean) {
-  const cached = ruleCache.get(monthBeforeDay);
-  if (cached) return cached;
-  const grammar = new Map<string, Rule>();
-  for (const [pattern, build] of BASE_RULES) {
-    const rule = build(monthBeforeDay);
-    if (rule.skipTimeUpgrade) {
-      grammar.set(pattern, rule);
-    } else {
-      grammar.set(`at?> hour colon?> minute? am? time? ${pattern}`, rule);
-      grammar.set(
-        `${pattern} at?> hour? colon?> minute? am? time? in? timezone?`,
-        rule,
+function readDay(
+  ctx: Ctx,
+  toks: Tk[],
+  i: number,
+  final: boolean,
+): Array<[DaySel, number, boolean]> {
+  const t = defined(toks[i]);
+  const nxt = toks[i + 1];
+  const out: Array<[DaySel, number, boolean]> = [];
+  const push = (sel: DaySel, used: number, isMeridiemLike = false) =>
+    out.push([sel, used, isMeridiemLike]);
+  if (t.k === "w") {
+    const w = t.s;
+    const isTomorrow = ["tomorrow", "tomorow", "tmrw"].some((x) =>
+      final ? prefixOf(x, w) : x === w,
+    );
+    if (isTomorrow)
+      push(
+        (today) => [
+          {
+            w: shiftDays(today, 1),
+            text: relativeDayText(ctx, 1, "tomorrow"),
+            score: 0.9,
+          },
+        ],
+        1,
       );
+    const isToday = final ? prefixOf("today", w, 3) : w === "today";
+    if (isToday)
+      push(
+        (today) => [
+          { w: today, text: relativeDayText(ctx, 0, "today"), score: 0.5 },
+        ],
+        1,
+      );
+    const isTonight =
+      (final ? prefixOf("tonight", w, 3) : w === "tonight") || w === "tn";
+    if (isTonight)
+      push(
+        (today) => [
+          {
+            w: today,
+            text: ctx.english ? "tonight" : relativeDayText(ctx, 0, "today"),
+            score: 0.4,
+            tonight: true,
+          },
+        ],
+        1,
+      );
+    const listWord =
+      final &&
+      ((i === 0 && toks.length === 1) || toks.length === 1) &&
+      (prefixOf("on", w) || prefixOf("until", w) || prefixOf("this", w, 3));
+    if (listWord)
+      push(
+        (today) =>
+          [1, 2, 3].map((k) => {
+            const wd = (weekdayOf(today) + k) % 7;
+            return nextWeekdayPick(ctx, today, wd, false);
+          }),
+        1,
+      );
+    if (w === "whenever")
+      push(
+        () => [
+          {
+            w: { ...SOMEDAY, h: 0, mi: 0 },
+            text: "whenever",
+            score: 0.00005,
+            someday: true,
+          },
+        ],
+        1,
+      );
+    if (
+      w === "next" ||
+      (!final && prefixOf("next", w, 3) && nxt) ||
+      (final && prefixOf("next", w))
+    ) {
+      if (nxt && nxt.k === "w") {
+        const nf = i + 1 === toks.length - 1;
+        for (const wd of weekdayMatches(nxt.s, nf))
+          push((today) => [nextWeekdayPick(ctx, today, wd, true)], 2);
+        for (const mo of monthMatches(nxt.s, nf))
+          push((today) => {
+            let y = today.y + 1;
+            const soon =
+              Date.UTC(y, mo, 1) - Date.UTC(today.y, today.m, today.d) <
+              90 * 86_400_000;
+            if (soon) y += 1;
+            const w2 = { y, m: mo, d: 1, h: 0, mi: 0 };
+            return [
+              {
+                w: w2,
+                text: ctx.english
+                  ? `next ${EN_MONTHS[mo]}`
+                  : dtf(ctx.locale, "month-year", {
+                      month: "long",
+                      year: "numeric",
+                      timeZone: "UTC",
+                    }).format(new Date(Date.UTC(y, mo, 1))),
+                score: 0.3,
+              },
+            ];
+          }, 2);
+        if (prefixOf("week", nxt.s) && nf ? true : nxt.s === "week")
+          push((today) => {
+            const sundayBased = weekdayOf(today);
+            const toMonday =
+              sundayBased === 0
+                ? 8
+                : 8 - sundayBased + (sundayBased >= 1 ? 0 : 0);
+            const w2 = shiftDays(today, toMonday);
+            return [
+              {
+                w: w2,
+                text: ctx.english
+                  ? "next week"
+                  : dateText(ctx, w2, today, false, true),
+                score: 0.58,
+              },
+            ];
+          }, 2);
+        if (
+          nf ? prefixOf("month", nxt.s) && nxt.s !== "mon" : nxt.s === "month"
+        )
+          push((today) => {
+            const w2 = {
+              y: today.m === 11 ? today.y + 1 : today.y,
+              m: (today.m + 1) % 12,
+              d: 1,
+              h: 0,
+              mi: 0,
+            };
+            return [
+              {
+                w: w2,
+                text: ctx.english
+                  ? "next month"
+                  : dateText(ctx, w2, today, false, false),
+                score: 0.48,
+              },
+            ];
+          }, 2);
+        if (nf ? prefixOf("year", nxt.s) : nxt.s === "year")
+          push((today) => {
+            const w2 = { y: today.y + 1, m: 0, d: 1, h: 0, mi: 0 };
+            return [
+              {
+                w: w2,
+                text: ctx.english
+                  ? "next year"
+                  : dateText(ctx, w2, today, false, false),
+                score: 0.366,
+              },
+            ];
+          }, 2);
+        if (nf ? prefixOf("quarter", nxt.s) : nxt.s === "quarter")
+          push((today) => {
+            const q = Math.floor(today.m / 3) + 1;
+            const w2 =
+              q === 4
+                ? { y: today.y + 1, m: 0, d: 1, h: 0, mi: 0 }
+                : { y: today.y, m: q * 3, d: 1, h: 0, mi: 0 };
+            return [
+              {
+                w: w2,
+                text: ctx.english
+                  ? "next quarter"
+                  : dateText(ctx, w2, today, false, false),
+                score: 0.23,
+              },
+            ];
+          }, 2);
+      }
+      if (final && i === toks.length - 1 && prefixOf("next", w)) {
+        push((today) => {
+          const toMonday = (8 - weekdayOf(today)) % 7 || 7;
+          const w2 = shiftDays(today, weekdayOf(today) === 0 ? 8 : toMonday);
+          return [{ w: w2, text: "next week", score: 0.362 }];
+        }, 1);
+        push(
+          (today) => [
+            {
+              w: {
+                y: today.m === 11 ? today.y + 1 : today.y,
+                m: (today.m + 1) % 12,
+                d: 1,
+                h: 0,
+                mi: 0,
+              },
+              text: "next month",
+              score: 0.299,
+            },
+          ],
+          1,
+        );
+        push((today) => {
+          const q = Math.floor(today.m / 3) + 1;
+          const w2 =
+            q === 4
+              ? { y: today.y + 1, m: 0, d: 1, h: 0, mi: 0 }
+              : { y: today.y, m: q * 3, d: 1, h: 0, mi: 0 };
+          return [{ w: w2, text: "next quarter", score: 0.229 }];
+        }, 1);
+      }
+    }
+    const wdFinal = final;
+    for (const wd of weekdayMatches(w, wdFinal)) {
+      push((today) => [nextWeekdayPick(ctx, today, wd, false)], 1);
+      if (
+        nxt &&
+        nxt.k === "n" &&
+        /^\d{1,2}$/.test(nxt.s) &&
+        i + 1 === toks.length - 1 &&
+        !wdFinal
+      ) {
+        const n = Number(nxt.s);
+        push((today) => weekdayNumberDates(ctx, today, wd, n), 2);
+      }
+    }
+    const months = monthMatches(w, final);
+    if (months.length) {
+      const m = defined(months[0]);
+      const dnum =
+        nxt && (nxt.k === "n" || nxt.k === "o") && /^\d{1,2}$/.test(nxt.s)
+          ? Number(nxt.s)
+          : null;
+      if (dnum !== null && dnum >= 1) {
+        const lastTok = i + 1 === toks.length - 1;
+        const year =
+          toks[i + 2] &&
+          defined(toks[i + 2]).k === "n" &&
+          /^\d{4}$/.test(defined(toks[i + 2]).s)
+            ? Number(defined(toks[i + 2]).s)
+            : null;
+        const days = dayCompletions(
+          defined(nxt).s,
+          lastTok && defined(nxt).k === "n",
+        ).filter((d) => d === dnum || d <= monthLength(2028, m));
+        push(
+          (today) => monthDayList(ctx, today, m, days, false, year),
+          year !== null ? 3 : 2,
+        );
+      } else if (nxt && nxt.k === "n" && /^\d{4}$/.test(nxt.s) && !final) {
+        const year = Number(nxt.s);
+        push(
+          (today) => [
+            {
+              w: { y: year, m, d: 1, h: 0, mi: 0 },
+              text: `to ${EN_MONTHS[m]} ${year}`,
+              score: 0.016,
+            },
+          ],
+          2,
+        );
+      } else {
+        push(monthSpan(ctx, m, 1, false), 1);
+      }
+    }
+    if (w === "q1" || /^q[1-4]$/.test(w)) {
+      const q = Number(w[1]);
+      push((today) => {
+        const y =
+          today.m < (q - 1) * 3
+            ? today.y
+            : today.y + (today.m >= q * 3 || today.m >= (q - 1) * 3 ? 1 : 0);
+        return [
+          {
+            w: { y, m: (q - 1) * 3, d: 1, h: 0, mi: 0 },
+            text: `in Q${q} ${y}`,
+            score: 0.04,
+          },
+        ];
+      }, 1);
+    }
+    if (w === "this" && nxt && nxt.k === "w") {
+      const nf = i + 1 === toks.length - 1;
+      for (const wd of weekdayMatches(nxt.s, nf))
+        push((today) => [nextWeekdayPick(ctx, today, wd, false)], 2);
+    }
+  } else {
+    const num = t.s;
+    if (
+      t.k === "o" ||
+      (/^\d{1,2}$/.test(num) &&
+        nxt &&
+        nxt.k === "w" &&
+        monthMatches(nxt.s, i + 1 === toks.length - 1).length)
+    ) {
+      const d = Number(num);
+      if (nxt && nxt.k === "w") {
+        const months = monthMatches(nxt.s, i + 1 === toks.length - 1);
+        if (months.length && d >= 1 && d <= 31) {
+          const year =
+            toks[i + 2] &&
+            defined(toks[i + 2]).k === "n" &&
+            /^\d{4}$/.test(defined(toks[i + 2]).s)
+              ? Number(defined(toks[i + 2]).s)
+              : null;
+          push(
+            dateDay(ctx, defined(months[0]), d, true, year, 1),
+            year !== null ? 3 : 2,
+          );
+        }
+      }
+    }
+    if (
+      /^\d{1,2}$/.test(num) &&
+      (t.k === "o" ||
+        (i > 0 && defined(toks[i - 1]).s === "the" && i === toks.length - 1))
+    ) {
+      const days = dayCompletions(num, final && t.k === "n");
+      if (days.length) push(domList(ctx, days), 1);
+    }
+    const trailing = /^(\d{1,2})[/]$/.exec(num);
+    if (trailing && final) {
+      const mo = Number(trailing[1]);
+      if (mo >= 1 && mo <= 12) push(monthSpan(ctx, mo - 1, 1, false), 1);
+    }
+    const dm = /^(\d{1,2})([./-])(\d{1,2})(?:\2(\d{2,4}))?\.?$/.exec(num);
+    if (dm && t.k === "n") {
+      const a = Number(dm[1]);
+      const b = Number(dm[3]);
+      const yr = dm[4]
+        ? dm[4].length === 2
+          ? 2000 + Number(dm[4])
+          : Number(dm[4])
+        : null;
+      const first =
+        ctx.monthFirst && dm[2] !== "."
+          ? true
+          : dm[2] === "."
+            ? ctx.monthFirst
+            : ctx.monthFirst;
+      const orders: Array<[number, number, boolean]> = first
+        ? [[a, b, false]]
+        : [[b, a, true]];
+      for (const [mo, d, dayFirst] of orders) {
+        const dayTok = dayFirst ? defined(dm[1]) : defined(dm[3]);
+        const comps =
+          yr === null && dm[4] === undefined
+            ? dayCompletions(dayTok, final && !dayFirst)
+            : [d];
+        if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31)
+          push(
+            (today) =>
+              monthDayList(
+                ctx,
+                today,
+                mo - 1,
+                comps.filter((c) => c === d || c <= monthLength(2028, mo - 1)),
+                dayFirst,
+                yr,
+              ),
+            1,
+          );
+        else if (d >= 1 && d <= 12 && mo >= 1 && mo <= 31)
+          push(dateDay(ctx, d - 1, mo, !dayFirst, yr, 0.1), 1);
+      }
+    }
+    const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(num);
+    if (iso) {
+      const y = Number(iso[1]);
+      const m = Number(iso[2]) - 1;
+      const d = Number(iso[3]);
+      if (m >= 0 && m < 12 && d >= 1 && d <= monthLength(y, m))
+        push((today) => {
+          const w = { y, m, d, h: 0, mi: 0 };
+          return dayIndex(w) < dayIndex(today)
+            ? []
+            : [
+                {
+                  w,
+                  text: dateText(ctx, w, today, false, false),
+                  score: 0.002,
+                },
+              ];
+        }, 1);
     }
   }
-  ruleCache.set(monthBeforeDay, grammar);
-  return grammar;
+  return out;
 }
 
-const slotCache = new Map<string, Slot[]>();
+interface Count {
+  n: number;
+  article: boolean;
+}
 
-function slotsFor(pattern: string) {
-  const cached = slotCache.get(pattern);
-  if (cached) return cached;
-  const slots = pattern.split(" ").map((part) => {
-    const [raw = "", tag] = part.split("~");
-    let end = 0;
-    while (end < raw.length) {
-      const code = raw.charCodeAt(end);
-      if ((code >= 97 && code <= 122) || code === 95) end += 1;
+function unitFor(tok: string, final: boolean, article = false): Unit[] {
+  const exact = UNITS.filter((u) => u.words.includes(tok)).map((u) => u.unit);
+  if (!final) return exact;
+  const loose = UNITS.filter((u) =>
+    u.words.some((w) => w.length > 2 && w.startsWith(tok)),
+  ).map((u) => u.unit);
+  if (article && tok.length === 1) return loose;
+  return exact.length ? exact : loose;
+}
+
+function addCalendar(
+  today: Wall,
+  unit: Unit,
+  n: number,
+  business: boolean,
+): Wall {
+  if (unit === "day" && business) {
+    let w = today;
+    let left = n;
+    while (left > 0) {
+      w = shiftDays(w, 1);
+      const wd = weekdayOf(w);
+      if (wd !== 0 && wd !== 6) left -= 1;
+    }
+    return w;
+  }
+  if (unit === "day") return shiftDays(today, n);
+  if (unit === "week") return shiftDays(today, n * 7);
+  if (unit === "month") {
+    const total = today.y * 12 + today.m + n;
+    const y = Math.floor(total / 12);
+    const m = total - y * 12;
+    return { ...today, y, m, d: Math.min(today.d, monthLength(y, m)) };
+  }
+  return {
+    ...today,
+    y: today.y + n,
+    d: Math.min(today.d, monthLength(today.y + n, today.m)),
+  };
+}
+
+function countLabel(
+  ctx: Ctx,
+  n: number,
+  unit: Unit,
+  article: boolean,
+  business: boolean,
+) {
+  const base = business && unit === "day" ? "weekday" : unit;
+  if (ctx.english) {
+    if (article && n === 1) return `${unit === "hour" ? "an" : "a"} ${base}`;
+    return `${n} ${base}${n === 1 ? "" : "s"}`;
+  }
+  return "";
+}
+
+function readDuration(
+  ctx: Ctx,
+  toks: Tk[],
+  start: number,
+): Array<{
+  pairs: Array<{ count: Count; unit: Unit }>;
+  end: number;
+  partialCount?: number[];
+  bare?: boolean;
+}> {
+  const out: Array<{
+    pairs: Array<{ count: Count; unit: Unit }>;
+    end: number;
+  }> = [];
+  const pairs: Array<{ count: Count; unit: Unit }> = [];
+  let i = start;
+  const last = toks.length - 1;
+  while (i < toks.length) {
+    if (defined(toks[i]).s === "and" && pairs.length) {
+      i += 1;
+      continue;
+    }
+    const t = defined(toks[i]);
+    let count: Count | null = null;
+    if (t.k === "n" && /^\d+(\.\d+)?$/.test(t.s))
+      count = { n: Number(t.s), article: false };
+    else if (t.k === "w" && (t.s === "a" || t.s === "an"))
+      count = { n: 1, article: true };
+    else if (t.k === "w") {
+      const nw = NUMBER_WORDS.find(([w]) => w === t.s);
+      if (nw) count = { n: nw[1], article: false };
+    }
+    let unitTok: Tk | undefined;
+    if (count) unitTok = toks[i + 1];
+    else if (t.k === "w" && pairs.length === 0) {
+      unitTok = t;
+      count = { n: 1, article: true };
+    }
+    if (!count || !unitTok || unitTok.k !== "w" || count.n <= 0) break;
+    const final = (unitTok === t ? i : i + 1) === last;
+    const units = unitFor(unitTok.s, final, count.article);
+    if (units.length === 0) break;
+    if (final && units.length > 1) {
+      for (const unit of units)
+        out.push({
+          pairs: [...pairs, { count, unit }],
+          end: i + (unitTok === t ? 1 : 2),
+        });
+      break;
+    }
+    const unit = defined(units[0]);
+    pairs.push({ count, unit });
+    i += unitTok === t ? 1 : 2;
+    out.push({ pairs: [...pairs], end: i });
+  }
+  return out;
+}
+
+interface ZoneEntry {
+  text: string;
+  zone: string;
+  names: string[];
+  abbreviation: boolean;
+}
+
+let zoneIndex: ZoneEntry[] | null = null;
+function zoneEntries(): ZoneEntry[] {
+  if (zoneIndex) return zoneIndex;
+  const entries: ZoneEntry[] = [];
+  for (const [abbr, zone] of Object.entries(ZONE_ABBREVIATIONS)) {
+    const isAbbr = !abbr.includes(" ");
+    entries.push({
+      text: isAbbr ? abbr : `in ${abbr}`,
+      zone: isAbbr ? zone : "",
+      names: [abbr.toLowerCase()],
+      abbreviation: isAbbr,
+    });
+  }
+  for (const [name, zone] of Object.entries(PLACE_ZONES))
+    entries.push({
+      text: `in ${name}`,
+      zone,
+      names: [name.toLowerCase()],
+      abbreviation: false,
+    });
+  for (const zone of listIanaZones()) {
+    const city = defined(zone.split("/").pop()).replace(/_/g, " ");
+    entries.push({
+      text: `in ${city}`,
+      zone,
+      names: [city.toLowerCase()],
+      abbreviation: false,
+    });
+  }
+  zoneIndex = entries;
+  return entries;
+}
+
+function readZone(toks: Tk[], i: number): ZonePick[] {
+  const rest = toks.slice(i);
+  if (rest.some((t) => t.k !== "w")) return [];
+  let phrase = rest.map((t) => t.s).join(" ");
+  const shorthand = PLACE_SHORTHANDS[phrase.toUpperCase()];
+  if (shorthand) phrase = shorthand.toLowerCase();
+  const picks: ZonePick[] = [];
+  const seen = new Set<string>();
+  const entries = zoneEntries();
+  for (const e of entries) {
+    if (e.names.some((n) => n === phrase)) {
+      const key = e.text;
+      if (!seen.has(key)) {
+        seen.add(key);
+        picks.push({ zone: e.zone || null, text: e.text, score: 1 });
+      }
+    }
+  }
+  if (picks.length) return picks;
+  if (phrase.length >= 2)
+    for (const e of entries) {
+      if (e.names.some((n) => n.startsWith(phrase))) {
+        if (!seen.has(e.text)) {
+          seen.add(e.text);
+          picks.push({
+            zone: e.zone || null,
+            text: e.text,
+            score: 1 - picks.length * 0.01,
+          });
+        }
+      }
+    }
+  return picks.slice(0, 3);
+}
+
+function parseSlots(ctx: Ctx, toks: Tk[], start: number, out: Slots[]) {
+  const last = toks.length - 1;
+  const walk = (i: number, slots: Slots) => {
+    if (i >= toks.length) {
+      if (slots.day || slots.clock || slots.period) out.push(slots);
+      return;
+    }
+    const t = defined(toks[i]);
+    const final = i === last;
+    const skippable =
+      t.k === "w" &&
+      (t.s === "at" ||
+        t.s === "on" ||
+        t.s === "the" ||
+        t.s === "until" ||
+        t.s === "in" ||
+        t.s === "this");
+    if (skippable && i < last && !(t.s === "at" && slots.clock)) {
+      if (t.s === "in" && !slots.day) {
+        for (const alt of dayFromDuration(ctx, toks, i + 1))
+          walk(alt.end, { ...slots, day: alt.sel });
+        return;
+      }
+      if (
+        t.s !== "this" ||
+        !weekdayMatches(defined(toks[i + 1]).s, i + 1 === last).length
+      ) {
+        walk(i + 1, slots);
+        return;
+      }
+    }
+    if (!slots.day && (t.k === "n" || t.s === "a" || t.s === "an")) {
+      for (const alt of dayFromDuration(ctx, toks, i))
+        walk(alt.end, { ...slots, day: alt.sel });
+    }
+    if (
+      final &&
+      slots.day &&
+      !slots.clock &&
+      !slots.period &&
+      t.k === "w" &&
+      (t.s === "at" || t.s === "a")
+    ) {
+      if (t.s === "at") {
+        const clock: ClockPick[] = [0, 1, 2].map((k) => {
+          const h = ctx.deftH + k;
+          return {
+            h,
+            mi: ctx.deftM,
+            text: hour12Text(ctx, h, ctx.deftM),
+            score: 1 - k * 0.0005,
+          };
+        });
+        out.push({ ...slots, clock });
+      } else out.push({ ...slots, weight: 0.55 });
+      return;
+    }
+    if (!slots.day) {
+      for (const [sel, used] of readDay(
+        ctx,
+        toks,
+        i,
+        final || i + used0(toks, i) - 1 === last,
+      )) {
+        walk(i + used, { ...slots, day: sel });
+      }
+    }
+    if (!slots.period && t.k === "w") {
+      for (const p of PERIODS) {
+        if (
+          final
+            ? prefixOf(
+                p.word,
+                t.s,
+                p.word === "morning"
+                  ? 3
+                  : p.word === "evening" && slots.day
+                    ? 1
+                    : 2,
+              )
+            : p.word === t.s
+        )
+          walk(i + 1, { ...slots, period: { hour: p.hour, word: p.word } });
+      }
+    }
+    if (!slots.clock && !slots.period) {
+      const afterDay =
+        Boolean(slots.day) || (i > 0 && defined(toks[i - 1]).s === "at");
+      const afterWeekday =
+        i > 0 &&
+        weekdayMatches(defined(toks[i - 1]).s, false).length > 0 &&
+        defined(toks[i]).k === "n";
+      for (const [clock, used] of readClock(
+        ctx,
+        toks,
+        i,
+        i + 1 === last + 1 ? final : false,
+        afterDay,
+      )) {
+        const adjusted =
+          afterWeekday && toks[i + 1] === undefined
+            ? clock.map((c) => ({
+                ...c,
+                score: c.h > 12 && c.h < 19 ? c.score * 0.5 : c.score,
+              }))
+            : clock;
+        if (clock.length) walk(i + used, { ...slots, clock: adjusted });
+      }
+    }
+    if (slots.clock && !slots.zone) {
+      const zone = readZone(toks, i);
+      if (zone.length) out.push({ ...slots, zone });
+    }
+  };
+  walk(start, { weight: 1 });
+}
+
+function dayFromDuration(
+  ctx: Ctx,
+  toks: Tk[],
+  start: number,
+): Array<{ sel: DaySel; end: number }> {
+  const out: Array<{ sel: DaySel; end: number }> = [];
+  for (const d of readDuration(ctx, toks, start)) {
+    if (!d.pairs.every((p) => p.unit !== "minute" && p.unit !== "hour"))
+      continue;
+    if (d.pairs.some((p) => p.count.n <= 0 || !Number.isInteger(p.count.n)))
+      continue;
+    const texts = d.pairs.map((p) =>
+      countLabel(
+        ctx,
+        p.count.n,
+        p.unit,
+        p.count.article,
+        ctx.business && p.unit === "day",
+      ),
+    );
+    out.push({
+      end: d.end,
+      sel: (today) => {
+        let w = today;
+        for (const p of d.pairs)
+          w = addCalendar(w, p.unit, p.count.n, ctx.business);
+        return [
+          {
+            w,
+            text: ctx.english
+              ? `in ${texts.join(" and ")}`
+              : localDuration(ctx, d.pairs),
+            score: 0.5 * 0.9 ** (dayIndex(w) - dayIndex(today)),
+          },
+        ];
+      },
+    });
+  }
+  return out;
+}
+
+function used0(toks: Tk[], i: number) {
+  return toks[i]?.s === "next" ? 2 : 1;
+}
+
+function hour12Text(ctx: Ctx, h: number, mi: number) {
+  const mm = mi ? `:${String(mi).padStart(2, "0")}` : "";
+  const suffix = h >= 12 ? "pm" : "am";
+  const hh = h % 12 === 0 ? 12 : h % 12;
+  return clockText(ctx, h, mi, mi !== 0, `at ${hh}${mm} ${suffix}`);
+}
+
+function finalizeSlots(ctx: Ctx, slots: Slots): Hit[] {
+  const hits: Hit[] = [];
+  const zones: ZonePick[] = slots.zone ?? [{ zone: null, text: "", score: 1 }];
+  zones.forEach((zp, zi) => {
+    const zone = zp.zone;
+    const today = wallOf(null, ctx.now);
+    const zonedAt = (instant: number) =>
+      zone !== null && !sameAsHost(zone, instant);
+    let clocks: ClockPick[] | null = slots.clock ?? null;
+    let periodWord = "";
+    if (slots.period && !clocks) {
+      clocks = [
+        {
+          h: slots.period.hour,
+          mi: ctx.deftM,
+          text: hour12Text(ctx, slots.period.hour, ctx.deftM),
+          score: 1,
+        },
+      ];
+      periodWord = slots.period.word;
+    }
+    const emit = (day: DayPick, clock: ClockPick | null) => {
+      const hh = clock ? clock.h : ctx.deftH;
+      const mm = clock ? clock.mi : ctx.deftM;
+      if (day.tonight && !clock) {
+        const at8 = instantOf(zone, { ...day.w, h: 20, mi: 0 });
+        if (at8 <= ctx.now && !ctx.allowPast) return;
+        hits.push({
+          parts: [day.text, hour12Text(ctx, 20, 0), zp.text],
+          at: at8,
+          score: 0.04 * zp.score,
+          zoned: zonedAt(at8),
+        });
+        return;
+      }
+      if (day.tonight && clock && clock.h < 12) return;
+      const midnight = Boolean(
+        clock && clock.h === 23 && clock.mi === 59 && zone !== null,
+      );
+      const at =
+        instantOf(zone, { ...day.w, h: hh, mi: mm }) + (midnight ? MINUTE : 0);
+      const past = zone !== null || zp.text ? at <= ctx.now : at < ctx.now;
+      if (past && !ctx.allowPast) return;
+      const clockPart = clock ? clock.text : "";
+      const dayText = day.text;
+      const dayScore = day.score * (past ? 0.4 : 1);
+      hits.push({
+        parts: [dayText, periodWord, clockPart, zp.text],
+        at,
+        score:
+          (clock ? clock.score * 0.1 * dayScore : dayScore) *
+            zp.score *
+            slots.weight -
+          zi * 1e-6,
+        zoned: zonedAt(at),
+        ...(day.someday ? { someday: true } : {}),
+      });
+    };
+    const dayFor = (offset: number, text: string, factor: number): DayPick => ({
+      w: shiftDays(today, offset),
+      text,
+      score: factor,
+      auto: zone !== null,
+    });
+    if (slots.day) {
+      for (const d of slots.day(today)) {
+        const dayHasPeriod = Boolean(periodWord);
+        if (dayHasPeriod && slots.period) {
+          emit(d, defined(clocks?.[0]));
+        } else if (clocks) for (const c of clocks) emit(d, c);
+        else emit(d, null);
+      }
+    } else if (clocks && slots.clock) {
+      let morningAhead = false;
+      for (const c of clocks) {
+        if (c.single && morningAhead) continue;
+        const before = hits.length;
+        emit(dayFor(0, relativeDayText(ctx, 0, "today"), 1), c);
+        if (
+          slots.zone &&
+          hits.length > before &&
+          defined(hits[before]).at > ctx.now
+        )
+          continue;
+        const todayAhead =
+          hits.length > before && defined(hits[before]).at > ctx.now;
+        if (c.single && todayAhead && clocks.indexOf(c) > 0) continue;
+        if (c.single && todayAhead) morningAhead = true;
+        emit(dayFor(1, relativeDayText(ctx, 1, "tomorrow"), 0.88), c);
+        if (zone !== null && hits.length === before)
+          emit(dayFor(2, relativeDayText(ctx, 1, "tomorrow"), 0.8), c);
+      }
+    } else if (clocks && slots.period) {
+      const c = defined(clocks[0]);
+      const todayAt = instantOf(zone, { ...today, h: c.h, mi: c.mi });
+      const useToday = todayAt > ctx.now;
+      const word = ctx.english
+        ? useToday
+          ? "this"
+          : "tomorrow"
+        : relativeDayText(ctx, useToday ? 0 : 1, "");
+      emit({ w: shiftDays(today, useToday ? 0 : 1), text: word, score: 1 }, c);
+    }
+  });
+  return hits;
+}
+
+const hostZoneOffsetAt = (at: number) => -new Date(at).getTimezoneOffset();
+function sameAsHost(zone: string, at: number) {
+  const w = wallIn(zone, at);
+  return Math.round((utcOfWall(w) - at) / MINUTE) === hostZoneOffsetAt(at);
+}
+
+function durationHits(
+  ctx: Ctx,
+  pairs: Array<{ count: Count; unit: Unit }>,
+  scoreBase: number,
+): Hit | null {
+  const today = wallOf(null, ctx.now);
+  const calendar = pairs.some((p) => p.unit !== "minute" && p.unit !== "hour");
+  let wall = today;
+  let elapsed = 0;
+  const texts: string[] = [];
+  for (const { count, unit } of pairs) {
+    texts.push(
+      countLabel(
+        ctx,
+        count.n,
+        unit,
+        count.article,
+        ctx.business && unit === "day",
+      ),
+    );
+    const ms = UNIT_MS[unit];
+    if (ms !== undefined) elapsed += count.n * ms;
+    else {
+      if (!Number.isInteger(count.n)) return null;
+      wall = addCalendar(wall, unit, count.n, ctx.business);
+    }
+  }
+  let at: number;
+  if (calendar && elapsed === 0)
+    at = instantOf(null, { ...wall, h: ctx.deftH, mi: ctx.deftM });
+  else if (calendar)
+    at = instantOf(null, { ...wall, h: today.h, mi: today.mi }) + elapsed;
+  else at = ctx.now + elapsed;
+  if (ctx.english)
+    return {
+      parts: [`in ${texts.join(" and ")}`],
+      at,
+      score: scoreBase,
+      zoned: false,
+    };
+  const only = pairs.length === 1 ? defined(pairs[0]) : null;
+  const shown =
+    ctx.business && only && only.unit === "day"
+      ? [
+          {
+            count: {
+              ...only.count,
+              n: dayIndex(wallOf(null, at)) - dayIndex(today),
+            },
+            unit: only.unit,
+          },
+        ]
+      : pairs;
+  return {
+    parts: [localDuration(ctx, shown)],
+    at,
+    score: scoreBase,
+    zoned: false,
+  };
+}
+
+function localDuration(ctx: Ctx, pairs: Array<{ count: Count; unit: Unit }>) {
+  const f = rtf(ctx.locale, "always");
+  const split = pairs.map((p) => {
+    const parts = f.formatToParts(p.count.n, p.unit);
+    const at = parts.findIndex((part) => part.type === "integer");
+    const lead =
+      at < 0
+        ? ""
+        : parts
+            .slice(0, at)
+            .map((part) => part.value)
+            .join("");
+    const body = parts
+      .slice(Math.max(at, 0))
+      .map((part) => part.value)
+      .join("");
+    return { lead, body, whole: parts.map((part) => part.value).join("") };
+  });
+  const first = defined(split[0]);
+  if (split.length === 1 || !first.lead) {
+    return split
+      .map((piece, idx) => (idx === 0 ? piece.whole : piece.body))
+      .join(" ");
+  }
+  const list = new Intl.ListFormat(ctx.locale, {
+    type: "conjunction",
+    style: "long",
+  });
+  return first.lead + list.format(split.map((piece) => piece.body));
+}
+
+function collect(input: string, ctx: Ctx): Hit[] {
+  const pair = /^\s*(\d{1,2}) (\d{1,2})\s*$/.exec(input);
+  if (pair)
+    return [":", "/"].flatMap((sep) =>
+      collect(`${pair[1]}${sep}${pair[2]}`, ctx),
+    );
+  const lunch = ctx.english
+    ? /^\s*(tomorrow )?after lunch\s*$/i.exec(input)
+    : null;
+  if (lunch) return [afterLunch(ctx, Boolean(lunch[1]))];
+  const { toks, blank, spaced } = tokenize(input);
+  if (blank) return fillers(ctx, 0.126);
+  if (toks.length === 0) return [...junk(ctx)];
+  const hits: Hit[] = [];
+  const first = defined(toks[0]);
+  const lead =
+    first.k === "w" &&
+    ["in", "after", "for"].includes(first.s) &&
+    (toks.length > 1 || spaced)
+      ? 1
+      : 0;
+  const fillerWords = new Set(["i", "in", "for", "a", "an", "after"]);
+  if (
+    toks.every((t) => t.k === "w" && fillerWords.has(t.s)) &&
+    !(toks.length === 1 && defined(toks[0]).s === "after" && !spaced)
+  )
+    return fillers(
+      ctx,
+      toks.some((t) => t.s === "a" || t.s === "an") ? 0.108 : 0.126,
+    );
+  const durs = readDuration(ctx, toks, lead);
+  for (const d of durs) {
+    if (d.end === toks.length) {
+      const prior = defined(
+        UNITS.find((u) => u.unit === defined(d.pairs[0]).unit),
+      ).prior;
+      const hit = durationHits(
+        ctx,
+        d.pairs,
+        prior * (lead ? 0.7 : 1) * (d.pairs.length > 1 ? 0.8 : 1),
+      );
+      if (hit) hits.push(hit);
+    }
+  }
+  const slots: Slots[] = [];
+  parseSlots(ctx, toks, lead, slots);
+  for (const s of slots) hits.push(...finalizeSlots(ctx, s));
+  const bare = toks.length === lead + 1 ? defined(toks[lead]) : null;
+  if (bare && bare.k === "n" && /^\d+$/.test(bare.s)) {
+    const n = Number(bare.s);
+    if (bare.s.length <= 2 && !bare.s.startsWith("0")) {
+      for (const unit of ["minute", "hour", "day"] as Unit[]) {
+        const hit = durationHits(
+          ctx,
+          [{ count: { n, article: false }, unit }],
+          0.45 - ["minute", "hour", "day"].indexOf(unit) * 0.01,
+        );
+        if (hit) hits.push(hit);
+      }
+    } else if (bare.s.length === 3) {
+      const units: Unit[] = hits.length ? ["minute"] : ["minute", "hour"];
+      for (const unit of units) {
+        const hit = durationHits(
+          ctx,
+          [{ count: { n, article: false }, unit }],
+          0.44,
+        );
+        if (hit) hits.push({ ...hit, tier: hits.length ? 1 : 0 });
+      }
+    }
+  }
+  return hits;
+}
+
+function hourHits(input: string, ctx: Ctx): Hit[] {
+  const text = input.toLowerCase().trimStart();
+  const score = /^(tod|toda|today)\s?$/.test(text)
+    ? 0.1
+    : /^today (a|at)\s?$/.test(text)
+      ? 0.07
+      : /^(@|at)\s?$/.test(text)
+        ? 0.005
+        : 0;
+  if (!score) return [];
+  const today = wallOf(null, ctx.now);
+  const first = Math.round(today.h + today.mi / 60 + 1.5);
+  const hits: Hit[] = [];
+  for (let h = first; hits.length < 3 && h < 24; h++) {
+    const at = instantOf(null, { ...today, h, mi: 0 });
+    if (at <= ctx.now) continue;
+    hits.push({
+      parts: [relativeDayText(ctx, 0, "today"), hour12Text(ctx, h, 0)],
+      at,
+      score,
+      zoned: false,
+    });
+  }
+  return hits;
+}
+
+function afterLunch(ctx: Ctx, tomorrow: boolean): Hit {
+  const today = wallOf(null, ctx.now);
+  const noonToday = instantOf(null, { ...today, h: 12, mi: 0 });
+  const next = tomorrow || noonToday <= ctx.now;
+  const day = shiftDays(today, next ? 1 : 0);
+  return {
+    parts: [next ? "tomorrow" : "this", "afternoon", "at 12 pm"],
+    at: instantOf(null, { ...day, h: 12, mi: 0 }),
+    score: tomorrow ? 0.035 : 0.0001,
+    zoned: false,
+  };
+}
+
+function fillers(ctx: Ctx, score: number): Hit[] {
+  const mk = (unit: Unit, s: number) =>
+    defined(durationHits(ctx, [{ count: { n: 1, article: true }, unit }], s));
+  return [mk("minute", score), mk("hour", score), mk("day", score - 0.007)];
+}
+
+function junk(ctx: Ctx): Hit[] {
+  const today = wallOf(null, ctx.now);
+  const tomorrow = shiftDays(today, 1);
+  const todayAt = instantOf(null, { ...today, h: ctx.deftH, mi: ctx.deftM });
+  const todayHit: Hit[] =
+    todayAt > ctx.now
+      ? [
+          {
+            parts: [relativeDayText(ctx, 0, "today")],
+            at: todayAt,
+            score: 0.2,
+            zoned: false,
+          },
+        ]
+      : [];
+  return [
+    ...todayHit,
+    {
+      parts: [relativeDayText(ctx, 1, "tomorrow")],
+      at: instantOf(null, { ...tomorrow, h: ctx.deftH, mi: ctx.deftM }),
+      score: 0.227,
+      zoned: false,
+    },
+    ...fillers(ctx, 0.18).slice(0, 2),
+  ];
+}
+
+const LEX_WEEKDAYS = [
+  "sunday",
+  "monday",
+  "tuesday",
+  "wednesday",
+  "thursday",
+  "friday",
+  "saturday",
+];
+const LEX_MONTHS = [
+  "january",
+  "february",
+  "march",
+  "april",
+  "may",
+  "june",
+  "july",
+  "august",
+  "september",
+  "october",
+  "november",
+  "december",
+];
+const EN_UNITS: Unit[] = ["minute", "hour", "day", "week", "month", "year"];
+const lexiconCache = new Map<string, Map<string, string>>();
+
+const stripMarks = (w: string) =>
+  w
+    .toLowerCase()
+    .replace(/[.,]+$/g, "")
+    .trim();
+
+function lexiconFor(locale: string) {
+  const hit = lexiconCache.get(locale);
+  if (hit) return hit;
+  const lex = new Map<string, string>();
+  const add = (native: string, english: string) => {
+    const key = stripMarks(native);
+    const accented =
+      /\p{Script=Latin}/u.test(key) && /\p{M}/u.test(key.normalize("NFD"));
+    const plain = accented ? key.normalize("NFD").replace(/\p{M}/gu, "") : key;
+    if (plain && !lex.has(plain)) lex.set(plain, english);
+  };
+  const days = (style: "long" | "short") =>
+    dtf(locale, `lex-wd-${style}`, { weekday: style, timeZone: "UTC" });
+  const months = (style: "long" | "short") =>
+    dtf(locale, `lex-mo-${style}`, { month: style, timeZone: "UTC" });
+  for (let wd = 0; wd < 7; wd++) {
+    const at = new Date(Date.UTC(2023, 0, 1 + wd));
+    add(days("long").format(at), defined(LEX_WEEKDAYS[wd]));
+    add(days("short").format(at), defined(LEX_WEEKDAYS[wd]));
+  }
+  for (let mo = 0; mo < 12; mo++) {
+    const at = new Date(Date.UTC(2023, mo, 1));
+    add(months("long").format(at), defined(LEX_MONTHS[mo]));
+    add(months("short").format(at), defined(LEX_MONTHS[mo]));
+  }
+  const periods = (style: "short" | "long", hour: number) =>
+    dtf(locale, `lex-dp-${style}`, {
+      hour: "numeric",
+      hour12: true,
+      dayPeriod: style,
+      timeZone: "UTC",
+    })
+      .formatToParts(new Date(Date.UTC(2023, 0, 1, hour)))
+      .filter((part) => part.type === "dayPeriod")
+      .map((part) => part.value);
+  for (const style of ["short", "long"] as const) {
+    for (const word of periods(style, 8)) add(word, "am");
+    for (const word of periods(style, 20)) add(word, "pm");
+  }
+  const always = rtf(locale, "always");
+  const forms = EN_UNITS.map((unit) =>
+    [1, 2, 5].map((n) => {
+      const parts = always.formatToParts(n, unit);
+      const idx = parts.findIndex((p) => p.type === "integer");
+      return {
+        unit,
+        n,
+        tail:
+          idx < 0
+            ? ""
+            : parts
+                .slice(idx + 1)
+                .map((p) => p.value)
+                .join("")
+                .trim(),
+        lead:
+          idx < 0
+            ? ""
+            : parts
+                .slice(0, idx)
+                .map((p) => p.value)
+                .join("")
+                .trim(),
+      };
+    }),
+  ).flat();
+  const tails = forms.map((f) => f.tail).filter(Boolean);
+  let common = "";
+  if (tails.length) {
+    const first = defined(tails[0]);
+    for (let i = 1; i <= first.length; i++) {
+      const suffix = first.slice(first.length - i);
+      if (tails.every((t) => t.endsWith(suffix))) common = suffix;
       else break;
     }
-    const flags = raw.slice(end);
-    return {
-      type: raw.slice(0, end),
-      optional: flags.includes("?"),
-      disableSuggest: flags.includes("-"),
-      forceSuggest: flags.includes(">"),
-      tag,
-    };
+  }
+  for (const f of forms) {
+    const word = f.tail.slice(0, f.tail.length - common.length).trim();
+    if (word) add(word, f.n === 1 ? f.unit : f.unit + "s");
+  }
+  const leads = new Set(forms.map((f) => f.lead).filter(Boolean));
+  for (const lead of leads) if (lead.toLowerCase() === "in") add(lead, "in");
+  lexiconCache.set(locale, lex);
+  return lex;
+}
+
+function localizeInput(input: string, locale: string) {
+  const lex = lexiconFor(locale);
+  if (locale.startsWith("hi")) return input;
+  if (locale.startsWith("ja"))
+    input = input.replace(
+      /(\d{1,2})月(\d{1,2})日?/u,
+      (_m, mo: string, d: string) => `${LEX_MONTHS[Number(mo) - 1] ?? ""} ${d}`,
+    );
+  if (locale.startsWith("fr"))
+    input = input.replace(
+      /\b(\d{1,2})h(\d{2})?(?![\p{L}\d])/giu,
+      (_m, h: string, mi?: string) => (mi ? `${h}:${mi}` : `at ${h}`),
+    );
+  if (locale.startsWith("de"))
+    input = input
+      .replace(/^(\d{1,2})\.(?=\s*\p{L})/u, "$1")
+      .replace(/(\d{1,2})\s*uhr?/i, "at $1");
+  const keys = [...lex.keys()];
+  const cjk =
+    /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
+  const translate = (word: string, final: boolean) => {
+    const key = stripMarks(word);
+    const exact = lex.get(key);
+    if (exact !== undefined) return exact;
+    if (!final || key.length < (cjk.test(key) ? 1 : 2)) return word;
+    const candidates = new Set(
+      keys
+        .filter((k) => k.startsWith(key))
+        .map((k) => defined(lex.get(k)).replace(/s$/, "")),
+    );
+    return candidates.size === 1 ? defined([...candidates][0]) : word;
+  };
+  const pieces = input.split(/(\s+)/);
+  const lastWord = pieces
+    .map((p, i) => (p.trim() ? i : -1))
+    .filter((i) => i >= 0)
+    .pop();
+  const spaced = /\s$/.test(input);
+  const out = pieces.map((piece, i) => {
+    if (!piece.trim()) return piece;
+    const final = i === lastWord && !spaced;
+    if (cjk.test(piece) || /^\d+\p{L}/u.test(piece)) {
+      const m = /^(\d+)(.*)$/u.exec(asciiDigits(piece));
+      if (m && m[2] && (cjk.test(piece) || lex.has(stripMarks(m[2]))))
+        return `${m[1]} ${translate(m[2], final)}`;
+    }
+    return translate(piece, final);
   });
-  slotCache.set(pattern, slots);
-  return slots;
-}
-
-class TimeOfDay {
-  private readonly seen = {
-    day: false,
-    time: false,
-    ampm: false,
-    hours: false,
-    minutes: false,
-    daylight: false,
-    timezone: false,
-  };
-
-  private readonly start: {
-    hours: number | null;
-    minutes: number | null;
-    ampm: string | null;
-    hourLength: number | null;
-    daylight: string | null;
-  } = {
-    hours: null,
-    minutes: null,
-    ampm: null,
-    hourLength: null,
-    daylight: null,
-  };
-
-  private readonly zoneToken: string | null = null;
-  private readonly hours: number;
-  private readonly minutes: number;
-  private converted = false;
-  private zoneLabel: string | null = null;
-
-  constructor(
-    tokens: readonly Token[],
-    private readonly parser: TimeParser,
-  ) {
-    let zoneToken: string | null = null;
-    for (const token of tokens) {
-      const { value, type, guessed, parsed } = token;
-      if (!value) continue;
-      switch (type) {
-        case "hour": {
-          const fourDigits = value.length === 4;
-          const hours = fourDigits ? Math.floor(parsed / 100) : parsed;
-          const minutes = fourDigits ? parsed % 100 : 0;
-          this.seen.hours = true;
-          if (minutes) this.seen.minutes = true;
-          this.start.hours = hours;
-          this.start.minutes = minutes;
-          this.start.hourLength = value.length;
-          break;
-        }
-        case "minute":
-          this.start.minutes = parsed;
-          this.seen.minutes = true;
-          break;
-        case "am":
-          this.start.ampm = value;
-          this.seen.ampm = true;
-          break;
-        case "timezone":
-          zoneToken = value;
-          this.seen.timezone = true;
-          break;
-        case "dayname":
-        case "day":
-          if (!guessed) this.seen.day = true;
-          break;
-        case "tomorrow":
-        case "this":
-        case "today":
-          this.seen.day = true;
-          break;
-        case "tonight":
-          this.start.daylight = "night";
-          this.seen.daylight = true;
-          this.seen.day = true;
-          break;
-        case "unit":
-          if (value === "days" && !guessed) this.seen.day = true;
-          else if (value === "minutes" || value === "hours")
-            this.seen.time = true;
-          break;
-        case "daylight":
-          this.start.daylight = value;
-          this.seen.daylight = true;
-          break;
-      }
-    }
-    this.zoneToken = zoneToken;
-    const defaults = parser.options.defaultTime;
-    let hours = this.start.hours ?? defaults.hours;
-    let minutes = this.start.minutes ?? defaults.minutes;
-    if (this.start.hourLength === 1) hours = hours < 8 ? hours + 12 : hours;
-    if (this.start.daylight && this.start.hours === null)
-      hours = daylightHours(this.start.daylight) ?? hours;
-    if (this.start.ampm) hours = adjustForMeridiem(hours, this.start.ampm);
-    if (hours === 24) {
-      minutes = 0;
-    } else if (parser.options.minuteResolution) {
-      const step = parser.options.minuteResolution;
-      minutes = Math.round(minutes / step) * step;
-    }
-    this.hours = hours;
-    this.minutes = minutes;
-  }
-
-  apply(date: Date) {
-    if (this.seen.hours && this.hours === 24) {
-      date.setHours(23);
-      date.setMinutes(59);
-    } else {
-      if (this.start.daylight === "night" && this.hours < 6)
-        date.setDate(date.getDate() + 1);
-      date.setHours(this.hours);
-      date.setMinutes(this.minutes);
-    }
-    if (this.zoneToken) {
-      const local = new Date(date).setHours(this.hours, this.minutes, 0, 0);
-      const instant = this.parser.zonedInstant(
-        date,
-        this.zoneToken,
-        this.hours,
-        this.minutes,
-      );
-      date.setTime(instant ?? local);
-      if (instant !== null && instant !== local) this.converted = true;
-    }
-    date.setSeconds(0);
-    date.setMilliseconds(0);
-    return date;
-  }
-
-  timezoneConverted() {
-    return this.converted;
-  }
-
-  confidence() {
-    return this.timeConfidence() * this.meridiemConfidence();
-  }
-
-  hasSeenTime() {
-    return (
-      this.seen.hours ||
-      this.seen.minutes ||
-      this.seen.ampm ||
-      this.seen.timezone ||
-      this.seen.daylight
+  return out
+    .join("")
+    .replace(
+      /\b(\d{1,2})\.(\d{1,2})\.?(\d{0,4})$/,
+      (_m, a, b, c) => `${a}/${b}${c ? "/" + c : ""}`,
     );
-  }
-
-  format(text: string) {
-    const zone = this.zoneToken ? this.formatZone() : null;
-    if (this.seen.hours && this.hours === 24)
-      return isEnglishLocale(this.parser.options.locale)
-        ? `${text} at midnight${zone ? ` ${zone}` : ""}`
-        : `${text} ${this.localizedTime(0, 0, false)}${zone ? ` ${zone}` : ""}`;
-    let result = text;
-    if (this.seen.daylight) {
-      const daylight = this.start.daylight;
-      result =
-        result === "today" && daylight === "night"
-          ? "tonight"
-          : result === "today"
-            ? `this ${daylight}`
-            : `${result} ${daylight}`;
-    }
-    if (this.seen.daylight || this.seen.hours || this.seen.minutes) {
-      const hour = this.hours % 12 ? this.hours % 12 : 12;
-      const minutes =
-        this.seen.minutes || this.minutes
-          ? `:${this.minutes < 10 ? `0${this.minutes}` : this.minutes}`
-          : "";
-      const showMinutes = Boolean(this.seen.minutes || this.minutes);
-      result = isEnglishLocale(this.parser.options.locale)
-        ? `${result} at ${hour}${minutes}${this.hours < 12 ? " am" : " pm"}${zone ? ` ${zone}` : ""}`
-        : `${result} ${this.localizedTime(this.hours, this.minutes, showMinutes)}${zone ? ` ${zone}` : ""}`;
-    }
-    return result;
-  }
-
-  private localizedTime(hours: number, minutes: number, showMinutes: boolean) {
-    return localeDateFormatterFor(this.parser.options.locale, {
-      hour: "numeric",
-      minute: showMinutes ? "2-digit" : undefined,
-    }).format(new Date(2000, 0, 1, hours, minutes));
-  }
-
-  private formatZone() {
-    if (this.zoneLabel === null) {
-      const token = this.zoneToken ?? "";
-      const resolved = resolveZone(token);
-      this.zoneLabel = resolved.placeShorthand
-        ? `in ${PLACE_SHORTHANDS[token.toUpperCase()]}`
-        : resolved.placeName
-          ? `in ${titleCase(token.replace(/_/g, " "))}`
-          : token.toUpperCase();
-    }
-    return this.zoneLabel;
-  }
-
-  private timeConfidence() {
-    let confidence = 1;
-    const start = this.start;
-    if (!this.seen.hours && (this.seen.minutes || this.seen.ampm))
-      confidence *= 0;
-    if (this.seen.daylight) {
-      if (
-        (start.daylight === "morning" && this.hours > 12) ||
-        (start.daylight === "afternoon" && (this.hours < 12 || this.hours > 20))
-      ) {
-        confidence *= 0;
-      } else if (start.daylight === "evening") {
-        if (this.hours < 15) confidence *= 0;
-        else if (this.hours !== 20) confidence *= 0.9;
-      } else if (
-        start.daylight === "night" &&
-        this.hours > 6 &&
-        this.hours < 15
-      ) {
-        confidence *= 0;
-      }
-    }
-    if (this.zoneToken) {
-      if (this.seen.hours || this.seen.daylight) {
-        confidence *= getZoneTables().preferredZoneTokens.includes(
-          this.zoneToken,
-        )
-          ? 0.025
-          : 0.01;
-      } else {
-        confidence *= 0;
-      }
-    }
-    if (this.seen.time && this.seen.hours) confidence *= 0;
-    if ((this.seen.hours || this.seen.daylight) && !this.seen.day)
-      confidence *= 0.1;
-    const roundMinutes = [0, 15, 30, 45];
-    const defaultMinutes = this.parser.options.defaultTime.minutes || 0;
-    if (defaultMinutes && !roundMinutes.includes(defaultMinutes))
-      roundMinutes.push(defaultMinutes);
-    if (!roundMinutes.includes(this.minutes)) confidence *= 0.1;
-    if (this.hours < 7 || this.hours > 19) confidence *= 0.5;
-    if (start.hourLength === 4) return 0.1 * confidence;
-    if (this.seen.hours || this.seen.daylight)
-      return (
-        confidence *
-        (0.1 + 0.15 * (Number(this.seen.minutes) + Number(this.seen.ampm)))
-      );
-    return confidence;
-  }
-
-  private meridiemConfidence() {
-    return this.start.hours !== null && this.start.hours > 12 && this.start.ampm
-      ? 0
-      : 1;
-  }
-}
-
-function daylightHours(daylight: string) {
-  if (daylight === "morning") return 8;
-  if (daylight === "afternoon") return 13;
-  if (daylight === "evening" || daylight === "night") return 20;
-  return undefined;
-}
-
-function adjustForMeridiem(hours: number, meridiem: string) {
-  if (meridiem === "pm" && hours < 12) return hours + 12;
-  if (meridiem === "am" && hours >= 12) return hours - 12;
-  return hours;
-}
-
-type Suggestor = (word: string, numeric: number) => Token[];
-
-class TimeParser {
-  readonly options: ResolvedOptions;
-  readonly now: Date;
-  private readonly suggestors: ReadonlyArray<readonly [string, Suggestor]>;
-  private readonly suggestorByType: Map<string, Suggestor>;
-
-  constructor(now: Date, options: ResolvedOptions) {
-    this.now = new Date(now.getTime());
-    this.options = options;
-    this.suggestors = this.buildSuggestors();
-    this.suggestorByType = new Map(this.suggestors);
-  }
-
-  zonedInstant(date: Date, token: string, hours: number, minutes: number) {
-    if (getZoneTables().spelledOutZones.has(token)) return null;
-    const zone = resolveZone(token).zone;
-    if (!zone) return null;
-    const wall = Date.UTC(
-      date.getFullYear(),
-      date.getMonth(),
-      date.getDate(),
-      hours,
-      minutes,
-    );
-    return instantInZone(wall, zone);
-  }
-
-  suggest(input: string) {
-    let text = normalizeLocalizedDigits(input, this.options.locale);
-    if (this.options.locale.toLowerCase().startsWith("ja")) {
-      const japaneseDate = text.match(/^\s*(\d{1,2})月(\d{1,2})日?\s*$/u);
-      const month = japaneseDate
-        ? MONTH_NAMES[Number(japaneseDate[1]) - 1]
-        : undefined;
-      if (japaneseDate && month) text = `${month} ${japaneseDate[2]}`;
-    }
-    if (this.options.locale.toLowerCase().startsWith("ar")) {
-      text = text
-        .normalize("NFKD")
-        .replace(/\p{M}/gu, "")
-        .replace(/(^|\s)صباحا?(?=\s|$)/gu, "$1am")
-        .replace(/(^|\s)مساءا?(?=\s|$)/gu, "$1pm");
-    }
-    if (/^[a12]? *$/.test(text)) text = `in ${text}`;
-    for (const [from, to] of INPUT_REWRITES) {
-      text = text.toLowerCase().replace(from, to);
-    }
-    switch (text.toLowerCase().trim()) {
-      case "tod":
-      case "toda":
-        text = "today";
-        break;
-      case "nig":
-      case "nigh":
-      case "night":
-      case "tn":
-        text = "tonight";
-        break;
-    }
-    if ("after".startsWith(text) && text !== "a") text = "afternoon";
-    if (/^next mon$/i.test(text.trim())) text = "next monday";
-
-    let compactResults: Interpretation[] = [];
-    const expandedWords = text.split(" ").map((word) => {
-      let digitEnd = 0;
-      while (
-        digitEnd < word.length &&
-        word.charCodeAt(digitEnd) >= 48 &&
-        word.charCodeAt(digitEnd) <= 57
-      ) {
-        digitEnd += 1;
-      }
-      if (digitEnd !== 3 && digitEnd !== 4) return word;
-      const digits = word.slice(0, digitEnd);
-      const splitAt = digitEnd - 2;
-      const hourStr = digits.slice(0, splitAt);
-      const minStr = digits.slice(splitAt);
-      const hourNum = Number(hourStr);
-      const minNum = Number(minStr);
-      if (hourNum >= 0 && hourNum < 24 && minNum >= 0 && minNum < 60) {
-        return `${hourStr}:${minStr}${word.slice(digitEnd)}`;
-      }
-      return word;
-    });
-    const clockText = expandedWords.join(" ");
-    if (clockText !== text) compactResults = this.run(clockText).slice(0, 2);
-
-    let results = this.run(text).slice(0, 3);
-    if (compactResults.length) {
-      results = uniqueBy(
-        uniqueBy([...compactResults, ...results.slice(0, 1)], (result) =>
-          dateKey(result.date),
-        ),
-        (result) => result.label,
-      );
-    }
-    return results;
-  }
-
-  private run(text: string) {
-    const grammar = grammarFor(this.options.monthBeforeDay);
-    return this.output(this.parse(this.tokenize(text), grammar), grammar);
-  }
-
-  private buildSuggestors(): Array<readonly [string, Suggestor]> {
-    const options = this.options;
-    const now = this.now;
-    const list: Array<readonly [string, Suggestor]> = [
-      [
-        "quantity",
-        (word, numeric) => {
-          if (Number.isNaN(numeric) && word) {
-            const exact = NUMBER_WORDS.includes(word);
-            const vocabulary: string[] = ["", ...NUMBER_WORDS];
-            TENS_WORDS.forEach((tens, index) => {
-              vocabulary[(index + 1) * 10] = tens;
-            });
-            return prefixFilter(word, vocabulary).map((value) => ({
-              type: "quantity",
-              value,
-              parsed: vocabulary.indexOf(value),
-              confidence: exact && word !== value ? 5e-4 : 0.05,
-            }));
-          }
-          return !Number.isNaN(numeric) &&
-            numeric < 1000 &&
-            word.length < 4 &&
-            word.charAt(0) !== "0"
-            ? [{ type: "quantity", value: word, parsed: numeric }]
-            : [];
-        },
-      ],
-      [
-        "hour",
-        (word, numeric) => {
-          const hourToken = (value: string | number): Token => ({
-            type: "hour",
-            value: String(value),
-            parsed: parseInt(String(value), 10),
-          });
-          if (Number.isNaN(numeric) && word) {
-            return NAMED_TIMES.filter(([name]) => name.startsWith(word)).map(
-              ([, time]) => hourToken(time),
-            );
-          }
-          if (word.length >= 4)
-            return numeric <= 2400 && numeric % 100 < 60
-              ? [hourToken(word)]
-              : [];
-          if (word.length === 3) {
-            if (numeric > 240) return [];
-            return options.minuteResolution >= 10 || numeric === 240
-              ? [hourToken(`${word}0`)]
-              : [hourToken(`${word}0`), hourToken(`${word}5`)];
-          }
-          if (word === "1" || word === "2")
-            return [hourToken(numeric), hourToken(numeric + 12)];
-          const hours = prefixFilter(word, HOUR_NUMBERS);
-          if (numeric <= 12 && numeric > 0) hours.push(String(numeric + 12));
-          return hours.map(hourToken);
-        },
-      ],
-      [
-        "day",
-        (word, numeric) => {
-          if (Number.isNaN(numeric) && word) {
-            if ("day".indexOf(word) === 0)
-              return [{ type: "dayword", value: "day", parsed: 0 }];
-            return prefixFilter(word, ORDINAL_WORDS).map((value) => ({
-              type: "day",
-              value,
-              parsed: ORDINAL_WORDS.indexOf(value) + 1,
-              confidence: 0.05,
-            }));
-          }
-          if (Number.isNaN(numeric)) return [];
-          return prefixFilter(word, DAY_NUMBERS).map((value) => ({
-            type: "day",
-            value,
-            parsed: parseInt(value, 10),
-          }));
-        },
-      ],
-      [
-        "month",
-        (word, numeric) => {
-          if (Number.isNaN(numeric) || !word) {
-            return prefixFilter(
-              word,
-              MONTH_NAMES.map((name) => name.toLowerCase()),
-            ).map((value) => ({
-              type: "month",
-              value,
-              parsed: MONTH_NAMES.findIndex(
-                (name) => name.toLowerCase() === value,
-              ),
-            }));
-          }
-          return prefixFilter(word, MONTH_NUMBERS).map((value) => ({
-            type: "month",
-            value,
-            parsed: parseInt(value, 10) - 1,
-          }));
-        },
-      ],
-      [
-        "minute",
-        (word, numeric) => {
-          if (Number.isNaN(numeric)) return [];
-          let values: string[];
-          if (
-            word.length > 2 ||
-            numeric >= 60 ||
-            numeric !== Math.round(numeric)
-          )
-            values = [];
-          else if (word.length === 2) values = [word];
-          else if (word.length === 0) values = ["00", "30"];
-          else if (numeric < 6)
-            values =
-              options.minuteResolution >= 10
-                ? [`${word}0`]
-                : [`${word}0`, `${word}5`];
-          else values = [`0${word}`];
-          return values.map((value) => ({
-            type: "minute",
-            value,
-            parsed: parseInt(value, 10),
-          }));
-        },
-      ],
-      [
-        "year",
-        (word, numeric) => {
-          if (Number.isNaN(numeric)) return [];
-          const year = now.getFullYear();
-          const shortYear = year % 100;
-          const values =
-            word.length === 4 &&
-            ((numeric >= year && numeric - year < 10) ||
-              (numeric <= year && year - numeric < 10))
-              ? [word]
-              : prefixFilter(
-                  word,
-                  [
-                    shortYear,
-                    shortYear + 1,
-                    shortYear + 2,
-                    year,
-                    year + 1,
-                    year + 2,
-                  ].map(String),
-                );
-          return values.map((value) => ({
-            type: "year",
-            value,
-            parsed: parseInt(value, 10),
-          }));
-        },
-      ],
-      [
-        "timezone",
-        (word) => {
-          const tokens = getZoneTables().zoneTokens;
-          return prefixFilter(word, tokens).map((value) => ({
-            type: "timezone",
-            value,
-            parsed: tokens.indexOf(value),
-          }));
-        },
-      ],
-    ];
-    const localized = localizedVocabularyFor(options.locale);
-    if (localized.monthNames.length) {
-      list.push([
-        "month",
-        (word, numeric) => {
-          if (word && !Number.isNaN(numeric)) return [];
-          return localized.monthNames
-            .filter((name) => name.startsWith(word))
-            .map((name) => ({
-              type: "month",
-              value: name,
-              parsed: localized.monthIndexByName.get(name) ?? 0,
-            }));
-        },
-      ]);
-      list.push([
-        "monthname",
-        (word) => {
-          if (!word) return [];
-          return localized.monthNames
-            .filter((name) => name.startsWith(word))
-            .map((name) => ({
-              type: "monthname",
-              value: name,
-              parsed: localized.monthIndexByName.get(name) ?? 0,
-            }));
-        },
-      ]);
-    }
-    if (localized.dayNames.length) {
-      list.push([
-        "dayname",
-        (word) => {
-          if (!word) return [];
-          return localized.dayNames
-            .filter((name) => name.startsWith(word))
-            .map((name) => ({
-              type: "dayname",
-              value: name,
-              parsed: localized.dayIndexByName.get(name) ?? 0,
-            }));
-        },
-      ]);
-    }
-    if (localized.unitWords.length) {
-      list.push([
-        "unit",
-        (word) => {
-          if (!word) return [];
-          return localized.unitWords
-            .filter(([alias]) => alias.startsWith(word))
-            .map(([alias, value], index) => ({
-              type: "unit",
-              value,
-              parsed: index,
-            }));
-        },
-      ]);
-    }
-    for (const [type, vocabulary] of VOCABULARY) {
-      const localizedTokens =
-        type === "time" && options.locale.toLowerCase().startsWith("de")
-          ? [...vocabulary, "uhr"]
-          : vocabulary;
-      list.push([
-        type,
-        (word) =>
-          prefixFilter(word, localizedTokens).map((match) => {
-            const value = UNIT_ALIASES[match] ?? match;
-            return { type, value, parsed: localizedTokens.indexOf(value) };
-          }),
-      ]);
-    }
-    return list;
-  }
-
-  private split(text: string) {
-    const parts =
-      text.toLowerCase().match(/(\d*\.\d)(?!\d)|\d+|\p{L}+|[:/\\\-@&–]/gu) ??
-      [];
-    return this.joinZoneWords(parts);
-  }
-
-  private joinZoneWords(parts: string[]) {
-    const tables = getZoneTables();
-    const first = parts
-      .filter((part) => part !== "st")
-      .find((part) => tables.multiWordZones.has(part));
-    if (first !== undefined) {
-      const at = parts.indexOf(first);
-      const candidates = tables.multiWordZones.get(first) ?? [];
-      let joined = [first];
-      for (let index = at + 1; index < parts.length; index += 1) {
-        const part = parts[index];
-        if (part === undefined) break;
-        const next = [...joined, part];
-        const key = next.join("_");
-        if (!candidates.some((candidate) => candidate.includes(key))) break;
-        joined = next;
-      }
-      const following = parts[at + joined.length];
-      if (
-        tables.namedZoneTokens.includes(joined.join("_")) &&
-        following !== undefined &&
-        "time".startsWith(following)
-      )
-        parts.splice(at + joined.length, 1);
-      parts.splice(at, joined.length, joined.join("_"));
-    } else {
-      const beforeLast = parts[parts.length - 2];
-      const last = parts[parts.length - 1];
-      if (
-        beforeLast !== undefined &&
-        last !== undefined &&
-        tables.namedZoneTokens.includes(beforeLast) &&
-        "time".startsWith(last)
-      )
-        parts.pop();
-    }
-    return parts;
-  }
-
-  private tokenize(text: string) {
-    const parts = this.split(text);
-    let afterQuantity = false;
-    return parts.map((part, index) => {
-      const numeric = parseFloat(part);
-      let word = part === "weds" ? "wed" : part;
-      if (index > 0 && afterQuantity && (word === "m" || word === "mi"))
-        word = "minutes";
-      afterQuantity = false;
-      const alternatives: Token[] = [];
-      for (const [type, suggest] of this.suggestors) {
-        for (const alternative of suggest(word, numeric)) {
-          if (alternative.type === "quantity") afterQuantity = true;
-          const value = parseFloat(alternative.value);
-          const hourMatch =
-            type === "hour" && (value === numeric || value === numeric + 12);
-          if (
-            Number.isNaN(numeric) ||
-            value === numeric ||
-            index + 1 === parts.length ||
-            hourMatch
-          )
-            alternatives.push(alternative);
-        }
-      }
-      return alternatives;
-    });
-  }
-
-  private parse(tokens: Token[][], grammar: Map<string, Rule>) {
-    const parses: Parse[] = [];
-    for (const rule of grammar.keys()) {
-      for (const match of this.parseSlots(slotsFor(rule), tokens, false)) {
-        parses.push({ rule, tokens: match });
-      }
-    }
-    return parses;
-  }
-
-  private parseSlots(
-    slots: readonly Slot[],
-    tokens: readonly Token[][],
-    forced: boolean,
-  ): Token[][] {
-    if (tokens.length === 0) return this.suggestSlot(slots, forced);
-    const slot = slots[0];
-    let results: Token[][] = [];
-    if (slot?.optional) {
-      results = results.concat(
-        this.parseSlots(slots.slice(1), tokens, slot.forceSuggest),
-      );
-    }
-    if (!slot) return results;
-    for (const alternative of tokens[0] ?? []) {
-      if (alternative.type !== slot.type) continue;
-      const rest = this.parseSlots(
-        slots.slice(1),
-        tokens.slice(1),
-        slot.forceSuggest,
-      );
-      for (const tail of rest) {
-        results.push([
-          { optional: slot.optional, tag: slot.tag, ...alternative },
-          ...tail,
-        ]);
-      }
-    }
-    return results;
-  }
-
-  private suggestSlot(slots: readonly Slot[], forced: boolean): Token[][] {
-    const slot = slots.find((part) =>
-      forced ? !part.forceSuggest : !part.optional || part.disableSuggest,
-    );
-    if (!slot || slot.disableSuggest) return [[]];
-    const suggest = this.suggestorByType.get(slot.type);
-    if (!suggest) return [];
-    return suggest("", 0).map((suggestion) => [
-      {
-        type: slot.type,
-        tag: slot.tag,
-        value: suggestion.value,
-        guessed: !forced,
-        suggested: true,
-        parsed: suggestion.parsed,
-      },
-    ]);
-  }
-
-  private output(parses: readonly Parse[], grammar: Map<string, Rule>) {
-    const interpreted = parses.map((parse) => {
-      const rule = grammar.get(parse.rule);
-      if (!rule) throw new Error(`Unknown time rule "${parse.rule}"`);
-      const result = this.interpret(rule.interpreter, parse);
-      result.confidence *= rule.confidence;
-      result.confidence *= this.dateConfidence(result.date);
-      result.confidence *= tokenConfidence(result.tokens);
-      return result;
-    });
-    let best = 0;
-    for (const result of interpreted) {
-      const confidence = result.confidence || 0;
-      if (confidence > best) best = confidence;
-    }
-    const nowTime = this.now.getTime();
-    const kept = interpreted
-      .filter((result) => {
-        const inFuture = result.date.getTime() >= nowTime;
-        return (
-          !textualOverlap(result) &&
-          (this.options.allowPastDates || inFuture) &&
-          result.confidence > best / 3
-        );
-      })
-      .sort((left, right) =>
-        left.date < right.date ? -1 : left.date > right.date ? 1 : 0,
-      );
-    const byConfidence = uniqueBy(kept, (result) => result.label).sort(
-      (left, right) =>
-        left.confidence < right.confidence
-          ? 1
-          : left.confidence > right.confidence
-            ? -1
-            : 0,
-    );
-    return uniqueBy(byConfidence, (result) => dateKey(result.date));
-  }
-
-  private interpret(interpreter: Interpreter, parse: Parse) {
-    if (interpreter === "relative") return this.relative(parse);
-    if (interpreter === "subsequent") return this.subsequent(parse);
-    return this.absolute(parse);
-  }
-
-  private relative(parse: Parse): Interpretation {
-    const { tokens } = parse;
-    let date = new Date(this.now.getTime());
-    let quantity = 1;
-    let article = true;
-    const description: string[] = [];
-    let confidence = 1;
-    let lastTyped: string | null = null;
-    let previousUnit: string | null = null;
-    const amounts = {
-      minutes: 0,
-      hours: 0,
-      days: 0,
-      weekdays: 0,
-      months: 0,
-      years: 0,
-    };
-    const relativeAmounts: RelativeAmount[] = [];
-    const time = new TimeOfDay(tokens, this);
-    for (const [index, token] of tokens.entries()) {
-      if (!token.guessed) lastTyped = token.type;
-      switch (token.type) {
-        case "a":
-          quantity = 1;
-          article = true;
-          break;
-        case "quantity":
-          if (token.tag !== "duration" && token.tag !== "duration_and") {
-            quantity = token.parsed;
-            article = false;
-          }
-          break;
-        case "unit":
-          if (!Number.isNaN(quantity)) {
-            switch (token.value) {
-              case "minutes":
-                amounts.minutes += quantity;
-                break;
-              case "hours":
-                amounts.hours += quantity;
-                break;
-              case "days":
-                amounts.weekdays += quantity;
-                break;
-              case "weeks":
-                amounts.days += 7 * quantity;
-                break;
-              case "fortnights":
-                confidence *= 0.1;
-                amounts.days += 14 * quantity;
-                break;
-              case "months":
-                amounts.months += quantity;
-                break;
-              case "years":
-                amounts.years += quantity;
-                break;
-            }
-            description.push(
-              description.length === 0
-                ? "in "
-                : tokens.length === index + 1
-                  ? " and "
-                  : ", ",
-            );
-            description.push(
-              article
-                ? token.value === "hours"
-                  ? "an "
-                  : "a "
-                : `${quantity} `,
-            );
-            const single = quantity === 1 || article;
-            if (token.value === "days") {
-              const word = this.options.businessDaysOnly ? "weekday" : "day";
-              description.push(single ? word : `${word}s`);
-            } else if (token.value) {
-              description.push(
-                single ? token.value.replace(/s$/, "") : token.value,
-              );
-            }
-            article = true;
-          }
-          const relativeUnit = RELATIVE_UNITS[token.value];
-          if (relativeUnit)
-            relativeAmounts.push({ quantity, unit: relativeUnit });
-          if (
-            previousUnit &&
-            !COMPATIBLE_UNIT_PAIRS.has(`${previousUnit}:${token.value}`)
-          )
-            confidence *= 0.01;
-          previousUnit = token.value;
-          break;
-      }
-    }
-    if (lastTyped === "and") confidence *= 0.01;
-    if (tokens[tokens.length - 1]?.type === "quantity") confidence *= 0.01;
-    if (!description.length) confidence *= 0;
-    if (amounts.months || amounts.years) {
-      const targetMonth = (date.getMonth() + amounts.months) % 12;
-      date.setMonth(date.getMonth() + amounts.months + 12 * amounts.years);
-      const monthFraction = Number(
-        (amounts.months % 1).toFixed(1).substring(2),
-      );
-      if (monthFraction !== 0) {
-        const monthLength = new Date(
-          date.getFullYear(),
-          date.getMonth(),
-          0,
-        ).getDate();
-        amounts.days = parseInt(String((monthFraction / 10) * monthLength), 10);
-      } else if (date.getMonth() !== targetMonth) {
-        date.setDate(0);
-      }
-    }
-    if (amounts.days || amounts.weekdays) {
-      if (this.options.businessDaysOnly) {
-        const result = addDays(new Date(date), amounts.days);
-        let remaining = amounts.weekdays;
-        const weekdayAmount = relativeAmounts.find(
-          ({ unit }) => unit === "day",
-        );
-        while (remaining > 0) {
-          result.setDate(result.getDate() + 1);
-          const weekday = result.getDay();
-          if (weekday !== 0 && weekday !== 6) remaining -= 1;
-          else if (weekdayAmount) weekdayAmount.quantity += 1;
-        }
-        date.setTime(result.getTime());
-      } else {
-        date.setDate(date.getDate() + amounts.days + amounts.weekdays);
-      }
-    }
-    if (amounts.minutes || amounts.hours) {
-      const elapsed =
-        date.getTime() +
-        Math.trunc(amounts.minutes + 60 * amounts.hours) * MINUTE;
-      date.setTime(elapsed - (elapsed % MINUTE));
-    } else {
-      date = time.apply(date);
-    }
-    return {
-      label: time.format(
-        localizedRelativeLabel(this.options.locale, relativeAmounts) ??
-          description.join(""),
-      ),
-      date,
-      confidence: confidence * time.confidence(),
-      rule: parse.rule,
-      tokens,
-      timezoneConverted: time.timezoneConverted(),
-      someday: false,
-    };
-  }
-
-  private advanceTimespan(date: Date, span: string) {
-    switch (span) {
-      case "week":
-        date.setDate(date.getDate() + 8 - date.getDay());
-        break;
-      case "month":
-        date.setDate(1);
-        date.setMonth(date.getMonth() + 1);
-        break;
-      case "quarter": {
-        const month = date.getMonth();
-        const boundary = month + 3 - (month % 3);
-        if (boundary === 12) date.setFullYear(date.getFullYear() + 1);
-        date.setDate(1);
-        date.setMonth(boundary % 12);
-        break;
-      }
-      case "year":
-        date.setDate(1);
-        date.setMonth(0);
-        date.setFullYear(date.getFullYear() + 1);
-        break;
-    }
-  }
-
-  private resolveNextWeekdayDelta(
-    todayIso: number,
-    targetIso: number,
-    hasNext: boolean,
-  ): number {
-    if (!hasNext) {
-      return todayIso < targetIso
-        ? targetIso - todayIso
-        : 7 - todayIso + targetIso;
-    }
-    if (targetIso >= todayIso) return targetIso - todayIso + 7;
-    if (todayIso === 7) return targetIso === 6 ? 6 : targetIso + 7;
-    return todayIso - targetIso > 3
-      ? targetIso - todayIso + 14
-      : targetIso - todayIso + 7;
-  }
-
-  private subsequent(parse: Parse): Interpretation {
-    const { tokens } = parse;
-    const baseline = this.now;
-    let targetDate = new Date(baseline.getTime());
-    const clock = new TimeOfDay(tokens, this);
-    const hadExplicitTime = clock.hasSeenTime();
-    let hasNextPrefix = false;
-    let dateWasSpecified = false;
-    let isSomeday = false;
-    let score = 1;
-    const parts: string[] = [];
-    const english = isEnglishLocale(this.options.locale);
-
-    for (const tok of tokens) {
-      if (tok.type === "next") {
-        hasNextPrefix = true;
-      } else if (tok.type === "timespan") {
-        if (hasNextPrefix) {
-          this.advanceTimespan(targetDate, tok.value);
-          parts.push(`next ${tok.value}`);
-        }
-        dateWasSpecified = true;
-      } else if (tok.type === "dayname") {
-        const mark = parts.length;
-        const delta = this.resolveNextWeekdayDelta(
-          baseline.getDay() || 7,
-          tok.parsed || 7,
-          hasNextPrefix,
-        );
-        targetDate.setDate(targetDate.getDate() + delta);
-        if (english) {
-          if (hasNextPrefix) parts.push("next ");
-          else if (!this.options.skipPrepositions) parts.push("on ");
-          parts.push(capitalize(tok.value));
-        } else {
-          parts.length = mark;
-          parts.push(
-            localeDateFormatterFor(this.options.locale, {
-              weekday: "long",
-              day: hasNextPrefix ? "numeric" : undefined,
-              month: hasNextPrefix ? "long" : undefined,
-            }).format(targetDate),
-          );
-        }
-        dateWasSpecified = true;
-      } else if (tok.type === "monthname") {
-        const curMonth = baseline.getMonth();
-        const wantMonth = tok.parsed;
-        targetDate.setDate(1);
-        targetDate.setMonth(wantMonth);
-        const yearBump = hasNextPrefix
-          ? wantMonth >= curMonth
-            ? 1
-            : curMonth - wantMonth > 8
-              ? 2
-              : 1
-          : wantMonth <= curMonth
-            ? 1
-            : 0;
-        if (yearBump)
-          targetDate.setFullYear(targetDate.getFullYear() + yearBump);
-        if (english) {
-          parts.push(hasNextPrefix ? "next " : "to ");
-          parts.push(
-            hasNextPrefix ? capitalize(tok.value) : `${capitalize(tok.value)} `,
-          );
-        } else {
-          parts.push(
-            localeDateFormatterFor(this.options.locale, {
-              month: "long",
-              ...(hasNextPrefix ? { year: "numeric" as const } : {}),
-            }).format(targetDate),
-          );
-        }
-        dateWasSpecified = true;
-      } else if (tok.type === "quartername") {
-        const curQ = Math.floor(baseline.getMonth() / 3) + 1;
-        const wantQ = tok.parsed + 1;
-        targetDate.setDate(1);
-        targetDate.setMonth((wantQ - 1) * 3);
-        if (hasNextPrefix || curQ >= wantQ) {
-          targetDate.setFullYear(targetDate.getFullYear() + 1);
-        }
-        if (hasNextPrefix) {
-          parts.push("next ", `Q${wantQ}`);
-        } else {
-          if (!this.options.skipPrepositions) parts.push("in ");
-          parts.push(`Q${wantQ} `);
-        }
-        dateWasSpecified = true;
-      } else if (tok.type === "year") {
-        targetDate.setFullYear(Number(tok.value));
-        if (!dateWasSpecified) {
-          targetDate.setMonth(0);
-          targetDate.setDate(1);
-        }
-        parts.push(tok.value);
-      } else if (tok.type === "tomorrow") {
-        targetDate.setDate(targetDate.getDate() + 1);
-        parts.push("tomorrow");
-        dateWasSpecified = true;
-      } else if (tok.type === "tonight" || tok.type === "today") {
-        parts.push("today");
-        dateWasSpecified = true;
-      } else if (tok.type === "someday") {
-        parts.push(tok.value);
-        targetDate.setTime(SOMEDAY_TIME);
-        isSomeday = true;
-      }
-    }
-
-    const baseDay = new Date(targetDate.getTime());
-    targetDate = clock.apply(targetDate);
-    if (clock.hasSeenTime() && !dateWasSpecified) {
-      const hoursDelta = Math.ceil(
-        Math.abs(targetDate.getTime() - baseline.getTime()) / HOUR,
-      );
-      if (hoursDelta > 24 || targetDate.getTime() <= baseline.getTime()) {
-        parts.push("tomorrow");
-        baseDay.setDate(baseDay.getDate() + (hoursDelta > 24 ? 2 : 1));
-        targetDate = clock.apply(baseDay);
-      } else {
-        parts.push("today");
-      }
-    }
-    if (hadExplicitTime && parts.at(-1) === "today" && targetDate >= baseline) {
-      score /= this.dateConfidence(targetDate);
-    }
-
-    return {
-      label: localizeRelativeDayPrefix(
-        clock.format(parts.join("")),
-        this.options.locale,
-      ),
-      date: targetDate,
-      confidence: score * clock.confidence(),
-      rule: parse.rule,
-      tokens,
-      timezoneConverted: clock.timezoneConverted(),
-      someday: isSomeday,
-    };
-  }
-
-  private resolveAbsoluteCalendarDate(tokens: Parse["tokens"], baseline: Date) {
-    const order: Record<string, number> = {};
-    let explicitYear = false;
-    let daySpecified = false;
-    let overflowed = false;
-    let wantedDay: number | undefined;
-    let wantedWeekday: number | undefined;
-    let wantedOrdinal: string | undefined;
-
-    const candidate = new Date(baseline.getTime());
-    tokens.forEach((tok, idx) => {
-      if (!tok.value) return;
-      order[tok.type] = idx + 1;
-      switch (tok.type) {
-        case "year": {
-          const baseYear = tok.parsed < 2000 ? tok.parsed + 2000 : tok.parsed;
-          const adjustedYear =
-            overflowed && candidate.getMonth() === 0 ? baseYear + 1 : baseYear;
-          const snapshotDay = candidate.getDate();
-          candidate.setFullYear(adjustedYear);
-          overflowed = overflowed || candidate.getDate() !== snapshotDay;
-          explicitYear = !tok.guessed;
-          break;
-        }
-        case "month": {
-          if (overflowed) {
-            candidate.setMonth(tok.parsed + 1);
-          } else {
-            if (!daySpecified) candidate.setDate(1);
-            candidate.setMonth(tok.parsed);
-            overflowed = candidate.getMonth() !== tok.parsed;
-          }
-          break;
-        }
-        case "day": {
-          wantedDay = tok.parsed;
-          candidate.setDate(tok.parsed);
-          overflowed = overflowed || candidate.getDate() !== tok.parsed;
-          daySpecified = true;
-          break;
-        }
-        case "dayname":
-          wantedWeekday = tok.parsed;
-          break;
-        case "th":
-          wantedOrdinal = tok.value;
-          break;
-      }
-    });
-
-    if (overflowed) candidate.setDate(0);
-    if (candidate.getTime() < baseline.getTime()) {
-      if (order.day && order.month && !explicitYear) {
-        const snapshotDay = candidate.getDate();
-        candidate.setFullYear(candidate.getFullYear() + 1);
-        if (candidate.getDate() !== snapshotDay) candidate.setDate(0);
-      } else if (!order.day && !order.month) {
-        candidate.setDate(candidate.getDate() + 1);
-      }
-    }
-    if (explicitYear && !order.day) {
-      candidate.setMonth(0, 1);
-    }
-
-    return {
-      candidate,
-      order,
-      explicitYear,
-      wantedDay,
-      wantedWeekday,
-      wantedOrdinal,
-    };
-  }
-
-  private absolute(parse: Parse): Interpretation {
-    const { tokens } = parse;
-    const baseline = this.now;
-    const clock = new TimeOfDay(tokens, this);
-    const {
-      candidate,
-      order,
-      explicitYear,
-      wantedDay,
-      wantedWeekday,
-      wantedOrdinal,
-    } = this.resolveAbsoluteCalendarDate(tokens, baseline);
-
-    const suffix = ORDINAL_SUFFIX[candidate.getDate()] ?? "th";
-    const multipliers: number[] = [];
-    if (wantedDay && candidate.getDate() !== wantedDay) multipliers.push(0.1);
-    if (
-      wantedWeekday !== undefined &&
-      !Number.isNaN(wantedWeekday) &&
-      candidate.getDay() !== wantedWeekday
-    ) {
-      multipliers.push(0.1);
-    }
-    if (wantedOrdinal && wantedOrdinal === suffix) multipliers.push(12);
-    if (candidate.getTime() - baseline.getTime() > 3 * DAY) {
-      multipliers.push(0.8);
-    }
-    if (order.hour || order.minute) multipliers.push(0.1);
-    const score = multipliers.reduce((acc, factor) => acc * factor, 1);
-
-    const includeYear =
-      explicitYear || candidate.getFullYear() !== baseline.getFullYear();
-    const formatted = this.formatAbsoluteDateLabel(
-      candidate,
-      suffix,
-      wantedWeekday,
-      order,
-      includeYear,
-    );
-
-    return {
-      label: clock.format(formatted).trim(),
-      date: clock.apply(candidate),
-      confidence: score * clock.confidence(),
-      rule: parse.rule,
-      tokens,
-      timezoneConverted: clock.timezoneConverted(),
-      someday: false,
-    };
-  }
-
-  private formatAbsoluteDateLabel(
-    date: Date,
-    suffix: string,
-    weekday: number | undefined,
-    order: Record<string, number>,
-    includeYear: boolean,
-  ): string {
-    if (!isEnglishLocale(this.options.locale)) {
-      return localeDateFormatterFor(this.options.locale, {
-        weekday: weekday !== undefined ? "long" : undefined,
-        day: "numeric",
-        month: "long",
-        year: includeYear ? "numeric" : undefined,
-      }).format(date);
-    }
-    const dayText = this.options.hideSuffixes
-      ? String(date.getDate())
-      : `${date.getDate()}${suffix}`;
-    const monthText = MONTH_NAMES[date.getMonth()] ?? "";
-    const prep = this.options.skipPrepositions ? "" : "on";
-    const head =
-      weekday !== undefined
-        ? `${prep} ${DAY_NAMES[date.getDay()]} `
-        : `${prep} `;
-    const dayBeforeMonth = Boolean(
-      order.dayname ||
-      (order.day !== undefined &&
-        order.month !== undefined &&
-        order.day < order.month),
-    );
-    const body = dayBeforeMonth
-      ? `${dayText} ${monthText}`
-      : `${monthText} ${dayText}`;
-    return includeYear
-      ? `${head}${body} ${date.getFullYear()}`
-      : `${head}${body}`;
-  }
-
-  dateConfidence(date: Date) {
-    let days = (date.getTime() - this.now.getTime()) / DAY;
-    if (this.options.allowPastDates) days = Math.abs(days);
-    const highSlope = (value: number) => 0.8 * Math.exp(-0.08 * value);
-    const lowSlope = (value: number) =>
-      Math.pow(value, 0.25) * Math.exp(1 - Math.pow(value + 6, 0.25));
-    if (days < 0) return 1e-5;
-    if (days < 5) return highSlope(days);
-    return (lowSlope(days) * highSlope(5)) / lowSlope(5);
-  }
-}
-
-function tokenConfidence(tokens: readonly Token[]) {
-  let count = 0;
-  let guessed = 0;
-  let optional = 0;
-  let product = 1;
-  for (const token of tokens) {
-    count += 1;
-    guessed += 0.75 * Number(Boolean(token.guessed));
-    optional += 0.9 * Number(Boolean(token.optional));
-    product *= token.confidence || 1;
-  }
-  return (product * (count - guessed - optional)) / count;
-}
-
-function textualOverlap({ rule, label, tokens }: Interpretation) {
-  if (!rule.includes("am? in?") || !label.includes("pm")) return false;
-  const usedAfter = tokens.some(({ value }) => value === "after");
-  return usedAfter && tokens.every(({ type }) => type !== "am");
-}
-
-function localizedRelativeLabel(
-  locale: string,
-  amounts: readonly RelativeAmount[],
-): string | null {
-  if (isEnglishLocale(locale) || !amounts.length) return null;
-  const formatter = relativeTimeFormatterFor(locale);
-  if (amounts.length === 1) {
-    const amount = amounts[0];
-    return amount ? formatter.format(amount.quantity, amount.unit) : null;
-  }
-  const joined = listFormatterFor(locale).format(
-    amounts.map((amount) =>
-      unitFormatterFor(locale, amount.unit).format(amount.quantity),
-    ),
-  );
-  const reference = formatter.formatToParts(1, "hour");
-  const firstValue = reference.findIndex((part) => part.type !== "literal");
-  const lastValue = reference.reduce(
-    (last, part, index) => (part.type === "literal" ? last : index),
-    -1,
-  );
-  const prefix = reference
-    .slice(0, firstValue)
-    .map((part) => part.value)
-    .join("");
-  const suffix = reference
-    .slice(lastValue + 1)
-    .map((part) => part.value)
-    .join("");
-  return `${prefix}${joined}${suffix}`;
-}
-
-function isEnglishLocale(locale: string) {
-  return locale.split("-")[0]?.toLowerCase() === "en";
 }
 
 export function suggestTimes(
   input: string,
   options: TimeSuggestOptions = {},
 ): TimeSuggestion[] {
-  const now = options.now ?? new Date();
-  if (!Number.isFinite(now.getTime())) return [];
-  const parser = new TimeParser(now, {
-    locale: options.locale ?? "en-US",
-    defaultTime: options.defaultTime ?? { hours: 7, minutes: 0 },
-    monthBeforeDay:
-      options.monthBeforeDay ?? monthBeforeDayFor(options.locale ?? "en-US"),
-    businessDaysOnly: options.businessDaysOnly ?? false,
-    skipPrepositions: options.skipPrepositions ?? false,
-    allowPastDates: options.allowPastDates ?? false,
-    hideSuffixes: options.hideSuffixes ?? false,
-    minuteResolution: options.minuteResolution ?? 1,
+  const nowDate = options.now ?? new Date();
+  if (!Number.isFinite(nowDate.getTime())) return [];
+  const locale = options.locale ?? "en-US";
+  const ctx: Ctx = {
+    now: nowDate.getTime(),
+    locale,
+    english: defined(locale.split("-")[0]).toLowerCase() === "en",
+    monthFirst: options.monthBeforeDay ?? monthBeforeDayFor(locale),
+    deftH: options.defaultTime?.hours ?? 7,
+    deftM: options.defaultTime?.minutes ?? 0,
+    business: options.businessDaysOnly ?? false,
+    skipPrep: options.skipPrepositions ?? false,
+    allowPast: options.allowPastDates ?? false,
+    hideSuffix: options.hideSuffixes ?? false,
+  };
+  if (/(^|\s)-\d/.test(input)) return [];
+  const localized = ctx.english ? input : localizeInput(input, locale);
+  const shortWord = /(^|\s)\p{L}{1,2}$/u.test(input.trim());
+  let found = localized === input || shortWord ? [] : collect(localized, ctx);
+  if (!found.length) found = collect(input, ctx);
+  if (!found.length && localized !== input) found = collect(localized, ctx);
+  if (!found.length) found = hourHits(input, ctx);
+  const hits = found.filter((h) => Number.isFinite(h.at));
+  const seen = new Set<string>();
+  const unique = hits.filter((h) => {
+    const key = `${h.parts.filter(Boolean).join(" ")}@${h.at}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
   });
-  return parser.suggest(input).map((result) => ({
-    label: result.label,
-    date: result.date,
-    confidence: result.confidence,
-    timezoneConverted: result.timezoneConverted,
-    someday: result.someday,
+  unique.sort((a, b) => b.score - a.score);
+  const chosen = unique.slice(0, MAX_RESULTS);
+  chosen.sort((a, b) => (a.tier ?? 0) - (b.tier ?? 0));
+  return chosen.map((h) => ({
+    label: h.parts.filter(Boolean).join(" "),
+    date: new Date(h.at),
+    confidence: Math.max(0, h.score),
+    timezoneConverted: h.zoned,
+    someday: h.someday ?? false,
   }));
 }

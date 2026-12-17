@@ -2,7 +2,7 @@
   /* The cursor row's accent bar, measured in the replicated app's own render:
      rgb(174 177 221). */
   --mail-row-focus-edge: 174 177 221;
-  --ui-font-primary: "Avenir Next", "Inter Variable", "Inter", sans-serif;
+  --ui-font-primary: "Inter Variable", "Inter", system-ui, sans-serif;
 }
 
 .mail-workspace button,
@@ -158,7 +158,7 @@
   text-align: start;
   vertical-align: baseline;
   letter-spacing: normal;
-  font-family: Times;
+  font-family: "Times New Roman", serif;
   font-size: 18px;
   font-weight: 400;
   font-style: normal;

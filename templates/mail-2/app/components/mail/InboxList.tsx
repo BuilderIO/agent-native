@@ -93,6 +93,7 @@ import {
   isDeliberatePointerMove,
   isInboxPlatformModifierClick,
 } from "./inbox-keyboard";
+import { findPreviewBoundaryGroups } from "./inbox-preview-budget";
 import {
   inboxRowAttachmentGlyph,
   inboxRowFiles,
@@ -167,7 +168,7 @@ const MailSplitInboxSettingsContent = lazy(() =>
   })),
 );
 
-export type InboxRowPendingStatus = "update";
+export type InboxRowPendingStatus = "update" | "read-state";
 
 /** Stable empty set so the selection-hint effect never allocates on mount. */
 const EMPTY_SELECTED_THREAD_IDS: ReadonlySet<string> = new Set();
@@ -509,43 +510,32 @@ export function shortenInboxSubject(subject: string) {
     return text.length === subject.trim().length ? text : `${text}…`;
 
   const sample = text.slice(0, 120);
-  const boundaries: Array<[RegExp, number, boolean]> = [
-    [/\s+[([{<'"]+\w/g, 20, false],
-    [/\w[.,!?)\]}>'"]+\s+/g, 20, true],
-    [/\s+[/\\~|.<>:;\-=#_¦«·»‐‑‒–—―‖•‣‹›]/g, 30, false],
-    [/ /g, 40, false],
-  ];
   let bestCost = Infinity;
   let bestEnd = 0;
-  boundaries.forEach(([pattern, boundaryCost, splitAfter], group) => {
-    const positions = [
-      0,
-      ...Array.from(
-        sample.matchAll(pattern),
-        (match) => match.index + (splitAfter ? match[0].length : 0),
-      ),
-      sample.length,
-    ];
-    let before = 0;
-    let after = sample.length;
-    for (const position of positions) {
-      if (position < 60) before = position;
-      else {
-        after = position;
-        break;
+  findPreviewBoundaryGroups(sample).forEach(
+    ({ cost: boundaryCost, positions: groupPositions }, group) => {
+      const positions = [0, ...groupPositions, sample.length];
+      let before = 0;
+      let after = sample.length;
+      for (const position of positions) {
+        if (position < 60) before = position;
+        else {
+          after = position;
+          break;
+        }
       }
-    }
-    const beforeCost = boundaryCost + ((60 - before) * 100) / 60;
-    const afterCost = boundaryCost + ((after - 60) * 100) / 60;
-    if (afterCost < beforeCost && afterCost <= bestCost) {
-      bestCost = afterCost;
-      bestEnd = after;
-    }
-    if (beforeCost <= bestCost && (before > 0 || group > 0)) {
-      bestCost = beforeCost;
-      bestEnd = before;
-    }
-  });
+      const beforeCost = boundaryCost + ((60 - before) * 100) / 60;
+      const afterCost = boundaryCost + ((after - 60) * 100) / 60;
+      if (afterCost < beforeCost && afterCost <= bestCost) {
+        bestCost = afterCost;
+        bestEnd = after;
+      }
+      if (beforeCost <= bestCost && (before > 0 || group > 0)) {
+        bestCost = beforeCost;
+        bestEnd = before;
+      }
+    },
+  );
   if (bestCost >= 90) bestEnd = 60;
   if (bestEnd >= text.length)
     return text.length === subject.trim().length ? text : `${text}…`;
@@ -639,6 +629,7 @@ const InboxRow = memo(function InboxRow({
   const pointerFocus = useRef(false);
   const [whyOpen, setWhyOpen] = useState(false);
   const [whyNote, setWhyNote] = useState("");
+  const showPendingUpdate = pendingStatus === "update";
   const {
     sortMode,
     t,
@@ -728,6 +719,10 @@ const InboxRow = memo(function InboxRow({
     !searching || baseSenderModel?.draft ? baseSenderModel : null;
   const count =
     searching && selectedAccount ? item.messageCount : item.participantCount;
+  const subjectCountBadge =
+    searching && touchOnlyInput && !isHouse && count > 1 ? (
+      <span className="mail-row-search-subject-count"> ({count})</span>
+    ) : null;
   const autoChips = orderedInboxLabels(
     item.labels,
     labelCatalog,
@@ -811,7 +806,7 @@ const InboxRow = memo(function InboxRow({
         </div>
       ) : null}
       <div
-        id={`ThreadListItem-${item.threadId}`}
+        id={`thread-row-${item.threadId}`}
         className="mail-row-shell ThreadListItem"
         {...housePartProps(isHouse, "list.row", {
           active: Boolean(selected),
@@ -927,6 +922,7 @@ const InboxRow = memo(function InboxRow({
           tabIndex={0}
           aria-current={selected && !selectedForAction ? "true" : undefined}
           aria-selected={selectedForAction ? true : undefined}
+          aria-busy={pendingStatus === "read-state" ? true : undefined}
           onFocus={(event) => {
             if (event.currentTarget.matches(":focus-visible")) onRowFocus(item);
           }}
@@ -1001,7 +997,9 @@ const InboxRow = memo(function InboxRow({
                 {highlightMatch(from, highlightTerms.contact)}
               </span>
             )}
-            {count > 1 && (!senderModel || (searching && senderModel.draft)) ? (
+            {count > 1 &&
+            !subjectCountBadge &&
+            (!senderModel || (searching && senderModel.draft)) ? (
               <div className="mail-row-participant-count">({count})</div>
             ) : null}
           </span>
@@ -1128,6 +1126,7 @@ const InboxRow = memo(function InboxRow({
                   </span>
                 ))}
               {highlightMatch(displayedSubject, highlightTerms.text)}
+              {subjectCountBadge}
             </div>
             <span
               aria-hidden="true"
@@ -1146,12 +1145,12 @@ const InboxRow = memo(function InboxRow({
             <span aria-hidden="true" className="mail-row-spacer" />
           </span>
           <span className="mail-row-metadata">
-            {pendingStatus ? (
+            {showPendingUpdate ? (
               <span className="mail-row-bulk-status" role="status">
                 {t("mail.inbox.pendingUpdate")}
               </span>
             ) : null}
-            {!pendingStatus && attachmentGlyph === "calendar" ? (
+            {!showPendingUpdate && attachmentGlyph === "calendar" ? (
               <IconCalendar
                 role="img"
                 aria-label={t("mail.inbox.calendarInvite")}
@@ -1159,7 +1158,7 @@ const InboxRow = memo(function InboxRow({
                 size={14}
               />
             ) : null}
-            {!pendingStatus && attachmentGlyph === "attachment" ? (
+            {!showPendingUpdate && attachmentGlyph === "attachment" ? (
               <IconPaperclip
                 role="img"
                 aria-label={t("mail.inbox.attachment")}
@@ -1167,7 +1166,9 @@ const InboxRow = memo(function InboxRow({
                 size={14}
               />
             ) : null}
-            {!pendingStatus && isDone && (!selected || selectedForAction) ? (
+            {!showPendingUpdate &&
+            isDone &&
+            (!selected || selectedForAction) ? (
               <span className="mail-row-done">
                 <IconCheck
                   role="img"
@@ -1176,15 +1177,15 @@ const InboxRow = memo(function InboxRow({
                 />
               </span>
             ) : null}
-            {!pendingStatus && failedReminder ? (
+            {!showPendingUpdate && failedReminder ? (
               <span className="mail-row-time" data-tone="failure" role="status">
                 {t("mail.inbox.reminderCreationFailed")}
               </span>
-            ) : !pendingStatus && offlineSend ? (
+            ) : !showPendingUpdate && offlineSend ? (
               <span className="mail-row-time" data-tone="offline" role="status">
                 {t("mail.inbox.rowSendWhenOnline")}
               </span>
-            ) : !pendingStatus ? (
+            ) : !showPendingUpdate ? (
               <time
                 className="mail-row-time"
                 data-tone={dateInfo.tone ?? undefined}
@@ -1196,7 +1197,7 @@ const InboxRow = memo(function InboxRow({
           </span>
         </div>
         {!shared.phoneViewport &&
-        !pendingStatus &&
+        !showPendingUpdate &&
         !selectedForAction &&
         !isStandaloneDraft ? (
           <div className="mail-row-actions">
@@ -2971,7 +2972,7 @@ export function InboxList({
           </div>
         )}
         {/* A pending self-send reserves a row above a new date section.
-            Keep today's conversations in place until the message arrives. */}
+ Keep today's conversations in place until the message arrives. */}
         {pendingInboxDelivery &&
         (sortMode === "priority" || !items.length || dateGroupForRow(0)) ? (
           <div aria-hidden="true" style={{ height: MAIL_LIST_ROW_HEIGHT }} />

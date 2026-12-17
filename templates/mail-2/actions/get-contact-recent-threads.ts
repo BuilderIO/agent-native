@@ -1,11 +1,16 @@
 import { defineAction, fail } from "@agent-native/core/action";
 import { readAppStateForCurrentTab } from "@agent-native/core/application-state";
 import { getRequestUserEmail } from "@agent-native/core/server";
-import { and, desc, eq, or, sql } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb } from "../server/db/index.js";
 import { mailInboxThreads } from "../server/db/schema.js";
+import {
+  contactThreadRowScope,
+  contactThreadRowToItem,
+  readRecentContactThreads,
+} from "../server/lib/contact-recent-threads.js";
 import {
   selectThreadContact,
   visibleContactMessages,
@@ -16,47 +21,12 @@ import {
 } from "../server/lib/gmail-connection.js";
 import { readDurableThreadMetadata } from "../server/lib/gmail-thread-metadata-cache.js";
 import { navigationAllowsMailRead } from "../server/lib/mail-selection-guard.js";
-import type { InboxThreadItem } from "../shared/inbox-threads.js";
 import {
   isAccountMailIdentity,
   MailIdentityAliasSchema,
   parseMailIdentityAliases,
 } from "../shared/mail-identity.js";
 import type { MailSyncThread } from "../shared/mail-local-types.js";
-
-const RECENT_THREAD_LIMIT = 5;
-
-type StoredRow = typeof mailInboxThreads.$inferSelect;
-
-function rowToItem(row: StoredRow): InboxThreadItem {
-  return {
-    id: row.threadId,
-    threadId: row.threadId,
-    from: row.fromName,
-    fromEmail: row.fromEmail,
-    participantCount: row.participantCount,
-    messageCount: row.messageCount,
-    subject: row.subject,
-    snippet: row.snippet,
-    date: new Date(row.latestDate).toISOString(),
-    isUnread: row.isUnread,
-    isStarred: row.isStarred,
-    labels: row.labelIds,
-  };
-}
-
-const rowScope = (ownerEmail: string, accountEmail: string) =>
-  and(
-    eq(mailInboxThreads.ownerEmail, ownerEmail.trim().toLowerCase()),
-    eq(mailInboxThreads.accountEmail, accountEmail.trim().toLowerCase()),
-  )!;
-
-function listsAddress(
-  column: typeof mailInboxThreads.toEmails | typeof mailInboxThreads.ccEmails,
-  email: string,
-) {
-  return sql`exists (select 1 from jsonb_array_elements_text(${column}) as addr where lower(addr) = ${email})`;
-}
 
 export default defineAction({
   description:
@@ -125,7 +95,7 @@ export default defineAction({
           .from(mailInboxThreads)
           .where(
             and(
-              rowScope(ownerEmail, accountEmail),
+              contactThreadRowScope(ownerEmail, accountEmail),
               eq(mailInboxThreads.threadId, threadId),
             ),
           )
@@ -139,7 +109,7 @@ export default defineAction({
         durable && !durable.deleted && durable.thread
           ? durable.thread
           : selectedRows[0]
-            ? { item: rowToItem(selectedRows[0]), messages: [] }
+            ? { item: contactThreadRowToItem(selectedRows[0]), messages: [] }
             : null;
       if (!selected) {
         fail("This conversation has not synced yet. Try again shortly.", {
@@ -250,34 +220,11 @@ export default defineAction({
         }
         return { contact, items: [] };
       }
-      const rows = await getDb()
-        .select()
-        .from(mailInboxThreads)
-        .where(
-          and(
-            rowScope(ownerEmail, accountEmail),
-            or(
-              sql`lower(${mailInboxThreads.fromEmail}) = ${email.data}`,
-              listsAddress(mailInboxThreads.toEmails, email.data),
-              listsAddress(mailInboxThreads.ccEmails, email.data),
-            ),
-          ),
-        )
-        .orderBy(desc(mailInboxThreads.latestDate), mailInboxThreads.threadId)
-        .limit(RECENT_THREAD_LIMIT);
-      const durableById = await readDurableThreadMetadata({
+      const items = await readRecentContactThreads(
         ownerEmail,
         accountEmail,
-        threadIds: rows.map((row) => row.threadId),
-      });
-      const results = rows
-        .filter((row) => !durableById.get(row.threadId)?.deleted)
-        .map((row) => {
-          const cached = durableById.get(row.threadId);
-          return cached && !cached.deleted && cached.thread
-            ? cached.thread
-            : { item: rowToItem(row), firstMessageSubject: undefined };
-        });
+        email.data,
+      );
       const [currentNavigation, currentSelection] = await Promise.all([
         readAppStateForCurrentTab("navigation"),
         readAppStateForCurrentTab("mail-selection"),
@@ -291,28 +238,6 @@ export default defineAction({
           statusCode: 409,
         });
       }
-      const items: InboxThreadItem[] = results.map(
-        ({ item, firstMessageSubject }) => ({
-          id: item.id,
-          threadId: item.threadId,
-          from: item.from,
-          fromEmail: item.fromEmail,
-          participantCount: item.participantCount,
-          messageCount: item.messageCount,
-          subject: firstMessageSubject ?? item.subject,
-          snippet: item.snippet,
-          date: item.date,
-          isUnread: item.isUnread,
-          isStarred: item.isStarred,
-          ...(item.hasAttachments !== undefined
-            ? { hasAttachments: item.hasAttachments }
-            : {}),
-          labels: item.labels,
-        }),
-      );
-      items.sort(
-        (a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0),
-      );
       return { contact, items };
     } catch (error) {
       if (!(error instanceof GmailReadError)) throw error;

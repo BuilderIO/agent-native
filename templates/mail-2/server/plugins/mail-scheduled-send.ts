@@ -10,11 +10,6 @@ import { ensureMail2Database } from "../lib/mail2-database.js";
 const MAX_OWNERS_PER_SWEEP = 10;
 let unregisterSweepHandler: (() => void) | undefined;
 
-/**
- * Sends scheduled messages that came due while the app was closed. Under the
- * foreground-only Gmail pause this sweep is a background caller and is refused;
- * the rows stay queued and the open app sends them (`flush-scheduled-gmail-sends`).
- */
 export default function registerMailScheduledSend(): void {
   unregisterSweepHandler ??= registerRecurringSweepHandler(
     "mail2-scheduled-send",

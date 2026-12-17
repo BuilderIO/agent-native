@@ -3771,10 +3771,6 @@ export async function flushGmailOutbox(input: {
       }
     }
   }
-  // A row that has never been attempted and is hours old is stale intent: the app only ever flushes the
-  // ids it still holds locally, so a row nothing tracks can sit queued forever - and the ordered claim
-  // then refuses every later write for the same conversation. Retire those before selecting, so they
-  // stop blocking. A row that was attempted keeps its retry history and is left alone.
   await retireStaleQueuedRows(scope, readConnection.id);
   // A requested row that never becomes a candidate is invisible to the caller: it just stays queued
   // and the row comes back without a reason. Say plainly which earlier operation is holding it.

@@ -981,11 +981,20 @@ export function useMailWorkspaceController() {
     timezonePrimary,
   } = useMailSettings();
   const replyQuoteTimeZone = primaryMailTimeZone({ timezonePrimary });
+  const initialSplitConfiguration =
+    activeSyncAccountEmail &&
+    splitConfigQuery.data?.accountEmail.trim().toLowerCase() ===
+      activeSyncAccountEmail
+      ? splitConfigQuery.data
+      : undefined;
+  const localSplitRevision =
+    localInbox.snapshot.configuration.settings.revision;
   const { splits: serverSplitCounts, fetchedAt: serverSplitCountsFetchedAt } =
     useServerSplitCounts({
       enabled: localFirstEnabled && !remoteFolder && !sampleMode,
       accountEmail: activeSyncAccountEmail,
-      settingsRevision: localInbox.snapshot.configuration.settings.revision,
+      settingsRevision:
+        localSplitRevision || initialSplitConfiguration?.settings.revision || 0,
       viewerQueryKeyScope,
     });
   const localSplitDeltas =
@@ -1006,6 +1015,7 @@ export function useMailWorkspaceController() {
       splitId,
       selectedAccountEmail,
       hideEmptySplits,
+      initialConfiguration: initialSplitConfiguration,
     });
 
   const accountPreferences = useAccountPreferences();
@@ -1818,6 +1828,11 @@ export function useMailWorkspaceController() {
       searchPath.kind === "search" && Boolean(effectiveQueryText.trim()),
     searchQuery: effectiveQueryText.trim(),
     searchResultsPending,
+    firstResultIndexed:
+      committedQuery === effectiveQueryText.trim() &&
+      indexedSearchMatches.some(
+        (item) => item.threadId === filteredItems[0]?.threadId,
+      ),
     listPending:
       inboxQuery.isPending ||
       inboxQuery.isPlaceholderData ||
@@ -1835,6 +1850,7 @@ export function useMailWorkspaceController() {
     gmailDraftQuery,
     draftPagination,
     draftContact,
+    contactDraftId,
     recentDraft,
     moveDraftSelection,
     focusDraftItem,
@@ -5412,6 +5428,10 @@ export function useMailWorkspaceController() {
     localSharingState,
     localStandardNotification,
     mailSelectionSyncStatus,
+    contactDraftId:
+      draftsFolderOpen && !sampleMode && !threadId && !composeOpen
+        ? contactDraftId
+        : null,
     // The row already has the sender. Contact reads still wait for selection sync.
     contextSelection:
       draftsFolderOpen && !sampleMode && !threadId && !composeOpen

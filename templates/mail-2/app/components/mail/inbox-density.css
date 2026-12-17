@@ -23,9 +23,6 @@
   }
 }
 
-/* Phone rows follow the original's three lines: sender and date, then subject,
-   then preview. The extra attribute selectors out-rank the 36px density and
-   max-width: 1152px rules above and in mail-inbox-list.css. */
 @media (max-width: 767px) {
   .mail-density-list .mail-row-shell[data-has-label],
   .mail-density-list .mail-row-shell[data-has-label] .mail-row-hit,

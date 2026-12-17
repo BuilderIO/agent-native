@@ -1,15 +1,3 @@
-/**
- * How long a Mail 2 inbox read may serve the durable mirror before it asks the
- * provider again.
- *
- * Every inbox read used to run a Gmail history sync plus a label read inside the
- * request (actions/list-inbox-threads.ts), so a reader who opened the app, a
- * split and a thread made several provider calls per view and the account hit
- * Gmail's limiter within a day. A read serves the mirror; the mirror is only
- * refreshed when it is older than this window, or by push/history in a
- * background job. Short enough that new mail still lands promptly, long enough
- * that ten UI reads in a minute cost one sync.
- */
 export const MAIL_READ_FRESHNESS_MS = 60_000;
 
 /**

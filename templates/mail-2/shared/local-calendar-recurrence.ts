@@ -1,14 +1,3 @@
-/**
- * Local recurring-calendar expansion.
- *
- * A local calendar event may carry a simple repeat rule: every `interval`
- * days until `endsOn` (inclusive). The stored data holds only the first
- * occurrence, so anywhere the app lists events for a window or measures busy
- * time it has to expand the series itself. These helpers are pure and keep the
- * original wall-clock time of day across daylight-saving changes; an
- * unreadable event is passed through unchanged so callers still see it.
- */
-
 export interface LocalCalendarRecurrence {
   /** Repeat every N days; N is clamped to at least one day. */
   interval: number;

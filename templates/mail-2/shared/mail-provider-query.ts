@@ -105,7 +105,7 @@ function expandQueryNode(
     );
   }
 
-  const autoLabel = /^autolabel:([a-z0-9_]+)$/i.exec(node.value);
+  const autoLabel = /^(?:splitlabel|autolabel):([a-z0-9_]+)$/i.exec(node.value);
   let value: string;
   if (autoLabel) {
     const mapping = autoLabels.find((entry) => entry.id === autoLabel[1]);
@@ -161,6 +161,7 @@ export function mailProviderQueryNeedsLabelLookup(query: string): boolean {
     return (
       !!parsed &&
       (parsed.field === "autolabel" ||
+        parsed.field === "splitlabel" ||
         parsed.field === "label" ||
         parsed.field === "l")
     );
@@ -177,7 +178,10 @@ function broadenThreadScopedCandidates(
     return broadenThreadScopedCandidates(node.child, !excluded);
   if (node.kind === "term") {
     if (/^(?:from|to):/i.test(node.value)) return null;
-    if (excluded && /^(?:autolabel|label|l|category):/i.test(node.value))
+    if (
+      excluded &&
+      /^(?:autolabel|splitlabel|label|l|category):/i.test(node.value)
+    )
       return null;
     return excluded ? { kind: "not", child: node } : node;
   }
@@ -194,7 +198,7 @@ function broadenThreadScopedCandidates(
     // These labels can belong to a different message than the other predicates.
     const isLabelAlternative = (child: MailLocalQueryNode): boolean =>
       child.kind === "term"
-        ? /^(?:autolabel|label|l|category):/i.test(child.value)
+        ? /^(?:autolabel|splitlabel|label|l|category):/i.test(child.value)
         : child.kind === "or" && child.children.every(isLabelAlternative);
     const labels = retained.filter(isLabelAlternative);
     if (labels.length === 1) return labels[0]!;

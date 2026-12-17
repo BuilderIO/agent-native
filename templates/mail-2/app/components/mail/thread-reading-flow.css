@@ -139,9 +139,6 @@ html.dark .mail-note-to-self-glyph {
 @media (hover: hover) {
 }
 
-/* Expanded recipient contacts: baseline presentation for the shared, lossless
-   contact renderer. The reference-exact white-space and muted-email rules are
-   scoped to the original theme below. */
 .mail-message-expanded-contact-full-name,
 .mail-message-expanded-contact-email {
   overflow-wrap: anywhere;

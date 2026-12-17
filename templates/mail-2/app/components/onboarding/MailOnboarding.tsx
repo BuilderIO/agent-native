@@ -1420,10 +1420,6 @@ function CompleteScreen({
   );
 }
 
-// The overlay is a raw aria-modal element, so nothing stops focus reaching the app behind it. Mark
-// every sibling along the overlay's ancestor chain inert while it is mounted, and pull back any
-// focus that lands in one of them (inert is not enforced everywhere, e.g. programmatic focus
-// racing the attribute).
 const MODAL_INTERACTION_KEYS = new Set([
   "Tab",
   "Enter",

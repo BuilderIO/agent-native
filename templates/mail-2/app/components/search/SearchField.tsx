@@ -6,87 +6,19 @@ import { Textarea } from "../ui/textarea";
 import { clampSearchQuery } from "./clamp-search-query";
 import { getSearchFieldKeyAction } from "./search-keyboard";
 import type { MailSearchSuggestion } from "./search-suggestions";
+import {
+  endsWithSubjectOperator,
+  normalizeSearchQuotes,
+  normalizeTypedSearchText,
+  splitSearchQuery,
+} from "./search-text-utils";
 
 import "./search-field.css";
 
-const searchOperatorPrefix =
-  /^\s*-?(?:is|in|label|l|has|category|from|to|cc|bcc|replyto|subject|filename|list|before|after|older_than|newer_than|older|newer|deliveredto|rfc822msgid|size|larger|smaller):(?:"[^"”]*(?:"|”)?|'[^'’]*(?:'|’)?|\S+)/i;
+export { splitSearchQuery };
 
 function limitSearchQuery(value: string) {
   return clampSearchQuery(value, INBOX_SEARCH_QUERY_MAX_LENGTH);
-}
-
-export function splitSearchQuery(value: string) {
-  const segments: { text: string; isOperator: boolean }[] = [];
-  let offset = 0;
-
-  while (offset < value.length) {
-    const start = offset;
-    if (/\s/u.test(value[offset] ?? "")) {
-      while (offset < value.length && /\s/u.test(value[offset] ?? "")) {
-        offset += 1;
-      }
-      segments.push({ text: value.slice(start, offset), isOperator: false });
-      continue;
-    }
-
-    let quoteClose: string | null = null;
-    while (offset < value.length) {
-      const character = value[offset] ?? "";
-      if (quoteClose) {
-        const closesQuote =
-          (character === quoteClose ||
-            (quoteClose === '"' && character === "”") ||
-            (quoteClose === "'" && character === "’")) &&
-          (quoteClose !== "'" ||
-            offset + 1 === value.length ||
-            /\s/u.test(value[offset + 1] ?? ""));
-        if (closesQuote) quoteClose = null;
-        offset += 1;
-        continue;
-      }
-
-      if (character === '"') quoteClose = '"';
-      else if (character === "“") quoteClose = "”";
-      else if (
-        character === "'" &&
-        (offset === start || value[offset - 1] === ":")
-      ) {
-        quoteClose = "'";
-      } else if (
-        character === "‘" &&
-        (offset === start || value[offset - 1] === ":")
-      ) {
-        quoteClose = "’";
-      } else if (/\s/u.test(character)) {
-        break;
-      }
-
-      offset += 1;
-    }
-
-    const text = value.slice(start, offset);
-    segments.push({
-      text,
-      isOperator: searchOperatorPrefix.exec(text)?.[0] === text,
-    });
-  }
-
-  const mergedSegments: typeof segments = [];
-  for (const segment of segments) {
-    const previous = mergedSegments[mergedSegments.length - 1];
-    if (!segment.isOperator && previous && !previous.isOperator) {
-      previous.text += segment.text;
-    } else {
-      mergedSegments.push(segment);
-    }
-  }
-
-  if (mergedSegments[mergedSegments.length - 1]?.isOperator) {
-    mergedSegments.push({ text: "", isOperator: false });
-  }
-
-  return mergedSegments;
 }
 
 interface SearchFieldProps {
@@ -307,12 +239,7 @@ export function SearchField({
           onChange={(event) => {
             setCommittedTokenSelected(false);
             onChange(
-              limitSearchQuery(
-                event.target.value
-                  .replace(/[\n\r]+/g, " ")
-                  .replace(/[\u2018\u2019\u201A]/g, "'")
-                  .replace(/[\u201C\u201D\u201E]/g, '"'),
-              ),
+              limitSearchQuery(normalizeTypedSearchText(event.target.value)),
             );
           }}
           onPaste={(event) => {
@@ -320,13 +247,13 @@ export function SearchField({
             if (!text) return;
             const input = event.currentTarget;
             const before = input.value.slice(0, input.selectionStart);
-            if (/subject:\s*"?$/i.test(before)) return;
+            if (endsWithSubjectOperator(before)) return;
             event.preventDefault();
             onChange(
               limitSearchQuery(
-                (before + text + input.value.slice(input.selectionEnd))
-                  .replace(/[\u2018\u2019\u201A]/g, "'")
-                  .replace(/[\u201C\u201D\u201E]/g, '"'),
+                normalizeSearchQuotes(
+                  before + text + input.value.slice(input.selectionEnd),
+                ),
               ),
             );
           }}

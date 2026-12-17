@@ -197,6 +197,7 @@ export type MailLocalQueryNode =
   | { kind: "or"; children: MailLocalQueryNode[] };
 const LOCAL_QUERY_FIELDS = new Set([
   "autolabel",
+  "splitlabel",
   "aimatch",
   "from",
   "to",
@@ -398,8 +399,8 @@ function parseMailQueryStructure(
           );
         if (
           validateLocalTerms &&
-          /^autolabel:/i.test(value) &&
-          !/^autolabel:[a-z0-9_]+$/i.test(value)
+          /^(?:splitlabel|autolabel):/i.test(value) &&
+          !/^(?:splitlabel|autolabel):[a-z0-9_]+$/i.test(value)
         )
           throw new MailSplitQueryError(
             "This Auto Label split filter is invalid.",
@@ -641,7 +642,7 @@ function resolveMailQueryAutoLabels(
       node.children.forEach(collect);
       return;
     }
-    const match = /^autolabel:([a-z0-9_]+)$/i.exec(node.value);
+    const match = /^(?:splitlabel|autolabel):([a-z0-9_]+)$/i.exec(node.value);
     if (!match) return;
     const mapping = mappings?.find((entry) => entry.id === match[1]);
     if (!mapping?.providerId)

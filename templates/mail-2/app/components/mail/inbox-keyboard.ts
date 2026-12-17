@@ -108,12 +108,10 @@ export function resolveInboxListRegionShortcut(
   // binds it for the list regions.
   if (!event.shiftKey && event.key.toLowerCase() === "v")
     return { type: "open-move-picker" as const };
-  // B opens Create Event from the highlighted conversation, matching the
-  // source's THREAD_LIST binding of "b" to Create Event / Instant Event.
   if (!event.shiftKey && event.key.toLowerCase() === "b")
     return { type: "open-create-event" as const };
   // I opens the highlighted conversation with its summary already running,
-  // _showCurrentThreadWithSummary (entry.js:2312xx). Thread-scope "i" keeps
+  // _showCurrentThreadWithSummary (xx). Thread-scope "i" keeps
   // toggling in MailThreadSummary, so the list region only owns it here.
   if (!event.shiftKey && event.key.toLowerCase() === "i")
     return { type: "summarize-conversation" as const };

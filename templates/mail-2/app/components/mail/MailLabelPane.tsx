@@ -2,23 +2,24 @@ import { useT } from "@agent-native/core/client/i18n";
 import {
   IconBellOff,
   IconCalendar,
-  IconCalendarClock,
-  IconCheckbox,
+  IconCalendarDue,
   IconCheck,
   IconChevronRight,
   IconChevronUp,
-  IconClock,
-  IconFileText,
+  IconClockHour3,
   IconFolder,
-  IconHelpCircle,
+  IconFolderOpen,
+  IconHelpSquareRounded,
   IconInbox,
   IconMail,
   IconMailFilled,
   IconMailX,
+  IconNavigation,
+  IconNotes,
   IconPlus,
   IconSearch,
-  IconSend2,
   IconSettings,
+  IconSquareRoundedCheck,
   IconStar,
   IconTag,
   IconTrash,
@@ -132,8 +133,6 @@ interface MailLabelPaneProps {
   // The drawer's Inbox row carries the inbox total and, while the splits are
   // separate, the "Important • Other" sublabel (live original, 11-04).
   inboxTotal?: string | null;
-  // The reference touch drawer shows the Other split as an indented sub-row
-  // under Inbox, with its own count and selection path.
   otherTotal?: string | null;
   onSelectOtherSplit?: () => void;
   // Reference-skin touch drawer: brand header, folder icons, sub-rows and a
@@ -455,14 +454,14 @@ export function MailLabelPane({
       title: t("mail.workspace.folderReminders"),
       query: "label:REMINDERS",
     },
-    {
-      id: "snoozed",
-      title: t("mail.workspace.folderSnoozed"),
-      query: "",
-    },
     ...(referenceDrawer
       ? []
       : [
+          {
+            id: "snoozed",
+            title: t("mail.workspace.folderSnoozed"),
+            query: "",
+          },
           {
             id: "snippets",
             title: t("mail.workspace.folderSnippets"),
@@ -499,13 +498,12 @@ export function MailLabelPane({
     inbox: IconInbox,
     [MAIL_INBOX_CATEGORIES[0].folderId]: IconFolder,
     starred: IconStar,
-    drafts: IconFileText,
-    sent: IconSend2,
-    done: IconCheckbox,
-    "auto-archived": IconFolder,
-    scheduled: IconCalendarClock,
-    reminders: IconClock,
-    snoozed: IconClock,
+    drafts: IconNotes,
+    sent: IconNavigation,
+    done: IconSquareRoundedCheck,
+    "auto-archived": IconFolderOpen,
+    scheduled: IconCalendarDue,
+    reminders: IconClockHour3,
     muted: IconBellOff,
     spam: IconMailX,
     trash: IconTrash,
@@ -934,7 +932,7 @@ export function MailLabelPane({
             <span className="mail-label-ref-brand-icon" aria-hidden="true">
               <IconMailFilled />
             </span>
-            <span>{t("mail.navigation.mail")}</span>
+            <span>{t("mail.navigation.appMail")}</span>
           </span>
         </div>
       ) : (
@@ -1461,6 +1459,17 @@ export function MailLabelPane({
       </nav>
       {referenceDrawer ? (
         <div className="mail-label-ref-footer">
+          <button type="button" className="mail-label-row">
+            <span className="mail-label-icon">
+              <IconUserSquareRounded aria-hidden="true" />
+            </span>
+            <span className="mail-label-name">
+              {t("mail.navigation.inviteToMail")}
+            </span>
+            <span className="mail-label-ref-chevron" aria-hidden="true">
+              <IconChevronUp />
+            </span>
+          </button>
           {onOpenSettings ? (
             <button
               type="button"
@@ -1477,7 +1486,7 @@ export function MailLabelPane({
           ) : null}
           <button type="button" className="mail-label-row">
             <span className="mail-label-icon">
-              <IconHelpCircle aria-hidden="true" />
+              <IconHelpSquareRounded aria-hidden="true" />
             </span>
             <span className="mail-label-name">{t("mail.footer.help")}</span>
             <span className="mail-label-ref-chevron" aria-hidden="true">

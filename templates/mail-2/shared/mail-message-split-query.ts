@@ -37,6 +37,52 @@ interface SplitMessageEvidence {
     | ReadonlyArray<{ filename: string; mimeType: string }>
     | undefined;
 }
+function isLocalDraftMessageId(id: string): boolean {
+  if (id.length !== 21 || !id.startsWith("draft")) return false;
+  for (let i = 5; i < 21; i++) {
+    const code = id.charCodeAt(i);
+    const isHex = (code >= 48 && code <= 57) || (code >= 97 && code <= 102);
+    if (!isHex) return false;
+  }
+  return true;
+}
+
+function splitTermField(value: string): { field: string; raw: string } {
+  const colon = value.indexOf(":");
+  if (colon <= 0) return { field: "", raw: "" };
+  for (let i = 0; i < colon; i++) {
+    const code = value.charCodeAt(i);
+    const isLetter = (code >= 65 && code <= 90) || (code >= 97 && code <= 122);
+    if (!isLetter) return { field: "", raw: "" };
+  }
+  return {
+    field: value.slice(0, colon).toLowerCase(),
+    raw: value.slice(colon + 1),
+  };
+}
+
+function unwrapDoubleQuotes(raw: string): string {
+  if (raw.length >= 2 && raw.startsWith('"') && raw.endsWith('"')) {
+    return raw.slice(1, -1);
+  }
+  return raw;
+}
+
+function isReservedSplitAddress(value: string): boolean {
+  const lower = value.toLowerCase();
+  return lower.startsWith("reminder@") || lower.startsWith("public@");
+}
+
+function isThreadLabelTerm(term: string): boolean {
+  const lower = term.toLowerCase();
+  return (
+    lower.startsWith("label:") ||
+    lower.startsWith("category:") ||
+    lower.startsWith("autolabel:") ||
+    lower.startsWith("splitlabel:")
+  );
+}
+
 export function messageSplitEvidence(
   messages: ReadonlyArray<
     Pick<MailMessageMetadata, "id" | "calendar" | "splitEvidence">
@@ -51,7 +97,7 @@ export function messageSplitEvidence(
       !visibility ||
       typeof visibility.hidden !== "boolean" ||
       typeof visibility.triggeredReminder !== "boolean" ||
-      /^draft[0-9a-f]{16}$/.test(message.id)
+      isLocalDraftMessageId(message.id)
     )
       return null;
     if (
@@ -80,7 +126,63 @@ export const calendarMessageEvidence = messageSplitEvidence;
 type Result =
   | { status: "complete"; matchedIds: string[] }
   | { status: "incomplete" };
-const WORD_SEPARATOR = /(?:[\x00-\x2f]|[\x3a-\x40]|[\x5b-\x60]|[\x7b-\x7f])+/;
+const IGNORED_LEADING_CONTACT_MARKS = new Set([
+  "#",
+  "$",
+  "%",
+  "*",
+  ",",
+  ".",
+  "/",
+  ";",
+  "@",
+  "\\",
+  "^",
+  "|",
+]);
+
+function isAsciiWordSeparator(code: number): boolean {
+  return (
+    (code >= 9 && code <= 13) ||
+    (code >= 32 && code <= 47) ||
+    (code >= 58 && code <= 64) ||
+    (code >= 91 && code <= 96) ||
+    (code >= 123 && code <= 126)
+  );
+}
+
+function splitContactWords(value: string): string[] {
+  const parts: string[] = [];
+  let start = 0;
+  let cursor = 0;
+  while (cursor < value.length) {
+    if (isAsciiWordSeparator(value.charCodeAt(cursor))) {
+      parts.push(value.slice(start, cursor));
+      while (
+        cursor < value.length &&
+        isAsciiWordSeparator(value.charCodeAt(cursor))
+      ) {
+        cursor++;
+      }
+      start = cursor;
+    } else {
+      cursor++;
+    }
+  }
+  parts.push(value.slice(start));
+  return parts;
+}
+
+function normalizeContactTerm(value: string): string {
+  let offset = 0;
+  while (
+    offset < value.length &&
+    IGNORED_LEADING_CONTACT_MARKS.has(value.charAt(offset))
+  ) {
+    offset++;
+  }
+  return value.slice(offset).toLowerCase();
+}
 
 function canonicalAddress(value: string): string {
   const parts = value.split("@");
@@ -89,7 +191,7 @@ function canonicalAddress(value: string): string {
 }
 
 function contactEmailMatches(value: string, address: string): boolean {
-  const term = value.replace(/^[*.^/@,#$%\\|;]+/, "").toLowerCase();
+  const term = normalizeContactTerm(value);
   const email = address.toLowerCase();
   const canonical = canonicalAddress(email);
   return (
@@ -103,7 +205,7 @@ function contactEmailMatches(value: string, address: string): boolean {
 }
 
 function contactMatches(value: string, message: SplitMessage): boolean {
-  const term = value.replace(/^[*.^/@,#$%\\|;]+/, "").toLowerCase();
+  const term = normalizeContactTerm(value);
   const name = message.from.toLowerCase();
   const email = message.fromEmail.toLowerCase();
   const canonical = canonicalAddress(email);
@@ -116,9 +218,9 @@ function contactMatches(value: string, message: SplitMessage): boolean {
     (!term.includes("@") && email.endsWith(`.${term}`)) ||
     email.split("@").includes(term) ||
     email.split(/[.@]/).includes(term) ||
-    term
-      .split(WORD_SEPARATOR)
-      .every((part) => name.split(WORD_SEPARATOR).includes(part))
+    splitContactWords(term).every((part) =>
+      splitContactWords(name).includes(part),
+    )
   );
 }
 
@@ -132,13 +234,11 @@ function filenameMatches(
   return (
     name === term ||
     mime === term ||
-    term
-      .split(WORD_SEPARATOR)
-      .every(
-        (part) =>
-          name.split(WORD_SEPARATOR).includes(part) ||
-          mime.split(WORD_SEPARATOR).includes(part),
-      )
+    splitContactWords(term).every(
+      (part) =>
+        splitContactWords(name).includes(part) ||
+        splitContactWords(mime).includes(part),
+    )
   );
 }
 
@@ -195,12 +295,11 @@ export function evaluateMessageSplitQuery(
       node.children.forEach(collect);
       return;
     }
-    const match = /^([a-z][a-z0-9_-]*):(.*)$/i.exec(node.value);
-    const raw = match?.[2] ?? "";
+    const { field, raw } = splitTermField(node.value);
     leaves.push({
       node,
-      field: match?.[1]?.toLowerCase() ?? "",
-      value: /^"[\s\S]*"$/.test(raw) ? raw.slice(1, -1) : raw,
+      field,
+      value: unwrapDoubleQuotes(raw),
       quoted: raw.startsWith('"'),
     });
   };
@@ -212,6 +311,7 @@ export function evaluateMessageSplitQuery(
           "from",
           "to",
           "autolabel",
+          "splitlabel",
           "filename",
           "label",
           "category",
@@ -219,7 +319,7 @@ export function evaluateMessageSplitQuery(
         ].includes(field) ||
         (field === "category" && !categoryLabel(value)) ||
         (field === "to" &&
-          (/^(?:reminder|public)@/i.test(value) ||
+          (isReservedSplitAddress(value) ||
             (!quoted &&
               value.toLowerCase() === "me" &&
               !context.aliases?.some((alias) => alias.active)) ||
@@ -234,8 +334,8 @@ export function evaluateMessageSplitQuery(
           !quoted &&
           value.toLowerCase() === "me" &&
           !context.aliases?.some((alias) => alias.active)) ||
-        (field === "from" && /^(?:reminder|public)@/i.test(value)) ||
-        (field === "autolabel" &&
+        (field === "from" && isReservedSplitAddress(value)) ||
+        ((field === "autolabel" || field === "splitlabel") &&
           !context.autoLabels?.find((entry) => entry.id === value)
             ?.providerId) ||
         (field === "filename" &&
@@ -278,7 +378,7 @@ export function evaluateMessageSplitQuery(
     }
     if (leaf.field === "aimatch")
       return proof.aiMatches ? proof.aiMatches.includes(leaf.value) : null;
-    if (leaf.field === "autolabel") {
+    if (leaf.field === "autolabel" || leaf.field === "splitlabel") {
       const providerId = context.autoLabels!.find(
         (entry) => entry.id === leaf.value,
       )!.providerId!;
@@ -495,7 +595,7 @@ export function assessMessageSplit(
         return node.children.some((child) =>
           hasNegatedThreadLabel(child, negated),
         );
-      return negated && /^(?:autolabel|label|category):/i.test(node.value);
+      return negated && isThreadLabelTerm(node.value);
     };
     if (
       potential.matchedIds.length ||

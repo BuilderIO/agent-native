@@ -84,7 +84,7 @@ function parseCacheIdentity(name: string): unknown[] {
 
 /**
  * Opens a cache database only if it already exists. Readers that scan
- * `Dexie.getDatabaseNames()` must never create a database: a cache cleared
+ * `Dexie.getDatabaseNames` must never create a database: a cache cleared
  * after it was listed would otherwise come back as an empty, unstamped shell.
  */
 async function openExistingMailCache(name: string): Promise<Dexie | null> {

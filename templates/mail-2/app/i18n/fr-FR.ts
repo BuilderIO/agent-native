@@ -137,7 +137,7 @@ const messages = {
       },
     },
     footer: {
-      emoji: "Pour utiliser un emoji, tapez : suivi de son nom.",
+      emoji: "Insérez un emoji en tapant : suivi de son nom.",
       "remote-image-policy":
         "Pour afficher les images d’un message, appuyez sur ⌘ K et choisissez Afficher les images.",
     },
@@ -1730,7 +1730,7 @@ const messages = {
       archivePreviewOnly:
         "Aperçu uniquement. Continuer ne crée aucune règle d’archivage et ne modifie pas vos e-mails.",
       splitsReviewSubtitle:
-        "Les boîtes segmentées regroupent les nouveaux messages dès leur arrivée pour vous aider à voir où agir.",
+        "Les boîtes segmentées filtrent les messages entrants dans des listes séparées, selon vos règles enregistrées.",
       splitsNoAccount:
         "Aucune boîte mail connectée n’est sélectionnée. Continuez sans modifier les réglages des splits.",
       splitsUnavailable:
@@ -2318,7 +2318,7 @@ const messages = {
       draft: "Brouillon",
       autoDraft: "Brouillon automatique",
       contextHint:
-        "En référence à la dernière conversation ? Appuyez sur {{shortcut}} pour détacher ce brouillon !",
+        "Vous répondez au message le plus récent ? Appuyez sur {{shortcut}} pour ouvrir le brouillon dans une fenêtre séparée.",
       writeANote: "Écrivez une note",
       aiHint: "Astuce : appuyez sur ⌘J pour utiliser l’IA",
       sayHello: "Dites bonjour",
@@ -3136,8 +3136,7 @@ const messages = {
         saveFailed: "Impossible d’enregistrer l’extrait.",
         invalid: "Ajoutez un nom et le texte de l’extrait.",
         missingBody: "Ajoutez le texte de l’extrait.",
-        empty:
-          "Vous n’avez actuellement aucun extrait. Appuyez sur C pour en créer un !",
+        empty: "Aucun extrait pour le moment. Appuyez sur C pour en créer un.",
         noMatches: "Aucun extrait correspondant",
       },
       signaturePreferences: {
@@ -3620,6 +3619,8 @@ const messages = {
     },
     navigation: {
       switchFolders: "Changer de dossier",
+      appMail: "Mail",
+      inviteToMail: "Inviter sur Mail",
       folders: "Dossiers",
       compose: "Rédiger",
       search: "Rechercher",

@@ -113,17 +113,6 @@ export function MailThreadSummary({
   return <CurrentThreadSummary key={source.revision} {...props} />;
 }
 
-/**
- * React integration for the headless summary controller.
- *
- * It owns exactly one controller per identity (recreated whenever the identity
- * key/thread/account/connection changes), reads and writes account preferences
- * only through the app's UI-only actions, and renders the existing
- * `ThreadSummary` and `MailSummaryConsentDialog` surfaces. No model run starts
- * on mount: an explicit `I` or hint click reads preferences first, and a
- * not-yet-enabled account sees the consent gate before any run. No message body,
- * provider text, or persisted snapshot is held here.
- */
 function CurrentThreadSummary({
   identity,
   keyboardBlocked = false,

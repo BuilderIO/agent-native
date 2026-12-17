@@ -26,10 +26,7 @@ import {
 } from "../hooks/use-navigation-state";
 import { i18nCatalog } from "../i18n";
 import { installApplicationStateSessionRecovery } from "../lib/application-state-session-recovery";
-import {
-  adoptStoredLocalePreference,
-  signInLocaleBootstrapNeeded,
-} from "../lib/localization-preference-bootstrap";
+import { adoptStoredLocalePreferenceWithin } from "../lib/localization-preference-bootstrap";
 import { forgetCachedDraftsPagesOnDraftWrite } from "../lib/mail-drafts-cache";
 import {
   forwardMailAgentMutationEvent,
@@ -52,6 +49,8 @@ installEarlyGoToCapture();
 installEarlyCalendarCycleCapture();
 
 const MAIL_THEME_STORAGE_KEY = "mail-2:theme";
+
+const LOCALE_BOOTSTRAP_TIMEOUT_MS = 1_500;
 
 function isPrivateWorkspacePath(pathname: string) {
   return !pathname.startsWith("/shared/");
@@ -92,14 +91,12 @@ function ApplicationStateSessionRecovery() {
 function SignInLocaleGate({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    if (!signInLocaleBootstrapNeeded()) {
-      setReady(true);
-      return;
-    }
     let cancelled = false;
-    void adoptStoredLocalePreference().finally(() => {
-      if (!cancelled) setReady(true);
-    });
+    void adoptStoredLocalePreferenceWithin(LOCALE_BOOTSTRAP_TIMEOUT_MS).finally(
+      () => {
+        if (!cancelled) setReady(true);
+      },
+    );
     return () => {
       cancelled = true;
     };

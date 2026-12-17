@@ -14,6 +14,7 @@ export default defineAppConfig({
       "get-selected-gmail-thread-metadata",
       "get-contact-profile",
       "get-contact-recent-threads",
+      "get-draft-contact-recent-threads",
       "get-mail-identity-aliases",
       "get-gmail-attachment",
       "get-gmail-forward-attachments",

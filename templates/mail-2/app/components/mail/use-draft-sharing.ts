@@ -37,11 +37,6 @@ function formatDraftSharingError(cause: unknown, fallback: string): string {
   return fallback;
 }
 
-/**
- * Loads and updates a draft's collaboration record through the app actions.
- * The record lives in local app state, so no provider account or message is
- * changed and a reload keeps the same sharing status.
- */
 export function useDraftSharing({
   draftId,
   enabled,

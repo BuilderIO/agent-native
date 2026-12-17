@@ -113,10 +113,6 @@ export function useWorkspaceFilters({
   const noReplyFilter = (listFilters[filterMatcherKey] ?? []).includes(
     NO_REPLY_FILTER_ID,
   );
-  // A filter toggled while a search is open writes its operator into the search
-  // field instead of the per-matcher list state, so the view is filtered even
-  // though no list filter is on. Clear filter has to see both, which is what the
-  // original's own footer decides from: a filter is active either way.
   const searchFilterActive =
     searchOpen &&
     FILTER_OPERATOR_TOKENS.some((token) =>

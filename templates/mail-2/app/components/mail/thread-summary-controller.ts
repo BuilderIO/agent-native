@@ -339,10 +339,6 @@ export class ThreadSummaryController {
     return parsed.data;
   }
 
-  // The app-state layer serializes per-tab mutations, so a clear initiated
-  // while this instance owns the key cannot land after a later write from the
-  // instance that takes ownership next. The ownership token prevents the
-  // delayed case where a stale instance cleans up after a newer one activated.
   private clearSelectionIfOwned(): void {
     if (selectionOwners.get(this.selectionKey) !== this.ownerToken) return;
     selectionOwners.delete(this.selectionKey);

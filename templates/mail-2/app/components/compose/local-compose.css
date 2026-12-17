@@ -472,6 +472,20 @@
   font: inherit;
 }
 
+.mail-compose-collapsed-header:has(> .mail-compose-recipient-expand) {
+  position: relative;
+  width: 100%;
+  padding-inline-end: 24px;
+}
+
+.mail-compose-collapsed-header > .mail-compose-recipient-expand {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 4px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
 .mail-compose-root[data-reply-header-expanded="true"][data-recipient-fields-expanded="true"] {
   height: 226px;
 }

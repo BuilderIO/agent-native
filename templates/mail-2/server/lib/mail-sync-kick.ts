@@ -34,12 +34,12 @@ import {
  * a staggered schedule (Labs: once every 18 minutes per app), and Gmail push
  * may be unconfigured. Two request paths therefore ask for the same leased sync
  * the sweep runs:
- *   - `send`: a message just left through Gmail; sync now so a self-addressed
- *     message (or the Sent copy) reaches the store within seconds. The push
- *     generation is bumped first, so a sync already holding the lease drains it
- *     before letting go.
- *   - `poll`: an open Mail client polls the sync status every minute; when the
- *     mailbox has not been synced or attempted for a poll interval, sync it.
+ * - `send`: a message just left through Gmail; sync now so a self-addressed
+ * message (or the Sent copy) reaches the store within seconds. The push
+ * generation is bumped first, so a sync already holding the lease drains it
+ * before letting go.
+ * - `poll`: an open Mail client polls the sync status every minute; when the
+ * mailbox has not been synced or attempted for a poll interval, sync it.
  * The lease in mail2_sync_accounts keeps one sync per mailbox however many tabs
  * ask, and the sync runs as a named background worker, never as the request.
  */

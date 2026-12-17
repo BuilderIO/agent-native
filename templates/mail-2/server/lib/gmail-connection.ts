@@ -963,7 +963,6 @@ export type Mail2ContactsAccess = {
   partial: boolean;
 };
 
-/** Which Google Contacts scopes the app grant and the connection both hold. */
 export async function requireMail2ContactsAccess(
   ownerEmail: string,
   accountEmail: string,
@@ -1025,7 +1024,7 @@ async function markReconnectRequired(
   await markGmailReconnectRequired(ownerEmail, connection.accountId);
 }
 
-/** Per-call retry shape: 5 attempts, delay min(32 s, 2^(n-1) s + random() * 1 s). */
+/** Per-call retry shape: 5 attempts, delay min(32 s, 2^(n-1) s + random * 1 s). */
 export const GMAIL_RETRY_MAX_ATTEMPTS = 5;
 export const GMAIL_RETRY_CAP_MS = 32_000;
 export const GMAIL_RETRY_INTERVAL_MS = 1_000;

@@ -571,8 +571,8 @@ export function MailWorkspaceMain({
             }
           >
             {/* One list pane for both states: opening a conversation only flips
-                classes, so the list keeps its DOM, scroll and focus target, and
-                stays clickable beside the conversation. */}
+ classes, so the list keeps its DOM, scroll and focus target, and
+ stays clickable beside the conversation. */}
             {!inline || !threadId ? (
               <aside
                 ref={listPaneRef}

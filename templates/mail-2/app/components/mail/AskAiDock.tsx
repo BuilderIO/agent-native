@@ -449,9 +449,6 @@ export function AskAiDock({
                 }
                 afterComposerSuggestionsVariant="filled"
                 emptyStateDisplay={showEmptyState ? "default" : "hidden"}
-                // The shared empty state renders its greeting at heading weight, so the
-                // original's single heading lives there. A second h2 above it stacked two
-                // headings in one empty state.
                 {...(showEmptyState
                   ? { emptyStateText: t("mail.askAi.emptyTitle") }
                   : {})}

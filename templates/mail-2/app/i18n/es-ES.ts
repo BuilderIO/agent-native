@@ -136,7 +136,7 @@ const messages = {
       },
     },
     footer: {
-      emoji: "Para usar un emoji, escribe : seguido del nombre del emoji.",
+      emoji: "Inserta un emoji escribiendo : seguido de su nombre.",
       "remote-image-policy":
         "Para ver las imágenes de un mensaje, pulsa ⌘ K y elige Mostrar imágenes.",
     },
@@ -1725,7 +1725,7 @@ const messages = {
       archivePreviewOnly:
         "Solo vista previa. Al continuar no se crean reglas de archivado ni se modifica tu correo.",
       splitsReviewSubtitle:
-        "Las bandejas divididas agrupan el correo al llegar para que veas enseguida qué requiere tu atención.",
+        "Las bandejas divididas filtran el correo entrante en listas separadas según tus reglas guardadas.",
       splitsNoAccount:
         "No hay ningún buzón conectado seleccionado. Continúa sin cambiar los ajustes de divisiones.",
       splitsUnavailable:
@@ -2313,7 +2313,7 @@ const messages = {
       draft: "Borrador",
       autoDraft: "Borrador automático",
       contextHint:
-        "¿En referencia a la conversación anterior? Pulsa {{shortcut}} para abrir este borrador en una ventana aparte.",
+        "¿Respondes al mensaje más reciente? Pulsa {{shortcut}} para abrir el borrador en una ventana aparte.",
       writeANote: "Escribe una nota",
       aiHint: "Consejo: pulsa ⌘J para usar la IA",
       sayHello: "Saluda",
@@ -3119,7 +3119,8 @@ const messages = {
         saveFailed: "No se pudo guardar el fragmento.",
         invalid: "Añade un nombre y el texto del fragmento.",
         missingBody: "Añade el texto del fragmento.",
-        empty: "Aún no tienes fragmentos. ¡Pulsa C para crear uno!",
+        empty:
+          "Todavía no hay fragmentos guardados. Pulsa C para crear el primero.",
         noMatches: "Ningún fragmento coincide",
       },
       signaturePreferences: {
@@ -3595,6 +3596,8 @@ const messages = {
     },
     navigation: {
       switchFolders: "Cambiar de carpeta",
+      appMail: "Mail",
+      inviteToMail: "Invitar a Mail",
       folders: "Carpetas",
       compose: "Redactar",
       search: "Buscar",

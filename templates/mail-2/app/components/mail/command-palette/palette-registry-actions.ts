@@ -82,7 +82,6 @@ export type PaletteRegistryDeps = {
     reportPhishing?: (() => void) | null;
     saveAsPdf?: (() => void) | null;
   } | null;
-  /** Reloads the app so the browser fetches the newest served build. */
   checkForUpdates?: (() => void) | null;
   /** Re-reads the provider calendar events for every mounted window. */
   forceCalendarSync?: (() => void) | null;
@@ -145,14 +144,6 @@ export type PaletteRegistryDeps = {
   thread: {
     /** Reply to the focused message's sender. */
     reply: () => void;
-    /**
-     * Reply to everyone on the focused message. Absent when the app cannot
-     * answer all recipients; the registry's Reply All action then falls back to
-     * the plain reply, which is the behaviour its own spec pins. Read that
-     * fallback as a limit, not a guarantee: a surface with no reply-all handler
-     * gets a Reply All row that answers the sender only. The palette always
-     * supplies this dep, and its own Reply All row runs the reply-all composer.
-     */
     replyAll?: (() => void) | null;
     forward: (() => void) | null;
     toggleRead: () => void;

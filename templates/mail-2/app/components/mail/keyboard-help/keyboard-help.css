@@ -211,7 +211,7 @@
   white-space: nowrap;
 }
 
-:root:not(.dark) .mail-keyboard-help-label.ShortcutsHelp-shortcut-name {
+:root:not(.dark) .mail-keyboard-help-label.mail-shortcuts-help-shortcut-name {
   color: var(--mail-keyboard-help-label-fg);
 }
 

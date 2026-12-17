@@ -79,7 +79,7 @@ function needsAutoLabelMappings(
     (split) =>
       (split.type === "custom" || split.type === "reminders") &&
       !split.isDisabled &&
-      /(?:^|[^a-z0-9_])autolabel:/i.test(split.query),
+      /(?:^|[^a-z0-9_])(?:splitlabel|autolabel):/i.test(split.query),
   );
 }
 

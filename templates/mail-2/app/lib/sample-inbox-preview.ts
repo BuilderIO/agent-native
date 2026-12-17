@@ -65,6 +65,7 @@ function applyKnownSampleTriage(
 export function sampleInboxPreview(
   splitId: InboxSplitId,
   folderQuery?: string | null,
+  availableItems?: readonly InboxThreadItem[],
 ): InboxThreadsResult | undefined {
   if (splitId !== "inbox" && !isDefaultInboxSplitId(splitId)) return undefined;
   const query = folderQuery?.trim() ?? "";
@@ -78,14 +79,26 @@ export function sampleInboxPreview(
     };
   }
   const all = buildSampleInbox("inbox");
-  return {
-    ...all,
-    activeSplitId: splitId,
-    items: filterInboxItems(
-      applyKnownSampleTriage(all.items),
+  let items = filterInboxItems(
+    applyKnownSampleTriage(all.items),
+    query,
+    Date.now(),
+    [SAMPLE_MAIL_ACCOUNT],
+  );
+  // The fixture and the reader's own remembered triage carry no match, but a
+  // server list already holds this mailbox's overlaid triage (agent-set stars,
+  // for one). Answer the folder from that list instead of an empty fixture.
+  if (items.length === 0 && availableItems?.length) {
+    items = filterInboxItems(
+      applyKnownSampleTriage(availableItems),
       query,
       Date.now(),
       [SAMPLE_MAIL_ACCOUNT],
-    ),
+    );
+  }
+  return {
+    ...all,
+    activeSplitId: splitId,
+    items,
   };
 }

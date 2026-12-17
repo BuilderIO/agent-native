@@ -1,10 +1,9 @@
-import { isMailLabEnabled } from "../../../shared/mail-labs";
 import {
   isValidRecipientAddress,
   normalizeRecipientAddress,
   splitRecipientList,
 } from "../../../shared/mail-recipient";
-import type { InboxThreadItem, MailPanel } from "./types";
+import type { InboxThreadItem } from "./types";
 
 export function parseRecipients(value: string): string[] | null {
   const recipients = splitRecipientList(value).map(normalizeRecipientAddress);
@@ -61,12 +60,6 @@ export function nextReplyBinding(
   return threading
     ? { threadId: item.threadId, subject: item.subject, threading }
     : null;
-}
-
-export function resolvePanel(value: string | null): MailPanel {
-  if (value === "settings") return value;
-  if (value === "calendar" && isMailLabEnabled("calendar")) return value;
-  return "contact";
 }
 
 export type FoldedContactPanel = { threadId: string } | null;

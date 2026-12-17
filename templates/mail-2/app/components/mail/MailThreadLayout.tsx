@@ -21,8 +21,8 @@ export function MailThreadLayout({
         <aside className="mail-thread-inbox" aria-hidden="true" />
       )}
       {/* The back control lives in the conversation region, not the list pane: the
-          pane stacks over the full-width list, so a control left in the list would
-          be buried under it and the only way back would be the Escape key. */}
+ pane stacks over the full-width list, so a control left in the list would
+ be buried under it and the only way back would be the Escape key. */}
       <section className="mail-thread-detail-region">
         {backControl ? (
           <div className="mail-thread-detail-back">{backControl}</div>

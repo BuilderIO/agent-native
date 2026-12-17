@@ -326,6 +326,23 @@ function PhoneHomeBarContent({
     "mail-phone-home-tab flex min-h-11 min-w-11 flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-3 text-[11px] leading-none text-muted-foreground aria-[current=page]:bg-accent aria-[current=page]:text-foreground";
 
   const tabLabelClass = floating ? "max-w-full truncate px-1" : "sr-only";
+  const calendarIcon =
+    referenceProfile && !house && floating ? (
+      <svg
+        aria-hidden="true"
+        className="size-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      >
+        <rect x="4" y="5" width="16" height="15" rx="3" />
+        <path d="M8 3.5v4m8-4v4M4 9h16m-10 7 4-3" />
+      </svg>
+    ) : (
+      <IconCalendar aria-hidden="true" className="size-5" />
+    );
 
   return (
     <>
@@ -384,13 +401,13 @@ function PhoneHomeBarContent({
               aria-current={destination === "calendar" ? "page" : undefined}
               onClick={onCalendar}
             >
-              <IconCalendar aria-hidden="true" className="size-5" />
+              {calendarIcon}
               <span className="sr-only">{t("mail.navigation.calendar")}</span>
             </Button>
           ) : (
             <Button asChild variant="ghost" className={tabClass}>
               <a href={calendarAppHref()}>
-                <IconCalendar aria-hidden="true" className="size-5" />
+                {calendarIcon}
                 <span className="sr-only">{t("mail.navigation.calendar")}</span>
               </a>
             </Button>
@@ -402,7 +419,29 @@ function PhoneHomeBarContent({
             aria-current={floating?.searchOpen ? "page" : undefined}
             onClick={onSearch}
           >
-            <IconSearch aria-hidden="true" className="size-5" />
+            {referenceProfile && !house && floating?.searchOpen ? (
+              <svg
+                aria-hidden="true"
+                className="size-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              >
+                <circle cx="10.5" cy="10.5" r="6" />
+                <circle
+                  cx="10.5"
+                  cy="10.5"
+                  r="3.5"
+                  fill="currentColor"
+                  stroke="none"
+                />
+                <path d="m15 15 4 4" />
+              </svg>
+            ) : (
+              <IconSearch aria-hidden="true" className="size-5" />
+            )}
             <span className={tabLabelClass}>{t("mail.navigation.search")}</span>
           </Button>
         </div>

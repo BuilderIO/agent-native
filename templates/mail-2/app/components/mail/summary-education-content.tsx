@@ -14,7 +14,6 @@ const DEFAULT_SHORTCUT_LABEL = "I";
 export interface SummaryEducationContentProps {
   /** Localized text containing the known markers; unknown markers stay text. */
   formatted: string;
-  /** Key cap label; defaults to the app's summary shortcut. */
   shortcutLabel?: string;
 }
 

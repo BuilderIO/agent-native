@@ -55,3 +55,20 @@ export async function adoptStoredLocalePreference(): Promise<SignInLocaleBootstr
     return "failed";
   }
 }
+
+export async function adoptStoredLocalePreferenceWithin(
+  timeoutMs: number,
+): Promise<SignInLocaleBootstrapResult | "timed-out"> {
+  if (!signInLocaleBootstrapNeeded()) return "none";
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      adoptStoredLocalePreference(),
+      new Promise<"timed-out">((resolve) => {
+        timer = setTimeout(() => resolve("timed-out"), timeoutMs);
+      }),
+    ]);
+  } finally {
+    if (timer !== undefined) clearTimeout(timer);
+  }
+}

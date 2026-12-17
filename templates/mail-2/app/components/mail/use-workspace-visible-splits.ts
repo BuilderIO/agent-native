@@ -6,6 +6,7 @@ import {
   resolveInboxSplitId,
 } from "../../../shared/configured-inbox-splits";
 import type { InboxThreadsResult } from "../../../shared/inbox-threads";
+import type { MailSplitConfiguration } from "../../../shared/mail-local-types";
 import type { useMailLocalInbox } from "../../hooks/use-mail-local-inbox";
 import { localizedSplitName } from "../../lib/split-display-name";
 import {
@@ -30,6 +31,7 @@ export function useWorkspaceVisibleSplits({
   splitId,
   selectedAccountEmail,
   hideEmptySplits,
+  initialConfiguration,
   serverSplitCounts,
   localSplitDeltas,
 }: {
@@ -41,18 +43,23 @@ export function useWorkspaceVisibleSplits({
   splitId: string;
   selectedAccountEmail: string;
   hideEmptySplits: string[];
+  initialConfiguration?: MailSplitConfiguration | undefined;
   serverSplitCounts?: readonly ServerSplitCount[] | undefined;
   localSplitDeltas?: ReadonlyMap<string, number> | undefined;
 }) {
   const t = useT();
   const inboxSplits = data?.splits?.length ? data.splits : DEFAULT_SPLITS;
   const configured = localFirstEnabled && !remoteFolder && !sampleMode;
-  const definitions = configured ? snapshot.configuration.settings.splits : [];
-  const autoLabels = configured ? snapshot.configuration.autoLabels : undefined;
+  const configuration =
+    snapshot.configuration.settings.revision === 0 && initialConfiguration
+      ? initialConfiguration
+      : snapshot.configuration;
+  const definitions = configured ? configuration.settings.splits : [];
+  const autoLabels = configured ? configuration.autoLabels : undefined;
   const splits = (
     configured
       ? applyServerSplitCounts(
-          configuredInboxSplits(snapshot.configuration.settings, inboxSplits),
+          configuredInboxSplits(configuration.settings, inboxSplits),
           serverSplitCounts,
           localSplitDeltas,
         )
@@ -71,7 +78,7 @@ export function useWorkspaceVisibleSplits({
         splitName: name,
         definition,
         autoLabels,
-        labels: snapshot.configuration.labels,
+        labels: configuration.labels,
         translate: t,
       }),
     };
@@ -98,12 +105,9 @@ export function useWorkspaceVisibleSplits({
       values: new Map(),
     };
   }
-  const configuredHiddenSplits =
-    localFirstEnabled && !remoteFolder && !sampleMode
-      ? snapshot.configuration.settings.splits
-          .filter((split) => split.hideWhenEmpty)
-          .map((split) => split.externalId)
-      : [];
+  const configuredHiddenSplits = definitions
+    .filter((split) => split.hideWhenEmpty)
+    .map((split) => split.externalId);
   const visibleSplits = getVisibleMailSplits(
     splits,
     [...hideEmptySplits, ...configuredHiddenSplits],

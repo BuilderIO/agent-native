@@ -42,8 +42,14 @@ export function normalizeSplitQuery(query: string): string {
   return tokenizeSplitQuery(query)
     .map((token) => {
       const lower = token.toLowerCase();
-      return lower.startsWith("autolabel:") || lower.startsWith("(autolabel:")
-        ? token.slice(0, token.indexOf(":") + 1).toLowerCase() +
+      return lower.startsWith("splitlabel:") ||
+        lower.startsWith("(splitlabel:") ||
+        lower.startsWith("autolabel:") ||
+        lower.startsWith("(autolabel:")
+        ? token
+            .slice(0, token.indexOf(":") + 1)
+            .toLowerCase()
+            .replace("autolabel:", "splitlabel:") +
             token.slice(token.indexOf(":") + 1)
         : lower;
     })
@@ -66,7 +72,15 @@ export function findEquivalentSplitQuery(
   );
 }
 
-const AUTO_LABEL_TERM = "autolabel:";
+const SPLIT_LABEL_TERM = "splitlabel:";
+const LEGACY_SPLIT_LABEL_TERM = "autolabel:";
+
+function splitLabelTermLengthAt(text: string, at: number): number {
+  if (matchesFolded(text, at, SPLIT_LABEL_TERM)) return SPLIT_LABEL_TERM.length;
+  if (matchesFolded(text, at, LEGACY_SPLIT_LABEL_TERM))
+    return LEGACY_SPLIT_LABEL_TERM.length;
+  return 0;
+}
 
 function isIdCharacter(character: string | undefined): boolean {
   return (
@@ -105,18 +119,19 @@ function skipBlanks(text: string, at: number): number {
 }
 
 /**
- * Whether `group` is a run of one or more `autolabel:<id>` terms, each
+ * Whether `group` is a run of one or more `splitlabel:<id>` terms, each
  * optionally followed by blanks and an `OR` joiner. Terms may touch each other,
  * so an id can end anywhere inside a run of id characters.
  */
-function isAutoLabelTermRun(group: string): boolean {
+function isSplitLabelTermRun(group: string): boolean {
   const reachable = new Array<boolean>(group.length + 1).fill(false);
   reachable[0] = true;
   for (let at = 0; at < group.length; at += 1) {
-    if (!reachable[at] || !matchesFolded(group, at, AUTO_LABEL_TERM)) {
+    const termLength = splitLabelTermLengthAt(group, at);
+    if (!reachable[at] || !termLength) {
       continue;
     }
-    const idStart = at + AUTO_LABEL_TERM.length;
+    const idStart = at + termLength;
     let idLimit = idStart;
     while (isIdCharacter(group[idLimit])) idLimit += 1;
     for (let idEnd = idStart + 1; idEnd <= idLimit; idEnd += 1) {
@@ -135,30 +150,51 @@ function isAutoLabelTermRun(group: string): boolean {
   return reachable[group.length]! && group.length > 0;
 }
 
-/** The ids named by the case-sensitive `autolabel:<id>` terms in `group`. */
-function autoLabelIds(group: string): string[] {
+/** The ids named by the case-sensitive `splitlabel:<id>` terms in `group`. */
+function splitLabelTermLengthExactAt(text: string, at: number): number {
+  if (text.startsWith(SPLIT_LABEL_TERM, at)) return SPLIT_LABEL_TERM.length;
+  if (text.startsWith(LEGACY_SPLIT_LABEL_TERM, at))
+    return LEGACY_SPLIT_LABEL_TERM.length;
+  return 0;
+}
+
+function splitLabelIds(group: string): string[] {
   const ids: string[] = [];
-  let at = group.indexOf(AUTO_LABEL_TERM);
+  let at = -1;
+  let termLength = 0;
+  for (let scan = 0; scan < group.length; scan += 1) {
+    const found = splitLabelTermLengthExactAt(group, scan);
+    if (found) {
+      at = scan;
+      termLength = found;
+      break;
+    }
+  }
   while (at !== -1) {
-    const idStart = at + AUTO_LABEL_TERM.length;
+    const idStart = at + termLength;
     let idEnd = idStart;
     while (isIdCharacter(group[idEnd])) idEnd += 1;
-    if (idEnd > idStart) {
-      ids.push(group.slice(idStart, idEnd));
-      at = group.indexOf(AUTO_LABEL_TERM, idEnd);
-    } else {
-      at = group.indexOf(AUTO_LABEL_TERM, at + 1);
+    const nextFrom = idEnd > idStart ? idEnd : at + 1;
+    if (idEnd > idStart) ids.push(group.slice(idStart, idEnd));
+    at = -1;
+    for (let scan = nextFrom; scan < group.length; scan += 1) {
+      const found = splitLabelTermLengthExactAt(group, scan);
+      if (found) {
+        at = scan;
+        termLength = found;
+        break;
+      }
     }
   }
   return ids;
 }
 
 /**
- * Read the `(autolabel:a OR autolabel:b)` group at `open` (the index of its
+ * Read the `(splitlabel:a OR splitlabel:b)` group at `open` (the index of its
  * opening parenthesis). Returns the ids and the index just past the closing
  * parenthesis, or null when the group is not a run of autolabel terms.
  */
-function readAutoLabelGroup(
+function readSplitLabelGroup(
   query: string,
   open: number,
 ): { ids: string[]; end: number } | null {
@@ -166,8 +202,8 @@ function readAutoLabelGroup(
   const close = query.indexOf(")", open + 1);
   if (close === -1) return null;
   const group = query.slice(open + 1, close);
-  if (!isAutoLabelTermRun(group)) return null;
-  return { ids: autoLabelIds(group), end: close + 1 };
+  if (!isSplitLabelTermRun(group)) return null;
+  return { ids: splitLabelIds(group), end: close + 1 };
 }
 
 function isLineBreakCharacter(character: string): boolean {
@@ -180,16 +216,16 @@ function isLineBreakCharacter(character: string): boolean {
 }
 
 /**
- * Split a split query of the form `[(<rest>) AND|OR ](autolabel group)` into
- * the part ahead of the autolabel group and the ids inside it. Text after the
+ * Split a split query of the form `[(<rest>) AND|OR ](splitlabel group)` into
+ * the part ahead of the splitlabel group and the ids inside it. Text after the
  * group is ignored. Returns null when the query does not start that way.
  */
-function parseAutoLabelQuery(
+function parseLabelGroupQuery(
   query: string,
 ): { rest: string; ids: string[] } | null {
   if (query[0] !== "(") return null;
   // Try the leading "(<rest>) AND|OR " clause first, closing it at the
-  // earliest parenthesis that lets the autolabel group follow.
+  // earliest parenthesis that lets the splitlabel group follow.
   // The clause may not span a line break.
   let clauseLimit = 0;
   while (
@@ -213,10 +249,10 @@ function parseAutoLabelQuery(
     if (!word) continue;
     const groupStart = skipBlanks(query, wordStart + word.length);
     if (groupStart === wordStart + word.length) continue;
-    const group = readAutoLabelGroup(query, groupStart);
+    const group = readSplitLabelGroup(query, groupStart);
     if (group) return { rest: query.slice(1, close), ids: group.ids };
   }
-  const group = readAutoLabelGroup(query, 0);
+  const group = readSplitLabelGroup(query, 0);
   return group ? { rest: "", ids: group.ids } : null;
 }
 
@@ -228,7 +264,7 @@ export function isUndefinedMailSplit(
   if (split.aiPrompt?.trim()) return false;
   if (configuration.canUseAutoLabels === undefined || !configuration.autoLabels)
     return undefined;
-  const parsed = parseAutoLabelQuery(split.query);
+  const parsed = parseLabelGroupQuery(split.query);
   const query = parsed ? parsed.rest : split.query;
   const ids = parsed ? parsed.ids : [];
   if (ids.length && configuration.canUseAutoLabels)

@@ -445,8 +445,6 @@ export function useMailComposePopoutRequest({
       return;
     }
     if (consumed.current) return;
-    // The pop-out has its own reader focus. Wait for the message selected in
-    // the source window instead of replying to the newly focused message.
     const sourceMessage = messageId
       ? threadMessages?.find(
           (message) => message.id === messageId && !isUnsentMessage(message),

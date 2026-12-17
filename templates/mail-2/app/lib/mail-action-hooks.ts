@@ -20,7 +20,7 @@ export const useActionQuery = ((
 ) =>
   useCoreActionQuery(args[0], args[1], {
     interactive: true,
-    // Every Mail refetch() is a Try again or a readback after the person's own
+    // Every Mail refetch is a Try again or a readback after the person's own
     // write; none run on a timer.
     foregroundRefetch: true,
     ...args[2],

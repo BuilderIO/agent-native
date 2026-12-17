@@ -598,9 +598,6 @@ export function MailComposeRegion({
           flushDraft(draft);
           sendLocal(draft, recipients, true, attachments);
         }}
-        // The footer's reminder control already names the chosen time (the
-        // source's single `Remind: <date>` label); the notice carries only a real
-        // compose error, so a set reminder is not printed a second time.
         notice={composeNotice}
         isSaving={isSaving}
         sendInFlight={sendInFlight}

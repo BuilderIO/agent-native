@@ -31,7 +31,7 @@ const MAX_BODY_CHARS = 4000;
 const SAMPLE_THREAD_ID = /^sample-(important|other)-\d{3}$/;
 
 // Drops quoted reply history: "> " lines and everything from the
-// "On ... wrote:" attribution line onward.
+// "On... wrote:" attribution line onward.
 function stripQuotedHistory(text: string): string {
   const lines = text.replace(/\r\n?/g, "\n").split("\n");
   const kept: string[] = [];

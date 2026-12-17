@@ -379,13 +379,6 @@ body:has(> [data-aria-hidden="true"] + .mail-command-dialog-content)
   transition: none;
 }
 
-/* The palette panel is dark in BOTH colour modes - the original theme sets
-   --mail-dialog-surface to 30 3.3% 11.8% regardless of light/dark and its own
-   palette foreground token is white - but the two colour rules above were
-   scoped to .dark. In light mode they never applied, so the rows inherited the
-   workspace's dark foreground and the command palette rendered dark-on-dark:
-   measured rgb(20,20,19) text on rgb(31,30,29) surface. These apply the same
-   tokens in light mode, only inside the palette portal. */
 .mail-command-dialog-portal .mail-palette-result-row[data-selected="true"],
 .mail-command-dialog-portal
   .mail-palette-result-row[data-mail-command-highlighted="true"] {

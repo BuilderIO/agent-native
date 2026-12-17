@@ -132,7 +132,7 @@ const messages = {
       },
     },
     footer: {
-      emoji: "絵文字を使うには、: に続けて絵文字の名前を入力します。",
+      emoji: "絵文字を挿入するには : の後に名前を入力します。",
       "remote-image-policy":
         "メール内の画像を表示するには、⌘ K を押して「画像を表示」を選びます。",
     },
@@ -1667,7 +1667,7 @@ const messages = {
       archivePreviewOnly:
         "プレビューのみです。続行してもアーカイブルールは作成されず、メールも変更されません。",
       splitsReviewSubtitle:
-        "分割受信トレイは届いたメールを振り分け、対応が必要なものを見つけやすくします。",
+        "分割受信トレイは、保存したルールに従って受信メールを個別のリストに振り分けます。",
       splitsNoAccount:
         "接続済みのメールボックスが選択されていません。分割の設定を変更せずに続行してください。",
       splitsUnavailable:
@@ -2241,7 +2241,7 @@ const messages = {
       draft: "下書き",
       autoDraft: "自動下書き",
       contextHint:
-        "前の会話を参照しますか？{{shortcut}} を押してこの下書きを別ウィンドウで開きます。",
+        "最新のメッセージに返信中ですか？{{shortcut}} を押して下書きを別ウィンドウで開きます。",
       writeANote: "メモを書く",
       aiHint: "ヒント: ⌘JでAI",
       sayHello: "あいさつを書く",
@@ -2973,8 +2973,7 @@ const messages = {
         saveFailed: "スニペットを保存できませんでした。",
         invalid: "名前とスニペットのテキストを入力してください。",
         missingBody: "スニペットのテキストを入力してください。",
-        empty:
-          "スニペットはまだありません。C を押してスニペットを作成しましょう!",
+        empty: "まだスニペットがありません。C キーを押して作成してください。",
         noMatches: "一致するスニペットがありません",
       },
       signaturePreferences: {
@@ -3439,6 +3438,8 @@ const messages = {
     },
     navigation: {
       switchFolders: "フォルダーを切り替え",
+      appMail: "Mail",
+      inviteToMail: "Mail に招待",
       folders: "フォルダー",
       compose: "作成",
       search: "検索",

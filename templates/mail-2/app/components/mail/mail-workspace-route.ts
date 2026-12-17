@@ -12,8 +12,9 @@ import { SAMPLE_THREAD_ID_PATTERN } from "../../../shared/sample-thread-time";
 import type { AssistantAccessPlatform } from "./assistant-access-state";
 import type { LocalNotificationPlatform } from "./local-notification-reply-state";
 import { MAIL_INBOX_CATEGORIES } from "./mail-inbox-categories";
-import { localDateKey, resolvePanel } from "./mail-workspace-utils";
+import { localDateKey } from "./mail-workspace-utils";
 import { folderSearchSeed } from "./search-state";
+import type { MailPanel } from "./types";
 
 export const ASK_AI_THREAD_PARAM = "askAiChatThread";
 
@@ -124,6 +125,20 @@ export function canOpenMailCalendar(
   );
 }
 
+export function resolveWorkspacePanel(
+  searchParams: URLSearchParams,
+  calendarLab?: boolean,
+): MailPanel {
+  const requestedPanel = searchParams.get("panel");
+  if (requestedPanel === "settings") return "settings";
+  if (
+    requestedPanel === "calendar" &&
+    canOpenMailCalendar(searchParams, calendarLab)
+  )
+    return "calendar";
+  return "contact";
+}
+
 export function parseWorkspaceRoute(
   searchParams: URLSearchParams,
   queryText: string,
@@ -166,7 +181,7 @@ export function parseWorkspaceRoute(
     sampleMode && searchParams.get("notification") === "standard";
   const localNotificationPlatform: LocalNotificationPlatform =
     searchParams.get("platform") === "android" ? "android" : "ios";
-  const activePanel = resolvePanel(searchParams.get("panel"));
+  const activePanel = resolveWorkspacePanel(searchParams);
   const rawReturnPanel = searchParams.get("panelReturn");
   const returnPanel: "settings" | "contact" | "calendar" =
     rawReturnPanel === "settings" || rawReturnPanel === "calendar"
@@ -518,9 +533,6 @@ export function mailSearchExitHref(search: string): string {
   return `/home${query ? `?${query}` : ""}`;
 }
 
-// The account prefix is one path segment that is exactly an email address. The
-// source only emits it in native or multi-account sessions, but an inbound link
-// that carries it must resolve to the same account-scoped workspace state.
 const ACCOUNT_EMAIL_SEGMENT =
   /^[^\s/@]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+$/;
 

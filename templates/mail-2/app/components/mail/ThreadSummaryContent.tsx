@@ -119,15 +119,6 @@ interface ThreadSummaryContentProps {
   summary: string;
 }
 
-/**
- * Renders the expanded conversation summary.
- *
- * The markdown is parsed with GFM only. There is no raw-HTML plugin and no
- * `dangerouslySetInnerHTML`, so author-supplied HTML stays literal text.
- * Images are replaced by their alt text so nothing can request the network,
- * dangerous URL protocols stay inert through `react-markdown`'s default URL
- * transform, and external links use the app's existing new-window attributes.
- */
 export function ThreadSummaryContent({ summary }: ThreadSummaryContentProps) {
   const prepared = summaryMarkdown(filterSummaryLines(summary));
   return (

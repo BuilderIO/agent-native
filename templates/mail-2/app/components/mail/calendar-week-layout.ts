@@ -262,8 +262,6 @@ export function weekDayMinPx(cascade: readonly TimedEventCascade[]) {
   return Math.min(needed, WEEK_DAY_MAX_PX);
 }
 
-// Our shell spends extra width on its own rails, so the grid holds the
-// original's day width and scrolls horizontally instead of squeezing columns.
 export function weekGridLayout(
   columnCount: number,
   dayMinPx: readonly number[] = [],

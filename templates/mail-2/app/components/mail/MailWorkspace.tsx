@@ -456,6 +456,7 @@ export function MailWorkspace({
     localStandardNotification,
     mailSelectionSyncStatus,
     contextSelection,
+    contactDraftId,
     navigate,
     navigateFromRail,
     onInsertSnippet,
@@ -2020,6 +2021,7 @@ export function MailWorkspace({
           threadId={threadId}
           panelRequested={searchParams.has("panel")}
           selectedItem={contextSelection.item}
+          contactDraftId={contactDraftId}
           gmailAccountEmail={gmailAccountEmail ?? ""}
           ownAliases={localInbox.store?.getIdentityAliases()}
           contactFolder={

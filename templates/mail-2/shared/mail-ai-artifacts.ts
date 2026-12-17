@@ -254,11 +254,6 @@ function normalizePlainText(text: string): string {
     .replace(/\n+$/, "");
 }
 
-/**
- * Flatten an artifact-bearing rich-text fragment to the plain text the app
- * stores in a draft body. Clean input (no artifact node) is returned
- * unchanged, so this is safe to call on any plain-text body.
- */
 export function mailAiArtifactsToPlainText(html: string): string {
   if (!html || !hasMailAiArtifacts(html)) return html;
   if (typeof document === "undefined") return html;

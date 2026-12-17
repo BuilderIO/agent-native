@@ -9,11 +9,6 @@ const WatchResponseSchema = z
   })
   .passthrough();
 
-/**
- * The Pub/Sub topic configured for Gmail push. Set `GMAIL_WATCH_TOPIC` to
- * `projects/<project>/topics/<topic>` to enable push; without it the app
- * stays on polling and never calls `users.watch`.
- */
 export function getWatchTopic(): string | null {
   // guard:allow-env-credential — deployment-level Pub/Sub topic config, shared by all users, not a user credential
   const topic = process.env.GMAIL_WATCH_TOPIC?.trim();

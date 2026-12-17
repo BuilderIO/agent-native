@@ -153,7 +153,7 @@ function KeyboardHelpFallback({
       ) : (
         <div
           aria-label={t("mail.keyboardHelp.listLabel")}
-          className="mail-keyboard-help-scroll ShortcutsHelp-column"
+          className="mail-keyboard-help-scroll mail-shortcuts-help-column"
           data-mail-keyboard-help-loading
           role="progressbar"
         >
@@ -207,6 +207,7 @@ export function MailWorkspaceContextPane({
   gmailAccountEmail,
   ownAliases,
   contactFolder,
+  contactDraftId,
   contactMessageId,
   selectionReady,
   readLocalRelated,
@@ -259,6 +260,7 @@ export function MailWorkspaceContextPane({
   gmailAccountEmail: string;
   ownAliases: ComponentProps<typeof RightContextPanel>["ownAliases"];
   contactFolder: ComponentProps<typeof RightContextPanel>["contactFolder"];
+  contactDraftId?: string | null | undefined;
   contactMessageId: ComponentProps<
     typeof RightContextPanel
   >["contactMessageId"];
@@ -478,7 +480,7 @@ export function MailWorkspaceContextPane({
           />
         </div>
       ) : showOwnProfilePane ? (
-        <ComposeContextPane />
+        <ComposeContextPane onOpenSettings={toggleSettingsPanel} />
       ) : isRightContextPanelVisible(
           searchOpen,
           searchKeepsPanel,
@@ -502,6 +504,11 @@ export function MailWorkspaceContextPane({
           composeContact={addressOnly}
           ownAliases={ownAliases}
           contactFolder={contactFolder}
+          contactDraftId={
+            addressOnly && !composingNew && !searchContactItem
+              ? contactDraftId
+              : null
+          }
           contactMessageId={contactMessageId}
           selectionReady={selectionReady}
           localRelated={addressOnly ? null : readLocalRelated?.()}

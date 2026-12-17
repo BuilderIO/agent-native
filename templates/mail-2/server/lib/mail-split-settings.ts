@@ -359,7 +359,7 @@ function resolveSplitQueryLabelIds(
       if (id) resolved.add(id);
       return;
     }
-    if (field === "autolabel") {
+    if (field === "autolabel" || field === "splitlabel") {
       const providerId = autoLabelProviderById.get(value);
       if (providerId) {
         resolved.add(labelsBySlug.get(mailLabelSlug(providerId)) ?? providerId);

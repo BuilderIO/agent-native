@@ -67,6 +67,7 @@ function MobileInboxRow({
       .map((chip) => chip.text),
   ];
   const meLabel = t("mail.inbox.senderMe");
+  const pendingStatus = props.rowPendingStatus?.get(item.threadId);
   const senderModel = inboxSenderLabel(item, props.selectedAccount, meLabel);
   const from =
     props.selectedAccount &&
@@ -95,7 +96,7 @@ function MobileInboxRow({
     <div
       className="mobile-inbox-row mail-row-shell"
       role="listitem"
-      id={`ThreadListItem-${item.threadId}`}
+      id={`thread-row-${item.threadId}`}
       data-mail-thread-id={item.threadId}
       data-unread={item.isUnread ? "true" : "false"}
       data-starred={item.isStarred ? "true" : undefined}
@@ -117,6 +118,7 @@ function MobileInboxRow({
         role="row"
         aria-current={highlighted ? "true" : undefined}
         aria-selected={actionSelected}
+        aria-busy={pendingStatus === "read-state" ? true : undefined}
         ref={(element) => {
           if (element) props.rowRefs.current.set(item.threadId, element);
           else props.rowRefs.current.delete(item.threadId);
@@ -168,7 +170,7 @@ function MobileInboxRow({
         <span className="mobile-inbox-sender" data-user-content="">
           {sender}
         </span>
-        {props.rowPendingStatus?.has(item.threadId) ? (
+        {pendingStatus === "update" ? (
           <span className="mobile-inbox-date" role="status">
             {t("mail.inbox.pendingUpdate")}
           </span>

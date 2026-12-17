@@ -1652,9 +1652,6 @@ function requiresHydrationForLabel(label: string): boolean {
   );
 }
 
-// A quick Archive followed by Undo can be reported in one history page.
-// Trust only a pure INBOX move whose provider labels match the original
-// messages with that single label toggled. Unknown labels still need a read.
 function verifiedInboxMove(
   changes: readonly HistoryLabelChange[],
   original: ReadonlyMap<string, string[] | null>,
@@ -2470,11 +2467,11 @@ export type MailboxSyncResult = {
 /**
  * The one sync owner for a mailbox. Takes the mailbox's DB lease
  * (mail2_sync_accounts.claim_id), then within `deadlineAt`:
- *   1. bootstraps an unsynced mailbox (profile historyId + first inbox page);
- *   2. drains history.list from the stored historyId, page by page, hydrating
- *      only changed threads; an expired cursor (404) runs a bounded reconcile;
- *   3. with `backfill`, continues the newest-first inbox backfill;
- *   4. re-verifies read state for rows that were never verified.
+ * 1. bootstraps an unsynced mailbox (profile historyId + first inbox page);
+ * 2. drains history.list from the stored historyId, page by page, hydrating
+ * only changed threads; an expired cursor (404) runs a bounded reconcile;
+ * 3. with `backfill`, continues the newest-first inbox backfill;
+ * 4. re-verifies read state for rows that were never verified.
  * A second caller while the lease is held returns `claimed: false` at once.
  */
 export async function syncGmailMailbox(input: {

@@ -17,9 +17,7 @@ import { useActionMutation, useActionQuery } from "../lib/mail-action-hooks";
 function storeLocally(enabled: boolean) {
   try {
     saveMailSetting("quickTipsEnabled", enabled);
-  } catch {
-    // No browser store (SSR/tests); the action remains the source.
-  }
+  } catch {}
 }
 
 export function useMailQuickTips() {

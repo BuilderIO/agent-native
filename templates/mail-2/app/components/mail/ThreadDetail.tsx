@@ -2897,11 +2897,52 @@ function removeInsertedStub(
     end = currentBody.length;
   }
   if (start < 0) return currentBody;
+  return removeBodySlice(currentBody, start, end);
+}
+
+function removeBodySlice(
+  currentBody: string,
+  start: number,
+  end: number,
+): string {
   const before = currentBody.slice(0, start).replace(/\n+$/, "");
   const after = currentBody.slice(end).replace(/^\n+/, "");
   if (!before) return after;
   if (!after) return before;
   return `${before}\n\n${after}`;
+}
+
+function mapInsertedAnswerRange(
+  previousBody: string,
+  currentBody: string,
+  start: number,
+  end: number,
+): { start: number; end: number } {
+  let prefix = 0;
+  const maxPrefix = Math.min(previousBody.length, currentBody.length);
+  while (prefix < maxPrefix && previousBody[prefix] === currentBody[prefix]) {
+    prefix += 1;
+  }
+  let suffix = 0;
+  const maxSuffix = Math.min(previousBody.length, currentBody.length) - prefix;
+  while (
+    suffix < maxSuffix &&
+    previousBody[previousBody.length - 1 - suffix] ===
+      currentBody[currentBody.length - 1 - suffix]
+  ) {
+    suffix += 1;
+  }
+  const replacedTo = previousBody.length - suffix;
+  const replacedWith = currentBody.length - suffix;
+  const delta = currentBody.length - previousBody.length;
+  const nextStart =
+    start <= prefix ? start : start >= replacedTo ? start + delta : prefix;
+  const nextEnd =
+    end <= prefix ? end : end >= replacedTo ? end + delta : replacedWith;
+  return {
+    start: Math.min(nextStart, nextEnd),
+    end: Math.max(nextStart, nextEnd),
+  };
 }
 
 export const ThreadDetail = memo(function ThreadDetail({
@@ -4140,9 +4181,28 @@ export const ThreadDetail = memo(function ThreadDetail({
     separator: string;
     insertedBody: string;
   } | null>(null);
+  const insertedAnswerRangeRef = useRef<{
+    body: string;
+    start: number;
+    end: number;
+  } | null>(null);
+  useEffect(() => {
+    const tracked = insertedAnswerRangeRef.current;
+    if (!tracked || tracked.body === replyDraftBody) return;
+    insertedAnswerRangeRef.current = {
+      body: replyDraftBody,
+      ...mapInsertedAnswerRange(
+        tracked.body,
+        replyDraftBody,
+        tracked.start,
+        tracked.end,
+      ),
+    };
+  }, [replyDraftBody]);
   useEffect(() => {
     setHighlightedQuestion(null);
     setLastInsertedAnswer(null);
+    insertedAnswerRangeRef.current = null;
   }, [item?.threadId, hasReplyComposer, unansweredQuestionsEnabled]);
 
   const ownEmailAddresses = useMemo(() => {
@@ -4226,6 +4286,11 @@ export const ThreadDetail = memo(function ThreadDetail({
         separator,
         insertedBody: nextBody,
       });
+      insertedAnswerRangeRef.current = {
+        body: nextBody,
+        start: nextBody.length - question.proposedAnswer.length,
+        end: nextBody.length,
+      };
       editor.dispatchEvent(
         new CustomEvent("mail-set-reply-body", {
           detail: { body: nextBody },
@@ -4242,7 +4307,9 @@ export const ThreadDetail = memo(function ThreadDetail({
     );
     if (!editor) return;
     const snapshot = lastInsertedAnswer;
+    const tracked = insertedAnswerRangeRef.current;
     setLastInsertedAnswer(null);
+    insertedAnswerRangeRef.current = null;
     const detail =
       replyDraftBody === snapshot.insertedBody
         ? {
@@ -4252,12 +4319,15 @@ export const ThreadDetail = memo(function ThreadDetail({
               : {}),
           }
         : {
-            body: removeInsertedStub(
-              replyDraftBody,
-              snapshot.previousBody,
-              snapshot.insertedText,
-              snapshot.separator,
-            ),
+            body:
+              tracked && tracked.body === replyDraftBody
+                ? removeBodySlice(replyDraftBody, tracked.start, tracked.end)
+                : removeInsertedStub(
+                    replyDraftBody,
+                    snapshot.previousBody,
+                    snapshot.insertedText,
+                    snapshot.separator,
+                  ),
           };
     editor.dispatchEvent(new CustomEvent("mail-set-reply-body", { detail }));
   }, [lastInsertedAnswer, replyDraftBody]);
@@ -4901,9 +4971,9 @@ export const ThreadDetail = memo(function ThreadDetail({
         {source && messagesLoading ? (
           (useTouchBars || showBodyLoading) && (
             <div className="mail-message-stack" aria-busy="true">
-              {/* Not .mail-thread-message / .mail-message-body: message
-                navigation, focus and readability code treat those as real
-                messages. */}
+              {/* Not.mail-thread-message /.mail-message-body: message
+ navigation, focus and readability code treat those as real
+ messages. */}
               <div
                 className="mail-thread-body-skeleton w-full rounded-[var(--message-radius)] bg-[hsl(var(--mail-message-card-background))] px-[27px] py-5"
                 data-thread-body-skeleton=""

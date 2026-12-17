@@ -255,10 +255,6 @@ function getForwardDateFormatter(
   return formatter;
 }
 
-// The forwarded-header date follows the reader's locale rather than a pinned
-// en-US: the sweep flagged the three hardcoded "en-US" sites here, and the
-// original formats dates in the account's own language. The default stays
-// en-US so a pure caller without a locale keeps a deterministic string.
 export function formatForwardDate(value: string, locale = "en-US"): string {
   if (!value.trim()) return "";
   const date = new Date(value);

@@ -57,11 +57,6 @@ function earliestPendingSendMs(
   return Number.isFinite(earliest) ? earliest : null;
 }
 
-/**
- * The scheduled sends for this account. While the app is open it also sends the
- * ones that came due: the browser is the interactive caller, so a send still
- * goes out when background Gmail traffic is paused.
- */
 export function useScheduledSends(
   accountEmail: string | undefined,
   enabled: boolean,

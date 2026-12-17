@@ -190,8 +190,6 @@
   transition: opacity 100ms ease;
 }
 
-/* Keycaps as the original draws them: #555b64 chips, 18px tall, 12px bold,
-   the "then" divider transparent and dimmer (live original key styles). */
 .mail-label-shortcut-key {
   display: inline-flex;
   box-sizing: border-box;

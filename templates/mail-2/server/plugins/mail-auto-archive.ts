@@ -41,8 +41,6 @@ export default function registerMailAutoArchive(): void {
         }
       }
       const failures: unknown[] = [];
-      // Queued archives and undos finish even when the rule has since been
-      // turned off or deleted, and with the app closed.
       for (const {
         ownerEmail,
         accountEmail,

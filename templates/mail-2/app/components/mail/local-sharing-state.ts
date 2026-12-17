@@ -43,11 +43,6 @@ export type VisibleLocalShareCommandOptions = {
   draftId?: string | null;
   state: LocalSharingState;
   labels: LocalShareCommandLabels;
-  /**
-   * Provider-backed draft ids normally stay out of the local sample surface.
-   * The app opts in once draft sharing is action-backed, so a connected draft
-   * can still offer a share command without changing the sample-only default.
-   */
   allowProviderDrafts?: boolean;
 };
 

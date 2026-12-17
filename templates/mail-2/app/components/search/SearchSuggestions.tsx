@@ -190,6 +190,10 @@ export function SearchSuggestions({
                     />
                   </span>
                 </>
+              ) : suggestionKind(suggestion.id) === "history" ? (
+                <span className="mail-search-history-label">
+                  <MatchedText text={suggestion.label} query={query} />
+                </span>
               ) : (
                 <MatchedText text={suggestion.label} query={query} />
               )}

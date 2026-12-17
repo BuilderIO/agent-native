@@ -755,7 +755,7 @@ function ShortcutRows({
     <div {...tags} {...root} className="mail-house-shortcuts">
       {group.rows.map((row) => (
         <div
-          className="ShortcutsHelp-shortcut-row mail-house-shortcut"
+          className="mail-shortcuts-help-shortcut-row mail-house-shortcut"
           id={`mail-setting-keyboard-${row.id}`}
           key={row.id}
         >

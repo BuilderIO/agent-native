@@ -39,7 +39,6 @@ export function BulkActionsDialog({
 }: {
   open: boolean;
   onClose: () => void;
-  /** Restores the run's threads through the app's normal triage path. */
   onRestoreThreads: (threadIds: string[]) => void | Promise<unknown>;
   t: (key: string, options?: Record<string, unknown>) => string;
 }) {

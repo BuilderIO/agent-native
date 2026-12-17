@@ -2,7 +2,7 @@ import {
   compareAndSetClientAppState,
   readClientAppState,
 } from "@agent-native/core/client/application-state";
-import { useHousePart } from "@agent-native/toolkit/app/house";
+import { useHousePart, useIsHouseSkin } from "@agent-native/toolkit/app/house";
 import { IconSparkles } from "@tabler/icons-react";
 import {
   startTransition,
@@ -33,6 +33,12 @@ import {
   type SearchContact,
   type MailSearchSuggestion,
 } from "./search-suggestions";
+import {
+  endsWithSubjectOperator,
+  hasSearchLineBreak,
+  normalizeSearchQuotes,
+  normalizeTypedSearchText,
+} from "./search-text-utils";
 import { SearchSuggestions } from "./SearchSuggestions";
 
 import "./search-field.css";
@@ -346,10 +352,13 @@ export function MailWorkspaceSearchInput({
   }, [previewContext]);
   const phoneViewport = usePhoneViewport();
   const touchViewport = useMediaQuery(FLOATING_MAIL_SHELL_QUERY);
+  const houseSkin = useIsHouseSkin();
   const phoneEmptySearch =
     (phoneViewport || touchViewport) && !queryText.trim();
   const askAiSuggestion: MailSearchSuggestion | null =
-    openAskAi && searchSuggestionsOpen
+    openAskAi &&
+    searchSuggestionsOpen &&
+    (phoneEmptySearch || houseSkin || searchHistory.length === 0)
       ? { id: "ask-ai", label: openAskAi.label, query: "" }
       : null;
   const historySuggestions =
@@ -525,10 +534,7 @@ export function MailWorkspaceSearchInput({
         onChange={(event) => {
           const input = event.target;
           const nextQuery = clampSearchQuery(
-            input.value
-              .replace(/[\n\r]+/g, " ")
-              .replace(/[\u2018\u2019\u201A]/g, "'")
-              .replace(/[\u201C\u201D\u201E]/g, '"'),
+            normalizeTypedSearchText(input.value),
             maxQueryLength,
           );
           showEditedQuery(input, nextQuery, input.selectionStart);
@@ -539,16 +545,14 @@ export function MailWorkspaceSearchInput({
           if (!text) return;
           const input = event.currentTarget;
           const before = input.value.slice(0, input.selectionStart);
-          if (/subject:\s*"?$/i.test(before)) return;
+          if (endsWithSubjectOperator(before)) return;
           const pastedQuery =
             before + text + input.value.slice(input.selectionEnd);
           const nextQuery = clampSearchQuery(
-            pastedQuery
-              .replace(/[\u2018\u2019\u201A]/g, "'")
-              .replace(/[\u201C\u201D\u201E]/g, '"'),
+            normalizeSearchQuotes(pastedQuery),
             maxQueryLength,
           );
-          if (nextQuery === pastedQuery && !/[\r\n]/.test(text)) return;
+          if (nextQuery === pastedQuery && !hasSearchLineBreak(text)) return;
           event.preventDefault();
           showEditedQuery(input, nextQuery, before.length + text.length);
           editQuery(nextQuery);

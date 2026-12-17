@@ -569,7 +569,9 @@ export function CalendarSurface({
             {dateLabel}
           </h1>
         </div>
-        <div className="flex shrink-0 items-center text-foreground/85">
+        <div
+          className={`flex shrink-0 items-center ${sidebar ? "text-muted-foreground" : "text-foreground/85"}`}
+        >
           <button
             type="button"
             aria-label={t("mail.calendar.previousDayLabel")}
@@ -781,14 +783,16 @@ export function CalendarSurface({
                   style={{ height: HOUR_BLOCK_PX }}
                 >
                   <div
-                    className={`absolute inset-y-0 border-t border-border/25 ${sidebar ? "bg-[var(--mail-calendar-grid)]" : ""}`}
+                    className={`absolute inset-y-0 border-t ${sidebar ? "border-foreground/15 bg-[var(--mail-calendar-grid)]" : "border-border/25"}`}
                     style={{
                       left: AXIS_WIDTH_PX,
                       right: GRID_RIGHT_GUTTER_PX,
                     }}
                   />
                   {hour > 0 ? (
-                    <span className="absolute -top-[6px] left-0 w-[52px] text-right text-[13px] leading-3 tracking-[0.065px] text-muted-foreground/60">
+                    <span
+                      className={`absolute -top-[6px] left-0 text-right text-[13px] leading-3 tracking-[0.065px] ${sidebar ? "w-14 text-muted-foreground" : "w-[52px] text-muted-foreground/60"}`}
+                    >
                       {formatCalendarHourLabel(
                         formatDate(new Date(Date.UTC(2026, 0, 1, hour)), {
                           hour: "numeric",

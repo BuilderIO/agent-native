@@ -23,11 +23,11 @@ import { stampInboxPriorities } from "./mail-priority-stamp.js";
  *
  * Triggers (each one only asks; the mailbox lease in mail2_sync_accounts
  * decides who runs):
- *   - the Gmail Pub/Sub push (server/routes/api/gmail/push.post.ts) syncs the
- *     pushed mailbox right away with a short deadline;
- *   - the recurring sweep (every minute) syncs every mailbox whose last sync is
- *     older than MAILBOX_POLL_INTERVAL_MS, has an unapplied push, unfinished
- *     history or backfill, or was never synced. That is the 60 s fallback poll.
+ * - the Gmail Pub/Sub push (server/routes/api/gmail/push.post.ts) syncs the
+ * pushed mailbox right away with a short deadline;
+ * - the recurring sweep (every minute) syncs every mailbox whose last sync is
+ * older than MAILBOX_POLL_INTERVAL_MS, has an unapplied push, unfinished
+ * history or backfill, or was never synced. That is the 60 s fallback poll.
  * Request paths read mail2_inbox_threads / mail2_thread_messages and never
  * call Gmail for lists or counts.
  */

@@ -159,11 +159,6 @@ export function MailWorkspaceNotification({
         })
       : null;
     if (alreadyDone && notice) {
-      // A no-op toggle has nothing to undo, and it must still render while the
-      // composer is open (a compose notice would be hidden then), so it is a
-      // plain notification rather than the archive-undo toast. It keeps the
-      // original's eight-second auto-hide so it cannot indefinitely hide a
-      // later reply-refresh error or compose notice.
       return (
         <AutoDismissMailNotification
           key={`already-done:${archiveUndo.isArchived}`}
@@ -267,6 +262,7 @@ export function MailWorkspaceNotification({
         title={title}
         message={message}
         undoLabel={t("mail.compose.undo")}
+        archiveReceipt={isMarkDoneToggle && !hasError && !title}
         plainMarkDone={
           (isMarkDoneToggle || Boolean(archiveUndo.toggle)) &&
           !hasError &&

@@ -1,13 +1,3 @@
-/**
- * Where a reply ends and the conversation it answers begins.
- *
- * Mail arrives with the quote marked in several ways: `>` prefixes, an
- * attribution line ("On … wrote:", and its localized forms), or a forwarded /
- * original-message header block. The boundary helpers here are pure string
- * functions so both the thread view and the snippet form can read the same
- * boundary; nothing in this module touches the DOM or the app state.
- */
-
 import { isLocalizedReplyAttribution } from "../../i18n/messages/forwarded-message-labels";
 
 export function isQuoteAttribution(value: string) {

@@ -80,13 +80,33 @@ export function useWorkspaceInboxData({
   const samplePreview = useMemo(
     () =>
       sampleMode && samplePreviewSplitId
-        ? sampleInboxPreview(samplePreviewSplitId, samplePreviewFolderQuery)
+        ? sampleInboxPreview(
+            samplePreviewSplitId,
+            samplePreviewFolderQuery,
+            cachedSampleInbox?.source === "sample"
+              ? cachedSampleInbox.items
+              : undefined,
+          )
         : undefined,
-    [sampleMode, samplePreviewSplitId, samplePreviewFolderQuery],
+    [
+      sampleMode,
+      samplePreviewSplitId,
+      samplePreviewFolderQuery,
+      cachedSampleInbox,
+    ],
   );
+  // An empty fixture answer for a folder query is not authoritative: server
+  // triage the reader did not make locally (the agent's stars, for one) is not
+  // in the fixture. Leave the list loading until the sample list action answers.
+  const samplePreviewForRender =
+    samplePreview &&
+    samplePreviewFolderQuery &&
+    samplePreview.items.length === 0
+      ? undefined
+      : samplePreview;
   const rendered = sampleMode
     ? getInboxResultForRender(
-        providerData ?? queryData ?? samplePreview,
+        providerData ?? queryData ?? samplePreviewForRender,
         cachedSampleInbox,
         true,
         splitId,

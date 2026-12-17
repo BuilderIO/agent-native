@@ -29,6 +29,7 @@ const GMAIL_READ_ACTIONS = new Set([
   "get-mail-identity-aliases",
   "get-contact-profile",
   "get-contact-recent-threads",
+  "get-draft-contact-recent-threads",
   "prefetch-mail-thread",
   "list-scheduled-gmail-sends",
   "list-calendar-events",
@@ -39,8 +40,8 @@ const GMAIL_READ_ACTIONS = new Set([
 ]);
 
 /** Actions that write Gmail data or the mailbox labels a read depends on. Kept
- *  explicit so a new read-only action cannot slip in and a new mailbox write
- *  must be added here. */
+ * explicit so a new read-only action cannot slip in and a new mailbox write
+ * must be added here. */
 export const MAILBOX_WRITE_ACTIONS = new Set([
   "manage-gmail-thread",
   "match-and-act",
@@ -83,8 +84,8 @@ export const MAILBOX_WRITE_ACTIONS = new Set([
 ]);
 
 /** Settings keys this app owns. A user-scoped key is `u:<email>:<key>`, so the
- *  owner's address (often @gmail.com) must be stripped before matching or every
- *  other app's per-user setting would look like a mail setting. */
+ * owner's address (often @gmail.com) must be stripped before matching or every
+ * other app's per-user setting would look like a mail setting. */
 const MAIL_SETTING_KEY = /^mail(?:-|2[.:-])/;
 
 const NON_MAILBOX_MAIL_SETTING_KEYS = new Set([
@@ -100,8 +101,8 @@ const ACTION_ONLY_GMAIL_READS = new Set([
 ]);
 
 /** Actions that write the fictional sample fixtures instead of Gmail. They sit
- *  in `MAILBOX_WRITE_ACTIONS` so the sample list still re-reads, but they cannot
- *  change a provider or boot read, so those keep the result they already hold. */
+ * in `MAILBOX_WRITE_ACTIONS` so the sample list still re-reads, but they cannot
+ * change a provider or boot read, so those keep the result they already hold. */
 const SAMPLE_WRITE_ACTIONS = new Set([
   "update-sample-triage",
   "set-sample-importance",
@@ -344,7 +345,7 @@ const PRIORITY_FEEDBACK_WRITE_ACTION = "record-priority-feedback";
 const PRIORITY_FEEDBACK_SETTING_KEY = "mail-2.preferences";
 
 /** The only read that shows the recorded feedback; every other read keeps its
- *  result when a conversation open records the implicit `opened` signal. */
+ * result when a conversation open records the implicit `opened` signal. */
 const PRIORITY_FEEDBACK_READS = new Set(["get-mail-preferences"]);
 
 function isPriorityFeedbackChange(event: SyncEventLike): boolean {
@@ -376,6 +377,7 @@ const MAIL_DRAFT_WRITE_READS = new Set([
   "prefetch-mail-thread",
   "get-selected-gmail-thread-metadata",
   "get-contact-recent-threads",
+  "get-draft-contact-recent-threads",
   "list-inbox-threads",
   "list-inbox-previews",
   "sync-mail-cache",
@@ -482,10 +484,6 @@ export function mailGmailReadInvalidatePredicate(
   );
 }
 
-/**
- * The options the app's sync layer runs with. Kept in one place so the wiring is
- * covered by a test rather than only by root.tsx's one call site.
- */
 export function mailSyncOptions<TClient>(queryClient: TClient) {
   return {
     queryClient,

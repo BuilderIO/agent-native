@@ -1,13 +1,7 @@
 .mail-compose-options-dialog--remind-me .mail-compose-options-title {
   translate: 0 -1px;
   color: hsl(var(--mail-dialog-foreground) / 100%);
-  font-family: var(
-    --ui-font-primary,
-    "Avenir Next",
-    "Inter Variable",
-    "Inter",
-    sans-serif
-  );
+  font-family: var(--ui-font-primary, "Inter Variable", "Inter", sans-serif);
   font-size: 15px;
   font-weight: 400;
   letter-spacing: normal;

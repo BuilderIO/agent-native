@@ -41,13 +41,134 @@ const GRAPHEME_SEGMENTER = new Intl.Segmenter(undefined, {
   granularity: "grapheme",
 });
 
-/** Boundary patterns ordered from most to least preferred. */
-const BOUNDARY_PATTERNS: ReadonlyArray<readonly [RegExp, number, boolean]> = [
-  [/\s+[([{<'"]+\w/g, 20, false],
-  [/\w[.,!?)\]}>'"]+\s+/g, 20, true],
-  [/\s+[/\\~|.<>:;\-=#_¦«·»‐‑‒–—―‖•‣‹›]/g, 30, false],
-  [/ /g, 40, false],
-];
+const PREVIEW_OPENING_CHARS = new Set(['"', "'", "(", "<", "[", "{"]);
+const PREVIEW_CLOSING_CHARS = new Set([
+  "!",
+  '"',
+  "'",
+  ")",
+  ",",
+  ".",
+  ">",
+  "?",
+  "]",
+  "}",
+]);
+const PREVIEW_DIVIDER_CHARS = new Set([
+  "#",
+  "-",
+  ".",
+  "/",
+  ":",
+  ";",
+  "<",
+  "=",
+  ">",
+  "\\",
+  "_",
+  "|",
+  "~",
+  "\u00a6",
+  "\u00ab",
+  "\u00b7",
+  "\u00bb",
+  "\u2010",
+  "\u2011",
+  "\u2012",
+  "\u2013",
+  "\u2014",
+  "\u2015",
+  "\u2016",
+  "\u2022",
+  "\u2023",
+  "\u2039",
+  "\u203a",
+]);
+
+function isPreviewWhitespace(char: string | undefined): boolean {
+  return char !== undefined && char !== "" && char.trim().length === 0;
+}
+
+function isPreviewWordChar(code: number): boolean {
+  return (
+    (code >= 48 && code <= 57) ||
+    (code >= 65 && code <= 90) ||
+    (code >= 97 && code <= 122) ||
+    code === 95
+  );
+}
+
+export function findPreviewBoundaryGroups(
+  sample: string,
+): ReadonlyArray<{ cost: number; positions: number[] }> {
+  const beforeOpening: number[] = [];
+  const afterClosing: number[] = [];
+  const beforeDivider: number[] = [];
+  const beforeSpace: number[] = [];
+  const len = sample.length;
+
+  for (let i = 0; i < len; i++) {
+    if (sample[i] === " ") beforeSpace.push(i);
+  }
+
+  let cursor = 0;
+  while (cursor < len) {
+    if (!isPreviewWhitespace(sample[cursor])) {
+      cursor++;
+      continue;
+    }
+    const wsStart = cursor;
+    while (cursor < len && isPreviewWhitespace(sample[cursor])) cursor++;
+    if (cursor < len) {
+      const ch = sample.charAt(cursor);
+      if (PREVIEW_DIVIDER_CHARS.has(ch)) {
+        beforeDivider.push(wsStart);
+      }
+      if (PREVIEW_OPENING_CHARS.has(ch)) {
+        let afterOpen = cursor;
+        while (
+          afterOpen < len &&
+          PREVIEW_OPENING_CHARS.has(sample.charAt(afterOpen))
+        ) {
+          afterOpen++;
+        }
+        if (
+          afterOpen < len &&
+          isPreviewWordChar(sample.charCodeAt(afterOpen))
+        ) {
+          beforeOpening.push(wsStart);
+        }
+      }
+    }
+  }
+
+  cursor = 0;
+  while (cursor < len) {
+    if (!isPreviewWordChar(sample.charCodeAt(cursor))) {
+      cursor++;
+      continue;
+    }
+    let next = cursor + 1;
+    if (next < len && PREVIEW_CLOSING_CHARS.has(sample.charAt(next))) {
+      while (next < len && PREVIEW_CLOSING_CHARS.has(sample.charAt(next)))
+        next++;
+      if (next < len && isPreviewWhitespace(sample[next])) {
+        while (next < len && isPreviewWhitespace(sample[next])) next++;
+        afterClosing.push(next);
+        cursor = next;
+        continue;
+      }
+    }
+    cursor++;
+  }
+
+  return [
+    { cost: 20, positions: beforeOpening },
+    { cost: 20, positions: afterClosing },
+    { cost: 30, positions: beforeDivider },
+    { cost: 40, positions: beforeSpace },
+  ];
+}
 
 function safeWidth(width: number) {
   return Number.isFinite(width) && width > 0 ? width : UNKNOWN_GLYPH_WIDTH;
@@ -107,10 +228,11 @@ export function selectPreviewBoundary(text: string, limit: number): number {
   let bestCost = Infinity;
   let bestEnd = 0;
 
-  for (const [pattern, boundaryCost, splitAfter] of BOUNDARY_PATTERNS) {
+  for (const { cost: boundaryCost, positions } of findPreviewBoundaryGroups(
+    sample,
+  )) {
     let candidate = 0;
-    for (const match of sample.matchAll(pattern)) {
-      const position = (match.index ?? 0) + (splitAfter ? match[0].length : 0);
+    for (const position of positions) {
       if (position > clamped) break;
       candidate = position;
     }

@@ -1,4 +1,5 @@
 import { useCallback, useContext, useLayoutEffect, useRef } from "react";
+import { flushSync } from "react-dom";
 import {
   UNSAFE_DataRouterContext,
   useLocation,
@@ -198,7 +199,6 @@ export function useMailSearchPathState(input: {
       void navigate(href, {
         replace: true,
         state: location.state,
-        flushSync: true,
       });
     },
     [
@@ -249,7 +249,6 @@ export function useMailSearchPathState(input: {
           void navigate(href, {
             replace: true,
             state: location.state,
-            flushSync: true,
           });
         }
         restoreRef.current(trimmed);
@@ -266,13 +265,15 @@ export function useMailSearchPathState(input: {
       const upgradesOpenField =
         searchPath.kind !== "search" &&
         new URLSearchParams(location.search).get("search") === "1";
-      void navigate(href, {
-        replace: upgradesOpenField,
-        state: {
-          ...location.state,
-          mailBackStack: true,
-          mailSearchFocusRequest: crypto.randomUUID(),
-        },
+      flushSync(() => {
+        void navigate(href, {
+          replace: upgradesOpenField,
+          state: {
+            ...location.state,
+            mailBackStack: true,
+            mailSearchFocusRequest: crypto.randomUUID(),
+          },
+        });
       });
       return "published";
     },
@@ -305,7 +306,6 @@ export function useMailSearchPathState(input: {
       void navigate(href, {
         replace: Boolean(resultId) || path.query.length === 0,
         state: current.state,
-        flushSync: true,
       });
     },
     [navigate, location, router],

@@ -138,7 +138,7 @@ const messages = {
       },
     },
     footer: {
-      emoji: "Tippe für ein Emoji : und dann den Namen des Emojis!",
+      emoji: "Füge ein Emoji ein, indem du : gefolgt vom Namen eintippst.",
       "remote-image-policy":
         "Drücke in einer Nachricht ⌘ K und wähle „Bilder anzeigen“.",
     },
@@ -1723,7 +1723,7 @@ const messages = {
       archivePreviewOnly:
         "Nur Vorschau. Beim Fortfahren werden keine Archivierungsregeln erstellt und deine E-Mails nicht geändert.",
       splitsReviewSubtitle:
-        "Geteilte Posteingänge sortieren neue E-Mails beim Eingang. So siehst du schneller, was deine Aufmerksamkeit braucht.",
+        "Geteilte Posteingänge filtern eingehende E-Mails nach deinen gespeicherten Regeln in separate Listen.",
       splitsNoAccount:
         "Es ist kein verbundenes Postfach ausgewählt. Fahre fort, ohne Split-Einstellungen zu ändern.",
       splitsUnavailable:
@@ -2313,7 +2313,7 @@ const messages = {
       draft: "Entwurf",
       autoDraft: "Auto-Entwurf",
       contextHint:
-        "Bezug auf das letzte Gespräch? Drücke {{shortcut}}, um diesen Entwurf in einem eigenen Fenster zu öffnen!",
+        "Antwortest du auf die neueste Nachricht? Drücke {{shortcut}}, um den Entwurf in einem eigenen Fenster zu öffnen!",
       writeANote: "Notiz schreiben",
       aiHint: "Tipp: ⌘J für KI drücken",
       sayHello: "Sag Hallo",
@@ -3110,7 +3110,7 @@ const messages = {
         invalid: "Füge einen Namen und einen Text für den Textbaustein hinzu.",
         missingBody: "Füge einen Text für den Textbaustein hinzu.",
         empty:
-          "Du hast derzeit keine Textbausteine. Drücke C, um einen zu erstellen!",
+          "Noch keine Textbausteine vorhanden. Drücke C, um den ersten zu erstellen.",
         noMatches: "Keine passenden Textbausteine",
       },
       signaturePreferences: {
@@ -3590,6 +3590,8 @@ const messages = {
     },
     navigation: {
       switchFolders: "Ordner wechseln",
+      appMail: "Mail",
+      inviteToMail: "Zu Mail einladen",
       folders: "Ordner",
       compose: "Verfassen",
       search: "Suchen",

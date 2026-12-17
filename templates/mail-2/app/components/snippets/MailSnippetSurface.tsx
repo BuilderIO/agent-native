@@ -174,8 +174,7 @@ export function MailSnippetSurface() {
         defaultValue: "Cancel",
       }),
       empty: t("mail.workspace.snippetSurface.empty", {
-        defaultValue:
-          "You currently have no Snippets. Hit C to create a Snippet!",
+        defaultValue: "You have no snippets yet. Press C to create a snippet.",
       }),
       noMatches: t("mail.workspace.snippetSurface.noMatches", {
         defaultValue: "No matching snippets",

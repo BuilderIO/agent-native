@@ -1,6 +1,7 @@
 import { isMailLabEnabled, type MailLabId } from "../../../../shared/mail-labs";
 import enUS from "../../../i18n/en-US";
 import { CALENDAR_EVENT_COMMAND_INPUTS } from "./calendar-event-commands";
+import { commandAliasesFor } from "./command-aliases";
 import { CALENDAR_CREATE_EVENT_FROM_DRAFT_AVAILABILITY } from "./command-availability";
 
 export type MailCommandAvailability = "enabled" | "sample-only" | "disabled";
@@ -430,7 +431,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "mail.get-me-to-zero",
     label: "Get Me To Zero",
-    aliases: ["Inbox Zero", "Clear Out My Inbox", "Clean Up Inbox"],
+    aliases: commandAliasesFor("mail.get-me-to-zero"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -440,7 +441,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "mail.search",
     label: "Search",
-    aliases: ["Look Up"],
+    aliases: commandAliasesFor("mail.search"),
     shortcutHints: ["/"],
     group: null,
     order: "relevance-ranked",
@@ -451,7 +452,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "mail.advanced-search",
     label: "Advanced Search",
-    aliases: ["Search Options"],
+    aliases: commandAliasesFor("mail.advanced-search"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -462,13 +463,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "mail.keyboard-shortcuts",
     label: "Shortcuts",
-    aliases: [
-      "Keyboard Shortcuts",
-      "Short Cuts",
-      "Hotkeys",
-      "Hot Keys",
-      "Help",
-    ],
+    aliases: commandAliasesFor("mail.keyboard-shortcuts"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -488,16 +483,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "help.center",
     label: "Help Center",
-    aliases: [
-      "Help",
-      "Docs",
-      "Documentation",
-      "Support",
-      "FAQ",
-      "Guide",
-      "Manual",
-      "Troubleshooting",
-    ],
+    aliases: commandAliasesFor("help.center"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -507,14 +493,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "help.guides",
     label: "Guides",
-    aliases: [
-      "Get Started Guide",
-      "Tutorial",
-      "Getting Started",
-      "How do I…?",
-      "Guide",
-      "Help",
-    ],
+    aliases: commandAliasesFor("help.guides"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -524,7 +503,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "help.start-tutorial",
     label: "Start Tutorial",
-    aliases: ["Start Demo", "Onboarding", "How to use Mail"],
+    aliases: commandAliasesFor("help.start-tutorial"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -534,7 +513,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "help.feedback",
     label: "Share Feedback",
-    aliases: ["Opinion", "Send Feedback"],
+    aliases: commandAliasesFor("help.feedback"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -544,7 +523,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "help.contact",
     label: "Contact Us",
-    aliases: ["Ask Question", "Help", "Say Hello", "Support", "Issue", "Bug"],
+    aliases: commandAliasesFor("help.contact"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -554,7 +533,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "mail.open-outlook",
     label: "open Outlook",
-    aliases: ["Outlook", "Open Exchange"],
+    aliases: commandAliasesFor("mail.open-outlook"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -577,7 +556,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "mail.go-to-sent",
     label: "go to Sent Mail",
-    aliases: ["Sent", "Sent Mail"],
+    aliases: commandAliasesFor("mail.go-to-sent"),
     shortcutHints: ["G + T"],
     group: null,
     order: "relevance-ranked",
@@ -587,7 +566,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "mail.go-to-inbox",
     label: "go to Inbox",
-    aliases: ["Inbox"],
+    aliases: commandAliasesFor("mail.go-to-inbox"),
     shortcutHints: ["G + I"],
     group: null,
     order: "relevance-ranked",
@@ -597,7 +576,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "mail.go-to-drafts",
     label: "go to Drafts",
-    aliases: ["Drafts"],
+    aliases: commandAliasesFor("mail.go-to-drafts"),
     shortcutHints: ["G + D"],
     group: null,
     order: "relevance-ranked",
@@ -607,7 +586,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "mail.go-to-starred",
     label: "go to Starred",
-    aliases: ["Starred"],
+    aliases: commandAliasesFor("mail.go-to-starred"),
     shortcutHints: ["G + S"],
     group: null,
     order: "relevance-ranked",
@@ -617,7 +596,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "mail.go-to-all-mail",
     label: "go to All Mail",
-    aliases: ["All Mail"],
+    aliases: commandAliasesFor("mail.go-to-all-mail"),
     shortcutHints: ["G + A"],
     group: null,
     order: "relevance-ranked",
@@ -627,7 +606,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "mail.go-to-done",
     label: "go to Done",
-    aliases: ["Done"],
+    aliases: commandAliasesFor("mail.go-to-done"),
     shortcutHints: ["G + E"],
     group: null,
     order: "relevance-ranked",
@@ -637,7 +616,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "mail.go-to-reminders",
     label: "go to Reminders",
-    aliases: ["Reminders"],
+    aliases: commandAliasesFor("mail.go-to-reminders"),
     shortcutHints: ["G + H"],
     group: null,
     order: "relevance-ranked",
@@ -647,7 +626,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "mail.go-to-muted",
     label: "go to Muted",
-    aliases: ["Muted"],
+    aliases: commandAliasesFor("mail.go-to-muted"),
     shortcutHints: ["G + M"],
     group: null,
     order: "relevance-ranked",
@@ -657,7 +636,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "mail.go-to-scheduled",
     label: "go to Scheduled",
-    aliases: ["Scheduled"],
+    aliases: commandAliasesFor("mail.go-to-scheduled"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -667,7 +646,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "mail.go-to-spam",
     label: "go to Spam",
-    aliases: ["Spam"],
+    aliases: commandAliasesFor("mail.go-to-spam"),
     shortcutHints: ["G + !"],
     group: null,
     order: "relevance-ranked",
@@ -677,7 +656,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "mail.go-to-trash",
     label: "go to Trash",
-    aliases: ["Trash"],
+    aliases: commandAliasesFor("mail.go-to-trash"),
     shortcutHints: ["G + #"],
     group: null,
     order: "relevance-ranked",
@@ -687,7 +666,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "mail.go-to-other",
     label: "go to Other",
-    aliases: ["Other"],
+    aliases: commandAliasesFor("mail.go-to-other"),
     shortcutHints: ["G + O"],
     group: null,
     order: "relevance-ranked",
@@ -697,7 +676,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "mail.filter-conversations",
     label: "Filter Conversations",
-    aliases: ["Filter Unread Conversations", "Filter"],
+    aliases: commandAliasesFor("mail.filter-conversations"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -709,7 +688,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "mail.filter-unread",
     label: "Unread",
-    aliases: ["Filter Unread"],
+    aliases: commandAliasesFor("mail.filter-unread"),
     shortcutHints: ["Shift+U"],
     group: null,
     order: "relevance-ranked",
@@ -720,7 +699,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "mail.filter-starred",
     label: "Starred",
-    aliases: ["Filter Starred"],
+    aliases: commandAliasesFor("mail.filter-starred"),
     shortcutHints: ["Shift+S"],
     group: null,
     order: "relevance-ranked",
@@ -731,7 +710,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "mail.filter-important",
     label: "Important",
-    aliases: ["Filter Important"],
+    aliases: commandAliasesFor("mail.filter-important"),
     shortcutHints: ["Shift+I"],
     group: null,
     order: "relevance-ranked",
@@ -743,7 +722,7 @@ export const MAIL_COMMAND_REGISTRY = [
     id: "mail.filter-no-reply",
     // Labelled 'No reply' to match the keyboard-help rows, which already use that wording.
     label: "No reply",
-    aliases: ["No reply yet", "Filter No Reply"],
+    aliases: commandAliasesFor("mail.filter-no-reply"),
     shortcutHints: ["Shift+R"],
     group: null,
     order: "relevance-ranked",
@@ -755,14 +734,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "assistant.ask",
     label: "Ask AI",
-    aliases: [
-      "AI Search",
-      "Semantic Search",
-      "How do I…?",
-      "How can I…?",
-      "How to…",
-      "Learn More",
-    ],
+    aliases: commandAliasesFor("assistant.ask"),
     shortcutHints: ["?"],
     group: null,
     order: "relevance-ranked",
@@ -799,12 +771,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "snippets.use",
     label: "Use Snippet",
-    aliases: [
-      "Insert Snippet",
-      "Use Template",
-      "Insert Template",
-      "Insert Canned Response",
-    ],
+    aliases: commandAliasesFor("snippets.use"),
     shortcutHints: ["⌘;"],
     group: null,
     order: "relevance-ranked",
@@ -838,13 +805,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "snippets.create",
     label: "Create Snippet",
-    aliases: [
-      "Create Template",
-      "Create Canned Response",
-      "New Snippet",
-      "New Template",
-      "New Canned Response",
-    ],
+    aliases: commandAliasesFor("snippets.create"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -855,14 +816,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "drafts.discard",
     label: "Discard Draft",
-    aliases: [
-      "Delete Draft",
-      "Trash Draft",
-      "Abandon Draft",
-      "Delete Drafts",
-      "Trash Drafts",
-      "Abandon Drafts",
-    ],
+    aliases: commandAliasesFor("drafts.discard"),
     shortcutHints: ["⌘⇧,"],
     group: null,
     order: "relevance-ranked",
@@ -875,7 +829,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "snippets.discard",
     label: "Discard Snippet",
-    aliases: ["Delete Snippet"],
+    aliases: commandAliasesFor("snippets.discard"),
     shortcutHints: ["⌘⇧,"],
     group: null,
     order: "relevance-ranked",
@@ -887,13 +841,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "snippets.create-from-draft",
     label: "Create Snippet from Draft",
-    aliases: [
-      "Create Template from Draft",
-      "Create Canned Response from Draft",
-      "Save Snippet from Draft",
-      "Save Template from Draft",
-      "Save Canned Response from Draft",
-    ],
+    aliases: commandAliasesFor("snippets.create-from-draft"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -908,10 +856,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "snippets.create-from-message",
     label: "Create Snippet from Message",
-    aliases: [
-      "Create Template from Message",
-      "Create Canned Response from Message",
-    ],
+    aliases: commandAliasesFor("snippets.create-from-message"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -927,7 +872,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "compose.pop-out",
     label: "Pop Out Compose",
-    aliases: ["Pop-out", "Popout"],
+    aliases: commandAliasesFor("compose.pop-out"),
     shortcutHints: ["Shift+C"],
     group: null,
     order: "relevance-ranked",
@@ -940,7 +885,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "compose.pop-in",
     label: "Pop In",
-    aliases: ["Pop In Draft", "Return Draft"],
+    aliases: commandAliasesFor("compose.pop-in"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -952,7 +897,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "compose.pop-out-draft",
     label: "Reply All, Pop Out Draft",
-    aliases: ["Reply All and Pop-out", "Reply All and Popout"],
+    aliases: commandAliasesFor("compose.pop-out-draft"),
     shortcutHints: ["Shift+Enter", "Shift+A"],
     group: null,
     order: "relevance-ranked",
@@ -982,13 +927,13 @@ export const MAIL_COMMAND_REGISTRY = [
     {
       id: "compose.reply-pop-out-draft",
       label: "Reply, Pop Out Draft",
-      aliases: ["Reply and Pop-out", "Reply and Popout"],
+      aliases: commandAliasesFor("compose.reply-pop-out-draft"),
       shortcutHints: ["Shift+R"],
     },
     {
       id: "compose.forward-pop-out-draft",
       label: "Forward, Pop Out Draft",
-      aliases: ["Forward and Pop-out", "Forward and Popout"],
+      aliases: commandAliasesFor("compose.forward-pop-out-draft"),
       shortcutHints: ["Shift+F"],
     },
   ].map((entry) =>
@@ -1019,7 +964,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "settings.signatures",
     label: "Signatures",
-    aliases: ["Settings"],
+    aliases: commandAliasesFor("settings.signatures"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -1029,7 +974,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "account.sign-out",
     label: "Sign Out",
-    aliases: ["Log Out", "Remove Account"],
+    aliases: commandAliasesFor("account.sign-out"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -1039,7 +984,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "settings.auto-bcc",
     label: "Auto Bcc Settings",
-    aliases: ["CRM", "HubSpot", "Salesforce", "Pipedrive"],
+    aliases: commandAliasesFor("settings.auto-bcc"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -1049,12 +994,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "settings.emoji",
     label: "Emoji Settings",
-    aliases: [
-      "Set Default Emoji",
-      "Personalize Emoji",
-      "Customize Emoji",
-      "Skin Tone Settings",
-    ],
+    aliases: commandAliasesFor("settings.emoji"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -1064,7 +1004,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "settings.out-of-office",
     label: "Out of Office Reply Settings",
-    aliases: ["OOO Settings", "Out of Office Controls", "Vacation Mode"],
+    aliases: commandAliasesFor("settings.out-of-office"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -1074,7 +1014,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "settings.instant-intro",
     label: "Instant Intro Settings",
-    aliases: ["Custom Intro", "Intro Settings", "Put the sender in BCC"],
+    aliases: commandAliasesFor("settings.instant-intro"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -1084,19 +1024,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "settings.calendar",
     label: "Calendar Settings",
-    aliases: [
-      "Multiple Calendars",
-      "Add Calendar",
-      "Add Calendar Account",
-      "Timezone Settings",
-      "Meeting Link Settings",
-      "Zoom Links",
-      "Google Meet Links",
-      "Conference Links",
-      "Conference Calls",
-      "Video Calls",
-      "Event Settings",
-    ],
+    aliases: commandAliasesFor("settings.calendar"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -1113,18 +1041,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "settings.scheduling",
     label: "Scheduling Settings",
-    aliases: [
-      "Scheduling Calendars",
-      "Busy Calendars",
-      "Busy Settings",
-      "Availability Calendars",
-      "Calendar Conflicts",
-      "Show My Busy Times",
-      "Free Busy",
-      "Free/Busy",
-      "Scheduling Conflicts",
-      "AI Scheduling",
-    ],
+    aliases: commandAliasesFor("settings.scheduling"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -1141,11 +1058,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "settings.notifications",
     label: "Notification Settings",
-    aliases: [
-      "Event Notifications",
-      "Email Notifications",
-      "Calendar Notifications",
-    ],
+    aliases: commandAliasesFor("settings.notifications"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -1155,7 +1068,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "settings.blocked-senders",
     label: "Blocked Senders",
-    aliases: ["Settings"],
+    aliases: commandAliasesFor("settings.blocked-senders"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -1175,7 +1088,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "settings.downloads",
     label: "Download Settings",
-    aliases: ["Download Destination", "Download Folder", "Download Location"],
+    aliases: commandAliasesFor("settings.downloads"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -1185,7 +1098,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "accounts.switch",
     label: "Switch Accounts",
-    aliases: ["Profiles"],
+    aliases: commandAliasesFor("accounts.switch"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -1197,17 +1110,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "settings.account",
     label: "Account Settings",
-    aliases: [
-      "Accounts Settings",
-      "Settings",
-      "Account Colors",
-      "Account Colours",
-      "Account Shortcuts",
-      "Account Order",
-      "Reorder Accounts",
-      "Manage Accounts",
-      "Sign Out",
-    ],
+    aliases: commandAliasesFor("settings.account"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -1219,14 +1122,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "settings.images",
     label: "Image Settings",
-    aliases: [
-      "Settings",
-      "Block Tracking",
-      "Prevent Tracking",
-      "Pixel Blocking",
-      "Block Pixels",
-      "Block Images",
-    ],
+    aliases: commandAliasesFor("settings.images"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -1236,12 +1132,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "settings.reminders",
     label: "Reminder Settings",
-    aliases: [
-      "Remind Me Settings",
-      "Snooze Settings",
-      "Remind Settings",
-      "Auto Reminders",
-    ],
+    aliases: commandAliasesFor("settings.reminders"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -1271,7 +1162,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "settings.custom-agent-builder",
     label: "Custom Agent Builder",
-    aliases: ["Workflows", "Automations"],
+    aliases: commandAliasesFor("settings.custom-agent-builder"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -1282,7 +1173,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "settings.theme",
     label: "Theme Settings",
-    aliases: ["Appearance Settings", "Set Theme Style"],
+    aliases: commandAliasesFor("settings.theme"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -1303,7 +1194,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "mail.next-split",
     label: "Next Split Inbox",
-    aliases: ["Switch Split Inbox"],
+    aliases: commandAliasesFor("mail.next-split"),
     shortcutHints: ["Tab"],
     group: null,
     order: "relevance-ranked",
@@ -1313,7 +1204,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "settings.split-inbox",
     label: "Split Inbox Settings",
-    aliases: ["Settings"],
+    aliases: commandAliasesFor("settings.split-inbox"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -1323,22 +1214,17 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "settings.split-inbox-library",
     label: "Split Inbox Library",
-    aliases: ["Split Inbox Templates"],
+    aliases: commandAliasesFor("settings.split-inbox-library"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
     availability: "enabled",
     disabledReason: null,
   }),
-  // The split-visibility setting lives in the Triage settings page (the
-  // "Hide Empty Split Inboxes" toggle), so this row opens that page through
-  // the settings command table instead of advertising a parked feature. The
-  // original's title is "Hide Empty Split Inboxes"; the old label stays as an
-  // alias so the row is still findable by its previous name.
   command({
     id: "settings.hide-empty-splits",
     label: "Hide Empty Split Inboxes",
-    aliases: ["Hide Empty Splits Settings"],
+    aliases: commandAliasesFor("settings.hide-empty-splits"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -1347,7 +1233,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "accounts.add",
     label: "Add Account",
-    aliases: ["Authorize Account", "Add Email", "Sign In", "Log In"],
+    aliases: commandAliasesFor("accounts.add"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -1366,7 +1252,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "theme.set-dark",
     label: "Set Theme: Dark",
-    aliases: ["Enable Dark Theme", "Enable Dark Mode", "Disable Light Theme"],
+    aliases: commandAliasesFor("theme.set-dark"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -1378,7 +1264,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "theme.set-light",
     label: "Set Theme: Light",
-    aliases: ["Enable Light Theme", "Enable Light Mode", "Disable Dark Theme"],
+    aliases: commandAliasesFor("theme.set-light"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -1405,7 +1291,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "notifications.toggle-email",
     label: "Email Notifications",
-    aliases: ["Enable Email Notifications", "Disable Email Notifications"],
+    aliases: commandAliasesFor("notifications.toggle-email"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -1420,7 +1306,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "settings.toggle-backtick-escape",
     label: "Backtick as Escape",
-    aliases: ["Enable Backtick as Escape", "Disable Backtick as Escape"],
+    aliases: commandAliasesFor("settings.toggle-backtick-escape"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -1436,12 +1322,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "settings.toggle-send-and-done",
     label: "Send + Mark Done",
-    aliases: [
-      "Enable Send and Mark Done",
-      "Enable Send & Mark Done",
-      "Disable Send and Mark Done",
-      "Disable Send & Mark Done",
-    ],
+    aliases: commandAliasesFor("settings.toggle-send-and-done"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -1457,12 +1338,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "settings.toggle-rsvp-and-done",
     label: "RSVP + Mark Done",
-    aliases: [
-      "Enable RSVP and Mark Done",
-      "Enable RSVP & Mark Done",
-      "Disable RSVP and Mark Done",
-      "Disable RSVP & Mark Done",
-    ],
+    aliases: commandAliasesFor("settings.toggle-rsvp-and-done"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -1478,7 +1354,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "settings.toggle-convert-hyphen",
     label: "Convert Hyphen to Bulleted List",
-    aliases: ["Enable Hyphen to Bullet List", "Disable Hyphen to Bullet List"],
+    aliases: commandAliasesFor("settings.toggle-convert-hyphen"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -1510,16 +1386,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "events.create-from-draft",
     label: "Create Event",
-    aliases: [
-      "Instant Event",
-      "Create event using AI",
-      "New Instant Event",
-      "Create Instant Event",
-      "Create Calendar Event",
-      "New Event",
-      "Add Event",
-      "Create Meeting",
-    ],
+    aliases: commandAliasesFor("events.create-from-draft"),
     shortcutHints: ["B"],
     group: null,
     order: "relevance-ranked",
@@ -1540,13 +1407,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "events.create-empty",
     label: "Create Empty Event",
-    aliases: [
-      "Empty Event",
-      "Create a blank calendar event",
-      "New Empty Event",
-      "Add Empty Event",
-      "Create Meeting",
-    ],
+    aliases: commandAliasesFor("events.create-empty"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -1563,7 +1424,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "calendar.open-day",
     label: "Open Day",
-    aliases: ["Open Daily Calendar", "Day View", "See My Day", "See Your Day"],
+    aliases: commandAliasesFor("calendar.open-day"),
     shortcutHints: ["0"],
     group: null,
     order: "relevance-ranked",
@@ -1575,14 +1436,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "calendar.open-week",
     label: "Open Week",
-    aliases: [
-      "Open Calendar",
-      "Open Weekly Calendar",
-      "Week View",
-      "See My Week",
-      "See Your Week",
-      "Open Calendar Week",
-    ],
+    aliases: commandAliasesFor("calendar.open-week"),
     shortcutHints: ["2"],
     group: null,
     order: "relevance-ranked",
@@ -1625,7 +1479,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "calendar.recurring-availability",
     label: "Recurring Availability",
-    aliases: ["Booking Pages", "Create Booking Page"],
+    aliases: commandAliasesFor("calendar.recurring-availability"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -1637,7 +1491,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "calendar.toggle-weekends",
     label: "Show Weekends",
-    aliases: ["Show Weekends", "Hide Weekends"],
+    aliases: commandAliasesFor("calendar.toggle-weekends"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -1722,7 +1576,7 @@ export const MAIL_COMMAND_REGISTRY = [
     // Mute/Trash).
     id: "mail.open-link",
     label: "Open Link",
-    aliases: ["Open Attachment", "Open File"],
+    aliases: commandAliasesFor("mail.open-link"),
     shortcutHints: ["⌘ O"],
     group: null,
     order: "relevance-ranked",
@@ -1758,7 +1612,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "mail.save-as-pdf",
     label: "Save as PDF",
-    aliases: ["Print to PDF", "Save to PDF", "Export to PDF"],
+    aliases: commandAliasesFor("mail.save-as-pdf"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -1831,7 +1685,7 @@ export const MAIL_COMMAND_REGISTRY = [
     id: "mail.mark-read",
     label: "Mark Read",
     dynamicLabel: "read-action",
-    aliases: ["Mark as Read", "Mark as Unread", "Toggle Read"],
+    aliases: commandAliasesFor("mail.mark-read"),
     shortcutHints: ["U"],
     group: null,
     order: "relevance-ranked",
@@ -1848,7 +1702,7 @@ export const MAIL_COMMAND_REGISTRY = [
     id: "mail.mark-done",
     label: "Mark Done",
     dynamicLabel: "done-action",
-    aliases: ["Archive"],
+    aliases: commandAliasesFor("mail.mark-done"),
     shortcutHints: ["E"],
     group: null,
     order: "relevance-ranked",
@@ -1865,15 +1719,7 @@ export const MAIL_COMMAND_REGISTRY = [
     id: "mail.label",
     label: "Label",
     dynamicLabel: "label-action",
-    aliases: [
-      "Add Label",
-      "Remove Label",
-      "Create Label",
-      "New Label",
-      "Tag",
-      "Create Tag",
-      "Remove Tag",
-    ],
+    aliases: commandAliasesFor("mail.label"),
     shortcutHints: ["L"],
     group: null,
     order: "relevance-ranked",
@@ -1887,7 +1733,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "mail.remove-from-label",
     label: "Remove from Label",
-    aliases: ["Remove from List"],
+    aliases: commandAliasesFor("mail.remove-from-label"),
     shortcutHints: ["Y"],
     group: null,
     order: "relevance-ranked",
@@ -1904,10 +1750,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "mail.remove-all-labels",
     label: "Remove all Labels",
-    aliases: [
-      "Remove all Labels and Mark Done",
-      "Remove all Labels and Archive",
-    ],
+    aliases: commandAliasesFor("mail.remove-all-labels"),
     shortcutHints: ["Shift Y"],
     group: null,
     order: "relevance-ranked",
@@ -1925,7 +1768,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "mail.move",
     label: "Move",
-    aliases: ["Folder", "File"],
+    aliases: commandAliasesFor("mail.move"),
     shortcutHints: ["V"],
     group: null,
     order: "relevance-ranked",
@@ -1942,7 +1785,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "mail.move-to-important",
     label: "Move to Important",
-    aliases: ["Mark as Important"],
+    aliases: commandAliasesFor("mail.move-to-important"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -1954,7 +1797,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "mail.move-to-other",
     label: "Move to Other",
-    aliases: ["Mark as not Important"],
+    aliases: commandAliasesFor("mail.move-to-other"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -1966,16 +1809,10 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "mail.remind-me",
     label: "Remind Me",
-    aliases: ["Snooze", "Boomerang", "Add Reminder"],
+    aliases: commandAliasesFor("mail.remind-me"),
     shortcutHints: ["H"],
     group: null,
     order: "relevance-ranked",
-    // Remind Me is wired for real mailboxes: the workspace H / Cmd+Shift+H
-    // handler (MailWorkspace's getWorkspaceReminderTargets) and the palette's
-    // own onRequestReminder both open the app's reminder picker, whose set
-    // path runs updateThreadTriage against the real thread. The sample-only
-    // marker was a false statement (the same stale-marker class as Mute and
-    // Trash), so a real mailbox reaches it.
     availability: "enabled",
     context: {
       selectedThread: "one-or-more",
@@ -1992,9 +1829,6 @@ export const MAIL_COMMAND_REGISTRY = [
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
-    // Remove Reminder is wired for real mailboxes: the palette action runs the
-    // app's own unsnooze path (updateThreadTriage with reminderAt null and
-    // (moveToInbox). The sample-only marker was false, the same class as Mute.
     availability: "enabled",
     context: {
       selectedThread: "one-or-more",
@@ -2008,7 +1842,7 @@ export const MAIL_COMMAND_REGISTRY = [
     id: "mail.star",
     label: "Star",
     dynamicLabel: "star-action",
-    aliases: ["Flag", "Remove Flag", "Unstar", "Unflag"],
+    aliases: commandAliasesFor("mail.star"),
     shortcutHints: ["S"],
     group: null,
     order: "relevance-ranked",
@@ -2024,7 +1858,7 @@ export const MAIL_COMMAND_REGISTRY = [
     id: "mail.mute",
     label: "Mute",
     dynamicLabel: "mute-action",
-    aliases: ["Mute", "Unmute"],
+    aliases: commandAliasesFor("mail.mute"),
     shortcutHints: ["Shift M"],
     group: null,
     order: "relevance-ranked",
@@ -2047,7 +1881,7 @@ export const MAIL_COMMAND_REGISTRY = [
     id: "mail.trash",
     label: "Trash",
     dynamicLabel: "trash-action",
-    aliases: ["Delete", "Remove from Trash"],
+    aliases: commandAliasesFor("mail.trash"),
     shortcutHints: ["#"],
     group: null,
     order: "relevance-ranked",
@@ -2070,7 +1904,7 @@ export const MAIL_COMMAND_REGISTRY = [
     id: "mail.spam",
     label: "Mark Spam",
     dynamicLabel: "spam-action",
-    aliases: ["Mark not Spam", "Mark not Junk", "Mark Junk", "Mark Spam"],
+    aliases: commandAliasesFor("mail.spam"),
     shortcutHints: ["!"],
     group: null,
     order: "relevance-ranked",
@@ -2089,7 +1923,7 @@ export const MAIL_COMMAND_REGISTRY = [
     id: "mail.open-action",
     label: "Open action",
     dynamicLabel: "selected-action",
-    aliases: ["Quick open"],
+    aliases: commandAliasesFor("mail.open-action"),
     shortcutHints: ["⌘O"],
     group: null,
     order: "relevance-ranked",
@@ -2102,7 +1936,7 @@ export const MAIL_COMMAND_REGISTRY = [
     id: "mail.rsvp-yes",
     label: "RSVP: Yes",
     dynamicLabel: "rsvp-yes",
-    aliases: ["Accept", "Going"],
+    aliases: commandAliasesFor("mail.rsvp-yes"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -2118,7 +1952,7 @@ export const MAIL_COMMAND_REGISTRY = [
     id: "mail.rsvp-maybe",
     label: "RSVP: Maybe",
     dynamicLabel: "rsvp-maybe",
-    aliases: ["Tentative"],
+    aliases: commandAliasesFor("mail.rsvp-maybe"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -2134,7 +1968,7 @@ export const MAIL_COMMAND_REGISTRY = [
     id: "mail.rsvp-no",
     label: "RSVP: No",
     dynamicLabel: "rsvp-no",
-    aliases: ["Decline", "Not going"],
+    aliases: commandAliasesFor("mail.rsvp-no"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -2165,13 +1999,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "mail.copy-shared-link",
     label: "Copy Link to Shared Conversation",
-    aliases: [
-      "Copy Thread Link",
-      "Copy Message Link",
-      "Create Link to Shared Conversation",
-      "Create Thread Link",
-      "Create Message Link",
-    ],
+    aliases: commandAliasesFor("mail.copy-shared-link"),
     shortcutHints: ["⌘ S then ⌘ S"],
     group: null,
     order: "relevance-ranked",
@@ -2281,7 +2109,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "mail.report-phishing",
     label: "Report Phishing",
-    aliases: ["Report Fishing"],
+    aliases: commandAliasesFor("mail.report-phishing"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -2404,7 +2232,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "settings.toggle-quick-tips",
     label: "Quick Tips",
-    aliases: ["Enable Quick Tips", "Disable Quick Tips"],
+    aliases: commandAliasesFor("settings.toggle-quick-tips"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -2423,7 +2251,7 @@ export const MAIL_COMMAND_REGISTRY = [
       contextualDefaultScores: [{ condition: "thread-pane-view", score: 4.31 }],
     },
     label: "Copy Private Link to Current Location",
-    aliases: ["Copy Private URL", "Copy Location"],
+    aliases: commandAliasesFor("mail.copy-current-location"),
     shortcutHints: ["Control /"],
     group: null,
     order: "relevance-ranked",
@@ -2466,7 +2294,7 @@ export const MAIL_COMMAND_REGISTRY = [
   command({
     id: "mail.developer-baseline-grid",
     label: "Developer: Baseline Grid",
-    aliases: ["Baseline Grid"],
+    aliases: commandAliasesFor("mail.developer-baseline-grid"),
     shortcutHints: [],
     group: null,
     order: "relevance-ranked",
@@ -2482,27 +2310,27 @@ export const MAIL_COMMAND_REGISTRY = [
     {
       id: "compose.change-cc",
       label: "Change CC",
-      aliases: ["Add CC"],
+      aliases: commandAliasesFor("compose.change-cc"),
       shortcutHints: ["⌘⇧C"],
       ranking: { operativeWord: "cc" },
     },
     {
       id: "compose.change-bcc",
       label: "Change BCC",
-      aliases: ["Add BCC"],
+      aliases: commandAliasesFor("compose.change-bcc"),
       shortcutHints: ["⌘⇧B"],
       ranking: { operativeWord: "bcc" },
     },
     {
       id: "compose.change-from",
       label: "Change From",
-      aliases: ["Change Alias", "Change Aliases"],
+      aliases: commandAliasesFor("compose.change-from"),
       shortcutHints: ["⌘⇧F"],
     },
     {
       id: "compose.change-subject",
       label: "Change Subject",
-      aliases: ["Edit Subject"],
+      aliases: commandAliasesFor("compose.change-subject"),
       shortcutHints: ["⌘⇧S"],
     },
   ].map((entry) =>
@@ -2543,21 +2371,21 @@ export const MAIL_COMMAND_REGISTRY = [
     {
       id: "compose.send-later",
       label: "Send Later",
-      aliases: ["Schedule", "Delayed Send", "Delay Send"],
+      aliases: commandAliasesFor("compose.send-later"),
       shortcutHints: ["⌘⇧L"],
       visibleWhen: ["draft-not-snippet"] as const,
     },
     {
       id: "compose.insert-image",
       label: "Insert Image",
-      aliases: ["Attach Image"],
+      aliases: commandAliasesFor("compose.insert-image"),
       shortcutHints: [],
       visibleWhen: [] as const,
     },
     {
       id: "compose.send-and-mark-done",
       label: "Send & Mark Done",
-      aliases: ["Send and Mark Done", "Send + Mark Done"],
+      aliases: commandAliasesFor("compose.send-and-mark-done"),
       shortcutHints: ["⌘⇧↵"],
       visibleWhen: ["draft-not-snippet"] as const,
     },
@@ -2969,12 +2797,6 @@ export function isMailCommandEligible(
   );
 }
 
-/**
- * Whether a command is available at all, from the registry's own
- * `availability` declaration. A surface that advertises a shortcut (the
- * footer's calendar legend) uses this so it never shows a keycap for an
- * operation the app cannot run.
- */
 export function isMailCommandEnabled(id: MailCommandId) {
   return MAIL_COMMAND_REGISTRY.some(
     (entry) =>

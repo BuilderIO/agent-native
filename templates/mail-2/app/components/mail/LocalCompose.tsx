@@ -2986,6 +2986,7 @@ export function LocalCompose({
                   <button
                     type="button"
                     className="mail-compose-collapsed-header"
+                    aria-expanded={false}
                     onClick={() => {
                       if (!mobileReply) {
                         replyFocusAfterExpandRef.current = "to";
@@ -3030,6 +3031,12 @@ export function LocalCompose({
                     {replySummary.truncated ? "…" : ""}
                     {mobileReply ? (
                       <IconArrowsMaximize aria-hidden="true" />
+                    ) : !isHouseSkin && windowMode === "inline" ? (
+                      <IconChevronDown
+                        aria-hidden="true"
+                        className="mail-compose-recipient-expand"
+                        size={16}
+                      />
                     ) : null}
                   </button>
                 ) : (

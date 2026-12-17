@@ -367,11 +367,6 @@
   }
 }
 
-/* Quick Tips bar (original MessageBar color="gradient", align center).
-   The original keeps the bar in the layout flow (MessageBar is
-   `position: relative`, max-height 32px), so the workspace reserves the same
-   32px while it is showing; without this the fixed bar covers the
-   context-pane footer and compose controls beneath it. */
 .mail-workspace[data-mail-quick-tips-visible="true"] {
   padding-bottom: 32px;
 }

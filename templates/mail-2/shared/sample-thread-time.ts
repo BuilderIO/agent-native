@@ -29,19 +29,6 @@ export function sampleThreadStep(threadId: string): number {
   return split === "important" ? index : 2 + index;
 }
 
-/**
- * How far back a sample thread sits, in milliseconds from `now`.
- *
- * One step is about 15.3h, which is less than a day, so the second important
- * thread could land on the same calendar day as the first depending on the
- * hour the app is opened. The inbox groups rows by calendar day, so the second
- * important thread is placed back one *local calendar day* to guarantee the
- * sample inbox always spans two dates at any hour. Local calendar arithmetic
- * (not a fixed 24h subtraction) keeps that true on the 25-hour autumn DST day,
- * where subtracting 24h from the last hour of the day still lands on the same
- * date. It stays inside the seven-day window, and every other thread keeps its
- * exact step.
- */
 export function sampleThreadOffsetMs(
   threadId: string,
   now: number = Date.now(),

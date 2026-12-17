@@ -31,8 +31,8 @@ import {
   normalizeMailListFilterName,
   parseWorkspaceRoute,
   readMailSearchPath,
+  resolveWorkspacePanel,
 } from "../components/mail/mail-workspace-route";
-import { resolvePanel } from "../components/mail/mail-workspace-utils";
 import type { MailPanel } from "../components/mail/types";
 import {
   primaryMailTimeZone,
@@ -134,8 +134,8 @@ function getMailNavigationState(
       (searchParams.get("thread") || searchParams.get("threadId") || undefined);
     state.selectedThreadId =
       state.threadId ?? (searchParams.get("selected") || undefined);
-    const panelParam = searchParams.get("panel");
-    if (panelParam) state.panel = resolvePanel(panelParam);
+    if (searchParams.get("panel"))
+      state.panel = resolveWorkspacePanel(searchParams, calendarLab);
     state.askAi = searchParams.get("askAi") === "1";
     state.searchOpen = isCommittedSearch || searchParams.get("search") === "1";
     state.priority = searchParams.get("priority") === "1";
