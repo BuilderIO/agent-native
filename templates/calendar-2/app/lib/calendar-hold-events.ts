@@ -4,8 +4,8 @@ import {
   removeHoldTimeRange,
   type CalendarHoldGroup,
   type CalendarHoldTimeRange,
-} from "@shared/calendar-holds";
-import type { CalendarEvent, CalendarSource } from "@shared/types";
+} from "../../shared/calendar-holds";
+import type { CalendarEvent, CalendarSource } from "../../shared/types";
 
 /** Synthetic event ids for hold chips, so nothing mistakes them for a provider event. */
 export const HOLD_EVENT_ID_PREFIX = "hold_group_";

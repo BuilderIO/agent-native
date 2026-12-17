@@ -1,4 +1,4 @@
-import type { CalendarEvent } from "@shared/types";
+import type { CalendarEvent } from "../../shared/types";
 
 export function isCalendarEventDeclinedByCurrentUser(
   event: Pick<CalendarEvent, "responseStatus" | "attendees">,

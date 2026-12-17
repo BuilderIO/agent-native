@@ -1,5 +1,5 @@
 import { THEME_STORAGE_KEY_ATTRIBUTE } from "@agent-native/core/client/theme";
-import type { CalendarInterfaceTheme } from "@shared/calendar-view-settings";
+import type { CalendarInterfaceTheme } from "../../shared/calendar-view-settings";
 
 /**
  * The interface theme is saved server-side per account, but the document's

@@ -5,14 +5,14 @@ import {
   type CalendarTodayAction,
   type CalendarWeekday,
   type CalendarWeekStartsOn,
-} from "@shared/calendar-view-settings";
-import { CALENDAR_VIEW_MODES } from "@shared/types";
+} from "../../shared/calendar-view-settings";
+import { CALENDAR_VIEW_MODES } from "../../shared/types";
 import type {
   CalendarDayCount,
   CalendarDayCountViewMode,
   CalendarStandardViewMode,
   CalendarViewMode,
-} from "@shared/types";
+} from "../../shared/types";
 
 import { cachedDateTimeFormat } from "./cached-intl";
 
@@ -21,7 +21,7 @@ export type {
   CalendarDayCountViewMode,
   CalendarStandardViewMode,
   CalendarViewMode,
-} from "@shared/types";
+} from "../../shared/types";
 
 const MIN_DATE_KEY_YEAR = 1001;
 const MAX_DATE_KEY_YEAR = 9998;

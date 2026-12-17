@@ -1,11 +1,11 @@
-import { calendarYearFromPath } from "@shared/calendar-year";
+import { calendarYearFromPath } from "../../shared/calendar-year";
 
 import {
   dateKey,
   isCalendarViewMode,
   parseDateKey,
   type CalendarViewMode,
-} from "@/lib/calendar-dates";
+} from "./calendar-dates";
 
 export interface CalendarDateParts {
   year?: string | undefined;
