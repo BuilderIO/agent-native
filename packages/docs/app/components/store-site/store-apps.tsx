@@ -24,13 +24,13 @@ import {
   storeApps,
   appsInGroup,
 } from "./store-content";
+import { useListingCopy } from "./store-listing-copy";
 import { ModRail, ModRows, ModsBrowser, StoreMods } from "./store-mods";
 import { featuredMods, mods, modAppIds } from "./store-mods-data";
 import { OpenInApp } from "./store-open";
 import { Rail } from "./store-rail";
 import { useStorePath } from "./store-site-flag";
 import snapshot from "./store-stars.json";
-import { useListingCopy } from "./store-listing-copy";
 import { AppIcon, AppRow, PromoTile, Shelf, tint } from "./store-tiles";
 
 const title =
