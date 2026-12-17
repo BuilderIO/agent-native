@@ -5697,6 +5697,60 @@ describe("AgentKitClient", () => {
     }
   });
 
+  it.each(["cancelled", "failed"] as const)(
+    "retires approvals from a %s run snapshot",
+    async (status) => {
+      const transport = createTransport([]);
+      transport.getThreadSnapshot = async () => ({
+        id: "thread-1",
+        createdAt: "2026-08-29T00:00:00.000Z",
+        updatedAt: "2026-08-29T00:00:02.000Z",
+        messages: [],
+        events: [
+          {
+            ...protocolEvent(1, { type: "run.started" }),
+            runId: "run-approval",
+          },
+          {
+            ...protocolEvent(2, {
+              type: "approval.requested",
+              request: { id: "approval-1", title: "Continue?" },
+            }),
+            runId: "run-approval",
+          },
+        ],
+        runs: [
+          {
+            id: "run-approval",
+            threadId: "thread-1",
+            status,
+            lastSequence: 2,
+            completedAt: "2026-08-29T00:00:01.000Z",
+          },
+        ],
+        approvals: [
+          {
+            request: { id: "approval-1", title: "Continue?" },
+            status: "pending",
+            runId: "run-approval",
+          },
+        ],
+        activeRunIds: [],
+      });
+      const client = new AgentKitClient({ transport });
+
+      try {
+        const thread = await client.loadThread("thread-1");
+
+        expect(thread.runs["run-approval"]?.status).toBe(status);
+        expect(thread.approvalRunIds).toEqual({});
+        expect(thread.approvals).toEqual({});
+      } finally {
+        await client.dispose();
+      }
+    },
+  );
+
   it("honors an empty active-run snapshot over an incomplete run event log", async () => {
     const subscribeToRun = vi.fn(async function* () {});
     const transport = createTransport([]);

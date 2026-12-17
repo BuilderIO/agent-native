@@ -252,6 +252,39 @@ describe("classifyAgentEvent", () => {
 });
 
 describe("AgentKit lifecycle projections", () => {
+  it.each(["cancelled", "failed"] as const)(
+    "retires approvals when a run is %s",
+    (status) => {
+      const replayed = [
+        event(1, { type: "run.started" }),
+        event(2, {
+          type: "approval.requested",
+          request: { id: "approval-1", title: "Continue?" },
+        }),
+        event(3, { type: "run.status", status }),
+      ].reduce(reduceAgentEvent, createAgentThreadState("thread-1"));
+
+      expect(replayed.approvals).toEqual({});
+      expect(replayed.approvalRunIds).toEqual({});
+    },
+  );
+
+  it("keeps approvals when a run completes while awaiting the user", () => {
+    const replayed = [
+      event(1, { type: "run.started" }),
+      event(2, {
+        type: "approval.requested",
+        request: { id: "approval-1", title: "Continue?" },
+      }),
+      event(3, { type: "run.status", status: "completed" }),
+    ].reduce(reduceAgentEvent, createAgentThreadState("thread-1"));
+
+    expect(replayed.approvals).toEqual({
+      "approval-1": { id: "approval-1", title: "Continue?" },
+    });
+    expect(replayed.approvalRunIds).toEqual({ "approval-1": "run-1" });
+  });
+
   it("keeps deltas when lifecycle markers arrive late", () => {
     const reduced = [
       event(1, { type: "run.started" }),
