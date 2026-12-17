@@ -33,7 +33,7 @@ export default defineAction({
     "small scoped visual edits on a specific screen/element, prefer " +
     "queue-builder-edit + apply-builder-edits instead so edits can be batched. " +
     "On a design with a fusionApp the app code lives in that Builder branch: " +
-    "make every app code change (styles, components, source copy, data, " +
+    "unless the container tools are on (then use them instead), make every app code change (styles, components, source copy, data, " +
     "routes) here or through the queued-edit tools, with a precise prompt. It " +
     "streams Builder's work into the chat and returns when the screens reload. " +
     "When the canvas reports the app is waiting for its build prompt, call it " +
