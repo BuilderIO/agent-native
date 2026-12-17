@@ -193,7 +193,9 @@ the copy's own Build (see the leans below).
 Each route has one live frame: the running app. It can't be edited. When the
 user asks to change what a live frame shows, call `navigate` with
 `view: "editor"`, the design id and `copyLiveFrame: true`, wait for the new copy
-in `get-design-snapshot`, then edit the copy with `edit-design`. Don't edit the
+in `get-design-snapshot`, then edit the copy with `edit-design`. The copy is of
+the page the preview shows; if that isn't the page the user meant, ask them to
+open it in Interact and copy again. Don't edit the
 app code for a visual change unless the user asks to build it. Copies never
 update on their own.
 
