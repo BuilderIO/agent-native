@@ -9,6 +9,7 @@ const CORE_TABLE_SCOPING: Record<
   sessions: { column: "email", mode: "exact" },
 };
 
+import { appStateSessionIdForUser } from "../../application-state/script-helpers.js";
 import {
   getRequestUserEmail,
   getRequestOrgId,
@@ -147,7 +148,11 @@ function buildScopedTables(
           `"${coreScoping.column}" LIKE '${prefix}%' ESCAPE '\\'` +
           ` AND "${coreScoping.column}" NOT LIKE '${prefix}credential:%' ESCAPE '\\'`;
       } else {
-        whereSql = `"${coreScoping.column}" = '${safeEmail}'`;
+        const scopedExactValue =
+          table === "application_state"
+            ? appStateSessionIdForUser(userEmail, orgId)
+            : userEmail;
+        whereSql = `"${coreScoping.column}" = '${escapeSqlString(scopedExactValue)}'`;
       }
       scoped.push(viewFor(table, whereSql));
       continue;

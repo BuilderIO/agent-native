@@ -1,9 +1,11 @@
 import {
   getAmbientUserEmail,
   getRequestAuthCapability,
+  getRequestOrgId,
   getRequestRunContext,
   type BrowserTabTargetSlot,
 } from "../server/request-context.js";
+import { scopeAppStateSessionId } from "./session-id.js";
 import {
   appStateGet,
   appStatePut,
@@ -16,21 +18,51 @@ import {
   type AppStateCompareAndSetOptions,
 } from "./store.js";
 
+const APP_STATE_CAPABILITY_SESSION_PREFIX = "capability:";
+const APP_STATE_ORG_SESSION_PREFIX = "org:";
+
+function normalizeSessionOwnerEmail(email: string): string {
+  return email.trim().toLowerCase();
+}
+
+export function appStateSessionIdForUser(
+  email: string,
+  orgId?: string | null,
+): string {
+  return scopeAppStateSessionId(normalizeSessionOwnerEmail(email), orgId);
+}
+
+export function appStateSessionIdForCapability(
+  capability: string,
+  orgId?: string | null,
+): string {
+  return orgId
+    ? `${APP_STATE_ORG_SESSION_PREFIX}${orgId}:${APP_STATE_CAPABILITY_SESSION_PREFIX}${capability}`
+    : `${APP_STATE_CAPABILITY_SESSION_PREFIX}${capability}`;
+}
+
 export async function resolveSessionId(): Promise<string> {
   try {
     const { getRequestUserEmail } =
       await import("../server/request-context.js");
     const ctxEmail = getRequestUserEmail();
-    if (ctxEmail) return ctxEmail;
+    if (ctxEmail) {
+      return appStateSessionIdForUser(ctxEmail, getRequestOrgId() ?? null);
+    }
   } catch {
     // request-context not available — fall through to env var
   }
 
   const capability = getRequestAuthCapability();
-  if (capability) return `capability:${capability}`;
+  if (capability) {
+    return appStateSessionIdForCapability(
+      capability,
+      getRequestOrgId() ?? null,
+    );
+  }
 
   const email = getAmbientUserEmail();
-  if (email) return email;
+  if (email) return appStateSessionIdForUser(email, getRequestOrgId() ?? null);
 
   throw new Error(
     "Application state access requires an authenticated request context or AGENT_USER_EMAIL env var",

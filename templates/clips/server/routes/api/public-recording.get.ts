@@ -477,11 +477,13 @@ export default defineEventHandler(async (event) => {
   const [verificationPending, seekableRepairPending] = await Promise.all([
     isMediaVerificationPending({
       ownerEmail: rec.ownerEmail,
+      orgId: rec.orgId,
       recordingId,
       recordingStatus: rec.status,
     }),
     isSeekableRepairPending({
       ownerEmail: rec.ownerEmail,
+      orgId: rec.orgId,
       recordingId,
       recordingStatus: rec.status,
       videoUrl: rec.videoUrl,

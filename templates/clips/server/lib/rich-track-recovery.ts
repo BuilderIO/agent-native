@@ -1,3 +1,4 @@
+import { appStateSessionIdForUser } from "@agent-native/core/application-state";
 import { getDbExec } from "@agent-native/core/db";
 import { runWithRequestContext } from "@agent-native/core/server";
 
@@ -53,12 +54,11 @@ async function selectIdleTrackRecordings(params: {
                    OR key LIKE 'recording-rich-draft-%')
               AND updated_at < $1
           )
-          SELECT DISTINCT r.id, r.owner_email, r.org_id, r.status,
+          SELECT DISTINCT idle.session_id, r.id, r.owner_email, r.org_id, r.status,
                  r.media_format, r.storage_mode, r.upload_generation_id
           FROM idle
           JOIN recordings r
             ON r.id = idle.recording_id
-           AND LOWER(r.owner_email) = LOWER(idle.session_id)
           WHERE r.trashed_at IS NULL
             AND COALESCE(r.failure_code, '') <> 'taken_down'
             AND (
@@ -99,21 +99,30 @@ async function selectIdleTrackRecordings(params: {
       params.limit,
     ],
   });
-  return (rows as Array<Record<string, unknown>>).map((row) => ({
-    id: String(row.id),
-    ownerEmail: String(row.owner_email).trim().toLowerCase(),
-    orgId: typeof row.org_id === "string" ? row.org_id : null,
-    status: String(row.status),
-    mediaFormat: String(row.media_format),
-    storageMode:
-      row.storage_mode === "own" || row.storage_mode === "hosted"
-        ? row.storage_mode
-        : null,
-    uploadGenerationId:
-      typeof row.upload_generation_id === "string"
-        ? row.upload_generation_id
-        : null,
-  }));
+  return (rows as Array<Record<string, unknown>>)
+    .filter(
+      (row) =>
+        row.session_id ===
+        appStateSessionIdForUser(
+          String(row.owner_email),
+          typeof row.org_id === "string" ? row.org_id : null,
+        ),
+    )
+    .map((row) => ({
+      id: String(row.id),
+      ownerEmail: String(row.owner_email).trim().toLowerCase(),
+      orgId: typeof row.org_id === "string" ? row.org_id : null,
+      status: String(row.status),
+      mediaFormat: String(row.media_format),
+      storageMode:
+        row.storage_mode === "own" || row.storage_mode === "hosted"
+          ? row.storage_mode
+          : null,
+      uploadGenerationId:
+        typeof row.upload_generation_id === "string"
+          ? row.upload_generation_id
+          : null,
+    }));
 }
 
 async function selectIdleTrackRecording(
@@ -150,6 +159,7 @@ async function discardIdleTracks(
       {
         id: current.id,
         ownerEmail: current.ownerEmail,
+        orgId: current.orgId,
         storageMode: current.storageMode,
       },
       { lease, stillHeld: () => renewLease(lease, DISCARD_LEASE_MS) },
@@ -221,7 +231,10 @@ export async function recoverIdleTrackUploads(
     let outcome: keyof TrackRecoveryResult | null;
     try {
       outcome = await runWithRequestContext(
-        { userEmail: candidate.ownerEmail },
+        {
+          userEmail: candidate.ownerEmail,
+          ...(candidate.orgId === null ? {} : { orgId: candidate.orgId }),
+        },
         () => settleIdleTracks(candidate.id, cutoff),
       );
     } catch (error) {

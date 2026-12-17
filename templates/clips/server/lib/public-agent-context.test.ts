@@ -31,6 +31,8 @@ vi.mock("@agent-native/core/sharing", () => ({
 }));
 
 vi.mock("@agent-native/core/application-state", () => ({
+  appStateSessionIdForUser: (email: string, orgId?: string | null) =>
+    `scope:${orgId ?? "personal"}:${email.trim().toLowerCase()}`,
   appStateGet: (...args: unknown[]) => mockAppStateGet(...args),
 }));
 

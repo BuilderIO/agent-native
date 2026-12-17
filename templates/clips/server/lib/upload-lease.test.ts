@@ -1,5 +1,7 @@
-// guard:allow-unscoped - test fixture, not a request path.
 import { createRequire } from "node:module";
+
+// guard:allow-unscoped - test fixture, not a request path.
+import { appStateSessionIdForUser } from "@agent-native/core/application-state";
 
 const { PGlite } = createRequire(
   new URL("../../../../packages/core/package.json", import.meta.url),
@@ -105,12 +107,14 @@ const {
 } = await import("./upload-lease.js");
 
 const NOW = Date.parse("2026-07-25T12:00:00.000Z");
+const OWNER_ORG = "org-1";
+const OWNER_SESSION = appStateSessionIdForUser("owner@example.com", OWNER_ORG);
 const iso = (offsetMs: number) => new Date(NOW + offsetMs).toISOString();
 
 async function insertAppState(
   key: string,
   value: string,
-  sessionId = "owner@example.com",
+  sessionId = OWNER_SESSION,
 ) {
   await execute(client, {
     sql: `INSERT INTO application_state (session_id, key, value, updated_at)
@@ -128,11 +132,12 @@ async function insertRecording(row: {
   videoUrl?: string | null;
 }) {
   await execute(client, {
-    sql: `INSERT INTO recordings (id, owner_email, status, upload_lease_expires_at, updated_at, storage_mode, video_url)
-          VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    sql: `INSERT INTO recordings (id, owner_email, org_id, status, upload_lease_expires_at, updated_at, storage_mode, video_url)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
     args: [
       row.id,
       "owner@example.com",
+      OWNER_ORG,
       row.status,
       row.lease ?? null,
       row.updatedAt ?? iso(-60_000),
@@ -179,6 +184,7 @@ describe("upload lease", () => {
       `CREATE TABLE recordings (
       id TEXT PRIMARY KEY,
       owner_email TEXT NOT NULL,
+      org_id TEXT,
       status TEXT NOT NULL,
       upload_attempt_id TEXT,
       recording_platform TEXT,
@@ -285,9 +291,9 @@ describe("upload lease", () => {
         });
         await execute(client, {
           sql: `DELETE FROM application_state
-                WHERE LOWER(session_id) = LOWER(?) AND key IN (?, ?)`,
+                WHERE session_id = ? AND key IN (?, ?)`,
           args: [
-            input.ownerEmail,
+            OWNER_SESSION,
             `hosted-cleanup-confirmed-${input.recordingId}`,
             input.sessionKey ?? "",
           ],
@@ -837,13 +843,10 @@ describe("upload lease", () => {
     const { rows } = await execute(client, {
       sql: `SELECT session_id, updated_at, value FROM application_state
             WHERE session_id = ? AND key = ?`,
-      args: [
-        "owner@example.com",
-        `clips-meeting-finalize-retry-${recordingId}`,
-      ],
+      args: [OWNER_SESSION, `clips-meeting-finalize-retry-${recordingId}`],
     });
     expect(rows).toHaveLength(1);
-    expect(rows[0]?.session_id).toBe("owner@example.com");
+    expect(rows[0]?.session_id).toBe(OWNER_SESSION);
     expect(Number(rows[0]?.updated_at)).toBe(NOW);
     expect(JSON.parse(String(rows[0]?.value))).toMatchObject({
       recordingId,
@@ -1067,12 +1070,12 @@ describe("upload lease", () => {
         meta: { objectKey: "clips/hosted-aborted.webm" },
         bytesUploaded: 10,
       }),
-      "OWNER@example.com",
+      appStateSessionIdForUser("OWNER@example.com", OWNER_ORG),
     );
     await insertAppState(
       "recording-upload-hosted-aborted",
       JSON.stringify({ status: "failed", aborted: true }),
-      "OWNER@example.com",
+      appStateSessionIdForUser("OWNER@example.com", OWNER_ORG),
     );
 
     mockAbortResumableUploadSession.mockClear();
@@ -1087,8 +1090,8 @@ describe("upload lease", () => {
     expect(mockAbortResumableUploadSession).toHaveBeenCalledTimes(2);
     const { rows } = await execute(client, {
       sql: `SELECT session_id FROM application_state
-            WHERE key = ? AND LOWER(session_id) = LOWER(?)`,
-      args: ["resumable-session-hosted-aborted", "owner@example.com"],
+            WHERE key = ? AND session_id = ?`,
+      args: ["resumable-session-hosted-aborted", OWNER_SESSION],
     });
     expect(rows).toEqual([]);
   });
@@ -1387,5 +1390,40 @@ describe("upload lease", () => {
   it("writes lease expiries in one comparable encoding", () => {
     expect(uploadLeaseExpiry(NOW)).toBe("2026-07-25T13:00:00.000Z");
     expect(uploadLeaseExpiry(NOW) > uploadLeaseExpiry(NOW - 1_000)).toBe(true);
+  });
+
+  it("ignores resumable state held in another org's session for the same owner", async () => {
+    await insertRecording({
+      id: "rec-cross-org",
+      status: "uploading",
+      lease: iso(-1_000),
+      storageMode: "own",
+    });
+    const otherOrgSession = appStateSessionIdForUser(
+      "owner@example.com",
+      "org-2",
+    );
+    await insertAppState(
+      "resumable-session-rec-cross-org",
+      JSON.stringify({
+        providerId: "s3",
+        sessionId: "other-org-upload",
+        meta: { objectKey: "clips/rec-cross-org.webm" },
+        bytesUploaded: 10,
+      }),
+      otherOrgSession,
+    );
+    mockAbortResumableUploadSession.mockClear();
+
+    await reapExpiredUploads({ now: NOW });
+
+    expect(mockAbortResumableUploadSession).not.toHaveBeenCalled();
+    const { rows } = await execute(client, {
+      sql: `SELECT session_id FROM application_state WHERE key = ?`,
+      args: ["resumable-session-rec-cross-org"],
+    });
+    expect(rows.map((row: { session_id: unknown }) => row.session_id)).toEqual([
+      otherOrgSession,
+    ]);
   });
 });

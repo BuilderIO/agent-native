@@ -31,7 +31,7 @@ export default defineAction({
     const owner = await getNotionDocumentOwner(documentId, {
       requireOwner: true,
     });
-    await flushNotionDocumentEditor(documentId, owner);
+    await flushNotionDocumentEditor(documentId);
     return linkDocumentToNotionPage(owner, documentId, pageIdOrUrl, ctx);
   },
 });

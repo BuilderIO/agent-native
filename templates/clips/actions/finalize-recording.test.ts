@@ -134,6 +134,8 @@ vi.mock("@agent-native/core", () => ({
 }));
 
 vi.mock("@agent-native/core/application-state", () => ({
+  appStateSessionIdForUser: (email: string, orgId?: string | null) =>
+    `scope:${orgId ?? "personal"}:${email.trim().toLowerCase()}`,
   compareAndSetAppState: (...args: unknown[]) =>
     mockCompareAndSetAppState(...args),
   compareAndSetManyAppState: (...args: unknown[]) =>
@@ -922,6 +924,8 @@ describe("finalize-recording media serve verification", () => {
       }),
     );
     expect(mockMarkSeekableRepairPending).toHaveBeenCalledWith({
+      ownerEmail: "owner@example.com",
+      orgId: undefined,
       recordingId: "rec_1",
       videoUrl,
     });

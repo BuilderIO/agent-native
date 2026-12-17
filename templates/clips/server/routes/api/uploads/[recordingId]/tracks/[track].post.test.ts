@@ -31,6 +31,14 @@ const mocks = vi.hoisted(() => {
   };
 });
 
+vi.mock("../../../../../lib/recording-state-org.js", () => ({
+  recordingStateOrgId: async (
+    _recordingId: string,
+    _ownerEmail: string,
+    requestOrgId: string | undefined,
+  ) => requestOrgId,
+}));
+
 vi.mock("@agent-native/core/application-state", () => ({
   readAppState: async (key: string) =>
     mocks.state.has(key) ? structuredClone(mocks.state.get(key)) : null,

@@ -226,11 +226,13 @@ export default defineAction({
         : Promise.resolve(null),
       isMediaVerificationPending({
         ownerEmail: rec.ownerEmail,
+        orgId: rec.orgId,
         recordingId: args.recordingId,
         recordingStatus: rec.status,
       }),
       isSeekableRepairPending({
         ownerEmail: rec.ownerEmail,
+        orgId: rec.orgId,
         recordingId: args.recordingId,
         recordingStatus: rec.status,
         videoUrl: rec.videoUrl,

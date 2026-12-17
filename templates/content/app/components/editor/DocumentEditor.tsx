@@ -4711,6 +4711,8 @@ function PageEditorSessionBody({
   });
   canEditRef.current = editorCanEdit;
 
+  const sessionEmail = session?.email;
+  const sessionOrgId = session?.orgId;
   useEffect(() => {
     if (!awareness || !collabEnabled) return;
     awareness.setLocalStateField("canFlushDocument", editorCanEdit);
@@ -4719,10 +4721,14 @@ function PageEditorSessionBody({
       DOCUMENT_FLUSH_PROTOCOL,
     );
     awareness.setLocalStateField("editorSessionId", editorSessionIdRef.current);
+    awareness.setLocalStateField(
+      "activeOrgId",
+      sessionEmail ? (sessionOrgId ?? null) : undefined,
+    );
     return () => {
       awareness.setLocalStateField("canFlushDocument", false);
     };
-  }, [awareness, collabEnabled, editorCanEdit]);
+  }, [awareness, collabEnabled, editorCanEdit, sessionEmail, sessionOrgId]);
 
   useEffect(() => {
     if (!document) return;

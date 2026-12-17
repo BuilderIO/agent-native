@@ -1,3 +1,4 @@
+import { appStateSessionIdForUser } from "@agent-native/core/application-state";
 import { getDbExec } from "@agent-native/core/db";
 import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 
@@ -51,6 +52,7 @@ const MEETING_FINALIZATION_RETRY_BASE_MS = 5 * 60 * 1000;
 const MEETING_FINALIZATION_RETRY_MAX_MS = 15 * 60 * 1000;
 const MAX_MEETING_FINALIZATION_DISPATCHES_PER_SWEEP = 8;
 const MEETING_FINALIZATION_DISPATCH_CONCURRENCY = 4;
+const MEETING_FINALIZATION_CANDIDATE_BATCH = 50;
 
 type MeetingFinalizationRetryState = {
   recordingId: string;
@@ -223,6 +225,7 @@ export async function renewUploadLease(
 export interface ReapedUpload {
   id: string;
   ownerEmail: string;
+  orgId: string | null;
   status: string;
   leaseExpiresAt: string;
   uploadGenerationId: string | null;
@@ -319,13 +322,61 @@ function meetingFinalizationRetryDelayMs(attempt: number): number {
   );
 }
 
+async function backedOffMeetingFinalizationIds(
+  exec: ReturnType<typeof getDbExec>,
+  rows: Array<Record<string, unknown>>,
+  now: number,
+): Promise<Set<string>> {
+  const sessionByKey = new Map<string, string>();
+  for (const row of rows) {
+    if (typeof row.owner_email !== "string") continue;
+    sessionByKey.set(
+      meetingFinalizationRetryKey(String(row.id)),
+      appStateSessionIdForUser(
+        row.owner_email,
+        typeof row.org_id === "string" ? row.org_id : null,
+      ),
+    );
+  }
+  if (sessionByKey.size === 0) return new Set();
+  const keys = [...sessionByKey.keys()];
+  const { rows: stateRows } = await exec.execute({
+    sql: `SELECT session_id, key, value FROM application_state
+          WHERE key = ANY($1::text[])`,
+    args: [keys],
+  });
+  const backedOff = new Set<string>();
+  for (const stateRow of stateRows as Array<Record<string, unknown>>) {
+    const key = String(stateRow.key);
+    if (sessionByKey.get(key) !== stateRow.session_id) continue;
+    let state: Partial<MeetingFinalizationRetryState>;
+    try {
+      state = JSON.parse(String(stateRow.value));
+    } catch {
+      continue;
+    }
+    if (
+      state.status === "exhausted" ||
+      (state.status === "scheduled" &&
+        Date.parse(state.nextAttemptAt ?? "") > now)
+    ) {
+      backedOff.add(key.slice(MEETING_FINALIZATION_RETRY_STATE_PREFIX.length));
+    }
+  }
+  return backedOff;
+}
+
 async function claimMeetingFinalizationDispatch(params: {
   recordingId: string;
   ownerEmail: string;
+  orgId: string | null;
   now: number;
 }): Promise<MeetingFinalizationDispatchClaim> {
   const exec = getDbExec();
-  const ownerSessionId = params.ownerEmail.trim().toLowerCase();
+  const ownerSessionId = appStateSessionIdForUser(
+    params.ownerEmail,
+    params.orgId,
+  );
   const key = meetingFinalizationRetryKey(params.recordingId);
   const current = await exec.execute({
     sql: `SELECT value FROM application_state
@@ -441,11 +492,12 @@ async function readResumableSessionState(
   exec: ReturnType<typeof getDbExec>,
   key: string,
   ownerEmail: string,
+  orgId: string | null,
 ): Promise<{ present: boolean; session: StoredResumableSession | null }> {
   const result = await exec.execute({
     sql: `SELECT value FROM application_state
-          WHERE LOWER(session_id) = LOWER($1) AND key = $2`,
-    args: [ownerEmail.trim(), key],
+          WHERE session_id = $1 AND key = $2`,
+    args: [appStateSessionIdForUser(ownerEmail, orgId), key],
   });
   const row = (result.rows as Array<{ value?: unknown }> | undefined)?.[0];
   return {
@@ -458,11 +510,15 @@ async function readUploadStateStatus(
   exec: ReturnType<typeof getDbExec>,
   recordingId: string,
   ownerEmail: string,
+  orgId: string | null,
 ): Promise<string | null> {
   const result = await exec.execute({
     sql: `SELECT value FROM application_state
-          WHERE LOWER(session_id) = LOWER($1) AND key = $2`,
-    args: [ownerEmail.trim(), `recording-upload-${recordingId}`],
+          WHERE session_id = $1 AND key = $2`,
+    args: [
+      appStateSessionIdForUser(ownerEmail, orgId),
+      `recording-upload-${recordingId}`,
+    ],
   });
   const value = (result.rows as Array<{ value?: unknown }> | undefined)?.[0]
     ?.value;
@@ -504,29 +560,27 @@ export async function reapExpiredUploads(
             AND a.created_at < $1
             AND r.id IS NULL
           ORDER BY a.created_at ASC
-          LIMIT ${limit}`,
-    args: [orphanReservationCutoff.toISOString()],
+          LIMIT $2`,
+    args: [orphanReservationCutoff.toISOString(), limit],
   });
 
   const pendingHostedReleases = await exec.execute({
-    sql: `SELECT r.id, r.owner_email, r.video_url, r.upload_generation_id,
-                 a.updated_at AS allowance_updated_at,
-                 s.key AS cleanup_confirmed_key,
-                 s.value AS cleanup_confirmed_value
+    sql: `SELECT r.id, r.owner_email, r.org_id, r.video_url, r.upload_generation_id,
+                 a.updated_at AS allowance_updated_at
           FROM recordings r
           JOIN clips_hosted_clip_allowances a ON a.recording_id = r.id
-          LEFT JOIN application_state s
-            ON LOWER(s.session_id) = LOWER(r.owner_email) AND s.key = $1 || r.id
           WHERE r.storage_mode = 'hosted'
             AND r.status = 'failed'
             AND a.status = 'reserved'
             AND (
-              s.key IS NOT NULL
-              OR r.video_url IS NOT NULL
+              r.video_url IS NOT NULL
+              OR EXISTS (
+                SELECT 1 FROM application_state cleanup_state
+                WHERE cleanup_state.key = $1 || r.id
+              )
               OR EXISTS (
                 SELECT 1 FROM application_state session_state
-                WHERE LOWER(session_state.session_id) = LOWER(r.owner_email)
-                  AND session_state.key = CASE
+                WHERE session_state.key = CASE
                   WHEN r.upload_generation_id IS NULL
                   THEN 'resumable-session-' || r.id
                   ELSE 'resumable-session-' || r.id || '-' || r.upload_generation_id
@@ -534,26 +588,25 @@ export async function reapExpiredUploads(
               )
               OR EXISTS (
                 SELECT 1 FROM application_state upload_state
-                WHERE LOWER(upload_state.session_id) = LOWER(r.owner_email)
-                  AND upload_state.key = 'recording-upload-' || r.id
+                WHERE upload_state.key = 'recording-upload-' || r.id
               )
             )
           ORDER BY r.updated_at ASC
-          LIMIT ${limit}`,
-    args: ["hosted-cleanup-confirmed-"],
+          LIMIT $2`,
+    args: ["hosted-cleanup-confirmed-", limit],
   });
 
   // guard:allow-unscoped — system upload reaper, owner-agnostic by design.
   const probe = await exec.execute({
-    sql: `SELECT id, owner_email, status, upload_lease_expires_at, upload_generation_id,
+    sql: `SELECT id, owner_email, org_id, status, upload_lease_expires_at, upload_generation_id,
                  storage_mode, video_url
           FROM recordings
           WHERE status IN ('uploading', 'processing')
             AND upload_lease_expires_at IS NOT NULL
             AND upload_lease_expires_at < $1
           ORDER BY upload_lease_expires_at ASC
-          LIMIT ${limit}`,
-    args: [nowIso],
+          LIMIT $2`,
+    args: [nowIso, limit],
   });
 
   let expired: ReapedUpload[] = (
@@ -561,6 +614,7 @@ export async function reapExpiredUploads(
   ).map((row) => ({
     id: String(row.id),
     ownerEmail: typeof row.owner_email === "string" ? row.owner_email : "",
+    orgId: typeof row.org_id === "string" ? row.org_id : null,
     status: typeof row.status === "string" ? row.status : "",
     leaseExpiresAt:
       typeof row.upload_lease_expires_at === "string"
@@ -628,27 +682,37 @@ export async function reapExpiredUploads(
         hostedCleanupFailed += 1;
         continue;
       }
-      const cleanupConfirmed = typeof row.cleanup_confirmed_key === "string";
+      const orgId = typeof row.org_id === "string" ? row.org_id : null;
+      const confirmedMarker = await exec.execute({
+        sql: `SELECT value FROM application_state
+              WHERE session_id = $1 AND key = $2`,
+        args: [
+          appStateSessionIdForUser(ownerEmail, orgId),
+          `hosted-cleanup-confirmed-${id}`,
+        ],
+      });
+      const confirmedRow = (
+        confirmedMarker.rows as Array<{ value?: unknown }> | undefined
+      )?.[0];
+      const cleanupConfirmed = confirmedRow !== undefined;
       const videoUrl = typeof row.video_url === "string" ? row.video_url : null;
       const expectedUpdatedAt =
         typeof row.allowance_updated_at === "string"
           ? row.allowance_updated_at
           : null;
       let confirmedVideoUrl: string | null = null;
-      let markerValue =
-        typeof row.cleanup_confirmed_value === "string"
-          ? row.cleanup_confirmed_value
-          : null;
-      if (typeof row.cleanup_confirmed_value === "string") {
+      const confirmedValue =
+        typeof confirmedRow?.value === "string" ? confirmedRow.value : null;
+      let markerValue = confirmedValue;
+      if (confirmedValue !== null) {
         try {
-          const marker = JSON.parse(row.cleanup_confirmed_value) as {
+          const marker = JSON.parse(confirmedValue) as {
             videoUrl?: unknown;
           };
           confirmedVideoUrl =
             typeof marker.videoUrl === "string" ? marker.videoUrl : null;
         } catch {
           // coercion-ok: marker key confirms cleanup when no video URL remains.
-          // Older markers establish cleanup only when no media URL remains.
         }
       }
       const cleanupNeeded =
@@ -659,13 +723,14 @@ export async function reapExpiredUploads(
           exec,
           sessionKey,
           ownerEmail,
+          orgId,
         );
         if (sessionState.present && !sessionState.session) {
           hostedCleanupFailed += 1;
           continue;
         }
         const uploadStatus = !videoUrl
-          ? await readUploadStateStatus(exec, id, ownerEmail)
+          ? await readUploadStateStatus(exec, id, ownerEmail, orgId)
           : null;
         if (
           !videoUrl &&
@@ -772,8 +837,6 @@ export async function reapExpiredUploads(
   if (expired.length > 0 && !dryRun) {
     const ids = expired.map((row) => row.id);
     const result = await exec.execute({
-      // A parked row (uploading with a reason) expired waiting for storage;
-      // everything else stopped sending data.
       sql: `UPDATE recordings
             SET status = 'failed',
                 failure_code = CASE
@@ -785,7 +848,7 @@ export async function reapExpiredUploads(
                 updated_at = $2
             WHERE status IN ('uploading', 'processing')
               AND upload_lease_expires_at < $3
-              AND id IN (${ids.map((_, i) => `$${i + 5}`).join(", ")})
+              AND id = ANY($5::text[])
             RETURNING id, owner_email, upload_attempt_id, recording_platform,
                       failure_code, storage_mode, video_url`,
       args: [
@@ -793,7 +856,7 @@ export async function reapExpiredUploads(
         nowIso,
         nowIso,
         WAITING_STORAGE_EXPIRED_REASON,
-        ...ids,
+        ids,
       ],
     });
 
@@ -842,6 +905,7 @@ export async function reapExpiredUploads(
         exec,
         sessionKey,
         ownerEmail,
+        reapedUpload.orgId,
       );
       if (sessionState.present && !sessionState.session) {
         resumableCleanupFailed += 1;
@@ -867,8 +931,11 @@ export async function reapExpiredUploads(
       if (reapedUpload?.storageMode !== "hosted") {
         await exec.execute({
           sql: `DELETE FROM application_state
-                WHERE LOWER(session_id) = LOWER($1) AND key = $2`,
-          args: [ownerEmail.trim(), sessionKey],
+                WHERE session_id = $1 AND key = $2`,
+          args: [
+            appStateSessionIdForUser(ownerEmail, reapedUpload.orgId),
+            sessionKey,
+          ],
         });
         continue;
       }
@@ -971,63 +1038,58 @@ export async function reapExpiredUploads(
     const stalePendingBefore = new Date(
       now - PENDING_MEETING_FINALIZATION_STALE_MS,
     ).toISOString();
-    const retryableMeetingFinalizations = await exec.execute({
-      sql: `SELECT DISTINCT r.id, r.owner_email
-            FROM recordings r
-            WHERE r.status IN ('ready', 'failed')
-              AND EXISTS (
-                SELECT 1
-                FROM clips_meetings m
-                JOIN recording_transcripts t ON t.recording_id = m.recording_id
-                WHERE m.recording_id = r.id
-                  AND m.owner_email = r.owner_email
-                  AND m.actual_end IS NOT NULL
-                  AND (
-                    m.transcript_status IN ('ready', 'failed')
-                    OR (
-                      m.transcript_status = 'pending'
-                      AND m.updated_at < $3
-                    )
-                  )
-                  AND m.summary_md = ''
-                  AND m.trashed_at IS NULL
-                  AND t.status = 'ready'
-                  AND BTRIM(t.full_text) <> ''
-              )
-              AND NOT EXISTS (
-                SELECT 1
-                FROM application_state retry_state
-                WHERE retry_state.session_id = LOWER(r.owner_email)
-                  AND retry_state.key = $1 || r.id
-                  AND (
-                    retry_state.value::jsonb ->> 'status' = 'exhausted'
-                    OR (
-                      retry_state.value::jsonb ->> 'status' = 'scheduled'
-                      AND (retry_state.value::jsonb ->> 'nextAttemptAt')::timestamptz > $2
-                    )
-                  )
-              )
-            ORDER BY r.id
-            LIMIT ${candidateLimit}`,
-      args: [
-        MEETING_FINALIZATION_RETRY_STATE_PREFIX,
-        nowIso,
-        stalePendingBefore,
-      ],
-    });
     const dispatchCandidates = new Map<string, Record<string, unknown>>();
-    for (const row of (retryableMeetingFinalizations.rows as Array<
-      Record<string, unknown>
-    >) ?? []) {
-      dispatchCandidates.set(String(row.id), row);
+    let afterId = "";
+    while (dispatchCandidates.size < candidateLimit) {
+      const batch = (
+        await exec.execute({
+          sql: `SELECT DISTINCT r.id, r.owner_email, r.org_id
+                FROM recordings r
+                WHERE r.status IN ('ready', 'failed')
+                  AND r.id > $2
+                  AND EXISTS (
+                    SELECT 1
+                    FROM clips_meetings m
+                    JOIN recording_transcripts t ON t.recording_id = m.recording_id
+                    WHERE m.recording_id = r.id
+                      AND m.owner_email = r.owner_email
+                      AND m.actual_end IS NOT NULL
+                      AND (
+                        m.transcript_status IN ('ready', 'failed')
+                        OR (
+                          m.transcript_status = 'pending'
+                          AND m.updated_at < $1
+                        )
+                      )
+                      AND m.summary_md = ''
+                      AND m.trashed_at IS NULL
+                      AND t.status = 'ready'
+                      AND BTRIM(t.full_text) <> ''
+                  )
+                ORDER BY r.id
+                LIMIT $3`,
+          args: [stalePendingBefore, afterId, MEETING_FINALIZATION_CANDIDATE_BATCH],
+        })
+      ).rows as Array<Record<string, unknown>>;
+      if (batch.length === 0) break;
+      const lastBatchRow = batch.reduce((_, row) => row);
+      afterId = String(lastBatchRow.id);
+      const backedOff = await backedOffMeetingFinalizationIds(exec, batch, now);
+      for (const row of batch) {
+        if (dispatchCandidates.size >= candidateLimit) break;
+        if (!backedOff.has(String(row.id))) {
+          dispatchCandidates.set(String(row.id), row);
+        }
+      }
+      if (batch.length < MEETING_FINALIZATION_CANDIDATE_BATCH) break;
     }
     const terminatedIds = terminatedRows.map((row) => String(row.id));
     const terminatedCandidateLimit = candidateLimit - dispatchCandidates.size;
     if (terminatedIds.length > 0 && terminatedCandidateLimit > 0) {
       const terminatedMeetingFinalizations = await exec.execute({
-        sql: `SELECT DISTINCT r.id, r.owner_email
+        sql: `SELECT DISTINCT r.id, r.owner_email, r.org_id
               FROM recordings r
-              WHERE r.id IN (${terminatedIds.map((_, index) => `$${index + 1}`).join(", ")})
+              WHERE r.id = ANY($1::text[])
                 AND EXISTS (
                   SELECT 1
                   FROM clips_meetings m
@@ -1038,8 +1100,8 @@ export async function reapExpiredUploads(
                     AND m.trashed_at IS NULL
                 )
               ORDER BY r.id
-              LIMIT ${terminatedCandidateLimit}`,
-        args: terminatedIds,
+              LIMIT $2`,
+        args: [terminatedIds, terminatedCandidateLimit],
       });
       for (const row of (terminatedMeetingFinalizations.rows as Array<
         Record<string, unknown>
@@ -1066,6 +1128,7 @@ export async function reapExpiredUploads(
           const claim = await claimMeetingFinalizationDispatch({
             recordingId,
             ownerEmail: row.owner_email,
+            orgId: typeof row.org_id === "string" ? row.org_id : null,
             now,
           });
           if (claim === "waiting" || claim === "already-exhausted") continue;

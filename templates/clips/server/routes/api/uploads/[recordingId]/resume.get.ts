@@ -34,6 +34,7 @@ import { isRetryableUploadInterruption } from "../../../../../shared/upload-inte
 import { getDb, schema } from "../../../../db/index.js";
 import { withoutFinalChunkOutcome } from "../../../../lib/final-chunk-claim.js";
 import { getUploadRecoveryPolicy } from "../../../../lib/recording-policy.js";
+import { recordingStateOrgId } from "../../../../lib/recording-state-org.js";
 import {
   listRecordingChunkKeys,
   recordingChunkIndexFromKey,
@@ -102,6 +103,7 @@ export default defineEventHandler(async (event: H3Event) => {
   } catch {
     throw createError({ statusCode: 401, message: "Unauthorized" });
   }
+  orgId = await recordingStateOrgId(recordingId, ownerEmail, orgId);
 
   const recoveryEnabled = await getUploadRecoveryPolicy(
     ownerEmail,
@@ -402,8 +404,12 @@ export default defineEventHandler(async (event: H3Event) => {
 
     const stored = new Set(
       (generationId
-        ? await listRecordingChunkKeys(ownerEmail, recordingId, generationId)
-        : await listRecordingChunkKeys(ownerEmail, recordingId)
+        ? await listRecordingChunkKeys(
+            { ownerEmail, orgId },
+            recordingId,
+            generationId,
+          )
+        : await listRecordingChunkKeys({ ownerEmail, orgId }, recordingId)
       )
         .map(recordingChunkIndexFromKey)
         .filter((index): index is number => index !== null),
@@ -420,8 +426,12 @@ export default defineEventHandler(async (event: H3Event) => {
       attemptId,
       ...(generationId ? { uploadGenerationId: generationId } : {}),
       bytesReceived: generationId
-        ? await sumRecordingChunkBytes(ownerEmail, recordingId, generationId)
-        : await sumRecordingChunkBytes(ownerEmail, recordingId),
+        ? await sumRecordingChunkBytes(
+            { ownerEmail, orgId },
+            recordingId,
+            generationId,
+          )
+        : await sumRecordingChunkBytes({ ownerEmail, orgId }, recordingId),
       nextChunkIndex,
     };
   });

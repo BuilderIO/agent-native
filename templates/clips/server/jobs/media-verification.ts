@@ -1,4 +1,7 @@
 import {
+  appStateCompareAndSet,
+  appStateGet,
+  appStateSessionIdForUser,
   compareAndSetManyAppState,
   readAppState,
 } from "@agent-native/core/application-state";
@@ -13,7 +16,6 @@ import {
   mediaVerificationMarkerMatchesUpload,
   parseMediaVerificationMarker,
 } from "../lib/media-verification-state.js";
-import { ownerEmailMatches } from "../lib/recordings.js";
 
 const SWEEP_INTERVAL_MS = 60_000;
 const DISPATCH_FALLBACK_GRACE_MS = 30_000;
@@ -81,13 +83,16 @@ export async function runMediaVerificationSweepOnce(): Promise<void> {
         .where(
           and(
             eq(schema.recordings.id, recordingId),
-            ownerEmailMatches(schema.recordings.ownerEmail, sessionId),
             eq(schema.recordings.status, "processing"),
             isNull(schema.recordings.trashedAt),
           ),
         )
         .limit(1);
       if (!recording) continue;
+      const recordingSessionId = appStateSessionIdForUser(
+        recording.ownerEmail,
+        recording.orgId,
+      );
       const uploadAttemptId = recording.uploadAttemptId ?? null;
       const uploadGenerationId = recording.uploadGenerationId ?? null;
       const hasAttemptIdentity = marker.uploadAttemptId !== undefined;
@@ -101,6 +106,37 @@ export async function runMediaVerificationSweepOnce(): Promise<void> {
             uploadGenerationId,
           ))
       ) {
+        continue;
+      }
+      if (sessionId !== recordingSessionId) {
+        if (sessionId.toLowerCase() === recording.ownerEmail.toLowerCase()) {
+          const markerValue = marker as unknown as Record<string, unknown>;
+          if (
+            await appStateCompareAndSet(
+              recordingSessionId,
+              key,
+              null,
+              markerValue,
+            )
+          ) {
+            await appStateCompareAndSet(sessionId, key, markerValue, null);
+          } else {
+            const current = parseMediaVerificationMarker(
+              await appStateGet(recordingSessionId, key),
+            );
+            if (
+              current &&
+              current.recordingId === recordingId &&
+              mediaVerificationMarkerMatchesUpload(
+                current,
+                uploadAttemptId,
+                uploadGenerationId,
+              )
+            ) {
+              await appStateCompareAndSet(sessionId, key, markerValue, null);
+            }
+          }
+        }
         continue;
       }
 

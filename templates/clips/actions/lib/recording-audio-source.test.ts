@@ -2,11 +2,12 @@ import { existsSync, readFileSync } from "node:fs";
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const mockReadAppState = vi.hoisted(() => vi.fn());
+const mockAppStateGet = vi.hoisted(() => vi.fn());
 const mockFetchS3ObjectByUrl = vi.hoisted(() => vi.fn());
 
-vi.mock("@agent-native/core/application-state", () => ({
-  readAppState: (...args: unknown[]) => mockReadAppState(...args),
+vi.mock("@agent-native/core/application-state", async (original) => ({
+  ...(await original<typeof import("@agent-native/core/application-state")>()),
+  appStateGet: (...args: unknown[]) => mockAppStateGet(...args),
 }));
 
 vi.mock("@agent-native/core/extensions/url-safety", () => ({
@@ -20,13 +21,34 @@ vi.mock("../../server/lib/s3-upload-provider.js", () => ({
 }));
 
 import {
+  appStateSessionIdForUser,
+} from "@agent-native/core/application-state";
+import {
   AudioOnlyExtractionError,
   type AudioExtractionInput,
 } from "./audio-only-transcription";
 import {
-  prepareRecordingTranscriptionAudio,
+  prepareRecordingTranscriptionAudio as prepareRecordingTranscriptionAudioWithScope,
   resolveRecordingMediaTarget,
 } from "./recording-audio-source";
+
+const prepareRecordingTranscriptionAudio = (
+  input: Omit<
+    Parameters<typeof prepareRecordingTranscriptionAudioWithScope>[0],
+    "ownerEmail" | "orgId"
+  > &
+    Partial<
+      Pick<
+        Parameters<typeof prepareRecordingTranscriptionAudioWithScope>[0],
+        "ownerEmail" | "orgId"
+      >
+    >,
+) =>
+  prepareRecordingTranscriptionAudioWithScope({
+    ownerEmail: "owner@example.com",
+    orgId: null,
+    ...input,
+  });
 
 const timeouts = { downloadMs: 1000, extractionMs: 2000 };
 
@@ -437,20 +459,25 @@ describe("prepareRecordingTranscriptionAudio", () => {
   });
 
   it("transcodes dev scratch uploads from their stashed bytes", async () => {
-    mockReadAppState.mockResolvedValue({
+    mockAppStateGet.mockResolvedValue({
       data: Buffer.from("stashed-bytes").toString("base64"),
     });
     const seen: SeenInput[] = [];
 
     await prepareRecordingTranscriptionAudio({
       recordingId: "rec-local",
+      ownerEmail: "owner@example.com",
+      orgId: "org-1",
       videoUrl: "/api/video/rec-local",
       timeouts,
       extractor: recordingExtractor(seen),
       fetchers: { app: unusedFetcher(), safe: unusedFetcher() },
     });
 
-    expect(mockReadAppState).toHaveBeenCalledWith("recording-blob-rec-local");
+    expect(mockAppStateGet).toHaveBeenCalledWith(
+      appStateSessionIdForUser("owner@example.com", "org-1"),
+      "recording-blob-rec-local",
+    );
     expect(seen[0].fileBytes).toBe("stashed-bytes");
   });
 });

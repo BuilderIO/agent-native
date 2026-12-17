@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { scopeAppStateSessionId } from "../application-state/session-id.js";
+
 const getSessionMock = vi.hoisted(() => vi.fn());
 const appStateGetMock = vi.hoisted(() => vi.fn());
 const appStatePutMock = vi.hoisted(() => vi.fn());
@@ -37,6 +39,9 @@ vi.mock("../application-state/store.js", () => ({
 
 vi.mock("../org/context.js", () => ({
   getOrgContext: (...args: any[]) => getOrgContextMock(...args),
+  getOrgScopeResolutionError: () => undefined,
+  hasForbiddenOrgScope: () => false,
+  hasOrgScopeResolutionUnavailable: () => false,
 }));
 
 vi.mock("../user-profile/store.js", () => ({
@@ -456,7 +461,7 @@ describe("onboarding plugin routes", () => {
       allComplete: true,
     });
     expect(appStateGetMock).toHaveBeenCalledWith(
-      "alice@example.com",
+      scopeAppStateSessionId("alice@example.com", "org-1"),
       "onboarding:dismissed",
     );
   });
@@ -509,7 +514,7 @@ describe("onboarding plugin routes", () => {
       profile: expect.objectContaining({ appId: expect.any(String) }),
     });
     expect(appStateGetMock).toHaveBeenCalledWith(
-      "alice@example.com",
+      scopeAppStateSessionId("alice@example.com", "org-1"),
       "onboarding:dismissed",
     );
   });
@@ -599,7 +604,7 @@ describe("onboarding plugin routes", () => {
     );
     expect(finish.body).toEqual({ ok: true });
     expect(appStatePutMock).toHaveBeenCalledWith(
-      "alice@example.com",
+      scopeAppStateSessionId("alice@example.com", "org-1"),
       FIRST_RUN_ONBOARDING_COMPLETED_KEY,
       { completed: true, at: expect.any(String) },
       { requestSource: "agent" },
@@ -704,7 +709,7 @@ describe("onboarding plugin routes", () => {
 
     expect(result.body).toEqual({ firstRun: false });
     expect(appStatePutMock).toHaveBeenCalledWith(
-      "alice@example.com",
+      scopeAppStateSessionId("alice@example.com", "org-1"),
       FIRST_RUN_ONBOARDING_COMPLETED_KEY,
       {
         completed: true,
