@@ -1841,6 +1841,7 @@ export const AgentKitAssistantChat = forwardRef<
   scopeRef.current = props.contextScope;
   isolateHistoryByScopeRef.current = props.isolateHistoryByScope;
   createTransportRef.current = props.createTransport;
+  const ownsBuiltInRuntime = !props.createTransport && !props.runtime;
   const autoContinueLabelRef = useRef("");
   autoContinueLabelRef.current = t("agentChat.status.resuming");
   const transport = useMemo(() => {
@@ -1950,6 +1951,7 @@ export const AgentKitAssistantChat = forwardRef<
       get scope() {
         return scopeRef.current;
       },
+      historyLimits: props.historyLimits,
     };
     const builtTransport = withSerializedThreadSnapshotPersistence(
       createAgentNativeAgentKitTransport({
@@ -2007,6 +2009,10 @@ export const AgentKitAssistantChat = forwardRef<
     props.createTransport,
     props.streamingUrl,
     props.tabId,
+    // Host-owned runtimes and transports ignore these limits.
+    ownsBuiltInRuntime ? props.historyLimits?.maxToolCalls : undefined,
+    ownsBuiltInRuntime ? props.historyLimits?.maxBytes : undefined,
+    ownsBuiltInRuntime ? props.historyLimits?.maxValueBytes : undefined,
     props.createTransport ? threadId : undefined,
   ]);
   const agentKitLoad =

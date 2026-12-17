@@ -5723,10 +5723,16 @@ describe("AgentKitAssistantChat host behavior", () => {
         selectedEffort: "low",
         contextScope: initialScope,
         streamingUrl: "https://stream.example.test/agent-chat",
+        historyLimits: { maxToolCalls: 8, maxBytes: 4096, maxValueBytes: 512 },
       }),
     );
     const transport = chatMocks.rootProps.transport;
     const runtimeOptions = chatMocks.runtimeOptions;
+    expect(runtimeOptions.historyLimits).toEqual({
+      maxToolCalls: 8,
+      maxBytes: 4096,
+      maxValueBytes: 512,
+    });
 
     await act(async () => {
       root.render(
@@ -5737,6 +5743,11 @@ describe("AgentKitAssistantChat host behavior", () => {
             selectedEffort: "high",
             contextScope: { type: "document", id: "doc-2" },
             streamingUrl: "https://stream.example.test/agent-chat",
+            historyLimits: {
+              maxToolCalls: 8,
+              maxBytes: 4096,
+              maxValueBytes: 512,
+            },
           })}
         />,
       );
@@ -5744,6 +5755,11 @@ describe("AgentKitAssistantChat host behavior", () => {
 
     expect(chatMocks.rootProps.transport).toBe(transport);
     expect(chatMocks.createRuntime).toHaveBeenCalledOnce();
+    expect(runtimeOptions.historyLimits).toEqual({
+      maxToolCalls: 8,
+      maxBytes: 4096,
+      maxValueBytes: 512,
+    });
     expect(runtimeOptions.model).toBe("model-2");
     expect(runtimeOptions.engine).toBe("engine-2");
     expect(runtimeOptions.effort).toBe("high");
@@ -5753,6 +5769,12 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(runtimeOptions.streamingUrl).toBe(
       "https://stream.example.test/agent-chat",
     );
+  });
+
+  it("leaves history limits to Core defaults when the host passes none", async () => {
+    await mount(baseProps());
+
+    expect(chatMocks.runtimeOptions.historyLimits).toBeUndefined();
   });
 
   it("keeps the managed AgentKit transport alive across restore retries and thread changes", async () => {
