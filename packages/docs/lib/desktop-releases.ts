@@ -206,76 +206,27 @@ async function findLatestDesktopRelease(
   return best;
 }
 
-export function parsePinnedDesktopReleaseTag(
-  assetName: string,
-  channel: DesktopReleaseChannel,
-): string | null {
-  const match =
-    channel === "nightly"
-      ? /(\d+\.\d+\.\d+-nightly(?:[.+-][A-Za-z0-9.-]+)?)/i.exec(assetName)
-      : /(\d+\.\d+\.\d+)-/.exec(assetName);
-  const version = match?.[1];
-  return version ? `v${version}` : null;
-}
+// The updater endpoint serves only the legacy com.agentnative.desktop app.
+// Current Agent-Native builds (com.agentnative.app) read their GitHub feed directly. Their
+// bundle cannot satisfy a legacy client's code requirement, so a legacy client is told
+// there is no update instead of being redirected to a download that can never install.
+const LEGACY_NO_UPDATE_VERSION = "0.0.1";
+const EMPTY_SHA512 =
+  "z4PhNX7vuL3xVChQ1m2AB9Yg5AULVxXcg/SpIdNs6c5H0NE8XYXysP+DGNKHfuwvY7kxvUdBeoGlODJ6+SfaPg==";
 
-const pinnedReleaseCache = new Map<string, GhRelease>();
-
-async function fetchReleaseByTag(tag: string): Promise<GhRelease | null> {
-  const cached = pinnedReleaseCache.get(tag);
-  if (cached) return cached;
-  const res = await fetch(
-    `${RELEASES_URL_BASE}/tags/${encodeURIComponent(tag)}`,
-    {
-      headers: {
-        accept: "application/vnd.github+json",
-        "user-agent": "agent-native-docs-download-page",
-      },
-      signal: AbortSignal.timeout(10_000),
-    },
-  );
-  if (res.status === 404) return null;
-  if (!res.ok) {
-    throw new UpstreamError(
-      res.status,
-      `Upstream release fetch failed (${res.status})`,
-    );
-  }
-  const release = (await res.json()) as GhRelease;
-  pinnedReleaseCache.set(tag, release);
-  return release;
-}
-
-export async function resolveDesktopUpdaterAssetUrl(
-  channel: DesktopReleaseChannel,
-  assetName: string,
-  legacyName?: string,
-): Promise<string | null> {
-  const manifest = await getDesktopDownloadManifest(channel);
-  const current =
-    manifest.assets.find((item) => item.name === assetName) ??
-    (legacyName
-      ? manifest.assets.find((item) => item.name === legacyName)
-      : undefined);
-  if (current) return current.url;
-
-  // The asset may be pinned to an older release than the latest manifest
-  // (an updater still referencing the release it was built from). Resolve
-  // that exact tagged release instead of 404ing, but only on an exact
-  // asset-name match in a release that belongs to this channel, so a
-  // missing architecture is never substituted with another one.
-  if (!isAgentNativeAsset(assetName)) return null;
-  const tag =
-    parsePinnedDesktopReleaseTag(assetName, channel) ??
-    (legacyName ? parsePinnedDesktopReleaseTag(legacyName, channel) : null);
-  if (!tag) return null;
-  const release = await fetchReleaseByTag(tag);
-  if (!release || !belongsToChannel(release, channel)) return null;
-  const pinned =
-    release.assets.find((item) => item.name === assetName) ??
-    (legacyName
-      ? release.assets.find((item) => item.name === legacyName)
-      : undefined);
-  return pinned?.browser_download_url ?? null;
+export function legacyNoUpdateManifest(): string {
+  const file = `Agent-Native-${LEGACY_NO_UPDATE_VERSION}-arm64.zip`;
+  return [
+    `version: ${LEGACY_NO_UPDATE_VERSION}`,
+    "files:",
+    `  - url: ${file}`,
+    `    sha512: ${EMPTY_SHA512}`,
+    "    size: 0",
+    `path: ${file}`,
+    `sha512: ${EMPTY_SHA512}`,
+    "releaseDate: '2020-01-01T00:00:00.000Z'",
+    "",
+  ].join("\n");
 }
 
 async function buildManifest(
@@ -364,5 +315,4 @@ export function getDesktopReleaseError(error: unknown): {
 export function resetDesktopDownloadManifestCacheForTests(): void {
   cache.clear();
   inFlight.clear();
-  pinnedReleaseCache.clear();
 }
