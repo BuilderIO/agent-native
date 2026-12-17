@@ -31,7 +31,20 @@ export default defineAction({
     "are broader than a single visual tweak (new features, pages, data model " +
     "changes, bug fixes) for designs backed by a running app container. For " +
     "small scoped visual edits on a specific screen/element, prefer " +
-    "queue-builder-edit + apply-builder-edits instead so edits can be batched.",
+    "queue-builder-edit + apply-builder-edits instead so edits can be batched. " +
+    "On a design with a fusionApp the app code lives in that Builder branch: " +
+    "make every app code change (styles, components, source copy, data, " +
+    "routes) here or through the queued-edit tools, with a precise prompt. It " +
+    "streams Builder's work into the chat and returns when the screens reload. " +
+    "When the canvas reports the app is waiting for its build prompt, call it " +
+    "with firstPrompt: true. One delegation per request, then report what " +
+    "changed. Never ask the user to connect Builder or copy a prompt. Pending " +
+    "live visual edits on such a design are app code changes too: pass the " +
+    "get-visual-edit-pending prompt here with visualEditRevision (the handoff " +
+    "clears when Builder finishes), never through localhost source tools or " +
+    "write consent. Canvas annotations (strokes and notes from Annotate) are " +
+    "the user describing app changes: work out what each mark asks for and " +
+    "send that change here; never edit or delete the strokes.",
   schema: z.object({
     designId: z.string().describe("Design project ID backed by a fusion app."),
     prompt: z

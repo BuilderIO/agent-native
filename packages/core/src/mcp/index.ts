@@ -59,6 +59,7 @@ export {
   MCP_SKILLS_EXTENSION_ID,
   buildSkill,
   getBuiltinMcpSkill,
+  withMcpSkillsPointer,
   type BuiltMcpSkill,
   type McpBuiltinSkillId,
   type McpSkillAuthContext,
