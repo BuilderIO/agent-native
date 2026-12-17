@@ -140,6 +140,38 @@ const frFR = {
       svgedit: "Dessinez des icônes et modifiez des SVG.",
       jspaint: "Peignez avec des pinceaux pixel classiques.",
       graphviz: "Visualisez des graphes DOT et exportez des diagrammes.",
+      memos: "Prenez des notes rapides dans un carnet privé.",
+      "open-webui":
+        "Discutez avec les modèles d'IA que vous connectez, dans un espace privé.",
+      zen: "Naviguez dans des espaces de travail avec onglets verticaux et vues scindées.",
+      syncthing:
+        "Gardez vos dossiers synchronisés avec vos autres appareils, en privé.",
+      openslide:
+        "Créez des présentations interactives en React et présentez depuis le même projet.",
+      brave:
+        "Bloquez les traqueurs et interrogez Leo sur la page que vous lisez.",
+      univer:
+        "Créez des feuilles de calcul et interrogez votre agent sur les cellules sélectionnées.",
+      mailspring:
+        "Lisez le courrier de plusieurs comptes dans une boîte de réception pensée pour le clavier.",
+      "code-server":
+        "Modifiez un projet local avec des extensions Open VSX et un profil privé.",
+      zed: "Modifiez du code dans un éditeur natif accéléré par GPU avec un profil isolé.",
+      ghostty: "Utilisez un terminal natif et rapide avec volets et onglets.",
+      openclaw: "Lancez un espace d'agent local privé avec une Control UI.",
+      markmap:
+        "Transformez des plans Markdown en cartes mentales interactives.",
+      worldmonitor:
+        "Parcourez un tableau de bord d'actualités public. Les réglages sont réinitialisés à la fermeture.",
+      openpencil:
+        "Transformez des fichiers Figma en mises en page modifiables et exportez du code React.",
+      sculta:
+        "Modélisez des pièces 3D pour le web et l'impression, puis exportez en .glb, .stl ou .step.",
+      comfyui: "Créez des workflows d'images à partir de nœuds.",
+      pixelorama:
+        "Dessinez du pixel art et animez des sprites image par image.",
+      opencut:
+        "Découpez des clips et organisez vidéo, audio et titres sur une timeline.",
     },
   },
   siteContent: {

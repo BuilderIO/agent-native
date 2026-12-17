@@ -17,7 +17,7 @@ import {
 import { featuredMods, mods, modIcon, modImage } from "./store-mods-data";
 
 describe("Store categories", () => {
-  it("keeps both coding apps in the first developer rows alongside featured apps", () => {
+  it("lists developer tools in the Desktop Store order", () => {
     expect(featuredApps.map((app) => app.id)).toEqual([
       "excalidraw",
       "photocraft",
@@ -32,7 +32,7 @@ describe("Store categories", () => {
       appsInGroup("develop")
         .slice(0, 2)
         .map((app) => app.id),
-    ).toEqual(["t3", "opencode"]);
+    ).toEqual(["code-server", "zed"]);
   });
   it("features every store section on the home page with distinct apps and artwork", () => {
     const shown = [...featuredApps, ...homeRows];
@@ -63,18 +63,7 @@ describe("Store categories", () => {
       ).toBeLessThanOrEqual(2);
     }
   });
-  it("keeps retired entries out of browsing while preserving detail URLs", () => {
-    for (const id of [
-      "marimo",
-      "readest",
-      "fontcraft",
-      "anicraft",
-      "stencilcraft",
-      "loopcraft",
-    ]) {
-      expect(apps.some((app) => app.id === id)).toBe(true);
-      expect(storeApps.some((app) => app.id === id)).toBe(false);
-    }
+  it("lists every catalog group once and keeps legacy apps in browsing", () => {
     const expected = appGroups.flatMap((group) => [...group.ids]);
     expect(new Set(expected).size).toEqual(expected.length);
     expect(storeApps.map((app) => app.id)).toEqual(expected);

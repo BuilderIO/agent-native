@@ -320,24 +320,3 @@ it("uses the selected mod for the link preview and ignores arbitrary query text"
     STORE_META.apps,
   );
 });
-
-it.each(["marimo", "readest"])(
-  "keeps retired %s links accessible without a Desktop action",
-  (id) => {
-    const retired = apps.find((app) => app.id === id);
-    if (!retired) throw new Error("Missing legacy listing");
-    render(
-      <MemoryRouter>
-        <AppDetail app={retired} />
-      </MemoryRouter>,
-    );
-    expect(document.querySelector('a[href^="agentnative-app:"]')).toBeNull();
-    expect(screen.queryByRole("link", { name: "store.download" })).toBeNull();
-    expect(
-      screen.getByRole("link", { name: "store.source" }).getAttribute("href"),
-    ).toBe(retired.source);
-    expect(
-      screen.getByRole("link", { name: "store.open" }).getAttribute("href"),
-    ).toBe(retired.url);
-  },
-);

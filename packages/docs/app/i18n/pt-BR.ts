@@ -137,6 +137,37 @@ const ptBR = {
       svgedit: "Desenhe ícones e edite SVG.",
       jspaint: "Pinte com pincéis clássicos de pixels.",
       graphviz: "Renderize grafos DOT e exporte diagramas.",
+      memos: "Faça anotações rápidas em um caderno privado.",
+      "open-webui":
+        "Converse com os modelos de IA que você conectar, em um espaço privado.",
+      zen: "Navegue em espaços de trabalho com abas verticais e visualizações divididas.",
+      syncthing:
+        "Mantenha suas pastas sincronizadas com seus outros dispositivos, de forma privada.",
+      openslide:
+        "Crie apresentações interativas em React e apresente a partir do mesmo projeto.",
+      brave:
+        "Bloqueie rastreadores e pergunte ao Leo sobre a página que você está lendo.",
+      univer:
+        "Crie planilhas e pergunte ao seu agente sobre as células selecionadas.",
+      mailspring:
+        "Leia e-mails de várias contas em uma caixa de entrada pensada para o teclado.",
+      "code-server":
+        "Edite um projeto local com extensões do Open VSX e um perfil privado.",
+      zed: "Edite código em um editor nativo com aceleração por GPU e um perfil isolado.",
+      ghostty: "Use um terminal nativo e rápido com divisões e abas.",
+      openclaw:
+        "Execute um espaço de agente local e privado com uma Control UI.",
+      markmap: "Transforme tópicos em Markdown em mapas mentais interativos.",
+      worldmonitor:
+        "Explore um painel público de notícias. As configurações são redefinidas ao fechar.",
+      openpencil:
+        "Transforme arquivos do Figma em layouts editáveis e exporte código React.",
+      sculta:
+        "Modele peças 3D para a web e a impressão e exporte em .glb, .stl ou .step.",
+      comfyui: "Crie fluxos de trabalho de imagens com nós.",
+      pixelorama: "Desenhe pixel art e anime sprites quadro a quadro.",
+      opencut:
+        "Corte clipes e organize vídeo, áudio e títulos em uma linha do tempo.",
     },
   },
   siteContent: {
