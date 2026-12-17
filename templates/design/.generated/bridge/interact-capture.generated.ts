@@ -2593,14 +2593,23 @@ export const interactCaptureBridgeScript: string = `"use strict";
       var root = document.documentElement;
       var body = document.body;
       var rootVisible = window.getComputedStyle(root).overflowY === "visible";
-      if (clipsOverflow(root) || rootVisible && clipsOverflow(body)) {
-        return window.innerHeight;
-      }
-      return Math.max(
+      var documentClipped = clipsOverflow(root) || rootVisible && clipsOverflow(body);
+      var height = documentClipped ? window.innerHeight : Math.max(
         window.innerHeight,
         root.scrollHeight,
         rootVisible ? body.scrollHeight : 0
       );
+      if (height === window.innerHeight) {
+        var hidden = 0;
+        body.querySelectorAll("*").forEach(function(el) {
+          var overflowY = window.getComputedStyle(el).overflowY;
+          if (overflowY === "auto" || overflowY === "scroll") {
+            hidden = Math.max(hidden, el.scrollHeight - el.clientHeight);
+          }
+        });
+        height += hidden;
+      }
+      return height;
     }
     function boxOf(el) {
       return el ? rectOf(el) : void 0;
@@ -2972,7 +2981,8 @@ export const interactCaptureBridgeScript: string = `"use strict";
             isVisualNode: function(el) {
               return !/^(script|style|template|noscript|link|meta|title)$/i.test(
                 el.tagName
-              ) && !isOverlay(el);
+              ) && !isOverlay(el) && // Sonner's toast region is app chrome, not a screen layer.
+              !el.matches('section[aria-label^="Notifications"][aria-live]');
             },
             nodeIdFor,
             decorateClone: withCodeLocations ? function(source, _clone, nodeId) {

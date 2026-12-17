@@ -51,7 +51,7 @@ const database = {
     "Pour changer une page, modifiez son fichier sur GitHub.",
   githubModeReview: "Relire avant de renvoyer les modifications",
   githubModeReviewHelp:
-    "Les pages se modifient ici, et chaque push est fusionné avec ces modifications.",
+    "Les pages se modifient ici. Le bot GitHub de Content propose ces modifications dans une pull request, et chaque push est fusionné avec elles.",
   githubModeBotNotInstalled:
     "Pour modifier ici, ce dépôt a besoin du bot GitHub de Content.",
   githubModeInstallBot: "Installer le bot sur GitHub",
@@ -218,7 +218,7 @@ const database = {
   sourceEditingGitHub:
     "Vous ne pouvez pas modifier ces pages ici. Modifiez-les sur GitHub.",
   sourceEditingGitHubReview:
-    "Vous pouvez modifier ces pages ici. Les modifications restent dans Content, et chaque push vers GitHub est fusionné avec elles.",
+    "Vous pouvez modifier ces pages ici. Si le bot GitHub de Content est installé sur ce dépôt, il propose ces modifications dans une pull request. Chaque push vers GitHub est fusionné avec elles.",
   sourceEditingNotion:
     "Vous ne pouvez pas modifier ici les détails venant de Notion. Modifiez-les dans Notion.",
   sourceEditingBuilderDetails:
@@ -872,7 +872,7 @@ const editor = {
     "Lecture seule. Cette page suit un fichier dans GitHub et se met à jour après chaque push.",
   githubSourceOpenFile: "Ouvrir dans GitHub",
   githubSourceReview:
-    "Cette page suit un fichier dans GitHub. Les modifications faites ici restent dans Content, et chaque push est fusionné avec elles.",
+    "Cette page suit un fichier dans GitHub. Si le bot GitHub de Content est installé sur le dépôt, il propose les modifications faites ici dans une pull request. Chaque push est fusionné avec ces modifications.",
   githubSourceConflict:
     "Un push vers GitHub a changé quelque chose qui avait aussi été modifié ici. Cette page a donc gardé ses modifications et ignoré cette version du fichier.",
   githubSourceUseFile: "Utiliser la version GitHub",
@@ -887,6 +887,16 @@ const editor = {
   githubSourceTryAgain: "Réessayer",
   githubSourceUseFileHeldAgain:
     "La page a été modifiée après votre demande : Content a gardé ces modifications et n’a pas utilisé la version GitHub.",
+  githubSourceReviewSends:
+    "Cette page suit un fichier dans GitHub. Les modifications faites ici vont dans une pull request, et chaque push est fusionné avec elles.",
+  githubWriteBackInPullRequest: "Dans la PR #{{number}}",
+  githubWriteBackWaiting: "Nouvelles modifications en attente",
+  githubWriteBackWaitingReason:
+    "Les nouvelles modifications de cette page attendent d’être envoyées à GitHub.",
+  githubWriteBackRefused: "Nouvelles modifications non envoyées",
+  githubWriteBackRefusedReason:
+    "Les nouvelles modifications de cette page ne peuvent pas être envoyées à GitHub.",
+  githubWriteBackLine: "Voir la ligne {{line}} du fichier.",
   syncedPageBuilder: "Cette page provient du modèle {{name}} dans Builder.",
   syncedPageBuilderReadOnly:
     "Les modifications faites ici ne sont pas envoyées à Builder.",
@@ -1101,6 +1111,8 @@ const editor = {
     imageAdded: "Image ajoutée",
     imagesAdded: "Images ajoutées",
     imageBroken: "L'image n'a pas pu être chargée",
+    audioBroken: "L'audio n'a pas pu être chargé",
+    videoBroken: "La vidéo n'a pas pu être chargée",
     imageCopied: "Image copiée.",
     imageDownloadStarted: "Le téléchargement de l'image a commencé.",
     imageLinkHint: "Fonctionne avec n'importe quelle image du Web",
@@ -1633,10 +1645,12 @@ const rawLiterals = {
   publicDocument: {
     chat: "Chat",
     freeAndOpenSource: "Gratuit et open source sur GitHub",
+    openToRead: "Ouvrez cette page dans Content pour la lire.",
     pagePath: "Chemin de la page",
     privateDescription:
       "Demandez au propriétaire de le partager avec votre compte ou votre espace de travail avant d’ouvrir ce lien.",
     privateTitle: "Ce document est privé",
+    restInContent: "Voici le début de la page. La suite est dans Content.",
     signIn: "Connexion",
     signUp: "S’inscrire",
     signUpFree: "Inscription gratuite",
@@ -1828,6 +1842,8 @@ const exactEnglish = {
       "Son texte a été modifié après son acceptation, elle reste donc acceptée. Rétablissez le texte vous-même.",
     suggestionUndoAcceptDecidedAgain:
       "Elle a été rouverte ou acceptée de nouveau depuis, elle reste donc telle quelle.",
+    suggestionRedoAcceptChanged:
+      "Elle a changé depuis l'annulation de son acceptation, elle reste donc telle quelle.",
     suggestionDecisionReverted:
       "Elle est de nouveau en attente. Tout ce que vous avez saisi depuis est conservé.",
     proposalDecisionReverted:

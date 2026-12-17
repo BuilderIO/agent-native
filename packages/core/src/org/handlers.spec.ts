@@ -639,6 +639,33 @@ describe("org handlers", () => {
     ).toBeLessThan(mockOffboardMember.mock.invocationCallOrder[0]);
   });
 
+  it("lets an admin finish a removal whose local cleanup failed", async () => {
+    mockExecute
+      .mockResolvedValueOnce({
+        rows: [{ role: "member", federation_removal_pending_at: 1 }],
+        rowsAffected: 0,
+      })
+      .mockResolvedValueOnce({
+        rows: [{ email: "successor@example.test" }],
+        rowsAffected: 0,
+      });
+    mockRevokeFederatedOrganizationMember.mockResolvedValue(true);
+
+    await expect(
+      removeMemberHandler(
+        makeEvent("/_agent-native/org/members/member@example.test", {
+          transferTo: "successor@example.test",
+        }),
+      ),
+    ).resolves.toEqual({ success: true });
+    expect(mockRevokeFederatedOrganizationMember).toHaveBeenCalled();
+    expect(mockOffboardMember).toHaveBeenCalledWith(
+      expect.anything(),
+      "member@example.test",
+      expect.objectContaining({ transferTo: "successor@example.test" }),
+    );
+  });
+
   it("does not remove a local member when federated revocation fails", async () => {
     mockExecute
       .mockResolvedValueOnce({

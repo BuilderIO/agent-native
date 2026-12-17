@@ -1,3 +1,4 @@
+import { captureTarget } from "@agent-native/core/design-harness";
 import {
   DEFAULT_LOCALE,
   type BuiltinLocaleCode,
@@ -10,7 +11,6 @@ import type {
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { splitAgentChatContextFromMessage } from "@agent-native/core/shared";
 
-import { captureTarget } from "../../shared/design-harness/verification.js";
 import {
   DESIGN_OUTPUT_ACTIONS,
   isAssetsImageTool,
@@ -29,6 +29,7 @@ const DESIGN_MUTATION_ACTIONS = new Set([
   "apply-source-edit",
   "apply-tweaks",
   "apply-visual-edit",
+  "build-frame-changes",
   "create-design",
   "create-design-from-template",
   "create-component",
@@ -279,6 +280,9 @@ function hasSuccessfulMutation(
       return parsed.completed === true && !parsed.error;
     }
     if (name === "apply-builder-edits") {
+      return typeof parsed.sentCount === "number" && parsed.sentCount > 0;
+    }
+    if (name === "build-frame-changes") {
       return typeof parsed.sentCount === "number" && parsed.sentCount > 0;
     }
 

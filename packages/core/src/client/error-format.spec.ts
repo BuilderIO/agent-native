@@ -51,6 +51,22 @@ function interpolate(
 }
 
 describe("formatChatErrorText", () => {
+  it.each([
+    "Daily credit limit reached. It resets at 2026-12-16T00:00:00.000Z.",
+    "This workspace's monthly credit limit is reached. It resets at 2027-01-01T00:00:00.000Z.",
+  ])(
+    "shows the Studio limit text, not the provider rate-limit text",
+    (message) => {
+      for (const code of [
+        "rate_limited",
+        "http_429",
+        "an_studio_limit_reached",
+      ]) {
+        expect(normalizeChatError(message, code).message).toBe(message);
+      }
+    },
+  );
+
   it.each(["call_app_action", "save-deck", "update-record"])(
     "keeps uncertain-write warnings readable for %s without losing diagnostics",
     (tool) => {
@@ -880,5 +896,15 @@ describe("run outcomes the browser reads from the server's record", () => {
         message,
       ).toMatch(/^localized:agentChat\.errorMessages\./);
     }
+  });
+});
+
+describe("AN Studio daily cap", () => {
+  it("shows the reset time instead of the provider rate-limit text", () => {
+    const raw =
+      "Daily credit limit reached. It resets at 2026-12-16T00:00:00.000Z.";
+    expect(normalizeChatError(raw, "an_studio_limit_reached").message).toBe(
+      raw,
+    );
   });
 });

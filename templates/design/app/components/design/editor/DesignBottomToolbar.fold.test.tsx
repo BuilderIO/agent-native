@@ -15,6 +15,7 @@ vi.mock("@agent-native/core/client/uploads", () => ({
 }));
 vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
+  useFormatters: () => ({ formatDate: () => "" }),
 }));
 vi.mock("@agent-native/core/client/agent-chat", () => ({
   requestAgentChatThreadOpen: vi.fn(),

@@ -1,5 +1,26 @@
 # @agent-native/design-system
 
+## 0.244.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.243.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.242.0
+
+### Patch Changes
+
+- e419d7f: Canvas selection outlines, dashed outlines and corner handles paint with box-shadows and masks sized by --\_chrome-line, and corner handles are square, so selection chrome stays crisp and exact at any canvas zoom.
+- Release all public npm packages with a patch version bump.
+- e419d7f: File panel page rows reserve the layer tree's disclosure column, so page icons and labels line up with layer rows.
+- e419d7f: A select trigger placed in the popover header title now hugs its contents instead of filling the row.
+
 ## 0.241.1
 
 ### Patch Changes

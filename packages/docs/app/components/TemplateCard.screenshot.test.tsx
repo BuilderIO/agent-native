@@ -73,14 +73,14 @@ describe("TemplateCard copy", () => {
 });
 
 describe("TemplateCard cutover", () => {
-  // oracle-change: Launch cards open on the hosted app or its workspace route.
+  // oracle-change: Launch cards send everyone to the desktop download page.
   it.each([
-    ["mail", "https://apps.agent-native.com/mail-2", "Mail"],
-    ["calendar", "https://apps.agent-native.com/calendar-2", "Calendar"],
-    ["content", "https://apps.agent-native.com/content-2", "Docs"],
-    ["team-chat", "https://apps.agent-native.com/chat", "Team Chat"],
-    ["design", "https://design.agent-native.com", "Design"],
-    ["clips", "https://clips.agent-native.com", "Clips"],
+    ["mail", "/download/", "Mail"],
+    ["calendar", "/download/", "Calendar"],
+    ["content", "/download/", "Docs"],
+    ["team-chat", "/download/", "Team Chat"],
+    ["design", "/download/", "Design"],
+    ["clips", "/download/", "Clips"],
   ] as const)(
     "uses the launch destination and screenshots for %s",
     (slug: LaunchAppSlug, href, name) => {

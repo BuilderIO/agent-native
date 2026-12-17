@@ -1291,6 +1291,9 @@ const messages = {
     clear: "フィルターをクリア",
   },
   libraryGrid: {
+    addToSpace: "スペースに追加",
+    addedToSpace: "スペースに{{count}}件追加しました",
+    addToSpaceFailed: "スペースに{{count}}件追加できませんでした",
     spaceRoot: "スペースのルート",
     libraryRoot: "ライブラリのルート",
     engagement: "エンゲージメント",
@@ -1514,6 +1517,7 @@ const messages = {
     transcript: "文字起こし",
     comment: "コメント",
     titleOrDescription: "タイトルまたは説明",
+    meaning: "意味が近い",
     matchAt: "動画内の {{time}} に一致",
   },
   organizationSwitcher: {

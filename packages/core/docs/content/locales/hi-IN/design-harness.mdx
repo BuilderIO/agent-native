@@ -1,0 +1,53 @@
+---
+title: "Design Harness"
+description: "`@agent-native/core/design-harness` से स्टाइल प्रीसेट, प्लानिंग स्कीमा, गाइड और पेज के भीतर रेंडर जाँच।"
+---
+
+# Design Harness
+
+`@agent-native/core/design-harness` में वे प्लानिंग और सत्यापन घटक हैं जिनका उपयोग Design ऐप स्क्रीन बनाने के लिए करता है: 63 स्टाइल प्रीसेट, ब्रीफ़ से स्टाइल चुनने वाला चयनकर्ता, विषय-आधारित गाइड, Diverge दिशा और पेज के भीतर चलने वाला रेंडर चेकर। HTML स्क्रीन लिखने वाला कोई भी एजेंट इसे इम्पोर्ट कर सकता है। एंट्री पॉइंट में केवल शुद्ध डेटा और फ़ंक्शन हैं, जिनकी एकमात्र निर्भरता `zod` है, इसलिए यह किसी भी Node सेवा या ब्राउज़र बंडल में डेटाबेस, सर्वर या action रनटाइम के बिना चलता है।
+
+## स्टाइल
+
+`listStyles()` हर प्रीसेट के लिए `{ id, name, composition }` लौटाता है। `getStyle(id)` प्रीसेट के डिफ़ॉल्ट और हर भूमिका के विकल्प लौटाता है। `getStyle(id, params)` किसी स्टाइल को CSS कस्टम प्रॉपर्टी में बदलता है। प्रीसेट के डिफ़ॉल्ट स्वीकार करने के लिए `{}` पास करें।
+
+```ts
+import { getStyle, listStyles } from "@agent-native/core/design-harness";
+
+listStyles().length; // 63
+const style = getStyle("signal-board", { palette: "cobalt" });
+style.tokens["--color-primary"]; // palette, font, radius and shadow tokens
+style.imagery; // image direction for the selected imagery role
+```
+
+`params`, `palette`, `typography`, `corners`, `depth` और `imagery` को ओवरराइड कर सकता है। अज्ञात स्टाइल ID, अज्ञात कुंजियाँ और हर भूमिका के विकल्पों से बाहर के मान त्रुटि फेंकते हैं, इसलिए बाहरी कॉलर का इनपुट मनमाना CSS इंजेक्ट नहीं कर सकता।
+
+## ब्रीफ़ से स्टाइल चुनना
+
+`chooseDesignStyle(visualIntent, guides)` किसी `visualIntent` (`layout`, `tone` और वैकल्पिक `colors`) को एक रिज़ॉल्व किए गए स्टाइल से जोड़ता है। `visualIntent` न होने पर गाइड लेआउट चुनते हैं। मॉडल से `visualIntent` माँगें और प्रीसेट चुनने का काम इस फ़ंक्शन पर छोड़ दें।
+
+## स्कीमा
+
+प्लानिंग और स्टाइल स्कीमा टूल के इनपुट या आउटपुट स्कीमा के रूप में उपयोग के लिए एक्सपोर्ट किए जाते हैं: `visualIntentSchema`, `guideIdSchema`, `styleIdSchema`, `styleParamsSchema`, `styleSummarySchema`, `styleOptionsSchema`, `resolvedStyleSchema`, `captureTarget`, `captureWidth`, `captureHeight`।
+
+## गाइड और Diverge
+
+`designGuides` हर `guideIdSchema` मान को उस विषय के संक्षिप्त मार्गदर्शन से जोड़ता है, जैसे `charts`, `mobile` या `interaction`। इस टेक्स्ट में किसी उत्पाद टूल का नाम नहीं है। जिस होस्ट के पास किसी प्रविष्टि के लिए अपने टूल हैं, जैसे Design का `edit` और `multi-screen` मार्गदर्शन, वह `designGuides` को स्प्रेड करके उन प्रविष्टियों को बदल सकता है।
+
+`experimentDirection(planningStep?)` एक निर्माण अनुरोध के लिए Diverge के निर्देश लौटाता है। `planningStep` वैकल्पिक टेक्स्ट है जो होस्ट की प्लानिंग कॉल का नाम बताता है और उस वाक्य से पहले जोड़ा जाता है जो उसके `direction` और `outline` को भरता है।
+
+## रेंडर जाँच
+
+`collectPageDiagnostics(targetNodeIds)` रेंडर किए गए पेज में चलता है और कटे हुए टेक्स्ट, क्षैतिज और कंटेनर ओवरफ़्लो, कम कंट्रास्ट वाले टेक्स्ट, टूटी हुई इमेज, शून्य आकार वाले या स्क्रीन से बाहर के टेक्स्ट और हर लक्ष्य की सीमाओं की रिपोर्ट देता है। लक्ष्य `data-agent-native-node-id` या `id` से रिज़ॉल्व होते हैं। फ़ंक्शन को सीधे Playwright या Puppeteer के `page.evaluate` में पास करें, जो उसे पेज में सीरियलाइज़ कर देता है:
+
+```ts
+import { collectPageDiagnostics } from "@agent-native/core/design-harness";
+
+const diagnostics = await page.evaluate(collectPageDiagnostics, ["hero"]);
+```
+
+कंट्रास्ट उन रंगों पर मापा जाता है जिन्हें पेज वास्तव में पेंट करता है: पारभासी रंग, CSS `opacity` और कोई भी CSS कलर स्पेस पूर्वज एलिमेंट की श्रृंखला के साथ कंपोज़िट किए जाते हैं। जिस टेक्स्ट का कंट्रास्ट मापा नहीं जा सकता, क्योंकि उसके पीछे से बैकग्राउंड इमेज या ग्रेडिएंट दिखता है या कोई रंग रिज़ॉल्व नहीं हो पाता, उसे पास नहीं माना जाता, बल्कि `unmeasuredContrastText` में `background-image` या `unresolved-color` वाले `reason` के साथ सूचीबद्ध किया जाता है।
+
+जो बंडलर esbuild के `keepNames` से फ़ंक्शन के नाम बनाए रखते हैं (उदाहरण के लिए `tsx`), वे सीरियलाइज़ किए गए सोर्स में `__name()` कॉल जोड़ देते हैं। मूल्यांकन से पहले पेज में `globalThis.__name ??= (fn) => fn` परिभाषित करें, उदाहरण के लिए `page.addInitScript` के साथ।
+
+`verificationTarget(fileId, width, height, breakpoints, fixed)` स्क्रीनशॉट की सीमाओं के भीतर कैप्चर की चौड़ाई और ऊँचाई सुझाता है। कैनवास इन सीमाओं से बाहर होने पर यह `manualReview` नोट लौटाता है।

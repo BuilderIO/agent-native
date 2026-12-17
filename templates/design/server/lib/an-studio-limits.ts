@@ -1,9 +1,15 @@
 import { fail } from "@agent-native/core/action";
 import {
   defineAppConfigSection,
+  getAnStudioKey,
   getBuilderBranchStatus,
+  getBuilderCreditUsage,
 } from "@agent-native/core/server";
-import { getRequestUserEmail } from "@agent-native/core/server/request-context";
+import {
+  getRequestContext,
+  getRequestUserEmail,
+  runWithRequestContext,
+} from "@agent-native/core/server/request-context";
 import { and, count, eq, like, sql } from "drizzle-orm";
 import { z } from "zod";
 
@@ -21,7 +27,7 @@ export const anStudioLimitsConfigSchema = z.object({
     .default(15)
     .meta({
       env: ["DESIGN_AN_STUDIO_DAILY_CREDITS"],
-      doc: "Credits an app owner can spend on AN Studio runs per UTC day.",
+      doc: "Credits an app owner can spend on AN Studio runs per UTC day, unless their Builder plan allows more.",
     }),
   appsPerOwner: z
     .number()
@@ -82,6 +88,31 @@ function limitReached(
   });
 }
 
+// Chat runs carry the chatting user's login, not the owner's, so the owner's
+// Studio key is scoped in here to match app runs.
+async function planAllowsMore(
+  owner: LimitOwner,
+  spentToday: number,
+): Promise<boolean> {
+  try {
+    const context = getRequestContext();
+    const usage = context?.anStudio
+      ? await getBuilderCreditUsage()
+      : await runWithRequestContext(
+          { ...context, anStudio: { owner, ...(await getAnStudioKey(owner)) } },
+          getBuilderCreditUsage,
+        );
+    const quota = usage?.quota;
+    if (!quota) return false;
+    return quota.period === "daily"
+      ? spentToday < quota.limit
+      : quota.remaining > 0;
+  } catch {
+    // coercion-ok: a failed plan lookup falls back to the env cap by design
+    return false;
+  }
+}
+
 export async function assertWithinCreditLimits(
   owner: LimitOwner,
   { db = getDb(), now = new Date() }: { db?: Db; now?: Date } = {},
@@ -104,7 +135,10 @@ export async function assertWithinCreditLimits(
         ),
       ),
   );
-  if (Number(today) >= limits.dailyCreditsPerOwner) {
+  if (
+    Number(today) >= limits.dailyCreditsPerOwner &&
+    !(await planAllowsMore(owner, Number(today)))
+  ) {
     const resetsAt = new Date(`${day}T00:00:00Z`);
     resetsAt.setUTCDate(resetsAt.getUTCDate() + 1);
     limitReached(

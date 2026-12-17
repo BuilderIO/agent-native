@@ -693,6 +693,23 @@ export function useEditorModes({
     },
     [openAppFrameInInteract],
   );
+  const copyLiveFrame = useCallback(() => {
+    if (!appScreenId) return;
+    setPendingRefreshFrameId(appScreenId);
+    navigateInteractToScreen(appScreenId);
+  }, [appScreenId, navigateInteractToScreen]);
+  const editLiveFrame = useCallback(() => {
+    toast.add({
+      id: "live-frame-locked",
+      title: t("designEditor.liveFrame.locked"),
+      actionProps: canEditDesign
+        ? {
+            children: t("designEditor.liveFrame.makeCopy"),
+            onClick: copyLiveFrame,
+          }
+        : undefined,
+    });
+  }, [canEditDesign, copyLiveFrame, t]);
   const capturedFrames = useMemo(
     () =>
       interactLocationEnabled
@@ -736,15 +753,51 @@ export function useEditorModes({
     { designId: id ?? "" },
     { enabled: Boolean(id) && capturedFrames.length > 0 },
   );
-  const pageFrameBuild = useActionQuery(
-    "read-build-batch",
-    { designId: id ?? "", frameId: capturedFrameAtPage ?? "" },
-    {
-      enabled: Boolean(id) && Boolean(capturedFrameAtPage),
-      refetchInterval: (query) => (query.state.data?.running ? 2000 : false),
-    },
-  );
   const designBuild = useDesignBuildBatch(id ?? "", anStudioEnabled);
+  const wasBuilding = useRef(false);
+  const seenBatchId = useRef<string | null | undefined>(undefined);
+  useEffect(() => {
+    if (designBuild.batchId === undefined) return;
+    const previousBatchId = seenBatchId.current;
+    seenBatchId.current = designBuild.batchId;
+    // A short build can start and finish between two polls, so a new settled batch counts too.
+    const newBatch =
+      previousBatchId !== undefined &&
+      Boolean(designBuild.batchId) &&
+      designBuild.batchId !== previousBatchId;
+    const finished = !designBuild.running && (wasBuilding.current || newBatch);
+    wasBuilding.current = designBuild.running;
+    if (!finished) return;
+    if (designBuild.changes?.some((row) => row.status === "error")) {
+      toast.add({
+        id: "build-failed",
+        type: "error",
+        title: t("fusionApp.banner.buildFailed"),
+      });
+    }
+    const landed = new Set(
+      designBuild.changes
+        ?.filter((row) => row.status === "sent" || row.status === "landed")
+        .map((row) => row.frameId),
+    );
+    for (const frame of capturedFrames) {
+      if (!landed.has(frame.id)) continue;
+      toast.add({
+        id: `built-${frame.id}`,
+        type: "success",
+        title: t("designEditor.liveFrame.built", {
+          name: frame.name,
+          route: frame.route,
+        }),
+      });
+    }
+  }, [
+    designBuild.running,
+    designBuild.batchId,
+    designBuild.changes,
+    capturedFrames,
+    t,
+  ]);
   const appFrameLabels = useMemo(
     () =>
       Object.fromEntries(
@@ -752,49 +805,35 @@ export function useEditorModes({
           frame.id,
           {
             page: frame.page,
-            badge:
-              frameStatus.isError ||
-              (frameStatus.data?.truncated &&
-                !(frame.id in frameStatus.data.frames))
-                ? ("status-unknown" as const)
-                : designBuild.frameBadge[frame.id]
-                  ? designBuild.frameBadge[frame.id]
-                  : frameStatus.data?.frames[frame.id]?.codeChanged
-                    ? ("code-changed" as const)
-                    : frameStatus.data?.frames[frame.id]?.statusUnknown
-                      ? ("status-unknown" as const)
-                      : undefined,
+            stale: Boolean(frameStatus.data?.frames[frame.id]?.codeChanged),
           },
         ]),
       ),
-    [
-      capturedFrames,
-      frameStatus.isError,
-      frameStatus.data,
-      designBuild.frameBadge,
-    ],
+    [capturedFrames, frameStatus.data],
   );
   const appFrameRefresh = useMemo(() => {
-    const frame = capturedFrames.find(
+    const atPage = capturedFrames.find(
       (captured) => captured.id === capturedFrameAtPage,
     );
+    // Several copies can share a page; refresh the one that was asked for.
+    const pending = capturedFrames.find(
+      (captured) => captured.id === pendingRefreshFrameId,
+    );
+    const frame =
+      pending && atPage && pending.page === atPage.page ? pending : atPage;
     const scope = frame ? appFrameScope(screenMetadata[frame.id]) : null;
     if (!frame || (scope !== "page" && scope !== "viewport")) return null;
-    const batch = pageFrameBuild.data?.batch;
-    const running = pageFrameBuild.data?.running ?? false;
     return {
       id: frame.id,
       name: frame.name,
       mode: scope === "page" ? ("page" as const) : ("visible" as const),
       route: frame.route,
-      buildRunning: running,
-      ...(batch && !running ? { buildBatchId: batch.batchId } : {}),
     };
   }, [
     capturedFrameAtPage,
     capturedFrames,
+    pendingRefreshFrameId,
     screenMetadata,
-    pageFrameBuild.data,
   ]);
   const requestDarkStyles = useCallback(() => {
     runRequestDarkStyles({
@@ -1577,10 +1616,14 @@ export function useEditorModes({
     refreshAppFrame,
     pendingRefreshFrameId,
     clearPendingRefreshFrame,
+    copyLiveFrame,
+    editLiveFrame,
+    liveBuilding: designBuild.running,
     appFrameRefresh,
     appFrameLabels,
     capturedFrames,
-    appScreenId,
+    // The live-frame lock is a studio behavior; other fusion designs keep drill-in.
+    appScreenId: interactLocationEnabled ? appScreenId : null,
     suppressOverviewPopForExplicitZoomRef,
     handleModeChange,
     handleOverviewFrameAction,

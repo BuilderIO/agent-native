@@ -35,7 +35,9 @@ invent it.
 This feature is gated by the `full-app-building` lab (a host such as Builder
 can turn it on for its users). Trust that the fusion actions are unavailable
 or erroring when it is off, and tell the user full app building isn't
-enabled yet instead of attempting the actions.
+enabled yet instead of attempting the actions. `sync-builder-app` is the
+exception: with the lab off it only wakes the container and returns status
+`unknown`, which is not a build result.
 
 When a design already has a `fusionApp`, every app code change goes to its
 branch through `send-builder-message` (or `apply-builder-edits` for queued
@@ -73,20 +75,30 @@ asks for a full/real app.
    `{designId, firstPrompt: true}`, which sends the saved prompt and streams
    Builder's work into the chat. Call
    `sync-builder-app` `{designId, paths?}` at most once per turn (e.g. when
-   the user asks about it); once `ready`, it updates `previewUrl` and upserts
+   the user asks about it); once `ready`, it updates the app's preview URL (never returned or shared) and upserts
    URL-backed screens (default path `"/"` when `paths` is omitted).
 4. **Screens appear as URL-backed artboards** in the overview canvas, same
-   as localhost screens: iframe of `previewUrl` + route, not copied HTML.
+   as localhost screens: iframe of the preview URL + route, not copied HTML.
 5. **Iterate** using the editing rules below, then push and publish when
    ready.
 
 ## Editing Rules — the critical distinction
 
-Fusion screens are NOT inline HTML files. **Never** edit a fusion screen's
-markup directly and never use `generate-design`, `edit-design`, or
-`apply-visual-edit` on it — those tools rewrite inline `design_files` rows,
-which fusion screens don't have. Writing to the wrong layer silently does
-nothing to the running app.
+Fusion screens are NOT inline HTML files. Only a captured frame (below) takes
+`edit-design`, and it edits that frame, not the app. Never use
+`generate-design` or `apply-visual-edit` on a fusion screen. Writing to the
+wrong layer silently does nothing to the running app.
+
+Which side an edit goes to:
+
+- A change the user asks for on a captured frame stays on that frame: `edit-design`
+  with the frame's `fileId`.
+- A request about the app itself (behavior, code, data) goes to code via
+  `send-builder-message` or `queue-builder-edit`.
+- Syncs happen only when the user asks. Frame to code is `build-frame-changes`;
+  code to frame is a refresh of the frame.
+- When you sync, report what you decided and why. When in doubt, keep the
+  user's frame edits.
 
 Instead:
 
@@ -117,7 +129,7 @@ screen to see it land.
 
 ## Adding More Routes As Screens
 
-Once `previewUrl` is known (after `sync-builder-app` reports `ready`), use
+Once the preview URL is set (after `sync-builder-app` reports `ready`), use
 **`add-builder-screens`** `{designId, paths, width?, height?}` to place
 additional routes as screens on the overview canvas — the fusion equivalent
 of `add-localhost-screens`.
@@ -155,23 +167,45 @@ taken there keeps the state name.
 `read-app-frame-status` `{designId}` lists the captured frames that show
 `Code changed`: an agent run since the capture changed a file behind the
 frame, a shared style or config file, or used tools whose files can't be
-listed. A capture needs the live page, so you can't refresh a frame yourself;
-tell the user to click the frame's `Code changed` badge, which opens the app
-at that page, then choose `Refresh` under Capture.
+listed. Refreshing such a copy captures a new copy from the running app and
+keeps the old copy, with its unbuilt edits, next to it, except right after
+the copy's own Build (see the leans below).
+
+### Live Frame And Copies
+
+Each route has one live frame: the running app. It can't be edited. When the
+user asks to change the live frame, make a copy first with
+`capture-screen-to-canvas`, then edit the copy with `edit-design`. Copies never
+update on their own.
 
 ### Building Edits Made On Captured Frames
 
-Edits on a captured frame stay pending until they are built.
-`build-frame-changes` `{designId}` sends them to the app's agent in one run and
-returns the files the run changed (`null` means unknown, not none). One Build
-runs at a time per design. A change then counts as landed or missed only after
-the user refreshes its frame (Refresh under Capture): `read-build-batch`
-`{designId}` shows each change as sent (waiting for that refresh), landed or
-missed. Missed changes are put back on the refreshed frame locally, as pending
-edits with no agent run, to Build again or dismiss; a missed `add` is listed
-as missed but not restored. A change counts as landed only when the refreshed
-capture shows its inline value or text, so a style the app's agent wrote as a
-class reads as missed.
+Frame edits stay on the frame until the user asks to build them. The user
+asks from the selection composer: the message carries the copies' `frameIds`.
+When a copy shows `Code changed`, the composer holds the send until the user
+picks: building on the latest app sends it as usual; refreshing the copy first
+drops it from the message. Build is per frame: `build-frame-changes` `{designId, frameIds}` sends that frame's unbuilt
+edits to the app's agent in one run and returns the files the run changed
+(`null` means unknown, not none). One Build runs at a time per design.
+`read-build-batch` `{designId}` shows each change as unconfirmed, sent
+(waiting for a refresh), landed or missed. While a Build runs, its changes
+are unconfirmed: they stay on the frame marked building but can't be built
+again until the run ends. A change counts as landed only when the refreshed
+capture shows its inline value or text. Missed changes, and changes from a run
+that timed out or couldn't be confirmed, stay on the frame as unbuilt edits.
+A timed-out run may still be applying them, so check the running app before
+building them again; build again only what it doesn't show.
+
+By default, a sync follows these leans:
+
+- Code to frame: the refresh that follows a copy's own Build replaces that
+  copy in place with the code's version and puts its unbuilt edits back on
+  top, even though the copy shows `Code changed`. Any other refresh of a copy
+  that shows `Code changed` makes a new copy and keeps the old one next to it.
+- Frame to code: the frame wins for what the user edited; code wins
+  elsewhere.
+
+A skill may override these leans. Always report each decision to the user.
 
 ### Drafts
 

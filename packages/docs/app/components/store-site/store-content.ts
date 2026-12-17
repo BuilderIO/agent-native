@@ -7,7 +7,94 @@ export type App = {
   version?: string;
   icon: string;
 };
+export const firstPartyNames = {
+  mail: "Agent-Native Mail",
+  calendar: "Agent-Native Calendar",
+  chat: "Agent-Native Team Chat",
+  meetings: "Agent-Native Meetings",
+  tasks: "Agent-Native Tasks",
+  merge: "Agent-Native Merge",
+  docs: "Agent-Native Docs",
+  content: "Agent-Native Content",
+  design: "Agent-Native Design",
+} as const;
+
 export const apps: App[] = [
+  {
+    id: "t3",
+    name: "T3 Code", // i18n-ignore: upstream product name
+    category: "Development",
+    source: "https://github.com/pingdotgg/t3code",
+    url: "",
+    icon: "t3.png",
+  },
+  {
+    id: "opencode",
+    name: "OpenCode", // i18n-ignore: upstream product name
+    category: "Development",
+    source: "https://github.com/anomalyco/opencode",
+    url: "",
+    icon: "opencode.png",
+  },
+  {
+    id: "mail",
+    name: firstPartyNames.mail,
+    category: "Communication",
+    source:
+      "https://github.com/BuilderIO/agent-native/tree/main/templates/mail",
+    url: "/apps/mail",
+    icon: "app-mail.png",
+  },
+  {
+    id: "calendar",
+    name: firstPartyNames.calendar,
+    category: "Communication",
+    source:
+      "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar",
+    url: "/apps/calendar",
+    icon: "app-calendar.png",
+  },
+  {
+    id: "chat",
+    name: firstPartyNames.chat,
+    category: "Communication",
+    source:
+      "https://github.com/BuilderIO/agent-native/tree/main/templates/chat",
+    url: "/apps/chat",
+    icon: "app-team-chat.png",
+  },
+  {
+    id: "super-productivity",
+    name: "Super Productivity", // i18n-ignore: upstream product name
+    category: "Productivity",
+    source: "https://github.com/super-productivity/super-productivity",
+    url: "https://app.super-productivity.com/",
+    icon: "super-productivity.png",
+  },
+  {
+    id: "readest",
+    name: "Readest",
+    category: "Reading",
+    source: "https://github.com/readest/readest",
+    url: "https://web.readest.com/",
+    icon: "readest.png",
+  },
+  {
+    id: "marimo",
+    name: "marimo",
+    category: "Data",
+    source: "https://github.com/marimo-team/marimo",
+    url: "https://marimo.app/",
+    icon: "marimo.png",
+  },
+  {
+    id: "drawdb",
+    name: "drawDB",
+    category: "Development",
+    source: "https://github.com/drawdb-io/drawdb",
+    url: "https://www.drawdb.app/editor",
+    icon: "drawdb.png",
+  },
   {
     id: "figcraft",
     name: "FigCraft",
@@ -119,7 +206,7 @@ export const apps: App[] = [
   {
     id: "gridcraft",
     name: "GridCraft",
-    category: "Productivity",
+    category: "Data",
     source: "https://github.com/storytold/gridcraft",
     url: "",
     version: "0.20.0",
@@ -164,19 +251,11 @@ export const apps: App[] = [
   {
     id: "mailcraft",
     name: "MailCraft",
-    category: "Productivity",
+    category: "Communication",
     source: "https://github.com/UCSLabs/mailcraft",
     url: "",
     version: "0.17.1",
     icon: "mailcraft.png",
-  },
-  {
-    id: "artcraft",
-    name: "ArtCraft",
-    category: "Video",
-    source: "https://github.com/storytold/artcraft",
-    url: "https://app.getartcraft.com/",
-    icon: "artcraft.svg",
   },
   {
     id: "anicraft",
@@ -209,14 +288,6 @@ export const apps: App[] = [
     source: "https://github.com/storytold/stencilcraft",
     url: "",
     icon: "stencilcraft.png",
-  },
-  {
-    id: "t3",
-    name: "T3 Code", // i18n-ignore: upstream product name
-    category: "Development",
-    source: "https://github.com/pingdotgg/t3code",
-    url: "",
-    icon: "t3.svg",
   },
   {
     id: "excalidraw",
@@ -283,3 +354,144 @@ export const apps: App[] = [
     icon: "graphviz.svg",
   },
 ];
+
+// Pixel size of each app's screenshots under /store-preview/apps, so every
+// image can reserve its space before it loads. Apps without an entry have no
+// screenshot. Apps listed in `extraShots` also ship an `{id}-2.webp`.
+const shotSizes: Partial<Record<string, readonly [number, number]>> = {
+  mail: [960, 600],
+  calendar: [960, 600],
+  chat: [720, 450],
+  "super-productivity": [1440, 930],
+  readest: [1440, 930],
+  marimo: [1440, 930],
+  drawdb: [1918, 911],
+  figcraft: [1280, 800],
+  photocraft: [2400, 1500],
+  vectorcraft: [2240, 1400],
+  filmcraft: [1280, 800],
+  lightcraft: [1280, 800],
+  pdfcraft: [1600, 1000],
+  effectcraft: [1280, 800],
+  designcraft: [1280, 800],
+  wordcraft: [1280, 800],
+  soundcraft: [2400, 1500],
+  deckcraft: [1600, 1000],
+  cadcraft: [1600, 1000],
+  gridcraft: [2000, 1250],
+  texturecraft: [1600, 1000],
+  materialcraft: [1600, 960],
+  notecraft: [1440, 900],
+  mailcraft: [2880, 1800],
+  anicraft: [1600, 940],
+  fontcraft: [2360, 1584],
+  loopcraft: [1920, 1080],
+  stencilcraft: [1120, 760],
+  opencode: [2880, 1800],
+  t3: [2200, 1708],
+  excalidraw: [2040, 1275],
+  mermaid: [2880, 1800],
+  jsoncrack: [2880, 1800],
+  stackedit: [2880, 1800],
+  svgedit: [2560, 1600],
+  jspaint: [888, 555],
+  graphviz: [2880, 1800],
+};
+const extraShots = new Set([
+  "t3",
+  "opencode",
+  "excalidraw",
+  "photocraft",
+  "figcraft",
+]);
+
+export type Screenshot = { src: string; width: number; height: number };
+
+export function appScreenshots(app: App): Screenshot[] {
+  const size = shotSizes[app.id];
+  if (!size) return [];
+  const [width, height] = size;
+  const suffixes = extraShots.has(app.id) ? ["", "-2"] : [""];
+  return suffixes.map((suffix) => ({
+    src: `/store-preview/apps/${app.id}${suffix}.webp`,
+    width,
+    height,
+  }));
+}
+
+// Store sections, grouped by the categories above. Every app lands in one.
+export const appGroups = [
+  { id: "communication", categories: ["Communication"] },
+  { id: "productivity", categories: ["Productivity", "Writing", "Reading"] },
+  { id: "develop", categories: ["Development", "Diagrams"] },
+  { id: "data", categories: ["Data"] },
+  {
+    id: "creative",
+    categories: ["Design", "Photography", "Video", "Audio", "3D", "Drawing"],
+  },
+] as const;
+
+export type AppGroupId = (typeof appGroups)[number]["id"];
+
+export function appsInGroup(id: AppGroupId, list: readonly App[] = apps) {
+  return mixApps(list.filter((app) => groupForApp(app) === id));
+}
+
+export function mixApps(matching: readonly App[]) {
+  const craft = matching.filter((app) => app.id.endsWith("craft"));
+  const others = matching.filter((app) => !app.id.endsWith("craft"));
+  const mixed: App[] = [];
+  for (let i = 0; i < Math.max(craft.length, others.length); i++) {
+    const first = craft.at(i);
+    const second = others.at(i);
+    if (first) mixed.push(first);
+    if (second) mixed.push(second);
+  }
+  return mixed;
+}
+
+function appsById(ids: readonly string[]) {
+  return ids.flatMap((id) => apps.find((app) => app.id === id) ?? []);
+}
+
+export const featuredApps = appsById(["excalidraw", "t3", "figcraft"]);
+export const morePicks = appsById(["super-productivity", "drawdb", "marimo"]);
+export const categoryPromos = {
+  develop: appsById(["t3", "opencode", "drawdb"]),
+  creative: appsById(["figcraft", "excalidraw", "photocraft"]),
+};
+export const homeRows = appsById([
+  "calendar",
+  "mail",
+  "readest",
+  "chat",
+  "stackedit",
+  "photocraft",
+]);
+
+export function groupForApp(app: App) {
+  return appGroups.find((group) =>
+    group.categories.some((category) => category === app.category),
+  )?.id;
+}
+
+export function relatedApps(app: App) {
+  const group = groupForApp(app);
+  const picks = [...featuredApps, ...morePicks, ...homeRows];
+  const sibling = [...picks, ...apps].find(
+    (candidate) =>
+      candidate.id !== app.id &&
+      groupForApp(candidate) === group &&
+      appScreenshots(candidate).length > 0,
+  );
+  const related = sibling ? [sibling] : [];
+  const seen = new Set([group]);
+  for (const pick of picks) {
+    const category = groupForApp(pick);
+    if (seen.has(category)) continue;
+    seen.add(category);
+    related.push(pick);
+    if (related.length === 3) break;
+  }
+  return related;
+}

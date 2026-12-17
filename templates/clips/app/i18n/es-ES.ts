@@ -1321,6 +1321,10 @@ const messages = {
     clear: "Borrar filtros",
   },
   libraryGrid: {
+    addToSpace: "Añadir a un espacio",
+    addedToSpace: "Grabaciones añadidas al espacio ({{count}})",
+    addToSpaceFailed:
+      "Grabaciones que no se pudieron añadir al espacio ({{count}})",
     spaceRoot: "Raíz del espacio",
     libraryRoot: "Raíz de la biblioteca",
     engagement: "Interacción",
@@ -1546,6 +1550,7 @@ const messages = {
     transcript: "Transcripción",
     comment: "Comentario",
     titleOrDescription: "Título o descripción",
+    meaning: "Relacionado por significado",
     matchAt: "Coincidencia en {{time}} del video",
   },
   organizationSwitcher: {

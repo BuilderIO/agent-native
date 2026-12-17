@@ -138,11 +138,10 @@ export default {
     loadError: "Checkliste konnte nicht geladen werden",
     retry: "Erneut versuchen",
     steps: {
-      createDesign: "Erstelle dein erstes Design",
-      useRealData: "Nutze deine echten Daten",
+      buildApp: "Erstelle deine erste App",
+      makeEdits: "Nimm deine ersten Änderungen vor",
       shareFeedback: "Für Feedback teilen",
       inviteTeammate: "Teammitglied einladen",
-      saveTemplate: "Design als Vorlage speichern",
     },
   },
   settings: {
@@ -1408,29 +1407,11 @@ export default {
       },
       unreadable: "Die Seite konnte zum Erfassen nicht gelesen werden.",
       failed: "Konnte nicht auf die Zeichenfläche erfassen.",
-      refreshed: "{{name}} aus der App aktualisiert",
-      refreshedBuild:
-        "{{name}} aktualisiert: {{landed}} übernommen, {{missed}} verfehlt",
-      pending: "{{count}} ausstehend",
-      pendingHint:
-        "Änderungen an diesem Frame, die noch nicht im Code sind. Übernimm sie über das Build-Menü.",
-      codeChanged: "Code geändert",
-      codeChangedHint:
-        "Ein Agent hat den Code dieses Frames geändert. Öffne ihn in Interact oder aktualisiere die Canvas-Kopie.",
-      building: "Wird erstellt",
-      buildFailed: "Build fehlgeschlagen",
-      statusUnknown: "Status unbekannt",
       notInPreview: "Nicht in der Vorschau",
       notInPreviewAtWidth: "Bei dieser Breite nicht in der Vorschau",
-      statusUnknownHint:
-        "Konnte nicht prüfen, ob sich der Code dieses Frames geändert hat.",
-      origin: "Erfasst von",
       originWidth: "{{width}} px breit",
       askAgent: "Agent fragen",
       openInInteract: "In Interact öffnen",
-      refreshFrame: "Aus der App aktualisieren",
-      refreshFrameWarning:
-        "Ersetzt diesen Frame durch die aktuelle Seite der App. Änderungen an der Canvas-Kopie gehen möglicherweise verloren.",
       deleteFrame: "Rahmen löschen",
       captured: "Auf die Zeichenfläche erfasst als {{name}}",
       showOnCanvas: "Auf der Zeichenfläche zeigen",
@@ -1772,37 +1753,41 @@ export default {
       binary: "Binärdatei",
       select: "Wähle eine Datei aus",
     },
+    liveFrame: {
+      badge: "Live: die laufende App",
+      building: "Wird gebaut",
+      locked: "Das ist die Live-App. Sie kann nicht bearbeitet werden.",
+      makeCopy: "Kopie erstellen",
+      inspectorTitle: "Live · {{route}}",
+      inspectorBody:
+        "Die laufende App. Sie aktualisiert sich, sobald sich die App ändert. Klick dich im Interaktionsmodus durch; bearbeiten lässt sie sich nicht.",
+      built: "{{name}} in {{route}} gebaut",
+      copyOf: "Kopie von {{route}}",
+      made: "Erstellt",
+      differs: "Abweichungen von Live",
+      frames_one: "{{count}} Frame",
+      frames_other: "{{count}} Frames",
+    },
+    buildChip: {
+      placeholder: "Frage stellen oder Auswahl ändern…",
+      note: "Notiz hinzufügen (optional)",
+      label: "{{name}} bauen · {{detail}}",
+      places_one: "{{count}} Stelle",
+      places_other: "{{count}} Stellen",
+      overlap: "Beide ändern {{route}}. Der Agent führt sie zusammen.",
+      stale:
+        "Diese Kopie basiert auf {{route}} vom {{time}}. Die App hat sich seitdem geändert.",
+      buildOnLatest: "Auf neuestem Stand bauen",
+      refreshFirst: "Erst Kopie aktualisieren",
+      send: "Senden",
+      remove: "Entfernen",
+    },
     build: {
-      trigger: "Build",
-      dismiss: "Änderung verwerfen",
-      retry: "Erneut versuchen",
-      text: "Text",
-      loadError: "Deine Änderungen konnten nicht geladen werden",
-      truncated: "Nur die ersten 50 Frames werden auf Änderungen geprüft",
-      cannotDismiss: "Diese Änderung kann hier nicht verworfen werden",
-      added: "Hinzugefügt",
-      removed: "Entfernt",
       copies: "Build ändert alle {{count}} Kopien",
       justThisOne: "Nur dieses",
       justThisOneFailed: "Diese Einstellung konnte nicht geändert werden",
-      run: "Build starten",
-      finished: "Build abgeschlossen",
-      result:
-        "{{landed}} übernommen, {{missed}} verfehlt, {{waiting}} warten auf Aktualisierung",
-      files: "Geänderte Dateien: {{files}}",
-      filesUnknown: "Welche Dateien geändert wurden, ist nicht bekannt",
-      statusLanded: "Übernommen",
-      statusMissed: "Nicht angekommen",
-      statusSent: "Wartet auf Aktualisierung",
-      statusFailed: "Nicht angewendet",
-      switchTitle: "Mit nicht gebauten Änderungen verlassen?",
-      switchDescription:
-        "Änderungen, die noch nicht im Code der App sind: {{count}}.",
-      stay: "Bleiben",
-      discard: "Verwerfen",
       textFromData:
-        "Dieser Text stammt aus Daten. Bitte den Agenten, ihn zu ändern.",
-      askAgent: "Agent fragen",
+        "Dieser Text stammt aus Daten. Build ändert ihn dort, wo die Daten definiert sind.",
     },
     signUpToSave: "Registrieren",
     signUpToSaveDescription:
@@ -1845,6 +1830,10 @@ export default {
       askAgent: "Agent fragen",
       more: "Weitere Werkzeuge",
       options: "Optionen für {{tool}}",
+    },
+    orgAutoSwitch: {
+      switched: "Zu {{org}} gewechselt",
+      failed: "Organisation konnte nicht gewechselt werden",
     },
     toolHint: {
       done: "Fertig",
@@ -3490,9 +3479,14 @@ export default {
   fusionApp: {
     banner: {
       starting: "Deine App wird gestartet…",
-      building: "Deine App wird erstellt…",
       buildFailed: "Deine App konnte nicht erstellt werden",
       retry: "Erneut versuchen",
+    },
+    setup: {
+      title: "Deine App wird eingerichtet",
+      project: "Projekt wird eingerichtet",
+      install: "Benötigtes wird installiert",
+      start: "App wird gestartet",
     },
     menu: {
       previewOrPublish: "App ansehen oder veröffentlichen",

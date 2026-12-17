@@ -13,30 +13,28 @@ const enUS = {
     save: "Save and reopen",
     saveBody:
       "Press ⌘S, choose a folder and confirm Save. If you cancel, press ⌘S again. Close the file and use File → Open to check your drawing.",
-    modTitle: "Try a mod and roll it back",
-    modIntro:
-      "A mod changes the app itself. Try Squarer controls in T3 Code without signing in.",
-    review: "Review the change",
-    reviewBody:
-      "In Mod Store, choose Refresh, then Get beside Squarer controls. Open View code to see which styles will change.",
-    preview: "Build a preview",
-    previewBody:
-      "Choose Build preview. The first build may need pnpm and about 6 GB of free space. If you cancel, return to the review and try again. Look for tighter corners on New thread.",
-    keep: "Keep or undo",
-    keepBody:
-      "Choose Keep and reopen T3 Code from My Apps. To restore the previous look, open Mods, select Roll back and confirm.",
-    custom: "Make your own mod",
-    customBody:
-      "In a supported app, choose Make your own mod and describe a change. Connect AI before sending. If a tool is missing, follow the provider’s installation instructions and choose Retry. Review the changes before you keep them.",
   },
   store: {
-    title: "Apps that adapt to every person",
-    tagline: "Download and modify apps with agents.",
-    start: "Start with an open-source app you already want to use.",
+    storeName: "Store",
+    discover: "Discover",
+    appsAndMods: "Apps and mods",
+    seeAllMods: "See all mods",
+    seeAll: "See all",
+    featured: "Featured apps",
+    creative: "Creative tools",
+    communication: "Communication",
+    data: "Data & analytics",
+    productivity: "Productivity",
+    develop: "Developer tools",
+    modsShelf: "Free mods",
+    title: "Apps that adapt to every person.",
+    tagline:
+      "Start with free, open-source apps. Install mods from the community or tell your agent what to change.",
+    demo: "Install two FigCraft mods, then ask Claude for a tool that edits text without moving the artwork.",
+    steps: "A whole store of free, infinitely customizable apps.",
+    start: "Clear your inbox, plan your week, write code or sketch a design.",
     browseAll: "Browse all apps",
-    photoTitle: "Watch PhotoCraft in action.",
-    photoEdit:
-      "Use PhotoCraft’s built-in Hue/Saturation adjustment layer to turn the blues teal. Toggle the layer to compare the two versions.",
+    mods: "Free mods",
     create: "Create your own app.",
     framework:
       "Build with the Agent-Native framework so people and agents can use the same tools, work on the same data, and customize the app together.",
@@ -44,7 +42,7 @@ const enUS = {
     download: "Download for macOS",
     browse: "Browse apps",
     apps: "Apps",
-    intro: "Explore {{total}} open-source apps. Desktop support varies by app.",
+    intro: "Explore free, open-source apps you can customize any part of.",
     search: "Search apps",
     results: "Results",
     more: "More apps",
@@ -55,6 +53,7 @@ const enUS = {
     all: "All apps",
     get: "Download Agent-Native",
     source: "View source",
+    concept: "Concept preview",
     explore: "More to explore",
     open: "Open {{app}}",
     desktop: "Desktop preview",
@@ -62,7 +61,28 @@ const enUS = {
     project: "Source project",
     pause: "Pause {{app}} demo",
     play: "Play {{app}} demo",
+    view: "View app",
+    promptTitle: "Describe a change. See it happen.",
+    promptBody:
+      "Tell your agent what you want in plain words. Watch it change the app.",
+    selectionTitle: "One agent across your apps.",
+    selectionBody:
+      "Tag @Claude in a FigCraft comment to change the poster and add it to your slide deck. No exporting or uploading.",
+    installTitle: "Install mods from others.",
+    installBody:
+      "Find a mod someone else made and make it yours. Simple Sidebar puts your pinned chats and replies in one place.",
+    sidebarMod: "Pin your chats and spot replies at a glance.",
+    pickerMod: "Point to a page element to show your agent what to change.",
+    cornersMod: "Give buttons and fields sharper corners.",
+    scrollMod: "Make scrollbars easier to grab.",
     summaries: {
+      mail: "Read and reply from your existing Gmail inbox.",
+      calendar: "Sync with your existing Google Calendar.",
+      chat: "Connect your team’s Slack workspace.",
+      "super-productivity": "Plan tasks and track your time.",
+      readest: "Read ebooks, highlight passages and take notes.",
+      marimo: "Explore data in a reactive Python notebook.",
+      drawdb: "Design database tables and generate SQL.",
       figcraft: "Design interfaces and interactive prototypes.",
       photocraft: "Edit photos, masks and layered PSD files.",
       vectorcraft: "Draw vector illustrations and refine paths.",
@@ -87,6 +107,7 @@ const enUS = {
       fontcraft: "Browse, compare and organize fonts.",
       loopcraft: "Sequence beats and arrange songs.",
       stencilcraft: "Design stencils and prepare cuts.",
+      opencode: "Write and edit code with your choice of AI model.",
       t3: "Manage coding agents and projects in one workspace.",
       excalidraw: "Sketch ideas and diagrams on a shared whiteboard.",
       mermaid: "Turn text into flowcharts and sequence diagrams.",
@@ -676,7 +697,7 @@ const enUS = {
       body: "The agent and UI share the same capabilities. Bring your own LLM and deploy anywhere.",
     },
     footer: {
-      tagline: "The agentic application framework.",
+      tagline: "Apps that adapt to every person.",
       framework: "Framework",
       ecosystem: "Ecosystem",
       community: "Community",
@@ -716,19 +737,19 @@ const enUS = {
     launchApps: {
       mail: {
         name: "Mail",
-        description: "Read, organize, and reply to email.",
+        description: "Read and reply from your existing Gmail inbox.",
       },
       calendar: {
         name: "Calendar",
-        description: "Plan your week and schedule meetings.",
+        description: "Sync with your existing Google Calendar.",
       },
       content: {
         name: "Docs",
-        description: "Write and organize shared documents.",
+        description: "Sync pages from your Notion workspace.",
       },
       "team-chat": {
         name: "Team Chat",
-        description: "Keep team conversations in channels and threads.",
+        description: "Connect your team’s Slack workspace.",
       },
       design: {
         name: "Design",
@@ -2344,8 +2365,12 @@ const enUS = {
     },
   },
   downloadPage: {
+    getNotified: "Get notified",
     title: "Download Agent-Native",
-    body: "Try agentic apps for meetings, design, presentations, data, scheduling, email, and more, all in one desktop app.",
+    body: "Available for Mac with Apple silicon. Join the Windows or Linux waitlist below to get an email when your version is ready.",
+    bodyWithIntel:
+      "Available for Mac with Apple silicon or Intel. Join the Windows or Linux waitlist below to get an email when your version is ready.",
+    joined: "You're on the waitlist. We'll email you when it's ready.",
     openDesktop: "Open Agent-Native",
     downloadInstaller: "Download installer",
     downloadStarted: "Download started",
@@ -2368,6 +2393,7 @@ const enUS = {
     platforms: {
       mac: {
         primary: "Download for Apple Silicon",
+        primaryIntel: "Download for Intel",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
       },

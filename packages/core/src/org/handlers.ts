@@ -1734,16 +1734,9 @@ export const removeMemberHandler = defineEventHandler(
     if (targetRows.rows.length === 0) {
       throw createError({ statusCode: 404, message: "Member not found" });
     }
-    if (
-      targetRows.rows.some(
-        (row: any) => row.federation_removal_pending_at != null,
-      )
-    ) {
-      throw createError({
-        statusCode: 503,
-        message: "This membership is pending identity-authority cleanup.",
-      });
-    }
+    // A membership already pending removal is resumed, not refused: the revoke
+    // below is idempotent, and this is the only path that finishes an admin
+    // removal whose local cleanup failed.
     if (targetRows.rows.some((row: any) => row.role === "owner")) {
       throw createError({
         statusCode: 403,

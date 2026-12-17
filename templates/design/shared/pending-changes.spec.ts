@@ -52,6 +52,43 @@ describe("diffFrameAgainstCapture", () => {
     ).toEqual([]);
   });
 
+  it("marks a text change on data-backed text as fromData and leaves other text unmarked", () => {
+    const dataBaseline = {
+      html: '<html><body><p data-agent-native-node-id="d" data-agent-native-text-from-data="ds.title">One</p><p data-agent-native-node-id="b">Two</p></body></html>',
+      elements: { d: { anchor: at(1) }, b: { anchor: at(2) } },
+    };
+    const changes = diffFrameAgainstCapture(
+      {
+        id: "f1",
+        html: dataBaseline.html
+          .replace(">One<", ">Uno<")
+          .replace(">Two<", ">Dos<"),
+      },
+      dataBaseline,
+    );
+    expect(changes.map((c) => [c.nodeId, c.fromData])).toEqual([
+      ["d", true],
+      ["b", undefined],
+    ]);
+  });
+
+  it("scopes a data-backed text edit to its own list item, not every copy", () => {
+    const listBaseline = {
+      html: '<html><body><p data-agent-native-node-id="x0" data-agent-native-text-from-data="ds.title">A</p><p data-agent-native-node-id="x1" data-agent-native-text-from-data="ds.title">B</p></body></html>',
+      elements: { x0: { anchor: at(1) }, x1: { anchor: at(1) } },
+    };
+    const changes = diffFrameAgainstCapture(
+      {
+        id: "f1",
+        html: listBaseline.html.replace(">B<", ">C<"),
+      },
+      listBaseline,
+    );
+    expect(changes.map((c) => [c.nodeId, c.scope])).toEqual([
+      ["x1", { copyIndex: 1 }],
+    ]);
+  });
+
   it("is empty for an untouched frame, including elements the capture left unmarked", () => {
     const stamped = baseline.html.replace(
       "<i>",

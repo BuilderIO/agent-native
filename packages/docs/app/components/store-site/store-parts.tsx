@@ -1,28 +1,35 @@
-import { useLocale, useT } from "@agent-native/core/client/i18n";
+import { useT } from "@agent-native/core/client/i18n";
+import { IconBrandAppleFilled } from "@tabler/icons-react";
+import { Link } from "react-router";
 
-import { sitePathForLocale } from "../docs-locale";
-import { Button } from "../website-redesign/ds/button";
+import { useDesktopDownloadPath, useStorePath } from "./store-site-flag";
+
+export function MacDownload() {
+  const t = useT();
+  const downloadPath = useDesktopDownloadPath();
+  return (
+    <Link
+      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--fg)] px-5 text-[15px] font-semibold !text-[var(--bg)] !no-underline transition-opacity hover:opacity-85"
+      to={downloadPath}
+    >
+      <IconBrandAppleFilled size={19} aria-hidden="true" />
+      {t("store.download")}
+    </Link>
+  );
+}
+
 export function StoreCtas() {
   const t = useT();
-  const { locale } = useLocale();
+  const storePath = useStorePath();
   return (
-    <div className="flex flex-wrap items-center justify-center gap-[var(--spacing-6)]">
-      <Button
-        variant="cta"
-        icon={null}
-        href={sitePathForLocale("/download", locale)}
-        className="uppercase"
-      >
-        {t("store.download")}
-      </Button>
-      <Button
-        variant="secondary"
-        icon={null}
-        href={sitePathForLocale("/apps", locale)}
-        className="uppercase"
+    <div className="flex flex-wrap items-center justify-center gap-3">
+      <MacDownload />
+      <Link
+        className="inline-flex min-h-11 items-center rounded-full border border-solid border-[var(--border)] px-5 text-[15px] font-semibold text-[var(--fg)] no-underline hover:bg-[var(--surface)]"
+        to={storePath("/apps")}
       >
         {t("store.browse")}
-      </Button>
+      </Link>
     </div>
   );
 }

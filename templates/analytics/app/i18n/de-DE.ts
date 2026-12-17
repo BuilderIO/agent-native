@@ -757,7 +757,7 @@ export default {
     uploadFile: "Datei hochladen",
     googleSheetsExport: "Google-Sheets-Export",
     googleSheetsExportDescription:
-      "Exportieren Sie Dashboard-Berichte über eine gemeinsame Google-Verbindung nach Google Sheets.",
+      "Exportieren Sie Dashboard-Berichte nach Google Sheets in Ihrem eigenen Google Drive.",
     connected: "Verbunden",
     googleSheets: "Google Sheets",
     open: "Offen",
@@ -2299,6 +2299,13 @@ export default {
     addDefinition: "Definition hinzufügen",
     adminOnlyNote:
       "Nur Organisationsadministratoren können Definitionen ändern.",
+    dbtEmpty: "Noch keine dbt-Metriken.",
+    dbtLoadFailed:
+      "dbt-Metriken konnten nicht geladen werden. Versuche es erneut.",
+    dbtNotConnected:
+      "Verbinde dbt Cloud unter Einstellungen › Integrationen, um seine Metriken hier aufzulisten.",
+    dbtPartial: "Einige dbt-Metriken konnten nicht gelesen werden.",
+    dbtSection: "dbt Semantic Layer",
     definitionsSection: "Definitionen",
     edit: "Bearbeiten",
     editNamed: "{{name}} bearbeiten",

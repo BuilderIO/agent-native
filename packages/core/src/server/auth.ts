@@ -288,6 +288,7 @@ import {
   oauthCallbackResponse,
   oauthDesktopExchangePage,
   oauthErrorPage,
+  googleCallbackErrorPage,
   resolveOAuthRedirectUri,
   isAllowedOAuthRedirectUri,
   decodeNetlifyPreviewGoogleOAuthRelayState,
@@ -295,6 +296,12 @@ import {
   isNetlifyPreviewGoogleOAuthRelayState,
   wrapNetlifyPreviewGoogleOAuthState,
 } from "./google-oauth.js";
+import {
+  verificationConfig,
+  finishVerification,
+  bindVerificationGrant,
+  googleVerificationCookie,
+} from "./google-verification.js";
 import { clearIdentityGoogleAuthCookie } from "./identity-auth-provider.js";
 import {
   isCanonicalAgentNativeAppRequest,
@@ -5444,6 +5451,8 @@ export async function getSession(event: H3Event): Promise<AuthSession | null> {
         ? await backfillSessionOrg(session, event)
         : session;
       if (resolved?.email) await resumeIdentityRekeyForSession(resolved.email);
+      if (resolved && getCookie(event, googleVerificationCookie))
+        bindVerificationGrant(event, resolved, getOrigin(event));
       return resolved;
     })();
   }
@@ -6064,6 +6073,134 @@ ${documentBuildIdMetaTag()}
 </html>`;
 }
 
+/** Shared opt-in path for apps that mount their own Google routes. */
+export async function startGoogleVerification(
+  event: H3Event,
+  redirectUri: string,
+) {
+  const q = getQuery(event);
+  const method = getMethod(event);
+  const desktop =
+    isElectronRequest(event) || q.desktop === "1" || q.desktop === "true";
+  const mobile = q.mobile === "1" || q.mobile === "true";
+  const config =
+    method === "GET" &&
+    !desktop &&
+    !mobile &&
+    redirectUri === getOrigin(event) + "/_agent-native/google/callback" &&
+    getAppConfig().auth.googleVerificationEmail
+      ? verificationConfig(
+          await getBrowserCookieSession(event),
+          getOrigin(event),
+        )
+      : null;
+  if (!config) return new Response(null, { status: 403 });
+  const appId = getOAuthStateAppId();
+  const params = new URLSearchParams({
+    client_id: config.clientId,
+    redirect_uri: redirectUri,
+    response_type: "code",
+    scope: config.scopes.join(" "),
+    access_type: "online",
+    prompt: "consent select_account",
+    state: encodeOAuthState({
+      redirectUri,
+      ...(appId ? { app: appId } : {}),
+      provider: "google-verification",
+      oauthTargetId: config.binding,
+    }),
+  });
+  return new Response(null, {
+    status: 302,
+    headers: {
+      Location: "https://accounts.google.com/o/oauth2/v2/auth?" + params,
+      "Cache-Control": "no-store",
+    },
+  });
+}
+
+async function exchangeGoogleIdentity(
+  code: string,
+  redirectUri: string,
+  credentials: { clientId: string; clientSecret: string },
+) {
+  const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded",
+    },
+    body: new URLSearchParams({
+      code,
+      client_id: credentials.clientId,
+      client_secret: credentials.clientSecret,
+      redirect_uri: redirectUri,
+      grant_type: "authorization_code",
+    }),
+  });
+  const tokens = await tokenRes.json();
+  if (!tokenRes.ok) {
+    throw new Error(
+      tokens.error_description || tokens.error || "Token exchange failed",
+    );
+  }
+
+  const userRes = await fetch("https://www.googleapis.com/oauth2/v2/userinfo", {
+    headers: { Authorization: `Bearer ${tokens.access_token}` },
+  });
+  const user = await userRes.json();
+  const email = user.email as string;
+  if (!email) throw new Error("Could not get email from Google");
+  if (user.verified_email !== true) {
+    throw new Error(
+      "Google account email is not verified. Please verify your email with Google and try again.",
+    );
+  }
+
+  return { user, email, tokens, ok: userRes.ok };
+}
+
+/** Accept only a decoded, signed verification state from this browser. */
+export async function completeGoogleVerification(
+  event: H3Event,
+  state: import("./google-oauth.js").OAuthStatePayload,
+) {
+  const code = getQuery(event).code;
+  const origin = getOrigin(event);
+  if (
+    state.provider !== "google-verification" ||
+    state.redirectUri !== origin + "/_agent-native/google/callback" ||
+    typeof code !== "string" ||
+    !code
+  )
+    return oauthErrorPage(AUTH_GOOGLE_LINK_EXPIRED, 403);
+  const config = verificationConfig(
+    await getBrowserCookieSession(event),
+    origin,
+  );
+  if (!config || config.binding !== state.oauthTargetId)
+    return oauthErrorPage(AUTH_GOOGLE_LINK_EXPIRED, 403);
+  try {
+    const { email, tokens, ok } = await exchangeGoogleIdentity(
+      code,
+      state.redirectUri,
+      config,
+    );
+    if (!ok || email.toLowerCase() !== config.email)
+      return oauthErrorPage(AUTH_GOOGLE_FALLBACK, 403);
+    const requiredProvider = await requiredAuthProviderForEmail(email);
+    if (requiredProvider && requiredProvider !== "google") {
+      return oauthErrorPage(authProviderRequiredMessage(requiredProvider), 403);
+    }
+
+    return (
+      finishVerification(event, config, tokens) ??
+      oauthErrorPage(AUTH_GOOGLE_FALLBACK, 403)
+    );
+  } catch {
+    return oauthErrorPage(AUTH_GOOGLE_FALLBACK, 403);
+  }
+}
+
 async function mountBetterAuthRoutes(
   app: H3App,
   options: AuthOptions,
@@ -6149,6 +6286,8 @@ async function mountBetterAuthRoutes(
             return { error: "Invalid desktop exchange challenge." };
           }
         }
+        if (q.verification === "1")
+          return startGoogleVerification(event, redirectUri);
         const returnQuery = q.return;
         const validated =
           typeof returnQuery === "string"
@@ -6282,6 +6421,14 @@ async function mountBetterAuthRoutes(
         let callbackFlowId: string | undefined;
         let callbackDesktop = false;
         let callbackMobile = false;
+        let callbackReturnUrl: string | undefined;
+        const callbackError = (message: string, status = 400) =>
+          googleCallbackErrorPage(message, status, {
+            flowId: callbackFlowId,
+            desktop: callbackDesktop,
+            mobile: callbackMobile,
+            signInHref: () => signInReturnHref(callbackReturnUrl),
+          });
         try {
           const query = getQuery(event);
           const code = query.code as string;
@@ -6300,7 +6447,7 @@ async function mountBetterAuthRoutes(
               message: msg,
               code: state.reason,
             });
-            return oauthErrorPage(msg);
+            return callbackError(msg);
           }
           const {
             redirectUri,
@@ -6319,6 +6466,7 @@ async function mountBetterAuthRoutes(
           callbackFlowId = flowId;
           callbackDesktop = desktop ?? false;
           callbackMobile = mobile ?? false;
+          callbackReturnUrl = returnUrl;
           logGoogleOAuthDebug(event, "callback-start", {
             flowId,
             desktop,
@@ -6356,11 +6504,7 @@ async function mountBetterAuthRoutes(
             // Desktop and mobile keep the status page: they read the exchange
             // error and close the window themselves. A browser sign-in goes
             // back to the app's own sign-in page with the continuation intact.
-            if (flowId || desktop || mobile) return oauthErrorPage(msg);
-            return oauthErrorPage(msg, 400, {
-              backHref: signInReturnHref(returnUrl),
-              backLabel: "Back to sign in",
-            });
+            return callbackError(msg);
           }
           // Defence in depth: the state is HMAC-signed, but if the signing
           // key ever leaked an attacker could mint state with their own
@@ -6384,7 +6528,7 @@ async function mountBetterAuthRoutes(
               desktop,
               message: msg,
             });
-            return oauthErrorPage(msg);
+            return callbackError(msg);
           }
 
           if (flowId) {
@@ -6400,43 +6544,16 @@ async function mountBetterAuthRoutes(
             }
           }
 
-          const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/x-www-form-urlencoded",
-            },
-            body: new URLSearchParams({
-              code,
-              client_id: googleSignInCredentials.clientId,
-              client_secret: googleSignInCredentials.clientSecret,
-              redirect_uri: redirectUri,
-              grant_type: "authorization_code",
-            }),
-          });
-          const tokens = await tokenRes.json();
-          if (!tokenRes.ok) {
-            throw new Error(
-              tokens.error_description ||
-                tokens.error ||
-                "Token exchange failed",
-            );
-          }
-
-          const userRes = await fetch(
-            "https://www.googleapis.com/oauth2/v2/userinfo",
-            { headers: { Authorization: `Bearer ${tokens.access_token}` } },
+          if (state.provider === "google-verification")
+            return completeGoogleVerification(event, state);
+          const { user, email } = await exchangeGoogleIdentity(
+            code,
+            redirectUri,
+            googleSignInCredentials,
           );
-          const user = await userRes.json();
-          const email = user.email as string;
-          if (!email) throw new Error("Could not get email from Google");
-          if (user.verified_email !== true) {
-            throw new Error(
-              "Google account email is not verified. Please verify your email with Google and try again.",
-            );
-          }
           const requiredProvider = await requiredAuthProviderForEmail(email);
           if (requiredProvider && requiredProvider !== "google") {
-            return oauthErrorPage(
+            return callbackError(
               authProviderRequiredMessage(requiredProvider),
               403,
             );
@@ -6552,7 +6669,7 @@ async function mountBetterAuthRoutes(
             mobile: callbackMobile,
             message: error?.message || msg,
           });
-          return oauthErrorPage(msg, authError.statusCode ?? 400);
+          return callbackError(msg, authError.statusCode ?? 400);
         }
       }),
     );

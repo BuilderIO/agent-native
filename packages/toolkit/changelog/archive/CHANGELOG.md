@@ -1,3 +1,24 @@
+## 0.19.3
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- 760d108: Add an opt-in DataGrid edge affordance that reveals horizontally scrollable content without replacing the native scroll surface.
+
+## 0.19.2
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- 0566ce9: Expose resolved composer model selections so hosts can preserve them during attachment and recovery flows.
+
+## 0.19.1
+
+### Patch Changes
+
+- e74593d: Keep the auth marketing learn-more action in a dedicated top-right layout row.
+- Release all public npm packages with a patch version bump.
+
 ## 0.19.0
 
 ### Minor Changes

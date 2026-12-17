@@ -115,6 +115,8 @@ export {
   recordBuilderSignupBinding,
   getSession,
   getBrowserCookieSession,
+  startGoogleVerification,
+  completeGoogleVerification,
   isSessionResolutionUnavailable,
   getMcpOAuthBearerSession,
   logout,
@@ -716,6 +718,8 @@ export {
   oauthCallbackResponse,
   oauthErrorPage,
   oauthDesktopExchangePage,
+  DESKTOP_OAUTH_HANDOFF_HEADER,
+  desktopOAuthHandoffScheme,
   type OAuthStatePayload,
   type OAuthStateDecodeFailureReason,
   type DecodeOAuthStateResult,
@@ -952,6 +956,7 @@ export {
   deleteFusionProject,
   getFusionBranchEditorUrl,
   getFusionHostingUrl,
+  getBuilderCreditUsage,
   type FusionBranchRef,
   type EnsureFusionContainerResult,
   type SendFusionMessageResult,
@@ -1024,6 +1029,8 @@ export {
   registerRecurringSweepHandler,
   runRecurringSweepHandlers,
   type RecurringSweepContext,
+  type RecurringSweepFailureDetail,
+  type RecurringSweepFailureSteps,
   type RecurringSweepHandler,
   type RecurringSweepHandlerOptions,
 } from "../jobs/sweep-hooks.js";
@@ -1102,6 +1109,12 @@ export function defineNitroPlugin(def: NitroPluginDef): NitroPluginDef {
   return def;
 }
 export { appStateListKeysByKeySuffixPrefix } from "./application-state-maintenance.js";
+export {
+  PRIVILEGED_OPERATION_REFUSED_ERROR_CODE,
+  PRIVILEGED_OPERATION_REFUSED_MESSAGE,
+  privilegedRequestRefusal,
+  refusesPrivilegedOperation,
+} from "./privileged-operation.js";
 export {
   PROVIDER_PAUSE_FORBIDDEN,
   assertProviderPauseOperator,

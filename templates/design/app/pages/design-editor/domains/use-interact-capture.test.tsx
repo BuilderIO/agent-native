@@ -148,16 +148,6 @@ type RefreshFrame = {
   name: string;
   mode: "page" | "visible";
   route: string;
-  buildRunning: boolean;
-  buildBatchId?: string;
-};
-
-const pricingRefresh: RefreshFrame = {
-  id: "home",
-  name: "Home",
-  mode: "page",
-  route: "/pricing",
-  buildRunning: true,
 };
 
 function capturePosted(post: { mock: { calls: unknown[][] } }) {
@@ -219,12 +209,7 @@ async function mount(
   unmounts.push(() =>
     act(async () => root.unmount()).then(() => host.remove()),
   );
-  const rerender = (refreshFrame: RefreshFrame | null) => {
-    options.refreshFrame = refreshFrame;
-    return act(async () => root.render(<Harness />));
-  };
   return {
-    rerender,
     latest,
     selectLayer,
     onRuntimeLayerSnapshot,
@@ -711,46 +696,7 @@ describe("useInteractCapture", () => {
     expect(showOnCanvas).toHaveBeenCalledExactlyOnceWith("capture-1");
   });
 
-  it("ignores a build landing when the only ready was on another route", async () => {
-    const frame = interactFrame();
-    const post = vi.spyOn(
-      must(frame.contentWindow, "frame window"),
-      "postMessage",
-    );
-    const { rerender } = await mount({ refreshFrame: pricingRefresh });
-    await act(async () =>
-      fromFrame(frame, { type: INTERACT_READY, route: "/about" }, PROXY_ORIGIN),
-    );
-    await rerender({
-      ...pricingRefresh,
-      buildRunning: false,
-      buildBatchId: "b1",
-    });
-    expect(capturePosted(post)).toBeUndefined();
-  });
-
-  it("still refreshes after a build when the ready came before the batch id", async () => {
-    const frame = interactFrame();
-    const post = vi.spyOn(
-      must(frame.contentWindow, "frame window"),
-      "postMessage",
-    );
-    const { rerender } = await mount({ refreshFrame: pricingRefresh });
-    await act(async () =>
-      fromFrame(
-        frame,
-        { type: INTERACT_READY, route: "/pricing" },
-        PROXY_ORIGIN,
-      ),
-    );
-    await rerender({
-      ...pricingRefresh,
-      buildRunning: false,
-      buildBatchId: "b1",
-    });
-    expect(capturePosted(post)).toBeDefined();
-  });
-
+  // oracle-change: a finished build no longer refreshes the copy; copies never auto-update
   it("captures the top of a page taller than the size cap and says so", async () => {
     const frame = interactFrame();
     const post = vi.spyOn(

@@ -51,6 +51,116 @@
   - @agent-native/toolkit@0.18.0
   - @agent-native/recap-cli@0.5.21
 
+## 0.244.0
+
+### Minor Changes
+
+- d16d1ed: Refuse privileged operations to identities every visitor shares. Writing credentials, provider keys, storage, MCP servers or deployment settings, and sending requests with stored credentials, now needs a signed-in account; the `AUTH_DISABLED` identity (`dev@local.test`) and anonymous public sessions get a 403 everywhere except the developer's own machine over localhost, and never inside a Builder cloud dev container. Actions declare this with the new `privileged` option, which `requiresSignedInBrowser` now implies. Ordinary actions in public no-login apps are unchanged. Owners of public sites set keys and storage through deployment environment variables, or from the dev server on localhost.
+
+### Patch Changes
+
+- 4fe0bd3: Share the QA Google verification handlers with Clips so its custom Calendar and desktop routes can keep their existing sign-in behavior.
+- 0ff5867: Google Sheets requests now use only the caller's own Sheets connection, so one member's connection no longer writes other members' exports into their Drive. Providers marked `ownerBoundOAuth` in the connection catalog (Google Sheets and BigQuery) resolve another member's OAuth connection for nobody but its owner, even when it is shared with the organization. Every other provider still allows a shared single-user OAuth connection.
+- b242a62: Allow an explicitly configured QA account to verify Google OAuth consent without replacing saved Google connections.
+- aff6897: Key user-scoped secrets by a random per-user `subject_id` instead of the user's email, so a new account that later holds an old address starts with no secrets. A data migration in release migrations gives every existing user a subject and moves their email-keyed secrets onto it. Apps without release migrations skip it: reads fall back to the email-keyed rows, and they move onto the user's subject the first time a secret is saved for that user. Email changes move the subject, and the address they leave behind can't get a new subject until an account holds it again; that account doesn't see rows left under the address. While an email change is still being applied, for example after a failed attempt waiting for retry, the old address reads no secrets and neither address can save new ones. Offboarding a member from the whole workspace deletes their subject and secrets. Personal secrets of users who left before this release aren't deleted, so an account that later holds that address still sees them, as it did before.
+
+  **Upgrading:** the migration runs once, during release migrations. No code changes are needed, unless your code queries `app_secrets` directly with the user's email as `scope_id`. User-scoped rows are now keyed by `subject_id`; read them through core's secrets functions.
+
+  **Don't roll back by downgrading.** Older versions read user secrets by email. After this migration they find none, so users' personal secrets look gone. The rows are intact and upgrading again brings them back, but fix forward rather than downgrade.
+
+  **Deploy in one step.** In a gradual rollout, instances still on the old version can write email-keyed secrets after the migration has run, and new instances don't read them. A secret saved for the first time that way is missing until the user saves it again. A secret updated that way is worse: new instances keep returning the previous value, so a rotated or revoked key stays in use without any error. Avoid rolling or canary deploys for this release, and re-save any personal secret rotated during the deploy.
+
+- Release all public npm packages with a patch version bump.
+- 45ea8d9: Workspace app discovery now reuses the last directory list for up to 24 hours instead of 5 minutes, refreshing it in the background, and keeps that list in the shared cache so a new instance or deploy starts with it. Chats stop waiting out the 1.3-second discovery budget after a quiet spell or a deploy. When the directory refuses a caller, the shared list is dropped and each instance drops its own copy at its next refresh. Service-org lookups, which decide endpoint trust, still keep their last list for only 5 minutes and only in memory.
+- ceb29db: Background checks that only watch for a change stop polling while the sync stream is connected. The navigate-command check now follows its app-state event instead of reading every 15 seconds, and a new `useSyncStreamConnected()` hook tells other loops when they can do the same. The multi-tab chat checks agent-team runs every 3 seconds only while a chat or sub-agent is running, and once a minute otherwise.
+- 19df2ca: Search registrations can set `semanticChunkLimit` to embed more of each resource for meaning search, such as a whole call transcript; a long resource's embedding calls go out together and are taken from the provider's budget together, up to what one window of it allows.
+- 9cbe168: Show the Studio daily credit limit message with its reset time right away, instead of the generic provider rate-limit text.
+- ddb82d0: Agent dynamic suggestions reload only when the app-state keys they read change, instead of on every app-state write.
+- Updated dependencies
+  - @agent-native/actions@0.1.14
+  - @agent-native/agentkit@0.244.0
+  - @agent-native/recap-cli@0.5.125
+
+## 0.243.0
+
+### Minor Changes
+
+- 912f56a: Core now exports Design's style presets, brief-to-style chooser, subject guides, Diverge direction and in-page render checker from `@agent-native/core/design-harness`, so other agents can import them instead of copying them.
+- 41360c9: Add `embedApp({ source: "result" })`, an MCP App view that draws the tool's own answer with the app's React component and never starts a sign-in.
+
+### Patch Changes
+
+- cb91dda: Say in the server log why the A2A endpoint refused a bearer token. The 401 "Invalid or expired A2A token" is unchanged; each cause is logged once per instance with the token's issuer, audience, type and org domain and the audience the receiver expected, never the token, a secret, or the caller's email. `diagnoseA2ATokenFailure` takes an optional `routePrefix`, so a token for a custom mounted route is checked against that route's audience.
+- 0bd09e7: An admin can retry removing a member whose earlier removal failed during local cleanup, instead of being refused with "pending identity-authority cleanup".
+- 24ddf7f: Keep the `an_studio_limit_reached` error code on a 429 instead of retagging it `http_429`, show its message in chat instead of the provider rate-limit text, and export `getBuilderCreditUsage` from `@agent-native/core/server`.
+- d036b1b: Background data programs now share one run with the org, as foreground programs do: when someone opens one, a single queued run reads with the org's own credentials only, and once its record of what it read passes the same check, every viewer whose own run would read the same credentials gets its rows. A run that isn't shareable leaves viewers to queue their own runs, as before, and one that fails shows its error with the org's last rows to the viewers who could read them. Queued data program runs also keep the request's allowed actions, as other queued code does.
+- c58e609: Analytics panel captures keep a table column's `conditionalFormat`; malformed formatting is dropped instead of failing the capture.
+- 6bfde0b: Google sign-in started from Agent-Native Desktop in Clips now opens in the system browser and returns to the app, like the other hosted apps, instead of finishing on the "Open Agent-Native" page inside the app. Core exports `desktopOAuthHandoffScheme` and `DESKTOP_OAUTH_HANDOFF_HEADER` for apps with their own Google start route.
+- 9c5b5f8: Core's optional `@builder.io/ai-utils` peer now accepts any version from 0.84.0 up. Before, `^0.84.0` matched only 0.84.x, so npm refused to install core next to current ai-utils releases.
+- dcf1a9c: Behavior change: `collectPageDiagnostics` from `@agent-native/core/design-harness` now measures contrast the way the page actually paints it, so Design reports contrast findings it missed before. Translucent text and backgrounds, and CSS `opacity` on the element or its ancestors, are composited down the ancestor chain instead of being read as opaque, and colors in any CSS color space (such as `oklch()` and `color()`) are measured instead of skipped. Text with a background image or gradient showing through, or with a color the browser cannot resolve, is no longer measured against a guessed color or silently dropped: it is listed in the new `unmeasuredContrastText` result field with its reason. `foreground` and `background` in each finding now hold the composited `rgb()` colors.
+- a7ee769: Behavior change: `collectPageDiagnostics` from `@agent-native/core/design-harness` drops several false positives and catches one missed overflow, matching the ai-services port of the checker:
+  - Clipped text skips deliberate truncation on the axis it truncates (`text-overflow: ellipsis` horizontally, `-webkit-line-clamp` vertically), screen-reader-only text (a clipping box of a pixel or less, or a non-`auto` `clip`), and text wholly outside its clipping box, such as a closed drawer. Text cut partway is still reported.
+  - Overflow skips elements parked wholly outside an `overflow-x: hidden` or `clip` ancestor, and judges container overflow from the parent's `overflow-x` alone, so a vertical scroller that hides horizontal overflow now reports children cut off sideways.
+  - Viewport overflow is measured against `document.documentElement.clientWidth`, so content as wide as `100vw` beside a classic scrollbar is reported.
+  - Off-screen text is judged in document coordinates, so a scrolled page no longer reports text above the fold.
+  - Text a pixel or less across is not checked for contrast, and text laid over an image, video, canvas, iframe, top-level SVG or background image outside its ancestors, and not covered by an opaque background around the text, is listed in `unmeasuredContrastText` with reason `background-image` instead of being measured against the wrong color.
+
+- e3b4f8f: Save visible assistant replies after private actions, including any details the assistant quotes, while continuing to redact the tool arguments and results.
+- Release all public npm packages with a patch version bump.
+- b692ee9: A recurring sweep handler can declare allowed static stage labels and attach the failed labels to its error; `runRecurringSweepHandlers` reports only those allowlisted labels in an additive `failureDetails` result, never error messages or nested errors.
+- ac856ca: Apps built with `AGENT_NATIVE_RELEASE_MIGRATIONS=1` no longer run boot-time schema migrations when served as a long-running Node server (`NITRO_PRESET=node-server`, Docker, Cloud Run). The server verifies that the release step applied every schema migration and framework store, and exits at boot or fails the request instead of creating schema itself.
+- 3838da5: Removing a skill in Settings → Skills now removes every file in its folder, not only its `SKILL.md`, and adding it again keeps its name instead of getting `-2`. Where the host moves removed skills to Trash, the whole folder moves and restores together. `useDeleteResource({ skillFolder: true })` and `DELETE /_agent-native/resources/:id?skillFolder=true` ask for this; a delete without them still deletes one file.
+- 2018843: Scaffolded apps and workspaces no longer include template tests that import sibling templates or monorepo packages, so `pnpm typecheck` passes in a fresh Dispatch workspace.
+- 0c648b5: Dashboard tables draw `GROUP BY ROLLUP` subtotal rows: set `config.subtotalKey` to the column holding each row's `GROUPING()` level, and captures keep it.
+- Updated dependencies
+  - @agent-native/actions@0.1.13
+  - @agent-native/agentkit@0.243.0
+  - @agent-native/recap-cli@0.5.124
+
+## 0.242.0
+
+### Minor Changes
+
+- 8cc923b: `analyticsPanelRowsRequestSchema` and `analyticsPanelRowsSchema` (from `@agent-native/core/shared`) describe a read of every row a saved Analytics panel returns, in batches of up to `ANALYTICS_PANEL_ROWS_MAX_PAGE` rows, for an app that keeps the rows as records, such as a Content collection.
+- 3c2fe26: Add `publishAppSelection` and `useAppSelection` to `@agent-native/core/client/host`. They post the app's current selection to the host window as `agentNative.selection` on change, and again when the host dispatches `agentNative.selectionRequest`. Design reports the selected layer or the screens selected in the overview.
+- ec67f0a: Let an app decide who can sign up. Set `AUTH_SIGNUP=app` and register a policy with `registerSignupAdmission` from `@agent-native/core/org`: an account is created only when the policy admits it. Under `open` and `invited`, a registered policy can refuse people those settings admit. Nothing changes without a policy or the new setting.
+- a7ae2ae: Meaning search embeds with Builder's text model, `builder-text-embedding` (OpenAI `text-embedding-3-small` at 1,024 dimensions), instead of its multimodal Voyage model, when an organization uses Builder's gateway. `createBuilderTextEmbeddingFamily()` makes that family, and `readEmbeddingFamilyAvailability`, `availableEmbeddingFamilies` and `resolveDefaultEmbeddingFamily` take `{ textOnly: true }` to pick it; without it they still return the multimodal family, so callers that embed images are unchanged. The text model's similarity floor is 0.22, measured on the question-search eval's invented pages, and it indexes up to 20 calls a minute per key, on a budget of its own, where the multimodal model allows 2. Its vectors don't match the multimodal model's, so an app's pages need embedding again: add another `semanticSearchMigration()`, as Content does here. The gateway must serve `builder-text-embedding` (BuilderIO/ai-services#7315) before this ships.
+- a3653aa: Migration: call `applyText`, `applyJson`, `applyPatchOps`, `searchAndReplace` and `applyUpdate` after your database transaction commits. Inside one they now throw `CollabWriteInTransactionError` for ordinary documents (live copies keep refusing with `LiveCopyError`).
+
+  These writes are no longer silently skipped, or built on out-of-date content, when another server instance changed the document: each one locks the document's row, loads it, applies its change and saves before committing, so concurrent writers to the same document take turns. A write that waits more than five seconds for the lock throws `CollabWriteBusyError` without saving, and the collab HTTP routes answer it with a retryable 503.
+
+- 1ffe092: An organization's dbt Cloud workspace connection now provides dbt's remote MCP server automatically, with the Discovery and LSP toolsets on and the Semantic Layer, Admin API and SQL toolsets off. Workspace-connection MCP providers are now descriptors: HubSpot and dbt are built in, each in its own file, and an app can add its own with `registerWorkspaceConnectionMcpProvider`. A provider can report a missing credential as a visible error, and a bearer token is only sent while the connection still points at the endpoint the server was built for. `dbtCloudHosts` derives an account's MCP and Discovery API URLs from its Semantic Layer URL, and `resolveProviderApiBearerToken` resolves a provider's bearer credential for a workspace connection. `readAppSecretVersion` is now exported from `@agent-native/core/secrets`, so data read with a secret can be keyed to the version that read it.
+
+### Patch Changes
+
+- 329a214: Turn gates now receive an AbortSignal, so a waiting gate can be cancelled without hanging the composer.
+- bff0172: Use the centered minimal sign-in card across all hosted apps, standardize social provider labels to "Continue with Google" and "Continue with ChatGPT" with compact 8px spacing, move the subtle Terms/Privacy notice below the card, and enable automatic Builder signup on apps.agent-native.com.
+- 245a84f: Honor unambiguous, callable tool names when chat falls back to keyword search for a task, within the existing result limit.
+- 1a82c23: Fix collab editors on heavily edited documents silently missing changes after falling behind. When a document's state vector is too long to send in a URL, catching up now asks for the whole state, as opening a document already does.
+- c4a6d3b: Prevent embedded app widgets from throwing when a previously bridged window becomes cross-origin during listener migration.
+- d10145f: `deleteWorkspaceConnection` takes `exclusiveToApp`, deleting only while that app is the connection's sole allowed app with no other app's grant, and `deleteAppSecretIfVersion` is now exported from `@agent-native/core/secrets`.
+- d10145f: A workspace-connection MCP bearer token is now sent only while the connection's request headers still match the ones the server was built with, not just its endpoint URL.
+- d10145f: The dbt provider API no longer falls back to one account's Semantic Layer host; each request uses its connection's configured URL, and a connection without one fails with a clear error.
+- 4737f0b: Update the Design exploration skill to plan new screens, resolve styles and verify scoped repairs with the available Design tools.
+- caafdd2: Let an app move its comments' anchors in the review kit without changing when each was last edited, with `moveMirroredReviewAnchors(…, { keepUpdatedAt: true })`.
+- Release all public npm packages with a patch version bump.
+- 937663b: When a Slack (or other messaging) run stops because a tool needs a connection, such as a GitHub request with no working workspace connection, the reply now says what isn't connected and who can fix it, instead of "The model finished without a visible answer." The app's own chat shows a connect card for that stop, but messaging platforms only show text, so the reply was empty. In a channel, where the bot acts as the workspace's shared account, it names a workspace admin; in a direct message, it points the person to the thread in Dispatch.
+- 0be3ef7: Settings → Skills has one Add skill box. It takes a GitHub link to a repo, folder or `SKILL.md` (read through the person's GitHub connection, or GitHub's public download), a ZIP, a Claude `.skill` file, a ChatGPT skill download, a folder, a `SKILL.md`, pasted text, or a description for the agent to write from. It previews each skill with its files and any lines worth a second look, then adds the picked skills for you, or for the whole organization when an admin chooses "Add for everyone". Each skill keeps every text file it came with. The box is served by a new `POST /_agent-native/resources/skills-import` route, and `useSkillImport()` calls it from the client.
+- fb8275b: The built-in `open_app` MCP tool now names the app's own id. Its `app` parameter says to leave it out to open this app and gives this app's id, instead of the fixed example `'mail'`. An unknown app id now fails with an error that names this app's id and says to leave `app` out or, where it's offered, call `list_apps`, so a model connected to an app such as `mail-2` can recover instead of stopping.
+- 97f51df: Creating an additional organization preserves the caller's current organization unless the caller explicitly activates the new one.
+- 9e1bec2: Load action queries in a Desktop pane that is rendering while its window is hidden. Inactive panes stay paused, and background reads carry no user interaction signal.
+- 34512ab: Adding a skill from a big GitHub repository no longer times out when the person has a GitHub connection. When a link covers more than 80 files, a public repository is read as one archive download instead of one request per file. When there's no usable archive (a private repository, one over the download cap, or an app without the ZIP reader), it still reads through the connection up to 120 files, and past that asks for a link to one skill's folder. When the connection can't open a repository, the Add skill box says so instead of asking to connect GitHub, and a timed-out import says it took too long, in every language, instead of showing an empty error.
+- a7ad303: When a messaging request such as a Slack mention stalls, say in its thread that the agent is trying again, and after a second stall say that it stopped. Before, the request could end with no reply. A retry is also now told what the earlier attempt already did, so it doesn't repeat finished work.
+- 6882dc7: Include `incompleteSteps` in the recurring-jobs sweep 500 response so failed app sweep handlers can be identified.
+- f198525: A chat without a scope no longer shows or sends context that belongs to another app or page.
+- 2ab02e8: Filter confirmed Vector tracking fetch failures from browser error reporting.
+- d10145f: The `connection-deleted` workspace-connection lifecycle event now carries the deleted row's `provider`, so a listener can clean up provider credentials whichever path deleted the row.
+- Updated dependencies [2bac956]
+- Updated dependencies
+  - @agent-native/actions@0.1.12
+  - @agent-native/agentkit@0.242.0
+  - @agent-native/recap-cli@0.5.123
+
 ## 0.241.1
 
 ### Patch Changes
@@ -4640,342 +4750,5 @@
 - Updated dependencies [58d9dc3]
   - @agent-native/recap-cli@0.5.27
   - @agent-native/toolkit@0.19.5
-
-## 0.177.0
-
-### Minor Changes
-
-- cc2a915: Standardize framework persistence on PostgreSQL. Local development uses PGlite,
-  hosted deployments use PostgreSQL, and the database client, schema, migrations,
-  templates, docs, and tooling now target PostgreSQL directly.
-
-### Patch Changes
-
-- 92c5992: Add Sigma's remote MCP server to the integration catalog with OAuth setup guidance and branded logo support.
-- b804f4a: MCP/WebMCP instructions now advertise the app's key tools from
-  `initialToolNames` (override with `mcp.keyToolNames`) and name `view-screen`
-  literally. MCP tool results keep the deep link and surface
-  `nextRequiredAction` as "Next: …".
-- 6c84a09: Automatically register template WebMCP actions on public and private app
-  surfaces, with an explicit opt-out for exceptional shells.
-- 464c3fc: Expose linked design-system context consistently to external MCP and WebMCP agents.
-- cef8c06: Group organization switcher actions into clearly labeled workspace, account, organization, and tools sections.
-- 52944fb: Load the tracking registry lazily from the action lifecycle wrapper so `@agent-native/core`'s browser entry no longer pulls `server/deploy-environment` and the database client into client bundles, which crashed the Slides deck editor at load. A test now walks the browser entry's static import graph and fails on any server-only module.
-- cef8c06: Add opt-in persistent agent sidebar toggles, customizable toggle icons, and hideable inline collapse controls.
-- 4ca5522: Expose the current sync-event batch to action invalidation predicates so apps can keep cache refreshes narrowly scoped.
-- cef8c06: Route Clips' shadcn UI primitives through the shared Toolkit while preserving its intentional line-tab variant.
-- 71ebb30: `loadAgentDesignSystemContext` returns a bounded summary on reads and the full design-system context only when asked (`{ full: true }`); an unreadable link now says whether retrying can help.
-- 2ab0a5e: Fix extension/slide content patches ending the agent's turn on the first text
-  mismatch instead of letting the model retarget. Extension and slide literal
-  find/replace edits now fall back to whitespace-flexible matching (tolerating
-  re-indentation and CRLF/LF differences), report the closest-matching lines
-  when nothing is found, and flag more than one match as ambiguous instead of
-  silently patching the first one.
-- 98a61a0: External MCP/WebMCP surfaces now hide turn-ending in-app question actions (`endsTurn: true`) by default and accept tool inputs/results up to 500,000 characters, so external agents author and save whole screens, decks, and documents directly instead of stalling on an in-app answer or hitting the old 20k/50k character caps.
-
-  The page-local WebMCP action bridge now sends the calling browser tab id (`X-Agent-Native-Browser-Tab`, the header the action routes resolve into `getRequestRunContext()?.browserTabId`), so `readAppStateForCurrentTab` scopes navigation and selection reads for a WebMCP call to the tab that made it instead of whichever tab last wrote the global key.
-
-- cb3a95f: Add opt-in canonical organization federation across Agent-Native app deployments.
-- 8199216: Add an optional `exhaustedDraftPrefix` to `AgentLoopFinalResponseGuardResult`. When the final-response guard's retries are exhausted, an app that sets this field keeps the model's non-empty draft and prepends the prefix instead of replacing it with `fallbackMessage`; an empty draft still falls back to `fallbackMessage`. Apps that don't set the field keep the existing replace behavior.
-- 2815f2a: Make the Builder free-credits service list open when users click "+8 more" during onboarding.
-- 324b27e: Fix org creation and SSO login failing with `value "<epoch ms>" is out of range for type integer` by widening `organizations`, `org_members`, `org_invitations`, `app_member_roles`, `workspace_apps`, `identity_sso_flow_state`, and `identity_sso_jti` millisecond-timestamp columns from `INTEGER` to `BIGINT`. Also corrects the Drizzle schema for these tables plus `chat_threads`, `email_log`, and `app_secrets`, which declared their (already- or now-)BIGINT timestamp columns as `integer(...)` — silently mistyping them as `number` when node-postgres actually decodes `BIGINT` as a string.
-- 9e6f642: Pass the input shape expected by the active WebMCP host adapter, including the
-  Codex page adapter.
-- aa4f7b6: Steer WebMCP clients toward direct mutations when current selection or item
-  context already identifies a focused edit target.
-- bea5bbd: Update the package README with the current Agent-Native positioning, quick start, architecture, and app examples.
-- 7b19c49: Add an authenticated compare-and-set application-state route for race-safe browser acknowledgements.
-- a22a313: `/_agent-native/health` reports `database.runningApp` and only claims
-  `identityMismatch` when the runtime can derive its own app identity; a hosted
-  bundle that resolves no slug/id reports the gap instead of blocking every
-  production cutover. The deploy smoke check warns on identity mismatch for this
-  rollout rather than failing.
-- 30b1941: Add `summarizeHtmlStyles` and `formatHtmlStyleSummary` to `@agent-native/core/shared` so a current-screen read can print the style vocabulary shared by sibling HTML fragments (backgrounds, text and accent colors, fonts, heading sizes) and an agent editing one item matches the others instead of inventing values.
-- cef8c06: Allow apps to place the shared environment badge in an inline brand slot and opt out of the provider-level badge.
-- f11c6be: Keep the cached app shell loader from flashing during client hydration.
-- 42f5fc3: Job and automation status writes keep application-owned frontmatter (such as a Factory Slack channel) instead of dropping those YAML extras when a run completes.
-- 85582cb: Make Agent-Native OpenTelemetry spans parent correctly under each agent run and
-  export bracketed model calls as live per-call spans.
-- Release all public npm packages with a patch version bump.
-- bb13ba4: Use the shared branded background for generated Agent-Native OG images.
-- cef8c06: Keep organization switching and management actions together, ordered with member invitations before settings and organization creation.
-- a7634e2: Use the docs homepage WebGL halftone field for shared public-page backgrounds.
-- 434fbb2: Add flag-gated silent browser identity handoff across canonical hosted apps.
-- 1852196: Skip unchanged dashboard writes and history snapshots so autosave stays frequent without creating duplicate revisions.
-- 0d68c54: Allow long-lived operation groups to coalesce remote undo entries.
-- 4c25e85: Fix desktop terminal colors and app surface loading behavior.
-- df9cfb2: Prevent Workspace settings from flashing Builder connection actions while status loads.
-- 2ab0a5e: Stop a tool call on the first failure, instead of retrying it three times, when its error text embeds a nested A2A/ask_app delegation's own permanent-precondition marker ("needs a setup step outside this turn" or "code: permanent_precondition").
-- 056e5f2: Remove obsolete built-in template Wrangler deployment artifacts and guidance now that first-party sites use Netlify.
-- 58d613a: Revalidate the current session before automatic beta redirects.
-- 859a891: Inject the session-replay iframe bootstrap at the first `</head>` that is real
-  markup rather than the first one anywhere in the string. A preview document
-  that inlines a script whose source mentions `</head>` had the bootstrap spliced
-  into that script's body, which unterminated a string literal and let the
-  bootstrap's own `</script>` close the host script early — the whole inlined
-  bundle then failed to parse and the preview silently lost every interaction.
-- b542ff2: Allow explicitly authenticated custom routes to reuse connect-minted MCP bearer sessions.
-- 9e54b12: Add canonical lifecycle and action-level analytics tracking across framework apps.
-- 96cb0c5: Scope agent context, navigation, WebMCP actions, and sidebar chat state to the active browser tab.
-- 801aedd: Preserve composed object input schemas while adding the explicit root object type required by MCP tool discovery.
-- cef8c06: Allow apps to add low-frequency utility links to the shared organization switcher menu.
-- 29bfdbc: Surface a failed Builder connection-status read instead of leaving the
-  first-run "Activate Builder.io free credits" CTA silently inert. `statusResolved`
-  only flips on a successful status response, so a 404, a 500, or the 10s abort
-  left the button fully styled and dead for the rest of the session with nothing
-  rendered and nothing logged.
-- 4c0dd7a: Warm the root route data endpoint when it enters the viewport.
-- c5b58a7: Make focused WebMCP edits self-correcting by advertising required fields and preserving safe action contract errors.
-- 947a973: Remove the `window.__agentNativeWebMcp` page helper when the last WebMCP registration stops, report an honest failed status from `ready()` when no registration exists, and keep same-origin `{ origin }` calls on the normal page listing so the polyfill does not reject them.
-- 47ceaf2: Publish a `window.__agentNativeWebMcp` page helper for browser agents that wraps readiness, discovery, the host input contract, stale-descriptor retries, and pending handles for short evaluators; register WebMCP tools concurrently so a hidden browser pane no longer pays one throttled timer wake-up per tool; and re-poll the sync transport after WebMCP writes so the UI repaints without a reload.
-- Updated dependencies [e29fee8]
-- Updated dependencies [cef8c06]
-- Updated dependencies
-- Updated dependencies [73c36ce]
-  - @agent-native/toolkit@0.19.4
-  - @agent-native/recap-cli@0.5.26
-
-## 0.176.5
-
-### Patch Changes
-
-- 345fcd7: Allow signed Creative Context background processors to bypass session auth and
-  cover both processor HMAC routes.
-- 1670de6: Fix a cold-start latency bug where `/_agent-native/auth/session` (and the
-  other early auth/sign-in routes) waited for the entire default-plugin
-  bootstrap chain — agent-chat, org, integrations, and every other unrelated
-  default plugin — before Better Auth even mounted. The default (non-BYOA)
-  branch of `createAuthPlugin` now marks its own routes ready and mounts
-  Better Auth the same way the BYOA branch already did: without serializing
-  behind `awaitBootstrap`. Better Auth and the DB client are lazy singletons
-  that only need the database reachable when a request actually runs, not
-  anything the rest of bootstrap sets up.
-- d729669: Auth marketing pages always place the "New to {app}? Learn more" link in the bottom-right corner. Removed the `learnMorePlacement` opt-in that only `slides` and `calendar` set — every app now shares the same layout.
-- 938400f: Initialize the page-local WebMCP polyfill when native WebMCP is unavailable.
-- f082ec8: Expose default MCP guidance and human-readable action titles across WebMCP and MCP metadata.
-- 3e53f82: Clear stale browser-session WebMCP tools when live discovery fails.
-- 7dccc22: Make external AI hosts discoverable from Integrations and route familiar Claude, OpenAI, Codex, Cursor, and Grok names into one shared MCP setup flow.
-- 345dc58: Export `deleteAutomationRuns` so apps can clear reusable automation history when deleting scoped jobs.
-- 8d2e8d8: Allow review composers to hide the human comment action when a host provides a dedicated agent workflow while keeping implicit submission aligned with the visible action.
-- 2b25c01: Keep desktop UI and terminal chats in the same sidebar surface with scoped terminal workspaces and friendlier Claude errors.
-- 1670de6: `/_agent-native/health/google` now probes the actual configured redirect URI
-  against Google, not just the client id/secret. `redirect_uri_mismatch` — the
-  most common real-world Google OAuth failure — used to be invisible to this
-  health check; it now shows up as `redirectUriStatus: "mismatched"` and pages
-  (503) alongside the existing `status: "invalid"` case, gated so a managed pair
-  intentionally left unregistered (declared `managedConnection` other than
-  `"required"`) doesn't false-page.
-
-  `/_agent-native/identity` and `/_agent-native/embed/start` (the workspace-app
-  SSO and MCP App embed handshake routes) are now registered synchronously
-  before the DB-dependent bootstrap chain, alongside `/ping` and `/health` —
-  previously a cold function made the desktop/mobile shell's embed handshake
-  wait 4-5s for unrelated init before first paint. Security response headers
-  and the framework CORS middleware moved earlier with them so both routes
-  still get baseline protection.
-
-  `/_agent-native/health` also reports an additive
-  `alerts.chatHealthSlackWebhookConfigured` boolean so an unconfigured
-  `NOTIFICATIONS_SLACK_WEBHOOK_URL` — which silently no-ops the chat-health
-  outage alert — is visible instead of only discoverable by nobody getting
-  paged during an outage.
-
-- 1027d81: Re-registering an agent engine no longer keeps its previous priority slot.
-  `Map.set` on an existing key preserves the original insertion position, so an
-  engine re-registered over an earlier one silently stayed wherever it first
-  landed. Engine detection walks that map in order, which left a stale entry
-  ahead of Builder and read a provider key on the path that is supposed to
-  resolve without touching one.
-- 1466345: Nudge users toward their host agent chat from prompt popovers and shared
-  sidebar surfaces.
-- acf64f9: Keep auth marketing previews flush to the viewport, add a softer preview shadow, and show verification copy in light mode and local development flows.
-- 9528d62: Fix the auth marketing screenshot blur, which was set to 0.3px instead of the
-  intended 3px.
-- ea85886: Fix Builder personal access token uploads by including their target space.
-- 9c3eded: Allow Builder resumable upload retries to cancel stale GCS sessions.
-- 765f263: Fix an infinite redirect loop when an app sets `homePath: "/"`. The auth guard
-  served the framework login document at `/` whenever marketing content was
-  configured, but for a root-home app `/` is the authenticated app shell — so a
-  signed-in visitor was bounced from `/` to `/` forever. The guard now serves the
-  app shell at `/` (letting the client session gate own sign-in) when the app home
-  is the root, and only serves the login document there for apps whose home is a
-  separate path.
-- 0a1317c: Keep Core and Creative Context in one Node-style Nitro server chunk to prevent standalone cold-start failures.
-- f44279a: Fix WebMCP action execution when hosts omit an abort signal.
-- 3d73d24: Focus the agent sidebar composer when a user opens it.
-- 1670de6: `/_agent-native/health?strict=1&schema=1` no longer reports a deploy healthy
-  when it silently fell back to a local database, and its schema probe now
-  covers Better Auth's own tables. `runDatabaseSchemaHealthCheck` requires
-  `user`, `session`, `account`, `verification`, and `jwks` whenever auth is
-  enabled (skipped only when `AUTH_DISABLED` is set), so a missing `jwks` table
-  now shows up as `schema.ok: false` instead of only surfacing as a 500 on the
-  Better Auth route. The response also carries an additive `auth` object
-  (`baseUrlHost`, `requestHost`, `hostMismatch`) so a probe can tell a
-  configured production host apart from the host actually being served.
-
-  `getDbExec()` now throws a typed `HostedRuntimeLocalDatabaseError` instead of
-  silently opening a local PGlite data directory when a hosted function invocation (not
-  a Netlify build step, which also sets `NETLIFY=true`) resolves no database
-  URL — a serverless instance's local filesystem is ephemeral and per-instance,
-  so this was a deploy that looked green while quietly running on throwaway
-  data.
-
-  Adds `scripts/smoke-check-health.ts`, used by the prebuilt Netlify deploy
-  workflow's smoke-test step to assert the health body (readiness, dialect,
-  schema, and — for production — the host match) instead of only the HTTP
-  status code, and to check the Better Auth `jwks` route returns real keys.
-
-- 1670de6: The LLM-completion retry loop now honors a provider's `Retry-After` header
-  (seconds or HTTP-date, capped at 60s) instead of always sleeping a fixed
-  exponential backoff. `classifyProviderError` parses the header (reusing the
-  provider-api quota governor's parser via a new shared
-  `packages/core/src/shared/retry-after.ts` helper) and the engine error/stop
-  event shape carries the result as `retryAfterMs`. The retry loop's sleep and
-  its run-budget estimate now use the same number, so a 429 with a longer
-  provider-requested wait either waits that long or — if it would not fit the
-  remaining run budget — surfaces the error instead of silently truncating the
-  wait.
-- 4fa738a: Improve local authentication and Builder connection onboarding.
-- 1670de6: Log the real Better Auth error code/message and report it to Sentry before
-  sanitizing the direct Better Auth handler's error responses, so a
-  misconfiguration like `INVALID_ORIGIN` is visible in logs/Sentry instead of
-  only showing the generic public error message.
-- d5506c1: Include Google Contacts scopes in the reusable Gmail workspace connection so Mail contact autocomplete can read saved and other contacts.
-- Release all public npm packages with a patch version bump.
-- 1670de6: `decodeOAuthState` no longer returns a success-shaped object on a missing,
-  tampered, or malformed OAuth `state` parameter — it now returns a
-  discriminated `{ ok: true, ...payload } | { ok: false, reason, redirectUri }`
-  result, so a bad-signature or corrupted state (e.g. a rotated
-  `OAUTH_STATE_SECRET`/`BETTER_AUTH_SECRET`) can no longer be silently processed
-  as an anonymous plain sign-in with owner/org/desktop context dropped. All 13
-  callers now check `ok` and log a structured
-  `[agent-native][oauth] state decode failed` warning (via the new
-  `logOAuthStateDecodeFailure`) before falling back to their existing OAuth
-  error page.
-
-  `checkGoogleSignInCredential` and `checkGoogleManagedCredential` accept an
-  optional `redirectUri` and, when supplied, also probe Google's authorize
-  endpoint (`probeGoogleRedirectUri`) to classify it as `registered`,
-  `mismatched`, or `unknown` — the credential-only token-exchange probe used a
-  constant fake redirect URI and structurally could not detect
-  `redirect_uri_mismatch`, the most common real Google OAuth failure.
-
-  `describeGoogleSignInCredentialPairs` gained test coverage confirming
-  `mismatched` is a plain fact about the two credential pairs, independent of
-  credential mode.
-
-- ba865ef: Keep scheduler status writes from dropping job frontmatter the editor owns. Let Factory claim and queue recovered folder jobs that lost domain or appId tags.
-- 8ff5fe7: Expose safe public actions through page-local WebMCP and provide a reusable
-  registration component for custom app roots.
-- 41c7ebb: Restore the auth marketing link and refine its responsive, themed screenshot layout.
-- eb59867: Update the default Agent-Native OG image template: new monochrome logo mark, solid `#0A0A0A` background (grid pattern removed), and updated title/accent text colors.
-- d5506c1: Put recommended guided-question choices first and preselect them in question flows.
-- 1670de6: Records which app first owns a shared database, and surfaces it on
-  `/_agent-native/health`. `runFrameworkReleaseMigrations` now writes a
-  `framework.database_identity` setting (`{ app, recordedAt }`, keyed by the
-  app slug falling back to app id) right after the framework schema exists,
-  using a write-once CAS so a second app booting against the same database can
-  never repoint an existing record. The health probe reads it back through the
-  same connection its `SELECT 1` already opened, bounded by the same deadline,
-  and reports `database.identity` (`recorded` / `unrecorded` / `unreadable` /
-  `timeout`), `database.identityMismatch`, and a pooler-agnostic
-  `database.fingerprint` next to the existing `urlHash`. `identityMismatch` is
-  only ever true when a recorded identity disagrees with the app actually
-  running — nothing else on this axis existed before, which is how a
-  copy-pasted repair once pointed several beta sites' database URL at another
-  app's production database undetected. `scripts/smoke-check-health.ts` now
-  fails a deploy on `identityMismatch: true` and warns (without failing) on the
-  other three states.
-- e3900a6: Retry managed messaging requests through a distinct usable model provider when the selected credential is rejected before agent output, and make terminal delivery retries idempotent.
-- 9755eb0: Restore the Slides sign-in marketing composition with a blurred preview, an overlapping auth card, and a stable image layout.
-- 341c6d5: Scope workspace-file persistence to the active organization instead of the global legacy shared owner.
-- eb59867: Update `AGENT_NATIVE_DEFAULT_SOCIAL_IMAGE` to the new marketing OG/social preview image.
-- 647ebfb: Preserve Builder signup attribution through standard OAuth and track failed first-run completion requests.
-- cc0a806: Make the `turn-into-app` skill stop and report when a scaffold fails, times out, or is denied instead of substituting another stack, post the source brief before scaffolding rather than at handoff, and read spreadsheet inputs from structure and the sheet's own instruction text rather than from an assumed colour convention.
-- cf8a596: Let authenticated Builder consumers share one request-authorization resolver, including the org-scoped, read-only Publish MCP grant used by Content database sources, while preserving legacy key fallback.
-- 4071795: Mark delegated app-agent responses as unverified until the caller reads back persisted state.
-- f44279a: Publish WebMCP registration progress so a partial tool list is distinguishable
-  from a complete one. Tools register one at a time, so a discovery caller that
-  read `document.modelContext.getTools()` mid-flight saw a truncated list with no
-  way to tell it was truncated, and reported live tools as missing. Read the new
-  state with `getAgentNativeWebMcpStatus()`, or from the page world via
-  `window.__agentNativeWebMcpStatus`, which reports `registering`, `ready`, or
-  `failed` with registered/total counts. Concurrent starts share one in-flight
-  registration, and failed passes preserve the number of tools accepted before
-  the failure.
-- Updated dependencies
-- Updated dependencies [760d108]
-  - @agent-native/recap-cli@0.5.25
-  - @agent-native/toolkit@0.19.3
-
-## 0.176.4
-
-### Patch Changes
-
-- 24c0a3e: Return HTTP 500 for unclassified signup failures instead of reporting them as account conflicts.
-- afea78a: Re-check the stored `_collab_docs` version on every cached Y.Doc read, so a
-  serverless instance no longer serves collaboration text that a peer instance
-  moved past. `applyText` gains a `validateBase` hook for callers that need the
-  converged pre-diff text checked inside the write lock.
-- 56404c7: Restore Creative context as a Share tab and compact its submission controls.
-- afea78a: Add an `emptyStateFooter` slot to the agent chat, rendered below the empty-state suggestions. Unlike `threadFooterSlot` it never survives the first message, so a first-run affordance can sit with the suggestions without following the user through the conversation. Also forwards `onMessageCountChange` through `AgentPanel`/`AgentChatSurface` so a host can tell an empty thread from a started one. Fixes `onMessageCountChange` being swallowed by the multi-tab chat's own tab counter instead of reaching the host.
-- 3e4a129: Prefer direct WebMCP and cataloged app actions before delegated app-agent work.
-- 9a1011e: Register direct WebMCP action tools on token-authenticated app surfaces.
-- 9de6cb9: `createDrizzleConfig` accepts a `url` option that takes precedence over `DATABASE_URL` and `<APP_NAME>_DATABASE_URL`, so an app can point drizzle-kit at a direct database endpoint while the app itself keeps querying through a pooler. A Neon pooler is PgBouncer in transaction mode and cannot run migration DDL. A blank or unset `url` still falls back to the environment, so `url: process.env.DATABASE_URL_UNPOOLED` is correct on hosts that set only `DATABASE_URL`.
-- 63dfbc8: Report effective deployment database configuration in env-status checks.
-- c9ed8ff: Batch provider secret reads when agent engine detection has to check provider keys. `detectEngineFromUserSecrets` probed each engine's keys one at a time and `resolveSecret` walks four scopes per key, so `/_agent-native/agent-engine/status` cost roughly 50 serial reads per poll for accounts without a Builder connection — bring-your-own-key users, and anyone with no provider configured at all. It now warms the request memo with one batched read per scope. Builder-connected accounts already resolved without reading a provider key and are unaffected.
-- 3275e6f: Make `detectEngineFromUserSecrets` batch-load candidate provider credentials
-  in one read per identity scope instead of sweeping the whole engine registry
-  one point read at a time. An unconfigured request (e.g. the polled
-  `/_agent-native/agent-engine/status` gate in local dev) previously issued ~80
-  sequential `app_secrets` reads per call; it now reuses the existing
-  `prefetchSecrets` memo so the per-engine usability checks answer from the
-  request cache. Same precedence, identity scoping, and unreadable-store
-  propagation.
-- 1cd665a: Redirect returning Builder employees from production to beta before the app bundle loads.
-- 8b060aa: Bound database admin table catalog row-count queries.
-- 6d5f99a: Avoid prefetching provider secrets before checking a connected Builder account.
-- 79861ce: Expose fetchable WebMCP compatibility manifests and direct action endpoints alongside the existing browser, MCP, and A2A surfaces.
-- ea7c5f3: Allow a usable Builder key pair to remain available when an unreadable OAuth row is present.
-- 0566ce9: Make `/act` implement the latest plan when the plan-mode callout is available.
-- 485642e: Keep hosted Dispatch app launches inline outside Builder editor sessions.
-- Release all public npm packages with a patch version bump.
-- 9c047e3: Batch provider credential reads while building the model catalog.
-- ee3a826: Keep the global chat shortcut from intercepting editable content.
-- 5404eca: Make MCP settings more scannable with a distinct app icon and click-to-reveal host instructions.
-- a5686be: Refresh open app data after successful mutating actions run through direct MCP tools.
-- 5eeee8d: Launch terminal providers with a reliable native PTY environment and lifecycle cleanup.
-- 1aad450: Let apps outside the Builder hosting pipeline use the hosted Realtime Gateway.
-
-  Set `AGENT_NATIVE_REALTIME_TRANSPORT=hosted` on a Postgres-backed production
-  deploy that already has a `BUILDER_PRIVATE_KEY`, and the app registers its own
-  database and origin with the gateway on demand, then mints subscribe tokens against the
-  channel it gets back. The gateway URL is now derived from
-  `BUILDER_GATEWAY_BASE_URL` when unset, so hosted realtime needs one env var
-  instead of four. Pipeline-injected channels still win, and anything missing
-  (no key, a deploy preview, the org not in the rollout)
-  leaves the app on its own `/_agent-native/poll`.
-
-  Registering an origin requires positive evidence that this process is the
-  deployment serving it, so a production build run on a laptop cannot repoint
-  production's channel at another database. A platform runtime marker counts
-  (`NETLIFY`, `VERCEL`, `K_SERVICE`, `AWS_LAMBDA_FUNCTION_NAME` and the like, plus
-  Netlify's per-deploy `DEPLOY_PRIME_URL` / `DEPLOY_URL`); `NODE_ENV` and the
-  generic `URL` deliberately do not, because both travel with a copied `.env`.
-
-  A self-hosted container or VM has no such marker and declares its origin
-  instead, with `AGENT_NATIVE_REALTIME_APP_URL`. That value wins over the resolved
-  self URL when set. Without either, registration declines and logs why.
-
-- 8b393d4: Route chat health outage alerts to Slack instead of the in-app notification inbox.
-- 08aa90d: Allow OAuth state to carry a signed provider-resource target for reconnect flows.
-- d75ca12: Add `splitAgentChatContextFromMessage`, the inverse of `appendAgentChatContextToMessage`, so a consumer can tell the user's prompt apart from the context an app attached to it.
-- c9aa273: Keep ambient composer context chips stable when their label changes.
-- b9fd516: Sync generated action field guidance across workspace and template scaffolds.
-- 65abfdd: Redirect Builder employees to beta instantly from the cached browser marker, without waiting on a session round trip.
-- Updated dependencies
-- Updated dependencies [0566ce9]
-  - @agent-native/recap-cli@0.5.24
-  - @agent-native/toolkit@0.19.2
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).
