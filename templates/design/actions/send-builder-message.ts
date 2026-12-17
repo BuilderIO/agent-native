@@ -75,7 +75,7 @@ export default defineAction({
       });
     }
 
-    if (!firstPrompt && isContainerToolsEnabled()) {
+    if (!firstPrompt && isContainerToolsEnabled() && !isOutsideAgentCall(ctx)) {
       fail(
         "Make this change yourself with container-read, container-edit, container-write and container-bash, then call container-commit.",
         { errorCode: "use_container_tools", statusCode: 409 },
