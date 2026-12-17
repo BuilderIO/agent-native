@@ -92,9 +92,7 @@ describe("openFusionToolSocket", () => {
   });
 
   it("waits for a waking container, then connects", async () => {
-    const ready = mintMock.getMockImplementation();
     mintMock.mockResolvedValueOnce({ status: "waking", retryAfterMs: 0 });
-    mintMock.mockImplementation(ready!);
     const socket = openFusionToolSocket({ projectId: "p", branchName: "b" });
     try {
       await expect(socket.call("read", ["x"])).resolves.toEqual({
