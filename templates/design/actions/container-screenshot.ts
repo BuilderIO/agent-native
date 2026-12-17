@@ -8,7 +8,6 @@ import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { z } from "zod";
 
 import {
-  containerToolOutputSchema,
   runContainerTool,
   toolResultSchema,
 } from "../server/lib/container-tools.js";
@@ -34,7 +33,9 @@ export default defineAction({
   readOnly: true,
   http: false,
   mcpTool: false,
-  outputSchema: containerToolOutputSchema.extend({
+  outputSchema: z.object({
+    output: z.string(),
+    projectInstructions: z.string().optional(),
     screenshots: z.array(
       z.object({
         width: z.number(),
@@ -61,7 +62,7 @@ export default defineAction({
           data: Buffer.from(image.data, "base64"),
           mimeType: image.mediaType,
           filename: `design-${designId}-app-${image.width}.${image.mediaType.split("/")[1] ?? "png"}`,
-          ownerEmail,
+          ...(ownerEmail ? { ownerEmail } : {}),
         });
         return { width: image.width, url: uploaded?.url ?? null };
       }),

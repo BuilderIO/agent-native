@@ -415,7 +415,7 @@ describe("mintFusionToolSession", () => {
     await expect(
       mintFusionToolSession({ projectId: "project-1", branchName: "b" }),
     ).resolves.toEqual(session);
-    const [input, init] = vi.mocked(fetch).mock.calls[0]!;
+    const [input, init] = vi.mocked(fetch).mock.calls[0] ?? [];
     expect(new URL(String(input)).pathname).toBe(
       "/projects/branch/tool-session",
     );

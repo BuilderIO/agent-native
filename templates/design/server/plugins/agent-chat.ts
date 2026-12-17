@@ -330,9 +330,7 @@ export default createAgentChatPlugin({
       ),
     ),
   ),
-  initialToolNames: containerToolsEnabled
-    ? [...INITIAL_TOOL_NAMES, ...CONTAINER_TOOL_NAMES]
-    : INITIAL_TOOL_NAMES,
+  initialToolNames: INITIAL_TOOL_NAMES,
   realtimeVoice: DESIGN_REALTIME_VOICE,
   mcp: {
     appApprovalPage: true,

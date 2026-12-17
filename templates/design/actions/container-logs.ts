@@ -2,7 +2,6 @@ import { defineAction } from "@agent-native/core/action";
 import { z } from "zod";
 
 import {
-  containerToolOutputSchema,
   runContainerTool,
   toolResultSchema,
 } from "../server/lib/container-tools.js";
@@ -25,7 +24,9 @@ export default defineAction({
   readOnly: true,
   http: false,
   mcpTool: false,
-  outputSchema: containerToolOutputSchema.extend({
+  outputSchema: z.object({
+    output: z.string(),
+    projectInstructions: z.string().optional(),
     state: z.string(),
     cursor: z.number(),
     dropped: z.number(),
