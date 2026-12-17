@@ -241,10 +241,12 @@ export function StitchManager({
       await stitch.mutateAsync({
         recordingId: target.id,
         sourceRecordingIds: sources.map((r) => r.id),
-        sourceSnapshots: sources.map((r) => ({
-          recordingId: r.id,
-          mediaUpdatedAt: r.mediaUpdatedAt!,
-        })),
+        sourceSnapshots: sources.map((r) => {
+          if (!r.mediaUpdatedAt) {
+            throw new Error(t("stitchManager.videoUrlMissing"));
+          }
+          return { recordingId: r.id, mediaUpdatedAt: r.mediaUpdatedAt };
+        }),
       });
       await uploadBlobInChunks({
         blob,
