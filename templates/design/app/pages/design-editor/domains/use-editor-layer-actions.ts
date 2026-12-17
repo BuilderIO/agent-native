@@ -1712,7 +1712,6 @@ export function useEditorLayerActions({
     showOnCanvas: editorModes.showScreenOnCanvas,
     refreshFrame: editorModes.appFrameRefresh,
     pendingRefreshId: editorModes.pendingRefreshFrameId,
-    pendingRefreshChoice: editorModes.pendingRefreshChoice,
     onPendingRefreshStarted: editorModes.clearPendingRefreshFrame,
   });
   const interactBatchScreens = useMemo(

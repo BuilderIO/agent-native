@@ -1,5 +1,15 @@
 # @agent-native/toolkit
 
+## 0.244.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- ceb29db: Background checks that only watch for a change stop polling while the sync stream is connected. The navigate-command check now follows its app-state event instead of reading every 15 seconds, and a new `useSyncStreamConnected()` hook tells other loops when they can do the same. The multi-tab chat checks agent-team runs every 3 seconds only while a chat or sub-agent is running, and once a minute otherwise.
+- Updated dependencies
+  - @agent-native/agentkit@0.244.0
+  - @agent-native/design-system@0.244.0
+
 ## 0.243.0
 
 ### Minor Changes
@@ -2157,12 +2167,5 @@
 - cef8c06: Route Clips' shadcn UI primitives through the shared Toolkit while preserving its intentional line-tab variant.
 - Release all public npm packages with a patch version bump.
 - 73c36ce: Preserve non-overlapping local edits when a newer authoritative rich-document revision arrives, and report overlapping changes without replacing the local draft.
-
-## 0.19.3
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- 760d108: Add an opt-in DataGrid edge affordance that reveals horizontally scrollable content without replacing the native scroll surface.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

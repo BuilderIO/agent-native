@@ -406,14 +406,26 @@ describe("the page view", () => {
         },
       }),
     );
-
-    expect(container.textContent).toContain("clips.example.test/r/launch");
-    expect(container.textContent).toContain("Welcome");
-    expect(container.textContent).toContain("Clip");
-    expect(container.textContent).toContain("Form");
-    expect(container.querySelector("img")?.getAttribute("src")).toBe(
-      imageLoad(),
+    // The blocks are lazy chunks; a cold CI lane can need longer than settle().
+    await vi.waitFor(
+      async () => {
+        await act(async () => {});
+        expect(container.textContent).not.toContain("Loading");
+      },
+      { timeout: 5000 },
     );
+
+    // The editor can mount its nodes before the saved block data reaches them.
+    await vi.waitFor(async () => {
+      await act(async () => {});
+      expect(container.textContent).toContain("clips.example.test/r/launch");
+      expect(container.textContent).toContain("Welcome");
+      expect(container.textContent).toContain("Clip");
+      expect(container.textContent).toContain("Form");
+      expect(container.querySelector("img")?.getAttribute("src")).toBe(
+        imageLoad(),
+      );
+    });
     expect(container.querySelector("iframe")).toBeNull();
     expect(requests).toEqual([]);
   });

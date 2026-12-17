@@ -131,4 +131,8 @@ test("shards cover every workspace exactly once", () => {
   ]);
   assert.deepEqual(parseShard(["--shard=2/3"]), { index: 2, total: 3 });
   assert.throws(() => parseShard(["--shard=4/3"]));
+  assert.deepEqual(
+    [1, 2].map((index) => shardNames(["a", "b", "c"], { index, total: 2 })),
+    [["a", "c"], ["b"]],
+  );
 });

@@ -35,7 +35,9 @@ invent it.
 This feature is gated by the `full-app-building` lab (a host such as Builder
 can turn it on for its users). Trust that the fusion actions are unavailable
 or erroring when it is off, and tell the user full app building isn't
-enabled yet instead of attempting the actions.
+enabled yet instead of attempting the actions. `sync-builder-app` is the
+exception: with the lab off it only wakes the container and returns status
+`unknown`, which is not a build result.
 
 When a design already has a `fusionApp`, every app code change goes to its
 branch through `send-builder-message` (or `apply-builder-edits` for queued
@@ -165,24 +167,41 @@ taken there keeps the state name.
 `read-app-frame-status` `{designId}` lists the captured frames that show
 `Code changed`: an agent run since the capture changed a file behind the
 frame, a shared style or config file, or used tools whose files can't be
-listed. A refresh re-captures a frame from the running app. It can run any
-time and keeps that frame's unbuilt edits.
+listed. Refreshing such a copy captures a new copy from the running app and
+keeps the old copy, with its unbuilt edits, next to it, except right after
+the copy's own Build (see the leans below).
+
+### Live Frame And Copies
+
+Each route has one live frame: the running app. It can't be edited. When the
+user asks to change the live frame, make a copy first with
+`capture-screen-to-canvas`, then edit the copy with `edit-design`. Copies never
+update on their own.
 
 ### Building Edits Made On Captured Frames
 
-Frame edits stay on the frame until the user asks to build them. Build is per
-frame: `build-frame-changes` `{designId, frameIds}` sends that frame's unbuilt
+Frame edits stay on the frame until the user asks to build them. The user
+asks from the selection composer: the message carries the copies' `frameIds`.
+When a copy shows `Code changed`, the composer holds the send until the user
+picks: building on the latest app sends it as usual; refreshing the copy first
+drops it from the message. Build is per frame: `build-frame-changes` `{designId, frameIds}` sends that frame's unbuilt
 edits to the app's agent in one run and returns the files the run changed
 (`null` means unknown, not none). One Build runs at a time per design.
-`read-build-batch` `{designId}` shows each change as sent (waiting for a
-refresh), landed or missed. A change counts as landed only when the refreshed
-capture shows its inline value or text. Missed changes return to the frame as
-unbuilt edits, to build again or drop.
+`read-build-batch` `{designId}` shows each change as unconfirmed, sent
+(waiting for a refresh), landed or missed. While a Build runs, its changes
+are unconfirmed: they stay on the frame marked building but can't be built
+again until the run ends. A change counts as landed only when the refreshed
+capture shows its inline value or text. Missed changes, and changes from a run
+that timed out or couldn't be confirmed, stay on the frame as unbuilt edits.
+A timed-out run may still be applying them, so check the running app before
+building them again; build again only what it doesn't show.
 
 By default, a sync follows these leans:
 
-- Code to frame: keep the user's frame edits; refresh takes the code's
-  version everywhere else.
+- Code to frame: the refresh that follows a copy's own Build replaces that
+  copy in place with the code's version and puts its unbuilt edits back on
+  top, even though the copy shows `Code changed`. Any other refresh of a copy
+  that shows `Code changed` makes a new copy and keeps the old one next to it.
 - Frame to code: the frame wins for what the user edited; code wins
   elsewhere.
 

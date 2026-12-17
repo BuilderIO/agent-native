@@ -1,4 +1,5 @@
 import {
+  startGoogleVerification,
   DESKTOP_OAUTH_HANDOFF_HEADER,
   desktopOAuthHandoffScheme,
   encodeOAuthState,
@@ -58,6 +59,8 @@ export default defineEventHandler(async (event: H3Event) => {
       };
     }
 
+    if (q.verification === "1")
+      return startGoogleVerification(event, redirectUri);
     const session = await getSession(event);
     const owner = session?.email;
     const desktop =
