@@ -88,8 +88,6 @@ const jaJP = {
     cornersMod: "ボタンや入力欄の角を四角くします。",
     scrollMod: "スクロールバーをつかみやすくします。",
     summaries: {
-      docs: "メモを取り、ドキュメントを共同編集できます。",
-      merge: "GitHub のプルリクエストをレビューし、変更にコメントできます。",
       appflowy: "ノートとデータベースでプロジェクトを計画。",
       dbeaver: "データベースを検索してテーブルを確認。",
       posthog: "PostHogのダッシュボードを表示。",
@@ -99,7 +97,6 @@ const jaJP = {
       design: "無限のキャンバスでアプリを作成。",
       mail: "いつもの Gmail でメールを読んで返信できます。",
       calendar: "お使いの Google カレンダーと同期できます。",
-      chat: "チームの Slack ワークスペースに接続できます。",
       "super-productivity": "タスクを計画し、作業時間を記録。",
       readest: "電子書籍を読み、ハイライトやメモを追加。",
       marimo: "リアクティブな Python ノートブックでデータを分析。",

@@ -89,8 +89,6 @@ const deDE = {
     cornersMod: "Weniger abgerundete Schaltflächen und Felder.",
     scrollMod: "Scrollleisten leichter greifen.",
     summaries: {
-      docs: "Schreibe Notizen und arbeite gemeinsam an Dokumenten.",
-      merge: "Prüfe Pull Requests auf GitHub und kommentiere Änderungen.",
       appflowy: "Plane Projekte mit Notizen und Datenbanken.",
       dbeaver: "Frage Datenbanken ab und prüfe Tabellen.",
       posthog: "Erkunde Dashboards aus deinem PostHog-Projekt.",
@@ -100,7 +98,6 @@ const deDE = {
       design: "Erstelle Apps auf einer unendlichen Leinwand.",
       mail: "Lies und beantworte E-Mails in deinem Gmail-Postfach.",
       calendar: "Synchronisiere deinen bestehenden Google Kalender.",
-      chat: "Verbinde den Slack-Workspace deines Teams.",
       "super-productivity": "Plane Aufgaben und erfasse deine Zeit.",
       readest: "Lies E-Books, markiere Textstellen und mache Notizen.",
       marimo: "Untersuche Daten in einem reaktiven Python-Notebook.",

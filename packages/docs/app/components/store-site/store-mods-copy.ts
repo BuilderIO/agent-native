@@ -25,17 +25,13 @@ const names: Partial<Record<string, string>> = {
   "super-productivity-alltasks": "All Tasks",
   "simple-sidebar": "Simple Sidebar",
   "browser-element-picker": "Browser Element Picker",
-  "local-assistant-mentions": "Assistant Mentions",
   "calendar-focus-blocks": "Focus Blocks",
   "calendar-meeting-briefs": "Pre-Meeting Briefs",
   "calendar-conflict-preview": "Conflict Preview",
-  "meetings-to-tasks": "Meetings to Tasks",
   "mail-priority-inbox": "Priority Inbox",
   "mail-split-pane": "Split Reading Pane",
   "mail-compose-dock": "Docked Compose",
   "mail-unanswered-questions": "Unanswered Questions",
-  "merge-review-draft-tray": "Review Draft Tray",
-  "content-promise-checklist": "Reviewed Promise Checklist",
   "figcraft-classic-tools": "Classic UI",
   "photocraft-history-wipe": "History Wipe",
   "pdfcraft-compare-ocr": "Compare OCR",
@@ -64,25 +60,18 @@ const summaries: Partial<Record<string, string>> = {
   "super-productivity-freshstart":
     "Reschedule overdue tasks without moving deadlines.",
   "super-productivity-alltasks": "Search tasks across all your projects.",
-  "local-assistant-mentions":
-    "Tag a named desktop assistant in a Docs comment or Team Chat thread.",
   "calendar-focus-blocks":
     "Find two-hour openings and review a focus block before saving it.",
   "calendar-meeting-briefs":
     "Generate a private prep brief directly from a calendar event.",
   "calendar-conflict-preview":
     "See overlapping events and preview a new time before you save.",
-  "meetings-to-tasks":
-    "Turn saved meeting action items into task proposals for review.",
   "mail-priority-inbox":
     "See the conversations that need your attention first.",
   "mail-split-pane": "Keep your inbox list open on the left while reading.",
   "mail-compose-dock": "Keep your inbox in view while writing a new message.",
   "mail-unanswered-questions":
     "Check every question in a message before you reply.",
-  "merge-review-draft-tray": "Keep your pending review comments in one tray.",
-  "content-promise-checklist":
-    "Find promises in your own note, jump to each one, and add a checklist.",
   "figcraft-classic-tools":
     "Dock tools across the top, with Layers on the left and Design on the right.",
   "photocraft-history-wipe":
@@ -109,7 +98,6 @@ const legacySummaries: Partial<Record<string, string>> = {
 };
 
 const appNames: Record<Exclude<ModAppId, "t3">, string> = {
-  "agent-native": "Agent-Native",
   ...firstPartyNames,
   figcraft: "FigCraft",
   photocraft: "PhotoCraft",

@@ -85,8 +85,6 @@ const zhCN = {
     cornersMod: "减少按钮和输入框的圆角。",
     scrollMod: "让滚动条更容易拖动。",
     summaries: {
-      docs: "记录笔记并协作编辑文档。",
-      merge: "审查 GitHub 拉取请求并评论更改。",
       appflowy: "用笔记和数据库规划项目。",
       dbeaver: "查询数据库并查看表格。",
       posthog: "浏览 PostHog 项目中的仪表板。",
@@ -96,7 +94,6 @@ const zhCN = {
       design: "在无限画布上构建应用。",
       mail: "在现有的 Gmail 收件箱中阅读和回复邮件。",
       calendar: "与现有的 Google 日历同步。",
-      chat: "连接团队现有的 Slack 工作区。",
       "super-productivity": "规划任务并记录用时。",
       readest: "阅读电子书，标记段落并记笔记。",
       marimo: "在响应式 Python 笔记本中探索数据。",

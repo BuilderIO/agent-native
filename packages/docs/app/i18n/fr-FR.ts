@@ -90,9 +90,6 @@ const frFR = {
     cornersMod: "Réduisez l’arrondi des boutons et des champs.",
     scrollMod: "Saisissez plus facilement les barres de défilement.",
     summaries: {
-      docs: "Prenez des notes et collaborez sur des documents.",
-      merge:
-        "Examinez les pull requests GitHub et commentez les modifications.",
       appflowy: "Planifiez vos projets avec des notes et des bases de données.",
       dbeaver: "Interrogez des bases de données et examinez des tables.",
       posthog: "Explorez les tableaux de bord de votre projet PostHog.",
@@ -102,7 +99,6 @@ const frFR = {
       design: "Créez des apps sur un canevas infini.",
       mail: "Lisez vos messages et répondez depuis votre boîte Gmail.",
       calendar: "Synchronisez votre agenda Google existant.",
-      chat: "Connectez l’espace Slack de votre équipe.",
       "super-productivity": "Planifiez vos tâches et suivez le temps passé.",
       readest: "Lisez des livres numériques, surlignez et prenez des notes.",
       marimo: "Explorez vos données dans un notebook Python réactif.",

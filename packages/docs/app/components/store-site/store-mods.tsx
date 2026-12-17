@@ -11,20 +11,13 @@ import {
   featuredMods,
   modImage,
   modIcon,
-  listedMods,
+  mods,
   modsForApp,
 } from "./store-mods-data";
 import { MacDownload } from "./store-parts";
 import { Rail } from "./store-rail";
 import { useStorePath } from "./store-site-flag";
 import { AppIcon, FeatureCard, tint } from "./store-tiles";
-
-// The desktop app's own launcher icons for the apps the website has no Store
-// entry for.
-const desktopIcons: Partial<Record<ModAppId, string>> = {
-  meetings: "meetings",
-  hyperframes: "hyperframes",
-};
 
 const t3 = apps.find((app) => app.id === "t3");
 
@@ -35,21 +28,16 @@ function useAppName() {
 }
 
 function AppBadge({ app, size }: { app: ModAppId; size: number }) {
-  const desktopIcon = desktopIcons[app];
-  if (desktopIcon || app === "agent-native")
+  if (app === "hyperframes")
     return (
       <img
         loading="lazy"
         decoding="async"
-        src={
-          desktopIcon
-            ? `/store-preview/icons/app-${desktopIcon}.png`
-            : "/agent-native-icon-dark.svg"
-        }
+        src="/store-preview/icons/app-hyperframes.png"
         width={size}
         height={size}
         alt=""
-        className={`shrink-0 rounded-[22%] object-contain ${desktopIcon ? "" : "bg-black p-2"}`}
+        className="shrink-0 rounded-[22%] object-contain"
         style={{ width: size, height: size }}
       />
     );
@@ -137,12 +125,11 @@ export function ModsBrowser({
     else next.set("app", id);
     setParams(next, { preventScrollReset: true });
   }
-  const list = (appId === "all" ? listedMods : modsForApp(appId)).filter(
-    (mod) =>
-      [appName(mod.app), copy.name(mod.id), copy.summary(mod.id)]
-        .join(" ")
-        .toLowerCase()
-        .includes(term),
+  const list = (appId === "all" ? mods : modsForApp(appId)).filter((mod) =>
+    [appName(mod.app), copy.name(mod.id), copy.summary(mod.id)]
+      .join(" ")
+      .toLowerCase()
+      .includes(term),
   );
   const promos = featuredMods.filter((mod) => list.includes(mod));
   return (
@@ -160,9 +147,6 @@ export function ModsBrowser({
             className="cursor-pointer appearance-none rounded-full border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] py-1.5 pr-9 pl-3.5 text-sm font-medium text-[var(--b-text-primary)]"
           >
             <option value="all">{copy.allApps}</option>
-            {selected && !modAppIds.includes(selected.app) && (
-              <option value={selected.app}>{appName(selected.app)}</option>
-            )}
             {modAppIds.map((id) => (
               <option key={id} value={id}>
                 {appName(id)}

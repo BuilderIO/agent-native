@@ -90,8 +90,6 @@ const esES = {
     cornersMod: "Redondea menos las esquinas de botones y campos.",
     scrollMod: "Agarra las barras de desplazamiento con facilidad.",
     summaries: {
-      docs: "Escribe notas y colabora en documentos.",
-      merge: "Revisa pull requests de GitHub y comenta los cambios.",
       appflowy: "Planifica proyectos con notas y bases de datos.",
       dbeaver: "Consulta bases de datos y examina tablas.",
       posthog: "Explora los paneles de tu proyecto de PostHog.",
@@ -101,7 +99,6 @@ const esES = {
       design: "Crea apps en un lienzo infinito.",
       mail: "Lee y responde correos desde tu bandeja de Gmail.",
       calendar: "Sincroniza el Calendario de Google que ya usas.",
-      chat: "Conecta el espacio de Slack de tu equipo.",
       "super-productivity": "Planifica tareas y registra tu tiempo.",
       readest: "Lee libros digitales, subraya y toma notas.",
       marimo: "Explora datos en un cuaderno reactivo de Python.",

@@ -322,10 +322,9 @@ export function StoreApps() {
           <h2 className={title}>{t("store.make")}</h2>
           <p className={muted}>
             {t("store.templates")} ·{" "}
-            <a href="/apps/mail">{firstPartyNames.mail}</a>,{" "}
-            <a href="/apps/calendar">{firstPartyNames.calendar}</a>,{" "}
-            <a href="/apps/content">{firstPartyNames.content}</a>,{" "}
-            <a href="/apps/design">{firstPartyNames.design}</a>.
+            <Link to={storePath("/apps/clips")}>{firstPartyNames.clips}</Link>,{" "}
+            <Link to={storePath("/apps/design")}>{firstPartyNames.design}</Link>
+            .
           </p>
           <Link to={storePath("/framework")} className="self-start underline">
             {t("store.begin")}
@@ -340,8 +339,7 @@ export function AppDetail({ app }: { app: App }) {
   const storePath = useStorePath();
   const t = useT();
   const shots = appScreenshots(app);
-  const canOpenInDesktop =
-    app.linkOnly || storeApps.some((entry) => entry.id === app.id);
+  const canOpenInDesktop = storeApps.some((entry) => entry.id === app.id);
   const template = app.url.startsWith("/") ? storePath(app.url) : undefined;
   const legacyUrl = !canOpenInDesktop && !template && app.url;
 
