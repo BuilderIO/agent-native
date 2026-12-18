@@ -2,7 +2,7 @@ import { useT } from "@agent-native/core/client/i18n";
 import { IconArrowRight, IconChevronDown } from "@tabler/icons-react";
 import { Link, useSearchParams } from "react-router";
 
-import { apps, isLinuxOnly } from "./store-content";
+import { apps } from "./store-content";
 import { ModCloseUp } from "./store-mod-detail";
 import { modArtwork, modDetail } from "./store-mod-details";
 import { useModCopy } from "./store-mods-copy";
@@ -17,8 +17,8 @@ import {
   modsForApp,
 } from "./store-mods-data";
 import { modHref, modsHub } from "./store-pages";
-import { MacDownload } from "./store-parts";
 import { Rail } from "./store-rail";
+import { useModSearch } from "./store-search";
 import { useStorePath } from "./store-site-flag";
 import { AppIcon, FeatureCard, tint } from "./store-tiles";
 
@@ -66,6 +66,7 @@ export function ModRail({ list = featuredMods }: { list?: readonly Mod[] }) {
             summary={copy.summary(mod.id)}
             action={t("store.viewMod")}
             image={image}
+            dimensions={"width" in mod ? mod : undefined}
             closeUp={detail && <ModCloseUp detail={detail} />}
             badge={<AppBadge app={mod.app} size={36} />}
           />
@@ -74,7 +75,13 @@ export function ModRail({ list = featuredMods }: { list?: readonly Mod[] }) {
     </Rail>
   );
 }
-export function ModRows({ list }: { list: readonly Mod[] }) {
+export function ModRows({
+  list,
+  summaries,
+}: {
+  list: readonly Mod[];
+  summaries?: Record<string, string>;
+}) {
   const path = useStorePath();
   const copy = useModCopy();
   return (
@@ -100,7 +107,7 @@ export function ModRows({ list }: { list: readonly Mod[] }) {
               {copy.name(mod.id)}
             </span>
             <span className="line-clamp-2 text-sm text-[var(--b-text-secondary)]">
-              {copy.summary(mod.id)}
+              {summaries?.[mod.id] ?? copy.summary(mod.id)}
             </span>
           </span>
           <IconArrowRight size={16} aria-hidden className="shrink-0" />
@@ -134,12 +141,8 @@ export function ModsBrowser({
     else next.set("app", id);
     setParams(next, { preventScrollReset: true });
   }
-  const list = (appId === "all" ? mods : modsForApp(appId)).filter((mod) =>
-    [appName(mod.app), copy.name(mod.id), copy.summary(mod.id)]
-      .join(" ")
-      .toLowerCase()
-      .includes(term),
-  );
+  const matches = useModSearch(term);
+  const list = (appId === "all" ? mods : modsForApp(appId)).filter(matches);
   const promos = featuredMods.filter((mod) => list.includes(mod));
   return (
     <section className="flex flex-col gap-4">
@@ -239,7 +242,6 @@ export function ModsBrowser({
             <p className="m-0 text-[var(--b-text-secondary)]">
               {copy.summary(selected.id)}
             </p>
-            <MacDownload linux={isLinuxOnly(selected.app)} />
             <button
               type="button"
               className="cursor-pointer bg-transparent text-sm text-[var(--b-text-primary)]"

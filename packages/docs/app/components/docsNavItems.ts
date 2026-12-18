@@ -63,6 +63,29 @@ const NAV_SECTION_CONFIG: NavSectionConfig[] = [
     ],
   },
   {
+    id: "mod-cli",
+    titleKey: "modCli",
+    items: [
+      { id: "mod-cli", labelKey: "modStart", slug: "mod-cli" },
+      {
+        id: "mod-cli-install",
+        labelKey: "modInstall",
+        slug: "mod-cli-install",
+      },
+      { id: "mod-cli-stack", labelKey: "modStack", slug: "mod-cli-stack" },
+      {
+        id: "mod-cli-publish",
+        labelKey: "modPublish",
+        slug: "mod-cli-publish",
+      },
+      {
+        id: "mod-cli-reference",
+        labelKey: "modReference",
+        slug: "mod-cli-reference",
+      },
+    ],
+  },
+  {
     id: "deployment",
     titleKey: "deployment",
     items: [
@@ -1338,11 +1361,6 @@ const TEMPLATE_GUIDE_IDS = [
   "pure-agent-apps",
 ];
 
-/**
- * Store preview sidebar: three collapsible roots (Apps, Mods, Framework). Every
- * existing docs page stays reachable under Framework; the old per-app guides
- * live in Framework > Legacy apps.
- */
 export function getStoreDocsNavSections(
   locale: unknown = DEFAULT_DOCS_LOCALE,
   t: Translate = enMessage,
@@ -1350,7 +1368,10 @@ export function getStoreDocsNavSections(
   const docsLocale = docsLocaleFromSegment(locale) ?? DEFAULT_DOCS_LOCALE;
   const base = getDocsNavSections(docsLocale, t);
   const apps = base.find((section) => section.id === "apps");
-  const sectionsWithoutApps = base.filter((section) => section.id !== "apps");
+  const modCli = base.find((section) => section.id === "mod-cli");
+  const sectionsWithoutApps = base.filter(
+    (section) => section !== apps && section !== modCli,
+  );
   const overview = sectionsWithoutApps.at(0);
   const others = sectionsWithoutApps.slice(1);
   const isTemplateGuide = (item: NavItem) =>
@@ -1391,6 +1412,7 @@ export function getStoreDocsNavSections(
         },
       ],
     },
+    ...(modCli ? [modCli] : []),
     {
       id: "store-framework",
       title: t("homepage.footer.framework"),

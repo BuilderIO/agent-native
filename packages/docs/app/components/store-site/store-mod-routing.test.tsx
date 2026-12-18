@@ -25,8 +25,21 @@ const site = "https://www.agent-native.com";
 const { hasModDetail, isModIndexable, modDetail } = eligibility;
 const published = mods.filter(hasModDetail);
 const comparisonPaths = new Map([
-  ["figcraft-classic-tools", "/apps/alternatives/figma/"],
-  ["pdfcraft-compare-ocr", "/apps/alternatives/acrobat/"],
+  ["univer", "/apps/alternatives/excel/"],
+  ["openslide", "/apps/alternatives/powerpoint/"],
+  ["figcraft", "/apps/alternatives/figma/"],
+  ["openpencil", "/apps/alternatives/figma/"],
+  ["photocraft", "/apps/alternatives/photoshop/"],
+  ["pdfcraft", "/apps/alternatives/acrobat/"],
+  ["excalidraw", "/apps/alternatives/miro/"],
+  ["ghostty", "/apps/alternatives/warp/"],
+  ["opendaw", "/apps/alternatives/ableton-live/"],
+  ["appflowy", "/apps/alternatives/notion/"],
+  ["squoosh", "/apps/alternatives/tinypng/"],
+  ["zen", "/apps/alternatives/arc/"],
+  ["dbeaver", "/apps/alternatives/datagrip/"],
+  ["zed", "/apps/alternatives/cursor/"],
+  ["code-server", "/apps/alternatives/vs-code/"],
 ]);
 
 it.each(published)(
@@ -54,9 +67,13 @@ it.each(published)(
         content: site + modDetail(mod)?.screenshot,
       });
       expect(JSON.stringify(head)).not.toContain("unrelated");
-      const link = screen.getByRole("link", { name: "store.openInApp" });
+      const link = screen.getByRole("link", {
+        name: "store.openInAgentNative",
+      });
       expect(link.getAttribute("href")).toBe(
-        "agentnative-app://store/mod/" + mod.id,
+        "openApp" in mod
+          ? "agentnative-app://store/app/" + mod.app
+          : "agentnative-app://store/mod/" + mod.id,
       );
       expect(
         screen
@@ -75,7 +92,7 @@ it.each(published)(
         screen
           .queryByRole("link", { name: "alternatives.title" })
           ?.getAttribute("href"),
-      ).toBe(comparisonPaths.get(mod.id));
+      ).toBe(comparisonPaths.get(mod.app));
       const encoded = mod.id.replaceAll("-", "%2D");
       const old = new URL(
         site +
@@ -191,60 +208,58 @@ it("returns a 404 for missing and unillustrated slugs", () => {
 it("publishes an eligible record in the sitemap input, both related mirrors and localized schema", () => {
   const mod = published.find((item) => item.id === "figcraft-classic-tools");
   if (!mod) throw new Error("Missing Classic UI");
-  const index = vi
-    .spyOn(eligibility, "isModIndexable")
-    .mockImplementation((item) => item.id === mod.id);
-  try {
-    const path = "/apps/mods/" + mod.id + "/";
-    const pages = buildStorePages(undefined);
-    for (const ref of ["/apps/mods/", "/apps/store/figcraft/"]) {
-      expect(pages.find((page) => page.path === ref)?.markdown).toContain(
-        "](" + path + ")",
-      );
-    }
-    for (const source of [path, "/apps/store/figcraft/"]) {
-      expect(pages.find((page) => page.path === source)?.markdown).toContain(
-        "](/apps/alternatives/figma/)",
-      );
-    }
-    expect(buildStorePages("false")).toEqual([]);
-    const tags = storeModMeta(mod, "de-de", true, deDE.store);
-    expect(tags).toContainEqual(
-      expect.objectContaining({
-        property: "og:image:alt",
-        content: deDE.store.modImages.figcraft.after,
-      }),
+  // oracle-change: Exercise the actual verified listing and its localized mirror.
+  expect(isModIndexable(mod)).toBe(true);
+  const path = "/apps/mods/" + mod.id + "/";
+  const pages = buildStorePages(undefined);
+  for (const ref of ["/apps/mods/", "/apps/store/figcraft/"]) {
+    expect(pages.find((page) => page.path === ref)?.markdown).toContain(
+      "](" + path + ")",
     );
-    expect(tags).toContainEqual(
-      expect.objectContaining({
-        name: "description",
-        content: expect.stringContaining(deDE.store.modSummaries[mod.id]),
-      }),
-    );
-    expect(tags).not.toContainEqual(
-      expect.objectContaining({ type: "text/markdown" }),
-    );
-    expect(tags).toContainEqual({
-      "script:ld+json": expect.objectContaining({
-        "@graph": expect.arrayContaining([
-          expect.objectContaining({
-            "@type": "SoftwareApplication",
-            url: site + "/de-de" + path,
-            softwareRequirements: "FigCraft",
-          }),
-          expect.objectContaining({
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              expect.objectContaining({ item: site + "/de-de/apps/mods/" }),
-              expect.objectContaining({ item: site + "/de-de" + path }),
-            ],
-          }),
-        ]),
-      }),
-    });
-  } finally {
-    index.mockRestore();
   }
+  for (const source of [path, "/apps/store/figcraft/"]) {
+    expect(pages.find((page) => page.path === source)?.markdown).toContain(
+      "](/apps/alternatives/figma/)",
+    );
+  }
+  expect(buildStorePages("false")).toEqual([]);
+  const tags = storeModMeta(mod, "de-de", true, deDE.store);
+  expect(tags).toContainEqual(
+    expect.objectContaining({
+      property: "og:image:alt",
+      content: deDE.store.modImages.figcraft.after,
+    }),
+  );
+  expect(tags).toContainEqual(
+    expect.objectContaining({
+      name: "description",
+      content: expect.stringContaining(deDE.store.modSummaries[mod.id]),
+    }),
+  );
+  expect(tags).toContainEqual(
+    expect.objectContaining({
+      type: "text/markdown",
+      href: site + "/de-de" + path.slice(0, -1) + ".md",
+    }),
+  );
+  expect(tags).toContainEqual({
+    "script:ld+json": expect.objectContaining({
+      "@graph": expect.arrayContaining([
+        expect.objectContaining({
+          "@type": "SoftwareApplication",
+          url: site + "/de-de" + path,
+          softwareRequirements: "FigCraft",
+        }),
+        expect.objectContaining({
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            expect.objectContaining({ item: site + "/de-de/apps/mods/" }),
+            expect.objectContaining({ item: site + "/de-de" + path }),
+          ],
+        }),
+      ]),
+    }),
+  });
 });
 
 it("canonicalizes encoded Store slugs without decoding path separators", () => {

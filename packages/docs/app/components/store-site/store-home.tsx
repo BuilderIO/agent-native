@@ -3,6 +3,7 @@ import { IconArrowRight } from "@tabler/icons-react";
 import { Link } from "react-router";
 
 import { GridInner, PageSection } from "../website-redesign/page-grid";
+import { ModCliSection } from "./mod-cli-section";
 import { HeroDemo } from "./store-demo-hero";
 import { InstallDemo } from "./store-demo-hero";
 import { AgentDemo, PromptDemo } from "./store-demo-scenes";
@@ -107,6 +108,8 @@ export function StoreHome() {
           <ModsShelf />
         </GridInner>
       </PageSection>
+
+      <ModCliSection />
 
       <PageSection gridLines="edges">
         <GridInner className="flex flex-col items-center gap-[var(--spacing-6)] px-[var(--b-hero-px)] py-[var(--spacing-20)] text-center">

@@ -1,0 +1,44 @@
+---
+title: "アプリをクローンして起動する"
+description: "install-app スキルはアプリの独自版用の Git チェックアウトをセットアップします。macOS では Dock に専用ランチャーを追加できます。"
+---
+
+# アプリをクローンして起動する
+
+`install-app` スキルにより、コーディング エージェントは編集可能なアプリをセットアップできます。[CLI をセットアップ](/docs/mod-cli/#setup)した後は、各手順を自分で実行することもできます。
+
+## ソースを選択する {#source}
+
+カタログ ID を指定すると固定リビジョンを選択します。GitHub 座標では、ブランチ、タグ、コミットを省略可能です。これらの例は代替手段であり、どちらもフォルダー名 `excalidraw` を使用します。
+
+```bash
+npx an-mod install excalidraw --no-setup
+```
+
+```bash
+npx an-mod install excalidraw/excalidraw@a2ec2889babf7d2295469c6d90ebe77fae57df84 --dir ~/Projects/apps
+```
+
+デフォルトのチェックアウト先は `~/.agent-native/apps/excalidraw` です。CLI は既存のディレクトリーの上書きを拒否します。カスタム親ディレクトリーを使う場合は、後続のコマンドでも `--dir ~/Projects/apps` を繰り返すか、`AGENT_NATIVE_APPS_DIR` を設定してください。既にチェックアウトがある場合はインストールをスキップし、そのパスを `--repo` に[渡します](/docs/mod-cli-stack/#target)。
+
+## 起動コマンドを確認する {#launch}
+
+結果にはチェックアウトのルート、コミット、セットアップ コマンド、起動コマンドが含まれます。先にプロジェクトの README とスクリプトを確認してください。自動の依存関係セットアップが適用されるのはカタログ版の Excalidraw のみです。`--no-setup` を使用した場合は、開く前にチェックアウト内で報告されたセットアップを実行してください。
+
+```bash
+npx an-mod open excalidraw
+```
+
+CLI は `start`、`dev`、`serve` という名前のパッケージ スクリプトをこの順序で探します。これらがないプロジェクトでは独自の起動手順が必要です。プロセス ID により起動を確認できます。図面を開いて編集し、アプリが動作することを確認してください。
+
+## Dock にランチャーを残す {#dock}
+
+macOS では、`npx an-mod install excalidraw --dock` によりチェックアウトとランチャーが一緒に作成されます。アプリが既に登録されている場合は、ランチャーだけを追加します。
+
+```bash
+npx an-mod shortcut add excalidraw
+```
+
+Finder で `~/Applications` を開き、**Excalidraw Custom.app** を Dock にドラッグします。各ランチャーは `<App> Custom.app` の命名パターンに従います。CLI は Dock の設定を変更しません。
+
+ランチャーは分離されたワークツリーで最新のローカル mod 結果を開きます。mod 結果がない場合は登録済みチェックアウトを開きます。ランチャーを削除するには、アイコンを Dock からドラッグして取り出し、`npx an-mod shortcut remove excalidraw` を実行します。チェックアウトはそのまま残ります。

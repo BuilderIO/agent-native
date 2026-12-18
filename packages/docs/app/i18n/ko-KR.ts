@@ -4,21 +4,15 @@ const koKR = {
   alternatives: {
     hub: "오픈 소스 대안",
     title: "{{product}} 대체 오픈 소스 앱",
-    intro: "Agent-Native에서 {{apps}}을(를) 사용해 보세요.",
     workflow: "주요 기능",
-    test: "{{product}}에서 옮기기 전에 무엇을 테스트해야 하나요?",
-    customize: "{{app}} 앱을 어떻게 맞춤 설정하나요?",
-    where: "모드는 어디에서 작동하나요?",
-    answer:
-      "모드는 Agent-Native의 {{app}} 앱을 변경합니다. {{product}}에 설치되지는 않습니다.",
-    tryMods:
-      "클릭 한 번으로 모드를 설치하거나 Claude, Codex, Gemini CLI 같은 에이전트에 원하는 변경을 설명하세요. 연결 서비스와 AI 모델에는 계정이 필요할 수 있습니다.",
     compare: "비교하기",
-    swatches:
-      "FigCraft でスウォッチを固定したい場合は、ファイルを開き直しても最近使った色の上にお気に入りの色を表示するようエージェントに依頼してみてください。",
     trials: {
-      polypane: "휴대폰과 태블릿 너비에서 레이아웃을 확인하세요.",
-      chromatic: "로컬 스토리를 열고 두 가지 너비에서 컨트롤을 테스트하세요.",
+      "google-docs":
+        "WordCraft에서 변경 내용 추적을 켜고 사본을 검토하세요. 팀에서 실시간 공동 편집을 사용한다면 전환 전에 해당 기능을 확인하세요.",
+      outlook:
+        "MailCraft는 오프라인 예시 받은편지함을 엽니다. 실제 계정 없이 메일 읽기와 정리를 체험하세요.",
+      figma:
+        "기존 Figma 파일을 OpenPencil에서 여세요. 공유 라이브러리를 옮기기 전에 FigCraft에서 화면 두 개를 연결해 클릭할 수 있는 프로토타입을 만드세요.",
       "google-photos":
         "Linux x64에서 앨범을 만들고 타임라인과 즐겨찾기를 확인하세요.",
       finder: "사진 폴더에서 타일과 목록을 전환해 보세요.",
@@ -33,14 +27,10 @@ const koKR = {
       typora: "마크다운 표와 코드 블록을 편집하면서 미리보기를 확인하세요.",
       "google-chrome":
         "추적기 차단을 켠 상태에서 로그인과 결제 화면을 확인하세요.",
-      kindle: "기기의 책에 밑줄을 긋고 다시 열어 메모를 확인하세요.",
       onenote:
         "사본을 가져오세요. NoteCraft에서 편집한 내용은 탭을 닫으면 사라집니다.",
       "google-sheets":
         "수식과 필터를 시험하세요. 이 버전의 Univer는 Excel 파일을 가져오거나 내보낼 수 없습니다.",
-      outlook:
-        "MailCraft는 오프라인 예시를 보여 줍니다. 실제 IMAP 계정은 Mailspring에서 시험하세요.",
-      spark: "IMAP 계정 두 개를 연결하고 답장의 발신 주소를 확인하세요.",
       "vs-code":
         "테스트 프로젝트를 열고 Open VSX에서 필요한 확장 프로그램을 찾으세요.",
       warp: "터미널을 분할하고 양쪽에서 자주 쓰는 단축키를 시험하세요.",
@@ -51,36 +41,16 @@ const koKR = {
         "파일 하나를 수정하도록 요청하고 설명을 Git 변경 내역과 비교하세요.",
       "dbdiagram-io":
         "테이블 두 개를 연결하고 생성된 SQL에서 외래 키를 확인하세요.",
-      "google-docs":
-        "Plannotator에서 문단에 주석을 달고 WordCraft에서 문서를 수정해 보세요.",
-      postman:
-        "JSON Crack으로 응답을 시각화하세요. 요청 전송에는 별도 클라이언트를 쓰세요.",
-      hex: "Python 셀 하나를 변경하고 어떤 차트가 갱신되는지 확인하세요.",
       tableplus: "DBeaver에서 읽기 전용 쿼리를 실행하고 열 형식을 확인하세요.",
       amplitude:
         "PostHog Cloud 프로젝트를 연결하고 같은 기간의 퍼널을 비교하세요.",
       omnigraffle: "DOT 그래프에 가지를 추가하고 자동 배치를 확인하세요.",
-      mindmeister: "마크다운을 지도로 바꾸고 제목과 하위 항목을 옮겨 보세요.",
-      dataminr:
-        "지역별 공개 뉴스를 확인하세요. World Monitor는 종료하면 설정이 초기화됩니다.",
-      "autodesk-fusion":
-        "부품을 STEP으로 내보내고 다른 CAD 도구에서 치수를 확인하세요.",
       midjourney:
         "예제 워크플로를 실행하고 필요한 모델 파일과 메모리를 확인하세요.",
-      aseprite:
-        "작은 스프라이트를 움직여 프레임 간격과 투명한 테두리를 확인하세요.",
-      fresco: "JS Paint에서 픽셀 스케치를 그려 브러시 감각을 확인하세요.",
-      glyphs:
-        "FontCraft로 글꼴을 비교하세요. 새 글리프를 그리려면 별도 편집기가 필요합니다.",
-      "cricut-design-space":
-        "O 모양 스텐실을 잘라 가운데가 붙어 있는지 확인하세요.",
       "final-cut-pro":
         "두 각도에서 촬영한 인터뷰를 편집하고 컷마다 대화가 맞는지 확인하세요.",
       "ableton-live":
         "비트와 멜로디를 겹치고 반복 지점에서 소리가 끊기는지 들어 보세요.",
-      animate: "벡터 도형에 두 자세를 지정하고 중간 프레임을 확인하세요.",
-      figma:
-        "공유 라이브러리를 옮기기 전에 두 화면을 연결하고 좁은 화면에서 프로토타입을 확인하세요.",
       photoshop:
         "레이어가 있는 PSD 복사본에서 마스크를 편집한 뒤 다시 열어 경계와 혼합 결과를 비교하세요.",
       illustrator:
@@ -148,6 +118,239 @@ const koKR = {
       "⌘S를 누르고 폴더를 선택한 다음 저장하세요. 취소했다면 ⌘S를 다시 누르세요. 파일을 닫고 File → Open으로 그림을 확인하세요.",
   },
   store: {
+    cliTitle: "나만의 {{app}} 만들기",
+    cliBody:
+      "오픈 소스 앱을 복제하고 Git 브랜치에서 여러 모드를 조합한 뒤 직접 만든 모드를 게시하세요. macOS에서는 {{app}} Custom.app을 Dock으로 드래그하세요.",
+    cliSetup: "CLI 및 에이전트 스킬 설정",
+    cliTerminal: "터미널",
+    cliSkills: "에이전트 스킬",
+    cliPrompt:
+      "나만의 {{app}} 복사본을 설정해 주세요. 의존성을 설치하고 별도 브랜치에서 {{mod}}을 적용한 다음 변경 사항을 보여 주세요.",
+    cliDesktopBody:
+      "터미널에서 {{mod}}을 찾아 Agent-Native Desktop에서 {{app}}에 설치하세요.",
+    cliDesktopPrompt:
+      "{{app}}용 {{mod}}을 찾아 주세요. 무엇이 바뀌는지, Agent-Native Desktop 어디에서 설치하는지 알려 주세요.",
+    modsDescription:
+      "앱이나 작업별로 모드를 찾아 변경 사항을 확인하고 Agent-Native에서 여세요.",
+    univerLimit:
+      "이 버전의 Univer에서는 Excel 파일을 가져오거나 내보낼 수 없습니다.",
+    modGuides: {
+      "photocraft-darkroom": {
+        task: "사진의 색상에 집중하기",
+        workflow:
+          "Darkroom Layout에서 사진 자체를 보며 색상 조정을 판단합니다. Color & Tone에서 범위를 선택하고 채도 슬라이더를 조금씩 움직입니다. 하늘뿐 아니라 산의 그림자도 살펴서 진한 파랑이 바위의 디테일을 뭉개지 않게 합니다.",
+        alt: "Layers 패널과 Color Adjustments 패널 사이에 PhotoCraft 캔버스를 채운 산호수 사진.",
+      },
+      "appflowy-export-markdown": {
+        task: "메모 폴더를 Markdown으로 내보내기",
+        workflow:
+          "페이지나 공간 옆 메뉴를 열고 Export Markdown을 선택합니다. 새 폴더의 대상을 선택한 뒤 텍스트 편집기에서 제목과 목록과 코드 블록을 확인합니다. 전체 워크스페이스라면 Settings 아래 Manage data에서 시작합니다. 데이터베이스와 첨부 파일은 AppFlowy에 남습니다.",
+        alt: "체크리스트와 표가 있는 릴리스 계획 옆 Export Markdown 명령.",
+        link: "메모 모음을 내보내는 방법에 대해 이야기하는 AppFlowy 사용자",
+      },
+      "dbeaver-copy-mermaid": {
+        task: "데이터베이스 다이어그램을 README에 복사하기",
+        workflow:
+          "DBeaver의 데이터베이스 탐색기에서 관련 테이블을 선택하고 마우스 오른쪽 버튼으로 Copy Mermaid를 선택합니다. 붙여넣기 전에 생성된 Markdown과 다이어그램을 비교합니다. 열이 변경되면 코드 옆에서 다이어그램을 텍스트로 편집할 수 있습니다.",
+        alt: "외래 키로 연결된 Teams와 projects와 milestones와 Mermaid 소스가 나란히 있는 화면.",
+        link: "DBeaver에 Mermaid 다이어그램을 요청하는 글",
+      },
+      "excalidraw-highlight-words": {
+        task: "단락의 일부 강조하기",
+        workflow:
+          "텍스트 상자를 두 번 클릭하고 표시할 단어만 선택합니다. Highlight 아래에서 색상을 선택합니다. 마감일이 변경되면 문장을 제자리에서 편집합니다. 강조 부분 안을 클릭하면 단락의 나머지를 움직이지 않고 색상을 변경할 수 있습니다.",
+        alt: "손글씨 단락 하나 안에서 노란색으로 강조된 금요일 정오.",
+        link: "단어 수준 강조를 원한 Excalidraw 사용자의 글",
+      },
+      "excalidraw-paste-table": {
+        task: "스프레드시트 셀을 표로 붙여넣기",
+        workflow:
+          "열 제목을 포함해 범위를 복사하고 캔버스에 붙여넣은 뒤 Table을 선택합니다. 셀을 두 번 클릭하고 Enter를 눌러 텍스트를 편집합니다. 계획이 변경되어도 전체 그리드를 이동할 수 있고 나중에 마일스톤 하나를 계속 업데이트할 수 있습니다.",
+        alt: "Text와 Table 선택지가 분리되어 프로젝트 일정이 미리 보이는 붙여넣기 대화상자.",
+        link: "편집 가능한 표를 요청한 Excalidraw 커뮤니티의 요청",
+      },
+      "figcraft-compare-gaps": {
+        task: "카드 사이 간격 측정하기",
+        workflow:
+          "형제 레이어 줄이나 그 둘레 프레임을 선택하고 View → Compare gaps를 선택합니다. 인접한 카드 사이 거리를 읽습니다. 가운데 간격은 20픽셀이고 나머지는 16픽셀이어서 이 줄의 리듬이 어디서 깨지는지 정확히 알 수 있습니다.",
+        alt: "간격이 16픽셀과 20픽셀과 16픽셀인 대시보드 카드 네 장과 빨간색으로 표시된 가운데 거리.",
+      },
+      "figcraft-merge-shades": {
+        task: "비슷한 색상 통합하기",
+        workflow:
+          "정리할 프레임을 선택하고 Edit → Merge shades를 선택합니다. FigCraft가 비슷한 색상을 그룹화하고 각 그룹에서 가장 흔한 색상을 제안합니다. 디자인 시스템이 지정한 색상이 있으면 다른 견본을 선택하고 병합 전에 그룹을 검토합니다.",
+        alt: "Merge shades 패널에 비슷한 회색과 보라색과 녹색 견본 그룹이 보이는 금융 대시보드.",
+        link: "비슷한 색상을 다루는 방법에 대해 이야기하는 Figma 디자이너",
+      },
+      "figcraft-simulate-colorblindness": {
+        task: "차트 선을 여전히 구분할 수 있는지 확인하기",
+        workflow:
+          "View → Color vision을 열고 Deuteranopia를 선택합니다. 범례에서 두 선이 교차하는 지점까지 각 선을 따라갑니다. 추적을 놓치면 대시 스타일이나 직접 라벨을 시도합니다. 원래 팔레트를 확인하려면 Normal로 돌아갑니다.",
+        alt: "Color vision 메뉴가 열린 Deuteranopia 미리보기 아래의 교통 차트.",
+        beforeAlt:
+          "일반 모드에서 빨간색과 초록색 선이 보이는 원래 트래픽 차트.",
+        link: "Figma 디자이너가 사용하는 색각 도구",
+      },
+      "figcraft-stress-test-text": {
+        task: "번역 전에 버튼 라벨 테스트하기",
+        workflow:
+          "프레임을 선택하고 Text → Stress test text를 선택합니다. 약 35% 더 긴 임시 복사본이 원본 옆에 나타납니다. 두 결제 버튼을 비교하고 잘린 글자나 두 번째 줄이 있는지 살펴본 뒤 여유 공간을 결정합니다.",
+        alt: "더 길고 악센트가 있는 버전 옆에 버튼 텍스트가 맞지 않는 계획 카드.",
+        link: "언어별 레이아웃을 확인하는 방법을 이야기하는 디자인 팀",
+      },
+      "ghostty-toggle-tabs": {
+        task: "마지막으로 사용한 터미널 탭으로 돌아가기",
+        workflow:
+          "Agent-Native를 열고 macOS 손쉬운 사용 접근을 켠 뒤 Ghostty 창 하나에서 두 탭을 방문합니다. ⌘B를 누르면 로그 스트림이 실행 중이어도 이전 탭으로 돌아갑니다. 다시 누르면 셸로 돌아갑니다. ⌘9는 가장 오른쪽 탭을 계속 선택합니다.",
+        alt: "2번 탭의 로그를 열어 둔 채 9번 탭의 셸로 돌아온 상태.",
+        beforeAlt:
+          "한 Ghostty 창의 2번 탭에 실시간 로그가 표시되고 9번 탭에는 셸이 열려 있습니다.",
+        link: "마지막 사용 탭 단축키를 요청한 Ghostty 요청",
+      },
+      "opendaw-strip-silence": {
+        task: "보컬 구절 사이 무음 제거하기",
+        workflow:
+          "오디오 영역을 마우스 오른쪽 버튼으로 클릭하고 Strip silence를 선택합니다. 편집을 적용하기 전에 음영 처리된 간격을 확인합니다. Threshold를 낮추면 작은 발음을 유지하고 Min gap을 높이면 짧은 숨을 보존하고 Fade를 조정하면 절단을 부드럽게 할 수 있습니다. 남은 구절은 다른 트랙과 시간 관계가 맞습니다.",
+        alt: "임계값과 간격과 페이드 제어와 나란히 여섯 구절로 나뉜 보컬 파형.",
+        link: "녹음 클립에서 휴지를 잘라내는 방법을 이야기하는 Ableton 사용자",
+      },
+      "openpencil-merge-shades": {
+        task: "아이콘 집합 전체에서 색상 통일하기",
+        workflow:
+          "아이콘 프레임을 선택하고 Edit → Merge shades를 선택합니다. OpenPencil이 표시되는 단색 채우기와 윤곽선을 비교한 뒤 각 그룹에서 가장 자주 등장하는 색상을 사용합니다. 배경 대비 윤곽선을 확인합니다. 미세한 차이가 의도적이었다면 한 단계로 병합을 되돌릴 수 있습니다.",
+        alt: "차콜 배경과 흰색 윤곽선이 맞는 선택된 탐색 아이콘 여섯 개.",
+        link: "비슷한 색상 정리에 대한 Figma 논의",
+      },
+      "openpencil-remap-fonts": {
+        task: "글꼴 교체하고 없는 굵기 매핑하기",
+        workflow:
+          "Text → Remap fonts를 선택하고 범위를 선택 영역이나 전체 페이지로 설정합니다. 새 서체를 선택한 뒤 굵기 매핑을 확인합니다. Semibold가 없으면 해당 행에 Medium을 시도하고 제목에는 Bold를 유지합니다. 적용 전에 영향을 받는 레이어 수를 검토합니다.",
+        alt: "열두 개 레이어에 걸쳐 Semibold를 Medium에 매핑한 Inter에서 IBM Plex Sans로의 글꼴 매핑.",
+        link: "디자인 전체에서 글꼴을 교체하는 방법을 이야기하는 Figma 사용자",
+      },
+      "openpencil-simulate-colorblindness": {
+        task: "다른 색각으로 디자인 미리보기",
+        workflow:
+          "View → Color vision을 선택하고 같은 차트에서 Protanopia와 Tritanopia를 비교합니다. 온라인과 매장 시리즈를 여전히 구분할 수 있는지 확인합니다. Normal을 선택하면 보기가 복원됩니다. 미리보기는 문서의 채우기와 윤곽선을 그대로 둡니다.",
+        alt: "녹색맹을 시뮬레이션하면 월별 주문을 나타내는 두 선이 거의 같은 색으로 보입니다.",
+        beforeAlt:
+          "빨간색과 녹색 시리즈가 있는 월간 주문 차트 옆 Color vision 메뉴.",
+        link: "디자인 작업의 색각 미리보기에 대한 논의",
+      },
+      "openpencil-spacing-guides": {
+        task: "가격 플랜 전체에서 간격 확인하기",
+        workflow:
+          "가격 카드를 함께 선택하고 View → Compare gaps를 선택하거나 Alt+Shift+R을 누릅니다. 인접한 카드 사이 픽셀 거리를 읽습니다. 대부분이 일치하면 예외가 눈에 띕니다. 추천 플랜 양쪽 공간을 비교한 뒤 이동합니다.",
+        alt: "Pro 플랜이 강조되어 함께 선택된 가격 카드 네 장의 줄.",
+      },
+      "openpencil-stress-test-text": {
+        task: "번역된 레이아웃에서 넘치는 텍스트 찾기",
+        workflow:
+          "프레임 하나를 선택하고 Alt+Shift+T를 누릅니다. OpenPencil이 오른쪽에 악센트가 있고 더 긴 임시 복사본을 배치합니다. 체험 버튼을 확인한 뒤 기능 목록에서 추가 줄을 찾습니다. 더 긴 라벨이 확장을 시뮬레이션하므로 번역이 도착하기 전에 레이아웃을 테스트할 수 있습니다.",
+        alt: "오른쪽 가장자리에서 잘린 더 긴 체험 라벨을 보여주는 구독 카드 두 버전.",
+        link: "더 긴 번역을 디자인에서 테스트하는 방법을 이야기하는 팀",
+      },
+      "openslide-print-handouts": {
+        task: "페이지당 슬라이드 세 장과 메모를 인쇄하기",
+        workflow:
+          "Download를 열고 Print handouts를 선택합니다. 각 A4 페이지에 슬라이드 썸네일 세 장과 슬라이드당 줄 여덟 개가 짝을 이룹니다. 먼저 PDF로 저장해 작은 차트 라벨을 확인한 뒤 방에 배포할 인쇄본을 만듭니다. 짧은 마지막 페이지도 같은 필기 공간을 유지합니다.",
+        alt: "왼쪽에 슬라이드 썸네일과 오른쪽에 필기 공간이 있는 배포 자료 페이지 두 장.",
+        link: "필기 공간을 남기는 방법에 대해 이야기하는 PowerPoint 사용자",
+      },
+      "pdfcraft-find-blanks": {
+        task: "양면 PDF 스캔에서 빈 뒷면 찾기",
+        workflow:
+          "Edit → Pages → Find blank pages를 선택합니다. PDFCraft가 스캔을 로컬에서 확인하고 빈 페이지로 보이는 것을 선택합니다. 선택된 썸네일에서 희미한 서명이나 연필 자국이나 짧은 마지막 단락이 있는지 살펴봅니다. 유지할 페이지는 선택 해제한 뒤 나머지를 함께 삭제합니다.",
+        alt: "PDF 페이지 썸네일 메뉴의 Find blank pages 명령.",
+        link: "스캔의 빈 페이지를 다루는 방법을 이야기하는 Acrobat 사용자",
+      },
+      "photocraft-separate-texture": {
+        task: "주파수 분리로 질감과 톤 분리하기",
+        workflow:
+          "8-bit RGB 사진에서 보이는 픽셀 레이어를 선택하고 Image → Separate texture를 선택합니다. Tone 미리보기에서 미세한 디테일이 사라지고 큰 경계는 선명하게 남을 때까지 Radius를 높입니다. Texture로 전환해 디테일을 확인한 뒤 적용하고 두 레이어를 독립적으로 수정합니다.",
+        alt: "Tone 미리보기와 세 픽셀 분리 반경이 있는 오렌지 껍질 근접 촬영.",
+        link: "Photoshop에서 주파수 분리를 논의하는 리터처",
+      },
+      "squoosh-limit-size": {
+        task: "200 KB 제한에 맞게 JPEG 압축하기",
+        workflow:
+          "MozJPEG를 선택하고 Limit size에 200 KB를 입력한 뒤 Fit을 클릭합니다. 결과 파일 크기를 확인하고 털 같은 미세 디테일 부분에서 구분선을 움직입니다. 이미지가 너무 부드러우면 먼저 크기를 조정하고 다시 맞춘 뒤 다운로드합니다.",
+        alt: "200 KB 목표 아래에서 압축 전후 레서판다 사진을 비교하는 Squoosh.",
+        link: "JPEG 업로드 제한을 맞추는 방법에 대해 이야기하는 Photoshop 사용자",
+      },
+      "univer-compare-sheets": {
+        task: "스프레드시트 두 버전 비교하기",
+        workflow:
+          "원본 시트 탭을 마우스 오른쪽 버튼으로 클릭하고 Compare sheets를 선택한 뒤 수정된 시트를 선택합니다. 제품 코드 같은 안정적인 식별자로 행을 짝짓습니다. 비교 시트에서 변경된 가격과 추가되거나 제거된 항목을 따로 확인하면 재정렬된 견적도 검토하기 쉽습니다.",
+        alt: "이전 가격과 새 가격과 차이와 색상으로 구분된 추가 행과 제거 행을 보여주는 비교 시트.",
+        link: "수정된 견적을 비교하는 Excel 사용자",
+      },
+      "univer-formula-auditor": {
+        task: "수식을 입력값까지 거슬러 추적하기",
+        workflow:
+          "합계를 선택하고 Formulas → Audit formulas를 선택합니다. 사이드바의 중간값을 읽어 처음 예상과 다른 결과를 찾습니다. Precedents를 따라 수식에 연결되는 셀을 보고 Dependents에서 수정이 영향을 줄 다른 합계도 확인합니다.",
+        alt: "수식과 결과 옆에서 계산에 쓰인 셀이 강조된 판매 예측.",
+      },
+      "univer-match-names": {
+        task: "두 목록에서 회사명 맞추기",
+        workflow:
+          "첫 목록을 선택하고 마우스 오른쪽 버튼으로 Match names를 선택합니다. 두 번째 범위를 선택하고 첫 행에 제목이 있는지 확인합니다. 결과에 의존하기 전에 불확실한 쌍을 검토합니다. 철자 차이가 같은 회사를 가리킬 수도 있지만 비슷한 이름이 별도 계정일 수도 있습니다.",
+        alt: "새 시트에서 일치하는 이름, 검토할 후보, 일치하지 않는 이름을 구분합니다.",
+        beforeAlt:
+          "일치 점수와 검토가 필요한 쌍 수가 옆에 있는 청구와 CRM 계정.",
+        link: "일관되지 않은 이름을 맞추는 것에 대한 Excel 논의",
+      },
+      "univer-split-rows": {
+        task: "셀 하나의 목록을 별도 행으로 나누기",
+        workflow:
+          "게스트 목록 열을 선택하고 마우스 오른쪽 버튼으로 Split rows를 선택합니다. 쉼표와 세미콜론과 줄 바꿈이 이름을 분리합니다. Lee, Kim 같은 이름은 큰따옴표로 감싸면 함께 유지됩니다. 새 시트는 게스트마다 행사와 시간과 장소를 반복합니다.",
+        alt: "이름 옆에 행사 날짜와 시간과 장소가 반복되는 게스트 한 명당 한 행.",
+        link: "참석자 목록을 행으로 바꾸는 Excel 사용자",
+      },
+      "univer-unpivot-columns": {
+        task: "월별 열을 행으로 Unpivot하기",
+        workflow:
+          "판매 표를 선택하고 상황에 맞는 메뉴에서 Unpivot columns를 선택합니다. Customer와 Region을 식별자로 유지합니다. 새 열 두 개를 Date와 Sales로 이름 짓고 시트를 만들기 전에 미리보기를 확인합니다. 이제 각 월이 한 행이 되고 고객 정보가 붙어 있습니다.",
+        alt: "새 매출 시트에는 고객별로 매월 한 행씩 표시됩니다.",
+        beforeAlt:
+          "Customer와 Region과 Date와 Sales 필드 미리보기 옆 월별 판매 열.",
+        link: "월간 보고서를 행으로 바꾸는 것에 대한 Excel 논의",
+      },
+      "zed-compare-syntax": {
+        task: "서식 노이즈 없이 코드 차이 읽기",
+        workflow:
+          "로컬 편집이 있는 파일을 열고 Zed의 작업 실행기에서 Compare syntax를 실행하거나 ⌥⇧⌘D를 누릅니다. Git HEAD와 비교해 변경 사항을 검토합니다. 포매터가 파일 전체를 재배치해도 변경된 계산이 눈에 띕니다. 설치되어 있으면 이 작업은 Difftastic을 사용합니다.",
+        alt: "변경된 식을 분리하는 구문 비교 위에 있는 TypeScript 파일.",
+        link: "Difftastic 지원을 요청하는 Zed 사용자",
+      },
+      "zed-open-workspace": {
+        task: "VS Code 워크스페이스를 Zed에서 열기",
+        workflow:
+          "Zed 작업 실행기에서 Open workspace를 실행하거나 ⌥⇧⌘O를 누릅니다. .code-workspace 파일을 선택하면 로컬 폴더가 한 창에 열립니다. 사이드바에서 각 프로젝트 루트를 펼쳐 API와 공유 라이브러리와 웹 클라이언트가 모두 있는지 확인합니다.",
+        alt: "TypeScript 편집기 옆에 여러 로컬 폴더가 열린 Zed 프로젝트 트리.",
+        link: ".code-workspace 지원을 요청한 Zed 요청",
+      },
+      "zen-snooze-tabs": {
+        task: "브라우저 탭을 내일로 되돌리기",
+        workflow:
+          "다시 방문할 페이지에서 Snooze tabs를 엽니다. Tomorrow 9 AM을 선택하거나 사용자 지정 시간을 설정합니다. 탭은 기한이 될 때까지 워크스페이스에서 떠납니다. 더 빨리 필요하면 스누즈 목록에서 페이지를 찾아 Wake now를 선택합니다.",
+        alt: "내일과 다음 주와 사용자 지정 시간 선택지와 Wake now 동작이 있는 여행 기사.",
+        link: "탭 스누즈에 대한 Zen 사용자의 방식",
+      },
+      "code-server-vertical-tabs": {
+        task: "수직 탭 목록에서 열린 편집기 찾기",
+        workflow:
+          "사이드바의 Tabs 보기를 열고 Filter open tabs에 파일 이름 일부를 입력합니다. 결과는 편집기별로 그룹화되므로 index.ts라는 두 파일을 소속 그룹으로 구분할 수 있습니다. 항목을 선택하면 파일로 돌아갑니다.",
+        alt: "활성 파일 옆에 편집기 그룹 두 개로 나뉜 열린 TypeScript 파일의 수직 목록.",
+      },
+      "excalidraw-export-grid": {
+        task: "격자를 포함해 그림 내보내기",
+        workflow:
+          "Export image에서 Include grid를 켜세요. 미리 보기에서 격자를 기준으로 평면도를 확인하고 PNG 또는 SVG로 저장하세요. PNG를 문서에 바로 복사할 수도 있습니다. 배경과 다크 모드는 격자와 별도로 설정할 수 있습니다.",
+        alt: "격자가 켜진 평면도 내보내기 미리 보기.",
+        link: "Excalidraw 사용자가 격자 내보내기를 원하는 이유",
+      },
+    },
     modSummaries: {
       "excalidraw-code-window":
         "Excalidraw 스케치의 코드 조각에 구문 강조를 적용하세요.",
@@ -181,6 +384,7 @@ const koKR = {
       },
     },
     modDetail: {
+      alternativeTitle: "{{product}} 대안",
       narrationExample:
         "확대 이미지는 예시 자막과 모의 오디오로 Narration 패널만 따로 보여 줍니다.",
       before: "변경 전",
@@ -2931,6 +3135,12 @@ const koKR = {
     },
   },
   nav: {
+    modCli: "모드 CLI",
+    modStart: "빠른 시작",
+    modInstall: "앱 복제 및 실행",
+    modStack: "모드 찾기 및 조합",
+    modPublish: "모드 만들기 및 게시",
+    modReference: "CLI 참조",
     overview: "개요",
     coreArchitecture: "핵심 아키텍처",
     dataAuthGovernance: "데이터, 인증, 거버넌스",

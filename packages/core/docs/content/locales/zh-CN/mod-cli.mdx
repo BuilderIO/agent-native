@@ -1,0 +1,50 @@
+---
+title: "Mod CLI 与 Agent Skills"
+description: "Mod CLI 让你在本地拥有一份开源应用的副本。在终端或使用编码智能体时，可以在 Git 分支上添加功能。"
+---
+
+# Mod CLI 与 Agent Skills
+
+Mod CLI 让你拥有一份开源应用的个人副本。在本快速入门中，你将把 [Paste table](/apps/mods/excalidraw-paste-table/) 添加到 Excalidraw，以便把电子表格单元格粘贴到画布上。更改位于单独的 Git 分支上。
+
+## 设置 CLI {#setup}
+
+请使用 Node.js 24 或更高版本，并在 Git 中设置姓名和电子邮箱。Excalidraw 还需要 Yarn Classic。
+
+运行 `npx an-mod`，或使用带作用域的包 `npx @agent-native/mods`。
+
+## 试用 Paste table {#paste-table}
+
+在 macOS 上，`--dock` 会创建一个可拖入程序坞的启动器。在其他平台上请省略该标志。运行脚本前请先查看 [Excalidraw 源码](https://github.com/excalidraw/excalidraw)。
+
+```bash
+npx an-mod install excalidraw --dock
+npx an-mod find "paste table" --repo excalidraw
+npx an-mod add excalidraw-paste-table --repo excalidraw --plan
+```
+
+在计划中检查目标、文件和基线。符合预期后，应用补丁并启动结果。
+
+```bash
+npx an-mod add excalidraw-paste-table --repo excalidraw
+npx an-mod open excalidraw
+```
+
+复制两行单元格，把它们粘贴到画布上并选择**表格**。编辑一个单元格以确认表格可用。要撤销上一次更改，请运行 `npx an-mod rollback --repo excalidraw`。
+
+## 设置 Agent Skills {#skills}
+
+在项目目录中选择要让编程智能体使用的技能。
+
+```bash
+npx skills add https://github.com/BuilderIO/agent-native/tree/main/packages/mods/skills
+```
+
+| 技能                                        | 可以尝试的说法                                                 |
+| ------------------------------------------- | -------------------------------------------------------------- |
+| [install-app](/docs/mod-cli-install/)       | 为我设置一份 Excalidraw 副本并创建一个 macOS 启动器。          |
+| [find-mods](/docs/mod-cli-stack/)           | 找一个能把电子表格单元格变成表格的 mod。告诉我它改动哪些文件。 |
+| [apply-mod](/docs/mod-cli-stack/#conflicts) | 应用 Paste table，保留我之前的 mod 并给我看差异。              |
+| [publish-mod](/docs/mod-cli-publish/)       | 把我的更改打包并预览目标位置。在推送前停住。                   |
+
+[CLI 参考](/docs/mod-cli-reference/)列出了供脚本使用的命令、标志和退出代码。

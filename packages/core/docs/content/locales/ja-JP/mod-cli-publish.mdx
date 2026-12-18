@@ -1,0 +1,61 @@
+---
+title: "mod を作成して公開する"
+description: "publish-mod スキルは小さな Git 差分をソース パッケージに変換します。コミット固定リンクを共有する前に、パッチをローカルで確認してください。"
+---
+
+# mod を作成して公開する
+
+ソース mod は 3 つのファイルからなるフォルダーです。`publish-mod` スキルはレビュー用にそれらを準備し、プッシュを承認する前に保存先を正確に表示できます。
+
+## 変更を 1 件取り込む {#capture}
+
+Excalidraw のメニュー ラベルを変更したとします。編集内容のあるチェックアウトで、開始時のコミットとの差分を確認します。[CLI](/docs/mod-cli/) は追跡対象の編集を取り込み、未追跡ファイルと `.agent-native` ディレクトリーを除外します。
+
+```bash
+npx an-mod diff --base HEAD
+npx an-mod init clear-menu-label --base HEAD
+```
+
+差分に意図した変更だけが含まれていることを確認してください。CLI は `.agent-native/mods/clear-menu-label/` を書き込み、既存パッケージの上書きを拒否します。
+
+## パッケージを完成させる {#package}
+
+- **mod.json** には ID、バージョン、ターゲット、意図が保存されます。生成された `schemaVersion: 2`、安定した小文字の `id`、`app` スラッグ、完全なベース コミットを維持してください。`title`、`summary`、`description`、`author` を入力します。各更新では正の整数 `version` を増やします。
+- **README.md** では、変更内容、試し方、削除後に確認することについて説明します。
+- **changes.patch** には通常の Git テキスト追加と編集が含まれます。すべてのパスをターゲット ディレクトリー内に保持してください。削除、シンボリック リンク、Git メタデータの変更は拒否されます。
+
+例えば、次の `mod.json` フィールドは英語メニュー ラベルの変更を表します。実際に変更したファイルとテキストに置き換えてください。
+
+```json
+{
+  "target": { "repo": "excalidraw/excalidraw", "subdir": "." },
+  "metadata": {
+    "intent": "Clarify the menu item for exporting an image",
+    "checks": [
+      {
+        "file": "packages/excalidraw/locales/en.json",
+        "includes": "Export image"
+      }
+    ]
+  }
+}
+```
+
+チェックではリテラル テキストを検索します。ファイル チェックがない場合は `metadata.checks` を空配列のままにしてください。フォルダーを検証し、別のクリーンなチェックアウトで [mod の適用と削除](/docs/mod-cli-stack/)をテストしてください。
+
+```bash
+npx an-mod validate .agent-native/mods/clear-menu-label
+```
+
+## 固定リンクを共有する {#share}
+
+`owner/repo` を管理している既存の GitHub リポジトリに置き換えてください。プレビューには保存先、ダイジェスト、ファイル一覧が表示されます。
+
+```bash
+npx an-mod publish .agent-native/mods/clear-menu-label \
+  --to owner/repo/mods/clear-menu-label --dry-run
+```
+
+リポジトリの公開範囲を確認し、機密データがないか 3 ファイルすべてを読み直してください。プッシュの権限があれば、`--dry-run` なしでコマンドを繰り返します。CLI はレビュー ブランチをプッシュし、`owner/repo/mods/clear-menu-label@commit` の形式で参照を返します。
+
+チーム メイトはその参照を `npx an-mod add` に `--plan` オプション付きで渡せます。同じパスに上位バージョンを公開する前にレビュー ブランチをマージしてください。Store への登録は別の手順です。

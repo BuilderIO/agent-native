@@ -24,6 +24,8 @@ const additionalMatches: Partial<Record<ListedId, string[]>> = {
   drawdb: ["Lucidchart"],
   graphviz: ["Lucidchart"],
   wordcraft: ["Google Docs"],
+  univer: ["Microsoft Excel"],
+  openslide: ["Microsoft PowerPoint"],
 };
 
 const slugs: Record<string, string> = {
@@ -62,16 +64,21 @@ function buildComparisons() {
   for (const app of storeApps) {
     const listing = listingCopy(app.id);
     if (!listing) throw new Error("Missing Store listing for " + app.id);
-    add(listing.alternative, app);
+    if (listing.alternative) add(listing.alternative, app);
   }
   for (const [id, names] of Object.entries(additionalMatches)) {
     const app = storeApps.find((entry) => entry.id === id);
     if (!app) throw new Error("Unlisted alternative: " + id);
     for (const name of names) add(name, app);
   }
-  // The first app supplies both the screenshot and the desktop CTA.
+  const recommended: Record<string, string> = {
+    figma: "openpencil",
+    outlook: "mailcraft",
+  };
   const guides = Array.from(byProduct, ([slug, { name, apps }]): Comparison => {
-    const primary = apps.find((app) => appScreenshots(app).length > 0);
+    const primary =
+      apps.find((app) => app.id === recommended[slug]) ??
+      apps.find((app) => appScreenshots(app).length > 0);
     const shot = primary && appScreenshots(primary)[0];
     if (!primary || !shot)
       throw new Error("Missing comparison artwork for " + name);

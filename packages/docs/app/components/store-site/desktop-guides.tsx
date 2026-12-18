@@ -19,17 +19,23 @@ export function DocsSections() {
   const t = useT();
   const slug = docsSlugFromPathname(useLocation().pathname);
   if (!useStoreSite() || !slug) return null;
-  const current = slug === "desktop" || slug === "mods" ? slug : "framework";
+  const current =
+    slug === "desktop" || slug === "mods"
+      ? slug
+      : slug === "mod-cli" || slug.startsWith("mod-cli-")
+        ? "mod-cli"
+        : "framework";
   return (
     <nav
       aria-label={t("docs.navigateAria")}
       className="border-b border-[var(--docs-border)] lg:hidden"
     >
-      <div className="mx-auto flex max-w-site gap-6 overflow-x-auto px-4 sm:px-6">
+      <div className="mx-auto flex max-w-site gap-4 overflow-x-auto px-4 sm:px-6">
         {(
           [
             ["desktop", t("store.apps"), "/docs/desktop"],
             ["mods", t("guides.mods"), "/docs/mods"],
+            ["mod-cli", t("nav.modCli"), "/docs/mod-cli"],
             ["framework", t("homepage.footer.framework"), "/docs"],
           ] as const
         ).map(([id, label, path]) => (

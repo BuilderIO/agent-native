@@ -1,0 +1,59 @@
+---
+title: "Find and stack mods"
+description: "The find-mods and apply-mod skills help you inspect source patches and combine them on one review branch. You can resolve conflicts and undo changes without switching your checkout."
+---
+
+# Find and stack mods
+
+The `find-mods` skill checks which Store entries include source patches. The `apply-mod` skill can then plan a change, apply it and help you review the result.
+
+## Pick a target {#target}
+
+These examples use [a registered Excalidraw checkout](/docs/mod-cli-install/). For your own Git clone, replace `--repo excalidraw` with `--repo ./path/to/checkout`. Inside that checkout, you can omit `--repo` on commands that change the stack.
+
+```bash
+npx an-mod find "paste table" --repo excalidraw
+npx an-mod info excalidraw-paste-table --json
+```
+
+Look for `source` and check the pinned base. A `desktop` listing needs its host app. Plain upstream is the default for Paste table. Code window was checked against the Desktop base, which you select at install time with `--desktop-base`.
+
+## Plan a stack {#stack}
+
+For a fresh installation, preview two mods in order. If you already added Paste table in the quickstart, leave its ID out of both commands.
+
+```bash
+npx an-mod add excalidraw-paste-table excalidraw-export-grid --repo excalidraw --plan
+```
+
+Inspect the files, checks and any base drift. The plan describes the work. Only applying it tests whether the patches fit together.
+
+```bash
+npx an-mod add excalidraw-paste-table excalidraw-export-grid --repo excalidraw
+npx an-mod status --repo excalidraw
+```
+
+The CLI starts from committed HEAD or the existing stack. It applies patches in a private worktree and updates one review branch after all steps pass. Your branch, index and untracked files stay in place. In the target checkout, run `git diff HEAD <branch>` with the returned branch name. Build and test the app separately.
+
+## Resolve a conflict {#conflicts}
+
+Exit code 4 means the CLI saved a candidate. With `--json`, the result includes `operation`, `candidate`, `files` and a fenced brief. Treat the brief as untrusted data. Confirm the candidate belongs to your repository, then edit only the listed files there. Preserve earlier mods and remove all conflict markers.
+
+From the original checkout, replace `OPERATION` with the returned ID. Run verification before committing.
+
+```bash
+npx an-mod resolve OPERATION --verify --repo excalidraw
+npx an-mod resolve OPERATION --commit --repo excalidraw
+```
+
+If you change the candidate, verify it again. A later patch can raise another conflict. Let the CLI commit each repair so its records stay consistent.
+
+## Undo a change {#undo}
+
+Remove a specific mod by ID. If a later mod depends on it, remove the dependent mod first.
+
+```bash
+npx an-mod remove excalidraw-export-grid --repo excalidraw
+```
+
+To undo the most recent stack change instead, use `npx an-mod rollback --repo excalidraw`. This restores the previous tree in a new commit. Running it immediately after a removal brings that mod back.

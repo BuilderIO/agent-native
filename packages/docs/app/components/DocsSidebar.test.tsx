@@ -92,9 +92,12 @@ describe("DocsSidebar", () => {
       'aria-expanded="true" aria-controls="docs-sidebar-section-0"',
     );
     expect(getLinkMarkup(guide, "/docs/desktop/")).toContain("is-active");
+    const cli = renderSidebar("/docs/mod-cli-stack/");
+    expect(getLinkMarkup(cli, "/docs/mod-cli-stack/")).toContain("is-active");
+    // oracle-change: Mod CLI now sits between Apps and mods and Framework.
     const framework = renderSidebar("/docs/");
     expect(framework).toContain(
-      'aria-expanded="true" aria-controls="docs-sidebar-section-1"',
+      'aria-expanded="true" aria-controls="docs-sidebar-section-2"',
     );
     expect(getLinkMarkup(framework, "/docs/")).toContain("is-active");
   });
@@ -180,8 +183,10 @@ describe("DocsSidebar", () => {
       "environment-variables",
       "agent-native-config",
     ]);
-    expect(sectionIds.slice(0, 5)).toEqual([
+    // oracle-change: Preserve existing sections in order after the new CLI quickstart.
+    expect(sectionIds.slice(0, 6)).toEqual([
       "overview",
+      "mod-cli",
       "deployment",
       "toolkits",
       "core-architecture",
@@ -360,16 +365,25 @@ describe("DocsSidebar", () => {
     expect(html).toContain('href="/docs/notifications/"');
   });
 
-  it("groups the store preview sidebar into two collapsible roots", () => {
+  it("gives the Mod CLI guides their own collapsible section", () => {
     const sections = getStoreDocsNavSections("en-US");
     expect(sections.map((section) => section.title)).toEqual([
       "Apps and mods",
+      "Mod CLI",
       "Framework",
     ]);
     expect(sections.some((section) => section.open)).toBe(false);
     expect(sections.at(0)?.items.map((item) => item.to)).toEqual([
       "/docs/desktop/",
       "/docs/mods/",
+    ]);
+
+    expect(sections.at(1)?.items.map((item) => item.to)).toEqual([
+      "/docs/mod-cli/",
+      "/docs/mod-cli-install/",
+      "/docs/mod-cli-stack/",
+      "/docs/mod-cli-publish/",
+      "/docs/mod-cli-reference/",
     ]);
 
     // Forms, Analytics and Dispatch are not separate Apps entries.
@@ -383,10 +397,14 @@ describe("DocsSidebar", () => {
         ...(item.to ? [item.to] : []),
         ...collect(item.children ?? []),
       ]);
-    const framework = getStoreDocsNavSections("en-US").at(1);
+    const framework = getStoreDocsNavSections("en-US").find(
+      (section) => section.id === "store-framework",
+    );
     if (!framework) throw new Error("Missing Framework section");
     const previewPaths = new Set(collect(framework.items));
+    // oracle-change: The CLI guides are siblings of Framework.
     const oldPaths = getDocsNavItems("en-US")
+      .filter((item) => !item.id.startsWith("mod-cli"))
       .map((item) => item.to)
       .filter((to) => !to.startsWith("/docs/desktop"));
     expect(oldPaths.filter((to) => !previewPaths.has(to))).toEqual([]);

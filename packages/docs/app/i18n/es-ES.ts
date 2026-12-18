@@ -4,22 +4,15 @@ const esES = {
   alternatives: {
     hub: "Alternativas de código abierto",
     title: "Alternativas de código abierto a {{product}}",
-    intro: "Prueba {{apps}} con Agent-Native.",
     workflow: "Qué puedes hacer",
-    test: "¿Qué conviene probar antes de dejar {{product}}?",
-    customize: "¿Cómo personalizo {{app}}?",
-    where: "¿Dónde funcionan los mods?",
-    answer:
-      "Los mods modifican {{app}} en Agent-Native. No se instalan en {{product}}.",
-    tryMods:
-      "Instala un mod con un clic o describe el cambio a tu agente, como Claude, Codex o Gemini CLI. Los servicios conectados y los modelos de IA pueden requerir una cuenta.",
     compare: "Comparar",
-    swatches:
-      "Para fijar muestras en FigCraft, pide a tu agente que mantenga los colores favoritos sobre los recientes incluso al volver a abrir el archivo.",
     trials: {
-      polypane: "Comprueba el diseño en anchos de móvil y tableta.",
-      chromatic:
-        "Abre una historia local y prueba sus controles con dos anchos.",
+      "google-docs":
+        "Revisa una copia en WordCraft con el control de cambios. Si tu equipo edita en tiempo real, comprueba esa función antes de cambiar.",
+      outlook:
+        "MailCraft abre una bandeja de ejemplo sin conexión. Puedes probar a ordenar y leer mensajes sin usar una cuenta real.",
+      figma:
+        "Abre un archivo de Figma en OpenPencil. En FigCraft, enlaza dos pantallas en un prototipo interactivo antes de migrar una biblioteca compartida.",
       "google-photos":
         "Crea un álbum en Linux x64 y revisa la cronología y los favoritos.",
       finder: "Abre una carpeta de fotos y alterna entre mosaicos y listas.",
@@ -38,16 +31,10 @@ const esES = {
         "Edita una tabla Markdown y un bloque de código mientras revisas la vista previa.",
       "google-chrome":
         "Prueba el inicio de sesión y el pago con el bloqueo de rastreadores activo.",
-      kindle:
-        "Abre un libro local, resalta un pasaje y revisa las notas al volver a abrirlo.",
       onenote:
         "Importa una copia. Los cambios en NoteCraft se pierden al cerrar la pestaña.",
       "google-sheets":
         "Prueba fórmulas y filtros. Esta versión de Univer no importa ni exporta archivos de Excel.",
-      outlook:
-        "MailCraft muestra ejemplos sin conexión. Prueba tu cuenta IMAP en Mailspring.",
-      spark:
-        "Conecta dos cuentas IMAP y revisa el remitente de cada respuesta.",
       "vs-code":
         "Abre un proyecto de prueba y busca tus extensiones esenciales en Open VSX.",
       warp: "Divide la terminal y prueba tus atajos en ambos paneles.",
@@ -59,40 +46,18 @@ const esES = {
         "Pide editar un archivo y compara la explicación con el diff de Git.",
       "dbdiagram-io":
         "Relaciona dos tablas y revisa la clave externa del SQL generado.",
-      "google-docs":
-        "Anota un párrafo en Plannotator y prueba las revisiones en WordCraft.",
-      postman:
-        "Visualiza una respuesta en JSON Crack. Usa otro cliente para enviar solicitudes.",
-      hex: "Cambia una celda de Python y comprueba qué gráficos se actualizan.",
       tableplus:
         "Prueba una consulta de solo lectura en DBeaver y revisa los tipos de columna.",
       amplitude:
         "Conecta tu proyecto de PostHog Cloud y compara el embudo en el mismo período.",
       omnigraffle:
         "Añade una rama a un grafo DOT y revisa el diseño automático.",
-      mindmeister:
-        "Convierte un esquema Markdown en mapa y mueve un título con sus subtemas.",
-      dataminr:
-        "Revisa una región. World Monitor muestra noticias públicas y restablece los ajustes al cerrar.",
-      "autodesk-fusion":
-        "Exporta una pieza en STEP y revisa sus dimensiones en tu herramienta CAD.",
       midjourney:
         "Ejecuta el flujo de ejemplo y revisa los modelos y la memoria necesarios.",
-      aseprite:
-        "Anima un sprite pequeño y revisa el ritmo y los bordes transparentes.",
-      fresco: "Prueba los pinceles de JS Paint con un boceto de píxeles.",
-      glyphs:
-        "Compara dos familias en FontCraft. Conserva un editor para dibujar glifos.",
-      "cricut-design-space":
-        "Recorta una plantilla con una O y comprueba que el centro siga unido.",
       "final-cut-pro":
         "Monta una entrevista con dos ángulos y revisa la sincronización de las voces.",
       "ableton-live":
         "Combina un ritmo y una melodía y escucha si hay pausas al repetir el bucle.",
-      animate:
-        "Anima una forma vectorial entre dos poses y revisa los fotogramas intermedios.",
-      figma:
-        "Conecta dos pantallas y prueba el prototipo en una pantalla estrecha antes de migrar una biblioteca compartida.",
       photoshop:
         "Edita una máscara en una copia de un PSD con capas. Vuelve a abrirlo y compara los bordes y la fusión.",
       illustrator:
@@ -162,6 +127,239 @@ const esES = {
       "Pulsa ⌘S, elige una carpeta y confirma con Guardar. Si cancelas, vuelve a pulsar ⌘S. Cierra el archivo y comprueba el dibujo con File → Open.",
   },
   store: {
+    cliTitle: "Personaliza tu propia versión de {{app}}",
+    cliBody:
+      "Clona una app de código abierto, combina mods en una rama de Git y publica los tuyos. En macOS, arrastra {{app}} Custom.app al Dock.",
+    cliSetup: "Configurar la CLI y las habilidades del agente",
+    cliTerminal: "Terminal",
+    cliSkills: "Habilidades del agente",
+    cliPrompt:
+      "Prepara mi propia copia de {{app}}. Instala sus dependencias, aplica {{mod}} en una rama aparte y muéstrame las diferencias.",
+    cliDesktopBody:
+      "Busca {{mod}} en la terminal y luego instálalo para {{app}} en Agent-Native Desktop.",
+    cliDesktopPrompt:
+      "Busca {{mod}} para {{app}}. Muéstrame qué cambia y dónde instalarlo en Agent-Native Desktop.",
+    modsDescription:
+      "Busca mods por aplicación o tarea, consulta los cambios y ábrelos en Agent-Native.",
+    univerLimit:
+      "Esta edición de Univer no permite importar ni exportar archivos de Excel.",
+    modGuides: {
+      "photocraft-darkroom": {
+        task: "Céntrate en los colores de una foto",
+        workflow:
+          "En Darkroom Layout, usa la propia fotografía para juzgar un ajuste de color. Elige un intervalo en Color & Tone y mueve el control de saturación poco a poco. Vigila las sombras de la montaña y el cielo para que un azul más intenso no borre el detalle de las rocas.",
+        alt: "Un lago de montaña ocupa el lienzo de PhotoCraft entre los paneles Layers y Color Adjustments.",
+      },
+      "appflowy-export-markdown": {
+        task: "Exporta una carpeta de notas como Markdown",
+        workflow:
+          "Abre el menú junto a una página o un espacio y elige Export Markdown. Elige un destino para la carpeta nueva y abre uno de los archivos en un editor de texto para comprobar los títulos, las listas y los bloques de código. Para todo el espacio de trabajo, empieza en Settings en Manage data. Las bases de datos y los archivos adjuntos se quedan en AppFlowy.",
+        alt: "El comando Export Markdown junto a un plan de lanzamiento con una lista de comprobación y una tabla.",
+        link: "Usuarios de AppFlowy sobre cómo exportar una colección de notas",
+      },
+      "dbeaver-copy-mermaid": {
+        task: "Copia un diagrama de base de datos en un README",
+        workflow:
+          "Selecciona las tablas relacionadas en el explorador de bases de datos de DBeaver, haz clic con el botón derecho y elige Copy Mermaid. Compara el diagrama con el Markdown generado antes de pegarlo en tu README. Cuando cambie una columna, puedes editar el diagrama como texto junto al código.",
+        alt: "Equipos, proyectos e hitos conectados por claves externas junto al origen de Mermaid.",
+        link: "Una petición de diagramas de Mermaid en DBeaver",
+      },
+      "excalidraw-highlight-words": {
+        task: "Resalta parte de un párrafo",
+        workflow:
+          "Haz doble clic en un cuadro de texto y selecciona solo las palabras que quieres marcar. Elige un color en Highlight. Si cambia la fecha límite, edita la frase en el mismo sitio. Haz clic dentro del resaltado para cambiar su color sin mover el resto del párrafo.",
+        alt: "Viernes al mediodía resaltado en amarillo dentro de un párrafo manuscrito.",
+        link: "Por qué los usuarios de Excalidraw querían un resaltado por palabra",
+      },
+      "excalidraw-paste-table": {
+        task: "Pega celdas de una hoja de cálculo como tabla",
+        workflow:
+          "Copia un intervalo con sus encabezados de columna, pégalo en el lienzo y elige Table. Haz doble clic en una celda y pulsa Enter para editar su texto. Puedes mover toda la cuadrícula cuando cambie el plan y seguir actualizando un solo hito después.",
+        alt: "Un diálogo de pegado muestra una vista previa de un cronograma con opciones separadas de Text y Table.",
+        link: "La petición de la comunidad de Excalidraw de tablas editables",
+      },
+      "figcraft-compare-gaps": {
+        task: "Mide los espacios entre tarjetas",
+        workflow:
+          "Selecciona una fila de capas hermanas o el marco que las rodea y elige View → Compare gaps. Lee las distancias entre tarjetas vecinas. Aquí el espacio central mide 20 píxeles mientras los demás miden 16, así ves exactamente dónde la fila pierde su ritmo.",
+        alt: "Cuatro tarjetas de panel con espacios de 16, 20 y 16 píxeles y la distancia central marcada en rojo.",
+      },
+      "figcraft-merge-shades": {
+        task: "Unifica colores casi idénticos",
+        workflow:
+          "Selecciona el marco que quieres limpiar y elige Edit → Merge shades. FigCraft agrupa los colores similares y sugiere el tono más común de cada grupo. Elige otra muestra si tu sistema de diseño especifica una y revisa los grupos antes de fusionar.",
+        alt: "Un panel financiero con grupos de muestras grises, moradas y verdes similares en el panel Merge shades.",
+        link: "Cómo los diseñadores de Figma tratan los colores casi idénticos",
+      },
+      "figcraft-simulate-colorblindness": {
+        task: "Comprueba si las líneas del gráfico se distinguen",
+        workflow:
+          "Abre View → Color vision y elige Deuteranopia. Sigue cada línea desde la leyenda hasta el punto donde se cruzan las dos líneas. Si pierdes el rastro, prueba un trazo punteado o una etiqueta directa. Vuelve a Normal para comprobar la paleta original.",
+        alt: "Un gráfico de tráfico con la vista previa Deuteranopia y el menú Color vision abierto.",
+        beforeAlt:
+          "El gráfico de tráfico original con líneas rojas y verdes en modo Normal.",
+        link: "Herramientas de visión del color usadas por diseñadores de Figma",
+      },
+      "figcraft-stress-test-text": {
+        task: "Prueba las etiquetas de botones antes de traducir",
+        workflow:
+          "Selecciona un marco y elige Text → Stress test text. Aparece una copia temporal junto al original con etiquetas aproximadamente un 35% más largas. Compara los dos botones de pago y busca letras cortadas o una segunda línea antes de decidir cuánto espacio dejar.",
+        alt: "Una tarjeta de plan junto a una versión más larga con acentos cuyo texto del botón ya no cabe.",
+        link: "Cómo los equipos de diseño comprueban diseños en varios idiomas",
+      },
+      "ghostty-toggle-tabs": {
+        task: "Vuelve a la última pestaña activa del terminal",
+        workflow:
+          "Con Agent-Native abierto y el acceso de Accesibilidad de macOS activado, visita dos pestañas en una ventana de Ghostty. Pulsa ⌘B para volver a la pestaña anterior, incluso mientras se ejecuta un flujo de registros. Púlsalo otra vez para regresar a tu shell. ⌘9 sigue seleccionando la pestaña más a la derecha.",
+        alt: "El shell de la pestaña 9 vuelve a estar activo y los registros siguen abiertos en la pestaña 2.",
+        beforeAlt:
+          "La pestaña 2 de Ghostty muestra registros en tiempo real y la 9 contiene el shell.",
+        link: "La petición de Ghostty de un atajo a la última pestaña activa",
+      },
+      "opendaw-strip-silence": {
+        task: "Elimina el silencio entre frases vocales",
+        workflow:
+          "Haz clic con el botón derecho en una región de audio y elige Strip silence. Comprueba los espacios sombreados antes de aplicar la edición. Baja Threshold para conservar una sílaba suave, sube Min gap para conservar una respiración breve y ajusta Fade para suavizar los cortes. Las frases restantes quedan en tiempo con las demás pistas.",
+        alt: "Una forma de onda vocal dividida en seis frases con controles de threshold, gap y fade.",
+        link: "Cómo los usuarios de Ableton cortan pausas de clips grabados",
+      },
+      "openpencil-merge-shades": {
+        task: "Unifica los colores de un conjunto de iconos",
+        workflow:
+          "Selecciona los marcos de los iconos y elige Edit → Merge shades. OpenPencil compara los rellenos y trazos sólidos visibles y usa el tono más frecuente de cada grupo. Comprueba los contornos sobre los fondos. Si una diferencia sutil era intencional, deshaz la fusión en un paso.",
+        alt: "Seis iconos de navegación seleccionados con fondos gris carbón iguales y trazos blancos.",
+        link: "Un debate de Figma sobre limpiar colores similares",
+      },
+      "openpencil-remap-fonts": {
+        task: "Sustituye fuentes y asigna pesos faltantes",
+        workflow:
+          "Elige Text → Remap fonts y define el alcance como la selección o toda la página. Elige la tipografía nueva y comprueba las asignaciones de peso. Si le falta Semibold, prueba Medium en esa fila y deja Bold para los títulos. Revisa el número de capas afectadas antes de aplicar.",
+        alt: "Una asignación de fuente de Inter a IBM Plex Sans con Semibold asignado a Medium en doce capas.",
+        link: "Cómo los usuarios de Figma sustituyen fuentes en un diseño",
+      },
+      "openpencil-simulate-colorblindness": {
+        task: "Previsualiza un diseño con otra visión del color",
+        workflow:
+          "Elige View → Color vision y compara Protanopia con Tritanopia en el mismo gráfico. Comprueba si las series en línea y en tienda se siguen distinguiendo. Elige Normal para restaurar la vista. La vista previa no toca los rellenos ni los trazos del documento.",
+        alt: "Las dos líneas de pedidos mensuales se ven casi iguales al simular la deuteranopia.",
+        beforeAlt:
+          "El menú Color vision junto a un gráfico mensual de pedidos con series rojas y verdes.",
+        link: "Un debate sobre vistas previas de visión del color en diseño",
+      },
+      "openpencil-spacing-guides": {
+        task: "Comprueba el espaciado entre planes de precios",
+        workflow:
+          "Selecciona juntas las tarjetas de precios y elige View → Compare gaps o pulsa Alt+Shift+R. Lee las distancias en píxeles entre tarjetas adyacentes. Si la mayoría coincide, la excepción destaca. Compara los espacios a ambos lados del plan destacado antes de moverlo.",
+        alt: "Una fila de cuatro tarjetas de precios seleccionadas juntas con el plan Pro destacado.",
+      },
+      "openpencil-stress-test-text": {
+        task: "Encuentra texto que desborda un diseño traducido",
+        workflow:
+          "Selecciona un marco y pulsa Alt+Shift+T. OpenPencil coloca una copia temporal a su derecha con texto más largo y con acentos. Comprueba el botón de prueba y revisa la lista de funciones en busca de líneas extra. Las etiquetas más largas simulan la expansión para que pruebes el diseño antes de que lleguen las traducciones.",
+        alt: "Dos versiones de una tarjeta de suscripción con la etiqueta de prueba más larga cortada en el borde derecho.",
+        link: "Cómo los equipos prueban traducciones más largas en un diseño",
+      },
+      "openslide-print-handouts": {
+        task: "Imprime tres diapositivas por página con notas",
+        workflow:
+          "Abre Download y elige Print handouts. Cada página A4 combina tres miniaturas de diapositiva con ocho líneas pautadas por diapositiva. Guarda primero un PDF para comprobar las etiquetas pequeñas del gráfico y luego imprime copias para la sala. Una última página breve mantiene el mismo espacio para escribir.",
+        alt: "Dos páginas de folletos con miniaturas de diapositivas a la izquierda y espacio pautado para notas a la derecha.",
+        link: "Usuarios de PowerPoint sobre dejar espacio para notas manuscritas",
+      },
+      "pdfcraft-find-blanks": {
+        task: "Encuentra los reversos en blanco en un escaneo PDF a doble cara",
+        workflow:
+          "Elige Edit → Pages → Find blank pages. PDFCraft comprueba el escaneo localmente y selecciona las páginas probablemente en blanco. Revisa las miniaturas seleccionadas en busca de firmas tenues, marcas de lápiz o un párrafo final breve. Deselecciona las páginas que debes conservar antes de borrar el resto juntas.",
+        alt: "El comando Find blank pages en el menú de miniaturas de páginas PDF.",
+        link: "Cómo los usuarios de Acrobat tratan las páginas en blanco en escaneos",
+      },
+      "photocraft-separate-texture": {
+        task: "Separa la textura del tono con separación de frecuencias",
+        workflow:
+          "Selecciona una capa de píxeles visible en una foto RGB de 8-bit y elige Image → Separate texture. En la vista previa Tone, aumenta Radius hasta que desaparezca el detalle fino pero los bordes grandes sigan nítidos. Cambia a Texture para comprobar el detalle, aplica y retoca las dos capas por separado.",
+        alt: "Un primer plano de cáscara de naranja con la vista previa Tone y un radio de separación de tres píxeles.",
+        link: "Retocadores que debaten la separación de frecuencias en Photoshop",
+      },
+      "squoosh-limit-size": {
+        task: "Comprime un JPEG para ajustarlo a un límite de 200 KB",
+        workflow:
+          "Elige MozJPEG, escribe 200 KB en Limit size y haz clic en Fit. Comprueba el tamaño del archivo resultante y mueve el divisor sobre el detalle fino como el pelaje. Si la imagen se ve demasiado suave, redimensiónala primero y ajústala otra vez antes de descargar.",
+        alt: "Squoosh compara una foto de panda rojo con su versión comprimida con un objetivo de 200 KB.",
+        link: "Usuarios de Photoshop sobre cumplir un límite de subida JPEG",
+      },
+      "univer-compare-sheets": {
+        task: "Compara dos versiones de una hoja de cálculo",
+        workflow:
+          "Haz clic con el botón derecho en la pestaña de la hoja original, elige Compare sheets y selecciona la hoja revisada. Usa un identificador estable como un código de producto para emparejar filas. En la hoja de comparación, revisa los precios cambiados por separado de los elementos añadidos o eliminados para que un presupuesto reordenado sea más fácil de revisar.",
+        alt: "Una hoja de comparación con precios antiguos y nuevos, diferencias y filas añadidas y eliminadas con código de colores.",
+        link: "Un usuario de Excel que compara presupuestos revisados",
+      },
+      "univer-formula-auditor": {
+        task: "Rastrea una fórmula hasta sus entradas",
+        workflow:
+          "Selecciona el total y elige Formulas → Audit formulas. Lee los valores intermedios en la barra lateral para encontrar el primer resultado inesperado. Sigue Precedents para ver qué celdas alimentan la fórmula y comprueba Dependents para ver qué otros totales afectaría una corrección.",
+        alt: "Una previsión de ventas con las celdas usadas en un cálculo resaltadas junto a la fórmula y su resultado.",
+      },
+      "univer-match-names": {
+        task: "Empareja nombres de empresas en dos listas",
+        workflow:
+          "Selecciona la primera lista, haz clic con el botón derecho y elige Match names. Elige el segundo intervalo y comprueba si la primera fila contiene encabezados. Revisa los pares dudosos antes de fiarte de los resultados. Una variación ortográfica puede referirse a la misma empresa, pero dos nombres similares también pueden ser cuentas separadas.",
+        alt: "La nueva hoja distingue coincidencias claras, posibles coincidencias y nombres sin pareja.",
+        beforeAlt:
+          "Cuentas de facturación y CRM junto a puntuaciones de coincidencia y un conteo de pares que necesitan revisión.",
+        link: "Un debate de Excel sobre emparejar nombres inconsistentes",
+      },
+      "univer-split-rows": {
+        task: "Divide una lista en una celda en filas separadas",
+        workflow:
+          "Selecciona la columna de la lista de invitados, haz clic con el botón derecho y elige Split rows. Las comas, los puntos y coma y los saltos de línea separan los nombres. Pon un nombre como “Lee, Kim” entre comillas dobles para mantenerlo junto. La hoja nueva repite el evento, la hora y la sala para cada invitado.",
+        alt: "Una fila por invitado con la fecha, la hora y la sala del evento repetidas junto a cada nombre.",
+        link: "Un usuario de Excel que convierte listas de asistentes en filas",
+      },
+      "univer-unpivot-columns": {
+        task: "Traslada columnas mensuales a filas",
+        workflow:
+          "Selecciona la tabla de ventas y elige Unpivot columns en el menú contextual. Mantén Customer y Region como identificadores. Nombra las dos columnas nuevas Date y Sales y comprueba la vista previa antes de crear la hoja. Cada mes tiene ahora su propia fila con el cliente aún adjunto.",
+        alt: "En la nueva hoja de ventas, cada cliente tiene una fila por mes.",
+        beforeAlt:
+          "Columnas mensuales de ventas junto a una vista previa de los campos Customer, Region, Date y Sales.",
+        link: "Un debate de Excel sobre convertir informes mensuales en filas",
+      },
+      "zed-compare-syntax": {
+        task: "Lee un diff de código sin ruido de formato",
+        workflow:
+          "Abre un archivo con cambios locales y ejecuta Compare syntax desde el ejecutor de tareas de Zed o pulsa ⌥⇧⌘D. Revisa los cambios frente a Git HEAD. Un cálculo cambiado destaca incluso después de que un formateador haya reorganizado todo el archivo. La tarea usa Difftastic cuando está instalado.",
+        alt: "Un archivo de TypeScript sobre una comparación de sintaxis que aísla la expresión cambiada.",
+        link: "Usuarios de Zed que piden compatibilidad con Difftastic",
+      },
+      "zed-open-workspace": {
+        task: "Abre un espacio de trabajo de VS Code en Zed",
+        workflow:
+          "Ejecuta Open workspace desde el ejecutor de tareas de Zed o pulsa ⌥⇧⌘O. Elige un archivo .code-workspace para abrir sus carpetas locales en una ventana. Expande cada raíz de proyecto en la barra lateral para comprobar que la API, la biblioteca compartida y el cliente web están presentes.",
+        alt: "Un árbol de proyecto de Zed con varias carpetas locales abiertas junto a un editor de TypeScript.",
+        link: "La petición de Zed de compatibilidad con .code-workspace",
+      },
+      "zen-snooze-tabs": {
+        task: "Recupera una pestaña del navegador mañana",
+        workflow:
+          "Abre Snooze tabs en la página que quieres volver a visitar. Elige Tomorrow 9 AM o define una hora personalizada. La pestaña sale del espacio de trabajo hasta que llega su momento. Si la necesitas antes, busca la página en la lista pospuesta y elige Wake now.",
+        alt: "Un artículo de viajes con opciones para mañana, la próxima semana o una hora personalizada y una acción Wake now.",
+        link: "El enfoque de un usuario de Zen para posponer pestañas",
+      },
+      "code-server-vertical-tabs": {
+        task: "Encuentra un editor abierto en una lista vertical de pestañas",
+        workflow:
+          "Abre la vista Tabs en la barra lateral y escribe parte de un nombre de archivo en Filter open tabs. Los resultados permanecen agrupados por editor, así que dos archivos llamados index.ts se distinguen por el grupo al que pertenecen. Selecciona la entrada para volver al archivo.",
+        alt: "Una lista vertical de archivos de TypeScript abiertos dividida en dos grupos de editor junto al archivo activo.",
+      },
+      "excalidraw-export-grid": {
+        task: "Exportar un dibujo con la cuadrícula",
+        workflow:
+          "Abre Export image y activa Include grid. Comprueba el plano en la vista previa y guárdalo como PNG o SVG. También puedes copiar el PNG directamente en un documento. El fondo y el modo oscuro se ajustan por separado.",
+        alt: "Vista previa de un plano con la cuadrícula activada.",
+        link: "Por qué los usuarios de Excalidraw piden exportar la cuadrícula",
+      },
+    },
     modSummaries: {
       "excalidraw-code-window":
         "Resalta la sintaxis de fragmentos de código en un dibujo de Excalidraw.",
@@ -196,6 +394,7 @@ const esES = {
       },
     },
     modDetail: {
+      alternativeTitle: "Alternativa a {{product}}",
       narrationExample:
         "El detalle muestra el panel Narration por separado, con subtítulos de ejemplo y audio simulado.",
       before: "Antes",
@@ -3011,6 +3210,12 @@ const esES = {
     },
   },
   nav: {
+    modCli: "CLI de mods",
+    modStart: "Inicio rápido",
+    modInstall: "Clonar y abrir apps",
+    modStack: "Buscar y combinar mods",
+    modPublish: "Crear y publicar mods",
+    modReference: "Referencia de la CLI",
     overview: "Visión general",
     coreArchitecture: "Arquitectura central",
     dataAuthGovernance: "Datos, autenticación y gobernanza",

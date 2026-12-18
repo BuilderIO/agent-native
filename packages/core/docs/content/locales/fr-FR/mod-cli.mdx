@@ -1,0 +1,50 @@
+---
+title: "Mod CLI et compétences d'agent"
+description: "La Mod CLI vous donne une copie locale d'une application open source. Ajoutez une fonction sur une branche Git depuis votre terminal ou avec un agent de codage."
+---
+
+# Mod CLI et compétences d'agent
+
+La Mod CLI vous donne une copie personnelle d'une application open source. Dans ce guide de démarrage rapide, vous ajouterez [Paste table](/apps/mods/excalidraw-paste-table/) à Excalidraw pour coller des cellules de tableur sur un canevas. Le changement vit sur une branche Git séparée.
+
+## Configurer la CLI {#setup}
+
+Utilisez Node.js 24 ou une version ultérieure et configurez votre nom et votre adresse e-mail dans Git. Excalidraw nécessite aussi Yarn Classic.
+
+Exécutez `npx an-mod` ou utilisez le paquet `npx @agent-native/mods`.
+
+## Essayer Paste table {#paste-table}
+
+Sur macOS, `--dock` crée un lanceur que vous pouvez glisser dans le Dock. Omettez cette option sur les autres plateformes. Consultez les [sources d'Excalidraw](https://github.com/excalidraw/excalidraw) avant d'exécuter ses scripts.
+
+```bash
+npx an-mod install excalidraw --dock
+npx an-mod find "paste table" --repo excalidraw
+npx an-mod add excalidraw-paste-table --repo excalidraw --plan
+```
+
+Vérifiez la cible, les fichiers et la base dans le plan. Lorsqu'ils correspondent à ce que vous voulez, appliquez le correctif et lancez le résultat.
+
+```bash
+npx an-mod add excalidraw-paste-table --repo excalidraw
+npx an-mod open excalidraw
+```
+
+Copiez deux lignes de cellules, collez-les sur le canevas et choisissez **Table**. Modifiez une cellule pour vérifier que le tableau fonctionne. Pour annuler le dernier changement, exécutez `npx an-mod rollback --repo excalidraw`.
+
+## Configurer les compétences d'agent {#skills}
+
+Depuis le dossier de votre projet, choisissez les compétences de votre agent de codage.
+
+```bash
+npx skills add https://github.com/BuilderIO/agent-native/tree/main/packages/mods/skills
+```
+
+| Skill                                       | À essayer en demandant                                                                                   |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| [install-app](/docs/mod-cli-install/)       | Configurez ma propre copie d'Excalidraw et créez un lanceur macOS.                                       |
+| [find-mods](/docs/mod-cli-stack/)           | Trouvez un mod qui transforme des cellules de tableur en tableau. Montrez-moi les fichiers qu'il touche. |
+| [apply-mod](/docs/mod-cli-stack/#conflicts) | Appliquez Paste table, conservez mes mods précédents et montrez-moi le diff.                             |
+| [publish-mod](/docs/mod-cli-publish/)       | Empaquetez mes changements et prévisualisez la destination. Arrêtez-vous avant l'envoi.                  |
+
+La [référence CLI](/docs/mod-cli-reference/) liste les commandes, les options et les codes de sortie pour les scripts.

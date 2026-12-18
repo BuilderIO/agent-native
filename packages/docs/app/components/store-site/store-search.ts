@@ -1,0 +1,42 @@
+import { useT } from "@agent-native/core/client/i18n";
+
+import { alternativesForApp } from "./store-alternatives-data";
+import { modDetail } from "./store-mod-details";
+import { modName, modSummary, useModCopy } from "./store-mods-copy";
+import type { Mod } from "./store-mods-data";
+
+function normalize(text: string) {
+  return text
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[-_\s]+/g, " ")
+    .trim();
+}
+
+export function matchesSearch(term: string, fields: string[]) {
+  const haystack = normalize(fields.join(" "));
+  const query = normalize(term);
+  return !!query && query.split(" ").every((word) => haystack.includes(word));
+}
+
+export function useModSearch(term: string) {
+  const t = useT();
+  const copy = useModCopy();
+  return (mod: Mod) => {
+    if (!term) return true;
+    const detail = modDetail(mod);
+    return matchesSearch(term, [
+      mod.id,
+      mod.app === "t3" ? "T3 Code" : copy.appName(mod.app),
+      copy.name(mod.id),
+      copy.summary(mod.id),
+      modName(mod.id),
+      modSummary(mod.id),
+      ...alternativesForApp(mod.app).map(({ name }) => name),
+      detail?.alternative ?? "",
+      detail && "id" in detail
+        ? t(`store.modGuides.${detail.id}.task`, { defaultValue: detail.task })
+        : "",
+    ]);
+  };
+}
