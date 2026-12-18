@@ -929,29 +929,6 @@ export function appScreenshots(app: App): Screenshot[] {
 // Keep old detail links working without offering retired apps in browse or search.
 export const appGroups = [
   {
-    id: "productivity",
-    ids: ["calendar", "super-productivity"],
-  },
-  {
-    id: "documents",
-    ids: [
-      "appflowy",
-      "memos",
-      "wordcraft",
-      "gridcraft",
-      "univer",
-      "deckcraft",
-      "openslide",
-      "pdfcraft",
-      "notecraft",
-      "stackedit",
-    ],
-  },
-  {
-    id: "communication",
-    ids: ["mail", "mailcraft", "clips"],
-  },
-  {
     id: "creative",
     ids: [
       "figcraft",
@@ -975,19 +952,6 @@ export const appGroups = [
     ],
   },
   {
-    id: "media",
-    ids: [
-      "opendaw",
-      "musescore",
-      "helio",
-      "audacity",
-      "hyperframes",
-      "filmcraft",
-      "soundcraft",
-      "effectcraft",
-    ],
-  },
-  {
     id: "develop",
     ids: [
       "code-server",
@@ -1004,6 +968,42 @@ export const appGroups = [
     ],
   },
   {
+    id: "productivity",
+    ids: ["calendar", "super-productivity"],
+  },
+  {
+    id: "documents",
+    ids: [
+      "appflowy",
+      "memos",
+      "wordcraft",
+      "gridcraft",
+      "univer",
+      "deckcraft",
+      "openslide",
+      "pdfcraft",
+      "notecraft",
+      "stackedit",
+    ],
+  },
+  {
+    id: "communication",
+    ids: ["mail", "mailcraft", "clips"],
+  },
+  {
+    id: "media",
+    ids: [
+      "opendaw",
+      "musescore",
+      "helio",
+      "audacity",
+      "hyperframes",
+      "filmcraft",
+      "soundcraft",
+      "effectcraft",
+    ],
+  },
+  {
     id: "data",
     ids: ["dbeaver", "posthog", "drawdb", "mermaid", "graphviz", "jsoncrack"],
   },
@@ -1013,7 +1013,7 @@ export const appGroups = [
   },
 ] as const;
 export type AppGroupId = (typeof appGroups)[number]["id"];
-export function appsById(ids: readonly string[]) {
+function appsById(ids: readonly string[]) {
   return ids.flatMap((id) => apps.find((app) => app.id === id) ?? []);
 }
 export function appsInGroup(id: AppGroupId) {
@@ -1026,53 +1026,30 @@ export function groupForApp(app: App) {
     "creative"
   );
 }
-const desktopPromos = [
-  "memos",
-  "comfyui",
-  "zen",
-  "openpencil",
-  "univer",
-  "code-server",
-  "openslide",
-  "openclaw",
-  "ghostty",
-  "brave",
-  "syncthing",
-  "open-webui",
-  "zed",
-  "musescore",
-  "helio",
-  "audacity",
-];
+const compactOnly = new Set(["musescore", "syncthing", "helio", "clips"]);
+export function canPromote(appId: string) {
+  return !compactOnly.has(appId);
+}
 export const featuredApps = appsById([
   "excalidraw",
   "photocraft",
   "hyperframes",
   "figcraft",
-  "mail",
-  "calendar",
-  "clips",
-  "design",
-  ...desktopPromos,
-]);
-export const appsTabPicks = appsById([
-  "calendar",
-  "excalidraw",
-  "mail",
-  "photocraft",
-  "figcraft",
-  "hyperframes",
-  "clips",
-  "design",
-  ...desktopPromos,
-]);
+]).filter(eligibleApp);
+
+export function eligibleApp(app: App) {
+  return canPromote(app.id) && appScreenshots(app).length > 0;
+}
 export const homeRows = appsById([
-  "super-productivity",
+  "zen",
   "t3",
-  "dbeaver",
+  "zed",
   "appflowy",
-  "immich",
-  "squoosh",
+  "open-webui",
+  "ghostty",
+  "mail",
+  "super-productivity",
+  "dbeaver",
 ]);
 
 const craft = (app: App) => app.id.endsWith("craft");
@@ -1101,22 +1078,6 @@ export function mixApps(list: App[]) {
   );
   return mixed;
 }
-export function highlights(list: App[], group = list) {
-  let crafts = 0;
-  const cards = list.filter(
-    (app) =>
-      !featuredApps.includes(app) &&
-      appScreenshots(app).length &&
-      (!craft(app) || ++crafts <= 2),
-  );
-  if (cards.length >= 2 && cards.every(craft)) {
-    const alternate = group.find(
-      (app) => !craft(app) && appScreenshots(app).length,
-    );
-    if (alternate) cards.push(alternate);
-  }
-  return mixApps(cards).slice(0, 4);
-}
 export function relatedApps(app: App) {
   const group = groupForApp(app);
   const picks = [...featuredApps, ...homeRows];
@@ -1124,13 +1085,13 @@ export function relatedApps(app: App) {
     (candidate) =>
       candidate.id !== app.id &&
       groupForApp(candidate) === group &&
-      appScreenshots(candidate).length > 0,
+      eligibleApp(candidate),
   );
   const related = sibling ? [sibling] : [];
   const seen = new Set([group]);
   for (const pick of picks) {
     const category = groupForApp(pick);
-    if (seen.has(category)) continue;
+    if (!eligibleApp(pick) || seen.has(category)) continue;
     seen.add(category);
     related.push(pick);
     if (related.length === 3) break;

@@ -18,29 +18,13 @@ import { Fingerprint } from "./home-fingerprint";
 import { AppPlayer, FeatureRow, LiveFilm } from "./home-media";
 import { DirectRoute, ManualRoute } from "./home-routes";
 import { ModCliSection } from "./mod-cli-section";
-import { appsById } from "./store-content";
-import { Rail } from "./store-rail";
+import { homeRows } from "./store-content";
 import { useDesktopDownloadPath, useStorePath } from "./store-site-flag";
-import { AppRow, PromoTile, rowGrid } from "./store-tiles";
+import { AppRows, FeaturedApps } from "./store-tiles";
 
 import "./home.css";
 
 const SOURCE_URL = "https://github.com/BuilderIO/agent-native-desktop";
-const highlights = appsById([
-  "excalidraw",
-  "photocraft",
-  "figcraft",
-  "hyperframes",
-]);
-const picks = appsById([
-  "zen",
-  "t3",
-  "zed",
-  "appflowy",
-  "open-webui",
-  "ghostty",
-]);
-
 const h2 =
   "m-0 text-balance font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-heading-2)] font-medium leading-[1.1] tracking-[-0.02em] text-[var(--b-text-primary)]";
 const lead =
@@ -190,16 +174,8 @@ function Catalog() {
             <IconArrowRight size={18} aria-hidden className="rtl:rotate-180" />
           </Link>
         </div>
-        <Rail>
-          {highlights.map((app) => (
-            <PromoTile key={app.id} app={app} />
-          ))}
-        </Rail>
-        <div className={rowGrid}>
-          {picks.map((app) => (
-            <AppRow key={app.id} app={app} />
-          ))}
-        </div>
+        <FeaturedApps />
+        <AppRows list={homeRows} />
         <Link
           to={storePath("/apps/alternatives")}
           className={link + " self-start"}

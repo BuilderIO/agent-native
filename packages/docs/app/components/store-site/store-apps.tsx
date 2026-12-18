@@ -15,9 +15,9 @@ import {
 import {
   type App,
   appGroups,
-  highlights,
+  eligibleApp,
+  type AppGroupId,
   mixApps,
-  appsTabPicks,
   featuredApps,
   firstPartyNames,
   groupForApp,
@@ -27,18 +27,20 @@ import {
   appsInGroup,
 } from "./store-content";
 import { useListingCopy } from "./store-listing-copy";
-import { ModRail, ModRows, ModsBrowser, StoreMods } from "./store-mods";
-import { featuredMods, mods, modAppIds, modsForApp } from "./store-mods-data";
+import { DiscoverMods, ModRows, ModsBrowser, StoreMods } from "./store-mods";
+import { mods, modAppIds, modsForApp } from "./store-mods-data";
 import { StoreActions } from "./store-open";
 import { StoreDisclaimer } from "./store-parts";
-import { Rail } from "./store-rail";
 import { matchesSearch, useModSearch } from "./store-search";
 import { StoreSectionNav } from "./store-section-nav";
+import { useShelfItems } from "./store-shelf";
 import { useStorePath } from "./store-site-flag";
 import snapshot from "./store-stars.json";
 import {
   AppIcon,
-  AppRow,
+  AppRows,
+  FeaturedApps,
+  promoGrid,
   PromoTile,
   Shelf,
   StoreScreenshot,
@@ -65,22 +67,34 @@ function count(app: App) {
     ] ?? 0
   );
 }
-function PromoRow({ list, hero }: { list: App[]; hero?: boolean }) {
-  return (
-    <Rail>
-      {list.map((app, index) => (
-        <PromoTile key={app.id} app={app} eager={!!hero && index < 2} />
-      ))}
-    </Rail>
+function AppShelf({
+  id,
+  eager,
+  onSeeAll,
+}: {
+  id: AppGroupId;
+  eager: boolean;
+  onSeeAll?: (() => void) | undefined;
+}) {
+  const t = useT();
+  const group = appsInGroup(id);
+  const discover = !!onSeeAll;
+  const { picks, rows } = useShelfItems(
+    group,
+    group.filter((app) => eligibleApp(app) && !featuredApps.includes(app)),
+    discover,
   );
-}
-function AppRows({ list }: { list: App[] }) {
   return (
-    <div data-app-rows="" className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
-      {list.map((app) => (
-        <AppRow key={app.id} app={app} />
-      ))}
-    </div>
+    <Shelf title={t(`store.${id}`)} onSeeAll={onSeeAll}>
+      {picks.length > 0 && (
+        <div className={promoGrid}>
+          {picks.map((app) => (
+            <PromoTile key={app.id} app={app} eager={eager} />
+          ))}
+        </div>
+      )}
+      <AppRows list={discover ? rows : mixApps(rows)} scroll={discover} />
+    </Shelf>
   );
 }
 
@@ -288,12 +302,10 @@ export function StoreApps() {
               />
             ) : (
               <>
-                {!category && (
-                  <PromoRow
-                    key={tab}
-                    hero
-                    list={tab === "apps" ? appsTabPicks : featuredApps}
-                  />
+                {tab === "discover" && (
+                  <Shelf title={t("store.featured")}>
+                    <FeaturedApps eager />
+                  </Shelf>
                 )}
                 {tab === "apps" && (
                   <div className="flex flex-wrap items-center justify-between gap-3">
@@ -329,52 +341,25 @@ export function StoreApps() {
                     )}
                   />
                 ) : (
-                  (category ? [category] : appGroups).map(({ id }) => {
-                    const group = appsInGroup(id);
-                    const list =
-                      tab === "discover"
-                        ? group
-                            .filter(
-                              (app) =>
-                                !featuredApps.includes(app) ||
-                                app.url.startsWith("https:"),
-                            )
-                            .slice(0, 8)
-                        : group;
-                    const promos = highlights(list, group);
-                    const rows =
-                      tab === "discover" && promos.length >= 2
-                        ? list.filter((app) => !promos.includes(app))
-                        : list;
-                    return (
-                      <Shelf
-                        key={id}
-                        title={t(`store.${id}`)}
-                        onSeeAll={
-                          tab === "discover"
-                            ? () => setTab("apps", id)
-                            : undefined
-                        }
-                      >
-                        {!category && promos.length >= 2 && (
-                          <PromoRow list={promos} />
-                        )}
-                        <AppRows
-                          list={mixApps(
-                            tab === "discover" ? rows.slice(0, 6) : rows,
-                          )}
-                        />
-                      </Shelf>
-                    );
-                  })
+                  (category ? [category] : appGroups).map(({ id }, index) => (
+                    <AppShelf
+                      key={id}
+                      id={id}
+                      eager={tab === "apps" && index === 0}
+                      onSeeAll={
+                        tab === "discover"
+                          ? () => setTab("apps", id)
+                          : undefined
+                      }
+                    />
+                  ))
                 )}
                 {tab === "discover" && (
                   <Shelf
                     title={t("store.popularMods")}
                     onSeeAll={() => setTab("mods")}
                   >
-                    <ModRail />
-                    <ModRows list={featuredMods.slice(0, 6)} />
+                    <DiscoverMods />
                   </Shelf>
                 )}
               </>
@@ -525,7 +510,7 @@ export function AppDetail({ app }: { app: App }) {
           ))}
           <StoreMods appId={app.id} />
           <h2 className={title}>{t("store.explore")}</h2>
-          <PromoRow list={relatedApps(app)} />
+          <AppRows list={relatedApps(app)} />
         </GridInner>
       </PageSection>
       <StoreDisclaimer />

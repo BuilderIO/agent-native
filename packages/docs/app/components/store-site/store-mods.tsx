@@ -2,7 +2,7 @@ import { useT } from "@agent-native/core/client/i18n";
 import { IconArrowRight, IconChevronDown } from "@tabler/icons-react";
 import { Link, useSearchParams } from "react-router";
 
-import { apps } from "./store-content";
+import { apps, canPromote } from "./store-content";
 import { ModCloseUp } from "./store-mod-detail";
 import { modArtwork, modDetail } from "./store-mod-details";
 import { useModCopy } from "./store-mods-copy";
@@ -19,8 +19,9 @@ import {
 import { modHref, modsHub } from "./store-pages";
 import { Rail } from "./store-rail";
 import { useModSearch } from "./store-search";
+import { useShelfItems } from "./store-shelf";
 import { useStorePath } from "./store-site-flag";
-import { AppIcon, FeatureCard, tint } from "./store-tiles";
+import { AppIcon, FeatureCard, promoGrid, rowGrid, tint } from "./store-tiles";
 
 const t3 = apps.find((app) => app.id === "t3");
 
@@ -69,13 +70,17 @@ function ModTile({ mod }: { mod: Mod }) {
   ) : null;
 }
 
-export function ModRail({ list = featuredMods }: { list?: readonly Mod[] }) {
+const candidates = featuredMods.filter(
+  (mod) => canPromote(mod.app) && modImage(mod),
+);
+
+export function DiscoverMods() {
+  const { picks, rows } = useShelfItems(mods, candidates, true);
   return (
-    <Rail>
-      {list.map((mod) => (
-        <ModTile key={mod.id} mod={mod} />
-      ))}
-    </Rail>
+    <>
+      {picks.length > 0 && <ModPromoGrid list={picks} />}
+      {rows.length > 0 && <ModRows list={rows} scroll />}
+    </>
   );
 }
 
@@ -83,7 +88,7 @@ export function ModRail({ list = featuredMods }: { list?: readonly Mod[] }) {
 // and packaged mods with a real capture. Everything else stays a compact row.
 const extraPromos: ReadonlySet<string> = new Set(["dbeaver-copy-mermaid"]);
 export function isPromoMod(mod: Mod) {
-  if (!modImage(mod)) return false;
+  if (!canPromote(mod.app) || !modImage(mod)) return false;
   return (
     featuredMods.includes(mod) ||
     extraPromos.has(mod.id) ||
@@ -93,10 +98,9 @@ export function isPromoMod(mod: Mod) {
   );
 }
 
-// Promo tiles always lead, in a two-column grid. An odd last tile spans the row.
-function ModPromoGrid({ list }: { list: readonly Mod[] }) {
+export function ModPromoGrid({ list }: { list: readonly Mod[] }) {
   return (
-    <div className="grid gap-4 md:grid-cols-2 md:[&>*:last-child:nth-child(odd)]:col-span-2">
+    <div className={promoGrid}>
       {list.map((mod) => (
         <div
           key={mod.id}
@@ -114,44 +118,47 @@ export function ModRows({
   list,
   summaries,
   anchors,
+  scroll,
 }: {
   list: readonly Mod[];
   summaries?: Record<string, string>;
   anchors?: boolean;
+  scroll?: boolean;
 }) {
   const path = useStorePath();
   const copy = useModCopy();
-  return (
-    <div className="grid gap-x-5 gap-y-1 sm:grid-cols-2">
-      {list.map((mod) => (
-        <Link
-          data-an-prefetch="viewport"
-          key={mod.id}
-          id={anchors ? "mod-" + mod.id : undefined}
-          to={modHref(path, mod)}
-          className="flex min-w-0 scroll-mt-36 items-center gap-3 rounded-xl p-2.5 text-[var(--b-text-primary)] no-underline hover:bg-[var(--b-bg-raised)] hover:no-underline data-[highlighted=true]:bg-[var(--b-bg-raised)] data-[highlighted=true]:outline-2 data-[highlighted=true]:outline-[var(--b-text-primary)] data-[highlighted=true]:outline-solid"
-        >
-          <img
-            loading="lazy"
-            decoding="async"
-            width={44}
-            height={44}
-            className="size-11 shrink-0 rounded-xl"
-            src={modIcon(mod)}
-            alt=""
-          />
-          <span className="min-w-0 flex-1">
-            <span className="block text-[15px] font-semibold">
-              {copy.name(mod.id)}
-            </span>
-            <span className="line-clamp-2 text-sm text-[var(--b-text-secondary)]">
-              {summaries?.[mod.id] ?? copy.summary(mod.id)}
-            </span>
-          </span>
-          <IconArrowRight size={16} aria-hidden className="shrink-0" />
-        </Link>
-      ))}
-    </div>
+  const rows = list.map((mod) => (
+    <Link
+      data-an-prefetch="viewport"
+      key={mod.id}
+      id={anchors ? "mod-" + mod.id : undefined}
+      to={modHref(path, mod)}
+      className="flex min-w-0 scroll-mt-36 items-center gap-3 rounded-xl p-2.5 text-[var(--b-text-primary)] no-underline hover:bg-[var(--b-bg-raised)] hover:no-underline data-[highlighted=true]:bg-[var(--b-bg-raised)] data-[highlighted=true]:outline-2 data-[highlighted=true]:outline-[var(--b-text-primary)] data-[highlighted=true]:outline-solid"
+    >
+      <img
+        loading="lazy"
+        decoding="async"
+        width={44}
+        height={44}
+        className="size-11 shrink-0 rounded-xl"
+        src={modIcon(mod)}
+        alt=""
+      />
+      <span className="min-w-0 flex-1">
+        <span className="block text-[15px] font-semibold">
+          {copy.name(mod.id)}
+        </span>
+        <span className="line-clamp-2 text-sm text-[var(--b-text-secondary)]">
+          {summaries?.[mod.id] ?? copy.summary(mod.id)}
+        </span>
+      </span>
+      <IconArrowRight size={16} aria-hidden className="shrink-0" />
+    </Link>
+  ));
+  return scroll ? (
+    <Rail compact>{rows}</Rail>
+  ) : (
+    <div className={rowGrid}>{rows}</div>
   );
 }
 // Store Mods tab: every real mod, filtered by app with the All apps dropdown.
@@ -181,10 +188,12 @@ export function ModsBrowser({
   }
   const matches = useModSearch(term);
   const list = (appId === "all" ? mods : modsForApp(appId)).filter(matches);
-  const promos = featuredMods.filter((mod) => list.includes(mod));
+  const { picks, rows } = useShelfItems(
+    list,
+    term || selected ? [] : candidates,
+  );
   return (
     <section className="flex flex-col gap-4">
-      {!selected && promos.length > 0 && <ModRail list={promos} />}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h2 className="m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]">
           {t("store.modsShelf")}
@@ -210,6 +219,7 @@ export function ModsBrowser({
           />
         </span>
       </div>
+      {picks.length > 0 && <ModPromoGrid list={picks} />}
       {selected && (
         <article className="grid gap-6 rounded-2xl border border-solid border-[var(--b-border-default)] p-5 md:grid-cols-2">
           {art && frame ? (
@@ -294,7 +304,7 @@ export function ModsBrowser({
         <p role="status">{t("store.results")} · 0</p>
       )}
       {modAppIds.map((id) => {
-        const items = list.filter((mod) => mod.app === id);
+        const items = rows.filter((mod) => mod.app === id);
         if (!items.length) return null;
         return (
           <section key={id} className="mt-3 flex flex-col gap-2">

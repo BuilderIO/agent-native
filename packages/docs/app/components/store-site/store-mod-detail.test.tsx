@@ -14,7 +14,7 @@ import {
   modArtwork,
   modDetail,
 } from "./store-mod-details";
-import { ModRail, ModsBrowser } from "./store-mods";
+import { ModPromoGrid, ModsBrowser } from "./store-mods";
 import { mods } from "./store-mods-data";
 
 vi.mock("@agent-native/core/client/i18n", async (original) => ({
@@ -214,7 +214,7 @@ it("frames feature close-ups within the original Store captures", () => {
   expect(featured.length).toBeGreaterThanOrEqual(7);
   const { container } = render(
     <MemoryRouter>
-      <ModRail list={featured} />
+      <ModPromoGrid list={featured} />
     </MemoryRouter>,
   );
   for (const mod of featured) {
