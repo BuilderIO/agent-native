@@ -162,7 +162,7 @@ const frFR = {
       "super-productivity-focus3":
         "Épinglez trois priorités pour aujourd’hui. Les tâches urgentes restent visibles quand vous repliez les autres.",
       "squoosh-batch-compression":
-        "Comparez la taille des fichiers et téléchargez chaque JPEG compressé séparément.",
+        "Comparez la taille des fichiers et enregistrez les JPEG un par un ou dans une seule archive ZIP.",
       "opencode-review":
         "Marquez un fichier comme vérifié et passez à la différence suivante.",
       "figcraft-classic-tools":

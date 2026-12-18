@@ -150,7 +150,7 @@ const jaJP = {
       "super-productivity-focus3":
         "今日の優先タスクを 3 件固定します。残りを折りたたんでも緊急のタスクは表示されます。",
       "squoosh-batch-compression":
-        "ファイルサイズを比較して、圧縮した JPEG を個別にダウンロードできます。",
+        "ファイルサイズを比較し、JPEG を個別に保存するか、1 つの ZIP ファイルにまとめて保存できます。",
       "opencode-review": "ファイルを確認済みにして次の差分に移動します。",
       "figcraft-classic-tools":
         "ツールを上部に固定し、左にレイヤー、右にデザイン設定を表示します。",

@@ -160,7 +160,7 @@ const enUS = {
       "super-productivity-focus3":
         "Pin three priorities for today. Urgent tasks stay visible when you fold the rest away.",
       "squoosh-batch-compression":
-        "Compare file sizes and download each compressed JPEG separately.",
+        "Compare file sizes and save the JPEGs individually or together in a ZIP file.",
       "opencode-review": "Mark a file as reviewed and jump to the next diff.",
       "figcraft-classic-tools":
         "Dock tools across the top, with Layers on the left and Design on the right.",

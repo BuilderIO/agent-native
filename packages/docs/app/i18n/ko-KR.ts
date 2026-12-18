@@ -148,7 +148,7 @@ const koKR = {
       "super-productivity-focus3":
         "오늘의 우선순위 세 가지를 고정하세요. 나머지를 접어도 긴급한 작업은 계속 표시됩니다.",
       "squoosh-batch-compression":
-        "파일 크기를 비교하고 압축한 JPEG를 각각 다운로드하세요.",
+        "파일 크기를 비교하고 JPEG를 개별 파일로 저장하거나 ZIP 파일 하나로 묶어 저장하세요.",
       "opencode-review":
         "파일을 검토 완료로 표시하고 다음 변경 사항으로 이동하세요.",
       "figcraft-classic-tools":

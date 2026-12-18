@@ -14,7 +14,7 @@ import {
   modArtwork,
   modDetail,
 } from "./store-mod-details";
-import { ModRail } from "./store-mods";
+import { ModRail, ModsBrowser } from "./store-mods";
 import { mods } from "./store-mods-data";
 
 vi.mock("@agent-native/core/client/i18n", async (original) => ({
@@ -127,6 +127,44 @@ it("keeps unillustrated listings and single-theme captures out of search", () =>
     );
   }
   expect(isModIndexable(findMod("hyperframes-linked-narration"))).toBe(false);
+});
+
+function renderListing(id: string) {
+  const selected = findMod(id);
+  render(
+    <MemoryRouter>
+      <ModsBrowser term="" selected={selected} appId={selected.app} />
+    </MemoryRouter>,
+  );
+  return screen
+    .getByRole("article")
+    .querySelector('a[href^="/store-preview/mods/"]');
+}
+
+it("shows both batch results in a single responsive screenshot", () => {
+  const prefix = "/store-preview/mods/squoosh-batch-compression-";
+  const narrow = prefix + "narrow.webp";
+  const wide = prefix + "wide.webp";
+  const listing = renderListing("squoosh-batch-compression");
+  expect(listing?.querySelectorAll("img")).toHaveLength(1);
+  expect(listing?.querySelector("picture img")?.getAttribute("src")).toBe(wide);
+  const source = listing?.querySelector("picture source");
+  expect(source?.getAttribute("srcset")).toBe(narrow);
+  expect(source?.getAttribute("media")).toBe("(width < 48rem)");
+  expect(listing?.getAttribute("href")).toBe(wide);
+  expect(missingFiles([wide, narrow])).toEqual([]);
+});
+
+it("pairs the Classic toolbar close-up with a populated editor", () => {
+  const listing = renderListing("figcraft-classic-tools");
+  expect(
+    Array.from(listing?.querySelectorAll("img") ?? [], (image) =>
+      image.getAttribute("src"),
+    ),
+  ).toEqual([
+    "/store-preview/mods/figcraft-classic-tools.webp",
+    "/store-preview/mods/figcraft-classic-tools-light-after.webp",
+  ]);
 });
 
 it("frames feature close-ups within the original Store captures", () => {

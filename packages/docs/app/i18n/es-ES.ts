@@ -160,7 +160,7 @@ const esES = {
       "super-productivity-focus3":
         "Fija tres prioridades para hoy. Las tareas urgentes siguen visibles al plegar el resto.",
       "squoosh-batch-compression":
-        "Compara tamaños y descarga cada JPEG comprimido por separado.",
+        "Compara los tamaños de los archivos y guarda los JPEG por separado o juntos en un archivo ZIP.",
       "opencode-review":
         "Marca un archivo como revisado y salta a la siguiente diferencia.",
       "figcraft-classic-tools":
