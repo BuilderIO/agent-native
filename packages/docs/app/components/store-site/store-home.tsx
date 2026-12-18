@@ -427,9 +427,9 @@ export function StoreHome() {
       <Spacer />
       <Catalog />
       <Spacer />
-      <Subscriptions />
-      <Spacer />
       <Change />
+      <Spacer />
+      <Subscriptions />
       <Spacer />
       <Mods />
       <Spacer />
