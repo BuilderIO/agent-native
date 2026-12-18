@@ -181,11 +181,6 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
             analyticsEvent: "nav_mods_click",
           },
           {
-            label: t("nav.modCli"),
-            href: storePath("/docs/mod-cli"),
-            analyticsEvent: "nav_mod_cli_click",
-          },
-          {
             label: t("homepage.footer.framework"),
             href: storePath("/framework"),
             analyticsEvent: "nav_framework_click",

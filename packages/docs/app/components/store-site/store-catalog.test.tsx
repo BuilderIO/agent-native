@@ -162,10 +162,9 @@ it.each([
   expect(storeAppsMeta("?" + query)).toEqual(STORE_META.apps);
   expect((screen.getByRole("combobox") as HTMLSelectElement).value).toBe("all");
   expect(
-    screen
-      .getByRole("link", { name: "store.openInAgentNative" })
-      .getAttribute("href"),
-  ).toBe("agentnative-app://store/?tab=mods");
+    screen.queryByRole("link", { name: "store.openInAgentNative" }),
+  ).toBeNull();
+  expect(screen.queryByRole("link", { name: "header.download" })).toBeNull();
   expect(container.querySelector('[href*="mod=' + mod + '"]')).toBeNull();
   expect(
     container.querySelector('[href*="mod=figcraft-agent-mentions"]'),
@@ -187,10 +186,9 @@ it("links to the Mods catalog and renders every mod on the hub", () => {
     "guides.mods",
   );
   expect(
-    screen
-      .getByRole("link", { name: "store.openInAgentNative" })
-      .getAttribute("href"),
-  ).toBe("agentnative-app://store/?tab=mods");
+    screen.queryByRole("link", { name: "store.openInAgentNative" }),
+  ).toBeNull();
+  expect(screen.queryByRole("link", { name: "header.download" })).toBeNull();
   // Compare the DOM attributes directly. The selector engine missed links containing &.
   const links = screen.getAllByRole("link");
   for (const mod of mods) {
