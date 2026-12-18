@@ -74,7 +74,7 @@ export function ModCliSection() {
     const query = modName(id).toLowerCase();
     return {
       repo,
-      command: `npx an-mod search "${query}"`,
+      command: `npx an-mod find "${query}"`,
       skill: `/an-mod-search ${query}`,
     };
   });
