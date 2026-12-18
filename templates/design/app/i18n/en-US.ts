@@ -1056,6 +1056,7 @@ export default {
       "The agent changed {{count}} files outside your selection",
   },
   designEditor: {
+    outOfDate: "Out of date",
     standaloneHtmlDescription:
       "One HTML file; external assets may require a connection.",
     livePreview: {

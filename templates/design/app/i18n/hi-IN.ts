@@ -1123,6 +1123,7 @@ export default {
     outsideSelection_other: "एजेंट ने आपके चयन से बाहर {{count}} फ़ाइलें बदलीं",
   },
   designEditor: {
+    outOfDate: "पुराना",
     standaloneHtmlDescription:
       "एक HTML फ़ाइल; बाहरी संसाधनों के लिए कनेक्शन की आवश्यकता हो सकती है।",
     livePreview: {

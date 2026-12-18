@@ -45,6 +45,7 @@ export interface ObserveCollabTextArgs {
   ) => PreviewContentReplaceResult;
   setCollabContent: Dispatch<SetStateAction<string | null>>;
   setCollabContentFileId: Dispatch<SetStateAction<string | null>>;
+  setOutOfDateFileId: Dispatch<SetStateAction<string | null>>;
   setContentRenderRevision: Dispatch<SetStateAction<number>>;
   setHoveredElement: Dispatch<SetStateAction<ElementInfo | null>>;
   setSelectedElement: Dispatch<SetStateAction<ElementInfo | null>>;
@@ -69,6 +70,7 @@ export function runObserveCollabText({
   replacePreviewContent,
   setCollabContent,
   setCollabContentFileId,
+  setOutOfDateFileId,
   setContentRenderRevision,
   setHoveredElement,
   setSelectedElement,
@@ -96,6 +98,8 @@ export function runObserveCollabText({
     ) {
       setCollabContent(pendingLocalContent);
       setCollabContentFileId(fileId);
+      // The agent write is newer than the frame on screen, which keeps the local edit.
+      setOutOfDateFileId(fileId);
       lastLocalContentRef.current = pendingLocalContent;
       latestActiveContentRef.current = pendingLocalContent;
       if (
@@ -128,6 +132,9 @@ export function runObserveCollabText({
     }
     setCollabContent(next);
     setCollabContentFileId(fileId);
+    if (!isLocalEdit) {
+      setOutOfDateFileId((current) => (current === fileId ? null : current));
+    }
     latestActiveContentRef.current = next;
     if (isLocalEdit) {
       lastLocalContentRef.current = next;

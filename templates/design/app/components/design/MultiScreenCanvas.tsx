@@ -893,6 +893,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
   hiddenScreenIds = EMPTY_SCREEN_IDS,
   lockedScreenIds = EMPTY_SCREEN_IDS,
   appFrameLabels,
+  outOfDateScreenId = null,
   liveBuilding = false,
   liveFrameId = null,
   onEditLiveFrame,
@@ -13791,6 +13792,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
               onReviewPendingScreen={onReviewPendingScreen}
               appFramePage={appFrameLabels?.[screen.id]?.page}
               appFramePreview={appFrameLabels?.[screen.id]?.preview}
+              outOfDate={screen.id === outOfDateScreenId}
               isLive={screen.id === liveFrameId}
               liveBuilding={liveBuilding}
               isDirectlyHovered={screen.id === directlyHoveredScreenId}
@@ -15341,6 +15343,7 @@ interface ScreenProps {
   onReviewPendingScreen?: (screenId: string) => void;
   appFramePage?: string | undefined;
   appFramePreview?: AppFramePreview | undefined;
+  outOfDate?: boolean;
   isLive?: boolean;
   liveBuilding?: boolean;
   readOnly: boolean;
@@ -15438,6 +15441,7 @@ const Screen = memo(function Screen({
   onReviewPendingScreen,
   appFramePage,
   appFramePreview,
+  outOfDate = false,
   isLive = false,
   liveBuilding = false,
   readOnly,
@@ -15879,6 +15883,14 @@ const Screen = memo(function Screen({
                   {appFramePreview === "not-in-preview-width"
                     ? t("designEditor.interactCapture.notInPreviewAtWidth")
                     : t("designEditor.interactCapture.notInPreview")}
+                </span>
+              ) : null}
+              {outOfDate ? (
+                <span
+                  data-frame-out-of-date
+                  className="shrink-0 rounded-full border border-border px-1.5 type-label-small text-fg"
+                >
+                  {t("designEditor.outOfDate")}
                 </span>
               ) : null}
               {pendingReview && onReviewPendingScreen ? (

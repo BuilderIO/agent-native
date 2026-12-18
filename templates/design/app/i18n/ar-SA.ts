@@ -1127,6 +1127,7 @@ export default {
     outsideSelection_other: "غيّر الوكيل {{count}} ملف خارج تحديدك",
   },
   designEditor: {
+    outOfDate: "قديم",
     standaloneHtmlDescription:
       "ملف HTML واحد؛ قد تتطلب الموارد الخارجية اتصالاً بالإنترنت.",
     livePreview: {
