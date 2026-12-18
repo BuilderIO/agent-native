@@ -59,7 +59,7 @@ import {
 import { annotateScreenHtmlForPersist } from "../shared/screen-annotation.js";
 import createFile from "./create-file.js";
 import deleteFile from "./delete-file.js";
-import updateFile from "./update-file.js";
+import updateFile, { type LiveFrameRefreshContext } from "./update-file.js";
 import { assertDesignWidgetWriteScope } from "./widget-write-scope.js";
 
 type CaptureErrorCode =
@@ -623,10 +623,14 @@ export default defineAction({
             discardEdits === true,
           )
         : null;
+    const refreshContext = context && {
+      ...context,
+      liveFrameRefresh: true,
+    };
     if (refreshed && appFrame) {
       await updateFile.run(
         { id: refreshed.frame.id, content: appFrame.html },
-        context,
+        refreshContext,
       );
       const written = await readFrameFile(designId, refreshed.frame.id);
       if (
@@ -673,7 +677,7 @@ export default defineAction({
         if (refreshed) {
           await updateFile.run(
             { id: refreshed.frame.id, content: refreshed.frame.content },
-            context,
+            refreshContext,
           );
         } else {
           await deleteFile.run({ id: created.id, designId }, context);

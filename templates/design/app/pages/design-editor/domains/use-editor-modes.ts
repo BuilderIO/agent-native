@@ -1643,8 +1643,7 @@ export function useEditorModes({
     appFrameRefresh,
     appFrameLabels,
     capturedFrames,
-    // The live-frame lock is a studio behavior; other fusion designs keep drill-in.
-    appScreenId: interactLocationEnabled ? appScreenId : null,
+    appScreenId,
     suppressOverviewPopForExplicitZoomRef,
     handleModeChange,
     handleOverviewFrameAction,
