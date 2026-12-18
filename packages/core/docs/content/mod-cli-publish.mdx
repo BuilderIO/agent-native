@@ -59,3 +59,5 @@ npx an-mod publish .agent-native/mods/clear-menu-label \
 Check the repository’s visibility and read all three files for private data. When you have permission to push, repeat the command without `--dry-run`. The CLI pushes a review branch and returns a reference in the form `owner/repo/mods/clear-menu-label@commit`.
 
 A teammate can pass that reference to `npx an-mod add` with `--plan`. Merge the review branch before publishing a higher version to the same path. Store submission is a separate step.
+
+Your mod is shareable as soon as it is on GitHub. In the meantime, anyone can install your mod right now directly from your GitHub URL with `npx an-mod add <your-github-url>`. The `publish` result includes the pinned `url` to share. See [Install any mod from a GitHub URL](/docs/mod-cli-stack/#github).

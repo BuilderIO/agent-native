@@ -8,6 +8,7 @@ import {
   localMod,
   publish,
   remoteMod,
+  summary,
   diff,
   origin,
 } from "./packages.ts";
@@ -23,12 +24,14 @@ const help = `npx an-mod <command> (Node 24+ and Git)
 Also available as npx @agent-native/mods.
   install <slug|owner/repo[@ref]> [--dir <apps-home>] [--dock] [--desktop-base] [--no-setup]
   open <app> | shortcut add|remove <app>
-  find [query] [--repo <target>] | info <ref> [--catalog <file>]
-  add <ref>... [--repo <target>] [--plan] | list | status | remove <id>... | rollback
+  find [query] [--repo <target>] | info <ref|github-url> [--catalog <file>]
+  add <ref|github-url>... [--repo <target>] [--plan] | list | status | remove <id>... | rollback
   resolve <operation> --verify|--commit
   init <id> | diff [--base <ref>] | validate [dir] | publish [dir] --to <owner/repo/path> [--dry-run]
   updates enable [--daily|--weekly] | updates status | updates disable | update --check
-All commands accept --json. Use --repo for a local checkout or installed app.`;
+All commands accept --json. Use --repo for a local checkout or installed app.
+A mod ref is a Store ID, a folder, owner/repo/path@ref, github:owner/repo/path or a github.com URL
+(repo, /tree/<ref>/<path> or /blob/<ref>/<path>/mod.json).`;
 const flags = {
   scheduled: "",
   foreground: "",
@@ -69,6 +72,16 @@ const allowed: Record<string, string[]> = {
   updates: ["daily", "weekly"],
   update: ["check", "catalog", "scheduled"],
 };
+const isRemote = (ref: string) =>
+  ref.includes("/") || /^(?:https?|github):/i.test(ref);
+function announce(mod: ReturnType<typeof remoteMod>) {
+  const { title, id, version, author, files, url } = summary(mod);
+  const added = files.reduce((n, f) => n + f.added, 0),
+    removed = files.reduce((n, f) => n + f.removed, 0);
+  console.error(
+    `Applying ${title} (${id} v${version}) by ${author}\n  from ${url}\n  ${files.length} file(s), +${added} -${removed}: ${files.map((f) => f.file).join(", ")}\n  Review the result with git diff before using it. Roll back with an-mod rollback.`,
+  );
+}
 export async function run(args: string[]): Promise<Record<string, unknown>> {
   const options = Object.fromEntries(
     Object.entries(flags).map(([name, kind]) => [
@@ -129,6 +142,10 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
   }
   if (action === "find" || action === "info") {
     count(action === "find" ? 0 : 1, 1);
+    if (action === "info" && (existsSync(first) || isRemote(first)))
+      return {
+        mod: summary(existsSync(first) ? localMod(first) : remoteMod(first)),
+      };
     const { data, origin: catalogOrigin, reason } = await catalog(file);
     if (action === "info")
       return { mod: listing(data, first), catalogOrigin, reason };
@@ -206,8 +223,11 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
   const mods = [];
   for (const ref of p) {
     if (existsSync(ref)) mods.push(localMod(ref));
-    else if (ref.includes("/")) mods.push(remoteMod(ref));
-    else {
+    else if (isRemote(ref)) {
+      const mod = remoteMod(ref);
+      if (!v.plan && !args.includes("--json")) announce(mod);
+      mods.push(mod);
+    } else {
       store ??= (await catalog(file)).data;
       mods.push(await fromStore(store, ref));
     }

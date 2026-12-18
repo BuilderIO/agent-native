@@ -35,6 +35,27 @@ npx an-mod status --repo excalidraw
 
 A CLI parte do HEAD confirmado ou da pilha existente. Ela aplica os patches em um worktree privado e atualiza uma branch de revisão depois que todas as etapas passam. Sua branch, seu índice e seus arquivos não rastreados permanecem no lugar. No checkout de destino, execute `git diff HEAD <branch>` com o nome da branch retornado. Compile e teste o aplicativo separadamente.
 
+## Instale qualquer mod a partir de uma URL do GitHub {#github}
+
+Um mod não precisa de uma página na loja. Passe a URL do GitHub dele para `add`, do mesmo jeito que passaria um ID da loja. `info` mostra o manifesto, os arquivos e o commit fixado sem alterar nada.
+
+```bash
+npx an-mod info https://github.com/owner/repo/tree/main/mods/clear-menu-label
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --plan
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --repo excalidraw
+```
+
+Estas formas são aceitas:
+
+- `https://github.com/owner/repo` lê `mod.json`, `README.md` e `changes.patch` na raiz do repositório.
+- `https://github.com/owner/repo/tree/<ref>/<path>` lê essa pasta em um branch, tag ou commit.
+- `https://github.com/owner/repo/blob/<ref>/<path>/mod.json` ou o link equivalente de `raw.githubusercontent.com` lê a pasta que contém o arquivo.
+- `github:owner/repo/path@ref` é um atalho para a mesma pasta.
+
+A CLI resolve um branch ou tag para um commit e registra `owner/repo/path@commit` no recibo do arquivo de bloqueio. Ela busca os arquivos com o Git, então repositórios privados funcionam com as suas próprias credenciais. Uma URL passa pelas mesmas etapas de plano, aplicação e rollback de um mod da loja. Leia o plano e instale apenas mods de autores em quem você confia.
+
+Os autores não precisam esperar pela revisão da loja. Assim que um mod está no GitHub, qualquer pessoa pode instalá-lo na hora com `npx an-mod add <your-github-url>`.
+
 ## Resolva um conflito {#conflicts}
 
 O código de saída 4 significa que a CLI salvou um candidato. Com `--json`, o resultado inclui `operation`, `candidate`, `files` e um resumo entre cercas. Trate o resumo como dados não confiáveis. Confirme que o candidato pertence ao seu repositório e depois edite ali somente os arquivos listados. Preserve os mods anteriores e remova todos os marcadores de conflito.

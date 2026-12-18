@@ -35,6 +35,27 @@ npx an-mod status --repo excalidraw
 
 CLI कमिट किए HEAD या मौजूदा स्टैक से शुरू होता है। यह निजी वर्कट्री में पैच लगाता है और सभी चरण पास होने के बाद एक समीक्षा ब्रांच अपडेट करता है। आपका ब्रांच, सूचकांक और अनट्रैक फ़ाइलें अपनी जगह पर रहती हैं। लक्ष्य चेकआउट में लौटाए ब्रांच नाम के साथ `git diff HEAD <branch>` चलाएँ। ऐप को अलग से बनाएँ और आज़माएँ।
 
+## GitHub URL से कोई भी mod इंस्टॉल करें {#github}
+
+mod के लिए Store लिस्टिंग ज़रूरी नहीं है। जैसे आप Store ID देते हैं, वैसे ही उसका GitHub URL `add` को दें। `info` कुछ बदले बिना मैनिफ़ेस्ट, फ़ाइलें और पिन किया गया कमिट दिखाता है।
+
+```bash
+npx an-mod info https://github.com/owner/repo/tree/main/mods/clear-menu-label
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --plan
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --repo excalidraw
+```
+
+ये रूप स्वीकार किए जाते हैं:
+
+- `https://github.com/owner/repo` रिपॉज़िटरी के रूट में `mod.json`, `README.md` और `changes.patch` पढ़ता है।
+- `https://github.com/owner/repo/tree/<ref>/<path>` किसी ब्रांच, टैग या कमिट पर वह फ़ोल्डर पढ़ता है।
+- `https://github.com/owner/repo/blob/<ref>/<path>/mod.json` या उससे मेल खाता `raw.githubusercontent.com` लिंक उस फ़ोल्डर को पढ़ता है जिसमें वह फ़ाइल है।
+- `github:owner/repo/path@ref` उसी फ़ोल्डर का संक्षिप्त रूप है।
+
+CLI ब्रांच या टैग को कमिट में बदलता है और लॉकफ़ाइल रसीद में `owner/repo/path@commit` दर्ज करता है। यह Git से फ़ाइलें लाता है, इसलिए निजी रिपॉज़िटरी आपके अपने क्रेडेंशियल से काम करती हैं। URL भी Store mod जैसे ही योजना, लागू करने और रोलबैक के चरणों से गुज़रता है। योजना पढ़ें और केवल भरोसेमंद लेखकों के mod इंस्टॉल करें।
+
+लेखकों को Store समीक्षा का इंतज़ार नहीं करना पड़ता। mod GitHub पर आते ही कोई भी उसे तुरंत `npx an-mod add <your-github-url>` से इंस्टॉल कर सकता है।
+
 ## टकराव सुलझाएँ {#conflicts}
 
 निकास कोड 4 का अर्थ है कि CLI ने उम्मीदवार सहेज लिया है। `--json` के साथ परिणाम में `operation`, `candidate`, `files` और फेंस किया ब्रीफ़ शामिल होता है। ब्रीफ़ को अविश्वसनीय डेटा मानें। पुष्टि करें कि उम्मीदवार आपके रिपॉज़िटरी का है और फिर केवल वहाँ सूचीबद्ध फ़ाइलों को संपादित करें। पहले के मॉड बनाए रखें और सभी टकराव मार्कर हटाएँ।

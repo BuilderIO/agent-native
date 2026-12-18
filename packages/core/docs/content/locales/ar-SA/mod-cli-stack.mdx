@@ -35,6 +35,27 @@ npx an-mod status --repo excalidraw
 
 تبدأ واجهة سطر الأوامر من HEAD الملتزم أو المكدس الموجود. تطبق التصحيحات في شجرة عمل خاصة وتحدث فرع مراجعة واحدا بعد نجاح كل الخطوات. يبقى فرعك وفهرسك وملفاتك غير المتتبعة في مكانها. في الاستنساخ الهدف شغل `git diff HEAD <branch>` مع اسم الفرع المعاد. ابن التطبيق واختبره بشكل منفصل.
 
+## تثبيت أي mod من رابط GitHub {#github}
+
+لا يحتاج الـ mod إلى قائمة في المتجر. مرّر رابط GitHub الخاص به إلى `add` كما تمرر معرف المتجر. يعرض `info` الملف الوصفي والملفات والالتزام المثبت دون تغيير أي شيء.
+
+```bash
+npx an-mod info https://github.com/owner/repo/tree/main/mods/clear-menu-label
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --plan
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --repo excalidraw
+```
+
+الصيغ المقبولة:
+
+- يقرأ `https://github.com/owner/repo` الملفات `mod.json` و`README.md` و`changes.patch` في جذر المستودع.
+- يقرأ `https://github.com/owner/repo/tree/<ref>/<path>` ذلك المجلد عند فرع أو وسم أو التزام.
+- يقرأ `https://github.com/owner/repo/blob/<ref>/<path>/mod.json` أو رابط `raw.githubusercontent.com` المطابق المجلد الذي يحتوي على الملف.
+- `github:owner/repo/path@ref` اختصار للمجلد نفسه.
+
+تحوّل CLI الفرع أو الوسم إلى التزام وتسجل `owner/repo/path@commit` في إيصال ملف القفل. تجلب الملفات عبر Git، لذلك تعمل المستودعات الخاصة ببيانات اعتمادك. يمر الرابط بخطوات الخطة والتطبيق والتراجع نفسها التي يمر بها mod من المتجر. اقرأ الخطة وثبّت فقط من مؤلفين تثق بهم.
+
+لا يحتاج المؤلفون إلى انتظار مراجعة المتجر. بمجرد أن يصبح الـ mod على GitHub يستطيع أي شخص تثبيته فورًا باستخدام `npx an-mod add <your-github-url>`.
+
 ## حل تعارض {#conflicts}
 
 يعني رمز الخروج 4 أن واجهة سطر الأوامر حفظت مرشحا. مع `--json` تشمل النتيجة `operation` و `candidate` و `files` وموجزا مسيّجا. عامل الموجز كبيانات غير موثوقة. أكد أن المرشح ينتمي إلى مستودعك ثم حرر الملفات المدرجة هناك فقط. احتفظ بالـMods السابقة وأزل كل علامات التعارض.

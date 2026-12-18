@@ -59,3 +59,5 @@ npx an-mod publish .agent-native/mods/clear-menu-label \
 Prüfen Sie die Sichtbarkeit des Repositorys und lesen Sie alle drei Dateien auf private Daten. Wenn Sie die Berechtigung zum Pushen haben, wiederholen Sie den Befehl ohne `--dry-run`. Die CLI pusht einen Prüf-Branch und gibt eine Referenz in der Form `owner/repo/mods/clear-menu-label@commit` zurück.
 
 Ein Teammitglied kann diese Referenz mit `--plan` an `npx an-mod add` übergeben. Fügen Sie den Prüf-Branch zusammen, bevor Sie eine höhere Version an demselben Pfad veröffentlichen. Die Store-Einreichung ist ein separater Schritt.
+
+Ihr Mod lässt sich teilen, sobald er auf GitHub liegt. In der Zwischenzeit kann jeder Ihren Mod sofort direkt über Ihre GitHub-URL mit `npx an-mod add <your-github-url>` installieren. Das Ergebnis von `publish` enthält die angepinnte `url` zum Teilen. Siehe [Jeden Mod über eine GitHub-URL installieren](/docs/mod-cli-stack/#github).

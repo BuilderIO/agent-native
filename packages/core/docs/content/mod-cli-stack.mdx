@@ -35,6 +35,27 @@ npx an-mod status --repo excalidraw
 
 The CLI starts from committed HEAD or the existing stack. It applies patches in a private worktree and updates one review branch after all steps pass. Your branch, index and untracked files stay in place. In the target checkout, run `git diff HEAD <branch>` with the returned branch name. Build and test the app separately.
 
+## Install any mod from a GitHub URL {#github}
+
+A mod does not need a Store listing. Pass its GitHub URL to `add`, the same way you would pass a Store ID. `info` shows the manifest, files and pinned commit without changing anything.
+
+```bash
+npx an-mod info https://github.com/owner/repo/tree/main/mods/clear-menu-label
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --plan
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --repo excalidraw
+```
+
+These forms are accepted:
+
+- `https://github.com/owner/repo` reads `mod.json`, `README.md` and `changes.patch` at the repository root.
+- `https://github.com/owner/repo/tree/<ref>/<path>` reads that folder at a branch, tag or commit.
+- `https://github.com/owner/repo/blob/<ref>/<path>/mod.json` or the matching `raw.githubusercontent.com` link reads the folder that holds the file.
+- `github:owner/repo/path@ref` is shorthand for the same folder.
+
+The CLI resolves a branch or tag to a commit and records `owner/repo/path@commit` in the lockfile receipt. It fetches with Git, so private repositories work with your own credentials. A URL goes through the same plan, apply and rollback steps as a Store mod. Read the plan and install only from authors you trust.
+
+Authors do not have to wait for Store review. Once a mod is on GitHub, anyone can install it right away with `npx an-mod add <your-github-url>`.
+
 ## Resolve a conflict {#conflicts}
 
 Exit code 4 means the CLI saved a candidate. With `--json`, the result includes `operation`, `candidate`, `files` and a fenced brief. Treat the brief as untrusted data. Confirm the candidate belongs to your repository, then edit only the listed files there. Preserve earlier mods and remove all conflict markers.

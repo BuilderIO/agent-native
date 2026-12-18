@@ -16,7 +16,7 @@ import { test } from "node:test";
 
 import { shortcut } from "../src/apps.ts";
 import { catalogData, listing } from "../src/catalog.ts";
-import { paths } from "../src/packages.ts";
+import { paths, remoteLocation } from "../src/packages.ts";
 import { withLease, rootOf } from "../src/runtime.ts";
 import { job } from "../src/updates.ts";
 const cli = resolve("src/cli.ts");
@@ -102,7 +102,7 @@ function setup(t) {
     writeFileSync(file, "original\n");
     return dir;
   }
-  return { home, call, base, repo, mod };
+  return { home, call, base, repo, mod, env };
 }
 test("clone, plan, apply, edit a real conflict, verify, remove and roll back without touching the original index", (t) => {
   const { home, call, mod, base } = setup(t);
@@ -335,4 +335,230 @@ test("an explicit offline catalog finds aliases, rejects host-only listings and 
     call(["update", "--check", "--scheduled", ...args]).state,
     "skipped",
   );
+});
+
+test("GitHub URLs, shorthand and raw links resolve to a repository, ref and folder", () => {
+  const url = "https://github.com/o/r.git";
+  assert.deepEqual(
+    [
+      "https://github.com/o/r",
+      "https://github.com/o/r/",
+      "https://github.com/o/r.git",
+      "https://www.github.com/o/r?tab=readme#top",
+      "github:o/r",
+    ]
+      .map((input) => remoteLocation(input))
+      .map(({ repo, url, path, ref, tail }) => [repo, url, path, ref, tail]),
+    Array(5).fill(["o/r", url, "", undefined, undefined]),
+  );
+  const split = (input) => remoteLocation(input).tail;
+  assert.deepEqual(split("https://github.com/o/r/tree/main/a/b"), [
+    "main",
+    "a",
+    "b",
+  ]);
+  assert.deepEqual(split("https://github.com/o/r/blob/main/a/mod.json"), [
+    "main",
+    "a",
+  ]);
+  assert.deepEqual(split("https://github.com/o/r/blob/v1/a/changes.patch"), [
+    "v1",
+    "a",
+  ]);
+  assert.deepEqual(split("https://github.com/o/r/blob/main/mod.json"), [
+    "main",
+  ]);
+  assert.deepEqual(
+    split("https://raw.githubusercontent.com/o/r/main/a/mod.json"),
+    ["main", "a"],
+  );
+  assert.deepEqual(
+    split("https://raw.githubusercontent.com/o/r/refs/heads/dev/a/mod.json"),
+    ["dev", "a"],
+  );
+  assert.deepEqual(split("https://github.com/o/r/tree/feature%20x/a"), [
+    "feature x",
+    "a",
+  ]);
+  assert.deepEqual(split("https://github.com/o/r/tree/main/a/%2e%2e/b"), [
+    "main",
+    "b",
+  ]);
+  const shorthand = remoteLocation("github:o/r/mods/a@v2");
+  assert.deepEqual([shorthand.path, shorthand.ref], ["mods/a", "v2"]);
+  for (const bad of [
+    "https://example.com/o/r",
+    "http://github.com/o/r",
+    "https://token@github.com/o/r",
+    "https://github.com/o",
+    "https://github.com/o/r/issues/1",
+    "https://github.com/o/r/tree",
+    "https://github.com/o/r/tree/main/a%2Fb",
+    "github:o/r/../x",
+    "github:o/r/.git/x",
+    "github:o/r@../x",
+  ])
+    assert.throws(() => remoteLocation(bad), undefined, bad);
+});
+
+test("any GitHub URL form installs a published mod and rolls it back", (t) => {
+  const { call, mod, base, env } = setup(t);
+  const published = call([
+    "publish",
+    mod("feature"),
+    "--to",
+    "example/fixture/mods/feature",
+  ]);
+  const branch = published.branch.replace("refs/heads/", "");
+  const commit = published.ref.split("@")[1];
+  const root = "https://github.com/example/fixture";
+  const pkg = root + "/tree/" + branch + "/mods/feature";
+  assert.equal(published.url, root + "/tree/" + commit + "/mods/feature");
+  assert.equal(published.install, "npx an-mod add " + published.url);
+  const forms = [
+    pkg,
+    published.url,
+    root + "/tree/" + commit + "/mods/feature",
+    root + "/blob/" + branch + "/mods/feature/mod.json",
+    root + "/blob/" + commit + "/mods/feature/changes.patch",
+    "https://raw.githubusercontent.com/example/fixture/" +
+      branch +
+      "/mods/feature/mod.json",
+    "github:example/fixture/mods/feature@" + commit,
+  ];
+  for (const form of forms) {
+    const info = call(["info", form]).mod;
+    assert.equal(info.id, "feature");
+    assert.equal(info.source, "example/fixture/mods/feature@" + commit);
+    assert.equal(info.url, root + "/tree/" + commit + "/mods/feature");
+    assert.deepEqual(info.files, [{ file: "item.txt", added: 1, removed: 1 }]);
+  }
+  const { root: target } = call(["install", "example/fixture@" + base]);
+  const before = git(target, "status", "--short");
+  const plan = call(["add", pkg, "--plan"], 0, target);
+  assert.equal(plan.steps[0].source, "example/fixture/mods/feature@" + commit);
+  assert.equal(git(target, "status", "--short"), before);
+  const applied = call(["add", forms[3]], 0, target);
+  assert.equal(
+    applied.mods[0].source,
+    "example/fixture/mods/feature@" + commit,
+  );
+  assert.equal(git(target, "show", applied.branch + ":item.txt"), "feature");
+  call(["remove", "feature"], 0, target);
+  const text = spawnSync(
+    process.execPath,
+    [cli, "add", "github:example/fixture/mods/feature@" + commit],
+    { cwd: target, env, encoding: "utf8" },
+  );
+  assert.equal(text.status, 0, text.stderr);
+  assert.match(
+    text.stderr,
+    /Applying feature \(feature v1\) by Fixture\n  from https:\/\/github\.com\/example\/fixture\/tree\/\w+\/mods\/feature\n  1 file\(s\), \+1 -1: item\.txt/,
+  );
+  call(["rollback"], 0, target);
+  assert.equal(git(target, "show", applied.branch + ":item.txt"), "original");
+});
+
+test("GitHub URLs report missing mods, private or absent repositories and bad refs", (t) => {
+  const { home, call, mod } = setup(t);
+  const published = call([
+    "publish",
+    mod("feature"),
+    "--to",
+    "example/fixture/mods/feature",
+  ]);
+  const branch = published.branch.replace("refs/heads/", "");
+  const fail = (ref, pattern, code = 2) => {
+    const r = call(["info", ref], code);
+    assert.match(r.error, pattern, ref);
+  };
+  fail(
+    "https://github.com/example/missing",
+    /Cannot read github\.com\/example\/missing/,
+    1,
+  );
+  fail(
+    "https://github.com/example/fixture/tree/" + branch + "/mods/absent",
+    /Missing mod\.json in example\/fixture\/mods\/absent@/,
+  );
+  fail(
+    "https://github.com/example/fixture/tree/" + branch,
+    /Missing mod\.json in example\/fixture@/,
+  );
+  fail(
+    "https://github.com/example/fixture/tree/nope/mods/feature",
+    /No branch or tag named nope/,
+  );
+  fail(
+    "github:example/fixture/mods/feature@nope",
+    /No such branch, tag or commit/,
+    2,
+  );
+  fail(
+    "https://github.com/example/fixture/tree/main/.git/config",
+    /Unsafe path/,
+  );
+  fail("https://example.com/example/fixture", /Expected an https/);
+  const dir = join(home, "badmod-src");
+  mkdirSync(dir);
+  git(dir, "init", "-q", "-b", "main");
+  for (const [name, text] of [
+    ["mod.json", "{}"],
+    ["README.md", "x"],
+    ["changes.patch", "not a patch\n"],
+  ])
+    writeFileSync(join(dir, name), text);
+  git(dir, "add", ".");
+  git(
+    dir,
+    "-c",
+    "user.email=t@example.invalid",
+    "-c",
+    "user.name=T",
+    "commit",
+    "-qm",
+    "bad",
+  );
+  git(home, "clone", "-q", "--bare", dir, "badmod.git");
+  const r = call(["info", "https://github.com/example/badmod"], 2);
+  assert.match(
+    r.error,
+    /Invalid source package|Ordinary Git diff|Expected an ordinary Git diff/,
+  );
+});
+
+test("a repository root can hold the mod and a tree URL can name the root", (t) => {
+  const { home, call, mod, base } = setup(t);
+  const src = mod("rooted");
+  const dir = join(home, "rootmod");
+  mkdirSync(dir);
+  git(dir, "init", "-q", "-b", "main");
+  for (const name of ["mod.json", "README.md", "changes.patch"])
+    writeFileSync(join(dir, name), readFileSync(join(src, name)));
+  git(dir, "add", ".");
+  git(
+    dir,
+    "-c",
+    "user.email=t@example.invalid",
+    "-c",
+    "user.name=T",
+    "commit",
+    "-qm",
+    "mod",
+  );
+  git(home, "clone", "-q", "--bare", dir, "rootmod.git");
+  const commit = git(dir, "rev-parse", "HEAD");
+  for (const ref of [
+    "https://github.com/example/rootmod",
+    "https://github.com/example/rootmod/tree/main",
+    "https://github.com/example/rootmod/blob/main/mod.json",
+    "github:example/rootmod",
+  ]) {
+    const info = call(["info", ref]).mod;
+    assert.equal(info.source, "example/rootmod@" + commit);
+    assert.equal(info.url, "https://github.com/example/rootmod/tree/" + commit);
+  }
+  const { root } = call(["install", "example/fixture@" + base]);
+  const applied = call(["add", "https://github.com/example/rootmod"], 0, root);
+  assert.equal(git(root, "show", applied.branch + ":item.txt"), "rooted");
 });

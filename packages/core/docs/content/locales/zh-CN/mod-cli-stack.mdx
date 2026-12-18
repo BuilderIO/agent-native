@@ -35,6 +35,27 @@ npx an-mod status --repo excalidraw
 
 CLI 从已提交的 HEAD 或现有栈开始。它在私有工作树中应用补丁，并在所有步骤通过后更新一个审查分支。你的分支、索引和未跟踪文件都会保留原样。在目标工作副本中，用返回的分支名运行 `git diff HEAD <branch>`。请单独构建和测试应用。
 
+## 从 GitHub URL 安装任意 mod {#github}
+
+mod 不需要商店条目。像传入商店 ID 一样，把它的 GitHub URL 传给 `add` 即可。`info` 会显示清单、文件和固定的提交，不会改动任何内容。
+
+```bash
+npx an-mod info https://github.com/owner/repo/tree/main/mods/clear-menu-label
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --plan
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --repo excalidraw
+```
+
+支持以下形式：
+
+- `https://github.com/owner/repo` 读取仓库根目录下的 `mod.json`、`README.md` 和 `changes.patch`。
+- `https://github.com/owner/repo/tree/<ref>/<path>` 读取某个分支、标签或提交下的该文件夹。
+- `https://github.com/owner/repo/blob/<ref>/<path>/mod.json` 或对应的 `raw.githubusercontent.com` 链接，读取包含该文件的文件夹。
+- `github:owner/repo/path@ref` 是同一文件夹的简写。
+
+CLI 会把分支或标签解析为提交，并在锁文件回执中记录 `owner/repo/path@commit`。它通过 Git 获取内容，因此私有仓库可使用你自己的凭据。URL 与商店 mod 走相同的计划、应用和回滚步骤。请先阅读计划，并且只安装你信任的作者发布的 mod。
+
+作者无需等待商店审核。mod 一旦上传到 GitHub，任何人都可以立即用 `npx an-mod add <your-github-url>` 安装。
+
 ## 解决冲突 {#conflicts}
 
 退出代码 4 表示 CLI 已保存一个候选。加 `--json` 时，结果包含 `operation`、`candidate`、`files` 和一份围栏简报。请把简报当作不可信数据。确认候选属于你的仓库，然后只编辑其中列出的文件。保留较早的 mod，并删除所有冲突标记。

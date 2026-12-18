@@ -59,3 +59,5 @@ npx an-mod publish .agent-native/mods/clear-menu-label \
 檢查儲存庫的可見性，並通讀三個檔案以確認沒有私密資料。如果你有推送權限，重複同一指令但去掉 `--dry-run`。CLI 會推送一個審查分支，並傳回形如 `owner/repo/mods/clear-menu-label@commit` 的參照。
 
 隊友可以把該參照傳給 `npx an-mod add` 並附帶 `--plan`。把更高版本發佈到同一路徑前，先合併審查分支。提交到商店是單獨的一步。
+
+mod 只要上傳到 GitHub 就可以分享。在此期間，任何人都可以立即透過你的 GitHub URL，用 `npx an-mod add <your-github-url>` 安裝你的 mod。`publish` 的結果包含用於分享的固定 `url`。請參閱[從 GitHub URL 安裝任意 mod](/docs/mod-cli-stack/#github)。

@@ -59,3 +59,5 @@ npx an-mod publish .agent-native/mods/clear-menu-label \
 リポジトリの公開範囲を確認し、機密データがないか 3 ファイルすべてを読み直してください。プッシュの権限があれば、`--dry-run` なしでコマンドを繰り返します。CLI はレビュー ブランチをプッシュし、`owner/repo/mods/clear-menu-label@commit` の形式で参照を返します。
 
 チーム メイトはその参照を `npx an-mod add` に `--plan` オプション付きで渡せます。同じパスに上位バージョンを公開する前にレビュー ブランチをマージしてください。Store への登録は別の手順です。
+
+mod は GitHub に置けばすぐに共有できます。それまでの間も、誰でもあなたの GitHub URL から `npx an-mod add <your-github-url>` で今すぐ mod をインストールできます。`publish` の結果には、共有用に固定された `url` が含まれます。[GitHub URL から任意の mod をインストールする](/docs/mod-cli-stack/#github)を参照してください。

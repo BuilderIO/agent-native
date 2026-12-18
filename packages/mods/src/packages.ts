@@ -13,6 +13,7 @@ import { basename, join, resolve } from "node:path";
 import {
   check,
   command,
+  Failure,
   git,
   hash,
   json,
@@ -217,7 +218,82 @@ export function remoteRef(input: string) {
     url: "https://github.com/" + repo + ".git",
     path: parts.length ? safePath(parts.join("/")) : "",
     ref,
+    tail: undefined as string[] | undefined,
   };
+}
+const githubHosts = [
+  "github.com",
+  "www.github.com",
+  "raw.githubusercontent.com",
+];
+// A GitHub URL puts the ref and path in one run of segments. Branch names can
+// contain slashes, so the split waits for the remote's real branches and tags.
+export function remoteLocation(input: string) {
+  if (/^github:/i.test(input)) return remoteRef(input.slice(7));
+  if (!/^https?:\/\//i.test(input)) return remoteRef(input);
+  const url = (() => {
+    try {
+      return new URL(input);
+    } catch {
+      throw new Failure(2, "Invalid URL: " + input);
+    }
+  })();
+  check(
+    url.protocol === "https:" &&
+      !url.username &&
+      !url.password &&
+      !url.port &&
+      githubHosts.includes(url.hostname.toLowerCase()),
+    "Expected an https://github.com or raw.githubusercontent.com URL",
+  );
+  const parts = url.pathname
+    .split("/")
+    .filter(Boolean)
+    .map((part) => {
+      try {
+        const text = decodeURIComponent(part);
+        check(!text.includes("/"), "Unsafe URL path");
+        return text;
+      } catch (e) {
+        if (e instanceof Failure) throw e;
+        throw new Failure(2, "Invalid URL path");
+      }
+    });
+  const raw = url.hostname.toLowerCase() === "raw.githubusercontent.com";
+  const [owner = "", name = "", ...rest] = parts;
+  const base = remoteRef(owner + "/" + name.replace(/\.git$/, ""));
+  if (!rest.length && !raw) return base;
+  const kind = raw ? "raw" : rest.shift();
+  check(
+    rest.length && (kind === "tree" || kind === "blob" || kind === "raw"),
+    "Expected github.com/owner/repo, .../tree/<ref>/<path> or .../blob/<ref>/<path>/mod.json",
+  );
+  if (kind !== "tree" && filenames.includes(rest.at(-1) ?? "")) rest.pop();
+  if (rest[0] === "refs" && (rest[1] === "heads" || rest[1] === "tags"))
+    rest.splice(0, 2);
+  check(rest.length, "Missing branch, tag or commit in URL");
+  return { ...base, tail: rest };
+}
+function resolveTail(dir: string, url: string, tail: string[]) {
+  const first = tail[0] ?? "";
+  if (oid(first)) return { ref: first, path: tail.slice(1).join("/") };
+  const names = new Set(
+    git(dir, ["ls-remote", "--heads", "--tags", url])
+      .split("\n")
+      .map(
+        (line) => /\trefs\/(?:heads|tags)\/(.+?)(?:\^\{\})?$/.exec(line)?.[1],
+      ),
+  );
+  for (let n = tail.length; n > 0; n--) {
+    const ref = tail.slice(0, n).join("/");
+    if (names.has(ref)) return { ref, path: tail.slice(n).join("/") };
+  }
+  throw new Failure(
+    2,
+    "No branch or tag named " +
+      first +
+      " in the repository. Use a branch, tag or full commit hash.",
+  );
 }
 export function fetchRepo(dir: string, url: string, ref = "HEAD") {
   git(dir, ["init", "-q"]);
@@ -244,22 +320,100 @@ function child(root: string, path: string) {
   }
   return dir;
 }
+function unreadable(error: unknown, repo: string) {
+  if (!(error instanceof Failure) || error.code !== 1) return error;
+  if (
+    /not found|could not read|authentication|denied|not exist|does not appear|403|404/i.test(
+      error.message,
+    )
+  )
+    return new Failure(
+      1,
+      "Cannot read github.com/" +
+        repo +
+        ". It may not exist or may be private. Check the URL and your Git credentials.",
+    );
+  if (
+    /couldn't find remote ref|not our ref|invalid refspec/i.test(error.message)
+  )
+    return new Failure(2, "No such branch, tag or commit in " + repo);
+  return error;
+}
 export function remoteMod(input: string) {
-  const { repo, url, ref, path } = remoteRef(input);
+  const location = remoteLocation(input),
+    { repo, url } = location;
   return temporary((dir) => {
-    const commit = fetchRepo(dir, url, ref);
-    if (!path) {
-      const folder = join(dir, ".git", "package");
-      mkdirSync(folder);
-      for (const f of filenames)
-        writeFileSync(join(folder, f), read(join(dir, f)));
-      return { ...localMod(folder), source: repo + "@" + commit };
+    try {
+      const { ref, path } = location.tail
+        ? resolveTail(dir, url, location.tail)
+        : location;
+      check(
+        ref === undefined ||
+          (/^[\w][\w./-]*$/.test(ref) && !ref.includes("..")),
+        "Unsupported ref name",
+      );
+      if (path) safePath(path);
+      const commit = fetchRepo(dir, url, ref);
+      const folder = path ? child(dir, path) : dir;
+      const where = (path ? repo + "/" + path : repo) + "@" + commit;
+      for (const name of filenames)
+        check(
+          existsSync(join(folder, name)),
+          "Missing " +
+            name +
+            " in " +
+            where +
+            ". A mod needs mod.json, README.md and changes.patch in one folder.",
+        );
+      const staged = path ? folder : join(dir, ".git", "package");
+      if (!path) {
+        mkdirSync(staged);
+        for (const f of filenames)
+          writeFileSync(join(staged, f), read(join(dir, f)));
+      }
+      return {
+        ...localMod(staged),
+        source: where,
+        url:
+          "https://github.com/" +
+          repo +
+          "/tree/" +
+          commit +
+          (path ? "/" + path : ""),
+      };
+    } catch (e) {
+      throw unreadable(e, repo);
     }
-    return {
-      ...localMod(child(dir, path)),
-      source: repo + "/" + path + "@" + commit,
-    };
   });
+}
+export function summary(mod: Omit<Mod, "repo"> & { url?: string }) {
+  const { manifest, patch } = mod;
+  const files: { file: string; added: number; removed: number }[] = [];
+  for (const line of patch.split("\n")) {
+    const head = /^diff --git a\/(\S+) b\//.exec(line);
+    if (head?.[1]) files.push({ file: head[1], added: 0, removed: 0 });
+    const last = files.at(-1);
+    if (!last || /^(?:\+\+\+|---) /.test(line)) continue;
+    if (line.startsWith("+")) last.added++;
+    else if (line.startsWith("-")) last.removed++;
+  }
+  return {
+    id: manifest.id,
+    title: manifest.title,
+    summary: manifest.summary,
+    description: manifest.description,
+    author: manifest.author,
+    version: manifest.version,
+    app: manifest.app,
+    target: manifest.target,
+    base: manifest.base,
+    intent: manifest.metadata.intent,
+    checks: manifest.metadata.checks ?? [],
+    files,
+    digest: hash(patch),
+    source: mod.source,
+    url: mod.url,
+  };
 }
 export function origin(root: string) {
   const remote = git(root, ["remote"]).split("\n").includes("origin")
@@ -378,6 +532,13 @@ export function publish(dir: string, to: string, dry: boolean) {
       "Published ref did not match",
       1,
     );
-    return { ...details, ref: repo + "/" + path + "@" + commit, branch };
+    const page = "https://github.com/" + repo + "/tree/" + commit + "/" + path;
+    return {
+      ...details,
+      ref: repo + "/" + path + "@" + commit,
+      branch,
+      url: page,
+      install: "npx an-mod add " + page,
+    };
   });
 }
