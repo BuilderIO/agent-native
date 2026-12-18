@@ -3,6 +3,7 @@ import {
   storeApps,
   type App,
   type appGroups,
+  type Screenshot,
 } from "./store-content";
 import { listingCopy } from "./store-listing-copy";
 
@@ -37,11 +38,12 @@ export type Comparison = {
   name: string;
   slug: string;
   path: string;
-  apps: App[];
+  apps: [App, ...App[]];
+  shot: Screenshot;
 };
 
 function buildComparisons() {
-  const byProduct = new Map<string, Comparison>();
+  const byProduct = new Map<string, { name: string; apps: App[] }>();
   function add(name: string, app: App) {
     const slug =
       slugs[name] ??
@@ -49,16 +51,14 @@ function buildComparisons() {
         .replace(/^(Adobe|Microsoft) /, "")
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, "-");
-    const guide: Comparison = byProduct.get(slug) ?? {
-      name,
-      slug,
-      path: alternativesPath + slug + "/",
-      apps: [],
-    };
+    const guide = byProduct.get(slug);
+    if (!guide) {
+      byProduct.set(slug, { name, apps: [app] });
+      return;
+    }
     if (guide.name !== name)
       throw new Error("Ambiguous comparison slug: " + slug);
     if (!guide.apps.includes(app)) guide.apps.push(app);
-    byProduct.set(slug, guide);
   }
   for (const app of storeApps) {
     const listing = listingCopy(app.id);
@@ -71,18 +71,25 @@ function buildComparisons() {
     for (const name of names) add(name, app);
   }
   // The first app supplies both the screenshot and the desktop CTA.
-  for (const guide of byProduct.values()) {
-    const index = guide.apps.findIndex((app) => appScreenshots(app).length > 0);
-    if (index < 0)
-      throw new Error("Missing comparison artwork for " + guide.name);
-    if (index > 0) guide.apps.unshift(...guide.apps.splice(index, 1));
-  }
+  const guides = Array.from(byProduct, ([slug, { name, apps }]): Comparison => {
+    const primary = apps.find((app) => appScreenshots(app).length > 0);
+    const shot = primary && appScreenshots(primary)[0];
+    if (!primary || !shot)
+      throw new Error("Missing comparison artwork for " + name);
+    return {
+      name,
+      slug,
+      path: alternativesPath + slug + "/",
+      shot,
+      apps: [primary, ...apps.filter((app) => app !== primary)],
+    };
+  });
   const featured = ["figma", "photoshop"];
   const rank = ({ slug }: Comparison) => {
     const index = featured.indexOf(slug);
     return index < 0 ? featured.length : index;
   };
-  return Array.from(byProduct.values()).sort((a, b) => rank(a) - rank(b));
+  return guides.sort((a, b) => rank(a) - rank(b));
 }
 
 export const alternatives = buildComparisons();

@@ -13,7 +13,7 @@ import {
   type Comparison,
 } from "./store-alternatives-data";
 import type { comparisonPage } from "./store-comparison";
-import { appGroups, appScreenshots, groupForApp } from "./store-content";
+import { appGroups, groupForApp } from "./store-content";
 import { ModRows } from "./store-mods";
 import { modsForApp } from "./store-mods-data";
 import { OpenInApp } from "./store-open";
@@ -72,17 +72,19 @@ function Hub({ page }: { page: Page }) {
         <MacDownload />
       </div>
       <div className="grid gap-5 md:grid-cols-2">
-        {alternatives.slice(0, 2).map(({ slug, name, apps, path: href }) => (
-          <FeatureCard
-            key={slug}
-            name={name}
-            art={apps[0].id}
-            action={t("alternatives.compare")}
-            image={appScreenshots(apps[0])[0].src}
-            summary={apps[0].name}
-            to={path(href)}
-          />
-        ))}
+        {alternatives
+          .slice(0, 2)
+          .map(({ slug, name, apps, shot, path: href }) => (
+            <FeatureCard
+              key={slug}
+              name={name}
+              art={apps[0].id}
+              action={t("alternatives.compare")}
+              image={shot.src}
+              summary={apps[0].name}
+              to={path(href)}
+            />
+          ))}
       </div>
       {appGroups.map((group) => {
         const list = alternatives
@@ -102,7 +104,8 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const path = useStorePath();
   const t = useT();
   const primary = guide.apps[0];
-  const shot = appScreenshots(primary)[0];
+  const first = page.items[0];
+  if (!first) throw new Error("Missing comparison items for " + guide.slug);
   const related = alternatives
     .filter(
       (entry) =>
@@ -128,14 +131,16 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           </div>
         </div>
         <Link
-          to={path(page.items[0].path)}
+          to={path(first.path)}
           className={
             "block rounded-2xl bg-linear-to-br p-[6%] " +
             tint(appGroups.findIndex((g) => g.id === groupForApp(primary)))
           }
         >
           <img
-            {...shot}
+            {...page.shot}
+            loading="lazy"
+            decoding="async"
             className="block h-auto w-full rounded-lg shadow-xl"
             alt={primary.name}
           />
@@ -156,43 +161,47 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           </tr>
         </thead>
         <tbody>
-          {guide.apps.map((app, i) => (
-            <tr
-              key={app.id}
-              className="border-t border-[var(--b-border-subtle)]"
-            >
-              <th scope="row" className="py-5 pe-3 text-start font-medium">
-                <Link
-                  to={path(page.items[i].path)}
-                  className="flex flex-wrap items-center gap-3 text-[var(--b-text-primary)] underline-offset-4 hover:underline"
-                >
-                  <AppIcon app={app} size={36} />
-                  <span className="[overflow-wrap:anywhere]">{app.name}</span>
-                </Link>
-              </th>
-              <td className="py-5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  {page.items[i].features ? (
-                    <ul className="m-0 grid gap-x-6 gap-y-1 ps-4 md:grid-cols-2">
-                      {page.items[i].features.map((feature) => (
-                        <li key={feature} className="list-disc">
-                          {feature}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    page.items[i].description
-                  )}
-                  {app.source && (
-                    <a className={link} href={app.source}>
-                      {t("store.source")}{" "}
-                      <IconArrowUpRight size={16} aria-hidden />
-                    </a>
-                  )}
-                </div>
-              </td>
-            </tr>
-          ))}
+          {guide.apps.map((app, i) => {
+            const item = page.items[i];
+            if (!item) throw new Error("Missing comparison item for " + app.id);
+            return (
+              <tr
+                key={app.id}
+                className="border-t border-[var(--b-border-subtle)]"
+              >
+                <th scope="row" className="py-5 pe-3 text-start font-medium">
+                  <Link
+                    to={path(item.path)}
+                    className="flex flex-wrap items-center gap-3 text-[var(--b-text-primary)] underline-offset-4 hover:underline"
+                  >
+                    <AppIcon app={app} size={36} />
+                    <span className="[overflow-wrap:anywhere]">{app.name}</span>
+                  </Link>
+                </th>
+                <td className="py-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    {item.features ? (
+                      <ul className="m-0 grid gap-x-6 gap-y-1 ps-4 md:grid-cols-2">
+                        {item.features.map((feature) => (
+                          <li key={feature} className="list-disc">
+                            {feature}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      item.description
+                    )}
+                    {app.source && (
+                      <a className={link} href={app.source}>
+                        {t("store.source")}{" "}
+                        <IconArrowUpRight size={16} aria-hidden />
+                      </a>
+                    )}
+                  </div>
+                </td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
       {guide.apps.map((app) => {

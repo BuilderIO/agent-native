@@ -19,7 +19,9 @@ export function comparisonPage(
   const title = guide
     ? copy.title.replace("{{product}}", guide.name)
     : copy.hub;
-  const primary = guide?.apps[0] ?? alternatives[0].apps[0];
+  const cover = guide ?? alternatives[0];
+  if (!cover) throw new Error("The alternatives hub needs a featured guide");
+  const primary = cover.apps[0];
   const summary = (id: string) =>
     store.summaries[id as keyof typeof store.summaries];
   const description = guide
@@ -81,7 +83,7 @@ export function comparisonPage(
         path: entry.path,
         description: entry.apps.map((app) => app.name).join(", "),
         features: undefined,
-        image: appScreenshots(entry.apps[0])[0].src,
+        image: entry.shot.src,
         source: "",
       }));
   return {
@@ -91,7 +93,7 @@ export function comparisonPage(
     questions,
     items,
     locale,
-    shot: appScreenshots(primary)[0],
+    shot: cover.shot,
     imageAlt: primary.name,
     hub: copy.hub,
     appsLabel: store.apps,

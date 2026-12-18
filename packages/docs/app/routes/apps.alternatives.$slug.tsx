@@ -42,7 +42,7 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData: page }) => {
   const { title, description, path, locale, questions, items } = page;
   const site = "https://www.agent-native.com";
   const url = (path: string) => site + sitePathForLocale(path, locale);
-  const crumbs = [
+  const crumbs: [string, string][] = [
     [page.appsLabel, "/apps"],
     [page.hub, alternativesPath],
   ];
@@ -108,7 +108,7 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData: page }) => {
         "script:ld+json": { "@context": "https://schema.org", "@graph": graph },
       },
     ],
-    site + items[0].image,
+    site + page.shot.src,
   );
 };
 
