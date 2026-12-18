@@ -362,9 +362,13 @@ async function logFusionRun(
       if (key && filePath) {
         writesAwaitingResult.delete(key);
         const failed = result.is_error;
-        if (readable && (failed === undefined || failed === false)) {
+        if (
+          readable &&
+          "content" in result &&
+          (failed === undefined || failed === false)
+        ) {
           changed.add(filePath);
-        } else if (!readable || failed !== true) {
+        } else if (failed !== true) {
           unlistedTools.add("unreadable tool result");
         }
       }

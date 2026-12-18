@@ -141,7 +141,10 @@ describe("runFusionAgent", () => {
         content: JSON.stringify({ file_path: "app/root.tsx" }),
       },
       { type: "tool_result", result: { tool_use_id: "t2", is_error: true } },
-      { type: "tool_result", result: { tool_use_id: "t1", is_error: false } },
+      {
+        type: "tool_result",
+        result: { tool_use_id: "t1", content: "ok", is_error: false },
+      },
       {
         type: "tool",
         name: "Write",
@@ -174,7 +177,7 @@ describe("runFusionAgent", () => {
   it.each([
     ["a non-boolean error flag", { is_error: "yes" }],
     ["no result", null],
-    ["an empty result", {}],
+    ["a result with no content", { tool_use_id: "x" }],
   ])("marks the files unknown for an edit with %s", async (_, result) => {
     sendWithSteps([
       {
