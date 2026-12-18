@@ -309,6 +309,11 @@ export async function writeAwarenessRow(
            WHERE doc_id = ? AND client_id = ?
          )`
     : `VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+  // A counter write that advances past a clear is newer than the clear: a page
+  // restored from the back/forward cache resumes the same client id after its
+  // own pagehide clear. Refusing it leaves that tab retrying until the row is
+  // purged, which a host without the recurring sweep never does.
+  // raw-sql-ok: interpolates only numeric module constants and the insertSource literal; values are bound.
   const { rows } = await client.execute({
     sql: `INSERT INTO _collab_awareness
             (doc_id, client_id, state, last_seen, client_sequence, cleared,
@@ -368,9 +373,9 @@ export async function writeAwarenessRow(
                        AND _collab_awareness.cleared = FALSE)))
              OR (EXCLUDED.client_sequence_raw = 0
                  AND EXCLUDED.client_sequence > 0
-                 AND _collab_awareness.cleared = FALSE
-                 AND (((_collab_awareness.client_sequence_raw > 0
-                        OR _collab_awareness.client_sequence > ${MAX_AWARENESS_CLIENT_SEQUENCE})
+                 AND ((_collab_awareness.cleared = FALSE
+                       AND (_collab_awareness.client_sequence_raw > 0
+                         OR _collab_awareness.client_sequence > ${MAX_AWARENESS_CLIENT_SEQUENCE})
                        AND EXCLUDED.client_sequence <= ${MAX_AWARENESS_CLIENT_SEQUENCE_ADVANCE})
                    OR (_collab_awareness.client_sequence_raw = 0
                        AND _collab_awareness.client_sequence <= ${MAX_AWARENESS_CLIENT_SEQUENCE}

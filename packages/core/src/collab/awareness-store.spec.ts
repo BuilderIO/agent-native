@@ -264,14 +264,14 @@ vi.mock("../db/client.js", async () => {
           }
         } else if (clientSequence > 0) {
           applies =
-            !previous.cleared &&
-            (previous.client_sequence_raw > 0 ||
+            previous.client_sequence_raw > 0 ||
             previous.client_sequence > MAX_AWARENESS_CLIENT_SEQUENCE
-              ? clientSequence <= MAX_AWARENESS_CLIENT_SEQUENCE_ADVANCE
+              ? !previous.cleared &&
+                clientSequence <= MAX_AWARENESS_CLIENT_SEQUENCE_ADVANCE
               : clientSequence > previous.client_sequence &&
                 clientSequence <=
                   previous.client_sequence +
-                    MAX_AWARENESS_CLIENT_SEQUENCE_ADVANCE);
+                    MAX_AWARENESS_CLIENT_SEQUENCE_ADVANCE;
         } else {
           applies =
             previous.client_sequence_raw === 0 &&
