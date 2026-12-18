@@ -1383,14 +1383,20 @@ function createS3FileUploadProvider(
           query: { uploadId: session.sessionId },
           timeoutMs: S3_DELETE_TIMEOUT_MS,
         });
-        if (!abortRes.ok && abortRes.status !== 404) {
+        if (!abortRes.ok) {
           const body = await abortRes.text();
-          throw new Error(
-            `S3 AbortMultipartUpload failed (${abortRes.status}): ${body || abortRes.statusText}`,
-          );
+          if (
+            abortRes.status !== 404 ||
+            xmlElement(body, "Code") !== "NoSuchUpload"
+          ) {
+            throw new Error(
+              `S3 AbortMultipartUpload failed (${abortRes.status}): ${body || abortRes.statusText}`,
+            );
+          }
+        } else {
+          await cancelS3ResponseBody(abortRes);
         }
-        await cancelS3ResponseBody(abortRes);
-        // A 404 also means CompleteMultipartUpload already consumed this
+        // NoSuchUpload can mean CompleteMultipartUpload already consumed this
         // session; its object then sits at the deterministic key, unlinked.
         if (
           abortRes.status === 404 &&

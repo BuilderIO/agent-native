@@ -2095,6 +2095,24 @@ describe("s3FileUploadProvider", () => {
       ).toEqual([]);
     });
 
+    it("preserves pending chunks when abort returns a bucket error", async () => {
+      const s3 = useFakeS3();
+      const { session } = await stageTwoChunks("recording-abort-error.webm");
+      s3.fetch.mockResolvedValueOnce(
+        new Response("<Error><Code>NoSuchBucket</Code></Error>", {
+          status: 404,
+        }),
+      );
+      await expect(abortS3Session(session)).rejects.toThrow("NoSuchBucket");
+      const rows = await stagingRows();
+      expect(rows).toHaveLength(2);
+      for (const row of rows) {
+        expect(s3.objects.has(String(row.object_key))).toBe(true);
+      }
+      await abortS3Session(session);
+      expect(await stagingRows()).toEqual([]);
+    });
+
     it.each(["after abort", "between abort's object and row deletes"])(
       "leaves no staged object when a held chunk write lands %s",
       async (when) => {
@@ -2207,27 +2225,36 @@ describe("s3FileUploadProvider", () => {
       const client = stagingDb.client;
       if (!client) throw new Error("staging test db not ready");
       const resumable = resumableS3();
-      const sessionIds: string[] = [];
+      const sessions = [];
+      const now = Date.now();
       for (let i = 0; i < 31; i++) {
         const session = await resumable.startSession(
           `recording-sweep-${i}.webm`,
           "video/webm",
           mib,
         );
-        await resumable.relayChunk(session, "bytes 0-0/*", new Uint8Array([i]));
+        const chunk = await resumable.relayChunk(
+          session,
+          "bytes 0-0/*",
+          new Uint8Array([i]),
+        );
+        sessions.push({
+          ...session,
+          meta: { ...session.meta, ...chunk.updatedMeta },
+        });
         await client.query(
           `UPDATE multipart_staging_parts SET updated_at = $1 WHERE upload_id = $2`,
           [
-            new Date(Date.UTC(2026, 0, 1, 0, i)).toISOString(),
+            new Date(now - 4 * day + i).toISOString(),
             session.sessionId,
           ],
         );
-        sessionIds.push(session.sessionId);
       }
-      const newest = sessionIds[30] ?? "";
+      const newest = sessions.pop()?.sessionId;
+      const paused = sessions.pop();
+      if (!paused || !newest) throw new Error("missing sweep sessions");
       s3.uploads.delete(newest);
 
-      const now = Date.now();
       expect(await sweepS3MultipartStaging("own", now)).toEqual({
         checked: 25,
         cleared: 0,
@@ -2239,6 +2266,22 @@ describe("s3FileUploadProvider", () => {
       const left = (await stagingRows()).map((row) => row.upload_id);
       expect(left).toHaveLength(30);
       expect(left).not.toContain(newest);
+      expect(
+        [...s3.objects.keys()].some((key) => key.includes("sweep-30.")),
+      ).toBe(false);
+
+      const tail = await resumable.relayChunk(
+        paused,
+        "bytes 1-1/2",
+        new Uint8Array([42]),
+      );
+      await resumable.completeSession(
+        { ...paused, meta: { ...paused.meta, ...tail.updatedMeta } },
+        "recording-sweep-29.webm",
+      );
+      expect(s3.objects.get("clips/recording-sweep-29.webm")).toEqual(
+        new Uint8Array([29, 42]),
+      );
     });
 
     it("keeps staged chunks when ListParts fails without NoSuchUpload", async () => {
@@ -2260,9 +2303,13 @@ describe("s3FileUploadProvider", () => {
       expect(
         await sweepS3MultipartStaging("own", Date.now() + 2 * 60 * 60 * 1000),
       ).toEqual({ checked: 1, cleared: 0 });
-      listParts = () => new Response(null, { status: 404 });
+      listParts = () => new Response("Storage unavailable", { status: 503 });
       expect(
         await sweepS3MultipartStaging("own", Date.now() + 4 * 60 * 60 * 1000),
+      ).toEqual({ checked: 1, cleared: 0 });
+      listParts = () => new Response(null, { status: 404 });
+      expect(
+        await sweepS3MultipartStaging("own", Date.now() + 6 * 60 * 60 * 1000),
       ).toEqual({ checked: 1, cleared: 0 });
 
       const rows = await stagingRows();
