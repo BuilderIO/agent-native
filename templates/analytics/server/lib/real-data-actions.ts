@@ -38,6 +38,13 @@ export const DASHBOARD_CONSTRUCTION_ACTIONS = new Set([
   "get-extension",
 ]);
 
+// Reads that return a dashboard's saved definition: its panels, SQL, and sources.
+export const DASHBOARD_DEFINITION_READ_ACTIONS = new Set([
+  "get-sql-dashboard",
+  "get-explorer-dashboard",
+  "inspect-dashboard-panel",
+]);
+
 export const CATALOG_DISCOVERY_ACTIONS = new Set([
   "find-data",
   "list-data-dictionary",
@@ -434,6 +441,20 @@ export function hasCatalogSearchAttempt(
     if (result.isError) return false;
     return isCatalogDiscoveryActionName(String(result.name ?? ""));
   });
+}
+
+export function hasDashboardDefinitionRead(
+  toolResults:
+    | Array<{ name?: string; isError?: boolean; content?: string }>
+    | undefined,
+): boolean {
+  return (toolResults ?? []).some(
+    (result) =>
+      !result.isError &&
+      DASHBOARD_DEFINITION_READ_ACTIONS.has(
+        normalizeActionToolName(String(result.name ?? "")),
+      ),
+  );
 }
 
 export function hasEmptyFindDataResult(
