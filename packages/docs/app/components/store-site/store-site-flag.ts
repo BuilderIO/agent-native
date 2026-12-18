@@ -17,7 +17,7 @@ export const STORE_PREVIEW_INIT_SCRIPT = String.raw`(() => {
     if (!link || event.defaultPrevented || link.hasAttribute("download")) return;
     const url = new URL(link.getAttribute("href"), document.baseURI);
     if (url.origin !== location.origin || url.searchParams.has("preview")) return;
-    if (!/^\/(?:[a-z]{2}-[a-z]{2}\/)?(?:(?:apps(?:\/(?:store\/)?[a-z0-9-]+)?|docs|download|framework)\/?)?$/i.test(url.pathname)) return;
+    if (!/^\/(?:[a-z]{2}-[a-z]{2}\/)?(?:(?:apps(?:\/(?:(?:store|mods)\/)?[a-z0-9-]+)?|docs|download|framework)\/?)?$/i.test(url.pathname)) return;
     url.searchParams.set("preview", "store");
     link.setAttribute("href", url.pathname + url.search + url.hash);
   }

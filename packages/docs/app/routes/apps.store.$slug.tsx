@@ -9,8 +9,9 @@ import { sitePathForLocale } from "../components/docs-locale";
 import { AppDetail } from "../components/store-site/store-apps";
 import { apps, appScreenshots } from "../components/store-site/store-content";
 import {
-  markdownAlternate,
   pageMeta,
+  markdownAlternate,
+  storeBreadcrumbs,
 } from "../components/store-site/store-meta";
 import { storeAppPage } from "../components/store-site/store-pages";
 import {
@@ -60,18 +61,10 @@ export const meta: MetaFunction<typeof loader, { root: typeof rootLoader }> = ({
             url,
             screenshot: appScreenshots(app).map(({ src }) => SITE_URL + src),
           },
-          {
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              {
-                "@type": "ListItem",
-                position: 1,
-                name: copy.all,
-                item: SITE_URL + sitePathForLocale("/apps", params.locale),
-              },
-              { "@type": "ListItem", position: 2, name: app.name, item: url },
-            ],
-          },
+          storeBreadcrumbs([
+            [copy.all, SITE_URL + sitePathForLocale("/apps", params.locale)],
+            [app.name, url],
+          ]),
         ],
       },
     },

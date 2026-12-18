@@ -106,16 +106,16 @@ it.each([true, false])(
   "hydrates localized app links with Store enabled=%s",
   async (enabled) => {
     vi.stubEnv("VITE_STORE_SITE", enabled ? undefined : "false");
-    const mail = apps.find((app) => app.id === "mail");
-    if (!mail) throw new Error("Missing Mail listing");
+    const design = apps.find((app) => app.id === "design");
+    if (!design) throw new Error("Missing Design listing");
     const container = document.createElement("div");
     container.innerHTML = renderToString(
       <MemoryRouter>
-        <AppDetail app={mail} />
+        <AppDetail app={design} />
       </MemoryRouter>,
     );
     document.body.append(container);
-    const path = "/fr-fr/apps/store/mail/?preview=store";
+    const path = "/fr-fr/apps/store/design/?preview=store";
     window.history.replaceState(null, "", path);
     try {
       vi.resetModules();
@@ -124,7 +124,7 @@ it.each([true, false])(
       const page = (mounted: boolean) => (
         <MemoryRouter initialEntries={[path]}>
           <ShellSettledProvider value={mounted}>
-            <Detail app={mail} />
+            <Detail app={design} />
           </ShellSettledProvider>
         </MemoryRouter>
       );
@@ -136,9 +136,7 @@ it.each([true, false])(
       expect(hrefs).toContain(
         enabled ? "/fr-fr/download/" : "/fr-fr/download/?preview=store",
       );
-      expect(hrefs).toContain(
-        "/fr-fr/apps/?tab=mods&app=mail" + (enabled ? "" : "&preview=store"),
-      );
+      expect(hrefs).toContain(design.source);
       expect(
         hrefs
           .filter((href) => href?.startsWith("/fr-fr/"))

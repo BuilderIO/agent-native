@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 
 import { isRedirectedDocsPath } from "../app/components/docs-slug-redirects";
 import { storeApps } from "../app/components/store-site/store-content";
+import { isModIndexable } from "../app/components/store-site/store-mod-details";
+import { mods } from "../app/components/store-site/store-mods-data";
 import {
   buildPrerenderPaths,
   isRequestRenderedAppPath,
@@ -58,6 +60,17 @@ describe("buildPrerenderPaths", () => {
     expect(paths.every((page) => !isRedirectedDocsPath(page))).toBe(true);
 
     expect(paths.filter((page) => page !== page.toLowerCase())).toEqual([]);
+  });
+
+  it("prerenders only verified mod details and keeps the hub on SSR", () => {
+    expect(
+      paths.filter((page) => page.startsWith("/apps/mods/")).sort(),
+    ).toEqual(
+      mods
+        .filter(isModIndexable)
+        .map((mod) => "/apps/mods/" + mod.id + "/")
+        .sort(),
+    );
   });
 
   it("keeps query-sensitive Getting Started roots on the SSR path", () => {
