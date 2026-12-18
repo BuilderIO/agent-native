@@ -10,6 +10,25 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData }) =>
   !loaderData
     ? []
     : [
+        {
+          "script:ld+json": {
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            name: "Agent-Native",
+            applicationCategory: "DeveloperApplication",
+            operatingSystem: "Cross-platform",
+            description:
+              "Open source framework for building agentic applications where AI agents and UI share the same database and state.",
+            url: "https://www.agent-native.com/framework/",
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+            license: "https://opensource.org/licenses/MIT",
+            sourceOrganization: {
+              "@type": "Organization",
+              name: "Builder.io",
+              url: "https://builder.io",
+            },
+          },
+        },
         { title: enUS.homepage.footer.framework + " · Agent-Native" },
         { name: "description", content: enUS.store.framework },
       ];

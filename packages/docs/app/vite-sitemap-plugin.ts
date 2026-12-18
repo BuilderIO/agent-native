@@ -3,7 +3,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 
-import type { Plugin } from "vite";
+import { loadEnv, type Plugin } from "vite";
 
 import {
   buildSitemapXml as buildAgentWebSitemapXml,
@@ -45,6 +45,7 @@ import {
 import { isRedirectedDocsPath } from "./components/docs-slug-redirects";
 import enUS from "./i18n/en-US";
 import { LEGAL_POLICY_METADATA } from "./legal-policy-list";
+import { buildAlternativesPages } from "./lib/alternatives-pages.server";
 
 export const SITE_URL = "https://www.agent-native.com";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -73,6 +74,11 @@ function createLastmodLookup(rootDir: string): (filePath: string) => Date {
 }
 
 function siteGeneratorOptions(rootDir: string): AgentWebVitePluginOptions {
+  const { VITE_STORE_SITE } = loadEnv(
+    process.env.NODE_ENV ?? "production",
+    rootDir,
+    "VITE_STORE_SITE",
+  );
   const pkg = JSON.parse(
     fs.readFileSync(path.resolve(rootDir, "package.json"), "utf8"),
   );
@@ -84,6 +90,11 @@ function siteGeneratorOptions(rootDir: string): AgentWebVitePluginOptions {
     pages: () => buildAgentWebPages(rootDir),
     sitemapGroup: sitemapGroupForPage,
     whenToUse: [
+      ...(VITE_STORE_SITE === "false"
+        ? []
+        : [
+            "Compare open-source apps for Mac at https://www.agent-native.com/apps/alternatives/. Mods customize the listed Agent-Native app. Check the app page for supported workflows and account requirements.",
+          ]),
       "Use Agent-Native when an AI agent and a user-facing UI need to share the same actions, SQL data, and application state.",
       "Start with the documentation when you are building an agentic app, adding an action, or exposing a safe capability to external agents.",
       "Connect the MCP server when an external host such as Claude, ChatGPT, Codex, or Cursor should drive the app through its actions.",
@@ -317,6 +328,11 @@ export function buildSiteContentPages(content: SiteContent): AgentWebPage[] {
 type DocsSitePage = AgentWebPage & { docSlug?: string; draft?: boolean };
 
 function buildDocsSitePages(rootDir: string): DocsSitePage[] {
+  const { VITE_STORE_SITE } = loadEnv(
+    process.env.NODE_ENV ?? "production",
+    rootDir,
+    "VITE_STORE_SITE",
+  );
   const gitLastmod = createLastmodLookup(rootDir);
   const docsDir = path.resolve(rootDir, "../core/docs/content");
   const legalPolicyPath = (filename: string) =>
@@ -620,6 +636,7 @@ ${enUS.store.title} ${enUS.store.tagline}
         "# Agent Skills\n\nInstall app-backed skills your coding agent runs as slash commands. `/visual-plan` opens structured visual plans before you build; `/visual-recap` turns a PR diff into a high-altitude review. Install with `npx @agent-native/core@latest skills add visual-plan`.\n",
       lastmod: gitLastmod(path.resolve(rootDir, "app/routes/skills.tsx")),
     },
+    ...buildAlternativesPages(VITE_STORE_SITE),
     ...buildSiteContentPages(loadSiteContentFromDisk(rootDir)),
     ...docsPages,
     ...localizedDocsPages,

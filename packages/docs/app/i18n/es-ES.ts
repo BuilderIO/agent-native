@@ -1,6 +1,143 @@
 import type { PluralLocaleMessages } from "./en-US";
 
 const esES = {
+  alternatives: {
+    hub: "Alternativas de código abierto",
+    title: "Alternativas de código abierto a {{product}}",
+    intro: "Prueba {{apps}} en tu Mac con Agent-Native.",
+    workflow: "Qué puedes hacer",
+    test: "¿Qué conviene probar antes de dejar {{product}}?",
+    customize: "¿Cómo personalizo {{app}}?",
+    where: "¿Dónde funcionan los mods?",
+    answer:
+      "Los mods modifican {{app}} en Agent-Native. No se instalan en {{product}}.",
+    tryMods:
+      "Instala un mod con un clic o describe el cambio a tu agente, como Claude, Codex o Gemini CLI. Los servicios conectados y los modelos de IA pueden requerir una cuenta.",
+    compare: "Comparar",
+    swatches:
+      "Para fijar muestras en FigCraft, pide a tu agente que mantenga los colores favoritos sobre los recientes incluso al volver a abrir el archivo.",
+    trials: {
+      superhuman: "Archiva un hilo con el teclado y vuelve a buscarlo.",
+      "apple-notes": "Etiqueta tres notas y busca una palabra del texto.",
+      chatgpt:
+        "Conecta tu modelo y compara la respuesta a una consulta habitual.",
+      arc: "Abre dos espacios de trabajo y revisa las pestañas tras reiniciar.",
+      dropbox:
+        "Sincroniza una carpeta de prueba en dos dispositivos y desconecta uno.",
+      pitch:
+        "Crea una diapositiva interactiva en React y pruébala en la pantalla final.",
+      typora:
+        "Edita una tabla Markdown y un bloque de código mientras revisas la vista previa.",
+      "google-chrome":
+        "Prueba el inicio de sesión y el pago con el bloqueo de rastreadores activo.",
+      kindle:
+        "Abre un libro local, resalta un pasaje y revisa las notas al volver a abrirlo.",
+      onenote:
+        "Importa una copia. Los cambios en NoteCraft se pierden al cerrar la pestaña.",
+      "google-sheets":
+        "Prueba fórmulas y filtros. Esta versión de Univer no importa ni exporta archivos de Excel.",
+      outlook:
+        "MailCraft muestra ejemplos sin conexión. Prueba tu cuenta IMAP en Mailspring.",
+      spark:
+        "Conecta dos cuentas IMAP y revisa el remitente de cada respuesta.",
+      "vs-code":
+        "Abre un proyecto de prueba y busca tus extensiones esenciales en Open VSX.",
+      warp: "Divide la terminal y prueba tus atajos en ambos paneles.",
+      "claude-code":
+        "Conecta un proveedor de modelos y revisa las diferencias de un cambio pequeño.",
+      manus:
+        "Revisa una sesión local antes de activar canales o tareas programadas.",
+      conductor:
+        "Pide editar un archivo y compara la explicación con el diff de Git.",
+      "dbdiagram-io":
+        "Relaciona dos tablas y revisa la clave externa del SQL generado.",
+      "google-docs":
+        "Anota un párrafo en Plannotator y prueba las revisiones en WordCraft.",
+      postman:
+        "Visualiza una respuesta en JSON Crack. Usa otro cliente para enviar solicitudes.",
+      hex: "Cambia una celda de Python y comprueba qué gráficos se actualizan.",
+      tableplus:
+        "Prueba una consulta de solo lectura en DBeaver y revisa los tipos de columna.",
+      amplitude:
+        "Conecta tu proyecto de PostHog Cloud y compara el embudo en el mismo período.",
+      omnigraffle:
+        "Añade una rama a un grafo DOT y revisa el diseño automático.",
+      mindmeister:
+        "Convierte un esquema Markdown en mapa y mueve un título con sus subtemas.",
+      dataminr:
+        "Revisa una región. World Monitor muestra noticias públicas y restablece los ajustes al cerrar.",
+      "autodesk-fusion":
+        "Exporta una pieza en STEP y revisa sus dimensiones en tu herramienta CAD.",
+      midjourney:
+        "Ejecuta el flujo de ejemplo y revisa los modelos y la memoria necesarios.",
+      aseprite:
+        "Anima un sprite pequeño y revisa el ritmo y los bordes transparentes.",
+      fresco: "Prueba los pinceles de JS Paint con un boceto de píxeles.",
+      glyphs:
+        "Compara dos familias en FontCraft. Conserva un editor para dibujar glifos.",
+      "cricut-design-space":
+        "Recorta una plantilla con una O y comprueba que el centro siga unido.",
+      "final-cut-pro":
+        "Monta una entrevista con dos ángulos y revisa la sincronización de las voces.",
+      "ableton-live":
+        "Combina un ritmo y una melodía y escucha si hay pausas al repetir el bucle.",
+      animate:
+        "Anima una forma vectorial entre dos poses y revisa los fotogramas intermedios.",
+      figma:
+        "Conecta dos pantallas y prueba el prototipo en una pantalla estrecha antes de migrar una biblioteca compartida.",
+      photoshop:
+        "Edita una máscara en una copia de un PSD con capas. Vuelve a abrirlo y compara los bordes y la fusión.",
+      illustrator:
+        "Prueba un logotipo con trazados anidados. Revisa las curvas al tamaño de impresión y el icono a 16 píxeles.",
+      notion:
+        "Recrea un proyecto con una nota y una base de datos. Comprueba los registros vinculados y los permisos del equipo.",
+      capcut:
+        "Monta un vídeo vertical con música. Revisa el encuadre y la sincronización del audio en un móvil.",
+      gmail:
+        "Conserva tu cuenta de Gmail. Responde en una conversación y comprueba la carpeta de enviados en ambos clientes.",
+      "google-calendar":
+        "Conserva tu cuenta de Google. Compara la próxima reunión periódica en ambos calendarios y en varias zonas horarias.",
+      miro: "Dibuja un árbol de decisiones en equipo. Decide si necesitas trazos a mano alzada o un diagrama editable como texto.",
+      "premiere-pro":
+        "Monta una escena con diálogos y música. Comprueba la sincronización en cada corte.",
+      pixelmator:
+        "Compara en un retrato una edición con máscara y un ajuste de color en la foto RAW.",
+      lightroom:
+        "Revela una foto RAW a contraluz. Revisa las sombras y los tonos de piel antes de migrar toda la sesión.",
+      "after-effects":
+        "Recrea unos títulos breves. Revisa los tiempos y la transparencia sobre el vídeo de fondo.",
+      indesign:
+        "Maqueta dos páginas con un título a varias columnas. Comprueba los saltos de línea, el sangrado y los márgenes en papel.",
+      acrobat:
+        "Mueve dos páginas de una copia del PDF. Revisa los enlaces, la selección de texto y la protección.",
+      powerpoint:
+        "Recrea una diapositiva con fuentes propias y un gráfico. Comprueba los saltos de línea en la pantalla final.",
+      excel:
+        "Copia una hoja con fórmulas. Cambia un valor y compara totales, fechas y redondeos.",
+      word: "Da formato a un documento con títulos y tablas. Compara saltos de página y fuentes en otro equipo.",
+      todoist:
+        "Planifica tres tareas con distintos plazos. Cronometra una sesión y comprueba qué pasa al día siguiente.",
+      loom: "Graba un tutorial corto. Revisa el texto pequeño, el micrófono y quién puede abrir el enlace.",
+      cursor:
+        "Pide un cambio pequeño en un proyecto de prueba. Revisa las diferencias y ejecuta las pruebas antes de aceptarlo.",
+      datagrip:
+        "Usa una base de prueba en modo de solo lectura. Compara el resultado de una consulta y los tipos de columna.",
+      lucidchart:
+        "Dibuja una relación de uno a muchos. Elige entre un diagrama editable, SQL o código fuente en texto.",
+      tinypng:
+        "Comprime un logotipo transparente y una foto. Compara los tamaños y revisa los bordes a tamaño real.",
+      audition:
+        "Graba voz sobre audio de fondo. Escucha con auriculares para detectar saturación y transiciones bruscas.",
+      autocad:
+        "Dibuja una pieza acotada y comprueba unidades, dimensiones y escala en papel.",
+      solidworks:
+        "Modela un soporte con dos orificios. Cambia una medida y verifica que se mantengan las restricciones.",
+      "substance-3d-painter":
+        "Pinta sobre una costura UV. Examina el resultado desde varios ángulos antes de pintar todo el modelo.",
+      "substance-3d-designer":
+        "Crea un material repetido a distintas escalas. Revisa las uniones con varias iluminaciones.",
+    },
+  },
   guides: {
     mods: "Mods",
     appTitle: "Usa tu primera aplicación de escritorio",
