@@ -1,0 +1,71 @@
+import { parseFragment, type DefaultTreeAdapterTypes as Tree } from "parse5";
+
+const NODE_ID_ATTRIBUTE = "data-agent-native-node-id";
+const SKIPPED_TAGS = new Set(["script", "style", "link", "meta", "title"]);
+
+function elementSignatures(html: string): Map<string, string> {
+  const out = new Map<string, string>();
+  const walk = (parent: Tree.ParentNode) => {
+    for (const node of parent.childNodes) {
+      if (!("tagName" in node) || SKIPPED_TAGS.has(node.tagName)) continue;
+      const id = node.attrs.find((a) => a.name === NODE_ID_ATTRIBUTE)?.value;
+      if (id) {
+        const attrs = node.attrs
+          .map((a) => `${a.name}=${a.value}`)
+          .sort()
+          .join(";");
+        const text = node.childNodes
+          .map((c) => ("value" in c ? c.value : ""))
+          .join("");
+        out.set(id, `${node.tagName}|${attrs}|${text}`);
+      }
+      walk("content" in node ? node.content : node);
+    }
+  };
+  walk(parseFragment(html));
+  return out;
+}
+
+// Nested at-rules are flattened to their inner rules, so a media-scoped rule
+// shares a target with the same selector outside it.
+function styleDeclarations(html: string): Map<string, string> {
+  const out = new Map<string, string>();
+  const walk = (parent: Tree.ParentNode) => {
+    for (const node of parent.childNodes) {
+      if (!("tagName" in node)) continue;
+      if (node.tagName === "style") {
+        const css = node.childNodes.map((c) => ("value" in c ? c.value : ""));
+        for (const rule of css.join("").matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+          const selector = rule[1].trim().replace(/\s+/g, " ");
+          for (const decl of rule[2].split(";")) {
+            const colon = decl.indexOf(":");
+            if (colon < 1) continue;
+            out.set(
+              `${selector}|${decl.slice(0, colon).trim()}`,
+              decl.slice(colon + 1).trim(),
+            );
+          }
+        }
+      } else walk("content" in node ? node.content : node);
+    }
+  };
+  walk(parseFragment(html));
+  return out;
+}
+
+/** Node ids, and `selector|property` for style rules, that differ between two saves of one frame. */
+export function changedFrameTargets(before: string, after: string): string[] {
+  const targets: string[] = [];
+  for (const [before_, after_] of [
+    [elementSignatures(before), elementSignatures(after)],
+    [styleDeclarations(before), styleDeclarations(after)],
+  ]) {
+    for (const [key, value] of after_) {
+      if (before_.get(key) !== value) targets.push(key);
+    }
+    for (const key of before_.keys()) {
+      if (!after_.has(key)) targets.push(key);
+    }
+  }
+  return targets;
+}

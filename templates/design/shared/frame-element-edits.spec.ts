@@ -1,0 +1,16 @@
+import { describe, expect, it } from "vitest";
+
+import { changedFrameTargets } from "./frame-element-edits.js";
+
+describe("changedFrameTargets", () => {
+  it("lists the edited element and style rule but not an untouched sibling", () => {
+    const before =
+      '<style>.a{color:red}</style><p data-agent-native-node-id="a">Hi</p><p data-agent-native-node-id="b">Yo</p>';
+    const after =
+      '<style>.a{color:blue}</style><p data-agent-native-node-id="a">Hey</p><p data-agent-native-node-id="b">Yo</p>';
+    expect(changedFrameTargets(before, after).sort()).toEqual([
+      ".a|color",
+      "a",
+    ]);
+  });
+});

@@ -48,6 +48,7 @@ import {
 } from "../shared/source-workspace.js";
 import { getDb, schema } from "./db/index.js";
 import { failOnSourceInputError } from "./lib/fail-on-source-input-error.js";
+import { recordFrameElementEdits } from "./lib/frame-element-edits.js";
 import {
   LegacyEmailFrameTypeNotStoredError,
   writeWithLegacyEmailFrameTypes,
@@ -1025,6 +1026,12 @@ async function writeInlineSourceFileContent(
           ...(frameTypeData === undefined ? {} : { data: frameTypeData }),
         })
         .where(eq(schema.designs.id, args.designId));
+      await recordFrameElementEdits(tx, {
+        designId: args.designId,
+        frameId: args.file.id,
+        before: current.content,
+        after: authoritativeContent,
+      });
 
       return {
         content: authoritativeContent,

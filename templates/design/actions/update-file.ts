@@ -20,6 +20,7 @@ import {
 } from "../server/lib/content-operation-receipts.js";
 import { designChangeResource } from "../server/lib/design-change-resource.js";
 import { snapshotDesignBeforeAgentEdit } from "../server/lib/design-versions.js";
+import { recordFrameElementEdits } from "../server/lib/frame-element-edits.js";
 import {
   LegacyEmailFrameTypeNotStoredError,
   writeWithLegacyEmailFrameTypes,
@@ -493,6 +494,14 @@ export default defineAction({
             .update(schema.designs)
             .set({ updatedAt: now, ...(data === undefined ? {} : { data }) })
             .where(eq(schema.designs.id, file.designId));
+          if (previousContent !== null) {
+            await recordFrameElementEdits(tx, {
+              designId: file.designId,
+              frameId: id,
+              before: previousContent,
+              after: nextContent,
+            });
+          }
         };
         await lockDesignFilesTable(tx);
         for (let attempt = 0; attempt < 4; attempt += 1) {
