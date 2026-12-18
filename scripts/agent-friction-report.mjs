@@ -725,7 +725,7 @@ const DESIGN_FEEDBACK_REGEX_CASES = [
 // Complaints only: a request that names a style ("add a purple gradient",
 // "use the default fonts") is not friction.
 const GENERIC_VISUAL_DESIGN_RE =
-  /\bai[- ]?slop\b|\b(?:looks?|feels?|looking)\s+(?:so\s+|too\s+|really\s+|very\s+|pretty\s+|kind of\s+)?(?:generic|bland|boring|templated|cookie[- ]cutter|ai[- ]generated)\b|\b(?:ui|design|styling|visuals?|look|palette|colou?rs?|theme|layout|page|screen|app|dashboard|landing page)\s+(?:is|are|looks?|feels?)\s+(?:still\s+)?(?:so\s+|too\s+|really\s+|very\s+|pretty\s+)?(?:generic|bland|boring|templated|cookie[- ]cutter)\b|\blooks? like (?:every|any) other (?:app|site|saas|dashboard|ai)\b|\blooks? like (?:a |an )?(?:generic |stock |default )?(?:template|ai (?:made|built|generated) it|it was ai[- ]generated)\b|\b(?:generic|bland|templated|cookie[- ]cutter)[- ]looking\b|\b(?:still|stuck (?:on|with))\s+(?:the\s+)?(?:inter\b|default (?:gr[ae]y|fonts?|palette|theme|shadcn)|gr[ae]y (?:palette|theme|placeholder))|\b(?:no more\s+|not another\s+|stop (?:using |with )?(?:the |a )?)purple gradients?\b|\bpurple gradients? again\b/i;
+  /\bai[- ]?slop\b|\b(?:looks?|feels?|looking)\s+(?:so\s+|too\s+|really\s+|very\s+|pretty\s+|kind of\s+)?(?:generic|bland|boring|templated|cookie[- ]cutter|ai[- ]generated)\b|\b(?:ui|design|styling|visuals?|look|palette|colou?rs?|theme|layout|page|screen|app|dashboard|landing page)\s+(?:is|are|looks?|feels?)\s+(?:still\s+)?(?:so\s+|too\s+|really\s+|very\s+|pretty\s+)?(?:generic|bland|boring|templated|cookie[- ]cutter)\b|\blooks? like (?:every|any) other (?:app|site|saas|dashboard|ai)\b|\b(?:looks?|feels?) like (?:a |an )?(?:generic |stock |default )?(?:template(?![- ]?(?:literal|string|tag|param|parameter|argument|type|engine|file|method|function))|ai (?:made|built|generated) it|it was ai[- ]generated)\b|\b(?:this|it)(?:[\'’]s| is)\s+(?:so|really|very)\s+(?:generic|bland|boring|templated)\b|\b(?:generic|bland|templated|cookie[- ]cutter)[- ]looking\b|\b(?:still|stuck (?:on|with))\s+(?:the\s+)?(?:inter\b|default (?:gr[ae]y|fonts?|palette|theme|shadcn)|gr[ae]y (?:palette|theme|placeholder))|\b(?:no more\s+|not another\s+|stop (?:using |with )?(?:the |a )?)purple gradients?\b|\bpurple gradients? again\b/i;
 
 const GENERIC_VISUAL_DESIGN_REGEX_CASES = [
   [true, "This looks so generic."],
@@ -741,6 +741,8 @@ const GENERIC_VISUAL_DESIGN_REGEX_CASES = [
   [true, "It looks like a template."],
   [true, "The landing page looks AI-generated."],
   [true, "This looks like AI made it."],
+  [true, "This is so generic."],
+  [true, "The UI feels like a template."],
   [false, "Add a purple gradient to the hero."],
   [false, "Add another purple gradient to the footer."],
   [false, "Use the default fonts."],
@@ -750,6 +752,8 @@ const GENERIC_VISUAL_DESIGN_REGEX_CASES = [
   [false, "Add generic error handling."],
   [false, "Use the dashboard template as a starting point."],
   [false, "Generic types are too generic here."],
+  [false, "This looks like a template literal."],
+  [false, "It looks like a template string bug in the parser."],
 ];
 
 const PROMO_ARTWORK_READABILITY_RE =

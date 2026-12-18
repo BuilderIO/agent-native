@@ -1,7 +1,7 @@
 ===================================================================
 --- a/DESIGN.md
 +++ b/DESIGN.md
-@@ -1,38 +1,71 @@
+@@ -1,38 +1,72 @@
  # Visual Design Contract
  
 -Chat is a quiet, full-canvas conversation workbench. AgentKit owns the
@@ -79,8 +79,9 @@
 +real-time sync. **Chat and the agent rail are opt-in, not default.** Build the
 +product UI first. Add an `AgentSidebar`, a full-page chat route, or
 +`sendToAgentChat` handoffs only when the user asks for agent interaction — and
-+when you do, follow `agent-native-toolkit` and `frontend-design` → Agent
-+Surface And Page Boundaries so the surfaces are wired correctly.
++when you do, follow `agent-native-toolkit` → Agent Surface Contract and
++`frontend-design` → Coordinate the UI with the agent so the surfaces are wired
++correctly.
 +
  ## Guardrails
  
