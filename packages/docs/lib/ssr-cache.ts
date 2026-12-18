@@ -36,7 +36,7 @@ export function applyDocsSsrCacheKeyHeaders(
   // regardless of which URL reaches a cold edge first.
   if (
     options.pathname &&
-    /^\/(?:[a-z]{2}-[a-z]{2}\/)?(?:framework|docs\/(?:desktop|mods)|apps\/store\/[^/]+)$/i.test(
+    /^\/(?:[a-z]{2}-[a-z]{2}\/)?(?:framework|docs\/(?:desktop|mods)|apps\/(?:store|mods)\/[^/]+)$/i.test(
       normalizeDocsCachePathname(options.pathname),
     )
   ) {

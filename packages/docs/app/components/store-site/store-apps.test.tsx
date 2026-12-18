@@ -139,8 +139,11 @@ it.each([true, false])(
         enabled ? "/fr-fr/download/" : "/fr-fr/download/?preview=store",
       );
       expect(hrefs).toContain(
-        "/fr-fr/apps/?tab=mods&app=figcraft" +
-          (enabled ? "" : "&preview=store"),
+        "/fr-fr/apps/mods/?app=figcraft" + (enabled ? "" : "&preview=store"),
+      );
+      expect(hrefs).toContain(
+        "/fr-fr/apps/mods/figcraft-classic-tools/" +
+          (enabled ? "" : "?preview=store"),
       );
       expect(hrefs).toContain(fig.source);
       expect(

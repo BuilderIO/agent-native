@@ -4,15 +4,18 @@ import {
   agentNativeSocialImageUrl,
   withDefaultSocialImage,
 } from "../../seo";
+import { sitePathForLocale } from "../docs-locale";
+import { isModIndexable } from "./store-mod-details";
 import { modName, modSummary } from "./store-mods-copy";
-import { mods } from "./store-mods-data";
-import { modsHub } from "./store-pages";
+import { mods, type Mod } from "./store-mods-data";
+import { modsHub, modsHubPage, storeModPage } from "./store-pages";
 
 const { title, tagline, apps } = enUS.store;
 export function pageMeta(
   title: string,
   imageTitle = title,
   description: string = tagline,
+  screenshot?: { url: string; alt: string; width: number; height: number },
 ) {
   return withDefaultSocialImage(
     [
@@ -20,6 +23,17 @@ export function pageMeta(
       { name: "description", content: description },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
+      ...(screenshot
+        ? [
+            { property: "og:image", content: screenshot.url },
+            { property: "og:image:secure_url", content: screenshot.url },
+            { property: "og:image:alt", content: screenshot.alt },
+            { property: "og:image:width", content: String(screenshot.width) },
+            { property: "og:image:height", content: String(screenshot.height) },
+            { name: "twitter:image", content: screenshot.url },
+            { name: "twitter:image:alt", content: screenshot.alt },
+          ]
+        : []),
     ],
     agentNativeSocialImageUrl(imageTitle),
   );
@@ -47,13 +61,81 @@ export function markdownAlternate(path: string) {
   };
 }
 
-export function storeHubMeta(search: string, isMods: boolean, locale?: string) {
+export function storeHubMeta(
+  search: string,
+  isMods: boolean,
+  locale?: string,
+  messages: Pick<typeof enUS, "guides" | "store"> = enUS,
+) {
+  const hub = modsHubPage(messages);
   const params = new URLSearchParams(search);
   const tags = isMods
-    ? pageMeta(modsHub.title, enUS.guides.mods, modsHub.description)
+    ? pageMeta(hub.title, messages.guides.mods, hub.description)
     : storeAppsMeta(search);
   if (["q", "app", "category", "mod"].some((key) => params.has(key))) {
     return [...tags, { name: "robots", content: "noindex" }];
   }
   return isMods && !locale ? [...tags, markdownAlternate(modsHub.path)] : tags;
+}
+
+export function storeBreadcrumbs(items: [string, string][]) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map(([name, item], index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name,
+      item,
+    })),
+  };
+}
+
+export function storeModMeta(
+  mod: Mod,
+  locale: string | undefined,
+  enabled: boolean,
+  copy = enUS.store,
+) {
+  const { path, title, description, detail, name, app } = storeModPage(
+    mod,
+    copy,
+  );
+  const url = SITE_URL + sitePathForLocale(path, locale);
+  const image = SITE_URL + detail.screenshot;
+  const tags = pageMeta(title, name, description, {
+    url: image,
+    alt: copy.modImages[detail.key].after,
+    width: detail.width,
+    height: detail.height,
+  });
+  if (!enabled || !isModIndexable(mod)) {
+    return [...tags, { name: "robots", content: "noindex" }];
+  }
+  return [
+    ...tags,
+    ...(!locale ? [markdownAlternate(path)] : []),
+    {
+      "script:ld+json": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            name,
+            description,
+            url,
+            image,
+            screenshot: image,
+            softwareRequirements: app.name,
+          },
+          storeBreadcrumbs([
+            [
+              copy.seeAllMods,
+              SITE_URL + sitePathForLocale(modsHub.path, locale),
+            ],
+            [name, url],
+          ]),
+        ],
+      },
+    },
+  ];
 }

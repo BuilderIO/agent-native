@@ -16,6 +16,7 @@ import {
   mods,
   modsForApp,
 } from "./store-mods-data";
+import { modHref, modsHub } from "./store-pages";
 import { MacDownload } from "./store-parts";
 import { Rail } from "./store-rail";
 import { useStorePath } from "./store-site-flag";
@@ -59,7 +60,7 @@ export function ModRail({ list = featuredMods }: { list?: readonly Mod[] }) {
         return image ? (
           <FeatureCard
             key={mod.id}
-            to={path("/apps", "?tab=mods&mod=" + mod.id)}
+            to={modHref(path, mod)}
             art={mod.app}
             name={copy.name(mod.id)}
             summary={copy.summary(mod.id)}
@@ -82,7 +83,7 @@ export function ModRows({ list }: { list: readonly Mod[] }) {
         <Link
           data-an-prefetch="viewport"
           key={mod.id}
-          to={path("/apps", "?tab=mods&mod=" + mod.id)}
+          to={modHref(path, mod)}
           className="flex min-w-0 items-center gap-3 rounded-xl p-2.5 text-[var(--b-text-primary)] no-underline hover:bg-[var(--b-bg-raised)] hover:no-underline"
         >
           <img
@@ -263,7 +264,7 @@ export function StoreMods({ appId }: { appId: string }) {
       <h3 className="m-0 text-xl font-medium tracking-tight">
         <Link
           data-an-prefetch="viewport"
-          to={storePath("/apps", "?tab=mods&app=" + appId)}
+          to={storePath(modsHub.path, "?app=" + appId)}
           className="inline-flex items-center gap-2.5 text-[var(--b-text-primary)] no-underline hover:no-underline"
         >
           {t("guides.mods")} <IconArrowRight size={18} aria-hidden />
