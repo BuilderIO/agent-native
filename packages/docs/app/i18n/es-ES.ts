@@ -154,6 +154,57 @@ const esES = {
       "Pulsa ⌘S, elige una carpeta y confirma con Guardar. Si cancelas, vuelve a pulsar ⌘S. Cierra el archivo y comprueba el dibujo con File → Open.",
   },
   store: {
+    modSummaries: {
+      "excalidraw-code-window":
+        "Resalta la sintaxis de fragmentos de código en un dibujo de Excalidraw.",
+      "super-productivity-focus3":
+        "Fija tres prioridades para hoy. Las tareas urgentes siguen visibles al plegar el resto.",
+      "squoosh-batch-compression":
+        "Compara tamaños y descarga cada JPEG comprimido por separado.",
+      "opencode-review":
+        "Marca un archivo como revisado y salta a la siguiente diferencia.",
+      "figcraft-classic-tools":
+        "Fija las herramientas arriba, con las capas a la izquierda y el diseño a la derecha.",
+      "photocraft-history-wipe":
+        "Arrastra el separador para comparar el lienzo con una versión fijada en el historial.",
+      "pdfcraft-compare-ocr":
+        "Compara el texto incrustado con un nuevo escaneo y elige qué áreas sustituir.",
+      "hyperframes-linked-narration":
+        "Escucha una nueva toma y sustituye el subtítulo y el audio a la vez.",
+    },
+    modImages: {
+      figcraft: {
+        before: "Barra de herramientas flotante bajo la capa seleccionada",
+        after:
+          "La misma capa seleccionada con la barra de herramientas fija arriba",
+      },
+      pdfcraft: {
+        before: "Se omite la factura escaneada porque el PDF ya contiene texto",
+        after: "Solo se ha marcado la zona seleccionada para sustituirla",
+      },
+      hyperframes: {
+        before: "Nueva toma lista para comparar con el subtítulo original",
+        after: "Subtítulo y grabación actualizados con la opción de deshacer",
+      },
+    },
+    modDetail: {
+      narrationExample:
+        "El detalle muestra el panel Narration por separado, con subtítulos de ejemplo y audio simulado.",
+      before: "Antes",
+      after: "Después",
+      figcraft:
+        "Elige «Classic UI» en «View → Panels». Selecciona una capa a la izquierda y ajusta su relleno a la derecha. Vuelve a la interfaz anterior desde el mismo menú sin mover nada en el lienzo.",
+      pdfcraft:
+        "En «Scan & OCR», activa «Compare embedded text» y ejecuta el reconocimiento de texto. Coteja cada zona resaltada con el contenido de la página. Por ejemplo, conserva el número de factura original y corrige solo el total que se haya leído mal.",
+      hyperframes:
+        "En «Narration», selecciona un subtítulo, edita la línea y elige una grabación. Escucha ambas tomas y comprueba que la nueva termine antes de la siguiente entrada. Aplica el cambio para actualizar el texto y el audio a la vez.",
+      alternative:
+        "{{app}}, una alternativa gratuita y de código abierto a {{product}}",
+      toolbarDiscussion:
+        "Por qué los usuarios de Figma piden una barra de herramientas en la parte superior",
+      customize:
+        "En Agent-Native, haz clic en «Get» para iniciar la instalación. Después, dile a tu agente qué quieres cambiar.",
+    },
     storeName: "Tienda",
     discover: "Descubrir",
     appsAndMods: "Apps y mods",

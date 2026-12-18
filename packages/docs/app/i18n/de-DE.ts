@@ -154,6 +154,59 @@ const deDE = {
       "Drücke ⌘S, wähle einen Ordner und bestätige mit Speichern. Nach einem Abbruch drücke erneut ⌘S. Schließe die Datei und prüfe deine Zeichnung über File → Open.",
   },
   store: {
+    modSummaries: {
+      "excalidraw-code-window":
+        "Hebe die Syntax von Codebeispielen in einer Excalidraw-Skizze farbig hervor.",
+      "super-productivity-focus3":
+        "Hefte drei Prioritäten für heute an. Dringende Aufgaben bleiben beim Einklappen sichtbar.",
+      "squoosh-batch-compression":
+        "Vergleiche Dateigrößen und lade jedes komprimierte JPEG einzeln herunter.",
+      "opencode-review":
+        "Markiere eine Datei als geprüft und wechsle zur nächsten Änderung.",
+      "figcraft-classic-tools":
+        "Docke die Werkzeuge oben an, mit den Ebenen links und den Designoptionen rechts.",
+      "photocraft-history-wipe":
+        "Ziehe die Trennlinie, um die Arbeitsfläche mit einem angehefteten Stand im Verlauf zu vergleichen.",
+      "pdfcraft-compare-ocr":
+        "Vergleiche den eingebetteten Text mit einem neuen Scan und wähle aus, welche Bereiche du ersetzen möchtest.",
+      "hyperframes-linked-narration":
+        "Hör dir eine neue Aufnahme an und ersetze Untertitel und Ton in einem Schritt.",
+    },
+    modImages: {
+      figcraft: {
+        before: "Schwebende Werkzeugleiste unter der ausgewählten Ebene",
+        after: "Dieselbe Ebene mit oben angedockter Werkzeugleiste",
+      },
+      pdfcraft: {
+        before:
+          "Die gescannte Rechnung wird übersprungen, weil das PDF bereits Text enthält",
+        after: "Nur der ausgewählte Bereich ist zum Ersetzen markiert",
+      },
+      hyperframes: {
+        before:
+          "Eine neue Aufnahme zum Vergleich mit dem bisherigen Untertitel",
+        after:
+          "Geänderter Untertitel und neue Aufnahme mit der Option „Rückgängig“",
+      },
+    },
+    modDetail: {
+      narrationExample:
+        "Die Nahaufnahme zeigt das separate Narration-Bedienfeld mit Beispieluntertiteln und simuliertem Ton.",
+      before: "Vorher",
+      after: "Nachher",
+      figcraft:
+        "Wähle unter „View → Panels“ die Option „Classic UI“. Wähle links eine Ebene aus und passe rechts ihre Füllung an. Über dasselbe Menü wechselst du zurück, ohne dass sich auf der Arbeitsfläche etwas verschiebt.",
+      pdfcraft:
+        "Aktiviere in „Scan & OCR“ die Option „Compare embedded text“ und starte die Texterkennung. Vergleiche jeden markierten Bereich mit dem Original auf der Seite. Behalte zum Beispiel die ursprüngliche Rechnungsnummer bei und korrigiere nur den falsch erkannten Gesamtbetrag.",
+      hyperframes:
+        "Wähle in „Narration“ einen Untertitel aus, bearbeite die Zeile und wähle eine Aufnahme. Hör dir beide Aufnahmen an und prüfe, ob die neue vor dem nächsten Einsatz endet. Übernimm die Änderung, um Text und Ton zusammen zu aktualisieren.",
+      alternative:
+        "{{app}}, eine kostenlose Open-Source-Alternative zu {{product}}",
+      toolbarDiscussion:
+        "Warum sich Figma-Nutzer eine Werkzeugleiste am oberen Rand wünschen",
+      customize:
+        "Klicke in Agent-Native einmal auf „Get“, um die Installation zu starten. Sag deinem Agenten anschließend, was du ändern möchtest.",
+    },
     storeName: "Store",
     discover: "Entdecken",
     appsAndMods: "Apps und Mods",

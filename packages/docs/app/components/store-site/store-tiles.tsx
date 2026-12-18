@@ -54,6 +54,7 @@ export function FeatureCard({
   name,
   summary,
   image,
+  closeUp,
   badge,
   action,
 }: {
@@ -62,6 +63,7 @@ export function FeatureCard({
   name: string;
   summary: string;
   image: string;
+  closeUp?: ReactNode;
   badge?: ReactNode;
   action: string;
 }) {
@@ -71,9 +73,14 @@ export function FeatureCard({
       to={to}
       className={`group @container block h-full overflow-hidden rounded-2xl bg-linear-to-br no-underline hover:no-underline ${tones[art] ?? "from-[#dedcff] to-[#aca5fa] text-[#242052]"}`}
     >
-      <div className="flex h-full min-h-[215px] items-center justify-between gap-[3cqw] p-[5cqw] @min-[470px]:min-h-[255px]">
-        <div className="flex w-[44%] min-w-min flex-col items-start gap-3">
-          <h3 className="m-0 text-[clamp(14px,5.5cqw,32px)] font-bold leading-[1.08] tracking-[-0.035em] break-normal hyphens-none">
+      <div
+        className={`flex h-full min-h-[215px] items-center justify-between gap-[3cqw] p-[5cqw] @min-[470px]:min-h-[255px] ${closeUp ? "@max-[500px]:flex-col-reverse @max-[500px]:gap-5" : ""}`}
+      >
+        <div
+          className={`flex w-[44%] min-w-min flex-col items-start gap-3 ${closeUp ? "@max-[500px]:w-full" : ""}`}
+        >
+          <h3 className="m-0 flex items-center gap-3 text-[clamp(14px,5.5cqw,32px)] font-bold leading-[1.08] tracking-[-0.035em] break-normal hyphens-none">
+            {closeUp && badge}
             {name}
           </h3>
           <p className="m-0 text-[clamp(13px,3cqw,16px)] leading-snug">
@@ -83,15 +90,21 @@ export function FeatureCard({
             {action}
           </span>
         </div>
-        <div className="relative w-[53%] min-w-0 motion-safe:transition-transform motion-safe:group-hover:scale-[1.025]">
-          <img
-            src={image}
-            loading="lazy"
-            decoding="async"
-            alt=""
-            className="mx-auto block max-h-[40cqw] max-w-full rounded-lg shadow-xl"
-          />
-          {badge && <div className="absolute -bottom-3 -start-2">{badge}</div>}
+        <div
+          className={`relative w-[53%] min-w-0 motion-safe:transition-transform motion-safe:group-hover:scale-[1.025] ${closeUp ? "@max-[500px]:w-full" : ""}`}
+        >
+          {closeUp ?? (
+            <img
+              src={image}
+              loading="lazy"
+              decoding="async"
+              alt=""
+              className="mx-auto block max-h-[40cqw] max-w-full rounded-lg shadow-xl"
+            />
+          )}
+          {!closeUp && badge && (
+            <div className="absolute -bottom-3 -start-2">{badge}</div>
+          )}
         </div>
       </div>
     </Link>

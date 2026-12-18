@@ -35,7 +35,8 @@ export type Mod = (typeof mods)[number];
 export type ModAppId = Mod["app"];
 
 export function modImage(mod: Mod) {
-  if (mod.id === "appflowy-assistant") return undefined;
+  if (mod.id === "appflowy-assistant" || mod.id === "photocraft-history-wipe")
+    return undefined;
   const extension =
     mod.id === "last-project" || mod.id === "posthog-dense" ? "svg" : "webp";
   return "/store-preview/mods/" + mod.id + "." + extension;
@@ -47,9 +48,13 @@ export const featuredMods = [
   "excalidraw-code-window",
   "simple-sidebar",
   "browser-element-picker",
-  "photocraft-history-wipe",
   "mail-priority-inbox",
   "calendar-conflict-preview",
+  "pdfcraft-compare-ocr",
+  "hyperframes-linked-narration",
+  "super-productivity-focus3",
+  "squoosh-batch-compression",
+  "opencode-review",
 ].flatMap((id) => mods.find((mod) => mod.id === id) ?? []);
 // Apps that have at least one mod, in catalog order.
 export const modAppIds = [...new Set(mods.map((mod) => mod.app))];

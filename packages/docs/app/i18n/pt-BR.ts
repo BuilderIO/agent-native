@@ -152,6 +152,57 @@ const ptBR = {
       "Pressione ⌘S, escolha uma pasta e confirme em Salvar. Se cancelar, pressione ⌘S de novo. Feche o arquivo e confira o desenho em File → Open.",
   },
   store: {
+    modSummaries: {
+      "excalidraw-code-window":
+        "Realce a sintaxe de trechos de código em um desenho do Excalidraw.",
+      "super-productivity-focus3":
+        "Fixe três prioridades para hoje. As tarefas urgentes continuam visíveis ao recolher as demais.",
+      "squoosh-batch-compression":
+        "Compare os tamanhos dos arquivos e baixe cada JPEG compactado separadamente.",
+      "opencode-review":
+        "Marque um arquivo como revisado e pule para a próxima diferença.",
+      "figcraft-classic-tools":
+        "Fixe as ferramentas no topo, com as camadas à esquerda e as opções de design à direita.",
+      "photocraft-history-wipe":
+        "Arraste a divisória para comparar a tela com uma versão fixada no histórico.",
+      "pdfcraft-compare-ocr":
+        "Compare o texto incorporado com uma nova digitalização e escolha quais áreas substituir.",
+      "hyperframes-linked-narration":
+        "Ouça uma nova gravação e substitua a legenda e o áudio de uma só vez.",
+    },
+    modImages: {
+      figcraft: {
+        before: "Barra de ferramentas flutuante abaixo da camada selecionada",
+        after:
+          "A mesma camada selecionada com a barra de ferramentas fixa no topo",
+      },
+      pdfcraft: {
+        before: "Fatura digitalizada ignorada porque o PDF já contém texto",
+        after: "Apenas a área selecionada está marcada para substituição",
+      },
+      hyperframes: {
+        before: "Nova gravação pronta para comparar com a legenda original",
+        after: "Legenda e gravação atualizadas com a opção de desfazer",
+      },
+    },
+    modDetail: {
+      narrationExample:
+        "O detalhe mostra o painel Narration isolado, com legendas de exemplo e áudio simulado.",
+      before: "Antes",
+      after: "Depois",
+      figcraft:
+        "Em “View → Panels”, escolha “Classic UI”. Selecione uma camada à esquerda e ajuste o preenchimento à direita. Volte à interface anterior pelo mesmo menu sem tirar nada do lugar na tela de desenho.",
+      pdfcraft:
+        "Em “Scan & OCR”, ative “Compare embedded text” e execute o OCR. Compare cada área destacada com o conteúdo da página. Por exemplo, mantenha o número original da fatura e corrija apenas o valor total que foi lido incorretamente.",
+      hyperframes:
+        "Em “Narration”, selecione uma legenda, edite a linha e escolha uma gravação. Ouça as duas gravações e confira se a nova termina antes da próxima deixa. Aplique a alteração para atualizar o texto e o áudio ao mesmo tempo.",
+      alternative:
+        "{{app}}, uma alternativa gratuita e de código aberto ao {{product}}",
+      toolbarDiscussion:
+        "Por que usuários do Figma pediram uma barra de ferramentas no topo",
+      customize:
+        "No Agent-Native, clique uma vez em “Get” para iniciar a instalação. Depois, diga ao agente o que você quer mudar.",
+    },
     storeName: "Loja",
     discover: "Descobrir",
     appsAndMods: "Apps e mods",
