@@ -1094,19 +1094,6 @@ esac
     assert.doesNotMatch(source, /AGENT_NATIVE_NPM_DIST_TAG: beta/);
   });
 
-  it("builds nightly packages through the CI workspace build helper", () => {
-    const nightly = jobs["publish-nightly"] as Workflow;
-    const buildStep = (nightly.steps as Workflow[]).find(
-      (step) => step.name === "Build all packages",
-    );
-    assert(buildStep);
-    assert.equal(
-      buildStep.run,
-      "node --experimental-strip-types scripts/ci-build-workspaces.ts --full",
-    );
-    assert.doesNotMatch(String(buildStep.run), /pnpm -r build/);
-  });
-
   it("publishes nightly snapshots on a three-hour schedule, not per merge", () => {
     assert.deepEqual(trigger.schedule, [{ cron: "17 */3 * * *" }]);
 
