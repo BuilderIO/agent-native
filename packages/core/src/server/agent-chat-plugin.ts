@@ -4833,6 +4833,9 @@ export function createAgentChatPlugin(
                     actor,
                     ...(receiptMessage ? { message: receiptMessage } : {}),
                     ...(hashInput ? { hashInput } : {}),
+                    ...(details.queuedMessageId
+                      ? { messageIsQueueProjection: true }
+                      : {}),
                   });
                 },
               },
