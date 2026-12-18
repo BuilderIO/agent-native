@@ -44,7 +44,11 @@ export function livePatchesFor({
 }): LivePatch[] {
   const patches: LivePatch[] = [];
   for (const change of changes) {
-    if (!isAnchored(change) || NON_CSS_PROPERTIES.has(change.property))
+    if (
+      !isAnchored(change) ||
+      change.inherited ||
+      NON_CSS_PROPERTIES.has(change.property)
+    )
       continue;
     if (!framesOnPage.has(change.frameId)) continue;
     const elements = elementsByFrame[change.frameId] ?? {};

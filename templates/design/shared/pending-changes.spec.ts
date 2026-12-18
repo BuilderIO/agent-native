@@ -105,6 +105,9 @@ describe("diffFrameAgainstCapture", () => {
     );
     expect(summary(changes)).toEqual([["b", "text", "One", "Uno"]]);
     expect(changes[0]?.anchor).toEqual(at(1));
+    expect(changes[0]?.inherited).toBe(true);
+    expect(changeLanded(changes[0]!, baseline.html, withoutB)).toBe(false);
+    expect(reapplyChange(baseline.html, changes[0]!, withoutB)).toBeNull();
   });
 
   it("still lists an edit with no anchored ancestor, without an anchor", () => {
