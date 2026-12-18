@@ -3499,7 +3499,7 @@ const frFR = {
     appsTitle:
       "Toute une boutique d’applis gratuites et personnalisables à l’infini.",
     appsBody:
-      "Triez vos e-mails, planifiez votre semaine, codez ou esquissez une maquette.",
+      "Esquissez une maquette, retouchez des photos, codez ou naviguez sur le Web.",
     subscriptionTitle: "Utilisez votre abonnement actuel",
     subscriptionBody:
       "Utilisez votre abonnement ChatGPT avec Codex ou Claude avec Claude Code. Agent-Native fonctionne aussi avec Antigravity, Muse Code, Cursor, OpenCode et bien d’autres.",

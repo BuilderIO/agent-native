@@ -3407,7 +3407,7 @@ const koKR = {
     use: "사용하기",
     appsTitle: "마음껏 맞춤 설정할 수 있는 무료 앱으로 가득한 스토어.",
     appsBody:
-      "메일을 정리하고 주간 계획을 세우거나 코드를 작성하고 디자인을 스케치하세요.",
+      "디자인을 스케치하고, 사진을 편집하고, 코드를 작성하거나 웹을 탐색하세요.",
     subscriptionTitle: "기존 구독을 그대로 사용하세요",
     subscriptionBody:
       "ChatGPT 구독으로 Codex를, Claude 구독으로 Claude Code를 사용할 수 있습니다. Agent-Native는 Antigravity, Muse Code, Cursor, OpenCode 등도 지원합니다.",

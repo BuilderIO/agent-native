@@ -3433,7 +3433,7 @@ const jaJP = {
     prompt: "頼む",
     use: "使う",
     appsTitle: "自由自在にカスタマイズできる無料アプリがそろうストア。",
-    appsBody: "メールの整理から週の計画、コーディング、デザインの下書きまで。",
+    appsBody: "デザインの下書きから写真編集、コーディング、ウェブ閲覧まで。",
     subscriptionTitle: "今のサブスクリプションをそのまま使う",
     subscriptionBody:
       "ChatGPT のプランで Codex を、Claude のプランで Claude Code を使えます。Agent-Native は Antigravity、Muse Code、Cursor、OpenCode などにも対応しています。",

@@ -107,7 +107,7 @@ it("finds the four public Agent-Native apps in Store search", () => {
     paths('a[href^="/apps/"]:not([href^="/apps/store/"]):not([role="tab"])'),
   ).toEqual([
     ...selections.map((link) => link.pathname),
-    "/apps/alternatives/",
+    // oracle-change(packages/docs/app/components/store-site/store-catalog.test.tsx): the alternatives hub now lives in the shared footer.
     "/apps/clips/",
     "/apps/design/",
   ]);

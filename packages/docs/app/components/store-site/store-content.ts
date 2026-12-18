@@ -654,9 +654,9 @@ export const apps: App[] = [
 // Pixel size of each screenshot under /store-preview/apps, in order: the first
 // is {id}.webp, the rest {id}-2.webp and so on, so every image can reserve its
 // space before it loads. Apps without an entry have no screenshot.
-const shotSizes: Partial<
-  Record<string, readonly (readonly [number, number])[]>
-> = {
+// Replaced images keep their public paths. A content revision refreshes CDN and browser caches.
+type Shot = readonly [width: number, height: number, revision?: string];
+const shotSizes: Partial<Record<string, readonly Shot[]>> = {
   anicraft: [
     [1600, 940],
     [1600, 940],
@@ -772,7 +772,7 @@ const shotSizes: Partial<
     [2020, 1380],
     [888, 555],
   ],
-  lapce: [[1280, 800]],
+  lapce: [[2176, 1482]],
   lightcraft: [
     [3200, 2000],
     [3200, 2000],
@@ -816,16 +816,15 @@ const shotSizes: Partial<
     [1440, 900],
     [1440, 900],
   ],
-  "open-webui": [[960, 540]],
-  openclaw: [[2176, 1360]],
+  "open-webui": [[2176, 1360]],
+  openclaw: [[2176, 1360, "8bd6b863db1b"]],
   opencode: [
     [2880, 1800],
     [2880, 1800],
   ],
   opendaw: [
-    [1600, 1000],
-    [1600, 1000],
-    [1600, 1000],
+    [2176, 1360],
+    [2176, 1360],
   ],
   openpencil: [
     [1600, 1039],
@@ -855,8 +854,8 @@ const shotSizes: Partial<
   posthog: [[1644, 1164]],
   readest: [[1440, 930]],
   rustyfiles: [
-    [1280, 800],
-    [1440, 900],
+    [2176, 1360],
+    [2176, 1360],
   ],
   sculta: [
     [1272, 644],
@@ -910,7 +909,7 @@ const shotSizes: Partial<
   worldmonitor: [[2880, 1800]],
   zed: [[1700, 1067]],
   zen: [
-    [2176, 1360],
+    [2176, 1360, "e75162ffd283"],
     [1280, 859],
     [1280, 859],
   ],
@@ -919,8 +918,8 @@ const shotSizes: Partial<
 export type Screenshot = { src: string; width: number; height: number };
 
 export function appScreenshots(app: App): Screenshot[] {
-  return (shotSizes[app.id] ?? []).map(([width, height], index) => ({
-    src: `/store-preview/apps/${app.id}${index ? "-" + (index + 1) : ""}.webp`,
+  return (shotSizes[app.id] ?? []).map(([width, height, revision], index) => ({
+    src: `/store-preview/apps/${app.id}${index ? "-" + (index + 1) : ""}.webp${revision ? "?v=" + revision : ""}`,
     width,
     height,
   }));
@@ -1026,7 +1025,13 @@ export function groupForApp(app: App) {
     "creative"
   );
 }
-const compactOnly = new Set(["musescore", "syncthing", "helio", "clips"]);
+const compactOnly = new Set([
+  "musescore",
+  "syncthing",
+  "helio",
+  "clips",
+  "storybook",
+]);
 export function canPromote(appId: string) {
   return !compactOnly.has(appId);
 }
@@ -1042,14 +1047,20 @@ export function eligibleApp(app: App) {
 }
 export const homeRows = appsById([
   "zen",
-  "t3",
-  "zed",
-  "appflowy",
-  "open-webui",
+  "openpencil",
   "ghostty",
-  "mail",
-  "super-productivity",
+  "zed",
+  "comfyui",
+  "filmcraft",
+  "t3",
+  "appflowy",
+  "squoosh",
+  "opencode",
+  "immich",
+  "posthog",
   "dbeaver",
+  "drawdb",
+  "brave",
 ]);
 
 const craft = (app: App) => app.id.endsWith("craft");

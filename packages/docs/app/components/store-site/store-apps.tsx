@@ -8,10 +8,7 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
 
 import { GridInner, PageSection } from "../website-redesign/page-grid";
-import {
-  alternativesForApp,
-  alternativesPath,
-} from "./store-alternatives-data";
+import { alternativesForApp } from "./store-alternatives-data";
 import {
   type App,
   appGroups,
@@ -224,14 +221,6 @@ export function StoreApps() {
               <p className={muted}>
                 {tab === "mods" ? t("store.modsDescription") : t("store.intro")}
               </p>
-              {tab !== "mods" && (
-                <Link
-                  className="inline-block mt-2 text-sm underline underline-offset-4"
-                  to={storePath(alternativesPath)}
-                >
-                  {t("alternatives.hub")}
-                </Link>
-              )}
             </div>
             <div className="flex min-w-0 flex-col items-start gap-3">
               <label className="flex w-full items-center gap-3 rounded-lg border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] px-4 py-3 focus-within:ring-2">
