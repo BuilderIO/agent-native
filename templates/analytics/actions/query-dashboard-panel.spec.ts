@@ -268,6 +268,10 @@ describe("query-dashboard-panel", () => {
 
     await expect(
       queryDashboardPanel.run({ source: "bigquery", query: "SELECT 1" }),
-    ).rejects.toMatchObject({ errorCode: "query_timed_out", statusCode: 504 });
+    ).rejects.toMatchObject({
+      errorCode: "query_timed_out",
+      message: "BigQuery query timed out",
+      statusCode: 504,
+    });
   });
 });
