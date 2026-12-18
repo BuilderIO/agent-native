@@ -49,7 +49,7 @@ function showSection(reduced = false) {
   );
 }
 
-// oracle-change(packages/docs/app/components/store-site/mod-cli-section.test.tsx): each terminal example now searches for the same mod as the skill.
+// oracle-change(packages/docs/app/components/store-site/mod-cli-section.test.tsx): the published CLI and newer versions both support find.
 it("copies executable lines without shell prompts and separately copies the skill command", async () => {
   const clipboard = vi
     .mocked(copyText)
@@ -64,7 +64,7 @@ it("copies executable lines without shell prompts and separately copies the skil
   await waitFor(() =>
     expect(screen.getByRole("status").textContent).toContain("Copied"),
   );
-  expect(clipboard).toHaveBeenCalledWith('npx an-mod search "paste table"');
+  expect(clipboard).toHaveBeenCalledWith('npx an-mod find "paste table"');
   fireEvent.click(screen.getByRole("button", { name: "Copy prompt" }));
   await waitFor(() =>
     expect(screen.getByRole("status").textContent).toContain("Copy failed"),
@@ -93,23 +93,21 @@ it("rotates only while visible and stops for hover, focus and copy", async () =>
   const section = screen.getByRole("region");
   fireEvent.mouseEnter(section);
   await tick();
-  expect(activeExample()).toContain('npx an-mod search "paste table"');
+  expect(activeExample()).toContain('npx an-mod find "paste table"');
   fireEvent.focus(button("Copy code"));
   fireEvent.mouseLeave(section);
   await tick();
-  expect(activeExample()).toContain('npx an-mod search "paste table"');
+  expect(activeExample()).toContain('npx an-mod find "paste table"');
   fireEvent.blur(button("Copy code"));
   await tick();
-  expect(activeExample()).toContain('npx an-mod search "vertical tabs"');
+  expect(activeExample()).toContain('npx an-mod find "vertical tabs"');
   await tick(8000);
   fireEvent.click(button("Copy code"));
   await tick(2000);
-  expect(activeExample()).toContain('npx an-mod search "vertical tabs"');
-  expect(copyText).toHaveBeenLastCalledWith(
-    'npx an-mod search "vertical tabs"',
-  );
+  expect(activeExample()).toContain('npx an-mod find "vertical tabs"');
+  expect(copyText).toHaveBeenLastCalledWith('npx an-mod find "vertical tabs"');
   await tick(7000);
-  expect(activeExample()).toContain('npx an-mod search "compare syntax"');
+  expect(activeExample()).toContain('npx an-mod find "compare syntax"');
 });
 
 it("keeps the quickstart still with reduced motion and exposes only copy buttons", async () => {
@@ -118,7 +116,7 @@ it("keeps the quickstart still with reduced motion and exposes only copy buttons
   showSection(true);
   await tick(20);
   await tick(27000);
-  expect(activeExample()).toContain('npx an-mod search "paste table"');
+  expect(activeExample()).toContain('npx an-mod find "paste table"');
   expect(screen.getAllByRole("button")).toEqual([
     button("Copy code"),
     button("Copy prompt"),
@@ -146,14 +144,12 @@ it("pairs each catalog entry with a query for the installed skill", async () => 
     ["excalidraw", "excalidraw-paste-table", "Paste table"],
   ] as const) {
     await tick();
-    expect(activeExample()).toContain(
-      `npx an-mod search "${mod.toLowerCase()}"`,
-    );
+    expect(activeExample()).toContain(`npx an-mod find "${mod.toLowerCase()}"`);
     fireEvent.click(button("Copy code"));
     const listing = catalog.mods.find((entry) => entry.id === id);
     expect(listing).toMatchObject({ app: repo, title: mod });
     const text = vi.mocked(copyText).mock.lastCall?.[0];
-    expect(text).toBe(`npx an-mod search "${mod.toLowerCase()}"`);
+    expect(text).toBe(`npx an-mod find "${mod.toLowerCase()}"`);
     expect(text).not.toContain("--repo");
     fireEvent.click(button("Copy prompt"));
     const skill = `/an-mod-search ${mod.toLowerCase()}`;
