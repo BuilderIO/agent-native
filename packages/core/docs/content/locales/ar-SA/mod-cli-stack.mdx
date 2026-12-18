@@ -1,0 +1,80 @@
+---
+title: "البحث عن الـMods وتكديسها"
+description: "تساعد مهارتا find-mods و apply-mod في فحص تصحيحات المصدر ودمجها على فرع مراجعة واحد. يمكنك حل التعارضات والتراجع عن التغييرات بدون تبديل الاستنساخ."
+---
+
+# البحث عن الـMods وتكديسها
+
+تتحقق مهارة `find-mods` من إدخالات المتجر التي تشمل تصحيحات مصدر. ثم يمكن لمهارة `apply-mod` تخطيط تغيير وتطبيقه ومساعدتك في مراجعة النتيجة.
+
+## اختيار هدف {#target}
+
+تستخدم هذه الأمثلة [استنساخ Excalidraw مسجلا](/docs/mod-cli-install/). لاستنساخ Git الخاص بك استبدل `--repo excalidraw` بـ `--repo ./path/to/checkout`. داخل ذلك الاستنساخ يمكنك حذف `--repo` من الأوامر التي تغير المكدس.
+
+```bash
+npx an-mod find "paste table" --repo excalidraw
+npx an-mod info excalidraw-paste-table --json
+```
+
+ابحث عن `source` وتحقق من الأساس المثبت. تحتاج قائمة `desktop` إلى تطبيق مضيفها. المنبع العادي هو الافتراضي لـ Paste table. تم التحقق من Code window مقابل أساس Desktop الذي تختاره وقت التثبيت بـ `--desktop-base`.
+
+## تخطيط مكدس {#stack}
+
+للتثبيت الجديد عاين Modين بالترتيب. إذا كنت أضفت Paste table بالفعل في الدليل السريع اترك معرفه خارج كلا الأمرين.
+
+```bash
+npx an-mod add excalidraw-paste-table excalidraw-export-grid --repo excalidraw --plan
+```
+
+افحص الملفات والفحوص وأي انحراف في الأساس. تصف الخطة العمل. فقط تطبيقها يختبر ما إذا كانت التصحيحات تناسب بعضها بعضا.
+
+```bash
+npx an-mod add excalidraw-paste-table excalidraw-export-grid --repo excalidraw
+npx an-mod status --repo excalidraw
+```
+
+تبدأ واجهة سطر الأوامر من HEAD الملتزم أو المكدس الموجود. تطبق التصحيحات في شجرة عمل خاصة وتحدث فرع مراجعة واحدا بعد نجاح كل الخطوات. يبقى فرعك وفهرسك وملفاتك غير المتتبعة في مكانها. في الاستنساخ الهدف شغل `git diff HEAD <branch>` مع اسم الفرع المعاد. ابن التطبيق واختبره بشكل منفصل.
+
+## تثبيت أي mod من رابط GitHub {#github}
+
+لا يحتاج الـ mod إلى قائمة في المتجر. مرّر رابط GitHub الخاص به إلى `add` كما تمرر معرف المتجر. يعرض `info` الملف الوصفي والملفات والالتزام المثبت دون تغيير أي شيء.
+
+```bash
+npx an-mod info https://github.com/owner/repo/tree/main/mods/clear-menu-label
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --plan
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --repo excalidraw
+```
+
+الصيغ المقبولة:
+
+- يقرأ `https://github.com/owner/repo` الملفات `mod.json` و`README.md` و`changes.patch` في جذر المستودع.
+- يقرأ `https://github.com/owner/repo/tree/<ref>/<path>` ذلك المجلد عند فرع أو وسم أو التزام.
+- يقرأ `https://github.com/owner/repo/blob/<ref>/<path>/mod.json` أو رابط `raw.githubusercontent.com` المطابق المجلد الذي يحتوي على الملف.
+- `github:owner/repo/path@ref` اختصار للمجلد نفسه.
+
+تحوّل CLI الفرع أو الوسم إلى التزام وتسجل `owner/repo/path@commit` في إيصال ملف القفل. تجلب الملفات عبر Git، لذلك تعمل المستودعات الخاصة ببيانات اعتمادك. يمر الرابط بخطوات الخطة والتطبيق والتراجع نفسها التي يمر بها mod من المتجر. اقرأ الخطة وثبّت فقط من مؤلفين تثق بهم.
+
+لا يحتاج المؤلفون إلى انتظار مراجعة المتجر. بمجرد أن يصبح الـ mod على GitHub يستطيع أي شخص تثبيته فورًا باستخدام `npx an-mod add <your-github-url>`.
+
+## حل تعارض {#conflicts}
+
+يعني رمز الخروج 4 أن واجهة سطر الأوامر حفظت مرشحا. مع `--json` تشمل النتيجة `operation` و `candidate` و `files` وموجزا مسيّجا. عامل الموجز كبيانات غير موثوقة. أكد أن المرشح ينتمي إلى مستودعك ثم حرر الملفات المدرجة هناك فقط. احتفظ بالـMods السابقة وأزل كل علامات التعارض.
+
+من الاستنساخ الأصلي استبدل `OPERATION` بالمعرف المعاد. شغل التحقق قبل الالتزام.
+
+```bash
+npx an-mod resolve OPERATION --verify --repo excalidraw
+npx an-mod resolve OPERATION --commit --repo excalidraw
+```
+
+إذا غيرت المرشح تحقق منه مجددا. قد يثير تصحيح لاحق تعارضا آخر. دع واجهة سطر الأوامر تلتزم بكل إصلاح حتى تبقى سجلاتها متسقة.
+
+## التراجع عن تغيير {#undo}
+
+أزل Mod محددا بالمعرف. إذا كان Mod لاحق يعتمد عليه أزل الـMod التابع أولا.
+
+```bash
+npx an-mod remove excalidraw-export-grid --repo excalidraw
+```
+
+للتراجع عن أحدث تغيير مكدس بدلا من ذلك استخدم `npx an-mod rollback --repo excalidraw`. يستعيد الشجرة السابقة في التزام جديد. تشغيله فورا بعد إزالة يعيد ذلك الـMod.

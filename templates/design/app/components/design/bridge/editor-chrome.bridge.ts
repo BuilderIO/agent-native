@@ -101,6 +101,7 @@ import {
   type FrameworkDebugProvenance,
 } from "./debug-provenance";
 import { NATIVE_EDITOR_VIEWPORT_CLIP_RULE } from "./native-region-export";
+import { previewChecks } from "./preview-checks";
 import { serializeRuntimeLayerSnapshot as serializeSharedRuntimeLayerSnapshot } from "./runtime-layer-snapshot";
 import {
   collectRuntimeSnapshotResources,
@@ -1240,19 +1241,21 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     });
     var next = document.createElement("head");
     next.innerHTML = nextSourceHtml || "";
-    var present: Record<string, number> = {};
+    var present: Record<string, Element[] | undefined> = {};
     Array.prototype.forEach.call(
       document.head.children,
       function (node: Element) {
         var key = node.outerHTML;
-        present[key] = (present[key] || 0) + 1;
+        (present[key] || (present[key] = [])).push(node);
       },
     );
-    var anchor = document.head.firstChild;
+    // Insert after the previous source node so later CSS keeps winning the cascade.
+    var cursor: Node | null = null;
     Array.prototype.slice.call(next.children).forEach(function (node: Element) {
       var key = node.outerHTML;
-      if (present[key]) {
-        present[key] -= 1;
+      var match = present[key] && present[key].shift();
+      if (match) {
+        cursor = match;
         return;
       }
       var signature =
@@ -1260,13 +1263,18 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       if (signature) {
         var existing = findHeadNodeBySignature(signature);
         if (existing) {
-          var nextAnchor = existing.nextSibling;
-          document.head.replaceChild(document.importNode(node, true), existing);
-          if (anchor === existing) anchor = nextAnchor;
+          var replacement = document.importNode(node, true);
+          document.head.replaceChild(replacement, existing);
+          cursor = replacement;
           return;
         }
       }
-      document.head.insertBefore(document.importNode(node, true), anchor);
+      var inserted = document.importNode(node, true);
+      document.head.insertBefore(
+        inserted,
+        cursor ? (cursor as Node).nextSibling : document.head.firstChild,
+      );
+      cursor = inserted;
     });
     scheduleScreenRootStyleSnapshot();
   }
@@ -29626,6 +29634,12 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       : findTextEditTarget(elementFromEditorPoint(e.clientX, e.clientY)) ||
         findTextEditTarget(eventTarget) ||
         rawTargetFallback;
+    if (!target && !programmaticFlag && eventTarget) {
+      var dataTextHost = eventTarget.closest(
+        "[" + TEXT_FROM_DATA_ATTRIBUTE + "]",
+      );
+      if (dataTextHost && hasTextContent(dataTextHost)) target = dataTextHost;
+    }
     if (!target || target.nodeType !== 1) {
       if (!programmaticFlag) {
         var descendHit = elementFromEditorPoint(e.clientX, e.clientY);
@@ -29688,18 +29702,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
             postElementSelect(selectedEl, e);
           }
         }
-      }
-      return;
-    }
-    if (
-      target.closest("[" + TEXT_FROM_DATA_ATTRIBUTE + "]") ||
-      target.querySelector("[" + TEXT_FROM_DATA_ATTRIBUTE + "]")
-    ) {
-      var dataTextFallback = selectionTargetForHit(target);
-      if (dataTextFallback && !isLayerInteractionBlocked(dataTextFallback)) {
-        selectedEl = dataTextFallback;
-        positionOverlay(selectionOverlay, selectedEl);
-        postElementSelect(selectedEl, e);
       }
       return;
     }
@@ -30575,9 +30577,18 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     { capture: true, passive: true },
   );
 
+  let restorePreviewChecks: (() => void) | undefined;
   window.addEventListener("message", function (e) {
     if (e.source !== window.parent) return;
     if (!e.data) return;
+    if (e.data.type === "agent-native:preview-checks") {
+      restorePreviewChecks?.();
+      restorePreviewChecks =
+        e.data.stress === true || e.data.targets === true
+          ? previewChecks(e.data.stress === true, e.data.targets === true)
+          : undefined;
+      return;
+    }
     if (e.data.type === "agent-native:cross-screen-modifier-snapshot-probe") {
       if (typeof e.data.requestId !== "string") return;
       var snapshotId =

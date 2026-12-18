@@ -50,7 +50,7 @@ const database = {
     "Para mudar uma página, edite o arquivo dela no GitHub.",
   githubModeReview: "Revisar antes de enviar as alterações",
   githubModeReviewHelp:
-    "As páginas são editadas aqui, e cada push é mesclado com essas edições.",
+    "As páginas são editadas aqui. O bot do GitHub do Content propõe essas edições em um pull request, e cada push é mesclado com elas.",
   githubModeBotNotInstalled:
     "Para editar aqui, este repositório precisa do bot do GitHub do Content.",
   githubModeInstallBot: "Instalar o bot no GitHub",
@@ -213,7 +213,7 @@ const database = {
   sourceEditingGitHub:
     "Você não pode editar estas páginas aqui. Edite no GitHub.",
   sourceEditingGitHubReview:
-    "Você pode editar estas páginas aqui. As edições ficam no Content, e cada push para o GitHub é mesclado com elas.",
+    "Você pode editar estas páginas aqui. Se o bot do GitHub do Content estiver instalado neste repositório, ele propõe essas edições em um pull request. Cada push para o GitHub é mesclado com elas.",
   sourceEditingNotion:
     "Você não pode editar aqui os detalhes do Notion. Edite no Notion.",
   sourceEditingBuilderDetails:
@@ -863,7 +863,7 @@ const editor = {
     "Somente visualização. Esta página acompanha um arquivo no GitHub e é atualizada após cada push.",
   githubSourceOpenFile: "Abrir no GitHub",
   githubSourceReview:
-    "Esta página acompanha um arquivo no GitHub. As edições feitas aqui ficam no Content, e cada push é mesclado com elas.",
+    "Esta página acompanha um arquivo no GitHub. Se o bot do GitHub do Content estiver instalado no repositório, ele propõe as edições feitas aqui em um pull request. Cada push é mesclado com essas edições.",
   githubSourceConflict:
     "Um push para o GitHub mudou algo que também foi editado aqui, então esta página manteve as edições e pulou essa versão do arquivo.",
   githubSourceUseFile: "Usar a versão do GitHub",
@@ -878,6 +878,16 @@ const editor = {
   githubSourceTryAgain: "Tentar novamente",
   githubSourceUseFileHeldAgain:
     "A página foi editada depois do seu pedido, então o Content manteve essas edições e não usou a versão do GitHub.",
+  githubSourceReviewSends:
+    "Esta página acompanha um arquivo no GitHub. As edições feitas aqui vão para um pull request, e cada push é mesclado com elas.",
+  githubWriteBackInPullRequest: "No PR #{{number}}",
+  githubWriteBackWaiting: "Novas edições aguardando",
+  githubWriteBackWaitingReason:
+    "As novas edições desta página estão aguardando envio ao GitHub.",
+  githubWriteBackRefused: "Novas edições não enviadas",
+  githubWriteBackRefusedReason:
+    "As novas edições desta página não podem ser enviadas ao GitHub.",
+  githubWriteBackLine: "Veja a linha {{line}} do arquivo.",
   syncedPageBuilder: "Esta página vem do modelo {{name}} no Builder.",
   syncedPageBuilderReadOnly:
     "As edições feitas aqui não são enviadas ao Builder.",
@@ -1089,6 +1099,8 @@ const editor = {
     imageAdded: "Imagem adicionada",
     imagesAdded: "Imagens adicionadas",
     imageBroken: "Não foi possível carregar a imagem",
+    audioBroken: "Não foi possível carregar o áudio",
+    videoBroken: "Não foi possível carregar o vídeo",
     imageCopied: "Imagem copiada.",
     imageDownloadStarted: "O download da imagem foi iniciado.",
     imageLinkHint: "Funciona com qualquer imagem da web",
@@ -1616,10 +1628,12 @@ const rawLiterals = {
   publicDocument: {
     chat: "Chat",
     freeAndOpenSource: "Gratuito e de código aberto no GitHub",
+    openToRead: "Abra esta página no Content para lê-la.",
     pagePath: "Caminho da página",
     privateDescription:
       "Peça ao proprietário para compartilhá-lo com sua conta ou espaço de trabalho antes de abrir este link.",
     privateTitle: "Este documento é privado",
+    restInContent: "Este é o começo da página. O restante está no Content.",
     signIn: "Entrar",
     signUp: "Criar conta",
     signUpFree: "Crie sua conta grátis",

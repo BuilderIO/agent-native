@@ -748,7 +748,7 @@ export default {
     uploadFile: "Subir archivo",
     googleSheetsExport: "Exportación a Google Sheets",
     googleSheetsExportDescription:
-      "Exporte informes del panel a Google Sheets mediante una conexión de Google compartida.",
+      "Exporte informes del panel a Google Sheets en su propio Google Drive.",
     connected: "Conectado",
     googleSheets: "Google Sheets",
     open: "Abierto",
@@ -2280,6 +2280,13 @@ export default {
     addDefinition: "Añadir definición",
     adminOnlyNote:
       "Solo los administradores de la organización pueden cambiar las definiciones.",
+    dbtEmpty: "Aún no hay métricas de dbt.",
+    dbtLoadFailed:
+      "No se pudieron cargar las métricas de dbt. Inténtalo de nuevo.",
+    dbtNotConnected:
+      "Conecta dbt Cloud en Configuración › Integraciones para ver sus métricas aquí.",
+    dbtPartial: "No se pudieron leer algunas métricas de dbt.",
+    dbtSection: "dbt Semantic Layer",
     definitionsSection: "Definiciones",
     edit: "Editar",
     editNamed: "Editar {{name}}",

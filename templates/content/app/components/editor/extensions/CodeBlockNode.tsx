@@ -241,12 +241,19 @@ function drawnBlockRenderer(
 }
 
 export const DrawingCodeBlock = CodeBlock.extend<
-  CodeBlockLowlightOptions & { drawDiagrams: boolean }
+  CodeBlockLowlightOptions & {
+    drawDiagrams: boolean;
+    /**
+     * Off, an interactive HTML block shows its source as plain code, with no
+     * Run and nothing loaded, as a page shown in a chat does.
+     */
+    drawInteractiveHtml: boolean;
+  }
 >({
   addOptions() {
     const parent = this.parent?.();
     if (!parent) throw new Error("The code block has no options to extend.");
-    return { ...parent, drawDiagrams: true };
+    return { ...parent, drawDiagrams: true, drawInteractiveHtml: true };
   },
 
   addNodeView() {
@@ -260,7 +267,11 @@ export const DrawingCodeBlock = CodeBlock.extend<
     );
     // ProseMirror draws the plain code block when a factory returns nothing.
     const view: NodeViewRenderer = (props) => {
-      if (isInteractiveHtmlCodeBlock(props.node)) return interactive(props);
+      if (isInteractiveHtmlCodeBlock(props.node)) {
+        return this.options.drawInteractiveHtml
+          ? interactive(props)
+          : (null as never);
+      }
       return this.options.drawDiagrams && isMermaidCodeBlock(props.node)
         ? diagram(props)
         : (null as never);

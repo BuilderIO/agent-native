@@ -1,5 +1,46 @@
 # @agent-native/dispatch
 
+## 0.43.19
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- d39d31f: The package test script now scopes Vitest to `src` with `--dir`, so passing test files runs only those files.
+- Updated dependencies [0d06a35]
+- Updated dependencies
+- Updated dependencies [0d06a35]
+  - @agent-native/design-system@0.245.0
+  - @agent-native/agentkit@0.245.0
+  - @agent-native/toolkit@0.245.0
+
+## 0.43.18
+
+### Patch Changes
+
+- d16d1ed: `send-platform-message` and `create-pylon-ticket` send with stored credentials, so they now refuse identities every visitor shares, such as the `AUTH_DISABLED` identity outside local development.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+- Updated dependencies [ceb29db]
+  - @agent-native/agentkit@0.244.0
+  - @agent-native/design-system@0.244.0
+  - @agent-native/toolkit@0.244.0
+
+## 0.43.17
+
+### Patch Changes
+
+- 73fc96c: Keep custom Dispatch workspaces focused on their own apps and direct connections. Offer the desktop download from the account menu and hide public app catalogs.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [05e6b13]
+- Updated dependencies
+- Updated dependencies [6723853]
+- Updated dependencies [3838da5]
+- Updated dependencies [c58e609]
+- Updated dependencies [0c648b5]
+  - @agent-native/toolkit@0.243.0
+  - @agent-native/agentkit@0.243.0
+  - @agent-native/design-system@0.243.0
+
 ## 0.43.16
 
 ### Patch Changes
@@ -1918,46 +1959,5 @@
 - Updated dependencies
 - Updated dependencies [58d9dc3]
   - @agent-native/toolkit@0.19.5
-
-## 0.34.0
-
-### Minor Changes
-
-- cc2a915: Standardize framework persistence on PostgreSQL. Local development uses PGlite,
-  hosted deployments use PostgreSQL, and the database client, schema, migrations,
-  templates, docs, and tooling now target PostgreSQL directly.
-
-### Patch Changes
-
-- cb3a95f: Add opt-in canonical organization federation across Agent-Native app deployments.
-- Release all public npm packages with a patch version bump.
-- f24d3ec: Fix Dispatch metrics app adoption cards to handle unavailable values, rank apps by tracked usage, and progressively reveal the app list.
-- Updated dependencies [e29fee8]
-- Updated dependencies [cef8c06]
-- Updated dependencies
-- Updated dependencies [73c36ce]
-  - @agent-native/toolkit@0.19.4
-
-## 0.33.2
-
-### Patch Changes
-
-- 1466345: Nudge users toward their host agent chat from prompt popovers and shared
-  sidebar surfaces.
-- 9c3eded: Keep the Dispatch Open app action usable for mounted web apps.
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-- Updated dependencies [760d108]
-  - @agent-native/toolkit@0.19.3
-
-## 0.33.1
-
-### Patch Changes
-
-- 485642e: Keep hosted Dispatch app launches inline outside Builder editor sessions.
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-- Updated dependencies [0566ce9]
-  - @agent-native/toolkit@0.19.2
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

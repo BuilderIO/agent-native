@@ -303,7 +303,11 @@ vi.mock("@agent-native/toolkit/app/feedback", () => ({
 
 vi.mock("@agent-native/toolkit/app/org", () => ({
   InvitationBanner: () => null,
-  OrgSwitcher: () => <div>Organization</div>,
+  OrgSwitcher: ({ utilityLinks }: { utilityLinks?: { href: string }[] }) => (
+    <div data-downloads={utilityLinks?.map((link) => link.href).join(" ")}>
+      Organization
+    </div>
+  ),
 }));
 
 function LocationProbe({ onChange }: { onChange: (path: string) => void }) {
@@ -2354,6 +2358,18 @@ describe("Dispatch NavContent", () => {
       );
     });
   }
+
+  it.each([true, false])(
+    "offers Desktop in the workspace account menu (chat-first %s)",
+    async (chatFirst) => {
+      await renderHistory(chatFirst);
+      expect(
+        container
+          .querySelector("[data-downloads]")
+          ?.getAttribute("data-downloads"),
+      ).toContain("https://www.agent-native.com/download");
+    },
+  );
 
   function must<T>(value: T | null | undefined): T {
     if (value === null || value === undefined) throw new Error("Missing node");

@@ -13,6 +13,7 @@ import {
   writeClientAppState,
   useChangeVersions,
 } from "@agent-native/core/client/hooks";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import { useLab } from "@agent-native/core/client/labs";
 import {
@@ -768,6 +769,7 @@ function CaptureMarkerList({
 
 export default function RecordingPage() {
   const t = useT();
+  const desktopChat = useHostChat() === "desktop";
   const { recordingId } = useParams<{ recordingId: string }>();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -932,6 +934,7 @@ export default function RecordingPage() {
   ]);
   const openAgentPanel = useCallback(
     (options?: { leaveEditor?: boolean }) => {
+      if (desktopChat) return;
       if (recordingId) {
         trackEvent("builtin_agent_used", {
           app_name: "clips",
@@ -944,7 +947,7 @@ export default function RecordingPage() {
       }
       openSidePanel("agent", options);
     },
-    [openSidePanel, recordingId],
+    [desktopChat, openSidePanel, recordingId],
   );
   const transcriptKickedRef = useRef<string | null>(null);
   const [processingTimeout, setProcessingTimeout] = useState(false);
@@ -960,6 +963,7 @@ export default function RecordingPage() {
   >([]);
 
   useEffect(() => {
+    if (desktopChat) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (
         !(event.metaKey || event.ctrlKey) ||
@@ -992,7 +996,7 @@ export default function RecordingPage() {
 
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [browserTabId, focusAgentComposer, openAgentPanel, panel]);
+  }, [browserTabId, desktopChat, focusAgentComposer, openAgentPanel, panel]);
 
   useEffect(() => {
     if (panel !== "agent") return;
@@ -1435,7 +1439,7 @@ export default function RecordingPage() {
     }
 
     if (panelParam === "agent") {
-      setPanel("agent");
+      setPanel(desktopChat ? defaultPanel : "agent");
       return;
     }
     if (panelParam === "comments") {
@@ -1460,6 +1464,7 @@ export default function RecordingPage() {
   }, [
     browserDiagnostics,
     canEdit,
+    desktopChat,
     isCompactLayout,
     panelParam,
     recording?.enableComments,
@@ -3090,9 +3095,11 @@ export default function RecordingPage() {
             {t("recordingPage.transcript")}
           </ViewerTabsTrigger>
         )}
-        <ViewerTabsTrigger value="agent">
-          {t("sharePage.agent")}
-        </ViewerTabsTrigger>
+        {desktopChat ? null : (
+          <ViewerTabsTrigger value="agent">
+            {t("sharePage.agent")}
+          </ViewerTabsTrigger>
+        )}
         {browserDiagnostics ? (
           <ViewerTabsTrigger value="debug">
             <span className="flex items-center justify-center gap-1.5">
@@ -3207,6 +3214,7 @@ export default function RecordingPage() {
           />
           <div className="min-h-0 flex-1">
             <TranscriptPanel
+              playerRef={playerRef}
               // A file picked on one clip must not be confirmed onto the
               // next one this page shows.
               key={recording.id}
@@ -3264,32 +3272,34 @@ export default function RecordingPage() {
             />
           </div>
         </TabsContent>
-        <TabsContent
-          value="agent"
-          className="mt-0 flex min-h-0 flex-1 flex-col overflow-y-auto"
-          ref={agentPanelContentRef}
-        >
-          <CaptureMarkerList
-            markers={playerDataQ.data?.captureMarkers ?? []}
-            onSeek={(ms) => playerRef.current?.seek(ms)}
-          />
-          <AgentPanel
-            composerContextProvider={ClipsComposerContextProvider}
-            emptyStateText={t("recordingPage.askAboutClip")}
-            dynamicSuggestions={false}
-            scope={{ type: "recording", id: recording.id }}
-            missingApiKeySetupLayout="sidebar"
-            suggestions={[
-              t("recordingPage.summarizeClip"),
-              t("recordingPage.findKeyMoments"),
-              t("recordingPage.listFollowUpActions"),
-              t("recordingPage.draftQuestions"),
-            ]}
-            browserTabId={browserTabId}
-            showHeader={false}
-            showTabBar={false}
-          />
-        </TabsContent>
+        {desktopChat ? null : (
+          <TabsContent
+            value="agent"
+            className="mt-0 flex min-h-0 flex-1 flex-col overflow-y-auto"
+            ref={agentPanelContentRef}
+          >
+            <CaptureMarkerList
+              markers={playerDataQ.data?.captureMarkers ?? []}
+              onSeek={(ms) => playerRef.current?.seek(ms)}
+            />
+            <AgentPanel
+              composerContextProvider={ClipsComposerContextProvider}
+              emptyStateText={t("recordingPage.askAboutClip")}
+              dynamicSuggestions={false}
+              scope={{ type: "recording", id: recording.id }}
+              missingApiKeySetupLayout="sidebar"
+              suggestions={[
+                t("recordingPage.summarizeClip"),
+                t("recordingPage.findKeyMoments"),
+                t("recordingPage.listFollowUpActions"),
+                t("recordingPage.draftQuestions"),
+              ]}
+              browserTabId={browserTabId}
+              showHeader={false}
+              showTabBar={false}
+            />
+          </TabsContent>
+        )}
         {browserDiagnostics ? (
           <TabsContent
             value="debug"
@@ -3448,10 +3458,14 @@ export default function RecordingPage() {
                 none of those, so those actions are hidden. */}
             {isImage ? null : (
               <>
-                <DropdownMenuItem onSelect={() => openAgentPanel()}>
-                  {t("recordingPage.askAboutClip")}
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
+                {desktopChat ? null : (
+                  <>
+                    <DropdownMenuItem onSelect={() => openAgentPanel()}>
+                      {t("recordingPage.askAboutClip")}
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                  </>
+                )}
                 <DropdownMenuSub>
                   <DropdownMenuSubTrigger>
                     {t("recordingPage.enhanceRecording")}

@@ -65,11 +65,10 @@ export default {
     loadError: "Couldn't load your checklist",
     retry: "Retry",
     steps: {
-      createDesign: "Create your first design",
-      useRealData: "Use your real data",
+      buildApp: "Build your first app",
+      makeEdits: "Make your first edits",
       shareFeedback: "Share for feedback",
       inviteTeammate: "Invite a teammate",
-      saveTemplate: "Save a design as a template",
     },
   },
   settings: {
@@ -1010,10 +1009,23 @@ export default {
     },
   },
   anStudioLimit: {
-    daily: "You've used today's credits. They reset at {{time}}.",
-    monthly:
-      "Your workspace has used this month's credits. They reset at {{time}}.",
-    apps: "You've reached the limit of {{count}} apps. Delete one to create another.",
+    daily: "You're out of credits until {{time}}",
+    monthly: "Your workspace is out of credits until {{time}}",
+    apps: "You've reached the {{count}}-app limit",
+    creditsBody:
+      "The agent needs credits to build or update apps. You can keep editing your designs by hand. Your prompt is still in the box.",
+    creditsBodyJoined:
+      "The agent needs credits to build or update apps. You can keep editing your designs by hand. Your prompt is still in the box. We've noted your earlier waitlist request.",
+    appsBody:
+      "Delete an app you no longer need to make room, or join the waitlist for more apps. Your prompt is still in the box.",
+    appsBodyJoined:
+      "Delete an app you no longer need to make room. Your prompt is still in the box. We've noted your earlier waitlist request.",
+    joinWaitlist: "Join waitlist",
+    ok: "OK",
+    done: "Done",
+    close: "Close",
+    joinedTitle: "You're on the waitlist",
+    joinFailed: "Couldn't join the waitlist. Try again.",
     deleteApp: "Delete an old app",
   },
   appRuns: {
@@ -1315,36 +1327,11 @@ export default {
       },
       unreadable: "Couldn't read the page to capture it.",
       failed: "Couldn't capture to the canvas.",
-      refreshed: "Refreshed {{name}} from the app",
-      refreshedBuild:
-        "Refreshed {{name}}: {{landed}} landed, {{missed}} missed",
-      pending: "{{count}} pending",
-      pendingHint:
-        "Edited on the canvas. These edits aren't in the app's code.",
-      codeChanged: "Code changed",
-      codeChangedHint:
-        "An agent changed this frame's code. Open it in Interact, or refresh the canvas copy.",
-      building: "Building",
-      buildFailed: "Build failed",
-      statusUnknown: "Status unknown",
       notInPreview: "Not in preview",
       notInPreviewAtWidth: "Not in preview at this width",
-      statusUnknownHint: "Couldn't check whether this frame's code changed.",
-      origin: "Captured from",
       originWidth: "{{width}} px wide",
       askAgent: "Ask the agent",
       openInInteract: "Open in Interact",
-      refreshKeep: "Keep my edits",
-      refreshReplace: "Replace with the new capture",
-      refreshNew: "Capture as a new frame",
-      replaceConfirmTitle: "Remove your edits on this frame?",
-      replaceConfirmDescription:
-        "Replacing it with the new capture discards the edits you made here. This can't be undone.",
-      refreshReplaceAction: "Replace",
-      refreshUnplaced:
-        "Some edits on {{name}} couldn't be carried over. The agent is placing them.",
-      refreshUnplacedPrompt:
-        "Refreshing {{name}} couldn't place these edits on the new capture. Place each one on that frame with edit-design, then tell me what you did:\n{{edits}}",
       deleteFrame: "Delete frame",
       captured: "Captured to the canvas as {{name}}",
       showOnCanvas: "Show on canvas",
@@ -1681,37 +1668,41 @@ export default {
       binary: "Binary file",
       select: "Select a file",
     },
+    liveFrame: {
+      badge: "Live: the running app",
+      building: "Building",
+      locked: "This is the live app. It can't be edited.",
+      makeCopy: "Make a copy",
+      inspectorTitle: "Live · {{route}}",
+      inspectorBody:
+        "The running app. It updates whenever the app changes. Click through it in Interact; it can't be edited.",
+      built: "Built {{name}} into {{route}}",
+      copyOf: "Copy of {{route}}",
+      made: "Made",
+      differs: "Differs from live",
+      frames_one: "{{count}} frame",
+      frames_other: "{{count}} frames",
+    },
+    buildChip: {
+      placeholder: "Ask or change selection…",
+      note: "Add a note (optional)",
+      label: "Build {{name}} · {{detail}}",
+      places_one: "{{count}} place",
+      places_other: "{{count}} places",
+      overlap: "Both change {{route}}. The agent will combine them.",
+      stale:
+        "This copy is based on {{route}} from {{time}}. The app has changed since.",
+      buildOnLatest: "Build on latest",
+      refreshFirst: "Refresh copy first",
+      send: "Send",
+      remove: "Remove",
+    },
     build: {
-      trigger: "Build",
-      dismiss: "Dismiss change",
-      retry: "Retry",
-      text: "Text",
-      loadError: "Couldn't load your changes",
-      truncated: "Only the first 50 frames are checked for changes",
-      cannotDismiss: "This change can't be dismissed here",
-      added: "Added",
-      removed: "Removed",
       copies: "Build changes all {{count}} copies",
       justThisOne: "Just this one",
       justThisOneFailed: "Couldn't change this setting",
-      run: "Build changes",
-      finished: "Build finished",
-      result:
-        "{{landed}} landed, {{missed}} missed, {{waiting}} waiting for refresh",
-      files: "Changed files: {{files}}",
-      filesUnknown: "Which files changed isn't known",
-      statusLanded: "In code",
-      statusMissed: "Not found",
-      statusSent: "Sent",
-      statusNotSent: "Not sent",
-      statusFailed: "Not applied",
-      discard: "Discard",
-      checkAppTitle: "Retry this change?",
-      checkAppDescription:
-        "Builder may still be applying this change. Check the app first.",
-      checkAppCancel: "Cancel",
-      textFromData: "This text comes from data. Ask the agent to change it.",
-      askAgent: "Ask agent",
+      textFromData:
+        "This text comes from data. Build will change it where that data is defined.",
     },
     signUpToSave: "Sign up",
     signUpToSaveDescription:
@@ -2415,6 +2406,8 @@ export default {
     copyAgentPrompt: "Copy agent prompt",
   },
   layersPanel: {
+    stressText: "Stress text",
+    checkTapZones: "Check tap zones",
     title: "Layers",
     screens: "Frames",
     pages: "Pages",
@@ -3359,9 +3352,14 @@ export default {
   fusionApp: {
     banner: {
       starting: "Starting your app…",
-      building: "Building your app…",
       buildFailed: "Couldn't build your app",
       retry: "Retry",
+    },
+    setup: {
+      title: "Getting your app configured",
+      project: "Setting up your project",
+      install: "Installing what it needs",
+      start: "Starting your app",
     },
     menu: {
       previewOrPublish: "Preview or publish app",

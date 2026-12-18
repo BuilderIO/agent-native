@@ -7,6 +7,11 @@ import { eq } from "drizzle-orm";
 
 import actionsRegistry from "../../.generated/actions-registry.js";
 import { CHATGPT_DIRECTORY_PROFILE } from "../lib/chatgpt-directory-tools.js";
+import {
+  CONTAINER_TOOL_NAMES,
+  CONTAINER_TOOLS_INSTRUCTIONS,
+  isContainerToolsEnabled,
+} from "../lib/container-tools.js";
 import { designFinalResponseGuard } from "../lib/design-response-guard.js";
 import {
   applyDesignFirstPromptIntakePolicy,
@@ -19,6 +24,11 @@ import {
   finalizeReviewAgentRun,
   resolveReviewAgentActionSurface,
 } from "../lib/review-agent-surface.js";
+import {
+  DESIGN_MCP_INSTRUCTIONS,
+  DESIGN_MCP_KEY_TOOLS,
+  DESIGN_STEERING_SKILL,
+} from "../mcp-steering.js";
 import "../register-secrets.js";
 
 const DESIGN_BACKGROUND_RUN_SOFT_TIMEOUT_MS = 13 * 60_000;
@@ -143,6 +153,8 @@ const INITIAL_TOOL_NAMES = [
   "export-png",
   "navigate",
 ];
+
+const containerToolNames = new Set<string>(CONTAINER_TOOL_NAMES);
 
 const DESIGN_EDIT_TOOLS = new Set([
   "add-localhost-screens",
@@ -301,12 +313,28 @@ export default createAgentChatPlugin({
   appId: "design",
   onAgentTurnStart: autosaveDesignBeforeAgentTurn,
   onAgentTurnComplete: autosaveDesignAfterAgentTurn,
-  resolveActionSurface: resolveReviewAgentActionSurface,
+  resolveActionSurface: async (details) => {
+    const surface = await resolveReviewAgentActionSurface(details);
+    if ("allowedActionNames" in surface || (await isContainerToolsEnabled())) {
+      return surface;
+    }
+    return {
+      allowedActionNames: details.availableActionNames.filter(
+        (name) => !containerToolNames.has(name),
+      ),
+    };
+  },
   onAgentRunComplete: finalizeReviewAgentRun,
   prepareRequest: () => {
     applyDesignFirstPromptIntakePolicy();
   },
-  extraContext: () => designFirstPromptIntakeInstructions(),
+  extraContext: async () =>
+    [
+      designFirstPromptIntakeInstructions(),
+      (await isContainerToolsEnabled()) ? CONTAINER_TOOLS_INSTRUCTIONS : null,
+    ]
+      .filter(Boolean)
+      .join("\n\n") || null,
   actions: guardRepromptActionRegistry(
     guardDesignFirstPromptActions(
       loadActionsFromStaticRegistry(actionsRegistry),
@@ -317,14 +345,9 @@ export default createAgentChatPlugin({
   mcp: {
     appApprovalPage: true,
     connectorCatalog: EXTERNAL_CONNECTOR_TOOL_NAMES,
-    keyToolNames: [
-      "start-design-task",
-      "get-visual-edit-pending",
-      "clear-edits",
-    ],
-    instructions:
-      "Plan new inline screens with start-design-task before authoring. Infer visualIntent from the brief and use the returned style where the user leaves choices open. Use get-design-style only to refine parameters. Inspect saved screens with take-design-screenshot where available. Resolve a named template or prior design first with list-design-templates / list-designs; copy with create-design-from-template, then adapt with edit-design — never regenerate a copied screen with generate-design. For new-design exploration use create-design then present-design-variants (2-5 variants) and surface the returned open link; do not navigate. Hand-off goes through export-png for a screen image or export-coding-handoff for code. The coding handoff requires approval because its raw and ZIP URLs grant bearer access for seven days. Persist early: create or update the design and its files as soon as a coherent candidate exists. " +
-      "Read back the saved file after every visual mutation. For a running localhost app, use open-visual-edit and keep each route/state/viewport as its own URL-backed screen. FULL APP DESIGNS: when the open design has a fusionApp (its screens are a live Builder branch container), the app code lives in that branch. Make every app code change (styles, components, copy in source, data, routes) by calling send-builder-message with the designId and a precise prompt; it delegates to Builder on that branch, streams its work into this chat, and returns when the change is done and the screens reload. When the canvas reports a Builder app is up and waiting for its build prompt, call send-builder-message with the designId and firstPrompt: true. Use apply-builder-edits only for edits already queued from the canvas (queue-builder-edit); one delegation per request, then report what changed. Never answer an app code change on a Builder app design by asking the user to connect Builder or to copy a prompt. On a Builder app design, pending live visual edits (text, styles, hidden or layer state) are app code changes too: call get-visual-edit-pending, then pass its prompt to send-builder-message with visualEditRevision set to that revision; send-builder-message clears the handoff when Builder finishes. Never route them through the localhost source tools or write consent, which only exist for connected localhost apps. Canvas annotations (strokes and notes from Annotate) on a Builder app design are the user describing changes to the app: work out what each mark points at and asks for, and delegate that change with send-builder-message. The annotation strokes are not part of the app or the design, so never try to edit or delete them. Update a selected screen with update-screen-source, and use add-localhost-screens for additional canvas frames. KEY VISUAL HANDOFF: after the user edits a live screen, call get-visual-edit-pending with the visual-edit designId before asking for copy/paste. It returns the latest source prompt and revision even when the Design tab is closed; apply that prompt to the connected app, then call acknowledge-visual-edit-pending with the same designId and revision only after the source change is verified, and call get-visual-edit-pending again to confirm it cleared. Never acknowledge a handoff you did not apply. To discard the handoff, call clear-edits with the exact revision and publisherId, and pass its tweakSelectionsRevision as expectedTweakSelectionsRevision; it stops if another collaborator has since changed the tweak selection revision. The page-local get-visual-edit-prompt tool is an equivalent fallback only for browser-capable hosts.",
+    keyToolNames: DESIGN_MCP_KEY_TOOLS,
+    instructions: DESIGN_MCP_INSTRUCTIONS,
+    skills: [DESIGN_STEERING_SKILL],
     directoryProfile: {
       ...CHATGPT_DIRECTORY_PROFILE,
       projectResult: projectChatGptDirectoryResult,

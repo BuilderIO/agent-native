@@ -362,14 +362,19 @@ describe("Memory page", () => {
 });
 
 describe("Skills page", () => {
-  it("uses a recoverable removal for a personal skill when the host has Trash", async () => {
+  it.each([
+    [true, "trashSkill=true", "a recoverable removal when the host has Trash"],
+    [false, "skillFolder=true", "a removal of the skill's whole folder"],
+  ])("with Trash %s, asks for %s: %s", async (hasTrash, query) => {
     const priorTree = trees.personal;
     const skill = leaf("skills/review/SKILL.md", "me@example.test", {
       kind: "skill",
     });
     trees.personal = [skill];
     try {
-      await renderPage(() => <SkillsSettingsPage trashRemovedSkills />);
+      await renderPage(() => (
+        <SkillsSettingsPage trashRemovedSkills={hasTrash} />
+      ));
       const trigger = group("personal").querySelector<HTMLButtonElement>(
         'button[aria-label="More actions"]',
       );
@@ -391,7 +396,7 @@ describe("Skills page", () => {
       await act(async () => confirm.click());
 
       expect(fetchMock).toHaveBeenCalledWith(
-        `/_agent-native/resources/${skill.resource?.id}?trashSkill=true`,
+        `/_agent-native/resources/${skill.resource?.id}?${query}`,
         expect.objectContaining({ method: "DELETE" }),
       );
     } finally {

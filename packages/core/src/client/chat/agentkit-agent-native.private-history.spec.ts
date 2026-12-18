@@ -21,9 +21,13 @@ function event(payload: Record<string, unknown>, sequence = 1) {
   };
 }
 
-function transportFor(events: unknown[], redact = true) {
+function transportFor(
+  events: unknown[],
+  redact = true,
+  rootMessages: unknown[] = [],
+) {
   const repository = {
-    messages: [],
+    messages: rootMessages,
     agentKit: {
       messages: [
         {
@@ -66,6 +70,65 @@ const assistant = {
 };
 
 describe("private imported-document conversation restoration", () => {
+  it("restores durable assistant prose alongside redacted client events", async () => {
+    const reply = "I created the presentation.";
+    const transport = transportFor(
+      [
+        event({ type: "run.started" }),
+        event({ type: "message.completed", message: assistant }, 2),
+        event({ type: "run.completed" }, 3),
+      ],
+      true,
+      [
+        {
+          message: {
+            id: `server-${runId}`,
+            role: "assistant",
+            createdAt: occurredAt,
+            status: { type: "complete", reason: "stop" },
+            metadata: { runId },
+            content: [
+              {
+                type: "tool-call",
+                toolCallId: "tool-1",
+                toolName: "get-import",
+                args: { query: privateText },
+                argsText: JSON.stringify({ query: privateText }),
+                result: privateText,
+                omitFromPersistedHistory: true,
+              },
+              {
+                type: "text",
+                text: privateText,
+                omitFromPersistedHistory: true,
+              },
+              { type: "text", text: reply },
+            ],
+          },
+          parentId: "user-message",
+        },
+      ],
+    );
+    try {
+      const snapshot = await transport.getThreadSnapshot?.({ threadId });
+      expect(snapshot?.messages).toMatchObject([
+        { role: "user", parts: [{ type: "text", text: prompt }] },
+        {
+          role: "assistant",
+          status: "complete",
+          metadata: { runId },
+          parts: [{ type: "text", text: reply }],
+        },
+      ]);
+      expect(snapshot?.events?.[1]).toMatchObject({
+        type: "x-agent-native.persisted-event-omission",
+      });
+      expect(JSON.stringify(snapshot)).not.toContain(privateText);
+    } finally {
+      await transport.dispose();
+    }
+  });
+
   it.each([
     { type: "message.created", message: assistant },
     { type: "message.delta", messageId: assistant.id, text: privateText },

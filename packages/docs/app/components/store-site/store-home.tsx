@@ -1,15 +1,15 @@
-import { useLocale, useT } from "@agent-native/core/client/i18n";
+import { useT } from "@agent-native/core/client/i18n";
 import { IconArrowRight } from "@tabler/icons-react";
 import { Link } from "react-router";
 
-import { sitePathForLocale } from "../docs-locale";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
+import { ModCliSection } from "./mod-cli-section";
 import { HeroDemo } from "./store-demo-hero";
 import { InstallDemo } from "./store-demo-hero";
 import { AgentDemo, PromptDemo } from "./store-demo-scenes";
 import { FreeApps, ModsShelf } from "./store-home-shelves";
 import { StoreCtas } from "./store-parts";
-import { storeDetailPath } from "./store-site-flag";
+import { useStorePath } from "./store-site-flag";
 
 const section =
   "flex flex-col gap-[var(--spacing-8)] px-[var(--b-hero-px)] py-[var(--spacing-16)]";
@@ -22,7 +22,7 @@ const link =
 
 export function StoreHome() {
   const t = useT();
-  const { locale } = useLocale();
+  const storePath = useStorePath();
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)]">
       <PageSection gridLines="edges">
@@ -48,13 +48,21 @@ export function StoreHome() {
               <p className={body}>{t("store.start")}</p>
             </div>
             <Link
+              data-an-prefetch="viewport"
               className={link}
-              to={storeDetailPath(sitePathForLocale("/apps", locale))}
+              to={storePath("/apps")}
             >
               {t("store.browseAll")} <IconArrowRight size={18} aria-hidden />
             </Link>
           </div>
           <FreeApps />
+          <Link
+            data-an-prefetch="viewport"
+            className={link + " self-start"}
+            to={storePath("/apps/alternatives")}
+          >
+            {t("alternatives.hub")} <IconArrowRight size={18} aria-hidden />
+          </Link>
         </GridInner>
       </PageSection>
 
@@ -85,6 +93,7 @@ export function StoreHome() {
       <PageSection gridLines="edges" aria-labelledby="store-selection">
         <GridInner className="grid items-center gap-[var(--spacing-10)] px-[var(--b-hero-px)] py-[var(--spacing-16)] md:grid-cols-[1.2fr_0.8fr]">
           <div className="flex flex-col gap-4 md:order-2">
+            <p className={body}>{t("store.concept")}</p>
             <h2 className={heading} id="store-selection">
               {t("store.selectionTitle")}
             </h2>
@@ -100,11 +109,17 @@ export function StoreHome() {
         </GridInner>
       </PageSection>
 
+      <ModCliSection />
+
       <PageSection gridLines="edges">
         <GridInner className="flex flex-col items-center gap-[var(--spacing-6)] px-[var(--b-hero-px)] py-[var(--spacing-20)] text-center">
           <h2 className={heading}>{t("store.create")}</h2>
           <p className={body}>{t("store.framework")}</p>
-          <Link className={link} to={sitePathForLocale("/framework", locale)}>
+          <Link
+            data-an-prefetch="viewport"
+            className={link}
+            to={storePath("/framework")}
+          >
             {t("store.build")} <IconArrowRight size={18} aria-hidden />
           </Link>
         </GridInner>

@@ -84,8 +84,8 @@ const NOT_TOOL_NAMES: Record<string, Record<string, string>> = {
       "new-design",
       "Hand-off",
       "URL-backed",
-      "visual-edit",
-      "browser-capable",
+      "one-line",
+      "design-steering",
     ),
   },
   slides: {
@@ -129,15 +129,10 @@ const ADVERTISED_ONLY_CONDITIONALLY: Record<string, Record<string, string>> = {
     'the shared text says "the app\'s `view-screen` tool", which only exists in apps with a screen to read',
     "view-screen",
   ),
-  design: {
-    ...prose(PAGE_LOCAL_WEBMCP, "get-visual-edit-prompt"),
-    ...prose(
-      "Builder app tools: they act only on designs backed by a Builder app, so the default catalog leaves them out",
-      "send-builder-message",
-      "apply-builder-edits",
-      "queue-builder-edit",
-    ),
-  },
+  design: prose(
+    "Builder app tools: they act only on designs backed by a Builder app, so the default catalog leaves them out",
+    "send-builder-message",
+  ),
 };
 
 const EXTRA_ALLOWLIST_PATH = "guard-allowlists/mcp-instruction-prose.json";

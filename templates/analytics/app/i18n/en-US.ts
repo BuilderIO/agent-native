@@ -1368,7 +1368,7 @@ export default {
     uploadFile: "Upload file",
     googleSheetsExport: "Google Sheets export",
     googleSheetsExportDescription:
-      "Export dashboard reports to Google Sheets through a shared Google connection.",
+      "Export dashboard reports to Google Sheets in your own Google Drive.",
     connected: "Connected",
     googleSheets: "Google Sheets",
     open: "Open",
@@ -2205,6 +2205,12 @@ export default {
   semanticLayer: {
     addDefinition: "Add definition",
     adminOnlyNote: "Only organization admins can change definitions.",
+    dbtEmpty: "No dbt metrics yet.",
+    dbtLoadFailed: "Couldn't load dbt metrics. Try again.",
+    dbtNotConnected:
+      "Connect dbt Cloud in Settings › Integrations to list its metrics here.",
+    dbtPartial: "Some dbt metrics couldn't be read.",
+    dbtSection: "dbt Semantic Layer",
     definitionsSection: "Definitions",
     edit: "Edit",
     editNamed: "Edit {{name}}",

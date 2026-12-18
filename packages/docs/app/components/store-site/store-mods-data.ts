@@ -1,54 +1,617 @@
-// Real mods, one app each. T3 Code carries the three mods the website
-// supports; the rest are the desktop app's starter mods and the reviewed
-// editor patches for the apps beside it.
-export type ModAppId =
-  | "t3"
-  | "agent-native"
-  | "calendar"
-  | "mail"
-  | "meetings"
-  | "chat"
-  | "tasks"
-  | "merge"
-  | "docs"
-  | "figcraft"
-  | "photocraft"
-  | "pdfcraft"
-  | "excalidraw"
-  | "squoosh"
-  | "hyperframes";
+import { apps } from "./store-content";
 
-// shot: true when /store-preview/mods/<id>.webp holds a real feature crop.
 export const mods = [
-  { id: "simple-sidebar", app: "t3", shot: true },
-  { id: "mail-priority-inbox", app: "mail", shot: true },
-  { id: "figcraft-classic-tools", app: "figcraft", shot: false },
-  { id: "calendar-conflict-preview", app: "calendar", shot: true },
-  { id: "browser-element-picker", app: "t3", shot: true },
-  { id: "mail-split-pane", app: "mail", shot: false },
-  { id: "excalidraw-code-window", app: "excalidraw", shot: false },
-  { id: "slack-priority-feed", app: "chat", shot: false },
-  { id: "inbox", app: "t3", shot: false },
-  { id: "photocraft-history-wipe", app: "photocraft", shot: false },
-  { id: "calendar-focus-blocks", app: "calendar", shot: false },
-  { id: "merge-review-draft-tray", app: "merge", shot: true },
-  { id: "mail-compose-dock", app: "mail", shot: true },
-  { id: "mail-unanswered-questions", app: "mail", shot: true },
-  { id: "calendar-meeting-briefs", app: "calendar", shot: false },
-  { id: "meetings-to-tasks", app: "meetings", shot: false },
-  { id: "slack-new-replies", app: "chat", shot: false },
-  { id: "tasks-meeting-follow-ups", app: "tasks", shot: false },
-  { id: "content-promise-checklist", app: "docs", shot: false },
-  { id: "local-assistant-mentions", app: "agent-native", shot: false },
-  { id: "pdfcraft-compare-ocr", app: "pdfcraft", shot: false },
-  { id: "hyperframes-linked-narration", app: "hyperframes", shot: false },
-  { id: "squoosh-batch-compression", app: "squoosh", shot: false },
-] as const satisfies readonly { id: string; app: ModAppId; shot: boolean }[];
-
+  { id: "simple-sidebar", app: "t3", width: 960, height: 600 },
+  { id: "mail-priority-inbox", app: "mail", width: 1440, height: 900 },
+  { id: "figcraft-classic-tools", app: "figcraft", width: 1280, height: 800 },
+  {
+    id: "calendar-conflict-preview",
+    app: "calendar",
+    width: 1440,
+    height: 900,
+  },
+  { id: "browser-element-picker", app: "t3", width: 1440, height: 900 },
+  { id: "mail-split-pane", app: "mail", width: 1440, height: 900 },
+  {
+    id: "excalidraw-code-window",
+    app: "excalidraw",
+    width: 2720,
+    height: 1588,
+  },
+  { id: "inbox", app: "t3", width: 960, height: 600 },
+  {
+    id: "photocraft-history-wipe",
+    app: "photocraft",
+    width: 1440,
+    height: 900,
+  },
+  { id: "calendar-focus-blocks", app: "calendar", width: 1860, height: 1215 },
+  { id: "mail-compose-dock", app: "mail", width: 1440, height: 900 },
+  { id: "mail-unanswered-questions", app: "mail", width: 1440, height: 900 },
+  { id: "calendar-meeting-briefs", app: "calendar", width: 1860, height: 1215 },
+  { id: "pdfcraft-compare-ocr", app: "pdfcraft", width: 1280, height: 800 },
+  {
+    id: "hyperframes-linked-narration",
+    app: "hyperframes",
+    width: 1440,
+    height: 900,
+  },
+  { id: "squoosh-batch-compression", app: "squoosh", width: 1170, height: 942 },
+  {
+    id: "super-productivity-freshstart",
+    app: "super-productivity",
+    width: 1640,
+    height: 1324,
+  },
+  {
+    id: "super-productivity-focus3",
+    app: "super-productivity",
+    width: 2160,
+    height: 1440,
+  },
+  { id: "dbeaver-assistant", app: "dbeaver", width: 1600, height: 1034 },
+  { id: "excalidraw-slides", app: "excalidraw", width: 2560, height: 1600 },
+  { id: "excalidraw-dark", app: "excalidraw", width: 2720, height: 1720 },
+  { id: "last-project", app: "t3", width: 1200, height: 750 },
+  { id: "opencode-review", app: "opencode", width: 960, height: 600 },
+  { id: "photocraft-darkroom", app: "photocraft", width: 2408, height: 1708 },
+  { id: "figcraft-original-tabs", app: "figcraft", width: 2920, height: 1800 },
+  { id: "appflowy-assistant", app: "appflowy" },
+  { id: "figcraft-agent-mentions", app: "figcraft", width: 1200, height: 800 },
+  {
+    id: "photocraft-agent-mentions",
+    app: "photocraft",
+    width: 1200,
+    height: 750,
+  },
+  {
+    id: "appflowy-export-markdown",
+    app: "appflowy",
+    width: 1920,
+    height: 1200,
+  },
+  {
+    id: "brave-ask-my-tabs",
+    app: "brave",
+    width: 1600,
+    height: 1000,
+    openApp: true,
+  },
+  { id: "brave-clean-toolbar", app: "brave", useAppIcon: true, openApp: true },
+  { id: "brave-compact-chrome", app: "brave", useAppIcon: true, openApp: true },
+  { id: "brave-vertical-tabs", app: "brave", useAppIcon: true, openApp: true },
+  {
+    id: "chrome-devtools-quick-ports",
+    app: "chrome-devtools",
+    width: 1280,
+    height: 800,
+  },
+  {
+    id: "chrome-devtools-responsive-bar",
+    app: "chrome-devtools",
+    width: 1280,
+    height: 800,
+  },
+  {
+    id: "codeedit-focused-defaults",
+    app: "codeedit",
+    width: 1280,
+    height: 800,
+    openApp: true,
+  },
+  {
+    id: "codeedit-minimal-chrome",
+    app: "codeedit",
+    useAppIcon: true,
+    openApp: true,
+  },
+  {
+    id: "codeedit-terminal-comfort",
+    app: "codeedit",
+    useAppIcon: true,
+    openApp: true,
+  },
+  {
+    id: "compositor-follow-system",
+    app: "compositor",
+    useAppIcon: true,
+    openApp: true,
+  },
+  {
+    id: "compositor-navigator",
+    app: "compositor",
+    width: 1280,
+    height: 800,
+    openApp: true,
+  },
+  { id: "dbeaver-copy-mermaid", app: "dbeaver", width: 1008, height: 630 },
+  {
+    id: "excalidraw-agent-mentions",
+    app: "excalidraw",
+    width: 2240,
+    height: 1400,
+  },
+  {
+    id: "excalidraw-export-grid",
+    app: "excalidraw",
+    width: 2144,
+    height: 1340,
+  },
+  {
+    id: "excalidraw-highlight-words",
+    app: "excalidraw",
+    width: 1664,
+    height: 1040,
+  },
+  {
+    id: "excalidraw-insert-equation",
+    app: "excalidraw",
+    width: 1536,
+    height: 960,
+  },
+  { id: "excalidraw-paste-table", app: "excalidraw", width: 1536, height: 960 },
+  { id: "figcraft-compare-gaps", app: "figcraft", width: 1472, height: 920 },
+  { id: "figcraft-export-presets", app: "figcraft", width: 2160, height: 1440 },
+  { id: "figcraft-merge-shades", app: "figcraft", width: 1920, height: 1200 },
+  {
+    id: "figcraft-simulate-colorblindness",
+    app: "figcraft",
+    width: 1728,
+    height: 1080,
+  },
+  {
+    id: "figcraft-stress-test-text",
+    app: "figcraft",
+    width: 1440,
+    height: 900,
+  },
+  { id: "figcraft-swatch-pinning", app: "figcraft", width: 1024, height: 640 },
+  {
+    id: "ghostty-assistant-handoff",
+    app: "ghostty",
+    useAppIcon: true,
+    openApp: true,
+  },
+  {
+    id: "ghostty-fix-this-error",
+    app: "ghostty",
+    width: 1792,
+    height: 1120,
+    openApp: true,
+  },
+  {
+    id: "ghostty-macos-comfort",
+    app: "ghostty",
+    useAppIcon: true,
+    openApp: true,
+  },
+  {
+    id: "ghostty-natural-language-terminal",
+    app: "ghostty",
+    width: 1536,
+    height: 960,
+    openApp: true,
+  },
+  {
+    id: "ghostty-toggle-tabs",
+    app: "ghostty",
+    width: 2560,
+    height: 1600,
+    openApp: true,
+  },
+  { id: "helio-custom-scale", app: "helio", useAppIcon: true, openApp: true },
+  {
+    id: "lapce-focused-defaults",
+    app: "lapce",
+    useAppIcon: true,
+    openApp: true,
+  },
+  { id: "lapce-minimal-chrome", app: "lapce", useAppIcon: true, openApp: true },
+  {
+    id: "lapce-modal-editing",
+    app: "lapce",
+    width: 1280,
+    height: 800,
+    openApp: true,
+  },
+  {
+    id: "mailspring-check-recipients",
+    app: "mailspring",
+    width: 1656,
+    height: 1035,
+  },
+  {
+    id: "mailspring-palette",
+    app: "mailspring",
+    width: 1920,
+    height: 1200,
+    openApp: true,
+  },
+  {
+    id: "mailspring-smart-followups",
+    app: "mailspring",
+    width: 1920,
+    height: 1200,
+  },
+  {
+    id: "openclaw-prompt-preflight",
+    app: "openclaw",
+    width: 1280,
+    height: 800,
+    openApp: true,
+  },
+  {
+    id: "openclaw-session-brief-export",
+    app: "openclaw",
+    width: 1280,
+    height: 800,
+    openApp: true,
+  },
+  { id: "opencode-diff-bookmarks", app: "opencode", width: 1920, height: 1200 },
+  { id: "opendaw-select-alternates", app: "opendaw", width: 832, height: 520 },
+  { id: "opendaw-strip-silence", app: "opendaw", width: 1440, height: 900 },
+  {
+    id: "openpencil-agent-mentions",
+    app: "openpencil",
+    width: 1408,
+    height: 880,
+  },
+  {
+    id: "openpencil-merge-shades",
+    app: "openpencil",
+    width: 1280,
+    height: 800,
+  },
+  { id: "openpencil-remap-fonts", app: "openpencil", width: 1280, height: 800 },
+  {
+    id: "openpencil-simulate-colorblindness",
+    app: "openpencil",
+    width: 1280,
+    height: 800,
+  },
+  {
+    id: "openpencil-spacing-guides",
+    app: "openpencil",
+    width: 1848,
+    height: 1280,
+  },
+  {
+    id: "openpencil-stress-test-text",
+    app: "openpencil",
+    width: 1824,
+    height: 1140,
+  },
+  {
+    id: "openslide-agent-mentions",
+    app: "openslide",
+    width: 1920,
+    height: 1200,
+  },
+  { id: "openslide-loop-slides", app: "openslide", width: 2240, height: 1400 },
+  {
+    id: "openslide-print-handouts",
+    app: "openslide",
+    width: 2240,
+    height: 1400,
+  },
+  { id: "openslide-skip-slides", app: "openslide", width: 2400, height: 1500 },
+  { id: "openslide-speaker-notes", app: "openslide", width: 898, height: 780 },
+  { id: "pdfcraft-agent-mentions", app: "pdfcraft", width: 1600, height: 1000 },
+  { id: "pdfcraft-find-blanks", app: "pdfcraft", width: 896, height: 560 },
+  {
+    id: "photocraft-separate-texture",
+    app: "photocraft",
+    width: 1536,
+    height: 960,
+  },
+  {
+    id: "rustyfiles-adaptive-layout",
+    app: "rustyfiles",
+    width: 1280,
+    height: 800,
+    openApp: true,
+  },
+  {
+    id: "rustyfiles-solid-surface",
+    app: "rustyfiles",
+    useAppIcon: true,
+    openApp: true,
+  },
+  {
+    id: "squoosh-choose-background",
+    app: "squoosh",
+    width: 2880,
+    height: 1800,
+  },
+  { id: "squoosh-crop-freely", app: "squoosh", width: 2880, height: 1800 },
+  { id: "squoosh-limit-size", app: "squoosh", width: 2240, height: 1400 },
+  { id: "squoosh-presets", app: "squoosh", width: 2240, height: 1480 },
+  { id: "storybook-story-jump", app: "storybook", width: 1280, height: 800 },
+  { id: "storybook-viewport-bar", app: "storybook", width: 1280, height: 800 },
+  { id: "univer-agent-mentions", app: "univer", width: 2320, height: 1652 },
+  { id: "univer-compare-sheets", app: "univer", width: 2240, height: 1400 },
+  { id: "univer-formula-auditor", app: "univer", width: 2400, height: 1500 },
+  { id: "univer-match-names", app: "univer", width: 1280, height: 800 },
+  { id: "univer-split-rows", app: "univer", width: 2240, height: 1400 },
+  { id: "univer-unpivot-columns", app: "univer", width: 1280, height: 800 },
+  { id: "zed-agent-tasks", app: "zed", openApp: true },
+  { id: "zed-compare-syntax", app: "zed", width: 1280, height: 800 },
+  {
+    id: "zed-minimal-focus",
+    app: "zed",
+    width: 1600,
+    height: 1000,
+    openApp: true,
+  },
+  { id: "zed-open-workspace", app: "zed", width: 1440, height: 900 },
+  { id: "zed-quiet-defaults", app: "zed", useAppIcon: true, openApp: true },
+  {
+    id: "zen-agent-split-view",
+    app: "zen",
+    width: 1280,
+    height: 800,
+    openApp: true,
+  },
+  {
+    id: "zen-arc-command-chrome",
+    app: "zen",
+    width: 1600,
+    height: 1000,
+    openApp: true,
+  },
+  {
+    id: "zen-ask-my-tabs",
+    app: "zen",
+    width: 1376,
+    height: 860,
+    openApp: true,
+  },
+  { id: "zen-compact-sidebar", app: "zen", useAppIcon: true, openApp: true },
+  { id: "zen-dual-toolbar", app: "zen", useAppIcon: true, openApp: true },
+  {
+    id: "zen-link-scrolling",
+    app: "zen",
+    width: 1440,
+    height: 900,
+    openApp: true,
+  },
+  { id: "zen-right-sidebar", app: "zen", useAppIcon: true, openApp: true },
+  {
+    id: "zen-smart-history",
+    app: "zen",
+    width: 1600,
+    height: 1000,
+    openApp: true,
+  },
+  {
+    id: "zen-snooze-tabs",
+    app: "zen",
+    width: 1440,
+    height: 900,
+    openApp: true,
+  },
+  {
+    id: "zen-tab-cleanup",
+    app: "zen",
+    width: 1440,
+    height: 900,
+    openApp: true,
+  },
+  {
+    id: "zen-website-redesign",
+    app: "zen",
+    width: 1376,
+    height: 860,
+    openApp: true,
+  },
+  {
+    id: "code-server-ask-selection",
+    app: "code-server",
+    width: 776,
+    height: 485,
+    openApp: true,
+  },
+  {
+    id: "code-server-modern-workbench",
+    app: "code-server",
+    width: 1376,
+    height: 860,
+    openApp: true,
+  },
+  {
+    id: "code-server-vertical-tabs",
+    app: "code-server",
+    width: 1600,
+    height: 1000,
+    openApp: true,
+  },
+  {
+    id: "immich-library-shortcuts",
+    app: "immich",
+    width: 900,
+    height: 562,
+    openApp: true,
+  },
+  {
+    id: "immich-selection-focus",
+    app: "immich",
+    width: 850,
+    height: 531,
+    openApp: true,
+  },
+  {
+    id: "immich-thumbnail-privacy",
+    app: "immich",
+    width: 880,
+    height: 550,
+    openApp: true,
+  },
+  {
+    id: "dbeaver-query-studio",
+    app: "dbeaver",
+    width: 1152,
+    height: 720,
+    openApp: true,
+  },
+  {
+    id: "syncthing-sync-help",
+    app: "syncthing",
+    width: 768,
+    height: 480,
+    openApp: true,
+  },
+  { id: "appflowy-agent-mentions", app: "appflowy", width: 1600, height: 1000 },
+  { id: "comfyui-compare-workflows", app: "comfyui", width: 1280, height: 800 },
+  { id: "comfyui-trace-inputs", app: "comfyui", width: 1280, height: 800 },
+  {
+    id: "excalidraw-select-branch",
+    app: "excalidraw",
+    width: 1440,
+    height: 900,
+  },
+  {
+    id: "excalidraw-tidy-diagram",
+    app: "excalidraw",
+    width: 1440,
+    height: 900,
+  },
+  {
+    id: "gridcraft-compare-sheets",
+    app: "gridcraft",
+    width: 1280,
+    height: 800,
+  },
+  {
+    id: "gridcraft-unpivot-columns",
+    app: "gridcraft",
+    width: 1280,
+    height: 800,
+  },
+  {
+    id: "hyperframes-copy-chapters",
+    app: "hyperframes",
+    width: 1600,
+    height: 1000,
+  },
+  {
+    id: "mailspring-split-inbox",
+    app: "mailspring",
+    width: 1920,
+    height: 1200,
+  },
+  { id: "memos-carry-unfinished", app: "memos", width: 1040, height: 650 },
+  { id: "memos-split-headings", app: "memos", width: 1040, height: 650 },
+  {
+    id: "openpencil-export-sets",
+    app: "openpencil",
+    width: 1600,
+    height: 1000,
+  },
+  {
+    id: "super-productivity-quick-capture",
+    app: "super-productivity",
+    width: 1600,
+    height: 1000,
+  },
+  {
+    id: "univer-highlight-duplicates",
+    app: "univer",
+    width: 1920,
+    height: 1200,
+  },
+  { id: "univer-quick-pivot", app: "univer", width: 1920, height: 1200 },
+  { id: "zed-cursor-mode", app: "zed", width: 1280, height: 800 },
+  { id: "syncthing-test-ignores", app: "syncthing", width: 1440, height: 900 },
+  {
+    id: "code-server-route-comments",
+    app: "code-server",
+    width: 1280,
+    height: 800,
+  },
+  { id: "immich-compare-details", app: "immich", width: 1280, height: 800 },
+  { id: "immich-rank-sharpness", app: "immich", width: 1280, height: 800 },
+  { id: "posthog-pin-baseline", app: "posthog", width: 1600, height: 1000 },
+  { id: "univer-keep-latest", app: "univer", width: 1280, height: 800 },
+  { id: "clips-copy-chapters", app: "clips", width: 1184, height: 740 },
+  { id: "clips-loop-selection", app: "clips", width: 1216, height: 760 },
+  { id: "design-check-tap-zones", app: "design", width: 1056, height: 660 },
+  { id: "design-stress-text", app: "design", width: 1472, height: 920 },
+] as const;
 export type Mod = (typeof mods)[number];
+export type ModAppId = Mod["app"];
 
+export function modImage(mod: Mod) {
+  if (mod.id === "last-project") return "/store-preview/mods/last-project.svg";
+  if (mod.id === "squoosh-batch-compression")
+    return "/store-preview/mods/squoosh-batch-compression-detail.webp";
+  return "width" in mod ? "/store-preview/mods/" + mod.id + ".webp" : undefined;
+}
+export const featuredMods = [
+  "photocraft-darkroom",
+  "pdfcraft-find-blanks",
+  "zed-open-workspace",
+  "opendaw-strip-silence",
+  "opencode-diff-bookmarks",
+  "mailspring-palette",
+  "mailspring-smart-followups",
+  "mailspring-check-recipients",
+  "zen-agent-split-view",
+  "zen-ask-my-tabs",
+  "zen-website-redesign",
+  "zen-tab-cleanup",
+  "zen-smart-history",
+  "zen-snooze-tabs",
+  "zen-link-scrolling",
+  "brave-ask-my-tabs",
+  "opendaw-select-alternates",
+  "openpencil-agent-mentions",
+  "openpencil-spacing-guides",
+  "openpencil-remap-fonts",
+  "openpencil-stress-test-text",
+  "pdfcraft-agent-mentions",
+  "openpencil-simulate-colorblindness",
+  "openpencil-merge-shades",
+  "univer-agent-mentions",
+  "univer-compare-sheets",
+  "univer-split-rows",
+  "univer-formula-auditor",
+  "univer-unpivot-columns",
+  "univer-match-names",
+  "openclaw-prompt-preflight",
+  "openclaw-session-brief-export",
+  "chrome-devtools-responsive-bar",
+  "chrome-devtools-quick-ports",
+  "storybook-story-jump",
+  "storybook-viewport-bar",
+  "figcraft-classic-tools",
+  "figcraft-compare-gaps",
+  "figcraft-stress-test-text",
+  "excalidraw-dark",
+  "excalidraw-code-window",
+  "simple-sidebar",
+  "browser-element-picker",
+  "photocraft-history-wipe",
+  "mail-priority-inbox",
+  "calendar-conflict-preview",
+].flatMap((id) => mods.find((mod) => mod.id === id) ?? []);
 // Apps that have at least one mod, in catalog order.
-export const modAppIds = [...new Set(mods.map((mod) => mod.app))] as ModAppId[];
+export const modAppIds = [...new Set(mods.map((mod) => mod.app))];
 
 export const modsForApp = (app: string) =>
   mods.filter((mod) => mod.app === app);
+
+export function modIcon(mod: Mod) {
+  if ("useAppIcon" in mod) {
+    const host = apps.find((app) => app.id === mod.app);
+    if (!host) throw new Error("Missing Store app for " + mod.id);
+    return "/store-preview/icons/" + host.icon;
+  }
+  const id =
+    mod.id === "figcraft-agent-mentions" ||
+    mod.id === "photocraft-agent-mentions"
+      ? "agent-mentions"
+      : mod.id === "figcraft-original-tabs"
+        ? "original-tabs"
+        : mod.id;
+  return "/store-preview/mods/icons/" + id + ".svg";
+}

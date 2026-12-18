@@ -4,6 +4,9 @@ const putSetting = vi.hoisted(() => vi.fn());
 const getQuery = vi.hoisted(() => vi.fn());
 
 vi.mock("@agent-native/core/server", () => ({
+  completeGoogleVerification: vi.fn(
+    async () => new Response(null, { status: 403 }),
+  ),
   createOAuthSession: vi.fn(),
   recordBuilderSignupBinding: vi.fn(),
   decodeOAuthState: vi.fn(),
@@ -88,6 +91,19 @@ describe("persistGoogleProfileImage", () => {
     );
   });
 
+  it("keeps verification callbacks out of session creation", async () => {
+    const core = await import("@agent-native/core/server");
+    getQuery.mockReturnValue({ state: "test-state" });
+    vi.mocked(core.decodeOAuthState).mockReturnValue({
+      ok: true,
+      provider: "google-verification",
+      redirectUri:
+        "https://clips.agent-native.com/_agent-native/google/callback",
+    });
+    expect(await callbackHandler({} as never)).toMatchObject({ status: 403 });
+    expect(core.completeGoogleVerification).toHaveBeenCalledOnce();
+    expect(core.createOAuthSession).not.toHaveBeenCalled();
+  });
   it("returns a Desktop system-browser handoff to the app instead of the legacy deep-link page", async () => {
     const core = await import("@agent-native/core/server");
     vi.mocked(core.decodeOAuthState).mockReturnValue({

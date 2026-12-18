@@ -1,9 +1,14 @@
 import { describe, expect, it } from "vitest";
 
+import { DOCS_LOCALES, sitePathForLocale } from "../app/components/docs-locale";
 import { isRedirectedDocsPath } from "../app/components/docs-slug-redirects";
+import { storeApps } from "../app/components/store-site/store-content";
+import { isModIndexable } from "../app/components/store-site/store-mod-details";
+import { mods } from "../app/components/store-site/store-mods-data";
+import enUS from "../app/i18n/en-US";
 import {
   buildPrerenderPaths,
-  isDynamicCommunityPath,
+  isRequestRenderedAppPath,
 } from "../app/vite-sitemap-plugin";
 
 describe("isRedirectedDocsPath", () => {
@@ -35,8 +40,8 @@ describe("isRedirectedDocsPath", () => {
 describe("buildPrerenderPaths", () => {
   const paths = buildPrerenderPaths();
 
-  it("prerenders the seeded community catalog while leaving detail pages dynamic", () => {
-    expect(paths).toContain("/apps/");
+  it("renders Store URLs per request so shared filters and mod links retain their query", () => {
+    expect(paths.filter((page) => /\/apps\/$/.test(page))).toEqual([]);
     expect(paths.some((path) => path.startsWith("/apps/community/"))).toBe(
       false,
     );
@@ -49,9 +54,38 @@ describe("buildPrerenderPaths", () => {
     expect(paths).toContain("/ja-jp/docs/actions-overview/");
     expect(paths).toContain("/about/");
     expect(paths).toContain("/apps/calendar/");
+    expect(paths).toContain("/apps/store/figcraft/");
+    // oracle-change: Readest returned to the public catalog. Cover the whole current browse list.
+    expect(
+      paths.filter((path) => path.startsWith("/apps/store/")).sort(),
+    ).toEqual(storeApps.map((app) => "/apps/store/" + app.id + "/").sort());
     expect(paths.every((page) => !isRedirectedDocsPath(page))).toBe(true);
 
     expect(paths.filter((page) => page !== page.toLowerCase())).toEqual([]);
+  });
+
+  it("prerenders only verified mod details and keeps the hub on SSR", () => {
+    expect(
+      paths.filter((page) => page.startsWith("/apps/mods/")).sort(),
+    ).toEqual(
+      mods
+        .filter(isModIndexable)
+        .map((mod) => "/apps/mods/" + mod.id + "/")
+        .sort(),
+    );
+  });
+
+  it("prerenders every translated workflow without freezing the filtered hub", () => {
+    const rendered = new Set(paths);
+    for (const locale of DOCS_LOCALES) {
+      expect(rendered.has(sitePathForLocale("/apps/mods/", locale))).toBe(
+        false,
+      );
+      for (const id of Object.keys(enUS.store.modGuides)) {
+        const path = sitePathForLocale("/apps/mods/" + id + "/", locale);
+        expect(rendered).toContain(path);
+      }
+    }
   });
 
   it("keeps query-sensitive Getting Started roots on the SSR path", () => {
@@ -66,11 +100,17 @@ describe("buildPrerenderPaths", () => {
   // 404 into a 200 static file) while still appearing in `sitemapPaths`.
 });
 
-describe("isDynamicCommunityPath", () => {
-  it("recognizes localized community routes", () => {
-    expect(isDynamicCommunityPath("/es-es/apps/community/nomad/")).toBe(true);
-    expect(isDynamicCommunityPath("/apps/community/nomad/")).toBe(true);
-    expect(isDynamicCommunityPath("/apps/")).toBe(false);
-    expect(isDynamicCommunityPath("/es-es/apps/calendar/")).toBe(false);
+describe("isRequestRenderedAppPath", () => {
+  it("recognizes localized Store and community routes", () => {
+    expect(isRequestRenderedAppPath("/es-es/apps/community/nomad/")).toBe(true);
+    expect(isRequestRenderedAppPath("/apps/community/nomad/")).toBe(true);
+    expect(isRequestRenderedAppPath("/apps/")).toBe(true);
+    expect(isRequestRenderedAppPath("/es-es/apps/")).toBe(true);
+    expect(isRequestRenderedAppPath("/apps/mods/")).toBe(true);
+    expect(isRequestRenderedAppPath("/es-es/apps/mods/")).toBe(true);
+    expect(isRequestRenderedAppPath("/apps/mods/figcraft-classic-tools/")).toBe(
+      false,
+    );
+    expect(isRequestRenderedAppPath("/es-es/apps/calendar/")).toBe(false);
   });
 });

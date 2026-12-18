@@ -3,6 +3,23 @@
 All notable user-facing changes to Agent-Native Content are documented here. Open it any
 time from the command menu (Cmd+K → "What's new").
 
+## 2026-12-15
+
+### Added
+
+- GitHub-linked rows and pages show which pull request carries your edits and why any newer edits are waiting.
+
+## 2026-12-14
+
+### Improved
+
+- When an agent makes a page from Claude, ChatGPT or another MCP Apps host, the chat shows the page itself, read-only and with no sign-in, with a button that opens it in Content.
+
+### Fixed
+
+- Accepting a suggestion no longer erases typing that hadn't saved yet. If an editor's tab had gone quiet long enough that Content stopped showing anyone on the page, an Accept from an agent or from the suggestion card in Claude or ChatGPT could put back the last saved text plus the change, losing the newer typing. Now the suggestion stays pending and Content says the page may have edits that haven't saved yet, so you can open the page and accept it there, or reject it and make the edit yourself.
+- Next and Previous in a grouped table preview follow the rows on screen and skip collapsed groups.
+
 ## 2026-12-11
 
 ### Added
@@ -1299,31 +1316,5 @@ time from the command menu (Cmd+K → "What's new").
 ### Improved
 
 - The Agent-Native logo stays visible when the sidebar is collapsed and toggles the sidebar when clicked.
-
-## 2026-07-30
-
-### Improved
-
-- Builder source columns now appear immediately when connected entries already contain the selected field, including empty values.
-- Large Builder-backed tables show useful rows sooner and finish loading in the background.
-
-### Fixed
-
-- Breadcrumb menus now show only relevant page peers instead of internal system pages, with reliable keyboard selection between pages.
-- Database rows can now be removed without deleting their pages, and bulk actions only appear when you have permission.
-- Deleting a page no longer leaves the Content sidebar unresponsive.
-- Long-running delegated requests now continue reliably.
-- The slash-command hint now stays on only the active empty line in the document editor.
-
-## 2026-07-29
-
-### Improved
-
-- Large databases keep useful rows visible while table sorting and Builder review details load.
-- Sidebar footers now keep Feedback, Search, and Collapse together without a separate language shortcut.
-
-### Fixed
-
-- Missing databases no longer trigger repeated personal-view errors in the editor or sidebar.
 
 For the full list of updates, see the [changelog folder](./changelog/).

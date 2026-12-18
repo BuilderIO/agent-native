@@ -14,6 +14,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { docsI18nCatalog } from "../i18n";
 import { getDocsNavSections } from "./docsNavItems";
 import MobileDocsNav from "./MobileDocsNav";
+import { DocsSections } from "./store-site/desktop-guides";
 
 afterEach(() => {
   cleanup();
@@ -51,6 +52,36 @@ function openNav() {
 }
 
 describe("MobileDocsNav", () => {
+  it("marks the Mod CLI tab on a nested guide and opens the CLI group", () => {
+    render(
+      <MemoryRouter initialEntries={["/docs/mod-cli-reference/"]}>
+        <AgentNativeI18nProvider
+          catalog={docsI18nCatalog}
+          initialLocale="en-US"
+        >
+          <DocsSections />
+          <MobileDocsNav />
+        </AgentNativeI18nProvider>
+      </MemoryRouter>,
+    );
+    expect(
+      screen
+        .getByRole("link", { name: "Mod CLI", current: "page" })
+        .getAttribute("href"),
+    ).toBe("/docs/mod-cli/");
+    openNav();
+    expect(
+      screen
+        .getByRole("button", { name: "Mod CLI" })
+        .getAttribute("aria-expanded"),
+    ).toBe("true");
+    expect(
+      screen
+        .getByRole("link", { name: "Create and publish mods" })
+        .getAttribute("href"),
+    ).toBe("/docs/mod-cli-publish/");
+  });
+
   it("keeps sections and nested groups collapsed until opened", () => {
     const sections = getDocsNavSections("en-US");
     const section = sections.find(

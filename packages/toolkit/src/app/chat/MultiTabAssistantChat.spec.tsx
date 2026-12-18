@@ -7464,6 +7464,101 @@ describe("MultiTabAssistantChat agent-team tabs", () => {
     );
   });
 
+  it("checks agent-team runs rarely while idle and quickly once a chat runs", async () => {
+    vi.useFakeTimers();
+    const teamListCalls = () =>
+      vi
+        .mocked(fetch)
+        .mock.calls.filter(([input]) =>
+          String(input).includes("/runs/list?goalId=agent-team"),
+        ).length;
+    vi.mocked(fetch).mockImplementation(async (input) =>
+      String(input).includes("/runs/list?goalId=agent-team")
+        ? Response.json({ runs: [] })
+        : Response.json({ value: null }),
+    );
+    try {
+      await act(async () => {
+        root.render(
+          <MultiTabAssistantChat
+            storageKey="agent-team-test"
+            renderHeader={() => null}
+          />,
+        );
+      });
+      await act(async () => vi.advanceTimersByTimeAsync(100));
+      const idle = teamListCalls();
+      await act(async () => vi.advanceTimersByTimeAsync(30_000));
+      expect(teamListCalls()).toBe(idle);
+
+      await act(async () => {
+        window.dispatchEvent(
+          new CustomEvent("agentNative.chatRunning", {
+            detail: { isRunning: true, tabId: "thread-1", runId: "run-1" },
+          }),
+        );
+        await vi.advanceTimersByTimeAsync(100);
+      });
+      expect(teamListCalls()).toBe(idle + 1);
+      await act(async () => vi.advanceTimersByTimeAsync(6_000));
+      expect(teamListCalls()).toBeGreaterThanOrEqual(idle + 3);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("keeps checking quickly while a sub-agent waits for approval after its chat stops", async () => {
+    vi.useFakeTimers();
+    const teamListCalls = () =>
+      vi
+        .mocked(fetch)
+        .mock.calls.filter(([input]) =>
+          String(input).includes("/runs/list?goalId=agent-team"),
+        ).length;
+    vi.mocked(fetch).mockImplementation(async (input) =>
+      String(input).includes("/runs/list?goalId=agent-team")
+        ? Response.json({
+            runs: [
+              {
+                status: "needs-approval",
+                sourceRecord: {
+                  type: "agent-team-task",
+                  threadId: "sub-1",
+                  parentThreadId: "thread-1",
+                },
+              },
+            ],
+          })
+        : Response.json({ value: null }),
+    );
+    try {
+      await act(async () => {
+        root.render(
+          <MultiTabAssistantChat
+            storageKey="agent-team-test"
+            renderHeader={() => null}
+          />,
+        );
+      });
+      await act(async () => vi.advanceTimersByTimeAsync(100));
+      for (const isRunning of [true, false]) {
+        await act(async () => {
+          window.dispatchEvent(
+            new CustomEvent("agentNative.chatRunning", {
+              detail: { isRunning, tabId: "thread-1", runId: "run-1" },
+            }),
+          );
+          await vi.advanceTimersByTimeAsync(100);
+        });
+      }
+      const stopped = teamListCalls();
+      await act(async () => vi.advanceTimersByTimeAsync(6_000));
+      expect(teamListCalls()).toBeGreaterThanOrEqual(stopped + 2);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("does not mark a restored idle tab as running while its thread is missing, and follows real run events", async () => {
     window.localStorage.setItem(
       openTabsStorageKey("agent-team-test"),

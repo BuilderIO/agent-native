@@ -3,6 +3,26 @@
 All notable user-facing changes to Clips are documented here. Open it any time
 from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-15
+
+### Added
+
+- You can add one or more recordings to a space from your library without moving them out of their folders.
+
+### Improved
+
+- Search in Clips finds recordings and meetings by meaning as well as words, so a question finds the call where it was discussed even in other words, anywhere in an hour-long transcript. The best matches come first, with your own and recently watched recordings ahead of equally good ones, and every word of a search can match anywhere in a transcript instead of only side by side. A match by meaning says so and opens the recording at its start.
+
+### Fixed
+
+- Trash only shows recordings you own
+
+## 2026-12-14
+
+### Fixed
+
+- In Trash, a clip's menu now says Restore and Delete forever instead of Archive and Move to trash.
+
 ## 2026-12-11
 
 ### Fixed
@@ -1279,34 +1299,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 - Activity is now the default recording tab, and Clips only shows AI setup after confirming no provider is connected.
 - Clip buffering now shows buffering copy after playback starts.
 - Fresh recordings now open with the complete video
-
-## 2026-08-04
-
-### Improved
-
-- Cleaner Library controls with a simpler New recording button and icon-only sort control
-- Recording buttons are now text-only for a cleaner Clips interface.
-- Upload and Loom imports now live under one Import menu
-
-### Fixed
-
-- Save settings now matches the other Clips settings buttons.
-- Signing out now takes effect immediately after verifying a new account.
-
-## 2026-08-03
-
-### Added
-
-- Get a monthly recap email showing how many people and AI agents watched your Clips.
-- Get an email the first time an AI agent reads one of your Clips.
-
-### Improved
-
-- Clip cleanup, titles, and meeting summaries now use Luna by default when Builder is connected.
-- Restart during a recording now immediately starts a fresh take instead of cancelling.
-
-### Fixed
-
-- The desktop app now opens directly beneath its tray icon on first launch.
 
 For the full list of updates, see the [changelog folder](./changelog/).

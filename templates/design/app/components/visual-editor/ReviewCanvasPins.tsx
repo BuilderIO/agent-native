@@ -94,6 +94,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 
+import { canvasImageProxyOrigin } from "@/components/design/design-canvas/canvas-image-sources";
 import { useDesignBooting } from "@/components/design/DesignBootingContext";
 import { useViewSettings } from "@/hooks/use-view-settings";
 import {
@@ -3099,7 +3100,10 @@ export function ReviewCanvasPins({
         const submission = formatNodeRepromptSubmission({
           ...pending,
           subtreeHtml: isRenderedElement(element)
-            ? restoreCanvasImageUrls(element.outerHTML, window.location.origin)
+            ? restoreCanvasImageUrls(
+                element.outerHTML,
+                canvasImageProxyOrigin(),
+              )
             : undefined,
         });
         const delivery = await sendToDesignAgentChatAndConfirm(

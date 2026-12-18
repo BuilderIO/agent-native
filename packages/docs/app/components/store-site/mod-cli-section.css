@@ -1,0 +1,72 @@
+/* Each layer contributes its natural height, including translated text and wrapped commands. */
+.mod-cli-layers {
+  display: grid;
+  min-width: 0;
+  perspective: 1000px;
+}
+
+.mod-cli-slide {
+  grid-area: 1 / 1 / -1 / -1;
+  min-width: 0;
+  transition:
+    opacity 200ms,
+    visibility 200ms;
+}
+
+.mod-cli-slide[aria-hidden="true"] {
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.mod-cli-deck {
+  position: relative;
+  grid-template-rows: auto auto;
+  isolation: isolate;
+}
+
+.mod-cli-deck::before,
+.mod-cli-deck::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid var(--b-border-default);
+  border-radius: 1rem;
+  background: var(--b-bg-inset);
+  transform-origin: right center;
+  transform: translate3d(10px, 4px, -12px) scale(0.96);
+}
+
+.mod-cli-deck::before {
+  z-index: -2;
+  transform: translate3d(20px, 8px, -24px) scale(0.92);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mod-cli-slide {
+    --mod-cli-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  .mod-cli-slide[aria-hidden="false"] {
+    z-index: 1;
+    transition: none;
+    animation: mod-cli-arrive 540ms var(--mod-cli-ease);
+  }
+
+  .mod-cli-slide[aria-hidden="true"] {
+    transform: translate3d(-18px, -4px, -36px) scale(0.965);
+    transition:
+      transform 540ms var(--mod-cli-ease),
+      opacity 350ms ease-out,
+      visibility 540ms;
+  }
+
+  @keyframes mod-cli-arrive {
+    from {
+      transform: translate3d(18px, 6px, -36px) scale(0.965);
+      opacity: 0;
+    }
+  }
+}

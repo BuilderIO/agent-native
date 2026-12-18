@@ -11,10 +11,13 @@ import { PanelSection } from "./panel-primitives";
 
 export interface AppFrameOrigin {
   page: string;
+  live?: boolean;
+  differs?: { name: string; count: number }[];
   width?: number;
   capturedAt?: string;
   onAskAgent?: () => void;
   onOpenInInteract?: () => void;
+  onMakeCopy?: () => void;
   onDelete?: () => void;
 }
 
@@ -24,19 +27,26 @@ export function AppFrameOriginSection({ origin }: { origin: AppFrameOrigin }) {
   const t = useT();
   const { formatDate } = useFormatters();
   const details = [
-    origin.page,
+    origin.live ? t("designEditor.liveFrame.inspectorBody") : null,
     origin.width === undefined
       ? null
       : t("designEditor.interactCapture.originWidth", { width: origin.width }),
     origin.capturedAt
-      ? formatDate(origin.capturedAt, {
+      ? `${t("designEditor.liveFrame.made")} ${formatDate(origin.capturedAt, {
           dateStyle: "medium",
           timeStyle: "short",
-        })
+        })}`
       : null,
   ].filter((detail) => detail !== null);
   return (
-    <PanelSection title={t("designEditor.interactCapture.origin")}>
+    <PanelSection
+      title={t(
+        origin.live
+          ? "designEditor.liveFrame.inspectorTitle"
+          : "designEditor.liveFrame.copyOf",
+        { route: origin.page },
+      )}
+    >
       <div data-app-frame-origin className="flex flex-col gap-2">
         <div className="flex flex-col gap-0.5">
           {details.map((detail) => (
@@ -51,7 +61,37 @@ export function AppFrameOriginSection({ origin }: { origin: AppFrameOrigin }) {
             </Text>
           ))}
         </div>
+        {origin.differs?.length ? (
+          <div className="flex flex-col gap-0.5">
+            <Text as="p" textStyle="caption" weight="medium">
+              {t("designEditor.liveFrame.differs")}
+            </Text>
+            {origin.differs.map((place, index) => (
+              <Text
+                key={index}
+                as="p"
+                textStyle="caption"
+                truncate
+                title={place.name}
+              >
+                {`${place.name} · ${place.count}`}
+              </Text>
+            ))}
+          </div>
+        ) : null}
         <div className="flex min-w-0 gap-1">
+          {origin.onMakeCopy ? (
+            <Button
+              type="button"
+              size="sm"
+              className={BUTTON_CLASS}
+              onClick={origin.onMakeCopy}
+            >
+              <span className="truncate">
+                {t("designEditor.liveFrame.makeCopy")}
+              </span>
+            </Button>
+          ) : null}
           {origin.onAskAgent ? (
             <Button
               type="button"

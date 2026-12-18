@@ -1,6 +1,14 @@
 import { createHmac } from "node:crypto";
 
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi,
+} from "vitest";
 
 import { resetAppConfigForTests } from "../app-config/index.js";
 import { decodeOAuthState, encodeOAuthState } from "../server/google-oauth.js";
@@ -896,6 +904,54 @@ describe("integrations plugin routes", () => {
       "The requester approved the pending action. Continue the task.",
     );
   });
+
+  it("refuses a Slack install from the AUTH_DISABLED identity off loopback", async () => {
+    getSessionMock.mockResolvedValue({ email: "dev@local.test" });
+    getOrgContextMock.mockResolvedValue({ orgId: null, role: null });
+    isLoopbackRequestMock.mockReturnValue(false);
+    onTestFinished(() => {
+      isLoopbackRequestMock.mockReturnValue(true);
+    });
+    const nitroApp = createNitroApp();
+    await createIntegrationsPlugin({ adapters: [] })(nitroApp);
+
+    const result = await dispatch(
+      nitroApp,
+      "/_agent-native/integrations/slack/oauth/install?return=%2Fmessaging",
+    );
+
+    expect(result.status).toBe(403);
+    expect(result.body).toMatchObject({
+      errorCode: "privileged_operation_refused",
+    });
+    expect(resolveSecretMock).not.toHaveBeenCalled();
+  });
+
+  it.each(["disconnect", "test"])(
+    "refuses to %s a Slack installation for the AUTH_DISABLED identity off loopback",
+    async (action) => {
+      getSessionMock.mockResolvedValue({ email: "dev@local.test" });
+      isLoopbackRequestMock.mockReturnValue(false);
+      onTestFinished(() => {
+        isLoopbackRequestMock.mockReturnValue(true);
+      });
+      const nitroApp = createNitroApp();
+      await createIntegrationsPlugin({ adapters: [] })(nitroApp);
+
+      const result = await dispatch(
+        nitroApp,
+        "/_agent-native/integrations/installations",
+        "POST",
+        { id: "install-1", action },
+      );
+
+      expect(result.status).toBe(403);
+      expect(result.body).toMatchObject({
+        errorCode: "privileged_operation_refused",
+      });
+      expect(getOrgContextMock).not.toHaveBeenCalled();
+    },
+  );
 
   it("resolves Slack OAuth credentials inside the signed-in request context", async () => {
     getSessionMock.mockResolvedValue({

@@ -131,7 +131,7 @@ describe("Synced page banner", () => {
     expect(collection.read).toHaveBeenCalledWith(null);
   });
 
-  it("says edits on a review page stay in Content and merge with each push", () => {
+  it("says what happens to edits on a review page, rather than view only", () => {
     renderUi(
       <SyncedPageBanner
         document={rowPage({
@@ -144,9 +144,116 @@ describe("Synced page banner", () => {
       />,
     );
     expect(banner()?.textContent).toContain(
-      "Edits here stay in Content, and each push merges with them.",
+      "If Content's GitHub bot is installed on the repository, it proposes edits made here in a pull request. Each push merges with those edits.",
     );
     expect(banner()?.textContent).not.toContain("View only");
+  });
+
+  const fileUrl = "https://github.com/acme/handbook/blob/main/docs/a.md";
+  const pullRequest = {
+    number: 12,
+    url: "https://github.com/acme/handbook/pull/12",
+  };
+  const reviewPage = (source: Partial<NonNullable<Document["source"]>>) =>
+    rowPage({
+      source: { mode: "github", writeMode: "review", url: fileUrl, ...source },
+    });
+  const links = () =>
+    Array.from(banner()?.querySelectorAll("a") ?? [], (link) => [
+      link.textContent,
+      link.getAttribute("href"),
+    ]);
+
+  it("links the pull request that carries a page's edits, beside its file", () => {
+    renderUi(
+      <SyncedPageBanner
+        document={reviewPage({ githubWriteBack: { pullRequest } })}
+      />,
+    );
+    expect(links()).toEqual([
+      ["In PR #12", pullRequest.url],
+      ["Open in GitHub", fileUrl],
+    ]);
+    expect(banner()?.querySelector("a")?.getAttribute("target")).toBe("_blank");
+    expect(banner()?.textContent).toBe(
+      "This page follows a file in GitHub. Edits here go to a pull request, and each push merges with them. In PR #12 · Open in GitHub",
+    );
+  });
+
+  it.each([
+    [
+      "waiting",
+      { reason: "waiting", message: "The branch moved." },
+      "New edits to this page are waiting to be sent to GitHub. The branch moved.",
+    ],
+    [
+      "refused",
+      { reason: "refused", message: "This column isn't text.", line: 4 },
+      "New edits to this page can't be sent to GitHub. This column isn't text. See line 4 of the file.",
+    ],
+  ] as const)(
+    "says why edits are %s when no pull request carries any",
+    (_reason, note, said) => {
+      renderUi(
+        <SyncedPageBanner
+          document={reviewPage({ githubWriteBack: { note } })}
+        />,
+      );
+      expect(banner()?.textContent).toContain(`${said} Open in GitHub`);
+      expect(links()).toEqual([["Open in GitHub", fileUrl]]);
+    },
+  );
+
+  it("keeps the pull request's link while newer edits wait, and says they aren't sent", () => {
+    renderUi(
+      <SyncedPageBanner
+        document={reviewPage({
+          githubWriteBack: {
+            pullRequest,
+            note: { reason: "waiting", message: "The branch moved." },
+          },
+        })}
+      />,
+    );
+    expect(banner()?.textContent).toContain(
+      "In PR #12 · New edits to this page are waiting to be sent to GitHub. The branch moved. Open in GitHub",
+    );
+    expect(links()).toEqual([
+      ["In PR #12", pullRequest.url],
+      ["Open in GitHub", fileUrl],
+    ]);
+  });
+
+  it("keeps a held page's offer beside its pull request", () => {
+    resolver.isPending = false;
+    renderUi(
+      <SyncedPageBanner
+        document={{
+          ...reviewPage({
+            syncState: "conflicted",
+            githubWriteBack: { pullRequest },
+          }),
+          canEdit: true,
+        }}
+      />,
+    );
+    expect(banner()?.textContent).toContain(
+      "Use GitHub's version · In PR #12 · Open in GitHub",
+    );
+  });
+
+  it.each([
+    ["nothing", undefined],
+    ["an empty report", {}],
+  ])("says what the bot does when it has sent %s", (_, githubWriteBack) => {
+    renderUi(
+      <SyncedPageBanner
+        document={reviewPage(githubWriteBack ? { githubWriteBack } : {})}
+      />,
+    );
+    expect(banner()?.textContent).toBe(
+      "This page follows a file in GitHub. If Content's GitHub bot is installed on the repository, it proposes edits made here in a pull request. Each push merges with those edits. Open in GitHub",
+    );
   });
 
   it("offers GitHub's version of a held page, after asking", async () => {

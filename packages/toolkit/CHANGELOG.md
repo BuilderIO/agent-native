@@ -1,5 +1,48 @@
 # @agent-native/toolkit
 
+## 0.245.0
+
+### Minor Changes
+
+- 0d06a35: Add the House app toolkit under `@agent-native/toolkit/app/house/*`: mods, custom views, demo mode, inline embeds, draft style, account navigation, weekday choice, schedule labels, taxonomy, change proposals, bot helpers, the mod store, the scoped House stylesheet, and the House settings sections.
+
+  Also add the drag gesture, fluid gesture physics, pointer-down prefetch and haptics hooks.
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [0d06a35]
+- Updated dependencies
+  - @agent-native/design-system@0.245.0
+  - @agent-native/agentkit@0.245.0
+
+## 0.244.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- ceb29db: Background checks that only watch for a change stop polling while the sync stream is connected. The navigate-command check now follows its app-state event instead of reading every 15 seconds, and a new `useSyncStreamConnected()` hook tells other loops when they can do the same. The multi-tab chat checks agent-team runs every 3 seconds only while a chat or sub-agent is running, and once a minute otherwise.
+- Updated dependencies
+  - @agent-native/agentkit@0.244.0
+  - @agent-native/design-system@0.244.0
+
+## 0.243.0
+
+### Minor Changes
+
+- c58e609: Dashboard table columns take `conditionalFormat`: a green-to-red `scale` across the column's range, or `rules` that tint matching cells positive, negative, or warning. Editors can set a scale from the column header menu.
+- 0c648b5: Dashboard tables draw `GROUP BY ROLLUP` subtotal rows: set `config.subtotalKey` to the column holding each row's `GROUPING()` level, and captures keep it.
+
+### Patch Changes
+
+- 05e6b13: The hosted sign-in page starts Google or ChatGPT sign-in straight away inside Agent-Native Desktop when opened with `?signin_provider=google|chatgpt`.
+- Release all public npm packages with a patch version bump.
+- 6723853: `@agent-native/toolkit/markdown-splice` now writes spaces a document changed within one line, such as the two spaces left where a word was deleted. It still keeps the file's own line wrapping, which was all it compared before, so a change of spacing alone no longer read as no change. Words added to a line stay on it, whatever the new text wraps at. When two blocks read alike, as a heading and a new title with the same words can, each block of the file pairs with the one the new text writes the same way, in files with CRLF line endings too.
+- 3838da5: Removing a skill in Settings → Skills now removes every file in its folder, not only its `SKILL.md`, and adding it again keeps its name instead of getting `-2`. Where the host moves removed skills to Trash, the whole folder moves and restores together. `useDeleteResource({ skillFolder: true })` and `DELETE /_agent-native/resources/:id?skillFolder=true` ask for this; a delete without them still deletes one file.
+- Updated dependencies
+  - @agent-native/agentkit@0.243.0
+  - @agent-native/design-system@0.243.0
+
 ## 0.242.0
 
 ### Minor Changes
@@ -2131,28 +2174,5 @@
 
 - Release all public npm packages with a patch version bump.
 - 58d9dc3: Allow callers to keep the AI presence avatar display-only.
-
-## 0.19.4
-
-### Patch Changes
-
-- e29fee8: Add a shared hook for browser-persisted sidebar collapse preferences.
-- cef8c06: Route Clips' shadcn UI primitives through the shared Toolkit while preserving its intentional line-tab variant.
-- Release all public npm packages with a patch version bump.
-- 73c36ce: Preserve non-overlapping local edits when a newer authoritative rich-document revision arrives, and report overlapping changes without replacing the local draft.
-
-## 0.19.3
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- 760d108: Add an opt-in DataGrid edge affordance that reveals horizontally scrollable content without replacing the native scroll surface.
-
-## 0.19.2
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- 0566ce9: Expose resolved composer model selections so hosts can preserve them during attachment and recovery flows.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

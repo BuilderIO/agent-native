@@ -3,16 +3,30 @@
 All notable user-facing changes to Agent-Native Analytics are documented here. Open it any
 time from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-15
+
+### Fixed
+
+- Google Sheets export now saves each person's export to their own Google Drive, using their own Sheets connection.
+
 ## 2026-12-14
 
 ### Added
 
+- Color dashboard table cells by value, with a green-to-red scale or rules such as red below zero.
+- Give dashboard tables subtotal and grand-total rows from a rollup query.
 - Click a KPI tile to see the records behind its number, or its own query result when the tile has no record query.
 - Every chart's panel menu now has Download CSV, which exports the chart's query rows.
 
 ### Improved
 
+- Export any dashboard panel, not just tables, to Google Sheets, with up to 100,000 rows per export.
+- On a dashboard with tabs, the filter bar now shows only the filters that the open tab's charts use.
 - Dashboard results now refresh after an hour instead of 24 hours, so panels pick up new warehouse data the same morning it lands.
+
+### Fixed
+
+- Removing a member and transferring their work to someone else no longer fails with a server error.
 
 ## 2026-12-11
 
@@ -1287,20 +1301,5 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 - Analytics dashboards and scheduled reports are faster and more reliable with large event histories.
 - App branding now uses the product name without the Agent-Native prefix.
 - Settings navigation now keeps Manage agent as a dedicated linked destination at the bottom.
-
-## 2026-07-24
-
-### Improved
-
-- Analytics charts now explain slow loads and offer a direct retry action.
-- Analytics finds saved dashboards and queries far more reliably, and answers list and cohort questions in one query instead of grinding for minutes
-- Secondary controls and dashboard surfaces now use quieter borderless styling.
-- Manage agent is clearly marked as a link to its dedicated page
-- Sidebar utility controls now follow a consistent footer order.
-
-### Fixed
-
-- Daily dashboard emails now load signed reports more reliably instead of falling back to a link-only message
-- Notion access errors now explain that a page needs sharing with the integration, instead of naming an unrelated integration label
 
 For the full list of updates, see the [changelog folder](./changelog/).

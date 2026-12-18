@@ -1,0 +1,88 @@
+---
+title: "Mod CLI 參考"
+description: "Mod CLI 管理原始碼檢出、修補檔堆疊和審查分支。本參考涵蓋指令、旗標、鎖檔與結束代碼。"
+---
+
+# Mod CLI 參考
+
+執行 `npx an-mod`，或使用含範圍名稱的套件 `npx @agent-native/mods`。
+
+```bash
+npx an-mod --help
+npx an-mod find "paste table" --repo excalidraw --json
+```
+
+[快速入門](/docs/mod-cli/)
+
+## 共用旗標 {#flags}
+
+| 旗標               | 意義                                                                                                                         |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| `--help`           | 顯示指令清單。執行 `help` 或省略指令效果相同。                                                                               |
+| `--json`           | 傳回包含 `protocolVersion` 和 `state` 的機器可讀輸出。每個指令都可用。                                                       |
+| `--repo <target>`  | 選擇已安裝的應用程式或 Git 路徑。`find`、堆疊指令、`init` 和 `diff` 都接受。沒有目標時，搜尋涵蓋目錄，Git 操作使用目前檢出。 |
+| `--dir <parent>`   | 覆寫 `AGENT_NATIVE_APPS_DIR` 或預設的 `~/.agent-native/apps`。`install`、`open`、`shortcut` 以及接受 `--repo` 的指令都接受。 |
+| `--catalog <file>` | 為 `install`、`find`、`info`、`add` 或 `update` 使用本機索引。覆寫 `AGENT_NATIVE_MODS_CATALOG`。                             |
+
+## 應用程式與探索 {#apps}
+
+| 指令                    | 行為                                                                                                                                               |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `install <app>`         | 複製目錄別名或 `owner/repo@ref`。ref 可省略。用 `--no-setup` 跳過自動設定，用 `--dock` 建立 macOS 啟動器，用 `--desktop-base` 套用可用的桌面配方。 |
+| `open <app>`            | 啟動已註冊應用程式。用 `--foreground` 讓它保持連接到終端機。                                                                                       |
+| `shortcut add <app>`    | 在 `~/Applications` 中建立一個 macOS 啟動器。                                                                                                      |
+| `shortcut remove <app>` | 移除啟動器並保留原始碼檢出。                                                                                                                       |
+| `find [query]`          | 搜尋 ID、標題、摘要和應用程式。多詞查詢請加引號。                                                                                                  |
+| `info <ref>`            | 用 ID 或 source ID 查看商店條目。                                                                                                                  |
+
+探索過程先試即時索引，再試已驗證的快取，再試內建目錄。取得未快取的原始碼檔案仍需要連線。
+
+## 堆疊指令 {#stack}
+
+| 指令                  | 行為                                                                           |
+| --------------------- | ------------------------------------------------------------------------------ |
+| `add <ref>...`        | 依順序套用 1 到 100 個商店 ID、本機資料夾或 Git 參照。用 `--plan` 先檢視步驟。 |
+| `list`, `status`      | 傳回相同的分支、提交、檢出和堆疊詳情。                                         |
+| `resolve <operation>` | 在 `--verify` 和 `--commit` 中恰選一個。提交需要之前已驗證的候選樹。           |
+| `remove <id>...`      | 移除 1 到 100 個已安裝 ID。請先移除依賴它的變更。                              |
+| `rollback`            | 在新提交中還原上一次本機結果。                                                 |
+
+對於不在商店中的 mod，`add` 和 `info` 也接受 GitHub URL 或 `github:owner/repo/path[@ref]`。請參閱[從 GitHub URL 安裝任意 mod](/docs/mod-cli-stack/#github)。
+
+## 編寫 {#authoring}
+
+| 指令                                 | 行為                                                                          |
+| ------------------------------------ | ----------------------------------------------------------------------------- |
+| `diff`                               | 列印已追蹤的修補檔。`--base <ref>` 預設是 HEAD。                              |
+| `init <id>`                          | 從差異在 `.agent-native/mods/<id>` 下建立一個套件。接受相同的 `--base` 選項。 |
+| `validate [dir]`                     | 檢查本機套件並傳回其清單與摘要。目錄預設是目前資料夾。                        |
+| `publish [dir] --to owner/repo/path` | 為所選資料夾或目前目錄推送一個審查分支。用 `--dry-run` 預覽而不推送。         |
+
+## 更新檢查 {#updates}
+
+`update --check` 把已註冊應用程式與目錄進行比較。排程器還會傳入 `--scheduled` 以跳過未到期的執行。檢查會跳過有未提交變更、忙碌或離線的目標，並且從不套用 mod。
+
+```bash
+npx an-mod update --check
+npx an-mod updates enable --weekly
+npx an-mod updates status
+npx an-mod updates disable
+```
+
+`updates enable` 使用已建置的 CLI 和已安裝的 Node 執行階段。請選擇 `--daily`（預設）或 `--weekly`（週一）。使用者工作透過 launchd、systemd 使用者計時器或 Windows 工作排程器在本機時間上午 10 點執行。
+
+## 鎖檔與桌面版 {#lockfile}
+
+審查分支追蹤 `.agent-native/mods.lock.json`。它記錄上游提交、儲存庫、原始碼樹、有序基底修補檔和每個 mod 的收據。每份收據包含 ID、來源、摘要、意圖、檢查以及是否需要修復。請結合修補檔一起審查該檔案。
+
+除非你在安裝時要求 `--desktop-base`，否則 CLI 從普通上游開始。這個選項會套用目錄中有序的基底修補檔。它不會更動 Agent-Native Desktop 設定檔。僅主機條目請用 [Desktop](/docs/mods/)。原始碼變更請分享[固定的 Git 參照](/docs/mod-cli-publish/#share)，或在 Git 中審查該分支。
+
+## 結束代碼 {#exit-codes}
+
+| 代碼 | 下一步                                                         |
+| ---- | -------------------------------------------------------------- |
+| 0    | 指令成功。變更後請測試應用程式行為。                           |
+| 1    | 查看操作錯誤，例如失敗的 Git 指令。                            |
+| 2    | 修正無效輸入或查看政策拒絕。                                   |
+| 3    | 目標忙碌或已過期。等其他操作結束後再重新整理狀態並重新計畫。   |
+| 4    | [修復候選](/docs/mod-cli-stack/#conflicts)，驗證後再提交修復。 |
