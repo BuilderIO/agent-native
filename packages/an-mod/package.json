@@ -3,6 +3,11 @@
   "version": "0.1.0",
   "description": "Short command for @agent-native/mods",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BuilderIO/agent-native",
+    "directory": "packages/an-mod"
+  },
   "bin": {
     "an-mod": "./cli.js"
   },
