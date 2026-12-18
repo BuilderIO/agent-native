@@ -1105,11 +1105,20 @@ esac
       );
       assert.ok(buildIndex >= 0, `${jobName} has a package build step`);
       assert.ok(publishIndex >= 0, `${jobName} has a publish step`);
-      assert(buildIndex < publishIndex, `${jobName} builds before publishing`);
-      assert.match(
-        String(steps[buildIndex].run),
-        /node --experimental-strip-types scripts\/ci-build-workspaces\.ts --full(\s|$)/,
-        `${jobName} must serialize prerender apps through the helper`,
+      assert.equal(
+        steps.filter((step) => step.name === "Build all packages").length,
+        1,
+        `${jobName} has exactly one package build step`,
+      );
+      assert.equal(
+        publishIndex,
+        buildIndex + 1,
+        `${jobName} publishes immediately after the package build`,
+      );
+      assert.equal(
+        String(steps[buildIndex].run).trim(),
+        "node --experimental-strip-types scripts/ci-build-workspaces.ts --full --include-community-templates",
+        `${jobName} must serialize prerender apps through the helper and keep community templates`,
       );
       assert.doesNotMatch(String(steps[buildIndex].run), /pnpm -r build/);
     }
