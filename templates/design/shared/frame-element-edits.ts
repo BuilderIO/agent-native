@@ -3,7 +3,7 @@ import { parseFragment, type DefaultTreeAdapterTypes as Tree } from "parse5";
 const NODE_ID_ATTRIBUTE = "data-agent-native-node-id";
 const SKIPPED_TAGS = new Set(["script", "style", "link", "meta", "title"]);
 
-function elementSignatures(html: string): Map<string, string> {
+function elementSignatures(root: Tree.DocumentFragment): Map<string, string> {
   const out = new Map<string, string>();
   const walk = (parent: Tree.ParentNode) => {
     for (const node of parent.childNodes) {
@@ -22,13 +22,13 @@ function elementSignatures(html: string): Map<string, string> {
       walk("content" in node ? node.content : node);
     }
   };
-  walk(parseFragment(html));
+  walk(root);
   return out;
 }
 
 // Nested at-rules are flattened to their inner rules, so a media-scoped rule
 // shares a target with the same selector outside it.
-function styleDeclarations(html: string): Map<string, string> {
+function styleDeclarations(root: Tree.DocumentFragment): Map<string, string> {
   const out = new Map<string, string>();
   const walk = (parent: Tree.ParentNode) => {
     for (const node of parent.childNodes) {
@@ -50,7 +50,7 @@ function styleDeclarations(html: string): Map<string, string> {
       } else walk("content" in node ? node.content : node);
     }
   };
-  walk(parseFragment(html));
+  walk(root);
   return out;
 }
 
@@ -63,9 +63,10 @@ export function changedFrameTargets(before: string, after: string): string[] {
   // The editor stamps node ids on first open; that is not an edit by anyone.
   if (stripNodeIds(before) === stripNodeIds(after)) return [];
   const targets: string[] = [];
+  const [beforeTree, afterTree] = [parseFragment(before), parseFragment(after)];
   const pairs: Array<[Map<string, string>, Map<string, string>]> = [
-    [elementSignatures(before), elementSignatures(after)],
-    [styleDeclarations(before), styleDeclarations(after)],
+    [elementSignatures(beforeTree), elementSignatures(afterTree)],
+    [styleDeclarations(beforeTree), styleDeclarations(afterTree)],
   ];
   for (const [before_, after_] of pairs) {
     for (const [key, value] of after_) {

@@ -46,17 +46,17 @@ export async function recordFrameElementEditsRaw(
   tx: DbExec,
   input: Parameters<typeof frameElementEditRows>[0],
 ): Promise<void> {
-  for (const row of frameElementEditRows(input)) {
-    await tx.execute({
-      sql: "INSERT INTO design_frame_element_edits (id, design_id, frame_id, target, edited_by, edited_at) VALUES (?, ?, ?, ?, ?, ?)",
-      args: [
-        row.id,
-        row.designId,
-        row.frameId,
-        row.target,
-        row.editedBy,
-        row.editedAt,
-      ],
-    });
-  }
+  const rows = frameElementEditRows(input);
+  if (rows.length === 0) return;
+  await tx.execute({
+    sql: `INSERT INTO design_frame_element_edits (id, design_id, frame_id, target, edited_by, edited_at) VALUES ${rows.map(() => "(?, ?, ?, ?, ?, ?)").join(", ")}`,
+    args: rows.flatMap((r) => [
+      r.id,
+      r.designId,
+      r.frameId,
+      r.target,
+      r.editedBy,
+      r.editedAt,
+    ]),
+  });
 }

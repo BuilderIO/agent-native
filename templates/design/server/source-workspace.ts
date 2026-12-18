@@ -1032,7 +1032,7 @@ async function writeInlineSourceFileContent(
       await recordFrameElementEdits(tx, {
         designId: args.designId,
         frameId: args.file.id,
-        before: current.content,
+        before: currentFile.content,
         after: authoritativeContent,
       });
 
