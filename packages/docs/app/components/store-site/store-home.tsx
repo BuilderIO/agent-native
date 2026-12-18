@@ -1,8 +1,7 @@
 import { useT } from "@agent-native/core/client/i18n";
 import {
-  IconArrowUpRight,
+  IconArrowRight,
   IconBrandAppleFilled,
-  IconBrandGithub,
   IconBrandMeta,
 } from "@tabler/icons-react";
 import type { ReactNode } from "react";
@@ -19,27 +18,28 @@ import { Fingerprint } from "./home-fingerprint";
 import { AppPlayer, FeatureRow, LiveFilm } from "./home-media";
 import { DirectRoute, ManualRoute } from "./home-routes";
 import { ModCliSection } from "./mod-cli-section";
-import { apps } from "./store-content";
+import { appsById } from "./store-content";
+import { Rail } from "./store-rail";
 import { useDesktopDownloadPath, useStorePath } from "./store-site-flag";
-import { AppIcon } from "./store-tiles";
+import { AppRow, PromoTile, rowGrid } from "./store-tiles";
 
 import "./home.css";
 
 const SOURCE_URL = "https://github.com/BuilderIO/agent-native-desktop";
-const CATALOG = [
-  "t3",
+const highlights = appsById([
   "excalidraw",
+  "photocraft",
   "figcraft",
-  "open-webui",
-  "zed",
-  "ghostty",
-  "appflowy",
+  "hyperframes",
+]);
+const picks = appsById([
   "zen",
-].map((id) => {
-  const app = apps.find((entry) => entry.id === id);
-  if (!app) throw new Error(`Homepage app ${id} is missing from the Store`);
-  return app;
-});
+  "t3",
+  "zed",
+  "appflowy",
+  "open-webui",
+  "ghostty",
+]);
 
 const h2 =
   "m-0 text-balance font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-heading-2)] font-medium leading-[1.1] tracking-[-0.02em] text-[var(--b-text-primary)]";
@@ -48,8 +48,6 @@ const lead =
 const rule = "border-t border-solid border-[var(--b-border-subtle)]";
 const btn =
   "font-[family-name:var(--b-font-sans)]! font-medium! tracking-[-0.01em]!";
-const h3 =
-  "m-0 text-balance font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-heading-2)] font-medium leading-[1.1] tracking-[-0.02em] text-[var(--b-text-primary)]";
 
 function around(text: string, token: string, node: ReactNode) {
   const at = text.indexOf(token);
@@ -75,12 +73,10 @@ function SectionIntro({
   id,
   title,
   body,
-  action,
 }: {
   id: string;
   title: string;
   body: string;
-  action?: ReactNode;
 }) {
   return (
     <PageSection>
@@ -91,7 +87,6 @@ function SectionIntro({
               {title}
             </h2>
             <p className={lead}>{body}</p>
-            {action && <div className="mt-[var(--spacing-3)]">{action}</div>}
           </div>
         </GridCols>
       </GridInner>
@@ -174,78 +169,50 @@ function Catalog() {
   const t = useT();
   const storePath = useStorePath();
   const download = useDesktopDownloadPath();
+  const link =
+    "inline-flex items-center gap-2 text-[var(--b-text-primary)] hover:underline underline-offset-4";
   return (
-    <>
-      <SectionIntro
-        id="home-apps"
-        title={t("desktopHome.appsTitle")}
-        body={t("desktopHome.appsBody")}
-        action={
-          <Button
-            variant="secondary"
-            icon={null}
-            href={storePath("/apps")}
-            className={btn}
-          >
-            {t("store.browseAll")}
-          </Button>
-        }
-      />
-      <PageSection
-        aria-labelledby="home-apps"
-        className="home-defer home-defer-apps"
+    <PageSection gridLines="edges" aria-labelledby="home-apps">
+      <GridInner
+        className={`${rule} flex flex-col gap-[var(--spacing-8)] px-[var(--spacing-10)] py-[var(--spacing-16)] max-md:px-[var(--spacing-6)] max-md:py-[var(--spacing-12)]`}
       >
-        <GridInner>
-          <GridCols className="max-md:grid-cols-1">
-            {CATALOG.map((app) => (
-              <Link
-                key={app.id}
-                data-an-prefetch="viewport"
-                to={storePath("/apps/store/" + app.id)}
-                className="home-cell home-app group"
-              >
-                <AppIcon app={app} size={48} />
-                <span className="flex min-w-0 flex-col gap-[var(--spacing-1)]">
-                  <span className="text-[18px] font-medium leading-[1.3] text-[var(--b-text-primary)]">
-                    {app.name}
-                  </span>
-                  <span className="text-[15px] leading-[1.45] text-[var(--b-text-secondary)]">
-                    {t(`store.summaries.${app.id}`)}
-                  </span>
-                </span>
-                <IconArrowUpRight
-                  size={18}
-                  className="home-app-arrow"
-                  aria-hidden
-                />
-              </Link>
-            ))}
-            <Link
-              data-an-prefetch="viewport"
-              to={download}
-              className="home-cell home-app group"
-            >
-              <span className="home-app-glyph" aria-hidden="true">
-                <IconBrandGithub size={26} stroke={1.5} />
-              </span>
-              <span className="flex min-w-0 flex-col gap-[var(--spacing-1)]">
-                <span className="text-[18px] font-medium leading-[1.3] text-[var(--b-text-primary)]">
-                  {t("desktopHome.importTitle")}
-                </span>
-                <span className="text-[15px] leading-[1.45] text-[var(--b-text-secondary)]">
-                  {t("desktopHome.importBody")}
-                </span>
-              </span>
-              <IconArrowUpRight
-                size={18}
-                className="home-app-arrow"
-                aria-hidden
-              />
-            </Link>
-          </GridCols>
-        </GridInner>
-      </PageSection>
-    </>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <FeatureCopy
+            id="home-apps"
+            title={t("desktopHome.appsTitle")}
+            body={t("desktopHome.appsBody")}
+          />
+          <Link to={storePath("/apps")} className={link}>
+            {t("store.browseAll")}{" "}
+            <IconArrowRight size={18} aria-hidden className="rtl:rotate-180" />
+          </Link>
+        </div>
+        <Rail>
+          {highlights.map((app) => (
+            <PromoTile key={app.id} app={app} />
+          ))}
+        </Rail>
+        <div className={rowGrid}>
+          {picks.map((app) => (
+            <AppRow key={app.id} app={app} />
+          ))}
+        </div>
+        <div className="flex flex-wrap justify-between gap-4">
+          <Link to={storePath("/apps/alternatives")} className={link}>
+            {t("alternatives.hub")}{" "}
+            <IconArrowRight size={18} aria-hidden className="rtl:rotate-180" />
+          </Link>
+          <Link
+            to={download}
+            className={link}
+            title={t("desktopHome.importBody")}
+          >
+            {t("desktopHome.importTitle")}{" "}
+            <IconArrowRight size={18} aria-hidden className="rtl:rotate-180" />
+          </Link>
+        </div>
+      </GridInner>
+    </PageSection>
   );
 }
 
@@ -262,7 +229,7 @@ function FeatureCopy({
 }) {
   return (
     <div className="flex flex-col items-start gap-[var(--spacing-4)]">
-      <h2 className={h3} id={id}>
+      <h2 className={h2} id={id}>
         {title}
       </h2>
       <p className={lead}>{body}</p>

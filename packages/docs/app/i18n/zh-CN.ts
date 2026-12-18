@@ -88,8 +88,8 @@ const zhCN = {
       "按 ⌘S，选择文件夹并确认保存。若取消，请再按 ⌘S。关闭文件，通过 File → Open 查看刚才的图形。",
   },
   store: {
-    cliTitle: "定制你的专属 {{app}}",
-    cliBody: "查找适用于 {{app}} 的 {{mod}}，了解它会带来哪些变化。",
+    cliTitle: "使用 CLI 或智能体技能",
+    cliBody: "在终端中查找、安装和更新模组，也可以让编程智能体帮你完成。",
     cliSetup: "设置 CLI 和智能体技能",
     cliTerminal: "终端",
     cliSkills: "智能体技能",

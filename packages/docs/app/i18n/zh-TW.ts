@@ -86,8 +86,8 @@ const messages = {
       "按 ⌘S，選擇檔案夾並確認儲存。若取消，請再按 ⌘S。關閉檔案，透過 File → Open 查看剛才的圖形。",
   },
   store: {
-    cliTitle: "打造專屬的 {{app}}",
-    cliBody: "尋找適用於 {{app}} 的 {{mod}}，了解它會帶來哪些變更。",
+    cliTitle: "使用 CLI 或代理技能",
+    cliBody: "在終端機中搜尋、安裝和更新模組，也可以交給程式設計代理處理。",
     cliSetup: "設定 CLI 與代理技能",
     cliTerminal: "終端機",
     cliSkills: "代理技能",

@@ -14,7 +14,7 @@ import { IconButton } from "../website-redesign/ds/icon-button";
 import { useSnackbar } from "../website-redesign/ds/snackbar";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { appName, icon, useDemoSteps } from "./store-demo-kit";
-import { modName, useModCopy } from "./store-mods-copy";
+import { modName } from "./store-mods-copy";
 import type { Mod } from "./store-mods-data";
 import { useStorePath } from "./store-site-flag";
 
@@ -29,9 +29,6 @@ const examples = [
 ] satisfies { repo: Mod["app"]; id: Mod["id"] }[];
 
 const durations = examples.map(() => 9000);
-
-const installer = "npx skills add BuilderIO/agent-native";
-const skillOption = "--skill an-mod-search";
 
 function CopySnippet({
   value,
@@ -65,7 +62,6 @@ function CopySnippet({
 export function ModCliSection() {
   const t = useT();
   const path = useStorePath();
-  const copy = useModCopy();
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [copies, setCopies] = useState(0);
@@ -76,16 +72,12 @@ export function ModCliSection() {
   });
   const slides = examples.map(({ repo, id }) => {
     const app = repo === "code-server" ? "VS Code" : appName(repo);
-    const context = {
-      app: repo === "code-server" ? "VS Code (Open Source)" : app,
-      mod: copy.name(id),
-    };
+    const query = modName(id).toLowerCase();
     return {
       app,
       repo,
-      title: t("store.cliTitle", { app }),
-      body: t("store.cliBody", context),
-      skill: `/an-mod-search ${modName(id).toLowerCase()}`,
+      command: `npx an-mod search "${query}"`,
+      skill: `/an-mod-search ${query}`,
     };
   });
   const pause = () => setCopies((count) => count + 1);
@@ -109,44 +101,15 @@ export function ModCliSection() {
     >
       <GridInner className="grid items-center gap-[var(--spacing-10)] px-[var(--b-hero-px)] py-[var(--spacing-16)] lg:grid-cols-[0.85fr_1.15fr]">
         <div className="flex min-w-0 flex-col items-start gap-4">
-          <div className="mod-cli-layers">
-            {slides.map(({ repo }, index) => (
-              <img
-                key={repo}
-                className="mod-cli-slide"
-                aria-hidden={index !== step}
-                src={
-                  repo === "code-server"
-                    ? "/store-preview/icons/code-server.svg"
-                    : icon(repo)
-                }
-                alt=""
-                width={52}
-                height={52}
-                loading="lazy"
-                decoding="async"
-              />
-            ))}
-          </div>
-          <div className="mod-cli-layers">
-            {slides.map(({ repo, title, body }, index) => (
-              <div
-                key={repo}
-                className="mod-cli-slide flex flex-col gap-4"
-                aria-hidden={index !== step}
-              >
-                <h2
-                  id={index === step ? "mod-cli" : undefined}
-                  className="m-0 lg:max-w-[10.5em] text-balance text-[length:var(--b-t-heading-3)] font-medium leading-[1.1] tracking-[-0.035em]"
-                >
-                  {title}
-                </h2>
-                <p className="m-0 max-w-[52ch] text-pretty text-[length:var(--b-hero-body-size)] leading-[1.5] text-[var(--b-text-secondary)]">
-                  {body}
-                </p>
-              </div>
-            ))}
-          </div>
+          <h2
+            id="mod-cli"
+            className="m-0 text-balance text-[length:var(--b-t-heading-2)] font-medium leading-[1.1] tracking-[-0.02em]"
+          >
+            {t("store.cliTitle")}
+          </h2>
+          <p className="m-0 max-w-[42ch] text-pretty text-[length:var(--b-t-paragraph-1)] leading-[1.35] text-[var(--b-text-secondary)]">
+            {t("store.cliBody")}
+          </p>
           <Link
             to={path("/docs/mod-cli")}
             className="inline-flex items-center gap-2 text-[length:var(--b-t-paragraph-2)] font-medium text-[var(--b-text-primary)] underline-offset-4 hover:underline! focus-visible:underline!"
@@ -160,7 +123,7 @@ export function ModCliSection() {
           </Link>
         </div>
         <div className="mod-cli-layers mod-cli-deck">
-          {slides.map(({ repo, skill }, index) => (
+          {slides.map(({ app, repo, command, skill }, index) => (
             <div
               key={repo}
               aria-hidden={index !== step}
@@ -172,10 +135,23 @@ export function ModCliSection() {
                   <h3 className={label}>
                     <IconTerminal2 size={18} aria-hidden />
                     {t("store.cliTerminal")}
+                    <span aria-hidden>·</span>
+                    <img
+                      src={
+                        repo === "code-server"
+                          ? "/store-preview/icons/code-server.svg"
+                          : icon(repo)
+                      }
+                      width={20}
+                      height={20}
+                      alt=""
+                      loading="lazy"
+                    />
+                    {app}
                   </h3>
                   <CopySnippet
                     label={t("common.copyCode")}
-                    value={`${installer} ${skillOption}`}
+                    value={command}
                     pause={pause}
                   />
                 </div>
@@ -186,8 +162,7 @@ export function ModCliSection() {
                   >
                     ${" "}
                   </span>
-                  {installer}{" "}
-                  <span className="whitespace-nowrap">{skillOption}</span>
+                  {command}
                 </code>
               </div>
               <div className="mod-cli-example flex flex-col gap-3 border-t border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] px-4 pt-4 pb-6 sm:px-7">

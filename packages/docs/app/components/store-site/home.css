@@ -99,9 +99,6 @@
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
 }
-.home-defer-apps {
-  contain-intrinsic-size: auto 504px;
-}
 .home-defer-player {
   contain-intrinsic-size: auto 1019px;
 }
@@ -112,9 +109,6 @@
   contain-intrinsic-size: auto 570px;
 }
 @media (max-width: 767px) {
-  .home-defer-apps {
-    contain-intrinsic-size: auto 964px;
-  }
   .home-defer-player {
     contain-intrinsic-size: auto 526px;
   }
@@ -258,57 +252,6 @@
 }
 .home-route-end:last-of-type {
   right: -6px;
-}
-
-/* App catalog */
-.home-app {
-  position: relative;
-  display: flex;
-  align-items: flex-start;
-  gap: var(--spacing-4);
-  min-height: 168px;
-  box-sizing: border-box;
-  padding: var(--spacing-8) var(--spacing-10);
-  text-decoration: none;
-}
-.home-app::before {
-  content: "";
-  position: absolute;
-  inset: 0 1px;
-  z-index: -1;
-  background: color-mix(in srgb, var(--b-bg-raised) 70%, transparent);
-  opacity: 0;
-  transition: opacity 0.15s ease;
-}
-.home-app:hover {
-  text-decoration: none;
-}
-.home-app:hover::before {
-  opacity: 1;
-}
-.home-app-glyph {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  border: 1px solid var(--b-border-default);
-  border-radius: var(--b-radius-md);
-  color: var(--b-text-primary);
-}
-.home-app-arrow {
-  position: absolute;
-  top: var(--spacing-8);
-  right: var(--spacing-8);
-  color: var(--b-text-muted);
-  transition:
-    color 0.15s ease,
-    translate 0.15s ease;
-}
-.home-app:hover .home-app-arrow {
-  color: var(--b-text-primary);
-  translate: 2px -2px;
 }
 
 /* Feature rows: copy in one grid column, the recording across the other two.
@@ -474,15 +417,6 @@
     min-width: 0;
     scroll-snap-align: start;
   }
-  .home-app {
-    flex-direction: column;
-    min-height: 0;
-    padding: var(--spacing-6);
-  }
-  .home-app-arrow {
-    top: var(--spacing-6);
-    right: var(--spacing-6);
-  }
 }
 
 @media (max-width: 767px) {
@@ -491,12 +425,6 @@
   }
   .home-feature-controls {
     padding-inline: var(--spacing-6);
-  }
-  /* Full-width tiles would be split into thirds by the page lines. */
-  .home-app {
-    flex-direction: row;
-    isolation: isolate;
-    background: var(--b-bg-page);
   }
   .home-route {
     grid-template-columns: minmax(0, 1fr);
@@ -521,8 +449,6 @@
   .home-player-stage > .home-film,
   .home-film-stage,
   .home-film-toggle,
-  .home-app::before,
-  .home-app-arrow,
   .home-pick,
   .home-pick img {
     transition: none;

@@ -49,20 +49,22 @@ function showSection(reduced = false) {
   );
 }
 
+// oracle-change(packages/docs/app/components/store-site/mod-cli-section.test.tsx): each terminal example now searches for the same mod as the skill.
 it("copies executable lines without shell prompts and separately copies the skill command", async () => {
   const clipboard = vi
     .mocked(copyText)
     .mockResolvedValueOnce(true)
     .mockResolvedValueOnce(false);
   showSection();
+  expect(
+    screen.getByRole("heading", { name: "Use the CLI or agent skills" }),
+  ).toBeDefined();
   expect(screen.getByRole("link").getAttribute("href")).toBe("/docs/mod-cli/");
   fireEvent.click(screen.getByRole("button", { name: "Copy code" }));
   await waitFor(() =>
     expect(screen.getByRole("status").textContent).toContain("Copied"),
   );
-  expect(clipboard).toHaveBeenCalledWith(
-    "npx skills add BuilderIO/agent-native --skill an-mod-search",
-  );
+  expect(clipboard).toHaveBeenCalledWith('npx an-mod search "paste table"');
   fireEvent.click(screen.getByRole("button", { name: "Copy prompt" }));
   await waitFor(() =>
     expect(screen.getByRole("status").textContent).toContain("Copy failed"),
@@ -77,8 +79,8 @@ async function tick(ms = 9000) {
 }
 
 const button = (name: string) => screen.getByRole("button", { name });
-const headline = (app: string) =>
-  screen.getByRole("heading", { name: `Customize your own ${app}` });
+const example = (app: string) =>
+  screen.getByRole("heading", { name: new RegExp(`Terminal.*${app}$`) });
 
 it("rotates only while visible and stops for hover, focus and copy", async () => {
   vi.useFakeTimers();
@@ -88,23 +90,23 @@ it("rotates only while visible and stops for hover, focus and copy", async () =>
   const section = screen.getByRole("region");
   fireEvent.mouseEnter(section);
   await tick();
-  expect(headline("Excalidraw")).toBeDefined();
+  expect(example("Excalidraw")).toBeDefined();
   fireEvent.focus(button("Copy code"));
   fireEvent.mouseLeave(section);
   await tick();
-  expect(headline("Excalidraw")).toBeDefined();
+  expect(example("Excalidraw")).toBeDefined();
   fireEvent.blur(button("Copy code"));
   await tick();
-  expect(headline("VS Code")).toBeDefined();
+  expect(example("VS Code")).toBeDefined();
   await tick(8000);
   fireEvent.click(button("Copy code"));
   await tick(2000);
-  expect(headline("VS Code")).toBeDefined();
+  expect(example("VS Code")).toBeDefined();
   expect(copyText).toHaveBeenLastCalledWith(
-    "npx skills add BuilderIO/agent-native --skill an-mod-search",
+    'npx an-mod search "vertical tabs"',
   );
   await tick(7000);
-  expect(headline("Zed")).toBeDefined();
+  expect(example("Zed")).toBeDefined();
 });
 
 it("keeps the quickstart still with reduced motion and exposes only copy buttons", async () => {
@@ -113,7 +115,7 @@ it("keeps the quickstart still with reduced motion and exposes only copy buttons
   showSection(true);
   await tick(20);
   await tick(27000);
-  expect(headline("Excalidraw")).toBeDefined();
+  expect(example("Excalidraw")).toBeDefined();
   expect(screen.getAllByRole("button")).toEqual([
     button("Copy code"),
     button("Copy prompt"),
@@ -146,14 +148,12 @@ it("pairs each catalog entry with a query for the installed skill", async () => 
     ["Excalidraw", "excalidraw", "excalidraw-paste-table", "Paste table"],
   ] as const) {
     await tick();
-    expect(headline(app)).toBeDefined();
+    expect(example(app)).toBeDefined();
     fireEvent.click(button("Copy code"));
     const listing = catalog.mods.find((entry) => entry.id === id);
     expect(listing).toMatchObject({ app: repo, title: mod });
     const text = vi.mocked(copyText).mock.lastCall?.[0];
-    expect(text).toBe(
-      "npx skills add BuilderIO/agent-native --skill an-mod-search",
-    );
+    expect(text).toBe(`npx an-mod search "${mod.toLowerCase()}"`);
     expect(text).not.toContain("--repo");
     fireEvent.click(button("Copy prompt"));
     const skill = `/an-mod-search ${mod.toLowerCase()}`;

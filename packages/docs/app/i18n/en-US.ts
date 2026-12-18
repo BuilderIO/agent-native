@@ -125,8 +125,9 @@ const enUS = {
       "Press ⌘S, choose a folder and confirm Save. If you cancel, press ⌘S again. Close the file and use File → Open to check your drawing.",
   },
   store: {
-    cliTitle: "Customize your own {{app}}",
-    cliBody: "Find {{mod}} for {{app}} and see what it changes.",
+    cliTitle: "Use the CLI or agent skills",
+    cliBody:
+      "Find, install, and update mods from your terminal or ask your coding agent to do it for you.",
     cliSetup: "Set up the CLI and Agent Skills",
     cliTerminal: "Terminal",
     cliSkills: "Agent Skills",

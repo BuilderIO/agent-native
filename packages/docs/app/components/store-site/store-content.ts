@@ -1013,7 +1013,7 @@ export const appGroups = [
   },
 ] as const;
 export type AppGroupId = (typeof appGroups)[number]["id"];
-function appsById(ids: readonly string[]) {
+export function appsById(ids: readonly string[]) {
   return ids.flatMap((id) => apps.find((app) => app.id === id) ?? []);
 }
 export function appsInGroup(id: AppGroupId) {

@@ -118,8 +118,9 @@ const koKR = {
       "⌘S를 누르고 폴더를 선택한 다음 저장하세요. 취소했다면 ⌘S를 다시 누르세요. 파일을 닫고 File → Open으로 그림을 확인하세요.",
   },
   store: {
-    cliTitle: "나만의 {{app}} 만들기",
-    cliBody: "{{app}}용 {{mod}} 모드를 찾아 변경 사항을 확인하세요.",
+    cliTitle: "CLI 또는 에이전트 스킬 사용하기",
+    cliBody:
+      "터미널에서 모드를 검색하고 설치하고 업데이트하세요. 코딩 에이전트에게 맡길 수도 있습니다.",
     cliSetup: "CLI 및 에이전트 스킬 설정",
     cliTerminal: "터미널",
     cliSkills: "에이전트 스킬",
