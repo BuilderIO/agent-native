@@ -2108,7 +2108,7 @@ https://raw.githubusercontent.com/dream-num/univer/main/docs/img/readme/workspac
 Open WebUI (frame from the project demo)
 https://cdn.openwebui.com/open-webui-demo.gif
 
-OpenClaw 2026.12.13 (local Control UI capture, model settings)
+OpenClaw 2026.12.13 (local Control UI capture, chat with fictional session data)
 https://github.com/openclaw/openclaw
 
 Syncthing (Getting Started guide)
@@ -2127,7 +2127,10 @@ https://mintcdn.com/dripart/Y1vvksJIVhyGxEpl/images/tutorial/gettingstarted/resu
 https://mintcdn.com/dripart/OltlUSVBSNcJsDMs/images/tutorial/basic/text-image-workflow.jpg
 
 Zen Browser, https://zen-browser.app/
-zen-1.webp is a frame from /media/split-views/video.mp4.
+zen.webp is a local capture of Zen Browser 1.27b in split view with two sample pages.
+The Blue Marble (NASA / Apollo 17 crew) and Earthrise (NASA / Bill Anders):
+https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg
+https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg
 zen-2.webp and zen-3.webp are /media/glance/poster.webp and /media/compact-mode/poster.webp.
 Zen icon from https://zen-browser.app/favicon.svg, rasterized at 256px.
 

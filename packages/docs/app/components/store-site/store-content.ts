@@ -817,7 +817,7 @@ const shotSizes: Partial<
     [1440, 900],
   ],
   "open-webui": [[960, 540]],
-  openclaw: [[1280, 800]],
+  openclaw: [[2176, 1360]],
   opencode: [
     [2880, 1800],
     [2880, 1800],
@@ -910,7 +910,7 @@ const shotSizes: Partial<
   worldmonitor: [[2880, 1800]],
   zed: [[1700, 1067]],
   zen: [
-    [1280, 720],
+    [2176, 1360],
     [1280, 859],
     [1280, 859],
   ],
