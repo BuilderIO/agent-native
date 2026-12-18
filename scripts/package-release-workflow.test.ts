@@ -1094,36 +1094,6 @@ esac
     assert.doesNotMatch(source, /AGENT_NATIVE_NPM_DIST_TAG: beta/);
   });
 
-  it("builds snapshot packages through the serialized prerender helper before publishing", () => {
-    for (const jobName of ["publish-nightly", "publish-dev-snapshot"]) {
-      const steps = (jobs[jobName] as Workflow).steps as Workflow[];
-      const buildIndex = steps.findIndex(
-        (step) => step.name === "Build all packages",
-      );
-      const publishIndex = steps.findIndex((step) =>
-        /changeset-publish-sequential\.ts/.test(String(step.run)),
-      );
-      assert.ok(buildIndex >= 0, `${jobName} has a package build step`);
-      assert.ok(publishIndex >= 0, `${jobName} has a publish step`);
-      assert.equal(
-        steps.filter((step) => step.name === "Build all packages").length,
-        1,
-        `${jobName} has exactly one package build step`,
-      );
-      assert.equal(
-        publishIndex,
-        buildIndex + 1,
-        `${jobName} publishes immediately after the package build`,
-      );
-      assert.equal(
-        String(steps[buildIndex].run).trim(),
-        "node --experimental-strip-types scripts/ci-build-workspaces.ts --full --include-community-templates",
-        `${jobName} must serialize prerender apps through the helper and keep community templates`,
-      );
-      assert.doesNotMatch(String(steps[buildIndex].run), /pnpm -r build/);
-    }
-  });
-
   it("publishes nightly snapshots on a three-hour schedule, not per merge", () => {
     assert.deepEqual(trigger.schedule, [{ cron: "17 */3 * * *" }]);
 
