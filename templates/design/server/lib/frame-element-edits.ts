@@ -32,13 +32,24 @@ function frameElementEditRows(input: {
   }));
 }
 
+// PostgreSQL caps a statement at 65535 bound values; 6 per row.
+const INSERT_CHUNK = 1000;
+
+function* chunked<T>(rows: T[]): Generator<T[]> {
+  for (let i = 0; i < rows.length; i += INSERT_CHUNK) {
+    yield rows.slice(i, i + INSERT_CHUNK);
+  }
+}
+
 export async function recordFrameElementEdits(
   tx: Tx,
   input: Parameters<typeof frameElementEditRows>[0],
 ): Promise<void> {
   const rows = frameElementEditRows(input);
   if (rows.length === 0) return;
-  await tx.insert(schema.designFrameElementEdits).values(rows);
+  for (const chunk of chunked(rows)) {
+    await tx.insert(schema.designFrameElementEdits).values(chunk);
+  }
 }
 
 /** For callers inside a raw `DbExec` transaction, which has no query builder. */
@@ -48,16 +59,18 @@ export async function recordFrameElementEditsRaw(
 ): Promise<void> {
   const rows = frameElementEditRows(input);
   if (rows.length === 0) return;
-  // raw-sql-ok: only "?" placeholders are interpolated; every value is bound.
-  await tx.execute({
-    sql: `INSERT INTO design_frame_element_edits (id, design_id, frame_id, target, edited_by, edited_at) VALUES ${rows.map(() => "(?, ?, ?, ?, ?, ?)").join(", ")}`,
-    args: rows.flatMap((r) => [
-      r.id,
-      r.designId,
-      r.frameId,
-      r.target,
-      r.editedBy,
-      r.editedAt,
-    ]),
-  });
+  for (const chunk of chunked(rows)) {
+    // raw-sql-ok: only "?" placeholders are interpolated; every value is bound.
+    await tx.execute({
+      sql: `INSERT INTO design_frame_element_edits (id, design_id, frame_id, target, edited_by, edited_at) VALUES ${chunk.map(() => "(?, ?, ?, ?, ?, ?)").join(", ")}`,
+      args: chunk.flatMap((r) => [
+        r.id,
+        r.designId,
+        r.frameId,
+        r.target,
+        r.editedBy,
+        r.editedAt,
+      ]),
+    });
+  }
 }
