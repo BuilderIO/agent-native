@@ -2491,6 +2491,8 @@ export default {
     copyAgentPrompt: "エージェント用プロンプトをコピー",
   },
   layersPanel: {
+    stressText: "テキストを伸ばす",
+    checkTapZones: "タップ領域を確認",
     title: "レイヤー",
     screens: "フレーム",
     pages: "ページ",

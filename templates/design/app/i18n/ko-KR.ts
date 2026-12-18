@@ -2461,6 +2461,8 @@ export default {
     copyAgentPrompt: "에이전트 프롬프트 복사",
   },
   layersPanel: {
+    stressText: "텍스트 늘리기",
+    checkTapZones: "터치 영역 확인",
     title: "레이어",
     screens: "프레임",
     pages: "페이지",

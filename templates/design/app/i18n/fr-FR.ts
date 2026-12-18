@@ -2535,6 +2535,8 @@ export default {
     copyAgentPrompt: "Copier le prompt de l'agent",
   },
   layersPanel: {
+    stressText: "Allonger le texte",
+    checkTapZones: "Vérifier les zones tactiles",
     title: "Calques",
     screens: "Cadres",
     pages: "Pages",

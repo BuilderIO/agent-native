@@ -122,3 +122,4 @@ export {
   createLocalModelStorage,
   type LocalModelStorageBinding,
 } from "../local-model-storage.js";
+export { useStarterMod } from "./use-starter-mod.js";

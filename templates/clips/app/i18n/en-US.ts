@@ -1697,6 +1697,10 @@ const messages = {
     editLabel: "Edit clip title",
   },
   chapterList: {
+    intro: "Introduction",
+    copyChapters: "Copy chapters",
+    loopSelection: "Loop selection",
+    stopLoop: "Stop looping",
     add: "Add chapters",
     editLabel: "Edit chapters",
     placeholder: "0:00 Introduction\n1:30 Next section",

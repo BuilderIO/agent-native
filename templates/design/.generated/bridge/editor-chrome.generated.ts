@@ -1465,10 +1465,10 @@ export const editorChromeBridgeScript: string = `"use strict";
   }
 
   // shared/relative-position-containing-block.ts
-  function relativePositionContainingBlockDirection(element, getComputedStyle) {
+  function relativePositionContainingBlockDirection(element, getComputedStyle2) {
     let ancestor = element.parentElement;
     while (ancestor) {
-      const styles = getComputedStyle(ancestor);
+      const styles = getComputedStyle2(ancestor);
       const display = styles.display;
       if (display === "inline" || display === "contents") {
         ancestor = ancestor.parentElement;
@@ -1484,8 +1484,8 @@ export const editorChromeBridgeScript: string = `"use strict";
 
   // shared/source-equivalent-selector.ts
   var SOURCE_EQUIVALENT_SELECTOR_PREFIX = "source-equivalent:v1:";
-  function sourceEquivalentSelectorPath(selector) {
-    return selector.startsWith(SOURCE_EQUIVALENT_SELECTOR_PREFIX) ? selector.slice(SOURCE_EQUIVALENT_SELECTOR_PREFIX.length) : selector;
+  function sourceEquivalentSelectorPath(selector2) {
+    return selector2.startsWith(SOURCE_EQUIVALENT_SELECTOR_PREFIX) ? selector2.slice(SOURCE_EQUIVALENT_SELECTOR_PREFIX.length) : selector2;
   }
   function alpineGeneratedChildrenOf(parent) {
     const generated = [];
@@ -1519,17 +1519,17 @@ export const editorChromeBridgeScript: string = `"use strict";
   function isEditorInjectedElement(el) {
     return !!(el.getAttribute && (el.getAttribute("data-agent-native-edit-overlay") !== null || el.getAttribute("data-agent-native-hit-test-preview") !== null));
   }
-  function resolveSourceEquivalentSelector(doc, selector) {
-    if (!selector.startsWith(SOURCE_EQUIVALENT_SELECTOR_PREFIX)) {
-      return doc.querySelector(selector);
+  function resolveSourceEquivalentSelector(doc, selector2) {
+    if (!selector2.startsWith(SOURCE_EQUIVALENT_SELECTOR_PREFIX)) {
+      return doc.querySelector(selector2);
     }
-    const resolution = resolveSourceEquivalentSelectorResult(doc, selector);
+    const resolution = resolveSourceEquivalentSelectorResult(doc, selector2);
     return resolution.status === "matched" ? resolution.element : null;
   }
-  function resolveSourceEquivalentSelectorResult(doc, selector) {
-    if (!selector.startsWith(SOURCE_EQUIVALENT_SELECTOR_PREFIX)) {
+  function resolveSourceEquivalentSelectorResult(doc, selector2) {
+    if (!selector2.startsWith(SOURCE_EQUIVALENT_SELECTOR_PREFIX)) {
       try {
-        const element = doc.querySelector(selector);
+        const element = doc.querySelector(selector2);
         return element ? { status: "matched", element } : { status: "not-found" };
       } catch (error) {
         if (typeof error === "object" && error !== null && "name" in error && error.name === "SyntaxError") {
@@ -1538,7 +1538,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         throw error;
       }
     }
-    const sourcePath = sourceEquivalentSelectorPath(selector);
+    const sourcePath = sourceEquivalentSelectorPath(selector2);
     const parts = sourcePath.split(" > ");
     if (parts.length < 2 || parts[0] !== "body") {
       return { status: "invalid-selector", format: "source-path" };
@@ -2892,6 +2892,84 @@ export const editorChromeBridgeScript: string = `"use strict";
   // app/components/design/bridge/native-region-export.ts
   var NATIVE_REGION_EXPORT_ATTRIBUTE = "data-an-native-region-export";
   var NATIVE_EDITOR_VIEWPORT_CLIP_RULE = \`html:not([data-agent-native-interact]):not([\${NATIVE_REGION_EXPORT_ATTRIBUTE}]){overflow:clip}\`;
+
+  // app/components/design/bridge/preview-checks.ts
+  function selector(element) {
+    const path = [];
+    for (let node = element; node && node !== document.body; node = node.parentElement) {
+      let index = 1;
+      for (let prev = node.previousElementSibling; prev; prev = prev.previousElementSibling)
+        index++;
+      path.unshift(":nth-child(" + index + ")");
+    }
+    return "body > " + path.join(" > ");
+  }
+  function previewChecks(stress, targets) {
+    const sheet = new CSSStyleSheet();
+    if (stress) {
+      for (const element of document.body.querySelectorAll(
+        "button,a,label,span,p,h1,h2,h3,h4,h5,h6,li,div,[role=button]"
+      )) {
+        if (element.closest(
+          "[contenteditable=true],[aria-hidden=true],[data-editor-chrome]"
+        ) || !element.offsetWidth || element.children.length)
+          continue;
+        const text = element.innerText.trim();
+        if (text.length < 2 || !/\\p{L}/u.test(text) || /\\d+\\s*[×x]\\s*\\d+/.test(text) || !["none", "normal"].includes(
+          getComputedStyle(element, "::after").content
+        ))
+          continue;
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        const width = Array.from(range.getClientRects()).reduce(
+          (total, rect) => total + rect.width,
+          0
+        );
+        if (!width) continue;
+        sheet.insertRule(
+          selector(element) + '::after { content: "" !important; display:inline-block !important; flex:none !important; vertical-align:baseline; width:' + width * 0.35 + // guard:allow-raw-color Isolated user documents have no editor palette.
+          "px !important; height:.72em !important; background:repeating-linear-gradient(120deg,#a78bfa99 0 2px,#c4b5fd44 2px 4px) !important }"
+        );
+      }
+    }
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+    if (targets) {
+      const boxes = Array.from(
+        document.body.querySelectorAll(
+          "a[href],button,input,select,textarea,summary,[role=button],[role=link],[role=checkbox],[role=switch],[tabindex]"
+        )
+      ).filter(
+        (el) => el.tabIndex >= 0 && !el.matches(":disabled") && !el.closest("[inert],[aria-hidden=true],[data-editor-chrome]") && getComputedStyle(el).visibility === "visible"
+      ).map((el) => ({ el, box: el.getBoundingClientRect() })).filter(({ box }) => box.width && box.height);
+      for (const { el, box } of boxes) {
+        const overlap = boxes.some(
+          ({ el: other, box: b }) => !el.contains(other) && !other.contains(el) && box.left < b.right && box.right > b.left && box.top < b.bottom && box.bottom > b.top
+        );
+        if (!overlap && box.width >= 44 && box.height >= 44) continue;
+        const color = overlap ? "#e11d48" : "#d97706";
+        sheet.insertRule(
+          selector(el) + "{outline: 2px solid " + color + " !important; outline-offset:1px !important; box-shadow: inset 0 0 0 100vmax " + color + "22 !important}"
+        );
+      }
+    }
+    const restore = () => {
+      document.adoptedStyleSheets = document.adoptedStyleSheets.filter(
+        (item) => item !== sheet
+      );
+      window.removeEventListener("keydown", escape, true);
+    };
+    function escape(e) {
+      if (e.key === "Escape") {
+        restore();
+        window.parent.postMessage(
+          { type: "agent-native:preview-checks-ended" },
+          "*"
+        );
+      }
+    }
+    window.addEventListener("keydown", escape, true);
+    return restore;
+  }
 
   // app/components/design/bridge/runtime-layer-snapshot.ts
   var RUNTIME_LAYER_SNAPSHOT_MAX_CHARS = 2e6;
@@ -4393,9 +4471,9 @@ export const editorChromeBridgeScript: string = `"use strict";
       var sheet = style.sheet;
       if (!sheet) return;
       runtimeInteractionStatePreviews.forEach(function(entry) {
-        var selector = '[data-an-state-preview-key="' + entry.key + '"][data-an-state-preview="' + entry.state + '"]';
+        var selector2 = '[data-an-state-preview-key="' + entry.key + '"][data-an-state-preview="' + entry.state + '"]';
         try {
-          var index = sheet.insertRule(selector + "{}", sheet.cssRules.length);
+          var index = sheet.insertRule(selector2 + "{}", sheet.cssRules.length);
           var rule = sheet.cssRules[index];
           Object.keys(entry.styles).forEach(function(rawProperty) {
             var property = normalizeInteractionStateProperty(rawProperty);
@@ -4625,11 +4703,11 @@ export const editorChromeBridgeScript: string = `"use strict";
       var value = el && el.getAttribute && el.getAttribute(name);
       return value ? "[" + name + '="' + escapeAttribute(value) + '"]' : "";
     }
-    function isStableIdentitySelector(selector) {
-      if (!selector || /[\\s>+~,]/.test(selector)) return false;
-      if (/^#[^#.:[\\]()]+$/.test(selector)) return true;
+    function isStableIdentitySelector(selector2) {
+      if (!selector2 || /[\\s>+~,]/.test(selector2)) return false;
+      if (/^#[^#.:[\\]()]+$/.test(selector2)) return true;
       return /^\\[(data-agent-native-node-id|data-code-layer-id|data-layer-id|data-builder-id|data-loc)="/.test(
-        selector
+        selector2
       );
     }
     function classSelectorSuffix(el, maxCount) {
@@ -9488,9 +9566,9 @@ export const editorChromeBridgeScript: string = `"use strict";
         el.removeAttribute("data-agent-native-runtime-hidden");
         el.removeAttribute("data-agent-native-previous-display");
       });
-      hiddenSelectors.forEach(function(selector) {
+      hiddenSelectors.forEach(function(selector2) {
         try {
-          document.querySelectorAll(selector).forEach(function(el) {
+          document.querySelectorAll(selector2).forEach(function(el) {
             if (!el.hasAttribute("data-agent-native-runtime-hidden")) {
               el.setAttribute(
                 "data-agent-native-previous-display",
@@ -9506,9 +9584,9 @@ export const editorChromeBridgeScript: string = `"use strict";
       document.querySelectorAll("[data-agent-native-runtime-locked]").forEach(function(el) {
         el.removeAttribute("data-agent-native-runtime-locked");
       });
-      lockedSelectors.forEach(function(selector) {
+      lockedSelectors.forEach(function(selector2) {
         try {
-          document.querySelectorAll(selector).forEach(function(el) {
+          document.querySelectorAll(selector2).forEach(function(el) {
             el.setAttribute("data-agent-native-runtime-locked", "true");
           });
         } catch (_err) {
@@ -9601,14 +9679,14 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (element.nodeName !== "TEMPLATE") return null;
       return element.content ?? null;
     }
-    function findSourceNodeForSelector(root, selector) {
-      var direct = root.querySelector(selector);
+    function findSourceNodeForSelector(root, selector2) {
+      var direct = root.querySelector(selector2);
       if (direct) return { node: direct, inTemplate: false };
       var templates = root.querySelectorAll("template");
       for (var i = 0; i < templates.length; i += 1) {
         var content = templateContentOf(templates[i]);
         if (!content) continue;
-        var nested = findSourceNodeForSelector(content, selector);
+        var nested = findSourceNodeForSelector(content, selector2);
         if (nested.node) return { node: nested.node, inTemplate: true };
       }
       return { node: null, inTemplate: false };
@@ -10187,9 +10265,9 @@ export const editorChromeBridgeScript: string = `"use strict";
       var activeSelector = preferredSelector || (selectedEl ? getSelector(selectedEl) : "");
       var activeCandidates = [];
       if (Array.isArray(selectorCandidates)) {
-        selectorCandidates.forEach(function(selector) {
-          if (typeof selector === "string" && selector && activeCandidates.indexOf(selector) === -1) {
-            activeCandidates.push(selector);
+        selectorCandidates.forEach(function(selector2) {
+          if (typeof selector2 === "string" && selector2 && activeCandidates.indexOf(selector2) === -1) {
+            activeCandidates.push(selector2);
           }
         });
       }
@@ -14612,7 +14690,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         "*"
       );
     }
-    function findRuntimeTarget(selector, selectorCandidates) {
+    function findRuntimeTarget(selector2, selectorCandidates) {
       var candidates = [];
       if (Array.isArray(selectorCandidates)) {
         selectorCandidates.forEach(function(candidate) {
@@ -14621,8 +14699,8 @@ export const editorChromeBridgeScript: string = `"use strict";
           }
         });
       }
-      if (selector && candidates.indexOf(selector) === -1)
-        candidates.push(selector);
+      if (selector2 && candidates.indexOf(selector2) === -1)
+        candidates.push(selector2);
       if (selectedEl && document.documentElement.contains(selectedEl) && (candidates.length === 0 || matchesExactSelectorList(selectedEl, candidates))) {
         return selectedEl;
       }
@@ -14666,13 +14744,13 @@ export const editorChromeBridgeScript: string = `"use strict";
     }
     function resolveNodeHtmlPreviewTarget(target) {
       if (!target || typeof target !== "object") return null;
-      var selector = target.selector;
-      var isSourceEquivalentSelector = typeof selector === "string" && selector.indexOf(SOURCE_EQUIVALENT_SELECTOR_PREFIX) === 0;
+      var selector2 = target.selector;
+      var isSourceEquivalentSelector = typeof selector2 === "string" && selector2.indexOf(SOURCE_EQUIVALENT_SELECTOR_PREFIX) === 0;
       var selectorMatch = null;
       if (isSourceEquivalentSelector) {
         selectorMatch = resolveSourceEquivalentSelector(
           document,
-          selector
+          selector2
         );
       }
       var nodeId = target.nodeId;
@@ -14692,9 +14770,9 @@ export const editorChromeBridgeScript: string = `"use strict";
           return uniqueNodeMatch && !isLayerInteractionBlocked(uniqueNodeMatch) ? uniqueNodeMatch : null;
         }
         if (nodeMatches.length > 1) {
-          if (!selectorMatch && typeof selector === "string" && selector && !isSourceEquivalentSelector) {
+          if (!selectorMatch && typeof selector2 === "string" && selector2 && !isSourceEquivalentSelector) {
             try {
-              selectorMatch = document.querySelector(selector);
+              selectorMatch = document.querySelector(selector2);
             } catch (error) {
               if (typeof error === "object" && error !== null && "name" in error && error.name !== "SyntaxError") {
                 throw error;
@@ -14707,9 +14785,9 @@ export const editorChromeBridgeScript: string = `"use strict";
           return null;
         }
       }
-      if (!selectorMatch && typeof selector === "string" && selector && !isSourceEquivalentSelector) {
+      if (!selectorMatch && typeof selector2 === "string" && selector2 && !isSourceEquivalentSelector) {
         try {
-          selectorMatch = document.querySelector(selector);
+          selectorMatch = document.querySelector(selector2);
         } catch (error) {
           if (typeof error === "object" && error !== null && "name" in error && error.name !== "SyntaxError") {
             throw error;
@@ -14839,7 +14917,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       refreshOverlays();
       postNodeHtmlPreviewApplied(proposalId);
     }
-    function findUniqueRuntimeStructureTarget(selector, sourceId, pendingId, allowDocumentBody = false) {
+    function findUniqueRuntimeStructureTarget(selector2, sourceId, pendingId, allowDocumentBody = false) {
       var matches = /* @__PURE__ */ new Set();
       if (typeof pendingId === "string" && pendingId) {
         try {
@@ -14875,22 +14953,22 @@ export const editorChromeBridgeScript: string = `"use strict";
           } catch (_err) {
           }
         }
-        var hasSourceEquivalentSelector = typeof selector === "string" && selector.startsWith(SOURCE_EQUIVALENT_SELECTOR_PREFIX);
+        var hasSourceEquivalentSelector = typeof selector2 === "string" && selector2.startsWith(SOURCE_EQUIVALENT_SELECTOR_PREFIX);
         if (matches.size > 1 && !hasSourceEquivalentSelector) return null;
         if (matches.size === 1) {
           var sourceMatch = Array.from(matches)[0];
           return sourceMatch && sourceMatch !== document.documentElement && (allowDocumentBody || sourceMatch !== document.body) && !isOverlayElement(sourceMatch) && !isLayerInteractionBlocked(sourceMatch) ? sourceMatch : null;
         }
       }
-      if (typeof selector !== "string" || !selector) {
+      if (typeof selector2 !== "string" || !selector2) {
         return allowDocumentBody && !(typeof sourceId === "string" && sourceId) && !(typeof pendingId === "string" && pendingId) ? document.body : null;
       }
-      if (selector.startsWith(SOURCE_EQUIVALENT_SELECTOR_PREFIX)) {
-        var sourceMatch = resolveSourceEquivalentSelector(document, selector);
+      if (selector2.startsWith(SOURCE_EQUIVALENT_SELECTOR_PREFIX)) {
+        var sourceMatch = resolveSourceEquivalentSelector(document, selector2);
         return sourceMatch && (matches.size === 0 || matches.has(sourceMatch)) && sourceMatch !== document.documentElement && (allowDocumentBody || sourceMatch !== document.body) && !isOverlayElement(sourceMatch) && !isLayerInteractionBlocked(sourceMatch) ? sourceMatch : null;
       }
       try {
-        var selectorMatches = document.querySelectorAll(selector);
+        var selectorMatches = document.querySelectorAll(selector2);
         if (selectorMatches.length !== 1) return null;
         var selectorMatch = selectorMatches[0];
         return selectorMatch !== document.documentElement && (allowDocumentBody || selectorMatch !== document.body) && !isOverlayElement(selectorMatch) && !isLayerInteractionBlocked(selectorMatch) ? selectorMatch : null;
@@ -14898,8 +14976,8 @@ export const editorChromeBridgeScript: string = `"use strict";
         return null;
       }
     }
-    function removeRuntimeTarget(selector, selectorCandidates, requestId, transactionId) {
-      var target = findRuntimeTarget(selector, selectorCandidates);
+    function removeRuntimeTarget(selector2, selectorCandidates, requestId, transactionId) {
+      var target = findRuntimeTarget(selector2, selectorCandidates);
       if (!target || target === document.body || target === document.documentElement) {
         if (typeof requestId === "string" && requestId) {
           window.parent.postMessage(
@@ -15000,9 +15078,9 @@ export const editorChromeBridgeScript: string = `"use strict";
         }
       });
     }
-    function concealPendingRuntimeDelete(selector, selectorCandidates, requestId) {
+    function concealPendingRuntimeDelete(selector2, selectorCandidates, requestId) {
       if (typeof requestId !== "string" || !requestId) return;
-      var target = findRuntimeTarget(selector, selectorCandidates);
+      var target = findRuntimeTarget(selector2, selectorCandidates);
       if (!(target instanceof HTMLElement || target instanceof SVGElement))
         return;
       var attribute = "data-agent-native-pending-delete-style";
@@ -16514,7 +16592,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     function postTextEditingState(el, active, selectorOverride, hasRangeOverride) {
       var range = active ? activeTextEditRange : suspendedTextEditRange?.target === el ? suspendedTextEditRange.range : null;
       var hasRange = hasRangeOverride ?? Boolean(range && !range.collapsed && rangeBelongsToElement(range, el));
-      var selector = selectorOverride || (active ? activeTextEditStyleSelector : suspendedTextEditRange?.target === el ? suspendedTextEditRange.selector : activeTextEditStyleSelector) || (el ? getSelector(el) : "");
+      var selector2 = selectorOverride || (active ? activeTextEditStyleSelector : suspendedTextEditRange?.target === el ? suspendedTextEditRange.selector : activeTextEditStyleSelector) || (el ? getSelector(el) : "");
       var computedStyles;
       var inlineStyles;
       if (el && range && hasRange && rangeBelongsToElement(range, el)) {
@@ -16537,7 +16615,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           type: "text-editing-state",
           active: !!active,
           dirty: !!active && activeTextEditDirty,
-          selector,
+          selector: selector2,
           sourceId: el ? getSourceId(el) || void 0 : void 0,
           hasRange,
           computedStyles,
@@ -24159,11 +24237,11 @@ export const editorChromeBridgeScript: string = `"use strict";
           lastKScaleFactor
         );
         memberStates.forEach(function(state) {
-          var selector = getSelector(state.el);
+          var selector2 = getSelector(state.el);
           var styles = rootStylesForMember(state);
           var originalStyles = originalInlineStylesForPatch(state.el, styles);
           var rootChange = changes.find(function(change) {
-            return change.selector === selector;
+            return change.selector === selector2;
           });
           if (rootChange) {
             rootChange.styles = Object.assign({}, rootChange.styles, styles);
@@ -24174,7 +24252,7 @@ export const editorChromeBridgeScript: string = `"use strict";
             );
           } else {
             changes.unshift({
-              selector,
+              selector: selector2,
               sourceId: getSourceId(state.el) || void 0,
               styles,
               originalStyles,
@@ -26432,9 +26510,15 @@ export const editorChromeBridgeScript: string = `"use strict";
       },
       { capture: true, passive: true }
     );
+    let restorePreviewChecks;
     window.addEventListener("message", function(e) {
       if (e.source !== window.parent) return;
       if (!e.data) return;
+      if (e.data.type === "agent-native:preview-checks") {
+        restorePreviewChecks?.();
+        restorePreviewChecks = e.data.stress === true || e.data.targets === true ? previewChecks(e.data.stress === true, e.data.targets === true) : void 0;
+        return;
+      }
       if (e.data.type === "agent-native:cross-screen-modifier-snapshot-probe") {
         if (typeof e.data.requestId !== "string") return;
         var snapshotId = typeof e.data.snapshotId === "string" ? e.data.snapshotId : void 0;
@@ -27008,9 +27092,9 @@ export const editorChromeBridgeScript: string = `"use strict";
         selectorGroups.forEach(function(group) {
           var selectors = [];
           if (Array.isArray(group)) {
-            group.forEach(function(selector) {
-              if (typeof selector === "string" && selector && selectors.indexOf(selector) === -1) {
-                selectors.push(selector);
+            group.forEach(function(selector2) {
+              if (typeof selector2 === "string" && selector2 && selectors.indexOf(selector2) === -1) {
+                selectors.push(selector2);
               }
             });
           }
@@ -27062,9 +27146,9 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (e.data.type === "select-element") {
         var candidates = [];
         if (Array.isArray(e.data.selectorCandidates)) {
-          e.data.selectorCandidates.forEach(function(selector) {
-            if (typeof selector === "string" && selector && candidates.indexOf(selector) === -1) {
-              candidates.push(selector);
+          e.data.selectorCandidates.forEach(function(selector2) {
+            if (typeof selector2 === "string" && selector2 && candidates.indexOf(selector2) === -1) {
+              candidates.push(selector2);
             }
           });
         }
@@ -27121,9 +27205,9 @@ export const editorChromeBridgeScript: string = `"use strict";
         }
         var hoverCandidates = [];
         if (Array.isArray(e.data.selectorCandidates)) {
-          e.data.selectorCandidates.forEach(function(selector) {
-            if (typeof selector === "string" && selector && hoverCandidates.indexOf(selector) === -1) {
-              hoverCandidates.push(selector);
+          e.data.selectorCandidates.forEach(function(selector2) {
+            if (typeof selector2 === "string" && selector2 && hoverCandidates.indexOf(selector2) === -1) {
+              hoverCandidates.push(selector2);
             }
           });
         }
@@ -28050,8 +28134,8 @@ export const editorChromeBridgeScript: string = `"use strict";
         if (active && !textEditTarget.hasAttribute("data-agent-native-text-editing")) {
           return;
         }
-        var selector = active ? activeTextEditStyleSelector : suspendedTextEditRange?.selector || "";
-        postTextEditingState(textEditTarget, active, selector);
+        var selector2 = active ? activeTextEditStyleSelector : suspendedTextEditRange?.selector || "";
+        postTextEditingState(textEditTarget, active, selector2);
       });
     }
     if (document.fonts && typeof document.fonts.addEventListener === "function") {
@@ -28068,11 +28152,11 @@ export const editorChromeBridgeScript: string = `"use strict";
       collectExportResources: function(html) {
         return collectRuntimeSnapshotResources(html);
       },
-      collectPortableStyleSnapshot: function(screenId, selector, instanceIndex) {
+      collectPortableStyleSnapshot: function(screenId, selector2, instanceIndex) {
         if (screenId !== designCanvasScreenId) return null;
         var target;
         try {
-          target = document.querySelectorAll(selector)[instanceIndex - 1] || null;
+          target = document.querySelectorAll(selector2)[instanceIndex - 1] || null;
         } catch (_error) {
           return { status: "failed" };
         }
@@ -28081,11 +28165,11 @@ export const editorChromeBridgeScript: string = `"use strict";
         if (snapshot === void 0) return { status: "missing" };
         return { status: "captured", snapshot };
       },
-      collectSubtreeColorStyles: function(screenId, selector, instanceIndex) {
+      collectSubtreeColorStyles: function(screenId, selector2, instanceIndex) {
         if (screenId !== designCanvasScreenId) return null;
         var target;
         try {
-          target = document.querySelectorAll(selector)[instanceIndex - 1] || null;
+          target = document.querySelectorAll(selector2)[instanceIndex - 1] || null;
         } catch (_error) {
           return { status: "failed" };
         }
