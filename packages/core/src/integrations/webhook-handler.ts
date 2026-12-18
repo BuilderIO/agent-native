@@ -576,9 +576,11 @@ export async function processIntegrationTask(
   return processIncomingMessage(parsed.incoming, replyOptions, {
     taskId: task.id,
     attempts: task.attempts,
-    placeholderRef: parsed.placeholderRef,
+    ...(parsed.placeholderRef !== undefined
+      ? { placeholderRef: parsed.placeholderRef }
+      : {}),
     orgId: task.orgId,
-    orgScope,
+    ...(orgScope !== undefined ? { orgScope } : {}),
     principalType,
     durableCampaign: campaignOptions?.enabled === true,
   });
