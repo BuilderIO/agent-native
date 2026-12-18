@@ -4558,6 +4558,13 @@ export const editorChromeBridgeScript: string = `"use strict";
       }
       return "";
     }
+    function isEditorOwnedHeadNode(node) {
+      var attrs = node.attributes;
+      for (var i = 0; i < attrs.length; i += 1) {
+        if (attrs[i].name.indexOf("data-agent-native-") === 0) return true;
+      }
+      return false;
+    }
     function findHeadNodeBySignature(signature) {
       var children = document.head ? document.head.children : null;
       if (!children) return null;
@@ -4570,7 +4577,17 @@ export const editorChromeBridgeScript: string = `"use strict";
     function replaceSourceHeadNodes(previousSourceHtml, nextSourceHtml) {
       if (!document.head) return;
       var stale = document.createElement("head");
-      stale.innerHTML = previousSourceHtml || "";
+      if (previousSourceHtml === null) {
+        Array.prototype.forEach.call(
+          document.head.children,
+          function(node) {
+            if (!isEditorOwnedHeadNode(node))
+              stale.appendChild(node.cloneNode(true));
+          }
+        );
+      } else {
+        stale.innerHTML = previousSourceHtml;
+      }
       var staleCounts = {};
       Array.prototype.forEach.call(stale.children, function(node) {
         var key = node.outerHTML;
@@ -9811,11 +9828,14 @@ export const editorChromeBridgeScript: string = `"use strict";
       }
       return out;
     }
+    function declarationKey(entry) {
+      return JSON.stringify([entry[1], entry[2]]);
+    }
     function applyStyleAttribute(live, previousSource, nextSource) {
       if (previousSource === nextSource) return;
       var previousOwned = {};
       styleDeclarations(previousSource).forEach(function(entry) {
-        previousOwned[entry[0]] = entry[1];
+        previousOwned[entry[0]] = declarationKey(entry);
       });
       var nextDeclarations = styleDeclarations(nextSource);
       var nextOwned = {};
@@ -9829,7 +9849,8 @@ export const editorChromeBridgeScript: string = `"use strict";
           previousOwned,
           entry[0]
         );
-        if (wasSource && previousOwned[entry[0]] === entry[1]) return;
+        if (wasSource && previousOwned[entry[0]] === declarationKey(entry))
+          return;
         target.style.setProperty(entry[0], entry[1], entry[2]);
       });
       styleDeclarations(live.getAttribute("style") ?? "").forEach(
@@ -9839,7 +9860,7 @@ export const editorChromeBridgeScript: string = `"use strict";
             previousOwned,
             entry[0]
           );
-          if (wasSource && previousOwned[entry[0]] === entry[1]) {
+          if (wasSource && previousOwned[entry[0]] === declarationKey(entry)) {
             target.style.removeProperty(entry[0]);
           }
         }
