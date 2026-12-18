@@ -1,0 +1,374 @@
+Scope: all 59 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved [96m1[39m, reused [96m0[39m, downloaded [96m0[39m, added [96m0[39m
+Packages: [32m+2946[39m
+[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m
+Progress: resolved [96m2946[39m, reused [96m0[39m, downloaded [96m0[39m, added [96m0[39m
+Progress: resolved [96m2946[39m, reused [96m0[39m, downloaded [96m89[39m, added [96m8[39m
+Progress: resolved [96m2946[39m, reused [96m0[39m, downloaded [96m251[39m, added [96m36[39m
+Progress: resolved [96m2946[39m, reused [96m0[39m, downloaded [96m401[39m, added [96m67[39m
+Progress: resolved [96m2946[39m, reused [96m0[39m, downloaded [96m536[39m, added [96m91[39m
+Progress: resolved [96m2946[39m, reused [96m0[39m, downloaded [96m728[39m, added [96m127[39m
+Progress: resolved [96m2946[39m, reused [96m0[39m, downloaded [96m821[39m, added [96m143[39m
+Progress: resolved [96m2946[39m, reused [96m0[39m, downloaded [96m902[39m, added [96m163[39m
+Progress: resolved [96m2946[39m, reused [96m0[39m, downloaded [96m995[39m, added [96m181[39m
+Progress: resolved [96m2946[39m, reused [96m0[39m, downloaded [96m1151[39m, added [96m209[39m
+Progress: resolved [96m2946[39m, reused [96m0[39m, downloaded [96m1326[39m, added [96m246[39m
+Progress: resolved [96m2946[39m, reused [96m0[39m, downloaded [96m1429[39m, added [96m265[39m
+Progress: resolved [96m2946[39m, reused [96m0[39m, downloaded [96m1606[39m, added [96m299[39m
+Progress: resolved [96m2946[39m, reused [96m0[39m, downloaded [96m1718[39m, added [96m321[39m
+Progress: resolved [96m2946[39m, reused [96m0[39m, downloaded [96m1856[39m, added [96m348[39m
+Progress: resolved [96m2946[39m, reused [96m0[39m, downloaded [96m1931[39m, added [96m366[39m
+Progress: resolved [96m2946[39m, reused [96m0[39m, downloaded [96m2052[39m, added [96m392[39m
+Progress: resolved [96m2946[39m, reused [96m0[39m, downloaded [96m2202[39m, added [96m423[39m
+Progress: resolved [96m2946[39m, reused [96m0[39m, downloaded [96m2274[39m, added [96m442[39m
+Progress: resolved [96m2946[39m, reused [96m0[39m, downloaded [96m2418[39m, added [96m470[39m
+Progress: resolved [96m2946[39m, reused [96m0[39m, downloaded [96m2541[39m, added [96m494[39m
+Progress: resolved [96m2946[39m, reused [96m0[39m, downloaded [96m2616[39m, added [96m509[39m
+Progress: resolved [96m2946[39m, reused [96m0[39m, downloaded [96m2672[39m, added [96m523[39m
+Progress: resolved [96m2946[39m, reused [96m0[39m, downloaded [96m2725[39m, added [96m537[39m
+Progress: resolved [96m2946[39m, reused [96m0[39m, downloaded [96m2767[39m, added [96m791[39m
+Progress: resolved [96m2946[39m, reused [96m0[39m, downloaded [96m2770[39m, added [96m1054[39m
+Progress: resolved [96m2946[39m, reused [96m0[39m, downloaded [96m2770[39m, added [96m1676[39m
+Progress: resolved [96m2946[39m, reused [96m0[39m, downloaded [96m2770[39m, added [96m2165[39m
+Progress: resolved [96m2946[39m, reused [96m0[39m, downloaded [96m2770[39m, added [96m2668[39m
+Progress: resolved [96m2946[39m, reused [96m0[39m, downloaded [96m2770[39m, added [96m2917[39m
+Progress: resolved [96m2946[39m, reused [96m0[39m, downloaded [96m2772[39m, added [96m2944[39m
+Progress: resolved [96m2946[39m, reused [96m0[39m, downloaded [96m2772[39m, added [96m2945[39m
+Progress: resolved [96m2946[39m, reused [96m0[39m, downloaded [96m2772[39m, added [96m2946[39m, done
+[43m[30m WARN [39m[49m Failed to create bin at /root/app/code/node_modules/.pnpm/node_modules/.bin/agent-native-recap. ENOENT: no such file or directory, open '/root/app/code/node_modules/.pnpm/node_modules/@agent-native/recap-cli/dist/cli.js'
+[36m.../sharp@0.34.5/node_modules/sharp[39m [96minstall[39m$ node install/check.js || npm run build
+[35m.../esbuild@0.27.3/node_modules/esbuild[39m [96mpostinstall[39m$ node install.js
+[34m.../esbuild@0.28.2/node_modules/esbuild[39m [96mpostinstall[39m$ node install.js
+[33m.../node_modules/workerd[39m [96mpostinstall[39m$ node install.js
+[32m.../esbuild@0.27.7/node_modules/esbuild[39m [96mpostinstall[39m$ node install.js
+[34m.../esbuild@0.28.2/node_modules/esbuild[39m [96mpostinstall[39m: Done
+[36m.../sharp@0.34.5/node_modules/sharp[39m [96minstall[39m: Done
+[35m.../esbuild@0.27.3/node_modules/esbuild[39m [96mpostinstall[39m: Done
+[31m.../canvas@3.2.3/node_modules/canvas[39m [96minstall[39m$ prebuild-install -r napi || node-gyp rebuild
+[32m.../esbuild@0.27.7/node_modules/esbuild[39m [96mpostinstall[39m: Done
+[33m.../node_modules/workerd[39m [96mpostinstall[39m: Done
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m$ node scripts/prebuild.js || node-gyp rebuild
+[35m.../esbuild@0.28.1/node_modules/esbuild[39m [96mpostinstall[39m$ node install.js
+[31m.../canvas@3.2.3/node_modules/canvas[39m [96minstall[39m: [90mprebuild-install info begin Prebuild-install version 7.1.3[39m
+[31m.../canvas@3.2.3/node_modules/canvas[39m [96minstall[39m: [90mprebuild-install info looking for local prebuild @ prebuilds/canvas-v3.2.3-napi-v7-linux-x64.tar.gz[39m
+[31m.../canvas@3.2.3/node_modules/canvas[39m [96minstall[39m: [90mprebuild-install info npm cache directory missing, creating it...[39m
+[31m.../canvas@3.2.3/node_modules/canvas[39m [96minstall[39m: [90mprebuild-install info looking for cached prebuild @ /root/.npm/_prebuilds/41f5d2-canvas-v3.2.3-napi-v7-linux-x64.tar.gz[39m
+[31m.../canvas@3.2.3/node_modules/canvas[39m [96minstall[39m: [90mprebuild-install http request GET https://github.com/Automattic/node-canvas/releases/download/v3.2.3/canvas-v3.2.3-napi-v7-linux-x64.tar.gz[39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [32m> Checking prebuilds...[0m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [33m> Rebuilding because directory /root/app/code/node_modules/.pnpm/node-pty@1.1.0/node_modules/node-pty/prebuilds/linux-x64 does not exist[0m
+[34m.../node_modules/@swc/core[39m [96mpostinstall[39m$ node postinstall.js
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp info it worked if it ends with ok[39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp info using node-gyp@12.4.0[39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp info using node@22.23.5 | linux | x64[39m
+[31m.../canvas@3.2.3/node_modules/canvas[39m [96minstall[39m: [90mprebuild-install http 200 https://github.com/Automattic/node-canvas/releases/download/v3.2.3/canvas-v3.2.3-napi-v7-linux-x64.tar.gz[39m
+[31m.../canvas@3.2.3/node_modules/canvas[39m [96minstall[39m: [90mprebuild-install info downloading to @ /root/.npm/_prebuilds/41f5d2-canvas-v3.2.3-napi-v7-linux-x64.tar.gz.15392-70a8b6ca2c2c2.tmp[39m
+[35m.../esbuild@0.28.1/node_modules/esbuild[39m [96mpostinstall[39m: Done
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp info find Python using Python version 3.13.5 found at "/usr/bin/python3"[39m
+[33m.../esbuild@0.18.20/node_modules/esbuild[39m [96mpostinstall[39m$ node install.js
+[31m.../canvas@3.2.3/node_modules/canvas[39m [96minstall[39m: [90mprebuild-install info renaming to @ /root/.npm/_prebuilds/41f5d2-canvas-v3.2.3-napi-v7-linux-x64.tar.gz[39m
+[31m.../canvas@3.2.3/node_modules/canvas[39m [96minstall[39m: [90mprebuild-install info unpacking @ /root/.npm/_prebuilds/41f5d2-canvas-v3.2.3-napi-v7-linux-x64.tar.gz[39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp http GET https://nodejs.org/download/release/v22.23.5/node-v22.23.5-headers.tar.gz[39m
+[34m.../node_modules/@swc/core[39m [96mpostinstall[39m: Done
+[32m.../esbuild@0.25.12/node_modules/esbuild[39m [96mpostinstall[39m$ node install.js
+[33m.../esbuild@0.18.20/node_modules/esbuild[39m [96mpostinstall[39m: Done
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp http 200 https://nodejs.org/download/release/v22.23.5/node-v22.23.5-headers.tar.gz[39m
+[31m.../canvas@3.2.3/node_modules/canvas[39m [96minstall[39m: [90mprebuild-install info unpack resolved to /root/app/code/node_modules/.pnpm/canvas@3.2.3/node_modules/canvas/build/Release/canvas.node[39m
+[31m.../canvas@3.2.3/node_modules/canvas[39m [96minstall[39m: [90mprebuild-install info install Successfully installed prebuilt binary![39m
+[31m.../canvas@3.2.3/node_modules/canvas[39m [96minstall[39m: Done
+[31m.../node_modules/@parcel/watcher[39m [96minstall[39m$ node scripts/build-from-source.js
+[32m.../esbuild@0.25.12/node_modules/esbuild[39m [96mpostinstall[39m: Done
+[31m.../node_modules/@parcel/watcher[39m [96minstall[39m: Done
+[36m.../node_modules/@swc/core[39m [96mpostinstall[39m$ node postinstall.js
+[35m.../node_modules/protobufjs[39m [96mpostinstall[39m$ node scripts/postinstall
+[36m.../node_modules/@swc/core[39m [96mpostinstall[39m: Done
+[34m.../node_modules/ffmpeg-static[39m [96minstall[39m$ node install.js
+[35m.../node_modules/protobufjs[39m [96mpostinstall[39m: Done
+[33m.../core-js@3.49.0/node_modules/core-js[39m [96mpostinstall[39m$ node -e "try{require('./postinstall')}catch(e){}"
+[33m.../core-js@3.49.0/node_modules/core-js[39m [96mpostinstall[39m: Done
+[34m.../node_modules/ffmpeg-static[39m [96minstall[39m: Done
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp http GET https://nodejs.org/download/release/v22.23.5/SHASUMS256.txt[39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp http 200 https://nodejs.org/download/release/v22.23.5/SHASUMS256.txt[39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp info spawn /usr/bin/python3[39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp info spawn args [[39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp info spawn args '/root/app/code/node_modules/.pnpm/node-gyp@12.4.0/node_modules/node-gyp/gyp/gyp_main.py',[39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp info spawn args 'binding.gyp',[39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp info spawn args '-f',[39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp info spawn args 'make',[39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp info spawn args '-I',[39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp info spawn args '/root/app/code/node_modules/.pnpm/node-pty@1.1.0/node_modules/node-pty/build/config.gypi',[39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp info spawn args '-I',[39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp info spawn args '/root/app/code/node_modules/.pnpm/node-gyp@12.4.0/node_modules/node-gyp/addon.gypi',[39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp info spawn args '-I',[39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp info spawn args '/root/.cache/node-gyp/22.23.5/include/node/common.gypi',[39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp info spawn args '-Dlibrary=shared_library',[39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp info spawn args '-Dvisibility=default',[39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp info spawn args '-Dnode_root_dir=/root/.cache/node-gyp/22.23.5',[39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp info spawn args '-Dnode_gyp_dir=/root/app/code/node_modules/.pnpm/node-gyp@12.4.0/node_modules/node-gyp',[39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp info spawn args '-Dnode_lib_file=/root/.cache/node-gyp/22.23.5/<(target_arch)/node.lib',[39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp info spawn args '-Dmodule_root_dir=/root/app/code/node_modules/.pnpm/node-pty@1.1.0/node_modules/node-pty',[39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp info spawn args '-Dnode_engine=v8',[39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp info spawn args '--depth=.',[39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp info spawn args '--no-parallel',[39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp info spawn args '--generator-output',[39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp info spawn args 'build',[39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp info spawn args '-Goutput_dir=.'[39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp info spawn args ][39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp info spawn make[39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp info spawn args [ 'BUILDTYPE=Release', '-C', 'build' ][39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: make: Entering directory '/root/app/code/node_modules/.pnpm/node-pty@1.1.0/node_modules/node-pty/build'
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m:   TOUCH Release/obj.target/../../../node-addon-api@7.1.1/node_modules/node-addon-api/node_addon_api_except.stamp
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m:   CXX(target) Release/obj.target/pty/src/unix/pty.o
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m:   SOLINK_MODULE(target) Release/obj.target/pty.node
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m:   COPY Release/pty.node
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: make: Leaving directory '/root/app/code/node_modules/.pnpm/node-pty@1.1.0/node_modules/node-pty/build'
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: [90mgyp info ok [39m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96minstall[39m: Done
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96mpostinstall[39m$ node scripts/post-install.js
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96mpostinstall[39m: [32m> Cleaning release folder...[0m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96mpostinstall[39m: [32m> Moving conpty.dll...[0m
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96mpostinstall[39m:   SKIPPED (not Windows)
+[36m.../node-pty@1.1.0/node_modules/node-pty[39m [96mpostinstall[39m: Done
+[32m.../node_modules/@google/genai[39m [96mpreinstall[39m$ echo 'preinstall: no-op'
+[32m.../node_modules/@google/genai[39m [96mpreinstall[39m: preinstall: no-op
+[32m.../node_modules/@google/genai[39m [96mpreinstall[39m: Done
+[43m[30m WARN [39m[49m Failed to create bin at /root/app/code/packages/an-mods/node_modules/.bin/agent-native-mods. ENOENT: no such file or directory, open '/root/app/code/packages/mods/dist/cli.js'
+[43m[30m WARN [39m[49m Failed to create bin at /root/app/code/packages/an-mod/node_modules/.bin/agent-native-mods. ENOENT: no such file or directory, open '/root/app/code/packages/mods/dist/cli.js'
+[43m[30m WARN [39m[49m Failed to create bin at /root/app/code/packages/core/node_modules/.bin/actions. ENOENT: no such file or directory, open '/root/app/code/packages/actions/dist/cli.js'
+[43m[30m WARN [39m[49m Failed to create bin at /root/app/code/packages/core/node_modules/.bin/agent-native-actions. ENOENT: no such file or directory, open '/root/app/code/packages/actions/dist/cli.js'
+[43m[30m WARN [39m[49m Failed to create bin at /root/app/code/packages/core/node_modules/.bin/agent-native-recap. ENOENT: no such file or directory, open '/root/app/code/packages/recap-cli/dist/cli.js'
+
+[96mdevDependencies:[39m
+[32m+[39m @changesets/cli [90m2.31.0[39m
+[32m+[39m @cloudflare/vite-plugin [90m1.31.1[39m
+[32m+[39m @playwright/test [90m1.63.0[39m
+[32m+[39m @shadcn/lint [90m0.1.0[39m
+[32m+[39m @typescript/native-preview [90m7.0.0-dev.20260707.2[39m
+[32m+[39m ajv [90m8.20.0[39m
+[32m+[39m ajv-formats [90m3.0.1[39m
+[32m+[39m concurrently [90m9.2.1[39m
+[32m+[39m everystate [90m0.4.6[39m
+[32m+[39m mdast-util-from-markdown [90m2.1.0[39m
+[32m+[39m mdast-util-gfm [90m3.1.0[39m
+[32m+[39m micromark-extension-gfm [90m3.0.0[39m
+[32m+[39m oxfmt [90m0.56.0[39m
+[32m+[39m oxlint [90m1.94.0[39m
+[32m+[39m parse5 [90m8.1.1[39m
+[32m+[39m prettier [90m3.8.3[39m
+[32m+[39m tsrs [90m0.25.0-ts7.1.0-beta[39m
+[32m+[39m tsx [90m4.21.0[39m
+[32m+[39m typescript <- @typescript/typescript6 [90m6.0.2[39m
+[32m+[39m typescript-7 <- typescript [90m7.0.2[39m
+[32m+[39m vitest [90m5.1.2[39m
+[32m+[39m wrangler [90m4.81.0[39m
+[32m+[39m yaml [90m2.9.0[39m
+
+[31m.[39m [96mpostinstall[39m$ node scripts/prebuild-workspace-packages.ts postinstall
+[31m.[39m [96mpostinstall[39m: [prebuild-workspace-packages] Building @agent-native/actions, @agent-native/agentkit, @agent-native/recap-cli, @agent-native/shared-app-config, @agent-native/design-system, @agent-native/toolkit, @agent-native/core, @agent-native/creative-context, @agent-native/code-agents-ui, @agent-native/migrate, @agent-native/pinpoint, @agent-native/scheduling, @agent-native/embedding, @agent-native/dispatch, @agent-native/otel
+[31m.[39m [96mpostinstall[39m: Scope: 15 of 59 workspace projects
+[31m.[39m [96mpostinstall[39m: [36mpackages/agentkit[39m [96mbuild[39m$ tsc
+[31m.[39m [96mpostinstall[39m: [35mpackages/recap-cli[39m [96mbuild[39m$ tsc && node dist/copy-recap-workflow.js
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m$ node -e "import('node:fs').then((fs)=>fs.rmSync('dist',{recursive:true,force:true}))" && tsup
+[31m.[39m [96mpostinstall[39m: [33mpackages/shared-app-config[39m [96mbuild[39m$ tsc
+[31m.[39m [96mpostinstall[39m: [36mpackages/agentkit[39m [96mbuild[39m: Done
+[31m.[39m [96mpostinstall[39m: [32mpackages/design-system[39m [96mbuild[39m$ tsc && node --import tsx scripts/build-editor.ts
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [34mCLI[39m Building entry: {"index":"src/index.ts","client":"src/client.ts","vue-server":"src/vue-server.ts","nuxt":"src/nuxt.ts","svelte-server":"src/svelte-server.ts","next":"src/next.ts","next-server":"src/next-server.ts","next-config":"src/next-config.ts","next-pages":"src/next-pages.ts","vite":"src/vite.ts","webmcp":"src/webmcp.ts"}
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [34mCLI[39m Using tsconfig: tsconfig.json
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [34mCLI[39m Building entry: {"react":"src/react.ts","solid":"src/solid.ts","vue":"src/vue.ts","svelte":"src/svelte.ts"}
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [34mCLI[39m Using tsconfig: tsconfig.json
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [34mCLI[39m Building entry: {"contract":"src/contract.ts","files":"src/files.ts"}
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [34mCLI[39m Using tsconfig: tsconfig.json
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [34mCLI[39m Building entry: {"cli":"src/cli.ts"}
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [34mCLI[39m Using tsconfig: tsconfig.json
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [34mCLI[39m tsup v8.5.1
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [34mCLI[39m Using tsup config: /root/app/code/packages/actions/tsup.config.ts
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [34mCLI[39m tsup v8.5.1
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [34mCLI[39m Using tsup config: /root/app/code/packages/actions/tsup.config.ts
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [34mCLI[39m tsup v8.5.1
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [34mCLI[39m Using tsup config: /root/app/code/packages/actions/tsup.config.ts
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [34mCLI[39m tsup v8.5.1
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [34mCLI[39m Using tsup config: /root/app/code/packages/actions/tsup.config.ts
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [34mCLI[39m Target: es2022
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [34mESM[39m Build start
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [34mCLI[39m Target: es2022
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [34mESM[39m Build start
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [34mCLI[39m Target: es2022
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [34mESM[39m Build start
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [34mCLI[39m Target: es2022
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [34mESM[39m Build start
+[31m.[39m [96mpostinstall[39m: [33mpackages/shared-app-config[39m [96mbuild[39m: Done
+[31m.[39m [96mpostinstall[39m: [31mpackages/migrate[39m [96mbuild[39m$ tsc
+[31m.[39m [96mpostinstall[39m: [35mpackages/recap-cli[39m [96mbuild[39m: Done
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/contract.js     [22m[32m12.56 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/files.js        [22m[32m2.18 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/contract.js.map [22m[32m28.29 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/files.js.map    [22m[32m4.89 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m ⚡️ Build success in 82ms
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/vue.js        [22m[32m8.34 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/solid.js      [22m[32m7.48 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/react.js      [22m[32m6.47 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/svelte.js     [22m[32m8.57 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/solid.js.map  [22m[32m19.58 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/vue.js.map    [22m[32m21.87 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/react.js.map  [22m[32m17.80 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/svelte.js.map [22m[32m21.85 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m ⚡️ Build success in 88ms
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/vite.js               [22m[32m4.15 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/webmcp.js             [22m[32m1.57 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/index.js              [22m[32m30.91 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/chunk-PZ2VEELK.js     [22m[32m3.98 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/vue-server.js         [22m[32m703.00 B[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/chunk-D66CG6AI.js     [22m[32m8.68 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/next-pages.js         [22m[32m291.00 B[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/client.js             [22m[32m259.00 B[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/nuxt.js               [22m[32m637.00 B[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/svelte-server.js      [22m[32m973.00 B[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/next.js               [22m[32m1.71 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/next-server.js        [22m[32m2.94 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/chunk-IQUC5763.js     [22m[32m9.60 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/next-config.js        [22m[32m1.26 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/chunk-4X4LYULO.js     [22m[32m3.10 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/chunk-WDKZN6LV.js     [22m[32m6.80 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/webmcp.js.map         [22m[32m4.33 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/vite.js.map           [22m[32m8.29 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/index.js.map          [22m[32m57.61 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/vue-server.js.map     [22m[32m1.61 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/chunk-PZ2VEELK.js.map [22m[32m11.11 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/chunk-D66CG6AI.js.map [22m[32m16.67 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/client.js.map         [22m[32m71.00 B[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/nuxt.js.map           [22m[32m1.45 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/next-pages.js.map     [22m[32m851.00 B[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/svelte-server.js.map  [22m[32m2.83 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/next-server.js.map    [22m[32m6.91 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/next.js.map           [22m[32m4.68 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/chunk-IQUC5763.js.map [22m[32m21.22 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/next-config.js.map    [22m[32m2.71 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/chunk-4X4LYULO.js.map [22m[32m7.14 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/chunk-WDKZN6LV.js.map [22m[32m13.74 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m ⚡️ Build success in 175ms
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/cli.js     [22m[32m70.92 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m [1mdist/cli.js.map [22m[32m147.82 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mESM[39m ⚡️ Build success in 174ms
+[31m.[39m [96mpostinstall[39m: [31mpackages/migrate[39m [96mbuild[39m: Done
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [34mDTS[39m Build start
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [34mDTS[39m Build start
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [34mDTS[39m Build start
+[31m.[39m [96mpostinstall[39m: [32mpackages/design-system[39m [96mbuild[39m: Done
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mDTS[39m ⚡️ Build success in 3125ms
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mDTS[39m [1mdist/contract.d.ts [22m[32m13.47 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mDTS[39m [1mdist/files.d.ts    [22m[32m1.25 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mDTS[39m ⚡️ Build success in 7340ms
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mDTS[39m [1mdist/index.d.ts             [22m[32m23.08 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mDTS[39m [1mdist/next-config.d.ts       [22m[32m824.00 B[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mDTS[39m [1mdist/next-pages.d.ts        [22m[32m572.00 B[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mDTS[39m [1mdist/next-server.d.ts       [22m[32m1.89 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mDTS[39m [1mdist/next.d.ts              [22m[32m1.84 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mDTS[39m [1mdist/nuxt.d.ts              [22m[32m586.00 B[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mDTS[39m [1mdist/svelte-server.d.ts     [22m[32m1.32 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mDTS[39m [1mdist/vite.d.ts              [22m[32m1.33 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mDTS[39m [1mdist/vue-server.d.ts        [22m[32m741.00 B[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mDTS[39m [1mdist/webmcp.d.ts            [22m[32m1.00 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mDTS[39m [1mdist/client.d.ts            [22m[32m4.12 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mDTS[39m [1mdist/registry-CIe_aYoE.d.ts [22m[32m13.14 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mDTS[39m ⚡️ Build success in 7492ms
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mDTS[39m [1mdist/react.d.ts           [22m[32m4.66 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mDTS[39m [1mdist/solid.d.ts           [22m[32m3.14 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mDTS[39m [1mdist/svelte.d.ts          [22m[32m3.72 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mDTS[39m [1mdist/vue.d.ts             [22m[32m3.67 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: [32mDTS[39m [1mdist/client-1Cq6mxgP.d.ts [22m[32m10.28 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/actions[39m [96mbuild[39m: Done
+[31m.[39m [96mpostinstall[39m: [36mpackages/core[39m [96mbuild[39m$ node scripts/generate-mcp-app-embed-resolver.mjs --check && tsc && tsc -p tsconfig.cli.json && node scripts/finalize-build.mjs && node scripts/check-dist-imports.mjs
+[31m.[39m [96mpostinstall[39m: [36mpackages/core[39m [96mbuild[39m: [check-dist-imports] SSR entry points import cleanly (dist/client/i18n.js)
+[31m.[39m [96mpostinstall[39m: [36mpackages/core[39m [96mbuild[39m: Done
+[31m.[39m [96mpostinstall[39m: [35mpackages/toolkit[39m [96mbuild[39m$ tsc && node scripts/finalize-build.mjs
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m$ tsup
+[31m.[39m [96mpostinstall[39m: [33mpackages/otel[39m [96mbuild[39m$ tsc
+[31m.[39m [96mpostinstall[39m: [32mpackages/embedding[39m [96mbuild[39m$ tsc
+[31m.[39m [96mpostinstall[39m: [32mpackages/embedding[39m [96mbuild[39m: Done
+[31m.[39m [96mpostinstall[39m: [33mpackages/otel[39m [96mbuild[39m: Done
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [34mCLI[39m Building entry: {"index.browser":"src/index.browser.ts","react":"src/react.tsx"}
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [34mCLI[39m Using tsconfig: tsconfig.json
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [34mCLI[39m Building entry: {"index":"src/index.ts","server/index":"src/server/index.ts","primitives/index":"src/primitives/index.ts","types/index":"src/types/index.ts","cli":"src/cli.ts"}
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [34mCLI[39m Using tsconfig: tsconfig.json
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [34mCLI[39m tsup v8.5.1
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [34mCLI[39m Using tsup config: /root/app/code/packages/pinpoint/tsup.config.ts
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [34mCLI[39m tsup v8.5.1
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [34mCLI[39m Using tsup config: /root/app/code/packages/pinpoint/tsup.config.ts
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [34mCLI[39m Target: es2022
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [34mCLI[39m Target: es2022
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [34mESM[39m Build start
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [34mCLI[39m Cleaning output folder
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [34mESM[39m Build start
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [34mDTS[39m Build start
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [34mDTS[39m Build start
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/index.js                [22m[32m27.07 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/primitives/index.js     [22m[32m513.00 B[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/types/index.js          [22m[32m33.00 B[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/chunk-DGUM43GV.js       [22m[32m432.00 B[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/chunk-JCYY4S7A.js       [22m[32m1.33 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/chunk-EY7LQOCU.js       [22m[32m14.37 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/cli.js                  [22m[32m2.31 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/server/index.js         [22m[32m12.53 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/primitives/index.js.map [22m[32m71.00 B[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/index.js.map            [22m[32m55.99 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/types/index.js.map      [22m[32m71.00 B[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/chunk-DGUM43GV.js.map   [22m[32m71.00 B[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/chunk-JCYY4S7A.js.map   [22m[32m2.75 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/chunk-EY7LQOCU.js.map   [22m[32m30.51 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/cli.js.map              [22m[32m4.00 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/server/index.js.map     [22m[32m24.59 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m ⚡️ Build success in 2445ms
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/index.browser.js              [22m[32m15.06 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/agent-context-KOQ7YRIT.js     [22m[32m281.00 B[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/chunk-AZEQQYM6.js             [22m[32m3.14 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/react.js                      [22m[32m328.00 B[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/chunk-57BORC7I.js             [22m[32m3.29 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/open-file-ZQC4OM37.js         [22m[32m133.00 B[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/chunk-7D57EDI3.js             [22m[32m598.00 B[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/formatter-ROAO4W5M.js         [22m[32m137.00 B[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/chunk-X5BQI267.js             [22m[32m158.00 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/index.browser.js.map          [22m[32m32.50 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/agent-context-KOQ7YRIT.js.map [22m[32m71.00 B[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/chunk-AZEQQYM6.js.map         [22m[32m6.13 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/react.js.map                  [22m[32m951.00 B[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/chunk-57BORC7I.js.map         [22m[32m6.42 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/open-file-ZQC4OM37.js.map     [22m[32m71.00 B[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/formatter-ROAO4W5M.js.map     [22m[32m71.00 B[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/chunk-7D57EDI3.js.map         [22m[32m1.24 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m [1mdist/chunk-X5BQI267.js.map         [22m[32m334.29 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mESM[39m ⚡️ Build success in 2505ms
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mDTS[39m ⚡️ Build success in 12602ms
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mDTS[39m [1mdist/cli.d.ts              [22m[32m20.00 B[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mDTS[39m [1mdist/types/index.d.ts      [22m[32m5.04 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mDTS[39m [1mdist/server/index.d.ts     [22m[32m3.51 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mDTS[39m [1mdist/index.d.ts            [22m[32m7.07 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mDTS[39m [1mdist/primitives/index.d.ts [22m[32m287.00 B[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mDTS[39m [1mdist/index-C0P3S_D7.d.ts   [22m[32m1.79 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mDTS[39m ⚡️ Build success in 17303ms
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mDTS[39m [1mdist/index.browser.d.ts  [22m[32m9.47 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mDTS[39m [1mdist/react.d.ts          [22m[32m210.00 B[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: [32mDTS[39m [1mdist/index-Ct90phHd.d.ts [22m[32m5.13 KB[39m
+[31m.[39m [96mpostinstall[39m: [34mpackages/pinpoint[39m [96mbuild[39m: Done
+[31m.[39m [96mpostinstall[39m: [35mpackages/toolkit[39m [96mbuild[39m: Done
+[31m.[39m [96mpostinstall[39m: [31mpackages/creative-context[39m [96mbuild[39m$ tsc
+[31m.[39m [96mpostinstall[39m: [36mpackages/code-agents-ui[39m [96mbuild[39m$ tsc && node -e "require('node:fs').copyFileSync('src/styles.css', 'dist/styles.css')"
+[31m.[39m [96mpostinstall[39m: [35mpackages/scheduling[39m [96mbuild[39m$ tsc && node scripts/build-llms-full.mjs
+[31m.[39m [96mpostinstall[39m: [34mpackages/dispatch[39m [96mbuild[39m$ tsc && tsc-alias --resolve-full-paths
+[31m.[39m [96mpostinstall[39m: [36mpackages/code-agents-ui[39m [96mbuild[39m: Done
+[31m.[39m [96mpostinstall[39m: [35mpackages/scheduling[39m [96mbuild[39m: Wrote 17 files → docs/llms-full.txt (41334 bytes)
+[31m.[39m [96mpostinstall[39m: [35mpackages/scheduling[39m [96mbuild[39m: Done
+[31m.[39m [96mpostinstall[39m: [31mpackages/creative-context[39m [96mbuild[39m: Done
+[31m.[39m [96mpostinstall[39m: [34mpackages/dispatch[39m [96mbuild[39m: Done
+[31m.[39m [96mpostinstall[39m: Done
+[43m[30m WARN [39m[49m Failed to create bin at /root/app/code/packages/an-mod/node_modules/.bin/agent-native-mods. ENOENT: no such file or directory, open '/root/app/code/packages/an-mod/node_modules/@agent-native/mods/dist/cli.js'
+[43m[30m WARN [39m[49m Failed to create bin at /root/app/code/packages/an-mods/node_modules/.bin/agent-native-mods. ENOENT: no such file or directory, open '/root/app/code/packages/an-mods/node_modules/@agent-native/mods/dist/cli.js'
+[33m╭ Warning ─────────────────────────────────────────────────────────────────────╮[39m
+[33m│[39m                                                                              [33m│[39m
+[33m│[39m   Ignored build scripts: @sentry/cli@2.58.6, @vgpu/adapter-node@0.5.0,       [33m│[39m
+[33m│[39m   better-sqlite3@12.11.1, puppeteer@25.2.1, tesseract.js@7.0.0,              [33m│[39m
+[33m│[39m   webgpu@0.4.0.                                                              [33m│[39m
+[33m│[39m   Run "pnpm approve-builds" to pick which dependencies should be allowed     [33m│[39m
+[33m│[39m   to run scripts.                                                            [33m│[39m
+[33m│[39m                                                                              [33m│[39m
+[33m╰──────────────────────────────────────────────────────────────────────────────╯[39m
+Done in 2m 26.1s using pnpm v10.29.1
