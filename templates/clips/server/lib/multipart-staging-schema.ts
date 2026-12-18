@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS multipart_staging_parts (
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL,
   probed_at TEXT,
+  cleanup_id TEXT,
   PRIMARY KEY (staging_key, upload_id, byte_offset, byte_length)
 );
 CREATE INDEX IF NOT EXISTS multipart_staging_parts_sweep_idx

@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 
 import { getDbExec } from "@agent-native/core/db";
 
@@ -72,6 +72,60 @@ function warn(message: string, error: unknown): void {
   );
 }
 
+async function writeRef(
+  upload: StagingUpload,
+  ref: StagedChunkRef,
+  cleanupId: string | null,
+): Promise<void> {
+  const now = new Date().toISOString();
+  await getDbExec().execute({
+    sql: `INSERT INTO multipart_staging_parts
+        (staging_key, upload_id, byte_offset, byte_length, object_key,
+         target_key, storage_fingerprint, created_at, updated_at, cleanup_id)
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $8, $9)
+      ON CONFLICT (staging_key, upload_id, byte_offset, byte_length) DO UPDATE SET
+        cleanup_id = COALESCE(excluded.cleanup_id, multipart_staging_parts.cleanup_id),
+        updated_at = CASE WHEN excluded.cleanup_id IS NULL THEN excluded.updated_at
+                          ELSE multipart_staging_parts.updated_at END`,
+    args: [
+      upload.stagingKey,
+      upload.uploadId,
+      ref.offset,
+      ref.length,
+      ref.objectKey,
+      upload.targetKey,
+      upload.storageFingerprint,
+      now,
+      cleanupId,
+    ],
+  });
+}
+
+// Mark before DELETE so an overlapping PUT sees cleanup in progress. A late
+// writer takes a fresh claim, even if the original row is already gone. Only
+// its own successful DELETE can retire that claim, leaving failures retryable.
+async function deleteRef(
+  store: StagingObjectStore,
+  upload: StagingUpload,
+  ref: StagedChunkRef,
+): Promise<void> {
+  const cleanupId = randomUUID();
+  await writeRef(upload, ref, cleanupId);
+  await store.deleteObject(ref.objectKey);
+  await getDbExec().execute({
+    sql: `DELETE FROM multipart_staging_parts
+      WHERE staging_key = $1 AND upload_id = $2
+        AND byte_offset = $3 AND byte_length = $4 AND cleanup_id = $5`,
+    args: [
+      upload.stagingKey,
+      upload.uploadId,
+      ref.offset,
+      ref.length,
+      cleanupId,
+    ],
+  });
+}
+
 export async function stageChunk(
   store: StagingObjectStore,
   upload: StagingUpload,
@@ -79,34 +133,16 @@ export async function stageChunk(
   bytes: Uint8Array,
 ): Promise<void> {
   const objectKey = stagedChunkObjectKey(upload, offset, bytes.byteLength);
-  const now = new Date().toISOString();
-  await getDbExec().execute({
-    sql: `INSERT INTO multipart_staging_parts
-        (staging_key, upload_id, byte_offset, byte_length, object_key,
-         target_key, storage_fingerprint, created_at, updated_at)
-      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $8)
-      ON CONFLICT (staging_key, upload_id, byte_offset, byte_length) DO UPDATE SET
-        object_key = excluded.object_key,
-        updated_at = excluded.updated_at`,
-    args: [
-      upload.stagingKey,
-      upload.uploadId,
-      offset,
-      bytes.byteLength,
-      objectKey,
-      upload.targetKey,
-      upload.storageFingerprint,
-      now,
-    ],
-  });
+  const ref = { offset, length: bytes.byteLength, objectKey };
+  await writeRef(upload, ref, null);
   await store.putObject(objectKey, bytes);
   const { rows } = await getDbExec().execute({
     sql: `SELECT 1 AS present FROM multipart_staging_parts
       WHERE staging_key = $1 AND upload_id = $2
-        AND byte_offset = $3 AND byte_length = $4`,
+        AND byte_offset = $3 AND byte_length = $4 AND cleanup_id IS NULL`,
     args: [upload.stagingKey, upload.uploadId, offset, bytes.byteLength],
   });
-  if (rows.length === 0) await store.deleteObject(objectKey);
+  if (rows.length === 0) await deleteRef(store, upload, ref);
 }
 
 async function* stagedRefs(
@@ -248,7 +284,7 @@ export function joinContiguous(
 
 async function dropStaged(
   store: StagingObjectStore,
-  upload: Pick<StagingUpload, "stagingKey" | "uploadId">,
+  upload: StagingUpload,
   beforeOffset?: number,
 ): Promise<boolean> {
   try {
@@ -259,20 +295,7 @@ async function dropStaged(
       beforeOffset ?? Number.MAX_SAFE_INTEGER,
     )) {
       try {
-        await store.deleteObject(ref.objectKey);
-      } catch (error) {
-        complete = false;
-        warn("failed to delete a staged chunk object", error);
-        continue;
-      }
-      await getDbExec().execute({
-        sql: `DELETE FROM multipart_staging_parts
-          WHERE staging_key = $1 AND upload_id = $2
-            AND byte_offset = $3 AND byte_length = $4`,
-        args: [upload.stagingKey, upload.uploadId, ref.offset, ref.length],
-      });
-      try {
-        await store.deleteObject(ref.objectKey);
+        await deleteRef(store, upload, ref);
       } catch (error) {
         complete = false;
         warn("failed to delete a staged chunk object", error);
@@ -287,14 +310,14 @@ async function dropStaged(
 
 export async function clearStaged(
   store: StagingObjectStore,
-  upload: Pick<StagingUpload, "stagingKey" | "uploadId">,
+  upload: StagingUpload,
 ): Promise<void> {
   await dropStaged(store, upload);
 }
 
 export async function clearStagedBefore(
   store: StagingObjectStore,
-  upload: Pick<StagingUpload, "stagingKey" | "uploadId">,
+  upload: StagingUpload,
   offset: number,
 ): Promise<void> {
   await dropStaged(store, upload, offset);
@@ -336,7 +359,12 @@ export async function sweepExpiredStaging(options: {
       throw new Error("Multipart staging sweep read a malformed upload row");
     }
     checked += 1;
-    const upload = { stagingKey: r.staging_key, uploadId: r.upload_id };
+    const upload = {
+      stagingKey: r.staging_key,
+      uploadId: r.upload_id,
+      targetKey: r.target_key,
+      storageFingerprint: options.storageFingerprint,
+    };
     let state: MultipartUploadState;
     try {
       state = await options.probe(r.target_key, r.upload_id);

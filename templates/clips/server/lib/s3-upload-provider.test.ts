@@ -14,6 +14,7 @@ const { PGlite } = createRequire(
   new URL("../../../../packages/core/package.json", import.meta.url),
 )("@electric-sql/pglite");
 
+const mockWaitUntil = vi.fn();
 const mockResolveSecret = vi.fn();
 const mockPrefetchSecrets = vi.fn();
 const mockReadAppSecret = vi.fn();
@@ -24,6 +25,7 @@ let hostedEndpoint = "https://hosted-s3.example.com";
 let lookupFailure: Error | undefined;
 
 vi.mock("@agent-native/core/server", () => ({
+  platformWaitUntil: () => mockWaitUntil,
   getRequestOrgId: (...args: any[]) => mockGetRequestOrgId(...args),
   prefetchSecrets: (...args: any[]) => mockPrefetchSecrets(...args),
   resolveSecret: (...args: any[]) => mockResolveSecret(...args),
@@ -114,9 +116,11 @@ function resumableS3(): ResumableS3 {
 async function abortS3Session(
   session: Parameters<NonNullable<ResumableS3["abortSession"]>>[0],
 ) {
-  const abort = resumableS3().abortSession;
-  if (!abort) throw new Error("S3 provider cannot abort resumable uploads");
-  await abort(session);
+  const resumable = resumableS3();
+  if (!resumable.abortSession) {
+    throw new Error("S3 provider cannot abort resumable uploads");
+  }
+  await resumable.abortSession(session);
 }
 
 beforeAll(async () => {
@@ -133,9 +137,9 @@ afterAll(async () => {
   await (stagingDb.client as { close?: () => Promise<void> } | null)?.close?.();
 });
 
-function useFakeS3() {
+function useFakeS3(bucket = "clips-bucket") {
   const values: Record<string, string> = {
-    S3_BUCKET: "clips-bucket",
+    S3_BUCKET: bucket,
     S3_ACCESS_KEY_ID: "access",
     S3_SECRET_ACCESS_KEY: "secret",
     S3_ENDPOINT: "https://s3.example.com",
@@ -1982,6 +1986,17 @@ describe("s3FileUploadProvider", () => {
       return { resumable, session };
     }
 
+    it("keeps a scheduled sweep alive after the upload request", async () => {
+      useFakeS3("sweep-background");
+      await resumableS3().startSession(
+        "recording-sweep.webm",
+        "video/webm",
+        mib,
+      );
+      expect(mockWaitUntil).toHaveBeenCalledWith(expect.any(Promise));
+      await mockWaitUntil.mock.calls[0]?.[0];
+    });
+
     it("writes chunk bytes to storage and keeps only references in SQL", async () => {
       const s3 = useFakeS3();
       const { session } = await stageTwoChunks("recording-refs.webm");
@@ -1993,6 +2008,7 @@ describe("s3FileUploadProvider", () => {
         expect(Object.keys(row).sort()).toEqual([
           "byte_length",
           "byte_offset",
+          "cleanup_id",
           "created_at",
           "object_key",
           "probed_at",
@@ -2113,7 +2129,11 @@ describe("s3FileUploadProvider", () => {
       expect(await stagingRows()).toEqual([]);
     });
 
-    it.each(["after abort", "between abort's object and row deletes"])(
+    it.each([
+      "after abort",
+      "between abort's object and row deletes",
+      "during a bucket failure after the first delete",
+    ])(
       "leaves no staged object when a held chunk write lands %s",
       async (when) => {
         const s3 = useFakeS3();
@@ -2130,10 +2150,22 @@ describe("s3FileUploadProvider", () => {
         });
         let stale: Promise<unknown> = Promise.resolve();
         let releasedDuringAbort = false;
+        const failDelete =
+          when === "during a bucket failure after the first delete";
+        let bucketUnavailable = false;
         s3.fetch.mockImplementation(async (rawUrl, init) => {
           if (init?.method === "PUT" && rawUrl.includes(".multipart/")) {
             markWriting();
             await writeHeld;
+          }
+          if (
+            bucketUnavailable &&
+            init?.method === "DELETE" &&
+            rawUrl.endsWith(`/${2 * mib}-${mib}`)
+          ) {
+            return new Response("<Error><Code>NoSuchBucket</Code></Error>", {
+              status: 404,
+            });
           }
           const res = await bucketFetch(rawUrl, init);
           if (
@@ -2143,8 +2175,9 @@ describe("s3FileUploadProvider", () => {
             rawUrl.endsWith(`/${2 * mib}-${mib}`)
           ) {
             releasedDuringAbort = true;
+            bucketUnavailable = failDelete;
             releaseWrite();
-            await stale;
+            await Promise.allSettled([stale]);
           }
           return res;
         });
@@ -2157,7 +2190,21 @@ describe("s3FileUploadProvider", () => {
         await writing;
         await abortS3Session(session);
         releaseWrite();
-        await stale;
+        if (failDelete) {
+          await expect(stale).rejects.toThrow("NoSuchBucket");
+          const rows = await stagingRows();
+          expect(rows).toHaveLength(1);
+          expect(s3.objects.has(String(rows[0]?.object_key))).toBe(true);
+          bucketUnavailable = false;
+          expect(
+            await sweepS3MultipartStaging("own", Date.now() + 2 * day),
+          ).toEqual({
+            checked: 1,
+            cleared: 1,
+          });
+        } else {
+          await stale;
+        }
 
         expect(await stagingRows()).toEqual([]);
         expect(
@@ -2244,10 +2291,7 @@ describe("s3FileUploadProvider", () => {
         });
         await client.query(
           `UPDATE multipart_staging_parts SET updated_at = $1 WHERE upload_id = $2`,
-          [
-            new Date(now - 4 * day + i).toISOString(),
-            session.sessionId,
-          ],
+          [new Date(now - 4 * day + i).toISOString(), session.sessionId],
         );
       }
       const newest = sessions.pop()?.sessionId;

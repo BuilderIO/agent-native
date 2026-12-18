@@ -15,6 +15,7 @@ import { readAppSecret } from "@agent-native/core/secrets";
 import {
   getAppConfig,
   getRequestOrgId,
+  platformWaitUntil,
   prefetchSecrets,
   resolveClipsHostedStorageConfig,
   resolveSecretDetailed,
@@ -515,14 +516,19 @@ function isLegacyUnscopedObjectKey(key: string): boolean {
   return /^clips\/\d{13}-[a-z0-9]{8}\.[a-zA-Z0-9_-]+$/.test(key);
 }
 
-async function deleteObject(cfg: S3Config, key: string): Promise<void> {
+async function deleteObject(
+  cfg: S3Config,
+  key: string,
+  requireConfirmedAbsence = false,
+): Promise<void> {
   const res = await s3Request(cfg, key, {
     method: "DELETE",
     timeoutMs: S3_DELETE_TIMEOUT_MS,
   });
 
-  if (!res.ok && res.status !== 404) {
+  if (!res.ok && (res.status !== 404 || requireConfirmedAbsence)) {
     const text = await res.text().catch(() => "");
+    if (res.status === 404 && xmlElement(text, "Code") === "NoSuchKey") return;
     throw new Error(
       `S3 DeleteObject failed (${res.status}): ${text || res.statusText}`,
     );
@@ -848,7 +854,7 @@ function stagingObjectStore(
       await putObject(cfg, key, bytes, contentType);
     },
     getObject: (key) => getObject(cfg, key),
-    deleteObject: (key) => deleteObject(cfg, key),
+    deleteObject: (key) => deleteObject(cfg, key, true),
   };
 }
 
@@ -911,12 +917,15 @@ function scheduleStagingSweep(
   )
     return;
   lastStagingSweepAt.set(fingerprint, now);
-  void sweepS3MultipartStaging(storageMode, now).catch((error: unknown) => {
-    console.warn(
-      "[s3-upload] multipart staging sweep failed:",
-      error instanceof Error ? error.message : String(error),
-    );
-  });
+  const sweep = sweepS3MultipartStaging(storageMode, now).catch(
+    (error: unknown) => {
+      console.warn(
+        "[s3-upload] multipart staging sweep failed:",
+        error instanceof Error ? error.message : String(error),
+      );
+    },
+  );
+  platformWaitUntil()?.(sweep);
 }
 
 function publicObjectUrl(cfg: S3Config, key: string): string {
