@@ -86,6 +86,18 @@ const messages = {
       "按 ⌘S，選擇檔案夾並確認儲存。若取消，請再按 ⌘S。關閉檔案，透過 File → Open 查看剛才的圖形。",
   },
   store: {
+    cliTitle: "打造專屬的 {{app}}",
+    cliBody:
+      "複製開放原始碼應用程式，在 Git 分支上疊加多個模組，還能發布自己的模組。在 macOS 上，將 {{app}} Custom.app 拖到 Dock 即可。",
+    cliSetup: "設定 CLI 與代理技能",
+    cliTerminal: "終端機",
+    cliSkills: "代理技能",
+    cliPrompt:
+      "為我設定一份獨立的 {{app}}。安裝相依套件，在獨立分支上套用 {{mod}}，然後顯示差異。",
+    cliDesktopBody:
+      "在終端機中尋找 {{mod}}，然後在 Agent-Native Desktop 中為 {{app}} 安裝它。",
+    cliDesktopPrompt:
+      "幫我找出 {{app}} 的 {{mod}}，說明它會帶來哪些變更，並告訴我在 Agent-Native Desktop 中哪裡可以安裝。",
     modsDescription:
       "依應用程式或工作尋找模組，瞭解變更內容並在 Agent-Native 中開啟。",
     univerLimit: "此版本的 Univer 無法匯入或匯出 Excel 檔案。",
@@ -3016,6 +3028,12 @@ const messages = {
     },
   },
   nav: {
+    modCli: "模組 CLI",
+    modStart: "快速入門",
+    modInstall: "複製並啟動應用程式",
+    modStack: "尋找並疊加模組",
+    modPublish: "建立並發布模組",
+    modReference: "CLI 參考",
     overview: "概覽",
     coreArchitecture: "核心架構",
     dataAuthGovernance: "資料、認證與治理",

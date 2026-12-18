@@ -1,0 +1,61 @@
+---
+title: "建立並發佈 mod"
+description: "publish-mod 技能把一小份 Git 差異變成原始碼套件。在分享固定提交的連結前，請先在本機審查修補檔。"
+---
+
+# 建立並發佈 mod
+
+一個原始碼 mod 是包含三個檔案的資料夾。`publish-mod` 技能可以為審查準備它們，並在你授權推送前精確告訴你它們會放到哪裡。
+
+## 擷取一項變更 {#capture}
+
+假設你改了 Excalidraw 中的一個功能表標籤。在有你編輯內容的檢出中，檢視與起始提交的差異。[CLI](/docs/mod-cli/) 會包含已追蹤的編輯，並排除未追蹤檔案和 `.agent-native` 目錄。
+
+```bash
+npx an-mod diff --base HEAD
+npx an-mod init clear-menu-label --base HEAD
+```
+
+確認差異裡只包含你想做的變更。CLI 會寫入 `.agent-native/mods/clear-menu-label/` 並拒絕覆寫已有套件。
+
+## 完成套件內容 {#package}
+
+- **mod.json** 保存身分、版本、目標與意圖。保留產生的 `schemaVersion: 2`、穩定的小寫 `id`、`app` 別名和完整的基底提交。填入 `title`、`summary`、`description` 與 `author`。每次更新都把正整數 `version` 加一。
+- **README.md** 說明改了什麼、如何試用，以及移除後要檢查什麼。
+- **changes.patch** 包含普通的 Git 文字新增與編輯。所有路徑都要保持在目標目錄內。刪除、符號連結和 Git 中繼資料變更會被拒絕。
+
+例如下面 `mod.json` 中的欄位描述了一處英文功能表標籤的變更。請替換為你實際改動的檔案和文字。
+
+```json
+{
+  "target": { "repo": "excalidraw/excalidraw", "subdir": "." },
+  "metadata": {
+    "intent": "Clarify the menu item for exporting an image",
+    "checks": [
+      {
+        "file": "packages/excalidraw/locales/en.json",
+        "includes": "Export image"
+      }
+    ]
+  }
+}
+```
+
+檢查會查找字面文字。如果沒有檔案檢查，請把 `metadata.checks` 保持為空陣列。先驗證資料夾，再在另一個乾淨的檢出中測試[套用和移除該 mod](/docs/mod-cli-stack/)。
+
+```bash
+npx an-mod validate .agent-native/mods/clear-menu-label
+```
+
+## 分享固定連結 {#share}
+
+把 `owner/repo` 替換為你掌控的現有 GitHub 儲存庫。預覽會顯示目的地、摘要和檔案清單。
+
+```bash
+npx an-mod publish .agent-native/mods/clear-menu-label \
+  --to owner/repo/mods/clear-menu-label --dry-run
+```
+
+檢查儲存庫的可見性，並通讀三個檔案以確認沒有私密資料。如果你有推送權限，重複同一指令但去掉 `--dry-run`。CLI 會推送一個審查分支，並傳回形如 `owner/repo/mods/clear-menu-label@commit` 的參照。
+
+隊友可以把該參照傳給 `npx an-mod add` 並附帶 `--plan`。把更高版本發佈到同一路徑前，先合併審查分支。提交到商店是單獨的一步。

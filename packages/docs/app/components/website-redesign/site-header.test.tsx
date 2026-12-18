@@ -181,6 +181,7 @@ describe("SiteHeader search", () => {
       ["Apps", "/apps/"],
       // oracle-change: the Mods tab now has a dedicated URL.
       ["Mods", "/apps/mods/"],
+      ["Mod CLI", "/docs/mod-cli/"],
       ["Download for macOS", "/download/"],
       ["Framework", "/framework/"],
       ["Docs", "/docs/desktop/"],

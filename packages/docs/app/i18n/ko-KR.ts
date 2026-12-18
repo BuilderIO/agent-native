@@ -118,6 +118,18 @@ const koKR = {
       "⌘S를 누르고 폴더를 선택한 다음 저장하세요. 취소했다면 ⌘S를 다시 누르세요. 파일을 닫고 File → Open으로 그림을 확인하세요.",
   },
   store: {
+    cliTitle: "나만의 {{app}} 만들기",
+    cliBody:
+      "오픈 소스 앱을 복제하고 Git 브랜치에서 여러 모드를 조합한 뒤 직접 만든 모드를 게시하세요. macOS에서는 {{app}} Custom.app을 Dock으로 드래그하세요.",
+    cliSetup: "CLI 및 에이전트 스킬 설정",
+    cliTerminal: "터미널",
+    cliSkills: "에이전트 스킬",
+    cliPrompt:
+      "나만의 {{app}} 복사본을 설정해 주세요. 의존성을 설치하고 별도 브랜치에서 {{mod}}을 적용한 다음 변경 사항을 보여 주세요.",
+    cliDesktopBody:
+      "터미널에서 {{mod}}을 찾아 Agent-Native Desktop에서 {{app}}에 설치하세요.",
+    cliDesktopPrompt:
+      "{{app}}용 {{mod}}을 찾아 주세요. 무엇이 바뀌는지, Agent-Native Desktop 어디에서 설치하는지 알려 주세요.",
     modsDescription:
       "앱이나 작업별로 모드를 찾아 변경 사항을 확인하고 Agent-Native에서 여세요.",
     univerLimit:
@@ -3123,6 +3135,12 @@ const koKR = {
     },
   },
   nav: {
+    modCli: "모드 CLI",
+    modStart: "빠른 시작",
+    modInstall: "앱 복제 및 실행",
+    modStack: "모드 찾기 및 조합",
+    modPublish: "모드 만들기 및 게시",
+    modReference: "CLI 참조",
     overview: "개요",
     coreArchitecture: "핵심 아키텍처",
     dataAuthGovernance: "데이터, 인증, 거버넌스",
