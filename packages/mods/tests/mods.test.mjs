@@ -119,7 +119,8 @@ function setup(t, runnable = false) {
   return { home, call, base, repo, mod, env };
 }
 test("clone, plan, apply, edit a real conflict, verify, remove and roll back without touching the original index", (t) => {
-  const { home, call, mod, base } = setup(t);
+  const { home, call, mod, base, env } = setup(t);
+  if (process.platform === "darwin") env.PATH = "/usr/bin:/bin";
   const { root } = call([
     "install",
     "example/fixture@" + base,
@@ -888,6 +889,85 @@ test("Desktop source and project discovery follows the saved edition without exe
   );
   call(["status", ...target], 2);
   assert.equal(call(["list", "--apps"]).warnings.length, 1);
+});
+
+test("Excalidraw verifies a scoped runtime before setup and reuses the checkout on retry", (t) => {
+  if (
+    !["darwin", "linux"].includes(process.platform) ||
+    !["arm64", "x64"].includes(process.arch)
+  )
+    return t.skip("automatic runtime selection is unavailable here");
+  const { home, repo, env, call } = setup(t);
+  writeFileSync(join(repo, "yarn.lock"), "");
+  writeFileSync(
+    join(repo, "package.json"),
+    JSON.stringify({
+      scripts: { start: "node start.js" },
+      engines: { node: "18.0.0 - 22.x.x" },
+      packageManager: "yarn@1.22.22",
+    }),
+  );
+  git(repo, "add", ".");
+  git(
+    repo,
+    "-c",
+    "user.email=test@example.invalid",
+    "-c",
+    "user.name=Fixture",
+    "commit",
+    "-qm",
+    "App",
+  );
+  const base = git(repo, "rev-parse", "HEAD");
+  git(home, "clone", "-q", "--bare", repo, "excalidraw.git");
+  env.GIT_CONFIG_VALUE_0 = "https://github.com/excalidraw/";
+  const catalog = join(home, "index.json");
+  writeFileSync(
+    catalog,
+    JSON.stringify({
+      schemaVersion: 1,
+      desktop: base,
+      mods: [],
+      apps: [
+        {
+          id: "excalidraw",
+          name: "Excalidraw",
+          repo: "excalidraw/excalidraw",
+          base,
+        },
+      ],
+    }),
+  );
+  const bin = join(home, "runtime");
+  mkdirSync(bin);
+  function script(path, body) {
+    writeFileSync(path, "#!/bin/sh\nset -eu\n" + body + "\n", { mode: 0o755 });
+  }
+  env.PATH = home + ":/usr/bin:/bin";
+  script(join(home, "node"), "echo v26.0.0");
+  script(join(home, "npm"), 'echo "$HOME/runtime:$PATH"');
+  script(join(bin, "node"), "echo v24.0.0");
+  script(
+    join(bin, "yarn"),
+    `
+    if [ "$1" = --version ]; then echo 1.22.22; exit; fi
+    echo "$1 $(node --version)" >> "$HOME/calls"
+    if [ "$1" = install ]; then mkdir node_modules; fi`,
+  );
+  const failed = call(["install", "excalidraw", "--catalog", catalog], 1);
+  assert.match(failed.error, /Node 22.*open excalidraw/);
+  const log = join(home, "calls");
+  assert.ok(!existsSync(log));
+  script(join(bin, "node"), "echo v22.24.0");
+  const open = ["open", "excalidraw", "--foreground"];
+  call(open);
+  script(join(home, "npm"), "exit 1");
+  env.PATH = bin + ":" + env.PATH;
+  call(open);
+  assert.equal(
+    readFileSync(log, "utf8"),
+    "install v22.24.0\nrun v22.24.0\nrun v22.24.0\n",
+  );
 });
 
 test("only successful launches including a copied shortcut mark use, and schedules ignore idle apps before loading the catalog", (t) => {
