@@ -55,9 +55,9 @@ export function read(path: string, limit = 2 * 1024 * 1024) {
     bytes,
   );
 }
-export function json(path: string) {
+export function json(path: string, limit = 16 * 1024 * 1024) {
   try {
-    return JSON.parse(read(path, 16 * 1024 * 1024));
+    return JSON.parse(read(path, limit));
   } catch (e) {
     if (e instanceof SyntaxError)
       throw new Failure(2, "Invalid JSON in " + path);

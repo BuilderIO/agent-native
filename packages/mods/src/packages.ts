@@ -10,6 +10,7 @@ import {
 import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
 
+import { bundledCatalog } from "./catalog.ts";
 import {
   check,
   command,
@@ -220,6 +221,7 @@ export function remoteRef(input: string) {
     path: parts.length ? safePath(parts.join("/")) : "",
     ref,
     tail: undefined as string[] | undefined,
+    file: undefined as string | undefined,
   };
 }
 const githubHosts = [
@@ -269,11 +271,15 @@ export function remoteLocation(input: string) {
     rest.length && (kind === "tree" || kind === "blob" || kind === "raw"),
     "Expected github.com/owner/repo, .../tree/<ref>/<path> or .../blob/<ref>/<path>/mod.json",
   );
-  if (kind !== "tree" && filenames.includes(rest.at(-1) ?? "")) rest.pop();
+  const file =
+    kind !== "tree" &&
+    [...filenames, "mod.t3mod.json"].includes(rest.at(-1) ?? "")
+      ? rest.pop()
+      : undefined;
   if (rest[0] === "refs" && (rest[1] === "heads" || rest[1] === "tags"))
     rest.splice(0, 2);
   check(rest.length, "Missing branch, tag or commit in URL");
-  return { ...base, tail: rest };
+  return { ...base, tail: rest, file };
 }
 function resolveTail(dir: string, url: string, tail: string[]) {
   const first = tail[0] ?? "";
@@ -340,6 +346,74 @@ function unreadable(error: unknown, repo: string) {
     return new Failure(2, "No such branch, tag or commit in " + repo);
   return error;
 }
+// Desktop publishes a repository with a self-contained mod and a second copy
+// of its patch. Stage only the CLI's three files and run normal v2 validation.
+function stageDesktopPublication(dir: string, staged: string) {
+  const plain = (value: unknown, max: number) =>
+    typeof value === "string" &&
+    value.trim() &&
+    value.length <= max &&
+    !/[\p{Cc}\uFFFD]/u.test(value);
+  const manifest = json(join(dir, "agent-native.json"), 65536);
+  check(
+    manifest?.version === 1 &&
+      manifest.package === "mod.t3mod.json" &&
+      manifest.patch === "change.patch" &&
+      manifest.readme === "README.md",
+    "Expected a Desktop source mod publication",
+  );
+  const mod = json(join(dir, "mod.t3mod.json"), 4 * 1024 * 1024);
+  const listing = json(join(dir, "listing.json"), 1024 * 1024);
+  const patch = read(join(dir, "change.patch"));
+  const readme = read(join(dir, "README.md"), 131072);
+  check(
+    mod?.version === 1 &&
+      typeof mod.base === "string" &&
+      oid(mod.base) &&
+      plain(mod.name, 100) &&
+      (mod.author === undefined || plain(mod.author, 80)) &&
+      (mod.id === undefined || slug(mod.id)) &&
+      (mod.intent === undefined || typeof mod.intent === "string") &&
+      mod.app === manifest.app &&
+      mod.base === manifest.base &&
+      mod.appVersion === manifest.appVersion &&
+      mod.patch === patch &&
+      typeof mod.instructions === "string" &&
+      mod.instructions.trim() &&
+      mod.instructions.length <= 16384 &&
+      plain(listing?.title, 80) &&
+      listing.title === manifest.name &&
+      plain(listing.summary, 500) &&
+      listing.summary === manifest.description &&
+      readme ===
+        ["# " + listing.title, listing.summary, mod.instructions].join("\n\n"),
+    "Desktop package does not match its publication",
+  );
+  const target = bundledCatalog().apps.find((a) => a.id === mod.app);
+  check(target, "Unknown Desktop source target");
+  // Match Desktop's sourceModIdentity when the author omitted an ID.
+  const key = hash(
+    mod.app === "t3" ? mod.base + patch : [mod.app, mod.base, patch].join("\0"),
+  );
+  const source: Manifest = {
+    schemaVersion: 2,
+    kind: "source",
+    defaultOn: false,
+    version: 1,
+    app: target.id,
+    base: mod.base,
+    id: mod.id ?? key.slice(0, 12),
+    title: listing.title,
+    summary: listing.summary,
+    description: listing.summary,
+    author: mod.author ?? "Unknown",
+    target: { repo: target.repo, subdir: "." },
+    metadata: { intent: mod.intent ?? mod.instructions, checks: [] },
+  };
+  save(join(staged, "mod.json"), source);
+  writeFileSync(join(staged, "changes.patch"), patch);
+  writeFileSync(join(staged, "README.md"), readme);
+}
 export function remoteMod(input: string) {
   const location = remoteLocation(input),
     { repo, url } = location;
@@ -357,20 +431,43 @@ export function remoteMod(input: string) {
       const commit = fetchRepo(dir, url, ref);
       const folder = path ? child(dir, path) : dir;
       const where = (path ? repo + "/" + path : repo) + "@" + commit;
-      for (const name of filenames)
+      const staged = path ? folder : join(dir, ".git", "package");
+      const entries = path ? [] : readdirSync(dir);
+      const desktop =
+        !path &&
+        !entries.includes("mod.json") &&
+        entries.includes("mod.t3mod.json") &&
+        (!location.file || location.file === "mod.t3mod.json");
+      check(
+        location.file !== "mod.t3mod.json" || desktop,
+        "Expected a Desktop publication at the repository root",
+      );
+      const required = desktop
+        ? [
+            "agent-native.json",
+            "mod.t3mod.json",
+            "listing.json",
+            "README.md",
+            "change.patch",
+          ]
+        : filenames;
+      for (const name of required)
         check(
           existsSync(join(folder, name)),
           "Missing " +
             name +
             " in " +
             where +
-            ". A mod needs mod.json, README.md and changes.patch in one folder.",
+            ". A mod needs " +
+            required.join(", ") +
+            " in one folder.",
         );
-      const staged = path ? folder : join(dir, ".git", "package");
       if (!path) {
         mkdirSync(staged);
-        for (const f of filenames)
-          writeFileSync(join(staged, f), read(join(dir, f)));
+        if (desktop) stageDesktopPublication(dir, staged);
+        else
+          for (const f of filenames)
+            writeFileSync(join(staged, f), read(join(dir, f)));
       }
       return {
         ...localMod(staged),

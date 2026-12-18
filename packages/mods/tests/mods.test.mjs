@@ -645,6 +645,110 @@ test("a repository root can hold the mod and a tree URL can name the root", (t) 
   assert.equal(git(root, "show", applied.branch + ":item.txt"), "rooted");
 });
 
+test("a Desktop GitHub publication targets its catalog app and keeps the pinned patch on a review branch", (t) => {
+  const { home, call, repo, env } = setup(t);
+  // Text files captured from Desktop's publishModRepository with a local Git remote.
+  const files = JSON.parse(
+    readFileSync("tests/fixtures/desktop-publication.json", "utf8"),
+  );
+  const commitAll = (dir) => {
+    git(dir, "add", ".");
+    execFileSync("git", ["commit", "-qm", "Grid"], { cwd: dir, env });
+    return git(dir, "rev-parse", "HEAD");
+  };
+  const source = join(home, "grid.git");
+  mkdirSync(source);
+  git(source, "init", "-q", "-b", "main");
+  function publish(contents) {
+    for (const [name, value] of Object.entries(contents))
+      writeFileSync(
+        join(source, name),
+        typeof value === "string" ? value : JSON.stringify(value),
+      );
+    return commitAll(source);
+  }
+  const commit = publish(files);
+  const url = "https://github.com/example/grid";
+  const pinned = url + "/tree/" + commit;
+  const info = call(["info", url]).mod;
+  assert.equal(info.url, pinned);
+  const blob = url + "/blob/" + commit + "/mod.t3mod.json";
+  assert.deepEqual(call(["info", blob]).mod, info);
+  assert.equal(info.id, "ba56879bc60b");
+  assert.equal(info.target.repo, "excalidraw/excalidraw");
+  assert.equal(info.digest, hash(files["change.patch"]));
+  const file = "packages/excalidraw/fixture.ts";
+  mkdirSync(join(repo, "packages/excalidraw"), { recursive: true });
+  writeFileSync(join(repo, file), "export const grid = false;\n");
+  commitAll(repo);
+  git(
+    repo,
+    "remote",
+    "add",
+    "origin",
+    "https://github.com/example/fixture.git",
+  );
+  const add = ["add", pinned, "--repo", repo];
+  assert.match(call(add, 2).error, /targets excalidraw\/excalidraw/);
+  git(
+    repo,
+    "remote",
+    "set-url",
+    "origin",
+    "https://github.com/excalidraw/excalidraw.git",
+  );
+  const plan = call([...add, "--plan"]);
+  assert.equal(plan.steps[0].verifiedBase, false);
+  assert.equal(plan.steps[0].source, "example/grid@" + commit);
+  const result = call(add);
+  assert.equal(
+    git(repo, "show", result.branch + ":" + file),
+    "export const grid = true;",
+  );
+  assert.equal(git(repo, "status", "--short"), "");
+  call(["rollback", "--repo", repo]);
+  assert.equal(
+    git(repo, "show", result.branch + ":" + file),
+    "export const grid = false;",
+  );
+
+  const desktop = join(
+    env.T3CODE_HOME,
+    "userdata/launcher-packages/excalidraw",
+  );
+  mkdirSync(desktop, { recursive: true });
+  writeFileSync(
+    join(desktop, "installed.json"),
+    JSON.stringify({ checkedAt: 123, sha256: "a".repeat(64), version: "1" }),
+  );
+  assert.match(call(["add", pinned], 2).error, /Desktop owns this app/);
+  assert.deepEqual(readdirSync(desktop), ["installed.json"]);
+
+  const mod = files["mod.t3mod.json"];
+  const unsafe = mod.patch.replaceAll(file, ".github/workflows/run.yml");
+  for (const [changes, error] of [
+    [{ "change.patch": mod.patch + " " }, /does not match/],
+    [{ "mod.t3mod.json": { ...mod, base: "f".repeat(40) } }, /does not match/],
+    [
+      {
+        "agent-native.json": {
+          ...files["agent-native.json"],
+          patch: "../change.patch",
+        },
+      },
+      /Desktop/,
+    ],
+    [
+      { "mod.t3mod.json": { ...mod, patch: unsafe }, "change.patch": unsafe },
+      /Unsafe path/,
+    ],
+    [{ "mod.json": "{}" }, /Missing changes.patch/],
+  ]) {
+    publish({ ...files, ...changes });
+    assert.match(call(["info", url], 2).error, error);
+  }
+});
+
 test("the inventory finds old custom installs and targets one live stack across CLI and Desktop name collisions", (t) => {
   const { home, call, mod, env } = setup(t);
   const dir = join(home, "custom");

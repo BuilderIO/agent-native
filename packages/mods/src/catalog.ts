@@ -135,6 +135,14 @@ async function download(url: string) {
   }
   return new TextDecoder("utf8", { fatal: true }).decode(Buffer.concat(chunks));
 }
+export function bundledCatalog() {
+  const path = import.meta.filename.endsWith(".ts")
+    ? "../../docs/public/mods/index.json"
+    : "./catalog.json";
+  return catalogData(
+    JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8")),
+  );
+}
 export async function catalog(file?: string) {
   if (file) return { data: catalogData(json(file)), origin: "local" };
   const cache = join(stateHome(), "catalog.json");
@@ -146,11 +154,7 @@ export async function catalog(file?: string) {
     if (existsSync(cache))
       return { data: catalogData(json(cache)), origin: "cache", reason };
     return {
-      data: catalogData(
-        JSON.parse(
-          readFileSync(new URL("./catalog.json", import.meta.url), "utf8"),
-        ),
-      ),
+      data: bundledCatalog(),
       origin: "bundled",
       reason,
     };

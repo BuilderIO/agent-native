@@ -67,6 +67,12 @@ npx an-mod add https://github.com/owner/repo/tree/main/mods/my-mod
 
 `info` shows the manifest, touched files with line counts, patch digest and pinned commit without changing anything. A branch or tag resolves to a commit and the lock receipt records `owner/repo/path@commit`. The same plan, apply, resolve and rollback pipeline as Store mods applies the patch. The fetch uses Git, so private repositories work with your own Git credentials. Only install mods from authors you trust and read the plan first.
 
+### Links published by Desktop
+
+Use the same GitHub repository URL or commit-pinned tree URL with `info` and `add`. A link to the root `mod.t3mod.json` file also works. The CLI checks the app, base, listing, README and both copies of the patch in the Desktop publication. It looks up the app's upstream repository in the bundled catalog. A standalone JSON export is insufficient.
+
+Check the file list and patch digest with `info` and plan with `add <url> --plan --repo <checkout>`. Use the pinned URL from `info` to apply the same revision. The CLI accepts regular text additions and edits only. Desktop-specific base changes can cause conflicts, and the CLI does not run Desktop acceptance checks or certify Store approval. Manage Desktop-owned installs in Desktop.
+
 ## Catalog and compatibility
 
 `search` and its alias `find` match words in any order across app names, aliases, repositories, mod IDs, titles and summaries. Omit the query to browse or add `--repo excalidraw` to filter. Matching runs locally without AI calls. Discovery uses [the Store index](https://www.agent-native.com/mods/index.json?utm_source=npm&utm_medium=referral&utm_content=mods-readme), a validated cache and a packaged fallback. Pass `--catalog <file>` or set `AGENT_NATIVE_MODS_CATALOG` for local discovery. Pinned source files need a network connection on first use. Listings marked desktop require their host.
