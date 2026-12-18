@@ -212,8 +212,9 @@ export async function getPendingTask(
   await ensureTable();
   const client = getDbExec();
   const { rows } = await client.execute({
-    sql: `SELECT id, platform, external_thread_id, payload, owner_email, org_id, status, attempts, dispatch_attempts, last_dispatch_at, last_dispatch_outcome, dispatch_scope, error_message, created_at, updated_at, completed_at
-          FROM integration_pending_tasks WHERE id = ? LIMIT 1${options?.waitForUpdate ? " FOR UPDATE" : ""}`,
+    sql: options?.waitForUpdate
+      ? "SELECT * FROM integration_pending_tasks WHERE id = ? LIMIT 1 FOR UPDATE"
+      : "SELECT * FROM integration_pending_tasks WHERE id = ? LIMIT 1",
     args: [id],
   });
   if (rows.length === 0) return null;
@@ -495,24 +496,32 @@ export async function markTaskCompleted(id: string): Promise<void> {
 export async function markTaskRetryable(
   id: string,
   errorMessage: string,
-  options?: { resetAttempts?: boolean; expectedAttempts?: number },
+  options?:
+    | { resetAttempts?: boolean; expectedAttempts?: never }
+    | { expectedAttempts: number; resetAttempts?: never },
 ): Promise<void> {
   await ensureTable();
   const client = getDbExec();
   const now = Date.now();
-  const attempts = options?.resetAttempts ? ", attempts = 0" : "";
-  const expected = options?.expectedAttempts;
+  const args = ["pending", now, errorMessage.slice(0, 2000), id];
+  if (options?.expectedAttempts !== undefined) {
+    await client.execute({
+      sql: `UPDATE integration_pending_tasks
+            SET status = ?, updated_at = ?, error_message = ?
+            WHERE id = ? AND status = 'processing' AND attempts = ?`,
+      args: [...args, options.expectedAttempts],
+    });
+    return;
+  }
   await client.execute({
-    sql: `UPDATE integration_pending_tasks
-          SET status = ?${attempts}, updated_at = ?, error_message = ?
-          WHERE id = ? AND status = 'processing'${expected === undefined ? "" : " AND attempts = ?"}`,
-    args: [
-      "pending",
-      now,
-      errorMessage.slice(0, 2000),
-      id,
-      ...(expected === undefined ? [] : [expected]),
-    ],
+    sql: options?.resetAttempts
+      ? `UPDATE integration_pending_tasks
+         SET status = ?, attempts = 0, updated_at = ?, error_message = ?
+         WHERE id = ? AND status = 'processing'`
+      : `UPDATE integration_pending_tasks
+         SET status = ?, updated_at = ?, error_message = ?
+         WHERE id = ? AND status = 'processing'`,
+    args,
   });
 }
 
