@@ -4666,6 +4666,14 @@ const PATTERNS = [
     re: /\b(?:stop (?:adding|piling)|too many layers|delete (?:first|more)|simplify (?:first|this|before)|over-?engineered|unnecessary (?:layer|wrapper|abstraction|complexity)|10% rule)\b/i,
   },
   {
+    key: "generic-visual-design",
+    label:
+      "Told a generated UI looks generic, AI-made, or stuck on default fonts and colors",
+    fixedBy:
+      ".agents/skills/frontend-design references/visual-direction.md (authority order, defaults to refuse, type scale, contrast pairs, 2026-12-18)",
+    re: /\b(?:ai[- ]?slop|slop(?:py)? (?:design|ui|look)|looks? (?:so |too |really |very )?(?:generic|bland|boring|templated|ai[- ]generated|like (?:every|any) other)|(?:generic|bland|boring|cookie[- ]cutter) (?:saas|design|look|ui|palette|colou?rs?)|purple gradient|(?:still|just) (?:inter|gr[ae]y)\b|default (?:gr[ae]y|fonts?|palette|shadcn) (?:look|theme|palette)?)/i,
+  },
+  {
     key: "native-ux-parity",
     label: "Reported a new surface fell below the host app's native UX bar",
     fixedBy:
