@@ -7183,7 +7183,16 @@ describe("server/auth", () => {
       delete process.env.ACCESS_TOKEN;
       delete process.env.ACCESS_TOKENS;
 
+      vi.stubEnv("AUTH_ALLOWED_EMAIL_DOMAINS", "example.com");
       const signUpEmail = vi.fn(async ({ body }: any) => {
+        if (body.email === "new@example.com") {
+          const { enforceSignupAdmission } =
+            await import("../org/signup-admission.js");
+          return enforceSignupAdmission({
+            email: body.email,
+            emailVerified: false,
+          });
+        }
         if (body.email === "existing@example.com") {
           throw new Error("User already exists");
         }
@@ -7255,6 +7264,20 @@ describe("server/auth", () => {
       });
       expect(googleEvent.res.status).toBe(403);
       expect(signUpEmail).toHaveBeenCalledTimes(2);
+
+      const unverifiedEvent = createJsonPostEvent(
+        "/_agent-native/auth/register",
+        {
+          email: "new@example.com",
+          password: "test-password",
+        },
+      );
+      await expect(registerHandler(unverifiedEvent)).resolves.toEqual({
+        code: "SIGNUP_VERIFIED_EMAIL_REQUIRED",
+        error:
+          "This workspace requires a verified email address. Ask your administrator how to sign in.",
+      });
+      expect(unverifiedEvent.res.status).toBe(403);
     });
 
     it("returns 500 for unknown signup failures on the lazy fallback route", async () => {
