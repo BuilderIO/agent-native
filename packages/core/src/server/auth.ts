@@ -2559,11 +2559,13 @@ async function resolveLegacySessionEmail(
 ): Promise<{ email: string; rolled: boolean } | null> {
   await ensureSessionTable();
   const client = getDbExec();
-  const { rows } = await retryIfSessionsMissing(() =>
-    client.execute({
-      sql: `SELECT email, created_at FROM sessions WHERE token = ?`,
-      args: [token],
-    }),
+  const { rows } = await retrySessionRead(() =>
+    retryIfSessionsMissing(() =>
+      client.execute({
+        sql: `SELECT email, created_at FROM sessions WHERE token = ?`,
+        args: [token],
+      }),
+    ),
   );
   if (rows.length === 0) return null;
   const rawCreatedAt = rows[0].created_at;
@@ -2792,13 +2794,10 @@ export function sessionReadRetryDelayMs(error: unknown): number | null {
   return null;
 }
 
-/** Read the Better Auth session, retrying once when the database was briefly unreachable. */
-async function readBetterAuthSession(
-  ba: Pick<BetterAuthInstance, "api">,
-  headers: Headers,
-): ReturnType<BetterAuthInstance["api"]["getSession"]> {
+/** Run a session read, retrying once when the database was briefly unreachable. */
+async function retrySessionRead<T>(read: () => Promise<T>): Promise<T> {
   try {
-    return await ba.api.getSession({ headers });
+    return await read();
   } catch (error) {
     const delay = sessionReadRetryDelayMs(error);
     if (delay === null) throw error;
@@ -2807,8 +2806,15 @@ async function readBetterAuthSession(
       error instanceof Error ? error.name : "unknown",
     );
     await new Promise((resolve) => setTimeout(resolve, delay));
-    return await ba.api.getSession({ headers });
+    return await read();
   }
+}
+
+function readBetterAuthSession(
+  ba: Pick<BetterAuthInstance, "api">,
+  headers: Headers,
+): ReturnType<BetterAuthInstance["api"]["getSession"]> {
+  return retrySessionRead(() => ba.api.getSession({ headers }));
 }
 
 async function getLegacyCookieSessionSafely(

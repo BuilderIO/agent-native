@@ -7607,6 +7607,63 @@ describe("server/auth", () => {
       );
     });
 
+    it("reads the legacy cookie session again after a transient Neon login failure instead of answering 503", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      delete process.env.ACCESS_TOKEN;
+      delete process.env.ACCESS_TOKENS;
+      delete process.env.AUTH_DISABLED;
+
+      const neonLoginFailure = new Error(
+        "server login has been failing, cached error: server conn crashed? (server_login_retry)",
+      );
+      let legacyReads = 0;
+      const betterAuth = { api: { getSession: vi.fn(async () => null) } };
+      vi.doMock("./better-auth-instance.js", async (importOriginal) => ({
+        ...(await importOriginal<object>()),
+        getBetterAuth: vi.fn(async () => betterAuth),
+        getBetterAuthSync: () => betterAuth,
+      }));
+      vi.doMock("../db/client.js", () => ({
+        getEnclosingTransactionDbExec: () => undefined,
+        getDbExec: () => ({
+          execute: vi.fn(async (query: any) => {
+            const sql = typeof query === "string" ? query : query.sql;
+            if (sql?.includes("SELECT email, created_at FROM sessions")) {
+              legacyReads += 1;
+              if (legacyReads === 1) throw neonLoginFailure;
+              return {
+                rows: [
+                  { email: "legacy@example.test", created_at: Date.now() },
+                ],
+              };
+            }
+            return { rows: [] };
+          }),
+        }),
+        isLocalDatabase: () => true,
+        retryOnDdlRace: (fn: () => Promise<unknown>) => fn(),
+        describeDbError: (error: unknown) => String(error),
+      }));
+
+      const { autoMountAuth, isSessionResolutionUnavailable } =
+        await import("./auth.js");
+      const app = createMockApp();
+      await expect(autoMountAuth(app)).resolves.toBe(true);
+      const sessionHandler = app.use.mock.calls.find(
+        (call: any[]) => call[0] === "/_agent-native/auth/session",
+      )?.[1];
+      const event = createMockEvent({
+        path: "/_agent-native/auth/session",
+        headers: { cookie: "an_session=legacy-session-token" },
+      });
+      const result = await sessionHandler(event);
+
+      expect(legacyReads).toBe(2);
+      expect(event.res.status).not.toBe(503);
+      expect(isSessionResolutionUnavailable(event)).toBe(false);
+      expect((result as { email?: string }).email).toBe("legacy@example.test");
+    });
+
     it("does not wait on a database failure that a retry cannot fix", async () => {
       const { sessionReadRetryDelayMs } = await import("./auth.js");
       // A cooldown longer than the budget, or an unrelated error, must fail fast:
