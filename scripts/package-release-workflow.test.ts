@@ -8,6 +8,7 @@ import {
   readdirSync,
   readFileSync,
   rmSync,
+  symlinkSync,
   writeFileSync,
 } from "node:fs";
 import { createRequire } from "node:module";
@@ -1112,6 +1113,14 @@ esac
       .filter(Boolean);
     const push = trigger.push as { paths: string[] };
     assert.deepEqual(nightlyPaths, push.paths);
+    for (const input of [
+      "packages/mods/**",
+      "packages/an-mod/**",
+      "packages/an-mods/**",
+      "packages/docs/public/mods/index.json",
+    ]) {
+      assert.ok(push.paths.includes(input), input);
+    }
   });
 
   it("skips the stable verifier on ordinary pushes", () => {
@@ -1357,7 +1366,145 @@ esac
   it("keeps the release changeset package list aligned with the publisher", () => {
     const source = readFileSync("scripts/create-release-changeset.ts", "utf8");
     assert.match(source, /NPM_PUBLISH_PACKAGE_NAMES/);
-    assert.equal(NPM_PUBLISH_PACKAGE_NAMES.length, 14);
+    assert.equal(NPM_PUBLISH_PACKAGE_NAMES.length, 17);
+  });
+
+  it("only uploads aliases after their exact Mods dependency is fetchable", (t) => {
+    const dir = mkdtempSync(path.join(tmpdir(), "an-mod-release-"));
+    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    for (const subdir of [
+      "scripts",
+      "bin",
+      ".changeset",
+      "packages/mods",
+      "packages/an-mod",
+      "packages/an-mods",
+    ]) {
+      mkdirSync(path.join(dir, subdir), { recursive: true });
+    }
+    for (const script of [
+      "changeset-publish-sequential.ts",
+      "public-package-names.ts",
+    ]) {
+      copyFileSync(
+        path.join("scripts", script),
+        path.join(dir, "scripts", script),
+      );
+    }
+    const config = JSON.parse(readFileSync(".changeset/config.json", "utf8"));
+    const names = ["@agent-native/mods", "an-mod", "an-mods"];
+    writeFileSync(
+      path.join(dir, "package.json"),
+      '{"name":"mods-fixture","type":"module","private":true}',
+    );
+    writeFileSync(
+      path.join(dir, "pnpm-workspace.yaml"),
+      "packages: [packages/*]\n",
+    );
+    writeFileSync(
+      path.join(dir, ".changeset/config.json"),
+      JSON.stringify({
+        ...config,
+        changelog: false,
+        fixed: config.fixed.filter((group: string[]) =>
+          group.includes("an-mod"),
+        ),
+        ignore: config.ignore.filter((name: string) => names.includes(name)),
+      }),
+    );
+    for (const folder of ["mods", "an-mod", "an-mods"]) {
+      const file = `packages/${folder}/package.json`;
+      const { name, version, dependencies } = JSON.parse(
+        readFileSync(file, "utf8"),
+      );
+      writeFileSync(
+        path.join(dir, file),
+        JSON.stringify({ name, version, dependencies }),
+      );
+    }
+    for (const alias of ["an-mod", "an-mods"]) {
+      const scope = path.join(
+        dir,
+        "packages",
+        alias,
+        "node_modules/@agent-native",
+      );
+      mkdirSync(scope, { recursive: true });
+      symlinkSync(
+        path.join(dir, "packages/mods"),
+        path.join(scope, "mods"),
+        "dir",
+      );
+    }
+    writeFileSync(
+      path.join(dir, ".changeset/alias.md"),
+      '---\n"an-mod": patch\n---\n\nAlias fix.\n',
+    );
+    execFileSync(
+      process.execPath,
+      [
+        createRequire(import.meta.url).resolve("@changesets/cli/bin.js"),
+        "version",
+        "--snapshot",
+        "nightly",
+      ],
+      { cwd: dir },
+    );
+    const { version } = JSON.parse(
+      readFileSync(path.join(dir, "packages/mods/package.json"), "utf8"),
+    );
+    assert.match(version, /-nightly-/);
+    writeFileSync(
+      path.join(dir, "bin/git"),
+      '#!/bin/sh\n[ "$1" = ls-remote ] && echo existing-tag\n',
+      { mode: 0o755 },
+    );
+    writeFileSync(
+      path.join(dir, "bin/npm"),
+      `#!/bin/sh
+case "$1:$2:$3" in
+  --version::) echo 11.21.0 ;;
+  view:*@${version}:version) echo E404 >&2; exit 1 ;;
+  view:*:version) echo '"0.1.0"' ;;
+  publish:*) tar -xOf "$2" package/package.json | node -p 'const p=JSON.parse(require("fs").readFileSync(0)); [p.name,p.version,p.dependencies?.["@agent-native/mods"]].join(" ")' >> calls ;;
+  pack:@agent-native/mods@${version}:*) echo fetch >> calls; exit "$FETCH_STATUS" ;;
+  *) exit 2 ;;
+esac
+`,
+      { mode: 0o755 },
+    );
+    for (const status of [0, 1]) {
+      writeFileSync(path.join(dir, "calls"), "");
+      const result = spawnSync(
+        process.execPath,
+        ["scripts/changeset-publish-sequential.ts"],
+        {
+          cwd: dir,
+          encoding: "utf8",
+          env: {
+            ...process.env,
+            PATH: `${path.join(dir, "bin")}${path.delimiter}${process.env.PATH}`,
+            FETCH_STATUS: String(status),
+            AGENT_NATIVE_NPM_AVAILABILITY_TIMEOUT_MS: "100",
+            GITHUB_OUTPUT: path.join(dir, "output"),
+          },
+        },
+      );
+      assert.equal(result.status, status, result.stdout + result.stderr);
+      assert.deepEqual(
+        readFileSync(path.join(dir, "calls"), "utf8")
+          .trim()
+          .split("\n")
+          .map((line) => line.trim()),
+        [
+          `@agent-native/mods ${version}`,
+          "fetch",
+          ...(status === 0
+            ? [`an-mod ${version} ${version}`, `an-mods ${version} ${version}`]
+            : []),
+        ],
+      );
+    }
   });
 
   it("allows npm propagation to settle before failing a publish", () => {
