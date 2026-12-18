@@ -10,7 +10,8 @@
       "@agent-native/design-system-react",
       "@agent-native/agentkit",
       "@agent-native/core-corpus"
-    ]
+    ],
+    ["@agent-native/mods", "an-mod", "an-mods"]
   ],
   "linked": [],
   "access": "public",
@@ -20,9 +21,6 @@
   },
   "updateInternalDependencies": "patch",
   "ignore": [
-    "@agent-native/mods",
-    "an-mod",
-    "an-mods",
     "agent-native",
     "@agent-native/code-agents-ui",
     "@agent-native/shared-app-config",
