@@ -2638,6 +2638,30 @@ describe("integrations plugin routes", () => {
     },
   );
 
+  it("restricts an uncertain album retry to the worker's own attempt", async () => {
+    process.env.NODE_ENV = "development";
+    const { MessageGroupStateUnknownError } = await import("./message-group.js");
+    const task = claimedTask(2);
+    claimPendingTaskMock.mockResolvedValueOnce(task);
+    const failure = new MessageGroupStateUnknownError(task.id, "lost", "down");
+    processIntegrationTaskMock.mockRejectedValueOnce(failure);
+    const nitroApp = createNitroApp();
+    await createIntegrationsPlugin({ adapters: [adapter] })(nitroApp);
+
+    const result = await dispatch(
+      nitroApp,
+      "/_agent-native/integrations/process-task",
+      "POST",
+      { taskId: task.id },
+    );
+
+    expect(result.status).toBe(500);
+    expect(markTaskRetryableMock).toHaveBeenCalledWith(task.id, failure.message, {
+      expectedAttempts: task.attempts,
+    });
+    expect(markTaskCompletedMock).not.toHaveBeenCalled();
+  });
+
   it("finishes a checkpointed campaign delivery without rerunning the agent", async () => {
     process.env.NODE_ENV = "development";
     process.env.NETLIFY = "true";

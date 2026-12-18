@@ -67,6 +67,7 @@ const {
   getNextPendingTaskForThread,
   getPendingTask,
   insertPendingTask,
+  markTaskRetryable,
 } = await import("./pending-tasks-store.js");
 const { collectMessageGroup, MessageGroupStateUnknownError } =
   await import("./message-group.js");
@@ -313,6 +314,45 @@ describe("Telegram albums in the integration task queue", () => {
       ),
     ).toBeNull();
     expect(sleep).not.toHaveBeenCalled();
+  });
+
+  it("rejects a stale claim even if the next worker took all remaining photos", async () => {
+    await queue("album-1", await albumPhoto(50));
+    await queue("album-2", await albumPhoto(51));
+    const first = await claimed("album-1");
+    await markTaskRetryable(first.id, "interrupted");
+    const next = await claimed(first.id);
+    await collectMessageGroup(
+      next,
+      incomingOf(next),
+      telegramAdapter(),
+      savePayload,
+      { sleep: instant },
+    );
+    await expect(
+      collectMessageGroup(
+        first,
+        incomingOf(first),
+        telegramAdapter(),
+        savePayload,
+        { sleep: instant },
+      ),
+    ).rejects.toThrow("no longer processing");
+  });
+
+  it("does not requeue a successor after a failed album read-back", async () => {
+    await queue("album-1", await albumPhoto(55));
+    const first = await claimed("album-1");
+    await markTaskRetryable(first.id, "interrupted");
+    const next = await claimed(first.id);
+    await markTaskRetryable(first.id, "read-back failed", {
+      expectedAttempts: first.attempts,
+    });
+    expect(await stored(next.id)).toEqual(next);
+    await markTaskRetryable(next.id, "read-back failed", {
+      expectedAttempts: next.attempts,
+    });
+    expect((await stored(next.id)).status).toBe("pending");
   });
 
   it("takes a queued task only once", async () => {

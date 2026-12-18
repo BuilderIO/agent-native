@@ -205,12 +205,15 @@ export function isDuplicateEventError(err: unknown): boolean {
   );
 }
 
-export async function getPendingTask(id: string): Promise<PendingTask | null> {
+export async function getPendingTask(
+  id: string,
+  options?: { waitForUpdate?: boolean },
+): Promise<PendingTask | null> {
   await ensureTable();
   const client = getDbExec();
   const { rows } = await client.execute({
     sql: `SELECT id, platform, external_thread_id, payload, owner_email, org_id, status, attempts, dispatch_attempts, last_dispatch_at, last_dispatch_outcome, dispatch_scope, error_message, created_at, updated_at, completed_at
-          FROM integration_pending_tasks WHERE id = ? LIMIT 1`,
+          FROM integration_pending_tasks WHERE id = ? LIMIT 1${options?.waitForUpdate ? " FOR UPDATE" : ""}`,
     args: [id],
   });
   if (rows.length === 0) return null;
@@ -492,17 +495,24 @@ export async function markTaskCompleted(id: string): Promise<void> {
 export async function markTaskRetryable(
   id: string,
   errorMessage: string,
-  options?: { resetAttempts?: boolean },
+  options?: { resetAttempts?: boolean; expectedAttempts?: number },
 ): Promise<void> {
   await ensureTable();
   const client = getDbExec();
   const now = Date.now();
   const attempts = options?.resetAttempts ? ", attempts = 0" : "";
+  const expected = options?.expectedAttempts;
   await client.execute({
     sql: `UPDATE integration_pending_tasks
           SET status = ?${attempts}, updated_at = ?, error_message = ?
-          WHERE id = ? AND status = 'processing'`,
-    args: ["pending", now, errorMessage.slice(0, 2000), id],
+          WHERE id = ? AND status = 'processing'${expected === undefined ? "" : " AND attempts = ?"}`,
+    args: [
+      "pending",
+      now,
+      errorMessage.slice(0, 2000),
+      id,
+      ...(expected === undefined ? [] : [expected]),
+    ],
   });
 }
 

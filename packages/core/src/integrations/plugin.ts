@@ -140,6 +140,7 @@ import {
   rememberForIntegrationScope,
 } from "./integration-memory.js";
 import { extractBearerToken, verifyInternalToken } from "./internal-token.js";
+import { MessageGroupStateUnknownError } from "./message-group.js";
 import {
   setMountedChannels,
   type MountedChannels,
@@ -2835,6 +2836,10 @@ export function createIntegrationsPlugin(
                 "[integrations] Failed to contain delivery retry transition failure:",
                 transitionError,
               );
+            });
+          } else if (err instanceof MessageGroupStateUnknownError) {
+            await markTaskRetryable(taskId, errorMessage, {
+              expectedAttempts: task.attempts,
             });
           } else if (task.attempts >= MAX_PENDING_TASK_ATTEMPTS) {
             const notice = await queueIntegrationFailureNotice(

@@ -51,8 +51,10 @@ export class MessageGroupClaimLostError extends Error {}
 export class MessageGroupStateUnknownError extends Error {
   constructor(taskId: string, foldError: unknown, readError: unknown) {
     super(
-      `Could not tell whether the message group was saved on task ${taskId}: the fold failed (${errorText(foldError)}) and reading the task back failed (${errorText(readError)}).`,
-      { cause: foldError },
+      foldError === undefined
+        ? `Could not verify the message group claim on task ${taskId}: ${errorText(readError)}`
+        : `Could not tell whether the message group was saved on task ${taskId}: the fold failed (${errorText(foldError)}) and reading the task back failed (${errorText(readError)}).`,
+      { cause: foldError ?? readError },
     );
     this.name = "MessageGroupStateUnknownError";
   }
@@ -115,7 +117,10 @@ export async function collectMessageGroup(
     incoming,
     await listPendingTasksForThread(task.platform, task.externalThreadId),
   );
-  if (members.length === 0) return null;
+  if (members.length === 0) {
+    await checkGroupClaim(task);
+    return null;
+  }
   const memberMessages = new Map(
     members.map((member) => [member.id, member.incoming]),
   );
@@ -138,19 +143,7 @@ export async function collectMessageGroup(
       },
     );
   } catch (err) {
-    const current = await getPendingTask(task.id).catch((readError) => {
-      throw new MessageGroupStateUnknownError(task.id, err, readError);
-    });
-    if (
-      current?.status !== "processing" ||
-      current.attempts !== task.attempts ||
-      (current.payload !== task.payload && current.payload !== result.payload)
-    ) {
-      throw new MessageGroupClaimLostError(
-        `Task ${task.id} is no longer processing this message group.`,
-        { cause: err },
-      );
-    }
+    const current = await checkGroupClaim(task, result.payload, err);
     if (!result.merged || current.payload !== result.payload) throw err;
     console.warn(
       `[integrations] Folding the message group into task ${task.id} reported an error after it was saved; answering with the saved group:`,
@@ -158,5 +151,29 @@ export async function collectMessageGroup(
     );
     return result.merged;
   }
+  if (!result.merged) await checkGroupClaim(task);
   return result.merged ?? null;
+}
+
+async function checkGroupClaim(
+  task: PendingTask,
+  mergedPayload?: string,
+  foldError?: unknown,
+): Promise<PendingTask> {
+  const current = await getPendingTask(task.id, { waitForUpdate: true }).catch(
+    (readError) => {
+      throw new MessageGroupStateUnknownError(task.id, foldError, readError);
+    },
+  );
+  if (
+    current?.status !== "processing" ||
+    current.attempts !== task.attempts ||
+    (current.payload !== task.payload && current.payload !== mergedPayload)
+  ) {
+    throw new MessageGroupClaimLostError(
+      `Task ${task.id} is no longer processing this message group.`,
+      { cause: foldError },
+    );
+  }
+  return current;
 }
