@@ -175,6 +175,25 @@ describe("database request telemetry", () => {
       expect(telemetry.queryCount).toBe(2);
     });
 
+    it("names a pooled Neon query past the pool's retry wrappers", () => {
+      const stack = [
+        "Error",
+        "    at captureStack (file:///app/.output/server/chunks/nitro.mjs:10:5)",
+        "    at beginDatabaseOperation (file:///app/.output/server/chunks/nitro.mjs:20:5)",
+        "    at withDbTimeout (file:///app/.output/server/chunks/nitro.mjs:30:5)",
+        "    at runAttempt (file:///app/.output/server/chunks/nitro.mjs:40:5)",
+        "    at retryOnConnectionError (file:///app/.output/server/chunks/nitro.mjs:50:5)",
+        "    at resilientQuery (file:///app/.output/server/chunks/nitro.mjs:60:5)",
+        "    at NeonPreparedQuery.execute (file:///app/node_modules/drizzle-orm/index.mjs:1:1)",
+        "    at async listWorkspaceConnections (file:///app/.output/server/chunks/nitro.mjs:90:5)",
+        "    at async resolveWorkspaceConnectionsForApp (file:///app/.output/server/chunks/nitro.mjs:99:5)",
+      ].join("\n");
+
+      expect(databaseCallSite(stack)).toBe(
+        "listWorkspaceConnections<resolveWorkspaceConnectionsForApp",
+      );
+    });
+
     it("names a bundled server's query by function names past the driver and Drizzle", () => {
       const stack = [
         "Error",

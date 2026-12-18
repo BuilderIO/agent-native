@@ -225,7 +225,7 @@ export function beginDatabaseOperation(
 // would hide the caller that wanted the data.
 const SKIPPED_FRAME = new RegExp(
   [
-    "^(?:captureStack|beginDatabaseOperation|withDbTimeout|withTransactionStatementTimeout|execAnnotated|execute|executePglite|runPgliteTransaction|queryNeonClient|queryNeonClientWithStatementTimeout|queryNeonHttp|inTransactionCallback|withDatabaseErrorProvenance|processTicksAndRejections)$",
+    "^(?:captureStack|beginDatabaseOperation|withDbTimeout|withTransactionStatementTimeout|execAnnotated|execute|executePglite|runPgliteTransaction|queryNeonClient|queryNeonClientWithStatementTimeout|queryNeonHttp|resilientQuery|runAttempt|wrapUnsafe|retryOnConnectionError|then|inTransactionCallback|withDatabaseErrorProvenance|processTicksAndRejections)$",
     "^(?:Pg\\w*|PGlite\\w*|Pglite\\w*|Neon\\w*|NodePg\\w*|Postgres\\w*|\\w+PreparedQuery|QueryPromise|Query|Pool|BoundPool|Client|Promise|AsyncLocalStorage|AsyncResource|Array|Map|Set|Generator|AsyncGenerator|Function|Reflect|process)\\.",
     "^(?:getSetting|withResourceReadSnapshot)$",
   ].join("|"),
