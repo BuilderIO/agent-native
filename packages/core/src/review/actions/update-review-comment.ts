@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { defineAction } from "../../action.js";
+import { defineAction, fail } from "../../action.js";
 import { ForbiddenError } from "../../sharing/access.js";
 import { roleSatisfies } from "../../sharing/schema.js";
 import {
@@ -99,7 +99,10 @@ export default defineAction({
       comment.resourceType !== args.resourceType ||
       comment.resourceId !== args.resourceId
     ) {
-      throw new Error("Review comment not found");
+      fail("Review comment not found", {
+        statusCode: 404,
+        errorCode: "not_found",
+      });
     }
     const isAuthor =
       Boolean(actionCtx?.userEmail) &&
@@ -184,7 +187,12 @@ export default defineAction({
         actorEmail: actionCtx?.userEmail ?? null,
       },
     );
-    if (!updated) throw new Error("Review comment not found");
+    if (!updated) {
+      fail("Review comment not found", {
+        statusCode: 404,
+        errorCode: "not_found",
+      });
+    }
     return updated;
   },
   audit: {

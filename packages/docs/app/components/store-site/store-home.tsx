@@ -55,6 +55,13 @@ export function StoreHome() {
             </Link>
           </div>
           <FreeApps />
+          <Link
+            data-an-prefetch="viewport"
+            className={link + " self-start"}
+            to={storePath("/apps/alternatives")}
+          >
+            {t("alternatives.hub")} <IconArrowRight size={18} aria-hidden />
+          </Link>
         </GridInner>
       </PageSection>
 

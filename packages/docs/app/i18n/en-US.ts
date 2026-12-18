@@ -1,4 +1,143 @@
 const enUS = {
+  alternatives: {
+    hub: "Open-source alternatives",
+    title: "Open-source alternatives to {{product}}",
+    intro: "Try {{apps}} on your Mac with Agent-Native.",
+    workflow: "What you can do",
+    test: "What should I test before switching from {{product}}?",
+    customize: "How can I customize {{app}}?",
+    where: "Where do the mods run?",
+    answer:
+      "Mods change {{app}} in Agent-Native. They don’t install into {{product}}.",
+    tryMods:
+      "Install a mod in one click or describe a change to your own agent, such as Claude, Codex or Gemini CLI. Connected services and AI models may require an account.",
+    compare: "Compare",
+    swatches:
+      "For swatch pinning in FigCraft, try asking your agent to keep favorite colors above recent colors, even after you reopen the file.",
+    trials: {
+      superhuman: "Use the keyboard to clear a thread and find it again later.",
+      "apple-notes":
+        "Tag three short notes. Try finding one by a word from its body.",
+      chatgpt:
+        "Connect your own model first. Compare its answer to a prompt you use every week.",
+      arc: "Open two projects in separate workspaces. Check which tabs return after a restart.",
+      dropbox:
+        "Pair two devices and sync a test folder. Check what happens while one device is offline.",
+      pitch:
+        "Build one interactive slide in React and present it on the target display.",
+      typora:
+        "Paste a Markdown table and a code block. Check the preview while editing.",
+      "google-chrome":
+        "Open a site you sign into daily. Check whether tracker blocking affects sign-in or checkout.",
+      kindle:
+        "Open a book from your device. Highlight a passage and check your notes after reopening.",
+      onenote:
+        "Import a copy. NoteCraft edits last only while the tab stays open.",
+      "google-sheets":
+        "Recreate a small sheet and check formulas and filters. This edition of Univer has no Excel import or export.",
+      outlook:
+        "MailCraft opens an offline sample inbox. For a real IMAP account, test sending and receiving in Mailspring.",
+      spark:
+        "Connect two IMAP accounts and check which address each reply uses.",
+      "vs-code":
+        "Open a sample project and check Open VSX for the extensions you rely on.",
+      warp: "Split a terminal and test your usual shell shortcuts in both panes.",
+      "claude-code":
+        "Connect a model provider. Request a small edit and review the diff before accepting it.",
+      manus:
+        "Inspect a local agent session before enabling channels or scheduled jobs.",
+      conductor:
+        "Ask an agent to edit one file. Compare its explanation with the Git diff.",
+      "dbdiagram-io":
+        "Link two tables and inspect the foreign key in the generated SQL.",
+      "google-docs":
+        "Annotate a paragraph in Plannotator. Try WordCraft for revisions to a formatted document.",
+      postman:
+        "Visualize a sample JSON response in JSON Crack. Keep a separate client for sending requests.",
+      hex: "Change one Python cell and check which dependent charts refresh.",
+      tableplus:
+        "Try a read-only query in DBeaver’s separate workspace. Check the column types.",
+      amplitude:
+        "Connect your PostHog Cloud project. Check that the same events and date range give the expected funnel counts.",
+      omnigraffle:
+        "Write a small DOT graph and check automatic layout after adding a branch.",
+      mindmeister:
+        "Turn a Markdown outline into a map. Move a heading and check its children.",
+      dataminr:
+        "Check coverage for one region. World Monitor shows public news and resets settings when closed.",
+      "autodesk-fusion":
+        "Export a measured part as STEP. Check dimensions in your next CAD tool.",
+      midjourney:
+        "Run the starter workflow, then check the model files and memory your image workflow needs.",
+      aseprite:
+        "Animate a tiny sprite and check frame timing and transparent edges.",
+      fresco:
+        "Try a pixel sketch in JS Paint. Check brush feel before moving any painting work.",
+      glyphs:
+        "Compare two font families in FontCraft. Keep a type editor for drawing new glyphs.",
+      "cricut-design-space":
+        "Cut a small stencil with enclosed letters. Check that the centers stay attached.",
+      "final-cut-pro":
+        "Cut an interview with a second camera angle and check dialogue sync across cuts.",
+      "ableton-live":
+        "Layer a beat and a melody. Listen for gaps when the loop repeats.",
+      animate:
+        "Animate a vector shape between two poses. Inspect the frames halfway through.",
+      figma:
+        "Rebuild two screens and link them. Check the prototype on a narrow screen before moving a shared component library.",
+      photoshop:
+        "Open a copy of a layered PSD. Edit a mask, reopen the file and compare edges and blending with the original.",
+      illustrator:
+        "Try a logo with nested paths. Check the curves at print size and the icon at 16 pixels.",
+      notion:
+        "Recreate one project with a note and a database. Check linked records and team permissions before migrating.",
+      capcut:
+        "Cut a vertical clip to music. Watch the last few seconds on a phone to check framing and audio sync.",
+      gmail:
+        "Keep your Gmail account. Open an existing thread and check that a reply appears in Sent on both clients.",
+      "google-calendar":
+        "Keep your Google account. Check a recurring meeting across time zones and compare the next occurrence on both calendars.",
+      miro: "Sketch a decision tree with a teammate. Check whether you need freehand drawing or a diagram you can revise as text.",
+      "premiere-pro":
+        "Cut a scene with dialogue and a music track. Check timing at each edit before committing to a full sequence.",
+      pixelmator:
+        "Use one portrait with a detailed background. Compare a masked edit with a color adjustment on the raw photo.",
+      lightroom:
+        "Develop a backlit raw photo from your camera. Inspect shadow detail and skin tones before moving a whole shoot.",
+      "after-effects":
+        "Recreate a short title sequence. Check motion timing and transparency against the footage it will cover.",
+      indesign:
+        "Lay out a spread with a heading across columns. Check line breaks, bleed and margins on a proof.",
+      acrobat:
+        "Use a copy of a long PDF. Reorder two pages and check links, selectable text and protection settings.",
+      powerpoint:
+        "Rebuild a slide with custom fonts and a chart. Present it on the target display and check text wrapping.",
+      excel:
+        "Copy a small worksheet with formulas. Change an input and compare totals, dates and rounding.",
+      word: "Format a document with headings and tables. Compare page breaks and fonts on another computer.",
+      todoist:
+        "Plan three tasks with different deadlines. Track a work session and check what carries over to tomorrow.",
+      loom: "Record a short walkthrough. Check small text and microphone quality, then test who can open the link.",
+      cursor:
+        "Ask for a small change in a test project. Inspect the diff and run the tests before accepting it.",
+      datagrip:
+        "Connect to a sample database with read-only access. Compare a query result and check column types.",
+      lucidchart:
+        "Draw a schema with a one-to-many relationship. Decide whether you need an editable diagram, SQL or a text source.",
+      tinypng:
+        "Compress a transparent logo and a photo. Compare the file sizes and inspect edges at actual size.",
+      audition:
+        "Record speech over background audio. Listen for clipping and abrupt transitions on headphones.",
+      autocad:
+        "Draft a measured part and check units, dimensions and scale on a printed copy.",
+      solidworks:
+        "Model a bracket with two holes. Change one dimension and check that the constraints hold.",
+      "substance-3d-painter":
+        "Paint across a UV seam. Inspect the result from several angles before texturing the entire model.",
+      "substance-3d-designer":
+        "Build a repeating material and vary its scale. Check seams on a larger surface under different lighting.",
+    },
+  },
   guides: {
     mods: "Mods",
     appTitle: "Use your first desktop app",

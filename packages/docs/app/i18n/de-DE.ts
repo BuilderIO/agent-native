@@ -1,6 +1,143 @@
 import enUS from "./en-US";
 
 const deDE = {
+  alternatives: {
+    hub: "Open-Source-Alternativen",
+    title: "Open-Source-Alternativen zu {{product}}",
+    intro: "Probiere {{apps}} mit Agent-Native auf deinem Mac aus.",
+    workflow: "Funktionen",
+    test: "Was sollte ich vor dem Wechsel von {{product}} testen?",
+    customize: "Wie passe ich {{app}} an?",
+    where: "Wo laufen die Mods?",
+    answer:
+      "Mods ändern {{app}} in Agent-Native. Sie werden nicht in {{product}} installiert.",
+    tryMods:
+      "Installiere einen Mod mit einem Klick oder beschreibe deinem Agenten die Änderung, etwa Claude, Codex oder Gemini CLI. Verbundene Dienste und KI-Modelle können ein Konto erfordern.",
+    compare: "Vergleichen",
+    swatches:
+      "Um Farbfelder in FigCraft anzuheften, bitte deinen Agenten, Lieblingsfarben auch nach erneutem Öffnen der Datei über den zuletzt verwendeten Farben zu halten.",
+    trials: {
+      superhuman: "Archiviere einen Verlauf per Tastatur und suche ihn wieder.",
+      "apple-notes": "Tagge drei Notizen und suche nach einem Wort im Text.",
+      chatgpt:
+        "Verbinde dein Modell und vergleiche die Antwort auf eine vertraute Frage.",
+      arc: "Öffne zwei Arbeitsbereiche und prüfe die Tabs nach dem Neustart.",
+      dropbox:
+        "Synchronisiere einen Testordner zwischen zwei Geräten und trenne eines vom Netz.",
+      pitch:
+        "Teste eine interaktive React-Folie auf dem Präsentationsbildschirm.",
+      typora:
+        "Prüfe die Vorschau einer Markdown-Tabelle und eines Codeblocks beim Bearbeiten.",
+      "google-chrome":
+        "Teste Anmeldung und Bezahlung mit aktiviertem Trackerschutz.",
+      kindle:
+        "Markiere eine Stelle in einem lokalen Buch und prüfe deine Notizen nach dem erneuten Öffnen.",
+      onenote:
+        "Importiere eine Kopie. Änderungen in NoteCraft gehen beim Schließen des Tabs verloren.",
+      "google-sheets":
+        "Teste Formeln und Filter. Diese Univer-Version kann Excel-Dateien weder importieren noch exportieren.",
+      outlook:
+        "MailCraft zeigt Offline-Beispiele. Teste dein IMAP-Konto mit Mailspring.",
+      spark:
+        "Verbinde zwei IMAP-Konten und prüfe die Absenderadresse jeder Antwort.",
+      "vs-code":
+        "Öffne ein Testprojekt und suche deine wichtigsten Erweiterungen in Open VSX.",
+      warp: "Teile das Terminal und teste deine Tastenkürzel in beiden Bereichen.",
+      "claude-code":
+        "Verbinde einen Modellanbieter und prüfe den Diff einer kleinen Änderung.",
+      manus:
+        "Prüfe eine lokale Sitzung, bevor du Kanäle oder Zeitpläne aktivierst.",
+      conductor:
+        "Lass eine Datei ändern und vergleiche die Erklärung mit dem Git-Diff.",
+      "dbdiagram-io":
+        "Verknüpfe zwei Tabellen und prüfe den Fremdschlüssel im erzeugten SQL.",
+      "google-docs":
+        "Kommentiere einen Absatz in Plannotator und teste Überarbeitungen in WordCraft.",
+      postman:
+        "Visualisiere eine JSON-Antwort in JSON Crack. Sende Anfragen mit einem separaten Client.",
+      hex: "Ändere eine Python-Zelle und prüfe, welche Diagramme sich aktualisieren.",
+      tableplus:
+        "Teste eine Leseabfrage in DBeaver und prüfe die Spaltentypen.",
+      amplitude:
+        "Verbinde dein PostHog-Cloud-Projekt und vergleiche den Funnel im selben Zeitraum.",
+      omnigraffle:
+        "Ergänze einen Zweig im DOT-Graphen und prüfe das automatische Layout.",
+      mindmeister:
+        "Erstelle eine Karte aus Markdown und verschiebe eine Überschrift mit Unterpunkten.",
+      dataminr:
+        "Prüfe eine Region. World Monitor zeigt öffentliche Nachrichten und setzt Einstellungen beim Schließen zurück.",
+      "autodesk-fusion":
+        "Exportiere ein Teil als STEP und prüfe die Maße im nächsten CAD-Programm.",
+      midjourney:
+        "Starte den Beispielablauf und prüfe die benötigten Modelldateien und den Speicherbedarf.",
+      aseprite:
+        "Animiere ein kleines Sprite und prüfe Timing und transparente Ränder.",
+      fresco: "Teste die Pinsel von JS Paint an einer kleinen Pixelskizze.",
+      glyphs:
+        "Vergleiche zwei Schriftfamilien in FontCraft. Zum Zeichnen neuer Glyphen brauchst du einen Schrifteditor.",
+      "cricut-design-space":
+        "Schneide eine Schablone mit einem O und prüfe, ob die Mitte hält.",
+      "final-cut-pro":
+        "Schneide ein Interview aus zwei Perspektiven und prüfe die Lippensynchronität.",
+      "ableton-live":
+        "Kombiniere Beat und Melodie und achte auf Lücken am Loop-Ende.",
+      animate:
+        "Animiere eine Vektorform zwischen zwei Posen und prüfe die Zwischenbilder.",
+      figma:
+        "Verknüpfe zwei Ansichten und teste den Prototyp auf einem schmalen Bildschirm, bevor du eine gemeinsame Bibliothek überträgst.",
+      photoshop:
+        "Bearbeite eine Maske in einer PSD-Kopie mit Ebenen. Öffne die Datei erneut und vergleiche Kanten und Übergänge.",
+      illustrator:
+        "Teste ein Logo mit verschachtelten Pfaden. Prüfe die Kurven in Druckgröße und das Symbol bei 16 Pixeln.",
+      notion:
+        "Erstelle ein Projekt mit Notiz und Datenbank. Prüfe verknüpfte Einträge und Teamrechte.",
+      capcut:
+        "Schneide einen Hochformatclip zu Musik. Prüfe Bildausschnitt und Tonsynchronität auf dem Handy.",
+      gmail:
+        "Behalte dein Gmail-Konto. Antworte in einem Gespräch und prüfe in beiden Clients die gesendeten Nachrichten.",
+      "google-calendar":
+        "Behalte dein Google-Konto. Vergleiche den nächsten Serientermin in beiden Kalendern über Zeitzonen hinweg.",
+      miro: "Zeichnet gemeinsam einen Entscheidungsbaum. Braucht ihr Freihandzeichnungen oder ein als Text bearbeitbares Diagramm?",
+      "premiere-pro":
+        "Schneide eine Szene mit Dialog und Musik. Prüfe die Synchronität an jedem Schnitt.",
+      pixelmator:
+        "Vergleiche bei einem Porträt eine maskierte Bearbeitung mit einer Farbkorrektur am Rohbild.",
+      lightroom:
+        "Entwickle ein RAW-Foto im Gegenlicht und prüfe Schattendetails und Hauttöne.",
+      "after-effects":
+        "Erstelle einen kurzen Vorspann. Prüfe Timing und Transparenz über dem Videobild.",
+      indesign:
+        "Gestalte eine Doppelseite mit mehrspaltigem Titel. Prüfe Umbrüche, Beschnitt und Ränder im Probedruck.",
+      acrobat:
+        "Verschiebe zwei Seiten in einer PDF-Kopie und prüfe Links, Textauswahl und Schutz.",
+      powerpoint:
+        "Baue eine Folie mit eigenen Schriften und einem Diagramm nach. Prüfe Umbrüche auf dem Präsentationsbildschirm.",
+      excel:
+        "Kopiere ein Blatt mit Formeln. Ändere einen Wert und vergleiche Summen, Datumsangaben und Rundungen.",
+      word: "Formatiere Überschriften und Tabellen. Vergleiche Seitenumbrüche und Schriften auf einem anderen Rechner.",
+      todoist:
+        "Plane drei Aufgaben mit verschiedenen Fristen. Miss die Arbeitszeit und prüfe, was auf morgen verschoben wird.",
+      loom: "Nimm eine kurze Anleitung auf. Prüfe kleine Schrift, Mikrofonton und den Zugriff über den Link.",
+      cursor:
+        "Bitte um eine kleine Änderung in einem Testprojekt. Prüfe den Diff und führe vor der Übernahme die Tests aus.",
+      datagrip:
+        "Öffne eine Testdatenbank mit Leserechten. Vergleiche ein Abfrageergebnis und die Spaltentypen.",
+      lucidchart:
+        "Zeichne eine Eins-zu-viele-Beziehung. Brauchst du ein editierbares Diagramm, SQL oder Text?",
+      tinypng:
+        "Komprimiere ein transparentes Logo und ein Foto. Vergleiche die Dateigrößen und prüfe Kanten in Originalgröße.",
+      audition:
+        "Nimm Sprache mit Hintergrundmusik auf. Achte mit Kopfhörern auf Übersteuerung und harte Übergänge.",
+      autocad:
+        "Zeichne ein bemaßtes Teil und prüfe Einheiten, Maße und Maßstab im Ausdruck.",
+      solidworks:
+        "Modelliere eine Halterung mit zwei Bohrungen. Ändere ein Maß und prüfe die Abhängigkeiten.",
+      "substance-3d-painter":
+        "Male über eine UV-Naht und prüfe sie aus mehreren Blickwinkeln.",
+      "substance-3d-designer":
+        "Erstelle ein kachelbares Material in mehreren Größen. Prüfe die Übergänge bei unterschiedlichem Licht.",
+    },
+  },
   guides: {
     mods: "Mods",
     appTitle: "Deine erste Desktop-App",
