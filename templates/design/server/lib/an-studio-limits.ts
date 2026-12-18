@@ -24,7 +24,7 @@ export const anStudioLimitsConfigSchema = z.object({
   dailyCreditsPerOwner: z
     .number()
     .min(0)
-    .default(15)
+    .default(5000)
     .meta({
       env: ["DESIGN_AN_STUDIO_DAILY_CREDITS"],
       doc: "Credits an app owner can spend on AN Studio runs per UTC day, unless their Builder plan allows more.",
