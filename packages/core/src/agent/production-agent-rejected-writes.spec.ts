@@ -146,7 +146,9 @@ async function runCalls(
       ...(resumed?.history ?? []),
     ],
     actions,
-    toolLimits: { timeoutMs: 1000 },
+    // A call that times out never runs, so a tight limit turns a slow CI
+    // runner into a missing write. Stay under vitest's 5 s test timeout.
+    toolLimits: { timeoutMs: 4000 },
     ...(approveCalls
       ? {
           approvedToolCalls: calls.map(({ name, input }) =>
