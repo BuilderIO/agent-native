@@ -26,11 +26,21 @@ export function meta() {
 }
 
 export default function ChatRoute() {
-  if (useHostChat() === "desktop") return <Navigate to="/" replace />;
-  return <ChatPage />;
+  const location = useLocation();
+  const desktopChat = useHostChat() === "desktop";
+  if (desktopChat) {
+    const designId = new URLSearchParams(location.search).get("designId");
+    return (
+      <Navigate
+        to={designId ? `/design/${encodeURIComponent(designId)}` : "/"}
+        replace
+      />
+    );
+  }
+  return <DesignChat />;
 }
 
-function ChatPage() {
+function DesignChat() {
   const { threadId } = useParams();
   const location = useLocation();
   const navigate = useNavigate();

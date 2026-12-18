@@ -37,6 +37,8 @@ const frFR = {
     stars: "Étoiles GitHub",
     name: "Nom",
     productivity: "Productivité",
+    documents: "Documents et notes",
+    utilities: "Navigateurs et utilitaires",
     develop: "Développement",
     modsShelf: "Mods gratuits",
     title: "Des applis qui s’adaptent à vous.",
@@ -140,6 +142,38 @@ const frFR = {
       svgedit: "Dessinez des icônes et modifiez des SVG.",
       jspaint: "Peignez avec des pinceaux pixel classiques.",
       graphviz: "Visualisez des graphes DOT et exportez des diagrammes.",
+      memos: "Prenez des notes rapides dans un carnet privé.",
+      "open-webui":
+        "Discutez avec les modèles d'IA que vous connectez, dans un espace privé.",
+      zen: "Naviguez dans des espaces de travail avec onglets verticaux et vues scindées.",
+      syncthing:
+        "Gardez vos dossiers synchronisés avec vos autres appareils, en privé.",
+      openslide:
+        "Créez des présentations interactives en React et présentez depuis le même projet.",
+      brave:
+        "Bloquez les traqueurs et interrogez Leo sur la page que vous lisez.",
+      univer:
+        "Créez des feuilles de calcul et interrogez votre agent sur les cellules sélectionnées.",
+      mailspring:
+        "Lisez le courrier de plusieurs comptes dans une boîte de réception pensée pour le clavier.",
+      "code-server":
+        "Modifiez un projet local avec des extensions Open VSX et un profil privé.",
+      zed: "Modifiez du code dans un éditeur natif accéléré par GPU avec un profil isolé.",
+      ghostty: "Utilisez un terminal natif et rapide avec volets et onglets.",
+      openclaw: "Lancez un espace d'agent local privé avec une Control UI.",
+      markmap:
+        "Transformez des plans Markdown en cartes mentales interactives.",
+      worldmonitor:
+        "Parcourez un tableau de bord d'actualités public. Les réglages sont réinitialisés à la fermeture.",
+      openpencil:
+        "Transformez des fichiers Figma en mises en page modifiables et exportez du code React.",
+      sculta:
+        "Modélisez des pièces 3D pour le web et l'impression, puis exportez en .glb, .stl ou .step.",
+      comfyui: "Créez des workflows d'images à partir de nœuds.",
+      pixelorama:
+        "Dessinez du pixel art et animez des sprites image par image.",
+      opencut:
+        "Découpez des clips et organisez vidéo, audio et titres sur une timeline.",
     },
   },
   siteContent: {
@@ -273,9 +307,10 @@ const frFR = {
     translationViewOriginal: "Voir l'original en anglais",
   },
   search: {
-    dialogLabel: "Rechercher la documentation",
-    placeholder: "Rechercher la documentation...",
-    empty: "Saisissez une requête pour chercher dans toute la documentation",
+    dialogLabel: "Rechercher",
+    placeholder: "Rechercher…",
+    empty: "Rechercher dans les apps, les mods et la documentation",
+    loading: "Recherche dans la documentation…",
     toggleChatSidebar: "Afficher ou masquer la barre latérale du chat",
     loadError: "La recherche n’a pas pu se charger. Réessayez.",
     retry: "Réessayer",
@@ -2437,6 +2472,10 @@ const frFR = {
     body: "Disponible sur Mac avec puce Apple. Inscrivez-vous ci-dessous pour recevoir un e-mail dès la sortie de la version Windows ou Linux.",
     bodyWithIntel:
       "Disponible sur Mac avec puce Apple ou Intel. Inscrivez-vous ci-dessous pour recevoir un e-mail dès la sortie de la version Windows ou Linux.",
+    bodyWithLinux:
+      "Disponible sur Mac et Linux. Inscrivez-vous ci-dessous pour recevoir un e-mail dès la sortie de la version Windows.",
+    installLinux:
+      "Rendez le fichier .AppImage téléchargé exécutable avec chmod +x, puis lancez-le.",
     joined:
       "Vous êtes sur la liste d’attente. Nous vous préviendrons par e-mail dès la sortie.",
     openDesktop: "Ouvrir Agent-Native",
@@ -2464,6 +2503,12 @@ const frFR = {
         primaryIntel: "Télécharger pour Intel",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
+      },
+      linux: {
+        primary: "Télécharger pour Linux (x64)",
+        primaryArm64: "Télécharger pour Linux (arm64)",
+        gridPrimary: "x64",
+        gridAlternative: "arm64",
       },
     },
   },

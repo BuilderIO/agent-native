@@ -37,6 +37,8 @@ const koKR = {
     stars: "GitHub 스타",
     name: "이름",
     productivity: "생산성",
+    documents: "문서와 메모",
+    utilities: "브라우저 및 유틸리티",
     develop: "개발 도구",
     modsShelf: "무료 모드",
     title: "나에게 맞춰지는 앱.",
@@ -135,6 +137,31 @@ const koKR = {
       svgedit: "아이콘 그리기와 SVG 편집.",
       jspaint: "클래식 픽셀 브러시로 그리기.",
       graphviz: "DOT 그래프 렌더링 및 내보내기.",
+      memos: "비공개 노트에 빠르게 메모하세요.",
+      "open-webui": "연결한 AI 모델과 비공개 워크스페이스에서 대화하세요.",
+      zen: "세로 탭과 분할 보기가 있는 워크스페이스에서 탐색하세요.",
+      syncthing: "폴더를 다른 기기와 비공개로 동기화하세요.",
+      openslide: "React로 인터랙티브 덱을 만들고 같은 프로젝트에서 발표하세요.",
+      brave: "트래커를 차단하고 읽고 있는 페이지에 대해 Leo에게 물어보세요.",
+      univer: "스프레드시트를 만들고 선택한 셀에 대해 에이전트에게 물어보세요.",
+      mailspring: "키보드 중심 받은편지함에서 여러 계정의 메일을 읽으세요.",
+      "code-server":
+        "Open VSX 확장 프로그램과 비공개 프로필로 로컬 프로젝트를 편집하세요.",
+      zed: "격리된 프로필의 네이티브 GPU 가속 편집기에서 코드를 편집하세요.",
+      ghostty: "분할과 탭을 지원하는 빠른 네이티브 터미널을 실행하세요.",
+      openclaw:
+        "Control UI가 있는 비공개 로컬 에이전트 워크스페이스를 실행하세요.",
+      markmap: "Markdown 개요를 인터랙티브 마인드맵으로 바꾸세요.",
+      worldmonitor:
+        "공개 뉴스 대시보드를 둘러보세요. 설정은 닫으면 초기화됩니다.",
+      openpencil:
+        "Figma 파일을 편집 가능한 레이아웃으로 바꾸고 React 코드를 내보내세요.",
+      sculta:
+        "웹과 인쇄용 3D 부품을 모델링한 뒤 .glb, .stl, .step으로 내보내세요.",
+      comfyui: "노드로 이미지 워크플로를 만드세요.",
+      pixelorama:
+        "픽셀 아트를 그리고 스프라이트를 프레임 단위로 애니메이션하세요.",
+      opencut: "클립을 자르고 타임라인에 영상, 오디오, 제목을 배치하세요.",
     },
   },
   siteContent: {
@@ -259,9 +286,10 @@ const koKR = {
     translationViewOriginal: "영어 원문 보기",
   },
   search: {
-    dialogLabel: "문서 검색",
-    placeholder: "문서 검색...",
-    empty: "입력해서 모든 문서를 검색하세요",
+    dialogLabel: "검색",
+    placeholder: "검색…",
+    empty: "앱, 모드 및 문서 검색",
+    loading: "문서 검색 중…",
     toggleChatSidebar: "채팅 사이드바 전환",
     loadError: "검색을 불러오지 못했습니다. 다시 시도해 주세요.",
     retry: "다시 시도",
@@ -2373,6 +2401,10 @@ const koKR = {
     body: "Apple Silicon이 탑재된 Mac에서 사용할 수 있습니다. 아래에서 Windows 또는 Linux 대기자 명단에 등록하면 출시 시 이메일로 알려드립니다.",
     bodyWithIntel:
       "Apple Silicon 또는 Intel이 탑재된 Mac에서 사용할 수 있습니다. 아래에서 Windows 또는 Linux 대기자 명단에 등록하면 출시 시 이메일로 알려드립니다.",
+    bodyWithLinux:
+      "Mac과 Linux에서 사용할 수 있습니다. 아래에서 Windows 대기자 명단에 등록하면 출시 시 이메일로 알려드립니다.",
+    installLinux:
+      "다운로드한 .AppImage 파일에 chmod +x로 실행 권한을 준 다음 실행하세요.",
     joined: "대기자 명단에 등록되었습니다. 출시 시 이메일로 알려드립니다.",
     openDesktop: "Agent-Native 열기",
     downloadInstaller: "설치 프로그램 다운로드",
@@ -2399,6 +2431,12 @@ const koKR = {
         primaryIntel: "Intel용 다운로드",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
+      },
+      linux: {
+        primary: "Linux (x64)용 다운로드",
+        primaryArm64: "Linux (arm64)용 다운로드",
+        gridPrimary: "x64",
+        gridAlternative: "arm64",
       },
     },
   },

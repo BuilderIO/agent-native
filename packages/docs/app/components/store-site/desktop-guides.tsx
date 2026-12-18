@@ -34,6 +34,7 @@ export function DocsSections() {
           ] as const
         ).map(([id, label, path]) => (
           <Link
+            data-an-prefetch="viewport"
             key={id}
             to={sitePathForLocale(path, locale)}
             aria-current={current === id ? "page" : undefined}
@@ -81,6 +82,7 @@ export function DesktopGuide({ id }: { id: GuideId }) {
       )}
       <DocContent markdown={guide.body} locale={docsLocale} />
       <Link
+        data-an-prefetch="viewport"
         className="mt-10 flex items-center justify-between gap-4 border-t border-[var(--docs-border)] py-5 text-lg font-medium no-underline hover:underline"
         to={sitePathForLocale(next.to, locale)}
       >

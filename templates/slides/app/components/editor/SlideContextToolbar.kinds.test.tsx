@@ -76,31 +76,6 @@ describe("contextual toolbar kinds", () => {
     hostChat.value = null;
     cleanup();
   });
-
-  it("keeps the quick-pick menu but drops the panel-only agent button in the Desktop host", () => {
-    hostChat.value = "desktop";
-    renderToolbar({
-      snapshot: snapshot({ isText: true, tagName: "H2" }),
-      onOpenAgent: vi.fn(),
-      onAgentQuickPick: vi.fn(),
-    });
-    expect(
-      screen.getByRole("button", { name: "Edit with agent" }),
-    ).toBeTruthy();
-    cleanup();
-    renderToolbar({ snapshot: snapshot(), onOpenAgent: vi.fn() });
-    expect(
-      screen.queryByRole("button", { name: "Edit with agent" }),
-    ).toBeNull();
-  });
-
-  it("keeps the panel-only agent button outside the Desktop host", () => {
-    renderToolbar({ snapshot: snapshot(), onOpenAgent: vi.fn() });
-    expect(
-      screen.getByRole("button", { name: "Edit with agent" }),
-    ).toBeTruthy();
-  });
-
   it("shows the insert cluster and no agent button when nothing is selected", () => {
     renderToolbar({ leading: <button type="button">Insert</button> });
     expect(screen.getByRole("button", { name: "Insert" })).toBeTruthy();
@@ -132,6 +107,31 @@ describe("contextual toolbar kinds", () => {
     expect(onOpenAgent).toHaveBeenCalled();
     fireEvent.click(await screen.findByRole("menuitem", { name: "Polish" }));
     expect(onAgentQuickPick).toHaveBeenCalledWith("polish");
+  });
+
+  it("drops the open-agent-only button inside Desktop and keeps quick picks", () => {
+    const selected = { snapshot: snapshot(), onOpenAgent: vi.fn() };
+    renderToolbar(selected);
+    expect(
+      screen.queryByRole("button", { name: "Edit with agent" }),
+    ).not.toBeNull();
+    cleanup();
+
+    hostChat.value = "desktop";
+    renderToolbar(selected);
+    expect(
+      screen.queryByRole("button", { name: "Edit with agent" }),
+    ).toBeNull();
+    cleanup();
+
+    renderToolbar({
+      snapshot: snapshot({ isText: true, tagName: "H2" }),
+      onOpenAgent: vi.fn(),
+      onAgentQuickPick: vi.fn(),
+    });
+    expect(
+      screen.queryByRole("button", { name: "Edit with agent" }),
+    ).not.toBeNull();
   });
 
   it("toggles bold from the weight", () => {

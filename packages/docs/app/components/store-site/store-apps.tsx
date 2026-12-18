@@ -2,11 +2,12 @@ import { useT } from "@agent-native/core/client/i18n";
 import {
   IconArrowLeft,
   IconArrowUpRight,
+  IconCheck,
   IconBrandAppleFilled,
   IconSearch,
 } from "@tabler/icons-react";
 import { useState } from "react";
-import { Link, useSearchParams } from "react-router";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
 
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import {
@@ -23,13 +24,14 @@ import {
   storeApps,
   appsInGroup,
 } from "./store-content";
+import { useListingCopy } from "./store-listing-copy";
 import { ModRail, ModRows, ModsBrowser, StoreMods } from "./store-mods";
 import { featuredMods, mods, modAppIds } from "./store-mods-data";
 import { OpenInApp } from "./store-open";
 import { Rail } from "./store-rail";
 import { useStorePath } from "./store-site-flag";
 import snapshot from "./store-stars.json";
-import { AppIcon, AppRow, PromoTile, Shelf } from "./store-tiles";
+import { AppIcon, AppRow, PromoTile, Shelf, tint } from "./store-tiles";
 
 const title =
   "m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]";
@@ -75,7 +77,23 @@ export function StoreApps() {
   const t = useT();
   const [sort, setSort] = useState("category");
   const [params, setParams] = useSearchParams();
-  const tab = tabs.find((id) => id === params.get("tab")) ?? "discover";
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const tab = /\/apps\/mods\/?$/.test(pathname)
+    ? "mods"
+    : (tabs.find((id) => id === params.get("tab")) ?? "discover");
+  function tabPath(next: Tab, group?: string) {
+    if (next === "mods") return storePath("/apps/mods");
+    if (next === "discover") return storePath("/apps");
+    return storePath(
+      "/apps",
+      "?tab=apps" + (group ? "&category=" + group : ""),
+    );
+  }
+  function setTab(next: Tab, group?: string) {
+    setSort("category");
+    void navigate(tabPath(next, group));
+  }
   const selected =
     tab === "mods"
       ? mods.find((mod) => mod.id === params.get("mod"))
@@ -94,18 +112,6 @@ export function StoreApps() {
     tab === "apps"
       ? appGroups.find((group) => group.id === params.get("category"))
       : undefined;
-  function setTab(next: Tab, group?: string) {
-    const updated = new URLSearchParams(params);
-    updated.delete("mod");
-    updated.delete("app");
-    if (next === "discover") updated.delete("tab");
-    else updated.set("tab", next);
-    updated.delete("q");
-    if (group) updated.set("category", group);
-    else updated.delete("category");
-    setSort("category");
-    setParams(updated);
-  }
   const term = query.trim().toLowerCase();
   const results = (category ? appsInGroup(category.id) : storeApps)
     .filter((app) =>
@@ -125,13 +131,23 @@ export function StoreApps() {
     apps: t("store.apps"),
     mods: t("guides.mods"),
   };
-  function onKeyDown(event: React.KeyboardEvent, index: number) {
+  function onKeyDown(
+    event: React.KeyboardEvent<HTMLAnchorElement>,
+    index: number,
+  ) {
+    if (event.key === " ") {
+      event.preventDefault();
+      event.currentTarget.click();
+      return;
+    }
     const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
     if (!step) return;
     const next = tabs.at((index + step + tabs.length) % tabs.length);
     if (!next) return;
-    setTab(next);
-    document.getElementById("store-tab-" + next)?.focus();
+    event.preventDefault();
+    const target = document.getElementById("store-tab-" + next);
+    target?.focus();
+    target?.click();
   }
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
@@ -140,9 +156,11 @@ export function StoreApps() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <h1 className="m-0 mb-3 text-[length:var(--b-hero-title-size)] tracking-[-0.04em] leading-tight font-medium">
-                {t("store.storeName")}
+                {tab === "mods" ? t("guides.mods") : t("store.storeName")}
               </h1>
-              <p className={muted}>{t("store.intro")}</p>
+              <p className={muted}>
+                {tab === "mods" ? t("store.installBody") : t("store.intro")}
+              </p>
             </div>
             <div className="flex max-w-full flex-wrap items-center gap-3">
               <label className="flex w-full items-center gap-3 rounded-lg border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] px-4 py-3 focus-within:ring-2 sm:w-[320px]">
@@ -177,25 +195,25 @@ export function StoreApps() {
             className="flex gap-1 overflow-x-auto border-0 border-b border-solid border-[var(--b-border-default)] [scrollbar-width:none]"
           >
             {tabs.map((id, index) => (
-              <button
+              <Link
                 key={id}
                 id={"store-tab-" + id}
                 role="tab"
-                type="button"
+                to={tabPath(id)}
                 aria-selected={tab === id}
                 aria-controls="store-tabpanel"
                 tabIndex={tab === id ? 0 : -1}
-                onClick={() => setTab(id)}
+                onClick={() => setSort("category")}
                 onKeyDown={(event) => onKeyDown(event, index)}
                 className={
-                  "-mb-px cursor-pointer whitespace-nowrap border-0 border-b-2 border-solid bg-transparent px-4 py-3 text-[15px] font-medium " +
+                  "-mb-px cursor-pointer whitespace-nowrap border-0 border-b-2 border-solid bg-transparent px-4 py-3 text-[15px] font-medium no-underline hover:no-underline " +
                   (tab === id
                     ? "border-[var(--b-text-primary)] text-[var(--b-text-primary)]"
                     : "border-transparent text-[var(--b-text-secondary)] hover:text-[var(--b-text-primary)]")
                 }
               >
                 {labels[id]}
-              </button>
+              </Link>
             ))}
           </div>
           <div
@@ -326,7 +344,11 @@ export function StoreApps() {
             <Link to={storePath("/apps/design")}>{firstPartyNames.design}</Link>
             .
           </p>
-          <Link to={storePath("/framework")} className="self-start underline">
+          <Link
+            data-an-prefetch="viewport"
+            to={storePath("/framework")}
+            className="self-start underline"
+          >
             {t("store.begin")}
           </Link>
         </GridInner>
@@ -339,6 +361,7 @@ export function AppDetail({ app }: { app: App }) {
   const storePath = useStorePath();
   const t = useT();
   const shots = appScreenshots(app);
+  const listing = useListingCopy(app.id);
   const canOpenInDesktop = storeApps.some((entry) => entry.id === app.id);
   const template = app.url.startsWith("/") ? storePath(app.url) : undefined;
   const legacyUrl = !canOpenInDesktop && !template && app.url;
@@ -349,6 +372,7 @@ export function AppDetail({ app }: { app: App }) {
         <GridInner className={panel}>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
+              data-an-prefetch="viewport"
               className="inline-flex items-center gap-2 text-sm"
               to={storePath("/apps")}
             >
@@ -372,6 +396,11 @@ export function AppDetail({ app }: { app: App }) {
             </h1>
           </div>
           <p className="m-0 text-xl">{t(`store.summaries.${app.id}`)}</p>
+          {listing && (
+            <p className={`${muted} max-w-[68ch] text-base`}>
+              {listing.overview}
+            </p>
+          )}
           {(canOpenInDesktop || template || legacyUrl) && (
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               {canOpenInDesktop && (
@@ -406,23 +435,41 @@ export function AppDetail({ app }: { app: App }) {
               }
             >
               {shots.map((shot, index) => (
-                <img
+                <div
                   key={shot.src}
-                  loading="lazy"
-                  decoding="async"
-                  src={shot.src}
-                  width={shot.width}
-                  height={shot.height}
-                  style={{ aspectRatio: `${shot.width} / ${shot.height}` }}
-                  alt={
-                    shots.length > 1
-                      ? `${app.name} ${index + 1}/${shots.length}`
-                      : app.name
-                  }
-                  className="h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)] bg-[var(--b-bg-raised)] object-contain"
-                />
+                  className={`flex items-center justify-center rounded-2xl bg-linear-to-br p-4 sm:p-8 ${tint(storeApps.findIndex((entry) => entry.id === app.id) + index)}`}
+                >
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    src={shot.src}
+                    width={shot.width}
+                    height={shot.height}
+                    style={{ aspectRatio: `${shot.width} / ${shot.height}` }}
+                    alt={
+                      shots.length > 1
+                        ? `${app.name} ${index + 1}/${shots.length}`
+                        : app.name
+                    }
+                    className="block h-auto max-h-[560px] w-auto max-w-full rounded-lg object-contain shadow-xl"
+                  />
+                </div>
               ))}
             </div>
+          )}
+          {listing && listing.features.length > 0 && (
+            <ul className="m-0 grid list-none gap-x-8 gap-y-3 p-0 text-[15px] leading-snug sm:grid-cols-2">
+              {listing.features.map((feature) => (
+                <li key={feature} className="flex items-start gap-2.5">
+                  <IconCheck
+                    size={18}
+                    className="mt-px shrink-0 text-[var(--b-text-secondary)]"
+                    aria-hidden="true"
+                  />
+                  {feature}
+                </li>
+              ))}
+            </ul>
           )}
           <StoreMods appId={app.id} />
           <h2 className={title}>{t("store.explore")}</h2>

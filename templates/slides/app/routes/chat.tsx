@@ -33,11 +33,21 @@ export function meta() {
 }
 
 export default function ChatRoute() {
-  if (useHostChat() === "desktop") return <Navigate to="/" replace />;
-  return <ChatPage />;
+  const location = useLocation();
+  const desktopChat = useHostChat() === "desktop";
+  if (desktopChat) {
+    const deckId = new URLSearchParams(location.search).get("deckId");
+    return (
+      <Navigate
+        to={deckId ? `/deck/${encodeURIComponent(deckId)}` : "/"}
+        replace
+      />
+    );
+  }
+  return <SlidesChat />;
 }
 
-function ChatPage() {
+function SlidesChat() {
   const { threadId } = useParams();
   const location = useLocation();
   const navigate = useNavigate();

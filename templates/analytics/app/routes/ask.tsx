@@ -13,6 +13,7 @@ export function meta() {
 // chat is not remounted when the thread URL changes mid-run.
 export default function AskRoute() {
   const { threadId } = useParams();
-  if (useHostChat() === "desktop") return <Navigate to="/dashboards" replace />;
+  const desktopChat = useHostChat() === "desktop";
+  if (desktopChat) return <Navigate to="/dashboards" replace />;
   return <AskPage threadId={threadId ?? null} />;
 }

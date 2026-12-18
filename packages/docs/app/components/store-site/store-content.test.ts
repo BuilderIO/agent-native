@@ -17,22 +17,11 @@ import {
 import { featuredMods, mods, modIcon, modImage } from "./store-mods-data";
 
 describe("Store categories", () => {
-  it("keeps both coding apps in the first developer rows alongside featured apps", () => {
-    expect(featuredApps.map((app) => app.id)).toEqual([
-      "excalidraw",
-      "photocraft",
-      "hyperframes",
-      "figcraft",
-      "mail",
-      "calendar",
-      "clips",
-      "design",
-    ]);
-    expect(
-      appsInGroup("develop")
-        .slice(0, 2)
-        .map((app) => app.id),
-    ).toEqual(["t3", "opencode"]);
+  it("lists only Clips, Design, Mail, and Calendar in the public Store", () => {
+    expect(storeApps.map((app) => app.id).sort()).toEqual(
+      ["calendar", "clips", "design", "mail"].sort(),
+    );
+    expect(featuredApps.map((app) => app.id)).toEqual(["clips", "design"]);
   });
   it("features every store section on the home page with distinct apps and artwork", () => {
     const shown = [...featuredApps, ...homeRows];
@@ -43,12 +32,12 @@ describe("Store categories", () => {
     for (const app of shown)
       expect(appScreenshots(app).length).toBeGreaterThan(0);
   });
-  it("recommends a sibling and two other categories without repeating the current app", () => {
-    for (const app of apps) {
+  it("recommends other listed apps without repeating categories", () => {
+    for (const app of storeApps) {
       const picks = relatedApps(app);
       expect(picks.map((pick) => pick.id)).not.toContain(app.id);
-      expect(new Set(picks.map(groupForApp)).size).toBe(3);
-      expect(picks.slice(0, 1).map(groupForApp)).toEqual([groupForApp(app)]);
+      expect(new Set(picks.map(groupForApp)).size).toBe(picks.length);
+      expect(picks.every((pick) => storeApps.includes(pick))).toBe(true);
     }
   });
 
@@ -63,18 +52,7 @@ describe("Store categories", () => {
       ).toBeLessThanOrEqual(2);
     }
   });
-  it("keeps retired entries out of browsing while preserving detail URLs", () => {
-    for (const id of [
-      "marimo",
-      "readest",
-      "fontcraft",
-      "anicraft",
-      "stencilcraft",
-      "loopcraft",
-    ]) {
-      expect(apps.some((app) => app.id === id)).toBe(true);
-      expect(storeApps.some((app) => app.id === id)).toBe(false);
-    }
+  it("lists each app in exactly one public Store category", () => {
     const expected = appGroups.flatMap((group) => [...group.ids]);
     expect(new Set(expected).size).toEqual(expected.length);
     expect(storeApps.map((app) => app.id)).toEqual(expected);
@@ -87,7 +65,7 @@ it("ships every advertised screenshot and unique mod destination", () => {
       .map((shot) => shot.src)
       .concat("/store-preview/icons/" + app.icon),
   );
-  const targets = new Set(storeApps.map((app) => app.id));
+  const targets = new Set(apps.map((app) => app.id));
   for (const mod of mods) expect(targets).toContain(mod.app);
   for (const mod of featuredMods) expect(modImage(mod)).toBeTruthy();
   expect(new Set(mods.map((m) => m.id)).size).toBe(mods.length);

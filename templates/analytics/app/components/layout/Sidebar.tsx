@@ -1,6 +1,5 @@
 import { appPath } from "@agent-native/core/client/api-path";
 import { injectedAgentNativeAppId } from "@agent-native/core/client/app-config";
-import { useHostChat } from "@agent-native/core/client/host-chat";
 import { themeStorageKeyForApp } from "@agent-native/core/client/theme";
 import {
   AppSidebarFooter,
@@ -106,6 +105,7 @@ import {
   useActionMutation,
   useChangeVersions,
 } from "@agent-native/core/client/hooks";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import {
   OwnershipChatHistoryRail,
@@ -1507,7 +1507,7 @@ export function Sidebar({ mobile }: { mobile?: boolean } = {}) {
     ? DASHBOARD_SESSION_LOADING_SCOPE
     : dashboardCacheScope(auth);
 
-  const desktopHostChat = useHostChat() === "desktop";
+  const desktopChat = useHostChat() === "desktop";
   const isAskRoute = isAnalyticsAskPath(location.pathname);
   const askThreadId = analyticsAskThreadIdFromPath(location.pathname);
   const activeDashboardId = useMemo(() => {
@@ -2236,7 +2236,7 @@ export function Sidebar({ mobile }: { mobile?: boolean } = {}) {
   };
 
   const collapsedNavItems = [
-    ...(desktopHostChat
+    ...(desktopChat
       ? []
       : [
           {
@@ -2389,8 +2389,7 @@ export function Sidebar({ mobile }: { mobile?: boolean } = {}) {
           />
           <div className="flex min-h-0 flex-1 flex-col overflow-hidden py-2">
             <nav className="min-h-0 min-w-0 flex flex-1 flex-col space-y-0.5 overflow-x-hidden overflow-y-auto px-2 py-3">
-              {/* Ask section */}
-              {desktopHostChat ? null : (
+              {desktopChat ? null : (
                 <div className="order-1 group/section min-w-0 space-y-0.5">
                   <div className="flex w-full min-w-0 items-center">
                     <Link

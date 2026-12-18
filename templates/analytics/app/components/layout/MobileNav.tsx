@@ -18,7 +18,7 @@ export function MobileNav({ showNewChat }: { showNewChat?: boolean }) {
   const [open, setOpen] = useState(false);
   const location = useLocation();
   const t = useT();
-  const desktopHostChat = useHostChat() === "desktop";
+  const desktopChat = useHostChat() === "desktop";
 
   useEffect(() => {
     setOpen(false);
@@ -48,7 +48,7 @@ export function MobileNav({ showNewChat }: { showNewChat?: boolean }) {
         {t("navigation.brand")}
       </span>
 
-      {showNewChat && !desktopHostChat ? (
+      {showNewChat && !desktopChat ? (
         <button
           type="button"
           onClick={() => window.dispatchEvent(new Event("agent-chat:new-chat"))}

@@ -803,6 +803,7 @@ function CaptureMarkerList({
 
 export default function RecordingPage() {
   const t = useT();
+  const desktopChat = useHostChat() === "desktop";
   const { recordingId } = useParams<{ recordingId: string }>();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -965,10 +966,9 @@ export default function RecordingPage() {
     setSearchParams,
     setSidePanelCollapsed,
   ]);
-  const desktopHostChat = useHostChat() === "desktop";
   const openAgentPanel = useCallback(
     (options?: { leaveEditor?: boolean }) => {
-      if (desktopHostChat) {
+      if (desktopChat) {
         // The Agent panel is the host's, but leaving the editor still applies.
         const nextParams = options?.leaveEditor
           ? paramsWithoutEditor(searchParams)
@@ -988,13 +988,7 @@ export default function RecordingPage() {
       }
       openSidePanel("agent", options);
     },
-    [
-      desktopHostChat,
-      openSidePanel,
-      recordingId,
-      searchParams,
-      setSearchParams,
-    ],
+    [desktopChat, openSidePanel, recordingId, searchParams, setSearchParams],
   );
   const transcriptKickedRef = useRef<string | null>(null);
   const [processingTimeout, setProcessingTimeout] = useState(false);
@@ -1010,7 +1004,7 @@ export default function RecordingPage() {
   >([]);
 
   useEffect(() => {
-    if (desktopHostChat) return;
+    if (desktopChat) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (
         !(event.metaKey || event.ctrlKey) ||
@@ -1043,13 +1037,7 @@ export default function RecordingPage() {
 
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [
-    browserTabId,
-    desktopHostChat,
-    focusAgentComposer,
-    openAgentPanel,
-    panel,
-  ]);
+  }, [browserTabId, desktopChat, focusAgentComposer, openAgentPanel, panel]);
 
   useEffect(() => {
     if (panel !== "agent") return;
@@ -1464,7 +1452,7 @@ export default function RecordingPage() {
       (!browserDiagnostics && panel === "debug") ||
       (recording && !canReadComments && panel === "comments") ||
       (isImage && panel === "transcript") ||
-      (desktopHostChat && panel === "agent")
+      (desktopChat && panel === "agent")
     ) {
       setPanel(defaultPanel);
     }
@@ -1473,18 +1461,18 @@ export default function RecordingPage() {
     canEdit,
     canReadComments,
     defaultPanel,
-    desktopHostChat,
+    desktopChat,
     isImage,
     panel,
     recording,
   ]);
 
   useEffect(() => {
-    const nextParams = normalizeAgentPanelParams(searchParams, desktopHostChat);
+    const nextParams = normalizeAgentPanelParams(searchParams, desktopChat);
     if (nextParams) setSearchParams(nextParams, { replace: true });
 
     if (panelParam === "agent") {
-      setPanel(desktopHostChat ? defaultPanel : "agent");
+      setPanel(desktopChat ? defaultPanel : "agent");
       return;
     }
     if (panelParam === "comments") {
@@ -1510,7 +1498,7 @@ export default function RecordingPage() {
     browserDiagnostics,
     canEdit,
     defaultPanel,
-    desktopHostChat,
+    desktopChat,
     isCompactLayout,
     panelParam,
     recording?.enableComments,
@@ -3141,7 +3129,7 @@ export default function RecordingPage() {
             {t("recordingPage.transcript")}
           </ViewerTabsTrigger>
         )}
-        {desktopHostChat ? null : (
+        {desktopChat ? null : (
           <ViewerTabsTrigger value="agent">
             {t("sharePage.agent")}
           </ViewerTabsTrigger>
@@ -3317,16 +3305,16 @@ export default function RecordingPage() {
             />
           </div>
         </TabsContent>
-        <TabsContent
-          value="agent"
-          className="mt-0 flex min-h-0 flex-1 flex-col overflow-y-auto"
-          ref={agentPanelContentRef}
-        >
-          <CaptureMarkerList
-            markers={playerDataQ.data?.captureMarkers ?? []}
-            onSeek={(ms) => playerRef.current?.seek(ms)}
-          />
-          {desktopHostChat ? null : (
+        {desktopChat ? null : (
+          <TabsContent
+            value="agent"
+            className="mt-0 flex min-h-0 flex-1 flex-col overflow-y-auto"
+            ref={agentPanelContentRef}
+          >
+            <CaptureMarkerList
+              markers={playerDataQ.data?.captureMarkers ?? []}
+              onSeek={(ms) => playerRef.current?.seek(ms)}
+            />
             <AgentPanel
               composerContextProvider={ClipsComposerContextProvider}
               emptyStateText={t("recordingPage.askAboutClip")}
@@ -3343,8 +3331,8 @@ export default function RecordingPage() {
               showHeader={false}
               showTabBar={false}
             />
-          )}
-        </TabsContent>
+          </TabsContent>
+        )}
         {browserDiagnostics ? (
           <TabsContent
             value="debug"
@@ -3503,7 +3491,7 @@ export default function RecordingPage() {
                 none of those, so those actions are hidden. */}
             {isImage ? null : (
               <>
-                {desktopHostChat ? null : (
+                {desktopChat ? null : (
                   <>
                     <DropdownMenuItem onSelect={() => openAgentPanel()}>
                       {t("recordingPage.askAboutClip")}

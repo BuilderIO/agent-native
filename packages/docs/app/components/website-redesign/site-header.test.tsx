@@ -152,7 +152,7 @@ describe("SiteHeader search", () => {
   it("opens the modal from the search trigger", async () => {
     renderHeader();
 
-    fireEvent.click(screen.getAllByRole("button", { name: "Search docs" })[0]);
+    fireEvent.click(screen.getByRole("button", { name: "Search" }));
 
     expect(await screen.findByTestId("search-modal")).toBeTruthy();
   });
@@ -179,7 +179,8 @@ describe("SiteHeader search", () => {
 
     for (const [name, path] of [
       ["Apps", "/apps/"],
-      ["Mods", "/apps/?tab=mods"],
+      // oracle-change: the Mods tab now has a dedicated URL.
+      ["Mods", "/apps/mods/"],
       ["Download for macOS", "/download/"],
       ["Framework", "/framework/"],
       ["Docs", "/docs/desktop/"],

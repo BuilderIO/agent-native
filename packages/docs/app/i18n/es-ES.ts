@@ -37,6 +37,8 @@ const esES = {
     stars: "Estrellas de GitHub",
     name: "Nombre",
     productivity: "Productividad",
+    documents: "Documentos y notas",
+    utilities: "Navegadores y utilidades",
     develop: "Desarrollo",
     modsShelf: "Mods gratis",
     title: "Apps que se adaptan a ti.",
@@ -138,6 +140,38 @@ const esES = {
       svgedit: "Dibuja iconos y edita SVG.",
       jspaint: "Pinta con pinceles de píxeles clásicos.",
       graphviz: "Renderiza grafos DOT y exporta diagramas.",
+      memos: "Toma notas rápidas en un cuaderno privado.",
+      "open-webui":
+        "Chatea con los modelos de IA que conectes, en un espacio privado.",
+      zen: "Navega en espacios de trabajo con pestañas verticales y vistas divididas.",
+      syncthing:
+        "Mantén tus carpetas sincronizadas con tus otros dispositivos, de forma privada.",
+      openslide:
+        "Crea presentaciones interactivas en React y preséntalas desde el mismo proyecto.",
+      brave:
+        "Bloquea rastreadores y pregunta a Leo sobre la página que estás leyendo.",
+      univer:
+        "Crea hojas de cálculo y pregunta a tu agente sobre las celdas seleccionadas.",
+      mailspring:
+        "Lee el correo de varias cuentas en una bandeja pensada para el teclado.",
+      "code-server":
+        "Edita un proyecto local con extensiones de Open VSX y un perfil privado.",
+      zed: "Edita código en un editor nativo con aceleración por GPU y un perfil aislado.",
+      ghostty:
+        "Usa un terminal nativo y rápido con paneles divididos y pestañas.",
+      openclaw:
+        "Ejecuta un espacio de agente local y privado con una Control UI.",
+      markmap: "Convierte esquemas en Markdown en mapas mentales interactivos.",
+      worldmonitor:
+        "Explora un panel público de noticias. Los ajustes se restablecen al cerrar.",
+      openpencil:
+        "Convierte archivos de Figma en diseños editables y exporta código React.",
+      sculta:
+        "Modela piezas 3D para la web y la impresión, y expórtalas como .glb, .stl o .step.",
+      comfyui: "Crea flujos de trabajo de imágenes con nodos.",
+      pixelorama: "Dibuja pixel art y anima sprites fotograma a fotograma.",
+      opencut:
+        "Recorta clips y organiza vídeo, audio y títulos en una línea de tiempo.",
     },
   },
   siteContent: {
@@ -271,9 +305,10 @@ const esES = {
     translationViewOriginal: "Ver el original en inglés",
   },
   search: {
-    dialogLabel: "Buscar documentación",
-    placeholder: "Buscar documentación...",
-    empty: "Escribe para buscar en toda la documentación",
+    dialogLabel: "Buscar",
+    placeholder: "Buscar…",
+    empty: "Busca apps, mods y documentación",
+    loading: "Buscando en la documentación…",
     toggleChatSidebar: "Alternar barra lateral del chat",
     loadError: "No se pudo cargar la búsqueda. Inténtalo de nuevo.",
     retry: "Intentar de nuevo",
@@ -2425,6 +2460,10 @@ const esES = {
     body: "Disponible para Mac con chip de Apple. Apúntate a la lista de espera de Windows o Linux para recibir un correo cuando tu versión esté disponible.",
     bodyWithIntel:
       "Disponible para Mac con chip de Apple o Intel. Apúntate a la lista de espera de Windows o Linux para recibir un correo cuando tu versión esté disponible.",
+    bodyWithLinux:
+      "Disponible para Mac y Linux. Apúntate a la lista de espera de Windows para recibir un correo cuando tu versión esté disponible.",
+    installLinux:
+      "Haz ejecutable el archivo .AppImage descargado con chmod +x y ábrelo.",
     joined:
       "Ya estás en la lista. Te avisaremos por correo cuando esté disponible.",
     openDesktop: "Abrir Agent-Native",
@@ -2452,6 +2491,12 @@ const esES = {
         primaryIntel: "Descargar para Intel",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
+      },
+      linux: {
+        primary: "Descargar para Linux (x64)",
+        primaryArm64: "Descargar para Linux (arm64)",
+        gridPrimary: "x64",
+        gridAlternative: "arm64",
       },
     },
   },

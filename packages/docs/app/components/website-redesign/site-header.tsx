@@ -31,7 +31,6 @@ import {
 import { useSearchModal } from "../use-search-modal";
 import { Button } from "./ds/button";
 import { IconButton, ThemeIconButton } from "./ds/icon-button";
-import { Kbd } from "./ds/kbd";
 import { LanguagePicker } from "./ds/language-picker";
 import { Logo } from "./ds/logo";
 import { NavLink } from "./ds/nav-link";
@@ -103,40 +102,6 @@ function GithubStarsButton({ starCount, className }: GithubStarsButtonProps) {
       <IconBrandGithub size={16} stroke={1.75} />
       {starCount !== null && formatStarCount(starCount)}
     </Button>
-  );
-}
-
-function SearchTrigger({
-  onClick,
-  label,
-}: {
-  onClick: () => void;
-  label: string;
-}) {
-  const storeSite = useStoreSite();
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label={label}
-      className={`${storeSite ? "w-10 xl:w-[280px]" : "w-[280px]"} inline-flex h-10 shrink-0 cursor-pointer items-center justify-between gap-[var(--spacing-2)] rounded-[var(--b-radius)] border border-solid border-[var(--b-action-secondary-border-dim)] bg-[var(--b-bg-raised)] px-[var(--spacing-3)] py-0 font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-1)] text-[var(--b-text-secondary)] outline-none transition-[background,border-color] duration-150 ease-[ease] hover:bg-[var(--b-action-secondary-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--b-text-primary)]`}
-    >
-      <span className="inline-flex min-w-0 items-center gap-[var(--spacing-2)]">
-        <IconSearch size={16} stroke={1.75} className="shrink-0" />
-        <span
-          className={
-            storeSite
-              ? "hidden truncate xl:inline"
-              : "hidden truncate sm:inline"
-          }
-        >
-          {label}
-        </span>
-      </span>
-      <span className={storeSite ? "hidden xl:inline" : "hidden sm:inline"}>
-        <Kbd>⌘K</Kbd>
-      </span>
-    </button>
   );
 }
 
@@ -212,7 +177,7 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
           apps,
           {
             label: t("guides.mods"),
-            href: storePath("/apps", "?tab=mods"),
+            href: storePath("/apps/mods"),
             analyticsEvent: "nav_mods_click",
           },
           {
@@ -236,7 +201,7 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
     isDocsPath(location.pathname) &&
     !(storeSite && (slug === "desktop" || slug === "mods"));
 
-  const searchLabel = t("header.searchAria");
+  const searchLabel = t("search.dialogLabel");
 
   return (
     <div className="sticky top-0 z-50">
@@ -245,6 +210,7 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
           <div className="flex items-center gap-[var(--spacing-8)]">
             <LogoContextMenu brandHref={localizedPath("/brand")}>
               <Link
+                data-an-prefetch="render"
                 to={storePath("/")}
                 aria-label="Agent-Native"
                 className="flex text-[var(--b-text-primary)]"
@@ -269,8 +235,16 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
           </div>
 
           <div className="flex items-center gap-3">
+            <IconButton
+              dimBorder
+              onClick={openSearch}
+              aria-label={searchLabel}
+              aria-keyshortcuts="Meta+K Control+K"
+              title={searchLabel}
+            >
+              <IconSearch size={18} stroke={1.5} aria-hidden="true" />
+            </IconButton>
             <div className="hidden items-stretch gap-3 lg:flex">
-              <SearchTrigger onClick={openSearch} label={searchLabel} />
               {storeSite ? (
                 downloadButton
               ) : (
@@ -282,13 +256,6 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
             </div>
 
             <div className="flex items-center gap-2 lg:hidden">
-              <IconButton
-                dimBorder
-                onClick={openSearch}
-                aria-label={searchLabel}
-              >
-                <IconSearch size={18} stroke={1.5} />
-              </IconButton>
               <button
                 type="button"
                 onClick={() => setMobileOpen((open) => !open)}

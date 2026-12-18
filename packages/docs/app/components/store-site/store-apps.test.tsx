@@ -20,7 +20,7 @@ vi.mock("@agent-native/core/client/i18n", async (original) => ({
       ) as keyof typeof frFR.store.summaries;
       return frFR.store.summaries[id];
     }
-    return key === "store.develop" ? "Développement" : key;
+    return key === "store.communication" ? "Communication" : key;
   },
 }));
 
@@ -43,7 +43,6 @@ it("shows each app once and accepts a localized category in search", () => {
     calendar: "Agent-Native Calendar",
     clips: "Agent-Native Clips",
     design: "Agent-Native Design",
-    mailcraft: "MailCraft",
   })) {
     const listing = container.querySelector(
       `a[href="/fr-fr/apps/store/${id}/"]`,
@@ -54,12 +53,11 @@ it("shows each app once and accepts a localized category in search", () => {
     new Set(storeApps.map((app) => "/fr-fr/apps/store/" + app.id + "/")),
   );
   fireEvent.change(screen.getByRole("searchbox"), {
-    target: { value: "développement" },
+    target: { value: "Communication" },
   });
-  expect(links()).toContain("/fr-fr/apps/store/t3/");
-  expect(links()).toContain("/fr-fr/apps/store/opencode/");
-  expect(links()).toContain("/fr-fr/apps/store/drawdb/");
-  expect(links()).not.toContain("/fr-fr/apps/store/mail/");
+  expect(links()).toContain("/fr-fr/apps/store/mail/");
+  expect(links()).toContain("/fr-fr/apps/store/clips/");
+  expect(links()).not.toContain("/fr-fr/apps/store/calendar/");
   for (const [provider, id] of [
     ["Gmail", "mail"],
     ["Google", "calendar"],
@@ -108,16 +106,16 @@ it.each([true, false])(
   "hydrates localized app links with Store enabled=%s",
   async (enabled) => {
     vi.stubEnv("VITE_STORE_SITE", enabled ? undefined : "false");
-    const fig = apps.find((app) => app.id === "figcraft");
-    if (!fig) throw new Error("Missing FigCraft listing");
+    const design = apps.find((app) => app.id === "design");
+    if (!design) throw new Error("Missing Design listing");
     const container = document.createElement("div");
     container.innerHTML = renderToString(
       <MemoryRouter>
-        <AppDetail app={fig} />
+        <AppDetail app={design} />
       </MemoryRouter>,
     );
     document.body.append(container);
-    const path = "/fr-fr/apps/store/figcraft/?preview=store";
+    const path = "/fr-fr/apps/store/design/?preview=store";
     window.history.replaceState(null, "", path);
     try {
       vi.resetModules();
@@ -126,7 +124,7 @@ it.each([true, false])(
       const page = (mounted: boolean) => (
         <MemoryRouter initialEntries={[path]}>
           <ShellSettledProvider value={mounted}>
-            <Detail app={fig} />
+            <Detail app={design} />
           </ShellSettledProvider>
         </MemoryRouter>
       );
@@ -139,10 +137,9 @@ it.each([true, false])(
         enabled ? "/fr-fr/download/" : "/fr-fr/download/?preview=store",
       );
       expect(hrefs).toContain(
-        "/fr-fr/apps/?tab=mods&app=figcraft" +
-          (enabled ? "" : "&preview=store"),
+        "/fr-fr/apps/?tab=mods&app=design" + (enabled ? "" : "&preview=store"),
       );
-      expect(hrefs).toContain(fig.source);
+      expect(hrefs).toContain(design.source);
       expect(
         hrefs
           .filter((href) => href?.startsWith("/fr-fr/"))
@@ -157,12 +154,14 @@ it.each([true, false])(
 
 it("opens Desktop collection and search links, then clears them across tabs", () => {
   const { container } = render(
-    <MemoryRouter initialEntries={["/apps/?tab=apps&category=media&q=hyper"]}>
+    <MemoryRouter
+      initialEntries={["/apps/?tab=apps&category=communication&q=mail"]}
+    >
       <StoreApps />
     </MemoryRouter>,
   );
-  expect(container.querySelector('[href*="/store/hyperframes/"]')).toBeTruthy();
-  expect(container.querySelector('[href*="/store/mail/"]')).toBeNull();
+  expect(container.querySelector('[href*="/store/mail/"]')).toBeTruthy();
+  expect(container.querySelector('[href*="/store/clips/"]')).toBeNull();
   fireEvent.click(screen.getByRole("tab", { name: "guides.mods" }));
   expect((screen.getByRole("searchbox") as HTMLInputElement).value).toBe("");
   expect(container.querySelector("li a")?.getAttribute("href")).toContain(
@@ -184,14 +183,16 @@ it("leads Discover with apps and links directly into a category", () => {
       <StoreApps />
     </MemoryRouter>,
   );
-  expect(container.querySelector("li a")?.getAttribute("href")).toContain(
-    "/store/excalidraw/",
-  );
+  expect(container.querySelector('[href*="/store/calendar/"]')).toBeTruthy();
+  expect(container.querySelector('[href*="/store/mail/"]')).toBeTruthy();
+  expect(container.querySelector('[href*="/store/excalidraw/"]')).toBeNull();
   const button = screen.getAllByRole("button", { name: "store.seeAll" }).at(0);
   if (!button) throw new Error("Missing category link");
   fireEvent.click(button);
-  expect(container.querySelector('[href*="/store/appflowy/"]')).toBeTruthy();
-  expect(container.querySelector('[href*="/store/photocraft/"]')).toBeNull();
+  expect(container.querySelector('[href*="/store/calendar/"]')).toBeTruthy();
+  expect(
+    container.querySelector('[href*="/store/super-productivity/"]'),
+  ).toBeNull();
 });
 
 it.each([
@@ -230,7 +231,7 @@ it.each([
   },
 );
 
-it.each(["excalidraw", "posthog", "figcraft", "design", "clips"])(
+it.each(["calendar", "mail", "design", "clips"])(
   "prioritizes Agent-Native and offers a localized Mac download for %s",
   (id) => {
     const app = storeApps.find((app) => app.id === id);
@@ -259,21 +260,21 @@ it("resolves an incoming search and strips unknown parameters before returning t
   render(
     <MemoryRouter
       initialEntries={[
-        "/apps/?tab=apps&category=develop&q=T3%20Code&install=true&mod=wrong",
+        "/apps/?tab=apps&category=communication&q=mail&install=true&mod=wrong",
       ]}
     >
       <StoreApps />
     </MemoryRouter>,
   );
-  expect(screen.getByRole("searchbox").getAttribute("value")).toBe("T3 Code");
+  expect(screen.getByRole("searchbox").getAttribute("value")).toBe("mail");
   expect(
     screen.getByRole("link", { name: "store.openInApp" }).getAttribute("href"),
-  ).toBe("agentnative-app://store/?tab=apps&category=develop&q=T3+Code");
-  expect(screen.getByText("T3 Code")).toBeTruthy();
-  expect(screen.queryByText("FigCraft")).toBeNull();
+  ).toBe("agentnative-app://store/?tab=apps&category=communication&q=mail");
+  expect(screen.getByText("mail")).toBeTruthy();
+  expect(screen.queryByText("MailCraft")).toBeNull();
 });
 
-it.each(["tab=apps&category=media", "tab=mods&app=t3"])(
+it.each(["tab=apps&category=communication", "tab=mods&app=t3"])(
   "keeps %s when the encoded query exceeds the Desktop URL limit",
   (filter) => {
     const base = "agentnative-app://store/?" + filter;
@@ -319,25 +320,5 @@ it("uses the selected mod for the link preview and ignores arbitrary query text"
   expect(storeAppsMeta("?tab=apps&mod=excalidraw-dark")).toEqual(
     STORE_META.apps,
   );
+  // oracle-change: marimo and readest are now listed in Store browsing, so the retired-link test no longer applies
 });
-
-it.each(["marimo", "readest"])(
-  "keeps retired %s links accessible without a Desktop action",
-  (id) => {
-    const retired = apps.find((app) => app.id === id);
-    if (!retired) throw new Error("Missing legacy listing");
-    render(
-      <MemoryRouter>
-        <AppDetail app={retired} />
-      </MemoryRouter>,
-    );
-    expect(document.querySelector('a[href^="agentnative-app:"]')).toBeNull();
-    expect(screen.queryByRole("link", { name: "store.download" })).toBeNull();
-    expect(
-      screen.getByRole("link", { name: "store.source" }).getAttribute("href"),
-    ).toBe(retired.source);
-    expect(
-      screen.getByRole("link", { name: "store.open" }).getAttribute("href"),
-    ).toBe(retired.url);
-  },
-);

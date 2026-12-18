@@ -59,7 +59,7 @@ async function renderRoute() {
       <MemoryRouter initialEntries={["/chat?designId=design-1"]}>
         <Routes>
           <Route path="/chat" element={<ChatRoute />} />
-          <Route path="/" element={<p>home</p>} />
+          <Route path="/design/:id" element={<p>design</p>} />
         </Routes>
       </MemoryRouter>,
     ),
@@ -75,7 +75,7 @@ describe("Design chat route", () => {
   it("sends the Desktop host back to the app instead of rendering a local chat", async () => {
     hostChat.value = "desktop";
 
-    expect(await renderRoute()).toBe("home");
+    expect(await renderRoute()).toBe("design");
     expect(chatSurfaceMock).not.toHaveBeenCalled();
   });
 });

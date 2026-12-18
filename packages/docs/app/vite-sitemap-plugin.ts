@@ -3,7 +3,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 
-import type { Plugin } from "vite";
+import { loadEnv, type Plugin } from "vite";
 
 import {
   buildSitemapXml as buildAgentWebSitemapXml,
@@ -43,6 +43,7 @@ import {
   type DocsLocale,
 } from "./components/docs-locale";
 import { isRedirectedDocsPath } from "./components/docs-slug-redirects";
+import { buildStorePages } from "./components/store-site/store-pages";
 import enUS from "./i18n/en-US";
 import { LEGAL_POLICY_METADATA } from "./legal-policy-list";
 
@@ -192,7 +193,7 @@ export function buildPrerenderPaths(): string[] {
         !draftSlugs.has(page.docSlug) &&
         page.docSlug !== "getting-started" &&
         !isRedirectedDocsPath(page.path) &&
-        !isDynamicCommunityPath(page.path) &&
+        !isRequestRenderedAppPath(page.path) &&
         // Translated pages are ~90% of the prerender; deploys still build them.
         !(
           process.env.AGENT_NATIVE_DOCS_PRERENDER_DEFAULT_LOCALE_ONLY ===
@@ -203,12 +204,17 @@ export function buildPrerenderPaths(): string[] {
     .map((page) => page.path);
 }
 
-export function isDynamicCommunityPath(pagePath: string): boolean {
+export function isRequestRenderedAppPath(pagePath: string): boolean {
   const segments = pagePath.split("/").filter(Boolean);
   const pathWithoutLocale = normalizeLocaleCode(segments[0])
     ? `/${segments.slice(1).join("/")}`
-    : pagePath;
-  return pathWithoutLocale.startsWith("/apps/community/");
+    : `/${segments.join("/")}`;
+  // Store links encode the selected tab, category, or mod in the query.
+  return (
+    pathWithoutLocale === "/apps" ||
+    pathWithoutLocale === "/apps/mods" ||
+    pathWithoutLocale.startsWith("/apps/community/")
+  );
 }
 
 export function buildAgentWebPages(rootDir: string): AgentWebPage[] {
@@ -317,6 +323,11 @@ export function buildSiteContentPages(content: SiteContent): AgentWebPage[] {
 type DocsSitePage = AgentWebPage & { docSlug?: string; draft?: boolean };
 
 function buildDocsSitePages(rootDir: string): DocsSitePage[] {
+  const { VITE_STORE_SITE } = loadEnv(
+    process.env.NODE_ENV ?? "production",
+    rootDir,
+    "VITE_STORE_SITE",
+  );
   const gitLastmod = createLastmodLookup(rootDir);
   const docsDir = path.resolve(rootDir, "../core/docs/content");
   const legalPolicyPath = (filename: string) =>
@@ -507,7 +518,7 @@ function buildDocsSitePages(rootDir: string): DocsSitePage[] {
 
 ${enUS.store.title} ${enUS.store.tagline}
 
-[Browse apps](/apps/) · [Browse mods](/apps/?tab=mods) · [Framework](/framework/)
+[Browse apps](/apps/) · ${VITE_STORE_SITE === "false" ? "" : "[Browse mods](/apps/mods/) · "}[Framework](/framework/)
 `,
       lastmod: gitLastmod(path.resolve(rootDir, "app/routes/_index.tsx")),
     },
@@ -623,6 +634,7 @@ ${enUS.store.title} ${enUS.store.tagline}
     ...buildSiteContentPages(loadSiteContentFromDisk(rootDir)),
     ...docsPages,
     ...localizedDocsPages,
+    ...buildStorePages(VITE_STORE_SITE),
     ...templatePages,
     ...communityPages,
   ]);

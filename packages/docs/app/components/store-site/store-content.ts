@@ -395,75 +395,388 @@ export const apps: App[] = [
     url: "https://dreampuf.github.io/GraphvizOnline/",
     icon: "graphviz.svg",
   },
+  {
+    id: "memos",
+    name: "Memos",
+    category: "Productivity",
+    source: "https://github.com/usememos/memos",
+    url: "",
+    icon: "memos.png",
+  },
+  {
+    id: "open-webui",
+    name: "Open WebUI", // i18n-ignore: upstream product name
+    category: "Productivity",
+    source: "https://github.com/open-webui/open-webui",
+    url: "",
+    icon: "open-webui.png",
+  },
+  {
+    id: "zen",
+    name: "Zen Browser", // i18n-ignore: upstream product name
+    category: "Productivity",
+    source: "https://github.com/zen-browser/desktop",
+    url: "",
+    icon: "zen.png",
+  },
+  {
+    id: "syncthing",
+    name: "Syncthing",
+    category: "Productivity",
+    source: "https://github.com/syncthing/syncthing",
+    url: "",
+    icon: "syncthing.png",
+  },
+  {
+    id: "openslide",
+    name: "Open Slide", // i18n-ignore: upstream product name
+    category: "Productivity",
+    source: "https://github.com/open-slide/open-slide",
+    url: "",
+    icon: "openslide.svg",
+  },
+  {
+    id: "brave",
+    name: "Brave Browser", // i18n-ignore: upstream product name
+    category: "Productivity",
+    source: "https://github.com/brave/brave-browser",
+    url: "",
+    icon: "brave.png",
+  },
+  {
+    id: "univer",
+    name: "Univer Sheets", // i18n-ignore: upstream product name
+    category: "Productivity",
+    source: "https://github.com/dream-num/univer",
+    url: "",
+    icon: "univer.svg",
+  },
+  {
+    id: "mailspring",
+    name: "Mailspring",
+    category: "Communication",
+    source: "https://github.com/Foundry376/Mailspring",
+    url: "",
+    icon: "mailspring.svg",
+  },
+  {
+    id: "code-server",
+    name: "Code OSS", // i18n-ignore: upstream product name
+    category: "Development",
+    source: "https://github.com/coder/code-server",
+    url: "",
+    icon: "code-server.png",
+  },
+  {
+    id: "zed",
+    name: "Zed",
+    category: "Development",
+    source: "https://github.com/zed-industries/zed",
+    url: "",
+    icon: "zed.png",
+  },
+  {
+    id: "ghostty",
+    name: "Ghostty",
+    category: "Development",
+    source: "https://github.com/ghostty-org/ghostty",
+    url: "",
+    icon: "ghostty.png",
+  },
+  {
+    id: "openclaw",
+    name: "OpenClaw",
+    category: "Development",
+    source: "https://github.com/openclaw/openclaw",
+    url: "",
+    icon: "openclaw.png",
+  },
+  {
+    id: "markmap",
+    name: "Markmap",
+    category: "Diagrams",
+    source: "https://github.com/markmap/markmap",
+    url: "https://markmap.js.org/editor",
+    icon: "markmap.png",
+  },
+  {
+    id: "worldmonitor",
+    name: "World Monitor", // i18n-ignore: upstream product name
+    category: "Data",
+    source: "https://github.com/koala73/worldmonitor",
+    url: "https://www.worldmonitor.app/dashboard",
+    icon: "worldmonitor.svg",
+  },
+  {
+    id: "openpencil",
+    name: "OpenPencil",
+    category: "Design",
+    source: "https://github.com/open-pencil/open-pencil",
+    url: "",
+    icon: "openpencil.svg",
+  },
+  {
+    id: "sculta",
+    name: "Sculta",
+    category: "3D",
+    source: "https://github.com/wrong-nebula/sculta",
+    url: "https://sculta.org/",
+    icon: "sculta.png",
+  },
+  {
+    id: "comfyui",
+    name: "ComfyUI",
+    category: "Design",
+    source: "https://github.com/Comfy-Org/ComfyUI",
+    url: "",
+    icon: "comfyui.svg",
+  },
+  {
+    id: "pixelorama",
+    name: "Pixelorama",
+    category: "Drawing",
+    source: "https://github.com/Orama-Interactive/Pixelorama",
+    url: "https://www.oramainteractive.com/Pixelorama/",
+    icon: "pixelorama.png",
+  },
+  {
+    id: "opencut",
+    name: "OpenCut Classic", // i18n-ignore: upstream product name
+    category: "Video",
+    source: "https://github.com/OpenCut-app/OpenCut",
+    url: "https://opencut.app/projects",
+    icon: "opencut.png",
+  },
 ];
 
-// Pixel size of each app's screenshots under /store-preview/apps, so every
-// image can reserve its space before it loads. Apps without an entry have no
-// screenshot. Apps listed in `extraShots` also ship an `{id}-2.webp`.
-const shotSizes: Partial<Record<string, readonly [number, number]>> = {
-  solidcraft: [1600, 1000],
-  squoosh: [1240, 820],
-  hyperframes: [2880, 1800],
-  appflowy: [1248, 756],
-  clips: [544, 340],
-  design: [960, 600],
-  plannotator: [1996, 1252],
-  posthog: [1644, 1164],
-  dbeaver: [1600, 1034],
-  mail: [960, 600],
-  calendar: [960, 600],
-  "super-productivity": [2880, 1800],
-  readest: [1440, 930],
-  marimo: [1440, 930],
-  drawdb: [1918, 911],
-  figcraft: [1440, 900],
-  photocraft: [2400, 1500],
-  vectorcraft: [2240, 1400],
-  filmcraft: [2400, 1285],
-  lightcraft: [3200, 2000],
-  pdfcraft: [1600, 1000],
-  effectcraft: [2400, 1457],
-  designcraft: [1600, 1000],
-  wordcraft: [2880, 1800],
-  soundcraft: [2400, 1500],
-  deckcraft: [1600, 1000],
-  cadcraft: [1600, 1000],
-  gridcraft: [2000, 1250],
-  texturecraft: [1600, 1000],
-  materialcraft: [1600, 960],
-  notecraft: [1440, 900],
-  mailcraft: [2880, 1800],
-  anicraft: [1600, 940],
-  fontcraft: [2360, 1584],
-  loopcraft: [1920, 1080],
-  stencilcraft: [1120, 760],
-  opencode: [2880, 1800],
-  t3: [2200, 1708],
-  excalidraw: [2040, 1275],
-  mermaid: [2880, 1800],
-  jsoncrack: [2880, 1800],
-  stackedit: [2880, 1800],
-  svgedit: [2560, 1600],
-  jspaint: [888, 555],
-  graphviz: [2880, 1800],
+// Pixel size of each screenshot under /store-preview/apps, in order: the first
+// is {id}.webp, the rest {id}-2.webp and so on, so every image can reserve its
+// space before it loads. Apps without an entry have no screenshot.
+const shotSizes: Partial<
+  Record<string, readonly (readonly [number, number])[]>
+> = {
+  anicraft: [
+    [1600, 940],
+    [1600, 940],
+    [1600, 940],
+  ],
+  appflowy: [[1248, 756]],
+  brave: [
+    [1600, 1045],
+    [1600, 999],
+  ],
+  cadcraft: [
+    [1600, 1000],
+    [1600, 1000],
+    [1600, 1000],
+  ],
+  calendar: [
+    [1200, 750],
+    [1200, 750],
+  ],
+  clips: [
+    [1200, 750],
+    [1200, 750],
+  ],
+  "code-server": [
+    [1519, 988],
+    [1519, 988],
+  ],
+  comfyui: [
+    [1200, 952],
+    [2640, 1384],
+  ],
+  dbeaver: [[1600, 1034]],
+  deckcraft: [
+    [1600, 1000],
+    [1440, 900],
+    [1600, 1000],
+  ],
+  design: [
+    [1200, 750],
+    [1200, 750],
+  ],
+  designcraft: [[1600, 1000]],
+  drawdb: [[1918, 911]],
+  effectcraft: [
+    [2400, 1457],
+    [2400, 1457],
+    [2400, 1457],
+  ],
+  excalidraw: [
+    [2040, 1275],
+    [2040, 1275],
+  ],
+  figcraft: [
+    [1440, 900],
+    [1440, 900],
+    [1440, 900],
+  ],
+  filmcraft: [
+    [2400, 1285],
+    [2200, 849],
+  ],
+  fontcraft: [
+    [2360, 1584],
+    [2360, 1584],
+    [2360, 1584],
+  ],
+  ghostty: [
+    [1720, 996],
+    [1588, 996],
+  ],
+  graphviz: [
+    [2880, 1800],
+    [2880, 1800],
+  ],
+  gridcraft: [
+    [2000, 1250],
+    [2000, 1250],
+    [2000, 1250],
+  ],
+  hyperframes: [
+    [2880, 1800],
+    [1280, 800],
+  ],
+  jsoncrack: [
+    [2880, 1800],
+    [2560, 1600],
+  ],
+  jspaint: [
+    [2020, 1380],
+    [888, 555],
+  ],
+  lightcraft: [
+    [3200, 2000],
+    [3200, 2000],
+    [3200, 2000],
+  ],
+  loopcraft: [
+    [1920, 1080],
+    [1920, 1080],
+    [1920, 1080],
+  ],
+  mail: [
+    [1200, 750],
+    [1200, 750],
+  ],
+  mailcraft: [
+    [2880, 1800],
+    [2880, 1800],
+  ],
+  mailspring: [
+    [1728, 1080],
+    [1728, 1080],
+  ],
+  marimo: [[1440, 930]],
+  markmap: [[2880, 1800]],
+  materialcraft: [
+    [1600, 960],
+    [1600, 960],
+    [1600, 960],
+  ],
+  memos: [[1448, 1086]],
+  mermaid: [
+    [2880, 1800],
+    [2880, 1800],
+  ],
+  notecraft: [
+    [1440, 900],
+    [1440, 900],
+    [1440, 900],
+  ],
+  "open-webui": [[960, 540]],
+  openclaw: [[1280, 800]],
+  opencode: [
+    [2880, 1800],
+    [2880, 1800],
+  ],
+  openpencil: [
+    [1600, 1039],
+    [1600, 891],
+    [1600, 1000],
+  ],
+  openslide: [
+    [1600, 1067],
+    [1600, 1000],
+    [1600, 1022],
+  ],
+  pdfcraft: [
+    [1600, 1000],
+    [1600, 1000],
+    [1600, 1000],
+  ],
+  photocraft: [
+    [2400, 1500],
+    [2400, 1500],
+    [2400, 1500],
+  ],
+  pixelorama: [[1440, 930]],
+  plannotator: [
+    [1996, 1252],
+    [2000, 1250],
+  ],
+  posthog: [[1644, 1164]],
+  readest: [[1440, 930]],
+  sculta: [
+    [1272, 644],
+    [1272, 644],
+  ],
+  solidcraft: [
+    [1600, 1000],
+    [1600, 900],
+  ],
+  soundcraft: [
+    [2400, 1500],
+    [2400, 1500],
+    [2400, 1500],
+  ],
+  squoosh: [[1240, 820]],
+  stackedit: [[2880, 1800]],
+  stencilcraft: [
+    [1120, 760],
+    [1120, 760],
+    [1120, 760],
+  ],
+  "super-productivity": [
+    [2880, 1800],
+    [2880, 1800],
+  ],
+  svgedit: [[2560, 1600]],
+  syncthing: [[995, 901]],
+  t3: [
+    [2200, 1708],
+    [2200, 1708],
+  ],
+  texturecraft: [
+    [1600, 1000],
+    [1600, 1000],
+  ],
+  univer: [[2560, 1394]],
+  vectorcraft: [
+    [2240, 1400],
+    [2240, 1400],
+    [2240, 1400],
+  ],
+  wordcraft: [
+    [2880, 1800],
+    [2880, 1800],
+    [2880, 1800],
+  ],
+  worldmonitor: [[2880, 1800]],
+  zed: [[1700, 1067]],
+  zen: [
+    [1280, 720],
+    [1280, 859],
+    [1280, 859],
+  ],
 };
-const extraShots = new Set([
-  "t3",
-  "opencode",
-  "excalidraw",
-  "photocraft",
-  "figcraft",
-]);
 
 export type Screenshot = { src: string; width: number; height: number };
 
 export function appScreenshots(app: App): Screenshot[] {
-  const size = shotSizes[app.id];
-  if (!size) return [];
-  const [width, height] = size;
-  const suffixes = extraShots.has(app.id) ? ["", "-2"] : [""];
-  return suffixes.map((suffix) => ({
-    src: `/store-preview/apps/${app.id}${suffix}.webp`,
+  return (shotSizes[app.id] ?? []).map(([width, height], index) => ({
+    src: `/store-preview/apps/${app.id}${index ? "-" + (index + 1) : ""}.webp`,
     width,
     height,
   }));
@@ -471,50 +784,9 @@ export function appScreenshots(app: App): Screenshot[] {
 
 // Keep old detail links working without offering retired apps in browse or search.
 export const appGroups = [
-  {
-    id: "productivity",
-    ids: [
-      "appflowy",
-      "calendar",
-      "super-productivity",
-      "stackedit",
-      "pdfcraft",
-      "notecraft",
-      "wordcraft",
-      "gridcraft",
-      "deckcraft",
-    ],
-  },
-  { id: "communication", ids: ["mail", "clips", "mailcraft"] },
-  // The web catalog also links to the T3 host for visitors without Desktop.
-  {
-    id: "develop",
-    ids: ["t3", "opencode", "drawdb", "plannotator", "jsoncrack"],
-  },
-  { id: "data", ids: ["dbeaver", "posthog", "mermaid", "graphviz"] },
-  {
-    id: "creative",
-    ids: [
-      "excalidraw",
-      "figcraft",
-      "design",
-      "photocraft",
-      "squoosh",
-      "svgedit",
-      "jspaint",
-      "vectorcraft",
-      "lightcraft",
-      "designcraft",
-      "cadcraft",
-      "texturecraft",
-      "materialcraft",
-      "solidcraft",
-    ],
-  },
-  {
-    id: "media",
-    ids: ["hyperframes", "filmcraft", "soundcraft", "effectcraft"],
-  },
+  { id: "productivity", ids: ["calendar"] },
+  { id: "communication", ids: ["mail", "clips"] },
+  { id: "creative", ids: ["design"] },
 ] as const;
 export type AppGroupId = (typeof appGroups)[number]["id"];
 function appsById(ids: readonly string[]) {
@@ -524,47 +796,15 @@ export function appsInGroup(id: AppGroupId) {
   return appsById(appGroups.find((g) => g.id === id)?.ids ?? []);
 }
 export const storeApps = appGroups.flatMap((g) => appsInGroup(g.id));
-const unlistedGroups: Partial<Record<string, AppGroupId>> = {
-  readest: "productivity",
-  marimo: "data",
-  anicraft: "media",
-  loopcraft: "media",
-};
 export function groupForApp(app: App) {
   return (
     appGroups.find((group) => group.ids.some((id) => id === app.id))?.id ??
-    unlistedGroups[app.id] ??
     "creative"
   );
 }
-export const featuredApps = appsById([
-  "excalidraw",
-  "photocraft",
-  "hyperframes",
-  "figcraft",
-  "mail",
-  "calendar",
-  "clips",
-  "design",
-]);
-export const appsTabPicks = appsById([
-  "calendar",
-  "excalidraw",
-  "mail",
-  "photocraft",
-  "hyperframes",
-  "figcraft",
-  "clips",
-  "design",
-]);
-export const homeRows = appsById([
-  "super-productivity",
-  "t3",
-  "dbeaver",
-  "appflowy",
-  "opencode",
-  "squoosh",
-]);
+export const featuredApps = appsById(["clips", "design"]);
+export const appsTabPicks = appsById(["clips", "design", "mail", "calendar"]);
+export const homeRows = appsById(["mail", "calendar"]);
 
 const craft = (app: App) => app.id.endsWith("craft");
 export function mixApps(list: App[]) {

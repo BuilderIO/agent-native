@@ -37,6 +37,8 @@ const jaJP = {
     stars: "GitHubスター数",
     name: "名前",
     productivity: "仕事効率化",
+    documents: "ドキュメントとメモ",
+    utilities: "ブラウザとユーティリティ",
     develop: "開発ツール",
     modsShelf: "無料のMod",
     title: "一人ひとりに合わせて変わるアプリ。",
@@ -134,6 +136,35 @@ const jaJP = {
       svgedit: "アイコンを描いてSVGを編集。",
       jspaint: "昔ながらのドット絵を描画。",
       graphviz: "DOTグラフを描画して出力。",
+      memos: "プライベートなノートにすばやくメモ。",
+      "open-webui":
+        "接続したAIモデルと、プライベートなワークスペースでチャット。",
+      zen: "縦型タブと分割ビューのワークスペースでブラウズ。",
+      syncthing: "フォルダを他のデバイスとプライベートに同期。",
+      openslide:
+        "Reactでインタラクティブなデッキを作り、同じプロジェクトからプレゼン。",
+      brave: "トラッカーをブロックし、読んでいるページについて Leo に質問。",
+      univer:
+        "スプレッドシートを作り、選択したセルについてエージェントに質問。",
+      mailspring: "キーボード中心の受信トレイで複数アカウントのメールを読む。",
+      "code-server":
+        "Open VSX拡張機能とプライベートなプロファイルでローカルプロジェクトを編集。",
+      zed: "独立したプロファイルのネイティブなGPU高速化エディターでコードを編集。",
+      ghostty: "分割とタブに対応した高速なネイティブターミナルを実行。",
+      openclaw:
+        "Control UI付きのプライベートなローカルエージェントワークスペースを実行。",
+      markmap:
+        "Markdownのアウトラインをインタラクティブなマインドマップに変換。",
+      worldmonitor:
+        "公開ニュースダッシュボードを閲覧。設定は閉じるとリセット。",
+      openpencil:
+        "Figmaファイルを編集可能なレイアウトに変換し、Reactコードを書き出し。",
+      sculta:
+        "Webと印刷用の3Dパーツをモデリングし、.glb、.stl、.stepで書き出し。",
+      comfyui: "ノードで画像ワークフローを構築。",
+      pixelorama: "ドット絵を描き、スプライトを1コマずつアニメーション。",
+      opencut:
+        "クリップをトリミングし、動画、音声、タイトルをタイムラインに配置。",
     },
   },
   siteContent: {
@@ -260,9 +291,10 @@ const jaJP = {
     translationViewOriginal: "英語の原文を見る",
   },
   search: {
-    dialogLabel: "ドキュメントを検索",
-    placeholder: "ドキュメントを検索...",
-    empty: "入力してすべてのドキュメントを検索",
+    dialogLabel: "検索",
+    placeholder: "検索…",
+    empty: "アプリ、Mod、ドキュメントを検索",
+    loading: "ドキュメントを検索中…",
     toggleChatSidebar: "チャットサイドバーを切り替え",
     loadError: "検索を読み込めませんでした。もう一度お試しください。",
     retry: "もう一度試す",
@@ -2392,6 +2424,10 @@ const jaJP = {
     body: "Appleシリコン搭載のMacで利用できます。Windows版またはLinux版のリリース通知を受け取るには、下のウェイティングリストに登録してください。",
     bodyWithIntel:
       "AppleシリコンまたはIntel搭載のMacで利用できます。Windows版またはLinux版のリリース通知を受け取るには、下のウェイティングリストに登録してください。",
+    bodyWithLinux:
+      "MacとLinuxで利用できます。Windows版のリリース通知を受け取るには、下のウェイティングリストに登録してください。",
+    installLinux:
+      "ダウンロードした .AppImage ファイルを chmod +x で実行可能にしてから起動してください。",
     joined: "登録が完了しました。リリース時にメールでお知らせします。",
     openDesktop: "Agent-Native を開く",
     downloadInstaller: "インストーラーをダウンロード",
@@ -2418,6 +2454,12 @@ const jaJP = {
         primaryIntel: "Intel 向けをダウンロード",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
+      },
+      linux: {
+        primary: "Linux (x64) 向けをダウンロード",
+        primaryArm64: "Linux (arm64) 向けをダウンロード",
+        gridPrimary: "x64",
+        gridAlternative: "arm64",
       },
     },
   },

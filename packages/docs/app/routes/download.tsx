@@ -14,7 +14,7 @@ import {
   IconTerminal2,
   type TablerIcon,
 } from "@tabler/icons-react";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Fragment, useEffect, useRef, useState, type FormEvent } from "react";
 
 import { isBetaDocsDeployment } from "../components/deployment-links";
 import { trackEvent } from "../components/TemplateCard";
@@ -135,20 +135,26 @@ function writeCachedManifest(
   }
 }
 
-type MacAssetKind = "mac-arm64" | "mac-x64";
+type DownloadAssetKind =
+  | "mac-arm64"
+  | "mac-x64"
+  | "linux-appimage-x64"
+  | "linux-appimage-arm64";
 
-const MAC_ASSET_ALIASES: Record<MacAssetKind, string> = {
+const ASSET_ALIASES: Record<DownloadAssetKind, string> = {
   "mac-arm64": "Agent-Native-arm64.dmg",
   "mac-x64": "Agent-Native-x64.dmg",
+  "linux-appimage-x64": "Agent-Native-x64.AppImage",
+  "linux-appimage-arm64": "Agent-Native-arm64.AppImage",
 };
 
-function pickAsset(manifest: Manifest | null, kind: MacAssetKind) {
+function pickAsset(manifest: Manifest | null, kind: DownloadAssetKind) {
   if (!manifest) return null;
   // Always use a URL listed for this release tag, never the mutable
   // latest/download alias: a later release may drop an architecture (an
   // ARM-only release after a dual release), which would leave a cached
   // dual manifest offering an Intel alias that no longer exists.
-  const aliasName = MAC_ASSET_ALIASES[kind];
+  const aliasName = ASSET_ALIASES[kind];
   const assets = manifest.assets.filter((a) => a.kind === kind);
   return (
     assets.find((a) => a.name !== aliasName) ??
@@ -157,12 +163,45 @@ function pickAsset(manifest: Manifest | null, kind: MacAssetKind) {
   );
 }
 
-interface MacDownloadOption {
-  kind: MacAssetKind;
+interface DownloadOption {
+  kind: DownloadAssetKind;
+  platform: "mac" | "linux";
   asset: NonNullable<ReturnType<typeof pickAsset>>;
   primaryLabelKey: string;
   gridLabelKey: string;
+  installHelpKey: string;
 }
+
+const DOWNLOAD_OPTIONS = [
+  {
+    kind: "mac-arm64",
+    platform: "mac",
+    primaryLabelKey: "downloadPage.platforms.mac.primary",
+    gridLabelKey: "downloadPage.platforms.mac.gridPrimary",
+    installHelpKey: "downloadPage.installMac",
+  },
+  {
+    kind: "mac-x64",
+    platform: "mac",
+    primaryLabelKey: "downloadPage.platforms.mac.primaryIntel",
+    gridLabelKey: "downloadPage.platforms.mac.gridAlternative",
+    installHelpKey: "downloadPage.installMac",
+  },
+  {
+    kind: "linux-appimage-x64",
+    platform: "linux",
+    primaryLabelKey: "downloadPage.platforms.linux.primary",
+    gridLabelKey: "downloadPage.platforms.linux.gridPrimary",
+    installHelpKey: "downloadPage.installLinux",
+  },
+  {
+    kind: "linux-appimage-arm64",
+    platform: "linux",
+    primaryLabelKey: "downloadPage.platforms.linux.primaryArm64",
+    gridLabelKey: "downloadPage.platforms.linux.gridAlternative",
+    installHelpKey: "downloadPage.installLinux",
+  },
+] as const;
 
 function useDesktopWaitlist(platform: "Windows" | "Linux") {
   const [email, setEmail] = useState("");
@@ -389,14 +428,14 @@ export default function DownloadPage() {
     Windows: useDesktopWaitlist("Windows"),
     Linux: useDesktopWaitlist("Linux"),
   };
-  const [waitlistOS, setWaitlistOS] = useState<"Windows" | "Linux">();
+  const [visitorOS, setVisitorOS] = useState<"Windows" | "Linux">();
   const [isDesktopApp, setIsDesktopApp] = useState(false);
 
   useEffect(() => {
     const ua = navigator.userAgent;
     setIsDesktopApp(/AgentNativeDesktop/i.test(ua));
-    if (/Windows NT/i.test(ua)) setWaitlistOS("Windows");
-    else if (/Linux/i.test(ua) && !/Android/i.test(ua)) setWaitlistOS("Linux");
+    if (/Windows NT/i.test(ua)) setVisitorOS("Windows");
+    else if (/Linux/i.test(ua) && !/Android/i.test(ua)) setVisitorOS("Linux");
   }, []);
 
   useEffect(() => {
@@ -447,25 +486,27 @@ export default function DownloadPage() {
   // Browsers do not reliably report Mac CPU architecture (Safari on Apple
   // silicon sends an Intel user agent), so never pick an architecture from
   // the user agent. Offer every Mac installer the manifest actually carries.
-  const macOptions: MacDownloadOption[] = (
-    [
-      {
-        kind: "mac-arm64",
-        primaryLabelKey: "downloadPage.platforms.mac.primary",
-        gridLabelKey: "downloadPage.platforms.mac.gridPrimary",
-      },
-      {
-        kind: "mac-x64",
-        primaryLabelKey: "downloadPage.platforms.mac.primaryIntel",
-        gridLabelKey: "downloadPage.platforms.mac.gridAlternative",
-      },
-    ] as const
-  ).flatMap((option) => {
-    const asset = pickAsset(manifest, option.kind);
-    return asset ? [{ ...option, asset }] : [];
-  });
+  const downloadOptions: DownloadOption[] = DOWNLOAD_OPTIONS.flatMap(
+    (option) => {
+      const asset = pickAsset(manifest, option.kind);
+      return asset ? [{ ...option, asset }] : [];
+    },
+  );
+  const macOptions = downloadOptions.filter((o) => o.platform === "mac");
+  const linuxOptions = downloadOptions.filter((o) => o.platform === "linux");
   const appleOption = macOptions.find((o) => o.kind === "mac-arm64") ?? null;
   const intelOption = macOptions.find((o) => o.kind === "mac-x64") ?? null;
+  // Linux is live only when the release carries an AppImage; otherwise it
+  // stays on the waitlist. A Linux visitor sees the waitlist only after the
+  // manifest settles, so the hero never flashes a waitlist button the
+  // release is about to replace.
+  const linuxLive = linuxOptions.length > 0;
+  const visitorOptions =
+    visitorOS === "Linux" && linuxLive ? linuxOptions : macOptions;
+  const showHeroWaitlist =
+    !isDesktopApp &&
+    (visitorOS === "Windows" ||
+      (visitorOS === "Linux" && !linuxLive && !!manifest));
   const releaseStatus = mountResolutionError
     ? null
     : manifestError
@@ -473,7 +514,7 @@ export default function DownloadPage() {
       : !manifest
         ? t("downloadPage.checkingRelease")
         : null;
-  const fallbackOption = macOptions.at(0) ?? null;
+  const fallbackOption = visitorOptions.at(0) ?? null;
   const primaryLabel = fallbackOption
     ? t(fallbackOption.primaryLabelKey)
     : mountResolutionError
@@ -502,21 +543,21 @@ export default function DownloadPage() {
 
   function handleDownload(
     placement: ConfirmedDownload["placement"],
-    option: MacDownloadOption,
+    option: DownloadOption,
   ) {
     const label =
       placement === "grid" ? t(option.gridLabelKey) : t(option.primaryLabelKey);
     setConfirmedDownload({ url: option.asset.url, placement });
     trackEvent("desktop download", {
       channel,
-      platform: "mac",
+      platform: option.platform,
       arch: option.kind,
       label,
     });
   }
 
   function installHelpFor(
-    option: MacDownloadOption,
+    option: DownloadOption,
     placement: ConfirmedDownload["placement"],
   ) {
     if (
@@ -531,7 +572,7 @@ export default function DownloadPage() {
         aria-live="polite"
         className="m-0 max-w-[22rem] px-[var(--spacing-3)] text-sm leading-normal text-[var(--b-text-secondary)]"
       >
-        {t("downloadPage.installMac")}
+        {t(option.installHelpKey)}
         <a
           href={option.asset.url}
           target="_blank"
@@ -546,20 +587,22 @@ export default function DownloadPage() {
   }
 
   function handleOpenDesktop() {
-    trackEvent("desktop open", { platform: "mac" });
+    trackEvent("desktop open", {
+      platform: visitorOS === "Linux" ? "linux" : "mac",
+    });
   }
 
-  function optionStarted(option: MacDownloadOption) {
+  function optionStarted(option: DownloadOption) {
     return (
       confirmedDownload?.placement === "primary" &&
       confirmedDownload.url === option.asset.url
     );
   }
 
-  function primaryButtonContentFor(option: MacDownloadOption) {
+  function primaryButtonContentFor(option: DownloadOption) {
     const label = optionStarted(option)
       ? t("downloadPage.downloadStarted")
-      : isDesktopApp && macOptions.length === 1
+      : isDesktopApp && visitorOptions.length === 1
         ? t("downloadPage.downloadInstaller")
         : t(option.primaryLabelKey);
     return optionStarted(option) ? (
@@ -600,7 +643,11 @@ export default function DownloadPage() {
           </div>
           <p className="m-0 max-w-[560px] font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-paragraph-1)] leading-[1.4] text-[var(--b-text-secondary)]">
             {t(
-              intelOption ? "downloadPage.bodyWithIntel" : "downloadPage.body",
+              linuxLive
+                ? "downloadPage.bodyWithLinux"
+                : intelOption
+                  ? "downloadPage.bodyWithIntel"
+                  : "downloadPage.body",
             )}
           </p>
 
@@ -618,10 +665,10 @@ export default function DownloadPage() {
                 </Button>
               )}
 
-              {waitlistOS && !isDesktopApp ? (
-                <DesktopWaitlist waitlist={waitlists[waitlistOS]} hero />
-              ) : macOptions.length > 0 ? (
-                macOptions.map((option, index) => (
+              {showHeroWaitlist && visitorOS ? (
+                <DesktopWaitlist waitlist={waitlists[visitorOS]} hero />
+              ) : visitorOptions.length > 0 ? (
+                visitorOptions.map((option, index) => (
                   <Button
                     key={option.kind}
                     variant={isDesktopApp || index > 0 ? "secondary" : "cta"}
@@ -657,7 +704,7 @@ export default function DownloadPage() {
               )}
             </div>
 
-            {macOptions.map((option) => (
+            {visitorOptions.map((option) => (
               <span key={option.kind}>{installHelpFor(option, "primary")}</span>
             ))}
 
@@ -752,6 +799,24 @@ export default function DownloadPage() {
                         </div>
                       )}
                     </>
+                  ) : name === "Linux" && linuxLive ? (
+                    linuxOptions.map((option) => (
+                      <Fragment key={option.kind}>
+                        <a
+                          href={option.asset.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          onClick={() => handleDownload("grid", option)}
+                          className={`${GRID_ROW_CLASS} text-[var(--b-text-secondary)] hover:text-[var(--b-text-primary)]`}
+                        >
+                          <span className={GRID_LABEL_CLASS}>
+                            {t(option.gridLabelKey)}
+                          </span>
+                          <span className={GRID_META_CLASS}>AppImage</span>
+                        </a>
+                        {installHelpFor(option, "grid")}
+                      </Fragment>
+                    ))
                   ) : (
                     <div className="px-[var(--spacing-3)]">
                       <DesktopWaitlist waitlist={waitlists[name]} />

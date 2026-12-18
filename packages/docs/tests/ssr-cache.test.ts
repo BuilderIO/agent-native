@@ -29,6 +29,20 @@ function assetsBlockOf(headers: string): string {
 }
 
 describe("Docs SSR cache key wrapper", () => {
+  it.each([
+    "/apps/",
+    "/ja-jp/apps/_.data",
+    "/apps/mods/",
+    "/fr-fr/apps/mods.data",
+    "/apps/mods/_.data",
+  ])("varies the Store response by its filters at %s", (pathname) => {
+    const headers = new Headers();
+    applyDocsSsrCacheKeyHeaders(headers, { pathname });
+    expect(headers.get("netlify-vary")).toBe(
+      "query=_routes|index|preview|appsCutover|tab|app|mod|category|q",
+    );
+  });
+
   afterEach(() => {
     vi.unstubAllEnvs();
   });

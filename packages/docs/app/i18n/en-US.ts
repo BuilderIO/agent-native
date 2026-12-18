@@ -35,6 +35,8 @@ const enUS = {
     stars: "GitHub stars",
     name: "Name",
     productivity: "Productivity",
+    documents: "Documents and notes",
+    utilities: "Browsers and utilities",
     develop: "Developer tools",
     modsShelf: "Free mods",
     title: "Apps that adapt to every person.",
@@ -133,6 +135,30 @@ const enUS = {
       svgedit: "Draw vector icons and edit SVG files.",
       jspaint: "Paint with pixel brushes and a classic toolbox.",
       graphviz: "Render DOT graphs and export diagrams.",
+      memos: "Capture quick notes in a private notebook.",
+      "open-webui": "Chat with AI models you connect, in a private workspace.",
+      zen: "Browse in workspaces with vertical tabs and split views.",
+      syncthing: "Keep folders in step with your other devices, privately.",
+      openslide:
+        "Build interactive decks in React and present from the same project.",
+      brave: "Block trackers and ask Leo about the page you’re reading.",
+      univer: "Build spreadsheets and ask your agent about selected cells.",
+      mailspring:
+        "Read mail from several accounts with a keyboard-first inbox.",
+      "code-server":
+        "Edit a local project with Open VSX extensions and a private profile.",
+      zed: "Edit code in a native GPU-accelerated editor with an isolated profile.",
+      ghostty: "Run a fast, native terminal with splits and tabs.",
+      openclaw: "Run a private local agent workspace with a Control UI.",
+      markmap: "Turn Markdown outlines into interactive mind maps.",
+      worldmonitor: "Explore a public news dashboard. Settings reset on close.",
+      openpencil:
+        "Turn Figma files into editable layouts and export React code.",
+      sculta:
+        "Model 3D parts for web and printing, then export .glb, .stl or .step.",
+      comfyui: "Build image workflows from nodes.",
+      pixelorama: "Draw pixel art and animate sprites one frame at a time.",
+      opencut: "Trim clips and arrange video, audio and titles on a timeline.",
     },
   },
   siteContent: {
@@ -280,9 +306,10 @@ const enUS = {
     viewAllApps: "View all apps",
   },
   search: {
-    dialogLabel: "Search documentation",
-    placeholder: "Search documentation...",
-    empty: "Type to search across all documentation",
+    dialogLabel: "Search",
+    placeholder: "Search…",
+    empty: "Search apps, mods, and docs",
+    loading: "Searching docs…",
     toggleChatSidebar: "Toggle chat sidebar",
     loadError: "Search couldn't load. Try again.",
     retry: "Try again",
@@ -2386,6 +2413,10 @@ const enUS = {
     body: "Available for Mac with Apple silicon. Join the Windows or Linux waitlist below to get an email when your version is ready.",
     bodyWithIntel:
       "Available for Mac with Apple silicon or Intel. Join the Windows or Linux waitlist below to get an email when your version is ready.",
+    bodyWithLinux:
+      "Available for Mac and Linux. Join the Windows waitlist below to get an email when your version is ready.",
+    installLinux:
+      "Make the downloaded .AppImage file executable with chmod +x, then run it.",
     joined: "You're on the waitlist. We'll email you when it's ready.",
     openDesktop: "Open Agent-Native",
     downloadInstaller: "Download installer",
@@ -2412,6 +2443,12 @@ const enUS = {
         primaryIntel: "Download for Intel",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
+      },
+      linux: {
+        primary: "Download for Linux (x64)",
+        primaryArm64: "Download for Linux (arm64)",
+        gridPrimary: "x64",
+        gridAlternative: "arm64",
       },
     },
   },

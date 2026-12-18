@@ -49,6 +49,23 @@ export function applyDocsSsrCacheKeyHeaders(
     }
     return;
   }
+  if (
+    options.pathname &&
+    /^\/(?:[a-z]{2}-[a-z]{2}\/)?apps(?:\/mods)?$/i.test(
+      normalizeDocsCachePathname(options.pathname),
+    ) &&
+    headers.get("netlify-vary")?.trim().toLowerCase() !== "query"
+  ) {
+    const vary = resolveSsrNetlifyQueryVary(
+      false,
+      options.varyByLegacyRecovery,
+    );
+    headers.set(
+      "netlify-vary",
+      `${vary}|preview|appsCutover|tab|app|mod|category|q`,
+    );
+    return;
+  }
   if (options.varyByLegacyRecovery) {
     headers.set("netlify-vary", resolveSsrNetlifyQueryVary(false, true));
     return;
@@ -71,6 +88,7 @@ export function isMutableCommunityAppPath(pathname: string): boolean {
   return (
     appsPath[0] === "apps" &&
     (appsPath.length === 1 ||
+      (appsPath[1] === "mods" && appsPath.length === 2) ||
       (appsPath[1] === "community" && appsPath.length >= 3))
   );
 }

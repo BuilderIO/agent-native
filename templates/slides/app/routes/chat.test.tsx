@@ -3,7 +3,17 @@ import { act, cleanup, render } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-const { chatSurfaceMock } = vi.hoisted(() => ({ chatSurfaceMock: vi.fn() }));
+const { chatSurfaceMock, hostChat } = vi.hoisted(() => ({
+  chatSurfaceMock: vi.fn(),
+  hostChat: { value: null as string | null },
+}));
+
+vi.mock("@agent-native/core/client/host-chat", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("@agent-native/core/client/host-chat")
+  >()),
+  useHostChat: () => hostChat.value,
+}));
 
 vi.mock("@agent-native/core/client/agent-chat", async (importOriginal) => ({
   ...(await importOriginal<
@@ -38,10 +48,6 @@ vi.mock("@agent-native/toolkit/app/chat", async (importOriginal) => ({
     return null;
   },
 }));
-const hostChat = vi.hoisted(() => ({ value: null as string | null }));
-vi.mock("@agent-native/core/client/host-chat", () => ({
-  useHostChat: () => hostChat.value,
-}));
 vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@agent-native/core/client/i18n")>()),
   useT: () => (key: string, values?: Record<string, unknown>) =>
@@ -64,19 +70,19 @@ afterEach(() => {
 });
 
 describe("Slides chat route", () => {
-  it("sends the Desktop host back to the app instead of rendering a local chat", () => {
+  it("sends Desktop back to the deck because Desktop owns the chat", () => {
     hostChat.value = "desktop";
-    const { getByText } = render(
+    const view = render(
       <MemoryRouter initialEntries={["/chat?deckId=deck-1"]}>
         <Routes>
           <Route path="/chat" element={<ChatRoute />} />
-          <Route path="/" element={<p>home</p>} />
+          <Route path="/deck/:id" element={<div data-testid="deck" />} />
         </Routes>
       </MemoryRouter>,
     );
 
-    expect(getByText("home")).toBeTruthy();
     expect(chatSurfaceMock).not.toHaveBeenCalled();
+    expect(view.queryByTestId("deck")).not.toBeNull();
   });
 
   it("updates the scope label and agent context after slide navigation", () => {

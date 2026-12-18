@@ -56,7 +56,9 @@ describe("direct recording route shell cue", () => {
     expect(route).toContain(
       "legacyAgentSidebar === AGENT_SIDEBAR_QUERY_VALUE_OPEN",
     );
-    expect(route).toContain('if (panelParam === "agent") {');
+    expect(route).toContain(
+      'if (panelParam === "agent") {\n      setPanel(desktopChat ? defaultPanel : "agent");\n      return;',
+    );
     expect(route).not.toContain(
       'if (panelParam === "agent") {\n      setPanel("agent");\n      setSidePanelCollapsed(false);',
     );
