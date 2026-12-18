@@ -1,6 +1,6 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { IconChevronRight } from "@tabler/icons-react";
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { Link } from "react-router";
 
 import { type App, appScreenshots } from "./store-content";
@@ -20,6 +20,16 @@ export const tint = (index: number) => tints.at(index % tints.length) ?? "";
 const asset = "/store-preview/icons/";
 const pill =
   "hidden @min-[330px]:inline-flex shrink-0 items-center rounded-full px-3.5 py-1.5 text-sm font-medium";
+
+export function StoreScreenshot({
+  hero,
+  ...props
+}: Omit<ComponentProps<"img">, "loading" | "decoding"> & {
+  alt: string;
+  hero: boolean;
+}) {
+  return <img {...props} loading={hero ? "eager" : "lazy"} decoding="async" />;
+}
 
 export function AppIcon({ app, size }: { app: App; size: number }) {
   return (
@@ -54,6 +64,8 @@ export function FeatureCard({
   name,
   summary,
   image,
+  dimensions,
+  eager = false,
   closeUp,
   badge,
   action,
@@ -63,6 +75,8 @@ export function FeatureCard({
   name: string;
   summary: string;
   image: string;
+  dimensions?: { width: number; height: number };
+  eager?: boolean;
   closeUp?: ReactNode;
   badge?: ReactNode;
   action: string;
@@ -94,10 +108,11 @@ export function FeatureCard({
           className={`relative w-[53%] min-w-0 motion-safe:transition-transform motion-safe:group-hover:scale-[1.025] ${closeUp ? "@max-[500px]:w-full" : ""}`}
         >
           {closeUp ?? (
-            <img
+            <StoreScreenshot
+              hero={eager}
               src={image}
-              loading="lazy"
-              decoding="async"
+              width={dimensions?.width}
+              height={dimensions?.height}
               alt=""
               className="mx-auto block max-h-[40cqw] max-w-full rounded-lg shadow-xl"
             />
@@ -110,7 +125,7 @@ export function FeatureCard({
     </Link>
   );
 }
-export function PromoTile({ app }: { app: App }) {
+export function PromoTile({ app, eager }: { app: App; eager?: boolean }) {
   const t = useT();
   const path = useStorePath();
   return (
@@ -120,6 +135,8 @@ export function PromoTile({ app }: { app: App }) {
       name={app.name}
       summary={t(`store.summaries.${app.id}`)}
       image={appScreenshots(app)[0]?.src ?? asset + app.icon}
+      dimensions={appScreenshots(app)[0]}
+      eager={eager}
       action={t("store.view")}
     />
   );

@@ -4,22 +4,15 @@ const jaJP = {
   alternatives: {
     hub: "オープンソースの代替アプリ",
     title: "{{product}} に代わるオープンソースアプリ",
-    intro: "Agent-Native で {{apps}} をお試しください。",
     workflow: "できること",
-    test: "{{product}} から移行する前に何を試すべきですか？",
-    customize: "{{app}} はどうカスタマイズできますか？",
-    where: "Mod はどこで動作しますか？",
-    answer:
-      "Mod が変更するのは Agent-Native 内の {{app}} です。{{product}} にはインストールされません。",
-    tryMods:
-      "ワンクリックで Mod を追加するか、Claude、Codex、Gemini CLI などのエージェントに変更を依頼できます。外部サービスや AI モデルにはアカウントが必要な場合があります。",
     compare: "比較する",
-    swatches:
-      "FigCraft에서 색상 견본을 고정하려면 파일을 다시 열어도 즐겨찾는 색이 최근 색 위에 표시되도록 에이전트에 요청해 보세요.",
     trials: {
-      polypane:
-        "スマートフォンとタブレットの幅でレイアウトを確認してください。",
-      chromatic: "ローカルのストーリーを開き、2つの幅で操作を試してください。",
+      "google-docs":
+        "WordCraft でコピーを開き、変更履歴を使って校正します。共同編集が必要なら、移行前にリアルタイムで編集できるか確認してください。",
+      outlook:
+        "MailCraft はオフラインでサンプルの受信トレイを開きます。実際のアカウントを使わずにメールの閲覧や整理を試せます。",
+      figma:
+        "既存の Figma ファイルを OpenPencil で開きます。共有ライブラリを移す前に、FigCraft で 2 つの画面をつないで操作できるプロトタイプを作りましょう。",
       "google-photos":
         "Linux x64 でアルバムを作成し、タイムラインとお気に入りを確認してください。",
       finder: "写真フォルダーを開き、タイルとリストを切り替えてください。",
@@ -35,14 +28,10 @@ const jaJP = {
         "Markdownの表とコードブロックを編集しながらプレビューを確認しましょう。",
       "google-chrome":
         "トラッカーをブロックした状態でログインや決済画面を確認しましょう。",
-      kindle: "端末内の本にハイライトを付け、開き直してメモを確認しましょう。",
       onenote:
         "コピーを読み込んでください。NoteCraftの編集内容はタブを閉じると失われます。",
       "google-sheets":
         "数式とフィルターを試しましょう。この版のUniverはExcelの入出力に対応していません。",
-      outlook:
-        "MailCraftはオフラインのサンプルです。実際のIMAPアカウントはMailspringで試しましょう。",
-      spark: "IMAPアカウントを2つ接続し、返信の送信元を確認しましょう。",
       "vs-code":
         "テスト用のプロジェクトを開き、必要な拡張機能をOpen VSXで探しましょう。",
       warp: "ターミナルを分割し、両方で普段のショートカットを試しましょう。",
@@ -53,39 +42,17 @@ const jaJP = {
       conductor: "ファイルを1つ修正させ、説明とGitの差分を照合しましょう。",
       "dbdiagram-io":
         "テーブルを2つ関連付け、生成されたSQLの外部キーを確認しましょう。",
-      "google-docs":
-        "Plannotatorで段落に注釈を付け、WordCraftで文書を推敲しましょう。",
-      postman:
-        "JSON Crackで応答を図示します。リクエストの送信には別のクライアントが必要です。",
-      hex: "Pythonのセルを変更し、更新されるグラフを確認しましょう。",
       tableplus:
         "DBeaverで読み取り専用のクエリを試し、列の型を確認しましょう。",
       amplitude:
         "PostHog Cloudのプロジェクトを接続し、同じ期間のファネルを比べましょう。",
       omnigraffle: "DOTグラフに枝を追加し、自動配置を確認しましょう。",
-      mindmeister:
-        "Markdownをマップに変換し、見出しとその子項目を移動しましょう。",
-      dataminr:
-        "地域の公開ニュースを確認しましょう。World Monitorの設定は終了時にリセットされます。",
-      "autodesk-fusion":
-        "部品をSTEPで書き出し、次に使うCADで寸法を確認しましょう。",
       midjourney:
         "サンプルを実行し、画像生成に必要なモデルとメモリを確認しましょう。",
-      aseprite:
-        "小さなスプライトを動かし、再生間隔と透明な縁を確認しましょう。",
-      fresco: "JS Paintでドット絵を描き、ブラシの感触を確かめましょう。",
-      glyphs:
-        "FontCraftで書体を比較しましょう。字形の作成には別のエディターが必要です。",
-      "cricut-design-space":
-        "Oのステンシルを切り、中央がつながったままか確かめましょう。",
       "final-cut-pro":
         "2方向から撮影したインタビューを編集し、切り替え時の音声の同期を確認しましょう。",
       "ableton-live":
         "ビートと旋律を重ね、ループの切れ目で音が途切れないか聞きましょう。",
-      animate:
-        "ベクター図形に2つのポーズを付け、中間フレームを確認しましょう。",
-      figma:
-        "2 つの画面をつなぎ、共有ライブラリを移す前に幅の狭い画面で試作を確認します。",
       photoshop:
         "レイヤー付き PSD のコピーでマスクを編集し、開き直して境界と合成結果を比べます。",
       illustrator:
@@ -151,6 +118,226 @@ const jaJP = {
       "⌘S を押し、フォルダを選んで保存します。キャンセルしたら再度 ⌘S を押します。ファイルを閉じ、File → Open で図形を確認します。",
   },
   store: {
+    modsDescription:
+      "アプリや作業から Mod を探し、変更内容を確認して Agent-Native で開けます。",
+    univerLimit:
+      "このバージョンの Univer は Excel ファイルの読み込みと書き出しに対応していません。",
+    modGuides: {
+      "photocraft-darkroom": {
+        task: "写真の色に集中する",
+        workflow:
+          "Darkroom Layout で写真自体を見ながら色の調整を判断します。Color & Tone で範囲を選んで、彩度スライダーを少しずつ動かします。空だけでなく山の影にも目を向けて、濃い青で岩の細部がつぶれないようにします。",
+        alt: "Layers パネルと Color Adjustments パネルの間にある PhotoCraft のキャンバスを埋める山湖の写真。",
+      },
+      "appflowy-export-markdown": {
+        task: "ノートのフォルダーを Markdown で書き出す",
+        workflow:
+          "ページやスペースの横のメニューから Export Markdown を選びます。新しいフォルダーの保存先を選んで、テキストエディターで見出しやリストやコードブロックを確認します。ワークスペース全体なら Settings の Manage data から始めます。データベースと添付ファイルは AppFlowy に残ります。",
+        alt: "リリース計画とチェックリストと表の横にある Export Markdown コマンド。",
+        link: "ノートのまとまりを書き出す方法について語る AppFlowy ユーザー",
+      },
+      "dbeaver-copy-mermaid": {
+        task: "データベース図を README にコピーする",
+        workflow:
+          "DBeaver のデータベースナビゲーターで関連テーブルを選んで右クリックし、Copy Mermaid を選びます。貼り付ける前に生成された Markdown と図を見比べます。列が変わったら図をテキストとしてコードの隣で編集できます。",
+        alt: "Teams と projects と milestones が外部キーでつながり、横に Mermaid ソースがある画面。",
+        link: "DBeaver に Mermaid 図を求めるリクエスト",
+      },
+      "excalidraw-highlight-words": {
+        task: "段落の一部をハイライトする",
+        workflow:
+          "テキストボックスをダブルクリックして、目立たせたい単語だけを選びます。Highlight の色を選びます。締め切りが変わったらその文をその場で直します。ハイライト内をクリックすると段落の残りを動かさずに色を変えられます。",
+        alt: "手書きの段落の中で黄色くハイライトされた金曜日の正午。",
+        link: "単語レベルのハイライトを求めた Excalidraw ユーザーの声",
+      },
+      "excalidraw-paste-table": {
+        task: "スプレッドシートのセルを表として貼り付ける",
+        workflow:
+          "列見出しを含む範囲をコピーしてキャンバスに貼り付け、Table を選びます。セルをダブルクリックして Enter を押すとテキストを編集できます。計画が変わってもグリッド全体を動かせて、後でマイルストーンを1つ直せます。",
+        alt: "Text と Table の選択肢が分かれてプロジェクト日程を表示する貼り付けダイアログ。",
+        link: "編集できる表を求めた Excalidraw コミュニティのリクエスト",
+      },
+      "figcraft-compare-gaps": {
+        task: "カード間の間隔を測る",
+        workflow:
+          "兄弟レイヤーの行か、その周りのフレームを選んで View → Compare gaps を選びます。隣り合うカード間の距離を読みます。真ん中の間隔は 20 ピクセルで他は 16 ピクセルなので、この行のリズムが崩れる場所がはっきり分かります。",
+        alt: "16 ピクセルと 20 ピクセルと 16 ピクセルの間隔があるダッシュボードカード4枚と、赤で示された真ん中の距離。",
+      },
+      "figcraft-merge-shades": {
+        task: "ほぼ同じ色をまとめる",
+        workflow:
+          "整理したいフレームを選んで Edit → Merge shades を選びます。FigCraft が似た色をまとめ、各グループで一番多い色を提案します。デザインシステムで決まった色があれば別のスウォッチを選んで、まとめる前にグループを確認します。",
+        alt: "Merge shades パネルに灰色と紫と緑の似たスウォッチのグループが見える金融ダッシュボード。",
+        link: "ほぼ同じ色の扱いを語る Figma デザイナー",
+      },
+      "figcraft-simulate-colorblindness": {
+        task: "グラフの線が区別できるか確認する",
+        workflow:
+          "View → Color vision を開いて Deuteranopia を選びます。凡例から2本の線が交わる地点まで各線をたどります。見失ったら破線や直接ラベルを試します。元の配色を確認するには Normal に戻します。",
+        alt: "Color vision メニューを開いた Deuteranopia プレビュー下の交通グラフ。",
+        beforeAlt: "通常表示で赤と緑の線が見える元のアクセス数グラフ。",
+        link: "Figma デザイナーが使う色覚ツール",
+      },
+      "figcraft-stress-test-text": {
+        task: "翻訳前にボタンのラベルをテストする",
+        workflow:
+          "フレームを選んで Text → Stress test text を選びます。元のラベルの約 35% 長い一時コピーが横に現れます。2つのチェックアウトボタンを比べて、切り取られた文字や2行目がないか確認して、余白を決めます。",
+        alt: "長いアクセント付きバージョンの横にあるプランカードで、ボタンテキストが収まらなくなっています。",
+        link: "言語ごとにレイアウトを確認する方法を語るデザインチーム",
+      },
+      "ghostty-toggle-tabs": {
+        task: "最後に使ったターミナルタブに戻る",
+        workflow:
+          "Agent-Native を開いて macOS のアクセシビリティ許可を有効にし、1つの Ghostty ウィンドウで2つのタブを訪れます。⌘B を押すとログが流れていても前のタブに戻ります。もう一度押すとシェルに戻ります。⌘9 は一番右のタブを選びます。",
+        alt: "タブ 2 のログを開いたまま、タブ 9 のシェルに戻った状態。",
+        beforeAlt:
+          "同じ Ghostty ウィンドウのタブ 2 にリアルタイムのログ、タブ 9 にシェルが開いている。",
+        link: "最後に使ったタブへのショートカットを求める Ghostty リクエスト",
+      },
+      "opendaw-strip-silence": {
+        task: "ボーカルフレーズ間の無音を除く",
+        workflow:
+          "オーディオ領域を右クリックして Strip silence を選びます。編集を適用する前に陰影の間隔を確認します。Threshold を下げれば小さな発音を残せて、Min gap を上げれば短い息を残せて、Fade を調整すれば切り口を柔らかくできます。残ったフレーズは他のトラックとタイミングが合います。",
+        alt: "Threshold と gap と fade のコントロールと並んで6つのフレーズに分かれたボーカル波形。",
+        link: "録音クリップから休止を切り取る方法を語る Ableton ユーザー",
+      },
+      "openpencil-merge-shades": {
+        task: "アイコンセット全体で色をそろえる",
+        workflow:
+          "アイコンのフレームを選んで Edit → Merge shades を選びます。OpenPencil が表示される単色の塗りと輪郭を比べて、各グループで一番多い色を使います。背景に対して輪郭を確認します。わずかな違いが意図的なものなら1手順で統合を取り消せます。",
+        alt: "チャコール色の背景と白い輪郭がそろった選択中のナビゲーションアイコン6つ。",
+        link: "似た色を整理することについての Figma の議論",
+      },
+      "openpencil-remap-fonts": {
+        task: "フォントを置き換え、ないウェイトを割り当てる",
+        workflow:
+          "Text → Remap fonts を選んで、対象を選択範囲かページ全体に設定します。新しい書体を選んでウェイトの対応を確認します。Semibold がなければその行に Medium を試して、見出しには Bold を残します。適用前に影響するレイヤー数を確認します。",
+        alt: "12レイヤーにわたって Semibold が Medium に対応した Inter から IBM Plex Sans へのフォント対応。",
+        link: "デザイン全体でフォントを置き換える方法を語る Figma ユーザー",
+      },
+      "openpencil-simulate-colorblindness": {
+        task: "色覚の違いでデザインをプレビューする",
+        workflow:
+          "View → Color vision を選んで同じグラフで Protanopia と Tritanopia を比べます。オンラインと店頭の系列がまだ区別できるか確認します。Normal を選ぶと元に戻ります。プレビューはドキュメントの塗りと輪郭を変えません。",
+        alt: "2 型色覚のシミュレーションでは月別注文数を示す 2 本の線がほぼ同じ色に見えます。",
+        beforeAlt:
+          "月次注文グラフの横にある Color vision メニューと、赤と緑の系列。",
+        link: "デザイン作業での色覚プレビューについての議論",
+      },
+      "openpencil-spacing-guides": {
+        task: "料金プラン全体で間隔を確認する",
+        workflow:
+          "料金カードを一緒に選んで View → Compare gaps を選ぶか、Alt+Shift+R を押します。隣り合うカード間のピクセル距離を読みます。ほとんどがそろえば例外が目立ちます。注目プランの両側の余白を比べてから動かします。",
+        alt: "Pro プランが強調された一緒に選ばれた料金カード4枚の行。",
+      },
+      "openpencil-stress-test-text": {
+        task: "翻訳レイアウトからあふれるテキストを見つける",
+        workflow:
+          "フレームを1つ選んで Alt+Shift+T を押します。OpenPencil が右にアクセント付きで長い一時コピーを置きます。トライアルボタンを確認し、機能リストに余分な行がないか見ます。長いラベルが膨張を再現するので、翻訳が来る前にレイアウトを確認できます。",
+        alt: "右端で切り取られた長いトライアルラベルを示すサブスクリプションカードの2バージョン。",
+        link: "より長い翻訳をデザインでテストする方法を語るチーム",
+      },
+      "openslide-print-handouts": {
+        task: "メモ付きでページあたり3枚のスライドを印刷する",
+        workflow:
+          "Download を開いて Print handouts を選びます。各 A4 ページにスライドのサムネール3枚と各スライドに罫線8行が組み合わされます。まず PDF で保存して小さなグラフのラベルを確認し、部屋用のコピーを印刷します。短い最終ページにも書く余白が同じようにあります。",
+        alt: "各スライドの下に8行の罫線があり、左にスライドサムネールと右にメモの余白がある配布資料ページ2枚。",
+        link: "手書きメモの余白を残す方法について語る PowerPoint ユーザー",
+      },
+      "pdfcraft-find-blanks": {
+        task: "両面 PDF スキャンで白紙の裏面を見つける",
+        workflow:
+          "Edit → Pages → Find blank pages を選びます。PDFCraft がスキャンをローカルで確認し、白紙らしきものを選びます。選ばれたサムネールに薄い署名や鉛筆の跡や短い最終段落がないか見ます。残したいページの選択を外してから残りをまとめて削除します。",
+        alt: "PDF ページのサムネールメニューにある Find blank pages コマンド。",
+        link: "スキャンでの白紙ページの扱いを語る Acrobat ユーザー",
+      },
+      "photocraft-separate-texture": {
+        task: "周波数分離で質感とトーンを分ける",
+        workflow:
+          "8-bit RGB 写真で表示中のピクセルレイヤーを選んで Image → Separate texture を選びます。Tone プレビューで細部が消えて大きな輪郭に鋭さが残るまで Radius を上げます。Texture に切り替えて細部を確認し、適用後に2レイヤーを別々にレタッチします。",
+        alt: "オレンジの皮の拡大と Tone プレビューと3ピクセルの分離半径。",
+        link: "Photoshop での周波数分離を語るレタッチャー",
+      },
+      "squoosh-limit-size": {
+        task: "JPEG を 200 KB の制限に圧縮する",
+        workflow:
+          "MozJPEG を選んで Limit size に 200 KB と入れて Fit をクリックします。結果のファイルサイズを確認し、毛のような細部で仕切りを動かします。画像が柔らかすぎる場合は先にリサイズしてから再び合わせてダウンロードします。",
+        alt: "200 KB を目標に圧縮前後のレッサーパンダの写真を比べる Squoosh。",
+        link: "JPEG アップロード制限を満たす方法について語る Photoshop ユーザー",
+      },
+      "univer-compare-sheets": {
+        task: "スプレッドシートの2バージョンを比べる",
+        workflow:
+          "元のシートタブを右クリックして Compare sheets を選び、改訂版シートを選びます。製品コードのような安定した識別子で行を対応付けます。比較シートで価格の変更と追加や削除された項目を別々に確認すると、並べ直された見積もりも見直しやすくなります。",
+        alt: "旧価格と新価格と差分と、色分けされた追加行と削除行を示す比較シート。",
+        link: "改訂見積もりを比べる Excel ユーザー",
+      },
+      "univer-formula-auditor": {
+        task: "数式を入力元までさかのぼる",
+        workflow:
+          "合計を選んで Formulas → Audit formulas を選びます。サイドバーで中間値を見て、最初におかしい結果を探します。Precedents をたどって数式に効くセルを見て、Dependents で修正が効く他の合計も確認します。",
+        alt: "数式と結果の横で計算に使うセルがハイライトされた売上予測。",
+      },
+      "univer-match-names": {
+        task: "2つのリストで会社名をそろえる",
+        workflow:
+          "最初のリストを選んで右クリックし、Match names を選びます。2番目の範囲を選んで、1行目に見出しがあるか確認します。結果に頼る前に不確かなペアを見直します。綴りの違いが同じ会社を指すこともあれば、似た名前が別の口座であることもあります。",
+        alt: "新しいシートで一致した名前、要確認の候補、一致しなかった名前を区別できます。",
+        beforeAlt:
+          "請求と CRM の口座が一致スコアとレビューが必要なペア数の横にある画面。",
+        link: "名前の表記ゆれをそろえることについての Excel の議論",
+      },
+      "univer-split-rows": {
+        task: "セル内のリストを別行に分ける",
+        workflow:
+          "ゲストリストの列を選んで右クリックし、Split rows を選びます。カンマとセミコロンと改行で名前が分かれます。名前を二重引用符で囲むと Lee, Kim のようにまとまります。新しいシートではゲストごとにイベントと時刻と部屋が繰り返されます。",
+        alt: "名前の横にイベント日と時刻と部屋が繰り返されたゲスト1人1行の表。",
+        link: "出席者リストを行に変える Excel ユーザー",
+      },
+      "univer-unpivot-columns": {
+        task: "月次列をUnpivotして行にする",
+        workflow:
+          "売上表を選んでコンテキストメニューから Unpivot columns を選びます。Customer と Region を識別子として残します。新しい2列を Date と Sales と名付け、シートを作る前にプレビューを確認します。各月が1行になり顧客が付いたままになります。",
+        alt: "新しい売上シートでは、顧客ごとに各月の売上が 1 行ずつ表示されます。",
+        beforeAlt:
+          "Customer と Region と Date と Sales のフィールドのプレビューの横にある月次売上列。",
+        link: "月次レポートを行に変えることについての Excel の議論",
+      },
+      "zed-compare-syntax": {
+        task: "書式ノイズなしでコード差分を読む",
+        workflow:
+          "ローカル編集のあるファイルを開き、Zed のタスクランナーから Compare syntax を実行するか ⌥⇧⌘D を押します。Git HEAD と比べて変更を確認します。フォーマッターがファイル全体を折り返しても変更された計算が目立ちます。このタスクはインストールされれば Difftastic を使います。",
+        alt: "変更された式を切り分ける構文比較の上に TypeScript ファイルがある画面。",
+        link: "Difftastic サポートを求める Zed ユーザー",
+      },
+      "zed-open-workspace": {
+        task: "VS Code ワークスペースを Zed で開く",
+        workflow:
+          "Zed のタスクランナーから Open workspace を実行するか ⌥⇧⌘O を押します。.code-workspace ファイルを選ぶとローカルフォルダーが1ウィンドウで開きます。サイドバーで各プロジェクトルートを展開し、API と共有ライブラリとウェブクライアントが揃っているか確認します。",
+        alt: "TypeScript エディターの横で複数のローカルフォルダーが開いた Zed プロジェクトツリー。",
+        link: ".code-workspace サポートを求める Zed リクエスト",
+      },
+      "zen-snooze-tabs": {
+        task: "ブラウザタブを明日に戻す",
+        workflow:
+          "再訪したいページで Snooze tabs を開きます。Tomorrow 9 AM を選ぶかカスタム時刻を設定します。タブは期限までワークスペースから離れます。早めに必要ならスヌーズ一覧でそのページを見つけて Wake now を選びます。",
+        alt: "明日と来週とカスタム時刻の選択肢と Wake now アクションがある旅行記事。",
+        link: "タブのスヌーズへの Zen ユーザーのアプローチ",
+      },
+      "code-server-vertical-tabs": {
+        task: "縦タブ一覧で開いているエディターを見つける",
+        workflow:
+          "サイドバーの Tabs ビューを開き、Filter open tabs にファイル名の一部と入力します。結果はエディターごとにまとまるので、index.ts という2ファイルを所属グループで区別できます。項目を選ぶとファイルに戻ります。",
+        alt: "アクティブファイルの横で2つのエディターグループに分かれた開いている TypeScript ファイルの縦一覧。",
+      },
+      "excalidraw-export-grid": {
+        task: "グリッドを残して図を書き出す",
+        workflow:
+          "Export image で Include grid をオンにします。プレビューの方眼に合わせて間取り図を確認し、PNG または SVG 形式で保存します。PNG を文書に直接コピーすることもできます。背景とダークモードはグリッドとは別に設定できます。",
+        alt: "グリッドを有効にした間取り図の書き出しプレビュー。",
+        link: "Excalidraw でグリッド付きの書き出しが求められる理由",
+      },
+    },
     modSummaries: {
       "excalidraw-code-window":
         "Excalidraw のスケッチ内でコードの構文を色分けします。",
@@ -183,6 +370,7 @@ const jaJP = {
       },
     },
     modDetail: {
+      alternativeTitle: "{{product}} の代替ソフト",
       narrationExample:
         "拡大画像は、サンプル字幕と模擬音声を使って Narration パネルだけを表示したものです。",
       before: "変更前",

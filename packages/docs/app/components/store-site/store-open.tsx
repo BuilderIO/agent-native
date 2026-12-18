@@ -1,8 +1,9 @@
 import { useT } from "@agent-native/core/client/i18n";
 
 import { Button } from "../website-redesign/ds/button";
-import type { AppGroupId } from "./store-content";
-import type { ModAppId } from "./store-mods-data";
+import { isLinuxOnly, type AppGroupId } from "./store-content";
+import { mods, type ModAppId } from "./store-mods-data";
+import { useDesktopDownloadPath } from "./store-site-flag";
 
 type Destination =
   | { type: "app" | "mod"; id: string }
@@ -46,18 +47,33 @@ function storeLink(target: Destination) {
   return root + "?" + params;
 }
 
-export function OpenInApp(target: Destination) {
+export function StoreActions(target: Destination) {
   const t = useT();
-  const detail = target.type === "app";
+  const download = useDesktopDownloadPath();
+  const mod =
+    target.type === "mod"
+      ? mods.find((item) => item.id === target.id)
+      : undefined;
+  const app = target.type === "app" ? target.id : mod?.app;
+  const destination: Destination =
+    mod && "openApp" in mod ? { type: "app", id: mod.app } : target;
   return (
-    <Button
-      variant={detail ? "cta" : "secondary"}
-      href={storeLink(target)}
-      className={
-        detail ? "max-w-full whitespace-normal! text-center" : undefined
-      }
-    >
-      {detail ? t("store.openInAgentNative") : t("store.openInApp")}
-    </Button>
+    <div className="flex max-w-full flex-wrap items-center gap-x-5 gap-y-3">
+      <Button
+        variant="cta"
+        href={download}
+        className="max-w-full whitespace-normal! text-center"
+      >
+        {isLinuxOnly(app)
+          ? t("downloadPage.platforms.linux.primary")
+          : t("header.download")}
+      </Button>
+      <a
+        href={storeLink(destination)}
+        className="text-sm font-medium underline-offset-4 hover:underline"
+      >
+        {t("store.openInAgentNative")}
+      </a>
+    </div>
   );
 }

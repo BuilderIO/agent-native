@@ -21,6 +21,7 @@ import { modSummary } from "./components/store-site/store-mods-copy";
 import { mods } from "./components/store-site/store-mods-data";
 import { buildStorePages } from "./components/store-site/store-pages";
 import enUS from "./i18n/en-US";
+import { storeMessages } from "./lib/store-messages.server";
 import {
   SITE_URL,
   buildAgentWebPages,
@@ -54,6 +55,31 @@ describe("docs agent web generation", () => {
     },
     AGENT_WEB_GENERATION_TIMEOUT_MS,
   );
+
+  it("publishes each workflow with its translated instructions and localized links", () => {
+    const byPath = new Map(pages.map((page) => [page.path, page]));
+    const ids = Object.keys(enUS.store.modGuides);
+    expect(ids.length).toBeGreaterThanOrEqual(30);
+    for (const locale of DOCS_LOCALES) {
+      const guides = storeMessages[locale].store.modGuides;
+      expect(Object.keys(guides).sort()).toEqual([...ids].sort());
+      for (const [id, guide] of Object.entries(guides)) {
+        const path = sitePathForLocale("/apps/mods/" + id + "/", locale);
+        const page = byPath.get(path);
+        expect(page?.title).toContain(guide.task);
+        expect(page?.markdown).toContain(guide.workflow);
+        expect(page?.markdown).toContain("![" + guide.alt + "]");
+        const discussion =
+          "link" in guide ? "[" + guide.link + "](https://" : undefined;
+        const sources =
+          page?.markdown?.match(/\[[^\]\n]+\]\(https:\/\//g) ?? [];
+        expect(sources).toEqual(discussion ? [discussion] : []);
+        expect(page?.markdown).toContain(
+          "](" + sitePathForLocale("/apps/mods/", locale) + ")",
+        );
+      }
+    }
+  });
 
   it(
     "generates public paths for docs and apps",
@@ -380,6 +406,20 @@ describe("docs agent web generation", () => {
     it("publishes visible comparisons and app links in both agent guides", () => {
       const read = (file: string) =>
         fs.readFileSync(path.join(clientDir, file), "utf8");
+      const short = read("llms.txt");
+      expect(short.indexOf("/apps/mods/")).toBeLessThan(
+        short.indexOf("/apps/alternatives/photoshop/"),
+      );
+      expect(short).not.toContain("/fr-fr/apps/alternatives/");
+      expect(short).not.toContain("/apps/alternatives/photoshop.md");
+      const directory = read("apps.md");
+      for (const app of storeApps)
+        expect(directory).toContain("](/apps/store/" + app.id + "/)");
+      expect(directory).toContain("](/apps/alternatives/figma/)");
+      expect(read("apps/store/univer.md")).toContain("Excel file import");
+      expect(read("apps/store/univer.md")).toContain(
+        "](/apps/mods/univer-unpivot-columns/)",
+      );
       expect(read("llms.txt")).toContain(
         "[Open-source alternatives to Adobe Photoshop](https://www.agent-native.com/apps/alternatives/photoshop/)",
       );

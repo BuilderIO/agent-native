@@ -3,33 +3,10 @@ import { sitePathForLocale, type DocsLocale } from "../components/docs-locale";
 import { alternatives } from "../components/store-site/store-alternatives-data";
 import { comparisonPage } from "../components/store-site/store-comparison";
 import { isLinuxOnly } from "../components/store-site/store-content";
-import { modName, modSummary } from "../components/store-site/store-mods-copy";
-import { modsForApp } from "../components/store-site/store-mods-data";
-import ar from "../i18n/ar-SA";
-import de from "../i18n/de-DE";
-import en from "../i18n/en-US";
-import es from "../i18n/es-ES";
-import fr from "../i18n/fr-FR";
-import hi from "../i18n/hi-IN";
-import ja from "../i18n/ja-JP";
-import ko from "../i18n/ko-KR";
-import pt from "../i18n/pt-BR";
-import zh from "../i18n/zh-CN";
-import tw from "../i18n/zh-TW";
-
-const messages = {
-  "en-US": en,
-  "de-DE": de,
-  "ar-SA": ar,
-  "fr-FR": fr,
-  "es-ES": es,
-  "hi-IN": hi,
-  "ja-JP": ja,
-  "ko-KR": ko,
-  "pt-BR": pt,
-  "zh-CN": zh,
-  "zh-TW": tw,
-} satisfies Record<DocsLocale, Pick<typeof en, "store" | "alternatives">>;
+import { isModIndexable } from "../components/store-site/store-mod-details";
+import { modName } from "../components/store-site/store-mods-copy";
+import { storeModPath } from "../components/store-site/store-pages";
+import { storeMessages as messages } from "./store-messages.server";
 
 export function buildAlternativesPages(
   enabled: string | undefined,
@@ -40,7 +17,7 @@ export function buildAlternativesPages(
     const url = (path: string) =>
       "https://www.agent-native.com" + sitePathForLocale(path, locale);
     return [undefined, ...alternatives].map((guide) => {
-      const { title, description, path, questions, items } = comparisonPage(
+      const { title, description, path, items, tasks } = comparisonPage(
         locale,
         messages[locale],
         guide,
@@ -71,20 +48,13 @@ export function buildAlternativesPages(
               (item.features?.map((feature) => "\n  - " + feature).join("") ??
                 ""),
           ),
-          ...(locale === "en-US" && guide
-            ? guide.apps.flatMap((app) =>
-                modsForApp(app.id).map(
-                  (mod) =>
-                    "- " +
-                    app.name +
-                    " · " +
-                    modName(mod.id) +
-                    " · " +
-                    modSummary(mod.id),
-                ),
-              )
-            : []),
-          ...questions.flatMap(({ q, a }) => ["", "## " + q, "", a]),
+          ...tasks.map(({ host, mod, summary }) => {
+            const name = modName(mod.id);
+            const label = isModIndexable(mod)
+              ? `[${name}](${url(storeModPath(mod))})`
+              : name;
+            return `- ${host} · ${label} · ${summary}`;
+          }),
           "",
           "[" + download + "](" + url("/download") + ")",
           "",

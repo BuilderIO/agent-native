@@ -14,6 +14,8 @@ import {
   storeRequestEnabled,
   useStoreSite,
 } from "../components/store-site/store-site-flag";
+import type enUS from "../i18n/en-US";
+import type { loader as rootLoader } from "../root";
 import TemplatesPage, {
   loader as loadTemplates,
   meta as templatesMeta,
@@ -38,9 +40,20 @@ export function clientLoader({
   return redirectStoreShare(request) ?? null;
 }
 
-export const meta: import("react-router").MetaFunction = ({ location }) =>
+export const meta: import("react-router").MetaFunction<
+  typeof loader,
+  { root: typeof rootLoader }
+> = ({ location, params, matches }) =>
   STORE_SITE_ENABLED
-    ? storeHubMeta(location.search, false)
+    ? storeHubMeta(
+        location.search,
+        false,
+        params.locale,
+        matches.at(0)?.loaderData.messages as
+          | Pick<typeof enUS, "guides" | "store">
+          | null
+          | undefined,
+      )
     : isPreview(location.search)
       ? [{ name: "robots", content: "noindex" }]
       : templatesMeta();
