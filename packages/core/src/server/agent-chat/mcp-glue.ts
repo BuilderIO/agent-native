@@ -21,7 +21,7 @@ import {
 import { getH3App } from "../framework-request-handler.js";
 
 const MCP_MANAGER_CACHE_LIMIT = 32;
-const MCP_MANAGER_IDLE_TTL_MS = 15 * 60_000;
+const MCP_MANAGER_IDLE_TTL_MS = 60 * 60_000;
 const MCP_CONFIG_TTL_MS = 60_000;
 
 interface McpManagerEntry {
@@ -148,6 +148,17 @@ export async function getMcpManagerForPrincipal(
     );
   }
   return entry.manager;
+}
+
+/** Start hydrating a manager so a later `getMcpManagerForPrincipal` finds it ready. */
+export function prewarmMcpManagerForPrincipal(
+  rawPrincipal: McpPrincipal,
+): void {
+  const principal = normalizeMcpPrincipal(rawPrincipal);
+  if (!principal) return;
+  // The caller that needs the manager awaits the same hydration and reports
+  // its failure; this promise only starts it early.
+  void getMcpManagerForPrincipal(principal).catch(() => undefined);
 }
 
 export async function refreshMcpManagerForPrincipal(
