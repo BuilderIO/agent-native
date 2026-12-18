@@ -116,15 +116,16 @@ destructive states, and the sidebar boundary.
 
 ## Type, spacing and contrast
 
-**Type scale.** Make each step at least 1.25× the one below it; smaller jumps
-read as "almost the same size". Start from the scale for the product mode and
-adjust to the visual world:
+**Type scale.** Make each heading step at least 1.25× the one below it (1.2×
+is enough on dense `operate` and `read` surfaces); smaller jumps read as
+"almost the same size". Captions and labels can sit closer to body. Start from
+the scale for the product mode and adjust to the visual world:
 
 | Step         | `operate` / `read` | `persuade` / `experience` |
 | ------------ | ------------------ | ------------------------- |
 | Display / H1 | 30–36px            | 56–96px (≥3× body)        |
-| H2           | 24px               | 28–36px                   |
-| H3           | 18–20px            | 20–24px                   |
+| H2           | 24px               | 30–36px                   |
+| H3           | 20px               | 24px                      |
 | Body         | 14–16px            | 16–18px                   |
 | Caption      | 12px minimum       | 12–13px                   |
 
