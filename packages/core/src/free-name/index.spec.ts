@@ -45,21 +45,21 @@ describe("nextFreeName", () => {
     );
   });
 
-  it("numbers the end of a name whose last dot starts no extension", () => {
-    expect(
-      nextFreeName("Sales vs. Target", new Set(["Sales vs. Target"])),
-    ).toBe("Sales vs. Target-2");
-    expect(nextFreeName("Revenue v2.5", new Set(["Revenue v2.5"]))).toBe(
-      "Revenue v2.5-2",
-    );
-    expect(nextFreeName("Q4 report.", new Set(["Q4 report."]))).toBe(
-      "Q4 report.-2",
-    );
-    expect(nextFreeName("v1.2/notes", new Set(["v1.2/notes"]))).toBe(
-      "v1.2/notes-2",
+  it("keeps numeric and mixed filename extensions by default", () => {
+    expect(nextFreeName("archive.001", new Set(["archive.001"]))).toBe(
+      "archive-2.001",
     );
     expect(nextFreeName("clip.mp4", new Set(["clip.mp4"]))).toBe("clip-2.mp4");
   });
+
+  it.each(["Sales vs. Target", "Revenue v2.5", "Q4 report.", "Example.com"])(
+    "numbers the full title %s",
+    (title) => {
+      expect(nextFreeName(title, new Set([title]), { kind: "title" })).toBe(
+        `${title}-2`,
+      );
+    },
+  );
 
   it("asks a function when the taken names aren't a set", () => {
     const asked: string[] = [];
@@ -107,9 +107,12 @@ describe("isFreeNameFor", () => {
     }
   });
 
-  it("matches the names picked for a title with a dot", () => {
-    expect(isFreeNameFor("Sales vs. Target-2", "Sales vs. Target")).toBe(true);
-    expect(isFreeNameFor("Sales vs-2. Target", "Sales vs. Target")).toBe(false);
+  it("distinguishes numbered filenames from titles with the same spelling", () => {
+    expect(isFreeNameFor("archive-2.001", "archive.001")).toBe(true);
+    expect(isFreeNameFor("archive.001-2", "archive.001")).toBe(false);
+    const options = { kind: "title" } as const;
+    expect(isFreeNameFor("archive.001-2", "archive.001", options)).toBe(true);
+    expect(isFreeNameFor("archive-2.001", "archive.001", options)).toBe(false);
   });
 
   it("reads the separator the names were picked with", () => {
