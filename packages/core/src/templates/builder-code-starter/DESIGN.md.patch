@@ -33,8 +33,8 @@
 +then the preset from `ChooseDesignStyle` when that tool is offered, and only
 +then a direction you choose. The `frontend-design` skill says how to apply each
 +one and which generic defaults to refuse; its `references/starter-tokens.md`
-+covers `app/global.css` and `app/tokens/tokens.css`, which must both change
-+for light and dark.
++covers the palette and radius in `app/global.css` (light and dark), which the
++Base UI parts follow, and fonts in `app/tokens/tokens.css`.
  
 -- Direction name: Quiet conversation library
 -- Palette family: neutral ink and semantic surfaces; active rows use the

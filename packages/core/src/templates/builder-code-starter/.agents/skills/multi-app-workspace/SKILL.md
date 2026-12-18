@@ -64,7 +64,8 @@ package (`ln -s ../packages/shared/.agents/skills .agents/skills`) and keep
 Leave container- and CI-required files (`netlify.toml`, workflow configs,
 `.env`) at the git root. Move framework skills into
 `packages/shared/.agents/skills/` so every app inherits them; only genuinely
-app-specific skills go under `apps/<app-id>/.agents/skills/`.
+app-specific skills, and this app's `frontend-design`, go under
+`apps/<app-id>/.agents/skills/`.
 
 Step 2 skips the **workspacify** transform that `create` and `add-app` run on a
 template, so apply it by hand to the moved app. It is a short, closed list:
@@ -76,7 +77,9 @@ template, so apply it by hand to the moved app. It is a short, closed list:
 - delete `pnpm.onlyBuiltDependencies` — build approvals belong at the root
 - delete `learnings.defaults.md` (standalone-only)
 - replace copied framework skills under `.agents/skills/` with symlinks to the
-  root `.agents/skills`; keep app-specific skills local
+  root `.agents/skills`; keep app-specific skills local, and keep
+  `frontend-design` local too: this app's copy carries the starter's token
+  notes (`references/starter-tokens.md`) that `DESIGN.md` points to
 - rewrite `AGENTS.md` action commands to `cd apps/<app-id> && pnpm action`
 - in `netlify.toml`, set the build to
   `APP_BASE_PATH=/<app-id> VITE_APP_BASE_PATH=/<app-id> NITRO_PRESET=netlify pnpm --filter <app-id> build`

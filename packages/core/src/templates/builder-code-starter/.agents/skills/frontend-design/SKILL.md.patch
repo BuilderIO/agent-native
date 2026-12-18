@@ -35,9 +35,9 @@
 +screen from `@/components/ui/base-ui` (Button, Input, Select, Dialog, Menu,
 +Tabs, Card, Text, Heading, and the rest of that file), and use the shadcn
 +adapter only for a control with no part. Choose a part's `variant`, `color` and
-+`size` props instead of hand-written classes. The parts read the toolkit's
-+tokens, not the shadcn names in `app/global.css`, so a palette set only there
-+leaves them white, gray and blue. Apply colors, fonts and radius as
++`size` props instead of hand-written classes. Set the palette and radius once,
++in `app/global.css`: the starter generates the parts' tokens from it
++(`app/tokens/palette.css`). Apply fonts and other part tokens as
 +`references/starter-tokens.md` shows, and reference tokens (`var(--space-3)`)
 +rather than raw hex or pixel values, so the Design properties panel can find
 +them by name.
