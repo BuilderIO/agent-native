@@ -23,10 +23,15 @@ function shelfItems<T extends App | Mod>(
   items: readonly T[],
   candidates: readonly T[],
   shuffleRows = false,
+  preferred?: T,
 ) {
+  function score(item: T) {
+    if (item === preferred) return -1;
+    return mounted ? (rank.get(item) ?? 0) : 0;
+  }
   function order(list: readonly T[]) {
-    return mounted
-      ? [...list].sort((a, b) => (rank.get(a) ?? 0) - (rank.get(b) ?? 0))
+    return mounted || preferred
+      ? [...list].sort((a, b) => score(a) - score(b))
       : list;
   }
   const picks = order(candidates.filter((item) => items.includes(item))).slice(
@@ -57,6 +62,7 @@ export function useAppShelves(discover: boolean) {
       group,
       group.filter((app) => eligibleApp(app) && !featuredApps.includes(app)),
       discover,
+      group.find((app) => app.id === "zen" || app.id === "zed"),
     );
     const tiles = themedTiles(picks, previous);
     if (tiles.length) previous = tiles.map((tile) => tile.theme);

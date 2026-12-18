@@ -3483,7 +3483,7 @@ const esES = {
     appsTitle:
       "Una tienda llena de apps gratuitas que puedes personalizar sin límites.",
     appsBody:
-      "Organiza tu correo, planifica la semana, programa o dibuja un diseño.",
+      "Boceta un diseño, edita fotos, escribe código o navega por la web.",
     subscriptionTitle: "Usa tu suscripción actual",
     subscriptionBody:
       "Usa tu plan de ChatGPT con Codex o el de Claude con Claude Code. Agent-Native también funciona con Antigravity, Muse Code, Cursor, OpenCode y más.",

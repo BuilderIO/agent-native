@@ -3300,7 +3300,7 @@ const zhCN = {
     prompt: "提出需求",
     use: "使用",
     appsTitle: "满满一商店的免费应用，随你无限定制。",
-    appsBody: "整理收件箱、规划一周、编写代码或绘制设计草图。",
+    appsBody: "绘制设计草图、编辑照片、编写代码或浏览网页。",
     subscriptionTitle: "使用你已有的订阅",
     subscriptionBody:
       "用 ChatGPT 订阅使用 Codex，或用 Claude 订阅使用 Claude Code。Agent-Native 还支持 Antigravity、Muse Code、Cursor、OpenCode 等。",

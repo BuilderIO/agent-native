@@ -257,6 +257,69 @@ const PAL: Partial<Record<string, { base: [string, string]; blobs: Blob[] }>> =
         ["#c7d2fe", 180, 1000, 700],
       ],
     },
+    zen: {
+      base: ["#e87054", "#4c54c8"],
+      blobs: [
+        ["#ffb68e", 200, 140, 820],
+        ["#ff7b6b", 1740, 170, 760],
+        ["#6a76ee", 1600, 1000, 900],
+        ["#ffd2a6", 180, 990, 720],
+      ],
+    },
+    photocraft: {
+      base: ["#1d68b8", "#0e9aa7"],
+      blobs: [
+        ["#7cc6fe", 200, 140, 820],
+        ["#f2c97d", 1750, 170, 740],
+        ["#1e40af", 1600, 1000, 900],
+        ["#5ce1e6", 180, 1000, 720],
+      ],
+    },
+    comfyui: {
+      base: ["#6d28d9", "#0891b2"],
+      blobs: [
+        ["#c084fc", 200, 140, 800],
+        ["#38bdf8", 1750, 170, 760],
+        ["#a21caf", 1600, 1000, 900],
+        ["#818cf8", 180, 1000, 720],
+      ],
+    },
+    zed: {
+      base: ["#1d4ed8", "#0f766e"],
+      blobs: [
+        ["#60a5fa", 200, 140, 820],
+        ["#5eead4", 1750, 170, 760],
+        ["#2563eb", 1600, 1000, 900],
+        ["#93c5fd", 180, 1000, 720],
+      ],
+    },
+    ghostty: {
+      base: ["#1e3a8a", "#6d28d9"],
+      blobs: [
+        ["#38bdf8", 200, 140, 800],
+        ["#a78bfa", 1750, 170, 760],
+        ["#312e81", 1600, 1000, 900],
+        ["#67e8f9", 180, 1000, 720],
+      ],
+    },
+    openpencil: {
+      base: ["#2563eb", "#7c3aed"],
+      blobs: [
+        ["#93c5fd", 200, 140, 820],
+        ["#c4b5fd", 1750, 170, 760],
+        ["#4f46e5", 1600, 1000, 900],
+        ["#6ee7b7", 180, 1000, 720],
+      ],
+    },
+    squoosh: {
+      base: ["#ec4899", "#2563eb"],
+      blobs: [
+        ["#fbcfe8", 200, 140, 820],
+        ["#93c5fd", 1750, 170, 760],
+        ["#db2777", 1600, 1000, 900],
+        ["#fde68a", 180, 1000, 720],
+      ],
+    },
   };
 export function paletteFor(id: string) {
   const k = [
@@ -268,6 +331,13 @@ export function paletteFor(id: string) {
     "super",
     "mail",
     "stack",
+    "zen",
+    "photo",
+    "comfy",
+    "zed",
+    "ghostty",
+    "openpencil",
+    "squoosh",
   ].find((p) => id.includes(p));
   return (
     (
@@ -280,6 +350,13 @@ export function paletteFor(id: string) {
         super: "superprod",
         mail: "mail",
         stack: "stackedit",
+        zen: "zen",
+        photo: "photocraft",
+        comfy: "comfyui",
+        zed: "zed",
+        ghostty: "ghostty",
+        openpencil: "openpencil",
+        squoosh: "squoosh",
       } as Record<string, string>
     )[k ?? ""] ?? "hero"
   );
