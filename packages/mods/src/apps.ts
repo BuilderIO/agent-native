@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import { once } from "node:events";
 import {
   cpSync,
   existsSync,
@@ -12,6 +13,7 @@ import {
 } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 
 import { type Catalog, payload } from "./catalog.ts";
@@ -194,7 +196,7 @@ export async function install(
       : "Inspect the project's README for launch instructions.",
   };
 }
-export function openApp(app: Installed, foreground = false) {
+export async function openApp(app: Installed, foreground = false) {
   const executable = app.launch[0];
   check(executable, "No known launch command");
   const state = project(app.root).status();
@@ -215,37 +217,29 @@ export function openApp(app: Installed, foreground = false) {
     if (app.setup[0] && !existsSync(join(cwd, "node_modules")))
       command(cwd, app.setup[0], app.setup.slice(1));
   }
-  return new Promise<Record<string, unknown>>((ok, fail) => {
-    const child = spawn(executable, app.launch.slice(1), {
-      cwd,
-      detached: !foreground,
-      stdio: "ignore",
-    });
-    let lastOpenedAt: string;
-    if (foreground)
-      child.once("exit", (code) =>
-        code === 0
-          ? ok({ state: "closed", cwd, commit: state.commit, lastOpenedAt })
-          : fail(new Error("App exited with " + code)),
-      );
-    child.once("error", fail);
-    child.once("spawn", () => {
-      if (!foreground) child.unref();
-      try {
-        lastOpenedAt = opened(app);
-      } catch (error) {
-        fail(error);
-        return;
-      }
-      if (!foreground)
-        ok({
-          pid: child.pid,
-          cwd,
-          launch: app.launch,
-          state: "started",
-          commit: state.commit,
-          lastOpenedAt,
-        });
-    });
+  const child = spawn(executable, app.launch.slice(1), {
+    cwd,
+    detached: !foreground,
+    stdio: "ignore",
   });
+  const exited = once(child, "exit").then(([code, signal]) => {
+    if (code !== 0) throw new Error("App exited with " + (signal ?? code));
+  });
+  // The package manager can spawn successfully and immediately reject the
+  // project. Give it a startup window before counting this as an open.
+  await Promise.race([exited, delay(2000, undefined, { ref: false })]);
+  if (!foreground) child.unref();
+  const lastOpenedAt = opened(app);
+  if (foreground) {
+    await exited;
+    return { state: "closed", cwd, commit: state.commit, lastOpenedAt };
+  }
+  return {
+    pid: child.pid,
+    cwd,
+    launch: app.launch,
+    state: "started",
+    commit: state.commit,
+    lastOpenedAt,
+  };
 }

@@ -36,7 +36,9 @@ npx an-mod status
 
 CLI는 커밋된 HEAD나 기존 스택에서 시작합니다. 비공개 워크트리에서 패치를 적용하고 모든 단계가 통과한 뒤 하나의 검토 브랜치를 업데이트합니다. 브랜치, 인덱스, 추적되지 않은 파일은 그대로 남습니다. 대상 체크아웃에서 반환된 브랜치 이름으로 `git diff HEAD <branch>`를 실행하세요. 앱 빌드와 테스트는 별도로 합니다.
 
-## GitHub URL로 모든 mod 설치하기 {#github}
+## GitHub URL로 mod 설치하기 {#github}
+
+CLI 0.1.0은 `mod.json`이 포함된 독립 패키지를 지원합니다. Desktop에서 게시한 `mod.t3mod.json`이 포함된 저장소에는 Desktop이나 Desktop 형식을 지원하는 최신 CLI를 사용하세요.
 
 mod에 스토어 항목은 필요하지 않습니다. 스토어 ID를 넘기듯 GitHub URL을 `add`에 전달하세요. `info`는 아무것도 바꾸지 않고 매니페스트, 파일, 고정된 커밋을 보여 줍니다.
 

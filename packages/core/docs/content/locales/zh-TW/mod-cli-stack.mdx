@@ -36,7 +36,9 @@ npx an-mod status
 
 CLI 從已提交的 HEAD 或現有堆疊開始。它在私有工作樹中套用修補檔，並在所有步驟通過後更新一個審查分支。你的分支、索引和未追蹤檔案都會保留原樣。在目標檢出中，用傳回的分支名稱執行 `git diff HEAD <branch>`。請單獨建置和測試應用程式。
 
-## 從 GitHub URL 安裝任意 mod {#github}
+## 從 GitHub URL 安裝 mod {#github}
+
+CLI 0.1.0 支援含有 `mod.json` 的獨立套件。對於透過 Desktop 發布且含有 `mod.t3mod.json` 的存放庫，請使用 Desktop 或支援 Desktop 格式的新版 CLI。
 
 mod 不需要商店條目。像傳入商店 ID 一樣，把它的 GitHub URL 傳給 `add` 即可。`info` 會顯示清單、檔案和固定的提交，不會變更任何內容。
 

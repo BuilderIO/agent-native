@@ -890,7 +890,7 @@ test("Desktop source and project discovery follows the saved edition without exe
   assert.equal(call(["list", "--apps"]).warnings.length, 1);
 });
 
-test("only successful spawns including a copied shortcut mark use, and schedules ignore idle apps before loading the catalog", (t) => {
+test("only successful launches including a copied shortcut mark use, and schedules ignore idle apps before loading the catalog", (t) => {
   const { home, call, base, env } = setup(t, true);
   const app = call(["install", "example/fixture"]);
   const folder = join(home, ".agent-native/mods");
@@ -940,6 +940,15 @@ test("only successful spawns including a copied shortcut mark use, and schedules
   call(["open", "fixture"], 2);
   assert.equal(registry().lastOpenedAt, undefined);
   save(original);
+  const entry = join(app.root, "start.js");
+  const source = readFileSync(entry, "utf8");
+  writeFileSync(entry, "process.exit(1)");
+  for (const flags of [["--foreground"], []]) {
+    assert.match(call(["open", "fixture", ...flags], 1).error, /exited with 1/);
+    assert.equal(registry().lastOpenedAt, undefined);
+    assert.deepEqual(scheduled(), []);
+  }
+  writeFileSync(entry, source);
   const result = call(["open", "fixture", "--foreground"]);
   assert.equal(readFileSync(join(home, "ran"), "utf8"), app.root);
   assert.equal(registry().lastOpenedAt, result.lastOpenedAt);
