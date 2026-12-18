@@ -177,6 +177,7 @@ describe("SiteHeader search", () => {
     fireEvent.click(toggle);
     expect(toggle.getAttribute("aria-expanded")).toBe("true");
 
+    expect(screen.queryByRole("link", { name: /Mod CLI/ })).toBeNull();
     for (const [name, path] of [
       ["Apps", "/apps/"],
       // oracle-change: the Mods tab now has a dedicated URL.

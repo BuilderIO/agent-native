@@ -118,6 +118,11 @@ const koKR = {
       "⌘S를 누르고 폴더를 선택한 다음 저장하세요. 취소했다면 ⌘S를 다시 누르세요. 파일을 닫고 File → Open으로 그림을 확인하세요.",
   },
   store: {
+    cliTitle: "나만의 {{app}} 만들기",
+    cliBody: "{{app}}용 {{mod}} 모드를 찾아 변경 사항을 확인하세요.",
+    cliSetup: "CLI 및 에이전트 스킬 설정",
+    cliTerminal: "터미널",
+    cliSkills: "에이전트 스킬",
     modsDescription:
       "앱이나 작업별로 모드를 찾아 변경 사항을 확인하고 Agent-Native에서 여세요.",
     univerLimit:
@@ -394,6 +399,8 @@ const koKR = {
     openInApp: "앱에서 열기",
     openInAgentNative: "Agent-Native에서 열기",
     seeAllMods: "모든 모드 보기",
+    trademarkNotice:
+      "모든 상표는 해당 소유자에게 있습니다. 목록 게재는 제휴나 보증을 의미하지 않습니다.",
     seeAll: "모두 보기",
     featured: "추천 앱",
     creative: "창작 도구",
@@ -403,6 +410,7 @@ const koKR = {
     popularMods: "인기 모드",
     searchMods: "모드 검색",
     viewMod: "모드 보기",
+    overview: "개요",
     sort: "정렬 기준",
     category: "카테고리",
     stars: "GitHub 스타",
@@ -3106,6 +3114,12 @@ const koKR = {
     },
   },
   nav: {
+    modCli: "모드 CLI 및 스킬",
+    modStart: "빠른 시작",
+    modInstall: "앱 복제 및 실행",
+    modStack: "모드 찾기 및 조합",
+    modPublish: "모드 만들기 및 게시",
+    modReference: "CLI 참조",
     overview: "개요",
     coreArchitecture: "핵심 아키텍처",
     dataAuthGovernance: "데이터, 인증, 거버넌스",

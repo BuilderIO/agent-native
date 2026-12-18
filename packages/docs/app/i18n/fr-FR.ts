@@ -129,6 +129,11 @@ const frFR = {
       "Appuyez sur ⌘S, choisissez un dossier puis confirmez avec Enregistrer. Si vous annulez, répétez ⌘S. Fermez le fichier et vérifiez votre dessin avec File → Open.",
   },
   store: {
+    cliTitle: "Personnalisez {{app}} à votre façon",
+    cliBody: "Trouvez {{mod}} pour {{app}} et découvrez ce qui change.",
+    cliSetup: "Configurer la CLI et les compétences de l’agent",
+    cliTerminal: "Terminal",
+    cliSkills: "Compétences de l’agent",
     modsDescription:
       "Cherche des mods par application ou par tâche, découvre les changements et ouvre-les dans Agent-Native.",
     univerLimit:
@@ -408,6 +413,8 @@ const frFR = {
     openInApp: "Ouvrir dans l’application",
     openInAgentNative: "Ouvrir dans Agent-Native",
     seeAllMods: "Voir tous les mods",
+    trademarkNotice:
+      "Toutes les marques appartiennent à leurs propriétaires respectifs. Les fiches n’impliquent aucune affiliation ni aucun parrainage.",
     seeAll: "Tout voir",
     featured: "Apps en vedette",
     creative: "Création",
@@ -417,6 +424,7 @@ const frFR = {
     popularMods: "Mods populaires",
     searchMods: "Rechercher des mods",
     viewMod: "Voir le mod",
+    overview: "Aperçu",
     sort: "Trier par",
     category: "Catégorie",
     stars: "Étoiles GitHub",
@@ -3196,6 +3204,12 @@ const frFR = {
     },
   },
   nav: {
+    modCli: "CLI de mods et compétences",
+    modStart: "Démarrage rapide",
+    modInstall: "Cloner et lancer une app",
+    modStack: "Trouver et combiner des mods",
+    modPublish: "Créer et publier un mod",
+    modReference: "Référence de la CLI",
     overview: "Vue d'ensemble",
     coreArchitecture: "Architecture centrale",
     dataAuthGovernance: "Données, auth et gouvernance",

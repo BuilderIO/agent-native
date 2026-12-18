@@ -125,6 +125,11 @@ const enUS = {
       "Press ⌘S, choose a folder and confirm Save. If you cancel, press ⌘S again. Close the file and use File → Open to check your drawing.",
   },
   store: {
+    cliTitle: "Customize your own {{app}}",
+    cliBody: "Find {{mod}} for {{app}} and see what it changes.",
+    cliSetup: "Set up the CLI and Agent Skills",
+    cliTerminal: "Terminal",
+    cliSkills: "Agent Skills",
     modsDescription:
       "Find mods by app or task, see what changes and open them in Agent-Native.",
     univerLimit: "This edition of Univer cannot import or export Excel files.",
@@ -399,6 +404,8 @@ const enUS = {
     openInApp: "Open in app",
     openInAgentNative: "Open in Agent-Native",
     seeAllMods: "See all mods",
+    trademarkNotice:
+      "All trademarks belong to their respective owners. Listings do not imply affiliation or endorsement.",
     seeAll: "See all",
     featured: "Featured apps",
     creative: "Creative tools",
@@ -408,6 +415,7 @@ const enUS = {
     popularMods: "Popular mods",
     searchMods: "Search mods",
     viewMod: "View mod",
+    overview: "Overview",
     sort: "Sort by",
     category: "Category",
     stars: "GitHub stars",
@@ -3126,6 +3134,12 @@ const enUS = {
     },
   },
   nav: {
+    modCli: "Mod CLI and skills",
+    modStart: "Quickstart",
+    modInstall: "Clone and launch apps",
+    modStack: "Find and stack mods",
+    modPublish: "Create and publish mods",
+    modReference: "CLI reference",
     overview: "Overview",
     coreArchitecture: "Core Architecture",
     dataAuthGovernance: "Data, Auth & Governance",

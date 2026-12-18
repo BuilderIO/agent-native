@@ -16,6 +16,7 @@ import {
 export interface App {
   id: string;
   name: string;
+  aliases?: string[];
   repo: string;
   base?: string;
   recipe?: { file: string; digest: string }[];
@@ -69,6 +70,11 @@ export function catalogData(input: unknown) {
       slug(app.id) &&
         repoName(app.repo) &&
         typeof app.name === "string" &&
+        (app.aliases === undefined ||
+          (Array.isArray(app.aliases) &&
+            app.aliases.every(
+              (alias) => typeof alias === "string" && alias.trim(),
+            ))) &&
         (!app.base || oid(app.base)) &&
         !ids.has(app.id),
       "Invalid catalog target: " + app.id,
@@ -129,6 +135,14 @@ async function download(url: string) {
   }
   return new TextDecoder("utf8", { fatal: true }).decode(Buffer.concat(chunks));
 }
+export function bundledCatalog() {
+  const path = import.meta.filename.endsWith(".ts")
+    ? "../../docs/public/mods/index.json"
+    : "./catalog.json";
+  return catalogData(
+    JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8")),
+  );
+}
 export async function catalog(file?: string) {
   if (file) return { data: catalogData(json(file)), origin: "local" };
   const cache = join(stateHome(), "catalog.json");
@@ -140,11 +154,7 @@ export async function catalog(file?: string) {
     if (existsSync(cache))
       return { data: catalogData(json(cache)), origin: "cache", reason };
     return {
-      data: catalogData(
-        JSON.parse(
-          readFileSync(new URL("./catalog.json", import.meta.url), "utf8"),
-        ),
-      ),
+      data: bundledCatalog(),
       origin: "bundled",
       reason,
     };
@@ -152,6 +162,33 @@ export async function catalog(file?: string) {
   const data = catalogData(JSON.parse(text));
   atomic(cache, text);
   return { data, origin: "live" };
+}
+export function search(data: Catalog, term: string, app?: string) {
+  const normalize = (text: string) =>
+    text
+      .normalize("NFKC")
+      .toLowerCase()
+      .replace(/[-_\s]+/g, " ")
+      .trim();
+  const words = normalize(term).split(" ");
+  const apps = new Map(data.apps.map((a) => [a.id, a]));
+  return data.mods.filter((m) => {
+    if (app && m.app !== app) return false;
+    const target = apps.get(m.app);
+    const text = normalize(
+      [
+        m.id,
+        m.source?.id,
+        m.title,
+        m.summary,
+        m.app,
+        target?.name,
+        target?.repo,
+        ...(target?.aliases ?? []),
+      ].join(" "),
+    );
+    return words.every((word) => text.includes(word));
+  });
 }
 export function listing(data: Catalog, ref: string) {
   const mod = data.mods.find((m) => m.id === ref || m.source?.id === ref);
@@ -191,6 +228,11 @@ export async function fromStore(data: Catalog, ref: string) {
   );
   const app = data.apps.find((a) => a.id === row.app);
   check(app, "Unknown source target");
+  check(
+    manifest.target === undefined ||
+      manifest.target?.repo?.toLowerCase() === app.repo.toLowerCase(),
+    "Package target does not match catalog",
+  );
   return {
     manifest,
     patch,

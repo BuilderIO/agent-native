@@ -2383,6 +2383,8 @@ export default {
     copyAgentPrompt: "复制智能体提示词",
   },
   layersPanel: {
+    stressText: "扩展文本",
+    checkTapZones: "检查点按区域",
     title: "图层",
     screens: "画框",
     pages: "页面",

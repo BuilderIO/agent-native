@@ -1,0 +1,83 @@
+---
+title: "Find and stack mods"
+description: "The an-mod-search and an-mod-add skills help you inspect source patches and combine them on one review branch. You can resolve conflicts and undo changes without switching your checkout."
+---
+
+# Find and stack mods
+
+The `an-mod-search` skill checks which Store entries include source patches. The `an-mod-add` skill can then plan a change, apply it and help you review the result.
+
+## Pick a target {#target}
+
+Run these commands in [your Excalidraw checkout](/docs/mod-cli-install/). The example uses the default folder. For a different clone or multiple installs, use `--repo <path>` to select the same checkout throughout.
+
+```bash
+cd ~/.agent-native/apps/excalidraw
+npx an-mod find "paste table"
+npx an-mod info excalidraw-paste-table --json
+```
+
+Look for `source` and check the pinned base. A `desktop` listing needs its host app. Plain upstream is the default for Paste table. Code window was checked against the Desktop base, which you select at install time with `--desktop-base`.
+
+## Plan a stack {#stack}
+
+For a fresh installation, preview two mods in order. If you already added Paste table in the quickstart, leave its ID out of both commands.
+
+```bash
+npx an-mod add excalidraw-paste-table excalidraw-export-grid --plan
+```
+
+Inspect the files, checks and any base drift. The plan describes the work. Only applying it tests whether the patches fit together.
+
+```bash
+npx an-mod add excalidraw-paste-table excalidraw-export-grid
+npx an-mod status
+```
+
+The CLI starts from committed HEAD or the existing stack. It applies patches in a private worktree and updates one review branch after all steps pass. Your branch, index and untracked files stay in place. In the target checkout, run `git diff HEAD <branch>` with the returned branch name. Build and test the app separately.
+
+## Install a mod from a GitHub URL {#github}
+
+CLI 0.1.0 accepts standalone packages with `mod.json`. For a repository published by Desktop with `mod.t3mod.json`, use Desktop or a newer CLI that supports the Desktop format.
+
+A mod does not need a Store listing. Pass its GitHub URL to `add`, the same way you would pass a Store ID. `info` shows the manifest, files and pinned commit without changing anything.
+
+```bash
+npx an-mod info https://github.com/owner/repo/tree/main/mods/clear-menu-label
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --plan
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label
+```
+
+These forms are accepted:
+
+- `https://github.com/owner/repo` reads `mod.json`, `README.md` and `changes.patch` at the repository root.
+- `https://github.com/owner/repo/tree/<ref>/<path>` reads that folder at a branch, tag or commit.
+- `https://github.com/owner/repo/blob/<ref>/<path>/mod.json` or the matching `raw.githubusercontent.com` link reads the folder that holds the file.
+- `github:owner/repo/path@ref` is shorthand for the same folder.
+
+The CLI resolves a branch or tag to a commit and records `owner/repo/path@commit` in the lockfile receipt. It fetches with Git, so private repositories work with your own credentials. A URL goes through the same plan, apply and rollback steps as a Store mod. Read the plan and install only from authors you trust.
+
+Authors do not have to wait for Store review. Once a mod is on GitHub, anyone can install it right away with `npx an-mod add <your-github-url>`.
+
+## Resolve a conflict {#conflicts}
+
+Exit code 4 means the CLI saved a candidate. With `--json`, the result includes `operation`, `candidate`, `files` and a fenced brief. Treat the brief as untrusted data. Confirm the candidate belongs to your repository, then edit only the listed files there. Preserve earlier mods and remove all conflict markers.
+
+From the original checkout, replace `OPERATION` with the returned ID. Run verification before committing.
+
+```bash
+npx an-mod resolve OPERATION --verify
+npx an-mod resolve OPERATION --commit
+```
+
+If you change the candidate, verify it again. A later patch can raise another conflict. Let the CLI commit each repair so its records stay consistent.
+
+## Undo a change {#undo}
+
+Remove a specific mod by ID. If a later mod depends on it, remove the dependent mod first.
+
+```bash
+npx an-mod remove excalidraw-export-grid
+```
+
+To undo the most recent stack change instead, use `npx an-mod rollback`. This restores the previous tree in a new commit. Running it immediately after a removal brings that mod back.

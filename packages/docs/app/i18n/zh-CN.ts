@@ -88,6 +88,11 @@ const zhCN = {
       "按 ⌘S，选择文件夹并确认保存。若取消，请再按 ⌘S。关闭文件，通过 File → Open 查看刚才的图形。",
   },
   store: {
+    cliTitle: "定制你的专属 {{app}}",
+    cliBody: "查找适用于 {{app}} 的 {{mod}}，了解它会带来哪些变化。",
+    cliSetup: "设置 CLI 和智能体技能",
+    cliTerminal: "终端",
+    cliSkills: "智能体技能",
     modsDescription:
       "按应用或任务查找模组，了解具体变化并在 Agent-Native 中打开。",
     univerLimit: "此版本的 Univer 无法导入或导出 Excel 文件。",
@@ -357,6 +362,8 @@ const zhCN = {
     openInApp: "在应用中打开",
     openInAgentNative: "在 Agent-Native 中打开",
     seeAllMods: "查看所有模组",
+    trademarkNotice:
+      "所有商标均归其各自所有者所有。收录并不表示存在关联或获得认可。",
     seeAll: "查看全部",
     featured: "精选应用",
     creative: "创意工具",
@@ -366,6 +373,7 @@ const zhCN = {
     popularMods: "热门模组",
     searchMods: "搜索模组",
     viewMod: "查看模组",
+    overview: "概览",
     sort: "排序方式",
     category: "分类",
     stars: "GitHub 星标",
@@ -3003,6 +3011,12 @@ const zhCN = {
     },
   },
   nav: {
+    modCli: "模组 CLI 和技能",
+    modStart: "快速入门",
+    modInstall: "克隆并启动应用",
+    modStack: "查找并叠加模组",
+    modPublish: "创建并发布模组",
+    modReference: "CLI 参考",
     overview: "概览",
     coreArchitecture: "核心架构",
     dataAuthGovernance: "数据、认证与治理",

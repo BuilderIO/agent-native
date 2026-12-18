@@ -233,6 +233,9 @@ it("leads Discover with apps and links directly into a category", () => {
 
 it.each([
   ["pdfcraft-find-blanks", "pdfcraft"],
+  ["code-server-route-comments", "code-server"],
+  ["gridcraft-compare-sheets", "gridcraft"],
+  ["syncthing-test-ignores", "syncthing"],
   ["excalidraw-highlight-words", "excalidraw"],
   ["mail-compose-dock", "mail"],
   ["calendar-conflict-preview", "calendar"],
@@ -262,10 +265,9 @@ it.each([
     expect(screen.queryByText(/stale/)).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "store.seeAllMods" }));
     expect(
-      screen
-        .getByRole("link", { name: "store.openInAgentNative" })
-        .getAttribute("href"),
-    ).toBe("agentnative-app://store/?tab=mods");
+      screen.queryByRole("link", { name: "store.openInAgentNative" }),
+    ).toBeNull();
+    expect(screen.queryByRole("link", { name: "header.download" })).toBeNull();
   },
 );
 
@@ -330,7 +332,7 @@ it.each([
   },
 );
 
-it("resolves an incoming search and strips unknown parameters before returning to the app", () => {
+it("resolves an incoming search without offering a Desktop action", () => {
   render(
     <MemoryRouter
       initialEntries={[
@@ -342,18 +344,16 @@ it("resolves an incoming search and strips unknown parameters before returning t
   );
   expect(screen.getByRole("searchbox").getAttribute("value")).toBe("T3 Code");
   expect(
-    screen
-      .getByRole("link", { name: "store.openInAgentNative" })
-      .getAttribute("href"),
-  ).toBe("agentnative-app://store/?tab=apps&category=develop&q=T3+Code");
+    screen.queryByRole("link", { name: "store.openInAgentNative" }),
+  ).toBeNull();
+  expect(screen.queryByRole("link", { name: "header.download" })).toBeNull();
   expect(screen.getByText("T3 Code")).toBeTruthy();
   expect(screen.queryByText("FigCraft")).toBeNull();
 });
 
 it.each(["tab=apps&category=media", "tab=mods&app=t3"])(
-  "keeps %s when the encoded query exceeds the Desktop URL limit",
+  "keeps a long search in the %s listing",
   (filter) => {
-    const base = "agentnative-app://store/?" + filter;
     const query = "図".repeat(256);
     render(
       <MemoryRouter
@@ -364,11 +364,10 @@ it.each(["tab=apps&category=media", "tab=mods&app=t3"])(
         <StoreApps />
       </MemoryRouter>,
     );
+    expect(screen.getByRole("searchbox").getAttribute("value")).toBe(query);
     expect(
-      screen
-        .getByRole("link", { name: "store.openInAgentNative" })
-        .getAttribute("href"),
-    ).toBe(base);
+      screen.queryByRole("link", { name: "store.openInAgentNative" }),
+    ).toBeNull();
   },
 );
 
@@ -381,10 +380,9 @@ it("never forwards an unrecognized mod or invokes an action", () => {
     </MemoryRouter>,
   );
   expect(
-    screen
-      .getByRole("link", { name: "store.openInAgentNative" })
-      .getAttribute("href"),
-  ).toBe("agentnative-app://store/?tab=mods&app=t3");
+    screen.queryByRole("link", { name: "store.openInAgentNative" }),
+  ).toBeNull();
+  expect(screen.queryByRole("link", { name: "header.download" })).toBeNull();
 });
 
 it("uses the selected mod for the link preview and ignores arbitrary query text", () => {

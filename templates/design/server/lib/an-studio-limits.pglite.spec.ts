@@ -78,6 +78,8 @@ const limitUsers: unknown[] = [];
 
 describe("AN Studio limits", () => {
   beforeEach(() => {
+    vi.stubEnv("DESIGN_AN_STUDIO_DAILY_CREDITS", "15");
+    resetAppConfigForTests();
     status.creditsBilled = null;
     status.unreadable = false;
     status.planDailyLimit = null;
@@ -95,6 +97,8 @@ describe("AN Studio limits", () => {
   });
 
   afterEach(() => {
+    vi.unstubAllEnvs();
+    resetAppConfigForTests();
     unregisterTrackingProvider("an-studio-limit-hits");
   });
 

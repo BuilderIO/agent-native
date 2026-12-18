@@ -48,39 +48,76 @@ function AppBadge({ app, size }: { app: ModAppId; size: number }) {
   return storeApp ? <AppIcon app={storeApp} size={size} /> : null;
 }
 
-export function ModRail({ list = featuredMods }: { list?: readonly Mod[] }) {
+function ModTile({ mod }: { mod: Mod }) {
   const path = useStorePath();
   const copy = useModCopy();
   const t = useT();
+  const image = modImage(mod);
+  const detail = modArtwork(mod);
+  return image ? (
+    <FeatureCard
+      to={modHref(path, mod)}
+      art={mod.app}
+      name={copy.name(mod.id)}
+      summary={copy.summary(mod.id)}
+      action={t("store.viewMod")}
+      image={image}
+      {...("width" in mod ? { dimensions: mod } : {})}
+      closeUp={detail && <ModCloseUp detail={detail} />}
+      badge={<AppBadge app={mod.app} size={36} />}
+    />
+  ) : null;
+}
+
+export function ModRail({ list = featuredMods }: { list?: readonly Mod[] }) {
   return (
     <Rail>
-      {list.map((mod) => {
-        const image = modImage(mod);
-        const detail = modArtwork(mod);
-        return image ? (
-          <FeatureCard
-            key={mod.id}
-            to={modHref(path, mod)}
-            art={mod.app}
-            name={copy.name(mod.id)}
-            summary={copy.summary(mod.id)}
-            action={t("store.viewMod")}
-            image={image}
-            dimensions={"width" in mod ? mod : undefined}
-            closeUp={detail && <ModCloseUp detail={detail} />}
-            badge={<AppBadge app={mod.app} size={36} />}
-          />
-        ) : null;
-      })}
+      {list.map((mod) => (
+        <ModTile key={mod.id} mod={mod} />
+      ))}
     </Rail>
   );
 }
+
+// Mods that ship a visual promo tile: curated picks, mods with rich artwork,
+// and packaged mods with a real capture. Everything else stays a compact row.
+const extraPromos: ReadonlySet<string> = new Set(["dbeaver-copy-mermaid"]);
+export function isPromoMod(mod: Mod) {
+  if (!modImage(mod)) return false;
+  return (
+    featuredMods.includes(mod) ||
+    extraPromos.has(mod.id) ||
+    "openApp" in mod ||
+    !!modArtwork(mod) ||
+    !!modDetail(mod)
+  );
+}
+
+// Promo tiles always lead, in a two-column grid. An odd last tile spans the row.
+function ModPromoGrid({ list }: { list: readonly Mod[] }) {
+  return (
+    <div className="grid gap-4 md:grid-cols-2 md:[&>*:last-child:nth-child(odd)]:col-span-2">
+      {list.map((mod) => (
+        <div
+          key={mod.id}
+          id={"mod-" + mod.id}
+          className="scroll-mt-36 rounded-2xl outline-offset-4 data-[highlighted=true]:outline-2 data-[highlighted=true]:outline-[var(--b-text-primary)] data-[highlighted=true]:outline-solid"
+        >
+          <ModTile mod={mod} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function ModRows({
   list,
   summaries,
+  anchors,
 }: {
   list: readonly Mod[];
   summaries?: Record<string, string>;
+  anchors?: boolean;
 }) {
   const path = useStorePath();
   const copy = useModCopy();
@@ -90,8 +127,9 @@ export function ModRows({
         <Link
           data-an-prefetch="viewport"
           key={mod.id}
+          id={anchors ? "mod-" + mod.id : undefined}
           to={modHref(path, mod)}
-          className="flex min-w-0 items-center gap-3 rounded-xl p-2.5 text-[var(--b-text-primary)] no-underline hover:bg-[var(--b-bg-raised)] hover:no-underline"
+          className="flex min-w-0 scroll-mt-36 items-center gap-3 rounded-xl p-2.5 text-[var(--b-text-primary)] no-underline hover:bg-[var(--b-bg-raised)] hover:no-underline data-[highlighted=true]:bg-[var(--b-bg-raised)] data-[highlighted=true]:outline-2 data-[highlighted=true]:outline-[var(--b-text-primary)] data-[highlighted=true]:outline-solid"
         >
           <img
             loading="lazy"
@@ -269,15 +307,17 @@ export function ModsBrowser({
   );
 }
 
-// Detail page: only the mods that belong to this app.
+// Detail page: only the mods that belong to this app, promo tiles first.
 export function StoreMods({ appId }: { appId: string }) {
   const t = useT();
   const storePath = useStorePath();
   const list = modsForApp(appId);
   if (!list.length) return null;
+  const promos = list.filter(isPromoMod);
+  const compact = list.filter((mod) => !isPromoMod(mod));
   return (
-    <section className="flex flex-col gap-4">
-      <h3 className="m-0 text-xl font-medium tracking-tight">
+    <section id="mods" className="flex scroll-mt-36 flex-col gap-5">
+      <h2 className="m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]">
         <Link
           data-an-prefetch="viewport"
           to={storePath(modsHub.path, "?app=" + appId)}
@@ -285,8 +325,9 @@ export function StoreMods({ appId }: { appId: string }) {
         >
           {t("guides.mods")} <IconArrowRight size={18} aria-hidden />
         </Link>
-      </h3>
-      <ModRows list={list} />
+      </h2>
+      {promos.length > 0 && <ModPromoGrid list={promos} />}
+      {compact.length > 0 && <ModRows list={compact} anchors />}
     </section>
   );
 }

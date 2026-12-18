@@ -4,14 +4,20 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 
+import index from "../../../public/mods/index.json" with { type: "json" };
 import deDE from "../../i18n/de-DE";
 import Detail, { loader, meta } from "../../routes/apps.mods.$slug";
 import { canonicalPathForPath } from "../docs-seo";
 import { storeModMeta } from "./store-meta";
 import * as eligibility from "./store-mod-details";
-import { modName } from "./store-mods-copy";
+import { modName, modSummary } from "./store-mods-copy";
 import { mods } from "./store-mods-data";
-import { buildStorePages, storeSharePath } from "./store-pages";
+import {
+  buildStorePages,
+  publicMod,
+  storeModPath,
+  storeSharePath,
+} from "./store-pages";
 
 vi.mock("@agent-native/core/client/i18n", async (original) => ({
   ...(await original<typeof import("@agent-native/core/client/i18n")>()),
@@ -269,4 +275,19 @@ it("canonicalizes encoded Store slugs without decoding path separators", () => {
   expect(canonicalPathForPath("/apps/mods/unknown%2Froute/")).toBe(
     "/apps/mods/unknown%2Froute/",
   );
+});
+
+it("keeps the CLI index aligned with Store labels and reachable listing URLs", () => {
+  expect(index.mods.map(({ id }) => id)).toEqual(mods.map(({ id }) => id));
+  for (const mod of mods) {
+    const path = publicMod(mod.id)
+      ? storeModPath(mod)
+      : "/apps/?tab=mods&mod=" + mod.id;
+    expect(index.mods.find((entry) => entry.id === mod.id)).toMatchObject({
+      app: mod.app,
+      title: modName(mod.id),
+      summary: modSummary(mod.id),
+      url: site + path,
+    });
+  }
 });

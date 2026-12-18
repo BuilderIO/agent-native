@@ -2533,6 +2533,8 @@ export default {
     copyAgentPrompt: "Agent-Prompt kopieren",
   },
   layersPanel: {
+    stressText: "Text verlängern",
+    checkTapZones: "Tippflächen prüfen",
     title: "Ebenen",
     screens: "Frames",
     pages: "Seiten",

@@ -55,9 +55,9 @@ export function read(path: string, limit = 2 * 1024 * 1024) {
     bytes,
   );
 }
-export function json(path: string) {
+export function json(path: string, limit = 16 * 1024 * 1024) {
   try {
-    return JSON.parse(read(path, 16 * 1024 * 1024));
+    return JSON.parse(read(path, limit));
   } catch (e) {
     if (e instanceof SyntaxError)
       throw new Failure(2, "Invalid JSON in " + path);
@@ -76,10 +76,14 @@ export function command(
   cwd: string,
   program: string,
   args: string[],
-  input?: string,
-  index?: string,
+  options: {
+    input?: string | undefined;
+    index?: string | undefined;
+    env?: NodeJS.ProcessEnv;
+  } = {},
 ) {
-  const env = { ...process.env };
+  const { input, index } = options;
+  const env = { ...(options.env ?? process.env) };
   for (const name of [
     "GIT_DIR",
     "GIT_INDEX_FILE",
@@ -115,30 +119,33 @@ export const git = (
   args: string[],
   input?: string,
   index?: string,
-) => command(cwd, "git", args, input, index).trimEnd();
+) => command(cwd, "git", args, { input, index }).trimEnd();
 export function rootOf(dir: string) {
   const root = realpathSync(git(dir, ["rev-parse", "--show-toplevel"]));
   const common = realpathSync(
     git(root, ["rev-parse", "--path-format=absolute", "--git-common-dir"]),
   );
-  for (const path of [root, common])
-    check(
-      !/(?:^|[\\/])(?:launcher-packages|\.agent-native-desktop|\.t3[\\/]userdata)(?:[\\/]|$)/i.test(
-        path,
-      ),
-      "Desktop owns this checkout",
-    );
+  assertCliPath(root);
+  assertCliPath(common);
   return { root, common };
+}
+export function assertCliPath(path: string) {
+  check(
+    !/(?:^|[\\/])(?:launcher-packages|\.agent-native-desktop|\.t3[\\/]userdata)(?:[\\/]|$)/i.test(
+      path,
+    ),
+    "Desktop owns this checkout",
+  );
 }
 function boot() {
   if (process.platform === "linux")
     return readFileSync("/proc/sys/kernel/random/boot_id", "utf8").trim();
   if (process.platform === "darwin")
-    return command("/", "sysctl", ["-n", "kern.boottime"]).trim();
+    return command("/", "/usr/sbin/sysctl", ["-n", "kern.boottime"]).trim();
   return null;
 }
 // Publish a populated directory. A contender cannot rename over a nonempty lease.
-export function withLease<T>(common: string, fn: () => T) {
+export function withLease<T>(common: string, fn: (id: string) => T) {
   const parent = join(common, "agent-native"),
     lock = join(parent, "writer"),
     id = randomUUID(),
@@ -185,7 +192,7 @@ export function withLease<T>(common: string, fn: () => T) {
         );
     }
     try {
-      return fn();
+      return fn(id);
     } finally {
       if (current().id === id) {
         renameSync(lock, staging);

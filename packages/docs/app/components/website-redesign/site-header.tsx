@@ -42,7 +42,7 @@ const SearchModal = lazy(() =>
 
 const GITHUB_REPO_URL = "https://github.com/BuilderIO/agent-native";
 
-const DESKTOP_NAV_QUERY = "(min-width: 1024px)";
+const DESKTOP_NAV_QUERY = "(min-width: 1152px)";
 
 function formatStarCount(count: number): string {
   if (count < 1000) return String(count);
@@ -215,7 +215,7 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
               </Link>
             </LogoContextMenu>
 
-            <nav className="hidden items-center gap-1 lg:flex">
+            <nav className="hidden items-center gap-1 min-[1152px]:flex">
               {navLinks.map((link) => (
                 <NavLink
                   key={link.label}
@@ -240,7 +240,7 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
             >
               <IconSearch size={18} stroke={1.5} aria-hidden="true" />
             </IconButton>
-            <div className="hidden items-stretch gap-3 lg:flex">
+            <div className="hidden items-stretch gap-3 min-[1152px]:flex">
               {storeSite ? (
                 downloadButton
               ) : (
@@ -251,7 +251,7 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
               )}
             </div>
 
-            <div className="flex items-center gap-2 lg:hidden">
+            <div className="flex items-center gap-2 min-[1152px]:hidden">
               <button
                 type="button"
                 onClick={() => setMobileOpen((open) => !open)}
@@ -266,7 +266,7 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
         </div>
 
         {mobileOpen && (
-          <div className="absolute top-full right-0 left-0 flex flex-col gap-[var(--spacing-3)] border-t border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] px-[var(--spacing-10)] py-[var(--spacing-4)] lg:hidden">
+          <div className="absolute top-full right-0 left-0 flex flex-col gap-[var(--spacing-3)] border-t border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] px-[var(--spacing-10)] py-[var(--spacing-4)] min-[1152px]:hidden">
             {navLinks.map((link) => (
               <NavLink
                 key={link.label}

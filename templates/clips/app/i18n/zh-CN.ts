@@ -1677,6 +1677,10 @@ const messages = {
     editLabel: "Edit clip title (已本地化)",
   },
   chapterList: {
+    intro: "开场",
+    copyChapters: "复制章节",
+    loopSelection: "循环播放选区",
+    stopLoop: "停止循环",
     add: "添加章节",
     editLabel: "编辑章节",
     placeholder: "0:00 简介\n1:30 下一部分",

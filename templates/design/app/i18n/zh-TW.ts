@@ -2561,6 +2561,8 @@ export default {
     copyAgentPrompt: "複製智慧代理提示詞",
   },
   layersPanel: {
+    stressText: "延長文字",
+    checkTapZones: "檢查點按區域",
     title: "圖層",
     screens: "畫框",
     pages: "頁面",

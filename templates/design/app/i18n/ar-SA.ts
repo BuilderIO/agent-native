@@ -2493,6 +2493,8 @@ export default {
     copyAgentPrompt: "نسخ موجّه الوكيل",
   },
   layersPanel: {
+    stressText: "إطالة النص",
+    checkTapZones: "فحص مناطق اللمس",
     title: "الطبقات",
     screens: "الإطارات",
     pages: "الصفحات",

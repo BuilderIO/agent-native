@@ -101,6 +101,11 @@ const hiIN = {
       "⌘S दबाएँ, फ़ोल्डर चुनें और Save दबाएँ। रद्द करने पर फिर से ⌘S दबाएँ। फ़ाइल बंद करें और File → Open से अपना चित्र जाँचें।",
   },
   store: {
+    cliTitle: "{{app}} को अपने हिसाब से ढालें",
+    cliBody: "{{app}} के लिए {{mod}} खोजें और देखें कि इससे क्या बदलता है।",
+    cliSetup: "CLI और एजेंट स्किल सेट अप करें",
+    cliTerminal: "टर्मिनल",
+    cliSkills: "एजेंट स्किल",
     modsDescription:
       "ऐप या काम के हिसाब से मॉड खोजें, बदलाव देखें और उन्हें Agent-Native में खोलें।",
     univerLimit:
@@ -376,6 +381,8 @@ const hiIN = {
     openInApp: "ऐप में खोलें",
     openInAgentNative: "Agent-Native में खोलें",
     seeAllMods: "सभी मॉड देखें",
+    trademarkNotice:
+      "सभी ट्रेडमार्क उनके संबंधित स्वामियों के हैं। लिस्टिंग किसी संबद्धता या समर्थन का संकेत नहीं देती हैं।",
     seeAll: "सभी देखें",
     featured: "चुनिंदा ऐप्स",
     creative: "रचनात्मक टूल",
@@ -385,6 +392,7 @@ const hiIN = {
     popularMods: "लोकप्रिय मॉड",
     searchMods: "मॉड खोजें",
     viewMod: "मॉड देखें",
+    overview: "अवलोकन",
     sort: "क्रम बदलें",
     category: "श्रेणी",
     stars: "GitHub स्टार",
@@ -3088,6 +3096,12 @@ const hiIN = {
     },
   },
   nav: {
+    modCli: "मॉड CLI और स्किल",
+    modStart: "त्वरित शुरुआत",
+    modInstall: "ऐप क्लोन करें और चलाएँ",
+    modStack: "मॉड खोजें और जोड़ें",
+    modPublish: "मॉड बनाएँ और प्रकाशित करें",
+    modReference: "CLI संदर्भ",
     overview: "ओवरव्यू",
     coreArchitecture: "कोर आर्किटेक्चर",
     dataAuthGovernance: "डेटा, auth और governance",

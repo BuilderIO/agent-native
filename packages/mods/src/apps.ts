@@ -1,4 +1,5 @@
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
+import { once } from "node:events";
 import {
   cpSync,
   existsSync,
@@ -11,62 +12,35 @@ import {
   writeFileSync,
 } from "node:fs";
 import { homedir } from "node:os";
-import { basename, dirname, join, resolve } from "node:path";
+import { delimiter, dirname, isAbsolute, join } from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 
 import { type Catalog, payload } from "./catalog.ts";
-import { fetchRepo, remoteRef } from "./packages.ts";
+import { fetchRepo, origin, remoteRef } from "./packages.ts";
+import {
+  type Installed,
+  installed,
+  opened,
+  registry,
+  repoId,
+  setupArgs,
+} from "./registry.ts";
 import {
   appHome,
+  stateHome,
+  Failure,
+  assertCliPath,
   check,
   git,
-  hash,
   json,
   save,
   slug,
-  stateHome,
   command,
   rootOf,
 } from "./runtime.ts";
 import { project } from "./transaction.ts";
 
-interface Installed {
-  id: string;
-  name: string;
-  root: string;
-  launch: string[];
-  setup: string[];
-  base: string;
-  recipe: string[];
-}
-const registry = (id: string, dir?: string) =>
-  join(
-    stateHome(),
-    "apps",
-    hash(
-      (existsSync(appHome(dir)) ? realpathSync(appHome(dir)) : appHome(dir)) +
-        "\n" +
-        id,
-    ) + ".json",
-  );
-export function installed(id: string, dir?: string): Installed {
-  check(
-    slug(id) && existsSync(registry(id, dir)),
-    "Unknown installed app: " + id,
-  );
-  const app: Installed = json(registry(id, dir));
-  check(
-    app.id === id && realpathSync(join(appHome(dir), id)) === app.root,
-    "App location changed",
-    3,
-  );
-  return app;
-}
-export function target(repo?: string, dir?: string) {
-  if (repo && slug(repo) && existsSync(registry(repo, dir)))
-    return installed(repo, dir).root;
-  return resolve(repo || ".");
-}
 export function shellQuote(s: string) {
   return "'" + s.replaceAll("'", "'\\''") + "'";
 }
@@ -137,6 +111,95 @@ export function shortcut(
   }
   return bundle;
 }
+// Only the pinned Excalidraw toolchain is eligible. Never pass a package
+// name, version or command from a downloaded checkout to npm exec.
+function appEnvironment(app: Installed, cwd: string) {
+  if (
+    app.id !== "excalidraw" ||
+    app.launch[0] !== "yarn" ||
+    origin(app.root) !== "excalidraw/excalidraw"
+  )
+    return;
+  const pkg = json(join(cwd, "package.json"));
+  if (
+    pkg.engines?.node !== "18.0.0 - 22.x.x" ||
+    pkg.packageManager !== "yarn@1.22.22"
+  )
+    return;
+
+  const home = stateHome();
+  function version(program: string, env: NodeJS.ProcessEnv) {
+    const result = spawnSync(program, ["--version"], {
+      cwd: home,
+      env,
+      encoding: "utf8",
+      timeout: 10000,
+    });
+    return result.status === 0 ? result.stdout.trim() : undefined;
+  }
+  const yarn = "1.22.22";
+  if (
+    version("node", process.env)?.startsWith("v22.") &&
+    version("yarn", process.env) === yarn
+  )
+    return process.env;
+
+  const retry =
+    "Excalidraw needs Node 22.x and Yarn Classic " +
+    yarn +
+    ". Check npm access or put them on PATH for this command only, then retry with " +
+    openCommand(app);
+  const { platform, arch } = process;
+  check(
+    (platform === "darwin" || platform === "linux") &&
+      (arch === "arm64" || arch === "x64"),
+    retry,
+    1,
+  );
+  const node =
+    platform === "darwin" && arch === "arm64"
+      ? "node-bin-darwin-arm64"
+      : `node-${platform}-${arch}`;
+  const pinned = "22.24.0";
+  // Resolve outside the checkout so neither .npmrc nor its local executables
+  // participate. Reuse just npm's bin directory in the app's child processes.
+  let bin;
+  try {
+    bin = command(home, "npm", [
+      "exec",
+      "--yes",
+      "--prefer-offline",
+      "--ignore-scripts",
+      "--package=" + node + "@" + pinned,
+      "--package=yarn@" + yarn,
+      "--",
+      "node",
+      "-p",
+      "process.env.PATH",
+    ])
+      .trim()
+      .split(delimiter)[0];
+  } catch (error) {
+    throw new Failure(1, retry, {
+      npmCode: (error as NodeJS.ErrnoException).code,
+    });
+  }
+  check(bin && isAbsolute(bin), retry, 1);
+  const env = { ...process.env, PATH: bin + delimiter + process.env.PATH };
+  check(
+    version("node", env) === "v" + pinned && version("yarn", env) === yarn,
+    retry,
+    1,
+  );
+  return env;
+}
+
+function openCommand(app: Installed) {
+  return (
+    "npx an-mod open " + app.id + " --dir " + shellQuote(dirname(app.root))
+  );
+}
+
 export async function install(
   input: string,
   data: Catalog | undefined,
@@ -148,16 +211,18 @@ export async function install(
   const known = data?.apps.find((a) => a.id === input);
   check(known || input.includes("/"), "Unknown app slug");
   const remote = remoteRef(known?.repo ?? input);
-  const id =
-    known?.id ??
-    basename(remote.repo)
-      .toLowerCase()
-      .replace(/[^a-z0-9-]/g, "-");
+  const id = known?.id ?? repoId(remote.repo);
   check(slug(id) && !remote.path, "Expected app slug or owner/repo[@ref]");
   check(!dock || process.platform === "darwin", "Dock launchers require macOS");
+  check(
+    !installed(id, dir, false),
+    "Already installed. Use open " + id + " or specify a different --dir.",
+  );
   const parent = appHome(dir);
+  assertCliPath(parent);
   mkdirSync(parent, { recursive: true });
   const root = join(realpathSync(parent), id);
+  assertCliPath(root);
   check(!existsSync(root), "Destination already exists: " + root);
   const stage = mkdtempSync(join(parent, ".install-"));
   const recipe: string[] = [];
@@ -204,32 +269,30 @@ export async function install(
     base,
     recipe,
     launch: script ? [runner, "run", script] : [],
-    setup: script
-      ? [
-          runner,
-          "install",
-          "--ignore-scripts",
-          ...(runner === "npm" ? [] : ["--frozen-lockfile"]),
-        ]
-      : [],
+    setup: script ? setupArgs(runner) : [],
   };
-  save(registry(id, dir), app);
+  save(registry(root), app);
   const prepare =
     setup &&
     known?.id === "excalidraw" &&
     known.repo === "excalidraw/excalidraw" &&
     app.setup.length > 0;
-  if (prepare) command(root, runner, app.setup.slice(1));
+  if (prepare)
+    command(root, runner, app.setup.slice(1), {
+      env: appEnvironment(app, root) ?? process.env,
+    });
   return {
     ...app,
     prepared: prepare,
     shortcut: dock ? shortcut(app, "add") : undefined,
-    next: script
-      ? "cd " + shellQuote(root) + " && " + app.launch.join(" ")
-      : "Inspect the project's README for launch instructions.",
+    next: prepare
+      ? openCommand(app)
+      : script
+        ? "cd " + shellQuote(root) + " && " + app.launch.join(" ")
+        : "Inspect the project's README for launch instructions.",
   };
 }
-export function openApp(app: Installed, foreground = false) {
+export async function openApp(app: Installed, foreground = false) {
   const executable = app.launch[0];
   check(executable, "No known launch command");
   const state = project(app.root).status();
@@ -240,26 +303,46 @@ export function openApp(app: Installed, foreground = false) {
     if (!existsSync(cwd)) {
       git(app.root, ["worktree", "add", "--detach", cwd, state.commit]);
     }
-    if (app.setup[0] && !existsSync(join(cwd, "node_modules")))
-      command(cwd, app.setup[0], app.setup.slice(1));
+    check(
+      realpathSync(cwd) === cwd &&
+        rootOf(cwd).common === common &&
+        git(cwd, ["rev-parse", "HEAD"]) === state.commit,
+      "Launch checkout changed",
+      3,
+    );
   }
-  return new Promise((ok, fail) => {
-    const child = spawn(executable, app.launch.slice(1), {
-      cwd,
-      detached: !foreground,
-      stdio: "ignore",
-    });
-    if (foreground)
-      child.once("exit", (code) =>
-        code === 0
-          ? ok({ state: "closed", cwd })
-          : fail(new Error("App exited with " + code)),
-      );
-    child.once("error", fail);
-    if (!foreground)
-      child.once("spawn", () => {
-        child.unref();
-        ok({ pid: child.pid, cwd, launch: app.launch, state: "started" });
-      });
+  const runtime = appEnvironment(app, cwd);
+  const env = runtime ?? process.env;
+  if (
+    (state.published || runtime) &&
+    app.setup[0] &&
+    !existsSync(join(cwd, "node_modules"))
+  )
+    command(cwd, app.setup[0], app.setup.slice(1), { env });
+  const child = spawn(executable, app.launch.slice(1), {
+    cwd,
+    env,
+    detached: !foreground,
+    stdio: "ignore",
   });
+  const exited = once(child, "exit").then(([code, signal]) => {
+    if (code !== 0) throw new Error("App exited with " + (signal ?? code));
+  });
+  // The package manager can spawn successfully and immediately reject the
+  // project. Give it a startup window before counting this as an open.
+  await Promise.race([exited, delay(2000, undefined, { ref: false })]);
+  if (!foreground) child.unref();
+  const lastOpenedAt = opened(app);
+  if (foreground) {
+    await exited;
+    return { state: "closed", cwd, commit: state.commit, lastOpenedAt };
+  }
+  return {
+    pid: child.pid,
+    cwd,
+    launch: app.launch,
+    state: "started",
+    commit: state.commit,
+    lastOpenedAt,
+  };
 }

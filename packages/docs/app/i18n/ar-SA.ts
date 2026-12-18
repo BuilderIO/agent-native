@@ -108,6 +108,11 @@ const arSA = {
       "اضغط ⌘S واختر مجلدًا وأكّد الحفظ. إذا ألغيت العملية فاضغط ⌘S مجددًا. أغلق الملف وافتحه من File → Open للتحقق من الرسم.",
   },
   store: {
+    cliTitle: "خصّص نسختك من {{app}}",
+    cliBody: "ابحث عن {{mod}} لتطبيق {{app}} واطّلع على التغييرات.",
+    cliSetup: "إعداد سطر الأوامر ومهارات الوكيل",
+    cliTerminal: "الطرفية",
+    cliSkills: "مهارات الوكيل",
     modsDescription:
       "ابحث عن التعديلات حسب التطبيق أو المهمة وتعرّف على ما يتغيّر وافتحها في Agent-Native.",
     univerLimit: "لا يدعم هذا الإصدار من Univer استيراد ملفات Excel أو تصديرها.",
@@ -382,6 +387,8 @@ const arSA = {
     openInApp: "فتح في التطبيق",
     openInAgentNative: "فتح في Agent-Native",
     seeAllMods: "عرض كل التعديلات",
+    trademarkNotice:
+      "جميع العلامات التجارية مملوكة لأصحابها. لا تعني القوائم وجود أي ارتباط أو تأييد.",
     seeAll: "عرض الكل",
     featured: "تطبيقات مميزة",
     creative: "أدوات إبداعية",
@@ -391,6 +398,7 @@ const arSA = {
     popularMods: "تعديلات شائعة",
     searchMods: "البحث عن تعديلات",
     viewMod: "عرض التعديل",
+    overview: "نظرة عامة",
     sort: "ترتيب حسب",
     category: "الفئة",
     stars: "نجوم GitHub",
@@ -3101,6 +3109,12 @@ const arSA = {
     },
   },
   nav: {
+    modCli: "واجهة التعديلات والمهارات",
+    modStart: "البدء السريع",
+    modInstall: "استنساخ التطبيقات وتشغيلها",
+    modStack: "البحث عن التعديلات ودمجها",
+    modPublish: "إنشاء التعديلات ونشرها",
+    modReference: "مرجع سطر الأوامر",
     overview: "نظرة عامة",
     coreArchitecture: "البنية الأساسية",
     dataAuthGovernance: "البيانات والمصادقة والحوكمة",

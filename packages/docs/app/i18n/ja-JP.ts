@@ -118,6 +118,11 @@ const jaJP = {
       "⌘S を押し、フォルダを選んで保存します。キャンセルしたら再度 ⌘S を押します。ファイルを閉じ、File → Open で図形を確認します。",
   },
   store: {
+    cliTitle: "{{app}} を自分好みにカスタマイズ",
+    cliBody: "{{app}} 用の {{mod}} を探して、変更内容を確認します。",
+    cliSetup: "CLI とエージェントスキルを設定する",
+    cliTerminal: "ターミナル",
+    cliSkills: "エージェントスキル",
     modsDescription:
       "アプリや作業から Mod を探し、変更内容を確認して Agent-Native で開けます。",
     univerLimit:
@@ -392,6 +397,8 @@ const jaJP = {
     openInApp: "アプリで開く",
     openInAgentNative: "Agent-Native で開く",
     seeAllMods: "すべての Mod を見る",
+    trademarkNotice:
+      "すべての商標は、それぞれの所有者に帰属します。掲載は、提携や推奨を示すものではありません。",
     seeAll: "すべて表示",
     featured: "注目のアプリ",
     creative: "クリエイティブツール",
@@ -401,6 +408,7 @@ const jaJP = {
     popularMods: "人気のMod",
     searchMods: "Modを検索",
     viewMod: "Modを見る",
+    overview: "概要",
     sort: "並べ替え",
     category: "カテゴリ",
     stars: "GitHubスター数",
@@ -3132,6 +3140,12 @@ const jaJP = {
     },
   },
   nav: {
+    modCli: "Mod CLI とスキル",
+    modStart: "クイックスタート",
+    modInstall: "アプリの複製と起動",
+    modStack: "Mod の検索と組み合わせ",
+    modPublish: "Mod の作成と公開",
+    modReference: "CLI リファレンス",
     overview: "概要",
     coreArchitecture: "コアアーキテクチャ",
     dataAuthGovernance: "データ、認証、ガバナンス",

@@ -3,6 +3,32 @@ import type { Mod } from "./store-mods-data";
 
 // Keep the original T3 summary keys so translated locales stay intact.
 const names: Record<Mod["id"], string> = {
+  "clips-copy-chapters": "Copy chapters",
+  "clips-loop-selection": "Loop selection",
+  "design-check-tap-zones": "Check tap zones",
+  "design-stress-text": "Stress text",
+  "immich-compare-details": "Compare details",
+  "immich-rank-sharpness": "Rank sharpness",
+  "posthog-pin-baseline": "Pin baseline",
+  "univer-keep-latest": "Keep latest",
+  "appflowy-agent-mentions": "Mention agents",
+  "comfyui-compare-workflows": "Compare workflows",
+  "comfyui-trace-inputs": "Trace inputs",
+  "excalidraw-select-branch": "Select branch",
+  "excalidraw-tidy-diagram": "Tidy diagram",
+  "gridcraft-compare-sheets": "Compare sheets",
+  "gridcraft-unpivot-columns": "Unpivot columns",
+  "hyperframes-copy-chapters": "Copy chapters",
+  "mailspring-split-inbox": "Split inbox",
+  "memos-carry-unfinished": "Carry unfinished",
+  "memos-split-headings": "Split headings",
+  "openpencil-export-sets": "Export sets",
+  "super-productivity-quick-capture": "Quick capture",
+  "univer-highlight-duplicates": "Highlight duplicates",
+  "univer-quick-pivot": "Quick pivot",
+  "zed-cursor-mode": "Cursor mode",
+  "syncthing-test-ignores": "Test ignores",
+  "code-server-route-comments": "Route comments",
   "simple-sidebar": "Simple Sidebar",
   "mail-priority-inbox": "Priority Inbox",
   "figcraft-classic-tools": "Classic UI",
@@ -126,6 +152,56 @@ const names: Record<Mod["id"], string> = {
   "syncthing-sync-help": "Copy a sync report",
 };
 const summaries: Partial<Record<Mod["id"], string>> = {
+  "clips-copy-chapters":
+    "Preview and copy edited chapters as YouTube timestamps.",
+  "clips-loop-selection":
+    "Replay a selected transcript passage until you press Escape.",
+  "design-check-tap-zones": "Highlight small or overlapping touch targets.",
+  "design-stress-text": "Expand labels by 35% without changing the design.",
+  "immich-compare-details":
+    "Zoom into the same face in two photos at once and pick the better expression.",
+  "immich-rank-sharpness":
+    "See which near-duplicate has the clearest detail before choosing what to keep.",
+  "posthog-pin-baseline":
+    "Pin the numbers on a dashboard and see how much each one changes after a refresh.",
+  "univer-keep-latest":
+    "Keep the newest row for each ID and save older rows for reference.",
+  "appflowy-agent-mentions":
+    "Ask @Claude or @ChatGPT about a note or selected text in a comment.",
+  "comfyui-compare-workflows":
+    "Open Workflow to compare seeds, steps, samplers and links with another JSON file.",
+  "comfyui-trace-inputs":
+    "Right-click a node to select everything that feeds it. Press Esc to clear.",
+  "excalidraw-select-branch":
+    "Move an entire decision branch in one drag without disturbing the rest of the flowchart.",
+  "excalidraw-tidy-diagram":
+    "Turn a tangled flowchart into readable rows while keeping its arrows attached.",
+  "gridcraft-compare-sheets":
+    "Highlight changed, added and removed values across two sheets.",
+  "gridcraft-unpivot-columns":
+    "Turn monthly columns into rows on a new sheet and keep the original intact.",
+  "hyperframes-copy-chapters":
+    "Paste a finished list of chapter titles and timestamps straight into a video description.",
+  "mailspring-split-inbox":
+    "Switch from a crowded inbox to conversations with people while newsletters wait in their own view.",
+  "memos-carry-unfinished":
+    "Start a linked draft with only the unchecked tasks from a memo.",
+  "memos-split-headings":
+    "Review and create a linked memo for each Markdown heading.",
+  "openpencil-export-sets":
+    "Add 1x, 2x and 3x PNGs plus SVG in one click. Export them together as a ZIP.",
+  "super-productivity-quick-capture":
+    "Type a task, date, #project and duration in one line. Press Enter to save.",
+  "univer-highlight-duplicates":
+    "Spot repeated values or rows and copy clean data to a new sheet.",
+  "univer-quick-pivot":
+    "Turn a sales sheet into totals by region and month in one click.",
+  "zed-cursor-mode":
+    "Use Cursor light and dark themes with familiar VS Code and Cursor shortcuts.",
+  "syncthing-test-ignores":
+    "Paste relative paths in Ignore Patterns to see the first matching rule before saving.",
+  "code-server-route-comments":
+    "Turn a // @Claude or // @ChatGPT review note into a targeted edit you can inspect before applying.",
   "mail-priority-inbox": "Show important conversations first.",
   "calendar-conflict-preview": "Check overlaps and try a different time.",
   "mail-split-pane": "Read mail beside your inbox.",
@@ -305,7 +381,7 @@ const summaries: Partial<Record<Mod["id"], string>> = {
   "zen-website-redesign": "Save a type size and contrast setting for one site.",
   "code-server-ask-selection": "Copy selected code and its file name for chat.",
   "code-server-modern-workbench":
-    "Give code more room with a compact toolbar and softer tabs.",
+    "Move the toolbar above the sidebar and press Cmd+K to ask an agent about selected code.",
   "code-server-vertical-tabs":
     "Search open files by editor group in a vertical sidebar.",
   "immich-library-shortcuts":

@@ -372,13 +372,13 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   "code-server": {
     alternative: "Visual Studio Code",
     overview:
-      "Code OSS is a free, open-source alternative to Visual Studio Code for writing software in a full editor. It keeps its own private profile and opens only the project folder you choose.",
+      "VS Code (Open Source) uses code-server to open a local project in a private profile. Edit files, run terminal commands and review Git changes in the same window.",
     features: [
       "Browse project files in a familiar file tree",
       "Run commands in the built-in terminal",
       "Review and commit changes with Git tools",
       "Install extensions from Open VSX",
-      "Copy selections for a local assistant with optional mods",
+      "Review proposed edits from @Claude or @ChatGPT with Route comments",
     ],
   },
   zed: {

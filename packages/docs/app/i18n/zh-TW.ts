@@ -86,6 +86,11 @@ const messages = {
       "按 ⌘S，選擇檔案夾並確認儲存。若取消，請再按 ⌘S。關閉檔案，透過 File → Open 查看剛才的圖形。",
   },
   store: {
+    cliTitle: "打造專屬的 {{app}}",
+    cliBody: "尋找適用於 {{app}} 的 {{mod}}，了解它會帶來哪些變更。",
+    cliSetup: "設定 CLI 與代理技能",
+    cliTerminal: "終端機",
+    cliSkills: "代理技能",
     modsDescription:
       "依應用程式或工作尋找模組，瞭解變更內容並在 Agent-Native 中開啟。",
     univerLimit: "此版本的 Univer 無法匯入或匯出 Excel 檔案。",
@@ -355,6 +360,8 @@ const messages = {
     openInApp: "在應用程式中開啟",
     openInAgentNative: "在 Agent-Native 中開啟",
     seeAllMods: "查看所有模組",
+    trademarkNotice:
+      "所有商標均屬其各自所有者所有。收錄並不表示存在關聯或獲得認可。",
     seeAll: "查看全部",
     featured: "精選應用程式",
     creative: "創作工具",
@@ -364,6 +371,7 @@ const messages = {
     popularMods: "熱門模組",
     searchMods: "搜尋模組",
     viewMod: "查看模組",
+    overview: "概覽",
     sort: "排序方式",
     category: "分類",
     stars: "GitHub 星號",
@@ -3003,6 +3011,12 @@ const messages = {
     },
   },
   nav: {
+    modCli: "模組 CLI 與技能",
+    modStart: "快速入門",
+    modInstall: "複製並啟動應用程式",
+    modStack: "尋找並疊加模組",
+    modPublish: "建立並發布模組",
+    modReference: "CLI 參考",
     overview: "概覽",
     coreArchitecture: "核心架構",
     dataAuthGovernance: "資料、認證與治理",

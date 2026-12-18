@@ -127,6 +127,11 @@ const esES = {
       "Pulsa ⌘S, elige una carpeta y confirma con Guardar. Si cancelas, vuelve a pulsar ⌘S. Cierra el archivo y comprueba el dibujo con File → Open.",
   },
   store: {
+    cliTitle: "Personaliza tu propia versión de {{app}}",
+    cliBody: "Busca {{mod}} para {{app}} y descubre qué cambia.",
+    cliSetup: "Configurar la CLI y las habilidades del agente",
+    cliTerminal: "Terminal",
+    cliSkills: "Habilidades del agente",
     modsDescription:
       "Busca mods por aplicación o tarea, consulta los cambios y ábrelos en Agent-Native.",
     univerLimit:
@@ -406,6 +411,8 @@ const esES = {
     openInApp: "Abrir en la aplicación",
     openInAgentNative: "Abrir en Agent-Native",
     seeAllMods: "Ver todos los mods",
+    trademarkNotice:
+      "Todas las marcas pertenecen a sus respectivos propietarios. Los listados no implican afiliación ni respaldo.",
     seeAll: "Ver todo",
     featured: "Apps destacadas",
     creative: "Herramientas creativas",
@@ -415,6 +422,7 @@ const esES = {
     popularMods: "Mods populares",
     searchMods: "Buscar mods",
     viewMod: "Ver mod",
+    overview: "Resumen",
     sort: "Ordenar por",
     category: "Categoría",
     stars: "Estrellas de GitHub",
@@ -3180,6 +3188,12 @@ const esES = {
     },
   },
   nav: {
+    modCli: "CLI de mods y habilidades",
+    modStart: "Inicio rápido",
+    modInstall: "Clonar y abrir apps",
+    modStack: "Buscar y combinar mods",
+    modPublish: "Crear y publicar mods",
+    modReference: "Referencia de la CLI",
     overview: "Visión general",
     coreArchitecture: "Arquitectura central",
     dataAuthGovernance: "Datos, autenticación y gobernanza",

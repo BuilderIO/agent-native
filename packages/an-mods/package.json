@@ -23,6 +23,6 @@
     "@agent-native/mods": "workspace:*"
   },
   "engines": {
-    "node": ">=24"
+    "node": ">=22.18.0"
   }
 }

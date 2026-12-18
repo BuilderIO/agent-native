@@ -127,6 +127,11 @@ const deDE = {
       "Drücke ⌘S, wähle einen Ordner und bestätige mit Speichern. Nach einem Abbruch drücke erneut ⌘S. Schließe die Datei und prüfe deine Zeichnung über File → Open.",
   },
   store: {
+    cliTitle: "Passe {{app}} an deine Wünsche an",
+    cliBody: "Finde {{mod}} für {{app}} und sieh dir die Änderungen an.",
+    cliSetup: "CLI und Agenten-Skills einrichten",
+    cliTerminal: "Terminal",
+    cliSkills: "Agenten-Skills",
     modsDescription:
       "Finde Mods nach App oder Aufgabe, sieh dir die Änderungen an und öffne die Mods in Agent-Native.",
     univerLimit:
@@ -407,6 +412,8 @@ const deDE = {
     openInApp: "In der App öffnen",
     openInAgentNative: "In Agent-Native öffnen",
     seeAllMods: "Alle Mods ansehen",
+    trademarkNotice:
+      "Alle Marken gehören ihren jeweiligen Inhabern. Einträge bedeuten keine Verbindung zu oder Billigung durch die Markeninhaber.",
     seeAll: "Alle anzeigen",
     featured: "Empfohlene Apps",
     creative: "Kreativtools",
@@ -416,6 +423,7 @@ const deDE = {
     popularMods: "Beliebte Mods",
     searchMods: "Mods suchen",
     viewMod: "Mod ansehen",
+    overview: "Überblick",
     sort: "Sortieren nach",
     category: "Kategorie",
     stars: "GitHub-Sterne",
@@ -3183,6 +3191,12 @@ const deDE = {
     },
   },
   nav: {
+    modCli: "Mod-CLI und Skills",
+    modStart: "Schnellstart",
+    modInstall: "Apps klonen und starten",
+    modStack: "Mods finden und kombinieren",
+    modPublish: "Mods erstellen und veröffentlichen",
+    modReference: "CLI-Referenz",
     overview: "Überblick",
     coreArchitecture: "Kernarchitektur",
     dataAuthGovernance: "Daten, Auth und Governance",

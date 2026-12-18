@@ -18,13 +18,13 @@ import { AdaptWord } from "./home-adapt-word";
 import { Fingerprint } from "./home-fingerprint";
 import { AppPlayer, FeatureRow, LiveFilm } from "./home-media";
 import { DirectRoute, ManualRoute } from "./home-routes";
+import { ModCliSection } from "./mod-cli-section";
 import { apps } from "./store-content";
 import { useDesktopDownloadPath, useStorePath } from "./store-site-flag";
 import { AppIcon } from "./store-tiles";
 
 import "./home.css";
 
-// oracle-change(packages/docs/app/components/store-site/store-demo-playback.test.tsx): the scripted homepage demo it covered is replaced by recorded videos.
 const SOURCE_URL = "https://github.com/BuilderIO/agent-native-desktop";
 const CATALOG = [
   "t3",
@@ -471,6 +471,8 @@ export function StoreHome() {
       <Mods />
       <Spacer />
       <OneAgent />
+      <Spacer />
+      <ModCliSection />
       <Spacer />
       <Closing />
     </div>

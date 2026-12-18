@@ -25,7 +25,7 @@
     "provenance": true
   },
   "scripts": {
-    "build": "tsc6 && node scripts/snapshot.mjs",
+    "build": "tsc6 && node scripts/snapshot.ts",
     "prepack": "pnpm run build",
     "typecheck": "tsc6 --noEmit",
     "test": "node tests/mods.test.mjs",
@@ -37,6 +37,6 @@
     "typescript": "catalog:"
   },
   "engines": {
-    "node": ">=24"
+    "node": ">=22.18.0"
   }
 }
