@@ -5836,7 +5836,6 @@ describe("createAgentKitProtocolAdapter", () => {
         }),
       ],
     });
-    if (!next) throw new Error("Approval did not resume the run");
     await drain(transport.subscribeToRun({ threadId, runId: next.runId }));
     expect(continueTurn).toHaveBeenCalledWith(
       expect.objectContaining({
