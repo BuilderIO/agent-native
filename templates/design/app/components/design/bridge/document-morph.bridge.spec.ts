@@ -1355,7 +1355,9 @@ describe("head style order for an appended :root style", () => {
         );
         // A live node the page rewrote no longer matches the saved source.
         await page.evaluate(() => {
-          for (const node of Array.from(document.head.children)) {
+          for (const node of Array.from(
+            document.head.querySelectorAll("style"),
+          )) {
             node.setAttribute("data-x", "1");
           }
         });

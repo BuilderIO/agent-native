@@ -1251,15 +1251,28 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     );
     // Insert after the previous source node so later CSS keeps winning the cascade.
     var cursor: Node | null = null;
-    // With no live node to anchor on, the top of the head would put new CSS
-    // ahead of every older rule; append instead.
-    var anchored = Array.prototype.some.call(
+    // Nodes after the last one that matches a live node are new at the end of
+    // the head; inserting them after the cursor or at the top would put them
+    // ahead of live rules the source doesn't know, and those would win.
+    var remaining: Record<string, number> = {};
+    Object.keys(present).forEach(function (key) {
+      remaining[key] = (present[key] || []).length;
+    });
+    var lastMatched = -1;
+    Array.prototype.forEach.call(
       next.children,
-      function (node: Element) {
-        return !!present[node.outerHTML];
+      function (node: Element, index: number) {
+        var key = node.outerHTML;
+        if (remaining[key]) {
+          remaining[key] -= 1;
+          lastMatched = index;
+        }
       },
     );
-    Array.prototype.slice.call(next.children).forEach(function (node: Element) {
+    Array.prototype.slice.call(next.children).forEach(function (
+      node: Element,
+      index: number,
+    ) {
       var key = node.outerHTML;
       var match = present[key] && present[key].shift();
       if (match) {
@@ -1280,11 +1293,11 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var inserted = document.importNode(node, true);
       document.head.insertBefore(
         inserted,
-        cursor
-          ? (cursor as Node).nextSibling
-          : anchored
-            ? document.head.firstChild
-            : null,
+        index > lastMatched
+          ? null
+          : cursor
+            ? (cursor as Node).nextSibling
+            : document.head.firstChild,
       );
       cursor = inserted;
     });
