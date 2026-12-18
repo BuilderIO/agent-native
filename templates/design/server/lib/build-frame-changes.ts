@@ -8,6 +8,8 @@ import {
   changeLanded,
   diffFrameAgainstCapture,
   reapplyChange,
+  type AnchoredChange,
+  isAnchored,
   type PendingChange,
 } from "../../shared/pending-changes.js";
 import { getDb, schema } from "../db/index.js";
@@ -66,7 +68,7 @@ function capped(value: string, max: number): string {
   return value.length > max ? value.slice(0, max) : value;
 }
 
-export function describeChange(change: PendingChange): string {
+export function describeChange(change: AnchoredChange): string {
   const carriesMarkup =
     change.property === "add" || change.property === "remove";
   const max = carriesMarkup ? MAX_HTML_LENGTH : MAX_VALUE_LENGTH;
@@ -141,6 +143,7 @@ export async function buildPrompt(
         }),
         ...changes
           .filter((change) => change.frameId === frameId)
+          .filter(isAnchored)
           .map(describeChange),
         "```",
       ]

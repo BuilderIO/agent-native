@@ -1759,6 +1759,7 @@ export default {
       copyOf: "{{route}} のコピー",
       made: "作成日時",
       differs: "ライブとの違い",
+      leftOut: "対象外: ソースの場所なし",
       frames_other: "{{count}} 個のフレーム",
     },
     buildChip: {

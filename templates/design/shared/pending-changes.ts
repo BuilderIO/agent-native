@@ -16,7 +16,8 @@ import { itemAt } from "./item-at.js";
 export interface PendingChange {
   frameId: string;
   nodeId: string;
-  anchor: SourceAnchor;
+  // Absent when neither the element nor any ancestor has a source location: the edit is real but Build can't be pointed at it.
+  anchor?: SourceAnchor;
   property: string;
   before: string;
   after: string;
@@ -25,6 +26,11 @@ export interface PendingChange {
   lookalikes?: number;
   fromData?: boolean;
 }
+
+export type AnchoredChange = PendingChange & { anchor: SourceAnchor };
+
+export const isAnchored = (change: PendingChange): change is AnchoredChange =>
+  change.anchor !== undefined;
 
 export const MAX_CHANGES_PER_BUILD = 200;
 
@@ -104,7 +110,7 @@ export function diffFrameAgainstCapture(
   const changes: PendingChange[] = [];
   const emit = (
     nodeId: string,
-    anchor: SourceAnchor,
+    anchor: SourceAnchor | undefined,
     property: string,
     before: string,
     after: string,
@@ -131,7 +137,6 @@ export function diffFrameAgainstCapture(
     const own = elements.get(id)?.anchor;
     // Shared components (Button, Badge, Input) carry no source anchor of their own; the nearest ancestor's location still tells Build where to look.
     const anchor = own ?? inherited;
-    if (!anchor) return;
     const copies = own ? nodeIdsAtAnchor(capture.elements, own) : [id];
     const copyIndex =
       attribute(current, JUST_THIS_ONE_ATTRIBUTE) === "true" &&
@@ -392,7 +397,9 @@ export function changeLanded(
   elements: Elements,
 ): boolean {
   const root = parseFragment(html);
-  const targets = nodeIdsAtAnchor(elements, change.anchor).flatMap((id) => {
+  const targets = (
+    change.anchor ? nodeIdsAtAnchor(elements, change.anchor) : []
+  ).flatMap((id) => {
     const found = findById(root, id);
     return found ? [found] : [];
   });
@@ -430,6 +437,7 @@ function reinsertAdded(
   const root = parseFragment(html, { sourceCodeLocationInfo: true });
   const inserts: Array<[number, string]> = [];
   let parents = 0;
+  if (!change.anchor) return null;
   for (const [copy, id] of nodeIdsAtAnchor(elements, change.anchor).entries()) {
     const parent = findById(root, id);
     const location = parent?.sourceCodeLocation;
@@ -472,6 +480,7 @@ export function reapplyChange(
   if (change.property === "add") return reinsertAdded(html, change, elements);
   let content = html;
   let applied = false;
+  if (!change.anchor) return null;
   for (const id of nodeIdsAtAnchor(elements, change.anchor)) {
     const target = { selector: selectorFor(id) };
     const intent: EditIntent =

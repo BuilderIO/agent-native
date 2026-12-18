@@ -1773,6 +1773,7 @@ export default {
       copyOf: "Copia de {{route}}",
       made: "Creada",
       differs: "Diferencias con la versión en vivo",
+      leftOut: "Omitido: sin ubicación de origen",
       frames_one: "{{count}} marco",
       frames_many: "{{count}} marcos",
       frames_other: "{{count}} marcos",

@@ -107,6 +107,15 @@ describe("diffFrameAgainstCapture", () => {
     expect(changes[0]?.anchor).toEqual(at(1));
   });
 
+  it("still lists an edit with no anchored ancestor, without an anchor", () => {
+    const changes = diffFrameAgainstCapture(
+      { id: "f1", html: baseline.html.replace(">One<", ">Uno<") },
+      { ...baseline, elements: {} },
+    );
+    expect(summary(changes)).toEqual([["b", "text", "One", "Uno"]]);
+    expect(changes[0]?.anchor).toBeUndefined();
+  });
+
   it("lists a variant switch as one change and undoes it, and ignores an unchanged variant", () => {
     const withVariant = {
       ...baseline,
@@ -244,9 +253,9 @@ describe("copies", () => {
         (c) => c.scope,
       );
     expect(scopeOf(unique)).toEqual(["all-copies"]);
-    expect(scopeOf({ ...cards, elements: { c1: cards.elements.c1 } })).toEqual(
-      [],
-    );
+    expect(scopeOf({ ...cards, elements: { c1: cards.elements.c1 } })).toEqual([
+      "all-copies",
+    ]);
     expect(copiesOf(unique.elements, marked, "c2")).toBeNull();
     expect(copiesOf(cards.elements, marked, "missing")).toBeNull();
     expect(copiesOf(cards.elements, marked, "c2")).toEqual({

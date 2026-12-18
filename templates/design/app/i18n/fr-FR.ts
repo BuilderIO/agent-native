@@ -1778,6 +1778,7 @@ export default {
       copyOf: "Copie de {{route}}",
       made: "Créée",
       differs: "Différences avec la version en direct",
+      leftOut: "Exclu : aucun emplacement source",
       frames_one: "{{count}} cadre",
       frames_many: "{{count}} cadres",
       frames_other: "{{count}} cadres",
