@@ -9,8 +9,16 @@ Execute `npx an-mod` ou use o pacote `npx @agent-native/mods`.
 
 ```bash
 npx an-mod --help
-npx an-mod search "paste table" --json
-npx an-mod skills install --agent claude-code
+npx an-mod find "paste table" --json
+```
+
+Consulte `npx an-mod --help` para verificar o suporte a `search`, `skills install`, `list --apps` e à seleção automática do aplicativo. A versão 0.1.0 não oferece esses recursos nem integração com o Desktop. Use `find`, [instale as habilidades diretamente](/docs/mod-cli/#skills) e execute `add` na cópia de destino.
+
+Se a CLI indicar que seleciona o aplicativo automaticamente e houver apenas uma instalação correspondente, execute estes comandos de qualquer pasta.
+
+```bash
+npx an-mod search "paste table"
+npx an-mod add excalidraw-paste-table --plan
 ```
 
 [início rápido](/docs/mod-cli/)
@@ -23,7 +31,7 @@ npx an-mod skills install --agent claude-code
 | `--json`           | Retorna saída legível por máquina com `protocolVersion` e `state`. Disponível em todos os comandos.                                                                                               |
 | `--repo <target>`  | Escolha um aplicativo instalado ou uma cópia local do Git. Com um ID da loja, `add` usa o aplicativo indicado pelo mod. Se houver várias cópias, informe a pasta pai da cópia da CLI com `--dir`. |
 | `--dir <parent>`   | Substitui `AGENT_NATIVE_APPS_DIR` ou o padrão `~/.agent-native/apps`. Aceito por `install`, `open`, `shortcut` e comandos que aceitam `--repo`.                                                   |
-| `--catalog <file>` | Usa um índice local para `install`, `search`, `info`, `add` ou `update`. Substitui `AGENT_NATIVE_MODS_CATALOG`.                                                                                   |
+| `--catalog <file>` | Usa um índice local para `install`, `find`, `info`, `add` ou `update`. Substitui `AGENT_NATIVE_MODS_CATALOG`.                                                                                     |
 
 ## Aplicativos e descoberta {#apps}
 

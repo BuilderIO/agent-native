@@ -128,13 +128,10 @@ const esES = {
   },
   store: {
     cliTitle: "Personaliza tu propia versión de {{app}}",
-    cliBody:
-      "Instala {{app}} desde el código fuente y añade {{mod}} en una rama de Git aparte.",
+    cliBody: "Busca {{mod}} para {{app}} y descubre qué cambia.",
     cliSetup: "Configurar la CLI y las habilidades del agente",
     cliTerminal: "Terminal",
     cliSkills: "Habilidades del agente",
-    cliDesktopBody:
-      "Busca {{mod}} en la terminal y luego instálalo para {{app}} en Agent-Native Desktop.",
     modsDescription:
       "Busca mods por aplicación o tarea, consulta los cambios y ábrelos en Agent-Native.",
     univerLimit:

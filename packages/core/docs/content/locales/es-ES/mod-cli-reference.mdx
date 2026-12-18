@@ -9,8 +9,16 @@ Ejecuta `npx an-mod` o usa el paquete `npx @agent-native/mods`.
 
 ```bash
 npx an-mod --help
-npx an-mod search "paste table" --json
-npx an-mod skills install --agent claude-code
+npx an-mod find "paste table" --json
+```
+
+Consulta `npx an-mod --help` para comprobar si admite `search`, `skills install`, `list --apps` y la selección automática de aplicación. La versión 0.1.0 carece de estas funciones y de integración con Desktop. Usa `find`, [instala las habilidades directamente](/docs/mod-cli/#skills) y ejecuta `add` en la copia de destino.
+
+Si la CLI indica que selecciona la aplicación automáticamente y solo hay una instalación compatible, puedes ejecutar estos comandos desde cualquier carpeta.
+
+```bash
+npx an-mod search "paste table"
+npx an-mod add excalidraw-paste-table --plan
 ```
 
 [inicio rápido](/docs/mod-cli/)
@@ -23,7 +31,7 @@ npx an-mod skills install --agent claude-code
 | `--json`           | Devuelve salida legible por máquina con `protocolVersion` y `state`. Disponible en todos los comandos.                                                                                                      |
 | `--repo <target>`  | Elige una aplicación instalada o una copia de Git. Con un ID de la tienda, `add` usa la aplicación indicada por el mod. Si hay varias copias, indica la carpeta superior de la copia de la CLI con `--dir`. |
 | `--dir <parent>`   | Sustituye `AGENT_NATIVE_APPS_DIR` o el valor predeterminado `~/.agent-native/apps`. Aceptado por `install`, `open`, `shortcut` y los comandos que aceptan `--repo`.                                         |
-| `--catalog <file>` | Usa un índice local para `install`, `search`, `info`, `add` o `update`. Sustituye `AGENT_NATIVE_MODS_CATALOG`.                                                                                              |
+| `--catalog <file>` | Usa un índice local para `install`, `find`, `info`, `add` o `update`. Sustituye `AGENT_NATIVE_MODS_CATALOG`.                                                                                                |
 
 ## Aplicaciones y descubrimiento {#apps}
 

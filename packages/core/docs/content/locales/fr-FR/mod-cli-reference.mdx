@@ -9,8 +9,16 @@ Exécutez `npx an-mod` ou utilisez le paquet `npx @agent-native/mods`.
 
 ```bash
 npx an-mod --help
-npx an-mod search "paste table" --json
-npx an-mod skills install --agent claude-code
+npx an-mod find "paste table" --json
+```
+
+Consultez `npx an-mod --help` pour vérifier la prise en charge de `search`, `skills install`, `list --apps` et de la sélection automatique de l’application. La version 0.1.0 ne propose ni ces fonctions ni l’intégration avec Desktop. Utilisez `find`, [installez les compétences directement](/docs/mod-cli/#skills) et lancez `add` dans la copie cible.
+
+Si la CLI indique que la sélection de l’application est automatique et qu’une seule installation correspond, lancez ces commandes depuis le dossier de votre choix.
+
+```bash
+npx an-mod search "paste table"
+npx an-mod add excalidraw-paste-table --plan
 ```
 
 [guide de démarrage rapide](/docs/mod-cli/)
@@ -23,7 +31,7 @@ npx an-mod skills install --agent claude-code
 | `--json`           | Renvoie une sortie lisible par machine avec `protocolVersion` et `state`. Disponible sur chaque commande.                                                                                                                               |
 | `--repo <target>`  | Choisissez une application installée ou une copie de travail Git. Avec un ID de la boutique, `add` utilise l’application ciblée par le mod. Si plusieurs copies correspondent, indiquez le dossier parent de la copie CLI avec `--dir`. |
 | `--dir <parent>`   | Remplace `AGENT_NATIVE_APPS_DIR` ou la valeur par défaut `~/.agent-native/apps`. Accepté par `install`, `open`, `shortcut` et les commandes qui acceptent `--repo`.                                                                     |
-| `--catalog <file>` | Utilise un index local pour `install`, `search`, `info`, `add` ou `update`. Remplace `AGENT_NATIVE_MODS_CATALOG`.                                                                                                                       |
+| `--catalog <file>` | Utilise un index local pour `install`, `find`, `info`, `add` ou `update`. Remplace `AGENT_NATIVE_MODS_CATALOG`.                                                                                                                         |
 
 ## Applications et découverte {#apps}
 

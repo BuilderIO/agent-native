@@ -9,8 +9,16 @@ description: "Mod CLI はソース チェックアウト、パッチ スタッ�
 
 ```bash
 npx an-mod --help
-npx an-mod search "paste table" --json
-npx an-mod skills install --agent claude-code
+npx an-mod find "paste table" --json
+```
+
+`npx an-mod --help` で `search`、`skills install`、`list --apps`、アプリの自動選択に対応しているか確認してください。バージョン 0.1.0 ではこれらの機能と Desktop 連携は利用できません。`find` で検索し、[スキルを直接インストール](/docs/mod-cli/#skills)して、対象の作業コピーで `add` を実行します。
+
+CLI がアプリの自動選択に対応し、該当するインストール先が 1 つだけの場合は、どのフォルダーからでも次のコマンドを実行できます。
+
+```bash
+npx an-mod search "paste table"
+npx an-mod add excalidraw-paste-table --plan
 ```
 
 [クイックスタート](/docs/mod-cli/)

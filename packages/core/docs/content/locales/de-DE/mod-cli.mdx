@@ -17,9 +17,12 @@ Starte `npx an-mod` oder nutze das Paket `npx @agent-native/mods`.
 
 Prüfen Sie den [Excalidraw-Quellcode](https://github.com/excalidraw/excalidraw), bevor Sie dessen Skripte ausführen.
 
+Verwenden Sie mit `an-mod` 0.1.0 den Befehl `find` und führen Sie `add` in der gewünschten Arbeitskopie aus. Das Beispiel verwendet den Standardordner.
+
 ```bash
 npx an-mod install excalidraw
-npx an-mod search "paste table"
+npx an-mod find "paste table"
+cd ~/.agent-native/apps/excalidraw
 npx an-mod add excalidraw-paste-table --plan
 ```
 
@@ -30,20 +33,20 @@ npx an-mod add excalidraw-paste-table
 npx an-mod open excalidraw
 ```
 
-Kopieren Sie zwei Zeilen mit Zellen, fügen Sie sie auf der Zeichenfläche ein und wählen Sie **Table**. Bearbeiten Sie eine Zelle, um zu prüfen, ob die Tabelle funktioniert. Um die letzte Änderung rückgängig zu machen, führen Sie `npx an-mod rollback --repo excalidraw` aus.
+Kopieren Sie zwei Zeilen mit Zellen, fügen Sie sie auf der Zeichenfläche ein und wählen Sie **Table**. Bearbeiten Sie eine Zelle, um zu prüfen, ob die Tabelle funktioniert. Um die letzte Änderung rückgängig zu machen, führen Sie `npx an-mod rollback` aus.
 
 ## Richten Sie Agent Skills ein {#skills}
 
-Führe im Projektordner einen dieser Befehle aus, um alle vier Skills für deinen Coding-Agenten zu installieren.
-
-```bash
-npx an-mod skills install
-```
-
-Alternativ kannst du die Skills-CLI direkt verwenden.
+Führen Sie diesen Befehl im Projektordner aus, um alle vier Skills zu installieren.
 
 ```bash
 npx skills add BuilderIO/agent-native --skill an-install an-mod-add an-mod-search an-mod-publish
+```
+
+Wenn `npx an-mod --help` den Befehl `skills install` auflistet, können Sie stattdessen diese Kurzform verwenden.
+
+```bash
+npx an-mod skills install
 ```
 
 Durch die Installation stehen die Skills zur Verfügung. Wenn dein Agent Slash-Befehle unterstützt, probiere die Beispiele einzeln aus. Andernfalls nenne ihm den gewünschten Skill. Überspringe Schritte, die du bereits im Terminal erledigt hast.

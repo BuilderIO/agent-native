@@ -9,8 +9,16 @@ description: "Mod CLI 管理原始碼檢出、修補檔堆疊和審查分支。�
 
 ```bash
 npx an-mod --help
-npx an-mod search "paste table" --json
-npx an-mod skills install --agent claude-code
+npx an-mod find "paste table" --json
+```
+
+執行 `npx an-mod --help`，查看是否支援 `search`、`skills install`、`list --apps` 和自動選擇應用程式。0.1.0 版不支援這些功能及 Desktop 整合。請使用 `find` 搜尋、[直接安裝技能](/docs/mod-cli/#skills)，並在目標工作副本中執行 `add`。
+
+如果 CLI 支援自動選擇應用程式，且只有一個相符的安裝副本，即可在任意資料夾執行下列指令。
+
+```bash
+npx an-mod search "paste table"
+npx an-mod add excalidraw-paste-table --plan
 ```
 
 [快速入門](/docs/mod-cli/)

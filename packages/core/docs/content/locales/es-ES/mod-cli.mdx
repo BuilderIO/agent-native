@@ -17,9 +17,12 @@ Ejecuta `npx an-mod` o usa el paquete `npx @agent-native/mods`.
 
 Revisa el [código fuente de Excalidraw](https://github.com/excalidraw/excalidraw) antes de ejecutar sus scripts.
 
+Con `an-mod` 0.1.0, usa `find` y ejecuta `add` desde la copia de destino. El ejemplo usa la carpeta de instalación predeterminada.
+
 ```bash
 npx an-mod install excalidraw
-npx an-mod search "paste table"
+npx an-mod find "paste table"
+cd ~/.agent-native/apps/excalidraw
 npx an-mod add excalidraw-paste-table --plan
 ```
 
@@ -30,20 +33,20 @@ npx an-mod add excalidraw-paste-table
 npx an-mod open excalidraw
 ```
 
-Copia dos filas de celdas, pégalas en el lienzo y elige **Table**. Edita una celda para comprobar que la tabla funciona. Para deshacer el último cambio, ejecuta `npx an-mod rollback --repo excalidraw`.
+Copia dos filas de celdas, pégalas en el lienzo y elige **Table**. Edita una celda para comprobar que la tabla funciona. Para deshacer el último cambio, ejecuta `npx an-mod rollback`.
 
 ## Configura las habilidades del agente {#skills}
 
-Desde la carpeta del proyecto, ejecuta uno de estos comandos para instalar las cuatro habilidades para tu agente de programación.
-
-```bash
-npx an-mod skills install
-```
-
-También puedes usar la CLI de Skills directamente.
+Ejecuta este comando en la carpeta del proyecto para instalar las cuatro habilidades.
 
 ```bash
 npx skills add BuilderIO/agent-native --skill an-install an-mod-add an-mod-search an-mod-publish
+```
+
+Si `npx an-mod --help` incluye `skills install`, también puedes usar este atajo.
+
+```bash
+npx an-mod skills install
 ```
 
 La instalación deja las habilidades disponibles. Si tu agente admite comandos con barra, prueba los ejemplos de uno en uno. Si no, pídele que use la habilidad por su nombre. Omite los pasos que ya hayas completado en la terminal.

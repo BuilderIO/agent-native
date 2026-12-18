@@ -17,9 +17,12 @@ Mod CLI 让你拥有一份开源应用的个人副本。在本快速入门中，
 
 运行脚本前请先查看 [Excalidraw 源码](https://github.com/excalidraw/excalidraw)。
 
+在 `an-mod` 0.1.0 中，使用 `find` 搜索，并在目标工作副本中运行 `add`。示例使用默认安装目录。
+
 ```bash
 npx an-mod install excalidraw
-npx an-mod search "paste table"
+npx an-mod find "paste table"
+cd ~/.agent-native/apps/excalidraw
 npx an-mod add excalidraw-paste-table --plan
 ```
 
@@ -30,20 +33,20 @@ npx an-mod add excalidraw-paste-table
 npx an-mod open excalidraw
 ```
 
-复制两行单元格，把它们粘贴到画布上并选择**表格**。编辑一个单元格以确认表格可用。要撤销上一次更改，请运行 `npx an-mod rollback --repo excalidraw`。
+复制两行单元格，把它们粘贴到画布上并选择**表格**。编辑一个单元格以确认表格可用。要撤销上一次更改，请运行 `npx an-mod rollback`。
 
 ## 设置 Agent Skills {#skills}
 
-在项目目录中运行以下任一命令，为编程智能体安装全部四项技能。
-
-```bash
-npx an-mod skills install
-```
-
-也可以直接使用 Skills CLI。
+在项目目录中运行以下命令，安装全部四项技能。
 
 ```bash
 npx skills add BuilderIO/agent-native --skill an-install an-mod-add an-mod-search an-mod-publish
+```
+
+如果 `npx an-mod --help` 列出了 `skills install`，也可以使用以下快捷命令。
+
+```bash
+npx an-mod skills install
 ```
 
 安装后即可使用这些技能。如果智能体支持斜杠命令，请逐条尝试以下示例。否则，请告诉智能体要使用的技能名称。跳过已在终端完成的步骤。

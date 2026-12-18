@@ -9,8 +9,16 @@ description: "Mod CLI는 소스 체크아웃, 패치 스택, 검토 브랜치를
 
 ```bash
 npx an-mod --help
-npx an-mod search "paste table" --json
-npx an-mod skills install --agent claude-code
+npx an-mod find "paste table" --json
+```
+
+`npx an-mod --help`에서 `search`, `skills install`, `list --apps` 및 자동 앱 선택 지원 여부를 확인하세요. 0.1.0 버전은 이 기능들과 Desktop 연동을 지원하지 않습니다. `find`로 검색하고 [스킬을 직접 설치](/docs/mod-cli/#skills)한 뒤 대상 작업 폴더에서 `add`를 실행하세요.
+
+CLI가 자동 앱 선택을 지원하고 일치하는 설치본이 하나라면 어느 폴더에서든 다음 명령을 실행할 수 있습니다.
+
+```bash
+npx an-mod search "paste table"
+npx an-mod add excalidraw-paste-table --plan
 ```
 
 [빠른 시작 가이드](/docs/mod-cli/)
@@ -23,7 +31,7 @@ npx an-mod skills install --agent claude-code
 | `--json`           | `protocolVersion`과 `state`를 포함한 기계 판독 가능 출력을 반환합니다. 모든 명령에서 사용할 수 있습니다.                                                            |
 | `--repo <target>`  | 설치된 앱이나 Git 작업 트리를 선택합니다. 스토어 ID를 입력하면 `add`는 모드의 대상 앱을 사용합니다. 여러 사본이 있으면 `--dir`로 CLI 사본의 상위 폴더를 지정하세요. |
 | `--dir <parent>`   | `AGENT_NATIVE_APPS_DIR`나 기본값 `~/.agent-native/apps`를 덮어씁니다. `install`, `open`, `shortcut` 및 `--repo`를 받는 명령이 받습니다.                             |
-| `--catalog <file>` | `install`, `search`, `info`, `add`, `update`용 로컬 인덱스를 사용합니다. `AGENT_NATIVE_MODS_CATALOG`를 덮어씁니다.                                                  |
+| `--catalog <file>` | `install`, `find`, `info`, `add`, `update`용 로컬 인덱스를 사용합니다. `AGENT_NATIVE_MODS_CATALOG`를 덮어씁니다.                                                    |
 
 ## 앱과 검색 {#apps}
 

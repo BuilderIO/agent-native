@@ -87,12 +87,10 @@ const messages = {
   },
   store: {
     cliTitle: "打造專屬的 {{app}}",
-    cliBody: "從原始碼安裝 {{app}}，再於獨立的 Git 分支上加入 {{mod}}。",
+    cliBody: "尋找適用於 {{app}} 的 {{mod}}，了解它會帶來哪些變更。",
     cliSetup: "設定 CLI 與代理技能",
     cliTerminal: "終端機",
     cliSkills: "代理技能",
-    cliDesktopBody:
-      "在終端機中尋找 {{mod}}，然後在 Agent-Native Desktop 中為 {{app}} 安裝它。",
     modsDescription:
       "依應用程式或工作尋找模組，瞭解變更內容並在 Agent-Native 中開啟。",
     univerLimit: "此版本的 Univer 無法匯入或匯出 Excel 檔案。",

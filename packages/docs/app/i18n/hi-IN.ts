@@ -102,12 +102,10 @@ const hiIN = {
   },
   store: {
     cliTitle: "{{app}} को अपने हिसाब से ढालें",
-    cliBody: "सोर्स से {{app}} इंस्टॉल करें और फिर अलग Git ब्रांच पर {{mod}} जोड़ें।",
+    cliBody: "{{app}} के लिए {{mod}} खोजें और देखें कि इससे क्या बदलता है।",
     cliSetup: "CLI और एजेंट स्किल सेट अप करें",
     cliTerminal: "टर्मिनल",
     cliSkills: "एजेंट स्किल",
-    cliDesktopBody:
-      "टर्मिनल में {{mod}} खोजें और फिर Agent-Native Desktop में इसे {{app}} के लिए इंस्टॉल करें।",
     modsDescription:
       "ऐप या काम के हिसाब से मॉड खोजें, बदलाव देखें और उन्हें Agent-Native में खोलें।",
     univerLimit:

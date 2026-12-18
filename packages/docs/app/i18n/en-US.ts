@@ -126,13 +126,10 @@ const enUS = {
   },
   store: {
     cliTitle: "Customize your own {{app}}",
-    cliBody:
-      "Install {{app}} from source, then add {{mod}} on a separate Git branch.",
+    cliBody: "Find {{mod}} for {{app}} and see what it changes.",
     cliSetup: "Set up the CLI and Agent Skills",
     cliTerminal: "Terminal",
     cliSkills: "Agent Skills",
-    cliDesktopBody:
-      "Find {{mod}} in the terminal, then install it for {{app}} in Agent-Native Desktop.",
     modsDescription:
       "Find mods by app or task, see what changes and open them in Agent-Native.",
     univerLimit: "This edition of Univer cannot import or export Excel files.",

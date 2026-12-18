@@ -21,29 +21,17 @@ import { useStorePath } from "./store-site-flag";
 import "./mod-cli-section.css";
 
 const examples = [
-  { repo: "excalidraw", id: "excalidraw-paste-table", source: true },
-  { repo: "code-server", id: "code-server-vertical-tabs", source: false },
-  { repo: "zed", id: "zed-compare-syntax", source: false },
-  { repo: "ghostty", id: "ghostty-natural-language-terminal", source: false },
-  { repo: "opencode", id: "opencode-diff-bookmarks", source: true },
-] satisfies { repo: Mod["app"]; id: Mod["id"]; source: boolean }[];
+  { repo: "excalidraw", id: "excalidraw-paste-table" },
+  { repo: "code-server", id: "code-server-vertical-tabs" },
+  { repo: "zed", id: "zed-compare-syntax" },
+  { repo: "ghostty", id: "ghostty-natural-language-terminal" },
+  { repo: "opencode", id: "opencode-diff-bookmarks" },
+] satisfies { repo: Mod["app"]; id: Mod["id"] }[];
 
 const durations = examples.map(() => 9000);
 
-function commands({ repo, id, source }: (typeof examples)[number]) {
-  if (!source)
-    return [
-      `npx an-mod search "${modName(id)}" --repo ${repo}`,
-      `npx an-mod info ${id}`,
-    ];
-  return [
-    `npx an-mod install ${repo}`,
-    `npx an-mod add ${id}`,
-    repo === "excalidraw"
-      ? `npx an-mod open ${repo}`
-      : `npx an-mod status --repo ${repo}`,
-  ];
-}
+const installer = "npx skills add BuilderIO/agent-native";
+const skillOption = "--skill an-mod-search";
 
 function CopySnippet({
   value,
@@ -86,8 +74,7 @@ export function ModCliSection() {
     reducedStep: 0,
     restartKey: copies,
   });
-  const slides = examples.map((example) => {
-    const { repo, id, source } = example;
+  const slides = examples.map(({ repo, id }) => {
     const app = repo === "code-server" ? "VS Code" : appName(repo);
     const context = {
       app: repo === "code-server" ? "VS Code (Open Source)" : app,
@@ -97,14 +84,13 @@ export function ModCliSection() {
       app,
       repo,
       title: t("store.cliTitle", { app }),
-      body: source
-        ? t("store.cliBody", context)
-        : t("store.cliDesktopBody", context),
-      skill: source ? `/an-mod-add ${id}` : `/an-mod-search ${modName(id)}`,
-      lines: commands(example),
+      body: t("store.cliBody", context),
+      skill: `/an-mod-search ${modName(id).toLowerCase()}`,
     };
   });
   const pause = () => setCopies((count) => count + 1);
+  const commandStyle =
+    "text-start font-[family-name:var(--b-font-mono)] text-[12px] leading-relaxed [overflow-wrap:anywhere] sm:text-sm";
   const label =
     "m-0 flex items-center gap-2 text-sm font-medium text-[var(--b-text-secondary)]";
 
@@ -174,7 +160,7 @@ export function ModCliSection() {
           </Link>
         </div>
         <div className="mod-cli-layers mod-cli-deck">
-          {slides.map(({ repo, lines, skill }, index) => (
+          {slides.map(({ repo, skill }, index) => (
             <div
               key={repo}
               aria-hidden={index !== step}
@@ -189,38 +175,20 @@ export function ModCliSection() {
                   </h3>
                   <CopySnippet
                     label={t("common.copyCode")}
-                    value={lines.join("\n")}
+                    value={`${installer} ${skillOption}`}
                     pause={pause}
                   />
                 </div>
-                <div
-                  dir="ltr"
-                  className="grid text-start font-[family-name:var(--b-font-mono)] text-[12px] leading-relaxed sm:text-sm"
-                >
-                  {lines.map((line) => (
-                    <code
-                      key={line}
-                      className="mb-2 flex gap-2 sm:gap-3 font-[inherit] [overflow-wrap:anywhere] last:mb-0"
-                    >
-                      <span
-                        className="select-none text-[var(--b-text-link)]"
-                        aria-hidden
-                      >
-                        $
-                      </span>
-                      <span>
-                        {line.split(/(?<= )(?=--)/).map((part) => (
-                          <span
-                            className="inline-block whitespace-pre-wrap"
-                            key={part}
-                          >
-                            {part}
-                          </span>
-                        ))}
-                      </span>
-                    </code>
-                  ))}
-                </div>
+                <code dir="ltr" className={commandStyle}>
+                  <span
+                    aria-hidden
+                    className="select-none text-[var(--b-text-link)]"
+                  >
+                    ${" "}
+                  </span>
+                  {installer}{" "}
+                  <span className="whitespace-nowrap">{skillOption}</span>
+                </code>
               </div>
               <div className="mod-cli-example flex flex-col gap-3 border-t border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] px-4 pt-4 pb-6 sm:px-7">
                 <div className="flex items-center justify-between">
@@ -234,10 +202,7 @@ export function ModCliSection() {
                     pause={pause}
                   />
                 </div>
-                <code
-                  dir="ltr"
-                  className="text-start font-[family-name:var(--b-font-mono)] text-[12px] leading-relaxed [overflow-wrap:anywhere] sm:text-sm"
-                >
+                <code dir="ltr" className={commandStyle}>
                   {skill}
                 </code>
               </div>

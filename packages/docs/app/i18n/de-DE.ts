@@ -128,13 +128,10 @@ const deDE = {
   },
   store: {
     cliTitle: "Passe {{app}} an deine Wünsche an",
-    cliBody:
-      "Installiere {{app}} aus dem Quellcode und füge {{mod}} auf einem eigenen Git-Branch hinzu.",
+    cliBody: "Finde {{mod}} für {{app}} und sieh dir die Änderungen an.",
     cliSetup: "CLI und Agenten-Skills einrichten",
     cliTerminal: "Terminal",
     cliSkills: "Agenten-Skills",
-    cliDesktopBody:
-      "Suche im Terminal nach {{mod}} und installiere die Mod für {{app}} in Agent-Native Desktop.",
     modsDescription:
       "Finde Mods nach App oder Aufgabe, sieh dir die Änderungen an und öffne die Mods in Agent-Native.",
     univerLimit:

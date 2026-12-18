@@ -17,9 +17,12 @@ Node.js 24 या इसके बाद का वर्शन इस्ते�
 
 इसके स्क्रिप्ट चलाने से पहले [Excalidraw स्रोत](https://github.com/excalidraw/excalidraw) की समीक्षा करें।
 
+`an-mod` 0.1.0 में `find` से खोजें और लक्षित चेकआउट में `add` चलाएँ। इस उदाहरण में डिफ़ॉल्ट इंस्टॉलेशन फ़ोल्डर का इस्तेमाल किया गया है।
+
 ```bash
 npx an-mod install excalidraw
-npx an-mod search "paste table"
+npx an-mod find "paste table"
+cd ~/.agent-native/apps/excalidraw
 npx an-mod add excalidraw-paste-table --plan
 ```
 
@@ -30,20 +33,20 @@ npx an-mod add excalidraw-paste-table
 npx an-mod open excalidraw
 ```
 
-सेल की दो पंक्तियाँ कॉपी करें और उन्हें कैनवास पर चिपकाएँ और **Table** चुनें। तालिका के काम करने की जाँच के लिए किसी सेल को संपादित करें। अंतिम परिवर्तन को वापस करने के लिए `npx an-mod rollback --repo excalidraw` चलाएँ।
+सेल की दो पंक्तियाँ कॉपी करें और उन्हें कैनवास पर चिपकाएँ और **Table** चुनें। तालिका के काम करने की जाँच के लिए किसी सेल को संपादित करें। अंतिम परिवर्तन को वापस करने के लिए `npx an-mod rollback` चलाएँ।
 
 ## एजेंट स्किल सेट अप करें {#skills}
 
-अपने कोडिंग एजेंट के लिए चारों स्किल इंस्टॉल करने के लिए प्रोजेक्ट फ़ोल्डर में इनमें से कोई एक कमांड चलाएँ।
-
-```bash
-npx an-mod skills install
-```
-
-आप सीधे Skills CLI का भी इस्तेमाल कर सकते हैं।
+चारों स्किल इंस्टॉल करने के लिए प्रोजेक्ट फ़ोल्डर में यह कमांड चलाएँ।
 
 ```bash
 npx skills add BuilderIO/agent-native --skill an-install an-mod-add an-mod-search an-mod-publish
+```
+
+अगर `npx an-mod --help` में `skills install` दिखता है, तो आप इस शॉर्टकट का भी इस्तेमाल कर सकते हैं।
+
+```bash
+npx an-mod skills install
 ```
 
 इंस्टॉल करने पर स्किल उपलब्ध हो जाती हैं। अगर आपका एजेंट स्लैश कमांड का समर्थन करता है, तो एक बार में एक उदाहरण आज़माएँ। वरना एजेंट को स्किल का नाम बताकर उसका इस्तेमाल करने को कहें। टर्मिनल में पूरे कर चुके चरण छोड़ दें।

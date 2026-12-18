@@ -9,8 +9,16 @@ Starte `npx an-mod` oder nutze das Paket `npx @agent-native/mods`.
 
 ```bash
 npx an-mod --help
-npx an-mod search "paste table" --json
-npx an-mod skills install --agent claude-code
+npx an-mod find "paste table" --json
+```
+
+Prüfen Sie mit `npx an-mod --help`, ob `search`, `skills install`, `list --apps` und die automatische App-Auswahl verfügbar sind. Version 0.1.0 bietet diese Funktionen und die Desktop-Integration noch nicht. Verwenden Sie `find`, [installieren Sie die Skills direkt](/docs/mod-cli/#skills) und führen Sie `add` in der Zielkopie aus.
+
+Wenn die CLI die automatische App-Auswahl unterstützt und genau eine Installation passt, funktionieren diese Befehle in jedem Ordner.
+
+```bash
+npx an-mod search "paste table"
+npx an-mod add excalidraw-paste-table --plan
 ```
 
 [Schnellstart](/docs/mod-cli/)
@@ -23,7 +31,7 @@ npx an-mod skills install --agent claude-code
 | `--json`           | Gibt maschinenlesbare Ausgabe mit `protocolVersion` und `state` zurück. Verfügbar für jeden Befehl.                                                                                                 |
 | `--repo <target>`  | Wähle eine installierte App oder eine Git-Arbeitskopie. Bei einer Store-ID verwendet `add` die Ziel-App des Mods. Gib bei mehreren Treffern mit `--dir` den übergeordneten Ordner der CLI-Kopie an. |
 | `--dir <parent>`   | Überschreibt `AGENT_NATIVE_APPS_DIR` oder das Standardverzeichnis `~/.agent-native/apps`. Akzeptiert von `install`, `open`, `shortcut` und Befehlen, die `--repo` akzeptieren.                      |
-| `--catalog <file>` | Verwendet einen lokalen Index für `install`, `search`, `info`, `add` oder `update`. Überschreibt `AGENT_NATIVE_MODS_CATALOG`.                                                                       |
+| `--catalog <file>` | Verwendet einen lokalen Index für `install`, `find`, `info`, `add` oder `update`. Überschreibt `AGENT_NATIVE_MODS_CATALOG`.                                                                         |
 
 ## Apps und Discovery {#apps}
 

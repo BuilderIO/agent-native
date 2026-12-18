@@ -9,8 +9,16 @@ description: "تدير واجهة سطر الأوامر للMods عمليات ا
 
 ```bash
 npx an-mod --help
-npx an-mod search "paste table" --json
-npx an-mod skills install --agent claude-code
+npx an-mod find "paste table" --json
+```
+
+تحقّق عبر `npx an-mod --help` من دعم `search` و`skills install` و`list --apps` والاختيار التلقائي للتطبيق. لا يدعم الإصدار 0.1.0 هذه الميزات أو التكامل مع Desktop. استخدم `find` و[ثبّت المهارات مباشرةً](/docs/mod-cli/#skills) وشغّل `add` في نسخة العمل المستهدفة.
+
+إذا كانت الأداة تدعم الاختيار التلقائي للتطبيق وكان هناك تثبيت واحد مطابق، يمكنك تشغيل هذه الأوامر من أي مجلد.
+
+```bash
+npx an-mod search "paste table"
+npx an-mod add excalidraw-paste-table --plan
 ```
 
 [الدليل السريع](/docs/mod-cli/)

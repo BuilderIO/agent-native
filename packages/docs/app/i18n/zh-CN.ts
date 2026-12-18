@@ -89,12 +89,10 @@ const zhCN = {
   },
   store: {
     cliTitle: "定制你的专属 {{app}}",
-    cliBody: "从源码安装 {{app}}，然后在单独的 Git 分支上添加 {{mod}}。",
+    cliBody: "查找适用于 {{app}} 的 {{mod}}，了解它会带来哪些变化。",
     cliSetup: "设置 CLI 和智能体技能",
     cliTerminal: "终端",
     cliSkills: "智能体技能",
-    cliDesktopBody:
-      "在终端中查找 {{mod}}，然后在 Agent-Native Desktop 中为 {{app}} 安装它。",
     modsDescription:
       "按应用或任务查找模组，了解具体变化并在 Agent-Native 中打开。",
     univerLimit: "此版本的 Univer 无法导入或导出 Excel 文件。",

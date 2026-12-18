@@ -17,9 +17,12 @@ description: "تمنحك واجهة سطر الأوامر للMods نسخة مح
 
 راجع [مصدر Excalidraw](https://github.com/excalidraw/excalidraw) قبل تشغيل نصوصه البرمجية.
 
+في `an-mod` 0.1.0، استخدم `find` للبحث وشغّل `add` من نسخة العمل المستهدفة. يفترض المثال استخدام مجلد التثبيت الافتراضي.
+
 ```bash
 npx an-mod install excalidraw
-npx an-mod search "paste table"
+npx an-mod find "paste table"
+cd ~/.agent-native/apps/excalidraw
 npx an-mod add excalidraw-paste-table --plan
 ```
 
@@ -30,20 +33,20 @@ npx an-mod add excalidraw-paste-table
 npx an-mod open excalidraw
 ```
 
-انسخ صفي خلايا والصقهما على لوحة الرسم واختر **Table**. حرر خلية للتحقق من عمل الجدول. للتراجع عن آخر تغيير شغل `npx an-mod rollback --repo excalidraw`.
+انسخ صفي خلايا والصقهما على لوحة الرسم واختر **Table**. حرر خلية للتحقق من عمل الجدول. للتراجع عن آخر تغيير شغل `npx an-mod rollback`.
 
 ## إعداد مهارات الوكيل {#skills}
 
-شغّل أحد الأمرين التاليين من مجلد المشروع لتثبيت المهارات الأربع لوكيل البرمجة.
-
-```bash
-npx an-mod skills install
-```
-
-يمكنك أيضًا استخدام Skills CLI مباشرةً.
+شغّل هذا الأمر من مجلد المشروع لتثبيت المهارات الأربع.
 
 ```bash
 npx skills add BuilderIO/agent-native --skill an-install an-mod-add an-mod-search an-mod-publish
+```
+
+إذا ظهر `skills install` في ناتج `npx an-mod --help`، يمكنك استخدام هذا الاختصار بدلًا من ذلك.
+
+```bash
+npx an-mod skills install
 ```
 
 يتيح التثبيت استخدام المهارات. إذا كان الوكيل يدعم أوامر الشرطة المائلة، فجرّب كل مثال على حدة. وإلا فاطلب منه استخدام المهارة بالاسم. تخطَّ الخطوات التي أكملتها في الطرفية.

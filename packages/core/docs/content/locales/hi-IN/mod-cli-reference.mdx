@@ -9,8 +9,16 @@ description: "मॉड CLI स्रोत चेकआउट, पैच स्
 
 ```bash
 npx an-mod --help
-npx an-mod search "paste table" --json
-npx an-mod skills install --agent claude-code
+npx an-mod find "paste table" --json
+```
+
+`npx an-mod --help` में देखें कि `search`, `skills install`, `list --apps` और अपने आप ऐप चुनने की सुविधा उपलब्ध हैं या नहीं। संस्करण 0.1.0 में ये सुविधाएँ और Desktop इंटीग्रेशन उपलब्ध नहीं हैं। `find` से खोजें, [स्किल सीधे इंस्टॉल करें](/docs/mod-cli/#skills) और लक्षित चेकआउट में `add` चलाएँ।
+
+अगर CLI अपने आप ऐप चुन सकता है और सिर्फ़ एक इंस्टॉलेशन मेल खाता है, तो ये कमांड किसी भी फ़ोल्डर से चला सकते हैं।
+
+```bash
+npx an-mod search "paste table"
+npx an-mod add excalidraw-paste-table --plan
 ```
 
 [त्वरित शुरुआत](/docs/mod-cli/)
@@ -23,7 +31,7 @@ npx an-mod skills install --agent claude-code
 | `--json`           | `protocolVersion` और `state` के साथ मशीन-पठनीय आउटपुट लौटाएँ। प्रत्येक कमांड पर उपलब्ध है।                                                                        |
 | `--repo <target>`  | इंस्टॉल किया गया ऐप या Git चेकआउट चुनें। स्टोर ID देने पर `add` मॉड का लक्षित ऐप चुनता है। कई कॉपी मिलने पर `--dir` से CLI कॉपी का पैरेंट फ़ोल्डर चुनें।          |
 | `--dir <parent>`   | `AGENT_NATIVE_APPS_DIR` या डिफ़ॉल्ट `~/.agent-native/apps` को अधिलेखित करें। `install`, `open`, `shortcut` और `--repo` स्वीकार करने वाले कमांड द्वारा स्वीकृत है। |
-| `--catalog <file>` | `install`, `search`, `info`, `add` या `update` के लिए स्थानीय सूचकांक का उपयोग करें। `AGENT_NATIVE_MODS_CATALOG` को अधिलेखित करता है।                             |
+| `--catalog <file>` | `install`, `find`, `info`, `add` या `update` के लिए स्थानीय सूचकांक का उपयोग करें। `AGENT_NATIVE_MODS_CATALOG` को अधिलेखित करता है।                               |
 
 ## ऐप और खोज {#apps}
 

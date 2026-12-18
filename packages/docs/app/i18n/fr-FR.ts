@@ -130,13 +130,10 @@ const frFR = {
   },
   store: {
     cliTitle: "Personnalisez {{app}} à votre façon",
-    cliBody:
-      "Installez {{app}} à partir du code source, puis ajoutez {{mod}} sur une branche Git distincte.",
+    cliBody: "Trouvez {{mod}} pour {{app}} et découvrez ce qui change.",
     cliSetup: "Configurer la CLI et les compétences de l’agent",
     cliTerminal: "Terminal",
     cliSkills: "Compétences de l’agent",
-    cliDesktopBody:
-      "Recherchez {{mod}} dans le terminal, puis installez ce mod pour {{app}} dans Agent-Native Desktop.",
     modsDescription:
       "Cherche des mods par application ou par tâche, découvre les changements et ouvre-les dans Agent-Native.",
     univerLimit:

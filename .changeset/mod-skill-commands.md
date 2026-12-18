@@ -1,5 +1,6 @@
 ---
 "@agent-native/core": patch
+"@agent-native/mods": patch
 ---
 
-Show how to install and use Mod CLI skills, search the Store and add a mod to its matching app.
+Install Mod skills directly from GitHub and use commands supported by the installed CLI, including version 0.1.0.

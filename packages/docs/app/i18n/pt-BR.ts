@@ -127,13 +127,10 @@ const ptBR = {
   },
   store: {
     cliTitle: "Personalize sua versão do {{app}}",
-    cliBody:
-      "Instale o {{app}} a partir do código-fonte e adicione {{mod}} em uma branch separada do Git.",
+    cliBody: "Encontre {{mod}} para {{app}} e veja o que muda.",
     cliSetup: "Configurar a CLI e as habilidades do agente",
     cliTerminal: "Terminal",
     cliSkills: "Habilidades do agente",
-    cliDesktopBody:
-      "Encontre {{mod}} no terminal e instale o mod para {{app}} no Agent-Native Desktop.",
     modsDescription:
       "Encontre mods por app ou tarefa, veja o que muda e abra os mods no Agent-Native.",
     univerLimit:

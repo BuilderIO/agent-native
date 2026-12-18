@@ -119,13 +119,10 @@ const jaJP = {
   },
   store: {
     cliTitle: "{{app}} を自分好みにカスタマイズ",
-    cliBody:
-      "ソースから {{app}} をインストールし、別の Git ブランチに {{mod}} を追加します。",
+    cliBody: "{{app}} 用の {{mod}} を探して、変更内容を確認します。",
     cliSetup: "CLI とエージェントスキルを設定する",
     cliTerminal: "ターミナル",
     cliSkills: "エージェントスキル",
-    cliDesktopBody:
-      "ターミナルで {{mod}} を探し、Agent-Native Desktop で {{app}} にインストールします。",
     modsDescription:
       "アプリや作業から Mod を探し、変更内容を確認して Agent-Native で開けます。",
     univerLimit:

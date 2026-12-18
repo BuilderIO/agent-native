@@ -109,13 +109,10 @@ const arSA = {
   },
   store: {
     cliTitle: "خصّص نسختك من {{app}}",
-    cliBody:
-      "ثبّت {{app}} من الشيفرة المصدرية، ثم أضف {{mod}} على فرع Git منفصل.",
+    cliBody: "ابحث عن {{mod}} لتطبيق {{app}} واطّلع على التغييرات.",
     cliSetup: "إعداد سطر الأوامر ومهارات الوكيل",
     cliTerminal: "الطرفية",
     cliSkills: "مهارات الوكيل",
-    cliDesktopBody:
-      "ابحث عن {{mod}} في الطرفية ثم ثبّته لتطبيق {{app}} في Agent-Native Desktop.",
     modsDescription:
       "ابحث عن التعديلات حسب التطبيق أو المهمة وتعرّف على ما يتغيّر وافتحها في Agent-Native.",
     univerLimit: "لا يدعم هذا الإصدار من Univer استيراد ملفات Excel أو تصديرها.",

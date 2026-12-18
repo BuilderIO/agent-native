@@ -119,13 +119,10 @@ const koKR = {
   },
   store: {
     cliTitle: "나만의 {{app}} 만들기",
-    cliBody:
-      "소스에서 {{app}} 앱을 설치하고 별도의 Git 브랜치에 {{mod}} 모드를 추가하세요.",
+    cliBody: "{{app}}용 {{mod}} 모드를 찾아 변경 사항을 확인하세요.",
     cliSetup: "CLI 및 에이전트 스킬 설정",
     cliTerminal: "터미널",
     cliSkills: "에이전트 스킬",
-    cliDesktopBody:
-      "터미널에서 {{mod}}을 찾아 Agent-Native Desktop에서 {{app}}에 설치하세요.",
     modsDescription:
       "앱이나 작업별로 모드를 찾아 변경 사항을 확인하고 Agent-Native에서 여세요.",
     univerLimit:
