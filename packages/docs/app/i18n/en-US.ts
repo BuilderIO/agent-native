@@ -3458,9 +3458,9 @@ type PluralKey =
 /** Locales supply only the plural categories their language uses. */
 export type PluralLocaleMessages = Omit<typeof enUS, "siteContent"> & {
   siteContent: {
-    [
-      K in keyof typeof enUS.siteContent as K extends PluralKey ? never : K
-    ]: (typeof enUS.siteContent)[K];
+    [K in keyof typeof enUS.siteContent as K extends PluralKey
+      ? never
+      : K]: (typeof enUS.siteContent)[K];
   } & Record<PluralKey, string>;
 };
 
