@@ -350,7 +350,8 @@ async function logFusionRun(
       const readable =
         typeof step.result === "object" &&
         step.result !== null &&
-        !Array.isArray(step.result);
+        !Array.isArray(step.result) &&
+        Object.keys(step.result).length > 0;
       const result = (readable ? step.result : {}) as Record<string, unknown>;
       const knownId = str(result.tool_use_id) ?? str(result.id);
       // Same pairing as the Fusion feed: no id (or one never started) finishes the oldest open call.

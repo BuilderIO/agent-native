@@ -174,6 +174,7 @@ describe("runFusionAgent", () => {
   it.each([
     ["a non-boolean error flag", { is_error: "yes" }],
     ["no result", null],
+    ["an empty result", {}],
   ])("marks the files unknown for an edit with %s", async (_, result) => {
     sendWithSteps([
       {
