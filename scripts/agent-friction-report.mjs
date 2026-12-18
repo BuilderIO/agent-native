@@ -725,7 +725,7 @@ const DESIGN_FEEDBACK_REGEX_CASES = [
 // Complaints only: a request that names a style ("add a purple gradient",
 // "use the default fonts") is not friction.
 const GENERIC_VISUAL_DESIGN_RE =
-  /\bai[- ]?slop\b|\b(?:looks?|feels?|looking)\s+(?:so\s+|too\s+|really\s+|very\s+|pretty\s+|kind of\s+)?(?:generic|bland|boring|templated|cookie[- ]cutter|ai[- ]generated)\b|\b(?:ui|design|styling|visuals?|palette|colou?rs?|theme|layout|page|screen|app|dashboard)\s+(?:is|are|looks?|feels?)\s+(?:so\s+|too\s+|really\s+|very\s+|pretty\s+)?(?:generic|bland|boring|templated|cookie[- ]cutter)\b|\blooks? like (?:every|any) other (?:app|site|saas|dashboard|ai)\b|\b(?:still|stuck (?:on|with))\s+(?:the\s+)?(?:inter\b|default (?:gr[ae]y|fonts?|palette|theme|shadcn)|gr[ae]y (?:palette|theme|placeholder))|\b(?:no more\s+|not another\s+|stop (?:using |with )?(?:the |a )?)purple gradients?\b|\bpurple gradients? again\b/i;
+  /\bai[- ]?slop\b|\b(?:looks?|feels?|looking)\s+(?:so\s+|too\s+|really\s+|very\s+|pretty\s+|kind of\s+)?(?:generic|bland|boring|templated|cookie[- ]cutter|ai[- ]generated)\b|\b(?:ui|design|styling|visuals?|look|palette|colou?rs?|theme|layout|page|screen|app|dashboard|landing page)\s+(?:is|are|looks?|feels?)\s+(?:still\s+)?(?:so\s+|too\s+|really\s+|very\s+|pretty\s+)?(?:generic|bland|boring|templated|cookie[- ]cutter)\b|\blooks? like (?:every|any) other (?:app|site|saas|dashboard|ai)\b|\blooks? like (?:a |an )?(?:generic |stock |default )?(?:template|ai (?:made|built|generated) it|it was ai[- ]generated)\b|\b(?:generic|bland|templated|cookie[- ]cutter)[- ]looking\b|\b(?:still|stuck (?:on|with))\s+(?:the\s+)?(?:inter\b|default (?:gr[ae]y|fonts?|palette|theme|shadcn)|gr[ae]y (?:palette|theme|placeholder))|\b(?:no more\s+|not another\s+|stop (?:using |with )?(?:the |a )?)purple gradients?\b|\bpurple gradients? again\b/i;
 
 const GENERIC_VISUAL_DESIGN_REGEX_CASES = [
   [true, "This looks so generic."],
@@ -735,6 +735,12 @@ const GENERIC_VISUAL_DESIGN_REGEX_CASES = [
   [true, "The palette is so bland."],
   [true, "Not another purple gradient."],
   [true, "Looks like every other SaaS dashboard."],
+  [true, "The UI is too generic."],
+  [true, "The design is still bland."],
+  [true, "Very generic-looking dashboard."],
+  [true, "It looks like a template."],
+  [true, "The landing page looks AI-generated."],
+  [true, "This looks like AI made it."],
   [false, "Add a purple gradient to the hero."],
   [false, "Add another purple gradient to the footer."],
   [false, "Use the default fonts."],
@@ -742,6 +748,8 @@ const GENERIC_VISUAL_DESIGN_REGEX_CASES = [
   [false, "The return type is so generic it hides bugs."],
   [false, "Build a generic SaaS dashboard for invoices."],
   [false, "Add generic error handling."],
+  [false, "Use the dashboard template as a starting point."],
+  [false, "Generic types are too generic here."],
 ];
 
 const PROMO_ARTWORK_READABILITY_RE =
