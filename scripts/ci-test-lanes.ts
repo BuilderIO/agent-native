@@ -497,7 +497,16 @@ function listCoreSrcTests(coreDir: string): string[] {
 }
 
 function readCoreFastTestFiles(since?: string): string[] {
-  const args = ["--filter", CORE, "exec", "vitest", "list", "--dir", "src"];
+  const args = [
+    "--loglevel=error",
+    "--filter",
+    CORE,
+    "exec",
+    "vitest",
+    "list",
+    "--dir",
+    "src",
+  ];
   if (since) args.push("--changed", since);
   args.push("--filesOnly", "--json", "--passWithNoTests");
   for (const exclude of FAST_TEST_EXCLUDES) {
