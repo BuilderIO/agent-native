@@ -11,13 +11,20 @@ export const modsHub = {
   description: enUS.store.installBody,
 };
 
-// Old Desktop shares can include an app filter, search or selected mod.
-// Keep those on the existing browser until a more specific page exists.
+// Old Desktop shares still select individual mods in the Store browser.
 export function storeSharePath(url: URL) {
   const params = url.searchParams;
-  if (params.get("tab") !== "mods") return;
-  if (params.has("app") || params.has("mod") || params.has("q")) return;
-  return sitePathForLocale(modsHub.path, routeLocaleFromPathname(url.pathname));
+  if (params.get("tab") !== "mods" || params.has("mod")) return;
+  const hub = sitePathForLocale(
+    modsHub.path,
+    routeLocaleFromPathname(url.pathname),
+  );
+  const filters = new URLSearchParams();
+  for (const key of ["app", "q"]) {
+    const value = params.get(key);
+    if (value !== null) filters.set(key, value);
+  }
+  return filters.size ? hub + "?" + filters : hub;
 }
 
 export function storeAppPage(app: App, copy = enUS.store) {

@@ -200,12 +200,14 @@ it("consolidates the old Mods tab without losing an app, query or selection", ()
     "/fr-fr/apps/mods/",
   );
   expect(share("/apps/?tab=apps")).toBeUndefined();
-  for (const filter of [
-    "app=t3",
-    "q=sidebar",
-    "mod=simple-sidebar",
-    "mod=unknown",
-  ]) {
+  // oracle-change: filtered Desktop shares now land on the Mods hub with their filters intact.
+  expect(share("/apps/?tab=mods&app=t3")).toBe("/apps/mods/?app=t3");
+  expect(share("/apps/?tab=mods&q=sidebar")).toBe("/apps/mods/?q=sidebar");
+  expect(
+    share("/fr-fr/apps/?tab=mods&app=figcraft&q=a%26b+%23&install=true"),
+  ).toBe("/fr-fr/apps/mods/?app=figcraft&q=a%26b+%23");
+  expect(share("/apps/?tab=apps&category=media&q=photo")).toBeUndefined();
+  for (const filter of ["mod=simple-sidebar", "mod=unknown"]) {
     expect(share("/apps/?tab=mods&" + filter)).toBeUndefined();
   }
 });
