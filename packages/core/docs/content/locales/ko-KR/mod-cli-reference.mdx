@@ -9,20 +9,21 @@ description: "Mod CLI는 소스 체크아웃, 패치 스택, 검토 브랜치를
 
 ```bash
 npx an-mod --help
-npx an-mod find "paste table" --repo excalidraw --json
+npx an-mod search "paste table" --json
+npx an-mod skills install --agent claude-code
 ```
 
 [빠른 시작 가이드](/docs/mod-cli/)
 
 ## 공통 플래그 {#flags}
 
-| 플래그             | 의미                                                                                                                                                             |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--help`           | 명령 목록을 표시합니다. `help`를 실행하거나 명령을 생략해도 같습니다.                                                                                            |
-| `--json`           | `protocolVersion`과 `state`를 포함한 기계 판독 가능 출력을 반환합니다. 모든 명령에서 사용할 수 있습니다.                                                         |
-| `--repo <target>`  | 설치된 앱이나 Git 경로를 선택합니다. `find`, 스택 명령, `init`, `diff`가 받습니다. 대상이 없으면 검색은 카탈로그를 다루고 Git 작업은 현재 체크아웃을 사용합니다. |
-| `--dir <parent>`   | `AGENT_NATIVE_APPS_DIR`나 기본값 `~/.agent-native/apps`를 덮어씁니다. `install`, `open`, `shortcut` 및 `--repo`를 받는 명령이 받습니다.                          |
-| `--catalog <file>` | `install`, `find`, `info`, `add`, `update`용 로컬 인덱스를 사용합니다. `AGENT_NATIVE_MODS_CATALOG`를 덮어씁니다.                                                 |
+| 플래그             | 의미                                                                                                                                                                |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--help`           | 명령 목록을 표시합니다. `help`를 실행하거나 명령을 생략해도 같습니다.                                                                                               |
+| `--json`           | `protocolVersion`과 `state`를 포함한 기계 판독 가능 출력을 반환합니다. 모든 명령에서 사용할 수 있습니다.                                                            |
+| `--repo <target>`  | 설치된 앱이나 Git 작업 트리를 선택합니다. 스토어 ID를 입력하면 `add`는 모드의 대상 앱을 사용합니다. 여러 사본이 있으면 `--dir`로 CLI 사본의 상위 폴더를 지정하세요. |
+| `--dir <parent>`   | `AGENT_NATIVE_APPS_DIR`나 기본값 `~/.agent-native/apps`를 덮어씁니다. `install`, `open`, `shortcut` 및 `--repo`를 받는 명령이 받습니다.                             |
+| `--catalog <file>` | `install`, `search`, `info`, `add`, `update`용 로컬 인덱스를 사용합니다. `AGENT_NATIVE_MODS_CATALOG`를 덮어씁니다.                                                  |
 
 ## 앱과 검색 {#apps}
 
@@ -32,7 +33,8 @@ npx an-mod find "paste table" --repo excalidraw --json
 | `open <app>`            | 등록된 앱을 시작합니다. 터미널에 연결된 상태로 두려면 `--foreground`를 사용하세요.                                                                                                                    |
 | `shortcut add <app>`    | `~/Applications`에 macOS 실행기를 만듭니다.                                                                                                                                                           |
 | `shortcut remove <app>` | 실행기를 제거하고 소스 체크아웃은 유지합니다.                                                                                                                                                         |
-| `find [query]`          | ID, 제목, 요약, 앱을 검색합니다. 여러 단어 쿼리는 따옴표로 감싸세요.                                                                                                                                  |
+| `search`, `find`        | ID, 제목, 요약, 앱을 검색합니다. 여러 단어 쿼리는 따옴표로 감싸세요.                                                                                                                                  |
+| `skills install`        | [에이전트 스킬](/docs/mod-cli/#skills) 네 개를 설치합니다. `--agent <name>`, `--global`, `--yes`, `--json --yes`                                                                                      |
 | `info <ref>`            | ID나 소스 ID로 스토어 항목을 확인합니다.                                                                                                                                                              |
 
 검색은 실시간 인덱스를 시도한 뒤 검증된 캐시, 그다음 번들 카탈로그를 시도합니다. 캐시되지 않은 소스 파일을 가져오려면 여전히 연결이 필요합니다.

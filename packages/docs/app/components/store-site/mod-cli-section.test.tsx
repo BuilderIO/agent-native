@@ -49,7 +49,7 @@ function showSection(reduced = false) {
   );
 }
 
-it("copies executable lines without shell prompts and separately copies the agent request", async () => {
+it("copies executable lines without shell prompts and separately copies the skill command", async () => {
   const clipboard = vi
     .mocked(copyText)
     .mockResolvedValueOnce(true)
@@ -62,8 +62,8 @@ it("copies executable lines without shell prompts and separately copies the agen
   );
   expect(clipboard).toHaveBeenCalledWith(
     [
-      "npx an-mod install excalidraw --dock",
-      "npx an-mod add excalidraw-paste-table --repo excalidraw",
+      "npx an-mod install excalidraw",
+      "npx an-mod add excalidraw-paste-table",
       "npx an-mod open excalidraw",
     ].join("\n"),
   );
@@ -72,7 +72,7 @@ it("copies executable lines without shell prompts and separately copies the agen
     expect(screen.getByRole("status").textContent).toContain("Copy failed"),
   );
   expect(clipboard).toHaveBeenLastCalledWith(
-    screen.getByText(/Set up my own copy of Excalidraw/).textContent,
+    "/an-mod-add excalidraw-paste-table",
   );
 });
 
@@ -107,7 +107,7 @@ it("rotates only while visible and stops for hover, focus and copy", async () =>
   await tick(2000);
   expect(headline("VS Code")).toBeDefined();
   expect(copyText).toHaveBeenLastCalledWith(
-    'npx an-mod find "Vertical Tabs" --repo code-server\nnpx an-mod info code-server-vertical-tabs',
+    'npx an-mod search "Vertical Tabs" --repo code-server\nnpx an-mod info code-server-vertical-tabs',
   );
   await tick(7000);
   expect(headline("Zed")).toBeDefined();
@@ -126,7 +126,7 @@ it("keeps the quickstart still with reduced motion and exposes only copy buttons
   ]);
 });
 
-it("rotates commands and prompts together using the catalog’s source availability", async () => {
+it("rotates commands and skills together using the catalog’s source availability", async () => {
   vi.useFakeTimers();
   vi.mocked(copyText).mockResolvedValue(true);
   showSection();
@@ -158,12 +158,13 @@ it("rotates commands and prompts together using the catalog’s source availabil
     expect(listing).toMatchObject({ app: repo, title: mod });
     const source = Boolean(listing?.source);
     const text = vi.mocked(copyText).mock.lastCall?.[0];
-    expect(text).toContain(
-      source ? `npx an-mod add ${id} --repo ${repo}` : `npx an-mod info ${id}`,
+    expect(text?.split("\n")).toContain(
+      source ? `npx an-mod add ${id}` : `npx an-mod info ${id}`,
     );
-    expect(text?.includes("--dock")).toBe(source);
+    expect(text).not.toContain("--dock");
     fireEvent.click(button("Copy prompt"));
-    expect(copyText).toHaveBeenLastCalledWith(expect.stringContaining(app));
-    expect(copyText).toHaveBeenLastCalledWith(expect.stringContaining(mod));
+    const skill = source ? `/an-mod-add ${id}` : `/an-mod-search ${mod}`;
+    expect(screen.getByText(skill).closest("[inert]")).toBeNull();
+    expect(copyText).toHaveBeenLastCalledWith(skill);
   }
 });

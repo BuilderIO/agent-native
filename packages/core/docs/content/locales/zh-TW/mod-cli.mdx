@@ -15,18 +15,18 @@ Mod CLI 讓你擁有一份開放原始碼應用程式的個人副本。在這份
 
 ## 試用 Paste table {#paste-table}
 
-在 macOS 上，`--dock` 會建立一個可拖入 Dock 的啟動器。在其他平台上請省略這個旗標。執行指令碼前請先檢視 [Excalidraw 原始碼](https://github.com/excalidraw/excalidraw)。
+執行指令碼前請先檢視 [Excalidraw 原始碼](https://github.com/excalidraw/excalidraw)。
 
 ```bash
-npx an-mod install excalidraw --dock
-npx an-mod find "paste table" --repo excalidraw
-npx an-mod add excalidraw-paste-table --repo excalidraw --plan
+npx an-mod install excalidraw
+npx an-mod search "paste table"
+npx an-mod add excalidraw-paste-table --plan
 ```
 
 在計畫中檢查目標、檔案與基底。符合你的需求後，套用修補檔並啟動結果。
 
 ```bash
-npx an-mod add excalidraw-paste-table --repo excalidraw
+npx an-mod add excalidraw-paste-table
 npx an-mod open excalidraw
 ```
 
@@ -34,17 +34,25 @@ npx an-mod open excalidraw
 
 ## 設定 Agent Skills {#skills}
 
-在專案目錄中選擇要讓程式設計代理使用的技能。
+在專案資料夾執行下列任一指令，為程式設計代理程式安裝全部四項技能。
 
 ```bash
-npx skills add https://github.com/BuilderIO/agent-native/tree/main/packages/mods/skills
+npx an-mod skills install
 ```
 
-| 技能                                        | 可以嘗試的說法                                               |
-| ------------------------------------------- | ------------------------------------------------------------ |
-| [install-app](/docs/mod-cli-install/)       | 幫我設定一份 Excalidraw 副本並建立 macOS 啟動器。            |
-| [find-mods](/docs/mod-cli-stack/)           | 找一個能把試算表儲存格變成表格的 mod。告訴我它改了哪些檔案。 |
-| [apply-mod](/docs/mod-cli-stack/#conflicts) | 套用 Paste table，保留我先前的 mod 並讓我看差異。            |
-| [publish-mod](/docs/mod-cli-publish/)       | 把我的變更打包並預覽目的地。在推送前停下。                   |
+也可以直接使用 Skills CLI。
+
+```bash
+npx skills add BuilderIO/agent-native --skill an-install an-mod-add an-mod-search an-mod-publish
+```
+
+安裝後即可使用這些技能。如果代理程式支援斜線指令，請逐一試用以下範例。否則，請告訴代理程式要使用的技能名稱。略過已在終端機完成的步驟。
+
+| 在聊天中試用                                                       | 代理程式的操作                                               |
+| ------------------------------------------------------------------ | ------------------------------------------------------------ |
+| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | 準備可編輯的 Excalidraw 副本並顯示路徑。                     |
+| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | 尋找 Paste table 並檢查是否提供原始碼修補檔。                |
+| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | 在獨立的分支上套用修補檔並顯示差異。                         |
+| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | 將變更封裝為 `my-mod` 並預覽發佈位置。推送前需要你明確授權。 |
 
 [CLI 參考](/docs/mod-cli-reference/)列出了供指令碼使用的指令、旗標與結束代碼。

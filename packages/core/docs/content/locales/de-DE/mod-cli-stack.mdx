@@ -1,18 +1,18 @@
 ---
 title: "Mods finden und stapeln"
-description: "Die Skills find-mods und apply-mod helfen Ihnen, Quell-Patches zu prüfen und sie auf einem Prüf-Branch zu kombinieren. Sie können Konflikte lösen und Änderungen rückgängig machen, ohne Ihr Checkout zu wechseln."
+description: "Die Skills an-mod-search und an-mod-add helfen Ihnen, Quell-Patches zu prüfen und sie auf einem Prüf-Branch zu kombinieren. Sie können Konflikte lösen und Änderungen rückgängig machen, ohne Ihr Checkout zu wechseln."
 ---
 
 # Mods finden und stapeln
 
-Der Skill `find-mods` prüft, welche Store-Einträge Quell-Patches enthalten. Der Skill `apply-mod` kann dann eine Änderung planen, sie anwenden und Ihnen helfen, das Ergebnis zu prüfen.
+Der Skill `an-mod-search` prüft, welche Store-Einträge Quell-Patches enthalten. Der Skill `an-mod-add` kann dann eine Änderung planen, sie anwenden und Ihnen helfen, das Ergebnis zu prüfen.
 
 ## Wählen Sie ein Ziel {#target}
 
 Diese Beispiele verwenden [ein registriertes Excalidraw-Checkout](/docs/mod-cli-install/). Ersetzen Sie für Ihren eigenen Git-Klon `--repo excalidraw` durch `--repo ./path/to/checkout`. Innerhalb dieses Checkouts können Sie `--repo` bei Befehlen weglassen, die den Stack ändern.
 
 ```bash
-npx an-mod find "paste table" --repo excalidraw
+npx an-mod search "paste table" --repo excalidraw
 npx an-mod info excalidraw-paste-table --json
 ```
 

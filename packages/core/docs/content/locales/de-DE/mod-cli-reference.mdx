@@ -9,20 +9,21 @@ Starte `npx an-mod` oder nutze das Paket `npx @agent-native/mods`.
 
 ```bash
 npx an-mod --help
-npx an-mod find "paste table" --repo excalidraw --json
+npx an-mod search "paste table" --json
+npx an-mod skills install --agent claude-code
 ```
 
 [Schnellstart](/docs/mod-cli/)
 
 ## Gemeinsame Flags {#flags}
 
-| Flag               | Bedeutung                                                                                                                                                                                                       |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--help`           | Zeigt die Befehlsliste an. Die Ausführung von `help` oder das Weglassen des Befehls bewirkt dasselbe.                                                                                                           |
-| `--json`           | Gibt maschinenlesbare Ausgabe mit `protocolVersion` und `state` zurück. Verfügbar für jeden Befehl.                                                                                                             |
-| `--repo <target>`  | Wählt eine installierte App oder einen Git-Pfad aus. Akzeptiert von `find`, Stack-Befehlen, `init` und `diff`. Ohne ein Ziel umfasst die Suche den Katalog und Git-Operationen verwenden das aktuelle Checkout. |
-| `--dir <parent>`   | Überschreibt `AGENT_NATIVE_APPS_DIR` oder das Standardverzeichnis `~/.agent-native/apps`. Akzeptiert von `install`, `open`, `shortcut` und Befehlen, die `--repo` akzeptieren.                                  |
-| `--catalog <file>` | Verwendet einen lokalen Index für `install`, `find`, `info`, `add` oder `update`. Überschreibt `AGENT_NATIVE_MODS_CATALOG`.                                                                                     |
+| Flag               | Bedeutung                                                                                                                                                                                           |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--help`           | Zeigt die Befehlsliste an. Die Ausführung von `help` oder das Weglassen des Befehls bewirkt dasselbe.                                                                                               |
+| `--json`           | Gibt maschinenlesbare Ausgabe mit `protocolVersion` und `state` zurück. Verfügbar für jeden Befehl.                                                                                                 |
+| `--repo <target>`  | Wähle eine installierte App oder eine Git-Arbeitskopie. Bei einer Store-ID verwendet `add` die Ziel-App des Mods. Gib bei mehreren Treffern mit `--dir` den übergeordneten Ordner der CLI-Kopie an. |
+| `--dir <parent>`   | Überschreibt `AGENT_NATIVE_APPS_DIR` oder das Standardverzeichnis `~/.agent-native/apps`. Akzeptiert von `install`, `open`, `shortcut` und Befehlen, die `--repo` akzeptieren.                      |
+| `--catalog <file>` | Verwendet einen lokalen Index für `install`, `search`, `info`, `add` oder `update`. Überschreibt `AGENT_NATIVE_MODS_CATALOG`.                                                                       |
 
 ## Apps und Discovery {#apps}
 
@@ -32,7 +33,8 @@ npx an-mod find "paste table" --repo excalidraw --json
 | `open <app>`            | Startet eine registrierte App. Verwenden Sie `--foreground`, um sie an das Terminal gebunden zu halten.                                                                                                                                        |
 | `shortcut add <app>`    | Erstellt einen macOS-Launcher in `~/Applications`.                                                                                                                                                                                             |
 | `shortcut remove <app>` | Entfernt den Launcher und behält das Quell-Checkout.                                                                                                                                                                                           |
-| `find [query]`          | Durchsucht IDs, Titel, Zusammenfassungen und Apps. Setzen Sie eine mehrwortige Abfrage in Anführungszeichen.                                                                                                                                   |
+| `search`, `find`        | Durchsucht IDs, Titel, Zusammenfassungen und Apps. Setzen Sie eine mehrwortige Abfrage in Anführungszeichen.                                                                                                                                   |
+| `skills install`        | Installiert die vier [Agenten-Skills](/docs/mod-cli/#skills). `--agent <name>`, `--global`, `--yes`, `--json --yes`                                                                                                                            |
 | `info <ref>`            | Prüft einen Store-Eintrag anhand seiner ID oder Quell-ID.                                                                                                                                                                                      |
 
 Die Discovery versucht den Live-Index, dann einen validierten Cache und danach den mitgelieferten Katalog. Das Abrufen nicht zwischengespeicherter Quelldateien erfordert weiterhin eine Verbindung.

@@ -120,16 +120,12 @@ const jaJP = {
   store: {
     cliTitle: "{{app}} を自分好みにカスタマイズ",
     cliBody:
-      "オープンソースのアプリを複製し、Git ブランチで Mod を組み合わせて自作の Mod を公開できます。macOS では {{app}} Custom.app を Dock にドラッグします。",
+      "ソースから {{app}} をインストールし、別の Git ブランチに {{mod}} を追加します。",
     cliSetup: "CLI とエージェントスキルを設定する",
     cliTerminal: "ターミナル",
     cliSkills: "エージェントスキル",
-    cliPrompt:
-      "自分用の {{app}} をセットアップしてください。依存関係をインストールし、別のブランチで {{mod}} を適用して差分を見せてください。",
     cliDesktopBody:
       "ターミナルで {{mod}} を探し、Agent-Native Desktop で {{app}} にインストールします。",
-    cliDesktopPrompt:
-      "{{app}} 用の {{mod}} を探して、何が変わるか、Agent-Native Desktop のどこでインストールできるか教えてください。",
     modsDescription:
       "アプリや作業から Mod を探し、変更内容を確認して Agent-Native で開けます。",
     univerLimit:
@@ -3163,7 +3159,7 @@ const jaJP = {
     },
   },
   nav: {
-    modCli: "モッド CLI",
+    modCli: "Mod CLI とスキル",
     modStart: "クイックスタート",
     modInstall: "アプリの複製と起動",
     modStack: "Mod の検索と組み合わせ",

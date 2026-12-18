@@ -1,18 +1,18 @@
 ---
 title: "mod 찾고 쌓기"
-description: "find-mods와 apply-mod 스킬은 소스 패치를 확인하고 하나의 검토 브랜치에 조합하는 데 도움을 줍니다. 체크아웃을 바꾸지 않고 충돌을 해결하고 변경을 되돌릴 수 있습니다."
+description: "an-mod-search와 an-mod-add 스킬은 소스 패치를 확인하고 하나의 검토 브랜치에 조합하는 데 도움을 줍니다. 체크아웃을 바꾸지 않고 충돌을 해결하고 변경을 되돌릴 수 있습니다."
 ---
 
 # mod 찾고 쌓기
 
-`find-mods` 스킬은 어떤 스토어 항목에 소스 패치가 포함되어 있는지 확인합니다. `apply-mod` 스킬은 그다음 변경을 계획하고 적용하며 결과를 검토하도록 돕습니다.
+`an-mod-search` 스킬은 어떤 스토어 항목에 소스 패치가 포함되어 있는지 확인합니다. `an-mod-add` 스킬은 그다음 변경을 계획하고 적용하며 결과를 검토하도록 돕습니다.
 
 ## 대상 고르기 {#target}
 
 이 예시들은 [등록된 Excalidraw 체크아웃](/docs/mod-cli-install/)을 사용합니다. 본인 Git 복제본에서는 `--repo excalidraw`를 `--repo ./path/to/checkout`으로 교체하세요. 해당 체크아웃 안에서는 스택을 바꾸는 명령에서 `--repo`를 생략할 수 있습니다.
 
 ```bash
-npx an-mod find "paste table" --repo excalidraw
+npx an-mod search "paste table" --repo excalidraw
 npx an-mod info excalidraw-paste-table --json
 ```
 

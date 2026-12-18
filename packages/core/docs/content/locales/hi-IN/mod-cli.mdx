@@ -15,18 +15,18 @@ Node.js 24 या इसके बाद का वर्शन इस्ते�
 
 ## Paste table आज़माएँ {#paste-table}
 
-macOS पर `--dock` एक लॉन्चर बनाता है जिसे आप Dock में खींच सकते हैं। अन्य प्लेटफ़ॉर्म पर वह फ़्लैग छोड़ दें। इसके स्क्रिप्ट चलाने से पहले [Excalidraw स्रोत](https://github.com/excalidraw/excalidraw) की समीक्षा करें।
+इसके स्क्रिप्ट चलाने से पहले [Excalidraw स्रोत](https://github.com/excalidraw/excalidraw) की समीक्षा करें।
 
 ```bash
-npx an-mod install excalidraw --dock
-npx an-mod find "paste table" --repo excalidraw
-npx an-mod add excalidraw-paste-table --repo excalidraw --plan
+npx an-mod install excalidraw
+npx an-mod search "paste table"
+npx an-mod add excalidraw-paste-table --plan
 ```
 
 प्लान में लक्ष्य, फ़ाइलें और आधार जाँचें। जब वे आपकी इच्छा से मेल खाएँ तो पैच लगाएँ और परिणाम लॉन्च करें।
 
 ```bash
-npx an-mod add excalidraw-paste-table --repo excalidraw
+npx an-mod add excalidraw-paste-table
 npx an-mod open excalidraw
 ```
 
@@ -34,17 +34,25 @@ npx an-mod open excalidraw
 
 ## एजेंट स्किल सेट अप करें {#skills}
 
-अपने प्रोजेक्ट फ़ोल्डर से कोडिंग एजेंट के लिए स्किल चुनें।
+अपने कोडिंग एजेंट के लिए चारों स्किल इंस्टॉल करने के लिए प्रोजेक्ट फ़ोल्डर में इनमें से कोई एक कमांड चलाएँ।
 
 ```bash
-npx skills add https://github.com/BuilderIO/agent-native/tree/main/packages/mods/skills
+npx an-mod skills install
 ```
 
-| स्किल                                       | पूछकर आज़माएँ                                                                                         |
-| ------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| [install-app](/docs/mod-cli-install/)       | मेरी Excalidraw की अपनी प्रति सेट अप करें और macOS लॉन्चर बनाएँ।                                      |
-| [find-mods](/docs/mod-cli-stack/)           | ऐसा मॉड खोजें जो स्प्रेडशीट सेल को तालिका में बदल देता है। मुझे वे फ़ाइलें दिखाएँ जिन्हें वह छूता है। |
-| [apply-mod](/docs/mod-cli-stack/#conflicts) | Paste table लगाएँ, मेरे पहले के मॉड बनाए रखें और मुझे diff दिखाएँ।                                    |
-| [publish-mod](/docs/mod-cli-publish/)       | मेरे परिवर्तनों को पैकेज करें और गंतव्य का पूर्वावलोकन दिखाएँ। पुश करने से पहले रुकें।                |
+आप सीधे Skills CLI का भी इस्तेमाल कर सकते हैं।
+
+```bash
+npx skills add BuilderIO/agent-native --skill an-install an-mod-add an-mod-search an-mod-publish
+```
+
+इंस्टॉल करने पर स्किल उपलब्ध हो जाती हैं। अगर आपका एजेंट स्लैश कमांड का समर्थन करता है, तो एक बार में एक उदाहरण आज़माएँ। वरना एजेंट को स्किल का नाम बताकर उसका इस्तेमाल करने को कहें। टर्मिनल में पूरे कर चुके चरण छोड़ दें।
+
+| चैट में आज़माएँ                                                    | एजेंट क्या करता है                                                                                            |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | Excalidraw की ऐसी कॉपी तैयार करता है जिसे आप बदल सकते हैं और उसका पाथ दिखाता है।                              |
+| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | Paste table खोजता है और जाँचता है कि उसमें सोर्स पैच है या नहीं।                                              |
+| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | अलग ब्रांच पर पैच लागू करके बदलाव दिखाता है।                                                                  |
+| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | बदलावों को `my-mod` के रूप में पैक करता है और गंतव्य दिखाता है। पुश करने के लिए आपकी स्पष्ट अनुमति ज़रूरी है। |
 
 [CLI संदर्भ](/docs/mod-cli-reference/) स्क्रिप्टों के लिए कमांड, फ़्लैग और निकास कोड सूचीबद्ध करता है।

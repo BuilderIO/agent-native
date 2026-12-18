@@ -1,18 +1,18 @@
 ---
 title: "Find and stack mods"
-description: "The find-mods and apply-mod skills help you inspect source patches and combine them on one review branch. You can resolve conflicts and undo changes without switching your checkout."
+description: "The an-mod-search and an-mod-add skills help you inspect source patches and combine them on one review branch. You can resolve conflicts and undo changes without switching your checkout."
 ---
 
 # Find and stack mods
 
-The `find-mods` skill checks which Store entries include source patches. The `apply-mod` skill can then plan a change, apply it and help you review the result.
+The `an-mod-search` skill checks which Store entries include source patches. The `an-mod-add` skill can then plan a change, apply it and help you review the result.
 
 ## Pick a target {#target}
 
 These examples use [a registered Excalidraw checkout](/docs/mod-cli-install/). For your own Git clone, replace `--repo excalidraw` with `--repo ./path/to/checkout`. Inside that checkout, you can omit `--repo` on commands that change the stack.
 
 ```bash
-npx an-mod find "paste table" --repo excalidraw
+npx an-mod search "paste table" --repo excalidraw
 npx an-mod info excalidraw-paste-table --json
 ```
 

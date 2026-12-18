@@ -1,18 +1,18 @@
 ---
 title: "Trouver et empiler des mods"
-description: "Les compétences find-mods et apply-mod vous aident à examiner des correctifs source et à les combiner sur une branche d'examen. Vous pouvez résoudre des conflits et annuler des changements sans changer de checkout."
+description: "Les compétences an-mod-search et an-mod-add vous aident à examiner des correctifs source et à les combiner sur une branche d'examen. Vous pouvez résoudre des conflits et annuler des changements sans changer de checkout."
 ---
 
 # Trouver et empiler des mods
 
-La compétence `find-mods` vérifie quelles entrées du Store incluent des correctifs source. La compétence `apply-mod` peut ensuite planifier un changement, l'appliquer et vous aider à examiner le résultat.
+La compétence `an-mod-search` vérifie quelles entrées du Store incluent des correctifs source. La compétence `an-mod-add` peut ensuite planifier un changement, l'appliquer et vous aider à examiner le résultat.
 
 ## Choisir une cible {#target}
 
 Ces exemples utilisent [un checkout Excalidraw enregistré](/docs/mod-cli-install/). Pour votre propre clone Git, remplacez `--repo excalidraw` par `--repo ./path/to/checkout`. Dans ce checkout, vous pouvez omettre `--repo` dans les commandes qui modifient la pile.
 
 ```bash
-npx an-mod find "paste table" --repo excalidraw
+npx an-mod search "paste table" --repo excalidraw
 npx an-mod info excalidraw-paste-table --json
 ```
 

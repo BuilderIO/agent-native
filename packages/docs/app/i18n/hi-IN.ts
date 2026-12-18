@@ -102,17 +102,12 @@ const hiIN = {
   },
   store: {
     cliTitle: "{{app}} को अपने हिसाब से ढालें",
-    cliBody:
-      "ओपन सोर्स ऐप क्लोन करें, Git ब्रांच में कई मॉड जोड़ें और अपने मॉड प्रकाशित करें। macOS पर {{app}} Custom.app को Dock में खींचें।",
+    cliBody: "सोर्स से {{app}} इंस्टॉल करें और फिर अलग Git ब्रांच पर {{mod}} जोड़ें।",
     cliSetup: "CLI और एजेंट स्किल सेट अप करें",
     cliTerminal: "टर्मिनल",
     cliSkills: "एजेंट स्किल",
-    cliPrompt:
-      "मेरे लिए {{app}} की अलग कॉपी सेट करो। डिपेंडेंसी इंस्टॉल करो, अलग ब्रांच पर {{mod}} लागू करो और बदलाव दिखाओ।",
     cliDesktopBody:
       "टर्मिनल में {{mod}} खोजें और फिर Agent-Native Desktop में इसे {{app}} के लिए इंस्टॉल करें।",
-    cliDesktopPrompt:
-      "{{app}} के लिए {{mod}} खोजो। दिखाओ कि इससे क्या बदलता है और इसे Agent-Native Desktop में कहाँ इंस्टॉल करना है।",
     modsDescription:
       "ऐप या काम के हिसाब से मॉड खोजें, बदलाव देखें और उन्हें Agent-Native में खोलें।",
     univerLimit:
@@ -3119,7 +3114,7 @@ const hiIN = {
     },
   },
   nav: {
-    modCli: "मॉड CLI",
+    modCli: "मॉड CLI और स्किल",
     modStart: "त्वरित शुरुआत",
     modInstall: "ऐप क्लोन करें और चलाएँ",
     modStack: "मॉड खोजें और जोड़ें",

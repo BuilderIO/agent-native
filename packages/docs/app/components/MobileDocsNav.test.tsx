@@ -66,13 +66,13 @@ describe("MobileDocsNav", () => {
     );
     expect(
       screen
-        .getByRole("link", { name: "Mod CLI", current: "page" })
+        .getByRole("link", { name: "Mod CLI and skills", current: "page" })
         .getAttribute("href"),
     ).toBe("/docs/mod-cli/");
     openNav();
     expect(
       screen
-        .getByRole("button", { name: "Mod CLI" })
+        .getByRole("button", { name: "Mod CLI and skills" })
         .getAttribute("aria-expanded"),
     ).toBe("true");
     expect(

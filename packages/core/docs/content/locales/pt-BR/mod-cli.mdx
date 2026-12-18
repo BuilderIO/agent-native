@@ -15,18 +15,18 @@ Execute `npx an-mod` ou use o pacote `npx @agent-native/mods`.
 
 ## Experimente o Paste table {#paste-table}
 
-No macOS, `--dock` cria um lançador que você pode arrastar para o Dock. Omita essa flag em outras plataformas. Revise o [código-fonte do Excalidraw](https://github.com/excalidraw/excalidraw) antes de executar seus scripts.
+Revise o [código-fonte do Excalidraw](https://github.com/excalidraw/excalidraw) antes de executar seus scripts.
 
 ```bash
-npx an-mod install excalidraw --dock
-npx an-mod find "paste table" --repo excalidraw
-npx an-mod add excalidraw-paste-table --repo excalidraw --plan
+npx an-mod install excalidraw
+npx an-mod search "paste table"
+npx an-mod add excalidraw-paste-table --plan
 ```
 
 Confira o alvo, os arquivos e a base no plano. Quando eles corresponderem ao que você deseja, aplique o patch e abra o resultado.
 
 ```bash
-npx an-mod add excalidraw-paste-table --repo excalidraw
+npx an-mod add excalidraw-paste-table
 npx an-mod open excalidraw
 ```
 
@@ -34,17 +34,25 @@ Copie duas linhas de células, cole-as na tela e escolha **Table**. Edite uma c�
 
 ## Configure as habilidades do agente {#skills}
 
-Na pasta do projeto, escolha as habilidades que seu agente de programação vai usar.
+Na pasta do projeto, execute um destes comandos para instalar as quatro habilidades para seu agente de programação.
 
 ```bash
-npx skills add https://github.com/BuilderIO/agent-native/tree/main/packages/mods/skills
+npx an-mod skills install
 ```
 
-| Skill                                       | Experimente perguntar                                                                               |
-| ------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| [install-app](/docs/mod-cli-install/)       | Configure minha própria cópia do Excalidraw e crie um lançador para macOS.                          |
-| [find-mods](/docs/mod-cli-stack/)           | Encontre um mod que transforme células de planilha em tabela. Mostre-me os arquivos que ele altera. |
-| [apply-mod](/docs/mod-cli-stack/#conflicts) | Aplique o Paste table, mantenha meus mods anteriores e mostre-me o diff.                            |
-| [publish-mod](/docs/mod-cli-publish/)       | Empacote minhas mudanças e visualize o destino. Pare antes de fazer push.                           |
+Ou use a CLI do Skills diretamente.
+
+```bash
+npx skills add BuilderIO/agent-native --skill an-install an-mod-add an-mod-search an-mod-publish
+```
+
+A instalação disponibiliza as habilidades. Se o agente aceitar comandos com barra, experimente um exemplo por vez. Caso contrário, peça ao agente para usar a habilidade pelo nome. Pule as etapas que já concluiu no terminal.
+
+| Teste no chat                                                      | O que o agente faz                                                                                |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | Prepara uma cópia editável do Excalidraw e informa o caminho.                                     |
+| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | Busca Paste table e verifica se inclui um patch de código-fonte.                                  |
+| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | Aplica o patch em uma branch separada e mostra as alterações.                                     |
+| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | Empacota as alterações como `my-mod` e mostra o destino. O envio exige sua autorização explícita. |
 
 A [referência da CLI](/docs/mod-cli-reference/) lista os comandos, as flags e os códigos de saída para scripts.

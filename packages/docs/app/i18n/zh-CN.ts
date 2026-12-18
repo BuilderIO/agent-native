@@ -89,17 +89,12 @@ const zhCN = {
   },
   store: {
     cliTitle: "定制你的专属 {{app}}",
-    cliBody:
-      "克隆开源应用，在 Git 分支上叠加多个模组，还能发布自己制作的模组。在 macOS 上，将 {{app}} Custom.app 拖到程序坞即可。",
+    cliBody: "从源码安装 {{app}}，然后在单独的 Git 分支上添加 {{mod}}。",
     cliSetup: "设置 CLI 和智能体技能",
     cliTerminal: "终端",
     cliSkills: "智能体技能",
-    cliPrompt:
-      "为我配置一份独立的 {{app}}。安装依赖，在单独的分支上应用 {{mod}}，然后展示差异。",
     cliDesktopBody:
       "在终端中查找 {{mod}}，然后在 Agent-Native Desktop 中为 {{app}} 安装它。",
-    cliDesktopPrompt:
-      "帮我查找 {{app}} 的 {{mod}}，说明它会带来哪些变化，并告诉我在 Agent-Native Desktop 中哪里可以安装。",
     modsDescription:
       "按应用或任务查找模组，了解具体变化并在 Agent-Native 中打开。",
     univerLimit: "此版本的 Univer 无法导入或导出 Excel 文件。",
@@ -3031,7 +3026,7 @@ const zhCN = {
     },
   },
   nav: {
-    modCli: "模组 CLI",
+    modCli: "模组 CLI 和技能",
     modStart: "快速入门",
     modInstall: "克隆并启动应用",
     modStack: "查找并叠加模组",

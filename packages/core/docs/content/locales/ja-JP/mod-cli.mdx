@@ -15,18 +15,18 @@ Node.js 24 以降を用意し、Git に名前とメールアドレスを設定�
 
 ## Paste table を試す {#paste-table}
 
-macOS では、`--dock` オプションで Dock にドラッグできるランチャーを作成します。他のプラットフォームではこのフラグを省略してください。実行前にスクリプトを確認できるよう、[Excalidraw のソース](https://github.com/excalidraw/excalidraw)を確認してください。
+実行前にスクリプトを確認できるよう、[Excalidraw のソース](https://github.com/excalidraw/excalidraw)を確認してください。
 
 ```bash
-npx an-mod install excalidraw --dock
-npx an-mod find "paste table" --repo excalidraw
-npx an-mod add excalidraw-paste-table --repo excalidraw --plan
+npx an-mod install excalidraw
+npx an-mod search "paste table"
+npx an-mod add excalidraw-paste-table --plan
 ```
 
 プランでターゲット、ファイル、ベースを確認してください。内容が希望どおりであれば、パッチを適用して結果を起動します。
 
 ```bash
-npx an-mod add excalidraw-paste-table --repo excalidraw
+npx an-mod add excalidraw-paste-table
 npx an-mod open excalidraw
 ```
 
@@ -34,17 +34,25 @@ npx an-mod open excalidraw
 
 ## Agent Skills をセットアップする {#skills}
 
-プロジェクトのディレクトリで、コーディングエージェントに使わせるスキルを選びます。
+プロジェクトのフォルダーで次のいずれかのコマンドを実行し、コーディングエージェント用の 4 つのスキルをインストールします。
 
 ```bash
-npx skills add https://github.com/BuilderIO/agent-native/tree/main/packages/mods/skills
+npx an-mod skills install
 ```
 
-| スキル                                      | 試してみる依頼内容                                                                                  |
-| ------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| [install-app](/docs/mod-cli-install/)       | Excalidraw のコピーをセットアップし、macOS ランチャーを作成してください。                           |
-| [find-mods](/docs/mod-cli-stack/)           | スプレッドシートのセルをテーブルに変換する mod を探してください。変更対象ファイルを教えてください。 |
-| [apply-mod](/docs/mod-cli-stack/#conflicts) | Paste table を適用し、以前の mod を維持して差分を見せてください。                                   |
-| [publish-mod](/docs/mod-cli-publish/)       | 変更をパッケージ化して保存先をプレビューしてください。プッシュする前に止めてください。              |
+Skills CLI を直接使うこともできます。
+
+```bash
+npx skills add BuilderIO/agent-native --skill an-install an-mod-add an-mod-search an-mod-publish
+```
+
+インストールするとスキルが利用可能になります。スラッシュコマンドに対応するエージェントでは、例を 1 つずつ実行してください。それ以外の場合はスキル名を指定して依頼します。ターミナルで完了した手順は省略してください。
+
+| チャットで試す例                                                   | エージェントの動作                                                                     |
+| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | 編集可能な Excalidraw のコピーを用意し、パスを表示します。                             |
+| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | Paste table を検索し、ソースコードのパッチがあるか確認します。                         |
+| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | 別のブランチにパッチを適用し、差分を表示します。                                       |
+| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | 変更を `my-mod` としてまとめ、公開先を表示します。プッシュには明示的な許可が必要です。 |
 
 [CLI リファレンス](/docs/mod-cli-reference/)には、スクリプト向けのコマンド、フラグ、終了コードが記載されています。

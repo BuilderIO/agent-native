@@ -9,20 +9,21 @@ Ejecuta `npx an-mod` o usa el paquete `npx @agent-native/mods`.
 
 ```bash
 npx an-mod --help
-npx an-mod find "paste table" --repo excalidraw --json
+npx an-mod search "paste table" --json
+npx an-mod skills install --agent claude-code
 ```
 
 [inicio rápido](/docs/mod-cli/)
 
 ## Opciones compartidas {#flags}
 
-| Flag               | Significado                                                                                                                                                                                                        |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `--help`           | Muestra la lista de comandos. Ejecutar `help` u omitir el comando hace lo mismo.                                                                                                                                   |
-| `--json`           | Devuelve salida legible por máquina con `protocolVersion` y `state`. Disponible en todos los comandos.                                                                                                             |
-| `--repo <target>`  | Selecciona una aplicación instalada o una ruta de Git. Aceptado por `find`, los comandos de pila, `init` y `diff`. Sin un destino, la búsqueda cubre el catálogo y las operaciones de Git usan el checkout actual. |
-| `--dir <parent>`   | Sustituye `AGENT_NATIVE_APPS_DIR` o el valor predeterminado `~/.agent-native/apps`. Aceptado por `install`, `open`, `shortcut` y los comandos que aceptan `--repo`.                                                |
-| `--catalog <file>` | Usa un índice local para `install`, `find`, `info`, `add` o `update`. Sustituye `AGENT_NATIVE_MODS_CATALOG`.                                                                                                       |
+| Flag               | Significado                                                                                                                                                                                                 |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--help`           | Muestra la lista de comandos. Ejecutar `help` u omitir el comando hace lo mismo.                                                                                                                            |
+| `--json`           | Devuelve salida legible por máquina con `protocolVersion` y `state`. Disponible en todos los comandos.                                                                                                      |
+| `--repo <target>`  | Elige una aplicación instalada o una copia de Git. Con un ID de la tienda, `add` usa la aplicación indicada por el mod. Si hay varias copias, indica la carpeta superior de la copia de la CLI con `--dir`. |
+| `--dir <parent>`   | Sustituye `AGENT_NATIVE_APPS_DIR` o el valor predeterminado `~/.agent-native/apps`. Aceptado por `install`, `open`, `shortcut` y los comandos que aceptan `--repo`.                                         |
+| `--catalog <file>` | Usa un índice local para `install`, `search`, `info`, `add` o `update`. Sustituye `AGENT_NATIVE_MODS_CATALOG`.                                                                                              |
 
 ## Aplicaciones y descubrimiento {#apps}
 
@@ -32,7 +33,8 @@ npx an-mod find "paste table" --repo excalidraw --json
 | `open <app>`            | Inicia una aplicación registrada. Usa `--foreground` para mantenerla conectada a la terminal.                                                                                                                             |
 | `shortcut add <app>`    | Crea un lanzador de macOS en `~/Applications`.                                                                                                                                                                            |
 | `shortcut remove <app>` | Quita el lanzador y conserva el checkout de fuente.                                                                                                                                                                       |
-| `find [query]`          | Busca IDs, títulos, resúmenes y aplicaciones. Entrecomilla una consulta de varias palabras.                                                                                                                               |
+| `search`, `find`        | Busca IDs, títulos, resúmenes y aplicaciones. Entrecomilla una consulta de varias palabras.                                                                                                                               |
+| `skills install`        | Instala las cuatro [habilidades del agente](/docs/mod-cli/#skills). `--agent <name>`, `--global`, `--yes`, `--json --yes`                                                                                                 |
 | `info <ref>`            | Inspecciona una entrada de la tienda con su ID o ID de fuente.                                                                                                                                                            |
 
 El descubrimiento prueba el índice en vivo, luego una caché validada y luego el catálogo incluido. Obtener archivos de fuente no cacheados aún requiere conexión.

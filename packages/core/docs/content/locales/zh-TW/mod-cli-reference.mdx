@@ -9,20 +9,21 @@ description: "Mod CLI 管理原始碼檢出、修補檔堆疊和審查分支。�
 
 ```bash
 npx an-mod --help
-npx an-mod find "paste table" --repo excalidraw --json
+npx an-mod search "paste table" --json
+npx an-mod skills install --agent claude-code
 ```
 
 [快速入門](/docs/mod-cli/)
 
 ## 共用旗標 {#flags}
 
-| 旗標               | 意義                                                                                                                         |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| `--help`           | 顯示指令清單。執行 `help` 或省略指令效果相同。                                                                               |
-| `--json`           | 傳回包含 `protocolVersion` 和 `state` 的機器可讀輸出。每個指令都可用。                                                       |
-| `--repo <target>`  | 選擇已安裝的應用程式或 Git 路徑。`find`、堆疊指令、`init` 和 `diff` 都接受。沒有目標時，搜尋涵蓋目錄，Git 操作使用目前檢出。 |
-| `--dir <parent>`   | 覆寫 `AGENT_NATIVE_APPS_DIR` 或預設的 `~/.agent-native/apps`。`install`、`open`、`shortcut` 以及接受 `--repo` 的指令都接受。 |
-| `--catalog <file>` | 為 `install`、`find`、`info`、`add` 或 `update` 使用本機索引。覆寫 `AGENT_NATIVE_MODS_CATALOG`。                             |
+| 旗標               | 意義                                                                                                                                            |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--help`           | 顯示指令清單。執行 `help` 或省略指令效果相同。                                                                                                  |
+| `--json`           | 傳回包含 `protocolVersion` 和 `state` 的機器可讀輸出。每個指令都可用。                                                                          |
+| `--repo <target>`  | 選擇已安裝的應用程式或 Git 工作副本。提供商店 ID 時，`add` 會使用模組的目標應用程式。若有多個相符項目，請用 `--dir` 指定 CLI 副本的上層資料夾。 |
+| `--dir <parent>`   | 覆寫 `AGENT_NATIVE_APPS_DIR` 或預設的 `~/.agent-native/apps`。`install`、`open`、`shortcut` 以及接受 `--repo` 的指令都接受。                    |
+| `--catalog <file>` | 為 `install`、`search`、`info`、`add` 或 `update` 使用本機索引。覆寫 `AGENT_NATIVE_MODS_CATALOG`。                                              |
 
 ## 應用程式與探索 {#apps}
 
@@ -32,7 +33,8 @@ npx an-mod find "paste table" --repo excalidraw --json
 | `open <app>`            | 啟動已註冊應用程式。用 `--foreground` 讓它保持連接到終端機。                                                                                       |
 | `shortcut add <app>`    | 在 `~/Applications` 中建立一個 macOS 啟動器。                                                                                                      |
 | `shortcut remove <app>` | 移除啟動器並保留原始碼檢出。                                                                                                                       |
-| `find [query]`          | 搜尋 ID、標題、摘要和應用程式。多詞查詢請加引號。                                                                                                  |
+| `search`, `find`        | 搜尋 ID、標題、摘要和應用程式。多詞查詢請加引號。                                                                                                  |
+| `skills install`        | 安裝四項[代理程式技能](/docs/mod-cli/#skills)。 `--agent <name>`, `--global`, `--yes`, `--json --yes`                                              |
 | `info <ref>`            | 用 ID 或 source ID 查看商店條目。                                                                                                                  |
 
 探索過程先試即時索引，再試已驗證的快取，再試內建目錄。取得未快取的原始碼檔案仍需要連線。

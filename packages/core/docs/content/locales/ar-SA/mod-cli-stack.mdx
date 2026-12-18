@@ -1,18 +1,18 @@
 ---
 title: "البحث عن الـMods وتكديسها"
-description: "تساعد مهارتا find-mods و apply-mod في فحص تصحيحات المصدر ودمجها على فرع مراجعة واحد. يمكنك حل التعارضات والتراجع عن التغييرات بدون تبديل الاستنساخ."
+description: "تساعد مهارتا an-mod-search و an-mod-add في فحص تصحيحات المصدر ودمجها على فرع مراجعة واحد. يمكنك حل التعارضات والتراجع عن التغييرات بدون تبديل الاستنساخ."
 ---
 
 # البحث عن الـMods وتكديسها
 
-تتحقق مهارة `find-mods` من إدخالات المتجر التي تشمل تصحيحات مصدر. ثم يمكن لمهارة `apply-mod` تخطيط تغيير وتطبيقه ومساعدتك في مراجعة النتيجة.
+تتحقق مهارة `an-mod-search` من إدخالات المتجر التي تشمل تصحيحات مصدر. ثم يمكن لمهارة `an-mod-add` تخطيط تغيير وتطبيقه ومساعدتك في مراجعة النتيجة.
 
 ## اختيار هدف {#target}
 
 تستخدم هذه الأمثلة [استنساخ Excalidraw مسجلا](/docs/mod-cli-install/). لاستنساخ Git الخاص بك استبدل `--repo excalidraw` بـ `--repo ./path/to/checkout`. داخل ذلك الاستنساخ يمكنك حذف `--repo` من الأوامر التي تغير المكدس.
 
 ```bash
-npx an-mod find "paste table" --repo excalidraw
+npx an-mod search "paste table" --repo excalidraw
 npx an-mod info excalidraw-paste-table --json
 ```
 

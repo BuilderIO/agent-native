@@ -1,18 +1,18 @@
 ---
 title: "Encontre e empilhe mods"
-description: "As habilidades find-mods e apply-mod ajudam você a inspecionar patches de fonte e combiná-los em uma branch de revisão. Você pode resolver conflitos e desfazer mudanças sem trocar de checkout."
+description: "As habilidades an-mod-search e an-mod-add ajudam você a inspecionar patches de fonte e combiná-los em uma branch de revisão. Você pode resolver conflitos e desfazer mudanças sem trocar de checkout."
 ---
 
 # Encontre e empilhe mods
 
-A habilidade `find-mods` verifica quais entradas da loja incluem patches de fonte. A habilidade `apply-mod` pode então planejar uma mudança, aplicá-la e ajudar você a revisar o resultado.
+A habilidade `an-mod-search` verifica quais entradas da loja incluem patches de fonte. A habilidade `an-mod-add` pode então planejar uma mudança, aplicá-la e ajudar você a revisar o resultado.
 
 ## Escolha um alvo {#target}
 
 Estes exemplos usam [um checkout registrado do Excalidraw](/docs/mod-cli-install/). Para o seu próprio clone do Git, substitua `--repo excalidraw` por `--repo ./path/to/checkout`. Dentro desse checkout, você pode omitir `--repo` em comandos que alteram a pilha.
 
 ```bash
-npx an-mod find "paste table" --repo excalidraw
+npx an-mod search "paste table" --repo excalidraw
 npx an-mod info excalidraw-paste-table --json
 ```
 

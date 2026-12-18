@@ -129,16 +129,12 @@ const deDE = {
   store: {
     cliTitle: "Passe {{app}} an deine Wünsche an",
     cliBody:
-      "Klone eine Open-Source-App, kombiniere Mods in einem Git-Branch und veröffentliche eigene Mods. Ziehe unter macOS {{app}} Custom.app ins Dock.",
+      "Installiere {{app}} aus dem Quellcode und füge {{mod}} auf einem eigenen Git-Branch hinzu.",
     cliSetup: "CLI und Agenten-Skills einrichten",
     cliTerminal: "Terminal",
     cliSkills: "Agenten-Skills",
-    cliPrompt:
-      "Richte meine eigene Kopie von {{app}} ein. Installiere die Abhängigkeiten, wende {{mod}} auf einem eigenen Branch an und zeig mir den Diff.",
     cliDesktopBody:
       "Suche im Terminal nach {{mod}} und installiere die Mod für {{app}} in Agent-Native Desktop.",
-    cliDesktopPrompt:
-      "Finde {{mod}} für {{app}}. Zeig mir, was sich ändert und wo ich die Mod in Agent-Native Desktop installiere.",
     modsDescription:
       "Finde Mods nach App oder Aufgabe, sieh dir die Änderungen an und öffne die Mods in Agent-Native.",
     univerLimit:
@@ -3215,7 +3211,7 @@ const deDE = {
     },
   },
   nav: {
-    modCli: "Mod-CLI",
+    modCli: "Mod-CLI und Skills",
     modStart: "Schnellstart",
     modInstall: "Apps klonen und starten",
     modStack: "Mods finden und kombinieren",

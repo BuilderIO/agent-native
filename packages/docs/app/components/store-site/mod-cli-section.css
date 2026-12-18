@@ -43,6 +43,12 @@
   transform: translate3d(20px, 8px, -24px) scale(0.92);
 }
 
+@media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+  .mod-cli-example:not(:hover, :focus-within) .mod-cli-copy {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .mod-cli-slide {
     --mod-cli-ease: cubic-bezier(0.22, 1, 0.36, 1);

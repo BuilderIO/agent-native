@@ -1,18 +1,18 @@
 ---
 title: "mod を探してスタックする"
-description: "find-mods スキルと apply-mod スキルは、ソース パッチを確認し、1 つのレビュー ブランチ上で組み合わせるのに役立ちます。チェックアウトを切り替えずに競合を解決し、変更を取り消せます。"
+description: "an-mod-search スキルと an-mod-add スキルは、ソース パッチを確認し、1 つのレビュー ブランチ上で組み合わせるのに役立ちます。チェックアウトを切り替えずに競合を解決し、変更を取り消せます。"
 ---
 
 # mod を探してスタックする
 
-`find-mods` スキルは、どの Store エントリにソース パッチが含まれているかを確認します。`apply-mod` スキルはその後、変更を計画し、適用して結果のレビューを支援します。
+`an-mod-search` スキルは、どの Store エントリにソース パッチが含まれているかを確認します。`an-mod-add` スキルはその後、変更を計画し、適用して結果のレビューを支援します。
 
 ## ターゲットを選ぶ {#target}
 
 これらの例では[登録済み Excalidraw チェックアウト](/docs/mod-cli-install/)を使用します。自身の Git クローンについては、`--repo excalidraw` を `--repo ./path/to/checkout` に置き換えてください。そのチェックアウト内では、スタックを変更するコマンドで `--repo` を省略できます。
 
 ```bash
-npx an-mod find "paste table" --repo excalidraw
+npx an-mod search "paste table" --repo excalidraw
 npx an-mod info excalidraw-paste-table --json
 ```
 

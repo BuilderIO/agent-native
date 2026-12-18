@@ -9,20 +9,21 @@ description: "Mod CLI はソース チェックアウト、パッチ スタッ�
 
 ```bash
 npx an-mod --help
-npx an-mod find "paste table" --repo excalidraw --json
+npx an-mod search "paste table" --json
+npx an-mod skills install --agent claude-code
 ```
 
 [クイックスタート](/docs/mod-cli/)
 
 ## 共通フラグ {#flags}
 
-| フラグ             | 意味                                                                                                                                                                                                      |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--help`           | コマンド一覧を表示します。`help` を実行する場合もコマンドを省略する場合も同じです。                                                                                                                       |
-| `--json`           | `protocolVersion` と `state` を含む機械可読出力を返します。すべてのコマンドで利用できます。                                                                                                               |
-| `--repo <target>`  | インストール済みアプリまたは Git パスを選択します。`find`、スタック コマンド、`init`、`diff` で使用できます。ターゲットがない場合、検索はカタログを対象とし、Git 操作は現在のチェックアウトを使用します。 |
-| `--dir <parent>`   | `AGENT_NATIVE_APPS_DIR` またはデフォルトの `~/.agent-native/apps` を上書きします。`install`、`open`、`shortcut`、および `--repo` を受け付けるコマンドで使用できます。                                     |
-| `--catalog <file>` | `install`、`find`、`info`、`add`、`update` 用のローカル インデックスを使用します。`AGENT_NATIVE_MODS_CATALOG` を上書きします。                                                                            |
+| フラグ             | 意味                                                                                                                                                                             |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--help`           | コマンド一覧を表示します。`help` を実行する場合もコマンドを省略する場合も同じです。                                                                                              |
+| `--json`           | `protocolVersion` と `state` を含む機械可読出力を返します。すべてのコマンドで利用できます。                                                                                      |
+| `--repo <target>`  | インストール済みのアプリまたは Git 作業ツリーを指定します。ストア ID を渡すと、`add` は Mod の対象アプリを選びます。複数ある場合は `--dir` で CLI 版の親フォルダーを指定します。 |
+| `--dir <parent>`   | `AGENT_NATIVE_APPS_DIR` またはデフォルトの `~/.agent-native/apps` を上書きします。`install`、`open`、`shortcut`、および `--repo` を受け付けるコマンドで使用できます。            |
+| `--catalog <file>` | `install`、`search`、`info`、`add`、`update` 用のローカル インデックスを使用します。`AGENT_NATIVE_MODS_CATALOG` を上書きします。                                                 |
 
 ## アプリと検索 {#apps}
 
@@ -32,7 +33,8 @@ npx an-mod find "paste table" --repo excalidraw --json
 | `open <app>`            | 登録済みアプリを起動します。ターミナルに接続したままにするには `--foreground` を使用します。                                                                                                                                 |
 | `shortcut add <app>`    | `~/Applications` に macOS ランチャーを作成します。                                                                                                                                                                           |
 | `shortcut remove <app>` | ランチャーを削除し、ソース チェックアウトは保持します。                                                                                                                                                                      |
-| `find [query]`          | ID、タイトル、概要、アプリを検索します。複数単語のクエリは引用符で囲んでください。                                                                                                                                           |
+| `search`, `find`        | ID、タイトル、概要、アプリを検索します。複数単語のクエリは引用符で囲んでください。                                                                                                                                           |
+| `skills install`        | 4 つの[エージェントスキル](/docs/mod-cli/#skills)をインストールします。 `--agent <name>`, `--global`, `--yes`, `--json --yes`                                                                                                |
 | `info <ref>`            | ID または source ID を使って Store リスティングを確認します。                                                                                                                                                                |
 
 検索ではライブ インデックスを試し、次に検証済みキャッシュ、次に同梱カタログの順に試みます。キャッシュされていないソース ファイルの取得には接続が必要です。

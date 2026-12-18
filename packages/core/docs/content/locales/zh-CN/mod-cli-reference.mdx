@@ -9,20 +9,21 @@ description: "Mod CLI 管理源码工作副本、补丁栈和审查分支。本�
 
 ```bash
 npx an-mod --help
-npx an-mod find "paste table" --repo excalidraw --json
+npx an-mod search "paste table" --json
+npx an-mod skills install --agent claude-code
 ```
 
 [快速入门](/docs/mod-cli/)
 
 ## 通用标志 {#flags}
 
-| 标志               | 含义                                                                                                                         |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| `--help`           | 显示命令列表。运行 `help` 或省略命令效果相同。                                                                               |
-| `--json`           | 返回包含 `protocolVersion` 和 `state` 的机器可读输出。每个命令都可用。                                                       |
-| `--repo <target>`  | 选择已安装的应用或 Git 路径。`find`、栈命令、`init` 和 `diff` 都接受。没有目标时，搜索覆盖目录，Git 操作使用当前工作副本。   |
-| `--dir <parent>`   | 覆盖 `AGENT_NATIVE_APPS_DIR` 或默认的 `~/.agent-native/apps`。`install`、`open`、`shortcut` 以及接受 `--repo` 的命令都接受。 |
-| `--catalog <file>` | 为 `install`、`find`、`info`、`add` 或 `update` 使用本地索引。覆盖 `AGENT_NATIVE_MODS_CATALOG`。                             |
+| 标志               | 含义                                                                                                                              |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| `--help`           | 显示命令列表。运行 `help` 或省略命令效果相同。                                                                                    |
+| `--json`           | 返回包含 `protocolVersion` 和 `state` 的机器可读输出。每个命令都可用。                                                            |
+| `--repo <target>`  | 选择已安装的应用或 Git 工作副本。提供商店 ID 时，`add` 使用模组的目标应用。如果有多个匹配项，请用 `--dir` 指定 CLI 副本的父目录。 |
+| `--dir <parent>`   | 覆盖 `AGENT_NATIVE_APPS_DIR` 或默认的 `~/.agent-native/apps`。`install`、`open`、`shortcut` 以及接受 `--repo` 的命令都接受。      |
+| `--catalog <file>` | 为 `install`、`search`、`info`、`add` 或 `update` 使用本地索引。覆盖 `AGENT_NATIVE_MODS_CATALOG`。                                |
 
 ## 应用与发现 {#apps}
 
@@ -32,7 +33,8 @@ npx an-mod find "paste table" --repo excalidraw --json
 | `open <app>`            | 启动已注册应用。用 `--foreground` 让它保持连接终端。                                                                                               |
 | `shortcut add <app>`    | 在 `~/Applications` 中创建一个 macOS 启动器。                                                                                                      |
 | `shortcut remove <app>` | 移除启动器并保留源码工作副本。                                                                                                                     |
-| `find [query]`          | 搜索 ID、标题、摘要和应用。多词查询请加引号。                                                                                                      |
+| `search`, `find`        | 搜索 ID、标题、摘要和应用。多词查询请加引号。                                                                                                      |
+| `skills install`        | 安装四项[智能体技能](/docs/mod-cli/#skills)。 `--agent <name>`, `--global`, `--yes`, `--json --yes`                                                |
 | `info <ref>`            | 用 ID 或 source ID 查看商店条目。                                                                                                                  |
 
 发现过程先试实时索引，再试已验证的缓存，再试内置目录。获取未缓存的源码文件仍需要连接。

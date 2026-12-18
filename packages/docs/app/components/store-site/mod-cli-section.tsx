@@ -1,5 +1,6 @@
 import { useT } from "@agent-native/core/client/i18n";
 import {
+  IconChevronRight,
   IconCopy,
   IconSparkles,
   IconTerminal2,
@@ -32,12 +33,12 @@ const durations = examples.map(() => 9000);
 function commands({ repo, id, source }: (typeof examples)[number]) {
   if (!source)
     return [
-      `npx an-mod find "${modName(id)}" --repo ${repo}`,
+      `npx an-mod search "${modName(id)}" --repo ${repo}`,
       `npx an-mod info ${id}`,
     ];
   return [
-    `npx an-mod install ${repo} --dock`,
-    `npx an-mod add ${id} --repo ${repo}`,
+    `npx an-mod install ${repo}`,
+    `npx an-mod add ${id}`,
     repo === "excalidraw"
       ? `npx an-mod open ${repo}`
       : `npx an-mod status --repo ${repo}`,
@@ -62,6 +63,7 @@ function CopySnippet({
   }
   return (
     <IconButton
+      className="mod-cli-copy"
       dimBorder
       aria-label={label}
       title={label}
@@ -96,11 +98,9 @@ export function ModCliSection() {
       repo,
       title: t("store.cliTitle", { app }),
       body: source
-        ? t("store.cliBody", { app })
+        ? t("store.cliBody", context)
         : t("store.cliDesktopBody", context),
-      prompt: source
-        ? t("store.cliPrompt", context)
-        : t("store.cliDesktopPrompt", context),
+      skill: source ? `/an-mod-add ${id}` : `/an-mod-search ${modName(id)}`,
       lines: commands(example),
     };
   });
@@ -163,20 +163,25 @@ export function ModCliSection() {
           </div>
           <Link
             to={path("/docs/mod-cli")}
-            className="inline-flex items-center gap-2 text-[length:var(--b-t-paragraph-2)] font-medium text-[var(--b-text-primary)] underline-offset-4 hover:underline"
+            className="inline-flex items-center gap-2 text-[length:var(--b-t-paragraph-2)] font-medium text-[var(--b-text-primary)] underline-offset-4 hover:underline! focus-visible:underline!"
           >
             {t("store.cliSetup")}
+            <IconChevronRight
+              size={18}
+              className="shrink-0 rtl:rotate-180"
+              aria-hidden
+            />
           </Link>
         </div>
         <div className="mod-cli-layers mod-cli-deck">
-          {slides.map(({ repo, lines, prompt }, index) => (
+          {slides.map(({ repo, lines, skill }, index) => (
             <div
               key={repo}
               aria-hidden={index !== step}
               inert={index !== step}
               className="mod-cli-slide grid grid-rows-subgrid min-w-0 overflow-hidden rounded-2xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-inset)]"
             >
-              <div className="flex flex-col gap-3 px-4 pt-4 pb-6 sm:px-7">
+              <div className="mod-cli-example flex flex-col gap-3 px-4 pt-4 pb-6 sm:px-7">
                 <div className="flex items-center justify-between">
                   <h3 className={label}>
                     <IconTerminal2 size={18} aria-hidden />
@@ -217,7 +222,7 @@ export function ModCliSection() {
                   ))}
                 </div>
               </div>
-              <div className="flex flex-col gap-2 border-t border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] px-4 pt-4 pb-6 sm:px-7">
+              <div className="mod-cli-example flex flex-col gap-3 border-t border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] px-4 pt-4 pb-6 sm:px-7">
                 <div className="flex items-center justify-between">
                   <h3 className={label}>
                     <IconSparkles size={18} aria-hidden />
@@ -225,13 +230,16 @@ export function ModCliSection() {
                   </h3>
                   <CopySnippet
                     label={t("siteContent.copyPrompt")}
-                    value={prompt}
+                    value={skill}
                     pause={pause}
                   />
                 </div>
-                <p className="m-0 grid text-pretty text-base leading-relaxed">
-                  {prompt}
-                </p>
+                <code
+                  dir="ltr"
+                  className="text-start font-[family-name:var(--b-font-mono)] text-[12px] leading-relaxed [overflow-wrap:anywhere] sm:text-sm"
+                >
+                  {skill}
+                </code>
               </div>
             </div>
           ))}
