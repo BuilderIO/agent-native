@@ -196,11 +196,11 @@ const summaries: Partial<Record<Mod["id"], string>> = {
   "ghostty-assistant-handoff":
     "Capture terminal scrollback or screen output for an assistant with Cmd+Shift+A.",
   "ghostty-fix-this-error":
-    "Select an error and press ⇧⌘I to ask Agent Native how to fix it.",
+    "Select an error and press ⇧⌘I to ask Agent-Native how to fix it.",
   "ghostty-macos-comfort":
     "Use Option as Alt, copy-on-select, balanced padding and the Ctrl+` quick terminal.",
   "ghostty-natural-language-terminal":
-    "Press ⌘I to describe what you want and ask Agent Native for a shell command.",
+    "Press ⌘I to describe what you want and ask Agent-Native for a shell command.",
   "ghostty-toggle-tabs":
     "Jump straight between logs and a shell even when six other tabs sit between them.",
   "helio-custom-scale":
@@ -289,7 +289,7 @@ const summaries: Partial<Record<Mod["id"], string>> = {
     "Open a VS Code workspace file and watch every local project folder appear together in Zed.",
   "zed-quiet-defaults":
     "Hide the minimap, disable telemetry and enable autosave, format on save and Git tabs.",
-  "zen-agent-split-view": "Tile Zen beside your full Agent Native chat window.",
+  "zen-agent-split-view": "Tile Zen beside your full Agent-Native chat window.",
   "zen-arc-command-chrome":
     "Float the address bar over a full-bleed page, Arc style.",
   "zen-ask-my-tabs":
