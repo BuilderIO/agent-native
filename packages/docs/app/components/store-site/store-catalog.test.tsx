@@ -4,9 +4,11 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 
+import frFR from "../../i18n/fr-FR";
 import { loader, meta } from "../../routes/apps.store.$slug";
 import { AppDetail, StoreApps } from "./store-apps";
 import { STORE_META, storeAppsMeta, storeHubMeta } from "./store-meta";
+import { hasModDetail } from "./store-mod-details";
 import { modName } from "./store-mods-copy";
 import { mods } from "./store-mods-data";
 import { storeSharePath } from "./store-pages";
@@ -171,7 +173,9 @@ it("links to the Mods catalog and renders every mod on the hub", () => {
   // Compare the DOM attributes directly. The selector engine missed links containing &.
   const links = screen.getAllByRole("link");
   for (const mod of mods) {
-    const href = "/apps/?tab=mods&mod=" + mod.id;
+    const href = hasModDetail(mod)
+      ? "/apps/mods/" + mod.id + "/"
+      : "/apps/?tab=mods&mod=" + mod.id;
     const link = links.find((item) => item.getAttribute("href") === href);
     expect(link?.textContent).toContain(modName(mod.id));
   }
@@ -183,7 +187,12 @@ it("only advertises the unfiltered English mod mirror and excludes filter text",
     href: "https://www.agent-native.com/apps/mods.md",
   });
   expect(storeHubMeta("", true)).toContainEqual(mirror);
-  expect(storeHubMeta("", true, "fr-fr")).not.toContainEqual(mirror);
+  const french = storeHubMeta("", true, "fr-fr", frFR);
+  expect(french).not.toContainEqual(mirror);
+  expect(french).toContainEqual({
+    property: "og:description",
+    content: frFR.store.installBody,
+  });
   for (const key of ["app", "mod", "category", "q"]) {
     const tags = storeHubMeta("?" + key + "=private-text", true);
     expect(tags).toContainEqual({ name: "robots", content: "noindex" });

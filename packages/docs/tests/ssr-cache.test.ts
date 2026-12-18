@@ -70,6 +70,8 @@ describe("Docs SSR cache key wrapper", () => {
     "/docs/desktop/",
     "/es-es/docs/mods.data",
     "/apps/store/figcraft/_.data",
+    "/fr-fr/apps/mods/figcraft-classic-tools.data",
+    "/apps/mods/pdfcraft-compare-ocr/",
   ])("separates public 404s and Store previews for %s", (pathname) => {
     vi.stubEnv("NETLIFY", "true");
     const headers = new Headers({ "netlify-vary": "query=_routes|index" });

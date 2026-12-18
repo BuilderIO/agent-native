@@ -32,6 +32,7 @@ import { docsPathForSlug } from "./docs-locale";
 import { storeApps } from "./store-site/store-content";
 import { useModCopy } from "./store-site/store-mods-copy";
 import { mods } from "./store-site/store-mods-data";
+import { modHref } from "./store-site/store-pages";
 import { useStorePath, useStoreSite } from "./store-site/store-site-flag";
 import { useDocsTheme } from "./ThemeToggle";
 
@@ -188,7 +189,7 @@ export function SearchModal({
             (mod): SearchResult => ({
               kind: "mod",
               page: t("guides.mods"),
-              path: storePath("/apps", "?tab=mods&mod=" + mod.id),
+              path: modHref(storePath, mod),
               section: modCopy.name(mod.id),
               sectionId: "",
               text: modCopy.summary(mod.id),
