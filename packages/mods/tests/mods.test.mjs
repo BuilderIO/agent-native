@@ -156,7 +156,21 @@ test("clone, plan, apply, edit a real conflict, verify, remove and roll back wit
   assert.equal(two.mods[1].adapted, true);
   assert.equal(run([...resolveOp, "--commit"]).commit, two.commit);
   assert.equal(run(["remove", "second"]).payload, one.payload);
-  assert.equal(run(["rollback"]).payload, two.payload);
+  const restored = run(["rollback"]);
+  assert.equal(restored.payload, two.payload);
+  const receipt = JSON.parse(
+    readFileSync(
+      join(root, ".git/agent-native/operations", restored.operation + ".json"),
+      "utf8",
+    ),
+  );
+  assert.equal(receipt.result, restored.commit);
+  assert.deepEqual(
+    receipt.stack,
+    JSON.parse(
+      git(root, "show", restored.commit + ":.agent-native/mods.lock.json"),
+    ),
+  );
   assert.equal(git(root, "rev-parse", "HEAD"), base);
   assert.equal(git(root, "write-tree"), staged);
   assert.equal(readFileSync(original, "utf8"), "personal\n");
@@ -164,6 +178,42 @@ test("clone, plan, apply, edit a real conflict, verify, remove and roll back wit
     git(root, "show", one.branch + ":item.txt"),
     "first and second changed",
   );
+});
+test("retry after a stopped writer removes only its clean unpublished checkout", (t) => {
+  if (process.platform !== "linux" && process.platform !== "darwin")
+    return t.skip("Lease recovery requires a boot identifier");
+  const { repo, call, mod, env } = setup(t);
+  const common = rootOf(repo).common;
+  const runtime = new URL("../src/runtime.ts", import.meta.url).href;
+  const stop = () => {
+    const child = spawnSync(
+      process.execPath,
+      [
+        "--input-type=module",
+        "-e",
+        `import { withLease } from ${JSON.stringify(runtime)};
+         withLease(".git", () => process.exit(17));`,
+      ],
+      { cwd: repo, env },
+    );
+    assert.equal(child.status, 17, child.stderr.toString());
+    const { id } = JSON.parse(
+      readFileSync(join(common, "agent-native/writer/owner")),
+    );
+    const candidate = join(common, "agent-native/candidates", id);
+    git(repo, "worktree", "add", "-q", "--detach", candidate);
+    return candidate;
+  };
+  const edited = stop();
+  writeFileSync(join(edited, "item.txt"), "personal");
+  const abandoned = stop();
+  const first = mod("first");
+  call(["add", first, "--plan"], 0, repo);
+  assert.ok(existsSync(abandoned));
+  call(["add", first], 0, repo);
+  assert.equal(existsSync(abandoned), false);
+  assert.equal(readFileSync(join(edited, "item.txt"), "utf8"), "personal");
+  assert.ok(!git(repo, "worktree", "list", "--porcelain").includes(abandoned));
 });
 test("a linked checkout cannot take the live writer's lease", (t) => {
   const { home, repo, call, mod } = setup(t);

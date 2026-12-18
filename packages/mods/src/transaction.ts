@@ -76,8 +76,7 @@ export function project(dir: string) {
   const target = () =>
     git(root, ["for-each-ref", "--format=%(objectname)", ref]);
   const tree = (commit: string) => git(root, ["rev-parse", commit + "^{tree}"]);
-  function state() {
-    const expected = target();
+  function state(expected = target()) {
     check(!expected || oid(expected), "Invalid result reference", 3);
     if (expected)
       check(
@@ -377,8 +376,29 @@ export function project(dir: string) {
     git(root, ["worktree", "remove", "--force", dir]);
     return answer;
   }
+  function discardInterrupted(id: string, base: string) {
+    const workspace = join(common, "agent-native", "candidates", id);
+    // A journal may belong to a resolution the user is still editing.
+    if (existsSync(journal(id)) || !existsSync(workspace)) return;
+    const entry = "worktree " + workspace + "\0HEAD " + base + "\0detached";
+    if (
+      realpathSync(workspace) === workspace &&
+      git(root, ["worktree", "list", "--porcelain", "-z"])
+        .split("\0\0")
+        .includes(entry) &&
+      !git(workspace, [
+        "status",
+        "--porcelain",
+        "--ignored",
+        "--untracked-files=all",
+      ])
+    ) {
+      git(root, ["worktree", "remove", workspace]);
+      rmSync(join(common, "agent-native", id + ".index"), { force: true });
+    }
+  }
   function change(mods: Mod[], remove: string[] = [], plan = false) {
-    return withLease(common, () => {
+    return withLease(common, (id) => {
       const { expected, stack, base } = state();
       const steps: Change[] = [];
       for (const mod of mods) {
@@ -445,8 +465,8 @@ export function project(dir: string) {
             drift: add?.manifest.base !== stack.upstream,
           })),
         };
-      const id = randomUUID();
-      const workspace = join(common, "agent-native", "candidates", id);
+      const candidates = join(common, "agent-native", "candidates");
+      const workspace = join(candidates, id);
       const op: Operation = {
         id,
         root,
@@ -459,9 +479,14 @@ export function project(dir: string) {
         steps,
       };
       guard(op);
-      mkdirSync(join(common, "agent-native", "candidates"), {
-        recursive: true,
-      });
+      mkdirSync(candidates, { recursive: true });
+      // A plan or an update check can reclaim the lease before the retry.
+      for (const abandoned of readdirSync(candidates))
+        if (
+          /^[\da-f-]{36}$/.test(abandoned) &&
+          existsSync(join(common, "agent-native", "dead-" + abandoned))
+        )
+          discardInterrupted(abandoned, base);
       git(root, ["worktree", "add", "--quiet", "--detach", workspace, base]);
       try {
         return apply(op);
@@ -510,7 +535,8 @@ export function project(dir: string) {
       const id = randomUUID(),
         old = previous.expected || previous.head;
       const result = commit(tree(old), expected, "Roll back source mods");
-      return publish({ ...previous, id, expected, head, root }, result);
+      const { stack } = state(old);
+      return publish({ ...previous, id, expected, head, root, stack }, result);
     });
   }
   return { change, resume, rollback, status };
