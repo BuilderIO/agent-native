@@ -97,6 +97,16 @@ describe("diffFrameAgainstCapture", () => {
     expect(diff(stamped)).toEqual([]);
   });
 
+  it("keeps an edit on an element with no source anchor, located by its nearest anchored ancestor", () => {
+    const { b: _b, ...withoutB } = baseline.elements;
+    const changes = diffFrameAgainstCapture(
+      { id: "f1", html: baseline.html.replace(">One<", ">Uno<") },
+      { ...baseline, elements: withoutB },
+    );
+    expect(summary(changes)).toEqual([["b", "text", "One", "Uno"]]);
+    expect(changes[0]?.anchor).toEqual(at(1));
+  });
+
   it("lists a variant switch as one change and undoes it, and ignores an unchanged variant", () => {
     const withVariant = {
       ...baseline,

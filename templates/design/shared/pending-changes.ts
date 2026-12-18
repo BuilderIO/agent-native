@@ -122,10 +122,17 @@ export function diffFrameAgainstCapture(
       ...extra,
     });
 
-  const compare = (base: Tree.Element, current: Tree.Element, id: string) => {
-    const anchor = elements.get(id)?.anchor;
+  const compare = (
+    base: Tree.Element,
+    current: Tree.Element,
+    id: string,
+    inherited: SourceAnchor | undefined,
+  ) => {
+    const own = elements.get(id)?.anchor;
+    // Shared components (Button, Badge, Input) carry no source anchor of their own; the nearest ancestor's location still tells Build where to look.
+    const anchor = own ?? inherited;
     if (!anchor) return;
-    const copies = nodeIdsAtAnchor(capture.elements, anchor);
+    const copies = own ? nodeIdsAtAnchor(capture.elements, own) : [id];
     const copyIndex =
       attribute(current, JUST_THIS_ONE_ATTRIBUTE) === "true" &&
       copies.length > 1
@@ -183,7 +190,7 @@ export function diffFrameAgainstCapture(
       const twin = id ? baseById.get(id) : undefined;
       if (id && twin && !paired.has(twin)) {
         paired.add(twin);
-        compare(twin, kid, id);
+        compare(twin, kid, id, inherited);
         walk(twin, kid, elements.get(id)?.anchor ?? inherited);
       } else {
         unmatched.push(kid);

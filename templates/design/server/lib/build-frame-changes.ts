@@ -71,6 +71,7 @@ export function describeChange(change: PendingChange): string {
     change.property === "add" || change.property === "remove";
   const max = carriesMarkup ? MAX_HTML_LENGTH : MAX_VALUE_LENGTH;
   return JSON.stringify({
+    nodeId: capped(change.nodeId, MAX_VALUE_LENGTH),
     file: capped(change.anchor.file, MAX_VALUE_LENGTH),
     line: change.anchor.line,
     column: change.anchor.column,

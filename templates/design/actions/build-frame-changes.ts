@@ -220,10 +220,11 @@ export default defineAction({
       changedFiles,
       message:
         (changedFiles === null
-          ? `Builder finished ${changes.length} change(s); which files it changed isn't known.`
+          ? `Sent ${changes.length} change(s) to the app's draft branch (not live); which files Builder changed isn't known.`
           : changedFiles.length > 0
-            ? `Builder changed ${changedFiles.length} file(s) for ${changes.length} change(s).`
-            : `Builder finished without changing files.`) + more,
+            ? `Sent ${changes.length} change(s) to the app's draft branch (not live); Builder changed ${changedFiles.length} file(s).`
+            : `Sent ${changes.length} change(s) to the app's draft branch (not live); Builder finished without changing files.`) +
+        more,
     };
   },
 });
