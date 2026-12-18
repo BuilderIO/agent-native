@@ -26,6 +26,8 @@ style.imagery; // image direction for the selected imagery role
 
 `chooseDesignStyle(visualIntent, guides)` associe un `visualIntent` (`layout`, `tone` et `colors` facultatif) à un style résolu. Lorsque `visualIntent` est absent, les guides choisissent une mise en page. Demandez `visualIntent` au modèle et laissez cette fonction choisir le préréglage.
 
+Chaque mise en page n'a de préréglages que pour certains tons. Pour un ton qu'elle n'a pas, la fonction prend le ton le plus proche dans `nearestTones` que la mise en page possède, pour que le style garde le caractère du brief. `resolveDesignStyle(visualIntent, guides)` renvoie ce style avec son `layout`, le `tone` du préréglage choisi et, lorsque le ton demandé n'avait pas de préréglage, `fallback` avec `requestedTone` et `tone`. Transmettez ce repli au modèle pour qu'il suive le ton demandé là où le préréglage diffère.
+
 ## Schémas
 
 Les schémas de planification et de style sont exportés pour servir de schémas d'entrée ou de sortie d'outil : `visualIntentSchema`, `guideIdSchema`, `styleIdSchema`, `styleParamsSchema`, `styleSummarySchema`, `styleOptionsSchema`, `resolvedStyleSchema`, `captureTarget`, `captureWidth` et `captureHeight`.

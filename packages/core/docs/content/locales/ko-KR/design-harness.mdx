@@ -26,6 +26,8 @@ style.imagery; // image direction for the selected imagery role
 
 `chooseDesignStyle(visualIntent, guides)`는 `visualIntent`(`layout`, `tone`, 선택 사항인 `colors`)를 하나의 해석된 스타일에 대응시킵니다. `visualIntent`가 없으면 가이드가 레이아웃을 고릅니다. 모델에게 `visualIntent`를 요청하고, 프리셋 선택은 이 함수에 맡기세요.
 
+각 레이아웃에는 일부 톤에 대한 프리셋만 있습니다. 레이아웃에 없는 톤이 지정되면 이 함수는 `nearestTones`에서 그 레이아웃에 있는 가장 가까운 톤을 사용하므로, 스타일이 브리프의 성격을 유지합니다. `resolveDesignStyle(visualIntent, guides)`는 그 스타일을 `layout`, 선택된 프리셋의 `tone`과 함께 반환하고, 요청한 톤의 프리셋이 없었다면 `requestedTone`과 `tone`이 담긴 `fallback`도 반환합니다. fallback을 모델에 전달해, 프리셋이 다른 부분에서는 요청한 톤을 따르게 하세요.
+
 ## 스키마
 
 계획 및 스타일 스키마는 도구의 입력 또는 출력 스키마로 사용할 수 있도록 내보내집니다. `visualIntentSchema`, `guideIdSchema`, `styleIdSchema`, `styleParamsSchema`, `styleSummarySchema`, `styleOptionsSchema`, `resolvedStyleSchema`, `captureTarget`, `captureWidth`, `captureHeight`.
