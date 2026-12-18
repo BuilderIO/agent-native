@@ -15,7 +15,7 @@ if (!desktop || !/^[a-f0-9]{40}$/.test(commit))
 const read = (path: string) =>
   readFileSync(join(desktop, "agent-native/mods", path), "utf8");
 const hash = (text: string) => createHash("sha256").update(text).digest("hex");
-const slugs: Record<string, string> = {
+const slugs: Partial<Record<string, string>> = {
   "agent-inbox": "inbox",
   "figcraft-classic": "figcraft-classic-tools",
   "photocraft-history": "photocraft-history-wipe",

@@ -110,7 +110,7 @@ export function shortcut(
     );
     const resource = join(temp, "Contents/Resources");
     const source = dirname(fileURLToPath(import.meta.url));
-    cpSync(source, resource, { recursive: true });
+    cpSync(source, resource, { recursive: true, verbatimSymlinks: true });
     save(join(resource, "package.json"), { type: "module" });
     const cli = existsSync(join(resource, "cli.js")) ? "cli.js" : "cli.ts";
     const args = [
@@ -230,7 +230,8 @@ export async function install(
   };
 }
 export function openApp(app: Installed, foreground = false) {
-  check(app.launch.length, "No known launch command");
+  const executable = app.launch[0];
+  check(executable, "No known launch command");
   const state = project(app.root).status();
   let cwd = app.root;
   if (state.published) {
@@ -239,11 +240,11 @@ export function openApp(app: Installed, foreground = false) {
     if (!existsSync(cwd)) {
       git(app.root, ["worktree", "add", "--detach", cwd, state.commit]);
     }
-    if (app.setup.length && !existsSync(join(cwd, "node_modules")))
+    if (app.setup[0] && !existsSync(join(cwd, "node_modules")))
       command(cwd, app.setup[0], app.setup.slice(1));
   }
   return new Promise((ok, fail) => {
-    const child = spawn(app.launch[0], app.launch.slice(1), {
+    const child = spawn(executable, app.launch.slice(1), {
       cwd,
       detached: !foreground,
       stdio: "ignore",

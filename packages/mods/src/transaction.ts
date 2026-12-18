@@ -25,18 +25,18 @@ import {
 const lock = ".agent-native/mods.lock.json";
 interface Receipt {
   id: string;
-  alias?: string;
+  alias?: string | undefined;
   source: string;
   base: string;
   digest: string;
-  identity?: string;
+  identity?: string | undefined;
   commit: string;
   intent: string;
   checks: { file: string; includes: string }[];
   adapted: boolean;
 }
 interface Stack {
-  schemaVersion: 1;
+  schemaVersion: number;
   upstream: string;
   repo: string;
   stock: string;
@@ -230,8 +230,9 @@ export function project(dir: string) {
       3,
     );
     while (o.steps.length) {
-      const step = o.steps[0],
-        mod = step.add;
+      const step = o.steps[0];
+      check(step, "Missing operation step", 3);
+      const mod = step.add;
       const adapted = !!mode;
       if (!mode) {
         const attempt = (three: boolean) =>
@@ -341,7 +342,11 @@ export function project(dir: string) {
         o.cursor,
         (mod ? "Apply " : "Remove ") + step.id,
       );
-      if (mod) next[next.length - 1].commit = o.cursor;
+      if (mod) {
+        const receipt = next.at(-1);
+        check(receipt, "Missing receipt");
+        receipt.commit = o.cursor;
+      }
       o.stack.mods = next;
       o.steps.shift();
       delete o.verified;

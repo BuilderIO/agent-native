@@ -103,7 +103,8 @@ export function updates(action: string, weekly = false) {
         existsSync(join(dist, "cli.js")),
         "Use the built CLI to enable updates",
       );
-      if (dist !== worker) cpSync(dist, worker, { recursive: true });
+      if (dist !== worker)
+        cpSync(dist, worker, { recursive: true, verbatimSymlinks: true });
       save(join(worker, "package.json"), { type: "module" });
     }
     const spec = job(process.execPath, cli, weekly);
@@ -117,6 +118,7 @@ export function updates(action: string, weekly = false) {
       command(homedir(), bin, args);
     try {
       if (process.platform === "darwin") {
+        check(process.getuid, "LaunchAgents require a user session");
         const plist = join(
           homedir(),
           "Library",
@@ -127,7 +129,7 @@ export function updates(action: string, weekly = false) {
         run(
           "launchctl",
           enable ? "bootstrap" : "bootout",
-          "gui/" + process.getuid!(),
+          "gui/" + process.getuid(),
           plist,
         );
         if (!enable) rmSync(plist);

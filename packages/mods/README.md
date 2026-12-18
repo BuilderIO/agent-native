@@ -36,7 +36,7 @@ All commands accept `--json`. Exit 0 means success, 1 an operational failure, 2 
 
 ## Catalog and compatibility
 
-Discovery uses [the Store index](https://www.agent-native.com/mods/index.json), a validated cache and a packaged fallback. Pass `--catalog <file>` or set `AGENT_NATIVE_MODS_CATALOG` for local discovery. Pinned source files need a network connection on first use. Listings marked desktop require their host.
+Discovery uses [the Store index](https://www.agent-native.com/mods/index.json?utm_source=npm&utm_medium=referral&utm_content=mods-readme), a validated cache and a packaged fallback. Pass `--catalog <file>` or set `AGENT_NATIVE_MODS_CATALOG` for local discovery. Pinned source files need a network connection on first use. Listings marked desktop require their host.
 
 Plain upstream is the default. Only an explicit `install --desktop-base` applies the ordered base patches. The catalog records source tree comparisons for Excalidraw Code window on the Desktop recipe and Paste table on upstream. These are source checks. Build and test the app separately. No command writes to Desktop profiles.
 

@@ -50,12 +50,17 @@ export interface Catalog {
   mods: Listing[];
 }
 export const endpoint = "https://www.agent-native.com/mods/index.json";
-export function catalogData(data: Catalog) {
+export function catalogData(input: unknown) {
   check(
-    data?.schemaVersion === 1 &&
-      oid(data.desktop) &&
-      Array.isArray(data.apps) &&
-      Array.isArray(data.mods),
+    input &&
+      typeof input === "object" &&
+      "schemaVersion" in input &&
+      input.schemaVersion === 1,
+    "Unsupported catalog",
+  );
+  const data = input as Catalog;
+  check(
+    oid(data.desktop) && Array.isArray(data.apps) && Array.isArray(data.mods),
     "Invalid catalog",
   );
   const ids = new Set<string>();
@@ -116,7 +121,8 @@ async function download(url: string) {
   check(res.ok, "Fetch failed: HTTP " + res.status, 1);
   const chunks = [];
   let size = 0;
-  for await (const chunk of res.body!) {
+  check(res.body, "Empty response", 1);
+  for await (const chunk of res.body) {
     size += chunk.length;
     check(size <= 2 * 1024 * 1024, "Response too large");
     chunks.push(chunk);
@@ -183,6 +189,8 @@ export async function fromStore(data: Catalog, ref: string) {
       hash((row.app === "t3" ? s.base : "") + patch) === s.identity,
     "Package does not match catalog",
   );
+  const app = data.apps.find((a) => a.id === row.app);
+  check(app, "Unknown source target");
   return {
     manifest,
     patch,
@@ -191,7 +199,7 @@ export async function fromStore(data: Catalog, ref: string) {
       path +
       "@" +
       data.desktop,
-    repo: data.apps.find((a) => a.id === row.app)!.repo,
+    repo: app.repo,
     alias: row.id,
     identity: s.identity,
     proof: s.proof,

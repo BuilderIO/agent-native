@@ -88,7 +88,7 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
   check(
     Object.hasOwn(allowed, action) &&
       Object.keys(v).every(
-        (key) => key === "json" || allowed[action].includes(key),
+        (key) => key === "json" || allowed[action]?.includes(key),
       ),
     "Unknown command or option. See --help.",
   );
@@ -102,7 +102,7 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
       p.length >= min && p.length <= max,
       "Invalid arguments for " + action,
     );
-  const first = p[0];
+  const first = p[0] ?? "";
   if (action === "install") {
     count(1);
     return install(
@@ -124,7 +124,7 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
   if (action === "shortcut") {
     count(2);
     check(process.platform === "darwin", "Shortcuts require macOS");
-    return { bundle: shortcut(installed(p[1], dir), first) };
+    return { bundle: shortcut(installed(p[1] ?? "", dir), first) };
   }
   if (action === "find" || action === "info") {
     count(action === "find" ? 0 : 1, 1);
@@ -144,7 +144,7 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
         [m.id, m.source?.id, m.title, m.summary, m.app]
           .join(" ")
           .toLowerCase()
-          .includes((first ?? "").toLowerCase()),
+          .includes(first.toLowerCase()),
     );
     return { mods, catalogOrigin, reason };
   }
@@ -163,13 +163,14 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
   }
   if (action === "validate") {
     count(0, 1);
-    const { manifest, digest } = localMod(first ?? ".");
+    const { manifest, digest } = localMod(first || ".");
     return { manifest, digest };
   }
   if (action === "publish") {
     count(0, 1);
-    check(value("to"), "Supply --to owner/repo/path");
-    return publish(first ?? ".", value("to")!, !!v["dry-run"]);
+    const to = value("to");
+    check(to, "Supply --to owner/repo/path");
+    return publish(first || ".", to, !!v["dry-run"]);
   }
   const root = rootOf(target(repo, dir)).root;
   if (action === "diff") {

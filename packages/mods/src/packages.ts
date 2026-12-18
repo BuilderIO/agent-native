@@ -39,7 +39,7 @@ export interface Manifest {
   metadata: { intent: string; checks?: { file: string; includes: string }[] };
 }
 export interface Mod {
-  proof?: import("./catalog.ts").Proof;
+  proof?: import("./catalog.ts").Proof | undefined;
   manifest: Manifest;
   patch: string;
   source: string;
@@ -79,13 +79,13 @@ export function paths(patch: string) {
   const lines = patch.slice(0, -1).split("\n");
   let i = 0;
   while (i < lines.length) {
-    const head = /^diff --git a\/(\S+) b\/\1$/.exec(lines[i++]);
-    check(head, "Expected an ordinary Git diff");
+    const head = /^diff --git a\/(\S+) b\/\1$/.exec(lines[i++] ?? "");
+    check(head?.[1], "Expected an ordinary Git diff");
     const path = safePath(head[1]);
     files.push(path);
     const added = lines[i] === "new file mode 100644";
     if (added) i++;
-    if (/^index [0-9a-f]+\.\.[0-9a-f]+(?: 100644)?$/.test(lines[i])) i++;
+    if (/^index [0-9a-f]+\.\.[0-9a-f]+(?: 100644)?$/.test(lines[i] ?? "")) i++;
     check(
       lines[i++] === "--- " + (added ? "/dev/null" : "a/" + path) &&
         lines[i++] === "+++ b/" + path,
@@ -93,7 +93,9 @@ export function paths(patch: string) {
     );
     let edits = 0;
     while (lines[i]?.startsWith("@@ ")) {
-      const hunk = /^@@ -\d+(?:,(\d+))? \+\d+(?:,(\d+))? @@/.exec(lines[i++]);
+      const hunk = /^@@ -\d+(?:,(\d+))? \+\d+(?:,(\d+))? @@/.exec(
+        lines[i++] ?? "",
+      );
       check(hunk, "Malformed hunk");
       let before = Number(hunk[1] ?? 1),
         after = Number(hunk[2] ?? 1);
@@ -119,12 +121,21 @@ export function paths(patch: string) {
   );
   return files;
 }
-export function validate(m: Manifest, patch: string, legacy = false) {
+export function validate(input: unknown, patch: string, legacy = false) {
   check(
-    m &&
-      ((legacy && m.schemaVersion === 1) || m.schemaVersion === 2) &&
-      m.kind === "source" &&
-      m.defaultOn === false &&
+    input &&
+      typeof input === "object" &&
+      "kind" in input &&
+      input.kind === "source" &&
+      "defaultOn" in input &&
+      input.defaultOn === false &&
+      "metadata" in input &&
+      input.metadata,
+    "Invalid source package",
+  );
+  const m = input as Manifest;
+  check(
+    ((legacy && m.schemaVersion === 1) || m.schemaVersion === 2) &&
       slug(m.app) &&
       slug(m.id) &&
       oid(m.base) &&
@@ -137,7 +148,7 @@ export function validate(m: Manifest, patch: string, legacy = false) {
     m.author,
     m.description,
     m.summary,
-    m.metadata?.intent,
+    m.metadata.intent,
   ])
     check(typeof t === "string" && t.trim(), "Missing manifest text or intent");
   const files = paths(patch);
@@ -179,17 +190,18 @@ export function localMod(folder: string) {
     "Missing README or manifest",
   );
   validate(manifest, patch);
+  check(manifest.target, "Missing target");
   const digest = hash(JSON.stringify(filenames.map((f) => read(join(dir, f)))));
   return {
     manifest,
     patch,
     source: "local:" + digest,
-    repo: manifest.target!.repo,
+    repo: manifest.target.repo,
     digest,
   };
 }
 export function remoteRef(input: string) {
-  const [coordinate, ref, ...rest] = input.split("@"),
+  const [coordinate = "", ref, ...rest] = input.split("@"),
     [owner, name, ...parts] = coordinate.split("/");
   const repo = owner + "/" + name;
   check(
@@ -282,8 +294,7 @@ export function init(root: string, id: string, base: string) {
     schemaVersion: 2,
     kind: "source",
     defaultOn: false,
-    app: repo
-      .split("/")[1]
+    app: basename(repo)
       .toLowerCase()
       .replace(/[^a-z0-9-]/g, "-"),
     id,
@@ -338,9 +349,11 @@ export function publish(dir: string, to: string, dry: boolean) {
         "Use the same identity and increase version",
       );
     }
-    filenames.forEach((file, i) =>
-      writeFileSync(join(dest, file), contents[i]),
-    );
+    filenames.forEach((file, i) => {
+      const text = contents[i];
+      check(text, "Missing file content");
+      writeFileSync(join(dest, file), text);
+    });
     git(root, ["add", "--", path]);
     git(root, [
       "commit",
