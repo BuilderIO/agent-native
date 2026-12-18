@@ -1,6 +1,6 @@
 import { defineAction, fail } from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
-import { and, eq } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
@@ -10,6 +10,11 @@ import {
   serializeCommentAiRequest,
 } from "../server/lib/comment-ai.js";
 import { commentAiChangeResource } from "../server/lib/document-change-resource.js";
+import {
+  prepareDocumentComments,
+  readDocumentCommentRows,
+  saveDocumentComments,
+} from "../server/lib/document-comment-store.js";
 import { resolveDocumentTextEdits } from "../shared/document-text-edits.js";
 import {
   documentRevisionToken,
@@ -100,17 +105,22 @@ export default defineAction({
     }
 
     const now = new Date().toISOString();
+    await prepareDocumentComments(request.documentId);
     await getDb().transaction(async (tx) => {
-      await tx
-        .update(schema.documentComments)
-        .set({ resolved: 0, updatedAt: now })
-        .where(
-          and(
-            eq(schema.documentComments.documentId, request.documentId),
-            eq(schema.documentComments.threadId, request.threadId),
-            eq(schema.documentComments.ownerEmail, request.ownerEmail),
-          ),
-        );
+      const thread = await readDocumentCommentRows(
+        tx,
+        {
+          documentId: request.documentId,
+          threadId: request.threadId,
+          pageOwner: request.ownerEmail,
+        },
+        "wait",
+      );
+      await saveDocumentComments(
+        tx,
+        request.documentId,
+        thread.map((comment) => ({ ...comment, resolved: 0, updatedAt: now })),
+      );
       await tx
         .update(schema.commentAiRequests)
         .set({

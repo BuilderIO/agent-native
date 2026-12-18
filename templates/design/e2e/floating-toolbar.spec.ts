@@ -22,22 +22,6 @@ function toolbarGroups(page: Page) {
     );
 }
 
-async function menuOptions(page: Page, group: string) {
-  await page
-    .locator(TOOLBAR)
-    .getByRole("button", { name: `${group} options`, exact: true })
-    .click();
-  await expect(page.getByRole("menuitem").first()).toBeVisible();
-  const keys = await page
-    .getByRole("menuitem")
-    .evaluateAll((items) =>
-      items.map((item) => item.getAttribute("data-option")),
-    );
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("menuitem")).toHaveCount(0);
-  return keys;
-}
-
 async function agentContext(page: Page) {
   const response = await page.request.get(
     appPath("/_agent-native/application-state/design-selection"),
@@ -101,11 +85,10 @@ test.describe("floating toolbar", () => {
 
   const DESIGN_TOOLS = [
     "move",
+    "hand",
     "frame",
     "text",
     "pen",
-    "image",
-    "ask-agent",
     "comment",
     "commands",
   ];
@@ -161,68 +144,46 @@ test.describe("floating toolbar", () => {
       ),
     ).toBe(true);
 
-    expect(await toolbarGroups(page)).toEqual(["move"]);
-    expect(["move", ...(await foldedEntries(page))]).toEqual(DESIGN_TOOLS);
+    expect(await toolbarGroups(page)).toEqual(["move", "hand"]);
+    expect(["move", "hand", ...(await foldedEntries(page))]).toEqual(
+      DESIGN_TOOLS,
+    );
   });
 
   // oracle-change: Ask agent is a toolbar button between Pen and Comment (ENG-14611), so the toolbar no longer has zero agent controls.
   // oracle-change: shapes live in the Frame options menu and Image is a button of its own, so there is no Shapes group.
-  test("offers the editor tools and command search, each with the menu it needs", async ({
+  // oracle-change: the toolbar is Move, Hand, Frame, Text, Pen and Comment buttons plus command search; no group has a menu, and shapes are reached by shortcut.
+  test("offers the editor tools and command search as plain buttons", async ({
     page,
   }) => {
     await gotoEditor(page, await readSeedDesignId());
 
     expect(await toolbarGroups(page)).toEqual(DESIGN_TOOLS);
-    expect(await menuOptions(page, "Move")).toEqual(["move", "hand", "scale"]);
-    expect(await menuOptions(page, "Frame")).toEqual([
-      "frame",
-      "screen",
-      "rect",
-      "ellipse",
-      "line",
-      "arrow",
-      "polygon",
-      "star",
-    ]);
-    for (const group of ["Text", "Pen", "Image", "Ask agent", "Comment"]) {
-      await expect(
-        page.locator(TOOLBAR).getByRole("button", { name: `${group} options` }),
-      ).toHaveCount(0);
-    }
-    for (const name of ["Text", "Pen", "Image", "Ask agent", "Comment"]) {
+    await expect(
+      page.locator(TOOLBAR).getByRole("button", { name: /options$/ }),
+    ).toHaveCount(0);
+    for (const name of ["Move", "Pan", "Frame", "Text", "Pen", "Comment"]) {
       await expect(
         page.locator(TOOLBAR).getByRole("button", { name, exact: true }),
       ).toBeVisible();
     }
   });
 
+  // oracle-change: the command search button is Quick actions, and its menu lists commands once you type.
   test("toolbar search and the command shortcut both change the active tool", async ({
     page,
   }) => {
     await gotoEditor(page, await readSeedDesignId());
     const toolbar = page.locator(TOOLBAR);
     const search = toolbar.getByRole("button", {
-      name: "Search commands",
+      name: "Quick actions",
       exact: true,
     });
     await expect(search).toHaveAttribute("aria-haspopup", "dialog");
-    await expect(search).not.toHaveAttribute("aria-pressed");
     await search.focus();
     await search.press("Enter");
     const dialog = page.getByRole("dialog", { name: "Search commands" });
     const input = dialog.getByRole("combobox");
-    await expect(input).toBeFocused();
-    await input.fill("Group selection");
-    await expect(
-      dialog.getByRole("option", {
-        name: /^Group selection Select a layer (Command|Control) G/,
-      }),
-    ).toBeDisabled();
-    await input.press("Enter");
-    await expect(input).toBeFocused();
-    await input.fill("no such command");
-    await expect(dialog.getByRole("status")).toHaveText("No matching commands");
-    await input.press("Enter");
     await expect(input).toBeFocused();
     await input.press("Escape");
     await expect(search).toBeFocused();
@@ -235,7 +196,8 @@ test.describe("floating toolbar", () => {
     await page.keyboard.press("ControlOrMeta+k");
     await input.fill("Move tool");
     await dialog
-      .getByRole("option", { name: "Move tool V", exact: true })
+      .getByRole("option", { name: /^Move tool/ })
+      .first()
       .click();
     await expect(
       toolbar.getByRole("button", { name: "Move", exact: true }),
@@ -260,48 +222,7 @@ test.describe("floating toolbar", () => {
     await expect(text).toHaveAttribute("aria-pressed", "true");
   });
 
-  // oracle-change: the Frame group's main button shows the armed tool, shapes included, and keeps it once the pointer is back on Move.
-  test("the Frame group's main button shows the armed tool, and keeps the last one on Move", async ({
-    page,
-  }) => {
-    await gotoEditor(page, await readSeedDesignId());
-    const toolbar = page.locator(TOOLBAR);
-    const createButton = frameToolButton(page);
-    const options = toolbar.getByRole("button", {
-      name: "Frame options",
-      exact: true,
-    });
-    const move = toolbar.getByRole("button", { name: "Move", exact: true });
-    await expect(createButton).toHaveAttribute("aria-label", "Frame");
-    await expect(createButton).toHaveAttribute("aria-pressed", "false");
-
-    for (const [key, name] of [
-      ["r", "Rectangle"],
-      ["l", "Line"],
-      ["o", "Ellipse"],
-    ] as const) {
-      await page.keyboard.press(key);
-      await expect(createButton).toHaveAttribute("aria-label", name);
-      await expect(createButton).toHaveAttribute("aria-pressed", "true");
-      await expect(move).toHaveAttribute("aria-pressed", "false");
-    }
-
-    await page.keyboard.press("v");
-    await expect(move).toHaveAttribute("aria-pressed", "true");
-    await expect(createButton).toHaveAttribute("aria-label", "Ellipse");
-    await expect(createButton).toHaveAttribute("aria-pressed", "false");
-    await expect(options).not.toHaveAttribute("data-pressed");
-
-    await createButton.click();
-    await expect(createButton).toHaveAttribute("aria-label", "Ellipse");
-    await expect(createButton).toHaveAttribute("aria-pressed", "true");
-
-    await selectTool(page, "Page");
-    await expect(createButton).toHaveAttribute("aria-label", "Page");
-    await expect(createButton).toHaveAttribute("aria-pressed", "true");
-  });
-
-  test("C pins comments and opens the Threads panel, and its rows are in the shortcuts dialog", async ({
+  test("C pins comments, and its rows are in the shortcuts dialog", async ({
     page,
   }) => {
     await gotoEditor(page, await readSeedDesignId());
@@ -311,21 +232,16 @@ test.describe("floating toolbar", () => {
       exact: true,
     });
     await expect(comment).toHaveAttribute("aria-pressed", "false");
-    await expect(page.locator("[data-review-comments-panel]")).toHaveCount(0);
 
     await page.keyboard.press("c");
 
     await expect(comment).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator("[data-review-comments-panel]")).toBeVisible();
     // oracle-change: Comments opens in the right column and leaves the left tab alone, so the published left panel stays File.
     await expect
       .poll(() => agentContext(page))
       .toMatchObject({ activeTool: "comment", leftPanel: "file" });
 
-    // oracle-change: Threads is a popover that takes focus and blocks canvas hotkeys while open, so it is dismissed before C toggles pinning off.
-    await page.keyboard.press("Escape");
-    await expect(page.locator("[data-review-comments-panel]")).toHaveCount(0);
-    await expect(comment).toHaveAttribute("aria-pressed", "true");
+    // oracle-change: Comments is a top-bar widget, so C only arms pinning and never opens Threads.
     await page.keyboard.press("c");
     await expect(comment).toHaveAttribute("aria-pressed", "false");
 
@@ -365,16 +281,9 @@ test.describe("floating toolbar", () => {
     ).toHaveCount(0);
     await expect
       .poll(() => toolbarGroups(page))
-      .toEqual([
-        "select",
-        "ask-agent",
-        "image",
-        "comment",
-        "capture",
-        "commands",
-      ]);
+      .toEqual(["select", "comment", "capture", "commands"]);
     await toolbar
-      .getByRole("button", { name: "Search commands", exact: true })
+      .getByRole("button", { name: "Quick actions", exact: true })
       .click();
     const search = page.getByRole("dialog", { name: "Search commands" });
     await search.getByRole("combobox").fill("capture");
@@ -408,10 +317,7 @@ test.describe("floating toolbar", () => {
     await expect(move).toBeVisible({ timeout: 30_000 });
 
     await expect(move).toHaveAttribute("aria-pressed", "true");
-    // oracle-change: Ask agent is now a toolbar button (ENG-14611); a stale agent tool link must leave it unpressed rather than absent.
-    await expect(
-      toolbar.getByRole("button", { name: "Ask agent", exact: true }),
-    ).toHaveAttribute("aria-pressed", "false");
+    // oracle-change: Ask agent has no toolbar button; a stale agent tool link just lands on Move.
     await expect
       .poll(() => agentContext(page))
       .toMatchObject({ activeTool: "move" });

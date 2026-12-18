@@ -104,9 +104,9 @@
 .dispatch-chat-intro h1 {
   margin: 0;
   color: hsl(var(--foreground));
-  font-size: 24px;
+  font-size: clamp(26px, 3vw, 36px);
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
   line-height: 1.25;
 }
 
@@ -190,8 +190,16 @@
   text-align: start;
 }
 
+.dispatch-home-apps__tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 32px 8px 12px;
+}
+
 .dispatch-home-apps__heading {
-  margin: 40px 0 2px 8px;
+  margin: 0;
   color: hsl(var(--foreground));
   font-size: 17px;
   font-weight: 600;

@@ -327,7 +327,7 @@ export const parityMatrix: ParityRow[] = [
       "update-document",
     ],
     exception:
-      "Save-attempt receipt lookup, live collaboration seeding and snapshot adoption, editor mount and merge counts, the flag-gated live-body parity count, and the per-page switch for the flag-gated live-copy writer and its backfill on an editor's open, the block menu's Move to, which adds a block to the end of another page before the editor removes it, and Copy link's reads of the IDs a page's blocks hold and of where a linked block is now are browser-only editor support actions hidden from agent tools with agentTool: false.",
+      "Save-attempt receipt lookup, live collaboration seeding and snapshot adoption, editor mount and merge counts, the Lab-gated live-body parity count, and the per-page switch for the flag-gated live-copy writer and its backfill on an editor's open, the block menu's Move to, which adds a block to the end of another page before the editor removes it, and Copy link's reads of the IDs a page's blocks hold and of where a linked block is now are browser-only editor support actions hidden from agent tools with agentTool: false.",
     reliabilityRisk: "none",
     spinePriority: "P0",
     testCoverage: "covered",
@@ -857,6 +857,28 @@ export const parityMatrix: ParityRow[] = [
     testCoverage: "covered",
     followUpPR: null,
     coverageRefs: ["actions/read-link-summary.db.test.ts"],
+  },
+  {
+    id: "sharing.page-in-a-chat",
+    surface: "sharing",
+    label: "Show a page an agent made in the chat that asked for it",
+    uiEntrypoints: ["app/routes/view.page.tsx"],
+    durableEffect:
+      "None. The chat's view draws the page create-document returned and stores nothing.",
+    uiImplementation:
+      "create-document's result view draws the new page read-only at /view/page inside the chat. When the host kept the page from the view, the view reads it again through the host with get-page-view, which returns the same fields cut to the same size, records no view and refreshes no linked source.",
+    status: "action-backed",
+    actions: ["get-page-view"],
+    exception:
+      "get-page-view serves only that view (agentTool: false), under the caller's own access. It is listed for the app alone (visibility [\"app\"]), so a host that checks its tool list lets the view call it. Content's own UI never calls it, and agents read pages with get-document.",
+    reliabilityRisk: "none",
+    spinePriority: "P2",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/create-document-view.db.test.ts",
+      "app/__tests__/page-view.test.tsx",
+    ],
   },
   {
     id: "sharing.mail-notes",
@@ -1560,6 +1582,7 @@ export const parityMatrix: ParityRow[] = [
       "list-notion-database-sources",
       "preview-content-database-source-attach",
       "refresh-content-database-source",
+      "resolve-github-sync-conflict",
       "suggest-source-join-key",
       "sync-github-folder",
     ],
@@ -1572,6 +1595,7 @@ export const parityMatrix: ParityRow[] = [
       "actions/bind-content-database-source-field.db.test.ts",
       "actions/content-database-source-actions.test.ts",
       "actions/github-pull-requests-source.db.test.ts",
+      "actions/github-source-review.db.test.ts",
       "actions/github-source.db.test.ts",
       "actions/resync-content-database-source.db.test.ts",
       "app/components/editor/database/DatabaseView.github-sources.ui.test.tsx",
@@ -1983,7 +2007,7 @@ export const parityMatrix: ParityRow[] = [
       "app/components/editor/CommentReactions.tsx",
     ],
     durableEffect:
-      "One row per person, emoji, and comment in document_comment_reactions; list-comments returns per-comment counts with the viewer's own reactions, and deleting a comment removes its reactions.",
+      "One row per person, emoji, and comment in agent_review_comment_reactions; list-comments returns per-comment counts with the viewer's own reactions, and deleting a comment removes its reactions.",
     uiImplementation:
       "The reaction chips and add-reaction picker call react-to-comment with an optimistic update, and agents use the same action.",
     status: "action-backed",

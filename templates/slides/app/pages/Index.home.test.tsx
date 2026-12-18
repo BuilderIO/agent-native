@@ -2231,7 +2231,10 @@ describe("Slides prompt-led home", () => {
     agentEngine.state = "unknown";
     agentEngine.missing = false;
     const home = renderHome();
-    expect(screen.queryByRole("status")).toBeNull();
+    // oracle-change: the connect pill keeps an always-mounted empty status region, so only a status with text counts.
+    expect(
+      screen.queryAllByRole("status").filter((node) => node.textContent),
+    ).toHaveLength(0);
     expect(screen.queryByText(/checking ai/i)).toBeNull();
     expect(
       (
@@ -2245,7 +2248,10 @@ describe("Slides prompt-led home", () => {
 
     agentEngine.state = "unavailable";
     await act(async () => home.rerenderHome());
-    expect(screen.queryByRole("status")).toBeNull();
+    // oracle-change: the connect pill keeps an always-mounted empty status region, so only a status with text counts.
+    expect(
+      screen.queryAllByRole("status").filter((node) => node.textContent),
+    ).toHaveLength(0);
     expect(screen.queryByRole("button", { name: "Retry" })).toBeNull();
     expect(
       (

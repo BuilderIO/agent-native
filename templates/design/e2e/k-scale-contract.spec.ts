@@ -8,6 +8,7 @@ import {
   expandAllLayers,
   openAppMenuSubmenu,
   toastLocator,
+  expectToolArmed,
 } from "./helpers";
 import { expect, expectOnlyChanged, styleOf, test, type App } from "./rails";
 
@@ -322,9 +323,8 @@ test("K-dragging a Frame to 1.5x scales its size, borders, spacing and fixed chi
   const before = await app.savedNodes(designId);
 
   await page.keyboard.press("k");
-  await expect(
-    page.getByRole("button", { name: "Scale", exact: true }),
-  ).toHaveAttribute("aria-pressed", "true");
+  // oracle-change: Scale has no toolbar button, so the armed check is that no tool button is pressed.
+  await expectToolArmed(page, "Scale");
   await dragHandleBy(app, fileId, 100, 80);
 
   expect(await renderedBox(app, "ordinary-frame")).toEqual({
@@ -651,9 +651,8 @@ test("board K scales a selected nested Frame through the reserved board file", a
   expect(before.frame.height).toBeCloseTo(90, 0);
 
   await page.keyboard.press("k");
-  await expect(
-    page.getByRole("button", { name: "Scale", exact: true }),
-  ).toHaveAttribute("aria-pressed", "true");
+  // oracle-change: Scale has no toolbar button, so the armed check is that no tool button is pressed.
+  await expectToolArmed(page, "Scale");
   await expect(
     page.getByRole("combobox", { name: "W size in pixels" }),
   ).toHaveValue("120");
@@ -955,9 +954,8 @@ test("K-dragging a Frame to 1.5x scales its SVG child to 120x90, saves it, and u
   const before = await app.savedNodes(designId);
 
   await page.keyboard.press("k");
-  await expect(
-    page.getByRole("button", { name: "Scale", exact: true }),
-  ).toHaveAttribute("aria-pressed", "true");
+  // oracle-change: Scale has no toolbar button, so the armed check is that no tool button is pressed.
+  await expectToolArmed(page, "Scale");
   await dragHandleBy(app, fileId, 100, 80);
 
   expect(await renderedBox(app, "vector-frame")).toEqual({

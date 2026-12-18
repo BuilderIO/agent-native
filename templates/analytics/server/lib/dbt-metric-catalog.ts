@@ -500,6 +500,52 @@ function liveEntry(
   };
 }
 
+const DBT_METRIC_DIRECTORY_LIMIT = 25;
+const DBT_METRIC_SUMMARY_CHARS = 220;
+
+export interface DbtMetricDirectoryEntry {
+  name: string;
+  type?: string;
+  summary?: string;
+}
+
+function metricSummary(description: string | undefined): string | undefined {
+  const paragraph = description
+    ?.split(/\n\s*\n/)[0]
+    ?.replace(/\s+/g, " ")
+    .trim();
+  if (!paragraph) return undefined;
+  return paragraph.length > DBT_METRIC_SUMMARY_CHARS
+    ? `${paragraph.slice(0, DBT_METRIC_SUMMARY_CHARS - 1)}…`
+    : paragraph;
+}
+
+export function dbtMetricDirectory(
+  lookup: DbtMetricLookup | undefined,
+): DbtMetricDirectoryEntry[] | null {
+  if (lookup?.status !== "loaded") return null;
+  const byName = new Map<string, DbtLiveMetric>();
+  for (const catalog of lookup.catalogs) {
+    if (catalog.status === "failed") continue;
+    for (const metric of catalog.metrics) {
+      if (!byName.has(metric.name)) byName.set(metric.name, metric);
+    }
+  }
+  if (byName.size === 0 || byName.size > DBT_METRIC_DIRECTORY_LIMIT) {
+    return null;
+  }
+  return [...byName.values()]
+    .sort((left, right) => left.name.localeCompare(right.name))
+    .map((metric) => {
+      const summary = metricSummary(metric.description);
+      return {
+        name: metric.name,
+        ...(metric.type ? { type: metric.type } : {}),
+        ...(summary ? { summary } : {}),
+      };
+    });
+}
+
 export function summarizeDbtMetricLookup(lookup: DbtMetricLookup): {
   status:
     | "not-connected"
@@ -516,6 +562,7 @@ export function summarizeDbtMetricLookup(lookup: DbtMetricLookup): {
       message?: string;
     }
   >;
+  metrics?: DbtMetricDirectoryEntry[];
   message?: string;
 } {
   if (lookup.status !== "loaded") {
@@ -527,6 +574,7 @@ export function summarizeDbtMetricLookup(lookup: DbtMetricLookup): {
       ...(lookup.status === "unavailable" ? { message: lookup.message } : {}),
     };
   }
+  const metrics = dbtMetricDirectory(lookup);
   return {
     status: dbtMetricLookupComplete(lookup) ? "available" : "partial",
     liveMetricCount: lookup.catalogs.reduce(
@@ -534,6 +582,7 @@ export function summarizeDbtMetricLookup(lookup: DbtMetricLookup): {
         count + (catalog.status === "failed" ? 0 : catalog.metrics.length),
       0,
     ),
+    ...(metrics ? { metrics } : {}),
     connections: lookup.catalogs.map((catalog) =>
       catalog.status === "failed"
         ? { ...catalog.connection, status: "failed", message: catalog.message }

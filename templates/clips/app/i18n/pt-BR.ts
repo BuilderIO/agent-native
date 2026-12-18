@@ -1314,6 +1314,9 @@ const messages = {
     clear: "Limpar filtros",
   },
   libraryGrid: {
+    addToSpace: "Adicionar a um espaço",
+    addedToSpace: "Adição ao espaço concluída ({{count}})",
+    addToSpaceFailed: "Falha ao adicionar ao espaço ({{count}})",
     spaceRoot: "Raiz do espaço",
     libraryRoot: "Raiz da biblioteca",
     engagement: "Engajamento",
@@ -1540,6 +1543,7 @@ const messages = {
     transcript: "Transcrição",
     comment: "Comentário",
     titleOrDescription: "Título ou descrição",
+    meaning: "Relacionado pelo significado",
     matchAt: "Correspondência em {{time}} do vídeo",
   },
   organizationSwitcher: {
@@ -1808,6 +1812,10 @@ const messages = {
     editLabel: "Edit clip title",
   },
   chapterList: {
+    intro: "Introdução",
+    copyChapters: "Copiar capítulos",
+    loopSelection: "Repetir seleção",
+    stopLoop: "Parar repetição",
     add: "Adicionar capítulos",
     editLabel: "Editar capítulos",
     placeholder: "0:00 Introdução\n1:30 Próxima seção",

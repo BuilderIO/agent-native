@@ -4,6 +4,10 @@ import {
   isOutsideAgentCall,
 } from "@agent-native/core/action";
 import { createFusionAgentFeed } from "@agent-native/core/server";
+import {
+  getRequestOrgId,
+  getRequestUserEmail,
+} from "@agent-native/core/server/request-context";
 import { assertAccess } from "@agent-native/core/sharing";
 import { and, eq, lt } from "drizzle-orm";
 import { nanoid } from "nanoid";
@@ -11,7 +15,12 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { requireAnStudio } from "../server/lib/an-studio.js";
-import { APP_RUN_MAX_WAIT_MS, runFusionAgent } from "../server/lib/app-runs.js";
+import {
+  APP_RUN_MAX_WAIT_MS,
+  runFusionAgent,
+  trackAppRunFinished,
+  trackedAppRunColumns,
+} from "../server/lib/app-runs.js";
 import {
   buildPrompt,
   collectPendingChanges,
@@ -39,9 +48,15 @@ export default defineAction({
     openWorldHint: true,
   },
   description:
-    "Build: send the pending changes on the design's captured frames (each frame compared with its capture) to the app's coding agent in one run, so it writes them into the draft. Returns how many changes were sent and which files changed (null when the run's files are unknown). The changes stay pending until each frame is refreshed, which marks them landed or missed.",
+    "Builds the pending canvas edits of the chosen captured frames (or all when frameIds is omitted) and asks the app's coding agent to apply them and report what it did. Returns how many changes were sent and which files changed (null when the run's files are unknown). Only copies carry edits; the live frame is the running app and has none.",
   schema: z.object({
     designId: z.string().describe("Design project ID backed by a Builder app."),
+    frameIds: z
+      .array(z.string())
+      .optional()
+      .describe(
+        "Build only these captured frames' pending changes. Omit to build every frame.",
+      ),
   }),
   outputSchema: z.object({
     sentCount: z.number(),
@@ -51,7 +66,7 @@ export default defineAction({
   }),
   needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
   mcpTool: false,
-  run: async ({ designId }, ctx) => {
+  run: async ({ designId, frameIds }, ctx) => {
     await requireAnStudio();
     const access = await assertAccess("design", designId, "editor");
     const design = access.resource as typeof schema.designs.$inferSelect;
@@ -62,7 +77,10 @@ export default defineAction({
       });
     }
 
-    const pending = await collectPendingChanges(designId);
+    const chosen = frameIds ? new Set(frameIds) : null;
+    const pending = (await collectPendingChanges(designId)).filter(
+      (change) => !chosen || chosen.has(change.frameId),
+    );
     if (pending.length === 0) {
       return {
         sentCount: 0,
@@ -74,7 +92,7 @@ export default defineAction({
 
     const db = getDb();
     const startedAt = new Date().toISOString();
-    await db
+    const swept = await db
       .update(schema.designAppRuns)
       .set({ outcome: "unconfirmed", finishedAt: startedAt })
       .where(
@@ -87,10 +105,26 @@ export default defineAction({
             new Date(Date.now() - APP_RUN_MAX_WAIT_MS).toISOString(),
           ),
         ),
+      )
+      .returning(trackedAppRunColumns());
+    for (const row of swept)
+      trackAppRunFinished(
+        row,
+        design.ownerEmail,
+        "unconfirmed",
+        undefined,
+        ctx?.omitFromPersistedHistory === true,
       );
 
     const batchId = nanoid();
     const forBatch = eq(schema.designFusionEdits.batchId, batchId);
+    const editorEmail = getRequestUserEmail();
+    if (!editorEmail) {
+      fail("Sign in to edit.", {
+        errorCode: "unauthenticated",
+        statusCode: 401,
+      });
+    }
     await db.insert(schema.designFusionEdits).values(
       changes.map((change) => ({
         id: nanoid(),
@@ -101,6 +135,8 @@ export default defineAction({
         change: JSON.stringify(change),
         status: "unconfirmed" as const,
         batchId,
+        ownerEmail: editorEmail,
+        orgId: getRequestOrgId(),
         sentAt: startedAt,
         updatedAt: startedAt,
       })),
@@ -114,11 +150,11 @@ export default defineAction({
     let result: Awaited<ReturnType<typeof runFusionAgent>>;
     try {
       result = await runFusionAgent(
-        { designId, kind: "build", buildBatchId: batchId },
+        { designId, kind: "build", buildBatchId: batchId, ctx },
         {
           projectId: fusionApp.projectId,
           branchName: fusionApp.branchName,
-          prompt: buildPrompt(changes),
+          prompt: await buildPrompt(designId, changes),
           fireAndForget: false,
           timeoutMs: APP_RUN_MAX_WAIT_MS,
           onEvent: feed.onEvent,

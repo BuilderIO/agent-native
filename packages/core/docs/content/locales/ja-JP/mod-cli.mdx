@@ -1,0 +1,50 @@
+---
+title: "Mod CLI と Agent Skills"
+description: "Mod CLI はオープンソース アプリのローカル コピーを作成します。ターミナルやコーディング エージェントで Git ブランチ上に機能を追加します。"
+---
+
+# Mod CLI と Agent Skills
+
+Mod CLI はオープンソース アプリの個人用コピーを作成します。このクイックスタートでは、スプレッドシートのセルをキャンバスに貼り付けられるよう、Excalidraw に [Paste table](/apps/mods/excalidraw-paste-table/) を追加します。変更内容は別の Git ブランチに保存されます。
+
+## CLI をセットアップする {#setup}
+
+Node.js 24 以降を用意し、Git に名前とメールアドレスを設定します。Excalidraw には Yarn Classic も必要です。
+
+`npx an-mod` を実行するか、スコープ付きパッケージの `npx @agent-native/mods` を使います。
+
+## Paste table を試す {#paste-table}
+
+macOS では、`--dock` オプションで Dock にドラッグできるランチャーを作成します。他のプラットフォームではこのフラグを省略してください。実行前にスクリプトを確認できるよう、[Excalidraw のソース](https://github.com/excalidraw/excalidraw)を確認してください。
+
+```bash
+npx an-mod install excalidraw --dock
+npx an-mod find "paste table" --repo excalidraw
+npx an-mod add excalidraw-paste-table --repo excalidraw --plan
+```
+
+プランでターゲット、ファイル、ベースを確認してください。内容が希望どおりであれば、パッチを適用して結果を起動します。
+
+```bash
+npx an-mod add excalidraw-paste-table --repo excalidraw
+npx an-mod open excalidraw
+```
+
+セルを 2 行コピーしてキャンバスに貼り付け、**テーブル**を選択します。セルを編集してテーブルが動作することを確認してください。直前の変更を取り消すには、`npx an-mod rollback --repo excalidraw` を実行します。
+
+## Agent Skills をセットアップする {#skills}
+
+プロジェクトのディレクトリで、コーディングエージェントに使わせるスキルを選びます。
+
+```bash
+npx skills add https://github.com/BuilderIO/agent-native/tree/main/packages/mods/skills
+```
+
+| スキル                                      | 試してみる依頼内容                                                                                  |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| [install-app](/docs/mod-cli-install/)       | Excalidraw のコピーをセットアップし、macOS ランチャーを作成してください。                           |
+| [find-mods](/docs/mod-cli-stack/)           | スプレッドシートのセルをテーブルに変換する mod を探してください。変更対象ファイルを教えてください。 |
+| [apply-mod](/docs/mod-cli-stack/#conflicts) | Paste table を適用し、以前の mod を維持して差分を見せてください。                                   |
+| [publish-mod](/docs/mod-cli-publish/)       | 変更をパッケージ化して保存先をプレビューしてください。プッシュする前に止めてください。              |
+
+[CLI リファレンス](/docs/mod-cli-reference/)には、スクリプト向けのコマンド、フラグ、終了コードが記載されています。

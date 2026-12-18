@@ -6,6 +6,7 @@ import { InlinePaintField } from "./color-picker-fields";
 import {
   fillFieldEditText,
   parseFillFieldDraft,
+  readFillField,
   type FillFieldReading,
 } from "./fill-field-reading";
 
@@ -117,6 +118,10 @@ export function PaintField({
           uppercase={reading.kind === "hex"}
           {...(reading.kind === "hex" ? { className: "uppercase" } : {})}
           parse={(draft) => parseFillFieldDraft(draft, alpha)}
+          display={(css) =>
+            fillFieldEditText(readFillField({ paint: "solid", value: css })) ??
+            css
+          }
           onCommit={onCommitText}
         >
           <InputSlot>{trigger}</InputSlot>

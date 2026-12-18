@@ -87,6 +87,7 @@ export default {
   root: {
     commandActions: "Aktionen",
     noCommands: "Keine passenden Befehle",
+    quickActions: "Schnellaktionen",
     searchCommands: "Befehle suchen",
     noSelection: "Nichts ausgewählt",
     selectText: "Textebene auswählen",
@@ -117,11 +118,11 @@ export default {
     openNavigation: "Navigation öffnen",
     signedInAs: "Angemeldet als",
     inviteMembers: "Mitglieder einladen",
-    whatsNew: "Neuigkeiten",
     planFree: "Free",
     planPro: "Pro",
     planEnterprise: "Enterprise",
     workspacePlan: "Workspace-Tarif: {{plan}}. Tarif verwalten",
+    organizations: "Organisationen",
     inviteCardTitle: "Mitglieder zu deinem Team hinzufügen",
     inviteCardDescription: "Lade Teammitglieder ein, gemeinsam zu gestalten.",
     dismissInviteCard: "Einladungskarte schließen",
@@ -137,11 +138,10 @@ export default {
     loadError: "Checkliste konnte nicht geladen werden",
     retry: "Erneut versuchen",
     steps: {
-      createDesign: "Erstelle dein erstes Design",
-      useRealData: "Nutze deine echten Daten",
+      buildApp: "Erstelle deine erste App",
+      makeEdits: "Nimm deine ersten Änderungen vor",
       shareFeedback: "Für Feedback teilen",
       inviteTeammate: "Teammitglied einladen",
-      saveTemplate: "Design als Vorlage speichern",
     },
   },
   settings: {
@@ -228,6 +228,7 @@ export default {
     },
   },
   common: {
+    cancel: "Abbrechen",
     loading: "Wird geladen...",
     genericError: "Etwas ist schief gelaufen",
     notifications: "Benachrichtigungen",
@@ -242,6 +243,7 @@ export default {
       flex: "Flex",
       grid: "Raster",
       block: "Block",
+      blockUnavailable: "Block benötigt Inhalt, der im Layout fließt",
       flexTitle: "Flex-Einstellungen",
       gridTitle: "Raster-Einstellungen",
       distribution: "Verteilung",
@@ -871,7 +873,6 @@ export default {
       catalogUnavailable:
         "Die vollständige Schriftbibliothek konnte nicht geladen werden.",
       noTokens: "Keine Schrift-Tokens",
-      noWeightTokens: "Keine Gewichts-Tokens",
     },
     fontFamilies: {
       inherit: "Erben",
@@ -893,6 +894,8 @@ export default {
       bold: "Deutlich",
       extraBold: "Extra fett",
       black: "Schwarz",
+      italic: "{weight} kursiv",
+      variable: "Stärke: {value}",
     },
     textAligns: {
       left: "Links",
@@ -1092,11 +1095,24 @@ export default {
     },
   },
   anStudioLimit: {
-    daily:
-      "Du hast die heutigen Credits aufgebraucht. Sie werden um {{time}} zurückgesetzt.",
-    monthly:
-      "Dein Workspace hat die Credits dieses Monats aufgebraucht. Sie werden um {{time}} zurückgesetzt.",
-    apps: "Du hast das Limit von {{count}} Apps erreicht. Lösche eine, um eine neue zu erstellen.",
+    daily: "Du hast bis {{time}} keine Credits mehr",
+    monthly: "Dein Workspace hat bis {{time}} keine Credits mehr",
+    apps: "Du hast das Limit von {{count}} Apps erreicht",
+    creditsBody:
+      "Der Agent braucht Credits, um Apps zu bauen oder zu aktualisieren. Deine Designs kannst du weiter von Hand bearbeiten. Dein Prompt steht noch im Feld.",
+    creditsBodyJoined:
+      "Der Agent braucht Credits, um Apps zu bauen oder zu aktualisieren. Deine Designs kannst du weiter von Hand bearbeiten. Dein Prompt steht noch im Feld. Deine frühere Anfrage für die Warteliste haben wir notiert.",
+    appsBody:
+      "Lösche eine App, die du nicht mehr brauchst, um Platz zu schaffen, oder trag dich in die Warteliste für mehr Apps ein. Dein Prompt steht noch im Feld.",
+    appsBodyJoined:
+      "Lösche eine App, die du nicht mehr brauchst, um Platz zu schaffen. Dein Prompt steht noch im Feld. Deine frühere Anfrage für die Warteliste haben wir notiert.",
+    joinWaitlist: "Auf die Warteliste",
+    ok: "OK",
+    done: "Fertig",
+    close: "Schließen",
+    joinedTitle: "Du stehst auf der Warteliste",
+    joinFailed:
+      "Eintragen in die Warteliste fehlgeschlagen. Versuch es noch einmal.",
     deleteApp: "Alte App löschen",
   },
   appRuns: {
@@ -1298,11 +1314,11 @@ export default {
       resizeLeftPanel: "Linkes Panel anpassen",
       resizeInspector: "Inspektor anpassen",
       whatsNew: "Neuigkeiten",
-      viewAllUpdates: "Alle Updates ansehen",
       search: "Suchen",
       hideFilePanel: "Dateibereich ausblenden",
       showFilePanel: "Dateibereich einblenden",
       switchPage: "Seite wechseln",
+      newPage: "Neue Seite",
     },
     responsiveInteract: {
       deviceCustom: "Benutzerdefiniert · {{width}}×{{height}}",
@@ -1397,21 +1413,15 @@ export default {
       tooLarge:
         "Diese Seite ist zu groß zum Erfassen. Probiere What's on screen oder Pick a part.",
       nothingPicked: "Wähle zuerst einen Teil der Seite aus.",
+      liveMenu: {
+        selectForAgent: "Für Agent auswählen",
+        comment: "Kommentar",
+        copyToDesign: "In Design kopieren",
+      },
       unreadable: "Die Seite konnte zum Erfassen nicht gelesen werden.",
       failed: "Konnte nicht auf die Zeichenfläche erfassen.",
-      refreshed: "{{name}} aus der App aktualisiert",
-      refreshedBuild:
-        "{{name}} aktualisiert: {{landed}} übernommen, {{missed}} verfehlt",
-      pending: "{{count}} ausstehend",
-      pendingHint:
-        "Änderungen an diesem Frame, die noch nicht im Code sind. Übernimm sie über das Build-Menü.",
-      codeChanged: "Code geändert",
-      codeChangedHint:
-        "Ein Agent hat den Code dieses Frames geändert. Öffne die App auf dieser Seite und wähle dann unter Erfassen Aktualisieren.",
-      statusUnknown: "Status unbekannt",
-      statusUnknownHint:
-        "Konnte nicht prüfen, ob sich der Code dieses Frames geändert hat.",
-      origin: "Erfasst von",
+      notInPreview: "Nicht in der Vorschau",
+      notInPreviewAtWidth: "Bei dieser Breite nicht in der Vorschau",
       originWidth: "{{width}} px breit",
       askAgent: "Agent fragen",
       openInInteract: "In Interact öffnen",
@@ -1756,40 +1766,41 @@ export default {
       binary: "Binärdatei",
       select: "Wähle eine Datei aus",
     },
+    liveFrame: {
+      badge: "Live: die laufende App",
+      building: "Wird gebaut",
+      locked: "Das ist die Live-App. Sie kann nicht bearbeitet werden.",
+      makeCopy: "Kopie erstellen",
+      inspectorTitle: "Live · {{route}}",
+      inspectorBody:
+        "Die laufende App. Sie aktualisiert sich, sobald sich die App ändert. Klick dich im Interaktionsmodus durch; bearbeiten lässt sie sich nicht.",
+      built: "{{name}} in {{route}} gebaut",
+      copyOf: "Kopie von {{route}}",
+      made: "Erstellt",
+      differs: "Abweichungen von Live",
+      frames_one: "{{count}} Frame",
+      frames_other: "{{count}} Frames",
+    },
+    buildChip: {
+      placeholder: "Frage stellen oder Auswahl ändern…",
+      note: "Notiz hinzufügen (optional)",
+      label: "{{name}} bauen · {{detail}}",
+      places_one: "{{count}} Stelle",
+      places_other: "{{count}} Stellen",
+      overlap: "Beide ändern {{route}}. Der Agent führt sie zusammen.",
+      stale:
+        "Diese Kopie basiert auf {{route}} vom {{time}}. Die App hat sich seitdem geändert.",
+      buildOnLatest: "Auf neuestem Stand bauen",
+      refreshFirst: "Erst Kopie aktualisieren",
+      send: "Senden",
+      remove: "Entfernen",
+    },
     build: {
-      trigger: "Build",
-      dismiss: "Änderung verwerfen",
-      text: "Text",
-      loadError: "Deine Änderungen konnten nicht geladen werden",
-      truncated: "Nur die ersten 50 Frames werden auf Änderungen geprüft",
-      cannotDismiss: "Diese Änderung kann hier nicht verworfen werden",
-      added: "Hinzugefügt",
-      removed: "Entfernt",
       copies: "Build ändert alle {{count}} Kopien",
       justThisOne: "Nur dieses",
       justThisOneFailed: "Diese Einstellung konnte nicht geändert werden",
-      run: "Build starten",
-      finished: "Build abgeschlossen",
-      result:
-        "{{landed}} übernommen, {{missed}} verfehlt, {{waiting}} warten auf Aktualisierung",
-      files: "Geänderte Dateien: {{files}}",
-      filesUnknown: "Welche Dateien geändert wurden, ist nicht bekannt",
-      statusLanded: "Übernommen",
-      statusMissed: "Verfehlt",
-      statusSent: "Wartet auf Aktualisierung",
-      statusFailed: "Nicht angewendet",
-      switchTitle: "Mit nicht gebauten Änderungen verlassen?",
-      switchDescription:
-        "Änderungen, die noch nicht im Code der App sind: {{count}}.",
-      stay: "Bleiben",
-      discard: "Verwerfen",
       textFromData:
-        "Dieser Text stammt aus Daten. Bitte den Agenten, ihn zu ändern.",
-      askAgent: "Agent fragen",
-      turnTitle: "Änderungen bauen, bevor du den Agenten fragst?",
-      turnDescription:
-        "Änderungen, die noch nicht im Code der App sind: {{count}}.",
-      cancel: "Abbrechen",
+        "Dieser Text stammt aus Daten. Build ändert ihn dort, wo die Daten definiert sind.",
     },
     signUpToSave: "Registrieren",
     signUpToSaveDescription:
@@ -1827,11 +1838,15 @@ export default {
       star: "Stern",
       text: "Text",
       pen: "Pen",
-      hand: "Hand",
+      hand: "Pan",
       scale: "Scale",
       askAgent: "Agent fragen",
       more: "Weitere Werkzeuge",
       options: "Optionen für {{tool}}",
+    },
+    orgAutoSwitch: {
+      switched: "Zu {{org}} gewechselt",
+      failed: "Organisation konnte nicht gewechselt werden",
     },
     toolHint: {
       done: "Fertig",
@@ -1892,9 +1907,11 @@ export default {
         "Eine Notiz zu allem hinterlassen, für ein Teammitglied oder den Agenten",
       interact: "Die laufende App verwenden",
       design: "Auf der Zeichenfläche bearbeiten",
+      commands: "Befehle suchen und ausführen",
+      zoom: "Zoom und Ansichtseinstellungen",
     },
     imageBar: {
-      tool: "Bild",
+      tool: "Bild erstellen",
       toolHelp: "Bilder aus einem Prompt erzeugen",
       placeholder: "Beschreibe ein Bild",
       model: "Modell",
@@ -1926,6 +1943,15 @@ export default {
       sendFailed:
         "Das konnte nicht an den Agenten gesendet werden. Dein Prompt ist zurück in der Leiste.",
     },
+    textCommands: {
+      alignLeft: "Text linksbündig",
+      alignCenter: "Text zentrieren",
+      alignRight: "Text rechtsbündig",
+      justify: "Text im Blocksatz",
+      uppercase: "Großbuchstaben",
+      lowercase: "Kleinbuchstaben",
+      capitalize: "Wortanfänge groß",
+    },
     keyboardShortcuts: {
       title: "Tastenkürzel",
       close: "Schließen: Tastenkürzel",
@@ -1955,6 +1981,7 @@ export default {
         alt: "Alt",
         shift: "Umschalt",
         arrowDown: "Pfeil nach unten",
+        space: "Leertaste",
         arrowLeft: "Pfeil nach links",
         arrowRight: "Pfeil nach rechts",
         arrowUp: "Pfeil nach oben",
@@ -1993,7 +2020,7 @@ export default {
         frameTool: "Frame",
         textTool: "Text",
         penTool: "Pen",
-        handTool: "Hand",
+        handTool: "Pan",
         scaleTool: "Scale",
         eyedropper: "Pipette",
         commentTool: "Kommentar anheften",
@@ -2506,6 +2533,8 @@ export default {
     copyAgentPrompt: "Agent-Prompt kopieren",
   },
   layersPanel: {
+    stressText: "Text verlängern",
+    checkTapZones: "Tippflächen prüfen",
     title: "Ebenen",
     screens: "Frames",
     pages: "Seiten",
@@ -2659,6 +2688,9 @@ export default {
     decideDescription: "Urteilsvermögen nutzen und weitermachen.",
   },
   promptDialog: {
+    experiment: "Neue Wege",
+    experimentHint:
+      "Erkunde mutigere Layouts und Interaktionen, die zu deinen Vorgaben passen.",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets-Bildauswahl",
     loadingAssetsPicker: "Assets-Auswahl wird geladen",
@@ -2770,7 +2802,6 @@ export default {
     invalidWebsiteUrl: "Gib eine gültige HTTP- oder HTTPS-URL ein.",
     searchDesigns: "Designs suchen…",
     searchPresentations: "Präsentationen suchen…",
-    searchPages: "Seiten suchen…",
     searchDesign: "Design suchen…",
     notReady:
       "Die Anfrage ist noch nicht bereit. Prüfe den ausgewählten Kontext und die Verbindung und versuche es erneut.",
@@ -2781,7 +2812,6 @@ export default {
     design: "Designreferenzen",
     slides: "Folien",
     referenceDesign: "Ein Design als Referenz verwenden…",
-    contentPage: "Content-Seite…",
     connectFigma: "Figma verbinden",
     figmaReference: "Figma-Design…",
     figmaDialogTitle: "Figma-Design hinzufügen",
@@ -2981,7 +3011,7 @@ export default {
     designNextPromptTitle: "Was möchtest du als Nächstes entwerfen?",
     designSomethingNewPromptTitle: "Lass uns etwas Neues gestalten",
     designTodayPromptTitle: "Was gestalten wir heute?",
-    designGreeting: "Was entwerfen wir, {{name}}?",
+    designGreeting: "Was bauen wir, {{name}}?",
     presenceActive_one: "{{count}} Person aktiv",
     presenceActive_other: "{{count}} Personen aktiv",
     designNextAppPromptTitle: "Erwecken wir deine nächste App zum Leben",
@@ -2993,6 +3023,7 @@ export default {
     searchPlaceholder: "Designs suchen...",
     newDesign: "Neue Design",
     newDesignLower: "Neues Design",
+    newFile: "Neue Datei",
     createDesignProject: "Erstellen Sie ein Designprojekt",
     createdBy: "Erstellt von",
     allAuthors: "Alle Autoren",
@@ -3026,6 +3057,8 @@ export default {
     openingDesign: "Design wird geöffnet...",
     skipToEditor: "Direkt zum Editor",
     failedToCreateDesign: "Design konnte nicht erstellt werden",
+    anStudioFlagUnavailable:
+      "Design-Einstellungen konnten nicht geladen werden. Versuche es gleich noch einmal.",
     describeBuild: "Beschreiben Sie, was Sie erstellen möchten...",
     selected: "{{count}} ausgewählt",
     clearVisibleSelection: "Klare sichtbare Auswahl",
@@ -3461,10 +3494,14 @@ export default {
   fusionApp: {
     banner: {
       starting: "Deine App wird gestartet…",
-      building: "Deine App wird erstellt…",
       buildFailed: "Deine App konnte nicht erstellt werden",
-      firstPromptChat: "Die App läuft. Lass Builder sie bauen.",
       retry: "Erneut versuchen",
+    },
+    setup: {
+      title: "Deine App wird eingerichtet",
+      project: "Projekt wird eingerichtet",
+      install: "Benötigtes wird installiert",
+      start: "App wird gestartet",
     },
     menu: {
       previewOrPublish: "App ansehen oder veröffentlichen",

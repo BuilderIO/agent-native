@@ -14,7 +14,24 @@ export function matchesQaUrlExpectation(
       : url.pathname.startsWith(`${appPath}/`)
         ? url.pathname.slice(appPath.length)
         : null;
-  return pathname !== null && pattern.test(pathname + url.search);
+  if (pathname === null) return false;
+
+  // Recipes can name the workspace mount or start at the app-relative path.
+  const route = pattern.source.replace(/^\^/, "").replaceAll("\\/", "/");
+  const suffix = route.slice(appPath.length);
+  const mounted =
+    route.startsWith(appPath) &&
+    (suffix === "" ||
+      suffix === "$" ||
+      suffix.startsWith("/") ||
+      suffix.startsWith("\\?"));
+  if (!mounted) return pattern.test(pathname + url.search);
+
+  if (suffix === "" || suffix === "/") return pathname === "/";
+  if (/^\/[\w/-]+$/.test(suffix)) {
+    return pathname === suffix || pathname.startsWith(suffix + "/");
+  }
+  return pattern.exec(url.pathname + url.search)?.index === 0;
 }
 
 export function waitForQaUrl(

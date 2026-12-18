@@ -6,6 +6,7 @@ import {
   appPath,
 } from "@agent-native/core/client/api-path";
 import { useSession, getBrowserTabId } from "@agent-native/core/client/hooks";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import { buildSignInReturnHref } from "@agent-native/core/client/sign-in-return";
 import { usePersistentSidebarCollapsed } from "@agent-native/toolkit/app-shell";
@@ -120,6 +121,7 @@ import { useSonnerLifecycleToast } from "@/hooks/use-sonner-lifecycle-toast";
 import { useViewTracking } from "@/hooks/use-view-tracking";
 import { withMediaVersion } from "@/lib/media-url";
 import { parsePlaybackSpeed } from "@/lib/playback-speed";
+import { readPublicRecording } from "@/lib/public-recording-read";
 import {
   readRecoverableRecordingBackupForServerId,
   recordingBackupFilename,
@@ -594,6 +596,7 @@ export default function ShareRoute() {
   const [refreshSessionAfterAuth, setRefreshSessionAfterAuth] = useState(false);
   const [processingTimeout, setProcessingTimeout] = useState(false);
   const [panel, setPanel] = useState<SharePanel>("comments");
+  const desktopChat = useHostChat() === "desktop";
   const { collapsed: sidePanelCollapsed, setCollapsed: setSidePanelCollapsed } =
     usePersistentSidebarCollapsed({
       storageKey: "clips:share-sidebar-collapsed",
@@ -648,17 +651,17 @@ export default function ShareRoute() {
       if (agentAccessToken) {
         url.searchParams.set(CLIPS_AGENT_ACCESS_PARAM, agentAccessToken);
       }
-      const cachedMediaAccessToken = queryClient.getQueryData<{
+      const cachedRecording = queryClient.getQueryData<{
         data?: { recording?: { mediaAccessToken?: unknown } };
-      }>(shareQueryKey)?.data?.recording?.mediaAccessToken;
+      }>(shareQueryKey)?.data?.recording;
+      const cachedMediaAccessToken = cachedRecording?.mediaAccessToken;
       const res = await fetch(url.toString(), {
         headers:
           typeof cachedMediaAccessToken === "string" && cachedMediaAccessToken
             ? { "x-clips-media-token": cachedMediaAccessToken }
             : undefined,
       });
-      const data = await res.json().catch(() => ({}));
-      return { ok: res.ok, status: res.status, data };
+      return readPublicRecording(res, Boolean(cachedRecording));
     },
     enabled: !!shareId,
     refetchInterval: (q) => {
@@ -1877,9 +1880,11 @@ export default function ShareRoute() {
                     {t("sharePage.transcript")}
                   </ViewerTabsTrigger>
                 )}
-                <ViewerTabsTrigger value="agent">
-                  {t("sharePage.agent")}
-                </ViewerTabsTrigger>
+                {desktopChat ? null : (
+                  <ViewerTabsTrigger value="agent">
+                    {t("sharePage.agent")}
+                  </ViewerTabsTrigger>
+                )}
               </ViewerTabsList>
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -1982,41 +1987,43 @@ export default function ShareRoute() {
                 </section>
               </TabsContent>
             ) : null}
-            <TabsContent
-              value="agent"
-              className="mt-0 flex min-h-0 flex-1 flex-col overflow-y-auto"
-            >
-              {sessionStatus === "loading" ||
-              sessionStatus === "signing-out" ? null : session ? (
-                <AgentPanel
-                  composerContextProvider={ClipsComposerContextProvider}
-                  emptyStateText={t("recordingPage.askAboutClip")}
-                  dynamicSuggestions={false}
-                  scope={
-                    recording
-                      ? { type: "recording" as const, id: recording.id }
-                      : null
-                  }
-                  missingApiKeySetupLayout="sidebar"
-                  suggestions={[
-                    t("recordingPage.summarizeClip"),
-                    t("recordingPage.findKeyMoments"),
-                    t("recordingPage.listFollowUpActions"),
-                    t("recordingPage.draftQuestions"),
-                  ]}
-                  browserTabId={getBrowserTabId()}
-                  showHeader={false}
-                  showTabBar={false}
-                />
-              ) : (
-                <PublicAgentEmptyState
-                  signupHref={signupHref}
-                  signInHref={signInHref}
-                  onCtaClick={fireShareCtaClick}
-                  onSignup={() => openCreateAccount("agent")}
-                />
-              )}
-            </TabsContent>
+            {desktopChat ? null : (
+              <TabsContent
+                value="agent"
+                className="mt-0 flex min-h-0 flex-1 flex-col overflow-y-auto"
+              >
+                {sessionStatus === "loading" ||
+                sessionStatus === "signing-out" ? null : session ? (
+                  <AgentPanel
+                    composerContextProvider={ClipsComposerContextProvider}
+                    emptyStateText={t("recordingPage.askAboutClip")}
+                    dynamicSuggestions={false}
+                    scope={
+                      recording
+                        ? { type: "recording" as const, id: recording.id }
+                        : null
+                    }
+                    missingApiKeySetupLayout="sidebar"
+                    suggestions={[
+                      t("recordingPage.summarizeClip"),
+                      t("recordingPage.findKeyMoments"),
+                      t("recordingPage.listFollowUpActions"),
+                      t("recordingPage.draftQuestions"),
+                    ]}
+                    browserTabId={getBrowserTabId()}
+                    showHeader={false}
+                    showTabBar={false}
+                  />
+                ) : (
+                  <PublicAgentEmptyState
+                    signupHref={signupHref}
+                    signInHref={signInHref}
+                    onCtaClick={fireShareCtaClick}
+                    onSignup={() => openCreateAccount("agent")}
+                  />
+                )}
+              </TabsContent>
+            )}
             <TabsContent
               value="transcript"
               className="mt-0 min-h-0 flex-1 overflow-y-auto px-3 py-3"
@@ -2027,6 +2034,7 @@ export default function ShareRoute() {
                 accessToken={recording.mediaAccessToken ?? undefined}
               />
               <TranscriptPanel
+                playerRef={playerRef}
                 segments={transcriptSegments}
                 fullText={transcriptFullText}
                 durationMs={recording.durationMs}

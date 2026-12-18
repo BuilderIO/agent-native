@@ -1,0 +1,80 @@
+Mod Store workflow screenshots
+
+The images show the apps listed below with optional Agent-Native mods.
+Product names and marks identify the software shown. No endorsement is implied.
+The app license notices are in ../apps/CREDITS.txt.
+
+FigCraft · Classic UI
+https://github.com/storytold/figcraft
+
+PDFCraft · Compare scanned text
+https://github.com/storytold/pdfcraft
+
+HyperFrames · Replace narration
+https://github.com/heygen-com/hyperframes
+The close-ups show the original Narration panel rendered in isolation with a sample project and simulated audio. The wider images show the editor.
+
+Squoosh · Compress multiple images
+https://github.com/GoogleChromeLabs/squoosh
+Lake and Mountain by James Wheeler, via Pexels
+https://www.pexels.com/photo/lake-and-mountain-417074/
+Landscape Photography of Snowy Mountain by Eberhard Grossgasteiger, via Pexels
+https://www.pexels.com/photo/landscape-photography-of-snowy-mountain-1366919/
+
+Desktop Store icons and screenshots
+
+openpencil-agent-mentions.webp
+  Captured in local OpenPencil with a synthetic design and assistant response.
+  Sample design and simulated assistant response, no account data.
+
+openslide-agent-mentions.webp
+  Local Open Slide build with Agent mentions enabled and a simulated reply.
+
+openpencil-spacing-guides.webp
+  Captured from the local OpenPencil build with Compare gaps enabled.
+
+univer-agent-mentions.webp
+  Local Univer Sheets forecast with and without Agent mentions, with a sample reply.
+
+univer-formula-auditor.webp
+  Local Univer Sheets build with Audit formulas enabled on a sample sales forecast and project budget.
+
+univer-unpivot-columns.webp
+  Local Univer Sheets build with Unpivot columns enabled on a synthetic monthly customer sales table.
+
+openpencil-remap-fonts.webp
+  Local OpenPencil build with Remap fonts enabled on a synthetic design festival poster series.
+
+pdfcraft-find-blanks.webp
+  Local PDFCraft build with Find blanks enabled on a synthetic duplex scan of purchasing records.
+
+univer-match-names.webp
+  Local Univer Sheets build with Match names enabled on synthetic company name lists.
+
+openslide-speaker-notes.webp
+  Captured from the local Open Slide build with Rehearse slide timing enabled using a synthetic board deck.
+
+openslide-print-handouts.webp
+  Product Launch Brief in a local Open Slide build with Print handouts enabled.
+
+openslide-loop-slides.webp
+  Product Launch Brief in a local Open Slide build with Loop slides enabled.
+
+opencode-diff-bookmarks.webp
+  Captured from OpenCode with Diff bookmarks enabled using synthetic diff fixtures.
+
+mailspring-smart-followups.webp
+  Captured from Mailspring with Follow-up nudges enabled using purely synthetic local fixtures.
+
+mailspring-check-recipients.webp
+  Captured in Mailspring with Check recipients and fictional mail.
+
+The Agent-Native Desktop Store supplied the mod icons and sample workspaces.
+The five Agent mentions examples show sample comments and simulated replies.
+The PDFCraft comparison uses a synthetic invoice. DBeaver uses sample orders.
+The Code OSS, Ghostty, Zed and OpenCode examples use sample projects and terminal output.
+The Immich screenshots use generated images. The other app notices are in ../apps/CREDITS.txt.
+
+The paired FigCraft and OpenPencil color vision charts, Ghostty tab switch,
+and Univer match and unpivot results are original Agent-Native Desktop Store
+captures of sample projects, terminal output and fictional customer data.

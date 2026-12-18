@@ -1,0 +1,50 @@
+---
+title: "Mod CLI and Agent Skills"
+description: "The Mod CLI gives you a local copy of an open-source app. Add a feature on a Git branch from your terminal or with a coding agent."
+---
+
+# Mod CLI and Agent Skills
+
+The Mod CLI gives you a personal copy of an open-source app. In this quickstart, you’ll add [Paste table](/apps/mods/excalidraw-paste-table/) to Excalidraw so you can paste spreadsheet cells onto a canvas. The change lives on a separate Git branch.
+
+## Set up the CLI {#setup}
+
+Use Node.js 24 or later and configure your name and email in Git. Excalidraw also needs Yarn Classic.
+
+Run `npx an-mod` or use the scoped package `npx @agent-native/mods`.
+
+## Try Paste table {#paste-table}
+
+On macOS, `--dock` creates a launcher you can drag into the Dock. Omit that flag on other platforms. Review the [Excalidraw source](https://github.com/excalidraw/excalidraw) before running its scripts.
+
+```bash
+npx an-mod install excalidraw --dock
+npx an-mod find "paste table" --repo excalidraw
+npx an-mod add excalidraw-paste-table --repo excalidraw --plan
+```
+
+Check the target, files and base in the plan. When they match what you want, apply the patch and launch the result.
+
+```bash
+npx an-mod add excalidraw-paste-table --repo excalidraw
+npx an-mod open excalidraw
+```
+
+Copy two rows of cells, paste them onto the canvas and choose **Table**. Edit a cell to check that the table works. To undo the last change, run `npx an-mod rollback --repo excalidraw`.
+
+## Set up Agent Skills {#skills}
+
+From your project directory, choose the skills you want your coding agent to use.
+
+```bash
+npx skills add https://github.com/BuilderIO/agent-native/tree/main/packages/mods/skills
+```
+
+| Skill                                       | Try asking                                                                          |
+| ------------------------------------------- | ----------------------------------------------------------------------------------- |
+| [install-app](/docs/mod-cli-install/)       | Set up my own copy of Excalidraw and create a macOS launcher.                       |
+| [find-mods](/docs/mod-cli-stack/)           | Find a mod that turns spreadsheet cells into a table. Show me the files it touches. |
+| [apply-mod](/docs/mod-cli-stack/#conflicts) | Apply Paste table, keep my earlier mods and show me the diff.                       |
+| [publish-mod](/docs/mod-cli-publish/)       | Package my changes and preview the destination. Stop before pushing.                |
+
+The [CLI reference](/docs/mod-cli-reference/) lists the commands, flags and exit codes for scripts.

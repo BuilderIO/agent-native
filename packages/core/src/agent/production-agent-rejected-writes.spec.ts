@@ -1,4 +1,12 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi,
+} from "vitest";
 import { z } from "zod";
 
 const currentTurnEvents = vi.hoisted(() =>
@@ -13,7 +21,11 @@ vi.mock("./run-store.js", () => ({
   getCurrentTurnEventsForThread: currentTurnEvents,
   insertRun: vi.fn(),
   updateRunHeartbeat: vi.fn(),
-  getRunAbortState: vi.fn(async () => ({ aborted: false, reason: null })),
+  getRunAbortState: vi.fn(async () => ({
+    aborted: false,
+    status: "running",
+    reason: null,
+  })),
   insertRunEvent: vi.fn(),
   updateRunStatusIfRunning: vi.fn(),
   markRunAborted: vi.fn(),
@@ -134,6 +146,7 @@ async function runCalls(
       ...(resumed?.history ?? []),
     ],
     actions,
+    toolLimits: { timeoutMs: 1000 },
     ...(approveCalls
       ? {
           approvedToolCalls: calls.map(({ name, input }) =>
@@ -187,6 +200,9 @@ function patchAction(written: string[]) {
 beforeEach(() => {
   vi.clearAllMocks();
   currentTurnEvents.mockResolvedValue([]);
+  // web-request with ${keys.NAME} placeholders needs a signed-in caller.
+  vi.stubEnv("AGENT_USER_EMAIL", "owner@example.com");
+  onTestFinished(() => vi.unstubAllEnvs());
 });
 
 describe("web-request write outcomes", () => {

@@ -34,6 +34,7 @@ export function InlinePaintField({
   children,
   onEnd,
   parse,
+  display,
   onCommit,
 }: {
   ariaLabel: string;
@@ -49,6 +50,7 @@ export function InlinePaintField({
   /** The edit is over, committed or not: the field lost focus. */
   onEnd?: () => void;
   parse: (draft: string) => string | null;
+  display?: (committed: string) => string;
   onCommit: (value: string) => void;
 }) {
   const normalize = (text: string) => (uppercase ? text.toUpperCase() : text);
@@ -68,7 +70,7 @@ export function InlinePaintField({
       setDraft(value);
       return;
     }
-    setDraft(normalize(next));
+    setDraft(normalize(display ? display(next) : next));
     onCommit(next);
   };
   return (
@@ -86,7 +88,11 @@ export function InlinePaintField({
         focusedRef.current = true;
         event.currentTarget.select();
       }}
-      onChange={(event) => setDraft(event.target.value)}
+      onChange={(event) =>
+        setDraft(
+          uppercase ? event.target.value.replace(/^#/, "") : event.target.value,
+        )
+      }
       onKeyDown={(event) => {
         if (event.key === "Enter") {
           event.preventDefault();
@@ -185,6 +191,9 @@ export function ColorValueField({
       uppercase={!wide}
       className={cn(!wide && "uppercase", className)}
       parse={(draft) => parseColorFieldDraft(draft, wide)}
+      display={(committed) =>
+        colorFieldText(colorFromFieldDraft(committed, wide, css) ?? committed)
+      }
       onCommit={(committed) => {
         const next = colorFromFieldDraft(committed, wide, css);
         if (next) onCommit(next);

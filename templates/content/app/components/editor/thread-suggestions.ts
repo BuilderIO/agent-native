@@ -136,6 +136,21 @@ export function reviewUnits(
   });
 }
 
+export function withReviewUnits<Presentation extends { id: string }>(
+  presentations: Presentation[],
+  suggestions: readonly ResourceSuggestion[],
+): Array<Presentation & { unit?: string }> {
+  const unitOf = new Map(
+    reviewUnits(suggestions).flatMap(({ leader, members }) =>
+      members.map((member) => [member.id, leader.id] as const),
+    ),
+  );
+  return presentations.map((presentation) => {
+    const unit = unitOf.get(presentation.id);
+    return unit ? { ...presentation, unit } : presentation;
+  });
+}
+
 /** Whether these pieces are one decision to the reviewer, however many they are. */
 export function reviewedAsOne(pieces: readonly ResourceSuggestion[]) {
   return reviewUnits(pieces).length === 1;
@@ -254,19 +269,13 @@ export function refreshedProposalMembers(
 ) {
   const pending = suggestions.filter(
     (suggestion) =>
-      suggestion.proposalId === proposalId &&
-      suggestion.status === "pending" &&
-      (!exactMembers || members.some((member) => member.id === suggestion.id)),
+      suggestion.proposalId === proposalId && suggestion.status === "pending",
   );
   if (!exactMembers) return pending;
-  return pending.length === members.length &&
-    pending.every((piece) =>
-      members.some(
-        ({ id, revision }) => id === piece.id && revision === piece.revision,
-      ),
-    )
-    ? pending
-    : null;
+  const exact = members.flatMap(({ id, revision }) =>
+    pending.filter((piece) => piece.id === id && piece.revision === revision),
+  );
+  return exact.length === members.length ? exact : null;
 }
 
 const REVIEW_UNIT_DIFF_TYPE = {
@@ -275,9 +284,16 @@ const REVIEW_UNIT_DIFF_TYPE = {
   added: "insert",
 } as const;
 
-/** A unit's change by whole words: by characters, a rewrite reads as noise. */
-export function reviewUnitDiffParts(before: string, after: string) {
-  return wordDiff(before, after).map(({ kind, text }) => ({
+/**
+ * A unit's change by whole words: by characters, a rewrite reads as noise.
+ * `code` diffs by names instead, for a change inside a code block.
+ */
+export function reviewUnitDiffParts(
+  before: string,
+  after: string,
+  code = false,
+) {
+  return wordDiff(before, after, { code }).map(({ kind, text }) => ({
     type: REVIEW_UNIT_DIFF_TYPE[kind],
     text,
   }));

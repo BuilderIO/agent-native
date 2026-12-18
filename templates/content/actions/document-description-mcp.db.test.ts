@@ -150,6 +150,8 @@ beforeAll(async () => {
     "create-document": await import("./create-document.js"),
     "update-document": await import("./update-document.js"),
     "get-document": await import("./get-document.js"),
+    // create-document's view reads its page again with it.
+    "get-page-view": await import("./get-page-view.js"),
     "list-content-spaces": await import("./list-content-spaces.js"),
     "create-content-database": await import("./create-content-database.js"),
     "describe-content-database": await import("./describe-content-database.js"),

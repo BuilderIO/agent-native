@@ -1,5 +1,141 @@
 # @agent-native/toolkit
 
+## 0.245.0
+
+### Minor Changes
+
+- 0d06a35: Add the House app toolkit under `@agent-native/toolkit/app/house/*`: mods, custom views, demo mode, inline embeds, draft style, account navigation, weekday choice, schedule labels, taxonomy, change proposals, bot helpers, the mod store, the scoped House stylesheet, and the House settings sections.
+
+  Also add the drag gesture, fluid gesture physics, pointer-down prefetch and haptics hooks.
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [0d06a35]
+- Updated dependencies
+  - @agent-native/design-system@0.245.0
+  - @agent-native/agentkit@0.245.0
+
+## 0.244.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- ceb29db: Background checks that only watch for a change stop polling while the sync stream is connected. The navigate-command check now follows its app-state event instead of reading every 15 seconds, and a new `useSyncStreamConnected()` hook tells other loops when they can do the same. The multi-tab chat checks agent-team runs every 3 seconds only while a chat or sub-agent is running, and once a minute otherwise.
+- Updated dependencies
+  - @agent-native/agentkit@0.244.0
+  - @agent-native/design-system@0.244.0
+
+## 0.243.0
+
+### Minor Changes
+
+- c58e609: Dashboard table columns take `conditionalFormat`: a green-to-red `scale` across the column's range, or `rules` that tint matching cells positive, negative, or warning. Editors can set a scale from the column header menu.
+- 0c648b5: Dashboard tables draw `GROUP BY ROLLUP` subtotal rows: set `config.subtotalKey` to the column holding each row's `GROUPING()` level, and captures keep it.
+
+### Patch Changes
+
+- 05e6b13: The hosted sign-in page starts Google or ChatGPT sign-in straight away inside Agent-Native Desktop when opened with `?signin_provider=google|chatgpt`.
+- Release all public npm packages with a patch version bump.
+- 6723853: `@agent-native/toolkit/markdown-splice` now writes spaces a document changed within one line, such as the two spaces left where a word was deleted. It still keeps the file's own line wrapping, which was all it compared before, so a change of spacing alone no longer read as no change. Words added to a line stay on it, whatever the new text wraps at. When two blocks read alike, as a heading and a new title with the same words can, each block of the file pairs with the one the new text writes the same way, in files with CRLF line endings too.
+- 3838da5: Removing a skill in Settings → Skills now removes every file in its folder, not only its `SKILL.md`, and adding it again keeps its name instead of getting `-2`. Where the host moves removed skills to Trash, the whole folder moves and restores together. `useDeleteResource({ skillFolder: true })` and `DELETE /_agent-native/resources/:id?skillFolder=true` ask for this; a delete without them still deletes one file.
+- Updated dependencies
+  - @agent-native/agentkit@0.243.0
+  - @agent-native/design-system@0.243.0
+
+## 0.242.0
+
+### Minor Changes
+
+- c06cf4a: Dashboard panels can draw scatter, radar, radial bar, treemap, sunburst, Sankey and waterfall charts. Bar charts can lie horizontal, bar and area charts can stack to 100%, lines and areas can be linear or stepped, pies can be donuts, and line, area and bar charts can add a zoom slider and error bars.
+- 1ffe092: Apps can list their own connections on Settings › Integrations with `SettingsTabsPage`'s new `appIntegrations` prop. Each tile sits under Connected or Recommended and opens a page the app renders at `/settings/integrations/<id>`.
+
+### Patch Changes
+
+- 329a214: The composer shows a notice with a Cancel button while before-send checks run, and keeps the draft when cancelled.
+- bff0172: Use the centered minimal sign-in card across all hosted apps, standardize social provider labels to "Continue with Google" and "Continue with ChatGPT" with compact 8px spacing, move the subtle Terms/Privacy notice below the card, and enable automatic Builder signup on apps.agent-native.com.
+- 329a214: The composer now says "Building design changes" with a Cancel action while AN Studio builds pending edits, instead of "Waiting to send".
+- 936e9fd: A chat that talks to another server now checks that server before sending. Its message box used to check the page's own address, so the Clips desktop meeting panel always said "Couldn't confirm AI is ready." and never sent a question. When that check fails, the chat shows one warning instead of two.
+- 2756e5e: The shared icon picker clears its search and any save or upload error each time it opens, including when an app opens it through its `open` prop, as Content's column menu does.
+- d5fb1dc: A run's finished steps now stay on screen while a final-answer check withdraws the draft reply and the agent writes it again, instead of disappearing until the run ends.
+- a2ab717: Metric tiles accept a click handler that opens a drill-down, and `config.drilldown` is valid on metric panels.
+- Release all public npm packages with a patch version bump.
+- 0be3ef7: Settings → Skills has one Add skill box. It takes a GitHub link to a repo, folder or `SKILL.md` (read through the person's GitHub connection, or GitHub's public download), a ZIP, a Claude `.skill` file, a ChatGPT skill download, a folder, a `SKILL.md`, pasted text, or a description for the agent to write from. It previews each skill with its files and any lines worth a second look, then adds the picked skills for you, or for the whole organization when an admin chooses "Add for everyone". Each skill keeps every text file it came with. The box is served by a new `POST /_agent-native/resources/skills-import` route, and `useSkillImport()` calls it from the client.
+- fcddfd8: Keep a configured signup legal notice suffix when the sign-up terms line is combined with Builder's.
+- 34512ab: Adding a skill from a big GitHub repository no longer times out when the person has a GitHub connection. When a link covers more than 80 files, a public repository is read as one archive download instead of one request per file. When there's no usable archive (a private repository, one over the download cap, or an app without the ZIP reader), it still reads through the connection up to 120 files, and past that asks for a link to one skill's folder. When the connection can't open a repository, the Add skill box says so instead of asking to connect GitHub, and a timed-out import says it took too long, in every language, instead of showing an empty error.
+- d59e218: Keep sonner toasts from picking up the design system's `.toast` styles, which collapsed top-positioned toasts to their padding.
+- 02aff73: Show the first word of a streaming reply sooner when the next chunk stalls, while keeping later words at their usual pace.
+- 57cc356: Keep a dashboard table's first column in view while the table scrolls sideways.
+- ed2988f: A class change on any element no longer makes the browser restyle that element's whole subtree. The typography plugin's `not-prose` test is now a class selector, and the diagram rules that styled what sits inside a box or pill render with each diagram. A click on the text inside a block's button also stays with the button, so it no longer selects the whole block and focuses the editor.
+- Updated dependencies [e419d7f]
+- Updated dependencies
+- Updated dependencies [e419d7f]
+- Updated dependencies [e419d7f]
+  - @agent-native/design-system@0.242.0
+  - @agent-native/agentkit@0.242.0
+
+## 0.241.1
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/agentkit@0.241.1
+  - @agent-native/design-system@0.241.1
+
+## 0.241.0
+
+### Minor Changes
+
+- 0f0a321: Add `@agent-native/toolkit/markdown-splice`, which writes an edited document back to its Markdown file so the file changes only where the document did. Unchanged blocks keep their original bytes in any formatting, a changed paragraph changes only the words that differ, frontmatter keys are edited in place with comments and quoting kept, and raw HTML, math and MDX syntax are never rewritten. A change it can't make exactly is refused with a reason instead of written loosely.
+- 49cb6a1: Add Sign in with ChatGPT (OpenAI OIDC) support via `OPENAI_CLIENT_ID` / `OPENAI_CLIENT_SECRET`, including Better Auth `genericOAuth` OIDC integration, localized sign-in button with `data-oai-siwc-button` attributes, and organization sign-in method reporting.
+
+### Patch Changes
+
+- 7b3baa8: The composer shows a "Waiting to send" notice with a Cancel button while before-send checks run, and keeps the draft when cancelled.
+- cb86b70: Halve the grid backdrop opacity on hosted login and sign-up pages in both themes, through a new `--grid-backdrop-opacity` input on the grid backdrop part.
+- 4ca645e: Chat tab strip now uses the shared pill tabs and shows only whole tabs (the rest move into an "Open chats" menu). Adds `TabsTabClose` and its pill styles for a close button inside the active tab. The chat switcher menu rows are plain menu items without an inline close button.
+- 7b3baa8: The composer now says "Building design changes" with a Cancel action while AN Studio builds pending edits, instead of "Waiting to send".
+- 9357270: Hide the composer plus menu's section titles visually and keep them as group labels for screen readers; separators now do the grouping.
+- 9357270: Reword the "Connect to your agent" pill to "Connect all your agents", set it in the strong label style, and show Claude, Cursor, Codex and Grok overlapped tightly, with Cursor and Grok inverted in dark mode like OpenAI.
+- d680a08: Show the Connect all your agents pill only on empty home composers, and remove it from MCP server settings.
+- dd6b083: The first page load keeps at most 4 of the app's own server requests in flight at once, with the page's own reads first, so a fresh serverless deploy wakes a few instances instead of one per request. Background reads (status checks, the runs tray, the model list, credit status and similar) are sent with `priority: "low"`, which `callAction` and `useActionQuery` now accept. The MCP connect identity is shared only while its request is in flight.
+- dd6b083: Send one request on first load for the model picker's engine list, the MCP connect identity and the Builder connection status, instead of one per mounted component.
+- 9357270: Let an app draw the "Connect to your agent" pill above the home title (`PromptHome` `connectPillAbove`) and limit it to home heroes (`ConnectToYourAgentScopeProvider`); both are opt-in and the default is unchanged.
+- 9357270: Presence avatars pick white or near-black initials, whichever has the higher contrast on the user's color.
+- 9357270: Draw tooltips dark in either theme, with an arrow pointing at their trigger. They fade in without overshoot and fade out quickly.
+- 760efbd: `SharedRichEditor` with an empty `value` and a live Y.Doc no longer clears text a peer wrote after the editor mounted when this tab later becomes the lead client or its awareness changes.
+- d77cee5: Use Radix icons for the shared design parts' controls (checkbox, menu, select, combobox, dialog, toast, layer tree, number field, color picker, layout and selection properties).
+
+  A select trigger takes a leading `icon`.
+
+- Release all public npm packages with a patch version bump.
+- 9357270: Draw success toasts in the neutral color; green is now opt-in with `color: "success"`.
+- e5f4ea0: Show plain-language tool approval questions and hide expandable tool arguments while an action is awaiting approval.
+- e376052: Use a localized headline for shared Agent-Native sign-in and show release badges only on app-branded sign-in pages.
+- 10fc029: Let the stacked `@` menu rows, a name over an email or description, grow to fit both lines instead of clipping the second at the one-line button height.
+- 1402ffa: Add an optional app scope for consumers running the shared template inventory tests.
+- 7d49bf4: Fix voice dictation delivering a duplicated sentence when the upload path falls back to the live speech preview transcript.
+- 9357270: Let the font weight picker group its options into sections and stop listing an empty tokens row.
+- Updated dependencies [cb86b70]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [4ca645e]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies
+- Updated dependencies [d77cee5]
+- Updated dependencies [9357270]
+  - @agent-native/design-system@0.241.0
+  - @agent-native/agentkit@0.241.0
+
 ## 0.240.2
 
 ### Patch Changes
@@ -2038,63 +2174,5 @@
 
 - Release all public npm packages with a patch version bump.
 - 58d9dc3: Allow callers to keep the AI presence avatar display-only.
-
-## 0.19.4
-
-### Patch Changes
-
-- e29fee8: Add a shared hook for browser-persisted sidebar collapse preferences.
-- cef8c06: Route Clips' shadcn UI primitives through the shared Toolkit while preserving its intentional line-tab variant.
-- Release all public npm packages with a patch version bump.
-- 73c36ce: Preserve non-overlapping local edits when a newer authoritative rich-document revision arrives, and report overlapping changes without replacing the local draft.
-
-## 0.19.3
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- 760d108: Add an opt-in DataGrid edge affordance that reveals horizontally scrollable content without replacing the native scroll surface.
-
-## 0.19.2
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- 0566ce9: Expose resolved composer model selections so hosts can preserve them during attachment and recovery flows.
-
-## 0.19.1
-
-### Patch Changes
-
-- e74593d: Keep the auth marketing learn-more action in a dedicated top-right layout row.
-- Release all public npm packages with a patch version bump.
-
-## 0.19.0
-
-### Minor Changes
-
-- a1869cc: Render the shared authentication surface with hydratable React and reuse its marketing composition for SSR app entry pages.
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- 349ce5c: Persist Agent-Native prompt drafts synchronously and keep prompt surfaces isolated across refreshes.
-- 353f95a: Split template marketing home routes from authenticated app entries and add the shared browser auth handoff.
-- f0fb6c5: Use the cube spinner for shared loading indicators and the worded loader for full-page states across apps.
-- 03711a6: Keep app launch loaders animated across remounts, randomize their labels, and smoothly resize the centered label.
-
-## 0.18.0
-
-### Minor Changes
-
-- 163dd55: Add a shared font family picker for design and editor toolbars.
-
-### Patch Changes
-
-- 844fa10: Show the AI initials in collaborator presence avatars and expose the editing status on hover.
-- 4af2889: Use the cube loader for app shells and agent activity, with long-running hints delayed to five minutes.
-- Release all public npm packages with a patch version bump.
-- dcc9f89: Remove the separate AI editing pill so the agent presence circle carries the status tooltip.
-- 5b7a8ea: Replace flashing skeleton pulses with a smooth whole-surface loading shine.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

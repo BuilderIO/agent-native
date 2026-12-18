@@ -1,0 +1,102 @@
+import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import { renderToStaticMarkup } from "react-dom/server";
+import { MemoryRouter } from "react-router";
+import { expect, it } from "vitest";
+
+import { docsI18nCatalog } from "../../i18n";
+import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
+import { loader } from "../../routes/apps.alternatives.$slug";
+import { DOCS_LOCALES } from "../docs-locale";
+import { StoreAlternatives } from "./store-alternatives";
+import { alternatives, alternativesForApp } from "./store-alternatives-data";
+import { appScreenshots, storeApps } from "./store-content";
+import { listingCopy } from "./store-listing-copy";
+
+const siteUrl = "https://www.agent-native.com";
+
+it("groups public listings by product and keeps their canonical paths", () => {
+  for (const app of storeApps) {
+    // oracle-change: A listing can stand on its own without a replacement claim.
+    const product = listingCopy(app.id)?.alternative;
+    const products = alternativesForApp(app.id).map((guide) => guide.name);
+    expect(products).toEqual(expect.arrayContaining(product ? [product] : []));
+    expect(products.length > 0).toBe(!!product);
+  }
+  expect(alternatives).toHaveLength(55);
+  expect(
+    alternatives.find((g) => g.slug === "google-docs")?.apps.map((a) => a.id),
+  ).toEqual(["wordcraft"]);
+  expect(alternatives.find((g) => g.slug === "figma")?.apps[0].id).toBe(
+    "openpencil",
+  );
+  expect(
+    alternatives
+      .find(({ slug }) => slug === "figma")
+      ?.apps.map((app) => app.id),
+  ).toEqual(expect.arrayContaining(["figcraft", "openpencil", "design"]));
+  expect(alternativesForApp("code-server")).toContainEqual(
+    expect.objectContaining({ path: "/apps/alternatives/vs-code/" }),
+  );
+  // oracle-change: FilmCraft remains available for CapCut workflows after OpenCut left Desktop browsing.
+  expect(alternativesForApp("opencut")).toEqual([]);
+  expect(alternativesForApp("filmcraft")).toContainEqual(
+    expect.objectContaining({ path: "/apps/alternatives/capcut/" }),
+  );
+  for (const guide of alternatives) {
+    expect(appScreenshots(guide.apps[0]).length).toBeGreaterThan(0);
+  }
+});
+
+it("keeps app links and visible switching advice in the generated guides", async () => {
+  const request = new Request(siteUrl + "/apps/alternatives/photoshop/");
+  const page = await loader({ params: { slug: "photoshop" }, request });
+  if (!("title" in page)) throw new Error("Expected a comparison");
+  const html = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter>
+        <StoreAlternatives page={page} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  const hero = html
+    .split(">")
+    .find((image) =>
+      image.includes('src="/store-preview/apps/photocraft.webp"'),
+    );
+  expect(hero).toContain('loading="eager"');
+  expect(html).toContain('href="/apps/store/photocraft/"');
+  expect(html).toContain('href="agentnative-app://store/app/photocraft"');
+  expect(html).toContain("layered PSD");
+  expect(html).toContain("Work in layers to change one part");
+  // oracle-change: The actual migration test is now the lead, without generic FAQs.
+  expect(html).toContain(page.description);
+  expect(html).not.toContain("How can I customize");
+  expect(html.indexOf('href="/download/"')).toBeLessThan(
+    html.indexOf('href="agentnative-app:'),
+  );
+  const pages = buildAlternativesPages(undefined);
+  expect(
+    pages.filter(({ path }) => path.endsWith("/alternatives/photoshop/")),
+  ).toHaveLength(DOCS_LOCALES.length);
+  expect(new Set(pages.map(({ path }) => path)).size).toBe(pages.length);
+  expect(buildAlternativesPages("false")).toEqual([]);
+});
+
+it("does not serve a directory for an unknown product", async () => {
+  const request = new Request(siteUrl + "/apps/alternatives/unknown/");
+  expect(await loader({ params: { slug: "unknown" }, request })).toMatchObject({
+    init: { status: 404 },
+  });
+});
+
+it.each(["polypane", "chromatic", "fresco", "postman"])(
+  "retires %s in every locale",
+  async (slug) => {
+    for (const locale of DOCS_LOCALES) {
+      const request = new Request(siteUrl + "/apps/alternatives/" + slug + "/");
+      expect(await loader({ params: { slug, locale }, request })).toMatchObject(
+        { init: { status: 404 } },
+      );
+    }
+  },
+);

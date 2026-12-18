@@ -54,6 +54,7 @@ import {
   GUARD_EXIT_COULD_NOT_RUN,
   resolveDiffBase,
 } from "./lib/changed-lines.mjs";
+import { applyGraduatedBaseline } from "./lib/graduated-baselines.mjs";
 
 const GUARD_NAME = "guard:no-new-escape-hatches";
 
@@ -258,7 +259,7 @@ export function runEscapeHatchGuard(cwd: string): GuardOutcome {
       .map((file) => ({ path: file, basePath: null })),
   ].filter((file) => isInScope(file.path));
 
-  const grown: string[] = [];
+  const grownHatches: Array<{ file: string; text: string }> = [];
   for (const file of changed) {
     let headText: string;
     try {
@@ -282,9 +283,24 @@ export function runEscapeHatchGuard(cwd: string): GuardOutcome {
       baseCounts,
       countEscapeHatches(headText, file.path),
     )) {
-      grown.push(`  ${file.path}: ${g.kind} ${g.before} -> ${g.after}`);
+      for (let added = g.before; added < g.after; added++) {
+        grownHatches.push({
+          file: file.path,
+          text: `  ${file.path}: ${g.kind} ${g.before} -> ${g.after}`,
+        });
+      }
     }
   }
+  const grown = [
+    ...new Set(
+      applyGraduatedBaseline(
+        "no-new-escape-hatches",
+        grownHatches,
+        (hatch) => hatch.file,
+        { root: cwd },
+      ).remaining.map((hatch) => hatch.text),
+    ),
+  ];
 
   if (grown.length === 0) {
     return {

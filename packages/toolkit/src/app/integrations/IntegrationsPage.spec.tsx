@@ -5,6 +5,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import englishMessages from "../i18n/catalogs/en-US.js";
+import type { SettingsAppIntegration } from "../settings/SettingsTabsPage.js";
 import type { SettingsShellContextValue } from "../settings/shell/context.js";
 
 const mcpMocks = vi.hoisted(() => ({
@@ -63,7 +64,7 @@ describe("IntegrationsPage", () => {
   let navigate: ReturnType<typeof vi.fn>;
   let setHeader: ReturnType<typeof vi.fn>;
 
-  function render() {
+  function render(appIntegrations?: readonly SettingsAppIntegration[]) {
     const shell: SettingsShellContextValue = {
       route: { page: "integrations", sub: null },
       navigate: navigate as SettingsShellContextValue["navigate"],
@@ -72,7 +73,7 @@ describe("IntegrationsPage", () => {
     return act(async () => {
       root.render(
         <SettingsShellProvider value={shell}>
-          <IntegrationsPage appName="Clips" />
+          <IntegrationsPage appName="Clips" appIntegrations={appIntegrations} />
         </SettingsShellProvider>,
       );
     });
@@ -652,6 +653,50 @@ describe("IntegrationsPage", () => {
       expect(props.presentation).toBe("modal");
       expect(props.open).toBe(false);
     }
+  });
+
+  it("lists the app's own connections under Connected or Recommended, each opening its page", async () => {
+    builderMocks.useBuilderStatus.mockReturnValue({
+      status: { configured: true },
+      loading: false,
+      error: null,
+      stale: false,
+      refetch: vi.fn(),
+    });
+    const appIntegration = (
+      id: string,
+      name: string,
+      connected: boolean | null,
+    ): SettingsAppIntegration => ({ id, name, connected, content: null });
+    await render([
+      appIntegration("dbt", "dbt Cloud", true),
+      appIntegration("warehouse", "Warehouse", null),
+    ]);
+
+    const section = (name: string) =>
+      container
+        .querySelector(`[data-integration-tile="${name}"]`)
+        ?.closest("section")
+        ?.querySelector("h2")?.textContent;
+    expect(section("dbt Cloud")).toBe("Connected");
+    // An unknown status is not shown as connected.
+    expect(section("Warehouse")).toBe("Recommended");
+
+    const dbt = container.querySelector<HTMLAnchorElement>(
+      'a[data-integration-tile="dbt Cloud"]',
+    );
+    if (!dbt) throw new Error("No dbt Cloud tile");
+    expect(dbt.getAttribute("href")).toBe("/settings/integrations/dbt");
+    await act(async () => dbt.click());
+    expect(navigate).toHaveBeenCalledWith("integrations", "dbt");
+
+    await typeQuery("warehouse");
+    expect(
+      container.querySelector('[data-integration-tile="Warehouse"]'),
+    ).not.toBeNull();
+    expect(
+      container.querySelector('[data-integration-tile="dbt Cloud"]'),
+    ).toBeNull();
   });
 
   it("lets a modified click open the page in a new tab", async () => {

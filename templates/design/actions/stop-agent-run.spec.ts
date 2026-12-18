@@ -7,6 +7,8 @@ const mocks = vi.hoisted(() => ({
   assertAccess: vi.fn(),
   fullApp: vi.fn(),
   studio: vi.fn(),
+  stopped: vi.fn(),
+  trackFinished: vi.fn(),
 }));
 
 vi.mock("@agent-native/core/action", () => ({
@@ -35,7 +37,9 @@ vi.mock("../server/db/index.js", () => {
       }),
       update: (table: unknown) => {
         mocks.updated(table);
-        return { set: () => ({ where: async () => undefined }) };
+        return {
+          set: () => ({ where: () => ({ returning: mocks.stopped }) }),
+        };
       },
     }),
   };
@@ -46,6 +50,10 @@ vi.mock("../server/lib/an-studio.js", () => ({
 vi.mock("../server/lib/full-app-lab.js", () => ({
   isFullAppBuildingEnabled: mocks.fullApp,
 }));
+vi.mock("../server/lib/app-runs.js", () => ({
+  trackAppRunFinished: mocks.trackFinished,
+  trackedAppRunColumns: () => ({}),
+}));
 vi.mock("../server/lib/owner-access.js", () => ({
   withOwnerBuilderAccess: (_id: string, fn: () => Promise<unknown>) => fn(),
 }));
@@ -54,10 +62,20 @@ import stopAgentRun from "./stop-agent-run.js";
 
 const draft = {
   resource: {
+    ownerEmail: "owner@example.com",
     data: {
       fusionApp: { projectId: "p", branchName: "b", draftBranchId: "d" },
     },
   },
+};
+
+const stoppedRun = {
+  id: "r1",
+  designId: "d1",
+  kind: "interact-chat",
+  requestedBy: "sam@example.com",
+  startedAt: "2026-12-10T10:00:00.000Z",
+  buildBatchId: null,
 };
 
 describe("stop-agent-run", () => {
@@ -66,6 +84,8 @@ describe("stop-agent-run", () => {
     mocks.abort.mockReset().mockResolvedValue({ aborted: true });
     mocks.running.mockReset().mockResolvedValue([{ id: "r1" }]);
     mocks.updated.mockReset();
+    mocks.stopped.mockReset().mockResolvedValue([stoppedRun]);
+    mocks.trackFinished.mockReset();
     mocks.fullApp.mockReset().mockResolvedValue(true);
     mocks.studio.mockReset().mockResolvedValue(undefined);
   });
@@ -82,6 +102,27 @@ describe("stop-agent-run", () => {
     expect(mocks.updated).toHaveBeenCalledWith(
       expect.objectContaining({ outcome: "outcome" }),
     );
+    expect(mocks.trackFinished.mock.calls).toEqual([
+      [stoppedRun, "owner@example.com", "stopped", undefined, false],
+    ]);
+  });
+
+  it("leaves the ids out of a stop made in a private turn", async () => {
+    await stopAgentRun.run({ designId: "d1" }, {
+      omitFromPersistedHistory: true,
+    } as never);
+
+    expect(mocks.trackFinished.mock.calls).toEqual([
+      [stoppedRun, "owner@example.com", "stopped", undefined, true],
+    ]);
+  });
+
+  it("reports no finish when the run had already ended before Stop marked it", async () => {
+    mocks.stopped.mockResolvedValue([]);
+
+    await stopAgentRun.run({ designId: "d1" }, {});
+
+    expect(mocks.trackFinished).not.toHaveBeenCalled();
   });
 
   it("reports nothing stopped, with the reason, and writes nothing when no turn was running", async () => {

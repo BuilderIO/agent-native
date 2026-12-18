@@ -1,5 +1,136 @@
 # @agent-native/dispatch
 
+## 0.43.19
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- d39d31f: The package test script now scopes Vitest to `src` with `--dir`, so passing test files runs only those files.
+- Updated dependencies [0d06a35]
+- Updated dependencies
+- Updated dependencies [0d06a35]
+  - @agent-native/design-system@0.245.0
+  - @agent-native/agentkit@0.245.0
+  - @agent-native/toolkit@0.245.0
+
+## 0.43.18
+
+### Patch Changes
+
+- d16d1ed: `send-platform-message` and `create-pylon-ticket` send with stored credentials, so they now refuse identities every visitor shares, such as the `AUTH_DISABLED` identity outside local development.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+- Updated dependencies [ceb29db]
+  - @agent-native/agentkit@0.244.0
+  - @agent-native/design-system@0.244.0
+  - @agent-native/toolkit@0.244.0
+
+## 0.43.17
+
+### Patch Changes
+
+- 73fc96c: Keep custom Dispatch workspaces focused on their own apps and direct connections. Offer the desktop download from the account menu and hide public app catalogs.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [05e6b13]
+- Updated dependencies
+- Updated dependencies [6723853]
+- Updated dependencies [3838da5]
+- Updated dependencies [c58e609]
+- Updated dependencies [0c648b5]
+  - @agent-native/toolkit@0.243.0
+  - @agent-native/agentkit@0.243.0
+  - @agent-native/design-system@0.243.0
+
+## 0.43.16
+
+### Patch Changes
+
+- 2167fd5: Show a live, scaled-down preview of each app on its Apps page tile instead of only its icon.
+- 90b9084: Search pinned and workspace apps from an empty chat.
+- 05cafd3: Clear the saved app pane when switching chats so new conversations open without a false restore warning.
+- Release all public npm packages with a patch version bump.
+- d59e218: Keep sonner toasts from picking up the design system's `.toast` styles, which collapsed top-positioned toasts to their padding.
+- Updated dependencies [329a214]
+- Updated dependencies [c06cf4a]
+- Updated dependencies [1ffe092]
+- Updated dependencies [bff0172]
+- Updated dependencies [e419d7f]
+- Updated dependencies [329a214]
+- Updated dependencies [936e9fd]
+- Updated dependencies [2756e5e]
+- Updated dependencies [d5fb1dc]
+- Updated dependencies [a2ab717]
+- Updated dependencies
+- Updated dependencies [0be3ef7]
+- Updated dependencies [e419d7f]
+- Updated dependencies [e419d7f]
+- Updated dependencies [fcddfd8]
+- Updated dependencies [34512ab]
+- Updated dependencies [d59e218]
+- Updated dependencies [02aff73]
+- Updated dependencies [57cc356]
+- Updated dependencies [ed2988f]
+  - @agent-native/toolkit@0.242.0
+  - @agent-native/design-system@0.242.0
+  - @agent-native/agentkit@0.242.0
+
+## 0.43.15
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/agentkit@0.241.1
+  - @agent-native/design-system@0.241.1
+  - @agent-native/toolkit@0.241.1
+
+## 0.43.14
+
+### Patch Changes
+
+- e5e0dee: Return a conflict response when the workspace organization domain is unavailable.
+- 2d97711: Show a retry when Messaging setup cannot load, and offer Add to Slack when saved Slack app credentials are ready for a workspace installation.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [7b3baa8]
+- Updated dependencies [cb86b70]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [4ca645e]
+- Updated dependencies [7b3baa8]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [d680a08]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [dd6b083]
+- Updated dependencies [dd6b083]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [760efbd]
+- Updated dependencies [9357270]
+- Updated dependencies [d77cee5]
+- Updated dependencies [9357270]
+- Updated dependencies
+- Updated dependencies [0f0a321]
+- Updated dependencies [9357270]
+- Updated dependencies [e5f4ea0]
+- Updated dependencies [d77cee5]
+- Updated dependencies [e376052]
+- Updated dependencies [9357270]
+- Updated dependencies [49cb6a1]
+- Updated dependencies [10fc029]
+- Updated dependencies [1402ffa]
+- Updated dependencies [7d49bf4]
+- Updated dependencies [9357270]
+  - @agent-native/toolkit@0.241.0
+  - @agent-native/design-system@0.241.0
+  - @agent-native/agentkit@0.241.0
+
 ## 0.43.13
 
 ### Patch Changes
@@ -1828,104 +1959,5 @@
 - Updated dependencies
 - Updated dependencies [58d9dc3]
   - @agent-native/toolkit@0.19.5
-
-## 0.34.0
-
-### Minor Changes
-
-- cc2a915: Standardize framework persistence on PostgreSQL. Local development uses PGlite,
-  hosted deployments use PostgreSQL, and the database client, schema, migrations,
-  templates, docs, and tooling now target PostgreSQL directly.
-
-### Patch Changes
-
-- cb3a95f: Add opt-in canonical organization federation across Agent-Native app deployments.
-- Release all public npm packages with a patch version bump.
-- f24d3ec: Fix Dispatch metrics app adoption cards to handle unavailable values, rank apps by tracked usage, and progressively reveal the app list.
-- Updated dependencies [e29fee8]
-- Updated dependencies [cef8c06]
-- Updated dependencies
-- Updated dependencies [73c36ce]
-  - @agent-native/toolkit@0.19.4
-
-## 0.33.2
-
-### Patch Changes
-
-- 1466345: Nudge users toward their host agent chat from prompt popovers and shared
-  sidebar surfaces.
-- 9c3eded: Keep the Dispatch Open app action usable for mounted web apps.
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-- Updated dependencies [760d108]
-  - @agent-native/toolkit@0.19.3
-
-## 0.33.1
-
-### Patch Changes
-
-- 485642e: Keep hosted Dispatch app launches inline outside Builder editor sessions.
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-- Updated dependencies [0566ce9]
-  - @agent-native/toolkit@0.19.2
-
-## 0.33.0
-
-### Minor Changes
-
-- 1fc5184: Add friendly automation schedules and webhook triggers.
-
-### Patch Changes
-
-- 4d86bff: Update shared auth pages with per-app product previews and learn-more links.
-- bbbac69: Keep pending Builder app reservations visible for 30 days.
-- Release all public npm packages with a patch version bump.
-- 4deb8a1: Make hosted ask_app submissions retry-safe and return before the MCP transport deadline.
-- Updated dependencies [e74593d]
-- Updated dependencies
-  - @agent-native/toolkit@0.19.1
-
-## 0.32.0
-
-### Minor Changes
-
-- d7d12c0: Add owner-scoped app adoption metrics to the Dispatch admin.
-
-### Patch Changes
-
-- 46abef1: Declare managed Google OAuth capability in app health contracts so deploy verification checks only apps that own the managed connection.
-- d142c4f: Fix workspace app embed session mint returning a 500 for apps whose discovered agent URL is a deep link (e.g. Clips share links). The target MCP connection and A2A audience now resolve through the app's home origin instead of the raw discovered URL.
-- b89ceb2: Hide empty optional sidebar slots when organization controls are unavailable.
-- Release all public npm packages with a patch version bump.
-- 307bd64: Match the Dispatch sidebar mark to its text color and tighten its size.
-- 349ce5c: Persist Agent-Native prompt drafts synchronously and keep prompt surfaces isolated across refreshes.
-- 353f95a: Split template marketing home routes from authenticated app entries and add the shared browser auth handoff.
-- 7c1565b: Register the workspace connection catalog action in Dispatch's server action surface.
-- 01d2112: Retry transient 502–504 gateway responses from workspace app MCP hosts, including HTML error pages.
-- f0fb6c5: Use the cube spinner for shared loading indicators and the worded loader for full-page states across apps.
-- Updated dependencies
-- Updated dependencies [349ce5c]
-- Updated dependencies [353f95a]
-- Updated dependencies [a1869cc]
-- Updated dependencies [f0fb6c5]
-- Updated dependencies [03711a6]
-  - @agent-native/toolkit@0.19.0
-
-## 0.31.29
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- 5820376: Use a monochrome Agent-Native mark in app sidebars.
-- ea6123a: Remove the legacy settings view from agent chat surfaces.
-- 5b7a8ea: Replace flashing skeleton pulses with a smooth whole-surface loading shine.
-- Updated dependencies [844fa10]
-- Updated dependencies [4af2889]
-- Updated dependencies
-- Updated dependencies [dcc9f89]
-- Updated dependencies [163dd55]
-- Updated dependencies [5b7a8ea]
-  - @agent-native/toolkit@0.18.0
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

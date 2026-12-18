@@ -86,6 +86,7 @@ export default {
   root: {
     commandActions: "Ações",
     noCommands: "Nenhum comando correspondente",
+    quickActions: "Ações rápidas",
     searchCommands: "Buscar comandos",
     noSelection: "Nada selecionado",
     selectText: "Selecione uma camada de texto",
@@ -116,11 +117,11 @@ export default {
     openNavigation: "Abrir navegação",
     signedInAs: "Conectado como",
     inviteMembers: "Convidar membros",
-    whatsNew: "Novidades",
     planFree: "Grátis",
     planPro: "Pro",
     planEnterprise: "Enterprise",
     workspacePlan: "Plano do workspace: {{plan}}. Gerenciar plano",
+    organizations: "Organizações",
     inviteCardTitle: "Adicione membros à sua equipe",
     inviteCardDescription: "Convide colegas para criar juntos.",
     dismissInviteCard: "Dispensar cartão de convite",
@@ -136,11 +137,10 @@ export default {
     loadError: "Não foi possível carregar sua lista",
     retry: "Tentar novamente",
     steps: {
-      createDesign: "Crie seu primeiro design",
-      useRealData: "Use seus dados reais",
+      buildApp: "Crie seu primeiro app",
+      makeEdits: "Faça suas primeiras edições",
       shareFeedback: "Compartilhe para receber feedback",
       inviteTeammate: "Convide um colega",
-      saveTemplate: "Salve um design como modelo",
     },
   },
   settings: {
@@ -226,6 +226,7 @@ export default {
     },
   },
   common: {
+    cancel: "Cancelar",
     loading: "Carregando...",
     genericError: "Algo deu errado",
     notifications: "Notificações",
@@ -240,6 +241,7 @@ export default {
       flex: "Flex",
       grid: "Grade",
       block: "Bloco",
+      blockUnavailable: "Bloco requer conteúdo que flua no layout",
       flexTitle: "Configurações do flex",
       gridTitle: "Configurações da grade",
       distribution: "Distribuição",
@@ -865,7 +867,6 @@ export default {
       catalogUnavailable:
         "Não foi possível carregar a biblioteca completa de fontes.",
       noTokens: "Nenhum token de fonte",
-      noWeightTokens: "Nenhum token de peso",
     },
     fontFamilies: {
       inherit: "Herdar",
@@ -887,6 +888,8 @@ export default {
       bold: "Audacioso",
       extraBold: "Extra Negrito",
       black: "Preto",
+      italic: "{weight} itálico",
+      variable: "Peso: {value}",
     },
     textAligns: {
       left: "Esquerda",
@@ -1085,10 +1088,23 @@ export default {
     },
   },
   anStudioLimit: {
-    daily: "Você usou os créditos de hoje. Eles são redefinidos às {{time}}.",
-    monthly:
-      "Seu workspace usou os créditos deste mês. Eles são redefinidos às {{time}}.",
-    apps: "Você atingiu o limite de {{count}} apps. Exclua um para criar outro.",
+    daily: "Você está sem créditos até {{time}}",
+    monthly: "Seu espaço de trabalho está sem créditos até {{time}}",
+    apps: "Você atingiu o limite de {{count}} apps",
+    creditsBody:
+      "O agente precisa de créditos para criar ou atualizar apps. Você pode continuar editando seus designs à mão. Seu prompt continua na caixa.",
+    creditsBodyJoined:
+      "O agente precisa de créditos para criar ou atualizar apps. Você pode continuar editando seus designs à mão. Seu prompt continua na caixa. Já registramos seu pedido anterior para a lista de espera.",
+    appsBody:
+      "Exclua um app de que não precisa mais para liberar espaço, ou entre na lista de espera para mais apps. Seu prompt continua na caixa.",
+    appsBodyJoined:
+      "Exclua um app de que não precisa mais para liberar espaço. Seu prompt continua na caixa. Já registramos seu pedido anterior para a lista de espera.",
+    joinWaitlist: "Entrar na lista de espera",
+    ok: "OK",
+    done: "Concluído",
+    close: "Fechar",
+    joinedTitle: "Você está na lista de espera",
+    joinFailed: "Não foi possível entrar na lista de espera. Tente novamente.",
     deleteApp: "Excluir um app antigo",
   },
   appRuns: {
@@ -1285,11 +1301,11 @@ export default {
       resizeLeftPanel: "Redimensionar painel esquerdo",
       resizeInspector: "Redimensionar inspetor",
       whatsNew: "Novidades",
-      viewAllUpdates: "Ver todas as atualizações",
       search: "Pesquisar",
       hideFilePanel: "Ocultar painel de arquivos",
       showFilePanel: "Mostrar painel de arquivos",
       switchPage: "Trocar de página",
+      newPage: "Nova página",
     },
     responsiveInteract: {
       deviceCustom: "Personalizado · {{width}}×{{height}}",
@@ -1387,21 +1403,15 @@ export default {
       tooLarge:
         "Esta página é grande demais para capturar. Tente What's on screen ou Pick a part.",
       nothingPicked: "Selecione primeiro uma parte da página.",
+      liveMenu: {
+        selectForAgent: "Selecionar para o agente",
+        comment: "Comentar",
+        copyToDesign: "Copiar para o Design",
+      },
       unreadable: "Não foi possível ler a página para capturá-la.",
       failed: "Não foi possível capturar no canvas.",
-      refreshed: "{{name}} atualizado a partir do app",
-      refreshedBuild:
-        "{{name}} atualizado: {{landed}} aplicadas, {{missed}} perdidas",
-      pending: "{{count}} pendentes",
-      pendingHint:
-        "Edições neste quadro que ainda não estão no código. Aplique-as pelo menu Build.",
-      codeChanged: "Código alterado",
-      codeChangedHint:
-        "Um agente alterou o código deste quadro. Abra o app nesta página e escolha Atualizar em Capturar.",
-      statusUnknown: "Status desconhecido",
-      statusUnknownHint:
-        "Não foi possível verificar se o código deste quadro mudou.",
-      origin: "Capturado de",
+      notInPreview: "Não está na prévia",
+      notInPreviewAtWidth: "Não está na prévia nesta largura",
       originWidth: "{{width}} px de largura",
       askAgent: "Perguntar ao agente",
       openInInteract: "Abrir no Interact",
@@ -1744,39 +1754,43 @@ export default {
       binary: "Arquivo binário",
       select: "Selecione um arquivo",
     },
+    liveFrame: {
+      badge: "Ao vivo: o app em execução",
+      building: "Construindo",
+      locked: "Este é o app ao vivo. Ele não pode ser editado.",
+      makeCopy: "Fazer uma cópia",
+      inspectorTitle: "Ao vivo · {{route}}",
+      inspectorBody:
+        "O app em execução. Ele se atualiza sempre que o app muda. Navegue por ele em Interagir; ele não pode ser editado.",
+      built: "{{name}} construído em {{route}}",
+      copyOf: "Cópia de {{route}}",
+      made: "Criada",
+      differs: "Diferenças em relação ao ao vivo",
+      frames_one: "{{count}} quadro",
+      frames_many: "{{count}} quadros",
+      frames_other: "{{count}} quadros",
+    },
+    buildChip: {
+      placeholder: "Pergunte ou altere a seleção…",
+      note: "Adicionar uma nota (opcional)",
+      label: "Construir {{name}} · {{detail}}",
+      places_one: "{{count}} lugar",
+      places_many: "{{count}} lugares",
+      places_other: "{{count}} lugares",
+      overlap: "Ambos alteram {{route}}. O agente vai combiná-los.",
+      stale:
+        "Esta cópia é baseada em {{route}} de {{time}}. O app mudou desde então.",
+      buildOnLatest: "Construir sobre o mais recente",
+      refreshFirst: "Atualizar a cópia primeiro",
+      send: "Enviar",
+      remove: "Remover",
+    },
     build: {
-      trigger: "Build",
-      dismiss: "Descartar alteração",
-      text: "Texto",
-      loadError: "Não foi possível carregar suas alterações",
-      truncated: "Somente os primeiros 50 frames são verificados",
-      cannotDismiss: "Esta alteração não pode ser descartada aqui",
-      added: "Adicionado",
-      removed: "Removido",
       copies: "O Build altera todas as {{count}} cópias",
       justThisOne: "Só este",
       justThisOneFailed: "Não foi possível alterar esta configuração",
-      run: "Executar Build",
-      finished: "Build concluído",
-      result:
-        "{{landed}} aplicadas, {{missed}} perdidas, {{waiting}} aguardando atualização",
-      files: "Arquivos alterados: {{files}}",
-      filesUnknown: "Não se sabe quais arquivos mudaram",
-      statusLanded: "Aplicada",
-      statusMissed: "Perdida",
-      statusSent: "Aguardando atualização",
-      statusFailed: "Não aplicada",
-      switchTitle: "Sair com alterações não construídas?",
-      switchDescription:
-        "Alterações que ainda não estão no código do app: {{count}}.",
-      stay: "Ficar",
-      discard: "Descartar",
-      textFromData: "Este texto vem de dados. Peça ao agente para alterá-lo.",
-      askAgent: "Perguntar ao agente",
-      turnTitle: "Executar o Build das alterações antes de falar com o agente?",
-      turnDescription:
-        "Alterações que ainda não estão no código do app: {{count}}.",
-      cancel: "Cancelar",
+      textFromData:
+        "Este texto vem de dados. O Build vai alterá-lo onde esses dados são definidos.",
     },
     signUpToSave: "Criar conta",
     signUpToSaveDescription:
@@ -1813,11 +1827,15 @@ export default {
       star: "Estrela",
       text: "Text",
       pen: "Pen",
-      hand: "Hand",
+      hand: "Pan",
       scale: "Scale",
       askAgent: "Perguntar ao agente",
       more: "Mais ferramentas",
       options: "Opções de {{tool}}",
+    },
+    orgAutoSwitch: {
+      switched: "Você mudou para {{org}}",
+      failed: "Não foi possível trocar de organização",
     },
     toolHint: {
       done: "Concluir",
@@ -1877,9 +1895,11 @@ export default {
         "Deixe uma nota em qualquer elemento para um colega ou para o agente",
       interact: "Use o app em execução",
       design: "Edite na tela",
+      commands: "Pesquise e execute qualquer comando",
+      zoom: "Zoom e ajustes de visualização",
     },
     imageBar: {
-      tool: "Imagem",
+      tool: "Criar imagem",
       toolHelp: "Gere imagens a partir de um prompt",
       placeholder: "Descreva uma imagem",
       model: "Modelo",
@@ -1913,6 +1933,15 @@ export default {
       sendFailed:
         "Não foi possível enviar isso ao agente. Seu prompt voltou para a barra.",
     },
+    textCommands: {
+      alignLeft: "Alinhar texto à esquerda",
+      alignCenter: "Centralizar texto",
+      alignRight: "Alinhar texto à direita",
+      justify: "Justificar texto",
+      uppercase: "Maiúsculas",
+      lowercase: "Minúsculas",
+      capitalize: "Capitalizar",
+    },
     keyboardShortcuts: {
       title: "Atalhos de teclado",
       close: "Fechar: Atalhos de teclado",
@@ -1942,6 +1971,7 @@ export default {
         alt: "Alt",
         shift: "Shift",
         arrowDown: "Seta para baixo",
+        space: "Espaço",
         arrowLeft: "Seta para a esquerda",
         arrowRight: "Seta para a direita",
         arrowUp: "Seta para cima",
@@ -1980,7 +2010,7 @@ export default {
         frameTool: "Frame",
         textTool: "Text",
         penTool: "Pen",
-        handTool: "Hand",
+        handTool: "Pan",
         scaleTool: "Scale",
         eyedropper: "Conta-gotas",
         commentTool: "Fixar comentário",
@@ -2484,6 +2514,8 @@ export default {
     copyAgentPrompt: "Copiar prompt do agente",
   },
   layersPanel: {
+    stressText: "Alongar texto",
+    checkTapZones: "Verificar áreas de toque",
     title: "Camadas",
     screens: "Quadros",
     pages: "Páginas",
@@ -2636,6 +2668,9 @@ export default {
     decideDescription: "Use julgamento e siga em frente.",
   },
   promptDialog: {
+    experiment: "Explorar",
+    experimentHint:
+      "Explore layouts e interações mais ousados sem fugir do seu pedido.",
     assetsTitle: "Assets",
     assetsImagePicker: "Seletor de imagens Assets",
     loadingAssetsPicker: "Carregando o seletor Assets",
@@ -2742,7 +2777,6 @@ export default {
     invalidWebsiteUrl: "Insira uma URL HTTP ou HTTPS válida.",
     searchDesigns: "Buscar designs…",
     searchPresentations: "Buscar apresentações…",
-    searchPages: "Buscar páginas…",
     searchDesign: "Buscar design…",
     notReady:
       "A solicitação ainda não está pronta. Confira o contexto selecionado e a conexão e tente novamente.",
@@ -2753,7 +2787,6 @@ export default {
     design: "Referências de design",
     slides: "Slides",
     referenceDesign: "Usar um design como referência…",
-    contentPage: "Página do Content…",
     connectFigma: "Conectar Figma",
     figmaReference: "Design do Figma…",
     figmaDialogTitle: "Adicionar design do Figma",
@@ -2952,7 +2985,7 @@ export default {
     designNextPromptTitle: "O que você quer criar agora?",
     designSomethingNewPromptTitle: "Vamos criar algo novo",
     designTodayPromptTitle: "O que vamos criar hoje?",
-    designGreeting: "O que vamos projetar, {{name}}?",
+    designGreeting: "O que vamos construir, {{name}}?",
     presenceActive_one: "{{count}} pessoa ativa",
     presenceActive_many: "{{count}} pessoas ativas",
     presenceActive_other: "{{count}} pessoas ativas",
@@ -2965,6 +2998,7 @@ export default {
     searchPlaceholder: "Pesquisar desenhos...",
     newDesign: "Novo Design",
     newDesignLower: "Novo design",
+    newFile: "Novo arquivo",
     createDesignProject: "Crie um projeto de design",
     createdBy: "Criado por",
     allAuthors: "Todos os autores",
@@ -2998,6 +3032,8 @@ export default {
     openingDesign: "Abrindo design...",
     skipToEditor: "Ir para o editor",
     failedToCreateDesign: "Não foi possível criar o design",
+    anStudioFlagUnavailable:
+      "Não foi possível carregar as configurações do design. Tente novamente em instantes.",
     describeBuild: "Descreva o que você quer criar...",
     selected: "{{count}} selecionado",
     clearVisibleSelection: "Limpar seleção visível",
@@ -3441,10 +3477,14 @@ export default {
   fusionApp: {
     banner: {
       starting: "Iniciando seu app…",
-      building: "Criando seu app…",
       buildFailed: "Não foi possível criar seu app",
-      firstPromptChat: "O app está no ar. Peça ao Builder para construí-lo.",
       retry: "Tentar novamente",
+    },
+    setup: {
+      title: "Configurando seu app",
+      project: "Preparando seu projeto",
+      install: "Instalando o necessário",
+      start: "Iniciando seu app",
     },
     menu: {
       previewOrPublish: "Visualizar ou publicar o app",
