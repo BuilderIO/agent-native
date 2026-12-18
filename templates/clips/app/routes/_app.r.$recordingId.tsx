@@ -560,6 +560,17 @@ export function normalizeAgentPanelParams(
   }
   return next;
 }
+
+/** Search params with edit mode turned off, or null when it is already off. */
+export function paramsWithoutEditor(
+  params: URLSearchParams,
+): URLSearchParams | null {
+  if (!params.has("edit")) return null;
+  const next = new URLSearchParams(params);
+  next.delete("edit");
+  return next;
+}
+
 type ToolbarPanel = Exclude<SidePanel, "comments">;
 
 const WORKFLOW_MENU_ITEMS: Array<{
@@ -957,7 +968,14 @@ export default function RecordingPage() {
   const desktopHostChat = useHostChat() === "desktop";
   const openAgentPanel = useCallback(
     (options?: { leaveEditor?: boolean }) => {
-      if (desktopHostChat) return;
+      if (desktopHostChat) {
+        // The Agent panel is the host's, but leaving the editor still applies.
+        const nextParams = options?.leaveEditor
+          ? paramsWithoutEditor(searchParams)
+          : null;
+        if (nextParams) setSearchParams(nextParams, { replace: true });
+        return;
+      }
       if (recordingId) {
         trackEvent("builtin_agent_used", {
           app_name: "clips",
@@ -970,7 +988,13 @@ export default function RecordingPage() {
       }
       openSidePanel("agent", options);
     },
-    [desktopHostChat, openSidePanel, recordingId],
+    [
+      desktopHostChat,
+      openSidePanel,
+      recordingId,
+      searchParams,
+      setSearchParams,
+    ],
   );
   const transcriptKickedRef = useRef<string | null>(null);
   const [processingTimeout, setProcessingTimeout] = useState(false);
@@ -986,6 +1010,7 @@ export default function RecordingPage() {
   >([]);
 
   useEffect(() => {
+    if (desktopHostChat) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (
         !(event.metaKey || event.ctrlKey) ||
@@ -1018,7 +1043,13 @@ export default function RecordingPage() {
 
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [browserTabId, focusAgentComposer, openAgentPanel, panel]);
+  }, [
+    browserTabId,
+    desktopHostChat,
+    focusAgentComposer,
+    openAgentPanel,
+    panel,
+  ]);
 
   useEffect(() => {
     if (panel !== "agent") return;

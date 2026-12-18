@@ -10,10 +10,27 @@ import {
   buildRecordingBreadcrumbItems,
   mergeRecordingReactions,
   normalizeAgentPanelParams,
+  paramsWithoutEditor,
   recordingAccessView,
   RecordingShareRedirect,
   removePendingReaction,
 } from "./_app.r.$recordingId";
+
+describe("paramsWithoutEditor", () => {
+  it("turns edit mode off and keeps the other params", () => {
+    expect(
+      paramsWithoutEditor(
+        new URLSearchParams("edit=1&panel=settings&t=5"),
+      )?.toString(),
+    ).toBe("panel=settings&t=5");
+  });
+
+  it("needs no rewrite when edit mode is already off", () => {
+    expect(paramsWithoutEditor(new URLSearchParams("panel=transcript"))).toBe(
+      null,
+    );
+  });
+});
 
 describe("normalizeAgentPanelParams", () => {
   const query = (params: URLSearchParams | null) => params?.toString() ?? null;

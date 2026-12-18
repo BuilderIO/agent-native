@@ -17,6 +17,7 @@ const mocks = vi.hoisted(() => ({
     | "authenticated",
   session: null as null | { email: string },
   recordingRows: [] as Record<string, unknown>[],
+  hostChat: null as string | null,
   gateStatus: undefined as
     | undefined
     | { state: string; role?: string; canRequest?: boolean },
@@ -78,6 +79,13 @@ vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
   useT: () => (key: string) => key,
 }));
 
+vi.mock("@agent-native/core/client/host-chat", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("@agent-native/core/client/host-chat")
+  >()),
+  useHostChat: () => mocks.hostChat,
+}));
+
 vi.mock("@agent-native/core/client/analytics", async (importOriginal) => ({
   ...(await importOriginal<
     typeof import("@agent-native/core/client/analytics")
@@ -106,6 +114,8 @@ vi.mock("@agent-native/core/server", () => ({
 vi.mock("@agent-native/core/sharing", () => ({
   resolveAccess: () => Promise.resolve(null),
 }));
+
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 import ShareRoute, {
   loader,
@@ -158,6 +168,131 @@ describe("panelWhenCommentsOff", () => {
 
   it("leaves a viewer who already picked another tab where they are", () => {
     expect(panelWhenCommentsOff("transcript", true, false)).toBe("transcript");
+  });
+});
+
+describe("share page side panel tabs", () => {
+  let container: HTMLDivElement;
+  let root: Root;
+  let queryClient: QueryClient;
+
+  const readyRecording = {
+    ...trashedPublicClip,
+    trashedAt: null,
+    kind: "video",
+    videoUrl: "https://example.test/clip.mp4",
+    imageUrl: null,
+    enableComments: true,
+    enableReactions: false,
+    commentAccessToken: null,
+    mediaAccessToken: null,
+  };
+  const screenshot = {
+    ...readyRecording,
+    kind: "image",
+    videoUrl: null,
+    imageUrl: "https://example.test/shot.png",
+  };
+
+  beforeEach(() => {
+    vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+    mocks.sessionStatus = "unauthenticated";
+    mocks.session = null;
+    mocks.hostChat = null;
+    mocks.gateStatus = undefined;
+    container = document.createElement("div");
+    document.body.appendChild(container);
+    root = createRoot(container);
+    queryClient = new QueryClient();
+  });
+
+  afterEach(() => {
+    act(() => root.unmount());
+    queryClient.clear();
+    container.remove();
+    mocks.hostChat = null;
+    vi.unstubAllGlobals();
+  });
+
+  async function renderRecording(recording: Record<string, unknown>) {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          new Response(
+            JSON.stringify({
+              recording,
+              comments: [],
+              reactions: [],
+              chapters: [],
+              transcript: null,
+            }),
+            { status: 200, headers: { "content-type": "application/json" } },
+          ),
+      ),
+    );
+    mocks.loaderData = loaderData({ recording });
+    act(() => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <TooltipProvider>
+            <MemoryRouter initialEntries={[`/share/${SHARE_ID}`]}>
+              <Routes>
+                <Route path="/share/:shareId" element={<ShareRoute />} />
+              </Routes>
+            </MemoryRouter>
+          </TooltipProvider>
+        </QueryClientProvider>,
+      );
+    });
+    await vi.waitFor(() =>
+      expect(container.querySelector("h1")?.textContent).toBe(recording.title),
+    );
+    await act(() => new Promise((resolve) => setTimeout(resolve, 50)));
+  }
+
+  function sidePanelTabs() {
+    return {
+      panel: container.querySelector("[data-recording-side-panel]") !== null,
+      tabs: Array.from(container.querySelectorAll('[role="tab"]')).map(
+        (tab) => tab.textContent,
+      ),
+    };
+  }
+
+  it("keeps Comments, Transcript and Agent for a video in a browser", async () => {
+    await renderRecording(readyRecording);
+
+    expect(sidePanelTabs()).toEqual({
+      panel: true,
+      tabs: ["sharePage.comments", "sharePage.transcript", "sharePage.agent"],
+    });
+  });
+
+  it("omits the whole side panel for a screenshot with comments off in the Desktop host", async () => {
+    mocks.hostChat = "desktop";
+    await renderRecording({ ...screenshot, enableComments: false });
+
+    expect(sidePanelTabs()).toEqual({ panel: false, tabs: [] });
+  });
+
+  it("keeps the side panel for a screenshot with comments off in a browser", async () => {
+    await renderRecording({ ...screenshot, enableComments: false });
+
+    expect(sidePanelTabs()).toEqual({
+      panel: true,
+      tabs: ["sharePage.agent"],
+    });
+  });
+
+  it("keeps Comments for a screenshot with comments on in the Desktop host", async () => {
+    mocks.hostChat = "desktop";
+    await renderRecording(screenshot);
+
+    expect(sidePanelTabs()).toEqual({
+      panel: true,
+      tabs: ["sharePage.comments"],
+    });
   });
 });
 
