@@ -17,6 +17,53 @@ const jaJP = {
       "⌘S を押し、フォルダを選んで保存します。キャンセルしたら再度 ⌘S を押します。ファイルを閉じ、File → Open で図形を確認します。",
   },
   store: {
+    modSummaries: {
+      "excalidraw-code-window":
+        "Excalidraw のスケッチ内でコードの構文を色分けします。",
+      "super-productivity-focus3":
+        "今日の優先タスクを 3 件固定します。残りを折りたたんでも緊急のタスクは表示されます。",
+      "squoosh-batch-compression":
+        "ファイルサイズを比較して、圧縮した JPEG を個別にダウンロードできます。",
+      "opencode-review": "ファイルを確認済みにして次の差分に移動します。",
+      "figcraft-classic-tools":
+        "ツールを上部に固定し、左にレイヤー、右にデザイン設定を表示します。",
+      "photocraft-history-wipe":
+        "仕切りをドラッグして、キャンバスと履歴に固定した状態を比較できます。",
+      "pdfcraft-compare-ocr":
+        "埋め込みテキストと新しいスキャン結果を比較し、置き換える範囲を選べます。",
+      "hyperframes-linked-narration":
+        "別テイクを試聴し、字幕と音声をまとめて差し替えられます。",
+    },
+    modImages: {
+      figcraft: {
+        before: "選択したレイヤーの下に浮かぶツールバー",
+        after: "同じレイヤーを選択したまま上部に固定したツールバー",
+      },
+      pdfcraft: {
+        before: "PDF にテキストがあるためスキップされた請求書のスキャン画像",
+        after: "選択範囲だけを置き換え対象に指定",
+      },
+      hyperframes: {
+        before: "元の字幕と比較できる新しいテイク",
+        after: "更新された字幕と録音、取り消しボタン",
+      },
+    },
+    modDetail: {
+      narrationExample:
+        "拡大画像は、サンプル字幕と模擬音声を使って Narration パネルだけを表示したものです。",
+      before: "変更前",
+      after: "変更後",
+      figcraft:
+        "「View → Panels」で「Classic UI」を選びます。左側でレイヤーを選択し、右側で塗りを調整します。同じメニューから元の表示に戻しても、キャンバス上の配置は変わりません。",
+      pdfcraft:
+        "「Scan & OCR」で「Compare embedded text」をオンにし、OCR を実行します。ハイライトされた箇所を一つずつ元のページと照らし合わせます。たとえば、請求書番号はそのままにして、誤って読み取られた合計金額だけを修正します。",
+      hyperframes:
+        "「Narration」で字幕を選び、その行を編集してから録音を選びます。両方のテイクを聴き、新しいテイクが次のキューまでに収まるか確認します。変更を適用すると、テキストと音声が同時に更新されます。",
+      alternative: "{{product}} に代わる無料のオープンソースアプリ {{app}}",
+      toolbarDiscussion: "Figma ユーザーが上部ツールバーを望む理由",
+      customize:
+        "Agent-Native で「Get」を 1 回クリックしてインストールを開始します。その後、変更したい点をエージェントに伝えましょう。",
+    },
     storeName: "ストア",
     discover: "見つける",
     appsAndMods: "アプリと Mod",

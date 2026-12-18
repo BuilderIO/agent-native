@@ -1,0 +1,15 @@
+Mod Store workflow screenshots
+
+The images show the apps listed below with optional Agent-Native mods.
+Product names and marks identify the software shown. No endorsement is implied.
+The app license notices are in ../apps/CREDITS.txt.
+
+FigCraft · Classic UI
+https://github.com/storytold/figcraft
+
+PdfCraft · Compare OCR
+https://github.com/storytold/pdfcraft
+
+HyperFrames · Linked Narration
+https://github.com/heygen-com/hyperframes
+The close-ups show the original Narration panel rendered in isolation with a sample project and simulated audio. The wider images show the editor.

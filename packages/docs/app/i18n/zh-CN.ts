@@ -17,6 +17,50 @@ const zhCN = {
       "按 ⌘S，选择文件夹并确认保存。若取消，请再按 ⌘S。关闭文件，通过 File → Open 查看刚才的图形。",
   },
   store: {
+    modSummaries: {
+      "excalidraw-code-window": "为 Excalidraw 草图中的代码片段添加语法高亮。",
+      "super-productivity-focus3":
+        "固定今天的三项要事。折叠其余任务后，紧急任务仍然可见。",
+      "squoosh-batch-compression": "比较文件大小，分别下载压缩后的 JPEG 图片。",
+      "opencode-review": "将文件标记为已审阅，然后跳转到下一处差异。",
+      "figcraft-classic-tools":
+        "将工具固定在顶部，左侧显示图层，右侧显示设计选项。",
+      "photocraft-history-wipe":
+        "拖动分隔线，将当前画布与历史记录中固定的版本进行对比。",
+      "pdfcraft-compare-ocr":
+        "将内嵌文本与新的扫描结果进行对比，选择要替换的区域。",
+      "hyperframes-linked-narration": "试听新录音，同时替换字幕和对应的音频。",
+    },
+    modImages: {
+      figcraft: {
+        before: "所选图层下方的悬浮工具栏",
+        after: "选中同一图层，工具栏固定在顶部",
+      },
+      pdfcraft: {
+        before: "PDF 已有文本，因此跳过了扫描的发票",
+        after: "仅所选区域标记为待替换",
+      },
+      hyperframes: {
+        before: "准备好与原字幕对比的新录音",
+        after: "更新后的字幕和录音，以及撤销按钮",
+      },
+    },
+    modDetail: {
+      narrationExample:
+        "特写图单独展示了 Narration 面板，使用的是示例字幕和模拟音频。",
+      before: "修改前",
+      after: "修改后",
+      figcraft:
+        "在“View → Panels”中选择“Classic UI”。在左侧选中图层，然后在右侧调整填充设置。从同一菜单切回原来的界面时，画布上的所有元素都会保持原位。",
+      pdfcraft:
+        "在“Scan & OCR”中开启“Compare embedded text”，然后运行 OCR。对照原页面逐一核对高亮区域。例如，保留原发票号码，只更正识别有误的合计金额。",
+      hyperframes:
+        "在“Narration”中选中一条字幕，编辑该行文字，然后选择一段录音。试听两段录音，确认新录音能在下一个提示点之前播完。应用更改即可同时更新文字和音频。",
+      alternative: "{{app}}，一款可替代 {{product}} 的免费开源应用",
+      toolbarDiscussion: "为什么 Figma 用户希望把工具栏移到顶部",
+      customize:
+        "在 Agent-Native 中单击“Get”即可开始安装，然后告诉智能体你想如何调整这个模组。",
+    },
     storeName: "商店",
     discover: "发现",
     appsAndMods: "应用和模组",

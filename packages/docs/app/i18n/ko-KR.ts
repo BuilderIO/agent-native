@@ -17,6 +17,54 @@ const koKR = {
       "⌘S를 누르고 폴더를 선택한 다음 저장하세요. 취소했다면 ⌘S를 다시 누르세요. 파일을 닫고 File → Open으로 그림을 확인하세요.",
   },
   store: {
+    modSummaries: {
+      "excalidraw-code-window":
+        "Excalidraw 스케치의 코드 조각에 구문 강조를 적용하세요.",
+      "super-productivity-focus3":
+        "오늘의 우선순위 세 가지를 고정하세요. 나머지를 접어도 긴급한 작업은 계속 표시됩니다.",
+      "squoosh-batch-compression":
+        "파일 크기를 비교하고 압축한 JPEG를 각각 다운로드하세요.",
+      "opencode-review":
+        "파일을 검토 완료로 표시하고 다음 변경 사항으로 이동하세요.",
+      "figcraft-classic-tools":
+        "도구를 상단에 고정하고 왼쪽에 레이어를, 오른쪽에 디자인 설정을 표시하세요.",
+      "photocraft-history-wipe":
+        "구분선을 드래그해 캔버스와 작업 내역에 고정한 버전을 비교하세요.",
+      "pdfcraft-compare-ocr":
+        "문서에 포함된 텍스트를 새로 스캔한 결과와 비교하고 바꿀 영역을 선택하세요.",
+      "hyperframes-linked-narration":
+        "새 녹음을 들어 보고 자막과 오디오를 한 번에 교체하세요.",
+    },
+    modImages: {
+      figcraft: {
+        before: "선택한 레이어 아래에 떠 있는 도구 모음",
+        after: "같은 레이어가 선택된 상태에서 상단에 고정된 도구 모음",
+      },
+      pdfcraft: {
+        before: "PDF에 이미 텍스트가 있어 건너뛴 청구서 스캔본",
+        after: "선택한 영역만 교체 대상으로 표시된 화면",
+      },
+      hyperframes: {
+        before: "원래 자막과 비교할 새 녹음",
+        after: "업데이트된 자막과 녹음 및 실행 취소 버튼",
+      },
+    },
+    modDetail: {
+      narrationExample:
+        "확대 이미지는 예시 자막과 모의 오디오로 Narration 패널만 따로 보여 줍니다.",
+      before: "변경 전",
+      after: "변경 후",
+      figcraft:
+        "View → Panels에서 Classic UI를 선택하세요. 왼쪽에서 레이어를 선택한 다음 오른쪽에서 채우기 설정을 조정하세요. 같은 메뉴에서 이전 화면으로 돌아가도 캔버스의 요소는 그대로 유지됩니다.",
+      pdfcraft:
+        "Scan & OCR에서 Compare embedded text를 켜고 OCR을 실행하세요. 강조 표시된 각 영역을 원본 페이지와 대조하세요. 예를 들어 청구서 번호는 그대로 두고 잘못 인식된 합계 금액만 수정하세요.",
+      hyperframes:
+        "Narration에서 자막을 선택하고 문구를 수정한 다음 녹음본을 선택하세요. 두 녹음본을 모두 들어 보고 새 녹음이 다음 큐 전에 끝나는지 확인하세요. 변경 사항을 적용하면 텍스트와 오디오가 함께 업데이트됩니다.",
+      alternative: "{{product}}의 무료 오픈 소스 대안인 {{app}}",
+      toolbarDiscussion: "Figma 사용자가 상단 도구 모음을 요청한 이유",
+      customize:
+        "Agent-Native에서 ‘Get’을 한 번 클릭해 설치를 시작하세요. 그런 다음 에이전트에게 원하는 변경 사항을 알려 주세요.",
+    },
     storeName: "스토어",
     discover: "둘러보기",
     appsAndMods: "앱과 모드",

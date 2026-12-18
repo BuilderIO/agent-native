@@ -15,6 +15,54 @@ const enUS = {
       "Press ⌘S, choose a folder and confirm Save. If you cancel, press ⌘S again. Close the file and use File → Open to check your drawing.",
   },
   store: {
+    modSummaries: {
+      "excalidraw-code-window":
+        "Add syntax highlighting to code snippets in an Excalidraw sketch.",
+      "super-productivity-focus3":
+        "Pin three priorities for today. Urgent tasks stay visible when you fold the rest away.",
+      "squoosh-batch-compression":
+        "Compare file sizes and download each compressed JPEG separately.",
+      "opencode-review": "Mark a file as reviewed and jump to the next diff.",
+      "figcraft-classic-tools":
+        "Dock tools across the top, with Layers on the left and Design on the right.",
+      "photocraft-history-wipe":
+        "Drag a divider to compare the canvas with a pinned history state.",
+      "pdfcraft-compare-ocr":
+        "Compare embedded text with a new scan and choose which regions to replace.",
+      "hyperframes-linked-narration":
+        "Audition a new take and replace a caption and its audio together.",
+    },
+    modImages: {
+      figcraft: {
+        before: "Floating toolbar below the selected layer",
+        after: "The same layer selected with the toolbar docked at the top",
+      },
+      pdfcraft: {
+        before:
+          "A scanned invoice skipped because the PDF already contains text",
+        after: "Only the selected region is marked for replacement",
+      },
+      hyperframes: {
+        before: "A new take ready to compare with the original caption",
+        after: "The updated caption and recording with Undo available",
+      },
+    },
+    modDetail: {
+      narrationExample:
+        "The close-up shows the Narration panel on its own with sample captions and simulated audio.",
+      before: "Before",
+      after: "After",
+      figcraft:
+        "Choose Classic UI under View → Panels. Select a layer on the left, then adjust its fill on the right. Switch back from the same menu without moving anything on the canvas.",
+      pdfcraft:
+        "In Scan & OCR, turn on Compare embedded text and run OCR. Check each highlighted region against the page. Keep the original invoice number, for example, and replace just the misread total.",
+      hyperframes:
+        "Select a caption in Narration, edit the line and choose a recording. Listen to both takes and check that the new one fits before the next cue. Apply the change to update the text and audio together.",
+      alternative: "{{app}}, a free, open-source alternative to {{product}}",
+      toolbarDiscussion: "Why Figma users asked for a top toolbar",
+      customize:
+        "In Agent-Native, click Get once to start installing the mod. Then tell your agent what you’d like to change.",
+    },
     storeName: "Store",
     discover: "Discover",
     appsAndMods: "Apps and mods",
