@@ -195,7 +195,7 @@ export function buildStorePages(storeFlag: string | undefined) {
         "",
         modsHub.description,
         "",
-        ...storeApps.flatMap((app) => {
+        ...apps.flatMap((app) => {
           const list = modsForApp(app.id);
           if (!list.length) return [];
           return [

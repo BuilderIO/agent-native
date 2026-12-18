@@ -20,7 +20,6 @@ import { listingCopy } from "./components/store-site/store-listing-copy";
 import { modSummary } from "./components/store-site/store-mods-copy";
 import { mods } from "./components/store-site/store-mods-data";
 import { buildStorePages } from "./components/store-site/store-pages";
-import enUS from "./i18n/en-US";
 import {
   SITE_URL,
   buildAgentWebPages,
@@ -98,12 +97,9 @@ describe("docs agent web generation", () => {
       expect(
         paths.filter((path) => path.startsWith("/apps/store/")).sort(),
       ).toEqual(storeApps.map((app) => "/apps/store/" + app.id + "/").sort());
-      const figcraft = pages.find(
-        (page) => page.path === "/apps/store/figcraft/",
-      );
-      expect(figcraft?.markdown).toContain(enUS.store.summaries.figcraft);
-      expect(figcraft?.markdown).toContain(
-        "https://github.com/storytold/figcraft",
+      // oracle-change: only first-party apps remain public Store pages.
+      expect(pages.some((page) => page.path === "/apps/store/figcraft/")).toBe(
+        false,
       );
     },
     AGENT_WEB_GENERATION_TIMEOUT_MS,

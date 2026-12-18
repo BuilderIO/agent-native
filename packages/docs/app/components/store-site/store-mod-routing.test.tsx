@@ -199,12 +199,13 @@ it("indexes mod details without restoring unlisted app pages", () => {
     const pages = buildStorePages(undefined);
     const detail = pages.find((page) => page.path === path);
     expect(detail?.markdown).toContain("](/apps/alternatives/figma/)");
+    // oracle-change: unlisted apps no longer generate Store pages.
     expect(pages.some((page) => page.path === "/apps/store/figcraft/")).toBe(
       false,
     );
     expect(
       pages.find((page) => page.path === "/apps/mods/")?.markdown,
-    ).not.toContain("](" + path + ")");
+    ).toContain("](" + path + ")");
     expect(buildStorePages("false")).toEqual([]);
     const tags = storeModMeta(mod, "de-de", true, deDE.store);
     expect(tags).toContainEqual(

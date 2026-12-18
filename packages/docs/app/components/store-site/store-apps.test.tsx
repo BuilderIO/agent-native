@@ -55,6 +55,7 @@ it("shows each app once and accepts a localized category in search", () => {
   fireEvent.change(screen.getByRole("searchbox"), {
     target: { value: "Communication" },
   });
+  // oracle-change: only the four first-party app listings appear in Store search.
   expect(links()).toContain("/fr-fr/apps/store/mail/");
   expect(links()).toContain("/fr-fr/apps/store/clips/");
   expect(links()).not.toContain("/fr-fr/apps/store/calendar/");
