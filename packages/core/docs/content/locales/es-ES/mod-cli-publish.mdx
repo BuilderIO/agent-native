@@ -12,8 +12,8 @@ Un mod de fuente es una carpeta con tres archivos. La habilidad `publish-mod` pu
 Supón que cambiaste una etiqueta de menú en Excalidraw. En el checkout con tus ediciones, inspecciona el diff frente al commit desde el que empezaste. La [CLI](/docs/mod-cli/) incluye las ediciones con seguimiento y excluye los archivos sin seguimiento y la carpeta `.agent-native`.
 
 ```bash
-an-mods diff --base HEAD
-an-mods init clear-menu-label --base HEAD
+npx an-mod diff --base HEAD
+npx an-mod init clear-menu-label --base HEAD
 ```
 
 Comprueba que el diff contenga solo el cambio que querías. La CLI escribe `.agent-native/mods/clear-menu-label/` y se niega a sobrescribir un paquete existente.
@@ -44,7 +44,7 @@ Por ejemplo, estos campos de `mod.json` describen un cambio en una etiqueta de m
 Las comprobaciones buscan texto literal. Si no tienes comprobaciones de archivo, mantén `metadata.checks` como un arreglo vacío. Valida la carpeta y luego prueba [aplicar y quitar el mod](/docs/mod-cli-stack/) en un checkout limpio aparte.
 
 ```bash
-an-mods validate .agent-native/mods/clear-menu-label
+npx an-mod validate .agent-native/mods/clear-menu-label
 ```
 
 ## Comparte un enlace fijado {#share}
@@ -52,10 +52,10 @@ an-mods validate .agent-native/mods/clear-menu-label
 Sustituye `owner/repo` por un repositorio de GitHub existente que controles. La vista previa muestra el destino, el digest y la lista de archivos.
 
 ```bash
-an-mods publish .agent-native/mods/clear-menu-label \
+npx an-mod publish .agent-native/mods/clear-menu-label \
   --to owner/repo/mods/clear-menu-label --dry-run
 ```
 
 Comprueba la visibilidad del repositorio y lee los tres archivos en busca de datos privados. Cuando tengas permiso para hacer push, repite el comando sin `--dry-run`. La CLI hace push de una rama de revisión y devuelve una referencia con la forma `owner/repo/mods/clear-menu-label@commit`.
 
-Un compañero puede pasar esa referencia a `an-mods add` con `--plan`. Fusiona la rama de revisión antes de publicar una versión superior en la misma ruta. El envío a la tienda es un paso aparte.
+Un compañero puede pasar esa referencia a `npx an-mod add` con `--plan`. Fusiona la rama de revisión antes de publicar una versión superior en la misma ruta. El envío a la tienda es un paso aparte.

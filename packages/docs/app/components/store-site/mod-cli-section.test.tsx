@@ -2,6 +2,7 @@
 
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import {
+  act,
   cleanup,
   fireEvent,
   render,
@@ -17,13 +18,23 @@ import { SnackbarProvider } from "../website-redesign/ds/snackbar";
 import { ModCliSection } from "./mod-cli-section";
 
 vi.mock("../website-redesign/ds/clipboard", () => ({ copyText: vi.fn() }));
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
 
-it("copies executable lines without shell prompts and separately copies the agent request", async () => {
-  const clipboard = vi
-    .mocked(copyText)
-    .mockResolvedValueOnce(true)
-    .mockResolvedValueOnce(false);
+function showSection(reduced = false) {
+  vi.stubGlobal("matchMedia", () => ({
+    matches: reduced,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  }));
+  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(
+    new DOMRect(0, 0, 600, 400),
+  );
+
   render(
     <MemoryRouter>
       <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
@@ -33,6 +44,14 @@ it("copies executable lines without shell prompts and separately copies the agen
       </AgentNativeI18nProvider>
     </MemoryRouter>,
   );
+}
+
+it("copies executable lines without shell prompts and separately copies the agent request", async () => {
+  const clipboard = vi
+    .mocked(copyText)
+    .mockResolvedValueOnce(true)
+    .mockResolvedValueOnce(false);
+  showSection();
   expect(screen.getByRole("link").getAttribute("href")).toBe("/docs/mod-cli/");
   fireEvent.click(screen.getByRole("button", { name: "Copy code" }));
   await waitFor(() =>
@@ -40,9 +59,9 @@ it("copies executable lines without shell prompts and separately copies the agen
   );
   expect(clipboard).toHaveBeenCalledWith(
     [
-      "an-mods install excalidraw --dock",
-      "an-mods add excalidraw-paste-table --repo excalidraw",
-      "an-mods open excalidraw",
+      "npx an-mod install excalidraw --dock",
+      "npx an-mod add excalidraw-paste-table --repo excalidraw",
+      "npx an-mod open excalidraw",
     ].join("\n"),
   );
   fireEvent.click(screen.getByRole("button", { name: "Copy prompt" }));
@@ -50,6 +69,81 @@ it("copies executable lines without shell prompts and separately copies the agen
     expect(screen.getByRole("status").textContent).toContain("Copy failed"),
   );
   expect(clipboard).toHaveBeenLastCalledWith(
-    screen.getByText(/Set up my own copy/).textContent,
+    screen.getByText(/Set up my own copy of Excalidraw/).textContent,
   );
+});
+
+async function tick(ms = 9000) {
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(ms);
+  });
+}
+
+const button = (name: string) => screen.getByRole("button", { name });
+const headline = (app: string) =>
+  screen.getByRole("heading", { name: `Customize your own ${app}` });
+
+it("rotates only while visible and stops for hover, focus and copy", async () => {
+  vi.useFakeTimers();
+  vi.mocked(copyText).mockResolvedValue(true);
+  showSection();
+  await tick(20);
+  const section = screen.getByRole("region");
+  fireEvent.mouseEnter(section);
+  await tick();
+  expect(headline("Excalidraw")).toBeDefined();
+  fireEvent.focus(button("Copy code"));
+  fireEvent.mouseLeave(section);
+  await tick();
+  expect(headline("Excalidraw")).toBeDefined();
+  fireEvent.blur(button("Copy code"));
+  await tick();
+  expect(headline("VS Code")).toBeDefined();
+  fireEvent.click(button("Copy code"));
+  await tick();
+  expect(headline("VS Code")).toBeDefined();
+  expect(copyText).toHaveBeenLastCalledWith(
+    'npx an-mod find "Vertical Tabs" --repo code-server\nnpx an-mod info code-server-vertical-tabs',
+  );
+  fireEvent.click(button("Play VS Code demo"));
+  await tick();
+  expect(headline("Zed")).toBeDefined();
+});
+
+it("keeps reduced motion still and lets visitors switch commands and prompts together", async () => {
+  vi.useFakeTimers();
+  vi.mocked(copyText).mockResolvedValue(true);
+  showSection(true);
+  await tick(20);
+  const initial = screen.getByRole("button", { pressed: true });
+  await tick();
+  expect(initial.getAttribute("aria-pressed")).toBe("true");
+  for (const [app, repo, id, mod] of [
+    ["VS Code", "code-server", "code-server-vertical-tabs", "Vertical Tabs"],
+    ["Zed", "zed", "zed-compare-syntax", "Compare syntax"],
+    [
+      "Ghostty",
+      "ghostty",
+      "ghostty-natural-language-terminal",
+      "Suggest commands",
+    ],
+    ["OpenCode", "opencode", "opencode-diff-bookmarks", "Diff bookmarks"],
+    ["Excalidraw", "excalidraw", "excalidraw-paste-table", "Paste table"],
+  ] as const) {
+    fireEvent.click(button(app));
+    expect(headline(app)).toBeDefined();
+    expect(button(app).getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(button("Copy code"));
+    const source = repo === "excalidraw" || repo === "opencode";
+    const text = vi.mocked(copyText).mock.lastCall?.[0];
+    expect(text).toContain(
+      source ? `npx an-mod add ${id} --repo ${repo}` : `npx an-mod info ${id}`,
+    );
+    expect(text?.includes("--dock")).toBe(source);
+    fireEvent.click(button("Copy prompt"));
+    expect(copyText).toHaveBeenLastCalledWith(expect.stringContaining(app));
+    expect(copyText).toHaveBeenLastCalledWith(expect.stringContaining(mod));
+    await tick();
+    expect(headline(app)).toBeDefined();
+  }
 });

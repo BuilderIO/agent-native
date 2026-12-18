@@ -12,11 +12,11 @@ description: "install-app 技能為你的應用程式版本設定一個 Git 檢�
 目錄 ID 會選取一個固定修訂版本。GitHub 座標接受可選的分支、標籤或提交。這些範例是互替方案，兩者都使用資料夾名稱 `excalidraw`。
 
 ```bash
-an-mods install excalidraw --no-setup
+npx an-mod install excalidraw --no-setup
 ```
 
 ```bash
-an-mods install excalidraw/excalidraw@a2ec2889babf7d2295469c6d90ebe77fae57df84 --dir ~/Projects/apps
+npx an-mod install excalidraw/excalidraw@a2ec2889babf7d2295469c6d90ebe77fae57df84 --dir ~/Projects/apps
 ```
 
 預設檢出位於 `~/.agent-native/apps/excalidraw`。CLI 會拒絕覆寫已有目錄。使用自訂上層目錄時，後續指令要重複 `--dir ~/Projects/apps`，或設定 `AGENT_NATIVE_APPS_DIR`。如果你已有檢出，請跳過安裝並把它的路徑[傳給](/docs/mod-cli-stack/#target) `--repo`。
@@ -26,19 +26,19 @@ an-mods install excalidraw/excalidraw@a2ec2889babf7d2295469c6d90ebe77fae57df84 -
 結果包含檢出根目錄、提交、設定指令與啟動指令。請先檢視專案的 README 與指令碼。只有目錄中的 Excalidraw 會自動設定相依套件。如果你用了 `--no-setup`，開啟前要在檢出內執行回報的設定指令。
 
 ```bash
-an-mods open excalidraw
+npx an-mod open excalidraw
 ```
 
 CLI 會依序查找名為 `start`、`dev` 或 `serve` 的套件指令碼。沒有這類指令碼的專案需要自己提供啟動說明。處理程序 ID 確認已啟動。開啟一幅圖並做一次編輯以確認應用程式可用。
 
 ## 在 Dock 保留啟動器 {#dock}
 
-在 macOS 上，`an-mods install excalidraw --dock` 會同時建立檢出與啟動器。如果應用程式已註冊，只需加入啟動器即可。
+在 macOS 上，`npx an-mod install excalidraw --dock` 會同時建立檢出與啟動器。如果應用程式已註冊，只需加入啟動器即可。
 
 ```bash
-an-mods shortcut add excalidraw
+npx an-mod shortcut add excalidraw
 ```
 
 在 Finder 中開啟 `~/Applications`，把 **Excalidraw Custom.app** 拖到 Dock。每個啟動器都遵循 `<App> Custom.app` 命名模式。CLI 不會更動 Dock 偏好設定。
 
-啟動器會在獨立工作樹中開啟最新的本機 mod 結果。沒有 mod 結果時，它會開啟已註冊的檢出。要移除啟動器，把它的圖示拖出 Dock，並執行 `an-mods shortcut remove excalidraw`。你的檢出會保留原樣。
+啟動器會在獨立工作樹中開啟最新的本機 mod 結果。沒有 mod 結果時，它會開啟已註冊的檢出。要移除啟動器，把它的圖示拖出 Dock，並執行 `npx an-mod shortcut remove excalidraw`。你的檢出會保留原樣。

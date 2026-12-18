@@ -12,8 +12,8 @@ Um mod de fonte é uma pasta com três arquivos. A habilidade `publish-mod` pode
 Suponha que você alterou um rótulo de menu no Excalidraw. No checkout com suas edições, inspecione o diff em relação ao commit a partir do qual você começou. A [CLI](/docs/mod-cli/) inclui edições rastreadas e exclui arquivos não rastreados e a pasta `.agent-native`.
 
 ```bash
-an-mods diff --base HEAD
-an-mods init clear-menu-label --base HEAD
+npx an-mod diff --base HEAD
+npx an-mod init clear-menu-label --base HEAD
 ```
 
 Confira se o diff contém somente a mudança desejada. A CLI escreve `.agent-native/mods/clear-menu-label/` e se recusa a sobrescrever um pacote existente.
@@ -44,7 +44,7 @@ Por exemplo, estes campos em `mod.json` descrevem uma mudança em um rótulo de 
 As verificações procuram texto literal. Se você não tiver verificações de arquivo, mantenha `metadata.checks` como uma matriz vazia. Valide a pasta e depois teste [aplicar e remover o mod](/docs/mod-cli-stack/) em um checkout limpo separado.
 
 ```bash
-an-mods validate .agent-native/mods/clear-menu-label
+npx an-mod validate .agent-native/mods/clear-menu-label
 ```
 
 ## Compartilhe um link fixado {#share}
@@ -52,10 +52,10 @@ an-mods validate .agent-native/mods/clear-menu-label
 Substitua `owner/repo` por um repositório existente do GitHub que você controla. A visualização mostra o destino, o digest e a lista de arquivos.
 
 ```bash
-an-mods publish .agent-native/mods/clear-menu-label \
+npx an-mod publish .agent-native/mods/clear-menu-label \
   --to owner/repo/mods/clear-menu-label --dry-run
 ```
 
 Confira a visibilidade do repositório e leia os três arquivos em busca de dados privados. Quando tiver permissão para fazer push, repita o comando sem `--dry-run`. A CLI faz push de uma branch de revisão e retorna uma referência no formato `owner/repo/mods/clear-menu-label@commit`.
 
-Um colega pode passar essa referência para `an-mods add` com `--plan`. Faça o merge da branch de revisão antes de publicar uma versão superior no mesmo caminho. O envio para a loja é uma etapa separada.
+Um colega pode passar essa referência para `npx an-mod add` com `--plan`. Faça o merge da branch de revisão antes de publicar uma versão superior no mesmo caminho. O envio para a loja é uma etapa separada.

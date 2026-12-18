@@ -40,7 +40,7 @@ export const appName = (id: string) =>
  * rests on the last step until the visitor presses play. Pressing play on a
  * demo plays it right away, until the next scroll.
  */
-export function useDemoSteps(durations: readonly number[]) {
+export function useDemoSteps(durations: readonly number[], suspended = false) {
   const frameRef = useRef<HTMLDivElement>(null);
   const last = durations.length - 1;
   const [reduced, setReduced] = useState(false);
@@ -69,7 +69,7 @@ export function useDemoSteps(durations: readonly number[]) {
   }, []);
 
   const paused = userPaused ?? reduced;
-  const live = active && !paused;
+  const live = active && !paused && !suspended;
 
   useEffect(() => {
     if (!live) return;
@@ -85,6 +85,10 @@ export function useDemoSteps(durations: readonly number[]) {
     step: reduced && userPaused === null ? last : step,
     live,
     paused,
+    select: (index: number) => {
+      setStep(index);
+      setUserPaused(true);
+    },
     toggle: () => {
       if (paused) playback.current?.claim();
       setUserPaused(!paused);

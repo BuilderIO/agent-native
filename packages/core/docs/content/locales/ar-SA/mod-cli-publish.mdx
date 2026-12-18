@@ -12,8 +12,8 @@ description: "تحول مهارة publish-mod فرق Git صغيرا إلى حز�
 افترض أنك غيرت تسمية قائمة في Excalidraw. في الاستنساخ الذي به تحريراتك افحص الفرق مقابل الالتزام الذي بدأت منه. تشمل [واجهة سطر الأوامر](/docs/mod-cli/) التحريرات المتتبعة وتستبعد الملفات غير المتتبعة ومجلد `.agent-native`.
 
 ```bash
-an-mods diff --base HEAD
-an-mods init clear-menu-label --base HEAD
+npx an-mod diff --base HEAD
+npx an-mod init clear-menu-label --base HEAD
 ```
 
 تحقق من احتواء الفرق على تغييرك المقصود فقط. تكتب واجهة سطر الأوامر `.agent-native/mods/clear-menu-label/` وترفض الكتابة فوق حزمة موجودة.
@@ -44,7 +44,7 @@ an-mods init clear-menu-label --base HEAD
 تبحث الفحوص عن نص حرفي. إذا لم تكن لديك فحوص ملفات احتفظ بـ `metadata.checks` كمصفوفة فارغة. تحقق من المجلد ثم اختبر [تطبيق الـMod وإزالته](/docs/mod-cli-stack/) في استنساخ نظيف منفصل.
 
 ```bash
-an-mods validate .agent-native/mods/clear-menu-label
+npx an-mod validate .agent-native/mods/clear-menu-label
 ```
 
 ## مشاركة رابط مثبت {#share}
@@ -52,10 +52,10 @@ an-mods validate .agent-native/mods/clear-menu-label
 استبدل `owner/repo` بمستودع GitHub موجود تتحكم فيه. تعرض المعاينة الوجهة والبصمة وقائمة الملفات.
 
 ```bash
-an-mods publish .agent-native/mods/clear-menu-label \
+npx an-mod publish .agent-native/mods/clear-menu-label \
   --to owner/repo/mods/clear-menu-label --dry-run
 ```
 
 تحقق من رؤية المستودع واقرأ الملفات الثلاثة كلها بحثا عن بيانات خاصة. عندما يكون لديك إذن بالدفع كرر الأمر بدون `--dry-run`. تدفع واجهة سطر الأوامر فرع مراجعة وتعيد مرجعا بالشكل `owner/repo/mods/clear-menu-label@commit`.
 
-يمكن لزميل تمرير ذلك المرجع إلى `an-mods add` مع `--plan`. ادمج فرع المراجعة قبل نشر نسخة أعلى في المسار نفسه. إرسال المتجر خطوة منفصلة.
+يمكن لزميل تمرير ذلك المرجع إلى `npx an-mod add` مع `--plan`. ادمج فرع المراجعة قبل نشر نسخة أعلى في المسار نفسه. إرسال المتجر خطوة منفصلة.

@@ -12,8 +12,8 @@ Ein Quell-Mod ist ein Ordner mit drei Dateien. Der Skill `publish-mod` kann sie 
 Angenommen, Sie haben eine Menübeschriftung in Excalidraw geändert. Prüfen Sie im Checkout mit Ihren Änderungen das Diff gegen den Commit, von dem Sie gestartet sind. Die [CLI](/docs/mod-cli/) umfasst verfolgte Bearbeitungen und schließt nicht verfolgte Dateien und das Verzeichnis `.agent-native` aus.
 
 ```bash
-an-mods diff --base HEAD
-an-mods init clear-menu-label --base HEAD
+npx an-mod diff --base HEAD
+npx an-mod init clear-menu-label --base HEAD
 ```
 
 Prüfen Sie, ob das Diff nur Ihre beabsichtigte Änderung enthält. Die CLI schreibt `.agent-native/mods/clear-menu-label/` und verweigert das Überschreiben eines vorhandenen Pakets.
@@ -44,7 +44,7 @@ Zum Beispiel beschreiben diese Felder in `mod.json` eine Änderung an einer engl
 Prüfungen suchen nach wörtlichem Text. Wenn Sie keine Dateiprüfungen haben, behalten Sie `metadata.checks` als leeres Array. Validieren Sie den Ordner und testen Sie dann das [Anwenden und Entfernen des Mods](/docs/mod-cli-stack/) in einem separaten sauberen Checkout.
 
 ```bash
-an-mods validate .agent-native/mods/clear-menu-label
+npx an-mod validate .agent-native/mods/clear-menu-label
 ```
 
 ## Teilen Sie einen gebundenen Link {#share}
@@ -52,10 +52,10 @@ an-mods validate .agent-native/mods/clear-menu-label
 Ersetzen Sie `owner/repo` durch ein vorhandenes GitHub-Repository, das Sie kontrollieren. Die Vorschau zeigt Ziel, Digest und Dateiliste.
 
 ```bash
-an-mods publish .agent-native/mods/clear-menu-label \
+npx an-mod publish .agent-native/mods/clear-menu-label \
   --to owner/repo/mods/clear-menu-label --dry-run
 ```
 
 Prüfen Sie die Sichtbarkeit des Repositorys und lesen Sie alle drei Dateien auf private Daten. Wenn Sie die Berechtigung zum Pushen haben, wiederholen Sie den Befehl ohne `--dry-run`. Die CLI pusht einen Prüf-Branch und gibt eine Referenz in der Form `owner/repo/mods/clear-menu-label@commit` zurück.
 
-Ein Teammitglied kann diese Referenz mit `--plan` an `an-mods add` übergeben. Fügen Sie den Prüf-Branch zusammen, bevor Sie eine höhere Version an demselben Pfad veröffentlichen. Die Store-Einreichung ist ein separater Schritt.
+Ein Teammitglied kann diese Referenz mit `--plan` an `npx an-mod add` übergeben. Fügen Sie den Prüf-Branch zusammen, bevor Sie eine höhere Version an demselben Pfad veröffentlichen. Die Store-Einreichung ist ein separater Schritt.

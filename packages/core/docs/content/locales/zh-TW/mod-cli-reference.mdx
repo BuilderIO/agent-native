@@ -5,12 +5,14 @@ description: "Mod CLI 管理原始碼檢出、修補檔堆疊和審查分支。�
 
 # Mod CLI 參考
 
-此 CLI 需要 Node.js 24 或更高版本和 Git。[快速入門](/docs/mod-cli/)為本機建置定義了 `an-mods`。npm 入口是 `npx @agent-native/mods`、`npx an-mods` 和 `npx an-mod`。
+執行 `npx an-mod`，或使用含範圍名稱的套件 `npx @agent-native/mods`。
 
 ```bash
-an-mods --help
-an-mods find "paste table" --repo excalidraw --json
+npx an-mod --help
+npx an-mod find "paste table" --repo excalidraw --json
 ```
+
+[快速入門](/docs/mod-cli/)
 
 ## 共用旗標 {#flags}
 
@@ -59,10 +61,10 @@ an-mods find "paste table" --repo excalidraw --json
 `update --check` 把已註冊應用程式與目錄進行比較。排程器還會傳入 `--scheduled` 以跳過未到期的執行。檢查會跳過有未提交變更、忙碌或離線的目標，並且從不套用 mod。
 
 ```bash
-an-mods update --check
-an-mods updates enable --weekly
-an-mods updates status
-an-mods updates disable
+npx an-mod update --check
+npx an-mod updates enable --weekly
+npx an-mod updates status
+npx an-mod updates disable
 ```
 
 `updates enable` 使用已建置的 CLI 和已安裝的 Node 執行階段。請選擇 `--daily`（預設）或 `--weekly`（週一）。使用者工作透過 launchd、systemd 使用者計時器或 Windows 工作排程器在本機時間上午 10 點執行。

@@ -12,8 +12,8 @@ description: "publish-mod 스킬은 작은 Git 차이점을 소스 패키지로 
 Excalidraw의 메뉴 레이블을 바꿨다고 가정합니다. 편집이 있는 체크아웃에서 시작한 커밋과의 차이점을 확인하세요. [CLI](/docs/mod-cli/)는 추적된 편집을 포함하고 추적되지 않은 파일과 `.agent-native` 디렉터리는 제외합니다.
 
 ```bash
-an-mods diff --base HEAD
-an-mods init clear-menu-label --base HEAD
+npx an-mod diff --base HEAD
+npx an-mod init clear-menu-label --base HEAD
 ```
 
 차이점에 의도한 변경만 포함되어 있는지 확인하세요. CLI는 `.agent-native/mods/clear-menu-label/`을 쓰고 기존 패키지 덮어쓰기를 거부합니다.
@@ -44,7 +44,7 @@ an-mods init clear-menu-label --base HEAD
 검사는 리터럴 텍스트를 찾습니다. 파일 검사가 없으면 `metadata.checks`를 빈 배열로 두세요. 폴더를 검증한 뒤 별도 깨끗한 체크아웃에서 [mod 적용과 제거](/docs/mod-cli-stack/)를 테스트하세요.
 
 ```bash
-an-mods validate .agent-native/mods/clear-menu-label
+npx an-mod validate .agent-native/mods/clear-menu-label
 ```
 
 ## 고정 링크 공유하기 {#share}
@@ -52,10 +52,10 @@ an-mods validate .agent-native/mods/clear-menu-label
 `owner/repo`를 직접 관리하는 기존 GitHub 저장소로 교체하세요. 미리 보기에는 대상, 다이제스트, 파일 목록이 표시됩니다.
 
 ```bash
-an-mods publish .agent-native/mods/clear-menu-label \
+npx an-mod publish .agent-native/mods/clear-menu-label \
   --to owner/repo/mods/clear-menu-label --dry-run
 ```
 
 저장소의 공개 범위와 비공개 데이터를 확인하려고 파일 세 개를 모두 읽으세요. 푸시 권한이 있으면 `--dry-run` 없이 명령을 반복합니다. CLI는 검토 브랜치를 푸시하고 `owner/repo/mods/clear-menu-label@commit` 형태의 참조를 반환합니다.
 
-팀 동료는 해당 참조를 `an-mods add`에 `--plan`과 함께 전달할 수 있습니다. 같은 경로에 더 높은 버전을 게시하기 전에 검토 브랜치를 병합하세요. 스토어 제출은 별도 단계입니다.
+팀 동료는 해당 참조를 `npx an-mod add`에 `--plan`과 함께 전달할 수 있습니다. 같은 경로에 더 높은 버전을 게시하기 전에 검토 브랜치를 병합하세요. 스토어 제출은 별도 단계입니다.

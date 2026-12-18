@@ -12,8 +12,8 @@ description: "publish-mod 技能把一小份 Git 差異變成原始碼套件。�
 假設你改了 Excalidraw 中的一個功能表標籤。在有你編輯內容的檢出中，檢視與起始提交的差異。[CLI](/docs/mod-cli/) 會包含已追蹤的編輯，並排除未追蹤檔案和 `.agent-native` 目錄。
 
 ```bash
-an-mods diff --base HEAD
-an-mods init clear-menu-label --base HEAD
+npx an-mod diff --base HEAD
+npx an-mod init clear-menu-label --base HEAD
 ```
 
 確認差異裡只包含你想做的變更。CLI 會寫入 `.agent-native/mods/clear-menu-label/` 並拒絕覆寫已有套件。
@@ -44,7 +44,7 @@ an-mods init clear-menu-label --base HEAD
 檢查會查找字面文字。如果沒有檔案檢查，請把 `metadata.checks` 保持為空陣列。先驗證資料夾，再在另一個乾淨的檢出中測試[套用和移除該 mod](/docs/mod-cli-stack/)。
 
 ```bash
-an-mods validate .agent-native/mods/clear-menu-label
+npx an-mod validate .agent-native/mods/clear-menu-label
 ```
 
 ## 分享固定連結 {#share}
@@ -52,10 +52,10 @@ an-mods validate .agent-native/mods/clear-menu-label
 把 `owner/repo` 替換為你掌控的現有 GitHub 儲存庫。預覽會顯示目的地、摘要和檔案清單。
 
 ```bash
-an-mods publish .agent-native/mods/clear-menu-label \
+npx an-mod publish .agent-native/mods/clear-menu-label \
   --to owner/repo/mods/clear-menu-label --dry-run
 ```
 
 檢查儲存庫的可見性，並通讀三個檔案以確認沒有私密資料。如果你有推送權限，重複同一指令但去掉 `--dry-run`。CLI 會推送一個審查分支，並傳回形如 `owner/repo/mods/clear-menu-label@commit` 的參照。
 
-隊友可以把該參照傳給 `an-mods add` 並附帶 `--plan`。把更高版本發佈到同一路徑前，先合併審查分支。提交到商店是單獨的一步。
+隊友可以把該參照傳給 `npx an-mod add` 並附帶 `--plan`。把更高版本發佈到同一路徑前，先合併審查分支。提交到商店是單獨的一步。

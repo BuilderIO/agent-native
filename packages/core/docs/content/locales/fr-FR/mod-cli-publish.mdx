@@ -12,8 +12,8 @@ Un mod source est un dossier avec trois fichiers. La compétence `publish-mod` p
 Supposons que vous avez modifié un libellé de menu dans Excalidraw. Dans le checkout avec vos modifications, examinez le diff par rapport au commit de départ. La [CLI](/docs/mod-cli/) inclut les modifications suivies et exclut les fichiers non suivis et le dossier `.agent-native`.
 
 ```bash
-an-mods diff --base HEAD
-an-mods init clear-menu-label --base HEAD
+npx an-mod diff --base HEAD
+npx an-mod init clear-menu-label --base HEAD
 ```
 
 Vérifiez que le diff ne contient que le changement voulu. La CLI écrit `.agent-native/mods/clear-menu-label/` et refuse d'écraser un paquet existant.
@@ -44,7 +44,7 @@ Par exemple, les champs suivants dans `mod.json` décrivent un changement d'un l
 Les vérifications cherchent du texte littéral. Si vous n'avez pas de vérifications de fichier, gardez `metadata.checks` comme un tableau vide. Validez le dossier, puis testez [l'application et le retrait du mod](/docs/mod-cli-stack/) dans un checkout propre séparé.
 
 ```bash
-an-mods validate .agent-native/mods/clear-menu-label
+npx an-mod validate .agent-native/mods/clear-menu-label
 ```
 
 ## Partager un lien épinglé {#share}
@@ -52,10 +52,10 @@ an-mods validate .agent-native/mods/clear-menu-label
 Remplacez `owner/repo` par un dépôt GitHub existant que vous contrôlez. L'aperçu montre la destination, le digest et la liste des fichiers.
 
 ```bash
-an-mods publish .agent-native/mods/clear-menu-label \
+npx an-mod publish .agent-native/mods/clear-menu-label \
   --to owner/repo/mods/clear-menu-label --dry-run
 ```
 
 Vérifiez la visibilité du dépôt et lisez les trois fichiers pour repérer des données privées. Lorsque vous avez l'autorisation d'envoyer, répétez la commande sans `--dry-run`. La CLI envoie une branche d'examen et renvoie une référence sous la forme `owner/repo/mods/clear-menu-label@commit`.
 
-Un collègue peut passer cette référence à `an-mods add` avec `--plan`. Fusionnez la branche d'examen avant de publier une version supérieure au même chemin. La soumission au Store est une étape séparée.
+Un collègue peut passer cette référence à `npx an-mod add` avec `--plan`. Fusionnez la branche d'examen avant de publier une version supérieure au même chemin. La soumission au Store est une étape séparée.

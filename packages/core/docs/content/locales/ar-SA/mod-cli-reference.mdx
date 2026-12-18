@@ -5,12 +5,14 @@ description: "تدير واجهة سطر الأوامر للMods عمليات ا
 
 # مرجعية واجهة سطر الأوامر للMods
 
-تعمل واجهة سطر الأوامر على Node.js 24 أو أحدث مع Git. يعرف [الدليل السريع](/docs/mod-cli/) قيمة `an-mods` لبنية محلية. نقاط دخول npm هي `npx @agent-native/mods` و `npx an-mods` و `npx an-mod`.
+شغّل `npx an-mod` أو استخدم الحزمة `npx @agent-native/mods`.
 
 ```bash
-an-mods --help
-an-mods find "paste table" --repo excalidraw --json
+npx an-mod --help
+npx an-mod find "paste table" --repo excalidraw --json
 ```
+
+[الدليل السريع](/docs/mod-cli/)
 
 ## الأعلام المشتركة {#flags}
 
@@ -59,10 +61,10 @@ an-mods find "paste table" --repo excalidraw --json
 يقارن `update --check` التطبيقات المسجلة بالكتالوج. يمرر المجدول أيضا `--scheduled` لتخطي عمليات التشغيل غير المستحقة. تتخطى الفحوص الأهداف المتسخة أو المشغولة أو غير المتصلة ولا تطبق الـMods أبدا.
 
 ```bash
-an-mods update --check
-an-mods updates enable --weekly
-an-mods updates status
-an-mods updates disable
+npx an-mod update --check
+npx an-mod updates enable --weekly
+npx an-mod updates status
+npx an-mod updates disable
 ```
 
 يستخدم `updates enable` واجهة سطر الأوامر المبنية ووقت تشغيل Node المثبت. اختر `--daily` (الافتراضي) أو `--weekly` (الاثنين). تعمل مهمة المستخدم في الساعة 10 صباحا بالتوقيت المحلي عبر launchd أو مؤقت مستخدم systemd أو Windows Task Scheduler.

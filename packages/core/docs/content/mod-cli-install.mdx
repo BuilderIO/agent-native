@@ -12,11 +12,11 @@ The `install-app` skill gives your coding agent a way to set up an app you can e
 A catalog ID selects a pinned revision. A GitHub coordinate accepts an optional branch, tag or commit. These examples are alternatives. Both use the folder name `excalidraw`.
 
 ```bash
-an-mods install excalidraw --no-setup
+npx an-mod install excalidraw --no-setup
 ```
 
 ```bash
-an-mods install excalidraw/excalidraw@a2ec2889babf7d2295469c6d90ebe77fae57df84 --dir ~/Projects/apps
+npx an-mod install excalidraw/excalidraw@a2ec2889babf7d2295469c6d90ebe77fae57df84 --dir ~/Projects/apps
 ```
 
 The default checkout is `~/.agent-native/apps/excalidraw`. The CLI refuses to overwrite an existing directory. With a custom parent, repeat `--dir ~/Projects/apps` on later commands or set `AGENT_NATIVE_APPS_DIR`. For a checkout you already have, skip installation and [pass its path](/docs/mod-cli-stack/#target) to `--repo`.
@@ -26,19 +26,19 @@ The default checkout is `~/.agent-native/apps/excalidraw`. The CLI refuses to ov
 The result includes the checkout root, commit, setup command and launch command. Check the project’s README and scripts first. Only catalog Excalidraw gets automatic dependency setup. If you used `--no-setup`, run the reported setup in the checkout before opening it.
 
 ```bash
-an-mods open excalidraw
+npx an-mod open excalidraw
 ```
 
 The CLI looks for a package script named `start`, `dev` or `serve`, in that order. Projects without one need their own launch instructions. A process ID confirms startup. Open a drawing and make an edit to verify the app works.
 
 ## Keep a launcher in the Dock {#dock}
 
-On macOS, `an-mods install excalidraw --dock` creates the checkout and launcher together. If the app is already registered, add just the launcher.
+On macOS, `npx an-mod install excalidraw --dock` creates the checkout and launcher together. If the app is already registered, add just the launcher.
 
 ```bash
-an-mods shortcut add excalidraw
+npx an-mod shortcut add excalidraw
 ```
 
 Open `~/Applications` in Finder and drag **Excalidraw Custom.app** to the Dock. Each launcher follows the `<App> Custom.app` naming pattern. The CLI leaves Dock preferences alone.
 
-The launcher opens the latest local mod result in a detached worktree. Without a mod result it opens the registered checkout. To remove the launcher, drag its icon out of the Dock and run `an-mods shortcut remove excalidraw`. Your checkout stays in place.
+The launcher opens the latest local mod result in a detached worktree. Without a mod result it opens the registered checkout. To remove the launcher, drag its icon out of the Dock and run `npx an-mod shortcut remove excalidraw`. Your checkout stays in place.

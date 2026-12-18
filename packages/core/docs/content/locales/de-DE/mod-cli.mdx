@@ -9,53 +9,36 @@ Die Mod CLI gibt Ihnen eine persönliche Kopie einer Open-Source-App. In dieser 
 
 ## Richten Sie die CLI ein {#setup}
 
-Sie benötigen Node.js 24 oder höher, Git mit konfiguriertem Namen und E-Mail sowie pnpm. Excalidraw verwendet außerdem Yarn Classic. Sie können ohne ein Agent-Native-Konto oder die Desktop-App arbeiten.
+Nutze Node.js ab Version 24 und richte deinen Namen und deine E-Mail-Adresse in Git ein. Excalidraw benötigt auch Yarn Classic.
 
-Die CLI ist im [Quellcode](https://github.com/BuilderIO/agent-native/tree/2a34b7e300a0773252f2218cef986337a30c45a4/packages/mods) verfügbar. Bauen Sie sie unter Bash oder Zsh einmalig und richten Sie eine Verknüpfung für diese Terminalsitzung ein.
-
-```bash
-git clone https://github.com/BuilderIO/agent-native.git
-cd agent-native
-git fetch origin 2a34b7e300a0773252f2218cef986337a30c45a4
-git switch --detach FETCH_HEAD
-pnpm install --frozen-lockfile
-pnpm --filter @agent-native/mods build
-alias an-mods="node '$PWD/packages/mods/dist/cli.js'"
-```
-
-Nach der Veröffentlichung auf npm führen `npx @agent-native/mods`, `npx an-mods` und `npx an-mod` dieselbe CLI aus. Bis dahin verwenden Sie die oben genannte Verknüpfung.
+Starte `npx an-mod` oder nutze das Paket `npx @agent-native/mods`.
 
 ## Probieren Sie Paste table aus {#paste-table}
 
 Unter macOS erstellt `--dock` ein Launcher, den Sie in das Dock ziehen können. Lassen Sie dieses Flag auf anderen Plattformen weg. Prüfen Sie den [Excalidraw-Quellcode](https://github.com/excalidraw/excalidraw), bevor Sie dessen Skripte ausführen.
 
 ```bash
-an-mods install excalidraw --dock
-an-mods find "paste table" --repo excalidraw
-an-mods add excalidraw-paste-table --repo excalidraw --plan
+npx an-mod install excalidraw --dock
+npx an-mod find "paste table" --repo excalidraw
+npx an-mod add excalidraw-paste-table --repo excalidraw --plan
 ```
 
 Prüfen Sie Ziel, Dateien und Basis im Plan. Wenn diese Ihren Erwartungen entsprechen, wenden Sie den Patch an und starten Sie das Ergebnis.
 
 ```bash
-an-mods add excalidraw-paste-table --repo excalidraw
-an-mods open excalidraw
+npx an-mod add excalidraw-paste-table --repo excalidraw
+npx an-mod open excalidraw
 ```
 
-Kopieren Sie zwei Zeilen mit Zellen, fügen Sie sie auf der Zeichenfläche ein und wählen Sie **Table**. Bearbeiten Sie eine Zelle, um zu prüfen, ob die Tabelle funktioniert. Um die letzte Änderung rückgängig zu machen, führen Sie `an-mods rollback --repo excalidraw` aus.
+Kopieren Sie zwei Zeilen mit Zellen, fügen Sie sie auf der Zeichenfläche ein und wählen Sie **Table**. Bearbeiten Sie eine Zelle, um zu prüfen, ob die Tabelle funktioniert. Um die letzte Änderung rückgängig zu machen, führen Sie `npx an-mod rollback --repo excalidraw` aus.
 
 ## Richten Sie Agent Skills ein {#skills}
 
-Die vier Skills vermitteln einem Coding-Agenten denselben Workflow. Installieren Sie vom Stammverzeichnis des Agent-Native-Repositorys die gewünschten Skills in Ihr Projekt.
+Wähle im Projektordner die Skills für deinen Coding-Agenten aus.
 
 ```bash
-npx skills add ./packages/mods --skill install-app
-npx skills add ./packages/mods --skill find-mods
-npx skills add ./packages/mods --skill apply-mod
-npx skills add ./packages/mods --skill publish-mod
+npx skills add https://github.com/BuilderIO/agent-native/tree/main/packages/mods/skills
 ```
-
-Der Agent-Native-Installer funktioniert ebenfalls. Führen Sie zum Beispiel `npx @agent-native/skills add ./packages/mods --copy --skill apply-mod --project` aus. Wenn Sie aus dem Quellcode gebaut haben, geben Sie Ihrem Agenten den absoluten Pfad zu `packages/mods/dist/cli.js` und bitten Sie ihn, diese Datei mit Node anstelle von `npx an-mods` auszuführen. Eine neue Shell übernimmt Ihren Alias nicht.
 
 | Skill                                       | Probieren Sie diese Anfrage aus                                                                                                      |
 | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |

@@ -9,53 +9,36 @@ Mod CLI はオープンソース アプリの個人用コピーを作成しま�
 
 ## CLI をセットアップする {#setup}
 
-Node.js 24 以降、名前とメール アドレスを設定した Git、pnpm が必要です。Excalidraw では Yarn Classic も使用します。Agent-Native アカウントや Desktop アプリがなくても作業できます。
+Node.js 24 以降を用意し、Git に名前とメールアドレスを設定します。Excalidraw には Yarn Classic も必要です。
 
-CLI は[ソース](https://github.com/BuilderIO/agent-native/tree/2a34b7e300a0773252f2218cef986337a30c45a4/packages/mods)から利用できます。Bash または Zsh では、最初にビルドし、このターミナル セッション用のショートカットを設定します。
-
-```bash
-git clone https://github.com/BuilderIO/agent-native.git
-cd agent-native
-git fetch origin 2a34b7e300a0773252f2218cef986337a30c45a4
-git switch --detach FETCH_HEAD
-pnpm install --frozen-lockfile
-pnpm --filter @agent-native/mods build
-alias an-mods="node '$PWD/packages/mods/dist/cli.js'"
-```
-
-npm で公開された後は、`npx @agent-native/mods`、`npx an-mods`、`npx an-mod` で同じ CLI を実行できるようになります。それまでは上記のショートカットを使用してください。
+`npx an-mod` を実行するか、スコープ付きパッケージの `npx @agent-native/mods` を使います。
 
 ## Paste table を試す {#paste-table}
 
 macOS では、`--dock` オプションで Dock にドラッグできるランチャーを作成します。他のプラットフォームではこのフラグを省略してください。実行前にスクリプトを確認できるよう、[Excalidraw のソース](https://github.com/excalidraw/excalidraw)を確認してください。
 
 ```bash
-an-mods install excalidraw --dock
-an-mods find "paste table" --repo excalidraw
-an-mods add excalidraw-paste-table --repo excalidraw --plan
+npx an-mod install excalidraw --dock
+npx an-mod find "paste table" --repo excalidraw
+npx an-mod add excalidraw-paste-table --repo excalidraw --plan
 ```
 
 プランでターゲット、ファイル、ベースを確認してください。内容が希望どおりであれば、パッチを適用して結果を起動します。
 
 ```bash
-an-mods add excalidraw-paste-table --repo excalidraw
-an-mods open excalidraw
+npx an-mod add excalidraw-paste-table --repo excalidraw
+npx an-mod open excalidraw
 ```
 
-セルを 2 行コピーしてキャンバスに貼り付け、**テーブル**を選択します。セルを編集してテーブルが動作することを確認してください。直前の変更を取り消すには、`an-mods rollback --repo excalidraw` を実行します。
+セルを 2 行コピーしてキャンバスに貼り付け、**テーブル**を選択します。セルを編集してテーブルが動作することを確認してください。直前の変更を取り消すには、`npx an-mod rollback --repo excalidraw` を実行します。
 
 ## Agent Skills をセットアップする {#skills}
 
-4 つのスキルにより、コーディング エージェントは同じワークフローを学習します。Agent-Native リポジトリのルートから、プロジェクトに必要なスキルをインストールします。
+プロジェクトのディレクトリで、コーディングエージェントに使わせるスキルを選びます。
 
 ```bash
-npx skills add ./packages/mods --skill install-app
-npx skills add ./packages/mods --skill find-mods
-npx skills add ./packages/mods --skill apply-mod
-npx skills add ./packages/mods --skill publish-mod
+npx skills add https://github.com/BuilderIO/agent-native/tree/main/packages/mods/skills
 ```
-
-Agent-Native インストーラーも使用できます。例えば、`npx @agent-native/skills add ./packages/mods --copy --skill apply-mod --project` を実行します。ソースからビルドした場合は、`packages/mods/dist/cli.js` の絶対パスをエージェントに伝え、`npx an-mods` の代わりに Node でそのファイルを実行するよう依頼してください。新しいシェルでは別名が継承されません。
 
 | スキル                                      | 試してみる依頼内容                                                                                  |
 | ------------------------------------------- | --------------------------------------------------------------------------------------------------- |

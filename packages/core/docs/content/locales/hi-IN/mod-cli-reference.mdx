@@ -5,12 +5,14 @@ description: "मॉड CLI स्रोत चेकआउट, पैच स्
 
 # मॉड CLI संदर्भ
 
-CLI Git के साथ Node.js 24 या इससे बाद के संस्करण पर चलता है। [त्वरित शुरुआत](/docs/mod-cli/) स्थानीय बिल्ड के लिए `an-mods` परिभाषित करता है। npm प्रवेश बिंदु `npx @agent-native/mods`, `npx an-mods` और `npx an-mod` हैं।
+`npx an-mod` चलाएँ या `npx @agent-native/mods` पैकेज इस्तेमाल करें।
 
 ```bash
-an-mods --help
-an-mods find "paste table" --repo excalidraw --json
+npx an-mod --help
+npx an-mod find "paste table" --repo excalidraw --json
 ```
+
+[त्वरित शुरुआत](/docs/mod-cli/)
 
 ## साझा फ़्लैग {#flags}
 
@@ -59,10 +61,10 @@ an-mods find "paste table" --repo excalidraw --json
 `update --check` पंजीकृत ऐप की कैटलॉग से तुलना करता है। शेड्यूलर नियत न हुई रन छोड़ने के लिए `--scheduled` भी देता है। जाँचें गंदे, व्यस्त या ऑफ़लाइन लक्ष्यों को छोड़ देती हैं और मॉड कभी नहीं लगाती हैं।
 
 ```bash
-an-mods update --check
-an-mods updates enable --weekly
-an-mods updates status
-an-mods updates disable
+npx an-mod update --check
+npx an-mod updates enable --weekly
+npx an-mod updates status
+npx an-mod updates disable
 ```
 
 `updates enable` बिल्ट CLI और इंस्टॉल की गई Node रनटाइम का उपयोग करता है। `--daily` (डिफ़ॉल्ट) या `--weekly` (सोमवार) चुनें। उपयोगकर्ता जॉब launchd, systemd उपयोगकर्ता टाइमर या Windows Task Scheduler के माध्यम से स्थानीय समय सुबह 10 बजे चलता है।

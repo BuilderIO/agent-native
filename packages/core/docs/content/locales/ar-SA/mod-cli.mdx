@@ -9,53 +9,36 @@ description: "تمنحك واجهة سطر الأوامر للMods نسخة مح
 
 ## إعداد واجهة سطر الأوامر {#setup}
 
-تحتاج إلى Node.js 24 أو أحدث و Git مع ضبط الاسم والبريد الإلكتروني و pnpm. يستخدم Excalidraw أيضا Yarn Classic. يمكنك العمل بدون حساب Agent-Native أو تطبيق Desktop.
+استخدم Node.js 24 أو أحدث واضبط اسمك وبريدك الإلكتروني في Git. يتطلب Excalidraw أيضًا Yarn Classic.
 
-تتوفر واجهة سطر الأوامر من [المصدر](https://github.com/BuilderIO/agent-native/tree/2a34b7e300a0773252f2218cef986337a30c45a4/packages/mods). في Bash أو Zsh ابنها مرة واحدة وعين اختصارا لجلسة الطرفية هذه.
-
-```bash
-git clone https://github.com/BuilderIO/agent-native.git
-cd agent-native
-git fetch origin 2a34b7e300a0773252f2218cef986337a30c45a4
-git switch --detach FETCH_HEAD
-pnpm install --frozen-lockfile
-pnpm --filter @agent-native/mods build
-alias an-mods="node '$PWD/packages/mods/dist/cli.js'"
-```
-
-بعد النشر على npm سيشغل `npx @agent-native/mods` و `npx an-mods` و `npx an-mod` واجهة سطر الأوامر نفسها. وحتى ذلك الحين استخدم الاختصار أعلاه.
+شغّل `npx an-mod` أو استخدم الحزمة `npx @agent-native/mods`.
 
 ## تجربة Paste table {#paste-table}
 
 على macOS ينشئ `--dock` مشغلا يمكنك سحبه إلى Dock. اترك ذلك العلم على المنصات الأخرى. راجع [مصدر Excalidraw](https://github.com/excalidraw/excalidraw) قبل تشغيل نصوصه البرمجية.
 
 ```bash
-an-mods install excalidraw --dock
-an-mods find "paste table" --repo excalidraw
-an-mods add excalidraw-paste-table --repo excalidraw --plan
+npx an-mod install excalidraw --dock
+npx an-mod find "paste table" --repo excalidraw
+npx an-mod add excalidraw-paste-table --repo excalidraw --plan
 ```
 
 تحقق من الهدف والملفات والأساس في الخطة. عندما تطابق ما تريد طبق التصحيح وشغل النتيجة.
 
 ```bash
-an-mods add excalidraw-paste-table --repo excalidraw
-an-mods open excalidraw
+npx an-mod add excalidraw-paste-table --repo excalidraw
+npx an-mod open excalidraw
 ```
 
-انسخ صفي خلايا والصقهما على لوحة الرسم واختر **Table**. حرر خلية للتحقق من عمل الجدول. للتراجع عن آخر تغيير شغل `an-mods rollback --repo excalidraw`.
+انسخ صفي خلايا والصقهما على لوحة الرسم واختر **Table**. حرر خلية للتحقق من عمل الجدول. للتراجع عن آخر تغيير شغل `npx an-mod rollback --repo excalidraw`.
 
 ## إعداد مهارات الوكيل {#skills}
 
-تعلم المهارات الأربع وكيل البرمجة سير العمل نفسه. من جذر مستودع Agent-Native ثبت المهارات التي تريدها في مشروعك.
+من مجلد مشروعك، اختر المهارات التي تريد أن يستخدمها وكيل البرمجة.
 
 ```bash
-npx skills add ./packages/mods --skill install-app
-npx skills add ./packages/mods --skill find-mods
-npx skills add ./packages/mods --skill apply-mod
-npx skills add ./packages/mods --skill publish-mod
+npx skills add https://github.com/BuilderIO/agent-native/tree/main/packages/mods/skills
 ```
-
-يعمل مثبت Agent-Native أيضا. على سبيل المثال شغل `npx @agent-native/skills add ./packages/mods --copy --skill apply-mod --project`. إذا بنيت من المصدر أعط وكيلك المسار المطلق إلى `packages/mods/dist/cli.js` واطلب منه تشغيل ذلك الملف باستخدام Node بدلا من `npx an-mods`. لن يرث Shell جديد الاختصار الخاص بك.
 
 | المهارة                                     | جرب أن تطلب                                                                |
 | ------------------------------------------- | -------------------------------------------------------------------------- |

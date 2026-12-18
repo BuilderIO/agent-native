@@ -118,14 +118,18 @@ const koKR = {
       "⌘S를 누르고 폴더를 선택한 다음 저장하세요. 취소했다면 ⌘S를 다시 누르세요. 파일을 닫고 File → Open으로 그림을 확인하세요.",
   },
   store: {
-    cliTitle: "나만의 Excalidraw 만들기",
+    cliTitle: "나만의 {{app}} 만들기",
     cliBody:
-      "오픈 소스 앱을 복제하고 Git 브랜치에서 여러 모드를 조합한 뒤 직접 만든 모드를 게시하세요. macOS에서는 Excalidraw Custom.app을 Dock으로 드래그하세요.",
+      "오픈 소스 앱을 복제하고 Git 브랜치에서 여러 모드를 조합한 뒤 직접 만든 모드를 게시하세요. macOS에서는 {{app}} Custom.app을 Dock으로 드래그하세요.",
     cliSetup: "CLI 및 에이전트 스킬 설정",
     cliTerminal: "터미널",
     cliSkills: "에이전트 스킬",
     cliPrompt:
-      "나만의 Excalidraw를 설정해 줘. 스프레드시트 셀을 캔버스에 붙여넣을 수 있도록 Paste table을 추가하고 앱을 열어 줘.",
+      "나만의 {{app}} 복사본을 설정해 주세요. 의존성을 설치하고 별도 브랜치에서 {{mod}}을 적용한 다음 변경 사항을 보여 주세요.",
+    cliDesktopBody:
+      "터미널에서 {{mod}}을 찾아 Agent-Native Desktop에서 {{app}}에 설치하세요.",
+    cliDesktopPrompt:
+      "{{app}}용 {{mod}}을 찾아 주세요. 무엇이 바뀌는지, Agent-Native Desktop 어디에서 설치하는지 알려 주세요.",
     modsDescription:
       "앱이나 작업별로 모드를 찾아 변경 사항을 확인하고 Agent-Native에서 여세요.",
     univerLimit:

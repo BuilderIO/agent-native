@@ -12,8 +12,8 @@ description: "تساعد مهارتا find-mods و apply-mod في فحص تصح�
 تستخدم هذه الأمثلة [استنساخ Excalidraw مسجلا](/docs/mod-cli-install/). لاستنساخ Git الخاص بك استبدل `--repo excalidraw` بـ `--repo ./path/to/checkout`. داخل ذلك الاستنساخ يمكنك حذف `--repo` من الأوامر التي تغير المكدس.
 
 ```bash
-an-mods find "paste table" --repo excalidraw
-an-mods info excalidraw-paste-table --json
+npx an-mod find "paste table" --repo excalidraw
+npx an-mod info excalidraw-paste-table --json
 ```
 
 ابحث عن `source` وتحقق من الأساس المثبت. تحتاج قائمة `desktop` إلى تطبيق مضيفها. المنبع العادي هو الافتراضي لـ Paste table. تم التحقق من Code window مقابل أساس Desktop الذي تختاره وقت التثبيت بـ `--desktop-base`.
@@ -23,14 +23,14 @@ an-mods info excalidraw-paste-table --json
 للتثبيت الجديد عاين Modين بالترتيب. إذا كنت أضفت Paste table بالفعل في الدليل السريع اترك معرفه خارج كلا الأمرين.
 
 ```bash
-an-mods add excalidraw-paste-table excalidraw-export-grid --repo excalidraw --plan
+npx an-mod add excalidraw-paste-table excalidraw-export-grid --repo excalidraw --plan
 ```
 
 افحص الملفات والفحوص وأي انحراف في الأساس. تصف الخطة العمل. فقط تطبيقها يختبر ما إذا كانت التصحيحات تناسب بعضها بعضا.
 
 ```bash
-an-mods add excalidraw-paste-table excalidraw-export-grid --repo excalidraw
-an-mods status --repo excalidraw
+npx an-mod add excalidraw-paste-table excalidraw-export-grid --repo excalidraw
+npx an-mod status --repo excalidraw
 ```
 
 تبدأ واجهة سطر الأوامر من HEAD الملتزم أو المكدس الموجود. تطبق التصحيحات في شجرة عمل خاصة وتحدث فرع مراجعة واحدا بعد نجاح كل الخطوات. يبقى فرعك وفهرسك وملفاتك غير المتتبعة في مكانها. في الاستنساخ الهدف شغل `git diff HEAD <branch>` مع اسم الفرع المعاد. ابن التطبيق واختبره بشكل منفصل.
@@ -42,8 +42,8 @@ an-mods status --repo excalidraw
 من الاستنساخ الأصلي استبدل `OPERATION` بالمعرف المعاد. شغل التحقق قبل الالتزام.
 
 ```bash
-an-mods resolve OPERATION --verify --repo excalidraw
-an-mods resolve OPERATION --commit --repo excalidraw
+npx an-mod resolve OPERATION --verify --repo excalidraw
+npx an-mod resolve OPERATION --commit --repo excalidraw
 ```
 
 إذا غيرت المرشح تحقق منه مجددا. قد يثير تصحيح لاحق تعارضا آخر. دع واجهة سطر الأوامر تلتزم بكل إصلاح حتى تبقى سجلاتها متسقة.
@@ -53,7 +53,7 @@ an-mods resolve OPERATION --commit --repo excalidraw
 أزل Mod محددا بالمعرف. إذا كان Mod لاحق يعتمد عليه أزل الـMod التابع أولا.
 
 ```bash
-an-mods remove excalidraw-export-grid --repo excalidraw
+npx an-mod remove excalidraw-export-grid --repo excalidraw
 ```
 
-للتراجع عن أحدث تغيير مكدس بدلا من ذلك استخدم `an-mods rollback --repo excalidraw`. يستعيد الشجرة السابقة في التزام جديد. تشغيله فورا بعد إزالة يعيد ذلك الـMod.
+للتراجع عن أحدث تغيير مكدس بدلا من ذلك استخدم `npx an-mod rollback --repo excalidraw`. يستعيد الشجرة السابقة في التزام جديد. تشغيله فورا بعد إزالة يعيد ذلك الـMod.

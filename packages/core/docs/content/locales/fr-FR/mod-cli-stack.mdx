@@ -12,8 +12,8 @@ La compétence `find-mods` vérifie quelles entrées du Store incluent des corre
 Ces exemples utilisent [un checkout Excalidraw enregistré](/docs/mod-cli-install/). Pour votre propre clone Git, remplacez `--repo excalidraw` par `--repo ./path/to/checkout`. Dans ce checkout, vous pouvez omettre `--repo` dans les commandes qui modifient la pile.
 
 ```bash
-an-mods find "paste table" --repo excalidraw
-an-mods info excalidraw-paste-table --json
+npx an-mod find "paste table" --repo excalidraw
+npx an-mod info excalidraw-paste-table --json
 ```
 
 Cherchez `source` et vérifiez la base épinglée. Une entrée `desktop` a besoin de son application hôte. L'amont simple est la valeur par défaut pour Paste table. Code window a été vérifié par rapport à la base Desktop, que vous sélectionnez à l'installation avec `--desktop-base`.
@@ -23,14 +23,14 @@ Cherchez `source` et vérifiez la base épinglée. Une entrée `desktop` a besoi
 Pour une installation nouvelle, prévisualisez deux mods dans l'ordre. Si vous avez déjà ajouté Paste table dans le guide de démarrage rapide, laissez son ID hors des deux commandes.
 
 ```bash
-an-mods add excalidraw-paste-table excalidraw-export-grid --repo excalidraw --plan
+npx an-mod add excalidraw-paste-table excalidraw-export-grid --repo excalidraw --plan
 ```
 
 Examinez les fichiers, les vérifications et toute dérive de base. Le plan décrit le travail. Seule son application permet de vérifier si les correctifs s'emboîtent.
 
 ```bash
-an-mods add excalidraw-paste-table excalidraw-export-grid --repo excalidraw
-an-mods status --repo excalidraw
+npx an-mod add excalidraw-paste-table excalidraw-export-grid --repo excalidraw
+npx an-mod status --repo excalidraw
 ```
 
 La CLI part de HEAD confirmé ou de la pile existante. Elle applique les correctifs dans un worktree privé et met à jour une branche d'examen après la réussite de toutes les étapes. Votre branche, votre index et vos fichiers non suivis restent en place. Dans le checkout cible, exécutez `git diff HEAD <branch>` avec le nom de branche renvoyé. Construisez et testez l'application séparément.
@@ -42,8 +42,8 @@ Le code de sortie 4 signifie que la CLI a enregistré un candidat. Avec `--json`
 Depuis le checkout d'origine, remplacez `OPERATION` par l'ID renvoyé. Exécutez la vérification avant de valider.
 
 ```bash
-an-mods resolve OPERATION --verify --repo excalidraw
-an-mods resolve OPERATION --commit --repo excalidraw
+npx an-mod resolve OPERATION --verify --repo excalidraw
+npx an-mod resolve OPERATION --commit --repo excalidraw
 ```
 
 Si vous modifiez le candidat, vérifiez-le à nouveau. Un correctif ultérieur peut provoquer un autre conflit. Laissez la CLI valider chaque réparation pour que ses enregistrements restent cohérents.
@@ -53,7 +53,7 @@ Si vous modifiez le candidat, vérifiez-le à nouveau. Un correctif ultérieur p
 Retirez un mod précis par ID. Si un mod ultérieur en dépend, retirez d'abord le mod dépendant.
 
 ```bash
-an-mods remove excalidraw-export-grid --repo excalidraw
+npx an-mod remove excalidraw-export-grid --repo excalidraw
 ```
 
-Pour annuler plutôt le changement de pile le plus récent, utilisez `an-mods rollback --repo excalidraw`. Cela restaure l'arbre précédent dans un nouveau commit. L'exécuter juste après un retrait ramène ce mod.
+Pour annuler plutôt le changement de pile le plus récent, utilisez `npx an-mod rollback --repo excalidraw`. Cela restaure l'arbre précédent dans un nouveau commit. L'exécuter juste après un retrait ramène ce mod.

@@ -127,14 +127,18 @@ const deDE = {
       "Drücke ⌘S, wähle einen Ordner und bestätige mit Speichern. Nach einem Abbruch drücke erneut ⌘S. Schließe die Datei und prüfe deine Zeichnung über File → Open.",
   },
   store: {
-    cliTitle: "Dein eigenes Excalidraw",
+    cliTitle: "Passe {{app}} an deine Wünsche an",
     cliBody:
-      "Klone eine Open-Source-App, kombiniere Mods in einem Git-Branch und veröffentliche eigene Mods. Ziehe unter macOS Excalidraw Custom.app ins Dock.",
+      "Klone eine Open-Source-App, kombiniere Mods in einem Git-Branch und veröffentliche eigene Mods. Ziehe unter macOS {{app}} Custom.app ins Dock.",
     cliSetup: "CLI und Agenten-Skills einrichten",
     cliTerminal: "Terminal",
     cliSkills: "Agenten-Skills",
     cliPrompt:
-      "Richte mir eine eigene Kopie von Excalidraw ein. Füge Paste table hinzu, damit ich Tabellenzellen auf der Zeichenfläche einfügen kann, und öffne die App.",
+      "Richte meine eigene Kopie von {{app}} ein. Installiere die Abhängigkeiten, wende {{mod}} auf einem eigenen Branch an und zeig mir den Diff.",
+    cliDesktopBody:
+      "Suche im Terminal nach {{mod}} und installiere die Mod für {{app}} in Agent-Native Desktop.",
+    cliDesktopPrompt:
+      "Finde {{mod}} für {{app}}. Zeig mir, was sich ändert und wo ich die Mod in Agent-Native Desktop installiere.",
     modsDescription:
       "Finde Mods nach App oder Aufgabe, sieh dir die Änderungen an und öffne die Mods in Agent-Native.",
     univerLimit:

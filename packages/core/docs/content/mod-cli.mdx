@@ -9,53 +9,36 @@ The Mod CLI gives you a personal copy of an open-source app. In this quickstart,
 
 ## Set up the CLI {#setup}
 
-You need Node.js 24 or later, Git with your name and email configured, and pnpm. Excalidraw also uses Yarn Classic. You can work without an Agent-Native account or the Desktop app.
+Use Node.js 24 or later and configure your name and email in Git. Excalidraw also needs Yarn Classic.
 
-The CLI is available from [source](https://github.com/BuilderIO/agent-native/tree/2a34b7e300a0773252f2218cef986337a30c45a4/packages/mods). In Bash or Zsh, build it once and set a shortcut for this terminal session.
-
-```bash
-git clone https://github.com/BuilderIO/agent-native.git
-cd agent-native
-git fetch origin 2a34b7e300a0773252f2218cef986337a30c45a4
-git switch --detach FETCH_HEAD
-pnpm install --frozen-lockfile
-pnpm --filter @agent-native/mods build
-alias an-mods="node '$PWD/packages/mods/dist/cli.js'"
-```
-
-After npm publication, `npx @agent-native/mods`, `npx an-mods` and `npx an-mod` will run the same CLI. Until then, use the shortcut above.
+Run `npx an-mod` or use the scoped package `npx @agent-native/mods`.
 
 ## Try Paste table {#paste-table}
 
 On macOS, `--dock` creates a launcher you can drag into the Dock. Omit that flag on other platforms. Review the [Excalidraw source](https://github.com/excalidraw/excalidraw) before running its scripts.
 
 ```bash
-an-mods install excalidraw --dock
-an-mods find "paste table" --repo excalidraw
-an-mods add excalidraw-paste-table --repo excalidraw --plan
+npx an-mod install excalidraw --dock
+npx an-mod find "paste table" --repo excalidraw
+npx an-mod add excalidraw-paste-table --repo excalidraw --plan
 ```
 
 Check the target, files and base in the plan. When they match what you want, apply the patch and launch the result.
 
 ```bash
-an-mods add excalidraw-paste-table --repo excalidraw
-an-mods open excalidraw
+npx an-mod add excalidraw-paste-table --repo excalidraw
+npx an-mod open excalidraw
 ```
 
-Copy two rows of cells, paste them onto the canvas and choose **Table**. Edit a cell to check that the table works. To undo the last change, run `an-mods rollback --repo excalidraw`.
+Copy two rows of cells, paste them onto the canvas and choose **Table**. Edit a cell to check that the table works. To undo the last change, run `npx an-mod rollback --repo excalidraw`.
 
 ## Set up Agent Skills {#skills}
 
-The four skills teach a coding agent the same workflow. From the Agent-Native repository root, install the skills you want into your project.
+From your project directory, choose the skills you want your coding agent to use.
 
 ```bash
-npx skills add ./packages/mods --skill install-app
-npx skills add ./packages/mods --skill find-mods
-npx skills add ./packages/mods --skill apply-mod
-npx skills add ./packages/mods --skill publish-mod
+npx skills add https://github.com/BuilderIO/agent-native/tree/main/packages/mods/skills
 ```
-
-The Agent-Native installer also works. For example, run `npx @agent-native/skills add ./packages/mods --copy --skill apply-mod --project`. If you built from source, give your agent the absolute path to `packages/mods/dist/cli.js` and ask it to run that file with Node in place of `npx an-mods`. A new shell won’t inherit your alias.
 
 | Skill                                       | Try asking                                                                          |
 | ------------------------------------------- | ----------------------------------------------------------------------------------- |

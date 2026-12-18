@@ -5,12 +5,14 @@ description: "Mod CLI はソース チェックアウト、パッチ スタッ�
 
 # Mod CLI リファレンス
 
-CLI は Node.js 24 以降と Git で動作します。[クイックスタート](/docs/mod-cli/)ではローカル ビルド用に `an-mods` を定義します。npm エントリ ポイントは `npx @agent-native/mods`、`npx an-mods`、`npx an-mod` です。
+`npx an-mod` を実行するか、スコープ付きパッケージの `npx @agent-native/mods` を使います。
 
 ```bash
-an-mods --help
-an-mods find "paste table" --repo excalidraw --json
+npx an-mod --help
+npx an-mod find "paste table" --repo excalidraw --json
 ```
+
+[クイックスタート](/docs/mod-cli/)
 
 ## 共通フラグ {#flags}
 
@@ -59,10 +61,10 @@ an-mods find "paste table" --repo excalidraw --json
 `update --check` は登録済みアプリとカタログを比較します。スケジューラーは期限前の実行をスキップするため `--scheduled` も渡します。チェックでは変更済み、ビジー、オフラインのターゲットをスキップし、mod を適用することはありません。
 
 ```bash
-an-mods update --check
-an-mods updates enable --weekly
-an-mods updates status
-an-mods updates disable
+npx an-mod update --check
+npx an-mod updates enable --weekly
+npx an-mod updates status
+npx an-mod updates disable
 ```
 
 `updates enable` はビルド済み CLI とインストール済み Node ランタイムを使用します。`--daily`（デフォルト）または `--weekly`（月曜日）を選択します。ユーザー ジョブはローカル時間午前 10 時に launchd、systemd ユーザー タイマー、Windows タスク スケジューラーを通じて実行されます。

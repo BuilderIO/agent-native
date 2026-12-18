@@ -5,12 +5,14 @@ description: "La Mod CLI gère les checkouts source, les piles de correctifs et 
 
 # Référence Mod CLI
 
-La CLI fonctionne sur Node.js 24 ou version ultérieure avec Git. Le [guide de démarrage rapide](/docs/mod-cli/) définit `an-mods` pour une construction locale. Les points d'entrée npm sont `npx @agent-native/mods`, `npx an-mods` et `npx an-mod`.
+Exécutez `npx an-mod` ou utilisez le paquet `npx @agent-native/mods`.
 
 ```bash
-an-mods --help
-an-mods find "paste table" --repo excalidraw --json
+npx an-mod --help
+npx an-mod find "paste table" --repo excalidraw --json
 ```
+
+[guide de démarrage rapide](/docs/mod-cli/)
 
 ## Options partagées {#flags}
 
@@ -59,10 +61,10 @@ La découverte essaie l'index en direct, puis un cache validé, puis le catalogu
 `update --check` compare les applications enregistrées avec le catalogue. Le planificateur passe aussi `--scheduled` pour sauter les exécutions non dues. Les vérifications sautent les cibles sales, occupées ou hors ligne et n'appliquent jamais de mods.
 
 ```bash
-an-mods update --check
-an-mods updates enable --weekly
-an-mods updates status
-an-mods updates disable
+npx an-mod update --check
+npx an-mod updates enable --weekly
+npx an-mod updates status
+npx an-mod updates disable
 ```
 
 `updates enable` utilise la CLI construite et le runtime Node installé. Choisissez `--daily` (la valeur par défaut) ou `--weekly` (lundi). La tâche utilisateur s'exécute à 10 h heure locale via launchd, un timer utilisateur systemd ou le Planificateur de tâches Windows.
