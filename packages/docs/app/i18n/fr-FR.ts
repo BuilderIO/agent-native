@@ -471,24 +471,27 @@ const frFR = {
       "chrome-devtools": "Inspectez des pages locales dans Chromium.",
       codeedit: "Modifiez vos projets dans un éditeur natif en Swift.",
       compositor:
-        "Disposez les images par calques sur une zone de travail avec zoom.",
-      helio: "Composez des pistes MIDI sur une grille de piano.",
+        "Retouchez vos images par calques avec un éditeur libre et open source.",
+      helio: "Un séquenceur musical open source avec des gammes exotiques.",
       immich: "Classez vos photos et vidéos en local sous Linux x64.",
-      lapce: "Modifiez le code avec les commandes Vim intégrées.",
-      musescore: "Écrivez des partitions et écoutez chaque partie.",
-      opendaw: "Séquencez des clips et mixez des pistes.",
-      rustyfiles: "Parcourez les fichiers en liste ou en mosaïque.",
+      lapce: "Modifiez du code dans un éditeur rapide écrit en Rust.",
+      musescore: "Un logiciel libre et open source pour écrire des partitions.",
+      opendaw:
+        "Créez de la musique dans un studio libre et open source, sans inscription.",
+      rustyfiles: "Un gestionnaire de fichiers rapide écrit en Rust.",
       storybook: "Prévisualisez les composants de votre Storybook local.",
       appflowy: "Planifiez vos projets avec des notes et des bases de données.",
-      dbeaver: "Interrogez des bases de données et examinez des tables.",
+      dbeaver:
+        "Interrogez presque n'importe quelle base de données avec un seul outil gratuit.",
       posthog: "Explorez les tableaux de bord de votre projet PostHog.",
       plannotator: "Annotez des plans et examinez les modifications.",
-      hyperframes: "Prévisualisez des animations créées en HTML.",
+      hyperframes: "Transformez HTML et CSS en vidéo, rendue en local.",
       clips: "Enregistrez votre écran et partagez un tutoriel.",
       design: "Créez des apps sur un canevas infini.",
       mail: "Lisez vos messages et répondez depuis votre boîte Gmail.",
       calendar: "Synchronisez votre agenda Google existant.",
-      "super-productivity": "Planifiez vos tâches et suivez le temps passé.",
+      "super-productivity":
+        "Planifiez vos tâches et suivez votre temps hors ligne, sans compte.",
       readest: "Lisez des livres numériques, surlignez et prenez des notes.",
       marimo: "Explorez vos données dans un notebook Python réactif.",
       drawdb: "Concevez des tables et générez du SQL.",
@@ -520,7 +523,8 @@ const frFR = {
       opencode:
         "Écrivez et modifiez du code avec le modèle d’IA de votre choix.",
       t3: "Gérez agents de programmation et projets.",
-      excalidraw: "Dessinez sur un tableau blanc partagé.",
+      excalidraw:
+        "Dessinez des schémas sur un tableau blanc au rendu dessiné à la main.",
       mermaid:
         "Transformez du texte en organigrammes et diagrammes de séquence.",
       squoosh: "Compressez et comparez des images.",
@@ -532,35 +536,35 @@ const frFR = {
       memos: "Prenez des notes rapides dans un carnet privé.",
       "open-webui":
         "Discutez avec les modèles d'IA que vous connectez, dans un espace privé.",
-      zen: "Naviguez dans des espaces de travail avec onglets verticaux et vues scindées.",
+      zen: "Un navigateur basé sur Firefox avec espaces de travail et vues scindées.",
       syncthing:
         "Gardez vos dossiers synchronisés avec vos autres appareils, en privé.",
       openslide:
         "Créez des présentations interactives en React et présentez depuis le même projet.",
       brave:
-        "Bloquez les traqueurs et interrogez Leo sur la page que vous lisez.",
+        "Bloquez publicités et traqueurs pour naviguer plus vite et en privé.",
       univer:
-        "Créez des feuilles de calcul et interrogez votre agent sur les cellules sélectionnées.",
+        "Modifiez des feuilles de calcul fondées sur un moteur open source.",
       mailspring:
-        "Lisez le courrier de plusieurs comptes dans une boîte de réception pensée pour le clavier.",
-      "code-server":
-        "Modifiez un projet local avec des extensions Open VSX et un profil privé.",
-      zed: "Modifiez du code dans un éditeur natif accéléré par GPU avec un profil isolé.",
-      ghostty: "Utilisez un terminal natif et rapide avec volets et onglets.",
-      openclaw: "Lancez un espace d'agent local privé avec une Control UI.",
+        "Lisez le courrier de plusieurs comptes dans une seule boîte de réception rapide.",
+      "code-server": "Exécutez VS Code dans un onglet de navigateur.",
+      zed: "Un éditeur de code open source très performant.",
+      ghostty:
+        "Un terminal rapide, accéléré par GPU, avec une interface native.",
+      openclaw:
+        "Un assistant IA open source qui s'exécute sur votre propre ordinateur.",
       markmap:
         "Transformez des plans Markdown en cartes mentales interactives.",
       worldmonitor:
-        "Parcourez un tableau de bord d'actualités public. Les réglages sont réinitialisés à la fermeture.",
+        "Suivez l'actualité et les événements mondiaux sur une carte en direct.",
       openpencil:
-        "Transformez des fichiers Figma en mises en page modifiables et exportez du code React.",
-      sculta:
-        "Modélisez des pièces 3D pour le web et l'impression, puis exportez en .glb, .stl ou .step.",
+        "Concevez des écrans et des fichiers .fig sur un canevas local.",
+      sculta: "Modélisez des pièces 3D et exportez en GLB, STL ou STEP.",
       comfyui: "Créez des workflows d'images à partir de nœuds.",
       pixelorama:
         "Dessinez du pixel art et animez des sprites image par image.",
       opencut:
-        "Découpez des clips et organisez vidéo, audio et titres sur une timeline.",
+        "Montez des vidéos sur une timeline, avec des fichiers gardés sur votre appareil.",
     },
   },
   siteContent: {
