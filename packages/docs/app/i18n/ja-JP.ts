@@ -3400,7 +3400,7 @@ const jaJP = {
     explore: "アプリを見る",
     heroVideo:
       "ストアとエージェントのチャットを並べて開いた Agent-Native Desktop",
-    frictionTitle: "オープンソースは、今でも変えるのが難しい",
+    frictionTitle: "自分好みに。いつでも最新に。",
     frictionBody:
       "AI エージェントはコードを編集できても、セットアップやビルド、アップデートは結局あなたの仕事です。",
     onYourOwn: "自力で",
@@ -3422,9 +3422,12 @@ const jaJP = {
       "カタログからワンクリックでインストール。GitHub からアプリを取り込むこともできます。",
     importTitle: "使いたいアプリがない？",
     importBody: "Agent-Native Desktop で GitHub から取り込めます。",
+    subscriptionTitle: "今のサブスクリプションをそのまま使う",
+    subscriptionBody:
+      "ChatGPT のプランで Codex を、Claude のプランで Claude Code を使えます。Agent-Native は Antigravity、Muse Code、Cursor、OpenCode などにも対応しています。",
     changeTitle: "エージェントに変更を頼む",
     changeBody:
-      "お使いの Claude や ChatGPT のプランで、アプリの中からそのまま使えます。",
+      "やりたいことを自分の言葉で伝えると、エージェントがアプリを直接変更します。",
     changeVideo: "チャットの依頼を受けてエージェントが {{app}} を変更する様子",
     modsTitle: "コミュニティの Mod をインストール",
     modsBody:

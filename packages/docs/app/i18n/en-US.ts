@@ -3395,7 +3395,7 @@ const enUS = {
       "Install free, open-source apps and change them with your own AI agent, or with mods from the community.",
     explore: "Explore apps",
     heroVideo: "Agent-Native Desktop with the Store open beside an agent chat",
-    frictionTitle: "Open source is still hard to change",
+    frictionTitle: "Make it yours. Keep it up to date.",
     frictionBody:
       "AI agents can edit the code, but the setup, builds, and updates are still on you.",
     onYourOwn: "On your own",
@@ -3417,9 +3417,12 @@ const enUS = {
       "Install from the catalog in one click, or bring in an app from GitHub.",
     importTitle: "Don’t see your app?",
     importBody: "Import it from GitHub with Agent-Native Desktop.",
+    subscriptionTitle: "Use your existing subscription",
+    subscriptionBody:
+      "Use your ChatGPT plan with Codex or your Claude plan with Claude Code. Agent-Native also works with Antigravity, Muse Code, Cursor, OpenCode, and more.",
     changeTitle: "Ask your agent for a change",
     changeBody:
-      "Works with your existing Claude or ChatGPT plan right inside the app.",
+      "Describe what you want in plain language. Your agent makes the change right in the app.",
     changeVideo: "An agent changes {{app}} from a chat request",
     modsTitle: "Install mods from the community",
     modsBody:

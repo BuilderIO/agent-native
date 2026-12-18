@@ -91,11 +91,18 @@ export function ManualRoute() {
 
 export function DirectRoute() {
   const t = useT();
+  const [before, after] = t("desktopHome.withAgentNative").split(
+    "Agent-Native",
+  );
   return (
     <figure className="home-route">
       <figcaption>
-        <LogoMark className="home-route-mark" />
-        {t("desktopHome.withAgentNative")}
+        {before}
+        <span className="inline-flex items-center gap-2 whitespace-nowrap">
+          <LogoMark className="home-route-mark" />
+          Agent-Native
+        </span>
+        {after}
       </figcaption>
       <div className="home-route-path">
         <span className="home-route-line" aria-hidden="true" />

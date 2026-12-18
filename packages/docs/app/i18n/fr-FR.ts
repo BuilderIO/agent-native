@@ -3464,7 +3464,7 @@ const frFR = {
     explore: "Explorer les applis",
     heroVideo:
       "Agent-Native Desktop avec la boutique ouverte à côté d’un chat avec l’agent",
-    frictionTitle: "L’open source reste difficile à modifier",
+    frictionTitle: "Personnalisez votre appli. Gardez-la à jour.",
     frictionBody:
       "Les agents IA savent modifier le code, mais l’installation, les builds et les mises à jour restent à votre charge.",
     onYourOwn: "Seul",
@@ -3486,9 +3486,12 @@ const frFR = {
       "Installez-la depuis le catalogue en un clic, ou importez une appli depuis GitHub.",
     importTitle: "Vous ne trouvez pas votre appli ?",
     importBody: "Importez-la depuis GitHub avec Agent-Native Desktop.",
+    subscriptionTitle: "Utilisez votre abonnement actuel",
+    subscriptionBody:
+      "Utilisez votre abonnement ChatGPT avec Codex ou Claude avec Claude Code. Agent-Native fonctionne aussi avec Antigravity, Muse Code, Cursor, OpenCode et bien d’autres.",
     changeTitle: "Demandez une modification à votre agent",
     changeBody:
-      "Fonctionne avec votre abonnement Claude ou ChatGPT, directement dans l’appli.",
+      "Décrivez ce que vous voulez avec vos mots. Votre agent effectue la modification directement dans l’appli.",
     changeVideo: "Un agent modifie {{app}} à partir d’une demande dans le chat",
     modsTitle: "Installez des mods de la communauté",
     modsBody:

@@ -3368,7 +3368,7 @@ const arSA = {
       "ثبّت تطبيقات مجانية ومفتوحة المصدر، وغيّرها بوكيل الذكاء الاصطناعي الخاص بك أو بتعديلات من المجتمع.",
     explore: "استكشف التطبيقات",
     heroVideo: "Agent-Native Desktop والمتجر مفتوح بجانب محادثة مع الوكيل",
-    frictionTitle: "ما زال تغيير البرمجيات مفتوحة المصدر صعبًا",
+    frictionTitle: "خصّص التطبيق كما تريد. وأبقِه محدّثًا.",
     frictionBody:
       "يستطيع وكلاء الذكاء الاصطناعي تعديل الشيفرة، لكن الإعداد والبناء والتحديثات ما زالت عليك.",
     onYourOwn: "بمفردك",
@@ -3389,9 +3389,11 @@ const arSA = {
     appsBody: "ثبّته من الكتالوج بنقرة واحدة، أو أحضر تطبيقًا من GitHub.",
     importTitle: "لا ترى تطبيقك؟",
     importBody: "استورده من GitHub باستخدام Agent-Native Desktop.",
+    subscriptionTitle: "استخدم اشتراكك الحالي",
+    subscriptionBody:
+      "استخدم اشتراك ChatGPT مع Codex أو اشتراك Claude مع Claude Code. يدعم Agent-Native أيضًا Antigravity وMuse Code وCursor وOpenCode وغيرها.",
     changeTitle: "اطلب تغييرًا من وكيلك",
-    changeBody:
-      "يعمل مع اشتراكك الحالي في Claude أو ChatGPT داخل التطبيق مباشرة.",
+    changeBody: "صِف ما تريده بكلماتك وسيُجري وكيلك التغيير مباشرةً في التطبيق.",
     changeVideo: "وكيل يغيّر {{app}} بناءً على طلب في المحادثة",
     modsTitle: "ثبّت تعديلات من المجتمع",
     modsBody:

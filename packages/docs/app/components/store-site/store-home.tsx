@@ -3,6 +3,7 @@ import {
   IconArrowUpRight,
   IconBrandAppleFilled,
   IconBrandGithub,
+  IconBrandMeta,
 } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
@@ -30,10 +31,10 @@ const CATALOG = [
   "excalidraw",
   "figcraft",
   "open-webui",
-  "calendar",
-  "mail",
+  "zed",
+  "ghostty",
   "appflowy",
-  "super-productivity",
+  "zen",
 ].map((id) => {
   const app = apps.find((entry) => entry.id === id);
   if (!app) throw new Error(`Homepage app ${id} is missing from the Store`);
@@ -270,6 +271,54 @@ function FeatureCopy({
   );
 }
 
+const providers = [
+  ["ChatGPT", "openai_dark"],
+  ["Claude", "claude-ai-icon"],
+  ["Antigravity", "antigravity"],
+  ["Muse Code", null],
+  ["Cursor", "cursor_light"],
+  ["OpenCode", "opencode-dark"],
+] as const;
+
+function Subscriptions() {
+  const t = useT();
+  return (
+    <>
+      <SectionIntro
+        id="home-subscriptions"
+        title={t("desktopHome.subscriptionTitle")}
+        body={t("desktopHome.subscriptionBody")}
+      />
+      <PageSection aria-labelledby="home-subscriptions">
+        <GridInner>
+          <GridCols role="list">
+            {providers.map(([name, icon]) => (
+              <div
+                key={name}
+                role="listitem"
+                className="home-cell flex items-center gap-[var(--spacing-4)] px-[var(--spacing-10)] py-[var(--spacing-8)] text-[18px] font-medium text-[var(--b-text-primary)] max-md:flex-col max-md:gap-2 max-md:px-0 max-md:py-5 max-md:text-[14px]"
+              >
+                {icon ? (
+                  <img
+                    src={`/providers/${icon}.svg`}
+                    width={26}
+                    height={26}
+                    alt=""
+                    className={`size-[26px] object-contain ${icon === "claude-ai-icon" || icon === "antigravity" ? "" : "[.light_&]:invert"}`}
+                  />
+                ) : (
+                  <IconBrandMeta size={26} color="#0081fb" aria-hidden />
+                )}
+                {name}
+              </div>
+            ))}
+          </GridCols>
+        </GridInner>
+      </PageSection>
+    </>
+  );
+}
+
 function Change() {
   const t = useT();
   const storePath = useStorePath();
@@ -414,6 +463,8 @@ export function StoreHome() {
       <Friction />
       <Spacer />
       <Catalog />
+      <Spacer />
+      <Subscriptions />
       <Spacer />
       <Change />
       <Spacer />

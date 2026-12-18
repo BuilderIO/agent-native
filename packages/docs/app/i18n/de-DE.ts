@@ -3450,7 +3450,7 @@ const deDE = {
       "Installiere kostenlose Open-Source-Apps und ändere sie mit deinem eigenen KI-Agent oder mit Mods aus der Community.",
     explore: "Apps entdecken",
     heroVideo: "Agent-Native Desktop mit dem Store neben einem Agent-Chat",
-    frictionTitle: "Open Source ist immer noch schwer zu ändern",
+    frictionTitle: "Mach die App zu deiner. Halte sie aktuell.",
     frictionBody:
       "KI-Agents können den Code bearbeiten, aber Einrichtung, Builds und Updates bleiben an dir hängen.",
     onYourOwn: "Allein",
@@ -3472,9 +3472,12 @@ const deDE = {
       "Installiere sie mit einem Klick aus dem Katalog oder hole eine App von GitHub.",
     importTitle: "Deine App ist nicht dabei?",
     importBody: "Importiere sie mit Agent-Native Desktop von GitHub.",
+    subscriptionTitle: "Nutze dein bestehendes Abo",
+    subscriptionBody:
+      "Nutze dein ChatGPT-Abo mit Codex oder dein Claude-Abo mit Claude Code. Agent-Native unterstützt auch Antigravity, Muse Code, Cursor, OpenCode und weitere Tools.",
     changeTitle: "Bitte deinen Agent um eine Änderung",
     changeBody:
-      "Funktioniert mit deinem bestehenden Claude- oder ChatGPT-Abo, direkt in der App.",
+      "Beschreibe einfach, was du möchtest. Dein Agent setzt die Änderung direkt in der App um.",
     changeVideo: "Ein Agent ändert {{app}} auf eine Chat-Anfrage hin",
     modsTitle: "Installiere Mods aus der Community",
     modsBody:

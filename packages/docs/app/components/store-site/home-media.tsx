@@ -38,9 +38,6 @@ const PLAYER_APPS = [
   "excalidraw",
   "figcraft",
   "readest",
-  "calendar",
-  "super-productivity",
-  "mail",
   "stackedit",
 ].map((id) => {
   const app = apps.find((entry) => entry.id === id);

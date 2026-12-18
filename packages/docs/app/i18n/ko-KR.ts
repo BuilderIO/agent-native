@@ -3373,7 +3373,7 @@ const koKR = {
       "무료 오픈 소스 앱을 설치하고, 나만의 AI 에이전트나 커뮤니티 모드로 바꿔 보세요.",
     explore: "앱 둘러보기",
     heroVideo: "스토어와 에이전트 채팅을 나란히 연 Agent-Native Desktop",
-    frictionTitle: "오픈 소스는 여전히 바꾸기 어렵습니다",
+    frictionTitle: "내 스타일로 바꾸고 최신 상태로 유지하세요.",
     frictionBody:
       "AI 에이전트가 코드를 수정할 수는 있어도, 설정과 빌드와 업데이트는 여전히 내 몫입니다.",
     onYourOwn: "혼자 할 때",
@@ -3395,9 +3395,12 @@ const koKR = {
       "카탈로그에서 클릭 한 번으로 설치하거나 GitHub에서 앱을 가져오세요.",
     importTitle: "원하는 앱이 없나요?",
     importBody: "Agent-Native Desktop으로 GitHub에서 가져오세요.",
+    subscriptionTitle: "기존 구독을 그대로 사용하세요",
+    subscriptionBody:
+      "ChatGPT 구독으로 Codex를, Claude 구독으로 Claude Code를 사용할 수 있습니다. Agent-Native는 Antigravity, Muse Code, Cursor, OpenCode 등도 지원합니다.",
     changeTitle: "에이전트에게 변경을 요청하세요",
     changeBody:
-      "지금 쓰는 Claude 또는 ChatGPT 요금제로 앱 안에서 바로 사용할 수 있습니다.",
+      "원하는 내용을 일상적인 말로 설명하세요. 에이전트가 앱에서 바로 변경합니다.",
     changeVideo: "채팅 요청에 따라 에이전트가 {{app}}을 바꾸는 모습",
     modsTitle: "커뮤니티 모드를 설치하세요",
     modsBody:

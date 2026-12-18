@@ -3355,7 +3355,7 @@ const hiIN = {
       "मुफ़्त, ओपन-सोर्स ऐप इंस्टॉल करें और उन्हें अपने AI एजेंट या कम्युनिटी के मॉड से बदलें।",
     explore: "ऐप खोजें",
     heroVideo: "Agent-Native Desktop, जिसमें स्टोर और एजेंट चैट साथ-साथ खुले हैं",
-    frictionTitle: "ओपन सोर्स को बदलना अब भी मुश्किल है",
+    frictionTitle: "इसे अपना बनाएँ। इसे अपडेट रखें।",
     frictionBody:
       "AI एजेंट कोड बदल सकते हैं, लेकिन सेटअप, बिल्ड और अपडेट अब भी आपकी ज़िम्मेदारी हैं।",
     onYourOwn: "खुद से",
@@ -3376,9 +3376,12 @@ const hiIN = {
     appsBody: "कैटलॉग से एक क्लिक में इंस्टॉल करें, या GitHub से कोई ऐप लाएँ।",
     importTitle: "आपका ऐप नहीं दिख रहा?",
     importBody: "Agent-Native Desktop से उसे GitHub से इंपोर्ट करें।",
+    subscriptionTitle: "अपना मौजूदा सब्सक्रिप्शन इस्तेमाल करें",
+    subscriptionBody:
+      "अपने ChatGPT प्लान से Codex या Claude प्लान से Claude Code इस्तेमाल करें। Agent-Native, Antigravity, Muse Code, Cursor, OpenCode और कई अन्य टूल के साथ भी काम करता है।",
     changeTitle: "अपने एजेंट से बदलाव के लिए कहें",
     changeBody:
-      "ऐप के अंदर ही आपके मौजूदा Claude या ChatGPT प्लान के साथ काम करता है।",
+      "अपनी भाषा में बताइए कि आप क्या चाहते हैं। आपका एजेंट सीधे ऐप में बदलाव कर देगा।",
     changeVideo: "चैट में किए गए अनुरोध पर एजेंट {{app}} को बदलता है",
     modsTitle: "कम्युनिटी के मॉड इंस्टॉल करें",
     modsBody:
