@@ -2424,16 +2424,16 @@ ${sourceGenerationCacheKey(options.sourceGeneration)}`
     if (agentAdmission)
       await agentGate?.submitted(agentAdmission, "accepted", jobLocation);
 
-    const locationQuery = jobLocation
-      ? `?location=${encodeURIComponent(jobLocation)}`
-      : "";
-    const resultsUrl = `https://bigquery.googleapis.com/bigquery/v2/projects/${projectId}/queries/${jobId}${locationQuery}`;
+    const resultsUrl = () =>
+      `https://bigquery.googleapis.com/bigquery/v2/projects/${projectId}/queries/${jobId}${
+        jobLocation ? `?location=${encodeURIComponent(jobLocation)}` : ""
+      }`;
     let data: BigQueryGetQueryResultsResponse = { jobComplete: false };
     let attempts = 0;
     traceStage(trace, "polling");
     while (!data.jobComplete && attempts < 60) {
       throwIfAborted(signal);
-      const pollRes = await fetch(resultsUrl, {
+      const pollRes = await fetch(resultsUrl(), {
         ...(signal ? { signal } : {}),
         headers: {
           Authorization: `Bearer ${token}`,
@@ -2446,12 +2446,33 @@ ${sourceGenerationCacheKey(options.sourceGeneration)}`
           jobId = null;
           throw new BigQueryMaximumBytesBilledError(pollRes.status);
         }
-        throw new BigQueryBackendError(
+        const pollError = new BigQueryBackendError(
           "poll",
           pollRes.status,
           bigQueryReasonFromResponse(text),
           bigQueryProviderDetailFromResponse(text),
         );
+        // A regional job polled without its location is a 404; the listing
+        // gives the location only when it confirms this same job.
+        if (pollRes.status !== 404 || pollError.backendReason !== "not_found")
+          throw pollError;
+        const listed = await findQueryJob(
+          projectId,
+          jobId,
+          token,
+          jobCreatedAfter - 60_000,
+          signal,
+        );
+        if (
+          listed.kind !== "found" ||
+          !listed.location ||
+          listed.location === jobLocation
+        ) {
+          throw pollError;
+        }
+        jobLocation = listed.location;
+        usage.location = jobLocation;
+        continue;
       }
       data = (await pollRes.json()) as BigQueryGetQueryResultsResponse;
       attempts++;
