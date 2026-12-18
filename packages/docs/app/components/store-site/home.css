@@ -324,7 +324,7 @@
   position: relative;
   display: flex;
   /* Snap to whole divisions of the page grid, leaving room for long labels. */
-  flex: 0 0 calc(100cqw / 6);
+  flex: 0 0 calc(50cqw / 6);
   min-width: max-content;
   scroll-snap-align: start;
   flex-direction: column;
