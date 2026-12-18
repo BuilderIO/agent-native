@@ -154,8 +154,11 @@
   position: relative;
   grid-column: span 2;
   height: var(--knot);
-  margin: var(--spacing-8) var(--spacing-10) var(--spacing-12);
+  margin: var(--spacing-4) var(--spacing-10) var(--spacing-6);
   color: var(--b-text-secondary);
+}
+.home-route-path:not([data-tangle]) {
+  height: calc(var(--knot) * 0.65);
 }
 .home-route-path ol {
   margin: 0;
@@ -434,7 +437,7 @@
   }
   .home-route-path {
     grid-column: auto;
-    margin: var(--spacing-6) var(--spacing-8) var(--spacing-10);
+    margin: var(--spacing-4) var(--spacing-8) var(--spacing-10);
   }
   .home-feature-copy {
     padding-inline: var(--spacing-6);

@@ -3405,11 +3405,9 @@ const koKR = {
     pick: "고르기",
     prompt: "요청하기",
     use: "사용하기",
-    appsTitle: "원하는 오픈 소스 앱을 고르세요",
+    appsTitle: "마음껏 맞춤 설정할 수 있는 무료 앱으로 가득한 스토어.",
     appsBody:
-      "카탈로그에서 클릭 한 번으로 설치하거나 GitHub에서 앱을 가져오세요.",
-    importTitle: "원하는 앱이 없나요?",
-    importBody: "Agent-Native Desktop으로 GitHub에서 가져오세요.",
+      "메일을 정리하고 주간 계획을 세우거나 코드를 작성하고 디자인을 스케치하세요.",
     subscriptionTitle: "기존 구독을 그대로 사용하세요",
     subscriptionBody:
       "ChatGPT 구독으로 Codex를, Claude 구독으로 Claude Code를 사용할 수 있습니다. Agent-Native는 Antigravity, Muse Code, Cursor, OpenCode 등도 지원합니다.",

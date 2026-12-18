@@ -3480,11 +3480,10 @@ const esES = {
     pick: "Elegir",
     prompt: "Pedir",
     use: "Usar",
-    appsTitle: "Elige cualquier app de código abierto",
+    appsTitle:
+      "Una tienda llena de apps gratuitas que puedes personalizar sin límites.",
     appsBody:
-      "Instálala desde el catálogo con un clic o trae una app desde GitHub.",
-    importTitle: "¿No ves tu app?",
-    importBody: "Impórtala desde GitHub con Agent-Native Desktop.",
+      "Organiza tu correo, planifica la semana, programa o dibuja un diseño.",
     subscriptionTitle: "Usa tu suscripción actual",
     subscriptionBody:
       "Usa tu plan de ChatGPT con Codex o el de Claude con Claude Code. Agent-Native también funciona con Antigravity, Muse Code, Cursor, OpenCode y más.",

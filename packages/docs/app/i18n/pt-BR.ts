@@ -3468,10 +3468,10 @@ const ptBR = {
     pick: "Escolher",
     prompt: "Pedir",
     use: "Usar",
-    appsTitle: "Escolha qualquer app de código aberto",
-    appsBody: "Instale pelo catálogo com um clique ou traga um app do GitHub.",
-    importTitle: "Não encontrou seu app?",
-    importBody: "Importe-o do GitHub com o Agent-Native Desktop.",
+    appsTitle:
+      "Uma loja cheia de apps gratuitos que você pode personalizar sem limites.",
+    appsBody:
+      "Organize a caixa de entrada, planeje a semana, programe ou esboce um design.",
     subscriptionTitle: "Use sua assinatura atual",
     subscriptionBody:
       "Use seu plano do ChatGPT com o Codex ou o do Claude com o Claude Code. O Agent-Native também funciona com Antigravity, Muse Code, Cursor, OpenCode e outros.",

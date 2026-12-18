@@ -3482,11 +3482,10 @@ const deDE = {
     pick: "Auswählen",
     prompt: "Beschreiben",
     use: "Nutzen",
-    appsTitle: "Wähle eine beliebige Open-Source-App",
+    appsTitle:
+      "Ein ganzer Store voller kostenloser, unbegrenzt anpassbarer Apps.",
     appsBody:
-      "Installiere sie mit einem Klick aus dem Katalog oder hole eine App von GitHub.",
-    importTitle: "Deine App ist nicht dabei?",
-    importBody: "Importiere sie mit Agent-Native Desktop von GitHub.",
+      "Sortiere E-Mails, plane deine Woche, schreibe Code oder skizziere ein Design.",
     subscriptionTitle: "Nutze dein bestehendes Abo",
     subscriptionBody:
       "Nutze dein ChatGPT-Abo mit Codex oder dein Claude-Abo mit Claude Code. Agent-Native unterstützt auch Antigravity, Muse Code, Cursor, OpenCode und weitere Tools.",

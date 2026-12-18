@@ -3432,11 +3432,8 @@ const jaJP = {
     pick: "選ぶ",
     prompt: "頼む",
     use: "使う",
-    appsTitle: "好きなオープンソースアプリを選ぶ",
-    appsBody:
-      "カタログからワンクリックでインストール。GitHub からアプリを取り込むこともできます。",
-    importTitle: "使いたいアプリがない？",
-    importBody: "Agent-Native Desktop で GitHub から取り込めます。",
+    appsTitle: "自由自在にカスタマイズできる無料アプリがそろうストア。",
+    appsBody: "メールの整理から週の計画、コーディング、デザインの下書きまで。",
     subscriptionTitle: "今のサブスクリプションをそのまま使う",
     subscriptionBody:
       "ChatGPT のプランで Codex を、Claude のプランで Claude Code を使えます。Agent-Native は Antigravity、Muse Code、Cursor、OpenCode などにも対応しています。",

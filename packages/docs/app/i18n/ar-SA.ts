@@ -3400,10 +3400,8 @@ const arSA = {
     pick: "اختر",
     prompt: "اطلب",
     use: "استخدم",
-    appsTitle: "اختر أي تطبيق مفتوح المصدر",
-    appsBody: "ثبّته من الكتالوج بنقرة واحدة، أو أحضر تطبيقًا من GitHub.",
-    importTitle: "لا ترى تطبيقك؟",
-    importBody: "استورده من GitHub باستخدام Agent-Native Desktop.",
+    appsTitle: "متجر كامل من التطبيقات المجانية التي يمكنك تخصيصها بلا حدود.",
+    appsBody: "رتّب بريدك وخطّط لأسبوعك واكتب التعليمات البرمجية أو ارسم تصميمًا.",
     subscriptionTitle: "استخدم اشتراكك الحالي",
     subscriptionBody:
       "استخدم اشتراك ChatGPT مع Codex أو اشتراك Claude مع Claude Code. يدعم Agent-Native أيضًا Antigravity وMuse Code وCursor وOpenCode وغيرها.",

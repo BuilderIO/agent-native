@@ -79,8 +79,11 @@ async function tick(ms = 9000) {
 }
 
 const button = (name: string) => screen.getByRole("button", { name });
-const example = (app: string) =>
-  screen.getByRole("heading", { name: new RegExp(`Terminal.*${app}$`) });
+const activeExample = () =>
+  screen
+    .getByRole("heading", { name: "Terminal" })
+    .closest(".mod-cli-example")
+    ?.querySelector("code")?.textContent;
 
 it("rotates only while visible and stops for hover, focus and copy", async () => {
   vi.useFakeTimers();
@@ -90,23 +93,23 @@ it("rotates only while visible and stops for hover, focus and copy", async () =>
   const section = screen.getByRole("region");
   fireEvent.mouseEnter(section);
   await tick();
-  expect(example("Excalidraw")).toBeDefined();
+  expect(activeExample()).toContain('npx an-mod search "paste table"');
   fireEvent.focus(button("Copy code"));
   fireEvent.mouseLeave(section);
   await tick();
-  expect(example("Excalidraw")).toBeDefined();
+  expect(activeExample()).toContain('npx an-mod search "paste table"');
   fireEvent.blur(button("Copy code"));
   await tick();
-  expect(example("VS Code")).toBeDefined();
+  expect(activeExample()).toContain('npx an-mod search "vertical tabs"');
   await tick(8000);
   fireEvent.click(button("Copy code"));
   await tick(2000);
-  expect(example("VS Code")).toBeDefined();
+  expect(activeExample()).toContain('npx an-mod search "vertical tabs"');
   expect(copyText).toHaveBeenLastCalledWith(
     'npx an-mod search "vertical tabs"',
   );
   await tick(7000);
-  expect(example("Zed")).toBeDefined();
+  expect(activeExample()).toContain('npx an-mod search "compare syntax"');
 });
 
 it("keeps the quickstart still with reduced motion and exposes only copy buttons", async () => {
@@ -115,7 +118,7 @@ it("keeps the quickstart still with reduced motion and exposes only copy buttons
   showSection(true);
   await tick(20);
   await tick(27000);
-  expect(example("Excalidraw")).toBeDefined();
+  expect(activeExample()).toContain('npx an-mod search "paste table"');
   expect(screen.getAllByRole("button")).toEqual([
     button("Copy code"),
     button("Copy prompt"),
@@ -135,20 +138,17 @@ it("pairs each catalog entry with a query for the installed skill", async () => 
       "utf8",
     ),
   );
-  for (const [app, repo, id, mod] of [
-    ["VS Code", "code-server", "code-server-vertical-tabs", "Vertical Tabs"],
-    ["Zed", "zed", "zed-compare-syntax", "Compare syntax"],
-    [
-      "Ghostty",
-      "ghostty",
-      "ghostty-natural-language-terminal",
-      "Suggest commands",
-    ],
-    ["OpenCode", "opencode", "opencode-diff-bookmarks", "Diff bookmarks"],
-    ["Excalidraw", "excalidraw", "excalidraw-paste-table", "Paste table"],
+  for (const [repo, id, mod] of [
+    ["code-server", "code-server-vertical-tabs", "Vertical Tabs"],
+    ["zed", "zed-compare-syntax", "Compare syntax"],
+    ["ghostty", "ghostty-natural-language-terminal", "Suggest commands"],
+    ["opencode", "opencode-diff-bookmarks", "Diff bookmarks"],
+    ["excalidraw", "excalidraw-paste-table", "Paste table"],
   ] as const) {
     await tick();
-    expect(example(app)).toBeDefined();
+    expect(activeExample()).toContain(
+      `npx an-mod search "${mod.toLowerCase()}"`,
+    );
     fireEvent.click(button("Copy code"));
     const listing = catalog.mods.find((entry) => entry.id === id);
     expect(listing).toMatchObject({ app: repo, title: mod });

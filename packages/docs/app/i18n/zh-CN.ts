@@ -3299,10 +3299,8 @@ const zhCN = {
     pick: "选择",
     prompt: "提出需求",
     use: "使用",
-    appsTitle: "挑选任意开源应用",
-    appsBody: "从目录中一键安装，或从 GitHub 导入应用。",
-    importTitle: "没找到你的应用？",
-    importBody: "用 Agent-Native Desktop 从 GitHub 导入。",
+    appsTitle: "满满一商店的免费应用，随你无限定制。",
+    appsBody: "整理收件箱、规划一周、编写代码或绘制设计草图。",
     subscriptionTitle: "使用你已有的订阅",
     subscriptionBody:
       "用 ChatGPT 订阅使用 Codex，或用 Claude 订阅使用 Claude Code。Agent-Native 还支持 Antigravity、Muse Code、Cursor、OpenCode 等。",

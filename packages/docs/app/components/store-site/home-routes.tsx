@@ -98,7 +98,7 @@ export function DirectRoute() {
     <figure className="home-route">
       <figcaption>
         {before}
-        <span className="inline-flex items-center gap-2 whitespace-nowrap">
+        <span className="inline-flex items-center gap-[5px] whitespace-nowrap">
           <LogoMark className="home-route-mark" />
           Agent-Native
         </span>

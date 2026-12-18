@@ -1,12 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-import { apps } from "./store-content";
 import { joinPlayback } from "./store-demo-playback";
-
-export const icon = (id: string) =>
-  `/store-preview/icons/${apps.find((a) => a.id === id)?.icon ?? id + ".png"}`;
-export const appName = (id: string) =>
-  apps.find((a) => a.id === id)?.name ?? id;
 
 /**
  * Drives a looping, step-based story. Steps advance only while this is the most

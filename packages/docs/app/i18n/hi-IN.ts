@@ -3387,10 +3387,9 @@ const hiIN = {
     pick: "चुनें",
     prompt: "कहें",
     use: "इस्तेमाल करें",
-    appsTitle: "कोई भी ओपन-सोर्स ऐप चुनें",
-    appsBody: "कैटलॉग से एक क्लिक में इंस्टॉल करें, या GitHub से कोई ऐप लाएँ।",
-    importTitle: "आपका ऐप नहीं दिख रहा?",
-    importBody: "Agent-Native Desktop से उसे GitHub से इंपोर्ट करें।",
+    appsTitle:
+      "मुफ़्त ऐप का स्टोर, जिन्हें आप बिना किसी सीमा के अपने हिसाब से बदल सकते हैं।",
+    appsBody: "इनबॉक्स व्यवस्थित करें, हफ़्ते की योजना बनाएँ, कोड लिखें या डिज़ाइन बनाएँ।",
     subscriptionTitle: "अपना मौजूदा सब्सक्रिप्शन इस्तेमाल करें",
     subscriptionBody:
       "अपने ChatGPT प्लान से Codex या Claude प्लान से Claude Code इस्तेमाल करें। Agent-Native, Antigravity, Muse Code, Cursor, OpenCode और कई अन्य टूल के साथ भी काम करता है।",

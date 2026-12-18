@@ -168,7 +168,6 @@ function Friction() {
 function Catalog() {
   const t = useT();
   const storePath = useStorePath();
-  const download = useDesktopDownloadPath();
   const link =
     "inline-flex items-center gap-2 text-[var(--b-text-primary)] hover:underline underline-offset-4";
   return (
@@ -177,11 +176,15 @@ function Catalog() {
         className={`${rule} flex flex-col gap-[var(--spacing-8)] px-[var(--spacing-10)] py-[var(--spacing-16)] max-md:px-[var(--spacing-6)] max-md:py-[var(--spacing-12)]`}
       >
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <FeatureCopy
-            id="home-apps"
-            title={t("desktopHome.appsTitle")}
-            body={t("desktopHome.appsBody")}
-          />
+          <div className="flex flex-col gap-3">
+            <h2
+              id="home-apps"
+              className="m-0 text-balance text-[length:var(--b-t-heading-3)] leading-[1.1] font-medium tracking-[-0.035em] text-[var(--b-text-primary)]"
+            >
+              {t("desktopHome.appsTitle")}
+            </h2>
+            <p className={lead}>{t("desktopHome.appsBody")}</p>
+          </div>
           <Link to={storePath("/apps")} className={link}>
             {t("store.browseAll")}{" "}
             <IconArrowRight size={18} aria-hidden className="rtl:rotate-180" />
@@ -197,20 +200,13 @@ function Catalog() {
             <AppRow key={app.id} app={app} />
           ))}
         </div>
-        <div className="flex flex-wrap justify-between gap-4">
-          <Link to={storePath("/apps/alternatives")} className={link}>
-            {t("alternatives.hub")}{" "}
-            <IconArrowRight size={18} aria-hidden className="rtl:rotate-180" />
-          </Link>
-          <Link
-            to={download}
-            className={link}
-            title={t("desktopHome.importBody")}
-          >
-            {t("desktopHome.importTitle")}{" "}
-            <IconArrowRight size={18} aria-hidden className="rtl:rotate-180" />
-          </Link>
-        </div>
+        <Link
+          to={storePath("/apps/alternatives")}
+          className={link + " self-start"}
+        >
+          {t("alternatives.hub")}{" "}
+          <IconArrowRight size={18} aria-hidden className="rtl:rotate-180" />
+        </Link>
       </GridInner>
     </PageSection>
   );
@@ -427,8 +423,6 @@ export function StoreHome() {
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)]">
       <Hero />
       <Spacer />
-      <Friction />
-      <Spacer />
       <Catalog />
       <Spacer />
       <Subscriptions />
@@ -438,6 +432,8 @@ export function StoreHome() {
       <Mods />
       <Spacer />
       <OneAgent />
+      <Spacer />
+      <Friction />
       <Spacer />
       <ModCliSection />
       <Spacer />

@@ -13,7 +13,7 @@ import { copyText } from "../website-redesign/ds/clipboard";
 import { IconButton } from "../website-redesign/ds/icon-button";
 import { useSnackbar } from "../website-redesign/ds/snackbar";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
-import { appName, icon, useDemoSteps } from "./store-demo-kit";
+import { useDemoSteps } from "./store-demo-kit";
 import { modName } from "./store-mods-copy";
 import type { Mod } from "./store-mods-data";
 import { useStorePath } from "./store-site-flag";
@@ -71,10 +71,8 @@ export function ModCliSection() {
     restartKey: copies,
   });
   const slides = examples.map(({ repo, id }) => {
-    const app = repo === "code-server" ? "VS Code" : appName(repo);
     const query = modName(id).toLowerCase();
     return {
-      app,
       repo,
       command: `npx an-mod search "${query}"`,
       skill: `/an-mod-search ${query}`,
@@ -123,7 +121,7 @@ export function ModCliSection() {
           </Link>
         </div>
         <div className="mod-cli-layers mod-cli-deck">
-          {slides.map(({ app, repo, command, skill }, index) => (
+          {slides.map(({ repo, command, skill }, index) => (
             <div
               key={repo}
               aria-hidden={index !== step}
@@ -135,19 +133,6 @@ export function ModCliSection() {
                   <h3 className={label}>
                     <IconTerminal2 size={18} aria-hidden />
                     {t("store.cliTerminal")}
-                    <span aria-hidden>·</span>
-                    <img
-                      src={
-                        repo === "code-server"
-                          ? "/store-preview/icons/code-server.svg"
-                          : icon(repo)
-                      }
-                      width={20}
-                      height={20}
-                      alt=""
-                      loading="lazy"
-                    />
-                    {app}
                   </h3>
                   <CopySnippet
                     label={t("common.copyCode")}
