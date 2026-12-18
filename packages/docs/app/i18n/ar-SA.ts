@@ -3401,7 +3401,8 @@ const arSA = {
     prompt: "اطلب",
     use: "استخدم",
     appsTitle: "متجر كامل من التطبيقات المجانية التي يمكنك تخصيصها بلا حدود.",
-    appsBody: "رتّب بريدك وخطّط لأسبوعك واكتب التعليمات البرمجية أو ارسم تصميمًا.",
+    appsBody:
+      "ارسم تصميماً أولياً، أو عدّل الصور، أو اكتب التعليمات البرمجية، أو تصفّح الويب.",
     subscriptionTitle: "استخدم اشتراكك الحالي",
     subscriptionBody:
       "استخدم اشتراك ChatGPT مع Codex أو اشتراك Claude مع Claude Code. يدعم Agent-Native أيضًا Antigravity وMuse Code وCursor وOpenCode وغيرها.",

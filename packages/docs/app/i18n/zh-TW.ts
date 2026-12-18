@@ -3300,7 +3300,7 @@ const messages = {
     prompt: "提出需求",
     use: "使用",
     appsTitle: "整間商店的免費應用程式，都能隨心自訂。",
-    appsBody: "整理收件匣、規劃一週、撰寫程式碼或繪製設計草圖。",
+    appsBody: "繪製設計草圖、編輯相片、撰寫程式碼或瀏覽網頁。",
     subscriptionTitle: "使用你現有的訂閱",
     subscriptionBody:
       "透過 ChatGPT 訂閱使用 Codex，或透過 Claude 訂閱使用 Claude Code。Agent-Native 也支援 Antigravity、Muse Code、Cursor、OpenCode 等。",

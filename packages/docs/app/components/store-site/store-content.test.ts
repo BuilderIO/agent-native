@@ -9,6 +9,7 @@ import {
   appGroups,
   appScreenshots,
   featuredApps,
+  firstPartyNames,
   storeApps,
   eligibleApp,
   homeRows,
@@ -45,11 +46,25 @@ describe("Store categories", () => {
       "effectcraft",
     ]);
   });
-  it("features every store section on the home page with distinct apps and artwork", () => {
+  // oracle-change(packages/docs/app/components/store-site/store-content.test.ts): the homepage curates third-party apps across multiple rail pages instead of including first-party apps to cover every category.
+  it("offers multiple pages of distinct apps and artwork on the homepage", () => {
     const shown = [...featuredApps, ...homeRows];
-    expect(new Set(shown.map(groupForApp))).toEqual(
-      new Set(appGroups.map((group) => group.id)),
+    const ids = homeRows.map((app) => app.id);
+    expect(ids.length).toBeGreaterThan(9);
+    expect(ids).toEqual(
+      expect.arrayContaining([
+        "zen",
+        "zed",
+        "ghostty",
+        "openpencil",
+        "comfyui",
+      ]),
     );
+    for (const app of shown) {
+      expect(app.id in firstPartyNames).toBe(false);
+      expect(["super-productivity", "storybook"]).not.toContain(app.id);
+      expect(storeApps).toContain(app);
+    }
     expect(new Set(shown.map((app) => app.id)).size).toBe(shown.length);
     for (const app of shown)
       expect(appScreenshots(app).length).toBeGreaterThan(0);
@@ -69,7 +84,13 @@ describe("Store categories", () => {
     );
     expect(creative.length).toBeGreaterThanOrEqual(9);
     expect(creative.every(eligibleApp)).toBe(true);
-    for (const id of ["helio", "syncthing", "musescore", "clips"]) {
+    for (const id of [
+      "helio",
+      "syncthing",
+      "musescore",
+      "clips",
+      "storybook",
+    ]) {
       expect(storeApps.some((app) => app.id === id)).toBe(true);
       expect(storeApps.flatMap(relatedApps).some((app) => app.id === id)).toBe(
         false,
