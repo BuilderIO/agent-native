@@ -9,7 +9,7 @@ import {
   appScreenshots,
   featuredApps,
   storeApps,
-  highlights,
+  eligibleApp,
   homeRows,
   groupForApp,
   mixApps,
@@ -18,32 +18,13 @@ import {
 import { featuredMods, mods, modIcon, modImage } from "./store-mods-data";
 
 describe("Store categories", () => {
+  // oracle-change: Only the four curated Desktop picks rotate in Featured.
   it("lists developer tools in the Desktop Store order", () => {
     expect(featuredApps.map((app) => app.id)).toEqual([
       "excalidraw",
       "photocraft",
       "hyperframes",
       "figcraft",
-      "mail",
-      "calendar",
-      "clips",
-      "design",
-      "memos",
-      "comfyui",
-      "zen",
-      "openpencil",
-      "univer",
-      "code-server",
-      "openslide",
-      "openclaw",
-      "ghostty",
-      "brave",
-      "syncthing",
-      "open-webui",
-      "zed",
-      "musescore",
-      "helio",
-      "audacity",
     ]);
     expect(
       appsInGroup("develop")
@@ -81,15 +62,17 @@ describe("Store categories", () => {
     }
   });
 
-  it("limits Craft promos and uses real art for every category", () => {
-    for (const group of appGroups) {
-      const cards = highlights(appsInGroup(group.id));
-      expect(
-        cards.some((app) => featuredApps.includes(app) && group.id !== "media"),
-      ).toBe(false);
-      expect(
-        cards.filter((app) => app.id.endsWith("craft")).length,
-      ).toBeLessThanOrEqual(2);
+  it("keeps illustrated Craft apps eligible and compact-only listings out of recommendations", () => {
+    const creative = appsInGroup("creative").filter((app) =>
+      app.id.endsWith("craft"),
+    );
+    expect(creative.length).toBeGreaterThanOrEqual(9);
+    expect(creative.every(eligibleApp)).toBe(true);
+    for (const id of ["helio", "syncthing", "musescore", "clips"]) {
+      expect(storeApps.some((app) => app.id === id)).toBe(true);
+      expect(storeApps.flatMap(relatedApps).some((app) => app.id === id)).toBe(
+        false,
+      );
     }
   });
   // oracle-change: Desktop hides retired apps from discovery while their public detail links remain valid.

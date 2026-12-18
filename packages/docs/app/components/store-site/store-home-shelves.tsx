@@ -2,26 +2,17 @@ import { useT } from "@agent-native/core/client/i18n";
 import { IconArrowRight } from "@tabler/icons-react";
 import { Link } from "react-router";
 
-import { featuredApps, homeRows } from "./store-content";
-import { ModRail } from "./store-mods";
+import { homeRows } from "./store-content";
+import { ModShelf } from "./store-mods";
 import { featuredMods } from "./store-mods-data";
-import { Rail } from "./store-rail";
 import { useStorePath } from "./store-site-flag";
-import { AppRow, PromoTile, rowGrid } from "./store-tiles";
+import { AppRows, FeaturedApps } from "./store-tiles";
 
 export function FreeApps() {
   return (
     <div className="flex min-w-0 flex-col gap-6">
-      <Rail>
-        {featuredApps.map((app) => (
-          <PromoTile key={app.id} app={app} />
-        ))}
-      </Rail>
-      <div className={rowGrid}>
-        {homeRows.map((app) => (
-          <AppRow key={app.id} app={app} />
-        ))}
-      </div>
+      <FeaturedApps />
+      <AppRows list={homeRows} />
     </div>
   );
 }
@@ -44,7 +35,7 @@ export function ModsShelf() {
           {t("store.seeAllMods")} <IconArrowRight size={18} aria-hidden />
         </Link>
       </div>
-      <ModRail
+      <ModShelf
         list={featuredMods
           .filter(
             (mod, index) =>

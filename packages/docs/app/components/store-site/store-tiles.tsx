@@ -1,9 +1,10 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { IconChevronRight } from "@tabler/icons-react";
-import type { ComponentProps, ReactNode } from "react";
+import { useId, type ComponentProps, type ReactNode } from "react";
 import { Link } from "react-router";
 
-import { type App, appScreenshots } from "./store-content";
+import { type App, appScreenshots, featuredApps } from "./store-content";
+import { Rail } from "./store-rail";
 import { useStorePath } from "./store-site-flag";
 
 // Pastel tile tints from the desktop Store. Cycled by position in a row.
@@ -178,10 +179,14 @@ export function Shelf({
   children: ReactNode;
 }) {
   const t = useT();
+  const heading = useId();
   return (
-    <section className="flex flex-col gap-4">
+    <section className="flex flex-col gap-4" aria-labelledby={heading}>
       <div className="flex items-center justify-between gap-4">
-        <h2 className="m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]">
+        <h2
+          id={heading}
+          className="m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]"
+        >
           {title}
         </h2>
         {onSeeAll && (
@@ -205,3 +210,33 @@ export function Shelf({
 }
 
 export const rowGrid = "grid gap-x-4 gap-y-1 sm:grid-cols-2 lg:grid-cols-3";
+
+export function FeaturedApps({ eager = false }: { eager?: boolean }) {
+  return (
+    <Rail>
+      {featuredApps.map((app, index) => (
+        <PromoTile key={app.id} app={app} eager={eager && index < 2} />
+      ))}
+    </Rail>
+  );
+}
+
+export function AppRows({
+  list,
+  scroll = false,
+}: {
+  list: App[];
+  scroll?: boolean;
+}) {
+  const rows = list.map((app) => <AppRow key={app.id} app={app} />);
+  if (!rows.length) return null;
+  return scroll ? (
+    <Rail compact>{rows}</Rail>
+  ) : (
+    <div data-app-rows="" className={rowGrid}>
+      {rows}
+    </div>
+  );
+}
+
+export const promoGrid = "grid gap-4 md:grid-cols-2";

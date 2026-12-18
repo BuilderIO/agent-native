@@ -34,7 +34,7 @@ it("shows each app once and accepts a localized category in search", () => {
   );
   const links = () =>
     Array.from(
-      container.querySelectorAll('[data-app-rows] a[href*="/apps/store/"]'),
+      container.querySelectorAll('#store-tabpanel a[href*="/apps/store/"]'),
       (a) => a.getAttribute("href"),
     );
   expect(links()).toHaveLength(storeApps.length);
@@ -200,9 +200,9 @@ it("opens Desktop collection and search links, then clears them across tabs", ()
   fireEvent.click(screen.getByRole("tab", { name: "guides.mods" }));
   expect((screen.getByRole("searchbox") as HTMLInputElement).value).toBe("");
   // oracle-change: Darkroom now has a localized permalink instead of a Store query.
-  expect(container.querySelector("li a")?.getAttribute("href")).toBe(
-    "/fr-fr/apps/mods/photocraft-darkroom/",
-  );
+  expect(
+    container.querySelector("#store-tabpanel a")?.getAttribute("href"),
+  ).toBe("/fr-fr/apps/mods/photocraft-darkroom/");
   fireEvent.change(screen.getByRole("searchbox"), {
     target: { value: "excalidraw-slides" },
   });
@@ -222,13 +222,44 @@ it("leads Discover with apps and links directly into a category", () => {
   expect(container.querySelector("li a")?.getAttribute("href")).toContain(
     "/store/excalidraw/",
   );
+  // oracle-change: Discover keeps all apps in each category, including the Featured picks.
+  const shelves = Array.from(
+    container.querySelectorAll("#store-tabpanel section"),
+  );
+  expect(
+    shelves
+      .slice(0, 3)
+      .map((section) => section.querySelector("h2")?.textContent),
+  ).toEqual(["store.featured", "store.creative", "Développement"]);
+  const categories = shelves.slice(1, -1);
+  const listings = categories.flatMap((section) =>
+    Array.from(section.querySelectorAll("a"), (a) => a.pathname),
+  );
+  expect(listings.sort()).toEqual(
+    storeApps.map((app) => "/fr-fr/apps/store/" + app.id + "/").sort(),
+  );
+  for (const section of categories) {
+    const images = section.querySelectorAll('img[src^="/store-preview/apps/"]');
+    expect(images).toHaveLength(2);
+    for (const image of images)
+      expect(image.getAttribute("src")).not.toMatch(
+        /\/(musescore|helio|syncthing|clips)\.webp/,
+      );
+  }
+  const picks = (section: Element) =>
+    Array.from(
+      section.querySelectorAll('img[src^="/store-preview/apps/"]'),
+      (image) => image.closest("a")?.pathname,
+    );
+  const creativePicks = picks(categories[0]);
   const button = screen.getAllByRole("button", { name: "store.seeAll" }).at(0);
   if (!button) throw new Error("Missing category link");
   fireEvent.click(button);
+  expect(picks(screen.getByRole("tabpanel"))).toEqual(creativePicks);
+  expect(container.querySelector('[href*="/store/photocraft/"]')).toBeTruthy();
   expect(
     container.querySelector('[href*="/store/super-productivity/"]'),
-  ).toBeTruthy();
-  expect(container.querySelector('[href*="/store/photocraft/"]')).toBeNull();
+  ).toBeNull();
 });
 
 it.each([
