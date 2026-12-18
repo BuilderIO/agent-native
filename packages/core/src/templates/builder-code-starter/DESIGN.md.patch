@@ -7,10 +7,10 @@
 -Chat is a quiet, full-canvas conversation workbench. AgentKit owns the
 -conversation primitives; the template owns the surrounding navigation and
 -workspace chrome.
-+`AGENTS.md` is the canonical statement of the blank-canvas rule — check
-+`app/routes/_index.tsx` and `app/global.css`, preserve any real UI/brand
-+already there, and only treat the canvas as blank when those files still show
-+the starter's placeholder. This file does not restate that rule; it records
++`DEVELOPING.md` → Preserve existing work is the canonical statement of the
++blank-canvas rule — check `app/routes/_index.tsx` and `app/global.css`,
++preserve any real UI/brand already there, and only treat the canvas as blank
++when those files still show the starter's placeholder. This file does not restate that rule; it records
 +**this app's** visual direction. The fields below are the source of truth for
 +that direction: once filled in, read and preserve them on every build; while
 +they are still empty, the first substantial UI pass fills them in.
