@@ -3279,22 +3279,22 @@ export default function RecordingPage() {
             onSeek={(ms) => playerRef.current?.seek(ms)}
           />
           {desktopHostChat ? null : (
-          <AgentPanel
-            composerContextProvider={ClipsComposerContextProvider}
-            emptyStateText={t("recordingPage.askAboutClip")}
-            dynamicSuggestions={false}
-            scope={{ type: "recording", id: recording.id }}
-            missingApiKeySetupLayout="sidebar"
-            suggestions={[
-              t("recordingPage.summarizeClip"),
-              t("recordingPage.findKeyMoments"),
-              t("recordingPage.listFollowUpActions"),
-              t("recordingPage.draftQuestions"),
-            ]}
-            browserTabId={browserTabId}
-            showHeader={false}
-            showTabBar={false}
-          />
+            <AgentPanel
+              composerContextProvider={ClipsComposerContextProvider}
+              emptyStateText={t("recordingPage.askAboutClip")}
+              dynamicSuggestions={false}
+              scope={{ type: "recording", id: recording.id }}
+              missingApiKeySetupLayout="sidebar"
+              suggestions={[
+                t("recordingPage.summarizeClip"),
+                t("recordingPage.findKeyMoments"),
+                t("recordingPage.listFollowUpActions"),
+                t("recordingPage.draftQuestions"),
+              ]}
+              browserTabId={browserTabId}
+              showHeader={false}
+              showTabBar={false}
+            />
           )}
         </TabsContent>
         {browserDiagnostics ? (

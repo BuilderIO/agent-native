@@ -84,7 +84,9 @@ describe("contextual toolbar kinds", () => {
       onOpenAgent: vi.fn(),
       onAgentQuickPick: vi.fn(),
     });
-    expect(screen.getByRole("button", { name: "Edit with agent" })).toBeTruthy();
+    expect(
+      screen.getByRole("button", { name: "Edit with agent" }),
+    ).toBeTruthy();
     cleanup();
     renderToolbar({ snapshot: snapshot(), onOpenAgent: vi.fn() });
     expect(
@@ -94,7 +96,9 @@ describe("contextual toolbar kinds", () => {
 
   it("keeps the panel-only agent button outside the Desktop host", () => {
     renderToolbar({ snapshot: snapshot(), onOpenAgent: vi.fn() });
-    expect(screen.getByRole("button", { name: "Edit with agent" })).toBeTruthy();
+    expect(
+      screen.getByRole("button", { name: "Edit with agent" }),
+    ).toBeTruthy();
   });
 
   it("shows the insert cluster and no agent button when nothing is selected", () => {

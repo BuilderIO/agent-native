@@ -93,11 +93,7 @@ export function ProviderCorpusJobNotifier() {
       const key = notificationKey(entry);
       if (seen[entry.job.id] === key) continue;
 
-      showJobToast(
-        entry,
-        desktopHostChat ? null : () => navigate("/ask"),
-        t,
-      );
+      showJobToast(entry, desktopHostChat ? null : () => navigate("/ask"), t);
       seen[entry.job.id] = key;
       changed = true;
     }
