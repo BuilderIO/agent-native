@@ -15,36 +15,47 @@ Mod CLI 让你拥有一份开源应用的个人副本。在本快速入门中，
 
 ## 试用 Paste table {#paste-table}
 
-在 macOS 上，`--dock` 会创建一个可拖入程序坞的启动器。在其他平台上请省略该标志。运行脚本前请先查看 [Excalidraw 源码](https://github.com/excalidraw/excalidraw)。
+运行脚本前请先查看 [Excalidraw 源码](https://github.com/excalidraw/excalidraw)。
+
+在 `an-mod` 0.1.0 中，使用 `find` 搜索，并在目标工作副本中运行 `add`。示例使用默认安装目录。
 
 ```bash
-npx an-mod install excalidraw --dock
-npx an-mod find "paste table" --repo excalidraw
-npx an-mod add excalidraw-paste-table --repo excalidraw --plan
+npx an-mod install excalidraw
+npx an-mod find "paste table"
+cd ~/.agent-native/apps/excalidraw
+npx an-mod add excalidraw-paste-table --plan
 ```
 
 在计划中检查目标、文件和基线。符合预期后，应用补丁并启动结果。
 
 ```bash
-npx an-mod add excalidraw-paste-table --repo excalidraw
+npx an-mod add excalidraw-paste-table
 npx an-mod open excalidraw
 ```
 
-复制两行单元格，把它们粘贴到画布上并选择**表格**。编辑一个单元格以确认表格可用。要撤销上一次更改，请运行 `npx an-mod rollback --repo excalidraw`。
+复制两行单元格，把它们粘贴到画布上并选择**表格**。编辑一个单元格以确认表格可用。要撤销上一次更改，请运行 `npx an-mod rollback`。
 
 ## 设置 Agent Skills {#skills}
 
-在项目目录中选择要让编程智能体使用的技能。
+在项目目录中运行以下命令，安装全部四项技能。
 
 ```bash
-npx skills add https://github.com/BuilderIO/agent-native/tree/main/packages/mods/skills
+npx skills add BuilderIO/agent-native --skill an-install an-mod-add an-mod-search an-mod-publish
 ```
 
-| 技能                                        | 可以尝试的说法                                                 |
-| ------------------------------------------- | -------------------------------------------------------------- |
-| [install-app](/docs/mod-cli-install/)       | 为我设置一份 Excalidraw 副本并创建一个 macOS 启动器。          |
-| [find-mods](/docs/mod-cli-stack/)           | 找一个能把电子表格单元格变成表格的 mod。告诉我它改动哪些文件。 |
-| [apply-mod](/docs/mod-cli-stack/#conflicts) | 应用 Paste table，保留我之前的 mod 并给我看差异。              |
-| [publish-mod](/docs/mod-cli-publish/)       | 把我的更改打包并预览目标位置。在推送前停住。                   |
+如果 `npx an-mod --help` 列出了 `skills install`，也可以使用以下快捷命令。
+
+```bash
+npx an-mod skills install
+```
+
+安装后即可使用这些技能。如果智能体支持斜杠命令，请逐条尝试以下示例。否则，请告诉智能体要使用的技能名称。跳过已在终端完成的步骤。
+
+| 在聊天中尝试                                                       | 智能体的操作                                                 |
+| ------------------------------------------------------------------ | ------------------------------------------------------------ |
+| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | 准备可编辑的 Excalidraw 副本并显示其路径。                   |
+| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | 查找 Paste table 并检查是否提供源码补丁。                    |
+| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | 在单独的分支上应用补丁并显示差异。                           |
+| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | 将更改打包为 `my-mod` 并预览发布位置。推送前需要你明确授权。 |
 
 [CLI 参考](/docs/mod-cli-reference/)列出了供脚本使用的命令、标志和退出代码。

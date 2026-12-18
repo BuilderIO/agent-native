@@ -1,18 +1,19 @@
 ---
 title: "Encontre e empilhe mods"
-description: "As habilidades find-mods e apply-mod ajudam você a inspecionar patches de fonte e combiná-los em uma branch de revisão. Você pode resolver conflitos e desfazer mudanças sem trocar de checkout."
+description: "As habilidades an-mod-search e an-mod-add ajudam você a inspecionar patches de fonte e combiná-los em uma branch de revisão. Você pode resolver conflitos e desfazer mudanças sem trocar de checkout."
 ---
 
 # Encontre e empilhe mods
 
-A habilidade `find-mods` verifica quais entradas da loja incluem patches de fonte. A habilidade `apply-mod` pode então planejar uma mudança, aplicá-la e ajudar você a revisar o resultado.
+A habilidade `an-mod-search` verifica quais entradas da loja incluem patches de fonte. A habilidade `an-mod-add` pode então planejar uma mudança, aplicá-la e ajudar você a revisar o resultado.
 
 ## Escolha um alvo {#target}
 
-Estes exemplos usam [um checkout registrado do Excalidraw](/docs/mod-cli-install/). Para o seu próprio clone do Git, substitua `--repo excalidraw` por `--repo ./path/to/checkout`. Dentro desse checkout, você pode omitir `--repo` em comandos que alteram a pilha.
+Execute estes comandos na [sua cópia local do Excalidraw](/docs/mod-cli-install/). O exemplo usa a pasta padrão. Se você usa outro clone ou tem várias instalações, selecione a mesma cópia em cada etapa com `--repo <path>`.
 
 ```bash
-npx an-mod find "paste table" --repo excalidraw
+cd ~/.agent-native/apps/excalidraw
+npx an-mod find "paste table"
 npx an-mod info excalidraw-paste-table --json
 ```
 
@@ -23,14 +24,14 @@ Procure `source` e confira a base fixada. Uma entrada `desktop` precisa do seu a
 Para uma instalação nova, visualize dois mods em ordem. Se você já adicionou o Paste table no início rápido, deixe o ID dele fora dos dois comandos.
 
 ```bash
-npx an-mod add excalidraw-paste-table excalidraw-export-grid --repo excalidraw --plan
+npx an-mod add excalidraw-paste-table excalidraw-export-grid --plan
 ```
 
 Inspecione os arquivos, as verificações e qualquer divergência da base. O plano descreve o trabalho. Somente aplicá-lo testa se os patches se encaixam.
 
 ```bash
-npx an-mod add excalidraw-paste-table excalidraw-export-grid --repo excalidraw
-npx an-mod status --repo excalidraw
+npx an-mod add excalidraw-paste-table excalidraw-export-grid
+npx an-mod status
 ```
 
 A CLI parte do HEAD confirmado ou da pilha existente. Ela aplica os patches em um worktree privado e atualiza uma branch de revisão depois que todas as etapas passam. Sua branch, seu índice e seus arquivos não rastreados permanecem no lugar. No checkout de destino, execute `git diff HEAD <branch>` com o nome da branch retornado. Compile e teste o aplicativo separadamente.
@@ -42,7 +43,7 @@ Um mod não precisa de uma página na loja. Passe a URL do GitHub dele para `add
 ```bash
 npx an-mod info https://github.com/owner/repo/tree/main/mods/clear-menu-label
 npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --plan
-npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label --repo excalidraw
+npx an-mod add https://github.com/owner/repo/tree/main/mods/clear-menu-label
 ```
 
 Estas formas são aceitas:
@@ -63,8 +64,8 @@ O código de saída 4 significa que a CLI salvou um candidato. Com `--json`, o r
 A partir do checkout original, substitua `OPERATION` pelo ID retornado. Execute a verificação antes de confirmar.
 
 ```bash
-npx an-mod resolve OPERATION --verify --repo excalidraw
-npx an-mod resolve OPERATION --commit --repo excalidraw
+npx an-mod resolve OPERATION --verify
+npx an-mod resolve OPERATION --commit
 ```
 
 Se você alterar o candidato, verifique-o novamente. Um patch posterior pode gerar outro conflito. Deixe a CLI confirmar cada reparo para que seus registros permaneçam consistentes.
@@ -74,7 +75,7 @@ Se você alterar o candidato, verifique-o novamente. Um patch posterior pode ger
 Remova um mod específico pelo ID. Se um mod posterior depender dele, remova primeiro o mod dependente.
 
 ```bash
-npx an-mod remove excalidraw-export-grid --repo excalidraw
+npx an-mod remove excalidraw-export-grid
 ```
 
-Para desfazer a mudança de pilha mais recente, use `npx an-mod rollback --repo excalidraw`. Isso restaura a árvore anterior em um novo commit. Executá-lo logo após uma remoção traz esse mod de volta.
+Para desfazer a mudança de pilha mais recente, use `npx an-mod rollback`. Isso restaura a árvore anterior em um novo commit. Executá-lo logo após uma remoção traz esse mod de volta.

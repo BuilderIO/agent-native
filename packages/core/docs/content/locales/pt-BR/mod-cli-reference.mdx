@@ -9,7 +9,16 @@ Execute `npx an-mod` ou use o pacote `npx @agent-native/mods`.
 
 ```bash
 npx an-mod --help
-npx an-mod find "paste table" --repo excalidraw --json
+npx an-mod find "paste table" --json
+```
+
+Consulte `npx an-mod --help` para verificar o suporte a `search`, `skills install`, `list --apps` e à seleção automática do aplicativo. A versão 0.1.0 não oferece esses recursos nem integração com o Desktop. Use `find`, [instale as habilidades diretamente](/docs/mod-cli/#skills) e execute `add` na cópia de destino.
+
+Se a CLI indicar que seleciona o aplicativo automaticamente e houver apenas uma instalação correspondente, execute estes comandos de qualquer pasta.
+
+```bash
+npx an-mod search "paste table"
+npx an-mod add excalidraw-paste-table --plan
 ```
 
 [início rápido](/docs/mod-cli/)
@@ -20,7 +29,7 @@ npx an-mod find "paste table" --repo excalidraw --json
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `--help`           | Mostra a lista de comandos. Executar `help` ou omitir o comando faz o mesmo.                                                                                                                      |
 | `--json`           | Retorna saída legível por máquina com `protocolVersion` e `state`. Disponível em todos os comandos.                                                                                               |
-| `--repo <target>`  | Seleciona um aplicativo instalado ou um caminho do Git. Aceito por `find`, comandos de pilha, `init` e `diff`. Sem um alvo, a busca cobre o catálogo e as operações do Git usam o checkout atual. |
+| `--repo <target>`  | Escolha um aplicativo instalado ou uma cópia local do Git. Com um ID da loja, `add` usa o aplicativo indicado pelo mod. Se houver várias cópias, informe a pasta pai da cópia da CLI com `--dir`. |
 | `--dir <parent>`   | Substitui `AGENT_NATIVE_APPS_DIR` ou o padrão `~/.agent-native/apps`. Aceito por `install`, `open`, `shortcut` e comandos que aceitam `--repo`.                                                   |
 | `--catalog <file>` | Usa um índice local para `install`, `find`, `info`, `add` ou `update`. Substitui `AGENT_NATIVE_MODS_CATALOG`.                                                                                     |
 
@@ -34,7 +43,8 @@ Use `list --apps` para localizar instalações da CLI e do Desktop. Para IDs rep
 | `open <app>`            | Inicia um aplicativo registrado. Use `--foreground` para mantê-lo conectado ao terminal.                                                                                                                               |
 | `shortcut add <app>`    | Cria um lançador do macOS em `~/Applications`.                                                                                                                                                                         |
 | `shortcut remove <app>` | Remove o lançador e mantém o checkout de fonte.                                                                                                                                                                        |
-| `find [query]`          | Busca IDs, títulos, resumos e aplicativos. Coloque entre aspas uma consulta com várias palavras.                                                                                                                       |
+| `search`, `find`        | Busca IDs, títulos, resumos e aplicativos. Coloque entre aspas uma consulta com várias palavras.                                                                                                                       |
+| `skills install`        | Instala as quatro [habilidades do agente](/docs/mod-cli/#skills). `--agent <name>`, `--global`, `--yes`, `--json --yes`                                                                                                |
 | `info <ref>`            | Inspeciona uma entrada da loja com seu ID ou ID de fonte.                                                                                                                                                              |
 
 A descoberta tenta o índice ativo, depois um cache validado e depois o catálogo incluído. Buscar arquivos de fonte não cacheados ainda exige conexão.

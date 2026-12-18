@@ -49,7 +49,7 @@ function showSection(reduced = false) {
   );
 }
 
-it("copies executable lines without shell prompts and separately copies the agent request", async () => {
+it("copies executable lines without shell prompts and separately copies the skill command", async () => {
   const clipboard = vi
     .mocked(copyText)
     .mockResolvedValueOnce(true)
@@ -61,19 +61,13 @@ it("copies executable lines without shell prompts and separately copies the agen
     expect(screen.getByRole("status").textContent).toContain("Copied"),
   );
   expect(clipboard).toHaveBeenCalledWith(
-    [
-      "npx an-mod install excalidraw --dock",
-      "npx an-mod add excalidraw-paste-table --repo excalidraw",
-      "npx an-mod open excalidraw",
-    ].join("\n"),
+    "npx skills add BuilderIO/agent-native --skill an-mod-search",
   );
   fireEvent.click(screen.getByRole("button", { name: "Copy prompt" }));
   await waitFor(() =>
     expect(screen.getByRole("status").textContent).toContain("Copy failed"),
   );
-  expect(clipboard).toHaveBeenLastCalledWith(
-    screen.getByText(/Set up my own copy of Excalidraw/).textContent,
-  );
+  expect(clipboard).toHaveBeenLastCalledWith("/an-mod-search paste table");
 });
 
 async function tick(ms = 9000) {
@@ -107,7 +101,7 @@ it("rotates only while visible and stops for hover, focus and copy", async () =>
   await tick(2000);
   expect(headline("VS Code")).toBeDefined();
   expect(copyText).toHaveBeenLastCalledWith(
-    'npx an-mod find "Vertical Tabs" --repo code-server\nnpx an-mod info code-server-vertical-tabs',
+    "npx skills add BuilderIO/agent-native --skill an-mod-search",
   );
   await tick(7000);
   expect(headline("Zed")).toBeDefined();
@@ -126,13 +120,13 @@ it("keeps the quickstart still with reduced motion and exposes only copy buttons
   ]);
 });
 
-it("rotates commands and prompts together using the catalog’s source availability", async () => {
+it("pairs each catalog entry with a query for the installed skill", async () => {
   vi.useFakeTimers();
   vi.mocked(copyText).mockResolvedValue(true);
   showSection();
   await tick(20);
   const catalog: {
-    mods: Array<{ id: string; app: string; title: string; source?: unknown }>;
+    mods: Array<{ id: string; app: string; title: string }>;
   } = JSON.parse(
     readFileSync(
       resolve(import.meta.dirname, "../../../public/mods/index.json"),
@@ -156,14 +150,14 @@ it("rotates commands and prompts together using the catalog’s source availabil
     fireEvent.click(button("Copy code"));
     const listing = catalog.mods.find((entry) => entry.id === id);
     expect(listing).toMatchObject({ app: repo, title: mod });
-    const source = Boolean(listing?.source);
     const text = vi.mocked(copyText).mock.lastCall?.[0];
-    expect(text).toContain(
-      source ? `npx an-mod add ${id} --repo ${repo}` : `npx an-mod info ${id}`,
+    expect(text).toBe(
+      "npx skills add BuilderIO/agent-native --skill an-mod-search",
     );
-    expect(text?.includes("--dock")).toBe(source);
+    expect(text).not.toContain("--repo");
     fireEvent.click(button("Copy prompt"));
-    expect(copyText).toHaveBeenLastCalledWith(expect.stringContaining(app));
-    expect(copyText).toHaveBeenLastCalledWith(expect.stringContaining(mod));
+    const skill = `/an-mod-search ${mod.toLowerCase()}`;
+    expect(screen.getByText(skill).closest("[inert]")).toBeNull();
+    expect(copyText).toHaveBeenLastCalledWith(skill);
   }
 });

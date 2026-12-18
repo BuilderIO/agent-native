@@ -109,17 +109,10 @@ const arSA = {
   },
   store: {
     cliTitle: "خصّص نسختك من {{app}}",
-    cliBody:
-      "استنسخ تطبيقًا مفتوح المصدر واجمع التعديلات على فرع Git وانشر تعديلاتك الخاصة. على macOS، اسحب {{app}} Custom.app إلى Dock.",
+    cliBody: "ابحث عن {{mod}} لتطبيق {{app}} واطّلع على التغييرات.",
     cliSetup: "إعداد سطر الأوامر ومهارات الوكيل",
     cliTerminal: "الطرفية",
     cliSkills: "مهارات الوكيل",
-    cliPrompt:
-      "جهّز نسختي من {{app}}. ثبّت التبعيات وطبّق {{mod}} على فرع منفصل ثم أرني التغييرات.",
-    cliDesktopBody:
-      "ابحث عن {{mod}} في الطرفية ثم ثبّته لتطبيق {{app}} في Agent-Native Desktop.",
-    cliDesktopPrompt:
-      "ابحث عن {{mod}} لتطبيق {{app}}. أرني ما الذي يغيّره وأين يمكنني تثبيته في Agent-Native Desktop.",
     modsDescription:
       "ابحث عن التعديلات حسب التطبيق أو المهمة وتعرّف على ما يتغيّر وافتحها في Agent-Native.",
     univerLimit: "لا يدعم هذا الإصدار من Univer استيراد ملفات Excel أو تصديرها.",
@@ -3131,7 +3124,7 @@ const arSA = {
     },
   },
   nav: {
-    modCli: "واجهة التعديلات",
+    modCli: "واجهة التعديلات والمهارات",
     modStart: "البدء السريع",
     modInstall: "استنساخ التطبيقات وتشغيلها",
     modStack: "البحث عن التعديلات ودمجها",

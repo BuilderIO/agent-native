@@ -15,36 +15,47 @@ Run `npx an-mod` or use the scoped package `npx @agent-native/mods`.
 
 ## Try Paste table {#paste-table}
 
-On macOS, `--dock` creates a launcher you can drag into the Dock. Omit that flag on other platforms. Review the [Excalidraw source](https://github.com/excalidraw/excalidraw) before running its scripts.
+Review the [Excalidraw source](https://github.com/excalidraw/excalidraw) before running its scripts.
+
+With `an-mod` 0.1.0, use `find` and run `add` from the target checkout. The example assumes the default install folder.
 
 ```bash
-npx an-mod install excalidraw --dock
-npx an-mod find "paste table" --repo excalidraw
-npx an-mod add excalidraw-paste-table --repo excalidraw --plan
+npx an-mod install excalidraw
+npx an-mod find "paste table"
+cd ~/.agent-native/apps/excalidraw
+npx an-mod add excalidraw-paste-table --plan
 ```
 
 Check the target, files and base in the plan. When they match what you want, apply the patch and launch the result.
 
 ```bash
-npx an-mod add excalidraw-paste-table --repo excalidraw
+npx an-mod add excalidraw-paste-table
 npx an-mod open excalidraw
 ```
 
-Copy two rows of cells, paste them onto the canvas and choose **Table**. Edit a cell to check that the table works. To undo the last change, run `npx an-mod rollback --repo excalidraw`.
+Copy two rows of cells, paste them onto the canvas and choose **Table**. Edit a cell to check that the table works. To undo the last change, run `npx an-mod rollback`.
 
 ## Set up Agent Skills {#skills}
 
-From your project directory, choose the skills you want your coding agent to use.
+Run this in your project folder to install all four skills.
 
 ```bash
-npx skills add https://github.com/BuilderIO/agent-native/tree/main/packages/mods/skills
+npx skills add BuilderIO/agent-native --skill an-install an-mod-add an-mod-search an-mod-publish
 ```
 
-| Skill                                       | Try asking                                                                          |
-| ------------------------------------------- | ----------------------------------------------------------------------------------- |
-| [install-app](/docs/mod-cli-install/)       | Set up my own copy of Excalidraw and create a macOS launcher.                       |
-| [find-mods](/docs/mod-cli-stack/)           | Find a mod that turns spreadsheet cells into a table. Show me the files it touches. |
-| [apply-mod](/docs/mod-cli-stack/#conflicts) | Apply Paste table, keep my earlier mods and show me the diff.                       |
-| [publish-mod](/docs/mod-cli-publish/)       | Package my changes and preview the destination. Stop before pushing.                |
+If `npx an-mod --help` lists `skills install`, you can use this shortcut instead.
+
+```bash
+npx an-mod skills install
+```
+
+Installation makes the skills available. In agents that support slash commands, run one example at a time. Otherwise, ask the agent to use the named skill. Skip steps you already completed in the terminal.
+
+| Try in chat                                                        | What the agent does                                                                                       |
+| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | Sets up an editable copy of Excalidraw and reports its path.                                              |
+| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | Finds Paste table and checks whether it includes a source patch.                                          |
+| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | Applies the patch on a separate branch and shows you the diff.                                            |
+| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | Packages your changes as `my-mod` and previews the destination. A push requires your explicit permission. |
 
 The [CLI reference](/docs/mod-cli-reference/) lists the commands, flags and exit codes for scripts.

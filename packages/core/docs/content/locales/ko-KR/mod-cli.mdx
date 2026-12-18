@@ -15,36 +15,47 @@ Node.js 24 이상을 사용하고 Git에 이름과 이메일을 설정하세요.
 
 ## Paste table 시도하기 {#paste-table}
 
-macOS에서는 `--dock`을 사용하면 Dock으로 끌어다 놓을 수 있는 실행기를 만들 수 있습니다. 다른 플랫폼에서는 이 플래그를 생략하세요. 스크립트를 실행하기 전에 [Excalidraw 소스](https://github.com/excalidraw/excalidraw)를 검토하세요.
+스크립트를 실행하기 전에 [Excalidraw 소스](https://github.com/excalidraw/excalidraw)를 검토하세요.
+
+`an-mod` 0.1.0에서는 `find`로 검색하고 대상 작업 폴더에서 `add`를 실행하세요. 예시에서는 기본 설치 폴더를 사용합니다.
 
 ```bash
-npx an-mod install excalidraw --dock
-npx an-mod find "paste table" --repo excalidraw
-npx an-mod add excalidraw-paste-table --repo excalidraw --plan
+npx an-mod install excalidraw
+npx an-mod find "paste table"
+cd ~/.agent-native/apps/excalidraw
+npx an-mod add excalidraw-paste-table --plan
 ```
 
 계획에서 대상, 파일, 베이스를 확인하세요. 원하는 내용과 일치하면 패치를 적용하고 결과를 실행합니다.
 
 ```bash
-npx an-mod add excalidraw-paste-table --repo excalidraw
+npx an-mod add excalidraw-paste-table
 npx an-mod open excalidraw
 ```
 
-셀 두 행을 복사해 캔버스에 붙여넣고 **테이블**을 선택하세요. 셀을 편집해 테이블이 작동하는지 확인하세요. 마지막 변경을 되돌리려면 `npx an-mod rollback --repo excalidraw`를 실행합니다.
+셀 두 행을 복사해 캔버스에 붙여넣고 **테이블**을 선택하세요. 셀을 편집해 테이블이 작동하는지 확인하세요. 마지막 변경을 되돌리려면 `npx an-mod rollback`를 실행합니다.
 
 ## Agent Skills 설정하기 {#skills}
 
-프로젝트 폴더에서 코딩 에이전트가 사용할 스킬을 선택하세요.
+프로젝트 폴더에서 다음 명령을 실행해 스킬 네 개를 모두 설치하세요.
 
 ```bash
-npx skills add https://github.com/BuilderIO/agent-native/tree/main/packages/mods/skills
+npx skills add BuilderIO/agent-native --skill an-install an-mod-add an-mod-search an-mod-publish
 ```
 
-| 스킬                                        | 시도해 볼 요청                                                                    |
-| ------------------------------------------- | --------------------------------------------------------------------------------- |
-| [install-app](/docs/mod-cli-install/)       | Excalidraw 사본을 설정하고 macOS 실행기를 만들어 주세요.                          |
-| [find-mods](/docs/mod-cli-stack/)           | 스프레드시트 셀을 테이블로 바꾸는 mod를 찾아 주세요. 변경되는 파일을 보여 주세요. |
-| [apply-mod](/docs/mod-cli-stack/#conflicts) | Paste table을 적용하고 이전 mod를 유지하면서 차이점을 보여 주세요.                |
-| [publish-mod](/docs/mod-cli-publish/)       | 변경 사항을 패키징하고 대상을 미리 보세요. 푸시하기 전에 멈춰 주세요.             |
+`npx an-mod --help`에 `skills install`이 표시되면 다음 단축 명령을 대신 사용할 수 있습니다.
+
+```bash
+npx an-mod skills install
+```
+
+설치하면 스킬을 사용할 수 있습니다. 에이전트가 슬래시 명령을 지원하면 예시를 하나씩 실행하세요. 그렇지 않으면 스킬 이름을 지정해 사용을 요청하세요. 터미널에서 이미 마친 단계는 건너뛰세요.
+
+| 채팅 예시                                                          | 에이전트 동작                                                                                      |
+| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | 편집 가능한 Excalidraw 사본을 준비하고 경로를 표시합니다.                                          |
+| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | Paste table을 찾아 소스 패치가 있는지 확인합니다.                                                  |
+| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | 별도의 브랜치에 패치를 적용하고 변경 사항을 표시합니다.                                            |
+| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | 변경 사항을 `my-mod`로 패키징하고 게시할 위치를 보여줍니다. 푸시하려면 명시적인 허가가 필요합니다. |
 
 [CLI 참조](/docs/mod-cli-reference/)에는 스크립트용 명령, 플래그, 종료 코드가 나열되어 있습니다.

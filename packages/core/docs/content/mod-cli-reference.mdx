@@ -9,20 +9,29 @@ Run `npx an-mod` or use the scoped package `npx @agent-native/mods`.
 
 ```bash
 npx an-mod --help
-npx an-mod find "paste table" --repo excalidraw --json
+npx an-mod find "paste table" --json
+```
+
+Check `npx an-mod --help` for `search`, `skills install`, `list --apps` and automatic app selection. Version 0.1.0 lacks these features and Desktop integration. Use `find`, [install skills directly](/docs/mod-cli/#skills) and run `add` in the target checkout.
+
+When the CLI reports automatic app selection, you can run these commands from any folder with one matching install.
+
+```bash
+npx an-mod search "paste table"
+npx an-mod add excalidraw-paste-table --plan
 ```
 
 [Quickstart](/docs/mod-cli/)
 
 ## Shared flags {#flags}
 
-| Flag               | Meaning                                                                                                                                                                              |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `--help`           | Show the command list. Running `help` or omitting the command does the same.                                                                                                         |
-| `--json`           | Return machine-readable output with `protocolVersion` and `state`. Available on every command.                                                                                       |
-| `--repo <target>`  | Select an installed app or Git path. Accepted by `find`, stack commands, `init` and `diff`. Without a target, search covers the catalog and Git operations use the current checkout. |
-| `--dir <parent>`   | Override `AGENT_NATIVE_APPS_DIR` or the default `~/.agent-native/apps`. Accepted by `install`, `open`, `shortcut` and commands that accept `--repo`.                                 |
-| `--catalog <file>` | Use a local index for `install`, `find`, `info`, `add` or `update`. Overrides `AGENT_NATIVE_MODS_CATALOG`.                                                                           |
+| Flag               | Meaning                                                                                                                                                                  |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `--help`           | Show the command list. Running `help` or omitting the command does the same.                                                                                             |
+| `--json`           | Return machine-readable output with `protocolVersion` and `state`. Available on every command.                                                                           |
+| `--repo <target>`  | Choose an installed app or a Git checkout. For a Store ID, `add` uses the mod’s target app. If several copies match, use `--dir` with the parent folder of the CLI copy. |
+| `--dir <parent>`   | Override `AGENT_NATIVE_APPS_DIR` or the default `~/.agent-native/apps`. Accepted by `install`, `open`, `shortcut` and commands that accept `--repo`.                     |
+| `--catalog <file>` | Use a local index for `install`, `find`, `info`, `add` or `update`. Overrides `AGENT_NATIVE_MODS_CATALOG`.                                                               |
 
 ## Apps and discovery {#apps}
 
@@ -34,7 +43,8 @@ Use `list --apps` to find existing CLI and Desktop installs. For duplicate IDs, 
 | `open <app>`            | Start a registered app. Use `--foreground` to keep it attached to the terminal.                                                                                                             |
 | `shortcut add <app>`    | Create a macOS launcher in `~/Applications`.                                                                                                                                                |
 | `shortcut remove <app>` | Remove the launcher and keep the source checkout.                                                                                                                                           |
-| `find [query]`          | Search IDs, titles, summaries and apps. Quote a multiword query.                                                                                                                            |
+| `search`, `find`        | Search IDs, titles, summaries and apps. Quote a multiword query.                                                                                                                            |
+| `skills install`        | Install the four [agent skills](/docs/mod-cli/#skills). `--agent <name>`, `--global`, `--yes`, `--json --yes`                                                                               |
 | `info <ref>`            | Inspect a Store listing using its ID or source ID.                                                                                                                                          |
 
 Discovery tries the live index, then a validated cache, then the bundled catalog. Fetching uncached source files still requires a connection.

@@ -369,7 +369,7 @@ describe("DocsSidebar", () => {
     const sections = getStoreDocsNavSections("en-US");
     expect(sections.map((section) => section.title)).toEqual([
       "Apps and mods",
-      "Mod CLI",
+      "Mod CLI and skills",
       "Framework",
     ]);
     expect(sections.some((section) => section.open)).toBe(false);

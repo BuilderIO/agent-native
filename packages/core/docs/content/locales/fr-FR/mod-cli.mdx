@@ -15,36 +15,47 @@ Exécutez `npx an-mod` ou utilisez le paquet `npx @agent-native/mods`.
 
 ## Essayer Paste table {#paste-table}
 
-Sur macOS, `--dock` crée un lanceur que vous pouvez glisser dans le Dock. Omettez cette option sur les autres plateformes. Consultez les [sources d'Excalidraw](https://github.com/excalidraw/excalidraw) avant d'exécuter ses scripts.
+Consultez les [sources d'Excalidraw](https://github.com/excalidraw/excalidraw) avant d'exécuter ses scripts.
+
+Avec `an-mod` 0.1.0, utilisez `find` et lancez `add` depuis la copie cible. Cet exemple suppose une installation dans le dossier par défaut.
 
 ```bash
-npx an-mod install excalidraw --dock
-npx an-mod find "paste table" --repo excalidraw
-npx an-mod add excalidraw-paste-table --repo excalidraw --plan
+npx an-mod install excalidraw
+npx an-mod find "paste table"
+cd ~/.agent-native/apps/excalidraw
+npx an-mod add excalidraw-paste-table --plan
 ```
 
 Vérifiez la cible, les fichiers et la base dans le plan. Lorsqu'ils correspondent à ce que vous voulez, appliquez le correctif et lancez le résultat.
 
 ```bash
-npx an-mod add excalidraw-paste-table --repo excalidraw
+npx an-mod add excalidraw-paste-table
 npx an-mod open excalidraw
 ```
 
-Copiez deux lignes de cellules, collez-les sur le canevas et choisissez **Table**. Modifiez une cellule pour vérifier que le tableau fonctionne. Pour annuler le dernier changement, exécutez `npx an-mod rollback --repo excalidraw`.
+Copiez deux lignes de cellules, collez-les sur le canevas et choisissez **Table**. Modifiez une cellule pour vérifier que le tableau fonctionne. Pour annuler le dernier changement, exécutez `npx an-mod rollback`.
 
 ## Configurer les compétences d'agent {#skills}
 
-Depuis le dossier de votre projet, choisissez les compétences de votre agent de codage.
+Dans le dossier du projet, exécutez cette commande pour installer les quatre compétences.
 
 ```bash
-npx skills add https://github.com/BuilderIO/agent-native/tree/main/packages/mods/skills
+npx skills add BuilderIO/agent-native --skill an-install an-mod-add an-mod-search an-mod-publish
 ```
 
-| Skill                                       | À essayer en demandant                                                                                   |
-| ------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| [install-app](/docs/mod-cli-install/)       | Configurez ma propre copie d'Excalidraw et créez un lanceur macOS.                                       |
-| [find-mods](/docs/mod-cli-stack/)           | Trouvez un mod qui transforme des cellules de tableur en tableau. Montrez-moi les fichiers qu'il touche. |
-| [apply-mod](/docs/mod-cli-stack/#conflicts) | Appliquez Paste table, conservez mes mods précédents et montrez-moi le diff.                             |
-| [publish-mod](/docs/mod-cli-publish/)       | Empaquetez mes changements et prévisualisez la destination. Arrêtez-vous avant l'envoi.                  |
+Si `npx an-mod --help` mentionne `skills install`, vous pouvez aussi utiliser ce raccourci.
+
+```bash
+npx an-mod skills install
+```
+
+L’installation rend les compétences disponibles. Si votre agent accepte les commandes commençant par une barre oblique, essayez les exemples un par un. Sinon, demandez-lui d’utiliser la compétence par son nom. Ignorez les étapes déjà effectuées dans le terminal.
+
+| À essayer dans le chat                                             | Action de l’agent                                                                                                         |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | Prépare une copie modifiable d’Excalidraw et indique son chemin.                                                          |
+| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | Recherche Paste table et vérifie si le mod contient un correctif du code source.                                          |
+| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | Applique le correctif sur une branche distincte et affiche les différences.                                               |
+| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | Regroupe vos modifications sous le nom `my-mod` et affiche la destination. Tout envoi exige votre autorisation explicite. |
 
 La [référence CLI](/docs/mod-cli-reference/) liste les commandes, les options et les codes de sortie pour les scripts.

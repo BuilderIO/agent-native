@@ -126,17 +126,10 @@ const enUS = {
   },
   store: {
     cliTitle: "Customize your own {{app}}",
-    cliBody:
-      "Clone an open-source app, stack mods on a Git branch, and publish your own. On macOS, drag {{app}} Custom.app to your Dock.",
+    cliBody: "Find {{mod}} for {{app}} and see what it changes.",
     cliSetup: "Set up the CLI and Agent Skills",
     cliTerminal: "Terminal",
     cliSkills: "Agent Skills",
-    cliPrompt:
-      "Set up my own copy of {{app}}. Install its dependencies, apply {{mod}} on a separate branch and show me the diff.",
-    cliDesktopBody:
-      "Find {{mod}} in the terminal, then install it for {{app}} in Agent-Native Desktop.",
-    cliDesktopPrompt:
-      "Find {{mod}} for {{app}}. Show me what it changes and where to install it in Agent-Native Desktop.",
     modsDescription:
       "Find mods by app or task, see what changes and open them in Agent-Native.",
     univerLimit: "This edition of Univer cannot import or export Excel files.",
@@ -3157,7 +3150,7 @@ const enUS = {
     },
   },
   nav: {
-    modCli: "Mod CLI",
+    modCli: "Mod CLI and skills",
     modStart: "Quickstart",
     modInstall: "Clone and launch apps",
     modStack: "Find and stack mods",

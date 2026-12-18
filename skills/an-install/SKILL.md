@@ -5,7 +5,9 @@ description: Set up a customizable source checkout and launcher. Use when someon
 
 Example: `/an-install excalidraw`
 
-Use Node 24 or newer and Git. Confirm the intended upstream and apps directory. Run `npx an-mod list --apps --json` first. Reuse the existing install. For duplicate IDs, select the CLI parent with `--dir` or use `desktop:<id>`. On macOS, `open desktop:<id>` requests a launch in the default Desktop profile. Verify the app opened. Complete Desktop changes in Desktop. Never replace an existing folder or write into a Desktop profile.
+Use Node 24 or newer and Git. Confirm the intended upstream and apps directory. Check `npx an-mod --help`. If it lists `list --apps`, run `npx an-mod list --apps --json` and reuse the existing install. For duplicate IDs, select the CLI parent with `--dir` or use `desktop:<id>`. On macOS, `open desktop:<id>` requests a launch in the default Desktop profile. Verify the app opened. Complete Desktop changes in Desktop.
+
+On 0.1.0, skip inventory and Desktop commands. Check the requested apps directory, `AGENT_NATIVE_APPS_DIR` or the default `~/.agent-native/apps` for the app first. Reuse a matching registered CLI checkout and pass its custom parent with `--dir` on later commands. Never replace an existing folder or write into a Desktop profile.
 
 1. For a new macOS install, run `npx an-mod install excalidraw --dock --json`, substituting the requested slug. Omit `--dock` elsewhere. For a GitHub project use `owner/repo@ref`. Use `--dir <apps-home>` consistently for a custom home. The default is `~/.agent-native/apps`.
 2. Read the returned root, base, setup and launch command. Use `--desktop-base` only when the user wants the pinned Desktop source recipe, for example for Code window. Check the repository and package scripts before running code. Use `--no-setup` to inspect first. If setup is incomplete, run only the authorized project setup in that root.
