@@ -11346,6 +11346,8 @@ describe("createProductionAgentHandler", () => {
 
   it("adds MCP actions for authenticated requests and skips anonymous runs", async () => {
     const seenActionNames: string[][] = [];
+    const prewarmAdditionalActions = vi.fn();
+    const prepareRequest = vi.fn(() => ({}));
     const mcpToolName = `mcp__user_${hashEmail("alice@example.com")}_calendar__list`;
     const resolveAdditionalActions = vi.fn(async () => ({
       [mcpToolName]: actionEntry({}),
@@ -11372,6 +11374,8 @@ describe("createProductionAgentHandler", () => {
       engine,
       actions: {},
       resolveAdditionalActions,
+      prewarmAdditionalActions,
+      prepareRequest,
       resolveActionSurface: async ({ availableActionNames }) => {
         seenActionNames.push(availableActionNames);
         return { mode: "default" };
@@ -11398,6 +11402,13 @@ describe("createProductionAgentHandler", () => {
       internalContinuation: false,
     });
     expect(seenActionNames[0]).toContain(mcpToolName);
+    expect(prewarmAdditionalActions).toHaveBeenCalledExactlyOnceWith({
+      ownerEmail: "alice@example.com",
+      orgId: "acme",
+    });
+    expect(prewarmAdditionalActions.mock.invocationCallOrder[0]).toBeLessThan(
+      prepareRequest.mock.invocationCallOrder[0] ?? 0,
+    );
 
     await runWithRequestContext(
       {
@@ -11409,6 +11420,7 @@ describe("createProductionAgentHandler", () => {
     );
 
     expect(resolveAdditionalActions).toHaveBeenCalledOnce();
+    expect(prewarmAdditionalActions).toHaveBeenCalledOnce();
     expect(seenActionNames[1]).not.toContain(mcpToolName);
   });
 
