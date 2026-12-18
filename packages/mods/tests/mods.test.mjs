@@ -235,6 +235,23 @@ test("the singular alias and VS Code search lead to the published listing", (t) 
     );
   }
 });
+test("search matches the Store's aliases and normalized words in any order", (t) => {
+  const { call } = setup(t);
+  const catalog = ["--catalog", resolve("../docs/public/mods/index.json")];
+  for (const command of ["search", "find"]) {
+    const result = call([command, "comments", "VS_Code", "route", ...catalog]);
+    assert.deepEqual(
+      result.mods.map((m) => m.id),
+      ["code-server-route-comments"],
+    );
+    assert.equal(
+      call([command, "table-paste", "--repo", "excalidraw", ...catalog]).mods[0]
+        .id,
+      "excalidraw-paste-table",
+    );
+  }
+});
+
 test("schedules pin the worker and never invoke npx", () => {
   const task = job("/bin/node", "/a b/worker.js", true);
   assert.match(task.plist, /Weekday/);
@@ -449,7 +466,8 @@ test("any GitHub URL form installs a published mod and rolls it back", (t) => {
   }
   const { root: target } = call(["install", "example/fixture@" + base]);
   const before = git(target, "status", "--short");
-  const plan = call(["add", pkg, "--plan"], 0, target);
+  const plan = call(["add", pkg, "--plan"]);
+  assert.equal(plan.target, target);
   assert.equal(plan.steps[0].source, "example/fixture/mods/feature@" + commit);
   assert.equal(git(target, "status", "--short"), before);
   const applied = call(["add", forms[3]], 0, target);
@@ -598,6 +616,7 @@ test("the inventory finds old custom installs and targets one live stack across 
   );
   assert.equal(call(["status", "--repo", "desktop:fixture"]).root, desktop);
   call(["open", "fixture"], 3);
+  call(["add", mod("another")], 3);
   call(["remove", "first", ...target], 3, dir);
   assert.equal(
     call(["status", ...target, "--dir", dir]).commit,
@@ -606,6 +625,41 @@ test("the inventory finds old custom installs and targets one live stack across 
   assert.deepEqual(call(["remove", "first", ...target, "--dir", dir]).mods, []);
   assert.equal(readdirSync(join(home, ".agent-native/mods/apps")).length, 1);
   assert.deepEqual(readdirSync(desktop), ["installed.json"]);
+});
+
+test("add refuses ambiguous installs, mixed metadata and changed origins before opening a transaction", (t) => {
+  const { home, call, mod, repo } = setup(t);
+  const ref = mod("first");
+  const add = ["add", ref];
+  const dir = join(home, "custom");
+  const { root } = call(["install", "example/fixture", "--dir", dir]);
+  const other = call([
+    "install",
+    "example/fixture",
+    "--dir",
+    join(home, "second"),
+  ]);
+  call(add, 3, root);
+  assert.equal(call([...add, "--dir", dir, "--plan"]).target, root);
+  assert.equal(
+    call([...add, "--repo", other.root, "--plan"]).target,
+    other.root,
+  );
+  const second = mod("second-mod");
+  const file = join(second, "mod.json");
+  const manifest = JSON.parse(readFileSync(file));
+  writeFileSync(file, JSON.stringify({ ...manifest, app: "different" }));
+  call([...add, second, "--dir", dir], 2);
+  git(
+    root,
+    "remote",
+    "set-url",
+    "origin",
+    "https://github.com/another/fixture.git",
+  );
+  call([...add, "--dir", dir], 2, repo);
+  assert.equal(call(["status"], 0, root).published, false);
+  assert.equal(call(["status"], 0, other.root).published, false);
 });
 
 test("Desktop source and project discovery follows the saved edition without executing its commands", (t) => {
@@ -662,6 +716,7 @@ test("Desktop source and project discovery follows the saved edition without exe
   assert.deepEqual(state.mods, [{ id }]);
   const catalog = ["--catalog", resolve("../docs/public/mods/index.json")];
   const review = call(["add", "excalidraw-code", ...target, ...catalog]);
+  assert.deepEqual(call(["add", "excalidraw-code", ...catalog]), review);
   assert.equal(review.state, "requires_desktop");
   assert.equal(
     review.url,
@@ -760,8 +815,9 @@ test("only successful spawns including a copied shortcut mark use, and schedules
 });
 
 test("catalog drift follows Store receipts and the current published commit", (t) => {
-  const { home, base, mod, call } = setup(t);
-  const { root } = call(["install", "example/fixture"]);
+  const { home, base, mod, call, repo } = setup(t);
+  const parent = join(home, "custom apps");
+  const { root } = call(["install", "example/fixture", "--dir", parent]);
   const folder = mod("color");
   const objects = join(home, ".agent-native/mods/objects");
   mkdirSync(objects, { recursive: true });
@@ -805,7 +861,20 @@ test("catalog drift follows Store receipts and the current published commit", (t
     );
   }
   publish();
-  call(["add", "fixture-color", ...args], 0, root);
+  const add = ["add", "fixture-color", ...args];
+  git(
+    repo,
+    "remote",
+    "add",
+    "origin",
+    "https://github.com/example/unrelated.git",
+  );
+  assert.equal(call([...add, "--plan"], 0, repo).target, root);
+  call([...add, "--repo", repo], 2);
+  call([...add, "--dir", join(home, "missing")], 2, root);
+  assert.equal(existsSync(join(repo, ".git/agent-native")), false);
+  assert.equal(call(add, 0, repo).root, root);
+  assert.equal(existsSync(join(repo, ".git/agent-native")), false);
   assert.equal(inspect().next, undefined);
   source.patch = "f".repeat(64);
   publish();

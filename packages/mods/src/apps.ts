@@ -11,7 +11,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { homedir } from "node:os";
-import { basename, dirname, join } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { type Catalog, payload } from "./catalog.ts";
@@ -21,6 +21,7 @@ import {
   installed,
   opened,
   registry,
+  repoId,
   setupArgs,
 } from "./registry.ts";
 import {
@@ -117,11 +118,7 @@ export async function install(
   const known = data?.apps.find((a) => a.id === input);
   check(known || input.includes("/"), "Unknown app slug");
   const remote = remoteRef(known?.repo ?? input);
-  const id =
-    known?.id ??
-    basename(remote.repo)
-      .toLowerCase()
-      .replace(/[^a-z0-9-]/g, "-");
+  const id = known?.id ?? repoId(remote.repo);
   check(slug(id) && !remote.path, "Expected app slug or owner/repo[@ref]");
   check(!dock || process.platform === "darwin", "Dock launchers require macOS");
   check(

@@ -1,7 +1,9 @@
 ---
-name: publish-mod
+name: an-mod-publish
 description: Package and publish a source mod as a pinned Git reference. Use when someone wants to share an edit or release a new version of a mod.
 ---
+
+Example: `/an-mod-publish my-mod`
 
 Confirm the intended source checkout, base commit, changed files and destination. Keep unrelated edits, personal paths, credentials and generated evidence out of the package.
 

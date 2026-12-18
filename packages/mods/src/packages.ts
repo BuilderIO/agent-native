@@ -40,6 +40,7 @@ export interface Manifest {
   metadata: { intent: string; checks?: { file: string; includes: string }[] };
 }
 export interface Mod {
+  url?: string;
   proof?: import("./catalog.ts").Proof | undefined;
   manifest: Manifest;
   patch: string;
@@ -386,7 +387,7 @@ export function remoteMod(input: string) {
     }
   });
 }
-export function summary(mod: Omit<Mod, "repo"> & { url?: string }) {
+export function summary(mod: Omit<Mod, "repo">) {
   const { manifest, patch } = mod;
   const files: { file: string; added: number; removed: number }[] = [];
   for (const line of patch.split("\n")) {
