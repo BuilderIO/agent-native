@@ -35,8 +35,7 @@ export const meta: MetaFunction<typeof loader, { root: typeof rootLoader }> = ({
 }) => {
   if (!loaderData) return [{ name: "robots", content: "noindex" }];
   const { app } = loaderData;
-  const messages = matches.find((match) => match.id === "root")?.loaderData
-    ?.messages;
+  const messages = matches.at(0)?.loaderData.messages;
   const copy = (messages?.store as typeof enUS.store | undefined) ?? enUS.store;
   const { path, title, description, listed } = storeAppPage(app, copy);
   const tags = pageMeta(title, app.name, description);

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { isRedirectedDocsPath } from "../app/components/docs-slug-redirects";
+import { storeApps } from "../app/components/store-site/store-content";
 import {
   buildPrerenderPaths,
   isDynamicCommunityPath,
@@ -50,7 +51,10 @@ describe("buildPrerenderPaths", () => {
     expect(paths).toContain("/about/");
     expect(paths).toContain("/apps/calendar/");
     expect(paths).toContain("/apps/store/figcraft/");
-    expect(paths).not.toContain("/apps/store/readest/");
+    // oracle-change: Readest returned to the public catalog. Cover the whole current browse list.
+    expect(
+      paths.filter((path) => path.startsWith("/apps/store/")).sort(),
+    ).toEqual(storeApps.map((app) => "/apps/store/" + app.id + "/").sort());
     expect(paths.every((page) => !isRedirectedDocsPath(page))).toBe(true);
 
     expect(paths.filter((page) => page !== page.toLowerCase())).toEqual([]);

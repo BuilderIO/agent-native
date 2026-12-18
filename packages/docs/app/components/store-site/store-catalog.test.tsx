@@ -34,11 +34,12 @@ function loadApp(slug: string) {
 }
 
 it("publishes a matching app identity and Markdown link only for listed apps", () => {
+  const result = loadApp("figcraft");
+  if (!("app" in result)) throw new Error("Missing Store detail");
+  const { app } = result;
   function tags(slug: string) {
-    const result = loadApp(slug);
-    if (!("app" in result)) throw new Error("Missing Store detail");
     return meta({
-      loaderData: result,
+      loaderData: { app: { ...app, id: slug } },
       matches: [],
       params: { slug },
       location: {
@@ -50,7 +51,7 @@ it("publishes a matching app identity and Markdown link only for listed apps", (
       },
     });
   }
-  const listed = tags("figcraft");
+  const listed = tags(app.id);
   const url = "https://www.agent-native.com/apps/store/figcraft/";
   expect(listed).toContainEqual(
     expect.objectContaining({
@@ -71,7 +72,7 @@ it("publishes a matching app identity and Markdown link only for listed apps", (
       ]),
     }),
   });
-  const retired = tags("readest");
+  const retired = tags("retired-app");
   expect(retired).toContainEqual({ name: "robots", content: "noindex" });
   expect(retired).not.toContainEqual(
     expect.objectContaining({ type: "text/markdown" }),
