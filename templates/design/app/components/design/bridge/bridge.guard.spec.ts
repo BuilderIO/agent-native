@@ -646,6 +646,7 @@ const BRIDGE_SAFE_IMPORTS: Readonly<Record<string, readonly string[]>> = {
     "../../../../shared/source-equivalent-selector",
     "../../../../shared/svg-shape-offset",
     "../../../../shared/visual-layers",
+    "./preview-checks",
     "./data-bound-text",
   ],
   // The source-equivalent selector walker is shared with the parent canvas, which resolves

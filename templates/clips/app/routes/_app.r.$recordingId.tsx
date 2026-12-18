@@ -3214,6 +3214,7 @@ export default function RecordingPage() {
           />
           <div className="min-h-0 flex-1">
             <TranscriptPanel
+              playerRef={playerRef}
               // A file picked on one clip must not be confirmed onto the
               // next one this page shows.
               key={recording.id}

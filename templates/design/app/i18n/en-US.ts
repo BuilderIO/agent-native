@@ -2406,6 +2406,8 @@ export default {
     copyAgentPrompt: "Copy agent prompt",
   },
   layersPanel: {
+    stressText: "Stress text",
+    checkTapZones: "Check tap zones",
     title: "Layers",
     screens: "Frames",
     pages: "Pages",

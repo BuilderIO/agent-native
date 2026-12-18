@@ -2034,6 +2034,7 @@ export default function ShareRoute() {
                 accessToken={recording.mediaAccessToken ?? undefined}
               />
               <TranscriptPanel
+                playerRef={playerRef}
                 segments={transcriptSegments}
                 fullText={transcriptFullText}
                 durationMs={recording.durationMs}

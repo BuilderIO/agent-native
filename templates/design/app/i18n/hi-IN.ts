@@ -2446,6 +2446,8 @@ export default {
     copyAgentPrompt: "एजेंट प्रॉम्प्ट कॉपी करें",
   },
   layersPanel: {
+    stressText: "टेक्स्ट बढ़ाएँ",
+    checkTapZones: "टैप क्षेत्र जाँचें",
     title: "परतें",
     screens: "फ़्रेम",
     pages: "पेज",
