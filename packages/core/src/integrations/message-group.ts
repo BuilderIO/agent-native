@@ -26,9 +26,15 @@ function waitingGroupMembers(
   return pending.flatMap((row) => {
     if (row.id === task.id) return [];
     try {
-      const other = (JSON.parse(row.payload) as { incoming?: IncomingMessage })
-        .incoming;
-      return other &&
+      const { kind, incoming: other } = JSON.parse(row.payload) as {
+        kind?: unknown;
+        incoming?: IncomingMessage;
+      };
+      return kind === undefined &&
+        row.ownerEmail === task.ownerEmail &&
+        row.orgId === task.orgId &&
+        other &&
+        other.integrationScopeId === incoming.integrationScopeId &&
         other.platform === incoming.platform &&
         other.messageGroupId === incoming.messageGroupId
         ? [{ id: row.id, incoming: other }]
@@ -39,6 +45,8 @@ function waitingGroupMembers(
     }
   });
 }
+
+export class MessageGroupClaimLostError extends Error {}
 
 export class MessageGroupStateUnknownError extends Error {
   constructor(taskId: string, foldError: unknown, readError: unknown) {
@@ -111,10 +119,10 @@ export async function collectMessageGroup(
   const memberMessages = new Map(
     members.map((member) => [member.id, member.incoming]),
   );
-  const result: { merged?: IncomingMessage } = {};
+  const result: { merged?: IncomingMessage; payload?: string } = {};
   try {
     await absorbPendingTasksIntoTask(
-      task.id,
+      task,
       members.map((member) => member.id),
       (absorbedTaskIds) => {
         result.merged = mergeMessageGroup([
@@ -124,30 +132,31 @@ export async function collectMessageGroup(
             return message ? [message] : [];
           }),
         ]);
-        return payloadFor(result.merged);
+        delete result.merged.messageGroupId;
+        result.payload = payloadFor(result.merged);
+        return result.payload;
       },
     );
   } catch (err) {
-    const saved = await savedMergedMessage(task).catch((readError) => {
+    const current = await getPendingTask(task.id).catch((readError) => {
       throw new MessageGroupStateUnknownError(task.id, err, readError);
     });
-    if (!saved) throw err;
+    if (
+      current?.status !== "processing" ||
+      current.attempts !== task.attempts ||
+      (current.payload !== task.payload && current.payload !== result.payload)
+    ) {
+      throw new MessageGroupClaimLostError(
+        `Task ${task.id} is no longer processing this message group.`,
+        { cause: err },
+      );
+    }
+    if (!result.merged || current.payload !== result.payload) throw err;
     console.warn(
       `[integrations] Folding the message group into task ${task.id} reported an error after it was saved; answering with the saved group:`,
       err,
     );
-    return saved;
+    return result.merged;
   }
   return result.merged ?? null;
-}
-
-async function savedMergedMessage(
-  task: PendingTask,
-): Promise<IncomingMessage | null> {
-  const current = await getPendingTask(task.id);
-  if (!current || current.payload === task.payload) return null;
-  return (
-    (JSON.parse(current.payload) as { incoming?: IncomingMessage }).incoming ??
-    null
-  );
 }

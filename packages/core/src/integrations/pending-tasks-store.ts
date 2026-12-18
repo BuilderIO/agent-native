@@ -434,7 +434,7 @@ export async function listPendingTasksForThread(
  * their own turns. Returns the ids of the folded tasks.
  */
 export async function absorbPendingTasksIntoTask(
-  taskId: string,
+  task: Pick<PendingTask, "id" | "attempts" | "payload">,
   pendingTaskIds: readonly string[],
   payloadFor: (absorbedTaskIds: readonly string[]) => string,
 ): Promise<string[]> {
@@ -464,13 +464,13 @@ export async function absorbPendingTasksIntoTask(
     const { rows } = await tx.execute({
       sql: `UPDATE integration_pending_tasks
             SET payload = ?, updated_at = ?
-            WHERE id = ? AND status = 'processing'
+            WHERE id = ? AND status = 'processing' AND attempts = ? AND payload = ?
             RETURNING id`,
-      args: [payload, now, taskId],
+      args: [payload, now, task.id, task.attempts, task.payload],
     });
     if (rows.length === 0) {
       throw new Error(
-        `Task ${taskId} is no longer processing, so its queued messages stay queued.`,
+        `Task ${task.id} is no longer processing, so its queued messages stay queued.`,
       );
     }
     return absorbed;

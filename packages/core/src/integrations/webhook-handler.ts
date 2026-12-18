@@ -104,6 +104,7 @@ import {
 import { loadIntegrationMemoryPrompt } from "./integration-memory.js";
 import {
   collectMessageGroup,
+  MessageGroupClaimLostError,
   MessageGroupStateUnknownError,
 } from "./message-group.js";
 import {
@@ -247,6 +248,7 @@ export type ProcessIntegrationTaskResult =
   | { status: "completed" }
   | { status: "campaign-pending" | "campaign-active" }
   | { status: "campaign-failed" }
+  | { status: "superseded" }
   | {
       status: "delivery-pending";
       payload: IntegrationResponseDeliveryTaskPayload;
@@ -583,6 +585,9 @@ export async function processIntegrationTask(
       options.adapter,
       (incoming) => JSON.stringify({ ...parsed, incoming }),
     ).catch((err) => {
+      if (err instanceof MessageGroupClaimLostError) {
+        return "superseded" as const;
+      }
       if (err instanceof MessageGroupStateUnknownError) throw err;
       console.error(
         `[integrations] Could not fold the message group into task ${task.id}; its other updates keep their own turns:`,
@@ -590,6 +595,7 @@ export async function processIntegrationTask(
       );
       return null;
     });
+    if (merged === "superseded") return { status: "superseded" };
     if (merged) parsed.incoming = merged;
     await recordInboundIntegrationAudit(task, parsed.incoming);
   }

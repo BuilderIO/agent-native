@@ -52,7 +52,7 @@ const listPendingTasksForThreadMock = vi.hoisted(() =>
 const absorbPendingTasksIntoTaskMock = vi.hoisted(() =>
   vi.fn(
     async (
-      _taskId: string,
+      _task: PendingTask,
       pendingTaskIds: readonly string[],
       payloadFor: (absorbedTaskIds: readonly string[]) => string,
     ) => {
@@ -4433,7 +4433,7 @@ describe("integration webhook handler engine resolution", () => {
 
     const [foldedInto, folded, payloadFor] =
       absorbPendingTasksIntoTaskMock.mock.calls[0];
-    expect(foldedInto).toBe("album-1");
+    expect(foldedInto.id).toBe("album-1");
     expect(folded).toEqual(["album-2", "album-3"]);
     expect(runAgentLoopMock).toHaveBeenCalledTimes(1);
     const text =
@@ -4491,6 +4491,11 @@ describe("integration webhook handler engine resolution", () => {
       }),
     ];
     listPendingTasksForThreadMock.mockImplementation(async () => queued);
+    const leader = pendingTask({
+      id: "album-1",
+      payload: JSON.stringify({ incoming: await albumPhoto(10) }),
+    });
+    getPendingTaskMock.mockResolvedValueOnce(leader);
     absorbPendingTasksIntoTaskMock.mockRejectedValueOnce(
       new Error("database unavailable"),
     );
@@ -4501,20 +4506,14 @@ describe("integration webhook handler engine resolution", () => {
     };
 
     try {
-      await processIntegrationTask(
-        pendingTask({
-          id: "album-1",
-          payload: JSON.stringify({ incoming: await albumPhoto(10) }),
-        }),
-        {
-          adapter,
-          systemPrompt: "system",
-          actions: {},
-          model: "claude-sonnet-4-6",
-          apiKey: "",
-          ownerEmail: "dispatch+qa@integration.local",
-        },
-      );
+      await processIntegrationTask(leader, {
+        adapter,
+        systemPrompt: "system",
+        actions: {},
+        model: "claude-sonnet-4-6",
+        apiKey: "",
+        ownerEmail: "dispatch+qa@integration.local",
+      });
       expect(errorSpy).toHaveBeenCalledWith(
         expect.stringContaining("its other updates keep their own turns"),
         expect.objectContaining({ message: "database unavailable" }),
@@ -4594,6 +4593,49 @@ describe("integration webhook handler engine resolution", () => {
 
     expect(runAgentLoopMock).not.toHaveBeenCalled();
   });
+  it("stops a stale worker when the album task has become a delivery", async () => {
+    const { processIntegrationTask } = await import("./webhook-handler.js");
+    const { telegramAdapter } = await import("./adapters/telegram.js");
+    const incoming = {
+      platform: "telegram",
+      messageGroupId: "13579",
+      text: "receipts",
+      platformContext: { messageId: 10 },
+    };
+    const leader = pendingTask({ payload: JSON.stringify({ incoming }) });
+    listPendingTasksForThreadMock.mockResolvedValue([
+      pendingTask({
+        id: "album-2",
+        status: "pending",
+        payload: JSON.stringify({
+          incoming: { ...incoming, platformContext: { messageId: 11 } },
+        }),
+      }),
+    ]);
+    absorbPendingTasksIntoTaskMock.mockRejectedValueOnce(new Error("lost"));
+    getPendingTaskMock.mockResolvedValueOnce({
+      ...leader,
+      payload: JSON.stringify({ kind: "response-delivery", incoming }),
+    });
+    try {
+      const result = await processIntegrationTask(leader, {
+        adapter: {
+          ...createAdapter(),
+          mergeMessageGroup: telegramAdapter().mergeMessageGroup,
+        },
+        systemPrompt: "system",
+        actions: {},
+        model: "claude-sonnet-4-6",
+        apiKey: "",
+        ownerEmail: leader.ownerEmail,
+      });
+      expect(result.status).toBe("superseded");
+      expect(runAgentLoopMock).not.toHaveBeenCalled();
+    } finally {
+      listPendingTasksForThreadMock.mockResolvedValue([]);
+    }
+  });
+
   it("saves a photo sent without a caption to history as its file line, not an empty message", async () => {
     const { processIntegrationTask } = await import("./webhook-handler.js");
     const { telegramAdapter } = await import("./adapters/telegram.js");
@@ -4630,7 +4672,7 @@ describe("integration webhook handler engine resolution", () => {
     );
     expect(userTurn.content[0].text).toBe("[file] example-photo (image/jpeg)");
   });
-  it("saves an approval turn to history with its own text, not the context files its saved request carries", async () => {
+  it("saves a previously queued approval without its request's context files", async () => {
     const { processIntegrationTask } = await import("./webhook-handler.js");
     const approvalText =
       "The requester approved the pending action. Continue the task.";
@@ -4646,7 +4688,7 @@ describe("integration webhook handler engine resolution", () => {
 
     await processIntegrationTask(
       pendingTask({
-        payload: JSON.stringify({ incoming, userHistoryText: approvalText }),
+        payload: JSON.stringify({ incoming }),
       }),
       {
         adapter: createAdapter(),
