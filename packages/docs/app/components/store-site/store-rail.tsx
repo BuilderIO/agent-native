@@ -17,9 +17,11 @@ function compactRows(count: number) {
 export function Rail({
   children,
   compact = false,
+  featured = false,
 }: {
   children: ReactNode;
   compact?: boolean;
+  featured?: boolean;
 }) {
   const t = useT();
   const rail = useRef<HTMLUListElement>(null);
@@ -62,7 +64,7 @@ export function Rail({
     <div className="relative min-w-0">
       <ul
         ref={rail}
-        className={`m-0 grid grid-flow-col auto-cols-[100%] sm:auto-cols-[calc((100%-1rem)/2)] list-none snap-x snap-mandatory gap-x-4 overflow-x-auto overscroll-x-contain p-0 py-1 motion-safe:scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${layout}`}
+        className={`m-0 grid grid-flow-col auto-cols-[100%] ${featured ? "" : "sm:auto-cols-[calc((100%-1rem)/2)]"} list-none snap-x snap-mandatory gap-x-4 overflow-x-auto overscroll-x-contain p-0 py-1 motion-safe:scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${layout}`}
       >
         {/* Snap targets belong to slots. Otherwise the browser follows the
             first server-rendered item when the visit order takes over. */}

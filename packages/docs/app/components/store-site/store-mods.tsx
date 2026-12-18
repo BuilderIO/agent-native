@@ -1,7 +1,20 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { IconArrowRight, IconChevronDown } from "@tabler/icons-react";
+import {
+  Command,
+  CommandInput,
+  CommandEmpty,
+  CommandItem,
+  CommandList,
+} from "@agent-native/toolkit/ui/command";
+import {
+  IconArrowRight,
+  IconChevronDown,
+  IconCheck,
+} from "@tabler/icons-react";
+import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
 
+import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { apps, canPromote } from "./store-content";
 import { ModCloseUp } from "./store-mod-detail";
 import { modArtwork, modDetail } from "./store-mod-details";
@@ -20,7 +33,7 @@ import {
 import { modHref, modsHub } from "./store-pages";
 import { themedTiles, tint, type TileTheme } from "./store-palettes";
 import { Rail } from "./store-rail";
-import { useModSearch } from "./store-search";
+import { matchesSearch, useModSearch } from "./store-search";
 import { useModShelf } from "./store-shelf";
 import { useStorePath } from "./store-site-flag";
 import { AppIcon, FeatureCard, promoGrid, rowGrid } from "./store-tiles";
@@ -181,7 +194,89 @@ const showcase: Mod[] = showcasePairs.flat().map((id) => {
   return mod;
 });
 
-// Store Mods tab: every real mod, filtered by app with the All apps dropdown.
+function ModAppFilter({
+  appId,
+  onSelect,
+}: {
+  appId: ModAppId | "all";
+  onSelect: (id: string) => void;
+}) {
+  const t = useT();
+  const allApps = t("store.all");
+  const search = t("store.search");
+  const appName = useAppName();
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const label = appId === "all" ? allApps : appName(appId);
+  const options = [
+    { id: "all", name: allApps },
+    ...modAppIds.map((id) => ({ id, name: appName(id) })),
+  ];
+  function changeOpen(value: boolean) {
+    setOpen(value);
+    if (!value) setQuery("");
+  }
+  return (
+    <Popover open={open} onOpenChange={changeOpen}>
+      <PopoverTrigger
+        aria-label={label + " · " + search}
+        className="inline-flex min-w-0 max-w-full cursor-pointer items-center gap-2 rounded-full border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] px-3.5 py-1.5 text-sm font-medium text-[var(--b-text-primary)] max-sm:min-h-11"
+      >
+        <span className="truncate">{label}</span>
+        <IconChevronDown
+          size={16}
+          aria-hidden
+          className="shrink-0 text-[var(--b-text-secondary)]"
+        />
+      </PopoverTrigger>
+      <PopoverContent
+        aria-label={search}
+        align="end"
+        collisionPadding={12}
+        className="builder-brand-tokens w-64 max-w-[calc(100vw-24px)] border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] p-0"
+      >
+        <Command
+          label={search}
+          loop
+          defaultValue={appId}
+          className="bg-[var(--b-bg-page)] text-[var(--b-text-primary)]"
+          filter={(value, search, keywords) =>
+            matchesSearch(search, [value, ...(keywords ?? [])]) ? 1 : 0
+          }
+        >
+          <CommandInput
+            autoFocus
+            placeholder={search}
+            value={query}
+            onValueChange={setQuery}
+            className="min-w-0 border-0 max-sm:text-base"
+          />
+          <CommandList className="max-h-[min(16rem,40dvh,calc(var(--radix-popover-content-available-height)-3rem))] overscroll-contain p-1">
+            <CommandEmpty className="break-words p-3 text-sm">
+              {t("search.noResults", { query })}
+            </CommandEmpty>
+            {options.map(({ id, name }) => (
+              <CommandItem
+                key={id}
+                value={id}
+                keywords={[name]}
+                onSelect={() => {
+                  changeOpen(false);
+                  onSelect(id);
+                }}
+                className="flex min-h-9 cursor-pointer items-center justify-between gap-2 px-3 text-sm data-[selected=true]:bg-[color-mix(in_srgb,currentColor_10%,transparent)] data-[selected=true]:text-[var(--b-text-primary)] max-sm:min-h-11"
+              >
+                {name}
+                {appId === id && <IconCheck aria-hidden size={16} />}
+              </CommandItem>
+            ))}
+          </CommandList>
+        </Command>
+      </PopoverContent>
+    </Popover>
+  );
+}
+
 export function ModsBrowser({
   previous,
   term,
@@ -246,26 +341,7 @@ export function ModsBrowser({
         <h2 className="m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]">
           {t("store.modsShelf")}
         </h2>
-        <span className="relative inline-flex min-w-0 max-w-full">
-          <select
-            aria-label={copy.filterByApp}
-            value={appId}
-            onChange={(event) => setAppId(event.target.value)}
-            className="max-w-full cursor-pointer appearance-none rounded-full border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] py-1.5 pr-9 pl-3.5 text-sm font-medium text-[var(--b-text-primary)]"
-          >
-            <option value="all">{copy.allApps}</option>
-            {modAppIds.map((id) => (
-              <option key={id} value={id}>
-                {appName(id)}
-              </option>
-            ))}
-          </select>
-          <IconChevronDown
-            size={16}
-            aria-hidden
-            className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-[var(--b-text-secondary)]"
-          />
-        </span>
+        <ModAppFilter appId={appId} onSelect={setAppId} />
       </div>
       {selected && (
         <article className="grid gap-6 rounded-2xl border border-solid border-[var(--b-border-default)] p-5 md:grid-cols-2">
