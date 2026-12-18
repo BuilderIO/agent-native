@@ -1491,19 +1491,21 @@ esac
         },
       );
       assert.equal(result.status, status, result.stdout + result.stderr);
-      assert.deepEqual(
-        readFileSync(path.join(dir, "calls"), "utf8")
-          .trim()
-          .split("\n")
-          .map((line) => line.trim()),
-        [
-          `@agent-native/mods ${version}`,
-          "fetch",
-          ...(status === 0
-            ? [`an-mod ${version} ${version}`, `an-mods ${version} ${version}`]
-            : []),
-        ],
-      );
+      const calls = readFileSync(path.join(dir, "calls"), "utf8")
+        .trim()
+        .split("\n")
+        .map((line) => line.trim());
+      assert.equal(calls.shift(), `@agent-native/mods ${version}`);
+      assert.equal(calls.shift(), "fetch");
+      // A failed fetch can retry at the deadline. Neither alias may publish.
+      if (status !== 0) {
+        assert.ok(calls.every((call) => call === "fetch"));
+      } else {
+        assert.deepEqual(calls, [
+          `an-mod ${version} ${version}`,
+          `an-mods ${version} ${version}`,
+        ]);
+      }
     }
   });
 
