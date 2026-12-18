@@ -43,10 +43,15 @@ import {
   type DocsLocale,
 } from "./components/docs-locale";
 import { isRedirectedDocsPath } from "./components/docs-slug-redirects";
-import { buildStorePages } from "./components/store-site/store-pages";
+import {
+  appsMarkdown,
+  buildStorePages,
+  buildModPages,
+} from "./components/store-site/store-pages";
 import enUS from "./i18n/en-US";
 import { LEGAL_POLICY_METADATA } from "./legal-policy-list";
 import { buildAlternativesPages } from "./lib/alternatives-pages.server";
+import { storeMessages } from "./lib/store-messages.server";
 
 export const SITE_URL = "https://www.agent-native.com";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -90,6 +95,21 @@ function siteGeneratorOptions(rootDir: string): AgentWebVitePluginOptions {
       "Open source framework for building apps where AI agents and UI share one state model.",
     pages: () => buildAgentWebPages(rootDir),
     sitemapGroup: sitemapGroupForPage,
+    llmsTxtPages(pages) {
+      const directories = ["/apps/", "/apps/alternatives/", "/apps/mods/"];
+      return pages
+        .filter((page) => !docsLocaleFromSegment(page.path.split("/")[1]))
+        .map(({ path, title, description }) => ({
+          path,
+          title,
+          ...(description ? { description } : {}),
+        }))
+        .sort(
+          (a, b) =>
+            Number(directories.includes(b.path)) -
+            Number(directories.includes(a.path)),
+        );
+    },
     whenToUse: [
       ...(VITE_STORE_SITE === "false"
         ? []
@@ -619,7 +639,10 @@ ${enUS.store.title} ${enUS.store.tagline}
       path: sitePathForLocale("/apps"),
       title: "Agent-Native Apps",
       description: enUS.store.tagline,
-      markdown: `# Agent-Native Apps\n\n${enUS.store.tagline}\n`,
+      markdown:
+        VITE_STORE_SITE === "false"
+          ? `# Agent-Native Apps\n\n${enUS.store.tagline}\n`
+          : appsMarkdown(),
       lastmod: gitLastmod(
         path.resolve(rootDir, "app/components/store-site/store-content.ts"),
       ),
@@ -647,6 +670,11 @@ ${enUS.store.title} ${enUS.store.tagline}
     ...docsPages,
     ...localizedDocsPages,
     ...buildStorePages(VITE_STORE_SITE),
+    ...(VITE_STORE_SITE === "false"
+      ? []
+      : DOCS_LOCALES.filter((locale) => locale !== DEFAULT_LOCALE).flatMap(
+          (locale) => buildModPages(locale, storeMessages[locale]),
+        )),
     ...templatePages,
     ...communityPages,
   ]);

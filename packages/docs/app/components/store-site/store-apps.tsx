@@ -2,9 +2,6 @@ import { useT } from "@agent-native/core/client/i18n";
 import {
   IconArrowLeft,
   IconArrowUpRight,
-  IconCheck,
-  IconBrandAppleFilled,
-  IconTerminal2,
   IconSearch,
 } from "@tabler/icons-react";
 import { useState } from "react";
@@ -12,11 +9,14 @@ import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
 
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import {
+  alternativesForApp,
+  alternativesPath,
+} from "./store-alternatives-data";
+import {
   type App,
   appGroups,
   highlights,
   mixApps,
-  isLinuxOnly,
   appsTabPicks,
   featuredApps,
   firstPartyNames,
@@ -29,8 +29,9 @@ import {
 import { useListingCopy } from "./store-listing-copy";
 import { ModRail, ModRows, ModsBrowser, StoreMods } from "./store-mods";
 import { featuredMods, mods, modAppIds } from "./store-mods-data";
-import { OpenInApp } from "./store-open";
+import { StoreActions } from "./store-open";
 import { Rail } from "./store-rail";
+import { matchesSearch, useModSearch } from "./store-search";
 import { useStorePath } from "./store-site-flag";
 import snapshot from "./store-stars.json";
 import { AppIcon, AppRow, PromoTile, Shelf, tint } from "./store-tiles";
@@ -55,11 +56,11 @@ function count(app: App) {
     ] ?? 0
   );
 }
-function PromoRow({ list }: { list: App[] }) {
+function PromoRow({ list, hero }: { list: App[]; hero?: boolean }) {
   return (
     <Rail>
-      {list.map((app) => (
-        <PromoTile key={app.id} app={app} />
+      {list.map((app, index) => (
+        <PromoTile key={app.id} app={app} eager={!!hero && index < 2} />
       ))}
     </Rail>
   );
@@ -115,19 +116,41 @@ export function StoreApps() {
       ? appGroups.find((group) => group.id === params.get("category"))
       : undefined;
   const term = query.trim().toLowerCase();
-  const results = (category ? appsInGroup(category.id) : storeApps)
-    .filter((app) =>
-      [
-        app.name,
-        t(`store.summaries.${app.id}`),
-        app.category,
-        t(`store.${groupForApp(app)}`),
-      ]
-        .join(" ")
-        .toLowerCase()
-        .includes(term),
+  const matchesMod = useModSearch(term);
+  const catalog = category ? appsInGroup(category.id) : storeApps;
+  const named = term
+    ? catalog.filter((app) => {
+        const name = app.name.toLowerCase();
+        return name === term || name.startsWith(term + " ");
+      })
+    : [];
+  const candidates = named.length ? named : catalog;
+  const matchingMods =
+    term && tab !== "mods"
+      ? mods.filter(
+          (mod) =>
+            candidates.some((app) => app.id === mod.app) && matchesMod(mod),
+        )
+      : [];
+  const results = candidates
+    .filter(
+      (app) =>
+        !term ||
+        matchesSearch(term, [
+          app.name,
+          app.id,
+          t(`store.summaries.${app.id}`),
+          app.category,
+          t(`store.${groupForApp(app)}`),
+          ...alternativesForApp(app.id).map(({ name }) => name),
+        ]) ||
+        matchingMods.some((mod) => mod.app === app.id),
     )
-    .sort((a, b) => a.name.localeCompare(b.name));
+    .sort(
+      (a, b) =>
+        Number(b.name.toLowerCase() === term) -
+          Number(a.name.toLowerCase() === term) || a.name.localeCompare(b.name),
+    );
   const labels: Record<Tab, string> = {
     discover: t("store.discover"),
     apps: t("store.apps"),
@@ -161,8 +184,16 @@ export function StoreApps() {
                 {tab === "mods" ? t("guides.mods") : t("store.storeName")}
               </h1>
               <p className={muted}>
-                {tab === "mods" ? t("store.installBody") : t("store.intro")}
+                {tab === "mods" ? t("store.modsDescription") : t("store.intro")}
               </p>
+              {tab !== "mods" && (
+                <Link
+                  className="inline-block mt-2 text-sm underline underline-offset-4"
+                  to={storePath(alternativesPath)}
+                >
+                  {t("alternatives.hub")}
+                </Link>
+              )}
             </div>
             <div className="flex max-w-full flex-wrap items-center gap-3">
               <label className="flex w-full items-center gap-3 rounded-lg border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] px-4 py-3 focus-within:ring-2 sm:w-[320px]">
@@ -181,17 +212,17 @@ export function StoreApps() {
                 />
               </label>
               {selected ? (
-                "openApp" in selected ? (
-                  <OpenInApp type="app" id={selected.app} />
-                ) : (
-                  <OpenInApp type="mod" id={selected.id} />
-                )
+                <StoreActions type="mod" id={selected.id} />
               ) : tab === "mods" ? (
-                <OpenInApp type="mods" app={modApp} query={query} />
+                <StoreActions type="mods" app={modApp} query={query} />
               ) : tab === "discover" && !term ? (
-                <OpenInApp type="discover" />
+                <StoreActions type="discover" />
               ) : (
-                <OpenInApp type="apps" category={category?.id} query={query} />
+                <StoreActions
+                  type="apps"
+                  category={category?.id}
+                  query={query}
+                />
               )}
             </div>
           </div>
@@ -234,7 +265,14 @@ export function StoreApps() {
                   {t("store.results") + " · " + results.length}
                 </h2>
                 {results.length ? (
-                  <AppRows list={results} />
+                  <>
+                    <AppRows list={results} />
+                    {matchingMods.length > 0 && (
+                      <Shelf title={t("guides.mods")}>
+                        <ModRows list={matchingMods} />
+                      </Shelf>
+                    )}
+                  </>
                 ) : (
                   <button
                     className="cursor-pointer self-start bg-transparent underline"
@@ -255,6 +293,7 @@ export function StoreApps() {
                 {!category && (
                   <PromoRow
                     key={tab}
+                    hero
                     list={tab === "apps" ? appsTabPicks : featuredApps}
                   />
                 )}
@@ -372,9 +411,6 @@ export function AppDetail({ app }: { app: App }) {
   const t = useT();
   const shots = appScreenshots(app);
   const listing = useListingCopy(app.id);
-  const PlatformIcon = isLinuxOnly(app.id)
-    ? IconTerminal2
-    : IconBrandAppleFilled;
   const canOpenInDesktop = storeApps.some((entry) => entry.id === app.id);
   const template = app.url.startsWith("/") ? storePath(app.url) : undefined;
   const legacyUrl = !canOpenInDesktop && !template && app.url;
@@ -416,20 +452,7 @@ export function AppDetail({ app }: { app: App }) {
           )}
           {(canOpenInDesktop || template || legacyUrl) && (
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-              {canOpenInDesktop && (
-                <>
-                  <OpenInApp type="app" id={app.id} />
-                  <Link
-                    className="inline-flex items-center gap-2 text-sm font-medium hover:underline"
-                    to={storePath("/download")}
-                  >
-                    <PlatformIcon size={16} aria-hidden="true" />
-                    {isLinuxOnly(app.id)
-                      ? t("downloadPage.platforms.linux.primary")
-                      : t("store.download")}
-                  </Link>
-                </>
-              )}
+              {canOpenInDesktop && <StoreActions type="app" id={app.id} />}
               {legacyUrl && (
                 <a className="text-sm hover:underline" href={legacyUrl}>
                   {t("store.open", { app: app.name })}
@@ -455,7 +478,7 @@ export function AppDetail({ app }: { app: App }) {
                   className={`flex items-center justify-center rounded-2xl bg-linear-to-br p-4 sm:p-8 ${tint(storeApps.findIndex((entry) => entry.id === app.id) + index)}`}
                 >
                   <img
-                    loading="lazy"
+                    loading={index === 0 ? "eager" : "lazy"}
                     decoding="async"
                     src={shot.src}
                     width={shot.width}
@@ -475,17 +498,21 @@ export function AppDetail({ app }: { app: App }) {
           {listing && listing.features.length > 0 && (
             <ul className="m-0 grid list-none gap-x-8 gap-y-3 p-0 text-[15px] leading-snug sm:grid-cols-2">
               {listing.features.map((feature) => (
-                <li key={feature} className="flex items-start gap-2.5">
-                  <IconCheck
-                    size={18}
-                    className="mt-px shrink-0 text-[var(--b-text-secondary)]"
-                    aria-hidden="true"
-                  />
+                <li key={feature} className="list-disc ms-4">
                   {feature}
                 </li>
               ))}
             </ul>
           )}
+          {alternativesForApp(app.id).map((guide) => (
+            <Link
+              className="text-sm font-medium underline underline-offset-4"
+              key={guide.slug}
+              to={storePath(guide.path)}
+            >
+              {t("alternatives.title", { product: guide.name })}
+            </Link>
+          ))}
           <StoreMods appId={app.id} />
           <h2 className={title}>{t("store.explore")}</h2>
           <PromoRow list={relatedApps(app)} />

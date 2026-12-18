@@ -92,10 +92,25 @@ it("finds the four public Agent-Native apps in Store search", () => {
       (link) => link.pathname,
     ).sort((a, b) => a.localeCompare(b));
   }
-  // oracle-change: tab navigation now uses anchors. Count template links separately.
+  // oracle-change: Search now includes mod results alongside the template links.
+  const selections = Array.from(
+    container.querySelectorAll<HTMLAnchorElement>("a[href]"),
+  ).filter((link) => new URL(link.href).searchParams.has("mod"));
+  expect(selections.length).toBeGreaterThan(0);
+  for (const link of selections) {
+    const id = new URL(link.href).searchParams.get("mod");
+    expect(["calendar", "clips", "design", "mail"]).toContain(
+      mods.find((mod) => mod.id === id)?.app,
+    );
+  }
   expect(
     paths('a[href^="/apps/"]:not([href^="/apps/store/"]):not([role="tab"])'),
-  ).toEqual(["/apps/clips/", "/apps/design/"]);
+  ).toEqual([
+    ...selections.map((link) => link.pathname),
+    "/apps/alternatives/",
+    "/apps/clips/",
+    "/apps/design/",
+  ]);
   expect(paths("[data-app-rows] a")).toEqual([
     "/apps/store/calendar/",
     "/apps/store/clips/",
@@ -120,7 +135,9 @@ it.each(["mail", "calendar"])(
         .getAttribute("href"),
     ).toBe("agentnative-app://store/app/" + slug);
     expect(
-      screen.getByRole("link", { name: "store.download" }).getAttribute("href"),
+      screen
+        .getByRole("link", { name: "header.download" })
+        .getAttribute("href"),
     ).toBe("/download/");
     expect(screen.queryByRole("link", { name: "store.source" })).toBeNull();
     expect(screen.queryByRole("link", { name: "store.view" })).toBeNull();
@@ -145,7 +162,9 @@ it.each([
   expect(storeAppsMeta("?" + query)).toEqual(STORE_META.apps);
   expect((screen.getByRole("combobox") as HTMLSelectElement).value).toBe("all");
   expect(
-    screen.getByRole("link", { name: "store.openInApp" }).getAttribute("href"),
+    screen
+      .getByRole("link", { name: "store.openInAgentNative" })
+      .getAttribute("href"),
   ).toBe("agentnative-app://store/?tab=mods");
   expect(container.querySelector('[href*="mod=' + mod + '"]')).toBeNull();
   expect(
@@ -168,7 +187,9 @@ it("links to the Mods catalog and renders every mod on the hub", () => {
     "guides.mods",
   );
   expect(
-    screen.getByRole("link", { name: "store.openInApp" }).getAttribute("href"),
+    screen
+      .getByRole("link", { name: "store.openInAgentNative" })
+      .getAttribute("href"),
   ).toBe("agentnative-app://store/?tab=mods");
   // Compare the DOM attributes directly. The selector engine missed links containing &.
   const links = screen.getAllByRole("link");
@@ -189,11 +210,22 @@ it("only advertises the unfiltered English mod mirror and excludes filter text",
   expect(storeHubMeta("", true)).toContainEqual(mirror);
   const french = storeHubMeta("", true, "fr-fr", frFR);
   expect(french).not.toContainEqual(mirror);
+  expect(french).toContainEqual({ name: "robots", content: "noindex" });
+  expect(storeHubMeta("", false, "fr-fr", frFR)).toContainEqual({
+    name: "robots",
+    content: "noindex",
+  });
+  expect(storeHubMeta("", false)).toContainEqual(
+    expect.objectContaining({
+      type: "text/markdown",
+      href: "https://www.agent-native.com/apps.md",
+    }),
+  );
   expect(french).toContainEqual({
     property: "og:description",
-    content: frFR.store.installBody,
+    content: frFR.store.modsDescription,
   });
-  for (const key of ["app", "mod", "category", "q"]) {
+  for (const key of ["app", "mod", "category", "q", "tab"]) {
     const tags = storeHubMeta("?" + key + "=private-text", true);
     expect(tags).toContainEqual({ name: "robots", content: "noindex" });
     expect(tags).not.toContainEqual(mirror);
@@ -219,4 +251,51 @@ it("consolidates the old Mods tab without losing an app, query or selection", ()
   for (const filter of ["mod=simple-sidebar", "mod=unknown"]) {
     expect(share("/apps/?tab=mods&" + filter)).toBeUndefined();
   }
+});
+
+it.each([
+  ["Excel", "gridcraft", "univer-unpivot-columns"],
+  [
+    "Figma simulate colorblindness",
+    "figcraft",
+    "figcraft-simulate-colorblindness",
+  ],
+  [
+    "Figma simulate colorblindness",
+    "openpencil",
+    "openpencil-simulate-colorblindness",
+  ],
+  ["delete blank pages", "pdfcraft", "pdfcraft-find-blanks"],
+  ["unpivot", "univer", "univer-unpivot-columns"],
+])("finds %s in Apps and Mods for %s", (query, app, id) => {
+  const q = "&q=" + encodeURIComponent(query);
+  const view = openStore("tab=apps" + q);
+  expect(
+    view.container.querySelector(`a[href="/apps/store/${app}/"]`),
+  ).toBeTruthy();
+  expect(
+    view.container.querySelector(`a[href="/apps/mods/${id}/"]`),
+  ).toBeTruthy();
+  view.unmount();
+  const hub = openStore("tab=mods" + q);
+  expect(
+    hub.container.querySelector(`a[href="/apps/mods/${id}/"]`),
+  ).toBeTruthy();
+});
+
+it("leaves unmatched searches empty", () => {
+  const { container } = openStore("tab=apps&q=qxqzv92");
+  expect(container.querySelector("[data-app-rows]")).toBeNull();
+  expect(
+    container.querySelector('a[href^="/apps/mods/"]:not([role="tab"])'),
+  ).toBeNull();
+});
+
+it("serves English Store metadata when the root loader omits its inline catalog", () => {
+  expect(storeHubMeta("", false, undefined, null)).toEqual(
+    storeHubMeta("", false),
+  );
+  expect(
+    storeHubMeta("?tab=apps&q=Excel", false, undefined, null),
+  ).toContainEqual({ name: "robots", content: "noindex" });
 });

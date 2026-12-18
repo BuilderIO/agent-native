@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 
+import { DOCS_LOCALES, sitePathForLocale } from "../app/components/docs-locale";
 import { isRedirectedDocsPath } from "../app/components/docs-slug-redirects";
 import { storeApps } from "../app/components/store-site/store-content";
 import { isModIndexable } from "../app/components/store-site/store-mod-details";
 import { mods } from "../app/components/store-site/store-mods-data";
+import enUS from "../app/i18n/en-US";
 import {
   buildPrerenderPaths,
   isRequestRenderedAppPath,
@@ -71,6 +73,19 @@ describe("buildPrerenderPaths", () => {
         .map((mod) => "/apps/mods/" + mod.id + "/")
         .sort(),
     );
+  });
+
+  it("prerenders every translated workflow without freezing the filtered hub", () => {
+    const rendered = new Set(paths);
+    for (const locale of DOCS_LOCALES) {
+      expect(rendered.has(sitePathForLocale("/apps/mods/", locale))).toBe(
+        false,
+      );
+      for (const id of Object.keys(enUS.store.modGuides)) {
+        const path = sitePathForLocale("/apps/mods/" + id + "/", locale);
+        expect(rendered).toContain(path);
+      }
+    }
   });
 
   it("keeps query-sensitive Getting Started roots on the SSR path", () => {

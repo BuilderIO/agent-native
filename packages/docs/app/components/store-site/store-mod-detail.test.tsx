@@ -51,14 +51,40 @@ it.each(mods.filter(hasModDetail))(
     ).toBeTruthy();
     expect(
       screen
-        .getByRole("link", { name: "store.openInApp" })
+        .getByRole("link", { name: "store.openInAgentNative" })
         .getAttribute("href"),
-    ).toBe("agentnative-app://store/mod/" + mod.id);
+    ).toBe(
+      "openApp" in mod
+        ? "agentnative-app://store/app/" + mod.app
+        : "agentnative-app://store/mod/" + mod.id,
+    );
     expect(!!screen.queryByText("store.modDetail.narrationExample")).toBe(
       mod.id === "hyperframes-linked-narration",
     );
   },
 );
+
+it.each([
+  ["figcraft-compare-gaps", "openpencil-spacing-guides"],
+  ["figcraft-merge-shades", "openpencil-merge-shades"],
+  ["figcraft-simulate-colorblindness", "openpencil-simulate-colorblindness"],
+  ["figcraft-stress-test-text", "openpencil-stress-test-text"],
+])("links %s and %s in both directions", (first, second) => {
+  for (const [from, to] of [
+    [first, second],
+    [second, first],
+  ] as const) {
+    const view = render(
+      <MemoryRouter>
+        <StoreModDetail mod={findMod(from)} />
+      </MemoryRouter>,
+    );
+    expect(
+      view.container.querySelector(`a[href="/apps/mods/${to}/"]`),
+    ).toBeTruthy();
+    view.unmount();
+  }
+});
 
 it("compares the selected mod and hands its public ID to Desktop", () => {
   const mod = findMod("figcraft-classic-tools");
@@ -75,7 +101,9 @@ it("compares the selected mod and hands its public ID to Desktop", () => {
     "Classic UI",
   );
   expect(
-    screen.getByRole("link", { name: "store.openInApp" }).getAttribute("href"),
+    screen
+      .getByRole("link", { name: "store.openInAgentNative" })
+      .getAttribute("href"),
   ).toBe("agentnative-app://store/mod/figcraft-classic-tools");
   expect(screen.getByText(/View → Panels/)).toBeTruthy();
   const shots = () =>
@@ -103,7 +131,7 @@ it("compares the selected mod and hands its public ID to Desktop", () => {
   expect(shots()).toEqual(afterShots);
 });
 
-it("keeps unillustrated listings and single-theme captures out of search", () => {
+it("keeps unillustrated listings and incomplete comparisons out of search", () => {
   const iconOnly = findMod("appflowy-assistant");
   expect(hasModDetail(iconOnly)).toBe(false);
   const illustrated = mods.filter(hasModDetail);
@@ -117,13 +145,21 @@ it("keeps unillustrated listings and single-theme captures out of search", () =>
   for (const mod of illustrated) {
     const detail = modDetail(mod);
     if (!detail) throw new Error(`Missing detail for ${mod.id}`);
-    const images = [detail.before, detail.screenshot];
-    if (detail.otherTheme)
-      images.push(detail.otherTheme.before, detail.otherTheme.screenshot);
+    const images = [detail.screenshot];
+    if ("id" in detail) {
+      if (detail.before) images.push(detail.before.screenshot);
+    } else {
+      images.push(detail.before);
+      if (detail.otherTheme)
+        images.push(detail.otherTheme.before, detail.otherTheme.screenshot);
+    }
+    expect(detail.workflow.length).toBeGreaterThan(0);
+    expect("id" in detail ? detail.alt : detail.before).toBeTruthy();
     expect(new Set(images).size).toBe(images.length);
     expect(missingFiles(images)).toEqual([]);
     expect(isModIndexable(mod)).toBe(
-      !!detail.verifiedInApp && images.length === 4,
+      // oracle-change: A verified pair suffices. Every optional theme still needs distinct files.
+      images.length === 1 || (!!detail.verifiedInApp && images.length >= 2),
     );
   }
   expect(isModIndexable(findMod("hyperframes-linked-narration"))).toBe(false);
@@ -194,5 +230,34 @@ it("frames feature close-ups within the original Store captures", () => {
       expect(x + focus.width).toBeLessThanOrEqual(width);
       expect(y + focus.height).toBeLessThanOrEqual(height);
     }
+  }
+});
+
+it.each([
+  "figcraft-simulate-colorblindness",
+  "openpencil-simulate-colorblindness",
+  "ghostty-toggle-tabs",
+  "univer-match-names",
+  "univer-unpivot-columns",
+])("toggles the verified pair for %s at its natural dimensions", (id) => {
+  const mod = findMod(id);
+  const detail = modDetail(mod);
+  if (!detail || !("id" in detail) || !detail.before) throw new Error(id);
+  render(
+    <MemoryRouter>
+      <StoreModDetail mod={mod} />
+    </MemoryRouter>,
+  );
+  for (const [step, frame] of [
+    ["before", detail.before],
+    ["after", detail],
+  ] as const) {
+    fireEvent.click(
+      screen.getByRole("tab", { name: "store.modDetail." + step }),
+    );
+    const image = screen.getByAltText(frame.alt);
+    expect(image.getAttribute("src")).toBe(frame.screenshot);
+    expect(image.getAttribute("width")).toBe(String(frame.width));
+    expect(image.getAttribute("height")).toBe(String(frame.height));
   }
 });

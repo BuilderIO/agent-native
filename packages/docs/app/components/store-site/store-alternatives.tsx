@@ -13,10 +13,9 @@ import {
   type Comparison,
 } from "./store-alternatives-data";
 import type { comparisonPage } from "./store-comparison";
-import { appGroups, groupForApp, isLinuxOnly } from "./store-content";
+import { appGroups, groupForApp } from "./store-content";
 import { ModRows } from "./store-mods";
-import { modsForApp } from "./store-mods-data";
-import { OpenInApp } from "./store-open";
+import { StoreActions } from "./store-open";
 import { MacDownload } from "./store-parts";
 import { useStorePath } from "./store-site-flag";
 import { AppIcon, FeatureCard, Shelf, tint } from "./store-tiles";
@@ -81,6 +80,8 @@ function Hub({ page }: { page: Page }) {
               art={apps[0].id}
               action={t("alternatives.compare")}
               image={shot.src}
+              dimensions={shot}
+              eager
               summary={apps[0].name}
               to={path(href)}
             />
@@ -118,19 +119,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         <div className="flex min-w-0 flex-col gap-5">
           <h1 className={title}>{page.title}</h1>
           <p className={body}>{page.description}</p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-            <OpenInApp type="app" id={primary.id} />
-            <Link className={link} to={path("/download")}>
-              {isLinuxOnly(primary.id)
-                ? t("downloadPage.platforms.linux.primary")
-                : t("store.download")}{" "}
-              <IconArrowRight
-                size={16}
-                aria-hidden
-                className="rtl:rotate-180"
-              />
-            </Link>
-          </div>
+          <StoreActions type="app" id={primary.id} />
         </div>
         <Link
           to={path(first.path)}
@@ -141,7 +130,6 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         >
           <img
             {...page.shot}
-            loading="lazy"
             decoding="async"
             className="block h-auto w-full rounded-lg shadow-xl"
             alt={primary.name}
@@ -207,30 +195,18 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         </tbody>
       </table>
       {guide.apps.map((app) => {
-        const mods = modsForApp(app.id);
-        return mods.length ? (
+        const tasks = page.tasks.filter(({ mod }) => mod.app === app.id);
+        return tasks.length ? (
           <Shelf key={app.id} title={app.name + " · " + t("guides.mods")}>
-            <ModRows list={mods} />
+            <ModRows
+              list={tasks.map((task) => task.mod)}
+              summaries={Object.fromEntries(
+                tasks.map((task) => [task.mod.id, task.summary]),
+              )}
+            />
           </Shelf>
         ) : null;
       })}
-      <div
-        className={
-          "grid gap-6 border-t border-[var(--b-border-subtle)] pt-8 " +
-          (page.questions.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2")
-        }
-      >
-        {page.questions.map(({ q, a }) => (
-          <section key={q}>
-            <h2 className="m-0 mb-3 text-lg leading-tight font-medium tracking-tight">
-              {q}
-            </h2>
-            <p className="m-0 text-base leading-relaxed text-[var(--b-text-secondary)]">
-              {a}
-            </p>
-          </section>
-        ))}
-      </div>
       {related.length > 0 && (
         <Shelf title={t("store.explore")}>
           <GuideLinks list={related} />

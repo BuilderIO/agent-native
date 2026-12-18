@@ -2,21 +2,15 @@ const messages = {
   alternatives: {
     hub: "開放原始碼替代方案",
     title: "{{product}} 的開放原始碼替代方案",
-    intro: "在 Agent-Native 中試用 {{apps}}。",
     workflow: "主要功能",
-    test: "從 {{product}} 移轉前該測試什麼？",
-    customize: "如何自訂 {{app}}？",
-    where: "模組在哪裡執行？",
-    answer:
-      "模組只會修改 Agent-Native 中的 {{app}}，不會安裝到 {{product}} 中。",
-    tryMods:
-      "一鍵安裝模組，或向自己的 Claude、Codex 或 Gemini CLI 等代理程式描述想做的修改。連線服務和 AI 模型可能需要帳號。",
     compare: "比較",
-    swatches:
-      "想在 FigCraft 中釘選色票，可以請代理程式將常用顏色放在最近使用的顏色上方，並在重新開啟檔案後保留設定。",
     trials: {
-      polypane: "檢查手機和平板寬度下的頁面配置。",
-      chromatic: "開啟本機故事，在兩種寬度下測試控制項。",
+      "google-docs":
+        "在 WordCraft 中開啟副本，使用追蹤修訂功能審閱文件。如果團隊需要即時共同編輯，請先確認這項功能再轉移。",
+      outlook:
+        "MailCraft 會開啟離線範例收件匣。無須使用真實帳號即可試讀和整理郵件。",
+      figma:
+        "用 OpenPencil 開啟現有的 Figma 檔案。轉移共用元件庫前，先在 FigCraft 中連結兩個畫面，製作可點擊的原型。",
       "google-photos": "在 Linux x64 上建立相簿，檢查時間軸和喜好項目。",
       finder: "開啟相片資料夾，切換磚塊與清單檢視。",
       sibelius: "輸入一段簡短的樂譜，檢查播放與記譜效果。",
@@ -28,38 +22,21 @@ const messages = {
       pitch: "用 React 製作一張互動投影片，在簡報螢幕上試播。",
       typora: "編輯 Markdown 表格和程式碼區塊，檢查即時預覽。",
       "google-chrome": "啟用追蹤器封鎖後，檢查登入與結帳流程。",
-      kindle: "開啟本機電子書並標記段落，重新開啟後檢查筆記。",
       onenote: "請匯入副本。關閉分頁後，NoteCraft 的編輯內容會遺失。",
       "google-sheets":
         "測試公式與篩選器。此版 Univer 無法匯入或匯出 Excel 檔案。",
-      outlook:
-        "MailCraft 顯示離線範例郵件。請用 Mailspring 測試真實的 IMAP 帳號。",
-      spark: "連接兩個 IMAP 帳號，檢查每次回覆的寄件地址。",
       "vs-code": "開啟範例專案，在 Open VSX 尋找常用擴充功能。",
       warp: "分割終端機，在兩個窗格測試常用快捷鍵。",
       "claude-code": "連接模型供應商，要求做一項小修改並檢查差異。",
       manus: "啟用頻道或排程工作前，先檢查本機工作階段。",
       conductor: "請代理程式編輯一個檔案，比對說明與 Git 差異。",
       "dbdiagram-io": "關聯兩張資料表，檢查產生的 SQL 中的外部索引鍵。",
-      "google-docs":
-        "用 Plannotator 註解段落，用 WordCraft 試著修訂有格式的文件。",
-      postman: "用 JSON Crack 視覺化範例回應。請保留其他用戶端傳送請求。",
-      hex: "修改一個 Python 儲存格，檢查哪些圖表跟著更新。",
       tableplus: "在 DBeaver 執行唯讀查詢並檢查欄位類型。",
       amplitude: "連接自己的 PostHog Cloud 專案，比較相同期間的漏斗資料。",
       omnigraffle: "替 DOT 圖新增分支，檢查自動排版。",
-      mindmeister: "將 Markdown 大綱轉成心智圖，移動標題並檢查子項目。",
-      dataminr: "檢查一個地區的公開新聞。World Monitor 關閉後會重設設定。",
-      "autodesk-fusion": "將零件匯出為 STEP，在下一個 CAD 工具檢查尺寸。",
       midjourney: "執行入門工作流程，再檢查影像生成需要的模型檔與記憶體。",
-      aseprite: "製作小型精靈動畫，檢查影格時間和透明邊緣。",
-      fresco: "在 JS Paint 畫一幅像素草圖，試試筆刷手感。",
-      glyphs: "用 FontCraft 比較兩個字型家族。繪製新字形仍需字型編輯器。",
-      "cricut-design-space": "切割字母 O 的模板，檢查中心是否仍然相連。",
       "final-cut-pro": "剪輯雙機位訪談，檢查切換鏡頭時的對白同步。",
       "ableton-live": "疊加節拍和旋律，聽聽循環銜接處是否有空隙。",
-      animate: "讓向量圖形在兩個姿勢之間變化，檢查中間影格。",
-      figma: "連結兩個畫面，在窄螢幕上測試原型，再移轉共用元件庫。",
       photoshop:
         "編輯分層 PSD 副本的遮色片，重新開啟檔案並比較邊緣與混合效果。",
       illustrator: "試用含巢狀路徑的標誌，檢查印刷尺寸下的曲線和 16 像素圖示。",
@@ -109,6 +86,223 @@ const messages = {
       "按 ⌘S，選擇檔案夾並確認儲存。若取消，請再按 ⌘S。關閉檔案，透過 File → Open 查看剛才的圖形。",
   },
   store: {
+    modsDescription:
+      "依應用程式或工作尋找模組，瞭解變更內容並在 Agent-Native 中開啟。",
+    univerLimit: "此版本的 Univer 無法匯入或匯出 Excel 檔案。",
+    modGuides: {
+      "photocraft-darkroom": {
+        task: "專注照片的色彩",
+        workflow:
+          "在 Darkroom Layout 中直接看照片本身來判斷色彩調整。在 Color & Tone 中選擇範圍，然後小步移動飽和度滑桿。除了天空也要看山影，避免加深的藍色衝掉岩石的細節。",
+        alt: "山湖照片佔據 PhotoCraft 畫布，介於 Layers 面板和 Color Adjustments 面板之間。",
+      },
+      "appflowy-export-markdown": {
+        task: "把筆記資料夾匯出為 Markdown",
+        workflow:
+          "打開頁面或空間旁的選單，選擇 Export Markdown。選好新資料夾的位置，然後在文字編輯器中打開一個檔案，檢查標題和清單和程式碼區塊。整個工作區請在 Settings 的 Manage data 中開始。資料庫與附件會保留在 AppFlowy 中。",
+        alt: "發佈計畫旁帶清單和表格的 Export Markdown 指令。",
+        link: "談論匯出筆記集合的 AppFlowy 使用者",
+      },
+      "dbeaver-copy-mermaid": {
+        task: "把資料庫圖複製到 README",
+        workflow:
+          "在 DBeaver 的資料庫導覽器中選擇相關表格，右鍵選擇 Copy Mermaid。貼到 README 前，把圖和產生的 Markdown 對照看。欄位變更時可以在程式碼旁把圖當文字編輯。",
+        alt: "Teams 和 projects 和 milestones 由外鍵連接，旁邊是 Mermaid 原始碼。",
+        link: "請求在 DBeaver 中支援 Mermaid 圖",
+      },
+      "excalidraw-highlight-words": {
+        task: "突出段落中的部分文字",
+        workflow:
+          "雙擊文字框，只選想標記的詞。在 Highlight 下選擇顏色。截止時間改了就地修改句子。點擊高亮內部可以在不移動段落其餘內容的情況下改色。",
+        alt: "手寫段落中一段黃色高亮的星期五中午。",
+        link: "想要詞級高亮的 Excalidraw 使用者",
+      },
+      "excalidraw-paste-table": {
+        task: "把試算表儲存格貼為表格",
+        workflow:
+          "複製帶欄位標題的範圍，貼到畫布上並選擇 Table。雙擊儲存格按 Enter 編輯文字。計畫變化時可以移動整個網格，之後仍可更新單一里程碑。",
+        alt: "貼上對話框預覽專案進度表，並分開提供 Text 和 Table 選項。",
+        link: "請求可編輯表格的 Excalidraw 社群",
+      },
+      "figcraft-compare-gaps": {
+        task: "測量卡片之間的間隙",
+        workflow:
+          "選擇一行同級圖層或其外層框架，選擇 View → Compare gaps。讀取相鄰卡片之間的距離。中間間隙是 20 像素，其他是 16 像素，所以能準確看出這一行節奏在哪裡斷了。",
+        alt: "四張儀表板卡片，間隙分別為 16 像素和 20 像素和 16 像素，紅色標出中間距離。",
+      },
+      "figcraft-merge-shades": {
+        task: "合併幾乎相同的顏色",
+        workflow:
+          "選擇要整理的框架，選擇 Edit → Merge shades。FigCraft 會把相似顏色分組，並為每組推薦最常用色。設計系統有指定色就選別的色票，合併前先檢查分組。",
+        alt: "帶有相似灰色和紫色和綠色色票分組的 Merge shades 面板旁的財務儀表板。",
+        link: "談論如何處理幾乎相同顏色的 Figma 設計師",
+      },
+      "figcraft-simulate-colorblindness": {
+        task: "檢查圖表線條是否仍可區分",
+        workflow:
+          "打開 View → Color vision 並選擇 Deuteranopia。從圖例開始沿每條線看到兩線交叉處。如果跟丟了，試試虛線描邊或直接標籤。切回 Normal 檢查原始配色。",
+        alt: "Color vision 選單打開時 Deuteranopia 預覽下的交通圖表。",
+        beforeAlt: "一般模式下的原始流量圖，紅線與綠線清楚可辨。",
+        link: "Figma 設計師使用的色覺工具",
+      },
+      "figcraft-stress-test-text": {
+        task: "翻譯前測試按鈕標籤",
+        workflow:
+          "選擇一個框架，選擇 Text → Stress test text。旁邊會出現約長 35% 的臨時副本。對比兩個結帳按鈕，檢查是否有截斷文字或第二行，再決定留多少空間。",
+        alt: "計畫卡片旁是更長的重音版本，按鈕文字已放不下。",
+        link: "談論如何跨語言檢查版式的設計團隊",
+      },
+      "ghostty-toggle-tabs": {
+        task: "跳回上一個活動終端分頁",
+        workflow:
+          "打開 Agent-Native 並啟用 macOS 輔助功能存取，在一個 Ghostty 視窗中訪問兩個分頁。按 ⌘B 回到上一個分頁，即使記錄串流正在執行。再按一次回到你的 shell。⌘9 仍會選擇最右邊的分頁。",
+        alt: "已切回第 9 個分頁的 shell，第 2 個分頁的記錄仍保持開啟。",
+        beforeAlt:
+          "同一個 Ghostty 視窗的第 2 個分頁顯示即時記錄，第 9 個分頁則開啟了 shell。",
+        link: "請求上一個活動分頁快捷鍵的 Ghostty 請求",
+      },
+      "opendaw-strip-silence": {
+        task: "去掉演唱短語之間的靜默",
+        workflow:
+          "右鍵音訊區域，選擇 Strip silence。套用編輯前先看陰影間隙。調低 Threshold 保留輕聲，調高 Min gap 保留短呼吸，調整 Fade 柔化切口。保留的短語仍與其他軌道對齊。",
+        alt: "六個短語的演唱波形旁有閾值和間隙和淡化控制。",
+        link: "談論從錄音片段剪掉停頓的 Ableton 使用者",
+      },
+      "openpencil-merge-shades": {
+        task: "在整套圖示中統一顏色",
+        workflow:
+          "選擇圖示框架，選擇 Edit → Merge shades。OpenPencil 會比較可見的純色填充和描邊，用每組最常見的顏色。檢查描邊與背景的對比。若細微差別是有意保留的，一步就能復原合併。",
+        alt: "六個選中的導覽圖示，炭灰色背景配白色描邊一致。",
+        link: "關於整理相似顏色的 Figma 討論",
+      },
+      "openpencil-remap-fonts": {
+        task: "替換字型並對應缺少的字重",
+        workflow:
+          "選擇 Text → Remap fonts，把範圍設為所選內容或整頁。選擇新字型，然後檢查字重對應。若沒有 Semibold，該行可試 Medium，標題保持 Bold。套用前確認受影響的圖層數。",
+        alt: "從 Inter 到 IBM Plex Sans 的字型對應，Semibold 對應為 Medium，涉及十二個圖層。",
+        link: "談論在整個設計中替換字型的 Figma 使用者",
+      },
+      "openpencil-simulate-colorblindness": {
+        task: "用不同色覺預覽設計",
+        workflow:
+          "選擇 View → Color vision，在同一圖表上比較 Protanopia 與 Tritanopia。檢查線上與店內兩組數據是否仍能分清。選擇 Normal 恢復視圖。預覽不會改動文件的填充和描邊。",
+        alt: "模擬綠色盲時，表示每月訂單量的兩條線顏色幾乎相同。",
+        beforeAlt: "月度訂單圖表旁的 Color vision 選單，帶紅色和綠色系列。",
+        link: "設計工作中色覺預覽的討論",
+      },
+      "openpencil-spacing-guides": {
+        task: "檢查定價方案的間距",
+        workflow:
+          "把定價卡片一起選中，選擇 View → Compare gaps，或按 Alt+Shift+R。讀取相鄰卡片之間的像素距離。大多數一致時例外會很顯眼。移動前比較特價方案兩邊的間距。",
+        alt: "四張定價卡片選在一起，其中 Pro 方案被突出顯示。",
+      },
+      "openpencil-stress-test-text": {
+        task: "查找翻譯版式中溢出的文字",
+        workflow:
+          "選擇一個框架，按 Alt+Shift+T。OpenPencil 會在右側放一個帶重音的更長臨時副本。檢查試用按鈕，再掃一遍功能清單有沒有多餘行。更長的標籤模擬了膨脹，所以翻譯到來前就能測試版式。",
+        alt: "訂閱卡片的兩個版本，顯示更長的試用標籤在右邊緣被截斷。",
+        link: "談論在設計中測試更長譯文的團隊",
+      },
+      "openslide-print-handouts": {
+        task: "每頁三張投影片帶筆記列印",
+        workflow:
+          "打開 Download 並選擇 Print handouts。每張 A4 頁面把三張投影片縮圖和每張投影片八條橫線配在一起。先存 PDF 檢查小號圖表標籤，再印給會場用的份數。較短的最後一頁也留出同樣筆記空間。",
+        alt: "兩頁講義，左邊是投影片縮圖，右邊是手寫筆記留白。",
+        link: "談論留手寫筆記空間的 PowerPoint 使用者",
+      },
+      "pdfcraft-find-blanks": {
+        task: "在雙面 PDF 掃描中找出空白背面",
+        workflow:
+          "選擇 Edit → Pages → Find blank pages。PDFCraft 會在本地檢查掃描並選中疑似空白頁。查看選中的縮圖裡有無淡簽名或鉛筆痕或一小段結尾文字。取消選中要保留的頁，再一起刪除其餘頁面。",
+        alt: "PDF 頁面縮圖選單中的 Find blank pages 指令。",
+        link: "談論如何處理掃描空白頁的 Acrobat 使用者",
+      },
+      "photocraft-separate-texture": {
+        task: "用頻率分離分開質感與色調",
+        workflow:
+          "在 8-bit RGB 照片中選擇一個可見像素圖層，選擇 Image → Separate texture。在 Tone 預覽中提高 Radius，直到細部消失但大邊緣仍清晰。切到 Texture 檢查細節，然後套用並分別修飾兩個圖層。",
+        alt: "橘子皮特寫，帶 Tone 預覽和三像素分離半徑。",
+        link: "討論 Photoshop 頻率分離的修圖師",
+      },
+      "squoosh-limit-size": {
+        task: "把 JPEG 壓縮到 200 KB 限制內",
+        workflow:
+          "選擇 MozJPEG，在 Limit size 輸入 200 KB 並點擊 Fit。查看結果檔案大小，在毛髮等細部上拖動分隔線。若影像太軟，先調小尺寸再重新適配後下載。",
+        alt: "Squoosh 在 200 KB 目標下對比小熊貓照片的壓縮前後。",
+        link: "談論滿足 JPEG 上傳限制的 Photoshop 使用者",
+      },
+      "univer-compare-sheets": {
+        task: "比較試算表的兩個版本",
+        workflow:
+          "右鍵原工作表分頁，選擇 Compare sheets 並選擇修訂版工作表。用產品程式這類穩定識別碼配對列。在對比表中把價格變化與新增或刪除項分開看，重排的報價也更好審查。",
+        alt: "對比表顯示新舊價格和差值，以及用顏色標出的新增和刪除列。",
+        link: "比較修訂估價的 Excel 使用者",
+      },
+      "univer-formula-auditor": {
+        task: "沿公式追溯到輸入",
+        workflow:
+          "選擇總計，選擇 Formulas → Audit formulas。在側欄讀中間值，找出第一個意外結果。跟隨 Precedents 看哪些儲存格餵入公式，再看 Dependents 看修正會影響哪些其他總計。",
+        alt: "銷售預測中，計算用到的儲存格在公式和結果旁高亮。",
+      },
+      "univer-match-names": {
+        task: "在兩個名單中匹配公司名稱",
+        workflow:
+          "選擇第一個名單，右鍵選擇 Match names。選擇第二個範圍並檢查首行是否含標題。依賴結果前先複核不確定的配對。拼寫差異可能指同一公司，相似名稱也可能是不同帳戶。",
+        alt: "新工作表區分了已配對、需要複查和未配對的名稱。",
+        beforeAlt: "帳單與 CRM 帳戶旁有匹配分數和需要複核的配對數。",
+        link: "談論匹配不一致名稱的 Excel 討論",
+      },
+      "univer-split-rows": {
+        task: "把一個儲存格中的清單拆成列",
+        workflow:
+          "選擇訪客清單欄，右鍵選擇 Split rows。逗號和分號和換行會把名字分開。用雙引號包住 Lee, Kim 這類名字就能保持在一起。新工作表為每位訪客重複活動和時間和房間。",
+        alt: "每位訪客一列，名字旁重複活動日期和時間和房間。",
+        link: "把參會清單變成列的 Excel 使用者",
+      },
+      "univer-unpivot-columns": {
+        task: "把月度欄位 Unpivot 成列",
+        workflow:
+          "選擇銷售表，在上下文選單中選擇 Unpivot columns。保留 Customer 和 Region 作識別碼。把兩個新欄命名為 Date 和 Sales，建立工作表前先看預覽。現在每個月份都有自己一列，客戶仍附在旁邊。",
+        alt: "新的銷售工作表中，每位客戶每月各占一列。",
+        beforeAlt:
+          "月度銷售欄位旁是 Customer 和 Region 和 Date 和 Sales 欄位的預覽。",
+        link: "談論把月度報表變成列的 Excel 討論",
+      },
+      "zed-compare-syntax": {
+        task: "避開格式噪音看程式碼差異",
+        workflow:
+          "打開有本地改動的檔案，在 Zed 的工作執行器中執行 Compare syntax，或按 ⌥⇧⌘D。對照 Git HEAD 查看變更。格式化重排了整個檔案，改動的計算仍然顯眼。安裝了 Difftastic 時該工作會使用它。",
+        alt: "TypeScript 檔案上方是語法對比，隔離了改動的運算式。",
+        link: "請求支援 Difftastic 的 Zed 使用者",
+      },
+      "zed-open-workspace": {
+        task: "在 Zed 中打開 VS Code 工作區",
+        workflow:
+          "在 Zed 工作執行器中執行 Open workspace，或按 ⌥⇧⌘O。選擇一個 .code-workspace 檔案，在一個視窗打開其本地資料夾。在側欄展開每個專案根目錄，確認 API 和共享函式庫和網頁用戶端都在。",
+        alt: "Zed 專案樹中多個本地資料夾在 TypeScript 編輯器旁打開。",
+        link: "請求支援 .code-workspace 的 Zed 請求",
+      },
+      "zen-snooze-tabs": {
+        task: "把瀏覽器分頁帶到明天再看",
+        workflow:
+          "在想再訪的頁面打開 Snooze tabs。選擇 Tomorrow 9 AM 或設定自訂時間。分頁會離開工作區直到到期。若需要提前，在已延期清單中找到該頁面並選擇 Wake now。",
+        alt: "旅行文章，帶明天和下週和自訂時間和 Wake now 操作的選擇。",
+        link: "一位 Zen 使用者延期分頁的做法",
+      },
+      "code-server-vertical-tabs": {
+        task: "在垂直分頁清單中找已開啟的編輯器",
+        workflow:
+          "打開側欄的 Tabs 視圖，在 Filter open tabs 中輸入檔案名稱的一部分。結果仍按編輯器分組，所以兩個 index.ts 檔案可按所屬分組區分。選擇條目回到檔案。",
+        alt: "垂直清單中開啟的 TypeScript 檔案分成兩個編輯器組，位於活動檔案旁。",
+      },
+      "excalidraw-export-grid": {
+        task: "匯出圖畫時保留格線",
+        workflow:
+          "開啟 Export image 並勾選 Include grid。對照預覽中的格線檢查平面圖，然後另存為 PNG 或 SVG。你也可以直接將 PNG 複製到文件中。背景與深色模式可分別設定。",
+        alt: "匯出預覽中的平面圖已啟用格線。",
+        link: "為什麼 Excalidraw 使用者希望匯出時保留格線",
+      },
+    },
     modSummaries: {
       "excalidraw-code-window":
         "為 Excalidraw 草圖中的程式碼片段加上語法醒目提示。",
@@ -139,6 +333,7 @@ const messages = {
       },
     },
     modDetail: {
+      alternativeTitle: "{{product}} 替代方案",
       narrationExample:
         "特寫圖單獨呈現 Narration 面板，使用範例字幕和模擬音訊。",
       before: "修改前",

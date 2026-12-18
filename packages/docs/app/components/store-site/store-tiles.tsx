@@ -54,6 +54,8 @@ export function FeatureCard({
   name,
   summary,
   image,
+  dimensions,
+  eager,
   closeUp,
   badge,
   action,
@@ -63,6 +65,8 @@ export function FeatureCard({
   name: string;
   summary: string;
   image: string;
+  dimensions?: { width: number; height: number };
+  eager?: boolean;
   closeUp?: ReactNode;
   badge?: ReactNode;
   action: string;
@@ -96,7 +100,9 @@ export function FeatureCard({
           {closeUp ?? (
             <img
               src={image}
-              loading="lazy"
+              width={dimensions?.width}
+              height={dimensions?.height}
+              loading={eager ? "eager" : "lazy"}
               decoding="async"
               alt=""
               className="mx-auto block max-h-[40cqw] max-w-full rounded-lg shadow-xl"
@@ -110,7 +116,7 @@ export function FeatureCard({
     </Link>
   );
 }
-export function PromoTile({ app }: { app: App }) {
+export function PromoTile({ app, eager }: { app: App; eager?: boolean }) {
   const t = useT();
   const path = useStorePath();
   return (
@@ -120,6 +126,8 @@ export function PromoTile({ app }: { app: App }) {
       name={app.name}
       summary={t(`store.summaries.${app.id}`)}
       image={appScreenshots(app)[0]?.src ?? asset + app.icon}
+      dimensions={appScreenshots(app)[0]}
+      eager={eager}
       action={t("store.view")}
     />
   );

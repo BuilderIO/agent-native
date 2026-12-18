@@ -1,5 +1,7 @@
 import enUS from "../../i18n/en-US";
-import { modImage, type Mod } from "./store-mods-data";
+import { storeApps } from "./store-content";
+import { listingCopy } from "./store-listing-copy";
+import { modImage, mods, type Mod } from "./store-mods-data";
 
 type ModFrame = {
   screenshot: string;
@@ -24,7 +26,7 @@ export type ModArtwork = ModFrame & {
       };
 };
 
-type ModDetail = ModArtwork & {
+export type ModComparisonDetail = ModArtwork & {
   key: keyof typeof enUS.store.modImages;
   workflow: string;
   before: string;
@@ -37,8 +39,11 @@ type ModDetail = ModArtwork & {
 
 // Use the public Store slug throughout, including the Desktop handoff.
 const workflows = enUS.store.modDetail;
-const details: Partial<Record<Mod["id"], Omit<ModDetail, "workflow">>> = {
+const details: Partial<
+  Record<Mod["id"], Omit<ModComparisonDetail, "workflow">>
+> = {
   "figcraft-classic-tools": {
+    verifiedInApp: true,
     key: "figcraft",
     width: 1280,
     height: 800,
@@ -133,12 +138,154 @@ export function modArtwork(mod: Mod): ModArtwork | undefined {
   return art && screenshot ? { ...art, screenshot } : details[mod.id];
 }
 
-export function modDetail(mod: Mod): ModDetail | undefined {
+type GuideId = keyof typeof enUS.store.modGuides;
+const discussions: Partial<Record<GuideId, string>> = {
+  "appflowy-export-markdown":
+    "https://github.com/AppFlowy-IO/AppFlowy/issues/3334",
+  "dbeaver-copy-mermaid": "https://github.com/dbeaver/dbeaver/issues/36058",
+  "excalidraw-highlight-words":
+    "https://github.com/excalidraw/excalidraw/issues/5138",
+  "excalidraw-paste-table":
+    "https://github.com/excalidraw/excalidraw/issues/4847",
+  "figcraft-merge-shades":
+    "https://www.reddit.com/r/FigmaDesign/comments/1ov25yz",
+  "figcraft-simulate-colorblindness":
+    "https://www.reddit.com/r/FigmaDesign/comments/1awfgjv",
+  "figcraft-stress-test-text":
+    "https://www.reddit.com/r/UXDesign/comments/1tr5lti/how_do_you_actually_check_what_your_product_looks/",
+  "ghostty-toggle-tabs": "https://github.com/ghostty-org/ghostty/issues/1844",
+  "excalidraw-export-grid":
+    "https://github.com/zsviczian/obsidian-excalidraw-plugin/issues/2900",
+  "opendaw-strip-silence": "https://forum.ableton.com/viewtopic.php?t=247192",
+  "openpencil-merge-shades":
+    "https://www.reddit.com/r/FigmaDesign/comments/1ov25yz",
+  "openpencil-remap-fonts":
+    "https://www.reddit.com/r/FigmaDesign/comments/1q9epkh/how_to_replace_all_font_items_in_one_go_on/",
+  "openpencil-simulate-colorblindness":
+    "https://www.reddit.com/r/FigmaDesign/comments/1awfgjv",
+  "openpencil-stress-test-text":
+    "https://www.reddit.com/r/UXDesign/comments/1tr5lti/how_do_you_actually_check_what_your_product_looks/",
+  "openslide-print-handouts":
+    "https://www.reddit.com/r/powerpoint/comments/1jfqu12/printing_two_slides_with_area_for_notes/",
+  "pdfcraft-find-blanks":
+    "https://community.adobe.com/questions-9/delete-blank-pages-1315904",
+  "photocraft-separate-texture":
+    "https://community.adobe.com/questions-712/updated-frequency-separation-action-for-ps-2024-1163950",
+  "squoosh-limit-size":
+    "https://community.adobe.com/questions-712/how-to-reduce-jpeg-file-in-less-kb-1085943",
+  "univer-compare-sheets": "https://www.reddit.com/r/excel/comments/yd6xh5",
+  "univer-match-names": "https://www.reddit.com/r/excel/comments/1i1fbw9",
+  "univer-split-rows": "https://www.reddit.com/r/excel/comments/dn42xb",
+  "univer-unpivot-columns": "https://www.reddit.com/r/excel/comments/1128n8p",
+  "zed-compare-syntax": "https://github.com/zed-industries/zed/issues/9721",
+  "zed-open-workspace": "https://github.com/zed-industries/zed/issues/9459",
+  "zen-snooze-tabs":
+    "https://www.reddit.com/r/zen_browser/comments/1ybvnck/i_made_a_tab_snooze_mod_for_zen_built_with_ai/",
+};
+
+const sisterMods: [GuideId, GuideId][] = [
+  ["figcraft-compare-gaps", "openpencil-spacing-guides"],
+  ["figcraft-merge-shades", "openpencil-merge-shades"],
+  ["figcraft-simulate-colorblindness", "openpencil-simulate-colorblindness"],
+  ["figcraft-stress-test-text", "openpencil-stress-test-text"],
+];
+
+const alternatives: Partial<Record<Mod["app"], string>> = {
+  univer: "Microsoft Excel",
+  openslide: "Microsoft PowerPoint",
+  dbeaver: "DataGrip",
+};
+
+function isGuide(id: Mod["id"]): id is GuideId {
+  return Object.hasOwn(enUS.store.modGuides, id);
+}
+
+const comparisons: Partial<
+  Record<
+    GuideId,
+    {
+      step: "before" | "after";
+      width: number;
+      height: number;
+      verifiedInApp: true;
+    }
+  >
+> = {
+  "figcraft-simulate-colorblindness": {
+    step: "before",
+    width: 1728,
+    height: 1080,
+    verifiedInApp: true,
+  },
+  "openpencil-simulate-colorblindness": {
+    step: "after",
+    width: 1280,
+    height: 800,
+    verifiedInApp: true,
+  },
+  "ghostty-toggle-tabs": {
+    step: "after",
+    width: 2560,
+    height: 1600,
+    verifiedInApp: true,
+  },
+  "univer-match-names": {
+    step: "after",
+    width: 1440,
+    height: 900,
+    verifiedInApp: true,
+  },
+  "univer-unpivot-columns": {
+    step: "after",
+    width: 1440,
+    height: 900,
+    verifiedInApp: true,
+  },
+};
+
+function workflowGuide(mod: Mod, copy: typeof enUS.store) {
+  const id = mod.id;
+  if (!isGuide(id) || !("width" in mod)) return;
+  const screenshot = modImage(mod);
+  const alternative =
+    alternatives[mod.app] ?? listingCopy(mod.app)?.alternative;
+  if (!screenshot || !alternative) return;
+  const guide = copy.modGuides[id];
+  const comparison = comparisons[id];
+  const original = { screenshot, width: mod.width, height: mod.height };
+  const extra = comparison && {
+    screenshot: `/store-preview/mods/${id}-${comparison.step}.webp`,
+    width: comparison.width,
+    height: comparison.height,
+  };
+  const before =
+    comparison?.step === "before" ? extra : comparison ? original : undefined;
+  const url = discussions[id];
+  const pair = sisterMods.find((ids) => ids.includes(id));
+  const sister = pair?.find((other) => other !== id);
+  return {
+    id,
+    alternative,
+    ...(extra && comparison.step === "after" ? extra : original),
+    before:
+      before && "beforeAlt" in guide
+        ? { ...before, alt: guide.beforeAlt }
+        : undefined,
+    verifiedInApp: comparison?.verifiedInApp,
+    task: guide.task,
+    alt: guide.alt,
+    workflow: guide.workflow,
+    discussion: url && "link" in guide ? { url, label: guide.link } : undefined,
+    sister: sister && mods.find((entry) => entry.id === sister),
+  };
+}
+
+export function modDetail(mod: Mod, copy = enUS.store) {
   const detail = details[mod.id];
-  if (!detail) return;
+  if (!detail) return workflowGuide(mod, copy);
   return {
     ...detail,
-    workflow: workflows[detail.key],
+    workflow: copy.modDetail[detail.key],
   };
 }
 
@@ -146,17 +293,28 @@ export function hasModDetail(mod: Mod) {
   return !!modDetail(mod);
 }
 
-// Component captures can illustrate a workflow. Indexing also needs in-app verification.
 export function isModIndexable(mod: Mod) {
+  if (!storeApps.some((app) => app.id === mod.app)) return false;
   const detail = modDetail(mod);
+  if (
+    !detail?.workflow.trim() ||
+    !detail.screenshot ||
+    !detail.width ||
+    !detail.height
+  )
+    return false;
+  if ("id" in detail) {
+    if (!detail.alt.trim() || !detail.task.trim()) return false;
+    if (!comparisons[detail.id]) return true;
+    return (
+      detail.verifiedInApp === true &&
+      !!detail.before?.alt.trim() &&
+      detail.before.screenshot !== detail.screenshot
+    );
+  }
   return (
-    !!detail?.verifiedInApp &&
-    !!detail.otherTheme &&
-    new Set([
-      detail.before,
-      detail.screenshot,
-      detail.otherTheme.before,
-      detail.otherTheme.screenshot,
-    ]).size === 4
+    detail.verifiedInApp === true &&
+    !!detail.before &&
+    detail.before !== detail.screenshot
   );
 }

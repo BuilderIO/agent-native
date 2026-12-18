@@ -87,7 +87,7 @@ const names: Record<Mod["id"], string> = {
   "openslide-skip-slides": "Skip slides",
   "openslide-speaker-notes": "Rehearse slide timing",
   "pdfcraft-agent-mentions": "Agent mentions",
-  "pdfcraft-find-blanks": "Find blanks",
+  "pdfcraft-find-blanks": "Find blank pages",
   "photocraft-separate-texture": "Separate texture",
   "rustyfiles-adaptive-layout": "Media folders as tiles",
   "rustyfiles-solid-surface": "Solid windows",
@@ -250,7 +250,7 @@ const summaries: Partial<Record<Mod["id"], string>> = {
   "pdfcraft-agent-mentions":
     "Ask @Claude or @ChatGPT about a clause in a PDF comment.",
   "pdfcraft-find-blanks":
-    "Select likely blank backs in a duplex scan so you can review and delete them together.",
+    "Review likely blank pages in a double-sided scan and delete only the pages you select.",
   "photocraft-separate-texture": "Retouch skin texture and tone separately.",
   "rustyfiles-adaptive-layout":
     "Open photo and video folders as tiles and keep lists elsewhere.",

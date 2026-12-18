@@ -1,7 +1,18 @@
 import enUS from "../../i18n/en-US";
-import { routeLocaleFromPathname, sitePathForLocale } from "../docs-locale";
+import {
+  routeLocaleFromPathname,
+  sitePathForLocale,
+  type DocsLocale,
+} from "../docs-locale";
 import { alternativesForApp } from "./store-alternatives-data";
-import { type App, apps, isLinuxOnly, storeApps } from "./store-content";
+import {
+  type App,
+  apps,
+  appGroups,
+  appsInGroup,
+  isLinuxOnly,
+  storeApps,
+} from "./store-content";
 import { listingCopy } from "./store-listing-copy";
 import { hasModDetail, isModIndexable, modDetail } from "./store-mod-details";
 import { modName, modSummary } from "./store-mods-copy";
@@ -14,7 +25,7 @@ export function modsHubPage(
   return {
     path: "/apps/mods/",
     title: messages.guides.mods + " · Agent-Native",
-    description: messages.store.installBody,
+    description: messages.store.modsDescription,
   };
 }
 export const modsHub = modsHubPage();
@@ -32,7 +43,7 @@ export function storeModPath(mod: Mod) {
 
 export function storeModPage(mod: Mod, copy = enUS.store) {
   const app = storeApps.find((entry) => entry.id === mod.app);
-  const detail = modDetail(mod);
+  const detail = modDetail(mod, copy);
   if (!app || !detail)
     throw new Error("Missing Store mod detail for " + mod.id);
   const name = modName(mod.id);
@@ -41,10 +52,21 @@ export function storeModPage(mod: Mod, copy = enUS.store) {
         .replace("{{app}}", app.name)
         .replace("{{product}}", detail.alternative)
     : app.name;
-  const title = name + " · " + host + " · Agent-Native";
+  const title =
+    "id" in detail
+      ? detail.task +
+        " · " +
+        copy.modDetail.alternativeTitle.replace(
+          "{{product}}",
+          detail.alternative,
+        )
+      : name + " · " + host + " · Agent-Native";
   const summaries: Partial<Record<Mod["id"], string>> = copy.modSummaries;
   const summary = summaries[mod.id] ?? modSummary(mod.id);
-  const description = summary + " " + host;
+  const description =
+    "id" in detail
+      ? detail.workflow.split(/(?<=[.!?])\s+|(?<=[。।])\s*/u)[0] + " " + host
+      : summary + " " + host;
   return { path: storeModPath(mod), title, description, name, app, detail };
 }
 
@@ -55,34 +77,70 @@ export function modComparison(mod: Mod) {
     : undefined;
 }
 
-function comparisonLink(guide: { name: string; path: string }) {
+function comparisonLink(
+  guide: { name: string; path: string },
+  title = enUS.alternatives.title,
+  locale?: DocsLocale,
+) {
   return (
     "[" +
-    enUS.alternatives.title.replace("{{product}}", guide.name) +
+    title.replace("{{product}}", guide.name) +
     "](" +
-    guide.path +
+    sitePathForLocale(guide.path, locale) +
     ")"
   );
 }
 
 function modMarkdown(
   mod: Mod,
-  { title, app, detail }: ReturnType<typeof storeModPage>,
+  { title, app, detail, name }: ReturnType<typeof storeModPage>,
+  messages: Pick<typeof enUS, "store" | "alternatives">,
+  locale: DocsLocale,
 ) {
   const guide = modComparison(mod);
+  const path = (href: string) => sitePathForLocale(href, locale);
+  const sister = "id" in detail ? detail.sister : undefined;
+  const sibling = sister && storeApps.find((entry) => entry.id === sister.app);
+  const summaries: Partial<Record<Mod["id"], string>> =
+    messages.store.modSummaries;
+  const alt =
+    "id" in detail ? detail.alt : messages.store.modImages[detail.key].after;
   return [
     "# " + title,
     "",
-    modSummary(mod.id),
+    "id" in detail ? name : (summaries[mod.id] ?? modSummary(mod.id)),
     "",
     detail.workflow,
+    ...(mod.app === "univer" ? ["", messages.store.univerLimit] : []),
     "",
-    enUS.store.modDetail.customize,
+    messages.store.modDetail.customize,
     "",
-    `![${enUS.store.modImages[detail.key].after}](${detail.screenshot})`,
+    `[${messages.store.download}](${path("/download/")})`,
     "",
-    `[${app.name}](${storeAppPage(app).path}) · [${enUS.store.seeAllMods}](${modsHub.path})`,
-    ...(guide ? ["", comparisonLink(guide)] : []),
+    ...("id" in detail && detail.before
+      ? [`![${detail.before.alt}](${detail.before.screenshot})`, ""]
+      : []),
+    ...(!("id" in detail)
+      ? [
+          `![${messages.store.modImages[detail.key].before}](${detail.before})`,
+          "",
+        ]
+      : []),
+    `![${alt}](${detail.screenshot})`,
+    ...("id" in detail && detail.discussion
+      ? ["", `[${detail.discussion.label}](${detail.discussion.url})`]
+      : []),
+    ...(sister && sibling
+      ? [
+          "",
+          `[${sibling.name} · ${modName(sister.id)}](${path(storeModPath(sister))})`,
+        ]
+      : []),
+    "",
+    `[${app.name}](${path(storeAppPage(app).path)}) · [${messages.store.seeAllMods}](${path(modsHub.path)})`,
+    ...(guide
+      ? ["", comparisonLink(guide, messages.alternatives.title, locale)]
+      : []),
     "",
   ].join("\n");
 }
@@ -130,6 +188,46 @@ export function storeAppPage(app: App, copy = enUS.store) {
   };
 }
 
+export function appsMarkdown() {
+  return [
+    "# Agent-Native Apps",
+    "",
+    enUS.store.intro,
+    "",
+    `[${enUS.alternatives.hub}](/apps/alternatives/) · [${enUS.guides.mods}](${modsHub.path})`,
+    "",
+    ...appGroups.flatMap(({ id }) => [
+      "## " + enUS.store[id],
+      "",
+      ...appsInGroup(id).map((app) => {
+        const page = storeAppPage(app);
+        return [
+          `- [${app.name}](${page.path}) · ${page.description}`,
+          ...alternativesForApp(app.id).map((guide) => comparisonLink(guide)),
+        ].join(" · ");
+      }),
+      "",
+    ]),
+  ].join("\n");
+}
+
+export function buildModPages(
+  locale: DocsLocale,
+  messages: Pick<typeof enUS, "store" | "alternatives">,
+) {
+  return mods
+    .filter((mod) => publicMod(mod.id) && isModIndexable(mod))
+    .map((mod) => {
+      const page = storeModPage(mod, messages.store);
+      return {
+        path: sitePathForLocale(page.path, locale),
+        title: page.title,
+        description: page.description,
+        markdown: modMarkdown(mod, page, messages, locale),
+      };
+    });
+}
+
 // The router loads the active Vite mode's environment before prerendering.
 export function buildStorePages(storeFlag: string | undefined) {
   if (storeFlag === "false") return [];
@@ -140,19 +238,8 @@ export function buildStorePages(storeFlag: string | undefined) {
       : name;
     return "- " + label + " · " + modSummary(mod.id);
   }
-  const detailPages = mods
-    .filter((mod) => publicMod(mod.id) && isModIndexable(mod))
-    .map((mod) => {
-      const page = storeModPage(mod);
-      return {
-        path: page.path,
-        title: page.title,
-        description: page.description,
-        markdown: modMarkdown(mod, page),
-      };
-    });
   const pages = storeApps.map((app) => {
-    const related = modsForApp(app.id).filter(isModIndexable);
+    const related = modsForApp(app.id);
     const listing = listingCopy(app.id);
     const { path, title, description } = storeAppPage(app);
     return {
@@ -187,7 +274,7 @@ export function buildStorePages(storeFlag: string | undefined) {
   });
   return [
     ...pages,
-    ...detailPages,
+    ...buildModPages("en-US", enUS),
     {
       ...modsHub,
       markdown: [
