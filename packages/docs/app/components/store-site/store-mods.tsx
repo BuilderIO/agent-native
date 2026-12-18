@@ -177,6 +177,8 @@ export function ModsBrowser({
                 src={art.screenshot}
                 width={art.width}
                 height={art.height}
+                loading="lazy"
+                decoding="async"
                 alt={copy.name(selected.id)}
                 className="h-auto w-full rounded-xl"
               />

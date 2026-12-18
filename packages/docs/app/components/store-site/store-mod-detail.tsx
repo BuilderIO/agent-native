@@ -99,6 +99,8 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
             alt=""
             width={56}
             height={56}
+            loading="lazy"
+            decoding="async"
             className="shrink-0 rounded-xl"
           />
           <div className="min-w-0">
@@ -166,6 +168,8 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
                 src={src}
                 width={detail.width}
                 height={detail.height}
+                loading="lazy"
+                decoding="async"
                 alt={`${app.name} · ${description}`}
                 className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)] bg-[var(--b-bg-raised)]"
               />
