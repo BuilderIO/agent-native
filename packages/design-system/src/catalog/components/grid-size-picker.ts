@@ -1,4 +1,4 @@
-import { colorProp, radiusProp, variantProp } from "../props.js";
+import { booleanProp, colorProp, radiusProp, variantProp } from "../props.js";
 
 /**
  * A tile that draws a grid's columns and rows and reads "C × R", opening a
@@ -9,4 +9,7 @@ export const gridSizePickerProps = {
   variant: variantProp(["surface", "soft"], "surface"),
   color: colorProp,
   radius: radiusProp,
+  fill: booleanProp(
+    "Fills its container's width at the control height per row, matching an Alignment Picker with `fill`.",
+  ),
 } as const;

@@ -21,7 +21,11 @@ import {
   fetchActionGet,
   resetActionGetBatchForTests,
 } from "./action-get-batch.js";
-import { callAction, useActionQuery } from "./use-action.js";
+import {
+  actionErrorMessage,
+  callAction,
+  useActionQuery,
+} from "./use-action.js";
 
 const BATCH_URL = "/_agent-native/actions/get-actions-batch";
 // What a server without the batch action answers: the body names the route.
@@ -425,6 +429,10 @@ describe("action GET batching", () => {
                     error: "Not allowed for this design",
                     errorCode: "forbidden",
                   },
+                  headers: {
+                    "x-agent-native-request-id": "batch-item",
+                    "x-agent-native-action-message": "1",
+                  },
                 }
               : { status: 200, body: { index } },
           )
@@ -458,6 +466,7 @@ describe("action GET batching", () => {
       "Not allowed for this design",
     );
     expect(error.actionMessage).toBe("Something went wrong. Try again.");
+    expect(actionErrorMessage(error)).toBe("Not allowed for this design");
   });
 
   it("fails every batched query when the batch body is not a valid response", async () => {

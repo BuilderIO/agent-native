@@ -58,4 +58,10 @@ describe("buildDesignSnapshot", () => {
       statusCode: 409,
     });
   });
+
+  it("refuses unreadable design data instead of exporting without applied tweaks", async () => {
+    await expect(
+      buildDesignSnapshot("design-1", "{not json", { preparedFiles: [] }),
+    ).rejects.toThrow(/invalid data JSON/);
+  });
 });

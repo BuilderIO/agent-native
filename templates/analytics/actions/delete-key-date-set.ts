@@ -17,5 +17,6 @@ export default defineAction({
   schema: z.object({
     id: z.string().min(1).describe("Id of the set to delete"),
   }),
+  mcpTool: false,
   run: async ({ id }) => deleteKeyDateSet(requireKeyDateScope(), id),
 });

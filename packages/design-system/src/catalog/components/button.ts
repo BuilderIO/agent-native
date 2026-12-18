@@ -3,7 +3,7 @@ import {
   colorProp,
   highContrastProp,
   radiusProp,
-  CONTROL_SIZES,
+  BAR_SIZES,
   sizeProp,
   VARIANTS,
   variantProp,
@@ -11,7 +11,7 @@ import {
 
 /** Button and Icon Button share their props, as in Radix Themes. */
 export const buttonProps = {
-  size: sizeProp(CONTROL_SIZES, "md"),
+  size: sizeProp(BAR_SIZES, "md"),
   variant: variantProp(VARIANTS, "solid"),
   color: colorProp,
   highContrast: highContrastProp,

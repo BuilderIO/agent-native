@@ -1,5 +1,5 @@
 import {
-  BUILDER_CMS_SAFE_WRITE_MODEL,
+  isBuilderCmsWritableModel,
   type ContentDatabaseSourceWriteOwner,
 } from "./api.js";
 import { isDocumentPropertyDateValue } from "./properties.js";
@@ -50,7 +50,7 @@ export function contentDatabaseSourceFieldSavesEditsToSource(field: {
 }) {
   return (
     field.sourceType === "builder-cms" &&
-    field.sourceTable === BUILDER_CMS_SAFE_WRITE_MODEL &&
+    isBuilderCmsWritableModel(field.sourceTable) &&
     sourceOwnsItsRows(field.sourceMetadataJson) &&
     field.mappingType === "property" &&
     typeof field.sourceFieldKey === "string" &&

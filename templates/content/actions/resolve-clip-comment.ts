@@ -38,6 +38,7 @@ export default defineAction({
     ),
   }),
   outputSchema: answerSchema,
+  mcpTool: "search",
   run: async ({ documentId, recordingId, threadId, resolved }, ctx) => {
     const reader = await authorizeClipCommenter(documentId, ctx);
     const result = await writeClipComment({

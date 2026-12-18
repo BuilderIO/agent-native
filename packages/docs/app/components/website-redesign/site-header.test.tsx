@@ -10,6 +10,7 @@ vi.mock("../SearchModal", () => ({
     open ? <div data-testid="search-modal" /> : null,
 }));
 import { docsI18nCatalog } from "../../i18n";
+import * as storeFlag from "../store-site/store-site-flag";
 import { SnackbarProvider } from "./ds/snackbar";
 import { SiteHeader } from "./site-header";
 
@@ -37,6 +38,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();
+  vi.unstubAllGlobals();
 });
 
 function renderHeader(starCount: number | null = 1234, path = "/") {
@@ -58,6 +60,37 @@ function renderHeader(starCount: number | null = 1234, path = "/") {
 }
 
 describe("SiteHeader search", () => {
+  it("keeps Download in the desktop and mobile header while cutover is enabled", () => {
+    using rollback = vi.spyOn(storeFlag, "useStoreSite");
+    rollback.mockReturnValue(false);
+    renderHeader(1234, "/docs/?appsCutover=1");
+
+    expect(
+      screen.getByRole("link", { name: "Download" }).getAttribute("href"),
+    ).toBe("/download/?appsCutover=1");
+
+    const toggle = screen.getByRole("button", {
+      name: "Toggle navigation menu",
+    });
+    fireEvent.click(toggle);
+    const downloadLinks = screen.getAllByRole("link", { name: "Download" });
+    expect(downloadLinks.map((link) => link.getAttribute("href"))).toEqual([
+      "/download/?appsCutover=1",
+      "/download/?appsCutover=1",
+    ]);
+    const menuDownload = downloadLinks.at(1);
+    if (!menuDownload) throw new Error("menu Download link missing");
+    fireEvent.click(menuDownload);
+    expect(screen.getByTestId("location").textContent).toBe("/download/");
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    expect(screen.getByRole("link", { name: "Download" })).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("link", { name: "Docs" }));
+    fireEvent.click(toggle);
+    expect(screen.getByTestId("location").textContent).toBe("/docs/");
+    expect(screen.queryByRole("link", { name: "Download" })).toBeNull();
+  });
+
   it("keeps the mobile docs navigation in the sticky header stack", () => {
     const { container } = renderHeader(1234, "/docs/");
 
@@ -81,14 +114,29 @@ describe("SiteHeader search", () => {
     expect(header?.querySelector(".absolute.top-full")).toBeTruthy();
   });
 
-  it("renders the server-provided GitHub star count", () => {
+  it("tracks macOS downloads and preserves the cutover query", () => {
+    const sendEvent = vi.fn();
+    vi.stubGlobal("AhrefsAnalytics", { sendEvent });
+    renderHeader(4647, "/?appsCutover=1");
+    const download = screen.getByRole("link", { name: "Download for macOS" });
+    expect(download.getAttribute("href")).toBe("/download/?appsCutover=1");
+    fireEvent.click(download);
+    expect(screen.getByTestId("location").textContent).toBe("/download/");
+    expect(sendEvent.mock.calls).toEqual([["nav_download_click", undefined]]);
+  });
+
+  it("renders the server-provided GitHub star count on the legacy site", () => {
+    using rollback = vi.spyOn(storeFlag, "useStoreSite");
+    rollback.mockReturnValue(false);
     renderHeader(4647);
     expect(
       screen.getAllByRole("link", { name: "GitHub — 4.6k stars" }),
     ).toHaveLength(1);
   });
 
-  it("reserves the GitHub button width without a server count", () => {
+  it("reserves the legacy GitHub button width without a server count", () => {
+    using rollback = vi.spyOn(storeFlag, "useStoreSite");
+    rollback.mockReturnValue(false);
     renderHeader(null);
     expect(screen.getByRole("link", { name: "GitHub" }).className).toContain(
       "min-w-[96px]",
@@ -104,7 +152,7 @@ describe("SiteHeader search", () => {
   it("opens the modal from the search trigger", async () => {
     renderHeader();
 
-    fireEvent.click(screen.getAllByRole("button", { name: "Search docs" })[0]);
+    fireEvent.click(screen.getByRole("button", { name: "Search" }));
 
     expect(await screen.findByTestId("search-modal")).toBeTruthy();
   });
@@ -129,10 +177,25 @@ describe("SiteHeader search", () => {
     fireEvent.click(toggle);
     expect(toggle.getAttribute("aria-expanded")).toBe("true");
 
+    for (const [name, path] of [
+      ["Apps", "/apps/"],
+      // oracle-change: the Mods tab now has a dedicated URL.
+      ["Mods", "/apps/mods/"],
+      ["Mod CLI", "/docs/mod-cli/"],
+      ["Download for macOS", "/download/"],
+      ["Framework", "/framework/"],
+      ["Docs", "/docs/desktop/"],
+    ] as const) {
+      expect(
+        screen
+          .getAllByRole("link", { name })
+          .map((link) => link.getAttribute("href")),
+      ).toEqual([path, path]);
+    }
     const docsLinks = screen.getAllByRole("link", { name: "Docs" });
     fireEvent.click(docsLinks[docsLinks.length - 1]);
 
     expect(toggle.getAttribute("aria-expanded")).toBe("false");
-    expect(screen.getByTestId("location").textContent).toBe("/docs/");
+    expect(screen.getByTestId("location").textContent).toBe("/docs/desktop/");
   });
 });

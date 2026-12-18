@@ -1,6 +1,7 @@
 import type { ContentDatabaseView } from "./api.js";
 
 export const DATABASE_TABLE_GUTTER_WIDTH = 56;
+export const DATABASE_TABLE_CHECKBOX_GUTTER_WIDTH = 32;
 const DATABASE_TABLE_MIN_SCROLLABLE_WIDTH = 120;
 
 export type DatabaseFrozenColumnGeometry = {
@@ -59,17 +60,23 @@ export function withSavedTableColumnPresentation<
 export function databaseColumnWraps(
   view: Pick<ContentDatabaseView, "wrapCells" | "columnWrapOverrides">,
   columnId: string,
+  wrapsByDefault = false,
 ) {
-  return view.columnWrapOverrides?.[columnId] ?? view.wrapCells === true;
+  return (
+    view.columnWrapOverrides?.[columnId] ??
+    (view.wrapCells === true || wrapsByDefault)
+  );
 }
 
 export function withDatabaseColumnWrap(
   view: ContentDatabaseView,
   columnId: string,
   wrap: boolean,
+  wrapsByDefault = false,
 ): ContentDatabaseView {
   const overrides = { ...view.columnWrapOverrides };
-  if (wrap === (view.wrapCells === true)) delete overrides[columnId];
+  if (wrap === (view.wrapCells === true || wrapsByDefault))
+    delete overrides[columnId];
   else overrides[columnId] = wrap;
   return { ...view, columnWrapOverrides: overrides };
 }

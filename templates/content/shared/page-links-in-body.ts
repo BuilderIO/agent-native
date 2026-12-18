@@ -1,5 +1,10 @@
 import { isContentLinkId, normalizeNotionPageId } from "./content-links.js";
+import { wikiPageNameKey } from "./import/wiki-links.js";
 import { nfmToDoc, type PMNode } from "./nfm.js";
+import {
+  PENDING_WIKI_HREF_PREFIX,
+  pendingWikiTarget,
+} from "./wiki-link-href.js";
 
 export const PAGE_LINKS_MAX_PER_PAGE = 1_000;
 
@@ -9,6 +14,7 @@ export const PAGE_LINK_MARKERS = [
   "documentId=",
   "<page",
   "<mention-page",
+  `](${PENDING_WIKI_HREF_PREFIX}`,
 ] as const;
 
 export const NOTION_LINK_HOSTS = ["notion.so", "notion.site"] as const;
@@ -24,6 +30,18 @@ export type PageLinkReference = {
 
 export function notionPageLinkTarget(notionKey: string): string {
   return `notion:${notionKey}`;
+}
+
+export const WIKI_PAGE_LINK_TARGET_PREFIX = "wiki:";
+
+export function wikiPageLinkTarget(nameKey: string): string {
+  return `${WIKI_PAGE_LINK_TARGET_PREFIX}${nameKey}`;
+}
+
+export function wikiNameKeyOfHref(href: unknown): string | null {
+  if (typeof href !== "string") return null;
+  const pending = pendingWikiTarget(href.trim());
+  return pending ? wikiPageNameKey(pending.name) : null;
 }
 
 export function mayHoldPageLinks(body: string | null | undefined): boolean {
@@ -121,7 +139,9 @@ export function pageLinkReferencesInBody(
     if (typeof href !== "string") return;
     const target = href.trim();
     const notionKey = notionPageKeyFromHref(target);
+    const wikiKey = inPageAtom ? null : wikiNameKeyOfHref(target);
     if (notionKey) add(notionPageLinkTarget(notionKey), false);
+    else if (wikiKey) add(wikiPageLinkTarget(wikiKey), false);
     else addPage(pageIdFromHref(target), !inPageAtom && isAbsoluteHref(target));
   };
   const visit = (node: PMNode) => {

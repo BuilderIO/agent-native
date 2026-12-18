@@ -2,17 +2,66 @@ import { commentAttributionMessagesByLocale } from "../../shared/comment-attribu
 import { buildMessagesForLocale } from "../i18n-data";
 
 const database = {
+  subItems: "Unterelemente",
+  subItemsParentColumnName: "Übergeordnet",
+  addSubItem: "Unterelement hinzufügen",
+  newSubItemTitle: "Titel des neuen Unterelements",
+  openSubItemsOf: "Unterelemente von {{title}} einblenden",
+  closeSubItemsOf: "Unterelemente von {{title}} ausblenden",
+  subItemsContextRow: "Angezeigt, weil ein Unterelement passt",
+  failedToAddSubItem: "Unterelement konnte nicht hinzugefügt werden",
+  subItemAddedAtTopLevel:
+    "Die Zeile wurde hinzugefügt, aber nicht als Unterelement",
+  subItemLoop:
+    "Eine Zeile kann nicht unter sich selbst oder unter einem ihrer eigenen Unterelemente angeordnet werden.",
+  subItemOneParent: "Eine Zeile kann nur eine übergeordnete Zeile haben.",
+  failedToTurnOnSubItems: "Unterelemente konnten nicht aktiviert werden",
+  searchForAParent: "Übergeordnete Zeile suchen",
+  removeParent: "Übergeordnete Zeile entfernen",
+  dependencies: "Abhängigkeiten",
+  dependenciesBlockedByColumnName: "Blockiert durch",
+  dependenciesBlockingColumnName: "Blockiert",
+  dependencyLoop:
+    "Eine Zeile kann nicht durch sich selbst blockiert werden und auch nicht durch eine Zeile, die sie direkt oder über andere Zeilen bereits blockiert.",
+  dependencyRowNotEditable:
+    "Du kannst eine dieser Zeilen nicht bearbeiten, deshalb kann sich ihr „Blockiert durch“ nicht ändern.",
+  dependencyChanged:
+    "Diese Zeilen haben sich beim Speichern geändert. Versuch es noch einmal.",
+  failedToTurnOnDependencies: "Abhängigkeiten konnten nicht aktiviert werden",
+  turnOffDependenciesQuestion: "Abhängigkeiten deaktivieren?",
+  turnOffDependenciesDescription:
+    "Dadurch werden die Spalten „Blockiert durch“ und „Blockiert“ mit allen ihren Verknüpfungen gelöscht. Das lässt sich nicht rückgängig machen.",
+  turnOff: "Deaktivieren",
+  failedToTurnOffDependencies:
+    "Abhängigkeiten konnten nicht deaktiviert werden",
+  searchForABlocker: "Zeile suchen, die diese blockiert",
+  clearBlockedBy: "„Blockiert durch“ leeren",
   fitToWidth: "An Breite anpassen",
   githubLinkTitle: "GitHub-Ordner verknüpfen",
   githubNewCollectionTitle: "Neue Sammlung aus einem GitHub-Ordner",
   githubLinkDescription:
-    "Die Dokumente des Ordners erscheinen hier als schreibgeschützte Seiten und aktualisieren sich von selbst, wenn sich die Dateien auf GitHub ändern.",
+    "Die Dokumente des Ordners erscheinen hier als Seiten und aktualisieren sich von selbst, wenn sich die Dateien auf GitHub ändern.",
   githubNewCollectionDescription:
-    "Content erstellt eine Sammlung mit dem Namen des Ordners. Die Dokumente des Ordners erscheinen dort als schreibgeschützte Seiten und aktualisieren sich von selbst, wenn sich die Dateien auf GitHub ändern.",
+    "Content erstellt eine Sammlung mit dem Namen des Ordners. Die Dokumente des Ordners erscheinen dort als Seiten und aktualisieren sich von selbst, wenn sich die Dateien auf GitHub ändern.",
   githubLinkUrlLabel: "Link zum GitHub-Ordner",
   githubLinkUrlHelp:
     "Öffne den Ordner auf GitHub und kopiere die Adresse aus deinem Browser.",
   githubLinkCheck: "Ordner prüfen",
+  githubModeHeading: "Bearbeiten",
+  githubModeViewOnly: "Nur ansehen",
+  githubModeViewOnlyHelp:
+    "Um eine Seite zu ändern, bearbeite ihre Datei auf GitHub.",
+  githubModeReview: "Vor dem Zurückschreiben prüfen",
+  githubModeReviewHelp:
+    "Seiten werden hier bearbeitet. Der GitHub-Bot von Content schlägt diese Änderungen in einem Pull Request vor, und jeder Push wird mit ihnen zusammengeführt.",
+  githubModeBotNotInstalled:
+    "Zum Bearbeiten hier braucht dieses Repository den GitHub-Bot von Content.",
+  githubModeInstallBot: "Bot auf GitHub installieren",
+  githubModeCheckAgain: "Erneut prüfen",
+  githubModeBotSuspended:
+    "Der GitHub-Bot von Content ist auf diesem Repository gesperrt. Wer das Repository verwaltet, kann ihn in den GitHub-Einstellungen wieder aktivieren.",
+  githubModeBotUnreachable:
+    "Der GitHub-Bot von Content konnte für dieses Repository nicht geprüft werden.",
   githubLinkReading: "Ordner auf GitHub wird gelesen…",
   githubConnectChecking: "Deine GitHub-Verbindung wird geprüft…",
   githubConnectPrompt:
@@ -167,6 +216,8 @@ const database = {
     "Seiteninhalte werden geladen: {{done}} von {{total}}",
   sourceEditingGitHub:
     "Du kannst diese Seiten hier nicht bearbeiten. Bearbeite sie auf GitHub.",
+  sourceEditingGitHubReview:
+    "Du kannst diese Seiten hier bearbeiten. Wenn der GitHub-Bot von Content auf diesem Repository installiert ist, schlägt er diese Änderungen in einem Pull Request vor. Jeder Push zu GitHub wird mit ihnen zusammengeführt.",
   sourceEditingNotion:
     "Du kannst die Details aus Notion hier nicht bearbeiten. Bearbeite sie in Notion.",
   sourceEditingBuilderDetails:
@@ -422,6 +473,8 @@ const database = {
   checksOnly: "Nur Prüfungen",
   pushed: "Übertragen",
   ready: "Bereit",
+  openFullScreen: "Im Vollbild öffnen",
+  closeFullScreen: "Vollbild schließen",
   openAsFullPage: "Als vollständige Seite öffnen",
   pick: "und auswählen",
   addAStatusSelectMultiSelectOrCheckboxPropertyToGroup:
@@ -757,6 +810,15 @@ const databaseExactEnglish = {
 };
 
 const localFiles = {
+  localWorkingCopies: "Lokale Arbeitskopien",
+  workingCopyAdded: "Hinzugefügt {{time}}",
+  workingCopyUnavailable: "Arbeitskopie nicht mehr verfügbar",
+  workingCopyMediaUnavailable:
+    "Bilder und Medien können einer Seite einer Arbeitskopie nicht hinzugefügt werden.",
+  workingCopyLocalMediaHidden:
+    "Lokale Medien werden in einer Arbeitskopie nicht angezeigt.",
+  workingCopyBlockHidden:
+    "Dieser Block wird in einer Arbeitskopie nicht angezeigt.",
   interruptedPicker:
     "Die Ordnerauswahl wurde beim letzten Mal nicht abgeschlossen und ist daher in diesem Browserprofil deaktiviert. Verwende Agent-Native Desktop, Chrome, Edge oder einen anderen Chromium-Browser.",
   unsupportedElectron:
@@ -810,6 +872,32 @@ const editor = {
   githubSourceReadOnly:
     "Nur Ansicht. Diese Seite folgt einer Datei in GitHub und wird nach jedem Push aktualisiert.",
   githubSourceOpenFile: "In GitHub öffnen",
+  githubSourceReview:
+    "Diese Seite folgt einer Datei in GitHub. Wenn der GitHub-Bot von Content auf dem Repository installiert ist, schlägt er Änderungen von hier in einem Pull Request vor. Jeder Push wird mit diesen Änderungen zusammengeführt.",
+  githubSourceConflict:
+    "Ein Push zu GitHub hat etwas geändert, das auch hier bearbeitet wurde. Deshalb hat diese Seite ihre Änderungen behalten und diese Version der Datei übersprungen.",
+  githubSourceUseFile: "GitHub-Version verwenden",
+  githubSourceUseFileConfirmTitle: "GitHub-Version dieser Seite verwenden?",
+  githubSourceUseFileConfirmBody:
+    "Text, Titel und Spalten der Seite werden zu denen der Datei. Früherer Text und der Titel bleiben im Verlauf, frühere Spaltenwerte nicht.",
+  githubSourceTakingFile: "GitHub-Version wird übernommen…",
+  githubSourceUseFileFailed:
+    "Die GitHub-Version konnte nicht übernommen werden. Versuche es erneut.",
+  githubSourceUseFileQueued:
+    "Content übernimmt die GitHub-Version bei der nächsten Synchronisierung, sofern niemand die Seite vorher bearbeitet.",
+  githubSourceTryAgain: "Erneut versuchen",
+  githubSourceUseFileHeldAgain:
+    "Die Seite wurde nach der Anfrage bearbeitet. Content hat diese Änderungen behalten und die GitHub-Version nicht übernommen.",
+  githubSourceReviewSends:
+    "Diese Seite folgt einer Datei in GitHub. Änderungen hier gehen in einen Pull Request, und jeder Push wird mit ihnen zusammengeführt.",
+  githubWriteBackInPullRequest: "In PR #{{number}}",
+  githubWriteBackWaiting: "Neue Änderungen warten",
+  githubWriteBackWaitingReason:
+    "Neue Änderungen an dieser Seite warten darauf, an GitHub gesendet zu werden.",
+  githubWriteBackRefused: "Neue Änderungen nicht gesendet",
+  githubWriteBackRefusedReason:
+    "Neue Änderungen an dieser Seite können nicht an GitHub gesendet werden.",
+  githubWriteBackLine: "Siehe Zeile {{line}} der Datei.",
   syncedPageBuilder: "Diese Seite stammt aus dem Modell {{name}} in Builder.",
   syncedPageBuilderReadOnly:
     "Änderungen hier werden nicht an Builder gesendet.",
@@ -822,6 +910,8 @@ const editor = {
   syncedPageSourceUnreadable:
     "Es konnte nicht geprüft werden, woher diese Seite stammt.",
   syncedPageCheckAgain: "Erneut versuchen",
+  localFileMissing:
+    "Datei nicht mehr verfügbar. Sie wurde auf dem Datenträger verschoben oder gelöscht, daher kann diese Seite nicht bearbeitet werden.",
   textColor: "Textfarbe",
   resizeColumns: "Spaltenbreite ändern",
   backgroundColor: "Hintergrundfarbe",
@@ -1025,6 +1115,8 @@ const editor = {
     imageAdded: "Bild hinzugefügt",
     imagesAdded: "Bilder hinzugefügt",
     imageBroken: "Bild konnte nicht geladen werden",
+    audioBroken: "Audio konnte nicht geladen werden",
+    videoBroken: "Video konnte nicht geladen werden",
     imageCopied: "Bild kopiert.",
     imageDownloadStarted: "Bild-Download gestartet.",
     imageLinkHint: "Funktioniert mit jedem Bild aus dem Internet",
@@ -1178,6 +1270,8 @@ const editor = {
     noMatchingPropertyTypes: "Keine passenden Immobilientypen",
     typeChangeUnavailable:
       "Der Eigenschaftstyp kann zum Schutz bestehender Werte nicht geändert werden.",
+    propertyChangedElsewhere:
+      "Diese Eigenschaft wurde an anderer Stelle geändert, daher wurde deine Änderung nicht gespeichert. Jetzt werden ihre neuesten Einstellungen angezeigt.",
     notMappedToBuilder: "Nicht dem Builder zugeordnet.",
     onlyBlocksPropertyWarning:
       "Dies ist die einzige Blockeigenschaft, die in diesem Objekttyp vorhanden ist. Dadurch wird der Hauptinhalt (Body) für alle Objekte dieses Typs gelöscht.",
@@ -1284,6 +1378,13 @@ const editor = {
     collapsibleBlockDescription: "Zusammenklappbarer Block",
     database: "Sammlung",
     databaseDescription: "Inline-Sammlung auf dieser Seite",
+    linkedView: "Verknüpfte Ansicht einer Sammlung",
+    linkedViewDescription:
+      "Eine vorhandene Sammlung hier mit eigenen Tabs zeigen",
+    linkedViewSearch: "Sammlungen suchen…",
+    linkedViewLoading: "Sammlungen werden geladen…",
+    linkedViewLoadFailed: "Sammlungen konnten nicht geladen werden",
+    linkedViewEmpty: "Keine Sammlungen gefunden",
     collectionInline: "Sammlung — eingebettet",
     collectionInlineDescription: "Eine Sammlung in dieser Seite hinzufügen",
     collectionFullPage: "Sammlung — ganze Seite",
@@ -1402,6 +1503,8 @@ const editor = {
       "Jeder in Ihrer Organisation, der über den Link verfügt, kann ihn ansehen",
     pin: "Anheften",
     unpin: "Lösen",
+    fullWidth: "Volle Breite",
+    fullWidthUpdateFailed: "Die Seitenbreite konnte nicht geändert werden.",
     printDialogOpened: "Druckdialog geöffnet",
     printDialogOpenedDescription:
       "Wählen Sie Als PDF speichern, um den Export abzuschließen.",
@@ -1548,10 +1651,12 @@ const rawLiterals = {
   publicDocument: {
     chat: "Chat",
     freeAndOpenSource: "Kostenlos und Open Source auf GitHub",
+    openToRead: "Öffne diese Seite in Content, um sie zu lesen.",
     pagePath: "Seitenpfad",
     privateDescription:
       "Bitte den Eigentümer, es mit deinem Konto oder Arbeitsbereich zu teilen, bevor du diesen Link öffnest.",
     privateTitle: "Dieses Dokument ist privat",
+    restInContent: "Das ist der Anfang der Seite. Der Rest steht in Content.",
     signIn: "Anmelden",
     signUp: "Registrieren",
     signUpFree: "Kostenlos registrieren",
@@ -1609,6 +1714,12 @@ const comments = {
   suggestionRemoveText: "„{{text}}“ entfernen",
   suggestionAddParagraph: "Absatz „{{text}}“ hinzufügen",
   suggestionRemoveParagraph: "Absatz „{{text}}“ entfernen",
+  suggestionFormat: "„{{text}}“ formatieren: {{formats}}",
+  suggestionRemoveFormat: "Formatierung von „{{text}}“ entfernen: {{formats}}",
+  suggestionAddLineBreak: "Zeilenumbruch nach „{{text}}“ einfügen",
+  suggestionRemoveLineBreak: "Zeilenumbruch nach „{{text}}“ entfernen",
+  suggestionAddParagraphBreak: "Absatzumbruch nach „{{text}}“ einfügen",
+  suggestionRemoveParagraphBreak: "Absatzumbruch nach „{{text}}“ entfernen",
   suggestionDetails: "Vorschlagsdetails",
   proposalEditCount_one: "{{count}} Änderung",
   proposalEditCount_other: "{{count}} Änderungen",
@@ -1667,6 +1778,7 @@ const reference = {
 const sidebarPinned = {
   recent: "Zuletzt besucht",
   customizeSidebar: "Seitenleiste anpassen",
+  sections: "Seitenleistenbereiche",
   noRecentVisits: "Keine letzten Besuche",
   noPinnedItems: "Keine angehefteten Elemente",
   showMore: "Mehr anzeigen",
@@ -1720,6 +1832,14 @@ const exactEnglish = {
     suggestionRejectFailed: "Vorschlag konnte nicht abgelehnt werden",
     proposalAcceptFailed: "Vorschläge konnten nicht angenommen werden",
     proposalRejectFailed: "Vorschläge konnten nicht abgelehnt werden",
+    suggestionUndoAcceptFailed:
+      "Das Annehmen des Vorschlags konnte nicht rückgängig gemacht werden",
+    suggestionUndoAcceptEdited:
+      "Der Text wurde nach dem Annehmen bearbeitet, daher bleibt der Vorschlag angenommen. Ändere den Text selbst zurück.",
+    suggestionUndoAcceptDecidedAgain:
+      "Er wurde seitdem erneut geöffnet oder angenommen und bleibt daher, wie er ist.",
+    suggestionRedoAcceptChanged:
+      "Er wurde nach dem Rückgängigmachen des Annehmens geändert und bleibt daher, wie er ist.",
     suggestionDecisionReverted:
       "Er ist wieder offen. Alles, was Sie seitdem eingegeben haben, bleibt erhalten.",
     proposalDecisionReverted:
@@ -1857,6 +1977,47 @@ const history = {
   historyGroupGitHub: "Aus GitHub synchronisiert",
   historyGroupOperation: "Vorgang",
   historyGroupRestore: "Wiederherstellung",
+  historyGroupNamed: "Benannte Version",
+  historyAllChanges: "Alle Änderungen",
+  historyCompareIdentical: "Diese Version entspricht der aktuellen Seite.",
+  historyCompareLabel: "Änderungen von dieser Version zur aktuellen Seite",
+  historyCompareLoadError: "Vergleich mit der aktuellen Seite fehlgeschlagen.",
+  historyCompareTitle: "Titel",
+  historyCompareWithCurrent: "Mit aktueller Version vergleichen",
+  historyNameCurrentVersion: "Aktuelle Version benennen",
+  historyNameVersion: "Diese Version benennen",
+  historyNamedVersions: "Benannte Versionen",
+  historyPreview: "Vorschau",
+  historyRemoveVersionName: "Namen entfernen",
+  historyRenameVersion: "Umbenennen",
+  historySaveVersionName: "Namen speichern",
+  historyVersionNameFailed: "Diese Version konnte nicht benannt werden.",
+  historyVersionNameLabel: "Versionsname",
+  historyVersionNameRemoved: "Name entfernt.",
+  historyVersionNameTaken:
+    "Eine andere Version dieser Seite heißt bereits „{{name}}“.",
+  historyVersionNamed: "Als „{{name}}“ gespeichert.",
+  historyViewMode: "Anzeigen",
+  historyGroupUndo: "Rückgängig",
+  historyGroupAgentUndo: "Rückgängig durch Agent",
+  historyViewChanges: "Änderungen anzeigen",
+  historyChangesLoadError: "Diese Änderungen konnten nicht geladen werden.",
+  historyChangesNone: "Hier gibt es keine Änderungen.",
+  historyChangesInParts:
+    "Zwischendurch hat jemand anderes die Seite bearbeitet, daher erscheinen diese Änderungen in Teilen.",
+  historyChangesMore: "Die ersten 100 Änderungen werden angezeigt.",
+  historyUndoChanges: "Diese Änderungen rückgängig machen",
+  historyUndoingChanges: "Wird rückgängig gemacht…",
+  historyUndoTooMany:
+    "Zu viele Änderungen für einen Schritt. Stellen Sie stattdessen einen Prüfpunkt wieder her.",
+  historyUndoFailed:
+    "Diese Änderungen konnten nicht rückgängig gemacht werden.",
+  historyChangesUndone: "Änderungen rückgängig gemacht.",
+  historyUndoAlreadyDone: "Diese Änderungen sind bereits rückgängig gemacht.",
+  historyUndoPartly:
+    "Rückgängig gemacht, außer Blöcken, die seitdem jemand bearbeitet hat. Sie bleiben, wie sie sind. So hatten diese Änderungen sie verändert.",
+  historyUndoNothing:
+    "Nichts rückgängig gemacht: Jeder geänderte Block wurde seitdem bearbeitet und bleibt, wie er ist. So hatten diese Änderungen sie verändert.",
   historyLoadError: "Versionsverlauf konnte nicht geladen werden.",
   historyLoadMore: "Mehr laden",
   historyLinkedLocalRestoreUnavailable:
@@ -2055,6 +2216,18 @@ const overrides = {
     labCreativeContext: "Kreativer Kontext",
     labCreativeContextDescription:
       "Verbinden und Wiederverwenden von geregeltem Referenzkontext in Content.",
+    labRules: "Regeln",
+    labRulesDescription:
+      "Setzt eine Spalte einer Sammlung automatisch, wenn eine Zeile hinzukommt oder sich eine andere Spalte ändert.",
+    labSubItems: "Unterelemente",
+    labSubItemsDescription:
+      "Ordnet die Zeilen einer Sammlung in Tabellen- und Listenansichten unter einer übergeordneten Zeile an und listet die Unterelemente jeder Zeile auf ihrer Seite auf.",
+    labDependencies: "Abhängigkeiten",
+    labDependenciesDescription:
+      "Gibt einer Sammlung die Spalten „Blockiert durch“ und „Blockiert“, damit eine Zeile angeben kann, auf welche Zeilen sie wartet.",
+    labSaveCheck: "Prüfung des Speicherns",
+    labSaveCheckDescription:
+      "Vergleicht beim Schreiben, was Content speichert, mit dem, was die neue Art zu speichern speichern würde. Deine Seiten werden wie gewohnt gespeichert, und die Ergebnisse enthalten nie deine Texte.",
     labSlashAdvancedCode: "Erweiterte Codeblöcke",
     labSlashAdvancedCodeDescription:
       "Fügt Code- und Code-Tab-Blöcke zum Slash-Menü hinzu.",
@@ -2084,6 +2257,9 @@ const overrides = {
     pageMissing: "Diese Seite gibt es nicht",
     pageInTrash: "Diese Seite liegt im Papierkorb",
     pageInTrashAskOwner: "Bitte den Eigentümer, sie wiederherzustellen.",
+    pageInTrashFileDeleted:
+      "Ihre Datei wurde gelöscht oder aus dem Ordner verschoben, daher liegt diese Seite im Papierkorb. Beim Wiederherstellen wird die Datei nicht neu erstellt.",
+    localFileGone: "Datei nicht mehr verfügbar",
     openTrash: "Papierkorb öffnen",
     goToMyPages: "Zu meinen Seiten",
     noPageDescription:
@@ -2226,6 +2402,7 @@ const overrides = {
     t3NewThread: "Neuer Thread",
     t3PickedThread: "Gewählter Thread",
     t3LastAnsweredHere: "Hat zuletzt auf dieser Seite geantwortet",
+    t3AnsweringThisDiscussion: "Antwortet in dieser Diskussion",
     t3OtherThreads: "Letzte Threads",
     t3NoThreads: "Keine passenden Threads.",
     t3ThreadsLoadFailed:

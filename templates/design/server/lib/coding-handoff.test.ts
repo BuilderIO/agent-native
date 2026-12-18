@@ -125,6 +125,44 @@ describe("coding handoff helpers", () => {
     );
   });
 
+  it("applies handoff tokens outside authored media queries", () => {
+    const styles =
+      "<style>:root{--ink:navy}@media(max-width:600px){:root{--ink:purple}}</style>";
+    const document =
+      "<html><head>" + styles + "</head><body>Card</body></html>";
+    const { files } = buildDesignHandoffPayload({
+      design: { id: "design", title: "Card" },
+      files: [{ filename: "index.html", fileType: "html", content: document }],
+      resolvedCssVars: { "--ink": "green" },
+    });
+
+    expect(files).toHaveLength(1);
+    for (const { content } of files) {
+      expect(content).toContain(styles);
+      expect(content.indexOf("--ink: green")).toBeGreaterThan(
+        content.indexOf(styles) + styles.length,
+      );
+    }
+  });
+
+  it.each([
+    { filename: "Card.jsx", fileType: "jsx" },
+    { filename: "Card.tsx", fileType: null },
+  ])("preserves $filename source alongside resolved tokens", (file) => {
+    const source =
+      'const css = ":root { --accent: red }";\nexport default () => <style>{css}</style>;';
+    const resolvedCssVars = { "--accent": "blue" };
+    const payload = buildDesignHandoffPayload({
+      design: { id: "design", title: "Card" },
+      files: [{ ...file, content: source }],
+      resolvedCssVars,
+    });
+
+    expect(payload.files[0]?.content).toBe(source);
+    expect(payload.appliedDesignTokens).toEqual(resolvedCssVars);
+    expect(buildDesignHandoffMarkdown(payload)).toContain("--accent: blue;");
+  });
+
   it("leaves files untouched when no resolved tokens are passed", () => {
     const payload = buildDesignHandoffPayload({
       design: { id: "d", title: "Plain", projectType: "prototype" },
@@ -199,5 +237,27 @@ describe("coding handoff helpers", () => {
       "https://design.example.com/api/design-handoff/design_123.zip?token=x",
     );
     expect(prompt).toContain("2 files");
+  });
+});
+
+describe("coding handoff bundle contents", () => {
+  it("leaves the editor's board file out", () => {
+    const payload = buildDesignHandoffPayload({
+      design: { id: "design_123", title: "Pricing" },
+      files: [
+        { filename: "__board__.html", fileType: "html", content: "" },
+        { filename: "pricing.html", fileType: "html", content: "<main/>" },
+      ],
+    });
+
+    expect(payload.files.map((file) => file.filename)).toEqual([
+      "pricing.html",
+    ]);
+  });
+
+  it("keeps a non-Latin title in the ZIP filename", () => {
+    expect(buildHandoffZipFilename("価格ページ")).toBe(
+      "価格ページ-agent-handoff.zip",
+    );
   });
 });

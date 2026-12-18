@@ -1317,6 +1317,32 @@ describe("morph findings from the third review round", () => {
   );
 });
 
+describe("head style order", () => {
+  it(
+    "inserts a new head style after the existing ones so it wins the cascade",
+    { timeout: 30_000 },
+    async () => {
+      await withBridgedPage(BASE_BODY, async (page) => {
+        await replaceDocument(
+          page,
+          documentHtml(
+            BASE_BODY,
+            "<style>.card{color:red}</style><style>.card{color:green}</style>",
+          ),
+        );
+
+        expect(
+          await page.evaluate(() =>
+            Array.from(document.querySelectorAll("head style"))
+              .map((node) => node.textContent)
+              .filter((text) => text.includes(".card{color:")),
+          ),
+        ).toEqual([".card{color:red}", ".card{color:green}"]);
+      });
+    },
+  );
+});
+
 describe("morph findings from the fourth review round", () => {
   it(
     "leaves an unchanged head script node in place across a head edit",

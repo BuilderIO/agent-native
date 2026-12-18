@@ -17,6 +17,7 @@ import type {
 } from "../action.js";
 import type { ActionEntry } from "../agent/production-agent.js";
 import { auditAttribution } from "../audit/attribution.js";
+import { deployedAction } from "../server/lazy-actions.harness.js";
 import {
   getRequestOrgId,
   getRequestUserEmail,
@@ -102,7 +103,7 @@ const executor = {
 };
 
 beforeAll(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   await ensureScriptLedgerTables();
 });
 
@@ -640,7 +641,7 @@ describe("createScriptWriteGate", () => {
     audits.insert.mockRejectedValueOnce(new Error("audit table locked"));
     await expect(
       writes.settle(begun.ticket, committed, { status: "completed" }),
-    ).resolves.toBeUndefined();
+    ).resolves.toBe("committed");
     const auditItem = async () =>
       (await outbox()).find((item) => item.kind === "audit");
     expect(await auditItem()).toEqual(
@@ -768,7 +769,7 @@ describe("createScriptWriteGate", () => {
     failing = /UPDATE mcp_script_calls/;
     await expect(
       writes.settle(begun.ticket, committed, { status: "completed" }),
-    ).resolves.toBeUndefined();
+    ).resolves.toBe("committed");
     failing = undefined;
     expect((await rows())[0]).toEqual(
       expect.objectContaining({ effect_status: "pending" }),
@@ -802,6 +803,22 @@ describe("createScriptWriteGate", () => {
 
 describe("recoverScriptWrites", () => {
   const actions = { "save-thing": writeEntry() };
+
+  it("settles a write of an action a deploy build has not loaded yet", async () => {
+    const lazy = {
+      "save-thing": deployedAction("save-thing", writeEntry()),
+    };
+    await leavePending(0, "a");
+    receipts.add("a");
+
+    await expect(
+      recoverScriptWrites({
+        appId: "app-a",
+        actions: lazy,
+        now: T0 + 3 * 60_000,
+      }),
+    ).resolves.toEqual({ settled: 1, unsettled: 0 });
+  });
 
   async function leavePending(seq: number, key: string) {
     const writes = gate();

@@ -37,6 +37,9 @@ Link a local document to a Notion page for syncing.
 pnpm action link-notion-page --documentId abc123 --pageId <notion-page-id-or-url>
 ```
 
+A page a local folder owns refuses linking and pulling with `SOURCE_READ_ONLY`;
+its file on that device is where its text changes.
+
 `--pageIdOrUrl` and `--url` are accepted aliases for `--pageId`. There is no
 `--notionPageId` flag — passing it is silently dropped by the action's schema
 and the action fails with "documentId and pageId are required".
@@ -262,7 +265,9 @@ the two copies from drifting.
   it for a push.
 - Because storage is canonical NFM, a no-op sync changes nothing: editing the
   same document in Notion and in the app will not create growing inconsistencies.
-- Always check `connect-notion-status` before attempting sync operations.
+- Inside Content, check `connect-notion-status` before attempting sync
+  operations. It isn't offered over MCP; there, a sync action without a
+  connected Notion account fails with "Connect your Notion account before …".
 - A Notion export is a one-time copy, not a sync. The Import dialog takes the
   export's `.zip` (Markdown & CSV, with subpages); `import-content` takes the
   files inside it and rebuilds the page tree, but lists databases as not

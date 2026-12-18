@@ -37,6 +37,7 @@
  */
 
 import { parseCssColorExtended } from "./color-utils.js";
+import { safeExportBaseName } from "./export-filename.js";
 
 export interface FigmaSvgRect {
   x: number;
@@ -1453,11 +1454,7 @@ export function buildFigmaSvgDocument(args: {
 }
 
 export function safeFigmaSvgFilename(title: string | null | undefined): string {
-  const safe = (title || "design")
-    .replace(/[^a-zA-Z0-9_-]/g, "-")
-    .replace(/-+/g, "-")
-    .replace(/^-|-$/g, "");
-  return `${safe || "design"}-figma-${Date.now()}.svg`;
+  return `${safeExportBaseName(title)}-figma-${Date.now()}.svg`;
 }
 
 export interface RawFigmaSvgTextLine {

@@ -12,6 +12,7 @@ export default defineAction({
     "Submit the finite intent selected for the exact scoped Comment AI Auto operation. This is available only to its isolated classifier session.",
   toolCallable: false,
   schema: z.object({ intent: commentAiIntentSchema }),
+  mcpTool: false,
   run: ({ intent }) => submitCommentAiClassification(intent),
   changeResource: commentAiChangeResource,
 });

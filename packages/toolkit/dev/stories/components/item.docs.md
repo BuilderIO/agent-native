@@ -10,14 +10,18 @@ import {
   ItemActions,
 } from "@agent-native/toolkit/ui/base-ui/item";
 
-<Item>
-  <ItemContent>
-    <ItemTitle>Delivery preferences</ItemTitle>
-  </ItemContent>
-  <ItemActions>
-    <a href="/settings/delivery">Edit preferences</a>
-  </ItemActions>
-</Item>;
+export function Example() {
+  return (
+    <Item>
+      <ItemContent>
+        <ItemTitle>Delivery preferences</ItemTitle>
+      </ItemContent>
+      <ItemActions>
+        <a href="/settings/delivery">Edit preferences</a>
+      </ItemActions>
+    </Item>
+  );
+}
 ```
 
 [Base UI · Composition](https://base-ui.com/react/handbook/composition)

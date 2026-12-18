@@ -231,7 +231,7 @@ describe("AgentKit recoverable failure notices", () => {
     const dismissedRow = view.container.querySelector<HTMLElement>(
       ".agentkit-run-failure",
     );
-    expect(dismissedRow?.dataset.tone).toBe("warning");
+    expect(dismissedRow?.dataset.color).toBe("warning");
     expect(dismissedRow?.textContent).toContain(
       "Connection to the agent was lost.",
     );
@@ -267,7 +267,7 @@ describe("AgentKit recoverable failure notices", () => {
     await view.rerender("thread-lost");
     expect(client.getSnapshot().connection).toBe("error");
     expect(notices(view.container)).toHaveLength(0);
-    expect(row()?.dataset.tone).toBe("warning");
+    expect(row()?.dataset.color).toBe("warning");
     expect(row()?.dataset.errorCode).toBe("network_error");
     expect(row()?.textContent).toContain("Connection to the agent was lost.");
   });

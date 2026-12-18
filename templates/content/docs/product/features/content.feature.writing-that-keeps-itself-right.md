@@ -15,7 +15,7 @@ enhancing_capabilities: []
 increments: []
 feature_proof: null
 publicness: "public"
-last_reviewed: "2026-11-25"
+last_reviewed: "2026-12-01"
 ---
 
 # Feature 34: Writing that keeps itself right

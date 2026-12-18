@@ -1,8 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { MCP_APP_MIME_TYPE } from "../action.js";
 import type { ActionEntry } from "../agent/production-agent.js";
 import { runWithRequestContext } from "../server/request-context.js";
-import { withServerMintedFullAppEmbedStart } from "./build-server.js";
+import {
+  buildLinkArtifacts,
+  mcpAppEmbedOpenLinkMeta,
+  withServerMintedFullAppEmbedStart,
+} from "./build-server.js";
 
 const mint = vi.hoisted(() => vi.fn());
 const ticketOwner = vi.hoisted(() => vi.fn());
@@ -339,5 +344,75 @@ describe("withServerMintedFullAppEmbedStart", () => {
     } finally {
       warn.mockRestore();
     }
+  });
+});
+
+describe("browser links for MCP results", () => {
+  it("renders one Markdown link while preserving the browser URL in metadata", () => {
+    const webUrl = `${ORIGIN}/guide(draft)?mode=preview&copy;=yes`;
+    const label = "Guide [draft]\n  <preview>";
+    const result = buildLinkArtifacts(
+      entry(() => ({ url: webUrl, label })),
+      {},
+      {},
+      { origin: ORIGIN },
+    );
+
+    expect(result.block).toEqual({
+      type: "text",
+      text: `\n\n[Guide \\[draft\\] \\<preview\\> →](${ORIGIN}/guide%28draft%29?mode=preview&copy%3B=yes)`,
+    });
+    expect(result._meta?.["agent-native/openLink"]).toMatchObject({
+      webUrl,
+      desktopUrl: webUrl,
+      label,
+    });
+  });
+
+  it("omits both forms of a link the browser cannot open", () => {
+    const tool = entry(() => ({
+      url: "ftp://app.example.test/guide",
+      label: "Guide",
+    }));
+    expect(buildLinkArtifacts(tool, {}, {}, { origin: ORIGIN })).toEqual({});
+  });
+
+  const resource = {
+    uri: "ui://mail/thread",
+    name: "thread",
+    title: "Thread",
+    html: "<!doctype html><p>Thread</p>",
+    mimeType: MCP_APP_MIME_TYPE,
+  };
+
+  it("keeps the session handoff alongside a separate browser link", () => {
+    expect(
+      mcpAppEmbedOpenLinkMeta(
+        {
+          embedStartUrl: "/_agent-native/embed/start?ticket=demo",
+          deepLinkUrl: "/inbox",
+        },
+        resource,
+        { origin: ORIGIN },
+      ),
+    ).toMatchObject({
+      "agent-native/embedStart": {
+        startUrl: `${ORIGIN}/_agent-native/embed/start?ticket=demo&__an_mcp_chat_bridge=1`,
+      },
+      "agent-native/openLink": { webUrl: `${ORIGIN}/inbox`, label: "Thread" },
+    });
+  });
+
+  it("omits the handoff when its start URL is invalid", () => {
+    expect(
+      mcpAppEmbedOpenLinkMeta(
+        {
+          embedStartUrl: "ftp://app.example.test/session",
+          deepLinkUrl: "/inbox",
+        },
+        resource,
+        { origin: ORIGIN },
+      ),
+    ).toEqual({});
   });
 });

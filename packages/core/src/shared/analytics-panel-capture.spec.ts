@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  analyticsCaptureChartConfigSchema,
   analyticsCaptureRecords,
   analyticsPanelCaptureSchema,
   parseAnalyticsPanelLink,
@@ -177,5 +178,63 @@ describe("analyticsPanelCaptureSchema", () => {
         dashboard: { ...capture.dashboard, url: "javascript:alert(1)" },
       }).success,
     ).toBe(false);
+  });
+  // oracle-change: the panel row reader and its row and paging schemas are reverted with Analytics columns on Content collections; these cases tested only them.
+});
+
+describe("analyticsCaptureChartConfigSchema", () => {
+  it("keeps a column's conditional formatting and drops a malformed one", () => {
+    const conditionalFormat = {
+      scale: "higher-is-better",
+      rules: [{ op: "<", value: 0, tone: "negative" }],
+    };
+    const parsed = analyticsCaptureChartConfigSchema.parse({
+      columns: [
+        { key: "margin", conditionalFormat },
+        { key: "status", conditionalFormat: "red" },
+      ],
+    });
+
+    expect(parsed.columns).toEqual([
+      { key: "margin", conditionalFormat },
+      { key: "status" },
+    ]);
+  });
+
+  it("drops only the malformed parts of a column's formatting", () => {
+    const parsed = analyticsCaptureChartConfigSchema.parse({
+      columns: [
+        {
+          key: "margin",
+          conditionalFormat: {
+            scale: "sideways",
+            rules: [
+              { op: "<", value: 0, tone: "negative" },
+              { op: "~", value: 1, tone: "warning" },
+              null,
+            ],
+          },
+        },
+      ],
+    });
+
+    expect(parsed.columns?.[0]?.conditionalFormat).toEqual({
+      rules: [{ op: "<", value: 0, tone: "negative" }],
+    });
+  });
+
+  it("keeps the first 20 rules of a longer list, as the table applies them", () => {
+    const rules = Array.from({ length: 25 }, (_, value) => ({
+      op: ">",
+      value,
+      tone: "positive",
+    }));
+    const parsed = analyticsCaptureChartConfigSchema.parse({
+      columns: [{ key: "margin", conditionalFormat: { rules } }],
+    });
+
+    expect(parsed.columns?.[0]?.conditionalFormat?.rules).toEqual(
+      rules.slice(0, 20),
+    );
   });
 });

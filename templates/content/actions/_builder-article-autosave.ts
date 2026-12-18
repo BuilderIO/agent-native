@@ -7,8 +7,8 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import {
-  BUILDER_CMS_SAFE_WRITE_MODEL,
   builderEntryEditorUrl,
+  isBuilderCmsWritableModel,
   type BuilderArticleAutosaveReason,
   type BuilderArticleAutosaveState,
   type BuilderArticleAutosaveStatus,
@@ -38,6 +38,7 @@ import {
   resolveBuilderCmsExecutionPushMode,
   resolveBuilderCmsWriteEffect,
 } from "./_builder-cms-write-adapter.js";
+import { builderCmsWriteSettingsFromJson } from "./_builder-cms-write-settings.js";
 import {
   resolveDatabaseForSourceMutation,
   type BuilderUnreadBody,
@@ -154,9 +155,9 @@ function sourceIsWritable(source: {
   metadataJson: string;
 }) {
   return (
-    source.sourceTable === BUILDER_CMS_SAFE_WRITE_MODEL &&
-    parseRecord(source.capabilitiesJson)?.liveWritesEnabled === true &&
-    parseRecord(source.metadataJson)?.writeMode !== "read_only"
+    isBuilderCmsWritableModel(source.sourceTable) &&
+    builderCmsWriteSettingsFromJson(source).liveWritesEnabled &&
+    parseRecord(source.capabilitiesJson)?.liveWritesEnabled === true
   );
 }
 

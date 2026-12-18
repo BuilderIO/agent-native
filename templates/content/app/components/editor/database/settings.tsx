@@ -5,7 +5,7 @@ import {
   useBuilderStatus,
 } from "@agent-native/toolkit/app/settings";
 import {
-  BUILDER_CMS_SAFE_WRITE_MODEL,
+  isBuilderCmsWritableModel,
   type BuilderCmsModelSummary,
   type ContentDatabaseItem,
   type ContentDatabaseOpenPagesIn,
@@ -480,7 +480,7 @@ export function builderSourceLiveWriteControlState(
 ) {
   const isBuilderSource = source?.sourceType === "builder-cms";
   const safeTarget =
-    isBuilderSource && source?.sourceTable === BUILDER_CMS_SAFE_WRITE_MODEL;
+    isBuilderSource && isBuilderCmsWritableModel(source.sourceTable);
   const enabled = source?.capabilities.liveWritesEnabled === true;
   return {
     safeTarget,
@@ -488,11 +488,11 @@ export function builderSourceLiveWriteControlState(
     showAction: safeTarget,
     actionLabel: enabled ? "Disable" : "Enable",
     description: enabled
-      ? "Enabled for autosave writes to the Agent-Native test collection."
+      ? "Enabled for autosave writes to this Builder model."
       : safeTarget
-        ? "Off by default. Enable only when you are ready to send autosave writes to the Agent-Native test collection."
+        ? "Off by default. Enable only when you are ready to send autosave writes to this Builder model."
         : isBuilderSource
-          ? "Unavailable here; live writes are locked to the Agent-Native test collection."
+          ? "Unavailable here; live writes are limited to Builder's blog article models."
           : "Live writes are not available for this source.",
   };
 }

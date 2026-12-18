@@ -124,9 +124,17 @@ export const Sideways: StoryObj = {
       style={{ writingMode: "sideways-lr", width: 240, height: 360 }}
       label="Outline size"
       defaultSize={160}
-      pane={<nav aria-label="Outline">Outline</nav>}
+      className="overflow-hidden rounded-card border border-line"
+      pane={
+        <nav
+          className="h-full w-full bg-surface-nav p-3 type-label"
+          aria-label="Outline"
+        >
+          Outline
+        </nav>
+      }
     >
-      Document
+      <article className="p-3 type-label">Document</article>
     </SplitPane>
   ),
   play: async ({ canvas, userEvent }) => {
@@ -149,7 +157,8 @@ export const Nested: StoryObj = {
       defaultSize={160}
       minSize={96}
       maxSize={320}
-      pane={<h2 className="p-3 type-label">Outline</h2>}
+      className="overflow-hidden rounded-card border border-line"
+      pane={<h2 className="h-full bg-surface-nav p-3 type-label">Outline</h2>}
       style={{ height: 280 }}
     >
       <SplitPane
@@ -159,7 +168,9 @@ export const Nested: StoryObj = {
         minSize={96}
         maxSize={220}
         className="h-full"
-        pane={<h2 className="p-3 type-label">Inspector</h2>}
+        pane={
+          <h2 className="h-full bg-surface-nav p-3 type-label">Inspector</h2>
+        }
       >
         <article className="p-3">Canvas</article>
       </SplitPane>
@@ -184,9 +195,9 @@ export const FractionalLimits: StoryObj<typeof SplitPane> = {
           "--split-pane-handle-size": "7.25px",
         } as React.CSSProperties
       }
-      pane="Inspector"
+      pane={<h2 className="h-full bg-surface-nav p-3 type-label">Inspector</h2>}
     >
-      Document
+      <article className="p-3 type-label">Document</article>
     </SplitPane>
   ),
   play: async ({ canvas, userEvent }) => {

@@ -113,6 +113,7 @@
   let rafId: number | null = null;
   let lastFrameTs: number | null = null;
   let needsRender = false;
+  let animationsPaused = false;
   let scanTimer: ReturnType<typeof setTimeout> | null = null;
   // How large the editor shows this document, from its zoom. Outside the
   // editor nothing sends one, so standalone pages keep full resolution.
@@ -257,14 +258,17 @@
   let io: IntersectionObserver | null = null;
   try {
     io = new IntersectionObserver(function (entries) {
+      let shown = false;
       for (let i = 0; i < entries.length; i++) {
         for (let j = 0; j < mounts.length; j++) {
           if (mounts[j].canvas === entries[i].target) {
             mounts[j].visible = entries[i].isIntersecting;
+            if (entries[i].isIntersecting) shown = true;
           }
         }
       }
-      startLoop();
+      if (shown) requestRender();
+      else startLoop();
     });
   } catch (_err) {
     io = null;
@@ -476,14 +480,15 @@
       lastFrameTs = ts;
     }
     const t = (nowMs() - t0) / 1000;
-    const animate = !reducedMotion && !document.hidden;
+    const animate = !reducedMotion && !document.hidden && !animationsPaused;
     for (let i = mounts.length - 1; i >= 0; i--) {
       const mount = mounts[i];
       if (!mount.el.isConnected) {
         unmount(mount);
         continue;
       }
-      if (mount.visible === false && !needsRender) continue;
+      if ((mount.visible === false || animationsPaused) && !needsRender)
+        continue;
       drawMount(mount, reducedMotion ? 0 : t);
     }
     needsRender = false;
@@ -493,6 +498,7 @@
   function startLoop(): void {
     if (rafId !== null) return;
     if (mounts.length === 0) return;
+    if (animationsPaused && !needsRender) return;
     if (W.requestAnimationFrame) {
       rafId = W.requestAnimationFrame(frame);
     } else {
@@ -590,6 +596,13 @@
       scaleX?: unknown;
       scaleY?: unknown;
     } | null;
+    if (data && data.type === "set-animations-paused") {
+      const paused = (data as { paused?: unknown }).paused === true;
+      if (paused === animationsPaused) return;
+      animationsPaused = paused;
+      if (!paused) requestRender();
+      return;
+    }
     if (!data || data.type !== "set-editor-chrome-scale") return;
     const scale = Math.max(Number(data.scaleX) || 0, Number(data.scaleY) || 0);
     if (!(scale > 0)) return;

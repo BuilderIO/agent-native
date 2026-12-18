@@ -1,0 +1,50 @@
+---
+title: "मॉड CLI और एजेंट स्किल"
+description: "मॉड CLI आपको किसी ओपन-सोर्स ऐप की स्थानीय प्रति देता है। अपने टर्मिनल से या कोडिंग एजेंट के साथ किसी Git ब्रांच पर फीचर जोड़ें।"
+---
+
+# मॉड CLI और एजेंट स्किल
+
+मॉड CLI आपको किसी ओपन-सोर्स ऐप की व्यक्तिगत प्रति देता है। इस त्वरित शुरुआत में आप Excalidraw में [Paste table](/apps/mods/excalidraw-paste-table/) जोड़ेंगे ताकि स्प्रेडशीट सेल को कैनवास पर चिपकाया जा सके। परिवर्तन एक अलग Git ब्रांच पर रहता है।
+
+## CLI सेट अप करें {#setup}
+
+Node.js 24 या इसके बाद का वर्शन इस्तेमाल करें और Git में अपना नाम और ईमेल सेट करें। Excalidraw के लिए Yarn Classic भी चाहिए।
+
+`npx an-mod` चलाएँ या `npx @agent-native/mods` पैकेज इस्तेमाल करें।
+
+## Paste table आज़माएँ {#paste-table}
+
+macOS पर `--dock` एक लॉन्चर बनाता है जिसे आप Dock में खींच सकते हैं। अन्य प्लेटफ़ॉर्म पर वह फ़्लैग छोड़ दें। इसके स्क्रिप्ट चलाने से पहले [Excalidraw स्रोत](https://github.com/excalidraw/excalidraw) की समीक्षा करें।
+
+```bash
+npx an-mod install excalidraw --dock
+npx an-mod find "paste table" --repo excalidraw
+npx an-mod add excalidraw-paste-table --repo excalidraw --plan
+```
+
+प्लान में लक्ष्य, फ़ाइलें और आधार जाँचें। जब वे आपकी इच्छा से मेल खाएँ तो पैच लगाएँ और परिणाम लॉन्च करें।
+
+```bash
+npx an-mod add excalidraw-paste-table --repo excalidraw
+npx an-mod open excalidraw
+```
+
+सेल की दो पंक्तियाँ कॉपी करें और उन्हें कैनवास पर चिपकाएँ और **Table** चुनें। तालिका के काम करने की जाँच के लिए किसी सेल को संपादित करें। अंतिम परिवर्तन को वापस करने के लिए `npx an-mod rollback --repo excalidraw` चलाएँ।
+
+## एजेंट स्किल सेट अप करें {#skills}
+
+अपने प्रोजेक्ट फ़ोल्डर से कोडिंग एजेंट के लिए स्किल चुनें।
+
+```bash
+npx skills add https://github.com/BuilderIO/agent-native/tree/main/packages/mods/skills
+```
+
+| स्किल                                       | पूछकर आज़माएँ                                                                                         |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| [install-app](/docs/mod-cli-install/)       | मेरी Excalidraw की अपनी प्रति सेट अप करें और macOS लॉन्चर बनाएँ।                                      |
+| [find-mods](/docs/mod-cli-stack/)           | ऐसा मॉड खोजें जो स्प्रेडशीट सेल को तालिका में बदल देता है। मुझे वे फ़ाइलें दिखाएँ जिन्हें वह छूता है। |
+| [apply-mod](/docs/mod-cli-stack/#conflicts) | Paste table लगाएँ, मेरे पहले के मॉड बनाए रखें और मुझे diff दिखाएँ।                                    |
+| [publish-mod](/docs/mod-cli-publish/)       | मेरे परिवर्तनों को पैकेज करें और गंतव्य का पूर्वावलोकन दिखाएँ। पुश करने से पहले रुकें।                |
+
+[CLI संदर्भ](/docs/mod-cli-reference/) स्क्रिप्टों के लिए कमांड, फ़्लैग और निकास कोड सूचीबद्ध करता है।

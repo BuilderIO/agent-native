@@ -18,6 +18,11 @@ import {
   type CallProvenance,
   isAgentTextLockRefusal,
 } from "../../actions/_document-agent-lock.js";
+import {
+  assertLocalFolderAllowsPageEdit,
+  assertLocalFolderAllowsPagesEdit,
+  isSourceReadOnlyRefusal,
+} from "../../actions/_document-source.js";
 import { interactiveHtmlUrls } from "../../actions/_interactive-html-blocks.js";
 import type { DocumentSyncStatus } from "../../shared/api.js";
 import { keepVideoBlockIds } from "../../shared/comment-block-anchor.js";
@@ -35,6 +40,12 @@ import {
   isUnsupportedBodyWriter,
   lockLegacyBodyWrites,
 } from "./document-body-revision.js";
+import {
+  deleteDocumentComments,
+  prepareDocumentComments,
+  readDocumentCommentRows,
+  saveDocumentComments,
+} from "./document-comment-store.js";
 import { nextDocumentUpdatedAt } from "./document-updated-at.js";
 import { getCurrentOwnerEmail } from "./documents.js";
 import {
@@ -109,6 +120,10 @@ async function replaceDocumentFromExternal(args: {
       tx as unknown as ReturnType<typeof getDb>,
       [args.document.id],
       args.ctx,
+    );
+    await assertLocalFolderAllowsPagesEdit(
+      tx as unknown as ReturnType<typeof getDb>,
+      [args.document.id],
     );
     const applied = await tx
       .update(schema.documents)
@@ -838,24 +853,31 @@ export async function unlinkDocumentFromNotion(
       ),
     );
 
-  await db
-    .delete(schema.documentComments)
-    .where(
-      and(
-        eq(schema.documentComments.documentId, documentId),
-        eq(schema.documentComments.ownerEmail, owner),
-        eq(schema.documentComments.authorEmail, "notion@sync"),
-      ),
+  await prepareDocumentComments(documentId);
+  await db.transaction(async (tx) => {
+    const pulled = (
+      await readDocumentCommentRows(tx, { documentId, pageOwner: owner })
+    ).filter(({ authorEmail }) => authorEmail === "notion@sync");
+    await deleteDocumentComments(
+      tx,
+      documentId,
+      pulled.map(({ id }) => id),
     );
-  await db
-    .update(schema.documentComments)
-    .set({ notionCommentId: null })
-    .where(
-      and(
-        eq(schema.documentComments.documentId, documentId),
-        eq(schema.documentComments.ownerEmail, owner),
-      ),
+  });
+  await db.transaction(async (tx) => {
+    const linked = (
+      await readDocumentCommentRows(
+        tx,
+        { documentId, pageOwner: owner },
+        "wait",
+      )
+    ).filter(({ notionCommentId }) => notionCommentId !== null);
+    await saveDocumentComments(
+      tx,
+      documentId,
+      linked.map((comment) => ({ ...comment, notionCommentId: null })),
     );
+  });
 }
 
 export async function getDocumentSyncStatus(
@@ -930,7 +952,7 @@ export async function linkDocumentToNotionPage(
     owner,
     "linking a page",
   );
-  await getDocument(documentId, owner);
+  await assertLocalFolderAllowsPageEdit(await getDocument(documentId, owner));
   // Linking ends in a pull that writes Notion's body to the page.
   await assertLegacyBodyWriter(documentId, { operation: "Notion link" });
   const pageId = normalizeNotionPageId(pageIdOrUrl);
@@ -951,7 +973,11 @@ export async function linkDocumentToNotionPage(
     // The page took its live copy, or a person locked it, after the checks
     // above. Linking changed nothing at Notion, so the page keeps the link it
     // had, if any.
-    if (isUnsupportedBodyWriter(error) || isAgentTextLockRefusal(error)) {
+    if (
+      isUnsupportedBodyWriter(error) ||
+      isAgentTextLockRefusal(error) ||
+      isSourceReadOnlyRefusal(error)
+    ) {
       await restoreSyncLink(previousLink, installed);
     }
     throw error;
@@ -1431,7 +1457,11 @@ async function pushDocumentToNotionInner(
       updatedAt: pushedAt,
       ctx,
     }).catch((error: unknown) => {
-      if (!isUnsupportedBodyWriter(error) && !isAgentTextLockRefusal(error)) {
+      if (
+        !isUnsupportedBodyWriter(error) &&
+        !isAgentTextLockRefusal(error) &&
+        !isSourceReadOnlyRefusal(error)
+      ) {
         throw error;
       }
       // The page took its live copy, or is locked against the agent pushing it,

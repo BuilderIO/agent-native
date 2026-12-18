@@ -1,4 +1,5 @@
 import {
+  type QueryClient,
   useIsRestoring,
   useMutation,
   useQuery,
@@ -96,7 +97,7 @@ export function useOrgRole(): UseOrgRoleResult {
     role,
     isOwner: role === "owner",
     canManageOrg: canManageOrg(role),
-    canInviteMembers: canInviteOrgMembers(role),
+    canInviteMembers: query.data?.canInviteMembers ?? canInviteOrgMembers(role),
     canManageDomain: canManageOrgDomain(role),
     isLoading: query.isLoading,
     error: query.error,
@@ -144,6 +145,12 @@ export function useOrgInvitations() {
   });
 }
 
+async function refreshActiveOrg(qc: QueryClient) {
+  const { notifySessionInvalidated } = await import("../use-session.js");
+  await notifySessionInvalidated();
+  await qc.invalidateQueries();
+}
+
 export function useCreateOrg() {
   const qc = useQueryClient();
   return useMutation({
@@ -152,9 +159,7 @@ export function useCreateOrg() {
         method: "POST",
         body: JSON.stringify({ name }),
       }),
-    onSuccess: async () => {
-      await qc.invalidateQueries();
-    },
+    onSuccess: () => refreshActiveOrg(qc),
   });
 }
 
@@ -261,9 +266,7 @@ export function useAcceptInvitation() {
       apiFetch(`${orgBasePath()}/invitations/${invitationId}/accept`, {
         method: "POST",
       }),
-    onSuccess: async () => {
-      await qc.invalidateQueries();
-    },
+    onSuccess: () => refreshActiveOrg(qc),
   });
 }
 
@@ -395,12 +398,7 @@ export function useSwitchOrg(
       } catch {
         console.error("The organization persistence callback failed.");
       }
-      // The persisted-results scope follows the session's org; re-read it before
-      // refetching, or this org's results are saved under the old one. Loaded here,
-      // not at import: use-session pulls in frame.ts, which touches window on load.
-      const { notifySessionInvalidated } = await import("../use-session.js");
-      await notifySessionInvalidated();
-      await qc.invalidateQueries();
+      await refreshActiveOrg(qc);
     },
   });
 }
@@ -411,11 +409,7 @@ export function useLeaveOrg() {
   return useMutation({
     mutationFn: (): Promise<{ orgId: string; nextOrgId: string | null }> =>
       apiFetch(`${orgBasePath()}/leave`, { method: "POST" }),
-    onSuccess: async () => {
-      const { notifySessionInvalidated } = await import("../use-session.js");
-      await notifySessionInvalidated();
-      await qc.invalidateQueries();
-    },
+    onSuccess: () => refreshActiveOrg(qc),
   });
 }
 
@@ -427,9 +421,7 @@ export function useDeleteOrg() {
         method: "DELETE",
         body: JSON.stringify({ name }),
       }),
-    onSuccess: async () => {
-      await qc.invalidateQueries();
-    },
+    onSuccess: () => refreshActiveOrg(qc),
   });
 }
 
@@ -441,9 +433,7 @@ export function useJoinByDomain() {
         method: "POST",
         body: JSON.stringify({ orgId }),
       }),
-    onSuccess: async () => {
-      await qc.invalidateQueries();
-    },
+    onSuccess: () => refreshActiveOrg(qc),
   });
 }
 
@@ -471,6 +461,21 @@ export function useSetWorkspaceAppDefaultVisibility() {
       apiFetch(`${orgBasePath()}/workspace-app-default-visibility`, {
         method: "PUT",
         body: JSON.stringify({ visibility }),
+      }),
+    onSuccess: async () => {
+      await qc.invalidateQueries({ queryKey: ["org-me"] });
+    },
+  });
+}
+
+export function useSetOrgInvitationPolicy() {
+  const qc = useQueryClient();
+  return useMutation({
+    meta: surfaceMutationError(),
+    mutationFn: (onlyAdminsCanInvite: boolean) =>
+      apiFetch(`${orgBasePath()}/invitation-policy`, {
+        method: "PUT",
+        body: JSON.stringify({ onlyAdminsCanInvite }),
       }),
     onSuccess: async () => {
       await qc.invalidateQueries({ queryKey: ["org-me"] });

@@ -7,7 +7,8 @@ import {
 } from "@agent-native/core/client/write-failure";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
-import { toast } from "sonner";
+
+import { toast } from "./toast.js";
 
 type Translate = ReturnType<typeof useT>;
 

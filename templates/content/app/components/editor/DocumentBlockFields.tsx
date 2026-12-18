@@ -91,6 +91,7 @@ import {
   useSetBlocksFieldFreezeRule,
   useSetDocumentProperty,
 } from "@/hooks/use-document-properties";
+import { isStalePropertyRead } from "@/lib/content-action-errors";
 import { cn } from "@/lib/utils";
 
 import {
@@ -1073,6 +1074,7 @@ function MultiBlockFields({
         documentId,
         name,
         type: property.definition.type,
+        expectedType: property.definition.type,
       });
       setPendingNames((current) =>
         current[id]?.name === name
@@ -1086,6 +1088,7 @@ function MultiBlockFields({
         delete next[id];
         return next;
       });
+      if (isStalePropertyRead(error)) return;
       toast.error(t("editor.renameBlockFieldFailed"), {
         description: error instanceof Error ? error.message : undefined,
       });

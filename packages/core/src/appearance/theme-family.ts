@@ -15,6 +15,16 @@ export interface ResolvedThemeFamilyConfig {
 }
 
 export const DEFAULT_THEME_FAMILY: ThemeFamily = "original";
+
+export function defaultThemeFamilyForHostname(
+  hostname: string | null | undefined,
+): ThemeFamily {
+  const normalizedHostname = hostname?.trim().toLowerCase().split(":")[0];
+  return normalizedHostname === "apps.agent-native.com" ||
+    normalizedHostname?.endsWith(".apps.agent-native.com")
+    ? "agent-native"
+    : DEFAULT_THEME_FAMILY;
+}
 export const THEME_FAMILY_STORAGE_KEY = "theme-family";
 export const THEME_FAMILY_ATTRIBUTE = "data-theme-family";
 export const THEME_FAMILY_STATUS_ATTRIBUTE = "data-theme-family-status";
@@ -142,5 +152,5 @@ export function getThemeFamilyInitScript(
   const deferStoredFamily =
     Object.keys(resolvedConfig.accountDefaultsByEmailDomain ?? {}).length > 0;
 
-  return `(function(){var root=document.documentElement;var fallback=${JSON.stringify(defaultFamily)};try{var requested=new URLSearchParams(window.location.search).get('theme-family');if(${families}.includes(requested)){root.setAttribute(${JSON.stringify(THEME_FAMILY_ATTRIBUTE)},requested);root.removeAttribute(${JSON.stringify(THEME_FAMILY_STATUS_ATTRIBUTE)});return}var value=window.localStorage.getItem(${JSON.stringify(storageKey)});if(${deferStoredFamily}||value===null){root.setAttribute(${JSON.stringify(THEME_FAMILY_ATTRIBUTE)},fallback);root.setAttribute(${JSON.stringify(THEME_FAMILY_STATUS_ATTRIBUTE)},'awaiting-app-setting');return}if(${families}.includes(value)){root.setAttribute(${JSON.stringify(THEME_FAMILY_ATTRIBUTE)},value);root.removeAttribute(${JSON.stringify(THEME_FAMILY_STATUS_ATTRIBUTE)});return}root.setAttribute(${JSON.stringify(THEME_FAMILY_ATTRIBUTE)},fallback);root.setAttribute(${JSON.stringify(THEME_FAMILY_STATUS_ATTRIBUTE)},'invalid')}catch(e){root.setAttribute(${JSON.stringify(THEME_FAMILY_ATTRIBUTE)},fallback);root.setAttribute(${JSON.stringify(THEME_FAMILY_STATUS_ATTRIBUTE)},'unreadable')}})();`;
+  return `(function(){var root=document.documentElement;var fallback=${JSON.stringify(defaultFamily)};try{if(fallback==='original'&&(window.location.hostname==='apps.agent-native.com'||window.location.hostname.endsWith('.apps.agent-native.com'))&&${families}.includes('agent-native'))fallback='agent-native';var requested=new URLSearchParams(window.location.search).get('theme-family');if(${families}.includes(requested)){root.setAttribute(${JSON.stringify(THEME_FAMILY_ATTRIBUTE)},requested);root.removeAttribute(${JSON.stringify(THEME_FAMILY_STATUS_ATTRIBUTE)});return}var value=window.localStorage.getItem(${JSON.stringify(storageKey)});if(${deferStoredFamily}||value===null){root.setAttribute(${JSON.stringify(THEME_FAMILY_ATTRIBUTE)},fallback);root.setAttribute(${JSON.stringify(THEME_FAMILY_STATUS_ATTRIBUTE)},'awaiting-app-setting');return}if(${families}.includes(value)){root.setAttribute(${JSON.stringify(THEME_FAMILY_ATTRIBUTE)},value);root.removeAttribute(${JSON.stringify(THEME_FAMILY_STATUS_ATTRIBUTE)});return}root.setAttribute(${JSON.stringify(THEME_FAMILY_ATTRIBUTE)},fallback);root.setAttribute(${JSON.stringify(THEME_FAMILY_STATUS_ATTRIBUTE)},'invalid')}catch(e){root.setAttribute(${JSON.stringify(THEME_FAMILY_ATTRIBUTE)},fallback);root.setAttribute(${JSON.stringify(THEME_FAMILY_STATUS_ATTRIBUTE)},'unreadable')}})();`;
 }

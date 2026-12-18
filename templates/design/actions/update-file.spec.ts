@@ -1,5 +1,6 @@
 // oracle-change: update-file no longer returns a skipped-checkpoint field, because a checkpoint can no longer be skipped for size
 import { isActionContractError } from "@agent-native/core/action";
+import { runWithRequestContext } from "@agent-native/core/server/request-context";
 import { and, eq } from "drizzle-orm";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import * as Y from "yjs";
@@ -1259,4 +1260,31 @@ describe("update-file: frame type", () => {
     expect(error).toMatchObject({ errorCode: "hubspot_email_html_required" });
     expect(serializeFrameTypeChange).not.toHaveBeenCalled();
   });
+});
+
+it("accepts a deferred save only for the account that queued it", async () => {
+  const before = buildDoc();
+  const next = buildDoc(" edited");
+  const save = (expectedActorEmail: string | null) =>
+    runWithRequestContext({ userEmail: "author@example.test" }, () =>
+      updateFileAction.run({
+        id: FILE_ID,
+        content: next,
+        expectedVersionHash: sourceContentHash(before),
+        expectedActorEmail,
+      }),
+    );
+  await expect(save("previous@example.test")).rejects.toMatchObject({
+    statusCode: 412,
+    errorCode: "save_actor_changed",
+  });
+  await expect(save(null)).rejects.toMatchObject({
+    statusCode: 412,
+    errorCode: "save_actor_changed",
+  });
+  expect(designFilesStore.rows.get(FILE_ID)?.content).toBe(before);
+  await expect(save("AUTHOR@example.test")).resolves.toMatchObject({
+    updated: true,
+  });
+  expect(designFilesStore.rows.get(FILE_ID)?.content).toBe(next);
 });

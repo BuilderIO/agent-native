@@ -251,6 +251,95 @@ describe("BrowserControlService", () => {
     );
   });
 
+  it("rejects clicks on targets truncated out of an observation", async () => {
+    sendCommand.mockImplementation(
+      (
+        _source: chrome.debugger.Debuggee,
+        method: string,
+        _params: object | undefined,
+        callback?: (result: unknown) => void,
+      ) => {
+        if (method === "Accessibility.getFullAXTree") {
+          callback?.({
+            nodes: [
+              {
+                backendDOMNodeId: 7,
+                role: { value: "button" },
+                name: { value: "Open" },
+              },
+              {
+                backendDOMNodeId: 8,
+                role: { value: "button" },
+                name: { value: "Hidden" },
+              },
+            ],
+          });
+          return;
+        }
+        if (method === "Accessibility.getPartialAXTree") {
+          callback?.({
+            nodes: [
+              {
+                backendDOMNodeId: 8,
+                role: { value: "button" },
+                name: { value: "Hidden" },
+              },
+            ],
+          });
+          return;
+        }
+        if (method === "DOM.getBoxModel") {
+          callback?.({
+            model: { border: [100, 200, 120, 200, 120, 220, 100, 220] },
+          });
+          return;
+        }
+        callback?.({});
+      },
+    );
+    const service = new BrowserControlService();
+
+    await service.execute({
+      id: "attach-request",
+      taskId: "task-1",
+      command: {
+        type: "attach",
+        tabId: 42,
+        allowedOrigins: ["https://example.com"],
+      },
+    });
+    const observation = (await service.execute({
+      id: "observe-request",
+      taskId: "task-1",
+      command: {
+        type: "observe",
+        includeScreenshot: false,
+        maxNodes: 1,
+      },
+    })) as { observationId: string; nodes: unknown[] };
+
+    expect(observation.nodes).toHaveLength(1);
+    await expect(
+      service.execute({
+        id: "click-request",
+        taskId: "task-1",
+        command: {
+          type: "click",
+          target: {
+            observationId: observation.observationId,
+            backendNodeId: 8,
+          },
+        },
+      }),
+    ).rejects.toMatchObject({ code: "STALE_TARGET" });
+
+    await service.execute({
+      id: "stop-request",
+      taskId: "task-1",
+      command: { type: "stop" },
+    });
+  });
+
   it("rechecks ownership before committing concurrent attaches", async () => {
     let resolveFirstPersist: (() => void) | undefined;
     persist.mockImplementationOnce(

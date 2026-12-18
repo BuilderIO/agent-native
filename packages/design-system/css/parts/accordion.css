@@ -92,8 +92,10 @@
   }
 
   /* Spacing inside the panel, so the height animation includes it. */
-  .accordion-panel > :last-child {
-    padding-bottom: var(--space-2);
+  .accordion-panel::after {
+    display: block;
+    height: var(--space-2);
+    content: "";
   }
 
   @media (prefers-reduced-motion: reduce) {

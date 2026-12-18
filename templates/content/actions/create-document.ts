@@ -35,11 +35,13 @@ import { and, eq, isNull, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { markdownWithWikiLinks } from "../server/lib/agent-wiki-links.js";
 import {
   assertAnalyticsTablesFitAudience,
   sharesAudience,
   widerAudience,
 } from "../server/lib/analytics-chart-sharing.js";
+import { connectWikiLinksTo } from "../server/lib/connect-wiki-links.js";
 import {
   documentCreationAttribution,
   requireDocumentRequestActor,
@@ -50,11 +52,17 @@ import {
 } from "../server/lib/documents.js";
 import { assertInteractiveHtmlBlocks } from "../server/lib/interactive-html-blocks.js";
 import {
+  fitPageView,
+  pageViewWithMediaLinks,
+} from "../server/lib/page-view.js";
+import {
   syncPrivateBodyReferences,
   syncPrivateIconReference,
   verifyPrivateIconAssignment,
 } from "../server/lib/private-icon-references.js";
+import { givenPageNames } from "../server/lib/wiki-link-targets.js";
 import { isLocalSourceDirectoryId } from "../shared/local-source-directory.js";
+import { requirePageView } from "../shared/page-view.js";
 import { ensureDocumentFilesMembership } from "./_content-files.js";
 import { observeRecoveryDocumentCreate } from "./_content-save-outcomes.js";
 import { resolveContentSpaceAccess } from "./_content-space-access.js";
@@ -452,6 +460,20 @@ export default defineAction({
           'shorthand like "> [!TIP]" — use a <callout icon="💡"> block. ' +
           `${NFM_CONTAINER_SYNTAX} ${NFM_INTERACTIVE_HTML_SYNTAX}`,
       ),
+    wikiLinks: z
+      .boolean()
+      .optional()
+      .default(false)
+      .describe(
+        "Write [[Page name]], [[Page name|label]] and [[Page name#Heading]] in content as links, the way Markdown import does: to the page in the same workspace whose title, imported file name or alias is that name, or else as a greyed link that connects by itself once a page with that name arrives. Links in code stay as written. Use it for Markdown from a wiki-linked notes app such as Obsidian; leave it off otherwise.",
+      ),
+    names: z
+      .array(z.string().trim().min(1).max(500))
+      .max(50)
+      .optional()
+      .describe(
+        "Other names this page answers to in [[wiki links]], such as the file name it came from (without .md) or its aliases. Its title counts too. Greyed links to these names elsewhere in the workspace connect to it.",
+      ),
     preserveLeadingTitleHeading: z
       .boolean()
       .optional()
@@ -493,13 +515,24 @@ export default defineAction({
   }),
   mcpApp: {
     compactCatalog: true,
+    structuredContent: true,
     resource: embedApp({
+      source: "result",
       title: "Open document",
       description:
-        "Open the generated draft in the real Content editor so the user can revise, format, organize, and publish it.",
+        "Shows the new page and opens it in Content, where the user can revise, format, organize, and publish it.",
       iframeTitle: "Agent-Native Content",
       openLabel: "Open in Content",
       height: 900,
+      route: "/view/page",
+      // Cut here as get-page-view cuts it, so the view draws the same page
+      // either way. It fits core's limit, so core sends it as it is.
+      data: async ({ result }) =>
+        fitPageView(await pageViewWithMediaLinks(requirePageView(result))),
+      read: {
+        tool: "get-page-view",
+        args: { id: ["input.id", "result.id", "link.documentId"] },
+      },
     }),
   },
   mcpAnnotations: {
@@ -550,6 +583,8 @@ export default defineAction({
       contextPackId: args.contextPackId ?? null,
       contextModeOverride: args.contextModeOverride ?? null,
       reuseLabels: args.reuseLabels ?? [],
+      ...(args.wikiLinks ? { wikiLinks: true } : {}),
+      ...(args.names?.length ? { names: args.names } : {}),
     });
     const hasCreativeContextInput = Boolean(
       args.contextPackId ||
@@ -761,6 +796,11 @@ export default defineAction({
       visibility = orgId ? "org" : "private";
     }
 
+    if (args.wikiLinks && content) {
+      content =
+        (await markdownWithWikiLinks(db, spaceId, [content]))[0] ?? content;
+    }
+
     // A new page takes its place's sharing, so a table copied from an
     // Analytics dashboard (in a duplicate, say) can't reach more people than
     // the dashboard, nor than the parent's shares reach.
@@ -867,6 +907,13 @@ export default defineAction({
               orgId,
             },
           );
+          const names = givenPageNames(id, args.names ?? []);
+          if (names.length) {
+            await tx
+              .insert(schema.pageNames)
+              .values(names)
+              .onConflictDoNothing();
+          }
 
           if (inheritedShares.length > 0) {
             await tx.insert(schema.documentShares).values(
@@ -927,6 +974,11 @@ export default defineAction({
         },
         ctx,
       );
+      await connectWikiLinksTo({
+        ctx,
+        spaceId: doc.spaceId,
+        documentIds: [doc.id],
+      });
     }
 
     let creativeContextProjectionStatus: "pending" | undefined;

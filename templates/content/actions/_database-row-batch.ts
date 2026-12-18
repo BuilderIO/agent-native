@@ -3,10 +3,11 @@ import { and, asc, eq, inArray, isNull, or, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { DATABASE_ROW_BATCH_LIMIT } from "../shared/api.js";
 import { lockDatabaseMemberships } from "./_database-membership-lock.js";
 import { lockDocumentRows } from "./_row-lock-order.js";
 
-export const DATABASE_ROW_BATCH_LIMIT = 100;
+export { DATABASE_ROW_BATCH_LIMIT };
 
 export const databaseRowBatchSchema = z
   .object({
@@ -17,14 +18,18 @@ export const databaseRowBatchSchema = z
       .describe("Content collection backing document ID"),
     itemIds: z
       .array(z.string())
-      .max(DATABASE_ROW_BATCH_LIMIT)
+      .max(DATABASE_ROW_BATCH_LIMIT, {
+        message: `Database row batch is limited to ${DATABASE_ROW_BATCH_LIMIT} rows.`,
+      })
       .optional()
       .describe(
         'Native JSON array of collection row item IDs to mutate in one batch, for example ["item_1", "item_2"].',
       ),
     documentIds: z
       .array(z.string())
-      .max(DATABASE_ROW_BATCH_LIMIT)
+      .max(DATABASE_ROW_BATCH_LIMIT, {
+        message: `Database row batch is limited to ${DATABASE_ROW_BATCH_LIMIT} rows.`,
+      })
       .optional()
       .describe(
         'Native JSON array of collection row document IDs to mutate in one batch, for example ["doc_1", "doc_2"].',

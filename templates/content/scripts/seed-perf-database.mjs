@@ -49,6 +49,7 @@ const rowCount = positiveInteger("rows", 230);
 const title = args.get("title") ?? "Perf Task Priorities";
 const concurrency = positiveInteger("concurrency", 6);
 const allowRegister = args.get("register") !== "false";
+const skipBodies = args.get("skip-bodies") === "true";
 const hostPart = new URL(baseUrl).host.replace(/[^a-z0-9.-]/gi, "_");
 const emailPart = email.replace(/[^a-z0-9]/gi, "_");
 const titlePart = title.replace(/[^a-z0-9]/gi, "_");
@@ -368,10 +369,16 @@ const manifest = loadManifest();
 const cookie = await signIn(email, password);
 
 if (!manifest.databaseId) {
-  const spaces = await readAction(cookie, "list-content-spaces", {});
+  let spaces = await readAction(cookie, "list-content-spaces", {});
+  if (spaces.needsReconciliation || spaces.spaces.length === 0) {
+    await callAction(cookie, "ensure-content-spaces", {});
+    spaces = await readAction(cookie, "list-content-spaces", {});
+  }
   const personal =
     spaces.spaces.find((space) => space.kind === "personal") ??
     spaces.spaces[0];
+  if (!personal)
+    throw new Error("No Content space to create the collection in");
   const created = await callAction(cookie, "create-content-database", {
     spaceId: personal.id,
     title,
@@ -489,7 +496,7 @@ const plannedBodies = new Map(
 );
 const doneBodies = new Set(manifest.bodies);
 await runPool(
-  manifest.rows.filter((row) => !doneBodies.has(row.index)),
+  skipBodies ? [] : manifest.rows.filter((row) => !doneBodies.has(row.index)),
   "bodies",
   async (row) => {
     const body = {

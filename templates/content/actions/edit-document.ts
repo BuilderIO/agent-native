@@ -1,5 +1,9 @@
 import { ActionContractError } from "@agent-native/core";
-import { defineAction, type ActionRunContext } from "@agent-native/core/action";
+import {
+  type ActionRunContext,
+  defineAction,
+  fail,
+} from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
 import { agentTouchDocument } from "@agent-native/core/collab";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
@@ -16,6 +20,7 @@ import { and, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { markdownWithWikiLinks } from "../server/lib/agent-wiki-links.js";
 import { syncAnalyticsChartCitations } from "../server/lib/analytics-chart-citations.js";
 import {
   documentEditAttribution,
@@ -60,7 +65,10 @@ import {
   assertEditableDocument,
   mutateDocumentBody,
 } from "./_document-edit-mutation.js";
-import { assertSourceAllowsPageEdit } from "./_document-source.js";
+import {
+  assertLocalFolderAllowsPageEdit,
+  assertSourceAllowsPageEdit,
+} from "./_document-source.js";
 import { editLinkedLocalDocumentThroughBrowser } from "./_linked-local-document-edit.js";
 import {
   NFM_CONTAINER_SYNTAX,
@@ -147,6 +155,13 @@ const editDocumentSchema = z.object({
     .describe(
       "Exact NFM containing non-whitespace content, used only to initialize a literally empty document body; mutually exclusive with find, replace, and edits. Each line is a block; use <br> for hard breaks and <empty-block/> for empty paragraphs. " +
         NFM_CONTAINER_SYNTAX,
+    ),
+  wikiLinks: z
+    .boolean()
+    .optional()
+    .default(false)
+    .describe(
+      "Write [[Page name]], [[Page name|label]] and [[Page name#Heading]] in each replace (or initializeContent) as links, as create-document's wikiLinks does: to the page in this workspace with that title, imported file name or alias, or else as a greyed link that connects once that page arrives. find is matched as written.",
     ),
   contextPackId: z
     .string()
@@ -335,7 +350,8 @@ export default defineAction({
       });
     };
     const id = args.id;
-    if (!id) throw new Error("--id is required");
+    if (!id)
+      fail("--id is required", { errorCode: "action_invalid_parameters" });
     const actor = requireDocumentRequestActor(ctx);
 
     const isAgentCaller =
@@ -375,6 +391,29 @@ export default defineAction({
     const access = await assertAccess("document", id, "editor");
     const existing = access.resource;
     assertSourceAllowsPageEdit(existing);
+    const requested = initializesBody
+      ? { initializeContent: args.initializeContent }
+      : { edits };
+    let initializeContent = args.initializeContent;
+    if (args.wikiLinks) {
+      const texts =
+        initializeContent !== undefined
+          ? [initializeContent]
+          : edits.map((edit) => edit.replace);
+      const linked = await markdownWithWikiLinks(
+        getDb(),
+        typeof existing.spaceId === "string" ? existing.spaceId : null,
+        texts,
+      );
+      if (initializeContent !== undefined) {
+        initializeContent = linked[0] ?? initializeContent;
+      } else {
+        edits = edits.map((edit, index) => ({
+          ...edit,
+          replace: linked[index] ?? edit.replace,
+        }));
+      }
+    }
     const isExternalCaller =
       ctx?.caller === "tool" ||
       ctx?.caller === "mcp" ||
@@ -404,6 +443,7 @@ export default defineAction({
         !id.startsWith("local-file:") &&
         !id.startsWith("local-folder:");
       if (isLinkedLocalSource) {
+        await assertLocalFolderAllowsPageEdit(existing);
         throw new ActionContractError(
           "Revisioned external edits are unavailable for linked-local documents because the source-file write cannot share the SQL receipt transaction.",
           {
@@ -413,7 +453,7 @@ export default defineAction({
         );
       }
       const mutation = initializesBody
-        ? { initializeContent: args.initializeContent as string }
+        ? { initializeContent: initializeContent as string }
         : { edits };
       measurement.settled = true;
       const result = await mutateDocumentBody({
@@ -421,6 +461,9 @@ export default defineAction({
         baseRevision: args.baseRevision,
         idempotencyKey: args.idempotencyKey,
         ...mutation,
+        ...(args.wikiLinks
+          ? { requestDigest: { wikiLinks: true, ...requested } }
+          : {}),
         creativeContextDigest: {
           contextPackId: args.contextPackId ?? null,
           contextModeOverride: args.contextModeOverride ?? null,
@@ -570,6 +613,9 @@ export default defineAction({
         receipt.status !== "source-persisted/readback-pending"
       ) {
         countOutcome("refusal", "none", "local_source_refused");
+        if (receipt.status === "unavailable") {
+          await assertLocalFolderAllowsPageEdit(existing);
+        }
         return {
           applied: 0,
           total: edits.length,

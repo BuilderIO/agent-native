@@ -1,4 +1,570 @@
 const enUS = {
+  alternatives: {
+    hub: "Open-source alternatives",
+    title: "Open-source alternatives to {{product}}",
+    workflow: "What you can do",
+    compare: "Compare",
+    trials: {
+      "google-docs":
+        "Review a copy in WordCraft with tracked changes. If your team edits together in real time, verify that workflow before switching.",
+      outlook:
+        "MailCraft opens an offline sample inbox. Use it to try sorting and reading mail before connecting a real account elsewhere.",
+      figma:
+        "Open an existing Figma file in OpenPencil. Use FigCraft to link two screens into a clickable prototype before moving a shared library.",
+      "google-photos":
+        "Make an album on Linux x64 and check the timeline and favorites.",
+      finder: "Open a photo folder and switch between tiles and lists.",
+      sibelius: "Enter a short score and check part playback and notation.",
+      superhuman: "Use the keyboard to clear a thread and find it again later.",
+      "apple-notes":
+        "Tag three short notes. Try finding one by a word from its body.",
+      chatgpt:
+        "Connect your own model first. Compare its answer to a prompt you use every week.",
+      arc: "Open two projects in separate workspaces. Check which tabs return after a restart.",
+      dropbox:
+        "Pair two devices and sync a test folder. Check what happens while one device is offline.",
+      pitch:
+        "Build one interactive slide in React and present it on the target display.",
+      typora:
+        "Paste a Markdown table and a code block. Check the preview while editing.",
+      "google-chrome":
+        "Open a site you sign into daily. Check whether tracker blocking affects sign-in or checkout.",
+      onenote:
+        "Import a copy. NoteCraft edits last only while the tab stays open.",
+      "google-sheets":
+        "Recreate a small sheet and check formulas and filters. This edition of Univer has no Excel import or export.",
+      "vs-code":
+        "Open a sample project and check Open VSX for the extensions you rely on.",
+      warp: "Split a terminal and test your usual shell shortcuts in both panes.",
+      "claude-code":
+        "Connect a model provider. Request a small edit and review the diff before accepting it.",
+      manus:
+        "Inspect a local agent session before enabling channels or scheduled jobs.",
+      conductor:
+        "Ask an agent to edit one file. Compare its explanation with the Git diff.",
+      "dbdiagram-io":
+        "Link two tables and inspect the foreign key in the generated SQL.",
+      tableplus:
+        "Try a read-only query in DBeaver’s separate workspace. Check the column types.",
+      amplitude:
+        "Connect your PostHog Cloud project. Check that the same events and date range give the expected funnel counts.",
+      omnigraffle:
+        "Write a small DOT graph and check automatic layout after adding a branch.",
+      midjourney:
+        "Run the starter workflow, then check the model files and memory your image workflow needs.",
+      "final-cut-pro":
+        "Cut an interview with a second camera angle and check dialogue sync across cuts.",
+      "ableton-live":
+        "Layer a beat and a melody. Listen for gaps when the loop repeats.",
+      photoshop:
+        "Open a copy of a layered PSD. Edit a mask, reopen the file and compare edges and blending with the original.",
+      illustrator:
+        "Try a logo with nested paths. Check the curves at print size and the icon at 16 pixels.",
+      notion:
+        "Recreate one project with a note and a database. Check linked records and team permissions before migrating.",
+      capcut:
+        "Cut a vertical clip to music. Watch the last few seconds on a phone to check framing and audio sync.",
+      gmail:
+        "Keep your Gmail account. Open an existing thread and check that a reply appears in Sent on both clients.",
+      "google-calendar":
+        "Keep your Google account. Check a recurring meeting across time zones and compare the next occurrence on both calendars.",
+      miro: "Sketch a decision tree with a teammate. Check whether you need freehand drawing or a diagram you can revise as text.",
+      "premiere-pro":
+        "Cut a scene with dialogue and a music track. Check timing at each edit before committing to a full sequence.",
+      pixelmator:
+        "Use one portrait with a detailed background. Compare a masked edit with a color adjustment on the raw photo.",
+      lightroom:
+        "Develop a backlit raw photo from your camera. Inspect shadow detail and skin tones before moving a whole shoot.",
+      "after-effects":
+        "Recreate a short title sequence. Check motion timing and transparency against the footage it will cover.",
+      indesign:
+        "Lay out a spread with a heading across columns. Check line breaks, bleed and margins on a proof.",
+      acrobat:
+        "Use a copy of a long PDF. Reorder two pages and check links, selectable text and protection settings.",
+      powerpoint:
+        "Rebuild a slide with custom fonts and a chart. Present it on the target display and check text wrapping.",
+      excel:
+        "Copy a small worksheet with formulas. Change an input and compare totals, dates and rounding.",
+      word: "Format a document with headings and tables. Compare page breaks and fonts on another computer.",
+      todoist:
+        "Plan three tasks with different deadlines. Track a work session and check what carries over to tomorrow.",
+      loom: "Record a short walkthrough. Check small text and microphone quality, then test who can open the link.",
+      cursor:
+        "Ask for a small change in a test project. Inspect the diff and run the tests before accepting it.",
+      datagrip:
+        "Connect to a sample database with read-only access. Compare a query result and check column types.",
+      lucidchart:
+        "Draw a schema with a one-to-many relationship. Decide whether you need an editable diagram, SQL or a text source.",
+      tinypng:
+        "Compress a transparent logo and a photo. Compare the file sizes and inspect edges at actual size.",
+      audition:
+        "Record speech over background audio. Listen for clipping and abrupt transitions on headphones.",
+      autocad:
+        "Draft a measured part and check units, dimensions and scale on a printed copy.",
+      solidworks:
+        "Model a bracket with two holes. Change one dimension and check that the constraints hold.",
+      "substance-3d-painter":
+        "Paint across a UV seam. Inspect the result from several angles before texturing the entire model.",
+      "substance-3d-designer":
+        "Build a repeating material and vary its scale. Check seams on a larger surface under different lighting.",
+    },
+  },
+  guides: {
+    mods: "Mods",
+    appTitle: "Use your first desktop app",
+    appIntro:
+      "Start with FigCraft on an Apple silicon Mac. You can draw and save a file without connecting an AI provider.",
+    install: "Install Agent-Native",
+    installBody:
+      "Open the downloaded DMG, drag Agent-Native to Applications and open it there. To skip setup, choose Set up later, then Start without an agent.",
+    open: "Open FigCraft",
+    openBody:
+      "In App Store, find FigCraft and choose Get. Open it from My Apps, create a file and draw a rectangle.",
+    save: "Save and reopen",
+    saveBody:
+      "Press ⌘S, choose a folder and confirm Save. If you cancel, press ⌘S again. Close the file and use File → Open to check your drawing.",
+  },
+  store: {
+    cliTitle: "Customize your own {{app}}",
+    cliBody:
+      "Clone an open-source app, stack mods on a Git branch, and publish your own. On macOS, drag {{app}} Custom.app to your Dock.",
+    cliSetup: "Set up the CLI and Agent Skills",
+    cliTerminal: "Terminal",
+    cliSkills: "Agent Skills",
+    cliPrompt:
+      "Set up my own copy of {{app}}. Install its dependencies, apply {{mod}} on a separate branch and show me the diff.",
+    cliDesktopBody:
+      "Find {{mod}} in the terminal, then install it for {{app}} in Agent-Native Desktop.",
+    cliDesktopPrompt:
+      "Find {{mod}} for {{app}}. Show me what it changes and where to install it in Agent-Native Desktop.",
+    modsDescription:
+      "Find mods by app or task, see what changes and open them in Agent-Native.",
+    univerLimit: "This edition of Univer cannot import or export Excel files.",
+    modGuides: {
+      "photocraft-darkroom": {
+        task: "Focus on the colors in a photo",
+        workflow:
+          "In Darkroom Layout, use the photograph itself to judge a color adjustment. Pick a range in Color & Tone, then move the saturation slider a little at a time. Watch the mountain shadows as well as the sky so a deeper blue doesn’t wash out the detail in the rocks.",
+        alt: "A mountain lake fills the PhotoCraft canvas between the Layers and Color Adjustments panels.",
+      },
+      "appflowy-export-markdown": {
+        task: "Export a folder of notes as Markdown",
+        workflow:
+          "Open the menu beside a page or space and choose Export Markdown. Pick a destination for the new folder, then open a file to check headings, lists and code blocks. To export all the notes in your workspace, use Settings → Manage data. Databases and attachments stay in AppFlowy.",
+        alt: "The Export Markdown command beside a release plan with a checklist and a table.",
+        link: "AppFlowy users on exporting a collection of notes",
+      },
+      "dbeaver-copy-mermaid": {
+        task: "Copy a database diagram into a README",
+        workflow:
+          "Select related tables in DBeaver’s database navigator, right-click and choose Copy Mermaid. Compare the diagram with the generated Markdown before pasting it into your README. When a column changes, you can edit the diagram as text alongside the code.",
+        alt: "Teams, projects and milestones connected by foreign keys beside the Mermaid source.",
+        link: "A request for Mermaid diagrams in DBeaver",
+      },
+      "excalidraw-highlight-words": {
+        task: "Highlight part of a paragraph",
+        workflow:
+          "Double-click a text box and select just the words you want to mark. Choose a color under Highlight. If the deadline moves, edit the sentence in place. Click inside the highlight to change its color without moving the rest of the paragraph.",
+        alt: "Friday at noon highlighted in yellow inside one handwritten paragraph.",
+        link: "Why Excalidraw users wanted word-level highlighting",
+      },
+      "excalidraw-paste-table": {
+        task: "Paste spreadsheet cells as a table",
+        workflow:
+          "Copy a range with its column headings, paste it onto the canvas and choose Table. Double-click a cell and press Enter to edit its text. You can move the whole grid when the plan changes and still update a single milestone later.",
+        alt: "A paste dialog previews a project schedule with separate Text and Table choices.",
+        link: "The Excalidraw community’s request for editable tables",
+      },
+      "figcraft-compare-gaps": {
+        task: "Measure the gaps between cards",
+        workflow:
+          "Select a row of sibling layers or the frame around them and choose View → Compare gaps. Read the distances between neighboring cards. Here the middle gap is 20 pixels while the others are 16, so you can see exactly where the row loses its rhythm.",
+        alt: "Four dashboard cards with gaps of 16, 20 and 16 pixels and the middle distance marked in red.",
+      },
+      "figcraft-merge-shades": {
+        task: "Consolidate near-identical colors",
+        workflow:
+          "Select the frame you want to clean up and choose Edit → Merge shades. FigCraft groups similar colors and suggests the most common shade in each group. Pick a different swatch if your design system specifies one, then review the groups before merging.",
+        alt: "A finance dashboard with groups of similar gray, purple and green swatches in the Merge shades panel.",
+        link: "How Figma designers deal with near-identical colors",
+      },
+      "figcraft-simulate-colorblindness": {
+        task: "Check whether chart lines stay distinguishable",
+        workflow:
+          "Open View → Color vision and choose Deuteranopia. Follow each line from the legend to the point where the two lines cross. If you lose track, try a dashed stroke or a direct label. Switch back to Normal to check the original palette.",
+        alt: "A traffic chart under the Deuteranopia preview with the Color vision menu open.",
+        beforeAlt:
+          "The original traffic chart with separate red and green lines in Normal mode.",
+        link: "Color vision tools used by Figma designers",
+      },
+      "figcraft-stress-test-text": {
+        task: "Test button labels before translation",
+        workflow:
+          "Select a frame and choose Text → Stress test text. A temporary copy appears beside the original with labels about 35% longer. Compare the two checkout buttons and look for clipped letters or a second line before deciding how much space to leave.",
+        alt: "A plan card beside a longer accented version whose button text no longer fits.",
+        link: "How design teams check layouts across languages",
+      },
+      "ghostty-toggle-tabs": {
+        task: "Jump back to the last active terminal tab",
+        workflow:
+          "With Agent-Native open and macOS Accessibility access enabled, visit two tabs in one Ghostty window. Press ⌘B to return to the previous tab, even while a log stream is running. Press it again to get back to your shell. ⌘9 still selects the rightmost tab.",
+        alt: "The shell in tab 9 is active again while the log stream remains open in tab 2.",
+        beforeAlt:
+          "A live log stream in tab 2 with the shell in tab 9 of the same Ghostty window.",
+        link: "The Ghostty request for a last-active-tab shortcut",
+      },
+      "opendaw-strip-silence": {
+        task: "Remove silence between vocal phrases",
+        workflow:
+          "Right-click an audio region and choose Strip silence. Check the shaded gaps before applying the edit. Lower Threshold to keep a quiet syllable, raise Min gap to preserve a short breath and adjust Fade to soften the cuts. The remaining phrases stay in time with the other tracks.",
+        alt: "A vocal waveform divided into six phrases with threshold, gap and fade controls.",
+        link: "How Ableton users cut pauses from recorded clips",
+      },
+      "openpencil-merge-shades": {
+        task: "Unify colors across a set of icons",
+        workflow:
+          "Select the icon frames and choose Edit → Merge shades. OpenPencil compares visible solid fills and strokes, then uses the most frequent shade in each group. Check the outlines against the backgrounds. If a subtle difference was intentional, undo the merge in one step.",
+        alt: "Six selected navigation icons with matching charcoal backgrounds and white strokes.",
+        link: "A Figma discussion about cleaning up similar colors",
+      },
+      "openpencil-remap-fonts": {
+        task: "Replace fonts and map missing weights",
+        workflow:
+          "Choose Text → Remap fonts and set the scope to the selection or the entire page. Pick the new typeface, then check the weight mappings. If it lacks Semibold, try Medium for that row and keep Bold for headings. Review the affected layer count before applying.",
+        alt: "A font mapping from Inter to IBM Plex Sans with Semibold mapped to Medium across twelve layers.",
+        link: "How Figma users replace fonts across a design",
+      },
+      "openpencil-simulate-colorblindness": {
+        task: "Preview a design with different color vision",
+        workflow:
+          "Choose View → Color vision and compare Protanopia with Tritanopia on the same chart. Check whether the online and in-store series can still be told apart. Choose Normal to restore the view. The preview leaves the document’s fills and strokes untouched.",
+        alt: "The two monthly order lines look almost identical under the Deuteranopia simulation.",
+        beforeAlt:
+          "The Color vision menu beside a monthly orders chart with red and green series.",
+        link: "A discussion of color vision previews in design work",
+      },
+      "openpencil-spacing-guides": {
+        task: "Check spacing across pricing plans",
+        workflow:
+          "Select the pricing cards together and choose View → Compare gaps, or press Alt+Shift+R. Read the pixel distances between adjacent cards. If most match, the exception stands out. Compare the spaces on both sides of the featured plan before moving it.",
+        alt: "A row of four pricing cards selected together with the Pro plan emphasized.",
+      },
+      "openpencil-stress-test-text": {
+        task: "Find text that overflows a translated layout",
+        workflow:
+          "Select one frame and press Alt+Shift+T. OpenPencil puts a temporary copy to its right with accented, longer text. Check the trial button, then scan the feature list for extra lines. The longer labels simulate expansion so you can test the layout before the translations arrive.",
+        alt: "Two versions of a subscription card showing the longer trial label clipped at the right edge.",
+        link: "How teams test longer translations in a design",
+      },
+      "openslide-print-handouts": {
+        task: "Print three slides per page with notes",
+        workflow:
+          "Open Download and choose Print handouts. Each A4 page pairs three slide thumbnails with eight ruled lines per slide. Save a PDF first to check small chart labels, then print copies for the room. A short final page keeps the same space for writing.",
+        alt: "Two handout pages with slide thumbnails on the left and ruled space for notes on the right.",
+        link: "PowerPoint users on leaving room for handwritten notes",
+      },
+      "pdfcraft-find-blanks": {
+        task: "Find blank backs in a double-sided PDF scan",
+        workflow:
+          "Choose Edit → Pages → Find blank pages. PDFCraft checks the scan locally and selects likely blanks. Look through the selected thumbnails for faint signatures, pencil marks or a short final paragraph. Deselect pages you need to keep before deleting the rest together.",
+        alt: "The Find blank pages command in the PDF page thumbnails menu.",
+        link: "How Acrobat users handle blank pages in scans",
+      },
+      "photocraft-separate-texture": {
+        task: "Separate texture from tone with frequency separation",
+        workflow:
+          "Select a visible pixel layer in an 8-bit RGB photo and choose Image → Separate texture. In the Tone preview, increase Radius until fine detail disappears but larger edges stay sharp. Switch to Texture to check the detail, then apply and retouch the two layers independently.",
+        alt: "A close-up of orange peel with the Tone preview and a three-pixel separation radius.",
+        link: "Retouchers discussing frequency separation in Photoshop",
+      },
+      "squoosh-limit-size": {
+        task: "Compress a JPEG to fit a 200 KB limit",
+        workflow:
+          "Choose MozJPEG, enter 200 KB in Limit size and click Fit. Check the resulting file size and move the divider across fine detail such as fur. If the image looks too soft, resize it first and fit it again before downloading.",
+        alt: "Squoosh comparing a red panda photo with its compressed version under a 200 KB target.",
+        link: "Photoshop users on meeting a JPEG upload limit",
+      },
+      "univer-compare-sheets": {
+        task: "Compare two versions of a spreadsheet",
+        workflow:
+          "Right-click the original sheet tab, choose Compare sheets and select the revised sheet. Use a stable identifier such as a product code to pair rows. In the comparison sheet, check changed prices separately from added or removed items so a reordered quote is easier to review.",
+        alt: "A comparison sheet showing old and new prices, differences and color-coded added and removed rows.",
+        link: "An Excel user comparing revised estimates",
+      },
+      "univer-formula-auditor": {
+        task: "Trace a formula back to its inputs",
+        workflow:
+          "Select the total and choose Formulas → Audit formulas. Read the intermediate values in the sidebar to find the first unexpected result. Follow Precedents to see which cells feed the formula, then check Dependents to see which other totals a correction would affect.",
+        alt: "A sales forecast with the cells used in a calculation highlighted beside the formula and its result.",
+      },
+      "univer-match-names": {
+        task: "Match company names across two lists",
+        workflow:
+          "Select the first list, right-click and choose Match names. Pick the second range and check whether the first row contains headings. Review uncertain pairs before relying on the results. A spelling variation can refer to the same business, but two similar names can also be separate accounts.",
+        alt: "The new sheet separates confident matches, possible matches and unmatched names.",
+        beforeAlt:
+          "Billing and CRM accounts beside match scores and a count of pairs that need review.",
+        link: "An Excel discussion about matching inconsistent names",
+      },
+      "univer-split-rows": {
+        task: "Split a list in one cell into separate rows",
+        workflow:
+          "Select the guest list column, right-click and choose Split rows. Commas, semicolons and line breaks separate the names. Put a name such as “Lee, Kim” in double quotes to keep it together. The new sheet repeats the event, time and room for each guest.",
+        alt: "One row per guest with the event date, time and room repeated alongside each name.",
+        link: "An Excel user turning attendee lists into rows",
+      },
+      "univer-unpivot-columns": {
+        task: "Unpivot monthly columns into rows",
+        workflow:
+          "Select the sales table and choose Unpivot columns from the context menu. Keep Customer and Region as identifiers. Name the two new columns Date and Sales, then check the preview before creating the sheet. Each month now has its own row with the customer still attached.",
+        alt: "Each customer has one row per month in the new sales sheet.",
+        beforeAlt:
+          "Monthly sales columns beside a preview of the Customer, Region, Date and Sales fields.",
+        link: "An Excel discussion about turning monthly reports into rows",
+      },
+      "zed-compare-syntax": {
+        task: "Read a code diff without formatting noise",
+        workflow:
+          "Open a file with local edits and run Compare syntax from Zed’s task runner, or press ⌥⇧⌘D. Review the changes against Git HEAD. A changed calculation stands out even after a formatter has rewrapped the whole file. The task uses Difftastic when installed.",
+        alt: "A TypeScript file above a syntax comparison that isolates the changed expression.",
+        link: "Zed users asking for Difftastic support",
+      },
+      "zed-open-workspace": {
+        task: "Open a VS Code workspace in Zed",
+        workflow:
+          "Run Open workspace from the Zed task runner or press ⌥⇧⌘O. Choose a .code-workspace file to open its local folders in one window. Expand each project root in the sidebar to check that the API, shared library and web client are all present.",
+        alt: "A Zed project tree with multiple local folders open beside a TypeScript editor.",
+        link: "The Zed request for .code-workspace support",
+      },
+      "zen-snooze-tabs": {
+        task: "Bring a browser tab back tomorrow",
+        workflow:
+          "Open Snooze tabs on the page you want to revisit. Choose Tomorrow 9 AM or set a custom time. The tab leaves the workspace until it is due. If you need it sooner, find the page in the snoozed list and choose Wake now.",
+        alt: "A travel article with choices for tomorrow, next week or a custom time and a Wake now action.",
+        link: "A Zen user’s approach to snoozing tabs",
+      },
+      "code-server-vertical-tabs": {
+        task: "Find an open editor in a vertical tab list",
+        workflow:
+          "Open the Tabs view in the sidebar and type part of a filename into Filter open tabs. Results stay grouped by editor, so two files named index.ts can be distinguished by the group they belong to. Select the entry to return to the file.",
+        alt: "A vertical list of open TypeScript files split into two editor groups beside the active file.",
+      },
+      "excalidraw-export-grid": {
+        task: "Keep the grid when exporting a drawing",
+        workflow:
+          "Open Export image and turn on Include grid. Check the floor plan against the squares in the preview, then save a PNG or SVG. You can also copy a PNG straight into a document. Background and Dark mode work independently of the grid.",
+        alt: "A floor plan in the export preview with Include grid turned on.",
+        link: "Why Excalidraw users want the grid in exported images",
+      },
+    },
+    modSummaries: {
+      "excalidraw-code-window":
+        "Add syntax highlighting to code snippets in an Excalidraw sketch.",
+      "super-productivity-focus3":
+        "Pin three priorities for today. Urgent tasks stay visible when you fold the rest away.",
+      "squoosh-batch-compression":
+        "Compare file sizes and save the JPEGs individually or together in a ZIP file.",
+      "opencode-review": "Mark a file as reviewed and jump to the next diff.",
+      "figcraft-classic-tools":
+        "Dock tools across the top, with Layers on the left and Design on the right.",
+      "photocraft-history-wipe":
+        "Drag a divider to compare the canvas with a pinned history state.",
+      "pdfcraft-compare-ocr":
+        "Compare embedded text with a new scan and choose which regions to replace.",
+      "hyperframes-linked-narration":
+        "Audition a new take and replace a caption and its audio together.",
+    },
+    modImages: {
+      figcraft: {
+        before: "Floating toolbar below the selected layer",
+        after: "The same layer selected with the toolbar docked at the top",
+      },
+      pdfcraft: {
+        before: "The original invoice number is kept",
+        after: "The corrected total is selected for replacement",
+      },
+      hyperframes: {
+        before: "A new take ready to compare with the original caption",
+        after: "The updated caption and recording with Undo available",
+      },
+    },
+    modDetail: {
+      alternativeTitle: "Alternative to {{product}}",
+      narrationExample:
+        "The close-up shows the Narration panel on its own with sample captions and simulated audio.",
+      before: "Before",
+      after: "After",
+      figcraft:
+        "Choose Classic UI under View → Panels. Select a layer on the left, then adjust its fill on the right. Switch back from the same menu without moving anything on the canvas.",
+      pdfcraft:
+        "In OCR Verify, compare the embedded text with a fresh scan. Keep the original invoice number, select the corrected total and apply the changes together.",
+      hyperframes:
+        "Select a caption in Narration, edit the line and choose a recording. Listen to both takes and check that the new one fits before the next cue. Apply the change to update the text and audio together.",
+      alternative: "{{app}}, a free, open-source alternative to {{product}}",
+      toolbarDiscussion: "Why Figma users asked for a top toolbar",
+      customize:
+        "In Agent-Native, click Get once to start installing the mod. Then tell your agent what you’d like to change.",
+    },
+    storeName: "Store",
+    discover: "Discover",
+    appsAndMods: "Apps and mods",
+    openInApp: "Open in app",
+    openInAgentNative: "Open in Agent-Native",
+    seeAllMods: "See all mods",
+    trademarkNotice:
+      "All trademarks belong to their respective owners. Listings do not imply affiliation or endorsement.",
+    seeAll: "See all",
+    featured: "Featured apps",
+    creative: "Creative tools",
+    communication: "Communication",
+    data: "Data and diagrams",
+    media: "Audio and video",
+    popularMods: "Popular mods",
+    searchMods: "Search mods",
+    viewMod: "View mod",
+    overview: "Overview",
+    sort: "Sort by",
+    category: "Category",
+    stars: "GitHub stars",
+    name: "Name",
+    productivity: "Productivity",
+    documents: "Documents and notes",
+    utilities: "Browsers and utilities",
+    develop: "Developer tools",
+    modsShelf: "Free mods",
+    title: "Apps that adapt to every person.",
+    tagline:
+      "Start with free, open-source apps. Install mods from the community or tell your agent what to change.",
+    demo: "Install two FigCraft mods, then ask Claude for a tool that edits text without moving the artwork.",
+    steps: "A whole store of free, infinitely customizable apps.",
+    start: "Clear your inbox, plan your week, write code or sketch a design.",
+    browseAll: "Browse all apps",
+    mods: "Free mods",
+    create: "Create your own app.",
+    framework:
+      "Build with the Agent-Native framework so people and agents can use the same tools, work on the same data, and customize the app together.",
+    build: "Start building",
+    download: "Download for macOS",
+    browse: "Browse apps",
+    apps: "Apps",
+    intro: "Explore free, open-source apps you can customize any part of.",
+    search: "Search apps",
+    results: "Results",
+    more: "More apps",
+    clear: "Clear search",
+    make: "Build an app with the framework",
+    templates: "Start with a working template",
+    begin: "Get started",
+    all: "All apps",
+    get: "Download Agent-Native",
+    source: "View source",
+    concept: "Concept preview",
+    explore: "More to explore",
+    open: "Open {{app}}",
+    desktop: "Desktop preview",
+    web: "Web app",
+    project: "Source project",
+    pause: "Pause {{app}} demo",
+    play: "Play {{app}} demo",
+    view: "View app",
+    promptTitle: "Describe a change. See it happen.",
+    promptBody:
+      "Tell your agent what you want in plain words. Watch it change the app.",
+    selectionTitle: "One agent across your apps.",
+    selectionBody:
+      "Tag @Claude in a FigCraft comment to change the poster and add it to your slide deck. No exporting or uploading.",
+    installTitle: "Install mods from others.",
+    installBody:
+      "Find a mod someone else made and make it yours. Simple Sidebar puts your pinned chats and replies in one place.",
+    sidebarMod: "Pin your chats and spot replies at a glance.",
+    pickerMod: "Point to a page element to show your agent what to change.",
+    cornersMod: "Give buttons and fields sharper corners.",
+    scrollMod: "Make scrollbars easier to grab.",
+    summaries: {
+      audacity: "Record and edit multitrack audio offline.",
+      "chrome-devtools": "Inspect local web pages in Chromium.",
+      codeedit: "Edit projects in a native Swift editor.",
+      compositor: "Arrange images in layers on a zoomable canvas.",
+      helio: "Write MIDI parts in a piano roll.",
+      immich: "Organize photos and videos locally on Linux x64.",
+      lapce: "Edit code with built-in Vim controls.",
+      musescore: "Write scores and listen to each part.",
+      opendaw: "Sequence clips and mix tracks.",
+      rustyfiles: "Browse files in lists or tiles.",
+      storybook: "Preview components from your local Storybook.",
+      appflowy: "Plan projects with notes and databases.",
+      dbeaver: "Query databases and inspect tables.",
+      posthog: "Explore dashboards from your PostHog project.",
+      plannotator: "Annotate plans and review changes.",
+      hyperframes: "Preview motion graphics built with HTML.",
+      clips: "Record your screen and share a walkthrough.",
+      design: "Build apps on an infinite canvas.",
+      mail: "Read and reply from your existing Gmail inbox.",
+      calendar: "Sync with your existing Google Calendar.",
+      "super-productivity": "Plan tasks and track your time.",
+      readest: "Read ebooks, highlight passages and take notes.",
+      marimo: "Explore data in a reactive Python notebook.",
+      drawdb: "Design database tables and generate SQL.",
+      figcraft: "Design interfaces and interactive prototypes.",
+      photocraft: "Edit photos, masks and layered PSD files.",
+      vectorcraft: "Draw vector illustrations and refine paths.",
+      filmcraft: "Cut video and adjust color and sound.",
+      lightcraft: "Develop raw photos and adjust light and color.",
+      pdfcraft: "Read, organize and protect PDFs.",
+      effectcraft: "Compose motion graphics and visual effects.",
+      designcraft: "Lay out pages for print and publishing.",
+      wordcraft: "Write and format documents.",
+      soundcraft: "Record and edit audio tracks.",
+      deckcraft: "Build slide decks and presentations.",
+      cadcraft: "Draft technical drawings.",
+      gridcraft: "Organize data and calculate formulas in spreadsheets.",
+      texturecraft: "Paint textures directly onto 3D models.",
+      materialcraft: "Build procedural materials for 3D surfaces.",
+      solidcraft: "Model 3D parts with parametric constraints.",
+      notecraft:
+        "Import OneNote files. Edits last only while this tab stays open.",
+      mailcraft: "Explore a sample inbox, calendars and contacts offline.",
+      artcraft: "Create images and video with AI.",
+      anicraft: "Animate 2D vector artwork.",
+      fontcraft: "Browse, compare and organize fonts.",
+      loopcraft: "Sequence beats and arrange songs.",
+      stencilcraft: "Design stencils and prepare cuts.",
+      opencode: "Write and edit code with your choice of AI model.",
+      t3: "Manage coding agents and projects in one workspace.",
+      excalidraw: "Sketch ideas and diagrams on a shared whiteboard.",
+      mermaid: "Turn text into flowcharts and sequence diagrams.",
+      squoosh: "Compress images and compare quality side by side.",
+      jsoncrack: "Explore JSON as an interactive graph.",
+      stackedit: "Write Markdown with a live preview.",
+      svgedit: "Draw vector icons and edit SVG files.",
+      jspaint: "Paint with pixel brushes and a classic toolbox.",
+      graphviz: "Render DOT graphs and export diagrams.",
+      memos: "Capture quick notes in a private notebook.",
+      "open-webui": "Chat with AI models you connect, in a private workspace.",
+      zen: "Browse in workspaces with vertical tabs and split views.",
+      syncthing: "Keep folders in step with your other devices, privately.",
+      openslide:
+        "Build interactive decks in React and present from the same project.",
+      brave: "Block trackers and ask Leo about the page you’re reading.",
+      univer: "Build spreadsheets and ask your agent about selected cells.",
+      mailspring:
+        "Read mail from several accounts with a keyboard-first inbox.",
+      "code-server":
+        "Edit a local project with Open VSX extensions and a private profile.",
+      zed: "Edit code in a native GPU-accelerated editor with an isolated profile.",
+      ghostty: "Run a fast, native terminal with splits and tabs.",
+      openclaw: "Run a private local agent workspace with a Control UI.",
+      markmap: "Turn Markdown outlines into interactive mind maps.",
+      worldmonitor: "Explore a public news dashboard. Settings reset on close.",
+      openpencil:
+        "Turn Figma files into editable layouts and export React code.",
+      sculta:
+        "Model 3D parts for web and printing, then export .glb, .stl or .step.",
+      comfyui: "Build image workflows from nodes.",
+      pixelorama: "Draw pixel art and animate sprites one frame at a time.",
+      opencut: "Trim clips and arrange video, audio and titles on a timeline.",
+    },
+  },
   siteContent: {
     recipeWhen: "When",
     howOften: "How often",
@@ -72,6 +638,7 @@ const enUS = {
   header: {
     docs: "Docs",
     templates: "Apps",
+    download: "Download",
     skills: "Skills",
     searchAria: "Search docs",
     searchPlaceholder: "Search docs...",
@@ -143,9 +710,10 @@ const enUS = {
     viewAllApps: "View all apps",
   },
   search: {
-    dialogLabel: "Search documentation",
-    placeholder: "Search documentation...",
-    empty: "Type to search across all documentation",
+    dialogLabel: "Search",
+    placeholder: "Search…",
+    empty: "Search apps, mods, and docs",
+    loading: "Searching docs…",
     toggleChatSidebar: "Toggle chat sidebar",
     loadError: "Search couldn't load. Try again.",
     retry: "Try again",
@@ -576,7 +1144,7 @@ const enUS = {
       body: "The agent and UI share the same capabilities. Bring your own LLM and deploy anywhere.",
     },
     footer: {
-      tagline: "The agentic application framework.",
+      tagline: "Apps that adapt to every person.",
       framework: "Framework",
       ecosystem: "Ecosystem",
       community: "Community",
@@ -613,10 +1181,38 @@ const enUS = {
     },
   },
   templatesPage: {
+    launchApps: {
+      mail: {
+        name: "Mail",
+        description: "Read and reply from your existing Gmail inbox.",
+      },
+      calendar: {
+        name: "Calendar",
+        description: "Sync with your existing Google Calendar.",
+      },
+      content: {
+        name: "Docs",
+        description: "Sync pages from your Notion workspace.",
+      },
+      "team-chat": {
+        name: "Team Chat",
+        description: "Connect your team’s Slack workspace.",
+      },
+      design: {
+        name: "Design",
+        description: "Turn an idea into an interactive prototype.",
+      },
+      clips: {
+        name: "Clips",
+        description: "Record your screen and share the walkthrough.",
+      },
+    },
     title: "Open-source agentic apps you own",
     eyebrow: "Start from a working app and let the agent evolve it.",
     body: "You can customize everything.",
     firstPartyTitle: "Built by Agent-Native",
+    downloadDesktopApp: "Download the desktop app",
+    legacyApps: "Legacy apps",
     community:
       "Want a blank app instead? Start from scratch with the framework guide.",
     createYourOwn: "Start from scratch",
@@ -2216,11 +2812,21 @@ const enUS = {
     },
   },
   downloadPage: {
+    getNotified: "Get notified",
     title: "Download Agent-Native",
-    body: "Try agentic apps for meetings, design, presentations, data, scheduling, email, and more, all in one desktop app.",
+    body: "Available for Mac with Apple silicon. Join the Windows or Linux waitlist below to get an email when your version is ready.",
+    bodyWithIntel:
+      "Available for Mac with Apple silicon or Intel. Join the Windows or Linux waitlist below to get an email when your version is ready.",
+    bodyWithLinux:
+      "Available for Mac and Linux. Join the Windows waitlist below to get an email when your version is ready.",
+    installLinux:
+      "Make the downloaded .AppImage file executable with chmod +x, then run it.",
+    joined: "You're on the waitlist. We'll email you when it's ready.",
     openDesktop: "Open Agent-Native",
     downloadInstaller: "Download installer",
     downloadStarted: "Download started",
+    installMac:
+      "Open the downloaded .dmg file, drag Agent-Native to Applications, then open it from there.",
     downloadAgain: "Didn't work? Try downloading again",
     loadError: "Could not load the latest desktop installer.",
     mountError:
@@ -2234,28 +2840,19 @@ const enUS = {
     runFromSource: "Build your own",
     runFromSourceBody:
       "Create an Agent-Native app from the command line and run it locally on macOS, Windows, or Linux.",
+    comingSoon: "Coming soon",
     platforms: {
       mac: {
         primary: "Download for Apple Silicon",
-        alternative: "Intel Mac",
+        primaryIntel: "Download for Intel",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
       },
-      windows: {
-        primary: "Download for Windows",
-        alternative: "ARM64",
-        gridPrimary: "x64 installer",
-        gridAlternative: "Arm64 installer",
-        note: "Windows 10 or later.",
-      },
       linux: {
-        primary: "Download Linux archive",
-        appImage: "Download AppImage",
-        deb: "Download .deb",
-        gridPrimary: "x86_64",
-        gridAppImage: "Universal",
-        gridDeb: "Debian / Ubuntu",
-        note: "The archive works without FUSE. AppImage may require FUSE 2 on some distributions.",
+        primary: "Download for Linux (x64)",
+        primaryArm64: "Download for Linux (arm64)",
+        gridPrimary: "x64",
+        gridAlternative: "arm64",
       },
     },
   },
@@ -2560,6 +3157,12 @@ const enUS = {
     },
   },
   nav: {
+    modCli: "Mod CLI",
+    modStart: "Quickstart",
+    modInstall: "Clone and launch apps",
+    modStack: "Find and stack mods",
+    modPublish: "Create and publish mods",
+    modReference: "CLI reference",
     overview: "Overview",
     coreArchitecture: "Core Architecture",
     dataAuthGovernance: "Data, Auth & Governance",
@@ -2647,6 +3250,7 @@ const enUS = {
     databaseProviders: "Database providers",
     databaseNeon: "Neon Postgres",
     databaseSupabase: "Supabase Postgres",
+    databasePrismaPostgres: "Prisma Postgres",
     databaseAwsRds: "Amazon RDS for PostgreSQL",
     databaseCloudSql: "Cloud SQL for PostgreSQL",
     databaseAzurePostgres: "Azure Database for PostgreSQL",
@@ -2654,6 +3258,7 @@ const enUS = {
     internationalization: "Internationalization",
     localFileMode: "Local File Mode",
     fileUploads: "File Uploads",
+    stagedUploads: "Staged Uploads",
     deployment: "Deployment",
     deploymentOverview: "Overview",
     deploymentProviders: "Hosting Providers",

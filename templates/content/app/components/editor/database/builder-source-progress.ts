@@ -23,18 +23,46 @@ export function builderSourceContinuationKey(
     typeof source.metadata.lastReadNextOffset === "number"
       ? source.metadata.lastReadNextOffset
       : null;
-  return offset === null ? null : `${source.id}:${offset}`;
+  if (offset === null) return null;
+  const readStartedAt = source.metadata.activeReadStartedAt;
+  return readStartedAt
+    ? `${source.id}:${readStartedAt}:${offset}`
+    : `${source.id}:${offset}`;
+}
+
+export function builderSourceContinuationIsActive(
+  source: Pick<ContentDatabaseSource, "metadata">,
+) {
+  const offset = source.metadata.lastReadNextOffset;
+  return (
+    source.metadata.sourceFetchState === "fetching" &&
+    source.metadata.lastReadHasMore === true &&
+    typeof offset === "number" &&
+    offset > 0
+  );
+}
+
+function builderSourceReadTotal(
+  source: Pick<ContentDatabaseSource, "metadata">,
+) {
+  const collectionCount = source.metadata.lastReadCollectionCount;
+  if (typeof collectionCount === "number" && collectionCount > 0) {
+    return collectionCount;
+  }
+  return typeof source.metadata.lastReadLimit === "number"
+    ? source.metadata.lastReadLimit
+    : null;
 }
 
 export function builderSourceContinuationProgressPercent(
   source: Pick<ContentDatabaseSource, "metadata">,
 ) {
   const fetched = source.metadata.lastReadFetchedEntryCount;
-  const limit = source.metadata.lastReadLimit;
-  if (typeof fetched !== "number" || typeof limit !== "number" || limit <= 0) {
+  const total = builderSourceReadTotal(source);
+  if (typeof fetched !== "number" || total === null || total <= 0) {
     return null;
   }
-  const rawPercent = Math.max(0, Math.min(100, (fetched / limit) * 100));
+  const rawPercent = Math.max(0, Math.min(100, (fetched / total) * 100));
   return source.metadata.lastReadHasMore === true
     ? Math.min(95, rawPercent)
     : rawPercent;
@@ -46,10 +74,8 @@ export function builderSourceContinuationFetchedCountDetail(
   rowsComplete = false,
 ) {
   const knownFetchTotal =
-    !rowsComplete &&
-    source.metadata.lastReadHasMore === true &&
-    typeof source.metadata.lastReadLimit === "number"
-      ? source.metadata.lastReadLimit
+    !rowsComplete && source.metadata.lastReadHasMore === true
+      ? builderSourceReadTotal(source)
       : null;
   return fetchedCount !== null &&
     knownFetchTotal !== null &&

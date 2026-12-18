@@ -6,8 +6,6 @@ describe("selected live screen relative style handoff", () => {
   it("records batched relative intent for a non-active localhost screen", () => {
     const recordPendingVisualStyleEdit = vi.fn();
     const args = {
-      activeBreakpointUpperBoundPx: null,
-      activeBreakpointWidthStateRef: { current: undefined },
       activeFile: { id: "settings", filename: "settings.html" },
       applyFileContentUpdate: vi.fn(),
       canEditDesign: false,
@@ -23,7 +21,6 @@ describe("selected live screen relative style handoff", () => {
         },
       ],
       recordPendingVisualStyleEdit,
-      responsiveEditScopeRef: { current: "all" as const },
       t: (key: string) => key,
     } as unknown as Parameters<typeof runScreenVisualStyleChange>[0];
     const relativeOperations = {

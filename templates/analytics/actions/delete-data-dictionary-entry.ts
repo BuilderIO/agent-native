@@ -19,6 +19,7 @@ export default defineAction({
   schema: z.object({
     id: z.string().describe("ID of the entry to delete"),
   }),
+  mcpTool: false,
   run: async (args) => {
     const orgId = getRequestOrgId() || null;
     const email = getRequestUserEmail();

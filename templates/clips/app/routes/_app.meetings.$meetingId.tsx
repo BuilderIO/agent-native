@@ -4,6 +4,7 @@ import {
   useActionMutation,
   useActionQuery,
 } from "@agent-native/core/client/hooks";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import { writeClipboardText } from "@agent-native/toolkit/clipboard";
@@ -42,6 +43,10 @@ import {
   useDeferredNotesWait,
   withEarlierAudioRemoved,
 } from "@/components/meetings/earlier-audio-notice";
+import {
+  isNotesSetupError,
+  MeetingNotesSetupCard,
+} from "@/components/meetings/meeting-notes-setup-card";
 import { QuickAskSidebar } from "@/components/meetings/quick-ask-sidebar";
 import { ShareMeetingPopover } from "@/components/meetings/share-meeting-dialog";
 import {
@@ -480,6 +485,7 @@ function ActionItemTextEditor({
 
 export default function MeetingDetailRoute() {
   const t = useT();
+  const desktopChat = useHostChat() === "desktop";
   const { meetingId } = useParams<{ meetingId: string }>();
   const navigate = useNavigate();
   const qc = useQueryClient();
@@ -1378,7 +1384,10 @@ export default function MeetingDetailRoute() {
         onRemove={handleRemoveEarlierAudio}
       />
 
-      {finalize.isError && (
+      {finalize.isError && isNotesSetupError(finalize.error) && (
+        <MeetingNotesSetupCard onRetry={handleFinalize} />
+      )}
+      {finalize.isError && !isNotesSetupError(finalize.error) && (
         <div className="mb-4 rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">
           {(finalize.error as Error)?.message ||
             t("meetingDetail.generateNotesFailed")}
@@ -1560,11 +1569,13 @@ export default function MeetingDetailRoute() {
         </div>
       </div>
 
-      <QuickAskSidebar
-        meetingId={meeting.id}
-        meetingTitle={meeting.title}
-        segments={segments}
-      />
+      {desktopChat ? null : (
+        <QuickAskSidebar
+          meetingId={meeting.id}
+          meetingTitle={meeting.title}
+          segments={segments}
+        />
+      )}
     </div>
   );
 }

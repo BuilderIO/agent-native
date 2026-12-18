@@ -62,7 +62,6 @@ vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock("@/components/QueryErrorState", () => ({
   QueryErrorState: () => <div data-testid="query-error" />,
 }));
-vi.mock("./RecoveryComparison", () => ({ RecoveryComparison: () => null }));
 vi.mock("./DocumentEditorSkeleton", () => ({
   DocumentEditorSkeleton: () => <div data-testid="editor-skeleton" />,
 }));

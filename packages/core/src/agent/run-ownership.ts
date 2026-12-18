@@ -37,6 +37,14 @@ export async function callerOwnsThread(
   return !!thread && thread.ownerEmail === owner;
 }
 
+export async function callerOwnsOrMayStartThread(
+  owner: string,
+  threadId: string,
+): Promise<boolean> {
+  const thread = await getThread(threadId);
+  return !thread || thread.ownerEmail === owner;
+}
+
 export async function callerHasThreadAccess(
   owner: string,
   threadId: string | null | undefined,

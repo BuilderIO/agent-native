@@ -3,12 +3,14 @@ import type { EditorView } from "@tiptap/pm/view";
 import { ReactNodeViewRenderer } from "@tiptap/react";
 import { defaultMarkdownSerializer } from "prosemirror-markdown";
 
+import { blankMediaWithoutReact } from "./media-without-react";
 import { VideoBlock } from "./VideoBlock";
 
 export interface ContentVideoOptions {
   HTMLAttributes: Record<string, unknown>;
   documentId?: string;
   canMutateMedia?: () => boolean;
+  refuseUpload?: () => boolean;
   /** Starts a comment on the whole video at `pos` in `view`. */
   onVideoComment?: (view: EditorView, pos: number, offsetTop: number) => void;
   /** Whether `onVideoComment` can start one on the video at `pos`. */
@@ -66,6 +68,7 @@ export const VideoNode = Node.create<ContentVideoOptions>({
       HTMLAttributes: {},
       documentId: undefined,
       canMutateMedia: undefined,
+      refuseUpload: undefined,
       onVideoComment: undefined,
     };
   },
@@ -158,6 +161,10 @@ export const VideoNode = Node.create<ContentVideoOptions>({
 
   addNodeView() {
     return ReactNodeViewRenderer(VideoBlock);
+  },
+
+  addProseMirrorPlugins() {
+    return [blankMediaWithoutReact(this.name)];
   },
 
   addStorage() {

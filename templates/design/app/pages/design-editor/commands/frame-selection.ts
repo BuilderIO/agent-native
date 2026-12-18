@@ -1,3 +1,4 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   applyVisualEdit,
   buildCodeLayerProjection,
@@ -6,7 +7,6 @@ import {
   type WrapNodeSizeHint,
 } from "@shared/code-layer";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 import type * as Y from "yjs";
 
 import { trace } from "@/components/design/design-trace";
@@ -399,14 +399,15 @@ export function runFrameSelection({
     { source },
   );
   if (patch.result.status !== "applied") {
-    toast.error(
-      codeLayerPatchMessage(
+    toast.add({
+      type: "error",
+      title: codeLayerPatchMessage(
         patch.result.message,
         t("designEditor.toasts.layerMoveFailed"),
         t,
       ),
-      { duration: 4000 },
-    );
+      timeout: 4000,
+    });
     return;
   }
   let nextContent = patch.content;

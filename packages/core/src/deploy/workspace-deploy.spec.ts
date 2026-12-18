@@ -12,6 +12,7 @@ import {
 } from "../agent/durable-background.js";
 import { resetAppConfigForTests } from "../app-config/index.js";
 import { WORKSPACE_DEPLOY_BUILD_ENV } from "../cli/process.js";
+import { workspaceAppAddressProblem } from "../shared/workspace-links.js";
 import { addVercelSweepCron } from "./build.js";
 import {
   IMMUTABLE_ASSET_CACHE_CONTROL,
@@ -2087,6 +2088,11 @@ describe("workspace deploy", () => {
         protectedPaths: [],
       },
     ]);
+    for (const app of JSON.parse(
+      dispatchCall?.env?.AGENT_NATIVE_WORKSPACE_APPS_JSON ?? "[]",
+    )) {
+      expect(workspaceAppAddressProblem(app)).toBeNull();
+    }
 
     const manifest = JSON.parse(
       fs.readFileSync(
@@ -2260,6 +2266,11 @@ describe("workspace deploy", () => {
         protectedPaths: [],
       },
     ]);
+    for (const app of JSON.parse(
+      dispatchCall?.env?.AGENT_NATIVE_WORKSPACE_APPS_JSON ?? "[]",
+    )) {
+      expect(workspaceAppAddressProblem(app)).toBeNull();
+    }
   });
 
   it("uses the deployed URL when a build used a loopback URL", async () => {

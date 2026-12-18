@@ -13,6 +13,28 @@ export const COMPONENT_OVERRIDES_ATTR = "data-agent-native-component-overrides";
 
 export const COMPONENT_PROP_PREFIX = "data-agent-native-prop-";
 
+export type ComponentSelectionTone =
+  | "object"
+  | "component"
+  | "instance"
+  | "variant";
+
+export function componentSelectionTone({
+  componentId,
+  componentName,
+  componentRef,
+  variant,
+}: {
+  componentId?: string | undefined;
+  componentName?: string | undefined;
+  componentRef?: string | undefined;
+  variant?: string | undefined;
+}): ComponentSelectionTone {
+  if (componentRef?.trim()) return "instance";
+  if (componentId?.trim()) return variant?.trim() ? "variant" : "component";
+  return componentName?.trim() ? "component" : "object";
+}
+
 export function stableComponentNodeId(node: CodeLayerNode): string {
   return node.dataAttributes["data-agent-native-node-id"]?.trim() || node.id;
 }

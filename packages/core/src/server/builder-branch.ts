@@ -15,6 +15,10 @@ import { z } from "zod";
 
 import { isActionContractError } from "../action.js";
 import {
+  anStudioRequestHeaders,
+  fetchWithAnStudioKey,
+} from "./an-studio-account.js";
+import {
   resolveBuilderRequestAuthorization,
   type BuilderRequestAuthorization,
 } from "./builder-api-auth.js";
@@ -57,6 +61,8 @@ export interface BuilderBranchStatus {
   archived: boolean;
   prStatus: BuilderBranchPrStatus | null;
   prUrl: string | null;
+  /** `null` until Fusion has billed the branch once; not the same as 0. */
+  creditsBilled: number | null;
 }
 
 export interface SendBuilderBranchMessageOptions extends BuilderBranchRef {
@@ -145,6 +151,7 @@ const branchStatusResponseSchema = z.object({
       .nullish(),
     prUrl: z.string().nullish(),
   }),
+  creditsBilled: z.number().nonnegative().optional(),
 });
 
 function requireValue(
@@ -330,10 +337,11 @@ async function sendRequest(args: {
   timeoutMs: number;
 }): Promise<Response> {
   const response = await viaTransport(args.operation, () =>
-    fetch(args.url, {
+    fetchWithAnStudioKey(args.url, {
       method: args.method,
       headers: {
         Authorization: args.authorization.authorization,
+        ...anStudioRequestHeaders(),
         ...(args.body ? { "Content-Type": "application/json" } : {}),
       },
       ...(args.body ? { body: JSON.stringify(args.body) } : {}),
@@ -380,6 +388,7 @@ function parseBranchStatus(text: string): BuilderBranchStatus {
     archived: state === "archived",
     prStatus: branch.prStatus ?? null,
     prUrl: branch.prUrl?.trim() || null,
+    creditsBilled: parsed.data.creditsBilled ?? null,
   };
 }
 

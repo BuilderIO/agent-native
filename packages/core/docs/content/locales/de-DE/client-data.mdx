@@ -355,7 +355,7 @@ try {
 }
 ```
 
-Der Text des Toasts hängt vom Fehler ab. Eine abgebrochene Anfrage zeigt nichts. Offline sein, ein Timeout, ein `401` und ein `403` zeigen jeweils eine kurze übersetzte Meldung unter dem Titel. Ein `5xx` zeigt nur den Titel, weil der Server seinen eigenen Fehlertext verbirgt. Wenn eine Action mit einem typisierten `4xx`-Fehler aus `fail()` ablehnt, zeigt der Toast die Meldung, die die Action geschrieben hat; siehe [Eine Action fehlschlagen lassen](/docs/actions-defining#failing). Ein `401` oder `403` zeigt nie Text des Servers.
+Der Text des Toasts hängt vom Fehler ab. Eine abgebrochene Anfrage zeigt nichts. Offline sein oder ein Timeout zeigt eine kurze übersetzte Meldung unter dem Titel. Ein `5xx` zeigt nur den Titel, weil der Server seinen eigenen Fehlertext verbirgt. Ein typisierter, für den Aufrufer lesbarer `4xx`-Fehler von `fail()` kann seine Meldung anzeigen; siehe [Eine Action fehlschlagen lassen](/docs/actions-defining#failing). Ein generisches `401`, `403` oder eine Framework-Verweigerung gibt nie Servertext preis und verwendet stattdessen übersetzten Katalog- oder Ersatztext.
 
 `AppProviders` rendert immer die Komponente, die auf diese Fehler hört, `WriteFailureToaster`. Sie zeigt ihren Toast über den `Toaster` der App, daher muss eine App, die `toaster={null}` übergibt, einen eigenen rendern. Eine App, die `AppProviders` nicht verwendet, rendert `<WriteFailureToaster />` aus `@agent-native/toolkit/app/shared` innerhalb ihres `QueryClientProvider` und neben ihrem `Toaster`. Ohne sie wird kein Toast angezeigt.
 

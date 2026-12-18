@@ -1,5 +1,95 @@
 # @agent-native/recap-cli
 
+## 0.5.126
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.5.125
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.5.124
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.5.123
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.5.122
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.5.121
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.5.120
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.5.119
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.5.118
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.5.117
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.5.116
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.5.115
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.5.114
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.5.113
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.5.112
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
 ## 0.5.111
 
 ### Patch Changes
@@ -518,97 +608,6 @@
 - Release all public npm packages with a patch version bump.
 
 ## 0.5.27
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.5.26
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.5.25
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.5.24
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.5.23
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.5.22
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.5.21
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.5.20
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.5.19
-
-### Patch Changes
-
-- 4776e61: Reduce CI lint warnings across publishable packages.
-- Release all public npm packages with a patch version bump.
-
-## 0.5.18
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.5.17
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.5.16
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.5.15
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.5.14
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.5.13
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.5.12
 
 ### Patch Changes
 

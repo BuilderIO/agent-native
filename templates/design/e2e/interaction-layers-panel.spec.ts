@@ -109,7 +109,7 @@ function layerRowButton(page: Page, name: string) {
 
 function layerRow(page: Page, name: string) {
   return layerRowButton(page, name).locator(
-    'xpath=ancestor::*[@role="treeitem"][1]',
+    'xpath=ancestor-or-self::*[@role="treeitem"][1]',
   );
 }
 
@@ -189,6 +189,70 @@ async function liveChildIds(app: App, parentId: string) {
 }
 
 test.describe("interaction: layers panel", () => {
+  for (const [state, key] of [
+    ["hidden", "h"],
+    ["locked", "l"],
+  ] as const) {
+    test(`toggling ${state} persists every selected layer across screens`, async ({
+      app,
+    }) => {
+      const screen = (label: string) => `<!doctype html>
+<html lang="en">
+  <head><title>${label}</title></head>
+  <body style="margin:0;min-height:300px">
+    <section data-agent-native-node-id="${label}-pair" data-agent-native-layer-name="${label} Pair" style="display:flex;width:300px;height:150px">
+      <div data-agent-native-node-id="${label}-alpha" data-agent-native-layer-name="${label} Alpha" style="width:80px;height:80px;background:#3b82f6"></div>
+      <div data-agent-native-node-id="${label}-beta" data-agent-native-layer-name="${label} Beta" style="width:80px;height:80px;background:#ef4444"></div>
+    </section>
+  </body>
+</html>`;
+      const secondScreen = "page-two.html";
+      const id = await app.seed(screen("One"), {
+        files: { [secondScreen]: screen("Two") },
+      });
+      const page = app.page;
+      await page.goto(appPath(`/design/${id}`), {
+        waitUntil: "domcontentloaded",
+      });
+      const [originalHome, originalTwo] = await Promise.all([
+        app.savedNodes(id),
+        app.savedNodes(id, secondScreen),
+      ]);
+      await expandLayers(page, ["Home", "One Pair", "Two", "Two Pair"]);
+      await layerRowButton(page, "One Alpha").click();
+      for (const name of ["One Beta", "Two Alpha", "Two Beta"]) {
+        await layerRowButton(page, name).click({ modifiers: [MOD] });
+      }
+      await expect
+        .poll(async () => (await app.selectedLayers()).sort())
+        .toEqual(["One Alpha", "One Beta", "Two Alpha", "Two Beta"]);
+      await page.keyboard.press(`${MOD}+Shift+${key}`);
+      const attribute = `data-agent-native-${state}`;
+      await expect(async () => {
+        const [home, two] = await Promise.all([
+          app.savedNodes(id),
+          app.savedNodes(id, secondScreen),
+        ]);
+        expect(home.get("One-alpha")?.attrs[attribute]).toBe("true");
+        expect(home.get("One-beta")?.attrs[attribute]).toBe("true");
+        expect(two.get("Two-alpha")?.attrs[attribute]).toBe("true");
+        expect(two.get("Two-beta")?.attrs[attribute]).toBe("true");
+        expectOnlyChanged(originalHome, home, ["One-alpha", "One-beta"]);
+        expectOnlyChanged(originalTwo, two, ["Two-alpha", "Two-beta"]);
+      }).toPass({ timeout: 30_000 });
+
+      await page.keyboard.press(`${MOD}+Shift+${key}`);
+      await expect(async () => {
+        const [home, two] = await Promise.all([
+          app.savedNodes(id),
+          app.savedNodes(id, secondScreen),
+        ]);
+        expectOnlyChanged(originalHome, home, []);
+        expectOnlyChanged(originalTwo, two, []);
+      }).toPass({ timeout: 30_000 });
+    });
+  }
+
   test("cross-screen layer moves preserve readable auto text color", async ({
     app,
   }) => {
