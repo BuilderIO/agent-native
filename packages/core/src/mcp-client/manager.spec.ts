@@ -1828,6 +1828,142 @@ describe("McpClientManager", () => {
     }
   });
 
+  describe("failed servers retried in the background", () => {
+    const origConnect = FakeClient.prototype.connect;
+    let connectAttempts = 0;
+    let nextFailure: Error | null = null;
+    let holdConnect: Promise<void> | null = null;
+
+    beforeEach(() => {
+      vi.useFakeTimers({ toFake: ["Date"] });
+      connectAttempts = 0;
+      nextFailure = null;
+      holdConnect = null;
+      serverFixtures["retry-bin"] = {
+        tools: [{ name: "ok" }],
+        callImpl: () => ({ content: [{ type: "text", text: "ok" }] }),
+      };
+      FakeClient.prototype.connect = async function (transport: FakeStdio) {
+        if (transport.key === "retry-bin") {
+          connectAttempts += 1;
+          if (holdConnect) await holdConnect;
+          if (nextFailure) throw nextFailure;
+        }
+        return origConnect.call(this, transport);
+      };
+    });
+
+    afterEach(() => {
+      FakeClient.prototype.connect = origConnect;
+      vi.useRealTimers();
+    });
+
+    const config = { servers: { retry: { command: "retry-bin" } } };
+
+    async function startFailed(failure: Error): Promise<McpClientManager> {
+      nextFailure = failure;
+      const mgr = new McpClientManager(config);
+      await mgr.start();
+      expect(mgr.connectedServers).toEqual([]);
+      nextFailure = null;
+      return mgr;
+    }
+
+    it("returns before the retry finishes and connects the server once it does", async () => {
+      const mgr = await startFailed(new Error("temporary handshake failure"));
+      vi.setSystemTime(Date.now() + 31_000);
+      let release!: () => void;
+      holdConnect = new Promise((resolve) => {
+        release = resolve;
+      });
+
+      const summary = await mgr.reconfigure(config, {
+        failedServers: "background",
+      });
+
+      expect(summary.reconnected).toEqual([]);
+      expect(summary.unchanged).toEqual(["retry"]);
+      expect(connectAttempts).toBe(2);
+      expect(mgr.connectedServers).toEqual([]);
+
+      release();
+      await vi.waitFor(() => expect(mgr.connectedServers).toEqual(["retry"]));
+      expect(mgr.getStatus().errors).toEqual({});
+      expect(mgr.getTools().map((tool) => tool.name)).toEqual([
+        "mcp__retry__ok",
+      ]);
+      await mgr.stop();
+    });
+
+    it("waits 30 seconds before retrying a transient failure", async () => {
+      const mgr = await startFailed(new Error("temporary handshake failure"));
+
+      vi.setSystemTime(Date.now() + 29_000);
+      await mgr.reconfigure(config, { failedServers: "background" });
+      expect(connectAttempts).toBe(1);
+
+      vi.setSystemTime(Date.now() + 2_000);
+      await mgr.reconfigure(config, { failedServers: "background" });
+      await vi.waitFor(() => expect(mgr.connectedServers).toEqual(["retry"]));
+      expect(connectAttempts).toBe(2);
+      await mgr.stop();
+    });
+
+    it("waits 5 minutes before retrying a server that refused the credentials", async () => {
+      const mgr = await startFailed(
+        Object.assign(new Error("Unauthorized"), { code: 401 }),
+      );
+      expect(mgr.getStatus().errors.retry).toContain("401");
+
+      vi.setSystemTime(Date.now() + 4 * 60_000);
+      await mgr.reconfigure(config, { failedServers: "background" });
+      expect(connectAttempts).toBe(1);
+
+      vi.setSystemTime(Date.now() + 61_000);
+      await mgr.reconfigure(config, { failedServers: "background" });
+      await vi.waitFor(() => expect(mgr.connectedServers).toEqual(["retry"]));
+      await mgr.stop();
+    });
+
+    it("starts one retry while an earlier one is still connecting", async () => {
+      const mgr = await startFailed(new Error("temporary handshake failure"));
+      vi.setSystemTime(Date.now() + 31_000);
+      let release!: () => void;
+      holdConnect = new Promise((resolve) => {
+        release = resolve;
+      });
+
+      await mgr.reconfigure(config, { failedServers: "background" });
+      await mgr.reconfigure(config, { failedServers: "background" });
+      expect(connectAttempts).toBe(2);
+
+      release();
+      await vi.waitFor(() => expect(mgr.connectedServers).toEqual(["retry"]));
+      await mgr.stop();
+    });
+
+    it("discards a retry that finishes after the manager stopped", async () => {
+      const mgr = await startFailed(new Error("temporary handshake failure"));
+      vi.setSystemTime(Date.now() + 31_000);
+      let release!: () => void;
+      holdConnect = new Promise((resolve) => {
+        release = resolve;
+      });
+
+      await mgr.reconfigure(config, { failedServers: "background" });
+      await mgr.stop();
+      release();
+
+      const retried = fakeClients.at(-1);
+      await vi.waitFor(() =>
+        expect((retried?.getTransport() as FakeStdio | null)?.closed).toBe(
+          true,
+        ),
+      );
+      expect(mgr.connectedServers).toEqual([]);
+    });
+  });
+
   const brokenTool = {
     name: "broken",
     inputSchema: {

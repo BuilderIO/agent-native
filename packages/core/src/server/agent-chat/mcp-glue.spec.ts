@@ -102,6 +102,18 @@ describe("principal-scoped MCP managers", () => {
     ]);
   });
 
+  it("hydrates without holding the caller on servers that already failed", async () => {
+    await getMcpManagerForPrincipal({
+      userEmail: "alice@example.com",
+      orgId: "acme",
+    });
+
+    expect(mockedMcp.managers[0]?.reconfigure).toHaveBeenCalledWith(
+      { source: "alice@example.com", servers: {} },
+      { failedServers: "background" },
+    );
+  });
+
   it("installs the app authorization resolver on cached and new managers", async () => {
     const alice = await getMcpManagerForPrincipal({
       userEmail: "alice@example.com",
