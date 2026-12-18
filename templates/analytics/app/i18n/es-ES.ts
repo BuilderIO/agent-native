@@ -1469,6 +1469,10 @@ export default {
     promoteCustomBlockMessage:
       'Promueve el bloque personalizado "{{title}}" a código nativo y reutilizable de Analytics.',
     fullScreen: "Pantalla completa",
+    viewData: "Ver datos",
+    panelViewLabel: "Vista del panel",
+    chartView: "Gráfico",
+    dataView: "Datos",
     refresh: "Actualizar",
     refreshing: "Actualizando...",
     updating: "Actualizando",

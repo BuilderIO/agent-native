@@ -1449,6 +1449,10 @@ export default {
     promoteCustomBlockMessage:
       "カスタムブロック「{{title}}」を再利用可能なネイティブ Analytics アプリコードに昇格します。",
     fullScreen: "全画面表示",
+    viewData: "データを表示",
+    panelViewLabel: "パネル表示",
+    chartView: "グラフ",
+    dataView: "データ",
     refresh: "更新",
     refreshing: "更新中...",
     updating: "更新中",

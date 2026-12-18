@@ -1421,6 +1421,10 @@ export default {
     promoteCustomBlockMessage:
       'رقّ الكتلة المخصصة "{{title}}" إلى كود Analytics أصلي قابل لإعادة الاستخدام.',
     fullScreen: "شاشة كاملة",
+    viewData: "عرض البيانات",
+    panelViewLabel: "عرض اللوحة",
+    chartView: "مخطط",
+    dataView: "بيانات",
     refresh: "تحديث",
     refreshing: "جارٍ التحديث...",
     updating: "جارٍ التحديث",
