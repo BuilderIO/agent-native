@@ -19,7 +19,7 @@ export function comparisonPage(
   const title = guide
     ? copy.title.replace("{{product}}", guide.name)
     : copy.hub;
-  const cover = guide ?? alternatives[0];
+  const cover = guide ?? alternatives.at(0);
   if (!cover) throw new Error("The alternatives hub needs a featured guide");
   const primary = cover.apps[0];
   const summary = (id: string) =>

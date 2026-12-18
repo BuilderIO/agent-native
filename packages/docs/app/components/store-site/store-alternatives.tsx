@@ -104,7 +104,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const path = useStorePath();
   const t = useT();
   const primary = guide.apps[0];
-  const first = page.items[0];
+  const first = page.items.at(0);
   if (!first) throw new Error("Missing comparison items for " + guide.slug);
   const related = alternatives
     .filter(
@@ -162,7 +162,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         </thead>
         <tbody>
           {guide.apps.map((app, i) => {
-            const item = page.items[i];
+            const item = page.items.at(i);
             if (!item) throw new Error("Missing comparison item for " + app.id);
             return (
               <tr
