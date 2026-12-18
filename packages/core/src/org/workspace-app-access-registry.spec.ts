@@ -8,6 +8,13 @@ vi.mock("../db/client.js", () => ({
   getDbExec: () => ({ execute: mocks.execute }),
 }));
 
+vi.mock(import("./request-org-cache.js"), async (importOriginal) => ({
+  getCachedWorkspaceAccess: () => undefined,
+  rememberWorkspaceAccess: vi.fn(),
+  workspaceAccessGenerationNow: () => 0,
+  ...(await importOriginal()),
+}));
+
 import { invalidateMemberOrgCaches } from "./request-org-cache.js";
 import { checkWorkspaceAppAccess } from "./workspace-app-access.js";
 
