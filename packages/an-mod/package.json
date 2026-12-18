@@ -1,0 +1,23 @@
+{
+  "name": "an-mod",
+  "version": "0.1.0",
+  "description": "Short command for @agent-native/mods",
+  "license": "MIT",
+  "bin": {
+    "an-mod": "./cli.js"
+  },
+  "files": [
+    "cli.js"
+  ],
+  "type": "module",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "dependencies": {
+    "@agent-native/mods": "workspace:*"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

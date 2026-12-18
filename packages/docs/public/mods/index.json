@@ -1,0 +1,1871 @@
+{
+  "schemaVersion": 1,
+  "desktop": "9b053291910dad942fa759f553a6a3c3c5680db2",
+  "apps": [
+    {
+      "id": "audacity",
+      "name": "Audacity",
+      "repo": "audacity/audacity"
+    },
+    {
+      "id": "chrome-devtools",
+      "name": "Chrome DevTools",
+      "repo": "ChromeDevTools/devtools-frontend"
+    },
+    {
+      "id": "codeedit",
+      "name": "CodeEdit",
+      "repo": "CodeEditApp/CodeEdit"
+    },
+    {
+      "id": "compositor",
+      "name": "Compositor",
+      "repo": "robbietilton/Compositor"
+    },
+    {
+      "id": "helio",
+      "name": "Helio",
+      "repo": "helio-fm/helio-sequencer"
+    },
+    {
+      "id": "immich",
+      "name": "Immich",
+      "repo": "immich-app/immich"
+    },
+    {
+      "id": "lapce",
+      "name": "Lapce",
+      "repo": "lapce/lapce"
+    },
+    {
+      "id": "musescore",
+      "name": "MuseScore Studio",
+      "repo": "musescore/MuseScore"
+    },
+    {
+      "id": "opendaw",
+      "name": "openDAW",
+      "repo": "andremichelle/openDAW",
+      "base": "8984bf5adf302d12e2da3a00200fc24e086d946e",
+      "recipe": [
+        {
+          "file": "001-local.patch",
+          "digest": "b266fa116374300af9bcd11b66536e772f203e8201322a2bde2f6cb654ed1b8a"
+        }
+      ]
+    },
+    {
+      "id": "rustyfiles",
+      "name": "RustyFiles",
+      "repo": "gelenmedya/rustyfiles"
+    },
+    {
+      "id": "storybook",
+      "name": "Storybook",
+      "repo": "storybookjs/storybook"
+    },
+    {
+      "id": "design",
+      "name": "Agent-Native Design",
+      "repo": "BuilderIO/agent-native"
+    },
+    {
+      "id": "clips",
+      "name": "Agent-Native Clips",
+      "repo": "BuilderIO/agent-native"
+    },
+    {
+      "id": "plannotator",
+      "name": "Plannotator",
+      "repo": "backnotprop/plannotator"
+    },
+    {
+      "id": "posthog",
+      "name": "PostHog",
+      "repo": "PostHog/posthog"
+    },
+    {
+      "id": "dbeaver",
+      "name": "DBeaver",
+      "repo": "dbeaver/dbeaver"
+    },
+    {
+      "id": "appflowy",
+      "name": "AppFlowy",
+      "repo": "AppFlowy-IO/AppFlowy"
+    },
+    {
+      "id": "hyperframes",
+      "name": "HyperFrames",
+      "repo": "heygen-com/hyperframes",
+      "base": "929059f380980ee733dcf44edc1784ac25eabab1",
+      "recipe": [
+        {
+          "file": "001-timeline.patch",
+          "digest": "7ae406cf02feabc9195b008b24685c69c71c126107b4deafdb8c75c505597a1f"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "name": "T3 Code",
+      "repo": "pingdotgg/t3code",
+      "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+      "recipe": []
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "repo": "anomalyco/opencode",
+      "base": "d98c6c183c72d0f9aa66108721b2a27c04936df2",
+      "recipe": []
+    },
+    {
+      "id": "super-productivity",
+      "name": "Super Productivity",
+      "repo": "super-productivity/super-productivity",
+      "base": "6b023e11b87c2e5087950ac203eea941e4d79ade",
+      "recipe": [
+        {
+          "file": "001-local.patch",
+          "digest": "e06d5c99192b3bfc3f3045a23c76ff0389054ec3b837b48a320875bf51bbbc6e"
+        }
+      ]
+    },
+    {
+      "id": "readest",
+      "name": "Readest",
+      "repo": "readest/readest"
+    },
+    {
+      "id": "marimo",
+      "name": "marimo",
+      "repo": "marimo-team/marimo"
+    },
+    {
+      "id": "drawdb",
+      "name": "drawDB",
+      "repo": "drawdb-io/drawdb"
+    },
+    {
+      "id": "figcraft",
+      "name": "FigCraft",
+      "repo": "storytold/figcraft",
+      "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
+      "recipe": [
+        {
+          "file": "001-native.patch",
+          "digest": "0b6f8b93204c4da3c669709866f2cacb3cf7b4eadad8f428e549c625210b21f4"
+        },
+        {
+          "file": "002-variables.patch",
+          "digest": "e96179af29e8d03bdf8dca924d78480bf48ea4f4c2131acfd1fc442ae7428974"
+        }
+      ]
+    },
+    {
+      "id": "photocraft",
+      "name": "PhotoCraft",
+      "repo": "storytold/photocraft",
+      "base": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
+      "recipe": [
+        {
+          "file": "001-native.patch",
+          "digest": "3f1fba2bfe68d77c2d25791408edd5d2a6a8e60f342f7dbbfdaace22afc62c26"
+        }
+      ]
+    },
+    {
+      "id": "vectorcraft",
+      "name": "VectorCraft",
+      "repo": "storytold/vectorcraft"
+    },
+    {
+      "id": "filmcraft",
+      "name": "FilmCraft",
+      "repo": "storytold/filmcraft"
+    },
+    {
+      "id": "lightcraft",
+      "name": "LightCraft",
+      "repo": "storytold/lightcraft"
+    },
+    {
+      "id": "pdfcraft",
+      "name": "PdfCraft",
+      "repo": "storytold/pdfcraft",
+      "base": "1955e5635f37405e001a086eb00f06762d3296a7",
+      "recipe": []
+    },
+    {
+      "id": "effectcraft",
+      "name": "EffectCraft",
+      "repo": "storytold/effectcraft"
+    },
+    {
+      "id": "designcraft",
+      "name": "DesignCraft",
+      "repo": "storytold/designcraft"
+    },
+    {
+      "id": "wordcraft",
+      "name": "WordCraft",
+      "repo": "storytold/wordcraft"
+    },
+    {
+      "id": "soundcraft",
+      "name": "SoundCraft",
+      "repo": "storytold/soundcraft"
+    },
+    {
+      "id": "deckcraft",
+      "name": "DeckCraft",
+      "repo": "storytold/deckcraft"
+    },
+    {
+      "id": "cadcraft",
+      "name": "CADCraft",
+      "repo": "storytold/cadcraft"
+    },
+    {
+      "id": "gridcraft",
+      "name": "GridCraft",
+      "repo": "storytold/gridcraft"
+    },
+    {
+      "id": "texturecraft",
+      "name": "TextureCraft",
+      "repo": "storytold/texturecraft"
+    },
+    {
+      "id": "materialcraft",
+      "name": "MaterialCraft",
+      "repo": "storytold/materialcraft"
+    },
+    {
+      "id": "solidcraft",
+      "name": "SolidCraft",
+      "repo": "tangency-labs/solidcraft"
+    },
+    {
+      "id": "notecraft",
+      "name": "NoteCraft",
+      "repo": "AlienTechSoftware/notecraft"
+    },
+    {
+      "id": "mailcraft",
+      "name": "MailCraft",
+      "repo": "UCSLabs/mailcraft"
+    },
+    {
+      "id": "anicraft",
+      "name": "AniCraft",
+      "repo": "storytold/anicraft"
+    },
+    {
+      "id": "fontcraft",
+      "name": "FontCraft",
+      "repo": "storytold/fontcraft"
+    },
+    {
+      "id": "loopcraft",
+      "name": "LoopCraft",
+      "repo": "storytold/loopcraft"
+    },
+    {
+      "id": "stencilcraft",
+      "name": "StencilCraft",
+      "repo": "storytold/stencilcraft"
+    },
+    {
+      "id": "excalidraw",
+      "name": "Excalidraw",
+      "repo": "excalidraw/excalidraw",
+      "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
+      "recipe": [
+        {
+          "file": "001-keyboard-undo.patch",
+          "digest": "f8d3f3531eaf0fbb2a66c10d1f808fc4fa0b9a22c0ec43ecec1e0d980637d04e"
+        },
+        {
+          "file": "002-local-diagrams.patch",
+          "digest": "7303a09ac01a0771f8b5cb47a71366592c9bc5818b3cbcf6242b323ee30c9f33"
+        },
+        {
+          "file": "003-file-transfers.patch",
+          "digest": "86ed2b623a754c1e61e55a8ee47f01fcab902a43e3c9d139c16b136b7074f641"
+        },
+        {
+          "file": "004-preserve-arrow-history.patch",
+          "digest": "6faa68b3fa0f40fddc3b6d4f04d5450c8536599026faf97eafe71bb57cb720b1"
+        },
+        {
+          "file": "005-error-dialog-focus.patch",
+          "digest": "ba011c60afb4ebfe40b43e8fb5ff5e971624321063d74e09e4c2f7b034fde197"
+        }
+      ]
+    },
+    {
+      "id": "mermaid",
+      "name": "Mermaid Live Editor",
+      "repo": "mermaid-js/mermaid-live-editor"
+    },
+    {
+      "id": "squoosh",
+      "name": "Squoosh",
+      "repo": "GoogleChromeLabs/squoosh",
+      "base": "e8d35e0fb66eb16eff6fe8fc773eabcbb7128de3",
+      "recipe": [
+        {
+          "file": "001-local.patch",
+          "digest": "3fd1a312e7502ae6bec41105f94f5249c0339fd9ff6d94d3280e87a633f830e7"
+        }
+      ]
+    },
+    {
+      "id": "jsoncrack",
+      "name": "JSON Crack",
+      "repo": "AykutSarac/jsoncrack.com"
+    },
+    {
+      "id": "stackedit",
+      "name": "StackEdit",
+      "repo": "benweet/stackedit"
+    },
+    {
+      "id": "svgedit",
+      "name": "SVG-Edit",
+      "repo": "SVG-Edit/svgedit"
+    },
+    {
+      "id": "jspaint",
+      "name": "JS Paint",
+      "repo": "1j01/jspaint"
+    },
+    {
+      "id": "graphviz",
+      "name": "Graphviz Online",
+      "repo": "dreampuf/GraphvizOnline"
+    },
+    {
+      "id": "memos",
+      "name": "Memos",
+      "repo": "usememos/memos"
+    },
+    {
+      "id": "open-webui",
+      "name": "Open WebUI",
+      "repo": "open-webui/open-webui"
+    },
+    {
+      "id": "zen",
+      "name": "Zen Browser",
+      "repo": "zen-browser/desktop"
+    },
+    {
+      "id": "syncthing",
+      "name": "Syncthing",
+      "repo": "syncthing/syncthing"
+    },
+    {
+      "id": "openslide",
+      "name": "Open Slide",
+      "repo": "open-slide/open-slide",
+      "base": "94bd950352398dff9066ef6962dc7b26428fdf9b",
+      "recipe": [
+        {
+          "file": "001-local.patch",
+          "digest": "c478c106aa343822c6a64526d318332dcbc29937913489f664ff87afa0a173a3"
+        }
+      ]
+    },
+    {
+      "id": "brave",
+      "name": "Brave Browser",
+      "repo": "brave/brave-browser"
+    },
+    {
+      "id": "univer",
+      "name": "Univer Sheets",
+      "repo": "dream-num/univer",
+      "base": "fbd23961232b6704a14c4ff91ab567f20d89023e",
+      "recipe": [
+        {
+          "file": "001-local.patch",
+          "digest": "e3c905ec0c7900a3208ff9fa1cccb8f8e52591be6158f02ca4ec7a31eb9c8a6e"
+        }
+      ]
+    },
+    {
+      "id": "mailspring",
+      "name": "Mailspring",
+      "repo": "Foundry376/Mailspring"
+    },
+    {
+      "id": "code-server",
+      "name": "Code OSS",
+      "repo": "coder/code-server"
+    },
+    {
+      "id": "zed",
+      "name": "Zed",
+      "repo": "zed-industries/zed"
+    },
+    {
+      "id": "ghostty",
+      "name": "Ghostty",
+      "repo": "ghostty-org/ghostty"
+    },
+    {
+      "id": "openclaw",
+      "name": "OpenClaw",
+      "repo": "openclaw/openclaw"
+    },
+    {
+      "id": "markmap",
+      "name": "Markmap",
+      "repo": "markmap/markmap"
+    },
+    {
+      "id": "worldmonitor",
+      "name": "World Monitor",
+      "repo": "koala73/worldmonitor"
+    },
+    {
+      "id": "openpencil",
+      "name": "OpenPencil",
+      "repo": "open-pencil/open-pencil",
+      "base": "c67206c77864d0c4cf45d5852e217cc20943f676",
+      "recipe": [
+        {
+          "file": "001-local.patch",
+          "digest": "7dc05f8804e4c005035496f3df4db09f897a5e801552d79ffeb53986de4a3a76"
+        }
+      ]
+    },
+    {
+      "id": "sculta",
+      "name": "Sculta",
+      "repo": "wrong-nebula/sculta"
+    },
+    {
+      "id": "comfyui",
+      "name": "ComfyUI",
+      "repo": "Comfy-Org/ComfyUI"
+    },
+    {
+      "id": "pixelorama",
+      "name": "Pixelorama",
+      "repo": "Orama-Interactive/Pixelorama"
+    },
+    {
+      "id": "opencut",
+      "name": "OpenCut Classic",
+      "repo": "OpenCut-app/OpenCut"
+    }
+  ],
+  "mods": [
+    {
+      "id": "simple-sidebar",
+      "app": "t3",
+      "title": "Simple Sidebar",
+      "summary": "Pin your chats and spot replies at a glance.",
+      "url": "https://www.agent-native.com/apps/mods/simple-sidebar/",
+      "status": "source",
+      "source": {
+        "id": "simple-sidebar",
+        "version": 7,
+        "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+        "manifest": "5e2fa36f99a231713170f051640a7ba20cebade691e1eb0fb1c245c0cb3f52f6",
+        "patch": "cfb87903f010e9818ca225a9a725b625e7fbb04bb9531b90e8d6766561e0887b",
+        "identity": "623903d11baca80b1fc1acdb049c0db9ea7070af897854a8fe101dc93b21bd32"
+      }
+    },
+    {
+      "id": "mail-priority-inbox",
+      "app": "mail",
+      "title": "Priority Inbox",
+      "summary": "Show important conversations first.",
+      "url": "https://www.agent-native.com/apps/mods/mail-priority-inbox/",
+      "status": "desktop"
+    },
+    {
+      "id": "figcraft-classic-tools",
+      "app": "figcraft",
+      "title": "Classic UI",
+      "summary": "Dock tools across the top, with Layers on the left and Design on the right.",
+      "url": "https://www.agent-native.com/apps/mods/figcraft-classic-tools/",
+      "status": "source",
+      "source": {
+        "id": "figcraft-classic",
+        "version": 6,
+        "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
+        "manifest": "f2c700e07b4c2d5775147cedceb8655f3951f64d33f09c2aa09d842997818ad2",
+        "patch": "862079971385ce6c27ffca3f660d17e192ed4c7a2d86f680b8e9be7ad4eb39c9",
+        "identity": "862079971385ce6c27ffca3f660d17e192ed4c7a2d86f680b8e9be7ad4eb39c9"
+      }
+    },
+    {
+      "id": "calendar-conflict-preview",
+      "app": "calendar",
+      "title": "Conflict Preview",
+      "summary": "Check overlaps and try a different time.",
+      "url": "https://www.agent-native.com/apps/mods/calendar-conflict-preview/",
+      "status": "desktop"
+    },
+    {
+      "id": "browser-element-picker",
+      "app": "t3",
+      "title": "Browser Element Picker",
+      "summary": "Point to a page element to show your agent what to change.",
+      "url": "https://www.agent-native.com/apps/mods/browser-element-picker/",
+      "status": "source",
+      "source": {
+        "id": "browser-element-picker",
+        "version": 2,
+        "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+        "manifest": "03d7602c5a84815fb4402a0714ad83dca98272713fbb3f5fbb3796e9a789a725",
+        "patch": "e80db9bfd86b75b967518c3820260c7bb7e1ede15e758dd9bd6e2f532b7a8cee",
+        "identity": "52c4b73d3565dcaef85e105329a6a46bc45c6e3c1e2cbfdfc958f9514a2eb168"
+      }
+    },
+    {
+      "id": "mail-split-pane",
+      "app": "mail",
+      "title": "Split Reading Pane",
+      "summary": "Read mail beside your inbox.",
+      "url": "https://www.agent-native.com/apps/mods/mail-split-pane/",
+      "status": "desktop"
+    },
+    {
+      "id": "excalidraw-code-window",
+      "app": "excalidraw",
+      "title": "Code window",
+      "summary": "Add syntax highlighting to code snippets in an Excalidraw sketch.",
+      "url": "https://www.agent-native.com/apps/mods/excalidraw-code-window/",
+      "status": "source",
+      "source": {
+        "id": "excalidraw-code",
+        "version": 12,
+        "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
+        "manifest": "0cccdf37b1eaad78a45484c5e1b4188886d034fc05af3bfeb52c52fc77603105",
+        "patch": "2a696b17c934e47bf6422aa2d670e0a5ba6cc07b1ff25f6f983545aff6522823",
+        "proof": {
+          "recipe": "desktop",
+          "stock": "0ba393614836934528b473a2da57bf610c54d2ab",
+          "payload": "d254aaccb31f05828bd6d0a3796a001d262528e6"
+        },
+        "identity": "2a696b17c934e47bf6422aa2d670e0a5ba6cc07b1ff25f6f983545aff6522823"
+      }
+    },
+    {
+      "id": "inbox",
+      "app": "t3",
+      "title": "Inbox",
+      "summary": "Find chats that need a response.",
+      "url": "https://www.agent-native.com/apps/mods/inbox/",
+      "status": "source",
+      "source": {
+        "id": "agent-inbox",
+        "version": 3,
+        "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+        "manifest": "a803f62e3c7ef97c618bedeba0f52783e624250add57107c423f00b1d69d65f5",
+        "patch": "1ca2f70129b1083538f69f61359b0469bb8b98ba107fd3f41e07a1f7937f6d95",
+        "identity": "37a7b7b552b864251388300755d495f8671b76d1e678b359936ad3fa1272a343"
+      }
+    },
+    {
+      "id": "photocraft-history-wipe",
+      "app": "photocraft",
+      "title": "History wipe",
+      "summary": "Drag a divider to compare the canvas with a pinned history state.",
+      "url": "https://www.agent-native.com/apps/mods/photocraft-history-wipe/",
+      "status": "source",
+      "source": {
+        "id": "photocraft-history",
+        "version": 1,
+        "base": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
+        "manifest": "7bb4498840abff8c27da970a80647c7bf24f858bc5cab145ae1f0f3121b66a44",
+        "patch": "22b3ad8861012460954cb47f156b2aa493764cec0ca7acd845b0844ed2ab8a41",
+        "identity": "22b3ad8861012460954cb47f156b2aa493764cec0ca7acd845b0844ed2ab8a41"
+      }
+    },
+    {
+      "id": "calendar-focus-blocks",
+      "app": "calendar",
+      "title": "Focus Blocks",
+      "summary": "Block focus time",
+      "url": "https://www.agent-native.com/apps/mods/calendar-focus-blocks/",
+      "status": "desktop"
+    },
+    {
+      "id": "mail-compose-dock",
+      "app": "mail",
+      "title": "Docked Compose",
+      "summary": "Write a draft while browsing your inbox.",
+      "url": "https://www.agent-native.com/apps/mods/mail-compose-dock/",
+      "status": "desktop"
+    },
+    {
+      "id": "mail-unanswered-questions",
+      "app": "mail",
+      "title": "Unanswered questions",
+      "summary": "Spot questions your draft hasn’t answered.",
+      "url": "https://www.agent-native.com/apps/mods/mail-unanswered-questions/",
+      "status": "desktop"
+    },
+    {
+      "id": "calendar-meeting-briefs",
+      "app": "calendar",
+      "title": "Pre-Meeting Briefs",
+      "summary": "Prepare a private brief from an event.",
+      "url": "https://www.agent-native.com/apps/mods/calendar-meeting-briefs/",
+      "status": "desktop"
+    },
+    {
+      "id": "pdfcraft-compare-ocr",
+      "app": "pdfcraft",
+      "title": "Compare scanned text",
+      "summary": "Compare embedded text with a new scan and choose which regions to replace.",
+      "url": "https://www.agent-native.com/apps/mods/pdfcraft-compare-ocr/",
+      "status": "source",
+      "source": {
+        "id": "pdfcraft-ocr",
+        "version": 1,
+        "base": "1955e5635f37405e001a086eb00f06762d3296a7",
+        "manifest": "d974565adf5f19b85c6e967d6e4da74856823f3d00b7f088083d43343e6abfc4",
+        "patch": "f9247254acd6513076c3ccd5047efb6344fecb18021cddc2686ef8796c809bc7",
+        "identity": "f9247254acd6513076c3ccd5047efb6344fecb18021cddc2686ef8796c809bc7"
+      }
+    },
+    {
+      "id": "hyperframes-linked-narration",
+      "app": "hyperframes",
+      "title": "Replace narration",
+      "summary": "Audition a new take and replace a caption and its audio together.",
+      "url": "https://www.agent-native.com/apps/mods/hyperframes-linked-narration/",
+      "status": "source",
+      "source": {
+        "id": "hyperframes-narration",
+        "version": 2,
+        "base": "929059f380980ee733dcf44edc1784ac25eabab1",
+        "manifest": "d3a33ac1dba957594a5be605f08806b518722b2ce497615b9606280204baaacd",
+        "patch": "fb20aeb3dfda71af2a721c204f0de796150bf7b26ed7e0ed1d1b05b61384858a",
+        "identity": "fb20aeb3dfda71af2a721c204f0de796150bf7b26ed7e0ed1d1b05b61384858a"
+      }
+    },
+    {
+      "id": "squoosh-batch-compression",
+      "app": "squoosh",
+      "title": "Compress multiple images",
+      "summary": "Compare file sizes and save the JPEGs individually or together in a ZIP file.",
+      "url": "https://www.agent-native.com/apps/mods/squoosh-batch-compression/",
+      "status": "source",
+      "source": {
+        "id": "squoosh-batch",
+        "version": 2,
+        "base": "e8d35e0fb66eb16eff6fe8fc773eabcbb7128de3",
+        "manifest": "e1602beabd2f2089c176ec776b000171ec844a7af47f5266a350cb27ac999eef",
+        "patch": "298c3928420f28c9c18bd31b436f199f6ab53f9f189a5a5324773682072ed0e7",
+        "identity": "298c3928420f28c9c18bd31b436f199f6ab53f9f189a5a5324773682072ed0e7"
+      }
+    },
+    {
+      "id": "super-productivity-freshstart",
+      "app": "super-productivity",
+      "title": "Reschedule overdue tasks",
+      "summary": "Move missed plans together without changing deadlines.",
+      "url": "https://www.agent-native.com/apps/mods/super-productivity-freshstart/",
+      "status": "source",
+      "source": {
+        "id": "super-productivity-freshstart",
+        "version": 2,
+        "base": "6b023e11b87c2e5087950ac203eea941e4d79ade",
+        "manifest": "92d3ddb380cdbe6a418b4ec6da8c7fd4c3ea4198fc4859f7aa9b795f6b15a80e",
+        "patch": "be49910c972835484cdd267d7e6f100f1db703dc17d3d4de154dd704587303d4",
+        "identity": "be49910c972835484cdd267d7e6f100f1db703dc17d3d4de154dd704587303d4"
+      }
+    },
+    {
+      "id": "super-productivity-focus3",
+      "app": "super-productivity",
+      "title": "Today three",
+      "summary": "Pin three priorities for today. Urgent tasks stay visible when you fold the rest away.",
+      "url": "https://www.agent-native.com/apps/mods/super-productivity-focus3/",
+      "status": "source",
+      "source": {
+        "id": "super-productivity-focus3",
+        "version": 2,
+        "base": "6b023e11b87c2e5087950ac203eea941e4d79ade",
+        "manifest": "d1c1eda867420ebea03a49e4387476929559fea5dcaf73d01045c8915ac02368",
+        "patch": "2aaa80a8a7cc08788f693aede1a67d5c06a8f8052edca2650baf839692194d80",
+        "identity": "2aaa80a8a7cc08788f693aede1a67d5c06a8f8052edca2650baf839692194d80"
+      }
+    },
+    {
+      "id": "dbeaver-assistant",
+      "app": "dbeaver",
+      "title": "Ask an assistant about SQL",
+      "summary": "Ask about selected SQL without running it.",
+      "url": "https://www.agent-native.com/apps/mods/dbeaver-assistant/",
+      "status": "desktop"
+    },
+    {
+      "id": "excalidraw-slides",
+      "app": "excalidraw",
+      "title": "Present frames",
+      "summary": "Use the arrow keys to move between frames and Esc to return to your canvas.",
+      "url": "https://www.agent-native.com/apps/mods/excalidraw-slides/",
+      "status": "source",
+      "source": {
+        "id": "excalidraw-slides",
+        "version": 2,
+        "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
+        "manifest": "1c34ea7213045afb4f8bddab98f0c429396fd1eaab774601981a4095049a9bcf",
+        "patch": "414b723825d112c407f0d9d011ad0b1f2f8c087a68836ac0b0ba1606ab31584a",
+        "identity": "414b723825d112c407f0d9d011ad0b1f2f8c087a68836ac0b0ba1606ab31584a"
+      }
+    },
+    {
+      "id": "excalidraw-dark",
+      "app": "excalidraw",
+      "title": "Fixed Dark Mode",
+      "summary": "Keep ink and photo colors true.",
+      "url": "https://www.agent-native.com/apps/mods/excalidraw-dark/",
+      "status": "source",
+      "source": {
+        "id": "excalidraw-dark",
+        "version": 2,
+        "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
+        "manifest": "7d44ccd3501fd39f3ebe5b721c0598047ab7b70b10cc607176499998b43fd01f",
+        "patch": "cf3d62a9ebd63572aa89f46911ba4369303957108a446e9b73776e65179ecd86",
+        "identity": "cf3d62a9ebd63572aa89f46911ba4369303957108a446e9b73776e65179ecd86"
+      }
+    },
+    {
+      "id": "last-project",
+      "app": "t3",
+      "title": "New Chat in Last Project",
+      "summary": "Press ⌘N to start a chat in your current or last project. If no project is available, choose one.",
+      "url": "https://www.agent-native.com/apps/mods/last-project/",
+      "status": "source",
+      "source": {
+        "id": "last-project",
+        "version": 1,
+        "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+        "manifest": "920548bcdc71e463c3fa1fb9af95317419bc8ad41ecd84e048c30d0c20821d5e",
+        "patch": "a98e10a57a9e02316d528b4307e4278c3f41727490b1119fe948b0f1339d0681",
+        "identity": "d1a6d1ff293189b9351318bc0066fa694a45443bd9c042274b7215481fc3cccb"
+      }
+    },
+    {
+      "id": "opencode-review",
+      "app": "opencode",
+      "title": "Review progress",
+      "summary": "Mark a file as reviewed and jump to the next diff.",
+      "url": "https://www.agent-native.com/apps/mods/opencode-review/",
+      "status": "source",
+      "source": {
+        "id": "opencode-review",
+        "version": 2,
+        "base": "d98c6c183c72d0f9aa66108721b2a27c04936df2",
+        "manifest": "7f5021d1966c64f27f876ab747c9e98eaac562266595fa089aff4a424f7569a6",
+        "patch": "411055e2ed696f252569cf2a195870c70f98a33ef62c6ff0d7ed15b5cfe94813",
+        "identity": "411055e2ed696f252569cf2a195870c70f98a33ef62c6ff0d7ed15b5cfe94813"
+      }
+    },
+    {
+      "id": "photocraft-darkroom",
+      "app": "photocraft",
+      "title": "Darkroom Layout",
+      "summary": "Edit edge to edge in PhotoCraft.",
+      "url": "https://www.agent-native.com/apps/mods/photocraft-darkroom/",
+      "status": "desktop"
+    },
+    {
+      "id": "figcraft-original-tabs",
+      "app": "figcraft",
+      "title": "Original tabs",
+      "summary": "Open each design file in its own tab.",
+      "url": "https://www.agent-native.com/apps/mods/figcraft-original-tabs/",
+      "status": "desktop"
+    },
+    {
+      "id": "appflowy-assistant",
+      "app": "appflowy",
+      "title": "Ask an assistant about selected text",
+      "summary": "Ask about selected text on a page.",
+      "url": "https://www.agent-native.com/apps/mods/appflowy-assistant/",
+      "status": "desktop"
+    },
+    {
+      "id": "figcraft-agent-mentions",
+      "app": "figcraft",
+      "title": "Agent mentions",
+      "summary": "Tag Claude or Codex in a design comment.",
+      "url": "https://www.agent-native.com/apps/mods/figcraft-agent-mentions/",
+      "status": "desktop"
+    },
+    {
+      "id": "photocraft-agent-mentions",
+      "app": "photocraft",
+      "title": "Agent mentions",
+      "summary": "Tag Claude or Codex in a photo comment.",
+      "url": "https://www.agent-native.com/apps/mods/photocraft-agent-mentions/",
+      "status": "desktop"
+    },
+    {
+      "id": "appflowy-export-markdown",
+      "app": "appflowy",
+      "title": "Export Markdown",
+      "summary": "Keep headings, checklists, tables and code.",
+      "url": "https://www.agent-native.com/apps/mods/appflowy-export-markdown/",
+      "status": "desktop"
+    },
+    {
+      "id": "brave-ask-my-tabs",
+      "app": "brave",
+      "title": "Compare selected tabs",
+      "summary": "Check the sources and wording before sharing a question.",
+      "url": "https://www.agent-native.com/apps/mods/brave-ask-my-tabs/",
+      "status": "desktop"
+    },
+    {
+      "id": "brave-clean-toolbar",
+      "app": "brave",
+      "title": "Quiet toolbar and new tab",
+      "summary": "Hide promotional cards and the Rewards, Wallet, VPN and Leo shortcuts. Keep Shields visible.",
+      "url": "https://www.agent-native.com/apps/mods/brave-clean-toolbar/",
+      "status": "desktop"
+    },
+    {
+      "id": "brave-compact-chrome",
+      "app": "brave",
+      "title": "Compact tabs and bookmarks",
+      "summary": "Use smaller horizontal tabs and keep bookmarks in view.",
+      "url": "https://www.agent-native.com/apps/mods/brave-compact-chrome/",
+      "status": "desktop"
+    },
+    {
+      "id": "brave-vertical-tabs",
+      "app": "brave",
+      "title": "Vertical tabs",
+      "summary": "Move tabs to the left and show a button to switch layouts.",
+      "url": "https://www.agent-native.com/apps/mods/brave-vertical-tabs/",
+      "status": "desktop"
+    },
+    {
+      "id": "chrome-devtools-quick-ports",
+      "app": "chrome-devtools",
+      "title": "Quick Dev Server Presets",
+      "summary": "Fill common localhost ports (Vite, Next.js, Astro, Storybook) in one click without scanning.",
+      "url": "https://www.agent-native.com/apps/mods/chrome-devtools-quick-ports/",
+      "status": "desktop"
+    },
+    {
+      "id": "chrome-devtools-responsive-bar",
+      "app": "chrome-devtools",
+      "title": "Responsive Viewport Bar",
+      "summary": "Switch the inspected page between 390px mobile, 768px tablet and full width in one click.",
+      "url": "https://www.agent-native.com/apps/mods/chrome-devtools-responsive-bar/",
+      "status": "desktop"
+    },
+    {
+      "id": "codeedit-focused-defaults",
+      "app": "codeedit",
+      "title": "Focused editor defaults",
+      "summary": "Hide the minimap, dim inactive splits and show an 80-column guide.",
+      "url": "https://www.agent-native.com/apps/mods/codeedit-focused-defaults/",
+      "status": "desktop"
+    },
+    {
+      "id": "codeedit-minimal-chrome",
+      "app": "codeedit",
+      "title": "Quiet workspace",
+      "summary": "Hide the jump bar and use compact navigation with monochrome icons.",
+      "url": "https://www.agent-native.com/apps/mods/codeedit-minimal-chrome/",
+      "status": "desktop"
+    },
+    {
+      "id": "codeedit-terminal-comfort",
+      "app": "codeedit",
+      "title": "Option as Meta",
+      "summary": "Use Option as Meta in the terminal and keep autosave on.",
+      "url": "https://www.agent-native.com/apps/mods/codeedit-terminal-comfort/",
+      "status": "desktop"
+    },
+    {
+      "id": "compositor-follow-system",
+      "app": "compositor",
+      "title": "Match Mac appearance",
+      "summary": "Switch the editor between light and dark with macOS.",
+      "url": "https://www.agent-native.com/apps/mods/compositor-follow-system/",
+      "status": "desktop"
+    },
+    {
+      "id": "compositor-navigator",
+      "app": "compositor",
+      "title": "Show Navigator",
+      "summary": "Show a map of the whole canvas when you zoom in past 300%.",
+      "url": "https://www.agent-native.com/apps/mods/compositor-navigator/",
+      "status": "desktop"
+    },
+    {
+      "id": "dbeaver-copy-mermaid",
+      "app": "dbeaver",
+      "title": "Copy Mermaid",
+      "summary": "Paste an editable database relationship diagram straight into a README.",
+      "url": "https://www.agent-native.com/apps/mods/dbeaver-copy-mermaid/",
+      "status": "desktop"
+    },
+    {
+      "id": "excalidraw-agent-mentions",
+      "app": "excalidraw",
+      "title": "Agent mentions",
+      "summary": "Tag @Claude or @ChatGPT on a diagram.",
+      "url": "https://www.agent-native.com/apps/mods/excalidraw-agent-mentions/",
+      "status": "source",
+      "source": {
+        "id": "excalidraw-agent-mentions",
+        "version": 1,
+        "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
+        "manifest": "8795f4acc301650ca375e4f51eb06d8100dc9ba42dc7798e46b6ca98c463bd4a",
+        "patch": "6aae98bfdeae30973bf82d9fd13f176ade698b5c1d52ddb10793b143bd7157aa",
+        "identity": "6aae98bfdeae30973bf82d9fd13f176ade698b5c1d52ddb10793b143bd7157aa"
+      }
+    },
+    {
+      "id": "excalidraw-export-grid",
+      "app": "excalidraw",
+      "title": "Export grid",
+      "summary": "Keep the graph paper behind a floor plan when saving it as a PNG.",
+      "url": "https://www.agent-native.com/apps/mods/excalidraw-export-grid/",
+      "status": "source",
+      "source": {
+        "id": "excalidraw-export-grid",
+        "version": 1,
+        "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
+        "manifest": "87372f9bca107daa679a1bba998756079edd9c6c929e935a2e70589913f5d5c6",
+        "patch": "b245ad4a8e69622852f4ee6a7b629b4aab144170832a1d6e27a002436160c8eb",
+        "identity": "b245ad4a8e69622852f4ee6a7b629b4aab144170832a1d6e27a002436160c8eb"
+      }
+    },
+    {
+      "id": "excalidraw-highlight-words",
+      "app": "excalidraw",
+      "title": "Highlight words",
+      "summary": "Mark just the deadline in yellow without breaking a paragraph into separate boxes.",
+      "url": "https://www.agent-native.com/apps/mods/excalidraw-highlight-words/",
+      "status": "source",
+      "source": {
+        "id": "excalidraw-highlight-words",
+        "version": 1,
+        "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
+        "manifest": "1cb443dbe5c8e30293e298fbff638a8e29902c93f8ca8a8450ce48db1f320ab4",
+        "patch": "b809c326e8b0b632cb34bc8686fee14eef3cd514cdf3dc6f773e917cc4ec6647",
+        "identity": "b809c326e8b0b632cb34bc8686fee14eef3cd514cdf3dc6f773e917cc4ec6647"
+      }
+    },
+    {
+      "id": "excalidraw-insert-equation",
+      "app": "excalidraw",
+      "title": "Insert equation",
+      "summary": "Type a LaTeX fraction and get a sharp equation you can reopen and edit on the board.",
+      "url": "https://www.agent-native.com/apps/mods/excalidraw-insert-equation/",
+      "status": "source",
+      "source": {
+        "id": "excalidraw-insert-equation",
+        "version": 1,
+        "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
+        "manifest": "ecd5016bedba5123bebaec8a14c8c547ae32b213efbc67cb951e4ea818eabbe0",
+        "patch": "0ad59bb14189faafda700a3ef62c739b9f5f12da54ed4ae67b48df0b29b5e3e7",
+        "identity": "0ad59bb14189faafda700a3ef62c739b9f5f12da54ed4ae67b48df0b29b5e3e7"
+      }
+    },
+    {
+      "id": "excalidraw-paste-table",
+      "app": "excalidraw",
+      "title": "Paste table",
+      "summary": "Turn copied spreadsheet cells into an editable whiteboard table in one paste.",
+      "url": "https://www.agent-native.com/apps/mods/excalidraw-paste-table/",
+      "status": "source",
+      "source": {
+        "id": "excalidraw-paste-table",
+        "version": 1,
+        "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
+        "manifest": "65403269c323f7bf39dec8d99235fcc1dabc6826fde0ffd42a683788d77ecd59",
+        "patch": "3f4c8e719b70d42407d9166ccffeaebd22114e6d43221c9edda4a8932624e04f",
+        "proof": {
+          "recipe": "upstream",
+          "stock": "d3311e5625898710e0479761bcff509a2e4e6ee9",
+          "payload": "4ca1fbfa364310c7456db18db5711ba8958f17df"
+        },
+        "identity": "3f4c8e719b70d42407d9166ccffeaebd22114e6d43221c9edda4a8932624e04f"
+      }
+    },
+    {
+      "id": "figcraft-compare-gaps",
+      "app": "figcraft",
+      "title": "Compare gaps",
+      "summary": "Spot the one uneven gap in a row of cards.",
+      "url": "https://www.agent-native.com/apps/mods/figcraft-compare-gaps/",
+      "status": "source",
+      "source": {
+        "id": "figcraft-compare-gaps",
+        "version": 1,
+        "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
+        "manifest": "50fad5707d9adec14815ce34074812213cbfb68d13039aa9fdeaf52af725cd95",
+        "patch": "2e43dc1113c57c492106d81660ae726e34aaec031622c0ea9b1b19fce4d91821",
+        "identity": "2e43dc1113c57c492106d81660ae726e34aaec031622c0ea9b1b19fce4d91821"
+      }
+    },
+    {
+      "id": "figcraft-export-presets",
+      "app": "figcraft",
+      "title": "Export sets",
+      "summary": "Three PNG sizes in one step",
+      "url": "https://www.agent-native.com/apps/mods/figcraft-export-presets/",
+      "status": "source",
+      "source": {
+        "id": "figcraft-export-presets",
+        "version": 2,
+        "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
+        "manifest": "91814445d5d59827ab5d7681ec498401d630d236758a0c94b3a268971c0fd372",
+        "patch": "a446f1223163035ff6acd6970cb93e8473a899ca8d8637dffb5234fbce1a80d6",
+        "identity": "a446f1223163035ff6acd6970cb93e8473a899ca8d8637dffb5234fbce1a80d6"
+      }
+    },
+    {
+      "id": "figcraft-merge-shades",
+      "app": "figcraft",
+      "title": "Merge shades",
+      "summary": "Turn six nearly identical grays into one consistent fill across the selection.",
+      "url": "https://www.agent-native.com/apps/mods/figcraft-merge-shades/",
+      "status": "source",
+      "source": {
+        "id": "figcraft-merge-shades",
+        "version": 1,
+        "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
+        "manifest": "cd0a1385307813d0e2ba329b4296a17945dabd442dd351739a17df24855b32d2",
+        "patch": "dc08e0246ebf39e0b8e4507e39043658282f6c670a4807fc8f070c4729d338cf",
+        "identity": "dc08e0246ebf39e0b8e4507e39043658282f6c670a4807fc8f070c4729d338cf"
+      }
+    },
+    {
+      "id": "figcraft-simulate-colorblindness",
+      "app": "figcraft",
+      "title": "Simulate colorblindness",
+      "summary": "Compare four color vision modes.",
+      "url": "https://www.agent-native.com/apps/mods/figcraft-simulate-colorblindness/",
+      "status": "source",
+      "source": {
+        "id": "figcraft-simulate-colorblindness",
+        "version": 1,
+        "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
+        "manifest": "0e58fceefa8458f9a44017fa0c6fabcd625c09e79b6c00dbd3d2b38a100f42fc",
+        "patch": "546247d2d3e666a0dbc5ca67259dc0b2c8fce3936350af75afa311c4ca1f47e5",
+        "identity": "546247d2d3e666a0dbc5ca67259dc0b2c8fce3936350af75afa311c4ca1f47e5"
+      }
+    },
+    {
+      "id": "figcraft-stress-test-text",
+      "app": "figcraft",
+      "title": "Stress test text",
+      "summary": "Stretch labels by 35% to see which buttons break when the design gets translated.",
+      "url": "https://www.agent-native.com/apps/mods/figcraft-stress-test-text/",
+      "status": "source",
+      "source": {
+        "id": "figcraft-stress-test-text",
+        "version": 1,
+        "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
+        "manifest": "e2314e2389359eae0e344faccb00e5b9d0bf569db5bdc0ced0a2cfb0455f015f",
+        "patch": "f7a944af80c71593183bb3c0cb5e3da8c72835785999649c1c64bcc5e0fee5f1",
+        "identity": "f7a944af80c71593183bb3c0cb5e3da8c72835785999649c1c64bcc5e0fee5f1"
+      }
+    },
+    {
+      "id": "figcraft-swatch-pinning",
+      "app": "figcraft",
+      "title": "Pinned Swatches",
+      "summary": "Pin favorite color swatches in the color picker and reuse them across files.",
+      "url": "https://www.agent-native.com/apps/mods/figcraft-swatch-pinning/",
+      "status": "source",
+      "source": {
+        "id": "figcraft-swatch-pinning",
+        "version": 2,
+        "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
+        "manifest": "0b56c8c44863b2ccd970c8ea2905103fa1d2ccf48962a8f9bb30bb40453d63a8",
+        "patch": "bd7d61af15ca7cb8c59c220fa5a9542a0f023273d6bb24b75673b49a59a1a643",
+        "identity": "bd7d61af15ca7cb8c59c220fa5a9542a0f023273d6bb24b75673b49a59a1a643"
+      }
+    },
+    {
+      "id": "ghostty-assistant-handoff",
+      "app": "ghostty",
+      "title": "Assistant scrollback & screen handoff",
+      "summary": "Capture terminal scrollback or screen output for an assistant with Cmd+Shift+A.",
+      "url": "https://www.agent-native.com/apps/mods/ghostty-assistant-handoff/",
+      "status": "desktop"
+    },
+    {
+      "id": "ghostty-fix-this-error",
+      "app": "ghostty",
+      "title": "Fix errors",
+      "summary": "Select an error and press ⇧⌘I to ask Agent-Native how to fix it.",
+      "url": "https://www.agent-native.com/apps/mods/ghostty-fix-this-error/",
+      "status": "desktop"
+    },
+    {
+      "id": "ghostty-macos-comfort",
+      "app": "ghostty",
+      "title": "macOS comfort & quick terminal",
+      "summary": "Use Option as Alt, copy-on-select, balanced padding and the Ctrl+` quick terminal.",
+      "url": "https://www.agent-native.com/apps/mods/ghostty-macos-comfort/",
+      "status": "desktop"
+    },
+    {
+      "id": "ghostty-natural-language-terminal",
+      "app": "ghostty",
+      "title": "Suggest commands",
+      "summary": "Press ⌘I to describe what you want and ask Agent-Native for a shell command.",
+      "url": "https://www.agent-native.com/apps/mods/ghostty-natural-language-terminal/",
+      "status": "desktop"
+    },
+    {
+      "id": "ghostty-toggle-tabs",
+      "app": "ghostty",
+      "title": "Toggle tabs",
+      "summary": "Jump straight between logs and a shell even when six other tabs sit between them.",
+      "url": "https://www.agent-native.com/apps/mods/ghostty-toggle-tabs/",
+      "status": "desktop"
+    },
+    {
+      "id": "helio-custom-scale",
+      "app": "helio",
+      "title": "Custom scale",
+      "summary": "Add a blues scale you can edit. Use this if you haven’t added custom scales yet.",
+      "url": "https://www.agent-native.com/apps/mods/helio-custom-scale/",
+      "status": "desktop"
+    },
+    {
+      "id": "lapce-focused-defaults",
+      "app": "lapce",
+      "title": "Focused editor defaults",
+      "summary": "Enable autosave, format on save, colored bracket pairs and whitespace guides.",
+      "url": "https://www.agent-native.com/apps/mods/lapce-focused-defaults/",
+      "status": "desktop"
+    },
+    {
+      "id": "lapce-minimal-chrome",
+      "app": "lapce",
+      "title": "Quiet workspace",
+      "summary": "Hide breadcrumbs, sticky headers and the open editors list.",
+      "url": "https://www.agent-native.com/apps/mods/lapce-minimal-chrome/",
+      "status": "desktop"
+    },
+    {
+      "id": "lapce-modal-editing",
+      "app": "lapce",
+      "title": "Vim controls",
+      "summary": "Edit with Vim keybindings and a visible mode indicator.",
+      "url": "https://www.agent-native.com/apps/mods/lapce-modal-editing/",
+      "status": "desktop"
+    },
+    {
+      "id": "mailspring-check-recipients",
+      "app": "mailspring",
+      "title": "Check recipients",
+      "summary": "For existing Mailspring installs. Catch a reply headed to the whole group and switch to the sender before sending.",
+      "url": "https://www.agent-native.com/apps/mods/mailspring-check-recipients/",
+      "status": "desktop"
+    },
+    {
+      "id": "mailspring-palette",
+      "app": "mailspring",
+      "title": "Mail commands",
+      "summary": "For existing Mailspring installs. Type an action and apply it to the selected message.",
+      "url": "https://www.agent-native.com/apps/mods/mailspring-palette/",
+      "status": "desktop"
+    },
+    {
+      "id": "mailspring-smart-followups",
+      "app": "mailspring",
+      "title": "Follow-up nudges",
+      "summary": "For existing Mailspring installs. Flag sent threads still awaiting a reply with one-click snooze or follow-up draft.",
+      "url": "https://www.agent-native.com/apps/mods/mailspring-smart-followups/",
+      "status": "desktop"
+    },
+    {
+      "id": "openclaw-prompt-preflight",
+      "app": "openclaw",
+      "title": "Check before sending",
+      "summary": "Spot a risky action in your prompt before it runs.",
+      "url": "https://www.agent-native.com/apps/mods/openclaw-prompt-preflight/",
+      "status": "desktop"
+    },
+    {
+      "id": "openclaw-session-brief-export",
+      "app": "openclaw",
+      "title": "Copy a handoff",
+      "summary": "Take a clean summary of this session into another workspace.",
+      "url": "https://www.agent-native.com/apps/mods/openclaw-session-brief-export/",
+      "status": "desktop"
+    },
+    {
+      "id": "opencode-diff-bookmarks",
+      "app": "opencode",
+      "title": "Diff bookmarks",
+      "summary": "Pin diff hunks to revisit and track reviewed files across your workspace.",
+      "url": "https://www.agent-native.com/apps/mods/opencode-diff-bookmarks/",
+      "status": "source",
+      "source": {
+        "id": "opencode-diff-bookmarks",
+        "version": 1,
+        "base": "d98c6c183c72d0f9aa66108721b2a27c04936df2",
+        "manifest": "a657887b9f6ff50d8c62eaaf427a6a623247a4cdb2a17096297e97a78c61b558",
+        "patch": "11cae69a50e1e94b697275e8828d8b33edae13a7f8b6f38c13b808333a00aafe",
+        "identity": "11cae69a50e1e94b697275e8828d8b33edae13a7f8b6f38c13b808333a00aafe"
+      }
+    },
+    {
+      "id": "opendaw-select-alternates",
+      "app": "opendaw",
+      "title": "Select alternates",
+      "summary": "Select every second hi-hat in one move and soften the offbeats together.",
+      "url": "https://www.agent-native.com/apps/mods/opendaw-select-alternates/",
+      "status": "source",
+      "source": {
+        "id": "opendaw-select-alternates",
+        "version": 1,
+        "base": "8984bf5adf302d12e2da3a00200fc24e086d946e",
+        "manifest": "65511cbe08c359d721581f9ae97ba4bbc5841c347c1877b627cb1b276773aec4",
+        "patch": "478a21e74d1753210b2958d0beb2fea2e46895969c736dc2961037bc4d4830a5",
+        "identity": "478a21e74d1753210b2958d0beb2fea2e46895969c736dc2961037bc4d4830a5"
+      }
+    },
+    {
+      "id": "opendaw-strip-silence",
+      "app": "opendaw",
+      "title": "Strip silence",
+      "summary": "Cut the dead air between vocal takes while keeping every phrase on the beat.",
+      "url": "https://www.agent-native.com/apps/mods/opendaw-strip-silence/",
+      "status": "source",
+      "source": {
+        "id": "opendaw-strip-silence",
+        "version": 1,
+        "base": "8984bf5adf302d12e2da3a00200fc24e086d946e",
+        "manifest": "9c595705dd23a3ac10f461413697c4eb33e8f8a5c0f8f4a8c279715a57f33c53",
+        "patch": "bc98be18e8e93d83930f5b2790a70903d135f2f9340b2e2fbaaf0991a2ceb5a3",
+        "identity": "bc98be18e8e93d83930f5b2790a70903d135f2f9340b2e2fbaaf0991a2ceb5a3"
+      }
+    },
+    {
+      "id": "openpencil-agent-mentions",
+      "app": "openpencil",
+      "title": "Agent mentions",
+      "summary": "Tag @Claude or @ChatGPT to edit text or layout in a design comment.",
+      "url": "https://www.agent-native.com/apps/mods/openpencil-agent-mentions/",
+      "status": "source",
+      "source": {
+        "id": "openpencil-agent-mentions",
+        "version": 3,
+        "base": "c67206c77864d0c4cf45d5852e217cc20943f676",
+        "manifest": "76c25363a43e9ae3c537da4754560b6c8ab40184fa5f3206df25729a9121b7f9",
+        "patch": "7e9fc81b2f3e8c4c9cc162203d8c1c80afa3e9eb6e84da3e4d117becd9bcff05",
+        "identity": "7e9fc81b2f3e8c4c9cc162203d8c1c80afa3e9eb6e84da3e4d117becd9bcff05"
+      }
+    },
+    {
+      "id": "openpencil-merge-shades",
+      "app": "openpencil",
+      "title": "Merge shades",
+      "summary": "Turn six nearly identical grays into one consistent fill across the selection.",
+      "url": "https://www.agent-native.com/apps/mods/openpencil-merge-shades/",
+      "status": "source",
+      "source": {
+        "id": "openpencil-merge-shades",
+        "version": 1,
+        "base": "c67206c77864d0c4cf45d5852e217cc20943f676",
+        "manifest": "d18b1ee140cc030b6a67f1ed53c3af793b1a5b5c7b0f5cad8f732277af0a23c6",
+        "patch": "e887a7ec447170201511411b2eaa72264e1341f562459f5938b7287dcb651149",
+        "identity": "e887a7ec447170201511411b2eaa72264e1341f562459f5938b7287dcb651149"
+      }
+    },
+    {
+      "id": "openpencil-remap-fonts",
+      "app": "openpencil",
+      "title": "Remap fonts",
+      "summary": "Switch a page to a new typeface and map missing Semibold to Medium in one pass.",
+      "url": "https://www.agent-native.com/apps/mods/openpencil-remap-fonts/",
+      "status": "source",
+      "source": {
+        "id": "openpencil-remap-fonts",
+        "version": 1,
+        "base": "c67206c77864d0c4cf45d5852e217cc20943f676",
+        "manifest": "3e3394b6695ef79add815ecc12dc5a578a9f99cb9dec8cd620b642be8f6344d4",
+        "patch": "14a8a52194a041e8760a868f438cb489e168a5e9a7384c4277c7a6efbedaf264",
+        "identity": "14a8a52194a041e8760a868f438cb489e168a5e9a7384c4277c7a6efbedaf264"
+      }
+    },
+    {
+      "id": "openpencil-simulate-colorblindness",
+      "app": "openpencil",
+      "title": "Simulate colorblindness",
+      "summary": "See which red and green chart lines become indistinguishable without changing a single fill.",
+      "url": "https://www.agent-native.com/apps/mods/openpencil-simulate-colorblindness/",
+      "status": "source",
+      "source": {
+        "id": "openpencil-simulate-colorblindness",
+        "version": 1,
+        "base": "c67206c77864d0c4cf45d5852e217cc20943f676",
+        "manifest": "56e3058fd740442b2d9572145c51f33e802e90dde15f8597b5af19ef5508170a",
+        "patch": "f5cbac918d0c1879b1f53566e0756f6173ac7efc8cf63f1590c07c5e1851b214",
+        "identity": "f5cbac918d0c1879b1f53566e0756f6173ac7efc8cf63f1590c07c5e1851b214"
+      }
+    },
+    {
+      "id": "openpencil-spacing-guides",
+      "app": "openpencil",
+      "title": "Compare gaps",
+      "summary": "Spot the one uneven gap in a row of cards.",
+      "url": "https://www.agent-native.com/apps/mods/openpencil-spacing-guides/",
+      "status": "source",
+      "source": {
+        "id": "openpencil-spacing-guides",
+        "version": 2,
+        "base": "c67206c77864d0c4cf45d5852e217cc20943f676",
+        "manifest": "ea1223f9a29daf3661beadff3c15c9a1cea9a0a73419b4d9f3f2cf7a8664f1cf",
+        "patch": "595fbcbfec41fd4625816c6830b2b6bc84c3fd801fae151f76c6e8e42f5892c4",
+        "identity": "595fbcbfec41fd4625816c6830b2b6bc84c3fd801fae151f76c6e8e42f5892c4"
+      }
+    },
+    {
+      "id": "openpencil-stress-test-text",
+      "app": "openpencil",
+      "title": "Stress test text",
+      "summary": "Stretch labels by 35% to see which buttons break when the design gets translated.",
+      "url": "https://www.agent-native.com/apps/mods/openpencil-stress-test-text/",
+      "status": "source",
+      "source": {
+        "id": "openpencil-stress-test-text",
+        "version": 1,
+        "base": "c67206c77864d0c4cf45d5852e217cc20943f676",
+        "manifest": "d3275dcb7443836bb799e8d4f4b4c8465ce96fe3606878252092df888a5c8ef4",
+        "patch": "0f9286a34f97a05d1eb0fafb5e5e1e921e83f0caa627d3061fb02ea8b3d7e241",
+        "identity": "0f9286a34f97a05d1eb0fafb5e5e1e921e83f0caa627d3061fb02ea8b3d7e241"
+      }
+    },
+    {
+      "id": "openslide-agent-mentions",
+      "app": "openslide",
+      "title": "Agent mentions",
+      "summary": "Tag @Claude or @ChatGPT in a slide comment for suggestions about the selected text or region.",
+      "url": "https://www.agent-native.com/apps/mods/openslide-agent-mentions/",
+      "status": "source",
+      "source": {
+        "id": "openslide-agent-mentions",
+        "version": 3,
+        "base": "94bd950352398dff9066ef6962dc7b26428fdf9b",
+        "manifest": "41cb130aa6835ed2714f46e31e6cedfbfb39a3ea5142df70b68759860e034a52",
+        "patch": "684201770ea46979f1f409b66e67f73b7ca5b9bada1cbb2e42cad5e2b6f94cbf",
+        "identity": "684201770ea46979f1f409b66e67f73b7ca5b9bada1cbb2e42cad5e2b6f94cbf"
+      }
+    },
+    {
+      "id": "openslide-loop-slides",
+      "app": "openslide",
+      "title": "Loop slides",
+      "summary": "Let a product demo repeat on a booth screen while the opening slides play only once.",
+      "url": "https://www.agent-native.com/apps/mods/openslide-loop-slides/",
+      "status": "source",
+      "source": {
+        "id": "openslide-loop-slides",
+        "version": 1,
+        "base": "94bd950352398dff9066ef6962dc7b26428fdf9b",
+        "manifest": "d933507864d067a383014ab34b447033f12e4035c439d43b7f9a71e4bc4d756d",
+        "patch": "c297769eb7f963de5212afd6a68eed5effa9eae3bf1d96846c7f22f734baa08a",
+        "identity": "c297769eb7f963de5212afd6a68eed5effa9eae3bf1d96846c7f22f734baa08a"
+      }
+    },
+    {
+      "id": "openslide-print-handouts",
+      "app": "openslide",
+      "title": "Print handouts",
+      "summary": "Put three slides beside ruled note space on each PDF page.",
+      "url": "https://www.agent-native.com/apps/mods/openslide-print-handouts/",
+      "status": "source",
+      "source": {
+        "id": "openslide-print-handouts",
+        "version": 1,
+        "base": "94bd950352398dff9066ef6962dc7b26428fdf9b",
+        "manifest": "0ce7d06ec94493b0c9f65d1c318e21f6801ce5483f6cc1215c24bed20390b25d",
+        "patch": "db5879ff0063a7dac520d8221629a11264641c2fe588308cd2a98b9dd4501184",
+        "identity": "db5879ff0063a7dac520d8221629a11264641c2fe588308cd2a98b9dd4501184"
+      }
+    },
+    {
+      "id": "openslide-skip-slides",
+      "app": "openslide",
+      "title": "Skip slides",
+      "summary": "Give the short version of a talk without deleting the technical slides from your deck.",
+      "url": "https://www.agent-native.com/apps/mods/openslide-skip-slides/",
+      "status": "source",
+      "source": {
+        "id": "openslide-skip-slides",
+        "version": 1,
+        "base": "94bd950352398dff9066ef6962dc7b26428fdf9b",
+        "manifest": "5418513301e0b2517aa2060f98a3284769b0b43303f9d3cf38bed16dd1015187",
+        "patch": "7c1990887cc2f57ba42214292981391bc3e765144e30231b2be91c7d6dd07cae",
+        "identity": "7c1990887cc2f57ba42214292981391bc3e765144e30231b2be91c7d6dd07cae"
+      }
+    },
+    {
+      "id": "openslide-speaker-notes",
+      "app": "openslide",
+      "title": "Rehearse slide timing",
+      "summary": "See which slides run long before you present.",
+      "url": "https://www.agent-native.com/apps/mods/openslide-speaker-notes/",
+      "status": "source",
+      "source": {
+        "id": "openslide-speaker-notes",
+        "version": 2,
+        "base": "94bd950352398dff9066ef6962dc7b26428fdf9b",
+        "manifest": "81cf1640cfdb1072ba057b009e2a241a600e856fe1ed28dfcd7e23675991282f",
+        "patch": "c1f12283f4366d98a92f272648c6376a2d2ca1cd88a613310494a8893d012f97",
+        "identity": "c1f12283f4366d98a92f272648c6376a2d2ca1cd88a613310494a8893d012f97"
+      }
+    },
+    {
+      "id": "pdfcraft-agent-mentions",
+      "app": "pdfcraft",
+      "title": "Agent mentions",
+      "summary": "Ask @Claude or @ChatGPT about a clause in a PDF comment.",
+      "url": "https://www.agent-native.com/apps/mods/pdfcraft-agent-mentions/",
+      "status": "source",
+      "source": {
+        "id": "pdfcraft-agent-mentions",
+        "version": 1,
+        "base": "1955e5635f37405e001a086eb00f06762d3296a7",
+        "manifest": "fa450f610911d6521ba933c772f477c855e3028f3e4a57d978d119f7d1500f25",
+        "patch": "a43c1da607e0bbe21cb061ddd6b3887b770aa43dacf73aeae3645815e48bc092",
+        "identity": "a43c1da607e0bbe21cb061ddd6b3887b770aa43dacf73aeae3645815e48bc092"
+      }
+    },
+    {
+      "id": "pdfcraft-find-blanks",
+      "app": "pdfcraft",
+      "title": "Find blanks",
+      "summary": "Select likely blank backs in a duplex scan so you can review and delete them together.",
+      "url": "https://www.agent-native.com/apps/mods/pdfcraft-find-blanks/",
+      "status": "source",
+      "source": {
+        "id": "pdfcraft-find-blanks",
+        "version": 1,
+        "base": "1955e5635f37405e001a086eb00f06762d3296a7",
+        "manifest": "281f60beb55488d6fed93ca02842c11951d678f1a50184f69d4991ed53da8db2",
+        "patch": "eb832618d879fbe08bbfefb0589389af28b59149058cefd9608d6775ef74acd3",
+        "identity": "eb832618d879fbe08bbfefb0589389af28b59149058cefd9608d6775ef74acd3"
+      }
+    },
+    {
+      "id": "photocraft-separate-texture",
+      "app": "photocraft",
+      "title": "Separate texture",
+      "summary": "Retouch skin texture and tone separately.",
+      "url": "https://www.agent-native.com/apps/mods/photocraft-separate-texture/",
+      "status": "source",
+      "source": {
+        "id": "photocraft-separate-texture",
+        "version": 1,
+        "base": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
+        "manifest": "7af287f5ed83135e4bb97639dab666ee97784b907f5015854dc9453241b76f45",
+        "patch": "601ffe157937547391341216ca31bb63cd2f030733b9a31478d9a0fd33e413c3",
+        "identity": "601ffe157937547391341216ca31bb63cd2f030733b9a31478d9a0fd33e413c3"
+      }
+    },
+    {
+      "id": "rustyfiles-adaptive-layout",
+      "app": "rustyfiles",
+      "title": "Media folders as tiles",
+      "summary": "Open photo and video folders as tiles and keep lists elsewhere.",
+      "url": "https://www.agent-native.com/apps/mods/rustyfiles-adaptive-layout/",
+      "status": "desktop"
+    },
+    {
+      "id": "rustyfiles-solid-surface",
+      "app": "rustyfiles",
+      "title": "Solid windows",
+      "summary": "Use an opaque window background for better contrast.",
+      "url": "https://www.agent-native.com/apps/mods/rustyfiles-solid-surface/",
+      "status": "desktop"
+    },
+    {
+      "id": "squoosh-choose-background",
+      "app": "squoosh",
+      "title": "Choose background",
+      "summary": "Put a transparent logo on the exact brand color before exporting a JPEG.",
+      "url": "https://www.agent-native.com/apps/mods/squoosh-choose-background/",
+      "status": "source",
+      "source": {
+        "id": "squoosh-choose-background",
+        "version": 1,
+        "base": "e8d35e0fb66eb16eff6fe8fc773eabcbb7128de3",
+        "manifest": "0f56d7a5caefb60550cc53801acc980a68487b1141b604204a93f35121f77f64",
+        "patch": "dc25a35d688c68651c12cf1b139dca8868eb77a166c1e4fc45d28a8115b58e14",
+        "identity": "dc25a35d688c68651c12cf1b139dca8868eb77a166c1e4fc45d28a8115b58e14"
+      }
+    },
+    {
+      "id": "squoosh-crop-freely",
+      "app": "squoosh",
+      "title": "Crop freely",
+      "summary": "Drag a crop around the face you want to keep and compare both encoders on that exact image.",
+      "url": "https://www.agent-native.com/apps/mods/squoosh-crop-freely/",
+      "status": "source",
+      "source": {
+        "id": "squoosh-crop-freely",
+        "version": 1,
+        "base": "e8d35e0fb66eb16eff6fe8fc773eabcbb7128de3",
+        "manifest": "285dad14bf7c6340ce246baa2f422979562d7649d8ae8462a4d84d5703d1861e",
+        "patch": "418ee2fe2434a0e290fa9a49f832ecd4f82a00f9fbd544507aae839a02423e17",
+        "identity": "418ee2fe2434a0e290fa9a49f832ecd4f82a00f9fbd544507aae839a02423e17"
+      }
+    },
+    {
+      "id": "squoosh-limit-size",
+      "app": "squoosh",
+      "title": "Limit size",
+      "summary": "Fit a JPEG under 200 KB without guessing at the quality slider.",
+      "url": "https://www.agent-native.com/apps/mods/squoosh-limit-size/",
+      "status": "source",
+      "source": {
+        "id": "squoosh-limit-size",
+        "version": 1,
+        "base": "e8d35e0fb66eb16eff6fe8fc773eabcbb7128de3",
+        "manifest": "8280564f228c1ca74b4bd26179b4c021ff04628b6e11026932783296592ea31d",
+        "patch": "c98050fb1ff106efef1b5f13412b41390b1b0cdf0a002770d609b301a7bab24b",
+        "identity": "c98050fb1ff106efef1b5f13412b41390b1b0cdf0a002770d609b301a7bab24b"
+      }
+    },
+    {
+      "id": "squoosh-presets",
+      "app": "squoosh",
+      "title": "Compression recipes",
+      "summary": "Pick a recipe for web images, avatars or social posts, then fine-tune the quality.",
+      "url": "https://www.agent-native.com/apps/mods/squoosh-presets/",
+      "status": "source",
+      "source": {
+        "id": "squoosh-presets",
+        "version": 2,
+        "base": "e8d35e0fb66eb16eff6fe8fc773eabcbb7128de3",
+        "manifest": "45a9aebf6edfe37f52e90096e100971c4e05959bf87b518cd8a48b80e9514f41",
+        "patch": "ca04b135b92120e7d68c91e74ae2748e503c2bb2c5c5251fb3ff493f212b88b6",
+        "identity": "ca04b135b92120e7d68c91e74ae2748e503c2bb2c5c5251fb3ff493f212b88b6"
+      }
+    },
+    {
+      "id": "storybook-story-jump",
+      "app": "storybook",
+      "title": "Quick Story Jump",
+      "summary": "Jump straight to any story from your local Storybook index directly from the top bar.",
+      "url": "https://www.agent-native.com/apps/mods/storybook-story-jump/",
+      "status": "desktop"
+    },
+    {
+      "id": "storybook-viewport-bar",
+      "app": "storybook",
+      "title": "Responsive Viewport Bar",
+      "summary": "Preview stories at 390px mobile, 768px tablet or full width right from the Storybook toolbar.",
+      "url": "https://www.agent-native.com/apps/mods/storybook-viewport-bar/",
+      "status": "desktop"
+    },
+    {
+      "id": "univer-agent-mentions",
+      "app": "univer",
+      "title": "Agent mentions",
+      "summary": "Tag @Claude or @ChatGPT in a cell comment and reply in the same thread.",
+      "url": "https://www.agent-native.com/apps/mods/univer-agent-mentions/",
+      "status": "source",
+      "source": {
+        "id": "univer-agent-mentions",
+        "version": 1,
+        "base": "fbd23961232b6704a14c4ff91ab567f20d89023e",
+        "manifest": "9e0e4d7164af39a2b0b821b5835d1e455cf0fc5223d4651d0e4cd68eead29c41",
+        "patch": "196f8959fa6c02ec945ce862fae7e624d788829bfc9d2e2ff5ac947ef06fd653",
+        "identity": "196f8959fa6c02ec945ce862fae7e624d788829bfc9d2e2ff5ac947ef06fd653"
+      }
+    },
+    {
+      "id": "univer-compare-sheets",
+      "app": "univer",
+      "title": "Compare sheets",
+      "summary": "See exactly which prices changed between two versions of a quote.",
+      "url": "https://www.agent-native.com/apps/mods/univer-compare-sheets/",
+      "status": "source",
+      "source": {
+        "id": "univer-compare-sheets",
+        "version": 1,
+        "base": "fbd23961232b6704a14c4ff91ab567f20d89023e",
+        "manifest": "69827bcd1cb0a88d2521b6f0a6fa5a76c094d7fe65eada7853ab3ae150d2e034",
+        "patch": "0c29bad1b97802710ae101b7302b875c896f6125195c96fbe6dde9c84ebc4869",
+        "identity": "0c29bad1b97802710ae101b7302b875c896f6125195c96fbe6dde9c84ebc4869"
+      }
+    },
+    {
+      "id": "univer-formula-auditor",
+      "app": "univer",
+      "title": "Audit formulas",
+      "summary": "Trace a formula step by step and highlight the cells it uses and affects.",
+      "url": "https://www.agent-native.com/apps/mods/univer-formula-auditor/",
+      "status": "source",
+      "source": {
+        "id": "univer-formula-auditor",
+        "version": 2,
+        "base": "fbd23961232b6704a14c4ff91ab567f20d89023e",
+        "manifest": "f5e83e437383f50bfd03fdace94c970fae7cdcc421b448b072313ea03f185a77",
+        "patch": "725c2ece9ef99ed69fb663fa55c9a14c02fcea5edc83bda3081fcffc406cf605",
+        "identity": "725c2ece9ef99ed69fb663fa55c9a14c02fcea5edc83bda3081fcffc406cf605"
+      }
+    },
+    {
+      "id": "univer-match-names",
+      "app": "univer",
+      "title": "Match names",
+      "summary": "Pair 'Acme, Inc.' with 'ACME Incorporated' across two lists and leave ambiguous matches for review.",
+      "url": "https://www.agent-native.com/apps/mods/univer-match-names/",
+      "status": "source",
+      "source": {
+        "id": "univer-match-names",
+        "version": 1,
+        "base": "fbd23961232b6704a14c4ff91ab567f20d89023e",
+        "manifest": "00b48adab9bafa15da0ae7d9bf10e21a1d72aa0e7e51019c1f70382e61629b0f",
+        "patch": "965ee05d8c2384f9bb992e459907f313b66633a7bbfeab95b75aa0e1e67c802d",
+        "identity": "965ee05d8c2384f9bb992e459907f313b66633a7bbfeab95b75aa0e1e67c802d"
+      }
+    },
+    {
+      "id": "univer-split-rows",
+      "app": "univer",
+      "title": "Split rows",
+      "summary": "Turn a comma-separated guest list into one row per person with the event details copied down.",
+      "url": "https://www.agent-native.com/apps/mods/univer-split-rows/",
+      "status": "source",
+      "source": {
+        "id": "univer-split-rows",
+        "version": 1,
+        "base": "fbd23961232b6704a14c4ff91ab567f20d89023e",
+        "manifest": "4e0e40a724e4db2d9380196b29d8ea5a3ae979169d014f43c2711a8c1c6520ce",
+        "patch": "975b256144041e4c2e3129746be50581bfd3f2b0e9f48235e5297827c511bc61",
+        "identity": "975b256144041e4c2e3129746be50581bfd3f2b0e9f48235e5297827c511bc61"
+      }
+    },
+    {
+      "id": "univer-unpivot-columns",
+      "app": "univer",
+      "title": "Unpivot columns",
+      "summary": "Turn twelve monthly columns into a clean list of dates and sales with each customer still attached.",
+      "url": "https://www.agent-native.com/apps/mods/univer-unpivot-columns/",
+      "status": "source",
+      "source": {
+        "id": "univer-unpivot-columns",
+        "version": 1,
+        "base": "fbd23961232b6704a14c4ff91ab567f20d89023e",
+        "manifest": "ce962360978bec40303c8bef8c546641aa4f1f3a5418d7dd4766edf430ca2a9d",
+        "patch": "d07700f016566d98eaf5775f08d04f543ab3cbfeee57286c0e8dc864277d2ea1",
+        "identity": "d07700f016566d98eaf5775f08d04f543ab3cbfeee57286c0e8dc864277d2ea1"
+      }
+    },
+    {
+      "id": "zed-agent-tasks",
+      "app": "zed",
+      "title": "Ask from Zed",
+      "summary": "Save selected code with its file name and line number from Zed’s task runner.",
+      "url": "https://www.agent-native.com/apps/mods/zed-agent-tasks/",
+      "status": "desktop"
+    },
+    {
+      "id": "zed-compare-syntax",
+      "app": "zed",
+      "title": "Compare syntax",
+      "summary": "See the one expression that changed inside a file full of formatting edits.",
+      "url": "https://www.agent-native.com/apps/mods/zed-compare-syntax/",
+      "status": "desktop"
+    },
+    {
+      "id": "zed-minimal-focus",
+      "app": "zed",
+      "title": "Minimal focus workspace",
+      "summary": "Hide tabs, breadcrumbs, scrollbars and gutter icons.",
+      "url": "https://www.agent-native.com/apps/mods/zed-minimal-focus/",
+      "status": "desktop"
+    },
+    {
+      "id": "zed-open-workspace",
+      "app": "zed",
+      "title": "Open workspace",
+      "summary": "Open a VS Code workspace file and watch every local project folder appear together in Zed.",
+      "url": "https://www.agent-native.com/apps/mods/zed-open-workspace/",
+      "status": "desktop"
+    },
+    {
+      "id": "zed-quiet-defaults",
+      "app": "zed",
+      "title": "Focused editor defaults",
+      "summary": "Hide the minimap, disable telemetry and enable autosave, format on save and Git tabs.",
+      "url": "https://www.agent-native.com/apps/mods/zed-quiet-defaults/",
+      "status": "desktop"
+    },
+    {
+      "id": "zen-agent-split-view",
+      "app": "zen",
+      "title": "Agent Split View",
+      "summary": "Tile Zen beside your full Agent-Native chat window.",
+      "url": "https://www.agent-native.com/apps/mods/zen-agent-split-view/",
+      "status": "desktop"
+    },
+    {
+      "id": "zen-arc-command-chrome",
+      "app": "zen",
+      "title": "Arc-style command bar",
+      "summary": "Float the address bar over a full-bleed page, Arc style.",
+      "url": "https://www.agent-native.com/apps/mods/zen-arc-command-chrome/",
+      "status": "desktop"
+    },
+    {
+      "id": "zen-ask-my-tabs",
+      "app": "zen",
+      "title": "Ask across tabs",
+      "summary": "Choose pages and edit exactly what goes to your assistant.",
+      "url": "https://www.agent-native.com/apps/mods/zen-ask-my-tabs/",
+      "status": "desktop"
+    },
+    {
+      "id": "zen-compact-sidebar",
+      "app": "zen",
+      "title": "Compact sidebar",
+      "summary": "Hide the sidebar until you hover over it. Keep the address bar visible.",
+      "url": "https://www.agent-native.com/apps/mods/zen-compact-sidebar/",
+      "status": "desktop"
+    },
+    {
+      "id": "zen-dual-toolbar",
+      "app": "zen",
+      "title": "Separate address bar",
+      "summary": "Give the full address its own toolbar above the page.",
+      "url": "https://www.agent-native.com/apps/mods/zen-dual-toolbar/",
+      "status": "desktop"
+    },
+    {
+      "id": "zen-link-scrolling",
+      "app": "zen",
+      "title": "Link scrolling",
+      "summary": "Scroll two versions of a document together in split view.",
+      "url": "https://www.agent-native.com/apps/mods/zen-link-scrolling/",
+      "status": "desktop"
+    },
+    {
+      "id": "zen-right-sidebar",
+      "app": "zen",
+      "title": "Right-hand tabs",
+      "summary": "Move the tab sidebar to the right edge of the window.",
+      "url": "https://www.agent-native.com/apps/mods/zen-right-sidebar/",
+      "status": "desktop"
+    },
+    {
+      "id": "zen-smart-history",
+      "app": "zen",
+      "title": "Find a past visit",
+      "summary": "Search a site within a date range from your keyboard.",
+      "url": "https://www.agent-native.com/apps/mods/zen-smart-history/",
+      "status": "desktop"
+    },
+    {
+      "id": "zen-snooze-tabs",
+      "app": "zen",
+      "title": "Snooze tabs",
+      "summary": "Send a research tab away until tomorrow morning and have it reopen in its workspace.",
+      "url": "https://www.agent-native.com/apps/mods/zen-snooze-tabs/",
+      "status": "desktop"
+    },
+    {
+      "id": "zen-tab-cleanup",
+      "app": "zen",
+      "title": "Archive idle tabs",
+      "summary": "Close duplicate and idle tabs in one pass and restore them later.",
+      "url": "https://www.agent-native.com/apps/mods/zen-tab-cleanup/",
+      "status": "desktop"
+    },
+    {
+      "id": "zen-website-redesign",
+      "app": "zen",
+      "title": "Site reading styles",
+      "summary": "Save a type size and contrast setting for one site.",
+      "url": "https://www.agent-native.com/apps/mods/zen-website-redesign/",
+      "status": "desktop"
+    },
+    {
+      "id": "code-server-ask-selection",
+      "app": "code-server",
+      "title": "Ask about selected code",
+      "summary": "Copy selected code and its file name for chat.",
+      "url": "https://www.agent-native.com/apps/mods/code-server-ask-selection/",
+      "status": "desktop"
+    },
+    {
+      "id": "code-server-modern-workbench",
+      "app": "code-server",
+      "title": "Modern Workbench",
+      "summary": "Give code more room with a compact toolbar and softer tabs.",
+      "url": "https://www.agent-native.com/apps/mods/code-server-modern-workbench/",
+      "status": "desktop"
+    },
+    {
+      "id": "code-server-vertical-tabs",
+      "app": "code-server",
+      "title": "Vertical Tabs",
+      "summary": "Search open files by editor group in a vertical sidebar.",
+      "url": "https://www.agent-native.com/apps/mods/code-server-vertical-tabs/",
+      "status": "desktop"
+    },
+    {
+      "id": "immich-library-shortcuts",
+      "app": "immich",
+      "title": "Library shortcuts",
+      "summary": "Press Alt + Shift + 1, 2 or 3 to open Photos, Albums or Favorites.",
+      "url": "https://www.agent-native.com/apps/mods/immich-library-shortcuts/",
+      "status": "desktop"
+    },
+    {
+      "id": "immich-selection-focus",
+      "app": "immich",
+      "title": "Selection focus",
+      "summary": "Dim unselected thumbnails while you choose photos.",
+      "url": "https://www.agent-native.com/apps/mods/immich-selection-focus/",
+      "status": "desktop"
+    },
+    {
+      "id": "immich-thumbnail-privacy",
+      "app": "immich",
+      "title": "Blur thumbnails",
+      "summary": "Reveal each photo on hover or keyboard focus.",
+      "url": "https://www.agent-native.com/apps/mods/immich-thumbnail-privacy/",
+      "status": "desktop"
+    },
+    {
+      "id": "dbeaver-query-studio",
+      "app": "dbeaver",
+      "title": "Query studio",
+      "summary": "See more SQL and results with a smaller toolbar and compact, striped rows.",
+      "url": "https://www.agent-native.com/apps/mods/dbeaver-query-studio/",
+      "status": "desktop"
+    },
+    {
+      "id": "syncthing-sync-help",
+      "app": "syncthing",
+      "title": "Copy a sync report",
+      "summary": "Review a report that omits folder names, paths and device IDs.",
+      "url": "https://www.agent-native.com/apps/mods/syncthing-sync-help/",
+      "status": "desktop"
+    }
+  ]
+}
