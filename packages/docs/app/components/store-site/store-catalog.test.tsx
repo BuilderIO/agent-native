@@ -37,7 +37,7 @@ function loadApp(slug: string) {
 }
 
 it("publishes a matching app identity and Markdown link only for listed apps", () => {
-  const result = loadApp("figcraft");
+  const result = loadApp("design");
   if (!("app" in result)) throw new Error("Missing Store detail");
   const { app } = result;
   function tags(slug: string) {
@@ -55,7 +55,7 @@ it("publishes a matching app identity and Markdown link only for listed apps", (
     });
   }
   const listed = tags(app.id);
-  const url = "https://www.agent-native.com/apps/store/figcraft/";
+  const url = "https://www.agent-native.com/apps/store/design/";
   expect(listed).toContainEqual(
     expect.objectContaining({
       rel: "alternate",
@@ -68,7 +68,7 @@ it("publishes a matching app identity and Markdown link only for listed apps", (
       "@graph": expect.arrayContaining([
         expect.objectContaining({
           "@type": "SoftwareApplication",
-          name: "FigCraft",
+          name: "Agent-Native Design",
           url,
         }),
         expect.objectContaining({ "@type": "BreadcrumbList" }),

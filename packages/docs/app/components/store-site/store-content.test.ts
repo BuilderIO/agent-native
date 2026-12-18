@@ -44,9 +44,7 @@ describe("Store categories", () => {
   it("limits Craft promos and uses real art for every category", () => {
     for (const group of appGroups) {
       const cards = highlights(appsInGroup(group.id));
-      expect(
-        cards.some((app) => featuredApps.includes(app) && group.id !== "media"),
-      ).toBe(false);
+      expect(cards.some((app) => featuredApps.includes(app))).toBe(false);
       expect(
         cards.filter((app) => app.id.endsWith("craft")).length,
       ).toBeLessThanOrEqual(2);

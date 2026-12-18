@@ -100,7 +100,7 @@ export const apps: App[] = [
   {
     id: "calendar",
     name: firstPartyNames.calendar,
-    category: "Communication",
+    category: "Productivity",
     source: "",
     url: "",
     icon: "app-calendar.png",

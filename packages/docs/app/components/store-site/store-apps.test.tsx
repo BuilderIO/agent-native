@@ -106,16 +106,16 @@ it.each([true, false])(
   "hydrates localized app links with Store enabled=%s",
   async (enabled) => {
     vi.stubEnv("VITE_STORE_SITE", enabled ? undefined : "false");
-    const design = apps.find((app) => app.id === "design");
-    if (!design) throw new Error("Missing Design listing");
+    const mail = apps.find((app) => app.id === "mail");
+    if (!mail) throw new Error("Missing Mail listing");
     const container = document.createElement("div");
     container.innerHTML = renderToString(
       <MemoryRouter>
-        <AppDetail app={design} />
+        <AppDetail app={mail} />
       </MemoryRouter>,
     );
     document.body.append(container);
-    const path = "/fr-fr/apps/store/design/?preview=store";
+    const path = "/fr-fr/apps/store/mail/?preview=store";
     window.history.replaceState(null, "", path);
     try {
       vi.resetModules();
@@ -124,7 +124,7 @@ it.each([true, false])(
       const page = (mounted: boolean) => (
         <MemoryRouter initialEntries={[path]}>
           <ShellSettledProvider value={mounted}>
-            <Detail app={design} />
+            <Detail app={mail} />
           </ShellSettledProvider>
         </MemoryRouter>
       );
@@ -137,9 +137,8 @@ it.each([true, false])(
         enabled ? "/fr-fr/download/" : "/fr-fr/download/?preview=store",
       );
       expect(hrefs).toContain(
-        "/fr-fr/apps/?tab=mods&app=design" + (enabled ? "" : "&preview=store"),
+        "/fr-fr/apps/?tab=mods&app=mail" + (enabled ? "" : "&preview=store"),
       );
-      expect(hrefs).toContain(design.source);
       expect(
         hrefs
           .filter((href) => href?.startsWith("/fr-fr/"))
@@ -241,10 +240,11 @@ it.each(["calendar", "mail", "design", "clips"])(
         <AppDetail app={app} />
       </MemoryRouter>,
     );
-    const source = screen.getByRole("link", { name: "store.source" });
-    expect(source.getAttribute("href")).toBe(app.source);
-    expect(source.parentElement).toBe(
-      screen.getByRole("link", { name: "store.all" }).parentElement,
+    const source = screen.queryByRole("link", { name: "store.source" });
+    const all = screen.getByRole("link", { name: "store.all" });
+    expect(source?.getAttribute("href") ?? null).toBe(app.source || null);
+    expect(source?.parentElement === all.parentElement).toBe(
+      Boolean(app.source),
     );
     const open = screen.getByRole("link", { name: "store.openInAgentNative" });
     expect(open.getAttribute("href")).toBe("agentnative-app://store/app/" + id);
@@ -270,7 +270,7 @@ it("resolves an incoming search and strips unknown parameters before returning t
   expect(
     screen.getByRole("link", { name: "store.openInApp" }).getAttribute("href"),
   ).toBe("agentnative-app://store/?tab=apps&category=communication&q=mail");
-  expect(screen.getByText("mail")).toBeTruthy();
+  expect(screen.getByText("Agent-Native Mail")).toBeTruthy();
   expect(screen.queryByText("MailCraft")).toBeNull();
 });
 
