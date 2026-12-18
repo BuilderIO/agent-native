@@ -331,6 +331,9 @@ it.each([
   ["pdfcraft-find-blanks", "pdfcraft"],
   ["code-server-route-comments", "code-server"],
   ["gridcraft-compare-sheets", "gridcraft"],
+  ["pireel-import-captions", "pireel"],
+  ["opendesign-check-tap-targets", "opendesign"],
+  ["presenton-flag-overflow", "presenton"],
   ["syncthing-test-ignores", "syncthing"],
   ["excalidraw-highlight-words", "excalidraw"],
   ["mail-compose-dock", "mail"],
@@ -415,8 +418,10 @@ it("offers the Linux x64 download on the Immich listing", () => {
 it.each([
   ["code-server-modern-workbench", "app/code-server"],
   ["codeedit-focused-defaults", "?tab=apps&q=codeedit"],
+  ["audacity-detect-plosives", "app/audacity"],
+  ["musescore-check-page-turns", "app/musescore"],
 ])(
-  "opens the Desktop host for a mod without a protocol slug (%s)",
+  "opens the Desktop host for mods shown in the app listing (%s)",
   (mod, path) => {
     render(
       <MemoryRouter initialEntries={["/apps/?tab=mods&mod=" + mod]}>
@@ -527,11 +532,11 @@ it("keeps Discover highlight colors when opening Apps and Mods", () => {
   fireEvent.click(screen.getByRole("tab", { name: "store.apps" }));
   expect(cards()).toEqual(discover.slice(4, -2));
   fireEvent.click(screen.getByRole("tab", { name: "guides.mods" }));
-  // oracle-change: the default Mods page intersperses five showcase pairs,
+  // oracle-change: the default Mods page intersperses seven showcase pairs,
   // each pair keeping distinct highlight colors, including the Discover pair.
   const modPageCards = cards();
-  expect(modPageCards).toHaveLength(10);
-  expect(new Set(modPageCards.map((card) => card.href)).size).toBe(10);
+  expect(modPageCards).toHaveLength(14);
+  expect(new Set(modPageCards.map((card) => card.href)).size).toBe(14);
   for (let index = 0; index < modPageCards.length; index += 2) {
     expect(modPageCards[index]?.gradient).not.toBe(
       modPageCards[index + 1]?.gradient,

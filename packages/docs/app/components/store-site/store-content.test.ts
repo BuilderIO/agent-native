@@ -20,7 +20,18 @@ import { featuredMods, mods, modIcon, modImage } from "./store-mods-data";
 
 describe("Store categories", () => {
   // oracle-change: Only the four curated Desktop picks rotate in Featured.
-  it("lists developer tools in the Desktop Store order", () => {
+  it("matches the Desktop Store shelves and featured apps", () => {
+    // oracle-change: Desktop now puts audio and video third and T3 Code first in developer tools.
+    expect(appGroups.map((group) => group.id)).toEqual([
+      "creative",
+      "develop",
+      "media",
+      "documents",
+      "data",
+      "utilities",
+      "communication",
+      "productivity",
+    ]);
     expect(featuredApps.map((app) => app.id)).toEqual([
       "excalidraw",
       "photocraft",
@@ -29,19 +40,20 @@ describe("Store categories", () => {
     ]);
     expect(
       appsInGroup("develop")
-        .slice(0, 2)
+        .slice(0, 3)
         .map((app) => app.id),
-    ).toEqual(["code-server", "chrome-devtools"]);
+    ).toEqual(["t3", "code-server", "chrome-devtools"]);
   });
   it("keeps audio tools in order when separating the Craft editors", () => {
     expect(mixApps(appsInGroup("media")).map((app) => app.id)).toEqual([
       "opendaw",
       "musescore",
       "helio",
-      "filmcraft",
       "audacity",
-      "soundcraft",
+      "filmcraft",
       "hyperframes",
+      "soundcraft",
+      "pireel",
       "effectcraft",
     ]);
   });
@@ -100,6 +112,11 @@ describe("Store categories", () => {
   it("lists every group once and preserves retired detail links outside browsing", () => {
     const expected = appGroups.flatMap((group) => [...group.ids]);
     for (const id of [
+      "anicraft",
+      "fontcraft",
+      "loopcraft",
+      "sculta",
+      "stencilcraft",
       "marimo",
       "readest",
       "opencut",

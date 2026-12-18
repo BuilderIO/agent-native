@@ -308,7 +308,207 @@ const messages = {
         link: "為什麼 Excalidraw 使用者希望匯出時保留格線",
       },
     },
+    listing: {
+      opendesign: {
+        overview: "在本機版 OpenDesign 中檢閱原型，針對個別元素提出問題。",
+        features: {
+          "0": "檢查程式碼",
+          "1": "將留言釘選到元素上",
+          "2": "瀏覽設計範本",
+        },
+      },
+      pireel: {
+        overview:
+          "在時間軸上修剪和排列片段，設定字幕樣式並匯出 MP4。此版本不提供雲端 AI 或轉錄功能。",
+        features: {
+          "0": "匯入影片片段",
+          "1": "設定字幕樣式",
+          "2": "匯出 MP4 檔案",
+        },
+      },
+      presenton: {
+        overview:
+          "在本機版 Presenton 中手動製作投影片，或使用自行設定的模型產生投影片。",
+        features: {
+          "0": "編輯投影片文字",
+          "1": "變更版面配置",
+          "2": "檢閱大綱",
+        },
+      },
+    },
+    modNames: {
+      "drawdb-copy-join": "複製 JOIN",
+      "drawdb-find-unindexed-keys": "查找未建索引的鍵",
+      "stackedit-paste-table": "貼上表格",
+      "stackedit-check-anchors": "檢查錨點",
+      "mermaid-rename-node": "預覽重命名",
+      "mermaid-number-edges": "為邊編號",
+      "plannotator-check-overlaps": "檢查重疊",
+      "plannotator-check-anchors": "檢查錨點",
+      "open-webui-compare-answers": "比較回答",
+      "open-webui-collect-code": "收集程式碼",
+      "svgedit-select-matching-paint": "選擇相同填色",
+      "svgedit-merge-shades": "合併相近色",
+      "graphviz-trace-branch": "追蹤分支",
+      "graphviz-shortest-route": "最短路徑",
+      "jsoncrack-create-patch": "創建補丁",
+      "jsoncrack-find-outliers": "查找異常項",
+      "dbeaver-compare-results": "比較結果",
+      "figcraft-check-tap-zones": "檢查點按區域",
+      "openpencil-preview-breakpoints": "預覽斷點",
+      "openslide-speaker-teleprompter": "演講提詞器",
+      "hyperframes-zoom-clicks": "點選縮放",
+      "pdfcraft-interleave-scans": "交錯合併掃描件",
+      "pdfcraft-split-spreads": "拆分跨頁",
+      "jspaint-mirror-brush": "鏡像畫筆",
+      "jspaint-tile-preview": "平鋪預覽",
+      "deckcraft-estimate-pacing": "估算講解時間",
+      "deckcraft-flag-overflow": "標記溢出",
+      "wordcraft-find-repeats": "查找重復段落",
+      "wordcraft-check-acronyms": "檢查縮寫",
+      "designcraft-size-cover": "計算封面尺寸",
+      "designcraft-weigh-copies": "估算印刷重量",
+      "cadcraft-total-paths": "匯總路徑長度",
+      "cadcraft-group-circles": "分組圓形",
+      "filmcraft-copy-chapters": "複製章節",
+      "filmcraft-zoom-clicks": "點選縮放",
+      "soundcraft-select-alternates": "隔一個音符選擇一次",
+      "soundcraft-strum-chords": "和弦掃弦",
+      "materialcraft-find-dead-ends": "查找斷路",
+      "materialcraft-trace-impact": "追蹤影響",
+      "effectcraft-find-gaps": "查找空缺",
+      "effectcraft-find-busy-frames": "查找重疊高峰",
+      "notecraft-show-backlinks": "顯示反向連結",
+      "notecraft-find-broken-links": "查找失效連結",
+      "mailcraft-split-inbox": "分欄收件箱",
+      "mailcraft-check-audience": "檢查收件人",
+      "vectorcraft-compare-gaps": "比較間距",
+      "vectorcraft-flag-fractional-edges": "標記小數像素邊緣",
+      "lightcraft-focus-peaking": "對焦峰值",
+      "lightcraft-blink-compare": "閃爍對比",
+      "solidcraft-check-bed-fit": "檢查列印平台",
+      "solidcraft-compare-blanks": "比較毛坯",
+      "texturecraft-check-seams": "檢查接縫",
+      "texturecraft-budget-maps": "貼圖記憶體預算",
+      "photocraft-check-fringes": "檢查雜邊",
+      "posthog-rotate-dashboards": "輪播儀錶盤",
+      "opendesign-comments": "設計反饋",
+      "opendesign-check-tap-targets": "檢查點按區域",
+      "presenton-comments": "簡報反饋",
+      "presenton-flag-overflow": "標記溢出",
+      "pireel-import-captions": "匯入字幕",
+      "pireel-correct-all": "查找和替換",
+      "musescore-find-parallels": "查找平行五八度",
+      "musescore-check-page-turns": "檢查翻頁位置",
+      "audacity-detect-plosives": "檢測爆破音",
+      "audacity-tame-sibilance": "抑制齒音",
+    },
     modSummaries: {
+      "drawdb-copy-join": "複製兩個表之間最短的 SQL JOIN。",
+      "drawdb-find-unindexed-keys": "查找沒有匹配索引的外鍵。",
+      "stackedit-paste-table":
+        "將電子錶格中的單元格區域貼上到編輯器中，生成 Markdown 表格。",
+      "stackedit-check-anchors":
+        "在預覽中右鍵點選標題連結，查找失效連結並跳轉到對應的 Markdown 程式碼。",
+      "mermaid-rename-node": "重命名節點 ID 前，查看所有受影響的行。",
+      "mermaid-number-edges": "查看 linkStyle 編號，並從邊跳轉到對應程式碼。",
+      "plannotator-check-overlaps":
+        "發送反饋前，在涉及相同文字的修改之間跳轉。",
+      "plannotator-check-anchors": "從無效連結直接跳到它在 Markdown 中的位置。",
+      "open-webui-compare-answers":
+        "查看同一問題的兩個回答中哪些詞或行發生了變化。",
+      "open-webui-collect-code":
+        "將回答中的所有程式碼塊按順序下載為一個 Markdown 檔案。",
+      "svgedit-select-matching-paint":
+        "選中具有相同純色填充或描邊的未鎖定可見圖形，不觸及漸變或繼承樣式。",
+      "svgedit-merge-shades":
+        "從調色板預覽近似純色填充，並在一次撤銷步驟中合併。",
+      "graphviz-trace-branch":
+        "右鍵點選任意已渲染節點即可調暗不可達節點，無需改寫 DOT 源碼。按 Escape 鍵清除。",
+      "graphviz-shortest-route":
+        "右鍵點選起始節點並選擇目標節點，即可醒目標示兩者間最少的有向邊路徑。按 Escape 鍵清除。",
+      "jsoncrack-create-patch":
+        "打開 Tools，針對貼上的 JSON 生成並匯出 RFC 6902 JSON Patch 編輯列表。",
+      "jsoncrack-find-outliers":
+        "右鍵點選陣列即可跳轉到缺少鍵或值類型不一致的物件。按 Escape 鍵清除。",
+      "dbeaver-compare-results":
+        "找出兩個已打開的 SQL 結果中新增、刪除和更改的單元格。",
+      "figcraft-check-tap-zones": "在 Dev Mode 中檢查點選目標尺寸和熱區重疊。",
+      "openpencil-preview-breakpoints":
+        "以手機、平板和桌面寬度查看同一結賬頁面，提前發現因換行而移出螢幕的按鈕。",
+      "openslide-speaker-teleprompter":
+        "閱讀自動滾動的演講者備注，同時查看下一張投影片和已用時間。",
+      "hyperframes-zoom-clicks": "使用錄屏的點選日誌放大被點選的控件。",
+      "pdfcraft-interleave-scans":
+        "將一疊正面掃描頁和一疊倒序背面掃描頁合併為一份頁序正確的 PDF。",
+      "pdfcraft-split-spreads":
+        "將每張圖像包含兩頁書頁的掃描件按閱讀順序拆分為可單獨閱讀的單頁。",
+      "jspaint-mirror-brush": "通過水平或垂直鏡像畫筆，一筆畫出對稱圖形。",
+      "jspaint-tile-preview":
+        "在繪制中心圖塊的同時，在實時 3x3 網格中預覽無縫圖案。",
+      "deckcraft-estimate-pacing":
+        "找出朗讀演講者備注所需時間超過設定時長的投影片。",
+      "deckcraft-flag-overflow": "跳轉到自動調整後文字仍超出邊框的文字框。",
+      "wordcraft-find-repeats": "在文檔中內容相同的段落之間跳轉。",
+      "wordcraft-check-acronyms": "找出在寫明全稱之前就已使用的縮寫。",
+      "designcraft-size-cover":
+        "計算膠裝書的書脊寬度、折線位置和完整封面尺寸。",
+      "designcraft-weigh-copies": "估算單本或整批印刷品的紙張重量。",
+      "cadcraft-total-paths": "按圖層匯總路徑長度，複製總數用於估算切割成本。",
+      "cadcraft-group-circles": "比較圓的直徑，並按圖層複製圓心坐標。",
+      "filmcraft-copy-chapters":
+        "將時間線標記預覽為 YouTube 章節並複製時間戳。",
+      "filmcraft-zoom-clicks":
+        "將錄制的點選轉換為影片片段上可編輯的縮放關鍵幀。",
+      "soundcraft-select-alternates":
+        "按音高選中每隔一次的 MIDI 音符，以便調整力度。",
+      "soundcraft-strum-chords":
+        "一次性將 MIDI 和弦的音符從低到高或從高到低依次錯開。",
+      "materialcraft-find-dead-ends": "跳轉到未連接任何材質輸出的分支。",
+      "materialcraft-trace-impact":
+        "查看從所選節點到受其影響的各個輸出的最短路徑。",
+      "effectcraft-find-gaps": "跳轉到工作區內沒有啓用任何視覺圖層的幀。",
+      "effectcraft-find-busy-frames":
+        "跳轉到可見圖層最多的區間，查看哪些圖層相互重疊。",
+      "notecraft-show-backlinks":
+        "打開筆記本中其他頁面里連結到當前頁面的引用段落。",
+      "notecraft-find-broken-links":
+        "從搜索中掃描筆記本並列出無法解析的本地連結目標，且不創建新頁面。",
+      "mailcraft-split-inbox":
+        "在收件箱中將郵件列表和自動通知與直接對話清晰分開。",
+      "mailcraft-check-audience":
+        "在全部回復時醒目標示顯示自上次回復以來新增的收件人，並同時呈現外部和仿冒地址檢查結果。",
+      "vectorcraft-compare-gaps":
+        "直接在畫布上標出一排選中形狀中那一處不均勻的間距。",
+      "vectorcraft-flag-fractional-edges":
+        "匯出前，按你的匯出比例列出邊緣落在整像素之間的形狀。",
+      "lightcraft-focus-peaking": "醒目標示清晰的邊緣，檢查對焦效果。",
+      "lightcraft-blink-compare":
+        "在完全相同的平移和縮放下來回切換兩張照片，讓細微的對焦和曝光差異一目瞭然。",
+      "solidcraft-check-bed-fit":
+        "按六個軸向檢查實體與列印機成型空間和邊緣餘量的匹配情況。",
+      "solidcraft-compare-blanks":
+        "按實體比較矩形方料與圓棒毛坯的餘量、去除體積與材料利用率。",
+      "texturecraft-check-seams":
+        "將合成通道的對邊與鄰近像素梯度對比，並標出最明顯的平鋪接縫。",
+      "texturecraft-budget-maps":
+        "按貼圖集和通道估算含多級漸遠紋理的顯存佔用，並對比全分辨率與半分辨率格式。",
+      "photocraft-check-fringes": "在選擇並遮住中識別淺色和深色底色光暈雜邊。",
+      "posthog-rotate-dashboards":
+        "在團隊共用的一塊螢幕上全屏輪播產品、收入和可靠性儀錶盤。",
+      "opendesign-comments": "在 OpenDesign 評論中提及 @Claude。",
+      "opendesign-check-tap-targets": "在當前預覽尺寸下查找過小的按鈕和連結。",
+      "presenton-comments": "讓 @Claude 優化單頁投影片。",
+      "presenton-flag-overflow": "跳轉到文字被裁切的投影片。",
+      "pireel-import-captions": "將 SRT 檔案匯入時間線，生成可編輯的字幕。",
+      "pireel-correct-all": "批量更正字幕中的名稱或短語，保留原有時間。",
+      "musescore-find-parallels":
+        "使用原生選中狀態逐步定位兩個聲部之間的平行五度與平行八度。",
+      "musescore-check-page-turns": "跳轉到休止時間不足以翻頁的分譜分頁處。",
+      "audacity-detect-plosives":
+        "為語音錄音中的爆破音和砰聲添加標記，方便逐個修復。",
+      "audacity-tame-sibilance": "柔化語音錄音中刺耳的 S 和 SH 聲。",
+
       "excalidraw-code-window":
         "為 Excalidraw 草圖中的程式碼片段加上語法醒目提示。",
       "super-productivity-focus3":
@@ -413,6 +613,10 @@ const messages = {
     cornersMod: "減少按鈕和輸入欄的圓角。",
     scrollMod: "讓捲軸更容易拖曳。",
     summaries: {
+      opendesign: "直接在原型上標註意見。",
+      pireel: "在 Mac 上編輯影片和字幕。",
+      presenton: "建立及編輯簡報。",
+
       audacity: "離線錄製及編輯多軌音訊。",
       "chrome-devtools": "在 Chromium 中檢查本機網頁。",
       codeedit: "使用 Swift 原生編輯器編輯專案。",

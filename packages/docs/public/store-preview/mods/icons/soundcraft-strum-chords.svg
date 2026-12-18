@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="soundcraft-strum-chords" x1="12" y1="2" x2="52" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EF7852"/>
+      <stop offset="1" stop-color="#B0274E"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="url(#soundcraft-strum-chords)"/>
+  <rect x="31" y="14" width="21" height="9" rx="3" fill="#FFF"/>
+  <rect x="22" y="28" width="30" height="9" rx="3" fill="#FFF"/>
+  <rect x="12" y="42" width="40" height="9" rx="3" fill="#FFF"/>
+</svg>

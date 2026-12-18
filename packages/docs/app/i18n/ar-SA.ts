@@ -333,7 +333,228 @@ const arSA = {
         link: "لماذا يطلب مستخدمو Excalidraw إظهار الشبكة في الصور المصدّرة",
       },
     },
+    listing: {
+      opendesign: {
+        overview:
+          "راجع نموذجاً أولياً في نسخة محلية من OpenDesign واترك أسئلتك على عناصر محددة.",
+        features: {
+          "0": "فحص الشفرة",
+          "1": "تثبيت التعليقات على العناصر",
+          "2": "تصفّح قوالب التصميم",
+        },
+      },
+      pireel: {
+        overview:
+          "قص المقاطع ورتّبها على الخط الزمني ونسّق الترجمة ثم صدّر ملف MP4. لا يتوفر الذكاء الاصطناعي السحابي أو النسخ الصوتي في هذا الإصدار.",
+        features: {
+          "0": "استيراد مقاطع فيديو",
+          "1": "تنسيق الترجمة",
+          "2": "تصدير ملف MP4",
+        },
+      },
+      presenton: {
+        overview:
+          "أنشئ الشرائح يدوياً أو استخدم نموذجاً تضبطه بنفسك في هذه النسخة المحلية من Presenton.",
+        features: {
+          "0": "تحرير نص الشريحة",
+          "1": "تغيير التخطيطات",
+          "2": "مراجعة المخطط",
+        },
+      },
+    },
+    modNames: {
+      "drawdb-copy-join": "نسخ الربط",
+      "drawdb-find-unindexed-keys": "العثور على مفاتيح بلا فهرس",
+      "stackedit-paste-table": "لصق جدول",
+      "stackedit-check-anchors": "فحص روابط العناوين",
+      "mermaid-rename-node": "معاينة إعادة التسمية",
+      "mermaid-number-edges": "ترقيم الحواف",
+      "plannotator-check-overlaps": "فحص التداخلات",
+      "plannotator-check-anchors": "فحص روابط العناوين",
+      "open-webui-compare-answers": "مقارنة الإجابات",
+      "open-webui-collect-code": "تجميع الشفرة",
+      "svgedit-select-matching-paint": "تحديد الألوان المطابقة",
+      "svgedit-merge-shades": "دمج الدرجات",
+      "graphviz-trace-branch": "تتبّع فرع",
+      "graphviz-shortest-route": "أقصر مسار",
+      "jsoncrack-create-patch": "إنشاء رقعة",
+      "jsoncrack-find-outliers": "كشف القيم الشاذة",
+      "dbeaver-compare-results": "مقارنة النتائج",
+      "figcraft-check-tap-zones": "فحص مناطق اللمس",
+      "openpencil-preview-breakpoints": "معاينة نقاط التوقف",
+      "openslide-speaker-teleprompter": "ملقّن المتحدث",
+      "hyperframes-zoom-clicks": "تكبير مواضع النقر",
+      "pdfcraft-interleave-scans": "دمج المسح بالتناوب",
+      "pdfcraft-split-spreads": "فصل الصفحات المتقابلة",
+      "jspaint-mirror-brush": "فرشاة متناظرة",
+      "jspaint-tile-preview": "معاينة البلاطات",
+      "deckcraft-estimate-pacing": "تقدير مدة العرض",
+      "deckcraft-flag-overflow": "تمييز النص المتجاوز",
+      "wordcraft-find-repeats": "العثور على التكرارات",
+      "wordcraft-check-acronyms": "فحص الاختصارات",
+      "designcraft-size-cover": "حساب مقاس الغلاف",
+      "designcraft-weigh-copies": "تقدير وزن النسخ",
+      "cadcraft-total-paths": "إجمالي أطوال المسارات",
+      "cadcraft-group-circles": "تجميع الدوائر",
+      "filmcraft-copy-chapters": "نسخ الفصول",
+      "filmcraft-zoom-clicks": "تكبير مواضع النقر",
+      "soundcraft-select-alternates": "تحديد بالتناوب",
+      "soundcraft-strum-chords": "عزف التآلفات بالتتابع",
+      "materialcraft-find-dead-ends": "العثور على الفروع المسدودة",
+      "materialcraft-trace-impact": "تتبّع التأثير",
+      "effectcraft-find-gaps": "العثور على الفجوات",
+      "effectcraft-find-busy-frames": "العثور على الإطارات المزدحمة",
+      "notecraft-show-backlinks": "عرض الروابط الواردة",
+      "notecraft-find-broken-links": "العثور على الروابط المعطّلة",
+      "mailcraft-split-inbox": "تقسيم الوارد",
+      "mailcraft-check-audience": "مراجعة المستلمين",
+      "vectorcraft-compare-gaps": "مقارنة المسافات",
+      "vectorcraft-flag-fractional-edges": "تمييز حواف أجزاء البكسل",
+      "lightcraft-focus-peaking": "إبراز مواضع التركيز",
+      "lightcraft-blink-compare": "مقارنة بالتبديل",
+      "solidcraft-check-bed-fit": "فحص ملاءمة منصة الطباعة",
+      "solidcraft-compare-blanks": "مقارنة الخامات",
+      "texturecraft-check-seams": "فحص الفواصل",
+      "texturecraft-budget-maps": "تقدير ذاكرة الخرائط",
+      "photocraft-check-fringes": "فحص الهالات",
+      "posthog-rotate-dashboards": "تدوير لوحات المعلومات",
+      "opendesign-comments": "ملاحظات التصميم",
+      "opendesign-check-tap-targets": "فحص أهداف اللمس",
+      "presenton-comments": "ملاحظات العرض",
+      "presenton-flag-overflow": "تمييز النص المتجاوز",
+      "pireel-import-captions": "استيراد الترجمة",
+      "pireel-correct-all": "البحث والاستبدال",
+      "musescore-find-parallels": "العثور على التوازيات",
+      "musescore-check-page-turns": "فحص تقليب الصفحات",
+      "audacity-detect-plosives": "كشف الأصوات الانفجارية",
+      "audacity-tame-sibilance": "تخفيف الصفير",
+    },
     modSummaries: {
+      "drawdb-copy-join": "انسخ أقصر عبارة ربط SQL بين جدولين.",
+      "drawdb-find-unindexed-keys":
+        "اعثر على المفاتيح الخارجية التي ليس لها فهرس مطابق.",
+      "stackedit-paste-table":
+        "الصق نطاق خلايا من جدول بيانات في المحرر لإنشاء جدول Markdown.",
+      "stackedit-check-anchors":
+        "انقر بزر الفأرة الأيمن على رابط عنوان في المعاينة للعثور على الروابط المعطلة والانتقال إلى موضعها في Markdown.",
+      "mermaid-rename-node": "اطّلع على كل الأسطر المتأثرة قبل تغيير معرّف عقدة.",
+      "mermaid-number-edges":
+        "اعرض أرقام linkStyle وانتقل من الحافة إلى شفرتها.",
+      "plannotator-check-overlaps":
+        "تنقّل بين التعديلات التي تمس الكلمات نفسها قبل إرسال ملاحظاتك.",
+      "plannotator-check-anchors":
+        "انتقل من الرابط المعطّل إلى موضعه في Markdown.",
+      "open-webui-compare-answers":
+        "اعرف الكلمات أو الأسطر التي تغيّرت بين ردّين على الطلب نفسه.",
+      "open-webui-collect-code":
+        "نزّل كل كتل الشفرة في الرد بالترتيب في ملف Markdown واحد.",
+      "svgedit-select-matching-paint":
+        "حدّد الأشكال الظاهرة غير المقفلة ذات لون التعبئة أو الحد نفسه دون تغيير التدرجات أو الأنماط الموروثة.",
+      "svgedit-merge-shades":
+        "عاين ألوان التعبئة المتشابهة في اللوحة وادمجها مع إمكانية التراجع بخطوة واحدة.",
+      "graphviz-trace-branch":
+        "انقر بزر الفأرة الأيمن على عقدة لتعتيم العقد التي لا يمكن الوصول إليها دون تعديل مصدر DOT. اضغط Escape لإلغاء التمييز.",
+      "graphviz-shortest-route":
+        "انقر بزر الفأرة الأيمن على عقدة البداية واختر الوجهة لتمييز المسار بأقل عدد من الحواف الموجّهة. اضغط Escape للإلغاء.",
+      "jsoncrack-create-patch":
+        "افتح الأدوات لإنشاء قائمة تعديلات JSON Patch وفق معيار RFC 6902 وتصديرها بالمقارنة مع JSON الملصق.",
+      "jsoncrack-find-outliers":
+        "انقر بزر الفأرة الأيمن على مصفوفة للانتقال إلى الكائنات ذات المفاتيح الناقصة أو أنواع القيم غير المتسقة. اضغط Escape للإلغاء.",
+      "dbeaver-compare-results":
+        "اعثر على الخلايا المضافة والمحذوفة والمعدّلة بين نتيجتي SQL مفتوحتين.",
+      "figcraft-check-tap-zones":
+        "افحص أحجام مناطق اللمس وتداخلها في وضع المطوّر.",
+      "openpencil-preview-breakpoints":
+        "اعرض صفحة الدفع نفسها بعرض الهاتف والجهاز اللوحي والحاسوب لاكتشاف الأزرار التي قد تخرج عن الشاشة.",
+      "openslide-speaker-teleprompter":
+        "اقرأ الملاحظات المتحركة مع إبقاء الشريحة التالية والوقت المنقضي ظاهرين.",
+      "hyperframes-zoom-clicks":
+        "استخدم سجل النقرات في التسجيل لتكبير عناصر التحكم عند النقر عليها.",
+      "pdfcraft-interleave-scans":
+        "اجمع صور أوجه الصفحات وظهورها الممسوحة بترتيب عكسي في ملف PDF واحد بالترتيب الصحيح.",
+      "pdfcraft-split-spreads":
+        "قسّم كل صورة تضم صفحتين من كتاب ممسوح إلى صفحتين منفصلتين بالترتيب.",
+      "jspaint-mirror-brush":
+        "ارسم أشكالاً متناظرة بضربة واحدة بعكس الفرشاة أفقياً أو عمودياً.",
+      "jspaint-tile-preview":
+        "عاين نمطاً متصلاً في شبكة مباشرة 3×3 أثناء الرسم على البلاطة الوسطى.",
+      "deckcraft-estimate-pacing":
+        "حدّد الشرائح التي تستغرق قراءة ملاحظاتها وقتاً أطول من المدة التي عيّنتها.",
+      "deckcraft-flag-overflow":
+        "انتقل إلى مربعات النص التي يتجاوز محتواها حدودها حتى بعد الضبط التلقائي.",
+      "wordcraft-find-repeats":
+        "تنقّل بين النسخ المكررة من الفقرة نفسها في المستند.",
+      "wordcraft-check-acronyms":
+        "اعثر على الاختصارات المستخدمة قبل ذكر أسمائها الكاملة.",
+      "designcraft-size-cover":
+        "احسب عرض الكعب والطيات والحجم الكامل لغلاف كتاب مجلّد بالغراء.",
+      "designcraft-weigh-copies":
+        "قدّر وزن الورق لنسخة واحدة أو لكامل الكمية المطبوعة.",
+      "cadcraft-total-paths":
+        "اجمع أطوال المسارات حسب الطبقة وانسخ المجاميع لتقدير تكلفة القص.",
+      "cadcraft-group-circles":
+        "قارن أقطار الدوائر وانسخ إحداثيات مراكزها حسب الطبقة.",
+      "filmcraft-copy-chapters":
+        "عاين علامات الخط الزمني كفصول على YouTube وانسخ التوقيتات.",
+      "filmcraft-zoom-clicks":
+        "حوّل النقرات المسجّلة إلى إطارات مفتاحية قابلة للتعديل لتكبير الفيديو.",
+      "soundcraft-select-alternates":
+        "حدّد ضربة من كل ضربتين لكل نغمة MIDI لتعديل شدتها.",
+      "soundcraft-strum-chords":
+        "باعد بين نغمات تآلف MIDI من المنخفض إلى المرتفع أو العكس بتعديل واحد.",
+      "materialcraft-find-dead-ends":
+        "انتقل إلى الفروع التي لا تصل إلى أي مخرج للمادة.",
+      "materialcraft-trace-impact":
+        "اعرض أقصر مسار من العقدة المحددة إلى كل مخرج تؤثر فيه.",
+      "effectcraft-find-gaps":
+        "انتقل إلى الإطارات التي لا تحتوي على طبقة مرئية مفعّلة في مساحة العمل.",
+      "effectcraft-find-busy-frames":
+        "انتقل إلى أكثر المقاطع ازدحاماً واعرف أي الطبقات المرئية تتداخل.",
+      "notecraft-show-backlinks":
+        "افتح الفقرات التي تشير إلى الصفحة الحالية من صفحات أخرى في دفاتر ملاحظاتك.",
+      "notecraft-find-broken-links":
+        "افحص دفاترك من البحث واعرض وجهات الروابط المحلية المفقودة دون إنشاء صفحات جديدة.",
+      "mailcraft-split-inbox":
+        "افصل القوائم البريدية والإشعارات التلقائية عن المحادثات المباشرة في صندوق الوارد.",
+      "mailcraft-check-audience":
+        "عند الرد على الجميع، ميّز المستلمين المضافين منذ الرد السابق وتحقّق من العناوين الخارجية والمتشابهة.",
+      "vectorcraft-compare-gaps":
+        "ميّز المسافة غير المتساوية في صف من الأشكال المحدّدة على اللوحة مباشرة.",
+      "vectorcraft-flag-fractional-edges":
+        "اعرض قبل التصدير الأشكال التي تقع حوافها بين حدود البكسلات عند مقياس التصدير.",
+      "lightcraft-focus-peaking": "ميّز الحواف الحادة للتحقق من التركيز البؤري.",
+      "lightcraft-blink-compare":
+        "بدّل بين صورتين بنفس الموضع والتكبير لملاحظة الفروق الدقيقة في التركيز والتعريض.",
+      "solidcraft-check-bed-fit":
+        "اختبر المجسّم في الاتجاهات الستة وفق حجم الطباعة والمسافة المطلوبة عن الحواف.",
+      "solidcraft-compare-blanks":
+        "قارن بين الكتل المستطيلة والقضبان المستديرة من حيث السماح والحجم المزال والمردود لكل مجسّم.",
+      "texturecraft-check-seams":
+        "قارن الحواف المتقابلة للقناة المركّبة بالتدرجات المجاورة وميّز أوضح الفواصل عند التكرار.",
+      "texturecraft-budget-maps":
+        "قدّر الذاكرة لكل مجموعة وقناة مع مستويات التفاصيل، وقارن بين الدقة الكاملة ونصف الدقة.",
+      "photocraft-check-fringes":
+        "اكتشف الهالات البيضاء والداكنة حول الحواف في أداة التحديد والقناع.",
+      "posthog-rotate-dashboards":
+        "اعرض لوحات المنتج والإيرادات والموثوقية بالتناوب على شاشة واحدة للفريق بملء الشاشة.",
+      "opendesign-comments": "اذكر @Claude في تعليق على OpenDesign.",
+      "opendesign-check-tap-targets":
+        "اعثر على الأزرار والروابط الصغيرة بحجم المعاينة الحالي.",
+      "presenton-comments": "اطلب من @Claude تحسين شريحة.",
+      "presenton-flag-overflow": "انتقل إلى الشرائح التي تحتوي على نص مقطوع.",
+      "pireel-import-captions":
+        "أضف ملف SRT إلى الخط الزمني كنصوص ترجمة قابلة للتحرير.",
+      "pireel-correct-all":
+        "صحّح اسماً أو عبارة في كل نصوص الترجمة دون تغيير توقيتها.",
+      "musescore-find-parallels":
+        "تنقّل بين الخامسات والأوكتافات المتوازية في جزأين باستخدام أداة التحديد المدمجة.",
+      "musescore-check-page-turns":
+        "انتقل إلى فواصل صفحات الأجزاء التي لا تتيح سكتة كافية لتقليب الصفحة.",
+      "audacity-detect-plosives":
+        "ضع علامات على الفرقعات والضربات في التسجيل الصوتي لتصحيح كل واحدة على حدة.",
+      "audacity-tame-sibilance":
+        "لطّف أصوات السين والشين الحادة في التسجيل الصوتي.",
+
       "excalidraw-code-window":
         "أضف تمييزًا لصياغة مقاطع التعليمات البرمجية في رسم Excalidraw.",
       "super-productivity-focus3":
@@ -441,6 +662,10 @@ const arSA = {
     cornersMod: "اجعل زوايا الأزرار والحقول أكثر حدة.",
     scrollMod: "اسحب أشرطة التمرير بسهولة أكبر.",
     summaries: {
+      opendesign: "ثبّت الملاحظات على النموذج الأولي.",
+      pireel: "حرّر الفيديو والترجمة على جهاز Mac.",
+      presenton: "أنشئ عروضاً تقديمية وحرّرها.",
+
       audacity: "سجّل مسارات صوتية متعددة وحررها دون اتصال.",
       "chrome-devtools": "افحص صفحات الويب المحلية في Chromium.",
       codeedit: "حرر المشاريع في محرر أصلي مكتوب بلغة Swift.",

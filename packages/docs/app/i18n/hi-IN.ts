@@ -327,7 +327,223 @@ const hiIN = {
         link: "Excalidraw के उपयोगकर्ता निर्यात में ग्रिड क्यों चाहते हैं",
       },
     },
+    listing: {
+      opendesign: {
+        overview:
+          "OpenDesign के स्थानीय संस्करण में प्रोटोटाइप की समीक्षा करें और अलग-अलग हिस्सों पर सवाल छोड़ें।",
+        features: {
+          "0": "कोड जाँचें",
+          "1": "हिस्सों पर टिप्पणियाँ पिन करें",
+          "2": "डिज़ाइन टेम्पलेट देखें",
+        },
+      },
+      pireel: {
+        overview:
+          "टाइमलाइन पर क्लिप काटें और क्रम में लगाएँ, कैप्शन की शैली बदलें और MP4 निर्यात करें। इस संस्करण में क्लाउड एआई और ट्रांसक्रिप्शन उपलब्ध नहीं हैं।",
+        features: {
+          "0": "वीडियो क्लिप आयात करें",
+          "1": "कैप्शन की शैली बदलें",
+          "2": "MP4 निर्यात करें",
+        },
+      },
+      presenton: {
+        overview:
+          "Presenton के इस स्थानीय संस्करण में स्लाइड खुद बनाएँ या अपनी पसंद का मॉडल कॉन्फ़िगर करके इस्तेमाल करें।",
+        features: {
+          "0": "स्लाइड का टेक्स्ट बदलें",
+          "1": "लेआउट बदलें",
+          "2": "रूपरेखा जाँचें",
+        },
+      },
+    },
+    modNames: {
+      "drawdb-copy-join": "जॉइन कॉपी करें",
+      "drawdb-find-unindexed-keys": "बिना इंडेक्स की कुंजियाँ खोजें",
+      "stackedit-paste-table": "तालिका चिपकाएँ",
+      "stackedit-check-anchors": "एंकर जाँचें",
+      "mermaid-rename-node": "नया नाम पहले देखें",
+      "mermaid-number-edges": "किनारों को नंबर दें",
+      "plannotator-check-overlaps": "ओवरलैप जाँचें",
+      "plannotator-check-anchors": "एंकर जाँचें",
+      "open-webui-compare-answers": "जवाबों की तुलना करें",
+      "open-webui-collect-code": "कोड इकट्ठा करें",
+      "svgedit-select-matching-paint": "एक जैसा रंग चुनें",
+      "svgedit-merge-shades": "मिलते रंग मिलाएँ",
+      "graphviz-trace-branch": "शाखा ट्रेस करें",
+      "graphviz-shortest-route": "सबसे छोटा रास्ता",
+      "jsoncrack-create-patch": "पैच बनाएँ",
+      "jsoncrack-find-outliers": "असामान्य मान खोजें",
+      "dbeaver-compare-results": "नतीजों की तुलना करें",
+      "figcraft-check-tap-zones": "टैप क्षेत्र जाँचें",
+      "openpencil-preview-breakpoints": "ब्रेकपॉइंट देखें",
+      "openslide-speaker-teleprompter": "वक्ता का टेलीप्रॉम्प्टर",
+      "hyperframes-zoom-clicks": "क्लिक पर ज़ूम करें",
+      "pdfcraft-interleave-scans": "स्कैन बारी-बारी से जोड़ें",
+      "pdfcraft-split-spreads": "दो पन्ने अलग करें",
+      "jspaint-mirror-brush": "मिरर ब्रश",
+      "jspaint-tile-preview": "टाइल का पूर्वावलोकन",
+      "deckcraft-estimate-pacing": "समय का अनुमान लगाएँ",
+      "deckcraft-flag-overflow": "बाहर जाता टेक्स्ट दिखाएँ",
+      "wordcraft-find-repeats": "दोहराव खोजें",
+      "wordcraft-check-acronyms": "संक्षिप्त नाम जाँचें",
+      "designcraft-size-cover": "कवर का आकार निकालें",
+      "designcraft-weigh-copies": "प्रतियों का वज़न निकालें",
+      "cadcraft-total-paths": "पथों का योग",
+      "cadcraft-group-circles": "वृत्त समूहित करें",
+      "filmcraft-copy-chapters": "अध्याय कॉपी करें",
+      "filmcraft-zoom-clicks": "क्लिक पर ज़ूम करें",
+      "soundcraft-select-alternates": "एक छोड़कर चुनें",
+      "soundcraft-strum-chords": "कॉर्ड झंकारें",
+      "materialcraft-find-dead-ends": "बंद शाखाएँ खोजें",
+      "materialcraft-trace-impact": "असर ट्रेस करें",
+      "effectcraft-find-gaps": "खाली फ़्रेम खोजें",
+      "effectcraft-find-busy-frames": "व्यस्त फ़्रेम खोजें",
+      "notecraft-show-backlinks": "बैकलिंक दिखाएँ",
+      "notecraft-find-broken-links": "टूटे लिंक खोजें",
+      "mailcraft-split-inbox": "इनबॉक्स बाँटें",
+      "mailcraft-check-audience": "प्राप्तकर्ता जाँचें",
+      "vectorcraft-compare-gaps": "अंतर की तुलना करें",
+      "vectorcraft-flag-fractional-edges": "अधूरे पिक्सेल चिह्नित करें",
+      "lightcraft-focus-peaking": "फ़ोकस उभारें",
+      "lightcraft-blink-compare": "तेज़ तुलना",
+      "solidcraft-check-bed-fit": "प्रिंट बेड जाँचें",
+      "solidcraft-compare-blanks": "कच्चे टुकड़े तुलना करें",
+      "texturecraft-check-seams": "जोड़ जाँचें",
+      "texturecraft-budget-maps": "मैप की मेमोरी आँकें",
+      "photocraft-check-fringes": "किनारों का घेरा जाँचें",
+      "posthog-rotate-dashboards": "डैशबोर्ड बदलें",
+      "opendesign-comments": "डिज़ाइन पर सुझाव",
+      "opendesign-check-tap-targets": "टैप लक्ष्य जाँचें",
+      "presenton-comments": "प्रस्तुति पर सुझाव",
+      "presenton-flag-overflow": "बाहर जाता टेक्स्ट दिखाएँ",
+      "pireel-import-captions": "कैप्शन आयात करें",
+      "pireel-correct-all": "खोजें और बदलें",
+      "musescore-find-parallels": "समांतर सुर खोजें",
+      "musescore-check-page-turns": "पन्ने पलटने का समय जाँचें",
+      "audacity-detect-plosives": "विस्फोटक ध्वनियाँ खोजें",
+      "audacity-tame-sibilance": "तीखी ध्वनियाँ घटाएँ",
+    },
     modSummaries: {
+      "drawdb-copy-join": "दो तालिकाओं के बीच सबसे छोटा SQL जॉइन कॉपी करें।",
+      "drawdb-find-unindexed-keys":
+        "ऐसी फ़ॉरेन कुंजियाँ खोजें जिनका कोई मेल खाता इंडेक्स नहीं है।",
+      "stackedit-paste-table":
+        "Markdown तालिका बनाने के लिए स्प्रेडशीट की सेल संपादक में चिपकाएँ।",
+      "stackedit-check-anchors":
+        "पूर्वावलोकन में किसी शीर्षक के लिंक पर राइट-क्लिक करके टूटे लिंक खोजें और उनके Markdown पर जाएँ।",
+      "mermaid-rename-node": "नोड आईडी बदलने से पहले हर प्रभावित पंक्ति देखें।",
+      "mermaid-number-edges": "linkStyle नंबर देखें और किनारे से सीधे उसके कोड पर जाएँ।",
+      "plannotator-check-overlaps":
+        "प्रतिक्रिया भेजने से पहले एक ही शब्द को प्रभावित करने वाले संपादनों के बीच जाएँ।",
+      "plannotator-check-anchors": "टूटे लिंक से सीधे Markdown में उसकी जगह पर जाएँ।",
+      "open-webui-compare-answers":
+        "एक ही सवाल के दो जवाबों में बदले हुए शब्द या पंक्तियाँ देखें।",
+      "open-webui-collect-code":
+        "जवाब के सभी कोड ब्लॉक उसी क्रम में एक Markdown फ़ाइल में डाउनलोड करें।",
+      "svgedit-select-matching-paint":
+        "एक ही ठोस रंग या स्ट्रोक वाली खुली, दिखाई देने वाली आकृतियाँ चुनें। ग्रेडिएंट और विरासत में मिली शैलियाँ नहीं बदलेंगी।",
+      "svgedit-merge-shades":
+        "पैलेट में लगभग एक जैसे ठोस रंग देखकर उन्हें मिलाएँ। एक बार में बदलाव वापस लें।",
+      "graphviz-trace-branch":
+        "DOT कोड बदले बिना, किसी नोड पर राइट-क्लिक करके उससे न पहुँच सकने वाले नोड हल्के करें। हटाने के लिए Escape दबाएँ।",
+      "graphviz-shortest-route":
+        "शुरुआती नोड पर राइट-क्लिक करें और गंतव्य चुनकर सबसे कम निर्देशित किनारों वाला रास्ता देखें। हटाने के लिए Escape दबाएँ।",
+      "jsoncrack-create-patch":
+        "टूल खोलकर चिपकाए गए JSON के लिए RFC 6902 JSON Patch बदलावों की सूची बनाएँ और निर्यात करें।",
+      "jsoncrack-find-outliers":
+        "ऐरे पर राइट-क्लिक करके गायब कुंजियों या असंगत मान प्रकारों वाले ऑब्जेक्ट पर जाएँ। हटाने के लिए Escape दबाएँ।",
+      "dbeaver-compare-results":
+        "दो खुले SQL नतीजों में जोड़ी, हटाई और बदली गई सेल खोजें।",
+      "figcraft-check-tap-zones":
+        "डेवलपर मोड में टैप क्षेत्र का आकार और आपसी ओवरलैप जाँचें।",
+      "openpencil-preview-breakpoints":
+        "फ़ोन, टैबलेट और डेस्कटॉप की चौड़ाई पर एक ही चेकआउट देखें और स्क्रीन से बाहर जाते बटन पहचानें।",
+      "openslide-speaker-teleprompter":
+        "अगली स्लाइड और बीता समय देखते हुए स्क्रॉल होते वक्ता नोट्स पढ़ें।",
+      "hyperframes-zoom-clicks":
+        "रिकॉर्डिंग के क्लिक लॉग से क्लिक किए गए कंट्रोल पर ज़ूम करें।",
+      "pdfcraft-interleave-scans":
+        "आगे के पन्नों और उलटे क्रम में स्कैन हुए पीछे के पन्नों को सही क्रम में एक PDF में जोड़ें।",
+      "pdfcraft-split-spreads":
+        "किताब के दो पन्नों वाली हर स्कैन छवि को सही क्रम में अलग-अलग पन्नों में बाँटें।",
+      "jspaint-mirror-brush":
+        "ब्रश का क्षैतिज या लंबवत प्रतिबिंब बनाकर एक स्ट्रोक में सममित आकृतियाँ बनाएँ।",
+      "jspaint-tile-preview":
+        "बीच की टाइल पर चित्र बनाते हुए 3×3 ग्रिड में दोहराता पैटर्न देखें।",
+      "deckcraft-estimate-pacing":
+        "वे स्लाइड खोजें जिनके वक्ता नोट्स पढ़ने में तय समय से ज़्यादा लगता है।",
+      "deckcraft-flag-overflow":
+        "ऑटो-फ़िट के बाद भी किनारों से बाहर जाते टेक्स्ट बॉक्स पर जाएँ।",
+      "wordcraft-find-repeats":
+        "दस्तावेज़ में एक ही अनुच्छेद की अलग-अलग प्रतियों के बीच जाएँ।",
+      "wordcraft-check-acronyms":
+        "ऐसे संक्षिप्त नाम खोजें जो पूरे नाम से पहले इस्तेमाल हुए हैं।",
+      "designcraft-size-cover":
+        "गोंद से बँधी किताब की रीढ़, मोड़ और पूरे कवर का आकार निकालें।",
+      "designcraft-weigh-copies": "एक प्रति या पूरी छपाई के कागज़ का वज़न आँकें।",
+      "cadcraft-total-paths":
+        "हर लेयर पर पथों की लंबाई जोड़ें और कटाई के अनुमान के लिए योग कॉपी करें।",
+      "cadcraft-group-circles":
+        "वृत्तों के व्यास की तुलना करें और लेयर के अनुसार केंद्र के निर्देशांक कॉपी करें।",
+      "filmcraft-copy-chapters":
+        "टाइमलाइन मार्कर को YouTube अध्यायों के रूप में देखें और टाइमस्टैम्प कॉपी करें।",
+      "filmcraft-zoom-clicks":
+        "रिकॉर्ड किए गए क्लिक को वीडियो क्लिप में संपादन योग्य ज़ूम कीफ़्रेम में बदलें।",
+      "soundcraft-select-alternates":
+        "हर MIDI सुर की हर दूसरी बीट चुनकर उसकी वेलोसिटी बदलें।",
+      "soundcraft-strum-chords":
+        "एक ही बार में MIDI कॉर्ड के सुरों को नीचे से ऊपर या ऊपर से नीचे थोड़े अंतर पर बजाएँ।",
+      "materialcraft-find-dead-ends":
+        "उन शाखाओं पर जाएँ जो किसी मटीरियल आउटपुट तक नहीं पहुँचतीं।",
+      "materialcraft-trace-impact":
+        "चुने हुए नोड से हर प्रभावित आउटपुट तक सबसे छोटा रास्ता देखें।",
+      "effectcraft-find-gaps":
+        "कार्य क्षेत्र के उन फ़्रेम पर जाएँ जिनकी कोई विज़ुअल लेयर चालू नहीं है।",
+      "effectcraft-find-busy-frames":
+        "सबसे व्यस्त हिस्सों पर जाकर देखें कि कौन सी दिखाई देने वाली लेयर एक-दूसरे पर आती हैं।",
+      "notecraft-show-backlinks":
+        "नोटबुक के दूसरे पन्नों में वे अनुच्छेद खोलें जो इस पन्ने से जुड़े हैं।",
+      "notecraft-find-broken-links":
+        "खोज से नोटबुक स्कैन करें और नए पन्ने बनाए बिना अनसुलझे स्थानीय लिंक देखें।",
+      "mailcraft-split-inbox":
+        "इनबॉक्स में मेलिंग सूचियों और स्वचालित सूचनाओं को सीधी बातचीत से अलग करें।",
+      "mailcraft-check-audience":
+        "सभी को जवाब देते समय बाहरी और मिलते-जुलते पतों के साथ पिछले जवाब के बाद जोड़े गए प्राप्तकर्ता देखें।",
+      "vectorcraft-compare-gaps":
+        "चुनी हुई आकृतियों की कतार में असमान अंतर सीधे कैनवस पर दिखाएँ।",
+      "vectorcraft-flag-fractional-edges":
+        "निर्यात से पहले उन आकृतियों की सूची देखें जिनके किनारे चुने पैमाने पर पिक्सेल के बीच पड़ते हैं।",
+      "lightcraft-focus-peaking": "फ़ोकस जाँचने के लिए साफ़ किनारों को उभारें।",
+      "lightcraft-blink-compare":
+        "एक ही स्थिति और ज़ूम पर दो तस्वीरों के बीच बदलकर फ़ोकस और एक्सपोज़र के बारीक फ़र्क देखें।",
+      "solidcraft-check-bed-fit":
+        "प्रिंटर की क्षमता और किनारों की दूरी के हिसाब से ठोस मॉडल को छह दिशाओं में जाँचें।",
+      "solidcraft-compare-blanks":
+        "हर ठोस मॉडल के लिए आयताकार और गोल सामग्री, अतिरिक्त माप, हटाई गई मात्रा और उपज की तुलना करें।",
+      "texturecraft-check-seams":
+        "चैनल के विपरीत किनारों की तुलना पास के ग्रेडिएंट से करें और सबसे स्पष्ट जोड़ दिखाएँ।",
+      "texturecraft-budget-maps":
+        "पूरे और आधे रिज़ॉल्यूशन की तुलना करके मिप स्तरों सहित हर सेट और चैनल की मेमोरी आँकें।",
+      "photocraft-check-fringes": "चयन और मास्क में सफ़ेद और गहरे रंग के घेरे पहचानें।",
+      "posthog-rotate-dashboards":
+        "टीम की एक फ़ुलस्क्रीन पर उत्पाद, आय और विश्वसनीयता के डैशबोर्ड बारी-बारी से दिखाएँ।",
+      "opendesign-comments": "OpenDesign की टिप्पणी में @Claude का उल्लेख करें।",
+      "opendesign-check-tap-targets":
+        "मौजूदा पूर्वावलोकन आकार में छोटे बटन और लिंक खोजें।",
+      "presenton-comments": "@Claude से स्लाइड सुधारने को कहें।",
+      "presenton-flag-overflow": "कटे हुए टेक्स्ट वाली स्लाइड पर जाएँ।",
+      "pireel-import-captions":
+        "SRT फ़ाइल को टाइमलाइन पर संपादन योग्य कैप्शन के रूप में लाएँ।",
+      "pireel-correct-all": "समय बदले बिना सभी कैप्शन में कोई नाम या वाक्यांश सुधारें।",
+      "musescore-find-parallels":
+        "ऐप में चयन की सुविधा से दो भागों के बीच समांतर पंचम और सप्तक एक-एक करके देखें।",
+      "musescore-check-page-turns":
+        "संगीत के उन पृष्ठ विरामों पर जाएँ जहाँ पन्ना पलटने के लिए पर्याप्त समय नहीं है।",
+      "audacity-detect-plosives":
+        "आवाज़ की रिकॉर्डिंग में अचानक आने वाली तेज़ ध्वनियाँ चिह्नित करें ताकि हर एक को ठीक कर सकें।",
+      "audacity-tame-sibilance":
+        "आवाज़ की रिकॉर्डिंग में स और श की तीखी ध्वनियाँ नरम करें।",
+
       "excalidraw-code-window":
         "Excalidraw के स्केच में कोड स्निपेट का सिंटैक्स हाइलाइट करें।",
       "super-productivity-focus3":
@@ -435,6 +651,10 @@ const hiIN = {
     cornersMod: "बटन और फ़ील्ड के कोने कम गोल करें।",
     scrollMod: "स्क्रोलबार आसानी से पकड़ें।",
     summaries: {
+      opendesign: "प्रोटोटाइप पर सीधे सुझाव लगाएँ।",
+      pireel: "अपने Mac पर वीडियो और कैप्शन संपादित करें।",
+      presenton: "प्रस्तुतियाँ बनाएँ और संपादित करें।",
+
       audacity: "कई ऑडियो ट्रैक ऑफ़लाइन रिकॉर्ड और संपादित करें।",
       "chrome-devtools": "Chromium में स्थानीय वेब पेज जाँचें।",
       codeedit: "Swift में बने नेटिव एडिटर में प्रोजेक्ट संपादित करें।",

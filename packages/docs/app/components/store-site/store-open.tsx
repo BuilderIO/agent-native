@@ -14,15 +14,9 @@ function storeLink(target: Destination) {
   // These native editors have Store listings but no direct Desktop protocol slug.
   if (
     target.type === "app" &&
-    [
-      "compositor",
-      "codeedit",
-      "lapce",
-      "rustyfiles",
-      "musescore",
-      "helio",
-      "audacity",
-    ].includes(target.id)
+    ["compositor", "codeedit", "lapce", "rustyfiles", "helio"].includes(
+      target.id,
+    )
   ) {
     return root + "?tab=apps&q=" + encodeURIComponent(target.id);
   }

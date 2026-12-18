@@ -1,7 +1,43 @@
 {
   "schemaVersion": 1,
-  "desktop": "b15bdad60005a9c36504e2bcdcccba274d5b1ed0",
+  "desktop": "ccec8bfbe2e3ea0ca7ed2ca4faff2adfed640e6b",
   "apps": [
+    {
+      "id": "opendesign",
+      "name": "OpenDesign",
+      "repo": "nexu-io/open-design",
+      "base": "ed27ee546ea8a3a99e8842dbf118c4ecce8073e1",
+      "recipe": [
+        {
+          "file": "001-local.patch",
+          "digest": "6d76b06e03102c297c90519f661b63e572c8f131f5f95c077d13cead2e9d2f40"
+        }
+      ]
+    },
+    {
+      "id": "pireel",
+      "name": "Pireel",
+      "repo": "pireel/pireel",
+      "base": "f5a06e00da77573c52b324864a3742f5ca706aa5",
+      "recipe": [
+        {
+          "file": "001-local.patch",
+          "digest": "576fe0a025090d80fc5d2d457e997a0a78417d6c067d4080d878bf850f5c5b6d"
+        }
+      ]
+    },
+    {
+      "id": "presenton",
+      "name": "Presenton",
+      "repo": "presenton/presenton",
+      "base": "604acf2e385e436367ee8179f1a7d47de44394ad",
+      "recipe": [
+        {
+          "file": "001-local.patch",
+          "digest": "e385da1b5c642a036d819c8a5f43b306fb27066aa929e5bcef384e9fc26a9ab7"
+        }
+      ]
+    },
     {
       "id": "audacity",
       "name": "Audacity",
@@ -189,17 +225,23 @@
     {
       "id": "vectorcraft",
       "name": "VectorCraft",
-      "repo": "storytold/vectorcraft"
+      "repo": "storytold/vectorcraft",
+      "base": "c390b247d77ec5ee50ac5e2bde6acb41c7fa8b9d",
+      "recipe": []
     },
     {
       "id": "filmcraft",
       "name": "FilmCraft",
-      "repo": "storytold/filmcraft"
+      "repo": "storytold/filmcraft",
+      "base": "b2853f13f27f3bafdaf96666f9c5f121bf98f7df",
+      "recipe": []
     },
     {
       "id": "lightcraft",
       "name": "LightCraft",
-      "repo": "storytold/lightcraft"
+      "repo": "storytold/lightcraft",
+      "base": "84fad67b66816941bd8b35adf86f60ec5155413c",
+      "recipe": []
     },
     {
       "id": "pdfcraft",
@@ -211,32 +253,44 @@
     {
       "id": "effectcraft",
       "name": "EffectCraft",
-      "repo": "storytold/effectcraft"
+      "repo": "storytold/effectcraft",
+      "base": "c9339144c4ed1c5fc58292273b1c2c81c6116b58",
+      "recipe": []
     },
     {
       "id": "designcraft",
       "name": "DesignCraft",
-      "repo": "storytold/designcraft"
+      "repo": "storytold/designcraft",
+      "base": "d1cedf0989c950dabd1204e6e343b40510f42feb",
+      "recipe": []
     },
     {
       "id": "wordcraft",
       "name": "WordCraft",
-      "repo": "storytold/wordcraft"
+      "repo": "storytold/wordcraft",
+      "base": "261c6192c03d90fe6de6ca2ccd4beae37f865159",
+      "recipe": []
     },
     {
       "id": "soundcraft",
       "name": "SoundCraft",
-      "repo": "storytold/soundcraft"
+      "repo": "storytold/soundcraft",
+      "base": "8e700934fd37f74377b21d8625329ac517012e54",
+      "recipe": []
     },
     {
       "id": "deckcraft",
       "name": "DeckCraft",
-      "repo": "storytold/deckcraft"
+      "repo": "storytold/deckcraft",
+      "base": "99f845c691382f9d6e38d224cd19b617ac49096d",
+      "recipe": []
     },
     {
       "id": "cadcraft",
       "name": "CADCraft",
-      "repo": "storytold/cadcraft"
+      "repo": "storytold/cadcraft",
+      "base": "8c0f7658a3cadea9c9b303bd1cc80b5108328bc6",
+      "recipe": []
     },
     {
       "id": "gridcraft",
@@ -248,27 +302,42 @@
     {
       "id": "texturecraft",
       "name": "TextureCraft",
-      "repo": "storytold/texturecraft"
+      "repo": "storytold/texturecraft",
+      "base": "ba453860ff28cca2a571b95cebbe19753a8713e5",
+      "recipe": []
     },
     {
       "id": "materialcraft",
       "name": "MaterialCraft",
-      "repo": "storytold/materialcraft"
+      "repo": "storytold/materialcraft",
+      "base": "c913d46dd0d04061be13b885212dc366e6a89123",
+      "recipe": []
     },
     {
       "id": "solidcraft",
       "name": "SolidCraft",
-      "repo": "tangency-labs/solidcraft"
+      "repo": "tangency-labs/solidcraft",
+      "base": "dd93d97dabb9425838c3523bcd2a2a827ea37c09",
+      "recipe": []
     },
     {
       "id": "notecraft",
       "name": "NoteCraft",
-      "repo": "AlienTechSoftware/notecraft"
+      "repo": "AlienTechSoftware/notecraft",
+      "base": "f3b267d4c2e13ea82058001ad140839b9d851b0e",
+      "recipe": [
+        {
+          "file": "001-web-build.patch",
+          "digest": "6188f10360ddae3f92e00216f4218751ce45111f88b560f7fa118497b6f4317e"
+        }
+      ]
     },
     {
       "id": "mailcraft",
       "name": "MailCraft",
-      "repo": "UCSLabs/mailcraft"
+      "repo": "UCSLabs/mailcraft",
+      "base": "6fb3439400eccf50ff2627dd4f4383fc1e433c46",
+      "recipe": []
     },
     {
       "id": "anicraft",
@@ -353,7 +422,9 @@
     {
       "id": "jspaint",
       "name": "JS Paint",
-      "repo": "1j01/jspaint"
+      "repo": "1j01/jspaint",
+      "base": "bd7ae78e33405b1b0632a9c6e6aeb5afc96575fa",
+      "recipe": []
     },
     {
       "id": "graphviz",
@@ -488,11 +559,11 @@
       "status": "source",
       "source": {
         "id": "simple-sidebar",
-        "version": 7,
+        "version": 8,
         "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
-        "manifest": "5e2fa36f99a231713170f051640a7ba20cebade691e1eb0fb1c245c0cb3f52f6",
-        "patch": "cfb87903f010e9818ca225a9a725b625e7fbb04bb9531b90e8d6766561e0887b",
-        "identity": "623903d11baca80b1fc1acdb049c0db9ea7070af897854a8fe101dc93b21bd32"
+        "manifest": "02588fb4c8b0c77ebdf90c4a817063a014d2a62aa272182cd563e0671045b0c2",
+        "patch": "22fe62c233ae99d6c550d003827577a62a3a91ace69976a04e284a79816867b0",
+        "identity": "b7aff61ae760dd7f48dd74d313e4b6fafa6a615e53dbf4de93a029f6ef1b1a35"
       }
     },
     {
@@ -581,11 +652,11 @@
       "status": "source",
       "source": {
         "id": "agent-inbox",
-        "version": 3,
+        "version": 4,
         "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
-        "manifest": "a803f62e3c7ef97c618bedeba0f52783e624250add57107c423f00b1d69d65f5",
-        "patch": "1ca2f70129b1083538f69f61359b0469bb8b98ba107fd3f41e07a1f7937f6d95",
-        "identity": "37a7b7b552b864251388300755d495f8671b76d1e678b359936ad3fa1272a343"
+        "manifest": "363cc3242d1174d8318bcdeab2f0534cea49c99d2a82675c46c67f38bb86cf5b",
+        "patch": "7444d0c8d7b7f9d764863386b28ebe2c7ffcfbf81cb1ab955315fef2e7640687",
+        "identity": "e414efec6ab3ff0022750ddadf931df1277d75e6597d541c4a1ec8af1cdb804c"
       }
     },
     {
@@ -1964,7 +2035,7 @@
         "id": "gridcraft-unpivot-columns",
         "version": 1,
         "base": "fc9fd456b70041e7beced6d295085b83349c3ea3",
-        "manifest": "cef7f3e8aaa4474585f7814bb7c56eb958c97c3eb4dcdcbd70d8afc4e456eb8b",
+        "manifest": "8ecc22c35b3caaae48ef4c3eaded0ad6cfa0b03344e18b4201e733cd0ad6d695",
         "patch": "26836960c1b3d22deda351f6b32181a716a0d8592a1ae565b5ff9c40a72a76bc",
         "identity": "26836960c1b3d22deda351f6b32181a716a0d8592a1ae565b5ff9c40a72a76bc"
       }
@@ -2175,6 +2246,878 @@
       "title": "Stress text",
       "summary": "Expand labels by 35% without changing the design.",
       "url": "https://www.agent-native.com/apps/?tab=mods&mod=design-stress-text",
+      "status": "desktop"
+    },
+    {
+      "id": "drawdb-copy-join",
+      "app": "drawdb",
+      "title": "Copy join",
+      "summary": "Copy the shortest SQL join between two tables.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=drawdb-copy-join",
+      "status": "desktop"
+    },
+    {
+      "id": "drawdb-find-unindexed-keys",
+      "app": "drawdb",
+      "title": "Find unindexed keys",
+      "summary": "Find foreign keys without a matching index.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=drawdb-find-unindexed-keys",
+      "status": "desktop"
+    },
+    {
+      "id": "stackedit-paste-table",
+      "app": "stackedit",
+      "title": "Paste table",
+      "summary": "Paste a range of spreadsheet cells into the editor to make a Markdown table.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=stackedit-paste-table",
+      "status": "desktop"
+    },
+    {
+      "id": "stackedit-check-anchors",
+      "app": "stackedit",
+      "title": "Check anchors",
+      "summary": "Right-click a heading link in the preview to find broken links and jump to their Markdown.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=stackedit-check-anchors",
+      "status": "desktop"
+    },
+    {
+      "id": "mermaid-rename-node",
+      "app": "mermaid",
+      "title": "Preview rename",
+      "summary": "See every affected line before renaming a node ID.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=mermaid-rename-node",
+      "status": "desktop"
+    },
+    {
+      "id": "mermaid-number-edges",
+      "app": "mermaid",
+      "title": "Number edges",
+      "summary": "See linkStyle numbers and jump from an edge to its code.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=mermaid-number-edges",
+      "status": "desktop"
+    },
+    {
+      "id": "plannotator-check-overlaps",
+      "app": "plannotator",
+      "title": "Check overlaps",
+      "summary": "Jump between edits that touch the same words before you send feedback.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=plannotator-check-overlaps",
+      "status": "desktop"
+    },
+    {
+      "id": "plannotator-check-anchors",
+      "app": "plannotator",
+      "title": "Check anchors",
+      "summary": "Jump from a link that goes nowhere to its place in the Markdown.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=plannotator-check-anchors",
+      "status": "desktop"
+    },
+    {
+      "id": "open-webui-compare-answers",
+      "app": "open-webui",
+      "title": "Compare answers",
+      "summary": "See which words or lines changed between two replies to the same prompt.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=open-webui-compare-answers",
+      "status": "desktop"
+    },
+    {
+      "id": "open-webui-collect-code",
+      "app": "open-webui",
+      "title": "Collect code",
+      "summary": "Download every code block in a reply as one Markdown file, in order.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=open-webui-collect-code",
+      "status": "desktop"
+    },
+    {
+      "id": "svgedit-select-matching-paint",
+      "app": "svgedit",
+      "title": "Select matching paint",
+      "summary": "Select unlocked visible shapes with the same solid fill or stroke without touching gradients or inherited styles.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=svgedit-select-matching-paint",
+      "status": "desktop"
+    },
+    {
+      "id": "svgedit-merge-shades",
+      "app": "svgedit",
+      "title": "Merge shades",
+      "summary": "Preview near-identical solid fills from the palette and consolidate them in one undo step.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=svgedit-merge-shades",
+      "status": "desktop"
+    },
+    {
+      "id": "graphviz-trace-branch",
+      "app": "graphviz",
+      "title": "Trace branch",
+      "summary": "Right-click any rendered node to dim unreachable nodes without rewriting your DOT source. Press Escape to clear.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=graphviz-trace-branch",
+      "status": "desktop"
+    },
+    {
+      "id": "graphviz-shortest-route",
+      "app": "graphviz",
+      "title": "Shortest route",
+      "summary": "Right-click a start node and pick a destination to highlight the fewest directed edges between them. Press Escape to clear.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=graphviz-shortest-route",
+      "status": "desktop"
+    },
+    {
+      "id": "jsoncrack-create-patch",
+      "app": "jsoncrack",
+      "title": "Create patch",
+      "summary": "Open Tools to generate and export an RFC 6902 JSON Patch edit list against pasted JSON.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=jsoncrack-create-patch",
+      "status": "desktop"
+    },
+    {
+      "id": "jsoncrack-find-outliers",
+      "app": "jsoncrack",
+      "title": "Find outliers",
+      "summary": "Right-click an array to jump to objects with missing keys or inconsistent value types. Press Escape to clear.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=jsoncrack-find-outliers",
+      "status": "desktop"
+    },
+    {
+      "id": "dbeaver-compare-results",
+      "app": "dbeaver",
+      "title": "Compare results",
+      "summary": "Find added, removed and changed cells across two open SQL results.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=dbeaver-compare-results",
+      "status": "desktop"
+    },
+    {
+      "id": "figcraft-check-tap-zones",
+      "app": "figcraft",
+      "title": "Check tap zones",
+      "summary": "Audit tap target sizes and hit-area overlaps in Dev Mode.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=figcraft-check-tap-zones",
+      "status": "source",
+      "source": {
+        "id": "figcraft-check-tap-zones",
+        "version": 1,
+        "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
+        "manifest": "092afaa7e8634bdc11ee50f1fb535c738ad66d82f8cc5e1ee5ae751229c988b3",
+        "patch": "68d53558ca0ed61c5bcddd1b5349acb311f0b7bb93e3f9d47835ae821c327ec7",
+        "identity": "68d53558ca0ed61c5bcddd1b5349acb311f0b7bb93e3f9d47835ae821c327ec7"
+      }
+    },
+    {
+      "id": "openpencil-preview-breakpoints",
+      "app": "openpencil",
+      "title": "Preview breakpoints",
+      "summary": "See the same checkout at phone, tablet and desktop widths before a button wraps offscreen.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=openpencil-preview-breakpoints",
+      "status": "source",
+      "source": {
+        "id": "openpencil-preview-breakpoints",
+        "version": 1,
+        "base": "c67206c77864d0c4cf45d5852e217cc20943f676",
+        "manifest": "ca9afb19c8382a42227b53e712aa54553e9062a3836cedf757de1930684c2668",
+        "patch": "2fb2de3dc71431b4cf3116385b6a6b12db5aa8ca7fd9c2e6d79fb73e97176a94",
+        "identity": "2fb2de3dc71431b4cf3116385b6a6b12db5aa8ca7fd9c2e6d79fb73e97176a94"
+      }
+    },
+    {
+      "id": "openslide-speaker-teleprompter",
+      "app": "openslide",
+      "title": "Speaker teleprompter",
+      "summary": "Read scrolling speaker notes while keeping the next slide and elapsed time in view.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=openslide-speaker-teleprompter",
+      "status": "source",
+      "source": {
+        "id": "openslide-speaker-teleprompter",
+        "version": 1,
+        "base": "94bd950352398dff9066ef6962dc7b26428fdf9b",
+        "manifest": "c0b8b835ea46777e067fc540854a8034c56c05af1a84b4cece9bd4cb929069f7",
+        "patch": "456607b88d56aed3cfa399808354701f02d0dbd1834fa7857d4f2b16501e0161",
+        "identity": "456607b88d56aed3cfa399808354701f02d0dbd1834fa7857d4f2b16501e0161"
+      }
+    },
+    {
+      "id": "hyperframes-zoom-clicks",
+      "app": "hyperframes",
+      "title": "Zoom clicks",
+      "summary": "Zoom in on clicked controls using a recording’s click log.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=hyperframes-zoom-clicks",
+      "status": "source",
+      "source": {
+        "id": "hyperframes-zoom-clicks",
+        "version": 1,
+        "base": "929059f380980ee733dcf44edc1784ac25eabab1",
+        "manifest": "56537d51c8c69e76300594adab76e119bb1513ba92b0044cbeeba932b14ed6cf",
+        "patch": "97423fbcad24ed0520efba5614d75b20dfc2fd8e167aab5ffa38d638decb5246",
+        "identity": "97423fbcad24ed0520efba5614d75b20dfc2fd8e167aab5ffa38d638decb5246"
+      }
+    },
+    {
+      "id": "pdfcraft-interleave-scans",
+      "app": "pdfcraft",
+      "title": "Interleave scans",
+      "summary": "Combine a stack of fronts and a reversed stack of backs into one correctly ordered PDF.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=pdfcraft-interleave-scans",
+      "status": "source",
+      "source": {
+        "id": "pdfcraft-interleave-scans",
+        "version": 1,
+        "base": "1955e5635f37405e001a086eb00f06762d3296a7",
+        "manifest": "81c5b7365ee5a4cf8d154edc209b82d285c3471b98796df491c523df829482cf",
+        "patch": "77643005ce18a945e57d225b17ae3f7eacfdb01dd9ca85b11100395957c27aef",
+        "identity": "77643005ce18a945e57d225b17ae3f7eacfdb01dd9ca85b11100395957c27aef"
+      }
+    },
+    {
+      "id": "pdfcraft-split-spreads",
+      "app": "pdfcraft",
+      "title": "Split spreads",
+      "summary": "Turn a scan with two book pages per image into individually readable pages in order.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=pdfcraft-split-spreads",
+      "status": "source",
+      "source": {
+        "id": "pdfcraft-split-spreads",
+        "version": 1,
+        "base": "1955e5635f37405e001a086eb00f06762d3296a7",
+        "manifest": "cd8e5ac61239956ce87064b8395d54033c73e2a6f88f210af1880f24737a6163",
+        "patch": "93b2e5b1c6a73b9012f6ef177c9b956f562bf119485d98fb7a92150adcbb19cd",
+        "identity": "93b2e5b1c6a73b9012f6ef177c9b956f562bf119485d98fb7a92150adcbb19cd"
+      }
+    },
+    {
+      "id": "jspaint-mirror-brush",
+      "app": "jspaint",
+      "title": "Mirror brush",
+      "summary": "Paint symmetrical shapes in one stroke with horizontal or vertical brush mirroring.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=jspaint-mirror-brush",
+      "status": "source",
+      "source": {
+        "id": "jspaint-mirror-brush",
+        "version": 1,
+        "base": "bd7ae78e33405b1b0632a9c6e6aeb5afc96575fa",
+        "manifest": "04e8df68cd7cb5d91f19e6f4e6d9f756ec0e06517cefba0eaa820b7a252bfdf9",
+        "patch": "7d3936b20e5479b3710302a0e153188d7943b8db88ea864b8dd6a519e9fc4357",
+        "identity": "7d3936b20e5479b3710302a0e153188d7943b8db88ea864b8dd6a519e9fc4357"
+      }
+    },
+    {
+      "id": "jspaint-tile-preview",
+      "app": "jspaint",
+      "title": "Tile preview",
+      "summary": "Preview seamless patterns in a live 3x3 grid while painting the center tile.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=jspaint-tile-preview",
+      "status": "source",
+      "source": {
+        "id": "jspaint-tile-preview",
+        "version": 1,
+        "base": "bd7ae78e33405b1b0632a9c6e6aeb5afc96575fa",
+        "manifest": "b897d31087cd9f84edb6203463e209a9963e9a81524283134c574cf6ee08c7b2",
+        "patch": "5c117be2ea20f9b1a69d83bf1aefb9b0481fd101d7285be945ffc7030e75a681",
+        "identity": "5c117be2ea20f9b1a69d83bf1aefb9b0481fd101d7285be945ffc7030e75a681"
+      }
+    },
+    {
+      "id": "deckcraft-estimate-pacing",
+      "app": "deckcraft",
+      "title": "Estimate pacing",
+      "summary": "Spot slides whose speaker notes take longer to read than the time you set.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=deckcraft-estimate-pacing",
+      "status": "source",
+      "source": {
+        "id": "deckcraft-estimate-pacing",
+        "version": 1,
+        "base": "99f845c691382f9d6e38d224cd19b617ac49096d",
+        "manifest": "a677fd115ab25e94d099a03118b8c7050e7ed578808545c1df70e0b752d15eaa",
+        "patch": "8e9d0b7089b33c0103340fa90dbdf7663e37ce8ee277f69716adc90453e31f97",
+        "identity": "8e9d0b7089b33c0103340fa90dbdf7663e37ce8ee277f69716adc90453e31f97"
+      }
+    },
+    {
+      "id": "deckcraft-flag-overflow",
+      "app": "deckcraft",
+      "title": "Flag overflow",
+      "summary": "Jump to text boxes that still spill past their edges after auto-fit.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=deckcraft-flag-overflow",
+      "status": "source",
+      "source": {
+        "id": "deckcraft-flag-overflow",
+        "version": 1,
+        "base": "99f845c691382f9d6e38d224cd19b617ac49096d",
+        "manifest": "2d7582be8af52fac03aad0435feef6a055910178250d9823505d21965f0bf860",
+        "patch": "63d67c8695d795852c5bf18d4126d97754ef50949718e94c1c61cbd9c93aca7e",
+        "identity": "63d67c8695d795852c5bf18d4126d97754ef50949718e94c1c61cbd9c93aca7e"
+      }
+    },
+    {
+      "id": "wordcraft-find-repeats",
+      "app": "wordcraft",
+      "title": "Find repeats",
+      "summary": "Jump between copies of the same paragraph in your document.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=wordcraft-find-repeats",
+      "status": "source",
+      "source": {
+        "id": "wordcraft-find-repeats",
+        "version": 1,
+        "base": "261c6192c03d90fe6de6ca2ccd4beae37f865159",
+        "manifest": "c1b706c1925864398f3c1175a48288675c05163bee6d6fc08d159f0970344c5f",
+        "patch": "f4b8af0132e5f9cff40b490022b87bf004a478940ca49adaea0b5d8fa0bf368f",
+        "identity": "f4b8af0132e5f9cff40b490022b87bf004a478940ca49adaea0b5d8fa0bf368f"
+      }
+    },
+    {
+      "id": "wordcraft-check-acronyms",
+      "app": "wordcraft",
+      "title": "Check acronyms",
+      "summary": "Find acronyms used before you spell them out.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=wordcraft-check-acronyms",
+      "status": "source",
+      "source": {
+        "id": "wordcraft-check-acronyms",
+        "version": 1,
+        "base": "261c6192c03d90fe6de6ca2ccd4beae37f865159",
+        "manifest": "fa53f4695731a8fb46b81c49dcb701b3520fc9e3234141cda597bc39881cadae",
+        "patch": "eac5472482ed122311eb922aeeced90d728a798d1d5748dc648bdcd9fd0a16f1",
+        "identity": "eac5472482ed122311eb922aeeced90d728a798d1d5748dc648bdcd9fd0a16f1"
+      }
+    },
+    {
+      "id": "designcraft-size-cover",
+      "app": "designcraft",
+      "title": "Size cover",
+      "summary": "Calculate the spine, folds and full cover size for a perfect-bound book.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=designcraft-size-cover",
+      "status": "source",
+      "source": {
+        "id": "designcraft-size-cover",
+        "version": 1,
+        "base": "d1cedf0989c950dabd1204e6e343b40510f42feb",
+        "manifest": "26bc03a098b639f6ae8b506fdbfb613d605bf9c9e0a9afaefcd82f06c93b114b",
+        "patch": "255f30436801fc1fb3fc11ce539971ace36323b3bcb9a647ff4713c2d9f0f2ab",
+        "identity": "255f30436801fc1fb3fc11ce539971ace36323b3bcb9a647ff4713c2d9f0f2ab"
+      }
+    },
+    {
+      "id": "designcraft-weigh-copies",
+      "app": "designcraft",
+      "title": "Weigh copies",
+      "summary": "Estimate the paper weight of one copy or a whole print run.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=designcraft-weigh-copies",
+      "status": "source",
+      "source": {
+        "id": "designcraft-weigh-copies",
+        "version": 1,
+        "base": "d1cedf0989c950dabd1204e6e343b40510f42feb",
+        "manifest": "6fd51ca944eac0dc1cf992a2b6f16c135787cc8b34b370534face167256e9c83",
+        "patch": "c9630f137210f3203da8814409d56ab65e4b702a28dad49addcd0df4aef87aef",
+        "identity": "c9630f137210f3203da8814409d56ab65e4b702a28dad49addcd0df4aef87aef"
+      }
+    },
+    {
+      "id": "cadcraft-total-paths",
+      "app": "cadcraft",
+      "title": "Total paths",
+      "summary": "Add up path lengths by layer and copy the totals for a cutting estimate.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=cadcraft-total-paths",
+      "status": "source",
+      "source": {
+        "id": "cadcraft-total-paths",
+        "version": 1,
+        "base": "8c0f7658a3cadea9c9b303bd1cc80b5108328bc6",
+        "manifest": "4ba76784ef3419df4967dcbeb03ef37f7a6901c53d527bc82f972edb9abda1b3",
+        "patch": "1c2a29ebdbc2063efc17ca917821cd8dbe7d519c21afc640ab59823585ebb5d4",
+        "identity": "1c2a29ebdbc2063efc17ca917821cd8dbe7d519c21afc640ab59823585ebb5d4"
+      }
+    },
+    {
+      "id": "cadcraft-group-circles",
+      "app": "cadcraft",
+      "title": "Group circles",
+      "summary": "Compare circle diameters and copy center coordinates by layer.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=cadcraft-group-circles",
+      "status": "source",
+      "source": {
+        "id": "cadcraft-group-circles",
+        "version": 1,
+        "base": "8c0f7658a3cadea9c9b303bd1cc80b5108328bc6",
+        "manifest": "7b2097f1deb5f9b23a9e2d7d38b007809065352c73400d5f52eaa49c7c988a27",
+        "patch": "794e9d3d018ee83fd131ac85d918052ae85d3eee288cbfa7ee36fb6eddbc2edc",
+        "identity": "794e9d3d018ee83fd131ac85d918052ae85d3eee288cbfa7ee36fb6eddbc2edc"
+      }
+    },
+    {
+      "id": "filmcraft-copy-chapters",
+      "app": "filmcraft",
+      "title": "Copy chapters",
+      "summary": "Preview timeline markers as YouTube chapters and copy the timestamps.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=filmcraft-copy-chapters",
+      "status": "source",
+      "source": {
+        "id": "filmcraft-copy-chapters",
+        "version": 1,
+        "base": "b2853f13f27f3bafdaf96666f9c5f121bf98f7df",
+        "manifest": "6e4ae741cfd96e5216ee3b4d9f31e3beecae2e15f5d532d4cd95b7ed765a2f9f",
+        "patch": "8f3a623124e53d34c31b833055b0850e5de408ad8deb1f28e28f5e7e75536c7c",
+        "identity": "8f3a623124e53d34c31b833055b0850e5de408ad8deb1f28e28f5e7e75536c7c"
+      }
+    },
+    {
+      "id": "filmcraft-zoom-clicks",
+      "app": "filmcraft",
+      "title": "Zoom clicks",
+      "summary": "Turn recorded clicks into editable zoom keyframes on a video clip.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=filmcraft-zoom-clicks",
+      "status": "source",
+      "source": {
+        "id": "filmcraft-zoom-clicks",
+        "version": 1,
+        "base": "b2853f13f27f3bafdaf96666f9c5f121bf98f7df",
+        "manifest": "d4437376bbef39b6a7beafc2a84c009010b0b6b2f9c6729120b88583241a2bf7",
+        "patch": "4eb35635e449b748167be4f4e5dbbb6d1717577dd2e541c8826e665888233a3d",
+        "identity": "4eb35635e449b748167be4f4e5dbbb6d1717577dd2e541c8826e665888233a3d"
+      }
+    },
+    {
+      "id": "soundcraft-select-alternates",
+      "app": "soundcraft",
+      "title": "Select alternates",
+      "summary": "Select every other hit of each MIDI pitch to adjust its velocity.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=soundcraft-select-alternates",
+      "status": "source",
+      "source": {
+        "id": "soundcraft-select-alternates",
+        "version": 1,
+        "base": "8e700934fd37f74377b21d8625329ac517012e54",
+        "manifest": "68bda4b2fc4894d1bc88dffb167cd885b694d3aebbf183cd41bbf337cc797f4e",
+        "patch": "4f4f89a4cbe80a474e3fcd7d2519360cd879b10b193cb1c1113c12e70f2abf55",
+        "identity": "4f4f89a4cbe80a474e3fcd7d2519360cd879b10b193cb1c1113c12e70f2abf55"
+      }
+    },
+    {
+      "id": "soundcraft-strum-chords",
+      "app": "soundcraft",
+      "title": "Strum chords",
+      "summary": "Stagger MIDI chord notes from low to high or high to low in one edit.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=soundcraft-strum-chords",
+      "status": "source",
+      "source": {
+        "id": "soundcraft-strum-chords",
+        "version": 1,
+        "base": "8e700934fd37f74377b21d8625329ac517012e54",
+        "manifest": "52a048a0467ca24dd67e32e7b4f5febc382cc3bc1364c952867a9ae83dae7f4b",
+        "patch": "1dc3c7cb7908366c673ef48a502ec48ca2cef7e19cbac5b37c35dd5bfb6944ee",
+        "identity": "1dc3c7cb7908366c673ef48a502ec48ca2cef7e19cbac5b37c35dd5bfb6944ee"
+      }
+    },
+    {
+      "id": "materialcraft-find-dead-ends",
+      "app": "materialcraft",
+      "title": "Find dead ends",
+      "summary": "Jump to branches that never reach a material output.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=materialcraft-find-dead-ends",
+      "status": "source",
+      "source": {
+        "id": "materialcraft-find-dead-ends",
+        "version": 1,
+        "base": "c913d46dd0d04061be13b885212dc366e6a89123",
+        "manifest": "f4746b695111db966c2052f629cec9728dcf13be8513a7e683fe5ef2e7d5bbbd",
+        "patch": "ebd93f2c02d8f9622b827c4741bf593e4d9d29cc97b95df32f6fd3e0476eb839",
+        "identity": "ebd93f2c02d8f9622b827c4741bf593e4d9d29cc97b95df32f6fd3e0476eb839"
+      }
+    },
+    {
+      "id": "materialcraft-trace-impact",
+      "app": "materialcraft",
+      "title": "Trace impact",
+      "summary": "See the shortest path from a selected node to each output it affects.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=materialcraft-trace-impact",
+      "status": "source",
+      "source": {
+        "id": "materialcraft-trace-impact",
+        "version": 1,
+        "base": "c913d46dd0d04061be13b885212dc366e6a89123",
+        "manifest": "fd11220eb93a23e67e7a761675463af573a7c2da0aebe2459d7770812517186d",
+        "patch": "a6516dd345293e7bdda71b0c26097d2a898f8dcad71329c5f503a24106f4373a",
+        "identity": "a6516dd345293e7bdda71b0c26097d2a898f8dcad71329c5f503a24106f4373a"
+      }
+    },
+    {
+      "id": "effectcraft-find-gaps",
+      "app": "effectcraft",
+      "title": "Find gaps",
+      "summary": "Jump to frames in the work area with no enabled visual layer.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=effectcraft-find-gaps",
+      "status": "source",
+      "source": {
+        "id": "effectcraft-find-gaps",
+        "version": 1,
+        "base": "c9339144c4ed1c5fc58292273b1c2c81c6116b58",
+        "manifest": "9cd7e56b18163b31e3876e26a3580b0ca9ed059f3480a9cd862d56d9080a966e",
+        "patch": "e803fd92dc214affaa75a4b1baf7257ee5d4f6bcc5919dadb505352b5f1d7a3b",
+        "identity": "e803fd92dc214affaa75a4b1baf7257ee5d4f6bcc5919dadb505352b5f1d7a3b"
+      }
+    },
+    {
+      "id": "effectcraft-find-busy-frames",
+      "app": "effectcraft",
+      "title": "Find busy frames",
+      "summary": "Jump to the busiest spans and see which visible layers overlap.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=effectcraft-find-busy-frames",
+      "status": "source",
+      "source": {
+        "id": "effectcraft-find-busy-frames",
+        "version": 1,
+        "base": "c9339144c4ed1c5fc58292273b1c2c81c6116b58",
+        "manifest": "588d7fb6248290d4fc467566ff687ad722c03fef3df6c9830ad1872d0c570fbb",
+        "patch": "752ad58f46e650d27a911345a833beca870d80ffaab7c9062aec3858d8f7eaec",
+        "identity": "752ad58f46e650d27a911345a833beca870d80ffaab7c9062aec3858d8f7eaec"
+      }
+    },
+    {
+      "id": "notecraft-show-backlinks",
+      "app": "notecraft",
+      "title": "Show backlinks",
+      "summary": "Open referring paragraphs from other pages in your notebooks that link to the current page.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=notecraft-show-backlinks",
+      "status": "source",
+      "source": {
+        "id": "notecraft-show-backlinks",
+        "version": 1,
+        "base": "f3b267d4c2e13ea82058001ad140839b9d851b0e",
+        "manifest": "a3b252f7e5338a9a50690ae80e1fdf3e9b0ecdf9e1a31946ba2542902dfea965",
+        "patch": "62e4d21ea55fb05a1c07c34b884d2d1232b49c37595cb99890cb9220412bf15f",
+        "identity": "62e4d21ea55fb05a1c07c34b884d2d1232b49c37595cb99890cb9220412bf15f"
+      }
+    },
+    {
+      "id": "notecraft-find-broken-links",
+      "app": "notecraft",
+      "title": "Find broken links",
+      "summary": "Scan your notebooks from search and list unresolved local link targets without creating new pages.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=notecraft-find-broken-links",
+      "status": "source",
+      "source": {
+        "id": "notecraft-find-broken-links",
+        "version": 1,
+        "base": "f3b267d4c2e13ea82058001ad140839b9d851b0e",
+        "manifest": "333a0339786d74577be93cf2dcd07f5aac1dc5ce99a2cb2ca329ccd05e53627e",
+        "patch": "4916df6043c5dc2fc48c6898e540caabbedd4cb9d950f838310078ba67d0cf75",
+        "identity": "4916df6043c5dc2fc48c6898e540caabbedd4cb9d950f838310078ba67d0cf75"
+      }
+    },
+    {
+      "id": "mailcraft-split-inbox",
+      "app": "mailcraft",
+      "title": "Split inbox",
+      "summary": "Separate mailing lists and automated notices from direct conversations inside your Inbox.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=mailcraft-split-inbox",
+      "status": "source",
+      "source": {
+        "id": "mailcraft-split-inbox",
+        "version": 1,
+        "base": "6fb3439400eccf50ff2627dd4f4383fc1e433c46",
+        "manifest": "5d9237351fbb69260ca72eafb0a8f4a86b0712e2418d44fe460e8484910b00d2",
+        "patch": "d1289fb176461c0d4f8b5b618154fd2592e23b23d40b21d198fb124f4ab508ea",
+        "identity": "d1289fb176461c0d4f8b5b618154fd2592e23b23d40b21d198fb124f4ab508ea"
+      }
+    },
+    {
+      "id": "mailcraft-check-audience",
+      "app": "mailcraft",
+      "title": "Check audience",
+      "summary": "Highlight recipients added since the previous reply alongside external and lookalike checks on Reply All.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=mailcraft-check-audience",
+      "status": "source",
+      "source": {
+        "id": "mailcraft-check-audience",
+        "version": 1,
+        "base": "6fb3439400eccf50ff2627dd4f4383fc1e433c46",
+        "manifest": "02cae669bfb4228e4afbdf3a757562b19943117a803b0adf4299031854461b3b",
+        "patch": "be4b805c0934307f5affab6c80afb87e9755dc55b4d0102690f990f473171e24",
+        "identity": "be4b805c0934307f5affab6c80afb87e9755dc55b4d0102690f990f473171e24"
+      }
+    },
+    {
+      "id": "vectorcraft-compare-gaps",
+      "app": "vectorcraft",
+      "title": "Compare gaps",
+      "summary": "Mark the one uneven gap in a row of selected shapes right on the canvas.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=vectorcraft-compare-gaps",
+      "status": "source",
+      "source": {
+        "id": "vectorcraft-compare-gaps",
+        "version": 1,
+        "base": "c390b247d77ec5ee50ac5e2bde6acb41c7fa8b9d",
+        "manifest": "647d43194760ce76325c387bb39caa91c5597271a7727d499c5ad6a47714832a",
+        "patch": "634aa3797c7c1f51448a55bc040df9dcce5d41d7acdc2757aa5a27eda3146c08",
+        "identity": "634aa3797c7c1f51448a55bc040df9dcce5d41d7acdc2757aa5a27eda3146c08"
+      }
+    },
+    {
+      "id": "vectorcraft-flag-fractional-edges",
+      "app": "vectorcraft",
+      "title": "Flag fractional edges",
+      "summary": "List shapes whose edges land between whole pixels at your export scale before you export.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=vectorcraft-flag-fractional-edges",
+      "status": "source",
+      "source": {
+        "id": "vectorcraft-flag-fractional-edges",
+        "version": 1,
+        "base": "c390b247d77ec5ee50ac5e2bde6acb41c7fa8b9d",
+        "manifest": "162e262b361be4e70cc6614e5bda8ea9054d95cc43bd8f28e59a1520d5197dc1",
+        "patch": "3c863ed767d9cd2503b8c6209eb0a0592dd0d6377f797529ecf85e146eb9b5bf",
+        "identity": "3c863ed767d9cd2503b8c6209eb0a0592dd0d6377f797529ecf85e146eb9b5bf"
+      }
+    },
+    {
+      "id": "lightcraft-focus-peaking",
+      "app": "lightcraft",
+      "title": "Focus peaking",
+      "summary": "Highlight sharp edges to check focus.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=lightcraft-focus-peaking",
+      "status": "source",
+      "source": {
+        "id": "lightcraft-focus-peaking",
+        "version": 1,
+        "base": "84fad67b66816941bd8b35adf86f60ec5155413c",
+        "manifest": "9dd866113529baa3a37369b429f7860e6fa9ab078ef35aebb33a1842d3829acc",
+        "patch": "5490a578300b71b280a6384ccfc5a199dbd8b10ca4131952bedbe45cc6241b7e",
+        "identity": "5490a578300b71b280a6384ccfc5a199dbd8b10ca4131952bedbe45cc6241b7e"
+      }
+    },
+    {
+      "id": "lightcraft-blink-compare",
+      "app": "lightcraft",
+      "title": "Blink compare",
+      "summary": "Flip between two shots at the exact same pan and zoom so small focus and exposure shifts stand out.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=lightcraft-blink-compare",
+      "status": "source",
+      "source": {
+        "id": "lightcraft-blink-compare",
+        "version": 1,
+        "base": "84fad67b66816941bd8b35adf86f60ec5155413c",
+        "manifest": "5b00e1e1b700b086e9a326fd8b36ef1bb037b4144621bd27e790924cfe0b73a2",
+        "patch": "6c59f6b81c89948ec8aef6a83b0b8e6f4ad43c13f15d2cd37a57c2f3498c927c",
+        "identity": "6c59f6b81c89948ec8aef6a83b0b8e6f4ad43c13f15d2cd37a57c2f3498c927c"
+      }
+    },
+    {
+      "id": "solidcraft-check-bed-fit",
+      "app": "solidcraft",
+      "title": "Check bed fit",
+      "summary": "Test a solid in all six axis orientations against your printer volume and edge clearance.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=solidcraft-check-bed-fit",
+      "status": "source",
+      "source": {
+        "id": "solidcraft-check-bed-fit",
+        "version": 1,
+        "base": "dd93d97dabb9425838c3523bcd2a2a827ea37c09",
+        "manifest": "5a3cdbc3ad2d9c27430486467c98221f2787da730ad6192dc443302bd1035bad",
+        "patch": "d06fc7e11a5db3d3593c2c4d9a4d5fa06bd8c8a43e8f5abe2d23905a3c123ee2",
+        "identity": "d06fc7e11a5db3d3593c2c4d9a4d5fa06bd8c8a43e8f5abe2d23905a3c123ee2"
+      }
+    },
+    {
+      "id": "solidcraft-compare-blanks",
+      "app": "solidcraft",
+      "title": "Compare blanks",
+      "summary": "Compare rectangular billet and round bar stock, allowance, volume removed, and yield per solid.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=solidcraft-compare-blanks",
+      "status": "source",
+      "source": {
+        "id": "solidcraft-compare-blanks",
+        "version": 1,
+        "base": "dd93d97dabb9425838c3523bcd2a2a827ea37c09",
+        "manifest": "1103e8beef989a585364ea671f85b302dd8e5170c4a168b22c36684d42010ddd",
+        "patch": "50e0b54eaa26d176d21885a3febb0ea9954210c60eb5eb943dab2dbd183e9789",
+        "identity": "50e0b54eaa26d176d21885a3febb0ea9954210c60eb5eb943dab2dbd183e9789"
+      }
+    },
+    {
+      "id": "texturecraft-check-seams",
+      "app": "texturecraft",
+      "title": "Check seams",
+      "summary": "Compare opposite edges of a composed channel against nearby gradients and mark the worst wrap seams.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=texturecraft-check-seams",
+      "status": "source",
+      "source": {
+        "id": "texturecraft-check-seams",
+        "version": 1,
+        "base": "ba453860ff28cca2a571b95cebbe19753a8713e5",
+        "manifest": "b6df4818a8d5714216ac081e1cfe529be05df31dc11825deef0e84979d3542af",
+        "patch": "df17c3097534d43311e759eba16742a419a96d816ca8dffdb534c7931efc6845",
+        "identity": "df17c3097534d43311e759eba16742a419a96d816ca8dffdb534c7931efc6845"
+      }
+    },
+    {
+      "id": "texturecraft-budget-maps",
+      "app": "texturecraft",
+      "title": "Budget maps",
+      "summary": "Estimate delivery memory by set and channel with mip levels, comparing full and half resolution formats.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=texturecraft-budget-maps",
+      "status": "source",
+      "source": {
+        "id": "texturecraft-budget-maps",
+        "version": 1,
+        "base": "ba453860ff28cca2a571b95cebbe19753a8713e5",
+        "manifest": "4aefd5a8c6474b10bf0124f06d3b950c437718bfe3c6aaed95c8b2150166d0d8",
+        "patch": "e609f9db18d2ae9788efb346447ca881558e6826b07f147907cfe5eeaceec5d5",
+        "identity": "e609f9db18d2ae9788efb346447ca881558e6826b07f147907cfe5eeaceec5d5"
+      }
+    },
+    {
+      "id": "photocraft-check-fringes",
+      "app": "photocraft",
+      "title": "Check fringes",
+      "summary": "Spot white and dark matte halo fringes in Select and Mask.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=photocraft-check-fringes",
+      "status": "source",
+      "source": {
+        "id": "photocraft-check-fringes",
+        "version": 1,
+        "base": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
+        "manifest": "887997c77619752367306fca4dbd8f5d59b6b53bc2b6b8828b32c0ef94fd0a3e",
+        "patch": "8ae23052d0b8cf0c868434cefa316cd102882e02135ab7cd1e1ae17baa1299e1",
+        "identity": "8ae23052d0b8cf0c868434cefa316cd102882e02135ab7cd1e1ae17baa1299e1"
+      }
+    },
+    {
+      "id": "posthog-rotate-dashboards",
+      "app": "posthog",
+      "title": "Rotate dashboards",
+      "summary": "Cycle through product, revenue and reliability dashboards on one fullscreen team display.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=posthog-rotate-dashboards",
+      "status": "source",
+      "source": {
+        "id": "posthog-rotate-dashboards",
+        "version": 1,
+        "base": "91bf421c3992a75773e7b2a5194978f76b57fa22",
+        "manifest": "60ea5da28ce9f57db2668aab98b72bbf45abea051c64ad9d21ff0cd006b790d5",
+        "patch": "6dd46d9333cafc8974b4f324001e8328695b084cd011b0199c0b657802f2a504",
+        "identity": "6dd46d9333cafc8974b4f324001e8328695b084cd011b0199c0b657802f2a504"
+      }
+    },
+    {
+      "id": "opendesign-comments",
+      "app": "opendesign",
+      "title": "Design feedback",
+      "summary": "Mention @Claude in an OpenDesign comment.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=opendesign-comments",
+      "status": "source",
+      "source": {
+        "id": "opendesign-comments",
+        "version": 1,
+        "base": "ed27ee546ea8a3a99e8842dbf118c4ecce8073e1",
+        "manifest": "a92482b795538e1cd940857fbbf7aa5704189de9cc4ded61bafe8e478d59ea1d",
+        "patch": "4858f0acf774145eba6f3fa052471195c1e3664993f9abdd1ec3ee669447b562",
+        "identity": "4858f0acf774145eba6f3fa052471195c1e3664993f9abdd1ec3ee669447b562"
+      }
+    },
+    {
+      "id": "opendesign-check-tap-targets",
+      "app": "opendesign",
+      "title": "Check tap targets",
+      "summary": "Find small buttons and links at the current preview size.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=opendesign-check-tap-targets",
+      "status": "source",
+      "source": {
+        "id": "opendesign-check-tap-targets",
+        "version": 1,
+        "base": "ed27ee546ea8a3a99e8842dbf118c4ecce8073e1",
+        "manifest": "5ef10f4b15f3b87e15978201ca1afb23219a9fb342596c849a72208172acb096",
+        "patch": "07bb9072b7a78825102819ab0631bfa4e57f72a88927081ce3d48f7dcab76910",
+        "identity": "07bb9072b7a78825102819ab0631bfa4e57f72a88927081ce3d48f7dcab76910"
+      }
+    },
+    {
+      "id": "presenton-comments",
+      "app": "presenton",
+      "title": "Deck feedback",
+      "summary": "Ask @Claude to refine a slide.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=presenton-comments",
+      "status": "source",
+      "source": {
+        "id": "presenton-comments",
+        "version": 1,
+        "base": "604acf2e385e436367ee8179f1a7d47de44394ad",
+        "manifest": "e0a723d841b4392fa9043ed90c968b6d484f1d907ca6c9f235123dc6ac71637c",
+        "patch": "e71d3b1ef4c3815797f6c328e6673715b823f939881836191b150aa16078deb0",
+        "identity": "e71d3b1ef4c3815797f6c328e6673715b823f939881836191b150aa16078deb0"
+      }
+    },
+    {
+      "id": "presenton-flag-overflow",
+      "app": "presenton",
+      "title": "Flag overflow",
+      "summary": "Jump to slides with clipped text.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=presenton-flag-overflow",
+      "status": "source",
+      "source": {
+        "id": "presenton-flag-overflow",
+        "version": 1,
+        "base": "604acf2e385e436367ee8179f1a7d47de44394ad",
+        "manifest": "e64ee59dfd8177f41dd1871cdfaae6de71898fd7f158a5e82dabf918207ae034",
+        "patch": "d25021c5621aaff22dc0de286b1698bb341f28e8896ebe39facbdf298eb93ab8",
+        "identity": "d25021c5621aaff22dc0de286b1698bb341f28e8896ebe39facbdf298eb93ab8"
+      }
+    },
+    {
+      "id": "pireel-import-captions",
+      "app": "pireel",
+      "title": "Import captions",
+      "summary": "Bring an SRT file onto the timeline as editable captions.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=pireel-import-captions",
+      "status": "source",
+      "source": {
+        "id": "pireel-import-captions",
+        "version": 1,
+        "base": "f5a06e00da77573c52b324864a3742f5ca706aa5",
+        "manifest": "9a3ced7fa236cef5d7bca260d439638a6a1a54be6a88a393e3ca561056eb895e",
+        "patch": "d237e1231f639e3680516460d8402644ce26d44dc35a292b390a81bcc8cb03b3",
+        "identity": "d237e1231f639e3680516460d8402644ce26d44dc35a292b390a81bcc8cb03b3"
+      }
+    },
+    {
+      "id": "pireel-correct-all",
+      "app": "pireel",
+      "title": "Find and replace",
+      "summary": "Correct a name or phrase across captions without changing their timing.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=pireel-correct-all",
+      "status": "source",
+      "source": {
+        "id": "pireel-correct-all",
+        "version": 1,
+        "base": "f5a06e00da77573c52b324864a3742f5ca706aa5",
+        "manifest": "c9a4d4341e3be78d65dc90d51bb6745049747e6ff6b00a748e401afa342d9cd5",
+        "patch": "fa10695af48abc68d11d0ff29781b49f2a6357fe3ca86a8aa74e8d4df891150f",
+        "identity": "fa10695af48abc68d11d0ff29781b49f2a6357fe3ca86a8aa74e8d4df891150f"
+      }
+    },
+    {
+      "id": "musescore-find-parallels",
+      "app": "musescore",
+      "title": "Find parallels",
+      "summary": "Step through parallel 5ths and octaves between two parts using native selection.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=musescore-find-parallels",
+      "status": "desktop"
+    },
+    {
+      "id": "musescore-check-page-turns",
+      "app": "musescore",
+      "title": "Check page turns",
+      "summary": "Jump to part page breaks with too little rest to turn the page.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=musescore-check-page-turns",
+      "status": "desktop"
+    },
+    {
+      "id": "audacity-detect-plosives",
+      "app": "audacity",
+      "title": "Detect plosives",
+      "summary": "Label the pops and thumps in a voice recording so you can fix each one.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=audacity-detect-plosives",
+      "status": "desktop"
+    },
+    {
+      "id": "audacity-tame-sibilance",
+      "app": "audacity",
+      "title": "Tame sibilance",
+      "summary": "Soften harsh S and SH sounds in a voice recording.",
+      "url": "https://www.agent-native.com/apps/?tab=mods&mod=audacity-tame-sibilance",
       "status": "desktop"
     }
   ]

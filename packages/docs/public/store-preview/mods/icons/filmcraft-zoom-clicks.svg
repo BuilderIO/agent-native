@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="filmcraft-zoom-clicks" x1="12" y1="2" x2="52" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#647CFF"/>
+      <stop offset="1" stop-color="#3D32BD"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="url(#filmcraft-zoom-clicks)"/>
+  <circle cx="28" cy="28" r="16" stroke="#FFF" stroke-width="4.5"/>
+  <path d="m40 40 11 11" stroke="#FFF" stroke-width="6" stroke-linecap="round"/>
+  <path d="m22 19 15 10-7 1-4.5 6.5Z" fill="#FFF" stroke="#FFF" stroke-linejoin="round"/>
+</svg>

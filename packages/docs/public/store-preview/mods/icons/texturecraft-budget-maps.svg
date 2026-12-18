@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="tc-budget-bg" x1="10" y1="2" x2="54" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D77435"/>
+      <stop offset="1" stop-color="#8F4214"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="url(#tc-budget-bg)"/>
+  <rect x="11" y="12" width="24" height="24" rx="4" fill="#FFFFFF"/>
+  <rect x="39" y="12" width="14" height="14" rx="3" fill="#F8DEC9"/>
+  <rect x="39" y="30" width="8" height="8" rx="2" fill="#EBBF9E"/>
+  <rect x="11" y="42" width="42" height="10" rx="4" fill="#6E300D"/>
+  <rect x="13" y="44" width="24" height="6" rx="2.5" fill="#FFFFFF"/>
+  <rect x="39" y="44" width="12" height="6" rx="2.5" fill="#34D399"/>
+</svg>
