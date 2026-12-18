@@ -110,7 +110,8 @@ const zhCN = {
       "excalidraw-code-window": "为 Excalidraw 草图中的代码片段添加语法高亮。",
       "super-productivity-focus3":
         "固定今天的三项要事。折叠其余任务后，紧急任务仍然可见。",
-      "squoosh-batch-compression": "比较文件大小，分别下载压缩后的 JPEG 图片。",
+      "squoosh-batch-compression":
+        "比较文件大小，逐个保存 JPEG 图片或将它们打包成一个 ZIP 文件。",
       "opencode-review": "将文件标记为已审阅，然后跳转到下一处差异。",
       "figcraft-classic-tools":
         "将工具固定在顶部，左侧显示图层，右侧显示设计选项。",

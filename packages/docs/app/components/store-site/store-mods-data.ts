@@ -37,6 +37,8 @@ export type ModAppId = Mod["app"];
 export function modImage(mod: Mod) {
   if (mod.id === "appflowy-assistant" || mod.id === "photocraft-history-wipe")
     return undefined;
+  if (mod.id === "squoosh-batch-compression")
+    return "/store-preview/mods/squoosh-batch-compression-detail.webp";
   const extension =
     mod.id === "last-project" || mod.id === "posthog-dense" ? "svg" : "webp";
   return "/store-preview/mods/" + mod.id + "." + extension;

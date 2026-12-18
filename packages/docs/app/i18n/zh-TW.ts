@@ -109,7 +109,8 @@ const messages = {
         "為 Excalidraw 草圖中的程式碼片段加上語法醒目提示。",
       "super-productivity-focus3":
         "釘選今天的三項要務。摺疊其他工作後，緊急工作仍會顯示。",
-      "squoosh-batch-compression": "比較檔案大小，個別下載壓縮後的 JPEG 圖片。",
+      "squoosh-batch-compression":
+        "比較檔案大小，逐一儲存 JPEG 圖片，或將所有圖片打包成一個 ZIP 檔。",
       "opencode-review": "將檔案標示為已檢閱，然後跳至下一處差異。",
       "figcraft-classic-tools":
         "將工具固定在頂端，左側顯示圖層，右側顯示設計選項。",

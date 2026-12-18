@@ -4,7 +4,7 @@ import { Link, useSearchParams } from "react-router";
 
 import { apps } from "./store-content";
 import { ModCloseUp } from "./store-mod-detail";
-import { modArtwork } from "./store-mod-details";
+import { modArtwork, modDetail } from "./store-mod-details";
 import { useModCopy } from "./store-mods-copy";
 import {
   type Mod,
@@ -124,6 +124,7 @@ export function ModsBrowser({
   const appName = useAppName();
   const [params, setParams] = useSearchParams();
   const art = selected && modArtwork(selected);
+  const frame = art?.listing?.wide ?? (selected && modDetail(selected)) ?? art;
   function setAppId(id: string) {
     const next = new URLSearchParams(params);
     next.delete("mod");
@@ -169,21 +170,31 @@ export function ModsBrowser({
       </div>
       {selected && (
         <article className="grid gap-6 rounded-2xl border border-solid border-[var(--b-border-default)] p-5 md:grid-cols-2">
-          {art ? (
+          {art && frame ? (
             <a
-              href={art.screenshot}
+              href={frame.screenshot}
               className="grid min-w-0 cursor-zoom-in content-center gap-3 rounded-xl"
             >
-              <ModCloseUp detail={art} />
-              <img
-                src={art.screenshot}
-                width={art.width}
-                height={art.height}
-                loading="lazy"
-                decoding="async"
-                alt={copy.name(selected.id)}
-                className="h-auto w-full rounded-xl"
-              />
+              {!art.listing && <ModCloseUp detail={art} />}
+              <picture>
+                {art.listing && (
+                  <source
+                    media="(width < 48rem)"
+                    srcSet={art.listing.narrow.screenshot}
+                    width={art.listing.narrow.width}
+                    height={art.listing.narrow.height}
+                  />
+                )}
+                <img
+                  src={frame.screenshot}
+                  width={frame.width}
+                  height={frame.height}
+                  loading="lazy"
+                  decoding="async"
+                  alt={copy.name(selected.id)}
+                  className="block h-auto w-full rounded-xl"
+                />
+              </picture>
             </a>
           ) : (
             <div

@@ -160,7 +160,7 @@ const deDE = {
       "super-productivity-focus3":
         "Hefte drei Prioritäten für heute an. Dringende Aufgaben bleiben beim Einklappen sichtbar.",
       "squoosh-batch-compression":
-        "Vergleiche Dateigrößen und lade jedes komprimierte JPEG einzeln herunter.",
+        "Vergleiche die Dateigrößen und speichere die JPEGs einzeln oder zusammen in einer ZIP-Datei.",
       "opencode-review":
         "Markiere eine Datei als geprüft und wechsle zur nächsten Änderung.",
       "figcraft-classic-tools":

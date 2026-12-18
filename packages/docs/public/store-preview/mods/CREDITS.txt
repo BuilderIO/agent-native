@@ -13,3 +13,10 @@ https://github.com/storytold/pdfcraft
 HyperFrames · Linked Narration
 https://github.com/heygen-com/hyperframes
 The close-ups show the original Narration panel rendered in isolation with a sample project and simulated audio. The wider images show the editor.
+
+Squoosh · Batch Compression
+https://github.com/GoogleChromeLabs/squoosh
+Lake and Mountain by James Wheeler, via Pexels
+https://www.pexels.com/photo/lake-and-mountain-417074/
+Landscape Photography of Snowy Mountain by Eberhard Grossgasteiger, via Pexels
+https://www.pexels.com/photo/landscape-photography-of-snowy-mountain-1366919/

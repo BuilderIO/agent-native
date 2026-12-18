@@ -158,7 +158,7 @@ const ptBR = {
       "super-productivity-focus3":
         "Fixe três prioridades para hoje. As tarefas urgentes continuam visíveis ao recolher as demais.",
       "squoosh-batch-compression":
-        "Compare os tamanhos dos arquivos e baixe cada JPEG compactado separadamente.",
+        "Compare os tamanhos dos arquivos e salve os JPEGs separadamente ou juntos em um arquivo ZIP.",
       "opencode-review":
         "Marque um arquivo como revisado e pule para a próxima diferença.",
       "figcraft-classic-tools":

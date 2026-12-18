@@ -1,10 +1,14 @@
 import enUS from "../../i18n/en-US";
 import { modImage, type Mod } from "./store-mods-data";
 
-export type ModArtwork = {
+type ModFrame = {
   screenshot: string;
   width: number;
   height: number;
+};
+
+export type ModArtwork = ModFrame & {
+  listing?: { narrow: ModFrame; wide: ModFrame };
   // Use an original high-density capture when the editor frame has too few pixels.
   focus:
     | {
@@ -100,9 +104,21 @@ const cardArt: Partial<Record<Mod["id"], Omit<ModArtwork, "screenshot">>> = {
     focus: { after: [810, 224], width: 826, height: 452 },
   },
   "squoosh-batch-compression": {
-    width: 2560,
-    height: 1736,
-    focus: { after: [163, 23], width: 1118, height: 790 },
+    width: 1170,
+    height: 942,
+    focus: { after: [0, 0], width: 1170, height: 942 },
+    listing: {
+      narrow: {
+        screenshot: "/store-preview/mods/squoosh-batch-compression-narrow.webp",
+        width: 1170,
+        height: 1716,
+      },
+      wide: {
+        screenshot: "/store-preview/mods/squoosh-batch-compression-wide.webp",
+        width: 2484,
+        height: 1035,
+      },
+    },
   },
   "opencode-review": {
     width: 2400,
