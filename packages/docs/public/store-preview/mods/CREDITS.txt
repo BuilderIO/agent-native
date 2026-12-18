@@ -78,3 +78,23 @@ The Immich screenshots use generated images. The other app notices are in ../app
 The paired FigCraft and OpenPencil color vision charts, Ghostty tab switch,
 and Univer match and unpivot results are original Agent-Native Desktop Store
 captures of sample projects, terminal output and fictional customer data.
+
+The Agent-Native Desktop Store supplied the mod previews and icons. The icons
+are original artwork under the MIT license. See ../apps/CREDITS.txt for
+the applications, their authors, source links and license notices.
+
+Audacity 4.0.2 uses a synthetic voice recording with harmonics, thumps and
+noise bursts. MuseScore Studio 4.7.8 uses synthetic MusicXML scores. Both
+were captured in isolated profiles on Apple silicon Macs.
+
+LightCraft 0.22.0 uses bundled demo photos and a crop of The Tetons and the
+Snake River by Ansel Adams (1942, U.S. National Archives, public domain).
+Pireel uses James Wheeler’s photograph of Moraine Lake (Pexels License).
+https://www.pexels.com/photo/lake-and-mountain-417074/
+
+DeckCraft uses the Northern Lights example. WordCraft and NoteCraft use sample
+project notes. MailCraft uses its built-in sample mailbox. FilmCraft uses
+demo footage with custom markers and clicks. SoundCraft uses Midnight Groove.
+SolidCraft and TextureCraft use the sample part and Material Ball projects.
+JS Paint shows original butterfly and seamless tile art. Plannotator uses
+a synthetic Markdown document. DBeaver uses a sample SQLite database.

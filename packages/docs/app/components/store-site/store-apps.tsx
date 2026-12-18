@@ -2,11 +2,13 @@ import { useT } from "@agent-native/core/client/i18n";
 import {
   IconArrowLeft,
   IconArrowUpRight,
+  IconChevronRight,
   IconSearch,
 } from "@tabler/icons-react";
-import { useState } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
 
+import { useShellSettled } from "../../shell-ready";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { alternativesForApp } from "./store-alternatives-data";
 import {
@@ -28,7 +30,7 @@ import { StoreActions } from "./store-open";
 import { tint } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
 import { matchesSearch, useModSearch } from "./store-search";
-import { StoreSectionNav } from "./store-section-nav";
+import { scrollerOf, StoreSectionNav } from "./store-section-nav";
 import { useAppShelves } from "./store-shelf";
 import { useStorePath } from "./store-site-flag";
 import snapshot from "./store-stars.json";
@@ -62,45 +64,97 @@ function count(app: App) {
     ] ?? 0
   );
 }
+function pageScroller(element: HTMLElement) {
+  const scroller = scrollerOf(element);
+  return scroller instanceof Window
+    ? (document.scrollingElement ?? document.documentElement)
+    : scroller;
+}
+
+const shelfLink =
+  "inline-flex shrink-0 items-center gap-1 border-0 bg-transparent p-0 text-sm font-medium text-[var(--b-text-primary)] no-underline hover:opacity-75 cursor-pointer";
 function AppShelves({
   shelves,
   previous,
   category,
   discover,
-  setTab,
+  tabPath,
+  remember,
 }: {
   category?: AppGroupId | undefined;
   discover: boolean;
-  setTab: (next: Tab, group?: string) => void;
+  tabPath: (next: Tab, group?: string) => string;
+  remember: (id: AppGroupId, trigger: HTMLElement) => void;
 } & ReturnType<typeof useAppShelves>) {
   const t = useT();
+  const navigate = useNavigate();
+  const { state } = useLocation();
+  function seeAll(id?: AppGroupId) {
+    return (
+      <Link
+        className={shelfLink}
+        to={id ? tabPath("apps", id) : tabPath("mods")}
+        state={id ? { fromDiscover: true } : undefined}
+        onClick={(event) => {
+          if (id) remember(id, event.currentTarget);
+        }}
+      >
+        {t("store.seeAll")}
+        <IconChevronRight size={16} className="rtl:rotate-180" aria-hidden />
+      </Link>
+    );
+  }
+  const back = (
+    <>
+      <IconArrowLeft size={16} className="rtl:rotate-180" aria-hidden />
+      {t("store.discover")}
+    </>
+  );
+  function action(id: AppGroupId) {
+    if (discover) return seeAll(id);
+    if (id !== category) return null;
+    return state?.fromDiscover ? (
+      <button
+        type="button"
+        className={shelfLink}
+        onClick={() => void navigate(-1)}
+      >
+        {back}
+      </button>
+    ) : (
+      <Link className={shelfLink} to={tabPath("discover")}>
+        {back}
+      </Link>
+    );
+  }
   return (
     <>
-      {shelves
-        .filter((shelf) => !category || shelf.id === category)
-        .map(({ id, tiles, rows }, index) => (
-          <Shelf
-            key={id}
-            title={t(`store.${id}`)}
-            onSeeAll={discover ? () => setTab("apps", id) : undefined}
-          >
-            {tiles.length > 0 && (
-              <div className={promoGrid}>
-                {tiles.map(({ item: app, theme }) => (
-                  <PromoTile
-                    key={app.id}
-                    app={app}
-                    theme={theme}
-                    eager={!discover && index === 0}
-                  />
-                ))}
-              </div>
-            )}
-            <AppRows list={discover ? rows : mixApps(rows)} scroll={discover} />
-          </Shelf>
-        ))}
+      {shelves.map(({ id, tiles, rows }, index) => (
+        <Shelf
+          key={id}
+          title={t(`store.${id}`)}
+          headingId={"category-" + id}
+          action={action(id)}
+        >
+          {tiles.length > 0 && (
+            <div className={promoGrid}>
+              {tiles.map(({ item: app, theme }) => (
+                <PromoTile
+                  key={app.id}
+                  app={app}
+                  theme={theme}
+                  eager={
+                    !discover && (category ? id === category : index === 0)
+                  }
+                />
+              ))}
+            </div>
+          )}
+          <AppRows list={discover ? rows : mixApps(rows)} scroll={discover} />
+        </Shelf>
+      ))}
       {discover && (
-        <Shelf title={t("store.popularMods")} onSeeAll={() => setTab("mods")}>
+        <Shelf title={t("store.popularMods")} action={seeAll()}>
           <DiscoverMods previous={previous} />
         </Shelf>
       )}
@@ -111,10 +165,8 @@ function AppShelves({
 export function StoreApps() {
   const storePath = useStorePath();
   const t = useT();
-  const [sort, setSort] = useState("category");
   const [params, setParams] = useSearchParams();
-  const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, state, key } = useLocation();
   const tab = /\/apps\/mods\/?$/.test(pathname)
     ? "mods"
     : (tabs.find((id) => id === params.get("tab")) ?? "discover");
@@ -127,9 +179,13 @@ export function StoreApps() {
       "?tab=apps" + (group ? "&category=" + group : ""),
     );
   }
-  function setTab(next: Tab, group?: string) {
-    setSort("category");
-    void navigate(tabPath(next, group));
+  const order = params.get("sort");
+  const sort = order === "stars" || order === "name" ? order : "category";
+  function setSort(value: string) {
+    const next = new URLSearchParams(params);
+    if (value === "category") next.delete("sort");
+    else next.set("sort", value);
+    setParams(next, { replace: true, preventScrollReset: true, state });
   }
   const selected =
     tab === "mods"
@@ -143,7 +199,7 @@ export function StoreApps() {
     next.delete("mod");
     if (value) next.set("q", value);
     else next.delete("q");
-    setParams(next, { replace: true, preventScrollReset: true });
+    setParams(next, { replace: true, preventScrollReset: true, state });
   }
   const category =
     tab === "apps"
@@ -151,7 +207,46 @@ export function StoreApps() {
       : undefined;
   const term = query.trim().toLowerCase();
   const matchesMod = useModSearch(term);
-  const catalog = category ? appsInGroup(category.id) : storeApps;
+  const settled = useShellSettled();
+  const position = useRef<{
+    key: string;
+    id: AppGroupId;
+    top: number;
+    left: number;
+  } | null>(null);
+  function remember(id: AppGroupId, trigger: HTMLElement) {
+    const rail = trigger.closest("section")?.querySelector("ul");
+    position.current = {
+      key,
+      id,
+      top: pageScroller(trigger).scrollTop,
+      left: rail?.scrollLeft ?? 0,
+    };
+  }
+  const target = !term && sort === "category" ? category?.id : undefined;
+  useLayoutEffect(() => {
+    if (target) {
+      // Hydration can change the height of earlier shelves when the promo picks settle.
+      const heading = document.getElementById("category-" + target);
+      heading?.scrollIntoView({ block: "start" });
+      heading?.focus({ preventScroll: true });
+      return;
+    }
+    const saved = position.current;
+    if (tab !== "discover" || !saved || saved.key !== key) return;
+    const section = document
+      .getElementById("category-" + saved.id)
+      ?.closest("section");
+    if (!section) return;
+    pageScroller(section).scrollTop = saved.top;
+    section
+      .querySelector("ul")
+      ?.scrollTo({ left: saved.left, behavior: "instant" });
+    section
+      .querySelector<HTMLAnchorElement>("h2 + a")
+      ?.focus({ preventScroll: true });
+  }, [key, tab, target, settled]);
+  const catalog = term && category ? appsInGroup(category.id) : storeApps;
   const named = term
     ? catalog.filter((app) => {
         const name = app.name.toLowerCase();
@@ -255,7 +350,6 @@ export function StoreApps() {
                 aria-selected={tab === id}
                 aria-controls="store-tabpanel"
                 tabIndex={tab === id ? 0 : -1}
-                onClick={() => setSort("category")}
                 onKeyDown={(event) => onKeyDown(event, index)}
                 className={
                   "-mb-px cursor-pointer whitespace-nowrap border-0 border-b-2 border-solid bg-transparent px-4 py-3 text-[15px] font-medium no-underline hover:no-underline " +
@@ -308,22 +402,12 @@ export function StoreApps() {
               <>
                 {tab === "discover" && (
                   <Shelf title={t("store.featured")}>
-                    <FeaturedApps eager />
+                    <FeaturedApps discover />
                   </Shelf>
                 )}
                 {tab === "apps" && (
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    {category ? (
-                      <button
-                        className="inline-flex cursor-pointer items-center gap-2 border-0 bg-transparent text-sm"
-                        onClick={() => setTab("apps")}
-                      >
-                        <IconArrowLeft size={16} aria-hidden />
-                        {t("store.all")}
-                      </button>
-                    ) : (
-                      <h2 className={title}>{t("store.all")}</h2>
-                    )}
+                    <h2 className={title}>{t("store.all")}</h2>
                     <select
                       aria-label={t("store.sort")}
                       value={sort}
@@ -349,7 +433,8 @@ export function StoreApps() {
                     {...overview}
                     category={category?.id}
                     discover={tab === "discover"}
-                    setTab={setTab}
+                    tabPath={tabPath}
+                    remember={remember}
                   />
                 )}
               </>

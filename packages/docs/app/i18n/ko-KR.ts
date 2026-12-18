@@ -345,7 +345,228 @@ const koKR = {
         link: "Excalidraw 사용자가 격자 내보내기를 원하는 이유",
       },
     },
+    listing: {
+      opendesign: {
+        overview:
+          "로컬 버전의 OpenDesign에서 프로토타입을 검토하고 각 요소에 질문을 남길 수 있습니다.",
+        features: {
+          "0": "코드 검사",
+          "1": "요소에 댓글 고정",
+          "2": "디자인 템플릿 탐색",
+        },
+      },
+      pireel: {
+        overview:
+          "타임라인에서 클립을 자르고 정렬한 뒤 자막 스타일을 설정하고 MP4로 내보내세요. 이 버전은 클라우드 AI와 받아쓰기를 지원하지 않습니다.",
+        features: {
+          "0": "동영상 클립 가져오기",
+          "1": "자막 스타일 설정",
+          "2": "MP4로 내보내기",
+        },
+      },
+      presenton: {
+        overview:
+          "로컬 버전의 Presenton에서 직접 슬라이드를 만들거나 사용자가 설정한 모델로 생성할 수 있습니다.",
+        features: {
+          "0": "슬라이드 텍스트 편집",
+          "1": "레이아웃 변경",
+          "2": "개요 검토",
+        },
+      },
+    },
+    modNames: {
+      "drawdb-copy-join": "JOIN 복사",
+      "drawdb-find-unindexed-keys": "인덱스 없는 키 찾기",
+      "stackedit-paste-table": "표 붙여넣기",
+      "stackedit-check-anchors": "앵커 확인",
+      "mermaid-rename-node": "이름 변경 미리 보기",
+      "mermaid-number-edges": "간선 번호 표시",
+      "plannotator-check-overlaps": "겹침 확인",
+      "plannotator-check-anchors": "앵커 확인",
+      "open-webui-compare-answers": "답변 비교",
+      "open-webui-collect-code": "코드 모으기",
+      "svgedit-select-matching-paint": "일치하는 색상 선택",
+      "svgedit-merge-shades": "비슷한 색상 병합",
+      "graphviz-trace-branch": "분기 추적",
+      "graphviz-shortest-route": "최단 경로",
+      "jsoncrack-create-patch": "패치 만들기",
+      "jsoncrack-find-outliers": "이상치 찾기",
+      "dbeaver-compare-results": "결과 비교",
+      "figcraft-check-tap-zones": "터치 영역 확인",
+      "openpencil-preview-breakpoints": "중단점 미리보기",
+      "openslide-speaker-teleprompter": "발표자용 프롬프터",
+      "hyperframes-zoom-clicks": "클릭 위치 확대",
+      "pdfcraft-interleave-scans": "스캔 교차 병합",
+      "pdfcraft-split-spreads": "펼침면 분할",
+      "jspaint-mirror-brush": "미러 브러시",
+      "jspaint-tile-preview": "타일 미리보기",
+      "deckcraft-estimate-pacing": "발표 시간 예상",
+      "deckcraft-flag-overflow": "넘친 텍스트 표시",
+      "wordcraft-find-repeats": "중복 단락 찾기",
+      "wordcraft-check-acronyms": "약어 확인",
+      "designcraft-size-cover": "표지 크기 계산",
+      "designcraft-weigh-copies": "인쇄물 무게 계산",
+      "cadcraft-total-paths": "경로 길이 합산",
+      "cadcraft-group-circles": "원 그룹화",
+      "filmcraft-copy-chapters": "챕터 복사",
+      "filmcraft-zoom-clicks": "클릭 위치 확대",
+      "soundcraft-select-alternates": "한 음씩 건너뛰어 선택",
+      "soundcraft-strum-chords": "코드 스트럼",
+      "materialcraft-find-dead-ends": "막힌 분기 찾기",
+      "materialcraft-trace-impact": "영향 추적",
+      "effectcraft-find-gaps": "공백 찾기",
+      "effectcraft-find-busy-frames": "겹침 찾기",
+      "notecraft-show-backlinks": "백링크 보기",
+      "notecraft-find-broken-links": "깨진 링크 찾기",
+      "mailcraft-split-inbox": "받은편지함 나누기",
+      "mailcraft-check-audience": "수신자 확인",
+      "vectorcraft-compare-gaps": "간격 비교",
+      "vectorcraft-flag-fractional-edges": "소수 픽셀 가장자리 표시",
+      "lightcraft-focus-peaking": "초점 피킹",
+      "lightcraft-blink-compare": "깜박임 비교",
+      "solidcraft-check-bed-fit": "베드 크기 확인",
+      "solidcraft-compare-blanks": "소재 블랭크 비교",
+      "texturecraft-check-seams": "이음새 확인",
+      "texturecraft-budget-maps": "맵 메모리 예산",
+      "photocraft-check-fringes": "프린지 확인",
+      "posthog-rotate-dashboards": "대시보드 순환 표시",
+      "opendesign-comments": "디자인 피드백",
+      "opendesign-check-tap-targets": "터치 영역 확인",
+      "presenton-comments": "덱 피드백",
+      "presenton-flag-overflow": "넘친 텍스트 표시",
+      "pireel-import-captions": "자막 가져오기",
+      "pireel-correct-all": "찾기 및 바꾸기",
+      "musescore-find-parallels": "병행 5도/8도 찾기",
+      "musescore-check-page-turns": "페이지 넘김 확인",
+      "audacity-detect-plosives": "파열음 찾기",
+      "audacity-tame-sibilance": "치찰음 줄이기",
+    },
     modSummaries: {
+      "drawdb-copy-join": "두 테이블 사이의 가장 짧은 SQL JOIN을 복사하세요.",
+      "drawdb-find-unindexed-keys":
+        "일치하는 인덱스가 없는 외래 키를 찾으세요.",
+      "stackedit-paste-table":
+        "스프레드시트의 셀 범위를 편집기에 붙여넣어 마크다운 표를 만드세요.",
+      "stackedit-check-anchors":
+        "미리 보기에서 제목 링크를 마우스 오른쪽 버튼으로 클릭해 끊어진 링크를 찾고 해당 마크다운으로 이동하세요.",
+      "mermaid-rename-node":
+        "노드 ID를 바꾸기 전에 변경될 모든 줄을 확인하세요.",
+      "mermaid-number-edges":
+        "linkStyle 번호를 확인하고 간선에서 해당 코드로 이동하세요.",
+      "plannotator-check-overlaps":
+        "피드백을 보내기 전에 같은 단어를 건드리는 수정 사이를 오갑니다.",
+      "plannotator-check-anchors":
+        "연결되지 않는 링크에서 Markdown의 해당 위치로 이동합니다.",
+      "open-webui-compare-answers":
+        "같은 질문에 대한 두 답변에서 어떤 단어나 줄이 달라졌는지 확인하세요.",
+      "open-webui-collect-code":
+        "답변의 모든 코드 블록을 순서대로 하나의 Markdown 파일로 다운로드하세요.",
+      "svgedit-select-matching-paint":
+        "그라데이션이나 상속된 스타일은 건드리지 않고 동일한 단색 채우기 또는 선이 있는 잠금 해제된 표시 도형을 선택합니다.",
+      "svgedit-merge-shades":
+        "팔레트에서 거의 동일한 단색 채우기를 미리 보고 한 번의 실행 취소 단계로 통합합니다.",
+      "graphviz-trace-branch":
+        "렌더링된 노드를 마우스 오른쪽 버튼으로 클릭해 DOT 소스를 수정하지 않고 도달할 수 없는 노드를 흐리게 표시합니다. Escape 키로 해제합니다.",
+      "graphviz-shortest-route":
+        "시작 노드를 마우스 오른쪽 버튼으로 클릭하고 대상 노드를 선택해 가장 적은 방향 간선을 강조 표시합니다. Escape 키로 해제합니다.",
+      "jsoncrack-create-patch":
+        "Tools를 열어 붙여넣은 JSON에 대한 RFC 6902 JSON Patch 편집 목록을 생성하고 내보냅니다.",
+      "jsoncrack-find-outliers":
+        "배열을 마우스 오른쪽 버튼으로 클릭해 키가 누락되었거나 값 타입이 일치하지 않는 객체로 이동합니다. Escape 키로 해제합니다.",
+      "dbeaver-compare-results":
+        "열려 있는 두 SQL 결과에서 추가, 삭제, 변경된 셀을 찾습니다.",
+      "figcraft-check-tap-zones":
+        "Dev Mode에서 탭 대상 크기와 영역 겹침을 점검합니다.",
+      "openpencil-preview-breakpoints":
+        "같은 결제 화면을 휴대폰, 태블릿, 데스크톱 너비로 보고 버튼이 화면 밖으로 밀리는지 확인하세요.",
+      "openslide-speaker-teleprompter":
+        "다음 슬라이드와 경과 시간을 확인하면서 자동으로 스크롤되는 발표자 노트를 읽으세요.",
+      "hyperframes-zoom-clicks":
+        "녹화의 클릭 기록을 사용해 클릭한 컨트롤을 확대합니다.",
+      "pdfcraft-interleave-scans":
+        "앞면 묶음과 역순 뒷면 묶음을 올바른 페이지 순서의 PDF 하나로 합칩니다.",
+      "pdfcraft-split-spreads":
+        "이미지 하나에 책 두 페이지가 담긴 스캔을 순서대로 읽기 쉬운 개별 페이지로 나눕니다.",
+      "jspaint-mirror-brush":
+        "가로 또는 세로 브러시 미러링으로 대칭 모양을 한 번의 스트로크로 그립니다.",
+      "jspaint-tile-preview":
+        "가운데 타일을 그리면서 매끄러운 패턴을 실시간 3x3 그리드로 미리 봅니다.",
+      "deckcraft-estimate-pacing":
+        "발표자 노트를 읽는 데 설정한 시간보다 오래 걸리는 슬라이드를 찾습니다.",
+      "deckcraft-flag-overflow":
+        "자동 맞춤 후에도 글자가 테두리를 벗어나는 텍스트 상자로 이동합니다.",
+      "wordcraft-find-repeats": "문서에서 내용이 같은 단락 사이를 이동합니다.",
+      "wordcraft-check-acronyms":
+        "전체 명칭을 설명하기 전에 사용한 약어를 찾습니다.",
+      "designcraft-size-cover":
+        "무선 제본 책의 책등 너비, 접는 위치와 표지 전체 크기를 계산합니다.",
+      "designcraft-weigh-copies":
+        "한 부 또는 전체 인쇄 부수에 쓰이는 종이 무게를 추정합니다.",
+      "cadcraft-total-paths":
+        "레이어별 경로 길이를 더하고 절단 견적용 합계를 복사합니다.",
+      "cadcraft-group-circles":
+        "원의 지름을 비교하고 레이어별로 중심 좌표를 복사합니다.",
+      "filmcraft-copy-chapters":
+        "타임라인 마커를 YouTube 챕터로 미리 보고 타임스탬프를 복사하세요.",
+      "filmcraft-zoom-clicks":
+        "기록한 클릭을 동영상 클립에서 편집할 수 있는 줌 키프레임으로 변환하세요.",
+      "soundcraft-select-alternates":
+        "음높이별로 MIDI 노트를 하나씩 건너뛰며 선택해 벨로시티를 조절하세요.",
+      "soundcraft-strum-chords":
+        "MIDI 코드의 음을 낮은 음부터 높은 음으로 또는 그 반대로 한 번에 시차를 두고 연주하세요.",
+      "materialcraft-find-dead-ends":
+        "어떤 머티리얼 출력에도 연결되지 않는 분기로 이동합니다.",
+      "materialcraft-trace-impact":
+        "선택한 노드에서 영향을 받는 각 출력까지의 최단 경로를 표시합니다.",
+      "effectcraft-find-gaps":
+        "작업 영역에서 활성화된 시각 레이어가 없는 프레임으로 이동합니다.",
+      "effectcraft-find-busy-frames":
+        "표시되는 레이어가 가장 많은 구간으로 이동해 어떤 레이어가 겹치는지 확인합니다.",
+      "notecraft-show-backlinks":
+        "현재 페이지로 연결된 전자 필기장의 다른 페이지 단락을 엽니다.",
+      "notecraft-find-broken-links":
+        "검색에서 전자 필기장을 검사하여 새 페이지를 만들지 않고 해결되지 않은 로컬 링크 대상을 나열합니다.",
+      "mailcraft-split-inbox":
+        "받은편지함에서 메일링 리스트와 자동 알림을 직접 대화와 분리합니다.",
+      "mailcraft-check-audience":
+        "전체 회신 시 이전 답장 이후 추가된 수신자를 외부 및 유사 주소 검사와 함께 강조 표시합니다.",
+      "vectorcraft-compare-gaps":
+        "선택한 도형의 한 줄에서 간격이 고르지 않은 한 곳을 캔버스에 바로 표시합니다.",
+      "vectorcraft-flag-fractional-edges":
+        "내보내기 전에 내보내기 배율에서 정수 픽셀 사이에 걸치는 가장자리를 가진 도형을 나열합니다.",
+      "lightcraft-focus-peaking": "선명한 윤곽선을 강조해 초점을 확인하세요.",
+      "lightcraft-blink-compare":
+        "완전히 같은 이동 위치와 확대 비율로 두 사진을 번갈아 보여 주어 미세한 초점과 노출 차이가 눈에 띄게 합니다.",
+      "solidcraft-check-bed-fit":
+        "솔리드를 6가지 축 방향으로 프린터 출력 공간 및 가장자리 여유와 비교합니다.",
+      "solidcraft-compare-blanks":
+        "솔리드별 사각 빌릿과 환봉 소재의 가공 여유, 제거 부피, 재료 수율을 비교합니다.",
+      "texturecraft-check-seams":
+        "합성 채널의 반대쪽 가장자리를 인접 기울기와 비교해 가장 심한 타일 이음새를 표시합니다.",
+      "texturecraft-budget-maps":
+        "밉 레벨을 포함해 세트 및 채널별 전송 메모리를 전체 해상도와 절반 해상도 형식으로 비교합니다.",
+      "photocraft-check-fringes":
+        "선택 및 마스크에서 흰색과 어두운 매트 후광 프린지를 찾습니다.",
+      "posthog-rotate-dashboards":
+        "제품, 매출, 안정성 대시보드를 팀 공용 디스플레이 하나에 전체 화면으로 번갈아 표시합니다.",
+      "opendesign-comments": "OpenDesign 댓글에서 @Claude를 멘션합니다.",
+      "opendesign-check-tap-targets":
+        "현재 미리보기 크기에서 작은 버튼과 링크를 찾습니다.",
+      "presenton-comments": "@Claude에게 슬라이드 다듬기를 요청합니다.",
+      "presenton-flag-overflow": "텍스트가 잘린 슬라이드로 이동합니다.",
+      "pireel-import-captions":
+        "SRT 파일을 타임라인에서 편집할 수 있는 자막으로 가져옵니다.",
+      "pireel-correct-all":
+        "자막 시간을 유지하면서 이름이나 문구를 일괄 수정합니다.",
+      "musescore-find-parallels":
+        "기본 선택 기능으로 두 파트 사이의 병행 5도와 8도를 차례로 확인합니다.",
+      "musescore-check-page-turns":
+        "페이지를 넘기기에 쉼표가 부족한 파트 페이지 나누기 위치로 이동합니다.",
+      "audacity-detect-plosives":
+        "음성 녹음의 파열음과 퍽 소리에 라벨을 달아 하나씩 고칠 수 있습니다.",
+      "audacity-tame-sibilance":
+        "음성 녹음의 거슬리는 S, SH 소리를 부드럽게 합니다.",
+
       "excalidraw-code-window":
         "Excalidraw 스케치의 코드 조각에 구문 강조를 적용하세요.",
       "super-productivity-focus3":
@@ -453,6 +674,10 @@ const koKR = {
     cornersMod: "버튼과 입력란의 모서리를 각지게 만드세요.",
     scrollMod: "스크롤 막대를 더 쉽게 잡으세요.",
     summaries: {
+      opendesign: "프로토타입에 직접 의견을 남기세요.",
+      pireel: "Mac에서 동영상과 자막을 편집하세요.",
+      presenton: "프레젠테이션을 만들고 편집하세요.",
+
       audacity: "오프라인에서 여러 오디오 트랙을 녹음하고 편집하세요.",
       "chrome-devtools": "Chromium에서 로컬 웹페이지를 검사하세요.",
       codeedit: "Swift로 만든 네이티브 편집기에서 프로젝트를 편집하세요.",

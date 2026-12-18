@@ -15,7 +15,7 @@ function prefersReducedMotion() {
 }
 
 // The site shell scrolls inside a wrapper element, not the window.
-function scrollerOf(node: HTMLElement | null): HTMLElement | Window {
+export function scrollerOf(node: HTMLElement | null): HTMLElement | Window {
   for (let el = node?.parentElement; el; el = el.parentElement) {
     const { overflowY } = getComputedStyle(el);
     if (

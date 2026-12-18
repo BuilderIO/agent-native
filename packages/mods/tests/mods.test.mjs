@@ -250,9 +250,9 @@ test("the public catalog distinguishes aliases, source mods and Desktop listings
   const data = catalogData(
     JSON.parse(readFileSync("../docs/public/mods/index.json", "utf8")),
   );
-  assert.equal(data.mods.length, 147);
+  assert.equal(data.mods.length, 212);
   const source = data.mods.filter((m) => m.source);
-  assert.equal(source.length, 64);
+  assert.equal(source.length, 108);
   assert.equal(source.filter((m) => m.id !== m.source.id).length, 7);
   assert.equal(
     listing(data, "excalidraw-code"),

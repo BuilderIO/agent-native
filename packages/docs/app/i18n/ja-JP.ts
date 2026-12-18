@@ -344,7 +344,228 @@ const jaJP = {
         link: "Excalidraw でグリッド付きの書き出しが求められる理由",
       },
     },
+    listing: {
+      opendesign: {
+        overview:
+          "ローカル版の OpenDesign でプロトタイプを確認し、個々の要素に質問を残せます。",
+        features: {
+          "0": "コードを調べる",
+          "1": "要素にコメントを固定する",
+          "2": "デザインテンプレートを探す",
+        },
+      },
+      pireel: {
+        overview:
+          "タイムラインでクリップを切り揃えて並べ、字幕の書式を設定し、MP4 に書き出せます。このバージョンではクラウド AI と文字起こしは使えません。",
+        features: {
+          "0": "動画クリップを読み込む",
+          "1": "字幕の書式を設定する",
+          "2": "MP4 に書き出す",
+        },
+      },
+      presenton: {
+        overview:
+          "ローカル版の Presenton でスライドを手動で作成するか、自分で設定したモデルを使って生成できます。",
+        features: {
+          "0": "スライドの文字を編集する",
+          "1": "レイアウトを変更する",
+          "2": "アウトラインを確認する",
+        },
+      },
+    },
+    modNames: {
+      "drawdb-copy-join": "JOIN をコピー",
+      "drawdb-find-unindexed-keys": "インデックスのないキーを検索",
+      "stackedit-paste-table": "表を貼り付け",
+      "stackedit-check-anchors": "アンカーを確認",
+      "mermaid-rename-node": "名前の変更をプレビュー",
+      "mermaid-number-edges": "エッジに番号を付ける",
+      "plannotator-check-overlaps": "重なりを確認",
+      "plannotator-check-anchors": "アンカーを確認",
+      "open-webui-compare-answers": "回答を比較",
+      "open-webui-collect-code": "コードをまとめる",
+      "svgedit-select-matching-paint": "一致する塗りを選択",
+      "svgedit-merge-shades": "近い色を統合",
+      "graphviz-trace-branch": "分岐を追跡",
+      "graphviz-shortest-route": "最短ルート",
+      "jsoncrack-create-patch": "パッチを作成",
+      "jsoncrack-find-outliers": "外れ値を検索",
+      "dbeaver-compare-results": "結果を比較",
+      "figcraft-check-tap-zones": "タップ領域を確認",
+      "openpencil-preview-breakpoints": "ブレークポイントのプレビュー",
+      "openslide-speaker-teleprompter": "発表者用プロンプター",
+      "hyperframes-zoom-clicks": "クリックを拡大",
+      "pdfcraft-interleave-scans": "スキャンを交互に結合",
+      "pdfcraft-split-spreads": "見開きを分割",
+      "jspaint-mirror-brush": "ミラーブラシ",
+      "jspaint-tile-preview": "タイルプレビュー",
+      "deckcraft-estimate-pacing": "発表時間を見積もる",
+      "deckcraft-flag-overflow": "はみ出しを検出",
+      "wordcraft-find-repeats": "重複を検索",
+      "wordcraft-check-acronyms": "略語を確認",
+      "designcraft-size-cover": "表紙サイズを計算",
+      "designcraft-weigh-copies": "用紙の重さを計算",
+      "cadcraft-total-paths": "パスの長さを集計",
+      "cadcraft-group-circles": "円をグループ化",
+      "filmcraft-copy-chapters": "チャプターをコピー",
+      "filmcraft-zoom-clicks": "クリックを拡大",
+      "soundcraft-select-alternates": "1つおきに選択",
+      "soundcraft-strum-chords": "コードをストラム",
+      "materialcraft-find-dead-ends": "行き止まりを検索",
+      "materialcraft-trace-impact": "影響を追跡",
+      "effectcraft-find-gaps": "空白を検索",
+      "effectcraft-find-busy-frames": "重なりを検索",
+      "notecraft-show-backlinks": "バックリンクを表示",
+      "notecraft-find-broken-links": "リンク切れを探す",
+      "mailcraft-split-inbox": "受信トレイを分ける",
+      "mailcraft-check-audience": "宛先を確認",
+      "vectorcraft-compare-gaps": "間隔を比較",
+      "vectorcraft-flag-fractional-edges": "端数のあるエッジを検出",
+      "lightcraft-focus-peaking": "ピーキング表示",
+      "lightcraft-blink-compare": "ブリンク比較",
+      "solidcraft-check-bed-fit": "ベッド収まり確認",
+      "solidcraft-compare-blanks": "素材ブランク比較",
+      "texturecraft-check-seams": "シーム確認",
+      "texturecraft-budget-maps": "マップメモリ見積り",
+      "photocraft-check-fringes": "フリンジを確認",
+      "posthog-rotate-dashboards": "ダッシュボードを自動切り替え",
+      "opendesign-comments": "デザインフィードバック",
+      "opendesign-check-tap-targets": "タップ領域を確認",
+      "presenton-comments": "デッキフィードバック",
+      "presenton-flag-overflow": "はみ出しを検出",
+      "pireel-import-captions": "字幕を読み込む",
+      "pireel-correct-all": "検索と置換",
+      "musescore-find-parallels": "並達・連続5度/8度を検索",
+      "musescore-check-page-turns": "譜めくりをチェック",
+      "audacity-detect-plosives": "破裂音を検出",
+      "audacity-tame-sibilance": "歯擦音を抑える",
+    },
     modSummaries: {
+      "drawdb-copy-join": "2 つのテーブル間の最短の SQL JOIN をコピーします。",
+      "drawdb-find-unindexed-keys":
+        "一致するインデックスがない外部キーを見つけます。",
+      "stackedit-paste-table":
+        "表計算シートのセル範囲をエディターに貼り付けて Markdown の表を作成します。",
+      "stackedit-check-anchors":
+        "プレビューの見出しリンクを右クリックして、リンク切れを探し、該当する Markdown に移動します。",
+      "mermaid-rename-node":
+        "ノード ID を変更する前に、影響するすべての行を確認できます。",
+      "mermaid-number-edges":
+        "linkStyle 番号を表示し、エッジからそのコードに移動します。",
+      "plannotator-check-overlaps":
+        "フィードバックを送る前に、同じ語句に対する編集どうしを行き来できます。",
+      "plannotator-check-anchors":
+        "リンク先のないリンクから Markdown 内の該当箇所へ移動できます。",
+      "open-webui-compare-answers":
+        "同じ質問への2つの回答で、どの単語や行が変わったかを確認できます。",
+      "open-webui-collect-code":
+        "回答内のすべてのコードブロックを順番に1つのMarkdownファイルにまとめてダウンロードします。",
+      "svgedit-select-matching-paint":
+        "グラデーションや継承スタイルには触れず、同じ単色の塗りまたは線を持つロックされていない表示図形を選択します。",
+      "svgedit-merge-shades":
+        "パレットからほぼ同じ単色塗りをプレビューし、1 回の元に戻す操作で統合します。",
+      "graphviz-trace-branch":
+        "描画されたノードを右クリックすると、DOT ソースを書き換えずに到達不能なノードを暗く表示します。Escape キーで解除します。",
+      "graphviz-shortest-route":
+        "開始ノードを右クリックして移動先を選ぶと、最小本数の有向辺をハイライトします。Escape キーで解除します。",
+      "jsoncrack-create-patch":
+        "Tools を開いて、貼り付けた JSON に対する RFC 6902 JSON Patch 編集リストを生成およびエクスポートします。",
+      "jsoncrack-find-outliers":
+        "配列を右クリックして、キーが欠落しているオブジェクトや値の型が一致しないオブジェクトへ移動します。Escape キーで解除します。",
+      "dbeaver-compare-results":
+        "開いている 2 つの SQL 結果から、追加、削除、変更されたセルを見つけます。",
+      "figcraft-check-tap-zones":
+        "Dev Modeでタップターゲットのサイズと重なりを監査します。",
+      "openpencil-preview-breakpoints":
+        "同じ決済画面をスマートフォン、タブレット、パソコンの幅で表示し、ボタンが画面からはみ出さないか確認できます。",
+      "openslide-speaker-teleprompter":
+        "次のスライドと経過時間を確認しながら、自動でスクロールする発表者ノートを読めます。",
+      "hyperframes-zoom-clicks":
+        "録画のクリックログを使って、クリックした操作箇所を拡大します。",
+      "pdfcraft-interleave-scans":
+        "表面の束と逆順の裏面の束を、正しいページ順の1つのPDFに結合します。",
+      "pdfcraft-split-spreads":
+        "1枚の画像に2ページ収まった本のスキャンを、順番通りに読める単一ページへ分割します。",
+      "jspaint-mirror-brush":
+        "左右または上下のミラー描画で、対称な形をひと筆で描きます。",
+      "jspaint-tile-preview":
+        "中央のタイルを描きながら、つなぎ目のないパターンを3x3グリッドでリアルタイムに確認します。",
+      "deckcraft-estimate-pacing":
+        "発表者ノートを読み上げると設定時間を超えるスライドを見つけます。",
+      "deckcraft-flag-overflow":
+        "自動調整後も文字が枠からはみ出しているテキストボックスに移動します。",
+      "wordcraft-find-repeats": "文書内で同じ内容の段落を順に移動します。",
+      "wordcraft-check-acronyms":
+        "正式名称を示す前に使われている略語を見つけます。",
+      "designcraft-size-cover":
+        "無線とじの本の背幅、折り位置、表紙全体のサイズを計算します。",
+      "designcraft-weigh-copies":
+        "1 部または印刷部数全体の用紙の重さを見積もります。",
+      "cadcraft-total-paths":
+        "レイヤー別にパスの長さを合計し、切断の見積もり用にコピーします。",
+      "cadcraft-group-circles":
+        "円の直径を比較し、中心座標をレイヤー別にコピーします。",
+      "filmcraft-copy-chapters":
+        "タイムラインのマーカーを YouTube のチャプターとしてプレビューし、タイムスタンプをコピーします。",
+      "filmcraft-zoom-clicks":
+        "記録したクリックを動画クリップ上の編集可能なズームキーフレームに変換します。",
+      "soundcraft-select-alternates":
+        "MIDI ノートを音程ごとに 1 つおきに選択してベロシティを調整します。",
+      "soundcraft-strum-chords":
+        "MIDI コードの発音を低音から高音、または高音から低音の順に一度にずらします。",
+      "materialcraft-find-dead-ends":
+        "マテリアルのどの出力にもつながらない分岐に移動します。",
+      "materialcraft-trace-impact":
+        "選択したノードから影響を受ける各出力までの最短経路を表示します。",
+      "effectcraft-find-gaps":
+        "ワークエリア内で有効な映像レイヤーがないフレームに移動します。",
+      "effectcraft-find-busy-frames":
+        "表示レイヤーが最も多い区間に移動し、どのレイヤーが重なっているか確認できます。",
+      "notecraft-show-backlinks":
+        "現在のページにリンクしているノートブック内の他ページの段落を開きます。",
+      "notecraft-find-broken-links":
+        "検索からノートブックをスキャンし、新しいページを作成せずに未解決のローカルリンク先を一覧表示します。",
+      "mailcraft-split-inbox":
+        "受信トレイ内でメーリングリストや自動通知を直接のやり取りから分けます。",
+      "mailcraft-check-audience":
+        "全員に返信する際、前回の返信以降に追加された宛先を外部・類似アドレス確認と合わせて強調表示します。",
+      "vectorcraft-compare-gaps":
+        "選択した図形の並びの中で、1つだけ間隔が不揃いな箇所をキャンバス上で直接マークします。",
+      "vectorcraft-flag-fractional-edges":
+        "書き出す前に、書き出しスケールで整数ピクセルの間に収まる辺を持つ図形を一覧表示します。",
+      "lightcraft-focus-peaking": "鮮明な輪郭を強調してピントを確認します。",
+      "lightcraft-blink-compare":
+        "まったく同じパンとズームで2枚の写真を切り替え、わずかなピントや露出の違いを際立たせます。",
+      "solidcraft-check-bed-fit":
+        "ソリッドを6方向の軸向きでプリンターの造形範囲と余白に対して検証します。",
+      "solidcraft-compare-blanks":
+        "各ソリッドの角材と丸棒の取り代、切削体積、材料歩留まりを比較します。",
+      "texturecraft-check-seams":
+        "合成チャンネルの対向する端を近傍の勾配と比較し、最も目立つ継ぎ目をマークします。",
+      "texturecraft-budget-maps":
+        "ミップレベルを含むセット別・チャンネル別の配信メモリをフル解像度と半解像度で比較見積りします。",
+      "photocraft-check-fringes":
+        "選択とマスクで白や黒のマットフリンジを見つけます。",
+      "posthog-rotate-dashboards":
+        "プロダクト、収益、信頼性のダッシュボードをチーム共用のディスプレイに全画面で順番に表示します。",
+      "opendesign-comments":
+        "OpenDesign のコメントで @Claude をメンションします。",
+      "opendesign-check-tap-targets":
+        "現在のプレビューサイズで小さなボタンやリンクを探します。",
+      "presenton-comments": "@Claude にスライドの改善を依頼します。",
+      "presenton-flag-overflow": "テキストが見切れているスライドに移動します。",
+      "pireel-import-captions":
+        "SRT ファイルを編集可能な字幕としてタイムラインに読み込みます。",
+      "pireel-correct-all":
+        "字幕のタイミングを変えずに名前や語句を一括修正します。",
+      "musescore-find-parallels":
+        "ネイティブ選択を使って2パート間の連続5度・連続8度を順に確認します。",
+      "musescore-check-page-turns":
+        "譜めくりに十分な休符がない改ページ位置へ移動します。",
+      "audacity-detect-plosives":
+        "音声録音の破裂音やボンという音にラベルを付けて、ひとつずつ修正できます。",
+      "audacity-tame-sibilance": "音声録音の耳障りなS音やシュ音を和らげます。",
+
       "excalidraw-code-window":
         "Excalidraw のスケッチ内でコードの構文を色分けします。",
       "super-productivity-focus3":
@@ -451,6 +672,10 @@ const jaJP = {
     cornersMod: "ボタンや入力欄の角を四角くします。",
     scrollMod: "スクロールバーをつかみやすくします。",
     summaries: {
+      opendesign: "プロトタイプに直接コメントを付けられます。",
+      pireel: "Mac で動画と字幕を編集できます。",
+      presenton: "スライドを作成・編集できます。",
+
       audacity: "複数の音声トラックをオフラインで録音、編集できます。",
       "chrome-devtools": "Chromium でローカルのウェブページを調査できます。",
       codeedit: "Swift 製のネイティブエディターでプロジェクトを編集できます。",

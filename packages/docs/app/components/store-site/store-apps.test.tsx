@@ -3,7 +3,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { MemoryRouter } from "react-router";
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, expect, it, onTestFinished, vi } from "vitest";
 
 import frFR from "../../i18n/fr-FR";
 import { ShellSettledProvider } from "../../shell-ready";
@@ -258,7 +258,10 @@ it("leads Discover with apps and links directly into a category", () => {
   ).toEqual(["store.featured", "store.creative", "Développement"]);
   const categories = shelves.slice(1, -1);
   const listings = categories.flatMap((section) =>
-    Array.from(section.querySelectorAll("a"), (a) => a.pathname),
+    Array.from(
+      section.querySelectorAll<HTMLAnchorElement>('a[href*="/apps/store/"]'),
+      (a) => a.pathname,
+    ),
   );
   expect(listings.sort()).toEqual(
     storeApps.map((app) => "/fr-fr/apps/store/" + app.id + "/").sort(),
@@ -279,20 +282,58 @@ it("leads Discover with apps and links directly into a category", () => {
   const creativePicks = picks(
     screen.getByRole("region", { name: "store.creative" }),
   );
-  const button = screen.getAllByRole("button", { name: "store.seeAll" }).at(0);
-  if (!button) throw new Error("Missing category link");
-  fireEvent.click(button);
-  expect(picks(screen.getByRole("tabpanel"))).toEqual(creativePicks);
+  // jsdom has no layout or scrolling methods.
+  container.style.overflowY = "auto";
+  Object.defineProperty(container, "scrollHeight", { value: 1800 });
+  onTestFinished(() => {
+    Reflect.deleteProperty(HTMLElement.prototype, "scrollIntoView");
+    Reflect.deleteProperty(HTMLUListElement.prototype, "scrollTo");
+  });
+  HTMLElement.prototype.scrollIntoView = vi.fn();
+  HTMLUListElement.prototype.scrollTo = function (
+    this: HTMLUListElement,
+    options: ScrollToOptions | number = {},
+  ) {
+    if (typeof options !== "number" && options.left !== undefined)
+      this.scrollLeft = options.left;
+  };
+  const rail = categories[0]?.querySelector("ul");
+  if (!rail) throw new Error("Missing Discover rail");
+  rail.scrollLeft = 420;
+  container.scrollTop = 850;
+  const link = screen.getAllByRole("link", { name: "store.seeAll" }).at(0);
+  if (!link) throw new Error("Missing category link");
+  expect(link.getAttribute("href")).toBe(
+    "/fr-fr/apps/?tab=apps&category=creative",
+  );
+  fireEvent.click(link);
+  // oracle-change: See all anchors the full Apps catalog at this category.
+  const region = screen.getByRole("region", { name: "store.creative" });
+  expect(picks(region)).toEqual(creativePicks);
+  expect(document.activeElement).toBe(region.querySelector("h2"));
   expect(container.querySelector('[href*="/store/photocraft/"]')).toBeTruthy();
   expect(
     container.querySelector('[href*="/store/super-productivity/"]'),
-  ).toBeNull();
+  ).toBeTruthy();
+  container.scrollTop = 0;
+  fireEvent.click(screen.getByRole("button", { name: "store.discover" }));
+  expect(container.scrollTop).toBe(850);
+  expect(
+    screen.getByRole("region", { name: "store.creative" }).querySelector("ul")
+      ?.scrollLeft,
+  ).toBe(420);
+  expect(document.activeElement).toBe(
+    screen.getAllByRole("link", { name: "store.seeAll" })[0],
+  );
 });
 
 it.each([
   ["pdfcraft-find-blanks", "pdfcraft"],
   ["code-server-route-comments", "code-server"],
   ["gridcraft-compare-sheets", "gridcraft"],
+  ["pireel-import-captions", "pireel"],
+  ["opendesign-check-tap-targets", "opendesign"],
+  ["presenton-flag-overflow", "presenton"],
   ["syncthing-test-ignores", "syncthing"],
   ["excalidraw-highlight-words", "excalidraw"],
   ["mail-compose-dock", "mail"],
@@ -319,7 +360,10 @@ it.each([
         .getByRole("link", { name: "store.openInAgentNative" })
         .getAttribute("href"),
     ).toBe("agentnative-app://store/mod/" + mod);
-    expect((screen.getByRole("combobox") as HTMLSelectElement).value).toBe(app);
+    // oracle-change: The filter button opens a searchable combobox.
+    expect(
+      screen.getByRole("button", { name: /store.search/ }).textContent,
+    ).toBe("store.mods.app." + app);
     expect(screen.queryByText(/stale/)).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "store.seeAllMods" }));
     expect(
@@ -374,8 +418,10 @@ it("offers the Linux x64 download on the Immich listing", () => {
 it.each([
   ["code-server-modern-workbench", "app/code-server"],
   ["codeedit-focused-defaults", "?tab=apps&q=codeedit"],
+  ["audacity-detect-plosives", "app/audacity"],
+  ["musescore-check-page-turns", "app/musescore"],
 ])(
-  "opens the Desktop host for a mod without a protocol slug (%s)",
+  "opens the Desktop host for mods shown in the app listing (%s)",
   (mod, path) => {
     render(
       <MemoryRouter initialEntries={["/apps/?tab=mods&mod=" + mod]}>
@@ -486,11 +532,11 @@ it("keeps Discover highlight colors when opening Apps and Mods", () => {
   fireEvent.click(screen.getByRole("tab", { name: "store.apps" }));
   expect(cards()).toEqual(discover.slice(4, -2));
   fireEvent.click(screen.getByRole("tab", { name: "guides.mods" }));
-  // oracle-change: the default Mods page intersperses five showcase pairs,
+  // oracle-change: the default Mods page intersperses seven showcase pairs,
   // each pair keeping distinct highlight colors, including the Discover pair.
   const modPageCards = cards();
-  expect(modPageCards).toHaveLength(10);
-  expect(new Set(modPageCards.map((card) => card.href)).size).toBe(10);
+  expect(modPageCards).toHaveLength(14);
+  expect(new Set(modPageCards.map((card) => card.href)).size).toBe(14);
   for (let index = 0; index < modPageCards.length; index += 2) {
     expect(modPageCards[index]?.gradient).not.toBe(
       modPageCards[index + 1]?.gradient,

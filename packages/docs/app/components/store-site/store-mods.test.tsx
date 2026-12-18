@@ -81,7 +81,8 @@ it("intersperses large screenshot pairs through the default Mods page", () => {
     ).toBeTruthy();
   }
   const grids = [...container.querySelectorAll('[id^="mod-"]:first-child')];
-  expect(grids).toHaveLength(5);
+  // oracle-change: Desktop interleaves seven pairs, including both ComfyUI workflows.
+  expect(grids).toHaveLength(7);
   for (const grid of grids) {
     expect(grid.parentElement?.nextElementSibling?.tagName).toBe("SECTION");
   }

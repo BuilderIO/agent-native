@@ -356,7 +356,233 @@ const frFR = {
         link: "Pourquoi conserver le quadrillage dans les images Excalidraw",
       },
     },
+    listing: {
+      opendesign: {
+        overview:
+          "Examinez un prototype dans une version locale d’OpenDesign et posez des questions sur chaque élément.",
+        features: {
+          "0": "Inspecter le code",
+          "1": "Épingler des commentaires aux éléments",
+          "2": "Parcourir les modèles",
+        },
+      },
+      pireel: {
+        overview:
+          "Coupez et organisez les clips sur la timeline, stylisez les sous-titres et exportez un MP4. Cette version ne propose ni IA hébergée ni transcription.",
+        features: {
+          "0": "Importer des clips vidéo",
+          "1": "Styliser les sous-titres",
+          "2": "Exporter un MP4",
+        },
+      },
+      presenton: {
+        overview:
+          "Créez vos diapositives à la main ou configurez un modèle dans cette version locale de Presenton.",
+        features: {
+          "0": "Modifier le texte",
+          "1": "Changer la mise en page",
+          "2": "Vérifier le plan",
+        },
+      },
+    },
+    modNames: {
+      "drawdb-copy-join": "Copier la jointure",
+      "drawdb-find-unindexed-keys": "Trouver les clés sans index",
+      "stackedit-paste-table": "Coller un tableau",
+      "stackedit-check-anchors": "Vérifier les ancres",
+      "mermaid-rename-node": "Aperçu du renommage",
+      "mermaid-number-edges": "Numéroter les arêtes",
+      "plannotator-check-overlaps": "Vérifier les chevauchements",
+      "plannotator-check-anchors": "Vérifier les ancres",
+      "open-webui-compare-answers": "Comparer les réponses",
+      "open-webui-collect-code": "Regrouper le code",
+      "svgedit-select-matching-paint": "Sélectionner la couleur identique",
+      "svgedit-merge-shades": "Fusionner les nuances",
+      "graphviz-trace-branch": "Tracer la branche",
+      "graphviz-shortest-route": "Plus court chemin",
+      "jsoncrack-create-patch": "Créer un patch",
+      "jsoncrack-find-outliers": "Trouver les anomalies",
+      "dbeaver-compare-results": "Comparer les résultats",
+      "figcraft-check-tap-zones": "Vérifier les zones tactiles",
+      "openpencil-preview-breakpoints": "Aperçu par largeur",
+      "openslide-speaker-teleprompter": "Prompteur",
+      "hyperframes-zoom-clicks": "Zoom sur les clics",
+      "pdfcraft-interleave-scans": "Intercaler les scans",
+      "pdfcraft-split-spreads": "Séparer les doubles pages",
+      "jspaint-mirror-brush": "Pinceau miroir",
+      "jspaint-tile-preview": "Aperçu en mosaïque",
+      "deckcraft-estimate-pacing": "Estimer la durée",
+      "deckcraft-flag-overflow": "Signaler les débordements",
+      "wordcraft-find-repeats": "Repérer les doublons",
+      "wordcraft-check-acronyms": "Vérifier les sigles",
+      "designcraft-size-cover": "Dimensionner la couverture",
+      "designcraft-weigh-copies": "Peser les exemplaires",
+      "cadcraft-total-paths": "Additionner les tracés",
+      "cadcraft-group-circles": "Grouper les cercles",
+      "filmcraft-copy-chapters": "Copier les chapitres",
+      "filmcraft-zoom-clicks": "Zoom sur les clics",
+      "soundcraft-select-alternates": "Sélectionner une note sur deux",
+      "soundcraft-strum-chords": "Gratter les accords",
+      "materialcraft-find-dead-ends": "Repérer les impasses",
+      "materialcraft-trace-impact": "Suivre les effets",
+      "effectcraft-find-gaps": "Repérer les vides",
+      "effectcraft-find-busy-frames": "Repérer les pics",
+      "notecraft-show-backlinks": "Afficher les rétroliens",
+      "notecraft-find-broken-links": "Trouver les liens cassés",
+      "mailcraft-split-inbox": "Boîte de réception séparée",
+      "mailcraft-check-audience": "Vérifier les destinataires",
+      "vectorcraft-compare-gaps": "Comparer les espacements",
+      "vectorcraft-flag-fractional-edges": "Signaler les bords fractionnaires",
+      "lightcraft-focus-peaking": "Mise au point assistée",
+      "lightcraft-blink-compare": "Comparaison clignotante",
+      "solidcraft-check-bed-fit": "Vérifier le plateau",
+      "solidcraft-compare-blanks": "Comparer les bruts",
+      "texturecraft-check-seams": "Vérifier les coutures",
+      "texturecraft-budget-maps": "Budget des textures",
+      "photocraft-check-fringes": "Vérifier les franges",
+      "posthog-rotate-dashboards": "Faire défiler les tableaux de bord",
+      "opendesign-comments": "Retours sur le design",
+      "opendesign-check-tap-targets": "Vérifier les zones tactiles",
+      "presenton-comments": "Retours sur la présentation",
+      "presenton-flag-overflow": "Signaler les débordements",
+      "pireel-import-captions": "Importer des sous-titres",
+      "pireel-correct-all": "Rechercher et remplacer",
+      "musescore-find-parallels": "Trouver les parallèles",
+      "musescore-check-page-turns": "Vérifier les tournes",
+      "audacity-detect-plosives": "Détecter les plosives",
+      "audacity-tame-sibilance": "Atténuer les sifflantes",
+    },
     modSummaries: {
+      "drawdb-copy-join":
+        "Copiez la jointure SQL la plus courte entre deux tables.",
+      "drawdb-find-unindexed-keys":
+        "Trouvez les clés étrangères sans index correspondant.",
+      "stackedit-paste-table":
+        "Collez une plage de cellules dans l’éditeur pour créer un tableau Markdown.",
+      "stackedit-check-anchors":
+        "Faites un clic droit sur un lien de titre dans l’aperçu pour repérer les liens cassés et accéder à leur code Markdown.",
+      "mermaid-rename-node":
+        "Vérifiez les lignes concernées avant de renommer un identifiant de nœud.",
+      "mermaid-number-edges":
+        "Voyez les numéros linkStyle et passez d’une arête à son code.",
+      "plannotator-check-overlaps":
+        "Passez d’une modification à l’autre quand elles touchent les mêmes mots, avant d’envoyer vos commentaires.",
+      "plannotator-check-anchors":
+        "Passez d’un lien qui ne mène nulle part à son emplacement dans le Markdown.",
+      "open-webui-compare-answers":
+        "Repérez les mots ou les lignes qui diffèrent entre deux réponses à la même question.",
+      "open-webui-collect-code":
+        "Téléchargez tous les blocs de code d’une réponse dans l’ordre dans un seul fichier Markdown.",
+      "svgedit-select-matching-paint":
+        "Sélectionnez les formes visibles déverrouillées ayant le même remplissage uni ou contour sans toucher aux dégradés ni aux styles hérités.",
+      "svgedit-merge-shades":
+        "Prévisualisez les remplissages unis presque identiques depuis la palette et fusionnez-les en une seule étape d'annulation.",
+      "graphviz-trace-branch":
+        "Faites un clic droit sur un nœud rendu pour atténuer les nœuds inaccessibles sans réécrire votre source DOT. Appuyez sur Échap pour effacer.",
+      "graphviz-shortest-route":
+        "Faites un clic droit sur un nœud de départ et choisissez une destination pour surligner le plus petit nombre d'arêtes orientées entre eux. Appuyez sur Échap pour effacer.",
+      "jsoncrack-create-patch":
+        "Ouvrez Tools pour générer et exporter une liste de modifications JSON Patch RFC 6902 à partir du JSON collé.",
+      "jsoncrack-find-outliers":
+        "Faites un clic droit sur un tableau pour accéder aux objets ayant des clés manquantes ou des types de valeurs incohérents. Appuyez sur Échap pour effacer.",
+      "dbeaver-compare-results":
+        "Repérez les cellules ajoutées, supprimées et modifiées dans deux résultats SQL ouverts.",
+      "figcraft-check-tap-zones":
+        "Vérifiez la taille des cibles tactiles et leurs chevauchements dans Dev Mode.",
+      "openpencil-preview-breakpoints":
+        "Comparez la même page de paiement sur téléphone, tablette et ordinateur avant qu’un bouton ne sorte de l’écran.",
+      "openslide-speaker-teleprompter":
+        "Faites défiler vos notes tout en gardant un œil sur la diapositive suivante et le temps écoulé.",
+      "hyperframes-zoom-clicks":
+        "Zoomez sur les commandes cliquées à partir du journal de clics d’un enregistrement.",
+      "pdfcraft-interleave-scans":
+        "Combine une pile de rectos et une pile inversée de versos en un seul PDF correctement ordonné.",
+      "pdfcraft-split-spreads":
+        "Transforme un scan contenant deux pages de livre par image en pages individuelles lisibles dans l’ordre.",
+      "jspaint-mirror-brush":
+        "Peignez des formes symétriques en un seul trait avec un miroir horizontal ou vertical du pinceau.",
+      "jspaint-tile-preview":
+        "Prévisualisez vos motifs sans couture dans une grille 3x3 en direct tout en peignant la tuile centrale.",
+      "deckcraft-estimate-pacing":
+        "Repérez les diapositives dont la lecture des notes dépasse le temps prévu.",
+      "deckcraft-flag-overflow":
+        "Accédez aux zones de texte dont le contenu déborde malgré l’ajustement automatique.",
+      "wordcraft-find-repeats":
+        "Passez d’une occurrence à l’autre d’un même paragraphe dans le document.",
+      "wordcraft-check-acronyms":
+        "Repérez les sigles utilisés avant leur première définition.",
+      "designcraft-size-cover":
+        "Calculez le dos, les plis et les dimensions de la couverture d’un livre à dos carré collé.",
+      "designcraft-weigh-copies":
+        "Estimez le poids du papier pour un exemplaire ou tout le tirage.",
+      "cadcraft-total-paths":
+        "Additionnez les longueurs des tracés par calque et copiez les totaux pour un devis de découpe.",
+      "cadcraft-group-circles":
+        "Comparez les diamètres des cercles et copiez les coordonnées de leurs centres par calque.",
+      "filmcraft-copy-chapters":
+        "Affichez les marqueurs de la timeline sous forme de chapitres YouTube et copiez les horodatages.",
+      "filmcraft-zoom-clicks":
+        "Transformez les clics enregistrés en images clés de zoom modifiables sur un clip vidéo.",
+      "soundcraft-select-alternates":
+        "Sélectionnez une note MIDI sur deux pour chaque hauteur afin de régler sa vélocité.",
+      "soundcraft-strum-chords":
+        "Décalez les notes des accords MIDI du grave vers l’aigu ou inversement en une seule opération.",
+      "materialcraft-find-dead-ends":
+        "Accédez aux branches qui ne mènent à aucune sortie du matériau.",
+      "materialcraft-trace-impact":
+        "Affichez le chemin le plus court du nœud sélectionné à chaque sortie concernée.",
+      "effectcraft-find-gaps":
+        "Accédez aux images de la zone de travail sans calque visuel actif.",
+      "effectcraft-find-busy-frames":
+        "Accédez aux séquences les plus chargées et voyez quels calques visibles se superposent.",
+      "notecraft-show-backlinks":
+        "Ouvre les paragraphes d'autres pages de vos carnets qui pointent vers la page actuelle.",
+      "notecraft-find-broken-links":
+        "Analyse vos carnets depuis la recherche et liste les cibles locales introuvables sans créer de nouvelles pages.",
+      "mailcraft-split-inbox":
+        "Sépare les listes de diffusion et messages automatisés des conversations directes dans votre boîte de réception.",
+      "mailcraft-check-audience":
+        "Met en évidence les destinataires ajoutés depuis la réponse précédente ainsi que les vérifications d'adresses externes et sosies dans Répondre à tous.",
+      "vectorcraft-compare-gaps":
+        "Repère directement sur le canevas l’unique espacement irrégulier dans une rangée de formes sélectionnées.",
+      "vectorcraft-flag-fractional-edges":
+        "Liste les formes dont les bords tombent entre deux pixels entiers à ton échelle d’exportation avant d’exporter.",
+      "lightcraft-focus-peaking":
+        "Faites ressortir les contours nets pour vérifier la mise au point.",
+      "lightcraft-blink-compare":
+        "Alterne entre deux prises de vue avec exactement le même déplacement et le même zoom pour faire ressortir les petits écarts de mise au point et d’exposition.",
+      "solidcraft-check-bed-fit":
+        "Testez un solide dans les six orientations selon le volume de votre imprimante et la marge périphérique.",
+      "solidcraft-compare-blanks":
+        "Comparez bloc rectangulaire et barre ronde, surépaisseur, volume retiré et rendement matière par solide.",
+      "texturecraft-check-seams":
+        "Comparez les bords opposés d'un canal aux gradients voisins et marquez les pires raccords de répétition.",
+      "texturecraft-budget-maps":
+        "Estimez la mémoire par jeu et par canal avec les niveaux mip, en comparant pleine et demi-résolution.",
+      "photocraft-check-fringes":
+        "Repérez les franges claires et sombres dans Sélectionner et masquer.",
+      "posthog-rotate-dashboards":
+        "Affichez à tour de rôle les tableaux de bord produit, revenus et fiabilité en plein écran sur un écran partagé par l’équipe.",
+      "opendesign-comments":
+        "Mentionnez @Claude dans un commentaire OpenDesign.",
+      "opendesign-check-tap-targets":
+        "Repérez les petits boutons et liens à la taille actuelle de l’aperçu.",
+      "presenton-comments": "Demandez à @Claude d’affiner une diapositive.",
+      "presenton-flag-overflow":
+        "Accédez aux diapositives dont le texte est coupé.",
+      "pireel-import-captions":
+        "Importez un fichier SRT sous forme de sous-titres modifiables sur la timeline.",
+      "pireel-correct-all":
+        "Corrigez un nom ou une expression dans les sous-titres sans modifier le minutage.",
+      "musescore-find-parallels":
+        "Parcourez les quintes et octaves parallèles entre deux parties via la sélection native.",
+      "musescore-check-page-turns":
+        "Accédez aux sauts de page manquant de silence pour tourner la page.",
+      "audacity-detect-plosives":
+        "Repère les pops et les bruits sourds d'un enregistrement vocal pour pouvoir corriger chacun d'eux.",
+      "audacity-tame-sibilance":
+        "Adoucit les sons S et CH trop durs dans un enregistrement vocal.",
+
       "excalidraw-code-window":
         "Ajoutez la coloration syntaxique aux extraits de code dans un croquis Excalidraw.",
       "super-productivity-focus3":
@@ -467,6 +693,10 @@ const frFR = {
     cornersMod: "Réduisez l’arrondi des boutons et des champs.",
     scrollMod: "Saisissez plus facilement les barres de défilement.",
     summaries: {
+      opendesign: "Annotez un prototype.",
+      pireel: "Montez des vidéos et modifiez les sous-titres sur Mac.",
+      presenton: "Créez et modifiez des présentations.",
+
       audacity: "Enregistrez et montez plusieurs pistes audio hors ligne.",
       "chrome-devtools": "Inspectez des pages locales dans Chromium.",
       codeedit: "Modifiez vos projets dans un éditeur natif en Swift.",

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="soundcraft-select-alternates" x1="12" y1="2" x2="52" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22B3A6"/>
+      <stop offset="1" stop-color="#005B68"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="url(#soundcraft-select-alternates)"/>
+  <path d="M14 29v16m18-16v16m18-16v16" stroke="#7EEBDA" stroke-width="4" stroke-linecap="round"/>
+  <path d="M23 19v26m18-26v26" stroke="#FFF" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="23" cy="19" r="5" fill="#FFF"/>
+  <circle cx="41" cy="19" r="5" fill="#FFF"/>
+</svg>
