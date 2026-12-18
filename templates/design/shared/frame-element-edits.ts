@@ -41,10 +41,11 @@ function styleDeclarations(root: Tree.DocumentFragment): Map<string, string> {
           for (const decl of body.split(";")) {
             const colon = decl.indexOf(":");
             if (colon < 1) continue;
-            out.set(
-              `${selector}|${decl.slice(0, colon).trim()}`,
-              decl.slice(colon + 1).trim(),
-            );
+            const key = `${selector}|${decl.slice(0, colon).trim()}`;
+            // Later duplicates of a property must not hide a change to an earlier one.
+            let n = 0;
+            while (out.has(n ? `${key}#${n}` : key)) n++;
+            out.set(n ? `${key}#${n}` : key, decl.slice(colon + 1).trim());
           }
         }
       } else walk("content" in node ? node.content : node);

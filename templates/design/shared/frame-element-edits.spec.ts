@@ -22,4 +22,9 @@ describe("changedFrameTargets", () => {
       ),
     ).toEqual([]);
   });
+
+  it("sees a change to an earlier duplicate declaration", () => {
+    const css = (a: string) => `<style>.a{color:${a}}.a{color:blue}</style>`;
+    expect(changedFrameTargets(css("red"), css("green"))).toHaveLength(1);
+  });
 });

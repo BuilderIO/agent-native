@@ -48,6 +48,7 @@ export async function recordFrameElementEditsRaw(
 ): Promise<void> {
   const rows = frameElementEditRows(input);
   if (rows.length === 0) return;
+  // raw-sql-ok: only "?" placeholders are interpolated; every value is bound.
   await tx.execute({
     sql: `INSERT INTO design_frame_element_edits (id, design_id, frame_id, target, edited_by, edited_at) VALUES ${rows.map(() => "(?, ?, ?, ?, ?, ?)").join(", ")}`,
     args: rows.flatMap((r) => [
