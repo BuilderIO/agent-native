@@ -136,6 +136,7 @@ function toWebRequest(event: H3Event): Request {
 type H3App = H3AppShim;
 import { getDbExec, describeDbError, type DbExec } from "../db/client.js";
 import { ensureColumnExists, ensureTableExists } from "../db/ddl-guard.js";
+import { releaseOwnedSchemaRuntime } from "../db/migration-policy.js";
 import { defineStore } from "../db/store-registry.js";
 import { widenIntColumnsToBigInt } from "../db/widen-columns.js";
 import { resolveLocaleFromRequest } from "../localization/server.js";
@@ -2559,7 +2560,13 @@ export async function logout(
 async function resolveLegacySessionEmail(
   token: string,
 ): Promise<{ email: string; rolled: boolean } | null> {
-  await ensureSessionTable();
+  // Only a release-owned server runtime reads the migration ledger here and
+  // issues no DDL; retrying anywhere else would wrap request-time migrations.
+  if (releaseOwnedSchemaRuntime() === "server") {
+    await retrySessionRead(ensureSessionTable);
+  } else {
+    await ensureSessionTable();
+  }
   const client = getDbExec();
   const { rows } = await retrySessionRead(() =>
     retryIfSessionsMissing(() =>
