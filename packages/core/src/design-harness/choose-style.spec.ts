@@ -17,6 +17,17 @@ const exact = (
   tone: (typeof tones)[number],
 ) => resolveDesignStyle({ layout, tone }, []).fallback === undefined;
 
+// An exact pair keeps its tone; any other takes the first declared nearest
+// tone that the layout has an exact preset for.
+const expectedChoice = (
+  layout: (typeof layouts)[number],
+  tone: (typeof tones)[number],
+) => {
+  if (exact(layout, tone)) return { tone };
+  const nearest = nearestTones[tone].find((other) => exact(layout, other));
+  return { tone: nearest, fallback: { requestedTone: tone, tone: nearest } };
+};
+
 describe("choosing a style from the brief", () => {
   it.each([
     [{ layout: "schedule", tone: "technical" }, "signal-board"],
@@ -32,22 +43,13 @@ describe("choosing a style from the brief", () => {
   it.each(pairs)(
     "resolves $layout/$tone to its own tone or the nearest declared one",
     ({ layout, tone }) => {
-      const choice = resolveDesignStyle({ layout, tone }, []);
-      expect(choice.style.id).toBe(chooseDesignStyle({ layout, tone }, []).id);
-      if (choice.tone === tone) {
-        expect(choice.fallback).toBeUndefined();
-        return;
-      }
-      expect(choice.fallback).toEqual({
-        requestedTone: tone,
-        tone: choice.tone,
-      });
-      const rank = nearestTones[tone].indexOf(choice.tone!);
-      expect(rank).toBeGreaterThanOrEqual(0);
-      expect(exact(layout, choice.tone!)).toBe(true);
-      for (const closer of nearestTones[tone].slice(0, rank)) {
-        expect(exact(layout, closer)).toBe(false);
-      }
+      const {
+        style,
+        layout: _layout,
+        ...choice
+      } = resolveDesignStyle({ layout, tone }, []);
+      expect(style.id).toBe(chooseDesignStyle({ layout, tone }, []).id);
+      expect(choice).toEqual(expectedChoice(layout, tone));
     },
   );
 
