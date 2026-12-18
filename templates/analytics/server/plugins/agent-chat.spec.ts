@@ -9942,3 +9942,85 @@ describe("realDataFinalGuard turn classification", () => {
     ).toBeNull();
   });
 });
+
+describe("dbtFinalResponseGuard figure check for ungrounded drafts", () => {
+  type FigureCheck = NonNullable<Parameters<typeof dbtFinalResponseGuard>[1]>;
+  type Asked = { input: string; systemPrompt?: string };
+  const check = (reply: string | Error, asked: Asked[]) =>
+    (async (options: Asked) => {
+      asked.push(options);
+      if (reply instanceof Error) throw reply;
+      return { text: reply };
+    }) as unknown as FigureCheck;
+
+  const structureQuestion =
+    "does this dashboard use dim_arr_revenue_tracker table ?";
+  const structureAnswer = [
+    "Yes. Six of the 26 panels read from dim_arr_revenue_tracker.",
+    "Panels whose ARR values come from this table: Legacy SS ARR and customers retained (daily), kpi-retained.",
+    "Two panels use the table to find existing customers, so they can count them apart from new customers.",
+  ].join("\n");
+
+  it("lets a dashboard-structure answer through when the figure check finds no result", async () => {
+    const context = guardContext({
+      userText: structureQuestion,
+      draftText: structureAnswer,
+    });
+    expect(realDataFinalGuard(context)).toMatchObject({
+      retryMessage: expect.stringContaining("no real source query ran"),
+    });
+
+    const asked: Asked[] = [];
+    const result = await dbtFinalResponseGuard(context, check("NO", asked));
+
+    expect(result).toBeNull();
+    expect(asked).toHaveLength(1);
+    expect(asked[0]?.systemPrompt).toContain(
+      "how a dashboard, panel, query, or metric is built is a method",
+    );
+  });
+
+  it("still holds an ungrounded draft that the figure check says reports a result", async () => {
+    const asked: Asked[] = [];
+    const result = await dbtFinalResponseGuard(
+      guardContext({
+        userText: "how is content self-serve retention doing?",
+        draftText: "Retention was 82% last month and 1,204 customers renewed.",
+      }),
+      check("YES", asked),
+    );
+
+    expect(asked).toHaveLength(1);
+    expect(result).toMatchObject({
+      retryMessage: expect.stringContaining("no real source query ran"),
+      exhaustedDraftPrefix: expect.stringContaining("Unverified"),
+    });
+  });
+
+  it("holds the draft when the figure check fails", async () => {
+    const asked: Asked[] = [];
+    const result = await dbtFinalResponseGuard(
+      guardContext({ userText: structureQuestion, draftText: structureAnswer }),
+      check(new Error("model unavailable"), asked),
+    );
+
+    expect(asked).toHaveLength(1);
+    expect(result).toMatchObject({
+      retryMessage: expect.stringContaining("no real source query ran"),
+    });
+  });
+
+  it("skips the figure check when no metric wording appears", async () => {
+    const asked: Asked[] = [];
+    const result = await dbtFinalResponseGuard(
+      guardContext({
+        userText: structureQuestion,
+        draftText: "Yes. The ARR panels read from dim_arr_revenue_tracker.",
+      }),
+      check("YES", asked),
+    );
+
+    expect(result).toBeNull();
+    expect(asked).toHaveLength(0);
+  });
+});
