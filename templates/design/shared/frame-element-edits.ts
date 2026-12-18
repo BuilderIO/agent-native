@@ -36,8 +36,8 @@ function styleDeclarations(html: string): Map<string, string> {
       if (node.tagName === "style") {
         const css = node.childNodes.map((c) => ("value" in c ? c.value : ""));
         for (const rule of css.join("").matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
-          const selector = rule[1].trim().replace(/\s+/g, " ");
-          for (const decl of rule[2].split(";")) {
+          const selector = (rule[1] ?? "").trim().replace(/\s+/g, " ");
+          for (const decl of (rule[2] ?? "").split(";")) {
             const colon = decl.indexOf(":");
             if (colon < 1) continue;
             out.set(
@@ -56,10 +56,11 @@ function styleDeclarations(html: string): Map<string, string> {
 /** Node ids, and `selector|property` for style rules, that differ between two saves of one frame. */
 export function changedFrameTargets(before: string, after: string): string[] {
   const targets: string[] = [];
-  for (const [before_, after_] of [
+  const pairs: Array<[Map<string, string>, Map<string, string>]> = [
     [elementSignatures(before), elementSignatures(after)],
     [styleDeclarations(before), styleDeclarations(after)],
-  ]) {
+  ];
+  for (const [before_, after_] of pairs) {
     for (const [key, value] of after_) {
       if (before_.get(key) !== value) targets.push(key);
     }
