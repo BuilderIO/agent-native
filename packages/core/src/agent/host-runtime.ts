@@ -27,8 +27,8 @@ export function isHostedRuntime(): boolean {
 
 /**
  * A hosted runtime without a short request wall. Netlify, Lambda, Vercel and
- * Cloudflare end a synchronous request within about a minute, which is what
- * the 40s foreground ceiling exists for; these hosts do not.
+ * Cloudflare Pages end a synchronous request within about a minute, which is
+ * what the 40s foreground ceiling exists for; these hosts do not.
  */
 export function isLongRunningHostedRuntime(): boolean {
   if (!isHostedRuntime()) return false;
