@@ -1206,7 +1206,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   function isEditorOwnedHeadNode(node: Element): boolean {
     var attrs = node.attributes;
     for (var i = 0; i < attrs.length; i += 1) {
-      if (attrs[i]!.name.indexOf("data-agent-native-") === 0) return true;
+      if (attrs[i].name.indexOf("data-agent-native-") === 0) return true;
     }
     return false;
   }
