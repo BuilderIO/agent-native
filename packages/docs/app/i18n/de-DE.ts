@@ -697,24 +697,27 @@ const deDE = {
       audacity: "Nimm mehrere Audiospuren offline auf und bearbeite sie.",
       "chrome-devtools": "Untersuche lokale Webseiten in Chromium.",
       codeedit: "Bearbeite Projekte in einem nativen Swift-Editor.",
-      compositor: "Ordne Bildebenen auf einer zoombaren Leinwand an.",
-      helio: "Schreibe MIDI-Spuren in der Pianorolle.",
+      compositor:
+        "Bearbeite Bilder in Ebenen mit einem kostenlosen Open-Source-Editor.",
+      helio: "Open-Source-Musiksequenzer mit exotischen Skalen.",
       immich: "Organisiere Fotos und Videos lokal unter Linux x64.",
-      lapce: "Bearbeite Code mit integrierten Vim-Befehlen.",
-      musescore: "Schreibe Partituren und höre einzelne Stimmen an.",
-      opendaw: "Arrangiere Clips und mische Spuren.",
-      rustyfiles: "Durchsuche Dateien in Listen oder Kacheln.",
+      lapce: "Bearbeite Code in einem schnellen, in Rust geschriebenen Editor.",
+      musescore: "Kostenlose Open-Source-Software zum Schreiben von Noten.",
+      opendaw:
+        "Mache Musik in einem kostenlosen Open-Source-Studio ohne Anmeldung.",
+      rustyfiles: "Ein schneller Dateimanager, geschrieben in Rust.",
       storybook: "Sieh dir Komponenten aus deinem lokalen Storybook an.",
       appflowy: "Plane Projekte mit Notizen und Datenbanken.",
-      dbeaver: "Frage Datenbanken ab und prüfe Tabellen.",
+      dbeaver: "Frage fast jede Datenbank mit einem kostenlosen Tool ab.",
       posthog: "Erkunde Dashboards aus deinem PostHog-Projekt.",
       plannotator: "Kommentiere Pläne und prüfe Änderungen.",
-      hyperframes: "Zeige mit HTML erstellte Animationen an.",
+      hyperframes: "Verwandle HTML und CSS in Video, lokal gerendert.",
       clips: "Nimm deinen Bildschirm auf und teile eine Anleitung.",
       design: "Erstelle Apps auf einer unendlichen Leinwand.",
       mail: "Lies und beantworte E-Mails in deinem Gmail-Postfach.",
       calendar: "Synchronisiere deinen bestehenden Google Kalender.",
-      "super-productivity": "Plane Aufgaben und erfasse deine Zeit.",
+      "super-productivity":
+        "Plane Aufgaben und erfasse Zeit offline, ohne Konto.",
       readest: "Lies E-Books, markiere Textstellen und mache Notizen.",
       marimo: "Untersuche Daten in einem reaktiven Python-Notebook.",
       drawdb: "Entwirf Datenbanktabellen und generiere SQL.",
@@ -744,7 +747,8 @@ const deDE = {
       stencilcraft: "Gestalte Schablonen für den Zuschnitt.",
       opencode: "Schreibe und bearbeite Code mit dem KI-Modell deiner Wahl.",
       t3: "Verwalte Programmieragenten und Projekte.",
-      excalidraw: "Skizziere Ideen auf einem gemeinsamen Whiteboard.",
+      excalidraw:
+        "Skizziere Diagramme auf einem Whiteboard im handgezeichneten Look.",
       mermaid: "Erzeuge Fluss- und Sequenzdiagramme aus Text.",
       squoosh: "Komprimiere Bilder und vergleiche die Qualität.",
       jsoncrack: "Erkunde JSON als interaktiven Graphen.",
@@ -755,33 +759,31 @@ const deDE = {
       memos: "Halte schnelle Notizen in einem privaten Notizbuch fest.",
       "open-webui":
         "Chatte mit KI-Modellen, die du verbindest, in einem privaten Arbeitsbereich.",
-      zen: "Surfe in Arbeitsbereichen mit vertikalen Tabs und geteilten Ansichten.",
+      zen: "Ein Firefox-basierter Browser mit Arbeitsbereichen und geteilten Ansichten.",
       syncthing: "Halte Ordner privat mit deinen anderen Geräten synchron.",
       openslide:
         "Erstelle interaktive Präsentationen in React und präsentiere direkt aus demselben Projekt.",
-      brave: "Blockiere Tracker und frage Leo zur Seite, die du gerade liest.",
-      univer:
-        "Erstelle Tabellen und frage deinen Agenten zu ausgewählten Zellen.",
+      brave:
+        "Blockiere Werbung und Tracker für schnelleres, privateres Surfen.",
+      univer: "Bearbeite Tabellen, die auf einer Open-Source-Engine laufen.",
       mailspring:
-        "Lies E-Mails mehrerer Konten in einem tastaturfreundlichen Posteingang.",
-      "code-server":
-        "Bearbeite ein lokales Projekt mit Open VSX-Erweiterungen und einem privaten Profil.",
-      zed: "Bearbeite Code in einem nativen, GPU-beschleunigten Editor mit isoliertem Profil.",
+        "Lies die Post mehrerer Konten in einem schnellen Posteingang.",
+      "code-server": "Führe VS Code in einem Browser-Tab aus.",
+      zed: "Ein leistungsstarker Open-Source-Code-Editor.",
       ghostty:
-        "Nutze ein schnelles, natives Terminal mit geteilten Ansichten und Tabs.",
+        "Ein schnelles, GPU-beschleunigtes Terminal mit nativer Oberfläche.",
       openclaw:
-        "Betreibe einen privaten lokalen Agenten-Arbeitsbereich mit Control UI.",
+        "Ein Open-Source-KI-Assistent, der auf deinem eigenen Computer läuft.",
       markmap: "Verwandle Markdown-Gliederungen in interaktive Mindmaps.",
       worldmonitor:
-        "Erkunde ein öffentliches Nachrichten-Dashboard. Einstellungen werden beim Schließen zurückgesetzt.",
+        "Verfolge weltweite Nachrichten und Ereignisse auf einer Live-Karte.",
       openpencil:
-        "Verwandle Figma-Dateien in bearbeitbare Layouts und exportiere React-Code.",
-      sculta:
-        "Modelliere 3D-Teile für Web und Druck und exportiere sie als .glb, .stl oder .step.",
+        "Gestalte Screens und .fig-Dateien auf einer lokalen Leinwand.",
+      sculta: "Modelliere 3D-Teile und exportiere als GLB, STL oder STEP.",
       comfyui: "Erstelle Bild-Workflows aus Knoten.",
       pixelorama: "Zeichne Pixel Art und animiere Sprites Bild für Bild.",
       opencut:
-        "Schneide Clips und ordne Video, Audio und Titel auf einer Zeitleiste an.",
+        "Schneide Videos auf einer Timeline, mit Dateien auf deinem Gerät.",
     },
   },
   siteContent: {
