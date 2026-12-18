@@ -470,6 +470,22 @@ describe("chat thread store", () => {
         });
         return { rows: [], rowsAffected: 1 };
       }
+      if (
+        /SELECT 1 FROM chat_threads WHERE id = \? AND updated_at = \?/i.test(
+          sql,
+        )
+      ) {
+        const unchanged =
+          row &&
+          row.id === args[0] &&
+          row.updated_at === args[1] &&
+          row.owner_email.toLowerCase() === String(args[2]).toLowerCase() &&
+          row.thread_data === args[3] &&
+          row.title === args[4] &&
+          row.preview === args[5] &&
+          row.message_count === args[6];
+        return { rows: unchanged ? [{ 1: 1 }] : [], rowsAffected: 0 };
+      }
       if (/SELECT id, owner_email, thread_data, message_count/i.test(sql)) {
         return { rows: [], rowsAffected: 0 };
       }
@@ -514,7 +530,21 @@ describe("chat thread store", () => {
           if (row) row = { ...row, updated_at: row.updated_at + 1 };
           return { rows: [], rowsAffected: 0 };
         }
-        if (!row || row.id !== args[5] || row.updated_at !== args[6]) {
+        const hasSnapshotPredicate =
+          /AND thread_data = \? AND title = \? AND preview = \? AND message_count = \?/i.test(
+            sql,
+          );
+        if (
+          !row ||
+          row.id !== args[5] ||
+          row.updated_at !== args[6] ||
+          row.owner_email.toLowerCase() !== String(args[7]).toLowerCase() ||
+          (hasSnapshotPredicate &&
+            (row.thread_data !== args[8] ||
+              row.title !== args[9] ||
+              row.preview !== args[10] ||
+              row.message_count !== args[11]))
+        ) {
           return { rows: [], rowsAffected: 0 };
         }
         row = {
@@ -1448,6 +1478,232 @@ describe("chat thread store", () => {
     expect(row!.title).toBe("My renamed thread");
   });
 
+  it("does not reorder a thread when saving an unchanged snapshot", async () => {
+    const repository = {
+      headId: userMessage.id,
+      messages: [{ message: userMessage, parentId: null }],
+    };
+    row!.thread_data = JSON.stringify(repository);
+    const updatedAt = row!.updated_at;
+
+    await updateThreadData(
+      "thread-1",
+      JSON.stringify(repository),
+      row!.title,
+      row!.preview,
+      row!.message_count,
+    );
+
+    expect(row!.updated_at).toBe(updatedAt);
+    expect(
+      executeMock.mock.calls.some(([query]) =>
+        /UPDATE chat_threads SET thread_data/i.test(
+          typeof query === "string" ? query : query.sql,
+        ),
+      ),
+    ).toBe(false);
+    expect(emitChatThreadChangeMock).not.toHaveBeenCalled();
+  });
+
+  it("remerges an unchanged snapshot after a concurrent metadata write", async () => {
+    const repository = {
+      headId: userMessage.id,
+      messages: [{ message: userMessage, parentId: null }],
+    };
+    row!.thread_data = JSON.stringify(repository);
+    row!.updated_at = 100;
+    const execute = executeMock.getMockImplementation()!;
+    let raced = false;
+    executeMock.mockImplementation(async (query: any) => {
+      if (!raced && /SELECT 1 FROM chat_threads/.test(query.sql)) {
+        raced = true;
+        row = {
+          ...row!,
+          thread_data: JSON.stringify({
+            ...repository,
+            concurrentMetadata: true,
+          }),
+        };
+      }
+      return execute(query);
+    });
+
+    await updateThreadData(
+      "thread-1",
+      JSON.stringify(repository),
+      row!.title,
+      row!.preview,
+      row!.message_count,
+    );
+
+    expect(JSON.parse(row!.thread_data)).toMatchObject({
+      concurrentMetadata: true,
+    });
+    expect(row!.updated_at).toBe(100);
+  });
+
+  it("keeps thread metadata updates out of conversation ordering", async () => {
+    const repository = { messages: [{ message: userMessage, parentId: null }] };
+    row!.thread_data = JSON.stringify(repository);
+    row!.updated_at = 100;
+
+    await updateThreadData(
+      "thread-1",
+      JSON.stringify({ ...repository, engineMeta: { engineName: "test" } }),
+      "Updated title",
+      "Updated preview",
+      1,
+    );
+
+    expect(row!.thread_data).toContain('"engineMeta"');
+    expect(row!.title).toBe("Updated title");
+    expect(row!.preview).toBe("Updated preview");
+    expect(row!.updated_at).toBe(100);
+  });
+
+  it.each([
+    [
+      "root messages",
+      { messages: [{ message: userMessage, parentId: null }] },
+      {
+        messages: [
+          { message: userMessage, parentId: null },
+          { message: assistantMessage, parentId: userMessage.id },
+        ],
+      },
+    ],
+    [
+      "AgentKit messages",
+      { agentKit: { messages: [] } },
+      {
+        agentKit: {
+          messages: [
+            { id: "agentkit-assistant", role: "assistant", parts: [] },
+          ],
+        },
+      },
+    ],
+    [
+      "AgentKit tool calls",
+      { agentKit: { toolCalls: [] } },
+      {
+        agentKit: {
+          toolCalls: [{ id: "call-1", name: "search", input: { query: "x" } }],
+        },
+      },
+    ],
+    [
+      "AgentKit run status",
+      {
+        agentKit: {
+          runs: [{ id: "run-1", status: "running", lastSequence: 1 }],
+        },
+      },
+      {
+        agentKit: {
+          runs: [{ id: "run-1", status: "completed", lastSequence: 2 }],
+        },
+      },
+    ],
+    [
+      "active conversation head",
+      {
+        headId: "assistant-1",
+        messages: [
+          { message: userMessage, parentId: null },
+          {
+            message: { ...assistantMessage, id: "assistant-1", createdAt: 1 },
+            parentId: userMessage.id,
+          },
+          {
+            message: { ...assistantMessage, id: "assistant-2", createdAt: 2 },
+            parentId: userMessage.id,
+          },
+        ],
+      },
+      {
+        headId: "assistant-2",
+        messages: [
+          { message: userMessage, parentId: null },
+          {
+            message: { ...assistantMessage, id: "assistant-1", createdAt: 1 },
+            parentId: userMessage.id,
+          },
+          {
+            message: { ...assistantMessage, id: "assistant-2", createdAt: 2 },
+            parentId: userMessage.id,
+          },
+        ],
+      },
+    ],
+  ])(
+    "advances conversation ordering when %s changes",
+    async (_, current, incoming) => {
+      row!.thread_data = JSON.stringify(current);
+      row!.updated_at = 100;
+
+      await updateThreadData(
+        "thread-1",
+        JSON.stringify(incoming),
+        row!.title,
+        row!.preview,
+        row!.message_count,
+      );
+
+      expect(row!.updated_at).toBeGreaterThan(100);
+    },
+  );
+
+  it("remerges a concurrent metadata-only save without changing ordering", async () => {
+    const current = { messages: [{ message: userMessage, parentId: null }] };
+    row!.thread_data = JSON.stringify(current);
+    row!.updated_at = 100;
+    conflictOnce = () => {
+      row = {
+        ...row!,
+        thread_data: JSON.stringify({ ...current, concurrentMetadata: true }),
+      };
+    };
+
+    await updateThreadData(
+      "thread-1",
+      JSON.stringify({ ...current, clientMetadata: true }),
+      row!.title,
+      row!.preview,
+      row!.message_count,
+    );
+
+    expect(JSON.parse(row!.thread_data)).toMatchObject({
+      concurrentMetadata: true,
+      clientMetadata: true,
+    });
+    expect(row!.updated_at).toBe(100);
+  });
+
+  it("runs update hooks for unchanged conversation data", async () => {
+    const repository = {
+      headId: userMessage.id,
+      messages: [{ message: userMessage, parentId: null }],
+    };
+    row!.thread_data = JSON.stringify(repository);
+    row!.updated_at = 100;
+    const beforeUpdate = vi.fn(async () => true);
+    const afterUpdate = vi.fn(async () => {});
+
+    await updateThreadData(
+      "thread-1",
+      JSON.stringify(repository),
+      row!.title,
+      row!.preview,
+      row!.message_count,
+      { beforeUpdate, afterUpdate },
+    );
+
+    expect(beforeUpdate).toHaveBeenCalledOnce();
+    expect(afterUpdate).toHaveBeenCalledOnce();
+    expect(row!.updated_at).toBe(100);
+  });
+
   it("reports when the thread disappeared before a save", async () => {
     row = null;
 
@@ -1532,6 +1788,7 @@ describe("chat thread store", () => {
         operation: "upsert",
       },
     ]);
+    expect(row!.updated_at).toBe(2);
   });
 
   it("counts AgentKit-only messages when saving thread history", async () => {
