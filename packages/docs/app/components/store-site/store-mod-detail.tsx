@@ -14,6 +14,7 @@ import { modIcon, type Mod } from "./store-mods-data";
 import { StoreActions } from "./store-open";
 import { storeModPath } from "./store-pages";
 import { useStorePath } from "./store-site-flag";
+import { StoreScreenshot } from "./store-tiles";
 
 export function ModCloseUp({
   detail,
@@ -88,6 +89,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
             alt=""
             width={56}
             height={56}
+            loading="lazy"
             decoding="async"
             className="shrink-0 rounded-xl"
           />
@@ -121,7 +123,8 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
                     href={frame.screenshot}
                     className="block min-w-0 cursor-zoom-in rounded-xl"
                   >
-                    <img
+                    <StoreScreenshot
+                      hero
                       src={frame.screenshot}
                       width={frame.width}
                       height={frame.height}
@@ -172,6 +175,8 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
                   alt=""
                   width={24}
                   height={24}
+                  loading="lazy"
+                  decoding="async"
                   className="rounded-md"
                 />
                 {sibling.name} · {copy.name(sister.id)}
@@ -277,12 +282,11 @@ function ModComparison({
               className={`col-start-1 row-start-1 grid min-w-0 cursor-zoom-in items-center gap-4 rounded-xl md:grid-cols-[2fr_3fr] ${theme ? "theme-img-" + theme : ""}`}
             >
               <ModCloseUp detail={detail} src={src} before={before} />
-              <img
+              <StoreScreenshot
+                hero={theme !== "dark"}
                 src={src}
                 width={detail.width}
                 height={detail.height}
-                loading={theme === "dark" ? "lazy" : "eager"}
-                decoding="async"
                 alt={`${appName} · ${description}`}
                 className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)] bg-[var(--b-bg-raised)]"
               />

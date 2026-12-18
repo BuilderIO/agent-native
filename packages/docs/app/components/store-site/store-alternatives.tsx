@@ -18,7 +18,13 @@ import { ModRows } from "./store-mods";
 import { StoreActions } from "./store-open";
 import { MacDownload } from "./store-parts";
 import { useStorePath } from "./store-site-flag";
-import { AppIcon, FeatureCard, Shelf, tint } from "./store-tiles";
+import {
+  AppIcon,
+  FeatureCard,
+  Shelf,
+  StoreScreenshot,
+  tint,
+} from "./store-tiles";
 
 type Page = ReturnType<typeof comparisonPage>;
 const panel =
@@ -128,9 +134,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             tint(appGroups.findIndex((g) => g.id === groupForApp(primary)))
           }
         >
-          <img
+          <StoreScreenshot
             {...page.shot}
-            decoding="async"
+            hero
             className="block h-auto w-full rounded-lg shadow-xl"
             alt={primary.name}
           />

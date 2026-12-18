@@ -71,6 +71,37 @@ it("shows each app once and accepts a localized category in search", () => {
   }
 });
 
+it("defers app tiles outside the first visible pair", () => {
+  const { container } = render(
+    <MemoryRouter initialEntries={["/apps/?tab=apps"]}>
+      <StoreApps />
+    </MemoryRouter>,
+  );
+  const tiles = container.querySelectorAll('img[src^="/store-preview/apps/"]');
+  expect(tiles.length).toBeGreaterThan(2);
+  tiles.forEach((image, index) => {
+    expect(image.getAttribute("loading")).toBe(index < 2 ? "eager" : "lazy");
+  });
+});
+
+it("loads the first app screenshot eagerly and defers the rest", () => {
+  const app = storeApps.find((entry) => entry.id === "photocraft");
+  if (!app) throw new Error("Missing PhotoCraft listing");
+  const { container } = render(
+    <MemoryRouter>
+      <AppDetail app={app} />
+    </MemoryRouter>,
+  );
+  const shots = container.querySelectorAll(
+    'img[src^="/store-preview/apps/photocraft"]',
+  );
+  expect(Array.from(shots, (shot) => shot.getAttribute("loading"))).toEqual([
+    "eager",
+    "lazy",
+    "lazy",
+  ]);
+});
+
 it("opens the localized installer chooser from the selected mod", () => {
   render(
     <MemoryRouter initialEntries={["/fr-fr/apps/?tab=mods&mod=simple-sidebar"]}>

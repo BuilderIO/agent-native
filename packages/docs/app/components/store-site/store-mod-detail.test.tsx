@@ -46,6 +46,12 @@ it.each(mods.filter(hasModDetail))(
         <StoreModDetail mod={mod} />
       </MemoryRouter>,
     );
+    const heroes = container.querySelectorAll('figure img[loading="eager"]');
+    expect(heroes).toHaveLength(1);
+    expect(heroes[0]?.getAttribute("decoding")).toBe("async");
+    expect(heroes[0]?.closest("a")?.getAttribute("href")).toBe(
+      heroes[0]?.getAttribute("src"),
+    );
     expect(
       container.querySelector(`a[href="/apps/store/${mod.app}/"]`),
     ).toBeTruthy();

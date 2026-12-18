@@ -58,6 +58,12 @@ it("keeps app links and visible switching advice in the generated guides", async
       </MemoryRouter>
     </AgentNativeI18nProvider>,
   );
+  const hero = html
+    .split(">")
+    .find((image) =>
+      image.includes('src="/store-preview/apps/photocraft.webp"'),
+    );
+  expect(hero).toContain('loading="eager"');
   expect(html).toContain('href="/apps/store/photocraft/"');
   expect(html).toContain('href="agentnative-app://store/app/photocraft"');
   expect(html).toContain("layered PSD");

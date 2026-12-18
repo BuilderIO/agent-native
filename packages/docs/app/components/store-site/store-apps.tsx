@@ -34,7 +34,14 @@ import { Rail } from "./store-rail";
 import { matchesSearch, useModSearch } from "./store-search";
 import { useStorePath } from "./store-site-flag";
 import snapshot from "./store-stars.json";
-import { AppIcon, AppRow, PromoTile, Shelf, tint } from "./store-tiles";
+import {
+  AppIcon,
+  AppRow,
+  PromoTile,
+  Shelf,
+  StoreScreenshot,
+  tint,
+} from "./store-tiles";
 
 const title =
   "m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]";
@@ -477,9 +484,8 @@ export function AppDetail({ app }: { app: App }) {
                   key={shot.src}
                   className={`flex items-center justify-center rounded-2xl bg-linear-to-br p-4 sm:p-8 ${tint(storeApps.findIndex((entry) => entry.id === app.id) + index)}`}
                 >
-                  <img
-                    loading={index === 0 ? "eager" : "lazy"}
-                    decoding="async"
+                  <StoreScreenshot
+                    hero={index === 0}
                     src={shot.src}
                     width={shot.width}
                     height={shot.height}
