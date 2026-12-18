@@ -26,6 +26,8 @@ npx an-mod find "paste table" --repo excalidraw --json
 
 ## 앱과 검색 {#apps}
 
+`list --apps`로 CLI와 Desktop에 설치된 앱을 찾습니다. ID가 중복되면 `--dir`로 CLI 폴더를 선택하거나 `desktop:excalidraw`를 사용합니다. macOS에서는 `open`으로 Desktop 기본 프로필에서 앱을 열 수 있습니다. Desktop 모드는 Desktop에서 관리합니다. 호환되는 스토어 모드에 대해 `add`는 검토 링크를 반환합니다.
+
 | 명령                    | 동작                                                                                                                                                                                                  |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `install <app>`         | 카탈로그 슬러그나 `owner/repo@ref`를 복제합니다. ref는 선택 사항입니다. 자동 설정을 건너뛰려면 `--no-setup`, macOS 실행기에는 `--dock`, 사용 가능한 Desktop 레시피에는 `--desktop-base`를 사용하세요. |
@@ -59,6 +61,8 @@ npx an-mod find "paste table" --repo excalidraw --json
 | `publish [dir] --to owner/repo/path` | 선택한 폴더나 현재 디렉터리용으로 검토 브랜치를 푸시합니다. 푸시하지 않고 미리 보려면 `--dry-run`을 사용하세요. |
 
 ## 업데이트 확인 {#updates}
+
+예약 검사는 지난 30일 동안 연 CLI 앱만 대상으로 합니다. `open` 또는 macOS 바로 가기로 실행하면 `lastOpenedAt`이 기록됩니다. 사용하지 않은 앱도 검사하려면 `update --check`를 실행합니다. `updates status`로 변경 사항을 확인합니다. 검사 중에 AI를 호출하거나 리베이스하지 않습니다.
 
 `update --check`는 등록된 앱과 카탈로그를 비교합니다. 스케줄러는 기한이 아닌 실행을 건너뛰려 `--scheduled`도 전달합니다. 검사는 더럽거나, 바쁘거나, 오프라인인 대상을 건너뛰고 mod를 절대 적용하지 않습니다.
 

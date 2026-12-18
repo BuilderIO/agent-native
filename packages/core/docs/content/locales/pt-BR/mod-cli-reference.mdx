@@ -26,6 +26,8 @@ npx an-mod find "paste table" --repo excalidraw --json
 
 ## Aplicativos e descoberta {#apps}
 
+Use `list --apps` para localizar instalações da CLI e do Desktop. Para IDs repetidos, escolha a pasta da CLI com `--dir` ou use `desktop:excalidraw`. No macOS, `open` pode abrir um app no perfil padrão do Desktop. Gerencie os mods por lá. Para um mod compatível da loja, `add` fornece um link de revisão.
+
 | Comando                 | Comportamento                                                                                                                                                                                                          |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `install <app>`         | Clona um slug do catálogo ou `owner/repo@ref`. A ref é opcional. Use `--no-setup` para pular a configuração automática, `--dock` para um lançador do macOS ou `--desktop-base` para uma receita do Desktop disponível. |
@@ -59,6 +61,8 @@ A descoberta tenta o índice ativo, depois um cache validado e depois o catálog
 | `publish [dir] --to owner/repo/path` | Faz push de uma branch de revisão para a pasta selecionada ou a pasta atual. Use `--dry-run` para visualizar sem fazer push. |
 
 ## Verificações de atualização {#updates}
+
+As verificações agendadas incluem apenas apps da CLI abertos nos últimos 30 dias. O comando `open` e o atalho do macOS registram `lastOpenedAt`. Use `update --check` para incluir apps inativos e `updates status` para ver as alterações. A verificação não usa IA nem executa rebase.
 
 `update --check` compara aplicativos registrados com o catálogo. O agendador também passa `--scheduled` para pular execuções não vencidas. As verificações pulam alvos sujos, ocupados ou offline e nunca aplicam mods.
 

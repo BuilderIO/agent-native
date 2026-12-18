@@ -11,62 +11,31 @@ import {
   writeFileSync,
 } from "node:fs";
 import { homedir } from "node:os";
-import { basename, dirname, join, resolve } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { type Catalog, payload } from "./catalog.ts";
 import { fetchRepo, remoteRef } from "./packages.ts";
 import {
+  type Installed,
+  installed,
+  opened,
+  registry,
+  setupArgs,
+} from "./registry.ts";
+import {
   appHome,
+  assertCliPath,
   check,
   git,
-  hash,
   json,
   save,
   slug,
-  stateHome,
   command,
   rootOf,
 } from "./runtime.ts";
 import { project } from "./transaction.ts";
 
-interface Installed {
-  id: string;
-  name: string;
-  root: string;
-  launch: string[];
-  setup: string[];
-  base: string;
-  recipe: string[];
-}
-const registry = (id: string, dir?: string) =>
-  join(
-    stateHome(),
-    "apps",
-    hash(
-      (existsSync(appHome(dir)) ? realpathSync(appHome(dir)) : appHome(dir)) +
-        "\n" +
-        id,
-    ) + ".json",
-  );
-export function installed(id: string, dir?: string): Installed {
-  check(
-    slug(id) && existsSync(registry(id, dir)),
-    "Unknown installed app: " + id,
-  );
-  const app: Installed = json(registry(id, dir));
-  check(
-    app.id === id && realpathSync(join(appHome(dir), id)) === app.root,
-    "App location changed",
-    3,
-  );
-  return app;
-}
-export function target(repo?: string, dir?: string) {
-  if (repo && slug(repo) && existsSync(registry(repo, dir)))
-    return installed(repo, dir).root;
-  return resolve(repo || ".");
-}
 export function shellQuote(s: string) {
   return "'" + s.replaceAll("'", "'\\''") + "'";
 }
@@ -155,9 +124,15 @@ export async function install(
       .replace(/[^a-z0-9-]/g, "-");
   check(slug(id) && !remote.path, "Expected app slug or owner/repo[@ref]");
   check(!dock || process.platform === "darwin", "Dock launchers require macOS");
+  check(
+    !installed(id, dir, false),
+    "Already installed. Use open " + id + " or specify a different --dir.",
+  );
   const parent = appHome(dir);
+  assertCliPath(parent);
   mkdirSync(parent, { recursive: true });
   const root = join(realpathSync(parent), id);
+  assertCliPath(root);
   check(!existsSync(root), "Destination already exists: " + root);
   const stage = mkdtempSync(join(parent, ".install-"));
   const recipe: string[] = [];
@@ -204,16 +179,9 @@ export async function install(
     base,
     recipe,
     launch: script ? [runner, "run", script] : [],
-    setup: script
-      ? [
-          runner,
-          "install",
-          "--ignore-scripts",
-          ...(runner === "npm" ? [] : ["--frozen-lockfile"]),
-        ]
-      : [],
+    setup: script ? setupArgs(runner) : [],
   };
-  save(registry(id, dir), app);
+  save(registry(root), app);
   const prepare =
     setup &&
     known?.id === "excalidraw" &&
@@ -240,26 +208,47 @@ export function openApp(app: Installed, foreground = false) {
     if (!existsSync(cwd)) {
       git(app.root, ["worktree", "add", "--detach", cwd, state.commit]);
     }
+    check(
+      realpathSync(cwd) === cwd &&
+        rootOf(cwd).common === common &&
+        git(cwd, ["rev-parse", "HEAD"]) === state.commit,
+      "Launch checkout changed",
+      3,
+    );
     if (app.setup[0] && !existsSync(join(cwd, "node_modules")))
       command(cwd, app.setup[0], app.setup.slice(1));
   }
-  return new Promise((ok, fail) => {
+  return new Promise<Record<string, unknown>>((ok, fail) => {
     const child = spawn(executable, app.launch.slice(1), {
       cwd,
       detached: !foreground,
       stdio: "ignore",
     });
+    let lastOpenedAt: string;
     if (foreground)
       child.once("exit", (code) =>
         code === 0
-          ? ok({ state: "closed", cwd })
+          ? ok({ state: "closed", cwd, commit: state.commit, lastOpenedAt })
           : fail(new Error("App exited with " + code)),
       );
     child.once("error", fail);
-    if (!foreground)
-      child.once("spawn", () => {
-        child.unref();
-        ok({ pid: child.pid, cwd, launch: app.launch, state: "started" });
-      });
+    child.once("spawn", () => {
+      if (!foreground) child.unref();
+      try {
+        lastOpenedAt = opened(app);
+      } catch (error) {
+        fail(error);
+        return;
+      }
+      if (!foreground)
+        ok({
+          pid: child.pid,
+          cwd,
+          launch: app.launch,
+          state: "started",
+          commit: state.commit,
+          lastOpenedAt,
+        });
+    });
   });
 }

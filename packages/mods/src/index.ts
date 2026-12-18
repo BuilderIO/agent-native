@@ -1,8 +1,10 @@
-import { existsSync } from "node:fs";
+import { existsSync, realpathSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 
-import { install, installed, openApp, shortcut, target } from "./apps.ts";
+import { install, openApp, shortcut } from "./apps.ts";
 import { catalog, fromStore, listing } from "./catalog.ts";
+import { openDesktop } from "./desktop.ts";
 import {
   init,
   localMod,
@@ -12,16 +14,24 @@ import {
   diff,
   origin,
 } from "./packages.ts";
-import { check, Failure, rootOf } from "./runtime.ts";
+import { installed, inventory } from "./registry.ts";
+import { check, Failure, rootOf, slug } from "./runtime.ts";
 import { project } from "./transaction.ts";
-import { checkUpdates, updates } from "./updates.ts";
+import { checkUpdates, updates, updateNotice } from "./updates.ts";
 
 export { catalogData } from "./catalog.ts";
 export { project, localMod };
 export { validate } from "./packages.ts";
 export { Failure } from "./runtime.ts";
+function inCheckout() {
+  for (let path = process.cwd(); ; path = dirname(path)) {
+    if (existsSync(join(path, ".git"))) return true;
+    if (dirname(path) === path) return false;
+  }
+}
 const help = `npx an-mod <command> (Node 24+ and Git)
 Also available as npx @agent-native/mods.
+  list --apps | status --repo <app> (use --dir <parent> or desktop:<app> for duplicates)
   install <slug|owner/repo[@ref]> [--dir <apps-home>] [--dock] [--desktop-base] [--no-setup]
   open <app> | shortcut add|remove <app>
   find [query] [--repo <target>] | info <ref|github-url> [--catalog <file>]
@@ -33,6 +43,7 @@ All commands accept --json. Use --repo for a local checkout or installed app.
 A mod ref is a Store ID, a folder, owner/repo/path@ref, github:owner/repo/path or a github.com URL
 (repo, /tree/<ref>/<path> or /blob/<ref>/<path>/mod.json).`;
 const flags = {
+  apps: "",
   scheduled: "",
   foreground: "",
   json: "",
@@ -60,7 +71,7 @@ const allowed: Record<string, string[]> = {
   find: ["catalog", "repo", "dir"],
   info: ["catalog"],
   add: ["plan", "catalog", "repo", "dir"],
-  list: ["repo", "dir"],
+  list: ["repo", "dir", "apps"],
   status: ["repo", "dir"],
   remove: ["repo", "dir"],
   rollback: ["repo", "dir"],
@@ -130,15 +141,18 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
   }
   if (action === "open") {
     count(1);
-    return (await openApp(installed(first, dir), !!v.foreground)) as Record<
-      string,
-      unknown
-    >;
+    const app = installed(first, dir);
+    check(app, "Unknown installed app");
+    if (app.owner === "desktop") return openDesktop(app);
+    const result = await openApp(app, !!v.foreground);
+    return { ...result, next: updateNotice(app.root, String(result.commit)) };
   }
   if (action === "shortcut") {
     count(2);
     check(process.platform === "darwin", "Shortcuts require macOS");
-    return { bundle: shortcut(installed(p[1] ?? "", dir), first) };
+    const app = installed(p[1] ?? "", dir);
+    check(app?.owner === "cli", "Manage this shortcut in Desktop");
+    return { bundle: shortcut(app, first) };
   }
   if (action === "find" || action === "info") {
     count(action === "find" ? 0 : 1, 1);
@@ -150,11 +164,13 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     if (action === "info")
       return { mod: listing(data, first), catalogOrigin, reason };
     const coordinate =
-      repo && existsSync(repo) ? origin(rootOf(repo).root) : repo;
+      repo && existsSync(repo)
+        ? origin(rootOf(repo).root)
+        : repo?.replace(/^desktop:/, "");
     const app =
       data.apps.find(
         (a) =>
-          a.id === repo ||
+          a.id === coordinate ||
           a.repo.toLowerCase() === coordinate?.toLowerCase() ||
           a.aliases?.some(
             (alias) => alias.toLowerCase() === coordinate?.toLowerCase(),
@@ -194,7 +210,52 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     check(to, "Supply --to owner/repo/path");
     return publish(first || ".", to, !!v["dry-run"]);
   }
-  const root = rootOf(target(repo, dir)).root;
+  const inspect = action === "list" || action === "status";
+  if (inspect) count(0);
+  if (v.apps || (inspect && !repo && !inCheckout())) {
+    check(!repo, "Use --apps without --repo");
+    return inventory(dir);
+  }
+  const app =
+    repo && (slug(repo) || repo.startsWith("desktop:"))
+      ? installed(repo, dir, !!dir || repo.startsWith("desktop:"))
+      : undefined;
+  if (
+    app &&
+    repo &&
+    !dir &&
+    !repo.startsWith("desktop:") &&
+    existsSync(repo) &&
+    realpathSync(repo) !== app.root
+  )
+    throw new Failure(
+      3,
+      "Ambiguous app and local path. Use ./" +
+        repo +
+        " or select an install with --dir or desktop:<app>.",
+    );
+  if (app?.owner === "desktop") {
+    if (inspect) return { ...app };
+    if (action === "add" && p.length === 1 && slug(first)) {
+      const mod = listing((await catalog(file)).data, first);
+      check(
+        mod.app === app.id && mod.id.length <= 80,
+        "Choose a Store mod for " + app.id,
+      );
+      const url = "agentnative-app://store/mod/" + mod.id;
+      return {
+        state: "requires_desktop",
+        url,
+        next: "Review this mod in Desktop at " + url,
+      };
+    }
+    throw new Failure(
+      2,
+      "Desktop owns this app. Manage changes in Desktop at agentnative-app://store/app/" +
+        app.id,
+    );
+  }
+  const root = rootOf(app?.root ?? repo ?? ".").root;
   if (action === "diff") {
     count(0);
     return { patch: diff(root, value("base") ?? "HEAD") };
@@ -204,9 +265,17 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     return init(root, first, value("base") ?? "HEAD");
   }
   const targetRepo = project(root);
-  if (action === "status" || action === "list") {
-    count(0);
-    return targetRepo.status();
+  if (inspect) {
+    const current = targetRepo.status();
+    return {
+      ...current,
+      next: updateNotice(root, current.commit),
+      ...(app && {
+        owner: app.owner,
+        id: app.id,
+        lastOpenedAt: app.lastOpenedAt,
+      }),
+    };
   }
   if (action === "rollback") {
     count(0);
